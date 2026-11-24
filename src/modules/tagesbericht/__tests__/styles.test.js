@@ -1,0 +1,479 @@
+// ============================================================
+//  TAGESBERICHT · LA FEUILLE DU MODULE (lot A9, Stufe A, SUIVI 1065n).
+//  Ce que ce banc prouve, sur la feuille CONSTRUITE (src/styles.js → css) :
+//   ① chaque classe du contrat §4 (docs/tagesbericht/VERTRAG-STUFE-A.md) est déclarée,
+//     les 12 tb-farbe-<key> et les 10 tb-status-<key> compris, lus dans konstanten.js ;
+//   ② aucune couleur en dur, aucun !important, dégradé, z-index, position fixe ou
+//     collante, transform, filtre ni bloc d'impression ;
+//   ③ la feuille est bien concaténée par qualitaet.js, avant la fin que ui-bilanz garde ;
+//   ④ le thème sombre est couvert : chaque couleur de registre et de statut est calculée
+//     (color-mix évalué ici en oklab/oklch sur les jetons LUS dans la feuille) et tient
+//     4,5:1 sur la surface et sur son aplat, clair ET sombre ; la carte de chaleur aussi ;
+//   ⑤ le téléphone : les cibles font 44 px, les matrices défilent dans leur cadre,
+//     prefers-reduced-motion arrête le mouvement.
+//  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
+//  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import postcss from "postcss";
+import { describe, it, expect } from "vitest";
+import { css } from "../../../styles.js";
+import { QUALITAET_CSS } from "../../../styles/qualitaet.js";
+import { BREITE_FEIN_CSS } from "../../../styles/breiteFein.js";
+import { REFONTE_CSS } from "../../../styles/refonte/index.js";
+import { MOBIL_FEIN_CSS } from "../../../styles/mobilFein.js";
+import {
+  TAGESBERICHT_CSS, TB_REGISTER_MISCHUNG, TB_STATUS_MISCHUNG,
+} from "../../../styles/tagesbericht.js";
+import { REGISTERFARBEN, STATUS_KEYS } from "../konstanten.js";
+import { resolveur, kontrast, ohneKommentare } from "../../../__tests__/_kaskade.js";
+
+const RACINE = process.cwd();
+const lire = (rel) => fs.readFileSync(path.join(RACINE, rel), "utf8");
+
+/** Les classes du contrat §4, lues dans le document, les deux familles dépliées. */
+const KLASSEN = (() => {
+  const doc = lire("docs/tagesbericht/VERTRAG-STUFE-A.md");
+  const a = doc.indexOf("## 4.");
+  const b = doc.indexOf("## 5.");
+  const bloc = doc.slice(a, b);
+  const code = bloc.slice(bloc.indexOf("```") + 3, bloc.lastIndexOf("```"));
+  const noms = new Set();
+  for (const m of code.matchAll(/tb-[a-z0-9-]+(<[A-Za-z_.]+>)?/g)) {
+    if (m[1] === "<REGISTERFARBEN.key>") REGISTERFARBEN.forEach((f) => noms.add("tb-farbe-" + f.key));
+    else if (m[1] === "<STATUS_KEYS>") STATUS_KEYS.forEach((k) => noms.add("tb-status-" + k));
+    else if (!m[1]) noms.add(m[0]);
+  }
+  return [...noms];
+})();
+const deklariert = (feuille, k) => new RegExp("\\." + k.replace(/-/g, "\\-") + "(?![\\w-])").test(ohneKommentare(feuille));
+
+const ARBRE = postcss.parse(TAGESBERICHT_CSS);
+const DECLS = [];
+ARBRE.walkDecls((d) => DECLS.push({ sel: d.parent.selector || "", at: d.parent.parent && d.parent.parent.type === "atrule" ? d.parent.parent.params : "", prop: d.prop, value: d.value }));
+
+describe("① chaque classe du contrat §4 est déclarée", () => {
+  it("le contrat se lit : une centaine de classes, dont 12 couleurs et 10 statuts", () => {
+    expect(KLASSEN.length).toBeGreaterThan(90);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-farbe-"))).toHaveLength(12);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-status-"))).toHaveLength(10);
+    expect(KLASSEN).toContain("tb-heat-4");
+    expect(KLASSEN).toContain("tb-monat-tag--feiertag");
+  });
+  it("chacune est dans la feuille du module ET dans la feuille construite de l'app", () => {
+    expect(KLASSEN.filter((k) => !deklariert(TAGESBERICHT_CSS, k))).toEqual([]);
+    expect(KLASSEN.filter((k) => !deklariert(css, k))).toEqual([]);
+  });
+  it("les classes demandées après le contrat (A4, A6) sont posées aussi", () => {
+    const NACHTRAG = ["tb-filter-liste", "tb-hinweis--zukunft"];
+    expect(NACHTRAG.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("chaque classe écrite EN CLAIR par les écrans du module existe (garde de design.klassen-existieren)", () => {
+    // Après le rassemblement des lots A4–A8, les écrans vivent ici ; avant, le dossier peut manquer.
+    const dir = path.join(RACINE, "src/modules/tagesbericht/components");
+    const ecrans = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".jsx")) : [];
+    const manquent = [];
+    for (const f of ecrans) {
+      const src = fs.readFileSync(path.join(dir, f), "utf8");
+      for (const m of src.matchAll(/["'`]([^"'`]*\btb-[^"'`]*)["'`]/g)) {
+        for (const k of m[1].split(/[\s{}$]+/)) {
+          if (/^tb-[a-z0-9-]*[a-z0-9]$/.test(k) && !/^tb-(tag|thema|zeit)-/.test(k) && !deklariert(css, k)) manquent.push(f + " : " + k);
+        }
+      }
+    }
+    expect([...new Set(manquent)]).toEqual([]);
+  });
+  it("chaque couleur de registre et chaque statut a son mélange, et rien de plus", () => {
+    expect(Object.keys(TB_REGISTER_MISCHUNG).sort()).toEqual(REGISTERFARBEN.map((f) => f.key).sort());
+    expect(Object.keys(TB_STATUS_MISCHUNG).sort()).toEqual([...STATUS_KEYS].sort());
+  });
+  it("TÉMOIN POSITIF · une classe absente est vue", () => {
+    expect(deklariert(TAGESBERICHT_CSS, "tb-gibt-es-nicht")).toBe(false);
+    expect(deklariert(".tb-heat-10{}", "tb-heat-1")).toBe(false);
+  });
+});
+
+/** Les fautes d'une feuille au regard de la discipline de modulPremium.js. */
+function fautes(feuille) {
+  const nu = ohneKommentare(feuille);
+  const f = [];
+  if (/#[0-9a-fA-F]{3,8}\b/.test(nu)) f.push("hex");
+  if (/\b(rgba?|hsla?|hwb|lab|lch)\(/.test(nu.replace(/\bok(lab|lch)\b/g, ""))) f.push("fonction de couleur en dur");
+  if (/!important/.test(nu)) f.push("!important");
+  if (/(linear|radial|conic)-gradient/.test(nu)) f.push("dégradé");
+  if (/z-index/.test(nu)) f.push("z-index");
+  if (/position:\s*(fixed|sticky)/.test(nu)) f.push("position fixe/collante");
+  if (/@media[^{]*print/.test(nu)) f.push("bloc d'impression");
+  postcss.parse(nu).walkDecls((d) => {
+    const sel = d.parent.selector || "";
+    if (d.prop === "transform" && !/::?(after|before)/.test(sel)) f.push("transform " + sel);
+    if (/^(backdrop-)?filter$/.test(d.prop)) f.push("filtre " + sel);
+    if (/^(color|background(-color)?|border(-[a-z-]+)?|outline(-color)?|box-shadow|fill|stroke|accent-color|--.*)$/.test(d.prop)
+      && /\b(white|black|red|green|blue|gray|grey|silver|orange|yellow|purple|navy|gold)\b/i.test(d.value)) f.push("couleur nommée " + sel + " " + d.prop);
+  });
+  return f;
+}
+
+describe("② aucune couleur en dur, rien qui passe par-dessus les barres", () => {
+  it("la feuille construite du module est propre", () => {
+    expect(fautes(TAGESBERICHT_CSS)).toEqual([]);
+  });
+  it("le SOURCE non plus ne porte aucun hex (commentaires compris)", () => {
+    expect(lire("src/styles/tagesbericht.js")).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+  });
+  it("chaque couleur passe par un jeton : var(--…) ou color-mix de jetons", () => {
+    const COULEUR = /^(color|background(-color)?|border(-[a-z-]*)?-color|accent-color|--tb-[a-z-]+)$/;
+    const hors = DECLS.filter((d) => COULEUR.test(d.prop) && !/var\(--|^transparent$|^currentColor$|^inherit$/.test(d.value.trim()));
+    expect(hors.map((d) => d.sel + " " + d.prop + ":" + d.value)).toEqual([]);
+  });
+  it("TÉMOIN POSITIF · le détecteur dit non", () => {
+    expect(fautes(".x{color:#123456}")).toContain("hex");
+    expect(fautes(".x{background:rgba(0,0,0,.2)}")).toContain("fonction de couleur en dur");
+    expect(fautes(".x{color:white}")).toContain("couleur nommée .x color");
+    expect(fautes(".x{z-index:3}")).toContain("z-index");
+    expect(fautes(".x{transform:scale(2)}")).toContain("transform .x");
+    expect(fautes(".x{color:red!important}")).toContain("!important");
+    expect(fautes("@media print{.x{color:var(--a)}}")).toContain("bloc d'impression");
+    expect(fautes(".x{background:color-mix(in oklch,var(--a) 50%,var(--b))}")).toEqual([]);
+  });
+});
+
+describe("③ qualitaet.js concatène la feuille", () => {
+  it("QUALITAET_CSS et la feuille de l'app la portent, une seule fois", () => {
+    expect(QUALITAET_CSS.split(TAGESBERICHT_CSS)).toHaveLength(2);
+    expect(css.split(TAGESBERICHT_CSS)).toHaveLength(2);
+  });
+  it("une seule ligne de qualitaet.js la nomme, et la fin gardée par ui-bilanz ne bouge pas", () => {
+    const src = lire("src/styles/qualitaet.js");
+    expect(src.split("\n").filter((l) => l.includes("TAGESBERICHT_CSS"))).toHaveLength(1);
+    expect(src).toMatch(/import \{ TAGESBERICHT_CSS \} from "\.\/tagesbericht\.js"/);
+    expect(QUALITAET_CSS.endsWith(BREITE_FEIN_CSS + REFONTE_CSS + MOBIL_FEIN_CSS)).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------------ couleurs
+const R = resolveur(css);
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const rgbHex = (c) => "#" + c.map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const delin = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function oklab(rgb) {
+  const [r, g, b] = rgb.map(lin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+function vonOklab([L, a, b]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map((c) => Math.min(1, Math.max(0, delin(c))));
+}
+/** color-mix(in <raum>, A p%, B) selon CSS Color 5 (oklch : teinte par le plus court arc). */
+function mischen(raum, a, p, b) {
+  const A = oklab(a), B = oklab(b);
+  if (raum === "oklab") return vonOklab(A.map((v, i) => v * p + B[i] * (1 - p)));
+  if (raum === "srgb") return a.map((v, i) => v * p + b[i] * (1 - p));
+  const C1 = Math.hypot(A[1], A[2]), C2 = Math.hypot(B[1], B[2]);
+  const h1 = Math.atan2(A[2], A[1]), h2 = Math.atan2(B[2], B[1]);
+  let d = h2 - h1;
+  if (d > Math.PI) d -= 2 * Math.PI;
+  if (d < -Math.PI) d += 2 * Math.PI;
+  const h = h1 + d * (1 - p), C = C1 * p + C2 * (1 - p), L = A[0] * p + B[0] * (1 - p);
+  return vonOklab([L, C * Math.cos(h), C * Math.sin(h)]);
+}
+const teile = (s) => { const out = []; let t = 0, cur = ""; for (const ch of s) { if (ch === "(") t++; if (ch === ")") t--; if (ch === "," && t === 0) { out.push(cur.trim()); cur = ""; } else cur += ch; } out.push(cur.trim()); return out; };
+/** R.jeton reparcourt toute la feuille de l'app à chaque appel : on garde ses réponses. */
+const MEMO = new Map();
+const jetonMemo = (nom, thema) => {
+  const k = nom + "|" + thema;
+  if (!MEMO.has(k)) MEMO.set(k, R.jeton(nom, thema));
+  return MEMO.get(k);
+};
+/** Évalue une valeur de couleur : var(--x), color-mix(…), ou hex — avec la carte des variables. */
+function auswerten(v, vars, thema) {
+  v = v.trim();
+  const ref = /^var\((--[\w-]+)\)$/.exec(v);
+  if (ref) {
+    if (vars[ref[1]]) return auswerten(vars[ref[1]], vars, thema);
+    const j = jetonMemo(ref[1], thema);
+    if (!j) throw new Error("jeton introuvable " + ref[1] + " [" + thema + "]");
+    return auswerten(j, vars, thema);
+  }
+  if (/^#[0-9a-fA-F]{6}$/.test(v)) return hexRgb(v);
+  const m = /^color-mix\((.*)\)$/s.exec(v);
+  if (!m) throw new Error("valeur non évaluable : " + v);
+  const [raum, x, y] = teile(m[1]);
+  const pct = (s) => { const r = /\s(\d+(?:\.\d+)?)%$/.exec(s); return r ? [s.slice(0, r.index), Number(r[1]) / 100] : [s, null]; };
+  const [xa, xp] = pct(x), [ya, yp] = pct(y);
+  const p = xp != null ? xp : (yp != null ? 1 - yp : 0.5);
+  return mischen(raum.replace(/^in\s+/, ""), auswerten(xa, vars, thema), p, auswerten(ya, vars, thema));
+}
+/** Les variables locales qu'une classe pose, dans un thème (la règle sombre vient après). */
+function lokal(klasse, thema) {
+  const vars = {};
+  const decls = {};
+  ARBRE.walkRules((r) => {
+    if (r.parent && r.parent.type === "atrule") return;
+    const sombre = /\[data-theme=dark\]/.test(r.selector);
+    if (sombre && thema !== "dunkel") return;
+    const trifft = r.selectors.some((s) => (sombre ? s.includes("." + klasse + ",") || s.includes("." + klasse + ")") || s.endsWith("." + klasse) : s.trim() === "." + klasse));
+    if (!trifft) return;
+    r.walkDecls((d) => { if (d.prop.startsWith("--")) vars[d.prop] = d.value; else decls[d.prop] = d.value; });
+  });
+  return { vars, decls };
+}
+const THEMEN = ["hell", "dunkel"];
+const fl = (thema) => hexRgb(jetonMemo("--flaeche", thema));
+const kon = (a, b) => kontrast(rgbHex(a), rgbHex(b));
+
+describe("④ les couleurs de registre et de statut, clair ET sombre", () => {
+  it("l'évaluateur est calibré (TÉMOIN) : un mélange connu, et la mesure sait échouer", () => {
+    const g = mischen("srgb", [1, 1, 1], 0.5, [0, 0, 0]);
+    expect(rgbHex(g)).toBe("#808080");
+    expect(rgbHex(mischen("oklab", hexRgb("#2E5C8A"), 1, hexRgb("#FFFFFF")))).toBe("#2E5C8A");
+    expect(kontrast("#B0893C", "#F4EBD6")).toBeLessThan(4.5);
+  });
+
+  for (const thema of THEMEN) {
+    it(`[${thema}] chaque couleur de registre : trait et monogramme ≥ 4,5:1 (surface, surface haute, aplat)`, () => {
+      const faux = [];
+      for (const { key } of REGISTERFARBEN) {
+        const { vars } = lokal("tb-farbe-" + key, thema);
+        expect(vars["--tb-farbe"], key).toBeTruthy();
+        expect(vars["--tb-farbe-fl"], key).toBeTruthy();
+        const c = auswerten("var(--tb-farbe)", vars, thema);
+        const aplat = auswerten("var(--tb-farbe-fl)", vars, thema);
+        for (const [nom, fond] of [["flaeche", fl(thema)], ["flaeche-hoch", hexRgb(jetonMemo("--flaeche-hoch", thema))], ["aplat", aplat]]) {
+          const r = kon(c, fond);
+          if (r < 4.5) faux.push(`${key} sur ${nom} = ${r.toFixed(2)} (${rgbHex(c)})`);
+        }
+      }
+      expect(faux).toEqual([]);
+    });
+
+    it(`[${thema}] chaque statut : encre sur son aplat et sur la surface ≥ 4,5:1`, () => {
+      const faux = [];
+      for (const key of STATUS_KEYS) {
+        const { vars, decls } = lokal("tb-status-" + key, thema);
+        expect(decls.color, key).toBe("var(--tb-st)");
+        expect(decls.background, key).toBe("var(--tb-st-fl)");
+        const c = auswerten("var(--tb-st)", vars, thema);
+        for (const [nom, fond] of [["aplat", auswerten("var(--tb-st-fl)", vars, thema)], ["flaeche", fl(thema)]]) {
+          const r = kon(c, fond);
+          if (r < 4.5) faux.push(`${key} sur ${nom} = ${r.toFixed(2)} (${rgbHex(c)})`);
+        }
+      }
+      expect(faux).toEqual([]);
+    });
+
+    it(`[${thema}] les teintes se distinguent : aucune paire trop proche (ΔE oklab ≥ 0,04)`, () => {
+      for (const [prefix, keys] of [["tb-farbe-", REGISTERFARBEN.map((f) => f.key)], ["tb-status-", STATUS_KEYS]]) {
+        const lab = keys.map((k) => { const { vars } = lokal(prefix + k, thema); return [k, oklab(auswerten(vars[prefix === "tb-farbe-" ? "--tb-farbe" : "--tb-st"], vars, thema))]; });
+        const nah = [];
+        for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) {
+          const d = Math.hypot(...lab[i][1].map((v, n) => v - lab[j][1][n]));
+          if (d < 0.04) nah.push(`${lab[i][0]} ~ ${lab[j][0]} (${d.toFixed(3)})`);
+        }
+        expect(nah, prefix).toEqual([]);
+      }
+    });
+
+    it(`[${thema}] la carte de chaleur tb-heat-0..4 se lit (≥ 4,5:1) et monte vraiment`, () => {
+      const faux = [];
+      let avant = -1;
+      for (let n = 0; n <= 4; n++) {
+        const { decls } = lokal("tb-heat-" + n, thema);
+        const fond = auswerten(decls.background, {}, thema);
+        const encre = auswerten(decls.color, {}, thema);
+        const r = kon(encre, fond);
+        if (r < 4.5) faux.push(`heat-${n} = ${r.toFixed(2)}`);
+        // l'intensité : de heat-1 à heat-4, la part d'or monte (distance à la surface) ;
+        // heat-0 est le gris neutre « rien », hors de l'échelle d'or
+        const d = Math.hypot(...oklab(fond).map((v, i) => v - oklab(fl(thema))[i]));
+        if (n > 1 && !(d > avant)) faux.push(`heat-${n} ne monte pas`);
+        avant = d;
+      }
+      expect(faux).toEqual([]);
+    });
+
+    it(`[${thema}] le bouton premier, le monogramme, les petites pastilles maison`, () => {
+      const paires = [
+        ["knopf-prim", "var(--akzent-tinte)", "var(--akzent)"],
+        ["knopf-prim:hover", "var(--akzent-tinte)", "color-mix(in oklab,var(--akzent) 88%,var(--akzent-tinte))"],
+        ["tag-stunden", "var(--akzent-tx)", "var(--akzent-weich)"],
+        ["thema-nr", "var(--akzent-tx)", "var(--akzent-weich)"],
+        ["navi-heute", "var(--akzent-tx)", "color-mix(in oklab,var(--akzent) 8%,var(--flaeche))"],
+        ["fehler", "var(--st-gefahr)", "var(--st-gefahr-fl)"],
+        ["gespeichert", "var(--st-ok)", "var(--st-ok-fl)"],
+        ["nachgetragen", "var(--st-warn)", "var(--st-warn-fl)"],
+        ["monat-tag--we", "var(--tx-muted)", "var(--flaeche-tief)"],
+        ["kw-seite", "var(--akzent-tx)", "var(--flaeche)"],
+        ["hinweis--zukunft", "var(--st-info)", "var(--st-info-fl)"],
+        ["hinweis", "var(--tx-muted)", "var(--flaeche)"],
+      ];
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5).map(([n]) => n);
+      expect(faux).toEqual([]);
+      // les valeurs mesurées sont bien celles de la feuille
+      for (const [n, e, f] of paires.filter(([n]) => !n.includes(":"))) {
+        const regel = DECLS.filter((d) => d.sel === ".tb-" + n || d.sel.split(",").includes(".tb-" + n));
+        expect(regel.some((d) => d.prop === "color" && d.value === e), n + " color").toBe(true);
+        if (!["kw-seite", "hinweis"].includes(n)) expect(regel.some((d) => /^background/.test(d.prop) && d.value === f), n + " fond").toBe(true);
+      }
+    });
+  }
+
+  it("le sombre a ses propres règles : aplats plus francs, chaleur relevée, tâches lisérées", () => {
+    const sombres = DECLS.filter((d) => /\[data-theme=dark\]/.test(d.sel));
+    expect(sombres.some((d) => d.prop === "--tb-farbe-fl")).toBe(true);
+    expect(sombres.some((d) => d.prop === "--tb-st-fl")).toBe(true);
+    expect(sombres.some((d) => /tb-heat-3/.test(d.sel))).toBe(true);
+    expect(sombres.some((d) => /tb-thema/.test(d.sel))).toBe(true);
+    // et aucune encre de texte figée : --tx-gold (qui ne change pas en sombre) n'est jamais cité
+    expect(TAGESBERICHT_CSS).not.toContain("--tx-gold");
+  });
+
+  it("TÉMOIN POSITIF · une couleur trop claire en clair serait refusée", () => {
+    const c = mischen("oklab", hexRgb("#C9A44C"), 1, hexRgb("#FFFFFF"));
+    expect(kon(c, [1, 1, 1])).toBeLessThan(4.5);
+  });
+});
+
+// ------------------------------------------------------------------ téléphone
+const HTML = (thema) => ({ tag: "html", classes: [], attrs: thema === "dunkel" ? { "data-theme": "dark" } : {} });
+const PILE = (thema, ...els) => [HTML(thema), { tag: "main", classes: ["content"], attrs: {} }, { tag: "div", classes: ["tb-modul"], attrs: {} }, ...els];
+const el = (tag, ...classes) => ({ tag, classes, attrs: {}, etat: [] });
+
+describe("⑤ le téléphone d'abord : 44 px, le cadre qui défile, le mouvement qu'on arrête", () => {
+  it("à 375 et 1500 px, chaque cible du module fait au moins 44 px de haut (cascade de toute l'app)", () => {
+    const ZIELE = [
+      [el("button", "tb-knopf")], [el("button", "tb-knopf-prim")], [el("button", "tb-navi-pfeil")],
+      [el("button", "tb-navi-heute")], [el("nav", "tb-reiter"), el("button", "tb-reiter-aktiv")],
+      [el("button", "tb-monat-tag")], [el("button", "tb-kw-tag")], [el("button", "tb-person-karte")],
+      [el("button", "tb-teamkal-zelle")], [el("li", "tb-stamm-zeile")], [el("div", "tb-matrix-zelle")],
+      [el("div", "tb-kw-seite")], [el("div", "tb-teamkal-name")],
+    ];
+    const zu_klein = [];
+    for (const breite of [375, 1500]) {
+      for (const els of ZIELE) {
+        const m = R.rechnen(PILE("hell", ...els), { breite });
+        const g = m.get("min-height") || m.get("height");
+        const wert = g ? g.wert : "";
+        const ok = /var\(--tap\)/.test(wert) || (R.px(m, "min-height") || 0) >= 44;
+        if (!ok) zu_klein.push(`${els.map((e) => e.classes.join(".")).join(" ")} @${breite} = ${wert}`);
+      }
+    }
+    expect(zu_klein).toEqual([]);
+    expect(R.jeton("--tap", "hell")).toBe("44px");
+  });
+
+  it("A4 : tb-feld-text sur select, input et textarea — 44 px, la zone de texte plus haute", () => {
+    for (const breite of [375, 1500]) {
+      for (const tag of ["select", "input", "textarea"]) {
+        const m = R.rechnen(PILE("hell", el("div", "tb-thema"), el("div", "tb-feld"), el(tag, "tb-feld-text")), { breite });
+        expect(m.get("min-height").wert, tag + " @" + breite).toBe(tag === "textarea" ? "5.5rem" : "var(--tap)");
+        expect(m.get("font-size").wert, tag).toBe("var(--fs-md)");
+      }
+    }
+    const m = R.rechnen(PILE("dunkel", el("select", "tb-feld-text")), { breite: 375, thema: "dunkel" });
+    expect(m.get("color-scheme").wert).toBe("dark");
+  });
+
+  it("A6 : tb-matrix-zelle sur un <button> est remise à zéro, la chaleur garde son fond, le focus reste", () => {
+    const nu = R.rechnen(PILE("hell", el("div", "tb-matrix"), el("div", "tb-matrix-zeile"), el("button", "tb-matrix-zelle")), { breite: 375 });
+    expect(nu.get("background").wert).toBe("transparent");
+    expect(nu.get("font").wert).toBe("inherit");
+    expect(String((nu.get("border") || nu.get("border-top-width") || nu.get("border-width") || {}).wert)).toMatch(/^0/);
+    const heiss = R.rechnen(PILE("hell", el("div", "tb-matrix"), el("div", "tb-matrix-zeile"), el("button", "tb-matrix-zelle", "tb-heat-3")), { breite: 375 });
+    expect(heiss.get("background").wert).toMatch(/var\(--akzent\) 70%/);
+    const fokus = R.rechnen(PILE("hell", { tag: "button", classes: ["tb-matrix-zelle"], attrs: {}, etat: ["focus", "focus-visible"] }), { breite: 375 });
+    expect(fokus.get("outline").wert).toMatch(/2px solid var\(--fokus\)/);
+  });
+
+  it("A6 : la barre empilée — flex, hauteur fixe, segments en bloc qui gardent leur largeur en ligne", () => {
+    const b = R.rechnen(PILE("hell", el("div", "tb-spiegel"), el("div", "tb-spiegel-balken")), { breite: 375 });
+    expect(b.get("display").wert).toBe("flex");
+    expect(b.get("height").wert).toBe("14px");
+    const seg = R.rechnen(PILE("hell", el("div", "tb-spiegel"), el("div", "tb-spiegel-balken"), el("span", "tb-status-buero")), { breite: 375 });
+    expect(seg.get("display").wert).toBe("block");
+    expect(seg.get("background").wert).toBe("var(--tb-st,var(--tb-farbe,var(--st-neutral)))");
+    expect(seg.get("padding-top").wert).toBe("0");
+    expect(seg.get("width"), "aucune largeur de feuille : celle posée en ligne décide").toBeUndefined();
+  });
+
+  it("A7 : les modificateurs du mois valent aussi pour tb-teamkal-zelle et tb-legende-punkt", () => {
+    const zelle = (...mods) => R.rechnen(PILE("hell", el("section", "tb-teamkal"), el("div", "tb-teamkal-zeile"), el("button", "tb-teamkal-zelle", ...mods)), { breite: 390 });
+    expect(zelle().get("background").wert).toBe("var(--flaeche)");
+    expect(zelle("tb-monat-tag--we").get("background").wert).toBe("var(--flaeche-tief)");
+    expect(zelle("tb-monat-tag--erfasst").get("background").wert).toMatch(/var\(--st-ok\) 8%/);
+    expect(zelle("tb-monat-tag--offen").get("border-top-style") || zelle("tb-monat-tag--offen").get("border-style")).toBeTruthy();
+    expect(zelle("tb-monat-tag--feiertag").get("background").wert).toBe("var(--tb-st-fl)");
+    expect(zelle("tb-status-krank").get("color").wert).toBe("var(--tb-st)");
+    expect(zelle("tb-monat-tag--heute").get("box-shadow").wert).toMatch(/var\(--akzent\)/);
+    expect(zelle("tb-monat-kopf").get("background").wert).toBe("transparent");
+    const punkt = (...mods) => R.rechnen(PILE("hell", el("ul", "tb-legende"), el("li"), el("span", "tb-legende-punkt", ...mods)), { breite: 390 });
+    expect(punkt("tb-monat-tag--erfasst").get("background").wert).toBe("var(--st-ok)");
+    expect(punkt("tb-monat-tag--we").get("background").wert).toBe("var(--flaeche-tief)");
+    expect(punkt("tb-monat-tag--heute").get("box-shadow").wert).toMatch(/var\(--akzent\)/);
+    expect(punkt("tb-status-urlaub").get("background").wert).toMatch(/^var\(--tb-st/);
+    expect(punkt("tb-status-urlaub").get("padding-top").wert).toBe("0");
+    // leurs encres se lisent, clair et sombre
+    for (const thema of THEMEN) {
+      expect(kon(auswerten("var(--st-ok)", {}, thema), auswerten("color-mix(in oklab,var(--st-ok) 8%,var(--flaeche))", {}, thema)), thema).toBeGreaterThanOrEqual(4.5);
+      expect(kon(auswerten("var(--st-warn)", {}, thema), fl(thema)), thema).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("les matrices et le calendrier d'équipe défilent dans leur cadre, jamais la page", () => {
+    for (const k of ["tb-matrix", "tb-teamkal", "tb-spiegel"]) {
+      const m = R.rechnen(PILE("hell", el("div", k)), { breite: 375 });
+      expect(m.get("overflow-x").wert, k).toBe("auto");
+      expect(m.get("max-width").wert, k).toBe("100%");
+    }
+    // leurs rangées prennent la largeur de leur contenu : c'est le cadre qui défile
+    for (const k of ["tb-matrix-zeile", "tb-teamkal-zeile"]) {
+      const m = R.rechnen(PILE("hell", el("div", k === "tb-matrix-zeile" ? "tb-matrix" : "tb-teamkal"), el("div", k)), { breite: 375 });
+      expect(m.get("width").wert, k).toBe("max-content");
+    }
+    // et le module lui-même ne pousse pas la page : min-width 0, pas plus large que 100 %
+    const m = R.rechnen(PILE("hell"), { breite: 375 });
+    expect(m.get("min-width").wert).toBe("0");
+    expect(m.get("max-width").wert).toBe("100%");
+  });
+
+  it("aucune largeur fixe en px qui dépasse 360 px, et les grilles se replient (min(100%,…))", () => {
+    const larges = DECLS.filter((d) => /(^|-)width$|^flex-basis$|grid-template-columns/.test(d.prop))
+      .filter((d) => [...d.value.matchAll(/(\d+(?:\.\d+)?)(px|rem)/g)].some(([, n, u]) => (u === "px" ? Number(n) : Number(n) * 16) > 360));
+    expect(larges.map((d) => d.sel + " " + d.prop + ":" + d.value)).toEqual([]);
+    const autos = DECLS.filter((d) => d.prop === "grid-template-columns" && /auto-(fit|fill)/.test(d.value));
+    expect(autos.length).toBeGreaterThan(3);
+    expect(autos.filter((d) => !/minmax\(min\(100%/.test(d.value)).map((d) => d.sel)).toEqual([]);
+  });
+
+  it("les libellés ne sont jamais coupés : aucune ellipse, les titres de tâche passent à la ligne", () => {
+    expect(TAGESBERICHT_CSS).not.toMatch(/text-overflow|line-clamp/);
+    // et jamais au milieu d'un mot : « anywhere » et break-all sont réservés aux jetons (banc v10.ein-wort-bricht-nicht)
+    expect(TAGESBERICHT_CSS).not.toMatch(/overflow-wrap:\s*anywhere|word-break:\s*break-all/);
+    const kopf = DECLS.filter((d) => d.sel === ".tb-thema-kopf");
+    expect(kopf.find((d) => d.prop === "white-space").value).toBe("normal");
+    expect(kopf.find((d) => d.prop === "overflow-wrap").value).toBe("break-word");
+  });
+
+  it("l'entête est une ligne de titre discrète (n°1058), pas une scène", () => {
+    const kopf = DECLS.filter((d) => d.sel === ".tb-kopf");
+    expect(kopf.some((d) => /^background/.test(d.prop) || d.prop === "box-shadow")).toBe(false);
+    const titel = DECLS.find((d) => d.sel === ".tb-kopf-titel" && d.prop === "font-size" && !d.at);
+    expect(["var(--fs-lg)", "var(--fs-xl)"]).toContain(titel.value);
+  });
+
+  it("prefers-reduced-motion arrête transitions et animations du module (cascade)", () => {
+    const m = R.rechnen(PILE("hell", el("span", "tb-gespeichert")), { breite: 375, bewegung: "reduziert" });
+    expect(m.get("animation").wert).toMatch(/^none/);
+    const t = R.rechnen(PILE("hell", el("button", "tb-knopf")), { breite: 375, bewegung: "reduziert" });
+    expect(String((t.get("transition") || t.get("transition-duration") || {}).wert)).toMatch(/none|^0/);
+  });
+});

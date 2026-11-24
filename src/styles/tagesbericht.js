@@ -1,0 +1,338 @@
+// ============================================================
+//  24.11.2026 · TAGESBERICHT — LA FEUILLE DU MODULE (Stufe A, lot A9, SUIVI 1065n).
+//  Contrat : docs/tagesbericht/VERTRAG-STUFE-A.md §4 — les composants n'emploient QUE
+//  ces classes tb-*. Même discipline que styles/modulPremium.js : UNIQUEMENT des jetons
+//  (var(--…), color-mix) ; aucun hex, aucun rgba, aucun dégradé, aucun !important ;
+//  aucune position fixe ou collante, aucun z-index, aucun transform, aucun filtre ;
+//  aucun bloc d'impression (charte4b lit le retour d'impression de la maison).
+//  Les ombres passent par --sh-1 / --sh-2 : elles changent avec le thème.
+//
+//  L'ENTÊTE (ordre du propriétaire, n°1058) : le module annonce ses onglets à la bande du
+//  Ressort ; tb-kopf n'est qu'une LIGNE de titre discrète, jamais une scène.
+//
+//  LES COULEURS. Les 12 couleurs de registre (REGISTERFARBEN) et les 10 statuts
+//  (STATUS_KEYS) sont des VARIABLES LOCALES posées par leur classe :
+//    .tb-farbe-<key>  → --tb-farbe (trait, monogramme), --tb-farbe-fl (aplat pâle)
+//    .tb-status-<key> → --tb-st (encre), --tb-st-fl (aplat), --tb-st-rand (liseré)
+//  Chacune est un color-mix des jetons de statut de la maison (--st-info, --st-ok,
+//  --st-warn, --st-gefahr, --st-neutral, --akzent-tx, --tinte). Ces jetons s'inversent
+//  en sombre : le mélange suit le thème sans une ligne de plus. Contraste ≥ 4,5:1 de
+//  l'encre sur la surface et sur son aplat, clair ET sombre : mesuré au banc
+//  (src/modules/tagesbericht/__tests__/styles.test.js), sur la feuille construite.
+//
+//  LE BALISAGE ATTENDU (pour A4–A8) :
+//   · tb-monat : grille de 7 colonnes (8 si des cellules tb-kw-seite y sont) ; enfants
+//     directs = tb-monat-kopf (un par jour de semaine), tb-kw-seite, tb-monat-tag.
+//     Une <table class="tb-monat"> marche aussi.
+//   · tb-matrix / tb-teamkal : le CADRE qui défile ; tb-matrix-zeile / tb-teamkal-zeile
+//     = une rangée (<tr> ou bloc) ; la 1re cellule porte le nom.
+//   · tb-spiegel-balken : des <span> enfants portant tb-status-<key>, largeur en ligne en %.
+//   · tb-feld-text : le select de statut, les champs d'heure et les textareas (A4).
+//   · tb-matrix-zelle peut être un <button> (A6) : il est remis à zéro, le focus reste visible.
+//   · ajoutées après le contrat (demandes A4/A6) : tb-filter-liste, tb-hinweis--zukunft.
+//   · tb-kw-fortschritt : un <progress> ou un bloc dont l'enfant porte la largeur.
+//   · tb-reiter : la rangée d'onglets (boutons enfants) ; l'actif porte tb-reiter-aktiv.
+// ============================================================
+import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
+
+/** Un mélange : [espace, A, part de A en %, B]. A et B sont des jetons (sans « -- ») ou
+ *  un autre mélange. oklch garde la saturation (teintes franches), oklab les gris. */
+const mix = ([raum, a, p, b]) => (a === b || p === 100 ? farbe(a) : `color-mix(in ${raum},${farbe(a)} ${p}%,${farbe(b)})`);
+const farbe = (x) => (typeof x === "string" ? `var(--${x})` : mix(x));
+
+/** Les 12 couleurs de registre, en teintes de la maison. */
+export const TB_REGISTER_MISCHUNG = Object.freeze({
+  tuerkisblau: ["oklch", "st-info", 50, "st-ok"],
+  bernstein: ["oklch", "st-warn", 80, "akzent-tx"],
+  kupfer: ["oklch", "st-gefahr", 50, "st-warn"],
+  rubin: ["oklch", "st-gefahr", 90, "st-info"],
+  magenta: ["oklab", ["oklch", "st-gefahr", 48, "st-info"], 75, "tinte"],
+  amethyst: ["oklch", "st-info", 74, "st-gefahr"],
+  saphir: ["oklch", "st-info", 85, "tinte"],
+  smaragd: ["oklch", "st-ok", 85, "st-info"],
+  olivgruen: ["oklch", "st-warn", 50, "st-ok"],
+  himbeere: ["oklch", "st-gefahr", 68, "st-info"],
+  bronze: ["oklab", "akzent-tx", 70, "st-neutral"],
+  schiefer: ["oklab", "st-neutral", 75, "st-info"],
+});
+
+/** Les 10 statuts d'un jour : chacun sa teinte, aucune n'en double une autre. */
+export const TB_STATUS_MISCHUNG = Object.freeze({
+  buero: ["oklch", "st-info", 100, "st-info"],
+  einsatz: ["oklch", "st-warn", 60, "st-gefahr"],
+  aussendienst: ["oklch", "st-info", 50, "st-ok"],
+  bereitschaft: ["oklab", ["oklch", "st-gefahr", 48, "st-info"], 80, "tinte"],
+  schulung: ["oklch", "st-info", 74, "st-gefahr"],
+  homeoffice: ["oklab", "st-neutral", 55, "st-ok"],
+  urlaub: ["oklch", "st-ok", 100, "st-ok"],
+  krank: ["oklch", "st-gefahr", 100, "st-gefahr"],
+  frei: ["oklab", "st-neutral", 70, "tinte"],
+  feiertag: ["oklch", "akzent-tx", 100, "akzent-tx"],
+});
+/** La part de l'encre dans l'aplat : plus forte en sombre, pour que l'aplat se voie. */
+export const TB_FL_HELL = 14;
+export const TB_FL_DUNKEL = 22;
+
+const FARB_SEL = REGISTERFARBEN.map((f) => `.tb-farbe-${f.key}`);
+/** Un statut colore sa pastille ET la case du calendrier : les quatre statuts du
+ *  calendrier ont aussi leur modificateur tb-monat-tag--<statut>. */
+const KAL_STATUS = ["feiertag", "urlaub", "krank", "frei"];
+const statusSel = (k) => [`.tb-status-${k}`, ...(KAL_STATUS.includes(k) ? [`.tb-monat-tag--${k}`] : [])].join(",");
+const STATUS_SEL = STATUS_KEYS.map(statusSel).join(",");
+
+/** « .base.mod1,.base.mod2,… » : une liste à plat plutôt qu'un :is(), que le banc de cascade sait lire. */
+const mitStatus = (basis) => [...KAL_STATUS.map((k) => `${basis}.tb-monat-tag--${k}`), ...STATUS_KEYS.map((k) => `${basis}.tb-status-${k}`)].join(",");
+
+const FARB_CSS = REGISTERFARBEN.map((f) => `.tb-farbe-${f.key}{--tb-farbe:${mix(TB_REGISTER_MISCHUNG[f.key])}}`).join("\n");
+const STATUS_CSS = STATUS_KEYS.map((k) => `${statusSel(k)}{--tb-st:${mix(TB_STATUS_MISCHUNG[k])}}`).join("\n");
+
+export const TAGESBERICHT_CSS = `
+/* — 1 · Les couleurs locales : registre et statut — */
+${FARB_CSS}
+${FARB_SEL.join(",")}{--tb-farbe-fl:color-mix(in oklab,var(--tb-farbe) ${TB_FL_HELL}%,var(--flaeche));border-inline-start-color:var(--tb-farbe)}
+[data-theme=dark] :is(${FARB_SEL.join(",")}){--tb-farbe-fl:color-mix(in oklab,var(--tb-farbe) ${TB_FL_DUNKEL}%,var(--flaeche))}
+${STATUS_CSS}
+${STATUS_SEL}{--tb-st-fl:color-mix(in oklab,var(--tb-st) ${TB_FL_HELL}%,var(--flaeche));--tb-st-rand:color-mix(in oklab,var(--tb-st) 35%,var(--flaeche));background:var(--tb-st-fl);color:var(--tb-st);border-color:var(--tb-st-rand)}
+[data-theme=dark] :is(${STATUS_SEL}){--tb-st-fl:color-mix(in oklab,var(--tb-st) ${TB_FL_DUNKEL}%,var(--flaeche));--tb-st-rand:color-mix(in oklab,var(--tb-st) 45%,var(--flaeche))}
+/* une classe de statut seule sur un élément de texte = une pastille */
+:where(span,b,strong,small,em,mark,abbr,i):is(${STATUS_KEYS.map((k) => `.tb-status-${k}`).join(",")}){display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px 10px;border:1px solid var(--tb-st-rand);border-radius:999px;font-size:var(--fs-xs);font-weight:650;line-height:1.5;white-space:normal;overflow-wrap:break-word}
+
+/* — 2 · Le cadre du module — */
+.tb-modul{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0;max-width:100%;box-sizing:border-box;color:var(--tinte);font-size:var(--fs-md);line-height:1.5;overflow-wrap:break-word;hyphens:auto}
+.tb-modul :is(h1,h2,h3,h4,p){margin:0}
+.tb-modul button{font:inherit}
+
+/* L'entête : une ligne de titre, au gabarit des modules sous la bande du Ressort */
+.tb-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-4);min-width:0;padding:0 0 var(--sp-2);border-bottom:1px solid var(--linie)}
+.tb-kopf-titel{margin:0;font-size:var(--fs-xl);font-weight:650;line-height:1.3;letter-spacing:-.012em;color:var(--tinte);overflow-wrap:break-word;text-wrap:balance}
+.tb-kopf-unter{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.tb-leitsatz{margin:0;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);border-left:2px solid var(--akzent);font-size:var(--fs-sm);font-style:italic;line-height:1.5;color:var(--tx-body);text-wrap:pretty}
+
+/* Les onglets : soulignés d'or, ils passent à la ligne plutôt que de couper un libellé */
+.tb-reiter:not(button){display:flex;flex-wrap:wrap;gap:0 var(--sp-1);min-width:0;border-bottom:1px solid var(--linie)}
+.tb-reiter>button,button.tb-reiter{display:inline-flex;align-items:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:600;line-height:1.3;cursor:pointer;transition:color var(--tr-fix),border-color var(--tr-fix)}
+.tb-reiter>button:hover,button.tb-reiter:hover{color:var(--tinte)}
+.tb-reiter>button.tb-reiter-aktiv,.tb-reiter-aktiv,.tb-reiter>button[aria-selected=true]{color:var(--tinte);border-bottom-color:var(--akzent)}
+
+/* La barre d'outils et les boutons */
+.tb-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-knopf,.tb-knopf-prim{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-sm);font-weight:600;line-height:1.25;text-align:center;white-space:normal;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.tb-knopf:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie-stark));background:color-mix(in oklab,var(--akzent) 6%,var(--flaeche))}
+.tb-knopf-prim{border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font-weight:650;box-shadow:var(--sh-1)}
+.tb-knopf-prim:hover{background:color-mix(in oklab,var(--akzent) 88%,var(--akzent-tinte));border-color:color-mix(in oklab,var(--akzent) 88%,var(--akzent-tinte))}
+:is(.tb-knopf,.tb-knopf-prim):disabled{cursor:not-allowed;opacity:.6}
+.tb-modul :is(button,a,select,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* — 3 · La navigation de période — */
+.tb-navi{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-navi>:not(.tb-navi-pfeil):not(.tb-navi-heute){flex:1 1 10rem;min-width:0;font-size:var(--fs-lg);font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
+.tb-navi-pfeil{display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);flex:0 0 auto;padding:0;border:1px solid var(--linie-stark);border-radius:50%;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-lg);line-height:1;cursor:pointer;transition:border-color var(--tr-fix),background-color var(--tr-fix)}
+.tb-navi-pfeil:hover{border-color:var(--akzent);background:color-mix(in oklab,var(--akzent) 6%,var(--flaeche))}
+.tb-navi-heute{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--sp-4);border:1px solid color-mix(in oklab,var(--akzent) 55%,var(--linie));border-radius:999px;background:color-mix(in oklab,var(--akzent) 8%,var(--flaeche));color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:650;cursor:pointer}
+
+/* — 4 · L'année : douze mois en cartes — */
+.tb-jahr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:var(--sp-3)}
+.tb-jahr-monat{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:inherit;font:inherit;text-align:left;box-shadow:var(--sh-1);cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.tb-jahr-monat:hover{border-color:color-mix(in oklab,var(--akzent) 45%,var(--linie));box-shadow:var(--sh-2)}
+.tb-jahr-monat>:first-child{font-size:var(--fs-sm);font-weight:650;color:var(--tinte)}
+.tb-jahr-monat:has(.tb-jahr-zelle){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.tb-jahr-monat:has(.tb-jahr-zelle)>:not(.tb-jahr-zelle){grid-column:1/-1}
+.tb-jahr-zelle{display:grid;place-items:center;min-width:0;aspect-ratio:1;border-radius:6px;background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-3xs);font-variant-numeric:tabular-nums;line-height:1}
+
+/* — 5 · Le mois : la grille des jours, la colonne KW — */
+.tb-monat:not(table){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
+.tb-monat:not(table):has(>.tb-kw-seite){grid-template-columns:minmax(1.75rem,auto) repeat(7,minmax(0,1fr))}
+table.tb-monat{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+.tb-monat-kopf{padding:var(--sp-1) 0;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--tx-muted)}
+.tb-kw-seite{display:grid;place-items:center;min-height:var(--tap);padding:0 2px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.04em;color:var(--akzent-tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-monat-tag{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:2px;min-width:0;min-height:max(var(--tap),3.5rem);padding:6px;box-sizing:border-box;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:600;font-variant-numeric:tabular-nums;text-align:left;line-height:1.2;cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.tb-monat-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
+.tb-monat-tag--erfasst{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 8%,var(--flaeche))}
+.tb-monat-tag.tb-monat-tag--erfasst::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--st-ok)}
+.tb-monat-tag--offen{border-style:dashed;border-color:color-mix(in oklab,var(--st-warn) 60%,var(--flaeche))}
+.tb-monat-tag.tb-monat-tag--offen::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--st-warn)}
+.tb-monat-tag--we{background:var(--flaeche-tief);color:var(--tx-muted)}
+.tb-monat-tag--leer{border-color:transparent;background:transparent;color:var(--tx-muted);cursor:default;box-shadow:none}
+.tb-monat-tag--heute{border-color:var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent)}
+${mitStatus(".tb-monat-tag")}{background:var(--tb-st-fl);border-color:var(--tb-st-rand);color:var(--tb-st)}
+.tb-monat-tag.tb-monat-tag--heute{border-color:var(--akzent)}
+
+/* — 6 · La bande KW : sept jours, la progression, les heures — */
+.tb-kw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
+.tb-kw>:not(.tb-kw-tag){grid-column:1/-1}
+.tb-kw-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:max(var(--tap),3.75rem);padding:var(--sp-1) 2px;box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-xs);font-weight:600;font-variant-numeric:tabular-nums;text-align:center;line-height:1.2;cursor:pointer;transition:border-color var(--tr-fix)}
+.tb-kw-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
+.tb-kw-tag:is(.tb-reiter-aktiv,[aria-current],[aria-pressed=true],[aria-selected=true]){border-color:var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent)}
+progress.tb-kw-fortschritt{appearance:none;-webkit-appearance:none;display:block;width:100%;height:6px;border:0;border-radius:999px;background:var(--linie-weich);color:var(--akzent);overflow:hidden}
+progress.tb-kw-fortschritt::-webkit-progress-bar{background:var(--linie-weich);border-radius:999px}
+progress.tb-kw-fortschritt::-webkit-progress-value{background:var(--akzent);border-radius:999px}
+progress.tb-kw-fortschritt::-moz-progress-bar{background:var(--akzent);border-radius:999px}
+.tb-kw-fortschritt:not(progress){display:block;width:100%;height:6px;border-radius:999px;background:var(--linie-weich);overflow:hidden}
+.tb-kw-fortschritt:not(progress)>*{display:block;height:100%;max-width:100%;border-radius:inherit;background:var(--akzent);transition:width var(--tr-ein)}
+.tb-kw-stunden{font-size:var(--fs-sm);font-weight:650;color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* — 7 · Le jour : l'éditeur, les blocs de fonction, les cartes de tâche — */
+.tb-tag{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-tag-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-tag-kopf>:first-child{flex:1 1 12rem;min-width:0;font-size:var(--fs-lg);font-weight:650;color:var(--tinte)}
+.tb-tag-status{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-tag-zeit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;font-variant-numeric:tabular-nums}
+.tb-modul :is(.tb-tag-status,.tb-tag-zeit,.tb-stamm-form,.tb-werkzeug) :is(select,input:not([type=checkbox]):not([type=radio])){min-height:var(--tap);max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+.tb-tag-status>button{min-height:var(--tap);padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+.tb-tag-status>button:is(${STATUS_KEYS.map((k) => `.tb-status-${k}`).join(",")}){border-color:var(--tb-st-rand);background:var(--tb-st-fl);color:var(--tb-st)}
+.tb-tag-status>button:is([aria-pressed=true],[aria-checked=true],.tb-reiter-aktiv){box-shadow:inset 0 0 0 1px currentColor;font-weight:700}
+.tb-tag-stunden{display:inline-flex;align-items:center;min-height:2rem;padding:0 var(--sp-3);border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-funktion{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--tb-farbe,var(--akzent));border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-funktion-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0;font-size:var(--fs-md);font-weight:700;letter-spacing:-.005em;color:var(--tinte)}
+.tb-funktion-kopf>:not(:first-child){font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted)}
+.tb-funktion--vertretung{border-style:dashed;border-inline-start-style:solid;background:color-mix(in oklab,var(--st-info) 4%,var(--flaeche))}
+.tb-thema{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche-hoch)}
+[data-theme=dark] .tb-thema{border-color:var(--linie)}
+.tb-thema-kopf{display:flex;align-items:flex-start;gap:var(--sp-2);min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.4;color:var(--tinte);white-space:normal;overflow-wrap:break-word;text-wrap:pretty}
+.tb-thema-kopf>:not(.tb-thema-nr){flex:1 1 auto;min-width:0}
+.tb-thema-nr{display:inline-grid;place-items:center;flex:0 0 auto;min-width:1.6rem;height:1.6rem;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums}
+.tb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-feld-label{font-size:var(--fs-xs);font-weight:650;letter-spacing:.01em;color:var(--tx-body);overflow-wrap:break-word}
+.tb-feld-text{display:block;width:100%;min-height:var(--tap);max-width:100%;min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);line-height:1.5;font-variant-numeric:tabular-nums;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+textarea.tb-feld-text{min-height:5.5rem;resize:vertical;font-variant-numeric:normal}
+select.tb-feld-text{cursor:pointer}
+:is(.tb-tag-zeit,.tb-tag-status,.tb-werkzeug,.tb-tag-kopf)>.tb-feld-text,:is(.tb-tag-zeit,.tb-tag-status)>label>.tb-feld-text{display:inline-block;width:auto;flex:1 1 7.5rem}
+[data-theme=dark] .tb-feld-text{color-scheme:dark}
+.tb-feld-text:focus{border-color:var(--fokus)}
+.tb-feld-text:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.tb-feld-text:is([readonly],:disabled){background:var(--flaeche-tief);color:var(--tx-body);resize:none;cursor:default}
+:is(.tb-tag-zeit,.tb-tag-status)>label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
+.tb-feld-text::placeholder{color:var(--tx-muted)}
+.tb-hinweis{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);text-wrap:pretty}
+/* le jour futur, en lecture : un bandeau calme, couleur d'information */
+.tb-hinweis--zukunft{padding:var(--sp-2) var(--sp-3);border:1px solid color-mix(in oklab,var(--st-info) 30%,var(--flaeche));border-inline-start:3px solid var(--st-info);border-radius:10px;background:var(--st-info-fl);color:var(--st-info);font-size:var(--fs-sm);font-weight:600}
+.tb-fehler{margin:0;padding:var(--sp-2) var(--sp-3);border:1px solid color-mix(in oklab,var(--st-gefahr) 30%,var(--flaeche));border-inline-start:3px solid var(--st-gefahr);border-radius:10px;background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--fs-sm);font-weight:600;line-height:1.45}
+.tb-gespeichert{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px 10px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-size:var(--fs-xs);font-weight:650;animation:tb-auf var(--tr-ein) both}
+.tb-nachgetragen{display:inline-flex;align-items:center;padding:1px 8px;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-radius:999px;background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--fs-3xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+@keyframes tb-auf{from{opacity:0}to{opacity:1}}
+
+/* — 8 · Les tuiles — */
+.tb-kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:var(--sp-3);min-width:0}
+.tb-kachel{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-kachel-wert{font-size:var(--fs-3xl);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--tinte);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.tb-kachel-label{font-size:var(--fs-xs);font-weight:600;line-height:1.35;color:var(--tx-muted);overflow-wrap:break-word}
+
+/* — 9 · Les personnes : cartes au trait de registre, monogramme plein — */
+.tb-personen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--sp-3);min-width:0}
+.tb-person-karte{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--sp-1) var(--sp-3);min-width:0;min-height:var(--tap);padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--tb-farbe,var(--akzent));border-radius:var(--r-m);background:var(--flaeche);color:inherit;font:inherit;text-align:left;box-shadow:var(--sh-1);cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.tb-person-karte:hover{box-shadow:var(--sh-2)}
+.tb-person-karte>:not(.tb-monogramm):not(.tb-person-name):not(.tb-person-quote){grid-column:1/-1}
+.tb-monogramm{display:inline-grid;place-items:center;flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--tb-farbe,var(--st-neutral));color:var(--flaeche);font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+.tb-person-name{min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.3;color:var(--tinte);overflow-wrap:break-word}
+.tb-person-quote{font-size:var(--fs-lg);font-weight:700;color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* — 10 · Les matrices : le cadre défile, jamais la page ; carte de chaleur à l'or — */
+.tb-matrix{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);-webkit-overflow-scrolling:touch}
+table.tb-matrix{border-collapse:separate;border-spacing:0}
+.tb-matrix-zeile:not(tr){display:grid;grid-auto-flow:column;grid-template-columns:minmax(9rem,12rem);grid-auto-columns:minmax(3.25rem,1fr);width:max-content;min-width:100%}
+.tb-matrix-zeile{border-bottom:1px solid var(--linie-weich)}
+.tb-matrix-kopf{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+.tb-matrix-kopf:not(tr):not(thead){display:grid;grid-auto-flow:column;grid-template-columns:minmax(9rem,12rem);grid-auto-columns:minmax(3.25rem,1fr);width:max-content;min-width:100%;border-bottom:1px solid var(--linie)}
+.tb-matrix-kopf>*,:is(thead,tr).tb-matrix-kopf :is(th,td){padding:var(--sp-2);text-align:center;white-space:nowrap}
+/* posée sur un <button> : le bouton est remis à zéro ; la chaleur, plus bas, garde son fond (button.tb-heat-n, même poids, plus tard) */
+button.tb-matrix-zelle{margin:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;cursor:pointer;width:100%;appearance:none;-webkit-appearance:none}
+.tb-matrix-zelle:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.tb-matrix-zelle{min-width:3.25rem;min-height:var(--tap);padding:var(--sp-1) var(--sp-2);box-sizing:border-box;text-align:center;font-size:var(--fs-sm);font-weight:600;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.tb-matrix-zelle:not(td):not(th){display:grid;place-items:center}
+:is(td,th).tb-matrix-zelle{vertical-align:middle;height:var(--tap)}
+.tb-matrix-zeile>:first-child{min-width:9rem;padding:var(--sp-2) var(--sp-3);text-align:left;font-weight:650;white-space:normal;overflow-wrap:break-word}
+.tb-matrix-zeile:not(tr)>:first-child{display:flex;align-items:center;justify-content:flex-start}
+.tb-matrix-summe{font-weight:700;color:var(--tinte);background:var(--flaeche-tief);font-variant-numeric:tabular-nums}
+button.tb-heat-0,.tb-heat-0{background:var(--flaeche-tief);color:var(--tx-muted)}
+button.tb-heat-1,.tb-heat-1{background:color-mix(in oklab,var(--akzent) 20%,var(--flaeche));color:var(--tinte)}
+button.tb-heat-2,.tb-heat-2{background:color-mix(in oklab,var(--akzent) 42%,var(--flaeche));color:var(--tinte)}
+button.tb-heat-3,.tb-heat-3{background:color-mix(in oklab,var(--akzent) 70%,var(--flaeche));color:var(--akzent-tinte)}
+button.tb-heat-4,.tb-heat-4{background:var(--akzent);color:var(--akzent-tinte)}
+[data-theme=dark] .tb-heat-2{background:color-mix(in oklab,var(--akzent) 34%,var(--flaeche))}
+[data-theme=dark] .tb-heat-3{background:color-mix(in oklab,var(--akzent) 78%,var(--flaeche))}
+
+/* — 11 · Le miroir des statuts : barre empilée et légende — */
+.tb-spiegel{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;overflow-x:auto;box-sizing:border-box}
+.tb-spiegel-balken{display:flex;flex:0 0 auto;width:100%;min-width:12rem;height:14px;overflow:hidden;border-radius:999px;background:var(--linie-weich)}
+.tb-spiegel-balken>*{display:block;flex:0 0 auto;min-width:0;height:100%;padding:0;box-sizing:border-box;border:0;border-radius:0;background:var(--tb-st,var(--tb-farbe,var(--st-neutral)))}
+.tb-spiegel-balken>*+*{border-inline-start:2px solid var(--flaeche)}
+.tb-legende{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin:0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--tx-body)}
+.tb-legende>*{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-legende-punkt{display:inline-block;flex:0 0 auto;width:10px;height:10px;padding:0;border:0;border-radius:50%;background:var(--tb-st,var(--tb-farbe,var(--st-neutral)))}
+/* A7 : la légende reprend les modificateurs du calendrier */
+.tb-legende-punkt.tb-monat-tag--erfasst{background:var(--st-ok)}
+.tb-legende-punkt.tb-monat-tag--offen{background:transparent;border:1.5px dashed var(--st-warn)}
+.tb-legende-punkt.tb-monat-tag--we{background:var(--flaeche-tief);border:1px solid var(--linie-stark)}
+.tb-legende-punkt.tb-monat-tag--heute{background:transparent;box-shadow:inset 0 0 0 2px var(--akzent)}
+.tb-legende-punkt.tb-monat-tag--leer{background:transparent;border:1px solid var(--linie)}
+
+/* — 12 · Le calendrier d'équipe : une rangée par personne, le cadre défile — */
+.tb-teamkal{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);-webkit-overflow-scrolling:touch}
+table.tb-teamkal{border-collapse:separate;border-spacing:2px}
+.tb-teamkal-zeile:not(tr){display:grid;grid-auto-flow:column;grid-template-columns:minmax(9rem,12rem);grid-auto-columns:var(--tap);gap:2px;width:max-content;min-width:100%;padding:1px 0;border-bottom:1px solid var(--linie-weich)}
+.tb-teamkal-name:not(td):not(th){display:flex}
+.tb-teamkal-name{align-items:center;gap:var(--sp-2);min-width:9rem;min-height:var(--tap);padding:var(--sp-1) var(--sp-3);box-sizing:border-box;font-size:var(--fs-sm);font-weight:650;line-height:1.3;color:var(--tinte);white-space:normal;overflow-wrap:break-word}
+.tb-teamkal-zelle{min-width:var(--tap);min-height:var(--tap);padding:0;box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:8px;background:var(--flaeche);color:var(--tx-muted);font:inherit;font-size:var(--fs-3xs);font-weight:700;font-variant-numeric:tabular-nums}
+.tb-teamkal-zelle:not(td):not(th){display:grid;place-items:center}
+:is(td,th).tb-teamkal-zelle{vertical-align:middle;text-align:center;height:var(--tap)}
+.tb-teamkal-zelle.tb-monat-tag--erfasst{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 8%,var(--flaeche));color:var(--st-ok)}
+.tb-teamkal-zelle.tb-monat-tag--offen{border-color:color-mix(in oklab,var(--st-warn) 60%,var(--flaeche));color:var(--st-warn)}
+.tb-teamkal-zelle.tb-monat-tag--we{background:var(--flaeche-tief);color:var(--tx-muted)}
+${mitStatus(".tb-teamkal-zelle")}{border-color:var(--tb-st-rand);background:var(--tb-st-fl);color:var(--tb-st)}
+.tb-teamkal-zelle:is(button,[role=button]){cursor:pointer}
+.tb-teamkal-zelle:is(button,[role=button]):hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
+/* A7 : la rangée et les cases d'en-tête portent tb-monat-kopf ; les cases de jour, les modificateurs du mois */
+.tb-teamkal-zeile.tb-monat-kopf{padding:0;text-align:center}
+.tb-teamkal-zelle.tb-monat-kopf{min-height:2rem;border-color:transparent;background:transparent;color:var(--tx-muted);font-weight:700;line-height:1.2;white-space:normal}
+.tb-teamkal-zelle.tb-monat-tag--erfasst::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--st-ok)}
+.tb-teamkal-zelle.tb-monat-tag--offen{border-style:dashed}
+.tb-teamkal-zelle.tb-monat-tag--heute{border-color:var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent)}
+.tb-teamkal-zelle .tb-nachgetragen{padding:0;border:0;background:transparent;color:var(--st-warn);font-size:var(--fs-lg);letter-spacing:0;line-height:1}
+
+/* — 13 · Le référentiel (Stamm) — */
+.tb-stamm{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);min-width:0}
+@media(min-width:1024px){.tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,3fr) minmax(18rem,2fr);align-items:start}}
+/* la liste filtrée sous les tuiles (A6) */
+.tb-filter-liste{display:flex;flex-direction:column;min-width:0;max-width:100%;margin:0;padding:0;list-style:none;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
+.tb-filter-liste>*{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-3);min-width:0;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border-bottom:1px solid var(--linie-weich);font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:break-word}
+.tb-filter-liste>:last-child{border-bottom:0}
+.tb-filter-liste>:is(button,a){width:100%;border-top:0;border-right:0;border-left:0;background:transparent;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.tb-filter-liste>:is(button,a):hover{background:color-mix(in oklab,var(--akzent) 5%,var(--flaeche))}
+.tb-stamm-liste{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;list-style:none;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
+.tb-stamm-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border-bottom:1px solid var(--linie-weich);border-inline-start:3px solid var(--tb-farbe,transparent);font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:break-word}
+.tb-stamm-zeile:last-child{border-bottom:0}
+.tb-stamm-zeile>:first-child{flex:1 1 12rem;min-width:0;font-weight:600}
+.tb-stamm-zeile:is(button,[role=button]){width:100%;border-top:0;border-right:0;background:transparent;font:inherit;text-align:left;cursor:pointer}
+.tb-stamm-zeile:is(button,[role=button]):hover{background:color-mix(in oklab,var(--akzent) 5%,var(--flaeche))}
+.tb-stamm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-stamm-form label{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;font-size:var(--fs-xs);font-weight:650;color:var(--tx-body)}
+.tb-stamm-form :is(input,select,textarea){width:100%}
+.tb-stamm-form :is(input[type=checkbox],input[type=radio]){width:auto;accent-color:var(--akzent)}
+.tb-stamm-form>:is(.tb-werkzeug,.tb-fehler,.tb-hinweis,button){grid-column:1/-1}
+
+/* — 14 · Le téléphone d'abord (390 / 360 px) — */
+@media(max-width:640px){
+  .tb-modul{gap:var(--sp-3)}
+  .tb-kopf-titel{font-size:var(--fs-lg)}
+  .tb-monat:not(table){gap:3px}
+  .tb-monat-tag{padding:4px;border-radius:8px;font-size:var(--fs-xs)}
+  .tb-monat-tag.tb-monat-tag--erfasst::after,.tb-monat-tag.tb-monat-tag--offen::after{top:5px;right:5px;width:6px;height:6px}
+  .tb-kw{gap:3px}
+  .tb-kw-tag{border-radius:10px;font-size:var(--fs-3xs)}
+  .tb-tag-kopf,.tb-funktion{padding:var(--sp-3)}
+  .tb-thema{padding:var(--sp-3)}
+  .tb-kachel-reihe{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .tb-kachel{padding:var(--sp-3)}
+  .tb-kachel-wert{font-size:var(--fs-2xl)}
+  .tb-matrix-zeile:not(tr),.tb-matrix-kopf:not(tr):not(thead),.tb-teamkal-zeile:not(tr){grid-template-columns:minmax(7.5rem,9rem)}
+  .tb-matrix-zeile>:first-child,.tb-teamkal-name{min-width:7.5rem}
+  .tb-stamm-form{padding:var(--sp-3)}
+  .tb-werkzeug>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
+/* — 15 · Le mouvement s'arrête quand on le demande — */
+@media(prefers-reduced-motion:reduce){
+  .tb-modul,.tb-modul *,.tb-modul *::after{transition:none;animation:none}
+  .tb-gespeichert{animation:none}
+}
+`;
