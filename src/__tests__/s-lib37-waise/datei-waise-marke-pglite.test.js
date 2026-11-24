@@ -236,9 +236,10 @@ describe("A2' · droits sur les fonctions, greffe, ETAT-CIBLE", () => {
     expect(d.split("app_state_datei_waise_urteil").length - 1).toBe(1);
     expect(d.indexOf("app_state_datei_waise_urteil")).toBeLessThan(d.indexOf("app_state_lese_rest_urteil"));
   });
-  it("⑧ ETAT-CIBLE.json porte la clé read_from, AUS en prod et staging", () => {
+  // « prod » = constat de la carte prod réelle (ETAT-CIBLE régénéré 24.11) : allumée par la pose groupée V5.g du 16.11 (bus f45eb57f3b, travail/M4/pose/logs/V5/prod-apres-M6.json). « staging » = monde neuf (banc t12) : AUS.
+  it("⑧ ETAT-CIBLE.json porte la clé read_from : \"ein\" en prod (constat, V5.g), AUS au staging (monde neuf)", () => {
     const c = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs/schalter/ETAT-CIBLE.json"), "utf8"));
     const e = c.eintraege.find((x) => x.quelle === "read_from" && x.cle === "app_state.datei_waise_eng");
-    expect(e).toMatchObject({ prod: null, staging: null, valeur_ein: "ein", migration: MIG });
+    expect(e).toMatchObject({ prod: "ein", staging: null, valeur_ein: "ein", migration: MIG });
   });
 });

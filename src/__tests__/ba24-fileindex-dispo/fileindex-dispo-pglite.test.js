@@ -297,12 +297,13 @@ describe("FILEINDEX-DISPO ⑥ greffes et garde", () => {
 });
 
 describe("FILEINDEX-DISPO ⑦ ETAT-CIBLE", () => {
-  it("l'interrupteur est déclaré, AUS en prod et staging", () => {
+  // « prod » = constat de la carte prod réelle (ETAT-CIBLE régénéré 24.11) : allumée par la pose groupée V5.g du 16.11 (bus f45eb57f3b, travail/M4/pose/logs/V5/prod-apres-M6.json). « staging » = monde neuf (banc t12) : AUS.
+  it("l'interrupteur est déclaré : \"ein\" en prod (constat, V5.g), AUS au staging (monde neuf)", () => {
     const j = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs/schalter/ETAT-CIBLE.json"), "utf8"));
     const liste = Array.isArray(j) ? j : Object.values(j).find(Array.isArray);
     const e = liste.find((x) => x.cle === FDI);
     expect(e).toBeTruthy();
-    expect(e).toMatchObject({ quelle: "read_from", prod: null, staging: null, valeur_ein: "ein", migration: MIG });
+    expect(e).toMatchObject({ quelle: "read_from", prod: "ein", staging: null, valeur_ein: "ein", migration: MIG });
     expect(fs.existsSync(path.join(process.cwd(), e.fiche))).toBe(true);
   });
 });
