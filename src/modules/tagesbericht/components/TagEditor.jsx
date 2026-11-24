@@ -23,15 +23,17 @@
 //     dernier champ touché).
 //   · Une heure incomplète (Von sans Bis, Bis avant Von) ne part pas d'elle-même : le champ le dit.
 //
-//  nurLesen (la GF) : aucun champ éditable, aucun bouton, aucun envoi.
+//  nurLesen (la GF) : aucun champ éditable, aucun bouton, aucun envoi. Un jour FUTUR (datum > aujourd'hui,
+//  jour de Berlin : heuteIso de lib/dates.js) est toujours en lecture : la planification s'écrit dans
+//  « Geplant » du jour même, et le serveur refuserait la date (22023).
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
-import { formatFuer } from "../../../lib/dates.js";
+import { formatFuer, heuteIso } from "../../../lib/dates.js";
 import { STATUS, FELDER, statusLabel } from "../konstanten.js";
 import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
-import { useTagSpeichern } from "../hooks.js";
+import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
 import ThemaKarte from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
 
@@ -101,7 +103,8 @@ function ergebnisLesen(res, err) {
   return tag ? { tag } : { fehler: "", code: "" };
 }
 
-/** La fonction d'écriture de useTagSpeichern(), qu'il rende une fonction ou un objet. */
+/** La fonction d'écriture de useTagSpeichern() : { speichern, laeuft, fehler, zuruecksetzen } (A3) ; les autres
+ *  formes (une fonction, tagSchreiben, mutateAsync) restent lues par tolérance. */
 function schreiberAus(sp) {
   if (typeof sp === "function") return sp;
   if (!sp || typeof sp !== "object") return null;
@@ -118,7 +121,9 @@ function langesDatum(datum) {
 
 const sicher = (f, ersatz) => { try { const v = f(); return v == null ? ersatz : v; } catch { return ersatz; } };
 
-export default function TagEditor({ bericht, datum, nurLesen = false, onGespeichert, onNeuLaden }) {
+export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden }) {
+  const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heuteIso();
+  const nurLesen = !!nurLesenProp || zukunft;
   const eigen = useId();
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
@@ -227,8 +232,8 @@ export default function TagEditor({ bericht, datum, nurLesen = false, onGespeich
 
   const neuLaden = () => {
     if (typeof onNeuLaden === "function") onNeuLaden(datum);
-    else if (speicher && typeof speicher.neuLaden === "function") speicher.neuLaden(datum);
-    else if (typeof window !== "undefined" && window.location) window.location.reload();
+    else if (typeof tagesberichtNeuLaden === "function") tagesberichtNeuLaden();   // relecture du module (hooks.js, A3)
+    if (speicher && typeof speicher.zuruecksetzen === "function") speicher.zuruecksetzen();
   };
 
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
@@ -302,6 +307,8 @@ export default function TagEditor({ bericht, datum, nurLesen = false, onGespeich
           </span>
         ) : null}
       </header>
+
+      {zukunft ? <p className="tb-hinweis" data-anker="tagesbericht.zukunft">{tt("Zukünftiger Tag — Planung bitte unter „Geplant“ am heutigen Tag")}</p> : null}
 
       {bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
 

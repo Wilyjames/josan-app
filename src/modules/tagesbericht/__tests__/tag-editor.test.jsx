@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const D = vi.hoisted(() => ({ schreib: null, hookAufrufe: 0 }));
+const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null }));
 
 vi.mock("../logic.js", () => {
   const gilt = (x, tag) => x.gueltig_ab <= tag && (!x.gueltig_bis || tag <= x.gueltig_bis);
@@ -37,7 +37,9 @@ vi.mock("../logic.js", () => {
   };
 });
 vi.mock("../hooks.js", () => ({
-  useTagSpeichern: () => { D.hookAufrufe += 1; return { speichern: (...a) => D.schreib(...a) }; },
+  // le contrat RÉEL d'A3 : { speichern, laeuft, fehler, zuruecksetzen } ; speichern rend le Tag ou { fehler, code }, ne lève jamais
+  useTagSpeichern: () => ({ speichern: (...a) => D.schreib(...a), laeuft: false, fehler: null, zuruecksetzen: (...a) => D.zuruecksetzen(...a) }),
+  tagesberichtNeuLaden: (...a) => D.neuLaden(...a),
 }));
 
 const T1 = "00000000-0000-4000-8000-000000000001", T2 = "00000000-0000-4000-8000-000000000002";
@@ -65,6 +67,8 @@ function demoBericht(tage) {
     vertretung_aktiv: [{ funktion_id: "verwaltung", datum: MO }],
   };
 }
+const HEUTE = new Date("2026-11-24T10:00:00Z");   // mardi 24.11.2026, jour de Berlin
+const MI = "2026-11-25";                          // demain : un jour futur
 const gespeichert = (datum, version, extra = {}) => ({ datum, status: null, von: null, bis: null, version, nachgetragen: false, geaendert_am: "2026-11-24T10:00:00Z", eintraege: [], ...extra });
 
 // ① ------------------------------------------------------------------------------------------------
@@ -73,6 +77,17 @@ describe("① rendu réel (react-dom/server)", async () => {
   const { renderToStaticMarkup } = await import("react-dom/server");
   const { default: TagEditor } = await import("../components/TagEditor.jsx");
   const html = (b, datum, nurLesen = false) => renderToStaticMarkup(<TagEditor bericht={b} datum={datum} nurLesen={nurLesen} onGespeichert={() => {}} />);
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(HEUTE); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("jour futur : lecture forcée (aucun champ, aucun bouton) et le hinweis « Zukünftiger Tag »", () => {
+    const h = html(demoBericht(), MI);
+    expect(h).toContain("Zukünftiger Tag — Planung bitte unter „Geplant“ am heutigen Tag");
+    expect(h).not.toMatch(/<(textarea|input|select|button)\b/);
+    expect(h).toContain("Tankkarten prüfen");
+    expect(html(demoBericht(), DI)).not.toContain("Zukünftiger Tag");   // aujourd'hui reste éditable
+    expect(html(demoBericht(), DI)).toContain("<textarea");
+  });
 
   it("en-tête : date longue allemande, KW, statut (10 + vide), Von/Bis, heures, aria-live", () => {
     const h = html(demoBericht(), MO);
@@ -161,8 +176,8 @@ describe("② comportement (miniHooks)", async () => {
 
   let onGespeichert, onNeuLaden;
   beforeEach(() => {
-    zuruecksetzen(); vi.useFakeTimers();
-    onGespeichert = vi.fn(); onNeuLaden = vi.fn();
+    zuruecksetzen(); vi.useFakeTimers(); vi.setSystemTime(HEUTE);
+    onGespeichert = vi.fn(); onNeuLaden = vi.fn(); D.neuLaden = vi.fn(); D.zuruecksetzen = vi.fn();
     D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, (version || 0) + 1));
   });
   afterEach(() => { vi.useRealTimers(); });
@@ -285,7 +300,7 @@ describe("② comportement (miniHooks)", async () => {
   });
 
   it("22023 : le message du serveur, tel quel, sous le champ touché (texte) ou sous l'heure", async () => {
-    D.schreib = vi.fn(async () => { const f = new Error("erledigt: höchstens 4000 Zeichen"); f.code = "22023"; throw f; });
+    D.schreib = vi.fn(async () => ({ fehler: "erledigt: höchstens 4000 Zeichen", code: "22023" }));
     const e = el(demoBericht(), MO);
     let b = await rendern(e, R);
     tippen(feld(b, T2, "erledigt"), "x"); await rendern(e, R, 1);
@@ -306,6 +321,30 @@ describe("② comportement (miniHooks)", async () => {
     expect(bis.props["aria-invalid"]).toBe("true");
     expect(text(finden(b, "id", bis.props.id + "-fehler")[0])).toBe("Bis muss nach Von liegen");
     expect(feld(b, T2, "erledigt").props["aria-invalid"]).toBeUndefined();
+  });
+
+  it("« Neu laden » sans prop onNeuLaden : tagesberichtNeuLaden() (relecture du module), jamais de rechargement de page", async () => {
+    D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
+    const e = <TagEditor bericht={demoBericht()} datum={MO} onGespeichert={onGespeichert} />;
+    let b = await rendern(e, R);
+    tippen(feld(b, T1, "geplant"), "x"); await rendern(e, R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    b = await rendern(e, R, 1);
+    knopf(b, "Neu laden").props.onClick();
+    expect(D.neuLaden).toHaveBeenCalledTimes(1);
+    expect(D.zuruecksetzen).toHaveBeenCalledTimes(1);
+    const q = readFileSync(fileURLToPath(new URL("../components/TagEditor.jsx", import.meta.url)), "utf8");
+    expect(q).not.toMatch(/location\.reload/);
+  });
+
+  it("jour futur : même avec nurLesen=false, rien à saisir, Ctrl+S sans effet, aucun envoi", async () => {
+    const e = el(demoBericht(), MI);
+    const b = await rendern(e, R);
+    expect(alle(b, (n) => ["textarea", "input", "select", "button"].includes(n.type))).toHaveLength(0);
+    expect(finden(b, "data-anker", "tagesbericht.zukunft")).toHaveLength(1);
+    expect(alle(b, (n) => n.type === "section" && n.props.className === "tb-tag")[0].props.onKeyDown).toBeUndefined();
+    vi.advanceTimersByTime(5000); await ruhe();
+    expect(D.schreib).not.toHaveBeenCalled();
   });
 
   it("Ctrl+S enregistre tout de suite, sans attendre la pause", async () => {
