@@ -1,0 +1,252 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mein Tagesbericht · Vertretung</title><style>/* T9 · maquettes jetables. Jetons = ceux de la maison (src/styles.js:9399-9467, src/styles/tokens.js:6-25).
+   Ici le sombre suit prefers-color-scheme (capture Playwright) ; dans l'app c'est [data-theme=dark]. */
+:root{
+ --grund:#F6F4EE;--flaeche:#FFFFFF;--flaeche-hoch:#FFFFFF;--flaeche-tief:#EEEAE1;
+ --tinte:#1C2027;--tx-body:#45505F;--tx-muted:#5F6672;--linie:#E6E1D6;--linie-stark:#D8CDB8;
+ --akzent:#C9A44C;--akzent-weich:#F8EFD8;--akzent-tx:#6F5926;--akzent-tinte:#221A08;--fokus:#8A6A1F;
+ --st-ok:#2A6B45;--st-ok-fl:#E6F1EA;--st-warn:#7A5A12;--st-warn-fl:#F8EFD8;--st-gefahr:#8E2A2A;--st-gefahr-fl:#F5E5E3;
+ --st-info:#2E5C8A;--st-info-fl:#E7EEF6;--st-neutral:#5F6672;--st-neutral-fl:#EEEAE1;
+ --navy:#1B2537;--navy2:#243049;--nacht-gold:#C9A55C;--nacht-elfenbein:#F6F0E0;--nacht-dunst:#B9C2D0;
+ --sh-1:0 1px 2px rgba(26,39,56,.05);--sh-2:0 1px 2px rgba(26,39,56,.04),0 8px 24px rgba(26,39,56,.07);
+ --r-s:10px;--r-m:14px;--r-l:20px;--r-voll:999px;--tap:44px;
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+ --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+ --grund:#141922;--flaeche:#1B222D;--flaeche-hoch:#232C39;--flaeche-tief:#161C26;
+ --tinte:#E4EAF2;--tx-body:#A4AFBE;--tx-muted:#9AA4B2;--linie:#28323F;--linie-stark:#3A4656;
+ --akzent:#D4BC85;--akzent-weich:#26221A;--akzent-tx:#D4BC85;--fokus:#D4BC85;
+ --st-ok:#8FD19E;--st-ok-fl:#16261A;--st-warn:#D9A05B;--st-warn-fl:#2E2213;--st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;
+ --st-info:#9CC0EA;--st-info-fl:#16212E;--st-neutral:#9AA4B2;--st-neutral-fl:#232D3A;
+ --navy:#10151D;--navy2:#1A2230;
+ --sh-1:0 1px 2px rgba(0,0,0,.28);--sh-2:0 1px 2px rgba(0,0,0,.30),0 8px 22px rgba(0,0,0,.34);
+ color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font:400 15px/1.45 var(--jf);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.seite{max-width:1240px;margin:0 auto;padding:12px 16px 120px}
+.mocklabel{font-size:12px;color:var(--tx-muted);margin:0 0 8px}
+
+/* ---- la bande du Ressort, forme COMPACTE (gemeinsam/ZentraleBand, kopfPremium.js:72-74) ---- */
+.band{background:var(--navy);border-radius:var(--r-l);padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border:1px solid rgba(201,165,92,.30)}
+.band-kopf{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
+.band-ic{width:40px;height:40px;flex:0 0 40px;border-radius:var(--r-s);display:grid;place-items:center;background:rgba(201,165,92,.12);border:1px solid rgba(201,165,92,.5);color:var(--nacht-gold)}
+.band-ueber{color:var(--nacht-gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.band-titel{color:var(--nacht-elfenbein);font-size:17px;font-weight:700;letter-spacing:-.01em}
+.band-satz{color:var(--nacht-dunst);font-size:12px}
+.band-glieder{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;justify-content:flex-end}
+.glied{min-height:var(--tap);min-width:var(--tap);padding:0 14px;border-radius:var(--r-m);border:1px solid rgba(201,165,92,.28);background:rgba(246,240,224,.05);color:var(--nacht-elfenbein);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.glied.an{background:linear-gradient(135deg,#D9B36A 0%,#C9A44C 55%,#B8913F 100%);color:#221A08;border-color:rgba(201,165,92,.9)}
+.glied .zahl{min-width:22px;height:22px;border-radius:11px;background:#F2B8B8;color:#3A0D0D;font-size:12px;display:inline-grid;place-items:center;padding:0 6px}
+.glied .neu{font-size:10px;font-weight:700;letter-spacing:.08em;color:#221A08;background:var(--nacht-gold);border-radius:6px;padding:1px 5px}
+.glied.an .neu{background:#221A08;color:#F6F0E0}
+@media (max-width:560px){.band-glieder{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.band-glieder.f5{grid-template-columns:repeat(3,1fr)}.glied{justify-content:center;padding:0 6px}}
+
+/* ---- briques ---- */
+.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m);box-shadow:var(--sh-1)}
+.leise{color:var(--tx-muted);font-size:13px}
+.zeile{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.knopf{min-height:var(--tap);min-width:var(--tap);padding:0 14px;border-radius:13px;border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tinte);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.knopf.prim{background:linear-gradient(135deg,#D9B36A 0%,#C9A44C 55%,#B8913F 100%);border-color:#B8913F;color:#221A08}
+.knopf.leer{background:transparent;border-color:transparent;color:var(--akzent-tx)}
+.knopf.klein{font-size:13px}
+.pille{display:inline-flex;align-items:center;gap:4px;border-radius:var(--r-voll);padding:2px 10px;font-size:12px;font-weight:650;white-space:nowrap}
+.p-ok{background:var(--st-ok-fl);color:var(--st-ok)}.p-warn{background:var(--st-warn-fl);color:var(--st-warn)}
+.p-gef{background:var(--st-gefahr-fl);color:var(--st-gefahr)}.p-info{background:var(--st-info-fl);color:var(--st-info)}
+.p-neu{background:var(--st-neutral-fl);color:var(--st-neutral)}.p-gold{background:var(--akzent-weich);color:var(--akzent-tx)}
+.etappe{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px dashed var(--akzent-tx);color:var(--akzent-tx);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.leitsatz{font-size:13px;color:var(--tx-muted);font-style:italic;margin:10px 2px 12px}
+
+/* navigation de période */
+.navi{display:flex;align-items:center;gap:6px;margin:12px 0}
+.navi .titel{flex:1;text-align:center;font-weight:700;font-size:16px}
+.navi .titel small{display:block;font-weight:500;color:var(--tx-muted);font-size:12px}
+
+/* bande KW (7 jours) */
+.kwband{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 12px}
+.kwtag{min-height:52px;border-radius:12px;border:1px solid var(--linie);background:var(--flaeche);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--tx-body);padding:2px}
+.kwtag b{font-size:15px;color:var(--tinte)}
+.kwtag .pkt{width:8px;height:8px;border-radius:4px;margin-top:3px;background:var(--linie-stark)}
+.kwtag.ok .pkt{background:var(--st-ok)}.kwtag.offen .pkt{background:var(--st-gefahr)}.kwtag.we{background:var(--flaeche-tief)}
+.kwtag.heute{border:2px solid var(--akzent);background:var(--akzent-weich)}
+.kwtag.v{box-shadow:inset 0 -3px 0 var(--st-info)}
+
+/* saisie */
+.abschnitt{padding:14px;margin-bottom:12px}
+.abschnitt h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:var(--tap);padding:0 14px;border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);font-weight:600;font-size:14px;color:var(--tinte)}
+.chip[aria-checked=true]{background:var(--akzent);border-color:var(--akzent);color:#221A08}
+.zeit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zeitfeld{min-height:var(--tap);min-width:84px;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);font-size:17px;font-weight:700;padding:0 12px}
+.stunden{font-weight:700;color:var(--akzent-tx)}
+.fortschritt{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.balken{flex:1;height:8px;border-radius:4px;background:var(--flaeche-tief);overflow:hidden}
+.balken i{display:block;height:100%;background:var(--st-ok);border-radius:4px}
+.funktion{margin-bottom:12px;overflow:hidden}
+.funktion-kopf{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--linie)}
+.funktion-kopf h3{font-size:15px;flex:1}
+.farbe{width:6px;align-self:stretch;border-radius:3px;background:#2F7F86}
+.farbe.kupfer{background:#A8612F}.farbe.saphir{background:#2E5C8A}
+.thema{border-bottom:1px solid var(--linie)}
+.thema:last-child{border-bottom:0}
+.thema-zeile{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 14px;background:none;border:0;text-align:left}
+.nr{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:grid;place-items:center;background:var(--flaeche-tief);font-size:13px;font-weight:700;color:var(--tx-body)}
+.thema.voll .nr{background:var(--st-ok-fl);color:var(--st-ok)}
+.thema-text{flex:1;min-width:0}
+.thema-text b{display:block;font-size:15px}
+.thema-text span{display:block;font-size:13px;color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thema-offen{padding:0 14px 14px}
+.feld{margin-top:10px}
+.feld label{display:block;font-size:13px;font-weight:650;color:var(--tx-body);margin-bottom:4px}
+.feld textarea{width:100%;min-height:72px;border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);padding:10px 12px;font-size:16px;line-height:1.4;resize:vertical}
+.feld textarea:focus{border-color:var(--akzent)}
+.vorschlag{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.vorschlag .knopf{min-height:var(--tap);font-size:13px;font-weight:600;border-style:dashed}
+
+/* barre basse collante */
+.fuss{position:fixed;left:0;right:0;bottom:0;background:var(--flaeche-hoch);border-top:1px solid var(--linie);box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.fuss-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.fuss .stand{flex:1;font-size:13px;color:var(--tx-body)}
+.fuss .stand b{color:var(--st-ok)}
+
+/* hinweis vertretung */
+.vertritt{border-left:4px solid var(--st-info);background:var(--st-info-fl);border-radius:var(--r-m);padding:12px 14px;margin-bottom:12px;color:var(--tinte)}
+.vertritt b{color:var(--st-info)}
+.vertritt p{font-size:14px;margin-top:4px;color:var(--tinte)}
+.funktion.vert{border:1px dashed var(--st-info)}
+.funktion.vert .funktion-kopf{background:var(--st-info-fl)}
+
+/* deux colonnes au bureau */
+.raster{display:grid;gap:16px}
+@media (min-width:980px){.raster{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.raster.gf{grid-template-columns:minmax(0,1fr) 440px}.seite{padding:20px 32px 120px}.nur-mobil{display:none!important}}
+@media (max-width:979px){.nur-desk{display:none!important}}
+.seitenleiste>*{margin-bottom:12px}
+
+/* cockpit GF */
+.kacheln{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media (min-width:980px){.kacheln{grid-template-columns:repeat(4,1fr)}}
+.kachel{padding:12px 14px;min-height:var(--tap);text-align:left;border:1px solid var(--linie);background:var(--flaeche);border-radius:var(--r-m)}
+.kachel .w{font-size:26px;font-weight:300;letter-spacing:-.02em;display:block}
+.kachel .l{font-size:12px;color:var(--tx-muted)}
+.kachel.alarm .w{color:var(--st-gefahr);font-weight:500}
+.personen{display:grid;gap:10px}
+@media (min-width:700px){.personen{grid-template-columns:repeat(2,1fr)}}
+.person{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;text-align:left;width:100%;border:1px solid var(--linie);background:var(--flaeche);border-radius:var(--r-m);min-height:var(--tap)}
+.person.aktiv{border:2px solid var(--akzent)}
+.mono{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;background:#2E5C8A}
+.mono.k{background:#8C4A1E}.mono.s{background:#2A6B45}.mono.a{background:#5B3E7A}.mono.t{background:#1F6670}.mono.r{background:#8E2A2A}
+.person .name{font-weight:700}
+.person .fk{font-size:13px;color:var(--tx-muted)}
+.person .rechts{margin-left:auto;text-align:right;font-size:13px}
+.ring{font-size:18px;font-weight:600}
+.faden{padding:0;overflow:hidden}
+.faden-kopf{padding:12px 14px;border-bottom:1px solid var(--linie)}
+.faden-kopf h2{font-size:16px}
+.zitat{margin:12px 14px;padding:10px 12px;border-left:3px solid var(--akzent);background:var(--akzent-weich);border-radius:0 10px 10px 0;font-size:14px}
+.zitat small{display:block;color:var(--akzent-tx);font-weight:650;font-size:12px;margin-bottom:2px}
+.msg{margin:10px 14px;max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px}
+.msg .wer{font-size:12px;font-weight:700;color:var(--tx-muted);margin-bottom:2px}
+.msg.gf{background:var(--flaeche-tief)}
+.msg.ich{margin-left:auto;background:var(--st-info-fl)}
+.eingabe{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--linie);flex-wrap:wrap}
+.eingabe textarea{flex:1 1 220px;min-height:var(--tap);border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);padding:10px 12px;font-size:16px}
+.tabelle{width:100%;border-collapse:collapse;font-size:14px}
+.tabelle th{text-align:left;font-size:12px;color:var(--tx-muted);font-weight:650;padding:8px 10px;border-bottom:1px solid var(--linie)}
+.tabelle td{padding:8px 10px;border-bottom:1px solid var(--linie);vertical-align:middle}
+
+/* réserve KW */
+.signal{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:14px;border-bottom:1px solid var(--linie)}
+.signal:last-child{border-bottom:0}
+.signal .quelle{grid-row:span 2}
+.signal .aktionen{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.signal .titel{font-weight:650}
+.q{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--flaeche-tief);color:var(--tx-body)}
+.last{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;padding:8px 14px;font-size:14px}
+.last .balken i{background:var(--akzent)}
+.last .balken i.zuviel{background:var(--st-gefahr)}
+
+/* référentiel admin */
+.zeitachse{position:relative;margin:10px 14px 14px;padding-left:18px;border-left:2px solid var(--linie-stark)}
+.zeitachse li{list-style:none;margin:0 0 12px;position:relative}
+.zeitachse li::before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:6px;background:var(--flaeche);border:2px solid var(--akzent)}
+.zeitachse li.jetzt::before{background:var(--akzent)}
+.form{display:grid;gap:10px;padding:14px}
+.form label{font-size:13px;font-weight:650;color:var(--tx-body);display:block;margin-bottom:4px}
+.form select,.form input,.form textarea{width:100%;min-height:var(--tap);border-radius:12px;border:1px solid var(--linie-stark);background:var(--flaeche);padding:0 12px;font-size:16px}
+.form textarea{padding:10px 12px;min-height:72px}
+@media (min-width:980px){.form.zwei{grid-template-columns:1fr 1fr}.form .breit{grid-column:1/-1}}
+.liste-btn{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 14px;border:0;border-bottom:1px solid var(--linie);background:none;text-align:left}
+.liste-btn[aria-current=true]{background:var(--akzent-weich)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.raster>*{min-width:0}
+::placeholder{color:var(--tx-muted);opacity:1}
+/* barre basse : sticky (même effet au téléphone ; dans une capture pleine page, elle reste en bas) */
+.fuss{position:sticky;margin:12px -16px -120px}
+@media (min-width:980px){.fuss{margin:12px -32px -120px}}
+.ring{white-space:nowrap}
+</style></head><body><div class="seite"><!--title: Mein Tagesbericht · Vertretung-->
+<header class="band" aria-label="Ressort">
+ <div class="band-kopf"><span class="band-ic" aria-hidden="true">✎</span>
+  <div><p class="band-ueber">Büro · Tagesbericht</p><h1 class="band-titel">Mein Tagesbericht</h1><p class="band-satz">Buchhaltung · Disposition Süd (Vertretung)</p></div></div>
+ <nav class="band-glieder" aria-label="Ansicht">
+  <button class="glied">Jahr</button><button class="glied">Monat</button><button class="glied">KW</button><button class="glied an" aria-current="page">Tag</button>
+ </nav>
+</header>
+<div class="raster">
+<main>
+ <div class="navi">
+  <button class="knopf" aria-label="Vorheriger Tag">◀</button>
+  <p class="titel">Mittwoch, 25. November<small>KW 48 · Heute</small></p>
+  <button class="knopf" aria-label="Nächster Tag">▶</button>
+ </div>
+ <div class="vertritt" role="note">
+  <b>Funktion zu vertreten: Disposition Süd</b>
+  <p>Heute und morgen (25.–26.11.). Die Themen der Funktion stehen unten, nach Ihren eigenen.</p>
+ </div>
+ <div class="kwband" aria-label="KW 48 — blau unterstrichen: Vertretungstag">
+  <button class="kwtag ok">Mo<b>23</b><span class="pkt"></span></button>
+  <button class="kwtag ok">Di<b>24</b><span class="pkt"></span></button>
+  <button class="kwtag heute v" aria-current="date">Mi<b>25</b><span class="pkt"></span></button>
+  <button class="kwtag v">Do<b>26</b><span class="pkt"></span></button>
+  <button class="kwtag">Fr<b>27</b><span class="pkt"></span></button>
+  <button class="kwtag we">Sa<b>28</b><span class="pkt"></span></button>
+  <button class="kwtag we">So<b>29</b><span class="pkt"></span></button>
+ </div>
+ <section class="karte abschnitt"><h2>Status · Zeit</h2>
+  <div class="zeile"><span class="pille p-gold">Büro</span><span class="leise">09:00–17:30 · 8,5 h</span><button class="knopf leer klein">Ändern</button></div>
+ </section>
+ <section class="karte funktion" aria-labelledby="f1">
+  <div class="funktion-kopf"><span class="farbe saphir" aria-hidden="true"></span><h3 id="f1">Buchhaltung</h3><span class="pille p-ok">2/2</span></div>
+  <div class="thema voll"><button class="thema-zeile"><span class="nr">1</span><span class="thema-text"><b>Rechnungseingang</b><span>14 Belege geprüft, 2 Rückfragen an Lieferanten</span></span><span aria-hidden="true">›</span></button></div>
+  <div class="thema voll"><button class="thema-zeile"><span class="nr">2</span><span class="thema-text"><b>Mahnwesen</b><span>Keine fälligen Mahnungen</span></span><span aria-hidden="true">›</span></button></div>
+ </section>
+ <section class="karte funktion vert" aria-labelledby="f2">
+  <div class="funktion-kopf"><span class="farbe" aria-hidden="true"></span><h3 id="f2">Disposition Süd</h3><span class="pille p-info">Vertretung</span></div>
+  <div class="thema"><button class="thema-zeile" aria-expanded="true"><span class="nr">1</span><span class="thema-text"><b>Tagesplanung Kolonnen</b><span>Noch nichts erfasst</span></span><span aria-hidden="true">⌄</span></button>
+   <div class="thema-offen">
+    <div class="feld"><label for="e1">Erledigt — was genau? Ergebnis?</label><textarea id="e1" placeholder="Pro Thema konkret, mit Bezug und Ergebnis"></textarea></div>
+    <div class="feld"><label for="g1">Geplante Tätigkeiten</label><textarea id="g1" placeholder="Was steht als Nächstes an? Bis wann?"></textarea></div>
+    <div class="feld"><label for="z1">Zielbezug &amp; Hindernisse</label><textarea id="z1" placeholder="Beitrag zu den Abteilungszielen · Was blockiert?"></textarea></div>
+   </div></div>
+  <div class="thema"><button class="thema-zeile"><span class="nr">2</span><span class="thema-text"><b>Abrufe Lieferanten Süd</b><span>Antippen zum Schreiben</span></span><span aria-hidden="true">›</span></button></div>
+ </section>
+</main>
+<aside class="seitenleiste">
+ <section class="karte abschnitt"><h2>Hinweis zur Funktion <span class="etappe">D</span></h2>
+  <p class="leise">Aus dem Stamm (von der Leitung gepflegt): „Abrufe Süd bis 11 Uhr bestätigen. Kolonne 3 hat ab Donnerstag den Kran.“</p></section>
+ <section class="karte abschnitt"><h2>Was Sie hier nicht sehen</h2>
+  <p class="leise">Den Bericht und den Status der Person, die die Funktion sonst hält. Nur: an welchen Tagen die Funktion zu vertreten ist.</p></section>
+</aside>
+</div>
+<div class="fuss" role="region" aria-label="Stand"><div class="fuss-in">
+ <p class="stand" role="status"><b>✓ Gespeichert</b> · 10:12 · 2 von 4 Themen</p>
+ <button class="knopf prim">Tag fertig</button>
+</div></div>
+</div></body></html>
