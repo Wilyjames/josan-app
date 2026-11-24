@@ -10,6 +10,10 @@
 //     désabonnement (plus rien après le nettoyage), AUS inchangé.
 //  ⑦ lot 5 (A12) : « Tagesbericht · Stand » seulement avec les DEUX clés et le droit (QM, leitung) ;
 //     une clé absente = le menu et le nav d'hier, LE MÊME objet.
+//  ⑧ lot 5 : useTagesberichtSchalter suit AUSSI tagesbericht:erinnerung (l'instantané change quand seule la clé
+//     propre bascule : la coque repeint) ; sa valeur rendue reste « le module est-il allumé ».
+//  ⑨ lot 5 : le droit neuf sonder.tagesbericht_stand est au catalogue du code SOUS la clé tagesbericht:erinnerung
+//     (modèle de sonder.gf_abteilung_steuerung), hors du bloc W4 (NACH_W4), texte = celui de la migration.
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -29,7 +33,13 @@ import {
   tagesberichtAn, tagesberichtMenue, tagesberichtNav, istHauptprofil, useTagesberichtSchalter, tagesberichtKartenAnkunft,
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
+  tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD,
 } from "../schalter.js";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { rechteKatalog, SONDERRECHTE, SONDERRECHTE_HINTER_SCHALTER, RECHT_HINTER_SCHALTER } from "../../../lib/rechteKatalog.js";
+import { NACH_W4, saatFehlt } from "../../../../scripts/w4/rechte-saat.mjs";
 
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
 const AN = { planung: "tables", [TAGESBERICHT_SCHALTER]: "an" };
@@ -269,5 +279,63 @@ describe("⑦ lot 5 : « Tagesbericht · Stand » — les deux clés, le droit, 
     expect(tagesberichtNav(nav, ["plan", "konto", TEAM_ANSICHT, STAND_ANSICHT], "i"), "rejeu").toBe(nav);
     expect(MENUE_EINTRAG_STAND).toBe("Tagesbericht · Stand");
     void MENUE_EINTRAG;
+  });
+});
+
+describe("⑧ lot 5 : useTagesberichtSchalter suit aussi la clé propre tagesbericht:erinnerung", () => {
+  it("l'instantané du hook : 0 (module AUS), 1 (module seul), 2 (module ET clé propre) — il change quand SEULE la clé propre bascule", () => {
+    const fall = [[undefined, 0], [{}, 0], [{ [ERINNERUNG_SCHALTER]: "an" }, 0], [{ [TAGESBERICHT_SCHALTER]: "an" }, 1],
+      [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "aus" }, 1], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an" }, 2]];
+    for (const [k, soll] of fall) { karte(k); expect(tagesberichtSchalterStand(), JSON.stringify(k)).toBe(soll); }
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(tagesberichtSchalterStand(), "lecteur en panne : éteint").toBe(0);
+  });
+  it("la valeur rendue reste « le module est-il allumé » (la coque d'A10 lit un booléen), clé propre AN ou non", () => {
+    let wert;
+    function Kopf() { wert = useTagesberichtSchalter(); return null; }
+    for (const [k, soll] of [[{ [ERINNERUNG_SCHALTER]: "an" }, false], [{ [TAGESBERICHT_SCHALTER]: "an" }, true],
+      [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an" }, true]]) {
+      karte(k);
+      renderToStaticMarkup(React.createElement(Kopf));
+      expect(wert, JSON.stringify(k)).toBe(soll);
+    }
+  });
+  it("même modèle : l'abonnement est l'arrivée de la carte (tagesberichtKartenAnkunft), une seule annonce", async () => {
+    let ok; warte.wert = new Promise((r) => { ok = r; });
+    let n = 0;
+    tagesberichtKartenAnkunft(() => { n += 1; });
+    karte({ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an" });
+    ok();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(n).toBe(1);
+    expect(tagesberichtSchalterStand()).toBe(2);
+  });
+});
+
+describe("⑨ lot 5 : le droit neuf au catalogue du code, sous la clé propre (modèle sonder.gf_abteilung_steuerung)", () => {
+  it("AUS : hors du catalogue du code (l'écran des droits d'hier) ; AN : sonder, standard chefin + qm, inretirable au master", () => {
+    expect(STAND_RECHT).toBe("sonder.tagesbericht_stand");
+    karte({});
+    expect(rechteKatalog().find((x) => x.recht === STAND_RECHT)).toBeUndefined();
+    expect(SONDERRECHTE.some((x) => x.recht === STAND_RECHT)).toBe(false);
+    expect(RECHT_HINTER_SCHALTER[STAND_RECHT]).toBe(ERINNERUNG_SCHALTER);
+    expect(NACH_W4.has(STAND_RECHT)).toBe(true);
+    karte({ [ERINNERUNG_SCHALTER]: "an" });
+    const e = rechteKatalog().find((x) => x.recht === STAND_RECHT);
+    expect(e).toMatchObject({ art: "sonder", gruppe: "Qualität", standard: ["chefin", "qm"], unentziehbar: ["master"] });
+    expect([...STAND_STANDARD]).toEqual(e.standard);
+    expect(saatFehlt(), "la saat existe dans une migration").toEqual([]);
+  });
+  it("le texte du code = celui de la migration 20261124230000 (catalogue semé une fois, geschaeftsfuehrung et qualitaetsmanagement)", () => {
+    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261124230000_tagesbericht_erinnerung.sql"), "utf8");
+    const [e] = SONDERRECHTE_HINTER_SCHALTER.filter((x) => x.recht === STAND_RECHT);
+    const lit = (x) => "'" + String(x).replace(/'/g, "''") + "'";
+    for (const t of [e.label, e.erklaerung, e.gruppe]) expect(sql, t).toContain(lit(t));
+    expect(sql).toContain("('" + STAND_RECHT + "', 'sonder', ");
+    expect(sql).toContain("array['chefin', 'qm']::text[], array['master']::text[])");
+    const rp = sql.slice(sql.indexOf("insert into public.role_permissions"));
+    expect(rp).toContain("('geschaeftsfuehrung', '" + STAND_RECHT + "')");
+    expect(rp).toContain("('qualitaetsmanagement', '" + STAND_RECHT + "')");
+    expect(sql).toMatch(/if v_erster and to_regclass\('public\.role_permissions'\)/);
   });
 });

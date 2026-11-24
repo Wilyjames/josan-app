@@ -57,7 +57,8 @@ export function tagesberichtErinnerungAn() {
 export function darfTagesberichtStand(drole) {
   try {
     if (!istProfil(drole)) return false;
-    return istAdmin(drole) === true || rechtOderStandard(STAND_RECHT, drole, STAND_STANDARD) === true;
+    // le nom EN LITTÉRAL : le banc w4-rechte-listen-gleich-katalog compare cette liste de repli au standard du catalogue
+    return istAdmin(drole) === true || rechtOderStandard("sonder.tagesbericht_stand", drole, STAND_STANDARD) === true;
   } catch { return false; }
 }
 
@@ -123,8 +124,18 @@ export function tagesberichtKartenAnkunft(melden) {
   return () => { lebt = false; };
 }
 
+/** L'instantané des DEUX clés du module, pour la repeinte : 0 = module AUS, 1 = module seul, 2 = module ET
+ *  tagesbericht:erinnerung (lot 5). Un nombre : useSyncExternalStore le compare par valeur ; il change quand
+ *  SEULE la clé propre bascule, et la coque repeint (l'entrée « Tagesbericht · Stand » paraît ou part). */
+export function tagesberichtSchalterStand() {
+  if (!tagesberichtAn()) return 0;
+  return tagesberichtErinnerungAn() ? 2 : 1;
+}
+
 /** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte
- *  est lue et que la clé change d'état. Clé AUS : la valeur reste false, rien ne se repeint. */
+ *  est lue et que l'une des deux clés change d'état (tagesbericht:modul, et depuis le lot 5
+ *  tagesbericht:erinnerung). Rend toujours « le module est-il allumé » (booléen, comme avant) ;
+ *  clé du module AUS : false, et rien ne se repeint tant qu'elle le reste. */
 export function useTagesberichtSchalter() {
-  return useSyncExternalStore(tagesberichtKartenAnkunft, tagesberichtAn, tagesberichtAn);
+  return useSyncExternalStore(tagesberichtKartenAnkunft, tagesberichtSchalterStand, tagesberichtSchalterStand) !== 0;
 }
