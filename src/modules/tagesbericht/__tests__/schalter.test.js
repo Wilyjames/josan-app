@@ -5,15 +5,26 @@
 //     principal seulement, « Tagesberichte Team » pour la Leitung seulement ;
 //  ③ le groupe se range avant « Mein Konto » ;
 //  ④ istHauptprofil : profiles.drole, pas un profil secondaire ;
-//  ⑤ la carte de l'app (backendFlag) allume la même clé.
+//  ⑤ la carte de l'app (backendFlag) allume la même clé ;
+//  ⑥ useTagesberichtSchalter : abonnement (repeinte une fois à l'arrivée de la carte),
+//     désabonnement (plus rien après le nettoyage), AUS inchangé.
 //  Données inventées.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+// La source d'événement de la coque : `konfigWarten` (backendFlag), simulée ici ; le reste du module est le vrai.
+const warte = vi.hoisted(() => ({ wert: null, wirft: false }));
+vi.mock("../../../data/backendFlag.js", async (original) => ({
+  ...(await original()),
+  konfigWarten: () => { if (warte.wirft) throw new Error("kaputt"); return warte.wert; },
+}));
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { ALLE_PROFILE, ansichtenVon, DISPO_ALLOW } from "../../../lib/roles.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
 import {
-  tagesberichtAn, tagesberichtMenue, tagesberichtNav, istHauptprofil,
+  tagesberichtAn, tagesberichtMenue, tagesberichtNav, istHauptprofil, useTagesberichtSchalter, tagesberichtKartenAnkunft,
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
 } from "../schalter.js";
 
@@ -23,7 +34,7 @@ const NAV = [["PLANUNG", [["plan", "Wochenplan", "i"]]], ["TEAM", [["konto", "Me
 const BEIDE = { istHauptprofil: true, istLeitung: true };
 const PROFIL = "master";
 
-afterEach(() => karte(undefined));
+afterEach(() => { karte(undefined); warte.wert = null; warte.wirft = false; });
 
 describe("① AUS : rien ne bouge, le même objet", () => {
   it.each([["sans lecteur", undefined], ["carte vide", {}], ["autre valeur que « an »", { [TAGESBERICHT_SCHALTER]: "ein" }], ["lecteur en panne", "panne"]])(
@@ -133,11 +144,73 @@ describe("④ istHauptprofil", () => {
 
 describe("⑤ la carte de l'app", () => {
   it("backendFlag pose son lecteur : la même clé allume le module", async () => {
-    const { _readFromFuerBank } = await import("../../../data/backendFlag.js");
+    const { _readFromFuerBank, readFromKarte } = await import("../../../data/backendFlag.js");
+    schalterLeserSetzen(readFromKarte);   // le lecteur que backendFlag pose à son chargement (les autres cas le retirent)
     _readFromFuerBank(AN);
     expect(tagesberichtAn()).toBe(true);
     _readFromFuerBank({ planung: "tables" });
     expect(tagesberichtAn()).toBe(false);
     _readFromFuerBank(null);
+  });
+});
+
+describe("⑥ useTagesberichtSchalter : la coque repeinte à l'arrivée de la carte", () => {
+  const verzoegert = () => { let ok; const p = new Promise((r) => { ok = r; }); return { p, ok }; };
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+
+  it("abonnement : la première lecture répond → la coque est prévenue UNE fois", async () => {
+    const w = verzoegert();
+    warte.wert = w.p;
+    let n = 0;
+    tagesberichtKartenAnkunft(() => { n += 1; });
+    await tick();
+    expect(n).toBe(0);                 // pas avant la réponse
+    karte(AN);
+    w.ok();
+    await tick();
+    expect(n).toBe(1);
+    expect(tagesberichtAn()).toBe(true);   // la repeinte relit la clé : allumée
+    await tick();
+    expect(n).toBe(1);
+  });
+
+  it("désabonnement : après le nettoyage, une réponse tardive ne prévient plus personne", async () => {
+    const w = verzoegert();
+    warte.wert = w.p;
+    let n = 0;
+    const weg = tagesberichtKartenAnkunft(() => { n += 1; });
+    weg();
+    w.ok();
+    await tick();
+    expect(n).toBe(0);
+    expect(() => weg()).not.toThrow();   // nettoyer deux fois ne casse rien
+  });
+
+  it("rien à attendre (carte déjà lue, démo, banc) ou lecture tombée / lecteur en panne : aucune annonce, aucune erreur", async () => {
+    let n = 0;
+    const melden = () => { n += 1; };
+    tagesberichtKartenAnkunft(melden)();
+    warte.wert = Promise.reject(new Error("tombée"));
+    tagesberichtKartenAnkunft(melden);
+    warte.wert = null; warte.wirft = true;
+    expect(() => tagesberichtKartenAnkunft(melden)).not.toThrow();
+    await tick();
+    expect(n).toBe(0);
+  });
+
+  it("AUS inchangé : le hook rend false et le menu reste le même objet ; AN : true", () => {
+    let wert;
+    function Kopf() { wert = useTagesberichtSchalter(); return null; }
+    for (const k of [undefined, {}, { [TAGESBERICHT_SCHALTER]: "aus" }]) {
+      karte(k);
+      renderToStaticMarkup(React.createElement(Kopf));
+      expect(wert).toBe(false);
+      const menu = ["plan", "konto"];
+      expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toBe(menu);
+      expect(tagesberichtNav(NAV, menu, "i")).toBe(NAV);
+    }
+    karte(AN);
+    renderToStaticMarkup(React.createElement(Kopf));
+    expect(wert).toBe(true);
   });
 });

@@ -13,8 +13,12 @@
 //  coque appelle ces fonctions sur des lignes qui existaient déjà (A10, remplacement).
 //  La carte se lit par le lecteur pur de la maison (lib/schalterKarte.js, posé par
 //  data/backendFlag.js), dans un try/catch comme `ortTeilnameAn` : sans carte, éteint.
+//  La carte arrive après le premier rendu : `useTagesberichtSchalter()` (même modèle que
+//  `useProjektierungSchalter`) repeint la coque quand la première lecture a répondu.
 // ============================================================
+import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { konfigWarten } from "../../data/backendFlag.js";
 import { droleListe, istProfil } from "../../lib/roles.js";
 import { TAGESBERICHT_SCHALTER } from "./konstanten.js";
 
@@ -74,4 +78,23 @@ export function tagesberichtNav(nav, allow, icon) {
   const gruppe = [MENUE_GRUPPE, eintraege];
   const k = nav.findIndex(hatKonto);
   return k === -1 ? [...nav, gruppe] : [...nav.slice(0, k), gruppe, ...nav.slice(k)];
+}
+
+/** La carte arrive après le premier rendu : la coque est prévenue une fois, quand la première
+ *  lecture a répondu (`konfigWarten`, la même source que useProjektierungSchalter). Ensuite,
+ *  chaque rendu relit la clé. Le nettoyage coupe l'annonce d'une lecture encore en vol. */
+export function tagesberichtKartenAnkunft(melden) {
+  let lebt = true;
+  tagesberichtAn();   // lance la lecture de la carte si personne ne l'a fait
+  try {
+    const warten = konfigWarten();
+    if (warten) Promise.resolve(warten).then(() => { if (lebt) melden(); }, () => {});
+  } catch { /* lecteur indisponible : éteint */ }
+  return () => { lebt = false; };
+}
+
+/** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte
+ *  est lue et que la clé change d'état. Clé AUS : la valeur reste false, rien ne se repeint. */
+export function useTagesberichtSchalter() {
+  return useSyncExternalStore(tagesberichtKartenAnkunft, tagesberichtAn, tagesberichtAn);
 }
