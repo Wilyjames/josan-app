@@ -63,7 +63,7 @@
 //     là-bas aussi : la porte du blob ne laisse plus passer ces champs,
 //     quel que soit l'appelant.
 // ============================================================
-import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js";
+import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js"; import { andereProfile } from "./lohnKontoProfile.js";
 import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "./verlauf.js";
 import { ansichtenVon, istProfil, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, fichenServerLesbar } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
@@ -152,7 +152,7 @@ export function verschmelzen(sd, ls) {
  *  aujourd'hui sauf QM (⚠ retrait) ». Plus le menu « loehne » : le droit `lohn.saetze_lesen`, celui que la RLS de state:lohnsaetze juge déjà (20261027040600). */
 export function darfLohnsaetze(drole) {
   // R06 (02.09.2026, agents) : seul un VRAI profil répond (`DISPO_ALLOW["constructor"]` levait dans la serrure de la paie).
-  if (!istProfil(drole)) return false;
+  if (!istProfil(drole)) return false; if (andereProfile(drole).some((d) => darfLohnsaetze(d))) return true;   // HOTFIX 24.11 : tous les profils du compte
   return rechtOderStandard("lohn.saetze_lesen", drole, ["master", "chefin", "lohn"]);   // repli sans table lue : les porteurs d'aujourd'hui, sans QM
 }
 /** QCM R1 : SAISIR les taux = le droit propre `lohn.saetze_pflegen` (20261031137000), en plus de les lire. */ export const darfLohnsaetzePflegen = (drole) => darfLohnsaetze(drole) && hatRecht("lohn.saetze_pflegen", drole);

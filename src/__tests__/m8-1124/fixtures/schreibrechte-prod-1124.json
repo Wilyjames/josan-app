@@ -1,0 +1,95 @@
+{
+ "ln": [
+  "master",
+  "chefin",
+  "lnb",
+  "einsatzleiter"
+ ],
+ "sakra": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "einsatzleiter",
+  "lnb"
+ ],
+ "fuhrpark": [
+  "master",
+  "chefin",
+  "fuhrpark",
+  "einsatzleiter"
+ ],
+ "nachtrag": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "projektmanager",
+  "einsatzleiter"
+ ],
+ "notation": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "einsatzleiter"
+ ],
+ "projekte": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "statistiker",
+  "projektmanager",
+  "einsatzleiter"
+ ],
+ "kraftstoff": [
+  "master",
+  "chefin",
+  "kraftstoff",
+  "einsatzleiter"
+ ],
+ "nachfassen": [
+  "master",
+  "chefin",
+  "qm",
+  "teamleiter"
+ ],
+ "unterkunft": [
+  "master",
+  "chefin",
+  "einsatzleiter",
+  "verwaltung",
+  "unterkunft"
+ ],
+ "verwaltung": [
+  "master",
+  "chefin",
+  "verwaltung",
+  "einsatzleiter",
+  "teamleiter"
+ ],
+ "abwesenheit": [
+  "master",
+  "chefin",
+  "einsatzleiter",
+  "unterkunft",
+  "fahrgemeinschaft",
+  "verwaltung",
+  "lohn",
+  "teamleiter"
+ ],
+ "audit_mappe": [
+  "master",
+  "chefin",
+  "qm",
+  "teamleiter"
+ ],
+ "bestaetigung": [
+  "master",
+  "chefin",
+  "einsatzleiter",
+  "teamleiter"
+ ],
+ "nachtrag_entscheiden": [
+  "master",
+  "chefin",
+  "einsatzleiter"
+ ]
+}

@@ -1,4 +1,4 @@
-﻿import { emLow } from "./format.js"; import { liveRollen, rechtOderStandard, ansichtOffen, rechteGeladen } from "./rechteSpeicher.js"; import { ansichtenGemerkt } from "./ansichtenGedaechtnis.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
+﻿import { emLow } from "./format.js"; import { kontoProfile } from "./lohnKontoProfile.js"; import { liveRollen, rechtOderStandard, ansichtOffen, rechteGeladen } from "./rechteSpeicher.js"; import { ansichtenGemerkt } from "./ansichtenGedaechtnis.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
 
 // ---------- Rollen & Zugriff Disposition (V10) ----------
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
@@ -1845,7 +1845,7 @@ export function schreibRollen(bereich, overrides) {
 
 /** Ce profil peut-il écrire dans ce domaine ? */
 export function darfSchreiben(bereich, drole, overrides) {
-  return schreibRollen(bereich, overrides).includes(drole);
+  return bereich === "lohn" ? kontoProfile(drole).some((d) => schreibRollen(bereich, overrides).includes(d)) : schreibRollen(bereich, overrides).includes(drole);   // HOTFIX 24.11 (lohnKontoProfile.js) : le domaine « lohn » juge tous les profils du compte, comme le serveur
 }
 
 // ------------------------------------------------------------

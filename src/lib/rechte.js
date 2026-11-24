@@ -12,7 +12,7 @@
 //  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
 // ============================================================
 import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE, rechteLesungFehlt } from "./rechteSpeicher.js";   // A2-droits-04 : rechteLesungFehlt (ligne remplacée en place)
-import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
+import { standardRollen, rechteKatalog } from "./rechteKatalog.js"; import { kontoProfile, istLohnRecht } from "./lohnKontoProfile.js";   // HOTFIX 24.11 : droits de paie = tous les profils du compte
 import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
 import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js"; import { sitzungDa } from "../data/sitzungsPoll.js";   // L-REFUS 11.11 : même ligne — rechte.js est cité par numéro (:60, :63)
 
@@ -26,7 +26,7 @@ export function setRechteProfil(drole) { AKTUELL = drole == null ? null : String
  *  ensuite, `fallback` (liste) pour un droit serveur que le code ne connaît pas.
  *  `drole` peut être une LISTE (union, comme le serveur). */
 export function hatRecht(name, drole = AKTUELL, fallback = null) {
-  const rollen = Array.isArray(drole) ? drole.map(String) : [String(drole == null ? "" : drole)];
+  const rollen = Array.isArray(drole) ? drole.map(String) : (istLohnRecht(name) && drole != null && String(drole) !== "" ? kontoProfile(drole) : [String(drole == null ? "" : drole)]);   // HOTFIX 24.11 (lohnKontoProfile.js) : un droit lohn.* du profil actif compte les autres profils du compte, comme le serveur
   const liste = liveRollen(name) || standardRollen(name) || fallback || [];
   return rollen.some((r) => liste.includes(r)) || jeKontoGilt(name, rollen);   // Q6 (20261113432720) : + la ligne du compte connecté, sous read_from["rechte.je_konto"] = "ein" seulement (en bas)
 }
