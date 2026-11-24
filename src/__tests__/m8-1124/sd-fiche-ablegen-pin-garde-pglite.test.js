@@ -80,4 +80,11 @@ describe("20261124170000 · garde unique de la PIN dans sd_fiche_ablegen", () =>
     expect((await zeile("g-5")).pin).toBeNull();
     await db.exec(fs.readFileSync(MIG, "utf8"));
   });
+  it("⑥ nit M3 (20261124180000) : sans config.write, un scalaire rend null au lieu de lever", async () => {
+    await db.exec(fs.readFileSync("supabase/migrations/20261124180000_sd_fiche_ablegen_pin_garde_nit.sql", "utf8"));
+    const r = await unter(LOHN, () => q("select public.sd_fiche_ablegen('42'::jsonb, 'app') id"));
+    expect(r[0].id).toBeNull();
+    await ablegen(LOHN, F("g-1", { pin: "9999" }));
+    expect((await zeile("g-1")).pin).toBe("1234");
+  });
 });
