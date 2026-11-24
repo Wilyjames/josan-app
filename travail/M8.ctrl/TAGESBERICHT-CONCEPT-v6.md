@@ -39,3 +39,8 @@ Commits M8.ctrl|M8.ctrl sans trailer ; aucune pose par les agents ; M8.ctrl rass
 
 ## 7. Après la Stufe A (rappel, non programmé)
 B Team Dispo (Rückmeldung GF en fil, « braucht GF », passer une tâche à un collègue, Zielgespräch en Termin) · C réserve de la KW (points ouverts des modules → tâches proposées, un propriétaire par signal, moins de cloches) · D fonctions vivantes (remplaçants, Übergabe, échéances) · E objectifs et jauges · F brouillon / saisie éclair / Josan · G chaînes, apprentissage, commandement. Chaque étape : sa clé, son lot, sa relecture.
+
+## 8. Décisions après la pré-lecture M3 (buw1, 21:12Z)
+- **Qui est « leitung »** : `sonder.vollzugriff` est testé EN PREMIER (profil existant et actif), quel que soit `profiles.role`. Ensuite, compte `disposition` actif = « buero ». Sinon refus. En prod (lecture 21:13Z), tous les comptes qui ont `sonder.vollzugriff` sont `disposition` : aucun effet réel, l'ordre est simplement plus robuste. Un compte Mitarbeiter n'a jamais `sonder.vollzugriff`, puisque rollen_von rend ['mitarbeiter'].
+- **Donnée personnelle visible** : `tagesbericht_team` et `tagesbericht_stamm_lesen` rendent l'**e-mail du compte**, à la leitung seulement, pour nommer la personne quand la liste des comptes n'a pas de nom. Les textes d'un rapport ne sont lisibles que par la personne et par la leitung.
+- Le banc du lot 1 porte un cas nommé par refus et l'aller/retour/re-aller ; ses codes de sortie seront donnés au RENDU.
