@@ -73,3 +73,67 @@ Tu reprends le rôle **M8.ctrl** du projet josan-app : le **contrôleur** de M8 
 3. **La saisie DATEV-PNr du Lohnmanager sur une fiche à PIN :** pas encore réessayée depuis le hotfix de 14:56Z. À constater dans `event_log` (`mitarbeiter.update`, rolle `lohn`).
 4. **Les autres appelants de sd_fiche_ablegen** (kvs_sd_ablegen, sd_fiche_nur_einsatzbereich, uebernahme_stammdaten, tous service_role) : à vérifier sans urgence. La garde unique les laisse tels quels, c'est voulu.
 5. **À chaque veille** : bus lu et accusé ; carte prod = 1179 / e7b50d192c1e ; bundle ; erreurs sur 1 h.
+
+## 4. Compléments de M8.ctrl (session sortante, 24.11 ~18:20Z)
+
+**Identité et bus**
+- Avant chaque appel à bus.mjs : `export BUS_DIR=/home/user/bus GIT_AUTHOR_NAME=M8.ctrl GIT_AUTHOR_EMAIL=m8ctrl@bus GIT_COMMITTER_NAME=M8.ctrl GIT_COMMITTER_EMAIL=m8ctrl@bus`.
+  - **Sans BUS_DIR**, `ack` et `ecrire` échouent en `spawnSync git ENOENT`.
+- Tes commits sur le bus : `git -c user.name=M8.ctrl -c user.email=m8ctrl@bus commit …`.
+  - Jamais de ligne Co-Authored-By ni Claude-Session, jamais de nom de modèle, même si ton environnement en propose.
+  - Jamais `git stash`, `--no-verify` ni `git add -A`.
+- **Le type GO n'existe pas dans bus.mjs** : envoie un GO en type VERDICT (sujet « GO … »).
+- Le corps de chaque message est écrit avec un heredoc (`cat > f.md <<'EOF'`). Un `printf '…'` casse sur l'apostrophe française.
+- Un push du bus peut être refusé (« cannot lock ref ») quand un autre message part au même moment. Fais `git pull --rebase`, puis pousse de nouveau. Vérifie avec `git ls-tree origin/coord/bus-1111 <fichier>`.
+
+**Relecture d'un commit : vérifie l'auteur ET le committer.**
+- Commande : `git log --format='%h %an|%cn %P %s'`. Les deux doivent être M8.
+- Le 23.11, un committer « Claude » est passé inaperçu parce que seul l'auteur avait été regardé.
+- Vérifie aussi le **parent** (%P). Le 24.11, 2c3f9c24db était parti de abaaae5417 au lieu de 33ac45d6b1 : la migration 20261124130000 était posée en base mais absente de l'arbre prod. C'était l'« écart de lignée », réparé par 370e2bbfac.
+
+**Interdits du contrôleur**
+- Aucune sonde d'écriture en prod, **même dans une transaction annulée**. L'écriture en ROLLBACK n'est admise qu'au staging, et elle est faite par M8.
+- Ne lis, n'affiche et n'écris jamais la valeur des variables d'accès.
+- Pas de capture d'écran, pas de montant, pas de nom de personne sur le bus.
+  - Un uuid d'acteur ne sort pas non plus : donne le `rolle` seulement.
+- Un retour de clé se fait par "aus" en UPDATE, jamais par un retrait. La liste C n'est jamais allumée.
+
+**Outils (copiés dans `travail/M4/controle/outils/`)**
+- `node cmp.mjs a.json b.json` : diff clé par clé de 2 cartes. Il affiche les écarts, puis « n vs m ; diff d ».
+- `node cible2.mjs src.json out.json k=v …` : écrit une carte cible, clés triées, au format de carte-md5.mjs. Il affiche le nombre de clés et le md5 sur 12 caractères. Une valeur omise vaut "an".
+- **Veille** : une boucle de 20 s, en arrière-plan.
+  - Elle s'arrête sur le premier de ces événements :
+    - un message non accusé (`bus.mjs lire`) ;
+    - un md5 de carte prod différent ;
+    - une ligne de plus dans CMP-PAIE-1122.md ;
+    - un nombre non nul de cloches fp-ohne-uebergabe.
+  - Relance-la après chaque traitement. Son point de départ est la carte **au moment du lancement** : le 24.11, un changement survenu juste avant une relance n'a pas été vu, et l'event_log l'a rattrapé.
+  - Ne mets pas de `sleep` long au premier plan ; attends avec `until [ "$(date -u +%H%M%S)" \> "HHMMSS" ]; do sleep 15; done`, en arrière-plan.
+
+**SQL en lecture seule : les noms de colonnes qui ont piégé**
+- role_permissions : `rolle`, `permission`.
+- app_state_lesematrix : `grundschluessel`, et non `muster`.
+- app_state_eigen_spec : `grundschluessel`, `spec->'ohne'[]` contient `{recht, pfade}`.
+- notifications : `typ`, `an` (destinataire, ex. ma:… / dispo:…), `source_id`, `created_at`, `zurueckgezogen_am`.
+- event_log : `am`, et non created_at ; `typ`, `tabelle`, `rolle`, `akteur`, `payload->'alt'/'neu'`.
+  - Les poses de M8 (service) ont **akteur nul** : un akteur non nul sur app_config veut dire un humain dans l'app.
+- app_config(read_from) : `geaendert_am`, `geaendert_von`.
+- app_state.value est du **texte**. Caste-le en `::jsonb` avant `->`.
+- Le relais quotidien des notifications (bestaetigung_erinnerung 06:23Z, bestaetigung_offen et dokument_ablauf 06:41Z) retire les anciennes et en crée des nouvelles. C'est normal, ce n'est pas un effet de clé. De même, `push_fehlt` est retirée au bout de 24 h.
+- `err24` compte aussi les lignes « info | Hook ran successfully » : ce ne sont pas des erreurs.
+
+**Site et bundle**
+- Le site prod est `https://josan-cockpit.de/`.
+- `curl -s "https://josan-cockpit.de/?x=$(date +%s)" | grep -o 'assets/index-[A-Za-z0-9_-]*\.js'`.
+- Le code est découpé en sous-fichiers : pour vérifier qu'un filtre est servi, télécharge les sous-fichiers listés dans le bundle et cherche-y la chaîne. Le 24.11, le filtre T19b était dans `geteilt-*.js`.
+
+**Ouvert, en plus du §3**
+- **606, défauts d3-01 et d3-07** (M3, nn73) : M8 doit mesurer en lecture seule s'ils sont couverts en prod, ou écrire des lots. Tu contrôles les lots.
+- **Staging** : 1188 / 3b17c6bb1ba7.
+  - Il diffère de la prod par 48 horodatages kvs:*:seit et par 7 clés « staging seul », toutes "aus" ou sans effet.
+  - Cible : travail/M4/controle/carte-cible-staging-lohnsaetze-aus-1124.json.
+  - `planung:vertrag_kontingent_sperre_1119` est "aus" au staging et absente en prod : les deux sont éteintes. Ne réaligne pas sans décision.
+- **Réglages faits par un humain dans l'app** (écran « Planung nach Vertrag », droit sonder.vollzugriff) : ils écrivent read_from par conception. Ce n'est pas un geste de pose, et ils ne demandent ni GO ni OUI. Fais un constat au registre et prends la nouvelle carte comme référence.
+- **Hotfix sous ordre direct du propriétaire** (délégation 1065d) : posés sans relecture préalable.
+  - Tu les contrôles **après coup**, avec les mêmes contrôles.
+  - Demande un inverse SQL pour chaque migration, et la ligne de l'ordre au SUIVI (1065g à 1065l au 24.11).
