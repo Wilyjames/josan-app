@@ -329,7 +329,7 @@ describe("lot 5 — onglet « Stand » sous la clé tagesbericht:erinnerung", ()
       unter: "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?", segs: ["stand"] });
     B.meldungen.at(-1)[1].onWahl("stand");
     b = rendern(TagesberichteTeam, { heute: HEUTE });
-    expect(vom(b, ErfassungsStand).props).toEqual({ heute: HEUTE });
+    expect(vom(b, ErfassungsStand).props).toEqual({ heute: HEUTE, bandMelden: false });   // la bande reste celle de tagesberichte_team
     expect(vom(b, TeamCockpit)).toBeUndefined();
     expect(b.find((e) => e.props.className === "tb-navi")).toBeUndefined();
     expect(reiter(b, "stand").props.className).toBe("tb-reiter tb-reiter-aktiv");

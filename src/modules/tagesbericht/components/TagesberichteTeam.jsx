@@ -203,7 +203,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
         )}
         {reiter === "stamm" && <StammEditor namen={namen} />}
-        {reiter === "stand" && <ErfassungsStand heute={heute} />}
+        {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
       </div>
     </div>
   );
