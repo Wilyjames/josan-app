@@ -1,0 +1,70 @@
+<title>Suivi M8 josan-cockpit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : une colonne de lecture, un tableau par chantier, l'état en pastille. */
+:root{--bg:#f6f7f5;--fg:#1d2320;--mute:#5d6762;--line:#d9ded9;--card:#ffffff;--ok:#1f7a4a;--wait:#a06a00;--run:#2459a8;--no:#a33a2b;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--fg:#e4e9e5;--mute:#9aa49e;--line:#2c3430;--card:#1b201d;--ok:#5cc58c;--wait:#e0a83a;--run:#7aa7ef;--no:#ef7b6a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--fg:#e4e9e5;--mute:#9aa49e;--line:#2c3430;--card:#1b201d;--ok:#5cc58c;--wait:#e0a83a;--run:#7aa7ef;--no:#ef7b6a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+main{max-width:980px;margin:0 auto;display:grid;gap:28px}
+h1{font-size:1.5rem;margin:0;text-wrap:balance}h2{font-size:1.1rem;margin:0 0 8px}
+.meta{color:var(--mute);font-family:var(--mono);font-size:.85rem}
+.prod{display:flex;flex-wrap:wrap;gap:8px 20px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font-family:var(--mono);font-size:.9rem}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:.85em}
+.p{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok)}.wait{color:var(--wait)}.run{color:var(--run)}.no{color:var(--no)}
+p{margin:0;max-width:70ch}
+</style>
+<main>
+<header style="display:grid;gap:6px">
+<h1>Suivi M8 · reprise du projet</h1>
+<p class="meta">Mis à jour 24.11 · 19:25Z · passation faite : M8 et M8.ctrl tournent sur l'autre compte depuis 18:40–18:51Z</p>
+</header>
+
+<section class="prod"><span>PROD code <b>c613cf6ac1</b></span><span>bundle index-DiMOJ0Xp.js</span><span>carte <b>1179</b> clés · md5 e7b50d192c1e</span><span>54 PIN intactes</span></section>
+
+<section>
+<h2>Passation (ordre du propriétaire, 24.11)</h2>
+<div class="wrap"><table>
+<tr><th>Rôle</th><th>Où</th><th>État</th></tr>
+<tr><td>M8 — coordonne et pose seul</td><td>autre compte, prompt <code>travail/M8/REPRISE-M8-1124.md</code></td><td><span class="p ok">annoncé 18:51Z</span></td></tr>
+<tr><td>M8.ctrl — contrôleur, aucune pose</td><td>autre compte, prompt <code>travail/M8/REPRISE-M8CTRL-1124.md</code></td><td><span class="p ok">annoncé 18:40Z</span> l'ancienne fenêtre est arrêtée à 19:15Z</td></tr>
+<tr><td>M3 — relecture et OUI paie</td><td>bus</td><td><span class="p ok">échange avec les nouvelles sessions</span> (606 clos 19:12Z)</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Posé en prod le 24.11 (tout CONFORME M3 et CTRL)</h2>
+<div class="wrap"><table>
+<tr><th>Sujet</th><th>Geste</th><th>État</th></tr>
+<tr><td>Lot 2 Fuhrpark</td><td>4 clés (wochenplan, unterkunft, cloche ohne Übergabe, journal)</td><td><span class="p ok">EN PROD</span></td></tr>
+<tr><td>Absage, eigene_zeile, lohn_verdeckt_kv</td><td>clés + T18</td><td><span class="p ok">EN PROD</span></td></tr>
+<tr><td>Crédit Impressum et page de téléchargement</td><td><code>21ca406713</code></td><td><span class="p ok">EN PROD 12:02Z</span></td></tr>
+<tr><td>CSS Feiertage (Lohn → Konditionen)</td><td><code>abaaae5417</code></td><td><span class="p ok">EN PROD 12:26Z</span></td></tr>
+<tr><td>L'Einsatzleiter lit la Vertragsart (Planung nach Vertrag)</td><td>migration 20261124130000</td><td><span class="p ok">EN PROD 12:58Z</span></td></tr>
+<tr><td>Écrans de paie : tous les profils du compte</td><td><code>2c3f9c24db</code></td><td><span class="p ok">EN PROD 13:42Z</span></td></tr>
+<tr><td>DATEV-PNr d'une fiche à PIN (« anderes Gerät »)</td><td>migration 20261124150000 + client <code>c613cf6ac1</code></td><td><span class="p ok">EN PROD 14:56Z</span></td></tr>
+<tr><td>Garde unique de la PIN + nit</td><td>migrations 20261124170000 et 20261124180000</td><td><span class="p ok">EN PROD 16:24Z / 16:59Z</span></td></tr>
+<tr><td>Staging aligné sur la prod</td><td>lesefehler → aus, kvs:lohnsaetze → aus</td><td><span class="p ok">fait</span></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Ouvert ou décidé</h2>
+<div class="wrap"><table>
+<tr><th>Sujet</th><th>État</th></tr>
+<tr><td>Le Lohnmanager réessaie la DATEV-PNr après rechargement</td><td><span class="p wait">pas encore vu</span> (0 saisie depuis 14:56Z)</td></tr>
+<tr><td>Cloche Fuhrpark « ohne Übergabe » : premier envoi</td><td><span class="p wait">0 envoi</span> rafale &gt; 60/min → aus</td></tr>
+<tr><td>Calendrier .ics : nettoyage des anciens UID</td><td><span class="p no">reste AUS</span> (doublerait le fichier pour tous)</td></tr>
+<tr><td>lesefehler_nicht_planbar, kvs:lohn</td><td><span class="p no">restent AUS</span> (décision)</td></tr>
+<tr><td>Finanzportal : GitHub Actions en panne</td><td><span class="p wait">rien à faire</span> (votre choix ; code sain)</td></tr>
+</table></div>
+</section>
+</main>
