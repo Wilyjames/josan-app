@@ -1319,6 +1319,24 @@
   },
   {
    "quelle": "read_from",
+   "cle": "glocke:eigene_zeile_ersetzbar_1121",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/glocke-eigene-zeile-ersetzbar-1121.md",
+   "migration": "20261121130000_n76_glocke_eigene_zeile_ersetzbar.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke:keine_auferstehung_1064",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/glocke-keine-auferstehung-1064.md",
+   "migration": "20261123190000_glocke_garde_auferstehung.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "plan.sperre_serveur",
    "prod": null,
    "staging": null,
