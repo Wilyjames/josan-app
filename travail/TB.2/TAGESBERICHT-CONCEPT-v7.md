@@ -20,6 +20,17 @@ Ce qui est décidé dans la v6 n'est pas rouvert (profil principal, fonctions �
 | 7 | **L'IA ne dérange pas** | F3 (Josan) peut utiliser le modèle de la maison pour le brouillon et la reformulation. Restent : Josan n'écrit jamais seul (proposé, validé par la personne), statut et heures jamais posés par l'IA, aucune donnée de paie envoyée, mention du modèle dans l'information Art. 13, contrat de sous-traitance (Art. 28) avec le fournisseur à vérifier par la GF. |
 | 8 | **Ordre accepté** : A-fix → A+ → F1 → D → C → B → E → F2+ → G | A-ersatz se range avec A+ (avant la clé « an »). OUI M3 toujours requis pour D6, C3, F2b. |
 
+
+### Position de M3 sur P1–P6 (VERDICT jd32, 22:39Z — principe, pas un OUI : le OUI se donne sur le diff avec une ligne CMP-PAIE AVANT/APRÈS)
+- §2 (pas de clé « an » avant B1–B4) : **d'accord**.
+- P1 absences validées « couvert / pas couvert » : acceptable en principe ; RPC dédiée qui ne rend qu'un booléen par jour ; banc prouvant qu'aucune catégorie, motif ni durée ne sort.
+- **P2 nombre d'actions du profil Lohn : NON par défaut** (mesure de travail sur la paie, inutile au brouillon). Retiré du plan sauf ordre écrit du propriétaire → F2b supprimé par défaut.
+- P3 règles de paie exclues de la réserve : d'accord ; M3 relira la liste fermée.
+- P4 objectif lié à une prime : refusé, **avec garde serveur**.
+- P5 chaîne vers Lohn : texte seul, aucun lien cliquable.
+- **P6 fiche Personal pour un compte bureau : NON par défaut** ; décision du propriétaire. Sans P6, P1 ne s'applique pas aux comptes bureau → D6 tombe ; la Vertretung repose sur la fenêtre d'absence (D1), sans lien paie.
+- BetrVG / DSGVO : l'avis d'un conseil revient au propriétaire.
+
 ---
 
 ## 1. Vision
