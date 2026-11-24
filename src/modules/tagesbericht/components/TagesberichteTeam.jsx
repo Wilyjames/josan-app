@@ -139,9 +139,14 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   useModulBandMelden(TB_TEAM_VIEW, { bereiche: TB_BEREICHE, aktiv: reiter, onWahl: waehlen,
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
 
+  // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
+  // (MeinTagesbericht nurLesen) — la barre de période et la ligne de titre de l'écran se taisent,
+  // pour ne pas montrer deux barres et deux en-têtes. Cockpit et Kalender les gardent.
+  const liestPerson = reiter === "lesen" && !!leser.profil;
+
   return (
     <div className="tb-modul" data-anker="tagesbericht.team">
-      {!bandAn && (
+      {!bandAn && !liestPerson && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
           <strong>{tt("Tagesberichte · Team")}</strong> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span>
         </p>
@@ -158,7 +163,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && (
+      {reiter !== "stamm" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}

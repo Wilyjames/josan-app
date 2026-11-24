@@ -270,6 +270,36 @@ describe("ouvrir une personne depuis le cockpit et le calendrier", () => {
 });
 
 // ===========================================================================
+describe("TB.2 — Lesen : une seule barre de période, un seul en-tête", () => {
+  const navi = (b) => b.find((e) => e.props.className === "tb-navi");
+  const titel = (b) => b.find((e) => e.props["data-anker"] === "tagesbericht.team.titel");
+  it("une personne ouverte dans Lesen : ni tb-navi ni ligne de titre de l'écran (MeinTagesbericht porte les siennes)", () => {
+    let b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(navi(b)).toBeTruthy(); expect(titel(b)).toBeTruthy();   // Cockpit les garde
+    vom(b, TeamCockpit).props.onPersonOeffnen("p-a");
+    b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(vom(b, PersonLeser).props.profil).toBe("p-a");
+    expect(navi(b)).toBeUndefined();
+    expect(titel(b)).toBeUndefined();
+    expect(b.filter((e) => e.props.role === "tab")).toHaveLength(4);   // les onglets restent : on revient au Cockpit
+    reiter(b, "kalender").props.onClick();
+    b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(navi(b)).toBeTruthy(); expect(titel(b)).toBeTruthy();   // Kalender les garde
+  });
+  it("Lesen sans personne choisie : la période et le titre restent (le choix suit la période)", () => {
+    let b = rendern(TagesberichteTeam, { heute: HEUTE, start: "lesen" });
+    expect(vom(b, PersonLeser).props.profil).toBeNull();
+    expect(navi(b)).toBeTruthy(); expect(titel(b)).toBeTruthy();
+    vom(b, PersonLeser).props.onWahl("p-b");
+    b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(navi(b)).toBeUndefined(); expect(titel(b)).toBeUndefined();
+    vom(b, PersonLeser).props.onWahl(null);   // « Andere Person » : la barre revient
+    b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(navi(b)).toBeTruthy();
+  });
+});
+
+// ===========================================================================
 describe("TeamKalender — lignes, colonnes, classes, clic", () => {
   const kal = (extra = {}) => alle(TeamKalender({ team: TEAM, von: "2026-11-01", bis: "2026-11-30", heute: HEUTE,
     namen: { "p-a": "Anna Arndt" }, ...extra }));
