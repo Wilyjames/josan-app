@@ -30,6 +30,8 @@ Ce qui est décidé dans la v6 n'est pas rouvert (profil principal, fonctions �
 - P5 chaîne vers Lohn : texte seul, aucun lien cliquable.
 - **P6 fiche Personal pour un compte bureau : NON par défaut** ; décision du propriétaire. Sans P6, P1 ne s'applique pas aux comptes bureau → D6 tombe ; la Vertretung repose sur la fenêtre d'absence (D1), sans lien paie.
 - BetrVG / DSGVO : l'avis d'un conseil revient au propriétaire.
+- **Décision du propriétaire (après la position M3) : NON à P2 et NON à P6.** Aucun compteur Lohn (F2b supprimé) ; aucune fiche Personal pour les comptes bureau (D6 supprimé ; P1 sans objet pour eux). Le remplacement repose sur la fenêtre d'absence D1, sans aucun lien paie.
+- **Qui programme : M8.ctrl** (A-fix, puis A+, A-ersatz et la suite, dans l'ordre §3). TB.2 relit chaque tête et rejoue le banc visuel à chaque « TB INTÉGRATION <sha> ».
 
 ---
 
