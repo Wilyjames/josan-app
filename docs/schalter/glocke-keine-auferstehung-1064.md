@@ -30,7 +30,7 @@ Nothing else changes: signature, `security definer`, `search_path`, grants, E1 â
 ## Limits
 - An emitter that reopens an element and wants the SAME cloche back with the SAME text gets nothing under AN. It must say something different (e.g. "erneut zugewiesen").
 - A stale resend whose text differs (e.g. a count that moved) still brings the row back: the guard only stops identical resends.
-- `notification_upsert` (20261113432830, l.122) has the same `or n.zurueckgezogen_am is not null` branch. Not touched (out of the order); same fix possible in a later lot.
+- `notification_upsert` (20261113432830, l.122) had the same `or n.zurueckgezogen_am is not null` branch. Guarded since nÂ°1064b under THIS SAME key: migration `20261124030000_notification_upsert_garde_auferstehung.sql`, fiche `glocke-keine-auferstehung-upsert-1124.md`. Flipping this key to `"aus"` now turns both guards off.
 
 ## Before posing (M8)
 ```sql
