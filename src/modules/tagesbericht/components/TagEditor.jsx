@@ -53,6 +53,7 @@ import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
 import ThemaKarte, { EingabeRest } from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
+import { istLeer } from "../textFormat.js";
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -132,7 +133,9 @@ function startAus(serverTag, serverVersion, schluessel, mitAblage) {
   return { ...nur, rest: restAus(lokal, beruehrt, server) };
 }
 
-const leerZuNull = (s) => { const t = s == null ? "" : String(s); return t.trim() ? t : null; };
+// Un champ vide, de blancs, ou fait seulement de marques (« **** », « - », « [ ] ») part en null :
+// le serveur ne compte que ce qui a du contenu (textFormat.istLeer, A11).
+const leerZuNull = (s) => { const t = s == null ? "" : String(s); return istLeer(t) ? null : t; };
 
 /** p_tag tel que tagesbericht_tag_schreiben l'attend (contrat §2). */
 function pTagAus(entwurf, themaIds) {

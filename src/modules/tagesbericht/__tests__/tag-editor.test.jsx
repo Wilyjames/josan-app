@@ -279,6 +279,18 @@ describe("② comportement (miniHooks)", async () => {
     expect(D.schreib.mock.calls[1][0]).toMatchObject({ datum: DI, version: null });
   });
 
+  it("un champ fait seulement de marques (« **** », « - », « [ ] ») part en null : le serveur ne le compte pas", async () => {
+    const e = el(demoBericht(), MO);
+    let b = await rendern(e, R);
+    tippen(feld(b, T1, "erledigt"), "****"); tippen(feld(b, T1, "geplant"), "- \n[ ] "); tippen(feld(b, T3, "zielbezug"), "__wichtig__");
+    b = await rendern(e, R, 1);
+    knopf(b, "Speichern").props.onClick(); await ruhe();
+    const { tag } = D.schreib.mock.calls[0][0];
+    expect(tag.eintraege.find((x) => x.thema_id === T1).erledigt).toBeNull();
+    expect(tag.eintraege.find((x) => x.thema_id === T1).geplant).toBeNull();
+    expect(tag.eintraege.find((x) => x.thema_id === T3).zielbezug).toBe("__wichtig__");
+  });
+
   it("proposition d'heure : apparaît dès le premier texte, se reprend d'un geste, part avec le jour", async () => {
     const e = el(demoBericht(), DI);
     let b = await rendern(e, R);
