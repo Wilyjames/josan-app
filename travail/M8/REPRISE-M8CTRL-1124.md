@@ -137,3 +137,10 @@ Tu reprends le rôle **M8.ctrl** du projet josan-app : le **contrôleur** de M8 
 - **Hotfix sous ordre direct du propriétaire** (délégation 1065d) : posés sans relecture préalable.
   - Tu les contrôles **après coup**, avec les mêmes contrôles.
   - Demande un inverse SQL pour chaque migration, et la ligne de l'ordre au SUIVI (1065g à 1065l au 24.11).
+
+## Page de suivi (artifact)
+
+- **Page « Suivi M8 josan-cockpit »** : https://claude.ai/artifact/3zV5fwtgij1hMMJkUpSXn8 (mise à jour le 24.11 à 19:25Z).
+- Elle appartient au compte d'origine.
+- Pour la mettre à jour depuis ce compte, il faut que le propriétaire la partage avec **droit d'édition** (menu Partager de la page). Ensuite : Artifact read, puis publish avec `url`.
+- Sans ce partage, publie une page neuve du même nom et donne son lien au propriétaire.

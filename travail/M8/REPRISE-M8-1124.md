@@ -108,3 +108,10 @@ Tu reprends le rôle **M8** du projet josan-app : **coordinateur, et seul à pos
 - **M8.ctrl** : contrôleur ; il donne les cibles de carte et les GO.
 - **M6** et **M6.ctrl** : copie.
 - Personne d'autre ne pose en prod.
+
+## Page de suivi (artifact)
+
+- **Page « Suivi M8 josan-cockpit »** : https://claude.ai/artifact/3zV5fwtgij1hMMJkUpSXn8 (mise à jour le 24.11 à 19:25Z).
+- Elle appartient au compte d'origine.
+- Pour la mettre à jour depuis ce compte, il faut que le propriétaire la partage avec **droit d'édition** (menu Partager de la page). Ensuite : Artifact read, puis publish avec `url`.
+- Sans ce partage, publie une page neuve du même nom et donne son lien au propriétaire.
