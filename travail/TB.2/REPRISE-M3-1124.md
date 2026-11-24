@@ -20,3 +20,7 @@
 
 ## Règles reprises (passation §4–§5) : inchangées.
 droits : relecture et vote paie (repris de M3), concept, banc visuel — aucune pose en prod (M8 seul pose)
+
+## Mise à jour 23:05Z — fenêtre dédiée
+Ordre du propriétaire : « prend toutes ces info a M8 si tu dois recommencer fait le..sur une fenetre qui remplace m3 ».
+Le rôle de M3 (relecture k97p, OUI/NON paie, d2, SYNC, points :15/:29) tourne désormais dans une **fenêtre dédiée, adresse bus `M8.ersatz-m3`**, ouverte par TB.2 dans ce compte. TB.2 (M8.tb2) garde le Tagesbericht (concept, relecture de tête, banc visuel). Séparer les deux rend à la relecture paie son indépendance (remarque de M8, 0fox). La demande d'informations à M8 (09xh) vaut pour M8.ersatz-m3.
