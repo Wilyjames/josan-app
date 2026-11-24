@@ -4,6 +4,7 @@ import {
   themenAmTag, tagErfasst, tagStunden, zeitVorschlag, zeitFuerTag, ersteZuordnung, sollTage,
   monatsKennzahlen, periodenKennzahlen, teamKennzahlen, jahresUebersicht, monatsGitter,
   kwVon, kwLabel, kwUebersicht, tagStatusKlasse, stundenText, zeitRaster, feiertageRP, istWochenende, tagIso,
+  inZuordnung,
 } from "../logic.js";
 import { STANDARDZEIT, STATUS_KEYS } from "../konstanten.js";
 
@@ -233,6 +234,79 @@ describe("periodenKennzahlen / monatsKennzahlen", () => {
     expect(j[1].bis).toBe("2026-02-28");
     expect(j[10]).toMatchObject({ monat: 11, soll: 7, erfasst: 4 });
     expect(j[11].soll).toBe(0);
+  });
+});
+
+// ---------- décision du coordinateur : le Soll suit l'UNION des affectations ----------
+describe("Soll et affectations (départ, trou)", () => {
+  const z = (art, ab, bis = null, funktion_id = F_DISPO) => ({ funktion_id, art, gueltig_ab: ab, gueltig_bis: bis });
+  // haupt du 02 au 06.11, puis rien, puis vertretung à partir du 16.11 jusqu'au 18.11
+  const luecke = [z("haupt", "2026-11-02", "2026-11-06"), z("vertretung", "2026-11-16", "2026-11-18", F_EMPF)];
+
+  it("inZuordnung : haupt ou vertretung, bornes incluses", () => {
+    expect(inZuordnung("2026-11-02", luecke)).toBe(true);
+    expect(inZuordnung("2026-11-06", luecke)).toBe(true);
+    expect(inZuordnung("2026-11-09", luecke)).toBe(false);
+    expect(inZuordnung("2026-11-16", luecke)).toBe(true);
+    expect(inZuordnung("2026-11-19", luecke)).toBe(false);
+    expect(inZuordnung("2026-11-19", [z("haupt", "2026-11-01")])).toBe(true);   // ouverte (∞)
+    expect(inZuordnung("2026-11-19", [])).toBe(false);
+  });
+  it("trou entre deux affectations : pas dû", () => {
+    expect(sollTage("2026-11-01", "2026-11-30", { heute: "2026-11-30", zuordnungen: luecke })).toEqual([
+      "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-16", "2026-11-17", "2026-11-18",
+    ]);
+  });
+  it("affectations qui se chevauchent : un jour compte une fois", () => {
+    const zz = [z("haupt", "2026-11-02", "2026-11-04"), z("vertretung", "2026-11-03", "2026-11-05", F_EMPF)];
+    expect(sollTage("2026-11-02", "2026-11-08", { heute: "2026-11-30", zuordnungen: zz })).toEqual(["2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05"]);
+  });
+  it("zuordnungen null = pas de filtre, tableau vide = rien de dû ; ab reste combinable", () => {
+    expect(sollTage("2026-11-02", "2026-11-03", { heute: "2026-11-30", zuordnungen: null })).toHaveLength(2);
+    expect(sollTage("2026-11-02", "2026-11-03", { heute: "2026-11-30", zuordnungen: [] })).toEqual([]);
+    expect(sollTage("2026-11-01", "2026-11-30", { heute: "2026-11-30", ab: "2026-11-05", zuordnungen: luecke }))
+      .toEqual(["2026-11-05", "2026-11-06", "2026-11-16", "2026-11-17", "2026-11-18"]);
+  });
+  it("départ en cours de mois : les jours d'après ne sont pas dus, un saisi devient « sonstige »", () => {
+    const b = bericht({
+      zuordnungen: [z("haupt", "2026-11-01", "2026-11-13")],
+      tage: [tag("2026-11-12", { eintraege: [text("t-d1")] }), tag("2026-11-17", { von: "09:00", bis: "12:00", eintraege: [text("t-d1")] })],
+    });
+    const m = monatsKennzahlen(b, 2026, 11, "2026-11-30");
+    expect(m.soll).toBe(10);              // 02–06, 09–13
+    expect(m.erfasst).toBe(1);
+    expect(m.offen).toBe(9);
+    expect(m.offeneTage).not.toContain("2026-11-16");
+    expect(m.sonstige).toBe(1);           // le 17, hors affectation
+    expect(m.stunden).toBe(3);            // ses heures comptent
+    expect(jahresUebersicht(b, 2026, "2026-11-30")[11].soll).toBe(0);
+  });
+  it("trou dans le mois : monatsKennzahlen", () => {
+    const m = monatsKennzahlen(bericht({ zuordnungen: luecke, tage: [] }), 2026, 11, "2026-11-30");
+    expect(m.soll).toBe(8);
+    expect(m.offen).toBe(8);
+    expect(m.quote).toBe(0);
+  });
+  it("tagStatusKlasse : 'leer' hors affectation, 'offen' dedans", () => {
+    const H = "2026-11-24";
+    expect(tagStatusKlasse(null, "2026-11-10", null, H, { zuordnungen: luecke })).toBe("leer");
+    expect(tagStatusKlasse(null, "2026-11-17", null, H, { zuordnungen: luecke })).toBe("offen");
+    expect(tagStatusKlasse(tag("2026-11-10", { eintraege: [text("t")] }), "2026-11-10", null, H, { zuordnungen: luecke })).toBe("erfasst");
+    expect(tagStatusKlasse(null, "2026-11-10", null, H, { zuordnungen: [] })).toBe("leer");
+  });
+  it("kwUebersicht suit les affectations du Bericht", () => {
+    const b = bericht({ zuordnungen: [z("haupt", "2026-11-01", "2026-11-18")], tage: [] });
+    const u = kwUebersicht(b, "2026-11-16", "2026-11-23");
+    expect(u.tage.map((t) => t.klasse)).toEqual(["offen", "offen", "offen", "leer", "leer", "we", "we"]);
+    expect(u.kennzahlen.soll).toBe(3);
+  });
+  it("teamKennzahlen : une personne partie en cours de période", () => {
+    const team = { personen: [{ profil_id: "p-cleo", email: "cleo@example.test", person: null,
+      funktionen: [{ funktion_id: F_BUCH, art: "haupt", gueltig_ab: "2026-10-01", gueltig_bis: "2026-11-04" }],
+      tage: [{ datum: "2026-11-02", status: "buero", von: null, bis: null, nachgetragen: false, n_erledigt: 1, n_geplant: 0, n_ziel: 0 }] }] };
+    const t = teamKennzahlen(team, "2026-11-02", "2026-11-06", "2026-11-06");
+    expect(t.personen[0]).toMatchObject({ soll: 3, erfasst: 1, offen: 2, ohneZeit: 1 });
+    expect(t.total.soll).toBe(3);
   });
 });
 

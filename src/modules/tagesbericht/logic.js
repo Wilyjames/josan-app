@@ -21,9 +21,14 @@
 //      dès que le jour a un contenu (texte ou statut de travail) ; jamais pour
 //      urlaub/krank/frei/feiertag ni pour un jour vide.
 //  · ersteZuordnung(zuordnungen) → "YYYY-MM-DD"|null : le plus petit gueltig_ab.
-//  · sollTage(von, bis, { heute, ab, tage }) → ["YYYY-MM-DD"] : lundi–vendredi, sans
-//      fériés RP, ≤ heute, ≥ ab, sans les jours au statut `feiertag` de `tage`.
-//  · periodenKennzahlen(tage, von, bis, { heute, ab }) → Kennzahlen (voir KENNZAHLEN plus bas)
+//  · inZuordnung(datum, zuordnungen) → bool : au moins une affectation (haupt OU vertretung)
+//      en vigueur ce jour (gueltig_ab ≤ jour ≤ gueltig_bis|∞).
+//  · sollTage(von, bis, { heute, ab, zuordnungen, tage }) → ["YYYY-MM-DD"] : lundi–vendredi,
+//      sans fériés RP, ≤ heute, ≥ ab, couverts par l'UNION des affectations (décision du
+//      coordinateur : un départ, un trou entre deux affectations ne sont pas dus), sans les
+//      jours au statut `feiertag` de `tage`. `zuordnungen` absent (null) = pas de filtre ;
+//      un tableau (même vide) filtre. `ab` reste pour la compatibilité.
+//  · periodenKennzahlen(tage, von, bis, { heute, ab, zuordnungen }) → Kennzahlen (voir KENNZAHLEN)
 //  · monatsKennzahlen(bericht, jahr, monat, heute) → Kennzahlen (monat 1–12)
 //  · jahresUebersicht(bericht, jahr, heute) → 12 × { monat, von, bis, ...Kennzahlen }
 //  · teamKennzahlen(team, von, bis, heute) → { personen:[{ profil_id, email, ...Kennzahlen }], gesamt, total }
@@ -33,10 +38,10 @@
 //  · kwLabel(datum) → "KW 53 · 28.12.2026 – 03.01.2027"
 //  · kwUebersicht(bericht, datum, heute) → { kw, jahr, von, bis, label, tage:[{ datum, tag, erfasst,
 //      stunden, wochenende, feiertag, klasse }], kennzahlen }
-//  · tagStatusKlasse(tag, datum, feiertage, heute, { ab }?) → 'erfasst'|'offen'|'heute'|'we'|
+//  · tagStatusKlasse(tag, datum, feiertage, heute, { ab, zuordnungen }?) → 'erfasst'|'offen'|'heute'|'we'|
 //      'feiertag'|'urlaub'|'krank'|'frei'|'leer'. Ordre : statut urlaub/krank/frei/feiertag ›
 //      férié RP › saisi › aujourd'hui › week-end › jour ouvré passé non saisi (offen) › leer
-//      (futur, avant la première affectation). `feiertage` : Set, tableau ou null (= RP calculé).
+//      (futur, avant la première affectation, hors de toute affectation). `feiertage` : Set, tableau ou null (= RP calculé).
 //  · stundenText(n) → "8,5 Std." ("—" sans valeur) · zeitRaster() → ["05:00", …, "23:00"] (73)
 //  · feiertageRP(jahr) → Set des fériés RP · istWochenende(datum) · tagIso(x)
 //
@@ -45,7 +50,7 @@
 //   · erfasst      jours du Soll saisis (« saisi en jours ouvrés ») ;
 //   · soll / offen nombre de jours du Soll / du Soll non saisis (offeneTage : leur liste) ;
 //   · wochenende   samedis et dimanches saisis (jamais dans le Soll ni dans erfasst) ;
-//   · sonstige     jours ouvrés saisis HORS Soll (férié travaillé, futur, avant affectation) ;
+//   · sonstige     jours ouvrés saisis HORS Soll (férié travaillé, futur, hors affectation) ;
 //   · stunden      somme des heures de tous les jours de la période (week-end compris) ;
 //   · tageMitZeit  jours avec une heure ; ohneZeit : jours saisis SANS heure (hors
 //                  urlaub/krank/frei/feiertag, qui n'en ont pas à avoir) — jamais dans Ø ;
@@ -230,13 +235,20 @@ export function ersteZuordnung(zuordnungen) {
   return ab;
 }
 
-/** Les jours dus : lundi–vendredi, sans fériés RP, ≤ heute, ≥ ab, sans statut feiertag. */
-export function sollTage(von, bis, { heute = null, ab = null, tage = null } = {}) {
+/** Au moins une affectation (haupt ou vertretung) en vigueur ce jour-là. */
+export function inZuordnung(datum, zuordnungen) {
+  const d = tagIso(datum);
+  return !!d && (Array.isArray(zuordnungen) ? zuordnungen : []).some((z) => gilt(z, d));
+}
+
+/** Les jours dus : lundi–vendredi, sans fériés RP, ≤ heute, ≥ ab, dans une affectation, sans statut feiertag. */
+export function sollTage(von, bis, { heute = null, ab = null, zuordnungen = null, tage = null } = {}) {
   const h = heute == null ? "" : tagIso(heute);
   const a = ab == null ? "" : tagIso(ab);
   const frei = new Set((Array.isArray(tage) ? tage : []).filter((t) => t && t.status === "feiertag").map((t) => tagIso(t.datum)));
   return tageZwischen(von, bis).filter((d) => wochentag(d) < 5 && !istFeiertag(d)
-    && (!h || d <= h) && (!a || d >= a) && !frei.has(d));
+    && (!h || d <= h) && (!a || d >= a) && !frei.has(d)
+    && (!Array.isArray(zuordnungen) || inZuordnung(d, zuordnungen)));
 }
 
 function leereKennzahlen() {
@@ -258,7 +270,7 @@ const zaehle = (tag, feld, nFeld) => (Array.isArray(tag.eintraege)
   : Number(tag[nFeld]) || 0);
 
 /** Les Kennzahlen d'une liste de jours (forme Bericht ou Team) sur [von, bis]. */
-export function periodenKennzahlen(tage, von, bis, { heute = null, ab = null } = {}) {
+export function periodenKennzahlen(tage, von, bis, { heute = null, ab = null, zuordnungen = null } = {}) {
   const k = leereKennzahlen();
   const a = tagIso(von), b = tagIso(bis);
   if (!a || !b || a > b) return abschliessen(k);
@@ -270,7 +282,7 @@ export function periodenKennzahlen(tage, von, bis, { heute = null, ab = null } =
     proTag.set(d, t);
     imZeitraum.push(t);
   }
-  const soll = sollTage(a, b, { heute, ab, tage: imZeitraum });
+  const soll = sollTage(a, b, { heute, ab, zuordnungen, tage: imZeitraum });
   const sollSet = new Set(soll);
   k.soll = soll.length;
   for (const d of soll) { if (!tagErfasst(proTag.get(d))) k.offeneTage.push(d); }
@@ -297,7 +309,7 @@ export function periodenKennzahlen(tage, von, bis, { heute = null, ab = null } =
 export function monatsKennzahlen(bericht, jahr, monat, heute) {
   const j = Number(jahr), m = Number(monat);
   return periodenKennzahlen(bericht && bericht.tage, monatsErster(j, m), monatsLetzter(j, m),
-    { heute, ab: ersteZuordnung(bericht && bericht.zuordnungen) });
+    { heute, zuordnungen: (bericht && bericht.zuordnungen) || [] });
 }
 
 /** Les 12 mois d'une année. */
@@ -320,11 +332,11 @@ function summe(liste) {
   return abschliessen(k);
 }
 
-/** Par personne et en tout. Le Soll d'une personne commence à sa première affectation. */
+/** Par personne et en tout. Le Soll d'une personne ne couvre que les jours de ses affectations. */
 export function teamKennzahlen(team, von, bis, heute) {
   const personen = (team && Array.isArray(team.personen) ? team.personen : []).map((p) => ({
     profil_id: p.profil_id, email: p.email ?? null,
-    ...periodenKennzahlen(p.tage, von, bis, { heute, ab: ersteZuordnung(p.funktionen) }),
+    ...periodenKennzahlen(p.tage, von, bis, { heute, zuordnungen: p.funktionen || [] }),
   }));
   const gesamt = summe(personen);
   gesamt.offeneTage = [];   // une liste de jours n'a pas de sens sur plusieurs personnes
@@ -368,7 +380,7 @@ export function kwLabel(datum) {
 const alsSet = (f) => (f instanceof Set ? f : Array.isArray(f) ? new Set(f) : null);
 
 /** La classe d'une case de calendrier (sans le préfixe tb-monat-tag--). */
-export function tagStatusKlasse(tag, datum, feiertage, heute, { ab = null } = {}) {
+export function tagStatusKlasse(tag, datum, feiertage, heute, { ab = null, zuordnungen = null } = {}) {
   const d = tagIso(datum || (tag && tag.datum));
   if (!d) return "leer";
   const st = tag && tag.status;
@@ -380,7 +392,7 @@ export function tagStatusKlasse(tag, datum, feiertage, heute, { ab = null } = {}
   if (h && d === h) return "heute";
   if (wochentag(d) >= 5) return "we";
   const a = ab == null ? "" : tagIso(ab);
-  if (h && d < h && (!a || d >= a)) return "offen";
+  if (h && d < h && (!a || d >= a) && (!Array.isArray(zuordnungen) || inZuordnung(d, zuordnungen))) return "offen";
   return "leer";
 }
 
@@ -389,15 +401,15 @@ export function kwUebersicht(bericht, datum, heute) {
   const w = kwVon(datum);
   if (!w) return null;
   const tage = (bericht && Array.isArray(bericht.tage)) ? bericht.tage : [];
-  const ab = ersteZuordnung(bericht && bericht.zuordnungen);
+  const zuordnungen = (bericht && bericht.zuordnungen) || [];
   return {
     kw: w.kw, jahr: w.jahr, von: w.von, bis: w.bis, label: kwLabel(w.von),
     tage: w.tage.map((d) => {
       const tag = tage.find((t) => t && tagIso(t.datum) === d) || null;
       return { datum: d, tag, erfasst: tagErfasst(tag), stunden: tagStunden(tag), wochenende: wochentag(d) >= 5,
-        feiertag: istFeiertag(d), klasse: tagStatusKlasse(tag, d, null, heute, { ab }) };
+        feiertag: istFeiertag(d), klasse: tagStatusKlasse(tag, d, null, heute, { zuordnungen }) };
     }),
-    kennzahlen: periodenKennzahlen(tage, w.von, w.bis, { heute, ab }),
+    kennzahlen: periodenKennzahlen(tage, w.von, w.bis, { heute, zuordnungen }),
   };
 }
 
