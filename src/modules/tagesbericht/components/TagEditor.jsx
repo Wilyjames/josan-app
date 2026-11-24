@@ -1,0 +1,351 @@
+// ============================================================
+//  TAGESBERICHT · TagEditor — la saisie d'un jour (lot A4, 24.11.2026, SUIVI 1065n).
+//
+//  <TagEditor bericht={Bericht} datum="YYYY-MM-DD" nurLesen={bool} onGespeichert={(tag)=>…} />
+//  (+ onNeuLaden facultatif : relire le Bericht après un conflit 40001, voir plus bas).
+//
+//  CE QU'IL MONTRE.
+//   · L'en-tête du jour : date longue en allemand, KW (kwLabel), statut (liste STATUS + vide),
+//     Von/Bis (ZeitWahl), les heures (tagStunden → stundenText), le badge « Nachgetragen ».
+//   · Les blocs par fonction, tels que themenAmTag(bericht, datum) les rend (logic.js, A2) : un
+//     bloc de remplacement porte tb-funktion--vertretung et la mention « Vertretung ».
+//   · Une ThemaKarte par tâche (numéro dans le bloc, titre, les trois FELDER).
+//   · La proposition d'heure (zeitVorschlag) dès qu'un texte est saisi et que Von/Bis sont vides :
+//     une proposition, jamais une écriture — il faut la reprendre d'un geste.
+//
+//  CE QU'IL ÉCRIT. Rien pendant la frappe : après une pause de PAUSE_MS (1,5 s), ou sur
+//  « Speichern » (ou Ctrl/Cmd+S), le jour part ENTIER par useTagSpeichern() (hooks.js, A3), avec
+//  la version LUE : { datum, tag: p_tag, version }. p_tag = { status, von, bis, eintraege } où un
+//  texte vide (ou de blancs) part en null — le serveur ramène lui aussi '' à null.
+//   · 40001 : « Ein anderes Gerät war schneller » + « Neu laden ». Plus AUCUN envoi depuis cet
+//     éditeur tant que le jour n'est pas relu : on n'écrase jamais l'autre appareil.
+//   · 22023 : le message du serveur, tel quel, sous le champ concerné (heure, statut, ou le
+//     dernier champ touché).
+//   · Une heure incomplète (Von sans Bis, Bis avant Von) ne part pas d'elle-même : le champ le dit.
+//
+//  nurLesen (la GF) : aucun champ éditable, aucun bouton, aucun envoi.
+//  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
+// ============================================================
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { tt, activeLocale } from "../../../i18n.js";
+import { formatFuer } from "../../../lib/dates.js";
+import { STATUS, FELDER, statusLabel } from "../konstanten.js";
+import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
+import { useTagSpeichern } from "../hooks.js";
+import ThemaKarte from "./ThemaKarte.jsx";
+import ZeitWahl from "./ZeitWahl.jsx";
+
+/** La pause de frappe avant l'enregistrement automatique. */
+const PAUSE_MS = 1500;
+const FELD_KEYS = FELDER.map((f) => f.key);
+const KONFLIKT = "40001";
+const UNGUELTIG = "22023";
+
+const tagAusBericht = (bericht, datum) => ((bericht && bericht.tage) || []).find((t) => t && t.datum === datum) || null;
+
+/** Le brouillon local d'un jour : les textes en chaînes (jamais null dans un champ). */
+function entwurfAus(tag) {
+  const eintraege = {};
+  for (const e of (tag && tag.eintraege) || []) {
+    if (!e || !e.thema_id) continue;
+    const z = {};
+    for (const k of FELD_KEYS) z[k] = e[k] == null ? "" : String(e[k]);
+    eintraege[e.thema_id] = z;
+  }
+  return { status: (tag && tag.status) || "", von: (tag && tag.von) || null, bis: (tag && tag.bis) || null, eintraege };
+}
+
+const leerZuNull = (s) => { const t = s == null ? "" : String(s); return t.trim() ? t : null; };
+
+/** p_tag tel que tagesbericht_tag_schreiben l'attend (contrat §2). */
+function pTagAus(entwurf, themaIds) {
+  const ids = [...new Set([...themaIds, ...Object.keys(entwurf.eintraege)])];
+  return {
+    status: entwurf.status || null,
+    von: entwurf.von || null,
+    bis: entwurf.bis || null,
+    eintraege: ids.map((id) => {
+      const e = entwurf.eintraege[id] || {};
+      return { thema_id: id, erledigt: leerZuNull(e.erledigt), geplant: leerZuNull(e.geplant), zielbezug: leerZuNull(e.zielbezug) };
+    }),
+  };
+}
+
+const hatText = (entwurf) => Object.values(entwurf.eintraege).some((e) => FELD_KEYS.some((k) => leerZuNull(e && e[k]) !== null));
+
+function zeitProblem(von, bis) {
+  if (!von !== !bis) return tt("Von und Bis gehören zusammen");
+  if (von && bis && bis <= von) return tt("Bis muss nach Von liegen");
+  return "";
+}
+
+/** Où montrer un 22023 : l'heure, le statut, sinon le dernier champ touché. */
+function fehlerZiel(meldung, letztes) {
+  const m = String(meldung || "");
+  if (/^(Von|Bis)\b|Uhrzeit/.test(m)) return "zeit";
+  if (/^Status\b/.test(m)) return "status";
+  return letztes || "";
+}
+
+const meldungVon = (x) => (typeof x === "string" ? x : (x && (x.message || x.fehler)) || "");
+const codeVon = (x) => (x && typeof x === "object" && x.code != null ? String(x.code) : "");
+
+/** Le rendu d'écriture, quelle que soit sa forme : Tag, { tag }, { fehler, code } ou une exception. */
+function ergebnisLesen(res, err) {
+  if (err) return { fehler: meldungVon(err), code: codeVon(err) };
+  if (res && typeof res === "object" && (res.fehler || res.error)) {
+    const f = res.fehler || res.error;
+    return { fehler: meldungVon(f), code: res.code != null ? String(res.code) : codeVon(f) };
+  }
+  const tag = res && typeof res === "object" ? (res.datum ? res : res.tag || res.data || null) : null;
+  return tag ? { tag } : { fehler: "", code: "" };
+}
+
+/** La fonction d'écriture de useTagSpeichern(), qu'il rende une fonction ou un objet. */
+function schreiberAus(sp) {
+  if (typeof sp === "function") return sp;
+  if (!sp || typeof sp !== "object") return null;
+  const f = sp.speichern || sp.tagSchreiben || sp.schreiben || sp.mutateAsync;
+  return typeof f === "function" ? f : null;
+}
+
+function langesDatum(datum) {
+  const t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(datum || ""));
+  if (!t) return String(datum || "");
+  const d = new Date(+t[1], +t[2] - 1, +t[3], 12);
+  return formatFuer(activeLocale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+}
+
+const sicher = (f, ersatz) => { try { const v = f(); return v == null ? ersatz : v; } catch { return ersatz; } };
+
+export default function TagEditor({ bericht, datum, nurLesen = false, onGespeichert, onNeuLaden }) {
+  const eigen = useId();
+  const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
+  const speicher = useTagSpeichern();
+  const serverTag = tagAusBericht(bericht, datum);
+  const serverVersion = serverTag && serverTag.version != null ? serverTag.version : null;
+  const bloecke = useMemo(() => sicher(() => themenAmTag(bericht, datum), []), [bericht, datum]);
+  const themaIds = useMemo(() => bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id).filter(Boolean)), [bloecke]);
+  const vorschlag = useMemo(() => sicher(() => zeitVorschlag(bericht), null), [bericht]);
+
+  const [entwurf, setEntwurf] = useState(() => entwurfAus(serverTag));
+  const [stand, setStand] = useState("gespeichert");   // gespeichert · ungespeichert · speichert · konflikt
+  const [fehler, setFehler] = useState(null);          // { ziel, text }
+  const [nachgetragen, setNachgetragen] = useState(!!(serverTag && serverTag.nachgetragen));
+
+  // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
+  // la minuterie, l'écriture en cours. Lu et écrit dans les gestes et les effets seulement.
+  const box = useRef(null);
+  if (box.current === null) {
+    box.current = { entwurf, version: serverVersion, serverVersion, datum, dirty: false, laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null };
+  }
+
+  const speichern = async () => {
+    const z = box.current;
+    if (nurLesen || z.konflikt) return;
+    if (z.timer) { clearTimeout(z.timer); z.timer = null; }
+    const schreib = schreiberAus(speicher);
+    if (!schreib) { setStand("ungespeichert"); setFehler({ ziel: "", text: tt("Nicht gespeichert") }); return; }
+    if (z.laeuft) { z.nochmal = true; return; }
+    const gesendet = z.entwurf, tagDatum = z.datum;
+    const tag = pTagAus(gesendet, themaIds);
+    z.laeuft = true;
+    setStand("speichert");
+    let res, err;
+    try { res = await schreib({ datum: tagDatum, tag, version: z.version }); } catch (e) { err = e; }
+    z.laeuft = false;
+    if (z.datum !== tagDatum) return;                           // le jour a changé entre-temps
+    const out = ergebnisLesen(res, err);
+    if (!out.tag) {
+      z.nochmal = false;
+      if (out.code === KONFLIKT) {
+        z.konflikt = true;
+        if (z.timer) { clearTimeout(z.timer); z.timer = null; }
+        setFehler(null);
+        setStand("konflikt");
+        return;
+      }
+      const text = out.fehler || tt("Nicht gespeichert");
+      setFehler({ ziel: out.code === UNGUELTIG ? fehlerZiel(text, z.letztes) : "", text });
+      setStand("ungespeichert");
+      return;
+    }
+    if (out.tag.version != null) z.version = out.tag.version;
+    setNachgetragen(!!out.tag.nachgetragen);
+    setFehler(null);
+    if (z.entwurf === gesendet) { z.dirty = false; setStand("gespeichert"); } else setStand("ungespeichert");
+    if (typeof onGespeichert === "function") onGespeichert(out.tag);
+    if (z.nochmal) { z.nochmal = false; z.speichern(); }
+  };
+
+  useEffect(() => { box.current.speichern = speichern; });
+
+  // Un autre jour, ou une version neuve relue du serveur (après « Neu laden », ou d'un autre
+  // appareil) : le brouillon repart du serveur — sauf pendant une frappe, et sauf notre propre écho.
+  useEffect(() => {
+    const z = box.current;
+    const tagWechsel = z.datum !== datum;
+    if (!tagWechsel && serverVersion === z.serverVersion) return;
+    if (tagWechsel && z.timer) {                              // la frappe en attente du jour quitté part d'abord
+      clearTimeout(z.timer); z.timer = null;
+      if (z.dirty && !z.konflikt && z.speichern) z.speichern();
+    }
+    z.serverVersion = serverVersion;
+    if (!tagWechsel && !z.konflikt && (z.dirty || serverVersion === z.version)) return;
+    Object.assign(z, { datum, version: serverVersion, dirty: false, konflikt: false, nochmal: false, letztes: "", entwurf: entwurfAus(serverTag) });
+    // relecture du serveur : le brouillon local est remplacé une fois, sur un changement de jour ou de version
+    setEntwurf(z.entwurf);
+    setStand("gespeichert");
+    setFehler(null);
+    setNachgetragen(!!(serverTag && serverTag.nachgetragen));
+  }, [datum, serverVersion]);   // eslint-disable-line react-hooks/exhaustive-deps
+
+  // En quittant l'écran, une frappe encore en attente part (jamais après un conflit).
+  useEffect(() => () => {
+    const z = box.current;
+    if (z.timer) { clearTimeout(z.timer); z.timer = null; if (z.dirty && !z.konflikt && z.speichern) z.speichern(); }
+  }, []);
+
+  const aendern = (wie, ziel) => {
+    if (nurLesen) return;
+    const z = box.current;
+    const neu = wie(z.entwurf);
+    z.entwurf = neu; z.dirty = true; z.letztes = ziel;
+    setEntwurf(neu);
+    if (fehler && (fehler.ziel === ziel || !fehler.ziel)) setFehler(null);
+    if (z.konflikt) return;                                    // plus aucun envoi avant relecture
+    setStand("ungespeichert");
+    if (z.timer) { clearTimeout(z.timer); z.timer = null; }
+    if (zeitProblem(neu.von, neu.bis)) return;                 // une heure incomplète ne part pas seule
+    z.timer = setTimeout(() => { z.timer = null; if (z.speichern) z.speichern(); }, PAUSE_MS);
+  };
+
+  const textAendern = (themaId, feld, wert) => aendern((alt) => ({
+    ...alt,
+    eintraege: { ...alt.eintraege, [themaId]: { erledigt: "", geplant: "", zielbezug: "", ...(alt.eintraege[themaId] || {}), [feld]: wert } },
+  }), themaId + ":" + feld);
+
+  const neuLaden = () => {
+    if (typeof onNeuLaden === "function") onNeuLaden(datum);
+    else if (speicher && typeof speicher.neuLaden === "function") speicher.neuLaden(datum);
+    else if (typeof window !== "undefined" && window.location) window.location.reload();
+  };
+
+  const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
+  const zeitHinweis = nurLesen ? "" : zeitProblem(entwurf.von, entwurf.bis);
+  const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
+  const statusFehler = fehler && fehler.ziel === "status" ? fehler.text : "";
+  const zeigeVorschlag = !nurLesen && vorschlag && vorschlag.von && vorschlag.bis && !entwurf.von && !entwurf.bis && hatText(entwurf);
+  const titelId = basis + "-titel";
+  const statusId = basis + "-status";
+  const zeitHinweisId = basis + "-zeit-hinweis";
+  const kw = sicher(() => kwLabel(datum), "");
+
+  const standText = {
+    gespeichert: tt("Gespeichert"),
+    ungespeichert: tt("Nicht gespeichert"),
+    speichert: tt("Wird gespeichert …"),
+    konflikt: tt("Nicht gespeichert"),
+  }[stand];
+
+  return (
+    <section
+      className="tb-tag"
+      aria-labelledby={titelId}
+      onKeyDown={nurLesen ? undefined : (e) => {
+        if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "s") { e.preventDefault(); speichern(); }
+      }}
+    >
+      <header className="tb-tag-kopf">
+        <h2 id={titelId} className="tb-kopf-titel">{langesDatum(datum)}</h2>
+        {kw ? <span className="tb-kopf-unter">{kw}</span> : null}
+        {nachgetragen ? <span className="tb-nachgetragen">{tt("Nachgetragen")}</span> : null}
+
+        {nurLesen ? (
+          <span className={"tb-tag-status" + (entwurf.status ? " tb-status-" + entwurf.status : "")}>
+            {entwurf.status ? statusLabel(entwurf.status) : tt("Kein Status")}
+          </span>
+        ) : (
+          <span className="tb-tag-status">
+            <label className="tb-feld-label" htmlFor={statusId}>{tt("Status")}</label>{" "}
+            <select
+              id={statusId}
+              className="tb-feld-text"
+              value={entwurf.status}
+              aria-invalid={statusFehler ? "true" : undefined}
+              aria-describedby={statusFehler ? statusId + "-fehler" : undefined}
+              onChange={(e) => { const v = e.target.value; aendern((alt) => ({ ...alt, status: v }), "status"); }}
+            >
+              <option value="">{tt("— kein Status —")}</option>
+              {STATUS.map((s) => <option key={s.key} value={s.key}>{tt(s.label)}</option>)}
+            </select>
+            {statusFehler ? <span id={statusId + "-fehler"} className="tb-fehler" role="alert">{statusFehler}</span> : null}
+          </span>
+        )}
+
+        <ZeitWahl id={basis + "-von"} label={tt("Von")} wert={entwurf.von} nurLesen={nurLesen}
+          beschrieben={zeitHinweis ? zeitHinweisId : ""}
+          onChange={(v) => aendern((alt) => ({ ...alt, von: v }), "zeit")} />
+        <ZeitWahl id={basis + "-bis"} label={tt("Bis")} wert={entwurf.bis} nurLesen={nurLesen}
+          beschrieben={zeitHinweis ? zeitHinweisId : ""} fehler={zeitFehler}
+          onChange={(v) => aendern((alt) => ({ ...alt, bis: v }), "zeit")} />
+        <span className="tb-tag-stunden">{stunden == null ? "—" : sicher(() => stundenText(stunden), String(stunden))}</span>
+        {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
+
+        {zeigeVorschlag ? (
+          <span className="tb-hinweis" data-anker="tagesbericht.zeitvorschlag">
+            {tt("Vorschlag")}: {vorschlag.von}–{vorschlag.bis}{" "}
+            <button type="button" className="tb-knopf"
+              onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
+              {tt("Übernehmen")}
+            </button>
+          </span>
+        ) : null}
+      </header>
+
+      {bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
+
+      {bloecke.map((b, bi) => {
+        const f = (b && b.funktion) || {};
+        const kopfId = basis + "-f-" + String(f.id || bi);
+        return (
+          <section key={String(f.id || bi) + (b.vertretung ? ":v" : "")}
+            className={"tb-funktion" + (b.vertretung ? " tb-funktion--vertretung" : "")} aria-labelledby={kopfId}>
+            <header className="tb-funktion-kopf">
+              <h3 id={kopfId}>{f.name}</h3>
+              {b.vertretung ? <span className="tb-hinweis">{tt("Vertretung")}</span> : null}
+            </header>
+            {((b && b.themen) || []).map((t, ti) => {
+              const fm = fehler && typeof fehler.ziel === "string" && fehler.ziel.startsWith(t.id + ":")
+                ? { [fehler.ziel.slice(t.id.length + 1)]: fehler.text } : null;
+              return (
+                <ThemaKarte key={t.id} thema={t} nr={ti + 1} idPraefix={basis} nurLesen={nurLesen}
+                  eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
+                  onAendern={(feld, wert) => textAendern(t.id, feld, wert)} />
+              );
+            })}
+          </section>
+        );
+      })}
+
+      {fehler && !fehler.ziel ? <p className="tb-fehler" role="alert">{fehler.text}</p> : null}
+
+      {stand === "konflikt" ? (
+        <div className="tb-fehler" role="alert">
+          {tt("Ein anderes Gerät war schneller — bitte neu laden.")}{" "}
+          <button type="button" className="tb-knopf" onClick={neuLaden}>{tt("Neu laden")}</button>
+        </div>
+      ) : null}
+
+      {nurLesen ? null : (
+        <div className="tb-werkzeug">
+          <button type="button" className="tb-knopf tb-knopf-prim" onClick={() => speichern()}
+            disabled={stand === "konflikt" || stand === "speichert"}>
+            {tt("Speichern")}
+          </button>{" "}
+          <span className="tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{standText}</span>
+        </div>
+      )}
+    </section>
+  );
+}

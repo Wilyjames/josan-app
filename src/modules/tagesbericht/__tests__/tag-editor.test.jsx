@@ -1,0 +1,351 @@
+// TAGESBERICHT · A4 — TagEditor, ThemaKarte, ZeitWahl (24.11.2026, SUIVI 1065n). MONDE INVENTÉ (fonctions et
+// tâches de démo, aucune personne, aucune donnée du classeur).
+//  ① rendu RÉEL (react-dom/server) : en-tête, blocs, tâches, labels liés, vertretung seulement si présente.
+//  ② COMPORTEMENT (moteur miniHooks du dépôt, sans navigateur) : proposition d'heure, débounce 1,5 s et forme
+//     de p_tag, 40001 (jamais d'écrasement), 22023 (message sous le champ), nurLesen sans champ éditable.
+//  logic.js (A2) et hooks.js (A3) sont remplacés par des doubles qui suivent le contrat (§5).
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const D = vi.hoisted(() => ({ schreib: null, hookAufrufe: 0 }));
+
+vi.mock("../logic.js", () => {
+  const gilt = (x, tag) => x.gueltig_ab <= tag && (!x.gueltig_bis || tag <= x.gueltig_bis);
+  // Un double fidèle à la règle du contrat (§2) : haupt du jour, vertretung les jours de vertretung_aktiv, triés.
+  const themenAmTag = (b, tag) => {
+    const raus = [];
+    const fn = [...b.funktionen].sort((x, y) => x.position - y.position);
+    for (const f of fn) {
+      const z = b.zuordnungen.filter((x) => x.funktion_id === f.id && gilt(x, tag));
+      const haupt = z.some((x) => x.art === "haupt");
+      const vertr = !haupt && z.some((x) => x.art === "vertretung") && (b.vertretung_aktiv || []).some((v) => v.funktion_id === f.id && v.datum === tag);
+      if (!haupt && !vertr) continue;
+      const themen = b.themen.filter((t) => t.funktion_id === f.id && gilt(t, tag)).sort((x, y) => x.position - y.position);
+      raus.push({ funktion: f, themen, vertretung: vertr });
+    }
+    return raus;
+  };
+  const min = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  return {
+    themenAmTag,
+    tagStunden: (t) => (t && t.von && t.bis ? (min(t.bis) - min(t.von)) / 60 : null),
+    zeitVorschlag: (b) => (b.person && b.person.std_von ? { von: b.person.std_von, bis: b.person.std_bis } : b.standard || { von: "09:00", bis: "17:30" }),
+    kwLabel: () => "KW 48",
+    stundenText: (n) => String(n).replace(".", ",") + " Std.",
+    zeitRaster: () => { const r = []; for (let m = 300; m <= 1380; m += 15) r.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); return r; },
+  };
+});
+vi.mock("../hooks.js", () => ({
+  useTagSpeichern: () => { D.hookAufrufe += 1; return { speichern: (...a) => D.schreib(...a) }; },
+}));
+
+const T1 = "00000000-0000-4000-8000-000000000001", T2 = "00000000-0000-4000-8000-000000000002";
+const T3 = "00000000-0000-4000-8000-000000000003", T4 = "00000000-0000-4000-8000-000000000004";
+const MO = "2026-11-23", DI = "2026-11-24";
+function demoBericht(tage) {
+  return {
+    profil_id: "00000000-0000-4000-8000-0000000000aa",
+    standard: { von: "09:00", bis: "17:30" },
+    person: { std_von: "08:00", std_bis: "16:30", farbe: "saphir" },
+    funktionen: [{ id: "verwaltung", name: "Verwaltung", position: 3 }, { id: "tank", name: "Tank", position: 1 }, { id: "ln", name: "LN", position: 2 }],
+    zuordnungen: [
+      { funktion_id: "tank", art: "haupt", gueltig_ab: "2026-01-01", gueltig_bis: null },
+      { funktion_id: "ln", art: "haupt", gueltig_ab: "2026-01-01", gueltig_bis: null },
+      { funktion_id: "verwaltung", art: "vertretung", gueltig_ab: "2026-01-01", gueltig_bis: null },
+    ],
+    themen: [
+      { id: T2, funktion_id: "tank", titel: "Belege abgleichen", position: 2, gueltig_ab: "2026-01-01", gueltig_bis: null },
+      { id: T1, funktion_id: "tank", titel: "Tankkarten prüfen", position: 1, gueltig_ab: "2026-01-01", gueltig_bis: null },
+      { id: T3, funktion_id: "ln", titel: "LN-Postfach", position: 1, gueltig_ab: "2026-01-01", gueltig_bis: null },
+      { id: T4, funktion_id: "verwaltung", titel: "Post verteilen", position: 1, gueltig_ab: "2026-01-01", gueltig_bis: null },
+    ],
+    tage: tage === undefined ? [{ datum: MO, status: "buero", von: null, bis: null, version: 3, nachgetragen: false, geaendert_am: "2026-11-23T16:00:00Z",
+      eintraege: [{ thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: null }] }] : tage,
+    vertretung_aktiv: [{ funktion_id: "verwaltung", datum: MO }],
+  };
+}
+const gespeichert = (datum, version, extra = {}) => ({ datum, status: null, von: null, bis: null, version, nachgetragen: false, geaendert_am: "2026-11-24T10:00:00Z", eintraege: [], ...extra });
+
+// ① ------------------------------------------------------------------------------------------------
+describe("① rendu réel (react-dom/server)", async () => {
+  // importés À LA COLLECTE, avant que ② ne remplace « react » par le moteur miniHooks
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { default: TagEditor } = await import("../components/TagEditor.jsx");
+  const html = (b, datum, nurLesen = false) => renderToStaticMarkup(<TagEditor bericht={b} datum={datum} nurLesen={nurLesen} onGespeichert={() => {}} />);
+
+  it("en-tête : date longue allemande, KW, statut (10 + vide), Von/Bis, heures, aria-live", () => {
+    const h = html(demoBericht(), MO);
+    expect(h).toContain("Montag, 23. November 2026");
+    expect(h).toContain("KW 48");
+    expect((h.match(/<option value="[a-z]*"/g) || []).length).toBe(11);
+    expect(h).toMatch(/<option value="buero" selected="">Büro<\/option>/);
+    expect(h).toContain('aria-live="polite"');
+    expect(h).toMatch(/class="tb-tag-stunden">—</);
+    expect(h).not.toContain("tb-nachgetragen");
+  });
+
+  it("les blocs suivent themenAmTag, triés ; la tâche porte numéro, titre, 3 champs aux labels LIÉS, compteur", () => {
+    const h = html(demoBericht(), MO);
+    expect((h.match(/class="tb-funktion[ "]/g) || []).length).toBe(3);
+    expect(h.indexOf(">Tank<")).toBeLessThan(h.indexOf(">LN<"));
+    expect(h.indexOf("Tankkarten prüfen")).toBeLessThan(h.indexOf("Belege abgleichen"));
+    expect((h.match(/<textarea/g) || []).length).toBe(12);
+    for (const m of h.matchAll(/<label class="tb-feld-label" for="([^"]+)"/g)) expect(h).toContain(`id="${m[1]}"`);
+    expect((h.match(/<label class="tb-feld-label" for=/g) || []).length).toBe(12 + 1 + 2);   // 12 champs + statut + von/bis
+    expect(h).toContain("Erledigt — was genau? Ergebnis?");
+    expect(h).toContain("Pro Thema konkret, mit Bezug und Ergebnis");
+    expect(h).toContain("14 / 4000");
+    expect(h).toContain('maxLength="4000"');
+  });
+
+  it("vertretung : le bloc de remplacement porte tb-funktion--vertretung et « Vertretung » — seulement le jour listé", () => {
+    const mo = html(demoBericht(), MO);
+    expect(mo).toContain("tb-funktion tb-funktion--vertretung");
+    expect(mo).toContain(">Vertretung<");
+    expect(mo).toContain("Post verteilen");
+    const di = html(demoBericht(), DI);
+    expect(di).not.toContain("tb-funktion--vertretung");
+    expect(di).not.toContain("Vertretung<");
+    expect((di.match(/class="tb-funktion"/g) || []).length).toBe(2);
+  });
+
+  it("proposition d'heure : jour avec texte et sans Von/Bis → proposée (celle de la personne) ; jour vide → rien", () => {
+    expect(html(demoBericht(), MO)).toMatch(/Vorschlag: 08:00–16:30/);
+    expect(html(demoBericht(), DI)).not.toContain("Vorschlag");
+  });
+
+  it("badge Nachgetragen si tag.nachgetragen", () => {
+    const b = demoBericht([{ ...demoBericht().tage[0], nachgetragen: true }]);
+    expect(html(b, MO)).toContain('class="tb-nachgetragen"');
+  });
+
+  it("nurLesen : aucun champ éditable, aucun bouton, le texte se lit", () => {
+    const b = demoBericht([{ ...demoBericht().tage[0], von: "08:00", bis: "16:30" }]);
+    const h = html(b, MO, true);
+    expect(h).not.toMatch(/<(textarea|input|select|button)\b/);
+    expect(h).toContain("Karten geprüft");
+    expect(h).toContain("tb-status-buero");
+    expect(h).toContain("8,5 Std.");
+    expect(h).not.toContain("Vorschlag");
+  });
+
+  it("source : aucune couleur en dur, aucun style en ligne, aucun import de paie, textes par tt()", () => {
+    for (const f of ["TagEditor.jsx", "ThemaKarte.jsx", "ZeitWahl.jsx"]) {
+      const q = readFileSync(fileURLToPath(new URL("../components/" + f, import.meta.url)), "utf8");
+      expect(q, f).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/);
+      expect(q, f).not.toMatch(/style=\{/);
+      expect(q, f).not.toMatch(/from\s+["'][^"']*(lohn|abwesenheit|zeitbefund|stundenzettel)/i);
+      for (const k of q.matchAll(/className=["{]"?([^"}]+)/g)) for (const c of k[1].split(/\s+/).filter((c) => /^[a-z]/.test(c))) expect(c, f).toMatch(/^tb-/);
+      expect(q, f).toContain("tt(");
+    }
+  });
+});
+
+// ② ------------------------------------------------------------------------------------------------
+describe("② comportement (miniHooks)", async () => {
+  vi.resetModules();
+  const { miniReact, rendern, finden, text, zuruecksetzen } = await import("../../anforderungen/__tests__/miniHooks.js");
+  vi.doMock("react", async () => miniReact(await vi.importActual("react")));
+  const R = await import("react");
+  const { default: TagEditor } = await import("../components/TagEditor.jsx");
+  const { default: ZeitWahl } = await import("../components/ZeitWahl.jsx");
+
+  const ruhe = async () => { for (let k = 0; k < 20; k++) await Promise.resolve(); };
+  const alle = (b, pred) => { const r = []; const geh = (n) => { if (Array.isArray(n)) return n.forEach(geh); if (!n || typeof n !== "object") return; if (pred(n)) r.push(n); (n.kinder || []).forEach(geh); }; geh(b); return r; };
+  const feld = (b, themaId, key) => { const f = alle(b, (n) => n.type === "textarea" && String(n.props.id).endsWith("-" + themaId + "-" + key)); expect(f.length, themaId + key).toBe(1); return f[0]; };
+  const knopf = (b, wort) => { const k = alle(b, (n) => n.type === "button" && text(n).includes(wort)); expect(k.length, wort).toBeGreaterThan(0); return k[0]; };
+  const zeit = (b, welche) => alle(b, (n) => n.type === "input" && String(n.props.id).endsWith("-" + welche))[0];
+  const stand = (b) => finden(b, "className", "tb-gespeichert")[0];
+  const tippen = (n, v) => n.props.onChange({ target: { value: v } });
+
+  let onGespeichert, onNeuLaden;
+  beforeEach(() => {
+    zuruecksetzen(); vi.useFakeTimers();
+    onGespeichert = vi.fn(); onNeuLaden = vi.fn();
+    D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, (version || 0) + 1));
+  });
+  afterEach(() => { vi.useRealTimers(); });
+  const el = (b, datum, nurLesen = false) => <TagEditor bericht={b} datum={datum} nurLesen={nurLesen} onGespeichert={onGespeichert} onNeuLaden={onNeuLaden} />;
+
+  it("débounce : rien pendant la frappe, UN envoi 1,5 s après la dernière touche, avec la version LUE et p_tag complet", async () => {
+    const e = el(demoBericht(), MO);
+    let b = await rendern(e, R);
+    expect(stand(b).props["aria-live"]).toBe("polite");
+    expect(text(stand(b))).toBe("Gespeichert");
+    tippen(feld(b, T2, "erledigt"), "Bel"); b = await rendern(e, R, 1);
+    vi.advanceTimersByTime(1000);
+    tippen(feld(b, T2, "erledigt"), "Belege 1–12 abgeglichen"); b = await rendern(e, R, 1);
+    expect(text(stand(b))).toBe("Nicht gespeichert");
+    vi.advanceTimersByTime(1499); await ruhe();
+    expect(D.schreib).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    expect(D.schreib).toHaveBeenCalledWith({
+      datum: MO, version: 3,
+      tag: {
+        status: "buero", von: null, bis: null,
+        eintraege: [
+          { thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: null },
+          { thema_id: T2, erledigt: "Belege 1–12 abgeglichen", geplant: null, zielbezug: null },
+          { thema_id: T3, erledigt: null, geplant: null, zielbezug: null },
+          { thema_id: T4, erledigt: null, geplant: null, zielbezug: null },
+        ],
+      },
+    });
+    b = await rendern(e, R, 1);
+    expect(text(stand(b))).toBe("Gespeichert");
+    expect(onGespeichert).toHaveBeenCalledWith(expect.objectContaining({ datum: MO, version: 4 }));
+    // l'envoi suivant porte la version RENDUE par le serveur
+    tippen(feld(b, T1, "geplant"), "Morgen Rest"); await rendern(e, R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(2);
+    expect(D.schreib.mock.calls[1][0].version).toBe(4);
+  });
+
+  it("texte vidé ou de blancs → null dans p_tag ; statut vide → null ; jour neuf → version null", async () => {
+    const e = el(demoBericht(), MO);
+    let b = await rendern(e, R);
+    tippen(feld(b, T1, "erledigt"), ""); tippen(feld(b, T3, "zielbezug"), "   ");
+    const sel = alle(b, (n) => n.type === "select")[0];
+    sel.props.onChange({ target: { value: "" } });
+    b = await rendern(e, R, 1);
+    knopf(b, "Speichern").props.onClick(); await ruhe();
+    const { tag } = D.schreib.mock.calls[0][0];
+    expect(tag.status).toBeNull();
+    expect(tag.eintraege.find((x) => x.thema_id === T1).erledigt).toBeNull();
+    expect(tag.eintraege.find((x) => x.thema_id === T3).zielbezug).toBeNull();
+
+    zuruecksetzen();
+    const e2 = el(demoBericht(), DI);
+    b = await rendern(e2, R);
+    tippen(feld(b, T3, "erledigt"), "Postfach leer"); await rendern(e2, R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib.mock.calls[1][0]).toMatchObject({ datum: DI, version: null });
+  });
+
+  it("proposition d'heure : apparaît dès le premier texte, se reprend d'un geste, part avec le jour", async () => {
+    const e = el(demoBericht(), DI);
+    let b = await rendern(e, R);
+    expect(finden(b, "data-anker", "tagesbericht.zeitvorschlag")).toHaveLength(0);
+    tippen(feld(b, T1, "erledigt"), "Karten geprüft"); b = await rendern(e, R, 1);
+    const v = finden(b, "data-anker", "tagesbericht.zeitvorschlag");
+    expect(v).toHaveLength(1);
+    expect(text(v[0])).toContain("08:00–16:30");
+    knopf(b, "Übernehmen").props.onClick(); b = await rendern(e, R, 2);
+    expect(finden(b, "data-anker", "tagesbericht.zeitvorschlag")).toHaveLength(0);
+    expect(zeit(b, "von").props.value).toBe("08:00");
+    expect(zeit(b, "bis").props.value).toBe("16:30");
+    expect(text(finden(b, "className", "tb-tag-stunden")[0])).toBe("8,5 Std.");
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib.mock.calls.at(-1)[0].tag).toMatchObject({ von: "08:00", bis: "16:30" });
+  });
+
+  it("une heure incomplète ne part pas seule (Von sans Bis) : le champ le dit", async () => {
+    const e = el(demoBericht(), DI);
+    let b = await rendern(e, R);
+    zeit(b, "von").props.onBlur({ target: { value: "7:45" } }); b = await rendern(e, R, 2);
+    expect(zeit(b, "von").props.value).toBe("07:45");
+    expect(text(b)).toContain("Von und Bis gehören zusammen");
+    vi.advanceTimersByTime(5000); await ruhe();
+    expect(D.schreib).not.toHaveBeenCalled();
+    zeit(b, "bis").props.onBlur({ target: { value: "1615" } }); await rendern(e, R, 2);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    expect(D.schreib.mock.calls[0][0].tag).toMatchObject({ von: "07:45", bis: "16:15" });
+  });
+
+  it("40001 : « Ein anderes Gerät war schneller » + « Neu laden », plus AUCUN envoi, puis reprise sur la version relue", async () => {
+    D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
+    let bericht = demoBericht();
+    let b = await rendern(el(bericht, MO), R);
+    tippen(feld(b, T2, "erledigt"), "Meine Fassung"); await rendern(el(bericht, MO), R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    b = await rendern(el(bericht, MO), R, 1);
+    expect(text(b)).toContain("Ein anderes Gerät war schneller");
+    expect(knopf(b, "Speichern").props.disabled).toBe(true);
+    expect(onGespeichert).not.toHaveBeenCalled();
+    // frappe et Ctrl+S après le conflit : rien ne part
+    tippen(feld(b, T2, "erledigt"), "Meine Fassung, länger"); b = await rendern(el(bericht, MO), R, 1);
+    alle(b, (n) => n.type === "section" && n.props.className === "tb-tag")[0].props.onKeyDown({ key: "s", ctrlKey: true, preventDefault() {} });
+    vi.advanceTimersByTime(10000); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    knopf(b, "Neu laden").props.onClick();
+    expect(onNeuLaden).toHaveBeenCalledWith(MO);
+    // la relecture rend la version de l'autre appareil : le brouillon repart du serveur
+    bericht = demoBericht([{ ...demoBericht().tage[0], version: 5, eintraege: [{ thema_id: T2, erledigt: "Fassung des anderen Geräts", geplant: null, zielbezug: null }] }]);
+    b = await rendern(el(bericht, MO), R, 2);
+    expect(text(b)).not.toContain("Ein anderes Gerät war schneller");
+    expect(feld(b, T2, "erledigt").props.value).toBe("Fassung des anderen Geräts");
+    D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, version + 1));
+    tippen(feld(b, T2, "geplant"), "Weiter"); await rendern(el(bericht, MO), R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    expect(D.schreib.mock.calls[0][0].version).toBe(5);
+  });
+
+  it("22023 : le message du serveur, tel quel, sous le champ touché (texte) ou sous l'heure", async () => {
+    D.schreib = vi.fn(async () => { const f = new Error("erledigt: höchstens 4000 Zeichen"); f.code = "22023"; throw f; });
+    const e = el(demoBericht(), MO);
+    let b = await rendern(e, R);
+    tippen(feld(b, T2, "erledigt"), "x"); await rendern(e, R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    b = await rendern(e, R, 1);
+    const ta = feld(b, T2, "erledigt");
+    expect(ta.props["aria-invalid"]).toBe("true");
+    const fid = ta.props["aria-describedby"].split(" ").find((x) => x.endsWith("-fehler"));
+    const meldung = finden(b, "id", fid)[0];
+    expect(meldung.props.className).toBe("tb-fehler");
+    expect(text(meldung)).toBe("erledigt: höchstens 4000 Zeichen");
+    expect(text(stand(b))).toBe("Nicht gespeichert");
+
+    D.schreib = vi.fn(async () => ({ fehler: "Bis muss nach Von liegen", code: "22023" }));
+    knopf(b, "Speichern").props.onClick(); await ruhe();
+    b = await rendern(e, R, 1);
+    const bis = zeit(b, "bis");
+    expect(bis.props["aria-invalid"]).toBe("true");
+    expect(text(finden(b, "id", bis.props.id + "-fehler")[0])).toBe("Bis muss nach Von liegen");
+    expect(feld(b, T2, "erledigt").props["aria-invalid"]).toBeUndefined();
+  });
+
+  it("Ctrl+S enregistre tout de suite, sans attendre la pause", async () => {
+    const e = el(demoBericht(), MO);
+    let b = await rendern(e, R);
+    tippen(feld(b, T3, "geplant"), "Freitag"); b = await rendern(e, R, 1);
+    let verhindert = false;
+    alle(b, (n) => n.type === "section" && n.props.className === "tb-tag")[0].props.onKeyDown({ key: "s", ctrlKey: true, preventDefault() { verhindert = true; } });
+    await ruhe();
+    expect(verhindert).toBe(true);
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(3000); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);   // la minuterie de la frappe est annulée
+  });
+
+  it("nurLesen : aucun champ éditable, aucun envoi", async () => {
+    const b = await rendern(el(demoBericht(), MO, true), R);
+    expect(alle(b, (n) => ["textarea", "input", "select", "button"].includes(n.type))).toHaveLength(0);
+    expect(text(b)).toContain("Karten geprüft");
+    vi.advanceTimersByTime(5000); await ruhe();
+    expect(D.schreib).not.toHaveBeenCalled();
+  });
+
+  it("ZeitWahl : liste du raster + saisie libre validée (930 → 09:30 ; 25:00 refusé, rien ne remonte)", async () => {
+    const onChange = vi.fn();
+    const e = <ZeitWahl id="z" label="Von" wert={null} onChange={onChange} />;
+    let b = await rendern(e, R);
+    const input = alle(b, (n) => n.type === "input")[0];
+    expect(input.props.list).toBe("z-raster");
+    const opts = alle(b, (n) => n.type === "option").map((n) => n.props.value);
+    expect(opts[0]).toBe("05:00"); expect(opts.at(-1)).toBe("23:00"); expect(opts).toHaveLength(73);
+    expect(alle(b, (n) => n.type === "label")[0].props.htmlFor).toBe("z");
+    input.props.onBlur({ target: { value: "930" } });
+    expect(onChange).toHaveBeenLastCalledWith("09:30");
+    input.props.onBlur({ target: { value: "25:00" } }); b = await rendern(e, R, 1);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    const i2 = alle(b, (n) => n.type === "input")[0];
+    expect(i2.props["aria-invalid"]).toBe("true");
+    expect(text(finden(b, "id", "z-fehler")[0])).toContain("HH:MM");
+    i2.props.onChange({ target: { value: "16:45" } });
+    expect(onChange).toHaveBeenLastCalledWith("16:45");
+  });
+});
