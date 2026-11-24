@@ -6,6 +6,11 @@
 //  AFFICHÉE — l'année pour Jahr ; la grille du mois (du lundi de la
 //  première semaine au dimanche de la dernière, colonne KW comprise) pour
 //  Monat et Tag ; la semaine pour KW. L'onglet Tag monte `TagEditor` (A4).
+//  La lecture commence UN JOUR AVANT la période (relecture TB.2) : TagEditor
+//  reprend le « Geplant » de la veille, et la veille d'un lundi (KW) ou du
+//  1er jour de la grille tombait hors de la lecture. Ce jour de plus ne va
+//  qu'à TagEditor : Jahr, Monat et KW reçoivent le rapport filtré sur la
+//  période affichée (mêmes cases, mêmes Kennzahlen qu'avant).
 //  `nurLesen` : la Geschäftsführung lit le rapport d'un autre (PersonLeser,
 //  A7) ; ce fichier n'écrit jamais, il transmet le drapeau à TagEditor.
 //  On arrive sur l'onglet Tag d'aujourd'hui ; l'onglet choisi est gardé
@@ -36,6 +41,11 @@ import KwLeiste from "./KwLeiste.jsx";
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
 const BAND_VIEW = "tagesbericht";
+/** Art. 13 DSGVO : qui lit le rapport (ordre du propriétaire, relayé par le coordinateur). */
+const DATENSCHUTZ_FRAGE = "Wer liest meinen Bericht?";
+const DATENSCHUTZ_TEXT = "Deinen Tagesbericht lesen nur du und die Geschäftsführung (sowie die Administration). "
+  + "Vertretungen sehen nur, dass du abwesend bist — nie den Grund. Geänderte Texte werden nicht aufbewahrt. "
+  + "Die Stunden gehen in keine Lohnabrechnung.";
 /** Les onglets, au format des Bereiche de la bande (gemeinsam/modulBereiche.js) : un Bereich = un onglet. */
 const BEREICHE = Object.freeze([
   { id: "jahr", icon: "chart", titel: "Jahr", unter: "Zwölf Monate, Quote und Stunden.", segs: ["jahr"] },
@@ -97,6 +107,13 @@ function zeitraum(ansicht, datum) {
   return { von: erste || `${j}-${zwei(m)}-01`, bis: letzte || `${j}-${zwei(m)}-${zwei(letzterTag(j, m))}` };
 }
 
+/** Le rapport réduit aux jours de [von, bis] : ce que les vues affichent et comptent. */
+function nurZeitraum(bericht, von, bis) {
+  if (!bericht || !Array.isArray(bericht.tage)) return bericht;
+  const tage = bericht.tage.filter((t) => t && t.datum >= von && t.datum <= bis);
+  return tage.length === bericht.tage.length ? bericht : { ...bericht, tage };
+}
+
 /** La réponse de useBericht, quelle que soit sa forme (objet de requête ou objet maison). */
 function berichtZustand(q) {
   const r = q || {};
@@ -144,6 +161,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
   const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
   const [datum, setDatum] = useState(() => (istTag(startDatum) ? startDatum : heute));
+  const [infoOffen, setInfoOffen] = useState(false);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
 
@@ -151,7 +169,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
 
   const { von, bis } = zeitraum(ansicht, datum);
-  const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, von, bis));
+  // Un jour de plus avant `von` : la veille dont TagEditor reprend le « Geplant ».
+  const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, berlinTagPlus(von, -1), bis));
+  const anzeige = nurZeitraum(bericht, von, bis);
   const [j, m] = teile(datum);
 
   const tagOeffnen = (d) => { setDatum(d); setAnsicht("tag"); };
@@ -183,13 +203,13 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   if (fehler) inhalt = <p className="tb-fehler" role="alert">{fehlerText(fehler)}</p>;
   else if (laedt || !bericht) inhalt = <p className="tb-hinweis" role="status">{tt("Tagesbericht wird geladen …")}</p>;
   else if (ansicht === "jahr")
-    inhalt = <JahrAnsicht bericht={bericht} jahr={j} heute={heute}
+    inhalt = <JahrAnsicht bericht={anzeige} jahr={j} heute={heute}
       onMonatOeffnen={(monat) => { setDatum(heute.slice(0, 7) === `${j}-${zwei(monat)}` ? heute : `${j}-${zwei(monat)}-01`); setAnsicht("monat"); }} />;
   else if (ansicht === "monat")
-    inhalt = <MonatKalender key={`${j}-${m}`} bericht={bericht} jahr={j} monat={m} heute={heute} fokusDatum={datum}
+    inhalt = <MonatKalender key={`${j}-${m}`} bericht={anzeige} jahr={j} monat={m} heute={heute} fokusDatum={datum}
       onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
   else if (ansicht === "kw")
-    inhalt = <KwLeiste key={montagVon(datum)} bericht={bericht} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
+    inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
   else
     inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} />;
@@ -203,6 +223,13 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         </div>
       )}
       <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
+      {nurLesen ? null : <>
+        <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
+          aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
+          {tt(DATENSCHUTZ_FRAGE)}
+        </button>
+        {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
+      </>}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}

@@ -221,9 +221,9 @@ describe("MeinTagesbericht · l'arrivée : onglet Tag d'aujourd'hui", () => {
     expect(periode(app)).toBe("Dienstag, 24.11.2026");
   });
 
-  it("Tag charge la grille du mois (lundi de la 1re semaine → dimanche de la dernière)", () => {
+  it("Tag charge la grille du mois (lundi de la 1re semaine → dimanche de la dernière), plus la veille", () => {
     montieren(<MeinTagesbericht profil={null} heute={HEUTE} />);
-    expect(letzterLesen()).toEqual([null, "2026-10-26", "2026-12-06"]);
+    expect(letzterLesen()).toEqual([null, "2026-10-25", "2026-12-06"]);
   });
 
   it("TagEditor.onGespeichert relit le rapport", () => {
@@ -325,7 +325,7 @@ describe("les besoins de PersonLeser (A7) : datum, ansicht, bandMelden, nameAnze
     let app = montieren(<MeinTagesbericht profil="p-ben" nurLesen bandMelden={false} nameAnzeige="Ben Bauer" datum="2026-10-14" ansicht="monat" heute={HEUTE} />);
     expect(reiter(app, "monat").props["aria-selected"]).toBe(true);
     expect(periode(app)).toBe("Oktober 2026");
-    expect(letzterLesen()).toEqual(["p-ben", "2026-09-28", "2026-11-01"]);
+    expect(letzterLesen()).toEqual(["p-ben", "2026-09-27", "2026-11-01"]);
     expect(tag(app, "2026-10-14").props.tabIndex).toBe(0);
     H.store.clear();
     app = montieren(<MeinTagesbericht profil="p-ben" nurLesen bandMelden={false} datum="2026-10-14" heute={HEUTE} />);
@@ -354,11 +354,98 @@ describe("les besoins de PersonLeser (A7) : datum, ansicht, bandMelden, nameAnze
 });
 
 // ============================================================
+describe("relecture TB.2 : la veille du début est lue (Geplant d'hier), l'affichage reste sur la période", () => {
+  const VEILLE_KW = { datum: "2026-11-22", status: "buero", von: "09:00", bis: "13:00", version: 1, nachgetragen: false, eintraege: [{ thema_id: "t1", erledigt: null, geplant: "Montag: Touren KW 48", zielbezug: null }] };
+  const VEILLE_GRILLE = { datum: "2026-10-25", status: "buero", von: "08:00", bis: "12:00", version: 1, nachgetragen: false, eintraege: e("Sonntagsdienst") };
+  const VEILLE_JAHR = { datum: "2025-12-31", status: "buero", von: "08:00", bis: "16:00", version: 1, nachgetragen: false, eintraege: e("Jahresabschluss") };
+  const MIT = { ...BERICHT, tage: [VEILLE_JAHR, VEILLE_GRILLE, ...BERICHT.tage, VEILLE_KW] };
+  const tageVon = (b) => b.tage.map((t) => t.datum);
+
+  it("KW : lecture von − 1 ; la bande et ses Kennzahlen ne voient pas la veille ; TagEditor du lundi la reçoit", () => {
+    D.antwort = () => query(MIT);
+    const app = montieren(<MeinTagesbericht ansicht="kw" datum="2026-11-23" heute={HEUTE} />);
+    expect(letzterLesen()).toEqual([null, "2026-11-22", "2026-11-29"]);
+    const gesehen = D.spione.kwUebersicht.mock.calls.at(-1)[0];
+    expect(tageVon(gesehen).every((d) => d >= "2026-11-23" && d <= "2026-11-29")).toBe(true);
+    expect(text(app.finde((x) => klassen(x).includes("tb-kw-stunden")))).toBe("12,5 Std.");   // comme sans la veille
+    expect(text(app.finde((x) => klassen(x).includes("tb-kw-fortschritt")))).toBe("2 / 5 Tage");
+    expect(tag(app, "2026-11-22")).toBeUndefined();
+    app.klick(tag(app, "2026-11-23"));
+    expect(D.editor.at(-1).datum).toBe("2026-11-23");
+    expect(tageVon(D.editor.at(-1).bericht)).toContain("2026-11-22");
+    expect(D.editor.at(-1).bericht.tage.find((t) => t.datum === "2026-11-22").eintraege[0].geplant).toBe("Montag: Touren KW 48");
+    expect(letzterLesen()).toEqual([null, "2026-10-25", "2026-12-06"]);   // Tag : grille du mois − 1 jour
+  });
+
+  it("Tag au 1er jour de la grille : la veille (hors grille) est lue et transmise à TagEditor", () => {
+    D.antwort = () => query(MIT);
+    montieren(<MeinTagesbericht ansicht="tag" datum="2026-10-26" heute={HEUTE} />);
+    expect(letzterLesen()).toEqual([null, "2026-09-27", "2026-11-01"]);
+    expect(tageVon(D.editor.at(-1).bericht)).toContain("2026-10-25");
+  });
+
+  it("Monat : la veille de la grille n'apparaît ni dans les cases ni dans la colonne KW", () => {
+    D.antwort = () => query(MIT);
+    const app = montieren(<MeinTagesbericht ansicht="monat" heute={HEUTE} />);
+    expect(letzterLesen()).toEqual([null, "2026-10-25", "2026-12-06"]);
+    expect(tag(app, "2026-10-25")).toBeUndefined();
+    expect(D.spione.kwUebersicht.mock.calls.every(([b]) => !tageVon(b).includes("2026-10-25") && !tageVon(b).includes("2025-12-31"))).toBe(true);
+    expect(D.spione.tagStatusKlasse.mock.calls.every(([t]) => !t || t.datum >= "2026-10-26")).toBe(true);
+  });
+
+  it("Jahr : lecture du 31.12 de l'an passé au 31.12 ; les douze mois ne comptent pas ce jour", () => {
+    D.antwort = () => query(MIT);
+    const app = montieren(<MeinTagesbericht ansicht="jahr" heute={HEUTE} />);
+    expect(letzterLesen()).toEqual([null, "2025-12-31", "2026-12-31"]);
+    const gesehen = D.spione.jahresUebersicht.mock.calls.at(-1)[0];
+    expect(tageVon(gesehen)).not.toContain("2025-12-31");
+    const jan = app.alle().filter((x) => x.props["data-monat"])[0];
+    expect(text(jan)).toContain("Januar");
+    expect(jan.props["aria-label"]).toMatch(/Quote 0 %/);
+  });
+});
+
+// ============================================================
+describe("Art. 13 DSGVO : « Wer liest meinen Bericht? » dans Mein Tagesbericht", () => {
+  const TEXT = "Deinen Tagesbericht lesen nur du und die Geschäftsführung (sowie die Administration). Vertretungen sehen nur, dass du abwesend bist — nie den Grund. Geänderte Texte werden nicht aufbewahrt. Die Stunden gehen in keine Lohnabrechnung.";
+  const knopf = (app) => app.finde((x) => x.type === "button" && x.props["data-anker"] === "tagesbericht.datenschutz");
+
+  it("un bouton discret (tb-hinweis), replié ; il déplie le texte exact et se replie", () => {
+    let app = montieren(<MeinTagesbericht heute={HEUTE} />);
+    const k = knopf(app);
+    expect(text(k)).toBe("Wer liest meinen Bericht?");
+    expect(klassen(k)).toEqual(["tb-hinweis"]);
+    expect(k.props.type).toBe("button");
+    expect(k.props["aria-expanded"]).toBe(false);
+    expect(app.html()).not.toContain("Lohnabrechnung");
+    app = app.klick(k);
+    expect(knopf(app).props["aria-expanded"]).toBe(true);
+    const absatz = app.finde((x) => x.props.id === knopf(app).props["aria-controls"]);
+    expect(klassen(absatz)).toEqual(["tb-hinweis"]);
+    expect(text(absatz)).toBe(TEXT);
+    app = app.klick(knopf(app));
+    expect(knopf(app).props["aria-expanded"]).toBe(false);
+    expect(app.html()).not.toContain("Lohnabrechnung");
+  });
+
+  it("présent aussi quand la bande porte les onglets", () => {
+    D.bandAn = true;
+    expect(knopf(montieren(<MeinTagesbericht heute={HEUTE} />))).toBeTruthy();
+  });
+
+  it("jamais en lecture (nurLesen)", () => {
+    const app = montieren(<MeinTagesbericht profil="p-ben" nurLesen bandMelden={false} heute={HEUTE} />);
+    expect(knopf(app)).toBeUndefined();
+    expect(app.html()).not.toContain("Wer liest meinen Bericht?");
+  });
+});
+
+// ============================================================
 describe("onglet Jahr : douze mois en carte de chaleur", () => {
   it("charge l'année entière ; 12 cases tb-heat-0..4 avec heures et quote ; jahresUebersicht est lue", () => {
     let app = montieren(<MeinTagesbericht heute={HEUTE} />);
     app = app.klick(reiter(app, "jahr"));
-    expect(letzterLesen()).toEqual([null, "2026-01-01", "2026-12-31"]);
+    expect(letzterLesen()).toEqual([null, "2025-12-31", "2026-12-31"]);
     expect(D.spione.jahresUebersicht).toHaveBeenCalledWith(BERICHT, 2026, HEUTE);
     const zellen = app.alle().filter((x) => x.props["data-monat"]);
     expect(zellen.length).toBe(12);
@@ -380,7 +467,7 @@ describe("onglet Jahr : douze mois en carte de chaleur", () => {
     app = app.klick((x) => x.props["data-monat"] === 3);
     expect(reiter(app, "monat").props["aria-selected"]).toBe(true);
     expect(periode(app)).toBe("März 2026");
-    expect(letzterLesen()).toEqual([null, "2026-02-23", "2026-04-05"]);
+    expect(letzterLesen()).toEqual([null, "2026-02-22", "2026-04-05"]);
   });
 });
 
@@ -445,7 +532,7 @@ describe("onglet Monat : le calendrier", () => {
     let app = monat();
     app = app.klick(flach(app.alle().filter((x) => klassen(x).includes("tb-kw-seite"))[1]).find((x) => x.type === "button"));
     expect(reiter(app, "kw").props["aria-selected"]).toBe(true);
-    expect(letzterLesen()).toEqual([null, "2026-11-02", "2026-11-08"]);
+    expect(letzterLesen()).toEqual([null, "2026-11-01", "2026-11-08"]);
   });
 
   it("clavier : tabindex mobile, flèches (± 1 jour, ± 1 semaine), Pos1/Ende, Entrée ouvre le jour", () => {
@@ -490,7 +577,7 @@ describe("onglet KW : la bande de la semaine", () => {
 
   it("charge la semaine ; 7 jours lundi–dimanche avec statut, heures ; progression et total", () => {
     const app = kw();
-    expect(letzterLesen()).toEqual([null, "2026-11-23", "2026-11-29"]);
+    expect(letzterLesen()).toEqual([null, "2026-11-22", "2026-11-29"]);
     expect(periode(app)).toBe("KW 48 · 23.11.2026 – 29.11.2026");
     const tage = app.alle().filter((x) => klassen(x).includes("tb-kw-tag"));
     expect(tage.map((x) => x.props["data-datum"])).toEqual(["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"]);
@@ -530,7 +617,7 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     app = app.klick(reiter(app, "monat"));
     app = app.klick(navi(app, "Vorheriger Monat"));
     expect(periode(app)).toBe("Oktober 2026");
-    expect(letzterLesen()).toEqual([null, "2026-09-28", "2026-11-01"]);
+    expect(letzterLesen()).toEqual([null, "2026-09-27", "2026-11-01"]);
     app = app.klick(navi(app, "Nächster Monat"));
     app = app.klick(navi(app, "Nächster Monat"));
     expect(periode(app)).toBe("Dezember 2026");
@@ -545,7 +632,7 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     app = app.klick(reiter(app, "jahr"));
     app = app.klick(navi(app, "Vorheriges Jahr"));
     expect(periode(app)).toBe("2025");
-    expect(letzterLesen()).toEqual([null, "2025-01-01", "2025-12-31"]);
+    expect(letzterLesen()).toEqual([null, "2024-12-31", "2025-12-31"]);
   });
 
   it("KW : ▶ KW 49 ; Heute KW 48", () => {
@@ -553,7 +640,7 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     app = app.klick(reiter(app, "kw"));
     app = app.klick(navi(app, "Nächste Kalenderwoche"));
     expect(periode(app)).toBe("KW 49 · 30.11.2026 – 06.12.2026");
-    expect(letzterLesen()).toEqual([null, "2026-11-30", "2026-12-06"]);
+    expect(letzterLesen()).toEqual([null, "2026-11-29", "2026-12-06"]);
     app = app.klick(navi(app, "Zu heute springen"));
     expect(periode(app)).toBe("KW 48 · 23.11.2026 – 29.11.2026");
   });
@@ -567,7 +654,7 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     expect(D.editor.at(-1).datum).toBe("2026-11-25");
     for (let i = 0; i < 6; i += 1) app = app.klick(navi(app, "Nächster Tag"));
     expect(D.editor.at(-1).datum).toBe("2026-12-01");
-    expect(letzterLesen()).toEqual([null, "2026-11-30", "2027-01-03"]);
+    expect(letzterLesen()).toEqual([null, "2026-11-29", "2027-01-03"]);
   });
 
   it("le mois borne le jour (31.01 ▶ = 28.02), l'année aussi (29.02 ▶ = 28.02) ; la KW passe l'année", () => {
@@ -588,7 +675,7 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     app = app.klick(reiter(app, "kw"));
     app = app.klick(navi(app, "Nächste Kalenderwoche"));
     expect(periode(app)).toBe("KW 1 · 04.01.2027 – 10.01.2027");
-    expect(letzterLesen()).toEqual([null, "2027-01-04", "2027-01-10"]);
+    expect(letzterLesen()).toEqual([null, "2027-01-03", "2027-01-10"]);
     app = app.klick(navi(app, "Vorherige Kalenderwoche"));
     app = app.klick(reiter(app, "tag"));
     app = app.klick(navi(app, "Nächster Tag"));
