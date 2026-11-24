@@ -7,10 +7,12 @@
 //   ③ clé AN : « tagesbericht » au profil principal seulement ; « tagesberichte_team » pour la leitung seulement
 //   ④ les vues : montées seulement par leur nom ; les deux écrans dans UN morceau ; le forçage local de démo
 //     n'existe qu'en DEV, sous ?demo=dispo&tagesbericht=an
-//   ⑤ index.js réexporte MeinTagesbericht, TagesberichteTeam et schalter.js
+//   ④bis la bande : enteteVueAn des deux vues sous ui:entete_alle an / aus (copie du module posé, trois variantes)
+//   ⑤ index.js réexporte MeinTagesbericht, TagesberichteTeam et schalter.js (et useTagesberichtSchalter quand A3 le livre)
 //  Doubles : tagesberichtMenue / tagesberichtNav (A3) sont joués par des doubles au contrat (§5).
 // ============================================================
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, vi } from "vitest";
@@ -132,6 +134,14 @@ describe("① le patch se pose", () => {
     expect(GEPATCHT.split("\n").filter((z) => /rojektierung/.test(z)).length).toBe(VORHER.split("\n").filter((z) => /rojektierung/.test(z)).length);
   });
 
+  it("ligne 4037 : useTagesberichtSchalter() appelé à côté de useProjektierungSchalter(), sans condition, une fois", () => {
+    const z = block(4037).nachher;
+    expect(z.startsWith("  useTagesberichtSchalter();useProjektierungSchalter();const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});")).toBe(true);
+    expect(z.slice(2)).toBe("useTagesberichtSchalter();" + block(4037).vorher.slice(2) + SITZUNG_NEU + z.slice(z.indexOf("   /* Tagesbericht A10")));
+    expect(GEPATCHT.split("useTagesberichtSchalter()").length - 1).toBe(1);
+    expect(block(717).nachher).toMatch(/import\{[^}]*\buseTagesberichtSchalter\b[^}]*\}from"\.\.\/modules\/tagesbericht\/schalter\.js";/);
+  });
+
   it("ni roles.js ni styles.js ne nomment le module ; aucune vue neuve dans la matrice", () => {
     expect(lies("src", "lib", "roles.js")).not.toMatch(/tagesbericht/i);
     expect(VORHER).not.toMatch(/tagesbericht/i);
@@ -215,7 +225,7 @@ describe("④ les vues, le morceau, la démo locale", () => {
     const m = block(717).nachher;
     expect(m).toContain('const MeinTagesbericht=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.MeinTagesbericht})));');
     expect(m).toContain('const TagesberichteTeam=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.TagesberichteTeam})));');
-    expect(m).toContain('import{tagesberichtMenue,tagesberichtNav,istHauptprofil as tagesberichtHauptprofil}from"../modules/tagesbericht/schalter.js";');
+    expect(m).toContain('import{tagesberichtMenue,tagesberichtNav,istHauptprofil as tagesberichtHauptprofil,useTagesberichtSchalter}from"../modules/tagesbericht/schalter.js";');
     // index.js n'est importé en dur nulle part : un seul morceau, à la demande
     expect(GEPATCHT).not.toMatch(/from\s*"\.\.\/modules\/tagesbericht\/index\.js"/);
     expect(GEPATCHT).not.toMatch(/modules\/tagesbericht\/components\//);
@@ -244,15 +254,56 @@ describe("④ les vues, le morceau, la démo locale", () => {
 });
 
 describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)", () => {
-  it("une ligne remplacée : les deux vues du module entrent dans ENTETE_MODELL_VIEWS, rien d'autre ne bouge", () => {
-    const m = PATCH.match(/## enteteModell\.js · ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/);
+  const m = PATCH.match(/## enteteModell\.js · ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/);
+  const EM = path.join(ROOT, "src", "modules", "gemeinsam", "enteteModell.js");
+  it("une ligne remplacée : les deux vues du module entrent dans ENTETE_ALLE_VIEWS (n°1058), MODELL ne bouge pas", () => {
     expect(m).toBeTruthy();
-    const em = lies("src", "modules", "gemeinsam", "enteteModell.js").split("\n");
+    const em = fs.readFileSync(EM, "utf8").split("\n");
     const n = Number(m[1]);
+    expect(n).toBe(25);
     expect(em[n - 1] === m[2] || em[n - 1] === m[3]).toBe(true);
-    expect(m[2]).toBe('export const ENTETE_MODELL_VIEWS = Object.freeze(["fuel", "unterkunft", "projekte"]);');
-    expect(m[3]).toBe('export const ENTETE_MODELL_VIEWS = Object.freeze(["fuel", "unterkunft", "projekte", "tagesbericht", "tagesberichte_team"]);');
-    expect(PATCH).toContain("entete-modell-1123.test.jsx:36");
+    expect(m[2]).toBe('export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage"]);');
+    expect(m[3]).toBe('export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage", "tagesbericht", "tagesberichte_team"]);');
+    expect(PATCH).not.toMatch(/## enteteModell\.js · ligne 17/);
+    expect(PATCH).toContain("entete-alle-1058.test.jsx:27");
+    expect(PATCH).toContain('    expect(M.ENTETE_ALLE_VIEWS).toEqual(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage", "tagesbericht", "tagesberichte_team"]);');
+  });
+
+  it("tranché par banc : enteteVueAn pour les deux vues, module posé dans une copie, sous 1058 an ET aus (et 1055 an / absente)", async () => {
+    const quelle = fs.readFileSync(EM, "utf8").split("\n");
+    const n = Number(m[1]);
+    const MODELL_NEU = (z) => z.replace('["fuel", "unterkunft", "projekte"]', '["fuel", "unterkunft", "projekte", "tagesbericht", "tagesberichte_team"]');
+    const varianten = {
+      modell: quelle.map((z, i) => (i === 16 ? MODELL_NEU(z) : z)),
+      alle: quelle.map((z, i) => (i === n - 1 && z === m[2] ? m[3] : z)),
+    };
+    varianten.beide = varianten.alle.map((z, i) => (i === 16 ? MODELL_NEU(z) : z));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tb-entete-"));
+    const absolut = (txt) => txt.replace(/from "\.\.\/\.\.\/data\/backendFlag\.js"/, `from ${JSON.stringify(path.join(ROOT, "src", "data", "backendFlag.js"))}`)
+      .replace(/from "\.\/modulBereiche\.js"/, `from ${JSON.stringify(path.join(ROOT, "src", "modules", "gemeinsam", "modulBereiche.js"))}`);
+    const F = await import("../../../data/backendFlag.js");
+    const KARTEN = { keine: {}, prod_heute: { "ui:entete_modell_1123": "an" }, nur_1058: { "ui:entete_alle_1123": "an" }, beide_an: { "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "an" }, "1058_aus": { "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "aus" } };
+    const tafel = {};
+    try {
+      for (const [name, zeilen] of Object.entries(varianten)) {
+        const datei = path.join(tmp, `enteteModell-${name}.mjs`);
+        fs.writeFileSync(datei, absolut(zeilen.join("\n")));
+        const M = await import(/* @vite-ignore */ datei);
+        tafel[name] = {};
+        for (const [k, karte] of Object.entries(KARTEN)) {
+          F._readFromFuerBank(karte);
+          tafel[name][k] = [M.enteteVueAn("tagesbericht"), M.enteteVueAn("tagesberichte_team"), M.enteteVueAn("fuel"), M.enteteVueAn("lage")];
+        }
+      }
+    } finally { F._readFromFuerBank(null); fs.rmSync(tmp, { recursive: true, force: true }); }
+    const zwei = (b, fuel, lage) => [b, b, fuel, lage];
+    // ALLE (ce patch) : les deux vues suivent 1058 et elle seule ; 1055 et les autres vues inchangées
+    expect(tafel.alle).toEqual({ keine: zwei(false, false, false), prod_heute: zwei(false, true, false), nur_1058: zwei(true, false, true), beide_an: zwei(true, true, true), "1058_aus": zwei(false, true, false) });
+    // MODELL seul (patch d'avant) : 1058 an ne les allume pas — TB.2 a raison
+    expect(tafel.modell.nur_1058).toEqual(zwei(false, false, true));
+    expect(tafel.modell.prod_heute).toEqual(zwei(true, true, false));
+    // les deux listes : 1055 décide (lue d'abord), 1058 seule ne les allume pas
+    expect(tafel.beide.nur_1058).toEqual(zwei(false, false, true));
   });
 });
 
@@ -275,5 +326,10 @@ describe("⑤ index.js, la porte du module", () => {
     expect(typeof m.tagesberichtMenue).toBe("function");
     expect(typeof m.tagesberichtNav).toBe("function");
     expect(m.schalter.tagesberichtMenue).toBe(m.tagesberichtMenue);
+  });
+  const hook = da && /export (function|const) useTagesberichtSchalter\b/.test(lies("src", "modules", "tagesbericht", "schalter.js"));
+  it.skipIf(!hook)("useTagesberichtSchalter (A3) est exporté : le patch 717/4037 peut se poser", async () => {
+    const m = await import("../index.js");
+    expect(typeof m.useTagesberichtSchalter).toBe("function");
   });
 });
