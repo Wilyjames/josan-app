@@ -25,7 +25,7 @@
 //  J ERLEDIGT, K GEPLANTE TÄTIGKEITEN, L ZIELBEZUG & HINDERNISSE, M RÜCKMELDUNG GF) ; un jour commence
 //  par une ligne qui porte la date en B, suivie de ses lignes de tâches (I « n) Titel ») ; les lignes
 //  « KW nn · … » séparent les semaines. Statut par libellé allemand (konstanten.js), heures en fraction
-//  de jour Excel. La colonne M (Rückmeldung GF) n'a pas de place au serveur : elle est COMPTÉE, jamais
+//  de jour Excel. Un champ au-delà de 20000 caractères est signalé et le classeur refusé (jamais coupé). La colonne M (Rückmeldung GF) n'a pas de place au serveur : elle est COMPTÉE, jamais
 //  reprise. Lecteur : la bibliothèque `xlsx` déjà au package.json.
 // ============================================================
 import fs from "node:fs";
@@ -34,7 +34,7 @@ import process from "node:process";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import * as XLSX from "xlsx";
-import { STATUS, TEXT_MAX } from "../../src/modules/tagesbericht/konstanten.js";
+import { STATUS } from "../../src/modules/tagesbericht/konstanten.js";
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 export const DEPOT = path.resolve(ICI, "..", "..");
@@ -43,6 +43,9 @@ const SPALTE = { B: 1, C: 2, D: 3, E: 4, F: 5, G: 6, H: 7, I: 8, J: 9, K: 10, L:
 export const OPS_JE_PAKET = 500;
 export const TAGE_JE_PAKET = 400;
 export const AB_FRUEHESTENS = "2026-01-01";   // la borne du serveur (tagesbericht_tag_schreiben / _import)
+/** La borne d'un champ de tagesbericht_import (20000, ordre du propriétaire 24.11 : saisie riche). Au-delà : le texte
+ *  est SIGNALÉ et le classeur REFUSÉ (rien n'est écrit) — jamais coupé en silence. */
+export const TEXT_MAX = 20000;
 const DATEI_OPS = "tagesbericht-stamm-ops.json";
 const DATEI_TAGE = "tagesbericht-tage.json";
 
@@ -289,7 +292,7 @@ export function opsBauen({ blaetter, hinweise = [] }, zuordnung, { heute = heute
         const eintraege = [];
         for (const th of t.themen) {
           if (!th.erledigt && !th.geplant && !th.zielbezug) continue;
-          for (const k of ["erledigt", "geplant", "zielbezug"]) if (th[k] && th[k].length > TEXT_MAX) fehler.push(`${wo} : ${k} au-delà de ${TEXT_MAX} caractères`);
+          for (const k of ["erledigt", "geplant", "zielbezug"]) if (th[k] && th[k].length > TEXT_MAX) fehler.push(`${wo} : tâche n°${th.nr}, ${k} au-delà de ${TEXT_MAX} caractères (${th[k].length}) — à raccourcir dans le classeur, rien n'est coupé`);
           const v = themaAm(p.funktion, th.titel, t.datum);
           if (!v) { fehler.push(`${wo} : tâche n°${th.nr} sans version à cette date`); continue; }
           if (eintraege.some((e) => e.thema_id === v.id)) { fehler.push(`${wo} : tâche n°${th.nr} deux fois le même jour`); continue; }

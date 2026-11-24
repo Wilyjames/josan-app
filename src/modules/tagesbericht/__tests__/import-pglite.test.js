@@ -159,7 +159,8 @@ describe("Tagesbericht · reprise du classeur, au serveur", () => {
       [{ ...ok, eintraege: [{ thema_id: ID(99), erledigt: "gibt es nicht" }] }],
       [{ ...ok, eintraege: [{ thema_id: "keine-uuid" }] }],
       [{ ...ok, eintraege: [{ thema_id: T1 }, { thema_id: T1 }] }],
-      [{ ...ok, eintraege: [{ thema_id: T1, erledigt: "x".repeat(4001) }] }],
+      [{ ...ok, eintraege: [{ thema_id: T1, erledigt: "x".repeat(20001) }] }],
+      [{ ...ok, eintraege: [{ thema_id: T1, zielbezug: "x".repeat(20001) }] }],
       [{ ...ok, eintraege: Array.from({ length: 61 }, (_, i) => ({ thema_id: ID(i) })) }],
       ["kein Tag"],
       [],
@@ -170,6 +171,26 @@ describe("Tagesbericht · reprise du classeur, au serveur", () => {
     expect(await code(importieren(GF.sub, KONTEN.anna.sub, [ok])), "un Mitarbeiter n'a pas de rapport").toBe("22023");
     expect(await code(importieren(GF.sub, ID(98), [ok])), "un profil inconnu").toBe("22023");
     expect(await zaehlen()).toEqual(vor);
+  });
+
+  // ⑥bis la borne d'un champ : 20000 caractères (ordre du propriétaire 24.11 : saisie riche). La colonne de
+  // tagesbericht_eintraege (lot 1, 20261124210000) doit porter la même borne : tant qu'elle dit 4000, ce cas attend A1.
+  const BASIS = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261124210000_tagesbericht_basis.sql"), "utf8");
+  const basisErlaubt20000 = /length\(erledigt\) <= 20000/.test(BASIS);
+  it.skipIf(!basisErlaubt20000)("⑥bis un champ de 20000 caractères est repris ; 20001 → 22023", async () => {
+    const lang = "y".repeat(20000);
+    const r = await importieren(GF.sub, tom, [{ datum: "2026-05-11", status: "buero", eintraege: [{ thema_id: T1, erledigt: lang, geplant: lang, zielbezug: lang }] }]);
+    expect(r).toEqual({ neu: 1, schon: 0, uebersprungen: 0 });
+    const tag = (await tageVon(tom)).find((t) => t.datum === "2026-05-11");
+    expect(tag.eintraege[0].erledigt.length).toBe(20000);
+    expect(await code(importieren(GF.sub, tom, [{ datum: "2026-05-12", eintraege: [{ thema_id: T1, geplant: lang + "y" }] }]))).toBe("22023");
+  });
+
+  it("⑥ter la borne de la RPC est 20000, dite en allemand", () => {
+    const quelle = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    expect(quelle).toContain("if length(coalesce(v_e ->> f, '')) > 20000 then");
+    expect(quelle).toContain("'%: höchstens 20000 Zeichen'");
+    expect(quelle).not.toMatch(/> 4000\b/);
   });
 
   it("⑦ l'inverse : aller / retour / re-aller ; aucune donnée perdue, aucun droit ni policy neufs", async () => {

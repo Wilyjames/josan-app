@@ -18,7 +18,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import * as XLSX from "xlsx";
 import {
   ausfuehren, classeurLesen, opsBauen, themenVersionen, datumAusZelle, zeitAusZelle, statusKey, blattName, stabileId,
-  OPS_JE_PAKET, TAGE_JE_PAKET,
+  OPS_JE_PAKET, TAGE_JE_PAKET, TEXT_MAX,
 } from "../../../../scripts/tagesbericht/classeur-ops.mjs";
 
 const SKRIPT = path.join(process.cwd(), "scripts", "tagesbericht", "classeur-ops.mjs");
@@ -187,6 +187,30 @@ describe("③ ④ les ops et les jours", () => {
     expect(() => opsBauen(gelesen, { ...ZUORDNUNG, funktionen: [{ id: "Tank!", name: "x" }] })).toThrow(/fonction invalide/);
     const doppelt = { ...gelesen, blaetter: [...gelesen.blaetter, { ...gelesen.blaetter[2], wsName: "Ben 10-26 (2)" }] };
     expect(() => opsBauen(doppelt, ZUORDNUNG, { heute: HEUTE })).toThrow(/date déjà vue/);
+  });
+});
+
+describe("④bis un texte trop long : signalé, refusé, jamais coupé", () => {
+  it("20000 caractères passent tels quels ; 20001 → erreur nommée, aucun fichier écrit", () => {
+    expect(TEXT_MAX).toBe(20000);
+    const mig = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261124220000_tagesbericht_import.sql"), "utf8");
+    expect(mig, "la même borne que la RPC").toContain(`> ${TEXT_MAX} then`);
+    const mappe = (laenge) => {
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, blatt([tag("2026-09-01", "Büro", "08:00", "16:00"), thema("1) Tankbelege", "z".repeat(laenge))]), "Anna 09-26");
+      return XLSX.write(wb, { type: "buffer", bookType: "xlsx" });
+    };
+    const nurAnna = { ...ZUORDNUNG, personen: [ZUORDNUNG.personen[0]] };
+    const ok = opsBauen(classeurLesen(mappe(20000)), nurAnna, { heute: HEUTE });
+    expect(ok.personen[0].bloecke[0][0].eintraege[0].erledigt.length).toBe(20000);
+    expect(() => opsBauen(classeurLesen(mappe(20001)), nurAnna, { heute: HEUTE })).toThrow(/Anna 09-26, ligne 17 : tâche n°1, erledigt au-delà de 20000 caractères \(20001\) — à raccourcir dans le classeur, rien n'est coupé/);
+    const dir = fs.mkdtempSync(path.join(tmp, "lang-"));
+    const datei = path.join(dir, "lang.xlsx");
+    fs.writeFileSync(datei, mappe(20001));
+    const karte2 = path.join(dir, "z.json");
+    fs.writeFileSync(karte2, JSON.stringify(nurAnna));
+    expect(() => ausfuehren({ classeur: datei, zuordnung: karte2, ausgabe: path.join(dir, "aus"), heute: HEUTE })).toThrow(/rien n'est écrit/);
+    expect(fs.existsSync(path.join(dir, "aus"))).toBe(false);
   });
 });
 

@@ -18,7 +18,7 @@
 --    · POUR QUI : p_profil doit être un compte BUREAU (profiles.role = 'disposition') ;
 --    · QUOI : p_tage = [{ datum, status, von, bis, eintraege:[{ thema_id, erledigt, geplant, zielbezug }] }]
 --      (1 à 400 jours), chaque jour jugé comme dans tagesbericht_tag_schreiben (statut de la liste,
---      HH:MM, von/bis ensemble et bis après von, 60 tâches au plus, 4000 caractères par champ, une
+--      HH:MM, von/bis ensemble et bis après von, 60 tâches au plus, 20000 caractères par champ (ordre du propriétaire 24.11 : saisie riche), une
 --      tâche une fois par jour, date du 01.01.2026 à aujourd'hui (Berlin), une date une fois par appel) ;
 --      une tâche doit EXISTER, ne pas être archivée, et appartenir à une fonction que la personne a
 --      tenue un jour (haupt ou vertretung, affectation non archivée, à n'importe quelle date) :
@@ -133,8 +133,8 @@ begin
       end if;
       v_ids := v_ids || v_thema;
       foreach f in array array['erledigt', 'geplant', 'zielbezug'] loop
-        if length(coalesce(v_e ->> f, '')) > 4000 then
-          raise exception '%: höchstens 4000 Zeichen', f using errcode = '22023';
+        if length(coalesce(v_e ->> f, '')) > 20000 then
+          raise exception '%: höchstens 20000 Zeichen', f using errcode = '22023';
         end if;
       end loop;
       if not exists (
