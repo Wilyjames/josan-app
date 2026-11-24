@@ -13,7 +13,10 @@ const zustand = vi.hoisted(() => ({ demo: false, rpc: null }));
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => zustand.rpc(...a) } }));
 vi.mock("../../../lib/storage.js", () => ({ get DEMO() { return zustand.demo; } }));
 
-import { tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, RPC, OHNE_NETZ_TEXT } from "../repository.js";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT } from "../repository.js";
 import {
   demoSpeicherErstellen, _demoZuruecksetzen, demoStoerungSetzen, demoTagesbericht, DEMO_ICH, DEMO_PROFILE, DEMO_THEMEN,
 } from "../demo.js";
@@ -58,7 +61,14 @@ describe("① les RPC du contrat", () => {
       ["tagesbericht_stamm_lesen", {}],
       ["tagesbericht_stamm_schreiben", { p_ops: ops }],
     ]);
-    expect(Object.values(RPC).sort()).toEqual(["tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_tag_schreiben", "tagesbericht_team"]);
+  });
+
+  it("les cinq noms sont écrits EN LITTÉRAL dans le code (relevés de la maison), et chacun existe dans la migration", () => {
+    const quelle = fs.readFileSync(path.resolve(process.cwd(), "src/modules/tagesbericht/repository.js"), "utf8");
+    const genannt = [...quelle.matchAll(/supabase\.rpc\("([a-z_]+)"/g)].map((m) => m[1]).sort();
+    expect(genannt).toEqual(["tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_tag_schreiben", "tagesbericht_team"]);
+    const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
+    for (const n of genannt) expect(mig, n).toContain(`create or replace function public.${n}(`);
   });
 
   it("stammSchreiben : 0 ou plus de 500 opérations → refus sans requête", async () => {

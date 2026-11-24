@@ -25,14 +25,6 @@ import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
 
-export const RPC = Object.freeze({
-  lesen: "tagesbericht_lesen",
-  tagSchreiben: "tagesbericht_tag_schreiben",
-  team: "tagesbericht_team",
-  stammLesen: "tagesbericht_stamm_lesen",
-  stammSchreiben: "tagesbericht_stamm_schreiben",
-});
-
 export const KONFLIKT_CODE = "40001";
 export const OHNE_NETZ_TEXT = "Keine Verbindung — bitte später erneut versuchen.";
 const GELESEN_NICHT = "Tagesbericht konnte nicht geladen werden.";
@@ -68,11 +60,13 @@ export function fehlerAus(error, generisch = GELESEN_NICHT) {
   return { fehler: generisch, code };
 }
 
-async function rpc(name, args, generisch) {
+/** Un appel au serveur. Chaque méthode écrit `supabase.rpc("tagesbericht_…", …)` avec le nom EN LITTÉRAL :
+ *  les relevés de la maison (appels rpc contre les migrations, audits de portes) le lisent dans le code. */
+async function aufruf(generisch, rufen) {
   let res;
   try {
     const supabase = bancClient || (await import("../../supabase.js")).supabase;
-    res = await supabase.rpc(name, args);
+    res = await rufen(supabase);
   } catch (e) {
     return fehlerAus(e, generisch);
   }
@@ -113,29 +107,29 @@ export const tagesberichtRepository = Object.freeze({
   /** Le rapport d'une période (≤ 400 jours) : le sien (`profil` null), ou celui d'un autre (GF). → Bericht */
   lesen({ profil = null, von, bis } = {}) {
     if (demoAktiv()) return demo(() => demoTagesbericht().lesen({ profil, von, bis }));
-    return rpc(RPC.lesen, { p_profil: profil || null, p_von: von, p_bis: bis }, GELESEN_NICHT);
+    return aufruf(GELESEN_NICHT, (supabase) => supabase.rpc("tagesbericht_lesen", { p_profil: profil || null, p_von: von, p_bis: bis }));
   },
   /** Écrire SON jour. `version` = la version lue (null pour un jour neuf). → Tag (version neuve) */
   tagSchreiben({ datum, tag, version = null } = {}) {
     const p_tag = tagNutzlast(tag);
     const p_version = version == null ? null : Number(version);
     if (demoAktiv()) return demo(() => demoTagesbericht().tagSchreiben({ datum, tag: p_tag, version: p_version }), { schreibt: true });
-    return rpc(RPC.tagSchreiben, { p_datum: datum, p_tag, p_version }, GESPEICHERT_NICHT);
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_tag_schreiben", { p_datum: datum, p_tag, p_version }));
   },
   /** Le tableau d'équipe (GF). → Team */
   team({ von, bis } = {}) {
     if (demoAktiv()) return demo(() => demoTagesbericht().team({ von, bis }));
-    return rpc(RPC.team, { p_von: von, p_bis: bis }, GELESEN_NICHT);
+    return aufruf(GELESEN_NICHT, (supabase) => supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis }));
   },
   /** Le référentiel entier (GF). → Stamm */
   stammLesen() {
     if (demoAktiv()) return demo(() => demoTagesbericht().stammLesen());
-    return rpc(RPC.stammLesen, {}, "Stammdaten des Tagesberichts konnten nicht geladen werden.");
+    return aufruf("Stammdaten des Tagesberichts konnten nicht geladen werden.", (supabase) => supabase.rpc("tagesbericht_stamm_lesen", {}));
   },
   /** Tenir le référentiel (GF) : 1 à 500 opérations, tout ou rien. → { angewendet: n } */
   stammSchreiben(ops) {
     if (!Array.isArray(ops) || ops.length === 0 || ops.length > 500) return Promise.resolve({ fehler: "Eingabe ungültig — 1 bis 500 Änderungen", code: "22023" });
     if (demoAktiv()) return demo(() => demoTagesbericht().stammSchreiben(ops));
-    return rpc(RPC.stammSchreiben, { p_ops: ops }, GESPEICHERT_NICHT);
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_stamm_schreiben", { p_ops: ops }));
   },
 });
