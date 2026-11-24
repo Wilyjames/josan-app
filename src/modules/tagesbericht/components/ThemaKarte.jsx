@@ -7,13 +7,28 @@
 //  le texte seul, ou un tiret.
 //
 //  Props : { thema:{id,titel}, nr, eintrag:{erledigt,geplant,zielbezug}|null, onAendern(feldKey, text),
-//            nurLesen, fehler:{[feldKey]:text}|null, idPraefix }
+//            nurLesen, fehler:{[feldKey]:text}|null, idPraefix,
+//            rest:{[feldKey]:text}|null, onRest(feldKey, uebernehmen:bool) }
+//  `rest` : une saisie NON enregistrée (après un 40001 relu, ou un brouillon local plus vieux que le
+//  serveur). Elle n'est jamais appliquée seule : on la montre sous son champ, avec « Übernehmen ».
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
 import { FELDER, TEXT_MAX } from "../konstanten.js";
 
-export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "" }) {
+/** Une saisie non enregistrée, montrée sous son champ : la reprendre d'un geste, ou l'écarter. */
+export function EingabeRest({ ziel, wert, onRest }) {
+  return (
+    <div className="tb-hinweis" data-anker={"tagesbericht.rest." + ziel}>
+      <span>{tt("Deine nicht gespeicherte Eingabe")}:</span>{" "}
+      <span>{wert}</span>{" "}
+      <button type="button" className="tb-knopf" onClick={() => onRest && onRest(true)}>{tt("Übernehmen")}</button>{" "}
+      <button type="button" className="tb-knopf" onClick={() => onRest && onRest(false)}>{tt("Verwerfen")}</button>
+    </div>
+  );
+}
+
+export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest }) {
   const eigen = useId();
   const basis = (idPraefix || "tb-thema-" + eigen) + "-" + String((thema && thema.id) || nr);
   const titelId = basis + "-titel";
@@ -56,6 +71,10 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
             <span id={hinweisId} className="tb-hinweis">{tt(f.hinweis)}</span>{" "}
             <span id={zaehlerId} className="tb-hinweis">{wert.length} / {TEXT_MAX}</span>
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}
+            {rest && rest[f.key] != null ? (
+              <EingabeRest ziel={String(thema && thema.id) + ":" + f.key} wert={rest[f.key]}
+                onRest={(nehmen) => { if (typeof onRest === "function") onRest(f.key, nehmen); }} />
+            ) : null}
           </div>
         );
       })}

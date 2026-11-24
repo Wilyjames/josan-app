@@ -181,7 +181,20 @@ describe("① rendu réel (react-dom/server)", async () => {
 describe("② comportement (miniHooks)", async () => {
   vi.resetModules();
   const { miniReact, rendern, finden, text, zuruecksetzen } = await import("../../anforderungen/__tests__/miniHooks.js");
-  vi.doMock("react", async () => miniReact(await vi.importActual("react")));
+  // le moteur ne démonte jamais : chaque nettoyage d'effet est gardé ici, `demontieren()` les joue (= quitter la vue)
+  const AUFRAEUMEN = new Set();
+  vi.doMock("react", async () => {
+    const m = miniReact(await vi.importActual("react"));
+    const useEffect = (fn, deps) => m.useEffect(() => {
+      const c = fn();
+      if (typeof c !== "function") return c;
+      const w = () => { AUFRAEUMEN.delete(w); c(); };
+      AUFRAEUMEN.add(w);
+      return w;
+    }, deps);
+    return { ...m, useEffect, default: { ...m.default, useEffect } };
+  });
+  const demontieren = () => { for (const w of [...AUFRAEUMEN]) w(); };
   const R = await import("react");
   const { default: TagEditor } = await import("../components/TagEditor.jsx");
   const { default: ZeitWahl } = await import("../components/ZeitWahl.jsx");
@@ -196,7 +209,7 @@ describe("② comportement (miniHooks)", async () => {
 
   let onGespeichert, onNeuLaden;
   beforeEach(() => {
-    zuruecksetzen(); vi.useFakeTimers(); vi.setSystemTime(HEUTE);
+    zuruecksetzen(); AUFRAEUMEN.clear(); vi.useFakeTimers(); vi.setSystemTime(HEUTE);
     onGespeichert = vi.fn(); onNeuLaden = vi.fn(); D.neuLaden = vi.fn(); D.zuruecksetzen = vi.fn();
     D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, (version || 0) + 1));
   });
@@ -431,5 +444,187 @@ describe("② comportement (miniHooks)", async () => {
     expect(text(finden(b, "id", "z-fehler")[0])).toContain("HH:MM");
     i2.props.onChange({ target: { value: "16:45" } });
     expect(onChange).toHaveBeenLastCalledWith("16:45");
+  });
+
+  // ③ SÛRETÉ DE LA SAISIE (relecture TB.2) ------------------------------------------------------------
+  // Un navigateur minimal : window et document sont des EventTarget de Node, localStorage une Map.
+  const umgebung = ({ online = true, speicherKaputt = false } = {}) => {
+    const daten = new Map();
+    const ls = { getItem: (k) => (daten.has(k) ? daten.get(k) : null), setItem: (k, v) => daten.set(k, String(v)), removeItem: (k) => daten.delete(k), daten };
+    const w = new EventTarget();
+    Object.defineProperty(w, "localStorage", { get() { if (speicherKaputt) throw new Error("SecurityError"); return ls; } });
+    const d = new EventTarget(); d.visibilityState = "visible";
+    const nav = { onLine: online };
+    vi.stubGlobal("window", w); vi.stubGlobal("document", d); vi.stubGlobal("navigator", nav);
+    return { w, d, ls, nav };
+  };
+  const SCHLUESSEL = "tagesbericht:entwurf:00000000-0000-4000-8000-0000000000aa:" + MO;
+  const rest = (b, ziel) => finden(b, "data-anker", "tagesbericht.rest." + ziel);
+  const restKnopf = (b, ziel, wort) => alle(rest(b, ziel)[0], (n) => n.type === "button" && text(n).includes(wort))[0];
+
+  describe("③ sûreté 1 · rien de tapé ne se perd en quittant la vue", () => {
+    it("démontage : une frappe faite < 1,5 s avant part TOUT DE SUITE, même appel, même version", async () => {
+      umgebung();
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      tippen(feld(b, T2, "erledigt"), "Kurz vor dem Wechsel"); await rendern(e, R, 1);
+      vi.advanceTimersByTime(400);
+      expect(D.schreib).not.toHaveBeenCalled();
+      demontieren(); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+      expect(D.schreib.mock.calls[0][0]).toMatchObject({ datum: MO, version: 3 });
+      expect(D.schreib.mock.calls[0][0].tag.eintraege.find((x) => x.thema_id === T2).erledigt).toBe("Kurz vor dem Wechsel");
+      vi.advanceTimersByTime(3000); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);                       // la minuterie est annulée, pas de second envoi
+    });
+
+    it("visibilitychange → hidden : la frappe en attente part tout de suite (une seule fois)", async () => {
+      const { d } = umgebung();
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      tippen(feld(b, T3, "geplant"), "Morgen weiter"); await rendern(e, R, 1);
+      d.dispatchEvent(new Event("visibilitychange"));                    // encore visible : rien
+      expect(D.schreib).not.toHaveBeenCalled();
+      d.visibilityState = "hidden"; d.dispatchEvent(new Event("visibilitychange")); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+      expect(D.schreib.mock.calls[0][0].version).toBe(3);
+      vi.advanceTimersByTime(3000); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+    });
+
+    it("pagehide : la frappe en attente part tout de suite ; sans frappe en attente, rien", async () => {
+      const { w } = umgebung();
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      w.dispatchEvent(new Event("pagehide")); await ruhe();
+      expect(D.schreib).not.toHaveBeenCalled();
+      tippen(feld(b, T1, "zielbezug"), "Ziel A"); await rendern(e, R, 1);
+      w.dispatchEvent(new Event("pagehide")); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("③ sûreté 2 · après un 40001, « Neu laden » ne jette rien", () => {
+    it("la saisie reste proposée sous chaque champ touché (« Deine nicht gespeicherte Eingabe » + Übernehmen), jamais appliquée seule", async () => {
+      umgebung();
+      D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
+      let bericht = demoBericht();
+      let b = await rendern(el(bericht, MO), R);
+      tippen(feld(b, T2, "erledigt"), "Meine Fassung");
+      zeit(b, "von").props.onBlur({ target: { value: "07:30" } });
+      zeit(b, "bis").props.onBlur({ target: { value: "15:00" } });
+      await rendern(el(bericht, MO), R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+      b = await rendern(el(bericht, MO), R, 1);
+      knopf(b, "Neu laden").props.onClick();
+      bericht = demoBericht([{ ...demoBericht().tage[0], version: 5, eintraege: [{ thema_id: T2, erledigt: "Fassung des anderen Geräts", geplant: null, zielbezug: null }] }]);
+      b = await rendern(el(bericht, MO), R, 2);
+      // le serveur fait foi dans les champs…
+      expect(feld(b, T2, "erledigt").props.value).toBe("Fassung des anderen Geräts");
+      expect(zeit(b, "von").props.value).toBe("");
+      // …et ce qui avait été tapé est proposé sous son champ
+      expect(rest(b, T2 + ":erledigt")).toHaveLength(1);
+      expect(text(rest(b, T2 + ":erledigt")[0])).toContain("Deine nicht gespeicherte Eingabe");
+      expect(text(rest(b, T2 + ":erledigt")[0])).toContain("Meine Fassung");
+      expect(text(rest(b, "zeit")[0])).toContain("07:30–15:00");
+      expect(rest(b, T1 + ":erledigt")).toHaveLength(0);                 // un champ non touché n'a rien à proposer
+      vi.advanceTimersByTime(5000); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);                         // rien n'est parti de lui-même
+      // reprendre d'un geste : le champ prend la saisie, l'envoi part sur la version relue
+      D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, version + 1));
+      restKnopf(b, T2 + ":erledigt", "Übernehmen").props.onClick();
+      b = await rendern(el(bericht, MO), R, 1);
+      expect(feld(b, T2, "erledigt").props.value).toBe("Meine Fassung");
+      expect(rest(b, T2 + ":erledigt")).toHaveLength(0);
+      restKnopf(b, "zeit", "Verwerfen").props.onClick();
+      b = await rendern(el(bericht, MO), R, 1);
+      expect(rest(b, "zeit")).toHaveLength(0);
+      expect(zeit(b, "von").props.value).toBe("");
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+      expect(D.schreib.mock.calls[0][0]).toMatchObject({ datum: MO, version: 5 });
+      expect(D.schreib.mock.calls[0][0].tag.eintraege.find((x) => x.thema_id === T2).erledigt).toBe("Meine Fassung");
+    });
+  });
+
+  describe("③ sûreté 3 · hors ligne : brouillon local, envoi au retour du réseau", () => {
+    it("navigator hors ligne : rien ne part, « Offline — … », brouillon gardé ; online → envoi, brouillon effacé", async () => {
+      const { w, ls, nav } = umgebung({ online: false });
+      const e = el(demoBericht(), MO);
+      let b = await rendern(e, R);
+      tippen(feld(b, T2, "erledigt"), "Im Funkloch geschrieben"); await rendern(e, R, 1);
+      const roh = JSON.parse(ls.getItem(SCHLUESSEL));
+      expect(roh.version).toBe(3);
+      expect(roh.entwurf.eintraege[T2].erledigt).toBe("Im Funkloch geschrieben");
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib).not.toHaveBeenCalled();
+      b = await rendern(e, R, 1);
+      expect(text(stand(b))).toBe("Offline — wird gesendet, sobald Verbindung besteht");
+      nav.onLine = true; w.dispatchEvent(new Event("online")); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+      expect(D.schreib.mock.calls[0][0].version).toBe(3);
+      expect(ls.getItem(SCHLUESSEL)).toBeNull();
+      b = await rendern(e, R, 1);
+      expect(text(stand(b))).toBe("Gespeichert");
+    });
+
+    it("chute du réseau à l'envoi ({ ohneNetz }) : même état Offline, renvoi à online", async () => {
+      const { w } = umgebung();
+      D.schreib = vi.fn(async () => ({ fehler: "Keine Verbindung", code: null, ohneNetz: true }));
+      const e = el(demoBericht(), MO);
+      let b = await rendern(e, R);
+      tippen(feld(b, T1, "geplant"), "Später"); await rendern(e, R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      b = await rendern(e, R, 1);
+      expect(text(stand(b))).toBe("Offline — wird gesendet, sobald Verbindung besteht");
+      D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, version + 1));
+      w.dispatchEvent(new Event("online")); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+    });
+
+    it("brouillon de la MÊME version (onglet fermé hors ligne) : repris au montage, puis envoyé", async () => {
+      const { ls } = umgebung();
+      const ent = { status: "buero", von: null, bis: null, eintraege: { [T1]: { erledigt: "Karten geprüft", geplant: "Offline notiert", zielbezug: "" } } };
+      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 3, entwurf: ent, beruehrt: [T1 + ":geplant"], am: 1 }));
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      expect(feld(b, T1, "geplant").props.value).toBe("Offline notiert");
+      expect(text(stand(b))).toBe("Nicht gespeichert");
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+      expect(D.schreib.mock.calls[0][0].version).toBe(3);
+      expect(ls.getItem(SCHLUESSEL)).toBeNull();
+    });
+
+    it("brouillon PLUS VIEUX que la version serveur : montré sous le champ, jamais appliqué ni envoyé seul", async () => {
+      const { ls } = umgebung();
+      const ent = { status: "buero", von: null, bis: null, eintraege: { [T1]: { erledigt: "Alte Fassung vom Handy", geplant: "", zielbezug: "" } } };
+      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 2, entwurf: ent, beruehrt: [T1 + ":erledigt"], am: 1 }));
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      expect(feld(b, T1, "erledigt").props.value).toBe("Karten geprüft");
+      expect(text(rest(b, T1 + ":erledigt")[0])).toContain("Alte Fassung vom Handy");
+      expect(text(stand(b))).toBe("Gespeichert");
+      vi.advanceTimersByTime(5000); await ruhe();
+      expect(D.schreib).not.toHaveBeenCalled();
+    });
+
+    it("localStorage inaccessible (navigation privée) : la saisie et l'envoi marchent quand même", async () => {
+      umgebung({ speicherKaputt: true });
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      tippen(feld(b, T2, "geplant"), "Trotzdem"); await rendern(e, R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+    });
+
+    it("nurLesen (la GF) : aucun brouillon lu ni écrit", async () => {
+      const { ls } = umgebung();
+      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 2, entwurf: { status: "", von: null, bis: null, eintraege: { [T1]: { erledigt: "Fremder Entwurf", geplant: "", zielbezug: "" } } }, beruehrt: [T1 + ":erledigt"], am: 1 }));
+      const b = await rendern(el(demoBericht(), MO, true), R);
+      expect(text(b)).not.toContain("Fremder Entwurf");
+      expect(finden(b, "data-anker", (v) => String(v).startsWith("tagesbericht.rest"))).toHaveLength(0);
+    });
   });
 });

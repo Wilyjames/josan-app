@@ -24,6 +24,18 @@
 //     dernier champ touché).
 //   · Une heure incomplète (Von sans Bis, Bis avant Von) ne part pas d'elle-même : le champ le dit.
 //
+//  SÛRETÉ DE LA SAISIE (relecture TB.2) — rien de tapé ne se perd, rien n'est écrasé.
+//   · Quitter : au démontage, à visibilitychange → hidden et à pagehide, la frappe en attente part
+//     TOUT DE SUITE (même appel speichern, même version) au lieu d'attendre la pause.
+//   · 40001 puis relecture : les champs touchés depuis le dernier envoi réussi sont gardés ; après la
+//     relecture, le serveur fait foi dans les champs et la saisie est montrée sous chacun
+//     (« Deine nicht gespeicherte Eingabe » + Übernehmen / Verwerfen) — jamais appliquée seule.
+//   · Hors ligne : un brouillon par (profil, datum) dans localStorage (commodité locale seulement,
+//     sous try/catch ; jamais lu ni écrit en lecture seule) ; « Offline — wird gesendet, sobald
+//     Verbindung besteht » ; renvoi à l'événement online ; effacé après un envoi réussi. Au montage,
+//     un brouillon de la MÊME version reprend la frappe (puis part) ; un brouillon plus vieux que le
+//     serveur n'est que proposé, comme après un 40001.
+//
 //  nurLesen (la GF) : aucun champ éditable, aucun bouton, aucun envoi.
 //  Un jour FUTUR (datum > aujourd'hui, jour de Berlin : heuteIso de lib/dates.js) :
 //   · jusqu'à J+VORAUS_TAGE (90) : une absence à l'avance, rien d'autre — seul le statut s'ouvre, limité à
@@ -38,7 +50,7 @@ import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
 import { STATUS, FELDER, statusLabel } from "../konstanten.js";
 import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
 import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
-import ThemaKarte from "./ThemaKarte.jsx";
+import ThemaKarte, { EingabeRest } from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 
@@ -50,6 +62,15 @@ const KONFLIKT = "40001";
 const VORAUS_TAGE = 90;
 const VORAUS_STATUS = Object.freeze(["urlaub", "frei"]);
 const UNGUELTIG = "22023";
+
+/** Le brouillon local d'un jour, par profil et date (localStorage, commodité locale seulement). */
+const ENTWURF_PRAEFIX = "tagesbericht:entwurf:";
+const entwurfSchluessel = (bericht, datum) => ENTWURF_PRAEFIX + String((bericht && bericht.profil_id) || "ich") + ":" + String(datum || "");
+function ablage() { try { return typeof window !== "undefined" && window && window.localStorage ? window.localStorage : null; } catch { return null; } }
+function ablageLesen(k) { try { const a = ablage(); const t = a && a.getItem(k); return t ? JSON.parse(t) : null; } catch { return null; } }
+function ablageSchreiben(k, wert) { try { const a = ablage(); if (a) a.setItem(k, JSON.stringify(wert)); } catch { /* plein, privé : la saisie continue sans brouillon */ } }
+function ablageLoeschen(k) { try { const a = ablage(); if (a) a.removeItem(k); } catch { /* idem */ } }
+const offline = () => typeof navigator !== "undefined" && !!navigator && navigator.onLine === false;
 
 const tagAusBericht = (bericht, datum) => ((bericht && bericht.tage) || []).find((t) => t && t.datum === datum) || null;
 
@@ -63,6 +84,52 @@ function entwurfAus(tag) {
     eintraege[e.thema_id] = z;
   }
   return { status: (tag && tag.status) || "", von: (tag && tag.von) || null, bis: (tag && tag.bis) || null, eintraege };
+}
+
+/** Un brouillon relu du stockage, remis en forme (ou null s'il est illisible). */
+function entwurfPruefen(x) {
+  if (!x || typeof x !== "object" || !x.eintraege || typeof x.eintraege !== "object") return null;
+  const eintraege = {};
+  for (const [id, e] of Object.entries(x.eintraege)) {
+    if (!e || typeof e !== "object") continue;
+    const z = {};
+    for (const k of FELD_KEYS) z[k] = e[k] == null ? "" : String(e[k]);
+    eintraege[id] = z;
+  }
+  const zeit = (v) => (typeof v === "string" && /^\d{2}:\d{2}$/.test(v) ? v : null);
+  return { status: typeof x.status === "string" ? x.status : "", von: zeit(x.von), bis: zeit(x.bis), eintraege };
+}
+
+/** Ce qui, des champs touchés en local, diffère du serveur : { status | zeit:{von,bis} | "<thema>:<feld>": text }. */
+function restAus(lokal, beruehrt, server) {
+  const r = {};
+  for (const k of beruehrt || []) {
+    if (k === "status") { if ((lokal.status || "") !== (server.status || "")) r.status = lokal.status || ""; continue; }
+    if (k === "zeit") {
+      if ((lokal.von || null) !== (server.von || null) || (lokal.bis || null) !== (server.bis || null)) r.zeit = { von: lokal.von || null, bis: lokal.bis || null };
+      continue;
+    }
+    const i = k.lastIndexOf(":");
+    if (i <= 0) continue;
+    const id = k.slice(0, i), f = k.slice(i + 1);
+    if (!FELD_KEYS.includes(f)) continue;
+    const a = String(((lokal.eintraege || {})[id] || {})[f] || ""), b = String(((server.eintraege || {})[id] || {})[f] || "");
+    if (a.trim() && a.trim() !== b.trim()) r[k] = a;
+  }
+  return Object.keys(r).length ? r : null;
+}
+
+/** Le départ d'un jour : le serveur, ou le brouillon local de la MÊME version ; un brouillon plus vieux n'est que proposé. */
+function startAus(serverTag, serverVersion, schluessel, mitAblage) {
+  const server = entwurfAus(serverTag);
+  const nur = { entwurf: server, dirty: false, beruehrt: [], rest: null };
+  if (!mitAblage) return nur;
+  const roh = ablageLesen(schluessel);
+  const lokal = roh && typeof roh === "object" ? entwurfPruefen(roh.entwurf) : null;
+  if (!lokal) return nur;
+  const beruehrt = Array.isArray(roh.beruehrt) ? roh.beruehrt.filter((k) => typeof k === "string") : [];
+  if ((roh.version == null ? null : roh.version) === serverVersion) return { entwurf: lokal, dirty: true, beruehrt, rest: null };
+  return { ...nur, rest: restAus(lokal, beruehrt, server) };
 }
 
 const leerZuNull = (s) => { const t = s == null ? "" : String(s); return t.trim() ? t : null; };
@@ -105,7 +172,7 @@ function ergebnisLesen(res, err) {
   if (err) return { fehler: meldungVon(err), code: codeVon(err) };
   if (res && typeof res === "object" && (res.fehler || res.error)) {
     const f = res.fehler || res.error;
-    return { fehler: meldungVon(f), code: res.code != null ? String(res.code) : codeVon(f) };
+    return { fehler: meldungVon(f), code: res.code != null ? String(res.code) : codeVon(f), ohneNetz: !!res.ohneNetz };
   }
   const tag = res && typeof res === "object" ? (res.datum ? res : res.tag || res.data || null) : null;
   return tag ? { tag } : { fehler: "", code: "" };
@@ -143,8 +210,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const themaIds = useMemo(() => bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id).filter(Boolean)), [bloecke]);
   const vorschlag = useMemo(() => sicher(() => zeitVorschlag(bericht), null), [bericht]);
 
-  const [entwurf, setEntwurf] = useState(() => entwurfAus(serverTag));
-  const [stand, setStand] = useState("gespeichert");   // gespeichert · ungespeichert · speichert · konflikt
+  const schluessel = entwurfSchluessel(bericht, datum);
+  const [start] = useState(() => startAus(serverTag, serverVersion, schluessel, !nurLesen));
+  const [entwurf, setEntwurf] = useState(start.entwurf);
+  const [rest, setRest] = useState(start.rest);        // la saisie non enregistrée, proposée sous ses champs
+  const [stand, setStand] = useState(start.dirty ? "ungespeichert" : "gespeichert");   // + speichert · konflikt · offline
   const [fehler, setFehler] = useState(null);          // { ziel, text }
   const [nachgetragen, setNachgetragen] = useState(!!(serverTag && serverTag.nachgetragen));
 
@@ -152,7 +222,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // la minuterie, l'écriture en cours. Lu et écrit dans les gestes et les effets seulement.
   const box = useRef(null);
   if (box.current === null) {
-    box.current = { entwurf, version: serverVersion, serverVersion, datum, dirty: false, laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null };
+    box.current = { entwurf: start.entwurf, version: serverVersion, serverVersion, datum, schluessel, dirty: start.dirty, beruehrt: new Set(start.beruehrt),
+      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null };
   }
 
   const speichern = async () => {
@@ -161,6 +232,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (z.timer) { clearTimeout(z.timer); z.timer = null; }
     const schreib = schreiberAus(speicher);
     if (!schreib) { setStand("ungespeichert"); setFehler({ ziel: "", text: tt("Nicht gespeichert") }); return; }
+    if (offline()) { setStand("offline"); return; }             // le brouillon local attend l'événement online
     if (z.laeuft) { z.nochmal = true; return; }
     const gesendet = z.entwurf, tagDatum = z.datum;
     const tag = imVoraus ? { status: gesendet.status || null, von: null, bis: null, eintraege: [] } : pTagAus(gesendet, themaIds);
@@ -180,6 +252,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         setStand("konflikt");
         return;
       }
+      if (out.ohneNetz || (!out.code && offline())) { setStand("offline"); return; }
       const text = out.fehler || tt("Nicht gespeichert");
       setFehler({ ziel: out.code === UNGUELTIG ? fehlerZiel(text, z.letztes) : "", text });
       setStand("ungespeichert");
@@ -188,12 +261,28 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (out.tag.version != null) z.version = out.tag.version;
     setNachgetragen(!!out.tag.nachgetragen);
     setFehler(null);
-    if (z.entwurf === gesendet) { z.dirty = false; setStand("gespeichert"); } else setStand("ungespeichert");
+    if (z.entwurf === gesendet) { z.dirty = false; z.beruehrt.clear(); ablageLoeschen(z.schluessel); setStand("gespeichert"); }
+    else { ablegen(); setStand("ungespeichert"); }              // frappe pendant l'envoi : le brouillon passe sur la version neuve
     if (typeof onGespeichert === "function") onGespeichert(out.tag);
     if (z.nochmal) { z.nochmal = false; z.speichern(); }
   };
 
-  useEffect(() => { box.current.speichern = speichern; });
+  /** Le brouillon local, sur la version LUE (jamais en lecture seule). */
+  const ablegen = () => {
+    const z = box.current;
+    if (nurLesen) return;
+    ablageSchreiben(z.schluessel, { version: z.version, entwurf: z.entwurf, beruehrt: [...z.beruehrt], am: Date.now() });
+  };
+
+  /** L'envoi automatique après la pause de frappe (jamais après un conflit, jamais avec une heure incomplète). */
+  const planen = () => {
+    const z = box.current;
+    if (z.timer) { clearTimeout(z.timer); z.timer = null; }
+    if (z.konflikt || zeitProblem(z.entwurf.von, z.entwurf.bis)) return;
+    z.timer = setTimeout(() => { z.timer = null; if (z.speichern) z.speichern(); }, PAUSE_MS);
+  };
+
+  useEffect(() => { box.current.speichern = speichern; box.current.planen = planen; });
 
   // Un autre jour, ou une version neuve relue du serveur (après « Neu laden », ou d'un autre
   // appareil) : le brouillon repart du serveur — sauf pendant une frappe, et sauf notre propre écho.
@@ -207,38 +296,76 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     }
     z.serverVersion = serverVersion;
     if (!tagWechsel && !z.konflikt && (z.dirty || serverVersion === z.version)) return;
-    Object.assign(z, { datum, version: serverVersion, dirty: false, konflikt: false, nochmal: false, letztes: "", entwurf: entwurfAus(serverTag) });
-    // relecture du serveur : le brouillon local est remplacé une fois, sur un changement de jour ou de version
+    // Relecture du serveur : il fait foi dans les champs. Après un conflit, ce qui avait été tapé
+    // n'est pas jeté : il est PROPOSÉ sous ses champs (rest), jamais appliqué seul.
+    let neu;
+    if (tagWechsel) neu = startAus(serverTag, serverVersion, schluessel, !nurLesen);
+    else {
+      const server = entwurfAus(serverTag);
+      neu = { entwurf: server, dirty: false, beruehrt: [], rest: z.konflikt ? restAus(z.entwurf, [...z.beruehrt], server) : null };
+    }
+    Object.assign(z, { datum, schluessel, version: serverVersion, dirty: neu.dirty, beruehrt: new Set(neu.beruehrt),
+      konflikt: false, nochmal: false, letztes: "", entwurf: neu.entwurf });
     setEntwurf(z.entwurf);
-    setStand("gespeichert");
+    setRest((alt) => (neu.rest || (tagWechsel ? null : alt)));
+    setStand(neu.dirty ? "ungespeichert" : "gespeichert");
     setFehler(null);
     setNachgetragen(!!(serverTag && serverTag.nachgetragen));
+    if (neu.dirty && z.planen) z.planen();
   }, [datum, serverVersion]);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  // En quittant l'écran, une frappe encore en attente part (jamais après un conflit).
-  useEffect(() => () => {
+  // Quitter la vue (démontage, onglet caché, page fermée) : la frappe en attente part TOUT DE SUITE,
+  // même appel, même version. Le retour du réseau renvoie ce qui attend. Un brouillon repris au
+  // montage (même version) part après la pause.
+  useEffect(() => {
     const z = box.current;
-    if (z.timer) { clearTimeout(z.timer); z.timer = null; if (z.dirty && !z.konflikt && z.speichern) z.speichern(); }
+    const jetzt = () => { if (z.timer) { clearTimeout(z.timer); z.timer = null; if (z.dirty && !z.konflikt && z.speichern) z.speichern(); } };
+    const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "hidden") jetzt(); };
+    const wieder = () => { if (z.dirty && !z.konflikt && !z.laeuft && z.speichern && !zeitProblem(z.entwurf.von, z.entwurf.bis)) z.speichern(); };
+    const w = typeof window !== "undefined" && window && typeof window.addEventListener === "function" ? window : null;
+    const d = typeof document !== "undefined" && document && typeof document.addEventListener === "function" ? document : null;
+    if (w) { w.addEventListener("pagehide", jetzt); w.addEventListener("online", wieder); }
+    if (d) d.addEventListener("visibilitychange", sicht);
+    if (z.dirty && z.planen) z.planen();
+    return () => {
+      if (w) { w.removeEventListener("pagehide", jetzt); w.removeEventListener("online", wieder); }
+      if (d) d.removeEventListener("visibilitychange", sicht);
+      jetzt();
+    };
   }, []);
 
   const aendern = (wie, ziel) => {
     if (nurLesen) return;
     const z = box.current;
     const neu = wie(z.entwurf);
-    z.entwurf = neu; z.dirty = true; z.letztes = ziel;
+    z.entwurf = neu; z.dirty = true; z.letztes = ziel; z.beruehrt.add(ziel);
     setEntwurf(neu);
+    ablegen();
     if (fehler && (fehler.ziel === ziel || !fehler.ziel)) setFehler(null);
     if (z.konflikt) return;                                    // plus aucun envoi avant relecture
     setStand("ungespeichert");
-    if (z.timer) { clearTimeout(z.timer); z.timer = null; }
-    if (zeitProblem(neu.von, neu.bis)) return;                 // une heure incomplète ne part pas seule
-    z.timer = setTimeout(() => { z.timer = null; if (z.speichern) z.speichern(); }, PAUSE_MS);
+    planen();                                                  // (une heure incomplète ne part pas seule)
   };
 
   const textAendern = (themaId, feld, wert) => aendern((alt) => ({
     ...alt,
     eintraege: { ...alt.eintraege, [themaId]: { erledigt: "", geplant: "", zielbezug: "", ...(alt.eintraege[themaId] || {}), [feld]: wert } },
   }), themaId + ":" + feld);
+
+  /** Reprendre (ou écarter) une saisie non enregistrée proposée sous son champ. */
+  const restNehmen = (ziel, nehmen) => {
+    const r = rest || {};
+    if (nehmen && Object.prototype.hasOwnProperty.call(r, ziel)) {
+      const v = r[ziel];
+      if (ziel === "status") aendern((alt) => ({ ...alt, status: v }), "status");
+      else if (ziel === "zeit") aendern((alt) => ({ ...alt, von: v.von, bis: v.bis }), "zeit");
+      else { const i = ziel.lastIndexOf(":"); textAendern(ziel.slice(0, i), ziel.slice(i + 1), v); }
+    }
+    const uebrig = { ...r }; delete uebrig[ziel];
+    const leer = Object.keys(uebrig).length === 0;
+    setRest(leer ? null : uebrig);
+    if (!nehmen) { const z = box.current; if (z.dirty) ablegen(); else if (leer) ablageLoeschen(z.schluessel); }
+  };
 
   const neuLaden = () => {
     if (typeof onNeuLaden === "function") onNeuLaden(datum);
@@ -255,12 +382,19 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const statusId = basis + "-status";
   const zeitHinweisId = basis + "-zeit-hinweis";
   const kw = sicher(() => kwLabel(datum), "");
+  const restFuer = (themaId) => {
+    if (!rest) return null;
+    const r = {};
+    for (const f of FELD_KEYS) if (rest[themaId + ":" + f] != null) r[f] = rest[themaId + ":" + f];
+    return Object.keys(r).length ? r : null;
+  };
 
   const standText = {
     gespeichert: tt("Gespeichert"),
     ungespeichert: tt("Nicht gespeichert"),
     speichert: tt("Wird gespeichert …"),
     konflikt: tt("Nicht gespeichert"),
+    offline: tt("Offline — wird gesendet, sobald Verbindung besteht"),
   }[stand];
 
   return (
@@ -295,6 +429,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                 .map((s) => <option key={s.key} value={s.key}>{tt(s.label)}</option>)}
             </JosanWahl>
             {statusFehler ? <span id={statusId + "-fehler"} className="tb-fehler" role="alert">{statusFehler}</span> : null}
+            {rest && rest.status != null ? (
+              <EingabeRest ziel="status" wert={rest.status ? statusLabel(rest.status) : tt("Kein Status")} onRest={(n) => restNehmen("status", n)} />
+            ) : null}
           </span>
         )}
 
@@ -307,6 +444,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           onChange={(v) => aendern((alt) => ({ ...alt, bis: v }), "zeit")} />
         <span className="tb-tag-stunden">{stunden == null ? "—" : sicher(() => stundenText(stunden), String(stunden))}</span>
         {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
+        {!nurLesen && rest && rest.zeit ? (
+          <EingabeRest ziel="zeit" wert={(rest.zeit.von || "—") + "–" + (rest.zeit.bis || "—")} onRest={(n) => restNehmen("zeit", n)} />
+        ) : null}
         </>)}
 
         {zeigeVorschlag ? (
@@ -319,6 +459,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           </span>
         ) : null}
       </header>
+
+      {!nurLesen && rest ? <p className="tb-hinweis" role="status">{tt("Nicht gespeicherte Eingaben — bitte unter den Feldern prüfen und übernehmen.")}</p> : null}
 
       {imVoraus ? <p className="tb-hinweis tb-hinweis--zukunft" data-anker="tagesbericht.voraus">{tt("Abwesenheit im Voraus eintragen — Aufgaben erst am Tag selbst")}</p> : null}
       {zukunft && !imVoraus ? <p className="tb-hinweis tb-hinweis--zukunft" data-anker="tagesbericht.zukunft">{tt("Zukünftiger Tag — Planung bitte unter „Geplant“ am heutigen Tag")}</p> : null}
@@ -341,6 +483,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
               return (
                 <ThemaKarte key={t.id} thema={t} nr={ti + 1} idPraefix={basis} nurLesen={nurLesen}
                   eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
+                  rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
                   onAendern={(feld, wert) => textAendern(t.id, feld, wert)} />
               );
             })}
