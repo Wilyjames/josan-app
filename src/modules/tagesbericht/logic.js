@@ -64,6 +64,7 @@
 //  offen, quote) s'arrêtent à `heute`.
 // ============================================================
 import { feiertageLand } from "../../lib/feiertageLand.js";
+import { istLeer } from "./textFormat.js";
 import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../lib/dates.js";
 import {
   FEIERTAG_LAND, STANDARDZEIT, STATUS_KEYS, STATUS_OHNE_BERICHT,
@@ -118,7 +119,9 @@ const istFeiertag = (iso) => feiertageRP(Number(iso.slice(0, 4))).has(iso);
 
 // ---------- un jour ----------
 
-const hatText = (v) => typeof v === "string" && v.trim() !== "";
+/** Un texte compte s'il dit quelque chose : seulement des blancs, des marques de forme ou des
+ *  préfixes de liste (textFormat.istLeer, A11) ne comptent pas. */
+const hatText = (v) => typeof v === "string" && !istLeer(v);
 
 /** Saisi : un texte, ou un statut « sans rapport » (urlaub/krank/frei). Un statut seul ne suffit pas. */
 export function tagErfasst(tag) {

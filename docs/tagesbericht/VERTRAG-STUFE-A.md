@@ -59,6 +59,34 @@ op       = { art:"funktion", id, name, position, archiviert? }
 fonction puis de tâche ; + les tâches des fonctions `vertretung` **les jours listés dans `vertretung_aktiv`** ;
 + toute tâche qui a déjà une entrée ce jour-là (le passé reste visible).
 
+
+### 2 bis. Le texte riche d'un champ (A11, 24.11.2026 — ordre du propriétaire : paragraphes, souligner, feutres)
+
+Le serveur garde du **texte**, jamais du HTML (limite `TEXT_MAX` = 20 000 caractères, marques comprises). La forme est une
+petite syntaxe, lue par `textFormat.js` et rendue par `components/TextAnzeige.jsx` en éléments React (jamais de
+`dangerouslySetInnerHTML` ; un `<script>` tapé reste du texte).
+
+| Forme | Syntaxe | Rendu |
+|---|---|---|
+| paragraphe | une ligne vide | `<p>` |
+| retour à la ligne | un saut simple | `<br>` |
+| gras | `**Text**` | `<strong>` |
+| italique | `//Text//` | `<em>` |
+| souligné | `__Text__` | `<u>` |
+| Textmarker gelb · grün · blau · rosa | `==Text==` · `=g=Text=g=` · `=b=Text=b=` · `=r=Text=r=` | `<mark class="tb-marker-gelb">` … |
+| puce (Spiegelstrich) | `- ` en début de ligne | `<ul class="tb-schreib-liste">` (marque « – ») |
+| numérotée | `1. ` en début de ligne (numéro gardé) | `<ol class="tb-schreib-liste"><li value>` |
+| point ouvert / fait | `[ ] ` / `[x] ` en début de ligne | `<ul class="tb-schreib-check">` ☐ / ☑ |
+
+Une marque ne compte que si elle tient : l'ouvrante n'est pas collée à une lettre ou un chiffre avant elle (ni `//` à
+un `:`, pour `https://`) et elle est suivie d'un non-blanc ; la fermante suit un non-blanc et n'est pas suivie d'une
+lettre ou d'un chiffre ; au moins un caractère entre les deux. Sinon les signes restent du texte (`5 * 3`, `a == b`,
+`datei__v2`). Une étoile simple n'est jamais une marque : un texte nu écrit avant se relit caractère pour caractère.
+Les marques s'imbriquent (`**fett //und kursiv//**`), une seule teinte de feutre à la fois.
+**Vide** (`istLeer`) : seulement des blancs, des marques et des préfixes de liste — un tel champ ne rend pas le jour
+« saisi » (`logic.js`, `tagErfasst` et les comptes `themen`/`geplant`/`ziel`). Aperçus courts, recherche et
+comptage : `reinText` ; lecture complète : `TextAnzeige`.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -91,6 +119,11 @@ tb-teamkal tb-teamkal-zeile tb-teamkal-name tb-teamkal-zelle
 tb-stamm tb-stamm-liste tb-stamm-zeile tb-stamm-form
 tb-farbe-<REGISTERFARBEN.key>     (12 classes : bordure et monogramme)
 tb-status-<STATUS_KEYS>           (10 classes : pastille et case de calendrier)
+tb-filter-liste tb-hinweis--zukunft                                    (demandes A4/A6)
+tb-schreib tb-werkzeugleiste tb-schreib-knopf tb-schreib-knopf--trenner tb-schreib-farbe tb-schreib-text tb-schreib-zaehler
+tb-schreib-zaehler--nah tb-schreib-anzeige tb-schreib-anzeige--leer tb-schreib-vorschau tb-schreib-liste tb-schreib-check
+tb-schreib-haken tb-schreib-blatt tb-schreib-blatt-kopf tb-schreib-blatt-koerper tb-schreib-blatt-koerper--zwei
+tb-marker-gelb tb-marker-gruen tb-marker-blau tb-marker-rosa       (A11 : le champ d'écriture, §2 bis ; button.tb-hinweis = 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
@@ -108,6 +141,7 @@ Tous sous `src/modules/tagesbericht/` sauf mention. Base de chaque agent : la t�
 | **A7** | 3 · calendrier GF | `components/TeamKalender.jsx`, `components/PersonLeser.jsx`, `components/TagesberichteTeam.jsx`, `__tests__/team-kalender.test.jsx` |
 | **A8** | 3 · référentiel | `components/StammEditor.jsx`, `stammOps.js`, `__tests__/stamm-editor.test.jsx`, `__tests__/stamm-ops.test.js` |
 | **A9** | 2-3 · style | `src/styles/tagesbericht.js`, une ligne dans `src/styles/qualitaet.js` (remplacement), `__tests__/styles.test.js` |
+| **A11** | 4 · texte riche | `textFormat.js`, `components/SchreibFeld.jsx`, `components/TextAnzeige.jsx`, `__tests__/text-format.test.js`, `__tests__/schreib-feld.test.jsx` ; pour ce lot : `components/ThemaKarte.jsx`, la règle `hatText` de `logic.js`, `src/styles/tagesbericht.js` + `__tests__/styles.test.js`, ce contrat (§2 bis, §4) |
 | **A10** | 2-4 · câblage + reprise | `index.js`, la ligne de menu / de vue dans `App.jsx` (remplacement) et si besoin `roles.js` (remplacement), `docs/schalter/tagesbericht-modul.md`, `supabase/migrations/20261124220000_tagesbericht_import.sql` + son inverse + banc PGlite, `scripts/tagesbericht/classeur-ops.mjs` (lit un .xlsx LOCAL passé en argument, écrit un JSON d'ops ; ne lit aucun fichier du dépôt ; aucun appel réseau), `__tests__/import-pglite.test.js`, `__tests__/classeur-ops.test.js` |
 
 ### Les interfaces entre agents (à respecter à la lettre)

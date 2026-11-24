@@ -32,6 +32,9 @@
 //   · ajoutées après le contrat (demandes A4/A6) : tb-filter-liste, tb-hinweis--zukunft.
 //   · tb-kw-fortschritt : un <progress> ou un bloc dont l'enfant porte la largeur.
 //   · tb-reiter : la rangée d'onglets (boutons enfants) ; l'actif porte tb-reiter-aktiv.
+//   · A11 (champ d'écriture) : tb-schreib*, tb-werkzeugleiste, tb-marker-<gelb|gruen|blau|rosa> (§16) ;
+//     la feuille « Groß schreiben » est un <dialog> ouvert par showModal() : la couche haute du
+//     navigateur la pose au-dessus de tout, sans position fixe ni z-index ici. button.tb-hinweis : 44 px.
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -85,6 +88,22 @@ const mitStatus = (basis) => [...KAL_STATUS.map((k) => `${basis}.tb-monat-tag--$
 
 const FARB_CSS = REGISTERFARBEN.map((f) => `.tb-farbe-${f.key}{--tb-farbe:${mix(TB_REGISTER_MISCHUNG[f.key])}}`).join("\n");
 const STATUS_CSS = STATUS_KEYS.map((k) => `${statusSel(k)}{--tb-st:${mix(TB_STATUS_MISCHUNG[k])}}`).join("\n");
+
+/** Le Textmarker (A11) : quatre teintes de feutre, chacune un aplat de jeton sur la surface.
+ *  [espace, jeton, part claire %, part sombre %] ; l'encre reste --tinte (≥ 4,5:1, mesuré au banc). */
+export const TB_MARKER_MISCHUNG = Object.freeze({
+  gelb: ["oklab", "akzent", 50, 46],
+  gruen: ["oklab", "st-ok", 34, 32],
+  blau: ["oklab", "st-info", 24, 40],
+  rosa: ["oklab", "st-gefahr", 24, 44],
+});
+const markerMix = (k, p) => `color-mix(in ${TB_MARKER_MISCHUNG[k][0]},var(--${TB_MARKER_MISCHUNG[k][1]}) ${p}%,var(--flaeche))`;
+const MARKER_KEYS = Object.keys(TB_MARKER_MISCHUNG);
+const MARKER_CSS = [
+  ...MARKER_KEYS.map((k) => `.tb-marker-${k}{--tb-mk:${markerMix(k, TB_MARKER_MISCHUNG[k][2])}}`),
+  ...MARKER_KEYS.map((k) => `[data-theme=dark] .tb-marker-${k}{--tb-mk:${markerMix(k, TB_MARKER_MISCHUNG[k][3])}}`),
+].join("\n");
+const MARKER_SEL = MARKER_KEYS.map((k) => `.tb-marker-${k}`).join(",");
 
 export const TAGESBERICHT_CSS = `
 /* — 1 · Les couleurs locales : registre et statut — */
@@ -204,6 +223,10 @@ select.tb-feld-text{cursor:pointer}
 :is(.tb-tag-zeit,.tb-tag-status)>label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
 .tb-feld-text::placeholder{color:var(--tx-muted)}
 .tb-hinweis{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);text-wrap:pretty}
+/* un hinweis qui s'ouvre d'un geste (A5, « Wer liest meinen Bericht? ») : un lien calme de 44 px */
+button.tb-hinweis{display:inline-flex;align-items:center;align-self:flex-start;min-height:var(--tap);padding:0;border:0;background:transparent;color:var(--tx-muted);font:inherit;font-size:var(--fs-xs);text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+button.tb-hinweis:hover{color:var(--tinte)}
+button.tb-hinweis:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:4px}
 /* le jour futur, en lecture : un bandeau calme, couleur d'information */
 .tb-hinweis--zukunft{padding:var(--sp-2) var(--sp-3);border:1px solid color-mix(in oklab,var(--st-info) 30%,var(--flaeche));border-inline-start:3px solid var(--st-info);border-radius:10px;background:var(--st-info-fl);color:var(--st-info);font-size:var(--fs-sm);font-weight:600}
 .tb-fehler{margin:0;padding:var(--sp-2) var(--sp-3);border:1px solid color-mix(in oklab,var(--st-gefahr) 30%,var(--flaeche));border-inline-start:3px solid var(--st-gefahr);border-radius:10px;background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--fs-sm);font-weight:600;line-height:1.45}
@@ -310,6 +333,56 @@ ${mitStatus(".tb-teamkal-zelle")}{border-color:var(--tb-st-rand);background:var(
 .tb-stamm-form :is(input[type=checkbox],input[type=radio]){width:auto;accent-color:var(--akzent)}
 .tb-stamm-form>:is(.tb-werkzeug,.tb-fehler,.tb-hinweis,button){grid-column:1/-1}
 
+/* — 16 · Le champ d'écriture (A11) : grande zone, barre de forme, lecture formatée, feuille « Groß schreiben » — */
+.tb-schreib{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-werkzeugleiste{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;min-width:0;max-width:100%;padding:2px;box-sizing:border-box;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche-tief)}
+/* (0,2,0) : .tb-modul button{font:inherit} et .content textarea{min-height} ne l'emportent pas */
+.tb-werkzeugleiste .tb-schreib-knopf{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:var(--tap);min-height:var(--tap);padding:0 var(--sp-2);box-sizing:border-box;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix)}
+.tb-schreib-knopf:hover{background:var(--flaeche)}
+.tb-schreib-knopf:is([aria-pressed=true],[aria-expanded=true]){border-color:color-mix(in oklab,var(--akzent) 60%,var(--linie));background:var(--akzent-weich);color:var(--akzent-tx)}
+.tb-schreib-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.tb-schreib-knopf:disabled{cursor:not-allowed;opacity:.6}
+.tb-schreib-knopf--trenner{margin-inline-start:var(--sp-2)}
+.tb-schreib-knopf>mark{padding:1px 5px;border-radius:4px}
+.tb-werkzeugleiste .tb-schreib-farbe{padding:0 var(--sp-1)}
+.tb-schreib .tb-schreib-text{display:block;width:100%;max-width:100%;min-width:0;min-height:calc(8 * 1.6em + 2 * var(--sp-3) + 2px);field-sizing:content;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:12px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:max(1rem,var(--fs-md));line-height:1.6;overflow-wrap:break-word;resize:vertical;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+[data-theme=dark] .tb-schreib-text{color-scheme:dark}
+.tb-schreib-text:focus{border-color:var(--fokus)}
+.tb-schreib-text:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.tb-schreib-text:disabled{background:var(--flaeche-tief);color:var(--tx-body);resize:none;cursor:default}
+.tb-schreib-text::placeholder{color:var(--tx-muted)}
+.tb-schreib-zaehler{align-self:flex-end;font-variant-numeric:tabular-nums}
+.tb-schreib-zaehler--nah{color:var(--st-warn);font-weight:650}
+.tb-schreib-anzeige{min-width:0;color:var(--tinte);font-size:max(1rem,var(--fs-md));line-height:1.6;overflow-wrap:break-word}
+.tb-schreib-anzeige>*{margin:0}
+.tb-schreib-anzeige>*+*{margin-top:var(--sp-3)}
+.tb-schreib-anzeige :is(p,li){white-space:pre-wrap}
+.tb-schreib-anzeige strong{font-weight:700}
+.tb-schreib-anzeige u{text-decoration-thickness:.08em;text-underline-offset:.16em}
+.tb-schreib-anzeige--leer{color:var(--tx-muted)}
+.tb-hinweis .tb-schreib-anzeige{display:inline-block;font-size:inherit;vertical-align:top}
+.tb-schreib-liste{padding-inline-start:1.6em}
+ul.tb-schreib-liste{list-style-type:"– "}
+ol.tb-schreib-liste{list-style-type:decimal}
+.tb-schreib-liste>li+li,.tb-schreib-check>li+li{margin-top:2px}
+.tb-schreib-check{padding:0;list-style:none}
+.tb-schreib-check>li{padding-inline-start:1.6em;text-indent:-1.6em}
+.tb-schreib-check>li[data-erledigt=ja]{color:var(--tx-body)}
+.tb-schreib-haken{display:inline-block;width:1.25em;text-indent:0;color:var(--akzent-tx)}
+.tb-schreib-vorschau{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche)}
+${MARKER_CSS}
+${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:var(--tinte);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* la feuille « Groß schreiben » : un <dialog> en modale (couche haute du navigateur) qui couvre l'écran */
+.tb-schreib-blatt{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;box-sizing:border-box;border:0;background:var(--flaeche);color:var(--tinte);overscroll-behavior:contain}
+.tb-schreib-blatt[open]{display:flex;flex-direction:column;gap:var(--sp-3);padding:max(var(--sp-4),env(safe-area-inset-top)) max(var(--sp-4),env(safe-area-inset-right),calc((100% - 72rem) / 2)) max(var(--sp-4),env(safe-area-inset-bottom)) max(var(--sp-4),env(safe-area-inset-left),calc((100% - 72rem) / 2))}
+[data-theme=dark] .tb-schreib-blatt{color-scheme:dark}
+.tb-schreib-blatt-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-schreib-blatt-kopf>h2{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-lg);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-schreib-blatt-koerper{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(12rem,auto);gap:var(--sp-4);flex:1 1 auto;min-height:0;overflow-y:auto}
+.tb-schreib-blatt-koerper>.tb-schreib-text{height:100%;min-height:12rem;field-sizing:fixed;resize:none}
+.tb-schreib-blatt-koerper:not(.tb-schreib-blatt-koerper--zwei){grid-template-rows:minmax(12rem,1fr)}
+@media(min-width:900px){.tb-schreib-blatt-koerper--zwei{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(12rem,1fr)}.tb-schreib-blatt-koerper--zwei>.tb-schreib-vorschau{overflow-y:auto}}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}
@@ -328,11 +401,14 @@ ${mitStatus(".tb-teamkal-zelle")}{border-color:var(--tb-st-rand);background:var(
   .tb-matrix-zeile>:first-child,.tb-teamkal-name{min-width:7.5rem}
   .tb-stamm-form{padding:var(--sp-3)}
   .tb-werkzeug>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+  .tb-schreib .tb-schreib-text{padding:var(--sp-3)}
+  .tb-schreib-vorschau{padding:var(--sp-3)}
 }
 
 /* — 15 · Le mouvement s'arrête quand on le demande — */
 @media(prefers-reduced-motion:reduce){
   .tb-modul,.tb-modul *,.tb-modul *::after{transition:none;animation:none}
+  .tb-schreib-blatt,.tb-schreib-blatt *{transition:none;animation:none}
   .tb-gespeichert{animation:none}
 }
 `;

@@ -11,17 +11,24 @@
 //            rest:{[feldKey]:text}|null, onRest(feldKey, uebernehmen:bool) }
 //  `rest` : une saisie NON enregistrée (après un 40001 relu, ou un brouillon local plus vieux que le
 //  serveur). Elle n'est jamais appliquée seule : on la montre sous son champ, avec « Übernehmen ».
+//
+//  A11 (24.11.2026, ordre du propriétaire : écrire confortablement, paragraphes, souligner, feutres) :
+//  chaque champ est un SchreibFeld (grande zone, barre de mise en forme, « Groß schreiben ») ; la
+//  valeur reste du TEXTE (syntaxe de textFormat.js). En lecture et sous « Deine nicht gespeicherte
+//  Eingabe », le texte est rendu par TextAnzeige (formaté, jamais de HTML).
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
 import { FELDER, TEXT_MAX } from "../konstanten.js";
+import SchreibFeld from "./SchreibFeld.jsx";
+import TextAnzeige from "./TextAnzeige.jsx";
 
 /** Une saisie non enregistrée, montrée sous son champ : la reprendre d'un geste, ou l'écarter. */
-export function EingabeRest({ ziel, wert, onRest }) {
+export function EingabeRest({ ziel, wert, onRest, formatiert = false }) {
   return (
     <div className="tb-hinweis" data-anker={"tagesbericht.rest." + ziel}>
       <span>{tt("Deine nicht gespeicherte Eingabe")}:</span>{" "}
-      <span>{wert}</span>{" "}
+      {formatiert ? <TextAnzeige text={wert} /> : <span>{wert}</span>}{" "}
       <button type="button" className="tb-knopf" onClick={() => onRest && onRest(true)}>{tt("Übernehmen")}</button>{" "}
       <button type="button" className="tb-knopf" onClick={() => onRest && onRest(false)}>{tt("Verwerfen")}</button>
     </div>
@@ -51,28 +58,27 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
           return (
             <div key={f.key} className="tb-feld">
               <span className="tb-feld-label" id={feldId + "-label"}>{tt(f.label)}</span>
-              <p className="tb-feld-text" aria-labelledby={feldId + "-label"}>{wert || "—"}</p>
+              <TextAnzeige text={wert} role="group" aria-labelledby={feldId + "-label"} />
             </div>
           );
         }
         return (
           <div key={f.key} className="tb-feld">
             <label className="tb-feld-label" htmlFor={feldId}>{tt(f.label)}</label>
-            <textarea
+            <span id={hinweisId} className="tb-hinweis">{tt(f.hinweis)}</span>
+            <SchreibFeld
               id={feldId}
-              className="tb-feld-text"
-              rows={3}
-              maxLength={TEXT_MAX}
+              titel={tt(f.label)}
+              max={TEXT_MAX}
               value={wert}
+              zaehlerId={zaehlerId}
               aria-invalid={meldung ? "true" : undefined}
               aria-describedby={[hinweisId, zaehlerId, meldung ? fehlerId : ""].filter(Boolean).join(" ")}
-              onChange={(e) => { if (typeof onAendern === "function") onAendern(f.key, e.target.value); }}
+              onChange={(text) => { if (typeof onAendern === "function") onAendern(f.key, text); }}
             />
-            <span id={hinweisId} className="tb-hinweis">{tt(f.hinweis)}</span>{" "}
-            <span id={zaehlerId} className="tb-hinweis">{wert.length} / {TEXT_MAX}</span>
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}
             {rest && rest[f.key] != null ? (
-              <EingabeRest ziel={String(thema && thema.id) + ":" + f.key} wert={rest[f.key]}
+              <EingabeRest ziel={String(thema && thema.id) + ":" + f.key} wert={rest[f.key]} formatiert
                 onRest={(nehmen) => { if (typeof onRest === "function") onRest(f.key, nehmen); }} />
             ) : null}
           </div>

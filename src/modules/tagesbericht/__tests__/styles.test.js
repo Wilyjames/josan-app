@@ -11,6 +11,10 @@
 //     4,5:1 sur la surface et sur son aplat, clair ET sombre ; la carte de chaleur aussi ;
 //   ⑤ le téléphone : les cibles font 44 px, les matrices défilent dans leur cadre,
 //     prefers-reduced-motion arrête le mouvement.
+//   ⑥ A11, le champ d'écriture : les 4 feutres (tb-marker-*) tiennent 4,5:1 sous --tinte, clair ET
+//     sombre, se voient sur la surface et se distinguent ; la zone d'écriture (≥ 16 px, 1,6, 8 lignes),
+//     la barre (44 px, défile dans son cadre), la feuille <dialog> sans position fixe ni z-index ;
+//     button.tb-hinweis (A5) atteint 44 px.
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -25,8 +29,9 @@ import { BREITE_FEIN_CSS } from "../../../styles/breiteFein.js";
 import { REFONTE_CSS } from "../../../styles/refonte/index.js";
 import { MOBIL_FEIN_CSS } from "../../../styles/mobilFein.js";
 import {
-  TAGESBERICHT_CSS, TB_REGISTER_MISCHUNG, TB_STATUS_MISCHUNG,
+  TAGESBERICHT_CSS, TB_REGISTER_MISCHUNG, TB_STATUS_MISCHUNG, TB_MARKER_MISCHUNG,
 } from "../../../styles/tagesbericht.js";
+import { MARKER_FARBEN } from "../textFormat.js";
 import { REGISTERFARBEN, STATUS_KEYS } from "../konstanten.js";
 import { resolveur, kontrast, ohneKommentare } from "../../../__tests__/_kaskade.js";
 
@@ -475,5 +480,114 @@ describe("⑤ le téléphone d'abord : 44 px, le cadre qui défile, le mouvement
     expect(m.get("animation").wert).toMatch(/^none/);
     const t = R.rechnen(PILE("hell", el("button", "tb-knopf")), { breite: 375, bewegung: "reduziert" });
     expect(String((t.get("transition") || t.get("transition-duration") || {}).wert)).toMatch(/none|^0/);
+  });
+});
+
+// ------------------------------------------------------------------ A11 · le champ d'écriture
+describe("⑥ A11 : le champ d'écriture, ses feutres, sa barre, sa feuille", () => {
+  it("les classes du champ sont au contrat §4 (lues plus haut) et déclarées", () => {
+    const A11 = ["tb-schreib", "tb-werkzeugleiste", "tb-schreib-knopf", "tb-schreib-text", "tb-schreib-zaehler--nah", "tb-schreib-anzeige",
+      "tb-schreib-vorschau", "tb-schreib-blatt", "tb-schreib-blatt-koerper--zwei", ...MARKER_FARBEN.map((f) => "tb-marker-" + f)];
+    expect(A11.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(A11.filter((k) => !deklariert(css, k))).toEqual([]);
+    expect(Object.keys(TB_MARKER_MISCHUNG)).toEqual(MARKER_FARBEN);
+  });
+
+  for (const thema of THEMEN) {
+    it(`[${thema}] chaque feutre : --tinte dessus ≥ 4,5:1, visible sur la surface, les 4 se distinguent`, () => {
+      const faux = [];
+      const lab = [];
+      for (const f of MARKER_FARBEN) {
+        const { vars, decls } = lokal("tb-marker-" + f, thema);
+        expect(vars["--tb-mk"], f).toBeTruthy();
+        expect(decls.background, f).toBe("var(--tb-mk)");    // la règle commune : le fond par --tb-mk, l'encre --tinte
+        expect(decls.color, f).toBe("var(--tinte)");
+        const fond = auswerten("var(--tb-mk)", vars, thema);
+        const r = kon(auswerten("var(--tinte)", {}, thema), fond);
+        if (r < 4.5) faux.push(`${f} = ${r.toFixed(2)} (${rgbHex(fond)})`);
+        const d = Math.hypot(...oklab(fond).map((v, i) => v - oklab(fl(thema))[i]));
+        if (d < 0.06) faux.push(`${f} se voit à peine sur la surface (ΔE ${d.toFixed(3)})`);
+        lab.push([f, oklab(fond)]);
+      }
+      for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) {
+        const d = Math.hypot(...lab[i][1].map((v, n) => v - lab[j][1][n]));
+        if (d < 0.04) faux.push(`${lab[i][0]} ~ ${lab[j][0]} (${d.toFixed(3)})`);
+      }
+      expect(faux).toEqual([]);
+    });
+    it(`[${thema}] le compteur près de la limite (st-warn) se lit sur la carte de tâche et sur la surface`, () => {
+      for (const fond of ["var(--flaeche)", "var(--flaeche-hoch)"]) {
+        expect(kon(auswerten("var(--st-warn)", {}, thema), auswerten(fond, {}, thema)), fond).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(DECLS.some((d) => d.sel === ".tb-schreib-zaehler--nah" && d.prop === "color" && d.value === "var(--st-warn)")).toBe(true);
+    });
+  }
+
+  it("la règle commune des feutres : fond --tb-mk, encre --tinte (cascade)", () => {
+    for (const f of MARKER_FARBEN) {
+      const m = R.rechnen(PILE("hell", el("div", "tb-schreib-anzeige"), el("p"), el("mark", "tb-marker-" + f)), { breite: 375 });
+      expect(m.get("background").wert, f).toBe("var(--tb-mk)");
+      expect(m.get("color").wert, f).toBe("var(--tinte)");
+    }
+  });
+
+  it("la zone d'écriture : ≥ 16 px, interligne 1,6, au moins 8 lignes, pleine largeur, grandit (cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      const m = R.rechnen(PILE("hell", el("article", "tb-thema"), el("div", "tb-feld"), el("div", "tb-schreib"), el("textarea", "tb-schreib-text")), { breite });
+      expect(m.get("font-size").wert, "font-size @" + breite).toMatch(/^max\(1rem,|^var\(--fs-xl\)$/);
+      expect(m.get("line-height").wert).toBe("1.6");
+      expect(m.get("min-height").wert, "min-height @" + breite).toBe("calc(8 * 1.6em + 2 * var(--sp-3) + 2px)");
+      expect(m.get("width").wert).toBe("100%");
+      expect(m.get("field-sizing").wert).toBe("content");
+    }
+    expect(R.jeton("--fs-xl", "hell")).toMatch(/^1[6-9]px$/);       // la règle iOS de la maison (≤ 1024 px) reste ≥ 16 px
+  });
+
+  it("la barre : chaque bouton fait 44 px, la barre défile dans son cadre sans pousser la page", () => {
+    for (const breite of [375, 1500]) {
+      const k = R.rechnen(PILE("hell", el("div", "tb-schreib"), el("div", "tb-werkzeugleiste"), el("button", "tb-schreib-knopf")), { breite });
+      expect(k.get("min-height").wert).toBe("var(--tap)");
+      expect(k.get("min-width").wert).toBe("var(--tap)");
+      expect(k.get("font").wert).toBe("inherit");
+      expect(k.get("font-size").wert).toBe("var(--fs-sm)");
+      const l = R.rechnen(PILE("hell", el("div", "tb-schreib"), el("div", "tb-werkzeugleiste")), { breite });
+      expect(l.get("overflow-x").wert).toBe("auto");
+      expect(l.get("flex-wrap").wert).toBe("nowrap");
+      expect(l.get("max-width").wert).toBe("100%");
+    }
+    const f = R.rechnen(PILE("hell", el("div", "tb-werkzeugleiste"), { tag: "button", classes: ["tb-schreib-knopf"], attrs: {}, etat: ["focus", "focus-visible"] }), { breite: 375 });
+    expect(f.get("outline").wert).toMatch(/2px solid var\(--fokus\)/);
+  });
+
+  it("A5 : button.tb-hinweis atteint 44 px, sans fond ni bordure, souligné", () => {
+    for (const breite of [375, 1500]) {
+      const m = R.rechnen(PILE("hell", el("button", "tb-hinweis")), { breite });
+      expect(m.get("min-height").wert, "@" + breite).toBe("var(--tap)");
+      expect(m.get("background").wert).toBe("transparent");
+      expect(String((m.get("border") || m.get("border-top-width") || {}).wert)).toMatch(/^0/);
+      expect(m.get("text-decoration").wert).toBe("underline");
+    }
+    // TÉMOIN : un <p class="tb-hinweis"> reste un texte (aucune hauteur de cible imposée)
+    expect(R.rechnen(PILE("hell", el("p", "tb-hinweis")), { breite: 375 }).get("min-height")).toBeUndefined();
+  });
+
+  it("la feuille « Groß schreiben » : un <dialog> plein écran, sans position fixe, sans z-index, sans transform", () => {
+    const regeln = DECLS.filter((d) => /tb-schreib-blatt/.test(d.sel));
+    expect(regeln.length).toBeGreaterThan(5);
+    expect(regeln.filter((d) => /^(position|z-index|inset|top|left|transform)$/.test(d.prop))).toEqual([]);
+    const b = R.rechnen(PILE("hell", el("dialog", "tb-schreib-blatt")), { breite: 375 });
+    expect(b.get("width").wert).toBe("100%");
+    expect(b.get("height").wert).toBe("100%");
+    expect(b.get("margin-top").wert).toBe("0");
+    const offen = R.rechnen(PILE("hell", { tag: "dialog", classes: ["tb-schreib-blatt"], attrs: { open: "" }, etat: [] }), { breite: 375 });
+    expect(offen.get("display").wert).toBe("flex");
+    // à côté sur écran large, l'un sous l'autre au téléphone
+    expect(TAGESBERICHT_CSS).toMatch(/@media\(min-width:900px\)\{\.tb-schreib-blatt-koerper--zwei\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  });
+
+  it("la lecture formatée garde les sauts et les espaces tapés, la puce est un tiret (Spiegelstrich)", () => {
+    expect(DECLS.some((d) => d.sel === ".tb-schreib-anzeige :is(p,li)" && d.prop === "white-space" && d.value === "pre-wrap")).toBe(true);
+    expect(DECLS.some((d) => d.sel === "ul.tb-schreib-liste" && d.prop === "list-style-type" && d.value === '"– "')).toBe(true);
+    expect(TAGESBERICHT_CSS).not.toMatch(/overflow-wrap:\s*anywhere/);
   });
 });
