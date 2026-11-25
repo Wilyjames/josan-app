@@ -49,6 +49,18 @@ export async function lokalBereit({ w = fenster() } = {}) {
   try { return (await Rek.available({ langs: [DIKTAT_SPRACHE], processLocally: true })) === "available"; } catch { return false; }
 }
 
+/**
+ *  LA MÊME QUESTION, POSÉE UNE SEULE FOIS par moteur de la page : la réponse (une promesse) est gardée et rendue
+ *  aux appels suivants. Appelée seulement au premier geste de la personne (TagEditor), jamais au montage.
+ */
+const sondeGemerkt = new WeakMap();
+export function lokalBereitEinmal({ w = fenster() } = {}) {
+  const Rek = erkennerKlasse(w);
+  if (!Rek || (typeof Rek !== "function" && typeof Rek !== "object")) return lokalBereit({ w });
+  if (!sondeGemerkt.has(Rek)) sondeGemerkt.set(Rek, lokalBereit({ w }));
+  return sondeGemerkt.get(Rek);
+}
+
 /** L'accord de la personne sur cet appareil : true / false ; null quand le stockage ne répond pas. */
 export function zustimmungLesen(speicher) {
   if (!speicher || typeof speicher.getItem !== "function") return null;

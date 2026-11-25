@@ -91,7 +91,7 @@ import GeplantBlock from "./GeplantBlock.jsx";
 import SchnellLeiste from "./SchnellLeiste.jsx";
 import { tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
 import { istAbend, msBisAbend, vorschlagAnhaengen, JOSAN_FELDER } from "../josan.js";
-import { lokalBereit } from "../diktat.js";
+import { lokalBereitEinmal } from "../diktat.js";
 import JosanAbendKarte from "./JosanAbendKarte.jsx";
 import DiktatKnopf, { DiktatZustimmungLeiste } from "./DiktatKnopf.jsx";
 
@@ -460,13 +460,18 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       else if (typeof mq.removeListener === "function") mq.removeListener(folgen);
     };
   }, [schnell]);
-  // F4 : la reconnaissance sur l'appareil répond-elle « available » ? (seulement sous la clé)
-  useEffect(() => {
-    if (!diktatSchalter) return undefined;
-    let lebt = true;
-    Promise.resolve().then(() => lokalBereit()).then((ok) => { if (lebt) setDiktatLokal(ok === true); }, () => {});
-    return () => { lebt = false; };
-  }, [diktatSchalter]);
+  // F4 : la reconnaissance sur l'appareil répond-elle « available » ? (seulement sous la clé) — JAMAIS au montage
+  // (r3 : la sonde fait tomber l'onglet dans chrome-headless) ; seulement au premier geste, le focus d'un champ
+  // dictable. Une seule sonde par écran (diktat.lokalBereitEinmal la garde aussi pour la page) ; avant elle,
+  // l'écran reste celui de l'état « pas encore connu » : aucun micro.
+  const diktatLebt = useRef(true);
+  const diktatGesondet = useRef(false);
+  useEffect(() => { diktatLebt.current = true; return () => { diktatLebt.current = false; }; }, []);
+  const diktatSondieren = () => {
+    if (!diktatSchalter || diktatGesondet.current) return;
+    diktatGesondet.current = true;
+    Promise.resolve().then(() => lokalBereitEinmal()).then((ok) => { if (diktatLebt.current) setDiktatLokal(ok === true); }, () => {});
+  };
   useEffect(() => {
     if (!josanSoll) return undefined;
     const ms = msBisAbend(new Date());
@@ -752,7 +757,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(diktatBereit ? { feldZusatz: (feld) => <DiktatKnopf feldLabel={tt((FELDER.find((x) => x.key === feld) || {}).label || "")}
                     onText={(text) => diktatNehmen(t.id, feld, text)} /> } : {})}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
-                  {...(schnell ? { zweiSpalten: true, onFokus: (dedans) => fokusSetzen(t.id, dedans) } : {})}
+                  {...(schnell ? { zweiSpalten: true } : {})}
+                  {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})} />
               );
             })}

@@ -80,6 +80,7 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
             <button type="button" className="tb-knopf" disabled={!ziel[z.id]} title={!ziel[z.id] ? tt("Zuerst die Aufgabe wählen") : undefined} onClick={() => nehmen(z)}>
               {tt("In den Tagesbericht")}
             </button>
+            {!ziel[z.id] ? <span className="tb-hinweis" data-anker="tagesbericht.josan.grund">{tt("Zuerst die Aufgabe wählen")}</span> : null}
           </span>
         )}
       </li>

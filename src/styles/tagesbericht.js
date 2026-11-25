@@ -510,6 +510,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-josan-zeile-text{flex:1 1 12rem;min-width:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
 .tb-josan-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .tb-josan-aktion>.tb-knopf,.tb-josan .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-josan-aktion>.tb-hinweis{flex:1 0 100%}
 .tb-diktat{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;max-width:100%}
 .tb-diktat-frage{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte)}
 .tb-diktat-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}

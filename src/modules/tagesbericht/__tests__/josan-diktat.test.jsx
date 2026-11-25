@@ -352,6 +352,14 @@ describe("④ comportement (miniHooks)", async () => {
     return rendern(e, R, 1);
   };
   const zeileVon = (b, t) => alle(b, (n) => n.props && n.props["data-anker"] === "tagesbericht.josan.zeile" && text(n).includes(t))[0];
+  /** F4 r3 : monter l'écran, puis le premier geste de la personne — le focus d'un champ dictable — qui seul sonde
+   *  la reconnaissance locale (jamais au montage). Sans carte qui écoute le focus (lecture, clé AUS) : aucun geste. */
+  const geste = async (e) => {
+    const b = await rendern(e, R);
+    const art = alle(b, (n) => n.type === "article" && typeof n.props.onFocus === "function")[0];
+    if (art) art.props.onFocus({ target: { tagName: "TEXTAREA" } });
+    await ruhe();
+  };
 
   it("Josan n'écrit jamais seul : carte ouverte, lignes montrées, 10 s d'attente → aucun envoi, aucun champ touché", async () => {
     umgebung(); k2(JOSAN);
@@ -363,14 +371,48 @@ describe("④ comportement (miniHooks)", async () => {
     // « In den Tagesbericht » reste fermé tant qu'aucune tâche n'est choisie
     // S38 : fermé, il dit pourquoi (title en allemand)
     for (const k of knoepfe(b, "In den Tagesbericht")) { expect(k.props.disabled).toBe(true); expect(k.props.title).toBe("Zuerst die Aufgabe wählen"); }
+    // r3 : au téléphone le title ne se voit pas — le même motif, en texte visible sous chaque bouton fermé
+    const grund = (bb) => finden(bb, "data-anker", "tagesbericht.josan.grund");
+    expect(grund(b)).toHaveLength(knoepfe(b, "In den Tagesbericht").length);
+    for (const g of grund(b)) { expect(text(g)).toBe("Zuerst die Aufgabe wählen"); expect(g.props.className).toBe("tb-hinweis"); }
     vi.advanceTimersByTime(10000); await ruhe(); b = await rendern(e, R, 1);
     expect(D.schreib).not.toHaveBeenCalled();
     expect(feld(b, T_TOUREN, "erledigt").props.value).toBe("");
     expect(text(finden(b, "className", "tb-gespeichert")[0])).toBe("Gespeichert");
     // choisir la tâche n'écrit rien non plus
-    await waehlen(e, b, "Wochenplan", T_TOUREN);
+    const vorher = grund(b).length;
+    b = await waehlen(e, b, "Wochenplan", T_TOUREN);
+    // la tâche choisie : le bouton s'ouvre, son motif disparaît (les autres lignes gardent le leur)
+    expect(alle(zeileVon(b, "Wochenplan"), (n) => n.type === "button" && text(n).includes("In den Tagesbericht"))[0].props.disabled).toBe(false);
+    expect(grund(zeileVon(b, "Wochenplan"))).toEqual([]);
+    expect(grund(b)).toHaveLength(vorher - 1);
     vi.advanceTimersByTime(5000); await ruhe();
     expect(D.schreib).not.toHaveBeenCalled();
+  });
+
+  it("F4 r3 · la sonde de la reconnaissance locale attend le premier geste : rien au montage, une seule fois ensuite", async () => {
+    const { Rek } = moteur();
+    umgebung({ rek: Rek }); k2(DIKTAT);
+    const e = el();
+    await rendern(e, R); await ruhe();
+    let b = await rendern(e, R, 2);
+    expect(Rek.available).not.toHaveBeenCalled();                                   // montage : aucune sonde
+    expect(finden(b, "data-anker", "tagesbericht.diktat")).toEqual([]);              // état « pas encore connu » : aucun micro
+    // un focus hors d'un champ (un bouton dans la carte) n'est pas le geste attendu
+    const art = alle(b, (n) => n.type === "article" && typeof n.props.onFocus === "function");
+    expect(art.length).toBeGreaterThan(0);
+    art[0].props.onFocus({ target: { tagName: "BUTTON" } }); await ruhe();
+    expect(Rek.available).not.toHaveBeenCalled();
+    // le premier geste : le focus d'un champ dictable
+    art[0].props.onFocus({ target: { tagName: "TEXTAREA" } }); await ruhe();
+    expect(Rek.available).toHaveBeenCalledTimes(1);
+    expect(Rek.available).toHaveBeenCalledWith({ langs: ["de-DE"], processLocally: true });
+    b = await rendern(e, R, 2);
+    expect(finden(b, "data-anker", "tagesbericht.diktat")).toHaveLength(6);
+    // d'autres focus : la réponse est gardée, pas de nouvelle sonde
+    for (const a of alle(b, (n) => n.type === "article" && typeof n.props.onFocus === "function")) a.props.onFocus({ target: { tagName: "TEXTAREA" } });
+    await ruhe();
+    expect(Rek.available).toHaveBeenCalledTimes(1);
   });
 
   it("le geste de la personne : « In den Tagesbericht » ajoute la ligne (sans écraser) et l'écran l'enregistre — ni statut ni heure posés", async () => {
@@ -456,7 +498,7 @@ describe("④ comportement (miniHooks)", async () => {
     for (const [name, rek, k] of faelle) {
       zuruecksetzen(); umgebung({ rek }); k2(k);
       const e = el();
-      await rendern(e, R); await ruhe();
+      await geste(e);
       const b = await rendern(e, R, 2);
       expect(knoepfe(b, "Diktieren"), name).toEqual([]);
       expect(finden(b, "data-anker", "tagesbericht.diktat"), name).toEqual([]);
@@ -464,14 +506,14 @@ describe("④ comportement (miniHooks)", async () => {
     // TÉMOIN : reconnaissance locale « available » → un micro sous chacun des 6 champs (2 tâches × 3)
     zuruecksetzen(); const { Rek } = moteur(); umgebung({ rek: Rek }); k2(DIKTAT);
     const e = el();
-    await rendern(e, R); await ruhe();
+    await geste(e);
     const b = await rendern(e, R, 2);
     expect(Rek.available).toHaveBeenCalledWith({ langs: ["de-DE"], processLocally: true });
     expect(finden(b, "data-anker", "tagesbericht.diktat")).toHaveLength(6);
     // en lecture (GF) : jamais de micro
     zuruecksetzen(); umgebung({ rek: moteur().Rek }); k2(DIKTAT);
     const g = <TagEditor bericht={BASIS_BERICHT} datum={HEUTE} nurLesen onGespeichert={() => {}} />;
-    await rendern(g, R); await ruhe();
+    await geste(g);
     expect(finden(await rendern(g, R, 2), "data-anker", "tagesbericht.diktat")).toEqual([]);
   });
 
@@ -479,7 +521,7 @@ describe("④ comportement (miniHooks)", async () => {
     const { Rek, instanzen } = moteur();
     const { ls } = umgebung({ rek: Rek }); k2(DIKTAT);
     const e = el();
-    await rendern(e, R); await ruhe();
+    await geste(e);
     let b = await rendern(e, R, 2);
     knoepfe(b, "Diktieren")[0].props.onClick();
     b = await rendern(e, R, 1);
@@ -500,7 +542,7 @@ describe("④ comportement (miniHooks)", async () => {
     const { Rek, instanzen } = moteur();
     const { ls, medien, w } = umgebung({ rek: Rek }); k2(DIKTAT);
     const e = el();
-    await rendern(e, R); await ruhe();
+    await geste(e);
     let b = await rendern(e, R, 2);
     const mikro = alle(b, (n) => n.type === "button" && String(n.props["aria-label"] || "").startsWith("Diktieren: Geplante"))[0];
     mikro.props.onClick();
@@ -559,7 +601,7 @@ describe("④ comportement (miniHooks)", async () => {
     const { Rek, instanzen } = moteur();
     const { ls } = umgebung({ rek: Rek }); k2(DIKTAT);
     const e = el();
-    await rendern(e, R); await ruhe();
+    await geste(e);
     let b = await rendern(e, R, 2);
     const mikro = (bb, wort) => alle(bb, (n) => n.type === "button" && String(n.props["aria-label"] || "").startsWith("Diktieren: " + wort))[0];
     // accord donné sous « Geplante … » : tous les micros le savent
@@ -610,7 +652,7 @@ describe("④ comportement (miniHooks)", async () => {
     const { Rek, instanzen } = moteur();
     umgebung({ rek: Rek }); k2(DIKTAT);
     const d = el();
-    await rendern(d, R); await ruhe();
+    await geste(d);
     let c = await rendern(d, R, 2);
     const fokusVon = (knopf) => { const f = { focus: vi.fn() }; knopf.props.ref(f); return f.focus; };
     const mikro = (bb) => alle(bb, (n) => n.type === "button" && String(n.props["aria-label"] || "").startsWith("Diktieren: Geplante"))[0];
@@ -657,7 +699,7 @@ describe("④ comportement (miniHooks)", async () => {
     const { Rek } = moteur();
     const { ls } = umgebung({ rek: Rek }); k2(DIKTAT);
     const e = el();
-    await rendern(e, R); await ruhe();
+    await geste(e);
     let b = await rendern(e, R, 2);
     expect(knoepfe(b, "Zustimmung zurückziehen")).toEqual([]);              // sans accord : rien à retirer
     expect(finden(b, "data-anker", "tagesbericht.diktat.zustimmung")).toEqual([]);
