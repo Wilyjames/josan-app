@@ -1852,6 +1852,16 @@
    "fiche": "docs/schalter/tagesbericht-lernen.md",
    "migration": "20261125230000_tagesbericht_lernen.sql",
    "bemerkung": "25.11 (Tagesbericht G3 Lernen, concept v7 §4 G, axe T6 ; fenêtre M3-2) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_lernen_lesen, tagesbericht_lernen_annehmen, tagesbericht_lernen_ablehnen (tagesbericht_lernen_konto, 20261125230000) et par le client (schalter.js tagesberichtLernenAn : onglet Vorschläge de Tagesberichte Team). Absente (null) = AUS : 42501, rien lu ni écrit, l onglet d hier. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M3 / M8.ersatz-m3 et la mention de la finalité dans l information Art. 13 (T6 §6). Retour : valeur \"aus\" par UPDATE ; les décisions et les tâches acceptées restent."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:uebergabe",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-uebergabe.md",
+   "migration": "20261125320000_tagesbericht_uebergabe.sql",
+   "bemerkung": "25.11 (Tagesbericht D4 Übergabe et cloches de la Vertretung, concept v7 §4 D, axe T3 ; fenêtre M3-D4 ; EXIGE D1 20261125200000) : clé PROPRE, lue EN PLUS de tagesbericht:modul ET tagesbericht:vertretung par tagesbericht_uebergabe_lesen, tagesbericht_uebergabe_schreiben (tagesbericht_uebergabe_konto) et par l appel RÉEL du job service_role tagesbericht_uebergabe_glocken (à blanc par défaut, sans clé) ; client : schalter.js tagesberichtUebergabeAn (UebergabeNotiz sous Mein Tagesbericht). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, aucune cloche, Mein Tagesbericht d hier aux mêmes octets ; l Auskunft d une personne sans note est celle d hier. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après tagesbericht:vertretung \"an\", la relecture k97p de M8.ersatz-m3 et le banc visuel TB.2 ; la planification du job (pg_cron) est un acte séparé de M8 (fiche). Retour : valeur \"aus\" par UPDATE ; les notes restent (archivées, jamais supprimées hors purge Q5), les cloches parties restent."
   }
  ]
 }

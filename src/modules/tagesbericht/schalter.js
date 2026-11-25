@@ -30,6 +30,10 @@
 //  seul (aucun serveur, aucune migration, aucun droit, aucune vue, aucun menu) : tant que `tagesberichtSchnellAn()`
 //  est faux, TagEditor, ThemaKarte et « Mein Tagesbericht » rendent les octets d'hier.
 //
+//  D4 (Übergabe, migration 20261125320000) — clé propre `tagesbericht:uebergabe`, EN PLUS de `tagesbericht:modul` ET de
+//  `tagesbericht:vertretung` (D1) : tant que `tagesberichtUebergabeAn()` est faux, « Mein Tagesbericht » ne monte pas
+//  UebergabeNotiz et rend les octets d'hier. Aucun droit neuf, aucune vue, aucun menu.
+//
 //  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
 //  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; la GF seule décide, jugé par le serveur). Aucun droit
 //  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
@@ -91,6 +95,18 @@ export const LERNEN_SCHALTER = "tagesbericht:lernen";
  *  illisible ou lecteur en panne : faux. Aucune vue neuve, aucun menu, aucun droit : l'écran d'hier sinon. */
 export function tagesberichtLernenAn() {
   try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
+}
+
+/** D4 : la clé propre de l'Übergabe (fiche docs/schalter/tagesbericht-uebergabe.md, migration 20261125320000). */
+export const UEBERGABE_SCHALTER = "tagesbericht:uebergabe";
+
+/** D4 : l'Übergabe est-elle allumée ? Il faut les TROIS clés : `tagesbericht:modul`, `tagesbericht:vertretung` (D1 :
+ *  sans elle, aucune fenêtre d'absence n'existe ; le nom est écrit EN LITTÉRAL ici pour ne pas dépendre de D2) ET
+ *  `tagesbericht:uebergabe` ; sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtUebergabeAn() {
+  try {
+    return tagesberichtAn() && schalterAn("tagesbericht:vertretung") === true && schalterAn(UEBERGABE_SCHALTER) === true;
+  } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

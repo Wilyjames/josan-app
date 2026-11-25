@@ -57,7 +57,7 @@ const TAG_NEU = { datum: "2026-10-05", status: "buero", von: "08:15", bis: "16:4
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261125200000_tagesbericht_vertretung.sql", "20261125320000_tagesbericht_uebergabe.sql"] });   // D1 (20261125200000, fixture sur cette branche) et D4 (20261125320000, qui exige D1) : hors du monde (D4 redéfinit l'Auskunft et la purge)
   await db.query("insert into auth.users (id, email) values ($1, $2)", [GF.sub, GF.email]);
   await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, 'disposition', $3, $4, true)",
     [GF.sub, GF.email, GF.drole, GF.name]);
