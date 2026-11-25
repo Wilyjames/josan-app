@@ -276,7 +276,8 @@ describe("Tagesbericht · B1 · Dialog", () => {
   it("④ Korrektur dans les 15 minutes : korrekturen ne garde que « geändert », jamais l'ancien texte ; pas de cloche", async () => {
     const vorG = await glocken("bea");
     const k = await korrigieren("gf", rm1.id, "Neu formuliert");
-    expect(k).toMatchObject({ id: rm1.id, text: "Neu formuliert", korrigiert: true });
+    expect(rm1.version).toBe(1);   // décision TB.2 : version = 1 + nombre de korrekturen (celle du Schwärzen A+3)
+    expect(k).toMatchObject({ id: rm1.id, text: "Neu formuliert", korrigiert: true, version: 2 });
     const roh = await eins("select korrekturen from public.tagesbericht_rueckmeldungen where id = $1", [rm1.id]);
     expect(JSON.stringify(roh.korrekturen)).not.toContain(GEHEIM.rm);
     expect(roh.korrekturen).toHaveLength(1);

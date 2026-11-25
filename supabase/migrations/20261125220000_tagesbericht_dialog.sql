@@ -433,7 +433,9 @@ as $$
            'korrigiert', r.korrekturen @> '[{"art":"geaendert"}]'::jsonb,
            'zurueckgezogen', r.zurueckgezogen_am is not null,
            'geschwaerzt', r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb,
-           'korrigierbar_bis', r.erstellt_am + interval '15 minutes')
+           'korrigierbar_bis', r.erstellt_am + interval '15 minutes',
+           -- décision TB.2 : la version du message = 1 + nombre de korrekturen (celle qu'attend le Schwärzen d'A+3)
+           'version', 1 + jsonb_array_length(r.korrekturen))
     from public.tagesbericht_rueckmeldungen r where r.id = p_id;
 $$;
 revoke all on function public.tagesbericht_rueckmeldung_json(uuid, uuid) from public, anon, authenticated;

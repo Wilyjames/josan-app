@@ -800,6 +800,7 @@ function nachrichtJson(d, n, ich) {
     text: n.zurueckgezogen_am ? null : n.text, zitat_feld: n.zitat_feld, erstellt_am: n.erstellt_am,
     korrigiert: n.korrekturen.length > 0, zurueckgezogen: !!n.zurueckgezogen_am,
     korrigierbar_bis: new Date(Date.parse(n.erstellt_am) + DIALOG_KORREKTUR_MIN * 60_000).toISOString(),
+    version: 1 + n.korrekturen.length,   // décision TB.2 : comme le serveur (1 + korrekturen), celle du Schwärzen A+3
   };
 }
 const punktJson = (k) => ({ id: k.id, datum: k.datum, thema_id: k.thema_id, dringend: k.dringend, gesetzt_am: k.gesetzt_am,
