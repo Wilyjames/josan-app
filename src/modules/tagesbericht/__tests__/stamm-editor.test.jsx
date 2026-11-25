@@ -8,7 +8,7 @@
 //  lu par renderToStaticMarkup. Doubles : useStamm (hooks.js) et le repository (aucun réseau).
 //  Données inventées (« Anna Arndt », « Ben Bauer », « Cem Cakir »).
 // ============================================================
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const H = vi.hoisted(() => ({ slots: [], i: 0 }));
@@ -28,6 +28,7 @@ vi.mock("../hooks.js", () => ({ useStamm: () => D.hook }));
 vi.mock("../repository.js", () => ({ tagesberichtRepository: { stammSchreiben: (ops) => D.schreiben(ops) } }));
 
 import StammEditor, { StammEditor as Benannt } from "../components/StammEditor.jsx";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 
 const A = "00000000-0000-4000-8000-0000000000a1";
 const B = "00000000-0000-4000-8000-0000000000b2";
@@ -303,5 +304,35 @@ describe("StammEditor · erreurs", () => {
     await m.klick("neuladen");
     expect(D.hook.refetch).toHaveBeenCalledTimes(1);
     expect(m.html()).not.toContain("Was sich ändert");
+  });
+});
+
+describe("StammEditor · banc 390 : les flèches au bord disent pourquoi (audit-knopf-ohne-grund : « déjà en première place » se DIT), sous la clé design", () => {
+  beforeEach(() => { schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:design": "an" })); });
+  afterEach(() => { schalterLeserSetzen(null); });
+  it("clé design AUS : les flèches d'hier, sans title (les octets d'hier)", () => {
+    schalterLeserSetzen(() => ({ "tagesbericht:modul": "an" }));
+    const m = montieren({ konten: KONTEN });
+    expect(m.knopf("fhoch.tank").props.disabled).toBe(true);
+    expect(m.knopf("fhoch.tank").props.title).toBeUndefined();
+    expect(m.html()).not.toContain("Steht schon ganz");
+  });
+  it("Funktionen : ↑ de la première et ↓ de la dernière refusent avec un title ; les autres flèches n'en portent pas", () => {
+    const m = montieren({ konten: KONTEN });
+    expect(m.knopf("fhoch.tank").props.disabled).toBe(true);
+    expect(m.knopf("fhoch.tank").props.title).toBe("Steht schon ganz oben");
+    expect(m.knopf("frunter.verwaltung").props.disabled).toBe(true);
+    expect(m.knopf("frunter.verwaltung").props.title).toBe("Steht schon ganz unten");
+    expect(m.knopf("frunter.tank").props.disabled).toBe(false);
+    expect(m.knopf("frunter.tank").props.title).toBeUndefined();
+    expect(m.knopf("fhoch.verwaltung").props.title).toBeUndefined();
+    expect(m.html()).toContain('title="Steht schon ganz oben"');
+  });
+  it("Aufgaben : même règle pour les flèches des tâches", () => {
+    const m = montieren({ konten: KONTEN });
+    m.reiter("aufgaben");
+    expect(m.knopf(`thoch.${T1}`).props.title).toBe("Steht schon ganz oben");
+    expect(m.knopf(`trunter.${T2}`).props.title).toBe("Steht schon ganz unten");
+    expect(m.knopf(`trunter.${T1}`).props.title).toBeUndefined();
   });
 });
