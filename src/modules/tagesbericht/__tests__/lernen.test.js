@@ -18,8 +18,10 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import {
   normalisieren, kern, schluesselVon, zeilenVon, ausschlussGrund, namenWoerter, vorschlaegeBerechnen,
-  nachFunktion, belegText, lernZeitraum, grundOk, AUSSCHLUSS, AUTOREN_MIN,
+  nachFunktion, belegText, lernZeitraum, grundOk, AUSSCHLUSS, AUTOREN_MIN, fnv1a36,
 } from "../lernen.js";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { LERNEN_SCHALTER } from "../schalter.js";
 import { empreinte } from "../../../lib/erfahrung/lehren.js";
 import { WIEDERKEHR_MAL, WIEDERKEHR_TAGE, GELD_SCHLUESSEL } from "../../koordination/logic.js";
@@ -57,6 +59,14 @@ describe("① normaliser", () => {
     expect(schluesselVon("Tankbelege prüfen")).toBe(empreinte("tankbelege pruefen"));
     expect(schluesselVon("Tankbelege prüfen")).toMatch(/^[0-9a-z]{1,7}$/);   // la forme que le serveur accepte
     expect(schluesselVon("Tankkarten prüfen")).not.toBe(schluesselVon("Tankbelege prüfen"));
+  });
+  it("frontière S6-K ⑥ : lernen.js n'importe PAS l'Erfahrungsgedächtnis ; sa copie fnv1a36 rend exactement empreinte de lib/erfahrung", () => {
+    const quelle = readFileSync(fileURLToPath(new URL("../lernen.js", import.meta.url)), "utf8");
+    expect(quelle).not.toMatch(/from\s+["'][^"']*erfahrung/);
+    const proben = ["", "a", "tankbelege pruefen", "ln schreiben", "post holen ablage", "äöüß", "x".repeat(500), null, undefined, 12345,
+      "Café-Rechnung Straße", "\u{1F600} emoji", "tab\tund\nzeile"];
+    for (let i = 0; i < 200; i += 1) proben.push(String.fromCharCode(...Array.from({ length: (i % 37) + 1 }, (_, j) => 32 + ((i * 7919 + j * 104729) % 900))));
+    for (const p of proben) expect(fnv1a36(p), String(p)).toBe(empreinte(p));
   });
 });
 

@@ -9,8 +9,11 @@
 //  LES RÈGLES (chacune a son banc nommé dans __tests__/lernen.test.js) :
 //   · normaliser (`normalisieren`) : les marques du champ retirées (textFormat.reinText), minuscules,
 //     umlauts à la manière du module (ä → ae, ö → oe, ü → ue, ß → ss : stammOps.funktionSlug), accents retirés,
-//     chiffres et ponctuation → espace, blancs resserrés. Le schluessel = empreinte FNV-1a (lib/erfahrung,
-//     la même que les leçons) du NOYAU (mots vides retirés) : « Tankbelege prüfen » = « - tankbelege PRUEFEN! ».
+//     chiffres et ponctuation → espace, blancs resserrés. Le schluessel = empreinte FNV-1a du NOYAU (mots vides
+//     retirés) : « Tankbelege prüfen » = « - tankbelege PRUEFEN! ». Le hachage est le MÊME que celui des leçons
+//     (lib/erfahrung/lehren.js `empreinte`), mais RECOPIÉ ici (`fnv1a36`) et non importé : la frontière S6-K ⑥
+//     (lib/erfahrung/__tests__/s6-kette-erfahrung.test.js) veut que seuls les écrans de préparation importent
+//     l'Erfahrungsgedächtnis. lernen.test.js prouve que les deux hachages rendent la même chose.
 //   · une ligne = un candidat (retour à la ligne, préfixe de liste retiré) ;
 //   · ÉCARTÉ, jamais proposé ni gardé (`ausschlussGrund`) : un MONTANT (chiffre + devise, devise + chiffre,
 //     prix décimal « 12,50 » / « 1.234,56 » / « 12.50 »), un mot d'argent (GELD_SCHLUESSEL de koordination,
@@ -29,7 +32,6 @@
 //  PAIE : aucun lien (aucun import de lohn/, abwesenheit/, zeitbefund/, du Stundenzettel).
 // ============================================================
 import { reinText } from "./textFormat.js";
-import { empreinte } from "../../lib/erfahrung/lehren.js";
 import { wiederkehrTage, istWiederkehrend, GELD_SCHLUESSEL, WIEDERKEHR_TAGE } from "../koordination/logic.js";
 
 /** Le seuil d'auteurs sous lequel une proposition ne montre ni jours ni nombre (concept v7, principe 4). */
@@ -78,8 +80,20 @@ export function kernWoerter(text) {
 /** Le noyau d'un texte : ses mots utiles, dans l'ordre. */
 export const kern = (text) => kernWoerter(text).join(" ");
 
+/** FNV-1a 32 bits en base 36 : copie à l'identique de lib/erfahrung/lehren.js `empreinte` (voir l'en-tête ;
+ *  l'égalité est prouvée par lernen.test.js). Pur : ni réseau, ni magasin, ni horloge. */
+export function fnv1a36(s) {
+  let h = 0x811c9dc5;
+  const t = String(s == null ? "" : s);
+  for (let i = 0; i < t.length; i += 1) {
+    h ^= t.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
+
 /** L'identité d'une proposition dans sa fonction : l'empreinte du noyau (base 36, 1 à 7 signes). */
-export const schluesselVon = (text) => empreinte(kern(text));
+export const schluesselVon = (text) => fnv1a36(kern(text));
 
 /** Les lignes candidates d'un champ : marques retirées, préfixes de liste retirés, blancs resserrés. */
 export function zeilenVon(text) {
@@ -156,7 +170,7 @@ export function vorschlaegeBerechnen({ berichte = [], stamm = null, entscheide =
             if (grund) { zaehle(grund); continue; }
             const k = kern(zeile);
             if (fest.get(fid) && fest.get(fid).has(k)) { zaehle("schon_aufgabe"); continue; }
-            const schluessel = empreinte(k);
+            const schluessel = fnv1a36(k);
             if (entschieden.has(`${fid}|${schluessel}`)) { zaehle("entschieden"); continue; }
             const id = `${fid}|${schluessel}`;
             if (!gruppen.has(id)) gruppen.set(id, { funktion_id: fid, schluessel, tage: new Set(), autoren: new Set(), varianten: new Map() });
