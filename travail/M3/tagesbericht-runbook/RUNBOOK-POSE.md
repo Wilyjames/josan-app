@@ -1,12 +1,14 @@
 # Tagesbericht · RUNBOOK DE POSE (migrations 20261125200000 → 20261125320000)
 
-Tenu par M3-1 (demande gamk). État : 25.11.2026, 07:47Z. Tête de référence : claude/nice-brown-3bubyx @ **e7448b1dd1** (passation srux : intégration chez TB.2 ; suite complète pas encore jouée verte sur cette tête).
+**Mis à jour 08:03Z** : D4 → m3/tb-d4-uebergabe-r1b @c4935c3b9b (320000 54c673115e4d / 78b1afbe92f8 ; garde A+3, corps d'A+3, purge 13 tables : bloquant R1 LEVÉ ; ne jamais intégrer m3/tb-d4-uebergabe-r1 @3f3826cd83) · F2 → ersatz/tb-f2-vorschlag-r1 @b0069216fc (280000 9e0b099abc50, inverse inchangé ff16299d920f) · verdicts 2eti, t7dc, 78vy, gmc8, hegm reportés en conditions d'allumage · stubs G1/G2 ajoutés aux croisements · intégration chez M8.tb2 (claude/pensive-fermat-3zt4wa @2b088865ae).
+
+Tenu par M3-1 (demande gamk). Première version : 25.11.2026, 07:47Z. Tête de référence : claude/nice-brown-3bubyx @ **e7448b1dd1** (inchangée, ls-remote 08:03Z) ; intégration chez **M8.tb2** sur claude/pensive-fermat-3zt4wa @ **2b088865ae** (srux) ; suite complète pas encore jouée verte.
 Tous les md5 (12) sont RECALCULÉS par M3 avec `git show <sha>:<chemin> | md5sum` (D1 : fichiers du bus). Une valeur « À CONFIRMER » se vérifie à l'intégration, sur la tête qui sera posée. Aucun nom, aucun secret, aucun uuid. M8 seul pose ; staging, sonde, puis prod.
 
 ## Prérequis
 - Posées AVANT 200000 (encore « ausstehend » dans le manifeste de e7448b1dd1 : état réel en staging et prod À CONFIRMER par M8) : 20261124220000 import, 20261124230000 erinnerung, 20261125000000 thema_garde, 20261125100000 datenschutz, 20261125110000 aufbewahrung, 20261125120000 kein_40001. 230000 G3 est sur la tête mais se pose à son rang (fiche 230000).
 - Réservé, NON commité : 20261125330000 A+2b (Art. 13 Angaben, handoff a2b-wip). Pas de fiche tant qu'il n'existe pas de branche.
-- F3/F4 (290000) : client seul, AUCUNE migration (vérifié sur ersatz/tb-f3f4-josan-diktat-r2 @a08a2d5186).
+- F3/F4 (290000) : client seul, AUCUNE migration (vérifié sur ersatz/tb-f3f4-josan-diktat-r2 @a08a2d5186). Clé tagesbericht:josan : NON avant correction du filtre paie au mot entier (gmc8 : Resturlaub, Krankheitstage, Krankenstand, Krankenschein passent).
 - Un fichier dont la garde refuse s'arrête sans rien poser (P0001) : ne jamais contourner, poser d'abord le prérequis.
 
 ## Ordre de pose
@@ -19,12 +21,12 @@ Tous les md5 (12) sont RECALCULÉS par M3 avec `git show <sha>:<chemin> | md5sum
 | 240000 | E | `20261125240000_tagesbericht_ziele.sql` | 30f836685707 | bc4b0abc3e83 | claude/pensive-fermat-3zt4wa @2b088865ae |
 | 260000 | G1 | `20261125260000_tagesbericht_auftrag.sql` | a4f121f720f9 | 9ee522feed9d | ersatz/tb-g1-auftrag-r1 @9decd87738 |
 | 270000 | G2 | `20261125270000_tagesbericht_ablauf.sql` | 95bcf108c7d0 | 1df99dab9cd2 | ersatz/tb-g2-ablauf-r1 @95b3df5915 |
-| 280000 | F2 | `20261125280000_tagesbericht_vorschlag.sql` | 78a3847a913b | ff16299d920f | ersatz/tb-f2-vorschlag @afcffaa5bf |
+| 280000 | F2 | `20261125280000_tagesbericht_vorschlag.sql` | 9e0b099abc50 | ff16299d920f | ersatz/tb-f2-vorschlag-r1 @b0069216fc |
 | 300000 | E4 | `20261125300000_tagesbericht_zielgespraech.sql` | c84245982f93 | bc4eee0206ee | ersatz/tb-e4-zielgespraech-r1 @dc850d28f4 |
 | 310000 | A+3 | `20261125310000_tagesbericht_dsgvo_etapes.sql` | b9758599b121 | af12f1e066c3 | claude/pensive-fermat-3zt4wa @2b088865ae |
-| 320000 | D4 | `20261125320000_tagesbericht_uebergabe.sql` | 59831b745798 | c0ccb527adc5 | m3/tb-d4-uebergabe @d3eaebad7d |
+| 320000 | D4 | `20261125320000_tagesbericht_uebergabe.sql` | 54c673115e4d | 78b1afbe92f8 | m3/tb-d4-uebergabe-r1b @c4935c3b9b |
 
-Règle de dépendance : **200000 → 210000** (garde) ; **200000, 220000, 240000 → 310000** (garde) ; **200000 et 310000 → 320000** (garde + corps) ; 220000 → 240000, 280000, 300000 (themen_am, fonctions de B) ; 240000 → 300000.
+Règle de dépendance : **200000 → 210000** (garde) ; **200000, 220000, 240000 → 310000** (garde) ; **200000 et 310000 → 320000** (garde : traeger_am de D1 et tagesbericht_stufen_schwaerzen / _version d'A+3 ; corps d'A+3) ; 220000 → 240000, 280000, 300000 (themen_am, fonctions de B) ; 240000 → 300000.
 
 ## Points de croisement : fonctions redéfinies par plusieurs lots
 | Fonction | Corps successifs (ordre de pose) | De quel corps chaque lot doit repartir |
@@ -33,8 +35,9 @@ Règle de dépendance : **200000 → 210000** (garde) ; **200000, 220000, 240000
 | `tagesbericht_lesen(uuid,date,date)` | 20261124210000 → **200000 D1** | D1 repart de 20261124210000 ; aucun autre lot ne la redéfinit. |
 | `tagesbericht_stamm_lesen()` | 20261124210000 → **200000 D1** | idem. |
 | `tagesbericht_themen_am(uuid,date)` | 20261124210000 → **220000 B** | B repart de 20261124210000 (même sens) ; E, F2 l'appellent seulement. |
-| `tagesbericht_auskunft(int)` | 20261125100000 → **310000 A+3** (sections B/E/D) → **320000 D4** (uebergaben) | A+3 repart de 20261125100000 ; **D4 doit repartir du corps d'A+3** — la branche D4 @d3eaebad7d repart de 20261125100000 : BLOQUANT tant que non corrigé (ymjr R1). Inverse D4 → corps A+3. |
-| `tagesbericht_aufbewahrung_purgen(date,boolean)` | 20261125110000 → **310000 A+3** (12 tables) → **320000 D4** (+ uebergaben) | idem : **D4 doit repartir d'A+3** (BLOQUANT ymjr R1) ; liste fermée finale à acter (R3). |
+| `tagesbericht_auskunft(int)` | 20261125100000 → **310000 A+3** (sections B/E/D) → **320000 D4** (uebergaben) | A+3 repart de 20261125100000 ; D4 r1b repart du corps EXACT d'A+3 (garde A+3 dans la migration) — bloquant ymjr R1 LEVÉ. Inverse D4 → corps A+3 à l'octet. |
+| `tagesbericht_aufbewahrung_purgen(date,boolean)` | 20261125110000 → **310000 A+3** (12 tables) → **320000 D4** (13 tables : + uebergaben, notes effacées avant les fenêtres) | D4 r1b repart d'A+3 (LEVÉ) ; liste fermée finale (13 tables) à acter par M8 (R3). |
+| `tagesbericht_auftrag_traeger(uuid,date)` (G1 260000) · `tagesbericht_ablauf_traeger(text,date)` (G2 270000) | stubs serveur PROPRES à G1 et G2 | n'écrasent pas `tagesbericht_traeger_am` de D1 (autres noms), mais leur forme diffère de D1 : M8.tb2 décide à l'intégration s'ils sont remplacés par un appel à `traeger_am` (t7dc, 78vy). |
 | `tagesbericht_tag_schreiben`, `tagesbericht_text_schwaerzen` | 20261124210000 / 100000 → 20261125120000 (PT409) | aucun lot 200000+ ne les redéfinit. |
 
 ## 200000 · D1 · Vertretung (D0 + D1)
@@ -124,7 +127,7 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 select (select c.value ->> 'tagesbericht:vorrat' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:vorrat` — absente à la pose (ETAT-CIBLE null). Allumage : OUI k97p r3 de M8.ersatz-m3 (r2 : OUI sous réserves sf2r ; R2 et R6 corrigés en r3) ; banc visuel TB.2 des écrans C ; jeton C-APP-PATCH (une ligne App.jsx 6127) posé.
+- **(e) Clé** : `tagesbericht:vorrat` — absente à la pose (ETAT-CIBLE null). Allumage : k97p r3 À REVOTER (md5 neuf 36264b48729f ; r2 : OUI sous réserves sf2r, R2 et R6 corrigés en r3) ; banc visuel TB.2 des écrans C ; jeton C-APP-PATCH (une ligne App.jsx 6127) posé.
 - **(f) Retour** : d'abord la clé, `update public.app_config set value = value || '{"tagesbericht:vorrat":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire, `supabase/rollback/20261125210000_tagesbericht_vorrat_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## 220000 · B · Dialog
@@ -200,7 +203,7 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 select (select c.value ->> 'tagesbericht:dialog' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:dialog` — absente à la pose (ETAT-CIBLE null). Allumage : Réserve M3-3 (3bok) : les 4 tables du dialogue dans Auskunft / purge / Schwärzen → APRÈS 310000 A+3 ; B4-APP-PATCH Patch 3 à reprendre (déplacement interdit) avant le jeton ; k97p 220000 r2 de M8.ersatz-m3 À CONFIRMER.
+- **(e) Clé** : `tagesbericht:dialog` — absente à la pose (ETAT-CIBLE null). Allumage : Relecture TB.2 r2 (2eti) : B CONFORME. Les 4 tables du dialogue dans Auskunft / purge / Schwärzen → APRÈS 310000 A+3 (3bok) ; B4-APP-PATCH Patch 3 à reprendre (déplacement interdit) avant le jeton ; k97p 220000 r2 de M8.ersatz-m3 À CONFIRMER.
 - **(f) Retour** : d'abord la clé, `update public.app_config set value = value || '{"tagesbericht:dialog":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire, `supabase/rollback/20261125220000_tagesbericht_dialog_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## 230000 · G3 · Lernen
@@ -286,7 +289,7 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 select (select c.value ->> 'tagesbericht:ziele' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:ziele` — absente à la pose (ETAT-CIBLE null). Allumage : Réserves M3-3b (yzlb) : seuil 2 auteurs contournable par soustraction, Hindernis compté après effacement/Schwärzen — levée À CONFIRMER ; E dans Auskunft/purge → APRÈS 310000 A+3 ; §87 BetrVG : sans Betriebsrat (Q1), agrégats par fonction seulement.
+- **(e) Clé** : `tagesbericht:ziele` — absente à la pose (ETAT-CIBLE null). Allumage : Relecture TB.2 r2 (2eti) : SOUS RÉSERVE — le seuil de 2 auteurs doit valoir PAR CASE fonction × Art (et non par fonction) ; corrigé par TB.2 dans 240000 (gh32, md5 neuf à reporter), obligatoire avant ziele « an » ; réserves yzlb (Hindernis compté après effacement/Schwärzen) levée À CONFIRMER ; E dans Auskunft/purge → APRÈS 310000 A+3 ; §87 BetrVG : sans Betriebsrat (Q1), agrégats par fonction seulement.
 - **(f) Retour** : d'abord la clé, `update public.app_config set value = value || '{"tagesbericht:ziele":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire, `supabase/rollback/20261125240000_tagesbericht_ziele_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## 260000 · G1 · Auftrag
@@ -334,7 +337,7 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 select (select c.value ->> 'tagesbericht:auftrag' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:auftrag` — absente à la pose (ETAT-CIBLE null). Allumage : k97p (M8.ctrl → désormais TB.2/M8.ersatz-m3) À CONFIRMER ; banc visuel ; ordre des sections styles (§26).
+- **(e) Clé** : `tagesbericht:auftrag` — absente à la pose (ETAT-CIBLE null). Allumage : k97p OUI SOUS RÉSERVE (t7dc) : audit ⑨ ; stub serveur tagesbericht_auftrag_traeger face à D1 — à trancher par M8.tb2 ; délai de quittance de 4 h d'horloge à confirmer ; banc visuel ; section styles §26.
 - **(f) Retour** : d'abord la clé, `update public.app_config set value = value || '{"tagesbericht:auftrag":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire, `supabase/rollback/20261125260000_tagesbericht_auftrag_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## 270000 · G2 · Ablauf
@@ -374,12 +377,12 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 select (select c.value ->> 'tagesbericht:ablauf' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:ablauf` — absente à la pose (ETAT-CIBLE null). Allumage : k97p À CONFIRMER ; banc visuel.
+- **(e) Clé** : `tagesbericht:ablauf` — absente à la pose (ETAT-CIBLE null). Allumage : Verdict 78vy : S38 ×2 à corriger ; FUITE D'ABSENCE dans tagesbericht_ablauf_empfaenger (fenêtre J−7 à J+30) — À RÉGLER AVANT la clé ablauf ; stub tagesbericht_ablauf_traeger face à D1 (M8.tb2) ; banc visuel.
 - **(f) Retour** : d'abord la clé, `update public.app_config set value = value || '{"tagesbericht:ablauf":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire, `supabase/rollback/20261125270000_tagesbericht_ablauf_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## 280000 · F2 · Vorschlag
 - **(a) Dépendances** : Aucune garde. Appelle tagesbericht_themen_am (220000 avant).
-- **(b) Fichiers** : `supabase/migrations/20261125280000_tagesbericht_vorschlag.sql` **78a3847a913b** · `supabase/rollback/20261125280000_tagesbericht_vorschlag_inverse.sql` **ff16299d920f** — source : ersatz/tb-f2-vorschlag @afcffaa5bf (base af8d3264e4, ancienne : rebase à faire, 14 fichiers).
+- **(b) Fichiers** : `supabase/migrations/20261125280000_tagesbericht_vorschlag.sql` **9e0b099abc50** · `supabase/rollback/20261125280000_tagesbericht_vorschlag_inverse.sql` **ff16299d920f** — source : ersatz/tb-f2-vorschlag-r1 @b0069216fc.
 - **(c) Objets** (manifest-abweichungen › ausstehend 20261125280000 de la branche, 17 ids : constraint 1, funktion 7, koerper 7, spalte 2) : tables — ; fonctions neuves 7 ; corps remplacés —. Colonnes ajoutées : tagesbericht_eintraege.herkunft, tagesbericht_personen.vorschlag_aus.
 - **(d) Sonde en lecture seule** (staging puis prod, après la pose) :
 ```sql
@@ -410,7 +413,7 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 select (select c.value ->> 'tagesbericht:vorschlag' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:vorschlag` — absente à la pose (ETAT-CIBLE null). Allumage : NON tant que P2 n'est pas levé (2k6o, 5tj7) : filtre d'action FERMÉ par admission (lohnabzug_bestaetigt, lohn_export_abgelegt, lohnkosten_hinterlegt comptés aujourd'hui) ; S38 VorschlagPanel.jsx:97 ; DSFA (concept F) ; r1 attendue de M8.ersatz-m3. md5 À CONFIRMER après r1.
+- **(e) Clé** : `tagesbericht:vorschlag` — absente à la pose (ETAT-CIBLE null). Allumage : Paie tranchée par M3 (hegm) : codes ln_* NON, schicht_* OUI en nombre seul — OUI paie À CONFIRMER (contre-vérification M3-5 en cours, après 2k6o/5tj7) ; S38 VorschlagPanel ; DSFA (concept F) ; k97p r1 À CONFIRMER.
 - **(f) Retour** : d'abord la clé, `update public.app_config set value = value || '{"tagesbericht:vorschlag":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire, `supabase/rollback/20261125280000_tagesbericht_vorschlag_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## 300000 · E4 · Zielgespräch
@@ -480,12 +483,12 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
  where n.nspname = 'public' and p.proname like 'tagesbericht%' and p.prosrc like '%40001%';
 rollback;
 ```
-- **(e) Clé** : `(aucune clé neuve) — purge réelle : tagesbericht:aufbewahrung_loeschen ; Auskunft/Schwärzen : tagesbericht:datenschutz + la clé de chaque étape` — absente à la pose (ETAT-CIBLE null). Allumage : datenschutz : Art. 13 rempli par la GF (A+2b 330000, non commité) ; purge : à blanc d'abord, comptage AVANT/APRÈS relu par M8.ersatz-m3 ; k97p A+3 À CONFIRMER. La pose de 310000 conditionne l'allumage de vertretung, dialog et ziele.
+- **(e) Clé** : `(aucune clé neuve) — purge réelle : tagesbericht:aufbewahrung_loeschen ; Auskunft/Schwärzen : tagesbericht:datenschutz + la clé de chaque étape` — absente à la pose (ETAT-CIBLE null). Allumage : Relecture TB.2 r2 (2eti) : CONFORME après D1, avec un VOTE DELETE EXPLICITE requis pour la purge à 12 tables (exception nommée, à acter par M8) ; datenschutz : Art. 13 rempli par la GF (A+2b 330000, non commité) ; purge : à blanc d'abord, comptage AVANT/APRÈS relu par M8.ersatz-m3 ; k97p A+3 À CONFIRMER. La pose de 310000 conditionne l'allumage de vertretung, dialog et ziele.
 - **(f) Retour** : clés concernées sur « aus » par UPDATE ||, puis, seulement si nécessaire, `supabase/rollback/20261125310000_tagesbericht_dsgvo_etapes_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## 320000 · D4 · Übergabe + cloches
-- **(a) Dépendances** : Garde ⓪ : to_regprocedure('public.tagesbericht_traeger_am(text,date)') et table tagesbericht_fenster (D1) ; to_regprocedure('public.notification_upsert(uuid,text,public.notification_prioritaet,text,text,jsonb,text,uuid,boolean)'). Appelle tagesbericht_vertretung_an/_konto (D1). **BLOQUANT AVANT POSE (ymjr R1)** : la branche redéfinit tagesbericht_auskunft et tagesbericht_aufbewahrung_purgen depuis 20261125100000/110000 ; posée après 310000, elle effacerait les sections d'A+3 — à rebâtir sur les corps d'A+3 (migration ET inverse), md5 neufs alors À CONFIRMER.
-- **(b) Fichiers** : `supabase/migrations/20261125320000_tagesbericht_uebergabe.sql` **59831b745798** · `supabase/rollback/20261125320000_tagesbericht_uebergabe_inverse.sql` **c0ccb527adc5** — source : m3/tb-d4-uebergabe @d3eaebad7d.
+- **(a) Dépendances** : Garde ⓪ : to_regprocedure('public.tagesbericht_traeger_am(text,date)') et table tagesbericht_fenster (D1) ; to_regprocedure('public.tagesbericht_stufen_schwaerzen(text,uuid,text,integer)') et ('public.tagesbericht_stufen_version(text,uuid)') (A+3) sinon « A+3 (20261125310000) doit être posée avant », rien posé ; notification_upsert appelée seulement si to_regprocedure la trouve. Appelle tagesbericht_vertretung_an/_konto (D1). Redéfinit tagesbericht_auskunft et tagesbericht_aufbewahrung_purgen depuis le corps EXACT d'A+3 (r1b) : bloquant ymjr R1 LEVÉ. **Ne JAMAIS intégrer m3/tb-d4-uebergabe-r1 @3f3826cd83** (un commit y porte un committer qui n'est pas M3).
+- **(b) Fichiers** : `supabase/migrations/20261125320000_tagesbericht_uebergabe.sql` **54c673115e4d** · `supabase/rollback/20261125320000_tagesbericht_uebergabe_inverse.sql` **78b1afbe92f8** — source : m3/tb-d4-uebergabe-r1b @c4935c3b9b.
 - **(c) Objets** (manifest-abweichungen › ausstehend 20261125320000 de la branche, 40 ids : constraint 7, funktion 7, index 3, koerper 9, recht 3, spalte 10, tabelle 1) : tables tagesbericht_uebergaben ; fonctions neuves 7 ; corps remplacés tagesbericht_aufbewahrung_purgen, tagesbericht_auskunft.
 - **(d) Sonde en lecture seule** (staging puis prod, après la pose) :
 ```sql
@@ -524,7 +527,7 @@ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 select (select c.value ->> 'tagesbericht:uebergabe' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:uebergabe` — absente à la pose (ETAT-CIBLE null). Allumage : après la correction R1 (voir (a)) ; R2 : §22 → §28 (styles) ; R3 : liste fermée de la purge (4 tables de plus avec A+3) à acter par M8 ; cloches à blanc par défaut (envoi réel avec les 3 clés) ; la purge réelle reste sous tagesbericht:aufbewahrung_loeschen.
+- **(e) Clé** : `tagesbericht:uebergabe` — absente à la pose (ETAT-CIBLE null). Allumage : k97p ymjr (OUI sous réserves R1/R2) À REVOTER sur r1b (R1 levée : corps d'A+3 ; R2 §22 → §28 à vérifier) ; R3 : liste fermée de la purge à 13 tables à acter par M8 ; cloches à blanc par défaut (envoi réel avec les 3 clés) ; la purge réelle reste sous tagesbericht:aufbewahrung_loeschen.
 - **(f) Retour** : d'abord la clé, `update public.app_config set value = value || '{"tagesbericht:uebergabe":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire, `supabase/rollback/20261125320000_tagesbericht_uebergabe_inverse.sql` (jamais joué d'office ; les tables et données restent). Jamais de DELETE.
 
 ## Après chaque pose, et retour
