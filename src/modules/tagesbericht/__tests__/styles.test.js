@@ -335,6 +335,26 @@ describe("④ les couleurs de registre et de statut, clair ET sombre", () => {
     });
   }
 
+  it("N3 (TB.2) · la rangée TEAM GESAMT : td.tb-matrix-zelle.tb-heat-n dans tr.tb-matrix-summe tient 4,5:1, clair ET sombre (cascade de toute l'app)", () => {
+    // « [data-theme=dark] td{color:#CDD6E2} » de la maison battait .tb-heat-4 : texte clair sur l'or, 1,26:1.
+    const faux = [];
+    for (const thema of THEMEN) {
+      for (let n = 0; n <= 4; n++) {
+        for (const [tag, zeile] of [["td", ["tb-matrix-zeile", "tb-matrix-summe"]], ["td", ["tb-matrix-zeile"]], ["button", ["tb-matrix-zeile"]]]) {
+          const els = [el("div", "tb-matrix"), el("table"), el("tbody"), el("tr", ...zeile)];
+          if (tag === "button") els.push(el("td"));
+          els.push(el(tag, "tb-matrix-zelle", "tb-heat-" + n));
+          const m = R.rechnen(PILE(thema, ...els), { breite: 390, thema });
+          const fond = auswerten(m.get("background").wert, {}, thema);
+          const encre = auswerten(m.get("color").wert, {}, thema);
+          const r = kon(encre, fond);
+          if (r < 4.5) faux.push(`${thema} ${tag} heat-${n} ${zeile.join(".")} = ${r.toFixed(2)} (${m.get("color").sel} / ${m.get("background").sel})`);
+        }
+      }
+    }
+    expect(faux).toEqual([]);
+  });
+
   it("le sombre a ses propres règles : aplats plus francs, chaleur relevée, tâches lisérées", () => {
     const sombres = DECLS.filter((d) => /\[data-theme=dark\]/.test(d.sel));
     expect(sombres.some((d) => d.prop === "--tb-farbe-fl")).toBe(true);

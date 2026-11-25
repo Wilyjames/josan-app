@@ -280,7 +280,9 @@ table.tb-matrix{border-collapse:separate;border-spacing:0}
 .tb-matrix-kopf{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
 .tb-matrix-kopf:not(tr):not(thead){display:grid;grid-auto-flow:column;grid-template-columns:minmax(9rem,12rem);grid-auto-columns:minmax(3.25rem,1fr);width:max-content;min-width:100%;border-bottom:1px solid var(--linie)}
 .tb-matrix-kopf>*,:is(thead,tr).tb-matrix-kopf :is(th,td){padding:var(--sp-2);text-align:center;white-space:nowrap}
-/* posée sur un <button> : le bouton est remis à zéro ; la chaleur, plus bas, garde son fond (button.tb-heat-n, même poids, plus tard) */
+/* posée sur un <button> : le bouton est remis à zéro ; la chaleur, plus bas, garde son fond (button.tb-heat-n, même poids, plus tard).
+   Posée sur une cellule (rangée TEAM GESAMT, N3 de TB.2) : « [data-theme=dark] td{color} » de la maison (0,1,1) battait
+   .tb-heat-n (0,1,0) — texte clair sur l'or, 1,26:1. La chaleur d'une cellule de matrice se pose donc en .tb-matrix td.tb-heat-n. */
 button.tb-matrix-zelle{margin:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;cursor:pointer;width:100%;appearance:none;-webkit-appearance:none}
 .tb-matrix-zelle:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 .tb-matrix-zelle{min-width:3.25rem;min-height:var(--tap);padding:var(--sp-1) var(--sp-2);box-sizing:border-box;text-align:center;font-size:var(--fs-sm);font-weight:600;font-variant-numeric:tabular-nums;color:var(--tinte)}
@@ -289,13 +291,13 @@ button.tb-matrix-zelle{margin:0;border:0;border-radius:0;background:transparent;
 .tb-matrix-zeile>:first-child{min-width:9rem;padding:var(--sp-2) var(--sp-3);text-align:left;font-weight:650;white-space:normal;overflow-wrap:break-word}
 .tb-matrix-zeile:not(tr)>:first-child{display:flex;align-items:center;justify-content:flex-start}
 .tb-matrix-summe{font-weight:700;color:var(--tinte);background:var(--flaeche-tief);font-variant-numeric:tabular-nums}
-button.tb-heat-0,.tb-heat-0{background:var(--flaeche-tief);color:var(--tx-muted)}
-button.tb-heat-1,.tb-heat-1{background:color-mix(in oklab,var(--akzent) 20%,var(--flaeche));color:var(--tinte)}
-button.tb-heat-2,.tb-heat-2{background:color-mix(in oklab,var(--akzent) 42%,var(--flaeche));color:var(--tinte)}
-button.tb-heat-3,.tb-heat-3{background:color-mix(in oklab,var(--akzent) 70%,var(--flaeche));color:var(--akzent-tinte)}
-button.tb-heat-4,.tb-heat-4{background:var(--akzent);color:var(--akzent-tinte)}
-[data-theme=dark] .tb-heat-2{background:color-mix(in oklab,var(--akzent) 34%,var(--flaeche))}
-[data-theme=dark] .tb-heat-3{background:color-mix(in oklab,var(--akzent) 78%,var(--flaeche))}
+button.tb-heat-0,.tb-matrix td.tb-heat-0,.tb-matrix th.tb-heat-0,.tb-heat-0{background:var(--flaeche-tief);color:var(--tx-muted)}
+button.tb-heat-1,.tb-matrix td.tb-heat-1,.tb-matrix th.tb-heat-1,.tb-heat-1{background:color-mix(in oklab,var(--akzent) 20%,var(--flaeche));color:var(--tinte)}
+button.tb-heat-2,.tb-matrix td.tb-heat-2,.tb-matrix th.tb-heat-2,.tb-heat-2{background:color-mix(in oklab,var(--akzent) 42%,var(--flaeche));color:var(--tinte)}
+button.tb-heat-3,.tb-matrix td.tb-heat-3,.tb-matrix th.tb-heat-3,.tb-heat-3{background:color-mix(in oklab,var(--akzent) 70%,var(--flaeche));color:var(--akzent-tinte)}
+button.tb-heat-4,.tb-matrix td.tb-heat-4,.tb-matrix th.tb-heat-4,.tb-heat-4{background:var(--akzent);color:var(--akzent-tinte)}
+[data-theme=dark] .tb-heat-2,[data-theme=dark] .tb-matrix td.tb-heat-2,[data-theme=dark] .tb-matrix th.tb-heat-2{background:color-mix(in oklab,var(--akzent) 34%,var(--flaeche))}
+[data-theme=dark] .tb-heat-3,[data-theme=dark] .tb-matrix td.tb-heat-3,[data-theme=dark] .tb-matrix th.tb-heat-3{background:color-mix(in oklab,var(--akzent) 78%,var(--flaeche))}
 
 /* — 11 · Le miroir des statuts : barre empilée et légende — */
 .tb-spiegel{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;overflow-x:auto;box-sizing:border-box}
