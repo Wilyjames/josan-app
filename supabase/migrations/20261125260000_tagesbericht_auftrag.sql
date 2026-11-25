@@ -133,7 +133,9 @@ begin
   foreach t in array array['tagesbericht_funktion_abteilungen', 'tagesbericht_auftraege', 'tagesbericht_auftrag_empfang'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from public, anon, authenticated', t);
-    execute format('grant all on public.%I to service_role', t);
+    -- « Nie löschen » : service_role lit, ajoute et met à jour, rien d'autre (ni DELETE, ni TRUNCATE) — comme FIX5
+    execute format('revoke all on public.%I from service_role', t);
+    execute format('grant select, insert, update on public.%I to service_role', t);
   end loop;
 end
 $do$;

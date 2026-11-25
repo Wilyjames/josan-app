@@ -23,6 +23,7 @@
 //   ⑨ aucune ligne neuve dans event_log ni app_state (le magasin des todos n'est jamais écrit par le serveur)
 //   ⑩ refus · tables et fonctions internes en direct → 42501 ; droits EXECUTE ; RLS ; role_permissions intact ;
 //     texte de la migration (aucun DELETE, aucun droit, aucune paie, aucune tagesbericht_traeger_am)
+//   ⑩bis « Nie löschen » : service_role = SELECT, INSERT, UPDATE seulement (ni DELETE ni TRUNCATE, 42501, lignes gardées)
 //   ⑪ le délai de quittance du serveur = QUITTUNG_STUNDEN du client
 //   ⑫ aller → retour (fonctions parties, tables et lignes gardées, la base marche) → re-aller
 // ============================================================
@@ -57,9 +58,9 @@ let db, rechteVorher, zaehlerVorher, HEUTE;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
 async function als(wer, fn) {
-  const claims = wer ? { sub: K[wer].sub, role: "authenticated" } : { role: "anon" };
+  const claims = wer === "dienst" ? { role: "service_role" } : wer ? { sub: K[wer].sub, role: "authenticated" } : { role: "anon" };
   await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
-  await db.exec(wer ? "set role authenticated" : "set role anon");
+  await db.exec(wer === "dienst" ? "set role service_role" : wer ? "set role authenticated" : "set role anon");
   try { return await fn(); } finally {
     await db.exec("reset role");
     await db.query("select set_config('request.jwt.claims', '', false)");
@@ -382,6 +383,31 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(nu, "STUB D : jamais tagesbericht_traeger_am (D1 la pose)").not.toMatch(/tagesbericht_traeger_am/);
     expect(nu, "la porte e18_01 n'est jamais armée ici").not.toMatch(/app_state_c15_schalter|scharf\s*=/);
     expect(roh).toContain("STUB D");
+  });
+
+  it("⑩bis « Nie löschen » : service_role reçoit SELECT, INSERT, UPDATE seulement — ni DELETE ni TRUNCATE (42501, les lignes restent) ; TÉMOIN · « grant all » est vu", async () => {
+    for (const t of TABELLEN) {
+      expect(await eins(`select has_table_privilege('service_role', 'public.${t}', 'select') sel,
+          has_table_privilege('service_role', 'public.${t}', 'insert') ins,
+          has_table_privilege('service_role', 'public.${t}', 'update') upd,
+          has_table_privilege('service_role', 'public.${t}', 'delete') del,
+          has_table_privilege('service_role', 'public.${t}', 'truncate') trunc,
+          has_table_privilege('service_role', 'public.${t}', 'references') ref,
+          has_table_privilege('service_role', 'public.${t}', 'trigger') trg`), t)
+        .toEqual({ sel: true, ins: true, upd: true, del: false, trunc: false, ref: false, trg: false });
+      const vorher = await q(`select * from public.${t} order by 1`);
+      for (const sql of [`delete from public.${t}`, `truncate public.${t} cascade`]) {
+        expect(await code(als("dienst", () => q(sql))), `${t} : ${sql}`).toBe("42501");
+      }
+      expect(await q(`select * from public.${t} order by 1`), `${t} : rien n'a bougé`).toEqual(vorher);
+      expect((await als("dienst", () => q(`select count(*)::int n from public.${t}`)))[0].n, `${t} : service_role lit`).toBe(vorher.length);
+    }
+    const roh = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
+    const zuViel = (t) => /grant\s+all\s+on\s+public\.%I\s+to\s+service_role/i.test(t);
+    expect(zuViel(roh), "aucun « grant all » sur les tables").toBe(false);
+    expect(roh).toMatch(/revoke all on public\.%I from service_role/);
+    expect(roh).toMatch(/grant select, insert, update on public\.%I to service_role/);
+    expect(zuViel(roh.replace("grant select, insert, update on public.%I", "grant all on public.%I")), "TÉMOIN").toBe(true);
   });
 
   it("⑦bis aucune fonction de 20261125260000 ne contient 40001 (texte + prosrc) ; TÉMOIN · la mutation 40001 est vue rouge", async () => {
