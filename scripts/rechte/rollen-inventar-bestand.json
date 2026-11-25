@@ -7,7 +7,7 @@
   "admin_fest": 16,
   "empfaenger": 66,
   "kein_recht": 33,
-  "standardliste": 32,
+  "standardliste": 33,
   "zuordnung": 22
  },
  "stellen": [
@@ -2623,6 +2623,19 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "e18_01 20261121070000 (registre seul, corps déjà en prod depuis 08:58:50Z) : repli du DONNEUR d'une Tätigkeit quand quelle = « zugewiesen » et qu'aucun profil ni zugewiesenVon n'est lu — libellé de source, pas une autorisation (CTRL 7t5z, 21.11 19:40Z) ; aucun droit changé"
+  },
+  {
+   "sig": "src/modules/tagesbericht/schalter.js#konstante#STAND_STANDARD = [\"master\", \"chefin\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/tagesbericht/schalter.js:57",
+   "rollen": [
+    "master",
+    "chefin",
+    "qm"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: sonder.tagesbericht_stand (rechte_katalog + role_permissions, Saat 20261124230000 — dieselben drei Profile, standard ['master','chefin','qm'])",
+   "notiz": "Rückfall an rechtOderStandard (darfTagesberichtStand, neben istAdmin) — Spiegel des Server-Standards von 20261124230000, nur gelesen, solange role_permissions nicht geladen ist ; das Recht entscheidet, der Server urteilt ohnehin (tagesbericht_erinnerung_konto, hat_recht_fuer). Name bleibt : schalter ⑨, app-kopplung A12 und w4-rechte-listen-gleich-katalog vergleichen ihn mit dem Katalog"
   }
  ],
  "nachtraege": [
@@ -2733,6 +2746,12 @@
    "basis": "m6/pile-v8f4-1121 @ 91fb41e1ff",
    "stellen": 1,
    "grund": "v8f4 étage 23 e18_01 (migration 20261121070000, registre seul) : 1 Stelle SQL koord_t1_geber l.7, inscrite sur attribution CTRL 7t5z ; aucun droit changé — 1 kein_recht (libellé de source du donneur) ; kein_recht 32 → 33"
+  },
+  {
+   "am": "2026-11-25",
+   "basis": "m3/tb-rechte @ e7448b1dd1 (M8 12:05Z §5, 6oqh)",
+   "stellen": 1,
+   "grund": "Tagesbericht lot 5 (A12) : STAND_STANDARD (schalter.js) inscrit — standardliste, Rückfall von rechtOderStandard(\"sonder.tagesbericht_stand\"), Spiegel des Katalog-Standards von 20261124230000 ; kein Recht geändert, nichts gelockert ; standardliste 32 → 33. Die 4 SQL-Stellen von G3 (20261125230000, 'geschaeftsfuehrung' in tagesbericht_lernen_konto/annehmen/ablehnen) sind NICHT eingetragen : umgebaut auf das Recht sonder.tagesbericht_lernen_entscheiden (hat_recht_fuer), in derselben, nicht gesetzten Migration"
   }
  ]
 }

@@ -5,20 +5,25 @@
 //   ⓪ sans la migration : aucune RPC (42883) ; puis la migration ; refus · clé tagesbericht:lernen absente, « aus »,
 //     autre valeur, ou module absent / « aus » → les 3 RPC 42501, rien écrit
 //   ① refus · anon, Mitarbeiter, compte bureau, TEAMLEITER, GF inactive → 42501 (lire comme décider), rien écrit
-//   ② la GF lit et décide ; l'Administrator LIT seulement (darf_entscheiden false) ; décider → 42501
+//   ② décider = le DROIT sonder.tagesbericht_lernen_entscheiden (rechte_katalog, standard master + chefin, semé à
+//     geschaeftsfuehrung et administrator : « master hat immer alles », 27.10), jugé par hat_recht_fuer, plus aucun
+//     nom de rôle dans le code (banc rechte/rollen-inventar-wache) ; la GF et l'Administrator lisent et décident ;
+//     refus · sans le droit (retiré dans la matrice) : lire oui, darf_entscheiden false, décider → 42501, rien écrit ;
+//     le droit seul, sans la leitung (compte bureau) → 42501 ; le droit n'est semé qu'une fois (rejeu)
 //   ③ annehmen : l'op « thema » EXISTANTE (tâche au référentiel, position + 1, gültig ab aujourd'hui), puis la
-//     décision (rôle, date, thema_id) ; refus · schluessel mal formé, fonction inconnue / archivée, titre vide /
+//     décision (trace « leitung », date, thema_id) ; refus · schluessel mal formé, fonction inconnue / archivée, titre vide /
 //     trop long / À MONTANT (un cas par motif), gültig ab passé / trop loin → 22023, rien écrit ; tout ou rien
-//   ④ ablehnen : refus · motif vide / blanc / trop court / trop long → 22023 ; la décision (rôle, date, motif) ;
+//   ④ ablehnen : refus · motif vide / blanc / trop court / trop long → 22023 ; la décision (trace, date, motif) ;
 //     une proposition refusée NE REVIENT PAS (ablehnen ou annehmen à nouveau → 22023) ; même schluessel dans une
 //     autre fonction : libre ; acceptée : ne se redécide pas
 //   ⑤ jamais par personne : la table n'a aucune colonne de personne ; la lecture ne rend aucun uuid de profil
 //   ⑥ refus · table et fonctions internes en direct → 42501 ; EXECUTE ; SECURITY DEFINER, search_path '' ; RLS,
-//     0 policy ; role_permissions intact ; event_log / app_state intacts ; texte de la migration (aucun DELETE,
-//     aucun droit, aucune paie, aucune définition ni appel de tagesbericht_traeger_am : G3 n'en a pas besoin)
+//     0 policy ; role_permissions = avant + le droit neuf (rien retiré) ; event_log / app_state intacts ; texte de
+//     la migration (aucun DELETE, aucune paie, aucun nom de rôle dans les fonctions, aucune définition ni appel de
+//     tagesbericht_traeger_am : G3 n'en a pas besoin)
 //   ⑥bis wortlaut-532 ⑪ (FIX6, 20261125120000) : migration posée, plus AUCUNE fonction de public ne contient 40001
 //     (les trois RPC de G3 non plus ; annehmen passe par stamm_schreiben, qui n'en lève pas)
-//   ⑦ aller → retour (fonctions parties, décisions gardées) → re-aller (une refusée ne revient toujours pas)
+//   ⑦ aller → retour (fonctions parties, décisions et droit gardés) → re-aller (une refusée ne revient toujours pas)
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -26,12 +31,16 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 import { schluesselVon } from "../lernen.js";
+import { sqlStellenAus } from "../../../../scripts/rechte/rollen-inventar.mjs";
 
 const MIG = "20261125230000_tagesbericht_lernen.sql";
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125230000_tagesbericht_lernen_inverse.sql");
 const RPC = ["tagesbericht_lernen_lesen()", "tagesbericht_lernen_annehmen(text,text,text,date)", "tagesbericht_lernen_ablehnen(text,text,text)"];
 const HELFER = ["tagesbericht_lernen_an()", "tagesbericht_lernen_konto()"];
 const TABELLE = "tagesbericht_lernentscheide";
+const RECHT = "sonder.tagesbericht_lernen_entscheiden";
+const GESAET = [`${RECHT}|administrator`, `${RECHT}|geschaeftsfuehrung`];
+const rechtRollen = async () => (await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [RECHT])).map((x) => x.r);
 
 const uid = (i) => `00000000-0000-4000-8000-0000112523${String(i).padStart(2, "0")}`;
 const K = Object.freeze({
@@ -112,11 +121,13 @@ afterAll(async () => { await db?.close(); });
 describe("Tagesbericht · G3 · Lernen (serveur)", () => {
   it("⓪ sans la migration : aucune RPC (42883) ; puis la migration se joue", async () => {
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
+    expect(await rechtRollen(), "le droit n'existe pas avant la migration").toEqual([]);
     await schalter(AN);
     expect(await code(lesen("gf"))).toBe("42883");
     await schalter({});
     await spielen(db, MIG);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
+    expect(await rechtRollen(), "semé : geschaeftsfuehrung et administrator").toEqual(["administrator", "geschaeftsfuehrung"]);
   });
 
   it("⓪ refus · clé tagesbericht:lernen absente / « aus » / autre, module absent / « aus » : les 3 RPC → 42501, rien écrit", async () => {
@@ -147,14 +158,70 @@ describe("Tagesbericht · G3 · Lernen (serveur)", () => {
     expect(await stand()).toEqual(vorher);
   });
 
-  it("② la GF lit et décide ; l'Administrator LIT seulement : darf_entscheiden false, décider → 42501", async () => {
+  it("② le droit sonder.tagesbericht_lernen_entscheiden : la GF et l'Administrator lisent et décident (darf_entscheiden true)", async () => {
     await schalter(AN);
     expect(await lesen("gf")).toEqual({ darf_entscheiden: true, entscheide: [] });
-    expect(await lesen("ada")).toEqual({ darf_entscheiden: false, entscheide: [] });
+    expect(await lesen("ada"), "master hat immer alles (27.10) : le droit est semé à l'administrator").toEqual({ darf_entscheiden: true, entscheide: [] });
+    expect(await eins("select art, gruppe, standard, unentziehbar from public.rechte_katalog where recht = $1", [RECHT]))
+      .toEqual({ art: "sonder", gruppe: "Qualität", standard: ["master", "chefin"], unentziehbar: ["master"] });
+  });
+
+  it("② refus · sans le droit (retiré dans la matrice) : lire oui, darf_entscheiden false, décider → 42501, rien écrit ; rendu : décide de nouveau", async () => {
+    await schalter(AN);
     const vorher = await stand();
-    expect(await code(annehmen("ada", "tank", S1, "Postfach leeren"))).toBe("42501");
-    expect(await code(ablehnen("ada", "tank", S1, "Gehört nicht hierher"))).toBe("42501");
+    const gesaet = await rechtRollen();
+    expect(gesaet, "semés par la migration").toEqual(["administrator", "geschaeftsfuehrung"]);
+    // banc : le droit retiré aux deux profils semés (comme l'éditeur des droits le ferait), puis rendu tel quel
+    await q("delete from public.role_permissions where permission = $1", [RECHT]);
+    try {
+      for (const wer of ["gf", "ada"]) {
+        expect(await lesen(wer), wer).toEqual({ darf_entscheiden: false, entscheide: [] });
+        expect(await code(annehmen(wer, "tank", S1, "Postfach leeren")), wer).toBe("42501");
+        expect(await code(ablehnen(wer, "tank", S1, "Gehört nicht hierher")), wer).toBe("42501");
+      }
+      // le droit, pas le profil, décide : rendu à la seule GF, l'Administrator reste dehors
+      await q("insert into public.role_permissions (rolle, permission) values ('geschaeftsfuehrung', $1)", [RECHT]);
+      await q("delete from public.role_permissions where permission = $1 and rolle::text = 'administrator'", [RECHT]);   // le déclencheur l'a redit
+      expect((await lesen("gf")).darf_entscheiden, "gf avec le droit").toBe(true);
+      expect((await lesen("ada")).darf_entscheiden, "administrator sans le droit").toBe(false);
+      expect(await code(ablehnen("ada", "tank", S1, "Gehört nicht hierher")), "administrator sans le droit").toBe("42501");
+    } finally {
+      await q("delete from public.role_permissions where permission = $1", [RECHT]);
+      for (const r of gesaet) {
+        await q("insert into public.role_permissions (rolle, permission) values ($1::public.rolle, $2) on conflict do nothing", [r, RECHT]);
+      }
+    }
+    expect(await rechtRollen()).toEqual(["administrator", "geschaeftsfuehrung"]);
+    expect(await stand(), "rien écrit").toEqual(vorher);
+    expect((await lesen("gf")).darf_entscheiden).toBe(true);
+    expect((await lesen("ada")).darf_entscheiden).toBe(true);
+  });
+
+  it("② refus · le droit seul n'ouvre pas sans la leitung : un compte bureau qui le tient → 42501 (lire comme décider), rien écrit", async () => {
+    await schalter(AN);
+    const vorher = await stand();
+    await q("insert into public.role_permissions (rolle, permission) values ('verwaltung', $1)", [RECHT]);
+    try {
+      expect(await code(lesen("bea"))).toBe("42501");
+      expect(await code(annehmen("bea", "tank", S1, "Postfach leeren"))).toBe("42501");
+      expect(await code(ablehnen("bea", "tank", S1, "Gehört nicht hierher"))).toBe("42501");
+    } finally {
+      await q("delete from public.role_permissions where permission = $1 and rolle::text = 'verwaltung'", [RECHT]);
+    }
+    expect(await rechtRollen()).toEqual(["administrator", "geschaeftsfuehrung"]);
     expect(await stand()).toEqual(vorher);
+  });
+
+  it("② le droit n'est semé qu'une fois : retiré dans la matrice, le rejeu de la migration ne le rend pas", async () => {
+    expect(await rechtRollen()).toEqual(["administrator", "geschaeftsfuehrung"]);
+    await q("delete from public.role_permissions where permission = $1 and rolle::text = 'administrator'", [RECHT]);
+    try {
+      await spielen(db, MIG);
+      expect(await rechtRollen()).toEqual(["geschaeftsfuehrung"]);
+    } finally {
+      await q("insert into public.role_permissions (rolle, permission) values ('administrator', $1) on conflict do nothing", [RECHT]);
+    }
+    expect(await rechtRollen()).toEqual(["administrator", "geschaeftsfuehrung"]);
   });
 
   it("③ refus · annehmen : schluessel, fonction, titre (vide, trop long, À MONTANT : un cas par motif), gültig ab → 22023, rien écrit", async () => {
@@ -187,7 +254,7 @@ describe("Tagesbericht · G3 · Lernen (serveur)", () => {
     expect(thema).toEqual({ id: r.thema_id, funktion_id: "tank", titel: "Postfach leeren", position: 5, gueltig_ab: HEUTE, gueltig_bis: null, archiviert: false });
     expect((await eins("select geaendert_von from public.tagesbericht_themen where id = $1", [r.thema_id])).geaendert_von, "l'op existante, au nom de la GF").toBe(K.gf.sub);
     const e = await eins(`select funktion_id, schluessel, art, grund, thema_id, rolle from public.${TABELLE} where schluessel = $1`, [S1]);
-    expect(e).toEqual({ funktion_id: "tank", schluessel: S1, art: "angenommen", grund: null, thema_id: r.thema_id, rolle: "geschaeftsfuehrung" });
+    expect(e).toEqual({ funktion_id: "tank", schluessel: S1, art: "angenommen", grund: null, thema_id: r.thema_id, rolle: "leitung" });
     const l = await lesen("gf");
     expect(l.entscheide).toHaveLength(1);
     expect(Object.keys(l.entscheide[0]).sort()).toEqual(["am", "art", "funktion_id", "grund", "rolle", "schluessel", "thema_id"]);
@@ -225,7 +292,7 @@ describe("Tagesbericht · G3 · Lernen (serveur)", () => {
     await schalter(AN);
     const r = await ablehnen("gf", "tank", S2, "  Einmalige Aktion, keine feste Aufgabe ");
     expect(Object.keys(r).sort()).toEqual(["am", "art", "funktion_id", "grund", "rolle", "schluessel"]);
-    expect(r).toMatchObject({ funktion_id: "tank", schluessel: S2, art: "abgelehnt", grund: "Einmalige Aktion, keine feste Aufgabe", rolle: "geschaeftsfuehrung" });
+    expect(r).toMatchObject({ funktion_id: "tank", schluessel: S2, art: "abgelehnt", grund: "Einmalige Aktion, keine feste Aufgabe", rolle: "leitung" });
     const vorher = await stand();
     expect(await code(ablehnen("gf", "tank", S2, "Noch einmal ablehnen"))).toBe("22023");
     expect(await code(annehmen("gf", "tank", S2, "Ordner sortieren")), "refusée : jamais acceptée ensuite").toBe("22023");
@@ -250,7 +317,7 @@ describe("Tagesbericht · G3 · Lernen (serveur)", () => {
     for (const wer of ["gf", "bea", null]) {
       expect(await code(als(wer, () => q(`select * from public.${TABELLE}`))), String(wer)).toBe("42501");
       expect(await code(als(wer, () => q(`update public.${TABELLE} set grund = 'x'`))), String(wer)).toBe("42501");
-      expect(await code(als(wer, () => q(`insert into public.${TABELLE} (funktion_id, schluessel, art, grund, rolle) values ('tank', 'abc', 'abgelehnt', 'xyz', 'geschaeftsfuehrung')`))), String(wer)).toBe("42501");
+      expect(await code(als(wer, () => q(`insert into public.${TABELLE} (funktion_id, schluessel, art, grund, rolle) values ('tank', 'abc', 'abgelehnt', 'xyz', 'leitung')`))), String(wer)).toBe("42501");
       for (const f of HELFER) expect(await code(als(wer, () => q(`select public.${f}`))), `${wer} ${f}`).toBe("42501");
     }
     for (const f of RPC) {
@@ -274,13 +341,27 @@ describe("Tagesbericht · G3 · Lernen (serveur)", () => {
         (select klasse from public.tabellen_klassen k where k.tabelle = c.relname) klasse
       from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname = $1`, [TABELLE]))
       .toEqual({ rls: true, pol: 0, anon: false, auth: false, klasse: "betrieb" });
-    expect((await q(RECHTE)).map(schl).sort(), "aucun droit neuf ni retiré").toEqual(rechteVorher.map(schl).sort());
+    const nachher = (await q(RECHTE)).map(schl).sort();
+    const vorherR = rechteVorher.map(schl);
+    expect(nachher.filter((x) => !vorherR.includes(x)), "le seul droit neuf, à ses deux profils semés").toEqual(GESAET);
+    expect(vorherR.filter((x) => !nachher.includes(x)), "aucun droit retiré").toEqual([]);
+    // plus aucun nom de rôle dans les fonctions de G3 (Rechte-Regel ③, banc rechte/rollen-inventar-wache)
+    const fn = await q(`select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' sig, p.prosrc src from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'tagesbericht\\_lernen\\_%' order by 1`);
+    expect(fn).toHaveLength(5);
+    expect(sqlStellenAus({ fn, pol: [] }).map((x) => x.sig)).toEqual([]);
+    for (const f of fn) expect(f.src, f.sig).toMatch(/hat_recht_fuer|tagesbericht_lernen_konto\(\)|app_config/);
     const z = await zaehler();
     expect(z.app_state, "app_state intact").toBe(zaehlerVorher.app_state);
     expect((await eins(`select count(*)::int n from public.event_log where tabelle = $1`, [TABELLE])).n, "aucune ligne event_log de la table").toBe(0);
     const nu = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
-    expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
+    expect(nu).not.toMatch(/event_log|app_state/i);
+    expect(nu, "le droit, semé UNE fois (modèle 20261124230000)").toMatch(/if v_erster and to_regclass\('public\.role_permissions'\)/);
+    const saat = nu.slice(nu.indexOf("insert into public.role_permissions"));
+    for (const r of ["administrator", "geschaeftsfuehrung"]) expect(saat, r).toContain(`('${r}', '${RECHT}')`);
+    expect(nu).toContain(`('${RECHT}', 'sonder', `);
+    expect(nu).toContain("array['master', 'chefin']::text[], array['master']::text[])");
     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
     expect(nu, "G3 n'a pas besoin de « qui porte la fonction » : ni définition ni appel (correction D 65a4)").not.toMatch(/traeger/i);
     expect(nu).toMatch(/public\.tagesbericht_stamm_schreiben\(/);   // l'op « thema » EXISTANTE, pas une copie
@@ -312,6 +393,6 @@ describe("Tagesbericht · G3 · Lernen (serveur)", () => {
     await spielen(db, MIG);   // et la migration aussi
     expect(await lesen("gf")).toEqual(vorher);
     expect(await code(annehmen("gf", "tank", S2, "Ordner sortieren")), "refusée avant le retour : toujours refusée").toBe("22023");
-    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
+    expect((await q(RECHTE)).map(schl).sort(), "le droit reste (un retrait se décide dans la matrice)").toEqual([...rechteVorher.map(schl), ...GESAET].sort());
   });
 });

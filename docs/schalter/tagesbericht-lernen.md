@@ -26,19 +26,19 @@ Konzept v7 §4 G (Apprentissage), Achse T6 §2.4: was sich in den Berichten eine
 
 ## AN (`"an"`, und `tagesbericht:modul` = `"an"`)
 
-- **Wer:** die Leitung (`sonder.vollzugriff`, bestehendes Recht: Geschäftsführung und Administrator) **liest**; **entscheiden** darf nur die Geschäftsführung (Rolle `geschaeftsfuehrung`); der Administrator sieht die Vorschläge ohne Knöpfe. Jedes Büro-Konto — der **Teamleiter** eingeschlossen (Entscheid des Inhabers 25.11 „Teamleiter ne lit plus“) —, Mitarbeiter, inaktive Konten, anon: `42501`.
+- **Wer:** die Leitung (`sonder.vollzugriff`, bestehendes Recht: Geschäftsführung und Administrator) **liest**; **entscheiden** darf, wer dazu das Recht `sonder.tagesbericht_lernen_entscheiden` hat (Rechte-Katalog, Standard master + chefin, gesät an Geschäftsführung und Administrator — „master hat immer alles“, 27.10; im Code nie ein Rollenname, Rechte-Regel ③); ohne das Recht sieht man die Vorschläge ohne Knöpfe. Das Recht allein öffnet nichts ohne die Leitung. Jedes Büro-Konto — der **Teamleiter** eingeschlossen (Entscheid des Inhabers 25.11 „Teamleiter ne lit plus“) —, Mitarbeiter, inaktive Konten, anon: `42501`.
 - **Vorschlag** (berechnet im Client, `src/modules/tagesbericht/lernen.js`, rein): Texte aus *Erledigt* und *Geplant* der letzten 28 Tage, je Zeile, normalisiert (Groß/Klein, Leerzeichen, Satzzeichen, Akzente, Umlaute ä→ae, Ziffern); **je Funktion** gruppiert; Schwelle = der bestehende Detektor aus `koordination/logic.js` (`istWiederkehrend`: 3 verschiedene Tage in 28). **Nie vorgeschlagen, nie gespeichert:** Texte mit **Betrag** (Ziffer + €/EUR/Euro, €/EUR + Ziffer, Dezimalpreis „12,50“, Geld-Wort `GELD_SCHLUESSEL`), mit **Namen** (Namen der Konten der App; Anrede + Großbuchstabe; E-Mail), zu kurz (< 2 Wörter), zu lang (> 120 Zeichen); schon feste Aufgabe der Funktion; schon entschieden.
 - **Nie je Person:** kein Vorschlag trägt eine Person, einen Autor oder eine Zahl je Person; bei weniger als 2 Autoren zeigt er weder Tage noch Anzahl.
 - **„Als Thema übernehmen“** (`tagesbericht_lernen_annehmen`): Titel (änderbar, 1–120, kein Betrag) → die bestehende Op `thema` von `tagesbericht_stamm_schreiben` (neue Aufgabe, gilt ab heute, letzte Position + 1), dann der Entscheid — alles oder nichts.
 - **„Ablehnen“** (`tagesbericht_lernen_ablehnen`): Grund **Pflicht** (3–300 Zeichen); der Vorschlag (gleicher normalisierter Text + gleiche Funktion) kommt **nie wieder**.
-- **Gespeichert** (`tagesbericht_lernentscheide`): Funktion, Empreinte des Textes (nie der Text), Entscheid, Grund, Aufgabe, Rolle `geschaeftsfuehrung`, Datum — nie eine Kennung eines Kontos. Nie gelöscht.
+- **Gespeichert** (`tagesbericht_lernentscheide`): Funktion, Empreinte des Textes (nie der Text), Entscheid, Grund, Aufgabe, Spur `leitung`, Datum — nie eine Kennung eines Kontos. Nie gelöscht.
 - **Keine Glocke, kein Badge**; keine Zeile in `event_log` oder `app_state` (außer dem, was die Op `thema` ohnehin tut).
 - **Lohn: kein Bezug.** Keine Tabelle, keine Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund oder Stundenzettel wird gelesen oder geschrieben.
 - **Kein neues Recht**, kein Eintrag in `role_permissions`.
 
 ## Beweise
 
-- `src/modules/tagesbericht/__tests__/lernen-pglite.test.js` — ⓪ ohne Schlüssel / ohne Modul 42501; ① anon / Mitarbeiter / Büro / Teamleiter / inaktiv 42501; ② GF entscheidet, Administrator liest nur; ③ annehmen (Op `thema`, Refus je Motiv, Betrag im Titel, alles oder nichts); ④ ablehnen (Grund Pflicht, kommt nie wieder); ⑤ keine Person; ⑥ Rechte, RLS, Text; ⑦ Hin / Rück / Wieder-hin.
+- `src/modules/tagesbericht/__tests__/lernen-pglite.test.js` — ⓪ ohne Schlüssel / ohne Modul 42501; ① anon / Mitarbeiter / Büro / Teamleiter / inaktiv 42501; ② das Recht entscheidet (GF und Administrator gesät; ohne Recht 42501; Recht ohne Leitung 42501; nur einmal gesät); ③ annehmen (Op `thema`, Refus je Motiv, Betrag im Titel, alles oder nichts); ④ ablehnen (Grund Pflicht, kommt nie wieder); ⑤ keine Person; ⑥ Rechte, RLS, Text; ⑦ Hin / Rück / Wieder-hin.
 - `src/modules/tagesbericht/__tests__/lernen.test.js` — Normalisierung, ein Fall je ausgeschlossenem Motiv, Schwelle (importiert), je Funktion, nie je Person, entschieden = nie wieder.
 - `src/modules/tagesbericht/__tests__/lernen-vorschlaege.test.jsx` — Schlüssel AUS = Team-Ansicht von gestern; Reiter, Gesten, 44 px, Grund Pflicht; Repository.
 

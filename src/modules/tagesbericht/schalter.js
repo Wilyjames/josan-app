@@ -31,8 +31,10 @@
 //  est faux, TagEditor, ThemaKarte et « Mein Tagesbericht » rendent les octets d'hier.
 //
 //  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
-//  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; la GF seule décide, jugé par le serveur). Aucun droit
-//  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
+//  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; décide qui tient le droit sonder.tagesbericht_lernen_
+//  entscheiden — semé GF + Administrator —, jugé par le SERVEUR seul : le client suit `darf_entscheiden`). Aucune vue
+//  neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets (et l'écran des droits d'hier :
+//  le droit n'entre au catalogue du code que sous la clé, SONDERRECHTE_HINTER_SCHALTER).
 //  D2 (étape D « fonctions vivantes », concept v7 §4 D, axe T3) — clé propre `tagesbericht:vertretung`, EN PLUS de
 //  la clé du module : fenêtre d'absence, rangs des remplaçants, « Kann nicht vertreten », Vertretungsplan. Aucun
 //  droit neuf, aucune vue neuve, aucun menu : tant que `tagesberichtVertretungAn()` est faux, rien ne change (aucune
@@ -90,6 +92,9 @@ export function tagesberichtSchnellAn() {
 
 /** G3 (Lernen, concept v7 §4 G) : la clé propre `tagesbericht:lernen` (fiche docs/schalter/tagesbericht-lernen.md). */
 export const LERNEN_SCHALTER = "tagesbericht:lernen";
+/** G3 : le droit de décider des propositions (20261125230000 ; standard master + chefin). Jugé par le serveur seul
+ *  (tagesbericht_lernen_konto, hat_recht_fuer) ; le client ne le lit pas, il suit `darf_entscheiden`. */
+export const LERNEN_RECHT = "sonder.tagesbericht_lernen_entscheiden";
 
 /** G3 : l'onglet « Vorschläge » de « Tagesberichte · Team » (propositions de tâches fixes, GF seule pour décider)
  *  est-il allumé ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:lernen`) ; sans carte, carte
