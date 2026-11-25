@@ -782,3 +782,64 @@ describe("⑧ A+2 : Datenschutz (§18) — la carte Art. 13, « Meine Daten », 
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
   });
 });
+
+describe("⑨ F2 : Vorschlag (§19) — le panneau « Aus dem Cockpit » et la pastille « aus Vorschlag »", () => {
+  const VS = ["tb-vorschlag", "tb-vorschlag-kopf", "tb-vorschlag-marke", "tb-vorschlag-quelle", "tb-vorschlag-liste",
+    "tb-vorschlag-zeile", "tb-vorschlag-text", "tb-vorschlag-ziel", "tb-vorschlag-aktion", "tb-herkunft"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(VS.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(VS.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 19 est posée après 18 et avant 17, qui reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 19 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-(vorschlag|herkunft)/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] le titre, l'étiquette « Vorschlag – nicht gespeichert », la ligne proposée et la pastille se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["kopf>h3", wert(".tb-vorschlag-kopf>h3", "color"), wert(".tb-vorschlag", "background")],
+        ["marke", wert(".tb-vorschlag-marke", "color"), wert(".tb-vorschlag-marke", "background")],
+        ["quelle>h4", wert(".tb-vorschlag-quelle>h4", "color"), F],
+        ["zeile", wert(".tb-vorschlag-zeile", "color"), wert(".tb-vorschlag-zeile", "background")],
+        ["text", wert(".tb-vorschlag-text", "color"), H],
+        ["hinweis dans la ligne", "var(--tx-muted)", H],
+        ["herkunft", wert(".tb-herkunft", "color"), wert(".tb-herkunft", "background")],
+        ["herkunft sur la carte de tâche", wert(".tb-herkunft", "color"), H],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("« Vorschlag ansehen », « Übernehmen », « Weg », « Wieder einschalten » font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      const ziele = [
+        ["ansehen", [el("section", "tb-vorschlag"), el("header", "tb-vorschlag-kopf"), el("button", "tb-knopf")]],
+        ["Übernehmen", [el("section", "tb-vorschlag"), el("li", "tb-vorschlag-zeile"), el("span", "tb-vorschlag-aktion"), el("button", "tb-knopf")]],
+        ["Wieder einschalten", [el("section", "tb-vorschlag"), el("p", "tb-hinweis"), el("button", "tb-knopf")]],
+      ];
+      for (const [n, els] of ziele) {
+        const m = R.rechnen(PILE("hell", ...els), { breite });
+        expect((m.get("min-height") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+      }
+    }
+    // TÉMOIN : la pastille est un texte, pas une cible
+    expect(R.rechnen(PILE("hell", el("span", "tb-herkunft")), { breite: 375 }).get("min-height")).toBeUndefined();
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucun dégradé, aucune largeur fixe", () => {
+    for (const k of [".tb-vorschlag", ".tb-vorschlag-kopf", ".tb-vorschlag-quelle", ".tb-vorschlag-liste", ".tb-vorschlag-zeile",
+      ".tb-vorschlag-text", ".tb-vorschlag-ziel", ".tb-vorschlag-aktion"]) expect(wert(k, "min-width"), k).toBe("0");
+    for (const k of [".tb-vorschlag", ".tb-vorschlag-text"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    for (const k of [".tb-vorschlag-kopf", ".tb-vorschlag-zeile", ".tb-vorschlag-aktion", ".tb-vorschlag-ziel"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 19 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap|gradient/);
+  });
+});

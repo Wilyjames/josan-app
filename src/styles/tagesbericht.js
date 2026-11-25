@@ -39,6 +39,10 @@
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
+//   · F2 (Vorschlag, §19) : section.tb-vorschlag > header.tb-vorschlag-kopf (h3, span.tb-vorschlag-marke, button) +
+//     div.tb-vorschlag-quelle (h4 + ul.tb-vorschlag-liste > li.tb-vorschlag-zeile : span.tb-vorschlag-text,
+//     span.tb-vorschlag-ziel, span.tb-vorschlag-aktion > button.tb-knopf 44 px) ; span.tb-herkunft = « aus Vorschlag »
+//     près du label d'un champ. Le « proposé » se voit par le trait TIRETÉ (pas de dégradé : banc ②).
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -483,6 +487,25 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-datenschutz,.tb-meine-daten{padding:var(--sp-3)}
   .tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
+}
+
+/* — 19 · Vorschlag (F2, concept v7 §4 F2+) : le panneau « Aus dem Cockpit » et la pastille « aus Vorschlag » (posée AVANT 17, qui reste la dernière) — */
+.tb-vorschlag{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-vorschlag-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-vorschlag-kopf>h3{flex:1 1 10rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorschlag-kopf>.tb-knopf,.tb-vorschlag-aktion>.tb-knopf,.tb-vorschlag .tb-hinweis>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-vorschlag-marke{display:inline-flex;align-items:center;padding:2px 10px;border:1px dashed var(--linie-stark);border-radius:999px;background:var(--flaeche-hoch);color:var(--tx-body);font-size:var(--fs-xs);font-weight:600;line-height:1.5}
+.tb-vorschlag-quelle{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding-top:var(--sp-2);border-top:1px solid var(--linie)}
+.tb-vorschlag-quelle>h4{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body)}
+.tb-vorschlag-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-vorschlag-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+.tb-vorschlag-text{flex:1 1 14rem;min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorschlag-ziel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
+.tb-vorschlag-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-herkunft{display:inline-flex;align-items:center;margin-inline-start:var(--sp-2);padding:0 8px;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font-size:var(--fs-xs);font-weight:600;line-height:1.5;vertical-align:middle}
+@media(max-width:640px){
+  .tb-vorschlag{padding:var(--sp-3)}
+  .tb-vorschlag-aktion>.tb-knopf{flex:1 1 auto}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */

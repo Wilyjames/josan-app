@@ -300,7 +300,7 @@
     "policy:zuweisungen.konto_gueltig_sperre": "ACTE D'EXPLOITATION, pas une migration : konto_gueltig_sperre_setzen(true) (fonction de 20261111424000 ; 20261111424010 la rappelle avec false à la pose et nomme ce geste pour le passage à EIN) pose la policy RESTRICTIVE konto_gueltig_sperre (ALL, authenticated, using/check konto_gueltig()) sur chaque table RLS de public ouverte à authenticated, hors profiles. En Production : porte app_state_c15_schalter « e42_40 » scharf = true, 265 policies dans public (+1 sur storage.objects, hors manifeste), lus en lecture seule le 25.11 01:23:58Z. Le PGlite rejoue 424010 : aucune policy. Sans objet si la porte revient à AUS avec konto_gueltig_sperre_setzen(false)."
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · REMESURÉ 25.11 (manifeste de Production relu 01:16Z en lecture seule, 1094 migrations, dernière 20261124210000) : les lignes des versions posées depuis le 11.11 sont retirées, avec leurs notes (historique : git log de ce fichier). · 20261124220000 (Tagesbericht, import du classeur) : tagesbericht_import (fonction + corps), colonne tagesbericht_tage.quelle et sa contrainte ; mesuré par rejeu PGlite pas à pas sur ef19f00be8. · 20261124230000 (Tagesbericht, rappels) : table tagesbericht_erinnerungen (colonnes, contraintes, index, droits) et les fonctions tagesbericht_erinnern, tagesbericht_erinnerung_*, tagesbericht_feiertage_rp, tagesbericht_soll_tage, tagesbericht_stand, tagesbericht_tag_erfasst (fonction + corps) ; mesuré pas à pas sur ef19f00be8 ; la migration est encore en travail sur une autre branche : sa liste se remesure à la fusion (un écart neuf rougit vergleich, c'est voulu). · 20261125000000 (thema_garde) : corps de tagesbericht_stamm_schreiben (la Production garde celui de 20261124210000). · 20261113433820, 20261113433830, 20261116100000 : absentes du registre de Production, mais leur contenu y est (lu en lecture seule le 25.11 01:23Z : table sicherung_tabellen_teile et corps à l'identique du manifeste, 0 écart ; les 6 lignes de matrice de 16100000 présentes : 2 schreibmatrix, 1 ergaenzung, 3 lesematrix) : aucune ligne ici ; le registre est à rapprocher (point ouvert M8).",
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · REMESURÉ 25.11 (manifeste de Production relu 01:16Z en lecture seule, 1094 migrations, dernière 20261124210000) : les lignes des versions posées depuis le 11.11 sont retirées, avec leurs notes (historique : git log de ce fichier). · 20261124220000 (Tagesbericht, import du classeur) : tagesbericht_import (fonction + corps), colonne tagesbericht_tage.quelle et sa contrainte ; mesuré par rejeu PGlite pas à pas sur ef19f00be8. · 20261124230000 (Tagesbericht, rappels) : table tagesbericht_erinnerungen (colonnes, contraintes, index, droits) et les fonctions tagesbericht_erinnern, tagesbericht_erinnerung_*, tagesbericht_feiertage_rp, tagesbericht_soll_tage, tagesbericht_stand, tagesbericht_tag_erfasst (fonction + corps) ; mesuré pas à pas sur ef19f00be8 ; la migration est encore en travail sur une autre branche : sa liste se remesure à la fusion (un écart neuf rougit vergleich, c'est voulu). · 20261125000000 (thema_garde) : corps de tagesbericht_stamm_schreiben (la Production garde celui de 20261124210000). · 20261113433820, 20261113433830, 20261116100000 : absentes du registre de Production, mais leur contenu y est (lu en lecture seule le 25.11 01:23Z : table sicherung_tabellen_teile et corps à l'identique du manifeste, 0 écart ; les 6 lignes de matrice de 16100000 présentes : 2 schreibmatrix, 1 ergaenzung, 3 lesematrix) : aucune ligne ici ; le registre est à rapprocher (point ouvert M8). · 20261125280000 (Tagesbericht F2, Vorschlag) : colonnes tagesbericht_eintraege.herkunft (et sa contrainte) et tagesbericht_personen.vorschlag_aus, les fonctions tagesbericht_vorschlag_* et tagesbericht_herkunft_* (fonction + corps) ; mesuré par vergleich sur af8d3264e4 + F2.",
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
@@ -389,6 +389,25 @@
       "spalte:tagesbericht_loeschprotokoll.stichtag",
       "spalte:tagesbericht_loeschprotokoll.zahlen",
       "tabelle:tagesbericht_loeschprotokoll"
+    ],
+    "20261125280000": [
+      "constraint:tagesbericht_eintraege.tagesbericht_eintraege_herkunft_check",
+      "funktion:tagesbericht_herkunft_lesen(p_datum date)",
+      "funktion:tagesbericht_herkunft_setzen(p_datum date, p_thema_id uuid, p_feld text, p_wert text)",
+      "funktion:tagesbericht_vorschlag_abwahl(p_aus boolean)",
+      "funktion:tagesbericht_vorschlag_an()",
+      "funktion:tagesbericht_vorschlag_iso_tag(p text)",
+      "funktion:tagesbericht_vorschlag_konto()",
+      "funktion:tagesbericht_vorschlag_lesen(p_datum date)",
+      "koerper:tagesbericht_herkunft_lesen(p_datum date)",
+      "koerper:tagesbericht_herkunft_setzen(p_datum date, p_thema_id uuid, p_feld text, p_wert text)",
+      "koerper:tagesbericht_vorschlag_abwahl(p_aus boolean)",
+      "koerper:tagesbericht_vorschlag_an()",
+      "koerper:tagesbericht_vorschlag_iso_tag(p text)",
+      "koerper:tagesbericht_vorschlag_konto()",
+      "koerper:tagesbericht_vorschlag_lesen(p_datum date)",
+      "spalte:tagesbericht_eintraege.herkunft",
+      "spalte:tagesbericht_personen.vorschlag_aus"
     ]
   },
   "jamais": {

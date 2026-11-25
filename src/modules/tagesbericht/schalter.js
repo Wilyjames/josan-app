@@ -25,6 +25,10 @@
 //  A+2 (fiche TB.2 FICHE 2, Datenschutz) — clé propre `tagesbericht:datenschutz`, EN PLUS de la clé du module :
 //  Datenschutzhinweis (Art. 13), « Meine Daten » (Art. 15/20), « Schwärzen » (Art. 17). Aucun droit neuf, aucune vue
 //  neuve, aucun menu : les écrans d'hier se montrent tels quels tant que `tagesberichtDatenschutzAn()` est faux.
+//
+//  F2 (concept v7 §4 F2+, Vorschlag) — clé propre `tagesbericht:vorschlag`, EN PLUS de la clé du module : le panneau
+//  « Aus dem Cockpit » dans la saisie de SON jour et la marque « aus Vorschlag ». Aucun droit neuf, aucune vue, aucun
+//  menu : tant que `tagesberichtVorschlagAn()` est faux, l'éditeur est celui d'hier et rien n'est demandé au serveur.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -64,6 +68,16 @@ export const DATENSCHUTZ_SCHALTER = "tagesbericht:datenschutz";
  *  (`tagesbericht:modul` ET `tagesbericht:datenschutz`) ; sans carte, carte illisible ou lecteur en panne : faux. */
 export function tagesberichtDatenschutzAn() {
   try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
+}
+
+/** F2 (concept v7 §4 F2+) : la clé propre du Vorschlag (fiche docs/schalter/tagesbericht-vorschlag.md). */
+export const VORSCHLAG_SCHALTER = "tagesbericht:vorschlag";
+
+/** F2 : le panneau « Aus dem Cockpit » et la marque « aus Vorschlag » sont-ils allumés ? Il faut les DEUX clés
+ *  (`tagesbericht:modul` ET `tagesbericht:vorschlag`) ; sans carte, carte illisible ou lecteur en panne : faux.
+ *  F2b (compteur du profil de paie) est SUPPRIMÉ (décision du propriétaire, P2 NON) : aucune sous-clé. */
+export function tagesberichtVorschlagAn() {
+  try { return tagesberichtAn() && schalterAn(VORSCHLAG_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

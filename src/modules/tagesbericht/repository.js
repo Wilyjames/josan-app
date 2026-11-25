@@ -41,6 +41,16 @@
 //      aucun paramètre de profil n'existe, ni ici ni au serveur ;
 //    · schwaerzen({ profil, datum, thema_id, feld, version }) → Tag (version + 1) ; profil null = soi, un autre :
 //      la leitung seule (42501) ; feld "verlauf" sans thema, un texte avec thema (22023) ; 40001 tel quel.
+//
+//  F2 (concept v7 §4 F2+) — Vorschlag (20261125280000, clés tagesbericht:modul ET tagesbericht:vorschlag ; l'une absente
+//  = 42501 « Der Vorschlag ist ausgeschaltet » ; la leitung = 42501) — TOUJOURS soi, aucun paramètre de profil :
+//    · vorschlagLesen({ datum })                         → Vorschlag { datum, abgewaehlt, gesperrt, letzter_tag?, verlauf?,
+//      auftragsbuch? } (comptes seulement ; null = « nicht gelesen ») ; datum hors [heute − 7 ; heute] → 22023 ;
+//    · herkunftLesen({ datum })                          → { datum, herkunft: { <thema_id>: { feld: wert } } } ;
+//    · herkunftSetzen({ datum, thema_id, feld, wert })   → { datum, thema_id, herkunft } (wert null = retirer) ;
+//    · vorschlagAbwahl(aus)                              → { abgewaehlt } (Art. 21).
+//  Rien de ces appels n'envoie un texte du rapport : ni au serveur (les textes partent par tagSchreiben, comme hier),
+//  ni à un modèle de langue (décision du propriétaire Q7).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -223,7 +233,37 @@ export const tagesberichtRepository = Object.freeze({
     if (demoAktiv()) return demo(() => demoTagesbericht().schwaerzen(args), { schreibt: true });
     return aufruf(SCHWAERZEN_NICHT, (supabase) => supabase.rpc("tagesbericht_text_schwaerzen", args));
   },
+  /** F2 · les sources du brouillon de SOI pour `datum` (heute … heute − 7), en COMPTES seulement. Aucun profil ne se
+   *  passe : c'est toujours le compte connecté. → Vorschlag */
+  vorschlagLesen({ datum } = {}) {
+    const p_datum = datum == null ? null : String(datum);
+    if (demoAktiv()) return demo(() => demoTagesbericht().vorschlagLesen(p_datum));
+    return aufruf(VORSCHLAG_NICHT, (supabase) => supabase.rpc("tagesbericht_vorschlag_lesen", { p_datum }));
+  },
+  /** F2 · la provenance de SES champs ce jour-là. → { datum, herkunft: { <thema_id>: { feld: wert } } } */
+  herkunftLesen({ datum } = {}) {
+    const p_datum = datum == null ? null : String(datum);
+    if (demoAktiv()) return demo(() => demoTagesbericht().herkunftLesen(p_datum));
+    return aufruf(VORSCHLAG_NICHT, (supabase) => supabase.rpc("tagesbericht_herkunft_lesen", { p_datum }));
+  },
+  /** F2 · poser (ou retirer : `wert` null) la marque « aus Vorschlag » d'UN champ enregistré de son jour. Ni version
+   *  ni korrektur au serveur. → { datum, thema_id, herkunft } */
+  herkunftSetzen({ datum, thema_id, feld, wert = null } = {}) {
+    const args = { p_datum: datum == null ? null : String(datum), p_thema_id: thema_id || null,
+      p_feld: feld == null ? null : String(feld), p_wert: wert == null ? null : String(wert) };
+    if (demoAktiv()) return demo(() => demoTagesbericht().herkunftSetzen(args), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_herkunft_setzen", args));
+  },
+  /** F2 · l'opposition (DSGVO Art. 21) : `aus` vrai = plus de Vorschlag ; faux = de nouveau. → { abgewaehlt } */
+  vorschlagAbwahl(aus) {
+    const p_aus = typeof aus === "boolean" ? aus : null;
+    if (demoAktiv()) return demo(() => demoTagesbericht().vorschlagAbwahl(p_aus), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_vorschlag_abwahl", { p_aus }));
+  },
 });
+
+// ---- F2 · Vorschlag ----
+const VORSCHLAG_NICHT = "Vorschlag konnte nicht geladen werden.";
 
 // ---- A+2 · Datenschutz ----
 const HINWEIS_NICHT = "Datenschutzhinweis konnte nicht geladen werden.";

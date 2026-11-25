@@ -20,6 +20,10 @@
 //  A+2 (fiche TB.2 FICHE 2, Art. 17 — sous la clé tagesbericht:datenschutz, passée par TagEditor) : en lecture,
 //  `onSchwaerzen(feldKey)` facultatif pose un bouton « Schwärzen » sous chaque champ NON VIDE ; `geschwaerzt`
 //  ({[feldKey]: true}) rend un champ vidé à l'instant « — geschwärzt — ». Les deux absents : le rendu d'hier.
+//
+//  F2 (Vorschlag, sous la clé tagesbericht:vorschlag, passée par TagEditor) : `herkunft` ({[feldKey]: wert}) pose la
+//  pastille « aus Vorschlag » à côté du label d'un champ NON VIDE repris d'un Vorschlag (saisie seulement ; jamais en
+//  lecture : la leitung ne voit pas la marque). Absent : le rendu d'hier.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
@@ -40,7 +44,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false }) {
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null }) {
+  onSchwaerzen, geschwaerzt = null, herkunft = null }) {
   const eigen = useId();
   const basis = (idPraefix || "tb-thema-" + eigen) + "-" + String((thema && thema.id) || nr);
   const titelId = basis + "-titel";
@@ -79,6 +83,12 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
         return (
           <div key={f.key} className="tb-feld">
             <label className="tb-feld-label" htmlFor={feldId}>{tt(f.label)}</label>
+            {herkunft && herkunft[f.key] && wert.trim() !== "" ? (
+              <span className="tb-herkunft" data-anker={"tagesbericht.herkunft." + f.key}
+                title={herkunft[f.key] === "vorschlag_bearbeitet" ? tt("aus Vorschlag, bearbeitet") : undefined}>
+                {tt("aus Vorschlag")}
+              </span>
+            ) : null}
             <span id={hinweisId} className="tb-hinweis">{tt(f.hinweis)}</span>
             <SchreibFeld
               id={feldId}
