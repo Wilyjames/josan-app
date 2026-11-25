@@ -26,7 +26,7 @@ Entscheid §0 Q5 des Inhabers: Aufbewahrung „Ende des Jahres + 3 Jahre“ mit 
 
 ## AN (`"an"`)
 
-- Der echte Lauf (`p_ausfuehren => true`) sperrt die drei Tabellen der geschlossenen Liste (`tagesbericht_eintraege`, `tagesbericht_tage`, `tagesbericht_erinnerungen`; SHARE ROW EXCLUSIVE bis zum Ende der Transaktion), zählt VORHER, löscht jeden Tag mit `datum < grenze` (mit seinen Einträgen, auch archiviert) und jede Erinnerung mit `tag < grenze`, zählt NACHHER. `grenze = 01.01.(Jahr(Stichtag) − 3)`: ein Tag des Jahres J bleibt bis 31.12.(J+3).
+- Der echte Lauf (`p_ausfuehren => true`) sperrt die **16 Tabellen** der geschlossenen Liste (Stand `20261125370000`, siehe „Geschlossene Liste — 16 Tabellen“ unten; SHARE ROW EXCLUSIVE bis zum Ende der Transaktion), zählt VORHER, löscht in der dort genannten Reihenfolge alles, was vor der Grenze fällig ist, zählt NACHHER. `grenze = 01.01.(Jahr(Stichtag) − 3)`: ein Tag des Jahres J bleibt bis 31.12.(J+3). (Bis `20261125110000` waren es drei Tabellen: `tagesbericht_eintraege`, `tagesbericht_tage`, `tagesbericht_erinnerungen`.)
 - `vorher − geloescht = nachher` und `geloescht = faellig`, sonst `P0001` und **alles** zurück (nichts gelöscht, kein Protokoll). Wiederholbar: ein zweiter Lauf löscht 0.
 - Nie die Stammdaten, `event_log`, `app_state`, Lohn, Zeit, Urlaub, Abwesenheit. Kein neues Recht.
 
@@ -65,3 +65,38 @@ update public.app_config set value = value || '{"tagesbericht:aufbewahrung_loesc
 
 - Wirkung: sofort am Server (nächster Aufruf).
 - **Keine Daten werden entfernt**: das Löschprotokoll bleibt. Was nach Ablauf gelöscht wurde, kommt nicht zurück (das ist der Zweck).
+
+## Geschlossene Liste — 16 Tabellen (Stand `20261125370000`)
+
+Letzter Schreiber von `tagesbericht_aufbewahrung_purgen`: `20261125110000` (A+1b, 3 Tabellen) → A+3 `20261125310000` (12) → D4 `20261125320000` (13) → E4-Purge `20261125360000` (15) → G1-Purge `20261125370000` (**16**). Gleicher Schlüssel, gleiche Frist, Probelauf als Standard, gleiche Zählung (`vorher − geloescht = nachher`, im echten Lauf `geloescht = faellig`, sonst `P0001` und alles zurück). Das Protokoll zählt die 16 Tabellen (nur Zahlen).
+
+Reihenfolge der DELETE (= Reihenfolge, die die Fremdschlüssel verlangen; jede Zeile nennt, wann sie fällig ist):
+
+1. `tagesbericht_eintraege` — Einträge eines Tages mit `datum < grenze` (auch archiviert).
+2. `tagesbericht_tage` — `datum < grenze`.
+3. `tagesbericht_erinnerungen` — `tag < grenze`.
+4. `tagesbericht_rueckmeldungen` — `datum < grenze`.
+5. `tagesbericht_faden_gelesen` — `datum < grenze`.
+6. `tagesbericht_gf_punkte` — `datum < grenze`.
+7. `tagesbericht_weitergaben` — `datum < grenze`.
+8. `tagesbericht_ziel_messpunkte` — `datum < grenze`, oder ihr Ziel ist fällig.
+9. `tagesbericht_ziel_schritte` — ihr Ziel ist fällig.
+10. `tagesbericht_zielgespraech_ziele` — die Verknüpfungen eines fälligen Zielgesprächs (vor den Gesprächen und vor den Zielen).
+11. `tagesbericht_zielgespraeche` — `datum < grenze`.
+12. `tagesbericht_auftrag_empfang` — `datum < grenze` (Tag der Quittung). Der Auftrag selbst (`tagesbericht_auftraege`) bleibt.
+13. `tagesbericht_ziele` — fällig, siehe die Regel unten.
+14. `tagesbericht_absagen` („Kann nicht vertreten“) — `datum < grenze`.
+15. `tagesbericht_uebergaben` — der letzte Tag ihres Fensters (`bis`, sonst der Tag der Archivierung des Fensters) liegt vor der Grenze; vor `tagesbericht_fenster` gelöscht (Fremdschlüssel ohne ON DELETE).
+16. `tagesbericht_fenster` — `bis < grenze`.
+
+**Regel Zielgespräch / Ziel (E4, `20261125360000`):** Ein Zielgespräch ist fällig, wenn `datum < grenze` (der Tag des Gesprächs; auch Vorbereitung, Protokoll und Stellungnahme gehen mit ihm). Ein Ziel ist fällig, wenn `bis < grenze` — **außer** es wird von einem bleibenden Eintrag (`ziel_id`), von einem bleibenden Ziel (`folgt_auf`) oder von einem **bleibenden Zielgespräch** zitiert: dann bleibt es, und mit ihm seine ganze Kette `folgt_auf` (rekursiv), seine Meilensteine und die Verknüpfung des bleibenden Gesprächs. Nichts wird umgeschrieben, um ein Ziel freizugeben; der Lauf hebt nie `23503`.
+
+Nie in der Liste: Stammdaten (Funktionen, Themen, Zuordnungen, Personen, Signale, Einstellungen, `tagesbericht_funktion_abteilungen`), `tagesbericht_lernentscheide` (ohne Person), das Löschprotokoll, `tagesbericht_auftraege` (siehe R-c), Lohn, Zeit, Urlaub, Abwesenheiten der Personalabteilung, `event_log`, `app_state`.
+
+### Offene Entscheidungen der Inhaberin (vor dem ersten echten Lauf, der sie berührt)
+
+- **R3 — Kette `folgt_auf`.** Ein fälliges Ziel, das ein bleibendes Ziel (oder seit `20261125360000` ein bleibendes Zielgespräch) zitiert, bleibt mit seiner ganzen Kette `folgt_auf` — ohne Obergrenze. Eine lange Kette hält also Ziele weit über J+3 hinaus. Ob die Kette gekürzt (z. B. `folgt_auf` auf null) oder so behalten wird, entscheidet die Inhaberin; bis dahin gilt „bleibt“.
+- **R4 — Fenster „bis auf Weiteres“.** Ein Abwesenheitsfenster ohne `bis` wird **nie** gelöscht (`bis < grenze` ist für null nie wahr), solange es offen ist; seine Übergabe-Notizen erst, wenn es archiviert ist. Ob ein seit Jahren offenes Fenster eine eigene Frist bekommt, entscheidet die Inhaberin.
+- **R-c — `tagesbericht_auftraege.erstellt_von`.** Die Kennung des Leitungskontos, das den Auftrag angelegt hat, wird geschrieben (`20261125260000`), nie gelesen, nicht in der Auskunft der Leitung ausgegeben und — weil `tagesbericht_auftraege` nie gelöscht wird (ihre id ist die der Aufgabe in `state:koordination`) — **ohne Frist** behalten. Drei Wege zur Wahl: (1) G1 schreibt `erstellt_von` nicht mehr; (2) der Löschlauf setzt es für `erstellt_am < grenze` auf null (ein UPDATE, außerhalb der DELETE-Ausnahme, eigene Durchsicht k97p); (3) behalten, mit schriftlichem Zweck hier und einer Zeile in der Auskunft der Leitung. Das Löschen der Zeile selbst ist ausgeschlossen. Zu entscheiden vor dem ersten echten Lauf mit einem Stichtag ab dem 01.01.2030.
+
+**Zusammenführung bei der Integration:** Diese Fassung wurde auf `ersatz/tb-purge-e4-g1` geschrieben, das die Abschnitte A+3 (`claude/pensive-fermat-3zt4wa`) und D4 (Fiche `tagesbericht-uebergabe.md`, `m3/tb-d4-uebergabe-r1b`) nicht trägt; der Integrator führt sie mit diesem Abschnitt zusammen (dieser ersetzt die Aufzählung von A+3 mit „12 Tabellen“).
