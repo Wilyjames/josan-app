@@ -353,10 +353,21 @@ describe("④ l'écran « Tagesbericht · Stand »", () => {
     expect(html).toContain('<time dateTime="2026-11-19">Do 19.11.</time>');
     expect(html).toContain("Dora Dietz");
     expect(html).toContain("Zuletzt erfasst: Fr 20.11.2026");
-    expect(html).toContain("Zuletzt erinnert: 24.11.2026, 09:15");
+    expect(html).toContain("Zuletzt erinnert: Di 24.11.2026");
     expect(html).toContain("Zuletzt erinnert: noch nie");
     expect(html).toMatch(/class="tb-stand-person tb-stand-person--ok"[^>]*data-profil="p-carl"/);
     expect(html).toContain("23.11.2026 – 24.11.2026 · offen zählt bis gestern");
+  });
+
+  it("C1 (FIX5) : « Zuletzt erinnert » = le jour de Berlin seul (comme « Zuletzt erfasst ») — aucune heure nulle part dans le DOM du Stand", () => {
+    // 23:30 UTC le 24 = le 25 à Berlin : c'est le jour de Berlin qui s'affiche, jamais l'heure
+    const spaet = { ...STAND, personen: STAND.personen.map((p) => (p.profil_id === "p-bert" ? { ...p, letzte_erinnerung: "2026-11-24T23:30:00.000Z" } : p)) };
+    expect(renderToStaticMarkup(ansicht({ stand: spaet }))).toContain("Zuletzt erinnert: Mi 25.11.2026");
+    const meldung = { profil_id: "p-dora", fehler: true, text: "x", nachtragen: { id: "e1", kanal: "fehlgeschlagen" } };
+    for (const props of [{}, { stand: spaet }, { vorschau: "p-dora" }, { meldung }, { laedt: true }, { bandAn: true }]) {
+      const html = renderToStaticMarkup(ansicht(props));
+      expect(html, JSON.stringify(props)).not.toMatch(/\d{1,2}:\d{2}/);
+    }
   });
 
   it("« Erinnern » : un tb-knopf (44 px), grisé avec sa raison quand rappelé aujourd'hui ou soi-même", () => {

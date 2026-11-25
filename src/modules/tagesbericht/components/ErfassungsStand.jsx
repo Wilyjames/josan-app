@@ -23,7 +23,7 @@
 /* eslint-disable react-refresh/only-export-components -- les raisons, les noms et l'envoi sont exportés pour le banc erfassungs-stand */
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { heuteIso, berlinZeit } from "../../../lib/dates.js";
+import { heuteIso, berlinTag } from "../../../lib/dates.js";
 import { kontoAktuell } from "../../../lib/storage.js";
 import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
@@ -59,6 +59,8 @@ export async function erinnerungSenden({ zeile, erinnern, absender }) {
 }
 
 const datumLang = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
+/** « Fr 20.11.2026 » : le jour (AAAA-MM-JJ) au format de « Zuletzt erfasst » — jamais une heure. */
+const tagMitJahr = (tag) => (tag ? `${tagKurz(tag)}${String(tag).slice(0, 4)}` : "");
 
 function PersonZeile({ zeile, ich, offenVorschau, onVorschau, onSenden, onAbbrechen, laeuft, meldung }) {
   const grund = sperrGrund(zeile, ich);
@@ -76,9 +78,9 @@ function PersonZeile({ zeile, ich, offenVorschau, onVorschau, onSenden, onAbbrec
         </ul>
       )}
       <p className="tb-stand-meta">
-        <span>{tt("Zuletzt erfasst")}: {zeile.letzter_tag ? `${tagKurz(zeile.letzter_tag)}${zeile.letzter_tag.slice(0, 4)}` : tt("noch nichts")}</span>
+        <span>{tt("Zuletzt erfasst")}: {zeile.letzter_tag ? tagMitJahr(zeile.letzter_tag) : tt("noch nichts")}</span>
         {" · "}
-        <span>{tt("Zuletzt erinnert")}: {zeile.letzte_erinnerung ? berlinZeit(zeile.letzte_erinnerung) : tt("noch nie")}</span>
+        <span>{tt("Zuletzt erinnert")}: {zeile.letzte_erinnerung ? (tagMitJahr(berlinTag(zeile.letzte_erinnerung)) || tt("noch nie")) : tt("noch nie")}</span>
       </p>
       {offen && !offenVorschau && (
         <div className="tb-stand-aktion">
