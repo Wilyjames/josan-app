@@ -43,7 +43,7 @@ const F2A = "20261125350000_tagesbericht_auskunft_vorschlag.sql";
 const KETTE = {
   d1: ["20261125200000_tagesbericht_vertretung.sql", "9cb200f70358"],
   b: ["20261125220000_tagesbericht_dialog.sql", "13c71ade897f"],
-  e: ["20261125240000_tagesbericht_ziele.sql", "30f836685707"],
+  e: ["20261125240000_tagesbericht_ziele.sql", "b37181f38df9"],
   e4: ["20261125300000_tagesbericht_zielgespraech.sql", "c84245982f93"],
   a3: ["20261125310000_tagesbericht_dsgvo_etapes.sql", "b9758599b121"],
   d4: ["20261125320000_tagesbericht_uebergabe.sql", "54c673115e4d"],
@@ -139,7 +139,11 @@ async function daten() {
 
 beforeAll(async () => {
   for (const f of [M360, M370]) expect(migrationsListe()).toContain(f);
-  db = await weltAufbauen({ ohne: [...DAVOR, LERNEN, G1, G1A, F2A, M360, M370, "20261125380000_tagesbericht_auskunft_zielgespraech.sql"] });   // E4-Auskunft (380000 exige E4, une fixture) : hors de ce monde
+  // intégration TB.2 : la chaîne (D1, B, E, A+3, D4, F2, E4) est aussi dans supabase/migrations ; hors du monde, rejouée
+  // depuis les fixtures (même md5, ⓪) ; les autres étapes du module ne sont pas l'objet de ce banc (comme auftrag-auskunft)
+  const OHNE = [...DAVOR, LERNEN, G1, G1A, F2A, M360, M370, "20261125380000_tagesbericht_auskunft_zielgespraech.sql"];   // E4-Auskunft (380000 exige E4, une fixture) : hors de ce monde
+  const DEPOT = migrationsListe().filter((f) => /_tagesbericht_/.test(f) && !OHNE.includes(f));
+  db = await weltAufbauen({ ohne: [...OHNE, ...DEPOT] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -187,10 +191,10 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("Tagesbericht · purge Q5 · E4 Zielgespräche (360000) et G1 Auftrag-Empfang (370000)", () => {
-  it("⓪ les fixtures sont la vraie chaîne (md5 épinglés) ; jamais dans supabase/migrations", () => {
+  it("⓪ les fixtures sont la vraie chaîne (md5 épinglés) ; une fois intégrée dans supabase/migrations, le même fichier", () => {
     for (const [f, m] of Object.values(KETTE)) {
       expect(md5(lies(path.join(FIX, f))).slice(0, 12), f).toBe(m);
-      expect(migrationsListe(), f).not.toContain(f);
+      if (migrationsListe().includes(f)) expect(md5(lies(path.join(process.cwd(), "supabase", "migrations", f))).slice(0, 12), f + " (dépôt)").toBe(m);   // intégration TB.2
     }
   });
 

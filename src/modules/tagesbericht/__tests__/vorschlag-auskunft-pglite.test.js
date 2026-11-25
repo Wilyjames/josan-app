@@ -35,7 +35,7 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
 const LERNEN = "20261125230000_tagesbericht_lernen.sql";
 /** La vraie chaîne, en fixtures, md5 épinglés : D1, B, E, A+3, D4 r1b, F2 r1 (68c7fdc1b6). */
 const KETTE = [["20261125200000_tagesbericht_vertretung.sql", "9cb200f70358"], ["20261125220000_tagesbericht_dialog.sql", "13c71ade897f"],
-  ["20261125240000_tagesbericht_ziele.sql", "30f836685707"], ["20261125310000_tagesbericht_dsgvo_etapes.sql", "b9758599b121"],
+  ["20261125240000_tagesbericht_ziele.sql", "b37181f38df9"], ["20261125310000_tagesbericht_dsgvo_etapes.sql", "b9758599b121"],
   ["20261125320000_tagesbericht_uebergabe.sql", "54c673115e4d"], ["20261125280000_tagesbericht_vorschlag.sql", "9e0b099abc50"]];
 
 const uid = (i) => `00000000-0000-4000-8000-0000112535${String(i).padStart(2, "0")}`;
@@ -90,7 +90,11 @@ const zaehler = async () => ({
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   expect(migrationsListe()).toContain(G1A);
-  db = await weltAufbauen({ ohne: [...DAVOR, LERNEN, G1, G1A, MIG, "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql", "20261125380000_tagesbericht_auskunft_zielgespraech.sql"] });
+  // intégration TB.2 : la chaîne (D1, B, E, A+3, D4, F2, E4) est aussi dans supabase/migrations ; hors du monde, rejouée
+  // depuis les fixtures (même md5, ⓪) ; les autres étapes du module ne sont pas l'objet de ce banc (comme auftrag-auskunft)
+  const OHNE = [...DAVOR, LERNEN, G1, G1A, MIG, "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql", "20261125380000_tagesbericht_auskunft_zielgespraech.sql"];
+  const DEPOT = migrationsListe().filter((f) => /_tagesbericht_/.test(f) && !OHNE.includes(f));
+  db = await weltAufbauen({ ohne: [...OHNE, ...DEPOT] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -155,10 +159,10 @@ describe("Tagesbericht · F2 · vorschlag_aus et herkunft dans l'Auskunft (20261
     expect(nachOhneG1a).toEqual(vorProsrc);
     expect(g1Prosrc).not.toBe(vorProsrc.m);
   });
-  it("⓪ les fixtures sont la vraie chaîne (md5 épinglés) ; jamais dans supabase/migrations", () => {
+  it("⓪ les fixtures sont la vraie chaîne (md5 épinglés) ; une fois intégrée dans supabase/migrations, le même fichier", () => {
     for (const [f, m] of KETTE) {
       expect(md5(lies(path.join(FIX, f))).slice(0, 12), f).toBe(m);
-      expect(migrationsListe(), f).not.toContain(f);
+      if (migrationsListe().includes(f)) expect(md5(lies(path.join(process.cwd(), "supabase", "migrations", f))).slice(0, 12), f + " (dépôt)").toBe(m);   // intégration TB.2
     }
   });
 
