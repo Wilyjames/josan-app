@@ -231,8 +231,8 @@ describe("④ l'éditeur HinweisAngaben (rendu réel)", async () => {
     expect(t).toContain("Die Datenschutz-Information wird erst angezeigt, wenn alle Angaben vollständig sind und der Datenschutzhinweis eingeschaltet ist.");
     expect(t, "aucun nom technique de clé à l'écran").not.toMatch(/tagesbericht:|read_from/);
     expect(t).toContain("Fassung 1");
-    expect((h.match(/<input /g) || []).length).toBe(6);
     expect(h).toContain('type="date"');
+    expect((h.match(/<input /g) || []).length).toBe(6);
     expect(h).toContain('min="2026-01-01"');
     expect(h).toContain(`max="${HEUTE}"`);
     expect(h).toContain('class="tb-angaben-stand tb-angaben-stand--offen"');

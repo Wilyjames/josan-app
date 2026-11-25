@@ -9,6 +9,7 @@
 //  L'Administrator lit (aucun bouton : le serveur refuse de toute façon). Aucune note, aucune échelle, aucun
 //  classement, aucun lien avec une rémunération.
 // ============================================================
+import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -40,7 +41,7 @@ function Planen({ profil, heute, schreiben }) {
     <div className="tb-ziel-form">
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-d"}>{tt("Datum des Zielgesprächs")}</label>
-        <input id={basis + "-d"} className="tb-ziel-eingabe" type="date" min={g.min || undefined} max={g.max || undefined} value={datum} onChange={(e) => setDatum(e.target.value)} />
+        <DatumFeld id={basis + "-d"} className="tb-ziel-eingabe" min={g.min || undefined} max={g.max || undefined} value={datum} onChange={(e) => setDatum(e.target.value)} />
       </div>
       <button type="button" className="tb-knopf tb-knopf-prim"
         onClick={async () => setM(meldungAus(await schreiben({ art: "planen", id: neueId(), profil_id: profil, datum })))}>
@@ -117,7 +118,7 @@ function ProtokollEditor({ g, heute, ziele, schreiben }) {
             </div>
             <div className="tb-feld">
               <label className="tb-feld-label" htmlFor={`${basis}-ub${i}`}>{tt("Bis (freiwillig)")}</label>
-              <input id={`${basis}-ub${i}`} className="tb-ziel-eingabe" type="date" value={e.bis || ""} onChange={setze(setUs, i, "bis")} />
+              <DatumFeld id={`${basis}-ub${i}`} className="tb-ziel-eingabe" value={e.bis || ""} onChange={setze(setUs, i, "bis")} />
             </div>
             <button type="button" className="tb-knopf" onClick={weg(setUs, i)}>{tt("Entfernen")}</button>
           </div>
@@ -140,7 +141,7 @@ function ProtokollEditor({ g, heute, ziele, schreiben }) {
             </div>
             <div className="tb-feld">
               <label className="tb-feld-label" htmlFor={`${basis}-eb${i}`}>{tt("Bis")}</label>
-              <input id={`${basis}-eb${i}`} className="tb-ziel-eingabe" type="date" min={ezG.min || undefined} max={ezG.max || undefined} value={e.bis || ""} onChange={setze(setEz, i, "bis")} />
+              <DatumFeld id={`${basis}-eb${i}`} className="tb-ziel-eingabe" min={ezG.min || undefined} max={ezG.max || undefined} value={e.bis || ""} onChange={setze(setEz, i, "bis")} />
             </div>
             <div className="tb-feld">
               <label className="tb-feld-label" htmlFor={`${basis}-ed${i}`}>{tt("Beschreibung")}</label>
@@ -190,7 +191,7 @@ export function GespraechKarte({ g, heute, ziele, titel, schreiben }) {
       {offen && g.eigen_gf ? (
         <div className="tb-zg-aktionen">
           <label className="tb-feld-label" htmlFor={basis + "-d"}>{tt("Neues Datum")}</label>
-          <input id={basis + "-d"} className="tb-ziel-eingabe" type="date" min={pg.min || undefined} max={pg.max || undefined} value={datum} onChange={(e) => setDatum(e.target.value)} />
+          <DatumFeld id={basis + "-d"} className="tb-ziel-eingabe" min={pg.min || undefined} max={pg.max || undefined} value={datum} onChange={(e) => setDatum(e.target.value)} />
           <button type="button" className="tb-knopf" onClick={async () => setM(meldungAus(await schreiben({ art: "verschieben", id: g.id, version: g.version, datum })))}>{tt("Verschieben")}</button>
           <button type="button" className="tb-knopf" onClick={async () => setM(meldungAus(await schreiben({ art: "absagen", id: g.id, version: g.version })))}>{tt("Absagen")}</button>
         </div>

@@ -25,6 +25,7 @@
 //  Aucun bouton n'est désactivé hors de l'aller-retour (laeuft, S38). Aucun en-tête tb-kopf (seule la bande du
 //  Ressort porte le titre) : un h3 de section. Texte nu, jamais de HTML ; aucune donnée réelle dans le code.
 // ============================================================
+import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -91,7 +92,7 @@ function AngabenFormular({ angaben, heute, laeuft, onSpeichern, basis }) {
           <span className="tb-feld-label">{tt(f.label)}</span>
           {/* r2 : sous le champ de la signature, en clair : elle reste celle de la GF (aria-describedby ci-dessous) */}
           {f.art === "datum" ? (
-            <input type="date" className="tb-feld-text" name={f.key} value={entwurf[f.key]} min={FREIGABE_AB} max={heute}
+            <DatumFeld className="tb-feld-text" name={f.key} value={entwurf[f.key]} min={FREIGABE_AB} max={heute}
               onChange={setze(f.key)} />
           ) : (
             <input type="text" className="tb-feld-text" name={f.key} value={entwurf[f.key]} maxLength={f.max}

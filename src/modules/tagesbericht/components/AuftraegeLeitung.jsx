@@ -9,6 +9,7 @@
 //   · la liste : chaque Auftrag, son état, et sa réception (rôle et date).
 //  Prüfen, Unzureichend, Zurückziehen : dans Meine Aufgaben / Koordination (le cycle existant du todo).
 // ============================================================
+import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native
@@ -154,7 +155,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
         <div className="tb-auftrag-frist">
           <label className="tb-feld">
             <span className="tb-feld-label">{tt("Frist · Tag")}</span>
-            <input className="tb-feld-text" type="date" name="frist-tag" min={heute} value={form.datum} onChange={(e) => setze("datum", e.target.value)} />
+            <DatumFeld className="tb-feld-text" name="frist-tag" min={heute} value={form.datum} onChange={(e) => setze("datum", e.target.value)} />
           </label>
           <label className="tb-feld">
             <span className="tb-feld-label">{tt("Frist · Uhrzeit")}</span>
