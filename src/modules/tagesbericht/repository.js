@@ -29,6 +29,9 @@
 //      la geste serveur existante dispo_nachricht_senden, avec sa cloche) ; ③ tagesbericht_erinnerung_kanal note
 //      le canal réel : "team", ou "fehlgeschlagen" (la ligne est archivée : le rappel peut repartir).
 //      Rend { id, text, kanal } ou { fehler, code } (et `id`, `kanal` quand le Team a échoué).
+//      FIX5 (C2) : le canal se tente deux fois (un second essai). Team en échec ET canal manqué deux fois : la
+//      ligne resterait « ausstehend » et bloquerait le jour → { fehler: VERMERK_NICHT…, id, kanal, vermerkFehlt }
+//      et l'écran offre « Erneut versuchen » = erinnerungVermerken({ id, kanal }) avec l'issue de l'envoi.
 //
 //  A+2 (fiche TB.2 FICHE 2) — Datenschutz (20261125100000, clés tagesbericht:modul ET tagesbericht:datenschutz ;
 //  l'une absente = 42501 « Datenschutz-Funktionen sind ausgeschaltet ») :
@@ -174,17 +177,23 @@ export const tagesberichtRepository = Object.freeze({
       kanal = "fehlgeschlagen";
       teamFehler = e;
     }
-    const k = demoAn
-      ? await demo(() => demoTagesbericht().erinnerungKanal({ id: r.id, kanal }))
-      : await aufruf(ERINNERT_NICHT, (supabase) => supabase.rpc("tagesbericht_erinnerung_kanal", { p_id: r.id, p_kanal: kanal }));
+    const k = await kanalVermerken(demoAn, r.id, kanal);
     if (teamFehler) {
       const grund = teamFehler && typeof teamFehler.message === "string" && teamFehler.message.trim() ? teamFehler.message.trim() : "";
+      // FIX5 (C2) : canal manqué deux fois — la ligne reste « ausstehend » (le jour est bloqué) : le dire, et garder
+      // de quoi vermerker plus tard (« Erneut versuchen »)
+      if (istFehler(k)) return { fehler: VERMERK_NICHT + (grund ? ` (${grund})` : ""), code: null, id: r.id, kanal, vermerkFehlt: true };
       return { fehler: TEAM_NICHT + (grund ? ` (${grund})` : ""), code: null, id: r.id, kanal };
     }
     // le message est parti : un vermerk manqué n'en fait pas un échec (la ligne reste « ausstehend » et compte
     // pour le jour — personne ne rappelle deux fois) ; l'écran dit « gesendet »
     if (istFehler(k)) return { id: r.id, text: r.text, kanal, vermerkFehlt: true };
     return { id: r.id, text: r.text, kanal };
+  },
+  /** FIX5 (C2) · « Erneut versuchen » : vermerker le canal d'un rappel déjà écrit, avec l'issue de l'envoi
+   *  ("team" | "fehlgeschlagen"), un second essai compris. → { id, kanal } | { fehler, code } */
+  erinnerungVermerken({ id, kanal } = {}) {
+    return kanalVermerken(demoAktiv(), id, kanal);
   },
   /** A+2 · le Datenschutzhinweis : la Fassung en vigueur et celle que la personne a confirmée. → Hinweis */
   hinweisLesen() {
@@ -225,6 +234,20 @@ const SCHWAERZEN_NICHT = "Nicht geschwärzt — bitte erneut versuchen.";
 const STAND_NICHT = "Tagesbericht-Stand konnte nicht geladen werden.";
 const ERINNERT_NICHT = "Erinnerung nicht gesendet — bitte erneut versuchen.";
 export const TEAM_NICHT = "Über Team nicht gesendet — bitte erneut versuchen.";
+/** FIX5 (C2) : Team en échec ET le canal non vermerké après deux essais — la ligne bloque encore le jour. */
+export const VERMERK_NICHT = "Über Team nicht gesendet, und der Fehlschlag ist noch nicht vermerkt — bis dahin gilt „Heute schon erinnert“. Bitte „Erneut versuchen“.";
+/** Le canal d'un rappel : deux essais (un second essai après un échec). */
+const KANAL_VERSUCHE = 2;
+async function kanalVermerken(demoAn, id, kanal) {
+  let k = null;
+  for (let i = 0; i < KANAL_VERSUCHE; i += 1) {
+    k = demoAn
+      ? await demo(() => demoTagesbericht().erinnerungKanal({ id, kanal }))
+      : await aufruf(ERINNERT_NICHT, (supabase) => supabase.rpc("tagesbericht_erinnerung_kanal", { p_id: id, p_kanal: kanal }));
+    if (!istFehler(k)) return k;
+  }
+  return k;
+}
 /** L'identifiant du message dans le Team : le même rappel envoyé deux fois = un seul message (la maison dédoublonne). */
 export const TEAM_ID_PREFIX = "tb-erinnerung-";
 /** Le lien du message : il ouvre « Mein Tagesbericht » chez la personne. */

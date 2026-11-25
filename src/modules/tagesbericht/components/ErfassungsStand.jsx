@@ -14,6 +14,8 @@
 //    · « Erinnern » (≥ 44 px) ouvre l'aperçu du message, puis « Über Team senden » : un message direct du
 //      Dispo-Team au nom de l'expéditeur (repository.erinnern). Grisé, avec sa raison, quand la personne a
 //      déjà été rappelée aujourd'hui (par qui que ce soit) ou quand c'est soi-même.
+//    · FIX5 (C2) : Team en échec ET canal non vermerké (deux essais) → le message et « Erneut versuchen », qui
+//      vermerke le canal avec l'issue de l'envoi (sans quoi la ligne « ausstehend » bloque le jour).
 //  Données : hooks.js (useStand, useErinnern) ; noms : dispoKontenLesen (lecture seule), comme TagesberichteTeam.
 //  EN-TÊTE : comme les autres vues du module, l'écran s'annonce à la bande du Ressort (useModulBandMelden) ;
 //  quand elle le porte, il ne rend pas sa ligne de titre. Monté comme onglet « Stand » de TagesberichteTeam (A7),
@@ -28,7 +30,7 @@ import { kontoAktuell } from "../../../lib/storage.js";
 import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { useStand, useErinnern } from "../hooks.js";
-import { istFehler } from "../repository.js";
+import { istFehler, TEAM_NICHT } from "../repository.js";
 import { STAND_ANSICHT } from "../schalter.js";
 import { STAND_ZEITRAEUME, erinnerungText, offenText, standListe, tagKurz, zeitraumFuer } from "../erinnerung.js";
 
@@ -51,18 +53,35 @@ export function sperrGrund(zeile, ich) {
   return null;
 }
 
-/** L'envoi d'un rappel (sans React) : rend la ligne d'état à montrer sous la personne. */
+/** L'envoi d'un rappel (sans React) : rend la ligne d'état à montrer sous la personne.
+ *  FIX5 (C2) : canal non vermerké après un Team en échec → `nachtragen: { id, kanal }` (« Erneut versuchen »). */
 export async function erinnerungSenden({ zeile, erinnern, absender }) {
   const r = await erinnern({ profil: zeile.profil_id, email: zeile.email, tage: zeile.offen, absender });
-  if (istFehler(r)) return { profil_id: zeile.profil_id, fehler: true, text: r.fehler };
+  if (istFehler(r)) {
+    const m = { profil_id: zeile.profil_id, fehler: true, text: r.fehler };
+    if (r.vermerkFehlt && r.id && r.kanal) m.nachtragen = { id: r.id, kanal: r.kanal };
+    return m;
+  }
   return { profil_id: zeile.profil_id, fehler: false, text: GESENDET };
+}
+
+/** FIX5 (C2) · « Erneut versuchen » (sans React) : vermerker le canal avec l'issue de l'envoi.
+ *  Réussi → la ligne d'état de l'envoi (Team en échec : TEAM_NICHT, le rappel peut repartir) ; encore manqué → la même. */
+export async function vermerkNachtragen({ meldung, vermerken }) {
+  const n = meldung && meldung.nachtragen;
+  if (!n) return meldung;
+  const k = await vermerken({ id: n.id, kanal: n.kanal });
+  if (istFehler(k)) return meldung;
+  return n.kanal === "team"
+    ? { profil_id: meldung.profil_id, fehler: false, text: GESENDET }
+    : { profil_id: meldung.profil_id, fehler: true, text: TEAM_NICHT };
 }
 
 const datumLang = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
 /** « Fr 20.11.2026 » : le jour (AAAA-MM-JJ) au format de « Zuletzt erfasst » — jamais une heure. */
 const tagMitJahr = (tag) => (tag ? `${tagKurz(tag)}${String(tag).slice(0, 4)}` : "");
 
-function PersonZeile({ zeile, ich, offenVorschau, onVorschau, onSenden, onAbbrechen, laeuft, meldung }) {
+function PersonZeile({ zeile, ich, offenVorschau, onVorschau, onSenden, onAbbrechen, onNachtragen, laeuft, meldung }) {
   const grund = sperrGrund(zeile, ich);
   const grundId = `tb-stand-grund-${zeile.profil_id}`;
   const offen = zeile.offen.length > 0;
@@ -106,6 +125,13 @@ function PersonZeile({ zeile, ich, offenVorschau, onVorschau, onSenden, onAbbrec
       {meldung && meldung.profil_id === zeile.profil_id && (
         <p className={meldung.fehler ? "tb-stand-meldung tb-fehler" : "tb-stand-meldung tb-gespeichert"} role={meldung.fehler ? "alert" : "status"}>{tt(meldung.text)}</p>
       )}
+      {meldung && meldung.profil_id === zeile.profil_id && meldung.nachtragen && (
+        <div className="tb-stand-aktion">
+          <button type="button" className="tb-knopf" data-aktion="vermerk-erneut" disabled={laeuft} onClick={() => onNachtragen(meldung)}>
+            {tt("Erneut versuchen")}
+          </button>
+        </div>
+      )}
     </li>
   );
 }
@@ -124,10 +150,10 @@ function Gruppe({ id, titel, zeilen, ...rest }) {
 
 /** L'écran, sans données ni effet (bancs) : tout arrive par les props. */
 export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand = null, laedt = false, fehler = null, namen = {},
-  ich = null, vorschau = null, onVorschau = () => {}, onSenden = () => {}, onAbbrechen = () => {}, laeuft = false, meldung = null, bandAn = false }) {
+  ich = null, vorschau = null, onVorschau = () => {}, onSenden = () => {}, onAbbrechen = () => {}, onNachtragen = () => {}, laeuft = false, meldung = null, bandAn = false }) {
   const { verzug, aktuell } = standListe(stand, namen);   // pur et bon marché : aucun hook ici (l'écran se rend aussi hors React aux bancs)
   const leer = !laedt && !fehler && stand && !verzug.length && !aktuell.length;
-  const zeilenProps = { ich, vorschau, onVorschau, onSenden, onAbbrechen, laeuft, meldung };
+  const zeilenProps = { ich, vorschau, onVorschau, onSenden, onAbbrechen, onNachtragen, laeuft, meldung };
   return (
     <div className="tb-modul tb-stand" data-anker="tagesbericht.stand">
       {!bandAn && (
@@ -173,7 +199,7 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
 
   const p = zeitraumFuer(art, heute) || { von: heute, bis: heute };
   const { stand, laedt, fehler } = useStand(p.von, p.bis);
-  const { erinnern, laeuft } = useErinnern();
+  const { erinnern, vermerken, laeuft } = useErinnern();
   const namen = useMemo(() => namenAusKonten(konten), [konten]);
   let ich = (konto && konto.id) || null;
   if (!ich) { try { ich = kontoAktuell() || null; } catch { ich = null; } }
@@ -191,11 +217,12 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
     setVorschau(null);
     setMeldung(m);
   };
+  const nachtragen = async (m) => { setMeldung(await vermerkNachtragen({ meldung: m, vermerken })); };
 
   return (
     <ErfassungsStandAnsicht art={art} onArt={(x) => { setArt(x); setVorschau(null); setMeldung(null); }}
       stand={stand} laedt={laedt} fehler={fehler} namen={namen} ich={ich} vorschau={vorschau}
       onVorschau={(id) => { setMeldung(null); setVorschau(id); }} onSenden={senden} onAbbrechen={() => setVorschau(null)}
-      laeuft={laeuft} meldung={meldung} bandAn={bandAn} />
+      onNachtragen={nachtragen} laeuft={laeuft} meldung={meldung} bandAn={bandAn} />
   );
 }

@@ -9,7 +9,7 @@
 //    useTeam(von, bis)            → { team, laedt, fehler, neuLaden }
 //    useStamm()                   → { stamm, laedt, fehler, neuLaden, schreiben(ops), laeuft, schreibFehler }
 //    useStand(von, bis)           → { stand, laedt, fehler, neuLaden }                       (lot 5, QM et leitung)
-//    useErinnern()                → { erinnern({ profil, email, tage, absender }), laeuft, fehler }   (lot 5)
+//    useErinnern()                → { erinnern({ profil, email, tage, absender }), vermerken({ id, kanal }), laeuft, fehler }   (lot 5 ; vermerken : FIX5)
 //      `erinnern` ne lève jamais : { id, text, kanal } ou { fehler, code } ; après chaque essai (accepté ou
 //      refusé : « Heute schon erinnert », jours plus ouverts…), le stand est relu.
 //    useHinweis({ an })           → { hinweis, laedt, fehler, bestaetigen(fassung), laeuft, bestaetigenFehler }   (A+2)
@@ -138,10 +138,17 @@ export function useErinnern() {
     mutationFn: (args) => tagesberichtRepository.erinnern(args || {}),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["tagesbericht", "stand"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e)),
   }, queryClient);
+  // FIX5 (C2) · « Erneut versuchen » : vermerker le canal d'un rappel (l'issue de l'envoi), puis relire le stand
+  const v = useMutation({
+    mutationFn: (args) => tagesberichtRepository.erinnerungVermerken(args || {}),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["tagesbericht", "stand"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e)),
+  }, queryClient);
   const { mutateAsync } = m;
+  const { mutateAsync: vermerkenAsync } = v;
   const erinnern = useCallback((args) => mutateAsync(args).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  const vermerken = useCallback((args) => vermerkenAsync(args).then((r) => r, (e) => fehlerVon(e)), [vermerkenAsync]);
   const fehler = istFehler(m.data) ? m.data : fehlerVon(m.error);
-  return { erinnern, laeuft: m.isPending, fehler };
+  return { erinnern, vermerken, laeuft: m.isPending || v.isPending, fehler };
 }
 
 // ---- A+2 · Datenschutz ----

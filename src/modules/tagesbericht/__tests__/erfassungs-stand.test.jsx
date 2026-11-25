@@ -34,11 +34,11 @@ vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () =>
 
 import { tagKurz, erinnerungText, zeitraumFuer, standListe, offenText, nameVon, STAND_ZEITRAEUME } from "../erinnerung.js";
 import { demoSpeicherErstellen, DEMO_PROFILE, DEMO_ICH, _demoZuruecksetzen } from "../demo.js";
-import { tagesberichtRepository as repo, _bancClientSetzen, _bancTeamSetzen, TEAM_ID_PREFIX, TEAM_BEZUG, TEAM_NICHT, istFehler } from "../repository.js";
+import { tagesberichtRepository as repo, _bancClientSetzen, _bancTeamSetzen, TEAM_ID_PREFIX, TEAM_BEZUG, TEAM_NICHT, VERMERK_NICHT, istFehler } from "../repository.js";
 import { sollTage, tagErfasst } from "../logic.js";
 import { nachrichtBauen } from "../../dispoteam/logic.js";
 import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
-import ErfassungsStand, { ErfassungsStandAnsicht, sperrGrund, erinnerungSenden, namenAusKonten, GRUND_HEUTE, GRUND_SELBST, GESENDET } from "../components/ErfassungsStand.jsx";
+import ErfassungsStand, { ErfassungsStandAnsicht, sperrGrund, erinnerungSenden, vermerkNachtragen, namenAusKonten, GRUND_HEUTE, GRUND_SELBST, GESENDET } from "../components/ErfassungsStand.jsx";
 
 const MIG = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261124230000_tagesbericht_erinnerung.sql"), "utf8");
 const HEUTE = "2026-11-24";   // mardi
@@ -289,6 +289,74 @@ describe("③ la porte : standLesen, erinnern (serveur → Team au nom de l'exp�
     expect(istFehler(r)).toBe(false);
   });
 
+  // C2 (FIX5) : le serveur derrière la porte est le magasin de démo (mêmes règles que la migration) ; le canal tombe
+  // `pannes` fois avant de répondre. Une ligne « ausstehend » restée là bloquerait le jour (« Heute schon erinnert »).
+  const magasin = (pannes) => {
+    const st = demoSpeicherErstellen({ heute: HEUTE });
+    let rest = pannes;
+    const antwort = (r) => (istFehler(r) ? { data: null, error: { code: r.code, message: r.fehler } } : { data: r, error: null });
+    Z.rpc = async (name, args) => {
+      aufrufe.push([name, args]);
+      if (name === "tagesbericht_erinnern") return antwort(st.erinnern({ profil: args.p_profil, tage: args.p_tage }));
+      if (name === "tagesbericht_erinnerung_kanal") {
+        if (rest > 0) { rest -= 1; return { data: null, error: { code: "08006", message: "connection lost" } }; }
+        return antwort(st.erinnerungKanal({ id: args.p_id, kanal: args.p_kanal }));
+      }
+      throw new Error("inattendu : " + name);
+    };
+    const david = st.standLesen({ von: "2026-10-25", bis: HEUTE }).personen.find((p) => p.profil_id === DEMO_PROFILE.david);
+    return { st, david, zeile: () => st._stand().erinnerungen.filter((x) => x.an_profil === DEMO_PROFILE.david && x.tag === HEUTE) };
+  };
+  const teamKo = () => { Z.senden = vi.fn(async () => { throw new Error("Netzwerkfehler"); }); };
+
+  it("C2 (FIX5) : Team KO, canal KO puis OK au second essai → la ligne est archivée « fehlgeschlagen », rien ne reste « ausstehend », le jour n'est pas bloqué", async () => {
+    const { st, david, zeile } = magasin(1);
+    teamKo();
+    const r = await repo.erinnern({ profil: david.profil_id, email: david.email, tage: david.offen, absender: ICH });
+    expect(r).toEqual({ fehler: TEAM_NICHT + " (Netzwerkfehler)", code: null, id: r.id, kanal: "fehlgeschlagen" });
+    expect(r.vermerkFehlt).toBeUndefined();
+    expect(aufrufe.map((a) => a[0])).toEqual(["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_erinnerung_kanal"]);
+    expect(aufrufe.slice(1).map((a) => a[1])).toEqual([{ p_id: r.id, p_kanal: "fehlgeschlagen" }, { p_id: r.id, p_kanal: "fehlgeschlagen" }]);
+    expect(zeile().map((x) => x.kanal)).toEqual(["fehlgeschlagen"]);
+    expect(zeile().filter((x) => x.kanal === "ausstehend")).toEqual([]);
+    expect(st.standLesen({ von: "2026-10-25", bis: HEUTE }).personen.find((p) => p.profil_id === DEMO_PROFILE.david).heute_erinnert).toBe(false);
+    // le rappel peut repartir le jour même
+    expect(istFehler(st.erinnern({ profil: DEMO_PROFILE.david, tage: david.offen }))).toBe(false);
+  });
+
+  it("C2 (FIX5) : Team KO, canal KO deux fois → un message clair et « Erneut versuchen » ; le nouvel essai vermerke l'issue de l'envoi (fehlgeschlagen) et débloque le jour", async () => {
+    const { st, david, zeile } = magasin(2);
+    teamKo();
+    const r = await repo.erinnern({ profil: david.profil_id, email: david.email, tage: david.offen, absender: ICH });
+    expect(r).toEqual({ fehler: VERMERK_NICHT + " (Netzwerkfehler)", code: null, id: r.id, kanal: "fehlgeschlagen", vermerkFehlt: true });
+    expect(istFehler(r)).toBe(true);
+    expect(aufrufe.map((a) => a[0])).toEqual(["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_erinnerung_kanal"]);
+    expect(zeile().map((x) => x.kanal), "la ligne reste « ausstehend » : le jour est bloqué").toEqual(["ausstehend"]);
+    // l'écran : le message et le bouton
+    const m = await erinnerungSenden({ zeile: { profil_id: david.profil_id, email: david.email, offen: david.offen }, erinnern: async () => r, absender: ICH });
+    expect(m).toEqual({ profil_id: david.profil_id, fehler: true, text: r.fehler, nachtragen: { id: r.id, kanal: "fehlgeschlagen" } });
+    // « Erneut versuchen » : le canal, avec l'issue de l'envoi
+    aufrufe = [];
+    const k = await repo.erinnerungVermerken(m.nachtragen);
+    expect(k).toEqual({ id: r.id, kanal: "fehlgeschlagen" });
+    expect(aufrufe).toEqual([["tagesbericht_erinnerung_kanal", { p_id: r.id, p_kanal: "fehlgeschlagen" }]]);
+    expect(zeile().map((x) => x.kanal)).toEqual(["fehlgeschlagen"]);
+    expect(st.standLesen({ von: "2026-10-25", bis: HEUTE }).personen.find((p) => p.profil_id === DEMO_PROFILE.david).heute_erinnert).toBe(false);
+    expect(await vermerkNachtragen({ meldung: m, vermerken: async () => k })).toEqual({ profil_id: david.profil_id, fehler: true, text: TEAM_NICHT });
+    // un nouvel essai qui échoue encore : le message et le bouton restent
+    const nochmal = await vermerkNachtragen({ meldung: m, vermerken: async () => ({ fehler: "Erinnerung nicht gesendet — bitte erneut versuchen.", code: null }) });
+    expect(nochmal).toEqual(m);
+    for (const t of [VERMERK_NICHT]) expect(t).toMatch(/Erneut versuchen/);
+  });
+
+  it("C2 (FIX5) : le Team a pris le message, le canal tombe une fois → second essai, « team » vermerké", async () => {
+    const { david, zeile } = magasin(1);
+    Z.senden = vi.fn(async (e) => ({ nachricht: nachrichtBauen(e) }));
+    const r = await repo.erinnern({ profil: david.profil_id, email: david.email, tage: david.offen, absender: ICH });
+    expect(r).toEqual({ id: r.id, text: erinnerungText(david.offen), kanal: "team" });
+    expect(zeile().map((x) => x.kanal)).toEqual(["team"]);
+  });
+
   it("sans id d'expéditeur : le compte de la session (kontoAktuell)", async () => {
     serveur();
     Z.senden = vi.fn(async (e) => ({ nachricht: nachrichtBauen(e) }));
@@ -415,6 +483,24 @@ describe("④ l'écran « Tagesbericht · Stand »", () => {
     const html = renderToStaticMarkup(ansicht({ meldung: nein }));
     expect(html).toContain('<p class="tb-stand-meldung tb-fehler" role="alert">Heute schon erinnert</p>');
     expect(renderToStaticMarkup(ansicht({ meldung: ok }))).toContain('class="tb-stand-meldung tb-gespeichert" role="status"');
+  });
+
+  it("C2 (FIX5) : le vermerk manqué — le message (role alert) et « Erneut versuchen » (tb-knopf, 44 px) sous la bonne personne ; le clic rend la meldung", () => {
+    const meldung = { profil_id: "p-dora", fehler: true, text: VERMERK_NICHT, nachtragen: { id: "e1", kanal: "fehlgeschlagen" } };
+    const onNachtragen = vi.fn();
+    const el = ansicht({ meldung, onNachtragen });
+    const html = renderToStaticMarkup(el);
+    expect(html).toContain(`<p class="tb-stand-meldung tb-fehler" role="alert">${VERMERK_NICHT}</p>`);
+    const k = finde(el, (e) => e.type === "button" && e.props["data-aktion"] === "vermerk-erneut");
+    expect(k).toHaveLength(1);
+    expect(k[0].props.className).toBe("tb-knopf");
+    expect(text(k[0])).toBe("Erneut versuchen");
+    k[0].props.onClick();
+    expect(onNachtragen).toHaveBeenCalledWith(meldung);
+    expect(finde(ansicht({ meldung, laeuft: true }), (e) => e.type === "button" && e.props["data-aktion"] === "vermerk-erneut")[0].props.disabled).toBe(true);
+    // sans vermerk manqué : pas de bouton
+    expect(html.match(/data-aktion="vermerk-erneut"/g)).toHaveLength(1);
+    expect(renderToStaticMarkup(ansicht({ meldung: { profil_id: "p-dora", fehler: true, text: TEAM_NICHT } }))).not.toContain("vermerk-erneut");
   });
 
   it("le filtre de période : trois boutons tb-knopf, l'actif tb-knopf-prim et aria-pressed ; le clic change la période", () => {
