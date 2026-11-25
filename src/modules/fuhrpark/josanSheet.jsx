@@ -176,7 +176,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
               <Kreuz checked={f.schaedenDokumentiert} onChange={(v) => setze("schaedenDokumentiert", v)}>{ABSCHNITT_5.dokumentiert}</Kreuz></div>
             <div className="jf-zeile"><span className="jf-l">{tt("Schadensskizze")}</span><div className="jf-w"><SignaturPad onChange={setSkizze} height={120} /></div></div>
             <label className="jf-zeile" data-anker="jf-fotos"><span className="jf-l">{tt("Fotos")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span></span>
-              <div className="jf-w"><input className="inp" type="file" accept="image/*" capture="environment" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} />
+              <div className="jf-w"><input className="inp" type="file" accept="image/*" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} />
                 {fotos.length > 0 && <span className="hint">{fotos.map((x) => x.name).join(" · ")}</span>}</div></label>
           </section>
 

@@ -59,7 +59,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
         <label className="mx-fld">{tt("Wo? (optional)")}<input className="mx-inp2" value={ort} onChange={(e) => setOrt(e.target.value)} /></label>
         <label className="mx-fld">{tt(SCHADEN_TEXTE.beschreibungPflicht)}<textarea className="mx-inp2" rows={3} value={text} onChange={(e) => setText(e.target.value)} /></label>
         <label className="mx-btn line" data-anker="fuhrpark-schaden-foto-ma">📷 {foto ? tt("Foto gewählt") : tt("Foto")}
-          <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return;
+          <input type="file" accept="image/*" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return;
             try { const [v] = await fotosVorbereiten([f]); setFoto(v); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} /></label>
         {fehler && <p className="mx-hint2" role="alert">{fehler}</p>}
       </>}
