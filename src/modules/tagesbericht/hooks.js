@@ -20,6 +20,10 @@
 //    useSchwaerzen()              → { schwaerzen({ profil, datum, thema_id, feld, version }), laeuft, fehler }   (A+2)
 //      ne lève jamais : Tag ou { fehler, code } ; après un accepté ET après un 40001, le rapport et l'Auskunft
 //      sont relus (la version neuve) ; un 22023/42501 ne relit rien.
+//    useVorschlag(datum, { an })  → { vorschlag, laedt, fehler, neuLaden }   (F2 ; `an` faux : AUCUNE requête ; soi seul)
+//    useHerkunft(datum, { an })   → { herkunft, laedt, fehler, setzen({ thema_id, feld, wert }), abwaehlen(aus) }   (F2)
+//      `setzen` et `abwaehlen` ne lèvent jamais : la réponse du serveur ou { fehler, code } ; après une marque posée,
+//      la provenance du jour est relue ; après l'opposition (Art. 21), le Vorschlag aussi.
 //
 //    useLernen(von, bis, { an })  → { quellen, entscheide, laedt, fehler, neuLaden, annehmen(args), ablehnen(args), laeuft }   (G3)
 //      `an` faux (clé tagesbericht:lernen AUS) : AUCUNE requête. Les deux gestes ne lèvent jamais ; après un accepté,
@@ -48,6 +52,8 @@ export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
 export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
 export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
 export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
+export const vorschlagSchluessel = (datum) => ["tagesbericht", "vorschlag", datum || ""];
+export const herkunftSchluessel = (datum) => ["tagesbericht", "herkunft", datum || ""];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -248,4 +254,43 @@ export function useLernen(von, bis, { an = true } = {}) {
     neuLaden: () => Promise.all([qQuellen.refetch(), qEntscheide.refetch()]),
     annehmen, ablehnen, laeuft: mAn.isPending || mAb.isPending,
   };
+}
+
+// ---- F2 · Vorschlag ----
+
+/** Les sources du brouillon de soi pour `datum` (comptes seulement). `an` faux : rien n'est demandé au serveur. */
+export function useVorschlag(datum, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: vorschlagSchluessel(an ? datum : "aus"),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.vorschlagLesen({ datum })),
+    enabled: !!an && !!datum,
+    retry: nochmal,
+  }, queryClient);
+  return { vorschlag: q.data || null, ...leseErgebnis(q) };
+}
+
+/** La provenance des champs de soi ce jour-là, la marque à poser, l'opposition. `an` faux : aucune requête. */
+export function useHerkunft(datum, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: herkunftSchluessel(an ? datum : "aus"),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.herkunftLesen({ datum })),
+    enabled: !!an && !!datum,
+    retry: nochmal,
+  }, queryClient);
+  const relesen = (welche) => Promise.all(welche.map((k) => queryClient.invalidateQueries({ queryKey: ["tagesbericht", k] })))
+    .then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+  const m = useMutation({
+    mutationFn: (args) => lesenOderWerfen(() => tagesberichtRepository.herkunftSetzen(args || {}))(),
+    onSuccess: () => relesen(["herkunft"]),
+  }, queryClient);
+  const a = useMutation({
+    mutationFn: (aus) => lesenOderWerfen(() => tagesberichtRepository.vorschlagAbwahl(aus))(),
+    onSuccess: () => relesen(["vorschlag", "herkunft"]),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const { mutateAsync: abwahlAsync } = a;
+  const setzen = useCallback(({ thema_id, feld, wert = null } = {}) =>
+    mutateAsync({ datum, thema_id, feld, wert }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync, datum]);
+  const abwaehlen = useCallback((aus) => abwahlAsync(aus).then((r) => r, (e) => fehlerVon(e)), [abwahlAsync]);
+  return { herkunft: (q.data && q.data.herkunft) || null, ...leseErgebnis(q), setzen, abwaehlen, laeuft: m.isPending || a.isPending };
 }

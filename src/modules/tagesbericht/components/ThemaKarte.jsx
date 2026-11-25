@@ -30,6 +30,10 @@
 //   · `onFokus(dedans:bool)` : la carte dit quand un de ses champs a le focus (TagEditor ne la replie pas alors) ;
 //   · `zweiSpalten` : une saisie non enregistrée (après 40001) se montre en deux colonnes « Auf dem Server » |
 //     « Deine Eingabe (dieses Gerät) », « Meine übernehmen » / « Server behalten ». Aucune fusion.
+//
+//  F2 (Vorschlag, sous la clé tagesbericht:vorschlag, passée par TagEditor) : `herkunft` ({[feldKey]: wert}) pose la
+//  pastille « aus Vorschlag » à côté du label d'un champ NON VIDE repris d'un Vorschlag (saisie seulement ; jamais en
+//  lecture : la leitung ne voit pas la marque). Absent : le rendu d'hier.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
@@ -83,7 +87,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) 
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false }) {
+  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, herkunft = null }) {
   const eigen = useId();
   // Sans tâche ni numéro (props absentes), l'id retombe sur le préfixe ou useId seul : jamais « -undefined ».
   const teil = (thema && thema.id) || nr;
@@ -154,6 +158,12 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
         return (
           <div key={f.key} className="tb-feld">
             <label className="tb-feld-label" htmlFor={feldId}>{tt(f.label)}</label>
+            {herkunft && herkunft[f.key] && wert.trim() !== "" ? (
+              <span className="tb-herkunft" data-anker={"tagesbericht.herkunft." + f.key}
+                title={herkunft[f.key] === "vorschlag_bearbeitet" ? tt("aus Vorschlag, bearbeitet") : undefined}>
+                {tt("aus Vorschlag")}
+              </span>
+            ) : null}
             <span id={hinweisId} className="tb-hinweis">{tt(f.hinweis)}</span>
             <SchreibFeld
               id={feldId}

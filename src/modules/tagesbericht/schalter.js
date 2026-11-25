@@ -33,6 +33,10 @@
 //  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
 //  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; la GF seule décide, jugé par le serveur). Aucun droit
 //  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
+//
+//  F2 (concept v7 §4 F2+, Vorschlag) — clé propre `tagesbericht:vorschlag`, EN PLUS de la clé du module : le panneau
+//  « Aus dem Cockpit » dans la saisie de SON jour et la marque « aus Vorschlag ». Aucun droit neuf, aucune vue, aucun
+//  menu : tant que `tagesberichtVorschlagAn()` est faux, l'éditeur est celui d'hier et rien n'est demandé au serveur.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -91,6 +95,16 @@ export const LERNEN_SCHALTER = "tagesbericht:lernen";
  *  illisible ou lecteur en panne : faux. Aucune vue neuve, aucun menu, aucun droit : l'écran d'hier sinon. */
 export function tagesberichtLernenAn() {
   try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
+}
+
+/** F2 (concept v7 §4 F2+) : la clé propre du Vorschlag (fiche docs/schalter/tagesbericht-vorschlag.md). */
+export const VORSCHLAG_SCHALTER = "tagesbericht:vorschlag";
+
+/** F2 : le panneau « Aus dem Cockpit » et la marque « aus Vorschlag » sont-ils allumés ? Il faut les DEUX clés
+ *  (`tagesbericht:modul` ET `tagesbericht:vorschlag`) ; sans carte, carte illisible ou lecteur en panne : faux.
+ *  F2b (compteur du profil de paie) est SUPPRIMÉ (décision du propriétaire, P2 NON) : aucune sous-clé. */
+export function tagesberichtVorschlagAn() {
+  try { return tagesberichtAn() && schalterAn(VORSCHLAG_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

@@ -1852,6 +1852,16 @@
    "fiche": "docs/schalter/tagesbericht-lernen.md",
    "migration": "20261125230000_tagesbericht_lernen.sql",
    "bemerkung": "25.11 (Tagesbericht G3 Lernen, concept v7 §4 G, axe T6 ; fenêtre M3-2) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_lernen_lesen, tagesbericht_lernen_annehmen, tagesbericht_lernen_ablehnen (tagesbericht_lernen_konto, 20261125230000) et par le client (schalter.js tagesberichtLernenAn : onglet Vorschläge de Tagesberichte Team). Absente (null) = AUS : 42501, rien lu ni écrit, l onglet d hier. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M3 / M8.ersatz-m3 et la mention de la finalité dans l information Art. 13 (T6 §6). Retour : valeur \"aus\" par UPDATE ; les décisions et les tâches acceptées restent."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:vorschlag",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-vorschlag.md",
+   "migration": "20261125280000_tagesbericht_vorschlag.sql",
+   "bemerkung": "25.11 (Tagesbericht F2, concept v7 §4 F2+, ordre direct du propriétaire) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vorschlag_lesen, tagesbericht_herkunft_lesen, tagesbericht_herkunft_setzen, tagesbericht_vorschlag_abwahl (tagesbericht_vorschlag_konto, 20261125280000) et par le client (panneau « Aus dem Cockpit », tagesberichtVorschlagAn). Absente (null) = AUS : 42501, rien lu ni écrit, aucun panneau, Stufe A au bit près. F2b (compteur du profil de paie) SUPPRIMÉ par décision du propriétaire (P2 NON) : aucune sous-clé. Valeur d allumage \"an\" après la relecture M8.ersatz-m3 et la DSFA (Art. 35) ; RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Retour : valeur \"aus\" par UPDATE, jamais de retrait de données (herkunft, vorschlag_aus restent)."
   }
  ]
 }

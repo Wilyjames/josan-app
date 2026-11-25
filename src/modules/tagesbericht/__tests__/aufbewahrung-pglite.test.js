@@ -33,6 +33,8 @@ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125110000
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
 const DATENSCHUTZ = "20261125100000_tagesbericht_datenschutz.sql";
+// F2 (20261125280000) lit les tables du lot 1 : hors du monde (son banc : vorschlag-pglite.test.js)
+const VORSCHLAG = "20261125280000_tagesbericht_vorschlag.sql";
 const LOESCHEN = "tagesbericht:aufbewahrung_loeschen";
 const F = "tagesbericht_aufbewahrung_purgen(date,boolean)";
 const LISTE = ["tagesbericht_eintraege", "tagesbericht_tage", "tagesbericht_erinnerungen"];
@@ -90,7 +92,7 @@ const erinnerung = (an, tagDatum, extra = {}) => q(`insert into public.tagesberi
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   // G3 (20261125230000) lit les tables du lot 1 : hors du monde (rejouée après la base, elle n'est pas l'objet de ce banc)
-  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"] });
+  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql", VORSCHLAG] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
