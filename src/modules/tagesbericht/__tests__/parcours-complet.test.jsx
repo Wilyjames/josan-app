@@ -107,6 +107,17 @@ const ALLE_AN = karteAus([...PFLICHT, ...OPTIONAL_DA]);
 const karte = (k) => schalterLeserSetzen(k == null ? null : () => k);
 
 const sha = (x) => createHash("sha256").update(x).digest("hex");
+/** A+2b r4 (concept v7) : la clé datenschutz ne s'allume qu'Angaben Art. 13 complètes — le monde des témoins « clé an »
+ *  les remplit d'abord (inventées, comme hinweis-angaben.test.jsx), par la porte de la démo (leitung). */
+const ANGABEN_VOLL = Object.freeze({
+  verantwortlich: "Beispiel GmbH, Musterweg 1, 00000 Musterstadt", kontakt: "datenschutz@beispiel.invalid",
+  auftragsverarbeiter: "Beispiel-KI-Anbieter; Vertrag nach Art. 28 DSGVO vom 01.11.2026",
+  rechtsgrundlagen: "Rechtsgrundlagen geprüft am 20.11.2026", freigabe: "Die Geschäftsführung", freigabe_am: "2026-11-24",
+});
+async function angabenVoll(repo) {
+  const r = await repo.hinweisAngabenSchreiben({ felder: { ...ANGABEN_VOLL }, version: 0 });
+  expect(r && r.vollstaendig, JSON.stringify(r)).toBe(true);
+}
 /** Un uuid v4 (les profils de démo en sont) : jamais à l'écran. */
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-/;
 /** `liste` contient `teile` dans cet ordre (d'autres onglets, ceux d'une clé facultative, peuvent s'intercaler). */
@@ -299,6 +310,7 @@ describe("⑨ toutes clés AUS = la Stufe A au bit près", () => {
     it("témoin positif : une seule clé d'étape allumée (datenschutz) change l'empreinte de « mein jahr »", async () => {
       karte({ [schluessel("modul")]: "an", [schluessel("datenschutz")]: "an" });
       neuerWelt();
+      await angabenVoll(REPO.tagesberichtRepository);   // r4 : la clé an suppose les Angaben complètes
       const h = await ssr(<MeinTagesbericht heute={HEUTE} ansicht="jahr" />);
       expect(sha(h)).not.toBe(REF.faelle["module seul · mein jahr"]);
       expect(sha(ohneId(h))).not.toBe(REF.ohneId["module seul · mein jahr"]);
@@ -936,6 +948,7 @@ describe.skipIf(REFERENZ_MODUS)("①–⑤ le parcours en gestes (miniHooks ; po
   // ---------------------------------------------------------------- ⑤
   describe("⑤ Datenschutzhinweis et « Meine Daten » (Auskunft)", () => {
     it("la carte Art. 13 tant qu'elle n'est pas confirmée ; « Verstanden » ; puis « Meine Daten » : le sommaire et une année", async () => {
+      await angabenVoll(repoM.tagesberichtRepository);   // r4 : la clé an suppose les Angaben complètes
       const e = <MeinT heute={HEUTE} ansicht="kw" />;
       let b = await rendern(e, R, 6);
       const verstanden = finden(b, "data-anker", "tagesbericht.datenschutz.verstanden");

@@ -9,7 +9,7 @@
 //  ④ l'éditeur HinweisAngaben : « Art. 13 vollständig » / « noch offen: … », la phrase « erst angezeigt, wenn … eingeschaltet ist » (sans nom de clé),
 //     aucun tb-kopf, aucun bouton désactivé sans motif (seul l'aller-retour) ; comportement (miniHooks) : « Speichern »
 //     envoie la saisie et la version lue, un refus 22023 tel quel, contrôle local sans requête, PT409 → « Neu laden »
-//  ⑤ Tagesberichte · Team : l'éditeur sous l'onglet Stamm (clé tagesbericht:modul seule), nulle part ailleurs
+//  ⑤ Tagesberichte · Team : l'éditeur sous l'onglet Stamm (clé tagesbericht:datenschutz, r4), nulle part ailleurs
 //  r2 (verdict k97p) : ④ la phrase dit « … wenn alle Angaben vollständig sind und … eingeschaltet ist » ; sous le champ
 //     « Unterschrift der Geschäftsführung », en clair : la signature reste celle de la GF (l'Administration peut écrire) ;
 //     ② démo : texte incomplet → « Verstanden » 22023 ; le couple (fassung, texte)
@@ -295,18 +295,24 @@ describe("④ l'éditeur HinweisAngaben (rendu réel)", async () => {
 });
 
 // ⑤ ------------------------------------------------------------------------------------------------
-describe("⑤ Tagesberichte · Team : l'éditeur sous Stamm, sous la clé tagesbericht:modul seule", async () => {
+describe("⑤ Tagesberichte · Team : l'éditeur sous Stamm, sous la clé tagesbericht:datenschutz (r4)", async () => {
   const { renderToStaticMarkup } = await import("react-dom/server");
   const { default: TagesberichteTeam } = await import("../components/TagesberichteTeam.jsx");
-  it("Stamm : l'éditeur, que la clé datenschutz soit absente, « aus » ou « an » ; les autres onglets : rien", () => {
-    for (const k of [MODUL, { ...MODUL, [DATENSCHUTZ_SCHALTER]: "aus" }, BEIDE]) {
+  it("Stamm : l'éditeur sous la clé datenschutz « an » ; les autres onglets : rien", () => {
+    karte(BEIDE);
+    const h = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
+    expect(h).toContain('data-anker="tagesbericht.angaben"');
+    expect(h).toContain("Die Datenschutz-Information wird erst angezeigt, wenn alle Angaben vollständig sind und der Datenschutzhinweis eingeschaltet ist.");
+    for (const start of ["cockpit", "kalender", "lesen"]) {
+      expect(renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start={start} />), start).not.toContain("tb-angaben");
+    }
+  });
+  it("r4 · clé datenschutz absente ou « aus » (module an) : le Stamm d'hier — ni éditeur ni Angaben", () => {
+    for (const k of [MODUL, { ...MODUL, [DATENSCHUTZ_SCHALTER]: "aus" }]) {
       karte(k);
       const h = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
-      expect(h, JSON.stringify(k)).toContain('data-anker="tagesbericht.angaben"');
-      expect(h).toContain("Die Datenschutz-Information wird erst angezeigt, wenn alle Angaben vollständig sind und der Datenschutzhinweis eingeschaltet ist.");
-      for (const start of ["cockpit", "kalender", "lesen"]) {
-        expect(renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start={start} />), start).not.toContain("tb-angaben");
-      }
+      expect(h, JSON.stringify(k)).not.toContain("tb-angaben");
+      expect(h, JSON.stringify(k)).not.toContain('data-anker="tagesbericht.angaben"');
     }
   });
 });
@@ -322,7 +328,7 @@ describe("④ l'éditeur : comportement (miniHooks)", async () => {
   const ruhe = async () => { for (let k = 0; k < 20; k++) await Promise.resolve(); };
   const anker = (b, a) => finden(b, "data-anker", a)[0];
   const feld = (b, k) => finden(b, "name", k)[0];
-  beforeEach(() => { zuruecksetzen(); setzen(() => MODUL); });
+  beforeEach(() => { zuruecksetzen(); setzen(() => BEIDE); });   // r4 : l'éditeur vit sous la clé datenschutz
   afterEach(() => { setzen(null); });
 
   it("« Speichern » : la saisie (trim, \"\" = null) et la version lue partent ; la réponse acceptée → « Gespeichert »", async () => {
@@ -415,6 +421,11 @@ describe("④ l'éditeur : comportement (miniHooks)", async () => {
   });
   it("refus · clé tagesbericht:modul AUS : rien (null), aucune lecture", async () => {
     setzen(() => ({}));
+    const b = await rendern(<HinweisAngaben heute={HEUTE} />, R);
+    expect(b).toBeNull();
+  });
+  it("r4 · clé tagesbericht:datenschutz AUS (module an) : rien (null)", async () => {
+    setzen(() => MODUL);
     const b = await rendern(<HinweisAngaben heute={HEUTE} />, R);
     expect(b).toBeNull();
   });

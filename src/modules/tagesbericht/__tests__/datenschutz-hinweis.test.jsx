@@ -242,6 +242,32 @@ describe("③ r2 · garde « Angaben vollständig » (verdict k97p) : clé AN, A
     expect(D.useHinweis).toHaveBeenCalledWith({ an: true });
   });
 
+  // A+2b r4 (verdict TB.2, concept v7) : le Tor et les Angaben ne vivent que sous la clé datenschutz
+  it("r4 · clé an + Angaben complètes → la carte nouvelle ; clé an + Angaben incomplètes → pas de carte", () => {
+    karte(BEIDE);
+    D.angaben = ANGABEN_VOLL;
+    const voll = html();
+    expect(voll).toContain('class="tb-datenschutz"');
+    expect(voll).toContain(HINWEIS_TITEL);
+    expect(voll).not.toContain("Wer liest meinen Bericht?");
+    D.angaben = { ...ANGABEN_VOLL, vollstaendig: false };
+    const halb = html();
+    expect(halb).not.toContain('class="tb-datenschutz"');
+    expect(halb).not.toContain(HINWEIS_TITEL);
+    expect(sha(halb)).toBe(EMPREINTE_AUS);
+  });
+  it("r4 · clé datenschutz AUS, Angaben pourtant complètes → pas de carte, l'écran d'hier au bit près, aucune lecture des Angaben ni du Hinweis", () => {
+    for (const k of [MODUL, { ...MODUL, [DATENSCHUTZ_SCHALTER]: "aus" }]) {
+      karte(k);
+      D.angaben = ANGABEN_VOLL;
+      const h = html();
+      expect(sha(h), JSON.stringify(k)).toBe(EMPREINTE_AUS);
+      expect(h).not.toContain('class="tb-datenschutz"');
+    }
+    expect(D.useHinweisAngaben).not.toHaveBeenCalled();
+    expect(D.useHinweis).not.toHaveBeenCalled();
+  });
+
   it("faelligFuer : le couple — fassung OU texte plus vieux, ou absent → due ; le même couple → pas due", () => {
     expect(faelligFuer({ fassung: 1, text: 1 }, 1, 1)).toBe(false);
     expect(faelligFuer({ fassung: 1, text: 1 }, 2, 1), "la fassung en base monte").toBe(true);
