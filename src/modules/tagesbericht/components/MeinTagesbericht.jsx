@@ -345,6 +345,10 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   //  Ablauf-Schritte, puis l'Übergabe-Notiz ; en bas Meine Ziele et Mein Zielgespräch. Sous 1024 px, une colonne dans
   //  l'ordre de la décision n° 3 (Hinweis, Übergabe, le jour, Ziele, Zielgespräch). Le Leitsatz passe EN BAS (n° 2).
   //  Clé AUS : le return ci-dessous, inchangé (mêmes octets, mêmes useId).
+  // DESIGN TB.2 lot 4 (décision n° 2) : en lecture (Lesen, la GF) et hors vue Tag, le Leitsatz passe aussi EN BAS.
+  //  Clé AUS : faux, le return d'hier aux mêmes octets.
+  let designLesen = false;
+  try { designLesen = !designFrueh && tagesberichtDesignAn() === true; } catch { designLesen = false; }
   if (designFrueh) {
     const oben = uebergabe ? nachPanel.slice(-1) : [];
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
@@ -396,7 +400,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           {unter ? <span className="tb-kopf-unter">{unter}</span> : null}
         </div>
       )}
-      <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
+      {designLesen ? null : <p className="tb-leitsatz">{tt(LEITSATZ)}</p>}
       {/* FIX8 : UNE seule case pour le Hinweis (A+2) et le bandeau des brouillons (F1), celle de « Wer liest meinen
           Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
           aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
@@ -424,7 +428,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       {/* E (Ziele), E4 (Zielgespräch) et D4 (Übergabe), APRÈS le panneau, dans UNE seule case — celle des Ziele d'hier
           (intégration TB.2 int2) : une case d'enfant de plus décale l'useId de tout le panneau (MeineVertretung sous la clé
           vertretung) ; clés E4/D4 AUS = l'arbre d'hier aux mêmes octets, Ziele seuls = le même élément à la même place. */}
-      {nachPanel.length === 0 ? null : nachPanel.length === 1 ? nachPanel[0] : <>{nachPanel[0]}{nachPanel[1]}{nachPanel[2]}</>}
+      {/* Design lot 4 : le Leitsatz du bas vit DANS cette case (aucune case d'enfant de plus : les mêmes useId sous AUS) */}
+      {designLesen ? <>{nachPanel}<p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p></>
+        : nachPanel.length === 0 ? null : nachPanel.length === 1 ? nachPanel[0] : <>{nachPanel[0]}{nachPanel[1]}{nachPanel[2]}</>}
     </div>
   );
 }

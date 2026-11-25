@@ -68,13 +68,14 @@ describe("Design TB.2 lot 2 · le jour au PC", () => {
       expect(h).not.toMatch(/<select/);
     }
   });
-  it("③ clé AN : la lecture d'un autre et la vue Monat restent celles d'hier", () => {
-    karte(MODUL);
-    const hier = FAELLE();
+  it("③ clé AN : la vue Monat et la lecture d'un autre gardent leur écran, le Leitsatz passe en bas (décision n° 2)", () => {
     karte({ ...MODUL, "tagesbericht:design": "an" });
     const jetzt = FAELLE();
-    expect(jetzt.lesen).toBe(hier.lesen);
-    expect(jetzt.monat).toBe(hier.monat);
+    for (const h of [jetzt.lesen, jetzt.monat]) {
+      expect(h).not.toContain("tb-zwei");
+      expect(vorkommen(h, LEITSATZ)).toBe(1);
+      expect(h).toContain("tb-leitsatz-fuss");
+    }
   });
   it("④ lot 3 : Meine Vertretung passe dans la colonne de contexte ; AUS : au-dessus du jour (les Aufträge suivent la même voie, sans liste en démo)", () => {
     D.bericht = { profil_id: "p-ich", standard: { von: "09:00", bis: "17:30" }, person: {}, funktionen: [], zuordnungen: [], themen: [], tage: [] };

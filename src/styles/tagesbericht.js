@@ -478,6 +478,10 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td){text-align:right;font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td):first-child{text-align:left;width:14rem}
 
+/* — Design TB.2 lot 4 (clé tagesbericht:design, Team › Stamm) : au PC, les onglets du Stamm sur toute la ligne et le
+   formulaire dessous, pleine largeur — plus de colonne gauche vide à côté d'un formulaire tassé à droite — */
+.tb-modul[data-design] .tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,1fr)}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}

@@ -271,7 +271,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
     <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined}>
       {!bandAn && !liestPerson && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
-          <strong>{tt("Tagesberichte · Team")}</strong> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span>
+          <strong>{tt("Tagesberichte · Team")}</strong>{designAn() ? null : <> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span></>}
         </p>
       )}
 
@@ -323,6 +323,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
       </div>
+      {designAn() && !bandAn && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
     </div>
   );
 }
