@@ -2,7 +2,7 @@
 //  TAGESBERICHT · F2 r1 — les LISTES D'ADMISSION du Vorschlag : la migration 20261125280000 (v_domaenen,
 //  v_rollen, v_aktionen) et sa jumelle client (vorschlag.js : VORSCHLAG_DOMAENEN, _ROLLEN, _AKTIONEN) sont
 //  ÉGALES AU CARACTÈRE PRÈS (même ordre, même texte). Aucun code admis ne porte un fragment de la paie ou des
-//  absences ; chaque code admis est un code connu du Verlauf (AKTION_LABEL). Décision du propriétaire P2 NON.
+//  absences ni des Leistungsnachweise (ln, décision du propriétaire) ; chaque code admis est un code connu du Verlauf (AKTION_LABEL). Décision du propriétaire P2 NON.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +12,7 @@ import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 
 const SQL = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125280000_tagesbericht_vorschlag.sql"), "utf8");
 const FRAGMENTE = ["lohn", "loehne", "urlaub", "abwesenheit", "krank", "zeit", "zeiterfassung", "stundenzettel", "zeitbefund",
-  "vorschuss", "abzug", "kosten", "rechnung", "zahlung", "gehalt", "datev", "abrechnung", "personal"];
+  "vorschuss", "abzug", "ln", "leistungsnachweis", "kosten", "rechnung", "zahlung", "gehalt", "datev", "abrechnung", "personal"];
 
 /** Le tableau SQL `nom text[] := array[ … ];` tel qu'écrit : son texte brut (espaces normalisés) et ses éléments. */
 function sqlListe(nom) {
@@ -50,7 +50,7 @@ describe("F2 r1 · listes d'admission : serveur = client au caractère près", (
   });
 
   it("chaque code admis est un code connu du Verlauf, de forme sûre", () => {
-    expect(VORSCHLAG_AKTIONEN.length).toBe(32);
+    expect(VORSCHLAG_AKTIONEN.length).toBe(26);
     for (const a of VORSCHLAG_AKTIONEN) {
       expect(a).toMatch(/^[a-z0-9_]{1,60}$/);
       expect(Object.prototype.hasOwnProperty.call(AKTION_LABEL, a), a).toBe(true);

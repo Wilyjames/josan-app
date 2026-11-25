@@ -62,10 +62,11 @@
 -- demandes, les dossiers de personnel, les confirmations d'heures et la Durchführung, le chat et les
 -- notifications (contenu de tiers), system, app, assistent, demo, test. Profils : ceux du bureau, sans le
 -- profil de la paie (le compte d'un bureau qui porte AUSSI ce profil : ses actes sous ce profil ne sont jamais
--- comptés). ACTES : filtre FERMÉ par ADMISSION (v_aktionen, 32 codes, tous hors paie, jumelle client
+-- comptés). ACTES : filtre FERMÉ par ADMISSION (v_aktionen, 26 codes, tous hors paie, jumelle client
 -- VORSCHLAG_AKTIONEN au caractère près) ; un acte n'est compté et nommé QUE si son code est dans la liste — un
 -- code inconnu, nouveau ou d'un autre module n'est JAMAIS compté (admission, pas exclusion). Élargir une liste =
--- une migration neuve, relue.
+-- une migration neuve, relue. Décision du propriétaire (prudence P2) : les Leistungsnachweise sont HORS liste
+-- (aucun code ln_*, ni le domaine ln, ni le profil lnb).
 --
 -- MODÈLE DE LANGUE (Q7) : rien ici ne part vers un modèle ; le texte du rapport n'est jamais envoyé.
 -- PAIE : aucun lien. Aucune table ni fonction de la paie, des congés, des absences, des constats d'heures ni
@@ -169,18 +170,17 @@ declare
   v_buch jsonb := null;
   -- LISTES FERMÉES (voir l'en-tête) : un domaine ou un profil hors liste n'est jamais compté
   v_domaenen text[] := array['anschlaege', 'audit', 'datencenter', 'dateien', 'dossier', 'einsatzsteuerung',
-    'erfahrung', 'fahrgemeinschaft', 'fuhrpark', 'kette', 'koordination', 'kraftstoff', 'ln', 'material',
+    'erfahrung', 'fahrgemeinschaft', 'fuhrpark', 'kette', 'koordination', 'kraftstoff', 'material',
     'notation', 'plan', 'planung', 'projekte', 'smart', 'stammdaten', 'statistik', 'unterkunft', 'verwaltung',
     'zugaenge'];
   v_rollen text[] := array['teamleiter', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker',
-    'projektmanager', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'qm'];
+    'projektmanager', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'qm'];
   -- ADMISSION des actes : seuls ces codes, tous hors paie, sont comptés et nommés ; tout autre code (inconnu,
   -- nouveau, ou d'un autre module) est ignoré. Jumelle client : VORSCHLAG_AKTIONEN (vorschlag.js), même texte.
   v_aktionen text[] := array['schicht_geaendert', 'schicht_zugewiesen', 'schicht_entfernt',
     'schicht_status_geaendert', 'woche_angelegt', 'woche_kopiert', 'plan_kasten_freigegeben',
     'plan_kasten_uebernommen', 'plan_vorschlag_uebernommen', 'artikel_angelegt', 'artikel_geaendert',
-    'ausgabe_gebucht', 'rueckgabe_gebucht', 'ln_angefordert', 'ln_eingereicht', 'ln_erhalten', 'ln_akzeptiert',
-    'ln_abgelehnt', 'ln_korrigiert', 'aufgabe_angelegt', 'aufgabe_geaendert', 'aufgabe_status_geaendert',
+    'ausgabe_gebucht', 'rueckgabe_gebucht', 'aufgabe_angelegt', 'aufgabe_geaendert', 'aufgabe_status_geaendert',
     'problem_gemeldet', 'problem_erledigt', 'projekt_angelegt', 'projekt_geaendert', 'fahrzeug_geaendert',
     'fahrt_angelegt', 'dokument_erfasst', 'befund_angelegt', 'nichtkonformitaet_erfasst', 'kette_schritt_erledigt'];
 begin

@@ -10,7 +10,7 @@
 //   ③ comptes seulement : ses actes du jour (Berlin) par (rolle, domaene), ≤ 3 aktionen ; jamais ceux d'un autre,
 //     jamais demo ; r1 : SEULS les codes de la liste d'ADMISSION (v_aktionen) comptent — un cas nommé par fragment
 //     exclu (lohn, urlaub, abwesenheit, krank, zeit, zeiterfassung, stundenzettel, zeitbefund, vorschuss, abzug),
-//     un cas « code inconnu NON compté » ; domaines hors liste (paie, absences, chat…) et profil de la paie
+//     un cas « code inconnu NON compté » ; un cas « ln_eingereicht n'est pas compté » (LN hors liste, propriétaire) ; domaines hors liste (paie, absences, chat…) et profil de la paie
 //     jamais comptés ; aucun ref / details / vorher / nachher / grund / nom / heure rendu ; bornes du jour de
 //     Berlin ; thema_id par la correspondance de la GF, seulement pour une tâche tenue ce jour ; letzter_tag
 //   ④ jour Krank / Urlaub / Frei → gesperrt, event_log NON lu (table renommée : la lecture tomberait) ;
@@ -169,9 +169,9 @@ beforeAll(async () => {
   await A("2026-11-20T09:30:00Z", "planung", "woche_kopiert");         // 4e action : hors des 3 nommées, comptée
   await A("2026-11-20T10:00:00Z", "material", "ausgabe_gebucht");       // tâche d'une fonction qu'elle ne tient pas
   await A("2026-11-20T10:05:00Z", "kette", "kette_schritt_erledigt");   // correspondance inactive
-  await A("2026-11-20T22:59:00Z", "ln", "ln_akzeptiert");               // 20.11 23:59 Berlin : compté le 20
-  await A("2026-11-20T23:00:00Z", "ln", "ln_akzeptiert");               // 21.11 00:00 Berlin : PAS le 20
-  await A("2026-11-19T22:59:00Z", "ln", "ln_akzeptiert");               // 19.11 23:59 Berlin : PAS le 20
+  await A("2026-11-20T22:59:00Z", "projekte", "projekt_geaendert");     // 20.11 23:59 Berlin : compté le 20
+  await A("2026-11-20T23:00:00Z", "projekte", "projekt_geaendert");     // 21.11 00:00 Berlin : PAS le 20
+  await A("2026-11-19T22:59:00Z", "projekte", "projekt_geaendert");     // 19.11 23:59 Berlin : PAS le 20
   await A("2026-11-20T11:00:00Z", "planung", "zugriff_verweigert");     // un refus : jamais compté
   await A("2026-11-20T11:01:00Z", "planung", "schicht_zugewiesen", { demo: true });
   await A("2026-11-20T11:02:00Z", "planung", "schicht_zugewiesen", { quelle: "andere" });
@@ -197,6 +197,10 @@ beforeAll(async () => {
     }
   }
   for (const c of UNBEKANNT) await A(`2026-11-15T10:${String(minute++).padStart(2, "0")}:00Z`, "planung", c);
+  // décision du propriétaire (prudence P2) : les Leistungsnachweise HORS liste — code ln_*, domaine ln, profil lnb
+  for (const domaene of ["planung", "verwaltung", "ln"]) await A(`2026-11-15T11:${String(minute++).padStart(2, "0")}:00Z`, domaene, "ln_eingereicht");
+  await A(`2026-11-15T11:${String(minute++).padStart(2, "0")}:00Z`, "ln", "schicht_geaendert");
+  await A(`2026-11-15T11:${String(minute++).padStart(2, "0")}:00Z`, "planung", "schicht_geaendert", { rolle: "lnb" });
   await schalter({});
   lesenVorMig = await (async () => { await schalter({ "tagesbericht:modul": "an" }); const r = await berichtLesen("bea", null, "2026-11-01", HEUTE); await schalter({}); return r; })();
   rechteVorher = await q(RECHTE);
@@ -273,8 +277,8 @@ describe("Tagesbericht · F2 · Vorschlag", () => {
         { rolle: "verwaltung", domaene: "planung", anzahl: 6, thema_id: T.tank,
           aktionen: [{ aktion: "schicht_zugewiesen", anzahl: 3 }, { aktion: "schicht_geaendert", anzahl: 1 }, { aktion: "woche_angelegt", anzahl: 1 }] },
         { rolle: "verwaltung", domaene: "kette", anzahl: 1, thema_id: null, aktionen: [{ aktion: "kette_schritt_erledigt", anzahl: 1 }] },
-        { rolle: "verwaltung", domaene: "ln", anzahl: 1, thema_id: null, aktionen: [{ aktion: "ln_akzeptiert", anzahl: 1 }] },
         { rolle: "verwaltung", domaene: "material", anzahl: 1, thema_id: null, aktionen: [{ aktion: "ausgabe_gebucht", anzahl: 1 }] },
+        { rolle: "verwaltung", domaene: "projekte", anzahl: 1, thema_id: null, aktionen: [{ aktion: "projekt_geaendert", anzahl: 1 }] },
       ],
     });
     const json = JSON.stringify(r);
@@ -319,6 +323,17 @@ describe("Tagesbericht · F2 · Vorschlag", () => {
     for (const c of UNBEKANNT) expect(json, c).not.toContain(c);
     expect((await eins("select count(*)::int n from public.event_log where akteur = $1 and aktion = any($2) and am::date = $3::date", [K.bea.sub, UNBEKANNT, TAG_R1])).n)
       .toBe(UNBEKANNT.length);
+  });
+
+  it("③ r1 · ln_eingereicht n'est PAS compté (ni code ln_*, ni domaine ln, ni profil lnb : décision du propriétaire)", async () => {
+    await schalter(AN);
+    const r = await lesen("bea", TAG_R1);
+    expect(r.verlauf.anzahl, "le témoin admis seul").toBe(1);
+    expect(r.verlauf.gruppen.map((g) => [g.rolle, g.domaene])).toEqual([["verwaltung", "planung"]]);
+    const json = JSON.stringify(r);
+    for (const w of ["ln_", "\"ln\"", "lnb", "eingereicht"]) expect(json, w).not.toContain(w);
+    expect((await eins("select count(*)::int n from public.event_log where akteur = $1 and aktion = 'ln_eingereicht' and am::date = $2::date",
+      [K.bea.sub, TAG_R1])).n, "bien en base").toBe(3);
   });
 
   it("④ jour Krank / Urlaub / Frei → gesperrt, event_log NON lu ; journal éteint → nicht gelesen (null) ; lu et vide → 0", async () => {

@@ -12,16 +12,15 @@ import { aktionLabel } from "../verlauf/aktionen.js";
 // supabase/migrations/20261125280000_tagesbericht_vorschlag.sql (banc vorschlag-admission.test.js). Tous hors
 // paie (décision P2 NON). Un code hors liste n'est jamais compté au serveur ni nommé à l'écran.
 export const VORSCHLAG_DOMAENEN = Object.freeze(['anschlaege', 'audit', 'datencenter', 'dateien', 'dossier', 'einsatzsteuerung',
-  'erfahrung', 'fahrgemeinschaft', 'fuhrpark', 'kette', 'koordination', 'kraftstoff', 'ln', 'material',
+  'erfahrung', 'fahrgemeinschaft', 'fuhrpark', 'kette', 'koordination', 'kraftstoff', 'material',
   'notation', 'plan', 'planung', 'projekte', 'smart', 'stammdaten', 'statistik', 'unterkunft', 'verwaltung',
   'zugaenge']);
 export const VORSCHLAG_ROLLEN = Object.freeze(['teamleiter', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker',
-  'projektmanager', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'qm']);
+  'projektmanager', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'qm']);
 export const VORSCHLAG_AKTIONEN = Object.freeze(['schicht_geaendert', 'schicht_zugewiesen', 'schicht_entfernt',
   'schicht_status_geaendert', 'woche_angelegt', 'woche_kopiert', 'plan_kasten_freigegeben',
   'plan_kasten_uebernommen', 'plan_vorschlag_uebernommen', 'artikel_angelegt', 'artikel_geaendert',
-  'ausgabe_gebucht', 'rueckgabe_gebucht', 'ln_angefordert', 'ln_eingereicht', 'ln_erhalten', 'ln_akzeptiert',
-  'ln_abgelehnt', 'ln_korrigiert', 'aufgabe_angelegt', 'aufgabe_geaendert', 'aufgabe_status_geaendert',
+  'ausgabe_gebucht', 'rueckgabe_gebucht', 'aufgabe_angelegt', 'aufgabe_geaendert', 'aufgabe_status_geaendert',
   'problem_gemeldet', 'problem_erledigt', 'projekt_angelegt', 'projekt_geaendert', 'fahrzeug_geaendert',
   'fahrt_angelegt', 'dokument_erfasst', 'befund_angelegt', 'nichtkonformitaet_erfasst', 'kette_schritt_erledigt']);
 
