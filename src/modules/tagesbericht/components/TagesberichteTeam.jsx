@@ -37,6 +37,9 @@ import Vertretungsplan from "./Vertretungsplan.jsx";
 import { tagesberichtVertretungAn } from "../schalter.js";
 import OffenePunkte from "./OffenePunkte.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
 import { tagesberichtDialogAn } from "../schalter.js";
+// E3 (25.11.2026) : l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : les onglets d'hier, mêmes objets).
+import { tagesberichtZieleAn } from "../schalter.js";
+import ZieleTeam from "./ZieleTeam.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -66,6 +69,14 @@ const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel
 const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
 // B · Dialog : la tuile « Braucht GF » et « Offene Punkte » au-dessus du cockpit, SEULEMENT sous tagesbericht:dialog.
 const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
+// E3 : l'onglet « Ziele » s'ajoute EN DERNIER, sous sa clé ; AUS = rien d'ajouté (mêmes objets qu'hier).
+const ZIELE_REITER = Object.freeze({ key: "ziele", label: "Ziele" });
+const ZIELE_BEREICH = Object.freeze({ id: "ziele", icon: "chart", titel: "Ziele", unter: "Funktionsziele, Hindernisse je Funktion, Entwicklungsziele.", segs: ["ziele"] });
+const REITER_MIT_ZIELE = Object.freeze([...REITER, ZIELE_REITER]);
+const REITER_MIT_STAND_ZIELE = Object.freeze([...REITER_MIT_STAND, ZIELE_REITER]);
+const TB_BEREICHE_MIT_ZIELE = Object.freeze([...TB_BEREICHE, ZIELE_BEREICH]);
+const TB_BEREICHE_MIT_STAND_ZIELE = Object.freeze([...TB_BEREICHE_MIT_STAND, ZIELE_BEREICH]);
+const zieleAn = () => { try { return tagesberichtZieleAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -131,7 +142,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
   const mitVertretung = vertretungAn();
-  const reiterOhneD3 = mitStand ? REITER_MIT_STAND : REITER;
+  const mitZiele = zieleAn();
+  const reiterOhneD3 = mitZiele ? (mitStand ? REITER_MIT_STAND_ZIELE : REITER_MIT_ZIELE) : mitStand ? REITER_MIT_STAND : REITER;
   const reiterListe = mitVertretung ? [...reiterOhneD3, VERTRETUNG_REITER] : reiterOhneD3;
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
@@ -163,7 +175,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
-  const bereicheOhneD3 = mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE;
+  const bereicheOhneD3 = mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE) : mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE;
   useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitVertretung ? [...bereicheOhneD3, VERTRETUNG_BEREICH] : bereicheOhneD3, aktiv: reiter, onWahl: waehlen,
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
 
@@ -191,7 +203,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vertretung" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vertretung" && reiter !== "ziele" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -221,6 +233,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stamm" && <StammEditor namen={namen} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
+        {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
       </div>
     </div>
   );

@@ -24,7 +24,7 @@
 import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { tagesberichtRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
+import { tagesberichtRepository, istFehler, KONFLIKT_CODE, zieleRepository } from "./repository.js";
 
 /** La racine de toutes les clés du module. */
 export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
@@ -196,4 +196,67 @@ export function useDialogAktion() {
   const { mutateAsync } = m;
   const ausfuehren = useCallback((name, args) => mutateAsync({ name, args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
   return { ausfuehren, laeuft: m.isPending };
+}
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026). Mêmes règles que plus haut : `fehler` = { fehler, code } ou
+//  null ; les écritures ne lèvent jamais ; une écriture acceptée relit les lectures E (["tagesbericht", "ziele"]).
+//    useZiele(von, bis)        → { ziele, laedt, fehler, neuLaden }          (lecture : objectifs + ses Bezüge)
+//    useZieleJauge(von, bis)   → { jauge, laedt, fehler, neuLaden }          (leitung)
+//    useZieleSchreiben()       → { schreiben(ops), messpunkt(args), bezug(args), auszuege(args), laeuft }
+//  Le cache vit sous la racine du module : un changement d'identité le vide (data/queryClient.js).
+// ============================================================
+export const zieleSchluessel = (von, bis) => ["tagesbericht", "ziele", "lesen", von || "", bis || ""];
+export const jaugeSchluessel = (von, bis) => ["tagesbericht", "ziele", "jauge", von || "", bis || ""];
+
+/** Relire les lectures E. */
+export function zieleNeuLaden(client = queryClient) {
+  return client.invalidateQueries({ queryKey: ["tagesbericht", "ziele"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+}
+
+export function useZiele(von, bis, { aktiv = true } = {}) {
+  const q = useQuery({
+    queryKey: zieleSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => zieleRepository.zieleLesen({ von, bis })),
+    enabled: !!aktiv && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { ziele: q.data || null, ...leseErgebnis(q) };
+}
+
+export function useZieleJauge(von, bis, { aktiv = true } = {}) {
+  const q = useQuery({
+    queryKey: jaugeSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => zieleRepository.zieleJauge({ von, bis })),
+    enabled: !!aktiv && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { jauge: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Les écritures E : chacune rend la donnée du serveur ou { fehler, code } ; acceptée (ou 40001) → relecture E. */
+export function useZieleSchreiben() {
+  const m = useMutation({
+    mutationFn: async ({ art, args }) => {
+      const r = art === "ops" ? await zieleRepository.zieleSchreiben(args)
+        : art === "messpunkt" ? await zieleRepository.messpunktSchreiben(args)
+          : art === "bezug" ? await zieleRepository.zielbezugSchreiben(args)
+            : await zieleRepository.hindernisAuszuege(args);
+      return r;
+    },
+    onSettled: (r, _e, v) => {
+      if (v && v.art === "auszuege") return undefined;
+      if (!istFehler(r) || r.code === KONFLIKT_CODE) return zieleNeuLaden();
+      return undefined;
+    },
+  }, queryClient);
+  const { mutateAsync } = m;
+  const lauf = useCallback((art, args) => mutateAsync({ art, args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return {
+    schreiben: useCallback((ops) => lauf("ops", ops), [lauf]),
+    messpunkt: useCallback((args) => lauf("messpunkt", args), [lauf]),
+    bezug: useCallback((args) => lauf("bezug", args), [lauf]),
+    auszuege: useCallback((args) => lauf("auszuege", args), [lauf]),
+    laeuft: m.isPending,
+  };
 }

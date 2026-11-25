@@ -60,6 +60,9 @@ import ZeitWahl from "./ZeitWahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { istLeer } from "../textFormat.js";
 import { entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwuerfeAufraeumen, entwurfWacheStarten } from "../entwurfAblage.js";
+// E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
+import { tagesberichtZieleAn } from "../schalter.js";
+import ZielBezugWahl from "./ZielBezugWahl.jsx";
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -429,6 +432,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     Promise.resolve(p).then(() => setTimeout(() => { const y = box.current; if (y.konflikt && y.aufsetzen) y.aufsetzen(); }, 0), () => {});
   };
 
+  const mitZielen = !nurLesen && !imVoraus && sicher(() => tagesberichtZieleAn() === true, false);   // E2 : clé AUS → rien de neuf
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
   const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
@@ -542,7 +546,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
                   onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
-                  zusatz={typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : undefined} />
+                  zusatz={typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : undefined}
+                  {...(mitZielen ? { zusatz: <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null} /> } : {})} />
               );
             })}
           </section>

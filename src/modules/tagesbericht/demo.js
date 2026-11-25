@@ -933,3 +933,343 @@ function demoMitWeitergaben(menge, profil, datum) {
   for (const id of dialogSpeicher._angenommen(profil, datum)) menge.add(id);
   return menge;
 }
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026) — le magasin E de démo, EN MÉMOIRE, aux formes et règles de
+//  20261125240000_tagesbericht_ziele.sql (mêmes messages). Les jours et les tâches sont LUS dans le magasin du
+//  Tagesbericht ci-dessus (copie, jamais réécrit) ; les Bezüge de démo vivent ici, par (personne, jour, tâche).
+//  DONNÉES INVENTÉES : un Funktionsziel par fonction pour le trimestre en cours (Disposition : Messpunkt avec trois
+//  relevés ; Abrechnung : Meilensteine ; Verwaltung : Ja/Nein — Carla seule écrit sur la Verwaltung : « kleine
+//  Gruppe »), un objectif du trimestre passé clos (« teilweise », avec Warum), un Entwicklungsziel d'Anna
+//  (Meilensteine, « in Arbeit ») et un de Ben ; des Bezüge et Hindernisse d'Anna et de Ben, dont un
+//  « Rückmeldung fehlt » qui revient trois jours sur dix (wiederkehrend).
+// ============================================================
+import { HINDERNIS_ARTEN as Z_ARTEN, quartalVon as zQuartal, quartalPlus as zQuartalPlus, wiederkehrend as zWieder, werktagNr as zWerktag } from "./ziele.js";
+
+const ZID = (n) => `7b000000-0000-4000-8000-00000000c0${String(n).padStart(2, "0")}`;
+export const DEMO_ZIELE = Object.freeze({ dispo: ZID(1), abr: ZID(2), verw: ZID(3), alt: ZID(4), annaEntw: ZID(5), benEntw: ZID(6) });
+const Z_ART_KEYS = Z_ARTEN.map((a) => a.key);
+const Z_OPS = Object.freeze({
+  ziel: ["art", "id", "typ", "funktion_id", "profil_id", "titel", "beschreibung", "von", "bis", "messart", "richtung", "startwert", "zielwert", "einheit", "folgt_auf", "version", "archiviert"],
+  schritt: ["art", "id", "ziel_id", "titel", "position", "erledigt", "archiviert"],
+  stand: ["art", "ziel_id", "stand", "notiz", "version"],
+  abschluss: ["art", "ziel_id", "ergebnis", "warum", "version"],
+  janein: ["art", "ziel_id", "erfuellt", "version"],
+});
+
+function zieleAnfang(heute, tb) {
+  const q = zQuartal(heute);
+  const vq = zQuartal(zQuartalPlus(heute, -1));
+  const P = DEMO_PROFILE;
+  const T = DEMO_THEMEN;
+  const basis = { beschreibung: null, richtung: null, startwert: null, zielwert: null, einheit: null, erfuellt_am: null, status: "aktiv",
+    ergebnis: null, warum: null, stand: null, stand_notiz: null, folgt_auf: null, version: 1, archiviert_am: null, schritte: [], messpunkte: [] };
+  const tagMinus = (n) => berlinTagPlus(heute, -n);
+  const ziele = [
+    { ...basis, id: DEMO_ZIELE.dispo, art: "funktion", funktion_id: "disposition", profil_id: null, titel: "Rückfragen der Baustellen schneller schließen",
+      beschreibung: "Demo: offene Rückfragen am Abend höchstens vier.", von: q.von, bis: q.bis, messart: "messpunkt", richtung: "hoechstens",
+      startwert: 12, zielwert: 4, einheit: "offene Rückfragen", folgt_auf: DEMO_ZIELE.alt,
+      messpunkte: [{ datum: q.von, wert: 12, notiz: null }, { datum: tagMinus(21) > q.von ? tagMinus(21) : q.von, wert: 9, notiz: "Demo: nach Liste" },
+        { datum: tagMinus(3) > q.von ? tagMinus(3) : q.von, wert: 7, notiz: null }].filter((m, i, a) => a.findIndex((x) => x.datum === m.datum) === i) },
+    { ...basis, id: DEMO_ZIELE.abr, art: "funktion", funktion_id: "abrechnung", profil_id: null, titel: "Leistungsnachweise vor Monatsende vollständig",
+      von: q.von, bis: q.bis, messart: "meilensteine",
+      schritte: [{ id: ZID(11), titel: "Prüfliste abgestimmt", position: 1, erledigt_am: tagMinus(30) > q.von ? tagMinus(30) : q.von },
+        { id: ZID(12), titel: "Erinnerung an Kolonnen eingeführt", position: 2, erledigt_am: null },
+        { id: ZID(13), titel: "Monatsabschluss ohne Nachforderung", position: 3, erledigt_am: null }] },
+    { ...basis, id: DEMO_ZIELE.verw, art: "funktion", funktion_id: "verwaltung", profil_id: null, titel: "Ablage digital eingerichtet", von: q.von, bis: q.bis, messart: "janein" },
+    { ...basis, id: DEMO_ZIELE.alt, art: "funktion", funktion_id: "disposition", profil_id: null, titel: "Wochenplanung bis Donnerstag",
+      von: vq.von, bis: vq.bis, messart: "janein", status: "abgeschlossen", ergebnis: "teilweise", warum: "Demo: zwei Kolonnen kamen spät zurück", version: 3 },
+    { ...basis, id: DEMO_ZIELE.annaEntw, art: "person", funktion_id: null, profil_id: P.anna, titel: "Vertretung Abrechnung sicher übernehmen",
+      von: berlinTagPlus(heute, -40), bis: berlinTagPlus(heute, 140), messart: "meilensteine", stand: "in_arbeit", stand_notiz: "Demo: Prüfliste gelernt",
+      schritte: [{ id: ZID(21), titel: "Prüfliste kennen", position: 1, erledigt_am: tagMinus(10) }, { id: ZID(22), titel: "Eine Woche allein vertreten", position: 2, erledigt_am: null }] },
+    { ...basis, id: DEMO_ZIELE.benEntw, art: "person", funktion_id: null, profil_id: P.ben, titel: "Schulung Tabellenkalkulation",
+      von: berlinTagPlus(heute, -20), bis: berlinTagPlus(heute, 160), messart: "janein", stand: "offen" },
+  ];
+  // Les Bezüge : sur les jours d'Anna dont la tâche « Einsatzplanung » porte un texte Zielbezug (le plus récent
+  // d'abord) ; les trois plus récents citent « Rückmeldung fehlt » (wiederkehrend) ; un jour cite son Entwicklungsziel.
+  const bezuege = {};
+  const setz = (profil, datum, thema, ziel_id, hindernis_art) => { bezuege[`${profil}|${datum}|${thema}`] = { ziel_id, hindernis_art }; };
+  const anna = tb.tage.filter((g) => g.profil_id === P.anna && g.datum >= q.von)
+    .filter((g) => g.eintraege.some((e) => e.thema_id === T.einsatzplanung && e.zielbezug))
+    .sort((a, b) => nachTyp(b.datum, a.datum));
+  // trois jours voisins (≤ 10 jours ouvrés) portent « Rückmeldung fehlt » : la Tafel les marque « wiederkehrend »
+  let drei = 0;
+  while (drei + 2 < anna.length && zWerktag(anna[drei].datum) - zWerktag(anna[drei + 2].datum) > 9) drei += 1;
+  anna.slice(0, Math.max(6, drei + 3)).forEach((g, i) => setz(P.anna, g.datum, T.einsatzplanung, i === drei + 3 ? DEMO_ZIELE.annaEntw : DEMO_ZIELE.dispo,
+    i >= drei && i < drei + 3 ? "rueckmeldung" : null));
+  const hind = tb.tage.find((g) => g.profil_id === P.anna && g.datum >= q.von && g.eintraege.some((e) => e.thema_id === T.rueckfragen && e.zielbezug));
+  if (hind) setz(P.anna, hind.datum, T.rueckfragen, DEMO_ZIELE.dispo, "extern");
+  const ben = tb.tage.find((g) => g.profil_id === P.ben && g.datum >= q.von && g.eintraege.some((e) => e.thema_id === T.rechnungen && e.zielbezug));
+  if (ben) setz(P.ben, ben.datum, T.rechnungen, DEMO_ZIELE.abr, "information");
+  return { ziele, bezuege };
+}
+
+function zielJson(z, heute) {
+  return {
+    id: z.id, art: z.art, funktion_id: z.funktion_id, profil_id: z.art === "person" ? z.profil_id : null, titel: z.titel, beschreibung: z.beschreibung,
+    von: z.von, bis: z.bis, messart: z.messart, richtung: z.richtung, startwert: z.startwert, zielwert: z.zielwert, einheit: z.einheit,
+    erfuellt_am: z.erfuellt_am, status: z.status, ergebnis: z.ergebnis, warum: z.warum, stand: z.stand, stand_notiz: z.stand_notiz,
+    folgt_auf: z.folgt_auf, version: z.version, faellig: z.art === "funktion" && z.status === "aktiv" && z.bis < heute,
+    schritte: z.schritte.filter((s) => !s.archiviert_am).sort((a, b) => a.position - b.position || nachTyp(a.titel, b.titel))
+      .map((s) => ({ id: s.id, titel: s.titel, position: s.position, erledigt_am: s.erledigt_am })),
+    messpunkte: [...z.messpunkte].sort((a, b) => nachTyp(a.datum, b.datum)).map((m) => ({ datum: m.datum, wert: m.wert, notiz: m.notiz })),
+  };
+}
+
+/** Le magasin E de démo (mêmes règles que le serveur). `tb` : le magasin du Tagesbericht (lu, jamais écrit). */
+export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, tb = null } = {}) {
+  const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
+  const tbJetzt = () => (tb || demoTagesbericht())._stand();
+  let s = zieleAnfang(heuteJetzt(), tbJetzt());
+  const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
+  const zeitraumPruefen = (von, bis) => { if (!istDatum(von) || !istDatum(bis) || bis < von || tageZwischen(von, bis) > ZEITRAUM_MAX_TAGE) refus("Zeitraum ungültig (höchstens 400 Tage)", "22023"); };
+  const nurLeitung = () => { if (!leitung) refus("Keine Berechtigung", "42501"); };
+  const sortiert = (liste, t) => liste.sort((a, b) => nachTyp(a.art, b.art)
+    || ((t.funktionen.find((f) => f.id === a.funktion_id) || {}).position || 0) - ((t.funktionen.find((f) => f.id === b.funktion_id) || {}).position || 0)
+    || nachTyp(a.von, b.von) || nachTyp(a.titel, b.titel));
+  /** Les lignes du rapport avec leur fonction, leur auteur et leur Bezug (base de la jauge). */
+  const zeilen = (t, von, bis) => {
+    const out = [];
+    for (const g of t.tage) {
+      if (g.archiviert_am || g.datum < von || g.datum > bis) continue;
+      for (const e of g.eintraege) {
+        const th = t.themen.find((x) => x.id === e.thema_id);
+        const b = s.bezuege[`${g.profil_id}|${g.datum}|${e.thema_id}`] || {};
+        out.push({ datum: g.datum, profil: g.profil_id, funktion_id: th ? th.funktion_id : null, thema_id: e.thema_id, titel: th ? th.titel : "",
+          mitText: !!(e.erledigt || e.geplant || e.zielbezug), zielbezug: e.zielbezug || null, ziel_id: b.ziel_id || null, hindernis_art: b.hindernis_art || null });
+      }
+    }
+    return out;
+  };
+  const klein = (z, funktion) => new Set(z.filter((x) => x.funktion_id === funktion && x.mitText).map((x) => x.profil)).size < 2;
+
+  return Object.freeze({
+    zieleLesen: ({ von, bis } = {}) => tor(() => {
+      zeitraumPruefen(von, bis);
+      const t = tbJetzt();
+      const meine = new Set(t.zuordnungen.filter((z) => z.profil_id === ich && !z.archiviert_am && ueberlappt(z, von, bis)).map((z) => z.funktion_id));
+      const ziele = sortiert(s.ziele.filter((z) => !z.archiviert_am && z.von <= bis && z.bis >= von
+        && ((z.art === "funktion" && (leitung || meine.has(z.funktion_id))) || (z.art === "person" && (leitung || z.profil_id === ich)))), t);
+      const bezuege = Object.entries(s.bezuege).map(([k, b]) => { const [p, datum, thema_id] = k.split("|"); return { p, datum, thema_id, ...b }; })
+        .filter((b) => b.p === ich && b.datum >= von && b.datum <= bis && (b.ziel_id || b.hindernis_art))
+        .sort((a, b) => nachTyp(a.datum, b.datum) || nachTyp(a.thema_id, b.thema_id))
+        .map(({ datum, thema_id, ziel_id, hindernis_art }) => ({ datum, thema_id, ziel_id: ziel_id || null, hindernis_art: hindernis_art || null }));
+      return { heute: heuteJetzt(), hindernis_arten: Z_ART_KEYS, ziele: ziele.map((z) => zielJson(z, heuteJetzt())), bezuege };
+    }),
+    zieleSchreiben: (ops) => tor(() => {
+      if (!Array.isArray(ops) || ops.length === 0 || ops.length > 50) refus("Eingabe ungültig — 1 bis 50 Änderungen", "22023");
+      const neu = kopie(s);
+      const heuteD = heuteJetzt();
+      const ids = [];
+      ops.forEach((o, i) => {
+        const nr = i + 1;
+        if (!o || typeof o !== "object") refus("Änderung ungültig", "22023");
+        const erlaubt = Z_OPS[o.art];
+        if (!erlaubt) refus(`Änderung Nr. ${nr} ungültig — Art unbekannt: ${o.art || "—"}`, "22023");
+        for (const k of Object.keys(o)) if (!erlaubt.includes(k)) refus(`Änderung Nr. ${nr} ungültig — Feld nicht vorgesehen: ${k}`, "22023");
+        if (o.art === "ziel") {
+          nurLeitung();
+          let z = neu.ziele.find((x) => x.id === o.id);
+          if (!o.id || !UUID_RE.test(String(o.id))) refus(`Änderung Nr. ${nr} ungültig — Ziel ohne Kennung`, "22023");
+          if (z && o.version !== z.version) refus(KONFLIKT, "40001");
+          if (z && z.status === "abgeschlossen" && !o.archiviert) refus(`Änderung Nr. ${nr} ungültig — das Ziel ist abgeschlossen (verlängern = neues Ziel mit „folgt auf“)`, "22023");
+          const typ = z ? z.art : o.typ;
+          const mess = o.messart || (z && z.messart);
+          const von = o.von || (z && z.von), bis = o.bis || (z && z.bis);
+          if (!["funktion", "person"].includes(typ)) refus(`Änderung Nr. ${nr} ungültig — Zielart: funktion oder person`, "22023");
+          const titel = String(o.titel ?? (z && z.titel) ?? "").trim();
+          if (titel.length < 1 || titel.length > 120) refus(`Änderung Nr. ${nr} ungültig — Titel (1 bis 120 Zeichen) nötig`, "22023");
+          if (!["messpunkt", "meilensteine", "janein"].includes(mess)) refus(`Änderung Nr. ${nr} ungültig — Messart: messpunkt, meilensteine oder janein`, "22023");
+          if (!istDatum(von) || !istDatum(bis) || bis < von) refus(`Änderung Nr. ${nr} ungültig — Zeitraum (von, bis) nötig`, "22023");
+          if (typ === "funktion") {
+            if (!z && !tbJetzt().funktionen.some((f) => f.id === o.funktion_id && !f.archiviert_am)) refus(`Änderung Nr. ${nr} ungültig — Funktion unbekannt`, "22023");
+            const qv = zQuartal(von);
+            if (qv.von !== von || qv.bis !== bis) refus(`Änderung Nr. ${nr} ungültig — ein Funktionsziel gilt genau ein Quartal`, "22023");
+            if (mess === "messpunkt" && ((o.richtung ?? (z && z.richtung)) == null || (o.startwert ?? (z && z.startwert)) == null || (o.zielwert ?? (z && z.zielwert)) == null)) {
+              refus(`Änderung Nr. ${nr} ungültig — Messpunkt: Richtung, Startwert und Zielwert nötig`, "22023");
+            }
+          } else {
+            if (!z && !DEMO_KONTEN.some((k) => k.profil_id === o.profil_id && k.aktiv)) refus(`Änderung Nr. ${nr} ungültig — Entwicklungsziel: nur ein aktives Büro-Konto`, "22023");
+            if (mess === "messpunkt" || "richtung" in o || "startwert" in o || "zielwert" in o || "einheit" in o) {
+              refus(`Änderung Nr. ${nr} ungültig — ein Entwicklungsziel hat keine Kennzahl (Meilensteine oder Ja/Nein)`, "22023");
+            }
+            if (tageZwischen(von, bis) > 400) refus(`Änderung Nr. ${nr} ungültig — höchstens 400 Tage`, "22023");
+          }
+          if (!z) {
+            z = { id: o.id, art: typ, funktion_id: typ === "funktion" ? o.funktion_id : null, profil_id: typ === "person" ? o.profil_id : null,
+              erfuellt_am: null, status: "aktiv", ergebnis: null, warum: null, stand: typ === "person" ? "offen" : null, stand_notiz: null,
+              version: 1, archiviert_am: null, schritte: [], messpunkte: [] };
+            neu.ziele.push(z);
+          } else {
+            z.version += 1;
+          }
+          Object.assign(z, { titel, beschreibung: "beschreibung" in o ? leerAlsNull(o.beschreibung) : (z.beschreibung ?? null), von, bis, messart: mess,
+            richtung: mess === "messpunkt" ? (o.richtung ?? z.richtung) : null, startwert: mess === "messpunkt" ? Number(o.startwert ?? z.startwert) : null,
+            zielwert: mess === "messpunkt" ? Number(o.zielwert ?? z.zielwert) : null,
+            einheit: mess === "messpunkt" ? ("einheit" in o ? leerAlsNull(o.einheit) : (z.einheit ?? null)) : null,
+            folgt_auf: "folgt_auf" in o ? (o.folgt_auf || null) : (z.folgt_auf ?? null),
+            archiviert_am: "archiviert" in o ? (o.archiviert ? (z.archiviert_am || new Date().toISOString()) : null) : (z.archiviert_am ?? null) });
+          ids.push(z.id);
+        } else if (o.art === "schritt") {
+          const z = neu.ziele.find((x) => x.id === o.ziel_id && !x.archiviert_am);
+          if (!o.id || !z) refus(`Änderung Nr. ${nr} ungültig — Meilenstein: Kennung und Ziel nötig`, "22023");
+          if (!(leitung || (z.art === "person" && z.profil_id === ich))) refus("Keine Berechtigung", "42501");
+          if (z.messart !== "meilensteine" || z.status === "abgeschlossen") refus(`Änderung Nr. ${nr} ungültig — dieses Ziel hat keine offenen Meilensteine`, "22023");
+          let st = z.schritte.find((x) => x.id === o.id);
+          if (!st) {
+            const t = String(o.titel || "").trim();
+            if (t.length < 1 || t.length > 120) refus(`Änderung Nr. ${nr} ungültig — Meilenstein: Titel (1 bis 120 Zeichen) nötig`, "22023");
+            if (z.schritte.filter((x) => !x.archiviert_am).length >= 12) refus(`Änderung Nr. ${nr} ungültig — höchstens 12 Meilensteine`, "22023");
+            st = { id: o.id, titel: t, position: Number(o.position || 0), erledigt_am: o.erledigt ? heuteD : null, archiviert_am: o.archiviert ? new Date().toISOString() : null };
+            z.schritte.push(st);
+          } else {
+            if (o.titel != null && String(o.titel).trim()) st.titel = String(o.titel).trim();
+            if (o.position != null) st.position = Number(o.position);
+            if ("erledigt" in o) st.erledigt_am = o.erledigt ? (st.erledigt_am || heuteD) : null;
+            if ("archiviert" in o) st.archiviert_am = o.archiviert ? (st.archiviert_am || new Date().toISOString()) : null;
+          }
+          z.version += 1;
+          ids.push(z.id);
+        } else {
+          const z = neu.ziele.find((x) => x.id === o.ziel_id && !x.archiviert_am);
+          if (!z) refus(`Änderung Nr. ${nr} ungültig — Ziel unbekannt`, "22023");
+          if (o.art === "stand") {
+            if (z.art !== "person") refus(`Änderung Nr. ${nr} ungültig — Stand gibt es nur bei Entwicklungszielen`, "22023");
+            if (z.profil_id !== ich) refus("Keine Berechtigung — den Stand führt die Person selbst", "42501");
+            if (!["offen", "in_arbeit", "erledigt", "zurueckgestellt"].includes(o.stand)) refus(`Änderung Nr. ${nr} ungültig — Stand: offen, in_arbeit, erledigt oder zurueckgestellt`, "22023");
+            if (String(o.notiz || "").length > 500) refus(`Änderung Nr. ${nr} ungültig — Notiz: höchstens 500 Zeichen`, "22023");
+            if (o.version !== z.version) refus(KONFLIKT, "40001");
+            z.stand = o.stand;
+            if ("notiz" in o) z.stand_notiz = leerAlsNull(o.notiz);
+          } else {
+            nurLeitung();
+            if (z.art !== "funktion") refus(`Änderung Nr. ${nr} ungültig — ein Entwicklungsziel hat kein Ergebnis`, "22023");
+            if (o.version !== z.version) refus(KONFLIKT, "40001");
+            if (z.status === "abgeschlossen") refus(`Änderung Nr. ${nr} ungültig — das Ziel ist schon abgeschlossen`, "22023");
+            if (o.art === "abschluss") {
+              if (!["erreicht", "teilweise", "nicht_erreicht"].includes(o.ergebnis)) refus(`Änderung Nr. ${nr} ungültig — Ergebnis: erreicht, teilweise oder nicht_erreicht`, "22023");
+              if (o.ergebnis !== "erreicht" && !String(o.warum || "").trim()) refus(`Änderung Nr. ${nr} ungültig — bitte kurz sagen, woran es lag (Warum)`, "22023");
+              Object.assign(z, { status: "abgeschlossen", ergebnis: o.ergebnis, warum: leerAlsNull(o.warum) });
+            } else {
+              if (z.messart !== "janein" || typeof o.erfuellt !== "boolean") refus(`Änderung Nr. ${nr} ungültig — Ja/Nein: nur bei einem Ja/Nein-Ziel, erfuellt true/false`, "22023");
+              z.erfuellt_am = o.erfuellt ? (z.erfuellt_am || heuteD) : null;
+            }
+          }
+          z.version += 1;
+          ids.push(z.id);
+        }
+      });
+      s = neu;
+      return { angewendet: ops.length, ziele: [...new Set(ids)].sort().map((id) => zielJson(s.ziele.find((z) => z.id === id), heuteD)) };
+    }),
+    messpunktSchreiben: ({ ziel_id, datum, wert = null, notiz = null } = {}) => tor(() => {
+      const heuteD = heuteJetzt();
+      const z = s.ziele.find((x) => x.id === ziel_id && !x.archiviert_am);
+      if (!z || z.art !== "funktion" || z.messart !== "messpunkt") refus("Messpunkt: nur für ein Funktionsziel mit Messpunkt", "22023");
+      const d = istDatum(datum) ? datum : heuteD;
+      const haupt = tbJetzt().zuordnungen.some((x) => x.profil_id === ich && x.funktion_id === z.funktion_id && x.art === "haupt" && !x.archiviert_am && gilt(x, d));
+      if (!leitung && !haupt) refus("Keine Berechtigung — Messpunkte setzen die Leitung und wer die Funktion hält", "42501");
+      if (z.status !== "aktiv") refus("Messpunkt: das Ziel ist abgeschlossen", "22023");
+      if (!istDatum(datum) || datum > heuteD) refus("Messpunkt: Datum bis heute", "22023");
+      if (datum < z.von || datum > z.bis) refus("Messpunkt: Datum im Zeitraum des Ziels", "22023");
+      if (wert == null || Number.isNaN(Number(wert))) refus("Nicht gemessen — kein Messpunkt", "22023");
+      if (!Number.isInteger(Number(wert)) || Number(wert) < 0 || Number(wert) > 1000000) refus("Messpunkt: Wert von 0 bis 1000000", "22023");
+      if (String(notiz || "").length > 500) refus("Messpunkt: Notiz höchstens 500 Zeichen", "22023");
+      const alt = z.messpunkte.find((m) => m.datum === datum);
+      if (alt) Object.assign(alt, { wert: Number(wert), notiz: leerAlsNull(notiz) });
+      else z.messpunkte.push({ datum, wert: Number(wert), notiz: leerAlsNull(notiz) });
+      return zielJson(z, heuteD).messpunkte;
+    }),
+    zielbezugSchreiben: ({ datum, bezuege } = {}) => tor(() => {
+      if (!Array.isArray(bezuege) || bezuege.length === 0 || bezuege.length > 60) refus("Eingabe ungültig — 1 bis 60 Aufgaben", "22023");
+      const t = tbJetzt();
+      const g = t.tage.find((x) => x.profil_id === ich && x.datum === datum && !x.archiviert_am);
+      if (!g) refus("Bitte zuerst den Tag speichern", "22023");
+      const gesehen = new Set();
+      const neu = { ...s.bezuege };
+      for (const b of bezuege) {
+        for (const k of Object.keys(b || {})) if (!["thema_id", "ziel_id", "hindernis_art"].includes(k)) refus(`Bezug ungültig — Feld nicht vorgesehen: ${k}`, "22023");
+        if (!b.thema_id || !UUID_RE.test(String(b.thema_id)) || (b.ziel_id && !UUID_RE.test(String(b.ziel_id)))) refus("Bezug ungültig — Kennung prüfen", "22023");
+        if (gesehen.has(b.thema_id)) refus("Bezug ungültig — Aufgabe fehlt oder doppelt", "22023");
+        gesehen.add(b.thema_id);
+        const art = leerAlsNull(b.hindernis_art);
+        if (art && !Z_ART_KEYS.includes(art)) refus("Hindernis: bitte eine Art aus der Liste wählen", "22023");
+        const e = g.eintraege.find((x) => x.thema_id === b.thema_id);
+        if (!e) refus("Bitte zuerst einen Text zu dieser Aufgabe speichern", "22023");
+        const key = `${ich}|${datum}|${b.thema_id}`;
+        const alt = neu[key] || {};
+        const ziel = b.ziel_id || null;
+        if ((alt.ziel_id || null) === ziel && (alt.hindernis_art || null) === art) continue;
+        if (ziel && ziel !== alt.ziel_id) {
+          const z = s.ziele.find((x) => x.id === ziel);
+          const th = t.themen.find((x) => x.id === b.thema_id);
+          if (!z || z.archiviert_am || z.status !== "aktiv" || datum < z.von || datum > z.bis) refus("Dieses Ziel gilt an diesem Tag nicht", "22023");
+          if ((z.art === "funktion" && (!th || z.funktion_id !== th.funktion_id)) || (z.art === "person" && z.profil_id !== ich)) refus("Dieses Ziel passt nicht zu dieser Aufgabe", "22023");
+        }
+        if (art && !e.zielbezug) refus("Hindernis kurz beschreiben (Feld „Zielbezug & Hindernisse“, dann speichern)", "22023");
+        neu[key] = { ziel_id: ziel, hindernis_art: art };
+      }
+      s = { ...s, bezuege: neu };
+      const liste = g.eintraege.map((e) => ({ thema_id: e.thema_id, ...(neu[`${ich}|${datum}|${e.thema_id}`] || {}) }))
+        .filter((x) => x.ziel_id || x.hindernis_art).sort((a, b) => nachTyp(a.thema_id, b.thema_id))
+        .map((x) => ({ thema_id: x.thema_id, ziel_id: x.ziel_id || null, hindernis_art: x.hindernis_art || null }));
+      return { datum, bezuege: liste };
+    }),
+    zieleJauge: ({ von, bis } = {}) => tor(() => {
+      nurLeitung();
+      zeitraumPruefen(von, bis);
+      const t = tbJetzt();
+      const z = zeilen(t, von, bis);
+      const fz = s.ziele.filter((x) => x.art === "funktion" && !x.archiviert_am && x.von <= bis && x.bis >= von);
+      const ziele = fz.sort((a, b) => nachTyp(a.funktion_id, b.funktion_id) || nachTyp(a.id, b.id)).map((x) => {
+        const k = klein(z, x.funktion_id);
+        const mein = z.filter((r) => r.ziel_id === x.id);
+        return { ziel_id: x.id, funktion_id: x.funktion_id, klein: k, n_bezuege: k ? null : mein.length,
+          letzte_hindernisse: k ? [] : mein.filter((r) => r.hindernis_art).sort((a, b) => nachTyp(b.datum, a.datum) || nachTyp(a.hindernis_art, b.hindernis_art)).slice(0, 3).map((r) => r.hindernis_art) };
+      });
+      const zellen = new Map();
+      for (const r of z) if (r.hindernis_art) {
+        const k = `${r.funktion_id}|${r.hindernis_art}`;
+        if (!zellen.has(k)) zellen.set(k, { funktion_id: r.funktion_id, art: r.hindernis_art, tage: new Set() });
+        zellen.get(k).tage.add(r.datum);
+      }
+      const tafel = [];
+      const kleinGesehen = new Set();
+      for (const c of zellen.values()) {
+        if (klein(z, c.funktion_id)) {
+          if (!kleinGesehen.has(c.funktion_id)) { kleinGesehen.add(c.funktion_id); tafel.push({ funktion_id: c.funktion_id, art: null, klein: true, n_tage: null, wiederkehrend: null }); }
+        } else {
+          tafel.push({ funktion_id: c.funktion_id, art: c.art, klein: false, n_tage: c.tage.size, wiederkehrend: zWieder([...c.tage]) });
+        }
+      }
+      tafel.sort((a, b) => nachTyp(a.funktion_id, b.funktion_id) || nachTyp(a.art || "", b.art || ""));
+      const hindernis_tage = {};
+      for (const art of Z_ART_KEYS) {
+        const n = new Set(z.filter((r) => r.hindernis_art === art).map((r) => r.datum)).size;
+        if (n) hindernis_tage[art] = n;
+      }
+      return { von, bis, ziele, tafel, team: { n_bezuege: z.filter((r) => r.ziel_id && fz.some((x) => x.id === r.ziel_id)).length, hindernis_tage } };
+    }),
+    hindernisAuszuege: ({ funktion, art, von, bis } = {}) => tor(() => {
+      nurLeitung();
+      zeitraumPruefen(von, bis);
+      if (!Z_ART_KEYS.includes(art)) refus("Hindernis: Art aus der Liste", "22023");
+      const z = zeilen(tbJetzt(), von, bis);
+      if (klein(z, funktion)) return { klein: true, auszuege: [] };
+      return { klein: false, auszuege: z.filter((r) => r.funktion_id === funktion && r.hindernis_art === art)
+        .sort((a, b) => nachTyp(b.datum, a.datum) || nachTyp(a.titel, b.titel)).slice(0, 50)
+        .map((r) => ({ datum: r.datum, thema_id: r.thema_id, thema: r.titel, text: r.zielbezug })) };
+    }),
+    /** Bancs : l'état brut (copie). */
+    _stand: () => kopie(s),
+  });
+}
+
+let zieleSpeicher = null;
+/** Le magasin E de démo de l'onglet (créé au premier appel, sur le magasin du Tagesbericht de l'onglet). */
+export function demoZiele() {
+  if (!zieleSpeicher) zieleSpeicher = demoZieleErstellen();
+  return zieleSpeicher;
+}
+/** Bancs : repartir du magasin E d'origine. */
+export function _demoZieleZuruecksetzen() { zieleSpeicher = null; }

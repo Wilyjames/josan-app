@@ -206,3 +206,57 @@ async function teamSendenEcht({ id, absender, an, text }) {
   if (!r || !r.nachricht) throw new Error("Team hat die Nachricht nicht angenommen");
   return r;
 }
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026 ; serveur 20261125240000_tagesbericht_ziele.sql, clé
+//  tagesbericht:ziele EN PLUS de tagesbericht:modul). Mêmes formes de retour que plus haut : la donnée du
+//  serveur, ou `{ fehler, code }` (jamais une exception). En démo : demo.js, section E (demoZiele).
+//    · zieleLesen({ von, bis })                 → { heute, hindernis_arten, ziele:[Ziel], bezuege:[{ datum, thema_id, ziel_id, hindernis_art }] }
+//    · zieleSchreiben(ops)                      → { angewendet, ziele:[Ziel] }   (1 à 50 ops, tout ou rien)
+//    · messpunktSchreiben({ ziel_id, datum, wert, notiz }) → [{ datum, wert, notiz }]
+//    · zielbezugSchreiben({ datum, bezuege })   → { datum, bezuege:[…] }  (la version du jour ne change pas)
+//    · zieleJauge({ von, bis })                 → { von, bis, ziele:[{ ziel_id, funktion_id, klein, n_bezuege, letzte_hindernisse }],
+//                                                   tafel:[{ funktion_id, art, klein, n_tage, wiederkehrend }], team:{ n_bezuege, hindernis_tage } }
+//    · hindernisAuszuege({ funktion, art, von, bis }) → { klein, auszuege:[{ datum, thema_id, thema, text }] }
+//  Aucune de ces formes ne porte un profil_id, sauf un Entwicklungsziel (lu par la personne et la leitung).
+// ============================================================
+const ZIELE_NICHT = "Ziele konnten nicht geladen werden.";
+let demoZieleModul = null;
+/** Démo : le magasin E (chargé à la demande, comme la porte réelle). */
+const demoZ = (fn, art = {}) => Promise.resolve()
+  .then(async () => { if (!demoZieleModul) demoZieleModul = await import("./demo.js"); return demoStoerungAntwort(demoStoerung(), art) || fn(demoZieleModul.demoZiele()); });
+
+export const zieleRepository = Object.freeze({
+  zieleLesen({ von, bis } = {}) {
+    if (demoAktiv()) return demoZ((d) => d.zieleLesen({ von, bis }));
+    return aufruf(ZIELE_NICHT, (supabase) => supabase.rpc("tagesbericht_ziele_lesen", { p_von: von, p_bis: bis }));
+  },
+  zieleSchreiben(ops) {
+    if (!Array.isArray(ops) || ops.length === 0 || ops.length > 50) return Promise.resolve({ fehler: "Eingabe ungültig — 1 bis 50 Änderungen", code: "22023" });
+    if (demoAktiv()) return demoZ((d) => d.zieleSchreiben(ops), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_ziele_schreiben", { p_ops: ops }));
+  },
+  messpunktSchreiben({ ziel_id, datum, wert = null, notiz = null } = {}) {
+    const w = wert == null || wert === "" ? null : Number(wert);
+    if (demoAktiv()) return demoZ((d) => d.messpunktSchreiben({ ziel_id, datum, wert: w, notiz }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_messpunkt_schreiben",
+      { p_ziel_id: ziel_id, p_datum: datum, p_wert: w, p_notiz: notiz == null || String(notiz).trim() === "" ? null : String(notiz) }));
+  },
+  zielbezugSchreiben({ datum, bezuege } = {}) {
+    const liste = (Array.isArray(bezuege) ? bezuege : []).map((b) => ({
+      thema_id: b && b.thema_id != null ? b.thema_id : null,
+      ziel_id: b && b.ziel_id ? b.ziel_id : null,
+      hindernis_art: b && b.hindernis_art ? b.hindernis_art : null,
+    }));
+    if (demoAktiv()) return demoZ((d) => d.zielbezugSchreiben({ datum, bezuege: liste }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_zielbezug_schreiben", { p_datum: datum, p_bezuege: liste }));
+  },
+  zieleJauge({ von, bis } = {}) {
+    if (demoAktiv()) return demoZ((d) => d.zieleJauge({ von, bis }));
+    return aufruf(ZIELE_NICHT, (supabase) => supabase.rpc("tagesbericht_ziele_jauge", { p_von: von, p_bis: bis }));
+  },
+  hindernisAuszuege({ funktion, art, von, bis } = {}) {
+    if (demoAktiv()) return demoZ((d) => d.hindernisAuszuege({ funktion, art, von, bis }));
+    return aufruf(ZIELE_NICHT, (supabase) => supabase.rpc("tagesbericht_hindernis_auszuege", { p_funktion: funktion, p_art: art, p_von: von, p_bis: bis }));
+  },
+});

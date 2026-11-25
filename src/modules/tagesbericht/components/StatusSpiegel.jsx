@@ -9,6 +9,9 @@
 /* eslint-disable react-refresh/only-export-components -- les segments de la barre sont exportés pour le banc */
 import { tt } from "../../../i18n.js";
 import { STATUS } from "../konstanten.js";
+// E3 (25.11.2026) : sous la clé tagesbericht:ziele, la colonne « Zielbezüge » PAR PERSONNE disparaît (les Zielbezüge
+// se lisent par fonction dans l'onglet « Ziele »). Clé AUS : EXTRA d'hier, le même objet.
+import { tagesberichtZieleAn } from "../schalter.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const z = (n) => ZAHL.format(Number(n) || 0);
@@ -20,6 +23,8 @@ const EXTRA = [
   { key: "erfasst", label: "erfasste Tage" },
   { key: "offen", label: "offene Tage" },
 ];
+const EXTRA_OHNE_ZIEL = EXTRA.filter((e) => e.key !== "ziel");
+const extraSpalten = () => { try { return tagesberichtZieleAn() === true ? EXTRA_OHNE_ZIEL : EXTRA; } catch { return EXTRA; } };
 
 /** Les segments de la barre : un par statut présent, en part du total des jours à statut. */
 export function balkenTeile(status) {
@@ -42,14 +47,14 @@ function Balken({ status }) {
   );
 }
 
-function Zeile({ id, name, k, summe }) {
+function Zeile({ id, name, k, summe, extra = EXTRA }) {
   const kz = k || {};
   const st = kz.status || {};
   return (
     <tr className={summe ? "tb-matrix-zeile tb-matrix-summe" : "tb-matrix-zeile"} data-person={id}>
       <th scope="row">{name}</th>
       {STATUS.map((s) => <td key={s.key} className="tb-matrix-zelle" data-status={s.key}>{z(st[s.key])}</td>)}
-      {EXTRA.map((e) => <td key={e.key} className="tb-matrix-summe" data-wert={e.key}>{z(kz[e.key])}</td>)}
+      {extra.map((e) => <td key={e.key} className="tb-matrix-summe" data-wert={e.key}>{z(kz[e.key])}</td>)}
       <td><Balken status={st} /></td>
     </tr>
   );
@@ -59,6 +64,7 @@ function Zeile({ id, name, k, summe }) {
  * @param {{ zeilen: { profil_id:string, name:string, k:object }[], summe?: object }} props
  */
 export default function StatusSpiegel({ zeilen = [], summe }) {
+  const extra = extraSpalten();
   return (
     // le défilement dans le cadre (téléphone) vient de la feuille : .tb-spiegel{overflow-x:auto;max-width:100%}
     <div className="tb-spiegel" role="region" aria-label={tt("Status-Spiegel")} tabIndex={0}>
@@ -67,13 +73,13 @@ export default function StatusSpiegel({ zeilen = [], summe }) {
           <tr>
             <th scope="col">{tt("Person")}</th>
             {STATUS.map((s) => <th key={s.key} scope="col">{tt(s.label)}</th>)}
-            {EXTRA.map((e) => <th key={e.key} scope="col" className="tb-matrix-summe">{tt(e.label)}</th>)}
+            {extra.map((e) => <th key={e.key} scope="col" className="tb-matrix-summe">{tt(e.label)}</th>)}
             <th scope="col">{tt("Verteilung")}</th>
           </tr>
         </thead>
         <tbody>
-          {zeilen.map((r) => <Zeile key={r.profil_id} id={r.profil_id} name={r.name} k={r.k} />)}
-          {summe ? <Zeile id="TEAM" name={tt("TEAM GESAMT")} k={summe} summe /> : null}
+          {zeilen.map((r) => <Zeile key={r.profil_id} id={r.profil_id} name={r.name} k={r.k} extra={extra} />)}
+          {summe ? <Zeile id="TEAM" name={tt("TEAM GESAMT")} k={summe} summe extra={extra} /> : null}
         </tbody>
       </table>
     </div>
