@@ -136,7 +136,7 @@ export default function Bestaetigen({
               Devant un secret, il n'y a PAS de choix sans conséquence — un
               seul bouton, et il vaut « j'ai noté ». */}
           {!geheimnis && (
-            <button ref={okRef} className="btn-ghost" onClick={onAbbrechen}>
+            <button ref={okRef} className="btn-ghost" style={{ color: "var(--tinte)" }} onClick={onAbbrechen}>
               {abbrechenLabel || tt("Abbrechen")}</button>
           )}
           {/* Test final 11.08 · DÉFAUT n°55 — LE BOUTON FERMÉ EXPLIQUAIT LA
