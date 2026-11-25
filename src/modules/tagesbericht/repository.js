@@ -418,3 +418,31 @@ export const zieleRepository = Object.freeze({
     return aufruf(ZIELE_NICHT, (supabase) => supabase.rpc("tagesbericht_hindernis_auszuege", { p_funktion: funktion, p_art: art, p_von: von, p_bis: bis }));
   },
 });
+
+// ============================================================
+//  SECTION A+3 · DSGVO DES ÉTAPES (20261125310000, clé tagesbericht:datenschutz ET la clé de l'étape :
+//  tagesbericht:dialog pour B, tagesbericht:ziele pour E ; aucune clé neuve). Mêmes formes de retour que plus haut.
+//    · stufenSchwaerzen({ objekt, id, feld, version }) → { objekt, id, feld, geschwaerzt: true, durch, version }
+//      objekt "rueckmeldung" (feld "text"), "weitergabe" ("notiz"), "ziel" ("titel" | "beschreibung" | "warum" |
+//      "stand_notiz"), "schritt" ("titel"), "messpunkt" ("notiz") ; `version` = celle rendue par l'Auskunft
+//      (tagesbericht_auskunft : sections dialog / ziele). Refus : 42501 (droit, clé), 22023 (rien à schwärzen,
+//      objet ou champ inconnu), PT409 → KONFLIKT_CODE (version dépassée : relire l'Auskunft).
+//  L'Auskunft (auskunft({ jahr }) plus haut) rend en plus, sous la clé de chaque étape : `dialog`, `ziele`,
+//  `vertretung` (sommaire) et `zielbezuege` (une année). En démo : aucune étape n'est servie — refus 42501.
+// ============================================================
+const STUFEN_SCHWAERZEN_NICHT = "Nicht geschwärzt — bitte erneut versuchen.";
+export const STUFEN_SCHWAERZEN_FELDER = Object.freeze({
+  rueckmeldung: Object.freeze(["text"]), weitergabe: Object.freeze(["notiz"]),
+  ziel: Object.freeze(["titel", "beschreibung", "warum", "stand_notiz"]), schritt: Object.freeze(["titel"]), messpunkt: Object.freeze(["notiz"]),
+});
+
+export const dsgvoStufenRepository = Object.freeze({
+  /** A+3 · Schwärzen (Art. 17) d'un texte de B ou E. → { objekt, id, feld, geschwaerzt, durch, version } */
+  stufenSchwaerzen({ objekt, id, feld, version } = {}) {
+    const felder = STUFEN_SCHWAERZEN_FELDER[objekt];
+    if (!felder || !felder.includes(feld) || !id) return Promise.resolve({ fehler: "Schwärzen: Objekt oder Feld ungültig", code: "22023" });
+    if (demoAktiv()) return demo(() => ({ fehler: "In der Demo nicht verfügbar", code: "42501" }), { schreibt: true });
+    return aufruf(STUFEN_SCHWAERZEN_NICHT, (supabase) => supabase.rpc("tagesbericht_stufen_schwaerzen",
+      { p_objekt: objekt, p_id: id, p_feld: feld, p_version: version == null ? null : Number(version) }));
+  },
+});

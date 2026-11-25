@@ -263,6 +263,61 @@ aucun compte. Client : `zieleRepository` (`repository.js`, section E), hooks `us
 Écrans (sous la clé) : `ZielBezugWahl` (dans la `ThemaKarte`, prop `zusatz`), `MeineZiele` (Mein Tagesbericht), onglet « Ziele »
 `ZieleTeam` (Tagesberichte Team) ; la colonne « Zielbezüge » par personne du `StatusSpiegel` disparaît. Clé AUS : rien de cela.
 
+### 2 sexies. A+3 · DSGVO des étapes (`20261125310000_tagesbericht_dsgvo_etapes.sql`, aucune clé neuve)
+
+Clés : `tagesbericht:datenschutz` (et `tagesbericht:modul`) **et** la clé de l'étape : `tagesbericht:dialog` (B),
+`tagesbericht:ziele` (E), `tagesbericht:vertretung` (D). Clé d'étape AUS : sa section n'existe pas dans l'Auskunft ; le
+Schwärzen de ses textes → 42501. Toutes les clés d'étape AUS : `tagesbericht_auskunft` rend ce que rendait `20261125100000`,
+au bit près (banc).
+
+`tagesbericht_auskunft(p_jahr)` — **redéfinie** (toujours soi, aucun paramètre de profil) ; en plus :
+
+```
+sommaire + dialog: { nachrichten:[{ id, datum, thema_id, titel, art, eigener_bericht, von_rolle:"selbst"|"leitung", text|null,
+                                    zitat_feld, erstellt_am, korrekturen, zurueckgezogen, geschwaerzt, version, schwaerzbar }],
+                     punkte:[{ id, datum, thema_id, titel, dringend, gesetzt_am, status, erledigt_am, ohne_antwort }],
+                     weitergaben:{ gegeben:[{ id, datum, thema_id, titel, notiz|null, status, erstellt_am, entschieden_am,
+                                               korrekturen, geschwaerzt, version, schwaerzbar }],
+                                   erhalten:[{ id, datum, thema_id, titel, notiz|null, status, erstellt_am, entschieden_am, geschwaerzt }] },
+                     gelesen:[{ datum, gelesen_am, eigener_bericht }] }
+sommaire + ziele:  { entwicklungsziele:[{ id, titel, beschreibung, von, bis, messart, status, stand, stand_notiz, erstellt_am,
+                                          geaendert_am, archiviert, korrekturen, version, schwaerzbar,
+                                          schritte:[{ id, titel, position, erledigt_am, archiviert, schwaerzbar }] }],
+                     messpunkt_notizen:[{ id, ziel_id, ziel_titel, datum, wert, notiz|null, erfasst_am, geschwaerzt, version, schwaerzbar }] }
+sommaire + vertretung: { fenster:[{ id, von, bis, quelle, rueckwirkend, version, erstellt_am, geaendert_am, archiviert, korrekturen }],
+                         absagen:[{ funktion_id, funktion, datum, erstellt_am, archiviert }],
+                         zuordnungen:[{ funktion_id, art, gueltig_ab, rang, korrekturen }] }
+année + zielbezuege: [{ datum, thema_id, ziel_id, ziel_titel, hindernis_art }]
+```
+
+Jamais l'uuid d'un auteur ni d'un autre rapport (`von`, `an`, `erledigt_von`, `gesetzt_von`, `geaendert_von`, `erfasst_von`) ;
+un texte retiré ou schwärzé : `null`. Dans un objectif, un champ schwärzé garde la marque « — geschwärzt — ».
+
+`tagesbericht_stufen_schwaerzen(p_objekt text, p_id uuid, p_feld text, p_version int)` (authenticated, service_role) →
+`{ objekt, id, feld, geschwaerzt:true, durch:"selbst"|"leitung", version }`.
+
+| objekt | feld | qui |
+|---|---|---|
+| `rueckmeldung` | `text` | l'auteur ; la leitung pour tout |
+| `weitergabe` | `notiz` | le donneur ; la leitung |
+| `ziel` | `titel`, `beschreibung`, `warum` | la leitung |
+| `ziel` | `stand_notiz` | la personne de SON Entwicklungsziel ; la leitung |
+| `schritt` | `titel` | la personne de SON Entwicklungsziel ; la leitung |
+| `messpunkt` | `notiz` | qui l'a saisi ; la leitung |
+
+Le texte devient « — geschwärzt — » en base (la ligne reste) ; korrektur `{ art:"geschwaerzt", feld, am, durch }` (schritt : sur
+l'objectif, avec `schritt_id`). `version` exigée = celle de l'Auskunft : ziel et schritt = `tagesbericht_ziele.version` ; les
+autres = 1 + le nombre de korrekturen. Refus : 42501 (droit, clé), 22023 (objet ou champ inconnu, rien à schwärzen, retiré),
+**PT409** (version dépassée ; jamais 40001). D n'a aucun texte libre. Client : `dsgvoStufenRepository.stufenSchwaerzen`
+(`repository.js`, section A+3), hook `useStufenSchwaerzen` ; écran `MeineDatenStufen` (dans `MeineDaten`, seulement quand une
+section d'étape est rendue). B · zurücknehmen : la marque « — zurückgenommen — » de `20261125220000` (rien en clair).
+
+`tagesbericht_aufbewahrung_purgen` — **redéfinie**, même échéance, même clé de réel, à blanc par défaut ; LISTE FERMÉE :
+`tagesbericht_eintraege`, `_tage`, `_erinnerungen`, `_rueckmeldungen`, `_faden_gelesen`, `_gf_punkte`, `_weitergaben`,
+`_ziel_messpunkte`, `_ziel_schritte`, `_ziele` (bis < grenze, gardé tant qu'un objectif ou une entrée gardés le citent),
+`_absagen`, `_fenster` (bis < grenze ; jamais « bis auf Weiteres »). `vorher` / `faellig` / `geloescht` / `nachher` portent ces
+12 clés.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.

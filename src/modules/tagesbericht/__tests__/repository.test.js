@@ -83,6 +83,12 @@ describe("① les RPC du contrat", () => {
     expect(genannt.filter((n) => E.includes(n))).toEqual([...E].sort());
     for (const n of E) expect(migE, n).toContain(`create or replace function public.${n}(`);
     genannt.splice(0, genannt.length, ...genannt.filter((n) => !E.includes(n)));
+    // A+3 (section A+3 de repository.js, 20261125310000) : jugé à part
+    const A3 = ["tagesbericht_stufen_schwaerzen"];
+    const migA3 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125310000_tagesbericht_dsgvo_etapes.sql"), "utf8");
+    expect(genannt.filter((n) => A3.includes(n))).toEqual(A3);
+    for (const n of A3) expect(migA3, n).toContain(`create or replace function public.${n}(`);
+    genannt.splice(0, genannt.length, ...genannt.filter((n) => !A3.includes(n)));
     expect(genannt).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
       ...G3, "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen"]);
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");

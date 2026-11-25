@@ -65,3 +65,12 @@ update public.app_config set value = value || '{"tagesbericht:aufbewahrung_loesc
 
 - Wirkung: sofort am Server (nächster Aufruf).
 - **Keine Daten werden entfernt**: das Löschprotokoll bleibt. Was nach Ablauf gelöscht wurde, kommt nicht zurück (das ist der Zweck).
+
+## A+3 — geschlossene Liste erweitert (`20261125310000`)
+
+Gleicher Schlüssel, gleiche Frist (Jahresende + 3 Jahre), Probelauf als Standard. Zusätzlich gelöscht werden: Rückmeldungen,
+gelesene Fäden, „Braucht GF“, Weitergaben (Tag < Grenze); Messpunkte (Tag < Grenze), Meilensteine und Ziele, deren Zeitraum vor
+der Grenze endet (ein Ziel bleibt, solange ein bleibendes Ziel oder ein bleibender Eintrag darauf verweist); „Kann nicht
+vertreten“ (Tag < Grenze) und Abwesenheitsfenster, die vor der Grenze enden („bis auf Weiteres“ nie). Nie: Stammdaten, Lohn,
+Zeit, Urlaub, Abwesenheiten der Personalabteilung, event_log, app_state. Das Protokoll zählt die 12 Tabellen (vorher, fällig,
+gelöscht, nachher).
