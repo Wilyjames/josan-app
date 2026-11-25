@@ -8,130 +8,363 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#0E6B6B}a:hover{color:#0A4F4F}
+a{color:#6F5926}a:hover{color:#4F3F1A}
 button{font-family:inherit}
 </style>
 </helmet>
-<div style="min-height: 1000px; box-sizing: border-box; background: #F5F3EE; font-family: Inter, system-ui, sans-serif; color: #1B1D21">
+<div style="min-height: 1200px; background: #F6F4EE; font-family: Inter, system-ui, sans-serif; color: #1C2027; display: flex; flex-wrap: wrap; align-items: stretch">
 
-<header style="background: #1B1D21; color: #FFFFFF">
-<div style="max-width: 1360px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<div style="display: flex; align-items: center; gap: 12px">
-<div style="width: 36px; height: 36px; border-radius: 10px; background: #0E6B6B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
-<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C7CBD1; text-transform: uppercase; letter-spacing: 0.05em">Geschäftsführung</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">Tagesberichte · Team</span></div>
+<nav aria-label="Hauptmenü" style="flex: 0 0 248px; background: #1B2537; color: #D9DEE7; padding: 22px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<div style="width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(180deg,#D4BC85,#C9A44C); color: #221A08; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">J</div>
+<div style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px; color: #F6F0E0">Josan</span><span style="font-size: 11px; color: #D4BC85; letter-spacing: 0.08em">BÜRO</span></div>
 </div>
-<div style="display: flex; align-items: center; gap: 10px">
-<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; background: #2A2D33; color: #C7CBD1; font-size: 14px; min-width: 240px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Person oder Thema suchen" aria-label="Suchen" style="border: 0; background: transparent; color: #FFFFFF; font-size: 14px; font-family: inherit; outline: none; width: 100%"></label>
-<div style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1B1D21; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px" aria-label="Angemeldet als Geschäftsführung">GF</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.1em; color: #9AA6B4; padding: 0 12px 6px">ARBEIT</span>
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; color: #D9DEE7; text-decoration: none; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Heute</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; color: #D9DEE7; text-decoration: none; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h7"/></svg>Disposition</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; color: #D9DEE7; text-decoration: none; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Meine Aufgaben</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; color: #D9DEE7; text-decoration: none; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>Team</a>
 </div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.1em; color: #9AA6B4; padding: 0 12px 6px">TAGESBERICHT</span>
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; color: #D9DEE7; text-decoration: none; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Mein Tagesbericht</a>
+<a href="Cockpit.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; background: #2F3C57; color: #F6F0E0; text-decoration: none; font-size: 14px; font-weight: 600; box-shadow: inset 3px 0 0 #C9A44C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4BC85" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Tagesberichte Team</a>
+<a href="Stand.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; color: #D9DEE7; text-decoration: none; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tagesbericht · Stand</a>
 </div>
-<nav aria-label="Bereiche" style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; flex-wrap: wrap">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="8">
-<a href="{{t.href}}" style="{{t.style}}" aria-current="{{t.current}}">{{t.label}}</a>
-</sc-for>
+<a href="#" style="margin-top: auto; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 11px; color: #D9DEE7; text-decoration: none; font-size: 14px"><span style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg,#D4BC85,#C9A44C); color: #221A08; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">GF</span><span style="display: flex; flex-direction: column"><span>Mein Konto</span><span style="font-size: 11px; color: #9AA6B4">Geschäftsführung</span></span></a>
 </nav>
+
+<div style="flex: 999 1 900px; min-width: 0; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 1440px">
+
+<header style="background: linear-gradient(180deg,#1b222d,#28323f); border-radius: 20px; padding: 22px 28px 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 8px 30px rgba(16,19,25,.12)">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; letter-spacing: 0.12em; color: #D4BC85; font-weight: 700">TAGESBERICHT</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 650; color: #F6F0E0">Tagesberichte · Team</h1>
+<span style="font-size: 14px; color: #B9C2D0">Quoten, Stunden und offene Tage des Teams.</span>
+</div>
+<span style="font-size: 13px; color: #B9C2D0">Mittwoch, 25. November 2026</span>
+</div>
+<div role="tablist" aria-label="Bereiche" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 8px">
+<sc-for list="{{reiter}}" as="r" hint-placeholder-count="10">
+<a href="{{r.href}}" role="tab" aria-selected="{{r.sel}}" style="{{r.style}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"/></svg>{{r.label}}</a>
+</sc-for>
+</div>
 </header>
 
-<main style="max-width: 1360px; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Guten Morgen</h1><p style="margin: 6px 0 0; color: #5B616B; font-size: 15px">Mittwoch, 25. November · KW 48 · 9 Personen im Büro</p></div>
-<div role="group" aria-label="Zeitraum" style="display: flex; gap: 4px; padding: 4px; background: #EAE6DE; border-radius: 12px">
-<button aria-pressed="true" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: #FFFFFF; font-weight: 600; font-size: 14px; color: #1B1D21">Heute</button>
-<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font-size: 14px; color: #4A4F57">Woche</button>
-<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font-size: 14px; color: #4A4F57">Monat</button>
+<div role="group" aria-label="Zeitraum" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #FBFAF6; border: 1px solid #EEEAE1; border-radius: 16px; padding: 6px">
+<div role="radiogroup" aria-label="Ansicht des Zeitraums" style="display: flex; gap: 2px; background: #F1EDE3; border-radius: 12px; padding: 3px">
+<button role="radio" aria-checked="false" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: transparent; color: #45505F; font-size: 14px; font-weight: 500">Jahr</button>
+<button role="radio" aria-checked="true" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #FFFFFF; color: #1C2027; font-size: 14px; font-weight: 700; box-shadow: 0 1px 2px rgba(16,19,25,.08)">Monat</button>
+<button role="radio" aria-checked="false" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: transparent; color: #45505F; font-size: 14px; font-weight: 500">KW</button>
 </div>
+<div style="display: flex; align-items: center; gap: 4px; margin-left: 8px">
+<button style="height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: #45505F; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Zurück</button>
+<span aria-live="polite" style="min-width: 160px; text-align: center; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">November 2026</span>
+<button style="height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: #45505F; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Weiter<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<button style="margin-left: auto; height: 44px; padding: 0 16px; border-radius: 13px; border: 1.5px solid #E2D9C8; background: #FFFFFF; color: #1C2027; font-size: 14px; font-weight: 600">Heute</button>
 </div>
 
-<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(27,29,33,0.06)">
-<span style="font-size: 13px; color: #5B616B">{{k.label}}</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; line-height: 1">{{k.wert}}</span>
-<span style="{{k.subStyle}}">{{k.sub}}</span>
+<section aria-labelledby="op-titel" style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 1px 2px rgba(16,19,25,.05), 0 4px 16px rgba(16,19,25,.06); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 20px; padding: 22px 28px; border-bottom: 1px solid #EEEAE1; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672">BRAUCHT GF</span>
+<h2 id="op-titel" style="margin: 0; font-size: 22px; font-weight: 700">Offene Punkte</h2>
 </div>
+<div style="display: flex; gap: 8px; margin-left: auto; align-items: center">
+<span style="display: flex; align-items: baseline; gap: 8px; height: 44px; padding: 0 16px; border-radius: 14px; background: #F6F4EE; align-items: center"><span style="font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">3</span><span style="font-size: 13px; color: #45505F">offen</span></span>
+<span style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 14px; background: #F5E5E3; color: #8E2A2A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span style="font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">1</span><span style="font-size: 13px; font-weight: 600">dringend</span></span>
+</div>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{punkte}}" as="p" hint-placeholder-count="3">
+<li style="{{p.zeile}}">
+<span style="{{p.mono}}">{{p.kurz}}</span>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 15px; font-weight: 700">{{p.name}}</span>
+<span style="font-size: 14px; color: #45505F">{{p.wo}}</span>
+<span style="{{p.dringend}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>dringend</span>
+<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #F6F4EE; color: #45505F; font-size: 12px; font-weight: 600; display: flex; align-items: center; font-variant-numeric: tabular-nums">{{p.seit}}</span>
+</div>
+<span style="font-size: 15px; line-height: 1.55; color: #1C2027">{{p.anliegen}}</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<a href="Lesen.dc.html" style="height: 44px; padding: 0 18px; border-radius: 13px; border: 1.5px solid #E2D9C8; background: #FFFFFF; color: #1C2027; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; text-decoration: none; box-sizing: border-box">Öffnen<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<button style="height: 44px; padding: 0 14px; border-radius: 13px; border: 0; background: transparent; color: #6F5926; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Erledigt</button>
+</div>
+</li>
 </sc-for>
+</ul>
 </section>
 
-<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
-<section style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 17px; font-weight: 600">Personen</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px">
-<sc-for list="{{personen}}" as="p" hint-placeholder-count="6">
-<a href="Lesen.dc.html" style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #1B1D21; border: 1.5px solid #E4E0D8">
-<span style="display: flex; align-items: center; gap: 12px">
-<span style="{{p.avatar}}">{{p.init}}</span>
-<span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 15px">{{p.name}}</span><span style="font-size: 13px; color: #5B616B">{{p.funktion}}</span></span>
-<span style="{{p.badge}}">{{p.status}}</span>
+<section aria-labelledby="kz-titel" style="background: #FFFFFF; border-radius: 20px; padding: 24px 28px; box-shadow: 0 1px 2px rgba(16,19,25,.05), 0 4px 16px rgba(16,19,25,.06); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672">NOVEMBER 2026 · BIS GESTERN</span><h2 id="kz-titel" style="margin: 0; font-size: 19px; font-weight: 700">Kennzahlen des Teams</h2></div>
+<span style="font-size: 13px; color: #5F6672">Eine Kennzahl wählen: die Liste darunter zeigt sie.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{kacheln}}" as="k" hint-placeholder-count="8">
+<button aria-pressed="{{k.pressed}}" aria-label="{{k.aria}}" style="{{k.style}}">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672">{{k.label}}</span>
+<span style="font-size: 30px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #1C2027">{{k.wert}}</span>
+<span style="font-size: 13px; color: #5F6672">{{k.sub}}</span>
+<span style="{{k.marke}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filter aktiv</span>
+</button>
+</sc-for>
+</div>
+
+<div style="background: #FBFAF6; border: 1px solid #EEEAE1; border-radius: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid #EEEAE1; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Gefiltert: offene Tage</span>
+<span style="font-size: 13px; color: #5F6672">Reihenfolge nach Name</span>
+<button style="margin-left: auto; height: 44px; padding: 0 14px; border-radius: 13px; border: 0; background: transparent; color: #6F5926; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Filter aufheben</button>
+</div>
+<div role="table" aria-label="Offene Tage je Person" style="display: flex; flex-direction: column">
+<div role="row" style="display: grid; grid-template-columns: minmax(160px, 220px) 90px 1fr; gap: 16px; padding: 10px 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672"><span role="columnheader">PERSON</span><span role="columnheader">TAGE</span><span role="columnheader">OFFENE TAGE</span></div>
+<sc-for list="{{gefiltert}}" as="g" hint-placeholder-count="4">
+<div role="row" style="display: grid; grid-template-columns: minmax(160px, 220px) 90px 1fr; gap: 16px; padding: 10px 20px; align-items: center; border-top: 1px solid #EEEAE1; background: #FFFFFF">
+<span role="cell" style="font-size: 15px; font-weight: 600">{{g.name}}</span>
+<span role="cell" style="font-size: 15px; font-variant-numeric: tabular-nums; color: #45505F">{{g.wert}}</span>
+<span role="cell" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{g.tage}}" as="t" hint-placeholder-count="3">
+<a href="Lesen.dc.html" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #E2D9C8; background: #FFFFFF; color: #1C2027; font-size: 13px; font-weight: 500; display: flex; align-items: center; text-decoration: none; font-variant-numeric: tabular-nums">{{t}}</a>
+</sc-for>
 </span>
-<span style="display: flex; flex-direction: column; gap: 6px">
-<span style="display: flex; justify-content: space-between; font-size: 12px; color: #5B616B"><span>Quote Monat</span><span>{{p.quote}} %</span></span>
-<span style="height: 8px; border-radius: 999px; background: #EEEAE2; overflow: hidden; display: block"><span style="{{p.bar}}"></span></span>
-</span>
-<span style="font-size: 13px; color: #4A4F57; line-height: 1.45">{{p.letzter}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="sz-titel" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 0 4px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672">SCHNELLZUGRIFF</span><h2 id="sz-titel" style="margin: 0; font-size: 19px; font-weight: 700">Tagesbericht einer Person öffnen</h2></div>
+<span style="font-size: 13px; color: #5F6672">Nach Name geordnet · kein Vergleich</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{personen}}" as="p" hint-placeholder-count="7">
+<a href="Lesen.dc.html" aria-label="{{p.aria}}" style="{{p.karte}}">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="{{p.mono}}">{{p.kurz}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 17px; font-weight: 700; color: #1C2027">{{p.name}}</span>
+<span style="font-size: 13px; color: #5F6672">Zuletzt erfasst · {{p.zuletzt}}</span>
+</div>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{p.funktionen}}" as="f" hint-placeholder-count="2">
+<span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #F6F4EE; color: #45505F; font-size: 12px; font-weight: 600; display: flex; align-items: center">{{f}}</span>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid #EEEAE1">
+<span style="font-size: 13px; color: #5F6672">Quote November <b style="color: #1C2027; font-weight: 650; font-variant-numeric: tabular-nums">{{p.quote}}</b></span>
+<span style="font-size: 13px; font-weight: 700; color: #6F5926; display: flex; align-items: center; gap: 4px">Tagesbericht öffnen<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+</div>
 </a>
 </sc-for>
 </div>
 </section>
 
-<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 17px; font-weight: 600">Braucht GF</h2>
-<div style="background: #FFFFFF; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(27,29,33,0.06)">
-<sc-for list="{{punkte}}" as="g" hint-placeholder-count="3">
-<a href="Lesen.dc.html" style="display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #EEEAE2; text-decoration: none; color: #1B1D21; min-height: 44px">
-<span style="width: 8px; height: 8px; margin-top: 7px; flex: none; border-radius: 50%; background: #B4540F"></span>
-<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{g.titel}}</span><span style="font-size: 13px; color: #5B616B">{{g.wer}}</span></span>
-</a>
+<section aria-labelledby="mt-titel" style="background: #FFFFFF; border-radius: 20px; padding: 24px 28px; box-shadow: 0 1px 2px rgba(16,19,25,.05), 0 4px 16px rgba(16,19,25,.06); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672">2026</span><h2 id="mt-titel" style="margin: 0; font-size: 19px; font-weight: 700">Erfasste Tage je Monat</h2></div>
+<span style="font-size: 13px; color: #5F6672">Einen Monat anklicken: „Monat öffnen“.</span>
+</div>
+<div tabindex="0" role="region" aria-label="Erfasste Tage je Monat, waagerecht verschiebbar" style="overflow-x: auto; border: 1px solid #EEEAE1; border-radius: 14px">
+<table style="width: 100%; min-width: 1040px; border-collapse: collapse; font-variant-numeric: tabular-nums">
+<thead><tr style="background: #FBFAF6">
+<th scope="col" style="position: sticky; left: 0; background: #FBFAF6; text-align: left; padding: 0 16px; height: 48px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672; border-bottom: 1px solid #EEEAE1">PERSON</th>
+<sc-for list="{{monate}}" as="m" hint-placeholder-count="12">
+<th scope="col" style="{{m.th}}"><a href="Kalender.dc.html" aria-label="{{m.aria}}" style="{{m.link}}">{{m.kurz}}</a></th>
 </sc-for>
+<th scope="col" style="text-align: right; padding: 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672; border-bottom: 1px solid #EEEAE1">JAHR</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{tageMatrix}}" as="z" hint-placeholder-count="8">
+<tr style="{{z.tr}}">
+<th scope="row" style="{{z.th}}">{{z.name}}</th>
+<sc-for list="{{z.werte}}" as="w" hint-placeholder-count="12">
+<td style="{{w.td}}">{{w.v}}</td>
+</sc-for>
+<td style="{{z.summeStyle}}">{{z.summe}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
 </div>
-<div style="background: #0E6B6B; color: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">3 Tage noch offen</span>
-<span style="font-size: 14px; line-height: 1.5; color: #E3F0EE">Eine freundliche Erinnerung geht über den Team-Kanal, ohne Namen der anderen.</span>
-<button style="align-self: flex-start; height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #FFFFFF; color: #0A4F4F; font-weight: 600; font-size: 14px">Erinnern …</button>
+</section>
+
+<section aria-labelledby="st-titel" style="background: #FFFFFF; border-radius: 20px; padding: 24px 28px; box-shadow: 0 1px 2px rgba(16,19,25,.05), 0 4px 16px rgba(16,19,25,.06); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672">2026 · STD.</span><h2 id="st-titel" style="margin: 0; font-size: 19px; font-weight: 700">Arbeitsstunden je Monat</h2></div>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #45505F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>Die Stunden gehen in keine Lohnabrechnung.</span>
 </div>
-</aside>
+<div tabindex="0" role="region" aria-label="Arbeitsstunden je Monat, waagerecht verschiebbar" style="overflow-x: auto; border: 1px solid #EEEAE1; border-radius: 14px">
+<table style="width: 100%; min-width: 1120px; border-collapse: collapse; font-variant-numeric: tabular-nums">
+<thead><tr style="background: #FBFAF6">
+<th scope="col" style="position: sticky; left: 0; background: #FBFAF6; text-align: left; padding: 0 16px; height: 48px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672; border-bottom: 1px solid #EEEAE1">PERSON</th>
+<sc-for list="{{monate}}" as="m" hint-placeholder-count="12">
+<th scope="col" style="{{m.th}}"><a href="Kalender.dc.html" aria-label="{{m.aria}}" style="{{m.link}}">{{m.kurz}}</a></th>
+</sc-for>
+<th scope="col" style="text-align: right; padding: 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672; border-bottom: 1px solid #EEEAE1">JAHR</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{stdMatrix}}" as="z" hint-placeholder-count="8">
+<tr style="{{z.tr}}">
+<th scope="row" style="{{z.th}}">{{z.name}}</th>
+<sc-for list="{{z.werte}}" as="w" hint-placeholder-count="12">
+<td style="{{w.td}}">{{w.v}}</td>
+</sc-for>
+<td style="{{z.summeStyle}}">{{z.summe}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
 </div>
-</main>
+</section>
+
+<section aria-label="Legende" style="display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; padding: 16px 24px; border-radius: 16px; border: 1px solid #EEEAE1; background: #FBFAF6">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5F6672">LEGENDE</span>
+<sc-for list="{{legende}}" as="l" hint-placeholder-count="6">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #45505F"><span style="{{l.feld}}">{{l.zeichen}}</span>{{l.label}}</span>
+</sc-for>
+</section>
+
+<footer style="text-align: center; padding: 8px 0 0; font-size: 13px; font-style: italic; color: #5F6672">Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele erreichen.</footer>
+</div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
 class Component extends DCLogic {
   renderVals() {
-    const tabNames = [['Cockpit', 'Cockpit.dc.html'], ['Kalender', 'Kalender.dc.html'], ['Lesen', 'Lesen.dc.html'], ['Ziele', 'Ziele.dc.html'], ['Stand', '#'], ['Stamm', '#'], ['Vorschläge', '#'], ['Vertretung', '#']];
-    const tabs = tabNames.map((t, i) => ({
-      label: t[0], href: t[1], current: i === 0 ? 'page' : 'false',
-      style: 'display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; border-bottom: 3px solid ' + (i === 0 ? '#5FC4BB; color: #FFFFFF; font-weight: 600;' : 'transparent; color: #C7CBD1;')
+    const AKTIV = 'Cockpit';
+    const ICON = {
+      Cockpit: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
+      Kalender: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+      Lesen: 'M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z',
+      Vertretung: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+      'Aufträge': 'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+      'Abläufe': 'M4 5h11a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h11M17 16l3 3-3 3',
+      Ziele: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12h.01',
+      Stand: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2',
+      Lernen: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
+      Stamm: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'
+    };
+    const TABS = [['Cockpit', 'Cockpit.dc.html'], ['Kalender', 'Kalender.dc.html'], ['Lesen', 'Lesen.dc.html'], ['Vertretung', 'Vertretung.dc.html'], ['Aufträge', '#'], ['Abläufe', '#'], ['Ziele', 'Ziele.dc.html'], ['Stand', 'Stand.dc.html'], ['Lernen', '#'], ['Stamm', '#']];
+    const pill = 'height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; display: flex; align-items: center; gap: 10px; text-decoration: none; box-sizing: border-box; white-space: nowrap; ';
+    const reiter = TABS.map((t) => ({
+      label: t[0], href: t[1], d: ICON[t[0]], sel: t[0] === AKTIV ? 'true' : 'false',
+      style: pill + (t[0] === AKTIV ? 'border: 1.5px solid #C9A44C; background: #C9A44C; color: #221A08; font-weight: 700;' : 'border: 1.5px solid #3A4656; background: transparent; color: #EFE6CE; font-weight: 500;')
     }));
-    const kpis = [
-      { label: 'Berichtet heute', wert: '6 / 9', sub: '+2 gegenüber gestern', tone: 'ok' },
-      { label: 'Quote Monat', wert: '87 %', sub: 'Ziel 90 %', tone: 'neutral' },
-      { label: 'Offene Tage', wert: '3', sub: 'älteste: Fr, 20.11.', tone: 'warn' },
-      { label: 'Stunden Woche', wert: '214', sub: 'Büro, Homeoffice, Einsatz', tone: 'neutral' }
-    ].map((k) => ({ ...k, subStyle: 'font-size: 13px; color: ' + (k.tone === 'ok' ? '#1D6B3A' : k.tone === 'warn' ? '#8A4A0B' : '#5B616B') + ';' }));
-    const farben = ['#0E6B6B', '#1F4E8C', '#8A4A0B', '#6B3FA0', '#1D6B3A', '#9B2C4B'];
-    const raw = [
-      ['Anna', 'Disposition', 'Büro', 96, 'Touren Nord geplant, Fahrzeuge getauscht.', 'ok'],
-      ['Ben', 'Qualitätsmanagement', 'Homeoffice', 91, 'Zwei Reklamationen abgeschlossen.', 'ok'],
-      ['Clara', 'Einkauf', 'Offen', 72, 'Letzter Bericht: Montag.', 'warn'],
-      ['David', 'Buchhaltung', 'Büro', 88, 'Mahnlauf vorbereitet, Freigabe fehlt.', 'ok'],
-      ['Ela', 'Personal', 'Schulung', 94, 'Einarbeitung neue Kollegin, Tag 3.', 'ok'],
-      ['Finn', 'Disposition', 'Offen', 65, 'Letzter Bericht: Freitag.', 'warn']
-    ];
-    const b = 'font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap; ';
-    const personen = raw.map((r, i) => ({
-      name: r[0], funktion: r[1], status: r[2], quote: r[3], letzter: r[4], init: r[0].slice(0, 2).toUpperCase(),
-      avatar: 'width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #FFFFFF; background: ' + farben[i % farben.length] + ';',
-      badge: b + (r[5] === 'warn' ? 'background: #FBEFE2; color: #8A4A0B;' : 'background: #E3F0EE; color: #0A4F4F;'),
-      bar: 'display: block; height: 100%; border-radius: 999px; width: ' + r[3] + '%; background: ' + (r[3] < 80 ? '#B4540F' : '#0E6B6B') + ';'
-    }));
+
+    const REG = { Anna: '#12808A', Ben: '#B7791F', Clara: '#B4562F', David: '#9B2C4B', Ela: '#2E5C8A', Finn: '#2A6B45', Greta: '#6B3FA0' };
+    const mono = (n, s) => 'width: ' + s + 'px; height: ' + s + 'px; flex: none; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 2px ' + REG[n] + '; color: #1C2027; font-size: ' + (s > 40 ? 15 : 13) + 'px; font-weight: 700; display: flex; align-items: center; justify-content: center;';
+
+    const badge = 'height: 26px; padding: 0 10px; border-radius: 999px; background: #F5E5E3; color: #8E2A2A; font-size: 12px; font-weight: 700; align-items: center; gap: 4px; ';
     const punkte = [
-      { titel: 'Lieferant Ost: Preisfreigabe', wer: 'Clara · Einkauf · seit gestern' },
-      { titel: 'Fahrzeug 12 fällt aus', wer: 'Anna · Disposition · heute' },
-      { titel: 'Übergabe Monatsabschluss', wer: 'David · Buchhaltung · bis Fr' }
-    ];
-    return { tabs, kpis, personen, punkte };
+      ['Ben', 'Dienstag, 24.11. · Einkauf · Lieferantenanfragen', true, 'seit 24.11.', 'Rahmenvertrag Verpackung: Freigabe fehlt, der Lieferant hält das Angebot nur bis Donnerstag.'],
+      ['Clara', 'Montag, 23.11. · ganzer Tag', false, 'seit 23.11.', 'Schulungsplan Q1 bitte gemeinsam abstimmen, bevor er an das Team geht.'],
+      ['Finn', 'Mittwoch, 25.11. · Fuhrpark · Wartung', false, 'seit heute', 'Werkstatttermin für Fahrzeug 12 braucht eine Zusage bis Freitag.']
+    ].map((p, i) => ({
+      name: p[0], kurz: p[0].slice(0, 2), wo: p[1], seit: p[3], anliegen: p[4], mono: mono(p[0], 40),
+      dringend: badge + (p[2] ? 'display: flex;' : 'display: none;'),
+      zeile: 'display: flex; align-items: center; gap: 18px; padding: 18px 28px; flex-wrap: wrap;' + (i ? ' border-top: 1px solid #EEEAE1;' : '') + (p[2] ? ' box-shadow: inset 3px 0 0 #8E2A2A;' : '')
+    }));
+
+    const tile = 'text-align: left; min-height: 132px; padding: 18px 20px; border-radius: 16px; display: flex; flex-direction: column; gap: 6px; font-family: inherit; cursor: pointer; ';
+    const kacheln = [
+      ['MITARBEITER', '7', 'mit Funktion im Monat'],
+      ['ERFASSTE TAGE', '98', 'von 112 Soll'],
+      ['SOLL BIS HEUTE', '112', 'Werktage × Personen'],
+      ['OFFENE TAGE', '14', 'offen zählt bis gestern', true],
+      ['GESAMTSTUNDEN', '806,5', 'Std. im Monat'],
+      ['Ø STD./TAG', '8,2', 'je erfasstem Tag'],
+      ['ERFASSUNGSQUOTE', '88 %', 'des Teams'],
+      ['NACHGETRAGEN', '9', 'Tage später erfasst']
+    ].map((k) => ({
+      label: k[0], wert: k[1], sub: k[2], pressed: k[3] ? 'true' : 'false',
+      aria: (k[3] ? 'Filter aufheben: ' : 'Liste nach dieser Kennzahl zeigen: ') + k[0],
+      style: tile + (k[3] ? 'border: 1.5px solid #8A6A1F; background: #FFFDF7; box-shadow: 0 0 0 4px rgba(201,164,76,.16);' : 'border: 1.5px solid #EEEAE1; background: #FFFFFF;'),
+      marke: 'margin-top: auto; align-self: flex-start; height: 26px; padding: 0 10px; border-radius: 999px; background: #F8EFD8; color: #7A6229; font-size: 12px; font-weight: 700; align-items: center; gap: 6px; ' + (k[3] ? 'display: flex;' : 'display: none;')
+    }));
+
+    const gefiltert = [
+      ['Clara', '2 Tage', ['Mo 23.11.', 'Di 24.11.']],
+      ['David', '1 Tag', ['Fr 20.11.']],
+      ['Finn', '4 Tage', ['Mo 16.11.', 'Di 17.11.', 'Mi 18.11.', 'Di 24.11.']],
+      ['Greta', '7 Tage', ['Mo 02.11.', 'Di 03.11.', 'Mi 04.11.', 'Do 05.11.', 'Fr 06.11.', 'Mo 09.11.', 'Di 10.11.']]
+    ].map((g) => ({ name: g[0], wert: g[1], tage: g[2] }));
+
+    const card = 'display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 16px; border-radius: 18px; background: #FFFFFF; text-decoration: none; box-shadow: 0 1px 2px rgba(16,19,25,.05), 0 4px 16px rgba(16,19,25,.06); border-top: 3px solid ';
+    const personen = [
+      ['Anna', 'Di 24.11.', ['Disposition'], '95 %'],
+      ['Ben', 'Di 24.11.', ['Einkauf'], '91 %'],
+      ['Clara', 'Fr 20.11.', ['Personal'], '82 %'],
+      ['David', 'Di 24.11.', ['Buchhaltung'], '94 %'],
+      ['Ela', 'Di 24.11.', ['Qualitätsmanagement'], '100 %'],
+      ['Finn', 'Mo 23.11.', ['Fuhrpark'], '76 %'],
+      ['Greta', 'Di 24.11.', ['Disposition', 'Einkauf'], '59 %']
+    ].map((p) => ({
+      name: p[0], kurz: p[0].slice(0, 2), zuletzt: p[1], funktionen: p[2], quote: p[3],
+      aria: 'Tagesbericht öffnen: ' + p[0], mono: mono(p[0], 44), karte: card + REG[p[0]] + ';'
+    }));
+
+    const MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+    const LANG = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    const monate = MON.map((m, i) => ({
+      kurz: m, aria: 'Monat öffnen: ' + LANG[i] + ' 2026',
+      th: 'padding: 0 4px; border-bottom: 1px solid #EEEAE1;' + (i === 10 ? ' background: #F8EFD8;' : ''),
+      link: 'display: flex; align-items: center; justify-content: flex-end; min-height: 48px; padding: 0 8px; font-size: 13px; font-weight: 700; text-decoration: none; color: ' + (i === 10 ? '#7A6229' : '#45505F') + ';'
+    }));
+    const SOLL = [21, 20, 22, 20, 19, 21, 23, 21, 22, 21, 17, 0];
+    const LUECKE = { Anna: [0, 1, 0, 0, 1, 0, 2, 0, 0, 1, 1], Ben: [1, 0, 0, 2, 0, 1, 0, 3, 0, 0, 1], Clara: [0, 2, 1, 0, 0, 0, 1, 0, 2, 1, 3], David: [0, 0, 1, 0, 2, 0, 0, 1, 0, 0, 1], Ela: [1, 0, 0, 0, 0, 3, 0, 0, 1, 0, 0], Finn: [2, 1, 0, 1, 0, 0, 2, 1, 0, 2, 4], Greta: [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 7] };
+    const STD = { Anna: 8.3, Ben: 8.1, Clara: 7.6, David: 8.4, Ela: 7.9, Finn: 8.6, Greta: 6.2 };
+    const de = (n) => n.toFixed(1).replace('.', ',');
+    const tausend = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const cell = 'text-align: right; padding: 0 12px; height: 46px; font-size: 14px; border-bottom: 1px solid #EEEAE1; ';
+    const bau = (std) => {
+      const sumMon = SOLL.map(() => 0);
+      let gesamt = 0;
+      const rows = Object.keys(LUECKE).map((n) => {
+        let summe = 0;
+        const werte = SOLL.map((s, i) => {
+          if (!s) return { v: '—', td: cell + 'color: #8C919A;' + (i === 10 ? ' background: #FFFBF1;' : '') };
+          const tage = s - LUECKE[n][i];
+          const val = std ? tage * STD[n] : tage;
+          summe += val; sumMon[i] += val;
+          return { v: std ? de(val) : String(tage), td: cell + 'color: #1C2027;' + (i === 10 ? ' background: #FFFBF1;' : '') };
+        });
+        gesamt += summe;
+        return { name: n, werte, summe: std ? tausend(de(summe)) : String(summe), tr: '', th: 'position: sticky; left: 0; background: #FFFFFF; text-align: left; padding: 0 16px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #EEEAE1; white-space: nowrap;', summeStyle: cell + 'font-weight: 650; color: #1C2027;' };
+      });
+      const tc = 'text-align: right; padding: 0 12px; height: 52px; font-size: 14px; font-weight: 700; background: #FBFAF6; border-top: 1.5px solid #E2D9C8; ';
+      rows.push({
+        name: 'TEAM GESAMT', tr: '', th: 'position: sticky; left: 0; background: #FBFAF6; text-align: left; padding: 0 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #1C2027; border-top: 1.5px solid #E2D9C8; white-space: nowrap;',
+        werte: sumMon.map((v, i) => ({ v: SOLL[i] ? (std ? tausend(de(v)) : String(v)) : '—', td: tc + (SOLL[i] ? 'color: #1C2027;' : 'color: #8C919A;') })),
+        summe: std ? tausend(de(gesamt)) : tausend(String(gesamt)), summeStyle: tc + 'color: #1C2027;'
+      });
+      return rows;
+    };
+    const tageMatrix = bau(false);
+    const stdMatrix = bau(true);
+
+    const feld = 'width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; box-sizing: border-box; ';
+    const legende = [
+      ['Erfasst', '✓', 'background: #E6F1EA; color: #2A6B45;'],
+      ['Eintrag fehlt', '○', 'background: #FFFFFF; color: #7A5A12; border: 1.5px dashed #B7791F;'],
+      ['Abwesend', '–', 'background: #EEEAE1; color: #45505F;'],
+      ['Wochenende', '', 'background: repeating-linear-gradient(135deg,#F1EDE3 0 4px,#FBFAF6 4px 8px); border: 1px solid #EEEAE1;'],
+      ['Feiertag', '◆', 'background: #F0EBF7; color: #5B3E7A;'],
+      ['Heute', '', 'background: #FFFFFF; box-shadow: inset 0 0 0 2.5px #C9A44C;']
+    ].map((l) => ({ label: l[0], zeichen: l[1], feld: feld + l[2] }));
+
+    return { reiter, punkte, kacheln, gefiltert, personen, monate, tageMatrix, stdMatrix, legende };
   }
 }
 </script>
