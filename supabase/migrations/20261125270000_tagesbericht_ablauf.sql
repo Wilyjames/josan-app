@@ -37,7 +37,9 @@
 --      entier 0–30. Version : neuf = version null → 1 ; existant = la version lue (PT409 sinon : HTTP 409, jamais rejoué ; jamais le code de sérialisation, règle 20261021225500) → + 1 ;
 --      un rejeu identique rend le modèle tel quel (ni version neuve, ni écriture).
 --    · tagesbericht_ablauf_empfaenger(p_funktion, p_datum)   leitung ou bureau : à qui adresser l'étape d'une
---      chaîne ce jour-là → { funktion_id, datum, besetzt, empfaenger: [profil_id…] }. Seulement pour une
+--      chaîne ce jour-là → { funktion_id, datum, besetzt, empfaenger: [profil_id…] }. Un compte BUREAU : le jour
+--      même seulement, et seulement la fonction de l'étape n + 1 d'un dossier en cours dont il porte l'étape n
+--      aujourd'hui (42501 sinon : pas de sondage des absences, DSGVO R3) ; la leitung garde la vue ci-dessous. Seulement pour une
 --      fonction qui figure dans un modèle NON archivé (42501 sinon : pas de sonde du référentiel) ; datum
 --      dans [heute − 7 ; heute + 30] (Berlin, 22023 sinon). JAMAIS le statut, jamais « haupt » / « vertretung »,
 --      jamais une raison d'absence (R3).
@@ -318,9 +320,40 @@ declare
   v_konto text := public.tagesbericht_ablauf_konto();
   v_heute date := public.tagesbericht_heute();
   v_ids uuid[];
+  v_liste jsonb;
 begin
   if p_funktion is null or p_datum is null then
     raise exception 'Funktion und Datum sind Pflicht' using errcode = '22023';
+  end if;
+  -- DSGVO R3 (relecture croisée du 25.11) : un compte BUREAU ne sonde pas les porteurs. Il ne lit QUE le jour
+  -- même, et SEULEMENT la fonction de l'étape n + 1 d'un dossier `funktion_folge` en cours dont il porte
+  -- l'étape n aujourd'hui (celle qu'il va transmettre) — sinon 42501. La leitung garde la vue large.
+  if v_konto is distinct from 'leitung' then
+    if p_datum <> v_heute then
+      raise exception 'Keine Berechtigung — nur für heute, beim Weitergeben' using errcode = '42501';
+    end if;
+    begin
+      v_liste := coalesce(nullif((select a.value from public.app_state a where a.key = 'state:ketten'), ''), '[]')::jsonb;
+    exception when others then
+      v_liste := '[]'::jsonb;
+    end;
+    if jsonb_typeof(v_liste) is distinct from 'array' then v_liste := '[]'::jsonb; end if;
+    if not exists (
+      select 1
+        from jsonb_array_elements(v_liste) d(v)
+        cross join lateral (select case when jsonb_typeof(d.v #> '{kontext,folge,schritte}') = 'array'
+                                        then d.v #> '{kontext,folge,schritte}' else '[]'::jsonb end) f(schritte)
+        cross join lateral jsonb_array_elements(f.schritte) n(s)
+        cross join lateral jsonb_array_elements(f.schritte) m(s)
+       where d.v ->> 'kette' = 'funktion_folge'
+         and coalesce(jsonb_typeof(d.v -> 'abgebrochen'), 'null') = 'null'
+         and jsonb_typeof(n.s -> 'nr') = 'number' and jsonb_typeof(m.s -> 'nr') = 'number'
+         and (m.s ->> 'nr')::numeric = (n.s ->> 'nr')::numeric + 1
+         and m.s ->> 'funktion_id' = p_funktion
+         and exists (select 1 from public.tagesbericht_ablauf_traeger(n.s ->> 'funktion_id', v_heute) t
+                      where t.profil_id = auth.uid())) then
+      raise exception 'Keine Berechtigung — nur die nächste Funktion Ihres eigenen Schrittes' using errcode = '42501';
+    end if;
   end if;
   if p_datum < v_heute - 7 or p_datum > v_heute + 30 then
     raise exception 'Datum außerhalb des Fensters (heute − 7 bis heute + 30)' using errcode = '22023';

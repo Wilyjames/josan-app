@@ -28,6 +28,9 @@
 //     rejeu = rien ; refus · un autre bureau → 42501 ; refus · le porteur n'écrit pas l'étape suivante → 42501 ;
 //     refus · anon, Mitarbeiter, inactif, GF non porteuse, clé AUS → 42501 ; refus · dossier inconnu → 42501 ;
 //     refus · tâche non faite, relais absent, dossier interrompu → 22023 ; dernière étape : rien à inscrire
+//   ⑨ DSGVO R3 : un compte bureau ne sonde pas les porteurs — porteur de l'étape n → fonction n + 1 aujourd'hui OK ;
+//     refus · bureau qui sonde une autre fonction → 42501 ; refus · bureau qui sonde J+3 (ou hier) → 42501 ;
+//     refus · dossier interrompu ne compte pas ; la leitung garde la vue large (J+3, toute fonction d'un modèle)
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -238,19 +241,19 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
 
   it("④ stub D (tagesbericht_ablauf_traeger) : titulaire présent, absent → remplaçant, non couverte, partagée, archivée, inactif ; jamais statut ni art", async () => {
     await schalter(AN);
-    const r = await empf("bea", "tank", HEUTE);
+    const r = await empf("gf", "tank", HEUTE);
     expect(Object.keys(r).sort(), "rien d'autre ne sort").toEqual(["besetzt", "datum", "empfaenger", "funktion_id"]);
     expect(r).toEqual({ funktion_id: "tank", datum: HEUTE, besetzt: true, empfaenger: [K.bea.sub] });
-    expect((await empf("bea", "tank", "2026-11-19")).empfaenger, "titulaire krank → remplaçant").toEqual([K.carl.sub]);
-    expect((await empf("bea", "tank", "2026-11-18")).empfaenger, "remplaçant frei, titulaire là").toEqual([K.bea.sub]);
-    expect(await empf("bea", "tank", "2026-11-17"), "titulaire ET remplaçant absents → non couverte")
+    expect((await empf("gf", "tank", "2026-11-19")).empfaenger, "titulaire krank → remplaçant").toEqual([K.carl.sub]);
+    expect((await empf("gf", "tank", "2026-11-18")).empfaenger, "remplaçant frei, titulaire là").toEqual([K.bea.sub]);
+    expect(await empf("gf", "tank", "2026-11-17"), "titulaire ET remplaçant absents → non couverte")
       .toEqual({ funktion_id: "tank", datum: "2026-11-17", besetzt: false, empfaenger: [] });
     expect(await empf("gf", "ln", "2026-11-18"), "titulaire frei, aucun remplaçant").toMatchObject({ besetzt: false, empfaenger: [] });
     expect((await empf("gf", "ln", HEUTE)).empfaenger, "l'affectation archivée de Bea est ignorée").toEqual([K.carl.sub]);
     expect((await empf("gf", "geteilt", HEUTE)).empfaenger, "Q6 : deux titulaires").toEqual([K.bea.sub, K.carl.sub].sort());
     expect((await empf("gf", "geteilt", "2026-11-19")).empfaenger, "un des deux absent").toEqual([K.carl.sub]);
     expect(await empf("gf", "inakt", HEUTE), "compte inactif : personne").toMatchObject({ besetzt: false, empfaenger: [] });
-    expect((await empf("dora", "lohn", HEUTE)).empfaenger, "un compte bureau peut lire le porteur d'une étape").toEqual([K.dora.sub]);
+    expect((await empf("gf", "lohn", HEUTE)).empfaenger, "la leitung lit le porteur d'une étape").toEqual([K.dora.sub]);
     const alles = JSON.stringify([await empf("gf", "tank", "2026-11-19"), await empf("gf", "tank", "2026-11-17")]);
     expect(alles).not.toMatch(/krank|urlaub|frei"|haupt|vertretung|status|grund/);
   });
@@ -260,10 +263,10 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(await code(empf("bea", "frei_fn", HEUTE))).toBe("42501");
     expect(await code(empf("gf", "nur_alt", HEUTE))).toBe("42501");
     expect(await code(empf("gf", "gibt_es_nicht", HEUTE))).toBe("42501");
-    expect(await code(empf("bea", "tank", "2026-11-12")), "heute − 8").toBe("22023");
-    expect(await code(empf("bea", "tank", "2026-12-21")), "heute + 31").toBe("22023");
-    expect(await code(empf("bea", "tank", "2026-11-13")), "heute − 7 : dans la fenêtre").toBe("ok");
-    expect(await code(empf("bea", "tank", "2026-12-20")), "heute + 30 : dans la fenêtre").toBe("ok");
+    expect(await code(empf("gf", "tank", "2026-11-12")), "heute − 8").toBe("22023");
+    expect(await code(empf("gf", "tank", "2026-12-21")), "heute + 31").toBe("22023");
+    expect(await code(empf("gf", "tank", "2026-11-13")), "heute − 7 : dans la fenêtre").toBe("ok");
+    expect(await code(empf("gf", "tank", "2026-12-20")), "heute + 30 : dans la fenêtre").toBe("ok");
     expect(await code(empf("bea", null, HEUTE))).toBe("22023");
     expect(await code(empf("bea", "tank", null))).toBe("22023");
   });
@@ -311,7 +314,7 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
     expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log/i);
     // app_state : la SEULE écriture est celle de ⑦ (un update de state:ketten sous la version lue), une lecture de state:koordination
-    expect((nu.match(/app_state/g) || []).length, "app_state : trois mentions, pas une de plus").toBe(3);
+    expect((nu.match(/app_state/g) || []).length, "app_state : quatre mentions (3 lectures, 1 écriture), pas une de plus").toBe(4);
     expect(nu.match(/update public\.app_state[\s\S]*?;/g)).toEqual([expect.stringMatching(/where key = 'state:ketten' and version is not distinct from v_row\.version;$/)]);
     expect(nu).not.toMatch(/insert into public\.app_state|delete from public\.app_state/i);
     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
@@ -350,7 +353,7 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     await spielen(db, MIG);
     expect(await lesen("gf")).toEqual(vorher);
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
-    expect((await empf("bea", "tank", HEUTE)).empfaenger).toEqual([K.bea.sub]);
+    expect((await empf("gf", "tank", HEUTE)).empfaenger).toEqual([K.bea.sub]);
   });
 
   it("⑧ le porteur inscrit le relais de SON étape ; refus · autre bureau, étape suivante, anon, Mitarbeiter, inactif, GF, clé AUS, dossier inconnu → 42501 ; 22023 ; rejeu ; dernière étape", async () => {
@@ -440,5 +443,30 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect((await ketten()).version).toBe(v3);
     // aucun droit neuf
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
+  });
+
+  it("⑨ DSGVO R3 : le bureau lit le porteur SEULEMENT de la fonction qu'il transmet, aujourd'hui ; refus · autre fonction, J+3, hier → 42501 ; la leitung garde la vue large", async () => {
+    // l'état laissé par ⑧ : dossier kw_48 en cours (tank → ln → lohn), kw_47 interrompu ; Bea porte tank, Carl ln, Dora lohn
+    await schalter(AN);
+    expect((await empf("bea", "ln", HEUTE)).empfaenger, "porteur de l'étape 1 → la fonction de l'étape 2, aujourd'hui").toEqual([K.carl.sub]);
+    expect((await empf("carl", "lohn", HEUTE)).empfaenger, "porteur de l'étape 2 → la fonction de l'étape 3").toEqual([K.dora.sub]);
+    for (const [wer, f, d, w] of [
+      ["bea", "lohn", HEUTE, "autre fonction (étape 3, pas la suivante de la sienne)"],
+      ["bea", "tank", HEUTE, "sa propre fonction : aucune étape ne la suit chez lui"],
+      ["bea", "geteilt", HEUTE, "fonction d'un autre modèle, hors de tout dossier"],
+      ["bea", "ln", "2026-11-23", "J+3"],
+      ["bea", "ln", "2026-11-19", "hier"],
+      ["carl", "ln", HEUTE, "Carl ne porte pas tank aujourd'hui (Bea présente)"],
+      ["dora", "lohn", HEUTE, "dernière étape : rien à transmettre"],
+      ["dora", "tank", HEUTE, "étape 1 : la suivante d'aucune"],
+    ]) expect(await code(empf(wer, f, d)), `${wer} ${f} ${d} — ${w}`).toBe("42501");
+    // la leitung : vue large (fenêtre, toute fonction d'un modèle actif)
+    expect((await empf("gf", "ln", "2026-11-23")).empfaenger).toEqual([K.carl.sub]);
+    expect((await empf("gf", "tank", "2026-11-19")).empfaenger).toEqual([K.carl.sub]);
+    // un dossier interrompu n'ouvre rien : seul kw_47 (interrompu) a lohn → … ; sans kw_48 le bureau ne lit plus rien
+    const roh = (await eins("select value from public.app_state where key = 'state:ketten'")).value;
+    await q("update public.app_state set value = $1, version = version + 1 where key = 'state:ketten'",
+      [JSON.stringify(JSON.parse(roh).filter((d) => d.id !== "funktion_folge:monatsabschluss:kw_48"))]);
+    expect(await code(empf("bea", "ln", HEUTE)), "seul le dossier interrompu reste").toBe("42501");
   });
 });

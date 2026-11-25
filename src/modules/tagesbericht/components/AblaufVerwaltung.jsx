@@ -148,7 +148,8 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
             </fieldset>
           ))}
           <div className="tb-ablauf-aktion">
-            <button type="button" className="tb-knopf" disabled={form.schritte.length >= ABLAUF_MAX_SCHRITTE} data-geste="schritt-dazu"
+            <button type="button" className="tb-knopf" disabled={form.schritte.length >= ABLAUF_MAX_SCHRITTE}
+              title={form.schritte.length >= ABLAUF_MAX_SCHRITTE ? tt("Höchstens 8 Schritte") : undefined} data-geste="schritt-dazu"
               onClick={() => setForm((f) => ({ ...f, schritte: [...f.schritte, leerSchritt()] }))}>{tt("Schritt hinzufügen")}</button>
             <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft} data-geste="speichern" onClick={speichern}>{tt("Speichern")}</button>
             <button type="button" className="tb-knopf" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
