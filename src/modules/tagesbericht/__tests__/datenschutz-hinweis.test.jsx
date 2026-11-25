@@ -191,15 +191,20 @@ describe("① rendu réel : clé AUS = mêmes octets ; AN = la carte puis les li
   it("le texte ne contient aucun nom de personne (aucune entrée des comptes de démo)", () => {
     karte(BEIDE);
     const h = html();
-    // un nom = un MOT entier : Textfassung 2 dit « Benachrichtigungen », qui n'est pas le prénom « Ben » d'un compte
-    // de démo ; un nom seul, en tête, en fin ou entre ponctuations est toujours pris (témoins ci-dessous)
-    const wort = (teil) => new RegExp(`(?<![\\p{L}\\p{N}])${teil.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
-    for (const z of ["Ben", "x Ben y", "(Ben)", "„Ben“", "an Ben.", "ben.bauer@demo.invalid"]) expect(z, z).toMatch(wort(z.includes("@") ? z : "Ben"));
-    expect("Benachrichtigungen").not.toMatch(wort("Ben"));
+    // un nom = une SOUS-CHAÎNE (verdict k97p, NIT1 : le mot entier laissait passer un génitif « <Prénom>s Liste ») ;
+    // seuls les mots de la liste NOMMÉE d'exemptions sont retirés d'abord (Textfassung 2 dit « Benachrichtigungen »,
+    // qui n'est pas le prénom « Ben » d'un compte de démo)
+    const AUSNAHMEN = Object.freeze(["Benachrichtigungen"]);
+    const ohneAusnahmen = (t) => AUSNAHMEN.reduce((s, w) => s.split(w).join(" "), t);
+    for (const z of ["Ben", "x Ben y", "(Ben)", "„Ben“", "an Ben.", "Bens Liste", "Bens", "ben.bauer@demo.invalid"]) {
+      expect(ohneAusnahmen(z), z).toContain(z.includes("@") ? z : "Ben");
+    }
+    expect(ohneAusnahmen("Benachrichtigungen"), "l'exemption nommée").not.toContain("Ben");
+    expect(ohneAusnahmen("Benachrichtigungen und Bens Liste"), "l'exemption ne couvre que son mot").toContain("Ben");
     for (const k of DEMO_KONTEN) {
       for (const teil of [k.name, ...k.name.split(" "), k.email, k.email.split("@")[0]]) {
-        expect(HINWEIS_TEXT, teil).not.toMatch(wort(teil));
-        expect(nurText(h).replace(/Mein Tagesbericht/g, ""), teil).not.toMatch(wort(teil));
+        expect(ohneAusnahmen(HINWEIS_TEXT), teil).not.toContain(teil);
+        expect(ohneAusnahmen(nurText(h).replace(/Mein Tagesbericht/g, "")), teil).not.toContain(teil);
       }
     }
   });
