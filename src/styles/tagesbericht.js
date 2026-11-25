@@ -66,6 +66,8 @@
 //     div.tb-vorschlag-quelle (h4 + ul.tb-vorschlag-liste > li.tb-vorschlag-zeile : span.tb-vorschlag-text,
 //     span.tb-vorschlag-ziel, span.tb-vorschlag-aktion > button.tb-knopf 44 px) ; span.tb-herkunft = « aus Vorschlag »
 //     près du label d'un champ. Le « proposé » se voit par le trait TIRETÉ (pas de dégradé : banc ②).
+//   · F3/F4 (Josan, dictée, §24, posée entre 18 et 21) : tb-josan* (section > header + p + div.tb-werkzeug + groupes ul > li.tb-josan-zeile),
+//     tb-diktat* (div sous un champ : boutons 44 px, accord, texte provisoire en tx-muted italique).
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -708,6 +710,30 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 @media(max-width:639.98px){
   .tb-vorschlag{padding:var(--sp-3)}
   .tb-vorschlag-aktion>.tb-knopf{flex:1 1 auto}
+}
+
+/* — 24 · Josan et la dictée (F3/F4, clés tagesbericht:josan et tagesbericht:diktat ; posée après 18, AVANT 21, 19 et 17, qui reste la dernière ; 20, 22 et 23 sont réservées à D3, B et E4 de TB.2) — */
+.tb-josan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-josan-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-meta{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);overflow-wrap:break-word}
+.tb-josan-text{margin:0;max-width:72ch;font-size:var(--fs-sm);line-height:1.55;color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-josan-gruppe>h4{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body)}
+.tb-josan-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-josan-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+.tb-josan-zeile-text{flex:1 1 12rem;min-width:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-josan-aktion>.tb-knopf,.tb-josan .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-josan-aktion>.tb-hinweis{flex:1 0 100%}
+.tb-diktat{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;max-width:100%}
+.tb-diktat-frage{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte)}
+.tb-diktat-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.tb-diktat-knopf,.tb-diktat .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-diktat-vorlaeufig{margin:0;font-size:var(--fs-sm);font-style:italic;line-height:1.5;color:var(--tx-muted);overflow-wrap:break-word}
+@media(max-width:639.98px){
+  .tb-josan{padding:var(--sp-3)}
+  .tb-josan-aktion,.tb-josan-aktion>.tb-knopf{flex:1 1 auto}
 }
 
 /* — 21 · Lernen (G3, clé tagesbericht:lernen) : les propositions de tâches fixes, par fonction, pour la GF (posée AVANT 19 et 17 ; 17 reste la dernière) — */

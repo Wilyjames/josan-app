@@ -33,6 +33,9 @@
 //   ⑬ G1, Aufträge (§26) : les classes tb-auftrag* sont au contrat §4 et déclarées ; titre, méta, pastilles d'état et
 //     tuile tiennent 4,5:1 clair ET sombre ; les gestes font 44 px (375 et 1500 px) ; rien ne déborde ; §26 entre 15 et 18
 //     (donc avant 21, 19 et 17, la dernière).
+//   ⑯ F3/F4, Josan et dictée (§24) : les classes tb-josan*, tb-diktat* sont au contrat §4 et déclarées ; textes et
+//     provisoire tiennent 4,5:1 clair ET sombre ; « In den Tagesbericht », « Vorschlag ansehen », « Diktieren » font
+//     44 px (375 et 1500 px) ; rien ne déborde, rupture à 639.98px comme F1 ; §24 après §18, avant §21, §19 et §17 (la dernière).
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -1277,5 +1280,78 @@ describe("⑮ F2 : Vorschlag (§29, §27 de la r3 renuméroté à l'intégration
     const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 29 ·"), TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap|gradient/);
+  });
+});
+
+// ------------------------------------------------------------------ F3/F4 · Josan et dictée (§24)
+describe("⑯ F3/F4 : Josan et la dictée (§24)", () => {
+  const JD = ["tb-josan", "tb-josan-kopf", "tb-josan-meta", "tb-josan-text", "tb-josan-gruppe", "tb-josan-liste", "tb-josan-zeile",
+    "tb-josan-zeile-text", "tb-josan-aktion", "tb-diktat", "tb-diktat-frage", "tb-diktat-text", "tb-diktat-knopf", "tb-diktat-vorlaeufig"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(JD.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => /^tb-(josan|diktat)/.test(k)).sort()).toEqual([...JD].sort());
+    expect(JD.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 24 est après 18, avant 21 (G3), 19 (F1) et 17, qui reste la dernière ; aucune classe josan/diktat ailleurs", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 24 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 21 ·"))).not.toMatch(/tb-(josan|diktat)/);
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-(josan|diktat)/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] le titre, le texte, la ligne proposée, la mention « Vorschlag » et le provisoire se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["josan h3", wert(".tb-josan-kopf>h3", "color"), F],
+        ["josan-text", wert(".tb-josan-text", "color"), F],
+        ["josan-meta", wert(".tb-josan-meta", "color"), F],
+        ["josan-gruppe h4", wert(".tb-josan-gruppe>h4", "color"), F],
+        ["josan-zeile-text", wert(".tb-josan-zeile-text", "color"), wert(".tb-josan-zeile", "background")],
+        ["josan-meta sur la ligne", wert(".tb-josan-meta", "color"), H],
+        ["diktat-text", wert(".tb-diktat-text", "color"), F],
+        ["diktat-text sur la carte de tâche", wert(".tb-diktat-text", "color"), H],
+        ["diktat-vorlaeufig", wert(".tb-diktat-vorlaeufig", "color"), H],
+        ["diktat-vorlaeufig sur la surface", wert(".tb-diktat-vorlaeufig", "color"), F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("« In den Tagesbericht », « Vorschlag ansehen », « Diktieren », « Zustimmen » font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      const ziele = [
+        ["In den Tagesbericht", [el("section", "tb-josan"), el("ul", "tb-josan-liste"), el("li", "tb-josan-zeile"), el("span", "tb-josan-aktion"), el("button", "tb-knopf")]],
+        ["Vorschlag ansehen", [el("section", "tb-josan"), el("div", "tb-werkzeug"), el("button", "tb-knopf")]],
+        ["Diktieren", [el("article", "tb-thema"), el("div", "tb-feld"), el("div", "tb-diktat"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-diktat-knopf")]],
+        ["Zustimmen", [el("div", "tb-diktat"), el("div", "tb-diktat-frage"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-knopf-prim")]],
+      ];
+      for (const [n, els] of ziele) {
+        const m = R.rechnen(PILE("hell", ...els), { breite });
+        expect((m.get("min-height") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+        expect((m.get("min-width") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+      }
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe, aucun nowrap", () => {
+    for (const k of [".tb-josan", ".tb-josan-kopf", ".tb-josan-gruppe", ".tb-josan-liste", ".tb-josan-zeile", ".tb-josan-zeile-text",
+      ".tb-josan-aktion", ".tb-diktat", ".tb-diktat-frage"]) expect(wert(k, "min-width"), k).toBe("0");
+    for (const k of [".tb-josan", ".tb-josan-text", ".tb-josan-zeile-text", ".tb-diktat-text", ".tb-diktat-vorlaeufig"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    for (const k of [".tb-josan-kopf", ".tb-josan-zeile", ".tb-josan-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 24 ·"), TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    // le point de rupture du téléphone est celui de F1 et G3 (639.98px) : à 640 px pile, les règles ne divergent pas
+    expect(sec).toContain("@media(max-width:639.98px)");
+    expect(sec).not.toMatch(/max-width:640px/);
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
+    // TÉMOIN : le détecteur dit non
+    expect(".x{width:400px}").toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
   });
 });
