@@ -11,8 +11,9 @@
 ## Stand bei der Lieferung
 
 - Im Repository: der Schlüssel steht in KEINER Migration und in keinem Seed → jede frische Datenbank ist **AUS**.
-- **Bei der Setzung bleibt er AUS** (`ETAT-CIBLE.json`: `null`). Die Migration `20261125210000` setzt **D1** (`20261125200000_tagesbericht_vertretung`, M8.ctrl) voraus: ohne `public.tagesbericht_traeger_am(uuid, date)` bricht sie mit „D1 (20261125200000) doit être posée avant“ ab, nichts wird gesetzt.
-- **Einschaltwert `"an"`** — erst wenn die Geschäftsführung die Zuordnung Signal → Funktion → Aufgabe im Referenzdatenbestand gepflegt hat (C1-d, nicht in diesem Lot; Vorschlag T2 §4.3 nur in den Demodaten `src/modules/tagesbericht/vorratDemo.js`), nach der Durchsicht M8.ersatz-m3 (Liste der ausgeschlossenen Lohn-Regeln, P3) und dem visuellen Prüfstand TB.2.
+- **Bei der Setzung bleibt er AUS** (`ETAT-CIBLE.json`: `null`). Die Migration `20261125210000` setzt **D1** (`20261125200000_tagesbericht_vertretung`, M8.ctrl) voraus: ohne `public.tagesbericht_traeger_am(text, date)` bricht sie mit „D1 (20261125200000) doit être posée avant“ ab, nichts wird gesetzt.
+- **Zuordnung Signal → Funktion → Aufgabe:** vom Inhaber als gültig erklärt (Bus ayfw): die Tabelle T2 §4.3 (27 Zeilen, geschlossene Liste, keine Lohn-Regel) ist die Konstante `tagesbericht_vorrat_standard()` (Zwilling `VORRAT_STANDARD` in `src/modules/tagesbericht/vorrat.js`). Sie gilt für eine Funktion, deren Kennung im Referenzdatenbestand existiert, und für eine Aufgabe mit genau diesem Titel; eine eigene Zeile der Geschäftsführung (Op `signal`) geht immer vor, auch ausgeschaltet.
+- **Einschaltwert `"an"`** — nach der Durchsicht M8.ersatz-m3 (Liste der ausgeschlossenen Lohn-Regeln, P3) und dem visuellen Prüfstand TB.2.
 
 ## Warum
 
@@ -36,7 +37,7 @@ Concept v7 §4 „C · Réserve de la KW“, Achse T2: der Tagesbericht **erhäl
 
 ## Beweise
 
-- `src/modules/tagesbericht/__tests__/vorrat-pglite.test.js` — ⓪ ohne D1 / falsche Form von D1: Abbruch, nichts gesetzt ; ① Schlüssel AUS = Stufe A (gleiche Meldung) ; ② anon / Mitarbeiter / inaktiv / Büro 42501 ; ③ Op `signal` (Upsert, aktiv, je Ablehnung ein Fall) ; ④ Lohn-Wache (je ausgeschlossener Code und je Fragment ein Fall ; die 31 übrigen Regeln gehen durch) ; ⑤ Lesen (nur soi, KW, Vertretung nur an fälligen Tagen, nie ein Status) ; ⑥ Zwillinge SQL = Client ; ⑦ Rechte ; ⑧ `stamm_schreiben` = Körper von 20261125000000 außer dem Zweig `signal` ; ⑨ Hin / Rück / Wieder-hin.
+- `src/modules/tagesbericht/__tests__/vorrat-pglite.test.js` (auf der ECHTEN Migration D1 als Fixture) — ⓪ ohne D1 / alte Signatur: Abbruch, nichts gesetzt ; ① Schlüssel AUS = Stufe A (gleiche Meldung) ; ② anon / Mitarbeiter / inaktiv / Büro 42501 ; ③ Op `signal` (Upsert, aktiv, je Ablehnung ein Fall) ; ④ Lohn-Wache (je ausgeschlossener Code und je Fragment ein Fall ; die 31 übrigen Regeln gehen durch) ; ⑤ Lesen (nur soi, KW, Vertretung nur an fälligen Tagen, nie ein Status) ; ⑥ Zwillinge SQL = Client ; ⑦ Rechte ; ⑧ `stamm_schreiben` = Körper von D1 außer dem Zweig `signal` ; ⑨ Hin / Rück / Wieder-hin ; ⑪ keine Funktion mit 40001.
 - `src/modules/tagesbericht/__tests__/vorrat.test.js` — reine Logik (Zwillinge, Lohn, KW, Entdoppelung, Zeile für Geplant).
 - `src/modules/tagesbericht/__tests__/wochen-vorrat.test.jsx` — Bildschirm (AUS = gleiche Bytes, nichts ohne Klick, Gesten, Patch der Coque) ; `tag-editor.test.jsx` (C1 · geplantZusatz) ; `styles.test.js` ⑨ (§19 : 44 px, Kontrast hell und dunkel, 360 px).
 
@@ -45,7 +46,7 @@ Concept v7 §4 „C · Réserve de la KW“, Achse T2: der Tagesbericht **erhäl
 1. D1 (`20261125200000`) gesetzt ; Durchsicht M8.ersatz-m3 von `20261125210000` (k97p, Liste P3) ; visueller Prüfstand TB.2.
 2. Coque: `docs/tagesbericht/C-APP-PATCH.md` durch den Träger des Jetons ; Code in Produktion.
 3. Migration `20261125210000` auf Staging, dann Produktion (M8 allein).
-4. GF pflegt die Zuordnungen (C1-d, eigener Lot) — der Vorschlag T2 §4.3 ist nur Demodaten.
+4. Die gültige Tabelle (`tagesbericht_vorrat_standard`) greift von selbst, sobald die Funktionskennungen passen ; Abweichungen setzt die GF mit der Op `signal` (Bildschirm: C1-d, eigener Lot).
 5. Schalter EIN:
 
 ```sql

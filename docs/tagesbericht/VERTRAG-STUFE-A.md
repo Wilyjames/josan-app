@@ -179,9 +179,12 @@ höchstens 90 Tage im Voraus », « Grund ist Pflicht (3 bis 300 Zeichen) ». Au
 ### 2 quinquies. Wochenvorrat (C1-a `20261125210000` — concept v7 §4 « C », axe T2 ; M3, fenêtre M3-1)
 
 Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vorrat"] = "an"` (fiche
-`docs/schalter/tagesbericht-vorrat.md`). **Dépend de D1** (`20261125200000`) : `public.tagesbericht_traeger_am(uuid, date)`
-— contrat supposé `(p_profil, p_datum)` → lignes avec au moins `funktion_id` (et `art` si D1 la rend) ; la migration
-refuse de se poser sans elle (garde). Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+`docs/schalter/tagesbericht-vorrat.md`). **Dépend de D1** (`20261125200000`) : `public.tagesbericht_traeger_am(p_funktion text,
+p_datum date) → jsonb` (§D) ; la migration refuse de se poser sans elle (garde `to_regprocedure`). Pour chaque jour d de la KW et
+chaque fonction f d'une affectation non archivée du lecteur, (f, d) est rendu quand `traeger = soi` et `in_kraft` ; `art`, `rang`
+viennent du Traeger. La table signal → fonction → tâche **validée** (bus ayfw) est une constante, `tagesbericht_vorrat_standard()`
+= `VORRAT_STANDARD` de `vorrat.js` (27 lignes) : appliquée pour un typ que la GF n'a pas posé ; une ligne de la GF l'emporte, même
+éteinte. Aucun droit neuf, aucun `40001`. Toutes `SECURITY DEFINER` (sauf les constantes), `search_path ''`.
 
 | RPC / op | Paramètres | Qui | Rend |
 |---|---|---|---|
@@ -190,8 +193,9 @@ refuse de se poser sans elle (garde). Aucun droit neuf. Toutes `SECURITY DEFINER
 
 ```
 Vorrat = { von:"YYYY-MM-DD" (lundi), bis (dimanche), heute,
-           traeger:[{ funktion_id, datum, art:"haupt"|"vertretung"|null }],   // = tagesbericht_traeger_am(soi, jour), 7 jours
-           signale:[{ typ, funktion_id, thema_id|null }] }   // actifs, fonction portée ≥ 1 jour, non archivée ; jamais un code de paie
+           traeger:[{ funktion_id, datum, art:"haupt"|"vertretung", rang:int|null }],   // traeger_am(f, d).traeger = soi, in_kraft
+           signale:[{ typ, funktion_id, thema_id|null, standard:bool }] }   // GF actives, puis table validée ; fonction portée, non
+                                                                            // archivée ; jamais un code de paie
 ```
 Refus : `42501` clé / compte (« Wochenvorrat ist ausgeschaltet ») ; op `signal`, clé AUS : `22023` « Änderung Nr. n ungültig —
 Signale kommen erst mit Stufe C » (le refus d'hier, mot pour mot) ; clé AN : `22023` typ hors `^[a-z0-9_]{2,60}$`, **code de paie**

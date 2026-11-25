@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import {
-  VORRAT_LOHN_REGELN, VORRAT_LOHN_WORTTEILE, istLohnRegel, wochenvorrat, vorratKw, geplantZeile, uebernahmeTage, geplantMitZeile,
+  VORRAT_LOHN_REGELN, VORRAT_LOHN_WORTTEILE, VORRAT_STANDARD, istLohnRegel, wochenvorrat, vorratKw, geplantZeile, uebernahmeTage, geplantMitZeile,
 } from "../vorrat.js";
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, entscheidungen } from "../../../lib/entscheidungen.js";
 
@@ -71,6 +71,25 @@ describe("① jumelles SQL ↔ client (liste fermée relue par M8.ersatz-m3)", (
   });
   it("VORRAT_LOHN_WORTTEILE = tagesbericht_vorrat_lohn_wortteile() du fichier de migration, au caractère près", () => {
     expect(sqlListe("tagesbericht_vorrat_lohn_wortteile")).toEqual([...VORRAT_LOHN_WORTTEILE]);
+  });
+  it("VORRAT_STANDARD (table validée, bus ayfw) = tagesbericht_vorrat_standard() du fichier de migration, au caractère près", () => {
+    const t = fs.readFileSync(MIG, "utf8").replace(/--[^\n]*/g, "");
+    const m = /function public\.tagesbericht_vorrat_standard\(\)[\s\S]*?select '(\[[\s\S]*?\])'::jsonb/.exec(t);
+    expect(m).not.toBeNull();
+    expect(JSON.parse(m[1])).toEqual(VORRAT_STANDARD.map((x) => ({ ...x })));
+  });
+  it("VORRAT_STANDARD : 27 lignes fermées, codes réels, un typ = une fonction, AUCUNE règle de paie, aucun uuid", () => {
+    const echt = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel));
+    expect(VORRAT_STANDARD).toHaveLength(27);
+    expect(new Set(VORRAT_STANDARD.map((x) => x.typ)).size).toBe(27);
+    for (const x of VORRAT_STANDARD) {
+      expect(echt.has(x.typ), x.typ).toBe(true);
+      expect(istLohnRegel(x.typ), x.typ).toBe(false);
+      expect(x.funktion_id).toMatch(/^[a-z0-9_]{2,40}$/);
+      expect(x.aufgabe.length).toBeGreaterThan(3);
+    }
+    expect(JSON.stringify(VORRAT_STANDARD)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);
+    expect(Object.isFrozen(VORRAT_STANDARD) && Object.isFrozen(VORRAT_STANDARD[0])).toBe(true);
   });
   it("les codes exacts sont des règles RÉELLES de entscheidungen.js (aucun code inventé)", () => {
     const echt = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel));

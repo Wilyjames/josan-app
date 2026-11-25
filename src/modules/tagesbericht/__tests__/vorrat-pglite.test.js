@@ -2,67 +2,55 @@
 //  TAGESBERICHT · C1-a — LA RÉSERVE DE LA KW (20261125210000) sous un vrai Postgres (PGlite, toutes les migrations ;
 //  le module joué APRÈS les droits de table de Supabase, comme en prod ; la nôtre jouée à part). Données INVENTÉES.
 //  Le jour de Berlin est FIXÉ par le banc (tagesbericht_heute() relit `tb.heute`) : mercredi 25.11.2026, KW 48.
-//  D1 (20261125200000, M8.ctrl) n'est PAS dans ce dépôt : sa fonction tagesbericht_traeger_am(uuid, date) est un
-//  STUB DU BANC (STUB_D1 ci-dessous, logique de la Stufe A : haupt ; vertretung les jours où tous les titulaires
-//  sont absents), posé dans le monde du banc, JAMAIS dans une migration (bus 65a4). M8.ctrl l'enlève à l'intégration.
-//   ⓪ refuse sans D1 (garde) ; refuse une D1 d'une autre forme ; rien posé ; puis le stub, puis la migration
+//  D1 (20261125200000, M8.ctrl) n'est PAS encore dans supabase/migrations : le banc joue la VRAIE migration de D1
+//  (commit cddb48b1ff, bus kvfh), copiée en FIXTURE (__tests__/fixtures/, md5 épinglé, jamais dans supabase/migrations),
+//  dans le monde du banc, après le module et avant C. M8.ctrl la remplace par le fichier intégré. Plus aucun stub.
+//   ⓪ refuse sans D1 (garde), refuse une D1 à l'ancienne signature (uuid, date) ; rien posé ; puis D1, puis C (rejouable)
 //   ① clé tagesbericht:vorrat AUS (absente, « aus », autre valeur) = Stufe A au bit près : l'op « signal » → 22023
 //     « Signale kommen erst mit Stufe C » (même message), tagesbericht_vorrat_lesen → 42501, rien écrit ;
 //     module AUS → 42501
 //   ② refus · anon, Mitarbeiter, bureau inactif, GF inactive → 42501 ; un compte bureau → l'op « signal » 42501
 //   ③ op « signal » (clé AN) : posée, upsert (réaffectée), aktiv false, tout ou rien ; un cas par refus 22023
 //   ④ GARDE PAIE : un cas nommé par code exclu, un par fragment ; les 31 autres règles réelles passent
-//   ⑤ tagesbericht_vorrat_lesen : soi seul, KW en cours, fonctions portées (D1), vertretung seulement les jours
-//     dus, signal inactif / fonction non portée / fonction archivée / code de paie (posé en base) jamais rendus,
-//     tâche archivée → thema_id null ; aucune donnée d'une autre personne
-//   ⑥ jumelles : constantes SQL = VORRAT_LOHN_REGELN / VORRAT_LOHN_WORTTEILE ; ist_lohn = istLohnRegel
+//   ⑤ tagesbericht_vorrat_lesen : soi seul, KW en cours, (fonction, jour) gardé quand traeger_am(f, d).traeger = soi
+//     et in_kraft (week-end : le titulaire ; jour d'absence du titulaire : le remplaçant) ; lignes de la GF, puis la
+//     table validée (tâche par titre exact) ; ligne éteinte = la table ne s'applique pas ; fonction non portée /
+//     archivée / code de paie posé en base : jamais ; tâche archivée → thema_id null ; aucune donnée d'autrui
+//   ⑥ jumelles : constantes SQL = VORRAT_LOHN_REGELN / VORRAT_LOHN_WORTTEILE / VORRAT_STANDARD ; ist_lohn = istLohnRegel
 //   ⑦ droits : EXECUTE, SECURITY DEFINER, search_path '' ; internes service_role seul ; table directe 42501 ;
 //     role_permissions, event_log, app_state intacts ; texte de la migration (aucun DELETE/DROP, aucun droit,
 //     aucune définition de tagesbericht_traeger_am, la paie seulement dans les deux listes)
-//   ⑧ stamm_schreiben = le corps de 20261125000000 mot pour mot, sauf la branche « signal »
-//   ⑨ aller → retour (fonctions parties, refus d'hier, corps de 20261125000000, signaux gardés, stub D1 intact)
+//   ⑧ stamm_schreiben = le corps de D1 (20261125200000) mot pour mot, sauf la branche « signal »
+//   ⑨ aller → retour (fonctions parties, refus d'hier, corps de D1, signaux gardés, traeger_am de D1 intacte)
 //     → re-aller (les signaux se relisent)
+//   ⑪ (wortlaut-532 ⑪, règle 20261021225500) : après D1 et C, aucune fonction de public ne contient 40001
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
-import { VORRAT_LOHN_REGELN, VORRAT_LOHN_WORTTEILE, istLohnRegel } from "../vorrat.js";
+import { createHash } from "node:crypto";
+import { VORRAT_LOHN_REGELN, VORRAT_LOHN_WORTTEILE, VORRAT_STANDARD, istLohnRegel } from "../vorrat.js";
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN } from "../../../lib/entscheidungen.js";
 
 const MIG = "20261125210000_tagesbericht_vorrat.sql";
 const MIG_PFAD = path.join(process.cwd(), "supabase", "migrations", MIG);
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125210000_tagesbericht_vorrat_inverse.sql");
-const GARDE_PFAD = path.join(process.cwd(), "supabase", "migrations", "20261125000000_tagesbericht_thema_garde.sql");
+// le module, dans l'ordre de pose, joué après les droits de table de Supabase (comme en prod) ; puis D1 (fixture), puis C
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
-  "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
-const NICHT = ["20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql"];
+  "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
+  "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
+  "20261125120000_tagesbericht_kein_40001.sql"];
 const RPC = ["tagesbericht_vorrat_lesen()"];
 const HELFER = ["tagesbericht_vorrat_an()", "tagesbericht_vorrat_lohn_regeln()", "tagesbericht_vorrat_lohn_wortteile()",
-  "tagesbericht_vorrat_ist_lohn(text)", "tagesbericht_signal_anwenden(jsonb,integer,uuid)"];
+  "tagesbericht_vorrat_ist_lohn(text)", "tagesbericht_vorrat_standard()", "tagesbericht_signal_anwenden(jsonb,integer,uuid)"];
 const OHNE_D1 = "D1 (20261125200000) doit être posée avant";
 
-/** STUB DU BANC — remplacé par la vraie fonction de D1 à l'intégration (M8.ctrl). Logique de la Stufe A. */
-const STUB_D1 = `
-create or replace function public.tagesbericht_traeger_am(p_profil uuid, p_datum date)
-returns table (funktion_id text, art text)
-language sql stable security definer set search_path = ''
-as $$
-  select distinct z.funktion_id, z.art
-    from public.tagesbericht_zuordnungen z
-    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
-   where z.profil_id = p_profil and z.archiviert_am is null
-     and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)
-     and (z.art = 'haupt' or not exists (
-       select 1 from public.tagesbericht_zuordnungen h
-        where h.funktion_id = z.funktion_id and h.art = 'haupt' and h.archiviert_am is null and h.profil_id <> p_profil
-          and h.gueltig_ab <= p_datum and (h.gueltig_bis is null or h.gueltig_bis >= p_datum)
-          and not exists (select 1 from public.tagesbericht_tage g where g.profil_id = h.profil_id and g.datum = p_datum
-                            and g.archiviert_am is null and g.status in ('urlaub', 'krank', 'frei'))))
-$$;
-revoke all on function public.tagesbericht_traeger_am(uuid, date) from public, anon, authenticated;
-grant execute on function public.tagesbericht_traeger_am(uuid, date) to service_role;`;
+/** La VRAIE migration de D1 (cddb48b1ff), en fixture de banc — md5 épinglé ; M8.ctrl la remplace à l'intégration. */
+const D1_FIXTURE = path.join(process.cwd(), "src", "modules", "tagesbericht", "__tests__", "fixtures", "20261125200000_tagesbericht_vertretung.sql");
+const D1_MD5 = "9cb200f70358";
+const d1Spielen = () => db.exec(ohneSupabaseExtension(fs.readFileSync(D1_FIXTURE, "utf8")));
 
 const uid = (i) => `00000000-0000-4000-8000-0000112521${String(i).padStart(2, "0")}`;
 const K = Object.freeze({
@@ -73,7 +61,7 @@ const K = Object.freeze({
   ina:  { sub: uid(5), email: "ina.inaktiv@tbv.test",  role: "disposition", drole: "verwaltung", name: "Ina Inaktiv",  aktiv: false },
   gfx:  { sub: uid(6), email: "gerd.gestern@tbv.test", role: "disposition", drole: "chefin",     name: "Gerd Gestern", aktiv: false },
 });
-const T = { tank: uid(11), tankAlt: uid(12), ln: uid(13), arch: uid(14), alt: uid(15) };
+const T = { tank: uid(11), tankAlt: uid(12), ln: uid(13), arch: uid(14), alt: uid(15), lnPost: uid(16) };
 const HEUTE = "2026-11-25";
 
 let db, rechteVorher, zaehlerVorher;
@@ -119,7 +107,7 @@ function koerperAus(datei, name) {
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, ...NICHT, MIG] });
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -137,6 +125,7 @@ beforeAll(async () => {
     { art: "thema", id: T.tank, funktion_id: "tank", titel: "Tankbelege nachfassen", position: 1, gueltig_ab: "2026-01-01" },
     { art: "thema", id: T.tankAlt, funktion_id: "tank", titel: "Tankkarten", position: 2, gueltig_ab: "2026-01-01" },
     { art: "thema", id: T.ln, funktion_id: "ln", titel: "LN der Woche einsammeln", position: 1, gueltig_ab: "2026-01-01" },
+    { art: "thema", id: T.lnPost, funktion_id: "ln", titel: "LN-Postfach abarbeiten", position: 2, gueltig_ab: "2026-01-01" },
     { art: "thema", id: T.arch, funktion_id: "tank", titel: "Archivierte Aufgabe", position: 3, gueltig_ab: "2026-01-01", archiviert: true },
     { art: "thema", id: T.alt, funktion_id: "alt", titel: "Ablage", position: 1, gueltig_ab: "2026-01-01" },
     { art: "zuordnung", id: uid(21), profil_id: K.bea.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: "2026-01-01" },
@@ -154,22 +143,24 @@ afterAll(async () => { await db?.close(); });
 describe("Tagesbericht · C1-a · Wochenvorrat", () => {
   it("⓪ refuse sans D1 : la garde lève « D1 … doit être posée avant », rien n'est posé", async () => {
     const vorher = await prosrc("tagesbericht_stamm_schreiben(jsonb)");
-    expect((await eins("select to_regprocedure('public.tagesbericht_traeger_am(uuid,date)')::text p")).p).toBeNull();
-    const m = await meldung(spielen(db, MIG));
-    expect(m).toContain(OHNE_D1);
+    expect((await eins("select to_regprocedure('public.tagesbericht_traeger_am(text,date)')::text p")).p).toBeNull();
+    expect(await meldung(spielen(db, MIG))).toContain(OHNE_D1);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     expect(await prosrc("tagesbericht_stamm_schreiben(jsonb)"), "stamm_schreiben intacte").toBe(vorher);
   });
 
-  it("⓪ refuse une D1 d'une autre forme (pas un set avec funktion_id), rien n'est posé", async () => {
+  it("⓪ refuse une D1 à l'ancienne signature supposée (uuid, date) : la garde lit (text, date), rien n'est posé", async () => {
     await db.exec(`create function public.tagesbericht_traeger_am(p_profil uuid, p_datum date) returns jsonb language sql as $$ select '[]'::jsonb $$;`);
-    expect(await meldung(spielen(db, MIG))).toContain("doit rendre des lignes avec funktion_id");
+    expect(await meldung(spielen(db, MIG))).toContain(OHNE_D1);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     await db.exec("drop function public.tagesbericht_traeger_am(uuid, date);");   // banc seulement : on repart sans D1
   });
 
-  it("⓪ avec le stub de D1 (monde du banc) : la migration se joue, et se rejoue", async () => {
-    await db.exec(STUB_D1);
+  it("⓪ la VRAIE D1 (fixture, md5 épinglé, hors de supabase/migrations) puis C : C se joue, et se rejoue", async () => {
+    expect(createHash("md5").update(fs.readFileSync(D1_FIXTURE)).digest("hex").slice(0, 12)).toBe(D1_MD5);
+    expect(migrationsListe().some((f) => f.startsWith("20261125200000")), "D1 n'est pas (encore) dans supabase/migrations").toBe(false);
+    await d1Spielen();
+    expect((await eins("select to_regprocedure('public.tagesbericht_traeger_am(text,date)')::text p")).p).not.toBeNull();
     await spielen(db, MIG);
     await spielen(db, MIG);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
@@ -280,32 +271,52 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     await schalter(AN);
     const andere = ALLE_REGELN.filter((c) => !VORRAT_LOHN_REGELN.includes(c));
     expect(andere).toHaveLength(31);
-    expect(await stammSchreiben("gf", andere.map((c) => sig(c, "tank", null, { aktiv: false })))).toEqual({ angewendet: 31 });
-    // on remet le décor de ③ (les autres éteintes, sans thème) : seules beleg_fehlt, kraftstoff_offen, ln_fehlt comptent
-    await stammSchreiben("gf", [sig("beleg_fehlt"), sig("kraftstoff_offen", "tank", T.tankAlt, { aktiv: false }), sig("ln_fehlt", "ln", T.ln)]);
-    expect((await signale()).filter((s) => s.aktiv).map((s) => s.typ)).toEqual(["beleg_fehlt", "ln_fehlt"]);
+    const vorher = await signale();
+    // les 31 passent la garde : le lot ne tombe qu'à la 32e op (volontairement fausse) — tout ou rien, rien n'est écrit
+    const m = await meldung(stammSchreiben("gf", [...andere.map((c) => sig(c, "tank", null, { aktiv: false })), sig("Falsch")]));
+    expect(m).toContain("Änderung Nr. 32 ungültig — Signal: Kennung der Regel");
+    expect(await signale()).toEqual(vorher);
   });
 
-  it("⑤ lesen : soi seul, KW en cours ; Bea porte « tank » (sauf jeudi), ses signaux actifs seulement", async () => {
+  it("⑤ lesen : soi seul, KW en cours ; Bea porte « tank » (D1 : sauf le jeudi où elle est absente ; le week-end, elle) ; ses signaux", async () => {
     await schalter(AN);
     const r = await vorratLesen("bea");
     expect(Object.keys(r).sort()).toEqual(["bis", "heute", "signale", "traeger", "von"]);
     expect(r).toMatchObject({ von: "2026-11-23", bis: "2026-11-29", heute: HEUTE });
-    expect(r.traeger.map((t) => [t.funktion_id, t.datum, t.art])).toEqual(
-      ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"].map((d) => ["tank", d, "haupt"]));
-    expect(r.signale).toEqual([{ typ: "beleg_fehlt", funktion_id: "tank", thema_id: T.tank }]);
+    expect(r.traeger).toEqual(["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-28", "2026-11-29"]
+      .map((datum) => ({ funktion_id: "tank", datum, art: "haupt", rang: null })));
+    // kraftstoff_offen : la GF l'a ÉTEINT (③) → la table validée ne s'y applique pas ; beleg_fehlt : la ligne de la GF
+    expect(r.signale).toEqual([{ typ: "beleg_fehlt", funktion_id: "tank", thema_id: T.tank, standard: false }]);
   });
 
-  it("⑤ lesen : Carl porte « ln » (titulaire) et « tank » le seul jeudi (remplaçant) ; jamais le statut de Bea", async () => {
+  it("⑤ lesen : Carl porte « ln » (titulaire) et « tank » le seul jeudi (remplaçant, D1) ; table validée pour ln (tâche par titre exact) ; jamais le statut de Bea", async () => {
     await schalter(AN);
     const r = await vorratLesen("carl");
-    expect(r.traeger.filter((t) => t.funktion_id === "tank")).toEqual([{ funktion_id: "tank", datum: "2026-11-26", art: "vertretung" }]);
-    expect(r.traeger.filter((t) => t.funktion_id === "ln")).toHaveLength(7);
-    expect(r.signale.map((s) => [s.funktion_id, s.typ]), "triés par fonction puis code").toEqual([["ln", "ln_fehlt"], ["tank", "beleg_fehlt"]]);
+    expect(r.traeger.filter((t) => t.funktion_id === "tank")).toEqual([{ funktion_id: "tank", datum: "2026-11-26", art: "vertretung", rang: null }]);
+    expect(r.traeger.filter((t) => t.funktion_id === "ln").map((t) => t.art)).toEqual(Array(7).fill("haupt"));
+    expect(r.signale).toEqual([
+      { typ: "ln_abgelehnt", funktion_id: "ln", thema_id: null, standard: true },            // « Abgelehnte LN nachfassen » n'existe pas
+      { typ: "ln_fehlt", funktion_id: "ln", thema_id: T.ln, standard: false },               // la ligne de la GF (③)
+      { typ: "ln_freigabe_ohne_empfaenger", funktion_id: "ln", thema_id: T.lnPost, standard: true },
+      { typ: "ln_korrektur_angefordert", funktion_id: "ln", thema_id: null, standard: true },
+      { typ: "ln_ruecklauf_zu_pruefen", funktion_id: "ln", thema_id: T.lnPost, standard: true },
+      { typ: "ln_scan_ohne_zuordnung", funktion_id: "ln", thema_id: T.lnPost, standard: true },
+      { typ: "ln_unterschrift_fehlt", funktion_id: "ln", thema_id: T.lnPost, standard: true },
+      { typ: "ln_zuordnung_abweichung", funktion_id: "ln", thema_id: T.lnPost, standard: true },
+      { typ: "beleg_fehlt", funktion_id: "tank", thema_id: T.tank, standard: false },
+    ]);
     const json = JSON.stringify(r);
-    expect(json).not.toMatch(/urlaub|krank|frei|status/);
+    expect(json).not.toMatch(/"(urlaub|krank|frei)"|status/);
     expect(json).not.toContain(K.bea.sub);
     expect(json).not.toContain(K.gf.sub);
+  });
+
+  it("⑤ lesen : une ligne de la GF l'emporte sur la table validée (autre tâche, ou éteinte)", async () => {
+    await schalter(AN);
+    await stammSchreiben("gf", [sig("ln_unterschrift_fehlt", "ln", T.ln), sig("ln_abgelehnt", "ln", null, { aktiv: false })]);
+    const r = await vorratLesen("carl");
+    expect(r.signale.find((s) => s.typ === "ln_unterschrift_fehlt")).toEqual({ typ: "ln_unterschrift_fehlt", funktion_id: "ln", thema_id: T.ln, standard: false });
+    expect(r.signale.some((s) => s.typ === "ln_abgelehnt"), "éteinte par la GF").toBe(false);
   });
 
   it("⑤ lesen : la GF (sans fonction) reçoit une réserve vide, jamais celle des autres", async () => {
@@ -321,10 +332,15 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
       sig("kraftstoff_offen", "tank", null)]);
     await q("update public.tagesbericht_signale set thema_id = $1 where typ = 'kraftstoff_offen'", [T.tankAlt]);
     const r = await vorratLesen("bea");
-    expect(r.signale).toEqual([{ typ: "beleg_fehlt", funktion_id: "tank", thema_id: T.tank }, { typ: "kraftstoff_offen", funktion_id: "tank", thema_id: null }]);
+    expect(r.signale).toEqual([{ typ: "beleg_fehlt", funktion_id: "tank", thema_id: T.tank, standard: false },
+      { typ: "kraftstoff_offen", funktion_id: "tank", thema_id: null, standard: false }]);
     expect(JSON.stringify(r)).not.toContain("abwesenheit_offen");
     await stammSchreiben("gf", [{ art: "funktion", id: "tank", name: "Tank", position: 1, archiviert: true }]);
-    expect(await vorratLesen("bea"), "fonction archivée").toMatchObject({ traeger: [], signale: [] });
+    // D1 : une fonction archivée reste en vigueur jusqu'au jour (Berlin) de son archivage inclus — après, plus rien ;
+    // ses signaux ne sortent plus (fonction archivée)
+    const arch = await vorratLesen("bea");
+    expect(arch.traeger.map((t) => t.datum), "fonction archivée aujourd'hui").toEqual(["2026-11-23", "2026-11-24", "2026-11-25"]);
+    expect(arch.signale).toEqual([]);
     await stammSchreiben("gf", [{ art: "funktion", id: "tank", name: "Tank", position: 1 }]);
     await q("update public.tagesbericht_signale set aktiv = false where typ = 'abwesenheit_offen'");
   });
@@ -335,6 +351,15 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     for (const c of [...ALLE_REGELN, "au_fehlt", "aufgabe_x", "lohnx", "x_krank", "zeit_x", null]) {
       expect((await eins("select public.tagesbericht_vorrat_ist_lohn($1) b", [c])).b, String(c)).toBe(istLohnRegel(c));
     }
+    // la table validée : jumelle exacte, codes réels, aucune règle de paie (au serveur comme au client)
+    const std = (await eins("select public.tagesbericht_vorrat_standard() r")).r;
+    expect(std).toEqual(VORRAT_STANDARD.map((x) => ({ ...x })));
+    expect(std).toHaveLength(27);
+    for (const x of std) {
+      expect(ALLE_REGELN, x.typ).toContain(x.typ);
+      expect((await eins("select public.tagesbericht_vorrat_ist_lohn($1) b", [x.typ])).b, x.typ).toBe(false);
+    }
+    expect(new Set(std.map((x) => x.typ)).size, "un typ, une fonction").toBe(27);
   });
 
   it("⑦ droits : RPC (authenticated, SECURITY DEFINER, search_path '') ; internes service_role seul ; table directe 42501", async () => {
@@ -372,7 +397,8 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
     expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
     expect(nu).not.toMatch(/function\s+public\.tagesbericht_traeger_am/i);
-    expect(nu).toMatch(/to_regprocedure\('public\.tagesbericht_traeger_am\(uuid,date\)'\)/);
+    expect(nu).toMatch(/to_regprocedure\('public\.tagesbericht_traeger_am\(text,date\)'\)/);
+    expect(nu, "aucun 40001 dans un corps de fonction").not.toMatch(/40001/);
     expect(nu.indexOf("to_regprocedure"), "la garde vient en tête").toBeLessThan(nu.indexOf("create or replace function"));
     const ohneListen = nu.replace(/select array\[[^\]]*\]::text\[\]/g, "").replace(/'[^']*'/g, "''")
       .replace(/tagesbericht_vorrat_(lohn_regeln|lohn_wortteile|ist_lohn)\b/g, "");   // les noms des trois fonctions de la garde
@@ -380,8 +406,8 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect(nu).not.toMatch(/from\s+public\.(lohn|urlaub|abwesenheit|zeitbefund|stundenzettel|antraege)/i);
   });
 
-  it("⑧ stamm_schreiben = le corps de 20261125000000 mot pour mot, sauf la branche « signal » ; la base l'a ainsi", async () => {
-    const garde = koerperAus(GARDE_PFAD, "tagesbericht_stamm_schreiben");
+  it("⑧ stamm_schreiben = le corps de D1 (20261125200000) mot pour mot, sauf la branche « signal » ; la base l'a ainsi", async () => {
+    const garde = koerperAus(D1_FIXTURE, "tagesbericht_stamm_schreiben");
     const unsere = koerperAus(MIG_PFAD, "tagesbericht_stamm_schreiben");
     const a = garde.split("\n"), b = unsere.split("\n");
     expect(b.length).toBe(a.length);
@@ -395,22 +421,28 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect(await prosrc("tagesbericht_stamm_schreiben(jsonb)")).toBe(unsere);
   });
 
-  it("⑨ aller → retour (refus d'hier, corps de 20261125000000, signaux gardés, D1 intacte) → re-aller", async () => {
+  it("⑨ aller → retour (refus d'hier, corps de D1, signaux gardés, traeger_am de D1 intacte) → re-aller", async () => {
     await schalter(AN);
     const zeilen = await signale();
     const lesenVorher = await vorratLesen("bea");
-    const d1 = await prosrc("tagesbericht_traeger_am(uuid,date)");
+    const d1 = await prosrc("tagesbericht_traeger_am(text,date)");
     await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     expect(await code(vorratLesen("bea"))).toBe("42883");
     expect(await meldung(stammSchreiben("gf", [sig("beleg_fehlt")]))).toContain("Signale kommen erst mit Stufe C");
-    expect(await prosrc("tagesbericht_stamm_schreiben(jsonb)")).toBe(koerperAus(GARDE_PFAD, "tagesbericht_stamm_schreiben"));
+    expect(await prosrc("tagesbericht_stamm_schreiben(jsonb)")).toBe(koerperAus(D1_FIXTURE, "tagesbericht_stamm_schreiben"));
     expect(await signale(), "les lignes restent").toEqual(zeilen);
-    expect(await prosrc("tagesbericht_traeger_am(uuid,date)"), "D1 n'est pas touchée").toBe(d1);
+    expect(await prosrc("tagesbericht_traeger_am(text,date)"), "D1 n'est pas touchée").toBe(d1);
     expect(await code(rpc("bea", "select public.tagesbericht_lesen(null, '2026-11-01', '2026-11-25') r")), "la base marche").toBe("ok");
     await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
     await spielen(db, MIG);
     expect(await vorratLesen("bea")).toEqual(lesenVorher);
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
+  });
+
+  it("⑪ (wortlaut-532 ⑪, règle 20261021225500) : après D1 et C, aucune fonction de public ne contient 40001 ; les 7 de C non plus", async () => {
+    const reste = await q("select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prosrc ~ '40001'");
+    expect(reste.map((r) => r.proname)).toEqual([]);
+    for (const f of [...RPC, ...HELFER, "tagesbericht_stamm_schreiben(jsonb)"]) expect(await prosrc(f), f).not.toMatch(/40001/);
   });
 });
