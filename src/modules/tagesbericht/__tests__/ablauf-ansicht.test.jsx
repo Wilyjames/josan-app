@@ -212,4 +212,16 @@ describe("④ gestes (miniHooks)", async () => {
     expect(text(b)).toContain("Der Ablauf braucht einen Namen.");
     expect(repo.schreiben).not.toHaveBeenCalled();
   });
+
+  it("lecture en erreur : plus de « werden geladen », seul « nicht verfügbar » reste", async () => {
+    const repo = { lesen: vi.fn(async () => ({ fehler: "Abläufe sind in der Demo nicht verfügbar.", code: null })), schreiben: vi.fn() };
+    const stamm = { stammLesen: vi.fn(async () => ({ funktionen: F })) };
+    const gesten = { liste: vi.fn(async () => ({ ketten: [] })) };
+    const e = <Verwaltung heute="2026-11-20" ich={ICH} repo={repo} stamm={stamm} gesten={gesten} />;
+    await rendern(e, R);
+    const b = await rendern(e, R);
+    expect(repo.lesen).toHaveBeenCalled();
+    expect(text(b)).toContain("nicht verfügbar");
+    expect(text(b)).not.toContain("werden geladen");
+  });
 });

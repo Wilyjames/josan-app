@@ -45,9 +45,11 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [grund, setGrund] = useState({});
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [lesefehler, setLesefehler] = useState(false);   // lecture en erreur : sortir de « werden geladen »
 
   const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
   const uebernehmen = ([m, s, l]) => {
+    setLesefehler(istFehler(m));
     if (istFehler(m)) setMeldung({ fehler: true, text: m.fehler }); else setModelle(Array.isArray(m) ? m : []);
     if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
     if (l && Array.isArray(l.ketten)) setLaufend(l.ketten);
@@ -95,7 +97,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
           <h3>{tt("Ablaufvorlagen")}</h3>
           <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => setForm(leerModell())}>{tt("Neuer Ablauf")}</button>
         </div>
-        {modelle === null ? <p className="tb-hinweis" role="status">{tt("Abläufe werden geladen …")}</p> : null}
+        {modelle === null && !lesefehler ? <p className="tb-hinweis" role="status">{tt("Abläufe werden geladen …")}</p> : null}
         {modelle && !modelle.length ? <p className="tb-hinweis">{tt("Noch kein Ablauf.")}</p> : null}
         <ul className="tb-ablauf-schritte">
           {(modelle || []).map((m) => (
