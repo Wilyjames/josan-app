@@ -76,3 +76,4 @@ Réponse : « Oui »
 ## ~23:00Z (24.11) — ordres du propriétaire à M8 (QCM, verbatim des choix)
 - « TB.2 reprend tout » : M3 s'arrête ; son rôle passe à la fenêtre dédiée M8.ersatz-m3 (SUIVI 1065o).
 - « Oui, exception limitée » : purge réelle des seules tables du Tagesbericht aux délais décidés, jamais paie / temps de paie / Urlaub / Abwesenheit / event_log, posée par M8, staging d'abord, comptage avant/après, relue (SUIVI 1065p). Seule exception à « jamais de DELETE en prod » avec l'Impressum.
+- 23:38Z (24.11), à M8.ersatz-m3, relayé à M8 : « oui pour les droits » — droit neuf sonder.tagesbericht_stand pour geschaeftsfuehrung et qualitaetsmanagement seulement (Tagesbericht lot 5, SUIVI 1065q).
