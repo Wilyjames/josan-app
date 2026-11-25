@@ -66,7 +66,7 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
               onChange={(e) => setOffen({ ...offen, titel: e.target.value })} />
           </label>
           <div className="tb-lernen-aktion">
-            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="annehmen-ok" disabled={laeuft || !titelOk}
+            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="annehmen-ok" disabled={laeuft || !titelOk} title={!laeuft && !titelOk ? tt("Bitte einen Titel angeben: 1 bis 120 Zeichen") : undefined}
               onClick={() => onSenden("annehmen", v)}>{tt("Übernehmen")}</button>
             <button type="button" className="tb-knopf" data-geste="abbrechen" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
           </div>
@@ -80,7 +80,7 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
               value={offen.grund} onChange={(e) => setOffen({ ...offen, grund: e.target.value })} />
           </label>
           <div className="tb-lernen-aktion">
-            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="ablehnen-ok" disabled={laeuft || !grundGut}
+            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="ablehnen-ok" disabled={laeuft || !grundGut} title={!laeuft && !grundGut ? tt("Bitte einen Grund angeben: 3 bis 300 Zeichen") : undefined}
               onClick={() => onSenden("ablehnen", v)}>{tt("Ablehnen")}</button>
             <button type="button" className="tb-knopf" data-geste="abbrechen" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
           </div>
