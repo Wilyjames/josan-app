@@ -258,3 +258,7 @@ Limites (inchangées, la délégation ne les lève pas) : M8 seul pose ; le OUI/
 ## Additif 25.11 ~00:20Z — deux réponses du propriétaire (fiches de lot)
 - **Teamleiter et A-ersatz** : « Teamleiter ne lit plus ». Aucun droit neuf : seuls la GF et l'admin lisent les Tagesberichte ; le Teamleiter perd le rapport du jour des bureaux qui ont basculé. La pose d'A-ersatz n'attend plus rien de ce côté.
 - **Art. 13** : « La GF remplit plus tard ». Le texte est programmé avec trois mentions à saisir dans l'app par la GF (responsable, prestataire de l'IA, signataire) — jamais dans le dépôt ; la clé `tagesbericht:datenschutz` ne s'allume qu'une fois ces mentions remplies.
+
+## Additif 25.11 04:40Z — décision TB.2 (délégation) : M8.ctrl muet
+Constat : M8.ctrl muet depuis 01:09Z, branche immobile à 81e028fea4. Ordres du propriétaire : « tu ne t'arrêtes pas jusqu'à ce que c'est à la prod », « ne m'attends pas, tu tranches ».
+Décision : TB.2 relit 81e028fea4 maintenant. Si M8.ctrl n'a pas repris à 05:30Z, TB.2 programme lui-même les correctifs restants de la Stufe A sur SA branche de session (`claude/pensive-fermat-3zt4wa`, commits M8.ctrl|M8.ctrl sans trailer, jamais sur `claude/nice-brown-3bubyx`) ; M8.ersatz-m3 relit (k97p) ; M8 reprend par cherry-pick et pose seul. TB.2 ne relit pas son propre code : la relecture indépendante est celle de M8.ersatz-m3.
