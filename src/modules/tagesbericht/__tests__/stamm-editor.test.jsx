@@ -119,10 +119,26 @@ describe("StammEditor · rendu", () => {
     const h = m.html();
     expect(h).toContain("Anna Arndt");
     expect(h).not.toContain("anna.arndt@demo.invalid");
-    // sans konten (le défaut d'avant FIX10) : l'adresse seulement
+    // TB-3 : sans konten (le défaut d'avant FIX10), plus jamais l'adresse — le nom tiré de l'adresse, par la voie de FIX10
     const ohne = montieren();
     ohne.reiter("zuordnungen");
-    expect(ohne.html()).not.toContain("Anna Arndt");
+    expect(ohne.html()).toContain("Anna Arndt");
+    expect(ohne.html()).not.toContain("anna.arndt@demo.invalid");
+  });
+  it("TB-3 · après FIX10 : un compte du Stamm que konten ne nomme pas montre un nom (nameAusEmail, comme namenAus), jamais l'e-mail ; konten garde la priorité", () => {
+    for (const konten of [[], [{ profil_id: B, name: "Ben Bauer" }]]) {
+      const m = montieren({ konten });
+      for (const r of ["zuordnungen", "uebergabe", "personen"]) {
+        m.reiter(r);
+        const h = m.html();
+        expect(h, r).not.toMatch(/@demo\.invalid/);
+        expect(h, r).toContain("Anna Arndt");
+      }
+    }
+    // le nom donné par konten l'emporte sur celui tiré de l'adresse
+    const m = montieren({ konten: [{ profil_id: A, name: "Anna Demo-Arndt" }] });
+    m.reiter("zuordnungen");
+    expect(m.html()).toContain("Anna Demo-Arndt");
   });
 });
 
