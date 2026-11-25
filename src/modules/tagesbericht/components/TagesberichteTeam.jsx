@@ -224,6 +224,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const { team, laden, fehler } = teamAus(useTeam(p.von, p.bis));
   const personen = useMemo(() => ((team && Array.isArray(team.personen)) ? team.personen : []), [team]);
   const namen = useMemo(() => namenAus(konten, personen), [konten, personen]);
+  // FIX10 : le Stamm lit `konten` [{ profil_id, name }] — la même source de noms que Kalender et Lesen.
+  const stammKonten = useMemo(() => Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name })), [namen]);
 
   const lesen = (profil, datum, ansicht) => { setLeser({ profil: profil || null, datum: datum || null, ansicht: ansicht || null }); setReiter("lesen"); };
   const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);
@@ -288,7 +290,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
         )}
-        {reiter === "stamm" && <StammEditor namen={namen} />}
+        {reiter === "stamm" && <StammEditor konten={stammKonten} />}
         {reiter === "stamm" && <HinweisAngaben heute={heute} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}

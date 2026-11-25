@@ -113,6 +113,17 @@ describe("StammEditor · rendu", () => {
     D.hook = { data: undefined, isLoading: false, error: { fehler: "Keine Berechtigung", code: "42501" } };
     expect(montieren().html()).toContain("Keine Berechtigung");
   });
+  it("FIX10 — les konten comme TagesberichteTeam les passe ({ profil_id, name }) : le Stamm affiche le nom de démo, pas l'adresse", () => {
+    const m = montieren({ konten: [{ profil_id: A, name: "Anna Arndt" }] });
+    m.reiter("zuordnungen");
+    const h = m.html();
+    expect(h).toContain("Anna Arndt");
+    expect(h).not.toContain("anna.arndt@demo.invalid");
+    // sans konten (le défaut d'avant FIX10) : l'adresse seulement
+    const ohne = montieren();
+    ohne.reiter("zuordnungen");
+    expect(ohne.html()).not.toContain("Anna Arndt");
+  });
 });
 
 describe("StammEditor · aperçu puis envoi d'UN bloc", () => {

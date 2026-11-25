@@ -242,6 +242,17 @@ describe("Tagesberichte · Team — en-tête, onglets, période", () => {
     expect(vom(b, TeamCockpit).props.namen).toEqual({ "p-a": "Person A", "p-b": "Ben Bauer" });
   });
 
+  it("FIX10 — le Stamm reçoit les noms (prop konten), de la même source que Kalender et Lesen", async () => {
+    D.konten = [{ id: "p-a", email: "anna.arndt@example.test" }];
+    rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
+    H.effekte.forEach((f) => f());
+    await new Promise((r) => setTimeout(r, 0));
+    const b = rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
+    const st = vom(b, StammEditor);
+    expect(st.props.namen).toBeUndefined();
+    expect(st.props.konten).toEqual([{ profil_id: "p-a", name: "Anna Arndt" }, { profil_id: "p-b", name: "Ben Bauer" }]);
+  });
+
   it("le résultat du hook se lit sous ses formes usuelles (daten | data | l'objet), chargement et erreur", () => {
     const kalVon = (res) => { neu(); D.teamRes = res; return vom(rendern(TagesberichteTeam, { heute: HEUTE, start: "kalender" }), TeamKalender).props; };
     expect(kalVon({ data: TEAM, isLoading: true })).toMatchObject({ team: TEAM, laden: true, fehler: null });
