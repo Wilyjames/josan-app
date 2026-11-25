@@ -380,7 +380,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
           onHeute={() => setDatum(heute)} />
         <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined}>
-          <div className="tb-zwei-oben" role="complementary" aria-label={tt("Hinweise und Übergabe")}>
+          <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
             {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
             {kontext.vertretung}
             {oben}

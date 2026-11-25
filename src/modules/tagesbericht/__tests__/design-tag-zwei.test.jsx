@@ -21,12 +21,15 @@ vi.mock("../hooks.js", () => ({
   vertretungNeuLaden: () => {},
 }));
 vi.mock("../auftragDienst.js", async (o) => ({ ...(await o()), auftraegeLaden: () => Promise.resolve([]), auftragQuittieren: () => Promise.resolve({}) }));
+// NIT1 du k97p M3 lot 3 (prr6) : un témoin à la place des Aufträge du jour, pour garder leur place dans le contexte
+vi.mock("../components/AuftraegeBlock.jsx", () => ({ default: () => <div className="tb-auftr-zeuge" /> }));
 vi.mock("../../gemeinsam/enteteModell.js", () => ({ useModulBandMelden: () => {}, enteteVueAn: () => D.bandAn }));
 
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import MeinTagesbericht from "../components/MeinTagesbericht.jsx";
 import { LEITSATZ } from "../konstanten.js";
+import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 
 const MO = "2026-11-23";
 const MODUL = { "tagesbericht:modul": "an" };
@@ -114,8 +117,15 @@ describe("Design TB.2 lot 2 · le jour au PC", () => {
     const an = mein({ ansicht: "tag" });
     const oben = an.slice(an.indexOf('class="tb-zwei-oben"'), an.indexOf('class="tb-zwei-arbeit"'));
     expect(oben).toContain('class="tb-vertr"');
+    expect(oben).toContain('class="tb-auftr-zeuge"');
+    expect(oben).toContain('aria-label="Kontext des Tages"');
     const arbeit = an.slice(an.indexOf('class="tb-zwei-arbeit"'));
     expect(arbeit).not.toContain('class="tb-vertr"');
+    expect(arbeit).not.toContain('class="tb-auftr-zeuge"');
+    // AUS : les Aufträge au-dessus du jour, comme hier
+    expect(aus).toContain('class="tb-auftr-zeuge"');
+    // l'ordre du contexte (lot 3) : Vertretung avant les Aufträge (l'Übergabe, entre les deux, ne rend rien sans note en SSR)
+    expect(oben.indexOf('class="tb-auftr-zeuge"')).toBeGreaterThan(oben.indexOf('class="tb-vertr"'));
   });
   it("⑤ R1 (M3) : Tag, KW, Monat, Jahr — la même charpente d'enfants, donc ni focus ni saisie Übergabe perdus", () => {
     D.bericht = { profil_id: "p-ich", standard: { von: "09:00", bis: "17:30" }, person: {}, funktionen: [], zuordnungen: [], themen: [], tage: [] };
@@ -126,5 +136,13 @@ describe("Design TB.2 lot 2 · le jour au PC", () => {
       expect(tag.length).toBeGreaterThan(3);
       for (const r of rest) expect(r).toEqual(tag);
     }
+  });
+  it("⑥ R2 / NIT2 du k97p M3 lot 3 (prr6) : MonatsMatrix — les chiffres (button) à droite aussi, et seulement sous data-design", () => {
+    const regeln = TAGESBERICHT_CSS.replace(/\/\*[\s\S]*?\*\//g, "").split("}").map((x) => x.trim()).filter(Boolean);
+    const rechts = regeln.filter((x) => /tb-matrix\[data-matrix\]/.test(x) && /text-align:\s*right/.test(x));
+    expect(rechts.length).toBeGreaterThan(0);
+    for (const regel of rechts) for (const sel of regel.slice(0, regel.indexOf("{")).split(/,(?![^(]*\))/))
+      expect(sel.trim().startsWith(".tb-modul[data-design]"), sel).toBe(true);
+    expect(rechts.some((x) => /button\.tb-matrix-zelle/.test(x.slice(0, x.indexOf("{"))))).toBe(true);
   });
 });

@@ -475,7 +475,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 
 /* — Design TB.2 lot 3 (clé tagesbericht:design, Team) · MonatsMatrix : la colonne Person à gauche et bornée, les chiffres
    alignés à droite en chiffres tabulaires sous des en-têtes alignés comme eux — */
-.tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td){text-align:right;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td),.tb-modul[data-design] .tb-matrix[data-matrix] button.tb-matrix-zelle{text-align:right;font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td):first-child{text-align:left;width:14rem}
 
 /* — Design TB.2 lot 4 (clé tagesbericht:design, Team › Stamm) : au PC, les onglets du Stamm sur toute la ligne et le
