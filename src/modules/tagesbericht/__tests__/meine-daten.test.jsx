@@ -94,6 +94,36 @@ describe("① rendu réel : le sommaire", async () => {
     expect(nurText(html())).toContain("Datenschutzhinweis noch nicht bestätigt");
   });
 
+  it("G1 (R2 de TB.2) : les quittances d'Auftrag (auftrag_quittungen) — jour, fonction, Vertretung, Frist, référence ; jamais un uuid ni l'Abteilung", () => {
+    const Q = [
+      { auftrag_id: "tba-1a2b3c4d-eins", funktion_id: "f1", funktion: "Disposition", rolle: "kraftstoff", art: "haupt",
+        datum: "2026-11-20", am: "2026-11-20T08:10:00Z", frist: "2026-11-26T12:00:00Z" },
+      { auftrag_id: "tba-5e6f7a8b-zwei", funktion_id: "f2", funktion: "Archiv", rolle: "kraftstoff", art: "vertretung",
+        datum: "2026-11-24", am: "2026-11-24T13:00:00Z", frist: "2026-11-27T12:00:00Z" },
+      { auftrag_id: "00000000-0000-4000-8000-0000000000cc", funktion: "Fremd", art: "haupt", datum: "2026-11-25", frist: null },
+    ];
+    D.summe = lesen({ ...SUMME, auftrag_quittungen: Q });
+    const h = html();
+    expect(h).toContain('data-anker="tagesbericht.meine-daten.auftraege"');
+    const t = nurText(h);
+    expect(t).toContain("Aufträge");
+    expect(t).toMatch(/20\.11\.2026 — Von dir übernommen · Disposition · Frist: 26\.11\.2026, \d\d:\d\d · Auftrag tba-1a2b3c4d-eins/);
+    expect(t).toMatch(/24\.11\.2026 — Von dir übernommen · Archiv · Vertretung · Frist: 27\.11\.2026, \d\d:\d\d · Auftrag tba-5e6f7a8b-zwei/);
+    expect(t).toContain("25.11.2026 — Von dir übernommen · Fremd · Frist: —");
+    expect(h).not.toContain("0000000000cc");               // jamais un uuid
+    expect(t).not.toMatch(/kraftstoff|Kraftstoff|f1|f2/);   // ni Abteilung, ni funktion_id
+    expect(t.indexOf("Erinnerungen")).toBeLessThan(t.indexOf("Aufträge"));
+    expect(t.indexOf("Aufträge")).toBeLessThan(t.indexOf("Tagesberichte"));
+  });
+
+  it("G1 (R2) : sans quittance (section absente ou vide) → aucune section « Aufträge », le rendu d'hier", () => {
+    const ohne = html();
+    expect(ohne).not.toContain("tagesbericht.meine-daten.auftraege");
+    expect(ohne).not.toContain("Aufträge");
+    D.summe = lesen({ ...SUMME, auftrag_quittungen: [] });
+    expect(html()).toBe(ohne);
+  });
+
   it("refus · lecture refusée (42501 clé AUS) : le message du serveur tel quel", () => {
     D.summe = lesen(null, { fehler: { fehler: "Datenschutz-Funktionen sind ausgeschaltet", code: "42501" } });
     expect(html()).toContain('<p class="tb-fehler" role="alert">Datenschutz-Funktionen sind ausgeschaltet</p>');
