@@ -1831,7 +1831,17 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-datenschutz.md",
    "migration": "20261125100000_tagesbericht_datenschutz.sql",
-   "bemerkung": "25.11 (Tagesbericht A+1a / A+1b, fiche TB.2 FICHE 2, décisions Q1 Q5 Q7) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_hinweis_lesen, tagesbericht_hinweis_bestaetigen, tagesbericht_auskunft, tagesbericht_text_schwaerzen (tagesbericht_datenschutz_konto, 20261125100000), et seule par l appel RÉEL de tagesbericht_aufbewahrung_purgen (20261125110000, service_role ; à blanc sans elle). Absente (null) = AUS : 42501, rien lu ni écrit, rien effacé. RESTE AUS À LA POSE des deux migrations (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement quand la GF a rempli les crochets du Datenschutzhinweis Art. 13 (décision TB.2 n° 4) et après la relecture M8.ersatz-m3. Retour : valeur \"aus\" par UPDATE ; ce qui a été schwärzé ou purgé ne revient pas."
+   "bemerkung": "25.11 (Tagesbericht A+1a / A+1b, fiche TB.2 FICHE 2, décisions Q1 Q5 Q7) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_hinweis_lesen, tagesbericht_hinweis_bestaetigen, tagesbericht_auskunft, tagesbericht_text_schwaerzen (tagesbericht_datenschutz_konto, 20261125100000),. Depuis A+1c (relecture TB.2 de 34f37f969b) elle N ARME PLUS la purge de 20261125110000 : celle-ci lit sa clé propre tagesbericht:aufbewahrung_loeschen. Absente (null) = AUS : 42501, rien lu ni écrit. RESTE AUS À LA POSE de 20261125100000 (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement quand la GF a rempli les crochets du Datenschutzhinweis Art. 13 (décision TB.2 n° 4) et après la relecture M8.ersatz-m3. Retour : valeur \"aus\" par UPDATE ; ce qui a été schwärzé ne revient pas."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:aufbewahrung_loeschen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-aufbewahrung-loeschen.md",
+   "migration": "20261125110000_tagesbericht_aufbewahrung.sql",
+   "bemerkung": "25.11 (Tagesbericht A+1c, relecture TB.2 de 34f37f969b : une clé propre pour la purge réelle) : lue SEULE par l appel RÉEL de tagesbericht_aufbewahrung_purgen (p_ausfuehren => true, service_role ; 20261125110000) ; le probelauf (défaut) n en a pas besoin. tagesbericht:datenschutz et tagesbericht:modul ne l arment pas. Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien effacé, aucun protocole. Valeur À LA POSE : \"aus\" (écrite par M8 ; cette ligne passe alors à \"aus\" dans le même train ; null jusque-là = état d une base neuve). Allumée \"an\" par M8 SEUL, après que M8.ersatz-m3 a relu le compte AVANT / APRÈS sur staging, le temps du lauf. Risque connu, accepté : tagesbericht_import (20261124220000, inchangée) peut recréer après une purge des jours déjà échus (sans effet avant 2030 ; garde éventuelle par sa propre migration). Retour : valeur \"aus\" par UPDATE, jamais un retrait de la clé ; ce qui a été purgé ne revient pas."
   }
  ]
 }

@@ -7,12 +7,19 @@
 //   ⓐ refus · bureau, GF (authenticated), anon → 42501 (à blanc comme réel) ; le protocole ne se lit pas en direct
 //   ⓑ à blanc par défaut : sans paramètre → ausgefuehrt false, faellig > 0, vorher = nachher, rien effacé, 1 protocole
 //   ⓒ refus · Stichtag futur → 22023, aucun protocole
-//   ⓓ refus · p_ausfuehren sans tagesbericht:datenschutz (absente, « aus ») → 42501, rien effacé, aucun protocole
-//   ⓔ échéance : Stichtag 01.01.2030 → 31.12.2026 effacé avec ses entrées, 01.01.2027 gardé ; rappels même règle ;
+//   ⓒbis refus · Stichtag avant le 01.01.2026 (2025-12-31) → 22023, à blanc comme réel ; 01.01.2026 accepté (A+1c)
+//   ⓓ refus · p_ausfuehren sans tagesbericht:aufbewahrung_loeschen (absente, « aus », autre valeur, module seul)
+//     → 42501, rien effacé, aucun protocole ; à blanc sans aucune clé (comme avant)
+//   ⓓbis refus · tagesbericht:datenschutz = an (et module = an) mais aufbewahrung_loeschen absente → 42501 (A+1c :
+//     la clé d'A+1a n'arme plus la purge) ; le texte de la migration ne lit plus tagesbericht:datenschutz
+//   ⓔ accepté avec la clé propre tagesbericht:aufbewahrung_loeschen = an (seule, sans datenschutz ni module) ;
+//     échéance : Stichtag 01.01.2030 → 31.12.2026 effacé avec ses entrées, 01.01.2027 gardé ; rappels même règle ;
 //     vorher − geloescht = nachher ; jours archivés compris ; ⓔbis compte faux → P0001, TOUT annulé
 //   ⓕ liste fermée : comptes identiques pour toute autre table (référentiel, event_log, app_state, paie, temps,
 //     Urlaub ; protocole + 1 par appel) ; relevé du texte : chaque DELETE vise une des trois tables, ni TRUNCATE ni DROP
 //   ⓖ rejeu : second appel réel → geloescht à 0
+//   ⓘ verrou (A+1c) : SHARE ROW EXCLUSIVE sur les trois tables pris au réel SEUL ; à blanc, aucun (pg_locks de la
+//     transaction, mesuré avant rollback)
 //   ⓗ aller → retour (fonction partie, protocole et lignes gardés) → re-aller : à blanc rend les mêmes faellig
 // ============================================================
 import fs from "node:fs";
@@ -26,6 +33,7 @@ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125110000
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
 const DATENSCHUTZ = "20261125100000_tagesbericht_datenschutz.sql";
+const LOESCHEN = "tagesbericht:aufbewahrung_loeschen";
 const F = "tagesbericht_aufbewahrung_purgen(date,boolean)";
 const LISTE = ["tagesbericht_eintraege", "tagesbericht_tage", "tagesbericht_erinnerungen"];
 const REFERENZ = ["tagesbericht_funktionen", "tagesbericht_themen", "tagesbericht_zuordnungen", "tagesbericht_personen",
@@ -56,7 +64,7 @@ const purgen = (wer, stichtag, aus) => als(wer, () => (stichtag === undefined &&
   ? q("select public.tagesbericht_aufbewahrung_purgen() r")
   : q("select public.tagesbericht_aufbewahrung_purgen($1, $2) r", [stichtag ?? null, aus ?? null]))).then((r) => r[0].r);
 const schalter = (werte) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
-  on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:datenschutz') || excluded.value`,
+  on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:datenschutz' - 'tagesbericht:aufbewahrung_loeschen') || excluded.value`,
   [JSON.stringify(werte)]);
 const anzahl = async (t) => (await eins(`select count(*)::int n from public.${t}`)).n;
 const protokolle = () => anzahl("tagesbericht_loeschprotokoll");
@@ -124,7 +132,7 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
   });
 
   it("ⓐ refus · bureau, GF (authenticated), anon → 42501, à blanc comme réel ; le protocole ne se lit pas en direct", async () => {
-    await schalter({ "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an" });
+    await schalter({ "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an", [LOESCHEN]: "an" });
     const vorher = await zahlen();
     for (const wer of ["bea", "gf", null]) {
       expect(await code(purgen(wer)), String(wer)).toBe("42501");
@@ -150,7 +158,7 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
   });
 
   it("ⓑ à blanc par défaut : sans paramètre → ausgefuehrt false, faellig > 0, vorher = nachher, rien effacé, une ligne de protocole", async () => {
-    await schalter({ "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an" });   // même clé allumée : à blanc
+    await schalter({ "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an", [LOESCHEN]: "an" });   // clés allumées : à blanc quand même
     const vorher = await zahlen();
     const r = await purgen("dienst");
     expect(r).toMatchObject({ stichtag: HEUTE, grenze: "2027-01-01", ausgefuehrt: false });
@@ -178,23 +186,60 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
     expect(await protokolle()).toBe(n);
   });
 
-  it("ⓓ refus · p_ausfuehren sans tagesbericht:datenschutz (absente, « aus », module seul) → 42501, rien effacé, aucun protocole", async () => {
+  it("ⓒbis refus · Stichtag 2025-12-31 (avant le Tagesbericht) → 22023, à blanc comme réel avec la clé ; 01.01.2026 accepté à blanc", async () => {
+    await schalter({ [LOESCHEN]: "an" });
     const vorher = await zahlen();
     const n = await protokolle();
-    for (const werte of [{}, { "tagesbericht:modul": "an" }, { "tagesbericht:modul": "an", "tagesbericht:datenschutz": "aus" }]) {
+    expect(await code(purgen("dienst", "2025-12-31"))).toBe("22023");
+    expect(await code(purgen("dienst", "2025-12-31", false))).toBe("22023");
+    expect(await code(purgen("dienst", "2025-12-31", true))).toBe("22023");
+    expect(await code(purgen("dienst", "1999-01-01", true))).toBe("22023");
+    expect(await zahlen(), "rien effacé").toEqual(vorher);
+    expect(await protokolle(), "aucun protocole").toBe(n);
+    const r = await purgen("dienst", "2026-01-01");   // la borne elle-même : permise (à blanc, rien n'est dû)
+    expect(r).toMatchObject({ stichtag: "2026-01-01", grenze: "2023-01-01", ausgefuehrt: false });
+    expect(r.faellig).toEqual({ tagesbericht_eintraege: 0, tagesbericht_tage: 0, tagesbericht_erinnerungen: 0 });
+    expect(await protokolle()).toBe(n + 1);
+    await schalter({});
+  });
+
+  it("ⓓ refus · p_ausfuehren sans tagesbericht:aufbewahrung_loeschen (absente, « aus », autre valeur, module seul) → 42501, rien effacé, aucun protocole", async () => {
+    const vorher = await zahlen();
+    const n = await protokolle();
+    for (const werte of [{}, { "tagesbericht:modul": "an" }, { "tagesbericht:modul": "an", [LOESCHEN]: "aus" },
+      { [LOESCHEN]: "AN" }, { [LOESCHEN]: true }, { [LOESCHEN]: "ja" }, { [LOESCHEN]: null }]) {
       await schalter(werte);
       expect(await code(purgen("dienst", "2030-01-01", true)), JSON.stringify(werte)).toBe("42501");
       expect(await code(purgen("dienst", null, true)), JSON.stringify(werte)).toBe("42501");
     }
     expect(await zahlen()).toEqual(vorher);
     expect(await protokolle()).toBe(n);
-    // à blanc, la clé n'est pas exigée
+    // à blanc, la clé n'est pas exigée (module allumé ou non : seul le service_role compte)
+    await schalter({ "tagesbericht:modul": "an" });
     expect((await purgen("dienst")).ausgefuehrt).toBe(false);
     expect(await protokolle()).toBe(n + 1);
   });
 
+  it("ⓓbis refus · tagesbericht:datenschutz = an (module = an) mais aufbewahrung_loeschen absente → 42501, rien effacé, aucun protocole", async () => {
+    const vorher = await zahlen();
+    const n = await protokolle();
+    for (const werte of [{ "tagesbericht:datenschutz": "an" }, { "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an" },
+      { "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an", [LOESCHEN]: "aus" }]) {
+      await schalter(werte);
+      expect(await code(purgen("dienst", "2030-01-01", true)), JSON.stringify(werte)).toBe("42501");
+      expect(await code(purgen("dienst", null, true)), JSON.stringify(werte)).toBe("42501");
+    }
+    expect(await zahlen()).toEqual(vorher);
+    expect(await protokolle()).toBe(n);
+    // le texte : la purge lit SA clé, plus jamais celle d'A+1a
+    const nu = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
+    expect(nu).not.toMatch(/tagesbericht:datenschutz/);
+    expect(nu).toMatch(/c\.value ->> 'tagesbericht:aufbewahrung_loeschen' = 'an'/);
+    await schalter({});
+  });
+
   it("ⓔbis refus · compte AVANT / APRÈS faux (une écriture glissée pendant l'effacement) → P0001, TOUT annulé, aucun protocole", async () => {
-    await schalter({ "tagesbericht:datenschutz": "an" });
+    await schalter({ [LOESCHEN]: "an" });
     const vorher = await zahlen();
     const n = await protokolle();
     await db.exec(`create function public.banc_glisser() returns trigger language plpgsql as $$ begin
@@ -211,8 +256,8 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
     expect(await protokolle()).toBe(n);
   });
 
-  it("ⓔ échéance : Stichtag 01.01.2030 → 31.12.2026 effacé avec ses entrées, 01.01.2027 gardé ; rappels même règle ; jours archivés compris", async () => {
-    await schalter({ "tagesbericht:datenschutz": "an" });
+  it("ⓔ accepté avec la clé propre aufbewahrung_loeschen = an (seule) ; échéance : Stichtag 01.01.2030 → 31.12.2026 effacé avec ses entrées, 01.01.2027 gardé ; rappels même règle ; jours archivés compris", async () => {
+    await schalter({ [LOESCHEN]: "an" });   // ni datenschutz, ni module : la clé propre suffit au service_role
     const vorher = await zahlen();
     const r = await purgen("dienst", "2030-01-01", true);
     expect(r).toMatchObject({ stichtag: "2030-01-01", grenze: "2027-01-01", ausgefuehrt: true });
@@ -231,7 +276,7 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
   it("ⓕ liste fermée : toute autre table garde son compte (référentiel, event_log, app_state, paie, temps, Urlaub) ; protocole + 1 par appel", async () => {
     const nachher = await alleAnderen();
     const n = nachher.tagesbericht_loeschprotokoll;
-    expect(n).toBe(alleVorher.tagesbericht_loeschprotokoll + 4);   // ⓑ ×2, ⓓ ×1 (à blanc), ⓔ ×1 ; les refus (ⓐ ⓒ ⓓ ⓔbis) : aucun
+    expect(n).toBe(alleVorher.tagesbericht_loeschprotokoll + 5);   // ⓑ ×2, ⓒbis ×1 (01.01.2026 à blanc), ⓓ ×1 (à blanc), ⓔ ×1 ; les refus (ⓐ ⓒ ⓒbis ⓓ ⓓbis ⓔbis) : aucun
     const ohne = (o) => Object.fromEntries(Object.entries(o).filter(([t]) => t !== "tagesbericht_loeschprotokoll"));
     const diff = Object.keys(nachher).filter((t) => nachher[t] !== alleVorher[t]).map((t) => `${t}:${alleVorher[t]}→${nachher[t]}`);
     expect(diff, "seul le protocole bouge").toEqual([`tagesbericht_loeschprotokoll:${alleVorher.tagesbericht_loeschprotokoll}→${n}`]);
@@ -255,12 +300,36 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
   });
 
   it("ⓖ rejeu : un second appel réel → geloescht à 0, rien de plus effacé", async () => {
-    await schalter({ "tagesbericht:datenschutz": "an" });
+    await schalter({ [LOESCHEN]: "an" });
     const vorher = await zahlen();
     const r = await purgen("dienst", "2030-01-01", true);
     expect(r.geloescht).toEqual({ tagesbericht_eintraege: 0, tagesbericht_tage: 0, tagesbericht_erinnerungen: 0 });
     expect(r.faellig).toEqual(r.geloescht);
     expect(await zahlen()).toEqual(vorher);
+  });
+
+  it("ⓘ verrou : SHARE ROW EXCLUSIVE sur les trois tables au réel seulement ; à blanc, aucun verrou de ce mode (pg_locks avant rollback)", async () => {
+    await schalter({ [LOESCHEN]: "an" });
+    const n = await protokolle();
+    /** Joue l'appel dans une transaction, relit les verrous de CETTE session sur les trois tables, puis annule tout. */
+    async function verrous(aus) {
+      await db.exec("begin");
+      try {
+        await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ role: "service_role" })]);
+        await db.exec("set local role service_role");
+        await q("select public.tagesbericht_aufbewahrung_purgen(null, $1) r", [aus]);
+        await db.exec("reset role");
+        return (await q(`select c.relname t, l.mode from pg_locks l join pg_class c on c.oid = l.relation
+          where l.pid = pg_backend_pid() and l.locktype = 'relation' and l.granted and c.relname = any($1) order by 1, 2`, [LISTE]));
+      } finally { await db.exec("rollback"); }
+    }
+    const blanc = await verrous(false);
+    expect(blanc.filter((x) => x.mode === "ShareRowExclusiveLock"), "à blanc : aucun verrou SHARE ROW EXCLUSIVE").toEqual([]);
+    expect(blanc.every((x) => x.mode === "AccessShareLock"), JSON.stringify(blanc)).toBe(true);   // les seules lectures
+    const reel = await verrous(true);
+    expect(reel.filter((x) => x.mode === "ShareRowExclusiveLock").map((x) => x.t).sort(), "réel : les trois tables").toEqual([...LISTE].sort());
+    expect(await protokolle(), "tout annulé").toBe(n);
+    await schalter({});
   });
 
   it("ⓗ aller → retour (fonction partie, protocole et lignes gardés) → re-aller : à blanc rend les mêmes faellig", async () => {

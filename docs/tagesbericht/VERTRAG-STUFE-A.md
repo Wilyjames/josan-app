@@ -109,7 +109,7 @@ Mitarbeiter, compte inactif → 42501. Aucun droit neuf. Toutes `SECURITY DEFINE
 | `tagesbericht_hinweis_bestaetigen` | `p_fassung int` (= `HINWEIS_FASSUNG` ; autre / null → 22023 « Veraltete Fassung des Datenschutzhinweises — bitte neu laden ») | soi | `Hinweis` |
 | `tagesbericht_auskunft` | `p_jahr int\|null` (null = sommaire ; 2000 … année de Berlin, sinon 22023 « Jahr ungültig ») | **toujours soi** (aucun paramètre de profil) | `Auskunft` \| `AuskunftJahr` |
 | `tagesbericht_text_schwaerzen` | `p_profil uuid\|null` (null = soi), `p_datum date`, `p_thema_id uuid\|null`, `p_feld "erledigt"\|"geplant"\|"zielbezug"\|"verlauf"`, `p_version int` (la version lue) | soi ; un autre profil : leitung seule | `Tag` (§2, version + 1) |
-| `tagesbericht_aufbewahrung_purgen` (A+1b) | `p_stichtag date\|null`, `p_ausfuehren bool` (défaut false = à blanc) | **`service_role` seul** — aucun appel client, aucun écran | `Loeschlauf` |
+| `tagesbericht_aufbewahrung_purgen` (A+1b) | `p_stichtag date\|null` (01.01.2026 … aujourd'hui), `p_ausfuehren bool` (défaut false = à blanc, sans clé ni verrou ; true = réel, clé PROPRE `read_from["tagesbericht:aufbewahrung_loeschen"] = "an"`, fiche `docs/schalter/tagesbericht-aufbewahrung-loeschen.md` — PAS `tagesbericht:datenschutz`) | **`service_role` seul** — aucun appel client, aucun écran | `Loeschlauf` |
 
 Internes (EXECUTE `service_role` seul, jamais du client) : `tagesbericht_datenschutz_an()`, `tagesbericht_hinweis_fassung()`
 (= 1 = `HINWEIS_FASSUNG` de `konstanten.js`), `tagesbericht_datenschutz_konto()`.
@@ -142,7 +142,9 @@ Loeschlauf   = { stichtag, grenze:"YYYY-01-01", ausgefuehrt:bool, vorher, faelli
 
 Téléchargement (Art. 20) : le JSON reçu de `tagesbericht_auskunft`, tel quel, sans ajout. Aucune de ces RPC n'écrit
 dans `event_log` ni `app_state`. Purge (A+1b) : un jour de l'année J vit jusqu'au 31.12.(J+3) ; refus `22023`
-« Stichtag liegt in der Zukunft », `42501` (appel réel sans la clé), `P0001` (compte AVANT / APRÈS faux : rien effacé).
+« Stichtag liegt in der Zukunft », `22023` « Stichtag vor dem 01.01.2026 (vor dem Tagesbericht) », `42501` (appel réel
+sans `tagesbericht:aufbewahrung_loeschen` = "an" ; `tagesbericht:datenschutz` ne l'arme pas), `P0001` (compte AVANT /
+APRÈS faux : rien effacé). Verrou SHARE ROW EXCLUSIVE des trois tables au réel seul ; à blanc, aucun.
 
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
