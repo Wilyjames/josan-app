@@ -56,7 +56,9 @@ function Nachricht({ n, jetzt, onKorrigieren, onZuruecknehmen, idPraefix }) {
             <label className="tb-feld-label" htmlFor={feldId}>{tt("Korrigieren")}</label>
             <textarea id={feldId} className="tb-feld-text" value={text} maxLength={DIALOG_TEXT_MAX} onChange={(e) => setText(e.target.value)} />
             <div className="tb-dialog-aktionen">
-              <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !text.trim()} onClick={() => tun(() => onKorrigieren(n.id, text))}>{tt("Speichern")}</button>
+              <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !text.trim()}
+                title={!laeuft && !text.trim() ? tt("Bitte zuerst einen Text schreiben.") : undefined}
+                onClick={() => tun(() => onKorrigieren(n.id, text))}>{tt("Speichern")}</button>
               <button type="button" className="tb-knopf" onClick={() => { setBearbeiten(false); setText(n.text || ""); setFehler(null); }}>{tt("Abbrechen")}</button>
             </div>
           </div>
@@ -146,7 +148,8 @@ export default function DialogFaden({ nachrichten = [], rolle = "selbst", darfSc
             </label>
           ) : null}
           <div className="tb-dialog-aktionen">
-            <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !text.trim()} onClick={senden}>{tt("Senden")}</button>
+            <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !text.trim()}
+              title={!laeuft && !text.trim() ? tt("Bitte zuerst einen Text schreiben.") : undefined} onClick={senden}>{tt("Senden")}</button>
             <button type="button" className="tb-knopf" onClick={() => { setOffen(false); setFehler(null); }}>{tt("Abbrechen")}</button>
           </div>
         </div>

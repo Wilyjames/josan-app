@@ -53,8 +53,12 @@
 --                                                  seule personne (R2) ; Hindernis compté seulement avec son texte ; « wiederkehrend » = même
 --                                                  Art, même fonction, ≥ 3 jours ouvrés distincts dans 10 jours
 --                                                  ouvrés ; les Entwicklungsziele n'entrent dans AUCUN compte.
+--                                                  Correctif E (seuil PAR CASE) : une case fonction × Art de moins
+--                                                  de 2 auteurs est tue comme une case vide, versée à la part
+--                                                  cachée du total d'équipe (tu si une seule personne derrière).
 --    · tagesbericht_hindernis_auszuege(funktion, art, von, bis)   leitung : un trimestre entier ; extraits (date,
---                                                  tâche, texte) SANS auteur ; fonction klein → aucun extrait.
+--                                                  tâche, texte) SANS auteur ; fonction klein ou case de moins de
+--                                                  2 auteurs → aucun extrait.
 --  ⑤ internes (EXECUTE service_role seul) : tagesbericht_ziele_an(), tagesbericht_ziele_konto(),
 --    tagesbericht_hindernis_arten(), tagesbericht_werktag_nr(date), tagesbericht_ziel_json(uuid) ; trigger
 --    tagesbericht_hindernis_ohne_text() (R2) sur tagesbericht_eintraege.
@@ -773,7 +777,9 @@ revoke execute on function public.tagesbericht_zielbezug_schreiben(date, jsonb) 
 grant execute on function public.tagesbericht_zielbezug_schreiben(date, jsonb) to authenticated, service_role;
 
 -- Les jauges de la leitung : PAR FONCTION, agrégées ici. Seuil : moins de 2 auteurs distincts sur une fonction
--- dans la période → ses comptes sont retirés (klein : null), seulement versés au total d'équipe. Ne rend jamais
+-- dans la période → ses comptes sont retirés (klein : null), seulement versés au total d'équipe. Correctif E : de
+-- même une case fonction × Art de moins de 2 auteurs est tue (absente de la Tafel, comme une case vide), ses jours
+-- versés à la part cachée du total d'équipe (tu si une seule personne derrière), ses extraits refusés. Ne rend jamais
 -- profil_id, ni un nombre d'auteurs, ni un Entwicklungsziel.
 create or replace function public.tagesbericht_ziele_jauge(p_von date, p_bis date)
 returns jsonb
@@ -814,10 +820,16 @@ begin
     fz as (   -- les Funktionsziele de la période (jamais un Entwicklungsziel)
       select z.id, z.funktion_id from public.tagesbericht_ziele z
        where z.art = 'funktion' and z.archiviert_am is null and z.von <= p_bis and z.bis >= p_von),
-    zelle as (   -- fonction × Art : les jours distincts
+    zelle as (   -- fonction × Art : les jours distincts ; correctif E : moins de 2 auteurs dans la case → case klein
       select e.funktion_id, e.hindernis_art art, count(distinct e.datum)::int n_tage,
-             array_agg(distinct e.datum) tage
-        from e where e.hindernis_art is not null group by 1, 2)
+             array_agg(distinct e.datum) tage, count(distinct e.profil_id) < 2 klein
+        from e where e.hindernis_art is not null group by 1, 2),
+    -- correctif E : la part CACHÉE d'une Art = les Hindernisse d'une fonction klein OU d'une case klein
+    kh as (
+      select e.profil_id, e.hindernis_art from e
+        join klein k on k.funktion_id = e.funktion_id
+        join zelle z on z.funktion_id = e.funktion_id and z.art = e.hindernis_art
+       where e.hindernis_art is not null and (k.klein or z.klein))
     select jsonb_build_object(
       'von', p_von, 'bis', p_bis,
       'ziele', coalesce((select jsonb_agg(jsonb_build_object(
@@ -837,7 +849,7 @@ begin
                              select 1 from unnest(z.tage) d1
                               where (select count(distinct public.tagesbericht_werktag_nr(d2)) from unnest(z.tage) d2
                                       where public.tagesbericht_werktag_nr(d2) - public.tagesbericht_werktag_nr(d1) between 0 and 9) >= 3)) c
-                    from zelle z join klein k on k.funktion_id = z.funktion_id where not k.klein
+                    from zelle z join klein k on k.funktion_id = z.funktion_id where not k.klein and not z.klein   -- case klein : tue comme une case vide
                   union all
                   -- R2 : UNE ligne klein pour CHAQUE fonction klein (active, ou écrite dans la période), qu'elle ait un
                   -- Hindernis ou non : sa présence ne dit plus « quelqu'un y a signalé un obstacle »
@@ -852,7 +864,7 @@ begin
                                   else (select count(*) from e where e.ziel_id in (select fz.id from fz))::int end,
                 'hindernis_tage', coalesce((select jsonb_object_agg(a.art, a.n) from (
                     select e.hindernis_art art,
-                           case when (select count(distinct kp.profil_id) from kp where kp.hindernis_art = e.hindernis_art) = 1 then null
+                           case when (select count(distinct kh.profil_id) from kh where kh.hindernis_art = e.hindernis_art) = 1 then null
                                 else count(distinct e.datum)::int end n
                       from e where e.hindernis_art is not null group by 1) a), '{}'::jsonb))
     ));
@@ -886,6 +898,15 @@ begin
         join public.tagesbericht_themen t on t.id = x.thema_id
        where t.funktion_id = p_funktion and g.datum between p_von and p_bis
          and (x.erledigt is not null or x.geplant is not null or x.zielbezug is not null)) < 2 then
+    return jsonb_build_object('klein', true, 'auszuege', '[]'::jsonb);
+  end if;
+  -- correctif E (seuil par case) : moins de 2 auteurs dans la case fonction × Art → rien, comme une fonction klein
+  if (select count(distinct g.profil_id)
+        from public.tagesbericht_eintraege x
+        join public.tagesbericht_tage g on g.id = x.tag_id and g.archiviert_am is null
+        join public.tagesbericht_themen t on t.id = x.thema_id
+       where t.funktion_id = p_funktion and x.hindernis_art = p_art and x.zielbezug is not null
+         and g.datum between p_von and p_bis) < 2 then
     return jsonb_build_object('klein', true, 'auszuege', '[]'::jsonb);
   end if;
   return jsonb_build_object('klein', false, 'auszuege', coalesce((select jsonb_agg(jsonb_build_object(

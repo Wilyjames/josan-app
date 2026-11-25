@@ -348,19 +348,25 @@ describe("Tagesbericht · E1 · Ziele", () => {
       letzte_hindernisse: ["rueckmeldung", "extern", "rueckmeldung"] });
     // abr : Carl seul a écrit → klein, compte retiré
     expect(j.ziele.find((z) => z.ziel_id === Z.abrQ4)).toEqual({ ziel_id: Z.abrQ4, funktion_id: "abr", klein: true, n_bezuege: null, letzte_hindernisse: [] });
-    // Hindernis-Tafel : dispo × rueckmeldung = 3 jours ouvrés (09, 11, 13) → wiederkehrend ; dispo × extern = 1 jour
-    expect(j.tafel).toContainEqual({ funktion_id: "dispo", art: "rueckmeldung", klein: false, n_tage: 3, wiederkehrend: true });
-    expect(j.tafel).toContainEqual({ funktion_id: "dispo", art: "extern", klein: false, n_tage: 1, wiederkehrend: false });
+    // Correctif E (seuil PAR CASE, verdict be-2b08 n° 1) : dispo × rueckmeldung (Bea seule, 09, 11, 13) et dispo × extern
+    // (Carl seul, 12) n'ont qu'UN auteur chacune → tues comme des cases vides, alors que la fonction en a deux
+    expect(j.tafel.filter((c) => c.funktion_id === "dispo"), "cases d'un seul auteur : tues").toEqual([]);
     // verw : Dora seule → une ligne « klein », sans Art ni compte
     expect(j.tafel.filter((c) => c.funktion_id === "verw")).toEqual([{ funktion_id: "verw", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
     // R2 · une ligne klein pour CHAQUE fonction klein, avec ou sans Hindernis (abr : Carl seul, aucun Hindernis)
     expect(j.tafel.filter((c) => c.funktion_id === "abr")).toEqual([{ funktion_id: "abr", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
     // R2 · total − cases = 0 information : « technik » ne vient que de verw (Dora seule) → le total d'équipe le TAIT ;
-    // extern (dispo) et rueckmeldung (dispo) n'ont aucune part klein → rendus
-    expect(j.team).toEqual({ n_bezuege: 4, hindernis_tage: { extern: 1, rueckmeldung: 3, technik: null } });
-    for (const [art, n] of Object.entries(j.team.hindernis_tage)) {
+    // correctif E : extern (Carl seul) et rueckmeldung (Bea seule) n'ont qu'une personne dans leur part cachée → tus aussi
+    expect(j.team).toEqual({ n_bezuege: 4, hindernis_tage: { extern: null, rueckmeldung: null, technik: null } });
+    expect((await auszuege("gf", "dispo", "rueckmeldung")), "case d'un seul auteur : aucun extrait").toEqual({ klein: true, auszuege: [] });
+    // témoin positif : Carl range son Hindernis du 12 en « rueckmeldung » → DEUX auteurs dans la case → rendue
+    await bezug("carl", "2026-11-12", [{ thema_id: T.dispo, ziel_id: Z.dispoQ4, hindernis_art: "rueckmeldung" }]);
+    const j2 = await jauge("gf");
+    expect(j2.tafel.filter((c) => c.funktion_id === "dispo")).toEqual([{ funktion_id: "dispo", art: "rueckmeldung", klein: false, n_tage: 4, wiederkehrend: true }]);
+    expect(j2.team.hindernis_tage).toEqual({ rueckmeldung: 4, technik: null });
+    for (const [art, n] of Object.entries(j2.team.hindernis_tage)) {
       if (n == null) continue;
-      const sichtbar = j.tafel.filter((c) => c.art === art && !c.klein).reduce((a, c) => a + c.n_tage, 0);
+      const sichtbar = j2.tafel.filter((c) => c.art === art && !c.klein).reduce((a, c) => a + c.n_tage, 0);
       expect(n - sichtbar, art + " : total − cases visibles").toBe(0);
     }
     // la même règle « wiederkehrend » côté client
@@ -388,7 +394,7 @@ describe("Tagesbericht · E1 · Ziele", () => {
     await schalter(AN);
     const a = await auszuege("gf", "dispo", "rueckmeldung");
     expect(a.klein).toBe(false);
-    expect(a.auszuege.map((x) => x.datum)).toEqual(["2026-11-13", "2026-11-11", "2026-11-09"]);
+    expect(a.auszuege.map((x) => x.datum)).toEqual(["2026-11-13", "2026-11-12", "2026-11-11", "2026-11-09"]);   // Bea + Carl (⑦)
     expect(Object.keys(a.auszuege[0]).sort()).toEqual(["datum", "text", "thema", "thema_id"]);
     for (const u of PERSONEN_UUIDS) expect(JSON.stringify(a)).not.toContain(u);
     expect(await auszuege("gf", "verw", "technik")).toEqual({ klein: true, auszuege: [] });
@@ -398,15 +404,16 @@ describe("Tagesbericht · E1 · Ziele", () => {
 
   it("⑧ bis R2 · Hindernis compté après effacement ou Schwärzen : l'Art retombe avec le texte, la jauge ne le compte plus", async () => {
     await schalter(AN);
-    expect((await jauge("gf")).tafel).toContainEqual({ funktion_id: "dispo", art: "extern", klein: false, n_tage: 1, wiederkehrend: false });
+    expect((await jauge("gf")).tafel).toContainEqual({ funktion_id: "dispo", art: "rueckmeldung", klein: false, n_tage: 4, wiederkehrend: true });
     // Carl vide « Zielbezug & Hindernisse » (Stufe A, tag_schreiben inchangée) → hindernis_art null, le lien reste
     const v = (await tagRoh("carl", "2026-11-12")).version;
     await schreiben("carl", "2026-11-12", { status: "buero", eintraege: [{ thema_id: T.dispo, erledigt: "Demo: vertreten" },
       { thema_id: T.abr, erledigt: "Demo: LN geprüft" }] }, v);
     expect(await eintragRoh("carl", "2026-11-12", T.dispo)).toMatchObject({ zielbezug: null, hindernis_art: null, ziel_id: Z.dispoQ4 });
     const j = await jauge("gf");
-    expect(j.tafel.filter((c) => c.art === "extern"), "plus de case extern").toEqual([]);
-    expect(j.team.hindernis_tage).not.toHaveProperty("extern");
+    // l'Art de Carl retombe : la case revient à Bea seule → tue (correctif E), et sa part cachée d'une personne → total tu
+    expect(j.tafel.filter((c) => c.funktion_id === "dispo"), "plus de case dispo").toEqual([]);
+    expect(j.team.hindernis_tage).toMatchObject({ rueckmeldung: null });
     // Schwärzen (Art. 17, inchangé) du texte de Dora le 13.11 → son Art retombe aussi ; l'extrait n'est jamais vide
     await q("update public.app_config set value = value || '{\"tagesbericht:datenschutz\": \"an\"}'::jsonb where key = 'read_from'");
     const vd = (await tagRoh("dora", "2026-11-13")).version;

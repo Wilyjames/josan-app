@@ -162,11 +162,12 @@ describe("② le magasin de démo (section E) suit le serveur", () => {
     for (const k of DEMO_KONTEN) expect(t).not.toContain(k.profil_id);
     expect(t).not.toContain(DEMO_ZIELE.annaEntw);
     expect(j.ziele.find((x) => x.funktion_id === "verwaltung")).toEqual({ ziel_id: DEMO_ZIELE.verw, funktion_id: "verwaltung", klein: true, n_bezuege: null, letzte_hindernisse: [] });
-    expect(j.tafel).toContainEqual({ funktion_id: "disposition", art: "rueckmeldung", klein: false, n_tage: 3, wiederkehrend: true });
+    // correctif E (seuil PAR CASE, verdict be-2b08 n° 1) : en démo, seule Anna écrit les Hindernisse de la Disposition
+    // (deux auteurs sur la fonction, un seul par case) → ses cases sont tues, le total d'équipe aussi, aucun extrait
+    expect(j.tafel.filter((c) => c.funktion_id === "disposition"), "cases d'une seule auteure : tues").toEqual([]);
+    expect(j.team.hindernis_tage.rueckmeldung).toBeNull();
     expect(j.team.n_bezuege).toBeGreaterThanOrEqual(j.ziele.reduce((a, x) => a + (x.n_bezuege || 0), 0));
-    const a = z.hindernisAuszuege({ funktion: "disposition", art: "rueckmeldung", von: Q.von, bis: Q.bis });
-    expect(a.klein).toBe(false);
-    expect(Object.keys(a.auszuege[0]).sort()).toEqual(["datum", "text", "thema", "thema_id"]);
+    expect(z.hindernisAuszuege({ funktion: "disposition", art: "rueckmeldung", von: Q.von, bis: Q.bis })).toEqual({ klein: true, auszuege: [] });
   });
   it("R2 · démo = serveur : une ligne klein par fonction klein ; total − cases visibles = 0 ou total tu ; trimestre seul (22023)", () => {
     const { z } = neuerSpeicher();
@@ -279,8 +280,19 @@ describe("⑤ clé AN", () => {
     expect(m).toContain("Stand der Arbeit, nicht der Person.");
     expect(m).toContain(KLEIN_TEXT);
     const tafel = m.slice(m.indexOf("tb-ziel-tafel-bereich"), m.indexOf("Entwicklungsziele</h3>"));
-    expect(tafel).toContain("wiederkehrend");
+    // correctif E : les cases d'une seule auteure sont tues — aucun compte, aucun bouton d'extraits, ni « wiederkehrend »
+    expect(tafel).not.toContain("data-zelle=");
+    expect(tafel).not.toContain("wiederkehrend");
     for (const k of DEMO_KONTEN) { expect(tafel).not.toContain(k.name); expect(tafel).not.toContain(k.profil_id); }
+    // une case de deux auteurs (jauge du serveur) : son compte, « wiederkehrend », toujours sans nom
+    const jx = z.zieleJauge({ von: Q.von, bis: Q.bis });
+    queryClient.setQueryData(jaugeSchluessel(Q.von, Q.bis), { ...jx, tafel: [...jx.tafel,
+      { funktion_id: "disposition", art: "rueckmeldung", klein: false, n_tage: 4, wiederkehrend: true }] });
+    const m2 = html(createElement(ZieleTeam, { heute: HEUTE, namen }));
+    const tafel2 = m2.slice(m2.indexOf("tb-ziel-tafel-bereich"), m2.indexOf("Entwicklungsziele</h3>"));
+    expect(tafel2).toContain('data-zelle="disposition:rueckmeldung"');
+    expect(tafel2).toContain("wiederkehrend");
+    for (const k of DEMO_KONTEN) expect(tafel2).not.toContain(k.name);
     // les Entwicklungsziele : listés avec leur personne, sans compte ni taux
     expect(m).toContain("Vertretung Abrechnung sicher übernehmen");
     expect(m).not.toMatch(/Rang|Platz \d|Top|Flop|Note|Punkte|Bewertungsskala|Quote/);

@@ -25,6 +25,9 @@ export default function ZielBezugWahl({ datum, themaId, funktionId, profilId = n
   const { bezug } = useZieleSchreiben();
   const [meldung, setMeldung] = useState(null);   // { text, fehler:bool }
   const [lokal, setLokal] = useState(null);       // la valeur envoyée en dernier (avant la relecture)
+  // NIT 5 (verdict be-2b08, M3-3b NIT 4) : cocher « Hindernis » OUVRE le choix de l'Art sans rien écrire ; l'écriture
+  // part au vrai choix (plus de « Sonstiges » posé d'office)
+  const [artWahl, setArtWahl] = useState(false);
 
   const alle = useMemo(() => (daten && Array.isArray(daten.ziele) ? daten.ziele : []), [daten]);
   const server = useMemo(() => {
@@ -47,7 +50,7 @@ export default function ZielBezugWahl({ datum, themaId, funktionId, profilId = n
   };
 
   const zielLabel = (z) => z.titel + (z.art === "person" ? " · " + tt("Entwicklungsziel") : "") + (z.status === "abgeschlossen" ? " " + tt("(abgeschlossen)") : "");
-  const hindernisAn = !!wert.hindernis_art;
+  const hindernisAn = !!wert.hindernis_art || artWahl;
 
   return (
     <div className="tb-ziel-bezug" data-anker="tagesbericht.zielbezug">
@@ -62,13 +65,19 @@ export default function ZielBezugWahl({ datum, themaId, funktionId, profilId = n
       <div className="tb-feld">
         <label className="tb-ziel-check" htmlFor={basis + "-h"}>
           <input id={basis + "-h"} type="checkbox" checked={hindernisAn}
-            onChange={(e) => senden({ ...wert, hindernis_art: e.target.checked ? (wert.hindernis_art || "sonstiges") : "" })} />
+            onChange={(e) => {
+              if (e.target.checked) { setArtWahl(true); return; }
+              setArtWahl(false);
+              if (wert.hindernis_art) senden({ ...wert, hindernis_art: "" });
+            }} />
           {" "}{tt("Hindernis")}
         </label>
         {hindernisAn ? (
           <>
             <label className="tb-feld-label" htmlFor={basis + "-art"}>{tt("Art des Hindernisses")}</label>
-            <JosanWahl id={basis + "-art"} value={wert.hindernis_art} onChange={(e) => senden({ ...wert, hindernis_art: e.target.value })}>
+            <JosanWahl id={basis + "-art"} value={wert.hindernis_art || ""}
+              onChange={(e) => { if (!e.target.value) return; setArtWahl(false); senden({ ...wert, hindernis_art: e.target.value }); }}>
+              {!wert.hindernis_art ? <option value="">{tt("— bitte wählen —")}</option> : null}
               {HINDERNIS_ARTEN.map((a) => <option key={a.key} value={a.key}>{tt(a.label)}</option>)}
             </JosanWahl>
             <span className="tb-hinweis">{tt("Bitte kurz im Feld „Zielbezug & Hindernisse“ beschreiben.")}</span>

@@ -1372,6 +1372,10 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
     return out;
   };
   const klein = (z, funktion) => new Set(z.filter((x) => x.funktion_id === funktion && x.mitText).map((x) => x.profil)).size < 2;
+  // Correctif E (seuil par case, verdict be-2b08 n° 1) : une case fonction × Art n'est rendue (compte, extraits) que
+  // si au moins 2 personnes y ont écrit ; sinon elle est tue comme une case vide, et versée à la part cachée du total.
+  const zelleKlein = (z, funktion, art) => new Set(z.filter((x) => x.funktion_id === funktion && x.hindernis_art === art).map((x) => x.profil)).size < 2;
+  const versteckt = (z, r) => klein(z, r.funktion_id) || (!!r.hindernis_art && zelleKlein(z, r.funktion_id, r.hindernis_art));
   // R2 (miroir du serveur) : la jauge et les extraits ne se lisent que par trimestre civil entier
   const quartalPruefen = (von, bis) => { const q = zQuartal(von); if (!q || q.von !== von || q.bis !== bis) refus("Zeitraum ungültig (genau ein Quartal)", "22023"); };
 
@@ -1567,7 +1571,7 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
       }
       const tafel = [];
       for (const c of zellen.values()) {
-        if (!klein(z, c.funktion_id)) tafel.push({ funktion_id: c.funktion_id, art: c.art, klein: false, n_tage: c.tage.size, wiederkehrend: zWieder([...c.tage]) });
+        if (!klein(z, c.funktion_id) && !zelleKlein(z, c.funktion_id, c.art)) tafel.push({ funktion_id: c.funktion_id, art: c.art, klein: false, n_tage: c.tage.size, wiederkehrend: zWieder([...c.tage]) });
       }
       // R2 : une ligne klein pour CHAQUE fonction klein (active, ou écrite dans la période), avec ou sans Hindernis
       for (const f of t.funktionen) {
@@ -1576,10 +1580,12 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
       tafel.sort((a, b) => nachTyp(a.funktion_id, b.funktion_id) || nachTyp(a.art || "", b.art || ""));
       // R2 : un total d'équipe dont la part klein vient d'UNE seule personne est tu (null)
       const kleinPersonen = (pred) => new Set(z.filter((r) => pred(r) && klein(z, r.funktion_id)).map((r) => r.profil)).size;
+      // la part cachée d'une Art : fonctions klein ET cases klein (correctif E) ; une seule personne derrière → total tu
+      const verstecktPersonen = (art) => new Set(z.filter((r) => r.hindernis_art === art && versteckt(z, r)).map((r) => r.profil)).size;
       const hindernis_tage = {};
       for (const art of Z_ART_KEYS) {
         const n = new Set(z.filter((r) => r.hindernis_art === art).map((r) => r.datum)).size;
-        if (n) hindernis_tage[art] = kleinPersonen((r) => r.hindernis_art === art) === 1 ? null : n;
+        if (n) hindernis_tage[art] = verstecktPersonen(art) === 1 ? null : n;
       }
       const mitZiel = (r) => !!r.ziel_id && fz.some((x) => x.id === r.ziel_id);
       return { von, bis, ziele, tafel, team: { n_bezuege: kleinPersonen(mitZiel) === 1 ? null : z.filter(mitZiel).length, hindernis_tage } };
@@ -1589,7 +1595,7 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
       quartalPruefen(von, bis);
       if (!Z_ART_KEYS.includes(art)) refus("Hindernis: Art aus der Liste", "22023");
       const z = zeilen(tbJetzt(), von, bis);
-      if (klein(z, funktion)) return { klein: true, auszuege: [] };
+      if (klein(z, funktion) || zelleKlein(z, funktion, art)) return { klein: true, auszuege: [] };
       return { klein: false, auszuege: z.filter((r) => r.funktion_id === funktion && r.hindernis_art === art)
         .sort((a, b) => nachTyp(b.datum, a.datum) || nachTyp(a.titel, b.titel)).slice(0, 50)
         .map((r) => ({ datum: r.datum, thema_id: r.thema_id, thema: r.titel, text: r.zielbezug })) };

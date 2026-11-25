@@ -420,6 +420,7 @@ Seuil : moins de 2 auteurs distincts (jours non archivés, entrée avec texte) s
 null, une seule ligne `art:null` dans la Tafel, versés au `team`. « wiederkehrend » = même Art, même fonction, ≥ 3 jours ouvrés
 distincts dans une fenêtre de 10 jours ouvrés (`ziele.js` `wiederkehrend`, même règle). Les Entwicklungsziele n'entrent dans
 aucun compte. Client : `zieleRepository` (`repository.js`, section E), hooks `useZiele`, `useZieleJauge`, `useZieleSchreiben`.
+**Correctif E (seuil PAR CASE, verdict be-2b08 n° 1)** : une case fonction × Art de la Hindernis-Tafel n'est rendue que si au moins 2 personnes y ont écrit ; sinon elle est tue comme une case vide (aucune ligne), ses jours vont à la part cachée du total d'équipe (`team.hindernis_tage[art]` = null si une seule personne derrière), et `tagesbericht_hindernis_auszuege` rend `{ klein:true, auszuege:[] }`. Même règle dans la démo.
 Écrans (sous la clé) : `ZielBezugWahl` (dans la `ThemaKarte`, prop `zusatz`), `MeineZiele` (Mein Tagesbericht), onglet « Ziele »
 `ZieleTeam` (Tagesberichte Team) ; la colonne « Zielbezüge » par personne du `StatusSpiegel` disparaît. Clé AUS : rien de cela.
 
