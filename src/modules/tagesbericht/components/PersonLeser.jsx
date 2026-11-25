@@ -50,7 +50,8 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
   const aktiv = gesteuert ? profil : eigen;
   const waehlen = (id) => { if (!gesteuert) setEigen(id); if (onWahl) onWahl(id); };
 
-  const liste = Array.isArray(personen) ? personen : [];
+  // Une carte ouvre un profil : une entrée sans `profil_id` n'en est pas une (ni clé, ni cible).
+  const liste = (Array.isArray(personen) ? personen : []).filter((p) => p && p.profil_id != null && p.profil_id !== "");
   const gewaehlt = aktiv ? liste.find((p) => p && p.profil_id === aktiv) || { profil_id: aktiv } : null;
 
   if (gewaehlt) {

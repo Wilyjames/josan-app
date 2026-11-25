@@ -729,7 +729,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       ) : nurLesen ? null : (
         <div className="tb-werkzeug">
           <button type="button" className="tb-knopf tb-knopf-prim" onClick={() => speichern()}
-            disabled={stand === "konflikt" || stand === "speichert"}>
+            disabled={stand === "konflikt" || stand === "speichert"}
+            title={stand === "konflikt" ? tt("Ein anderes Gerät war schneller — bitte neu laden.") : stand === "speichert" ? tt("Wird gespeichert …") : undefined}>
             {tt("Speichern")}
           </button>{" "}
           <span className="tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{standText}</span>

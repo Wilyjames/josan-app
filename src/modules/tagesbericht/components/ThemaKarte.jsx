@@ -85,7 +85,10 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
   onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false }) {
   const eigen = useId();
-  const basis = (idPraefix || "tb-thema-" + eigen) + "-" + String((thema && thema.id) || nr);
+  // Sans tâche ni numéro (props absentes), l'id retombe sur le préfixe ou useId seul : jamais « -undefined ».
+  const teil = (thema && thema.id) || nr;
+  const basis = (idPraefix || "tb-thema-" + eigen) + (teil == null || teil === "" ? "" : "-" + String(teil));
+  const themaId = thema && thema.id != null ? String(thema.id) : "";
   const titelId = basis + "-titel";
   const werte = eintrag || {};
   const klappbar = typeof onZu === "function";       // F1 : au téléphone seulement (TagEditor)
@@ -164,7 +167,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
             />
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}
             {rest && rest[f.key] != null ? (
-              <EingabeRest ziel={String(thema && thema.id) + ":" + f.key} wert={rest[f.key]} formatiert
+              <EingabeRest ziel={themaId + ":" + f.key} wert={rest[f.key]} formatiert
                 {...(zweiSpalten ? { server: wert } : {})}
                 onRest={(nehmen) => { if (typeof onRest === "function") onRest(f.key, nehmen); }} />
             ) : null}

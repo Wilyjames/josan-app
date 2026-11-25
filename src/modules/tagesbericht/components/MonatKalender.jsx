@@ -13,7 +13,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { DAYS, DAYS_S, berlinTagPlus, formatFuer } from "../../../lib/dates.js";
+import { DAYS, DAYS_S, berlinTagPlus, formatFuer, heuteIso } from "../../../lib/dates.js";
 import { STATUS_OHNE_BERICHT, statusLabel } from "../konstanten.js";
 import * as L from "../logic.js";
 import { kwLabel, kwVon, monatsGitter, periodenKennzahlen, stundenText, tagErfasst, tagStunden } from "../logic.js";
@@ -113,6 +113,16 @@ function marken(z, datum, heute) {
   return (datum === heute ? "▶" : "") + (z.erfasst ? "●" : z.offen ? "○" : "");
 }
 
+/** Le mois montré : `jahr`/`monat` tels quels s'ils sont valides ; sinon (props absentes) le mois d'un
+ *  `monat` « AAAA-MM », de `heute`, ou d'aujourd'hui à Berlin — jamais une date invalide. */
+function monatBezug(jahr, monat, heute) {
+  const j = Number(jahr), m = Number(monat);
+  if (jahr != null && jahr !== "" && Number.isInteger(j) && Number.isInteger(m) && m >= 1 && m <= 12) return [jahr, monat];
+  const ref = /^\d{4}-(0[1-9]|1[0-2])$/.test(String(monat || "")) ? String(monat)
+    : /^\d{4}-\d{2}-\d{2}$/.test(String(heute || "")) ? String(heute) : heuteIso();
+  return [Number(ref.slice(0, 4)), Number(ref.slice(5, 7))];
+}
+
 const SCHRITT = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 
 /** Un jour cliquable, partagé par le calendrier (variante « monat ») et la bande de semaine (« kw »).
@@ -171,7 +181,8 @@ export function KwFortschritt({ bericht, woche, heute, onOeffnen }) {
  * @param {{ bericht:object|null, jahr:number, monat:number, heute:string, fokusDatum?:string,
  *           onTagOeffnen:(datum:string)=>void, onKwOeffnen?:(montag:string)=>void }} props
  */
-export default function MonatKalender({ bericht, jahr, monat, heute, fokusDatum, onTagOeffnen, onKwOeffnen }) {
+export default function MonatKalender({ bericht, jahr: jahrProp, monat: monatProp, heute, fokusDatum, onTagOeffnen, onKwOeffnen }) {
+  const [jahr, monat] = monatBezug(jahrProp, monatProp, heute);
   const gitter = monatsGitter(jahr, monat) || [];
   const alle = gitter.flat().map((d) => d.datum);
   const imMonat = gitter.flat().filter((d) => d.imMonat).map((d) => d.datum);

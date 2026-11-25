@@ -6,7 +6,7 @@
 //  à défaut, `periodenKennzahlen` mois par mois (contrat §5).
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { formatFuer } from "../../../lib/dates.js";
+import { formatFuer, heuteIso } from "../../../lib/dates.js";
 import * as L from "../logic.js";
 import { periodenKennzahlen, stundenText } from "../logic.js";
 
@@ -39,10 +39,19 @@ function jahresMonate(bericht, jahr, heute) {
   });
 }
 
+/** L'année montrée : `jahr` tel quel s'il est un entier ; sinon (prop absente) celle de `heute`, ou
+ *  d'aujourd'hui à Berlin — jamais une date invalide. */
+function jahrBezug(jahr, heute) {
+  if (jahr != null && jahr !== "" && Number.isInteger(Number(jahr))) return jahr;
+  const ref = /^\d{4}-\d{2}-\d{2}$/.test(String(heute || "")) ? String(heute) : heuteIso();
+  return Number(ref.slice(0, 4));
+}
+
 /**
  * @param {{ bericht:object|null, jahr:number, heute:string, onMonatOeffnen:(monat:number)=>void }} props
  */
-export default function JahrAnsicht({ bericht, jahr, heute, onMonatOeffnen }) {
+export default function JahrAnsicht({ bericht, jahr: jahrProp, heute, onMonatOeffnen }) {
+  const jahr = jahrBezug(jahrProp, heute);
   const monate = jahresMonate(bericht, jahr, heute);
   const fmt = formatFuer("de-DE", { month: "long", timeZone: "UTC" });
   return (

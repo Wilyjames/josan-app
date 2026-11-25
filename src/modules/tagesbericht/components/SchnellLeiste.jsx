@@ -33,7 +33,8 @@ export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 
             {tt("Nächster offener Tag:")} {kurzDatum(naechster)}
           </button>
         ) : null}
-        <button type="button" className="tb-knopf tb-knopf-prim" onClick={onFertig} disabled={konflikt || stand === "speichert"}>
+        <button type="button" className="tb-knopf tb-knopf-prim" onClick={onFertig} disabled={konflikt || stand === "speichert"}
+          title={konflikt ? tt("Ein anderes Gerät war schneller — bitte neu laden.") : stand === "speichert" ? tt("Wird gespeichert …") : undefined}>
           {tt("Tag fertig")}
         </button>
       </div>

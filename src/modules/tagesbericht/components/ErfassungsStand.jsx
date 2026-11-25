@@ -104,7 +104,7 @@ function PersonZeile({ zeile, ich, offenVorschau, onVorschau, onSenden, onAbbrec
       {offen && !offenVorschau && (
         <div className="tb-stand-aktion">
           <button type="button" className="tb-knopf" data-aktion="erinnern" disabled={!!grund || laeuft}
-            aria-describedby={grund ? grundId : undefined} onClick={() => onVorschau(zeile.profil_id)}>
+            title={grund ? tt(grund) : undefined} aria-describedby={grund ? grundId : undefined} onClick={() => onVorschau(zeile.profil_id)}>
             {tt("Erinnern")}
           </button>
           {grund && <span id={grundId} className="tb-stand-grund">{tt(grund)}</span>}
