@@ -40,7 +40,7 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
 const ANDERE = ["20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
   "20261125240000_tagesbericht_ziele.sql", "20261125230000_tagesbericht_lernen.sql",   // E1 (Ziele) et G3 (Lernen) : hors du monde du dialogue
-  "20261125200000_tagesbericht_vertretung.sql", "20261125210000_tagesbericht_vorrat.sql"];   // D1 et C (intégration TB.2) : hors du monde aussi
+  "20261125200000_tagesbericht_vertretung.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql"];   // D1, C (intégration TB.2) et A+3 : hors du monde aussi
 const RPC = ["tagesbericht_dialog_lesen(uuid,date,date)",
   "tagesbericht_rueckmeldung_schreiben(uuid,date,uuid,text,text,text,text,boolean)",
   "tagesbericht_rueckmeldung_korrigieren(uuid,text)", "tagesbericht_rueckmeldung_zuruecknehmen(uuid)",

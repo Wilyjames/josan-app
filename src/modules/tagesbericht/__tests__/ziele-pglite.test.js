@@ -106,7 +106,7 @@ const ZIEL_DISPO = { art: "ziel", id: Z.dispoQ4, typ: "funktion", funktion_id: "
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   db = await weltAufbauen({ ohne: [...DAVOR, MIG, "20261125220000_tagesbericht_dialog.sql", "20261125230000_tagesbericht_lernen.sql",
-    "20261125200000_tagesbericht_vertretung.sql", "20261125210000_tagesbericht_vorrat.sql"] });   // D1 et C (intégration TB.2) : hors du monde des Ziele   // + G3 (Lernen) : lit les tables du lot 1   // B (Dialog) : hors du monde des Ziele
+    "20261125200000_tagesbericht_vertretung.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql"] });   // D1, C (intégration TB.2) et A+3 : hors du monde des Ziele   // + G3 (Lernen) : lit les tables du lot 1   // B (Dialog) : hors du monde des Ziele
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

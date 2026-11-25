@@ -785,6 +785,15 @@
       "tabelle:tagesbericht_ziel_messpunkte",
       "tabelle:tagesbericht_ziel_schritte",
       "tabelle:tagesbericht_ziele"
+    ],
+    "20261125310000": [
+      "funktion:tagesbericht_stufen_schwaerzen(p_objekt text, p_id uuid, p_feld text, p_version integer)",
+      "funktion:tagesbericht_stufen_version(p_objekt text, p_id uuid)",
+      "koerper:tagesbericht_aufbewahrung_purgen(p_stichtag date, p_ausfuehren boolean)",
+      "koerper:tagesbericht_auskunft(p_jahr integer)",
+      "koerper:tagesbericht_stufen_schwaerzen(p_objekt text, p_id uuid, p_feld text, p_version integer)",
+      "koerper:tagesbericht_stufen_version(p_objekt text, p_id uuid)",
+      "spalte:tagesbericht_weitergaben.korrekturen"
     ]
   },
   "jamais": {

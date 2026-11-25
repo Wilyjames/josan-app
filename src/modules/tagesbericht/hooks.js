@@ -470,3 +470,31 @@ export function useZieleSchreiben() {
     laeuft: m.isPending,
   };
 }
+
+// ============================================================
+//  A+3 · DSGVO DES ÉTAPES (20261125310000). Mêmes règles que plus haut : rien ne lève.
+//    useStufenSchwaerzen() → { schwaerzen({ objekt, id, feld, version }), laeuft }
+//      rend { objekt, id, feld, geschwaerzt, durch, version } ou { fehler, code } ; après un accepté ET après un
+//      conflit (version dépassée), l'Auskunft, le dialogue et les objectifs sont relus ; un 22023/42501 ne relit rien.
+// ============================================================
+import { dsgvoStufenRepository } from "./repository.js";
+
+/** Relire ce qu'un Schwärzen d'étape change : l'Auskunft, le dialogue (B), les objectifs (E). */
+export function stufenNeuLaden(client = queryClient) {
+  const warn = (e) => console.warn("[tagesbericht] Auffrischung", e);
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "auskunft"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "ziele"] }),
+  ]).then(() => {}, warn);
+}
+
+export function useStufenSchwaerzen() {
+  const m = useMutation({
+    mutationFn: (args) => dsgvoStufenRepository.stufenSchwaerzen(args || {}),
+    onSettled: (r) => (!istFehler(r) || r.code === KONFLIKT_CODE ? stufenNeuLaden() : undefined),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const schwaerzen = useCallback((args) => mutateAsync(args || {}).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { schwaerzen, laeuft: m.isPending };
+}
