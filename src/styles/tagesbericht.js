@@ -598,6 +598,8 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-ziel-form>:is(.tb-gespeichert,button){justify-self:start}
 details.tb-ziel-form>summary{list-style:none;justify-self:start}
 details.tb-ziel-form>summary::-webkit-details-marker{display:none}
+/* banc 390 : un seul cadre — fermé, seul le bouton (summary.tb-knopf) en porte un ; le cadre du formulaire paraît à l'ouverture */
+details.tb-ziel-form:not([open]){padding:0;border:1px solid transparent;background:transparent}
 .tb-ziel-form .tb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .tb-ziel-eingabe{width:100%;min-height:var(--tap);max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
 textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}

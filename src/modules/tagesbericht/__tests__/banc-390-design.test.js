@@ -111,3 +111,24 @@ describe("③ le monogramme du Stamm · Personen reste rond", () => {
     });
   }
 });
+
+describe("④ Ziele : un seul cadre", () => {
+  for (const { thema, design, n } of FAELLE) {
+    it(`[${n}] fermé : le <details> sans cadre ni fond, le bouton seul porte le sien ; ouvert : le cadre du formulaire`, () => {
+      for (const breite of [360, 390, 1500]) {
+        const zu = R.rechnen(PILE(thema, design, el("details", ["tb-ziel-form"])), { breite, thema });
+        expect(w(zu, "border"), "@" + breite).toBe("1px solid transparent");
+        expect(w(zu, "background"), "@" + breite).toBe("transparent");
+        for (const s of ["top", "right", "bottom", "left"]) expect(w(zu, "padding-" + s)).toBe("0");
+        const knopf = R.rechnen(PILE(thema, design, el("details", ["tb-ziel-form"]), el("summary", ["tb-knopf"])), { breite, thema });
+        expect(w(knopf, "border")).toBe("1px solid var(--linie-stark)");
+        const offen = R.rechnen(PILE(thema, design, el("details", ["tb-ziel-form"], { open: "" })), { breite, thema });
+        expect(w(offen, "border")).toBe("1px solid var(--linie)");
+        expect(w(offen, "background")).toBe("var(--flaeche)");
+      }
+    });
+  }
+  it("ZieleTeam : les deux formulaires restent des <details class=tb-ziel-form> à <summary class=tb-knopf>", () => {
+    expect(quelle("ZieleTeam.jsx").match(/<details className="tb-ziel-form"[^>]*>\s*<summary className="tb-knopf">/g) || []).toHaveLength(2);
+  });
+});
