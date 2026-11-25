@@ -15,7 +15,7 @@ Règle : un relais ne fait QUE la tâche que TB.2 lui attribue par send_message.
 - Suivi de la pose du correctif G3 0f9f694682 ; intégration des rendus du rôle 5
 
 ## ATTRIBUÉ
-- Rôle 5 Design + intégration code → M8.tb2.design (clé n°1, lancé par TB.2 le 25.11 ~15:25Z). Base de code : claude/pensive-fermat-3zt4wa @0f9f694682 (= prod + correctif G3).
+- Rôle 5 Design + intégration code → TB.2 lui-même (ordre propriétaire 15:25Z : pas de clés API, usage de la session). Session clé n°1 arrêtée sans rien produire. Base de code : claude/pensive-fermat-3zt4wa @0f9f694682 (= prod + correctif G3).
 
 ## LIBRE (attribuable aux relais)
 - (le reste est attribué au fil de l'eau par TB.2 ; cette liste est mise à jour à chaque attribution)
