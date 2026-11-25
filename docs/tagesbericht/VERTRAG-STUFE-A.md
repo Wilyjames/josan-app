@@ -222,12 +222,12 @@ colonne neuve dans `Tag`).
 
 | RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres | Qui | Rend |
 |---|---|---|---|
-| `tagesbericht_ziele_lesen` | `p_von date`, `p_bis date` (≤ 400 j) | leitung : tout ; bureau : Funktionsziele de ses fonctions (haupt/vertretung) + SES Entwicklungsziele | `ZieleLesen` |
+| `tagesbericht_ziele_lesen` | `p_von date`, `p_bis date` (≤ 400 j) | leitung : tout ; bureau : Funktionsziele de ses fonctions (haupt/vertretung, + celles de ses tâches reçues par Weitergabe acceptée sous `tagesbericht:dialog`) + SES Entwicklungsziele | `ZieleLesen` |
 | `tagesbericht_ziele_schreiben` | `p_ops jsonb` (1 … 50, tout ou rien ; **liste blanche des clés** par op, sinon 22023) | `ziel`/`schritt`/`abschluss`/`janein` : leitung (schritt d'un Entwicklungsziel : aussi la personne) ; `stand` : la personne SEULE | `{ angewendet, ziele:[Ziel] }` |
 | `tagesbericht_messpunkt_schreiben` | `p_ziel_id uuid`, `p_datum date` (≤ heute, dans la période), `p_wert int\|null` (null → 22023 « Nicht gemessen — kein Messpunkt »), `p_notiz text\|null` | leitung, ou titulaire (haupt) de la fonction ce jour-là | `[{ datum, wert, notiz }]` |
 | `tagesbericht_zielbezug_schreiben` | `p_datum date`, `p_bezuege jsonb` `[{ thema_id, ziel_id\|null, hindernis_art\|null }]` | soi (son jour) | `{ datum, bezuege:[{ thema_id, ziel_id, hindernis_art }] }` — **la version du jour ne change pas** |
-| `tagesbericht_ziele_jauge` | `p_von date`, `p_bis date` | leitung | `Jauge` |
-| `tagesbericht_hindernis_auszuege` | `p_funktion text`, `p_art text`, `p_von date`, `p_bis date` | leitung | `{ klein:bool, auszuege:[{ datum, thema_id, thema, text }] }` (jamais l'auteur ; klein → []) |
+| `tagesbericht_ziele_jauge` | `p_von date`, `p_bis date` (**un trimestre civil entier**, sinon 22023 — R2) | leitung | `Jauge` (R2 : une ligne klein par fonction klein ; `team.*` = `null` quand sa part klein vient d'une seule personne ; un Hindernis ne compte qu'avec son texte) |
+| `tagesbericht_hindernis_auszuege` | `p_funktion text`, `p_art text`, `p_von date`, `p_bis date` (un trimestre entier, R2) | leitung | `{ klein:bool, auszuege:[{ datum, thema_id, thema, text }] }` (jamais l'auteur ; klein → []) |
 
 Ops : `{ art:"ziel", id, typ:"funktion"|"person", funktion_id|profil_id, titel, beschreibung, von, bis, messart:"messpunkt"|"meilensteine"|"janein",
 richtung:"hoechstens"|"mindestens", startwert, zielwert, einheit, folgt_auf, version, archiviert }` (Funktionsziel : un trimestre civil
@@ -239,6 +239,7 @@ seulement) · `{ art:"janein", ziel_id, erfuellt:bool, version }`. Version péri
 Refus de `tagesbericht_zielbezug_schreiben` (22023) : « Bitte zuerst den Tag speichern » · « Bitte zuerst einen Text zu dieser Aufgabe
 speichern » · « Dieses Ziel gilt an diesem Tag nicht » (clos, archivé, hors période) · « Dieses Ziel passt nicht zu dieser Aufgabe »
 (autre fonction, Entwicklungsziel d'un autre) · « Hindernis kurz beschreiben (…) » (champ zielbezug vide) · Art hors liste · clé hors liste.
+R2 : quand « Zielbezug & Hindernisse » est vidé (`tag_schreiben`) ou schwärzé, un trigger de 20261125240000 remet `hindernis_art` à null.
 
 ```
 Ziel       = { id, art:"funktion"|"person", funktion_id|null, profil_id|null (person seulement), titel, beschreibung, von, bis, messart,

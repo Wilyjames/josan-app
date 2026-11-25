@@ -352,8 +352,16 @@ describe("Tagesbericht · E1 · Ziele", () => {
     expect(j.tafel).toContainEqual({ funktion_id: "dispo", art: "extern", klein: false, n_tage: 1, wiederkehrend: false });
     // verw : Dora seule → une ligne « klein », sans Art ni compte
     expect(j.tafel.filter((c) => c.funktion_id === "verw")).toEqual([{ funktion_id: "verw", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
-    // le total d'équipe reçoit tout (klein compris)
-    expect(j.team).toEqual({ n_bezuege: 4, hindernis_tage: { extern: 1, rueckmeldung: 3, technik: 3 } });
+    // R2 · une ligne klein pour CHAQUE fonction klein, avec ou sans Hindernis (abr : Carl seul, aucun Hindernis)
+    expect(j.tafel.filter((c) => c.funktion_id === "abr")).toEqual([{ funktion_id: "abr", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
+    // R2 · total − cases = 0 information : « technik » ne vient que de verw (Dora seule) → le total d'équipe le TAIT ;
+    // extern (dispo) et rueckmeldung (dispo) n'ont aucune part klein → rendus
+    expect(j.team).toEqual({ n_bezuege: 4, hindernis_tage: { extern: 1, rueckmeldung: 3, technik: null } });
+    for (const [art, n] of Object.entries(j.team.hindernis_tage)) {
+      if (n == null) continue;
+      const sichtbar = j.tafel.filter((c) => c.art === art && !c.klein).reduce((a, c) => a + c.n_tage, 0);
+      expect(n - sichtbar, art + " : total − cases visibles").toBe(0);
+    }
     // la même règle « wiederkehrend » côté client
     expect(wiederkehrend(["2026-11-09", "2026-11-11", "2026-11-13"])).toBe(true);
     expect(wiederkehrend(["2026-11-02", "2026-11-16", "2026-11-30"])).toBe(false);
@@ -364,10 +372,15 @@ describe("Tagesbericht · E1 · Ziele", () => {
     }
     expect(werktagNr("2026-11-15")).toBe(werktagNr("2026-11-13"));
     expect(werktagNr("2026-11-16")).toBe(werktagNr("2026-11-13") + 1);
-    // une fenêtre d'un jour : seule Bea a écrit sur dispo → klein, plus aucun compte de la fonction
-    const kurz = await jauge("gf", "2026-11-13", "2026-11-13");
-    expect(kurz.tafel.filter((c) => c.funktion_id === "dispo")).toEqual([{ funktion_id: "dispo", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
-    expect(kurz.ziele.find((z) => z.ziel_id === Z.dispoQ4)).toMatchObject({ klein: true, n_bezuege: null });
+    // R2 · deux fenêtres → 22023 : la jauge et les extraits ne se lisent que par trimestre civil entier (plus de
+    // différence de fenêtres qui isole les jours d'une seule personne)
+    for (const [von, bis] of [["2026-11-13", "2026-11-13"], ["2026-11-09", "2026-11-13"], ["2026-10-01", "2026-11-30"], ["2026-10-02", "2026-12-31"]]) {
+      expect(await code(jauge("gf", von, bis)), von + "…" + bis).toBe("22023");
+      expect(await code(auszuege("gf", "dispo", "rueckmeldung", von, bis)), "extraits " + von + "…" + bis).toBe("22023");
+    }
+    // R2 · le seuil se juge sur le trimestre : un trimestre où seule Bea a écrit sur dispo → klein, plus aucun compte
+    expect((await jauge("gf", "2026-07-01", "2026-09-30")).tafel.filter((c) => c.funktion_id === "dispo"))
+      .toEqual([{ funktion_id: "dispo", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
   });
 
   it("⑧ Extraits : date, tâche, texte, jamais l'auteur ; fonction klein → rien ; refus · bureau, Art hors liste", async () => {
@@ -380,6 +393,27 @@ describe("Tagesbericht · E1 · Ziele", () => {
     expect(await auszuege("gf", "verw", "technik")).toEqual({ klein: true, auszuege: [] });
     expect(await code(auszuege("bea", "dispo", "rueckmeldung"))).toBe("42501");
     expect(await code(auszuege("gf", "dispo", "faulheit"))).toBe("22023");
+  });
+
+  it("⑧ bis R2 · Hindernis compté après effacement ou Schwärzen : l'Art retombe avec le texte, la jauge ne le compte plus", async () => {
+    await schalter(AN);
+    expect((await jauge("gf")).tafel).toContainEqual({ funktion_id: "dispo", art: "extern", klein: false, n_tage: 1, wiederkehrend: false });
+    // Carl vide « Zielbezug & Hindernisse » (Stufe A, tag_schreiben inchangée) → hindernis_art null, le lien reste
+    const v = (await tagRoh("carl", "2026-11-12")).version;
+    await schreiben("carl", "2026-11-12", { status: "buero", eintraege: [{ thema_id: T.dispo, erledigt: "Demo: vertreten" },
+      { thema_id: T.abr, erledigt: "Demo: LN geprüft" }] }, v);
+    expect(await eintragRoh("carl", "2026-11-12", T.dispo)).toMatchObject({ zielbezug: null, hindernis_art: null, ziel_id: Z.dispoQ4 });
+    const j = await jauge("gf");
+    expect(j.tafel.filter((c) => c.art === "extern"), "plus de case extern").toEqual([]);
+    expect(j.team.hindernis_tage).not.toHaveProperty("extern");
+    // Schwärzen (Art. 17, inchangé) du texte de Dora le 13.11 → son Art retombe aussi ; l'extrait n'est jamais vide
+    await q("update public.app_config set value = value || '{\"tagesbericht:datenschutz\": \"an\"}'::jsonb where key = 'read_from'");
+    const vd = (await tagRoh("dora", "2026-11-13")).version;
+    await rpc("dora", "select public.tagesbericht_text_schwaerzen(null, '2026-11-13', $1, 'zielbezug', $2) r", [T.verw, vd]);
+    expect(await eintragRoh("dora", "2026-11-13", T.verw)).toMatchObject({ zielbezug: null, hindernis_art: null });
+    await q("update public.app_config set value = value - 'tagesbericht:datenschutz' where key = 'read_from'");
+    // le trigger ne pose jamais une Art : sans texte, zielbezug_schreiben refuse toujours (22023)
+    expect(await code(bezug("dora", "2026-11-13", [{ thema_id: T.verw, hindernis_art: "technik" }]))).toBe("22023");
   });
 
   it("⑨ Brandmauer : aucune référence à notation, lohn, praemie, koordination ; colonnes en liste fermée ; aucune FK ni trigger d'ailleurs ; imports du module", async () => {
@@ -445,6 +479,12 @@ describe("Tagesbericht · E1 · Ziele", () => {
         has_function_privilege('service_role', 'public.${f}', 'execute') srv,
         (select proconfig from pg_proc where oid = 'public.${f}'::regprocedure) cfg`), f).toEqual({ anon: false, auth: false, srv: true, cfg: ['search_path=""'] });
     }
+    // R2 : le trigger interne (Hindernis sans texte) : service_role seul, search_path vide, jamais SECURITY DEFINER
+    expect(await eins(`select has_function_privilege('anon', 'public.tagesbericht_hindernis_ohne_text()', 'execute') anon,
+      has_function_privilege('authenticated', 'public.tagesbericht_hindernis_ohne_text()', 'execute') auth,
+      (select prosecdef from pg_proc where oid = 'public.tagesbericht_hindernis_ohne_text()'::regprocedure) def,
+      (select proconfig from pg_proc where oid = 'public.tagesbericht_hindernis_ohne_text()'::regprocedure) cfg`))
+      .toEqual({ anon: false, auth: false, def: false, cfg: ['search_path=""'] });
     for (const t of TABELLEN) {
       expect(await eins(`select c.relrowsecurity rls,
           (select count(*)::int from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname) pol,
