@@ -26,7 +26,7 @@ Entscheid §0 Q5 des Inhabers: Aufbewahrung „Ende des Jahres + 3 Jahre“ mit 
 
 ## AN (`"an"`)
 
-- Der echte Lauf (`p_ausfuehren => true`) sperrt die drei Tabellen der geschlossenen Liste (`tagesbericht_eintraege`, `tagesbericht_tage`, `tagesbericht_erinnerungen`; SHARE ROW EXCLUSIVE bis zum Ende der Transaktion), zählt VORHER, löscht jeden Tag mit `datum < grenze` (mit seinen Einträgen, auch archiviert) und jede Erinnerung mit `tag < grenze`, zählt NACHHER. `grenze = 01.01.(Jahr(Stichtag) − 3)`: ein Tag des Jahres J bleibt bis 31.12.(J+3).
+- Der echte Lauf (`p_ausfuehren => true`) sperrt die **16 Tabellen** der geschlossenen Liste (Stand `20261125370000`, siehe „Geschlossene Liste — 16 Tabellen“ unten; SHARE ROW EXCLUSIVE bis zum Ende der Transaktion), zählt VORHER, löscht in der dort genannten Reihenfolge alles, was vor der Grenze fällig ist, zählt NACHHER. `grenze = 01.01.(Jahr(Stichtag) − 3)`: ein Tag des Jahres J bleibt bis 31.12.(J+3). (Bis `20261125110000` waren es drei Tabellen: `tagesbericht_eintraege`, `tagesbericht_tage`, `tagesbericht_erinnerungen`.)
 - `vorher − geloescht = nachher` und `geloescht = faellig`, sonst `P0001` und **alles** zurück (nichts gelöscht, kein Protokoll). Wiederholbar: ein zweiter Lauf löscht 0.
 - Nie die Stammdaten, `event_log`, `app_state`, Lohn, Zeit, Urlaub, Abwesenheit. Kein neues Recht.
 
@@ -66,7 +66,42 @@ update public.app_config set value = value || '{"tagesbericht:aufbewahrung_loesc
 - Wirkung: sofort am Server (nächster Aufruf).
 - **Keine Daten werden entfernt**: das Löschprotokoll bleibt. Was nach Ablauf gelöscht wurde, kommt nicht zurück (das ist der Zweck).
 
-## A+3 — geschlossene Liste erweitert (`20261125310000`)
+## Geschlossene Liste — 16 Tabellen (Stand `20261125370000`)
+
+Letzter Schreiber von `tagesbericht_aufbewahrung_purgen`: `20261125110000` (A+1b, 3 Tabellen) → A+3 `20261125310000` (12) → D4 `20261125320000` (13) → E4-Purge `20261125360000` (15) → G1-Purge `20261125370000` (**16**). Gleicher Schlüssel, gleiche Frist, Probelauf als Standard, gleiche Zählung (`vorher − geloescht = nachher`, im echten Lauf `geloescht = faellig`, sonst `P0001` und alles zurück). Das Protokoll zählt die 16 Tabellen (nur Zahlen).
+
+Reihenfolge der DELETE (= Reihenfolge, die die Fremdschlüssel verlangen; jede Zeile nennt, wann sie fällig ist):
+
+1. `tagesbericht_eintraege` — Einträge eines Tages mit `datum < grenze` (auch archiviert).
+2. `tagesbericht_tage` — `datum < grenze`.
+3. `tagesbericht_erinnerungen` — `tag < grenze`.
+4. `tagesbericht_rueckmeldungen` — `datum < grenze`.
+5. `tagesbericht_faden_gelesen` — `datum < grenze`.
+6. `tagesbericht_gf_punkte` — `datum < grenze`.
+7. `tagesbericht_weitergaben` — `datum < grenze`.
+8. `tagesbericht_ziel_messpunkte` — `datum < grenze`, oder ihr Ziel ist fällig.
+9. `tagesbericht_ziel_schritte` — ihr Ziel ist fällig.
+10. `tagesbericht_zielgespraech_ziele` — die Verknüpfungen eines fälligen Zielgesprächs (vor den Gesprächen und vor den Zielen).
+11. `tagesbericht_zielgespraeche` — `datum < grenze`.
+12. `tagesbericht_auftrag_empfang` — `datum < grenze` (Tag der Quittung). Der Auftrag selbst (`tagesbericht_auftraege`) bleibt.
+13. `tagesbericht_ziele` — fällig, siehe die Regel unten.
+14. `tagesbericht_absagen` („Kann nicht vertreten“) — `datum < grenze`.
+15. `tagesbericht_uebergaben` — der letzte Tag ihres Fensters (`bis`, sonst der Tag der Archivierung des Fensters) liegt vor der Grenze; vor `tagesbericht_fenster` gelöscht (Fremdschlüssel ohne ON DELETE).
+16. `tagesbericht_fenster` — `bis < grenze`.
+
+**Regel Zielgespräch / Ziel (E4, `20261125360000`):** Ein Zielgespräch ist fällig, wenn `datum < grenze` (der Tag des Gesprächs; auch Vorbereitung, Protokoll und Stellungnahme gehen mit ihm). Ein Ziel ist fällig, wenn `bis < grenze` — **außer** es wird von einem bleibenden Eintrag (`ziel_id`), von einem bleibenden Ziel (`folgt_auf`) oder von einem **bleibenden Zielgespräch** zitiert: dann bleibt es, und mit ihm seine ganze Kette `folgt_auf` (rekursiv), seine Meilensteine und die Verknüpfung des bleibenden Gesprächs. Nichts wird umgeschrieben, um ein Ziel freizugeben; der Lauf hebt nie `23503`.
+
+Nie in der Liste: Stammdaten (Funktionen, Themen, Zuordnungen, Personen, Signale, Einstellungen, `tagesbericht_funktion_abteilungen`), `tagesbericht_lernentscheide` (ohne Person), das Löschprotokoll, `tagesbericht_auftraege` (siehe R-c), Lohn, Zeit, Urlaub, Abwesenheiten der Personalabteilung, `event_log`, `app_state`.
+
+### Offene Entscheidungen der Inhaberin (vor dem ersten echten Lauf, der sie berührt)
+
+- **R3 — Kette `folgt_auf`.** Ein fälliges Ziel, das ein bleibendes Ziel (oder seit `20261125360000` ein bleibendes Zielgespräch) zitiert, bleibt mit seiner ganzen Kette `folgt_auf` — ohne Obergrenze. Eine lange Kette hält also Ziele weit über J+3 hinaus. Ob die Kette gekürzt (z. B. `folgt_auf` auf null) oder so behalten wird, entscheidet die Inhaberin; bis dahin gilt „bleibt“.
+- **R4 — Fenster „bis auf Weiteres“.** Ein Abwesenheitsfenster ohne `bis` wird **nie** gelöscht (`bis < grenze` ist für null nie wahr), solange es offen ist; seine Übergabe-Notizen erst, wenn es archiviert ist. Ob ein seit Jahren offenes Fenster eine eigene Frist bekommt, entscheidet die Inhaberin.
+- R-c — entschieden (Inhaberin): Weg 1, `erstellt_von` in 20261125260000 entfernt; `tagesbericht_auftraege` speichert keine Absender-Kennung.
+
+**Zusammenführung (Integration TB.2, tb2/int2):** Dieser Abschnitt ersetzt die Aufzählung von A+3 mit „12 Tabellen“ (unten nur noch als Verlauf); die Übergabe-Notizen von D4 (Nr. 15) beschreibt außerdem `tagesbericht-uebergabe.md`.
+
+## Verlauf: A+3 — geschlossene Liste erweitert (`20261125310000`, 12 Tabellen; ersetzt durch den Abschnitt oben)
 
 Gleicher Schlüssel, gleiche Frist (Jahresende + 3 Jahre), Probelauf als Standard. Zusätzlich gelöscht werden: Rückmeldungen,
 gelesene Fäden, „Braucht GF“, Weitergaben (Tag < Grenze); Messpunkte (Tag < Grenze), Meilensteine und Ziele, deren Zeitraum vor
