@@ -206,7 +206,9 @@ export const aufgabeFertig = (t) => !!t && FERTIG.includes(t.status);
 
 /**
  * La réponse du serveur (tagesbericht_ablauf_empfaenger) → le destinataire unique, ou le refus nommé.
- * Aucun choix au hasard : 0 → nicht_besetzt ; ≥ 2 → mehrdeutig (D fournira un porteur effectif unique).
+ * Le serveur suit la règle de D1 (tagesbericht_traeger_am) : 0 ou 1 porteur, jamais plus — 0 → nicht_besetzt
+ * (personne, konflikt de D1 compris). ≥ 2 n'arrive plus du serveur : la branche « mehrdeutig » reste une garde
+ * du client (aucun choix au hasard si un serveur fautif en rendait deux).
  */
 export function empfaengerAus(antwort) {
   if (!istObjekt(antwort) || typeof antwort.fehler === "string") return ablaufRefus("empfaenger_ungelesen");

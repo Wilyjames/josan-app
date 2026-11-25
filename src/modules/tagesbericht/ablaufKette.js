@@ -90,7 +90,7 @@ export async function empfaengerLesen(funktion, datum) {
 /**
  * L'EXÉCUTANT d'une étape (moteur, après le oui) : la tâche chez la personne qui porte la fonction aujourd'hui.
  * Une tâche déjà posée (relais par geste, rejeu) n'est JAMAIS réécrite : son porteur a pu avancer.
- * → { ok, ergebnis } | { ok: false, fehler: { code } }   (code : nicht_besetzt | mehrdeutig | empfaenger_ungelesen)
+ * → { ok, ergebnis } | { ok: false, fehler: { code } }   (code : nicht_besetzt | empfaenger_ungelesen ; mehrdeutig = garde client, le serveur rend 0 ou 1 porteur)
  */
 export async function folgeAusfuehren(kette, code, { person = null, drole = null, heute = null } = {}) {
   const nr = Number(String(code).replace(/^folge_/, "")) || 0;

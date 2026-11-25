@@ -223,6 +223,30 @@ describe("④ gestes (miniHooks)", async () => {
     expect(repo.lesen).toHaveBeenCalled();
     expect(text(b)).toContain("nicht verfügbar");
     expect(text(b)).not.toContain("werden geladen");
+    // (r5, NIT 2) en démo rien ne se relit : pas de « Erneut laden » sous « nicht verfügbar »
+    expect(geste(b, "erneut-laden")).toHaveLength(0);
+  });
+
+  it("(r5, NIT 2) lesen() des modèles en { fehler } : « Erneut » relit, les modèles paraissent, le message part", async () => {
+    const repo = { lesen: vi.fn(async () => ({ fehler: "Abläufe konnten nicht geladen werden.", code: null })), schreiben: vi.fn() };
+    const stamm = { stammLesen: vi.fn(async () => ({ funktionen: F })) };
+    const gesten = { liste: vi.fn(async () => ({ ketten: [] })) };
+    const e = <Verwaltung heute="2026-11-20" ich={ICH} repo={repo} stamm={stamm} gesten={gesten} />;
+    await rendern(e, R);
+    let b = await rendern(e, R);
+    expect(text(b)).toContain("Abläufe konnten nicht geladen werden.");
+    expect(text(b)).not.toContain("Monatsabschluss");
+    const knopf = geste(b, "erneut-laden");
+    expect(knopf).toHaveLength(1);
+    repo.lesen = vi.fn(async () => [MODELL]);
+    await knopf[0].props.onClick();
+    b = await rendern(e, R);
+    expect(repo.lesen).toHaveBeenCalledTimes(1);
+    expect(finden(b, "data-ablauf", "monatsabschluss")).toHaveLength(1);
+    expect(text(b)).toContain("1. Tank → 2. Leistungsnachweise → 3. Lohn");
+    expect(text(b)).not.toContain("Abläufe konnten nicht geladen werden.");
+    expect(finden(b, "role", "alert")).toHaveLength(0);
+    expect(geste(b, "erneut-laden")).toHaveLength(0);
   });
 
   it("(r4) liste() en erreur : le message d'erreur et « Erneut laden », jamais « Kein Ablauf läuft. » ; « Erneut laden » relit", async () => {
@@ -262,5 +286,7 @@ describe("④ gestes (miniHooks)", async () => {
     expect(text(b)).toContain("Abläufe konnten nicht geladen werden.");
     expect(geste(b, "erneut-laden")).toHaveLength(1);
     expect(geste(b, "erneut-laden-liste")).toHaveLength(1);
+    // (r5, NIT 2) le même texte ne sort qu'UNE fois en role="alert"
+    expect(finden(b, "role", "alert").map(text).filter((x) => x === "Abläufe konnten nicht geladen werden.")).toHaveLength(1);
   });
 });

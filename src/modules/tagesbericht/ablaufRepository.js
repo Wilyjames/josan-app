@@ -35,12 +35,15 @@ import {
   meineFolgeAufgaben, folgeNrVonAufgabe, folgeSchritt,
 } from "./ablauf.js";
 import { empfaengerLesen } from "./ablaufKette.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js";
 
 export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Ablauf nicht gespeichert — bitte erneut versuchen.";
 const EMPFAENGER_NICHT = "Wer die Funktion trägt, konnte nicht gelesen werden.";
 const EINGETRAGEN_NICHT = "Die Weitergabe ist gesetzt, aber noch nicht im Ablauf eingetragen.";
 export const DEMO_TEXT = "Abläufe sind in der Demo nicht verfügbar.";
+/** Les clés lues par `liste()` : la chute de l'une d'elles est une erreur de lecture, pas une liste vide. */
+const LISTE_QUELLEN = Object.freeze(["state:ketten", "state:koordination"]);
 
 let bancClient = null;
 /** Bancs : poser un client simulé (sinon le client de la maison). */
@@ -206,11 +209,16 @@ export const ablaufGesten = Object.freeze({
     } catch (e) { return alsFehler(e); }
   },
 
-  /** Les dossiers `funktion_folge` et l'état vivant de leurs étapes. → { ketten:[{ kette, lage }] } */
+  /** Les dossiers `funktion_folge` et l'état vivant de leurs étapes. → { ketten:[{ kette, lage }] } | { fehler }
+   *  R1-bis (verdict k97p G2 r4) : `sGet` ne lève jamais — une lecture RÉSEAU tombée de state:ketten ou de
+   *  state:koordination sert le miroir ou le repli (`[]`) et se note dans lib/leseFehler.js. Ce n'est ni « aucun
+   *  dossier » ni « toutes les étapes attendent » : on rend l'erreur, l'écran dit « Erneut laden » (qui relit).
+   *  Banc : __tests__/ablauf-lesefehler.test.jsx. */
   async liste() {
     try {
       const { ketten, todos } = await tore();
       const [alle, ts] = await Promise.all([ketten.liste(), todosLesen(todos)]);
+      if (leseFehlerFuer(LISTE_QUELLEN)) return { fehler: GELESEN_NICHT };
       return { ketten: (Array.isArray(alle) ? alle : []).filter((k) => k && k.kette === FOLGE_KETTE)
         .map((k) => ({ kette: k, lage: folgeLage(k, ts) })) };
     } catch (e) { return alsFehler(e); }

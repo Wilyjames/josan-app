@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { tagesberichtRepository, istFehler } from "../repository.js";
-import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT } from "../ablaufRepository.js";
+import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_TEXT } from "../ablaufRepository.js";
 import { ablaufPruefen, kennungAus, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
 
 const STAND_TEXT = Object.freeze({
@@ -45,12 +45,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [grund, setGrund] = useState({});
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const [lesefehler, setLesefehler] = useState(false);   // lecture des modèles en erreur : sortir de « werden geladen »
+  const [lesefehler, setLesefehler] = useState(false);   // lecture des modèles en erreur (son texte) : sortir de « werden geladen »
   const [listeFehler, setListeFehler] = useState(false); // lecture des dossiers en erreur : jamais « Kein Ablauf läuft. »
 
   const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
   const uebernehmen = ([m, s, l]) => {
-    setLesefehler(istFehler(m));
+    setLesefehler(istFehler(m) ? (m.fehler || GELESEN_NICHT) : false);
     if (istFehler(m)) setMeldung({ fehler: true, text: m.fehler }); else setModelle(Array.isArray(m) ? m : []);
     if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
     const lOk = !!l && !istFehler(l) && Array.isArray(l.ketten);
@@ -59,7 +59,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   };
   // un dépôt qui LÈVE (Promise.all rejetée) : rien n'est su — ni modèles ni dossiers ; on le dit, jamais avalé
   const verworfen = () => {
-    setLesefehler(true); setListeFehler(true);
+    setLesefehler(GELESEN_NICHT); setListeFehler(true);
     setMeldung({ fehler: true, text: tt(GELESEN_NICHT) });
   };
   useEffect(() => {
@@ -76,6 +76,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     setLaeuft(true); setMeldung(null);
     try { await laden(); } finally { setLaeuft(false); }
   };
+
+  // r5 (NIT 2, verdict k97p G2 r4) : en démo, rien ne se relit — pas de « Erneut laden » sous « nicht verfügbar » ;
+  // le texte « Abläufe konnten nicht geladen werden. » déjà dit en tête (rejet, modèles en erreur) ne se répète
+  // pas sous « Laufende Abläufe » : une seule alerte, le bouton reste.
+  const lesefehlerDemo = lesefehler === DEMO_TEXT || lesefehler === tt(DEMO_TEXT);
+  const listeSchonGesagt = !!(meldung && meldung.fehler && (meldung.text === GELESEN_NICHT || meldung.text === tt(GELESEN_NICHT)));
 
   const aktiveFunktionen = useMemo(() => funktionen.filter((f) => f && !f.archiviert && !f.archiviert_am), [funktionen]);
   const fname = (id) => (funktionen.find((f) => f && f.id === id) || {}).name || id;
@@ -114,7 +120,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
           <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => setForm(leerModell())}>{tt("Neuer Ablauf")}</button>
         </div>
         {modelle === null && !lesefehler ? <p className="tb-hinweis" role="status">{tt("Abläufe werden geladen …")}</p> : null}
-        {lesefehler ? (
+        {lesefehler && !lesefehlerDemo ? (
           <div className="tb-ablauf-aktion">
             <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden" onClick={erneut}>{tt("Erneut laden")}</button>
           </div>
@@ -184,7 +190,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
         <div className="tb-ablauf-kopf"><h3>{tt("Laufende Abläufe")}</h3></div>
         {listeFehler ? (
           <div className="tb-ablauf-aktion" data-anker="tagesbericht.ablauf.liste-fehler">
-            <p className="tb-fehler" role="alert">{tt(GELESEN_NICHT)}</p>
+            {listeSchonGesagt ? null : <p className="tb-fehler" role="alert">{tt(GELESEN_NICHT)}</p>}
             <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden-liste" onClick={erneut}>{tt("Erneut laden")}</button>
           </div>
         ) : !laufend.length ? <p className="tb-hinweis">{tt("Kein Ablauf läuft.")}</p> : null}
