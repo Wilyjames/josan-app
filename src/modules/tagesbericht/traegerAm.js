@@ -3,8 +3,12 @@
 //  `tagesbericht:vertretung` ; concept v7 §4 D, axe T3 §2.1–2.2, §2.5, §2.6).
 //
 //  LOGIQUE PURE : aucune dépendance à React, au réseau, au magasin ni à l'horloge (« heute » n'est jamais
-//  lu ici). Une règle, une fois : la jumelle du serveur (tagesbericht_traeger de D1), lue aussi par la démo
-//  et, plus tard, par C (réserve), B (dialogue) et G (chaînes) — « D fournit traegerAm à C, B, G ».
+//  lu ici ; qui en a besoin le passe). Une règle, une fois : la jumelle EXACTE du serveur (tagesbericht_traeger_am
+//  de D1, 20261125200000 ; contrat VERTRAG-STUFE-A.md §D), lue aussi par la démo et, plus tard, par C (réserve),
+//  B (dialogue) et G (chaînes) — « D fournit traegerAm à C, B, G ».
+//  ALIGNÉ SUR D1 (intégration D) : fonction inconnue ou argument manquant → null (comme le serveur) ; une absage
+//  (« Kann nicht ») ou un jour ARCHIVÉS ne comptent plus ; une fonction archivée n'entre jamais dans « zu vertreten » ;
+//  bornes d'une fenêtre : von ≥ 2026-01-01 et ≤ heute + 400 ; `fensterRueckwirkend` = la marque `rueckwirkend` de D1.
 //  PAIE : aucun lien (P6 = NON). Ce fichier n'importe ni lohn/, ni abwesenheit/, ni zeitbefund/, ni le
 //  Stundenzettel : un titulaire est « absent » par SA fenêtre (D1) ou par SON statut du jour, jamais par le
 //  module Abwesenheit (D6 supprimé).
@@ -15,8 +19,11 @@
 //    · fenster     : [{ id, profil_id, von, bis|null, archiviert?:bool, archiviert_am?:iso }]   (bis null = offen)
 //    · tage        : [{ profil_id, datum, status }]   seuls urlaub/krank/frei (STATUS_OHNE_BERICHT) rendent absent
 //    · raenge      : [{ zuordnung_id?, funktion_id, profil_id, rang }]   le rang quand la zuordnung n'en porte pas
-//    · kannNicht   : [{ funktion_id, datum, profil_id }]   « Kann nicht vertreten » (sans motif)
-//    · funktionen  : [{ id, geteilt?:bool, archiviert_am?:iso, archiviert?:bool }]   (Q6 : geteilte Funktion ; N4)
+//    · kannNicht   : [{ funktion_id, datum, profil_id, archiviert_am? }]   « Kann nicht vertreten » (sans motif ;
+//                    retirée = archivée, jamais effacée : une archivée ne compte plus)
+//    · funktionen  : [{ id, geteilt?:bool, archiviert_am?:iso, archiviert?:bool }]   (Q6 : geteilte Funktion ; N4).
+//                    Donnée (même vide) : une fonction qui n'y est pas est INCONNUE → traegerAm rend null (D1).
+//                    Absente : toute fonction est réputée connue, non partagée, jamais archivée.
 //    · inaktiv     : Set|[profil_id]   comptes inactifs (T3 §2.5 : un titulaire parti compte comme absent)
 //
 //  LES RÈGLES (T3 §2.2, concept §0 Q6, contrat N4) :
@@ -37,7 +44,8 @@
 //
 //  EXPORTS
 //  · traegerAm(funktionId, datum, welt) → { traeger:profilId|null, art:"haupt"|"vertretung"|"ungedeckt",
-//      rang:int|null, geteilt:bool, werktag:bool, inKraft:bool, konflikt:bool }        (leitung, démo, serveur)
+//      rang:int|null, geteilt:bool, werktag:bool, inKraft:bool, konflikt:bool } | null   (null : argument manquant
+//      ou fonction inconnue, comme tagesbericht_traeger_am)                                (leitung, démo, serveur)
 //  · traegerZeitraum(funktionId, von, bis, welt) → [{ datum, ...traegerAm }]           (≤ ZEITRAUM_MAX_TAGE)
 //  · zuMelden(r) → bool : la tuile GF « ungedeckt » (jour ouvré, fonction en vigueur)
 //  · ungedecktZeitraum(funktionIds, von, bis, welt) → [{ funktion_id, datum, konflikt }]
@@ -49,7 +57,8 @@
 //      statut, une source, une fenêtre, ni l'identité du titulaire.
 //  · werktagRP(datum) → bool : lundi–vendredi hors fériés RP
 //  · rangVon(zuordnung, raenge) → int|null
-//  · fensterPruefen(fenster, { andere }) → null | { fehler, code }   (22023, messages du serveur, contrat D1)
+//  · fensterPruefen(fenster, { andere, heute }) → null | { fehler, code }   (22023, messages et ordre de D1)
+//  · fensterRueckwirkend(alt, neu, heute) → bool : le premier jour qui change est à plus de 7 jours derrière heute
 //  · zuordnungPruefen(neu, { zuordnungen, funktionen, alt }) → null | { fehler, code }   (rang, deux haupt)
 //  · geteiltPruefen(funktionId, geteilt, { zuordnungen, inaktiv }) → null | { fehler, code }
 // ============================================================
@@ -60,6 +69,11 @@ import { tagIso, feiertageRP, istWochenende } from "./logic.js";
 export const TRAEGER_ARTEN = Object.freeze(["haupt", "vertretung", "ungedeckt"]);
 /** Une fenêtre d'absence : au plus 400 jours (T3 §2.1). */
 export const FENSTER_MAX_TAGE = 400;
+/** Bornes du début d'une fenêtre (D1) : pas avant le 01.01.2026, au plus heute + 400. */
+export const FENSTER_AB = "2026-01-01";
+export const FENSTER_VORAUS_TAGE = 400;
+/** Rétroactif (D1) : le premier jour qui change est à plus de 7 jours derrière heute — permis, marqué, confirmé. */
+export const RUECKWIRKEND_TAGE = 7;
 /** Le rang d'un remplaçant : 1 … RANG_MAX. */
 export const RANG_MAX = 20;
 
@@ -121,10 +135,8 @@ export function abwesendAm(profilId, datum, welt = {}) {
   if (alsSet(w.inaktiv).has(profilId)) return true;
   if (liste(w.fenster).some((f) => f && f.profil_id === profilId && !archiviert(f) && !leer(f.von)
     && String(f.von) <= d && (leer(f.bis) || d <= String(f.bis)))) return true;
-  return liste(w.tage).some((t) => t && t.profil_id === profilId && tagIso(t.datum) === d && STATUS_OHNE_BERICHT.includes(t.status));
+  return liste(w.tage).some((t) => t && t.profil_id === profilId && !archiviert(t) && tagIso(t.datum) === d && STATUS_OHNE_BERICHT.includes(t.status));
 }
-
-const UNBEKANNT = Object.freeze({ traeger: null, art: "ungedeckt", rang: null, geteilt: false, werktag: false, inKraft: false, konflikt: false });
 
 /** Les affectations en vigueur d'une fonction ce jour (non archivées, qui couvrent le jour). */
 function inKraftAm(funktionId, d, w) {
@@ -157,12 +169,14 @@ function personen(zeilen, mitRang = null) {
   });
 }
 
-/** Qui porte la fonction `funktionId` le jour `datum` ? Voir les règles ① – ⑦ en tête. */
+/** Qui porte la fonction `funktionId` le jour `datum` ? Voir les règles ① – ⑦ en tête. null : argument manquant,
+ *  ou fonction absente de `welt.funktionen` quand la liste est donnée (tagesbericht_traeger_am rend null). */
 export function traegerAm(funktionId, datum, welt = {}) {
   const d = tagIso(datum);
-  if (!d || leer(funktionId)) return { ...UNBEKANNT };
+  if (!d || leer(funktionId)) return null;
   const w = welt || {};
   const funktion = liste(w.funktionen).find((f) => f && f.id === funktionId) || null;
+  if (!funktion && Array.isArray(w.funktionen)) return null;
   const geteilt = !!funktion && funktion.geteilt === true;
   const ende = archivTag(funktion);
   const inKraft = ende === "" || (ende !== null && d <= ende);
@@ -184,13 +198,16 @@ export function traegerAm(funktionId, datum, welt = {}) {
   const da = haupt.find((h) => !abwesendAm(h.profil_id, d, w));
   if (da) return { traeger: da.profil_id, art: "haupt", rang: null, ...basis };
   // ④ les remplaçants, par rang
-  const nicht = new Set(liste(w.kannNicht).filter((k) => k && k.funktion_id === funktionId && tagIso(k.datum) === d).map((k) => k.profil_id));
+  const nicht = new Set(liste(w.kannNicht).filter((k) => k && !archiviert(k) && k.funktion_id === funktionId && tagIso(k.datum) === d).map((k) => k.profil_id));
   const kandidaten = personen(zeilen.filter((z) => artVon(z) === "vertretung" && !hauptIds.has(z.profil_id)), liste(w.raenge));
   const v = kandidaten.find((k) => !nicht.has(k.profil_id) && !abwesendAm(k.profil_id, d, w));
   if (v) return { traeger: v.profil_id, art: "vertretung", rang: v.rang, ...basis };
   // ⑤
   return { traeger: null, art: "ungedeckt", rang: null, ...basis };
 }
+
+/** Le porteur, ou la forme « hors vigueur » quand traegerAm rend null (fonction inconnue) : pour les listes. */
+const traegerOderAus = (f, d, w) => traegerAm(f, d, w) || { traeger: null, art: "ungedeckt", rang: null, geteilt: false, werktag: werktagRP(d), inKraft: false, konflikt: false };
 
 /** Les jours de von à bis inclus (vide si la période est fausse ou dépasse ZEITRAUM_MAX_TAGE). */
 export function tageVonBis(von, bis) {
@@ -206,7 +223,7 @@ export function tageVonBis(von, bis) {
 
 /** Le porteur de chaque jour d'une période. */
 export function traegerZeitraum(funktionId, von, bis, welt = {}) {
-  return tageVonBis(von, bis).map((datum) => ({ datum, ...traegerAm(funktionId, datum, welt) }));
+  return tageVonBis(von, bis).map((datum) => ({ datum, ...traegerOderAus(funktionId, datum, welt) }));
 }
 
 /** La tuile GF « ungedeckt » : un jour ouvré où une fonction en vigueur n'a aucun porteur. */
@@ -218,7 +235,7 @@ export function ungedecktZeitraum(funktionIds, von, bis, welt = {}) {
   for (const datum of tageVonBis(von, bis)) {
     for (const f of liste(funktionIds)) {
       const r = traegerAm(f, datum, welt);
-      if (zuMelden(r)) out.push({ funktion_id: f, datum, konflikt: r.konflikt });
+      if (r && zuMelden(r)) out.push({ funktion_id: f, datum, konflikt: r.konflikt });
     }
   }
   return out;
@@ -236,7 +253,9 @@ export function vertretungenAm(profilId, datum, welt = {}) {
   const out = [];
   for (const f of funktionen) {
     const r = traegerAm(f, d, w);
-    if (!r.inKraft) continue;
+    if (!r || !r.inKraft) continue;
+    // D1 (tagesbericht_zu_vertreten) : une fonction archivée n'entre jamais dans « zu vertreten », même le jour même
+    if (archiviert(liste(w.funktionen).find((x) => x && x.id === f))) continue;
     const zeilen = inKraftAm(f, d, w);
     // titulaire ET remplaçant de la même fonction ce jour : il la tient comme titulaire, pas comme remplaçant
     if (zeilen.some((z) => artVon(z) === "haupt" && z.profil_id === profilId)) continue;
@@ -260,13 +279,15 @@ export function zuVertretenZeitraum(profilId, von, bis, welt = {}) {
 
 const jours = (von, bis) => Math.round((Date.parse(`${bis}T00:00:00Z`) - Date.parse(`${von}T00:00:00Z`)) / 86_400_000);
 
-/** Une fenêtre d'absence est-elle recevable ? (22023 ; l'ordre des refus est celui du serveur, contrat D1 à confirmer)
- *  `andere` : les autres fenêtres de la MÊME personne (les archivées et celle de même id sont ignorées). */
-export function fensterPruefen(fenster, { andere = [] } = {}) {
+/** Une fenêtre d'absence est-elle recevable ? (22023 ; l'ordre des refus est celui de tagesbericht_fenster_schreiben)
+ *  `andere` : les autres fenêtres de la MÊME personne (les archivées et celle de même id sont ignorées).
+ *  `heute` (facultatif) : la borne von ≤ heute + 400 ; von < 2026-01-01 est toujours refusé. */
+export function fensterPruefen(fenster, { andere = [], heute = null } = {}) {
   const f = fenster && typeof fenster === "object" ? fenster : {};
   const von = tagIso(f.von);
   const bis = leer(f.bis) ? null : tagIso(f.bis);
   if (!von || (!leer(f.bis) && !bis)) return fehler(VERTRETUNG_TEXTE.fensterDatum);
+  if (von < FENSTER_AB || (tagIso(heute) && von > berlinTagPlus(tagIso(heute), FENSTER_VORAUS_TAGE))) return fehler(VERTRETUNG_TEXTE.fensterDatum);
   if (bis != null && bis < von) return fehler(VERTRETUNG_TEXTE.fensterReihe);
   if (bis != null && jours(von, bis) + 1 > FENSTER_MAX_TAGE) return fehler(VERTRETUNG_TEXTE.fensterLang);
   if (archiviert(f)) return null;
@@ -274,6 +295,31 @@ export function fensterPruefen(fenster, { andere = [] } = {}) {
     && (f.profil_id == null || x.profil_id == null || x.profil_id === f.profil_id) && !leer(x.von)
     && ueberlappt(von, bis, x.von, x.bis));
   return kreuzt ? fehler(VERTRETUNG_TEXTE.fensterUeberschneidung) : null;
+}
+
+/** La marque `rueckwirkend` de D1 : le premier jour dont la couverture change est à plus de 7 jours derrière heute.
+ *  `alt` : la fenêtre d'avant (null = neuve) ; `neu` : { von, bis|null, archiviert? }. Permis, jamais un refus :
+ *  l'écran demande seulement une confirmation. */
+export function fensterRueckwirkend(alt, neu, heute) {
+  const h = tagIso(heute);
+  if (!h) return false;
+  const n = neu && typeof neu === "object" ? neu : {};
+  const grenze = berlinTagPlus(h, -RUECKWIRKEND_TAGE);
+  let frueh;
+  if (!alt) frueh = tagIso(n.von);
+  else if (n.archiviert === true) frueh = tagIso(alt.von);
+  else {
+    const kand = [];
+    const av = tagIso(alt.von), nv = tagIso(n.von);
+    if (av !== nv) kand.push([av, nv].filter(Boolean).sort()[0]);
+    const ab = leer(alt.bis) ? null : tagIso(alt.bis), nb = leer(n.bis) ? null : tagIso(n.bis);
+    if (ab !== nb) {
+      const klein = ab == null ? nb : nb == null ? ab : (ab < nb ? ab : nb);
+      if (klein) kand.push(berlinTagPlus(klein, 1));
+    }
+    frueh = kand.filter(Boolean).sort()[0] || null;
+  }
+  return !!frueh && frueh < grenze;
 }
 
 /** Une affectation (op ou ligne) est-elle recevable sous la clé ? Rang 1…RANG_MAX, seulement pour une vertretung,

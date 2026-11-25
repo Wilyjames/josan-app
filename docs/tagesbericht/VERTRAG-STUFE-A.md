@@ -226,7 +226,8 @@ KorrekturF = { feld:"von"|"bis"|"archiviert", vorher, am, durch:"selbst"|"leitun
 
 **`traegerAm` — la règle, exacte** (une écriture SQL `tagesbericht_traeger_am` ; jumelle pure `traegerAm.js` de D2,
 mêmes cas ; dans cet ordre, la première qui s'applique gagne) :
-1. `p_funktion` ou `p_datum` null, ou fonction inconnue → **`null`** (la jumelle rend `inKraft:false`).
+1. `p_funktion` ou `p_datum` null, ou fonction inconnue → **`null`** (la jumelle aussi, depuis l'intégration D, dès que
+   `welt.funktionen` est donnée ; ses listes — `traegerZeitraum` — portent alors `inKraft:false`).
 2. **Fonction archivée** : en vigueur jusqu'au jour de Berlin de `archiviert_am` **inclus** ; après → `in_kraft:false`,
    `art:"ungedeckt"`, `traeger:null`, `konflikt:false`.
 3. Les **titulaires en vigueur** ce jour = affectations `haupt` non archivées avec `gueltig_ab ≤ jour ≤ gueltig_bis|∞`,

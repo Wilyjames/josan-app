@@ -16,7 +16,7 @@ import path from "node:path";
 import process from "node:process";
 import {
   traegerAm, traegerZeitraum, abwesendAm, vertretungenAm, zuVertretenAm, zuVertretenZeitraum, ungedecktZeitraum, zuMelden,
-  werktagRP, rangVon, fensterPruefen, zuordnungPruefen, geteiltPruefen, tageVonBis, VERTRETUNG_TEXTE, TRAEGER_ARTEN, RANG_MAX,
+  werktagRP, rangVon, fensterPruefen, fensterRueckwirkend, zuordnungPruefen, geteiltPruefen, tageVonBis, VERTRETUNG_TEXTE, TRAEGER_ARTEN, RANG_MAX,
 } from "../traegerAm.js";
 import { STATUS, STATUS_KEYS, STATUS_OHNE_BERICHT } from "../konstanten.js";
 
@@ -131,7 +131,8 @@ describe("② ③ ④ le porteur : titulaire, puis remplaçants par rang, sinon 
   });
   it("fonction sans titulaire (poste vacant) : rang 1 chaque jour ouvré ; sans remplaçant → ungedeckt permanent", () => {
     expect(traegerAm("vakant", MO, welt())).toMatchObject({ traeger: B, art: "vertretung", rang: 1 });
-    expect(traegerAm("inconnue", MO, welt())).toMatchObject({ traeger: null, art: "ungedeckt", inKraft: true });
+    // D1 (tagesbericht_traeger_am) : une fonction inconnue → null, pas un « ungedeckt »
+    expect(traegerAm("inconnue", MO, welt())).toBeNull();
   });
   it("chaque jour d'une période : exactement un résultat, un porteur au plus, l'art parmi les trois", () => {
     const w = welt({ fenster: [fenster(B, DI, MI)], tage: [tag(B, DO, "urlaub")] });
@@ -242,17 +243,19 @@ describe("⑧ archivage (N4) : fonction archivée, affectation archivée ou clos
     expect(traegerAm("abrechnung", MO, w2)).toMatchObject({ traeger: D, rang: 2 });
   });
   it("refus · un jour ou une fonction illisible : aucun porteur", () => {
-    for (const r of [traegerAm("abrechnung", "31.12.2026", welt()), traegerAm(null, MO, welt()), traegerAm("abrechnung", MO, null)]) {
-      expect(r.traeger).toBeNull();
-    }
-    expect(traegerAm("abrechnung", MO, null)).toMatchObject({ art: "ungedeckt" });
+    // D1 : argument manquant ou illisible → null (comme tagesbericht_traeger_am)
+    expect(traegerAm("abrechnung", "31.12.2026", welt())).toBeNull();
+    expect(traegerAm(null, MO, welt())).toBeNull();
+    // un monde sans liste de fonctions : la fonction est réputée connue, personne ne la porte
+    expect(traegerAm("abrechnung", MO, null)).toMatchObject({ traeger: null, art: "ungedeckt" });
   });
 });
 
 describe("⑨ les aides : période, « zu vertreten » d'une personne, tuile GF", () => {
   it("zuVertretenAm : les fonctions que la personne porte comme remplaçante ce jour", () => {
     const w = welt({ fenster: [fenster(B, MO, FR), fenster(C, MO, MO)] });
-    expect(zuVertretenAm(A, MO, w)).toEqual([{ funktion_id: "abrechnung", datum: MO, rang: 1 }, { funktion_id: "archiv", datum: MO, rang: 1 }]);
+    // D1 (tagesbericht_zu_vertreten) : une fonction archivée n'y entre jamais, même avant son jour d'archivage
+    expect(zuVertretenAm(A, MO, w)).toEqual([{ funktion_id: "abrechnung", datum: MO, rang: 1 }]);
     expect(zuVertretenAm(D, MO, w)).toEqual([{ funktion_id: "verwaltung", datum: MO, rang: 1 }]);
     // absent lui-même, B ne remplace rien ; présent, il porte le poste vacant
     expect(zuVertretenAm(B, MO, w)).toEqual([]);
@@ -264,7 +267,7 @@ describe("⑨ les aides : période, « zu vertreten » d'une personne, tuile GF"
       { funktion_id: "abrechnung", datum: MO, rang: 2, zu_vertreten: false },
       { funktion_id: "verwaltung", datum: MO, rang: 1, zu_vertreten: false },
     ]);
-    expect(vertretungenAm(A, MO, w).map((v) => v.funktion_id)).toEqual(["abrechnung", "archiv"]);
+    expect(vertretungenAm(A, MO, w).map((v) => v.funktion_id)).toEqual(["abrechnung"]);
   });
   it("zuVertretenZeitraum : jour par jour, triés", () => {
     const w = welt({ fenster: [fenster(B, DI, MI)], tage: [tag(B, FR, "krank")] });
@@ -386,5 +389,42 @@ describe("⑫ pureté : aucun lien paie, aucune horloge, aucun React", () => {
   });
   it("aucune horloge : ni Date.now, ni new Date(), ni heuteIso", () => {
     expect(quelle).not.toMatch(/Date\.now|new Date\(\)|heuteIso/);
+  });
+});
+
+describe("⑫ alignement sur D1 (20261125200000) : archivé = ne compte plus, bornes de la fenêtre, rueckwirkend", () => {
+  it("une absage « Kann nicht » ARCHIVÉE (retirée, jamais effacée) ne compte plus : le rang 1 reprend", () => {
+    const k = { funktion_id: "abrechnung", datum: MO, profil_id: A };
+    expect(traegerAm("abrechnung", MO, welt({ fenster: [fenster(B, MO, FR)], kannNicht: [k] }))).toMatchObject({ traeger: D, rang: 2 });
+    expect(traegerAm("abrechnung", MO, welt({ fenster: [fenster(B, MO, FR)], kannNicht: [{ ...k, archiviert_am: "2026-11-29T10:00:00Z" }] })))
+      .toMatchObject({ traeger: A, rang: 1 });
+  });
+  it("un jour ARCHIVÉ (urlaub) ne rend plus absent", () => {
+    expect(traegerAm("abrechnung", MO, welt({ tage: [{ ...tag(B, MO, "urlaub"), archiviert_am: "2026-11-29T10:00:00Z" }] }))).toMatchObject({ traeger: B, art: "haupt" });
+  });
+  it("un compte inactif est absent chaque jour (sans fenêtre ni statut)", () => {
+    for (const d of [MO, DI, MI, DO, FR]) expect(traegerAm("abrechnung", d, welt({ inaktiv: [B] }))).toMatchObject({ traeger: A, art: "vertretung" });
+  });
+  it.each([
+    ["von avant 2026", { von: "2025-12-31", bis: null }, null],
+    ["von au-delà de heute + 400", { von: "2028-01-01", bis: null }, "2026-11-25"],
+  ])("refus · fenêtre %s → 22023 (message de D1)", (_n, f, heute) => {
+    expect(fensterPruefen(f, { heute })).toEqual({ fehler: VERTRETUNG_TEXTE.fensterDatum, code: "22023" });
+  });
+  it("fenêtre recevable aux bornes : von = 2026-01-01 ; von = heute + 400", () => {
+    expect(fensterPruefen({ von: "2026-01-01", bis: "2026-01-02" }, { heute: "2026-11-25" })).toBeNull();
+    expect(fensterPruefen({ von: "2027-12-30", bis: null }, { heute: "2026-11-25" })).toBeNull();
+  });
+  it("fensterRueckwirkend : le premier jour qui change, plus de 7 jours derrière heute (règle de D1)", () => {
+    const H = "2026-11-25";
+    expect(fensterRueckwirkend(null, { von: "2026-11-18", bis: null }, H)).toBe(false);   // heute − 7 : pas encore
+    expect(fensterRueckwirkend(null, { von: "2026-11-17", bis: null }, H)).toBe(true);
+    const alt = { von: "2026-11-01", bis: "2026-11-30" };
+    expect(fensterRueckwirkend(alt, { von: "2026-11-01", bis: "2026-12-10" }, H)).toBe(false);   // la fin s'allonge : dès le 01.12
+    expect(fensterRueckwirkend(alt, { von: "2026-11-01", bis: "2026-11-10" }, H)).toBe(true);    // la fin recule au 10.11 : dès le 11.11
+    expect(fensterRueckwirkend(alt, { von: "2026-10-20", bis: "2026-11-30" }, H)).toBe(true);    // le début avance
+    expect(fensterRueckwirkend(alt, { archiviert: true }, H)).toBe(true);                         // archiver : dès son début
+    expect(fensterRueckwirkend({ von: "2026-12-01", bis: null }, { archiviert: true }, H)).toBe(false);
+    expect(fensterRueckwirkend(alt, alt, H)).toBe(false);
   });
 });
