@@ -49,6 +49,9 @@ export const PAIE_WURZELN = Object.freeze([
   "urlaub", "krank", "krankheit", "krankenstand", "krankenschein", "fehlzeit", "arbeitsunfaehig", "arbeitsunfähig",
   "lohn", "gehalt", "abrechnung", "vorschuss", "zeitbefund", "stundenzettel",
   "entgelt", "abwesenheit", "überstunden", "ueberstunden", "arbeitszeitkonto", "sozialversicherung",
+  // r4 (k97p R1) : pluriels et dérivés à Umlaut, abréviations, et « zeitkonto » seul (demande M3).
+  // « gehält », pas « gehalt » au pluriel : « Gehälter » ; « löhn » : « Löhne » (« Söhne » n'y est pas).
+  "löhn", "gehält", "abwesend", "überstd", "ueberstd", "ü-stunden", "ue-stunden", "zeitkonto",
 ]);
 /** Mots de paie cherchés comme MOT ENTIER (limites Unicode) : ils sont trop courts pour une racine
  *  (« Nettogewicht » ne parle pas de paie). */
@@ -61,15 +64,18 @@ const VOR = "(?<![\\p{L}\\p{N}])", NACH = "(?![\\p{L}\\p{N}])";
 const WURZEL_RE = new RegExp("(?:" + PAIE_WURZELN.join("|") + ")", "iu");
 const WORT_RE = new RegExp(VOR + "(?:" + PAIE_WOERTER.join("|") + ")" + NACH, "iu");
 /** « AU » (Arbeitsunfähigkeit, « AU-Bescheinigung ») : en MAJUSCULES et comme mot — « au » dans « Bauabschnitt »
- *  ou « Aufräumen » n'en est pas un. */
-const AU_RE = new RegExp(VOR + "AU" + NACH, "u");
+ *  ou « Aufräumen » n'en est pas un. Suivi d'un trait d'union, en casse libre (« Au-Schein ») ; « Bau-Abschnitt »
+ *  reste dehors (limite de mot avant). */
+const AU_RE = new RegExp(VOR + "(?:AU" + NACH + "|[Aa][Uu]-)", "u");
 const AUSNAHME_RE = new RegExp("(?:" + PAIE_AUSNAHMEN.join("|") + ")", "giu");
 
 const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
+/** Le titre lu par le filtre : en NFC (un « ö » décomposé, saisie macOS, vaut le « ö » des racines). */
+const titelNfc = (v) => txt(v).normalize("NFC");
 
 /** Un titre d'ordre nomme-t-il la paie ou une absence ? */
 export const nenntLohn = (titel) => {
-  const t = txt(titel);
+  const t = titelNfc(titel);
   if (AU_RE.test(t)) return true;
   const ohne = t.replace(AUSNAHME_RE, " ");
   return WURZEL_RE.test(ohne) || WORT_RE.test(ohne);

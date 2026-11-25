@@ -67,6 +67,7 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
   const zeile = (z) => {
     const fertig = genommen.has(z.id);
     const wahlId = "tb-josan-" + eigen + "-" + z.id.replace(/[^a-zA-Z0-9_-]/g, "_");
+    const grundId = wahlId + "-grund";              // r4 : le motif décrit SON bouton (aria-describedby)
     return (
       <li key={z.id} className="tb-josan-zeile" data-anker="tagesbericht.josan.zeile" data-feld={z.feld}>
         <span className="tb-josan-zeile-text">{z.text}</span>
@@ -77,10 +78,11 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
               <option value="">{tt("— Aufgabe wählen —")}</option>
               {themen.map((t) => <option key={t.id} value={t.id}>{t.titel}</option>)}
             </JosanWahl>
-            <button type="button" className="tb-knopf" disabled={!ziel[z.id]} title={!ziel[z.id] ? tt("Zuerst die Aufgabe wählen") : undefined} onClick={() => nehmen(z)}>
+            <button type="button" className="tb-knopf" disabled={!ziel[z.id]} title={!ziel[z.id] ? tt("Zuerst die Aufgabe wählen") : undefined}
+              aria-describedby={!ziel[z.id] ? grundId : undefined} onClick={() => nehmen(z)}>
               {tt("In den Tagesbericht")}
             </button>
-            {!ziel[z.id] ? <span className="tb-hinweis" data-anker="tagesbericht.josan.grund">{tt("Zuerst die Aufgabe wählen")}</span> : null}
+            {!ziel[z.id] ? <span id={grundId} className="tb-hinweis" data-anker="tagesbericht.josan.grund">{tt("Zuerst die Aufgabe wählen")}</span> : null}
           </span>
         )}
       </li>
