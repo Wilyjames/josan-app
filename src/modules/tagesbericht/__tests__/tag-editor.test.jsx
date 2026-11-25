@@ -742,11 +742,11 @@ describe("② comportement (miniHooks)", async () => {
   });
 
   // ⑤ N2 de TB.2 (DSGVO) : les brouillons ne traînent pas sur un poste partagé ----------------------------
-  describe("⑤ N2 · brouillons locaux : purge à la déconnexion, autre profil, 14 jours", () => {
+  describe("⑤ N2 · brouillons locaux : gardés à l'expiration, autre profil, 14 jours", () => {
     const ANDERE = "tagesbericht:entwurf:00000000-0000-4000-8000-0000000000bb:" + MO;
     const ent = (text) => ({ status: "buero", von: null, bis: null, eintraege: { [T1]: { erledigt: text, geplant: "", zielbezug: "" } } });
 
-    it("N2 ① le montage branche la purge de déconnexion : SIGNED_OUT efface le brouillon tapé hors ligne", async () => {
+    it("N2 ① une session expirée (SIGNED_OUT subi) GARDE le brouillon tapé hors ligne ; la même personne le retrouve", async () => {
       const { ls } = umgebung({ online: false });
       ls.setItem("josan:andere-einstellung", "bleibt");
       const e = el(demoBericht(), MO);
@@ -756,6 +756,22 @@ describe("② comportement (miniHooks)", async () => {
       expect(ls.getItem(SCHLUESSEL)).not.toBeNull();
       expect(D.auth.length).toBeGreaterThan(0);
       D.auth.at(-1)("SIGNED_OUT", null);
+      expect(JSON.parse(ls.getItem(SCHLUESSEL)).entwurf.eintraege[T2].erledigt).toBe("Vertraulich, offline");
+      D.auth.at(-1)("SIGNED_IN", { user: { id: "00000000-0000-4000-8000-0000000000aa" } });
+      expect(JSON.parse(ls.getItem(SCHLUESSEL)).entwurf.eintraege[T2].erledigt).toBe("Vertraulich, offline");
+      expect(ls.getItem("josan:andere-einstellung")).toBe("bleibt");
+    });
+
+    it("N2 ① bis après l'expiration, un AUTRE compte connecté : le brouillon de la personne partie est effacé, rien d'autre", async () => {
+      const { ls } = umgebung({ online: false });
+      ls.setItem("josan:andere-einstellung", "bleibt");
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      tippen(feld(b, T2, "erledigt"), "Vertraulich, offline"); await rendern(e, R, 1);
+      await ruhe();
+      D.auth.at(-1)("SIGNED_OUT", null);
+      expect(ls.getItem(SCHLUESSEL)).not.toBeNull();
+      D.auth.at(-1)("SIGNED_IN", { user: { id: "00000000-0000-4000-8000-0000000000bb" } });
       expect(ls.getItem(SCHLUESSEL)).toBeNull();
       expect(ls.getItem("josan:andere-einstellung")).toBe("bleibt");
     });

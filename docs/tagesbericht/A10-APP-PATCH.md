@@ -135,22 +135,31 @@ export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fa
 export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage", "tagesbericht", "tagesberichte_team"]);
 ~~~~
 
-# Troisième pièce — la fin de session : `src/AuthGate.jsx` (N2 DSGVO, A4)
+# Troisième pièce — le départ voulu : `src/AuthGate.jsx` (TB.2 N2 DSGVO, A4)
 
-Les brouillons locaux du Tagesbericht (`src/modules/tagesbericht/entwurfAblage.js`, clés `tagesbericht:entwurf:*`)
-doivent partir à TOUTE fin de session, même dans un onglet où le TagEditor n'a jamais été monté (sa garde
-`entwurfWacheStarten` n'y est pas inscrite) et quand la session meurt en 401 sans `SIGNED_OUT`. AuthGate appelle
-donc `alleEntwuerfeLoeschen()` (efface les seuls brouillons du Tagesbericht, rien d'autre) là où il oublie déjà
-le reste de la session : juste après `kopfBasisVergessen();`, dans la branche `SIGNED_OUT` et dans `beiSitzungTot`.
-Trois lignes REMPLACÉES, aucune insertion ; le fichier garde 1248 lignes.
+Décision TB.2 (N2) : SEUL un départ VOULU (clic sur « Abmelden ») efface les brouillons locaux du Tagesbericht
+(`src/modules/tagesbericht/entwurfAblage.js`, clés `tagesbericht:entwurf:*`). Une session EXPIRÉE (SIGNED_OUT subi,
+`josan:sitzung-tot` / 401) les GARDE : la personne ne perd pas ce qu elle a écrit. La purge à 14 jours et la règle
+« jamais le brouillon d un autre profil » s appliquent toujours (entwurfAblage.js : `entwurfLesen`,
+`entwuerfeAufraeumen` au montage du TagEditor et quand un autre compte se connecte). Le module ne sait pas si un
+SIGNED_OUT est voulu ; AuthGate, si : `signOut()` ne court que sur un clic « Abmelden ». AuthGate appelle donc
+`alleEntwuerfeLoeschen()` (efface les seuls brouillons du Tagesbericht, rien d autre) juste après `kopfBasisVergessen();`
+dans `signOut()` (ligne 921), là où il oublie déjà le miroir et les valeurs du compte au départ voulu. La branche
+`SIGNED_OUT` (ligne 423) et `beiSitzungTot` (ligne 450) NE CHANGENT PAS. Deux lignes REMPLACÉES, aucune insertion ;
+le fichier garde 1248 lignes.
+
+Hors patch, dit : la sortie de fin de changement de mot de passe (`setNewPassword`, ligne ~996, `signOut({ scope: "global" })`)
+arme aussi `abmeldungGewollt` mais ne passe pas par `signOut()` : elle n efface pas les brouillons (la fiche TB.2
+ne nomme que la ligne 921) ; ils restent soumis aux 14 jours et à la règle de l autre profil.
 
 Bancs qui lisent ces lignes : `src/__tests__/hotfix-1115-wochenplan-schnell/s17-tetes-de-documents-base-sur-appareil.test.js:125`
-compte `spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();` (4 fois) — l'ajout vient APRÈS, le compte ne
-bouge pas. Aucun banc à mettre à jour (rejoué sur une copie posée : voir le compte rendu A10).
+compte `spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();` (4 fois) — l ajout vient APRÈS, le compte ne
+bouge pas ; `src/__tests__/audit-business-0911/g32-spiegel-beim-erlittenen-abgang.test.js:49` lit le début de la ligne 921,
+qui ne change pas.
 
 ## AuthGate.jsx · ligne 54
 
-L'import, collé en fin de la ligne d'import de `kopfBasisVergessen` (aucune insertion).
+L import, collé en fin de la ligne d import de `kopfBasisVergessen` (aucune insertion).
 
 #### avant
 
@@ -161,38 +170,21 @@ import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; 
 #### après
 
 ~~~~text
-import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js"; import { alleEntwuerfeLoeschen } from "./modules/tagesbericht/entwurfAblage.js";   /* Tagesbericht A10 (N2 DSGVO, A4) : les brouillons locaux du Tagesbericht partent avec TOUTE fin de session (SIGNED_OUT, session morte 401), même dans un onglet où le TagEditor n a jamais été monté */
+import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js"; import { alleEntwuerfeLoeschen } from "./modules/tagesbericht/entwurfAblage.js";   /* Tagesbericht A10 (TB.2 N2, A4) : les brouillons locaux du Tagesbericht partent au seul départ VOULU (signOut, clic sur Abmelden) ; une session expirée (SIGNED_OUT subi, 401) les garde */
 ~~~~
 
-## AuthGate.jsx · ligne 423
+## AuthGate.jsx · ligne 921
 
-Branche `SIGNED_OUT` de `onAuthStateChange` : la purge juste après `kopfBasisVergessen();`.
+`signOut()` (le clic « Abmelden », départ voulu) : la purge juste après `kopfBasisVergessen();`, sur la même ligne.
 
 #### avant
 
 ~~~~text
-        weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // 14.10 — le monde part avec la session · 09.11 Audit K4 G32 (31 #3) : le miroir aussi, départ voulu OU subi (après un rechargement, werteKontoAngleichen ne voit plus l'ancien compte)
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
 ~~~~
 
 #### après
 
 ~~~~text
-        weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();   // 14.10 — le monde part avec la session · 09.11 Audit K4 G32 (31 #3) : le miroir aussi, départ voulu OU subi (après un rechargement, werteKontoAngleichen ne voit plus l'ancien compte)
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
 ~~~~
-
-## AuthGate.jsx · ligne 450
-
-`beiSitzungTot` (premier 401 lu par `storage.js`, avant que la bibliothèque ne dise `SIGNED_OUT`) : la même purge, au même endroit.
-
-#### avant
-
-~~~~text
-      weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // 14.10 — et le monde choisi à la porte · 09.11 G32 : le miroir part avec la session morte (401)
-~~~~
-
-#### après
-
-~~~~text
-      weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();   // 14.10 — et le monde choisi à la porte · 09.11 G32 : le miroir part avec la session morte (401)
-~~~~
-

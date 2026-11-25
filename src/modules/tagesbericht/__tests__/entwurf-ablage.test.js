@@ -71,20 +71,60 @@ describe("N2 ② · un brouillon d'un autre profil n'est jamais lu et est effac�
   });
 });
 
-describe("N2 ① · purge à la déconnexion (supabase.auth.onAuthStateChange)", () => {
+describe("N2 ① (TB.2) · seule la déconnexion VOULUE purge ; une session expirée garde les brouillons", () => {
   const client = () => {
     const hoerer = [];
     return { hoerer, supabase: { auth: { onAuthStateChange: (f) => { hoerer.push(f); return { data: { subscription: { unsubscribe() {} } } }; } } } };
   };
-  it("SIGNED_OUT efface TOUS les brouillons tagesbericht:entwurf:*, et rien d'autre", async () => {
+  it("N2 · SIGNED_OUT non voulu (session expirée) : aucune purge, les brouillons sont toujours là", async () => {
     const c = client();
     await entwurfWacheStarten(async () => c.supabase);
-    ablegen(ICH, "2026-11-24", 1); ablegen(ANDERE, "2026-11-20", 3);
-    ls.setItem("josan:andere-einstellung", "bleibt");
     c.hoerer[0]("INITIAL_SESSION", { user: { id: ICH } });
-    expect(ls.m.size).toBe(2);                                                 // à l'arrivée : seul le brouillon d'un autre profil part
+    ablegen(ICH, "2026-11-24", 1); ablegen(ICH, "2026-11-23", 2);
+    ls.setItem("josan:andere-einstellung", "bleibt");
     c.hoerer[0]("SIGNED_OUT", null);
-    expect([...ls.m.keys()]).toEqual(["josan:andere-einstellung"]);
+    expect([...ls.m.keys()].sort()).toEqual([entwurfSchluessel(ICH, "2026-11-23"), entwurfSchluessel(ICH, "2026-11-24"), "josan:andere-einstellung"].sort());
+    expect(entwurfLesen(entwurfSchluessel(ICH, "2026-11-24"), JETZT)).toMatchObject({ version: 1 });
+  });
+  it("N2 · session perdue sans SIGNED_OUT (événement sans session) : rien n'est effacé", async () => {
+    const c = client();
+    await entwurfWacheStarten(async () => c.supabase);
+    c.hoerer[0]("INITIAL_SESSION", { user: { id: ICH } });
+    ablegen(ICH, "2026-11-24", 1);
+    c.hoerer[0]("TOKEN_REFRESHED", null);
+    expect(ls.m.size).toBe(1);
+  });
+  it("N2 · le même compte revient après l'expiration : ses brouillons sont repris", async () => {
+    const c = client();
+    await entwurfWacheStarten(async () => c.supabase);
+    c.hoerer[0]("INITIAL_SESSION", { user: { id: ICH } });
+    ablegen(ICH, "2026-11-24", 1);
+    c.hoerer[0]("SIGNED_OUT", null);
+    c.hoerer[0]("SIGNED_IN", { user: { id: ICH } });
+    expect(entwurfLesen(entwurfSchluessel(ICH, "2026-11-24"), JETZT)).not.toBeNull();
+  });
+  it("N2 · après un SIGNED_OUT non voulu, les 14 jours purgent toujours", async () => {
+    const c = client();
+    await entwurfWacheStarten(async () => c.supabase);
+    c.hoerer[0]("INITIAL_SESSION", { user: { id: ICH } });
+    ablegen(ICH, "2026-10-01", 30); ablegen(ICH, "2026-11-24", 1);
+    c.hoerer[0]("SIGNED_OUT", null);
+    expect(ls.m.size).toBe(2);
+    expect(entwurfLesen(entwurfSchluessel(ICH, "2026-10-01"), JETZT)).toBeNull();
+    expect([...ls.m.keys()]).toEqual([entwurfSchluessel(ICH, "2026-11-24")]);
+    ablegen(ICH, "2026-10-02", 20);
+    expect(entwuerfeAufraeumen({ jetzt: JETZT })).toBe(1);
+    expect([...ls.m.keys()]).toEqual([entwurfSchluessel(ICH, "2026-11-24")]);
+  });
+  it("N2 · après un SIGNED_OUT non voulu, le brouillon d'un autre profil est toujours effacé (autre compte connecté)", async () => {
+    const c = client();
+    await entwurfWacheStarten(async () => c.supabase);
+    c.hoerer[0]("INITIAL_SESSION", { user: { id: ICH } });
+    ablegen(ICH, "2026-11-24", 1);
+    c.hoerer[0]("SIGNED_OUT", null);
+    expect(ls.m.size).toBe(1);
+    c.hoerer[0]("SIGNED_IN", { user: { id: ANDERE } });
+    expect(ls.m.size).toBe(0);
   });
   it("changement de compte sans SIGNED_OUT : les brouillons de l'ancien compte partent", async () => {
     const c = client();
@@ -105,10 +145,11 @@ describe("N2 ① · purge à la déconnexion (supabase.auth.onAuthStateChange)",
     expect(await entwurfWacheStarten(async () => { throw new Error("kein Netz"); })).toBe(false);
     await ruhe();
   });
-  it("alleEntwuerfeLoeschen seul : même effet", () => {
+  it("alleEntwuerfeLoeschen (appelée par AuthGate au départ voulu) : TOUS les brouillons, et rien d'autre", () => {
     ablegen(ICH, "2026-11-24", 1); ablegen(ANDERE, "2026-11-24", 1);
+    ls.setItem("josan:andere-einstellung", "bleibt");
     expect(alleEntwuerfeLoeschen()).toBe(2);
-    expect(ls.m.size).toBe(0);
+    expect([...ls.m.keys()]).toEqual(["josan:andere-einstellung"]);
   });
 });
 

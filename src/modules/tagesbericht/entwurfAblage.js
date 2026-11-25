@@ -4,11 +4,14 @@
 //  TagEditor garde, hors ligne, un brouillon par (profil, datum) dans localStorage — commodité locale
 //  seulement, jamais une vérité. Sur un poste PARTAGÉ, un brouillon resté en clair est une donnée
 //  personnelle qui traîne. Ce module en est la seule porte, et il les purge :
-//    ① à la DÉCONNEXION (supabase.auth.onAuthStateChange → SIGNED_OUT) : TOUS les brouillons
-//       `tagesbericht:entwurf:*`, et rien d'autre du stockage ;
+//    ① à la déconnexion VOULUE seulement (« Abmelden », TB.2 N2) : TOUS les brouillons
+//       `tagesbericht:entwurf:*`, et rien d'autre du stockage. Le module ne sait pas dire si un
+//       SIGNED_OUT est voulu : c'est AuthGate qui appelle `alleEntwuerfeLoeschen()` dans signOut()
+//       (patch docs/tagesbericht/A10-APP-PATCH.md). Une session EXPIRÉE (SIGNED_OUT subi, 401,
+//       `josan:sitzung-tot`) GARDE les brouillons : la personne ne perd pas ce qu'elle a écrit ;
 //    ② au changement de compte, et au montage de l'éditeur : ceux d'un AUTRE profil que le compte
-//       connecté — jamais lus, effacés ;
-//    ③ après ENTWURF_TAGE (14 jours, décision du propriétaire Q5) : effacés, jamais lus.
+//       connecté — jamais lus, effacés (toujours, session expirée ou non) ;
+//    ③ après ENTWURF_TAGE (14 jours, décision du propriétaire Q5) : effacés, jamais lus (toujours).
 //  Chaque accès au stockage passe sous try/catch : navigation privée, stockage plein ou bloqué →
 //  aucun brouillon, la saisie continue. Aucune donnée réelle, aucun appel réseau ici : le client
 //  Supabase est chargé à la demande, comme modules/dispoteam/komm/markiert.js.
@@ -78,7 +81,8 @@ export function entwuerfeAufraeumen({ profil = null, jetzt = Date.now() } = {}) 
   return n;
 }
 
-/** ① : efface TOUS les brouillons du Tagesbericht (et rien d'autre). */
+/** ① : efface TOUS les brouillons du Tagesbericht (et rien d'autre). Appelée par AuthGate au seul
+ *  départ VOULU (signOut) ; jamais sur un SIGNED_OUT quelconque. */
 export function alleEntwuerfeLoeschen() {
   const a = ablage();
   if (!a) return 0;
@@ -87,22 +91,22 @@ export function alleEntwuerfeLoeschen() {
   return alle.length;
 }
 
-// La garde de session : une seule inscription par onglet. SIGNED_OUT → tout effacer ; un autre compte
-// connecté → effacer ceux des autres profils. Le client se charge à la demande (aucun réseau au banc).
+// La garde de session : une seule inscription par onglet, pour la règle ② seulement : un AUTRE compte
+// connecté → effacer ceux des autres profils. Un SIGNED_OUT (ou une session perdue) n'efface RIEN :
+// ici, on ne sait pas s'il est voulu (TB.2 N2). Le client se charge à la demande (aucun réseau au banc).
 let wache = null;
 const klientLaden = () => import("../../supabase.js").then((m) => m.supabase);
 
-/** Branche la purge sur la session (idempotent). `laden` : le chargeur du client (banc). */
+/** Branche la règle ② sur la session (idempotent). `laden` : le chargeur du client (banc). */
 export function entwurfWacheStarten(laden = klientLaden) {
   if (wache) return wache;
   wache = Promise.resolve().then(laden).then((supabase) => {
     const auth = supabase && supabase.auth;
     if (!auth || typeof auth.onAuthStateChange !== "function") { wache = null; return false; }
     let konto;
-    auth.onAuthStateChange((ereignis, sitzung) => {
+    auth.onAuthStateChange((_ereignis, sitzung) => {
       const k = (sitzung && sitzung.user && sitzung.user.id) || null;
-      if (ereignis === "SIGNED_OUT" || (konto && !k)) alleEntwuerfeLoeschen();
-      else if (k && k !== konto) entwuerfeAufraeumen({ profil: k });
+      if (k && k !== konto) entwuerfeAufraeumen({ profil: k });   // même compte revenu : ses brouillons restent
       konto = k;
     });
     return true;

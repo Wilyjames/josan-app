@@ -8,7 +8,8 @@
 //   ④ les vues : montées seulement par leur nom ; les deux écrans dans UN morceau ; le forçage local de démo
 //     n'existe qu'en DEV, sous ?demo=dispo&tagesbericht=an
 //   ④bis la bande : enteteVueAn des deux vues sous ui:entete_alle an / aus (copie du module posé, trois variantes)
-//   ④ter la fin de session : AuthGate.jsx (54, 423, 450) appelle alleEntwuerfeLoeschen() à SIGNED_OUT et au 401
+//   ④ter le départ voulu : AuthGate.jsx (54, 921) appelle alleEntwuerfeLoeschen() dans signOut() seulement ;
+//     SIGNED_OUT (423) et beiSitzungTot (450, 401) ne bougent pas : une session expirée garde les brouillons (TB.2 N2)
 //   ⑤ index.js réexporte MeinTagesbericht, TagesberichteTeam et schalter.js (et useTagesberichtSchalter quand A3 le livre)
 //  Doubles : tagesberichtMenue / tagesberichtNav (A3) sont joués par des doubles au contrat (§5).
 // ============================================================
@@ -308,54 +309,102 @@ describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)"
   });
 });
 
-describe("④ter la fin de session (AuthGate.jsx, troisième pièce du patch) : les brouillons partent", () => {
+describe("④ter le départ voulu (AuthGate.jsx, troisième pièce du patch) : seul « Abmelden » efface les brouillons (TB.2 N2)", () => {
   const GATE = lies("src", "AuthGate.jsx").split("\n");
   const AB = [...PATCH.matchAll(/## AuthGate\.jsx · ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/g)]
     .map((m) => ({ n: Number(m[1]), vorher: m[2], nachher: m[3] }));
+  // le patch posé MOT POUR MOT sur une copie en mémoire (AuthGate.jsx lui-même n'est jamais édité)
   const gesetzt = GATE.map((z, i) => { const b = AB.find((x) => x.n === i + 1); return b && z === b.vorher ? b.nachher : z; });
   const ab = (n) => AB.find((b) => b.n === n);
+  const PURGE = "alleEntwuerfeLoeschen();";
+  // un corps de fonction / de branche dans la copie posée : de la ligne d'ouverture à la première fermeture à son retrait
+  const block = (offen, zu) => {
+    const i = gesetzt.findIndex((z) => offen.test(z));
+    const einzug = i < 0 ? "" : gesetzt[i].match(/^\s*/)[0];
+    const j = gesetzt.findIndex((z, k) => k > i && z.startsWith(einzug + zu) && !z.startsWith(einzug + " "));
+    return { von: i + 1, bis: j + 1, zeilen: i < 0 || j < 0 ? [] : gesetzt.slice(i + 1, j) };
+  };
+  const SIGNED_OUT = block(/^\s*if \(event === "SIGNED_OUT"\) \{$/, "}");
+  const SITZUNG_TOT = block(/^\s*const beiSitzungTot = \(\) => \{$/, "};");
+  const SIGN_OUT = block(/^\s*const signOut = async \(\) => \{$/, "};");
 
-  it("trois lignes remplacées mot pour mot (54, 423, 450), aucune insertion, seul un appel et un import s'ajoutent", () => {
-    expect(AB.map((b) => b.n)).toEqual([54, 423, 450]);
+  it("deux lignes remplacées mot pour mot (54, 921), aucune insertion ; 423 et 450 hors du patch", () => {
+    expect(AB.map((b) => b.n)).toEqual([54, 921]);
     for (const b of AB) {
       expect(GATE[b.n - 1] === b.vorher || GATE[b.n - 1] === b.nachher, `ligne ${b.n}`).toBe(true);
       expect(b.nachher.includes("\n")).toBe(false);
     }
     expect(gesetzt.length).toBe(GATE.length);
     expect(ab(54).nachher.startsWith(ab(54).vorher + " import { alleEntwuerfeLoeschen } from \"./modules/tagesbericht/entwurfAblage.js\";")).toBe(true);
-    for (const n of [423, 450]) {
-      expect(ab(n).nachher).toBe(ab(n).vorher.replace("kontoWerteVergessen(); kopfBasisVergessen();", "kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();"));
-    }
+    expect(ab(921).nachher).toBe(ab(921).vorher.replace("kontoWerteVergessen(); kopfBasisVergessen();", "kontoWerteVergessen(); kopfBasisVergessen(); " + PURGE));
+    expect(ab(921).vorher.startsWith("    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();")).toBe(true);
+    for (const n of [423, 450]) expect(gesetzt[n - 1], `ligne ${n}`).toBe(GATE[n - 1]);
     const text = gesetzt.join("\n");
-    expect(text.split("alleEntwuerfeLoeschen();").length - 1).toBe(2);
-    // l'épingle de s17 (hotfix-1115) : la suite des trois oublis reste écrite 4 fois
+    expect(text.split(PURGE).length - 1).toBe(1);
+    // l'épingle de s17 (hotfix-1115) : la suite des trois oublis reste écrite 4 fois ; celle de g32 tient
     expect(text.split("spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();").length - 1).toBe(4);
+    expect(text).toMatch(/absichtFallenLassen\(abmeldungGewollt\); spiegelVergessen\(\); kontoWerteVergessen\(\);/);
   });
 
-  it("la purge est dans la branche SIGNED_OUT et dans beiSitzungTot, pas ailleurs", () => {
-    const oben = (n, re) => gesetzt.slice(Math.max(0, n - 8), n - 1).some((z) => re.test(z));
-    expect(oben(423, /if \(event === "SIGNED_OUT"\) \{/)).toBe(true);
-    expect(oben(450, /const beiSitzungTot = \(\) => \{/)).toBe(true);
-    const wo = gesetzt.map((z, i) => (z.includes("alleEntwuerfeLoeschen();") ? i + 1 : null)).filter(Boolean);
-    expect(wo).toEqual([423, 450]);
+  it("la purge est dans signOut() (le clic « Abmelden ») seulement : rien dans la branche SIGNED_OUT ni dans beiSitzungTot", () => {
+    for (const [name, b] of [["SIGNED_OUT", SIGNED_OUT], ["beiSitzungTot", SITZUNG_TOT], ["signOut", SIGN_OUT]]) expect(b.zeilen.length, name).toBeGreaterThan(3);
+    expect(SIGNED_OUT.von).toBeLessThan(423); expect(SIGNED_OUT.bis).toBeGreaterThan(423);
+    expect(SITZUNG_TOT.von).toBeLessThan(450); expect(SITZUNG_TOT.bis).toBeGreaterThan(450);
+    expect(SIGN_OUT.von).toBeLessThan(921); expect(SIGN_OUT.bis).toBeGreaterThan(921);
+    expect(SIGNED_OUT.zeilen.some((z) => z.includes("alleEntwuerfeLoeschen"))).toBe(false);
+    expect(SITZUNG_TOT.zeilen.some((z) => z.includes("alleEntwuerfeLoeschen"))).toBe(false);
+    const wo = gesetzt.map((z, i) => (z.includes(PURGE) ? i + 1 : null)).filter(Boolean);
+    expect(wo).toEqual([921]);
+    // le départ voulu : la ligne 921 suit l'appel à la porte d'authentification et vient avant la fin de signOut()
+    const tor = gesetzt.findIndex((z, i) => i > SIGN_OUT.von && z.includes("await supabase.auth.signOut({ scope: \"local\" })"));
+    expect(tor + 1).toBeGreaterThan(SIGN_OUT.von); expect(tor + 1).toBeLessThan(921);
   });
 
-  it("posée dans une copie, la ligne de SIGNED_OUT (et celle du 401) efface les brouillons du Tagesbericht, et rien d'autre", async () => {
-    const { alleEntwuerfeLoeschen, entwurfSchluessel } = await import("../entwurfAblage.js");
-    for (const n of [423, 450]) {
-      const lager = new Map([[entwurfSchluessel("p1", "2026-11-20"), JSON.stringify({ am: Date.now(), wert: {} })],
-        [entwurfSchluessel("p2", "2026-11-21"), "{}"], ["v2:schalter_gemerkt", "{}"], ["andere:entwurf", "x"]]);
-      const ls = { getItem: (k) => (lager.has(k) ? lager.get(k) : null), setItem: (k, v) => lager.set(k, String(v)), removeItem: (k) => lager.delete(k),
-        key: (i) => [...lager.keys()][i] ?? null, get length() { return lager.size; } };
-      vi.stubGlobal("window", { localStorage: ls });
+  const lagerMachen = async () => {
+    const { entwurfSchluessel } = await import("../entwurfAblage.js");
+    const lager = new Map([[entwurfSchluessel("p1", "2026-11-20"), JSON.stringify({ am: Date.now(), wert: {} })],
+      [entwurfSchluessel("p2", "2026-11-21"), "{}"], ["v2:schalter_gemerkt", "{}"], ["andere:entwurf", "x"]]);
+    const ls = { getItem: (k) => (lager.has(k) ? lager.get(k) : null), setItem: (k, v) => lager.set(k, String(v)), removeItem: (k) => lager.delete(k),
+      key: (i) => [...lager.keys()][i] ?? null, get length() { return lager.size; } };
+    vi.stubGlobal("window", { localStorage: ls });
+    return lager;
+  };
+  const doublesMachen = async (gewollt) => {
+    const { alleEntwuerfeLoeschen } = await import("../entwurfAblage.js");
+    return { weltVergessen: vi.fn(), weltRef: { current: 1 }, setWelt: vi.fn(), spiegelVergessen: vi.fn(), kontoWerteVergessen: vi.fn(), kopfBasisVergessen: vi.fn(),
+      alleEntwuerfeLoeschen: vi.fn(alleEntwuerfeLoeschen), profilVergessen: vi.fn(), startseiteBeiAbmeldung: vi.fn(), abmeldungAnzeige: vi.fn(() => "abgelaufen"),
+      abmeldungGewollt: { current: gewollt }, sitzungWarDa: { current: true }, setInfo: vi.fn(), tt: (x) => x, setSession: vi.fn(), setProfile: vi.fn(), setZustand: vi.fn(),
+      cacheIdentitaet: vi.fn(), absichtFallenLassen: vi.fn((f) => { if (f.current) f.current = false; }), abmeldeFehler: null };
+  };
+  const spielen = (zeilen, d) => { const namen = Object.keys(d); new Function(...namen, zeilen.join("\n"))(...namen.map((k) => d[k])); };
+
+  it("posée dans une copie, la ligne 921 (départ voulu) efface les brouillons du Tagesbericht après kopfBasisVergessen, et rien d'autre — que la porte réussisse ou non", async () => {
+    for (const fehler of [null, new Error("Abmelden fehlgeschlagen")]) {
+      const lager = await lagerMachen();
       try {
-        const namen = ["weltVergessen", "weltRef", "setWelt", "spiegelVergessen", "kontoWerteVergessen", "kopfBasisVergessen", "alleEntwuerfeLoeschen"];
-        const doubles = { weltVergessen: vi.fn(), weltRef: { current: 1 }, setWelt: vi.fn(), spiegelVergessen: vi.fn(), kontoWerteVergessen: vi.fn(), kopfBasisVergessen: vi.fn(), alleEntwuerfeLoeschen: vi.fn(alleEntwuerfeLoeschen) };
-        new Function(...namen, gesetzt[n - 1])(...namen.map((k) => doubles[k]));
-        expect(doubles.alleEntwuerfeLoeschen, `ligne ${n}`).toHaveBeenCalledTimes(1);
-        expect(doubles.kopfBasisVergessen.mock.invocationCallOrder[0]).toBeLessThan(doubles.alleEntwuerfeLoeschen.mock.invocationCallOrder[0]);
-        expect([...lager.keys()].sort(), `ligne ${n}`).toEqual(["andere:entwurf", "v2:schalter_gemerkt"]);
+        const d = { ...(await doublesMachen(true)), abmeldeFehler: fehler };
+        spielen([gesetzt[920]], d);
+        expect(d.alleEntwuerfeLoeschen).toHaveBeenCalledTimes(1);
+        expect(d.kopfBasisVergessen.mock.invocationCallOrder[0]).toBeLessThan(d.alleEntwuerfeLoeschen.mock.invocationCallOrder[0]);
+        expect([...lager.keys()].sort()).toEqual(["andere:entwurf", "v2:schalter_gemerkt"]);
       } finally { vi.unstubAllGlobals(); }
+    }
+  });
+
+  it("posées dans une copie, la branche SIGNED_OUT (voulue ou subie) et beiSitzungTot (401) GARDENT les brouillons : la session expirée ne perd rien", async () => {
+    for (const [name, b] of [["SIGNED_OUT", SIGNED_OUT], ["beiSitzungTot", SITZUNG_TOT]]) {
+      for (const gewollt of [false, true]) {
+        const lager = await lagerMachen();
+        const vorher = [...lager.keys()].sort();
+        try {
+          const d = await doublesMachen(gewollt);
+          spielen(b.zeilen, d);
+          expect(d.kopfBasisVergessen, name).toHaveBeenCalledTimes(1);            // la branche a bien couru
+          expect(d.abmeldungGewollt.current, name).toBe(false);
+          expect(d.alleEntwuerfeLoeschen, name).not.toHaveBeenCalled();
+          expect([...lager.keys()].sort(), `${name} gewollt=${gewollt}`).toEqual(vorher);
+        } finally { vi.unstubAllGlobals(); }
+      }
     }
   });
 });

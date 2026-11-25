@@ -348,8 +348,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // montage (même version) part après la pause.
   useEffect(() => {
     const z = box.current;
-    // N2 : au montage, les brouillons d'un autre profil et ceux de plus de 14 jours partent ; la purge
-    // de tous les brouillons à la déconnexion (SIGNED_OUT) est branchée, une fois par onglet.
+    // N2 : au montage, les brouillons d'un autre profil et ceux de plus de 14 jours partent ; la garde
+    // « autre compte connecté » est branchée, une fois par onglet. Une session expirée GARDE les
+    // brouillons (TB.2) : seul le départ voulu (« Abmelden », AuthGate) les efface tous.
     if (!nurLesen) {
       entwuerfeAufraeumen({ profil: (bericht && bericht.profil_id) || null });
       entwurfWacheStarten();
