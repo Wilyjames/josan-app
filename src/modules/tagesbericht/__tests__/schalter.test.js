@@ -19,7 +19,7 @@
 //  ⑩ A+2 (fiche TB.2 FICHE 2) : tagesberichtDatenschutzAn() = module ET tagesbericht:datenschutz ; faux sans module,
 //     sans clé, autre valeur, carte illisible ; la clé propre n'ouvre ni menu ni vue (le menu d'hier, LE MÊME objet).
 //  ⑫ D2 (étape D) : tagesberichtVertretungAn() = module ET tagesbericht:vertretung ; mêmes refus ; la clé propre
-//     n'ouvre ni menu, ni vue, ni repeinte (tagesberichtSchalterStand inchangé).
+//     n'ouvre ni menu ni vue ; elle compte dans l'instantané de repeinte (3, 4), AUS = 0, 1, 2 comme hier.
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -437,7 +437,7 @@ describe("⑫ D2 : tagesberichtVertretungAn — les DEUX clés, sinon faux", () 
     expect(() => tagesberichtVertretungAn()).not.toThrow();
     expect(tagesberichtVertretungAn()).toBe(false);
   });
-  it("les deux clés « an » : vrai — et la clé propre n'ajoute ni vue, ni entrée de menu, ni repeinte", () => {
+  it("les deux clés « an » : vrai — la clé propre n'ajoute ni vue ni entrée de menu ; l'instantané de repeinte la compte", () => {
     karte({ ...AN, [VERTRETUNG_SCHALTER]: "an" });
     expect(tagesberichtVertretungAn()).toBe(true);
     const menu = ansichtenVon(PROFIL);
@@ -447,7 +447,12 @@ describe("⑫ D2 : tagesberichtVertretungAn — les DEUX clés, sinon faux", () 
     karte(AN);
     expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
     expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
-    expect(tagesberichtSchalterStand()).toBe(stand);
+    // la coque repeint quand SEULE la clé vertretung bascule (sinon l'onglet « Vertretung » attendrait un autre rendu)
+    expect(tagesberichtSchalterStand()).toBe(stand - 2);
+    const faelle = [[{ [TAGESBERICHT_SCHALTER]: "an" }, 1], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an" }, 2],
+      [{ [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 3], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 4],
+      [{ [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "aus" }, 1], [{ [VERTRETUNG_SCHALTER]: "an" }, 0]];
+    for (const [k, soll] of faelle) { karte(k); expect(tagesberichtSchalterStand(), JSON.stringify(k)).toBe(soll); }
     // AUS : le menu d'hier, LE MÊME objet
     karte({});
     expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toBe(menu);

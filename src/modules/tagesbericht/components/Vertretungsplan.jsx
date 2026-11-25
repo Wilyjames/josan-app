@@ -1,15 +1,18 @@
 // ============================================================
 //  TAGESBERICHT · D3 — « VERTRETUNGSPLAN » de la Geschäftsführung (concept v7 §4 D ; T3 §3 ; T1 « Heute vertreten »).
 //  Onglet « Vertretung » de « Tagesberichte · Team », SEULEMENT sous la clé tagesbericht:vertretung.
-//  Lecture leitung (sonder.vollzugriff, par tagesbericht_konto au serveur — aucun droit neuf) :
-//    · les alertes : « ungedeckt » (rouge), fonction sans titulaire actif, absence sans fin ;
-//    · la matrice Funktion × Werktag (deux semaines) : gehalten (le ou les titulaires), vertreten durch X (rang),
+//  Lecture leitung seule (D1 `tagesbericht_vertretungsplan`, ≤ 62 jours ; aucun droit neuf), par l'adaptateur UNIQUE
+//  de l'étape D (hooks.js `useVertretungsplan`), projetée par vertretungQuelle.planProjizieren — INDEXÉE PAR JOUR :
+//  chaque colonne lit sa cellule par sa date, un jour sans cellule reste vide, jamais décalé.
+//    · les alertes : « ungedeckt » (rouge), deux titulaires sans « geteilt » (konflikt), absence sans fin ;
+//    · la matrice Funktion × Werktag (deux semaines) : gehalten (le porteur), vertreten durch X (rang),
 //      UNGEDECKT en alerte ; « geteilt » pour une fonction à deux titulaires ;
 //    · la charge : par personne et par jour, le NOMBRE de fonctions portées (≥ 3 en ambre) — jamais une note ;
-//    · les absences de la période (von, bis, posée par la personne ou par la Leitung) ;
-//    · « Heute vertreten » : la Leitung pose une fenêtre SANS MOTIF pour une personne (l'appel du matin).
+//    · les absences de la période (von, bis, posée par la personne ou par la Leitung, rétroactive) ;
+//    · « Heute vertreten » : la Leitung pose une fenêtre SANS MOTIF pour une personne (l'appel du matin) ; rétroactive :
+//      confirmée d'abord ; conflit de version : « Neu laden ».
 //  Jamais un statut du jour, jamais un motif. JosanWahl pour le choix de la personne (jamais <select> natif).
-//  Classes tb-vertr-* (§18), tb-matrix*, tb-kachel*, tb-navi* de la Stufe A.
+//  Classes tb-vertr-* (§20), tb-matrix*, tb-kachel*, tb-navi* de la Stufe A.
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- la période de deux semaines est exportée pour le banc d3-vertretung */
 import { useState } from "react";
@@ -17,8 +20,10 @@ import { tt } from "../../../i18n.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { tagKurz, nameVon } from "../erinnerung.js";
-import { useVertretungsplan, useVertretungSchreiben } from "../vertretungHooks.js";
-import { zeitraumText } from "./MeineVertretung.jsx";
+import { useVertretungsplan, useFensterSchreiben, vertretungNeuLaden } from "../hooks.js";
+import { tagesberichtVertretungAn } from "../schalter.js";
+import { planProjizieren } from "../vertretungQuelle.js";
+import { zeitraumText, MeldungZeile, meldungAus, rueckwirkendBestaetigt } from "./MeineVertretung.jsx";
 
 /** Le lundi de la semaine de `datum` et deux semaines (lundi → vendredi de la semaine suivante). */
 export function planZeitraum(datum) {
@@ -28,27 +33,30 @@ export function planZeitraum(datum) {
 }
 const vorname = (s) => String(s || "").split(/\s+/)[0] || "—";
 export const LAST_HOCH = 3;
+const vertretungAnSicher = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
 
-/** La vue pure (bancs : appelée directement). `namen` = { profil_id: nom } (liste des comptes, comme le reste de l'équipe). */
+/** La vue pure (bancs : appelée directement). `daten` = planProjizieren(…) ; `namen` = { profil_id: nom }. */
 export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, namen = {}, heute, onWoche = () => {}, onHeute = () => {},
-  formular = { profil_id: "", von: "", bis: "" }, onFormular = () => {}, onEintragen = () => {}, laeuft = false, meldung = null, basisId = "vplan" }) {
-  if (fehler && fehler.nichtAngeschlossen) return <p className="tb-hinweis" role="status">{tt("Der Vertretungsplan ist noch nicht angeschlossen.")}</p>;
+  formular = { profil_id: "", von: "", bis: "" }, onFormular = () => {}, onEintragen = () => {}, onNeuLaden = () => {}, laeuft = false, meldung = null, basisId = "vplan" }) {
   if (fehler) return <p className="tb-fehler" role="alert">{fehler.fehler}</p>;
   if (laedt || !daten) return <p className="tb-hinweis" role="status">{tt("Vertretungsplan wird geladen …")}</p>;
 
   const name = (p) => nameVon(p, namen);
   const ungedeckt = daten.hinweise.filter((h) => h.art === "ungedeckt");
-  const vertretenZahl = daten.funktionen.reduce((n, f) => n + f.zellen.filter((z) => z.art === "vertreten" && z.datum >= heute).length, 0);
+  const vertretenZahl = daten.funktionen.reduce((n, f) => n + daten.tage.filter((d) => d >= heute && f.zellen[d] && f.zellen[d].art === "vertreten").length, 0);
   const ohneEnde = daten.hinweise.filter((h) => h.art === "ohne_ende");
-  const personen = daten.last.map((p) => ({ profil_id: p.profil_id, name: name(p) }));
+  // les personnes à choisir : la liste des comptes (namen) et celles du plan ; le serveur refuse qui n'est pas un compte bureau actif
+  const personen = [...new Set([...Object.keys(namen || {}), ...daten.last.map((p) => p.profil_id)])]
+    .map((pid) => ({ profil_id: pid, name: name({ profil_id: pid }) })).sort((a, b) => a.name.localeCompare(b.name, "de"));
 
   const zelle = (z) => {
-    if (z.art === "ungedeckt") return { klasse: "tb-vertr-zelle--ungedeckt", text: tt("ungedeckt") };
+    if (!z) return { klasse: "", text: "—", art: "aus" };
+    if (z.art === "ungedeckt") return { klasse: "tb-vertr-zelle--ungedeckt", text: z.konflikt ? tt("zwei Inhaber") : tt("ungedeckt"), art: z.art };
     if (z.art === "vertreten") {
       const t = z.traeger[0] || {};
-      return { klasse: "tb-vertr-zelle--vertreten", text: `↪ ${vorname(name(t))}${Number.isInteger(t.rang) ? ` (${t.rang}.)` : ""}` };
+      return { klasse: "tb-vertr-zelle--vertreten", text: `↪ ${vorname(name(t))}${Number.isInteger(t.rang) ? ` (${t.rang}.)` : ""}`, art: z.art };
     }
-    return { klasse: "tb-vertr-zelle--gehalten", text: z.traeger.map((t) => vorname(name(t))).join(" · ") };
+    return { klasse: "tb-vertr-zelle--gehalten", text: z.traeger.map((t) => vorname(name(t))).join(" · ") || "—", art: z.art };
   };
 
   return (
@@ -70,9 +78,9 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
       {daten.hinweise.length ? (
         <ul className="tb-vertr-hinweise" aria-label={tt("Hinweise")}>
           {daten.hinweise.map((h, i) => (
-            <li key={i} className={"tb-vertr-hinweis" + (h.art === "ungedeckt" ? " tb-vertr-hinweis--alarm" : "")} data-art={h.art}>
+            <li key={i} className={"tb-vertr-hinweis" + (h.art === "ohne_ende" ? "" : " tb-vertr-hinweis--alarm")} data-art={h.art}>
               {h.art === "ungedeckt" ? `${h.name} · ${tagKurz(h.datum)}: ${tt("ungedeckt — niemand vertritt")}`
-                : h.art === "ohne_inhaber" ? `${h.name}: ${tt("keine aktive Inhaberin, kein aktiver Inhaber")}`
+                : h.art === "konflikt" ? `${h.name}: ${tt("zwei Hauptverantwortliche, Funktion nicht geteilt — bitte eine Zuordnung beenden")}`
                   : `${name(h)}: ${tt("abwesend seit")} ${tagKurz(h.datum)}, ${tt("Ende offen — bitte ein Ende eintragen")}`}
             </li>
           ))}
@@ -86,7 +94,7 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
             {daten.funktionen.map((f) => (
               <tr key={f.funktion_id} className="tb-matrix-zeile">
                 <th scope="row">{f.name}{f.geteilt ? <span className="tb-hinweis"> · {tt("geteilt")}</span> : null}</th>
-                {f.zellen.map((z) => { const c = zelle(z); return <td key={z.datum} className={"tb-matrix-zelle " + c.klasse} data-art={z.art}>{c.text}</td>; })}
+                {daten.tage.map((d) => { const c = zelle(f.zellen[d]); return <td key={d} className={"tb-matrix-zelle " + c.klasse} data-art={c.art} data-datum={d}>{c.text}</td>; })}
               </tr>
             ))}
           </tbody>
@@ -101,7 +109,7 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
             {daten.last.map((p) => (
               <tr key={p.profil_id} className="tb-matrix-zeile">
                 <th scope="row">{name(p)}</th>
-                {p.je_tag.map((x) => <td key={x.datum} className={"tb-matrix-zelle tb-vertr-last" + (x.anzahl >= LAST_HOCH ? " tb-vertr-last--hoch" : "")}>{x.anzahl}</td>)}
+                {daten.tage.map((d) => { const n = p.je_tag[d] || 0; return <td key={d} data-datum={d} className={"tb-matrix-zelle tb-vertr-last" + (n >= LAST_HOCH ? " tb-vertr-last--hoch" : "")}>{n}</td>; })}
               </tr>
             ))}
           </tbody>
@@ -114,7 +122,7 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
           {daten.fenster.map((f) => (
             <li key={f.id} className="tb-vertr-fenster">
               <span>{name(f)}</span>
-              <span className="tb-vertr-text">{zeitraumText(f.von, f.bis)} · {f.quelle === "leitung" ? tt("eingetragen von der Leitung") : tt("selbst eingetragen")}</span>
+              <span className="tb-vertr-text">{zeitraumText(f.von, f.bis)} · {f.quelle === "leitung" ? tt("eingetragen von der Leitung") : tt("selbst eingetragen")}{f.rueckwirkend ? ` · ${tt("rückwirkend eingetragen")}` : ""}</span>
             </li>
           ))}
         </ul>
@@ -143,7 +151,7 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
         <div className="tb-werkzeug">
           <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.profil_id}>{tt("Heute vertreten")}</button>
         </div>
-        {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.fehler || meldung.text}</p> : null}
+        <MeldungZeile meldung={meldung} onNeuLaden={onNeuLaden} />
       </form>
     </section>
   );
@@ -155,17 +163,20 @@ export default function Vertretungsplan({ heute, namen = {} }) {
   const [formular, setFormular] = useState({ profil_id: "", von: heute, bis: heute });
   const [meldung, setMeldung] = useState(null);
   const { von, bis } = planZeitraum(anker);
-  const { daten, laedt, fehler } = useVertretungsplan(von, bis);
-  const { fensterSchreiben, laeuft } = useVertretungSchreiben();
+  const { plan, laedt, fehler } = useVertretungsplan(von, bis, { an: vertretungAnSicher() });
+  const { schreiben, laeuft } = useFensterSchreiben();
   const onEintragen = async (f) => {
-    const r = await fensterSchreiben({ fenster: { profil_id: f.profil_id, von: f.von || heute, bis: f.bis || f.von || heute }, version: null });
-    if (r && r.fehler) { setMeldung({ fehler: r.fehler }); return; }
-    setMeldung({ text: tt("Eingetragen. Die Vertretung sieht: Funktion zu vertreten.") });
+    const fenster = { profil_id: f.profil_id, von: f.von || heute, bis: f.bis || f.von || heute };
+    if (!(await rueckwirkendBestaetigt(fenster, heute))) return;
+    const r = await schreiben({ fenster, version: null });
+    if (r && r.fehler) { setMeldung(meldungAus(r, heute)); return; }
+    setMeldung(meldungAus(r, heute, tt("Eingetragen. Die Vertretung sieht: Funktion zu vertreten.")));
     setFormular({ profil_id: "", von: heute, bis: heute });
   };
   return (
-    <VertretungsplanAnsicht daten={daten} laedt={laedt} fehler={fehler} namen={namen} heute={heute}
+    <VertretungsplanAnsicht daten={planProjizieren(plan, { heute })} laedt={laedt} fehler={fehler} namen={namen} heute={heute}
       onWoche={(n) => setAnker((a) => berlinTagPlus(a, 7 * n))} onHeute={() => setAnker(heute)}
-      formular={formular} onFormular={setFormular} onEintragen={onEintragen} laeuft={laeuft} meldung={meldung} />
+      formular={formular} onFormular={setFormular} onEintragen={onEintragen} onNeuLaden={() => { setMeldung(null); vertretungNeuLaden(); }}
+      laeuft={laeuft} meldung={meldung} />
   );
 }

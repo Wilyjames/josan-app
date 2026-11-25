@@ -3,7 +3,7 @@
 **Schlüssel:** `app_config.read_from["tagesbericht:vertretung"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
 **Leser:**
 - Server, D0 + D1: `public.tagesbericht_vertretung_an()` (Migration `supabase/migrations/20261125200000_tagesbericht_vertretung.sql`), über `public.tagesbericht_vertretung_konto()` von jeder neuen RPC gelesen: `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan`; direkt von `tagesbericht_lesen`, `tagesbericht_stamm_lesen`, `tagesbericht_stamm_schreiben`.
-- Client (D2, Zweig `tb-d2`): `src/modules/tagesbericht/schalter.js` und `repository.js` (`vertretungRepository`); Bildschirme D3 (später).
+- Client (D2): `src/modules/tagesbericht/schalter.js` (`tagesberichtVertretungAn`, `tagesberichtSchalterStand`) und `repository.js` (`vertretungRepository`, der einzige Adapter); Bildschirme D3: `components/MeineVertretung.jsx`, `components/Vertretungsplan.jsx`.
 **Eintrag:** `docs/schalter/ETAT-CIBLE.json`.
 **Rückweg komplett (nie von selbst gespielt):** `supabase/rollback/20261125200000_tagesbericht_vertretung_inverse.sql`.
 **Vertrag für den Client:** `docs/tagesbericht/VERTRAG-STUFE-A.md` §D.
@@ -62,12 +62,16 @@ Fenster und „Kann nicht“ bleiben (archiviert, nie gelöscht); beim Wiederein
 
 ## Bildschirme D3 (AN, und `tagesbericht:modul` = `"an"`)
 
-- **Meine Vertretung** (Reiter Tag, nur der eigene Bericht): Block „Funktion zu vertreten: <Funktion>“ (Informationsfarbe), Zeitraum, Themen, Übergabe; „Kann nicht vertreten“ (ohne Grund); zugeklappt „Vertretung (nicht dran)“ für einen nicht aufgerufenen Rang (schreiben bleibt möglich); „Demnächst“; „Meine Abwesenheiten“ (wer meine Funktionen trägt; nach der Rückkehr nur die Rückgabe-Notiz); „Ich bin abwesend“ (von, bis oder Ende offen — **kein Feld für einen Grund**).
-- **Vertretungsplan** (Leitung, `sonder.vollzugriff`, kein neues Recht): Funktion × Arbeitstag (gehalten / vertreten durch X mit Rang / **ungedeckt** in Alarmfarbe), Hinweise (ungedeckt, ohne Inhaber, ohne Ende), Last = Anzahl getragener Funktionen je Person und Tag, Abwesenheiten, „Heute vertreten“ (die Leitung trägt eine Abwesenheit ohne Grund ein).
+Ein einziger Adapter: der von D2 (`repository.js` → `vertretungRepository`, `hooks.js` → `useVertretung`, `useVertretungsplan`, `useFensterSchreiben`, `useKannNicht`). `vertretungQuelle.js` enthält nur reine Projektionen (Weißlisten). Kein Personenname kommt für D vom Server: Vertretungen werden über die Kontenliste des Hauses benannt.
+
+- **Meine Vertretung** (Reiter Tag, nur der eigene Bericht): Block „Funktion zu vertreten: <Funktion>“ (Informationsfarbe), Zeitraum, Themen; „Kann nicht vertreten“ (ohne Grund, heute bis heute + 90) und „Doch vertreten“ (archiviert die Absage, nie gelöscht); zugeklappt „Vertretung (nicht dran)“ an Arbeitstagen, an denen die Person Vertretung ist, aber nicht gerufen (schreiben bleibt möglich; nie der Grund); „Demnächst“; „Meine Abwesenheiten“ (für jede eigene Funktion die Vertretungen mit Rang — die Zuordnung, nie wer an welchem Tag trägt; „noch niemand“ in Alarmfarbe); „Ich bin abwesend“ (von, bis oder Ende offen — **kein Feld für einen Grund**; rückwirkend erlaubt, vorher eine Rückfrage). Gelesener Zeitraum beidseitig an die Grenzen des Servers gebunden ([heute − 7 ; heute + 90], ≤ 62 Tage). Eine Meldung gilt für ihren Tag; Versionskonflikt (PT409) → „Neu laden“.
+- **Vertretungsplan** (Leitung, `sonder.vollzugriff`, kein neues Recht): Funktion × Arbeitstag, nach Datum indexiert (gehalten / vertreten durch X mit Rang / **ungedeckt** in Alarmfarbe; zwei Inhaber ohne „geteilt“ = Konflikt), Hinweise (ungedeckt, Konflikt, ohne Ende), Last = Anzahl getragener Funktionen je Person und Tag, Abwesenheiten (Quelle, rückwirkend), „Heute vertreten“ (die Leitung trägt eine Abwesenheit ohne Grund ein).
+- Übergabe-/Rückgabe-Notiz: D1 liefert keine; die Bildschirme zeigen keine (offener Punkt, ohne Namen vorgesehen).
 - **Nie:** ein Status des Tages einer anderen Person, ein Grund, die Quelle einer Abwesenheit oder ihr Anlagedatum im Bildschirm einer Vertretung. **Lohn: kein Bezug.**
 
 ### Beweise (D3)
 
-- `src/modules/tagesbericht/__tests__/d3-vertretung.test.jsx` — ① Regel des Trägers (Rang, geteilte Funktion, inaktiv, ohne Inhaber, Kann nicht, ungedeckt), ② Demo und jede Ablehnung, ③ kein RPC ohne Server, Weißliste, ④ keine Daten-Lücke, ⑤ **Bildschirm-Prüfstand: kein Statuswort einer anderen Person im DOM einer Vertretung** (mit positivem Zeugen), ⑥ Vertretungsplan.
+- `src/modules/tagesbericht/__tests__/d3-vertretung.test.jsx` — ① Zeitraum beidseitig begrenzt, ② Projektion „Meine Vertretung“ (Weißliste, kein Name), ③ Plan nach Datum indexiert, ④ ⑤ **Bildschirm-Prüfstand: kein Statuswort einer anderen Person im DOM einer Vertretung** (mit positivem Zeugen), Meldung je Tag, PT409 → „Neu laden“, Rückfrage rückwirkend, ⑥ Vertretungsplan, ⑦ ein Adapter.
 - `src/modules/tagesbericht/__tests__/d3-vertretung-schirme.test.jsx` — Schlüssel AUS = gleicher Baum, AN = Block und Reiter.
-- `src/modules/tagesbericht/__tests__/styles.test.js` ⑧ — Klassen §18, Kontrast hell/dunkel, 44 px.
+- `src/modules/tagesbericht/__tests__/d-aus-empreintes.test.jsx` — Schlüssel AUS = sha256 der Darstellung von 78c3ff23a5 (alle bestehenden Bildschirme, sieben Karten).
+- `src/modules/tagesbericht/__tests__/styles.test.js` ⑩ — Klassen §20, Kontrast hell/dunkel, 44 px.

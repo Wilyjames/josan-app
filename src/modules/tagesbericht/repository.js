@@ -65,7 +65,7 @@
 //        { id, profil_id, von, bis|null, version, archiviert, rueckwirkend } — soi (profil null) ; un autre : la
 //        leitung seule ; un compte bureau et la fenêtre d'un autre : 42501 ; sans motif ; von ≥ 2026-01-01 et
 //        ≤ heute + 400, ≤ 400 jours ; RÉTROACTIVE permise, marquée `rueckwirkend` (l'écran demande confirmation) ;
-//        rejeu identique et archiver à nouveau = la fenêtre telle quelle ; 22023 (dates, chevauchement), PT409 → 40001 ;
+//        rejeu identique et archiver à nouveau = la fenêtre telle quelle ; 22023 (dates, chevauchement), PT409 → KONFLIKT_CODE ;
 //    · kannNicht({ funktion_id, datum, zurueck }) → { funktion_id, datum, kann_nicht } — `p_funktion_id` est un TEXTE
 //        (code de fonction) ; le remplaçant appelé ce jour seulement (42501), de heute à heute + 90 (22023) ; sans
 //        motif ; rejeu = la même réponse ; `zurueck: true` (« Doch vertreten ») ARCHIVE l'absage, jamais un DELETE ;

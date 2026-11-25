@@ -26,7 +26,7 @@ import path from "node:path";
 import process from "node:process";
 import {
   tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT,
-  vertretungRepository as vrepo, VERTRETUNG_RPC, fensterNutzlast, rangOp, geteiltOp,
+  vertretungRepository as vrepo, VERTRETUNG_RPC, fensterNutzlast, rangOp, geteiltOp, KONFLIKT_CODE,
 } from "../repository.js";
 import { TEXT_MAX, HINWEIS_FASSUNG, AUFBEWAHRUNG } from "../konstanten.js";
 import {
@@ -702,13 +702,13 @@ describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
     expect(mig).not.toMatch(/errcode = '40001'/);
   });
 
-  it("refus · les messages du serveur tels quels : 42501 clé AUS, 22023 « Rang schon vergeben », PT409 → 40001 (KONFLIKT_CODE)", async () => {
+  it("refus · les messages du serveur tels quels : 42501 clé AUS, 22023 « Rang schon vergeben », PT409 → KONFLIKT_CODE", async () => {
     antwort({ data: null, error: { code: "42501", message: AUS.fehler } });
     expect(await vrepo.lesen({ von: HEUTE, bis: HEUTE })).toEqual(AUS);
     antwort({ data: null, error: { code: "22023", message: "Änderung Nr. 1 ungültig — Rang schon vergeben" } });
     expect(await vrepo.rangSetzen({ id: "z" }, 1)).toEqual({ fehler: "Änderung Nr. 1 ungültig — Rang schon vergeben", code: "22023" });
     antwort({ data: null, error: { code: "PT409", message: KONFLIKT } });
-    expect(await vrepo.fensterSchreiben({ fenster: { von: HEUTE }, version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+    expect(await vrepo.fensterSchreiben({ fenster: { von: HEUTE }, version: 1 })).toEqual({ fehler: KONFLIKT, code: KONFLIKT_CODE });
     antwort({ data: null, error: { code: "PGRST202", message: "Could not find the function public.tagesbericht_vertretungsplan" } });
     expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toEqual({ fehler: "Vertretungsplan konnte nicht geladen werden.", code: "PGRST202" });
   });
@@ -722,7 +722,7 @@ describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
     const v = await vrepo.lesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 30) });
     expect(Object.keys(v).sort()).toEqual(["bis", "fenster", "kann_nicht", "vertreter", "von", "zu_vertreten"]);
     // PT409 du magasin (comme D1) → KONFLIKT_CODE à la porte, comme fehlerAus pour le serveur
-    expect(await vrepo.fensterSchreiben({ fenster: { von: "2027-03-01", bis: "2027-03-02" }, version: 4 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+    expect(await vrepo.fensterSchreiben({ fenster: { von: "2027-03-01", bis: "2027-03-02" }, version: 4 })).toEqual({ fehler: KONFLIKT, code: KONFLIKT_CODE });
     demoStoerungSetzen("42501");
     expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toMatchObject({ code: "42501" });
     demoStoerungSetzen("40001");

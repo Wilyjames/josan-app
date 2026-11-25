@@ -296,6 +296,16 @@ vertreten ». Risque résiduel accepté : l'inférence par le moment (T3 §1.2-1
 titulaire (« abwesend laut Vertretungsplan — Status wählen » à l'écran) ; les `korrekturen` des fenêtres ne sortent encore
 d'aucune RPC (à ajouter à l'Auskunft, Art. 15, avec D4) ; aucune notification n'est envoyée par D1.
 
+**Le client de D (intégration D1 + D2 + D3)** : UN adaptateur, celui de D2 — `vertretungRepository` (repository.js, les
+quatre noms en littéral dans `vertretungRpc`) et ses hooks (`useVertretung`, `useVertretungsplan`, `useFensterSchreiben`,
+`useKannNicht`, `vertretungNeuLaden` ; `an` faux = aucune requête). `vertretungQuelle.js` ne garde que des projections
+pures (`meineZeitraum`, `meineProjizieren`, `planProjizieren` indexé par jour, `kontenNamen`). « Meine Vertretung » lit
+`meineZeitraum(datum, heute)`, bornée des deux côtés à [heute − 7 ; heute + 90] et à 62 jours. Aucun nom de personne ne
+sort du serveur pour D : les remplaçants sont nommés par la liste des comptes de la maison. Fenêtre rétroactive : l'écran
+la fait confirmer (`fensterRueckwirkend`, la règle de D1) avant l'envoi. PT409 → KONFLIKT_CODE → « Neu laden ». Un
+message vaut pour son jour. « Doch vertreten » = `kannNicht({ zurueck: true })` (archive). La démo suit la carte comme
+le serveur (`demoSpeicherErstellen({ vertretung })`, défaut : la carte).
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -346,8 +356,8 @@ tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-
 tb-vertr tb-vertr-titel tb-vertr-untertitel tb-vertr-teil tb-vertr-block tb-vertr-block-titel tb-vertr-text tb-vertr-themen
 tb-vertr-uebergabe tb-vertr-von tb-vertr-notiz tb-vertr-nichtdran tb-vertr-summary tb-vertr-liste tb-vertr-fenster tb-vertr-luecke
 tb-vertr-form tb-vertr-check tb-vertr-plan tb-vertr-alarm tb-vertr-hinweise tb-vertr-hinweis tb-vertr-hinweis--alarm
-tb-vertr-zelle--gehalten tb-vertr-zelle--vertreten tb-vertr-zelle--ungedeckt tb-vertr-last tb-vertr-last--hoch
-                                                                   (D3 : « Meine Vertretung », Vertretungsplan, §18 ; contrat docs/tagesbericht/D3-VERTRAG-ENTWURF.md)
+tb-vertr-zelle--gehalten tb-vertr-zelle--vertreten tb-vertr-zelle--ungedeckt tb-vertr-last tb-vertr-last--hoch tb-vertr-meldung
+                                                                   (D3 : « Meine Vertretung », Vertretungsplan, §20 ; contrat §D ci-dessus)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

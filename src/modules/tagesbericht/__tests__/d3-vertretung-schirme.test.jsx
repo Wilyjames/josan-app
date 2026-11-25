@@ -86,11 +86,11 @@ describe("② « Mein Tagesbericht » (onglet Tag)", () => {
     expect(ohneFunktionen(auch)).toEqual(ohneFunktionen(aus));
     expect(aus.filter((e) => e.type === TagEditor)).toHaveLength(1);
   });
-  it("AN : « Meine Vertretung » au-dessus du jour, avec le jour, aujourd'hui et les tâches", () => {
+  it("AN : « Meine Vertretung » au-dessus du jour, avec le jour, aujourd'hui, les tâches et le rapport (noms, affectations, rang)", () => {
     karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" });
     const baum = rendern(MeinTagesbericht, props);
     const mv = baum.find((e) => e.type === MeineVertretung);
-    expect(mv.props).toEqual({ datum: HEUTE, heute: HEUTE, themen: D.bericht.themen });
+    expect(mv.props).toEqual({ datum: HEUTE, heute: HEUTE, themen: D.bericht.themen, bericht: D.bericht });
     expect(baum.findIndex((e) => e.type === MeineVertretung)).toBeLessThan(baum.findIndex((e) => e.type === TagEditor));
   });
   it("AN mais en lecture (la GF lit le rapport d'un autre) : rien de D3", () => {

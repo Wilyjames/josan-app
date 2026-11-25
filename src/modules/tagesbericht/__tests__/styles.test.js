@@ -960,22 +960,25 @@ describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonc
   });
 });
 
-// ------------------------------------------------------------------ D3 · la Vertretung (§18)
-describe("⑧ D3 : la Vertretung (§18) — « Funktion zu vertreten » en --st-info, « ungedeckt » en alerte", () => {
+// ------------------------------------------------------------------ D3 · la Vertretung (§20)
+describe("⑪ D3 : la Vertretung (§20) — « Funktion zu vertreten » en --st-info, « ungedeckt » en alerte", () => {
   const VERTR = ["tb-vertr", "tb-vertr-titel", "tb-vertr-untertitel", "tb-vertr-teil", "tb-vertr-block", "tb-vertr-block-titel", "tb-vertr-text",
     "tb-vertr-themen", "tb-vertr-uebergabe", "tb-vertr-von", "tb-vertr-notiz", "tb-vertr-nichtdran", "tb-vertr-summary", "tb-vertr-liste",
     "tb-vertr-fenster", "tb-vertr-luecke", "tb-vertr-form", "tb-vertr-check", "tb-vertr-plan", "tb-vertr-alarm", "tb-vertr-hinweise",
     "tb-vertr-hinweis", "tb-vertr-hinweis--alarm", "tb-vertr-zelle--gehalten", "tb-vertr-zelle--vertreten", "tb-vertr-zelle--ungedeckt",
-    "tb-vertr-last", "tb-vertr-last--hoch"];
+    "tb-vertr-last", "tb-vertr-last--hoch", "tb-vertr-meldung"];
   it("les classes tb-vertr-* sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
     expect(KLASSEN.filter((k) => k.startsWith("tb-vertr")).sort()).toEqual([...VERTR].sort());
     expect(VERTR.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
   });
-  it("la section 18 est AVANT la 17, qui reste la dernière", () => {
-    const a = TAGESBERICHT_CSS.indexOf("/* — 18 ·"), b = TAGESBERICHT_CSS.indexOf("/* — 17 ·");
+  it("la section 20 est après 15, AVANT 18, 19 et 17, qui reste la dernière ; rien de D3 ailleurs", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 20 ·"), b = TAGESBERICHT_CSS.indexOf("/* — 17 ·"), c = TAGESBERICHT_CSS.indexOf("/* — 18 ·");
     expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
+    expect(a).toBeLessThan(c);
     expect(a).toBeLessThan(b);
-    expect(TAGESBERICHT_CSS.slice(b)).not.toMatch(/tb-vertr/);
+    expect(TAGESBERICHT_CSS.indexOf("/* — 20 ·", a + 1)).toBe(-1);
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-vertr/);
+    expect(TAGESBERICHT_CSS.slice(c)).not.toMatch(/tb-vertr/);
   });
   it("le bloc « zu vertreten » est en couleur d'information (jamais une couleur de statut d'absence)", () => {
     const fond = DECLS.find((d) => d.sel === ".tb-vertr-block" && d.prop === "background");

@@ -35,8 +35,9 @@
 //  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
 //  D2 (étape D « fonctions vivantes », concept v7 §4 D, axe T3) — clé propre `tagesbericht:vertretung`, EN PLUS de
 //  la clé du module : fenêtre d'absence, rangs des remplaçants, « Kann nicht vertreten », Vertretungsplan. Aucun
-//  droit neuf, aucune vue neuve, aucun menu, aucune repeinte de la coque : tant que `tagesberichtVertretungAn()` est
-//  faux, rien ne change (aucune requête D, les écrans d'hier tels quels). Les écrans viennent en D3.
+//  droit neuf, aucune vue neuve, aucun menu : tant que `tagesberichtVertretungAn()` est faux, rien ne change (aucune
+//  requête D, les écrans d'hier tels quels, l'instantané de repeinte d'hier). Allumée, les écrans D3 se montrent
+//  dans les vues existantes, et l'instantané (`tagesberichtSchalterStand`) change pour que la coque repeigne.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -177,12 +178,14 @@ export function tagesberichtKartenAnkunft(melden) {
   return () => { lebt = false; };
 }
 
-/** L'instantané des DEUX clés du module, pour la repeinte : 0 = module AUS, 1 = module seul, 2 = module ET
- *  tagesbericht:erinnerung (lot 5). Un nombre : useSyncExternalStore le compare par valeur ; il change quand
- *  SEULE la clé propre bascule, et la coque repeint (l'entrée « Tagesbericht · Stand » paraît ou part). */
+/** L'instantané des clés du module, pour la repeinte : 0 = module AUS, 1 = module seul, 2 = module ET
+ *  tagesbericht:erinnerung (lot 5) ; D (intégration) : + 2 quand tagesbericht:vertretung est aussi allumée (3, 4).
+ *  Un nombre : useSyncExternalStore le compare par valeur ; il change quand SEULE une clé propre bascule, et la coque
+ *  repeint (l'entrée « Tagesbericht · Stand » paraît ou part ; l'onglet « Vertretung » et « Meine Vertretung »
+ *  paraissent ou partent). Clé vertretung AUS : 0, 1, 2 comme hier. */
 export function tagesberichtSchalterStand() {
   if (!tagesberichtAn()) return 0;
-  return tagesberichtErinnerungAn() ? 2 : 1;
+  return (tagesberichtErinnerungAn() ? 2 : 1) + (tagesberichtVertretungAn() ? 2 : 0);
 }
 
 /** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte

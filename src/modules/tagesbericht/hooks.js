@@ -31,7 +31,7 @@
 //    useKannNicht()         → { kannNicht({ funktion_id, datum, zurueck }), laeuft, fehler }   (zurueck = archiver)
 //    useRang()              → { rangSetzen(zuordnung, rang), geteiltSetzen(funktion, geteilt), laeuft, fehler }
 //      `an` faux (tagesberichtVertretungAn() faux) : AUCUNE requête, une clé de cache à part. Les écritures ne lèvent
-//      jamais (la donnée ou { fehler, code }) ; après un accepté ET après un conflit (PT409 → 40001), la Vertretung, le plan et le
+//      jamais (la donnée ou { fehler, code }) ; après un accepté ET après un conflit (PT409 → KONFLIKT_CODE), la Vertretung, le plan et le
 //      rapport sont relus (un rang ou la case « geteilt » : tout le module) ; un 22023/42501 ne relit rien.
 //
 //  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.

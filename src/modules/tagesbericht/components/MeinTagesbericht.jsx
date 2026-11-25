@@ -239,7 +239,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
     // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
     if (!nurLesen && vertretungAn())
-      inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} />}{inhalt}</>;
+      inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />}{inhalt}</>;
   }
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil

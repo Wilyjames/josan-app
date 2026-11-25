@@ -466,6 +466,48 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-gespeichert{animation:none}
 }
 
+/* — 20 · La Vertretung (D3, clé tagesbericht:vertretung) : « Meine Vertretung » et le Vertretungsplan de la GF.
+   « Funktion zu vertreten » en couleur d'information (--st-info), jamais une couleur de statut d'absence ;
+   « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Numéro neuf (18 et 19 sont pris par
+   A+2 et F1), posée après 15 et AVANT 18, 19 et 17, qui reste la dernière (bancs ⑦, ⑧, ⑨, ⑩). — */
+.tb-vertr,.tb-vertr-plan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-vertr-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--tinte)}
+.tb-vertr-untertitel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+.tb-vertr-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-vertr-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-info) 30%,var(--flaeche));border-inline-start:4px solid var(--st-info);border-radius:var(--r-m);background:var(--st-info-fl);color:var(--tinte)}
+.tb-vertr-block-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--st-info);overflow-wrap:break-word}
+.tb-vertr-text{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-vertr-themen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0 0 0 var(--sp-4);font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
+.tb-vertr-uebergabe{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border-inline-start:3px solid var(--akzent);border-radius:0 10px 10px 0;background:var(--flaeche);color:var(--tinte)}
+.tb-vertr-von{margin:0;font-size:var(--fs-xs);font-weight:650;color:var(--akzent-tx)}
+.tb-vertr-notiz{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
+.tb-vertr-nichtdran{min-width:0;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.tb-vertr-nichtdran>.tb-hinweis{padding:0 var(--sp-4) var(--sp-3)}
+.tb-vertr-summary{display:flex;align-items:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);cursor:pointer;overflow-wrap:break-word}
+.tb-vertr-summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.tb-vertr-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
+.tb-vertr-fenster{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche-hoch)}
+.tb-vertr-meldung{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-vertr-luecke{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.45;color:var(--st-gefahr);overflow-wrap:break-word}
+.tb-vertr-form{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche-hoch)}
+.tb-vertr-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte);cursor:pointer}
+.tb-vertr-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
+.tb-vertr-alarm{border-color:color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche))}
+.tb-vertr-alarm>.tb-kachel-wert{color:var(--st-gefahr)}
+.tb-vertr-hinweise{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0;list-style:none}
+.tb-vertr-hinweis{padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--st-warn-fl);color:var(--tinte);font-size:var(--fs-sm);line-height:1.45;overflow-wrap:break-word}
+.tb-vertr-hinweis--alarm{border-inline-start-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:650}
+.tb-matrix td.tb-vertr-zelle--gehalten{background:var(--flaeche);color:var(--tinte);font-weight:500}
+.tb-matrix td.tb-vertr-zelle--vertreten{background:var(--st-info-fl);color:var(--st-info)}
+.tb-matrix td.tb-vertr-zelle--ungedeckt{background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:700}
+.tb-matrix td.tb-vertr-last{background:var(--flaeche);color:var(--tinte)}
+.tb-matrix td.tb-vertr-last--hoch{background:var(--st-warn-fl);color:var(--st-warn);font-weight:700}
+.tb-vertr-plan :is(th,td){white-space:nowrap}
+@media(max-width:640px){
+  .tb-vertr,.tb-vertr-plan{padding:var(--sp-3)}
+  .tb-vertr-block,.tb-vertr-form{padding:var(--sp-3)}
+}
+
 /* — 18 · Datenschutz (A+2, fiche TB.2 FICHE 2) : la carte Art. 13, « Meine Daten », « Schwärzen » (posée AVANT 17, que A12 garde la dernière) — */
 .tb-datenschutz,.tb-meine-daten{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-meine-daten{border-inline-start-color:var(--linie-stark)}
@@ -551,46 +593,6 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-schnell-aktion>:is(.tb-knopf,.tb-knopf-prim),.tb-geplant-aktion>.tb-knopf{flex:1 1 auto}
   /* le clavier du téléphone : tant qu'un champ du jour a le focus, la barre reprend sa place (statique) */
   .tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within){position:static}
-}
-
-/* — 18 · La Vertretung (D3, clé tagesbericht:vertretung) : « Meine Vertretung » et le Vertretungsplan de la GF.
-   « Funktion zu vertreten » en couleur d'information (--st-info), jamais une couleur de statut d'absence ;
-   « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Section placée AVANT la 17, qui reste la dernière. — */
-.tb-vertr,.tb-vertr-plan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
-.tb-vertr-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--tinte)}
-.tb-vertr-untertitel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
-.tb-vertr-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.tb-vertr-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-info) 30%,var(--flaeche));border-inline-start:4px solid var(--st-info);border-radius:var(--r-m);background:var(--st-info-fl);color:var(--tinte)}
-.tb-vertr-block-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--st-info);overflow-wrap:break-word}
-.tb-vertr-text{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
-.tb-vertr-themen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0 0 0 var(--sp-4);font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
-.tb-vertr-uebergabe{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border-inline-start:3px solid var(--akzent);border-radius:0 10px 10px 0;background:var(--flaeche);color:var(--tinte)}
-.tb-vertr-von{margin:0;font-size:var(--fs-xs);font-weight:650;color:var(--akzent-tx)}
-.tb-vertr-notiz{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
-.tb-vertr-nichtdran{min-width:0;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
-.tb-vertr-nichtdran>.tb-hinweis{padding:0 var(--sp-4) var(--sp-3)}
-.tb-vertr-summary{display:flex;align-items:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);cursor:pointer;overflow-wrap:break-word}
-.tb-vertr-summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
-.tb-vertr-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
-.tb-vertr-fenster{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche-hoch)}
-.tb-vertr-luecke{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.45;color:var(--st-gefahr);overflow-wrap:break-word}
-.tb-vertr-form{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche-hoch)}
-.tb-vertr-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte);cursor:pointer}
-.tb-vertr-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
-.tb-vertr-alarm{border-color:color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche))}
-.tb-vertr-alarm>.tb-kachel-wert{color:var(--st-gefahr)}
-.tb-vertr-hinweise{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0;list-style:none}
-.tb-vertr-hinweis{padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--st-warn-fl);color:var(--tinte);font-size:var(--fs-sm);line-height:1.45;overflow-wrap:break-word}
-.tb-vertr-hinweis--alarm{border-inline-start-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:650}
-.tb-matrix td.tb-vertr-zelle--gehalten{background:var(--flaeche);color:var(--tinte);font-weight:500}
-.tb-matrix td.tb-vertr-zelle--vertreten{background:var(--st-info-fl);color:var(--st-info)}
-.tb-matrix td.tb-vertr-zelle--ungedeckt{background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:700}
-.tb-matrix td.tb-vertr-last{background:var(--flaeche);color:var(--tinte)}
-.tb-matrix td.tb-vertr-last--hoch{background:var(--st-warn-fl);color:var(--st-warn);font-weight:700}
-.tb-vertr-plan :is(th,td){white-space:nowrap}
-@media(max-width:640px){
-  .tb-vertr,.tb-vertr-plan{padding:var(--sp-3)}
-  .tb-vertr-block,.tb-vertr-form{padding:var(--sp-3)}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */
