@@ -111,6 +111,12 @@ describe("② les refus : { fehler, code }", () => {
     expect(await repo.tagSchreiben({ datum: "2026-11-23", tag: {}, version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
   });
 
+  it("FIX6 : PT409 (version dépassée, HTTP 409, jamais rejoué par PostgREST) = le même conflit que 40001 pour les écrans", async () => {
+    antwort({ data: null, error: { code: "PT409", message: KONFLIKT } });
+    expect(await repo.tagSchreiben({ datum: "2026-11-23", tag: {}, version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+    expect(fehlerAus({ code: "PT409", message: "" })).toEqual({ fehler: KONFLIKT, code: "40001" });
+  });
+
   it("42501 : le message du serveur ; un texte technique anglais devient générique", async () => {
     antwort({ data: null, error: { code: "42501", message: "Tagesbericht ist ausgeschaltet" } });
     expect(await repo.lesen({ von: "2026-11-01", bis: "2026-11-30" })).toEqual({ fehler: "Tagesbericht ist ausgeschaltet", code: "42501" });

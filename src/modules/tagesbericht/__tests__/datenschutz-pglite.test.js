@@ -93,7 +93,7 @@ const zaehler = async () => ({
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE] });
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql"] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

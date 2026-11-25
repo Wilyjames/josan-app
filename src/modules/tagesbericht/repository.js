@@ -71,7 +71,10 @@ export function _bancClientSetzen(c) { bancClient = c || null; }
 /** Un refus du serveur (ou une chute du réseau) → `{ fehler, code }`. */
 export function fehlerAus(error, generisch = GELESEN_NICHT) {
   if (istNetzAusfall(error)) return { fehler: OHNE_NETZ_TEXT, code: (error && error.code) || null, ohneNetz: true };
-  const code = error && error.code != null && String(error.code) !== "" ? String(error.code) : null;
+  const roh0 = error && error.code != null && String(error.code) !== "" ? String(error.code) : null;
+  // FIX6 (20261125120000) : le serveur dit « version dépassée » par PT409 (HTTP 409, jamais rejoué), plus par 40001
+  // (PostgREST 14 rejoue 40001 sans fin, cf. 20261021225500). Pour les écrans, c'est le même conflit (KONFLIKT_CODE).
+  const code = roh0 === "PT409" ? KONFLIKT_CODE : roh0;
   const roh = error && typeof error.message === "string" ? error.message.trim() : "";
   const lesbar = roh && !TECHNIK.test(roh) ? roh : "";
   if (code === KONFLIKT_CODE) return { fehler: lesbar || KONFLIKT_TEXT, code };

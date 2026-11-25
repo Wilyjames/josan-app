@@ -389,6 +389,9 @@
       "spalte:tagesbericht_loeschprotokoll.stichtag",
       "spalte:tagesbericht_loeschprotokoll.zahlen",
       "tabelle:tagesbericht_loeschprotokoll"
+    ],
+    "20261125120000": [
+      "koerper:tagesbericht_tag_schreiben(p_datum date, p_tag jsonb, p_version integer)"
     ]
   },
   "jamais": {
