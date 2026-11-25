@@ -134,7 +134,7 @@ const meldung = async (p) => { try { await p; return "ok"; } catch (e) { return 
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG, MIG_AUSKUNFT] });
+  db = await weltAufbauen({ ohne: [MIG, MIG_AUSKUNFT, "20261125350000_tagesbericht_auskunft_vorschlag.sql"] });   // F2-Auskunft (350000 exige F2 : garde P0001) : hors de ce monde (R-a de M3)
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
