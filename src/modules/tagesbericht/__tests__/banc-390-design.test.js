@@ -132,3 +132,19 @@ describe("④ Ziele : un seul cadre", () => {
     expect(quelle("ZieleTeam.jsx").match(/<details className="tb-ziel-form"[^>]*>\s*<summary className="tb-knopf">/g) || []).toHaveLength(2);
   });
 });
+
+describe("⑧ la Hindernis-Tafel : la 1re colonne a un plancher", () => {
+  for (const { thema, design, n } of FAELLE) {
+    it(`[${n}] en-tête et lignes : min-width 7,5 rem au téléphone et au PC`, () => {
+      for (const breite of [360, 390, 1500]) {
+        for (const pile of [[el("thead"), el("tr"), el("th", [], { scope: "col" }, ["first-child"])], [el("tbody"), el("tr"), el("th", [], { scope: "row" }, ["first-child"])]]) {
+          const m = R.rechnen(PILE(thema, design, el("div", ["tb-ziel-tafel"]), el("table"), ...pile), { breite, thema });
+          expect(w(m, "min-width"), "@" + breite).toBe("7.5rem");
+        }
+        // les autres colonnes ne prennent pas ce plancher
+        const zelle = R.rechnen(PILE(thema, design, el("div", ["tb-ziel-tafel"]), el("table"), el("tbody"), el("tr"), el("td", ["tb-ziel-zelle"])), { breite, thema });
+        expect(w(zelle, "min-width")).toBeUndefined();
+      }
+    });
+  }
+});

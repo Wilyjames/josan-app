@@ -609,6 +609,9 @@ textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
 .tb-ziel-tafel :is(th,td){padding:var(--sp-1) var(--sp-2);border-bottom:1px solid var(--linie);text-align:start;vertical-align:top;color:var(--tinte)}
 .tb-ziel-tafel thead th{font-size:var(--fs-xs);font-weight:650;color:var(--tx-body)}
 .tb-ziel-zelle{white-space:nowrap}
+/* banc 390 : la 1re colonne de la Hindernis-Tafel a un plancher (comme la colonne Person de MonatsMatrix) — au téléphone
+   les noms de fonction ne se coupent plus en syllabes ; le tableau défile dans son cadre */
+.tb-ziel-tafel tr>:first-child{min-width:7.5rem}
 .tb-ziel-zelle>.tb-knopf{padding:var(--sp-1) var(--sp-3);font-variant-numeric:tabular-nums}
 .tb-ziel-wiederkehrend{display:inline-flex;align-items:center;margin-inline-start:var(--sp-1);padding:2px 8px;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-radius:999px;background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche));color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
 .tb-ziel-auszuege{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche)}
