@@ -277,6 +277,18 @@ describe("⑤ la porte (repository.js)", () => {
     ]);
     expect(r.berichte.map((x) => x.profil_id)).toEqual(["p-a", "p-b"]);
   });
+  it("hors démo, sans clé (42501 au tableau d'équipe) : quellen existe, ne lève pas, rend { fehler, code } et ne lit aucun rapport", async () => {
+    expect(Z.demo).toBe(false);
+    for (const m of ["quellen", "lesen", "annehmen", "ablehnen"]) expect(typeof lernenRepository[m], m).toBe("function");
+    const gesehen = [];
+    _bancClientSetzen({ rpc: async (name, args) => { gesehen.push([name, args]); return { data: null, error: { code: "42501", message: "Tagesbericht ist ausgeschaltet" } }; } });
+    const r = await lernenRepository.quellen({ von: "2026-10-28", bis: HEUTE });
+    expect(r).toEqual({ fehler: "Tagesbericht ist ausgeschaltet", code: "42501" });
+    expect(gesehen.map((x) => x[0])).toEqual(["tagesbericht_team"]);
+    expect((await lernenRepository.lesen()).code).toBe("42501");
+    // sans argument non plus, elle ne lève pas
+    await expect(lernenRepository.quellen()).resolves.toMatchObject({ code: "42501" });
+  });
   it("la démo suit les règles : motif obligatoire, montant refusé, l'op « thema » du magasin, une décision ne revient pas", async () => {
     Z.demo = true;
     const vorher = demoTagesbericht().stammLesen();

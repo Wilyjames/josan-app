@@ -270,7 +270,9 @@ async function lernQuellenLesen({ von, bis } = {}) {
 /** G3 · la porte de l'apprentissage (la GF décide ; l'admin lit ; le serveur juge). */
 export const lernenRepository = Object.freeze({
   /** Les sources (équipe + rapports) des `von`–`bis`. → { berichte } */
-  quellen: lernQuellenLesen,
+  // méthode abrégée (et non `quellen: lernQuellenLesen`) : le banc de la maison interaktion.repository-methodes ne lit
+  // que les formes `nom(…) {`, `async nom(`, `nom: (`, `nom: async (` — une référence nue y passait pour un fantôme
+  quellen({ von, bis } = {}) { return lernQuellenLesen({ von, bis }); },
   /** Les décisions déjà prises. → { darf_entscheiden, entscheide:[{ funktion_id, schluessel, art, grund, thema_id, am, rolle }] } */
   lesen() {
     if (demoAktiv()) return demo(() => ({ darf_entscheiden: true, entscheide: demoEntscheide.map((e) => ({ ...e })) }));
