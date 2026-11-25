@@ -47,9 +47,9 @@ const LERNEN = "20261125230000_tagesbericht_lernen.sql";
 /** La VRAIE migration de D1 (cddb48b1ff), en fixture de banc — md5 épinglé ; M8.ctrl la remplace à l'intégration. */
 const D1_FIXTURE = path.join(FIX, "20261125200000_tagesbericht_vertretung.sql");
 const D1_MD5 = "9cb200f70358";
-/** La chaîne d'A+3 (TB.2 @2b088865ae), en fixtures : B, E et A+3, md5 épinglés (A+3 = b9758599b121, runbook ; E = dfb9b3b8765e,
+/** La chaîne d'A+3 (TB.2 @2b088865ae), en fixtures : B, E et A+3, md5 épinglés (A+3 = b9758599b121, runbook ; E = b37181f38df9,
  *  le fichier de tb2/int après la garde K14 — était 30f836685707 : intégration TB.2). */
-const KETTE_FIX = [["20261125220000_tagesbericht_dialog.sql", "13c71ade897f"], ["20261125240000_tagesbericht_ziele.sql", "dfb9b3b8765e"],
+const KETTE_FIX = [["20261125220000_tagesbericht_dialog.sql", "13c71ade897f"], ["20261125240000_tagesbericht_ziele.sql", "b37181f38df9"],
   ["20261125310000_tagesbericht_dsgvo_etapes.sql", "b9758599b121"]];
 const A3 = path.join(FIX, "20261125310000_tagesbericht_dsgvo_etapes.sql");
 const fixSpielen = async (f) => {

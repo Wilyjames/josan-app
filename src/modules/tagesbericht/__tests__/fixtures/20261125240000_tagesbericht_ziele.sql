@@ -779,8 +779,9 @@ grant execute on function public.tagesbericht_zielbezug_schreiben(date, jsonb) t
 -- Les jauges de la leitung : PAR FONCTION, agrégées ici. Seuil : moins de 2 auteurs distincts sur une fonction
 -- dans la période → ses comptes sont retirés (klein : null), seulement versés au total d'équipe. Correctif E : de
 -- même une case fonction × Art de moins de 2 auteurs est tue (absente de la Tafel, comme une case vide), ses jours
--- versés à la part cachée du total d'équipe (tu si une seule personne derrière), ses extraits refusés. Ne rend jamais
--- profil_id, ni un nombre d'auteurs, ni un Entwicklungsziel.
+-- versés à la part cachée du total d'équipe (comptée SANS elle si une seule personne derrière, k97p cl36), ses extraits
+-- refusés, et « zuletzt » d'un Funktionsziel ne la cite pas (k97p cl36). Ne rend jamais profil_id, ni un nombre
+-- d'auteurs, ni un Entwicklungsziel.
 create or replace function public.tagesbericht_ziele_jauge(p_von date, p_bis date)
 returns jsonb
 language plpgsql
@@ -839,6 +840,8 @@ begin
                   'letzte_hindernisse', case when k.klein then '[]'::jsonb
                                     else coalesce((select jsonb_agg(y.art order by y.datum desc, y.art)
                                                      from (select e.hindernis_art art, e.datum from e
+                                                             -- k97p cl36 (R1) : seule une case VISIBLE se cite ; une case tue se tait ici aussi
+                                                             join zelle zz on zz.funktion_id = e.funktion_id and zz.art = e.hindernis_art and not zz.klein
                                                             where e.ziel_id = fz.id and e.hindernis_art is not null
                                                             order by e.datum desc, e.hindernis_art limit 3) y), '[]'::jsonb) end)
                   order by fz.funktion_id, fz.id)
@@ -857,16 +860,25 @@ begin
                            'wiederkehrend', null)
                     from klein k where k.klein
                      and (k.archiviert_am is null or exists (select 1 from e where e.funktion_id = k.funktion_id))) q), '[]'::jsonb),
-      -- R2 : le total d'équipe est TU (null) quand la part klein qui y entre vient d'UNE seule personne : total − somme
-      -- des cases visibles ne rend plus jamais le compte d'une personne seule. 0 ou ≥ 2 personnes klein : rendu.
+      -- R2 : quand la part cachée qui entre dans un total d'équipe vient d'UNE seule personne, le total est compté SANS
+      -- cette part (k97p cl36 : plus de null, dont la seule présence disait « une personne cachée a signalé cette Art »),
+      -- et l'Art est OMISE si ce compte vaut 0 : la réponse est celle d'un monde sans cette personne. 0 ou ≥ 2 personnes
+      -- cachées : la part cachée entre au total (k = 2). Total − cases visibles ne rend jamais le compte d'une personne seule.
       'team', jsonb_build_object(
-                'n_bezuege', case when (select count(distinct kp.profil_id) from kp where kp.ziel_id in (select fz.id from fz)) = 1 then null
-                                  else (select count(*) from e where e.ziel_id in (select fz.id from fz))::int end,
+                'n_bezuege', (select count(*) from e left join klein k on k.funktion_id = e.funktion_id
+                               where e.ziel_id in (select fz.id from fz)
+                                 and not (coalesce(k.klein, false)
+                                          and (select count(distinct kp.profil_id) from kp where kp.ziel_id in (select fz.id from fz)) = 1))::int,
                 'hindernis_tage', coalesce((select jsonb_object_agg(a.art, a.n) from (
                     select e.hindernis_art art,
-                           case when (select count(distinct kh.profil_id) from kh where kh.hindernis_art = e.hindernis_art) = 1 then null
-                                else count(distinct e.datum)::int end n
-                      from e where e.hindernis_art is not null group by 1) a), '{}'::jsonb))
+                           count(distinct e.datum) filter (where kh1.art is null
+                                                            or not (coalesce(k.klein, false) or coalesce(z.klein, false)))::int n
+                      from e
+                      left join klein k on k.funktion_id = e.funktion_id
+                      left join zelle z on z.funktion_id = e.funktion_id and z.art = e.hindernis_art
+                      left join (select kh.hindernis_art art from kh group by 1 having count(distinct kh.profil_id) = 1) kh1
+                             on kh1.art = e.hindernis_art
+                     where e.hindernis_art is not null group by 1) a where a.n > 0), '{}'::jsonb))
     ));
 end;
 $$;

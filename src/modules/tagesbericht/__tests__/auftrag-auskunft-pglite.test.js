@@ -30,9 +30,9 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
   "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
   "20261125120000_tagesbericht_kein_40001.sql"];
 const LERNEN = "20261125230000_tagesbericht_lernen.sql";
-/** La vraie chaîne, en fixtures, md5 épinglés : D1 (9cb200f70358), B, E (dfb9b3b8765e, garde K14 : intégration TB.2), A+3 (b9758599b121), D4 r1b (54c673115e4d). */
+/** La vraie chaîne, en fixtures, md5 épinglés : D1 (9cb200f70358), B, E (b37181f38df9, garde K14 : intégration TB.2), A+3 (b9758599b121), D4 r1b (54c673115e4d). */
 const KETTE = [["20261125200000_tagesbericht_vertretung.sql", "9cb200f70358"], ["20261125220000_tagesbericht_dialog.sql", "13c71ade897f"],
-  ["20261125240000_tagesbericht_ziele.sql", "dfb9b3b8765e"], ["20261125310000_tagesbericht_dsgvo_etapes.sql", "b9758599b121"],
+  ["20261125240000_tagesbericht_ziele.sql", "b37181f38df9"], ["20261125310000_tagesbericht_dsgvo_etapes.sql", "b9758599b121"],
   ["20261125320000_tagesbericht_uebergabe.sql", "54c673115e4d"]];
 const D4 = path.join(FIX, KETTE[4][0]);
 
