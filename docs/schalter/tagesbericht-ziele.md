@@ -41,11 +41,10 @@ Konzept v7 §4 „E“ (vom Inhaber angenommen), Achse T4; Entscheid §0 Q4 des 
 - `src/modules/tagesbericht/__tests__/ziele-pglite.test.js` — ⓪ ohne Migration / ohne Schlüssel / ohne Modul, ① anon / Mitarbeiter / inaktiv 42501, ② Funktionsziel (Quartal, Positivliste der Schlüssel, alles oder nichts, Version), ③ Entwicklungsziel (Lesen, Stand nur die Person, kein Ergebnis), ④ Abschluss, ⑤ Messpunkt, ⑥ Zielbezug (Fehlerfälle, Vertretung, Version des Tages unverändert, Stufe A unverändert), ⑦ Jauge (keine Kennung, Schwelle, wiederkehrend), ⑧ Auszüge, ⑨ Brandmauer, ⑩ Rechte / RLS, ⑪ Hin / Rück / Wieder-hin.
 - `src/modules/tagesbericht/__tests__/ziele-ansichten.test.jsx` — Logik, Demo, Pforte, AUS = gestern, AN.
 
-## Datenschutz (R1, Migration `20261126020000_tagesbericht_dsgvo_be`)
+## Datenschutz (R1 → Los A+3 „DSGVO der Etappen“, Migration `20261125310000_tagesbericht_dsgvo_etapes`, eigenes Los)
 
-- Auskunft (Art. 15/20): `tagesbericht_auskunft(jahr)` gibt zusätzlich die eigenen Entwicklungsziele (mit Stand, Notiz und Verlauf), die eigenen Bezüge und Hindernis-Arten und die selbst erfassten Messpunkte zurück.
-- Schwärzen (Art. 17): `tagesbericht_dsgvo_schwaerzen` — Titel/Beschreibung/Stand-Notiz eines Entwicklungsziels, Notiz eines Messpunkts; der Hindernis-Text über das bestehende Schwärzen von „Zielbezug“ (die Art fällt mit).
-- Aufbewahrung (Q5): `tagesbericht_aufbewahrung_purgen` löscht zusätzlich Messpunkte (Datum) und Entwicklungsziele (Ende des Zeitraums) eines abgelaufenen Jahres (geschlossene Liste, gleiche Frist).
+- Auskunft (Art. 15/20), Schwärzen (Art. 17) und Aufbewahrung (Q5) der Ziele-Daten (Entwicklungsziele mit Stand und Notiz, Bezüge, Hindernis-Arten, Messpunkt-Notizen) kommen mit A+3; bis dahin bleibt `tagesbericht:ziele` AUS.
+- Schon hier (R2): wird der Hindernis-Text geleert oder über das bestehende Schwärzen von „Zielbezug“ entfernt, fällt die Art mit (Trigger).
 
 ## Vor dem Einschalten
 

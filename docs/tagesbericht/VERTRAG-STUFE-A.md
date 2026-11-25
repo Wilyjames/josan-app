@@ -200,7 +200,7 @@ Rejeu : un `p_client_id` (8–80 `[A-Za-z0-9_:.-]`) déjà écrit par le même a
 ```
 Dialog = { profil_id, rolle: "selbst"|"leitung"|"admin", darf_schreiben, heute,
   nachrichten: [{ id, datum, thema_id|null, art: "rueckmeldung"|"antwort"|"stellungnahme"|"anliegen", von_name, eigen,
-                  text|null, zitat_feld|null, erstellt_am, korrigiert, zurueckgezogen, korrigierbar_bis }],
+                  text|null, zitat_feld|null, erstellt_am, korrigiert, zurueckgezogen, geschwaerzt, korrigierbar_bis }],   // A+3 : retiré ou schwärzé → text null ; en base, la marque seule
   gelesen: { "YYYY-MM-DD": ts }, gegenseite_gelesen: { "YYYY-MM-DD": ts },
   punkte: [{ id, datum, thema_id|null, dringend, gesetzt_am, status: "offen"|"erledigt"|"zurueckgezogen", erledigt_am, ohne_antwort }],
   weitergaben: { gegeben:  [{ id, thema_id, titel, datum, an, an_name, notiz, status, verfallen }],
