@@ -8,6 +8,9 @@
 //  ouverture neuve.
 //  bandMelden={false} : la vue lue ne ré-annonce pas la bande du Ressort
 //  (TagesberichteTeam l'a déjà annoncée).
+//  TB.2 (24.11) : le lecteur ne pose PAS d'en-tête à lui (nom, monogramme, « Nur lesen ») :
+//  MeinTagesbericht nurLesen porte déjà le nom (nameAnzeige) et « Nur lesen » dans son tb-kopf,
+//  avec les onglets de vue. Il ne garde que « ‹ Andere Person ».
 //  Contrôlé par le parent (profil + onWahl) ; seul, il garde son choix.
 // ============================================================
 import { useState } from "react";
@@ -42,11 +45,10 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
     const name = personAnzeige(gewaehlt, namen);
     return (
       <section className="tb-tag" aria-label={tt("Tagesbericht lesen")} data-anker="tagesbericht.leser">
+        {/* TB.2 : UN seul en-tête — celui de MeinTagesbericht (nameAnzeige + « Nur lesen » + Jahr/Monat/KW/Tag).
+            Ici, seulement le retour au choix, que la vue lue n'offre pas. */}
         <div className="tb-werkzeug">
-          <button type="button" className="tb-knopf" onClick={() => waehlen(null)}>{tt("‹ Andere Person")}</button>
-          <span className={`tb-monogramm ${farbKlasse(gewaehlt)}`.trim()} aria-hidden="true">{monogramm(name)}</span>
-          <span className="tb-person-name">{name}</span>
-          <span className="tb-hinweis">{tt("Nur lesen")}</span>
+          <button type="button" className="tb-knopf" data-anker="tagesbericht.leser.andere" onClick={() => waehlen(null)}>{tt("‹ Andere Person")}</button>
         </div>
         <MeinTagesbericht key={`${aktiv}|${datum || ""}|${ansicht || ""}`} profil={aktiv} nurLesen
           nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />

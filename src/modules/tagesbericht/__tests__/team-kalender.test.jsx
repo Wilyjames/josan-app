@@ -418,6 +418,23 @@ describe("TeamKalender — lignes, colonnes, classes, clic", () => {
 });
 
 // ===========================================================================
+describe("TB.2 — Lesen : un seul en-tête (celui de MeinTagesbericht)", () => {
+  it("une personne ouverte : ni nom, ni monogramme, ni « Nur lesen » dans le lecteur ; le nom va à MeinTagesbericht ; « ‹ Andere Person » reste", () => {
+    const wahl = vi.fn();
+    const b = rendern(PersonLeser, { profil: "p-a", personen: TEAM.personen, namen: { "p-a": "Anna Arndt" }, onWahl: wahl });
+    const eigen = b.filter((e) => e.type !== MeinTagesbericht);
+    expect(eigen.some((e) => ["tb-person-name", "tb-kopf", "tb-kopf-titel", "tb-kopf-unter"].includes(e.props.className))).toBe(false);
+    expect(eigen.some((e) => String(e.props.className || "").startsWith("tb-monogramm"))).toBe(false);
+    expect(eigen.some((e) => typeof e.props.children === "string" && /Nur lesen|Anna Arndt/.test(e.props.children))).toBe(false);
+    expect(vom(b, MeinTagesbericht).props).toMatchObject({ nameAnzeige: "Anna Arndt", nurLesen: true, bandMelden: false });
+    const zurueck = b.find((e) => e.props["data-anker"] === "tagesbericht.leser.andere");
+    expect(text(zurueck)).toBe("‹ Andere Person");
+    zurueck.props.onClick();
+    expect(wahl).toHaveBeenCalledWith(null);
+  });
+});
+
+// ===========================================================================
 describe("PersonLeser — choix, puis MeinTagesbericht en lecture seule", () => {
   it("sans personne : une carte par personne ; un clic choisit", () => {
     const wahl = vi.fn();
