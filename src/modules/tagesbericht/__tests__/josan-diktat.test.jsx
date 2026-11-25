@@ -573,6 +573,26 @@ describe("④ comportement (miniHooks)", async () => {
     expect(finden(await rendern(g, R, 2), "data-anker", "tagesbericht.diktat")).toEqual([]);
   });
 
+  it("TB-3 · « Diktieren » : bouton-icône compact au téléphone — le micro de la maison (AudioIcon « mikro »), aria-hidden ; nom accessible et title gardés ; le mot reste pour le PC", async () => {
+    const { Rek } = moteur(); umgebung({ rek: Rek }); k2(DIKTAT);
+    const e = el();
+    await geste(e);
+    const b = await rendern(e, R, 2);
+    const mikros = alle(b, (n) => n.type === "button" && String(n.props.className || "").split(" ").includes("tb-diktat-knopf--mikro"));
+    expect(mikros, "un micro compact sous chacun des 6 champs").toHaveLength(6);
+    for (const k of mikros) {
+      expect(String(k.props["aria-label"])).toMatch(/^Diktieren: /);
+      expect(k.props.title).toBe("Diktieren");
+      const ic = alle(k, (n) => n.props && n.props.className === "tb-diktat-ic");
+      expect(ic).toHaveLength(1);
+      expect(ic[0].props["aria-hidden"]).toBe("true");
+      const svg = alle(ic[0], (n) => n.type === "svg");
+      expect(svg, "le pictogramme existant, pas une ressource neuve").toHaveLength(1);
+      expect(svg[0].props.className).toBe("dta-ic");
+      expect(svg[0].props.stroke).toBe("currentColor");
+      expect(text(alle(k, (n) => n.props && n.props.className === "tb-diktat-wort")[0])).toBe("Diktieren");
+    }
+  });
   it("pas de micro sans accord : « Diktieren » montre l'accord, aucun moteur créé ; « Abbrechen » ne garde rien", async () => {
     const { Rek, instanzen } = moteur();
     const { ls } = umgebung({ rek: Rek }); k2(DIKTAT);

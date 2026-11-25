@@ -744,6 +744,14 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-diktat-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
 .tb-diktat-knopf,.tb-diktat .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
 .tb-diktat-vorlaeufig{margin:0;font-size:var(--fs-sm);font-style:italic;line-height:1.5;color:var(--tx-muted);overflow-wrap:break-word}
+/* TB-3 (décision TB.2 n° 5) : « Diktieren » — au PC le mot seul (l'icône masquée) ; au téléphone un bouton-icône compact de
+   44 × 44 (jusqu'à 9 micros par jour : plus de pleine largeur), le nom reste l'aria-label, le title le dit au survol. */
+.tb-diktat-ic{display:none}
+@media(max-width:639.98px){
+  .tb-diktat .tb-werkzeug>.tb-diktat-knopf--mikro{flex:0 0 auto;width:var(--tap);height:var(--tap);padding:0;justify-content:center}
+  .tb-diktat-knopf--mikro>.tb-diktat-ic{display:inline-flex}
+  .tb-diktat-knopf--mikro>.tb-diktat-wort{display:none}
+}
 @media(max-width:639.98px){
   .tb-josan{padding:var(--sp-3)}
   .tb-josan-aktion,.tb-josan-aktion>.tb-knopf{flex:1 1 auto}

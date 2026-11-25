@@ -538,6 +538,30 @@ describe("⑤ le téléphone d'abord : 44 px, le cadre qui défile, le mouvement
     expect(f.get("border").wert).toBe("1px solid var(--linie-stark)");
     expect(voir.length).toBe(12);
   });
+  it("TB-3 · « Diktieren » : au téléphone un bouton-icône 44 × 44 (plus de pleine largeur), au PC le mot seul ; clair et sombre", () => {
+    for (const thema of ["hell", "dunkel"]) {
+      const knopf = (breite) => R.rechnen(PILE(thema, el("div", "tb-diktat"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-diktat-knopf", "tb-diktat-knopf--mikro")), { breite, thema });
+      const kind = (breite, k) => R.rechnen(PILE(thema, el("div", "tb-diktat"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-diktat-knopf", "tb-diktat-knopf--mikro"), el("span", k)), { breite, thema });
+      const w = (m, p) => (m.get(p) || {}).wert;
+      for (const breite of [360, 390]) {
+        const m = knopf(breite);
+        expect(w(m, "flex"), thema + " @" + breite).toBe("0 0 auto");
+        for (const p of ["width", "height", "min-width", "min-height"]) expect(w(m, p), p + " @" + breite).toBe("var(--tap)");
+        expect(w(kind(breite, "tb-diktat-wort"), "display"), "le mot se tait @" + breite).toBe("none");
+        expect(w(kind(breite, "tb-diktat-ic"), "display"), "l'icône se montre @" + breite).toBe("inline-flex");
+      }
+    }
+    // PC : le résolveur ne lit pas « 639.98px » (il applique la règle partout) ; la feuille dit donc elle-même que tout ce qui
+    // touche le bouton compact et le mot vit sous @media(max-width:639.98px), et que l'icône est masquée hors de ce bloc.
+    const regeln = [];
+    postcss.parse(TAGESBERICHT_CSS).walkRules((r) => { if (/tb-diktat-(knopf--mikro|wort|ic)\b/.test(r.selector)) regeln.push(r); });
+    expect(regeln.length).toBe(4);
+    for (const r of regeln) {
+      const media = r.parent && r.parent.type === "atrule" ? r.parent.name + " " + r.parent.params : "racine";
+      if (r.selector === ".tb-diktat-ic") { expect(media).toBe("racine"); expect(r.toString()).toContain("display:none"); }
+      else expect(media, r.selector).toBe("media (max-width:639.98px)");
+    }
+  });
   it("A6 : tb-matrix-zelle sur un <button> est remise à zéro, la chaleur garde son fond, le focus reste", () => {
     const nu = R.rechnen(PILE("hell", el("div", "tb-matrix"), el("div", "tb-matrix-zeile"), el("button", "tb-matrix-zelle")), { breite: 375 });
     expect(nu.get("background").wert).toBe("transparent");
