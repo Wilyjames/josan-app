@@ -82,3 +82,9 @@ Réponse : « Oui »
 
 - **25.11 ~07:35Z, ordre direct à M8, répété deux fois :** « ne me pose plus de question… ne t'arrête plus à cause d'une question ». **Règle pour M8 dès maintenant :** M8 tranche seul selon sa recommandation, trace la décision au registre et continue. Il ne pose plus de QCM au propriétaire. Restent hors de cette règle les garde-fous écrits (staging avant prod, lecture seule en prod pour les sondes, pas de DELETE, pas de force-push) : s'ils refusent, M8 le dit sans contourner.
 - **25.11 ~07:10–07:38Z :** reprise du classeur Tagesbericht (choix « Reprise du classeur Excel »), deux feuilles rapprochées de deux comptes LN-Manager selon le premier choix, compte Büro neuf en Verwaltung pour la personne sans compte, fonctions nommées d'après les tâches.
+- **25.11 08:56Z, décisions M8 sans question (règle 07:35Z) :**
+  - travail de M3 : suite complète t1–3 et relecture de l'intégration D ;
+  - 20261125340000 réservé pour l'auskunft G1 ;
+  - jeton Bestaetigen.jsx accordé à M8.tb2 (contraste) ;
+  - extension de la purge A+3 à 12 tables admise dans 1065p, seulement si toutes sont tagesbericht_* en liste fermée, aux mêmes conditions que A+1b ;
+  - R6 de C (règle des remplaçants avec vertretung AUS) acceptée.
