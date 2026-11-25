@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTagPlus, heuteIso } from "../../../lib/dates.js";
-import { DIALOG_VORAUS_TAGE, WEITERGABE_STATUS } from "../konstanten.js";
+import { DIALOG_PUNKT_ZURUECK_TAGE, DIALOG_VORAUS_TAGE, WEITERGABE_STATUS } from "../konstanten.js";
 import { fadenVon, offenerPunkt, weitergabeBloecke, weitergabeZustand, ungelesenAmTag } from "../logic.js";
 import { useDialog, useDialogAktion } from "../hooks.js";
 import { dialogRepository } from "../dialogRepository.js";
@@ -29,6 +29,8 @@ import { BrauchtGf, Weitergeben } from "./DialogGesten.jsx";
 
 const fehlerAus = (r) => (r && typeof r === "object" && typeof r.fehler === "string" ? r.fehler : null);
 /** Écrire dans un fil ce jour-là : la GF jusqu'à aujourd'hui, la personne jusqu'à +14 (comme le serveur). */
+/** « Braucht GF » : de −30 à +14 jours, comme le serveur (k97p n° 9 : sous une tâche aussi). */
+const punktErlaubt = (datum, heute) => datum >= berlinTagPlus(heute, -DIALOG_PUNKT_ZURUECK_TAGE) && datum <= berlinTagPlus(heute, DIALOG_VORAUS_TAGE);
 const darfAmTag = (dialog, datum, heute) => !!dialog && dialog.darf_schreiben !== false
   && datum <= (dialog.rolle === "leitung" ? heute : berlinTagPlus(heute, DIALOG_VORAUS_TAGE));
 
@@ -61,7 +63,7 @@ function DialogThema({ dialog, datum, thema, weitergabe, kollegen, heute, aktion
             onKorrigieren={(id, text) => aktion("korrigieren", { id, text })}
             onZuruecknehmen={(id) => aktion("zuruecknehmen", { id })} />
           {rolle === "leitung" && punkt ? <PunktOhneAntwort punkt={punkt} aktion={aktion} /> : null}
-          {rolle === "selbst" ? <BrauchtGf datum={datum} thema={thema.id} punkt={punkt} aktion={aktion} idPraefix={"tb-dialog-" + datum} /> : null}
+          {rolle === "selbst" && (punkt || punktErlaubt(datum, heute)) ? <BrauchtGf datum={datum} thema={thema.id} punkt={punkt} aktion={aktion} idPraefix={"tb-dialog-" + datum} /> : null}
           {kannWeitergeben ? (
             <Weitergeben datum={datum} thema={thema.id} kollegen={kollegen} gegeben={dialog.weitergaben && dialog.weitergaben.gegeben}
               heute={heute} aktion={aktion} idPraefix={"tb-dialog-" + datum} />
@@ -134,7 +136,8 @@ export default function DialogTagRahmen({ profil = null, bericht, datum, nurLese
   // le fil du jour est lu (la personne, ou la GF) quand l'autre côté a écrit du neuf ; l'Admin : jamais
   useEffect(() => {
     if (!dialog || (rolle !== "selbst" && rolle !== "leitung")) return;
-    const schl = `${dialog.profil_id}|${datum}`;
+    // k97p n° 8 : la clé porte le nombre de messages du jour — un message arrivé jour ouvert le marque lu aussi
+    const schl = `${dialog.profil_id}|${datum}|${(dialog.nachrichten || []).filter((n) => n && n.datum === datum).length}`;
     if (gemerkt.current === schl || ungelesenAmTag(dialog, datum) === 0) return;
     gemerkt.current = schl;
     ausfuehren("gelesen", { profil, datum });

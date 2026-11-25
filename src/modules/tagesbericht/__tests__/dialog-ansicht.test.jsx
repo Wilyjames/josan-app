@@ -132,6 +132,19 @@ describe("② la personne (rolle selbst)", () => {
   });
 });
 
+describe("k97p n° 9 · « Braucht GF » sous une tâche : borné à −30 … +14 jours, comme le jour et le serveur", () => {
+  it("jour à −55 : le fil de la tâche s'ouvre, mais aucun « Braucht GF » ; jour d'aujourd'hui : présent", () => {
+    schalter(AN);
+    const F = "2026-10-01";
+    D.dialog = dialog("selbst", { nachrichten: [nachricht("n9", T.a, "antwort", "Notiz für später", { datum: F })], punkte: [] });
+    const h = html(<DialogTagRahmen bericht={D.bericht} datum={F} heute={HEUTE} />);
+    expect(h).toContain("Notiz für später");
+    expect(h).not.toContain("Braucht GF");
+    D.dialog = dialog("selbst", { nachrichten: [nachricht("n9", T.a, "antwort", "Notiz heute")], punkte: [] });
+    expect(html(<DialogTagRahmen bericht={D.bericht} datum={HEUTE} heute={HEUTE} />)).toContain("Braucht GF");
+  });
+});
+
 describe("③ la GF et l'Admin", () => {
   it("la GF : « Rückmeldung schreiben », la marque d'un point ouvert, « Erledigt ohne Antwort » ; ni Braucht GF à poser, ni Weitergeben, ni Annehmen", () => {
     D.dialog = dialog("leitung");

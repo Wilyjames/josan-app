@@ -195,7 +195,7 @@ Clé PROPRE, lue EN PLUS de `tagesbericht:modul` (`tagesbericht_dialog_konto()` 
 | `tagesbericht_weitergabe_entscheiden(p_id, p_ja)` | le collègue, jusqu'au jour même | `{ id, status }` |
 | `tagesbericht_weitergabe_zurueckziehen(p_id)` | le donneur, offre ouverte | `{ id, status }` |
 
-Rejeu : un `p_client_id` (8–80 `[A-Za-z0-9_:.-]`) déjà écrit par le même auteur rend la ligne telle quelle. Erreurs : 42501 (droit, clé), 22023 (message allemand à montrer).
+Rejeu : un `p_client_id` (8–80 `[A-Za-z0-9_:.-]`) déjà écrit par le même auteur rend la ligne telle quelle. Le préfixe `punkt:` est réservé au serveur (22023). La GF n'écrit une Rückmeldung que dans le rapport d'un compte bureau actif (22023 sinon). Les cloches réglées par le temps (offre « verfallen », « Braucht GF » d'un jour passé) sont retirées quand le lecteur marque un fil lu ou que la GF ouvre la liste (remarques k97p 3, 5, 6). Erreurs : 42501 (droit, clé), 22023 (message allemand à montrer).
 
 ```
 Dialog = { profil_id, rolle: "selbst"|"leitung"|"admin", darf_schreiben, heute,

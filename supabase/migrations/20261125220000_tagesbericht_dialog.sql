@@ -389,6 +389,34 @@ $$;
 revoke all on function public.tagesbericht_dialog_gf_nachfuehren(boolean) from public, anon, authenticated;
 grant execute on function public.tagesbericht_dialog_gf_nachfuehren(boolean) to service_role;
 
+-- (remarque k97p n° 3) Les cloches réglées par le temps, retirées chez le lecteur quand il ouvre le dialogue ou la liste :
+-- une offre de Weitergabe « verfallen » (non décidée, jour passé) ou déjà décidée / retirée ; la cloche « Braucht GF »
+-- d'un jour passé (celle d'aujourd'hui seule reste). Rien d'autre n'est touché.
+create or replace function public.tagesbericht_dialog_glocken_aufraeumen(p_uid uuid)
+returns void
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_heute date := public.tagesbericht_heute();
+begin
+  if p_uid is null or to_regclass('public.notifications') is null then return; end if;
+  perform set_config('josan.intern', 'on', true);
+  update public.notifications n set zurueckgezogen_am = now()
+   where n.empfaenger_id = p_uid and n.zurueckgezogen_am is null
+     and ((n.quelle_id like 'tb:wg:%' and exists (
+             select 1 from public.tagesbericht_weitergaben w
+              where n.quelle_id = 'tb:wg:' || w.id::text || ':konto:' || p_uid::text
+                and (w.status <> 'angeboten' or w.datum < v_heute)))
+          or (n.quelle_id like 'tb:gf:%' and n.quelle_id <> 'tb:gf:' || v_heute::text || ':konto:' || p_uid::text));
+  perform set_config('josan.intern', '', true);
+end;
+$$;
+revoke all on function public.tagesbericht_dialog_glocken_aufraeumen(uuid) from public, anon, authenticated;
+grant execute on function public.tagesbericht_dialog_glocken_aufraeumen(uuid) to service_role;
+
 -- Un message tel que l'écran le lit (un texte retiré n'est plus rendu).
 create or replace function public.tagesbericht_rueckmeldung_json(p_id uuid, p_ich uuid)
 returns jsonb
@@ -542,6 +570,10 @@ begin
     if not public.tagesbericht_dialog_gf(ich) then
       raise exception 'Keine Berechtigung — die Administration liest Rückmeldungen nur' using errcode = '42501';
     end if;
+    -- (k97p n° 5) seulement dans le rapport d'un compte bureau ACTIF (jamais un Mitarbeiter, un inactif, un inconnu)
+    if not exists (select 1 from public.profiles p where p.id = v_wer and p.role = 'disposition' and coalesce(p.aktiv, true)) then
+      raise exception 'Rückmeldung nur im Bericht eines aktiven Büro-Kontos' using errcode = '22023';
+    end if;
     v_art := 'rueckmeldung';
   else
     v_art := coalesce(nullif(btrim(coalesce(p_art, '')), ''), 'antwort');
@@ -549,8 +581,8 @@ begin
       raise exception 'Art ungültig (Antwort oder Stellungnahme)' using errcode = '22023';
     end if;
   end if;
-  if p_client_id is null or p_client_id !~ '^[A-Za-z0-9_:.-]{8,80}$' then
-    raise exception 'Kennung ungültig' using errcode = '22023';
+  if p_client_id is null or p_client_id !~ '^[A-Za-z0-9_:.-]{8,80}$' or p_client_id like 'punkt:%' then
+    raise exception 'Kennung ungültig' using errcode = '22023';   -- k97p n° 6 : « punkt: » est réservé au serveur (Anliegen)
   end if;
   -- rejeu : la même kennung du même auteur → la ligne telle quelle
   select r.id into v_id from public.tagesbericht_rueckmeldungen r where r.von = ich and r.client_id = p_client_id;
@@ -558,7 +590,10 @@ begin
 
   if p_datum is null or p_datum < date '2026-01-01'
      or p_datum > v_heute + (case when v_art = 'rueckmeldung' then 0 else 14 end) then
-    raise exception 'Rückmeldung nur zu einem vergangenen oder heutigen Tag' using errcode = '22023';
+    if v_art = 'rueckmeldung' then   -- k97p n° 5 : le message dit la borne de CET auteur
+      raise exception 'Rückmeldung nur zu einem vergangenen oder heutigen Tag' using errcode = '22023';
+    end if;
+    raise exception 'Antwort höchstens 14 Tage im Voraus' using errcode = '22023';
   end if;
   v_text := btrim(coalesce(p_text, ''));
   if length(v_text) = 0 or length(v_text) > 2000 then
@@ -727,6 +762,7 @@ begin
     update public.notifications n set gelesen_am = now()
      where n.empfaenger_id = ich and n.quelle_id = v_q and n.gelesen_am is null;
   end if;
+  perform public.tagesbericht_dialog_glocken_aufraeumen(ich);   -- k97p n° 3 : offres verfallen, « Braucht GF » d'hier
   return jsonb_build_object('gemerkt', true);
 end;
 $$;
@@ -870,7 +906,7 @@ grant execute on function public.tagesbericht_gf_punkt_erledigen(uuid, boolean) 
 create or replace function public.tagesbericht_gf_punkte_offen()
 returns jsonb
 language plpgsql
-stable
+volatile   -- k97p n° 3 : la GF qui ouvre la liste retire ses cloches « Braucht GF » des jours passés
 security definer
 set search_path = ''
 as $$
@@ -879,6 +915,9 @@ declare
 begin
   if v_konto <> 'leitung' then
     raise exception 'Keine Berechtigung — nur für die Leitung' using errcode = '42501';
+  end if;
+  if public.tagesbericht_dialog_gf(auth.uid()) then
+    perform public.tagesbericht_dialog_glocken_aufraeumen(auth.uid());
   end if;
   return jsonb_build_object(
     'heute', public.tagesbericht_heute(),

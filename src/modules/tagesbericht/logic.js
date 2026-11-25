@@ -496,7 +496,7 @@ export function weitergabeBloecke(dialog, datum, vorhandeneIds = []) {
 
 /** Un message se corrige par son auteur, non retiré, dans les DIALOG_KORREKTUR_MIN minutes (serveur : 15). */
 export function korrigierbar(n, jetzt) {
-  if (!n || n.eigen !== true || n.zurueckgezogen || !n.korrigierbar_bis) return false;
+  if (!n || n.eigen !== true || n.zurueckgezogen || n.geschwaerzt || !n.korrigierbar_bis) return false;
   const t = typeof jetzt === "number" ? jetzt : Date.parse(jetzt);
   const bis = Date.parse(n.korrigierbar_bis);
   return Number.isFinite(t) && Number.isFinite(bis) && t <= bis;

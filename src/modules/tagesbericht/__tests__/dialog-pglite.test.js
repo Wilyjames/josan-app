@@ -51,7 +51,7 @@ const HELFER = ["tagesbericht_dialog_an()", "tagesbericht_dialog_konto()", "tage
   "tagesbericht_dialog_vorname(uuid)", "tagesbericht_dialog_abwesend(uuid)", "tagesbericht_dialog_thema_im_bericht(uuid,date,uuid)",
   "tagesbericht_dialog_glocke(uuid,text,text,text,text,jsonb,text,boolean)", "tagesbericht_dialog_glocke_weg(text)",
   "tagesbericht_dialog_zahl_text(uuid,date,boolean)",
-  "tagesbericht_dialog_gf_nachfuehren(boolean)", "tagesbericht_rueckmeldung_json(uuid,uuid)"];
+  "tagesbericht_dialog_gf_nachfuehren(boolean)", "tagesbericht_rueckmeldung_json(uuid,uuid)", "tagesbericht_dialog_glocken_aufraeumen(uuid)"];
 const TABELLEN = ["tagesbericht_rueckmeldungen", "tagesbericht_faden_gelesen", "tagesbericht_gf_punkte", "tagesbericht_weitergaben"];
 
 const uid = (i) => `00000000-0000-4000-8000-0000112522${String(i).padStart(2, "0")}`;
@@ -569,6 +569,38 @@ describe("Tagesbericht · B1 · Dialog", () => {
     expect(code).not.toMatch(/lohn|urlaub_antr|abwesenheit|zeitbefund|stundenzettel/i);
     expect(code).not.toMatch(/to\s+anon\b/i);
     expect(code).not.toMatch(/tagesbericht_traeger_am/);
+  });
+
+  it("k97p n° 5 / 6 · refus · Rückmeldung dans le rapport d'un Mitarbeiter ou d'un inactif → 22023 ; kennung « punkt: » réservée → 22023 ; message de la borne +14 de la personne", async () => {
+    await schalter(AN);
+    const n = (await eins("select count(*)::int n from public.tagesbericht_rueckmeldungen")).n;
+    expect(await code(schreiben("gf", { profil: K.mia.sub, datum: "2026-11-17" })), "Mitarbeiter").toBe("22023");
+    expect(await code(schreiben("gf", { profil: K.ina.sub, datum: "2026-11-17" })), "inactif").toBe("22023");
+    expect(await code(schreiben("bea", { datum: "2026-11-17", kid: "punkt:00000000-0000" })), "punkt: réservé").toBe("22023");
+    const zukunft = await als("bea", () => q("select public.tagesbericht_rueckmeldung_schreiben(null, '2026-12-05', null, 'x', null, null, $1, false) r", [kennung()])).catch((e) => e);
+    expect(String(zukunft.message || zukunft)).toContain("14 Tage im Voraus");
+    expect((await eins("select count(*)::int n from public.tagesbericht_rueckmeldungen")).n, "rien écrit").toBe(n);
+  });
+
+  it("k97p n° 3 · cloches réglées par le temps : l'offre « verfallen » et la cloche « Braucht GF » d'hier sont retirées à la lecture", async () => {
+    await schalter(AN);
+    const wg = await anbieten("bea", { thema: T.ablage, datum: HEUTE, an: K.carl.sub });
+    const qWg = `tb:wg:${wg.id}:konto:${K.carl.sub}`;
+    expect((await glocke("carl", qWg)).zurueckgezogen_am).toBeNull();
+    const p = await punkt("dora", { datum: HEUTE });
+    const qGf = `tb:gf:${HEUTE}:konto:${K.gf.sub}`;
+    expect((await glocke("gf", qGf)).zurueckgezogen_am).toBeNull();
+    await heuteSetzen("2026-11-21");
+    try {
+      await gelesen("carl", K.carl.sub, "2026-11-21");
+      expect((await glocke("carl", qWg)).zurueckgezogen_am, "offre verfallen : cloche retirée").not.toBeNull();
+      await offen("gf");
+      expect((await glocke("gf", qGf)).zurueckgezogen_am, "« Braucht GF » d'hier : retirée").not.toBeNull();
+    } finally {
+      await heuteSetzen(HEUTE);
+      await punktZurueck("dora", p.id);
+      await wgZurueck("bea", wg.id).catch(() => null);
+    }
   });
 
   it("⑪ aller → retour (fonctions parties, themen_am = Stufe A, tables et lignes gardées, la base marche) → re-aller", async () => {

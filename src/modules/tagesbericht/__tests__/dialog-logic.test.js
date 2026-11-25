@@ -191,3 +191,12 @@ describe("④ non-fuite : un collègue ne lit jamais le statut ni le texte d'aut
     }
   });
 });
+
+describe("A+3 / k97p · korrigierbar", () => {
+  it("un message schwärzé ne se corrige jamais, même dans les 15 minutes", async () => {
+    const { korrigierbar } = await import("../logic.js");
+    const n = { eigen: true, zurueckgezogen: false, korrigierbar_bis: "2026-11-25T08:15:00.000Z" };
+    expect(korrigierbar(n, Date.parse("2026-11-25T08:10:00.000Z"))).toBe(true);
+    expect(korrigierbar({ ...n, geschwaerzt: true }, Date.parse("2026-11-25T08:10:00.000Z"))).toBe(false);
+  });
+});

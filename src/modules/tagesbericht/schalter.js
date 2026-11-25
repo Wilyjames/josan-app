@@ -178,7 +178,11 @@ export function tagesberichtVertretungAn() {
  *  SEULE la clé propre bascule, et la coque repeint (l'entrée « Tagesbericht · Stand » paraît ou part). */
 export function tagesberichtSchalterStand() {
   if (!tagesberichtAn()) return 0;
-  return tagesberichtErinnerungAn() ? 2 : 1;
+  // k97p n° 12 (TB.2) : les clés des étapes B, E et D3 repeignent aussi la coque ; elles ajoutent des bits AU-DESSUS
+  // de 2, donc toutes absentes = les valeurs d'hier (1 ou 2), au chiffre près. Fonctions déclarées plus bas (hoistées).
+  const etapen = (an, bit) => { try { return an() === true ? bit : 0; } catch { return 0; } };
+  return (tagesberichtErinnerungAn() ? 2 : 1)
+    + etapen(() => tagesberichtDialogAn(), 4) + etapen(() => tagesberichtZieleAn(), 8) + etapen(() => tagesberichtVertretungAn(), 16);
 }
 
 /** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte

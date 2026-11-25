@@ -13,7 +13,7 @@
 //  (rolle "admin") lit seulement : aucun bouton. Aucun bouton « weiterleiten » : le fil ne sort jamais du
 //  Tagesbericht (ni Team, ni message direct).
 // ============================================================
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DIALOG_ARTEN, DIALOG_TEXT_MAX } from "../konstanten.js";
 import { korrigierbar } from "../logic.js";
@@ -75,9 +75,15 @@ function Nachricht({ n, jetzt, onKorrigieren, onZuruecknehmen, idPraefix }) {
 export default function DialogFaden({ nachrichten = [], rolle = "selbst", darfSchreiben = true, offenerPunkt = null, jetzt = null,
   idPraefix = "", titel = "", onSenden, onKorrigieren, onZuruecknehmen }) {
   const eigen = useId();
-  // l'heure du montage (la fenêtre de 15 minutes se relit à chaque nouvelle lecture du fil) ; les bancs la passent
-  const [montiert] = useState(() => Date.now());
-  const jetztWert = jetzt == null ? montiert : jetzt;
+  // k97p n° 7 : la fenêtre de 15 minutes court depuis l'heure SERVEUR d'écriture (korrigierbar_bis) contre une horloge
+  // qui avance (relue toutes les 30 s) — plus l'heure du montage ; les bancs passent `jetzt`
+  const [uhr, setUhr] = useState(() => Date.now());
+  useEffect(() => {
+    if (jetzt != null) return undefined;
+    const t = setInterval(() => setUhr(Date.now()), 30000);
+    return () => clearInterval(t);
+  }, [jetzt]);
+  const jetztWert = jetzt == null ? uhr : jetzt;
   const basis = (idPraefix || "tb-dialog-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, ""));
   const [offen, setOffen] = useState(false);
   const [text, setText] = useState("");
