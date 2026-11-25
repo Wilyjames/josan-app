@@ -9,7 +9,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { TEXT_MAX } from "../konstanten.js";
 
-const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null }));
+const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, auth: [] }));
+// le client Supabase : un double (aucun réseau) ; la garde des brouillons s'y inscrit (onAuthStateChange)
+vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: (f) => { D.auth.push(f); return { data: { subscription: { unsubscribe() {} } } }; } } } }));
 
 vi.mock("../logic.js", () => {
   const gilt = (x, tag) => x.gueltig_ab <= tag && (!x.gueltig_bis || tag <= x.gueltig_bis);
@@ -462,7 +464,8 @@ describe("② comportement (miniHooks)", async () => {
   // Un navigateur minimal : window et document sont des EventTarget de Node, localStorage une Map.
   const umgebung = ({ online = true, speicherKaputt = false } = {}) => {
     const daten = new Map();
-    const ls = { getItem: (k) => (daten.has(k) ? daten.get(k) : null), setItem: (k, v) => daten.set(k, String(v)), removeItem: (k) => daten.delete(k), daten };
+    const ls = { getItem: (k) => (daten.has(k) ? daten.get(k) : null), setItem: (k, v) => daten.set(k, String(v)), removeItem: (k) => daten.delete(k), daten,
+      get length() { return daten.size; }, key: (i) => [...daten.keys()][i] ?? null };
     const w = new EventTarget();
     Object.defineProperty(w, "localStorage", { get() { if (speicherKaputt) throw new Error("SecurityError"); return ls; } });
     const d = new EventTarget(); d.visibilityState = "visible";
@@ -598,7 +601,7 @@ describe("② comportement (miniHooks)", async () => {
     it("brouillon de la MÊME version (onglet fermé hors ligne) : repris au montage, puis envoyé", async () => {
       const { ls } = umgebung();
       const ent = { status: "buero", von: null, bis: null, eintraege: { [T1]: { erledigt: "Karten geprüft", geplant: "Offline notiert", zielbezug: "" } } };
-      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 3, entwurf: ent, beruehrt: [T1 + ":geplant"], am: 1 }));
+      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 3, entwurf: ent, beruehrt: [T1 + ":geplant"], am: HEUTE.getTime() }));
       const e = el(demoBericht(), MO);
       const b = await rendern(e, R);
       expect(feld(b, T1, "geplant").props.value).toBe("Offline notiert");
@@ -612,7 +615,7 @@ describe("② comportement (miniHooks)", async () => {
     it("brouillon PLUS VIEUX que la version serveur : montré sous le champ, jamais appliqué ni envoyé seul", async () => {
       const { ls } = umgebung();
       const ent = { status: "buero", von: null, bis: null, eintraege: { [T1]: { erledigt: "Alte Fassung vom Handy", geplant: "", zielbezug: "" } } };
-      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 2, entwurf: ent, beruehrt: [T1 + ":erledigt"], am: 1 }));
+      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 2, entwurf: ent, beruehrt: [T1 + ":erledigt"], am: HEUTE.getTime() }));
       const e = el(demoBericht(), MO);
       const b = await rendern(e, R);
       expect(feld(b, T1, "erledigt").props.value).toBe("Karten geprüft");
@@ -633,7 +636,7 @@ describe("② comportement (miniHooks)", async () => {
 
     it("nurLesen (la GF) : aucun brouillon lu ni écrit", async () => {
       const { ls } = umgebung();
-      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 2, entwurf: { status: "", von: null, bis: null, eintraege: { [T1]: { erledigt: "Fremder Entwurf", geplant: "", zielbezug: "" } } }, beruehrt: [T1 + ":erledigt"], am: 1 }));
+      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 2, entwurf: { status: "", von: null, bis: null, eintraege: { [T1]: { erledigt: "Fremder Entwurf", geplant: "", zielbezug: "" } } }, beruehrt: [T1 + ":erledigt"], am: HEUTE.getTime() }));
       const b = await rendern(el(demoBericht(), MO, true), R);
       expect(text(b)).not.toContain("Fremder Entwurf");
       expect(finden(b, "data-anker", (v) => String(v).startsWith("tagesbericht.rest"))).toHaveLength(0);
@@ -735,6 +738,52 @@ describe("② comportement (miniHooks)", async () => {
       expect(knopf(b, "Speichern").props.disabled).toBe(false);
       const imFeld = feld(b, T2, "erledigt").props.value;
       expect(imFeld === "Mein Text" || text(rest(b, T2 + ":erledigt")[0] || "").includes("Mein Text")).toBe(true);
+    });
+  });
+
+  // ⑤ N2 de TB.2 (DSGVO) : les brouillons ne traînent pas sur un poste partagé ----------------------------
+  describe("⑤ N2 · brouillons locaux : purge à la déconnexion, autre profil, 14 jours", () => {
+    const ANDERE = "tagesbericht:entwurf:00000000-0000-4000-8000-0000000000bb:" + MO;
+    const ent = (text) => ({ status: "buero", von: null, bis: null, eintraege: { [T1]: { erledigt: text, geplant: "", zielbezug: "" } } });
+
+    it("N2 ① le montage branche la purge de déconnexion : SIGNED_OUT efface le brouillon tapé hors ligne", async () => {
+      const { ls } = umgebung({ online: false });
+      ls.setItem("josan:andere-einstellung", "bleibt");
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      tippen(feld(b, T2, "erledigt"), "Vertraulich, offline"); await rendern(e, R, 1);
+      await ruhe();
+      expect(ls.getItem(SCHLUESSEL)).not.toBeNull();
+      expect(D.auth.length).toBeGreaterThan(0);
+      D.auth.at(-1)("SIGNED_OUT", null);
+      expect(ls.getItem(SCHLUESSEL)).toBeNull();
+      expect(ls.getItem("josan:andere-einstellung")).toBe("bleibt");
+    });
+
+    it("N2 ② un brouillon d'un AUTRE profil n'est jamais lu et est effacé au montage", async () => {
+      const { ls } = umgebung();
+      ls.setItem(ANDERE, JSON.stringify({ version: 3, entwurf: ent("Entwurf einer anderen Person"), beruehrt: [T1 + ":erledigt"], am: HEUTE.getTime() }));
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      expect(text(b)).not.toContain("Entwurf einer anderen Person");
+      expect(feld(b, T1, "erledigt").props.value).toBe("Karten geprüft");
+      expect(ls.getItem(ANDERE)).toBeNull();
+    });
+
+    it("N2 ③ un brouillon de plus de 14 jours n'est pas repris (ni proposé) et est effacé au montage", async () => {
+      const { ls } = umgebung();
+      const alt = HEUTE.getTime() - 15 * 24 * 60 * 60 * 1000;
+      ls.setItem(SCHLUESSEL, JSON.stringify({ version: 3, entwurf: ent("Zu alt"), beruehrt: [T1 + ":erledigt"], am: alt }));
+      ls.setItem("tagesbericht:entwurf:00000000-0000-4000-8000-0000000000aa:2026-11-01", JSON.stringify({ version: 1, entwurf: ent("Auch zu alt"), beruehrt: [], am: alt }));
+      const e = el(demoBericht(), MO);
+      const b = await rendern(e, R);
+      expect(feld(b, T1, "erledigt").props.value).toBe("Karten geprüft");
+      expect(text(b)).not.toContain("Zu alt");
+      expect(text(stand(b))).toBe("Gespeichert");
+      expect(ls.getItem(SCHLUESSEL)).toBeNull();
+      expect(ls.daten.size).toBe(0);                                         // le balayage prend aussi les autres jours périmés
+      vi.advanceTimersByTime(5000); await ruhe();
+      expect(D.schreib).not.toHaveBeenCalled();
     });
   });
 });

@@ -30,6 +30,8 @@
 //   · 40001 puis relecture : les champs touchés depuis le dernier envoi réussi sont gardés ; après la
 //     relecture, le serveur fait foi dans les champs et la saisie est montrée sous chacun
 //     (« Deine nicht gespeicherte Eingabe » + Übernehmen / Verwerfen) — jamais appliquée seule.
+//   · Brouillons (N2, DSGVO, entwurfAblage.js) : tous effacés à la déconnexion ; celui d'un autre
+//     profil jamais lu, effacé ; au plus 14 jours.
 //   · Hors ligne : un brouillon par (profil, datum) dans localStorage (commodité locale seulement,
 //     sous try/catch ; jamais lu ni écrit en lecture seule) ; « Offline — wird gesendet, sobald
 //     Verbindung besteht » ; renvoi à l'événement online ; effacé après un envoi réussi. Au montage,
@@ -54,6 +56,7 @@ import ThemaKarte, { EingabeRest } from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { istLeer } from "../textFormat.js";
+import { entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwuerfeAufraeumen, entwurfWacheStarten } from "../entwurfAblage.js";
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -64,13 +67,12 @@ const VORAUS_TAGE = 90;
 const VORAUS_STATUS = Object.freeze(["urlaub", "frei"]);
 const UNGUELTIG = "22023";
 
-/** Le brouillon local d'un jour, par profil et date (localStorage, commodité locale seulement). */
-const ENTWURF_PRAEFIX = "tagesbericht:entwurf:";
-const entwurfSchluessel = (bericht, datum) => ENTWURF_PRAEFIX + String((bericht && bericht.profil_id) || "ich") + ":" + String(datum || "");
-function ablage() { try { return typeof window !== "undefined" && window && window.localStorage ? window.localStorage : null; } catch { return null; } }
-function ablageLesen(k) { try { const a = ablage(); const t = a && a.getItem(k); return t ? JSON.parse(t) : null; } catch { return null; } }
-function ablageSchreiben(k, wert) { try { const a = ablage(); if (a) a.setItem(k, JSON.stringify(wert)); } catch { /* plein, privé : la saisie continue sans brouillon */ } }
-function ablageLoeschen(k) { try { const a = ablage(); if (a) a.removeItem(k); } catch { /* idem */ } }
+/** Le brouillon local d'un jour, par profil et date : la seule porte est entwurfAblage.js (N2, DSGVO :
+ *  purge à la déconnexion, jamais le brouillon d'un autre profil, 14 jours au plus). */
+const entwurfSchluesselFuer = (bericht, datum) => entwurfSchluessel((bericht && bericht.profil_id) || "ich", datum);
+const ablageLesen = (k) => entwurfLesen(k);
+const ablageSchreiben = (k, wert) => entwurfSchreiben(k, wert);
+const ablageLoeschen = (k) => entwurfLoeschen(k);
 const offline = () => typeof navigator !== "undefined" && !!navigator && navigator.onLine === false;
 
 const tagAusBericht = (bericht, datum) => ((bericht && bericht.tage) || []).find((t) => t && t.datum === datum) || null;
@@ -219,7 +221,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const themaIds = useMemo(() => bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id).filter(Boolean)), [bloecke]);
   const vorschlag = useMemo(() => sicher(() => zeitVorschlag(bericht), null), [bericht]);
 
-  const schluessel = entwurfSchluessel(bericht, datum);
+  const schluessel = entwurfSchluesselFuer(bericht, datum);
   const [start] = useState(() => startAus(serverTag, serverVersion, schluessel, !nurLesen));
   const [entwurf, setEntwurf] = useState(start.entwurf);
   const [rest, setRest] = useState(start.rest);        // la saisie non enregistrée, proposée sous ses champs
@@ -346,6 +348,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // montage (même version) part après la pause.
   useEffect(() => {
     const z = box.current;
+    // N2 : au montage, les brouillons d'un autre profil et ceux de plus de 14 jours partent ; la purge
+    // de tous les brouillons à la déconnexion (SIGNED_OUT) est branchée, une fois par onglet.
+    if (!nurLesen) {
+      entwuerfeAufraeumen({ profil: (bericht && bericht.profil_id) || null });
+      entwurfWacheStarten();
+    }
     const jetzt = () => { if (z.timer) { clearTimeout(z.timer); z.timer = null; if (z.dirty && !z.konflikt && z.speichern) z.speichern(); } };
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "hidden") jetzt(); };
     const wieder = () => { if (z.dirty && !z.konflikt && !z.laeuft && z.speichern && !zeitProblem(z.entwurf.von, z.entwurf.bis)) z.speichern(); };
@@ -359,7 +367,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       if (d) d.removeEventListener("visibilitychange", sicht);
       jetzt();
     };
-  }, []);
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- une fois au montage : le profil et la lecture seule du premier rendu
 
   const aendern = (wie, ziel) => {
     if (nurLesen) return;

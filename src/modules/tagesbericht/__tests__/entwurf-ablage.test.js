@@ -1,0 +1,123 @@
+// TAGESBERICHT · A4 — entwurfAblage.js : les brouillons locaux ne traînent pas (constat N2 de TB.2, DSGVO).
+// MONDE INVENTÉ : profils de démo, aucun réseau (le client Supabase est un double passé à la garde).
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import {
+  ENTWURF_PRAEFIX, ENTWURF_TAGE, entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen,
+  entwuerfeAufraeumen, alleEntwuerfeLoeschen, entwurfWacheStarten, entwurfWacheVergessen,
+} from "../entwurfAblage.js";
+
+const ICH = "00000000-0000-4000-8000-0000000000aa", ANDERE = "00000000-0000-4000-8000-0000000000bb";
+const JETZT = Date.UTC(2026, 10, 25, 10, 0, 0);
+const TAG = 24 * 60 * 60 * 1000;
+
+function speicher() {
+  const m = new Map();
+  return {
+    m,
+    get length() { return m.size; },
+    key: (i) => [...m.keys()][i] ?? null,
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+  };
+}
+let ls;
+beforeEach(() => { ls = speicher(); vi.stubGlobal("window", { localStorage: ls }); entwurfWacheVergessen(); });
+afterEach(() => { vi.unstubAllGlobals(); });
+const ablegen = (profil, datum, alterTage, extra = {}) =>
+  ls.setItem(entwurfSchluessel(profil, datum), JSON.stringify({ version: 1, entwurf: { eintraege: {} }, beruehrt: [], am: JETZT - alterTage * TAG, ...extra }));
+const ruhe = async () => { for (let k = 0; k < 10; k++) await Promise.resolve(); };
+
+describe("entwurfAblage · forme et lecture", () => {
+  it("la clé est tagesbericht:entwurf:<profil>:<datum> ; écrire, lire, effacer", () => {
+    expect(entwurfSchluessel(ICH, "2026-11-24")).toBe(ENTWURF_PRAEFIX + ICH + ":2026-11-24");
+    const k = entwurfSchluessel(ICH, "2026-11-24");
+    entwurfSchreiben(k, { version: 3, entwurf: { eintraege: {} }, am: JETZT });
+    expect(entwurfLesen(k, JETZT)).toMatchObject({ version: 3 });
+    entwurfLoeschen(k);
+    expect(ls.getItem(k)).toBeNull();
+  });
+});
+
+describe("N2 ③ · durée de vie 14 jours (décision du propriétaire Q5)", () => {
+  it("un brouillon de plus de 14 jours n'est jamais lu et est effacé ; 14 jours pile reste", () => {
+    expect(ENTWURF_TAGE).toBe(14);
+    ablegen(ICH, "2026-11-01", 14.01);
+    ablegen(ICH, "2026-11-10", 14);
+    expect(entwurfLesen(entwurfSchluessel(ICH, "2026-11-01"), JETZT)).toBeNull();
+    expect(ls.getItem(entwurfSchluessel(ICH, "2026-11-01"))).toBeNull();
+    expect(entwurfLesen(entwurfSchluessel(ICH, "2026-11-10"), JETZT)).not.toBeNull();
+  });
+  it("sans horodatage ou illisible : traité comme périmé, effacé", () => {
+    ls.setItem(entwurfSchluessel(ICH, "2026-11-20"), JSON.stringify({ version: 1, entwurf: {} }));
+    ls.setItem(entwurfSchluessel(ICH, "2026-11-21"), "{kaputt");
+    expect(entwurfLesen(entwurfSchluessel(ICH, "2026-11-20"), JETZT)).toBeNull();
+    expect(entwurfLesen(entwurfSchluessel(ICH, "2026-11-21"), JETZT)).toBeNull();
+    expect(ls.m.size).toBe(0);
+  });
+  it("le balayage efface tous les brouillons périmés, garde les récents", () => {
+    ablegen(ICH, "2026-10-01", 30); ablegen(ICH, "2026-11-24", 1);
+    expect(entwuerfeAufraeumen({ jetzt: JETZT })).toBe(1);
+    expect([...ls.m.keys()]).toEqual([entwurfSchluessel(ICH, "2026-11-24")]);
+  });
+});
+
+describe("N2 ② · un brouillon d'un autre profil n'est jamais lu et est effacé", () => {
+  it("balayage pour le compte connecté : ceux des autres profils partent, les siens et les clés étrangères restent", () => {
+    ablegen(ICH, "2026-11-24", 1); ablegen(ANDERE, "2026-11-24", 1); ablegen(ANDERE, "2026-11-23", 2);
+    ls.setItem("josan:andere-einstellung", "bleibt");
+    expect(entwuerfeAufraeumen({ profil: ICH, jetzt: JETZT })).toBe(2);
+    expect([...ls.m.keys()].sort()).toEqual([entwurfSchluessel(ICH, "2026-11-24"), "josan:andere-einstellung"].sort());
+  });
+});
+
+describe("N2 ① · purge à la déconnexion (supabase.auth.onAuthStateChange)", () => {
+  const client = () => {
+    const hoerer = [];
+    return { hoerer, supabase: { auth: { onAuthStateChange: (f) => { hoerer.push(f); return { data: { subscription: { unsubscribe() {} } } }; } } } };
+  };
+  it("SIGNED_OUT efface TOUS les brouillons tagesbericht:entwurf:*, et rien d'autre", async () => {
+    const c = client();
+    await entwurfWacheStarten(async () => c.supabase);
+    ablegen(ICH, "2026-11-24", 1); ablegen(ANDERE, "2026-11-20", 3);
+    ls.setItem("josan:andere-einstellung", "bleibt");
+    c.hoerer[0]("INITIAL_SESSION", { user: { id: ICH } });
+    expect(ls.m.size).toBe(2);                                                 // à l'arrivée : seul le brouillon d'un autre profil part
+    c.hoerer[0]("SIGNED_OUT", null);
+    expect([...ls.m.keys()]).toEqual(["josan:andere-einstellung"]);
+  });
+  it("changement de compte sans SIGNED_OUT : les brouillons de l'ancien compte partent", async () => {
+    const c = client();
+    await entwurfWacheStarten(async () => c.supabase);
+    c.hoerer[0]("INITIAL_SESSION", { user: { id: ICH } });
+    ablegen(ICH, "2026-11-24", 1);
+    c.hoerer[0]("SIGNED_IN", { user: { id: ANDERE } });
+    expect(ls.m.size).toBe(0);
+  });
+  it("la garde ne s'inscrit qu'une fois par onglet ; un client absent ne casse rien", async () => {
+    const c = client();
+    await entwurfWacheStarten(async () => c.supabase);
+    await entwurfWacheStarten(async () => c.supabase);
+    expect(c.hoerer).toHaveLength(1);
+    entwurfWacheVergessen();
+    expect(await entwurfWacheStarten(async () => null)).toBe(false);
+    entwurfWacheVergessen();
+    expect(await entwurfWacheStarten(async () => { throw new Error("kein Netz"); })).toBe(false);
+    await ruhe();
+  });
+  it("alleEntwuerfeLoeschen seul : même effet", () => {
+    ablegen(ICH, "2026-11-24", 1); ablegen(ANDERE, "2026-11-24", 1);
+    expect(alleEntwuerfeLoeschen()).toBe(2);
+    expect(ls.m.size).toBe(0);
+  });
+});
+
+describe("stockage inaccessible (navigation privée, bloqué)", () => {
+  it("aucune exception : rien lu, rien écrit, rien effacé", () => {
+    vi.stubGlobal("window", Object.defineProperty({}, "localStorage", { get() { throw new Error("SecurityError"); } }));
+    expect(entwurfLesen("x")).toBeNull();
+    expect(() => entwurfSchreiben("x", {})).not.toThrow();
+    expect(entwuerfeAufraeumen({ profil: ICH })).toBe(0);
+    expect(alleEntwuerfeLoeschen()).toBe(0);
+  });
+});
