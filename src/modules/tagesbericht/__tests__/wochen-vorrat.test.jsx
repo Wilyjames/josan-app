@@ -38,8 +38,8 @@ vi.mock("../../gemeinsam/JosanWahl.jsx", async () => {
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
 import { VORRAT_SCHALTER } from "../schalter.js";
-import { VORRAT_LOHN_REGELN, istLohnRegel } from "../vorrat.js";
-import { VORRAT_VORSCHLAG, DEMO_VORRAT_SIGNALE, demoVorratAuf, demoVorratWelt } from "../vorratDemo.js";
+import { VORRAT_LOHN_REGELN, VORRAT_STANDARD, istLohnRegel } from "../vorrat.js";
+import { DEMO_VORRAT_SIGNALE, demoVorratAuf, demoVorratWelt } from "../vorratDemo.js";
 import { demoSpeicherErstellen, DEMO_ICH } from "../demo.js";
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, ENTSCHEIDUNG_REF_TABELLE } from "../../../lib/entscheidungen.js";
 
@@ -295,16 +295,15 @@ describe("④ sources et démo", () => {
     const src = lire("src/modules/tagesbericht/components/WochenVorrat.jsx");
     expect([...src.matchAll(/\bko\.([a-zA-Z]+)\(/g)].map((m) => m[1])).toEqual(["todoSpeichern"]);
   });
-  it("la table T2 §4.3 vit en démo seulement : codes réels, aucune règle de paie, aucune migration ne la porte", () => {
+  it("la table validée (VORRAT_STANDARD) et les lignes de démo : codes réels, aucune règle de paie ; la migration n'écrit aucune ligne", () => {
     const echt = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel));
-    for (const x of [...VORRAT_VORSCHLAG, ...DEMO_VORRAT_SIGNALE]) {
+    for (const x of [...VORRAT_STANDARD, ...DEMO_VORRAT_SIGNALE]) {
       expect(echt.has(x.typ), x.typ).toBe(true);
       expect(istLohnRegel(x.typ), x.typ).toBe(false);
     }
-    for (const c of VORRAT_LOHN_REGELN) expect(VORRAT_VORSCHLAG.some((x) => x.typ === c), c).toBe(false);
+    for (const c of VORRAT_LOHN_REGELN) expect(VORRAT_STANDARD.some((x) => x.typ === c), c).toBe(false);
     const mig = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125210000_tagesbericht_vorrat.sql"), "utf8");
     expect(mig, "aucune ligne de correspondance posée par la migration").not.toMatch(/values\s*\(\s*'[a-z_]+'/i);
-    expect(mig).not.toContain("Tankbelege nachfassen");
   });
   it("démo : vorratLesen suit la forme du serveur ; Anna porte disposition (titulaire) ; clé AUS → 42501", () => {
     const s = demoSpeicherErstellen({ heute: HEUTE });

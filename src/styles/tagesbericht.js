@@ -52,7 +52,7 @@
 //   · C1-c (Wochenvorrat, §20) : section.tb-vorrat > div.tb-vorrat-kopf (h3 + span.tb-vorrat-unter) + div.tb-vorrat-funktion
 //     (--vertretung ; h4) > div.tb-vorrat-thema > p.tb-vorrat-thema-titel + ul.tb-vorrat-liste > li.tb-vorrat-fall
 //     (--rot|--orange|--info) > span.tb-vorrat-text / -meta / -aufgabe + div.tb-vorrat-aktion (button.tb-knopf 44 px,
-//     JosanWahl.tb-feld-text) ; p.tb-vorrat-meldung, p.tb-vorrat-quelle.
+//     JosanWahl.tb-feld-text, pleine ligne, 44 px par sa règle de §7) ; p.tb-vorrat-meldung, p.tb-vorrat-quelle.
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -578,13 +578,12 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-vorrat-aufgabe{font-size:var(--fs-xs);font-weight:650;line-height:1.45;color:var(--tx-body)}
 .tb-vorrat-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .tb-vorrat-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
-.tb-vorrat-aktion>.tb-feld-text{width:auto;flex:0 1 12rem;min-height:var(--tap)}
 .tb-vorrat-meldung{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
 .tb-vorrat-quelle{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
-@media(max-width:640px){
+@media(max-width:639.98px){
   .tb-vorrat{padding:var(--sp-3)}
   .tb-vorrat-thema{padding:var(--sp-2) var(--sp-3)}
-  .tb-vorrat-aktion>:is(.tb-knopf,.tb-knopf-prim,.tb-feld-text){flex:1 1 auto}
+  .tb-vorrat-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */
