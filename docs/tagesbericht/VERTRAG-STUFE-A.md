@@ -188,6 +188,8 @@ tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-s
 tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
 tb-datenschutz tb-datenschutz-kopf tb-datenschutz-text tb-datenschutz-aktion tb-meine-daten tb-meine-daten-jahr
 tb-meine-daten-tag tb-korrektur tb-korrektur--geschwaerzt tb-schwaerzen tb-geschwaerzt   (A+2 : Datenschutz, §18 ; button.tb-schwaerzen = 44 px)
+tb-josan tb-josan-kopf tb-josan-meta tb-josan-text tb-josan-gruppe tb-josan-liste tb-josan-zeile tb-josan-zeile-text
+tb-josan-aktion tb-diktat tb-diktat-frage tb-diktat-text tb-diktat-knopf tb-diktat-vorlaeufig   (F3/F4 : Josan et dictée, §19 ; boutons 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

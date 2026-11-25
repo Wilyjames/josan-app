@@ -39,6 +39,8 @@
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
+//   · F3/F4 (Josan, dictée, §19) : tb-josan* (section > header + p + div.tb-werkzeug + groupes ul > li.tb-josan-zeile),
+//     tb-diktat* (div sous un champ : boutons 44 px, accord, texte provisoire en tx-muted italique).
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -483,6 +485,29 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-datenschutz,.tb-meine-daten{padding:var(--sp-3)}
   .tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
+}
+
+/* — 19 · Josan et la dictée (F3/F4, clés tagesbericht:josan et tagesbericht:diktat ; posée AVANT 17, qui reste la dernière) — */
+.tb-josan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-josan-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-meta{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);overflow-wrap:break-word}
+.tb-josan-text{margin:0;max-width:72ch;font-size:var(--fs-sm);line-height:1.55;color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-josan-gruppe>h4{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body)}
+.tb-josan-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-josan-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+.tb-josan-zeile-text{flex:1 1 12rem;min-width:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-josan-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-josan-aktion>.tb-knopf,.tb-josan .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-diktat{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;max-width:100%}
+.tb-diktat-frage{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte)}
+.tb-diktat-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.tb-diktat-knopf,.tb-diktat .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-diktat-vorlaeufig{margin:0;font-size:var(--fs-sm);font-style:italic;line-height:1.5;color:var(--tx-muted);overflow-wrap:break-word}
+@media(max-width:640px){
+  .tb-josan{padding:var(--sp-3)}
+  .tb-josan-aktion,.tb-josan-aktion>.tb-knopf{flex:1 1 auto}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */

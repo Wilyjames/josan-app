@@ -22,6 +22,9 @@
 //     tb-geschwaerzt sont au contrat §4 et déclarées ; texte, liens, « Schwärzen » et « — geschwärzt — » tiennent
 //     4,5:1 clair ET sombre ; « Verstanden », « Schwärzen », « Als Datei herunterladen », « Verlauf schwärzen » et
 //     les liens font 44 px (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §18 avant §17.
+//   ⑨ F3/F4, Josan et dictée (§19) : les classes tb-josan*, tb-diktat* sont au contrat §4 et déclarées ; textes et
+//     provisoire tiennent 4,5:1 clair ET sombre ; « In den Tagesbericht », « Vorschlag ansehen », « Diktieren » font
+//     44 px (375 et 1500 px) ; rien ne déborde ; §19 après §18 et avant §17.
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -780,5 +783,72 @@ describe("⑧ A+2 : Datenschutz (§18) — la carte Art. 13, « Meine Daten », 
     const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 18 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
+  });
+});
+
+// ------------------------------------------------------------------ F3/F4 · Josan et dictée
+describe("⑨ F3/F4 : Josan et la dictée (§19)", () => {
+  const JD = ["tb-josan", "tb-josan-kopf", "tb-josan-meta", "tb-josan-text", "tb-josan-gruppe", "tb-josan-liste", "tb-josan-zeile",
+    "tb-josan-zeile-text", "tb-josan-aktion", "tb-diktat", "tb-diktat-frage", "tb-diktat-text", "tb-diktat-knopf", "tb-diktat-vorlaeufig"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(JD.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => /^tb-(josan|diktat)/.test(k)).sort()).toEqual([...JD].sort());
+    expect(JD.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 19 est entre 18 et 17, qui reste la dernière ; aucune classe josan/diktat avant elle", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 19 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-(josan|diktat)/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] le titre, le texte, la ligne proposée, la mention « Vorschlag » et le provisoire se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["josan h3", wert(".tb-josan-kopf>h3", "color"), F],
+        ["josan-text", wert(".tb-josan-text", "color"), F],
+        ["josan-meta", wert(".tb-josan-meta", "color"), F],
+        ["josan-gruppe h4", wert(".tb-josan-gruppe>h4", "color"), F],
+        ["josan-zeile-text", wert(".tb-josan-zeile-text", "color"), wert(".tb-josan-zeile", "background")],
+        ["josan-meta sur la ligne", wert(".tb-josan-meta", "color"), H],
+        ["diktat-text", wert(".tb-diktat-text", "color"), F],
+        ["diktat-text sur la carte de tâche", wert(".tb-diktat-text", "color"), H],
+        ["diktat-vorlaeufig", wert(".tb-diktat-vorlaeufig", "color"), H],
+        ["diktat-vorlaeufig sur la surface", wert(".tb-diktat-vorlaeufig", "color"), F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("« In den Tagesbericht », « Vorschlag ansehen », « Diktieren », « Zustimmen » font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      const ziele = [
+        ["In den Tagesbericht", [el("section", "tb-josan"), el("ul", "tb-josan-liste"), el("li", "tb-josan-zeile"), el("span", "tb-josan-aktion"), el("button", "tb-knopf")]],
+        ["Vorschlag ansehen", [el("section", "tb-josan"), el("div", "tb-werkzeug"), el("button", "tb-knopf")]],
+        ["Diktieren", [el("article", "tb-thema"), el("div", "tb-feld"), el("div", "tb-diktat"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-diktat-knopf")]],
+        ["Zustimmen", [el("div", "tb-diktat"), el("div", "tb-diktat-frage"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-knopf-prim")]],
+      ];
+      for (const [n, els] of ziele) {
+        const m = R.rechnen(PILE("hell", ...els), { breite });
+        expect((m.get("min-height") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+        expect((m.get("min-width") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+      }
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe, aucun nowrap", () => {
+    for (const k of [".tb-josan", ".tb-josan-kopf", ".tb-josan-gruppe", ".tb-josan-liste", ".tb-josan-zeile", ".tb-josan-zeile-text",
+      ".tb-josan-aktion", ".tb-diktat", ".tb-diktat-frage"]) expect(wert(k, "min-width"), k).toBe("0");
+    for (const k of [".tb-josan", ".tb-josan-text", ".tb-josan-zeile-text", ".tb-diktat-text", ".tb-diktat-vorlaeufig"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    for (const k of [".tb-josan-kopf", ".tb-josan-zeile", ".tb-josan-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 19 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
+    // TÉMOIN : le détecteur dit non
+    expect(".x{width:400px}").toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
   });
 });

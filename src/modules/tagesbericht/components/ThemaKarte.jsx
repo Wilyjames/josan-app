@@ -20,6 +20,9 @@
 //  A+2 (fiche TB.2 FICHE 2, Art. 17 — sous la clé tagesbericht:datenschutz, passée par TagEditor) : en lecture,
 //  `onSchwaerzen(feldKey)` facultatif pose un bouton « Schwärzen » sous chaque champ NON VIDE ; `geschwaerzt`
 //  ({[feldKey]: true}) rend un champ vidé à l'instant « — geschwärzt — ». Les deux absents : le rendu d'hier.
+//
+//  F4 (clé tagesbericht:diktat, passée par TagEditor) : `feldZusatz(feldKey, wert)` facultatif, en écriture
+//  seulement, pose ce qu'il rend juste sous le champ (le micro de la dictée sur l'appareil). Absent : le rendu d'hier.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
@@ -40,7 +43,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false }) {
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null }) {
+  onSchwaerzen, geschwaerzt = null, feldZusatz }) {
   const eigen = useId();
   const basis = (idPraefix || "tb-thema-" + eigen) + "-" + String((thema && thema.id) || nr);
   const titelId = basis + "-titel";
@@ -90,6 +93,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
               aria-describedby={[hinweisId, zaehlerId, meldung ? fehlerId : ""].filter(Boolean).join(" ")}
               onChange={(text) => { if (typeof onAendern === "function") onAendern(f.key, text); }}
             />
+            {typeof feldZusatz === "function" ? feldZusatz(f.key, wert) : null}
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}
             {rest && rest[f.key] != null ? (
               <EingabeRest ziel={String(thema && thema.id) + ":" + f.key} wert={rest[f.key]} formatiert
