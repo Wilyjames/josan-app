@@ -240,3 +240,17 @@ droits : concept, relecture, banc visuel — aucune pose
 ## Additif 25.11 ~00:00Z — décision du propriétaire sur le droit neuf du lot 5
 Question (TB.2, après relecture fbe7554b13, constat N1) : accepter le droit neuf `sonder.tagesbericht_stand` (suivi de saisie par personne, lot 5 rappel QM, clé `tagesbericht:erinnerung`) ?
 Réponse écrite du propriétaire : **« gf qm admin »** → droit neuf ACCEPTÉ, attribué à **geschaeftsfuehrung, qualitaetsmanagement et administrator**. Exception nommée à la règle « aucun droit neuf » du concept, limitée à ce droit. Le lot actuel ne le donne qu'à geschaeftsfuehrung et qualitaetsmanagement : l'administrator est à ajouter (migration, rechteKatalog.js, rechte-saat.mjs, bancs).
+
+## Additif 25.11 ~00:05Z — délégation du propriétaire
+Ordre écrit du propriétaire à TB.2 : **« les prochaines questions tu tranches selon ton vorschlag »**.
+Portée retenue par TB.2 : les questions du chantier Tagesbericht encore ouvertes (annexe §7 et celles qui viendront) sont tranchées par TB.2 selon la réponse recommandée du concept, et chaque décision est consignée ici, avec la date, avant d'être appliquée.
+Limites (inchangées, la délégation ne les lève pas) : M8 seul pose ; le OUI/NON paie reste à M8.ersatz-m3, sur le diff ; aucun lien paie au-delà de ce que le propriétaire a déjà décidé (P2 NON, P6 NON) ; aucun nouveau DELETE en prod ni nouveau droit au-delà des exceptions déjà nommées (purge du Tagesbericht ; sonder.tagesbericht_stand pour GF, QM et admin). Une question qui toucherait ces limites revient au propriétaire.
+
+### Décisions prises par TB.2 au titre de la délégation (réponses par défaut de l'annexe §7)
+- B : « Braucht GF » sonne chez la GF seule ; première cloche du jour puis silence, « Dringend » toujours ; Weitergabe acceptée par le collègue ; l'Admin lit seulement.
+- C : correspondance de départ T2 §4.3, validée par la GF dans le référentiel ; KW en cours seulement ; Anforderungen en retard à la fonction de leur `fluss` ; pas de photo du lundi (C3 non programmé).
+- D : au retour, le titulaire lit seulement l'Übergabe et la Rückgabe-Notiz ; un remplaçant non appelé peut écrire (bloc replié) ; échéance un week-end ou un férié → Werktag précédent.
+- E : objectifs de fonction trimestriels ; Zielgespräch une fois par an ; petites fonctions (un titulaire) : comptes retirés des jauges ; Ziele de `koordination` non reliés (E5 non programmé).
+- F : la GF ne voit pas la marque « aus Vorschlag » ; panneau Verlauf activé par chaque personne, éteint par défaut ; dictée sur l'appareil seulement ; « Alles wie geplant » gardé, avec confirmation.
+- G : relais de chaîne manuel ; délai de quittance 4 h le même jour ouvré ; seuil d'apprentissage 3 jours distincts sur 28 ; chaque fonction rattachée à une Abteilung ; une chaîne démarre par la GF ou par une tâche terminée.
+- UX : puces de statut Büro, Homeoffice, Außendienst, Urlaub (+ « Mehr ») ; Leitsatz en bas de page.
