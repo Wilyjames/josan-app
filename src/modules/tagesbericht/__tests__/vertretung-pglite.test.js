@@ -127,10 +127,11 @@ const koerper = async () => Object.fromEntries(await Promise.all(ERSETZT.map(asy
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  // après D1, seule G3 (Lernen, 20261125230000) est posée : elle n'est pas jouée ici (elle n'ajoute rien à D)
-  const NACH = ["20261125230000_tagesbericht_lernen.sql"];
+  // après D1 : C (Wochenvorrat, 20261125210000) et G3 (Lernen, 20261125230000) ; elles ne sont pas jouées ici
+  // (elles n'ajoutent rien à D ; C a son banc vorrat-pglite, qui joue D1 puis C)
+  const NACH = ["20261125210000_tagesbericht_vorrat.sql", "20261125230000_tagesbericht_lernen.sql"];
   const liste = migrationsListe();
-  expect(liste.slice(liste.indexOf(MIG) + 1), "après D1 : G3 seule").toEqual(NACH);
+  expect(liste.slice(liste.indexOf(MIG) + 1), "après D1 : C et G3").toEqual(NACH);
   // le module joué APRÈS les droits de table de Supabase, comme en prod (ses revoke tiennent alors)
   db = await weltAufbauen({ ohne: [...DAVOR, MIG, ...NACH] });
   for (const f of DAVOR) await spielen(db, f);

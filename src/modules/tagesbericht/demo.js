@@ -64,6 +64,7 @@ import { sollTage, tagErfasst } from "./logic.js";
 import { erinnerungText } from "./erinnerung.js";
 import { traegerAm, zuVertretenZeitraum, fensterPruefen, fensterRueckwirkend, zuordnungPruefen, geteiltPruefen, tageVonBis } from "./traegerAm.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { demoVorratAuf } from "./vorratDemo.js";   // C1 : la réserve de la KW (données de démo seulement)
 
 // ---- les identifiants de démo (uuid valides, inventés) ----
 const pid = (n) => `7b000000-0000-4000-8000-00000000a00${n}`;
@@ -869,7 +870,7 @@ function vertretungKarteAn() {
   try { return schalterAn("tagesbericht:modul") === true && schalterAn("tagesbericht:vertretung") === true; } catch { return false; }
 }
 
-export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true, vertretung = vertretungKarteAn } = {}) {
+export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true, vertretung = vertretungKarteAn, vorrat = true } = {}) {
   const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
   let s = anfang(heuteJetzt());
   const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
@@ -879,6 +880,7 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
   // la clé, relue à chaque appel (comme tagesbericht_vertretung_an) : un booléen, ou une fonction
   const vertretungAn = () => { try { return (typeof vertretung === "function" ? vertretung() : vertretung) === true; } catch { return false; } };
   const nurVertretung = () => { if (!vertretungAn()) refus(VERTRETUNG_AUS, "42501"); };
+  const nurVorrat = () => { if (!vorrat) refus("Wochenvorrat ist ausgeschaltet", "42501"); };   // C1 : clé tagesbericht:vorrat
   return Object.freeze({
     ich,
     lesen: ({ profil = null, von, bis } = {}) => tor(() => {
@@ -930,6 +932,8 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
     fensterSchreiben: (args = {}) => tor(() => { nurVertretung(); return fensterSchreibenAuf(s, ich, leitung, heuteJetzt(), args); }),
     /** D2 · « Kann nicht vertreten » (le remplaçant appelé, sans motif). */
     kannNicht: (args = {}) => tor(() => { nurVertretung(); return kannNichtAuf(s, ich, heuteJetzt(), args); }),
+    /** C1 · la réserve de la KW en cours de SOI (tagesbericht_vorrat_lesen ; vorratDemo.js, démo seulement). */
+    vorratLesen: () => tor(() => { nurVorrat(); return demoVorratAuf(s, ich, heuteJetzt()); }),
     /** Bancs : l'état brut (copie). */
     _stand: () => kopie(s),
   });

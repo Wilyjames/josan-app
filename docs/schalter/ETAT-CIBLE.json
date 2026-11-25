@@ -1862,6 +1862,16 @@
    "fiche": "docs/schalter/tagesbericht-vertretung.md",
    "migration": "20261125200000_tagesbericht_vertretung.sql",
    "bemerkung": "25.11 (Tagesbericht étape D, lots D0 + D1, concept TB.2 v7 §4 D, Q6, P6 = NON) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vertretung_lesen, tagesbericht_fenster_schreiben, tagesbericht_kann_nicht, tagesbericht_vertretungsplan (tagesbericht_vertretung_konto) et par tagesbericht_lesen / tagesbericht_stamm_lesen / tagesbericht_stamm_schreiben (tagesbericht_vertretung_an). Absente (null) = AUS : 42501 « Vertretungs-Funktionen sind ausgeschaltet », lecture et référentiel d hier au bit près (seule trace passive : korrekturen des affectations, D0). RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement avec les écrans D3 posés et après la relecture M8.ersatz-m3. Aucun lien avec le module Abwesenheit ni la paie. Retour : valeur \"aus\" par UPDATE ; les fenêtres et « Kann nicht » restent (archivées, jamais effacées)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:vorrat",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-vorrat.md",
+   "migration": "20261125210000_tagesbericht_vorrat.sql",
+   "bemerkung": "25.11 (Tagesbericht C1, Wochenvorrat, concept v7 §4 C, axe T2 ; M3) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vorrat_lesen et par l op signal de tagesbericht_stamm_schreiben (tagesbericht_vorrat_an, 20261125210000) ; côté client tagesberichtVorratAn (bloc Wochenvorrat de l onglet KW). Absente (null) = AUS : l op signal refuse avec le message de la Stufe A (22023 « Signale kommen erst mit Stufe C »), tagesbericht_vorrat_lesen 42501, Mein Tagesbericht d hier aux mêmes octets. La migration exige D1 (20261125200000, tagesbericht_traeger_am(text, date)) posée avant. La table signal → fonction → tâche validée par le propriétaire (bus ayfw) est la constante tagesbericht_vorrat_standard() (27 lignes, aucune règle de paie), sous la clé seulement. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 de la liste fermée P3 et le banc visuel TB.2. Retour : valeur \"aus\" par UPDATE, jamais de retrait de données (les lignes de tagesbericht_signale restent)."
   }
  ]
 }

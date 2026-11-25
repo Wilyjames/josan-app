@@ -60,6 +60,7 @@ export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entsch
 /** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période (la racine en tête, lue par echtzeit-karte). */
 export const vertretungSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretung", ...(an ? [von || "", bis || ""] : ["aus"])];
 export const vertretungsplanSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretungsplan", ...(an ? [von || "", bis || ""] : ["aus"])];
+export const vorratSchluessel = () => ["tagesbericht", "vorrat"];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -328,4 +329,16 @@ export function useRang() {
   const rangSetzen = useCallback((zuordnung, rang) => rangLos({ zuordnung, rang }), [rangLos]);
   const geteiltSetzen = useCallback((funktion, geteilt) => geteiltLos({ funktion, geteilt }), [geteiltLos]);
   return { rangSetzen, geteiltSetzen, laeuft: r.laeuft || g.laeuft, fehler: r.fehler || g.fehler };
+}
+
+/** C1 · la réserve de la KW en cours (soi). `an` faux (clé tagesbericht:vorrat AUS) : rien n'est demandé au serveur.
+ *  Relue avec le rapport (préfixe « tagesbericht ») ; aucune cloche, aucune pastille : une lecture, c'est tout. */
+export function useVorrat({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: vorratSchluessel(),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.vorratLesen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  return { vorrat: q.data || null, ...leseErgebnis(q) };
 }
