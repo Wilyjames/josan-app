@@ -354,6 +354,41 @@
     ],
     "20261125000000": [
       "koerper:tagesbericht_stamm_schreiben(p_ops jsonb)"
+    ],
+    "20261125100000": [
+      "constraint:tagesbericht_personen.tagesbericht_personen_hinweis_fassung_check",
+      "funktion:tagesbericht_auskunft(p_jahr integer)",
+      "funktion:tagesbericht_datenschutz_an()",
+      "funktion:tagesbericht_datenschutz_konto()",
+      "funktion:tagesbericht_hinweis_bestaetigen(p_fassung integer)",
+      "funktion:tagesbericht_hinweis_fassung()",
+      "funktion:tagesbericht_hinweis_lesen()",
+      "funktion:tagesbericht_text_schwaerzen(p_profil uuid, p_datum date, p_thema_id uuid, p_feld text, p_version integer)",
+      "koerper:tagesbericht_auskunft(p_jahr integer)",
+      "koerper:tagesbericht_datenschutz_an()",
+      "koerper:tagesbericht_datenschutz_konto()",
+      "koerper:tagesbericht_hinweis_bestaetigen(p_fassung integer)",
+      "koerper:tagesbericht_hinweis_fassung()",
+      "koerper:tagesbericht_hinweis_lesen()",
+      "koerper:tagesbericht_text_schwaerzen(p_profil uuid, p_datum date, p_thema_id uuid, p_feld text, p_version integer)",
+      "spalte:tagesbericht_personen.hinweis_am",
+      "spalte:tagesbericht_personen.hinweis_fassung"
+    ],
+    "20261125110000": [
+      "constraint:tagesbericht_loeschprotokoll.tagesbericht_loeschprotokoll_pkey",
+      "funktion:tagesbericht_aufbewahrung_purgen(p_stichtag date, p_ausfuehren boolean)",
+      "index:tagesbericht_loeschprotokoll_pkey",
+      "koerper:tagesbericht_aufbewahrung_purgen(p_stichtag date, p_ausfuehren boolean)",
+      "recht:tagesbericht_loeschprotokoll anon",
+      "recht:tagesbericht_loeschprotokoll authenticated",
+      "recht:tagesbericht_loeschprotokoll service_role",
+      "spalte:tagesbericht_loeschprotokoll.am",
+      "spalte:tagesbericht_loeschprotokoll.ausgefuehrt",
+      "spalte:tagesbericht_loeschprotokoll.grenze",
+      "spalte:tagesbericht_loeschprotokoll.id",
+      "spalte:tagesbericht_loeschprotokoll.stichtag",
+      "spalte:tagesbericht_loeschprotokoll.zahlen",
+      "tabelle:tagesbericht_loeschprotokoll"
     ]
   },
   "jamais": {
