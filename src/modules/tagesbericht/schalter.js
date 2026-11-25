@@ -214,3 +214,15 @@ export { ZIELE_SCHALTER } from "./ziele.js";
 export function tagesberichtZieleAn() {
   try { return tagesberichtAn() && schalterAn("tagesbericht:ziele") === true; } catch { return false; }
 }
+
+// ============================================================
+//  SECTION E4 · ZIELGESPRÄCH (25.11.2026) — clé PROPRE `tagesbericht:zielgespraech`, effective seulement avec
+//  `tagesbericht:modul` ET `tagesbericht:ziele`. Absente (ou autre valeur que "an") : Mein Tagesbericht et l'onglet
+//  « Ziele » d'hier, rien de monté. Le serveur juge de toute façon (42501). Fiche : docs/schalter/tagesbericht-zielgespraech.md.
+// ============================================================
+export { ZIELGESPRAECH_SCHALTER } from "./zielgespraech.js";
+
+/** E4 : le Zielgespräch est-il allumé (module ET Ziele ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtZielgespraechAn() {
+  try { return tagesberichtZieleAn() && schalterAn("tagesbericht:zielgespraech") === true; } catch { return false; }
+}
