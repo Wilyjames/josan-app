@@ -1822,6 +1822,16 @@
    "fiche": "docs/schalter/tagesbericht-erinnerung.md",
    "migration": "20261124230000_tagesbericht_erinnerung.sql",
    "bemerkung": "24.11 (Tagesbericht lot 5, ordre direct du propriétaire : Erfassungsstand & Erinnerung) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_stand, tagesbericht_erinnern et tagesbericht_erinnerung_kanal (tagesbericht_erinnerung_konto). Absente (null) = AUS : 42501, rien écrit, la vue tagesbericht_stand n entre dans aucun menu (menu d hier, même objet). Valeur d allumage \"an\", posée par M8 à la pose, après la relecture M3 du droit neuf sonder.tagesbericht_stand. Retour : valeur \"aus\" par UPDATE, jamais de retrait de données."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:datenschutz",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-datenschutz.md",
+   "migration": "20261125100000_tagesbericht_datenschutz.sql",
+   "bemerkung": "25.11 (Tagesbericht A+1a / A+1b, fiche TB.2 FICHE 2, décisions Q1 Q5 Q7) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_hinweis_lesen, tagesbericht_hinweis_bestaetigen, tagesbericht_auskunft, tagesbericht_text_schwaerzen (tagesbericht_datenschutz_konto, 20261125100000), et seule par l appel RÉEL de tagesbericht_aufbewahrung_purgen (20261125110000, service_role ; à blanc sans elle). Absente (null) = AUS : 42501, rien lu ni écrit, rien effacé. RESTE AUS À LA POSE des deux migrations (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement quand la GF a rempli les crochets du Datenschutzhinweis Art. 13 (décision TB.2 n° 4) et après la relecture M8.ersatz-m3. Retour : valeur \"aus\" par UPDATE ; ce qui a été schwärzé ou purgé ne revient pas."
   }
  ]
 }

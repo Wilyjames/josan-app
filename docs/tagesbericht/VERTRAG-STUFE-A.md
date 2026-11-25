@@ -96,6 +96,54 @@ Les marques s'imbriquent (`**fett //und kursiv//**`), une seule teinte de feutre
 « saisi » (`logic.js`, `tagErfasst` et les comptes `themen`/`geplant`/`ziel`). Aperçus courts, recherche et
 comptage : `reinText` ; lecture complète : `TextAnzeige`.
 
+### 2 ter. Datenschutz (A+1a `20261125100000`, A+1b `20261125110000` — fiche TB.2 FICHE 2)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:datenschutz"] = "an"` (fiche
+`docs/schalter/tagesbericht-datenschutz.md`) ; l'une absente = 42501 « Datenschutz-Funktionen sind ausgeschaltet ».
+Qui : exactement `tagesbericht_konto()` (leitung = `sonder.vollzugriff` ; buero = compte bureau actif) ; anon,
+Mitarbeiter, compte inactif → 42501. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+
+| RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres (tous à passer, `null` compris) | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_hinweis_lesen` | — | soi | `Hinweis` |
+| `tagesbericht_hinweis_bestaetigen` | `p_fassung int` (= `HINWEIS_FASSUNG` ; autre / null → 22023 « Veraltete Fassung des Datenschutzhinweises — bitte neu laden ») | soi | `Hinweis` |
+| `tagesbericht_auskunft` | `p_jahr int\|null` (null = sommaire ; 2000 … année de Berlin, sinon 22023 « Jahr ungültig ») | **toujours soi** (aucun paramètre de profil) | `Auskunft` \| `AuskunftJahr` |
+| `tagesbericht_text_schwaerzen` | `p_profil uuid\|null` (null = soi), `p_datum date`, `p_thema_id uuid\|null`, `p_feld "erledigt"\|"geplant"\|"zielbezug"\|"verlauf"`, `p_version int` (la version lue) | soi ; un autre profil : leitung seule | `Tag` (§2, version + 1) |
+| `tagesbericht_aufbewahrung_purgen` (A+1b) | `p_stichtag date\|null`, `p_ausfuehren bool` (défaut false = à blanc) | **`service_role` seul** — aucun appel client, aucun écran | `Loeschlauf` |
+
+Internes (EXECUTE `service_role` seul, jamais du client) : `tagesbericht_datenschutz_an()`, `tagesbericht_hinweis_fassung()`
+(= 1 = `HINWEIS_FASSUNG` de `konstanten.js`), `tagesbericht_datenschutz_konto()`.
+
+Refus de `tagesbericht_text_schwaerzen`, dans cet ordre :
+`42501` clé / compte, ou un bureau sur le profil d'un autre (« Keine Berechtigung — nur den eigenen Tagesbericht ») ·
+`22023` « Schwärzen: Feld ungültig » (feld inconnu ou null, `verlauf` AVEC thema, un texte SANS thema) ·
+`22023` « Kein Eintrag an diesem Tag » (aucun jour non archivé) · `40001` « Ein anderes Gerät war schneller — bitte
+neu laden » (version ≠ celle du jour ; recharger, rien écrit) · `22023` « Nichts zu schwärzen » (champ déjà vide, tâche
+sans entrée, ou `verlauf` sans aucune « vorher » non nulle). Un champ schwärzé reste une entrée à champ null (pas de
+DELETE) : la `TextAnzeige` d'un champ vide reste « — ».
+
+```
+Hinweis      = { aktuell:int, fassung:int|null, am:iso|null }      // fassung < aktuell (ou null) → montrer la carte
+Auskunft     = { person:{ profil_id, std_von:"HH:MM:SS"|null, std_bis, farbe, geaendert_am, hinweis_fassung, hinweis_am }|null,
+                 zuordnungen:[{ funktion_id, funktion:name, art:"haupt"|"vertretung", gueltig_ab, gueltig_bis, archiviert:bool }],
+                 jahre:[{ jahr:int, tage:int }],                     // jours archivés compris
+                 erinnerungen:[{ tag, tage:["YYYY-MM-DD"], gesendet_am:iso, kanal, archiviert:bool }] }   // JAMAIS von_profil
+AuskunftJahr = { jahr:int, tage:[ Tag & { korrekturen:[Korrektur], erstellt_am:iso, archiviert:bool } ],
+                 themen:[{ id, funktion_id, titel }] }               // les tâches citées par les entrées de l'année
+Korrektur    = { feld:"status", vorher:<statut>|null, am }
+             | { feld:"zeit", vorher:{von,bis}|null, am }
+             | { feld:"erledigt"|"geplant"|"zielbezug", thema_id, am, art:"text_geaendert" }   // jamais le texte
+             | { art:"geschwaerzt", feld:"erledigt"|"geplant"|"zielbezug"|"verlauf", thema_id|null, am,
+                 durch:"selbst"|"leitung" }                          // un rôle, JAMAIS un uuid
+             // après « verlauf » : vorher = null partout (feld et am gardés)
+Loeschlauf   = { stichtag, grenze:"YYYY-01-01", ausgefuehrt:bool, vorher, faellig, geloescht, nachher }
+             // chacun { tagesbericht_eintraege:int, tagesbericht_tage:int, tagesbericht_erinnerungen:int } ; nombres seuls
+```
+
+Téléchargement (Art. 20) : le JSON reçu de `tagesbericht_auskunft`, tel quel, sans ajout. Aucune de ces RPC n'écrit
+dans `event_log` ni `app_state`. Purge (A+1b) : un jour de l'année J vit jusqu'au 31.12.(J+3) ; refus `22023`
+« Stichtag liegt in der Zukunft », `42501` (appel réel sans la clé), `P0001` (compte AVANT / APRÈS faux : rien effacé).
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
