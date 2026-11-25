@@ -40,7 +40,7 @@ Entscheid §0 Q5 des Inhabers: Aufbewahrung „Ende des Jahres + 3 Jahre“ mit 
 
 ## Beweise
 
-- `src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js` — ⓐ nur service_role, ⓑ Probelauf als Standard (auch mit allen Schlüsseln an), ⓒ Stichtag in der Zukunft 22023, ⓒbis Stichtag 2025-12-31 → 22023 (Probe wie echt; 01.01.2026 angenommen), ⓓ echter Lauf ohne `aufbewahrung_loeschen` (fehlt, `"aus"`, andere Werte, nur Modul) 42501, ⓓbis `datenschutz = an` aber `aufbewahrung_loeschen` fehlt → 42501 (und der Migrationstext liest `tagesbericht:datenschutz` nicht mehr), ⓔ angenommen mit dem eigenen Schlüssel allein (Fälligkeit 31.12.2026 gelöscht, 01.01.2027 bleibt), ⓔbis falsche Zählung → P0001, ⓕ geschlossene Liste, ⓖ Wiederholung 0, ⓘ Sperre nur im echten Lauf (`pg_locks` der Transaktion), ⓗ Hin / Rück / Wieder-hin.
+- `src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js` — ⓐ nur service_role, ⓑ Probelauf als Standard (auch mit allen Schlüsseln an), ⓑbis Protokoll „nie löschen“: `service_role` nur SELECT und INSERT, UPDATE / DELETE / TRUNCATE → 42501 (FIX5), ⓒ Stichtag in der Zukunft 22023, ⓒbis Stichtag 2025-12-31 → 22023 (Probe wie echt; 01.01.2026 angenommen), ⓓ echter Lauf ohne `aufbewahrung_loeschen` (fehlt, `"aus"`, andere Werte, nur Modul) 42501, ⓓbis `datenschutz = an` aber `aufbewahrung_loeschen` fehlt → 42501 (und der Migrationstext liest `tagesbericht:datenschutz` nicht mehr), ⓔ angenommen mit dem eigenen Schlüssel allein (Fälligkeit 31.12.2026 gelöscht, 01.01.2027 bleibt), ⓔbis falsche Zählung → P0001, ⓕ geschlossene Liste, ⓖ Wiederholung 0, ⓘ Sperre nur im echten Lauf (`pg_locks` der Transaktion), ⓗ Hin / Rück / Wieder-hin.
 
 ## Vor dem Einschalten
 

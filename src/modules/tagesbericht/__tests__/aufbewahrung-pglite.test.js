@@ -179,6 +179,28 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
     expect(json).not.toMatch(/Bea|Carl|0000-4000|2026-|2029-|buero/);
   });
 
+  it("ⓑbis « Nie löschen » (FIX5, M8 point 4) : service_role lit et ajoute au protocole, mais ni UPDATE, ni DELETE, ni TRUNCATE → 42501, les lignes restent", async () => {
+    const vorher = await q("select * from public.tagesbericht_loeschprotokoll order by am, id");
+    expect(vorher.length, "le protocole a des lignes (ⓑ)").toBeGreaterThan(0);
+    for (const sql of [
+      "update public.tagesbericht_loeschprotokoll set ausgefuehrt = true",
+      "update public.tagesbericht_loeschprotokoll set zahlen = '{}'::jsonb where id = (select min(id::text)::uuid from public.tagesbericht_loeschprotokoll)",
+      "delete from public.tagesbericht_loeschprotokoll",
+      "truncate public.tagesbericht_loeschprotokoll",
+    ]) expect(await code(als("dienst", () => q(sql))), sql).toBe("42501");
+    expect(await q("select * from public.tagesbericht_loeschprotokoll order by am, id"), "rien n'a bougé").toEqual(vorher);
+    expect(await eins(`select has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'select') sel,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'insert') ins,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'update') upd,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'delete') del,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'truncate') trunc,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'references') ref,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'trigger') trg`))
+      .toEqual({ sel: true, ins: true, upd: false, del: false, trunc: false, ref: false, trg: false });
+    // la lecture directe du service_role marche (les autres : 42501, ⓐ)
+    expect((await als("dienst", () => q("select count(*)::int n from public.tagesbericht_loeschprotokoll")))[0].n).toBe(vorher.length);
+  });
+
   it("ⓒ refus · Stichtag futur → 22023, aucun protocole", async () => {
     const n = await protokolle();
     expect(await code(purgen("dienst", "2030-01-06"))).toBe("22023");
