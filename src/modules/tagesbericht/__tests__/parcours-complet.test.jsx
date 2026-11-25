@@ -528,6 +528,8 @@ describe.skipIf(REFERENZ_MODUS)("①–⑤ le parcours en gestes (miniHooks ; po
       useStand: (von, bis) => { const q = useAbfrage(["st", von, bis], () => repo.standLesen({ von, bis }), !!von && !!bis); return { stand: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
       useErinnern: () => ({ erinnern: (a) => repo.erinnern(a || {}).then((r) => { neu(); return r; }), vermerken: (a) => repo.erinnerungVermerken(a || {}).then((r) => { neu(); return r; }), laeuft: false, fehler: null }),
       useHinweis: ({ an = true } = {}) => { const q = useAbfrage(["h"], () => repo.hinweisLesen(), an); return { hinweis: q.daten, laedt: q.laedt, fehler: q.fehler, bestaetigen: schreibend((f) => repo.hinweisBestaetigen(f)), laeuft: false, bestaetigenFehler: null }; },
+      // A+2b · les Angaben Art. 13 (intégration TB.2 int2) : la vraie porte ; une écriture acceptée relit (le Hinweis aussi).
+      useHinweisAngaben: ({ an = true } = {}) => { const q = useAbfrage(["ha"], () => repo.hinweisAngabenLesen(), !!an); return { angaben: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden, schreiben: schreibend((a) => repo.hinweisAngabenSchreiben(a || {}), { auch40001: true }), laeuft: false }; },
       useAuskunft: (jahr = null, { an = true } = {}) => { const q = useAbfrage(["a", jahr], () => repo.auskunft({ jahr }), an); return { auskunft: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
       auskunftHolen: (jahr) => repo.auskunft({ jahr }),
       useSchwaerzen: () => ({ schwaerzen: schreibend((a) => repo.schwaerzen(a || {}), { auch40001: true }), laeuft: false, fehler: null }),
@@ -561,6 +563,15 @@ describe.skipIf(REFERENZ_MODUS)("①–⑤ le parcours en gestes (miniHooks ; po
       useRang: () => ({ rangSetzen: schreibend((z, r) => vtr.rangSetzen(z, r)), geteiltSetzen: schreibend((f, g) => vtr.geteiltSetzen(f, g)), laeuft: false, fehler: null }),
       // C · Wochenvorrat (hooks.js, intégration C de TB.2) : la vraie porte (démo : vorratDemo.js).
       useVorrat: ({ an = true } = {}) => { const q = useAbfrage(["vr"], () => repo.vorratLesen(), !!an); return { vorrat: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      // F2 · Vorschlag (hooks.js section F2, intégration TB.2 int2) : la vraie porte (démo : demo.js F2) ; « setzen » et
+      // « abwaehlen » stables (comme les useCallback de hooks.js) : HerkunftQuelle les remonte au TagEditor par un effet.
+      useVorschlag: (datum, { an = true } = {}) => { const q = useAbfrage(["vs", datum], () => repo.vorschlagLesen({ datum }), !!an && !!datum); return { vorschlag: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useHerkunft: (datum, { an = true } = {}) => {
+        const q = useAbfrage(["hk", datum], () => repo.herkunftLesen({ datum }), !!an && !!datum);
+        const setzen = R.useCallback(schreibend(({ thema_id, feld, wert = null } = {}) => repo.herkunftSetzen({ datum, thema_id, feld, wert })), [datum]);
+        const abwaehlen = R.useCallback(schreibend((aus) => repo.vorschlagAbwahl(aus)), []);
+        return { herkunft: (q.daten && q.daten.herkunft) || null, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden, setzen, abwaehlen, laeuft: false };
+      },
       useZieleSchreiben: () => ({
         schreiben: schreibend((ops) => ziele.zieleSchreiben(ops), { auch40001: true }),
         messpunkt: schreibend((a) => ziele.messpunktSchreiben(a), { auch40001: true }),
@@ -568,6 +579,43 @@ describe.skipIf(REFERENZ_MODUS)("①–⑤ le parcours en gestes (miniHooks ; po
         auszuege: (a) => ziele.hindernisAuszuege(a),
         laeuft: false,
       }),
+    };
+  });
+  // E4 · Zielgespräch et D4 · Übergabe (intégration TB.2 int2) : leurs hooks vivent hors de hooks.js ; même moteur mince
+  // (la vraie porte ; une écriture acceptée ou en conflit relit).
+  vi.doMock("../zielgespraechHooks.js", async () => {
+    const echt = await vi.importActual("../zielgespraechHooks.js");
+    const RR = await import("react");
+    const { istFehler, KONFLIKT_CODE } = await import("../repository.js");
+    const { zielgespraechRepository: zg } = await import("../zielgespraechRepository.js");
+    const lies = (key, fn, an) => {
+      const basis = JSON.stringify(key);
+      const [st, set] = RR.useState(() => ({ basis: null, r: null }));
+      RR.useEffect(() => { if (!an) return undefined; let lebt = true; Promise.resolve(fn()).then((r) => { if (lebt) set({ basis, r }); }); return () => { lebt = false; }; }, [basis, an, G.gen]);
+      const da = an && st.basis === basis;
+      return { daten: da && !istFehler(st.r) ? st.r : null, laedt: !!an && !da, fehler: da && istFehler(st.r) ? st.r : null, neuLaden: () => { G.gen += 1; return Promise.resolve(); } };
+    };
+    return {
+      ...echt,
+      zielgespraechNeuLaden: () => { G.gen += 1; return Promise.resolve(); },
+      useZielgespraeche: (profil = null, { aktiv = true } = {}) => lies(["zg", profil], () => zg.lesen({ profil }), !!aktiv),
+      useZielgespraechUebersicht: ({ aktiv = true } = {}) => lies(["zgu"], () => zg.uebersicht(), !!aktiv),
+      useZielgespraechSchreiben: () => ({ schreiben: (op) => Promise.resolve(zg.schreiben(op)).then((r) => { if (!istFehler(r) || r.code === KONFLIKT_CODE) G.gen += 1; return r; }), laeuft: false }),
+    };
+  });
+  vi.doMock("../uebergabe.js", async () => {
+    const echt = await vi.importActual("../uebergabe.js");
+    const RR = await import("react");
+    const { istFehler } = await import("../repository.js");
+    return {
+      ...echt,
+      useUebergabe: ({ an = true } = {}) => {
+        const [st, set] = RR.useState(() => ({ da: false, r: null }));
+        RR.useEffect(() => { if (!an) return undefined; let lebt = true; Promise.resolve(echt.uebergabeRepository.lesen()).then((r) => { if (lebt) set({ da: true, r }); }); return () => { lebt = false; }; }, [an, G.gen]);
+        const da = an && st.da;
+        return { daten: da && !istFehler(st.r) ? st.r : null, laedt: !!an && !da, fehler: da && istFehler(st.r) ? st.r : null,
+          schreiben: (notiz, version = null) => Promise.resolve(echt.uebergabeRepository.schreiben({ notiz, version })).then((r) => { G.gen += 1; return r; }), laeuft: false };
+      },
     };
   });
   const R = await import("react");
