@@ -269,6 +269,47 @@ describe("G1 · les écrans", async () => {
       knopf(b, "Abteilung speichern").props.onClick(); await ruhe();
       expect(D.abteilung).toHaveBeenCalledWith({ funktion: "tank", rolle: "verwaltung" });
     });
+    it("k97p R1 · lecture refusée ({ fehler }) → Senden refuse et dit pourquoi, jamais « Funktion ohne Abteilung » ; « Erneut laden » relit", async () => {
+      const NICHT = "Aufträge konnten nicht geladen werden.";
+      D.laden = vi.fn(async () => ({ fehler: NICHT, code: null }));
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await rendern(e, R); await ruhe(); b = await rendern(e, R);
+      wahl(b, "funktion").props.onWahl("tank"); b = await rendern(e, R);
+      feld(b, "titel").props.onChange({ target: { value: "Kasse" } }); b = await rendern(e, R);
+      expect(wahl(b, "abteilung"), "sans lecture, l'Abteilung est inconnue : aucun « — Abteilung wählen — »").toBeUndefined();
+      expect(knopf(b, "Abteilung speichern")).toBeUndefined();
+      const senden = knopf(b, "Auftrag senden");
+      expect(senden.props.disabled).toBe(true);
+      expect(senden.props.title).toBe(NICHT);
+      expect(finden(b, "className", "tb-hinweis").map(text)).toContain(NICHT);
+      expect(finden(b, "role", "alert").map(text).filter((t) => t === NICHT), "une seule alerte").toHaveLength(1);
+      senden.props.onClick(); await ruhe();
+      b = await rendern(e, R);
+      expect(text(b)).not.toContain("Funktion ohne Abteilung");
+      expect(text(b)).not.toContain("Bitte zuerst die Abteilung speichern.");
+      expect(D.senden).not.toHaveBeenCalled();
+      const lesungen = D.laden.mock.calls.length;
+      D.laden = vi.fn(async () => ({ datum: HEUTE, quittung_stunden: 4, auftraege: LISTE, abteilungen: [{ funktion_id: "tank", rolle: "kraftstoff" }] }));
+      knopf(b, "Erneut laden").props.onClick(); await ruhe();
+      b = await rendern(e, R); await ruhe(); b = await rendern(e, R);
+      expect(D.laden).toHaveBeenCalledTimes(1);
+      expect(lesungen).toBeGreaterThan(0);
+      expect(knopf(b, "Erneut laden")).toBeUndefined();
+      expect(wahl(b, "abteilung").props.value).toBe("kraftstoff");
+      expect(text(b)).not.toContain(NICHT);
+      expect(knopf(b, "Auftrag senden").props.disabled).toBe(false);
+      knopf(b, "Auftrag senden").props.onClick(); await ruhe();
+      expect(D.senden).toHaveBeenCalledTimes(1);
+    });
+    it("k97p R1 · lecture qui lève → même refus, même « Erneut laden »", async () => {
+      D.laden = vi.fn(async () => { throw new Error("netz"); });
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await rendern(e, R); await ruhe(); b = await rendern(e, R);
+      wahl(b, "funktion").props.onWahl("tank"); b = await rendern(e, R);
+      expect(knopf(b, "Auftrag senden").props.disabled).toBe(true);
+      expect(knopf(b, "Auftrag senden").props.title).toBe("Aufträge konnten nicht geladen werden.");
+      expect(knopf(b, "Erneut laden")).toBeDefined();
+    });
     it("la tuile par fonction et la liste : rôle et date de la réception, jamais un profil", async () => {
       const b = await rendern(<AuftraegeLeitung heute={HEUTE} />, R);
       const t = text(finden(b, "className", "tb-auftrag-uebersicht")[0]);
