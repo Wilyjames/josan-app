@@ -254,3 +254,7 @@ Limites (inchangées, la délégation ne les lève pas) : M8 seul pose ; le OUI/
 - F : la GF ne voit pas la marque « aus Vorschlag » ; panneau Verlauf activé par chaque personne, éteint par défaut ; dictée sur l'appareil seulement ; « Alles wie geplant » gardé, avec confirmation.
 - G : relais de chaîne manuel ; délai de quittance 4 h le même jour ouvré ; seuil d'apprentissage 3 jours distincts sur 28 ; chaque fonction rattachée à une Abteilung ; une chaîne démarre par la GF ou par une tâche terminée.
 - UX : puces de statut Büro, Homeoffice, Außendienst, Urlaub (+ « Mehr ») ; Leitsatz en bas de page.
+
+## Additif 25.11 ~00:20Z — deux réponses du propriétaire (fiches de lot)
+- **Teamleiter et A-ersatz** : « Teamleiter ne lit plus ». Aucun droit neuf : seuls la GF et l'admin lisent les Tagesberichte ; le Teamleiter perd le rapport du jour des bureaux qui ont basculé. La pose d'A-ersatz n'attend plus rien de ce côté.
+- **Art. 13** : « La GF remplit plus tard ». Le texte est programmé avec trois mentions à saisir dans l'app par la GF (responsable, prestataire de l'IA, signataire) — jamais dans le dépôt ; la clé `tagesbericht:datenschutz` ne s'allume qu'une fois ces mentions remplies.
