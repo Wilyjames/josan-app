@@ -1,0 +1,729 @@
+// ============================================================
+//  TAGESBERICHT · ÉTAPE D, LOTS D0 + D1 — FONCTIONS VIVANTES (20261125200000) sous un vrai Postgres (PGlite,
+//  toutes les migrations ; la nôtre jouée à part, APRÈS les droits de table de Supabase comme en prod, pour
+//  mesurer avant / après). Concept TB.2 v7 §0 (Q6, P6 = NON), §4 D ; axe T3 §2, §4. Données INVENTÉES.
+//  Le jour de Berlin est FIXÉ par le banc (public.tagesbericht_heute() relit `tb.heute`) : mercredi 18.11.2026.
+//   ⓪ sans la migration : aucune fonction neuve ; puis la migration
+//   ① clé tagesbericht:vertretung absente / « aus » / autre valeur : lecture et référentiel AU BIT PRÈS d'avant ;
+//     refus · les 4 RPC neuves → 42501, rien écrit ; refus · module absent → 42501
+//   ② refus · anon, Mitarbeiter, bureau inactif, GF inactive → 42501
+//   ③ clé AUS : rang et geteilt d'une op ignorés, deux titulaires acceptés (Stufe A) ; D0 passif (trace sans clé)
+//   ④ D0 : une affectation modifiée garde l'ancienne valeur (korrekturen), jamais d'uuid ; rejeu = rien
+//   ⑤ rang : donné (1…20), gardé, null = sans rang ; refus · même rang qui se chevauche · 0 / 21 / x · rang d'un haupt
+//     → 22023 ; funktionUebergeben (stammOps) passe, jugé sur l'état FINAL du lot (ouvrir avant de clore passe aussi)
+//   ⑥ Q6 : konflikt d'avant visible ; refus · un titulaire de plus / élargi sans « geteilt », décocher → 22023 ;
+//     les rangs d'une fonction à conflit restent réglables ; avec la case → partagée
+//   ⑦ fenêtre : soi, leitung pour un autre, future, ouverte, id du serveur ; refus · un bureau pour un autre → 42501 ;
+//     refus · dates, chevauchement, archivée, inactif, non bureau, forme → 22023 ; PT409 ; rejeu ; rétroactif marqué
+//   ⑧ traeger_am (= traegerAm.js, D2) : haupt / vertretung (fenêtre, statut) / rang suivant / ungedeckt ; week-end et
+//     férié RP ; inactif ; konflikt ; archivée (jusqu'à son jour) ; partagée ; vacante ; égalités ; interne (42501)
+//   ⑨ « Kann nicht vertreten » : le remplaçant appelé seul, rang suivant, sans motif, rejeu, retrait ;
+//     refus · pas appelé → 42501 ; refus · date, fonction → 22023
+//   ⑩ tagesbericht_lesen sous la clé : vertretung_aktiv v2 (rang, borné), rang ; tagesbericht_vertretung_lesen (soi)
+//   ⑪ NON-FUITE : aucun statut d'autrui, aucune fenêtre ni id d'autrui chez le remplaçant ; aucune colonne de motif
+//   ⑫ Vertretungsplan (leitung) ; refus · > 62 jours → 22023, bureau → 42501
+//   ⑬ clé remise AUS avec des données D : lecture d'avant (v1), RPC neuves 42501
+//   ⑭ aucune ligne neuve dans event_log ni app_state
+//   ⑮ refus · tables et fonctions internes en direct → 42501 ; droits ; RLS ; role_permissions ; texte (aucun DELETE,
+//     aucun lien paie, jamais le module des absences RH)
+//   ⑯ aller → retour (les 3 corps d'avant mot pour mot, données gardées, la base marche) → re-aller
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
+import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
+import { STATUS_OHNE_BERICHT } from "../konstanten.js";
+import { funktionUebergeben } from "../stammOps.js";
+
+const MIG = "20261125200000_tagesbericht_vertretung.sql";
+const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125200000_tagesbericht_vertretung_inverse.sql");
+const RPC = ["tagesbericht_vertretung_lesen(date,date)", "tagesbericht_fenster_schreiben(jsonb,integer)",
+  "tagesbericht_kann_nicht(text,date,boolean)", "tagesbericht_vertretungsplan(date,date)"];
+const HELFER = ["tagesbericht_vertretung_an()", "tagesbericht_vertretung_konto()", "tagesbericht_abwesend_am(uuid,date)",
+  "tagesbericht_traeger_am(text,date)", "tagesbericht_zu_vertreten(uuid,date,date)", "tagesbericht_fenster_json(uuid)"];
+const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
+  "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
+  "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql"];
+const ERSETZT = ["tagesbericht_lesen(uuid,date,date)", "tagesbericht_stamm_lesen()", "tagesbericht_stamm_schreiben(jsonb)"];
+
+const uid = (i) => `00000000-0000-4000-8000-0000112520${String(i).padStart(2, "0")}`;
+const K = Object.freeze({
+  gf:   { sub: uid(1), email: "gabi.gerlach@tbvt.test", role: "disposition", drole: "chefin",     name: "Gabi Gerlach", aktiv: true },
+  anna: { sub: uid(2), email: "anna.arndt@tbvt.test",   role: "disposition", drole: "verwaltung", name: "Anna Arndt",   aktiv: true },
+  ben:  { sub: uid(3), email: "ben.bauer@tbvt.test",    role: "disposition", drole: "verwaltung", name: "Ben Bauer",    aktiv: true },
+  carl: { sub: uid(4), email: "carl.conrad@tbvt.test",  role: "disposition", drole: "verwaltung", name: "Carl Conrad",  aktiv: true },
+  dora: { sub: uid(5), email: "dora.dahl@tbvt.test",    role: "disposition", drole: "verwaltung", name: "Dora Dahl",    aktiv: true },
+  emil: { sub: uid(6), email: "emil.engel@tbvt.test",   role: "disposition", drole: "verwaltung", name: "Emil Engel",   aktiv: true },
+  mia:  { sub: uid(7), email: "mia.moser@tbvt.test",    role: "mitarbeiter", maId: "mia-m-tbvt",  name: "Mia Moser",    aktiv: true },
+  ina:  { sub: uid(8), email: "ina.inaktiv@tbvt.test",  role: "disposition", drole: "verwaltung", name: "Ina Inaktiv",  aktiv: false },
+  gfx:  { sub: uid(9), email: "gerd.gestern@tbvt.test", role: "disposition", drole: "chefin",     name: "Gerd Gestern", aktiv: false },
+});
+const T = { tank: uid(11), ln: uid(12), kasse: uid(13) };
+const Z = {
+  anna_tank: uid(21), ben_tank: uid(22), carl_tank: uid(23), dora_ln: uid(24), emil_ln: uid(25), ben_ln: uid(26),
+  anna_kasse: uid(27), dora_kasse: uid(28), carl_kasse: uid(29),
+};
+const F = { anna: uid(51), anna_alt: uid(52), ben: uid(53), gf: uid(54), anna_spaet: uid(55), dora: uid(56) };
+const HEUTE = "2026-11-18";
+const tag = (n) => { const d = new Date(`${HEUTE}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const TXT = { anna: "Anna Erledigt 15", ben: "Ben Erledigt 15" };
+
+let db, rechteVorher, zaehlerVorher, vorherLesen, vorherStamm, koerperVorher;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const eins = async (sql, p) => (await q(sql, p))[0];
+async function als(wer, fn) {
+  const claims = wer ? { sub: K[wer].sub, role: "authenticated" } : { role: "anon" };
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
+  await db.exec(wer ? "set role authenticated" : "set role anon");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+const rpc = (wer, sql, p) => als(wer, () => q(sql, p)).then((r) => r[0].r);
+const lesen = (wer, profil, von, bis) => rpc(wer, "select public.tagesbericht_lesen($1, $2, $3) r", [profil, von, bis]);
+const stammLesen = (wer = "gf") => rpc(wer, "select public.tagesbericht_stamm_lesen() r");
+const stamm = (ops, wer = "gf") => rpc(wer, "select public.tagesbericht_stamm_schreiben($1::jsonb) r", [JSON.stringify(ops)]);
+const schreiben = (wer, datum, t, version = null) =>
+  rpc(wer, "select public.tagesbericht_tag_schreiben($1, $2::jsonb, $3) r", [datum, JSON.stringify(t), version]);
+const fenster = (wer, f, version = null) =>
+  rpc(wer, "select public.tagesbericht_fenster_schreiben($1::jsonb, $2) r", [JSON.stringify(f), version]);
+// comme l'adaptateur de D2 (repository.js, vertretungRpc) : paramètres nommés, p_zurueck seulement pour retirer
+const kannNicht = (wer, funktion, datum, zurueck) => (zurueck === undefined
+  ? rpc(wer, "select public.tagesbericht_kann_nicht(p_funktion_id => $1, p_datum => $2) r", [funktion, datum])
+  : rpc(wer, "select public.tagesbericht_kann_nicht(p_funktion_id => $1, p_datum => $2, p_zurueck => $3) r", [funktion, datum, zurueck]));
+const vLesen = (wer, von, bis) => rpc(wer, "select public.tagesbericht_vertretung_lesen(p_von => $1, p_bis => $2) r", [von, bis]);
+const plan = (wer, von, bis) => rpc(wer, "select public.tagesbericht_vertretungsplan($1, $2) r", [von, bis]);
+const traeger = async (f, d) => (await eins("select public.tagesbericht_traeger_am($1, $2) r", [f, d])).r;
+const wer = (t) => Object.keys(K).find((k) => K[k].sub === t?.traeger) ?? null;
+/** [art, qui, rang] et les drapeaux qui ne valent pas leur défaut (werktag false, konflikt true, in_kraft false). */
+const kurz = (t) => t && [t.art, wer(t), t.rang, ...(t.werktag ? [] : ["we"]), ...(t.konflikt ? ["konflikt"] : []), ...(t.in_kraft ? [] : ["aus"])];
+const schalter = (werte) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+  on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:vertretung') || excluded.value`,
+  [JSON.stringify(werte)]);
+const AUS = { "tagesbericht:modul": "an" };
+const AN = { "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" };
+const RECHTE = "select permission, rolle::text r from public.role_permissions order by 1, 2";
+const schl = (x) => x.permission + "|" + x.r;
+const zuord = (id) => eins("select art, rang, gueltig_ab::text ab, gueltig_bis::text bis, archiviert_am is not null arch, korrekturen from public.tagesbericht_zuordnungen where id = $1", [id]);
+/** Ce que D écrit (pour « rien écrit »). */
+const standD = () => q(`select 'w' t, to_jsonb(w)::text v from public.tagesbericht_fenster w
+  union all select 'a', to_jsonb(a)::text from public.tagesbericht_absagen a
+  union all select 'z', to_jsonb(z)::text from public.tagesbericht_zuordnungen z
+  union all select 'f', to_jsonb(f)::text from public.tagesbericht_funktionen f order by 1, 2`);
+const zaehler = async () => ({
+  // les bascules de la clé (app_config) et les comptes inactivés par le banc lui-même (profiles, ⑧) : hors du compte
+  event_log: (await eins("select count(*)::int n from public.event_log where tabelle is distinct from 'app_config' and tabelle is distinct from 'profiles'")).n,
+  event_log_tb: (await eins("select count(*)::int n from public.event_log where tabelle like 'tagesbericht%'")).n,
+  app_state: (await eins("select count(*)::int n from public.app_state")).n,
+});
+const LESUNGEN = () => [["anna", null, tag(-30), tag(100)], ["ben", null, tag(-30), tag(100)], ["carl", null, tag(-10), tag(10)],
+  ["dora", null, tag(-10), tag(10)], ["gf", K.ben.sub, tag(-30), tag(100)], ["gf", K.anna.sub, tag(-3), tag(3)]];
+// l'une après l'autre : une seule connexion, et als() y pose le rôle et les claims
+const alleLesen = async () => { const out = []; for (const [w, p, v, b] of LESUNGEN()) out.push(await lesen(w, p, v, b)); return out; };
+const koerper = async () => Object.fromEntries(await Promise.all(ERSETZT.map(async (f) =>
+  [f, (await eins(`select prosrc from pg_proc where oid = 'public.${f}'::regprocedure`)).prosrc])));
+
+beforeAll(async () => {
+  expect(migrationsListe()).toContain(MIG);
+  expect(migrationsListe().at(-1), "la dernière du module").toBe(MIG);
+  // le module joué APRÈS les droits de table de Supabase, comme en prod (ses revoke tiennent alors)
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG] });
+  for (const f of DAVOR) await spielen(db, f);
+  for (const k of Object.values(K)) {
+    await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
+      [k.sub, k.email, k.role, k.drole || null, k.maId || null, k.name, k.aktiv]);
+  }
+  await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
+    as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$;`);
+  await q("select set_config('tb.heute', $1, false)", [HEUTE]);
+
+  // le décor de la Stufe A, par ses RPC (clé du module seule)
+  await schalter(AUS);
+  const ab = tag(-60);
+  await stamm([
+    { art: "funktion", id: "tank", name: "Tank", position: 1 },
+    { art: "funktion", id: "ln", name: "Leistungsnachweise", position: 2 },
+    { art: "funktion", id: "kasse", name: "Kasse", position: 3 },
+    { art: "thema", id: T.tank, funktion_id: "tank", titel: "Tankbelege prüfen", position: 1, gueltig_ab: ab },
+    { art: "thema", id: T.ln, funktion_id: "ln", titel: "LN schreiben", position: 1, gueltig_ab: ab },
+    { art: "thema", id: T.kasse, funktion_id: "kasse", titel: "Kassenbuch", position: 1, gueltig_ab: ab },
+    { art: "zuordnung", id: Z.anna_tank, profil_id: K.anna.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: ab },
+    { art: "zuordnung", id: Z.ben_tank, profil_id: K.ben.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab },
+    { art: "zuordnung", id: Z.carl_tank, profil_id: K.carl.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab },
+    { art: "zuordnung", id: Z.dora_ln, profil_id: K.dora.sub, funktion_id: "ln", rolle: "haupt", gueltig_ab: ab },
+    { art: "zuordnung", id: Z.emil_ln, profil_id: K.emil.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab },
+    { art: "zuordnung", id: Z.ben_ln, profil_id: K.ben.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab },
+    // Q6 en Stufe A : deux titulaires de la caisse, sans case (rien ne l'interdisait)
+    { art: "zuordnung", id: Z.anna_kasse, profil_id: K.anna.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: ab },
+    { art: "zuordnung", id: Z.dora_kasse, profil_id: K.dora.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: ab },
+    { art: "zuordnung", id: Z.carl_kasse, profil_id: K.carl.sub, funktion_id: "kasse", rolle: "vertretung", gueltig_ab: ab },
+  ]);
+  await schreiben("anna", tag(-3), { status: "buero", eintraege: [{ thema_id: T.tank, erledigt: TXT.anna }] });
+  await schreiben("anna", tag(-1), { status: "urlaub" });
+  await schreiben("ben", tag(-3), { status: "buero", eintraege: [{ thema_id: T.tank, erledigt: TXT.ben }] });
+  await schreiben("dora", tag(-2), { status: "frei" });
+
+  vorherLesen = await alleLesen();
+  vorherStamm = await stammLesen();
+  koerperVorher = await koerper();
+  await schalter({});
+  rechteVorher = await q(RECHTE);
+  zaehlerVorher = await zaehler();
+}, 600_000);
+afterAll(async () => { await db?.close(); });
+
+describe("Tagesbericht · D0 + D1 · Vertretung", () => {
+  it("⓪ sans la migration : aucune fonction neuve ; puis la migration se joue (deux fois)", async () => {
+    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
+    expect(vorherLesen[1].vertretung_aktiv.map((x) => [x.funktion_id, x.datum]).sort(), "le décor : Stufe A").toEqual([["ln", tag(-2)], ["tank", tag(-1)]]);
+    await spielen(db, MIG);
+    await spielen(db, MIG);
+    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
+  });
+
+  it("① clé absente / « aus » / « ja » : lecture et référentiel au bit près d'avant ; refus · RPC neuves → 42501, rien écrit", async () => {
+    const vorher = await standD();
+    for (const werte of [AUS, { ...AUS, "tagesbericht:vertretung": "aus" }, { ...AUS, "tagesbericht:vertretung": "ja" }]) {
+      await schalter(werte);
+      const w = JSON.stringify(werte);
+      expect(await alleLesen(), w).toEqual(vorherLesen);
+      expect(await stammLesen(), w).toEqual(vorherStamm);
+      for (const k of ["anna", "gf"]) {
+        expect(await code(vLesen(k, tag(0), tag(5))), `${w} ${k}`).toBe("42501");
+        expect(await code(fenster(k, { id: F.anna, von: tag(1), bis: tag(5) })), `${w} ${k}`).toBe("42501");
+        expect(await code(kannNicht(k, "tank", tag(1))), `${w} ${k}`).toBe("42501");
+        expect(await code(plan(k, tag(0), tag(5))), `${w} ${k}`).toBe("42501");
+      }
+    }
+    await schalter(AUS);
+    let meldung = null;
+    try { await vLesen("anna", tag(0), tag(5)); } catch (e) { meldung = e.message; }
+    expect(meldung).toBe("Vertretungs-Funktionen sind ausgeschaltet");
+    for (const werte of [{ "tagesbericht:vertretung": "an" }, { "tagesbericht:modul": "aus", "tagesbericht:vertretung": "an" }]) {
+      await schalter(werte);
+      expect(await code(lesen("ben", null, tag(0), tag(1))), "refus · module absent").toBe("42501");
+      expect(await code(vLesen("ben", tag(0), tag(1)))).toBe("42501");
+      expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(5) }))).toBe("42501");
+      expect(await code(kannNicht("ben", "tank", tag(1)))).toBe("42501");
+      expect(await code(plan("gf", tag(0), tag(5)))).toBe("42501");
+    }
+    expect(await standD(), "rien écrit").toEqual(vorher);
+  });
+
+  it("② refus · anon, Mitarbeiter, bureau inactif, GF inactive → 42501", async () => {
+    await schalter(AN);
+    const vorher = await standD();
+    for (const k of [null, "mia", "ina", "gfx"]) {
+      expect(await code(vLesen(k, tag(0), tag(5))), String(k)).toBe("42501");
+      expect(await code(fenster(k, { id: F.anna, von: tag(1), bis: tag(5) })), String(k)).toBe("42501");
+      expect(await code(kannNicht(k, "tank", tag(1))), String(k)).toBe("42501");
+      expect(await code(plan(k, tag(0), tag(5))), String(k)).toBe("42501");
+    }
+    expect(await standD()).toEqual(vorher);
+  });
+
+  it("③ clé AUS : rang et geteilt ignorés, deux titulaires acceptés (Stufe A) ; D0 trace quand même (passif)", async () => {
+    await schalter(AUS);
+    const ab = tag(-60);
+    expect(await stamm([
+      { art: "funktion", id: "probe", name: "Probe", position: 9, geteilt: true },
+      { art: "zuordnung", id: uid(31), profil_id: K.anna.sub, funktion_id: "probe", rolle: "haupt", gueltig_ab: ab },
+      { art: "zuordnung", id: uid(32), profil_id: K.dora.sub, funktion_id: "probe", rolle: "haupt", gueltig_ab: ab },
+      { art: "zuordnung", id: uid(33), profil_id: K.ben.sub, funktion_id: "probe", rolle: "vertretung", gueltig_ab: ab, rang: 5 },
+      // pour ⑧ (égalités) : des remplaçants sans rang, posés comme en Stufe A, sur des fonctions sans titulaire
+      { art: "funktion", id: "reihe", name: "Reihe", position: 10 },
+      { art: "zuordnung", id: uid(34), profil_id: K.ben.sub, funktion_id: "reihe", rolle: "vertretung", gueltig_ab: tag(-30) },
+      { art: "zuordnung", id: uid(35), profil_id: K.carl.sub, funktion_id: "reihe", rolle: "vertretung", gueltig_ab: tag(-60) },
+      { art: "funktion", id: "reihe2", name: "Reihe 2", position: 11 },
+      { art: "zuordnung", id: uid(36), profil_id: K.carl.sub, funktion_id: "reihe2", rolle: "vertretung", gueltig_ab: ab },
+      { art: "zuordnung", id: uid(37), profil_id: K.ben.sub, funktion_id: "reihe2", rolle: "vertretung", gueltig_ab: ab },
+    ])).toEqual({ angewendet: 10 });
+    expect(await eins("select geteilt from public.tagesbericht_funktionen where id = 'probe'")).toEqual({ geteilt: false });
+    expect((await zuord(uid(33))).rang, "rang ignoré sans la clé").toBeNull();
+    const s = await stammLesen();
+    expect(s.zuordnungen.find((z) => z.id === uid(33))).not.toHaveProperty("rang");
+    expect(s.funktionen.find((f) => f.id === "probe")).not.toHaveProperty("geteilt");
+    // D0 sans clé : la trace est posée (invisible), l'écriture reste celle d'avant
+    expect(await stamm([{ art: "zuordnung", id: uid(33), profil_id: K.ben.sub, funktion_id: "probe", rolle: "vertretung", gueltig_ab: ab, gueltig_bis: tag(50) }]))
+      .toEqual({ angewendet: 1 });
+    const z = await zuord(uid(33));
+    expect(z).toMatchObject({ bis: tag(50), rang: null });
+    expect(z.korrekturen.map((k) => [k.feld, k.vorher])).toEqual([["gueltig_bis", null]]);
+    expect(await stamm([{ art: "funktion", id: "probe", name: "Probe", position: 9, archiviert: true }])).toEqual({ angewendet: 1 });
+  });
+
+  it("④ D0 : une affectation modifiée garde l'ancienne valeur ({ feld, vorher, am }) ; rejeu identique = aucune trace", async () => {
+    await schalter(AN);
+    const ab = tag(-60);
+    const ops = [
+      { art: "zuordnung", id: Z.ben_tank, profil_id: K.ben.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
+      { art: "zuordnung", id: Z.carl_tank, profil_id: K.carl.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab, rang: 2 },
+      { art: "zuordnung", id: Z.emil_ln, profil_id: K.emil.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
+      { art: "zuordnung", id: Z.ben_ln, profil_id: K.ben.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang: 2 },
+    ];
+    expect(await stamm(ops)).toEqual({ angewendet: 4 });
+    const z = await zuord(Z.ben_tank);
+    expect(z.rang).toBe(1);
+    expect(z.korrekturen).toHaveLength(1);
+    expect(z.korrekturen[0]).toMatchObject({ feld: "rang", vorher: null });
+    expect(Object.keys(z.korrekturen[0]).sort()).toEqual(["am", "feld", "vorher"]);
+    expect(await stamm(ops), "rejeu").toEqual({ angewendet: 4 });
+    expect((await zuord(Z.ben_tank)).korrekturen, "rejeu identique : aucune trace").toHaveLength(1);
+    // dates, puis retour : chaque ancienne valeur reste ; rang absent = gardé
+    const c = { art: "zuordnung", id: Z.carl_tank, profil_id: K.carl.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab };
+    await stamm([{ ...c, gueltig_bis: tag(200) }]);
+    await stamm([{ ...c, gueltig_ab: tag(-59), gueltig_bis: null }]);
+    await stamm([c]);
+    expect((await zuord(Z.carl_tank)).korrekturen.map((k) => [k.feld, k.vorher])).toEqual([
+      ["rang", null], ["gueltig_bis", null], ["gueltig_ab", ab], ["gueltig_bis", tag(200)], ["gueltig_ab", tag(-59)]]);
+    expect((await zuord(Z.carl_tank)).rang, "rang absent = gardé").toBe(2);
+    // la leitung lit rang, geteilt et korrekturen ; jamais un uuid dans une korrektur
+    const s = await stammLesen();
+    expect(s.zuordnungen.find((x) => x.id === Z.carl_tank)).toMatchObject({ rang: 2, archiviert: false });
+    expect(s.zuordnungen.find((x) => x.id === Z.anna_tank)).toMatchObject({ rang: null, korrekturen: [] });
+    expect(s.funktionen.find((f) => f.id === "kasse")).toMatchObject({ geteilt: false });
+    const alle = JSON.stringify(await q("select korrekturen from public.tagesbericht_zuordnungen"));
+    for (const k of Object.values(K)) expect(alle, k.email).not.toContain(k.sub);
+  });
+
+  it("⑤ rang : null = sans rang ; refus · même rang qui se chevauche → 22023 (tout ou rien) ; refus · 0, 21, x, 1.5 ; refus · rang d'un haupt", async () => {
+    await schalter(AN);
+    const ab = tag(-60);
+    const vorher = await standD();
+    const meldung = async (p) => { try { await p; return null; } catch (e) { return [e.code, e.message]; } };
+    expect(await meldung(stamm([
+      { art: "funktion", id: "ln", name: "LN umbenannt", position: 2 },
+      { art: "zuordnung", id: Z.ben_ln, profil_id: K.ben.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
+    ]))).toEqual(["22023", "Änderung Nr. 2 ungültig — Rang schon vergeben"]);
+    expect(await code(stamm([{ art: "zuordnung", id: uid(40), profil_id: K.carl.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: tag(5), rang: 2 }])),
+      "rang 2 déjà tenu dans la période").toBe("22023");
+    for (const rang of [0, 21, -1, "x", "1", 1.5, true]) {
+      expect(await meldung(stamm([{ art: "zuordnung", id: uid(40), profil_id: K.carl.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang }])), String(rang))
+        .toEqual(["22023", "Änderung Nr. 1 ungültig — Rang: ganze Zahl von 1 bis 20"]);
+    }
+    expect(await meldung(stamm([{ art: "zuordnung", id: uid(40), profil_id: K.carl.sub, funktion_id: "ln", rolle: "haupt", gueltig_ab: tag(300), rang: 1 }])),
+      "refus · rang d'un haupt").toEqual(["22023", "Änderung Nr. 1 ungültig — Rang: nur für eine Vertretung"]);
+    expect(await standD(), "rien écrit").toEqual(vorher);
+    // neuve sans rang : sans rang (pas de rang deviné) ; 20 ; null explicite = sans rang ; puis archivée (une trace)
+    const neu = { art: "zuordnung", id: uid(41), profil_id: K.anna.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: tag(-10) };
+    expect(await stamm([neu])).toEqual({ angewendet: 1 });
+    expect((await zuord(uid(41))).rang).toBeNull();
+    await stamm([{ ...neu, rang: 20 }]);
+    expect((await zuord(uid(41))).rang).toBe(20);
+    await stamm([{ ...neu, rang: null }]);
+    expect((await zuord(uid(41))).rang, "null = sans rang").toBeNull();
+    await stamm([{ ...neu, archiviert: true }]);
+    expect((await zuord(uid(41))).korrekturen.map((k) => [k.feld, k.vorher])).toEqual([["rang", null], ["rang", 20], ["archiviert", false]]);
+    // même rang sans chevauchement : permis
+    expect(await stamm([
+      { art: "funktion", id: "post", name: "Post", position: 12 },
+      { art: "zuordnung", id: uid(42), profil_id: K.carl.sub, funktion_id: "post", rolle: "vertretung", gueltig_ab: ab, gueltig_bis: tag(11), rang: 1 },
+      { art: "zuordnung", id: uid(43), profil_id: K.dora.sub, funktion_id: "post", rolle: "vertretung", gueltig_ab: tag(12), rang: 1 },
+    ])).toEqual({ angewendet: 3 });
+  });
+
+  it("⑤ funktionUebergeben (stammOps) passe ; jugé sur l'état FINAL du lot (ouvrir avant de clore passe)", async () => {
+    await schalter(AN);
+    const ab = tag(-60);
+    await stamm([
+      { art: "funktion", id: "abgabe", name: "Abgabe", position: 13 },
+      { art: "zuordnung", id: uid(44), profil_id: K.anna.sub, funktion_id: "abgabe", rolle: "haupt", gueltig_ab: ab },
+      { art: "zuordnung", id: uid(45), profil_id: K.carl.sub, funktion_id: "abgabe", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
+    ]);
+    const ops = funktionUebergeben({ stamm: await stammLesen(), funktion_id: "abgabe", von_profil: K.anna.sub, an_profil: K.carl.sub, ab: tag(5), vonWirdVertretung: true });
+    expect(await stamm(ops)).toEqual({ angewendet: ops.length });
+    const offen = (await stammLesen()).zuordnungen.filter((z) => z.funktion_id === "abgabe" && !z.archiviert && z.gueltig_bis === null);
+    expect(offen.map((z) => [z.profil_id === K.carl.sub ? "carl" : "anna", z.art, z.rang]).sort()).toEqual([["anna", "vertretung", null], ["carl", "haupt", null]]);
+    expect((await zuord(uid(44))).korrekturen.map((k) => [k.feld, k.vorher])).toEqual([["gueltig_bis", null]]);
+    const zurueck = funktionUebergeben({ stamm: await stammLesen(), funktion_id: "abgabe", von_profil: K.carl.sub, an_profil: K.anna.sub, ab: tag(20) });
+    expect(await stamm([...zurueck].reverse()), "ouvrir avant de clore").toEqual({ angewendet: zurueck.length });
+    await stamm([{ art: "funktion", id: "abgabe", name: "Abgabe", position: 13, archiviert: true }]);
+  });
+
+  it("⑥ Q6 : konflikt d'avant ; refus · un titulaire de plus ou élargi sans « geteilt », décocher → 22023 ; avec la case → partagée", async () => {
+    await schalter(AN);
+    const ab = tag(-60);
+    expect(kurz(await traeger("kasse", tag(0))), "deux titulaires d'avant, sans case").toEqual(["ungedeckt", null, null, "konflikt"]);
+    const carlKasse = { art: "zuordnung", id: Z.carl_kasse, profil_id: K.carl.sub, funktion_id: "kasse", rolle: "vertretung", gueltig_ab: ab, rang: 1 };
+    expect(await stamm([carlKasse]), "un rang reste réglable").toEqual({ angewendet: 1 });
+    const vorher = await standD();
+    const meldung = async (p) => { try { await p; return null; } catch (e) { return [e.code, e.message]; } };
+    const zwei = ["22023", "Änderung Nr. 1 ungültig — Zwei Hauptverantwortliche gleichzeitig nur bei geteilter Funktion"];
+    expect(await meldung(stamm([{ art: "zuordnung", id: uid(46), profil_id: K.carl.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: tag(30) }])),
+      "refus · un second titulaire de Tank").toEqual(zwei);
+    expect(await meldung(stamm([{ art: "zuordnung", id: Z.dora_kasse, profil_id: K.dora.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: tag(-61) }])),
+      "refus · élargir un titulaire en conflit").toEqual(zwei);
+    expect(await meldung(stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3, geteilt: false }])), "refus · décocher")
+      .toEqual(["22023", "Änderung Nr. 1 ungültig — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden"]);
+    expect(await standD(), "rien écrit").toEqual(vorher);
+    expect(await stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3, geteilt: true }])).toEqual({ angewendet: 1 });
+    expect((await stammLesen()).funktionen.find((f) => f.id === "kasse")).toMatchObject({ geteilt: true });
+    expect(kurz(await traeger("kasse", tag(0)))).toEqual(["haupt", "anna", null]);
+    expect(await stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3 }]), "absente = gardée").toEqual({ angewendet: 1 });
+    expect(await eins("select geteilt from public.tagesbericht_funktionen where id = 'kasse'")).toEqual({ geteilt: true });
+  });
+
+  it("⑦ fenêtre : soi, future ; rejeu ; modifier (trace par rôle) ; refus · version → PT409", async () => {
+    await schalter(AN);
+    const w = await fenster("anna", { id: F.anna, von: tag(1), bis: tag(5) });
+    expect(w).toEqual({ id: F.anna, profil_id: K.anna.sub, von: tag(1), bis: tag(5), version: 1, archiviert: false, rueckwirkend: false });
+    expect(await eins("select quelle from public.tagesbericht_fenster where id = $1", [F.anna])).toEqual({ quelle: "selbst" });
+    expect(await fenster("anna", { id: F.anna, von: tag(1), bis: tag(5) }), "rejeu (sans version)").toEqual(w);
+    expect(await fenster("anna", { id: F.anna, profil_id: K.anna.sub, von: tag(1), bis: tag(5), grund: "ignoriert" }, 7), "rejeu (version quelconque, champ en trop)").toEqual(w);
+    expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(6) }, 2)), "refus · version").toBe("PT409");
+    expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(6) })), "refus · version absente").toBe("PT409");
+    expect(await fenster("anna", { id: F.anna, von: tag(1), bis: tag(6) }, 1)).toMatchObject({ bis: tag(6), version: 2 });
+    const k = (await eins("select korrekturen from public.tagesbericht_fenster where id = $1", [F.anna])).korrekturen;
+    expect(k).toHaveLength(1);
+    expect(k[0]).toMatchObject({ feld: "bis", vorher: tag(5), durch: "selbst" });
+    expect(Object.keys(k[0]).sort()).toEqual(["am", "durch", "feld", "vorher"]);
+  });
+
+  it("⑦ la leitung pose pour un autre (quelle leitung) ; ouverte puis finie ; id du serveur ; refus · un bureau pour un autre → 42501", async () => {
+    await schalter(AN);
+    expect(await fenster("gf", { id: F.ben, profil_id: K.ben.sub, von: tag(2), bis: tag(2) })).toMatchObject({ profil_id: K.ben.sub, version: 1 });
+    expect(await fenster("gf", { id: F.dora, profil_id: K.dora.sub, von: tag(5), bis: tag(5) })).toMatchObject({ profil_id: K.dora.sub });
+    expect(await fenster("gf", { id: F.anna_spaet, profil_id: K.anna.sub, von: tag(95), bis: tag(96) })).toMatchObject({ profil_id: K.anna.sub });
+    expect((await q("select quelle from public.tagesbericht_fenster where id = any ($1) order by quelle", [[F.ben, F.dora, F.anna_spaet]])).map((x) => x.quelle))
+      .toEqual(["leitung", "leitung", "leitung"]);
+    expect(await fenster("gf", { id: F.gf, von: tag(30), bis: null })).toMatchObject({ profil_id: K.gf.sub, bis: null });
+    expect(await fenster("gf", { id: F.gf, von: tag(30), bis: tag(31) }, 1)).toMatchObject({ bis: tag(31), version: 2 });
+    const ohneId = await fenster("gf", { id: null, von: tag(40), bis: tag(41) });
+    expect(ohneId.id).toMatch(/^[0-9a-f-]{36}$/);
+    const vorher = await standD();
+    expect(await code(fenster("ben", { id: uid(60), profil_id: K.anna.sub, von: tag(7), bis: tag(8) }))).toBe("42501");
+    expect(await code(fenster("ben", { id: F.anna, von: tag(1), bis: tag(9) }, 2)), "l'id de la fenêtre d'un autre").toBe("42501");
+    expect(await code(fenster("ben", { id: F.anna, archiviert: true }, 2))).toBe("42501");
+    expect(await standD()).toEqual(vorher);
+  });
+
+  it("⑦ refus · dates, chevauchement, forme, personne → 22023 (messages de traegerAm.js), rien écrit", async () => {
+    await schalter(AN);
+    const vorher = await standD();
+    const meldung = async (p) => { try { await p; return null; } catch (e) { return [e.code, e.message]; } };
+    const DATUM = "Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)";
+    const FORM = "Eingabe ungültig — keine Abwesenheit";
+    const neu = (x) => ({ id: uid(61), von: tag(10), bis: tag(12), ...x });
+    for (const [x, m] of [[{ bis: tag(9) }, "Abwesenheit: bis liegt vor von"], [{ von: tag(10), bis: tag(410) }, "Abwesenheit: höchstens 400 Tage"],
+      [{ von: tag(401), bis: tag(402) }, DATUM], [{ von: "2025-12-31", bis: "2026-01-02" }, DATUM], [{ von: null }, DATUM],
+      [{ von: "2026-13-01" }, DATUM], [{ bis: "morgen" }, DATUM], [{ id: "keine-uuid" }, FORM], [{ profil_id: "x" }, FORM],
+      [{ archiviert: "vielleicht" }, FORM], [{ archiviert: true }, FORM],
+      [{ von: tag(6), bis: tag(7) }, "Abwesenheit überschneidet sich mit einer anderen — bitte die bestehende ändern"]]) {
+      expect(await meldung(fenster("anna", neu(x))), JSON.stringify(x)).toEqual(["22023", m]);
+    }
+    expect(await code(fenster("gf", { id: uid(61), profil_id: K.emil.sub, von: tag(100), bis: tag(499) })), "400 jours : permis").toBe("ok");
+    await fenster("gf", { id: uid(61), profil_id: K.emil.sub, archiviert: true }, 1);
+    expect(await code(fenster("anna", null)), "null").toBe("22023");
+    expect(await code(rpc("anna", "select public.tagesbericht_fenster_schreiben('[1]'::jsonb, null) r")), "tableau").toBe("22023");
+    for (const p of [K.ina.sub, K.mia.sub]) {
+      expect(await meldung(fenster("gf", { id: uid(62), profil_id: p, von: tag(10), bis: tag(11) })))
+        .toEqual(["22023", "Person unbekannt oder kein aktives Büro-Konto"]);
+    }
+    expect(await meldung(fenster("gf", { id: F.ben, profil_id: K.anna.sub, von: tag(2), bis: tag(2) }, 1)))
+      .toEqual(["22023", "Eingabe ungültig — eine Abwesenheit wechselt nie die Person"]);
+    const nachher = await standD();
+    expect(nachher.filter((x) => !x.v.includes(uid(61)))).toEqual(vorher);
+  });
+
+  it("⑦ rétroactif (> 7 jours) : permis et marqué rueckwirkend ; archiver ; rejeu ; refus · modifier l'archivée → 22023", async () => {
+    await schalter(AN);
+    expect(await fenster("anna", { id: F.anna_alt, von: tag(-7), bis: tag(-7) }), "7 jours : pas rétroactif").toMatchObject({ rueckwirkend: false });
+    const w = await fenster("anna", { id: F.anna_alt, von: tag(-20), bis: tag(-7) }, 1);
+    expect(w).toMatchObject({ von: tag(-20), rueckwirkend: true, version: 2 });
+    const a = await fenster("anna", { id: F.anna_alt, von: tag(-20), bis: tag(-7), archiviert: true }, 2);
+    expect(a).toMatchObject({ archiviert: true, version: 3, rueckwirkend: true });
+    expect(await fenster("anna", { id: F.anna_alt, archiviert: true }, 1), "rejeu").toEqual(a);
+    let m = null;
+    try { await fenster("anna", { id: F.anna_alt, von: tag(-20), bis: tag(-7) }, 3); } catch (e) { m = [e.code, e.message]; }
+    expect(m).toEqual(["22023", "Abwesenheit ist archiviert"]);
+    expect((await eins("select korrekturen from public.tagesbericht_fenster where id = $1", [F.anna_alt])).korrekturen.map((k) => [k.feld, k.vorher, k.durch]))
+      .toEqual([["von", tag(-7), "selbst"], ["archiviert", false, "selbst"]]);
+    expect((await eins("select count(*)::int n from public.tagesbericht_fenster")).n, "aucun DELETE").toBe(8);
+  });
+
+  it("⑧ traeger_am : haupt ; vertretung (fenêtre, statut) avec rang ; rang suivant ; inactif ; week-end, férié RP ; inconnue → null", async () => {
+    await schalter(AN);
+    expect(await traeger("tank", tag(0))).toEqual({ funktion_id: "tank", datum: tag(0), traeger: K.anna.sub, art: "haupt", rang: null,
+      geteilt: false, werktag: true, in_kraft: true, konflikt: false });
+    expect(kurz(await traeger("tank", tag(1))), "fenêtre de la titulaire").toEqual(["vertretung", "ben", 1]);
+    expect(kurz(await traeger("tank", tag(2))), "le rang 1 aussi absent").toEqual(["vertretung", "carl", 2]);
+    expect(kurz(await traeger("tank", tag(3))), "samedi : personne n'est appelé").toEqual(["haupt", "anna", null, "we"]);
+    expect(kurz(await traeger("tank", "2026-12-25")), "férié RP").toEqual(["haupt", "anna", null, "we"]);
+    expect(kurz(await traeger("tank", tag(-1))), "statut urlaub du jour").toEqual(["vertretung", "ben", 1]);
+    expect(kurz(await traeger("ln", tag(-2))), "statut frei du jour").toEqual(["vertretung", "emil", 1]);
+    await q("update public.profiles set aktiv = false where id = $1", [K.emil.sub]);
+    expect(kurz(await traeger("ln", tag(-2))), "remplaçant inactif : sauté").toEqual(["vertretung", "ben", 2]);
+    await q("update public.profiles set aktiv = true where id = $1", [K.emil.sub]);
+    await q("update public.profiles set aktiv = false where id = $1", [K.dora.sub]);
+    expect(kurz(await traeger("ln", tag(0))), "titulaire inactive = absente").toEqual(["vertretung", "emil", 1]);
+    await q("update public.profiles set aktiv = true where id = $1", [K.dora.sub]);
+    expect(kurz(await traeger("ln", tag(0)))).toEqual(["haupt", "dora", null]);
+    for (const [f, d] of [["gibtsnicht", tag(0)], [null, tag(0)], ["tank", null]]) expect(await traeger(f, d), `${f} ${d}`).toBeNull();
+    // archivée (Berlin, 20.11 00:30) : en vigueur jusqu'à ce jour inclus, puis plus
+    await q("update public.tagesbericht_funktionen set archiviert_am = '2026-11-19T23:30:00Z' where id = 'probe'");
+    expect(kurz(await traeger("probe", tag(2))), "le jour de l'archivage (deux titulaires sans case)").toEqual(["ungedeckt", null, null, "konflikt"]);
+    expect(kurz(await traeger("probe", tag(5)))).toEqual(["ungedeckt", null, null, "aus"]);
+  });
+
+  it("⑧ traeger_am : fonction partagée ; vacante ; égalités (rang null en dernier, début, profil) ; refus · appel direct → 42501", async () => {
+    await schalter(AN);
+    expect(kurz(await traeger("kasse", tag(0))), "les deux là : la première").toEqual(["haupt", "anna", null]);
+    expect((await traeger("kasse", tag(0))).geteilt).toBe(true);
+    expect(kurz(await traeger("kasse", tag(1))), "une absente : l'autre tient").toEqual(["haupt", "dora", null]);
+    expect(kurz(await traeger("kasse", tag(5))), "les deux absentes").toEqual(["vertretung", "carl", 1]);
+    expect(kurz(await traeger("post", tag(0))), "vacante : rang 1").toEqual(["vertretung", "carl", 1]);
+    expect(kurz(await traeger("post", tag(12)))).toEqual(["vertretung", "dora", 1]);
+    expect(kurz(await traeger("post", tag(5))), "carl encore là le 23").toEqual(["vertretung", "carl", 1]);
+    expect(kurz(await traeger("post", tag(3))), "vacante, samedi").toEqual(["ungedeckt", null, null, "we"]);
+    await stamm([{ art: "funktion", id: "leer", name: "Leer", position: 14 }]);
+    expect(kurz(await traeger("leer", tag(0))), "personne").toEqual(["ungedeckt", null, null]);
+    expect(kurz(await traeger("reihe", tag(0))), "sans rang : le début le plus ancien").toEqual(["vertretung", "carl", null]);
+    expect(kurz(await traeger("reihe2", tag(0))), "même début : le profil").toEqual(["vertretung", "ben", null]);
+    await stamm([{ art: "zuordnung", id: uid(34), profil_id: K.ben.sub, funktion_id: "reihe", rolle: "vertretung", gueltig_ab: tag(-30), rang: 1 }]);
+    expect(kurz(await traeger("reihe", tag(0))), "un rang passe avant null").toEqual(["vertretung", "ben", 1]);
+    expect((await zuord(uid(35))).rang, "l'autre reste sans rang").toBeNull();
+    for (const k of ["ben", "gf", null]) {
+      expect(await code(als(k, () => q("select public.tagesbericht_traeger_am('tank', $1)", [tag(0)]))), String(k)).toBe("42501");
+      expect(await code(als(k, () => q("select public.tagesbericht_abwesend_am($1, $2)", [K.anna.sub, tag(1)]))), String(k)).toBe("42501");
+    }
+    // ces fonctions d'essai sortent du monde (archivées, à une date passée fixe) : la suite ne lit que tank, ln, kasse
+    await stamm(["post", "leer", "reihe", "reihe2"].map((id, i) => ({ art: "funktion", id, name: id, position: 20 + i, archiviert: true })));
+    await q("update public.tagesbericht_funktionen set archiviert_am = '2026-11-01T10:00:00Z' where archiviert_am is not null");
+  });
+
+  it("⑨ « Kann nicht vertreten » : l'appelé seul, rang suivant, sans motif ; rejeu ; retrait ; rend { funktion_id, datum, kann_nicht }", async () => {
+    await schalter(AN);
+    const r = await kannNicht("carl", "tank", tag(2));
+    expect(r).toEqual({ funktion_id: "tank", datum: tag(2), kann_nicht: true });
+    expect(kurz(await traeger("tank", tag(2))), "plus personne").toEqual(["ungedeckt", null, null]);
+    expect(await kannNicht("carl", "tank", tag(2)), "rejeu (il n'est plus appelé)").toEqual(r);
+    expect((await eins("select count(*)::int n from public.tagesbericht_absagen where profil_id = $1", [K.carl.sub])).n, "une ligne").toBe(1);
+    expect(await kannNicht("carl", "tank", tag(2), true)).toEqual({ funktion_id: "tank", datum: tag(2), kann_nicht: false });
+    expect(kurz(await traeger("tank", tag(2)))).toEqual(["vertretung", "carl", 2]);
+    expect(await kannNicht("carl", "tank", tag(2), true), "retrait rejoué").toMatchObject({ kann_nicht: false });
+    await kannNicht("carl", "tank", tag(2));
+    expect(await eins("select count(*)::int n, count(archiviert_am)::int arch from public.tagesbericht_absagen where profil_id = $1", [K.carl.sub]))
+      .toEqual({ n: 2, arch: 1 });
+    expect(await kannNicht("ben", "tank", tag(1))).toMatchObject({ kann_nicht: true });
+    expect(kurz(await traeger("tank", tag(1))), "le rang suivant").toEqual(["vertretung", "carl", 2]);
+    expect(Object.keys(await kannNicht("ben", "tank", tag(1))).sort()).toEqual(["datum", "funktion_id", "kann_nicht"]);
+  });
+
+  it("⑨ refus · pas appelé ce jour-là → 42501 ; date passée / > 90 jours, fonction inconnue ou archivée → 22023 ; rien écrit", async () => {
+    await schalter(AN);
+    const vorher = await standD();
+    expect(await code(kannNicht("carl", "tank", tag(5))), "rang 2, le rang 1 est là").toBe("42501");
+    expect(await code(kannNicht("ben", "tank", tag(0))), "la titulaire est là").toBe("42501");
+    expect(await code(kannNicht("anna", "tank", tag(1))), "titulaire").toBe("42501");
+    expect(await code(kannNicht("dora", "tank", tag(1))), "sans affectation").toBe("42501");
+    expect(await code(kannNicht("anna", "tank", tag(1), true)), "retrait sans affectation").toBe("42501");
+    for (const [f, d] of [["tank", tag(-1)], ["tank", tag(91)], ["tank", null], ["gibtsnicht", tag(1)], ["probe", tag(1)], [null, tag(1)]]) {
+      expect(await code(kannNicht("ben", f, d)), `${f} ${d}`).toBe("22023");
+    }
+    expect(await standD()).toEqual(vorher);
+  });
+
+  it("⑩ tagesbericht_lesen sous la clé : vertretung_aktiv v2 (rang, borné à [heute − 7 ; heute + 90]) et rang, même forme", async () => {
+    await schalter(AN);
+    const b = await lesen("ben", null, tag(-10), tag(10));
+    expect(b.vertretung_aktiv).toEqual([
+      { funktion_id: "tank", datum: tag(-1), rang: 1 }, { funktion_id: "tank", datum: tag(5), rang: 1 }, { funktion_id: "tank", datum: tag(6), rang: 1 }]);
+    const c = await lesen("carl", null, tag(-10), tag(10));
+    expect(c.vertretung_aktiv).toEqual([{ funktion_id: "tank", datum: tag(1), rang: 2 }, { funktion_id: "kasse", datum: tag(5), rang: 1 }]);
+    expect((await lesen("emil", null, tag(-10), tag(10))).vertretung_aktiv).toEqual([
+      { funktion_id: "ln", datum: tag(-2), rang: 1 }, { funktion_id: "ln", datum: tag(5), rang: 1 }]);
+    expect(await lesen("gf", K.ben.sub, tag(-10), tag(10)), "la leitung lit la même chose").toEqual(b);
+    expect((await lesen("ben", null, tag(80), tag(100))).vertretung_aktiv, "heute + 95 : hors borne").toEqual([]);
+    expect((await lesen("ben", null, tag(5), tag(5))).vertretung_aktiv).toEqual([{ funktion_id: "tank", datum: tag(5), rang: 1 }]);
+    expect(b.zuordnungen.map((z) => [z.funktion_id, z.art, z.rang]).sort()).toEqual([["ln", "vertretung", 2], ["tank", "vertretung", 1]]);
+    expect(Object.keys(b).sort(), "aucune clé neuve").toEqual(Object.keys(vorherLesen[1]).sort());
+  });
+
+  it("⑩ tagesbericht_vertretung_lesen (soi, ≤ 62 jours) : fenster, zu_vertreten, kann_nicht, vertreter ; refus · période → 22023", async () => {
+    await schalter(AN);
+    const b = await vLesen("ben", tag(-10), tag(10));
+    expect(Object.keys(b).sort()).toEqual(["bis", "fenster", "kann_nicht", "vertreter", "von", "zu_vertreten"]);
+    expect(b.zu_vertreten).toEqual((await lesen("ben", null, tag(-10), tag(10))).vertretung_aktiv);
+    expect(b.fenster).toEqual([{ id: F.ben, profil_id: K.ben.sub, von: tag(2), bis: tag(2), version: 1, archiviert: false, rueckwirkend: false }]);
+    expect(b.kann_nicht).toEqual([{ funktion_id: "tank", datum: tag(1) }]);
+    expect(b.vertreter).toEqual([]);
+    expect((await vLesen("carl", tag(-10), tag(10))).kann_nicht).toEqual([{ funktion_id: "tank", datum: tag(2) }]);
+    const a = await vLesen("anna", tag(-10), tag(10));
+    expect(a.fenster.map((w) => [w.id, w.von, w.bis])).toEqual([[F.anna, tag(1), tag(6)]]);
+    expect(a.vertreter.map((v) => [v.funktion_id, Object.keys(K).find((k) => K[k].sub === v.profil_id), v.rang])).toEqual([
+      ["kasse", "carl", 1], ["tank", "ben", 1], ["tank", "carl", 2]]);
+    expect(Object.keys(a.vertreter[0]).sort()).toEqual(["funktion_id", "profil_id", "rang"]);
+    expect(a.zu_vertreten).toEqual([]);
+    for (const [v, bis] of [[tag(0), tag(63)], [tag(5), tag(4)], [null, tag(1)], [tag(1), null]]) expect(await code(vLesen("ben", v, bis)), `${v} ${bis}`).toBe("22023");
+    expect(await code(vLesen("ben", tag(0), tag(62)))).toBe("ok");
+    const sig = await q(`select pg_get_function_identity_arguments(p.oid) a from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.proname = 'tagesbericht_vertretung_lesen'`);
+    expect(sig, "aucun paramètre de profil").toEqual([{ a: "p_von date, p_bis date" }]);
+  });
+
+  it("⑪ NON-FUITE : le remplaçant ne reçoit aucun statut d'autrui, aucune fenêtre, aucune source ni id de titulaire", async () => {
+    await schalter(AN);
+    await schreiben("anna", tag(0), { status: "krank" });   // l'appel du matin, dans SON rapport
+    for (const k of ["ben", "carl", "emil"]) {
+      for (const r of [await lesen(k, null, tag(-10), tag(10)), await lesen(k, null, tag(-30), tag(100)), await vLesen(k, tag(-10), tag(10)),
+        await vLesen(k, tag(0), tag(62))]) {
+        const json = JSON.stringify(r);
+        for (const s of STATUS_OHNE_BERICHT) expect(json, `${k} ${s}`).not.toContain(`"${s}"`);
+        for (const andere of ["anna", "dora"]) expect(json, `${k} : id de ${andere}`).not.toContain(K[andere].sub);
+        for (const id of [F.anna, F.anna_alt, F.anna_spaet, F.dora, F.gf]) expect(json, `${k} : fenêtre d'autrui`).not.toContain(id);
+        for (const wort of ["quelle", "leitung", "selbst", "korrekturen", TXT.anna]) expect(json, `${k} ${wort}`).not.toContain(wort);
+        for (const w of r.fenster ?? []) expect(w.profil_id, "seulement les siennes").toBe(K[k].sub);
+        for (const v of r.vertretung_aktiv ?? r.zu_vertreten) expect(Object.keys(v).sort()).toEqual(["datum", "funktion_id", "rang"]);
+      }
+    }
+    expect((await vLesen("ben", tag(0), tag(0))).zu_vertreten, "la fonction est « zu vertreten », sans dire pourquoi")
+      .toEqual([{ funktion_id: "tank", datum: tag(0), rang: 1 }]);
+    expect(JSON.stringify(await fenster("ben", { id: F.ben, profil_id: K.ben.sub, von: tag(2), bis: tag(2) }))).not.toMatch(/leitung|quelle/);
+    // aucune colonne de motif, de catégorie ni de statut dans les objets D
+    const spalten = async (t) => (await q("select column_name c from information_schema.columns where table_schema = 'public' and table_name = $1 order by 1", [t])).map((x) => x.c);
+    expect(await spalten("tagesbericht_fenster")).toEqual(["archiviert_am", "bis", "erstellt_am", "geaendert_am", "id", "korrekturen",
+      "profil_id", "quelle", "rueckwirkend", "version", "von"]);
+    expect(await spalten("tagesbericht_absagen")).toEqual(["archiviert_am", "datum", "erstellt_am", "funktion_id", "id", "profil_id"]);
+    const alles = JSON.stringify(await q("select * from public.tagesbericht_fenster")) + JSON.stringify(await q("select * from public.tagesbericht_absagen"));
+    for (const s of STATUS_OHNE_BERICHT) expect(alles, s).not.toContain(s);
+    expect(await code(plan("ben", tag(0), tag(5))), "un bureau ne lit jamais le plan").toBe("42501");
+  });
+
+  it("⑫ Vertretungsplan (leitung) : jour × fonction = traeger_am ; fenêtres avec quelle, rangs, « Kann nicht » ; refus · > 62 jours → 22023", async () => {
+    await schalter(AN);
+    const p = await plan("gf", tag(0), tag(6));
+    expect(Object.keys(p).sort()).toEqual(["bis", "fenster", "funktionen", "kann_nicht", "raenge", "tage", "von"]);
+    expect(p.funktionen.map((f) => [f.id, f.geteilt])).toEqual([["tank", false], ["ln", false], ["kasse", true]]);
+    expect(p.tage).toHaveLength(21);
+    for (const z of p.tage) {
+      const t = await traeger(z.funktion_id, z.datum);
+      delete t.geteilt; delete t.in_kraft;
+      expect(z, `${z.funktion_id} ${z.datum}`).toEqual(t);
+    }
+    expect(Object.keys(p.tage[0]).sort()).toEqual(["art", "datum", "funktion_id", "konflikt", "rang", "traeger", "werktag"]);
+    expect(p.tage.slice(0, 3).map((z) => z.funktion_id), "jour d'abord, puis fonction").toEqual(["tank", "ln", "kasse"]);
+    expect(p.tage.filter((z) => z.funktion_id === "tank").map((z) => [z.datum, z.art, wer(z), z.werktag])).toEqual([
+      [tag(0), "vertretung", "ben", true], [tag(1), "vertretung", "carl", true], [tag(2), "ungedeckt", null, true],
+      [tag(3), "haupt", "anna", false], [tag(4), "haupt", "anna", false], [tag(5), "vertretung", "ben", true], [tag(6), "vertretung", "ben", true]]);
+    expect(p.fenster.map((w) => [w.id, w.quelle])).toEqual([[F.anna, "selbst"], [F.ben, "leitung"], [F.dora, "leitung"]]);
+    expect(p.raenge.map((r) => [r.funktion_id, wer({ traeger: r.profil_id }), r.rang])).toEqual([
+      ["kasse", "carl", 1], ["ln", "emil", 1], ["ln", "ben", 2], ["tank", "ben", 1], ["tank", "carl", 2]]);
+    expect(Object.keys(p.raenge[0]).sort()).toEqual(["funktion_id", "gueltig_ab", "gueltig_bis", "profil_id", "rang", "zuordnung_id"]);
+    expect(p.kann_nicht.map((a) => [a.funktion_id, wer({ traeger: a.profil_id }), a.datum])).toEqual([["tank", "ben", tag(1)], ["tank", "carl", tag(2)]]);
+    expect((await plan("gf", tag(0), tag(62))).tage).toHaveLength(3 * 63);
+    for (const [v, b] of [[tag(0), tag(63)], [tag(5), tag(4)], [null, tag(1)]]) expect(await code(plan("gf", v, b)), `${v} ${b}`).toBe("22023");
+  });
+
+  it("⑬ clé remise AUS avec des données D : lecture d'avant (v1 par le statut seul), référentiel d'avant, RPC neuves 42501", async () => {
+    await schalter(AUS);
+    const b = await lesen("ben", null, tag(-10), tag(10));
+    expect(Object.keys(b).sort()).toEqual(["funktionen", "person", "profil_id", "standard", "tage", "themen", "vertretung_aktiv", "zuordnungen"]);
+    expect(b.vertretung_aktiv.map((x) => [x.funktion_id, x.datum]).sort(), "les fenêtres et « Kann nicht » ne comptent plus")
+      .toEqual([["ln", tag(-2)], ["tank", tag(-1)], ["tank", tag(0)]]);
+    for (const v of b.vertretung_aktiv) expect(Object.keys(v).sort()).toEqual(["datum", "funktion_id"]);
+    for (const z of b.zuordnungen) expect(z).not.toHaveProperty("rang");
+    const s = await stammLesen();
+    for (const z of s.zuordnungen) { expect(z).not.toHaveProperty("rang"); expect(z).not.toHaveProperty("korrekturen"); }
+    for (const f of s.funktionen) expect(f).not.toHaveProperty("geteilt");
+    expect(await code(vLesen("ben", tag(0), tag(1)))).toBe("42501");
+    expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(7) }, 2))).toBe("42501");
+    expect(await code(kannNicht("ben", "tank", tag(5)))).toBe("42501");
+    expect(await code(plan("gf", tag(0), tag(1)))).toBe("42501");
+    // sans la clé, un deuxième titulaire passe comme en Stufe A (puis on le retire : archivé)
+    const z = { art: "zuordnung", id: uid(47), profil_id: K.carl.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: tag(30) };
+    expect(await stamm([z])).toEqual({ angewendet: 1 });
+    expect(await stamm([{ ...z, archiviert: true }])).toEqual({ angewendet: 1 });
+  });
+
+  it("⑭ aucune ligne neuve dans event_log ni app_state", async () => {
+    expect(await zaehler()).toEqual(zaehlerVorher);
+  });
+
+  it("⑮ refus · tables et fonctions internes en direct → 42501 ; droits EXECUTE ; RLS ; classes ; role_permissions ; texte de la migration", async () => {
+    await schalter(AN);
+    const ARG = { "()": "", "(uuid,date)": `'${K.anna.sub}', '${tag(0)}'`, "(text,date)": `'tank', '${tag(0)}'`,
+      "(uuid,date,date)": `'${K.anna.sub}', '${tag(0)}', '${tag(1)}'`, "(uuid)": `'${F.anna}'` };
+    for (const k of ["ben", "gf", null]) {
+      for (const t of ["tagesbericht_fenster", "tagesbericht_absagen"]) {
+        expect(await code(als(k, () => q(`select * from public.${t}`))), `${k} ${t}`).toBe("42501");
+        expect(await code(als(k, () => q(`update public.${t} set archiviert_am = now()`))), `${k} ${t}`).toBe("42501");
+      }
+      expect(await code(als(k, () => q("select rang, korrekturen from public.tagesbericht_zuordnungen"))), String(k)).toBe("42501");
+      expect(await code(als(k, () => q("select geteilt from public.tagesbericht_funktionen"))), String(k)).toBe("42501");
+      for (const f of HELFER) {
+        const sig = f.slice(f.indexOf("("));
+        expect(await code(als(k, () => q(`select public.${f.slice(0, f.indexOf("("))}(${ARG[sig]})`))), `${k} ${f}`).toBe("42501");
+      }
+    }
+    for (const f of [...RPC, ...ERSETZT]) {
+      expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') anon,
+        has_function_privilege('authenticated', 'public.${f}', 'execute') auth,
+        (select prosecdef from pg_proc where oid = 'public.${f}'::regprocedure) def,
+        (select proconfig from pg_proc where oid = 'public.${f}'::regprocedure) cfg`), f)
+        .toEqual({ anon: false, auth: true, def: true, cfg: ['search_path=""'] });
+    }
+    for (const f of HELFER) {
+      expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') anon,
+        has_function_privilege('authenticated', 'public.${f}', 'execute') auth,
+        has_function_privilege('service_role', 'public.${f}', 'execute') srv,
+        (select prosecdef from pg_proc where oid = 'public.${f}'::regprocedure) def,
+        (select proconfig from pg_proc where oid = 'public.${f}'::regprocedure) cfg`), f)
+        .toEqual({ anon: false, auth: false, srv: true, def: true, cfg: ['search_path=""'] });
+    }
+    for (const t of ["tagesbericht_fenster", "tagesbericht_absagen", "tagesbericht_zuordnungen", "tagesbericht_funktionen"]) {
+      expect(await eins(`select c.relrowsecurity rls,
+          (select count(*)::int from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname) pol,
+          has_table_privilege('anon', c.oid, 'select,insert,update,delete') anon,
+          has_table_privilege('authenticated', c.oid, 'select,insert,update,delete') auth,
+          (select klasse from public.tabellen_klassen k where k.tabelle = c.relname) klasse
+        from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname = $1`, [t]), t)
+        .toEqual({ rls: true, pol: 0, anon: false, auth: false, klasse: "betrieb" });
+    }
+    expect((await q(RECHTE)).map(schl).sort(), "aucun droit neuf ni retiré").toEqual(rechteVorher.map(schl).sort());
+    const nu = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
+    expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
+    expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
+    // les seules relations lues ou écrites : celles du module, profiles, app_config, tabellen_klassen — jamais le module
+    // des absences RH, la paie, les congés, le relevé de temps ni le Stundenzettel
+    const rel = [...new Set([...nu.matchAll(/\bpublic\.(\w+)/g)].map((m) => m[1]))].filter((x) => !x.startsWith("tagesbericht_"));
+    expect(rel.sort()).toEqual(["app_config", "profiles", "tabellen_klassen"]);
+    expect(nu, "jamais le module des absences RH ni la paie").not.toMatch(/\b(lohn|urlaub_|abwesenheit_|zeitbefund|stundenzettel|antraege|antrag_)\w*/i);
+    expect(nu, "règle de la maison : jamais 40001 (PostgREST 14 rejoue sans fin), PT409").not.toMatch(/errcode\s*=\s*'40001'/);
+    expect(nu, "aucune colonne ni clé de motif").not.toMatch(/\b(grund|motiv|kategorie)\s+(text|jsonb|varchar)|'(grund|motiv|kategorie|status)'\s*,/i);
+  });
+
+  it("⑯ aller → retour (les 3 corps d'avant mot pour mot, données gardées, la base marche) → re-aller", async () => {
+    await schalter(AN);
+    const anVorher = await alleLesen();
+    const planVorher = await plan("gf", tag(0), tag(6));
+    const vVorher = await vLesen("anna", tag(-10), tag(10));
+    const zeilen = async () => q(`select 'w' t, count(*)::int n from public.tagesbericht_fenster union all
+      select 'a', count(*)::int from public.tagesbericht_absagen union all
+      select 'z', count(*)::int from public.tagesbericht_zuordnungen where rang is not null or korrekturen <> '[]'::jsonb union all
+      select 'f', count(*)::int from public.tagesbericht_funktionen where geteilt order by 1`);
+    const zVorher = await zeilen();
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
+    expect(await koerper(), "les corps d'avant, mot pour mot").toEqual(koerperVorher);
+    for (const f of ERSETZT) {
+      expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') anon,
+        has_function_privilege('authenticated', 'public.${f}', 'execute') auth`), f).toEqual({ anon: false, auth: true });
+    }
+    expect(await zeilen(), "données gardées").toEqual(zVorher);
+    expect(await code(vLesen("anna", tag(0), tag(1)))).toBe("42883");
+    const b = await lesen("ben", null, tag(-10), tag(10));
+    expect(b.vertretung_aktiv.map((x) => [x.funktion_id, x.datum]).sort(), "v1").toEqual([["ln", tag(-2)], ["tank", tag(-1)], ["tank", tag(0)]]);
+    expect(await stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3 }]), "le référentiel d'avant marche").toEqual({ angewendet: 1 });
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
+    await spielen(db, MIG);
+    await spielen(db, MIG);   // et la migration aussi
+    expect(await alleLesen()).toEqual(anVorher);
+    expect(await plan("gf", tag(0), tag(6))).toEqual(planVorher);
+    expect(await vLesen("anna", tag(-10), tag(10))).toEqual(vVorher);
+    expect(await zeilen()).toEqual(zVorher);
+    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
+  });
+});

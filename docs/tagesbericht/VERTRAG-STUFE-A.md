@@ -176,6 +176,125 @@ puis écrit la décision — tout ou rien. Refus : 42501 (clé, compte, pas GF p
 höchstens 90 Tage im Voraus », « Grund ist Pflicht (3 bis 300 Zeichen) ». Aucune écriture dans `event_log` ni
 `app_state` (hors ce que l'op `thema` fait déjà). Écran : onglet « Vorschläge » de « Tagesberichte · Team » (§21).
 
+### §D. Fonctions vivantes — Vertretung (D0 + D1 `20261125200000`, concept TB.2 v7 §4 D, axe T3)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vertretung"] = "an"` (fiche
+`docs/schalter/tagesbericht-vertretung.md`) ; l'une absente = `42501` « Vertretungs-Funktionen sind ausgeschaltet »
+pour les 4 RPC neuves. Qui : exactement `tagesbericht_konto()` (leitung = `sonder.vollzugriff` ; buero = compte bureau
+actif) ; anon, Mitarbeiter, compte inactif → 42501. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+**Clé AUS = Stufe A au bit près** : `tagesbericht_lesen`, `tagesbericht_stamm_lesen` reprennent leur corps d'avant ;
+`tagesbericht_stamm_schreiben` ignore `rang` et `geteilt`. Seule trace passive sans clé (D0) : les `korrekturen` des
+affectations, jamais rendues sans la clé. **Aucun lien avec le module Abwesenheit ni la paie (P6 = NON).**
+
+| RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres (nommés) | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_vertretung_lesen` | `p_von date, p_bis date` (`p_bis − p_von ≤ 62`) | **toujours soi** (aucun paramètre de profil) | `Vertretung` |
+| `tagesbericht_fenster_schreiben` | `p_fenster jsonb` (`FensterEin`), `p_version int\|null` (la version lue ; null/0 = neuve) | soi ; un autre compte bureau : leitung seule | `Fenster` |
+| `tagesbericht_kann_nicht` | `p_funktion_id text`, `p_datum date`, `p_zurueck bool` (facultatif, défaut false ; true = retirer) | le remplaçant **appelé** ce jour-là | `{ funktion_id, datum, kann_nicht:bool }` |
+| `tagesbericht_vertretungsplan` | `p_von date, p_bis date` (`p_bis − p_von ≤ 62`) | leitung seule | `Plan` |
+| `tagesbericht_lesen` (§2, remplacée) | inchangés | inchangés | `Bericht` ; sous la clé : `vertretung_aktiv` v2 = `[{ funktion_id, datum, rang }]`, `zuordnungen[].rang` |
+| `tagesbericht_stamm_lesen` (§2, remplacée) | — | leitung | `Stamm` ; sous la clé : `funktionen[].geteilt`, `zuordnungen[].rang`, `zuordnungen[].korrekturen` |
+| `tagesbericht_stamm_schreiben` (§2, remplacée) | `p_ops` ; sous la clé : op `zuordnung` + `rang`, op `funktion` + `geteilt` | leitung | `{ angewendet: n }` |
+
+Internes (EXECUTE `service_role` seul, jamais du client) : `tagesbericht_vertretung_an()`, `tagesbericht_vertretung_konto()`,
+`tagesbericht_abwesend_am(p_profil uuid, p_datum date) → bool`, **`tagesbericht_traeger_am(p_funktion text, p_datum date) → Traeger|null`**,
+`tagesbericht_zu_vertreten(p_profil uuid, p_von date, p_bis date) → [{ funktion_id, datum, rang }]`, `tagesbericht_fenster_json(uuid)`.
+**`p_funktion` est `text`** : l'id d'une fonction est un code (`tank`, `ln`…), pas un uuid (`tagesbericht_funktionen.id`, §2).
+
+```
+FensterEin = { id:uuid|null (null = neuve, id du serveur), profil_id:uuid|null (null = soi), von:"YYYY-MM-DD",
+               bis:"YYYY-MM-DD"|null (null = bis auf Weiteres), archiviert?:bool }   // tout autre champ ignoré : AUCUN motif
+Fenster    = { id, profil_id, von, bis|null, version:int, archiviert:bool, rueckwirkend:bool }   // jamais `quelle`
+Vertretung = { von, bis,
+               fenster:[Fenster],                                   // les siennes, non archivées, qui touchent [von ; bis]
+               zu_vertreten:[{ funktion_id, datum, rang:int|null }],// jours où il EST le porteur par remplacement,
+                                                                    // bornés à [heute − 7 ; heute + 90] ∩ [von ; bis] ; tri jour, fonction
+               kann_nicht:[{ funktion_id, datum }],                 // ses « Kann nicht » actifs dans [von ; bis]
+               vertreter:[{ funktion_id, profil_id, rang:int|null }] }  // qui remplace les fonctions qu'il TIENT (haupt) :
+                                                                    // l'affectation, jamais qui porte tel jour ; tri fonction, rang (null en dernier), profil
+Traeger    = { funktion_id, datum, traeger:uuid|null, art:"haupt"|"vertretung"|"ungedeckt", rang:int|null,
+               geteilt:bool, werktag:bool, in_kraft:bool, konflikt:bool }
+Plan       = { von, bis,
+               funktionen:[{ id, name, position, geteilt }],        // non archivées, ou archivées le jour de Berlin ≥ von
+               tage:[Traeger sans geteilt ni in_kraft],             // jour d'abord, puis fonction (position, id) ; seulement in_kraft
+               fenster:[Fenster & { quelle:"selbst"|"leitung" }],   // toutes, non archivées, qui touchent la période
+               raenge:[{ zuordnung_id, funktion_id, profil_id, rang:int|null, gueltig_ab, gueltig_bis }],   // vertretung non archivées
+               kann_nicht:[{ funktion_id, datum, profil_id }] }
+KorrekturZ = { feld:"art"|"gueltig_ab"|"gueltig_bis"|"archiviert"|"rang", vorher, am }   // D0 ; jamais un uuid ni un texte
+KorrekturF = { feld:"von"|"bis"|"archiviert", vorher, am, durch:"selbst"|"leitung" }    // fenêtre (serveur seul ; pas encore rendue)
+```
+
+**`traegerAm` — la règle, exacte** (une écriture SQL `tagesbericht_traeger_am` ; jumelle pure `traegerAm.js` de D2,
+mêmes cas ; dans cet ordre, la première qui s'applique gagne) :
+1. `p_funktion` ou `p_datum` null, ou fonction inconnue → **`null`** (la jumelle rend `inKraft:false`).
+2. **Fonction archivée** : en vigueur jusqu'au jour de Berlin de `archiviert_am` **inclus** ; après → `in_kraft:false`,
+   `art:"ungedeckt"`, `traeger:null`, `konflikt:false`.
+3. Les **titulaires en vigueur** ce jour = affectations `haupt` non archivées avec `gueltig_ab ≤ jour ≤ gueltig_bis|∞`,
+   une personne une fois, ordonnées par **leur début le plus ancien, puis `profil_id`** (ordre des uuid en minuscules).
+4. **Konflikt** : fonction NON `geteilt` et **plus d'un titulaire ACTIF** (compte `aktiv`) → `art:"ungedeckt"`,
+   `traeger:null`, `konflikt:true` (même un week-end). Sous la clé, l'écriture le refuse ; seule une donnée d'avant le porte.
+5. **Week-end ou férié RP** (`werktag:false` ; lundi–vendredi hors `tagesbericht_feiertage_rp` = `feiertageRP` de
+   `logic.js`) : **personne n'est appelé** — `traeger` = le premier titulaire du 3 (présent ou non), `art:"haupt"` ;
+   sans titulaire → `"ungedeckt"` (à ne pas signaler : `werktag:false`).
+6. Le **premier titulaire présent** (ordre du 3) → `art:"haupt"`, `rang:null`. **Fonction partagée** (`geteilt`) :
+   « zu vertreten » seulement si TOUS ses titulaires sont absents.
+7. Sinon les **remplaçants** = affectations `vertretung` en vigueur dont la personne n'est pas titulaire en vigueur ;
+   par personne, sa ligne de plus petit rang (null en dernier) puis de début le plus ancien ; ordre : **rang croissant,
+   les sans-rang APRÈS tous les rangés, puis début le plus ancien, puis `profil_id`** ; le premier **présent** et sans
+   « Kann nicht » actif ce jour pour cette fonction → `art:"vertretung"`, `rang` = son rang (null possible).
+8. Sinon → **`"ungedeckt"`** (`traeger:null`). Un seul porteur par jour, ou aucun.
+- **Absent** (`tagesbericht_abwesend_am`) = compte inexistant ou **inactif** (état présent du compte, sans date) **OU**
+  une fenêtre non archivée couvre le jour (`von ≤ jour ≤ bis|∞`) **OU** son jour non archivé porte `urlaub`/`krank`/`frei`.
+  **Jamais** le module Abwesenheit, aucune table de paie. Une fenêtre ne remplit pas le statut du jour et ne touche pas au Soll.
+- Aucune clé lue : la règle porte sur les données ; chaque appelant (C, B, G) garde sa porte. **Ne jamais rendre un
+  `Traeger` tel quel à un compte bureau** : `traeger` + `art` d'un autre jour diraient qui est absent.
+
+**Sous la clé, le référentiel** (`tagesbericht_stamm_schreiben`) :
+- op `zuordnung` + `rang` : entier JSON **1…20**, seulement pour `rolle:"vertretung"` ; **absent = gardé** (null pour une
+  neuve : aucun rang deviné) ; **`null` explicite = sans rang** ; une `haupt` n'a jamais de rang.
+- op `funktion` + `geteilt` : Ja/Nein ; absent = gardé.
+- Jugé **sur l'état FINAL du lot** (un lot qui ouvre avant de clore passe, `funktionUebergeben` aussi), pour chaque op
+  (= `zuordnungPruefen` / `geteiltPruefen` de D2) : même rang, autre personne, périodes qui se recouvrent, quand l'op élargit
+  ou change le rang ; un `haupt` neuf ou élargi (début plus tôt, fin plus tard ou ouverte, autre rolle, désarchivé) à côté
+  d'un autre `haupt` actif d'une autre personne sans `geteilt` ; `geteilt:false` explicite sur deux `haupt` actifs qui se
+  recouvrent. Clore ou archiver ne tombe jamais. Une affectation existante ne change jamais de personne ni de fonction (T-7).
+
+**Refus, dans l'ordre** (messages en allemand, à montrer tels quels) :
+- `tagesbericht_vertretung_lesen` / `tagesbericht_vertretungsplan` : `42501` clé / compte · `42501` « Keine Berechtigung »
+  (plan, non leitung) · `22023` « Zeitraum ungültig (höchstens 62 Tage) » (null, `bis < von`, plus de 62).
+- `tagesbericht_fenster_schreiben` : `42501` clé / compte · `22023` « Eingabe ungültig — keine Abwesenheit » (pas un objet,
+  id / profil_id / archiviert mal formés, archiver une fenêtre qui n'existe pas) · `42501` « Keine Berechtigung — nur die
+  eigene Abwesenheit » (un bureau pour un autre, ou l'id de la fenêtre d'un autre) · `22023` « Eingabe ungültig — eine
+  Abwesenheit wechselt nie die Person » (leitung) · `22023` « Abwesenheit ist archiviert » (modifier une archivée ;
+  l'archiver à nouveau = rejeu) · `22023` « Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres) » (von absent ou
+  mal formé, avant 2026, plus de 400 jours devant heute) · `22023` « Abwesenheit: bis liegt vor von » · `22023`
+  « Abwesenheit: höchstens 400 Tage » (`bis − von + 1 > 400`) · `22023` « Abwesenheit überschneidet sich mit einer anderen —
+  bitte die bestehende ändern » · `22023` « Person unbekannt oder kein aktives Büro-Konto » (non bureau ; inactif pour une
+  neuve) · **rejeu identique** (mêmes von/bis, quelle que soit la version) = la fenêtre telle quelle · **`PT409`** (pas
+  40001 : règle de la maison, PostgREST 14 rejoue 40001 sans fin, cf. `20261021225500`) « Ein anderes Gerät war schneller —
+  bitte neu laden » (version ≠ celle lue ; neuve avec version ≠ 0). Le client traite `PT409` comme `40001` (recharger). Rétroactif (le premier jour qui
+  change à plus de 7 jours derrière heute) : **permis**, marqué `rueckwirkend:true` (D3 demande la confirmation à l'écran).
+  Archiver = `{ id, archiviert:true }` (von/bis ignorés), version + 1. Rien n'est jamais effacé.
+- `tagesbericht_kann_nicht` : `42501` clé / compte · `22023` « Datum ungültig — heute oder später (höchstens 90 Tage im
+  Voraus) » · `22023` « Funktion unbekannt » (inconnue ou archivée) · **rejeu** (déjà dit) = `{ kann_nicht:true }` ·
+  `42501` « Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht » (pas le porteur `vertretung` de ce jour ;
+  pour `p_zurueck:true` : pas remplaçant en vigueur). Retirer sans absage = sans effet, `{ kann_nicht:false }`.
+- `tagesbericht_stamm_schreiben` (sous la clé) : `22023` « Änderung Nr. n ungültig — Rang: ganze Zahl von 1 bis 20 » ·
+  « … — Rang: nur für eine Vertretung » · « … — Rang schon vergeben » · « … — Zwei Hauptverantwortliche gleichzeitig nur bei
+  geteilter Funktion » · « … — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden ».
+
+**Non-fuite (contrat testable, banc ⑪)** : un compte bureau reçoit de D seulement ses propres fenêtres (sans `quelle`), ses
+jours `{ funktion_id, datum, rang }`, ses « Kann nicht », et pour ses fonctions de titulaire l'affectation de ses
+remplaçants. **Jamais** : un statut d'autrui, la fenêtre / la `quelle` / la date de pose d'une fenêtre d'autrui, l'id du
+titulaire, un `Traeger`. Aucune colonne ni clé de motif ou de catégorie n'existe. Libellé d'écran unique : « Funktion zu
+vertreten ». Risque résiduel accepté : l'inférence par le moment (T3 §1.2-1).
+
+**Ce que D3 / D4 / D5 doivent savoir** : le client choisit les jours « zu vertreten » par `vertretung_aktiv` (lesen) ou
+`zu_vertreten` (vertretung_lesen) — les deux sont la même liste ; les remplaçants non appelés gardent le droit d'écrire
+(serveur inchangé, `tagesbericht_themen_am`) : bloc replié « nicht dran » ; la fenêtre ne change ni le Soll ni le statut du
+titulaire (« abwesend laut Vertretungsplan — Status wählen » à l'écran) ; les `korrekturen` des fenêtres ne sortent encore
+d'aucune RPC (à ajouter à l'Auskunft, Art. 15, avec D4) ; aucune notification n'est envoyée par D1.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.

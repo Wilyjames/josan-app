@@ -1852,6 +1852,16 @@
    "fiche": "docs/schalter/tagesbericht-lernen.md",
    "migration": "20261125230000_tagesbericht_lernen.sql",
    "bemerkung": "25.11 (Tagesbericht G3 Lernen, concept v7 §4 G, axe T6 ; fenêtre M3-2) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_lernen_lesen, tagesbericht_lernen_annehmen, tagesbericht_lernen_ablehnen (tagesbericht_lernen_konto, 20261125230000) et par le client (schalter.js tagesberichtLernenAn : onglet Vorschläge de Tagesberichte Team). Absente (null) = AUS : 42501, rien lu ni écrit, l onglet d hier. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M3 / M8.ersatz-m3 et la mention de la finalité dans l information Art. 13 (T6 §6). Retour : valeur \"aus\" par UPDATE ; les décisions et les tâches acceptées restent."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:vertretung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-vertretung.md",
+   "migration": "20261125200000_tagesbericht_vertretung.sql",
+   "bemerkung": "25.11 (Tagesbericht étape D, lots D0 + D1, concept TB.2 v7 §4 D, Q6, P6 = NON) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vertretung_lesen, tagesbericht_fenster_schreiben, tagesbericht_kann_nicht, tagesbericht_vertretungsplan (tagesbericht_vertretung_konto) et par tagesbericht_lesen / tagesbericht_stamm_lesen / tagesbericht_stamm_schreiben (tagesbericht_vertretung_an). Absente (null) = AUS : 42501 « Vertretungs-Funktionen sind ausgeschaltet », lecture et référentiel d hier au bit près (seule trace passive : korrekturen des affectations, D0). RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement avec les écrans D3 posés et après la relecture M8.ersatz-m3. Aucun lien avec le module Abwesenheit ni la paie. Retour : valeur \"aus\" par UPDATE ; les fenêtres et « Kann nicht » restent (archivées, jamais effacées)."
   }
  ]
 }

@@ -33,6 +33,8 @@ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125100000
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
 const PURGE = "20261125110000_tagesbericht_aufbewahrung.sql";
+// l'étape D (20261125200000) suit le lot 1 : hors du monde (elle lit les tables du lot 1)
+const VERTRETUNG = "20261125200000_tagesbericht_vertretung.sql";
 const RPC = ["tagesbericht_hinweis_lesen()", "tagesbericht_hinweis_bestaetigen(integer)", "tagesbericht_auskunft(integer)",
   "tagesbericht_text_schwaerzen(uuid,date,uuid,text,integer)"];
 const HELFER = ["tagesbericht_datenschutz_an()", "tagesbericht_hinweis_fassung()", "tagesbericht_datenschutz_konto()"];
@@ -93,8 +95,8 @@ const zaehler = async () => ({
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  // G3 (20261125230000) lit les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc)
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"] });
+  // D (20261125200000) et G3 (20261125230000) lisent les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc)
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql"] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
