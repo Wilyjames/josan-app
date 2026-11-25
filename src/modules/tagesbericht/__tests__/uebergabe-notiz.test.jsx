@@ -24,6 +24,11 @@ vi.mock("../hooks.js", () => ({
   tagesberichtNeuLaden: () => {},
   useBericht: (profil, von, bis) => { D.lesen.push([profil, von, bis]); return { bericht: D.bericht, laedt: false, fehler: null, neuLaden: () => {} }; },
   useHinweis: () => ({ hinweis: null, laedt: false, fehler: null }),
+  // intégration TB.2 int2 : MeineVertretung (D3 de tb2/int) se monte sous la clé vertretung — ses hooks, inertes
+  useVertretung: () => ({ vertretung: null, laedt: false, fehler: null }),
+  useFensterSchreiben: () => ({ schreiben: () => Promise.resolve({}), laeuft: false, fehler: null }),
+  useKannNicht: () => ({ kannNicht: () => Promise.resolve({}), laeuft: false, fehler: null }),
+  vertretungNeuLaden: () => {},
 }));
 vi.mock("../../gemeinsam/enteteModell.js", () => ({ useModulBandMelden: () => {}, enteteVueAn: () => D.bandAn }));
 vi.mock("../uebergabe.js", async (orig) => ({
@@ -79,11 +84,12 @@ function bericht() {
     vertretung_aktiv: [{ funktion_id: "verw", datum: MO }],
   };
 }
-// Les empreintes de « Mein Tagesbericht » d'hier (banc F1, schnell-ansicht.test.jsx : prises avant F1, gardées depuis).
+// Les empreintes de « Mein Tagesbericht » d'hier (banc F1, schnell-ansicht.test.jsx : prises avant F1, gardées depuis ;
+// intégration TB.2 int2 : celles de FIX8 65df996b10, la case unique du Hinweis, comme schnell-ansicht sur tb2/int).
 const EMPREINTE = {
-  "mein": "ac6f1f8c9cb00365c8bef08fc2e6685ccd1c1de53e7f77c02f7b7e4d1a278d23",
-  "mein lesen": "0fb1b71ed768088ca657a1337613fc7cd4be7ace4d2aeb8ba468dfc1ac23bdb0",
-  "mein band": "5c3c4b5ee92f7a135d28c2ac0c2b7f12dd9e5bccb87cc8ff61040a39af63fe6a",
+  "mein": "d597828eedd870c67d58a402cdbb67c2d226391af4a93e1f12791cdd63b36abd",
+  "mein lesen": "d88f8d5d16d322ef2583c2108686759d0c889a7103b3f54e520417be7bcec144",
+  "mein band": "e36e6edee475973038b0d871c061c0ad3d3c4cdefcf76ab991d8b5d671c4f1db",
 };
 const LESEN_GESTERN = [null, "2026-10-25", "2026-12-06"];
 const FUER_MICH = [{ id: "n-1", funktion_id: "verw", funktion: "Verwaltung", text: "Post liegt im Fach.\nBitte Montag verteilen.", tage: ["2026-11-23", "2026-11-24"] }];
