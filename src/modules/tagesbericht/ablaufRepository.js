@@ -5,7 +5,7 @@
 //
 //  ablaufRepository (RPC ; rend la donnée du serveur ou `{ fehler, code }`, jamais une exception) :
 //    · lesen()                       → [Ablauf]                     (leitung)
-//    · schreiben(ablauf)             → Ablauf (version + 1)         (leitung ; 40001 tel quel)
+//    · schreiben(ablauf)             → Ablauf (version + 1)         (leitung ; PT409 → KONFLIKT_CODE)
 //    · empfaenger({ funktion, datum })→ { funktion_id, datum, besetzt, empfaenger:[id] }   (leitung, bureau)
 //
 //  ablaufGesten (chaque geste rend `{ … }` ou `{ refus: { code, text } }` / `{ fehler }`, jamais une exception) :

@@ -7,19 +7,21 @@
 //     / autre valeur (module « an »), module absent (clé « an ») → les 3 RPC 42501, rien écrit
 //   ① refus · anon, Mitarbeiter, bureau inactif → 42501 ; refus · bureau sur les modèles (lire, écrire) → 42501
 //   ② modèles : créer (version 1), relire (sans geaendert_von), modifier (version + 1), rejeu identique (même
-//     version), archiver / réactiver ; refus · version périmée → 40001 ; refus · neuf avec version → 22023
+//     version), archiver / réactiver ; refus · version périmée → PT409 (jamais 40001) ; refus · neuf avec version → 22023
 //   ③ forme fermée — refus nommés 22023 : 0 étape, 9 étapes, ordre 1 2 2 (Rücksprung), ordre 2 1, champ « zurueck »,
 //     champ « ablauf » (récursion), champ « link » (P5), champ inconnu du modèle, fonction inconnue, fonction
 //     archivée, titre vide, titre > 120, frist 31, −1, 1,5, texte, id invalide, nom vide ; rien écrit
-//   ④ stub D (tagesbericht_traeger_am) par tagesbericht_ablauf_empfaenger : titulaire présent ; titulaire absent
+//   ④ stub D (tagesbericht_ablauf_traeger, nom propre : tagesbericht_traeger_am appartient à D1) par tagesbericht_ablauf_empfaenger : titulaire présent ; titulaire absent
 //     (krank) → remplaçant ; remplaçant absent aussi → non couverte ; fonction partagée (Q6) → deux ;
 //     affectation archivée ignorée ; compte inactif ignoré ; la réponse ne porte NI statut NI art (R3)
 //   ⑤ refus · fonction hors de tout modèle actif (ou seulement dans un modèle archivé) → 42501 ; refus · date hors
 //     [heute − 7 ; heute + 30] → 22023 ; refus · funktion / datum null → 22023
 //   ⑥ refus · table et fonctions internes en direct → 42501 ; droits EXECUTE ; RLS / policies ; service_role sans
 //     DELETE ; tabellen_klassen ; role_permissions intact ; aucune ligne dans event_log ni app_state ; texte de la
-//     migration (aucun DELETE, aucun droit, aucun mot de paie)
-//   ⑦ aller → retour (fonctions parties, table et modèles gardés, la base marche) → re-aller
+//     migration (aucun DELETE, aucun droit, aucun mot de paie) ; refus · aucune fonction de 20261125270000 ne
+//     contient 40001 (texte du fichier + prosrc) ; tagesbericht_traeger_am (D1) ni créée ni appelée
+//   ⑦ aller → retour (fonctions parties, table et modèles gardés, la base marche ; tagesbericht_traeger_am
+//     jamais touchée) → re-aller
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -35,7 +37,7 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
   "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
   "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"];
 const RPC = ["tagesbericht_ablaeufe_lesen()", "tagesbericht_ablauf_schreiben(jsonb)", "tagesbericht_ablauf_empfaenger(text,date)"];
-const HELFER = ["tagesbericht_ablauf_an()", "tagesbericht_ablauf_konto()", "tagesbericht_traeger_am(text,date)", "tagesbericht_ablauf_json(text)"];
+const HELFER = ["tagesbericht_ablauf_an()", "tagesbericht_ablauf_konto()", "tagesbericht_ablauf_traeger(text,date)", "tagesbericht_ablauf_json(text)"];
 
 const uid = (i) => `00000000-0000-4000-8000-0000112527${String(i).padStart(2, "0")}`;
 const K = Object.freeze({
@@ -165,7 +167,7 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(await stand()).toEqual([]);
   });
 
-  it("② modèles : créer, relire (sans geaendert_von), modifier, rejeu identique, archiver, réactiver ; refus · version périmée 40001 ; refus · neuf avec version 22023", async () => {
+  it("② modèles : créer, relire (sans geaendert_von), modifier, rejeu identique, archiver, réactiver ; refus · version périmée PT409 ; refus · neuf avec version 22023", async () => {
     await schalter(AN);
     const a = await schreiben("gf", MONAT);
     expect(a).toMatchObject({ id: "monatsabschluss", name: "Monatsabschluss Büro", version: 1, archiviert: false });
@@ -178,7 +180,7 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect((await schreiben("gf", MONAT)).version).toBe(1);
     const b = await schreiben("gf", { ...MONAT, version: 1, name: "Monatsabschluss" });
     expect(b.version).toBe(2);
-    expect(await code(schreiben("gf", { ...MONAT, version: 1, name: "Monatsabschluss neu" })), "périmée").toBe("40001");
+    expect(await code(schreiben("gf", { ...MONAT, version: 1, name: "Monatsabschluss neu" })), "périmée : PT409 (HTTP 409, jamais rejoué)").toBe("PT409");
     expect(await code(schreiben("gf", { ...MONAT, id: "gibt_es_nicht", version: 3 })), "neuf avec version").toBe("22023");
     expect((await schreiben("gf", { ...MONAT, version: 1, name: "Monatsabschluss" })).version, "rejeu identique, même périmé").toBe(2);
     // un second modèle, puis un troisième archivé (pour ⑤)
@@ -227,7 +229,7 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     await schreiben("gf", { ...neu(neun.slice(0, 8)), version: 1, archiviert: true });
   });
 
-  it("④ stub D (traegerAm) : titulaire présent, absent → remplaçant, non couverte, partagée, archivée, inactif ; jamais statut ni art", async () => {
+  it("④ stub D (tagesbericht_ablauf_traeger) : titulaire présent, absent → remplaçant, non couverte, partagée, archivée, inactif ; jamais statut ni art", async () => {
     await schalter(AN);
     const r = await empf("bea", "tank", HEUTE);
     expect(Object.keys(r).sort(), "rien d'autre ne sort").toEqual(["besetzt", "datum", "empfaenger", "funktion_id"]);
@@ -302,13 +304,30 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
     expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
+    expect(nu, "le nom de D1 n'est ni créé ni appelé").not.toMatch(/tagesbericht_traeger_am/);
+  });
+
+  it("⑥ refus · aucune fonction de 20261125270000 ne contient 40001 (texte du fichier + prosrc) ; la version périmée dit PT409", async () => {
+    const roh = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    expect(roh, "texte du fichier, commentaires compris").not.toMatch(/40001/);
+    expect(roh).toMatch(/errcode = 'PT409'/);
+    const namen = [...RPC, ...HELFER].map((f) => f.replace(/\(.*\)/, ""));
+    const koerper = await q("select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = any($1)", [namen]);
+    expect(koerper.map((r) => r.proname).sort()).toEqual([...namen].sort());
+    for (const r of koerper) expect(r.prosrc, r.proname).not.toMatch(/40001/);
+    expect(koerper.filter((r) => /'PT409'/.test(r.prosrc)).map((r) => r.proname)).toEqual(["tagesbericht_ablauf_schreiben"]);
+    expect(roh.match(/'PT409'/g)).toHaveLength(2);
   });
 
   it("⑦ aller → retour (fonctions parties, table et modèles gardés, la base marche) → re-aller (les modèles se relisent)", async () => {
     await schalter(AN);
     const vorher = await lesen("gf");
     const zeilen = await stand();
+    const D1 = "select to_regprocedure('public.tagesbericht_traeger_am(text,date)')::text p";
+    const d1Vorher = (await eins(D1)).p;
+    expect(fs.readFileSync(INVERSE, "utf8").replace(/--[^\n]*/g, ""), "l'inverse ne touche jamais le nom de D1").not.toMatch(/tagesbericht_traeger_am/);
     await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    expect((await eins(D1)).p, "tagesbericht_traeger_am tel quel").toBe(d1Vorher);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     expect(await code(lesen("gf"))).toBe("42883");
     expect(await stand(), "table et modèles gardés").toEqual(zeilen);

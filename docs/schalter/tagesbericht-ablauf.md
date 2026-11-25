@@ -11,7 +11,7 @@
 
 - Im Repository: der Schlüssel steht in KEINER Migration und in keinem Seed → jede frische Datenbank ist **AUS**.
 - **Bei der Setzung bleibt er AUS.** `ETAT-CIBLE.json` steht auf `null`.
-- **Einschaltwert `"an"`** — nach der Durchsicht durch M8.ersatz-m3 (P5: kein Lohn-Link) und möglichst nach Stufe D (`traegerAm`); bis dahin gilt der Stub „D“ (Regel der Stufe A, siehe unten).
+- **Einschaltwert `"an"`** — nach der Durchsicht durch M8.ersatz-m3 (P5: kein Lohn-Link) und möglichst nach Stufe D1 (`tagesbericht_traeger_am`); bis dahin gilt der Stub „D“ (Regel der Stufe A, siehe unten).
 
 ## Warum
 
@@ -26,7 +26,7 @@ Konzept v7 §4 G („Ketten“), T6 §2.3: eine erledigte Aufgabe einer Funktion
 
 ## AN (`"an"`, und `tagesbericht:modul` = `"an"`)
 
-- **Vorlagen** (Geschäftsführung / Administration, `sonder.vollzugriff`, bestehendes Recht): 1 bis 8 Schritte `{ Funktion, Titel, Frist in Werktagen 0–30 }`, eine Liste ohne Rücksprung (Nr. 1, 2, 3 …), ohne Ablauf im Ablauf, ohne Link (geschlossene Form, sonst `22023`); Version (`40001` bei veraltetem Stand); archivieren statt löschen.
+- **Vorlagen** (Geschäftsführung / Administration, `sonder.vollzugriff`, bestehendes Recht): 1 bis 8 Schritte `{ Funktion, Titel, Frist in Werktagen 0–30 }`, eine Liste ohne Rücksprung (Nr. 1, 2, 3 …), ohne Ablauf im Ablauf, ohne Link (geschlossene Form, sonst `22023`); Version (`PT409` bei veraltetem Stand, HTTP 409, nie wiederholt; nie `40001`, Regel 20261021225500); archivieren statt löschen.
 - **Start** (GF): aus einer Vorlage und einem Anlass. Das Dossier `funktion_folge:<vorlage>:<anlass>` in `state:ketten` trägt eine **eingefrorene Kopie** der Schritte; eine spätere Änderung der Vorlage berührt es nicht. Gleiche Vorlage + gleicher Anlass = dasselbe Dossier. Das Ja des Starts deckt **nur Schritt 1** (`SAMMEL_JA_ERLAUBT` bleibt `false`).
 - **Jeder Schritt = eine Aufgabe** (`state:koordination.todos`) bei der Person, die die Funktion an diesem Tag trägt (`tagesbericht_ablauf_empfaenger` → Stub D), Frist = Tag der Weitergabe + Frist-Werktage (Mo–Fr ohne Feiertage RP). Niemand trägt → „nicht besetzt“; mehr als eine Person → „mehrdeutig“ (nie eine Zufallswahl).
 - **Weitergabe per Geste** der Person, die Schritt n trägt: „Erledigt melden“ (Schritt n+1 **wartet**, die GF sieht „Wartet auf Weitergabe“) oder „Erledigt melden und an ‹Funktion› weitergeben“ (eine Geste: eigene Aufgabe erledigt, nächste Aufgabe gesetzt). Die Geste schreibt nur `state:koordination` (Recht `koordination`, alle Profile) — **kein neues Recht**; der Träger der nächsten Funktion wird VOR jedem Schreiben gelesen.
@@ -37,11 +37,11 @@ Konzept v7 §4 G („Ketten“), T6 §2.3: eine erledigte Aufgabe einer Funktion
 
 ## Stub „D“ (bis zur Stufe D)
 
-`public.tagesbericht_traeger_am(funktion, datum)` (intern, nur `service_role`) — Regel der Stufe A auf `tagesbericht_zuordnungen`: anwesende `haupt` (nicht archiviert, gültig, aktives Konto, kein Tag `urlaub`/`krank`/`frei`), sonst anwesende `vertretung`. `tagesbericht_ablauf_empfaenger` gibt nur `{ funktion_id, datum, besetzt, empfaenger }` zurück — **nie** Status, Art oder Grund; nur für Funktionen einer aktiven Vorlage, Datum heute − 7 bis heute + 30. Stufe D ersetzt den Körper (gleiche Signatur; Rang der Vertretungen, Abwesenheitsfenster, ein effektiver Träger je Tag).
+`public.tagesbericht_ablauf_traeger(funktion, datum)` (intern, nur `service_role`; ein eigener Name — `tagesbericht_traeger_am(text, date)` gehört D1, `20261125200000`, und wird von G2 weder angelegt noch gelesen noch entfernt) — Regel der Stufe A auf `tagesbericht_zuordnungen`: anwesende `haupt` (nicht archiviert, gültig, aktives Konto, kein Tag `urlaub`/`krank`/`frei`), sonst anwesende `vertretung`. `tagesbericht_ablauf_empfaenger` gibt nur `{ funktion_id, datum, besetzt, empfaenger }` zurück — **nie** Status, Art oder Grund; nur für Funktionen einer aktiven Vorlage, Datum heute − 7 bis heute + 30. Bei der Integration von D1 ruft ihr Körper `public.tagesbericht_traeger_am(funktion, datum)` (gleiche Signatur; Rang der Vertretungen, Abwesenheitsfenster, ein effektiver Träger je Tag).
 
 ## Beweise
 
-- `src/modules/tagesbericht/__tests__/ablauf-pglite.test.js` — ⓪ ohne Schlüssel / ohne Modul 42501, ① anon / Mitarbeiter / inaktiv / Büro auf Vorlagen 42501, ② Vorlagen (Version, 40001, Wiederholung, Archiv), ③ geschlossene Form (Rücksprung, > 8, Rekursion, Link, Funktion, Titel, Frist) 22023, ④ Stub D (anwesend, abwesend → Vertretung, nicht besetzt, geteilt, archiviert, inaktiv; nie Status), ⑤ Funktion ohne Vorlage 42501, Datum 22023, ⑥ Tabelle / interne Funktionen 42501, Rechte, kein DELETE, ⑦ Hin / Rück / Wieder-hin.
+- `src/modules/tagesbericht/__tests__/ablauf-pglite.test.js` — ⓪ ohne Schlüssel / ohne Modul 42501, ① anon / Mitarbeiter / inaktiv / Büro auf Vorlagen 42501, ② Vorlagen (Version, PT409, Wiederholung, Archiv; kein `40001` in einer Funktion von 20261125270000), ③ geschlossene Form (Rücksprung, > 8, Rekursion, Link, Funktion, Titel, Frist) 22023, ④ Stub D (anwesend, abwesend → Vertretung, nicht besetzt, geteilt, archiviert, inaktiv; nie Status), ⑤ Funktion ohne Vorlage 42501, Datum 22023, ⑥ Tabelle / interne Funktionen 42501, Rechte, kein DELETE, ⑦ Hin / Rück / Wieder-hin.
 - `src/modules/tagesbericht/__tests__/ablauf-kette.test.js` — Ⓐ Schlüssel AUS = bestehende Ketten bitgenau; Ⓑ Start, eingefrorene Kopie, Warten ohne Geste, `vorgaenger_offen`, Weitergabe per Geste, Eintragen, nicht besetzt / mehrdeutig / nicht dein Schritt / abgebrochen, Wiederholung, P5.
 - `src/modules/tagesbericht/__tests__/ablauf-logic.test.js`, `ablauf-ansicht.test.jsx`, `styles.test.js` ⑨.
 
@@ -57,7 +57,7 @@ update public.app_config set value = value || '{"tagesbericht:ablauf":"an"}'::js
 ```
 
 5. Sonde (`docs/schalter/sonde-etat-cible.sql`) und `ETAT-CIBLE.json` im selben Zug auf `"an"`.
-6. Beobachtung: PostgREST `tagesbericht_ablaeufe_lesen`, `tagesbericht_ablauf_schreiben`, `tagesbericht_ablauf_empfaenger`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; 40001 neu laden.
+6. Beobachtung: PostgREST `tagesbericht_ablaeufe_lesen`, `tagesbericht_ablauf_schreiben`, `tagesbericht_ablauf_empfaenger`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; PT409 (HTTP 409) neu laden.
 
 ## Rückweg — Wert `"aus"`, nie ein Löschen
 

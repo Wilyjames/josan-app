@@ -16,13 +16,15 @@
 --    de ce fichier refuse (42501), rien n'est lu ni écrit.
 --  ③ QUI (tagesbericht_ablauf_konto) : exactement tagesbericht_konto() (module, anon, profil inactif,
 --    ni sonder.vollzugriff ni compte bureau → 42501 ; rend 'leitung' | 'buero'), PUIS la clé.
---  ④ « D » — tagesbericht_traeger_am(funktion, datum) : QUI PORTE une fonction ce jour-là. STUB marqué D :
+--  ④ « D » — tagesbericht_ablauf_traeger(funktion, datum) : QUI PORTE une fonction ce jour-là. STUB marqué D,
+--    sous un nom PROPRE à G2 (le nom tagesbericht_traeger_am(text, date) appartient à D1, 20261125200000 ;
+--    sa seule présence prouve que D1 est posée — G2 ne le crée, ne le lit, ne le retire jamais) :
 --    en attendant l'étape D (fenêtre d'absence, rang des remplaçants, porteur effectif unique), la règle
 --    de la Stufe A sur tagesbericht_zuordnungen : les titulaires (haupt) en vigueur et présents ; sinon les
 --    remplaçants (vertretung) en vigueur et présents. « Absent » = un jour tagesbericht_tage au statut
 --    urlaub / krank / frei (la règle de vertretung_aktiv) ; compte inactif = absent. Fonction, affectation
---    archivées : ignorées. Interne (EXECUTE service_role seul). D la remplacera par CREATE OR REPLACE,
---    même signature.
+--    archivées : ignorées. Interne (EXECUTE service_role seul). À l'intégration de D1, son CORPS appellera
+--    tagesbericht_traeger_am (CREATE OR REPLACE, même signature).
 --  ⑤ RPC (EXECUTE à authenticated et service_role ; jamais anon) :
 --    · tagesbericht_ablaeufe_lesen()             leitung seule : les modèles (archivés compris, marqués),
 --      jamais geaendert_von ;
@@ -31,7 +33,7 @@
 --      d'une étape = EXACTEMENT { nr, funktion_id, titel, frist_werktage } — aucun champ « retour », « suivant »,
 --      « lien », « ablauf » : une liste sans retour, sans récursion, sans lien (P5) ; 1 à 8 étapes ;
 --      nr = 1, 2, 3 … dans l'ordre ; fonction existante et non archivée ; titre 1–120 ; frist_werktage
---      entier 0–30. Version : neuf = version null → 1 ; existant = la version lue (40001 sinon) → + 1 ;
+--      entier 0–30. Version : neuf = version null → 1 ; existant = la version lue (PT409 sinon : HTTP 409, jamais rejoué ; jamais le code de sérialisation, règle 20261021225500) → + 1 ;
 --      un rejeu identique rend le modèle tel quel (ni version neuve, ni écriture).
 --    · tagesbericht_ablauf_empfaenger(p_funktion, p_datum)   leitung ou bureau : à qui adresser l'étape d'une
 --      chaîne ce jour-là → { funktion_id, datum, besetzt, empfaenger: [profil_id…] }. Seulement pour une
@@ -39,7 +41,7 @@
 --      dans [heute − 7 ; heute + 30] (Berlin, 22023 sinon). JAMAIS le statut, jamais « haupt » / « vertretung »,
 --      jamais une raison d'absence (R3).
 --  ⑥ fonctions internes (EXECUTE service_role seul) : tagesbericht_ablauf_an(), tagesbericht_ablauf_konto(),
---    tagesbericht_traeger_am(text, date).
+--    tagesbericht_ablauf_traeger(text, date).
 --
 -- RELAIS : aucun ici. Le relais d'une étape à la suivante est un GESTE de la personne qui finit
 -- (« Erledigt melden und an ‹Funktion› weitergeben ») dans le client : SAMMEL_JA_ERLAUBT reste false.
@@ -115,8 +117,8 @@ revoke all on function public.tagesbericht_ablauf_konto() from public, anon, aut
 grant execute on function public.tagesbericht_ablauf_konto() to service_role;
 
 -- ④ D (STUB) ------------------------------------------------------------------
--- Qui porte la fonction ce jour-là. STUB « D » : la règle de la Stufe A, jusqu'à l'étape D (traegerAm).
-create or replace function public.tagesbericht_traeger_am(p_funktion text, p_datum date)
+-- Qui porte la fonction ce jour-là. STUB « D » : la règle de la Stufe A, jusqu'à l'intégration de D1 (son corps appellera alors tagesbericht_traeger_am).
+create or replace function public.tagesbericht_ablauf_traeger(p_funktion text, p_datum date)
 returns table (profil_id uuid)
 language sql
 stable
@@ -139,10 +141,10 @@ as $$
       or (x.art = 'vertretung' and not exists (select 1 from gilt h where h.art = 'haupt'))
    order by 1;
 $$;
-comment on function public.tagesbericht_traeger_am(text, date) is
-  'Tagesbericht — STUB D (traegerAm) : Träger einer Funktion an einem Tag (Regel der Stufe A : anwesende haupt, sonst anwesende vertretung). Intern. D ersetzt den Körper, gleiche Signatur.';
-revoke all on function public.tagesbericht_traeger_am(text, date) from public, anon, authenticated;
-grant execute on function public.tagesbericht_traeger_am(text, date) to service_role;
+comment on function public.tagesbericht_ablauf_traeger(text, date) is
+  'Tagesbericht — STUB D (Ablauf) : Träger einer Funktion an einem Tag (Regel der Stufe A : anwesende haupt, sonst anwesende vertretung). Intern. Mit D1 ruft der Körper die Träger-Funktion von D1 (20261125200000), gleiche Signatur.';
+revoke all on function public.tagesbericht_ablauf_traeger(text, date) from public, anon, authenticated;
+grant execute on function public.tagesbericht_ablauf_traeger(text, date) to service_role;
 
 -- ⑤ ---------------------------------------------------------------------------
 -- Un modèle, tel que l'écran le lit (jamais geaendert_von).
@@ -276,7 +278,7 @@ begin
     values (v_id, v_name, 1, v_schritte, auth.uid(), case when v_archiv then now() end)
     on conflict (id) do nothing;
     if not found then
-      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
     end if;
     return public.tagesbericht_ablauf_json(v_id);
   end if;
@@ -285,7 +287,7 @@ begin
     return public.tagesbericht_ablauf_json(v_id);
   end if;
   if v_version is distinct from v_alt.version then
-    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
   end if;
   update public.tagesbericht_ablaeufe a
      set name = v_name, schritte = v_schritte, version = a.version + 1,
@@ -322,7 +324,7 @@ begin
     raise exception 'Keine Berechtigung — diese Funktion gehört zu keinem Ablauf' using errcode = '42501';
   end if;
   select coalesce(array_agg(t.profil_id order by t.profil_id), '{}') into v_ids
-    from public.tagesbericht_traeger_am(p_funktion, p_datum) t;
+    from public.tagesbericht_ablauf_traeger(p_funktion, p_datum) t;
   return jsonb_build_object('funktion_id', p_funktion, 'datum', p_datum,
                             'besetzt', coalesce(array_length(v_ids, 1), 0) > 0,
                             'empfaenger', to_jsonb(v_ids));

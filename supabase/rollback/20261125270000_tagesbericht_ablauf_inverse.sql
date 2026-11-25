@@ -5,13 +5,13 @@
 -- RESTE avec ses modèles, sa RLS, ses droits et sa ligne tabellen_klassen (aucune donnée perdue, on archive,
 -- on ne supprime pas) et se relit si la migration est rejouée (re-aller). Les dossiers `funktion_folge` de
 -- state:ketten et leurs tâches ne sont pas touchés (ils portent leur copie figée).
--- Note D : tagesbericht_traeger_am est le STUB de l'étape D. Si D est posée APRÈS cette migration et redéfinit
--- la fonction, ne PAS jouer la ligne qui la retire (D en est alors propriétaire).
+-- Note D : tagesbericht_ablauf_traeger est le stub PROPRE à G2 (qui porte une fonction ce jour-là). Cet inverse
+-- ne touche JAMAIS public.tagesbericht_traeger_am(text, date), qui appartient à D1 (20261125200000).
 -- =============================================================================
 drop function if exists public.tagesbericht_ablauf_empfaenger(text, date);
 drop function if exists public.tagesbericht_ablauf_schreiben(jsonb);
 drop function if exists public.tagesbericht_ablaeufe_lesen();
 drop function if exists public.tagesbericht_ablauf_json(text);
-drop function if exists public.tagesbericht_traeger_am(text, date);
+drop function if exists public.tagesbericht_ablauf_traeger(text, date);
 drop function if exists public.tagesbericht_ablauf_konto();
 drop function if exists public.tagesbericht_ablauf_an();

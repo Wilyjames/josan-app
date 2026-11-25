@@ -24,7 +24,8 @@ import { kettenRepository as KR, ketteId, definitionVon, KETTEN_DEFINITIONEN } f
 import { schrittAusfuehrbar, freigabe, SAMMEL_JA_ERLAUBT, OHNE_TUER } from "../../../lib/ketten/kette.js";
 import { KETTE_NEUER_AUFTRAG } from "../../../lib/ketten/neuerAuftrag.js";
 import { _bancEmpfaengerSetzen, folgeDefinition } from "../ablaufKette.js";
-import { ablaufGesten as G } from "../ablaufRepository.js";
+import { ablaufGesten as G, ablaufRepository, _bancClientSetzen } from "../ablaufRepository.js";
+import { KONFLIKT_CODE } from "../repository.js";
 import { ablaufKopie, folgeAufgabeId, folgeLage, werktagePlus, FOLGE_KETTE } from "../ablauf.js";
 import { berlinTag } from "../../../lib/dates.js";
 
@@ -293,5 +294,16 @@ describe("Ⓑ clé AN : la chaîne de fonctions", () => {
     const r = await KR.schrittAusfuehren({ ketteId: id, schritt: "folge_2", von: GF.name, drole: GF.drole });
     expect(r.refus.code).toBe("unbekannte_kette");
     expect(kettenRoh()).toBe(vorher);
+  });
+});
+
+describe("Ⓒ porte client : version périmée", () => {
+  afterEach(() => { _bancClientSetzen(null); });
+  it("refus · le serveur dit PT409 (jamais 40001, règle 20261021225500) → KONFLIKT_CODE, message du serveur, rien d'autre", async () => {
+    const appels = [];
+    _bancClientSetzen({ rpc: async (n, a) => { appels.push([n, a]); return { data: null, error: { code: "PT409", message: "Ein anderes Gerät war schneller — bitte neu laden" } }; } });
+    const r = await ablaufRepository.schreiben({ ...MODELL, name: "Monatsabschluss neu" });
+    expect(r).toEqual({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: KONFLIKT_CODE });
+    expect(appels.map((x) => x[0])).toEqual(["tagesbericht_ablauf_schreiben"]);
   });
 });
