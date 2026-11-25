@@ -16,7 +16,9 @@
 --      de `profil_id` : 'rueckmeldung' (la GF), 'antwort' et 'stellungnahme' (la personne), 'anliegen' (le
 --      texte d'un « Braucht GF »). Correction par l'auteur dans les 15 minutes (korrekturen ne garde QUE le
 --      fait du changement, jamais l'ancien texte — doctrine DSGVO Art. 17 de la Stufe A) ; ensuite retrait
---      (`zurueckgezogen_am`, la bulle reste « zurückgenommen », le texte n'est plus rendu).
+--      (`zurueckgezogen_am`, la bulle reste « zurückgenommen » ; A+3 : le texte est REMPLACÉ en base par la marque
+--      « — zurückgenommen — », plus rien en clair). Schwärzen (Art. 17, A+3, 20261125310000) : la marque
+--      « — geschwärzt — » et une korrektur { art:'geschwaerzt' } ; le texte n'est plus rendu.
 --    · tagesbericht_faden_gelesen   qui a lu le fil d'un jour (lecteur, rapport, jour). L'Administrator qui
 --      lit le rapport d'un autre n'écrit rien (doctrine Postfach).
 --    · tagesbericht_gf_punkte       « Braucht GF » : posé par la personne sur SON jour ou une tâche de son
@@ -398,10 +400,11 @@ as $$
   select jsonb_build_object('id', r.id, 'datum', r.datum, 'thema_id', r.thema_id, 'art', r.art,
            'von_name', case when r.art = 'rueckmeldung' then 'Geschäftsführung' else public.tagesbericht_dialog_vorname(r.von) end,
            'eigen', r.von = p_ich,
-           'text', case when r.zurueckgezogen_am is null then r.text end,
+           'text', case when r.zurueckgezogen_am is null and not (r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb) then r.text end,
            'zitat_feld', r.zitat_feld, 'erstellt_am', r.erstellt_am,
-           'korrigiert', jsonb_array_length(r.korrekturen) > 0,
+           'korrigiert', r.korrekturen @> '[{"art":"geaendert"}]'::jsonb,
            'zurueckgezogen', r.zurueckgezogen_am is not null,
+           'geschwaerzt', r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb,
            'korrigierbar_bis', r.erstellt_am + interval '15 minutes')
     from public.tagesbericht_rueckmeldungen r where r.id = p_id;
 $$;
@@ -635,6 +638,9 @@ begin
   if r.zurueckgezogen_am is not null then
     raise exception 'Schon zurückgenommen' using errcode = '22023';
   end if;
+  if r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb then
+    raise exception 'Geschwärzt — nicht mehr korrigierbar' using errcode = '22023';
+  end if;
   if length(v_text) = 0 or length(v_text) > 2000 then
     raise exception 'Text: 1 bis 2000 Zeichen' using errcode = '22023';
   end if;
@@ -652,7 +658,8 @@ $$;
 revoke execute on function public.tagesbericht_rueckmeldung_korrigieren(uuid, text) from public, anon;
 grant execute on function public.tagesbericht_rueckmeldung_korrigieren(uuid, text) to authenticated, service_role;
 
--- Retirer SON message (la bulle reste « zurückgenommen », le texte n'est plus rendu ; jamais de DELETE).
+-- Retirer SON message (la bulle reste « zurückgenommen » ; A+3 : le texte est remplacé en base par la marque
+-- « — zurückgenommen — », rien ne reste en clair, même pour service_role ; la ligne reste ; jamais de DELETE).
 create or replace function public.tagesbericht_rueckmeldung_zuruecknehmen(p_id uuid)
 returns jsonb
 language plpgsql
@@ -671,7 +678,8 @@ begin
     raise exception 'Keine Berechtigung — nur wer sie geschrieben hat' using errcode = '42501';
   end if;
   if r.zurueckgezogen_am is null then
-    update public.tagesbericht_rueckmeldungen x set zurueckgezogen_am = now() where x.id = r.id;
+    update public.tagesbericht_rueckmeldungen x set zurueckgezogen_am = now(), text = '— zurückgenommen —', geaendert_am = now()
+     where x.id = r.id;
     -- plus aucun message actif du même côté ce jour-là : la cloche part
     if r.art = 'rueckmeldung' and not exists (select 1 from public.tagesbericht_rueckmeldungen x
         where x.profil_id = r.profil_id and x.datum = r.datum and x.art = 'rueckmeldung' and x.zurueckgezogen_am is null) then
@@ -879,7 +887,8 @@ begin
                  'name', public.tagesbericht_dialog_vorname(k.profil_id), 'datum', k.datum, 'thema_id', k.thema_id,
                  'titel', t.titel, 'dringend', k.dringend, 'gesetzt_am', k.gesetzt_am,
                  'anliegen', (select r.text from public.tagesbericht_rueckmeldungen r
-                               where r.von = k.profil_id and r.client_id = 'punkt:' || k.id::text and r.zurueckgezogen_am is null))
+                               where r.von = k.profil_id and r.client_id = 'punkt:' || k.id::text and r.zurueckgezogen_am is null
+                                 and not (r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb)))
                  order by k.dringend desc, k.gesetzt_am, k.id)
                from public.tagesbericht_gf_punkte k
                left join public.tagesbericht_themen t on t.id = k.thema_id

@@ -298,6 +298,9 @@ describe("Tagesbericht · B1 · Dialog", () => {
     const z = await zuruecknehmen("gf", rm1.id);
     expect(z).toMatchObject({ zurueckgezogen: true, text: null });
     expect((await eins("select count(*)::int n from public.tagesbericht_rueckmeldungen")).n).toBe(n);
+    // A+3 : plus aucun texte en clair en base (même pour service_role) — la marque seule, la ligne reste
+    expect((await eins("select text, zurueckgezogen_am is not null z from public.tagesbericht_rueckmeldungen where id = $1", [rm1.id])))
+      .toEqual({ text: "— zurückgenommen —", z: true });
     const q1 = `tb:rm:${K.bea.sub}:2026-11-17:konto:${K.bea.sub}`;
     expect((await glocke("bea", q1)).zurueckgezogen_am).toBeNull();   // l'autre message de la GF est encore actif
     const zweite = (await lesen("gf", K.bea.sub)).nachrichten.find((x) => x.art === "rueckmeldung" && !x.zurueckgezogen);
