@@ -3,13 +3,16 @@
 -- Concept TB.2 v7 §4 D (Übergabe), axe T3 §2.3, §3 ; demande M8.ctrl (bus fzy6) ; contrat D1 VERTRAG-STUFE-A §D.
 -- EXIGE D1 (20261125200000_tagesbericht_vertretung) : la garde ⓪ refuse la pose sans elle. Ce fichier ne
 -- redéfinit RIEN de D1 : il APPELLE tagesbericht_traeger_am(text, date) depuis ses fonctions SECURITY DEFINER.
--- 20261125100000 (Auskunft) et 20261125110000 (purge) ne sont PAS modifiées : leurs deux fonctions sont
--- redéfinies ICI, à partir de leur corps EXACT à 78c3ff23a5 (aucune migration plus récente ne les redéfinit) ;
--- l'inverse remet ces deux corps À L'OCTET.
+-- EXIGE A+3 (20261125310000_tagesbericht_dsgvo_etapes, TB.2, md5 b9758599b121) : ordre de pose D1 → B (220000) →
+-- E (240000) → A+3 (310000) → D4 (320000). tagesbericht_auskunft et tagesbericht_aufbewahrung_purgen sont redéfinies
+-- ICI à partir du corps EXACT POSÉ PAR A+3 (et non plus de 100000 / 110000 : r1, réserve R1 du k97p ymjr) ; seule la
+-- note de D4 s'y ajoute ; l'inverse remet les corps d'A+3 À L'OCTET. Aucune migration existante n'est modifiée.
 -- =============================================================================
 -- CE QUE CE FICHIER POSE (rejouable ; AUCUNE donnée existante touchée ; AUCUN droit neuf ou retiré ; aucune
 -- écriture dans event_log ni app_state ; AUCUN DELETE hors de la purge de conservation, exception nommée Q5) :
---  ⓪ garde : tagesbericht_traeger_am(text, date) et tagesbericht_fenster doivent exister (D1), sinon exception.
+--  ⓪ gardes : tagesbericht_traeger_am(text, date) et tagesbericht_fenster doivent exister (D1), sinon exception ;
+--    tagesbericht_stufen_schwaerzen(text, uuid, text, int) et tagesbericht_stufen_version(text, uuid), propres à A+3,
+--    doivent exister, sinon exception « A+3 (20261125310000) doit être posée avant » (rien n'est posé).
 --  ① public.tagesbericht_uebergaben : la note de passation (Übergabe-Notiz) d'un·e titulaire, par fenêtre
 --    d'absence (tagesbericht_fenster de D1, PROPRE au module) et par fonction qu'il/elle tient : AU PLUS 500
 --    caractères de TEXTE BRUT (ni HTML, ni caractère de contrôle hors saut de ligne et tabulation). Une seule note
@@ -55,17 +58,17 @@
 --      rien écrit). Pas de pg_cron dans ce lot (comme la purge 20261125110000) : la planification est un acte
 --      séparé de M8 (fiche). Jamais à la lecture (les lectures restent stables, sans écriture) : c'est le
 --      modèle du lot 5 (tagesbericht:erinnerung, aucun envoi implicite).
---  ⑦ AUSKUNFT (Art. 15 / 20) : tagesbericht_auskunft(int) redéfinie — corps EXACT de 20261125100000, plus, dans
+--  ⑦ AUSKUNFT (Art. 15 / 20) : tagesbericht_auskunft(int) redéfinie — corps EXACT posé par A+3 (sections dialog,
+--    ziele, vertretung = fenster / absagen / zuordnungen, chacune sous sa clé, GARDÉES telles quelles), plus, dans
 --    le sommaire (p_jahr null) et SEULEMENT si la personne a au moins une note : `uebergaben` (ses notes, archivées
---    comprises, korrekturen comprises). Sans note : le JSON d'hier, au bit près.
---    Les tables de D1 (tagesbericht_fenster, tagesbericht_absagen) n'entrent NI dans l'Auskunft NI dans la purge ICI :
---    c'est le lot A+3 de TB.2 (20261125310000, décision M8.ctrl bus jg7g) ; posé avant celui-ci, A+3 redéfinira
---    probablement les deux mêmes fonctions — à l'intégration, ce fichier repart du corps posé par A+3.
+--    comprises, korrekturen comprises). Sans note : le JSON d'A+3, au bit près.
 --  ⑧ PURGE (Q5, « fin d'année + 3 ans ») : tagesbericht_aufbewahrung_purgen(date, boolean) redéfinie — corps EXACT
---    de 20261125110000, la LISTE FERMÉE passe à QUATRE tables : + public.tagesbericht_uebergaben (une note est
---    échue quand le DERNIER jour de sa fenêtre — bis, sinon le jour de Berlin de l'archivage de la fenêtre — est
---    avant grenze ; une fenêtre ouverte et vivante garde ses notes). Même verrou (réel seulement), même compte
---    AVANT / APRÈS (P0001 sinon, tout annulé), même protocole (une quatrième entrée de nombres).
+--    posé par A+3 (liste fermée de 12 tables, GARDÉE), qui passe à 13 : + public.tagesbericht_uebergaben (une note
+--    est échue quand le DERNIER jour de sa fenêtre — bis, sinon le jour de Berlin de l'archivage de la fenêtre — est
+--    avant grenze ; une fenêtre ouverte et vivante garde ses notes), effacée AVANT tagesbericht_fenster (clé
+--    étrangère uebergaben.fenster_id sans ON DELETE ; toute fenêtre purgée par A+3 — bis < grenze — a ses notes
+--    échues aussi). Même verrou (réel seulement), même compte AVANT / APRÈS table par table (P0001 sinon, tout
+--    annulé), même protocole (une entrée de nombres de plus).
 --  SCHWÄRZEN (Art. 17) : tagesbericht_text_schwaerzen (20261125100000, puis 20261125120000) N'EST PAS touchée :
 --    elle vise un jour (profil, datum, thema_id, feld) ; une note n'a pas de jour. La note se schwärzt par SA
 --    porte (tagesbericht_uebergabe_schreiben, { id, schwaerzen:true } : texte → null, archivée, trace
@@ -78,7 +81,7 @@
 -- ROLLBACK : la clé read_from["tagesbericht:uebergabe"] = "aus" (UPDATE, jamais un retrait) éteint tout (42501 ;
 -- le job refuse le réel). Complet (jamais joué d'office) :
 -- supabase/rollback/20261125320000_tagesbericht_uebergabe_inverse.sql (les fonctions neuves tombent ;
--- tagesbericht_auskunft et tagesbericht_aufbewahrung_purgen reprennent leur corps d'avant À L'OCTET ; la table
+-- tagesbericht_auskunft et tagesbericht_aufbewahrung_purgen reprennent le corps posé par A+3 À L'OCTET ; la table
 -- RESTE avec ses lignes et se relit au re-aller ; les cloches déjà parties restent dans la cloche).
 -- Fiche : docs/schalter/tagesbericht-uebergabe.md · Contrat client : docs/tagesbericht/VERTRAG-STUFE-A.md §D4
 -- Banc : src/modules/tagesbericht/__tests__/uebergabe-pglite.test.js
@@ -90,6 +93,11 @@ begin
   if to_regprocedure('public.tagesbericht_traeger_am(text,date)') is null
      or to_regclass('public.tagesbericht_fenster') is null then
     raise exception 'D1 (20261125200000_tagesbericht_vertretung) doit être posée avant 20261125320000 : tagesbericht_traeger_am(text, date) ou tagesbericht_fenster manque';
+  end if;
+  -- r1 (k97p ymjr R1) : A+3 a redéfini l'Auskunft et la purge ; ce fichier repart de SES corps — sans elle, il les écraserait
+  if to_regprocedure('public.tagesbericht_stufen_schwaerzen(text,uuid,text,integer)') is null
+     or to_regprocedure('public.tagesbericht_stufen_version(text,uuid)') is null then
+    raise exception 'A+3 (20261125310000) doit être posée avant 20261125320000 : tagesbericht_stufen_schwaerzen manque';
   end if;
 end
 $garde$;
@@ -531,8 +539,9 @@ revoke all on function public.tagesbericht_uebergabe_glocken(boolean) from publi
 grant execute on function public.tagesbericht_uebergabe_glocken(boolean) to service_role;
 
 -- ⑦ ---------------------------------------------------------------------------
--- tagesbericht_auskunft : corps de 20261125100000 MOT POUR MOT, sauf le sommaire, qui reçoit `uebergaben` SEULEMENT
--- si la personne a au moins une note (sinon : le JSON d'hier). fenster / absagen de D1 : lot A+3 (20261125310000).
+-- tagesbericht_auskunft : corps POSÉ PAR A+3 (20261125310000, md5 b9758599b121) MOT POUR MOT, sauf le sommaire, qui
+-- reçoit `uebergaben` SEULEMENT si la personne a au moins une note (sinon : le JSON d'A+3 au bit près). Les sections
+-- d'A+3 (dialog, ziele, vertretung : fenster, absagen, zuordnungen) restent telles quelles, chacune sous sa clé.
 create or replace function public.tagesbericht_auskunft(p_jahr int default null)
 returns jsonb
 language plpgsql
@@ -542,14 +551,15 @@ set search_path = ''
 as $$
 declare
   ich uuid := auth.uid();
-  v_summe jsonb;
+  v_aus jsonb;
+  v_marke constant text := '— geschwärzt —';
 begin
   perform public.tagesbericht_datenschutz_konto();
   if p_jahr is not null and (p_jahr < 2000 or p_jahr > extract(year from public.tagesbericht_heute())::int) then
     raise exception 'Jahr ungültig' using errcode = '22023';
   end if;
   if p_jahr is null then
-    v_summe := jsonb_build_object(
+    v_aus := jsonb_build_object(
       -- geaendert_von = l'uuid du compte de la leitung qui a posé l'heure standard : jamais rendu
       'person', (select to_jsonb(x) - 'geaendert_von' from public.tagesbericht_personen x where x.profil_id = ich),
       'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'funktion', f.name,
@@ -566,10 +576,111 @@ begin
                            'gesendet_am', e.gesendet_am, 'kanal', e.kanal, 'archiviert', e.archiviert_am is not null)
                            order by e.gesendet_am)
                           from public.tagesbericht_erinnerungen e where e.an_profil = ich), '[]'::jsonb));
+
+    -- B · Dialog (tagesbericht:dialog) ------------------------------------------------------------------------
+    if public.tagesbericht_dialog_an() then
+      v_aus := v_aus || jsonb_build_object('dialog', jsonb_build_object(
+        -- ce qui est dans SON rapport, et ce qu'elle a écrit ailleurs (la GF) ; l'auteur : un rôle, jamais un uuid
+        'nachrichten', coalesce((select jsonb_agg(jsonb_build_object(
+                           'id', r.id, 'datum', r.datum, 'thema_id', r.thema_id,
+                           'titel', (select t.titel from public.tagesbericht_themen t where t.id = r.thema_id),
+                           'art', r.art, 'eigener_bericht', r.profil_id = ich,
+                           'von_rolle', case when r.von = ich then 'selbst' else 'leitung' end,
+                           'text', case when r.zurueckgezogen_am is null
+                                         and not (r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb) then r.text end,
+                           'zitat_feld', r.zitat_feld, 'erstellt_am', r.erstellt_am, 'korrekturen', r.korrekturen,
+                           'zurueckgezogen', r.zurueckgezogen_am is not null,
+                           'geschwaerzt', r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb,
+                           'version', public.tagesbericht_stufen_version('rueckmeldung', r.id),
+                           'schwaerzbar', r.von = ich and r.zurueckgezogen_am is null
+                                          and not (r.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb))
+                           order by r.datum, r.erstellt_am, r.id)
+                          from public.tagesbericht_rueckmeldungen r
+                         where r.profil_id = ich or r.von = ich), '[]'::jsonb),
+        -- « Braucht GF » : jamais qui l'a clos (erledigt_von)
+        'punkte', coalesce((select jsonb_agg(jsonb_build_object('id', k.id, 'datum', k.datum, 'thema_id', k.thema_id,
+                       'titel', (select t.titel from public.tagesbericht_themen t where t.id = k.thema_id),
+                       'dringend', k.dringend, 'gesetzt_am', k.gesetzt_am,
+                       'status', case when k.zurueckgezogen_am is not null then 'zurueckgezogen'
+                                      when k.erledigt_am is not null then 'erledigt' else 'offen' end,
+                       'erledigt_am', k.erledigt_am, 'ohne_antwort', k.ohne_antwort) order by k.gesetzt_am, k.id)
+                      from public.tagesbericht_gf_punkte k where k.profil_id = ich), '[]'::jsonb),
+        'weitergaben', jsonb_build_object(
+          -- données : jamais le destinataire
+          'gegeben', coalesce((select jsonb_agg(jsonb_build_object('id', w.id, 'datum', w.datum, 'thema_id', w.thema_id,
+                         'titel', t.titel, 'notiz', case when w.notiz = v_marke then null else w.notiz end,
+                         'status', w.status, 'erstellt_am', w.erstellt_am, 'entschieden_am', w.entschieden_am,
+                         'korrekturen', w.korrekturen, 'geschwaerzt', w.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb,
+                         'version', public.tagesbericht_stufen_version('weitergabe', w.id),
+                         'schwaerzbar', w.notiz is not null and w.notiz <> v_marke) order by w.datum, w.erstellt_am, w.id)
+                        from public.tagesbericht_weitergaben w join public.tagesbericht_themen t on t.id = w.thema_id
+                       where w.von = ich), '[]'::jsonb),
+          -- reçues : jamais le donneur
+          'erhalten', coalesce((select jsonb_agg(jsonb_build_object('id', w.id, 'datum', w.datum, 'thema_id', w.thema_id,
+                          'titel', t.titel, 'notiz', case when w.notiz = v_marke then null else w.notiz end,
+                          'status', w.status, 'erstellt_am', w.erstellt_am, 'entschieden_am', w.entschieden_am,
+                          'geschwaerzt', w.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb)
+                          order by w.datum, w.erstellt_am, w.id)
+                         from public.tagesbericht_weitergaben w join public.tagesbericht_themen t on t.id = w.thema_id
+                        where w.an = ich), '[]'::jsonb)),
+        -- ses marques de lecture (le rapport d'un autre : sans son profil)
+        'gelesen', coalesce((select jsonb_agg(jsonb_build_object('datum', g.datum, 'gelesen_am', g.gelesen_am,
+                        'eigener_bericht', g.profil_id = ich) order by g.datum, g.gelesen_am)
+                       from public.tagesbericht_faden_gelesen g where g.leser = ich), '[]'::jsonb)));
+    end if;
+
+    -- E · Ziele (tagesbericht:ziele) --------------------------------------------------------------------------
+    if public.tagesbericht_ziele_an() then
+      v_aus := v_aus || jsonb_build_object('ziele', jsonb_build_object(
+        -- SES Entwicklungsziele : jamais gesetzt_von ni geaendert_von (des uuid de la leitung)
+        'entwicklungsziele', coalesce((select jsonb_agg(jsonb_build_object('id', z.id, 'titel', z.titel,
+                                 'beschreibung', z.beschreibung, 'von', z.von, 'bis', z.bis, 'messart', z.messart,
+                                 'status', z.status, 'stand', z.stand, 'stand_notiz', z.stand_notiz,
+                                 'erstellt_am', z.erstellt_am, 'geaendert_am', z.geaendert_am,
+                                 'archiviert', z.archiviert_am is not null, 'korrekturen', z.korrekturen,
+                                 'version', z.version,
+                                 'schwaerzbar', z.stand_notiz is not null and z.stand_notiz <> v_marke,
+                                 'schritte', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'titel', s.titel,
+                                                 'position', s.position, 'erledigt_am', s.erledigt_am,
+                                                 'archiviert', s.archiviert_am is not null,
+                                                 'schwaerzbar', s.titel <> v_marke) order by s.position, s.id)
+                                                from public.tagesbericht_ziel_schritte s where s.ziel_id = z.id), '[]'::jsonb))
+                                 order by z.von, z.id)
+                                from public.tagesbericht_ziele z where z.art = 'person' and z.profil_id = ich), '[]'::jsonb),
+        -- les notes de Messpunkt qu'elle a saisies (le titre de l'objectif : une donnée du référentiel)
+        'messpunkt_notizen', coalesce((select jsonb_agg(jsonb_build_object('id', m.id, 'ziel_id', m.ziel_id,
+                                 'ziel_titel', z.titel, 'datum', m.datum, 'wert', m.wert,
+                                 'notiz', case when m.notiz = v_marke then null else m.notiz end,
+                                 'erfasst_am', m.erfasst_am,
+                                 'geschwaerzt', m.korrekturen @> '[{"art":"geschwaerzt"}]'::jsonb,
+                                 'version', public.tagesbericht_stufen_version('messpunkt', m.id),
+                                 'schwaerzbar', m.notiz <> v_marke) order by m.datum, m.id)
+                                from public.tagesbericht_ziel_messpunkte m join public.tagesbericht_ziele z on z.id = m.ziel_id
+                               where m.erfasst_von = ich and m.notiz is not null), '[]'::jsonb)));
+    end if;
+
+    -- D · Vertretung (tagesbericht:vertretung) ---------------------------------------------------------------
+    if public.tagesbericht_vertretung_an() then
+      v_aus := v_aus || jsonb_build_object('vertretung', jsonb_build_object(
+        'fenster', coalesce((select jsonb_agg(jsonb_build_object('id', w.id, 'von', w.von, 'bis', w.bis,
+                       'quelle', w.quelle, 'rueckwirkend', w.rueckwirkend, 'version', w.version,
+                       'erstellt_am', w.erstellt_am, 'geaendert_am', w.geaendert_am,
+                       'archiviert', w.archiviert_am is not null, 'korrekturen', w.korrekturen) order by w.von, w.id)
+                      from public.tagesbericht_fenster w where w.profil_id = ich), '[]'::jsonb),
+        'absagen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', a.funktion_id, 'funktion', f.name,
+                       'datum', a.datum, 'erstellt_am', a.erstellt_am, 'archiviert', a.archiviert_am is not null)
+                       order by a.datum, a.funktion_id, a.erstellt_am)
+                      from public.tagesbericht_absagen a join public.tagesbericht_funktionen f on f.id = a.funktion_id
+                     where a.profil_id = ich), '[]'::jsonb),
+        'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'art', z.art,
+                           'gueltig_ab', z.gueltig_ab, 'rang', z.rang, 'korrekturen', z.korrekturen)
+                           order by z.gueltig_ab, z.funktion_id)
+                          from public.tagesbericht_zuordnungen z where z.profil_id = ich), '[]'::jsonb)));
+    end if;
     -- D4 (20261125320000) : ses Übergabe-Notizen, archivées comprises, avec leurs korrekturen (un rôle, jamais un uuid
-    -- ni un ancien texte) — seulement s'il y en a : sinon, le JSON d'hier
+    -- ni un ancien texte) — seulement s'il y en a : sinon, le JSON d'A+3 au bit près
     if exists (select 1 from public.tagesbericht_uebergaben n where n.profil_id = ich) then
-      v_summe := v_summe || jsonb_build_object(
+      v_aus := v_aus || jsonb_build_object(
         'uebergaben', coalesce((select jsonb_agg(jsonb_build_object('id', n.id, 'fenster_id', n.fenster_id,
                           'funktion_id', n.funktion_id, 'funktion', f.name, 'text', n.text, 'version', n.version,
                           'erstellt_am', n.erstellt_am, 'geaendert_am', n.geaendert_am, 'korrekturen', n.korrekturen,
@@ -578,9 +689,9 @@ begin
                          join public.tagesbericht_funktionen f on f.id = n.funktion_id
                         where n.profil_id = ich), '[]'::jsonb));
     end if;
-    return v_summe;
+    return v_aus;
   end if;
-  return jsonb_build_object(
+  v_aus := jsonb_build_object(
     'jahr', p_jahr,
     'tage', coalesce((select jsonb_agg(public.tagesbericht_tag_json(g.id)
                          || jsonb_build_object('korrekturen', g.korrekturen, 'erstellt_am', g.erstellt_am,
@@ -596,14 +707,27 @@ begin
                                           join public.tagesbericht_tage g on g.id = e.tag_id
                                          where g.profil_id = ich
                                            and g.datum between make_date(p_jahr, 1, 1) and make_date(p_jahr, 12, 31))), '[]'::jsonb));
+  -- E · « Bezug zu Ziel » et « Hindernis » de SES entrées de l'année
+  if public.tagesbericht_ziele_an() then
+    v_aus := v_aus || jsonb_build_object('zielbezuege', coalesce((select jsonb_agg(jsonb_build_object(
+                         'datum', g.datum, 'thema_id', e.thema_id, 'ziel_id', e.ziel_id,
+                         'ziel_titel', (select z.titel from public.tagesbericht_ziele z where z.id = e.ziel_id),
+                         'hindernis_art', e.hindernis_art) order by g.datum, e.thema_id)
+                        from public.tagesbericht_eintraege e
+                        join public.tagesbericht_tage g on g.id = e.tag_id
+                       where g.profil_id = ich
+                         and g.datum between make_date(p_jahr, 1, 1) and make_date(p_jahr, 12, 31)
+                         and (e.ziel_id is not null or e.hindernis_art is not null)), '[]'::jsonb));
+  end if;
+  return v_aus;
 end;
 $$;
 revoke execute on function public.tagesbericht_auskunft(int) from public, anon;
 grant execute on function public.tagesbericht_auskunft(int) to authenticated, service_role;
 
 -- ⑧ ---------------------------------------------------------------------------
--- tagesbericht_aufbewahrung_purgen : corps de 20261125110000 MOT POUR MOT, la liste fermée passe à quatre tables
--- (+ tagesbericht_uebergaben : échue quand le dernier jour de sa fenêtre est avant grenze).
+-- tagesbericht_aufbewahrung_purgen : corps POSÉ PAR A+3 MOT POUR MOT ; la liste fermée passe de 12 à 13 tables
+-- (+ tagesbericht_uebergaben, effacée AVANT tagesbericht_fenster : clé étrangère sans ON DELETE).
 create or replace function public.tagesbericht_aufbewahrung_purgen(p_stichtag date default null,
   p_ausfuehren boolean default false)
 returns jsonb
@@ -617,14 +741,13 @@ declare
   s date := coalesce(p_stichtag, public.tagesbericht_heute());
   aus boolean := coalesce(p_ausfuehren, false);
   grenze date;
+  v_ziele uuid[];
   vorher jsonb;
   faellig jsonb;
   nachher jsonb;
   geloescht jsonb;
-  ne int := 0;
-  nt int := 0;
-  nr int := 0;
-  nu int := 0;
+  n int;
+  t text;
   z jsonb;
 begin
   if s > heute then
@@ -639,54 +762,115 @@ begin
     raise exception 'Löschen nur mit tagesbericht:aufbewahrung_loeschen = an' using errcode = '42501';
   end if;
   if aus then
-    -- RÉEL seulement : les quatre tables de la LISTE FERMÉE, et elles seules ; aucune écriture entre AVANT et APRÈS
+    -- RÉEL seulement : les tables de la LISTE FERMÉE, et elles seules ; aucune écriture entre AVANT et APRÈS
     lock table public.tagesbericht_eintraege, public.tagesbericht_tage, public.tagesbericht_erinnerungen,
-      public.tagesbericht_uebergaben in share row exclusive mode;
+      public.tagesbericht_rueckmeldungen, public.tagesbericht_faden_gelesen, public.tagesbericht_gf_punkte,
+      public.tagesbericht_weitergaben, public.tagesbericht_ziel_messpunkte, public.tagesbericht_ziel_schritte,
+      public.tagesbericht_ziele, public.tagesbericht_absagen, public.tagesbericht_uebergaben, public.tagesbericht_fenster
+      in share row exclusive mode;
   end if;
-  -- AVANT et dû : UNE requête, donc un seul instantané (à blanc, sans verrou, les deux restent cohérents)
+  -- E : les objectifs échus (bis < grenze), SAUF ceux qu'un objectif gardé cite (folgt_auf) ou qu'une entrée gardée
+  -- cite (ziel_id) — fermeture récursive ; rien n'est réécrit pour en libérer un
+  with recursive bleibt(id) as (
+    select x.id from public.tagesbericht_ziele x
+     where x.bis >= grenze
+        or exists (select 1 from public.tagesbericht_eintraege e join public.tagesbericht_tage g on g.id = e.tag_id
+                    where e.ziel_id = x.id and g.datum >= grenze)
+    union
+    select x.folgt_auf from public.tagesbericht_ziele x join bleibt b on b.id = x.id where x.folgt_auf is not null
+  )
+  select coalesce(array_agg(x.id), '{}'::uuid[]) into v_ziele
+    from public.tagesbericht_ziele x where x.id not in (select b.id from bleibt b);
+  -- AVANT et dû : UNE requête (à blanc, sans verrou, les deux restent cohérents)
   select jsonb_build_object(
            'tagesbericht_eintraege', (select count(*) from public.tagesbericht_eintraege),
            'tagesbericht_tage', (select count(*) from public.tagesbericht_tage),
            'tagesbericht_erinnerungen', (select count(*) from public.tagesbericht_erinnerungen),
-           'tagesbericht_uebergaben', (select count(*) from public.tagesbericht_uebergaben)),
+           'tagesbericht_rueckmeldungen', (select count(*) from public.tagesbericht_rueckmeldungen),
+           'tagesbericht_faden_gelesen', (select count(*) from public.tagesbericht_faden_gelesen),
+           'tagesbericht_gf_punkte', (select count(*) from public.tagesbericht_gf_punkte),
+           'tagesbericht_weitergaben', (select count(*) from public.tagesbericht_weitergaben),
+           'tagesbericht_ziel_messpunkte', (select count(*) from public.tagesbericht_ziel_messpunkte),
+           'tagesbericht_ziel_schritte', (select count(*) from public.tagesbericht_ziel_schritte),
+           'tagesbericht_ziele', (select count(*) from public.tagesbericht_ziele),
+           'tagesbericht_absagen', (select count(*) from public.tagesbericht_absagen),
+           'tagesbericht_uebergaben', (select count(*) from public.tagesbericht_uebergaben),
+           'tagesbericht_fenster', (select count(*) from public.tagesbericht_fenster)),
          jsonb_build_object(
            'tagesbericht_eintraege', (select count(*) from public.tagesbericht_eintraege e
                                         join public.tagesbericht_tage g on g.id = e.tag_id where g.datum < grenze),
            'tagesbericht_tage', (select count(*) from public.tagesbericht_tage g where g.datum < grenze),
            'tagesbericht_erinnerungen', (select count(*) from public.tagesbericht_erinnerungen r where r.tag < grenze),
+           'tagesbericht_rueckmeldungen', (select count(*) from public.tagesbericht_rueckmeldungen r where r.datum < grenze),
+           'tagesbericht_faden_gelesen', (select count(*) from public.tagesbericht_faden_gelesen r where r.datum < grenze),
+           'tagesbericht_gf_punkte', (select count(*) from public.tagesbericht_gf_punkte r where r.datum < grenze),
+           'tagesbericht_weitergaben', (select count(*) from public.tagesbericht_weitergaben r where r.datum < grenze),
+           'tagesbericht_ziel_messpunkte', (select count(*) from public.tagesbericht_ziel_messpunkte r
+                                              where r.datum < grenze or r.ziel_id = any (v_ziele)),
+           'tagesbericht_ziel_schritte', (select count(*) from public.tagesbericht_ziel_schritte r where r.ziel_id = any (v_ziele)),
+           'tagesbericht_ziele', cardinality(v_ziele),
+           'tagesbericht_absagen', (select count(*) from public.tagesbericht_absagen r where r.datum < grenze),
            'tagesbericht_uebergaben', (select count(*) from public.tagesbericht_uebergaben u
                                          join public.tagesbericht_fenster w on w.id = u.fenster_id
-                                        where coalesce(w.bis, (w.archiviert_am at time zone 'Europe/Berlin')::date) < grenze))
+                                        where coalesce(w.bis, (w.archiviert_am at time zone 'Europe/Berlin')::date) < grenze),
+           'tagesbericht_fenster', (select count(*) from public.tagesbericht_fenster r where r.bis < grenze))
     into vorher, faellig;
   nachher := vorher;   -- à blanc : rien effacé, APRÈS = AVANT par construction (aucune fausse alarme sans verrou)
+  geloescht := (select jsonb_object_agg(x.key, 0) from jsonb_each(vorher) x);
   if aus then
-    -- EXCEPTION NOMMÉE (Q5) : les entrées d'abord (clé étrangère vers le jour), puis le jour, puis les rappels,
-    -- puis les Übergabe-Notizen échues (D4)
+    -- EXCEPTION NOMMÉE (Q5) : chaque table de la liste fermée, les lignes qui citent d'abord
     delete from public.tagesbericht_eintraege e using public.tagesbericht_tage g
      where e.tag_id = g.id and g.datum < grenze;
-    get diagnostics ne = row_count;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_eintraege', n);
     delete from public.tagesbericht_tage g where g.datum < grenze;
-    get diagnostics nt = row_count;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_tage', n);
     delete from public.tagesbericht_erinnerungen r where r.tag < grenze;
-    get diagnostics nr = row_count;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_erinnerungen', n);
+    delete from public.tagesbericht_rueckmeldungen r where r.datum < grenze;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_rueckmeldungen', n);
+    delete from public.tagesbericht_faden_gelesen r where r.datum < grenze;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_faden_gelesen', n);
+    delete from public.tagesbericht_gf_punkte r where r.datum < grenze;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_gf_punkte', n);
+    delete from public.tagesbericht_weitergaben r where r.datum < grenze;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_weitergaben', n);
+    delete from public.tagesbericht_ziel_messpunkte r where r.datum < grenze or r.ziel_id = any (v_ziele);
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_ziel_messpunkte', n);
+    delete from public.tagesbericht_ziel_schritte r where r.ziel_id = any (v_ziele);
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_ziel_schritte', n);
+    delete from public.tagesbericht_ziele r where r.id = any (v_ziele);
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_ziele', n);
+    delete from public.tagesbericht_absagen r where r.datum < grenze;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_absagen', n);
+    -- D4 : les Übergabe-Notizen échues AVANT les fenêtres (clé étrangère uebergaben.fenster_id → fenster, sans
+    -- ON DELETE) ; toute fenêtre échue (bis < grenze) a ses notes échues aussi (dernier jour = bis)
     delete from public.tagesbericht_uebergaben u using public.tagesbericht_fenster w
      where w.id = u.fenster_id and coalesce(w.bis, (w.archiviert_am at time zone 'Europe/Berlin')::date) < grenze;
-    get diagnostics nu = row_count;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_uebergaben', n);
+    delete from public.tagesbericht_fenster r where r.bis < grenze;
+    get diagnostics n = row_count; geloescht := geloescht || jsonb_build_object('tagesbericht_fenster', n);
     nachher := jsonb_build_object(
       'tagesbericht_eintraege', (select count(*) from public.tagesbericht_eintraege),
       'tagesbericht_tage', (select count(*) from public.tagesbericht_tage),
       'tagesbericht_erinnerungen', (select count(*) from public.tagesbericht_erinnerungen),
-      'tagesbericht_uebergaben', (select count(*) from public.tagesbericht_uebergaben));
+      'tagesbericht_rueckmeldungen', (select count(*) from public.tagesbericht_rueckmeldungen),
+      'tagesbericht_faden_gelesen', (select count(*) from public.tagesbericht_faden_gelesen),
+      'tagesbericht_gf_punkte', (select count(*) from public.tagesbericht_gf_punkte),
+      'tagesbericht_weitergaben', (select count(*) from public.tagesbericht_weitergaben),
+      'tagesbericht_ziel_messpunkte', (select count(*) from public.tagesbericht_ziel_messpunkte),
+      'tagesbericht_ziel_schritte', (select count(*) from public.tagesbericht_ziel_schritte),
+      'tagesbericht_ziele', (select count(*) from public.tagesbericht_ziele),
+      'tagesbericht_absagen', (select count(*) from public.tagesbericht_absagen),
+      'tagesbericht_uebergaben', (select count(*) from public.tagesbericht_uebergaben),
+      'tagesbericht_fenster', (select count(*) from public.tagesbericht_fenster));
   end if;
-  geloescht := jsonb_build_object('tagesbericht_eintraege', ne, 'tagesbericht_tage', nt, 'tagesbericht_erinnerungen', nr,
-    'tagesbericht_uebergaben', nu);
-  if (vorher ->> 'tagesbericht_eintraege')::int - ne <> (nachher ->> 'tagesbericht_eintraege')::int
-     or (vorher ->> 'tagesbericht_tage')::int - nt <> (nachher ->> 'tagesbericht_tage')::int
-     or (vorher ->> 'tagesbericht_erinnerungen')::int - nr <> (nachher ->> 'tagesbericht_erinnerungen')::int
-     or (vorher ->> 'tagesbericht_uebergaben')::int - nu <> (nachher ->> 'tagesbericht_uebergaben')::int
-     or (aus and geloescht <> faellig) then
-    raise exception 'Zählung vor/nach stimmt nicht — nichts gelöscht' using errcode = 'P0001';   -- tout est annulé
-  end if;
+  -- COMPTE AVANT / APRÈS, table par table : vorher − geloescht = nachher, et au réel geloescht = faellig
+  for t in select x.key from jsonb_each(vorher) x loop
+    if (vorher ->> t)::int - (geloescht ->> t)::int <> (nachher ->> t)::int
+       or (aus and (geloescht ->> t)::int <> (faellig ->> t)::int) then
+      raise exception 'Zählung vor/nach stimmt nicht — nichts gelöscht' using errcode = 'P0001';   -- tout est annulé
+    end if;
+  end loop;
   z := jsonb_build_object('stichtag', s, 'grenze', grenze, 'ausgefuehrt', aus, 'vorher', vorher,
     'faellig', faellig, 'geloescht', geloescht, 'nachher', nachher);
   insert into public.tagesbericht_loeschprotokoll (stichtag, grenze, ausgefuehrt, zahlen)
@@ -695,6 +879,6 @@ begin
 end;
 $$;
 comment on function public.tagesbericht_aufbewahrung_purgen(date, boolean) is
-  'Tagesbericht A+ (Q5) : Aufbewahrungslöschung, GESCHLOSSENE LISTE (tagesbericht_eintraege, tagesbericht_tage, tagesbericht_erinnerungen, tagesbericht_uebergaben — D4 20261125320000), Tag des Jahres J bis 31.12.(J+3); Übergabe-Notiz: letzter Tag ihres Fensters. Standard: Probelauf (ohne Sperre). Echt nur mit read_from tagesbericht:aufbewahrung_loeschen = an. Stichtag 01.01.2026 bis heute. Nur service_role.';
+  'Tagesbericht A+ (Q5) + A+3 : Aufbewahrungslöschung, GESCHLOSSENE LISTE (tagesbericht_eintraege, _tage, _erinnerungen, _rueckmeldungen, _faden_gelesen, _gf_punkte, _weitergaben, _ziel_messpunkte, _ziel_schritte, _ziele, _absagen, _fenster, _uebergaben — D4 20261125320000, vor _fenster gelöscht), Tag des Jahres J bis 31.12.(J+3); Übergabe-Notiz: letzter Tag ihres Fensters. Standard: Probelauf (ohne Sperre). Echt nur mit read_from tagesbericht:aufbewahrung_loeschen = an. Stichtag 01.01.2026 bis heute. Nur service_role.';
 revoke all on function public.tagesbericht_aufbewahrung_purgen(date, boolean) from public, anon, authenticated;
 grant execute on function public.tagesbericht_aufbewahrung_purgen(date, boolean) to service_role;

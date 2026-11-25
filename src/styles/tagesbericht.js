@@ -40,7 +40,7 @@
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
-//   · D4 (Übergabe, §22) : section.tb-uebergabe > header.tb-uebergabe-kopf > h3 ; div.tb-uebergabe-gruppe > h4.tb-uebergabe-gruppe-titel
+//   · D4 (Übergabe, §28) : section.tb-uebergabe > header.tb-uebergabe-kopf > h3 ; div.tb-uebergabe-gruppe > h4.tb-uebergabe-gruppe-titel
 //     + article.tb-uebergabe-notiz > h5.tb-uebergabe-titel + p.tb-uebergabe-meta / p.tb-uebergabe-text (pre-wrap) /
 //     div.tb-uebergabe-form (label.tb-feld-label + textarea.tb-feld-text + span.tb-uebergabe-zaehler) + div.tb-uebergabe-aktion ;
 //     p.tb-uebergabe-hinweis (le rappel fixe « Bitte keinen Grund … »).
@@ -518,7 +518,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
-/* — 22 · Übergabe (D4, clé tagesbericht:uebergabe) : la note de passation — « Für dich », « Meine Übergaben », « Übergaben (Leitung) » (posée après 21, AVANT 19 et 17 ; 17 reste la dernière) — */
+/* — 28 · Übergabe (D4, clé tagesbericht:uebergabe) : la note de passation — « Für dich », « Meine Übergaben », « Übergaben (Leitung) » (table TB.2 : §19 F1, §20 D3, §21 G3, §22 B, §23 E4, §24 F3/F4, §25 G2, §26 G1, §27 F2, §28 D4 ; posée après 21, AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-uebergabe{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;margin-top:var(--sp-4);padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
