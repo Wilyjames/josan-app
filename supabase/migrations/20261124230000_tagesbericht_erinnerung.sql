@@ -5,11 +5,12 @@
 -- de notifier un rappel à la personne de remplir son Tagesbericht ».
 -- =============================================================================
 -- DROIT NEUF SUR ORDRE DIRECT DU PROPRIÉTAIRE, SOUMIS À LA RELECTURE M3 : sonder.tagesbericht_stand
---   (catalogue, standard ['chefin','qm'], jamais retirable au master), semé UNE fois à
---   geschaeftsfuehrung et à qualitaetsmanagement (le rôle QM tel que role_permissions le nomme :
---   20261001120000_qm1_rolle_qualitaetsmanagement.sql, drole 'qm'). L'Administrator le reçoit en plus
---   du déclencheur de la maison trg_rechte_katalog_nachziehen (20261028030000 : « master hat immer alles »).
---   Aucun droit retiré.
+--   (catalogue, standard ['master','chefin','qm'], jamais retirable au master), semé UNE fois à
+--   geschaeftsfuehrung, qualitaetsmanagement (le rôle QM tel que role_permissions le nomme :
+--   20261001120000_qm1_rolle_qualitaetsmanagement.sql, drole 'qm') ET administrator — DÉCISION ÉCRITE
+--   DU PROPRIÉTAIRE (25.11.2026 ~00:00Z, « gf qm admin », TB.2). L'Administrator est semé ici même ; le
+--   déclencheur de la maison trg_rechte_katalog_nachziehen (20261028030000 : « master hat immer alles »)
+--   ne fait que le redire. Aucun droit retiré.
 --   BEFUND : aucun droit QM existant ne convient — les droits QM du catalogue (sonder.smart_radar,
 --   sonder.josan_bilanz, sonder.kontrolle_vorbereiten, sonder.lohnsperren_baustelle) portent d'autres
 --   domaines ; ansicht.* (W4, 20261028030300) ouvre des menus, pas une donnée par personne.
@@ -31,7 +32,9 @@
 --    · dû : lundi–vendredi, sans les fériés RP (tagesbericht_feiertage_rp, même calcul que
 --      src/lib/feiertageLand.js pour « RP », comparé année par année au banc), couvert par une
 --      affectation NON ARCHIVÉE de la personne (haupt ou vertretung, gueltig_ab ≤ jour ≤ gueltig_bis|∞ :
---      l'union des affectations, un trou n'est pas dû), sans un jour au statut « feiertag », et
+--      l'union des affectations, un trou n'est pas dû) ; sur une FONCTION ARCHIVÉE, l'affectation est close
+--      au jour de Berlin de l'archivage (N4, TB.2) : les jours d'avant restent dus, ceux d'après non ;
+--      sans un jour au statut « feiertag », et
 --      JUSQU'À HIER (Berlin) : aujourd'hui n'est pas encore en retard ;
 --    · saisi : un texte non vide après trim dans erledigt, geplant ou zielbezug, OU le statut
 --      urlaub / krank / frei (un jour posé d'avance compte). Un statut seul ne suffit pas.
@@ -40,7 +43,8 @@
 --  ⑤ RPC :
 --    · tagesbericht_stand(von, bis)            (≤ 62 jours) → { heute, von, bis, personen:[{ profil_id,
 --      email, offen:[date], erfasst, soll, letzter_tag, letzte_erinnerung, heute_erinnert }] } pour chaque
---      compte bureau actif ayant une affectation non archivée dans la période. JAMAIS : aucun texte, aucun
+--      compte bureau actif ayant une affectation non archivée dans la période (close, pour une fonction
+--      archivée, au jour de l'archivage — N4). JAMAIS : aucun texte, aucun
 --      statut (krank surtout), aucune heure.
 --    · tagesbericht_erinnern(profil, tage[])    les jours doivent être réellement ouverts (sinon 22023) ;
 --      un rappel par personne et par jour (sinon 22023 « Heute schon erinnert ») ; pas à soi-même (22023) ;
@@ -100,13 +104,14 @@ begin
     insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
       ('sonder.tagesbericht_stand', 'sonder', 'Qualität', 'Tagesbericht-Stand sehen und erinnern',
        'Sieht je Büro-Person, welche Tage im Tagesbericht offen sind (nur Daten, nie Text, Status oder Uhrzeit), und erinnert die Person über das Dispo-Team. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:erinnerung.',
-       array['chefin', 'qm']::text[], array['master']::text[])
+       array['master', 'chefin', 'qm']::text[], array['master']::text[])
     on conflict (recht) do nothing;
   end if;
   if v_erster and to_regclass('public.role_permissions') is not null then
     insert into public.role_permissions (rolle, permission) values
       ('geschaeftsfuehrung', 'sonder.tagesbericht_stand'),
-      ('qualitaetsmanagement', 'sonder.tagesbericht_stand')
+      ('qualitaetsmanagement', 'sonder.tagesbericht_stand'),
+      ('administrator', 'sonder.tagesbericht_stand')
     on conflict do nothing;
   end if;
 end
@@ -227,8 +232,11 @@ begin
      where extract(isodow from t.d) < 6
        and not (t.d = any (v_fei))
        and exists (select 1 from public.tagesbericht_zuordnungen z
+                     join public.tagesbericht_funktionen f on f.id = z.funktion_id
                     where z.profil_id = p_profil and z.archiviert_am is null
-                      and z.gueltig_ab <= t.d and (z.gueltig_bis is null or z.gueltig_bis >= t.d))
+                      and z.gueltig_ab <= t.d and (z.gueltig_bis is null or z.gueltig_bis >= t.d)
+                      -- N4 : une fonction archivée clôt ses jours dus au jour (Berlin) de l'archivage ; ceux d'avant restent dus
+                      and (f.archiviert_am is null or (f.archiviert_am at time zone 'Europe/Berlin')::date >= t.d))
        and not exists (select 1 from public.tagesbericht_tage g
                         where g.profil_id = p_profil and g.datum = t.d and g.archiviert_am is null and g.status = 'feiertag')
      order by t.d;
@@ -301,8 +309,10 @@ begin
         from (select p.id, p.email from public.profiles p
                where p.role = 'disposition' and coalesce(p.aktiv, true)
                  and exists (select 1 from public.tagesbericht_zuordnungen z
+                               join public.tagesbericht_funktionen f on f.id = z.funktion_id
+                              cross join lateral (select least(z.gueltig_bis, (f.archiviert_am at time zone 'Europe/Berlin')::date) as ende) e
                               where z.profil_id = p.id and z.archiviert_am is null
-                                and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von))) w
+                                and z.gueltig_ab <= p_bis and (e.ende is null or e.ende >= greatest(p_von, z.gueltig_ab)))) w
         cross join lateral (
           select coalesce(jsonb_agg(t.datum order by t.datum) filter (where not t.erfasst), '[]'::jsonb) as offen,
                  count(*) filter (where t.erfasst)::int as erfasst,

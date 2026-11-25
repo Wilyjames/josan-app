@@ -17,7 +17,7 @@
 //  `useProjektierungSchalter`) repeint la coque quand la première lecture a répondu.
 //
 //  LOT 5 (A12, ordre direct du propriétaire 24.11.2026) — « Tagesbericht · Stand » (vue `tagesbericht_stand`) :
-//  pour le Qualitätsmanagement (droit neuf sonder.tagesbericht_stand, standard chefin + qm) et la Leitung
+//  pour le Qualitätsmanagement (droit neuf sonder.tagesbericht_stand, standard master + chefin + qm — décision du propriétaire 25.11 « gf qm admin ») et la Leitung
 //  (sonder.vollzugriff), SEULEMENT si les DEUX clés sont "an" : `tagesbericht:modul` ET `tagesbericht:erinnerung`.
 //  L'une absente : le menu d'hier, LE MÊME objet. Le droit est jugé par l'appelant (`darfTagesberichtStand`,
 //  rechtOderStandard comme istAdmin), et de toute façon par le serveur (tagesbericht_erinnerung_konto).
@@ -40,7 +40,7 @@ export const STAND_ANSICHT = "tagesbericht_stand";
 export const ERINNERUNG_SCHALTER = "tagesbericht:erinnerung";
 export const STAND_RECHT = "sonder.tagesbericht_stand";
 /** Le standard du code, tant que la table des droits n'est pas lue (comme le catalogue serveur, 20261124230000). */
-export const STAND_STANDARD = Object.freeze(["chefin", "qm"]);
+export const STAND_STANDARD = Object.freeze(["master", "chefin", "qm"]);
 export const MENUE_EINTRAG_STAND = "Tagesbericht · Stand";
 
 /** Le module est-il allumé ? Sans carte (démo sans carte, banc, carte pas encore lue, lecteur en panne) : éteint. */

@@ -25,9 +25,9 @@ Anordnung des Inhabers (24.11.2026): „Der Qualitätsmanager soll sehen, wer mi
 
 ## AN (`"an"`, und `tagesbericht:modul` = `"an"`)
 
-- **„Tagesbericht · Stand“** (Ansicht `tagesbericht_stand`), Menügruppe „TAGESBERICHT“, nur für Konten mit `sonder.tagesbericht_stand` (Standard: Geschäftsführung, Qualitätsmanagement; Administrator immer) oder `sonder.vollzugriff` (Leitung).
+- **„Tagesbericht · Stand“** (Ansicht `tagesbericht_stand`), Menügruppe „TAGESBERICHT“, nur für Konten mit `sonder.tagesbericht_stand` (Standard und Saat: Geschäftsführung, Qualitätsmanagement, Administrator — schriftliche Entscheidung des Eigentümers vom 25.11.2026, „gf qm admin“) oder `sonder.vollzugriff` (Leitung).
 - Je Büro-Person mit einer Zuordnung im Zeitraum (diese Woche, dieser Monat, letzte 30 Tage; Server: höchstens 62 Tage): die offenen Tage (Datum), Soll und erfasst, der letzte erfasste Tag, die letzte Erinnerung. **Nie** ein Text, ein Status (auch nicht „krank“) oder eine Uhrzeit.
-- Offen = Montag–Freitag, ohne Feiertage RP, in einer Zuordnung, ohne Status „feiertag“, bis GESTERN (heute ist noch nicht verspätet), nicht erfasst (Text oder Urlaub/Krank/Frei) — dieselbe Regel wie `logic.js`.
+- Offen = Montag–Freitag, ohne Feiertage RP, in einer Zuordnung, ohne Status „feiertag“, bis GESTERN (heute ist noch nicht verspätet), nicht erfasst (Text oder Urlaub/Krank/Frei) — dieselbe Regel wie `logic.js`. Eine archivierte Funktion beendet ihre Zuordnungen am Berliner Tag der Archivierung: die Tage davor bleiben offen, die Tage danach sind nicht mehr fällig (N4, TB.2).
 - „Erinnern“: Vorschau der Nachricht, dann „Über Team senden“ — eine Direktnachricht im Dispo-Team, im Namen des Absenders (bestehende Geste `dispo_nachricht_senden`, mit Glocke). Höchstens eine Erinnerung je Person und Berliner Tag, gleich von wem; nur für wirklich offene Tage; nie an sich selbst. Kanal in der Zeile: `team`, oder `fehlgeschlagen` (archiviert, die Erinnerung kann erneut gehen).
 - **Lohn: kein Bezug.** Keine Tabelle, keine Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund oder Stundenzettel wird gelesen oder geschrieben.
 

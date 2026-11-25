@@ -12,13 +12,17 @@
 //   ④ le calcul des jours ouverts (logic.js) : week-end, férié RP (serveur), avant la 1re affectation,
 //     aujourd'hui exclu, jour posé d'avance, statut seul, statut « feiertag », texte de blancs, affectation
 //     close ou archivée, compte inactif ; et la parité avec sollTage/tagErfasst du client
+//   ②bis le droit (décision écrite du propriétaire 25.11 « gf qm admin ») : sans sonder.vollzugriff, l'administrator
+//     et la GF entrent par le droit neuf ; tout autre profil bureau 42501 ; retiré à l'administrator : 42501
+//   ④ter N4 (TB.2) : une fonction ARCHIVÉE clôt les jours dus au jour (Berlin) de l'archivage — avant : dus ;
+//     après : ni dus ni rappelés ; archivée avant la période : la personne qui n'a qu'elle ne paraît pas
 //   ⑤ les fériés RP du serveur = feiertageLand(j, "RP") du client, 2026 à 2040
 //   ⑥ le rappel : jours non ouverts → 22023 ; soi-même → 22023 ; second rappel le même jour (quel que soit
 //     l'expéditeur) → 22023 « Heute schon erinnert » ; le lendemain : ok ; le texte = erinnerungText du client
 //   ⑦ le canal : l'expéditeur seul ; « fehlgeschlagen » archive et rouvre le jour ; rejeu sans effet
 //   ⑧ RLS activée, 0 policy, aucun droit de table ; role_permissions inchangé SAUF le droit NEUF
-//     sonder.tagesbericht_stand (geschaeftsfuehrung, qualitaetsmanagement ; administrator par le déclencheur
-//     de la maison trg_rechte_katalog_nachziehen) ; semé une seule fois
+//     sonder.tagesbericht_stand (décision écrite du propriétaire 25.11 « gf qm admin » : geschaeftsfuehrung,
+//     qualitaetsmanagement, administrator — semés par la migration) ; semé une seule fois
 //   ⑨ l'inverse : aller → retour (les RPC tombent, les rappels restent) → re-aller (tout se relit)
 // ============================================================
 import fs from "node:fs";
@@ -47,6 +51,7 @@ const K = Object.freeze({
   emil: { sub: uid(6), email: "emil.ernst@tb5.test",   role: "disposition", drole: "verwaltung", name: "Emil Ernst",   aktiv: true },
   fritz:{ sub: uid(7), email: "fritz.frey@tb5.test",   role: "disposition", drole: "verwaltung", name: "Fritz Frey",   aktiv: true },
   ina:  { sub: uid(8), email: "ina.inaktiv@tb5.test",  role: "disposition", drole: "verwaltung", name: "Ina Inaktiv",  aktiv: false },
+  gina: { sub: uid(12), email: "gina.gross@tb5.test", role: "disposition", drole: "verwaltung", name: "Gina Groß",    aktiv: true },
   qmx:  { sub: uid(9), email: "qara.gestern@tb5.test", role: "disposition", drole: "qm",         name: "Qara Gestern", aktiv: false },
   mia:  { sub: uid(10), email: "mia.moser@tb5.test",   role: "mitarbeiter", maId: "mia-m-tb5",   name: "Mia Moser",    aktiv: true },
   ada:  { sub: uid(11), email: "ada.admin@tb5.test",   role: "admin",       drole: "master",     name: "Ada Admin",    aktiv: true },
@@ -188,6 +193,46 @@ describe("Tagesbericht · lot 5 · Erfassungsstand & Erinnerung", () => {
     expect(await code(stand("qm", "2026-06-08", "2026-06-01")), "bis avant von").toBe("22023");
   });
 
+  it("②bis droit du lot 5 (décision 25.11 « gf qm admin ») : l'administrator entre par le droit neuf seul ; tout autre profil bureau 42501", async () => {
+    await schalter(AN);
+    // un compte bureau actif par profil (drole) ; `rolle` posé par le déclencheur de la maison (rolle_aus_drole)
+    const DROLES = ["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "lohn", "material", "lnb"];
+    const konto = (i) => `00000000-0000-4000-8000-0000112424${String(i).padStart(2, "0")}`;
+    for (const [i, d] of DROLES.entries()) {
+      await q("insert into auth.users (id, email) values ($1, $2)", [konto(i), `konto-${d}@tb5.test`]);
+      await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, 'disposition', $3, $4, true)", [konto(i), `konto-${d}@tb5.test`, d, `Konto ${d}`]);
+    }
+    const standVon = async (i) => {
+      await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: konto(i), role: "authenticated" })]);
+      await db.exec("set role authenticated");
+      try { return await code(q("select public.tagesbericht_stand($1, $2) r", [VON, BIS])); } finally {
+        await db.exec("reset role");
+        await db.query("select set_config('request.jwt.claims', '', false)");
+      }
+    };
+    const gesaet = (await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [RECHT])).map((x) => x.r);
+    expect(gesaet, "semés : administrator, geschaeftsfuehrung, qualitaetsmanagement").toEqual(["administrator", "geschaeftsfuehrung", "qualitaetsmanagement"]);
+    const VOLL = "sonder.vollzugriff";
+    const voll = (await q("select rolle::text r from public.role_permissions where permission = $1", [VOLL])).map((x) => x.r);
+    // sans sonder.vollzugriff pour personne : seul le droit neuf ouvre le stand
+    await q("delete from public.role_permissions where permission = $1", [VOLL]);
+    try {
+      for (const [i, d] of DROLES.entries()) {
+        expect(await standVon(i), d).toBe(["master", "chefin"].includes(d) ? "ok" : "42501");
+      }
+      expect(await code(stand("qm")), "qm").toBe("ok");
+      // retiré à l'administrator dans la matrice : il n'entre plus (le droit, pas le profil, décide)
+      await q("delete from public.role_permissions where permission = $1 and rolle::text = 'administrator'", [RECHT]);
+      expect(await standVon(0), "administrator sans le droit").toBe("42501");
+      await q("insert into public.role_permissions (rolle, permission) values ('administrator', $1)", [RECHT]);
+      expect(await standVon(0)).toBe("ok");
+    } finally {
+      for (const r of voll) await q("insert into public.role_permissions (rolle, permission) values ($1::public.rolle, $2) on conflict do nothing", [r, VOLL]);
+      await q("update public.profiles set aktiv = false where id = any ($1::uuid[])", [DROLES.map((_, i) => konto(i))]);
+    }
+    expect((await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [VOLL])).map((x) => x.r)).toEqual([...voll].sort());
+  });
+
   it("③ la projection : clés exactes, jamais un texte, un statut ni une heure (tout le JSON est fouillé)", async () => {
     await schalter(AN);
     const s = await stand("qm");
@@ -240,6 +285,63 @@ describe("Tagesbericht · lot 5 · Erfassungsstand & Erinnerung", () => {
     }
     // Pfingstmontag 25.05 et Fronleichnam 04.06 : hors Soll chez tous
     expect(s.personen.some((p) => p.offen.includes("2026-05-25") || p.offen.includes("2026-06-04"))).toBe(false);
+  });
+
+  it("④ter N4 (TB.2) : une fonction ARCHIVÉE clôt ses jours dus au jour (Berlin) de l'archivage ; avant : dus, après : plus dus ni rappelés", async () => {
+    await schalter({ "tagesbericht:modul": "an" });
+    await stammSchreiben([
+      { art: "funktion", id: "altfkt", name: "Alte Funktion", position: 9 },
+      // Gina n'a QUE « altfkt », depuis mai
+      { art: "zuordnung", id: uid(48), profil_id: K.gina.sub, funktion_id: "altfkt", rolle: "haupt", gueltig_ab: "2026-05-01" },
+      // Dora tient aussi « altfkt » (en plus de « tank » depuis le 03.06)
+      { art: "zuordnung", id: uid(47), profil_id: K.dora.sub, funktion_id: "altfkt", rolle: "haupt", gueltig_ab: "2026-05-01" },
+    ]);
+    const archivieren = async (am) => {
+      await schalter({ "tagesbericht:modul": "an" });
+      await stammSchreiben([{ art: "funktion", id: "altfkt", name: "Alte Funktion", position: 9, archiviert: true }]);
+      // l'instant de l'archivage, posé par le banc (le jour du serveur est fixé par tb.heute)
+      await q("update public.tagesbericht_funktionen set archiviert_am = $1 where id = 'altfkt'", [am]);
+      await schalter(AN);
+    };
+    try {
+      await schalter(AN);
+      let s = await stand("qm");
+      expect(person(s, "gina"), "fonction active : dus").toMatchObject({ offen: ["2026-06-01", "2026-06-02", "2026-06-03", "2026-06-05"], soll: 4 });
+      expect(person(s, "dora").offen).toEqual(["2026-06-01", "2026-06-02", "2026-06-03", "2026-06-05"]);
+      // archivée le mardi 02.06 à 00:30 à Berlin (lundi 22:30 UTC) : lundi et mardi restent dus, mercredi et vendredi non
+      await archivieren("2026-06-01T22:30:00Z");
+      s = await stand("qm");
+      expect(person(s, "gina"), "avant la fin : dus ; après : non (jour de Berlin)").toMatchObject({ offen: ["2026-06-01", "2026-06-02"], soll: 2, erfasst: 0 });
+      expect(person(s, "dora"), "l'union : tank couvre mercredi et vendredi").toMatchObject({ offen: ["2026-06-01", "2026-06-02", "2026-06-03", "2026-06-05"], soll: 4 });
+      expect(await code(erinnern("qm", K.gina.sub, ["2026-06-03"])), "après la fin : pas ouvert").toBe("22023");
+      expect(await code(erinnern("qm", K.gina.sub, ["2026-06-02", "2026-06-05"]))).toBe("22023");
+      expect(await anzahl()).toBe(0);
+      // une affectation close AVANT l'archivage : sa propre fin l'emporte (lundi seul)
+      await schalter({ "tagesbericht:modul": "an" });
+      await stammSchreiben([{ art: "zuordnung", id: uid(48), profil_id: K.gina.sub, funktion_id: "altfkt", rolle: "haupt", gueltig_ab: "2026-05-01", gueltig_bis: "2026-06-01" }]);
+      await schalter(AN);
+      expect(person(await stand("qm"), "gina"), "affectation close le 01.06").toMatchObject({ offen: ["2026-06-01"], soll: 1 });
+      await schalter({ "tagesbericht:modul": "an" });
+      await stammSchreiben([{ art: "zuordnung", id: uid(48), profil_id: K.gina.sub, funktion_id: "altfkt", rolle: "haupt", gueltig_ab: "2026-05-01" }]);
+      // archivée AVANT la période : plus rien de dû ; qui n'a plus qu'elle ne paraît pas
+      await archivieren("2026-05-20T10:00:00Z");
+      s = await stand("qm");
+      expect(person(s, "gina"), "archivée avant la période : absente du stand").toBeUndefined();
+      expect(person(s, "dora"), "avant le 03.06, Dora ne doit plus rien").toMatchObject({ offen: ["2026-06-03", "2026-06-05"], soll: 2 });
+      expect(s.personen.map((p) => p.email).sort()).toEqual(["bea.berg@tb5.test", "carl.conrad@tb5.test", "dora.dietz@tb5.test", "emil.ernst@tb5.test"]);
+      expect(await code(erinnern("qm", K.dora.sub, ["2026-06-01"])), "jour d'après l'archivage : pas ouvert").toBe("22023");
+      expect(await anzahl()).toBe(0);
+      // mais le mois de mai, avant l'archivage, reste dû à Gina
+      expect(person(await stand("qm", "2026-05-18", "2026-05-22"), "gina")).toMatchObject({ offen: ["2026-05-18", "2026-05-19", "2026-05-20"], soll: 3 });
+    } finally {
+      // rangement : les deux affectations archivées, le monde des bancs suivants reste celui d'avant
+      await schalter({ "tagesbericht:modul": "an" });
+      await stammSchreiben([
+        { art: "zuordnung", id: uid(47), profil_id: K.dora.sub, funktion_id: "altfkt", rolle: "haupt", gueltig_ab: "2026-05-01", archiviert: true },
+        { art: "zuordnung", id: uid(48), profil_id: K.gina.sub, funktion_id: "altfkt", rolle: "haupt", gueltig_ab: "2026-05-01", archiviert: true },
+      ]);
+      await schalter(AN);
+    }
   });
 
   it("⑤ les fériés RP du serveur = feiertageLand(j, \"RP\") du client, 2026 à 2040", async () => {
@@ -340,12 +442,15 @@ describe("Tagesbericht · lot 5 · Erfassungsstand & Erinnerung", () => {
     // role_permissions : RIEN d'autre ne bouge — SAUF le droit neuf (ordre direct du propriétaire, relecture M3)
     const nachher = (await q(RECHTE)).map(schl).sort();
     const vorher = rechteVorher.map(schl);
-    // (l'Administrator le reçoit du déclencheur de la maison trg_rechte_katalog_nachziehen : « master hat immer alles »)
+    // (décision écrite du propriétaire 25.11 « gf qm admin » : les trois semés ; le déclencheur trg_rechte_katalog_nachziehen ne fait que redire l'Administrator)
     expect(nachher.filter((x) => !vorher.includes(x))).toEqual([`${RECHT}|administrator`, `${RECHT}|geschaeftsfuehrung`, `${RECHT}|qualitaetsmanagement`]);
     expect(vorher.filter((x) => !nachher.includes(x))).toEqual([]);
     expect(await eins("select art, gruppe, standard, unentziehbar from public.rechte_katalog where recht = $1", [RECHT]))
-      .toEqual({ art: "sonder", gruppe: "Qualität", standard: ["chefin", "qm"], unentziehbar: ["master"] });
+      .toEqual({ art: "sonder", gruppe: "Qualität", standard: ["master", "chefin", "qm"], unentziehbar: ["master"] });
     const quelle = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    // les trois rôles sont SEMÉS par la migration (décision du propriétaire), pas seulement tirés par le déclencheur
+    const saat = quelle.slice(quelle.indexOf("insert into public.role_permissions"));
+    for (const r of ["administrator", "geschaeftsfuehrung", "qualitaetsmanagement"]) expect(saat, r).toContain(`('${r}', '${RECHT}')`);
     const nu = quelle.replace(/--[^\n]*/g, "");
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
     expect(nu).not.toMatch(/lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel/i);
@@ -361,6 +466,11 @@ describe("Tagesbericht · lot 5 · Erfassungsstand & Erinnerung", () => {
     expect(await code(stand("qm")), "retiré au QM : il n'entre plus").toBe("42501");
     await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', $1)", [RECHT]);
     expect(await code(stand("qm"))).toBe("ok");
+    // l'Administrator non plus n'est pas resemé (le déclencheur ne joue qu'à une insertion, et il n'y en a plus)
+    await q("delete from public.role_permissions where permission = $1 and rolle::text = 'administrator'", [RECHT]);
+    await spielen(db, MIG);
+    expect((await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [RECHT])).map((x) => x.r)).toEqual(["geschaeftsfuehrung", "qualitaetsmanagement"]);
+    await q("insert into public.role_permissions (rolle, permission) values ('administrator', $1)", [RECHT]);
   });
 
   it("⑨ l'inverse : aller → retour (les RPC tombent, les rappels et le droit restent) → re-aller (tout se relit)", async () => {

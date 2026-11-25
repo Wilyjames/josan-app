@@ -37,7 +37,7 @@
 //  personnes de démo en activité et une partie. Aucun nom réel, aucune donnée du classeur. Rien n'est écrit au serveur ni sur
 //  l'appareil : un rechargement de la page repart du magasin d'origine.
 // ============================================================
-import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
+import { heuteIso, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { feiertageLand } from "../../lib/feiertageLand.js";
 import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND } from "./konstanten.js";
 import { sollTage, tagErfasst } from "./logic.js";
@@ -504,9 +504,21 @@ function opAnwenden(s, o, jetzt, nr) {
 const STAND_MAX_TAGE = 62;
 const STAND_NUR = "Keine Berechtigung — der Tagesbericht-Stand gehört zum Qualitätsmanagement und zur Leitung";
 const aktivesKonto = (profil) => DEMO_KONTEN.find((k) => k.profil_id === profil && k.aktiv) || null;
+/** Les affectations d'une personne qui rendent des jours dus (le serveur, N4 / TB.2) : non archivées ; sur une
+ *  fonction ARCHIVÉE, closes au jour de Berlin de l'archivage — les jours d'avant restent dus, ceux d'après non. */
+function dueZuordnungen(s, profil) {
+  return s.zuordnungen.filter((z) => z.profil_id === profil && !z.archiviert_am).flatMap((z) => {
+    const f = s.funktionen.find((x) => x.id === z.funktion_id);
+    if (!f) return [];
+    if (!f.archiviert_am) return [z];
+    const ende = berlinTag(f.archiviert_am);
+    const bis = z.gueltig_bis != null && z.gueltig_bis !== "" && z.gueltig_bis < ende ? z.gueltig_bis : ende;
+    return bis < z.gueltig_ab ? [] : [{ ...z, gueltig_bis: bis }];
+  });
+}
 /** Les jours dus d'une personne sur [von, min(bis, hier)] et ceux qui sont saisis (logic.js). */
 function sollVon(s, profil, von, bis, heute) {
-  const zuordnungen = s.zuordnungen.filter((z) => z.profil_id === profil && !z.archiviert_am);
+  const zuordnungen = dueZuordnungen(s, profil);
   const tage = s.tage.filter((g) => g.profil_id === profil && g.datum >= von && g.datum <= bis);
   const soll = sollTage(von, bis, { heute: berlinTagPlus(heute, -1), zuordnungen, tage });
   const offen = soll.filter((d) => !tagErfasst(tage.find((g) => g.datum === d)));
@@ -515,7 +527,7 @@ function sollVon(s, profil, von, bis, heute) {
 function standAuf(s, heute, von, bis) {
   if (!istDatum(von) || !istDatum(bis) || bis < von || tageZwischen(von, bis) > STAND_MAX_TAGE) refus("Zeitraum ungültig (höchstens 62 Tage)", "22023");
   const aktiv = (r) => !r.archiviert_am;
-  const personen = DEMO_KONTEN.filter((k) => k.aktiv && s.zuordnungen.some((z) => z.profil_id === k.profil_id && !z.archiviert_am && ueberlappt(z, von, bis)))
+  const personen = DEMO_KONTEN.filter((k) => k.aktiv && dueZuordnungen(s, k.profil_id).some((z) => ueberlappt(z, von, bis)))
     .sort((a, b) => nachTyp(a.profil_id, b.profil_id))
     .map((k) => {
       const { soll, offen } = sollVon(s, k.profil_id, von, bis, heute);

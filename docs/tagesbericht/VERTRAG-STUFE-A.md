@@ -26,7 +26,7 @@ Toutes les RPC refusent (42501) sans la clé. Appel client : `supabase.rpc(nom, 
 | `tagesbericht_team` | `p_von date, p_bis date` | `sonder.vollzugriff` | `Team` |
 | `tagesbericht_stamm_lesen` | — | `sonder.vollzugriff` | `Stamm` |
 | `tagesbericht_stamm_schreiben` | `p_ops jsonb` (1–500 ops, tout ou rien) | `sonder.vollzugriff` | `{ angewendet: n }` |
-| `tagesbericht_stand` (lot 5, A12) | `p_von date, p_bis date` (≤ 62 j) | `sonder.tagesbericht_stand` (compte bureau : QM, GF) ou `sonder.vollzugriff` ; clés `tagesbericht:modul` ET `tagesbericht:erinnerung` | `Stand` |
+| `tagesbericht_stand` (lot 5, A12) | `p_von date, p_bis date` (≤ 62 j) | `sonder.tagesbericht_stand` (compte bureau : QM, GF, Administrator — décision du propriétaire 25.11 « gf qm admin ») ou `sonder.vollzugriff` ; clés `tagesbericht:modul` ET `tagesbericht:erinnerung` | `Stand` |
 | `tagesbericht_erinnern` (lot 5) | `p_profil uuid, p_tage date[]` (1–62 jours réellement ouverts ; un rappel par personne et jour de Berlin ; jamais soi-même) | idem | `{ id, text }` |
 | `tagesbericht_erinnerung_kanal` (lot 5) | `p_id uuid, p_kanal "team"\|"fehlgeschlagen"` | l'expéditeur seul | `{ id, kanal }` |
 
@@ -53,6 +53,8 @@ Stand    = { heute, von, bis, personen:[{ profil_id, email, offen:["YYYY-MM-DD"]
              letzter_tag:"YYYY-MM-DD"|null, letzte_erinnerung:iso|null, heute_erinnert:bool }] }
              // lot 5 : JAMAIS un texte, un statut ou une heure ; offen = dû (logic.js sollTage, fériés RP au serveur,
              // jusqu'à HIER) et non saisi (tagErfasst) ; text du rappel = erinnerung.js erinnerungText, mot pour mot
+             // N4 (TB.2) : une affectation archivée ne rend aucun jour dû ; une FONCTION archivée clôt ses affectations au
+             // jour de Berlin de l'archivage (les jours d'avant restent dus, ceux d'après non ; ni dus ni rappelables)
 op       = { art:"funktion", id, name, position, archiviert? }
          | { art:"thema", id, funktion_id, titel, position, gueltig_ab, gueltig_bis?, archiviert? }
          | { art:"zuordnung", id, profil_id, funktion_id, rolle:"haupt"|"vertretung", gueltig_ab, gueltig_bis?, archiviert? }

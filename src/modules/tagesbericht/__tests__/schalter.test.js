@@ -313,7 +313,7 @@ describe("⑧ lot 5 : useTagesberichtSchalter suit aussi la clé propre tagesber
 });
 
 describe("⑨ lot 5 : le droit neuf au catalogue du code, sous la clé propre (modèle sonder.gf_abteilung_steuerung)", () => {
-  it("AUS : hors du catalogue du code (l'écran des droits d'hier) ; AN : sonder, standard chefin + qm, inretirable au master", () => {
+  it("AUS : hors du catalogue du code (l'écran des droits d'hier) ; AN : sonder, standard master + chefin + qm (décision 25.11 « gf qm admin »), inretirable au master", () => {
     expect(STAND_RECHT).toBe("sonder.tagesbericht_stand");
     karte({});
     expect(rechteKatalog().find((x) => x.recht === STAND_RECHT)).toBeUndefined();
@@ -322,20 +322,21 @@ describe("⑨ lot 5 : le droit neuf au catalogue du code, sous la clé propre (m
     expect(NACH_W4.has(STAND_RECHT)).toBe(true);
     karte({ [ERINNERUNG_SCHALTER]: "an" });
     const e = rechteKatalog().find((x) => x.recht === STAND_RECHT);
-    expect(e).toMatchObject({ art: "sonder", gruppe: "Qualität", standard: ["chefin", "qm"], unentziehbar: ["master"] });
+    expect(e).toMatchObject({ art: "sonder", gruppe: "Qualität", standard: ["master", "chefin", "qm"], unentziehbar: ["master"] });
     expect([...STAND_STANDARD]).toEqual(e.standard);
     expect(saatFehlt(), "la saat existe dans une migration").toEqual([]);
   });
-  it("le texte du code = celui de la migration 20261124230000 (catalogue semé une fois, geschaeftsfuehrung et qualitaetsmanagement)", () => {
+  it("le texte du code = celui de la migration 20261124230000 (catalogue semé une fois : geschaeftsfuehrung, qualitaetsmanagement, administrator)", () => {
     const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261124230000_tagesbericht_erinnerung.sql"), "utf8");
     const [e] = SONDERRECHTE_HINTER_SCHALTER.filter((x) => x.recht === STAND_RECHT);
     const lit = (x) => "'" + String(x).replace(/'/g, "''") + "'";
     for (const t of [e.label, e.erklaerung, e.gruppe]) expect(sql, t).toContain(lit(t));
     expect(sql).toContain("('" + STAND_RECHT + "', 'sonder', ");
-    expect(sql).toContain("array['chefin', 'qm']::text[], array['master']::text[])");
+    expect(sql).toContain("array['master', 'chefin', 'qm']::text[], array['master']::text[])");
     const rp = sql.slice(sql.indexOf("insert into public.role_permissions"));
     expect(rp).toContain("('geschaeftsfuehrung', '" + STAND_RECHT + "')");
     expect(rp).toContain("('qualitaetsmanagement', '" + STAND_RECHT + "')");
+    expect(rp, "décision écrite du propriétaire 25.11 : l'administrator est semé, pas seulement tiré par le déclencheur").toContain("('administrator', '" + STAND_RECHT + "')");
     expect(sql).toMatch(/if v_erster and to_regclass\('public\.role_permissions'\)/);
   });
 });

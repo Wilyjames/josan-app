@@ -36,7 +36,7 @@ import { demoSpeicherErstellen, DEMO_PROFILE, DEMO_ICH, _demoZuruecksetzen } fro
 import { tagesberichtRepository as repo, _bancClientSetzen, _bancTeamSetzen, TEAM_ID_PREFIX, TEAM_BEZUG, TEAM_NICHT, istFehler } from "../repository.js";
 import { sollTage, tagErfasst } from "../logic.js";
 import { nachrichtBauen } from "../../dispoteam/logic.js";
-import { berlinTagPlus } from "../../../lib/dates.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import ErfassungsStand, { ErfassungsStandAnsicht, sperrGrund, erinnerungSenden, namenAusKonten, GRUND_HEUTE, GRUND_SELBST, GESENDET } from "../components/ErfassungsStand.jsx";
 
 const MIG = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261124230000_tagesbericht_erinnerung.sql"), "utf8");
@@ -134,6 +134,55 @@ describe("② la démo suit le serveur (formes, règles, messages mot pour mot, 
     expect(von("david").heute_erinnert).toBe(false);
     expect(von("david").letzte_erinnerung).toBeTruthy();
     expect(von("anna").offen.length).toBeGreaterThan(0);
+  });
+
+  it("N4 (TB.2) : une fonction ARCHIVÉE clôt ses jours dus au jour (Berlin) de l'archivage — avant : dus ; après : ni dus ni rappelés", () => {
+    const st = neu();
+    const vor = st.standLesen({ von: VON, bis: HEUTE });
+    const ENDE = "2026-11-17";   // mardi : archivé à 00:30 à Berlin (lundi 23:30 UTC)
+    const davidVor = vor.personen.find((p) => p.profil_id === DEMO_PROFILE.david);
+    const danach = davidVor.offen.filter((d) => d > ENDE);
+    expect(danach.length, "David a des jours ouverts après la fin").toBeGreaterThan(0);
+    const archivieren = (iso) => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date(iso));
+      try {
+        // Carla n'a que « verwaltung » ; David « disposition » + « verwaltung » (son « abrechnung » est clos au 30.06)
+        for (const [id, name, position] of [["verwaltung", "Verwaltung", 30], ["disposition", "Disposition", 10]]) {
+          expect(st.stammSchreiben([{ art: "funktion", id, name, position }])).toEqual({ angewendet: 1 });
+          expect(st.stammSchreiben([{ art: "funktion", id, name, position, archiviert: true }])).toEqual({ angewendet: 1 });
+        }
+      } finally { vi.useRealTimers(); }
+    };
+    // les jours dus attendus : logic.js sur les affectations, closes au jour de l'archivage de leur fonction
+    const erwartet = (von, bis, profil) => {
+      const roh = st._stand();
+      const zuordnungen = roh.zuordnungen.filter((z) => z.profil_id === profil && !z.archiviert_am).map((z) => {
+        const f = roh.funktionen.find((x) => x.id === z.funktion_id);
+        if (!f.archiviert_am) return z;
+        const ende = berlinTag(f.archiviert_am);
+        return { ...z, gueltig_bis: z.gueltig_bis && z.gueltig_bis < ende ? z.gueltig_bis : ende };
+      });
+      const tage = roh.tage.filter((g) => g.profil_id === profil && g.datum >= von && g.datum <= bis);
+      return sollTage(von, bis, { heute: berlinTagPlus(HEUTE, -1), zuordnungen, tage });
+    };
+
+    archivieren("2026-11-16T23:30:00Z");
+    expect(st._stand().funktionen.find((f) => f.id === "verwaltung").archiviert_am).toBe("2026-11-16T23:30:00.000Z");
+    const nach = st.standLesen({ von: VON, bis: HEUTE });
+    expect(nach.personen.map((p) => p.profil_id).sort(), "la période touche encore les fonctions").toEqual([DEMO_PROFILE.anna, DEMO_PROFILE.ben, DEMO_PROFILE.carla, DEMO_PROFILE.david].sort());
+    const david = nach.personen.find((p) => p.profil_id === DEMO_PROFILE.david);
+    expect(david.offen, "avant la fin : dus ; après : non").toEqual(davidVor.offen.filter((d) => d <= ENDE));
+    expect(david.offen).toContain(ENDE);
+    for (const p of nach.personen) expect(p.soll, p.email).toBe(erwartet(VON, HEUTE, p.profil_id).length);
+    expect(st.erinnern({ profil: DEMO_PROFILE.david, tage: [danach[0]] })).toMatchObject({ fehler: "Diese Tage sind nicht offen — bitte neu laden", code: "22023" });
+
+    // rouverte puis archivée AVANT la période : qui n'a plus qu'elles ne paraît pas
+    archivieren("2026-10-01T10:00:00Z");
+    const frueh = st.standLesen({ von: VON, bis: HEUTE });
+    expect(frueh.personen.map((p) => p.profil_id).sort()).toEqual([DEMO_PROFILE.anna, DEMO_PROFILE.ben].sort());
+    for (const p of frueh.personen) expect(p.soll, p.email).toBe(erwartet(VON, HEUTE, p.profil_id).length);
+    expect(st.erinnern({ profil: DEMO_PROFILE.david, tage: [davidVor.offen[0]] })).toMatchObject({ code: "22023" });
   });
 
   it("le rappel : règles et messages du serveur, lus dans la migration", () => {
