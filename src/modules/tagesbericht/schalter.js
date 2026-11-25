@@ -331,3 +331,16 @@ export { ZIELGESPRAECH_SCHALTER } from "./zielgespraech.js";
 export function tagesberichtZielgespraechAn() {
   try { return tagesberichtZieleAn() && schalterAn("tagesbericht:zielgespraech") === true; } catch { return false; }
 }
+
+// ============================================================
+//  DESIGN TB.2 (25.11.2026, après la prod des étapes 1 et 2) — clé PROPRE `tagesbericht:design`, client seul.
+//  Effective seulement avec `tagesbericht:modul`. AUS (absente, "aus", autre valeur, carte illisible) : les écrans
+//  d'hier, les MÊMES objets. AN : décisions de design TB.2 (travail/TB.2/design/DECISIONS.md) — n° 4 : l'ordre des
+//  onglets Team (Stamm en dernier) et l'onglet G3 nommé « Lernen ». Fiche : docs/schalter/tagesbericht-design.md.
+// ============================================================
+export const DESIGN_SCHALTER = "tagesbericht:design";
+
+/** Design TB.2 : allumé (module ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtDesignAn() {
+  try { return tagesberichtAn() && schalterAn(DESIGN_SCHALTER) === true; } catch { return false; }
+}

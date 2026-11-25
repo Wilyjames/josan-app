@@ -51,6 +51,8 @@ import AblaufVerwaltung from "./AblaufVerwaltung.jsx";
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
 import HinweisAngaben from "./HinweisAngaben.jsx";
+// DESIGN TB.2 (décision n° 4) : sous tagesbericht:design SEULEMENT, l'ordre des onglets et le nom « Lernen ».
+import { tagesberichtDesignAn } from "../schalter.js";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -182,6 +184,22 @@ function namenAus(konten, personen) {
 }
 
 /** @param {{ heute?: string, start?: string }} props — `heute` et `start` (onglet) servent aux bancs. */
+// Décision n° 4 : Cockpit · Kalender · Lesen · Vertretung · Aufträge · Abläufe · Ziele · Stand · Lernen · Stamm.
+//  Clé AUS : la liste REÇUE, le même objet. AN : une copie gelée, la même à chaque rendu (pas de repeinte pour rien).
+export const DESIGN_REIHE = Object.freeze(["cockpit", "kalender", "lesen", "vertretung", "auftraege", "ablauf", "ziele", "stand", "vorschlaege", "stamm"]);
+const DESIGN_LISTEN = new Map();   // clé = la signature (ids + libellés) : plusieurs clés d'onglet rendent une liste neuve à chaque rendu
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
+function nachDesign(liste) {
+  if (!designAn()) return liste;
+  const sig = liste.map((x) => (x.key ? `r:${x.key}:${x.label}` : `b:${x.id}:${x.titel}`)).join("|");   // onglets (key) et Bereiche (id) à part
+  if (!DESIGN_LISTEN.has(sig)) {
+    const rang = (x) => { const i = DESIGN_REIHE.indexOf(x.key || x.id); return i < 0 ? DESIGN_REIHE.length : i; };
+    const neu = [...liste].sort((a, b) => rang(a) - rang(b)).map((x) => ((x.key || x.id) !== "vorschlaege" ? x
+      : x.key ? Object.freeze({ ...x, label: "Lernen" }) : Object.freeze({ ...x, titel: "Lernen" })));
+    DESIGN_LISTEN.set(sig, Object.freeze(neu));
+  }
+  return DESIGN_LISTEN.get(sig);
+}
 export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit" } = {}) {
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
@@ -202,8 +220,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
     : mitVertretung ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), VERTRETUNG_BEREICH]
     : mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE)
     : mitAuftrag(mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), auftraegeAn);
-  const reiterListe = mitAblauf(reiterListe0, ABLAUF_REITER);   // G2 : clé AUS, la même liste ; allumée, « Abläufe » en dernier
-  const bereiche = mitAblauf(bereiche0, ABLAUF_BEREICH);
+  const reiterListe = nachDesign(mitAblauf(reiterListe0, ABLAUF_REITER));   // G2 : clé AUS, la même liste ; allumée, « Abläufe » en dernier
+  const bereiche = nachDesign(mitAblauf(bereiche0, ABLAUF_BEREICH));   // Design TB.2 n° 4 : AUS = la même liste
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
