@@ -15,6 +15,7 @@
 //  Classes tb-vertr-* (§20), tb-matrix*, tb-kachel*, tb-navi* de la Stufe A.
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- la période de deux semaines est exportée pour le banc d3-vertretung */
+import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
@@ -140,12 +141,12 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
         </label>
         <label className="tb-feld" htmlFor={`${basisId}-von`}>
           <span className="tb-feld-label">{tt("Von")}</span>
-          <input id={`${basisId}-von`} className="tb-feld-text" type="date" name="von" value={formular.von || heute}
+          <DatumFeld id={`${basisId}-von`} className="tb-feld-text" name="von" value={formular.von || heute}
             onChange={(e) => onFormular({ ...formular, von: e.target.value })} />
         </label>
         <label className="tb-feld" htmlFor={`${basisId}-bis`}>
           <span className="tb-feld-label">{tt("Bis")}</span>
-          <input id={`${basisId}-bis`} className="tb-feld-text" type="date" name="bis" value={formular.bis || heute}
+          <DatumFeld id={`${basisId}-bis`} className="tb-feld-text" name="bis" value={formular.bis || heute}
             onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
         </label>
         <div className="tb-werkzeug">

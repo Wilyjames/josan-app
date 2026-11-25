@@ -8,6 +8,7 @@
 //  Aussi : MesspunktForm, le relevé daté à la main (aucun calcul repris d'un autre module dans ce lot).
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- le formulaire du relevé et l'aide de date vont avec la carte */
+import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ergebnisLabel, hindernisLabel, KLEIN_TEXT, messStand, messwertLesen, quartalVon, standLabel, zeitAnteil } from "../ziele.js";
@@ -90,7 +91,7 @@ export function MesspunktForm({ heute, onSenden }) {
     <div className="tb-ziel-form" data-anker="tagesbericht.messpunkt">
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-d"}>{tt("Datum")}</label>
-        <input id={basis + "-d"} className="tb-ziel-eingabe" type="date" value={datum} max={heute} onChange={(e) => setDatum(e.target.value)} />
+        <DatumFeld id={basis + "-d"} className="tb-ziel-eingabe" value={datum} max={heute} onChange={(e) => setDatum(e.target.value)} />
       </div>
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-w"}>{tt("Wert")}</label>

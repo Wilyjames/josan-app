@@ -18,6 +18,7 @@
 //  Classes tb-vertr-* (§20 de la feuille).
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- la période, le texte de période et les libellés sont exportés pour les bancs d3-vertretung */
+import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
@@ -215,13 +216,13 @@ export function MeineVertretungAnsicht({ daten, laedt = false, fehler = null, da
           <p className="tb-hinweis">{tt(TEXTE.ohneGrund)}</p>
           <label className="tb-feld" htmlFor={`${basisId}-von`}>
             <span className="tb-feld-label">{tt("Von")}</span>
-            <input id={`${basisId}-von`} className="tb-feld-text" type="date" name="von" min={FENSTER_AB} max={berlinTagPlus(heute, FENSTER_VORAUS_TAGE)} value={formular.von || ""}
+            <DatumFeld id={`${basisId}-von`} className="tb-feld-text" name="von" min={FENSTER_AB} max={berlinTagPlus(heute, FENSTER_VORAUS_TAGE)} value={formular.von || ""}
               onChange={(e) => onFormular({ ...formular, von: e.target.value })} />
           </label>
           {formular.endeOffen ? null : (
             <label className="tb-feld" htmlFor={`${basisId}-bis`}>
               <span className="tb-feld-label">{tt("Bis")}</span>
-              <input id={`${basisId}-bis`} className="tb-feld-text" type="date" name="bis" min={formular.von || FENSTER_AB} value={formular.bis || ""}
+              <DatumFeld id={`${basisId}-bis`} className="tb-feld-text" name="bis" min={formular.von || FENSTER_AB} value={formular.bis || ""}
                 onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
             </label>
           )}

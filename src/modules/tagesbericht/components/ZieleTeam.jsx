@@ -11,6 +11,7 @@
 //    · deux formulaires : Funktionsziel anlegen, Entwicklungsziel festhalten (vereinbart mit der Person).
 //  Aucun tri, rang, couleur ni comparaison entre personnes ; aucun export par personne.
 // ============================================================
+import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -197,7 +198,7 @@ function EntwicklungszielForm({ personen, heute, schreiben }) {
       </div>
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-bis"}>{tt("Bis")}</label>
-        <input id={basis + "-bis"} className="tb-ziel-eingabe" type="date" min={heute} value={f.bis} onChange={setz("bis")} />
+        <DatumFeld id={basis + "-bis"} className="tb-ziel-eingabe" min={heute} value={f.bis} onChange={setz("bis")} />
       </div>
       {f.messart === "meilensteine" ? (
         <div className="tb-feld">
