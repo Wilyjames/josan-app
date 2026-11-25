@@ -88,7 +88,9 @@ describe("StammEditor · rendu", () => {
     expect(Benannt).toBe(StammEditor);
     const m = montieren({ konten: KONTEN });
     const html = m.html();
-    expect(html).toContain("Stammdaten Tagesbericht");
+    // FIX8 : le nom de la région, sans en-tête propre (la bande du Ressort porte le titre ; aucun tb-kopf de tête)
+    expect(html).toContain('aria-label="Stammdaten Tagesbericht"');
+    expect(html).not.toMatch(/<h2[^>]*tb-kopf-titel/);
     for (const r of ["Funktionen", "Aufgaben", "Zuordnungen", "Funktion übergeben", "Personen", "Einstellungen"]) expect(html).toContain(r);
     expect(html).toContain('value="Tank"');
     const klassen = [...html.matchAll(/class="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/));

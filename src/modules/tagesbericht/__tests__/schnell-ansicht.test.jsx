@@ -74,6 +74,8 @@ function bericht(tage, extra = {}) {
 }
 
 // Les empreintes du rendu de d44266ad49 (avant F1), prises sur ces mêmes doubles et ces mêmes données.
+// FIX8 : les trois empreintes « mein* » reprises — elles portaient les useId décalés par la case en trop d'A+2
+//  (TagEditor en _R_f_) ; la case unique du Hinweis rend les useId d'avant A+2 (_R_d_), seul octet qui change.
 const EMPREINTE = {
   "editor MO": "58efcca7052f611d97f4d30c1031f5c405160ff9fa7d0555ac778b121cec8cf1",
   "editor FR": "b64ed46d277a6b3139c0a81e3a5b2cd0a5009695ee43cd9261ce4e69c5557f7a",
@@ -83,9 +85,9 @@ const EMPREINTE = {
   "karte": "c7bd22773de3729ef7492ea69fc51df10c7bbfdc1dc9c0888501b3675eed9fea",
   "karte rest": "4776ea5f548d841e56fd60df21186bd1a9f1200a3ebc382fa8884c51cbf62521",
   "karte lesen": "57f49a0d798c0bc8a60738efa8550b6c49e47931836fe8affcbe9f2adc9caf4b",
-  "mein": "ac6f1f8c9cb00365c8bef08fc2e6685ccd1c1de53e7f77c02f7b7e4d1a278d23",
-  "mein lesen": "0fb1b71ed768088ca657a1337613fc7cd4be7ace4d2aeb8ba468dfc1ac23bdb0",
-  "mein band": "5c3c4b5ee92f7a135d28c2ac0c2b7f12dd9e5bccb87cc8ff61040a39af63fe6a",
+  "mein": "d597828eedd870c67d58a402cdbb67c2d226391af4a93e1f12791cdd63b36abd",
+  "mein lesen": "d88f8d5d16d322ef2583c2108686759d0c889a7103b3f54e520417be7bcec144",
+  "mein band": "e36e6edee475973038b0d871c061c0ad3d3c4cdefcf76ab991d8b5d671c4f1db",
 };
 /** La grille de novembre 2026 commence le lundi 26.10 : hier, la lecture partait de la veille (25.10). */
 const LESEN_GESTERN = [null, "2026-10-25", "2026-12-06"];

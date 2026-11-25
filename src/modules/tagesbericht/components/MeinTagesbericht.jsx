@@ -256,6 +256,15 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     </div>
   ) : null;
 
+  // la case du Hinweis : rien en lecture d'autrui ; la carte Art. 13 sous la clé ; sinon la question d'hier
+  const hinweisTeil = nurLesen ? null : datenschutzAn ? <DatenschutzHinweis /> : <>
+    <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
+      aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
+      {tt(DATENSCHUTZ_FRAGE)}
+    </button>
+    {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
+  </>;
+
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
       {bandDa ? null : (
@@ -265,16 +274,10 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         </div>
       )}
       <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
-      {/* F1 : le bandeau partage la case du Hinweis — sans brouillon, l'arbre d'hier (mêmes useId, mêmes octets) */}
-      {entwuerfe.length ? <>{entwuerfeBand}{!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}</>
-        : !nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}
-      {nurLesen || datenschutzAn ? null : <>
-        <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
-          aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
-          {tt(DATENSCHUTZ_FRAGE)}
-        </button>
-        {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
-      </>}
+      {/* FIX8 : UNE seule case pour le Hinweis (A+2) et le bandeau des brouillons (F1), celle de « Wer liest meinen
+          Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
+          aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
+      {entwuerfe.length ? <>{entwuerfeBand}{hinweisTeil}</> : hinweisTeil}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}
