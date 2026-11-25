@@ -75,3 +75,24 @@ export const ANSICHTEN = Object.freeze(["jahr", "monat", "kw", "tag"]);
 
 /** Le leitmotiv de la Geschäftsführung (bandeau ; modifiable plus tard). */
 export const LEITSATZ = "Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele erreichen.";
+
+// ---- B · Dialog (étape B, clé tagesbericht:dialog — 20261125220000_tagesbericht_dialog.sql) ----
+/** La clé propre du dialogue : read_from["tagesbericht:dialog"] === "an", EN PLUS de tagesbericht:modul. Absente = AUS. */
+export const DIALOG_SCHALTER = "tagesbericht:dialog";
+/** Bornes du serveur (mêmes messages au serveur et en démo). */
+export const DIALOG_TEXT_MAX = 2000;
+export const DIALOG_NOTIZ_MAX = 280;
+export const DIALOG_KORREKTUR_MIN = 15;
+export const DIALOG_PUNKTE_MAX = 10;
+export const DIALOG_PUNKT_ZURUECK_TAGE = 30;
+export const DIALOG_VORAUS_TAGE = 14;
+/** Période maximale d'une lecture du dialogue (serveur : 62 jours). */
+export const DIALOG_ZEITRAUM_MAX_TAGE = 62;
+/** Les arts d'un message de fil, et leur libellé. */
+export const DIALOG_ARTEN = Object.freeze({
+  rueckmeldung: "Rückmeldung", antwort: "Antwort", stellungnahme: "Stellungnahme", anliegen: "Braucht GF",
+});
+/** Les états d'une Weitergabe (verfallen est calculé, jamais écrit). */
+export const WEITERGABE_STATUS = Object.freeze({
+  angeboten: "angeboten", angenommen: "angenommen", abgelehnt: "abgelehnt", zurueckgezogen: "zurückgezogen", verfallen: "verfallen",
+});

@@ -8,7 +8,9 @@
 //
 //  Props : { thema:{id,titel}, nr, eintrag:{erledigt,geplant,zielbezug}|null, onAendern(feldKey, text),
 //            nurLesen, fehler:{[feldKey]:text}|null, idPraefix,
-//            rest:{[feldKey]:text}|null, onRest(feldKey, uebernehmen:bool) }
+//            rest:{[feldKey]:text}|null, onRest(feldKey, uebernehmen:bool), zusatz?:node }
+//  `zusatz` (B · Dialog, sous la clé tagesbericht:dialog) : le fil et les gestes de la tâche, sous les champs ;
+//  absent : la carte de la Stufe A au bit près.
 //  `rest` : une saisie NON enregistrée (après un 40001 relu, ou un brouillon local plus vieux que le
 //  serveur). Elle n'est jamais appliquée seule : on la montre sous son champ, avec « Übernehmen ».
 //
@@ -35,7 +37,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false }) {
   );
 }
 
-export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest }) {
+export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest, zusatz }) {
   const eigen = useId();
   const basis = (idPraefix || "tb-thema-" + eigen) + "-" + String((thema && thema.id) || nr);
   const titelId = basis + "-titel";
@@ -84,6 +86,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
           </div>
         );
       })}
+      {zusatz != null ? zusatz : null}
     </article>
   );
 }

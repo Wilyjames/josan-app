@@ -35,6 +35,8 @@ import ErfassungsStand from "./ErfassungsStand.jsx";
 // D3 · l'onglet « Vertretung » (Vertretungsplan), SEULEMENT sous la clé tagesbericht:vertretung
 import Vertretungsplan from "./Vertretungsplan.jsx";
 import { tagesberichtVertretungAn } from "../schalter.js";
+import OffenePunkte from "./OffenePunkte.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -62,6 +64,8 @@ const erinnerungAn = () => { try { return tagesberichtErinnerungAn() === true; }
 const VERTRETUNG_REITER = Object.freeze({ key: "vertretung", label: "Vertretung" });
 const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel: "Vertretung", unter: "Wer welche Funktion an welchem Tag trägt.", segs: ["vertretung"] });
 const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
+// B · Dialog : la tuile « Braucht GF » et « Offene Punkte » au-dessus du cockpit, SEULEMENT sous tagesbericht:dialog.
+const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -203,6 +207,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       )}
 
       <div role="tabpanel" data-panel={reiter}>
+        {reiter === "cockpit" && dialogAn() && <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />}
         {reiter === "cockpit" && (
           <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
         )}

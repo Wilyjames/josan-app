@@ -148,3 +148,13 @@ export function tagesberichtSchalterStand() {
 export function useTagesberichtSchalter() {
   return useSyncExternalStore(tagesberichtKartenAnkunft, tagesberichtSchalterStand, tagesberichtSchalterStand) !== 0;
 }
+
+// ---- B · Dialog (étape B, 20261125220000) ----
+//  La clé PROPRE `tagesbericht:dialog`, lue EN PLUS de `tagesbericht:modul`. Aucune vue neuve, aucun menu neuf :
+//  les écrans du dialogue se montent DANS « Mein Tagesbericht » et « Tagesberichte · Team ». AUS (l'une ou l'autre
+//  absente) : rien n'est monté, les deux écrans d'hier au bit près.
+export const DIALOG_SCHALTER_KEY = "tagesbericht:dialog";
+/** Le dialogue est-il allumé ? (module ET clé propre ; sans carte : éteint) */
+export function tagesberichtDialogAn() {
+  try { return tagesberichtAn() && schalterAn(DIALOG_SCHALTER_KEY) === true; } catch { return false; }
+}
