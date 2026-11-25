@@ -93,6 +93,23 @@ export function tagesberichtLernenAn() {
   try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
 }
 
+/** F3 (concept v7 §4 F2+, Q7) : la carte du soir de Josan dans « Mein Tagesbericht » (fiche docs/schalter/tagesbericht-josan.md).
+ *  Clé CLIENT seule (aucune migration). Josan PROPOSE, la personne valide : aucune porte d'écriture. */
+export const JOSAN_SCHALTER = "tagesbericht:josan";
+/** F4 : la dictée sur l'appareil, par champ (fiche docs/schalter/tagesbericht-diktat.md). Clé CLIENT seule. */
+export const DIKTAT_SCHALTER = "tagesbericht:diktat";
+
+/** F3 : la carte du soir est-elle allumée ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:josan`). */
+export function tagesberichtJosanAn() {
+  try { return tagesberichtAn() && schalterAn(JOSAN_SCHALTER) === true; } catch { return false; }
+}
+
+/** F4 : la dictée est-elle allumée ? Il faut les DEUX clés ; le micro exige EN PLUS la reconnaissance sur l'appareil
+ *  (diktat.js) et l'accord de la personne sur cet appareil. */
+export function tagesberichtDiktatAn() {
+  try { return tagesberichtAn() && schalterAn(DIKTAT_SCHALTER) === true; } catch { return false; }
+}
+
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */
 export function darfTagesberichtStand(drole) {
   try {

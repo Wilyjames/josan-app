@@ -30,6 +30,8 @@
 //   · `onFokus(dedans:bool)` : la carte dit quand un de ses champs a le focus (TagEditor ne la replie pas alors) ;
 //   · `zweiSpalten` : une saisie non enregistrée (après 40001) se montre en deux colonnes « Auf dem Server » |
 //     « Deine Eingabe (dieses Gerät) », « Meine übernehmen » / « Server behalten ». Aucune fusion.
+//  F4 (clé tagesbericht:diktat, passée par TagEditor) : `feldZusatz(feldKey, wert)` facultatif, en écriture
+//  seulement, pose ce qu'il rend juste sous le champ (le micro de la dictée sur l'appareil). Absent : le rendu d'hier.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
@@ -83,7 +85,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) 
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false }) {
+  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, feldZusatz }) {
   const eigen = useId();
   // Sans tâche ni numéro (props absentes), l'id retombe sur le préfixe ou useId seul : jamais « -undefined ».
   const teil = (thema && thema.id) || nr;
@@ -165,6 +167,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
               aria-describedby={[hinweisId, zaehlerId, meldung ? fehlerId : ""].filter(Boolean).join(" ")}
               onChange={(text) => { if (typeof onAendern === "function") onAendern(f.key, text); }}
             />
+            {typeof feldZusatz === "function" ? feldZusatz(f.key, wert) : null}
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}
             {rest && rest[f.key] != null ? (
               <EingabeRest ziel={themaId + ":" + f.key} wert={rest[f.key]} formatiert

@@ -62,12 +62,18 @@
 //     suite, puis « Nächster offener Tag » (onTagOeffnen, facultatif) ; le 40001 y vit ;
 //   · 40001 : la saisie proposée en deux colonnes (« Auf dem Server » | « Deine Eingabe (dieses Gerät) »).
 //  Aucun envoi sans cet écran ouvert : seuls les envois d'hier (pause, quitter, online) ; aucun worker, aucune file.
+//  F3 (clé tagesbericht:josan, concept v7 §4 « F2+ », Q7) : son propre jour d'AUJOURD'HUI, à partir de 16 h (Berlin),
+//  hors Urlaub/Krank/Frei : la carte du soir de Josan (JosanAbendKarte), repliée. Josan PROPOSE ; « In den Tagesbericht »
+//  est le geste de la personne : la ligne s'AJOUTE au champ choisi (josan.vorschlagAnhaengen, jamais d'écrasement) et
+//  part par la voie habituelle (pause, puis tagesbericht_tag_schreiben). Josan ne touche jamais statut, Von ni Bis.
+//  F4 (clé tagesbericht:diktat) : en écriture, un micro sous chaque champ SEULEMENT si la reconnaissance tourne sur
+//  l'appareil (diktat.lokalBereit) ; le texte dicté final s'ajoute au champ comme une frappe. Clés AUS : le rendu d'hier.
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
-import { STATUS, FELDER, statusLabel } from "../konstanten.js";
+import { STATUS, FELDER, statusLabel, STATUS_OHNE_BERICHT } from "../konstanten.js";
 import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
 import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
 import ThemaKarte, { EingabeRest } from "./ThemaKarte.jsx";
@@ -82,6 +88,11 @@ import { berlinTeile } from "../../../lib/dates.js";
 import StatusPuecke from "./StatusPuecke.jsx";
 import GeplantBlock from "./GeplantBlock.jsx";
 import SchnellLeiste from "./SchnellLeiste.jsx";
+import { tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
+import { istAbend, vorschlagAnhaengen, JOSAN_FELDER } from "../josan.js";
+import { lokalBereit } from "../diktat.js";
+import JosanAbendKarte from "./JosanAbendKarte.jsx";
+import DiktatKnopf from "./DiktatKnopf.jsx";
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -273,6 +284,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [fokusThema, setFokusThema] = useState(null);
   const [gespeichertUm, setGespeichertUm] = useState(() => uhrzeit(serverTag && serverTag.geaendert_am));
   const [naechster, setNaechster] = useState(null);
+  // F4 : le micro n'existe que si la clé est allumée ET la reconnaissance SUR L'APPAREIL répond « available ».
+  const diktatSchalter = !nurLesen && !imVoraus && tagesberichtDiktatAn();
+  const [diktatLokal, setDiktatLokal] = useState(false);
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
   // la minuterie, l'écriture en cours. Lu et écrit dans les gestes et les effets seulement.
@@ -442,6 +456,13 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       else if (typeof mq.removeListener === "function") mq.removeListener(folgen);
     };
   }, [schnell]);
+  // F4 : la reconnaissance sur l'appareil répond-elle « available » ? (seulement sous la clé)
+  useEffect(() => {
+    if (!diktatSchalter) return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => lokalBereit({ sprache: activeLocale() })).then((ok) => { if (lebt) setDiktatLokal(ok === true); }, () => {});
+    return () => { lebt = false; };
+  }, [diktatSchalter]);
 
   const aendern = (wie, ziel) => {
     if (nurLesen) return;
@@ -466,6 +487,21 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (!schnell || !FELD_KEYS.includes(feld)) return;
     const alt = (box.current.entwurf.eintraege[themaId] || {})[feld];
     textAendern(themaId, feld, anhaengen(alt, zeile));
+  };
+  /** F3 : la personne a dit « In den Tagesbericht » pour une ligne de Josan — elle s'AJOUTE au champ (jamais
+   *  d'écrasement), ni statut ni heure ; seulement une tâche du jour, seulement Erledigt ou Geplant. */
+  const josanNehmen = ({ themaId, feld, text }) => {
+    if (!themaIds.includes(themaId) || !JOSAN_FELDER.includes(feld)) return;
+    const alt = ((box.current.entwurf.eintraege || {})[themaId] || {})[feld] || "";
+    const neu = vorschlagAnhaengen(alt, text);
+    if (neu !== alt) textAendern(themaId, feld, neu);
+  };
+  /** F4 : un texte dicté (final) s'ajoute à la fin du champ, comme une frappe de la personne. */
+  const diktatNehmen = (themaId, feld, text) => {
+    const alt = String(((box.current.entwurf.eintraege || {})[themaId] || {})[feld] || "");
+    const t = String(text || "").trim();
+    if (!t) return;
+    textAendern(themaId, feld, alt.trim() ? alt.replace(/\s+$/, "") + " " + t : t);
   };
 
   /** Reprendre (ou écarter) une saisie non enregistrée proposée sous son champ. */
@@ -546,6 +582,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
   const statusFehler = fehler && fehler.ziel === "status" ? fehler.text : "";
+  const josanAn = !nurLesen && !imVoraus && datum === heute && !STATUS_OHNE_BERICHT.includes(entwurf.status) && tagesberichtJosanAn() && istAbend(new Date());
+  const diktatBereit = diktatSchalter && diktatLokal === true;
   const restFuer = (themaId) => {
     if (!rest) return null;
     const r = {};
@@ -700,6 +738,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
                   onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
+                  {...(diktatBereit ? { feldZusatz: (feld) => <DiktatKnopf feldLabel={tt((FELDER.find((x) => x.key === feld) || {}).label || "")}
+                    sprache={activeLocale()} onText={(text) => diktatNehmen(t.id, feld, text)} /> } : {})}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
                   {...(schnell ? { zweiSpalten: true, onFokus: (dedans) => fokusSetzen(t.id, dedans) } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})} />
@@ -708,6 +748,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           </section>
         );
       })}
+
+      {josanAn ? <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
+        themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} /> : null}
 
       {fehler && !fehler.ziel ? <p className="tb-fehler" role="alert">{fehler.text}</p> : null}
       {schwaerzenAn && schwaerzFehler && schwaerzFehler.datum === datum
