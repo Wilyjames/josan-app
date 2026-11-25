@@ -219,8 +219,9 @@ describe("Ⓑ clé AN : la chaîne de fonctions", () => {
     const dossierVorher = kettenRoh();
     sitzung(BEA);
     const r = await G.weitergeben({ aufgabeId: folgeAufgabeId(id, 1), ich: BEA, heute: "2026-11-20" });
-    expect(r).toEqual({ erledigt: folgeAufgabeId(id, 1), weitergegeben: folgeAufgabeId(id, 2) });
-    expect(kettenRoh(), "le porteur n'écrit pas state:ketten (pas de droit kette)").toBe(dossierVorher);
+    // en démo, pas de serveur : le relais n'est pas inscrit au dossier (eingetragen false) — la GF le rattrape
+    expect(r).toEqual({ erledigt: folgeAufgabeId(id, 1), weitergegeben: folgeAufgabeId(id, 2), eingetragen: false });
+    expect(kettenRoh(), "le client du porteur n'écrit pas state:ketten (pas de droit kette ; c'est le serveur qui inscrit)").toBe(dossierVorher);
     expect((await todo(folgeAufgabeId(id, 1))).status).toBe("erledigt");
     const t2 = await todo(folgeAufgabeId(id, 2));
     expect(t2).toMatchObject({ besitzerId: "u-carl", status: "zugewiesen", gesetztVon: "Bea Berg", zugewiesenVon: "verwaltung",
@@ -294,6 +295,34 @@ describe("Ⓑ clé AN : la chaîne de fonctions", () => {
     const r = await KR.schrittAusfuehren({ ketteId: id, schritt: "folge_2", von: GF.name, drole: GF.drole });
     expect(r.refus.code).toBe("unbekannte_kette");
     expect(kettenRoh()).toBe(vorher);
+  });
+});
+
+describe("Ⓓ le geste du porteur demande au serveur d'inscrire le relais de SON étape", () => {
+  afterEach(() => { _bancClientSetzen(null); });
+  it("« … weitergeben » : la tâche posée, puis UNE demande au serveur pour l'étape n (jamais n + 1) ; refus du serveur → eingetragen false, la tâche reste", async () => {
+    const id = "funktion_folge:monatsabschluss:kw_49";
+    await G.starten({ modell: MODELL, funktionen: F, anlass: "KW 49", ich: GF });
+    sitzung(BEA);
+    const appels = [];
+    _bancClientSetzen({ rpc: async (n, a) => { appels.push([n, a]); return { data: { kette_id: a.p_kette_id, nr: a.p_nr, eingetragen: a.p_nr + 1, unveraendert: false }, error: null }; } });
+    const r = await G.weitergeben({ aufgabeId: folgeAufgabeId(id, 1), ich: BEA, heute: "2026-11-20" });
+    expect(r).toEqual({ erledigt: folgeAufgabeId(id, 1), weitergegeben: folgeAufgabeId(id, 2), eingetragen: true });
+    expect(appels).toEqual([["tagesbericht_ablauf_weitergabe_eintragen", { p_kette_id: id, p_nr: 1 }]]);
+    // « Erledigt melden » seul : aucune demande
+    appels.length = 0;
+    sitzung(CARL);
+    await G.weitergeben({ aufgabeId: folgeAufgabeId(id, 2), ich: CARL, heute: "2026-11-20", mitWeitergabe: false });
+    expect(appels).toEqual([]);
+    // refus du serveur (pas son étape ce jour-là) : la tâche est posée, le dossier attend la GF
+    const id2 = "funktion_folge:monatsabschluss:kw_52";
+    sitzung(GF);
+    await G.starten({ modell: MODELL, funktionen: F, anlass: "KW 52", ich: GF });
+    sitzung(BEA);
+    _bancClientSetzen({ rpc: async () => ({ data: null, error: { code: "42501", message: "Keine Berechtigung — Sie tragen diesen Schritt heute nicht" } }) });
+    const r2 = await G.weitergeben({ aufgabeId: folgeAufgabeId(id2, 1), ich: BEA, heute: "2026-11-20" });
+    expect(r2).toEqual({ erledigt: folgeAufgabeId(id2, 1), weitergegeben: folgeAufgabeId(id2, 2), eingetragen: false });
+    expect(await todo(folgeAufgabeId(id2, 2))).toMatchObject({ besitzerId: "u-carl", status: "zugewiesen" });
   });
 });
 

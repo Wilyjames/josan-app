@@ -7,6 +7,8 @@
 //    · lesen()                       → [Ablauf]                     (leitung)
 //    · schreiben(ablauf)             → Ablauf (version + 1)         (leitung ; PT409 → KONFLIKT_CODE)
 //    · empfaenger({ funktion, datum })→ { funktion_id, datum, besetzt, empfaenger:[id] }   (leitung, bureau)
+//    · weitergabeEintragen({ ketteId, nr }) → le porteur de l'étape nr inscrit le relais de SON étape au dossier
+//                                     (jugé au serveur : tagesbericht_ablauf_weitergabe_eintragen ; aucun droit neuf)
 //
 //  ablaufGesten (chaque geste rend `{ … }` ou `{ refus: { code, text } }` / `{ fehler }`, jamais une exception) :
 //    · starten({ modell, funktionen, anlass, ich })   GF : ouvrir le dossier (copie FIGÉE du modèle), le oui de
@@ -14,8 +16,9 @@
 //    · weitergeben({ aufgabeId, ich, heute, mitWeitergabe })   la personne qui porte l'étape n : « Erledigt
 //      melden » (mitWeitergabe faux) ou « Erledigt melden und an ‹Funktion› weitergeben » — UN geste : sa tâche
 //      faite, puis la tâche de l'étape n + 1 chez qui porte la fonction aujourd'hui. Le porteur suivant est lu
-//      AVANT toute écriture : fonction non couverte ou ambiguë → refus, rien n'est écrit. Écrit SEULEMENT dans
-//      state:koordination (droit `koordination`, tous les profils) : aucun droit neuf ;
+//      AVANT toute écriture : fonction non couverte ou ambiguë → refus, rien n'est écrit. Écrit dans
+//      state:koordination (droit `koordination`, tous les profils), puis demande au SERVEUR d'inscrire le relais
+//      de son étape au dossier (weitergabeEintragen : porteur du jour seulement) — aucun droit neuf ;
 //    · leitungWeitergeben({ ketteId, nr, ich })   la GF relaie une étape qui attend (oui + exécution par le
 //      moteur : le refus `vorgaenger_offen` y garde l'ordre) ;
 //    · nachziehen({ ketteId })                    inscrire au dossier les relais faits par geste (le oui reste
@@ -36,6 +39,7 @@ import { empfaengerLesen } from "./ablaufKette.js";
 const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Ablauf nicht gespeichert — bitte erneut versuchen.";
 const EMPFAENGER_NICHT = "Wer die Funktion trägt, konnte nicht gelesen werden.";
+const EINGETRAGEN_NICHT = "Die Weitergabe ist gesetzt, aber noch nicht im Ablauf eingetragen.";
 export const DEMO_TEXT = "Abläufe sind in der Demo nicht verfügbar.";
 
 let bancClient = null;
@@ -68,6 +72,11 @@ export const ablaufRepository = Object.freeze({
   /** Qui porte `funktion` le `datum` (stub D côté serveur). Jamais le statut. → { besetzt, empfaenger } */
   empfaenger({ funktion, datum } = {}) {
     return aufruf(EMPFAENGER_NICHT, (supabase) => supabase.rpc("tagesbericht_ablauf_empfaenger", { p_funktion: funktion || null, p_datum: datum || null }));
+  },
+  /** Le PORTEUR de l'étape `nr` (ce jour-là, jugé au serveur) inscrit au dossier le relais de SON étape — rien
+   *  d'autre (décision du propriétaire du 25.11 ; aucun droit neuf). → { kette_id, nr, eingetragen, unveraendert } */
+  weitergabeEintragen({ ketteId, nr } = {}) {
+    return aufruf(EINGETRAGEN_NICHT, (supabase) => supabase.rpc("tagesbericht_ablauf_weitergabe_eintragen", { p_kette_id: ketteId || null, p_nr: Number(nr) || null }));
   },
 });
 
@@ -141,7 +150,15 @@ export const ablaufGesten = Object.freeze({
         await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: empf.id,
           von: txt(ich.name) || null, drole: txt(ich.drole) || null, heute, vorgaengerId: aufgabe.id }));
       }
-      return { erledigt: aufgabe.id, weitergegeben: nextId, ...(vorher && (!naechster || schonDa) ? { unveraendert: true } : null) };
+      // puis le serveur inscrit le relais au dossier — SEULEMENT si l'appelant porte l'étape ce jour-là (sinon
+      // refus nommé ; la tâche reste posée et « Weitergaben eintragen » de la GF reste le rattrapage)
+      let eingetragen = null;
+      if (naechster) {
+        const r = await ablaufRepository.weitergabeEintragen({ ketteId: kette.id, nr: naechster.nr - 1 });
+        eingetragen = !istFehler(r) && !!r && r.eingetragen === naechster.nr;
+      }
+      return { erledigt: aufgabe.id, weitergegeben: nextId, ...(naechster ? { eingetragen } : null),
+        ...(vorher && (!naechster || schonDa) ? { unveraendert: true } : null) };
     } catch (e) { return alsFehler(e); }
   },
 

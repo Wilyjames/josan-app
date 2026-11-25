@@ -19,9 +19,15 @@
 //   ⑥ refus · table et fonctions internes en direct → 42501 ; droits EXECUTE ; RLS / policies ; service_role sans
 //     DELETE ; tabellen_klassen ; role_permissions intact ; aucune ligne dans event_log ni app_state ; texte de la
 //     migration (aucun DELETE, aucun droit, aucun mot de paie) ; refus · aucune fonction de 20261125270000 ne
-//     contient 40001 (texte du fichier + prosrc) ; tagesbericht_traeger_am (D1) ni créée ni appelée
+//     contient 40001 (texte du fichier + prosrc) ; tagesbericht_traeger_am (D1) ni créée ni appelée (texte HORS
+//     commentaires « -- … » : les commentaires le nomment, pour dire qu'il appartient à D1)
 //   ⑦ aller → retour (fonctions parties, table et modèles gardés, la base marche ; tagesbericht_traeger_am
 //     jamais touchée) → re-aller
+//   ⑧ le porteur inscrit le relais de SON étape (tagesbericht_ablauf_weitergabe_eintragen, décision du propriétaire
+//     du 25.11, aucun droit neuf) : le porteur écrit son étape (l'entrée suivante du dossier, comme le moteur) ;
+//     rejeu = rien ; refus · un autre bureau → 42501 ; refus · le porteur n'écrit pas l'étape suivante → 42501 ;
+//     refus · anon, Mitarbeiter, inactif, GF non porteuse, clé AUS → 42501 ; refus · dossier inconnu → 42501 ;
+//     refus · tâche non faite, relais absent, dossier interrompu → 22023 ; dernière étape : rien à inscrire
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -36,7 +42,8 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
   "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
   "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"];
-const RPC = ["tagesbericht_ablaeufe_lesen()", "tagesbericht_ablauf_schreiben(jsonb)", "tagesbericht_ablauf_empfaenger(text,date)"];
+const RPC = ["tagesbericht_ablaeufe_lesen()", "tagesbericht_ablauf_schreiben(jsonb)", "tagesbericht_ablauf_empfaenger(text,date)",
+  "tagesbericht_ablauf_weitergabe_eintragen(text,integer)"];
 const HELFER = ["tagesbericht_ablauf_an()", "tagesbericht_ablauf_konto()", "tagesbericht_ablauf_traeger(text,date)", "tagesbericht_ablauf_json(text)"];
 
 const uid = (i) => `00000000-0000-4000-8000-0000112527${String(i).padStart(2, "0")}`;
@@ -302,9 +309,14 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(z.app_state, "aucune ligne app_state").toBe(zaehlerVorher.app_state);
     const nu = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
-    expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
+    expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log/i);
+    // app_state : la SEULE écriture est celle de ⑦ (un update de state:ketten sous la version lue), une lecture de state:koordination
+    expect((nu.match(/app_state/g) || []).length, "app_state : trois mentions, pas une de plus").toBe(3);
+    expect(nu.match(/update public\.app_state[\s\S]*?;/g)).toEqual([expect.stringMatching(/where key = 'state:ketten' and version is not distinct from v_row\.version;$/)]);
+    expect(nu).not.toMatch(/insert into public\.app_state|delete from public\.app_state/i);
     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
-    expect(nu, "le nom de D1 n'est ni créé ni appelé").not.toMatch(/tagesbericht_traeger_am/);
+    // texte HORS commentaires (`nu` : chaque « -- … » retiré) — les commentaires NOMMENT D1 pour dire qu'il lui appartient
+    expect(nu, "hors commentaires, le nom de D1 n'est ni créé ni appelé").not.toMatch(/tagesbericht_traeger_am/);
   });
 
   it("⑥ refus · aucune fonction de 20261125270000 ne contient 40001 (texte du fichier + prosrc) ; la version périmée dit PT409", async () => {
@@ -315,8 +327,8 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     const koerper = await q("select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = any($1)", [namen]);
     expect(koerper.map((r) => r.proname).sort()).toEqual([...namen].sort());
     for (const r of koerper) expect(r.prosrc, r.proname).not.toMatch(/40001/);
-    expect(koerper.filter((r) => /'PT409'/.test(r.prosrc)).map((r) => r.proname)).toEqual(["tagesbericht_ablauf_schreiben"]);
-    expect(roh.match(/'PT409'/g)).toHaveLength(2);
+    expect(koerper.filter((r) => /'PT409'/.test(r.prosrc)).map((r) => r.proname).sort()).toEqual(["tagesbericht_ablauf_schreiben", "tagesbericht_ablauf_weitergabe_eintragen"]);
+    expect(roh.match(/'PT409'/g)).toHaveLength(3);
   });
 
   it("⑦ aller → retour (fonctions parties, table et modèles gardés, la base marche) → re-aller (les modèles se relisent)", async () => {
@@ -339,5 +351,94 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(await lesen("gf")).toEqual(vorher);
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
     expect((await empf("bea", "tank", HEUTE)).empfaenger).toEqual([K.bea.sub]);
+  });
+
+  it("⑧ le porteur inscrit le relais de SON étape ; refus · autre bureau, étape suivante, anon, Mitarbeiter, inactif, GF, clé AUS, dossier inconnu → 42501 ; 22023 ; rejeu ; dernière étape", async () => {
+    const ID = "funktion_folge:monatsabschluss:kw_48";
+    const JETZT = "2026-11-20T07:00:00.000Z";
+    const s = (nr, funktion_id, titel) => ({ nr, funktion_id, funktion_name: funktion_id, titel, frist_werktage: 1 });
+    const eintrag = (code) => ({ code, stand: "offen", rang: 0, freigabe: null, ergebnis: null, refus: null, versuche: 0 });
+    const dossier = (id, extra = {}) => ({ id, kette: "funktion_folge",
+      kontext: { folge: { modell: { id: "monatsabschluss", version: 2, name: "Monatsabschluss" },
+        schritte: [s(1, "tank", "Tankbelege"), s(2, "ln", "LN prüfen"), s(3, "lohn", "Unterlagen an Lohn")] }, anlass: "KW 48" },
+      basis: null,
+      schritte: [{ code: "folge_1", stand: "erledigt", rang: 2, freigabe: { von: "Gabi Gerlach", rolle: "chefin", am: JETZT, rang: 1, sammel: true },
+        ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: `kette:${id}:folge_1`, von: "Gabi Gerlach" }, refus: null, versuche: 1, am: JETZT },
+      eintrag("folge_2"), eintrag("folge_3")],
+      abgebrochen: null, eroeffnetAm: JETZT, eroeffnetVon: "Gabi Gerlach", eroeffnetRolle: "chefin", geaendertAm: JETZT, ...extra });
+    const ANDERE = { id: "auf-1", kette: "neuer_auftrag", kontext: { auftragId: "auf-1" }, schritte: [eintrag("baustelle_anlegen")], abgebrochen: null };
+    const ABGEBROCHEN = dossier("funktion_folge:monatsabschluss:kw_47", { abgebrochen: { grund: "doppelt", von: "Gabi Gerlach", am: JETZT } });
+    const aufgabe = (id, nr, besitzerId, status, extra = {}) => ({ id: `kette:${id}:folge_${nr}`, besitzerId, status, refTabelle: "ketten", refId: id,
+      abhaengigVon: nr > 1 ? `kette:${id}:folge_${nr - 1}` : null, titel: "x", ...extra });
+    const legen = (key, wert) => q(`insert into public.app_state (key, value, version) values ($1, $2, 1)
+      on conflict (key) do update set value = excluded.value, version = coalesce(public.app_state.version, 0) + 1`, [key, JSON.stringify(wert)]);
+    const ketten = async () => (await eins("select value, version from public.app_state where key = 'state:ketten'"));
+    const dossierLesen = async (id = ID) => JSON.parse((await ketten()).value).find((d) => d.id === id);
+    const eintragen = (wer, id, nr) => rpc(wer, "select public.tagesbericht_ablauf_weitergabe_eintragen($1, $2) r", [id, nr]);
+
+    await schalter(AN);
+    await legen("state:ketten", [ANDERE, dossier(ID), ABGEBROCHEN]);
+    await legen("state:koordination", { todos: [aufgabe(ID, 1, K.bea.sub, "zugewiesen"), aufgabe(ABGEBROCHEN.id, 1, K.bea.sub, "erledigt"),
+      aufgabe(ABGEBROCHEN.id, 2, K.carl.sub, "zugewiesen")], ziele: [], berichte: [] });
+    const roh0 = await ketten();
+
+    // refus · clé AUS (module seul) → 42501
+    await schalter({ "tagesbericht:modul": "an" });
+    expect(await code(eintragen("bea", ID, 1)), "clé AUS").toBe("42501");
+    await schalter(AN);
+    // refus · anon, Mitarbeiter, inactif ; GF non porteuse ; un AUTRE bureau (Carl : remplaçant, Bea présente ; Dora : Lohn)
+    for (const wer of [null, "mia", "ina", "gf", "carl", "dora"]) expect(await code(eintragen(wer, ID, 1)), String(wer)).toBe("42501");
+    // refus · le porteur de l'étape 1 n'écrit pas l'étape suivante (fonction ln : Carl)
+    expect(await code(eintragen("bea", ID, 2)), "étape suivante").toBe("42501");
+    // refus · dossier inconnu (aucune sonde) → 42501 ; forme → 22023
+    expect(await code(eintragen("bea", "funktion_folge:gibt_es:nicht", 1))).toBe("42501");
+    expect(await code(eintragen("bea", "neuer_auftrag:auf-1", 1)), "pas un Ablauf").toBe("22023");
+    expect(await code(eintragen("bea", ID, 0))).toBe("22023");
+    // refus · tâche de l'étape 1 pas encore faite → 22023 ; faite mais relais absent → 22023
+    expect(await code(eintragen("bea", ID, 1)), "tâche ouverte").toBe("22023");
+    await legen("state:koordination", { todos: [aufgabe(ID, 1, K.bea.sub, "erledigt"), aufgabe(ABGEBROCHEN.id, 1, K.bea.sub, "erledigt"),
+      aufgabe(ABGEBROCHEN.id, 2, K.carl.sub, "zugewiesen")], ziele: [], berichte: [] });
+    expect(await code(eintragen("bea", ID, 1)), "relais absent").toBe("22023");
+    // refus · dossier interrompu → 22023 (après le jugement du porteur)
+    expect(await code(eintragen("bea", ABGEBROCHEN.id, 1)), "interrompu").toBe("22023");
+    expect(await ketten(), "rien écrit par les refus").toEqual(roh0);
+
+    // le porteur écrit son étape : Bea relaie l'étape 1 → l'entrée folge_2 du dossier, comme le moteur
+    await legen("state:koordination", { todos: [aufgabe(ID, 1, K.bea.sub, "erledigt"), aufgabe(ID, 2, K.carl.sub, "zugewiesen", { gesetztVon: "Bea Berg" }),
+      aufgabe(ID, 3, K.dora.sub, "zugewiesen")], ziele: [], berichte: [] });
+    const vorher = await ketten();
+    expect(await eintragen("bea", ID, 1)).toEqual({ kette_id: ID, nr: 1, eingetragen: 2, unveraendert: false });
+    const nach = await ketten();
+    expect(nach.version, "une version de plus").toBe(vorher.version + 1);
+    const d = await dossierLesen();
+    const alt = dossier(ID);
+    expect(d.schritte[0]).toEqual(alt.schritte[0]);
+    expect(d.schritte[2]).toEqual(alt.schritte[2]);
+    expect(d.schritte[1]).toMatchObject({ code: "folge_2", stand: "erledigt", rang: 4, refus: null, versuche: 1,
+      freigabe: { von: "Bea Berg", rolle: "verwaltung", rang: 3, sammel: false },
+      ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: `kette:${ID}:folge_2`, schonDa: true, von: "Bea Berg" } });
+    expect(d.schritte[1].am).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/);
+    expect(d.geaendertAm).toBe(d.schritte[1].am);
+    const ohne = (x) => Object.fromEntries(Object.entries(x).filter(([k]) => k !== "schritte" && k !== "geaendertAm"));
+    expect(ohne(d), "rien d'autre ne bouge dans le dossier").toEqual(ohne(alt));
+    const liste = JSON.parse(nach.value);
+    expect(liste.map((x) => x.id)).toEqual(["auf-1", ID, ABGEBROCHEN.id]);
+    expect(liste[0]).toEqual(ANDERE);
+    expect(liste[2]).toEqual(ABGEBROCHEN);
+    // rejeu : rien de neuf
+    expect(await eintragen("bea", ID, 1)).toEqual({ kette_id: ID, nr: 1, eingetragen: 2, unveraendert: true });
+    expect((await ketten()).version).toBe(nach.version);
+    // toujours pas l'étape d'autrui : Bea ne relaie pas l'étape 2
+    expect(await code(eintragen("bea", ID, 2))).toBe("42501");
+    // Carl relaie l'étape 2 (tâche 2 faite, tâche 3 posée) ; Dora, dernière étape : rien à inscrire
+    await legen("state:koordination", { todos: [aufgabe(ID, 1, K.bea.sub, "erledigt"), aufgabe(ID, 2, K.carl.sub, "geprueft"),
+      aufgabe(ID, 3, K.dora.sub, "zugewiesen")], ziele: [], berichte: [] });
+    expect(await eintragen("carl", ID, 2)).toEqual({ kette_id: ID, nr: 2, eingetragen: 3, unveraendert: false });
+    expect((await dossierLesen()).schritte[2]).toMatchObject({ stand: "erledigt", rang: 6, freigabe: { von: "Carl Conrad", rang: 5, sammel: false } });
+    const v3 = (await ketten()).version;
+    expect(await eintragen("dora", ID, 3)).toEqual({ kette_id: ID, nr: 3, eingetragen: null, unveraendert: true });
+    expect((await ketten()).version).toBe(v3);
+    // aucun droit neuf
+    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
   });
 });

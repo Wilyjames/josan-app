@@ -52,7 +52,10 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
     setLaeuft(false);
     if (r && r.refus) setMeldung({ fehler: true, text: r.refus.text });
     else if (r && r.fehler) setMeldung({ fehler: true, text: r.fehler });
-    else setMeldung({ fehler: false, text: mitWeitergabe && r.weitergegeben ? tt("Erledigt und weitergegeben.") : tt("Als erledigt gemeldet.") });
+    else if (mitWeitergabe && r.weitergegeben && r.eingetragen === false) {
+      // la tâche est posée ; le serveur n'a pas inscrit le relais au dossier (la GF le rattrape)
+      setMeldung({ fehler: false, text: tt("Erledigt und weitergegeben. Im Ablauf trägt es die Geschäftsführung nach.") });
+    } else setMeldung({ fehler: false, text: mitWeitergabe && r.weitergegeben ? tt("Erledigt und weitergegeben.") : tt("Als erledigt gemeldet.") });
     await laden();
   };
 
