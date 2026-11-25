@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const Z = vi.hoisted(() => ({ demo: false, rpc: null, angaben: null, hinweis: null, schreiben: null, bestaetigen: null, neuLaden: null }));
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => Z.rpc(...a) } }));
-vi.mock("../../../lib/storage.js", () => ({ get DEMO() { return Z.demo; } }));
+vi.mock("../../../lib/storage.js", async (original) => ({ ...(await original()), get DEMO() { return Z.demo; } }));   // intégration TB.2 int2 : partiel, comme d3-vertretung (verlauf.js importé par la pile)
 vi.mock("../../gemeinsam/enteteModell.js", () => ({ useModulBandMelden: () => {}, enteteVueAn: () => false }));
 vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () => ({ konten: [] }) }));
 vi.mock("../hooks.js", async (orig) => {
