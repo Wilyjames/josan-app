@@ -133,9 +133,10 @@ beforeAll(async () => {
     "20261125230000_tagesbericht_lernen.sql", "20261125240000_tagesbericht_ziele.sql",
     "20261125260000_tagesbericht_auftrag.sql", "20261125270000_tagesbericht_ablauf.sql",
     "20261125280000_tagesbericht_vorschlag.sql", "20261125300000_tagesbericht_zielgespraech.sql",
-    "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"];
+    "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125320000_tagesbericht_uebergabe.sql",
+    "20261125340000_tagesbericht_auftrag_auskunft.sql"];
   const liste = migrationsListe();
-  expect(liste.slice(liste.indexOf(MIG) + 1), "après D1 : C, B, G3, E, A+3").toEqual(NACH);   // G1 (260000, 340000) : hors du monde (intégration TB.2)   // G2 (270000) : hors du monde (intégration TB.2)   // F2 (280000) : hors du monde (intégration TB.2)   // E4 (300000) : hors du monde (intégration TB.2)
+  expect(liste.slice(liste.indexOf(MIG) + 1), "après D1 : C, B, G3, E, A+3").toEqual(NACH);   // G1 (260000, 340000) : hors du monde (intégration TB.2)   // G2 (270000) : hors du monde (intégration TB.2)   // F2 (280000) : hors du monde (intégration TB.2)   // E4 (300000) : hors du monde (intégration TB.2)   // D4 (320000) : hors du monde (intégration TB.2)
   // le module joué APRÈS les droits de table de Supabase, comme en prod (ses revoke tiennent alors)
   db = await weltAufbauen({ ohne: [...DAVOR, MIG, ...NACH] });
   for (const f of DAVOR) await spielen(db, f);

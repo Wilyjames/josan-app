@@ -254,7 +254,7 @@ describe("⑤ chemins, dépôt, réseau", () => {
 describe("⑥ bout à bout, sous un vrai Postgres", () => {
   it("les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables", async () => {
     const { weltAufbauen } = await import("../../../__tests__/team-t2k/_welt.js");
-    const db = await weltAufbauen({ ohne: ["20261125210000_tagesbericht_vorrat.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // C1-a hors du monde : elle exige D1 (20261125200000, garde) ; son banc : vorrat-pglite ; G1 (260000, et 340000 qui exige D4) hors du monde (intégration TB.2)
+    const db = await weltAufbauen({ ohne: ["20261125210000_tagesbericht_vorrat.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125320000_tagesbericht_uebergabe.sql"] });   // C1-a hors du monde : elle exige D1 (20261125200000, garde) ; son banc : vorrat-pglite ; G1 (260000, et 340000 qui exige D4) hors du monde (intégration TB.2)   // D4 (320000) hors du monde (intégration TB.2 ; D1 reste dans le monde de tb2/int)
     try {
       const gf = "00000000-0000-4000-8000-0000112423f0";
       await db.query("insert into auth.users (id, email) values ($1, 'gf@tb-classeur.test')", [gf]);

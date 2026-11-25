@@ -36,6 +36,9 @@
 //   ⑯ F3/F4, Josan et dictée (§24) : les classes tb-josan*, tb-diktat* sont au contrat §4 et déclarées ; textes et
 //     provisoire tiennent 4,5:1 clair ET sombre ; « In den Tagesbericht », « Vorschlag ansehen », « Diktieren » font
 //     44 px (375 et 1500 px) ; rien ne déborde, rupture à 639.98px comme F1 ; §24 après §18, avant §21, §19 et §17 (la dernière).
+//   ⑰ D4, Übergabe (§28, table TB.2) : les classes tb-uebergabe-* sont au contrat §4 et déclarées ; textes 4,5:1 clair ET sombre ;
+//     « Speichern », « Ändern », « Archivieren », « Abbrechen » font 44 px (375 et 1500 px) ; rien ne déborde à 360 px ;
+//     §28 après 21, avant 19 et 17 (la dernière) ; la note garde ses retours à la ligne (pre-wrap).
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -1353,5 +1356,70 @@ describe("⑯ F3/F4 : Josan et la dictée (§24)", () => {
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
     // TÉMOIN : le détecteur dit non
     expect(".x{width:400px}").toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+  });
+});
+
+// ------------------------------------------------------------------ D4 · Übergabe (§28)
+describe("⑰ D4 : Übergabe (§28) — la note de passation", () => {
+  const UEB = ["tb-uebergabe", "tb-uebergabe-kopf", "tb-uebergabe-gruppe", "tb-uebergabe-gruppe-titel", "tb-uebergabe-notiz",
+    "tb-uebergabe-titel", "tb-uebergabe-meta", "tb-uebergabe-hinweis", "tb-uebergabe-text", "tb-uebergabe-form", "tb-uebergabe-zaehler",
+    "tb-uebergabe-aktion"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(UEB.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-uebergabe")).sort()).toEqual([...UEB].sort());
+    expect(UEB.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 28 (table TB.2 ; §22 = B) est posée après 21, avant 19 (F1) et 17, qui reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 28 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/\.tb-uebergabe/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] la note, le rappel, les jours, le compteur et les titres se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)";
+      const paires = [
+        ["uebergabe-text (carte)", wert(".tb-uebergabe-text", "color"), wert(".tb-uebergabe-notiz", "background")],
+        ["uebergabe-meta (carte)", wert(".tb-uebergabe-meta", "color"), wert(".tb-uebergabe-notiz", "background")],
+        ["uebergabe-meta (cadre)", wert(".tb-uebergabe-meta", "color"), wert(".tb-uebergabe", "background")],
+        ["uebergabe-hinweis", wert(".tb-uebergabe-hinweis", "color"), wert(".tb-uebergabe", "background")],
+        ["uebergabe-zaehler (carte)", wert(".tb-uebergabe-zaehler", "color"), wert(".tb-uebergabe-notiz", "background")],
+        ["uebergabe-titel", wert(".tb-uebergabe-titel", "color"), wert(".tb-uebergabe-notiz", "background")],
+        ["uebergabe-gruppe-titel", wert(".tb-uebergabe-gruppe-titel", "color"), F],
+        ["uebergabe-kopf h3", wert(".tb-uebergabe-kopf>h3", "color"), F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("les gestes font 44 px (375 et 1500 px, cascade de toute l'app), le champ aussi", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        const m = R.rechnen(PILE("hell", el("section", "tb-uebergabe"), el("article", "tb-uebergabe-notiz"), el("div", "tb-uebergabe-aktion"), el("button", k)), { breite });
+        expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+        expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+        const f = R.rechnen(PILE("hell", el("article", "tb-uebergabe-notiz"), el("div", "tb-uebergabe-form"), el("div", "tb-uebergabe-aktion"), el("button", k)), { breite });
+        expect(f.get("min-height").wert, "form " + k + " @" + breite).toBe("var(--tap)");
+      }
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne et garde ses retours, aucune largeur fixe", () => {
+    for (const k of [".tb-uebergabe", ".tb-uebergabe-kopf", ".tb-uebergabe-gruppe", ".tb-uebergabe-notiz", ".tb-uebergabe-form", ".tb-uebergabe-aktion"]) {
+      expect(wert(k, "min-width"), k).toBe("0");
+    }
+    for (const k of [".tb-uebergabe", ".tb-uebergabe-text", ".tb-uebergabe-meta", ".tb-uebergabe-hinweis", ".tb-uebergabe-titel", ".tb-uebergabe-gruppe-titel", ".tb-uebergabe-kopf>h3"]) {
+      expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    }
+    expect(wert(".tb-uebergabe-text", "white-space")).toBe("pre-wrap");
+    expect(wert(".tb-uebergabe-aktion", "flex-wrap")).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 28 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
   });
 });
