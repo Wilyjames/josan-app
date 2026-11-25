@@ -296,6 +296,17 @@ const DYNAMISCHE_STELLEN = [
   "modules/smart/gedaechtnisRepository.js  key",
   "modules/smart/gedaechtnisRepository.js  kontoSchluessel(key",
   "modules/smart/gedaechtnisRepository.js  lk",
+  // 25.11.2026 (Tagesbericht A4/A4e, lu par A10e) : les brouillons locaux du TagEditor (entwurfAblage.js).
+  //  `entwurfLesen(k)` / `entwurfSchreiben(k)` / `entwurfLoeschen(k)` ne touchent `k` que si
+  //  `k.startsWith(ENTWURF_PRAEFIX)` (istSchluessel) ; `k` vient de `entwurfSchluessel(profil, datum)`,
+  //  « tagesbericht:entwurf:<profil>:<datum> », et vaut null SANS profil (rien n'est lu ni écrit). Les
+  //  `removeItem(k)` de entwuerfeAufraeumen / alleEntwuerfeLoeschen balaient des clés DÉJÀ posées
+  //  (`a.key(i)`, filtrées par le même préfixe) ; aucun autre nom ne peut en sortir. Valeur : { am, wert },
+  //  14 jours au plus. ATTENTION : le préfixe « tagesbericht:entwurf: » n'est PAS (encore) dans
+  //  ERLAUBTE_PREFIXE (sammler.js) — l'écran Diagnose compterait un brouillon présent parmi les
+  //  « Schlüssel außerhalb des Schemas ». À ajouter à la liste par le porteur de sammler.js (pas ici :
+  //  ce banc ne change pas le code qu'il contrôle).
+  "modules/tagesbericht/entwurfAblage.js  k",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {

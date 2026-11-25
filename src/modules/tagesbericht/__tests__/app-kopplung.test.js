@@ -12,6 +12,12 @@
 //     SIGNED_OUT (423) et beiSitzungTot (450, 401) ne bougent pas : une session expirée garde les brouillons (TB.2 N2)
 //   ⑤ index.js réexporte MeinTagesbericht, TagesberichteTeam et schalter.js (et useTagesberichtSchalter quand A3 le livre)
 //  Doubles : tagesberichtMenue / tagesberichtNav (A3) sont joués par des doubles au contrat (§5).
+//  A10e (25.11.2026) — DEUX ÉTATS admis (aide _patchStand.js) : « offen » (rien de posé : tout comme avant) ou
+//  « gesetzt » (jeton 38c00245e8 : A10 PUIS A12 posés sur App.jsx, enteteModell.js, AuthGate.jsx). Posé, la base
+//  d'hier se reconstruit en défaisant A12 puis A10 (chaque « après » mot pour mot à sa ligne), et TOUTES les
+//  assertions ci-dessous jouent sur cette base (ZEILEN, VORHER, GEPATCHT = base + A10, GATE, enteteModell) ;
+//  en plus, le fichier vivant doit être base + A10 + A12 aux octets près, et la base garder son empreinte d'hier.
+//  Tout autre état (partiel, A10 sans A12, ligne changée ailleurs) : rouge au premier test de ①, en clair.
 // ============================================================
 import fs from "node:fs";
 import os from "node:os";
@@ -21,11 +27,15 @@ import { describe, it, expect, vi } from "vitest";
 import { istAdmin, istProfil, droleListe } from "../../../lib/roles.js";
 import { gfMenuGruppe } from "../../koordination/gfKontrolle.js";
 import { projektierungNav } from "../../projektierung/schalter.js";
+import { patchStand } from "./_patchStand.js";
 
 const ROOT = process.cwd();
 const lies = (...t) => fs.readFileSync(path.join(ROOT, ...t), "utf8");
-const APP = lies("src", "legacy", "App.jsx");
-const ZEILEN = APP.split("\n");
+const STAND = patchStand();
+/** La coque d'hier : le fichier vivant (« offen ») ou sa base reconstruite en défaisant A12 puis A10 (« gesetzt »). */
+const ZEILEN = STAND.dateien.app.basisZeilen;
+/** App.jsx tel qu'il est sur le disque (« gesetzt » : base + A10 + A12). */
+const LIVE = STAND.dateien.app.live;
 const PATCH = lies("docs", "tagesbericht", "A10-APP-PATCH.md");
 
 /** Les blocs du patch : { n, vorher, nachher }. */
@@ -37,7 +47,7 @@ function bloecke() {
 }
 const B = bloecke();
 const block = (n) => B.find((b) => b.n === n);
-/** App.jsx une fois le patch posé (déjà posé : tel quel). */
+/** La base d'hier + A10 (sans A12) ; VORHER = la base d'hier elle-même. */
 const GEPATCHT = ZEILEN.map((z, i) => { const b = B.find((x) => x.n === i + 1); return b && z === b.vorher ? b.nachher : z; }).join("\n");
 const VORHER = ZEILEN.map((z, i) => { const b = B.find((x) => x.n === i + 1); return b && z === b.nachher ? b.vorher : z; }).join("\n");
 
@@ -96,11 +106,28 @@ function navSpielen(allow, { drole = "teamleiter", mitModul = true } = {}) {
 const hat = (nav, v) => nav.some(([, items]) => items.some((it) => it[0] === v));
 
 describe("① le patch se pose", () => {
+  it("l'état des trois fichiers : « offen » (rien de posé) ou « gesetzt » (A10 puis A12, mot pour mot) — rien d'autre", () => {
+    expect(STAND.fehler, `état « ${STAND.zustand} »`).toEqual([]);
+    expect(["offen", "gesetzt"]).toContain(STAND.zustand);
+    for (const d of Object.values(STAND.dateien)) {
+      expect(d.zustand, d.pfad).toBe(STAND.zustand);
+      if (STAND.zustand === "offen") expect(d.live, `${d.pfad} : rien de posé, la base est le fichier vivant`).toBe(d.basis);
+      else {
+        // le fichier vivant = base + A10 + A12, aux octets près, et seules les lignes nommées diffèrent
+        const hin = d.basisZeilen.map((z, i) => { const a = d.a10.find((b) => b.n === i + 1); const c = d.a12.find((b) => b.n === i + 1);
+          const z10 = a && z === a.vorher ? a.nachher : z; return c && z10 === c.vorher ? c.nachher : z10; }).join("\n");
+        expect(hin === d.live, `${d.pfad} : base + A10 + A12 = fichier vivant`).toBe(true);
+        const diff = d.basisZeilen.map((z, i) => (z === d.liveZeilen[i] ? null : i + 1)).filter(Boolean);
+        expect(diff, d.pfad).toEqual([...new Set([...d.a10, ...d.a12].map((b) => b.n))].sort((x, y) => x - y));
+      }
+    }
+  });
+
   it("quatre remplacements, chacun sur la ligne qu'il nomme, aucun ajout de ligne", () => {
     expect(B.map((b) => b.n)).toEqual([717, 4037, 4041, 6127]);
     for (const b of B) {
-      const ist = ZEILEN[b.n - 1];
-      expect(ist === b.vorher || ist === b.nachher, `ligne ${b.n}`).toBe(true);
+      // sur la coque d'hier (posé : la base reconstruite), chaque « avant » est à sa ligne — strictement
+      expect(ZEILEN[b.n - 1] === b.vorher, `ligne ${b.n} : l'« avant » d'A10 sur la coque d'hier`).toBe(true);
       expect(b.vorher.includes("\n") || b.nachher.includes("\n"), `ligne ${b.n} : une ligne pour une ligne`).toBe(false);
       expect(b.nachher).not.toBe(b.vorher);
     }
@@ -147,6 +174,9 @@ describe("① le patch se pose", () => {
   it("ni roles.js ni styles.js ne nomment le module ; aucune vue neuve dans la matrice", () => {
     expect(lies("src", "lib", "roles.js")).not.toMatch(/tagesbericht/i);
     expect(VORHER).not.toMatch(/tagesbericht/i);
+    // posé : le module n'est nommé QUE sur les lignes du patch
+    expect(LIVE.split("\n").map((z, i) => (/tagesbericht/i.test(z) ? i + 1 : null)).filter(Boolean))
+      .toEqual(STAND.zustand === "gesetzt" ? [717, 4037, 4041, 6127] : []);
     expect(PATCH).not.toMatch(/Co-Authored|Claude-Session/);
   });
 });
@@ -231,6 +261,10 @@ describe("④ les vues, le morceau, la démo locale", () => {
     // index.js n'est importé en dur nulle part : un seul morceau, à la demande
     expect(GEPATCHT).not.toMatch(/from\s*"\.\.\/modules\/tagesbericht\/index\.js"/);
     expect(GEPATCHT).not.toMatch(/modules\/tagesbericht\/components\//);
+    // posé (A12 par-dessus) : index.js toujours à la demande ; le seul écran tiré de components/ est le Stand d'A12, dans SON morceau
+    expect(LIVE).not.toMatch(/from\s*"\.\.\/modules\/tagesbericht\/index\.js"/);
+    expect(LIVE.split("modules/tagesbericht/components/").length - 1).toBe(STAND.zustand === "gesetzt" ? 1 : 0);
+    if (STAND.zustand === "gesetzt") expect(LIVE).toContain('const TagesberichtStand=faul(()=>import("../modules/tagesbericht/components/ErfassungsStand.jsx"));');
     // aucun import de la paie par le câblage
     for (const b of B) expect(b.nachher.slice(b.vorher.length > 0 && b.nachher.startsWith(b.vorher) ? b.vorher.length : 0)).not.toMatch(/lohn\/|abwesenheit\/|zeitbefund\/|stundenzettel/i);
   });
@@ -257,13 +291,15 @@ describe("④ les vues, le morceau, la démo locale", () => {
 
 describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)", () => {
   const m = PATCH.match(/## enteteModell\.js · ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/);
-  const EM = path.join(ROOT, "src", "modules", "gemeinsam", "enteteModell.js");
+  // la base d'hier de enteteModell.js (posé : reconstruite en défaisant A12 puis A10) et le fichier vivant
+  const EM_BASIS = STAND.dateien.entete.basisZeilen, EM_LIVE = STAND.dateien.entete.liveZeilen;
   it("une ligne remplacée : les deux vues du module entrent dans ENTETE_ALLE_VIEWS (n°1058), MODELL ne bouge pas", () => {
     expect(m).toBeTruthy();
-    const em = fs.readFileSync(EM, "utf8").split("\n");
+    const em = EM_BASIS;
     const n = Number(m[1]);
     expect(n).toBe(25);
-    expect(em[n - 1] === m[2] || em[n - 1] === m[3]).toBe(true);
+    expect(em[n - 1] === m[2], "l'« avant » sur la base d'hier").toBe(true);
+    expect(em.length).toBe(EM_LIVE.length);
     expect(m[2]).toBe('export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage"]);');
     expect(m[3]).toBe('export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage", "tagesbericht", "tagesberichte_team"]);');
     expect(PATCH).not.toMatch(/## enteteModell\.js · ligne 17/);
@@ -272,7 +308,7 @@ describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)"
   });
 
   it("tranché par banc : enteteVueAn pour les deux vues, module posé dans une copie, sous 1058 an ET aus (et 1055 an / absente)", async () => {
-    const quelle = fs.readFileSync(EM, "utf8").split("\n");
+    const quelle = EM_BASIS;
     const n = Number(m[1]);
     const MODELL_NEU = (z) => z.replace('["fuel", "unterkunft", "projekte"]', '["fuel", "unterkunft", "projekte", "tagesbericht", "tagesberichte_team"]');
     const varianten = {
@@ -280,6 +316,7 @@ describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)"
       alle: quelle.map((z, i) => (i === n - 1 && z === m[2] ? m[3] : z)),
     };
     varianten.beide = varianten.alle.map((z, i) => (i === 16 ? MODELL_NEU(z) : z));
+    if (STAND.zustand === "gesetzt") varianten.live = EM_LIVE;   // posé : le fichier vivant (A10 + A12) se joue aussi
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tb-entete-"));
     const absolut = (txt) => txt.replace(/from "\.\.\/\.\.\/data\/backendFlag\.js"/, `from ${JSON.stringify(path.join(ROOT, "src", "data", "backendFlag.js"))}`)
       .replace(/from "\.\/modulBereiche\.js"/, `from ${JSON.stringify(path.join(ROOT, "src", "modules", "gemeinsam", "modulBereiche.js"))}`);
@@ -306,11 +343,14 @@ describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)"
     expect(tafel.modell.prod_heute).toEqual(zwei(true, true, false));
     // les deux listes : 1055 décide (lue d'abord), 1058 seule ne les allume pas
     expect(tafel.beide.nur_1058).toEqual(zwei(false, false, true));
+    // posé : le fichier vivant se comporte comme ALLE pour les deux vues (A12 n'ajoute que tagesbericht_stand)
+    if (STAND.zustand === "gesetzt") expect(tafel.live).toEqual(tafel.alle);
   });
 });
 
 describe("④ter le départ voulu (AuthGate.jsx, troisième pièce du patch) : seul « Abmelden » efface les brouillons (TB.2 N2)", () => {
-  const GATE = lies("src", "AuthGate.jsx").split("\n");
+  // la base d'hier de AuthGate.jsx (posé : reconstruite en défaisant A10) ; le fichier vivant doit être `gesetzt`
+  const GATE = STAND.dateien.gate.basisZeilen;
   const AB = [...PATCH.matchAll(/## AuthGate\.jsx · ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/g)]
     .map((m) => ({ n: Number(m[1]), vorher: m[2], nachher: m[3] }));
   // le patch posé MOT POUR MOT sur une copie en mémoire (AuthGate.jsx lui-même n'est jamais édité)
@@ -331,10 +371,12 @@ describe("④ter le départ voulu (AuthGate.jsx, troisième pièce du patch) : s
   it("deux lignes remplacées mot pour mot (54, 921), aucune insertion ; 423 et 450 hors du patch", () => {
     expect(AB.map((b) => b.n)).toEqual([54, 921]);
     for (const b of AB) {
-      expect(GATE[b.n - 1] === b.vorher || GATE[b.n - 1] === b.nachher, `ligne ${b.n}`).toBe(true);
+      expect(GATE[b.n - 1] === b.vorher, `ligne ${b.n} : l'« avant » sur la base d'hier`).toBe(true);
       expect(b.nachher.includes("\n")).toBe(false);
     }
     expect(gesetzt.length).toBe(GATE.length);
+    // posé : le fichier vivant est EXACTEMENT la copie posée ici (aux octets près) ; pas posé : la base elle-même
+    expect(STAND.dateien.gate.live === (STAND.zustand === "gesetzt" ? gesetzt.join("\n") : GATE.join("\n")), `AuthGate.jsx « ${STAND.zustand} »`).toBe(true);
     expect(ab(54).nachher.startsWith(ab(54).vorher + " import { alleEntwuerfeLoeschen } from \"./modules/tagesbericht/entwurfAblage.js\";")).toBe(true);
     expect(ab(921).nachher).toBe(ab(921).vorher.replace("kontoWerteVergessen(); kopfBasisVergessen();", "kontoWerteVergessen(); kopfBasisVergessen(); " + PURGE));
     expect(ab(921).vorher.startsWith("    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();")).toBe(true);
