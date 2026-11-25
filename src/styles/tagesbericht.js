@@ -172,6 +172,9 @@ ${STATUS_SEL}{--tb-st-fl:color-mix(in oklab,var(--tb-st) ${TB_FL_HELL}%,var(--fl
 .tb-reiter>button,button.tb-reiter{display:inline-flex;align-items:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:600;line-height:1.3;cursor:pointer;transition:color var(--tr-fix),border-color var(--tr-fix)}
 .tb-reiter>button:hover,button.tb-reiter:hover{color:var(--tinte)}
 .tb-reiter>button.tb-reiter-aktiv,.tb-reiter-aktiv,.tb-reiter>button[aria-selected=true]{color:var(--tinte);border-bottom-color:var(--akzent)}
+/* banc 390 : button.tb-reiter (0,1,1) battait .tb-reiter-aktiv (0,1,0) — les onglets du Team et de « Mein Tagesbericht »
+   sont des button.tb-reiter sous .tb-werkzeug (pas sous .tb-reiter) ; l'actif se marque ici à (0,2,1) */
+button.tb-reiter.tb-reiter-aktiv,button.tb-reiter[aria-selected=true]{color:var(--tinte);border-bottom-color:var(--akzent)}
 
 /* La barre d'outils et les boutons */
 .tb-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}

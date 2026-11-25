@@ -70,3 +70,26 @@ describe("① la barre de période du Team au téléphone", () => {
     expect(w(periode, "flex")).toBe("1 1 10rem");
   });
 });
+
+describe("② l'onglet actif est marqué", () => {
+  const WERKZEUG = el("div", ["tb-werkzeug"], { role: "tablist" });
+  for (const { thema, design, n } of FAELLE) {
+    it(`[${n}] button.tb-reiter.tb-reiter-aktiv (aria-selected) : encre et trait d'accent, à 390 et 1500`, () => {
+      for (const breite of [390, 1500]) {
+        const aktiv = R.rechnen(PILE(thema, design, WERKZEUG, el("button", ["tb-reiter", "tb-reiter-aktiv"], { role: "tab", "aria-selected": "true" })), { breite, thema });
+        expect(w(aktiv, "color"), "@" + breite).toBe("var(--tinte)");
+        expect(w(aktiv, "border-bottom-color"), "@" + breite).toBe("var(--akzent)");
+        // le trait ne perd pas contre le raccourci border-bottom (2px solid transparent) de button.tb-reiter
+        const trait = aktiv.get("border-bottom-color"), raccourci = aktiv.get("border-bottom");
+        expect(vor(trait.sel, raccourci.sel) > 0 || (vor(trait.sel, raccourci.sel) === 0 && trait.ordre > raccourci.ordre), trait.sel + " / " + raccourci.sel).toBe(true);
+        // sans la classe, aria-selected seul suffit aussi
+        const nurAria = R.rechnen(PILE(thema, design, WERKZEUG, el("button", ["tb-reiter"], { role: "tab", "aria-selected": "true" })), { breite, thema });
+        expect(w(nurAria, "color")).toBe("var(--tinte)");
+        expect(w(nurAria, "border-bottom-color")).toBe("var(--akzent)");
+        // un onglet inactif reste en retrait
+        const ruhig = R.rechnen(PILE(thema, design, WERKZEUG, el("button", ["tb-reiter"], { role: "tab", "aria-selected": "false" })), { breite, thema });
+        expect(w(ruhig, "color")).toBe("var(--tx-muted)");
+      }
+    });
+  }
+});
