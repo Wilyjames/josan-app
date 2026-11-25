@@ -1842,6 +1842,16 @@
    "fiche": "docs/schalter/tagesbericht-aufbewahrung-loeschen.md",
    "migration": "20261125110000_tagesbericht_aufbewahrung.sql",
    "bemerkung": "25.11 (Tagesbericht A+1c, relecture TB.2 de 34f37f969b : une clé propre pour la purge réelle) : lue SEULE par l appel RÉEL de tagesbericht_aufbewahrung_purgen (p_ausfuehren => true, service_role ; 20261125110000) ; le probelauf (défaut) n en a pas besoin. tagesbericht:datenschutz et tagesbericht:modul ne l arment pas. Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien effacé, aucun protocole. Valeur À LA POSE : \"aus\" (écrite par M8 ; cette ligne passe alors à \"aus\" dans le même train ; null jusque-là = état d une base neuve). Allumée \"an\" par M8 SEUL, après que M8.ersatz-m3 a relu le compte AVANT / APRÈS sur staging, le temps du lauf. Risque connu, accepté : tagesbericht_import (20261124220000, inchangée) peut recréer après une purge des jours déjà échus (sans effet avant 2030 ; garde éventuelle par sa propre migration). Retour : valeur \"aus\" par UPDATE, jamais un retrait de la clé ; ce qui a été purgé ne revient pas."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:lernen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-lernen.md",
+   "migration": "20261125230000_tagesbericht_lernen.sql",
+   "bemerkung": "25.11 (Tagesbericht G3 Lernen, concept v7 §4 G, axe T6 ; fenêtre M3-2) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_lernen_lesen, tagesbericht_lernen_annehmen, tagesbericht_lernen_ablehnen (tagesbericht_lernen_konto, 20261125230000) et par le client (schalter.js tagesberichtLernenAn : onglet Vorschläge de Tagesberichte Team). Absente (null) = AUS : 42501, rien lu ni écrit, l onglet d hier. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M3 / M8.ersatz-m3 et la mention de la finalité dans l information Art. 13 (T6 §6). Retour : valeur \"aus\" par UPDATE ; les décisions et les tâches acceptées restent."
   }
  ]
 }

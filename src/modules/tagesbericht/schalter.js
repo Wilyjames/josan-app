@@ -25,6 +25,10 @@
 //  A+2 (fiche TB.2 FICHE 2, Datenschutz) — clé propre `tagesbericht:datenschutz`, EN PLUS de la clé du module :
 //  Datenschutzhinweis (Art. 13), « Meine Daten » (Art. 15/20), « Schwärzen » (Art. 17). Aucun droit neuf, aucune vue
 //  neuve, aucun menu : les écrans d'hier se montrent tels quels tant que `tagesberichtDatenschutzAn()` est faux.
+//
+//  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
+//  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; la GF seule décide, jugé par le serveur). Aucun droit
+//  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -64,6 +68,16 @@ export const DATENSCHUTZ_SCHALTER = "tagesbericht:datenschutz";
  *  (`tagesbericht:modul` ET `tagesbericht:datenschutz`) ; sans carte, carte illisible ou lecteur en panne : faux. */
 export function tagesberichtDatenschutzAn() {
   try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
+}
+
+/** G3 (Lernen, concept v7 §4 G) : la clé propre `tagesbericht:lernen` (fiche docs/schalter/tagesbericht-lernen.md). */
+export const LERNEN_SCHALTER = "tagesbericht:lernen";
+
+/** G3 : l'onglet « Vorschläge » de « Tagesberichte · Team » (propositions de tâches fixes, GF seule pour décider)
+ *  est-il allumé ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:lernen`) ; sans carte, carte
+ *  illisible ou lecteur en panne : faux. Aucune vue neuve, aucun menu, aucun droit : l'écran d'hier sinon. */
+export function tagesberichtLernenAn() {
+  try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

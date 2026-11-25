@@ -22,6 +22,9 @@
 //     tb-geschwaerzt sont au contrat §4 et déclarées ; texte, liens, « Schwärzen » et « — geschwärzt — » tiennent
 //     4,5:1 clair ET sombre ; « Verstanden », « Schwärzen », « Als Datei herunterladen », « Verlauf schwärzen » et
 //     les liens font 44 px (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §18 avant §17.
+//   ⑨ G3, Lernen (§21) : les classes tb-lernen-* sont au contrat §4 et déclarées ; texte, preuve et titres de fonction
+//     tiennent 4,5:1 clair ET sombre ; « Als Thema übernehmen », « Ablehnen », « Übernehmen », « Abbrechen » font 44 px
+//     (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §21 avant §17, qui reste la dernière.
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -778,6 +781,62 @@ describe("⑧ A+2 : Datenschutz (§18) — la carte Art. 13, « Meine Daten », 
     expect(wert(".tb-datenschutz", "max-width")).toBe("100%");
     for (const k of [".tb-datenschutz-kopf", ".tb-datenschutz-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
     const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 18 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
+  });
+});
+
+describe("⑨ G3 : Lernen (§21) — les propositions de tâches fixes, par fonction", () => {
+  const LERNEN = ["tb-lernen", "tb-lernen-kopf", "tb-lernen-meta", "tb-lernen-gruppe", "tb-lernen-gruppe-titel", "tb-lernen-liste",
+    "tb-lernen-vorschlag", "tb-lernen-text", "tb-lernen-form", "tb-lernen-aktion"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(LERNEN.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-lernen")).sort()).toEqual([...LERNEN].sort());
+    expect(LERNEN.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 21 est posée avant 17, qui reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 21 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/\.tb-lernen/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] le texte proposé, la preuve, l'en-tête et le titre de fonction se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)";
+      const paires = [
+        ["lernen-text", wert(".tb-lernen-text", "color"), wert(".tb-lernen-vorschlag", "background")],
+        ["lernen-meta (carte)", wert(".tb-lernen-meta", "color"), wert(".tb-lernen-vorschlag", "background")],
+        ["lernen-meta (surface)", wert(".tb-lernen-meta", "color"), F],
+        ["lernen-kopf h3", wert(".tb-lernen-kopf>h3", "color"), F],
+        ["lernen-gruppe-titel", wert(".tb-lernen-gruppe-titel", "color"), F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("les gestes font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        const m = R.rechnen(PILE("hell", el("section", "tb-lernen"), el("ul", "tb-lernen-liste"), el("li", "tb-lernen-vorschlag"), el("div", "tb-lernen-aktion"), el("button", k)), { breite });
+        expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+        expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+        const f = R.rechnen(PILE("hell", el("li", "tb-lernen-vorschlag"), el("div", "tb-lernen-form"), el("div", "tb-lernen-aktion"), el("button", k)), { breite });
+        expect(f.get("min-height").wert, "form " + k + " @" + breite).toBe("var(--tap)");
+      }
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe", () => {
+    for (const k of [".tb-lernen", ".tb-lernen-kopf", ".tb-lernen-gruppe", ".tb-lernen-liste", ".tb-lernen-vorschlag", ".tb-lernen-form", ".tb-lernen-aktion"]) {
+      expect(wert(k, "min-width"), k).toBe("0");
+    }
+    for (const k of [".tb-lernen-text", ".tb-lernen-meta", ".tb-lernen-gruppe-titel", ".tb-lernen-kopf>h3"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    expect(wert(".tb-lernen-aktion", "flex-wrap")).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 21 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
   });
