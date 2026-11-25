@@ -24,6 +24,15 @@
 //    useLernen(von, bis, { an })  → { quellen, entscheide, laedt, fehler, neuLaden, annehmen(args), ablehnen(args), laeuft }   (G3)
 //      `an` faux (clé tagesbericht:lernen AUS) : AUCUNE requête. Les deux gestes ne lèvent jamais ; après un accepté,
 //      les décisions, le référentiel et les sources sont relus (la tâche neuve apparaît au Stamm).
+//  D2 (étape D, clé tagesbericht:vertretung — contrat D1 à confirmer, voir repository.js) :
+//    useVertretung(von, bis, { an })      → { vertretung, laedt, fehler, neuLaden }        (soi)
+//    useVertretungsplan(von, bis, { an }) → { plan, laedt, fehler, neuLaden }              (leitung)
+//    useFensterSchreiben()  → { schreiben({ fenster, version }), laeuft, fehler }
+//    useKannNicht()         → { kannNicht({ funktion_id, datum }), laeuft, fehler }
+//    useRang()              → { rangSetzen(zuordnung, rang), geteiltSetzen(funktion, geteilt), laeuft, fehler }
+//      `an` faux (tagesberichtVertretungAn() faux) : AUCUNE requête, une clé de cache à part. Les écritures ne lèvent
+//      jamais (la donnée ou { fehler, code }) ; après un accepté ET après un 40001, la Vertretung, le plan et le
+//      rapport sont relus (un rang ou la case « geteilt » : tout le module) ; un 22023/42501 ne relit rien.
 //
 //  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.
 //  `speichern` et `schreiben` ne lèvent jamais : ils rendent la donnée du serveur, ou `{ fehler, code }`.
@@ -36,7 +45,7 @@
 import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { tagesberichtRepository, lernenRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
+import { tagesberichtRepository, lernenRepository, vertretungRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
 
 /** La racine de toutes les clés du module. */
 export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
@@ -48,6 +57,9 @@ export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
 export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
 export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
 export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
+/** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période. */
+export const vertretungSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretung", von || "", bis || ""] : ["tagesbericht", "vertretung", "aus"]);
+export const vertretungsplanSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretungsplan", von || "", bis || ""] : ["tagesbericht", "vertretungsplan", "aus"]);
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -248,4 +260,72 @@ export function useLernen(von, bis, { an = true } = {}) {
     neuLaden: () => Promise.all([qQuellen.refetch(), qEntscheide.refetch()]),
     annehmen, ablehnen, laeuft: mAn.isPending || mAb.isPending,
   };
+}
+
+// ---- D2 · Vertretung (clé tagesbericht:vertretung) ----
+
+/** Relire ce que l'étape D montre : ma Vertretung, le plan, et le rapport (le serveur y calcule vertretung_aktiv). */
+export function vertretungNeuLaden(client = queryClient) {
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "vertretung"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "vertretungsplan"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
+  ]).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+}
+
+/** Mes jours « zu vertreten », mes fenêtres, mes « Kann nicht » (soi). `an` faux : rien n'est demandé. */
+export function useVertretung(von, bis, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: vertretungSchluessel(von, bis, !!an),
+    queryFn: lesenOderWerfen(() => vertretungRepository.lesen({ von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { vertretung: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Le Vertretungsplan (leitung). `an` faux : rien n'est demandé. */
+export function useVertretungsplan(von, bis, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: vertretungsplanSchluessel(von, bis, !!an),
+    queryFn: lesenOderWerfen(() => vertretungRepository.planLesen({ von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { plan: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Une écriture de l'étape D : relit après un accepté et après un 40001 ; ne lève jamais. */
+function useVertretungSchreiben(fn, neu = () => vertretungNeuLaden()) {
+  const m = useMutation({
+    mutationFn: (args) => lesenOderWerfen(() => fn(args))(),
+    onSuccess: neu,
+    onError: (e) => (e && e.code === KONFLIKT_CODE ? neu() : undefined),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const los = useCallback((args) => mutateAsync(args).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { los, laeuft: m.isPending, fehler: fehlerVon(m.error) };
+}
+
+/** « Ich bin abwesend » (ou la leitung pour quiconque) : poser, déplacer, archiver une fenêtre. */
+export function useFensterSchreiben() {
+  const { los, laeuft, fehler } = useVertretungSchreiben((args) => vertretungRepository.fensterSchreiben(args || {}));
+  return { schreiben: los, laeuft, fehler };
+}
+
+/** « Kann nicht vertreten » (sans motif). */
+export function useKannNicht() {
+  const { los, laeuft, fehler } = useVertretungSchreiben((args) => vertretungRepository.kannNicht(args || {}));
+  return { kannNicht: los, laeuft, fehler };
+}
+
+/** Le rang d'un remplaçant, la case « geteilte Funktion » (référentiel, leitung) : tout le module est relu. */
+export function useRang() {
+  const alles = () => tagesberichtNeuLaden({ alles: true });
+  const r = useVertretungSchreiben(({ zuordnung, rang } = {}) => vertretungRepository.rangSetzen(zuordnung, rang), alles);
+  const g = useVertretungSchreiben(({ funktion, geteilt } = {}) => vertretungRepository.geteiltSetzen(funktion, geteilt), alles);
+  const rangLos = r.los, geteiltLos = g.los;
+  const rangSetzen = useCallback((zuordnung, rang) => rangLos({ zuordnung, rang }), [rangLos]);
+  const geteiltSetzen = useCallback((funktion, geteilt) => geteiltLos({ funktion, geteilt }), [geteiltLos]);
+  return { rangSetzen, geteiltSetzen, laeuft: r.laeuft || g.laeuft, fehler: r.fehler || g.fehler };
 }

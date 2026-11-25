@@ -47,6 +47,27 @@
 //      tout ; les profil_id ne servent qu'au calcul pur de lernen.js et n'en sortent jamais) ;
 //    · lesen() → { darf_entscheiden, entscheide } ; annehmen({ funktion_id, schluessel, titel, gueltig_ab }) ;
 //      ablehnen({ funktion_id, schluessel, grund }) — la GF seule décide (42501 sinon, Teamleiter compris).
+//  D2 (étape D « fonctions vivantes », clés tagesbericht:modul ET tagesbericht:vertretung ; l'une absente = 42501
+//  « Vertretungs-Funktionen sind ausgeschaltet ») — CONTRAT D1 À CONFIRMER : le serveur (D1, migration
+//  20261125200000) publie le sien dans docs/tagesbericht/VERTRAG-STUFE-A.md §D ; d'ici là, noms et formes sont ceux
+//  de l'axe T3 §4, chacun isolé dans UNE fonction d'adaptation ci-dessous (`vertretungRpc`), et la démo rend les
+//  mêmes formes et les mêmes refus (42501, 22023, 40001). Ce qui change à la confirmation : ces adaptateurs seuls.
+//    · vertretungLesen({ von, bis })  → Vertretung (soi ; ≤ 62 jours) :
+//        { von, bis, fenster:[Fenster], zu_vertreten:[{ funktion_id, datum, rang }], kann_nicht:[{ funktion_id, datum }],
+//          vertreter:[{ funktion_id, profil_id, rang }] }   // vertreter : qui remplace MES fonctions de titulaire
+//        NON-FUITE (T3 §2.6) : jamais un statut, une `quelle`, la fenêtre ni l'identité d'un titulaire ;
+//    · vertretungsplanLesen({ von, bis }) → Vertretungsplan (leitung ; ≤ 62 jours) :
+//        { von, bis, funktionen:[{ id, name, position, geteilt }], tage:[{ funktion_id, datum, traeger, art, rang,
+//          werktag, konflikt }], fenster:[Fenster & { profil_id, quelle }], raenge:[{ zuordnung_id, funktion_id,
+//          profil_id, rang, gueltig_ab, gueltig_bis }], kann_nicht:[{ funktion_id, datum, profil_id }] } ;
+//    · fensterSchreiben({ fenster:{ id, profil_id, von, bis, archiviert }, version }) → Fenster
+//        { id, profil_id, von, bis|null, version, archiviert } — soi (profil null) ; un autre : la leitung seule (42501) ;
+//        sans motif, future permise ; 22023 (dates, > 400 jours, chevauchement), 40001 (version) ;
+//    · kannNicht({ funktion_id, datum }) → { funktion_id, datum, kann_nicht:true } — le remplaçant appelé ce jour
+//        seulement (42501), aujourd'hui ou plus tard (22023) ; sans motif ; rejeu = la même réponse ;
+//    · rangSetzen(zuordnung, rang) / geteiltSetzen(funktion, geteilt) : une op de tagesbericht_stamm_schreiben
+//        (T3 §4 : op « zuordnung » + rang, op « funktion » + geteilt) bâtie sur la ligne du Stamm, tout le reste
+//        inchangé → { angewendet: 1 } ; 22023 « Rang schon vergeben », « Zwei Hauptverantwortliche … ».
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -317,6 +338,82 @@ export const lernenRepository = Object.freeze({
       }, { schreibt: true });
     }
     return aufruf(ENTSCHEID_NICHT, (supabase) => supabase.rpc("tagesbericht_lernen_ablehnen", args));
+  },
+});
+
+// ---- D2 · Vertretung (contrat D1 à confirmer) ----
+const VERTRETUNG_NICHT = "Vertretung konnte nicht geladen werden.";
+const PLAN_NICHT = "Vertretungsplan konnte nicht geladen werden.";
+
+/** Les RPC de l'étape D, telles que l'axe T3 les nomme (contrat D1 à confirmer). Le banc les compare à la
+ *  migration de D1 (20261125200000) dès qu'elle est dans l'arbre. */
+export const VERTRETUNG_RPC = Object.freeze(["tagesbericht_fenster_schreiben", "tagesbericht_kann_nicht", "tagesbericht_vertretung_lesen", "tagesbericht_vertretungsplan"]);
+
+const datumOderNull = (v) => (v == null || String(v).trim() === "" ? null : String(v).trim().slice(0, 10));
+const zahlOderNull = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+
+/** La fenêtre envoyée : seulement les champs du contrat — AUCUN motif (un champ glissé n'est jamais transmis). */
+export function fensterNutzlast(fenster) {
+  const f = fenster && typeof fenster === "object" ? fenster : {};
+  return { id: f.id || null, profil_id: f.profil_id || null, von: datumOderNull(f.von), bis: datumOderNull(f.bis), archiviert: f.archiviert === true };
+}
+
+/** L'op du référentiel qui pose le rang d'une affectation `vertretung` : la ligne du Stamm telle quelle, + rang.
+ *  (contrat D1 à confirmer : T3 §4, op « zuordnung » + rang ; rang null = sans rang) */
+export function rangOp(zuordnung, rang) {
+  const z = zuordnung && typeof zuordnung === "object" ? zuordnung : {};
+  return { art: "zuordnung", id: z.id, profil_id: z.profil_id, funktion_id: z.funktion_id, rolle: z.rolle ?? z.art,
+    gueltig_ab: z.gueltig_ab, gueltig_bis: datumOderNull(z.gueltig_bis), archiviert: z.archiviert === true, rang: zahlOderNull(rang) };
+}
+
+/** L'op du référentiel qui pose la case « geteilte Funktion » (Q6) : la ligne du Stamm telle quelle, + geteilt.
+ *  (contrat D1 à confirmer : T3 §4 / concept §0 Q6, op « funktion » + geteilt) */
+export function geteiltOp(funktion, geteilt) {
+  const f = funktion && typeof funktion === "object" ? funktion : {};
+  return { art: "funktion", id: f.id, name: f.name, position: f.position ?? 0, archiviert: f.archiviert === true, geteilt: geteilt === true };
+}
+
+/** LES ADAPTATEURS : un par RPC de D1, le seul endroit où son nom et ses paramètres sont écrits (contrat D1 à confirmer).
+ *  Les noms restent EN LITTÉRAL (relevés de la maison). */
+const vertretungRpc = Object.freeze({
+  lesen: (supabase, { von, bis }) => supabase.rpc("tagesbericht_vertretung_lesen", { p_von: von ?? null, p_bis: bis ?? null }),
+  plan: (supabase, { von, bis }) => supabase.rpc("tagesbericht_vertretungsplan", { p_von: von ?? null, p_bis: bis ?? null }),
+  fenster: (supabase, { p_fenster, p_version }) => supabase.rpc("tagesbericht_fenster_schreiben", { p_fenster, p_version }),
+  kannNicht: (supabase, { p_funktion_id, p_datum }) => supabase.rpc("tagesbericht_kann_nicht", { p_funktion_id, p_datum }),
+});
+
+/** D2 · la porte de l'étape D. Mêmes règles que le reste de la porte : la forme du serveur, ou `{ fehler, code }`. */
+export const vertretungRepository = Object.freeze({
+  /** Mes jours « Funktion zu vertreten », mes fenêtres, mes « Kann nicht », qui remplace mes fonctions. → Vertretung */
+  lesen({ von, bis } = {}) {
+    if (demoAktiv()) return demo(() => demoTagesbericht().vertretungLesen({ von, bis }));
+    return aufruf(VERTRETUNG_NICHT, (supabase) => vertretungRpc.lesen(supabase, { von, bis }));
+  },
+  /** Le Vertretungsplan de la leitung : porteur de chaque fonction chaque jour, fenêtres, rangs. → Vertretungsplan */
+  planLesen({ von, bis } = {}) {
+    if (demoAktiv()) return demo(() => demoTagesbericht().vertretungsplan({ von, bis }));
+    return aufruf(PLAN_NICHT, (supabase) => vertretungRpc.plan(supabase, { von, bis }));
+  },
+  /** Poser, déplacer ou archiver une fenêtre d'absence (« Ich bin abwesend » ; la leitung pour quiconque). → Fenster */
+  fensterSchreiben({ fenster, version = null } = {}) {
+    const p_fenster = fensterNutzlast(fenster);
+    const p_version = zahlOderNull(version);
+    if (demoAktiv()) return demo(() => demoTagesbericht().fensterSchreiben({ fenster: p_fenster, version: p_version }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => vertretungRpc.fenster(supabase, { p_fenster, p_version }));
+  },
+  /** « Kann nicht vertreten » : la fonction passe au rang suivant ce jour-là, sans motif. → { funktion_id, datum, kann_nicht } */
+  kannNicht({ funktion_id, datum } = {}) {
+    const args = { p_funktion_id: funktion_id == null || funktion_id === "" ? null : String(funktion_id), p_datum: datumOderNull(datum) };
+    if (demoAktiv()) return demo(() => demoTagesbericht().kannNicht({ funktion_id: args.p_funktion_id, datum: args.p_datum }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => vertretungRpc.kannNicht(supabase, args));
+  },
+  /** Le rang (1, 2, 3… ; null = sans rang) d'une affectation `vertretung` du Stamm. → { angewendet: 1 } */
+  rangSetzen(zuordnung, rang) {
+    return tagesberichtRepository.stammSchreiben([rangOp(zuordnung, rang)]);
+  },
+  /** La case « geteilte Funktion » (deux titulaires en même temps, Q6). → { angewendet: 1 } */
+  geteiltSetzen(funktion, geteilt) {
+    return tagesberichtRepository.stammSchreiben([geteiltOp(funktion, geteilt)]);
   },
 });
 

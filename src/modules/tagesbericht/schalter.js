@@ -33,6 +33,10 @@
 //  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
 //  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; la GF seule décide, jugé par le serveur). Aucun droit
 //  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
+//  D2 (étape D « fonctions vivantes », concept v7 §4 D, axe T3) — clé propre `tagesbericht:vertretung`, EN PLUS de
+//  la clé du module : fenêtre d'absence, rangs des remplaçants, « Kann nicht vertreten », Vertretungsplan. Aucun
+//  droit neuf, aucune vue neuve, aucun menu, aucune repeinte de la coque : tant que `tagesberichtVertretungAn()` est
+//  faux, rien ne change (aucune requête D, les écrans d'hier tels quels). Les écrans viennent en D3.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -91,6 +95,15 @@ export const LERNEN_SCHALTER = "tagesbericht:lernen";
  *  illisible ou lecteur en panne : faux. Aucune vue neuve, aucun menu, aucun droit : l'écran d'hier sinon. */
 export function tagesberichtLernenAn() {
   try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
+}
+
+/** D2 : la clé propre de l'étape D (fiche docs/schalter/tagesbericht-vertretung.md, posée avec D1). */
+export const VERTRETUNG_SCHALTER = "tagesbericht:vertretung";
+
+/** D2 : fenêtre d'absence, rangs, « Kann nicht vertreten » et Vertretungsplan sont-ils allumés ? Il faut les DEUX clés
+ *  (`tagesbericht:modul` ET `tagesbericht:vertretung`) ; sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtVertretungAn() {
+  try { return tagesberichtAn() && schalterAn(VERTRETUNG_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

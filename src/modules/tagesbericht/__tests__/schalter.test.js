@@ -18,6 +18,8 @@
 //     carte illisible ; la clé n'ajoute ni vue, ni menu, ni repeinte de la coque (client seul).
 //  ⑩ A+2 (fiche TB.2 FICHE 2) : tagesberichtDatenschutzAn() = module ET tagesbericht:datenschutz ; faux sans module,
 //     sans clé, autre valeur, carte illisible ; la clé propre n'ouvre ni menu ni vue (le menu d'hier, LE MÊME objet).
+//  ⑫ D2 (étape D) : tagesberichtVertretungAn() = module ET tagesbericht:vertretung ; mêmes refus ; la clé propre
+//     n'ouvre ni menu, ni vue, ni repeinte (tagesberichtSchalterStand inchangé).
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -38,7 +40,7 @@ import {
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
   tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
-  tagesberichtSchnellAn, SCHNELL_SCHALTER,
+  tagesberichtSchnellAn, SCHNELL_SCHALTER, tagesberichtVertretungAn, VERTRETUNG_SCHALTER,
 } from "../schalter.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -411,5 +413,43 @@ describe("⑪ F1 : tagesberichtSchnellAn — les DEUX clés, sinon faux ; client
     expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
     expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
     expect(tagesberichtSchalterStand()).toBe(stand);
+  });
+});
+
+describe("⑫ D2 : tagesberichtVertretungAn — les DEUX clés, sinon faux", () => {
+  it("la clé propre est « tagesbericht:vertretung »", () => {
+    expect(VERTRETUNG_SCHALTER).toBe("tagesbericht:vertretung");
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [VERTRETUNG_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module, clé à une autre valeur", { [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "ein" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [VERTRETUNG_SCHALTER]: "an" }],
+    ["module et la clé d'une AUTRE étape (datenschutz)", { [TAGESBERICHT_SCHALTER]: "an", [DATENSCHUTZ_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtVertretungAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtVertretungAn()).not.toThrow();
+    expect(tagesberichtVertretungAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai — et la clé propre n'ajoute ni vue, ni entrée de menu, ni repeinte", () => {
+    karte({ ...AN, [VERTRETUNG_SCHALTER]: "an" });
+    expect(tagesberichtVertretungAn()).toBe(true);
+    const menu = ansichtenVon(PROFIL);
+    const mit = tagesberichtMenue(menu, PROFIL, BEIDE);
+    const nav = tagesberichtNav(NAV, mit, "i");
+    const stand = tagesberichtSchalterStand();
+    karte(AN);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
+    expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+    expect(tagesberichtSchalterStand()).toBe(stand);
+    // AUS : le menu d'hier, LE MÊME objet
+    karte({});
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toBe(menu);
   });
 });
