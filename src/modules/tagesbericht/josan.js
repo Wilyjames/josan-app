@@ -52,13 +52,24 @@ export const PAIE_WURZELN = Object.freeze([
   // r4 (k97p R1) : pluriels et dérivés à Umlaut, abréviations, et « zeitkonto » seul (demande M3).
   // « gehält », pas « gehalt » au pluriel : « Gehälter » ; « löhn » : « Löhne » (« Söhne » n'y est pas).
   "löhn", "gehält", "abwesend", "überstd", "ueberstd", "ü-stunden", "ue-stunden", "zeitkonto",
+  // r5 (CMP-PAIE M3 §4) : variantes ae/oe/ue des mots de R1, singulier, temps, paie hors liste, ß et Umlaut.
+  "loehn", "gehaelt",
+  "überstunde", "ueberstunde", "uberstunde",
+  "zeiterfass", "stundennachweis", "mehrarbeit", "zeitausgleich",
+  "zuschlag", "zuschläg", "zuschlaeg", "spesen", "minijob",
+  "vorschüss", "vorschuess", "vorschuß",
+  "fehltag", "pfändung", "pfaendung",
+  "stundenkonto", "zeitguthaben", "gleitzeit", "arbeitszeit", "kurzarbeit", "elternzeit", "mutterschutz",
+  "weihnachtsgeld", "sonderzahlung", "verdienst", "sv-nummer", "steuerklasse", "personalakte", "stempeluhr",
 ]);
 /** Mots de paie cherchés comme MOT ENTIER (limites Unicode) : ils sont trop courts pour une racine
  *  (« Nettogewicht » ne parle pas de paie). */
-export const PAIE_WOERTER = Object.freeze(["netto", "brutto"]);
+export const PAIE_WOERTER = Object.freeze(["netto", "brutto",
+  // r5 (M3 §4) : abréviations d'Überstunden, en MOT ENTIER — pas en racine (« Gerüstdach », « Überstand »).
+  "üstd", "ü-std", "uestd", "ue-std", "überst", "ueberst"]);
 /** EXCEPTIONS NOMMÉES : ces mots contiennent une racine sans parler de paie. Elles sont retirées du titre AVANT
  *  la recherche — le reste du titre est toujours lu (« Krankenhausfahrt, danach Krankmeldung » reste écarté). */
-export const PAIE_AUSNAHMEN = Object.freeze(["krankenhaus"]);
+export const PAIE_AUSNAHMEN = Object.freeze(["krankenhaus", "zuschlagstoff"]);
 // \b de JS ne connaît pas « ü » : limites de mot Unicode.
 const VOR = "(?<![\\p{L}\\p{N}])", NACH = "(?![\\p{L}\\p{N}])";
 const WURZEL_RE = new RegExp("(?:" + PAIE_WURZELN.join("|") + ")", "iu");
@@ -66,12 +77,14 @@ const WORT_RE = new RegExp(VOR + "(?:" + PAIE_WOERTER.join("|") + ")" + NACH, "i
 /** « AU » (Arbeitsunfähigkeit, « AU-Bescheinigung ») : en MAJUSCULES et comme mot — « au » dans « Bauabschnitt »
  *  ou « Aufräumen » n'en est pas un. Suivi d'un trait d'union, en casse libre (« Au-Schein ») ; « Bau-Abschnitt »
  *  reste dehors (limite de mot avant). */
-const AU_RE = new RegExp(VOR + "(?:AU" + NACH + "|[Aa][Uu]-)", "u");
+const AU_RE = new RegExp(VOR + "(?:AU" + NACH + "|[Aa][Uu]-|[Aa][Uu]\\s+[Ss]chein)", "u");
 const AUSNAHME_RE = new RegExp("(?:" + PAIE_AUSNAHMEN.join("|") + ")", "giu");
 
 const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
-/** Le titre lu par le filtre : en NFC (un « ö » décomposé, saisie macOS, vaut le « ö » des racines). */
-const titelNfc = (v) => txt(v).normalize("NFC");
+/** Caractères invisibles (césure conditionnelle, espaces et liants de largeur nulle, BOM) : retirés d'abord. */
+const UNSICHTBAR_RE = /[\u00AD\u200B-\u200D\u2060\uFEFF]/g;
+/** Le titre lu par le filtre : invisibles retirés, puis NFC (un « ö » décomposé, saisie macOS, vaut le « ö » des racines). */
+const titelNfc = (v) => txt(v == null ? v : String(v).replace(UNSICHTBAR_RE, "")).normalize("NFC");
 
 /** Un titre d'ordre nomme-t-il la paie ou une absence ? */
 export const nenntLohn = (titel) => {
@@ -123,7 +136,8 @@ export function josanVorschlaege(auftraege, { heute } = {}) {
   const gesehen = new Set();
   const zeile = (a, feld) => {
     const text = txt(a && a.titel);
-    if (!text || nenntLohn(text)) return null;
+    // le filtre lit le titre BRUT : txt() ferait d'un U+FEFF (\s en JS) une espace avant le retrait des invisibles
+    if (!text || nenntLohn(a.titel)) return null;
     const schluessel = feld + "|" + text.toLowerCase();
     if (gesehen.has(schluessel)) return null;
     gesehen.add(schluessel);

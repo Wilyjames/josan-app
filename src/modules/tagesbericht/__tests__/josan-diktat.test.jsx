@@ -144,6 +144,41 @@ describe("① josan.js : ce qui est proposé, et ce qui ne l'est jamais", () => 
     for (const t of ["Gehwege kehren", "Söhne von Kunde Meier anrufen", "Überstand am Dach messen", "Stundenplan Fahrer erstellen",
       "Bau-Abschnitt 2 prüfen", "Aufbau-Plan Halle 3", "Kontoauszug ablegen", "Anwesend: Baubesprechung", "Haltestelle anfahren"]) expect(nenntLohn(t), t).toBe(false);
   });
+  it("r5 · CMP-PAIE M3 §4 : toutes les fuites du verdict filtrées (MAJUSCULES, NFD, ae/oe/ue/ss, césure invisible) ; témoins proposables ; faux positifs acceptés", () => {
+    const FUITEN = [
+      // §2 · mots de la liste M3
+      "Zeiterfassung", "Stundennachweis", "Mehrarbeit", "Zeitausgleich", "Freizeitausgleich", "Zuschlag", "Spesen", "Minijob", "Überstunde",
+      "Zeiterfassungen", "Stundennachweise", "Mehrarbeitszeit", "Mehrarbeitszuschlag", "Zuschläge", "Nachtzuschlag", "Sonntagszuschlag", "Minijobber", "Minijobs",
+      // §2 · variantes directes des mots de R1
+      "Loehne", "LOEHNE", "Gehaelter", "GEHAELTER", "Ueberstunde", "Uberstunden", "Ü-Std.", "ÜStd", "Üstd.", "Überst.",
+      // §2 · ß et pluriel à Umlaut
+      "Vorschuß", "Vorschüsse",
+      // §2 · absence et temps, hors liste M3
+      "Fehltage", "Fehltag", "Stundenkonto", "Zeitguthaben", "Gleitzeit", "Arbeitszeit", "Kurzarbeit", "Elternzeit", "Mutterschutz", "Stempeluhr",
+      // §2 · paie, hors liste M3
+      "Pfändung", "SV-Nummer", "Weihnachtsgeld", "Sonderzahlung", "Verdienst", "Steuerklasse", "Personalakte",
+      // §2 · « Au Schein » sans trait d'union
+      "Au Schein", "Au Schein abholen",
+      // §2 · caractères invisibles (U+00AD, U+200B à U+200D, U+2060, U+FEFF)
+      "Ur\u00ADlaub", "Lo\u200Bhn", "Lo\u200Chn", "Lo\u200Dhn", "Lo\u2060hn", "Lo\uFEFFhn",
+      // §3 · décision M3 : restent filtrés
+      "Termin gehalten", "Termin eingehalten", "Abstand gehalten", "Krankenwagen", "Lohnhalle",
+    ];
+    const umschrift = (t) => t.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss");
+    // césure invisible (U+00AD) au milieu du dernier mot
+    const trenne = (t) => { const i = t.lastIndexOf(" ") + 1, m = i + Math.max(1, Math.floor((t.length - i) / 2)); return t.slice(0, m) + "\u00AD" + t.slice(m); };
+    const FORMEN = { roh: (t) => t, gross: (t) => t.toUpperCase(), nfd: (t) => t.normalize("NFD"), umschrift, trenne };
+    const durch = [];
+    for (const t of FUITEN) for (const [f, fn] of Object.entries(FORMEN)) if (!nenntLohn(fn(t))) durch.push(f + ": " + JSON.stringify(fn(t)));
+    expect(durch).toEqual([]);
+    const v = josanVorschlaege(FUITEN.map((titel, i) => ({ id: "r5-" + i, titel, stand: "offen" })), { heute: HEUTE });
+    expect(v.offen).toEqual([]);
+    // TÉMOINS (M3 §4) : voisins des nouvelles racines et des mots entiers — toujours proposables
+    for (const t of ["Gerüstdach montieren", "Gerüstdemontage", "Rüstdauer", "Zuschlagstoffe bestellen", "Überstand", "Pfand Paletten",
+      "Vorschub Fräse", "Ausgleichsmasse"]) expect(nenntLohn(t), t).toBe(false);
+    // FAUX POSITIFS ACCEPTÉS (M3 §4, doctrine §3) : écartés, c'est voulu
+    for (const t of ["Zuschlag erteilt", "Spesenfrei", "Arbeitszeitplan Kran", "Verdienstausfall", "Mutterschutzfrist"]) expect(nenntLohn(t), t).toBe(true);
+  });
   it("le soir à l'heure : msBisAbend dit combien d'attente jusqu'à 16 h (Berlin), 0 le soir", () => {
     expect(msBisAbend(NACHMITTAG)).toBe(60000);
     expect(msBisAbend(ABEND)).toBe(0);
