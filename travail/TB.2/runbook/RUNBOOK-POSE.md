@@ -1,7 +1,7 @@
 # Tagesbericht · RUNBOOK DE POSE (migrations 20261125200000 → 20261125340000)
 
 **Mis à jour 09:35Z par TB.2** (reprise de M3-1, ordre du propriétaire soxy ; M3 en limite d'usage jusqu'à 10:30Z). Changements depuis la version M3 de 08:03Z :
-- **md5 qui changent** : 240000 E **12dc455304a6** (était 30f836685707 ; garde K14, inverse inchangé) · 260000 G1 r2 t2 **55ef6fb44fc5** (était a4f121f720f9 ; inverse inchangé) · 270000 G2 r3 **0a3f81d6e943 / 2d6395818c41** (étaient 95bcf108c7d0 / 1df99dab9cd2) · 330000 A+2b r2 **7b6c77ee5684 / 326b7ea7e05a** (étaient 8f7a59f9c153 / 95b54b171eb2). 340000 G1 auskunft est nouvelle : **11ddf0b05c85 / 03822567be69**.
+- **md5 qui changent** : 240000 E **12dc455304a6** (était 30f836685707 ; garde K14, inverse inchangé) · 260000 G1 r2 t2 **55ef6fb44fc5** (était a4f121f720f9 ; inverse inchangé) · 270000 G2 r3 **0a3f81d6e943 / 2d6395818c41** (étaient 95bcf108c7d0 / 1df99dab9cd2) · 330000 A+2b r3 **d23eb8209a79 / 326b7ea7e05a** (r2 7b6c77ee5684 ; r1 8f7a59f9c153 / 95b54b171eb2). 340000 G1 auskunft est nouvelle : **11ddf0b05c85 / 03822567be69**.
 - Sections neuves **330000** (A+2b r2) et **340000** (G1 auskunft, numéro confirmé par M8.tb2, kvxt).
 - Ordre de pose fixé, table des croisements avec le DERNIER écrivain de chaque fonction, et une sonde de croisement à jouer en fin de train.
 - Sections neuves « Clients » (FIX9, FIX10, bits de repeinte) et « Non posable aujourd'hui ».
@@ -45,7 +45,7 @@ Ordre EXACT. Il suit les numéros ; les gardes P0001 l'imposent là où il compt
 | 9 | 300000 | E4 r1 | `20261125300000_tagesbericht_zielgespraech.sql` | c84245982f93 | bc4eee0206ee | ersatz/tb-e4-zielgespraech-r1 @dc850d28f4 | aucune |
 | 10 | 310000 | A+3 | `20261125310000_tagesbericht_dsgvo_etapes.sql` | b9758599b121 | af12f1e066c3 | tb2/int (5079861207) | **D1, B, E** |
 | 11 | 320000 | D4 r1b | `20261125320000_tagesbericht_uebergabe.sql` | 54c673115e4d | 78b1afbe92f8 | m3/tb-d4-uebergabe-r1b @c4935c3b9b | **D1, A+3** |
-| 12 | 330000 | A+2b r2 | `20261125330000_tagesbericht_hinweis_angaben.sql` | **7b6c77ee5684** | **326b7ea7e05a** | patchs `travail/TB.2/a2b-patches/0001-0005` (base e7448b1dd1 ; têtes locales 1732fc9f84 serveur, 03ead9c5b2 client) | aucune (100000 avant) |
+| 12 | 330000 | A+2b r2 | `20261125330000_tagesbericht_hinweis_angaben.sql` | **d23eb8209a79** | **326b7ea7e05a** | patchs `travail/TB.2/a2b-patches/0001-0005` (base e7448b1dd1 ; têtes locales 1732fc9f84 serveur, 03ead9c5b2 client) | aucune (100000 avant) |
 | 13 | 340000 | G1 auskunft | `20261125340000_tagesbericht_auftrag_auskunft.sql` | **11ddf0b05c85** | **03822567be69** | ersatz/tb-g1-auftrag-r2 @b60512939e | **D4, G1** |
 
 **Ne JAMAIS intégrer** m3/tb-d4-uebergabe-r1 @3f3826cd83 (committer non M3) ; seulement -r1b.
@@ -109,7 +109,8 @@ rollback;
 
 ## Ordre d'allumage des clés (après la pose ; jamais à la pose)
 Toutes les clés sont ABSENTES (null) à la pose. Une clé s'allume par `update public.app_config set value = value || '{"<clé>":"an"}'::jsonb where key = 'read_from';`, une à la fois, staging puis prod, après sa condition. Ordre :
-1. `tagesbericht:datenschutz` — après 330000 posée ET sonde `vollstaendig = true` (fiche 330000) ; recommandé AVANT les clés d'étape qui traitent des données de personnes (Art. 13 d'abord) — À CONFIRMER par M8.
+0. `tagesbericht:datenschutz_angaben` (client seul, A+2b r5, verdict TB.2 concept v7) — après 330000 posée et le client A+2b r5 déployé : l'éditeur des Angaben au Stamm (leitung) ; rien côté employés. La GF saisit alors les six Angaben.
+1. `tagesbericht:datenschutz` — après 330000 posée, `datenschutz_angaben` « an », saisie de la GF ET sonde `vollstaendig = true` (fiche 330000) ; recommandé AVANT les clés d'étape qui traitent des données de personnes (Art. 13 d'abord) — À CONFIRMER par M8.
 2. `tagesbericht:vertretung`, `tagesbericht:dialog`, `tagesbericht:ziele` — chacune après 310000 posée (A+3 les met dans l'Auskunft et la purge) et ses conditions (fiches).
 3. `tagesbericht:uebergabe` — après `vertretung` « an » (la RPC exige modul ET vertretung).
 4. `tagesbericht:zielgespraech` — après `ziele` « an » (exige modul ET ziele).
@@ -631,7 +632,7 @@ rollback;
 
 ## 330000 · A+2b r2 · Angaben du Datenschutzhinweis (Art. 13)
 - **(a) Prérequis** : **100000** posée (elle crée hinweis_fassung « select 1 », hinweis_lesen, hinweis_bestaetigen(int)) ; table `tabellen_klassen` (EXISTANTE : une ligne de classe « betrieb » y est écrite, pas de donnée de personne). Aucune garde P0001 : les RPC gardent par `to_regprocedure` (42501 si la base manque). Indépendante de 200000-320000 ; posée au rang 12, avant 340000 (kvxt). **Si 100000 est rejouée, rejouer 330000** (sinon Fassung = 1 et Hinweis d'avant r2).
-- **(b) Fichiers** : `supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql` **7b6c77ee5684** · `supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql` **326b7ea7e05a** (r2 ; r1 était 8f7a59f9c153 / 95b54b171eb2) — source : patchs `travail/TB.2/a2b-patches/0001-0005` (0001 + 0004 pour les fichiers SQL ; RENDU 1pad).
+- **(b) Fichiers** : `supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql` **d23eb8209a79** · `supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql` **326b7ea7e05a** (r2 ; r1 était 8f7a59f9c153 / 95b54b171eb2) — source : patchs `travail/TB.2/a2b-patches/0001-0005` (0001 + 0004 pour les fichiers SQL ; RENDU 1pad).
 - **(c) Objets** : table tagesbericht_hinweis_angaben (une ligne id = 1, RLS on, 0 policy, tout révoqué, service_role seul ; « Nie löschen ») ; colonne tagesbericht_personen.hinweis_textfassung ; fonctions neuves hinweis_angaben_json (service_role), hinweis_angaben_lesen, hinweis_angaben_schreiben (leitung seule ; PT409), hinweis_textfassung (service_role), hinweis_bestaetigen(int,int) (refuse un texte incomplet, 22023) ; corps remplacés hinweis_fassung, hinweis_lesen, hinweis_bestaetigen(int) (DERNIER écrivain des trois). Fassung effective = couple (fassung en base, `hinweis_textfassung()`).
 - **(d) Sonde en lecture seule** (staging puis prod, après la pose ; la sonde 6 se rejoue juste AVANT l'allumage) :
 ```sql
@@ -680,7 +681,7 @@ select public.tagesbericht_hinweis_angaben_json() ->> 'vollstaendig' as vollstae
 select (select c.value ->> 'tagesbericht:datenschutz' from public.app_config c where c.key = 'read_from') as cle;
 rollback;
 ```
-- **(e) Clé** : `tagesbericht:datenschutz` (existante, 100000). Les RPC des Angaben ne demandent QUE `tagesbericht:modul` : la GF remplit AVANT l'allumage. **Ordre d'allumage** : (1) pose 330000 ; (2) la GF saisit les six Angaben dans l'app ; (3) sonde `select public.tagesbericht_hinweis_angaben_json() ->> 'vollstaendig';` = **true** (en lecture seule ; ne jamais lire les champs) ; (4) seulement alors l'UPDATE `datenschutz` « an ». Sinon NE PAS allumer. Garde côté client et serveur en r2 (carte seulement si complète ; « Verstanden » refusé 22023 si incomplet), mais la sonde reste exigée. À acter : l'Administrator (leitung) peut écrire les Angaben (k682 constat 2 ; r2 : ligne « Unterschreiben muss die Geschäftsführung selbst … »). VERDICT r2 manquant (contre-vérification M8.ersatz-m3).
+- **(e) Clés** : `tagesbericht:datenschutz` (existante, 100000 : la carte et le Tor côté employés) et `tagesbericht:datenschutz_angaben` (NEUVE, client seul, A+2b r5, verdict TB.2 concept v7 : l'éditeur des Angaben au Stamm, leitung ; aucune migration ne la lit, aucune ligne ETAT-CIBLE.json ; fiche `docs/schalter/tagesbericht-datenschutz_angaben.md`). Les RPC des Angaben ne demandent QUE `tagesbericht:modul` : la GF remplit AVANT l'allumage de `datenschutz`. Clé `datenschutz_angaben` AUS = le Stamm d'hier au bit près. **Ordre d'allumage** : (1) pose 330000 (et client A+2b r5) ; (1 bis) UPDATE `datenschutz_angaben` « an » ; (2) la GF saisit les six Angaben dans l'app (Stamm) ; (3) sonde `select public.tagesbericht_hinweis_angaben_json() ->> 'vollstaendig';` = **true** (en lecture seule ; ne jamais lire les champs) ; (4) seulement alors l'UPDATE `datenschutz` « an ». Sinon NE PAS allumer. Garde côté client et serveur en r2 (carte seulement si complète ; « Verstanden » refusé 22023 si incomplet), mais la sonde reste exigée. À acter : l'Administrator (leitung) peut écrire les Angaben (k682 constat 2 ; r2 : ligne « Unterschreiben muss die Geschäftsführung selbst … »). VERDICT r2 manquant (contre-vérification M8.ersatz-m3).
 - **(f) Retour** : d'abord `update public.app_config set value = value || '{"tagesbericht:datenschutz":"aus"}'::jsonb where key = 'read_from';` — puis, seulement si nécessaire et APRÈS l'inverse de 340000, l'inverse : corps 100000 mot pour mot de hinweis_fassung, hinweis_lesen, hinweis_bestaetigen(int) ; les 5 fonctions neuves tombent ; table et colonne gardées avec leurs valeurs (relues au re-aller). Jamais de DELETE.
 - **(g) Reste AUS** : la carte du Hinweis chez chacun (sans `datenschutz` « an ») ; l'écran HinweisAngaben de la GF est visible avec le module seul (écart nommé k682 n° 7 : onglet Stamm de la GF).
 
