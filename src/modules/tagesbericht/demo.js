@@ -1560,8 +1560,9 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
       const ziele = fz.sort((a, b) => nachTyp(a.funktion_id, b.funktion_id) || nachTyp(a.id, b.id)).map((x) => {
         const k = klein(z, x.funktion_id);
         const mein = z.filter((r) => r.ziel_id === x.id);
+        // k97p cl36 (R1, miroir du serveur) : « zuletzt » ne cite qu'une case VISIBLE ; une case tue se tait ici aussi
         return { ziel_id: x.id, funktion_id: x.funktion_id, klein: k, n_bezuege: k ? null : mein.length,
-          letzte_hindernisse: k ? [] : mein.filter((r) => r.hindernis_art).sort((a, b) => nachTyp(b.datum, a.datum) || nachTyp(a.hindernis_art, b.hindernis_art)).slice(0, 3).map((r) => r.hindernis_art) };
+          letzte_hindernisse: k ? [] : mein.filter((r) => r.hindernis_art && !zelleKlein(z, r.funktion_id, r.hindernis_art)).sort((a, b) => nachTyp(b.datum, a.datum) || nachTyp(a.hindernis_art, b.hindernis_art)).slice(0, 3).map((r) => r.hindernis_art) };
       });
       const zellen = new Map();
       for (const r of z) if (r.hindernis_art) {
@@ -1578,17 +1579,20 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
         if (klein(z, f.id) && (!f.archiviert_am || z.some((r) => r.funktion_id === f.id))) tafel.push({ funktion_id: f.id, art: null, klein: true, n_tage: null, wiederkehrend: null });
       }
       tafel.sort((a, b) => nachTyp(a.funktion_id, b.funktion_id) || nachTyp(a.art || "", b.art || ""));
-      // R2 : un total d'équipe dont la part klein vient d'UNE seule personne est tu (null)
+      // R2 (k97p cl36, miroir du serveur) : un total d'équipe dont la part cachée vient d'UNE seule personne est compté
+      // SANS cette part, et l'Art est omise si ce compte vaut 0 (jamais une clé null)
       const kleinPersonen = (pred) => new Set(z.filter((r) => pred(r) && klein(z, r.funktion_id)).map((r) => r.profil)).size;
-      // la part cachée d'une Art : fonctions klein ET cases klein (correctif E) ; une seule personne derrière → total tu
+      // la part cachée d'une Art : fonctions klein ET cases klein (correctif E)
       const verstecktPersonen = (art) => new Set(z.filter((r) => r.hindernis_art === art && versteckt(z, r)).map((r) => r.profil)).size;
       const hindernis_tage = {};
       for (const art of Z_ART_KEYS) {
-        const n = new Set(z.filter((r) => r.hindernis_art === art).map((r) => r.datum)).size;
-        if (n) hindernis_tage[art] = verstecktPersonen(art) === 1 ? null : n;
+        const ohne = verstecktPersonen(art) === 1;
+        const n = new Set(z.filter((r) => r.hindernis_art === art && !(ohne && versteckt(z, r))).map((r) => r.datum)).size;
+        if (n) hindernis_tage[art] = n;
       }
       const mitZiel = (r) => !!r.ziel_id && fz.some((x) => x.id === r.ziel_id);
-      return { von, bis, ziele, tafel, team: { n_bezuege: kleinPersonen(mitZiel) === 1 ? null : z.filter(mitZiel).length, hindernis_tage } };
+      const ohneKlein = kleinPersonen(mitZiel) === 1;
+      return { von, bis, ziele, tafel, team: { n_bezuege: z.filter((r) => mitZiel(r) && !(ohneKlein && klein(z, r.funktion_id))).length, hindernis_tage } };
     }),
     hindernisAuszuege: ({ funktion, art, von, bis } = {}) => tor(() => {
       nurLeitung();

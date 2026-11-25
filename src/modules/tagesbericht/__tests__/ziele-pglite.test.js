@@ -86,6 +86,15 @@ const schalter = (werte) => q(`insert into public.app_config (key, value) values
   on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:ziele') || excluded.value`,
   [JSON.stringify(werte)]);
 const AN = { "tagesbericht:modul": "an", "tagesbericht:ziele": "an" };
+// k97p cl36 : une case tue ne se lit nulle part — « zuletzt » d'un Funktionsziel ne cite qu'une Art dont la case de sa
+// fonction est VISIBLE dans la Tafel ; le total d'équipe ne porte jamais de clé null, n_bezuege n'est jamais null
+function keinLeck(j) {
+  for (const z of j.ziele) for (const art of z.letzte_hindernisse) {
+    expect(j.tafel.some((c) => c.funktion_id === z.funktion_id && c.art === art && !c.klein), `${z.funktion_id} × ${art} : « zuletzt » d'une case tue`).toBe(true);
+  }
+  for (const [art, n] of Object.entries(j.team.hindernis_tage)) expect(n, art + " : clé null (existence d'une part cachée)").toEqual(expect.any(Number));
+  expect(j.team.n_bezuege, "n_bezuege d'équipe : jamais null").toEqual(expect.any(Number));
+}
 const RECHTE = "select permission, rolle::text r from public.role_permissions order by 1, 2";
 const schl = (x) => x.permission + "|" + x.r;
 const stand = () => q(`select 'z' t, to_jsonb(x)::text v from public.tagesbericht_ziele x
@@ -343,9 +352,10 @@ describe("Tagesbericht · E1 · Ziele", () => {
     expect(text).not.toContain(Z.carlEntw);
     // dispo : Bea + Carl ont écrit → comptes visibles ; liens : Bea 3 (09, 11, 13) + Carl 1 = 4 (le lien de Bea à son
     // Entwicklungsziel n'entre pas)
+    // correctif E bis (verdict k97p cl36, R1) : « zuletzt » ne cite que les Arten d'une case VISIBLE ; rueckmeldung (Bea
+    // seule) et extern (Carl seul) sont tues → rien
     const dispo = j.ziele.find((z) => z.ziel_id === Z.dispoQ4);
-    expect(dispo).toEqual({ ziel_id: Z.dispoQ4, funktion_id: "dispo", klein: false, n_bezuege: 4,
-      letzte_hindernisse: ["rueckmeldung", "extern", "rueckmeldung"] });
+    expect(dispo).toEqual({ ziel_id: Z.dispoQ4, funktion_id: "dispo", klein: false, n_bezuege: 4, letzte_hindernisse: [] });
     // abr : Carl seul a écrit → klein, compte retiré
     expect(j.ziele.find((z) => z.ziel_id === Z.abrQ4)).toEqual({ ziel_id: Z.abrQ4, funktion_id: "abr", klein: true, n_bezuege: null, letzte_hindernisse: [] });
     // Correctif E (seuil PAR CASE, verdict be-2b08 n° 1) : dispo × rueckmeldung (Bea seule, 09, 11, 13) et dispo × extern
@@ -356,14 +366,18 @@ describe("Tagesbericht · E1 · Ziele", () => {
     // R2 · une ligne klein pour CHAQUE fonction klein, avec ou sans Hindernis (abr : Carl seul, aucun Hindernis)
     expect(j.tafel.filter((c) => c.funktion_id === "abr")).toEqual([{ funktion_id: "abr", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
     // R2 · total − cases = 0 information : « technik » ne vient que de verw (Dora seule) → le total d'équipe le TAIT ;
-    // correctif E : extern (Carl seul) et rueckmeldung (Bea seule) n'ont qu'une personne dans leur part cachée → tus aussi
-    expect(j.team).toEqual({ n_bezuege: 4, hindernis_tage: { extern: null, rueckmeldung: null, technik: null } });
+    // correctif E : extern (Carl seul) et rueckmeldung (Bea seule) n'ont qu'une personne dans leur part cachée → tus aussi ;
+    // correctif E bis (k97p cl36, R2) : tu = compté SANS cette part, et l'Art omise si ce compte vaut 0 (aucune clé null)
+    expect(j.team).toEqual({ n_bezuege: 4, hindernis_tage: {} });
+    keinLeck(j);
     expect((await auszuege("gf", "dispo", "rueckmeldung")), "case d'un seul auteur : aucun extrait").toEqual({ klein: true, auszuege: [] });
     // témoin positif : Carl range son Hindernis du 12 en « rueckmeldung » → DEUX auteurs dans la case → rendue
     await bezug("carl", "2026-11-12", [{ thema_id: T.dispo, ziel_id: Z.dispoQ4, hindernis_art: "rueckmeldung" }]);
     const j2 = await jauge("gf");
     expect(j2.tafel.filter((c) => c.funktion_id === "dispo")).toEqual([{ funktion_id: "dispo", art: "rueckmeldung", klein: false, n_tage: 4, wiederkehrend: true }]);
-    expect(j2.team.hindernis_tage).toEqual({ rueckmeldung: 4, technik: null });
+    expect(j2.team.hindernis_tage).toEqual({ rueckmeldung: 4 });
+    expect(j2.ziele.find((z) => z.ziel_id === Z.dispoQ4).letzte_hindernisse, "case visible : « zuletzt » la cite").toEqual(["rueckmeldung", "rueckmeldung", "rueckmeldung"]);
+    keinLeck(j2);
     for (const [art, n] of Object.entries(j2.team.hindernis_tage)) {
       if (n == null) continue;
       const sichtbar = j2.tafel.filter((c) => c.art === art && !c.klein).reduce((a, c) => a + c.n_tage, 0);
@@ -396,6 +410,10 @@ describe("Tagesbericht · E1 · Ziele", () => {
     expect(a.klein).toBe(false);
     expect(a.auszuege.map((x) => x.datum)).toEqual(["2026-11-13", "2026-11-12", "2026-11-11", "2026-11-09"]);   // Bea + Carl (⑦)
     expect(Object.keys(a.auszuege[0]).sort()).toEqual(["datum", "text", "thema", "thema_id"]);
+    // k97p cl36 : la case visible (extraits rendus) est la seule que « zuletzt » cite
+    const j = await jauge("gf");
+    expect(j.ziele.find((z) => z.ziel_id === Z.dispoQ4).letzte_hindernisse).toEqual(["rueckmeldung", "rueckmeldung", "rueckmeldung"]);
+    keinLeck(j);
     for (const u of PERSONEN_UUIDS) expect(JSON.stringify(a)).not.toContain(u);
     expect(await auszuege("gf", "verw", "technik")).toEqual({ klein: true, auszuege: [] });
     expect(await code(auszuege("bea", "dispo", "rueckmeldung"))).toBe("42501");
@@ -411,9 +429,11 @@ describe("Tagesbericht · E1 · Ziele", () => {
       { thema_id: T.abr, erledigt: "Demo: LN geprüft" }] }, v);
     expect(await eintragRoh("carl", "2026-11-12", T.dispo)).toMatchObject({ zielbezug: null, hindernis_art: null, ziel_id: Z.dispoQ4 });
     const j = await jauge("gf");
-    // l'Art de Carl retombe : la case revient à Bea seule → tue (correctif E), et sa part cachée d'une personne → total tu
+    // l'Art de Carl retombe : la case revient à Bea seule → tue (correctif E), et sa part cachée d'une personne → hors total (k97p cl36)
     expect(j.tafel.filter((c) => c.funktion_id === "dispo"), "plus de case dispo").toEqual([]);
-    expect(j.team.hindernis_tage).toMatchObject({ rueckmeldung: null });
+    expect(j.team.hindernis_tage, "part cachée d'une personne : Art omise, jamais null").not.toHaveProperty("rueckmeldung");
+    expect(j.ziele.find((z) => z.ziel_id === Z.dispoQ4).letzte_hindernisse, "case retombée tue : « zuletzt » se tait").toEqual([]);
+    keinLeck(j);
     // Schwärzen (Art. 17, inchangé) du texte de Dora le 13.11 → son Art retombe aussi ; l'extrait n'est jamais vide
     await q("update public.app_config set value = value || '{\"tagesbericht:datenschutz\": \"an\"}'::jsonb where key = 'read_from'");
     const vd = (await tagRoh("dora", "2026-11-13")).version;
@@ -422,6 +442,41 @@ describe("Tagesbericht · E1 · Ziele", () => {
     await q("update public.app_config set value = value - 'tagesbericht:datenschutz' where key = 'read_from'");
     // le trigger ne pose jamais une Art : sans texte, zielbezug_schreiben refuse toujours (22023)
     expect(await code(bezug("dora", "2026-11-13", [{ thema_id: T.verw, hindernis_art: "technik" }]))).toBe("22023");
+  });
+
+  it("⑧ ter · k97p cl36 : B2 « zuletzt » d'une case tue, B1 / B3 clé null du total ; témoin : case visible, total sans la part d'une personne", async () => {
+    await schalter(AN);
+    const vorher = await jauge("gf");
+    // B2 : Carl, SEUL sur dispo × extern, lie son Hindernis au Funktionsziel → la case est tue (Tafel), « zuletzt » aussi
+    const v = (await tagRoh("carl", "2026-11-12")).version;
+    await schreiben("carl", "2026-11-12", { status: "buero", eintraege: [{ thema_id: T.dispo, erledigt: "Demo: vertreten", zielbezug: "Demo: Zufahrt gesperrt" },
+      { thema_id: T.abr, erledigt: "Demo: LN geprüft" }] }, v);
+    await bezug("carl", "2026-11-12", [{ thema_id: T.dispo, ziel_id: Z.dispoQ4, hindernis_art: "extern" }]);
+    // et Carl, SEUL sur abr (fonction klein), lie sa tâche au Funktionsziel d'abr
+    await bezug("carl", "2026-11-12", [{ thema_id: T.abr, ziel_id: Z.abrQ4 }]);
+    const j = await jauge("gf");
+    expect(j.tafel, "la Tafel ne bouge pas").toEqual(vorher.tafel);
+    const dispo = j.ziele.find((z) => z.ziel_id === Z.dispoQ4);
+    expect(dispo.letzte_hindernisse, "B2 : « zuletzt » ne cite pas une case tue").toEqual([]);
+    expect(dispo.n_bezuege).toBe(vorher.ziele.find((z) => z.ziel_id === Z.dispoQ4).n_bezuege);
+    expect(j.ziele.find((z) => z.ziel_id === Z.abrQ4)).toEqual({ ziel_id: Z.abrQ4, funktion_id: "abr", klein: true, n_bezuege: null, letzte_hindernisse: [] });
+    // B1 : extern (Carl seul, case tue) et rueckmeldung (Bea seule) ; B3 : technik (Dora seule, fonction klein) → Art OMISE
+    expect(j.team.hindernis_tage, "B1 / B3 : aucune clé null").toEqual({});
+    // R2 n_bezuege : la part klein liée vient de Carl seul → comptée SANS elle (4 = les liens visibles), jamais null
+    expect(j.team.n_bezuege).toBe(4);
+    expect(j.team).toEqual(vorher.team);
+    keinLeck(j);
+    // témoin : Bea pose aussi extern (16.11, son Entwicklungsziel) → DEUX auteurs, la case est visible, « zuletzt » la cite
+    await bezug("bea", "2026-11-16", [{ thema_id: T.dispo, ziel_id: Z.beaEntw, hindernis_art: "extern" }]);
+    // et Dora (verw, fonction klein, SEULE) range son Hindernis du 10.11 en extern : part cachée d'UNE personne
+    await bezug("dora", "2026-11-10", [{ thema_id: T.verw, hindernis_art: "extern" }]);
+    const j2 = await jauge("gf");
+    expect(j2.tafel.filter((c) => c.funktion_id === "dispo")).toEqual([{ funktion_id: "dispo", art: "extern", klein: false, n_tage: 2, wiederkehrend: false }]);
+    expect(j2.ziele.find((z) => z.ziel_id === Z.dispoQ4).letzte_hindernisse).toEqual(["extern"]);
+    // extern : 12 et 16 visibles, le 10 de Dora (une seule personne cachée) hors compte ; technik (Dora, le 12) omise
+    expect(j2.team.hindernis_tage).toEqual({ extern: 2 });
+    keinLeck(j2);
+    expect((await auszuege("gf", "verw", "extern")), "la part cachée ne donne aucun extrait").toEqual({ klein: true, auszuege: [] });
   });
 
   it("⑨ Brandmauer : aucune référence à notation, lohn, praemie, koordination ; colonnes en liste fermée ; aucune FK ni trigger d'ailleurs ; imports du module", async () => {

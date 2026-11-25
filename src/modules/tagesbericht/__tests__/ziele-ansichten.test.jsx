@@ -165,7 +165,15 @@ describe("② le magasin de démo (section E) suit le serveur", () => {
     // correctif E (seuil PAR CASE, verdict be-2b08 n° 1) : en démo, seule Anna écrit les Hindernisse de la Disposition
     // (deux auteurs sur la fonction, un seul par case) → ses cases sont tues, le total d'équipe aussi, aucun extrait
     expect(j.tafel.filter((c) => c.funktion_id === "disposition"), "cases d'une seule auteure : tues").toEqual([]);
-    expect(j.team.hindernis_tage.rueckmeldung).toBeNull();
+    // k97p cl36 (R2) : part cachée d'une seule personne → comptée sans elle, Art omise à 0 (jamais une clé null)
+    expect(j.team.hindernis_tage).not.toHaveProperty("rueckmeldung");
+    for (const [art, n] of Object.entries(j.team.hindernis_tage)) expect(n, art).toEqual(expect.any(Number));
+    expect(j.team.n_bezuege).toEqual(expect.any(Number));
+    // k97p cl36 (R1) : « zuletzt » d'une Zielkarte ne cite qu'une Art dont la case est VISIBLE dans la Tafel
+    for (const x of j.ziele) for (const art of x.letzte_hindernisse) {
+      expect(j.tafel.some((c) => c.funktion_id === x.funktion_id && c.art === art && !c.klein), `${x.funktion_id} × ${art}`).toBe(true);
+    }
+    expect(j.ziele.find((x) => x.ziel_id === DEMO_ZIELE.dispo).letzte_hindernisse, "cases d'une seule auteure : « zuletzt » se tait").toEqual([]);
     expect(j.team.n_bezuege).toBeGreaterThanOrEqual(j.ziele.reduce((a, x) => a + (x.n_bezuege || 0), 0));
     expect(z.hindernisAuszuege({ funktion: "disposition", art: "rueckmeldung", von: Q.von, bis: Q.bis })).toEqual({ klein: true, auszuege: [] });
   });
