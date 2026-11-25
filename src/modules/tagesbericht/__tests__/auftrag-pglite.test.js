@@ -276,7 +276,19 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect((await eins("select count(*)::int n from public.tagesbericht_auftraege")).n).toBe(1);
     expect(await code(anlegen("gf", A.erst, "tank", frist(72))), "refus · même id, autre Frist").toBe("22023");
     expect(await code(anlegen("gf", A.erst, "ln", f)), "refus · même id, autre fonction").toBe("22023");
-    expect((await eins("select erstellt_von from public.tagesbericht_auftraege where id = $1", [A.erst])).erstellt_von).toBe(K.gf.sub);
+  });
+
+  it("③bis R-c (décision propriétaire) : après un envoi, aucune colonne de tagesbericht_auftraege n'identifie l'auteur", async () => {
+    const spalten = (await q(`select column_name, data_type from information_schema.columns
+                               where table_schema = 'public' and table_name = 'tagesbericht_auftraege' order by ordinal_position`))
+      .map((c) => [c.column_name, c.data_type]);
+    expect(spalten).toEqual([["id", "text"], ["funktion_id", "text"], ["rolle", "text"], ["frist", "timestamp with time zone"],
+      ["erstellt_am", "timestamp with time zone"]]);
+    expect(spalten.filter(([, t]) => t === "uuid"), "aucun uuid d'acteur").toEqual([]);
+    const zeile = JSON.stringify(await eins("select * from public.tagesbericht_auftraege where id = $1", [A.erst]));
+    for (const w of Object.values(K)) expect(zeile, "aucun profil dans la ligne").not.toContain(w.sub);
+    const roh = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
+    expect(roh, "texte de la migration").not.toMatch(/erstellt_von/);
   });
 
   it("④ lesen : la leitung voit tout ; le titulaire le voit ; le remplaçant pas avant 4 h (titulaire présent) ; un bureau sans la fonction rien ; refus · datum hors fenêtre → 22023", async () => {

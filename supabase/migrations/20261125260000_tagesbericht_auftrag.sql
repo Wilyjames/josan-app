@@ -111,8 +111,8 @@ create table if not exists public.tagesbericht_auftraege (
   funktion_id   text not null references public.tagesbericht_funktionen (id),
   rolle         text not null check (rolle ~ '^[a-z_]{2,30}$'),
   frist         timestamptz not null,
-  erstellt_am   timestamptz not null default now(),
-  erstellt_von  uuid
+  erstellt_am   timestamptz not null default now()
+  -- décision propriétaire R-c : aucune colonne n'identifie l'auteur (aucun uuid d'acteur stocké ici)
 );
 create index if not exists tagesbericht_auftraege_funktion_idx on public.tagesbericht_auftraege (funktion_id, erstellt_am);
 
@@ -377,8 +377,8 @@ begin
                     and z.gueltig_ab <= v_heute and (z.gueltig_bis is null or z.gueltig_bis >= v_heute)) then
     raise exception 'Funktion heute nicht besetzt' using errcode = '22023';
   end if;
-  insert into public.tagesbericht_auftraege (id, funktion_id, rolle, frist, erstellt_am, erstellt_von)
-  values (p_id, p_funktion, v_rolle, p_frist, now(), auth.uid())
+  insert into public.tagesbericht_auftraege (id, funktion_id, rolle, frist, erstellt_am)
+  values (p_id, p_funktion, v_rolle, p_frist, now())
   on conflict (id) do nothing;
   if not found then
     raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
