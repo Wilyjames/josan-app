@@ -50,6 +50,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
   const [id, setId] = useState(() => neueAuftragId());
   const [rolleWahl, setRolleWahl] = useState("");
   const [laeuft, setLaeuft] = useState(false);
+  const [speichert, setSpeichert] = useState(false);
   const [meldung, setMeldung] = useState(null);
 
   useEffect(() => {
@@ -67,27 +68,30 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
   const uebersicht = useMemo(() => auftragUebersicht(liste), [liste]);
   const rolle = rolleWahl || abteilungen.get(form.funktion) || "";
   const gespeicherteRolle = abteilungen.get(form.funktion) || "";
+  // Concept v7 : l'envoi ne modifie JAMAIS l'Abteilung ; seul « Abteilung speichern » le fait.
+  const abteilungOffen = Boolean(form.funktion && rolleWahl && rolleWahl !== gespeicherteRolle);
   const funktionName = (funktionen.find((f) => f.id === form.funktion) || {}).name || "";
   const setze = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
   const abteilungSpeichern = useCallback(async () => {
+    if (speichert || laeuft) return;
+    setSpeichert(true);
     setMeldung(null);
     const r = await abteilungSetzen({ funktion: form.funktion, rolle });
+    setSpeichert(false);
+    // Refus : le choix reste tel quel, pas de relecture. Réussite : relecture tout de suite ; le choix reste
+    // affiché jusqu'à ce que daten.abteilungen le confirme (jamais « Funktion ohne Abteilung » entre les deux).
     if (r && typeof r.fehler === "string") setMeldung({ text: r.fehler, fehler: true });
-    else { setMeldung({ text: tt("Abteilung gespeichert."), fehler: false }); setRolleWahl(""); setRunde((n) => n + 1); }
-  }, [form.funktion, rolle]);
+    else { setRunde((n) => n + 1); setMeldung({ text: tt("Abteilung gespeichert."), fehler: false }); }
+  }, [form.funktion, rolle, speichert, laeuft]);
 
   const senden = useCallback(async () => {
+    if (abteilungOffen) { setMeldung({ text: tt("Bitte zuerst die Abteilung speichern."), fehler: true }); return; }
     const frist = fristAus(form.datum, form.zeit);
     const f = auftragFehler({ titel: form.titel, funktionId: form.funktion, rolle, frist });
     if (f) { setMeldung({ text: tt(f), fehler: true }); return; }
     setLaeuft(true);
     setMeldung(null);
-    if (rolleWahl && rolleWahl !== gespeicherteRolle) {
-      const ra = await abteilungSetzen({ funktion: form.funktion, rolle });
-      if (ra && typeof ra.fehler === "string") { setLaeuft(false); setMeldung({ text: ra.fehler, fehler: true }); return; }
-      setRolleWahl("");
-    }
     const r = await auftragSenden({ id, titel: form.titel, beschreibung: form.beschreibung, funktion: form.funktion, funktionName, frist });
     setLaeuft(false);
     if (r && typeof r.fehler === "string") {
@@ -99,7 +103,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
     setForm((x) => ({ ...LEER, funktion: x.funktion, datum: x.datum, zeit: x.zeit }));
     setId(neueAuftragId());
     setRunde((n) => n + 1);
-  }, [form, rolle, rolleWahl, gespeicherteRolle, funktionName, id]);
+  }, [form, rolle, abteilungOffen, funktionName, id]);
 
   const funktionOptionen = [{ value: "", label: tt("— Funktion wählen —") }, ...funktionen.map((f) => ({ value: f.id, label: f.name }))];
   const rollenOptionen = [{ value: "", label: tt("— Abteilung wählen —") }, ...abteilungOptionen()];
@@ -131,8 +135,12 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
         ) : null}
         {form.funktion && rolle && rolle !== gespeicherteRolle ? (
           <div className="tb-auftrag-aktion">
-            <button type="button" className="tb-knopf" onClick={abteilungSpeichern}>{tt("Abteilung speichern")}</button>
+            <button type="button" className="tb-knopf" disabled={speichert || laeuft} onClick={abteilungSpeichern}
+              title={speichert ? tt("Wird gespeichert …") : laeuft ? tt("Wird gesendet …") : undefined}>{tt("Abteilung speichern")}</button>
           </div>
+        ) : null}
+        {form.funktion && rolle && rolle !== gespeicherteRolle && (speichert || laeuft) ? (
+          <p className="tb-hinweis">{speichert ? tt("Wird gespeichert …") : tt("Wird gesendet …")}</p>
         ) : null}
         <label className="tb-feld">
           <span className="tb-feld-label">{tt("Titel")}</span>
@@ -156,11 +164,13 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
           </label>
         </div>
         <div className="tb-auftrag-aktion">
-          <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft} onClick={senden}>
+          <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || speichert || abteilungOffen} onClick={senden}
+            title={!laeuft && abteilungOffen ? tt("Bitte zuerst die Abteilung speichern.") : undefined}>
             {laeuft ? tt("Wird gesendet …") : tt("Auftrag senden")}
           </button>
           {meldung && meldung.nochmal ? <button type="button" className="tb-knopf" onClick={senden}>{tt("Erneut versuchen")}</button> : null}
         </div>
+        {abteilungOffen && !(meldung && meldung.text === tt("Bitte zuerst die Abteilung speichern.")) ? <p className="tb-hinweis">{tt("Bitte zuerst die Abteilung speichern.")}</p> : null}
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-gespeichert"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       </div>
 

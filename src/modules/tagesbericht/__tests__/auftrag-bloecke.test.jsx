@@ -186,32 +186,79 @@ describe("G1 · les écrans", async () => {
       knopf(b, "Erneut versuchen").props.onClick(); await ruhe();
       expect(D.senden.mock.calls[0][0].id).toBe(D.senden.mock.calls[1][0].id);
     });
-    it("Abteilung choisie sans l'enregistrer → enregistrée avant l'envoi, pas de « Funktion ohne Abteilung »", async () => {
-      const e = <AuftraegeLeitung heute={HEUTE} />;
+    const BITTE = "Bitte zuerst die Abteilung speichern.";
+    const bisLn = async (e) => {
       let b = await rendern(e, R);
       wahl(b, "funktion").props.onWahl("ln"); b = await rendern(e, R);
       wahl(b, "abteilung").props.onWahl("verwaltung"); b = await rendern(e, R);
-      feld(b, "titel").props.onChange({ target: { value: "Kasse" } }); b = await rendern(e, R);
-      knopf(b, "Auftrag senden").props.onClick(); await ruhe();
+      feld(b, "titel").props.onChange({ target: { value: "Kasse" } }); return rendern(e, R);
+    };
+    it("v7 · Abteilung choisie sans l'enregistrer → l'envoi ne part pas, il demande « Abteilung speichern » (jamais « Funktion ohne Abteilung »)", async () => {
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await bisLn(e);
+      const senden = knopf(b, "Auftrag senden");
+      expect(senden.props.disabled).toBe(true);
+      expect(senden.props.title).toBe(BITTE);
+      expect(text(finden(b, "className", "tb-hinweis")[0])).toBe(BITTE);
+      senden.props.onClick(); await ruhe();
       b = await rendern(e, R);
+      expect(D.abteilung).not.toHaveBeenCalled();
+      expect(D.senden).not.toHaveBeenCalled();
+      expect(text(finden(b, "role", "alert")[0])).toBe(BITTE);
       expect(text(b)).not.toContain("Funktion ohne Abteilung");
-      expect(D.abteilung).toHaveBeenCalledTimes(1);
-      expect(D.abteilung).toHaveBeenCalledWith({ funktion: "ln", rolle: "verwaltung" });
-      expect(D.senden).toHaveBeenCalledTimes(1);
-      expect(D.abteilung.mock.invocationCallOrder[0]).toBeLessThan(D.senden.mock.invocationCallOrder[0]);
     });
-    it("refus · l'Abteilung choisie n'est pas enregistrée → son message, rien n'est envoyé", async () => {
+    it("refus · « Abteilung speichern » refusé au serveur → le choix reste, pas de relecture, pas de « Funktion ohne Abteilung »", async () => {
       D.abteilung = vi.fn(async () => ({ fehler: "Abteilung ungültig" }));
       const e = <AuftraegeLeitung heute={HEUTE} />;
-      let b = await rendern(e, R);
-      wahl(b, "funktion").props.onWahl("ln"); b = await rendern(e, R);
-      wahl(b, "abteilung").props.onWahl("verwaltung"); b = await rendern(e, R);
-      feld(b, "titel").props.onChange({ target: { value: "Kasse" } }); b = await rendern(e, R);
-      knopf(b, "Auftrag senden").props.onClick(); await ruhe();
+      let b = await bisLn(e);
+      const lesungen = D.laden.mock.calls.length;
+      knopf(b, "Abteilung speichern").props.onClick(); await ruhe();
       b = await rendern(e, R);
       expect(D.abteilung).toHaveBeenCalledTimes(1);
       expect(text(finden(b, "role", "alert")[0])).toBe("Abteilung ungültig");
+      expect(wahl(b, "abteilung").props.value).toBe("verwaltung");
+      expect(D.laden.mock.calls.length).toBe(lesungen);
+      knopf(b, "Auftrag senden").props.onClick(); await ruhe();
+      b = await rendern(e, R);
+      expect(text(b)).not.toContain("Funktion ohne Abteilung");
+      expect(text(finden(b, "role", "alert")[0])).toBe(BITTE);
       expect(D.senden).not.toHaveBeenCalled();
+    });
+    it("« Abteilung speichern » réussi → relecture tout de suite ; puis l'envoi part sans toucher l'Abteilung", async () => {
+      const abt = [{ funktion_id: "tank", rolle: "kraftstoff" }];
+      D.laden = vi.fn(async () => ({ datum: HEUTE, quittung_stunden: 4, auftraege: LISTE, abteilungen: abt.map((x) => ({ ...x })) }));
+      D.abteilung = vi.fn(async ({ funktion, rolle }) => { abt.push({ funktion_id: funktion, rolle }); return { funktion_id: funktion, rolle }; });
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await bisLn(e);
+      const lesungen = D.laden.mock.calls.length;
+      knopf(b, "Abteilung speichern").props.onClick(); await ruhe();
+      b = await rendern(e, R); await ruhe(); b = await rendern(e, R);
+      expect(D.abteilung).toHaveBeenCalledWith({ funktion: "ln", rolle: "verwaltung" });
+      expect(D.laden.mock.calls.length).toBeGreaterThan(lesungen);
+      expect(wahl(b, "abteilung").props.value).toBe("verwaltung");
+      expect(knopf(b, "Abteilung speichern")).toBeUndefined();
+      expect(knopf(b, "Auftrag senden").props.disabled).toBe(false);
+      knopf(b, "Auftrag senden").props.onClick(); await ruhe();
+      expect(D.senden).toHaveBeenCalledTimes(1);
+      expect(D.abteilung).toHaveBeenCalledTimes(1);
+    });
+    it("« Abteilung speichern » désactivé pendant l'envoi (title + motif visible), un second tap ne part pas", async () => {
+      let fertig;
+      D.abteilung = vi.fn(() => new Promise((r) => { fertig = r; }));
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await bisLn(e);
+      expect(knopf(b, "Abteilung speichern").props.disabled).toBe(false);
+      knopf(b, "Abteilung speichern").props.onClick(); await ruhe();
+      b = await rendern(e, R);
+      const k = knopf(b, "Abteilung speichern");
+      expect(k.props.disabled).toBe(true);
+      expect(k.props.title).toBe("Wird gespeichert …");
+      expect(finden(b, "className", "tb-hinweis").map(text)).toContain("Wird gespeichert …");
+      k.props.onClick(); await ruhe();
+      expect(D.abteilung).toHaveBeenCalledTimes(1);
+      fertig({ funktion_id: "ln", rolle: "verwaltung" }); await ruhe();
+      b = await rendern(e, R);
+      expect(text(finden(b, "role", "status")[0])).toBe("Abteilung gespeichert.");
     });
     it("« Abteilung speichern » : seulement quand le choix diffère de l'Abteilung posée", async () => {
       const e = <AuftraegeLeitung heute={HEUTE} />;
