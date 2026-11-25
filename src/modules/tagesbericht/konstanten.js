@@ -172,8 +172,9 @@ export const HINWEIS_TEXT = [
     + "Funktion weiter; dabei wird festgehalten, wer weitergegeben hat. Wer in einem Ablauf seinen Schritt weitergibt, "
     + "sieht, wer die nächste Funktion heute trägt (auch eine Vertretung); ein Grund wird nie angezeigt. Die "
     + "Geschäftsführung und die Administration sehen die Träger der Funktionen ihrer Abläufe, höchstens sieben Tage "
-    + "zurück und voraus. Ein Ablauf liest keine Lohndaten und verweist auf keine. Aufbewahrung: nach den Regeln der "
-    + "Aufgabenverwaltung der App. Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
+    + "zurück und voraus. Ein Ablauf liest keine Lohndaten und verweist auf keine. Aufbewahrung: bis zum Ende des "
+    + "dritten Kalenderjahres nach dem Abschluss des Ablaufs, danach werden die Angaben zum Ablauf gelöscht; die "
+    + "Aufgaben der einzelnen Schritte nach den Regeln der Aufgabenverwaltung der App. Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
   "Deine Rechte: Auskunft (Art. 15) — unter „Meine Daten“; Berichtigung (Art. 16) — du änderst deinen Bericht "
     + "selbst; Löschung (Art. 17) — „Verlauf schwärzen“ unter „Meine Daten“ oder Antrag an die Geschäftsführung; "
     + "Einschränkung (Art. 18); Datenübertragbarkeit (Art. 20) — „Als Datei herunterladen“; Widerspruch (Art. 21), "
