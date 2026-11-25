@@ -791,6 +791,7 @@ tb-uebergabe tb-uebergabe-kopf tb-uebergabe-gruppe tb-uebergabe-gruppe-titel tb-
 tb-uebergabe-meta tb-uebergabe-hinweis tb-uebergabe-text tb-uebergabe-form tb-uebergabe-zaehler tb-uebergabe-aktion   (D4 : Übergabe, §28 ; 44 px)
 tb-angaben tb-angaben-kopf tb-angaben-meta tb-angaben-stand tb-angaben-stand--voll tb-angaben-stand--offen tb-angaben-form
 tb-angaben-aktion tb-angaben-vorschau tb-angaben-meldung tb-angaben-ok   (A+2b : Angaben Art. 13, §29 ; button.tb-knopf dans tb-angaben-aktion = 44 px)
+tb-zwei tb-zwei-oben tb-zwei-arbeit tb-zwei-unten tb-leitsatz-fuss   (Design TB.2 lot 2 : le jour au PC en deux colonnes, clé tagesbericht:design ; Leitsatz en bas)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

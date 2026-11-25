@@ -1,7 +1,7 @@
 # tagesbericht:design
 
 **Schlüssel:** `app_config.read_from["tagesbericht:design"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
-**Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtDesignAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:design")`, unter try/catch → sonst falsch). Gelesen von `components/TagesberichteTeam.jsx` (`nachDesign`).
+**Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtDesignAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:design")`, unter try/catch → sonst falsch). Gelesen von `components/TagesberichteTeam.jsx` (`nachDesign`) und `components/MeinTagesbericht.jsx` (`designZwei`).
 **Server:** keiner. Keine Migration, keine RPC, kein Recht, keine Ansicht, kein Menüeintrag.
 **Eintrag in `ETAT-CIBLE.json`:** keiner (nur Client) — Vermerk in `docs/schalter/ETAT-CIBLE.md`.
 
@@ -23,6 +23,8 @@ Design-Entscheidungen TB.2 (Bus `travail/TB.2/design/DECISIONS.md`), nach der Pr
 - **Entscheidung 4 — Reihenfolge der Reiter** (Reiter und Pastillen der Bande): Cockpit · Kalender · Lesen · Vertretung · Aufträge · Abläufe · Ziele · Stand · Lernen · Stamm. Nur die eingeschalteten Reiter erscheinen (jede Stufe behält ihren eigenen Schlüssel); der Stamm steht zuletzt.
 - **Entscheidung 4/9 — „Lernen“:** der Reiter von G3 heißt „Lernen“ statt „Vorschläge“ (kein Doppelsinn mit dem „Vorschlag aus dem Cockpit“). Die Kennung `vorschlaege` bleibt (Sprungziele, Banc).
 - Die Liste bleibt von Render zu Render dasselbe Objekt (die Bande malt nicht umsonst neu).
+
+- **Entscheidungen 1, 2, 3 — der Tag am PC (Lot 2):** „Mein Tagesbericht“, Ansicht „Tag“, nur die eigene Erfassung (nie beim Lesen eines anderen Berichts, nie in Monat/KW/Jahr): links die ARBEIT (das Panel des Tages), rechts der KONTEXT (360 px, ab 1024 px) — oben der Hinweis und die Ablauf-Schritte, dann die Übergabe-Notiz; unten Meine Ziele und Mein Zielgespräch. Unter 1024 px eine Spalte in der Reihenfolge von Entscheidung 3. Der Leitsatz steht UNTEN, zentriert (Entscheidung 2). Banc `design-tag-zwei.test.jsx`.
 
 ## Rückweg
 

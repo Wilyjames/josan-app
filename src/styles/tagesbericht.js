@@ -457,6 +457,13 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-schreib-blatt-koerper:not(.tb-schreib-blatt-koerper--zwei){grid-template-rows:minmax(12rem,1fr)}
 @media(min-width:900px){.tb-schreib-blatt-koerper--zwei{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(12rem,1fr)}.tb-schreib-blatt-koerper--zwei>.tb-schreib-vorschau{overflow-y:auto}}
 
+/* — Design TB.2 lot 2 (clé tagesbericht:design) · le jour au PC : TRAVAIL à gauche, CONTEXTE à droite (360 px) — */
+.tb-zwei{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0;max-width:100%}
+.tb-zwei-oben,.tb-zwei-unten{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-zwei-arbeit{min-width:0}
+@media(min-width:1024px){.tb-zwei{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"arbeit oben" "arbeit unten";grid-template-rows:auto 1fr;column-gap:calc(2 * var(--sp-4));row-gap:var(--sp-4);align-items:start}.tb-zwei-arbeit{grid-area:arbeit}.tb-zwei-oben{grid-area:oben}.tb-zwei-unten{grid-area:unten}}
+.tb-leitsatz-fuss{padding:var(--sp-4) 0 0;border-left:0;text-align:center;font-size:var(--fs-sm);color:var(--tx-muted)}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}

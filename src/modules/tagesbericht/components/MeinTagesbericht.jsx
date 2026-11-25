@@ -77,6 +77,8 @@ import { tagesberichtZieleAn } from "../schalter.js";
 import MeineZiele from "./MeineZiele.jsx";
 // E4 (25.11.2026) : « Mein Zielgespräch », SEULEMENT sous la clé tagesbericht:zielgespraech (avec le module et les Ziele).
 import { tagesberichtZielgespraechAn } from "../schalter.js";
+// DESIGN TB.2 lot 2 (décisions n° 1, 2, 3) : sous tagesbericht:design SEULEMENT, le jour au PC en deux colonnes.
+import { tagesberichtDesignAn } from "../schalter.js";
 import MeinZielgespraech from "./MeinZielgespraech.jsx";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
@@ -329,6 +331,54 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     !nurLesen && zielgespraechAn() ? <MeinZielgespraech heute={heute} profilId={(bericht && bericht.profil_id) || null} /> : null,
     uebergabe ? <UebergabeNotiz /> : null,
   ].filter(Boolean);
+  // DESIGN TB.2 lot 2 — clé tagesbericht:design, vue « Tag », sa propre saisie seulement (jamais en lecture d'un autre).
+  //  Le TRAVAIL à gauche (le panneau), le CONTEXTE à droite (360 px, ≥ 1024 px) : en haut la case du Hinweis et des
+  //  Ablauf-Schritte, puis l'Übergabe-Notiz ; en bas Meine Ziele et Mein Zielgespräch. Sous 1024 px, une colonne dans
+  //  l'ordre de la décision n° 3 (Hinweis, Übergabe, le jour, Ziele, Zielgespräch). Le Leitsatz passe EN BAS (n° 2).
+  //  Clé AUS : le return ci-dessous, inchangé (mêmes octets, mêmes useId).
+  let designZwei = false;
+  try { designZwei = !nurLesen && !profil && ansicht === "tag" && tagesberichtDesignAn() === true; } catch { designZwei = false; }
+  if (designZwei) {
+    const oben = uebergabe ? nachPanel.slice(-1) : [];
+    const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
+    return (
+      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined}>
+        {bandDa ? null : (
+          <div className="tb-kopf" data-repli="ja">
+            <h2 className="tb-kopf-titel">{titel}</h2>
+            {unter ? <span className="tb-kopf-unter">{unter}</span> : null}
+          </div>
+        )}
+        {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
+          {ANSICHTEN.map((a) => (
+            <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}
+              className={a === ansicht ? "tb-reiter tb-reiter-aktiv" : "tb-reiter"}
+              aria-selected={a === ansicht} aria-controls={panelId} tabIndex={a === ansicht ? 0 : -1}
+              onClick={() => setAnsicht(a)}>
+              {tt(REITER_TEXT[a])}
+            </button>
+          ))}
+        </div>}
+        <PeriodenNavi ansicht={ansicht} datum={datum} istHeute={datum === heute}
+          onZurueck={() => setDatum((d) => verschieben(ansicht, d, -1))}
+          onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
+          onHeute={() => setDatum(heute)} />
+        <div className="tb-zwei">
+          <div className="tb-zwei-oben" role="complementary" aria-label={tt("Hinweise und Übergabe")}>
+            {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
+            {oben}
+          </div>
+          <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
+            aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
+            aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
+            {inhalt}
+          </div>
+          {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Meine Ziele")}>{unten}</div> : null}
+        </div>
+        <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
+      </div>
+    );
+  }
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
       {bandDa ? null : (
