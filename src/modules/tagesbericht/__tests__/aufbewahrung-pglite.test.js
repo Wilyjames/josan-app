@@ -81,7 +81,7 @@ const erinnerung = (an, tagDatum, extra = {}) => q(`insert into public.tagesberi
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql"] });   // B (Dialog) et E1 (Ziele) hors du monde : ils lisent les tables du lot 1
+  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125300000_tagesbericht_zielgespraech.sql"] });   // B (Dialog) et E1 (Ziele) hors du monde : ils lisent les tables du lot 1
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
