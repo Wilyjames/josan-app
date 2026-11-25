@@ -191,10 +191,15 @@ describe("① rendu réel : clé AUS = mêmes octets ; AN = la carte puis les li
   it("le texte ne contient aucun nom de personne (aucune entrée des comptes de démo)", () => {
     karte(BEIDE);
     const h = html();
+    // un nom = un MOT entier : Textfassung 2 dit « Benachrichtigungen », qui n'est pas le prénom « Ben » d'un compte
+    // de démo ; un nom seul, en tête, en fin ou entre ponctuations est toujours pris (témoins ci-dessous)
+    const wort = (teil) => new RegExp(`(?<![\\p{L}\\p{N}])${teil.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
+    for (const z of ["Ben", "x Ben y", "(Ben)", "„Ben“", "an Ben.", "ben.bauer@demo.invalid"]) expect(z, z).toMatch(wort(z.includes("@") ? z : "Ben"));
+    expect("Benachrichtigungen").not.toMatch(wort("Ben"));
     for (const k of DEMO_KONTEN) {
       for (const teil of [k.name, ...k.name.split(" "), k.email, k.email.split("@")[0]]) {
-        expect(HINWEIS_TEXT, teil).not.toContain(teil);
-        expect(nurText(h).replace(/Mein Tagesbericht/g, ""), teil).not.toContain(teil);
+        expect(HINWEIS_TEXT, teil).not.toMatch(wort(teil));
+        expect(nurText(h).replace(/Mein Tagesbericht/g, ""), teil).not.toMatch(wort(teil));
       }
     }
   });
