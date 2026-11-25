@@ -36,6 +36,9 @@ import ErfassungsStand from "./ErfassungsStand.jsx";
 import LernVorschlaege from "./LernVorschlaege.jsx";
 import OffenePunkte from "./OffenePunkte.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
 import { tagesberichtDialogAn } from "../schalter.js";
+// E3 (25.11.2026) : l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : les onglets d'hier, mêmes objets).
+import { tagesberichtZieleAn } from "../schalter.js";
+import ZieleTeam from "./ZieleTeam.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -69,6 +72,14 @@ const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LE
 const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
 // B · Dialog : la tuile « Braucht GF » et « Offene Punkte » au-dessus du cockpit, SEULEMENT sous tagesbericht:dialog.
 const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
+// E3 : l'onglet « Ziele » s'ajoute EN DERNIER, sous sa clé ; AUS = rien d'ajouté (mêmes objets qu'hier).
+const ZIELE_REITER = Object.freeze({ key: "ziele", label: "Ziele" });
+const ZIELE_BEREICH = Object.freeze({ id: "ziele", icon: "chart", titel: "Ziele", unter: "Funktionsziele, Hindernisse je Funktion, Entwicklungsziele.", segs: ["ziele"] });
+const REITER_MIT_ZIELE = Object.freeze([...REITER, ZIELE_REITER]);
+const REITER_MIT_STAND_ZIELE = Object.freeze([...REITER_MIT_STAND, ZIELE_REITER]);
+const TB_BEREICHE_MIT_ZIELE = Object.freeze([...TB_BEREICHE, ZIELE_BEREICH]);
+const TB_BEREICHE_MIT_STAND_ZIELE = Object.freeze([...TB_BEREICHE_MIT_STAND, ZIELE_BEREICH]);
+const zieleAn = () => { try { return tagesberichtZieleAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -134,8 +145,18 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
   const mitLernen = lernenAn();
-  const reiterListe = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
-  const bereiche = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
+  const mitZiele = zieleAn();
+  // Une seule clé d'onglet (ou aucune) : les listes figées de SON lot, les MÊMES objets (AUS = l'écran d'hier) ;
+  // plusieurs : la base, puis Ziele (E), Vorschläge (G3) en dernier.
+  const plusieurs = [mitZiele, mitLernen].filter(Boolean).length > 1;
+  const reiterListe = plusieurs
+    ? [...(mitStand ? REITER_MIT_STAND : REITER), ...(mitZiele ? [ZIELE_REITER] : []), ...(mitLernen ? [LERNEN_REITER] : [])]
+    : mitZiele ? (mitStand ? REITER_MIT_STAND_ZIELE : REITER_MIT_ZIELE)
+    : mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
+  const bereiche = plusieurs
+    ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), ...(mitZiele ? [ZIELE_BEREICH] : []), ...(mitLernen ? [LERNEN_BEREICH] : [])]
+    : mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE)
+    : mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -193,7 +214,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "ziele" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -223,6 +244,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stamm" && <StammEditor namen={namen} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
+        {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
       </div>
     </div>
   );

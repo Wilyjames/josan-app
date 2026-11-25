@@ -212,6 +212,55 @@ Cloches (RPC existante `notification_upsert`, posées par le serveur ; `quelle_i
 
 Client : `schalter.js` `tagesberichtDialogAn()` ; `dialogRepository.js` `dialogRepository` (fichier à part : la liste des RPC de repository.js est close au banc) ; `hooks.js` `useDialog`, `usePunkteOffen`, `useDialogAktion` ; `logic.js` section B ; `demo.js` section B. Écrans : `DialogTagRahmen` (MeinTagesbericht, onglet Tag, À LA PLACE de TagEditor sous la clé), `DialogFaden`, `DialogGesten` (`BrauchtGf`, `Weitergeben`), `OffenePunkte` (TagesberichteTeam, au-dessus du cockpit). AUS : aucun de ces écrans ne se monte.
 
+### 2 quinquies. E · Ziele (E1–E3 `20261125240000` — concept v7 §4 « E », axe T4)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:ziele"] = "an"` (fiche
+`docs/schalter/tagesbericht-ziele.md`) ; l'une absente = 42501 « Ziele sind ausgeschaltet » ; client : `tagesberichtZieleAn()`
+(`schalter.js`, section E). Qui : `tagesbericht_konto()` puis la clé. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+`tagesbericht_tag_schreiben`, `tagesbericht_lesen`, `tagesbericht_team`, `tagesbericht_tag_json` : **inchangées** (aucune
+colonne neuve dans `Tag`).
+
+| RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_ziele_lesen` | `p_von date`, `p_bis date` (≤ 400 j) | leitung : tout ; bureau : Funktionsziele de ses fonctions (haupt/vertretung) + SES Entwicklungsziele | `ZieleLesen` |
+| `tagesbericht_ziele_schreiben` | `p_ops jsonb` (1 … 50, tout ou rien ; **liste blanche des clés** par op, sinon 22023) | `ziel`/`schritt`/`abschluss`/`janein` : leitung (schritt d'un Entwicklungsziel : aussi la personne) ; `stand` : la personne SEULE | `{ angewendet, ziele:[Ziel] }` |
+| `tagesbericht_messpunkt_schreiben` | `p_ziel_id uuid`, `p_datum date` (≤ heute, dans la période), `p_wert int\|null` (null → 22023 « Nicht gemessen — kein Messpunkt »), `p_notiz text\|null` | leitung, ou titulaire (haupt) de la fonction ce jour-là | `[{ datum, wert, notiz }]` |
+| `tagesbericht_zielbezug_schreiben` | `p_datum date`, `p_bezuege jsonb` `[{ thema_id, ziel_id\|null, hindernis_art\|null }]` | soi (son jour) | `{ datum, bezuege:[{ thema_id, ziel_id, hindernis_art }] }` — **la version du jour ne change pas** |
+| `tagesbericht_ziele_jauge` | `p_von date`, `p_bis date` | leitung | `Jauge` |
+| `tagesbericht_hindernis_auszuege` | `p_funktion text`, `p_art text`, `p_von date`, `p_bis date` | leitung | `{ klein:bool, auszuege:[{ datum, thema_id, thema, text }] }` (jamais l'auteur ; klein → []) |
+
+Ops : `{ art:"ziel", id, typ:"funktion"|"person", funktion_id|profil_id, titel, beschreibung, von, bis, messart:"messpunkt"|"meilensteine"|"janein",
+richtung:"hoechstens"|"mindestens", startwert, zielwert, einheit, folgt_auf, version, archiviert }` (Funktionsziel : un trimestre civil
+exactement ; Entwicklungsziel : jamais `messpunkt`) · `{ art:"schritt", id, ziel_id, titel, position, erledigt, archiviert }` ·
+`{ art:"stand", ziel_id, stand:"offen"|"in_arbeit"|"erledigt"|"zurueckgestellt", notiz, version }` ·
+`{ art:"abschluss", ziel_id, ergebnis:"erreicht"|"teilweise"|"nicht_erreicht", warum (obligatoire si ≠ erreicht), version }` (Funktionsziel
+seulement) · `{ art:"janein", ziel_id, erfuellt:bool, version }`. Version périmée → 40001.
+
+Refus de `tagesbericht_zielbezug_schreiben` (22023) : « Bitte zuerst den Tag speichern » · « Bitte zuerst einen Text zu dieser Aufgabe
+speichern » · « Dieses Ziel gilt an diesem Tag nicht » (clos, archivé, hors période) · « Dieses Ziel passt nicht zu dieser Aufgabe »
+(autre fonction, Entwicklungsziel d'un autre) · « Hindernis kurz beschreiben (…) » (champ zielbezug vide) · Art hors liste · clé hors liste.
+
+```
+Ziel       = { id, art:"funktion"|"person", funktion_id|null, profil_id|null (person seulement), titel, beschreibung, von, bis, messart,
+               richtung, startwert, zielwert, einheit, erfuellt_am, status:"aktiv"|"abgeschlossen", ergebnis, warum,
+               stand, stand_notiz, folgt_auf, version, faellig:bool,
+               schritte:[{ id, titel, position, erledigt_am }], messpunkte:[{ datum, wert, notiz }] }   // jamais d'auteur
+ZieleLesen = { heute, hindernis_arten:["rueckmeldung","information","technik","kapazitaet","extern","sonstiges"],
+               ziele:[Ziel], bezuege:[{ datum, thema_id, ziel_id, hindernis_art }] }                    // SES Bezüge seulement
+Jauge      = { von, bis,
+               ziele:[{ ziel_id, funktion_id, klein:bool, n_bezuege:int|null, letzte_hindernisse:[art] }],
+               tafel:[{ funktion_id, art|null, klein:bool, n_tage:int|null, wiederkehrend:bool|null }],
+               team:{ n_bezuege:int, hindernis_tage:{ [art]:int } } }    // JAMAIS profil_id ni nombre d'auteurs
+Korrektur += { feld:"ziel_bezug"|"hindernis", thema_id, am, art:"bezug_geaendert" }               // jamais l'ancienne valeur
+```
+
+Seuil : moins de 2 auteurs distincts (jours non archivés, entrée avec texte) sur une fonction dans la période → `klein` : comptes à
+null, une seule ligne `art:null` dans la Tafel, versés au `team`. « wiederkehrend » = même Art, même fonction, ≥ 3 jours ouvrés
+distincts dans une fenêtre de 10 jours ouvrés (`ziele.js` `wiederkehrend`, même règle). Les Entwicklungsziele n'entrent dans
+aucun compte. Client : `zieleRepository` (`repository.js`, section E), hooks `useZiele`, `useZieleJauge`, `useZieleSchreiben`.
+Écrans (sous la clé) : `ZielBezugWahl` (dans la `ThemaKarte`, prop `zusatz`), `MeineZiele` (Mein Tagesbericht), onglet « Ziele »
+`ZieleTeam` (Tagesberichte Team) ; la colonne « Zielbezüge » par personne du `StatusSpiegel` disparaît. Clé AUS : rien de cela.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -263,6 +312,10 @@ tb-dialog tb-dialog--tag tb-dialog-titel tb-dialog-kopf tb-dialog-aktionen tb-di
 tb-dialog-liste tb-dialog-nachricht tb-dialog-nachricht--leitung tb-dialog-nachricht--eigen tb-dialog-nachricht--zurueck
 tb-dialog-punkt tb-dialog-punkt--dringend tb-dialog-meta tb-dialog-text tb-dialog-check tb-dialog-marke tb-dialog-marke--offen
 tb-dialog-marke--dringend tb-dialog-punkte tb-funktion--weitergabe   (B : le dialogue, §2 quater bis ; feuille §22, avant les §18, 21, 19 et la §17)
+tb-ziel-bezug tb-ziel-check tb-ziele tb-ziele-inhalt tb-ziel-zweck tb-ziel-karten tb-ziel-karte tb-ziel-karte--zu tb-ziel-kopf
+tb-ziel-zeile tb-ziel-balken tb-ziel-balken-fuellung tb-ziel-wert tb-ziel-jauge tb-ziel-ergebnis tb-ziel-gesten tb-ziel-schritte
+tb-ziel-form tb-ziel-eingabe tb-ziel-tafel-bereich tb-ziel-tafel tb-ziel-zelle tb-ziel-wiederkehrend tb-ziel-auszuege
+tb-ziel-auszug-liste                                               (E1–E3 : Ziele, §2 quinquies, §16 bis)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
