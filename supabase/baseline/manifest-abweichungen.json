@@ -430,6 +430,8 @@
       "tabelle:tagesbericht_lernentscheide"
     ],
     "20261125220000": [
+      "funktion:tagesbericht_dialog_glocken_aufraeumen(p_uid uuid)",
+      "koerper:tagesbericht_dialog_glocken_aufraeumen(p_uid uuid)",
       "constraint:tagesbericht_faden_gelesen.tagesbericht_faden_gelesen_leser_fkey",
       "constraint:tagesbericht_faden_gelesen.tagesbericht_faden_gelesen_pkey",
       "constraint:tagesbericht_faden_gelesen.tagesbericht_faden_gelesen_profil_id_fkey",
@@ -573,6 +575,9 @@
       "tabelle:tagesbericht_weitergaben"
     ],
     "20261125240000": [
+      "funktion:tagesbericht_hindernis_ohne_text()",
+      "koerper:tagesbericht_hindernis_ohne_text()",
+      "trigger:tagesbericht_eintraege.tagesbericht_eintraege_hindernis_ohne_text",
       "constraint:tagesbericht_eintraege.tagesbericht_eintraege_hindernis_art_check",
       "constraint:tagesbericht_eintraege.tagesbericht_eintraege_ziel_id_fkey",
       "constraint:tagesbericht_ziel_messpunkte.tagesbericht_ziel_messpunkte_notiz_check",
