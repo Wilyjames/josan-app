@@ -2,11 +2,11 @@
 //  TAGESBERICHT · HinweisAngaben — la Geschäftsführung remplit les trous du Datenschutzhinweis (Art. 13 DSGVO)
 //  DANS L'APP (A+2b, 20261125330000 ; décision du propriétaire 24.11 / 25.11).
 //
-//  Monté dans « Tagesberichte · Team », onglet Stamm (l'espace de la leitung). r4 (verdict TB.2, concept v7 : la règle
-//  de la maison, clé AUS = rendu d'hier, prime) : SOUS la clé tagesbericht:datenschutz (module ET clé) ; clé AUS, rien
-//  (null) et aucune lecture ; la clé ne passe « an » qu'après la sonde « vollstaendig » (runbook). Jusqu'à r3 : sous la
-//  seule clé module, la GF remplissait AVANT que tagesbericht:datenschutz soit allumée, puis M8
-//  allume la clé. L'écran le dit : « Die Datenschutz-Information wird erst angezeigt, wenn
+//  Monté dans « Tagesberichte · Team », onglet Stamm (l'espace de la leitung). r5 (verdict TB.2, concept v7) : SOUS la
+//  clé propre tagesbericht:datenschutz_angaben (module ET clé ; clé AUS : rien, null, aucune lecture). Ordre : clé
+//  datenschutz_angaben « an » → la GF remplit → sonde « vollstaendig » → M8 allume tagesbericht:datenschutz (la carte,
+//  le Tor côté employés). r4 la mettait sous datenschutz ; jusqu'à r3 sous la seule clé module.
+//  L'écran le dit : « Die Datenschutz-Information wird erst angezeigt, wenn
 //  der Datenschutzhinweis eingeschaltet ist. » (aucun nom technique de clé à l'écran) ; r2 : « … wenn alle Angaben
 //  vollständig sind und der Datenschutzhinweis eingeschaltet ist. » (la garde de DatenschutzTor).
 //  r2 (verdict k97p, constat 2 acté) : la leitung écrit — la GF ET l'Administration, même règle que le Stamm ; sous le
@@ -30,7 +30,7 @@ import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { KONFLIKT_CODE } from "../repository.js";
 import { useHinweisAngaben } from "../hooks.js";
-import { tagesberichtDatenschutzAn } from "../schalter.js";
+import { tagesberichtDatenschutzAngabenAn } from "../schalter.js";
 import { ANGABEN_FELDER, ANGABEN_LEER, FREIGABE_AB, angabenAus, angabenOffen, angabenPruefen, datumDeutsch } from "../hinweisAngaben.js";
 import { HinweisText } from "./DatenschutzHinweis.jsx";
 
@@ -45,9 +45,9 @@ export const ANGABEN_OFFEN = "noch offen:";
 export const ANGABEN_NEUER_STAND = "Inzwischen wurde ein neuerer Stand gespeichert. Die Eingaben hier bleiben stehen; „Gespeicherten Stand laden“ übernimmt ihn, die Eingaben hier gehen dabei verloren.";
 export const ANGABEN_KONFLIKT_TEXT = "„Neu laden“ holt den gespeicherten Stand; die Eingaben hier gehen dabei verloren.";
 
-// A+2b r4 (verdict TB.2, concept v7) : sous la clé tagesbericht:datenschutz (module ET clé) — clé AUS = le Stamm d'hier
-// au bit près, aucune lecture des Angaben. La clé ne passe « an » qu'après la sonde « vollstaendig » (runbook).
-const datenschutzAn = () => { try { return tagesberichtDatenschutzAn() === true; } catch { return false; } };
+// A+2b r5 (verdict TB.2, concept v7) : sous la clé propre tagesbericht:datenschutz_angaben (module ET clé) — clé AUS =
+// le Stamm d'hier au bit près, aucune lecture des Angaben. tagesbericht:datenschutz (la carte, le Tor) n'y joue pas.
+const angabenAn = () => { try { return tagesberichtDatenschutzAngabenAn() === true; } catch { return false; } };
 const alsText = (v) => (v == null ? "" : String(v));
 const zeitText = (iso) => {
   const d = new Date(iso || "");
@@ -189,7 +189,7 @@ export function speicherMeldung(vorher, nachher) {
 
 /** @param {{ heute?: string }} props — `heute` sert aux bancs. */
 export default function HinweisAngaben({ heute: heuteVorgabe } = {}) {
-  const an = datenschutzAn();
+  const an = angabenAn();
   const heute = heuteVorgabe || heuteIso();
   const h = useHinweisAngaben({ an }) || {};
   const [meldung, setMeldung] = useState(null);

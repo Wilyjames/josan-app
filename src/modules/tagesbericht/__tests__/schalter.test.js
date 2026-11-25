@@ -42,6 +42,7 @@ import {
   tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
   tagesberichtSchnellAn, SCHNELL_SCHALTER, tagesberichtVertretungAn, VERTRETUNG_SCHALTER,
   tagesberichtVorratAn, VORRAT_SCHALTER, LERNEN_SCHALTER, LERNEN_RECHT,
+  tagesberichtDatenschutzAngabenAn, DATENSCHUTZ_ANGABEN_SCHALTER,
 } from "../schalter.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -411,6 +412,38 @@ describe("⑩ A+2 : tagesberichtDatenschutzAn — les DEUX clés, sinon faux", (
     const nav = tagesberichtNav(NAV, mit, "i");
     karte(AN);
     expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+  });
+});
+
+describe("⑩ bis A+2b r5 : tagesberichtDatenschutzAngabenAn — module ET datenschutz_angaben, sinon faux ; client seul", () => {
+  it("la clé propre est « tagesbericht:datenschutz_angaben »", () => {
+    expect(DATENSCHUTZ_ANGABEN_SCHALTER).toBe("tagesbericht:datenschutz_angaben");
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [DATENSCHUTZ_ANGABEN_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module et datenschutz, clé absente", { [TAGESBERICHT_SCHALTER]: "an", [DATENSCHUTZ_SCHALTER]: "an" }],
+    ["module, clé « aus »", { [TAGESBERICHT_SCHALTER]: "an", [DATENSCHUTZ_ANGABEN_SCHALTER]: "aus" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [DATENSCHUTZ_ANGABEN_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtDatenschutzAngabenAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtDatenschutzAngabenAn()).not.toThrow();
+    expect(tagesberichtDatenschutzAngabenAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai ; datenschutz n'en dépend pas (et réciproquement) ; ni vue ni entrée de menu de plus", () => {
+    karte({ ...AN, [DATENSCHUTZ_ANGABEN_SCHALTER]: "an" });
+    expect(tagesberichtDatenschutzAngabenAn()).toBe(true);
+    expect(tagesberichtDatenschutzAn()).toBe(false);
+    const menu = ansichtenVon(PROFIL);
+    const mit = tagesberichtMenue(menu, PROFIL, BEIDE);
+    karte(AN);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
   });
 });
 

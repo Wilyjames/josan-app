@@ -9,7 +9,7 @@
 //  ④ l'éditeur HinweisAngaben : « Art. 13 vollständig » / « noch offen: … », la phrase « erst angezeigt, wenn … eingeschaltet ist » (sans nom de clé),
 //     aucun tb-kopf, aucun bouton désactivé sans motif (seul l'aller-retour) ; comportement (miniHooks) : « Speichern »
 //     envoie la saisie et la version lue, un refus 22023 tel quel, contrôle local sans requête, PT409 → « Neu laden »
-//  ⑤ Tagesberichte · Team : l'éditeur sous l'onglet Stamm (clé tagesbericht:datenschutz, r4), nulle part ailleurs
+//  ⑤ Tagesberichte · Team : l'éditeur sous l'onglet Stamm (clé tagesbericht:datenschutz_angaben, r5), nulle part ailleurs
 //  r2 (verdict k97p) : ④ la phrase dit « … wenn alle Angaben vollständig sind und … eingeschaltet ist » ; sous le champ
 //     « Unterschrift der Geschäftsführung », en clair : la signature reste celle de la GF (l'Administration peut écrire) ;
 //     ② démo : texte incomplet → « Verstanden » 22023 ; le couple (fassung, texte)
@@ -39,7 +39,7 @@ vi.mock("../hooks.js", async (orig) => {
 
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { HINWEIS_TEXT, HINWEIS_FASSUNG, HINWEIS_TEXT_FASSUNG, TAGESBERICHT_SCHALTER } from "../konstanten.js";
-import { DATENSCHUTZ_SCHALTER } from "../schalter.js";
+import { DATENSCHUTZ_SCHALTER, DATENSCHUTZ_ANGABEN_SCHALTER } from "../schalter.js";
 import { ANGABEN_FELDER, ANGABEN_LEER, LUECKE, angabenOffen, angabenPruefen, angabenVollstaendig, hinweisTextMit } from "../hinweisAngaben.js";
 import { tagesberichtRepository as repo, KONFLIKT_CODE } from "../repository.js";
 import { demoSpeicherErstellen, _demoZuruecksetzen } from "../demo.js";
@@ -58,6 +58,7 @@ const angabenVon = (felder, extra = {}) => ({ felder: { ...ANGABEN_LEER, ...feld
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
 const MODUL = { [TAGESBERICHT_SCHALTER]: "an" };
 const BEIDE = { ...MODUL, [DATENSCHUTZ_SCHALTER]: "an" };
+const ANGABEN = { ...MODUL, [DATENSCHUTZ_ANGABEN_SCHALTER]: "an" };   // r5 : la clé de la saisie
 const nurText = (h) => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 let aufrufe;
@@ -295,25 +296,41 @@ describe("④ l'éditeur HinweisAngaben (rendu réel)", async () => {
 });
 
 // ⑤ ------------------------------------------------------------------------------------------------
-describe("⑤ Tagesberichte · Team : l'éditeur sous Stamm, sous la clé tagesbericht:datenschutz (r4)", async () => {
+describe("⑤ Tagesberichte · Team : l'éditeur sous Stamm, sous la clé tagesbericht:datenschutz_angaben (r5)", async () => {
   const { renderToStaticMarkup } = await import("react-dom/server");
   const { default: TagesberichteTeam } = await import("../components/TagesberichteTeam.jsx");
-  it("Stamm : l'éditeur sous la clé datenschutz « an » ; les autres onglets : rien", () => {
-    karte(BEIDE);
-    const h = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
-    expect(h).toContain('data-anker="tagesbericht.angaben"');
-    expect(h).toContain("Die Datenschutz-Information wird erst angezeigt, wenn alle Angaben vollständig sind und der Datenschutzhinweis eingeschaltet ist.");
-    for (const start of ["cockpit", "kalender", "lesen"]) {
-      expect(renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start={start} />), start).not.toContain("tb-angaben");
+  const { default: MeinTagesbericht } = await import("../components/MeinTagesbericht.jsx");
+  it("Stamm : l'éditeur sous la clé datenschutz_angaben « an » (datenschutz an ou non) ; les autres onglets : rien", () => {
+    for (const k of [ANGABEN, { ...ANGABEN, [DATENSCHUTZ_SCHALTER]: "an" }]) {
+      karte(k);
+      const h = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
+      expect(h, JSON.stringify(k)).toContain('data-anker="tagesbericht.angaben"');
+      expect(h).toContain("Die Datenschutz-Information wird erst angezeigt, wenn alle Angaben vollständig sind und der Datenschutzhinweis eingeschaltet ist.");
+      for (const start of ["cockpit", "kalender", "lesen"]) {
+        expect(renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start={start} />), start).not.toContain("tb-angaben");
+      }
     }
   });
-  it("r4 · clé datenschutz absente ou « aus » (module an) : le Stamm d'hier — ni éditeur ni Angaben", () => {
-    for (const k of [MODUL, { ...MODUL, [DATENSCHUTZ_SCHALTER]: "aus" }]) {
+  it("r5 · clé datenschutz_angaben absente ou « aus » (module an ; datenschutz an compris) : le Stamm d'hier — ni éditeur ni Angaben", () => {
+    for (const k of [MODUL, { ...MODUL, [DATENSCHUTZ_ANGABEN_SCHALTER]: "aus" }, BEIDE, { ...MODUL, [DATENSCHUTZ_ANGABEN_SCHALTER]: "ein" }]) {
       karte(k);
       const h = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
       expect(h, JSON.stringify(k)).not.toContain("tb-angaben");
       expect(h, JSON.stringify(k)).not.toContain('data-anker="tagesbericht.angaben"');
     }
+  });
+  it("r5 · angaben « an » et datenschutz AUS : l'éditeur pour la leitung (Stamm), rien côté employés (Mein Tagesbericht = la question d'hier, mêmes octets)", () => {
+    Z.angaben = angabenVon(VOLL, { version: 3 });   // même complètes : sans la clé datenschutz, aucune carte
+    karte(MODUL);
+    const gestern = renderToStaticMarkup(<MeinTagesbericht heute={HEUTE} />);
+    karte(ANGABEN);
+    const stamm = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
+    expect(stamm).toContain('data-anker="tagesbericht.angaben"');
+    const mein = renderToStaticMarkup(<MeinTagesbericht heute={HEUTE} />);
+    expect(mein).toBe(gestern);
+    expect(mein).toContain("Wer liest meinen Bericht?");
+    expect(mein).not.toContain("tb-datenschutz");
+    expect(mein).not.toContain("tb-angaben");
   });
 });
 
@@ -328,7 +345,7 @@ describe("④ l'éditeur : comportement (miniHooks)", async () => {
   const ruhe = async () => { for (let k = 0; k < 20; k++) await Promise.resolve(); };
   const anker = (b, a) => finden(b, "data-anker", a)[0];
   const feld = (b, k) => finden(b, "name", k)[0];
-  beforeEach(() => { zuruecksetzen(); setzen(() => BEIDE); });   // r4 : l'éditeur vit sous la clé datenschutz
+  beforeEach(() => { zuruecksetzen(); setzen(() => ANGABEN); });   // r5 : l'éditeur vit sous la clé datenschutz_angaben
   afterEach(() => { setzen(null); });
 
   it("« Speichern » : la saisie (trim, \"\" = null) et la version lue partent ; la réponse acceptée → « Gespeichert »", async () => {
@@ -424,7 +441,9 @@ describe("④ l'éditeur : comportement (miniHooks)", async () => {
     const b = await rendern(<HinweisAngaben heute={HEUTE} />, R);
     expect(b).toBeNull();
   });
-  it("r4 · clé tagesbericht:datenschutz AUS (module an) : rien (null)", async () => {
+  it("r5 · clé tagesbericht:datenschutz_angaben AUS (module an, datenschutz an ou non) : rien (null)", async () => {
+    setzen(() => BEIDE);
+    expect(await rendern(<HinweisAngaben heute={HEUTE} />, R)).toBeNull();
     setzen(() => MODUL);
     const b = await rendern(<HinweisAngaben heute={HEUTE} />, R);
     expect(b).toBeNull();

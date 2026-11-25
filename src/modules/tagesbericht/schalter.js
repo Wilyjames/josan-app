@@ -93,6 +93,17 @@ export function tagesberichtDatenschutzAn() {
   try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
 }
 
+/** A+2b r5 (verdict TB.2, concept v7) : la clé propre de la SAISIE des Angaben Art. 13 par la leitung (fiche
+ *  docs/schalter/tagesbericht-datenschutz_angaben.md) — client seul. Ordre : datenschutz_angaben « an » → la GF saisit →
+ *  sonde vollstaendig = true → tagesbericht:datenschutz « an » (la carte et le Tor côté employés). */
+export const DATENSCHUTZ_ANGABEN_SCHALTER = "tagesbericht:datenschutz_angaben";
+
+/** L'éditeur HinweisAngaben (Stamm) est-il allumé ? module ET tagesbericht:datenschutz_angaben ; sinon (carte illisible
+ *  ou lecteur en panne compris) : faux. */
+export function tagesberichtDatenschutzAngabenAn() {
+  try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_ANGABEN_SCHALTER) === true; } catch { return false; }
+}
+
 /** F1 : la clé propre de la saisie éclair (fiche docs/schalter/tagesbericht-schnell.md). */
 export const SCHNELL_SCHALTER = "tagesbericht:schnell";
 

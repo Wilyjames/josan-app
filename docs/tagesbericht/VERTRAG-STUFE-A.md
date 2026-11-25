@@ -626,6 +626,9 @@ remet les corps d'A+3 à l'octet.
 
 La Geschäftsführung remplit les trous du texte Art. 13 (`HINWEIS_TEXT`) DANS L'APP ; `tagesbericht:datenschutz` ne passe
 « an » qu'ensuite (fiche `docs/schalter/tagesbericht-datenschutz.md`, « Die Angaben füllt die Geschäftsführung »).
+Client (r5, verdict TB.2, concept v7) : l'éditeur (`HinweisAngaben`, Stamm) ne vit que sous la clé propre
+`tagesbericht:datenschutz_angaben` (client seul, fiche `docs/schalter/tagesbericht-datenschutz_angaben.md`) ; clé AUS = le
+Stamm d'hier au bit près. Ordre : datenschutz_angaben « an » → saisie → sonde `vollstaendig` → `tagesbericht:datenschutz` « an ».
 Clé : `read_from["tagesbericht:modul"] = "an"` SEULE (par `tagesbericht_konto()`) — PAS `tagesbericht:datenschutz` ; module
 absent = 42501. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`, EXECUTE `authenticated` et `service_role`
 (jamais `anon`) ; les appels aux fonctions du module passent par une garde `to_regprocedure`.
