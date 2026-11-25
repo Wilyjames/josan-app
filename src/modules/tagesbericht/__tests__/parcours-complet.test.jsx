@@ -10,7 +10,9 @@
 //     nouveau — l'écran tel qu'il est une fois ses lectures arrivées ;
 //   · GESTES (moteur miniHooks du dépôt, comme tag-editor/schnell-ansicht) : la frappe, la pause, l'envoi, la
 //     relecture. hooks.js y est doublé au plus mince (une lecture = un appel à la porte, relue après chaque
-//     écriture acceptée ou 40001, comme TanStack) : la porte et le magasin restent les vrais.
+//     écriture acceptée ou 40001, comme TanStack) : la porte et le magasin restent les vrais. Les hooks des étapes
+//     le sont de même : B (useDialog, usePunkteOffen, useDialogAktion → dialogRepository.js), E (useZiele,
+//     useZieleJauge, useZieleSchreiben → zieleRepository) ;
 //
 //  TOUTES LES CLÉS DU MODULE ENSEMBLE : modul, erinnerung, datenschutz, schnell, lernen (obligatoires) ; et, SANS
 //  les rendre obligatoires, vertretung, vorrat, dialog, ziele, auftrag, ablauf, vorschlag, josan, diktat,
@@ -477,9 +479,12 @@ describe.skipIf(REFERENZ_MODUS)("①–⑤ le parcours en gestes (miniHooks ; po
   vi.doMock("../hooks.js", async () => {
     const echt = await vi.importActual("../hooks.js");
     const R = await import("react");
-    const { tagesberichtRepository: repo, lernenRepository: lern, istFehler, KONFLIKT_CODE } = await import("../repository.js");
+    const { tagesberichtRepository: repo, lernenRepository: lern, zieleRepository: ziele, istFehler, KONFLIKT_CODE } = await import("../repository.js");
+    const { dialogRepository: dlg } = await import("../dialogRepository.js");
+    const DIALOG_AKTIONEN = ["schreiben", "korrigieren", "zuruecknehmen", "gelesen", "punktSetzen", "punktZurueckziehen",
+      "punktErledigen", "weitergabeAnbieten", "weitergabeEntscheiden", "weitergabeZurueckziehen"];
     const neu = () => { G.gen += 1; };
-    const abfrage = (key, fn, an = true) => {
+    const useAbfrage = (key, fn, an = true) => {
       const basis = JSON.stringify(key);
       const [st, set] = R.useState(() => ({ basis: null, r: null }));
       R.useEffect(() => {
@@ -498,22 +503,43 @@ describe.skipIf(REFERENZ_MODUS)("①–⑤ le parcours en gestes (miniHooks ; po
     return {
       ...echt,
       tagesberichtNeuLaden: () => { neu(); return Promise.resolve(); },
-      useBericht: (profil, von, bis) => { const q = abfrage(["b", profil, von, bis], () => repo.lesen({ profil: profil || null, von, bis }), !!von && !!bis); return { bericht: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useBericht: (profil, von, bis) => { const q = useAbfrage(["b", profil, von, bis], () => repo.lesen({ profil: profil || null, von, bis }), !!von && !!bis); return { bericht: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
       useTagSpeichern: () => ({ speichern: schreibend((a) => repo.tagSchreiben(a || {}), { auch40001: true }), laeuft: false, fehler: null, zuruecksetzen: () => {} }),
-      useTeam: (von, bis) => { const q = abfrage(["t", von, bis], () => repo.team({ von, bis }), !!von && !!bis); return { team: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
-      useStamm: () => { const q = abfrage(["s"], () => repo.stammLesen()); return { stamm: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden, schreiben: schreibend((ops) => repo.stammSchreiben(ops)), laeuft: false, schreibFehler: null }; },
-      useStand: (von, bis) => { const q = abfrage(["st", von, bis], () => repo.standLesen({ von, bis }), !!von && !!bis); return { stand: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useTeam: (von, bis) => { const q = useAbfrage(["t", von, bis], () => repo.team({ von, bis }), !!von && !!bis); return { team: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useStamm: () => { const q = useAbfrage(["s"], () => repo.stammLesen()); return { stamm: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden, schreiben: schreibend((ops) => repo.stammSchreiben(ops)), laeuft: false, schreibFehler: null }; },
+      useStand: (von, bis) => { const q = useAbfrage(["st", von, bis], () => repo.standLesen({ von, bis }), !!von && !!bis); return { stand: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
       useErinnern: () => ({ erinnern: (a) => repo.erinnern(a || {}).then((r) => { neu(); return r; }), vermerken: (a) => repo.erinnerungVermerken(a || {}).then((r) => { neu(); return r; }), laeuft: false, fehler: null }),
-      useHinweis: ({ an = true } = {}) => { const q = abfrage(["h"], () => repo.hinweisLesen(), an); return { hinweis: q.daten, laedt: q.laedt, fehler: q.fehler, bestaetigen: schreibend((f) => repo.hinweisBestaetigen(f)), laeuft: false, bestaetigenFehler: null }; },
-      useAuskunft: (jahr = null, { an = true } = {}) => { const q = abfrage(["a", jahr], () => repo.auskunft({ jahr }), an); return { auskunft: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useHinweis: ({ an = true } = {}) => { const q = useAbfrage(["h"], () => repo.hinweisLesen(), an); return { hinweis: q.daten, laedt: q.laedt, fehler: q.fehler, bestaetigen: schreibend((f) => repo.hinweisBestaetigen(f)), laeuft: false, bestaetigenFehler: null }; },
+      useAuskunft: (jahr = null, { an = true } = {}) => { const q = useAbfrage(["a", jahr], () => repo.auskunft({ jahr }), an); return { auskunft: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
       auskunftHolen: (jahr) => repo.auskunft({ jahr }),
       useSchwaerzen: () => ({ schwaerzen: schreibend((a) => repo.schwaerzen(a || {}), { auch40001: true }), laeuft: false, fehler: null }),
       useLernen: (von, bis, { an = true } = {}) => {
-        const q = abfrage(["lq", von, bis], () => lern.quellen({ von, bis }), an && !!von && !!bis);
-        const e = abfrage(["le"], () => lern.lesen(), an);
+        const q = useAbfrage(["lq", von, bis], () => lern.quellen({ von, bis }), an && !!von && !!bis);
+        const e = useAbfrage(["le"], () => lern.lesen(), an);
         return { quellen: q.daten, entscheide: e.daten, laedt: q.laedt || e.laedt, fehler: q.fehler || e.fehler, neuLaden: q.neuLaden,
           annehmen: schreibend((a) => lern.annehmen(a || {})), ablehnen: schreibend((a) => lern.ablehnen(a || {})), laeuft: false };
       },
+      // B · Dialog (hooks.js section B) : la vraie porte dialogRepository.js (démo : demo.js section B). Toute action
+      // relit (acceptée ou refusée : l'état a pu changer ailleurs), comme onSettled → dialogNeuLaden.
+      dialogNeuLaden: () => { neu(); return Promise.resolve(); },
+      useDialog: (profil, von, bis, { an = true } = {}) => { const q = useAbfrage(["d", profil, von, bis], () => dlg.lesen({ profil: profil || null, von, bis }), !!an && !!von && !!bis); return { dialog: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      usePunkteOffen: ({ an = true } = {}) => { const q = useAbfrage(["p"], () => dlg.punkteOffen(), !!an); return { offen: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useDialogAktion: () => ({
+        ausfuehren: (name, args) => Promise.resolve(DIALOG_AKTIONEN.includes(name) ? dlg[name](args || {}) : { fehler: "Aktion unbekannt", code: "22023" }).then((r) => { neu(); return r; }),
+        laeuft: false,
+      }),
+      // E · Ziele (hooks.js section E) : la vraie porte zieleRepository (repository.js ; démo : demo.js section E) ;
+      // une écriture acceptée ou 40001 relit, « auszuege » (une lecture) ne relit rien.
+      zieleNeuLaden: () => { neu(); return Promise.resolve(); },
+      useZiele: (von, bis, { aktiv = true } = {}) => { const q = useAbfrage(["z", von, bis], () => ziele.zieleLesen({ von, bis }), !!aktiv && !!von && !!bis); return { ziele: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useZieleJauge: (von, bis, { aktiv = true } = {}) => { const q = useAbfrage(["zj", von, bis], () => ziele.zieleJauge({ von, bis }), !!aktiv && !!von && !!bis); return { jauge: q.daten, laedt: q.laedt, fehler: q.fehler, neuLaden: q.neuLaden }; },
+      useZieleSchreiben: () => ({
+        schreiben: schreibend((ops) => ziele.zieleSchreiben(ops), { auch40001: true }),
+        messpunkt: schreibend((a) => ziele.messpunktSchreiben(a), { auch40001: true }),
+        bezug: schreibend((a) => ziele.zielbezugSchreiben(a), { auch40001: true }),
+        auszuege: (a) => ziele.hindernisAuszuege(a),
+        laeuft: false,
+      }),
     };
   });
   const R = await import("react");
