@@ -40,6 +40,8 @@
 //  et passe la ligne au TagEditor (`geplantZusatz`), qui l'ajoute au champ Geplant comme une frappe. Props de la coque
 //  (docs/tagesbericht/C-APP-PATCH.md) : `vorratWelt` (le menueWelt), `drole` (le profil principal), `planMontag` (le
 //  lundi de la semaine ouverte du Wochenplan). Clé AUS : aucun de ces props n'est lu ; les arbres d'hier, mêmes octets.
+//  G1 (Auftrag) — sous la clé `tagesbericht:auftrag` (tagesberichtAuftragAn), onglet Tag, hors lecture : le bloc
+//  « Aufträge » (AuftraegeBlock) au-dessus du TagEditor. Clé AUS : rien n'est monté, l'écran d'hier.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -54,8 +56,9 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import WochenVorrat from "./WochenVorrat.jsx";
+import AuftraegeBlock from "./AuftraegeBlock.jsx";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
 // D3 · la Vertretung, SEULEMENT sous la clé tagesbericht:vertretung (AUS : rien de monté, l'écran d'hier)
@@ -272,6 +275,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     if (!nurLesen && vertretungAn())
       inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />}{inhalt}</>;
   }
+  // G1 : les Aufträge du jour, sous la clé seulement (AUS : `inhalt` d'hier, le même élément)
+  if (ansicht === "tag" && !nurLesen && bericht && !fehler && tagesberichtAuftragAn())
+    inhalt = <><AuftraegeBlock key={datum} datum={datum} heute={heute} />{inhalt}</>;
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
   const entwuerfe = schnell && bericht && bericht.profil_id

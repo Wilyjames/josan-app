@@ -57,7 +57,7 @@ const TAG_NEU = { datum: "2026-10-05", status: "buero", von: "08:15", bis: "16:4
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG, "20261125210000_tagesbericht_vorrat.sql"] });   // C1-a (20261125210000) hors du monde : elle exige D1 (20261125200000, garde) et a son propre banc (vorrat-pglite)
+  db = await weltAufbauen({ ohne: [MIG, "20261125210000_tagesbericht_vorrat.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // C1-a (20261125210000) hors du monde : elle exige D1 (20261125200000, garde) et a son propre banc (vorrat-pglite) ; G1 (260000, et 340000 qui exige D4) hors du monde (intégration TB.2)
   await db.query("insert into auth.users (id, email) values ($1, $2)", [GF.sub, GF.email]);
   await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, 'disposition', $3, $4, true)",
     [GF.sub, GF.email, GF.drole, GF.name]);

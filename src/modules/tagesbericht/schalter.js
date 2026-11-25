@@ -40,6 +40,10 @@
 //  droit neuf, aucune vue neuve, aucun menu : tant que `tagesberichtVertretungAn()` est faux, rien ne change (aucune
 //  requête D, les écrans d'hier tels quels, l'instantané de repeinte d'hier). Allumée, les écrans D3 se montrent
 //  dans les vues existantes, et l'instantané (`tagesberichtSchalterStand`) change pour que la coque repeigne.
+//
+//  G1 (Auftrag) — clé propre `tagesbericht:auftrag`, EN PLUS de la clé du module : le bloc « Aufträge » dans le jour
+//  de « Mein Tagesbericht », l'onglet « Aufträge » de « Tagesberichte Team ». Aucun droit neuf, aucune vue neuve,
+//  aucun menu : tant que `tagesberichtAuftragAn()` est faux, les écrans d'hier, mêmes objets.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -121,6 +125,16 @@ export const VORRAT_SCHALTER = "tagesbericht:vorrat";
  *  sans carte, carte illisible ou lecteur en panne : faux — « Mein Tagesbericht » d'hier, au bit près. */
 export function tagesberichtVorratAn() {
   try { return tagesberichtAn() && schalterAn(VORRAT_SCHALTER) === true; } catch { return false; }
+}
+
+/** G1 (Auftrag) : la clé propre `tagesbericht:auftrag` (fiche docs/schalter/tagesbericht-auftrag.md). */
+export const AUFTRAG_SCHALTER = "tagesbericht:auftrag";
+
+/** G1 : les Aufträge (bloc « Aufträge » du jour, onglet « Aufträge » de la leitung) sont-ils allumés ? Il faut les
+ *  DEUX clés (`tagesbericht:modul` ET `tagesbericht:auftrag`) ; sans carte, carte illisible ou lecteur en panne : faux.
+ *  Faux : aucun écran ne change, aucune requête ne part, aucun todo n'est écrit. */
+export function tagesberichtAuftragAn() {
+  try { return tagesberichtAn() && schalterAn(AUFTRAG_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

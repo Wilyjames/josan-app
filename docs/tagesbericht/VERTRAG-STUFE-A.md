@@ -485,6 +485,32 @@ section d'étape est rendue). B · zurücknehmen : la marque « — zurückgenom
 `_absagen`, `_fenster` (bis < grenze ; jamais « bis auf Weiteres »). `vorher` / `faellig` / `geloescht` / `nachher` portent ces
 12 clés.
 
+### 2 octies. Auftrag (G1 `20261125260000` — concept TB.2 v7 §4 G, clé `tagesbericht:auftrag`)
+
+Clés `tagesbericht:modul` ET `tagesbericht:auftrag` ; l'une absente → 42501 « Aufträge sind ausgeschaltet ». Le commandement EST un
+todo existant de `state:koordination.todos` (id = id de l'Auftrag `tba-…`, champs existants seulement, `refTabelle`
+« tagesbericht_auftraege ») ; le serveur du module garde l'adresse (fonction), la Frist et le journal de réception.
+Client : `auftrag.js` (règles pures), `auftragDienst.js` (geste en deux temps), `traegerAm.js` (celui de D2 : le STUB D de G1 remplacé à l'intégration TB.2), écrans
+`AuftraegeBlock.jsx` (jour de la personne) et `AuftraegeLeitung.jsx` (onglet « Aufträge » de la leitung).
+
+| RPC | Qui | Rend |
+|---|---|---|
+| `tagesbericht_auftrag_abteilung_setzen(p_funktion text, p_rolle text)` | leitung | `{ funktion_id, rolle }` |
+| `tagesbericht_auftrag_anlegen(p_id text, p_funktion text, p_frist timestamptz)` | leitung, porte `e18_01` scharf | Auftrag |
+| `tagesbericht_auftraege_lesen(p_datum date)` | leitung : tout ; bureau : ses fonctions (règle ci-dessous) | `{ datum, quittung_stunden, auftraege, abteilungen? }` |
+| `tagesbericht_auftrag_uebernehmen(p_id text)` | qui voit l'Auftrag aujourd'hui | Auftrag (PT409 « Schon übernommen » → client KONFLIKT_CODE) |
+| `tagesbericht_auftrag_auskunft()` | soi | `{ quittungen: [{ auftrag_id, funktion_id, art, grund, datum, am }] }` |
+
+Auftrag = `{ id, funktion_id, funktion, rolle, frist, erstellt_am, als: null|"haupt"|"vertretung", ohne_quittung,
+empfang: null | leitung { art, grund, datum, am, profil_id } | bureau { art, datum, am, von_mir } }`.
+Visibilité d'un bureau (jour `p_datum`, fenêtre : envoyé dans les 60 jours) : titulaire en vigueur toujours ; remplaçant si
+D1 (`tagesbericht_traeger_am`, 20261125200000) le désigne porteur du jour (titulaires absents, rang, « Kann nicht », jours
+ouvrés RP), ou 4 h d'horloge (`QUITTUNG_STUNDEN`) sans quittance, ou s'il l'a quittancé. Sans D1, 20261125260000 refuse
+de se poser (P0001).
+Auskunft (Art. 15 / 20) : 20261125340000 (numéro PROPOSÉ, après D4 20261125320000) ajoute au sommaire de
+`tagesbericht_auskunft()` la section `auftrag_quittungen: [{ auftrag_id, funktion_id, funktion, rolle, art, datum, am,
+frist }]` — seulement s'il y en a (sinon le JSON de D4 au bit près) ; jamais le `grund`.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -548,6 +574,9 @@ tb-ziel-bezug tb-ziel-check tb-ziele tb-ziele-inhalt tb-ziel-zweck tb-ziel-karte
 tb-ziel-zeile tb-ziel-balken tb-ziel-balken-fuellung tb-ziel-wert tb-ziel-jauge tb-ziel-ergebnis tb-ziel-gesten tb-ziel-schritte
 tb-ziel-form tb-ziel-eingabe tb-ziel-tafel-bereich tb-ziel-tafel tb-ziel-zelle tb-ziel-wiederkehrend tb-ziel-auszuege
 tb-ziel-auszug-liste                                               (E1–E3 : Ziele, §2 quinquies, §16 bis)
+tb-auftrag tb-auftrag-kopf tb-auftrag-liste tb-auftrag-karte tb-auftrag-karte--vertretung tb-auftrag-titel tb-auftrag-meta
+tb-auftrag-zustand tb-auftrag-zustand--ueberfaellig tb-auftrag-zustand--ohne-quittung tb-auftrag-zustand--uebernommen
+tb-auftrag-aktion tb-auftrag-form tb-auftrag-frist tb-auftrag-uebersicht   (G1 : Aufträge, §26 ; boutons de tb-auftrag-aktion = 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

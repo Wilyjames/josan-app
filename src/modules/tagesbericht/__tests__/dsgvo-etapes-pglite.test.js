@@ -119,7 +119,7 @@ async function alleAnderen() {
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...KETTE, LERNEN, MIG, "20261125210000_tagesbericht_vorrat.sql"] });   // C (intégration TB.2) : hors du monde, elle exige D1
+  db = await weltAufbauen({ ohne: [...KETTE, LERNEN, MIG, "20261125210000_tagesbericht_vorrat.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // C (intégration TB.2) : hors du monde, elle exige D1   // G1 (260000, 340000) : hors du monde (intégration TB.2)
   for (const f of KETTE) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

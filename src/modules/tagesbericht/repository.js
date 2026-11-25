@@ -72,11 +72,22 @@
 //    · rangSetzen(zuordnung, rang) / geteiltSetzen(funktion, geteilt) : une op de tagesbericht_stamm_schreiben
 //        (T3 §4 : op « zuordnung » + rang, op « funktion » + geteilt) bâtie sur la ligne du Stamm, tout le reste
 //        inchangé → { angewendet: 1 } ; 22023 « Rang schon vergeben », « Zwei Hauptverantwortliche … ».
+//  G1 (Auftrag, 20261125260000, clés tagesbericht:modul ET tagesbericht:auftrag ; l'une absente = 42501
+//  « Aufträge sind ausgeschaltet ») — le todo lui-même s'écrit par la porte existante des todos (auftragDienst.js) :
+//    · auftragAbteilungSetzen({ funktion, rolle })  → { funktion_id, rolle } (leitung)
+//    · auftragAnlegen({ id, funktion, frist })        → Auftrag (leitung ; porte e18_01 non scharf → 42501)
+//    · auftraegeLesen({ datum })                      → { datum, quittung_stunden, auftraege, abteilungen? }
+//    · auftragUebernehmen({ id })                     → Auftrag (PT409 « Schon übernommen » → KONFLIKT_CODE)
+//  Conflit : le serveur G1 lève PT409 (HTTP 409, jamais rejoué ; règle 20261021225500) ; le mappage PT409 → KONFLIKT_CODE
+//  (message du serveur gardé) est celui de FIX6 dans fehlerAus — aucun mappage local à G1.
+//    · auftragAuskunft()                              → { quittungen } (Art. 15, toujours soi)
+//  DÉMO : aucune requête ; la lecture rend une liste vide, une écriture un refus lisible (auftragDemo.js).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
+import { demoAuftrag } from "./auftragDemo.js";
 
 export const KONFLIKT_CODE = "40001";
 export const OHNE_NETZ_TEXT = "Keine Verbindung — bitte später erneut versuchen.";
@@ -265,6 +276,35 @@ export const tagesberichtRepository = Object.freeze({
     if (demoAktiv()) return demo(() => demoTagesbericht().schwaerzen(args), { schreibt: true });
     return aufruf(SCHWAERZEN_NICHT, (supabase) => supabase.rpc("tagesbericht_text_schwaerzen", args));
   },
+  /** G1 · l'Abteilung d'une fonction (leitung ; rolle null = aucune). → { funktion_id, rolle } */
+  auftragAbteilungSetzen({ funktion, rolle = null } = {}) {
+    const args = { p_funktion: funktion == null ? null : String(funktion), p_rolle: rolle == null || rolle === "" ? null : String(rolle) };
+    if (demoAktiv()) return demo(() => demoAuftrag().abteilungSetzen(args), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_abteilung_setzen", args));
+  },
+  /** G1 · un Auftrag naît au serveur (leitung) ; le todo du même id s'écrit ensuite. → Auftrag */
+  auftragAnlegen({ id, funktion, frist } = {}) {
+    const args = { p_id: id == null ? null : String(id), p_funktion: funktion == null ? null : String(funktion), p_frist: frist || null };
+    if (demoAktiv()) return demo(() => demoAuftrag().anlegen(args), { schreibt: true });
+    return aufruf(AUFTRAG_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_anlegen", args));
+  },
+  /** G1 · les Aufträge d'un jour (datum null = aujourd'hui) : la leitung tout, un bureau ce qu'il porte. */
+  auftraegeLesen({ datum = null } = {}) {
+    const args = { p_datum: datum || null };
+    if (demoAktiv()) return demo(() => demoAuftrag().lesen(args));
+    return aufruf(AUFTRAEGE_NICHT, (supabase) => supabase.rpc("tagesbericht_auftraege_lesen", args));
+  },
+  /** G1 · « Übernehmen » : la quittance (une seule par Auftrag). → Auftrag */
+  auftragUebernehmen({ id } = {}) {
+    const args = { p_id: id == null ? null : String(id) };
+    if (demoAktiv()) return demo(() => demoAuftrag().uebernehmen(args), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_uebernehmen", args));
+  },
+  /** G1 · Art. 15 : ses propres quittances. → { quittungen } */
+  auftragAuskunft() {
+    if (demoAktiv()) return demo(() => demoAuftrag().auskunft());
+    return aufruf(AUSKUNFT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_auskunft", {}));
+  },
 });
 
 // ---- G3 · Lernen (20261125230000, clés tagesbericht:modul ET tagesbericht:lernen) ----
@@ -428,6 +468,10 @@ export const vertretungRepository = Object.freeze({
     return tagesberichtRepository.stammSchreiben([geteiltOp(funktion, geteilt)]);
   },
 });
+
+// ---- G1 · Auftrag ----
+const AUFTRAG_NICHT = "Auftrag nicht gesendet — bitte erneut versuchen.";
+const AUFTRAEGE_NICHT = "Aufträge konnten nicht geladen werden.";
 
 // ---- A+2 · Datenschutz ----
 const HINWEIS_NICHT = "Datenschutzhinweis konnte nicht geladen werden.";

@@ -1892,6 +1892,16 @@
    "fiche": "docs/schalter/tagesbericht-ziele.md",
    "migration": "20261125240000_tagesbericht_ziele.sql",
    "bemerkung": "25.11 (Tagesbericht E1–E3 · Ziele, concept v7 §4 E, axe T4) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_ziele_lesen, tagesbericht_ziele_schreiben, tagesbericht_messpunkt_schreiben, tagesbericht_zielbezug_schreiben, tagesbericht_ziele_jauge, tagesbericht_hindernis_auszuege (tagesbericht_ziele_konto). Absente (null) = AUS : 42501, rien lu ni écrit ; client : Mein Tagesbericht, la carte de tâche, le Status-Spiegel et Tagesberichte Team d hier (même objet). RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 (contrôle des performances : aucune échelle, note, classement ni lien de rémunération ; jauges par fonction, seuil 2 auteurs). Retour : valeur \"aus\" par UPDATE, aucune donnée retirée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:auftrag",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-auftrag.md",
+   "migration": "20261125260000_tagesbericht_auftrag.sql",
+   "bemerkung": "25.11 (Tagesbericht G1 · Auftrag, concept TB.2 v7 §4 G) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_auftrag_abteilung_setzen, tagesbericht_auftrag_anlegen, tagesbericht_auftraege_lesen, tagesbericht_auftrag_uebernehmen, tagesbericht_auftrag_auskunft (tagesbericht_auftrag_konto, 20261125260000). Absente (null) = AUS : 42501, rien lu ni écrit, aucun todo né, écrans d hier (mêmes objets). RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" SEULEMENT après que M8 a armé la porte C15 e18_01 (garde serveur des todos, 20261113432920, scharf = false aujourd hui) — tagesbericht_auftrag_anlegen refuse (42501) tant qu elle ne l est pas — et après la relecture M8.ersatz-m3. Retour : valeur \"aus\" par UPDATE ; les todos nés restent des todos, aucune donnée retirée."
   }
  ]
 }

@@ -30,6 +30,9 @@
 //     tiennent 4,5:1 clair ET sombre ; « Als Thema übernehmen », « Ablehnen », « Übernehmen », « Abbrechen » font 44 px
 //     (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §21 après 18, avant 19 et 17 (la dernière).
 //   ⑪ D3, la Vertretung (§20) ; ⑫ C1-c, le Wochenvorrat (§27, avant 17) : classes au contrat §4, 4,5:1, 44 px, rien ne déborde.
+//   ⑬ G1, Aufträge (§26) : les classes tb-auftrag* sont au contrat §4 et déclarées ; titre, méta, pastilles d'état et
+//     tuile tiennent 4,5:1 clair ET sombre ; les gestes font 44 px (375 et 1500 px) ; rien ne déborde ; §26 entre 15 et 18
+//     (donc avant 21, 19 et 17, la dernière).
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -96,11 +99,16 @@ describe("① chaque classe du contrat §4 est déclarée", () => {
     const dir = path.join(RACINE, "src/modules/tagesbericht/components");
     const ecrans = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".jsx")) : [];
     const manquent = [];
+    // G1 : une classe se juge UNE fois (la feuille de l'app nettoyée une seule fois) — même verdict, sans relire
+    // 13 000 lignes à chaque occurrence (le cas passait la limite de 20 s sous la charge du banc complet).
+    const nuApp = ohneKommentare(css);
+    const vu = new Map();
+    const da = (k) => { if (!vu.has(k)) vu.set(k, new RegExp("\\." + k.replace(/-/g, "\\-") + "(?![\\w-])").test(nuApp)); return vu.get(k); };
     for (const f of ecrans) {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
       for (const m of src.matchAll(/["'`]([^"'`]*\btb-[^"'`]*)["'`]/g)) {
         for (const k of m[1].split(/[\s{}$]+/)) {
-          if (/^tb-[a-z0-9-]*[a-z0-9]$/.test(k) && !/^tb-(tag|thema|zeit)-/.test(k) && !deklariert(css, k)) manquent.push(f + " : " + k);
+          if (/^tb-[a-z0-9-]*[a-z0-9]$/.test(k) && !/^tb-(tag|thema|zeit)-/.test(k) && !da(k)) manquent.push(f + " : " + k);
         }
       }
     }
@@ -1074,5 +1082,72 @@ describe("⑫ C1-c : Wochenvorrat (§27) — la réserve de la KW", () => {
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
     expect(ohneKommentare(sec), "ni pastille ni badge").not.toMatch(/badge|pastille|tb-vorrat-zahl/);
+  });
+});
+
+// ------------------------------------------------------------------ G1 · Aufträge (§26)
+describe("⑬ G1 : Aufträge (§26, posée entre 15 et 18, donc avant 19 et 17) — le bloc du jour, l'onglet de la leitung, la tuile par fonction", () => {
+  const AU = ["tb-auftrag", "tb-auftrag-kopf", "tb-auftrag-liste", "tb-auftrag-karte", "tb-auftrag-karte--vertretung", "tb-auftrag-titel",
+    "tb-auftrag-meta", "tb-auftrag-zustand", "tb-auftrag-zustand--ueberfaellig", "tb-auftrag-zustand--ohne-quittung",
+    "tb-auftrag-zustand--uebernommen", "tb-auftrag-aktion", "tb-auftrag-form", "tb-auftrag-frist", "tb-auftrag-uebersicht"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes tb-auftrag* sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(AU.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-auftrag")).sort()).toEqual([...AU].sort());
+    expect(AU.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 26 est posée après 15 et avant 18 (que ⑧ veut entre 15 et 17), donc avant 21, 19 et 17 ; 17 reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 26 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-auftrag/);
+    expect(TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 18 ·"))).not.toMatch(/tb-auftrag/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] titre, méta, pastilles d'état, en-tête et tuile se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["kopf h3", wert(".tb-auftrag-kopf>h3", "color"), F],
+        ["kopf span", wert(".tb-auftrag-kopf>span", "color"), F],
+        ["titel sur la carte", wert(".tb-auftrag-titel", "color"), H],
+        ["meta sur la carte", wert(".tb-auftrag-meta", "color"), H],
+        ["meta sur la surface (formulaire)", wert(".tb-auftrag-meta", "color"), F],
+        ["zustand", wert(".tb-auftrag-zustand", "color"), wert(".tb-auftrag-zustand", "background")],
+        ["zustand überfällig", wert(".tb-auftrag-zustand", "color"), wert(".tb-auftrag-zustand--ueberfaellig", "background")],
+        ["zustand ohne Quittung", wert(".tb-auftrag-zustand", "color"), wert(".tb-auftrag-zustand--ohne-quittung", "background")],
+        ["zustand übernommen", wert(".tb-auftrag-zustand", "color"), wert(".tb-auftrag-zustand--uebernommen", "background")],
+        ["tuile", wert(".tb-auftrag-uebersicht>li", "color"), H],
+        ["tuile span", wert(".tb-auftrag-uebersicht>li>span", "color"), H],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("« Übernehmen », « Auftrag senden », « Abteilung speichern », « Erneut versuchen » font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        for (const huelle of [[el("section", "tb-auftrag"), el("ul", "tb-auftrag-liste"), el("li", "tb-auftrag-karte")], [el("section", "tb-auftrag"), el("div", "tb-auftrag-form")]]) {
+          const m = R.rechnen(PILE("hell", ...huelle, el("div", "tb-auftrag-aktion"), el("button", k)), { breite });
+          expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+          expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+        }
+      }
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, la pastille ne coupe pas, aucune largeur fixe", () => {
+    for (const k of [".tb-auftrag", ".tb-auftrag-kopf", ".tb-auftrag-liste", ".tb-auftrag-karte", ".tb-auftrag-meta", ".tb-auftrag-aktion",
+      ".tb-auftrag-form", ".tb-auftrag-frist", ".tb-auftrag-uebersicht>li"]) expect(wert(k, "min-width"), k).toBe("0");
+    for (const k of [".tb-auftrag", ".tb-auftrag-titel", ".tb-auftrag-meta", ".tb-auftrag-uebersicht>li"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    for (const k of [".tb-auftrag-kopf", ".tb-auftrag-meta", ".tb-auftrag-aktion", ".tb-auftrag-frist"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    expect(wert(".tb-auftrag", "max-width")).toBe("100%");
+    expect(wert(".tb-auftrag-zustand", "white-space")).toBe("nowrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 26 ·"), TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
   });
 });

@@ -126,7 +126,7 @@ const themenAm = (wer, datum) => q("select thema_id::text, funktion_id, art from
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, ...ANDERE, MIG] });
+  db = await weltAufbauen({ ohne: [...DAVOR, ...ANDERE, MIG, "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // G1 (260000, 340000) : hors du monde (intégration TB.2)
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
