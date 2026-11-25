@@ -3,7 +3,11 @@
 //  joué APRÈS les droits de table de Supabase, comme en prod ; la nôtre jouée à part pour mesurer avant / après).
 //  Données INVENTÉES, noms de démo. Le jour de Berlin est FIXÉ (public.tagesbericht_heute() relit `tb.heute`) :
 //  vendredi 20.11.2026.
-//   ⓪ sans la migration : aucune RPC (42883) ; puis la migration ; refus · clé tagesbericht:ablauf absente / « aus »
+//  D1 (20261125200000, « qui porte la fonction ») : la VRAIE migration de D1 en FIXTURE de banc
+//  (__tests__/fixtures/, copiée telle quelle d'origin/ersatz/tb-g1-auftrag-r3, md5 9cb200f70358 épinglé, jamais dans
+//  supabase/migrations) ; M8 la remplace à l'intégration.
+//   ⓪ sans la migration : aucune RPC (42883) ; SANS D1 : la garde lève (P0001), rien n'est posé ; puis D1 (fixture),
+//     puis la migration ; refus · clé tagesbericht:ablauf absente / « aus »
 //     / autre valeur (module « an »), module absent (clé « an ») → les 3 RPC 42501, rien écrit
 //   ① refus · anon, Mitarbeiter, bureau inactif → 42501 ; refus · bureau sur les modèles (lire, écrire) → 42501
 //   ② modèles : créer (version 1), relire (sans geaendert_von), modifier (version + 1), rejeu identique (même
@@ -11,16 +15,18 @@
 //   ③ forme fermée — refus nommés 22023 : 0 étape, 9 étapes, ordre 1 2 2 (Rücksprung), ordre 2 1, champ « zurueck »,
 //     champ « ablauf » (récursion), champ « link » (P5), champ inconnu du modèle, fonction inconnue, fonction
 //     archivée, titre vide, titre > 120, frist 31, −1, 1,5, texte, id invalide, nom vide ; rien écrit
-//   ④ stub D (tagesbericht_ablauf_traeger, nom propre : tagesbericht_traeger_am appartient à D1) par tagesbericht_ablauf_empfaenger : titulaire présent ; titulaire absent
-//     (krank) → remplaçant ; remplaçant absent aussi → non couverte ; fonction partagée (Q6) → deux ;
-//     affectation archivée ignorée ; compte inactif ignoré ; la réponse ne porte NI statut NI art (R3)
+//   ④ porteur D (tagesbericht_ablauf_traeger → tagesbericht_traeger_am de D1) par tagesbericht_ablauf_empfaenger :
+//     titulaire présent ; titulaire absent (krank) → remplaçant ; remplaçant absent aussi → non couverte ; fonction
+//     partagée (Q6) → UN porteur (le premier titulaire présent, règle de D1) ; affectation archivée ignorée ; compte
+//     inactif ignoré ; fenêtre d'absence D1 → le remplaçant de plus petit rang ; « Kann nicht » → le rang suivant ;
+//     la réponse ne porte NI statut NI art (R3)
 //   ⑤ refus · fonction hors de tout modèle actif (ou seulement dans un modèle archivé) → 42501 ; refus · date hors
-//     [heute − 7 ; heute + 30] → 22023 ; refus · funktion / datum null → 22023
+//     [heute − 7 ; heute + 7] → 22023 (leitung : J+8 refusé, J+7 lu ; bureau : J+8 → 42501) ; refus · funktion / datum null → 22023
 //   ⑥ refus · table et fonctions internes en direct → 42501 ; droits EXECUTE ; RLS / policies ; service_role sans
 //     DELETE ; tabellen_klassen ; role_permissions intact ; aucune ligne dans event_log ni app_state ; texte de la
 //     migration (aucun DELETE, aucun droit, aucun mot de paie) ; refus · aucune fonction de 20261125270000 ne
-//     contient 40001 (texte du fichier + prosrc) ; tagesbericht_traeger_am (D1) ni créée ni appelée (texte HORS
-//     commentaires « -- … » : les commentaires le nomment, pour dire qu'il appartient à D1)
+//     contient 40001 (texte du fichier + prosrc) ; tagesbericht_traeger_am (D1) jamais créée, APPELÉE par
+//     tagesbericht_ablauf_traeger ; la garde ⓪ (P0001) en tête
 //   ⑦ aller → retour (fonctions parties, table et modèles gardés, la base marche ; tagesbericht_traeger_am
 //     jamais touchée) → re-aller
 //   ⑧ le porteur inscrit le relais de SON étape (tagesbericht_ablauf_weitergabe_eintragen, décision du propriétaire
@@ -31,15 +37,24 @@
 //   ⑨ DSGVO R3 : un compte bureau ne sonde pas les porteurs — porteur de l'étape n → fonction n + 1 aujourd'hui OK ;
 //     refus · bureau qui sonde une autre fonction → 42501 ; refus · bureau qui sonde J+3 (ou hier) → 42501 ;
 //     refus · dossier interrompu ne compte pas ; la leitung garde la vue large (J+3, toute fonction d'un modèle)
+//   ⑪ (r4, k97p B1) une Vertretung que D1 désigne (titulaire en fenêtre d'absence, sans jour urlaub/krank/frei)
+//     porte l'étape et RELAIE (42501 avec le bouchon d'avant) ; le titulaire absent ne relaie plus (42501)
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 
 const MIG = "20261125270000_tagesbericht_ablauf.sql";
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125270000_tagesbericht_ablauf_inverse.sql");
+/** La VRAIE migration de D1, en fixture de banc (copie d'origin/ersatz/tb-g1-auftrag-r3) — md5 épinglé ; M8 la remplace à l'intégration. */
+const D1 = "20261125200000_tagesbericht_vertretung.sql";
+const D1_FIXTURE = path.join(process.cwd(), "src", "modules", "tagesbericht", "__tests__", "fixtures", D1);
+const D1_MD5 = "9cb200f70358";
+const md5 = (t) => crypto.createHash("md5").update(t).digest("hex");
+const meldung = async (p) => { try { await p; return "ok"; } catch (e) { return `${e.code} ${String(e.message || e)}`; } };
 // le module, dans l'ordre ; joué après les droits de table de Supabase (comme en prod)
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
@@ -118,7 +133,7 @@ const eintragen = (wer, id, nr) => rpc(wer, "select public.tagesbericht_ablauf_w
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG] });
+  db = await weltAufbauen({ ohne: [...DAVOR, D1, MIG] });   // D1 : jouée à part (fixture), après le module
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -160,11 +175,22 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
-  it("⓪ sans la migration : aucune RPC (42883) ; puis la migration se joue (deux fois)", async () => {
+  it("⓪ sans la migration : aucune RPC (42883) ; SANS D1 → P0001, rien posé ; avec D1 (fixture) la migration se joue (deux fois)", async () => {
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     await schalter(AN);
     expect(await code(lesen("gf"))).toBe("42883");
     await schalter({});
+    // SANS D1 : la garde ⓪ lève P0001, et rien ne reste (ni table, ni fonction)
+    expect((await eins("select to_regprocedure('public.tagesbericht_traeger_am(text,date)')::text p")).p, "D1 absente").toBeNull();
+    const ohneD1 = await meldung(db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8"))));
+    expect(ohneD1).toMatch(/^P0001 D1 \(20261125200000_tagesbericht_vertretung\) doit être posée avant 20261125270000/);
+    expect(await eins("select to_regclass('public.tagesbericht_ablaeufe')::text t")).toEqual({ t: null });
+    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, `${f} sans D1`).toBeNull();
+    // D1 (fixture, md5 épinglé), puis la nôtre
+    expect(md5(fs.readFileSync(D1_FIXTURE, "utf8")).slice(0, 12)).toBe(D1_MD5);
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(D1_FIXTURE, "utf8")));
+    // Q6 : la fonction « geteilt » est partagée (case de D1) — sans elle, deux titulaires = konflikt
+    await q("update public.tagesbericht_funktionen set geteilt = true where id = 'geteilt'");
     await spielen(db, MIG);
     await spielen(db, MIG);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
@@ -262,7 +288,7 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     await schreiben("gf", { ...neu(neun.slice(0, 8)), version: 1, archiviert: true });
   });
 
-  it("④ stub D (tagesbericht_ablauf_traeger) : titulaire présent, absent → remplaçant, non couverte, partagée, archivée, inactif ; jamais statut ni art", async () => {
+  it("④ porteur D = règle de D1 (tagesbericht_ablauf_traeger → tagesbericht_traeger_am) : titulaire présent, absent → remplaçant, non couverte, partagée, archivée, inactif, fenêtre d'absence, rang, Kann nicht ; jamais statut ni art", async () => {
     await schalter(AN);
     const r = await empf("gf", "tank", HEUTE);
     expect(Object.keys(r).sort(), "rien d'autre ne sort").toEqual(["besetzt", "datum", "empfaenger", "funktion_id"]);
@@ -273,12 +299,28 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
       .toEqual({ funktion_id: "tank", datum: "2026-11-17", besetzt: false, empfaenger: [] });
     expect(await empf("gf", "ln", "2026-11-18"), "titulaire frei, aucun remplaçant").toMatchObject({ besetzt: false, empfaenger: [] });
     expect((await empf("gf", "ln", HEUTE)).empfaenger, "l'affectation archivée de Bea est ignorée").toEqual([K.carl.sub]);
-    expect((await empf("gf", "geteilt", HEUTE)).empfaenger, "Q6 : deux titulaires").toEqual([K.bea.sub, K.carl.sub].sort());
+    expect((await empf("gf", "geteilt", HEUTE)).empfaenger, "Q6 : D1 désigne UN porteur, le premier titulaire présent").toEqual([K.bea.sub]);
     expect((await empf("gf", "geteilt", "2026-11-19")).empfaenger, "un des deux absent").toEqual([K.carl.sub]);
     expect(await empf("gf", "inakt", HEUTE), "compte inactif : personne").toMatchObject({ besetzt: false, empfaenger: [] });
     expect((await empf("gf", "lohn", HEUTE)).empfaenger, "la leitung lit le porteur d'une étape").toEqual([K.dora.sub]);
-    const alles = JSON.stringify([await empf("gf", "tank", "2026-11-19"), await empf("gf", "tank", "2026-11-17")]);
-    expect(alles).not.toMatch(/krank|urlaub|frei"|haupt|vertretung|status|grund/);
+    // D1 : fenêtre d'absence (sans jour urlaub/krank/frei), rang des remplaçants, « Kann nicht »
+    await stammSchreiben([
+      { art: "funktion", id: "kasse", name: "Kasse", position: 9 },
+      { art: "zuordnung", id: uid(41), profil_id: K.bea.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: "2026-01-01" },
+      { art: "zuordnung", id: uid(42), profil_id: K.carl.sub, funktion_id: "kasse", rolle: "vertretung", gueltig_ab: "2026-01-01" },
+      { art: "zuordnung", id: uid(43), profil_id: K.dora.sub, funktion_id: "kasse", rolle: "vertretung", gueltig_ab: "2026-01-01" },
+    ]);
+    await q("update public.tagesbericht_zuordnungen set rang = case profil_id when $1::uuid then 1 else 2 end where funktion_id = 'kasse' and art = 'vertretung'", [K.dora.sub]);
+    await schreiben("gf", { id: "kasse_ablauf", name: "Kasse", schritte: [schritt(1, "kasse")] });
+    const TAG = "2026-11-24";
+    expect((await empf("gf", "kasse", TAG)).empfaenger, "titulaire présent").toEqual([K.bea.sub]);
+    await q("insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values ($1, $2, $3, $3, 'selbst')", [uid(44), K.bea.sub, TAG]);
+    expect((await empf("gf", "kasse", TAG)).empfaenger, "fenêtre d'absence D1 → le remplaçant de rang 1 (le bouchon d'avant : Bea)").toEqual([K.dora.sub]);
+    await q("insert into public.tagesbericht_absagen (funktion_id, profil_id, datum) values ('kasse', $1, $2)", [K.dora.sub, TAG]);
+    expect((await empf("gf", "kasse", TAG)).empfaenger, "« Kann nicht » du rang 1 → le rang 2").toEqual([K.carl.sub]);
+    expect((await empf("gf", "kasse", "2026-11-23")).empfaenger, "la fenêtre ne couvre que son jour").toEqual([K.bea.sub]);
+    const alles = JSON.stringify([await empf("gf", "tank", "2026-11-19"), await empf("gf", "tank", "2026-11-17"), await empf("gf", "kasse", TAG)]);
+    expect(alles).not.toMatch(/krank|urlaub|frei"|haupt|vertretung|status|grund|rang|fenster|absage/);
   });
 
   it("⑤ refus · fonction hors de tout modèle actif → 42501 ; seulement dans un modèle archivé → 42501 ; date hors fenêtre / null → 22023", async () => {
@@ -287,9 +329,11 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(await code(empf("gf", "nur_alt", HEUTE))).toBe("42501");
     expect(await code(empf("gf", "gibt_es_nicht", HEUTE))).toBe("42501");
     expect(await code(empf("gf", "tank", "2026-11-12")), "heute − 8").toBe("22023");
-    expect(await code(empf("gf", "tank", "2026-12-21")), "heute + 31").toBe("22023");
+    expect(await meldung(empf("gf", "tank", "2026-11-28")), "leitung, heute + 8 (k97p B2)").toBe("22023 Datum außerhalb des Fensters (heute − 7 bis heute + 7)");
+    expect(await code(empf("gf", "tank", "2026-12-20")), "leitung, heute + 30 (accepté en r3)").toBe("22023");
+    expect(await code(empf("bea", "tank", "2026-11-28")), "bureau, heute + 8").toBe("42501");
     expect(await code(empf("gf", "tank", "2026-11-13")), "heute − 7 : dans la fenêtre").toBe("ok");
-    expect(await code(empf("gf", "tank", "2026-12-20")), "heute + 30 : dans la fenêtre").toBe("ok");
+    expect(await code(empf("gf", "tank", "2026-11-27")), "heute + 7 : dans la fenêtre").toBe("ok");
     expect(await code(empf("bea", null, HEUTE))).toBe("22023");
     expect(await code(empf("bea", "tank", null))).toBe("22023");
   });
@@ -341,8 +385,14 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     expect(nu.match(/update public\.app_state[\s\S]*?;/g)).toEqual([expect.stringMatching(/where key = 'state:ketten' and version is not distinct from v_row\.version;$/)]);
     expect(nu).not.toMatch(/insert into public\.app_state|delete from public\.app_state/i);
     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
-    // texte HORS commentaires (`nu` : chaque « -- … » retiré) — les commentaires NOMMENT D1 pour dire qu'il lui appartient
-    expect(nu, "hors commentaires, le nom de D1 n'est ni créé ni appelé").not.toMatch(/tagesbericht_traeger_am/);
+    // texte HORS commentaires (`nu` : chaque « -- … » retiré) — D1 n'est JAMAIS créée ici ; elle est APPELÉE (une fois),
+    // et la garde ⓪ en tête exige sa présence (P0001)
+    expect(nu, "jamais créée ici").not.toMatch(/function\s+public\.tagesbericht_traeger_am\b/i);
+    expect(nu.match(/public\.tagesbericht_traeger_am\(p_funktion, p_datum\)/g), "appelée par tagesbericht_ablauf_traeger").toHaveLength(1);
+    expect(nu, "la garde ⓪ en tête").toMatch(/^\s*do \$garde\$[\s\S]*to_regprocedure\('public\.tagesbericht_traeger_am\(text,date\)'\) is null[\s\S]*errcode = 'P0001'/);
+    const corps = (await eins("select prosrc from pg_proc where oid = 'public.tagesbericht_ablauf_traeger(text,date)'::regprocedure")).prosrc;
+    expect(corps, "le corps appelle D1").toMatch(/public\.tagesbericht_traeger_am\(p_funktion, p_datum\)/);
+    expect(corps, "plus de bouchon sur les zuordnungen").not.toMatch(/tagesbericht_zuordnungen|tagesbericht_tage/);
   });
 
   it("⑥ refus · aucune fonction de 20261125270000 ne contient 40001 (texte du fichier + prosrc) ; la version périmée dit PT409", async () => {
@@ -496,5 +546,29 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     await todos("erledigt");
     expect(await eintragen("bea", ID, 1)).toEqual({ kette_id: ID, nr: 1, eingetragen: 2, unveraendert: false });
     expect((await dossierLesen()).schritte[1]).toMatchObject({ code: "folge_2", stand: "erledigt" });
+  });
+
+  it("⑪ (r4, k97p B1) la Vertretung que D1 désigne porte l'étape et RELAIE ; le titulaire en fenêtre d'absence ne relaie plus", async () => {
+    // Bea (titulaire de tank) est en fenêtre d'absence D1 aujourd'hui, SANS jour urlaub/krank/frei : D1 désigne Carl (vertretung)
+    await schalter(AN);
+    await legen("state:ketten", [ANDERE, dossier(ID), ABGEBROCHEN]);
+    await legen("state:koordination", { todos: [aufgabe(ID, 1, K.carl.sub, "erledigt"), aufgabe(ID, 2, K.carl.sub, "zugewiesen", { gesetztVon: "Carl Conrad" }),
+      aufgabe(ID, 3, K.dora.sub, "zugewiesen")], ziele: [], berichte: [] });
+    expect(await eins("select count(*)::int n from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, HEUTE])).toEqual({ n: 0 });
+    await q("insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values ($1, $2, $3, $3, 'leitung')", [uid(45), K.bea.sub, HEUTE]);
+    try {
+      expect((await empf("gf", "tank", HEUTE)).empfaenger, "D1 : Carl porte tank aujourd'hui").toEqual([K.carl.sub]);
+      expect(await code(eintragen("bea", ID, 1)), "la titulaire absente ne porte pas l'étape").toBe("42501");
+      const vorher = await ketten();
+      expect(await eintragen("carl", ID, 1), "la Vertretung D1 relaie (42501 avec le bouchon)").toEqual({ kette_id: ID, nr: 1, eingetragen: 2, unveraendert: false });
+      expect((await ketten()).version).toBe(vorher.version + 1);
+      expect((await dossierLesen()).schritte[1]).toMatchObject({ code: "folge_2", stand: "erledigt",
+        freigabe: { von: "Carl Conrad", rolle: "verwaltung", sammel: false }, ergebnis: { schonDa: true, von: "Carl Conrad" } });
+      // et, porteur de l'étape 1, Carl lit le porteur de l'étape 2 (DSGVO R3 : la fonction suivante, aujourd'hui)
+      expect((await empf("carl", "ln", HEUTE)).empfaenger).toEqual([K.carl.sub]);
+      expect((await q(RECHTE)).map(schl).sort(), "aucun droit neuf").toEqual(rechteVorher.map(schl).sort());
+    } finally {
+      await q("update public.tagesbericht_fenster set archiviert_am = now() where id = $1", [uid(45)]);
+    }
   });
 });

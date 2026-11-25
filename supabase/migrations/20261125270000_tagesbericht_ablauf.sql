@@ -17,15 +17,14 @@
 --    de ce fichier refuse (42501), rien n'est lu ni écrit.
 --  ③ QUI (tagesbericht_ablauf_konto) : exactement tagesbericht_konto() (module, anon, profil inactif,
 --    ni sonder.vollzugriff ni compte bureau → 42501 ; rend 'leitung' | 'buero'), PUIS la clé.
---  ④ « D » — tagesbericht_ablauf_traeger(funktion, datum) : QUI PORTE une fonction ce jour-là. STUB marqué D,
---    sous un nom PROPRE à G2 (le nom tagesbericht_traeger_am(text, date) appartient à D1, 20261125200000 ;
---    sa seule présence prouve que D1 est posée — G2 ne le crée, ne le lit, ne le retire jamais) :
---    en attendant l'étape D (fenêtre d'absence, rang des remplaçants, porteur effectif unique), la règle
---    de la Stufe A sur tagesbericht_zuordnungen : les titulaires (haupt) en vigueur et présents ; sinon les
---    remplaçants (vertretung) en vigueur et présents. « Absent » = un jour tagesbericht_tage au statut
---    urlaub / krank / frei (la règle de vertretung_aktiv) ; compte inactif = absent. Fonction, affectation
---    archivées : ignorées. Interne (EXECUTE service_role seul). À l'intégration de D1, son CORPS appellera
---    tagesbericht_traeger_am (CREATE OR REPLACE, même signature).
+--  ④ « D » — tagesbericht_ablauf_traeger(funktion, datum) : QUI PORTE une fonction ce jour-là — LA RÈGLE DE D1
+--    (20261125200000). Nom PROPRE à G2 (forme gardée : une table de profil_id, pour que ⑤ et ⑦ ne changent pas) ;
+--    son corps APPELLE public.tagesbericht_traeger_am(funktion, datum) de D1 et rend son `traeger` (zéro ou une
+--    ligne) : titulaires absents (compte inactif, fenêtre d'absence, jour urlaub / krank / frei), rang des
+--    remplaçants, « Kann nicht », week-end et fériés RP, fonction partagée (Q6), konflikt, fonction archivée —
+--    la règle est celle de D1, pas une copie. Une Vertretung que D1 désigne porte donc l'étape et peut relayer (⑦).
+--    Ce fichier NE DÉFINIT PAS tagesbericht_traeger_am et l'inverse ne la retire jamais (elle appartient à D1).
+--    GARDE ⓪ : sans D1, la migration s'arrête (P0001) sans rien poser. Interne (EXECUTE service_role seul).
 --  ⑤ RPC (EXECUTE à authenticated et service_role ; jamais anon) :
 --    · tagesbericht_ablaeufe_lesen()             leitung seule : les modèles (archivés compris, marqués),
 --      jamais geaendert_von ;
@@ -41,13 +40,13 @@
 --      même seulement, et seulement la fonction de l'étape n + 1 d'un dossier en cours dont il porte l'étape n
 --      aujourd'hui (42501 sinon : pas de sondage des absences, DSGVO R3) ; la leitung garde la vue ci-dessous. Seulement pour une
 --      fonction qui figure dans un modèle NON archivé (42501 sinon : pas de sonde du référentiel) ; datum
---      dans [heute − 7 ; heute + 30] (Berlin, 22023 sinon). JAMAIS le statut, jamais « haupt » / « vertretung »,
+--      dans [heute − 7 ; heute + 7] (Berlin, 22023 sinon ; décision TB.2 : pas plus loin, pas de lecture des absences en creux). JAMAIS le statut, jamais « haupt » / « vertretung »,
 --      jamais une raison d'absence (R3).
 --  ⑥ fonctions internes (EXECUTE service_role seul) : tagesbericht_ablauf_an(), tagesbericht_ablauf_konto(),
 --    tagesbericht_ablauf_traeger(text, date).
 --
 --  ⑦ RPC tagesbericht_ablauf_weitergabe_eintragen(p_kette_id, p_nr)   le PORTEUR de l'étape n ce jour-là
---    (stub tagesbericht_ablauf_traeger) inscrit au dossier le relais de SON étape (entrée folge_(n+1)), rien
+--    (tagesbericht_ablauf_traeger, règle de D1) inscrit au dossier le relais de SON étape (entrée folge_(n+1)), rien
 --    d'autre ; décision du propriétaire du 25.11 : au lieu du droit `kette` pour les bureaux (aucun droit neuf).
 --
 -- RELAIS : le relais d'une étape à la suivante est un GESTE de la personne qui finit (« Erledigt melden und
@@ -63,6 +62,16 @@
 -- Fiche : docs/schalter/tagesbericht-ablauf.md
 -- Bancs : src/modules/tagesbericht/__tests__/ablauf-pglite.test.js
 -- =============================================================================
+
+-- ⓪ ---------------------------------------------------------------------------
+do $garde$
+begin
+  if to_regprocedure('public.tagesbericht_traeger_am(text,date)') is null then
+    raise exception 'D1 (20261125200000_tagesbericht_vertretung) doit être posée avant 20261125270000 : tagesbericht_traeger_am(text, date) manque'
+      using errcode = 'P0001';
+  end if;
+end
+$garde$;
 
 -- ① ---------------------------------------------------------------------------
 create table if not exists public.tagesbericht_ablaeufe (
@@ -124,8 +133,8 @@ $$;
 revoke all on function public.tagesbericht_ablauf_konto() from public, anon, authenticated;
 grant execute on function public.tagesbericht_ablauf_konto() to service_role;
 
--- ④ D (STUB) ------------------------------------------------------------------
--- Qui porte la fonction ce jour-là. STUB « D » : la règle de la Stufe A, jusqu'à l'intégration de D1 (son corps appellera alors tagesbericht_traeger_am).
+-- ④ D ------------------------------------------------------------------------
+-- Qui porte la fonction ce jour-là : le porteur effectif de D1 (tagesbericht_traeger_am), zéro ou une ligne.
 create or replace function public.tagesbericht_ablauf_traeger(p_funktion text, p_datum date)
 returns table (profil_id uuid)
 language sql
@@ -133,24 +142,12 @@ stable
 security definer
 set search_path = ''
 as $$
-  with gilt as (
-    select z.profil_id, z.art
-      from public.tagesbericht_zuordnungen z
-      join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
-      join public.profiles p on p.id = z.profil_id and coalesce(p.aktiv, true)
-     where z.funktion_id = p_funktion and z.archiviert_am is null
-       and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)
-       and not exists (select 1 from public.tagesbericht_tage g
-                        where g.profil_id = z.profil_id and g.datum = p_datum and g.archiviert_am is null
-                          and g.status in ('urlaub', 'krank', 'frei'))
-  )
-  select distinct x.profil_id from gilt x
-   where x.art = 'haupt'
-      or (x.art = 'vertretung' and not exists (select 1 from gilt h where h.art = 'haupt'))
-   order by 1;
+  select (t.d ->> 'traeger')::uuid
+    from (select public.tagesbericht_traeger_am(p_funktion, p_datum) d) t
+   where t.d ->> 'traeger' is not null;
 $$;
 comment on function public.tagesbericht_ablauf_traeger(text, date) is
-  'Tagesbericht — STUB D (Ablauf) : Träger einer Funktion an einem Tag (Regel der Stufe A : anwesende haupt, sonst anwesende vertretung). Intern. Mit D1 ruft der Körper die Träger-Funktion von D1 (20261125200000), gleiche Signatur.';
+  'Tagesbericht G2 (Ablauf) : Träger einer Funktion an einem Tag — die Regel von D1 (tagesbericht_traeger_am, 20261125200000 : Fenster, Rang, Kann nicht, Wochenende/Feiertag). Intern.';
 revoke all on function public.tagesbericht_ablauf_traeger(text, date) from public, anon, authenticated;
 grant execute on function public.tagesbericht_ablauf_traeger(text, date) to service_role;
 
@@ -355,8 +352,8 @@ begin
       raise exception 'Keine Berechtigung — nur die nächste Funktion Ihres eigenen Schrittes' using errcode = '42501';
     end if;
   end if;
-  if p_datum < v_heute - 7 or p_datum > v_heute + 30 then
-    raise exception 'Datum außerhalb des Fensters (heute − 7 bis heute + 30)' using errcode = '22023';
+  if p_datum < v_heute - 7 or p_datum > v_heute + 7 then
+    raise exception 'Datum außerhalb des Fensters (heute − 7 bis heute + 7)' using errcode = '22023';
   end if;
   if not exists (select 1 from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) s(value)
                   where a.archiviert_am is null and s.value ->> 'funktion_id' = p_funktion) then

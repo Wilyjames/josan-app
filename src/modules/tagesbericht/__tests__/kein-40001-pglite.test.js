@@ -28,7 +28,7 @@ const q = async (sql) => (await db.query(sql)).rows;
 const zaehl = (name, wort) => q(`select (select count(*) from regexp_matches(p.prosrc, '${wort}', 'g'))::int as n
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = '${name}'`);
 
-beforeAll(async () => { db = await weltAufbauen(); }, 240000);
+beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261125270000_tagesbericht_ablauf.sql"] }); }, 240000);   // G2 (270000 exige D1 : garde P0001) : hors de ce monde (sa garde 40001 : ablauf-pglite ⑥)
 afterAll(async () => { await db?.close?.(); });
 
 describe("FIX6 · kein 40001 im Tagesbericht", () => {

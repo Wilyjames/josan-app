@@ -6,8 +6,9 @@
 -- on ne supprime pas) et se relit si la migration est rejouée (re-aller). Les dossiers `funktion_folge` de
 -- state:ketten et leurs tâches ne sont pas touchés (ils portent leur copie figée ; les relais déjà
 -- inscrits par leurs porteurs restent au dossier, comme ceux inscrits par la GF).
--- Note D : tagesbericht_ablauf_traeger est le stub PROPRE à G2 (qui porte une fonction ce jour-là). Cet inverse
--- ne touche JAMAIS public.tagesbericht_traeger_am(text, date), qui appartient à D1 (20261125200000).
+-- Note D : tagesbericht_ablauf_traeger est l'appel PROPRE à G2 de la règle de D1 (qui porte une fonction ce jour-là).
+-- Cet inverse ne touche JAMAIS public.tagesbericht_traeger_am(text, date), qui appartient à D1 (20261125200000) et
+-- reste posée (la garde P0001 de l'aller l'exige au re-aller).
 -- =============================================================================
 drop function if exists public.tagesbericht_ablauf_weitergabe_eintragen(text, integer);
 drop function if exists public.tagesbericht_ablauf_empfaenger(text, date);

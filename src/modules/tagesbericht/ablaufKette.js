@@ -80,7 +80,7 @@ let bancEmpfaenger = null;
 /** Bancs : poser la résolution du porteur (fn(funktion_id, datum) → réponse serveur), sinon la RPC. */
 export function _bancEmpfaengerSetzen(fn) { bancEmpfaenger = typeof fn === "function" ? fn : null; }
 
-/** La réponse du serveur : qui porte `funktion` le `datum` (tagesbericht_ablauf_empfaenger, stub D côté serveur). */
+/** La réponse du serveur : qui porte `funktion` le `datum` (tagesbericht_ablauf_empfaenger, règle de D1 côté serveur). */
 export async function empfaengerLesen(funktion, datum) {
   if (bancEmpfaenger) return bancEmpfaenger(funktion, datum);
   const { ablaufRepository } = await import("./ablaufRepository.js");

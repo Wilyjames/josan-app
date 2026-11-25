@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { tagesberichtRepository, istFehler } from "../repository.js";
-import { ablaufRepository as REPO, ablaufGesten as GESTEN } from "../ablaufRepository.js";
+import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT } from "../ablaufRepository.js";
 import { ablaufPruefen, kennungAus, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
 
 const STAND_TEXT = Object.freeze({
@@ -45,21 +45,37 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [grund, setGrund] = useState({});
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const [lesefehler, setLesefehler] = useState(false);   // lecture en erreur : sortir de « werden geladen »
+  const [lesefehler, setLesefehler] = useState(false);   // lecture des modèles en erreur : sortir de « werden geladen »
+  const [listeFehler, setListeFehler] = useState(false); // lecture des dossiers en erreur : jamais « Kein Ablauf läuft. »
 
   const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
   const uebernehmen = ([m, s, l]) => {
     setLesefehler(istFehler(m));
     if (istFehler(m)) setMeldung({ fehler: true, text: m.fehler }); else setModelle(Array.isArray(m) ? m : []);
     if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
-    if (l && Array.isArray(l.ketten)) setLaufend(l.ketten);
+    const lOk = !!l && !istFehler(l) && Array.isArray(l.ketten);
+    setListeFehler(!lOk);
+    if (lOk) setLaufend(l.ketten);
+  };
+  // un dépôt qui LÈVE (Promise.all rejetée) : rien n'est su — ni modèles ni dossiers ; on le dit, jamais avalé
+  const verworfen = () => {
+    setLesefehler(true); setListeFehler(true);
+    setMeldung({ fehler: true, text: tt(GELESEN_NICHT) });
   };
   useEffect(() => {
     let lebt = true;
-    Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => {});
+    Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => { if (lebt) verworfen(); });
     return () => { lebt = false; };
   }, [holen]);
-  const laden = async () => uebernehmen(await holen());
+  const laden = async () => {
+    let r;
+    try { r = await holen(); } catch { verworfen(); return; }
+    uebernehmen(r);
+  };
+  const erneut = async () => {
+    setLaeuft(true); setMeldung(null);
+    try { await laden(); } finally { setLaeuft(false); }
+  };
 
   const aktiveFunktionen = useMemo(() => funktionen.filter((f) => f && !f.archiviert && !f.archiviert_am), [funktionen]);
   const fname = (id) => (funktionen.find((f) => f && f.id === id) || {}).name || id;
@@ -98,6 +114,11 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
           <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => setForm(leerModell())}>{tt("Neuer Ablauf")}</button>
         </div>
         {modelle === null && !lesefehler ? <p className="tb-hinweis" role="status">{tt("Abläufe werden geladen …")}</p> : null}
+        {lesefehler ? (
+          <div className="tb-ablauf-aktion">
+            <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden" onClick={erneut}>{tt("Erneut laden")}</button>
+          </div>
+        ) : null}
         {modelle && !modelle.length ? <p className="tb-hinweis">{tt("Noch kein Ablauf.")}</p> : null}
         <ul className="tb-ablauf-schritte">
           {(modelle || []).map((m) => (
@@ -161,7 +182,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
 
       <section className="tb-ablauf" aria-label={tt("Laufende Abläufe")}>
         <div className="tb-ablauf-kopf"><h3>{tt("Laufende Abläufe")}</h3></div>
-        {!laufend.length ? <p className="tb-hinweis">{tt("Kein Ablauf läuft.")}</p> : null}
+        {listeFehler ? (
+          <div className="tb-ablauf-aktion" data-anker="tagesbericht.ablauf.liste-fehler">
+            <p className="tb-fehler" role="alert">{tt(GELESEN_NICHT)}</p>
+            <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden-liste" onClick={erneut}>{tt("Erneut laden")}</button>
+          </div>
+        ) : !laufend.length ? <p className="tb-hinweis">{tt("Kein Ablauf läuft.")}</p> : null}
         <ul className="tb-ablauf-schritte">
           {laufend.map(({ kette, lage }) => {
             const modell = (kette.kontext && kette.kontext.folge && kette.kontext.folge.modell) || {};

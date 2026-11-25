@@ -9,7 +9,7 @@
 //  · Une CHAÎNE en cours = un dossier `funktion_folge` de state:ketten (src/lib/ketten) dont le contexte porte
 //    une COPIE FIGÉE (`folge`) des étapes, prise au départ : modifier le modèle ensuite ne touche pas le dossier.
 //  · Chaque étape = UNE tâche (state:koordination.todos), id DÉTERMINISTE `kette:<dossier>:folge_<nr>`,
-//    adressée à la personne qui porte la fonction ce jour-là (tagesbericht_ablauf_traeger, stub D côté serveur), Frist =
+//    adressée à la personne qui porte la fonction ce jour-là (tagesbericht_ablauf_traeger, règle de D1 côté serveur), Frist =
 //    jour du relais + frist_werktage jours ouvrés (lundi–vendredi hors fériés RP).
 //  · RELAIS PAR GESTE : « Erledigt melden und an ‹Funktion› weitergeben » (SAMMEL_JA_ERLAUBT reste false).
 //    Sans ce geste, l'étape suivante ATTEND (« wartet auf Weitergabe »).

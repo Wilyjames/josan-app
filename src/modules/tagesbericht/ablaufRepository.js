@@ -36,7 +36,7 @@ import {
 } from "./ablauf.js";
 import { empfaengerLesen } from "./ablaufKette.js";
 
-const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
+export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Ablauf nicht gespeichert — bitte erneut versuchen.";
 const EMPFAENGER_NICHT = "Wer die Funktion trägt, konnte nicht gelesen werden.";
 const EINGETRAGEN_NICHT = "Die Weitergabe ist gesetzt, aber noch nicht im Ablauf eingetragen.";
@@ -69,7 +69,7 @@ export const ablaufRepository = Object.freeze({
   schreiben(ablauf) {
     return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_ablauf_schreiben", { p_ablauf: ablaufNutzlast(ablauf) }));
   },
-  /** Qui porte `funktion` le `datum` (stub D côté serveur). Jamais le statut. → { besetzt, empfaenger } */
+  /** Qui porte `funktion` le `datum` (règle de D1 côté serveur ; leitung : heute − 7 … heute + 7). Jamais le statut. → { besetzt, empfaenger } */
   empfaenger({ funktion, datum } = {}) {
     return aufruf(EMPFAENGER_NICHT, (supabase) => supabase.rpc("tagesbericht_ablauf_empfaenger", { p_funktion: funktion || null, p_datum: datum || null }));
   },

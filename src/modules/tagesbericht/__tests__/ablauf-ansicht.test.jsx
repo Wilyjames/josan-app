@@ -224,4 +224,43 @@ describe("④ gestes (miniHooks)", async () => {
     expect(text(b)).toContain("nicht verfügbar");
     expect(text(b)).not.toContain("werden geladen");
   });
+
+  it("(r4) liste() en erreur : le message d'erreur et « Erneut laden », jamais « Kein Ablauf läuft. » ; « Erneut laden » relit", async () => {
+    const repo = { lesen: vi.fn(async () => [MODELL]), schreiben: vi.fn() };
+    const stamm = { stammLesen: vi.fn(async () => ({ funktionen: F })) };
+    const gesten = { liste: vi.fn(async () => ({ fehler: "Failed to fetch" })) };
+    const e = <Verwaltung heute="2026-11-20" ich={ICH} repo={repo} stamm={stamm} gesten={gesten} />;
+    await rendern(e, R);
+    let b = await rendern(e, R);
+    expect(gesten.liste).toHaveBeenCalledTimes(1);
+    expect(text(b)).toContain("Abläufe konnten nicht geladen werden.");
+    expect(text(b)).not.toContain("Kein Ablauf läuft.");
+    const knopf = geste(b, "erneut-laden-liste");
+    expect(knopf).toHaveLength(1);
+    expect(text(knopf[0])).toBe("Erneut laden");
+    expect(finden(b, "role", "alert").map(text)).toContain("Abläufe konnten nicht geladen werden.");
+    // la lecture revient : « Erneut laden » relit, l'erreur part, le vide se dit
+    gesten.liste = vi.fn(async () => ({ ketten: [] }));
+    await knopf[0].props.onClick();
+    b = await rendern(e, R);
+    expect(gesten.liste).toHaveBeenCalledTimes(1);
+    expect(text(b)).toContain("Kein Ablauf läuft.");
+    expect(text(b)).not.toContain("Abläufe konnten nicht geladen werden.");
+    expect(geste(b, "erneut-laden-liste")).toHaveLength(0);
+  });
+
+  it("(r4) un dépôt qui LÈVE : le rejet n'est pas avalé — ni « werden geladen » sans fin, ni « Kein Ablauf läuft. », mais l'erreur et « Erneut laden »", async () => {
+    const repo = { lesen: vi.fn(async () => { throw new Error("kaputt"); }), schreiben: vi.fn() };
+    const stamm = { stammLesen: vi.fn(async () => ({ funktionen: F })) };
+    const gesten = { liste: vi.fn(async () => ({ ketten: [] })) };
+    const e = <Verwaltung heute="2026-11-20" ich={ICH} repo={repo} stamm={stamm} gesten={gesten} />;
+    await rendern(e, R);
+    const b = await rendern(e, R);
+    expect(repo.lesen).toHaveBeenCalled();
+    expect(text(b)).not.toContain("werden geladen");
+    expect(text(b)).not.toContain("Kein Ablauf läuft.");
+    expect(text(b)).toContain("Abläufe konnten nicht geladen werden.");
+    expect(geste(b, "erneut-laden")).toHaveLength(1);
+    expect(geste(b, "erneut-laden-liste")).toHaveLength(1);
+  });
 });
