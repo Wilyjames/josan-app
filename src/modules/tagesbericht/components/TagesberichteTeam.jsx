@@ -27,13 +27,14 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { LEITSATZ } from "../konstanten.js";
 import { useTeam } from "../hooks.js";
-import { tagesberichtErinnerungAn, tagesberichtLernenAn } from "../schalter.js";
+import { tagesberichtErinnerungAn, tagesberichtLernenAn, tagesberichtAblaufAn } from "../schalter.js";
 import TeamCockpit from "./TeamCockpit.jsx";
 import StammEditor from "./StammEditor.jsx";
 import TeamKalender from "./TeamKalender.jsx";
 import PersonLeser from "./PersonLeser.jsx";
 import ErfassungsStand from "./ErfassungsStand.jsx";
 import LernVorschlaege from "./LernVorschlaege.jsx";
+import AblaufVerwaltung from "./AblaufVerwaltung.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -65,6 +66,17 @@ const REITER_MIT_STAND_LERNEN = Object.freeze([...REITER_MIT_STAND, LERNEN_REITE
 const TB_BEREICHE_MIT_LERNEN = Object.freeze([...TB_BEREICHE, LERNEN_BEREICH]);
 const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LERNEN_BEREICH]);
 const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
+// G2 : l'onglet « Abläufe » — SEULEMENT sous read_from["tagesbericht:ablauf"] = "an" (et le module). Clé AUS : la liste
+//  REÇUE, le même objet ; allumée : une copie gelée, la même à chaque rendu (la bande ne repeint pas pour rien).
+const ablaufAn = () => { try { return tagesberichtAblaufAn() === true; } catch { return false; } };
+const ABLAUF_REITER = Object.freeze({ key: "ablauf", label: "Abläufe" });
+const ABLAUF_BEREICH = Object.freeze({ id: "ablauf", icon: "liste", titel: "Abläufe", unter: "Ketten von Funktionen: Vorlagen und laufende Abläufe.", segs: ["ablauf"] });
+const MIT_ABLAUF = new Map();
+function mitAblauf(liste, extra) {
+  if (!ablaufAn()) return liste;
+  if (!MIT_ABLAUF.has(liste)) MIT_ABLAUF.set(liste, Object.freeze([...liste, extra]));
+  return MIT_ABLAUF.get(liste);
+}
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -130,8 +142,10 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
   const mitLernen = lernenAn();
-  const reiterListe = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
-  const bereiche = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
+  const reiterListe0 = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
+  const bereiche0 = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
+  const reiterListe = mitAblauf(reiterListe0, ABLAUF_REITER);   // G2 : clé AUS, la même liste
+  const bereiche = mitAblauf(bereiche0, ABLAUF_BEREICH);
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -189,7 +203,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "ablauf" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -218,6 +232,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stamm" && <StammEditor namen={namen} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
+        {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
       </div>
     </div>
   );

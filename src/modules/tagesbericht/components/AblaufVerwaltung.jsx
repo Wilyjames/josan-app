@@ -1,0 +1,205 @@
+// ============================================================
+//  TAGESBERICHT · G2 — « ABLÄUFE » (onglet de « Tagesberichte · Team », leitung, clé tagesbericht:ablauf).
+//  Deux blocs :
+//   ① Vorlagen : les modèles de chaîne (serveur tagesbericht_ablaeufe) — créer, modifier (version), archiver ;
+//      une liste de 1 à 8 étapes { Funktion (JosanWahl), Titel, Frist in Werktagen }, sans retour ni lien ;
+//      « Starten » avec un Anlass (même modèle + même Anlass = même dossier : rejouer ne double rien).
+//   ② Laufende Abläufe : chaque dossier `funktion_folge` (state:ketten) et l'état VIVANT de ses étapes, lu sur
+//      les tâches : erledigt · offen · wartet auf Weitergabe · später. Gestes : « An ‹Funktion› weitergeben »
+//      (une étape qui attend ; le moteur garde l'ordre, refus « vorgaenger_offen »), « Weitergaben eintragen »
+//      (les relais faits par geste, inscrits au dossier avec le oui de qui a relayé), « Abbrechen » (Grund).
+//  Les fonctions sont des TEXTES (P5 : jamais un lien vers un écran ou une donnée, la paie comprise) ; aucun
+//  nom de porteur n'est affiché. JosanWahl, jamais <select>. Texte brut, jamais HTML.
+// ============================================================
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
+import { tagesberichtRepository, istFehler } from "../repository.js";
+import { ablaufRepository as REPO, ablaufGesten as GESTEN } from "../ablaufRepository.js";
+import { ablaufPruefen, kennungAus, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
+
+const STAND_TEXT = Object.freeze({
+  erledigt: "Erledigt", offen: "Offen", wartet: "Wartet auf Weitergabe", spaeter: "Später", storniert: "Storniert",
+});
+const leerSchritt = () => ({ funktion_id: "", titel: "", frist_werktage: 2 });
+const leerModell = () => ({ id: "", name: "", version: null, archiviert: false, schritte: [leerSchritt()], neu: true });
+
+function ichVon(ich) {
+  if (ich && (ich.name || ich.drole)) return ich;
+  let a;
+  try { a = verlaufAkteur(); } catch { a = null; }
+  return { name: (a && a.name) || "", drole: (a && a.drole) || "" };
+}
+const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.fehler ? (r.fehler.text || r.fehler.code || r.fehler) : "");
+
+/** @param {{ repo?: object, gesten?: object, stamm?: object, ich?: object,
+ *           start?: { modelle?, funktionen?, laufend? } }} props — `start` : l'état d'ouverture (bancs, rendu serveur). */
+export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null } = {}) {
+  const [ich] = useState(() => ichVon(ichProp));
+  const [modelle, setModelle] = useState(() => (start && Array.isArray(start.modelle) ? start.modelle : null));
+  const [funktionen, setFunktionen] = useState(() => (start && Array.isArray(start.funktionen) ? start.funktionen : []));
+  const [laufend, setLaufend] = useState(() => (start && Array.isArray(start.laufend) ? start.laufend : []));
+  const [form, setForm] = useState(null);
+  const [anlass, setAnlass] = useState({});
+  const [grund, setGrund] = useState({});
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+
+  const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
+  const uebernehmen = ([m, s, l]) => {
+    if (istFehler(m)) setMeldung({ fehler: true, text: m.fehler }); else setModelle(Array.isArray(m) ? m : []);
+    if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
+    if (l && Array.isArray(l.ketten)) setLaufend(l.ketten);
+  };
+  useEffect(() => {
+    let lebt = true;
+    Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => {});
+    return () => { lebt = false; };
+  }, [holen]);
+  const laden = async () => uebernehmen(await holen());
+
+  const aktiveFunktionen = useMemo(() => funktionen.filter((f) => f && !f.archiviert && !f.archiviert_am), [funktionen]);
+  const fname = (id) => (funktionen.find((f) => f && f.id === id) || {}).name || id;
+
+  const nach = async (fn, ok) => {
+    setLaeuft(true); setMeldung(null);
+    let r;
+    try { r = await fn(); } finally { setLaeuft(false); }
+    const t = refusText(r);
+    setMeldung(t ? { fehler: true, text: String(t) } : { fehler: false, text: ok });
+    await laden();
+    return r;
+  };
+
+  // ---- ① Vorlagen ----
+  const setzeSchritt = (i, k, v) => setForm((f) => ({ ...f, schritte: f.schritte.map((s, j) => (j === i ? { ...s, [k]: v } : s)) }));
+  const speichern = async () => {
+    const modell = { ...form, id: form.neu ? (form.id || kennungAus(form.name)) : form.id,
+      schritte: form.schritte.map((s, i) => ({ nr: i + 1, funktion_id: s.funktion_id, titel: String(s.titel || "").trim(),
+        frist_werktage: Number(s.frist_werktage) })) };
+    const p = ablaufPruefen(modell, { funktionen });
+    if (p.refus) { setMeldung({ fehler: true, text: p.refus.text + (p.refus.nr ? ` (${tt("Schritt")} ${p.refus.nr})` : "") }); return; }
+    const r = await nach(() => repo.schreiben(modell), tt("Ablauf gespeichert."));
+    if (!istFehler(r)) setForm(null);
+  };
+  const archivieren = (m, an) => nach(() => repo.schreiben({ ...m, archiviert: an }), an ? tt("Ablauf archiviert.") : tt("Ablauf wieder aktiv."));
+  const starten = (m) => nach(() => gesten.starten({ modell: m, funktionen, anlass: anlass[m.id] || "", ich }), tt("Ablauf gestartet."));
+
+  return (
+    <div className="tb-stamm" data-anker="tagesbericht.ablauf">
+      {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+
+      <section className="tb-ablauf" aria-label={tt("Ablaufvorlagen")}>
+        <div className="tb-ablauf-kopf">
+          <h3>{tt("Ablaufvorlagen")}</h3>
+          <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => setForm(leerModell())}>{tt("Neuer Ablauf")}</button>
+        </div>
+        {modelle === null ? <p className="tb-hinweis" role="status">{tt("Abläufe werden geladen …")}</p> : null}
+        {modelle && !modelle.length ? <p className="tb-hinweis">{tt("Noch kein Ablauf.")}</p> : null}
+        <ul className="tb-ablauf-schritte">
+          {(modelle || []).map((m) => (
+            <li key={m.id} className={m.archiviert ? "tb-ablauf-schritt tb-ablauf-schritt--storniert" : "tb-ablauf-schritt"} data-ablauf={m.id}>
+              <strong className="tb-ablauf-titel">{m.name}{m.archiviert ? ` · ${tt("archiviert")}` : ""}</strong>
+              <span className="tb-ablauf-name">{(m.schritte || []).map((s) => `${s.nr}. ${fname(s.funktion_id)}`).join(" → ")}</span>
+              <div className="tb-ablauf-aktion">
+                {!m.archiviert ? (
+                  <label className="tb-feld">
+                    <span className="tb-feld-label">{tt("Anlass")}</span>
+                    <input className="tb-feld-text" type="text" maxLength={40} value={anlass[m.id] || ""} data-anlass={m.id}
+                      onChange={(e) => setAnlass((a) => ({ ...a, [m.id]: e.target.value }))} />
+                  </label>
+                ) : null}
+                {!m.archiviert ? <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !String(anlass[m.id] || "").trim()} data-geste="starten" onClick={() => starten(m)}>{tt("Starten")}</button> : null}
+                <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => setForm({ ...m, schritte: (m.schritte || []).map((s) => ({ ...s })), neu: false })}>{tt("Bearbeiten")}</button>
+                <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => archivieren(m, !m.archiviert)}>{m.archiviert ? tt("Wieder aktiv") : tt("Archivieren")}</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {form ? (
+        <section className="tb-stamm-form" aria-label={tt("Ablauf bearbeiten")} data-anker="tagesbericht.ablauf.form">
+          <label className="tb-feld">
+            <span className="tb-feld-label">{tt("Name")}</span>
+            <input className="tb-feld-text" type="text" maxLength={80} name="name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+          </label>
+          {form.schritte.map((s, i) => (
+            <fieldset key={i} className="tb-ablauf-schritt" data-schritt={i + 1}>
+              <legend className="tb-ablauf-name">{tt("Schritt")} {i + 1}</legend>
+              <label className="tb-feld">
+                <span className="tb-feld-label">{tt("Funktion")}</span>
+                <JosanWahl className="tb-feld-text" name={`funktion-${i + 1}`} aria-label={tt("Funktion")} value={s.funktion_id} onChange={(e) => setzeSchritt(i, "funktion_id", e.target.value)}>
+                  {[{ id: "", name: tt("— wählen —") }, ...aktiveFunktionen].map((f) => <option key={f.id || "leer"} value={f.id}>{f.name}</option>)}
+                </JosanWahl>
+              </label>
+              <label className="tb-feld">
+                <span className="tb-feld-label">{tt("Titel")}</span>
+                <input className="tb-feld-text" type="text" maxLength={120} name={`titel-${i + 1}`} value={s.titel} onChange={(e) => setzeSchritt(i, "titel", e.target.value)} />
+              </label>
+              <label className="tb-feld">
+                <span className="tb-feld-label">{tt("Frist (Werktage)")}</span>
+                <input className="tb-feld-text" type="number" min={0} max={FRIST_WERKTAGE_MAX} name={`frist-${i + 1}`} value={s.frist_werktage} onChange={(e) => setzeSchritt(i, "frist_werktage", e.target.value)} />
+              </label>
+              {form.schritte.length > 1 ? (
+                <button type="button" className="tb-knopf" onClick={() => setForm((f) => ({ ...f, schritte: f.schritte.filter((_, j) => j !== i) }))}>{tt("Schritt entfernen")}</button>
+              ) : null}
+            </fieldset>
+          ))}
+          <div className="tb-ablauf-aktion">
+            <button type="button" className="tb-knopf" disabled={form.schritte.length >= ABLAUF_MAX_SCHRITTE} data-geste="schritt-dazu"
+              onClick={() => setForm((f) => ({ ...f, schritte: [...f.schritte, leerSchritt()] }))}>{tt("Schritt hinzufügen")}</button>
+            <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft} data-geste="speichern" onClick={speichern}>{tt("Speichern")}</button>
+            <button type="button" className="tb-knopf" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="tb-ablauf" aria-label={tt("Laufende Abläufe")}>
+        <div className="tb-ablauf-kopf"><h3>{tt("Laufende Abläufe")}</h3></div>
+        {!laufend.length ? <p className="tb-hinweis">{tt("Kein Ablauf läuft.")}</p> : null}
+        <ul className="tb-ablauf-schritte">
+          {laufend.map(({ kette, lage }) => {
+            const modell = (kette.kontext && kette.kontext.folge && kette.kontext.folge.modell) || {};
+            const nachziehen = lage.some((z) => z.nachziehen);
+            return (
+              <li key={kette.id} className="tb-ablauf-schritt" data-kette={kette.id}>
+                <strong className="tb-ablauf-titel">{modell.name} · {(kette.kontext && kette.kontext.anlass) || ""}{kette.abgebrochen ? ` · ${tt("abgebrochen")}` : ""}</strong>
+                <ol className="tb-ablauf-schritte">
+                  {lage.map((z) => (
+                    <li key={z.nr} className={`tb-ablauf-schritt tb-ablauf-schritt--${z.stand}`} data-nr={z.nr} data-stand={z.stand}>
+                      <span className="tb-ablauf-name">{z.nr}. {z.funktion_name}</span>
+                      <span className="tb-ablauf-titel">{z.titel}</span>
+                      <span className="tb-ablauf-stand">{tt(STAND_TEXT[z.stand] || z.stand)}</span>
+                      {z.stand === "wartet" && !kette.abgebrochen ? (
+                        <button type="button" className="tb-knopf" disabled={laeuft} data-geste="leitung-weitergeben"
+                          onClick={() => nach(() => gesten.leitungWeitergeben({ ketteId: kette.id, nr: z.nr, ich }), tt("Weitergegeben."))}>
+                          {tt("An")} {z.funktion_name} {tt("weitergeben")}
+                        </button>
+                      ) : null}
+                    </li>
+                  ))}
+                </ol>
+                {!kette.abgebrochen ? (
+                  <div className="tb-ablauf-aktion">
+                    {nachziehen ? (
+                      <button type="button" className="tb-knopf" disabled={laeuft} data-geste="nachziehen"
+                        onClick={() => nach(() => gesten.nachziehen({ ketteId: kette.id }), tt("Weitergaben eingetragen."))}>{tt("Weitergaben eintragen")}</button>
+                    ) : null}
+                    <label className="tb-feld">
+                      <span className="tb-feld-label">{tt("Grund")}</span>
+                      <input className="tb-feld-text" type="text" value={grund[kette.id] || ""} onChange={(e) => setGrund((g) => ({ ...g, [kette.id]: e.target.value }))} />
+                    </label>
+                    <button type="button" className="tb-knopf" disabled={laeuft || !String(grund[kette.id] || "").trim()} data-geste="abbrechen"
+                      onClick={() => nach(() => gesten.abbrechen({ ketteId: kette.id, grund: grund[kette.id], ich }), tt("Ablauf abgebrochen."))}>{tt("Ablauf abbrechen")}</button>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+  );
+}

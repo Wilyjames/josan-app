@@ -94,7 +94,8 @@ const zaehler = async () => ({
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   // G3 (20261125230000) lit les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc)
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"] });
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql",
+    "20261125270000_tagesbericht_ablauf.sql"] });   // G2 : lit les tables du lot 1, hors du monde
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

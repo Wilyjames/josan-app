@@ -49,9 +49,10 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
+import { tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtAblaufAn } from "../schalter.js";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
+import MeineAblaufSchritte from "./MeineAblaufSchritte.jsx";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -181,6 +182,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const basisId = useId();
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
+  const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
@@ -261,6 +263,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       {/* F1 : le bandeau partage la case du Hinweis — sans brouillon, l'arbre d'hier (mêmes useId, mêmes octets) */}
       {entwuerfe.length ? <>{entwuerfeBand}{!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}</>
         : !nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}
+      {ablaufAn ? <MeineAblaufSchritte heute={heute} /> : null}
       {nurLesen || datenschutzAn ? null : <>
         <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
           aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>

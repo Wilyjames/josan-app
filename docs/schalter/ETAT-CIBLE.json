@@ -1852,6 +1852,16 @@
    "fiche": "docs/schalter/tagesbericht-lernen.md",
    "migration": "20261125230000_tagesbericht_lernen.sql",
    "bemerkung": "25.11 (Tagesbericht G3 Lernen, concept v7 §4 G, axe T6 ; fenêtre M3-2) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_lernen_lesen, tagesbericht_lernen_annehmen, tagesbericht_lernen_ablehnen (tagesbericht_lernen_konto, 20261125230000) et par le client (schalter.js tagesberichtLernenAn : onglet Vorschläge de Tagesberichte Team). Absente (null) = AUS : 42501, rien lu ni écrit, l onglet d hier. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M3 / M8.ersatz-m3 et la mention de la finalité dans l information Art. 13 (T6 §6). Retour : valeur \"aus\" par UPDATE ; les décisions et les tâches acceptées restent."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:ablauf",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-ablauf.md",
+   "migration": "20261125270000_tagesbericht_ablauf.sql",
+   "bemerkung": "25.11 (Tagesbericht G2 · Ablauf, chaînes de fonctions, ordre du propriétaire ; concept v7 §4 G) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_ablaeufe_lesen, tagesbericht_ablauf_schreiben, tagesbericht_ablauf_empfaenger (tagesbericht_ablauf_konto, 20261125270000) et, côté client, par src/modules/tagesbericht/ablaufKette.js (code générique funktion_folge de state:ketten, refus vorgaenger_offen de kette.js) et schalter.js (tagesberichtAblaufAn : onglet « Abläufe », bloc « Meine Ablauf-Schritte »). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit ; funktion_folge n existe pas ; les chaînes existantes au bit près (banc ablauf-kette.test.js). RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 (P5 : aucun lien paie) et la pose de D si possible (traegerAm ; en attendant, stub D = règle de la Stufe A). Retour : valeur \"aus\" par UPDATE ; les modèles restent, les dossiers lancés se figent (refus nommé), leurs tâches restent."
   }
  ]
 }

@@ -1,0 +1,68 @@
+# tagesbericht:ablauf
+
+**Schlüssel:** `app_config.read_from["tagesbericht:ablauf"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
+**Leser:**
+- Server: `public.tagesbericht_ablauf_an()` (Migration `supabase/migrations/20261125270000_tagesbericht_ablauf.sql`), über `public.tagesbericht_ablauf_konto()` von jeder Ablauf-RPC gelesen: `tagesbericht_ablaeufe_lesen`, `tagesbericht_ablauf_schreiben`, `tagesbericht_ablauf_empfaenger`.
+- Client: `src/modules/tagesbericht/ablaufKette.js` (`ablaufSchalterAn()` — der generische Kettencode `funktion_folge` in `state:ketten`, von `src/lib/ketten/repository.js` nur unter dem Schlüssel gelesen) und `src/modules/tagesbericht/schalter.js` (`tagesberichtAblaufAn()` — Reiter „Abläufe“ in „Tagesberichte · Team“, Block „Meine Ablauf-Schritte“ in „Mein Tagesbericht“).
+**Eintrag:** `docs/schalter/ETAT-CIBLE.json` (der Schlüssel wird von einer Migration gelesen).
+**Rückweg komplett (nie von selbst gespielt):** `supabase/rollback/20261125270000_tagesbericht_ablauf_inverse.sql` (die Funktionen fallen, die Tabelle `tagesbericht_ablaeufe` bleibt mit ihren Vorlagen).
+
+## Stand bei der Lieferung
+
+- Im Repository: der Schlüssel steht in KEINER Migration und in keinem Seed → jede frische Datenbank ist **AUS**.
+- **Bei der Setzung bleibt er AUS.** `ETAT-CIBLE.json` steht auf `null`.
+- **Einschaltwert `"an"`** — nach der Durchsicht durch M8.ersatz-m3 (P5: kein Lohn-Link) und möglichst nach Stufe D (`traegerAm`); bis dahin gilt der Stub „D“ (Regel der Stufe A, siehe unten).
+
+## Warum
+
+Konzept v7 §4 G („Ketten“), T6 §2.3: eine erledigte Aufgabe einer Funktion löst die nächste aus — Monatsabschluss, Übergaben zwischen Büro-Funktionen. Kein neuer Motor: der vorhandene Kettenmotor (`src/lib/ketten`) mit einem generischen Code `funktion_folge`. Ein eigener Schalter, damit die Ketten unabhängig vom Modul ein- und ausgeschaltet werden können, ohne Deploy.
+
+## AUS (Schlüssel fehlt, `"aus"` oder ein anderer Wert)
+
+- `tagesbericht_ablaeufe_lesen`, `tagesbericht_ablauf_schreiben`, `tagesbericht_ablauf_empfaenger` lehnen ab (`42501` „Abläufe sind ausgeschaltet“); nichts wird gelesen oder geschrieben.
+- Client: `funktion_folge` existiert nicht (Definition `null`, `vorbereiten` → „Diese Handlungskette ist nicht definiert.“). **Alle bestehenden Ketten bitgenau wie gestern**: dieselben Definitionsobjekte, ohne `folge`; der Refus `vorgaenger_offen` hat keinen Weg zu ihnen (Beweis: `ablauf-kette.test.js` Ⓐ, plus die bestehenden Kettenbänke unverändert grün).
+- „Tagesberichte · Team“ ohne Reiter „Abläufe“ (dieselben Objekte an die Ressort-Leiste), „Mein Tagesbericht“ ohne „Meine Ablauf-Schritte“.
+- Ein schon gestartetes Ablauf-Dossier **erstarrt**: jeder Schritt lehnt ab (benannter Refus), nichts wird geschrieben; seine Aufgaben bleiben, wie sie sind.
+
+## AN (`"an"`, und `tagesbericht:modul` = `"an"`)
+
+- **Vorlagen** (Geschäftsführung / Administration, `sonder.vollzugriff`, bestehendes Recht): 1 bis 8 Schritte `{ Funktion, Titel, Frist in Werktagen 0–30 }`, eine Liste ohne Rücksprung (Nr. 1, 2, 3 …), ohne Ablauf im Ablauf, ohne Link (geschlossene Form, sonst `22023`); Version (`40001` bei veraltetem Stand); archivieren statt löschen.
+- **Start** (GF): aus einer Vorlage und einem Anlass. Das Dossier `funktion_folge:<vorlage>:<anlass>` in `state:ketten` trägt eine **eingefrorene Kopie** der Schritte; eine spätere Änderung der Vorlage berührt es nicht. Gleiche Vorlage + gleicher Anlass = dasselbe Dossier. Das Ja des Starts deckt **nur Schritt 1** (`SAMMEL_JA_ERLAUBT` bleibt `false`).
+- **Jeder Schritt = eine Aufgabe** (`state:koordination.todos`) bei der Person, die die Funktion an diesem Tag trägt (`tagesbericht_ablauf_empfaenger` → Stub D), Frist = Tag der Weitergabe + Frist-Werktage (Mo–Fr ohne Feiertage RP). Niemand trägt → „nicht besetzt“; mehr als eine Person → „mehrdeutig“ (nie eine Zufallswahl).
+- **Weitergabe per Geste** der Person, die Schritt n trägt: „Erledigt melden“ (Schritt n+1 **wartet**, die GF sieht „Wartet auf Weitergabe“) oder „Erledigt melden und an ‹Funktion› weitergeben“ (eine Geste: eigene Aufgabe erledigt, nächste Aufgabe gesetzt). Die Geste schreibt nur `state:koordination` (Recht `koordination`, alle Profile) — **kein neues Recht**; der Träger der nächsten Funktion wird VOR jedem Schreiben gelesen.
+- **Reihenfolge**: der Refus `vorgaenger_offen` (`src/lib/ketten/kette.js`) gilt — nur für `funktion_folge` — Schritt n startet nicht, solange die Aufgabe von Schritt n−1 nicht erledigt ist (gelesen an der Aufgabe; nicht lesbar = gesperrt).
+- **GF**: „An ‹Funktion› weitergeben“ für einen wartenden Schritt; „Weitergaben eintragen“ trägt die per Geste gemachten Weitergaben ins Dossier ein (das Ja bleibt das der Person, die weitergegeben hat); „Ablauf abbrechen“ mit Grund.
+- **P5 — Lohn: kein Link.** Ein Schritt an die Funktion Lohn ist nur ein Aufgabentext; keine Aufgabe einer Kette trägt einen Link, eine Ansicht oder ein Ziel (`zielTor` = „ohne Tür“). Keine Tabelle, keine Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund oder Stundenzettel wird gelesen oder geschrieben.
+- **Kein neues Recht**, kein Eintrag in `role_permissions`; keine Zeile in `event_log` oder `app_state` durch die RPC.
+
+## Stub „D“ (bis zur Stufe D)
+
+`public.tagesbericht_traeger_am(funktion, datum)` (intern, nur `service_role`) — Regel der Stufe A auf `tagesbericht_zuordnungen`: anwesende `haupt` (nicht archiviert, gültig, aktives Konto, kein Tag `urlaub`/`krank`/`frei`), sonst anwesende `vertretung`. `tagesbericht_ablauf_empfaenger` gibt nur `{ funktion_id, datum, besetzt, empfaenger }` zurück — **nie** Status, Art oder Grund; nur für Funktionen einer aktiven Vorlage, Datum heute − 7 bis heute + 30. Stufe D ersetzt den Körper (gleiche Signatur; Rang der Vertretungen, Abwesenheitsfenster, ein effektiver Träger je Tag).
+
+## Beweise
+
+- `src/modules/tagesbericht/__tests__/ablauf-pglite.test.js` — ⓪ ohne Schlüssel / ohne Modul 42501, ① anon / Mitarbeiter / inaktiv / Büro auf Vorlagen 42501, ② Vorlagen (Version, 40001, Wiederholung, Archiv), ③ geschlossene Form (Rücksprung, > 8, Rekursion, Link, Funktion, Titel, Frist) 22023, ④ Stub D (anwesend, abwesend → Vertretung, nicht besetzt, geteilt, archiviert, inaktiv; nie Status), ⑤ Funktion ohne Vorlage 42501, Datum 22023, ⑥ Tabelle / interne Funktionen 42501, Rechte, kein DELETE, ⑦ Hin / Rück / Wieder-hin.
+- `src/modules/tagesbericht/__tests__/ablauf-kette.test.js` — Ⓐ Schlüssel AUS = bestehende Ketten bitgenau; Ⓑ Start, eingefrorene Kopie, Warten ohne Geste, `vorgaenger_offen`, Weitergabe per Geste, Eintragen, nicht besetzt / mehrdeutig / nicht dein Schritt / abgebrochen, Wiederholung, P5.
+- `src/modules/tagesbericht/__tests__/ablauf-logic.test.js`, `ablauf-ansicht.test.jsx`, `styles.test.js` ⑨.
+
+## Vor dem Einschalten
+
+1. Durchsicht M8.ersatz-m3 (Zeile CMP-PAIE: P5 — kein Link, kein Lesen von Lohn-Daten).
+2. Code in Produktion; `20261125270000` auf Staging, dann Produktion (M8).
+3. Vorlagen durch die GF anlegen (Reiter „Abläufe“).
+4. Schalter EIN:
+
+```sql
+update public.app_config set value = value || '{"tagesbericht:ablauf":"an"}'::jsonb where key = 'read_from';
+```
+
+5. Sonde (`docs/schalter/sonde-etat-cible.sql`) und `ETAT-CIBLE.json` im selben Zug auf `"an"`.
+6. Beobachtung: PostgREST `tagesbericht_ablaeufe_lesen`, `tagesbericht_ablauf_schreiben`, `tagesbericht_ablauf_empfaenger`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; 40001 neu laden.
+
+## Rückweg — Wert `"aus"`, nie ein Löschen
+
+```sql
+update public.app_config set value = value || '{"tagesbericht:ablauf":"aus"}'::jsonb where key = 'read_from';
+```
+
+Die Vorlagen bleiben; gestartete Dossiers erstarren (benannter Refus), ihre Aufgaben bleiben in „Meine Aufgaben“ wie jede andere Aufgabe.
