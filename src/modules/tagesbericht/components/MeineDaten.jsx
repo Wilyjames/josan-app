@@ -14,6 +14,9 @@
 //      (« tba-… », jamais un uuid) ; ce que le bloc « Aufträge » lui montre déjà. Ni Abteilung, ni qui a
 //      envoyé, ni le motif. Aucune quittance : le serveur n'envoie pas la section, rien n'est rendu ;
 //  Art. 20 : « Als Datei herunterladen » = le JSON reçu de tagesbericht_auskunft, TEL QUEL, sans ajout.
+//    k97p R2 : le fichier d'une année (p_jahr) ne porte pas le sommaire (person, zuordnungen, erinnerungen,
+//    auftrag_quittungen…). « Überblick als Datei herunterladen » rend le sommaire DÉJÀ chargé (useAuskunft(null)),
+//    TEL QUEL lui aussi, dans un second fichier — le fichier d'année et son banc ne changent pas d'un octet.
 //  Art. 17 : « Verlauf schwärzen » sur un jour qui a d'anciennes valeurs (statut, heures) : confirmation (frage),
 //  puis tagesbericht_text_schwaerzen(feld "verlauf", profil null = soi, la version lue). Abbrechen : aucun appel.
 //  Les refus du serveur : leur message tel quel. Monté seulement sous la clé (DatenschutzHinweis).
@@ -185,6 +188,12 @@ export default function MeineDaten({ id, onSchliessen, herunterladen = dateiHeru
     catch { setMeldung({ text: tt("Die Datei konnte nicht gespeichert werden.") }); }
   };
 
+  const ueberblickDatei = () => {
+    setMeldung(null);
+    try { herunterladen("tagesbericht-meine-daten-ueberblick.json", JSON.stringify(auskunft, null, 2)); }
+    catch { setMeldung({ text: tt("Die Datei konnte nicht gespeichert werden.") }); }
+  };
+
   let inhalt;
   if (fehler) inhalt = <p className="tb-fehler" role="alert">{fehler.fehler}</p>;
   else if (laedt || !auskunft) inhalt = <p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p>;
@@ -240,6 +249,10 @@ export default function MeineDaten({ id, onSchliessen, herunterladen = dateiHeru
           </section>
         ) : null}
         {mitStufen(auskunft) ? <MeineDatenStufen auskunft={auskunft} /> : null}
+        <div className="tb-werkzeug">
+          <button type="button" className="tb-knopf" data-anker="tagesbericht.meine-daten.datei-ueberblick"
+            onClick={ueberblickDatei}>{tt("Überblick als Datei herunterladen")}</button>
+        </div>
         <h4>{tt("Tagesberichte")}</h4>
         {meldung && !meldung.datum ? <p className="tb-fehler" role="alert">{meldung.text}</p> : null}
         {jahre.length ? jahre.map((j) => {
