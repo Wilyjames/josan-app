@@ -47,7 +47,8 @@ import { reinText, istLeer } from "../textFormat.js";
 import SchreibFeld from "./SchreibFeld.jsx";
 import TextAnzeige from "./TextAnzeige.jsx";
 
-/** F1 : l'aperçu d'une tâche repliée — la 1re ligne de son Erledigt, en texte nu, sans préfixe de liste. */
+/** F1 : l'aperçu d'une tâche repliée — la 1re ligne de son Erledigt, en texte nu, sans préfixe de liste.
+ *  FIX9 (M3-4 n°2) : sans Erledigt, « Geplant: … » puis « Zielbezug: … » — la barre compte la tâche dès l'un des trois. */
 const VORSCHAU_MAX = 60;
 function vorschauVon(text) {
   const t = text == null ? "" : String(text);
@@ -110,7 +111,8 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
     : {};
 
   if (zugeklappt) {
-    const vorschau = vorschauVon(werte.erledigt);
+    const geplant = vorschauVon(werte.geplant), ziel = vorschauVon(werte.zielbezug);
+    const vorschau = vorschauVon(werte.erledigt) || (geplant ? tt("Geplant:") + " " + geplant : "") || (ziel ? tt("Zielbezug:") + " " + ziel : "");
     return (
       <article className="tb-thema tb-thema--zu" aria-labelledby={titelId} {...fokus}>
         <header className="tb-thema-kopf">

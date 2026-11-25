@@ -200,6 +200,13 @@ describe("F1 (fiche TB.2 FICHE 3, règle 8) · entwuerfeListe : les brouillons n
     expect(entwuerfeListe(null, JETZT)).toEqual([]);
     expect(entwuerfeListe("  ", JETZT)).toEqual([]);
   });
+  it("FIX9 · { raeumen: false } : lecture pure pour un rendu — le périmé n'est pas rendu, mais rien n'est effacé", () => {
+    ablegen(ICH, "2026-11-01", ENTWURF_TAGE + 1); ablegen(ICH, "2026-11-24", 0);
+    expect(entwuerfeListe(ICH, JETZT, { raeumen: false }).map((e) => e.datum)).toEqual(["2026-11-24"]);
+    expect(ls.m.has(entwurfSchluessel(ICH, "2026-11-01"))).toBe(true);
+    expect(entwuerfeListe(ICH, JETZT).map((e) => e.datum)).toEqual(["2026-11-24"]);   // par défaut : comme hier, effacé
+    expect(ls.m.has(entwurfSchluessel(ICH, "2026-11-01"))).toBe(false);
+  });
   it("la liste ne rend que des dates : aucun texte ne sort", () => {
     ablegen(ICH, "2026-11-24", 0, { entwurf: { eintraege: { t: { erledigt: "geheim" } } } });
     expect(JSON.stringify(entwuerfeListe(ICH, JETZT))).not.toContain("geheim");

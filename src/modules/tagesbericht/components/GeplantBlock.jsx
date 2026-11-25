@@ -8,7 +8,8 @@
 //     ajouté à son Geplant ; « Entfällt » → la ligne se cache (état d'écran seulement : rien écrit, rien stocké).
 //     L'ajout passe par onUebernehmen (TagEditor : schnell.anhaengen, JAMAIS d'écrasement) ;
 //   · un Punkt déjà dans l'Erledigt ou le Geplant d'aujourd'hui (schnell.schonDrin) ne s'affiche plus ;
-//   · « Alles wie geplant » : la boîte de la maison (frage), « {n} geplante Punkte als erledigt übernehmen? » ;
+//   · « Alles wie geplant » : la boîte de la maison (frage, sans le rouge des actes graves), « {n} geplante Punkte als
+//     erledigt übernehmen? » (n = 1 : « 1 geplanten Punkt … ») ;
 //     Übernehmen = « Erledigt » pour chaque Punkt visible ; Abbrechen = rien. Ni statut ni heure ne bougent.
 //  JAMAIS l'Erledigt du dernier rapport, ni son Zielbezug, ni son statut, ni son heure. Texte nu, jamais de HTML.
 // ============================================================
@@ -43,9 +44,11 @@ export default function GeplantBlock({ bericht, datum, bloecke, entwurf, idPraef
   const nehmen = (p, feld) => { if (typeof onUebernehmen === "function") onUebernehmen(p.themaId, feld, p.zeile); };
   const alles = async () => {
     const liste = sichtbar.slice();
+    // FIX9 (M3-4 n°3, n°4) : un ajout de texte qui n'écrase rien n'est pas un acte grave (gefahr: false) ; 1 → le singulier
     const ja = await frage({
-      titel: tt("{n} geplante Punkte als erledigt übernehmen?").replace("{n}", String(liste.length)),
-      okLabel: tt("Übernehmen"), abbrechenLabel: tt("Abbrechen"),
+      titel: liste.length === 1 ? tt("1 geplanten Punkt als erledigt übernehmen?")
+        : tt("{n} geplante Punkte als erledigt übernehmen?").replace("{n}", String(liste.length)),
+      okLabel: tt("Übernehmen"), abbrechenLabel: tt("Abbrechen"), gefahr: false,
     });
     if (!ja) return;
     for (const p of liste) nehmen(p, "erledigt");

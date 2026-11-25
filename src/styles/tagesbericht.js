@@ -52,7 +52,7 @@
 //   · F1 (saisie éclair, §19) : div.tb-status-puecke[role=radiogroup] > button.tb-status-puck[role=radio]
 //     (--an = choisi, --zuletzt = entouré « wie zuletzt ») ; button.tb-knopf.tb-zeit-wieimmer ; section.tb-geplant-block >
 //     header.tb-geplant-kopf + ul > li.tb-geplant-punkt (p.tb-geplant-text + div.tb-geplant-aktion) ; article.tb-thema--zu
-//     > header > h4 > button.tb-thema-umschalter (+ span.tb-thema-vorschau) ; div.tb-schnell-leiste (sticky, bottom 0 —
+//     > header > h4 > button.tb-thema-umschalter (+ span.tb-thema-vorschau) ; div.tb-schnell-leiste (sticky, bottom 0, au-dessus de .mobbar au téléphone —
 //     statique au téléphone tant qu'un champ du jour a le focus) > span.tb-schnell-stand + div.tb-schnell-aktion ;
 //     div.tb-konflikt-zwei > 2 div.tb-konflikt-spalte + div.tb-werkzeug ; div.tb-entwuerfe (span + button.tb-knopf).
 //   · G3 (Lernen, §21, posée entre 18 et 19) : section.tb-lernen > header.tb-lernen-kopf (h3 + p.tb-lernen-meta) ; section.tb-lernen-gruppe
@@ -810,7 +810,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-status-puck{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix),box-shadow var(--tr-fix)}
 .tb-status-puck:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie-stark));background:color-mix(in oklab,var(--akzent) 6%,var(--flaeche))}
 .tb-status-puck--zuletzt{border:2px dashed var(--akzent-tx);color:var(--tinte)}
-.tb-status-puck--an,.tb-status-puck--an:hover{border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font-weight:700;box-shadow:var(--sh-1)}
+.tb-status-puck--an,.tb-status-puck--an:hover{border:1px solid var(--akzent-tx);background:var(--akzent-tx);color:var(--flaeche);font-weight:700;box-shadow:var(--sh-1)}
 .tb-zeit-wieimmer{border-style:dashed;font-variant-numeric:tabular-nums}
 .tb-geplant-block{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-geplant-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0}
@@ -840,8 +840,18 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-konflikt-zwei{grid-template-columns:minmax(0,1fr)}
   .tb-schnell-aktion{flex:1 1 100%}
   .tb-schnell-aktion>:is(.tb-knopf,.tb-knopf-prim),.tb-geplant-aktion>.tb-knopf{flex:1 1 auto}
-  /* le clavier du téléphone : tant qu'un champ du jour a le focus, la barre reprend sa place (statique) */
-  .tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within){position:static}
+  /* le clavier du téléphone : tant qu'un CHAMP du jour a le focus, la barre reprend sa place (statique) ;
+     le focus d'un bouton (puce, « Wie immer », Erledigt…) la laisse collante (FIX9, M3-4 n°1) */
+  .tb-tag:has(:is(textarea,input):focus)>.tb-schnell-leiste{position:static}
+}
+/* FIX9 · B1 : au téléphone, la barre mobile de la coque (.mobbar, fixe) couvre le bas de l'écran : la barre colle
+   au-dessus d'elle (précédent de la maison [data-anker="bk-aktionen"] : --mobbar-raum + un pas + la zone sûre) */
+@media(max-width:620.98px){
+  .tb-schnell-leiste{bottom:calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))}
+}
+/* FIX9 · au bureau, le rond Josan (.jd-knopf, 56 px, fixe à --sp-4 du coin bas droit) ne couvre plus « Tag fertig » */
+@media(min-width:620.99px){
+  .tb-schnell-leiste{padding-inline-end:calc(56px + var(--sp-4) + var(--sp-2))}
 }
 
 /* — 27 · Wochenvorrat (C1-c, clé tagesbericht:vorrat) : la réserve de la KW sous la KwLeiste ; ni cloche ni pastille (posée AVANT 17, qui reste la dernière) — */

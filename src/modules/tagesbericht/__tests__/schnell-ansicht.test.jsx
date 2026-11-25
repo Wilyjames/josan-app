@@ -14,7 +14,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { createHash } from "node:crypto";
 
-const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, frage: null, bericht: null, lesen: [], bandAn: false }));
+const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, frage: null, bericht: null, lesen: [], bandAn: false, imEffekt: 0 }));
 vi.mock("../../../lib/frage.js", () => ({ frage: (...a) => D.frage(...a) }));
 vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
 vi.mock("../hooks.js", () => ({
@@ -162,7 +162,9 @@ describe("① rendu réel (react-dom/server)", async () => {
     expect(h).not.toContain("Vorschlag");                                        // la proposition d'hier cède la place
     expect(h).toContain("Seit deinem letzten Bericht (Fr 20.11.)");
     expect(h).toMatch(/class="tb-schnell-leiste"/);
-    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite"[^>]*>✓ Gespeichert · 0 von 4 Themen</);
+    // FIX9 · nit TB.2 : un jour JAMAIS enregistré ne dit pas « ✓ Gespeichert »
+    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite"[^>]*>Noch nichts gespeichert · 0 von 4 Themen</);
+    expect(h).not.toContain("✓");
     expect((h.match(/role="status"/g) || []).length).toBe(1);                   // le role="status" déplacé, pas doublé
     expect(h).toContain(">Tag fertig</button>");
     expect(h).not.toContain(">Speichern</button>");
@@ -251,7 +253,7 @@ describe("① rendu réel (react-dom/server)", async () => {
     expect(h).not.toContain("tb-zeit-wieimmer");
     expect(h).not.toContain("tb-tag-stunden");
     expect(h).not.toContain("<textarea");
-    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert"[^>]*>✓ Gespeichert</);   // pas de « x von n Themen » : aucune tâche à l'avance
+    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert"[^>]*>Noch nichts gespeichert</);   // pas de « x von n Themen » : aucune tâche à l'avance ; jamais enregistré : pas de ✓
     expect(h).not.toContain("Themen");
   });
 
@@ -303,7 +305,9 @@ describe("② comportement (miniHooks)", async () => {
   vi.doMock("react", async () => {
     const m = miniReact(await vi.importActual("react"));
     const useEffect = (fn, deps) => m.useEffect(() => {
-      const c = fn();
+      let c;
+      D.imEffekt += 1;                                   // FIX9 : ce qui s'efface dans un effet, et non pendant le rendu
+      try { c = fn(); } finally { D.imEffekt -= 1; }
       if (typeof c !== "function") return c;
       const w = () => { AUFRAEUMEN.delete(w); c(); };
       AUFRAEUMEN.add(w);
@@ -712,6 +716,81 @@ describe("② comportement (miniHooks)", async () => {
       zuruecksetzen();
       b = await rendern(mein({ profil: "p-x", nurLesen: true, bandMelden: false }), R, 2);
       expect(band(b)).toBeFalsy();
+    });
+  });
+
+  describe("FIX9 · réserves de F1 avant l'allumage (M3-4 n°2, 3, 4, 7 ; nits TB.2)", () => {
+    it("M3-4 n°2 · repliée, une tâche qui n'a qu'un Geplant ou qu'un Zielbezug ne dit pas « „noch leer“ » : l'aperçu tombe sur Geplant puis Zielbezug", async () => {
+      umgebung({ schmal: true });
+      const b0 = bericht([...bericht().tage, { datum: MO, status: null, von: null, bis: null, version: 2, geaendert_am: "2026-11-23T08:00:00Z", eintraege: [
+        { thema_id: T1, erledigt: "Karten geprüft", geplant: "Morgen weiter", zielbezug: null },
+        { thema_id: T2, erledigt: null, geplant: "- Rückfragen klären\n- Belege sortieren", zielbezug: null },
+        { thema_id: T3, erledigt: "", geplant: "", zielbezug: "Weniger Rückläufer" },
+      ] }]);
+      const b = await rendern(el(b0, MO), R);
+      const zeilen = alle(b, (n) => n.type === "button" && n.props.className === "tb-thema-umschalter").map((n) => text(n));
+      expect(zeilen).toEqual(["Tankkarten prüfen · Karten geprüft", "Belege abgleichen · Geplant: Rückfragen klären",
+        "LN-Postfach · Zielbezug: Weniger Rückläufer", "Post verteilen · „noch leer“"]);
+      expect(text(stand(b))).toContain("3 von 4 Themen");                              // la barre et l'aperçu disent la même chose
+    });
+
+    it("M3-4 n°3 + n°4 · « Alles wie geplant » : la boîte n'est PAS celle des actes graves (gefahr: false) ; 1 Punkt → le singulier", async () => {
+      umgebung();
+      const einer = bericht([{ datum: FR, status: "buero", von: "08:00", bis: "16:30", version: 4, geaendert_am: "2026-11-20T16:00:00Z",
+        eintraege: [{ thema_id: T3, erledigt: null, geplant: "Postfach leeren", zielbezug: null }] }]);
+      D.frage = vi.fn(async () => false);
+      let b = await rendern(el(einer, MO), R);
+      knopf(b, "Alles wie geplant").props.onClick(); await ruhe();
+      expect(D.frage).toHaveBeenCalledTimes(1);
+      expect(D.frage.mock.calls[0][0]).toMatchObject({ titel: "1 geplanten Punkt als erledigt übernehmen?", gefahr: false });
+      zuruecksetzen();
+      D.frage = vi.fn(async () => false);
+      b = await rendern(el(bericht(), MO), R);
+      knopf(b, "Alles wie geplant").props.onClick(); await ruhe();
+      expect(D.frage.mock.calls[0][0]).toMatchObject({ titel: "4 geplante Punkte als erledigt übernehmen?", gefahr: false });
+    });
+
+    it("M3-4 n°7 · 40001 : la barre ne porte plus un « Tag fertig » désactivé (inutile pendant le conflit) ; « Neu laden » une fois, dans le bandeau", async () => {
+      umgebung();
+      D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
+      const b0 = bericht([...bericht().tage, { datum: MO, status: null, von: null, bis: null, version: 2, eintraege: [] }]);
+      let b = await rendern(el(b0, MO), R);
+      tippen(feld(b, T2, "erledigt"), "Meine Fassung"); await rendern(el(b0, MO), R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      b = await rendern(el(b0, MO), R, 1);
+      const leiste = finden(b, "className", "tb-schnell-leiste")[0];
+      expect(text(leiste)).toContain("Ein anderes Gerät war schneller — bitte neu laden.");
+      expect(alle(leiste, (n) => n.type === "button" && text(n) === "Tag fertig")).toHaveLength(0);
+      expect(alle(leiste, (n) => n.type === "button" && text(n) === "Neu laden")).toHaveLength(1);
+      expect(finden(leiste, "className", "tb-schnell-aktion")).toHaveLength(0);         // aucune ligne vide sous l'état
+    });
+
+    it("nit TB.2 · « ✓ Gespeichert » seulement pour un jour enregistré : jamais enregistré → « Noch nichts gespeichert » ; après « Tag fertig » → ✓ et l'heure", async () => {
+      umgebung();
+      const e = el(bericht(), MO);
+      let b = await rendern(e, R);
+      expect(text(stand(b))).toBe("Noch nichts gespeichert · 0 von 4 Themen");
+      knopf(b, "Tag fertig").props.onClick(); await ruhe(); b = await rendern(e, R, 1);
+      expect(text(stand(b))).toBe("✓ Gespeichert · 10:42 · 0 von 4 Themen");
+      // un jour déjà saisi (lu du serveur) : ✓ et son heure, comme hier
+      zuruecksetzen();
+      const b1 = bericht([...bericht().tage, { datum: MO, status: "buero", von: null, bis: null, version: 2, geaendert_am: "2026-11-23T08:00:00Z", eintraege: [] }]);
+      b = await rendern(el(b1, MO), R);
+      expect(text(stand(b))).toBe("✓ Gespeichert · 09:00 · 0 von 4 Themen");
+    });
+
+    it("nit TB.2 · le bandeau des entwürfe ne purge rien PENDANT le rendu : le brouillon périmé part dans un effet, une fois monté", async () => {
+      const { ls } = umgebung();
+      D.bericht = bericht();
+      const alt = "tagesbericht:entwurf:" + PROFIL + ":2026-11-02";
+      ls.setItem(alt, JSON.stringify({ version: 1, entwurf: { status: "", von: null, bis: null, eintraege: {} }, beruehrt: [], am: Date.now() - 15 * 24 * 3600 * 1000 }));
+      const geloescht = [];
+      const weg = ls.removeItem;
+      ls.removeItem = (k) => { geloescht.push([k, D.imEffekt > 0]); return weg(k); };
+      const b = await rendern(<MeinTagesbericht heute={MO} />, R, 2);
+      expect(ls.getItem(alt)).toBeNull();                                                // effacé, une fois monté
+      expect(geloescht.filter(([k]) => k === alt)).toEqual([[alt, true]]);              // et jamais pendant un rendu
+      expect(finden(b, "className", "tb-entwuerfe")).toHaveLength(0);                    // jamais rendu
     });
   });
 });

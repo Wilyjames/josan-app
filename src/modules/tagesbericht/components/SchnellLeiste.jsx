@@ -7,15 +7,19 @@
 //   · « Tag fertig » = l'enregistrement tout de suite (le même speichern que « Speichern ») ;
 //   · au succès, si un autre jour du Soll des 14 derniers jours est offen : « Nächster offener Tag: {Wochentag TT.MM.} »
 //     — un bouton, aucune navigation imposée ;
-//   · 40001 : le bandeau « Ein anderes Gerät war schneller — bitte neu laden. » et « Neu laden » vivent ici.
+//   · 40001 : le bandeau « Ein anderes Gerät war schneller — bitte neu laden. » et « Neu laden » vivent ici ; pendant le
+//     conflit, « Tag fertig » n'est pas rendu (il ne servirait à rien, désactivé) ;
+//   · `nie` : le jour n'a jamais été enregistré (ni lu du serveur, ni envoyé ici) → « Noch nichts gespeichert », sans ✓.
 //  La barre est collante (position: sticky; bottom: 0 — styles §19) ; au téléphone elle redevient statique tant
 //  qu'un champ a le focus (le clavier). Aucune couleur ici : les classes tb-* du contrat (§4).
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { kurzDatum } from "../schnell.js";
 
-export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster }) {
-  const teile = [stand === "gespeichert" ? "✓ " + standText : standText];
+export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster,
+  nie = false }) {
+  // FIX9 (nit TB.2) : un jour jamais enregistré ne dit pas « ✓ Gespeichert »
+  const teile = [stand === "gespeichert" ? (nie ? tt("Noch nichts gespeichert") : "✓ " + standText) : standText];
   if (stand === "gespeichert" && um) teile.push(um);
   if (n > 0) teile.push(tt("{x} von {n} Themen").replace("{x}", String(x)).replace("{n}", String(n)));
   return (
@@ -27,17 +31,20 @@ export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 
         </div>
       ) : null}
       <span className="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{teile.join(" · ")}</span>
-      <div className="tb-schnell-aktion">
-        {naechster && typeof onNaechster === "function" ? (
-          <button type="button" className="tb-knopf" data-anker="tagesbericht.schnell.naechster" onClick={() => onNaechster(naechster)}>
-            {tt("Nächster offener Tag:")} {kurzDatum(naechster)}
+      {konflikt ? null : (
+        // FIX9 (M3-4 n°7) : pendant le 40001, « Neu laden » est le seul geste — aucun « Tag fertig » désactivé n'alourdit la barre
+        <div className="tb-schnell-aktion">
+          {naechster && typeof onNaechster === "function" ? (
+            <button type="button" className="tb-knopf" data-anker="tagesbericht.schnell.naechster" onClick={() => onNaechster(naechster)}>
+              {tt("Nächster offener Tag:")} {kurzDatum(naechster)}
+            </button>
+          ) : null}
+          <button type="button" className="tb-knopf tb-knopf-prim" onClick={onFertig} disabled={stand === "speichert"}
+            title={stand === "speichert" ? tt("Wird gespeichert …") : undefined}>
+            {tt("Tag fertig")}
           </button>
-        ) : null}
-        <button type="button" className="tb-knopf tb-knopf-prim" onClick={onFertig} disabled={konflikt || stand === "speichert"}
-          title={konflikt ? tt("Ein anderes Gerät war schneller — bitte neu laden.") : stand === "speichert" ? tt("Wird gespeichert …") : undefined}>
-          {tt("Tag fertig")}
-        </button>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

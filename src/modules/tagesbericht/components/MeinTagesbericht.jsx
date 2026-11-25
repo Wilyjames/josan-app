@@ -45,7 +45,7 @@
 //  G1 (Auftrag) — sous la clé `tagesbericht:auftrag` (tagesberichtAuftragAn), onglet Tag, hors lecture : le bloc
 //  « Aufträge » (AuftraegeBlock) au-dessus du TagEditor. Clé AUS : rien n'est monté, l'écran d'hier.
 // ============================================================
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTagPlus, heuteIso } from "../../../lib/dates.js";
 import { ANSICHTEN, LEITSATZ } from "../konstanten.js";
@@ -289,9 +289,12 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   if (ansicht === "tag" && !nurLesen && bericht && !fehler && tagesberichtAuftragAn())
     inhalt = <><AuftraegeBlock key={datum} datum={datum} heute={heute} />{inhalt}</>;
 
-  // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
-  const entwuerfe = schnell && bericht && bericht.profil_id
-    ? entwuerfeListe(bericht.profil_id).filter((e) => !(ansicht === "tag" && e.datum === datum)) : [];
+  // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil. FIX9 (nit TB.2) : le rendu
+  // ne fait que LIRE ; les brouillons périmés de ce profil s'effacent dans un effet.
+  const entwurfProfil = schnell && bericht && bericht.profil_id ? bericht.profil_id : null;
+  useEffect(() => { if (entwurfProfil) entwuerfeListe(entwurfProfil); }, [entwurfProfil]);
+  const entwuerfe = entwurfProfil
+    ? entwuerfeListe(entwurfProfil, Date.now(), { raeumen: false }).filter((e) => !(ansicht === "tag" && e.datum === datum)) : [];
   const entwuerfeBand = entwuerfe.length ? (
     <div className="tb-entwuerfe" data-anker="tagesbericht.entwuerfe">
       <span>{tt("Nicht gesendete Entwürfe auf diesem Gerät:")}</span>

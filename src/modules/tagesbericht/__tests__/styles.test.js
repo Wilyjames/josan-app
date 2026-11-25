@@ -838,7 +838,15 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
     expect(wert(".tb-schnell-leiste", "background")).toBe("var(--flaeche)");
     expect(DECLS.filter((d) => d.prop === "z-index")).toEqual([]);
     const statisch = DECLS.filter((d) => d.prop === "position" && d.value === "static");
-    expect(statisch.map((d) => d.sel + "|" + d.at)).toEqual([".tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within)|(max-width:639.98px)"]);
+    // FIX9 · M3-4 n°1 : seul le focus d'un CHAMP (le clavier) rend la barre statique — jamais celui d'un bouton (puce, Wie immer…)
+    expect(statisch.map((d) => d.sel + "|" + d.at)).toEqual([".tb-tag:has(:is(textarea,input):focus)>.tb-schnell-leiste|(max-width:639.98px)"]);
+    expect(statisch.some((d) => /focus-within/.test(d.sel))).toBe(false);
+  });
+  it("FIX9 · B1 : au téléphone (≤ 620 px, la barre mobile fixe de la coque), la barre colle AU-DESSUS de .mobbar ; au bureau, elle laisse la place du rond Josan", () => {
+    expect(wert(".tb-schnell-leiste", "bottom", "(max-width:620.98px)")).toBe("calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))");
+    expect(wert(".tb-schnell-leiste", "bottom")).toBe("0");                       // sans barre mobile : le bord de l'écran
+    expect(wert(".tb-schnell-leiste", "padding-inline-end", "(min-width:620.99px)")).toBe("calc(56px + var(--sp-4) + var(--sp-2))");   // .jd-knopf 56 px à --sp-4 du bord
+    expect(wert(".tb-schnell-leiste", "padding-inline-end", "(max-width:620.98px)")).toBeUndefined();   // au téléphone, le rond vit dans .mobbar
   });
   it("40001 : deux colonnes ≥ 640 px, une seule en dessous ; les boutons sur toute la ligne", () => {
     expect(wert(".tb-konflikt-zwei", "grid-template-columns")).toBe("repeat(2,minmax(0,1fr))");
@@ -870,6 +878,9 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
       const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
         .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
       expect(faux).toEqual([]);
+      // FIX9 · M3-4 n°8 : la puce choisie se détache de la surface (fond de la puce au repos, carte) à 4,5:1 au moins, clair ET sombre
+      const anFond = auswerten(wert(".tb-status-puck--an", "background"), {}, thema);
+      for (const surf of [wert(".tb-status-puck", "background"), F, H]) expect(kon(anFond, auswerten(surf, {}, thema)), "puce choisie / " + surf).toBeGreaterThanOrEqual(4.5);
       // la puce choisie se distingue de la puce au repos (fond), l'entourée par son liseré (≥ 3:1 sur la surface)
       expect(wert(".tb-status-puck--an", "background")).not.toBe(wert(".tb-status-puck", "background"));
       expect(kon(auswerten("var(--akzent-tx)", {}, thema), auswerten(F, {}, thema))).toBeGreaterThanOrEqual(3);

@@ -91,8 +91,10 @@ export function entwuerfeAufraeumen({ profil = null, jetzt = Date.now() } = {}) 
 
 /** F1 (fiche TB.2 FICHE 3, règle 8) : les brouillons NON ENVOYÉS de `profil` sur cet appareil, `[{ datum, am }]` triés
  *  par date — jamais ceux d'un autre profil ; sans profil : aucun. Plus vieux que 14 jours ou illisible : effacé, jamais
- *  rendu (comme entwurfLesen). Ne lit que les clés : aucun texte ne sort d'ici. */
-export function entwuerfeListe(profil, jetzt = Date.now()) {
+ *  rendu (comme entwurfLesen). Ne lit que les clés : aucun texte ne sort d'ici.
+ *  FIX9 : `{ raeumen: false }` = lecture pure (jamais rendu, mais rien d'effacé) — pour un rendu React ; l'effacement
+ *  se fait alors dans un effet (MeinTagesbericht). */
+export function entwuerfeListe(profil, jetzt = Date.now(), { raeumen = true } = {}) {
   const p = profil == null ? "" : String(profil).trim();
   const a = ablage();
   if (!p || !a) return [];
@@ -101,7 +103,7 @@ export function entwuerfeListe(profil, jetzt = Date.now()) {
     if (profilVon(k) !== p) continue;
     const datum = k.slice(ENTWURF_PRAEFIX.length + p.length + 1);
     const r = roh(a, k);
-    if (r === undefined || abgelaufen(r, jetzt)) { entfernen(a, k); continue; }
+    if (r === undefined || abgelaufen(r, jetzt)) { if (raeumen) entfernen(a, k); continue; }
     if (/^\d{4}-\d{2}-\d{2}$/.test(datum)) raus.push({ datum, am: r.am });
   }
   return raus.sort((x, y) => (x.datum < y.datum ? -1 : x.datum > y.datum ? 1 : 0));

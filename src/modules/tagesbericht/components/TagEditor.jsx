@@ -907,7 +907,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       ) : null}
 
       {schnell ? (
-        <SchnellLeiste stand={stand} standText={standText} um={gespeichertUm} x={themaStand.x} n={themaStand.n}
+        <SchnellLeiste stand={stand} standText={standText} um={gespeichertUm} x={themaStand.x} n={themaStand.n} nie={!serverTag && !gespeichertUm}
           konflikt={stand === "konflikt"} onNeuLaden={neuLaden}
           onFertig={() => { box.current.fertig = true; speichern(); }}
           naechster={naechster && naechster.fuer === datum ? naechster.ziel : null}
