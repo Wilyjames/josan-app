@@ -79,3 +79,6 @@ Réponse : « Oui »
 - 23:38Z (24.11), à M8.ersatz-m3, relayé à M8 : « oui pour les droits » — droit neuf sonder.tagesbericht_stand pour geschaeftsfuehrung et qualitaetsmanagement seulement (Tagesbericht lot 5, SUIVI 1065q).
 - ~00:03Z (25.11), à M8 directement (QCM) : « GF + QM + Administrator » — portée définitive du droit sonder.tagesbericht_stand (SUIVI 1065q2), remplace « GF + QM ».
 - 04:40Z (25.11), à M8.ctrl, relayé 2sfd : Teamleiter « GF seule » (pas de droit neuf) ; Art. 13 rempli par la GF dans l'app avant tagesbericht:datenschutz "an" (SUIVI 1065r).
+
+- **25.11 ~07:35Z, ordre direct à M8, répété deux fois :** « ne me pose plus de question… ne t'arrête plus à cause d'une question ». **Règle pour M8 dès maintenant :** M8 tranche seul selon sa recommandation, trace la décision au registre et continue. Il ne pose plus de QCM au propriétaire. Restent hors de cette règle les garde-fous écrits (staging avant prod, lecture seule en prod pour les sondes, pas de DELETE, pas de force-push) : s'ils refusent, M8 le dit sans contourner.
+- **25.11 ~07:10–07:38Z :** reprise du classeur Tagesbericht (choix « Reprise du classeur Excel »), Asaph/Alex selon le premier choix, compte Büro neuf en Verwaltung pour la personne sans compte, fonctions nommées d'après les tâches.
