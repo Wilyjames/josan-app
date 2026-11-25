@@ -73,9 +73,11 @@ export function StammEditor({ konten = [] } = {}) {
   const wert = (k, vorgabe = "") => (form[k] === undefined ? vorgabe : form[k]);
 
   // Les comptes bureau : la prop d'abord (noms), puis les e-mails du Stamm, puis les personnes.
+  // FIX10 r2 (verdict k97p F1) : un compte désactivé (aktiv false) n'est proposé que s'il est déjà connu du Stamm.
   const personen = useMemo(() => {
     const m = new Map();
-    for (const k of konten || []) if (k && k.profil_id) m.set(k.profil_id, { profil_id: k.profil_id, name: k.name || "", email: k.email || "" });
+    const imStamm = new Set([...((stamm && stamm.zuordnungen) || []), ...((stamm && stamm.personen) || [])].map((x) => x && x.profil_id));
+    for (const k of konten || []) if (k && k.profil_id && (k.aktiv !== false || imStamm.has(k.profil_id))) m.set(k.profil_id, { profil_id: k.profil_id, name: k.name || "", email: k.email || "" });
     for (const z of (stamm && stamm.zuordnungen) || []) {
       const p = m.get(z.profil_id) || { profil_id: z.profil_id, name: "", email: "" };
       if (!p.email && z.email) p.email = z.email;

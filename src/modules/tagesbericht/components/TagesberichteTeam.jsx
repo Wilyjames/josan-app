@@ -224,8 +224,13 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const { team, laden, fehler } = teamAus(useTeam(p.von, p.bis));
   const personen = useMemo(() => ((team && Array.isArray(team.personen)) ? team.personen : []), [team]);
   const namen = useMemo(() => namenAus(konten, personen), [konten, personen]);
-  // FIX10 : le Stamm lit `konten` [{ profil_id, name }] — la même source de noms que Kalender et Lesen.
-  const stammKonten = useMemo(() => Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name })), [namen]);
+  // FIX10 : le Stamm lit `konten` [{ profil_id, name, aktiv }] — la même source de noms que Kalender et Lesen.
+  // FIX10 r2 (verdict k97p F1) : dispo_team_konten() rend aussi les comptes désactivés (aktiv false) ; ils portent
+  // `aktiv: false` et StammEditor ne les propose plus, sauf s'ils sont déjà connus du Stamm.
+  const stammKonten = useMemo(() => {
+    const inaktiv = new Set((Array.isArray(konten) ? konten : []).filter((k) => k && k.id && k.aktiv === false).map((k) => k.id));
+    return Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name, aktiv: !inaktiv.has(profil_id) }));
+  }, [namen, konten]);
 
   const lesen = (profil, datum, ansicht) => { setLeser({ profil: profil || null, datum: datum || null, ansicht: ansicht || null }); setReiter("lesen"); };
   const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);

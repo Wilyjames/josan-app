@@ -126,6 +126,20 @@ describe("StammEditor · rendu", () => {
   });
 });
 
+describe("StammEditor · FIX10 r2 (k97p F1) : comptes désactivés", () => {
+  it("un compte aktiv false n'est pas proposé, sauf s'il est déjà connu du Stamm (Personen)", () => {
+    const m = montieren({ konten: [{ profil_id: A, name: "Anna Arndt", aktiv: false }, { profil_id: B, name: "Ben Bauer", aktiv: true },
+      { profil_id: C, name: "Cem Cakir", aktiv: false }] });
+    m.reiter("personen");
+    const h = m.html();
+    expect(h, "connue du Stamm (Zuordnung), même désactivée").toContain('data-person="' + A + '"');
+    expect(h).toContain("Anna Arndt");
+    expect(h, "active").toContain("Ben Bauer");
+    expect(h, "désactivée, inconnue du Stamm").not.toContain("Cem Cakir");
+    expect(h).not.toContain('data-person="' + C + '"');
+  });
+});
+
 describe("StammEditor · aperçu puis envoi d'UN bloc", () => {
   it("Funktion übergeben (l'ancien devient remplaçant ✓) : aperçu, rien n'est parti ; Speichern → un seul appel, trois ops", async () => {
     const m = montieren({ konten: KONTEN });

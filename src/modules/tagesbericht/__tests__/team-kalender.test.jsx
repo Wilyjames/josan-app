@@ -250,7 +250,18 @@ describe("Tagesberichte · Team — en-tête, onglets, période", () => {
     const b = rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
     const st = vom(b, StammEditor);
     expect(st.props.namen).toBeUndefined();
-    expect(st.props.konten).toEqual([{ profil_id: "p-a", name: "Anna Arndt" }, { profil_id: "p-b", name: "Ben Bauer" }]);
+    expect(st.props.konten).toEqual([{ profil_id: "p-a", name: "Anna Arndt", aktiv: true }, { profil_id: "p-b", name: "Ben Bauer", aktiv: true }]);
+  });
+
+  it("FIX10 r2 (k97p F1) — un compte désactivé (aktiv false) arrive au Stamm marqué aktiv: false", async () => {
+    D.konten = [{ id: "p-a", email: "anna.arndt@example.test", aktiv: true }, { id: "p-x", name: "Xaver Weg", aktiv: false }];
+    rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
+    H.effekte.forEach((f) => f());
+    await new Promise((r) => setTimeout(r, 0));
+    const b = rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
+    const k = vom(b, StammEditor).props.konten;
+    expect(k.find((x) => x.profil_id === "p-x")).toEqual({ profil_id: "p-x", name: "Xaver Weg", aktiv: false });
+    expect(k.find((x) => x.profil_id === "p-a").aktiv).toBe(true);
   });
 
   it("le résultat du hook se lit sous ses formes usuelles (daten | data | l'objet), chargement et erreur", () => {
