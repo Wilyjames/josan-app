@@ -347,6 +347,17 @@ describe("Tagesbericht · A+3 · DSGVO des étapes", () => {
     expect((await roh(R.carlAntwort)).korrekturen[0].durch).toBe("leitung");
   });
 
+  it("⑤ bis · la GF schwärzt depuis le fil : chaque message de tagesbericht_dialog_lesen porte la version (1 + korrekturen) qu'attend stufen_schwaerzen (décision TB.2)", async () => {
+    await schalter(ALLE);
+    const fil = async () => (await rpc("gf", "select public.tagesbericht_dialog_lesen($1, '2026-11-01', '2026-11-30') r", [K.bea.sub])).nachrichten;
+    const m = (await fil()).find((x) => x.id === R.beaStellung);
+    expect(m).toMatchObject({ text: TXT.beaStellung, version: 1 });
+    expect((await fil()).find((x) => x.id === R.beaAntwort)).toMatchObject({ geschwaerzt: true, version: 2 });   // schwärzé en ⑤
+    expect(await sw("gf", "rueckmeldung", m.id, "text", m.version)).toMatchObject({ geschwaerzt: true, durch: "leitung", version: 2 });
+    expect((await fil()).find((x) => x.id === R.beaStellung)).toMatchObject({ text: null, geschwaerzt: true, version: 2 });
+    expect(await code(sw("gf", "rueckmeldung", m.id, "text", 2)), "déjà schwärzé").toBe("22023");
+  });
+
   it("⑥ Schwärzen B Weitergabe : le donneur ; refus · le destinataire → 42501 ; la trace dans weitergaben.korrekturen", async () => {
     await schalter(ALLE);
     expect(await code(sw("carl", "weitergabe", W.beaCarl, "notiz", 1)), "destinataire").toBe("42501");
