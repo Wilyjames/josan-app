@@ -35,6 +35,8 @@ import { VORRAT_LOHN_REGELN, VORRAT_LOHN_WORTTEILE, VORRAT_STANDARD, istLohnRege
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN } from "../../../lib/entscheidungen.js";
 
 const MIG = "20261125210000_tagesbericht_vorrat.sql";
+// G3 (20261125230000) lit les tables du lot 1 : hors du monde, jouée APRÈS C (l'ordre des numéros, comme à la pose)
+const G3 = "20261125230000_tagesbericht_lernen.sql";
 const MIG_PFAD = path.join(process.cwd(), "supabase", "migrations", MIG);
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125210000_tagesbericht_vorrat_inverse.sql");
 // le module, dans l'ordre de pose, joué après les droits de table de Supabase (comme en prod) ; puis D1 (fixture), puis C
@@ -107,7 +109,7 @@ function koerperAus(datei, name) {
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG] });
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG, G3] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -163,6 +165,7 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect((await eins("select to_regprocedure('public.tagesbericht_traeger_am(text,date)')::text p")).p).not.toBeNull();
     await spielen(db, MIG);
     await spielen(db, MIG);
+    await spielen(db, G3);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
   });
 
