@@ -1,0 +1,511 @@
+From 1732fc9f84cc9b5c3bda4c8b5ab16992cac1258b Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 09:57:23 +0100
+Subject: [PATCH 4/5] =?UTF-8?q?Tagesbericht=20A+2b=20r2=20serveur=20(verdi?=
+ =?UTF-8?q?ct=20k97p)=20:=20Fassung=20effective=20=3D=20le=20couple=20(fas?=
+ =?UTF-8?q?sung=20en=20base,=20version=20du=20texte)=20=E2=80=94=20tagesbe?=
+ =?UTF-8?q?richt=5Fhinweis=5Ftextfassung()=20=3D=20HINWEIS=5FTEXT=5FFASSUN?=
+ =?UTF-8?q?G=20(banc=20d'=C3=A9galit=C3=A9),=20colonne=20tagesbericht=5Fpe?=
+ =?UTF-8?q?rsonen.hinweis=5Ftextfassung,=20tagesbericht=5Fhinweis=5Flesen?=
+ =?UTF-8?q?=20recr=C3=A9=C3=A9e=20(+=20text=5Faktuell,=20text,=20vollstaen?=
+ =?UTF-8?q?dig),=20tagesbericht=5Fhinweis=5Fbestaetigen(p=5Ffassung,=20p?=
+ =?UTF-8?q?=5Ftextfassung)=20neuve=20(texte=20incomplet=20=E2=86=92=202202?=
+ =?UTF-8?q?3,=20l'un=20ou=20l'autre=20p=C3=A9rim=C3=A9=20=E2=86=92=2022023?=
+ =?UTF-8?q?),=20bestaetigen(p=5Ffassung)=20=3D=20le=20couple=20(p=5Ffassun?=
+ =?UTF-8?q?g,=201)=20;=20inverse=20:=20corps=20de=2020261125100000=20mot?=
+ =?UTF-8?q?=20pour=20mot,=20colonne=20gard=C3=A9e=20;=20manifeste=20ausste?=
+ =?UTF-8?q?hend=20330000=20;=20banc=20pglite=20=E2=91=A7=20(garde=20vollst?=
+ =?UTF-8?q?=C3=A4ndig)=20et=20=E2=91=A7bis=20(le=20couple)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../__tests__/hinweis-angaben-pglite.test.js  | 129 ++++++++++++++++--
+ src/modules/tagesbericht/konstanten.js        |   6 +
+ supabase/baseline/manifest-abweichungen.json  |   6 +
+ ...125330000_tagesbericht_hinweis_angaben.sql | 122 ++++++++++++++++-
+ ...0_tagesbericht_hinweis_angaben_inverse.sql |  57 +++++++-
+ 5 files changed, 302 insertions(+), 18 deletions(-)
+
+diff --git a/src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js b/src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
+index 51914a44bc..1332c2a5af 100644
+--- a/src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
+@@ -13,11 +13,14 @@
+ //   ⑦ rejeu identique → la ligne telle quelle (même version), même avec une version périmée
+ //   ⑧ fassung : ne bouge pas tant que le texte n'est pas complet ; + 1 à chaque changement d'un texte complet ;
+ //     tagesbericht_hinweis_lesen / _bestaetigen suivent (« Verstanden » de l'ancienne Fassung → 22023)
++//   ⑧bis r2 (verdict k97p) · la Fassung effective = le COUPLE (fassung en base, version du texte du code) : une hausse
++//     de l'un OU de l'autre rend la carte due ; « Verstanden » reçoit et stocke le couple ; texte incomplet → 22023 ;
++//     tagesbericht_hinweis_textfassung() = HINWEIS_TEXT_FASSUNG de konstanten.js
+ //   ⑨ korrekturen : l'ancienne valeur gardée, un rôle, jamais un uuid ; lire ne les rend pas
+ //   ⑩ event_log / app_state intacts ; table RLS, 0 policy, aucun droit client, classe betrieb ; EXECUTE ;
+ //     role_permissions intact ; texte de la migration (aucun DELETE, aucun 40001, aucun lien paie)
+-//   ⑪ aller → retour (hinweis_fassung = le corps de 20261125100000 mot pour mot, fonctions parties, table et
+-//     valeurs gardées) → l'inverse se rejoue → re-aller (la Fassung se relit de la table)
++//   ⑪ aller → retour (hinweis_fassung, hinweis_lesen, hinweis_bestaetigen(int) = le corps de 20261125100000 mot pour
++//     mot, fonctions parties, table, colonne et valeurs gardées) → l'inverse se rejoue → re-aller (la Fassung se relit de la table)
+ // ============================================================
+ import fs from "node:fs";
+ import path from "node:path";
+@@ -31,8 +34,11 @@ const MIG = "20261125330000_tagesbericht_hinweis_angaben.sql";
+ const MIG_TEXT = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125330000_tagesbericht_hinweis_angaben_inverse.sql");
+ const DATENSCHUTZ_TEXT = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125100000_tagesbericht_datenschutz.sql"), "utf8");
+-const RPC = ["tagesbericht_hinweis_angaben_lesen()", "tagesbericht_hinweis_angaben_schreiben(jsonb,integer)"];
+-const HELFER = ["tagesbericht_hinweis_angaben_json()"];
++const RPC = ["tagesbericht_hinweis_angaben_lesen()", "tagesbericht_hinweis_angaben_schreiben(jsonb,integer)",
++  "tagesbericht_hinweis_bestaetigen(integer,integer)"];
++const HELFER = ["tagesbericht_hinweis_angaben_json()", "tagesbericht_hinweis_textfassung()"];
++// r2 : recréées par 20261125330000 ⑤ (posées par 20261125100000), rendues mot pour mot par l'inverse
++const NEU_GEBAUT = ["tagesbericht_hinweis_lesen()", "tagesbericht_hinweis_bestaetigen(integer)"];
+ const TABELLE = "tagesbericht_hinweis_angaben";
+ 
+ const uid = (i) => `00000000-0000-4000-8000-0000112533${String(i).padStart(2, "0")}`;
+@@ -74,7 +80,11 @@ const lesen = (wer) => rpc(wer, "select public.tagesbericht_hinweis_angaben_lese
+ const schreiben = (wer, felder, version) => rpc(wer, "select public.tagesbericht_hinweis_angaben_schreiben($1::jsonb, $2) r",
+   [felder === undefined ? null : JSON.stringify(felder), version]);
+ const hinweisLesen = (wer) => rpc(wer, "select public.tagesbericht_hinweis_lesen() r");
+-const bestaetigen = (wer, f) => rpc(wer, "select public.tagesbericht_hinweis_bestaetigen($1) r", [f]);
++const bestaetigen = (wer, f, t) => (t === undefined
++  ? rpc(wer, "select public.tagesbericht_hinweis_bestaetigen($1::int) r", [f])
++  : rpc(wer, "select public.tagesbericht_hinweis_bestaetigen($1::int, $2::int) r", [f, t]));
++const textFassungSetzen = (n) => db.exec(`create or replace function public.tagesbericht_hinweis_textfassung() returns int
++  language sql immutable security definer set search_path = '' as $$ select ${Number(n)} $$;`);
+ async function fehlerVon(p) { try { await p; return null; } catch (e) { return { code: e.code, message: e.message }; } }
+ const schalter = (werte) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+   on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:datenschutz') || excluded.value`,
+@@ -267,20 +277,32 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
+     // compléter : la Fassung reste 1 (le texte n'était pas complet avant)
+     a = await schreiben("gf", { auftragsverarbeiter: VOLL.auftragsverarbeiter, rechtsgrundlagen: VOLL.rechtsgrundlagen, freigabe: VOLL.freigabe }, a.version);
+     expect(a).toMatchObject({ fassung: 1, vollstaendig: false });
++    // r2 · garde « Angaben vollständig » : clé allumée trop tôt, le Hinweis le dit et « Verstanden » est refusé (22023)
++    await schalter(BEIDE);
++    expect(await hinweisLesen("bea")).toEqual({ aktuell: 1, text_aktuell: 1, fassung: null, text: null, am: null, vollstaendig: false });
++    for (const f of [bestaetigen("bea", 1, 1), bestaetigen("bea", 1)]) {
++      const e = await fehlerVon(f);
++      expect(e && e.code, "texte incomplet").toBe("22023");
++      expect(e.message).toBe("Der Datenschutzhinweis ist noch nicht vollständig");
++    }
++    expect((await eins("select hinweis_fassung, hinweis_textfassung from public.tagesbericht_personen where profil_id = $1", [K.bea.sub])) || null,
++      "rien écrit").toBeNull();
++    await schalter(MODUL);
+     a = await schreiben("gf", { freigabe_am: VOLL.freigabe_am }, a.version);
+     expect(a).toMatchObject({ felder: VOLL, fassung: 1, vollstaendig: true });
+     expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(1);
+     // la clé allumée : chacun confirme la Fassung 1
+     await schalter(BEIDE);
+-    expect(await hinweisLesen("bea")).toEqual({ aktuell: 1, fassung: null, am: null });
+-    expect((await bestaetigen("bea", 1)).fassung).toBe(1);
++    expect(await hinweisLesen("bea")).toEqual({ aktuell: 1, text_aktuell: 1, fassung: null, text: null, am: null, vollstaendig: true });
++    expect(await bestaetigen("bea", 1), "l'appel d'avant r2 confirme le couple (1, 1)").toMatchObject({ fassung: 1, text: 1 });
+     // un changement du texte complet : Fassung 2 ; l'ancienne confirmation ne suffit plus
+     a = await schreiben("gf", { kontakt: "dsb@beispiel.invalid" }, a.version);
+     expect(a).toMatchObject({ fassung: 2, vollstaendig: true });
+     expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(2);
+     const h = await hinweisLesen("bea");
+-    expect(h).toMatchObject({ aktuell: 2, fassung: 1 });
++    expect(h).toMatchObject({ aktuell: 2, text_aktuell: 1, fassung: 1, text: 1 });
+     expect(await code(bestaetigen("bea", 1)), "« Verstanden » de l'ancienne Fassung").toBe("22023");
++    expect(await code(bestaetigen("bea", 1, 1)), "« Verstanden » de l'ancienne Fassung (couple)").toBe("22023");
+     expect((await bestaetigen("bea", 2)).fassung).toBe(2);
+     // le rejeu identique ne fait pas de Fassung neuve
+     expect((await schreiben("gf", { kontakt: "dsb@beispiel.invalid" }, a.version - 1)).fassung).toBe(2);
+@@ -297,6 +319,64 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
+     expect(await code(hinweisLesen("bea"))).toBe("42501");
+   });
+ 
++  it("⑧bis r2 · Fassung effective = (fassung en base, version du texte) : l'une OU l'autre monte → la carte revient ; « Verstanden » stocke le couple", async () => {
++    // la version du texte du serveur = celle du code (konstanten.js), et la migration la pose telle quelle
++    expect(KONST.HINWEIS_TEXT_FASSUNG, "HINWEIS_TEXT_FASSUNG exportée").toEqual(expect.any(Number));
++    expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t).toBe(KONST.HINWEIS_TEXT_FASSUNG);
++    expect(MIG_TEXT).toContain(`create or replace function public.tagesbericht_hinweis_textfassung()\nreturns int\nlanguage sql\nimmutable\nsecurity definer\nset search_path = ''\nas $$ select ${KONST.HINWEIS_TEXT_FASSUNG} $$;`);
++    await schalter(BEIDE);
++    const due = (h) => h.fassung == null || h.text == null || h.fassung < h.aktuell || h.text < h.text_aktuell;
++    const person = () => eins("select std_von, std_bis, farbe, geaendert_am, geaendert_von, hinweis_fassung f, hinweis_textfassung t, hinweis_am am from public.tagesbericht_personen where profil_id = $1", [K.bea.sub]);
++    // fassung 3 en base (⑧), bea a confirmé (2, 1) : la carte est due
++    let h = await hinweisLesen("bea");
++    expect(h).toMatchObject({ aktuell: 3, text_aktuell: 1, fassung: 2, text: 1, vollstaendig: true });
++    expect(due(h)).toBe(true);
++    h = await bestaetigen("bea", 3, 1);
++    expect(h).toMatchObject({ aktuell: 3, text_aktuell: 1, fassung: 3, text: 1 });
++    expect(due(h)).toBe(false);
++    const p1 = await person();
++    expect(p1).toMatchObject({ f: 3, t: 1 });
++    // rejeu du même couple : la PREMIÈRE date reste, rien d'autre ne bouge
++    expect((await bestaetigen("bea", 3, 1)).am).toBe(h.am);
++    expect(await person()).toEqual(p1);
++    // un lot à venir change le texte (ex. mention G2, décision n° 6) : la version du texte monte, la fassung en base non
++    await textFassungSetzen(2);
++    try {
++      h = await hinweisLesen("bea");
++      expect(h).toMatchObject({ aktuell: 3, text_aktuell: 2, fassung: 3, text: 1 });
++      expect(due(h), "la version du texte seule monte : la carte revient").toBe(true);
++      for (const [f, t, w] of [[3, 1, "l'ancien texte"], [3, undefined, "l'appel d'avant r2 (texte 1)"], [3, 3, "un texte inconnu"], [2, 2, "l'ancienne fassung"], [null, 2, "null"], [3, null, "null"]]) {
++        const e = await fehlerVon(bestaetigen("bea", f, t));
++        expect(e && e.code, w).toBe("22023");
++        expect(e.message, w).toBe("Veraltete Fassung des Datenschutzhinweises — bitte neu laden");
++      }
++      expect(await person(), "rien écrit").toEqual(p1);
++      h = await bestaetigen("bea", 3, 2);
++      expect(h).toMatchObject({ aktuell: 3, text_aktuell: 2, fassung: 3, text: 2 });
++      expect(due(h)).toBe(false);
++      const p2 = await person();
++      expect(p2).toMatchObject({ f: 3, t: 2 });
++      expect(new Date(p2.am).getTime(), "un couple neuf : une date neuve").toBeGreaterThanOrEqual(new Date(p1.am).getTime());
++      expect({ ...p2, f: 0, t: 0, am: 0 }, "std_*, farbe, geaendert_* intouchés").toEqual({ ...p1, f: 0, t: 0, am: 0 });
++      // la fassung en base monte seule (la GF change un texte complet) : la carte revient aussi
++      const a = await lesen("gf");
++      const n = await schreiben("gf", { kontakt: "dsb2@beispiel.invalid" }, a.version);
++      expect(n.fassung).toBe(4);
++      h = await hinweisLesen("bea");
++      expect(h).toMatchObject({ aktuell: 4, text_aktuell: 2, fassung: 3, text: 2 });
++      expect(due(h), "la fassung seule monte : la carte revient").toBe(true);
++      expect((await bestaetigen("bea", 4, 2))).toMatchObject({ fassung: 4, text: 2 });
++    } finally {
++      await textFassungSetzen(KONST.HINWEIS_TEXT_FASSUNG);
++    }
++    // une confirmation d'avant r2 (couple incomplet : text null) ne vaut plus : la carte revient
++    await q("update public.tagesbericht_personen set hinweis_textfassung = null where profil_id = $1", [K.bea.sub]);
++    h = await hinweisLesen("bea");
++    expect(h).toMatchObject({ aktuell: 4, text_aktuell: 1, fassung: 4, text: null });
++    expect(due(h)).toBe(true);
++    expect(await bestaetigen("bea", 4, 1)).toMatchObject({ fassung: 4, text: 1 });
++  });
++
+   it("⑨ korrekturen : l'ANCIENNE valeur gardée (règle de la maison), le rôle « leitung », jamais un uuid ; lire ne les rend pas", async () => {
+     await schalter(MODUL);
+     const roh = await zeile();
+@@ -339,7 +419,7 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
+     }
+     expect((await eins("select klasse from public.tabellen_klassen where tabelle = $1", [TABELLE])).klasse).toBe("betrieb");
+     const exec = async (f, rolle) => (await eins(`select has_function_privilege($1, 'public.${f}', 'execute') x`, [rolle])).x;
+-    for (const f of RPC) {
++    for (const f of [...RPC, ...NEU_GEBAUT]) {
+       expect(await exec(f, "anon"), f).toBe(false);
+       expect(await exec(f, "authenticated"), f).toBe(true);
+       expect(await exec(f, "service_role"), f).toBe(true);
+@@ -359,7 +439,12 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
+     expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
+     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
+     expect(MIG_TEXT).not.toContain("40001");
+-    expect(nu).not.toMatch(/tagesbericht:datenschutz|tagesbericht_datenschutz_/);   // la clé datenschutz n'est PAS lue
++    // la clé datenschutz n'est PAS lue par les Angaben (①–④) ; seul le Hinweis recréé au ⑤ (r2) passe par elle
++    const vorR2 = MIG_TEXT.split("-- ⑤ ----")[0].replace(/--[^\n]*/g, "");
++    expect(MIG_TEXT.split("-- ⑤ ----").length, "une seule section ⑤").toBe(2);
++    expect(vorR2).not.toMatch(/tagesbericht:datenschutz|tagesbericht_datenschutz_/);
++    expect(nu).not.toMatch(/tagesbericht:datenschutz/);
++    expect(nu).toMatch(/to_regprocedure\('public\.tagesbericht_datenschutz_konto\(\)'\) is null/);
+     expect(nu).toMatch(/to_regprocedure\('public\.tagesbericht_konto\(\)'\) is null/);
+     expect(nu).toMatch(/to_regprocedure\('public\.tagesbericht_heute\(\)'\) is null/);
+     const reste = await q("select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace "
+@@ -371,7 +456,7 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
+     await schalter(BEIDE);
+     const vorher = await lesen("gf");
+     const roh = await zeile();
+-    expect(roh.fassung).toBe(3);
++    expect(roh.fassung).toBe(4);
+     await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
+     expect(await code(lesen("gf"))).toBe("42883");
+@@ -387,15 +472,31 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
+       expect((await eins("select has_function_privilege($1, 'public.tagesbericht_hinweis_fassung()', 'execute') x", [rolle])).x, rolle).toBe(x);
+     }
+     expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(1);
+-    expect((await hinweisLesen("bea")).aktuell, "le Hinweis revient à la Fassung 1").toBe(1);
++    // r2 : le Hinweis et l'appel à un paramètre reprennent le corps de 20261125100000 mot pour mot (droits compris)
++    const INV_TEXT = fs.readFileSync(INVERSE, "utf8");
++    for (const kopf of ["tagesbericht_hinweis_lesen\\(\\)", "tagesbericht_hinweis_bestaetigen\\(p_fassung int\\)"]) {
++      const re = new RegExp(`create or replace function public\\.${kopf}[\\s\\S]*?\\n\\$\\$;\\nrevoke[^\\n]*\\ngrant[^\\n]*\\n`);
++      const o = re.exec(DATENSCHUTZ_TEXT);
++      expect(o, kopf).not.toBeNull();
++      expect(re.exec(INV_TEXT)?.[0], kopf).toBe(o[0]);
++    }
++    for (const f of NEU_GEBAUT) {
++      expect((await eins(`select prosrc from pg_proc where oid = 'public.${f}'::regprocedure`)).prosrc, f).not.toMatch(/textfassung|vollstaendig/);
++      for (const [rolle, x] of [["anon", false], ["authenticated", true], ["service_role", true]]) {
++        expect((await eins(`select has_function_privilege($1, 'public.${f}', 'execute') x`, [rolle])).x, `${f} ${rolle}`).toBe(x);
++      }
++    }
++    expect((await hinweisLesen("bea")), "le Hinweis revient à la Fassung 1, forme d'avant r2").toEqual({ aktuell: 1, fassung: 4, am: expect.any(String) });
++    expect((await eins("select hinweis_textfassung t from public.tagesbericht_personen where profil_id = $1", [K.bea.sub])).t,
++      "la colonne et sa valeur restent").toBe(1);
+     expect(await zeile(), "la table et ses valeurs restent").toEqual(roh);
+     await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
+     expect(await zeile()).toEqual(roh);
+     await spielen(db, MIG);
+     await spielen(db, MIG);   // et la migration aussi
+     expect(await lesen("gf"), "re-aller : les valeurs se relisent").toEqual(vorher);
+-    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f, "la Fassung se relit de la table").toBe(3);
+-    expect((await hinweisLesen("bea")).aktuell).toBe(3);
++    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f, "la Fassung se relit de la table").toBe(4);
++    expect(await hinweisLesen("bea"), "re-aller : le couple confirmé se relit").toMatchObject({ aktuell: 4, text_aktuell: 1, fassung: 4, text: 1, vollstaendig: true });
+     expect(await zaehler()).toEqual(zaehlerVorher);
+     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
+   });
+diff --git a/src/modules/tagesbericht/konstanten.js b/src/modules/tagesbericht/konstanten.js
+index ff482715a3..da04c269dc 100644
+--- a/src/modules/tagesbericht/konstanten.js
++++ b/src/modules/tagesbericht/konstanten.js
+@@ -82,6 +82,12 @@ export const LEITSATZ = "Ich werde Gespräche führen, bis wir gemeinsam unsere
+  *  client confirme la Fassung que le SERVEUR rend (Angaben, sinon Hinweis.aktuell) ; celle-ci ne sert qu'à défaut.
+  *  Chaque changement d'un texte complet = une Fassung neuve = la carte revient chez chacun. */
+ export const HINWEIS_FASSUNG = 1;
++/** A+2b r2 (verdict k97p, tranché par TB.2) : la version du TEXTE (HINWEIS_TEXT ci-dessous). La Fassung EFFECTIVE est le
++ *  couple (fassung en base, HINWEIS_TEXT_FASSUNG) : une hausse de l'un OU de l'autre rend la carte due chez chacun, et
++ *  « Verstanden » envoie et fait stocker le couple. Un lot qui change HINWEIS_TEXT (ex. la mention G2, décision n° 6 du
++ *  propriétaire) monte cette constante ET, dans le même lot, une migration qui recrée tagesbericht_hinweis_textfassung()
++ *  à la même valeur (banc hinweis-angaben-pglite ⑧bis) ; la migration est posée avant le code. */
++export const HINWEIS_TEXT_FASSUNG = 1;
+ /** Le titre de la carte. */
+ export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
+ /** Le texte (Art. 13 DSGVO), en TEXTE NU — jamais de HTML : un paragraphe par bloc séparé d'une ligne vide, chacun
+diff --git a/supabase/baseline/manifest-abweichungen.json b/supabase/baseline/manifest-abweichungen.json
+index 243335bcc7..785ed27999 100644
+--- a/supabase/baseline/manifest-abweichungen.json
++++ b/supabase/baseline/manifest-abweichungen.json
+@@ -441,13 +441,18 @@
+       "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_rechtsgrundlagen_check",
+       "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_verantwortlich_check",
+       "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_version_check",
++      "constraint:tagesbericht_personen.tagesbericht_personen_hinweis_textfassung_check",
+       "funktion:tagesbericht_hinweis_angaben_json()",
+       "funktion:tagesbericht_hinweis_angaben_lesen()",
+       "funktion:tagesbericht_hinweis_angaben_schreiben(p_felder jsonb, p_version integer)",
++      "funktion:tagesbericht_hinweis_bestaetigen(p_fassung integer, p_textfassung integer)",
++      "funktion:tagesbericht_hinweis_textfassung()",
+       "index:tagesbericht_hinweis_angaben_pkey",
+       "koerper:tagesbericht_hinweis_angaben_json()",
+       "koerper:tagesbericht_hinweis_angaben_lesen()",
+       "koerper:tagesbericht_hinweis_angaben_schreiben(p_felder jsonb, p_version integer)",
++      "koerper:tagesbericht_hinweis_bestaetigen(p_fassung integer, p_textfassung integer)",
++      "koerper:tagesbericht_hinweis_textfassung()",
+       "recht:tagesbericht_hinweis_angaben anon",
+       "recht:tagesbericht_hinweis_angaben authenticated",
+       "recht:tagesbericht_hinweis_angaben service_role",
+@@ -462,6 +467,7 @@
+       "spalte:tagesbericht_hinweis_angaben.rechtsgrundlagen",
+       "spalte:tagesbericht_hinweis_angaben.verantwortlich",
+       "spalte:tagesbericht_hinweis_angaben.version",
++      "spalte:tagesbericht_personen.hinweis_textfassung",
+       "tabelle:tagesbericht_hinweis_angaben"
+     ]
+   },
+diff --git a/supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql b/supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql
+index 9004d8a9c6..bbae22e389 100644
+--- a/supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql
++++ b/supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql
+@@ -37,6 +37,11 @@
+ --      second → PT409). Une modification d'un texte DÉJÀ COMPLET passe fassung + 1 (chacun reconfirme) ;
+ --      tant que le texte n'était pas complet, fassung ne bouge pas.
+ --  ④ interne (EXECUTE service_role seul) : tagesbericht_hinweis_angaben_json().
++--  ⑤ r2 (verdict k97p, tranché par TB.2) : la Fassung effective = le COUPLE (fassung en base, version du texte
++--    = tagesbericht_hinweis_textfassung() = HINWEIS_TEXT_FASSUNG de konstanten.js) ; colonne
++--    tagesbericht_personen.hinweis_textfassung ; tagesbericht_hinweis_lesen() RECRÉÉE (+ text_aktuell, text,
++--    vollstaendig) ; tagesbericht_hinweis_bestaetigen(p_fassung, p_textfassung) NEUVE (refuse un texte incomplet,
++--    22023) ; tagesbericht_hinweis_bestaetigen(p_fassung) RECRÉÉE (= le couple (p_fassung, 1)). Détail au ⑤.
+ --  Les appels à d'autres fonctions du module passent par une garde to_regprocedure (42501 « Tagesbericht ist
+ --  nicht eingerichtet » si la base du module manque).
+ --
+@@ -46,8 +51,9 @@
+ -- ORDRE DE POSE : APRÈS 20261125100000 (qui pose tagesbericht_hinweis_fassung « select 1 ») — rejouer
+ -- 20261125100000 après celle-ci ramènerait la Fassung à 1 ; rejouer celle-ci la relit de la table.
+ -- ROLLBACK (jamais joué d'office) : supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
+--- (tagesbericht_hinweis_fassung() reprend son corps de 20261125100000 mot pour mot ; les fonctions neuves
+--- tombent ; la TABLE RESTE avec ses valeurs et se relit au re-aller).
++-- (tagesbericht_hinweis_fassung(), tagesbericht_hinweis_lesen() et tagesbericht_hinweis_bestaetigen(int) reprennent
++-- leur corps de 20261125100000 mot pour mot ; les fonctions neuves tombent ; la TABLE et la colonne
++-- hinweis_textfassung RESTENT avec leurs valeurs et se relisent au re-aller).
+ -- Fiche : docs/schalter/tagesbericht-datenschutz.md (« Die Angaben füllt die Geschäftsführung »).
+ -- Bancs : src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js (serveur),
+ --         hinweis-angaben.test.jsx (éditeur, Hinweis avec les valeurs).
+@@ -271,3 +277,115 @@ end;
+ $$;
+ revoke execute on function public.tagesbericht_hinweis_angaben_schreiben(jsonb, int) from public, anon;
+ grant execute on function public.tagesbericht_hinweis_angaben_schreiben(jsonb, int) to authenticated, service_role;
++
++-- ⑤ ---------------------------------------------------------------------------
++-- r2 (verdict k97p de M3, tranché par TB.2) : LA FASSUNG EFFECTIVE = LE COUPLE (fassung en base, version du texte).
++--  · tagesbericht_hinweis_textfassung() : la version du TEXTE Art. 13 (HINWEIS_TEXT de konstanten.js) =
++--    HINWEIS_TEXT_FASSUNG de konstanten.js (le banc juge l'égalité). Un lot qui change le texte (ex. la mention G2,
++--    décision n° 6 du propriétaire) monte LES DEUX dans le même lot : la constante du client ET une migration qui
++--    recrée cette fonction à la même valeur. Interne (service_role seul).
++--  · public.tagesbericht_personen.hinweis_textfassung : la version du texte que la personne a confirmée (null = aucune
++--    confirmation sous le couple : la carte revient). Colonne neuve, gabarit de la table inchangé (RLS, 0 policy).
++--  · tagesbericht_hinweis_lesen() (20261125100000) est RECRÉÉE : elle rend en plus text_aktuell, text (la version du
++--    texte confirmée) et vollstaendig (les six Angaben remplies) — { aktuell, text_aktuell, fassung, text, am,
++--    vollstaendig }. Une hausse de fassung OU de la version du texte rend la carte due chez chacun.
++--  · tagesbericht_hinweis_bestaetigen(p_fassung, p_textfassung) (NEUVE) reçoit et stocke la Fassung effective. Refus,
++--    dans cet ordre : 42501 (clé tagesbericht:datenschutz, compte : tagesbericht_datenschutz_konto) · 22023 « Der
++--    Datenschutzhinweis ist noch nicht vollständig » (Angaben incomplètes : rien à confirmer) · 22023 « Veraltete
++--    Fassung des Datenschutzhinweises — bitte neu laden » (l'une OU l'autre ≠ la courante). Un rejeu du même couple
++--    garde la PREMIÈRE date ; std_*, farbe, geaendert_am, geaendert_von intouchés.
++--  · tagesbericht_hinweis_bestaetigen(p_fassung) (20261125100000) est RECRÉÉE : le client d'avant r2 montre le texte 1,
++--    elle confirme donc le couple (p_fassung, 1) par la fonction neuve (mêmes gardes).
++create or replace function public.tagesbericht_hinweis_textfassung()
++returns int
++language sql
++immutable
++security definer
++set search_path = ''
++as $$ select 1 $$;
++comment on function public.tagesbericht_hinweis_textfassung() is
++  'Tagesbericht A+2b r2 : Version des Hinweistextes (Art. 13) = HINWEIS_TEXT_FASSUNG in konstanten.js. Gültige Fassung = (tagesbericht_hinweis_fassung(), diese).';
++revoke all on function public.tagesbericht_hinweis_textfassung() from public, anon, authenticated;
++grant execute on function public.tagesbericht_hinweis_textfassung() to service_role;
++
++alter table public.tagesbericht_personen add column if not exists hinweis_textfassung int
++  check (hinweis_textfassung is null or hinweis_textfassung >= 1);
++comment on column public.tagesbericht_personen.hinweis_textfassung is
++  'Tagesbericht A+2b r2 : bestätigte Version des Hinweistextes (mit hinweis_fassung = die gültige Fassung; null = unter r2 noch nicht bestätigt). Nur über RPC.';
++
++-- Le Hinweis de SOI : la Fassung effective courante (aktuell, text_aktuell), celle confirmée (fassung, text), quand,
++-- et si les Angaben sont complètes.
++create or replace function public.tagesbericht_hinweis_lesen()
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++  p public.tagesbericht_personen;
++begin
++  if to_regprocedure('public.tagesbericht_datenschutz_konto()') is null then
++    raise exception 'Tagesbericht ist nicht eingerichtet' using errcode = '42501';
++  end if;
++  perform public.tagesbericht_datenschutz_konto();
++  select * into p from public.tagesbericht_personen x where x.profil_id = ich;
++  return jsonb_build_object('aktuell', public.tagesbericht_hinweis_fassung(),
++                            'text_aktuell', public.tagesbericht_hinweis_textfassung(),
++                            'fassung', p.hinweis_fassung, 'text', p.hinweis_textfassung, 'am', p.hinweis_am,
++                            'vollstaendig', coalesce((public.tagesbericht_hinweis_angaben_json() ->> 'vollstaendig')::boolean, false));
++end;
++$$;
++revoke execute on function public.tagesbericht_hinweis_lesen() from public, anon;
++grant execute on function public.tagesbericht_hinweis_lesen() to authenticated, service_role;
++
++-- « Verstanden » : seulement la Fassung effective COURANTE (le couple), seulement un texte complet ; rejeu = la première date.
++create or replace function public.tagesbericht_hinweis_bestaetigen(p_fassung int, p_textfassung int)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++begin
++  if to_regprocedure('public.tagesbericht_datenschutz_konto()') is null then
++    raise exception 'Tagesbericht ist nicht eingerichtet' using errcode = '42501';
++  end if;
++  perform public.tagesbericht_datenschutz_konto();
++  if not coalesce((public.tagesbericht_hinweis_angaben_json() ->> 'vollstaendig')::boolean, false) then
++    raise exception 'Der Datenschutzhinweis ist noch nicht vollständig' using errcode = '22023';
++  end if;
++  if p_fassung is distinct from public.tagesbericht_hinweis_fassung()
++     or p_textfassung is distinct from public.tagesbericht_hinweis_textfassung() then
++    raise exception 'Veraltete Fassung des Datenschutzhinweises — bitte neu laden' using errcode = '22023';
++  end if;
++  insert into public.tagesbericht_personen as x (profil_id, hinweis_fassung, hinweis_textfassung, hinweis_am)
++  values (ich, p_fassung, p_textfassung, now())
++  on conflict (profil_id) do update
++    set hinweis_am = case when x.hinweis_fassung = excluded.hinweis_fassung
++                           and x.hinweis_textfassung = excluded.hinweis_textfassung then x.hinweis_am else now() end,
++        hinweis_fassung = excluded.hinweis_fassung,
++        hinweis_textfassung = excluded.hinweis_textfassung;   -- std_*, farbe, geaendert_am, geaendert_von : intouchés
++  return public.tagesbericht_hinweis_lesen();
++end;
++$$;
++revoke execute on function public.tagesbericht_hinweis_bestaetigen(int, int) from public, anon;
++grant execute on function public.tagesbericht_hinweis_bestaetigen(int, int) to authenticated, service_role;
++
++-- L'appel d'avant r2 (un seul paramètre) : ce client-là montre le texte 1 → le couple (p_fassung, 1), mêmes gardes.
++create or replace function public.tagesbericht_hinweis_bestaetigen(p_fassung int)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++begin
++  return public.tagesbericht_hinweis_bestaetigen(p_fassung, 1);
++end;
++$$;
++revoke execute on function public.tagesbericht_hinweis_bestaetigen(int) from public, anon;
++grant execute on function public.tagesbericht_hinweis_bestaetigen(int) to authenticated, service_role;
+diff --git a/supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql b/supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
+index b4d06a4550..c6f9d31cbf 100644
+--- a/supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
++++ b/supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
+@@ -5,10 +5,63 @@
+ -- Cet inverse :
+ --  · rend à public.tagesbericht_hinweis_fassung() son corps de 20261125100000, MOT POUR MOT (« select 1 »,
+ --    sql, immutable, sans security definer), avec ses droits (service_role seul) ;
+---  · retire les 3 fonctions neuves (ordre inverse) ;
++--  · rend à public.tagesbericht_hinweis_lesen() et à public.tagesbericht_hinweis_bestaetigen(int) leur corps de
++--    20261125100000, MOT POUR MOT, avec leurs droits (r2) ;
++--  · retire les 5 fonctions neuves (ordre inverse) ;
+ --  · garde la TABLE public.tagesbericht_hinweis_angaben avec ses valeurs, sa version, sa fassung et ses
+---    korrekturen (aucune donnée perdue, jamais de DELETE) : elle se relit si la migration est rejouée (re-aller).
++--    korrekturen, et la colonne tagesbericht_personen.hinweis_textfassung avec ses valeurs (aucune donnée perdue,
++--    jamais de DELETE) : elles se relisent si la migration est rejouée (re-aller).
+ -- =============================================================================
++-- r2 : l'appel d'avant r2 et le Hinweis reprennent leur corps de 20261125100000 AVANT que les fonctions neuves tombent.
++-- Le Hinweis de SOI : la Fassung courante, celle lue, et quand.
++create or replace function public.tagesbericht_hinweis_lesen()
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++  p public.tagesbericht_personen;
++begin
++  perform public.tagesbericht_datenschutz_konto();
++  select * into p from public.tagesbericht_personen x where x.profil_id = ich;
++  return jsonb_build_object('aktuell', public.tagesbericht_hinweis_fassung(),
++                            'fassung', p.hinweis_fassung, 'am', p.hinweis_am);
++end;
++$$;
++revoke execute on function public.tagesbericht_hinweis_lesen() from public, anon;
++grant execute on function public.tagesbericht_hinweis_lesen() to authenticated, service_role;
++
++-- « Verstanden » : seulement la Fassung courante ; rejeu = la première date ; rien d'autre ne bouge.
++create or replace function public.tagesbericht_hinweis_bestaetigen(p_fassung int)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++begin
++  perform public.tagesbericht_datenschutz_konto();
++  if p_fassung is distinct from public.tagesbericht_hinweis_fassung() then
++    raise exception 'Veraltete Fassung des Datenschutzhinweises — bitte neu laden' using errcode = '22023';
++  end if;
++  insert into public.tagesbericht_personen as x (profil_id, hinweis_fassung, hinweis_am)
++  values (ich, p_fassung, now())
++  on conflict (profil_id) do update
++    set hinweis_am = case when x.hinweis_fassung = excluded.hinweis_fassung then x.hinweis_am else now() end,
++        hinweis_fassung = excluded.hinweis_fassung;   -- std_*, farbe, geaendert_am, geaendert_von : intouchés
++  return public.tagesbericht_hinweis_lesen();
++end;
++$$;
++revoke execute on function public.tagesbericht_hinweis_bestaetigen(int) from public, anon;
++grant execute on function public.tagesbericht_hinweis_bestaetigen(int) to authenticated, service_role;
++
++drop function if exists public.tagesbericht_hinweis_bestaetigen(int, int);
++drop function if exists public.tagesbericht_hinweis_textfassung();
+ drop function if exists public.tagesbericht_hinweis_angaben_schreiben(jsonb, int);
+ drop function if exists public.tagesbericht_hinweis_angaben_lesen();
+ drop function if exists public.tagesbericht_hinweis_angaben_json();
+-- 
+2.43.0
+
