@@ -962,7 +962,7 @@ describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonc
   });
 });
 
-describe("⑪ G2 : Abläufe (§23) — modèles, dossiers, « Meine Ablauf-Schritte »", () => {
+describe("⑪ G2 : Abläufe (§25) — modèles, dossiers, « Meine Ablauf-Schritte »", () => {
   const AB = ["tb-ablauf", "tb-ablauf-kopf", "tb-ablauf-schritte", "tb-ablauf-schritt", "tb-ablauf-schritt--erledigt", "tb-ablauf-schritt--offen",
     "tb-ablauf-schritt--wartet", "tb-ablauf-schritt--spaeter", "tb-ablauf-schritt--storniert", "tb-ablauf-name", "tb-ablauf-titel",
     "tb-ablauf-stand", "tb-ablauf-aktion"];
@@ -972,14 +972,15 @@ describe("⑪ G2 : Abläufe (§23) — modèles, dossiers, « Meine Ablauf-Schri
   it("les classes sont déclarées, dans la feuille du module et dans celle de l'app", () => {
     expect(AB.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
   });
-  it("la section 23 est posée après 18 et 21, avant 19 (F1) et 17, qui reste la dernière ; 20 et 22 restent réservées", () => {
-    const a = TAGESBERICHT_CSS.indexOf("/* — 23 ·");
+  it("la section 25 est posée après 18, avant 21 (G3), 19 (F1) et 17, qui reste la dernière ; hors des tranches 21→19 et 19→17 ; 20, 22, 23, 24 non posées ici", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 25 ·");
     expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
-    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
     expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-ablauf/);
-    expect(TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 19 ·"))).not.toMatch(/tb-ablauf/);
+    expect(TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 21 ·"))).not.toMatch(/tb-ablauf/);
+    expect(TAGESBERICHT_CSS).not.toMatch(/\/\* — 23 · Abläufe/);
   });
   for (const thema of THEMEN) {
     it(`[${thema}] titres, noms, états et textes des étapes se lisent (≥ 4,5:1) sur la carte et sur l'étape`, () => {
@@ -1018,7 +1019,7 @@ describe("⑪ G2 : Abläufe (§23) — modèles, dossiers, « Meine Ablauf-Schri
       expect(wert(k, "min-width"), k).toBe("0");
     for (const k of [".tb-ablauf", ".tb-ablauf-schritt", ".tb-ablauf-name", ".tb-ablauf-titel"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
     for (const k of [".tb-ablauf-kopf", ".tb-ablauf-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
-    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 23 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 25 ·"), TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
   });

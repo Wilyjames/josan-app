@@ -93,7 +93,8 @@ describe("① clé AUS = l'écran d'hier ; clé AN : l'onglet et le bloc", () =>
     expect(mein({ nurLesen: true })).not.toContain("tb-ablauf");
     const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/MeinTagesbericht.jsx"), "utf8");
     expect(quelle).toMatch(/const ablaufAn = !nurLesen && tagesberichtAblaufAn\(\);/);
-    expect(quelle).toMatch(/\{ablaufAn \? <MeineAblaufSchritte heute=\{heute\} \/> : null\}/);
+    // la case du Hinweis partagée (F1) : clé AUS = la case d'hier, mêmes useId (banc schnell-ansicht, empreintes)
+    expect(quelle).toMatch(/\{ablaufAn \? <>\{hinweisFach\}<MeineAblaufSchritte heute=\{heute\} \/><\/> : hinweisFach\}/);
   });
 });
 

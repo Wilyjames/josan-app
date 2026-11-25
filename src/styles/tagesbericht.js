@@ -495,26 +495,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
 }
 
-/* — 21 · Lernen (G3, clé tagesbericht:lernen) : les propositions de tâches fixes, par fonction, pour la GF (posée AVANT 19 et 17 ; 17 reste la dernière) — */
-.tb-lernen{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%}
-.tb-lernen-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
-.tb-lernen-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
-.tb-lernen-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
-.tb-lernen-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.tb-lernen-gruppe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);overflow-wrap:break-word}
-.tb-lernen-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
-.tb-lernen-vorschlag{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
-.tb-lernen-text{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
-.tb-lernen-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.tb-lernen-form .tb-feld-text{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
-.tb-lernen-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
-.tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
-@media(max-width:640px){
-  .tb-lernen-vorschlag{padding:var(--sp-3)}
-  .tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
-}
-
-/* — 23 · Abläufe (G2, clé tagesbericht:ablauf) : les modèles de chaîne, les dossiers en cours, « Meine Ablauf-Schritte » (posée APRÈS 21, AVANT 19 et 17 ; 17 reste la dernière ; 20 et 22 réservées) — */
+/* — 25 · Abläufe (G2, clé tagesbericht:ablauf) : les modèles de chaîne, les dossiers en cours, « Meine Ablauf-Schritte » (posée APRÈS 18, AVANT 21, 19 et 17 — hors des tranches 21→19 de G3 et 19→17 de F1 ; 17 reste la dernière ; 20, 22, 23, 24 réservées) — */
 .tb-ablauf{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-ablauf-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0}
 .tb-ablauf-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
@@ -541,6 +522,27 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 @media(max-width:640px){
   .tb-ablauf{padding:var(--sp-3)}
   .tb-ablauf-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
+/* — 21 · Lernen (G3, clé tagesbericht:lernen) : les propositions de tâches fixes, par fonction, pour la GF (posée AVANT 19 et 17 ; 17 reste la dernière) — */
+.tb-lernen{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%}
+.tb-lernen-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-lernen-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-lernen-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-lernen-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-lernen-gruppe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);overflow-wrap:break-word}
+.tb-lernen-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-lernen-vorschlag{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.tb-lernen-text{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-lernen-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-lernen-form .tb-feld-text{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.tb-lernen-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+@media(max-width:640px){
+  .tb-lernen-vorschlag{padding:var(--sp-3)}
+  .tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
 /* — 19 · La saisie éclair (F1, fiche TB.2 FICHE 3, clé tagesbericht:schnell) : puces de statut, « Wie immer », le Geplant du dernier rapport, tâches repliées, la barre collante, le 40001 en deux colonnes, les entwürfe (posée AVANT 17, que A12 garde la dernière) — */
 .tb-status-puecke{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .tb-status-puck{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix),box-shadow var(--tr-fix)}

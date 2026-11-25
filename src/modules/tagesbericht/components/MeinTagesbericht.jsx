@@ -250,6 +250,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       ))}
     </div>
   ) : null;
+  // la case du Hinweis (F1 : le bandeau des brouillons la partage ; G2 : « Meine Ablauf-Schritte » aussi)
+  const hinweisFach = entwuerfe.length ? <>{entwuerfeBand}{!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}</>
+    : !nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null;
 
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
@@ -261,9 +264,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       )}
       <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
       {/* F1 : le bandeau partage la case du Hinweis — sans brouillon, l'arbre d'hier (mêmes useId, mêmes octets) */}
-      {entwuerfe.length ? <>{entwuerfeBand}{!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}</>
-        : !nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}
-      {ablaufAn ? <MeineAblaufSchritte heute={heute} /> : null}
+      {/* G2 : « Meine Ablauf-Schritte » partage la MÊME case (clé AUS : la case d'hier, mêmes useId, mêmes octets) */}
+      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
       {nurLesen || datenschutzAn ? null : <>
         <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
           aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
