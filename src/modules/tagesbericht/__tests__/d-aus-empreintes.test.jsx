@@ -31,6 +31,8 @@ vi.mock("../hooks.js", async (orig) => ({
   useHinweis: () => ({ hinweis: D.speicher.hinweisLesen(), laedt: false, fehler: null, bestaetigen: async () => null, laeuft: false, bestaetigenFehler: null }),
   useAuskunft: (jahr) => ({ auskunft: D.speicher.auskunft(jahr), laedt: false, fehler: null }),
   useSchwaerzen: () => ({ schwaerzen: async () => null, laeuft: false, fehler: null }),
+  // A+2b : les Angaben par la porte de la démo (DatenschutzTor sous la clé datenschutz ; l'éditeur sous datenschutz_angaben)
+  useHinweisAngaben: ({ an = true } = {}) => ({ angaben: an ? D.speicher.hinweisAngabenLesen() : null, laedt: false, fehler: null, neuLaden: () => {}, schreiben: async () => null, laeuft: false }),
   tagesberichtNeuLaden: () => {},
 }));
 
@@ -210,9 +212,33 @@ const EMPREINTE = {
   },
 };
 
+/** Les écarts NOMMÉS (verdict TB.2, concept v7), écran par écran, PAR-DESSUS les empreintes de la base : seules les cartes
+ *  où une AUTRE clé voulue est allumée. « A+2b r4 : datenschutz an » — sous « andere an », tagesbericht:datenschutz est
+ *  allumée et les Angaben Art. 13 sont complètes (la sonde l'exige) : la carte r2 du Datenschutzhinweis (DatenschutzTor)
+ *  remplace « Wer liest meinen Bericht? » dans les six écrans « mein » de soi ; ni la lecture d'autrui, ni l'éditeur, ni
+ *  Team ne changent. Mesuré à la tête d'intégration tb2/int2 (A+2b r5). Les cartes « Modul » et AUS : aucun écart. */
+const MEIN_DATENSCHUTZ_AN = Object.freeze({
+  "mein tag": "a44dedb6c8d8e13dfa974193365145c0cae69e95f78dfd28f17479db3384ed35",
+  "mein kw": "5fcc894085a7d3c8e4ce5951b7e62a28a061c962f2b4eb3cf2f2f7d091d5d03c",
+  "mein monat": "9e269019432e9d3f05712a0e59576f3c340d1fc00f6633a0d8687f9e676239c2",
+  "mein jahr": "e9c3e0a5b808f1257c471679c0acf40bdbc0e15462970c8faa7fd653c0b224ae",
+  "mein gestern": "7682d7cfe586507b70d4b375c5fc09877588ce49f97faf7b5d93f1171a9f8bb1",
+  "mein band": "a490afeb9addd248ec4f17b0e425dc4c6eaed28540ced7bce6443b00b1acf63a",
+});
+const ECARTS = Object.freeze({
+  "andere an": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },
+  "andere an, V aus": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },
+});
+const erwartet = (name) => ({ ...EMPREINTE[name], ...((ECARTS[name] || {}).faelle || {}) });
+
 function rendern(fall) {
   D.bandAn = false;
   D.speicher = demoSpeicherErstellen({ heute: HEUTE });
+  // A+2b r4/r5 (concept v7) : tagesbericht:datenschutz ne s'allume qu'Angaben Art. 13 complètes (sonde vollstaendig) — le
+  // monde les remplit (inventées) ; elles ne sont lues que sous datenschutz (Tor) ou datenschutz_angaben (éditeur).
+  D.speicher.hinweisAngabenSchreiben({ p_felder: { verantwortlich: "Beispiel GmbH, Musterweg 1, 00000 Musterstadt",
+    kontakt: "datenschutz@beispiel.invalid", auftragsverarbeiter: "Beispiel-KI-Anbieter; Vertrag nach Art. 28 DSGVO vom 01.11.2026",
+    rechtsgrundlagen: "Rechtsgrundlagen geprüft am 20.11.2026", freigabe: "Die Geschäftsführung", freigabe_am: "2026-11-24" }, p_version: 0 });
   const h = renderToStaticMarkup(FAELLE[fall]());
   D.bandAn = false;
   return h;
@@ -227,7 +253,10 @@ describe("étape D · clé tagesbericht:vertretung AUS = le rendu de la base a4b
     const ist = {};
     for (const fall of Object.keys(FAELLE)) ist[fall] = sha(rendern(fall));
     if (process.env.D_EMPREINTE_AUFNEHMEN) { appendFileSync(process.env.D_EMPREINTE_AUFNEHMEN, JSON.stringify({ [name]: ist }) + "\n"); return; }
-    expect(ist).toEqual(EMPREINTE[name]);
+    expect(ist).toEqual(erwartet(name));
+    // l'écart nommé est bien celui de la clé datenschutz : la carte paraît, et seulement là
+    for (const fall of Object.keys((ECARTS[name] || {}).faelle || {})) expect(rendern(fall), fall).toContain('class="tb-datenschutz"');
+    if (!ECARTS[name]) for (const fall of Object.keys(FAELLE)) expect(rendern(fall), fall).not.toContain('class="tb-datenschutz"');
     // aucune trace de D dans le DOM
     for (const fall of Object.keys(FAELLE)) {
       const h = rendern(fall);
