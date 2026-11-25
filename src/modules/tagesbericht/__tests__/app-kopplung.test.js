@@ -20,6 +20,7 @@
 //  Tout autre état (partiel, A10 sans A12, ligne changée ailleurs) : rouge au premier test de ①, en clair.
 //  A-ersatz (25.11.2026, AX) : troisième couche, AERSATZ (docs/tagesbericht/AERSATZ-APP-PATCH.md, App.jsx l.6126
 //  seule) ; « gesetzt » = base + A10 + A12 + AERSATZ, et « A10 + A12 sans AERSATZ » est rouge comme A10 sans A12.
+//  ⑥ (FIX5) : la prose des docs (hors blocs) dit les vrais comptes de lignes et la liste par défaut du Stand.
 // ============================================================
 import fs from "node:fs";
 import os from "node:os";
@@ -476,5 +477,21 @@ describe("⑤ index.js, la porte du module", () => {
   it.skipIf(!hook)("useTagesberichtSchalter (A3) est exporté : le patch 717/4037 peut se poser", async () => {
     const m = await import("../index.js");
     expect(typeof m.useTagesberichtSchalter).toBe("function");
+  });
+});
+
+describe("⑥ FIX5 · la prose des docs de patch dit les vrais comptes (hors des blocs « avant »/« après »)", () => {
+  it("A10 : « le fichier garde N lignes » = les lignes de App.jsx et d'AuthGate.jsx (wc -l / awk NR) ; A12 : la liste par défaut du Stand = STAND_STANDARD de schalter.js", async () => {
+    const { DATEIEN, awkNR } = await import("./_patchStand.js");
+    const garde = [...PATCH.matchAll(/le fichier garde (\d+) lignes/g)].map((m) => Number(m[1]));
+    expect(garde).toEqual([DATEIEN.app.nr, DATEIEN.gate.nr]);
+    expect(awkNR(lies(...DATEIEN.app.pfad.split("/")))).toBe(DATEIEN.app.nr);
+    expect(awkNR(lies(...DATEIEN.gate.pfad.split("/")))).toBe(DATEIEN.gate.nr);
+    const a12 = lies("docs", "tagesbericht", "A12-APP-PATCH.md");
+    const standard = /export const STAND_STANDARD = Object\.freeze\((\[[^\]]*\])\)/.exec(lies("src", "modules", "tagesbericht", "schalter.js"));
+    expect(standard, "STAND_STANDARD dans schalter.js").not.toBeNull();
+    const imDoc = /rechtOderStandard\("sonder\.tagesbericht_stand", drole, (\[[^\]]*\])\)/.exec(a12);
+    expect(imDoc, "A12 nomme la liste par défaut").not.toBeNull();
+    expect(JSON.parse(imDoc[1])).toEqual(JSON.parse(standard[1]));
   });
 });

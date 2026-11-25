@@ -3,7 +3,7 @@
 **Pourquoi un patch et pas une édition :** `.claude/skills/lauf4-lot/SKILL.md` — « `src/legacy/App.jsx` se prend par jeton,
 donné par la coordinatrice ». A10 n'a pas reçu de jeton : App.jsx n'est PAS édité sur la branche `tb-a10`.
 Ce fichier donne les remplacements EXACTS (ligne, avant, après) contre la base `6c621b0b56`. Ils se posent
-en REMPLAÇANT 4 lignes existantes d App.jsx (et 1 de enteteModell.js, seconde pièce), sans insertion : le fichier garde 22521 lignes.
+en REMPLAÇANT 4 lignes existantes d App.jsx (et 1 de enteteModell.js, seconde pièce), sans insertion : le fichier garde 22520 lignes (wc -l / awk NR).
 `src/lib/roles.js` et `src/styles.js` : aucun changement (la matrice `DISPO_ALLOW` ne nomme pas les vues,
 comme pour projektierung).
 
@@ -146,7 +146,7 @@ SIGNED_OUT est voulu ; AuthGate, si : `signOut()` ne court que sur un clic « Ab
 `alleEntwuerfeLoeschen()` (efface les seuls brouillons du Tagesbericht, rien d autre) juste après `kopfBasisVergessen();`
 dans `signOut()` (ligne 921), là où il oublie déjà le miroir et les valeurs du compte au départ voulu. La branche
 `SIGNED_OUT` (ligne 423) et `beiSitzungTot` (ligne 450) NE CHANGENT PAS. Deux lignes REMPLACÉES, aucune insertion ;
-le fichier garde 1248 lignes.
+le fichier garde 1247 lignes (wc -l / awk NR).
 
 Hors patch, dit : la sortie de fin de changement de mot de passe (`setNewPassword`, ligne ~996, `signOut({ scope: "global" })`)
 arme aussi `abmeldungGewollt` mais ne passe pas par `signOut()` : elle n efface pas les brouillons (la fiche TB.2
