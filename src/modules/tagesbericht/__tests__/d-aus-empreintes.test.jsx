@@ -216,14 +216,15 @@ const EMPREINTE = {
  *  où une AUTRE clé voulue est allumée. « A+2b r4 : datenschutz an » — sous « andere an », tagesbericht:datenschutz est
  *  allumée et les Angaben Art. 13 sont complètes (la sonde l'exige) : la carte r2 du Datenschutzhinweis (DatenschutzTor)
  *  remplace « Wer liest meinen Bericht? » dans les six écrans « mein » de soi ; ni la lecture d'autrui, ni l'éditeur, ni
- *  Team ne changent. Mesuré à la tête d'intégration tb2/int2 (A+2b r5). Les cartes « Modul » et AUS : aucun écart. */
+ *  Team ne changent. Mesuré à la tête d'intégration tb2/int2 (A+2b r5). Les cartes « Modul » et AUS : aucun écart.
+ *  Art. 13 Textfassung 2 (20261125400000) : la carte porte le texte v2 — ces six empreintes seules re-mesurées, rien d'autre. */
 const MEIN_DATENSCHUTZ_AN = Object.freeze({
-  "mein tag": "a44dedb6c8d8e13dfa974193365145c0cae69e95f78dfd28f17479db3384ed35",
-  "mein kw": "5fcc894085a7d3c8e4ce5951b7e62a28a061c962f2b4eb3cf2f2f7d091d5d03c",
-  "mein monat": "9e269019432e9d3f05712a0e59576f3c340d1fc00f6633a0d8687f9e676239c2",
-  "mein jahr": "e9c3e0a5b808f1257c471679c0acf40bdbc0e15462970c8faa7fd653c0b224ae",
-  "mein gestern": "7682d7cfe586507b70d4b375c5fc09877588ce49f97faf7b5d93f1171a9f8bb1",
-  "mein band": "a490afeb9addd248ec4f17b0e425dc4c6eaed28540ced7bce6443b00b1acf63a",
+  "mein tag": "05de5a5edcb26f8a33b2df5d97625ce263562eafe5088a54a824bfd5ccce7bbf",
+  "mein kw": "d077bdaf870a5ff715ae84831f8919e24595ec5a46b701e2e31c764249949eab",
+  "mein monat": "3171162bebe040e0a948d17519ec3245d3d0fed2fa8cfb6a362fd97acdb0d05d",
+  "mein jahr": "d08d1437c1d6b16843c0886f8209e938af81df13452a8816e0ccb87754769e04",
+  "mein gestern": "53e3cb48ff13452d97709f1668b747dbe992908eda35ee51afa361f19a67e2fb",
+  "mein band": "2fddb66a835fda54b4e88f1ad0ed38b134a05c31058898655b0902704268a6b8",
 });
 const ECARTS = Object.freeze({
   "andere an": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },
