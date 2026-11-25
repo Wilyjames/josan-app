@@ -1,0 +1,43 @@
+RÈGLES COMMUNES (Tagesbericht, josan-app). Elles s'appliquent à tous les agents d'étape.
+- **Cadre du module :**
+  - module dans `src/modules/tagesbericht/` ;
+  - serveur en RPC SECURITY DEFINER `search_path ''`, RLS on, 0 policy, revoke public/anon/authenticated sur les tables ;
+  - refus en 42501 ;
+  - clés `read_from["tagesbericht:<x>"] = "an"`, effectives seulement si `tagesbericht:modul` = "an" ; absente = AUS = l'étape d'avant au bit près ;
+  - une fiche `docs/schalter/tagesbericht-<x>.md` et une entrée dans `docs/schalter/ETAT-CIBLE.json` par clé (valeurs prod/staging à null, comme `tagesbericht:datenschutz`).
+- **Gabarits à lire :**
+  - `supabase/migrations/20261124210000_tagesbericht_basis.sql` (posée en prod : JAMAIS modifiée) ;
+  - `20261124230000_tagesbericht_erinnerung.sql` ;
+  - `20261125100000_tagesbericht_datenschutz.sql` ;
+  - le contrat client `docs/tagesbericht/VERTRAG-STUFE-A.md` ;
+  - les bancs PGlite `src/modules/tagesbericht/__tests__/*-pglite.test.js` (`weltAufbauen({ ohne: [...] })` pour exclure une migration des bancs qui ne la concernent pas).
+- **Interdits :**
+  - aucune migration existante modifiée ; ta migration porte EXACTEMENT le numéro qui t'est attribué ;
+  - aucun DELETE ; on archive ;
+  - aucun lien avec la paie : aucune table ni fonction Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel lue ni écrite (décisions du propriétaire P2 et P6 : NON) ;
+  - aucun nom de personne, aucun uuid réel ;
+  - App.jsx, enteteModell.js, AuthGate.jsx, roles.js, styles.js : jamais touchés. S'il faut une ligne de coque, écris un doc de patch `docs/tagesbericht/<ETAPE>-APP-PATCH.md` (remplacement de lignes « avant/après », jamais d'insertion, sur le modèle d'A10-APP-PATCH.md).
+- **Côté client :**
+  - JosanWahl, jamais `<select>` natif ;
+  - format texte = texte brut, jamais HTML ;
+  - cibles ≥ 44 px, contraste ≥ 4,5:1 clair ET sombre, aucun débord à 360/390 ;
+  - classes tb-* dans `src/styles/tagesbericht.js`, nouvelle section avant la section 17, qui reste la dernière ; banc `styles.test.js`.
+- **Bancs :**
+  - un cas nommé par règle et par refus, rouge puis vert ;
+  - lancer tout `TZ=Europe/Berlin npx vitest run src/modules/tagesbericht/__tests__/ --maxWorkers=2` avec `PGLITE_MODELL_ORT=<ton worktree>/.pgmodell` : tout vert ;
+  - si tu ajoutes une migration : `node scripts/db-manifest.mjs vergleich` doit rester à 0 écart non accepté (ajoute tes objets en `ausstehend` sous TON numéro de version dans `supabase/baseline/manifest-abweichungen.json`, mesurés) ;
+  - JAMAIS `pkill vitest` ; à la fin, efface ton `.pgmodell` (le disque est compté).
+- **Git :**
+  - commit `git -c user.name=M8.ctrl -c user.email=m8ctrl@bus commit`, message en français « Tagesbericht <ETAPE> : … » ;
+  - jamais de ligne Co-Authored-By ni Claude-Session, jamais de nom de modèle ;
+  - jamais git stash, --no-verify ni git add -A ;
+  - jamais de push ; aucun réseau vers Supabase ; aucun deploy.
+- **Ne t'arrête JAMAIS pour demander** (ordre du propriétaire) : sur un point ambigu, tranche selon la réponse par défaut du concept (§7, annexe ; additifs « Décisions TB.2 »), note-le, continue.
+- **Rapport court :**
+  - sha ;
+  - fichiers ;
+  - md5 (12 premiers caractères) de chaque migration et de son inverse ;
+  - RPC (signature, EXECUTE à qui) ;
+  - comptes exacts des bancs ;
+  - écarts au concept et décisions prises ;
+  - ce qui reste pour l'étape suivante.
