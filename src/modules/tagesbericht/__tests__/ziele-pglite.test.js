@@ -523,4 +523,17 @@ describe("Tagesbericht · E1 · Ziele", () => {
     expect(await jauge("gf")).toEqual(jVorher);
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
   });
+  it("k97p n° 1 · avec B (Dialog) : sous une tâche REÇUE, ziele_lesen propose le Funktionsziel de sa fonction ; clé dialog AUS : non", async () => {
+    await spielen(db, "20261125220000_tagesbericht_dialog.sql");   // B joué ici seulement (le reste du banc est E seul)
+    await schalter(AN);
+    await q("update public.app_config set value = value || '{\"tagesbericht:dialog\": \"an\"}'::jsonb where key = 'read_from'");
+    const ids = async () => (await lesen("carl")).ziele.map((z) => z.id);
+    expect(await ids(), "avant : Carl ne tient pas verw").not.toContain(Z.verwQ4);
+    const wg = await rpc("dora", "select public.tagesbericht_weitergabe_anbieten($1, $2, $3, null, 'kennung-k97p-1') r", [T.verw, HEUTE, K.carl.sub]);
+    await rpc("carl", "select public.tagesbericht_weitergabe_entscheiden($1, true) r", [wg.id]);
+    expect(await ids(), "tâche reçue acceptée : le Funktionsziel de verw est proposé").toContain(Z.verwQ4);
+    expect(JSON.stringify(await lesen("carl"))).not.toContain(Z.beaEntw);
+    await q("update public.app_config set value = value - 'tagesbericht:dialog' where key = 'read_from'");
+    expect(await ids(), "clé dialog AUS : plus rien de B").not.toContain(Z.verwQ4);
+  });
 });

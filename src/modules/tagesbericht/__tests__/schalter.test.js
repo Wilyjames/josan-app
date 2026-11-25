@@ -413,3 +413,15 @@ describe("⑪ F1 : tagesberichtSchnellAn — les DEUX clés, sinon faux ; client
     expect(tagesberichtSchalterStand()).toBe(stand);
   });
 });
+
+// ---- B / E (TB.2, remarque k97p n° 12 ; variante sans D3) ----
+describe("k97p n° 12 : basculer SEULEMENT dialog ou ziele change l'instantané de la coque (bits au-dessus de 2)", () => {
+  it("module seul = 1 comme hier ; + dialog / ziele → 5 / 9 ; vertretung sans D3 → 1 ; module AUS → 0 malgré les clés", () => {
+    const M = { [TAGESBERICHT_SCHALTER]: "an" };
+    const fall = [[M, 1], [{ ...M, "tagesbericht:dialog": "an" }, 5], [{ ...M, "tagesbericht:ziele": "an" }, 9],
+      [{ ...M, "tagesbericht:vertretung": "an" }, 1], [{ ...M, "tagesbericht:dialog": "aus" }, 1],
+      [{ "tagesbericht:dialog": "an", "tagesbericht:ziele": "an" }, 0]];
+    for (const [k, soll] of fall) { karte(k); expect(tagesberichtSchalterStand(), JSON.stringify(k)).toBe(soll); }
+    karte(undefined);
+  });
+});

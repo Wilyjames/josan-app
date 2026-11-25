@@ -37,6 +37,7 @@ import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { tagesberichtRepository, lernenRepository, istFehler, KONFLIKT_CODE, zieleRepository } from "./repository.js";
+import { dialogRepository } from "./dialogRepository.js";   // B · Dialog (k97p n° 16 : en tête, import/first)
 
 /** La racine de toutes les clés du module. */
 export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
@@ -259,7 +260,7 @@ export function useLernen(von, bis, { an = true } = {}) {
 //  Après une action acceptée (ou refusée : l'état a pu changer ailleurs), le dialogue, les points ouverts ET les
 //  rapports sont relus (une Weitergabe acceptée change les tâches du jour).
 // ============================================================
-import { dialogRepository } from "./dialogRepository.js";
+//  (dialogRepository : importé en tête du fichier, avec les autres — remarque k97p n° 16, import/first)
 
 export const dialogSchluessel = (profil, von, bis) => ["tagesbericht", "dialog", profil || "ich", von || "", bis || ""];
 export const punkteSchluessel = () => ["tagesbericht", "punkte"];

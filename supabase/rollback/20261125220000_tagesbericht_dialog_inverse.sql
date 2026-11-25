@@ -4,7 +4,7 @@
 -- éteindre (42501 ; tagesbericht_themen_am ne rend plus la branche Weitergabe).
 -- Cet inverse :
 --   · remet tagesbericht_themen_am au corps de 20261124210000, copié À L'OCTET (même signature, mêmes droits) ;
---   · retire les 12 RPC et les 11 fonctions internes du dialogue (ordre inverse de la migration) ;
+--   · retire les 12 RPC et les 12 fonctions internes du dialogue (ordre inverse de la migration) ;
 --   · GARDE les quatre tables et leurs lignes (on ne supprime pas) : tagesbericht_rueckmeldungen,
 --     tagesbericht_faden_gelesen, tagesbericht_gf_punkte, tagesbericht_weitergaben ; et leurs entrées de
 --     tabellen_klassen. Rejouer la migration (re-aller) les relit telles quelles.
@@ -45,6 +45,7 @@ revoke execute on function public.tagesbericht_themen_am(uuid, date) from public
 grant execute on function public.tagesbericht_themen_am(uuid, date) to service_role;
 
 drop function if exists public.tagesbericht_rueckmeldung_json(uuid, uuid);
+drop function if exists public.tagesbericht_dialog_glocken_aufraeumen(uuid);
 drop function if exists public.tagesbericht_dialog_gf_nachfuehren(boolean);
 drop function if exists public.tagesbericht_dialog_glocke_weg(text);
 drop function if exists public.tagesbericht_dialog_zahl_text(uuid, date, boolean);

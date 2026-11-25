@@ -151,3 +151,12 @@ export function wiederkehrend(tage) {
   }
   return false;
 }
+
+/** Un Messpunkt saisi (k97p n° 11) : vide → null (« nicht gemessen », le serveur refuse) ; une ganze Zahl de 0 à
+ *  1 000 000 → { wert } ; tout autre (décimal, signe, lettres, trop grand) → { fehler } — jamais envoyé tel quel. */
+export function messwertLesen(roh) {
+  const t = String(roh == null ? "" : roh).trim();
+  if (t === "") return { wert: null };
+  if (!/^\d+$/.test(t) || Number(t) > 1000000) return { fehler: "Bitte eine ganze Zahl von 0 bis 1.000.000 eingeben." };
+  return { wert: Number(t) };
+}

@@ -302,3 +302,21 @@ describe("⑤ clé AN", () => {
     expect(html(createElement(MeinTagesbericht, { heute: HEUTE, nurLesen: true, profil: DEMO_PROFILE.ben }))).not.toContain("Meine Ziele");
   });
 });
+
+describe("k97p n° 10 / 11 · Ziele client", () => {
+  it("n° 11 · messwertLesen : ganze Zahl 0 … 1 000 000 ; décimal, signe, lettres, trop grand → fehler ; vide → null", async () => {
+    const { messwertLesen } = await import("../ziele.js");
+    expect(messwertLesen("")).toEqual({ wert: null });
+    expect(messwertLesen(" 7 ")).toEqual({ wert: 7 });
+    expect(messwertLesen("0")).toEqual({ wert: 0 });
+    for (const x of ["7.5", "7,5", "-3", "1e3", "abc", "1000001"]) expect(messwertLesen(x).fehler, x).toBeTruthy();
+    const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/ZielKarte.jsx"), "utf8");
+    expect(quelle).toContain("messwertLesen(wert)");
+    expect(quelle).not.toMatch(/Number\(wert\)/);
+  });
+  it("n° 10 · MeineZiele : EntwicklungsStand est clé par objectif (z.id), jamais par version (la Notiz en cours survit à un Meilenstein)", () => {
+    const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/MeineZiele.jsx"), "utf8");
+    expect(quelle).toMatch(/<EntwicklungsStand key=\{z\.id\}/);
+    expect(quelle).not.toMatch(/key=\{z\.version\}/);
+  });
+});

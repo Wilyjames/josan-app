@@ -10,7 +10,7 @@
 /* eslint-disable react-refresh/only-export-components -- le formulaire du relevé et l'aide de date vont avec la carte */
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { ergebnisLabel, hindernisLabel, KLEIN_TEXT, messStand, quartalVon, standLabel, zeitAnteil } from "../ziele.js";
+import { ergebnisLabel, hindernisLabel, KLEIN_TEXT, messStand, messwertLesen, quartalVon, standLabel, zeitAnteil } from "../ziele.js";
 
 export const datumKurz = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
 const prozent = (x) => Math.round(Math.max(0, Math.min(1, Number(x) || 0)) * 100);
@@ -78,7 +78,10 @@ export function MesspunktForm({ heute, onSenden }) {
   const [meldung, setMeldung] = useState(null);
   const senden = async () => {
     setMeldung(null);
-    const r = await onSenden({ datum, wert: wert === "" ? null : Number(wert), notiz });
+    // k97p n° 11 : une ganze Zahl de 0 à 1 000 000, comme le serveur (int) — jamais un décimal envoyé tel quel
+    const m = messwertLesen(wert);
+    if (m.fehler) { setMeldung({ text: tt(m.fehler), fehler: true }); return; }
+    const r = await onSenden({ datum, wert: m.wert, notiz });
     if (r && typeof r === "object" && !Array.isArray(r) && r.fehler) { setMeldung({ text: r.fehler, fehler: true }); return; }
     setWert(""); setNotiz("");
     setMeldung({ text: tt("Gespeichert"), fehler: false });

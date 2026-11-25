@@ -3,7 +3,7 @@
 **Schlüssel:** `app_config.read_from["tagesbericht:dialog"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
 **Leser:**
 - Server (B1): `public.tagesbericht_dialog_an()` (Migration `supabase/migrations/20261125220000_tagesbericht_dialog.sql`), über `public.tagesbericht_dialog_konto()` von jeder Dialog-RPC gelesen: `tagesbericht_dialog_lesen`, `tagesbericht_rueckmeldung_schreiben`, `tagesbericht_rueckmeldung_korrigieren`, `tagesbericht_rueckmeldung_zuruecknehmen`, `tagesbericht_faden_gelesen`, `tagesbericht_gf_punkt_setzen`, `tagesbericht_gf_punkt_zurueckziehen`, `tagesbericht_gf_punkt_erledigen`, `tagesbericht_gf_punkte_offen`, `tagesbericht_weitergabe_anbieten`, `tagesbericht_weitergabe_entscheiden`, `tagesbericht_weitergabe_zurueckziehen`; und direkt von der Weitergabe-Zweig in `tagesbericht_themen_am`.
-- Client (B2/B3): `src/modules/tagesbericht/dialog.js` (`tagesberichtDialogAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:dialog")`).
+- Client (B2/B3): `src/modules/tagesbericht/schalter.js`, Abschnitt B (`tagesberichtDialogAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:dialog")`).
 **Eintrag:** `docs/schalter/ETAT-CIBLE.json`.
 **Rückweg komplett (nie von selbst gespielt):** `supabase/rollback/20261125220000_tagesbericht_dialog_inverse.sql` (Funktionen weg, `tagesbericht_themen_am` zurück auf den Körper von 20261124210000, Tabellen und Zeilen bleiben).
 **Vertrag für den Client:** `docs/tagesbericht/VERTRAG-STUFE-A.md` §2 quater.
@@ -52,3 +52,9 @@ update public.app_config set value = value || '{"tagesbericht:dialog":"an"}'::js
 
 5. Sonde und `ETAT-CIBLE.json` im selben Zug auf `"an"`.
 6. Zurück: `update public.app_config set value = value || '{"tagesbericht:dialog":"aus"}'::jsonb where key = 'read_from';`
+
+## Nachträge (Durchsicht k97p, TB.2)
+
+- Bemerkung 3: Glocken, die die Zeit erledigt (Angebot „verfallen“, „Braucht GF“ eines vergangenen Tages), werden zurückgezogen, sobald die Person einen Faden als gelesen markiert bzw. die GF die offene Liste öffnet (`tagesbericht_dialog_glocken_aufraeumen`).
+- Bemerkung 5/6: Rückmeldung der GF nur im Bericht eines aktiven Büro-Kontos; die Kennung `punkt:` ist dem Server vorbehalten.
+- Zurücknehmen (A+3-Vorgriff): der Text wird in der Datenbank durch „— zurückgenommen —“ ersetzt; nichts bleibt im Klartext. Auskunft, Schwärzen und Aufbewahrung des Dialogs: Los A+3 (`20261125310000`).

@@ -93,7 +93,8 @@ export default function MeineZiele({ heute, profilId = null, bericht = null, off
           ))}
           {eigene.map((z) => (
             <ZielKarte key={z.id} ziel={z} heute={heute}>
-              <EntwicklungsStand key={z.version} ziel={z} schreiben={schreiben} />
+              {/* k97p n° 10 : par objectif, jamais par version (un Meilenstein coché garde la Notiz en cours) */}
+              <EntwicklungsStand key={z.id} ziel={z} schreiben={schreiben} />
             </ZielKarte>
           ))}
         </div>
