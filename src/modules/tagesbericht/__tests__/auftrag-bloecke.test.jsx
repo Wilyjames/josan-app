@@ -260,6 +260,31 @@ describe("G1 · les écrans", async () => {
       b = await rendern(e, R);
       expect(text(finden(b, "role", "status")[0])).toBe("Abteilung gespeichert.");
     });
+    it("k97p NIT 1 · enregistré, relecture en vol → jamais « Bitte zuerst … » ni bouton actif ; relecture manquée → R1", async () => {
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await bisLn(e);
+      let zurueck;
+      D.laden = vi.fn(() => new Promise((r) => { zurueck = r; }));
+      knopf(b, "Abteilung speichern").props.onClick(); await ruhe();
+      b = await rendern(e, R); await ruhe(); b = await rendern(e, R);
+      expect(D.laden).toHaveBeenCalledTimes(1);
+      expect(text(finden(b, "role", "status")[0])).toBe("Abteilung gespeichert.");
+      expect(text(b)).not.toContain(BITTE);
+      const k = knopf(b, "Abteilung speichern");
+      expect(k.props.disabled).toBe(true);
+      expect(k.props.title).toBe("Wird gespeichert …");
+      expect(finden(b, "className", "tb-hinweis").map(text)).toContain("Wird gespeichert …");
+      expect(knopf(b, "Auftrag senden").props.disabled).toBe(true);
+      expect(knopf(b, "Auftrag senden").props.title).toBe("Wird gespeichert …");
+      k.props.onClick(); await ruhe();
+      expect(D.abteilung).toHaveBeenCalledTimes(1);
+      zurueck({ fehler: "Aufträge konnten nicht geladen werden.", code: null }); await ruhe();
+      b = await rendern(e, R);
+      expect(text(b)).not.toContain(BITTE);
+      expect(text(b)).not.toContain("Funktion ohne Abteilung");
+      expect(knopf(b, "Auftrag senden").props.title).toBe("Aufträge konnten nicht geladen werden.");
+      expect(knopf(b, "Erneut laden")).toBeDefined();
+    });
     it("« Abteilung speichern » : seulement quand le choix diffère de l'Abteilung posée", async () => {
       const e = <AuftraegeLeitung heute={HEUTE} />;
       let b = await rendern(e, R);
