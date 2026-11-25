@@ -52,6 +52,8 @@ import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
 import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
+import DialogTagRahmen from "./DialogTagRahmen.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -71,6 +73,11 @@ const BEREICHE = Object.freeze([
 const zwei = (n) => String(n).padStart(2, "0");
 const teile = (iso) => String(iso).split("-").map(Number);
 const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
+
+/** B · Dialog : la clé tagesbericht:dialog (avec le module) ; illisible = AUS (l'onglet Tag d'hier). */
+function dialogAn() {
+  try { return tagesberichtDialogAn() === true; } catch { return false; }
+}
 
 /** La bande du Ressort porte-t-elle les onglets de cette vue ? Illisible = non (repli). */
 function bandTraegt() {
@@ -229,11 +236,19 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
   else if (ansicht === "kw")
     inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
-  else
-    inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
-      onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
-      {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-      {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+  else {
+    if (dialogAn())
+      // B · Dialog (clé tagesbericht:dialog) : le même éditeur, avec le fil, « Braucht GF » et « Weitergeben »
+      inhalt = <DialogTagRahmen profil={profil} bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} heute={heute}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+    else
+      inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+  }
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
   const entwuerfe = schnell && bericht && bericht.profil_id

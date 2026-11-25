@@ -34,6 +34,8 @@ import TeamKalender from "./TeamKalender.jsx";
 import PersonLeser from "./PersonLeser.jsx";
 import ErfassungsStand from "./ErfassungsStand.jsx";
 import LernVorschlaege from "./LernVorschlaege.jsx";
+import OffenePunkte from "./OffenePunkte.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -65,6 +67,8 @@ const REITER_MIT_STAND_LERNEN = Object.freeze([...REITER_MIT_STAND, LERNEN_REITE
 const TB_BEREICHE_MIT_LERNEN = Object.freeze([...TB_BEREICHE, LERNEN_BEREICH]);
 const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LERNEN_BEREICH]);
 const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
+// B · Dialog : la tuile « Braucht GF » et « Offene Punkte » au-dessus du cockpit, SEULEMENT sous tagesbericht:dialog.
+const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -205,6 +209,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       )}
 
       <div role="tabpanel" data-panel={reiter}>
+        {reiter === "cockpit" && dialogAn() && <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />}
         {reiter === "cockpit" && (
           <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
         )}

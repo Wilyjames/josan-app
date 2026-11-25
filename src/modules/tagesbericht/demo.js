@@ -263,7 +263,7 @@ function anfang(heute) {
 function themenAm(s, profil, datum) {
   const funktionAktiv = new Set(s.funktionen.filter((f) => !f.archiviert_am).map((f) => f.id));
   const funktionen = new Set(s.zuordnungen.filter((z) => z.profil_id === profil && !z.archiviert_am && gilt(z, datum) && funktionAktiv.has(z.funktion_id)).map((z) => z.funktion_id));
-  return new Set(s.themen.filter((t) => !t.archiviert_am && funktionen.has(t.funktion_id) && gilt(t, datum)).map((t) => t.id));
+  return demoMitWeitergaben(new Set(s.themen.filter((t) => !t.archiviert_am && funktionen.has(t.funktion_id) && gilt(t, datum)).map((t) => t.id)), profil, datum);   // B : + Weitergabe acceptée (section B, sous la clé)
 }
 const tagJson = (g) => ({
   datum: g.datum, status: g.status, von: g.von, bis: g.bis, version: g.version, nachgetragen: g.nachgetragen,
@@ -726,4 +726,298 @@ export function demoStoerung() {
     const v = new URLSearchParams(location.search).get(DEMO_STOERUNG_PARAM);
     return DEMO_STOERUNGEN.includes(v) ? v : null;
   } catch { return null; }
+}
+
+// ============================================================
+//  B · DIALOG (étape B, clé tagesbericht:dialog) — le magasin de démo du dialogue.
+//  Mêmes formes et mêmes règles que 20261125220000_tagesbericht_dialog.sql (contrat §2 quater), mêmes messages :
+//  Rückmeldung (la GF ; l'Admin lit), Antwort / Stellungnahme (la personne, dans SON rapport), correction 15 min
+//  puis retrait (jamais effacé), « Braucht GF » (≤ 1 ouvert par fil, ≤ 10 par personne, −30 … +14 jours),
+//  Weitergabe (aujourd'hui … +14, compte bureau actif, jamais à soi, jamais une tâche reçue, acceptée ou refusée
+//  par le collègue, verfallen calculé). Les cloches ne sont PAS simulées (rien ne part).
+//  La seule ligne touchée hors de cette section : `themenAm` passe par `demoMitWeitergaben` (miroir de la
+//  branche Weitergabe de tagesbericht_themen_am, sous la même clé).
+//  DONNÉES INVENTÉES (noms de démo) : la GF a écrit à Anna avant-hier (fil du jour et d'une tâche), Anna a
+//  répondu ; Anna a un « Braucht GF » ouvert aujourd'hui ; Ben un point Dringend d'hier ; David un point du jour ;
+//  Carla offre deux tâches à Anna aujourd'hui (une acceptée, une à décider) ; Anna offre une tâche à Carla demain.
+// ============================================================
+import { schalterAn as dialogSchalterLesen } from "../../lib/schalterKarte.js";
+import { DIALOG_SCHALTER, DIALOG_TEXT_MAX, DIALOG_NOTIZ_MAX, DIALOG_KORREKTUR_MIN, DIALOG_PUNKTE_MAX, DIALOG_PUNKT_ZURUECK_TAGE,
+  DIALOG_VORAUS_TAGE, DIALOG_ZEITRAUM_MAX_TAGE } from "./konstanten.js";
+
+const did = (n) => `7b000000-0000-4000-8000-0000000d${String(n).padStart(4, "0")}`;
+const KENNUNG_RE = /^[A-Za-z0-9_:.-]{8,80}$/;
+const ZITAT = ["erledigt", "geplant", "zielbezug"];
+/** Le prénom montré (comme tagesbericht_dialog_vorname). */
+const vorname = (profil) => { const k = DEMO_KONTEN.find((x) => x.profil_id === profil); return k ? k.name.split(" ")[0] : "Jemand"; };
+const demoDialogAn = () => { try { return dialogSchalterLesen(DIALOG_SCHALTER) === true; } catch { return false; } };
+
+function dialogAnfang(heute) {
+  const P = DEMO_PROFILE, T = DEMO_THEMEN;
+  // un jour ouvré d'avant (avant-hier ou le vendredi d'avant), pour le fil de la GF
+  let vorgestern = berlinTagPlus(heute, -2);
+  while (wochentag(vorgestern) % 6 === 0) vorgestern = berlinTagPlus(vorgestern, -1);
+  let gestern = berlinTagPlus(heute, -1);
+  while (wochentag(gestern) % 6 === 0) gestern = berlinTagPlus(gestern, -1);
+  let morgen = berlinTagPlus(heute, 1);
+  while (wochentag(morgen) % 6 === 0) morgen = berlinTagPlus(morgen, 1);
+  const um = (d, hh) => `${d}T${hh}:00:00.000Z`;
+  const nachricht = (n, profil_id, datum, thema_id, von, art, text, erstellt_am, extra = {}) => ({
+    id: did(n), profil_id, datum, thema_id, von, art, text, zitat_feld: null, client_id: `demo-${n}-kennung`,
+    erstellt_am, korrekturen: [], zurueckgezogen_am: null, ...extra });
+  // la démo ouvre aussi la vue GF à Anna : les Rückmeldungen d'exemple sont écrites par une « Geschäftsführung » de démo
+  const GF_DEMO = "gf-demo";
+  return {
+    gf: GF_DEMO,
+    nachrichten: [
+      nachricht(1, P.anna, vorgestern, null, GF_DEMO, "rueckmeldung", "Danke für die klare Wochenplanung. Bitte die Rückfragen der Baustelle Nord bis Donnerstag bündeln.", um(vorgestern, "15")),
+      nachricht(2, P.anna, vorgestern, T.einsatzplanung, GF_DEMO, "rueckmeldung", "Die Doppelbelegung am Mittwoch bitte noch mit dem Einsatzleiter klären.", um(vorgestern, "15"), { zitat_feld: "geplant" }),
+      nachricht(3, P.anna, vorgestern, null, P.anna, "antwort", "Mache ich — Liste kommt Donnerstag früh.", um(vorgestern, "16")),
+      nachricht(4, P.anna, heute, T.rueckfragen, P.anna, "anliegen", "Zwei Baustellen wollen dasselbe Fahrzeug am Freitag — wer entscheidet?", um(heute, "07"), { client_id: "punkt:" + did(101) }),
+      nachricht(5, P.ben, gestern, T.rechnungen, P.ben, "anliegen", "Rechnung für den Kraneinsatz braucht eine Freigabe.", um(gestern, "09"), { client_id: "punkt:" + did(102) }),
+      nachricht(6, P.ben, gestern, null, GF_DEMO, "rueckmeldung", "Gute Übersicht, danke.", um(gestern, "16")),
+    ],
+    gelesen: [{ leser: P.anna, profil_id: P.anna, datum: vorgestern, gelesen_am: um(vorgestern, "16") }],
+    punkte: [
+      { id: did(101), profil_id: P.anna, datum: heute, thema_id: T.rueckfragen, dringend: false, client_id: "demo-punkt-101", gesetzt_am: um(heute, "07"), erledigt_am: null, erledigt_von: null, ohne_antwort: false, zurueckgezogen_am: null },
+      { id: did(102), profil_id: P.ben, datum: gestern, thema_id: T.rechnungen, dringend: true, client_id: "demo-punkt-102", gesetzt_am: um(gestern, "09"), erledigt_am: null, erledigt_von: null, ohne_antwort: false, zurueckgezogen_am: null },
+      { id: did(103), profil_id: P.david, datum: heute, thema_id: null, dringend: false, client_id: "demo-punkt-103", gesetzt_am: um(heute, "08"), erledigt_am: null, erledigt_von: null, ohne_antwort: false, zurueckgezogen_am: null },
+    ],
+    weitergaben: [
+      { id: did(201), thema_id: T.bewerbungen, datum: heute, von: P.carla, an: P.anna, notiz: "Zwei Mappen liegen oben auf.", status: "angenommen", client_id: "demo-wg-201", erstellt_am: um(heute, "07"), entschieden_am: um(heute, "08") },
+      { id: did(202), thema_id: T.post, datum: heute, von: P.carla, an: P.anna, notiz: null, status: "angeboten", client_id: "demo-wg-202", erstellt_am: um(heute, "08"), entschieden_am: null },
+      { id: did(203), thema_id: T.fahrzeuge, datum: morgen, von: P.anna, an: P.carla, notiz: "Nur die Rückgabe der Transporter.", status: "angeboten", client_id: "demo-wg-203", erstellt_am: um(heute, "09"), entschieden_am: null },
+    ],
+  };
+}
+
+const offenP = (k) => !k.erledigt_am && !k.zurueckgezogen_am;
+function nachrichtJson(d, n, ich) {
+  return {
+    id: n.id, datum: n.datum, thema_id: n.thema_id, art: n.art,
+    von_name: n.art === "rueckmeldung" ? "Geschäftsführung" : vorname(n.von),
+    eigen: n.von === ich || (n.von === d.gf && n.art === "rueckmeldung" && ich !== n.profil_id),
+    text: n.zurueckgezogen_am ? null : n.text, zitat_feld: n.zitat_feld, erstellt_am: n.erstellt_am,
+    korrigiert: n.korrekturen.length > 0, zurueckgezogen: !!n.zurueckgezogen_am,
+    korrigierbar_bis: new Date(Date.parse(n.erstellt_am) + DIALOG_KORREKTUR_MIN * 60_000).toISOString(),
+  };
+}
+const punktJson = (k) => ({ id: k.id, datum: k.datum, thema_id: k.thema_id, dringend: k.dringend, gesetzt_am: k.gesetzt_am,
+  status: k.zurueckgezogen_am ? "zurueckgezogen" : k.erledigt_am ? "erledigt" : "offen", erledigt_am: k.erledigt_am, ohne_antwort: k.ohne_antwort });
+
+/** Le magasin du dialogue. `basis` : le magasin du rapport (référentiel, jours) ; `leitung` : la démo ouvre la vue GF. */
+export function demoDialogErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, basis = null } = {}) {
+  const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
+  const d = dialogAnfang(heuteJetzt());
+  const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
+  const stamm = () => (basis || demoTagesbericht())._stand();
+  const titel = (thema) => (stamm().themen.find((t) => t.id === thema) || { titel: "" }).titel;
+  const imBericht = (profil, datum, thema) => {
+    const s = stamm();
+    if (themenAm(s, profil, datum).has(thema)) return true;
+    return s.tage.some((g) => g.profil_id === profil && g.datum === datum && (g.eintraege || []).some((e) => e.thema_id === thema));
+  };
+  const kennung = (k) => { if (typeof k !== "string" || !KENNUNG_RE.test(k)) refus("Kennung ungültig", "22023"); };
+  const wer = (profil) => profil || ich;
+  // l'écriture de la GF en démo : Anna (leitung) sur le rapport d'un autre ; l'auteur porte l'id d'Anna
+  const lesen = ({ profil = null, von, bis } = {}) => {
+    const w = wer(profil);
+    if (w !== ich && !leitung) refus("Keine Berechtigung — nur den eigenen Tagesbericht", "42501");
+    if (!istDatum(von) || !istDatum(bis) || bis < von || tageZwischen(von, bis) > DIALOG_ZEITRAUM_MAX_TAGE) refus("Zeitraum ungültig (höchstens 62 Tage)", "22023");
+    const h = heuteJetzt();
+    const inZeit = (x) => x.datum >= von && x.datum <= bis;
+    const t = (id) => stamm().themen.find((x) => x.id === id) || {};
+    const f = (id) => stamm().funktionen.find((x) => x.id === id) || {};
+    const rolle = w === ich ? "selbst" : "leitung";
+    const gelesenMap = {}, gegenseite = {};
+    for (const g of d.gelesen.filter((x) => x.profil_id === w && inZeit(x))) {
+      if (g.leser === ich) gelesenMap[g.datum] = g.gelesen_am;
+      if (rolle === "selbst" ? g.leser !== w : g.leser === w) gegenseite[g.datum] = g.gelesen_am;
+    }
+    return {
+      profil_id: w, rolle, darf_schreiben: true, heute: h,
+      nachrichten: d.nachrichten.filter((n) => n.profil_id === w && inZeit(n)).sort((a, b) => nachTyp(a.erstellt_am, b.erstellt_am) || nachTyp(a.id, b.id)).map((n) => nachrichtJson(d, n, ich)),
+      gelesen: gelesenMap, gegenseite_gelesen: gegenseite,
+      punkte: d.punkte.filter((k) => k.profil_id === w && inZeit(k)).sort((a, b) => nachTyp(a.gesetzt_am, b.gesetzt_am)).map(punktJson),
+      weitergaben: {
+        gegeben: d.weitergaben.filter((x) => x.von === w && inZeit(x)).map((x) => ({ id: x.id, thema_id: x.thema_id, titel: t(x.thema_id).titel, datum: x.datum,
+          an: x.an, an_name: vorname(x.an), notiz: x.notiz, status: x.status, verfallen: x.status === "angeboten" && x.datum < h })),
+        erhalten: d.weitergaben.filter((x) => x.an === w && x.status !== "zurueckgezogen" && inZeit(x)).map((x) => ({ id: x.id, thema_id: x.thema_id,
+          titel: t(x.thema_id).titel, position: t(x.thema_id).position, funktion_id: t(x.thema_id).funktion_id, funktion_name: f(t(x.thema_id).funktion_id).name,
+          datum: x.datum, von_name: vorname(x.von), notiz: x.notiz, status: x.status, verfallen: x.status === "angeboten" && x.datum < h })),
+      },
+    };
+  };
+  const schreiben = ({ profil = null, datum, thema = null, text, zitat = null, art = null, clientId, erledigt = false } = {}) => {
+    const w = wer(profil);
+    let a;
+    if (w !== ich) {
+      if (!leitung) refus("Keine Berechtigung — nur im eigenen Tagesbericht", "42501");
+      a = "rueckmeldung";
+    } else {
+      a = art || "antwort";
+      if (!["antwort", "stellungnahme"].includes(a)) refus("Art ungültig (Antwort oder Stellungnahme)", "22023");
+    }
+    kennung(clientId);
+    const schon = d.nachrichten.find((n) => n.von === ich && n.client_id === clientId);
+    if (schon) return nachrichtJson(d, schon, ich);
+    const h = heuteJetzt();
+    if (!istDatum(datum) || datum < START || datum > berlinTagPlus(h, a === "rueckmeldung" ? 0 : DIALOG_VORAUS_TAGE)) refus("Rückmeldung nur zu einem vergangenen oder heutigen Tag", "22023");
+    const t = String(text == null ? "" : text).trim();
+    if (!t || t.length > DIALOG_TEXT_MAX) refus("Text: 1 bis 2000 Zeichen", "22023");
+    if (zitat != null && !ZITAT.includes(zitat)) refus("Bezug ungültig (Erledigt, Geplant oder Zielbezug)", "22023");
+    if (thema != null && !imBericht(w, datum, thema)) refus("Diese Aufgabe gehört an diesem Tag nicht zum Bericht", "22023");
+    const n = { id: did(1000 + d.nachrichten.length), profil_id: w, datum, thema_id: thema, von: ich, art: a, text: t, zitat_feld: zitat, client_id: clientId,
+      erstellt_am: new Date().toISOString(), korrekturen: [], zurueckgezogen_am: null };
+    d.nachrichten.push(n);
+    if (a === "rueckmeldung" && erledigt) {
+      for (const k of d.punkte) if (k.profil_id === w && k.datum === datum && (k.thema_id ?? null) === (thema ?? null) && offenP(k)) { k.erledigt_am = n.erstellt_am; k.erledigt_von = ich; }
+    }
+    return nachrichtJson(d, n, ich);
+  };
+  const eigeneNachricht = (id) => {
+    const n = d.nachrichten.find((x) => x.id === id);
+    if (!n) refus("Nachricht unbekannt", "22023");
+    if (n.von !== ich) refus("Keine Berechtigung — nur wer sie geschrieben hat", "42501");
+    return n;
+  };
+  const neuePunktId = () => did(2000 + d.punkte.length);
+  return Object.freeze({
+    ich,
+    lesen: (args) => tor(() => lesen(args)),
+    schreiben: (args) => tor(() => schreiben(args)),
+    korrigieren: ({ id, text } = {}) => tor(() => {
+      const n = eigeneNachricht(id);
+      if (n.zurueckgezogen_am) refus("Schon zurückgenommen", "22023");
+      const t = String(text == null ? "" : text).trim();
+      if (!t || t.length > DIALOG_TEXT_MAX) refus("Text: 1 bis 2000 Zeichen", "22023");
+      if (t === n.text) return nachrichtJson(d, n, ich);
+      if (Date.now() > Date.parse(n.erstellt_am) + DIALOG_KORREKTUR_MIN * 60_000) refus("Nur in den ersten 15 Minuten korrigierbar — danach zurücknehmen", "22023");
+      n.text = t;
+      n.korrekturen.push({ am: new Date().toISOString(), art: "geaendert" });
+      return nachrichtJson(d, n, ich);
+    }),
+    zuruecknehmen: ({ id } = {}) => tor(() => {
+      const n = eigeneNachricht(id);
+      if (!n.zurueckgezogen_am) n.zurueckgezogen_am = new Date().toISOString();
+      return nachrichtJson(d, n, ich);
+    }),
+    gelesen: ({ profil = null, datum } = {}) => tor(() => {
+      const w = wer(profil);
+      if (w !== ich && !leitung) refus("Keine Berechtigung — nur den eigenen Tagesbericht", "42501");
+      if (!istDatum(datum) || datum < START || datum > berlinTagPlus(heuteJetzt(), DIALOG_VORAUS_TAGE)) refus("Datum ungültig", "22023");
+      const g = d.gelesen.find((x) => x.leser === ich && x.profil_id === w && x.datum === datum);
+      if (g) g.gelesen_am = new Date().toISOString(); else d.gelesen.push({ leser: ich, profil_id: w, datum, gelesen_am: new Date().toISOString() });
+      return { gemerkt: true };
+    }),
+    punktSetzen: ({ datum, thema = null, dringend = false, text = null, clientId } = {}) => tor(() => {
+      kennung(clientId);
+      const schon = d.punkte.find((k) => k.profil_id === ich && k.client_id === clientId);
+      if (schon) return { id: schon.id, datum: schon.datum, thema_id: schon.thema_id, dringend: schon.dringend, status: punktJson(schon).status };
+      const h = heuteJetzt();
+      if (!istDatum(datum) || datum < berlinTagPlus(h, -DIALOG_PUNKT_ZURUECK_TAGE) || datum > berlinTagPlus(h, DIALOG_VORAUS_TAGE)) refus("Datum: höchstens 30 Tage zurück und 14 Tage voraus", "22023");
+      if (thema != null && !imBericht(ich, datum, thema)) refus("Diese Aufgabe gehört an diesem Tag nicht zum Bericht", "22023");
+      const t = leerAlsNull(text);
+      if (t && t.length > DIALOG_NOTIZ_MAX) refus("Worum geht's? höchstens 280 Zeichen", "22023");
+      if (d.punkte.some((k) => k.profil_id === ich && k.datum === datum && (k.thema_id ?? null) === (thema ?? null) && offenP(k))) refus("Hier ist schon ein Punkt für die GF offen", "22023");
+      if (d.punkte.filter((k) => k.profil_id === ich && offenP(k)).length >= DIALOG_PUNKTE_MAX) refus("Zu viele offene Punkte — bitte bündeln", "22023");
+      const k = { id: neuePunktId(), profil_id: ich, datum, thema_id: thema, dringend: !!dringend, client_id: clientId, gesetzt_am: new Date().toISOString(),
+        erledigt_am: null, erledigt_von: null, ohne_antwort: false, zurueckgezogen_am: null };
+      d.punkte.push(k);
+      if (t) d.nachrichten.push({ id: did(1000 + d.nachrichten.length), profil_id: ich, datum, thema_id: thema, von: ich, art: "anliegen", text: t, zitat_feld: null,
+        client_id: "punkt:" + k.id, erstellt_am: k.gesetzt_am, korrekturen: [], zurueckgezogen_am: null });
+      return { id: k.id, datum, thema_id: thema, dringend: k.dringend, status: "offen" };
+    }),
+    punktZurueckziehen: ({ id } = {}) => tor(() => {
+      const k = d.punkte.find((x) => x.id === id);
+      if (!k) refus("Punkt unbekannt", "22023");
+      if (k.profil_id !== ich) refus("Keine Berechtigung — nur der eigene Punkt", "42501");
+      if (k.erledigt_am) refus("Punkt ist schon erledigt", "22023");
+      if (!k.zurueckgezogen_am) k.zurueckgezogen_am = new Date().toISOString();
+      return { id: k.id, status: "zurueckgezogen" };
+    }),
+    punktErledigen: ({ id, ohneAntwort = true } = {}) => tor(() => {
+      if (!leitung) refus("Keine Berechtigung — Punkte schließt die Geschäftsführung", "42501");
+      const k = d.punkte.find((x) => x.id === id);
+      if (!k) refus("Punkt unbekannt", "22023");
+      if (k.zurueckgezogen_am) refus("Punkt wurde zurückgezogen", "22023");
+      if (!k.erledigt_am) { k.erledigt_am = new Date().toISOString(); k.erledigt_von = ich; k.ohne_antwort = !!ohneAntwort; }
+      return { id: k.id, status: "erledigt" };
+    }),
+    punkteOffen: () => tor(() => {
+      if (!leitung) refus("Keine Berechtigung — nur für die Leitung", "42501");
+      const punkte = d.punkte.filter(offenP)
+        .sort((a, b) => (b.dringend === true) - (a.dringend === true) || nachTyp(a.gesetzt_am, b.gesetzt_am) || nachTyp(a.id, b.id))
+        .map((k) => ({ id: k.id, profil_id: k.profil_id, name: vorname(k.profil_id), datum: k.datum, thema_id: k.thema_id,
+          titel: k.thema_id ? titel(k.thema_id) : null, dringend: k.dringend, gesetzt_am: k.gesetzt_am,
+          anliegen: (d.nachrichten.find((n) => n.client_id === "punkt:" + k.id && !n.zurueckgezogen_am) || { text: null }).text }));
+      return { heute: heuteJetzt(), darf_schliessen: true, punkte };
+    }),
+    weitergabeAnbieten: ({ thema, datum, an, notiz = null, clientId } = {}) => tor(() => {
+      kennung(clientId);
+      const schon = d.weitergaben.find((x) => x.von === ich && x.client_id === clientId);
+      if (schon) return { id: schon.id, status: schon.status };
+      const h = heuteJetzt();
+      if (!thema || !istDatum(datum) || datum < h || datum > berlinTagPlus(h, DIALOG_VORAUS_TAGE)) refus("Weitergeben: heute oder bis 14 Tage im Voraus", "22023");
+      if (!an || an === ich) refus("Weitergeben: bitte eine andere Person wählen", "22023");
+      if (!aktivesKonto(an)) refus("Person unbekannt oder kein aktives Büro-Konto", "22023");
+      const s = stamm();
+      const eigen = themenAm(s, ich, datum);
+      if (!eigen.has(thema)) refus("Diese Aufgabe gehört an diesem Tag nicht zu deinen Funktionen", "42501");
+      if (d.weitergaben.some((x) => x.an === ich && x.thema_id === thema && x.datum === datum && x.status === "angenommen")) refus("Eine übernommene Aufgabe wird nicht weitergegeben", "22023");
+      if (themenAm(s, an, datum).has(thema)) refus("Person hat die Aufgabe schon", "22023");
+      const t = leerAlsNull(notiz);
+      if (t && t.length > DIALOG_NOTIZ_MAX) refus("Notiz: höchstens 280 Zeichen", "22023");
+      if (d.weitergaben.some((x) => x.thema_id === thema && x.datum === datum && x.von === ich && ["angeboten", "angenommen"].includes(x.status))) refus("Diese Aufgabe ist für den Tag schon weitergegeben", "22023");
+      const w = { id: did(3000 + d.weitergaben.length), thema_id: thema, datum, von: ich, an, notiz: t, status: "angeboten", client_id: clientId,
+        erstellt_am: new Date().toISOString(), entschieden_am: null };
+      d.weitergaben.push(w);
+      return { id: w.id, status: w.status };
+    }),
+    weitergabeEntscheiden: ({ id, ja } = {}) => tor(() => {
+      if (ja !== true && ja !== false) refus("Bitte annehmen oder ablehnen", "22023");
+      const w = d.weitergaben.find((x) => x.id === id);
+      if (!w) refus("Angebot unbekannt", "22023");
+      if (w.an !== ich) refus("Keine Berechtigung — nur wer das Angebot bekommen hat", "42501");
+      const ziel = ja ? "angenommen" : "abgelehnt";
+      if (w.status === ziel) return { id: w.id, status: w.status };
+      if (w.status !== "angeboten") refus("Das Angebot ist nicht mehr offen", "22023");
+      if (w.datum < heuteJetzt()) refus("Das Angebot ist verfallen", "22023");
+      if (ja && themenAm(stamm(), ich, w.datum).has(w.thema_id)) refus("Du hast die Aufgabe an dem Tag schon", "22023");
+      w.status = ziel; w.entschieden_am = new Date().toISOString();
+      return { id: w.id, status: ziel };
+    }),
+    weitergabeZurueckziehen: ({ id } = {}) => tor(() => {
+      const w = d.weitergaben.find((x) => x.id === id);
+      if (!w) refus("Angebot unbekannt", "22023");
+      if (w.von !== ich) refus("Keine Berechtigung — nur wer die Aufgabe weitergegeben hat", "42501");
+      if (w.status === "zurueckgezogen") return { id: w.id, status: w.status };
+      if (w.status !== "angeboten") refus("Nur ein offenes Angebot lässt sich zurückziehen", "22023");
+      w.status = "zurueckgezogen"; w.entschieden_am = new Date().toISOString();
+      return { id: w.id, status: "zurueckgezogen" };
+    }),
+    /** Les collègues proposés pour « Weitergeben » (comptes bureau actifs, sans soi). */
+    kollegen: () => DEMO_KONTEN.filter((k) => k.aktiv && k.profil_id !== ich).map((k) => ({ id: k.profil_id, email: k.email, name: k.name })),
+    /** Les tâches acceptées d'un collègue (le miroir de la branche Weitergabe de themen_am). */
+    _angenommen: (profil, datum) => d.weitergaben.filter((x) => x.an === profil && x.datum === datum && x.status === "angenommen").map((x) => x.thema_id),
+    /** Bancs : l'état brut (copie). */
+    _stand: () => kopie(d),
+  });
+}
+
+let dialogSpeicher = null;
+/** Le magasin de démo du dialogue de l'onglet (créé au premier appel). */
+export function demoDialog() {
+  if (!dialogSpeicher) dialogSpeicher = demoDialogErstellen();
+  return dialogSpeicher;
+}
+/** Bancs : repartir du magasin d'origine du dialogue. */
+export function _demoDialogZuruecksetzen() { dialogSpeicher = null; }
+
+/** themenAm (démo) : + les tâches acceptées d'un collègue ce jour-là, SOUS la clé tagesbericht:dialog (miroir de la
+ *  branche Weitergabe de tagesbericht_themen_am). Clé AUS, ou aucun magasin de dialogue encore créé : l'ensemble tel quel. */
+function demoMitWeitergaben(menge, profil, datum) {
+  if (!dialogSpeicher || !demoDialogAn()) return menge;
+  for (const id of dialogSpeicher._angenommen(profil, datum)) menge.add(id);
+  return menge;
 }

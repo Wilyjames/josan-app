@@ -34,6 +34,7 @@
 //   · ajoutées après le contrat (demandes A4/A6) : tb-filter-liste, tb-hinweis--zukunft.
 //   · tb-kw-fortschritt : un <progress> ou un bloc dont l'enfant porte la largeur.
 //   · tb-reiter : la rangée d'onglets (boutons enfants) ; l'actif porte tb-reiter-aktiv.
+//   · B (dialogue, clé tagesbericht:dialog) : tb-dialog*, tb-funktion--weitergabe (§22, posée avant les §18, 21, 19 et la §17 qui reste la dernière) ;
 //   · A11 (champ d'écriture) : tb-schreib*, tb-werkzeugleiste, tb-marker-<gelb|gruen|blau|rosa> (§16) ;
 //     la feuille « Groß schreiben » est un <dialog> ouvert par showModal() : la couche haute du
 //     navigateur la pose au-dessus de tout, sans position fixe ni z-index ici. button.tb-hinweis : 44 px.
@@ -464,6 +465,35 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-modul,.tb-modul *,.tb-modul *::after{transition:none;animation:none}
   .tb-schreib-blatt,.tb-schreib-blatt *{transition:none;animation:none}
   .tb-gespeichert{animation:none}
+}
+
+/* — 22 · Le dialogue (étape B, clé tagesbericht:dialog) : fils sous le jour et sous chaque tâche, « Braucht GF », Weitergabe, « Offene Punkte » — */
+.tb-funktion--weitergabe{border-style:dashed;border-inline-start-style:solid;background:color-mix(in oklab,var(--st-ok) 4%,var(--flaeche))}
+.tb-dialog{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-2) 0 0;box-sizing:border-box;border-top:1px dashed var(--linie)}
+.tb-dialog--tag{padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche)}
+.tb-dialog-titel{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-dialog-kopf,.tb-dialog-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-dialog-kopf>:is(.tb-knopf,.tb-knopf-prim),.tb-dialog-aktionen>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-dialog-faden,.tb-dialog-form,.tb-dialog-wg{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-dialog-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-dialog-nachricht,.tb-dialog-punkt{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+.tb-dialog-nachricht--leitung{border-inline-start-color:var(--akzent-tx)}
+.tb-dialog-nachricht--eigen{background:var(--flaeche)}
+.tb-dialog-nachricht--zurueck{border-style:dashed;border-inline-start-style:solid}
+.tb-dialog-nachricht--zurueck .tb-dialog-text{color:var(--tx-muted);font-style:italic}
+.tb-dialog-punkt--dringend{border-inline-start-color:var(--st-gefahr)}
+.tb-dialog-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);overflow-wrap:break-word}
+.tb-dialog-meta>strong{color:var(--tinte);font-weight:650}
+.tb-dialog-text{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte);overflow-wrap:break-word;white-space:pre-wrap}
+.tb-dialog-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte);cursor:pointer}
+.tb-dialog-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent-tx)}
+.tb-dialog-marke{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:600;line-height:1.5;overflow-wrap:break-word}
+.tb-dialog-marke--offen{border-color:color-mix(in oklab,var(--st-warn) 45%,var(--flaeche));background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche))}
+.tb-dialog-marke--dringend{border-color:color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche));background:color-mix(in oklab,var(--st-gefahr) 10%,var(--flaeche))}
+.tb-dialog-punkte{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+@media(max-width:640px){
+  .tb-dialog--tag{padding:var(--sp-3)}
+  .tb-dialog-aktionen>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
 /* — 18 · Datenschutz (A+2, fiche TB.2 FICHE 2) : la carte Art. 13, « Meine Daten », « Schwärzen » (posée AVANT 17, que A12 garde la dernière) — */

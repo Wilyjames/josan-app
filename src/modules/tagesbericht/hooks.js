@@ -249,3 +249,67 @@ export function useLernen(von, bis, { an = true } = {}) {
     annehmen, ablehnen, laeuft: mAn.isPending || mAb.isPending,
   };
 }
+
+// ============================================================
+//  B · DIALOG (étape B, clé tagesbericht:dialog). Mêmes règles que plus haut : le client de l'app NOMMÉ, un refus
+//  devient `{ fehler, code }`, rien ne lève.
+//    useDialog(profil, von, bis, { an })  → { dialog, laedt, fehler, neuLaden }   (an = false : aucune requête)
+//    usePunkteOffen({ an })               → { offen, laedt, fehler, neuLaden }     (leitung)
+//    useDialogAktion()                    → { ausfuehren(name, args), laeuft }     (rend la donnée ou { fehler, code })
+//  Après une action acceptée (ou refusée : l'état a pu changer ailleurs), le dialogue, les points ouverts ET les
+//  rapports sont relus (une Weitergabe acceptée change les tâches du jour).
+// ============================================================
+import { dialogRepository } from "./dialogRepository.js";
+
+export const dialogSchluessel = (profil, von, bis) => ["tagesbericht", "dialog", profil || "ich", von || "", bis || ""];
+export const punkteSchluessel = () => ["tagesbericht", "punkte"];
+const DIALOG_AKTIONEN = Object.freeze(["schreiben", "korrigieren", "zuruecknehmen", "gelesen", "punktSetzen", "punktZurueckziehen",
+  "punktErledigen", "weitergabeAnbieten", "weitergabeEntscheiden", "weitergabeZurueckziehen"]);
+
+/** Le dialogue d'un rapport sur la période. `an` faux (clé AUS) : la requête ne part pas. */
+export function useDialog(profil, von, bis, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: dialogSchluessel(profil, von, bis),
+    queryFn: lesenOderWerfen(() => dialogRepository.lesen({ profil: profil || null, von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { dialog: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Les points « Braucht GF » ouverts (leitung). */
+export function usePunkteOffen({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: punkteSchluessel(),
+    queryFn: lesenOderWerfen(() => dialogRepository.punkteOffen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  return { offen: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Relire le dialogue, les points et les rapports. */
+export function dialogNeuLaden(client = queryClient) {
+  const warn = (e) => console.warn("[tagesbericht] Auffrischung", e);
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }),
+    client.invalidateQueries({ queryKey: punkteSchluessel() }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
+  ]).then(() => {}, warn);
+}
+
+/** Une action du dialogue par son nom (méthode de dialogRepository). « gelesen » ne relit que le dialogue. */
+export function useDialogAktion() {
+  const m = useMutation({
+    mutationFn: ({ name, args }) => {
+      if (!DIALOG_AKTIONEN.includes(name)) return Promise.resolve({ fehler: "Aktion unbekannt", code: "22023" });
+      return dialogRepository[name](args || {});
+    },
+    onSettled: (_r, _e, v) => (v && v.name === "gelesen"
+      ? queryClient.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }).then(() => {}, () => {})
+      : dialogNeuLaden()),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const ausfuehren = useCallback((name, args) => mutateAsync({ name, args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { ausfuehren, laeuft: m.isPending };
+}

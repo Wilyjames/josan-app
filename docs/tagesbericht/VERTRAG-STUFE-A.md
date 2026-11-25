@@ -176,6 +176,42 @@ puis écrit la décision — tout ou rien. Refus : 42501 (clé, compte, pas GF p
 höchstens 90 Tage im Voraus », « Grund ist Pflicht (3 bis 300 Zeichen) ». Aucune écriture dans `event_log` ni
 `app_state` (hors ce que l'op `thema` fait déjà). Écran : onglet « Vorschläge » de « Tagesberichte · Team » (§21).
 
+### 2 quater bis. B · Dialog (`20261125220000_tagesbericht_dialog.sql`, clé `tagesbericht:dialog`)
+
+Clé PROPRE, lue EN PLUS de `tagesbericht:modul` (`tagesbericht_dialog_konto()` = `tagesbericht_konto()` puis la clé ; l'une absente : 42501). La GF = `sonder.vollzugriff` **sans** Administrator (`rollen_von`) : elle seule écrit une Rückmeldung, clôt un point, reçoit « Braucht GF ». L'Administrator lit (`rolle: "admin"`, `darf_schreiben: false`), n'écrit rien, ne marque rien lu. Aucun droit neuf. Jamais `state:dispomsgs`, jamais `app_state` ni `event_log`.
+
+| RPC (authenticated) | Qui | Rend |
+|---|---|---|
+| `tagesbericht_dialog_lesen(p_profil uuid, p_von date, p_bis date)` (≤ 62 j) | soi ; leitung pour un autre | Dialog (ci-dessous) |
+| `tagesbericht_rueckmeldung_schreiben(p_profil, p_datum, p_thema, p_text, p_zitat_feld, p_art, p_client_id, p_erledigt)` | GF dans le rapport d'un autre (`rueckmeldung`, jour ≤ heute ; `p_erledigt` clôt le point du fil) ; soi (`antwort` \| `stellungnahme`, jour ≤ heute + 14) | Nachricht |
+| `tagesbericht_rueckmeldung_korrigieren(p_id, p_text)` | l'auteur, 15 minutes | Nachricht |
+| `tagesbericht_rueckmeldung_zuruecknehmen(p_id)` | l'auteur | Nachricht (`text: null`, `zurueckgezogen: true`) |
+| `tagesbericht_faden_gelesen(p_profil, p_datum)` | soi ; la GF ; l'Admin : `{ gemerkt: false }`, rien écrit | `{ gemerkt }` |
+| `tagesbericht_gf_punkt_setzen(p_datum, p_thema, p_dringend, p_text, p_client_id)` | soi (−30 … +14 j ; ≤ 1 ouvert par fil, ≤ 10 par personne ; texte ≤ 280 = premier message `anliegen`) | `{ id, datum, thema_id, dringend, status }` |
+| `tagesbericht_gf_punkt_zurueckziehen(p_id)` | soi, point ouvert | `{ id, status }` |
+| `tagesbericht_gf_punkt_erledigen(p_id, p_ohne_antwort)` | la GF | `{ id, status }` |
+| `tagesbericht_gf_punkte_offen()` | leitung (GF et Admin) | `{ heute, darf_schliessen, punkte:[{ id, profil_id, name, datum, thema_id, titel, dringend, gesetzt_am, anliegen }] }` (Dringend d'abord) |
+| `tagesbericht_weitergabe_anbieten(p_thema, p_datum, p_an, p_notiz, p_client_id)` | soi : une tâche de SES fonctions (pas une reçue), heute … +14, à un compte bureau actif qui ne l'a pas | `{ id, status }` |
+| `tagesbericht_weitergabe_entscheiden(p_id, p_ja)` | le collègue, jusqu'au jour même | `{ id, status }` |
+| `tagesbericht_weitergabe_zurueckziehen(p_id)` | le donneur, offre ouverte | `{ id, status }` |
+
+Rejeu : un `p_client_id` (8–80 `[A-Za-z0-9_:.-]`) déjà écrit par le même auteur rend la ligne telle quelle. Erreurs : 42501 (droit, clé), 22023 (message allemand à montrer).
+
+```
+Dialog = { profil_id, rolle: "selbst"|"leitung"|"admin", darf_schreiben, heute,
+  nachrichten: [{ id, datum, thema_id|null, art: "rueckmeldung"|"antwort"|"stellungnahme"|"anliegen", von_name, eigen,
+                  text|null, zitat_feld|null, erstellt_am, korrigiert, zurueckgezogen, korrigierbar_bis }],
+  gelesen: { "YYYY-MM-DD": ts }, gegenseite_gelesen: { "YYYY-MM-DD": ts },
+  punkte: [{ id, datum, thema_id|null, dringend, gesetzt_am, status: "offen"|"erledigt"|"zurueckgezogen", erledigt_am, ohne_antwort }],
+  weitergaben: { gegeben:  [{ id, thema_id, titel, datum, an, an_name, notiz, status, verfallen }],
+                 erhalten: [{ id, thema_id, titel, position, funktion_id, funktion_name, datum, von_name, notiz, status, verfallen }] } }
+```
+`erhalten` ne porte JAMAIS le texte ni le statut du donneur ; aucune réponse du dialogue ne porte un statut de jour. `tagesbericht_themen_am` gagne, sous la clé, la branche `art = 'weitergabe'` (Weitergabe acceptée ce jour-là) : le collègue écrit la tâche dans SON rapport par `tagesbericht_tag_schreiben` ; le client la montre par `weitergabeBloecke` (logic.js, section B), bloc `tb-funktion--weitergabe`.
+
+Cloches (RPC existante `notification_upsert`, posées par le serveur ; `quelle_id` stable ; non lue = mise à jour sans push ; absent du jour = sans push ; jamais pour soi, jamais à l'Admin ni au Teamleiter ; retirées quand le fait est réglé ; titre et texte sans contenu du rapport ni statut) : `tb:rm:<profil>:<jour>:konto:<profil>` (`tagesbericht_rueckmeldung`, wichtig), `tb:aw:<profil>:<jour>:konto:<gf>` (`tagesbericht_antwort`, info), `tb:gf:<aujourd'hui>:konto:<gf>` (`tagesbericht_braucht_gf`, wichtig, la 1re du jour sonne), `tb:gfd:<punkt>:konto:<gf>` (`tagesbericht_braucht_gf`, kritisch), `tb:wg:<id>:konto:<an>` (`tagesbericht_weitergabe`, wichtig), `tb:wgd:<id>:konto:<von>` (`tagesbericht_weitergabe_entschieden`, info, silencieuse). Les actions de ces types dans la cloche : `docs/tagesbericht/B4-APP-PATCH.md`.
+
+Client : `schalter.js` `tagesberichtDialogAn()` ; `dialogRepository.js` `dialogRepository` (fichier à part : la liste des RPC de repository.js est close au banc) ; `hooks.js` `useDialog`, `usePunkteOffen`, `useDialogAktion` ; `logic.js` section B ; `demo.js` section B. Écrans : `DialogTagRahmen` (MeinTagesbericht, onglet Tag, À LA PLACE de TagEditor sous la clé), `DialogFaden`, `DialogGesten` (`BrauchtGf`, `Weitergeben`), `OffenePunkte` (TagesberichteTeam, au-dessus du cockpit). AUS : aucun de ces écrans ne se monte.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -223,6 +259,10 @@ tb-geplant-punkt tb-geplant-text tb-geplant-aktion tb-thema--zu tb-thema-vorscha
 tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwuerfe   (F1 : saisie éclair, §19 ; la seule barre collante du module)
 tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
 tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
+tb-dialog tb-dialog--tag tb-dialog-titel tb-dialog-kopf tb-dialog-aktionen tb-dialog-faden tb-dialog-form tb-dialog-wg
+tb-dialog-liste tb-dialog-nachricht tb-dialog-nachricht--leitung tb-dialog-nachricht--eigen tb-dialog-nachricht--zurueck
+tb-dialog-punkt tb-dialog-punkt--dringend tb-dialog-meta tb-dialog-text tb-dialog-check tb-dialog-marke tb-dialog-marke--offen
+tb-dialog-marke--dringend tb-dialog-punkte tb-funktion--weitergabe   (B : le dialogue, §2 quater bis ; feuille §22, avant les §18, 21, 19 et la §17)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
