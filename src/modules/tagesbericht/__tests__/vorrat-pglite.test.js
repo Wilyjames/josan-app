@@ -97,8 +97,13 @@ const signale = () => q("select typ, funktion_id, thema_id, aktiv from public.ta
 const sig = (typ, funktion_id = "tank", thema_id = T.tank, extra = {}) => ({ art: "signal", typ, funktion_id, thema_id, ...extra });
 const RECHTE = "select permission, rolle::text r from public.role_permissions order by 1, 2";
 const schl = (x) => x.permission + "|" + x.r;
+// G3 (20261125230000, jouée après C au ⓪) sème SON droit nommé sonder.tagesbericht_lernen_entscheiden (k97p M3 8a7d200972) :
+// C, elle, n'ajoute ni ne retire aucun droit — on compare donc à « avant + les deux lignes de G3 », rien d'autre.
+const G3_SAAT = ["sonder.tagesbericht_lernen_entscheiden|administrator", "sonder.tagesbericht_lernen_entscheiden|geschaeftsfuehrung"];
+const rechteErwartet = () => [...rechteVorher.map(schl), ...G3_SAAT].sort();
 const zaehler = async () => ({
-  event_log: (await eins("select count(*)::int n from public.event_log where tabelle is distinct from 'app_config'")).n,
+  // hors la trace d'audit du semis de G3 (trg_99_audit de role_permissions) : C n'écrit rien dans event_log
+  event_log: (await eins("select count(*)::int n from public.event_log where tabelle is distinct from 'app_config' and coalesce(payload->>'permission', payload->>'recht', '') <> 'sonder.tagesbericht_lernen_entscheiden'")).n,
   app_state: (await eins("select count(*)::int n from public.app_state")).n,
 });
 const ALLE_REGELN = [...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel);
@@ -450,7 +455,7 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     }
     expect(await eins(`select c.relrowsecurity rls, (select count(*)::int from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname) pol
       from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname = 'tagesbericht_signale'`)).toEqual({ rls: true, pol: 0 });
-    expect((await q(RECHTE)).map(schl).sort(), "aucun droit neuf ni retiré").toEqual(rechteVorher.map(schl).sort());
+    expect((await q(RECHTE)).map(schl).sort(), "aucun droit neuf ni retiré (hors le droit semé par G3)").toEqual(rechteErwartet());
     expect(await zaehler(), "rien dans event_log ni app_state").toEqual(zaehlerVorher);
   });
 
@@ -499,7 +504,7 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
     await spielen(db, MIG);
     expect(await vorratLesen("bea")).toEqual(lesenVorher);
-    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
+    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteErwartet());
   });
 
   it("⑪ (wortlaut-532 ⑪, règle 20261021225500) : après D1 et C, aucune fonction de public ne contient 40001 ; les 7 de C non plus", async () => {
