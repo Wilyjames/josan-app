@@ -55,6 +55,8 @@ import { tagMonat } from "../schnell.js";
 // D3 · la Vertretung, SEULEMENT sous la clé tagesbericht:vertretung (AUS : rien de monté, l'écran d'hier)
 import MeineVertretung from "./MeineVertretung.jsx";
 import { tagesberichtVertretungAn } from "../schalter.js";
+import DialogTagRahmen from "./DialogTagRahmen.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
 const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
@@ -75,6 +77,11 @@ const BEREICHE = Object.freeze([
 const zwei = (n) => String(n).padStart(2, "0");
 const teile = (iso) => String(iso).split("-").map(Number);
 const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
+
+/** B · Dialog : la clé tagesbericht:dialog (avec le module) ; illisible = AUS (l'onglet Tag d'hier). */
+function dialogAn() {
+  try { return tagesberichtDialogAn() === true; } catch { return false; }
+}
 
 /** La bande du Ressort porte-t-elle les onglets de cette vue ? Illisible = non (repli). */
 function bandTraegt() {
@@ -234,10 +241,17 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   else if (ansicht === "kw")
     inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
   else {
-    inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
-      onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
-      {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-      {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+    if (dialogAn())
+      // B · Dialog (clé tagesbericht:dialog) : le même éditeur, avec le fil, « Braucht GF » et « Weitergeben »
+      inhalt = <DialogTagRahmen profil={profil} bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} heute={heute}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+    else
+      inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
     // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
     if (!nurLesen && vertretungAn())
       inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} />}{inhalt}</>;
