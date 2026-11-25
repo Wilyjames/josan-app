@@ -1,7 +1,7 @@
 // ============================================================
 //  TAGESBERICHT · G1 — LES DEUX ÉCRANS EN COMPORTEMENT (moteur miniHooks, sans navigateur).
 //  ① le bloc « Aufträge » (personne) : rien sans Auftrag ; titre, fonction, Frist, état ; « Vertretung » sans raison ;
-//     « Übernehmen » aujourd'hui seulement → auftragQuittieren(id) ; refus · 40001 → le message, pas de « Erneut » ;
+//     « Übernehmen » aujourd'hui seulement → auftragQuittieren(id) ; refus · Schon übernommen (PT409 → KONFLIKT_CODE) → le message, pas de « Erneut » ;
 //     second temps manqué → « Erneut versuchen » ; un refus de lecture → le message ; texte brut.
 //  ② l'onglet de la leitung : refus nommés du formulaire AVANT tout envoi (titre, fonction, Abteilung, Frist) ;
 //     envoi → auftragSenden avec l'id frappé à l'ouverture ; refus du serveur → son message ; « Abteilung speichern » ;
@@ -9,6 +9,7 @@
 //  auftragDienst, hooks.js et JosanWahl sont des doubles. Données inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { KONFLIKT_CODE } from "../repository.js";
 
 const D = vi.hoisted(() => ({ laden: null, quittieren: null, senden: null, abteilung: null, stamm: null }));
 vi.mock("../auftragDienst.js", () => ({
@@ -87,8 +88,8 @@ describe("G1 · les écrans", async () => {
       const b = await rendern(<AuftraegeBlock datum="2026-11-24" heute={HEUTE} />, R);
       expect(finden(b, "type", "button").filter((n) => text(n) === "Übernehmen")).toEqual([]);
     });
-    it("refus · 40001 « Schon übernommen » → le message, aucun « Erneut versuchen »", async () => {
-      D.quittieren = vi.fn(async () => ({ fehler: "Schon übernommen", code: "40001", schritt: "server" }));
+    it("refus · « Schon übernommen » (PT409 au serveur, KONFLIKT_CODE au client) → le message, aucun « Erneut versuchen »", async () => {
+      D.quittieren = vi.fn(async () => ({ fehler: "Schon übernommen", code: KONFLIKT_CODE, schritt: "server" }));
       const e = <AuftraegeBlock datum={HEUTE} heute={HEUTE} />;
       let b = await rendern(e, R);
       knopf(karte(b, A2.id), "Übernehmen").props.onClick(); await ruhe();

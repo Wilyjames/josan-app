@@ -29,8 +29,8 @@
 //   ⑩ G3, Lernen (§21) : les classes tb-lernen-* sont au contrat §4 et déclarées ; texte, preuve et titres de fonction
 //     tiennent 4,5:1 clair ET sombre ; « Als Thema übernehmen », « Ablehnen », « Übernehmen », « Abbrechen » font 44 px
 //     (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §21 après 18, avant 19 et 17 (la dernière).
-//   ⑪ G1, Aufträge (§24) : les classes tb-auftrag* sont au contrat §4 et déclarées ; titre, méta, pastilles d'état et
-//     tuile tiennent 4,5:1 clair ET sombre ; les gestes font 44 px (375 et 1500 px) ; rien ne déborde ; §24 entre 15 et 18
+//   ⑪ G1, Aufträge (§26) : les classes tb-auftrag* sont au contrat §4 et déclarées ; titre, méta, pastilles d'état et
+//     tuile tiennent 4,5:1 clair ET sombre ; les gestes font 44 px (375 et 1500 px) ; rien ne déborde ; §26 entre 15 et 18
 //     (donc avant 21, 19 et 17, la dernière).
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
@@ -968,7 +968,7 @@ describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonc
   });
 });
 
-describe("⑪ G1 : Aufträge (§24, posée entre 15 et 18, donc avant 19 et 17) — le bloc du jour, l'onglet de la leitung, la tuile par fonction", () => {
+describe("⑪ G1 : Aufträge (§26, posée entre 15 et 18, donc avant 19 et 17) — le bloc du jour, l'onglet de la leitung, la tuile par fonction", () => {
   const AU = ["tb-auftrag", "tb-auftrag-kopf", "tb-auftrag-liste", "tb-auftrag-karte", "tb-auftrag-karte--vertretung", "tb-auftrag-titel",
     "tb-auftrag-meta", "tb-auftrag-zustand", "tb-auftrag-zustand--ueberfaellig", "tb-auftrag-zustand--ohne-quittung",
     "tb-auftrag-zustand--uebernommen", "tb-auftrag-aktion", "tb-auftrag-form", "tb-auftrag-frist", "tb-auftrag-uebersicht"];
@@ -980,8 +980,8 @@ describe("⑪ G1 : Aufträge (§24, posée entre 15 et 18, donc avant 19 et 17) 
     expect(KLASSEN.filter((k) => k.startsWith("tb-auftrag")).sort()).toEqual([...AU].sort());
     expect(AU.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
   });
-  it("la section 24 est posée après 15 et avant 18 (que ⑧ veut entre 15 et 17), donc avant 21, 19 et 17 ; 17 reste la dernière (banc ⑦)", () => {
-    const a = TAGESBERICHT_CSS.indexOf("/* — 24 ·");
+  it("la section 26 est posée après 15 et avant 18 (que ⑧ veut entre 15 et 17), donc avant 21, 19 et 17 ; 17 reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 26 ·");
     expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
@@ -1029,7 +1029,7 @@ describe("⑪ G1 : Aufträge (§24, posée entre 15 et 18, donc avant 19 et 17) 
     for (const k of [".tb-auftrag-kopf", ".tb-auftrag-meta", ".tb-auftrag-aktion", ".tb-auftrag-frist"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
     expect(wert(".tb-auftrag", "max-width")).toBe("100%");
     expect(wert(".tb-auftrag-zustand", "white-space")).toBe("nowrap");
-    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 24 ·"), TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 26 ·"), TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
   });
 });

@@ -7,7 +7,7 @@
 //   ④ l'état (serveur + todo) et la tuile : par fonction, jamais par personne
 //   ⑤ STUB D traegerAm : titulaire, titulaire absent → remplaçant, fonction partagée, personne, archivée, inactif
 //   ⑥ le geste (auftragDienst) : senden = RPC puis todo du même id ; rejeu sans double ; refus serveur = rien
-//     d'écrit ; todo manqué = schritt "aufgabe" ; quittieren = RPC puis patch ; 40001 = rien d'écrit ; laden joint
+//     d'écrit ; todo manqué = schritt "aufgabe" ; quittieren = RPC puis patch ; PT409 (« Schon übernommen ») → KONFLIKT_CODE, rien d'écrit ; laden joint
 //   ⑦ la clé : tagesberichtAuftragAn seulement avec tagesbericht:modul ET tagesbericht:auftrag
 //   ⑧ aucune paie, aucun lien vers state:ketten ni vers une donnée Lohn dans les sources de G1
 //  Données inventées, rôles seulement.
@@ -26,7 +26,7 @@ import {
 } from "../auftrag.js";
 import { traegerAm } from "../traegerAm.js";
 import { _bancKoordSetzen, auftraegeLaden, auftragQuittieren, auftragSenden } from "../auftragDienst.js";
-import { _bancClientSetzen } from "../repository.js";
+import { _bancClientSetzen, KONFLIKT_CODE } from "../repository.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { AUFTRAG_SCHALTER, tagesberichtAuftragAn } from "../schalter.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
@@ -213,12 +213,21 @@ describe("⑥ le geste en deux temps (auftragDienst)", () => {
     await auftragQuittieren({ id: ID });
     expect(gespeichert, "rejeu : rien de plus").toHaveLength(1);
   });
-  it("refus · 40001 « Schon übernommen » → tel quel, AUCUN todo écrit", async () => {
+  it("refus · Schon übernommen → PT409 du serveur, rendu KONFLIKT_CODE avec son message, AUCUN todo écrit", async () => {
     todos = [{ id: ID, titel: "Belege", status: "offen" }];
-    antwort(() => ({ data: null, error: { code: "40001", message: "Schon übernommen" } }));
+    antwort(() => ({ data: null, error: { code: "PT409", message: "Schon übernommen" } }));
     const r = await auftragQuittieren({ id: ID });
-    expect(r).toMatchObject({ fehler: "Schon übernommen", code: "40001", schritt: "server" });
+    expect(r).toMatchObject({ fehler: "Schon übernommen", code: KONFLIKT_CODE, schritt: "server" });
     expect(gespeichert).toEqual([]);
+  });
+  it("le mappage de la base (FIX6, fehlerAus) : PT409 → KONFLIKT_CODE sur chaque RPC G1 ; les autres codes passent tels quels", async () => {
+    antwort(() => ({ data: null, error: { code: "PT409", message: "Ein anderes Gerät war schneller — bitte neu laden" } }));
+    const a = await auftragSenden({ id: ID, titel: "Belege", funktion: "tank", frist: "2026-11-26T12:00:00.000Z" });
+    expect(a).toMatchObject({ code: KONFLIKT_CODE, fehler: "Ein anderes Gerät war schneller — bitte neu laden" });
+    antwort(() => ({ data: null, error: { code: "42501", message: "Keine Berechtigung" } }));
+    expect(await auftragQuittieren({ id: ID })).toMatchObject({ code: "42501" });
+    const src = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/auftragDienst.js"), "utf8");
+    expect(src, "le geste G1 ne nomme jamais 40001").not.toMatch(/40001/);
   });
   it("refus · todo introuvable après la quittance → schritt aufgabe", async () => {
     antwort(() => ({ data: AUFTRAG, error: null }));

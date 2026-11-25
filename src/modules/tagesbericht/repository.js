@@ -52,7 +52,9 @@
 //    · auftragAbteilungSetzen({ funktion, rolle })  → { funktion_id, rolle } (leitung)
 //    · auftragAnlegen({ id, funktion, frist })        → Auftrag (leitung ; porte e18_01 non scharf → 42501)
 //    · auftraegeLesen({ datum })                      → { datum, quittung_stunden, auftraege, abteilungen? }
-//    · auftragUebernehmen({ id })                     → Auftrag (40001 « Schon übernommen » tel quel)
+//    · auftragUebernehmen({ id })                     → Auftrag (PT409 « Schon übernommen » → KONFLIKT_CODE)
+//  Conflit : le serveur G1 lève PT409 (HTTP 409, jamais rejoué ; règle 20261021225500) ; le mappage PT409 → KONFLIKT_CODE
+//  (message du serveur gardé) est celui de FIX6 dans fehlerAus — aucun mappage local à G1.
 //    · auftragAuskunft()                              → { quittungen } (Art. 15, toujours soi)
 //  DÉMO : aucune requête ; la lecture rend une liste vide, une écriture un refus lisible (auftragDemo.js).
 // ============================================================
