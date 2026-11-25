@@ -714,6 +714,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-vorschlag-text{flex:1 1 14rem;min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
 .tb-vorschlag-ziel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
 .tb-vorschlag-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-vorschlag-aktion>.tb-hinweis{flex:1 0 100%}
 .tb-herkunft{display:inline-flex;align-items:center;margin-inline-start:var(--sp-2);padding:0 8px;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font-size:var(--fs-xs);font-weight:600;line-height:1.5;vertical-align:middle}
 @media(max-width:639.98px){
   .tb-vorschlag{padding:var(--sp-3)}

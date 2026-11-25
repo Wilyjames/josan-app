@@ -192,6 +192,22 @@ describe("⑤ clé AN", () => {
     expect(m).toContain("nicht bestätigt");
     expect(m).not.toContain("Protokoll bestätigen");
   });
+  it("TB-3 · « Stellungnahme senden » fermé dit pourquoi au doigt : ligne tb-hinweis visible (texte du title, motif du serveur), aria-describedby", () => {
+    Z.karte = AN;
+    queryClient.setQueryData(zgSchluessel(null), { heute: HEUTE, profil_id: P.anna, darf_planen: false,
+      gespraeche: [gespraech({ status: "gefuehrt", gefuehrt_am: "2026-11-20", frist_bis: "2026-12-04", protokoll: PROT, version: 6 })] });
+    const m = html(createElement(MeinZielgespraech, { heute: HEUTE, profilId: P.anna, offenStart: true }));
+    const MOTIV = "Stellungnahme: Text (1 bis 2000 Zeichen)";
+    expect(MIG, "le motif vient du serveur, rien d'inventé").toContain("Eingabe ungültig — " + MOTIV);
+    const knopf = (m.match(/<button[^>]*>Stellungnahme senden<\/button>/) || [""])[0];
+    expect(knopf).toMatch(/disabled=""/);
+    expect(knopf).toContain('title="' + MOTIV + '"');
+    const zu = (knopf.match(/aria-describedby="([^"]+)"/) || [])[1];
+    expect(zu, "le bouton fermé nomme sa ligne").toBeTruthy();
+    expect(m).toContain('<span id="' + zu + '" class="tb-hinweis" data-anker="tagesbericht.zielgespraech.grund">' + MOTIV + "</span>");
+    // « Protokoll bestätigen », ouvert : aucun describedby
+    expect((m.match(/<button[^>]*>Protokoll bestätigen<\/button>/) || [""])[0]).not.toContain("aria-describedby");
+  });
   it("la GF : vue d'ensemble (nom, dates, statut — aucun chiffre) ; carte : préparation seulement freigegeben, éditeur sans échelle", () => {
     Z.karte = AN;
     queryClient.setQueryData(zgUebersichtSchluessel(), { heute: HEUTE, darf_planen: true, personen: [

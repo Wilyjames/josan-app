@@ -65,6 +65,10 @@ function Antwort({ g, schreiben }) {
   const basis = "tb-zga-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "");
   const [text, setText] = useState("");
   const [m, setM] = useState(null);
+  // TB-3 (décision TB.2 n° 3) : le bouton fermé dit pourquoi, en title ET en ligne visible (au doigt), nommée par le
+  // bouton fermé seulement (aria-describedby), comme JosanAbendKarte. Le motif est celui du serveur et de la démo
+  // (tagesbericht_zielgespraech_schreiben, zielgespraechRepository : « Stellungnahme: Text (1 bis 2000 Zeichen) »).
+  const motiv = !text.trim() ? tt("Stellungnahme: Text (1 bis 2000 Zeichen)") : undefined;
   return (
     <div className="tb-ziel-form">
       <p className="tb-hinweis">{tt("Bitte bis")} {datumDe(g.frist_bis)} {tt("bestätigen oder eine Stellungnahme anfügen. Ohne Antwort gilt das Protokoll als „nicht bestätigt“ — ohne Folgen.")}</p>
@@ -79,11 +83,12 @@ function Antwort({ g, schreiben }) {
         <textarea id={basis + "-s"} className="tb-ziel-eingabe" rows={3} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} />
       </div>
       <div className="tb-zg-aktionen">
-        <button type="button" className="tb-knopf" disabled={!text.trim()}
+        <button type="button" className="tb-knopf" disabled={!text.trim()} title={motiv} aria-describedby={motiv ? basis + "-grund" : undefined}
           onClick={async () => setM(meldungAus(await schreiben({ art: "stellungnahme", id: g.id, version: g.version, text })))}>
           {tt("Stellungnahme senden")}
         </button>
       </div>
+      {motiv ? <span id={basis + "-grund"} className="tb-hinweis" data-anker="tagesbericht.zielgespraech.grund">{motiv}</span> : null}
       <Meldung m={m} />
     </div>
   );
