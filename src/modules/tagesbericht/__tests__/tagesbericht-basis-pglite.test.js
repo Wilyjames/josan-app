@@ -24,6 +24,8 @@
 //   ⑱ B1 : fonction / tâche / affectation archivée ignorée en lecture (l'entrée passée garde son titre) ;
 //     une entrée vide pour une tâche non permise est ignorée, avec contenu → 42501
 //   ⑲ Q6 : deux titulaires — vertretung_aktiv seulement si TOUS les titulaires en vigueur sont absents
+//   ⑳ T-7 bis (migration neuve 20261125000000, la base étant posée) : l'op « thema » ne change jamais la fonction d'une tâche existante, ni son titre dès qu'elle a une entrée ;
+//     ⑳e l'inverse de la garde : aller → retour → re-aller
 //   ⑫ l'inverse : aller → retour (les RPC tombent, les données restent) → re-aller (les données se relisent)
 // ============================================================
 import fs from "node:fs";
@@ -34,6 +36,9 @@ import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__test
 
 const MIG = "20261124210000_tagesbericht_basis.sql";
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261124210000_tagesbericht_basis_inverse.sql");
+// 20261124210000 est posée : la garde de l'op « thema » vit dans une migration neuve, jouée juste après la base.
+const GARDE = "20261125000000_tagesbericht_thema_garde.sql";
+const GARDE_INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125000000_tagesbericht_thema_garde_inverse.sql");
 const TABELLEN = ["tagesbericht_funktionen", "tagesbericht_themen", "tagesbericht_zuordnungen", "tagesbericht_personen",
   "tagesbericht_einstellungen", "tagesbericht_tage", "tagesbericht_eintraege", "tagesbericht_signale"];
 const RPC = ["tagesbericht_lesen(uuid,date,date)", "tagesbericht_tag_schreiben(date,jsonb,integer)",
@@ -102,7 +107,7 @@ const STAMM = () => [
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG, "20261124220000_tagesbericht_import.sql", "20261124230000_tagesbericht_erinnerung.sql"] });   // les lots 4 et 5 suivent le lot 1 : hors du monde, ils lisent les tables du lot 1 (et ⑫ veut 0 fonction tagesbericht* après l'inverse)
+  db = await weltAufbauen({ ohne: [MIG, "20261124220000_tagesbericht_import.sql", "20261124230000_tagesbericht_erinnerung.sql", GARDE] });   // les lots 4 et 5 (et la garde ⑳) suivent le lot 1 : hors du monde, ils lisent les tables du lot 1 (et ⑫ veut 0 fonction tagesbericht* après l'inverse)
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
@@ -110,6 +115,7 @@ beforeAll(async () => {
   }
   rechteVorher = await q(RECHTE);
   await spielen(db, MIG);
+  await spielen(db, GARDE);
   H = (await eins("select public.tagesbericht_heute()::text h")).h;
 }, 600_000);
 afterAll(async () => { await db?.close(); });
@@ -617,6 +623,78 @@ describe("Tagesbericht · lot 1 · le serveur", () => {
     expect((await lesen("carl", null, tag(-10), tag(0))).vertretung_aktiv.map((x) => x.datum)).not.toContain(tag(-8));
   });
 
+  // ⑳ · T-7 bis (constat TB.2) : l'op « thema » ne réécrit jamais l'historique d'une tâche existante
+  const THEMA = (x = {}) => ({ art: "thema", id: T.tank1, funktion_id: "tank", titel: "Tankbelege prüfen", position: 1, gueltig_ab: tag(-60), ...x });
+  const themaZeile = (id) => eins("select funktion_id, titel, position, gueltig_ab::text ab, gueltig_bis::text bis, archiviert_am is not null arch from public.tagesbericht_themen where id = $1", [id]);
+  it("⑳a T-7 · une tâche existante ne change jamais de fonction → 22023, rien changé (même au milieu d'un lot valide)", async () => {
+    const vorher = await themaZeile(T.tank1);
+    await expect(stammSchreiben("gf", [THEMA({ funktion_id: "ln" })])).rejects.toMatchObject({ code: "22023",
+      message: "Änderung Nr. 1 ungültig — eine Aufgabe wechselt nie die Funktion (neue Aufgabe anlegen)" });
+    await expect(stammSchreiben("gf", [{ art: "funktion", id: "tank", name: "Tank X", position: 1 }, { ...THEMA({ id: T.tank_spaet, funktion_id: "ln", titel: "Neue Aufgabe ab nächster Woche", position: 3, gueltig_ab: tag(5) }) }]))
+      .rejects.toMatchObject({ code: "22023", message: expect.stringMatching(/^Änderung Nr\. 2 ungültig — eine Aufgabe wechselt nie die Funktion/) });
+    expect(await themaZeile(T.tank1)).toEqual(vorher);
+    expect((await themaZeile(T.tank_spaet)).funktion_id).toBe("tank");
+    expect((await eins("select name from public.tagesbericht_funktionen where id = 'tank'")).name).toBe("Tank");
+  });
+  it("⑳b T-7 · une tâche qui a déjà des entrées ne change pas de titre → 22023, l'historique garde son titre", async () => {
+    await expect(stammSchreiben("gf", [THEMA({ titel: "Tankbelege buchen" })])).rejects.toMatchObject({ code: "22023",
+      message: "Änderung Nr. 1 ungültig — Aufgabe hat schon Einträge: ab einem Datum neue Aufgabe anlegen" });
+    expect((await themaZeile(T.tank1)).titel).toBe("Tankbelege prüfen");
+    // même une tâche archivée, ou dont toutes les entrées ont été vidées, garde son titre
+    const leer = uid(51);
+    await stammSchreiben("gf", [THEMA({ id: leer, titel: "Kurz da", position: 9 })]);
+    const r = await schreiben("bea", tag(-16), { status: "buero", eintraege: [{ thema_id: leer, erledigt: "einmal" }] });
+    await schreiben("bea", tag(-16), { status: "buero", eintraege: [{ thema_id: leer, erledigt: "" }] }, r.version);
+    expect(await code(stammSchreiben("gf", [THEMA({ id: leer, titel: "Umbenannt", position: 9, archiviert: true })]))).toBe("22023");
+    expect((await themaZeile(leer)).titel).toBe("Kurz da");
+  });
+  it("⑳c T-7 · une tâche sans aucune entrée peut être renommée", async () => {
+    const op = THEMA({ id: T.tank_spaet, titel: "Neue Aufgabe (umbenannt)", position: 3, gueltig_ab: tag(5) });
+    expect(await stammSchreiben("gf", [op])).toEqual({ angewendet: 1 });
+    expect((await themaZeile(T.tank_spaet)).titel).toBe("Neue Aufgabe (umbenannt)");
+    await stammSchreiben("gf", [{ ...op, titel: "Neue Aufgabe ab nächster Woche" }]);
+  });
+  it("⑳d T-7 · dates, position et archivage restent modifiables sur une tâche avec entrées (titre identique, espaces rognés)", async () => {
+    const vorher = await themaZeile(T.tank1);
+    expect(await stammSchreiben("gf", [THEMA({ titel: "  Tankbelege prüfen ", position: 7, gueltig_ab: tag(-90), gueltig_bis: tag(300) })])).toEqual({ angewendet: 1 });
+    expect(await themaZeile(T.tank1)).toEqual({ ...vorher, position: 7, ab: tag(-90), bis: tag(300) });
+    expect(await stammSchreiben("gf", [THEMA({ archiviert: true })])).toEqual({ angewendet: 1 });
+    expect((await themaZeile(T.tank1)).arch).toBe(true);
+    expect(await stammSchreiben("gf", [THEMA()])).toEqual({ angewendet: 1 });
+    expect(await themaZeile(T.tank1)).toEqual(vorher);
+  });
+
+  it("⑳e garde · l'inverse 20261125000000 : aller → retour (l'ancien corps, données intactes) → re-aller (la garde revient)", async () => {
+    expect(migrationsListe()).toContain(GARDE);
+    expect(migrationsListe().indexOf(GARDE)).toBeGreaterThan(migrationsListe().indexOf(MIG));
+    const neu = uid(52);
+    await stammSchreiben("gf", [THEMA({ id: neu, titel: "Probe", position: 8 })]);
+    await schreiben("bea", tag(-17), { status: "buero", eintraege: [{ thema_id: neu, erledigt: "Probe erledigt" }] });
+    const zahl = async () => (await eins("select count(*)::int n from public.tagesbericht_themen")).n;
+    const n0 = await zahl();
+    const rechte = "select has_function_privilege('anon', 'public.tagesbericht_stamm_schreiben(jsonb)', 'execute') a, has_function_privilege('authenticated', 'public.tagesbericht_stamm_schreiben(jsonb)', 'execute') u";
+    expect(await eins(rechte)).toEqual({ a: false, u: true });
+    // retour : le corps de 20261124210000 — la fonction se change de nouveau (ce que la garde interdit)
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(GARDE_INVERSE, "utf8")));
+    expect(await eins(rechte)).toEqual({ a: false, u: true });
+    expect(await stammSchreiben("gf", [THEMA({ id: neu, funktion_id: "ln", titel: "Probe", position: 8 })])).toEqual({ angewendet: 1 });
+    expect((await themaZeile(neu)).funktion_id).toBe("ln");
+    expect(await zahl(), "aucune ligne perdue").toBe(n0);
+    await stammSchreiben("gf", [THEMA({ id: neu, titel: "Probe", position: 8 })]);   // remis en place
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(GARDE_INVERSE, "utf8")));     // l'inverse se rejoue
+    // re-aller : la garde revient, rejouable
+    await spielen(db, GARDE);
+    await spielen(db, GARDE);
+    expect(await eins(rechte)).toEqual({ a: false, u: true });
+    expect(await code(stammSchreiben("gf", [THEMA({ id: neu, funktion_id: "ln", titel: "Probe", position: 8 })]))).toBe("22023");
+    expect(await code(stammSchreiben("gf", [THEMA({ id: neu, titel: "Probe 2", position: 8 })]))).toBe("22023");
+    expect(await themaZeile(neu)).toMatchObject({ funktion_id: "tank", titel: "Probe" });
+    expect((await lesen("bea", null, tag(-17), tag(-17))).tage[0].eintraege[0]).toMatchObject({ thema_id: neu, erledigt: "Probe erledigt" });
+    // la base posée reste octet pour octet celle de la pose (md5 de 80f5e88089)
+    const md5 = (await import("node:crypto")).createHash("md5").update(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG))).digest("hex");
+    expect(md5).toBe("2ac20162cc0ce22ee5e9e91e8f542184");
+  });
+
   it("⑪ tables : RLS activée, aucune policy, aucun droit anon/authenticated ; role_permissions intact ; classes posées", async () => {
     for (const t of TABELLEN) {
       const r = await eins(`select c.relrowsecurity rls,
@@ -654,6 +732,7 @@ describe("Tagesbericht · lot 1 · le serveur", () => {
     expect(await zahlen(), "les données restent").toEqual(zVorher);
     await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
     await spielen(db, MIG);
+    await spielen(db, GARDE);
     expect(await lesen("gf", K.bea.sub, tag(-30), tag(0))).toEqual(vorher);
     expect(await zahlen()).toEqual(zVorher);
     expect((await stammLesen("gf")).einstellungen, "l'heure standard n'est pas réécrite").toEqual({ standardzeit: { von: "09:00", bis: "17:30" } });
