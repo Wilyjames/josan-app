@@ -271,9 +271,9 @@ mêmes cas ; dans cet ordre, la première qui s'applique gagne) :
   mal formé, avant 2026, plus de 400 jours devant heute) · `22023` « Abwesenheit: bis liegt vor von » · `22023`
   « Abwesenheit: höchstens 400 Tage » (`bis − von + 1 > 400`) · `22023` « Abwesenheit überschneidet sich mit einer anderen —
   bitte die bestehende ändern » · `22023` « Person unbekannt oder kein aktives Büro-Konto » (non bureau ; inactif pour une
-  neuve) · **rejeu identique** (mêmes von/bis, quelle que soit la version) = la fenêtre telle quelle · **`PT409`** (pas
-  40001 : règle de la maison, PostgREST 14 rejoue 40001 sans fin, cf. `20261021225500`) « Ein anderes Gerät war schneller —
-  bitte neu laden » (version ≠ celle lue ; neuve avec version ≠ 0). Le client traite `PT409` comme `40001` (recharger). Rétroactif (le premier jour qui
+  neuve) · **rejeu identique** (mêmes von/bis, quelle que soit la version) = la fenêtre telle quelle · **`PT409`** (jamais
+  le code de sérialisation : règle de la maison, PostgREST 14 le rejoue sans fin, cf. `20261021225500`) « Ein anderes Gerät war schneller —
+  bitte neu laden » (version ≠ celle lue ; neuve avec version ≠ 0). Le client traduit `PT409` en son `KONFLIKT_CODE` (recharger). Rétroactif (le premier jour qui
   change à plus de 7 jours derrière heute) : **permis**, marqué `rueckwirkend:true` (D3 demande la confirmation à l'écran).
   Archiver = `{ id, archiviert:true }` (von/bis ignorés), version + 1. Rien n'est jamais effacé.
 - `tagesbericht_kann_nicht` : `42501` clé / compte · `22023` « Datum ungültig — heute oder später (höchstens 90 Tage im

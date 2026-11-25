@@ -694,7 +694,8 @@ describe("Tagesbericht · D0 + D1 · Vertretung", () => {
     const rel = [...new Set([...nu.matchAll(/\bpublic\.(\w+)/g)].map((m) => m[1]))].filter((x) => !x.startsWith("tagesbericht_"));
     expect(rel.sort()).toEqual(["app_config", "profiles", "tabellen_klassen"]);
     expect(nu, "jamais le module des absences RH ni la paie").not.toMatch(/\b(lohn|urlaub_|abwesenheit_|zeitbefund|stundenzettel|antraege|antrag_)\w*/i);
-    expect(nu, "règle de la maison : jamais 40001 (PostgREST 14 rejoue sans fin), PT409").not.toMatch(/errcode\s*=\s*'40001'/);
+    // règle de la maison : jamais le code de sérialisation (PostgREST 14 le rejoue sans fin) — 22023, 42501 et PT409 seuls
+    expect([...new Set([...nu.matchAll(/errcode\s*=\s*'(\w+)'/g)].map((m) => m[1]))].sort(), "errcodes de D1").toEqual(["22023", "42501", "PT409"]);
     expect(nu, "aucune colonne ni clé de motif").not.toMatch(/\b(grund|motiv|kategorie)\s+(text|jsonb|varchar)|'(grund|motiv|kategorie|status)'\s*,/i);
   });
 

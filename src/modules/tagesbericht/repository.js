@@ -52,7 +52,7 @@
 //  docs/tagesbericht/VERTRAG-STUFE-A.md §D) : noms et paramètres sont écrits UNE fois, dans `vertretungRpc` ci-dessous ;
 //  la démo rend les mêmes formes et les mêmes refus, dans le même ordre. C'est le SEUL adaptateur de l'étape D
 //  (D3 n'en a pas d'autre ; vertretungQuelle.js ne garde que des projections pures).
-//  Version dépassée : D1 lève PT409 (jamais 40001) ; fehlerAus (et la démo, par `demo`) le rendent KONFLIKT_CODE.
+//  Version dépassée : D1 lève PT409 (jamais le code de sérialisation) ; fehlerAus (et la démo, par `demo`) le rendent KONFLIKT_CODE.
 //    · vertretungLesen({ von, bis })  → Vertretung (soi ; ≤ 62 jours) :
 //        { von, bis, fenster:[Fenster], zu_vertreten:[{ funktion_id, datum, rang }], kann_nicht:[{ funktion_id, datum }],
 //          vertreter:[{ funktion_id, profil_id, rang }] }   // vertreter : qui remplace MES fonctions de titulaire

@@ -12,7 +12,7 @@
 //     mêmes refus, dans le même ordre que 20261125100000 ; HINWEIS_FASSUNG = tagesbericht_hinweis_fassung().
 //  ⑦ D2 (étape D, clé tagesbericht:vertretung — contrat D1 à confirmer) : vertretung_lesen, vertretungsplan,
 //     fenster_schreiben, kann_nicht, rang/geteilt par stamm_schreiben ; la démo : mêmes formes, mêmes refus (42501, 22023,
-//     40001), NON-FUITE (aucun statut, aucune source, aucune catégorie) ; clé AUS = 42501 et lectures d'hier au bit près.
+//     PT409 → KONFLIKT_CODE), NON-FUITE (aucun statut, aucune source, aucune catégorie) ; clé AUS = 42501 et lectures d'hier au bit près.
 //  Supabase simulé (vi.mock) : aucun appel réseau. Données inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -697,9 +697,10 @@ describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
     expect(mig).toContain("public.tagesbericht_fenster_schreiben(p_fenster jsonb, p_version int)");
     expect(mig).toContain("public.tagesbericht_vertretung_lesen(p_von date, p_bis date)");
     expect(mig).toContain("public.tagesbericht_vertretungsplan(p_von date, p_bis date)");
-    // version dépassée : PT409, jamais 40001 dans un corps (règle 20261021225500)
+    // version dépassée : PT409, jamais le code de sérialisation dans un corps (règle 20261021225500) — D1 ne lève que
+    //  22023, 42501 et PT409
     expect(mig).toMatch(/errcode = 'PT409'/);
-    expect(mig).not.toMatch(/errcode = '40001'/);
+    expect([...new Set([...mig.matchAll(/errcode\s*=\s*'(\w+)'/g)].map((m) => m[1]))].sort()).toEqual(["22023", "42501", "PT409"]);
   });
 
   it("refus · les messages du serveur tels quels : 42501 clé AUS, 22023 « Rang schon vergeben », PT409 → KONFLIKT_CODE", async () => {
@@ -725,8 +726,8 @@ describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
     expect(await vrepo.fensterSchreiben({ fenster: { von: "2027-03-01", bis: "2027-03-02" }, version: 4 })).toEqual({ fehler: KONFLIKT, code: KONFLIKT_CODE });
     demoStoerungSetzen("42501");
     expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toMatchObject({ code: "42501" });
-    demoStoerungSetzen("40001");
-    expect(await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })).toMatchObject({ code: "40001" });
+    demoStoerungSetzen(KONFLIKT_CODE);
+    expect(await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })).toMatchObject({ code: KONFLIKT_CODE });
     expect(aufrufe).toEqual([]);
     schalterLeserSetzen(null);
   });

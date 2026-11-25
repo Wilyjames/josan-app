@@ -50,7 +50,7 @@ update public.app_config set value = value || '{"tagesbericht:vertretung":"an"}'
 ```
 
 4. Sonde (`docs/schalter/sonde-etat-cible.sql`) und `ETAT-CIBLE.json` im selben Zug auf `"an"`.
-5. Beobachtung: PostgREST `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; PT409 neu laden (nie 40001: PostgREST 14 wiederholt 40001 endlos).
+5. Beobachtung: PostgREST `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; PT409 neu laden (nie der Serialisierungscode: PostgREST 14 wiederholt ihn endlos).
 
 ## Zurück
 

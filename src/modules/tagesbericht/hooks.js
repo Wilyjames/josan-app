@@ -57,9 +57,9 @@ export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
 export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
 export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
 export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
-/** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période. */
-export const vertretungSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretung", von || "", bis || ""] : ["tagesbericht", "vertretung", "aus"]);
-export const vertretungsplanSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretungsplan", von || "", bis || ""] : ["tagesbericht", "vertretungsplan", "aus"]);
+/** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période (la racine en tête, lue par echtzeit-karte). */
+export const vertretungSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretung", ...(an ? [von || "", bis || ""] : ["aus"])];
+export const vertretungsplanSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretungsplan", ...(an ? [von || "", bis || ""] : ["aus"])];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -295,7 +295,7 @@ export function useVertretungsplan(von, bis, { an = true } = {}) {
   return { plan: q.data || null, ...leseErgebnis(q) };
 }
 
-/** Une écriture de l'étape D : relit après un accepté et après un 40001 ; ne lève jamais. */
+/** Une écriture de l'étape D : relit après un accepté et après un conflit (KONFLIKT_CODE) ; ne lève jamais. */
 function useVertretungSchreiben(fn, neu = () => vertretungNeuLaden()) {
   const m = useMutation({
     mutationFn: (args) => lesenOderWerfen(() => fn(args))(),

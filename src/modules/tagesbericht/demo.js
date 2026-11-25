@@ -709,7 +709,7 @@ function schwaerzenAuf(s, ich, leitung, { p_profil = null, p_datum, p_thema_id =
 // ---- D2 · Vertretung (ALIGNÉ sur D1 20261125200000 ; la règle du porteur : traegerAm.js) ----
 const VERTRETUNG_AUS = "Vertretungs-Funktionen sind ausgeschaltet";
 const VERTRETUNG_MAX_TAGE = 62;
-/** Le refus « version dépassée » de D1 : PT409 (jamais 40001) ; la porte le rend KONFLIKT_CODE, comme fehlerAus. */
+/** Le refus « version dépassée » de D1 : PT409 (jamais le code de sérialisation) ; la porte le rend KONFLIKT_CODE, comme fehlerAus. */
 const VERSION_CODE = "PT409";
 const inaktiveProfile = () => DEMO_KONTEN.filter((k) => !k.aktiv).map((k) => k.profil_id);
 const bueroKontoVon = (profil) => DEMO_KONTEN.find((k) => k.profil_id === profil) || null;
