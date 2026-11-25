@@ -29,6 +29,15 @@
 //      la geste serveur existante dispo_nachricht_senden, avec sa cloche) ; ③ tagesbericht_erinnerung_kanal note
 //      le canal réel : "team", ou "fehlgeschlagen" (la ligne est archivée : le rappel peut repartir).
 //      Rend { id, text, kanal } ou { fehler, code } (et `id`, `kanal` quand le Team a échoué).
+//
+//  A+2 (fiche TB.2 FICHE 2) — Datenschutz (20261125100000, clés tagesbericht:modul ET tagesbericht:datenschutz ;
+//  l'une absente = 42501 « Datenschutz-Funktionen sind ausgeschaltet ») :
+//    · hinweisLesen()                    → Hinweis { aktuell, fassung, am } ;
+//    · hinweisBestaetigen(fassung)       → Hinweis (fassung ≠ celle du serveur → 22023 « Veraltete Fassung … ») ;
+//    · auskunft({ jahr })                → Auskunft (jahr null : le sommaire) | AuskunftJahr — TOUJOURS soi :
+//      aucun paramètre de profil n'existe, ni ici ni au serveur ;
+//    · schwaerzen({ profil, datum, thema_id, feld, version }) → Tag (version + 1) ; profil null = soi, un autre :
+//      la leitung seule (42501) ; feld "verlauf" sans thema, un texte avec thema (22023) ; 40001 tel quel.
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -177,7 +186,40 @@ export const tagesberichtRepository = Object.freeze({
     if (istFehler(k)) return { id: r.id, text: r.text, kanal, vermerkFehlt: true };
     return { id: r.id, text: r.text, kanal };
   },
+  /** A+2 · le Datenschutzhinweis : la Fassung en vigueur et celle que la personne a confirmée. → Hinweis */
+  hinweisLesen() {
+    if (demoAktiv()) return demo(() => demoTagesbericht().hinweisLesen());
+    return aufruf(HINWEIS_NICHT, (supabase) => supabase.rpc("tagesbericht_hinweis_lesen", {}));
+  },
+  /** A+2 · « Verstanden » : la personne a lu la Fassung `fassung` (une information, pas un consentement). → Hinweis */
+  hinweisBestaetigen(fassung) {
+    const p_fassung = fassung == null || fassung === "" || !Number.isFinite(Number(fassung)) ? null : Number(fassung);
+    if (demoAktiv()) return demo(() => demoTagesbericht().hinweisBestaetigen(p_fassung), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_hinweis_bestaetigen", { p_fassung }));
+  },
+  /** A+2 · l'Auskunft (Art. 15) de SOI : `jahr` null = le sommaire, sinon les jours de l'année, korrekturen comprises.
+   *  Aucun profil ne se passe : c'est toujours le compte connecté. → Auskunft | AuskunftJahr */
+  auskunft({ jahr = null } = {}) {
+    const p_jahr = jahr == null || jahr === "" || !Number.isFinite(Number(jahr)) ? null : Number(jahr);
+    if (demoAktiv()) return demo(() => demoTagesbericht().auskunft(p_jahr));
+    return aufruf(AUSKUNFT_NICHT, (supabase) => supabase.rpc("tagesbericht_auskunft", { p_jahr }));
+  },
+  /** A+2 · Schwärzen (Art. 17) : un texte (feld erledigt|geplant|zielbezug, avec sa tâche) ou le Verlauf d'un jour
+   *  (feld "verlauf", sans tâche). `profil` null = soi ; `version` = la version LUE. → Tag (version + 1) */
+  schwaerzen({ profil = null, datum, thema_id = null, feld, version } = {}) {
+    const args = {
+      p_profil: profil || null, p_datum: datum == null ? null : datum, p_thema_id: thema_id || null,
+      p_feld: feld == null ? null : String(feld), p_version: version == null ? null : Number(version),
+    };
+    if (demoAktiv()) return demo(() => demoTagesbericht().schwaerzen(args), { schreibt: true });
+    return aufruf(SCHWAERZEN_NICHT, (supabase) => supabase.rpc("tagesbericht_text_schwaerzen", args));
+  },
 });
+
+// ---- A+2 · Datenschutz ----
+const HINWEIS_NICHT = "Datenschutzhinweis konnte nicht geladen werden.";
+const AUSKUNFT_NICHT = "Meine Daten konnten nicht geladen werden.";
+const SCHWAERZEN_NICHT = "Nicht geschwärzt — bitte erneut versuchen.";
 
 // ---- lot 5 · le canal Team ----
 const STAND_NICHT = "Tagesbericht-Stand konnte nicht geladen werden.";

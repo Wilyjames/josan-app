@@ -75,3 +75,48 @@ export const ANSICHTEN = Object.freeze(["jahr", "monat", "kw", "tag"]);
 
 /** Le leitmotiv de la Geschäftsführung (bandeau ; modifiable plus tard). */
 export const LEITSATZ = "Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele erreichen.";
+
+// ---- A+2 · Datenschutz (fiche TB.2 FICHE 2, clé tagesbericht:datenschutz) ----
+/** La Fassung du Datenschutzhinweis. = tagesbericht_hinweis_fassung() du serveur (20261125100000) : la changer
+ *  ici sans migration fait refuser « Verstanden » (22023 « Veraltete Fassung … »). Un texte neuf = une Fassung neuve
+ *  = la carte revient chez chacun. */
+export const HINWEIS_FASSUNG = 1;
+/** Le titre de la carte. */
+export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
+/** Le texte (Art. 13 DSGVO), en TEXTE NU — jamais de HTML : un paragraphe par bloc séparé d'une ligne vide, chacun
+ *  « Kopf: Text ». Les crochets sont des TROUS VISIBLES que la Geschäftsführung remplit (responsable, prestataire IA
+ *  et contrat Art. 28, contrôle des bases légales, signature) : la clé ne passe pas « an » avant (décision du
+ *  propriétaire 25.11). Aucun nom de personne. Le QM et la vue « Tagesbericht · Stand » y sont nommés (risque de la
+ *  fiche : le texte d'hier ne les nommait pas). */
+export const HINWEIS_TEXT = [
+  "Verantwortlich: [Unternehmen, Anschrift, Kontakt — von der Geschäftsführung einzutragen].",
+  "Wozu: Der Tagesbericht dokumentiert deine Büroarbeit je Funktion und Aufgabe (Erledigt, Geplant, Zielbezug & Hindernisse), "
+    + "deinen Tagesstatus und deine Uhrzeiten. Er dient der Abstimmung im Büro, der Planung und der Vertretung. "
+    + "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Arbeitsverhältnisses); für den Status „Krank“ "
+    + "Art. 9 Abs. 2 lit. b DSGVO [Rechtsgrundlagen von der Geschäftsführung prüfen lassen]. "
+    + "Die Stunden gehen in keine Lohnabrechnung.",
+  "Wer sieht was: Du siehst deinen ganzen Bericht. Die Geschäftsführung und die Administration lesen alle Berichte. "
+    + "Qualitätsmanagement, Geschäftsführung und Administration sehen außerdem in der Ansicht „Tagesbericht · Stand“ "
+    + "(sobald sie eingeschaltet ist), an welchen Tagen dein Bericht noch fehlt — nur das Datum, nie Text, Status oder "
+    + "Uhrzeit — und können dich daran erinnern. Wer deine Funktion vertritt, sieht nur, an welchen Tagen sie zu "
+    + "vertreten ist — nie den Grund. Es gibt keine Weitergabe an Dritte außerhalb des Unternehmens, außer wie unten "
+    + "zur KI beschrieben.",
+  "Wie lange: Berichte (Texte, Status, Uhrzeiten, Änderungsvermerke) und Erinnerungen bis zum Ende des dritten "
+    + "Kalenderjahres nach dem Berichtstag, danach werden sie gelöscht. Entwürfe auf deinem Gerät höchstens 14 Tage; "
+    + "beim Abmelden werden sie sofort gelöscht. Vorschläge, die du nicht übernimmst, 90 Tage. Wenn du einen Text "
+    + "änderst, wird der alte Text nicht aufbewahrt — nur, dass er geändert wurde.",
+  "KI: Josan, der Assistent der App, kann dir einen Entwurf oder eine Formulierung vorschlagen. Dafür kann der "
+    + "betreffende Text an das Sprachmodell eines Dienstleisters übermittelt werden [Anbieter und Vertrag nach "
+    + "Art. 28 DSGVO — von der Geschäftsführung einzutragen]. Josan schlägt nur vor: Nichts wird ohne deine "
+    + "Bestätigung übernommen. Status und Uhrzeiten setzt die KI nie, Lohndaten werden nie übermittelt. Es gibt keine "
+    + "automatisierte Entscheidung über dich (Art. 22 DSGVO).",
+  "Deine Rechte: Auskunft (Art. 15) — unter „Meine Daten“; Berichtigung (Art. 16) — du änderst deinen Bericht "
+    + "selbst; Löschung (Art. 17) — „Verlauf schwärzen“ unter „Meine Daten“ oder Antrag an die Geschäftsführung; "
+    + "Einschränkung (Art. 18); Datenübertragbarkeit (Art. 20) — „Als Datei herunterladen“; Widerspruch (Art. 21). "
+    + "Beschwerde bei der Aufsichtsbehörde (Art. 77): Der Landesbeauftragte für den Datenschutz und die "
+    + "Informationsfreiheit Rheinland-Pfalz.",
+  "[Unterschrift der Geschäftsführung und Datum — von der Geschäftsführung einzutragen]",
+].join("\n\n");
+/** Les durées de conservation (§0 Q5) : textes jusqu'à la fin de la 3e année ; propositions non reprises ;
+ *  brouillons sur l'appareil (entwurfAblage.js, ENTWURF_TAGE). */
+export const AUFBEWAHRUNG = Object.freeze({ textJahre: 3, vorschlagTage: 90, entwurfTage: 14 });

@@ -18,6 +18,10 @@
 //   ⑦ A12, le stand de saisie (§17) : les classes tb-stand-* sont au contrat §4 et déclarées ; les pastilles de
 //     jours ouverts et les comptes se lisent (4,5:1, clair ET sombre) ; « Erinnern » et « Über Team senden »
 //     font 44 px (375 et 1500 px) ; la section est la DERNIÈRE de la feuille.
+//   ⑧ A+2, Datenschutz (§18) : les classes tb-datenschutz*, tb-meine-daten*, tb-korrektur*, tb-schwaerzen,
+//     tb-geschwaerzt sont au contrat §4 et déclarées ; texte, liens, « Schwärzen » et « — geschwärzt — » tiennent
+//     4,5:1 clair ET sombre ; « Verstanden », « Schwärzen », « Als Datei herunterladen », « Verlauf schwärzen » et
+//     les liens font 44 px (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §18 avant §17.
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -704,5 +708,77 @@ describe("⑦ A12 : le stand de saisie (§17)", () => {
     for (const k of [".tb-stand-person", ".tb-stand-liste", ".tb-stand-tage", ".tb-stand-vorschau"]) {
       expect(DECLS.find((d) => d.sel === k && d.prop === "min-width").value, k).toBe("0");
     }
+  });
+});
+
+describe("⑧ A+2 : Datenschutz (§18) — la carte Art. 13, « Meine Daten », « Schwärzen »", () => {
+  const DS = ["tb-datenschutz", "tb-datenschutz-kopf", "tb-datenschutz-text", "tb-datenschutz-aktion", "tb-meine-daten",
+    "tb-meine-daten-jahr", "tb-meine-daten-tag", "tb-korrektur", "tb-korrektur--geschwaerzt", "tb-schwaerzen", "tb-geschwaerzt"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes de la fiche sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(DS.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(DS.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 18 est posée avant 17, qui reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 18 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-(datenschutz|meine-daten|korrektur|schwaerzen|geschwaerzt)/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] le texte du Hinweis, les liens, les vermerks, « Schwärzen » et « — geschwärzt — » se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["datenschutz-text>p", wert(".tb-datenschutz-text>p", "color"), F],
+        ["datenschutz-kopf>span", wert(".tb-datenschutz-kopf>span", "color"), F],
+        ["meine-daten h4", wert(".tb-meine-daten :is(h4,h5,h6)", "color"), F],
+        ["meine-daten-tag", wert(".tb-meine-daten-tag", "color"), H],
+        ["meine-daten-tag h5", wert(".tb-meine-daten :is(h4,h5,h6)", "color"), H],
+        ["korrektur", wert(".tb-korrektur", "color"), H],
+        ["korrektur--geschwaerzt", wert(".tb-korrektur--geschwaerzt", "color"), H],
+        ["schwaerzen", wert(".tb-schwaerzen", "color"), wert(".tb-schwaerzen", "background")],
+        ["schwaerzen:hover", wert(".tb-schwaerzen", "color"), wert(".tb-schwaerzen:hover", "background")],
+        ["schwaerzen sur la carte de tâche", wert(".tb-schwaerzen", "color"), H],
+        ["geschwaerzt sur la carte de tâche", wert(".tb-geschwaerzt", "color"), H],
+        ["geschwaerzt sur la surface", wert(".tb-geschwaerzt", "color"), F],
+        ["lien (button.tb-hinweis)", "var(--tx-muted)", F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("« Verstanden », « Schwärzen », « Verlauf schwärzen », « Anzeigen », « Als Datei herunterladen » et les liens font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      const ziele = [
+        ["Verstanden", [el("section", "tb-datenschutz"), el("div", "tb-datenschutz-aktion"), el("button", "tb-knopf", "tb-knopf-prim")]],
+        ["Schließen", [el("section", "tb-datenschutz"), el("div", "tb-datenschutz-aktion"), el("button", "tb-knopf")]],
+        ["Schwärzen (lecteur)", [el("article", "tb-thema"), el("div", "tb-feld"), el("button", "tb-schwaerzen")]],
+        ["Verlauf schwärzen", [el("section", "tb-meine-daten"), el("section", "tb-meine-daten-jahr"), el("article", "tb-meine-daten-tag"), el("button", "tb-schwaerzen")]],
+        ["Anzeigen / Datei", [el("section", "tb-meine-daten"), el("section", "tb-meine-daten-jahr"), el("div", "tb-werkzeug"), el("button", "tb-knopf")]],
+        ["Datenschutzhinweis / Meine Daten", [el("div", "tb-werkzeug"), el("button", "tb-hinweis")]],
+      ];
+      for (const [n, els] of ziele) {
+        const m = R.rechnen(PILE("hell", ...els), { breite });
+        expect((m.get("min-height") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+      }
+      const s = R.rechnen(PILE("hell", el("button", "tb-schwaerzen")), { breite });
+      expect(s.get("min-width").wert).toBe("var(--tap)");
+    }
+    // TÉMOIN : le champ vidé est un texte, pas une cible
+    expect(R.rechnen(PILE("hell", el("span", "tb-geschwaerzt")), { breite: 375 }).get("min-height")).toBeUndefined();
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe", () => {
+    for (const k of [".tb-datenschutz", ".tb-meine-daten", ".tb-datenschutz-kopf", ".tb-datenschutz-text", ".tb-datenschutz-aktion",
+      ".tb-meine-daten-jahr", ".tb-meine-daten-tag"]) expect(wert(k, "min-width"), k).toBe("0");
+    for (const k of [".tb-datenschutz", ".tb-datenschutz-text>p", ".tb-korrektur", ".tb-meine-daten li"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    expect(wert(".tb-datenschutz", "max-width")).toBe("100%");
+    for (const k of [".tb-datenschutz-kopf", ".tb-datenschutz-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 18 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
   });
 });

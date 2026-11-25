@@ -12,6 +12,14 @@
 //    useErinnern()                → { erinnern({ profil, email, tage, absender }), laeuft, fehler }   (lot 5)
 //      `erinnern` ne lève jamais : { id, text, kanal } ou { fehler, code } ; après chaque essai (accepté ou
 //      refusé : « Heute schon erinnert », jours plus ouverts…), le stand est relu.
+//    useHinweis({ an })           → { hinweis, laedt, fehler, bestaetigen(fassung), laeuft, bestaetigenFehler }   (A+2)
+//      `an` faux (clé tagesbericht:datenschutz AUS, lecture d'un autre) : AUCUNE requête ; « Verstanden » pose la
+//      réponse du serveur dans le cache (la carte part sans relecture).
+//    useAuskunft(jahr, { an })    → { auskunft, laedt, fehler, neuLaden }   (A+2 ; jahr null = le sommaire ; toujours soi)
+//    auskunftHolen(jahr)          → la même réponse, hors rendu (le téléchargement Art. 20) : AuskunftJahr | { fehler, code }
+//    useSchwaerzen()              → { schwaerzen({ profil, datum, thema_id, feld, version }), laeuft, fehler }   (A+2)
+//      ne lève jamais : Tag ou { fehler, code } ; après un accepté ET après un 40001, le rapport et l'Auskunft
+//      sont relus (la version neuve) ; un 22023/42501 ne relit rien.
 //
 //  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.
 //  `speichern` et `schreiben` ne lèvent jamais : ils rendent la donnée du serveur, ou `{ fehler, code }`.
@@ -32,6 +40,8 @@ export const berichtSchluessel = (profil, von, bis) => ["tagesbericht", "bericht
 export const teamSchluessel = (von, bis) => ["tagesbericht", "team", von || "", bis || ""];
 export const stammSchluessel = () => ["tagesbericht", "stamm"];
 export const standSchluessel = (von, bis) => ["tagesbericht", "stand", von || "", bis || ""];
+export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
+export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -132,4 +142,61 @@ export function useErinnern() {
   const erinnern = useCallback((args) => mutateAsync(args).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
   const fehler = istFehler(m.data) ? m.data : fehlerVon(m.error);
   return { erinnern, laeuft: m.isPending, fehler };
+}
+
+// ---- A+2 · Datenschutz ----
+
+/** Le Datenschutzhinweis de soi. `an` faux : rien n'est demandé au serveur. */
+export function useHinweis({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: hinweisSchluessel(),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.hinweisLesen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  const m = useMutation({
+    mutationFn: (fassung) => lesenOderWerfen(() => tagesberichtRepository.hinweisBestaetigen(fassung))(),
+    onSuccess: (r) => {
+      queryClient.setQueryData(hinweisSchluessel(), r);
+      queryClient.invalidateQueries({ queryKey: ["tagesbericht", "auskunft"] }).then(() => {}, () => {});
+    },
+  }, queryClient);
+  const { mutateAsync } = m;
+  const bestaetigen = useCallback((fassung) => mutateAsync(fassung).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { hinweis: q.data || null, ...leseErgebnis(q), bestaetigen, laeuft: m.isPending, bestaetigenFehler: fehlerVon(m.error) };
+}
+
+/** L'Auskunft de soi : `jahr` null = le sommaire ; sinon les jours de l'année. `an` faux : rien n'est demandé. */
+export function useAuskunft(jahr = null, { an = true } = {}) {
+  const q = useQuery({
+    // éteint : une clé à part (jamais celle du sommaire, que `jahr` null désignerait aussi)
+    queryKey: auskunftSchluessel(an ? jahr : "aus"),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.auskunft({ jahr })),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  return { auskunft: q.data || null, ...leseErgebnis(q) };
+}
+
+/** L'Auskunft d'une année hors rendu (le fichier Art. 20) : la réponse du cache, sinon du serveur. Ne lève jamais. */
+export function auskunftHolen(jahr, client = queryClient) {
+  return client.fetchQuery({ queryKey: auskunftSchluessel(jahr), queryFn: lesenOderWerfen(() => tagesberichtRepository.auskunft({ jahr })) })
+    .then((r) => r, (e) => fehlerVon(e));
+}
+
+/** Schwärzen (Art. 17). Après un accepté — et après un 40001, pour relire la version neuve — le rapport, l'équipe
+ *  et l'Auskunft sont relus. */
+export function useSchwaerzen() {
+  const neu = () => Promise.all([
+    tagesberichtNeuLaden(),
+    queryClient.invalidateQueries({ queryKey: ["tagesbericht", "auskunft"] }),
+  ]).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+  const m = useMutation({
+    mutationFn: (args) => lesenOderWerfen(() => tagesberichtRepository.schwaerzen(args || {}))(),
+    onSuccess: neu,
+    onError: (e) => (e && e.code === KONFLIKT_CODE ? neu() : undefined),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const schwaerzen = useCallback((args) => mutateAsync(args || {}).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { schwaerzen, laeuft: m.isPending, fehler: fehlerVon(m.error) };
 }

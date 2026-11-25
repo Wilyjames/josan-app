@@ -29,7 +29,10 @@ vi.mock("../hooks.js", () => {
   D.useTagSpeichern = vi.fn(() => ({ speichern: (...a) => D.schreiben.push(["tag", a]) }));
   D.useStamm = vi.fn(() => ({ daten: null }));
   D.useBericht = vi.fn(() => ({ daten: null }));
-  return { useTeam: D.useTeam, useTagSpeichern: D.useTagSpeichern, useStamm: D.useStamm, useBericht: D.useBericht };
+  // A+2 : Schwärzen (leitung) — le double note chaque appel
+  D.schwaerz = [];
+  D.useSchwaerzen = vi.fn(() => ({ schwaerzen: (a) => { D.schwaerz.push(a); return Promise.resolve({ datum: a.datum, version: (a.version || 0) + 1, eintraege: [] }); }, laeuft: false, fehler: null }));
+  return { useTeam: D.useTeam, useTagSpeichern: D.useTagSpeichern, useStamm: D.useStamm, useBericht: D.useBericht, useSchwaerzen: D.useSchwaerzen };
 });
 vi.mock("../repository.js", () => ({ tagesberichtRepository: {
   lesen: vi.fn(), team: vi.fn(), stammLesen: vi.fn(),
@@ -44,8 +47,9 @@ vi.mock("../../gemeinsam/enteteModell.js", () => ({
   useModulBandMelden: vi.fn((view, daten) => { B.meldungen.push([view, daten]); }),
 }));
 // lot 5 : la clé tagesbericht:erinnerung (schalter.js, A12) et l'écran du stand (A12) — doubles
-const S = vi.hoisted(() => ({ erinnerung: false }));
-vi.mock("../schalter.js", async (orig) => ({ ...(await orig()), tagesberichtErinnerungAn: vi.fn(() => S.erinnerung) }));
+const S = vi.hoisted(() => ({ erinnerung: false, datenschutz: false }));
+vi.mock("../schalter.js", async (orig) => ({ ...(await orig()), tagesberichtErinnerungAn: vi.fn(() => S.erinnerung),
+  tagesberichtDatenschutzAn: vi.fn(() => S.datenschutz) }));
 vi.mock("../components/ErfassungsStand.jsx", () => ({ default: function ErfassungsStand() { return null; } }));
 vi.mock("../components/TeamCockpit.jsx", () => ({ default: function TeamCockpit() { return null; } }));
 vi.mock("../components/StammEditor.jsx", () => ({ default: function StammEditor() { return null; } }));
@@ -120,7 +124,7 @@ const TEAM = { standard: { von: "09:00", bis: "17:30" }, personen: [
 ] };
 
 beforeEach(() => {
-  neu(); S.erinnerung = false; D.teamRes = undefined; B.an = false; B.meldungen.length = 0; D.team = TEAM; D.konten = null; D.schreiben.length = 0; L.soll.length = 0;
+  neu(); S.erinnerung = false; S.datenschutz = false; D.schwaerz.length = 0; D.teamRes = undefined; B.an = false; B.meldungen.length = 0; D.team = TEAM; D.konten = null; D.schreiben.length = 0; L.soll.length = 0;
   vi.clearAllMocks();
 });
 
@@ -460,6 +464,37 @@ describe("PersonLeser — choix, puis MeinTagesbericht en lecture seule", () => 
     b.find((e) => e.props["data-profil"] === "p-b").props.onClick();
     b = rendern(PersonLeser, { personen: TEAM.personen });
     expect(vom(b, MeinTagesbericht).props).toMatchObject({ profil: "p-b", nurLesen: true, nameAnzeige: "Ben Bauer" });
+  });
+});
+
+// ===========================================================================
+describe("A+2 · PersonLeser : « Schwärzen » pour la leitung, sous la clé tagesbericht:datenschutz", () => {
+  const props = { profil: "p-a", personen: TEAM.personen, namen: { "p-a": "Anna Arndt" }, datum: "2026-11-04", ansicht: "tag" };
+  it("clé AUS : la vue lue d'hier — MeinTagesbericht sans onSchwaerzen, useSchwaerzen jamais appelé", () => {
+    const b = rendern(PersonLeser, props);
+    const m = vom(b, MeinTagesbericht);
+    expect(Object.keys(m.props).sort()).toEqual(["ansicht", "bandMelden", "datum", "nameAnzeige", "nurLesen", "profil"]);
+    expect(m.key).toBe("p-a|2026-11-04|tag");
+    expect(D.useSchwaerzen).not.toHaveBeenCalled();
+  });
+  it("clé AN : la même vue lue (mêmes props, même clé React) avec onSchwaerzen, qui schwärzt LE PROFIL LU avec la version donnée", async () => {
+    S.datenschutz = true;
+    const b = rendern(PersonLeser, props);
+    const huelle = b.find((e) => typeof e.type === "function" && e.type.name === "LeserMitSchwaerzen");
+    expect(huelle).toBeTruthy();
+    expect(huelle.key).toBe("p-a|2026-11-04|tag");
+    const m = huelle.type(huelle.props);
+    expect(m.type).toBe(MeinTagesbericht);
+    expect(m.props).toMatchObject({ profil: "p-a", nurLesen: true, nameAnzeige: "Anna Arndt", bandMelden: false, datum: "2026-11-04", ansicht: "tag" });
+    expect(typeof m.props.onSchwaerzen).toBe("function");
+    await m.props.onSchwaerzen({ datum: "2026-11-02", thema_id: "t1", feld: "erledigt", version: 4, profil: "p-b" });
+    expect(D.schwaerz).toEqual([{ profil: "p-a", datum: "2026-11-02", thema_id: "t1", feld: "erledigt", version: 4 }]);
+  });
+  it("refus · sans personne choisie, aucun Schwärzen possible (le choix d'abord)", () => {
+    S.datenschutz = true;
+    const b = rendern(PersonLeser, { ...props, profil: null });
+    expect(b.find((e) => typeof e.type === "function" && e.type.name === "LeserMitSchwaerzen")).toBeUndefined();
+    expect(vom(b, MeinTagesbericht)).toBeUndefined();
   });
 });
 

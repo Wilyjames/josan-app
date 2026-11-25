@@ -36,6 +36,9 @@
 //   · A11 (champ d'écriture) : tb-schreib*, tb-werkzeugleiste, tb-marker-<gelb|gruen|blau|rosa> (§16) ;
 //     la feuille « Groß schreiben » est un <dialog> ouvert par showModal() : la couche haute du
 //     navigateur la pose au-dessus de tout, sans position fixe ni z-index ici. button.tb-hinweis : 44 px.
+//   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
+//     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
+//     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -451,6 +454,35 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-modul,.tb-modul *,.tb-modul *::after{transition:none;animation:none}
   .tb-schreib-blatt,.tb-schreib-blatt *{transition:none;animation:none}
   .tb-gespeichert{animation:none}
+}
+
+/* — 18 · Datenschutz (A+2, fiche TB.2 FICHE 2) : la carte Art. 13, « Meine Daten », « Schwärzen » (posée AVANT 17, que A12 garde la dernière) — */
+.tb-datenschutz,.tb-meine-daten{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-meine-daten{border-inline-start-color:var(--linie-stark)}
+.tb-datenschutz-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-datenschutz-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-datenschutz-kopf>span{font-size:var(--fs-xs);color:var(--tx-muted)}
+.tb-datenschutz-text{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;max-width:72ch}
+.tb-datenschutz-text>p{margin:0;font-size:var(--fs-sm);line-height:1.55;color:var(--tinte);overflow-wrap:break-word;text-wrap:pretty}
+.tb-datenschutz-text strong{font-weight:650}
+.tb-datenschutz-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-meine-daten :is(h4,h5,h6){margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body)}
+.tb-meine-daten :is(ul){margin:0;padding-inline-start:1.2em;min-width:0}
+.tb-meine-daten li{overflow-wrap:break-word}
+.tb-meine-daten-jahr{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding-top:var(--sp-2);border-top:1px solid var(--linie)}
+.tb-meine-daten-tag{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+[data-theme=dark] .tb-meine-daten-tag{border-color:var(--linie)}
+.tb-korrektur{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-korrektur--geschwaerzt{font-weight:650;color:var(--tinte)}
+.tb-schwaerzen{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche));border-radius:999px;background:var(--flaeche);color:var(--st-gefahr);font:inherit;font-size:var(--fs-sm);font-weight:650;line-height:1.3;cursor:pointer}
+.tb-schwaerzen:hover{background:var(--st-gefahr-fl)}
+.tb-schwaerzen:disabled{cursor:not-allowed;opacity:.6}
+.tb-geschwaerzt{display:block;font-style:italic;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body)}
+@media(max-width:640px){
+  .tb-datenschutz,.tb-meine-daten{padding:var(--sp-3)}
+  .tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+  .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */

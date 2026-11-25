@@ -22,8 +22,14 @@ export const ENTWURF_PRAEFIX = "tagesbericht:entwurf:";
 export const ENTWURF_TAGE = 14;
 const LEBENSDAUER_MS = ENTWURF_TAGE * 24 * 60 * 60 * 1000;
 
-/** La clé d'un brouillon : `tagesbericht:entwurf:<profil>:<datum>`. */
-export const entwurfSchluessel = (profil, datum) => ENTWURF_PRAEFIX + String(profil || "ich") + ":" + String(datum || "");
+/** La clé d'un brouillon : `tagesbericht:entwurf:<profil>:<datum>`. SANS profil : null — aucun brouillon ne
+ *  s'écrit ni ne se lit (fiche TB.2 FICHE 2, plus de repli « ich » : un brouillon sans propriétaire serait lu par
+ *  le compte suivant). */
+export const entwurfSchluessel = (profil, datum) => {
+  const p = profil == null ? "" : String(profil).trim();
+  return p ? ENTWURF_PRAEFIX + p + ":" + String(datum || "") : null;
+};
+const istSchluessel = (k) => typeof k === "string" && k.startsWith(ENTWURF_PRAEFIX);
 
 /** Le profil d'une clé de brouillon (ou null si la clé n'en est pas une). */
 const profilVon = (k) => {
@@ -52,6 +58,7 @@ function entwurfSchluesselAlle(a) {
 
 /** Lire SON brouillon. Plus vieux que 14 jours, illisible : effacé, jamais rendu. */
 export function entwurfLesen(k, jetzt = Date.now()) {
+  if (!istSchluessel(k)) return null;
   const a = ablage();
   if (!a) return null;
   const r = roh(a, k);
@@ -61,12 +68,13 @@ export function entwurfLesen(k, jetzt = Date.now()) {
 }
 
 export function entwurfSchreiben(k, wert) {
+  if (!istSchluessel(k)) return;
   const a = ablage();
   if (!a) return;
   try { a.setItem(k, JSON.stringify(wert)); } catch { /* plein, privé : la saisie continue sans brouillon */ }
 }
 
-export function entwurfLoeschen(k) { const a = ablage(); if (a) entfernen(a, k); }
+export function entwurfLoeschen(k) { if (!istSchluessel(k)) return; const a = ablage(); if (a) entfernen(a, k); }
 
 /** ② + ③ : efface les brouillons d'un autre profil que `profil` (si donné) et ceux de plus de 14 jours.
  *  @returns {number} le nombre de brouillons effacés */

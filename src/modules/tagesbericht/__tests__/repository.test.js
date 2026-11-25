@@ -7,6 +7,9 @@
 //  ④ la démo montre chaque état d'écran ; les pannes se simulent ;
 //  ⑤ alignée sur le serveur corrigé (relecture TB.2, A1 ⑧ ⑬ ⑭ ⑮ ⑯ ⑰) : jour futur, signal,
 //     korrekturen sans texte, zuordnung, vertretung bornée, rejeu identique.
+//  ⑥ A+2 (fiche TB.2 FICHE 2) : hinweisLesen, hinweisBestaetigen, auskunft, schwaerzen — paramètres p_* du contrat
+//     §2 ter (tous passés, null compris ; aucun profil pour l'Auskunft) ; la démo rend les mêmes formes et les
+//     mêmes refus, dans le même ordre que 20261125100000 ; HINWEIS_FASSUNG = tagesbericht_hinweis_fassung().
 //  Supabase simulé (vi.mock) : aucun appel réseau. Données inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -19,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT } from "../repository.js";
-import { TEXT_MAX } from "../konstanten.js";
+import { TEXT_MAX, HINWEIS_FASSUNG, AUFBEWAHRUNG } from "../konstanten.js";
 import {
   demoSpeicherErstellen, _demoZuruecksetzen, demoStoerungSetzen, demoTagesbericht, DEMO_ICH, DEMO_PROFILE, DEMO_THEMEN,
 } from "../demo.js";
@@ -70,10 +73,15 @@ describe("① les RPC du contrat", () => {
     const quelle = fs.readFileSync(path.resolve(process.cwd(), "src/modules/tagesbericht/repository.js"), "utf8");
     const genannt = [...quelle.matchAll(/supabase\.rpc\("([a-z_]+)"/g)].map((m) => m[1]).sort();
     const LOT5 = ["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_stand"];
-    expect(genannt).toEqual(["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team"]);
+    const DS = ["tagesbericht_auskunft", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen", "tagesbericht_text_schwaerzen"];
+    expect(genannt).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
+      "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen"]);
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
     const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
-    for (const n of genannt) expect(LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
+    const migDs = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
+    for (const n of genannt) expect(DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
+    // A+2 : jamais la purge (A+1b, service_role seul) depuis le client
+    expect(quelle).not.toMatch(/aufbewahrung_purgen/);
   });
 
   it("stammSchreiben : 0 ou plus de 500 opérations → refus sans requête", async () => {
@@ -447,5 +455,163 @@ describe("⑤ alignée sur le serveur corrigé (relecture TB.2)", () => {
     expect(istFehler(f({ erledigt: "x".repeat(TEXT_MAX) }))).toBe(false);
     const s2 = neu();
     expect(s2.tagSchreiben({ datum: HEUTE, tag: { eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, geplant: 42 }] } })).toEqual({ fehler: "geplant: Text erwartet", code: "22023" });
+  });
+});
+
+// ============================================================
+describe("⑥ A+2 · Datenschutz : la porte et la démo (contrat §2 ter)", () => {
+  const HEUTE = "2026-11-24";
+  const neu = (o = {}) => demoSpeicherErstellen({ heute: HEUTE, ...o });
+  const KEIN_RECHT = "Keine Berechtigung — nur den eigenen Tagesbericht";
+
+  it("les RPC : hinweis_lesen({}), hinweis_bestaetigen(p_fassung), auskunft(p_jahr) SANS profil, text_schwaerzen(les 5 p_*)", async () => {
+    await repo.hinweisLesen();
+    await repo.hinweisBestaetigen(1);
+    await repo.hinweisBestaetigen(undefined);
+    await repo.auskunft();
+    await repo.auskunft({ jahr: 2026, profil: DEMO_PROFILE.ben });   // un profil glissé n'est JAMAIS transmis
+    await repo.schwaerzen({ datum: "2026-11-23", thema_id: DEMO_THEMEN.einsatzplanung, feld: "erledigt", version: 2 });
+    await repo.schwaerzen({ profil: DEMO_PROFILE.ben, datum: "2026-11-23", feld: "verlauf", version: "3" });
+    expect(aufrufe).toEqual([
+      ["tagesbericht_hinweis_lesen", {}],
+      ["tagesbericht_hinweis_bestaetigen", { p_fassung: 1 }],
+      ["tagesbericht_hinweis_bestaetigen", { p_fassung: null }],
+      ["tagesbericht_auskunft", { p_jahr: null }],
+      ["tagesbericht_auskunft", { p_jahr: 2026 }],
+      ["tagesbericht_text_schwaerzen", { p_profil: null, p_datum: "2026-11-23", p_thema_id: DEMO_THEMEN.einsatzplanung, p_feld: "erledigt", p_version: 2 }],
+      ["tagesbericht_text_schwaerzen", { p_profil: DEMO_PROFILE.ben, p_datum: "2026-11-23", p_thema_id: null, p_feld: "verlauf", p_version: 3 }],
+    ]);
+  });
+
+  it("refus · les messages du serveur tels quels (42501 clé AUS, 22023 Fassung / Jahr / Feld, 40001)", async () => {
+    antwort({ data: null, error: { code: "42501", message: "Datenschutz-Funktionen sind ausgeschaltet" } });
+    expect(await repo.hinweisLesen()).toEqual({ fehler: "Datenschutz-Funktionen sind ausgeschaltet", code: "42501" });
+    antwort({ data: null, error: { code: "22023", message: "Veraltete Fassung des Datenschutzhinweises — bitte neu laden" } });
+    expect(await repo.hinweisBestaetigen(2)).toEqual({ fehler: "Veraltete Fassung des Datenschutzhinweises — bitte neu laden", code: "22023" });
+    antwort({ data: null, error: { code: "22023", message: "Jahr ungültig" } });
+    expect(await repo.auskunft({ jahr: 1999 })).toEqual({ fehler: "Jahr ungültig", code: "22023" });
+    antwort({ data: null, error: { code: "40001", message: KONFLIKT } });
+    expect(await repo.schwaerzen({ datum: "2026-11-23", feld: "verlauf", version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+    antwort({ data: null, error: { code: "PGRST202", message: "Could not find the function public.tagesbericht_auskunft" } });
+    expect(await repo.auskunft()).toEqual({ fehler: "Meine Daten konnten nicht geladen werden.", code: "PGRST202" });
+  });
+
+  it("HINWEIS_FASSUNG = tagesbericht_hinweis_fassung() de la migration ; AUFBEWAHRUNG = §0 Q5", () => {
+    const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
+    const m = /function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?select (\d+)/.exec(mig);
+    expect(m && Number(m[1])).toBe(HINWEIS_FASSUNG);
+    expect(AUFBEWAHRUNG).toEqual({ textJahre: 3, vorschlagTage: 90, entwurfTage: 14 });
+  });
+
+  it("démo · sous DEMO aucune requête ; Hinweis : rien de lu, puis « Verstanden » ; rejeu garde la première date", async () => {
+    zustand.demo = true;
+    const h0 = await repo.hinweisLesen();
+    expect(h0).toEqual({ aktuell: HINWEIS_FASSUNG, fassung: null, am: null });
+    const h1 = await repo.hinweisBestaetigen(HINWEIS_FASSUNG);
+    expect(h1).toMatchObject({ aktuell: 1, fassung: 1 });
+    expect(typeof h1.am).toBe("string");
+    const h2 = await repo.hinweisBestaetigen(HINWEIS_FASSUNG);
+    expect(h2.am).toBe(h1.am);
+    expect(aufrufe).toEqual([]);
+  });
+
+  it("refus · démo : Fassung 0, 2 ou null → 22023 ; clé AUS → 42501 sur les quatre ; rien écrit", () => {
+    const s = neu();
+    for (const f of [0, 2, null]) expect(s.hinweisBestaetigen(f)).toEqual({ fehler: "Veraltete Fassung des Datenschutzhinweises — bitte neu laden", code: "22023" });
+    expect(s.hinweisLesen().fassung).toBeNull();
+    const aus = neu({ datenschutz: false });
+    const vorher = JSON.stringify(aus._stand());
+    for (const r of [aus.hinweisLesen(), aus.hinweisBestaetigen(1), aus.auskunft(null), aus.schwaerzen({ p_datum: HEUTE, p_feld: "verlauf", p_version: 1 })]) {
+      expect(r).toEqual({ fehler: "Datenschutz-Funktionen sind ausgeschaltet", code: "42501" });
+    }
+    expect(JSON.stringify(aus._stand())).toBe(vorher);
+  });
+
+  it("démo · Auskunft sommaire : soi seul, la forme du contrat, jamais von_profil ; refus · année 1999 ou future → 22023", () => {
+    const s = neu();
+    const a = s.auskunft(null);
+    expect(Object.keys(a).sort()).toEqual(["erinnerungen", "jahre", "person", "zuordnungen"]);
+    expect(Object.keys(a.person).sort()).toEqual(["farbe", "geaendert_am", "hinweis_am", "hinweis_fassung", "profil_id", "std_bis", "std_von"]);
+    expect(a.person.profil_id).toBe(DEMO_ICH);
+    expect(a.zuordnungen.map((z) => [z.funktion, z.art])).toEqual(expect.arrayContaining([["Disposition", "haupt"], ["Abrechnung", "vertretung"]]));
+    for (const z of a.zuordnungen) expect(Object.keys(z).sort()).toEqual(["archiviert", "art", "funktion", "funktion_id", "gueltig_ab", "gueltig_bis"]);
+    expect(a.jahre.map((j) => j.jahr)).toContain(2026);
+    expect(a.erinnerungen.length).toBeGreaterThan(0);
+    for (const e of a.erinnerungen) expect(Object.keys(e).sort()).toEqual(["archiviert", "gesendet_am", "kanal", "tag", "tage"]);
+    const json = JSON.stringify(a);
+    expect(json).not.toContain("von_profil");
+    for (const andere of [DEMO_PROFILE.ben, DEMO_PROFILE.carla, DEMO_PROFILE.david]) expect(json).not.toContain(andere);
+    for (const j of [1999, 2027]) expect(s.auskunft(j)).toEqual({ fehler: "Jahr ungültig", code: "22023" });
+  });
+
+  it("démo · Auskunft d'une année : les jours, leurs korrekturen, les tâches citées — jamais un jour d'autrui", () => {
+    const s = neu();
+    const a = s.auskunft(2026);
+    expect(a.jahr).toBe(2026);
+    expect(a.tage.length).toBe(s.auskunft(null).jahre.find((j) => j.jahr === 2026).tage);
+    for (const g of a.tage) expect(Object.keys(g)).toEqual(expect.arrayContaining(["datum", "version", "eintraege", "korrekturen", "erstellt_am", "archiviert"]));
+    expect(a.tage.some((g) => g.korrekturen.some((k) => k.feld === "zeit" && k.vorher))).toBe(true);
+    const ids = new Set(a.tage.flatMap((g) => g.eintraege.map((e) => e.thema_id)));
+    expect(new Set(a.themen.map((t) => t.id))).toEqual(ids);
+    const eigene = s._stand().tage.filter((g) => g.profil_id === DEMO_ICH && g.datum.startsWith("2026")).length;
+    expect(a.tage.length).toBe(eigene);
+  });
+
+  it("démo · Schwärzen soi : champ null, version + 1, korrektur { art:'geschwaerzt', durch:'selbst' } sans texte", () => {
+    const s = neu();
+    const tag = s.lesen({ von: "2026-11-01", bis: "2026-11-23" }).tage.find((g) => g.eintraege.some((e) => e.erledigt));
+    const e = tag.eintraege.find((x) => x.erledigt);
+    const r = s.schwaerzen({ p_datum: tag.datum, p_thema_id: e.thema_id, p_feld: "erledigt", p_version: tag.version });
+    expect(r.version).toBe(tag.version + 1);
+    expect(r.eintraege.find((x) => x.thema_id === e.thema_id).erledigt).toBeNull();
+    const k = s._stand().tage.find((g) => g.profil_id === DEMO_ICH && g.datum === tag.datum).korrekturen.at(-1);
+    expect(k).toMatchObject({ art: "geschwaerzt", feld: "erledigt", thema_id: e.thema_id, durch: "selbst" });
+    expect(Object.keys(k).sort()).toEqual(["am", "art", "durch", "feld", "thema_id"]);
+    expect(JSON.stringify(s._stand().tage.map((g) => g.korrekturen))).not.toContain(e.erledigt);
+  });
+
+  it("démo · leitung sur un autre → durch:'leitung' ; refus · un bureau sur un autre profil → 42501, rien écrit", () => {
+    const ben = (st) => st.lesen({ profil: DEMO_PROFILE.ben, von: "2026-11-01", bis: "2026-11-23" }).tage.find((g) => g.eintraege.some((x) => x.erledigt));
+    const s = neu();
+    const t = ben(s);
+    const e = t.eintraege.find((x) => x.erledigt);
+    const r = s.schwaerzen({ p_profil: DEMO_PROFILE.ben, p_datum: t.datum, p_thema_id: e.thema_id, p_feld: "erledigt", p_version: t.version });
+    expect(r.version).toBe(t.version + 1);
+    expect(s._stand().tage.find((g) => g.profil_id === DEMO_PROFILE.ben && g.datum === t.datum).korrekturen.at(-1).durch).toBe("leitung");
+    const buero = neu({ leitung: false });
+    const vorher = JSON.stringify(buero._stand());
+    expect(buero.schwaerzen({ p_profil: DEMO_PROFILE.ben, p_datum: t.datum, p_thema_id: e.thema_id, p_feld: "erledigt", p_version: t.version }))
+      .toEqual({ fehler: KEIN_RECHT, code: "42501" });
+    expect(JSON.stringify(buero._stand())).toBe(vorher);
+  });
+
+  it("refus · démo : feld inconnu, verlauf AVEC thema, texte SANS thema → 22023 ; jour absent → 22023 ; version périmée → 40001 ; champ vide → 22023 ; rien écrit", () => {
+    const s = neu();
+    const tag = s.lesen({ von: "2026-11-01", bis: "2026-11-23" }).tage.find((g) => g.eintraege.some((e) => e.erledigt));
+    const e = tag.eintraege.find((x) => x.erledigt);
+    const vorher = JSON.stringify(s._stand());
+    const FELD = { fehler: "Schwärzen: Feld ungültig", code: "22023" };
+    expect(s.schwaerzen({ p_datum: tag.datum, p_thema_id: e.thema_id, p_feld: "status", p_version: tag.version })).toEqual(FELD);
+    expect(s.schwaerzen({ p_datum: tag.datum, p_thema_id: e.thema_id, p_feld: null, p_version: tag.version })).toEqual(FELD);
+    expect(s.schwaerzen({ p_datum: tag.datum, p_thema_id: e.thema_id, p_feld: "verlauf", p_version: tag.version })).toEqual(FELD);
+    expect(s.schwaerzen({ p_datum: tag.datum, p_feld: "erledigt", p_version: tag.version })).toEqual(FELD);
+    expect(s.schwaerzen({ p_datum: "2026-01-02", p_feld: "verlauf", p_version: 1 })).toEqual({ fehler: "Kein Eintrag an diesem Tag", code: "22023" });
+    expect(s.schwaerzen({ p_datum: tag.datum, p_thema_id: e.thema_id, p_feld: "erledigt", p_version: tag.version + 5 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+    const leer = tag.eintraege.find((x) => x.zielbezug == null);
+    expect(s.schwaerzen({ p_datum: tag.datum, p_thema_id: leer.thema_id, p_feld: "zielbezug", p_version: tag.version })).toEqual({ fehler: "Nichts zu schwärzen", code: "22023" });
+    expect(JSON.stringify(s._stand())).toBe(vorher);
+  });
+
+  it("démo · Verlauf : plus aucune « vorher » non nulle, feld et am gardés ; rejeu → 22023 « Nichts zu schwärzen »", () => {
+    const s = neu();
+    const jahr = s.auskunft(2026);
+    const tag = jahr.tage.find((g) => g.korrekturen.some((k) => Object.prototype.hasOwnProperty.call(k, "vorher") && k.vorher != null));
+    const r = s.schwaerzen({ p_datum: tag.datum, p_feld: "verlauf", p_version: tag.version });
+    expect(r.version).toBe(tag.version + 1);
+    const nach = s.auskunft(2026).tage.find((g) => g.datum === tag.datum).korrekturen;
+    const alt = tag.korrekturen.filter((k) => Object.prototype.hasOwnProperty.call(k, "vorher"));
+    expect(nach.filter((k) => Object.prototype.hasOwnProperty.call(k, "vorher")).map((k) => [k.feld, k.am, k.vorher])).toEqual(alt.map((k) => [k.feld, k.am, null]));
+    expect(nach.at(-1)).toMatchObject({ art: "geschwaerzt", feld: "verlauf", thema_id: null, durch: "selbst" });
+    expect(s.schwaerzen({ p_datum: tag.datum, p_feld: "verlauf", p_version: r.version })).toEqual({ fehler: "Nichts zu schwärzen", code: "22023" });
   });
 });

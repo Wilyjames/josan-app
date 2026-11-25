@@ -39,6 +39,10 @@
 //     serveur n'est que proposé, comme après un 40001.
 //
 //  nurLesen (la GF) : aucun champ éditable, aucun bouton, aucun envoi.
+//  A+2 (fiche TB.2 FICHE 2, Art. 17) : `onSchwaerzen({ datum, thema_id, feld, version })` facultatif, lu SEULEMENT
+//  en lecture voulue (nurLesen de l'appelant — jamais sur son propre éditeur, ni pour un jour futur) : un bouton
+//  « Schwärzen » sous chaque champ non vide, une confirmation (frage), l'appel avec la version LUE ; le champ vidé
+//  se lit « — geschwärzt — » ; un refus montre le message du serveur tel quel. Absent : le rendu d'hier.
 //  Un jour FUTUR (datum > aujourd'hui, jour de Berlin : heuteIso de lib/dates.js) :
 //   · jusqu'à J+VORAUS_TAGE (90) : une absence à l'avance, rien d'autre — seul le statut s'ouvre, limité à
 //     VORAUS_STATUS (Urlaub, Frei) et vide ; ni heures, ni tâches ; p_tag part sans heures ni entrées
@@ -56,6 +60,7 @@ import ThemaKarte, { EingabeRest } from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { istLeer } from "../textFormat.js";
+import { frage } from "../../../lib/frage.js";
 import { entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwuerfeAufraeumen, entwurfWacheStarten } from "../entwurfAblage.js";
 
 /** La pause de frappe avant l'enregistrement automatique. */
@@ -69,7 +74,8 @@ const UNGUELTIG = "22023";
 
 /** Le brouillon local d'un jour, par profil et date : la seule porte est entwurfAblage.js (N2, DSGVO :
  *  purge à la déconnexion, jamais le brouillon d'un autre profil, 14 jours au plus). */
-const entwurfSchluesselFuer = (bericht, datum) => entwurfSchluessel((bericht && bericht.profil_id) || "ich", datum);
+//  Sans profil_id : pas de clé (null), donc aucun brouillon écrit ni lu (fiche TB.2 FICHE 2 : plus de repli « ich »).
+const entwurfSchluesselFuer = (bericht, datum) => entwurfSchluessel((bericht && bericht.profil_id) || null, datum);
 const ablageLesen = (k) => entwurfLesen(k);
 const ablageSchreiben = (k, wert) => entwurfSchreiben(k, wert);
 const ablageLoeschen = (k) => entwurfLoeschen(k);
@@ -207,7 +213,7 @@ function langesDatum(datum) {
 
 const sicher = (f, ersatz) => { try { const v = f(); return v == null ? ersatz : v; } catch { return ersatz; } };
 
-export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden }) {
+export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen }) {
   const heute = heuteIso();
   const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heute;
   const imVoraus = zukunft && !nurLesenProp && String(datum) <= berlinTagPlus(heute, VORAUS_TAGE);   // absence à l'avance
@@ -228,6 +234,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [stand, setStand] = useState(start.dirty ? "ungespeichert" : "gespeichert");   // + speichert · konflikt · offline
   const [fehler, setFehler] = useState(null);          // { ziel, text }
   const [nachgetragen, setNachgetragen] = useState(!!(serverTag && serverTag.nachgetragen));
+  // A+2 : Schwärzen (leitung, lecture seule) — les champs vidés à l'instant (« datum|thema|feld ») et le dernier refus.
+  const schwaerzenAn = !!nurLesenProp && typeof onSchwaerzen === "function";
+  const [geschwaerzt, setGeschwaerzt] = useState(() => new Set());
+  const [schwaerzFehler, setSchwaerzFehler] = useState(null);   // { datum, text }
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
   // la minuterie, l'écriture en cours. Lu et écrit dans les gestes et les effets seulement.
@@ -417,6 +427,42 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     Promise.resolve(p).then(() => setTimeout(() => { const y = box.current; if (y.konflikt && y.aufsetzen) y.aufsetzen(); }, 0), () => {});
   };
 
+  /** A+2 : confirmer, puis schwärzen le champ `feld` de la tâche `themaId`, avec la version LUE. */
+  const schwaerzenFragen = async (themaId, feld) => {
+    const z = box.current;
+    if (!schwaerzenAn || z.schwaerzt) return;
+    const ja = await frage({
+      titel: tt("Diesen Text endgültig schwärzen?"),
+      text: tt("Er wird gelöscht und kann nicht wiederhergestellt werden. Die Person sieht unter „Meine Daten“, dass die Geschäftsführung geschwärzt hat."),
+      okLabel: tt("Schwärzen"), abbrechenLabel: tt("Abbrechen"), gefahr: true,
+    });
+    if (!ja) return;
+    const tagDatum = z.datum;
+    z.schwaerzt = true;
+    let r;
+    try { r = await onSchwaerzen({ datum: tagDatum, thema_id: themaId, feld, version: z.serverVersion }); }
+    catch (e) { r = { fehler: meldungVon(e), code: codeVon(e) }; }
+    z.schwaerzt = false;
+    if (!r || typeof r !== "object" || r.fehler != null || r.error) {
+      const text = (r && (r.fehler || meldungVon(r.error))) || tt("Nicht geschwärzt — bitte erneut versuchen.");
+      setSchwaerzFehler({ datum: tagDatum, text });
+      return;
+    }
+    setSchwaerzFehler(null);
+    setGeschwaerzt((alt) => new Set([...alt, tagDatum + "|" + themaId + "|" + feld]));
+    // le champ se vide tout de suite ; la relecture (hooks.js) apporte la version neuve
+    if (z.datum === tagDatum) {
+      const alt = z.entwurf;
+      const e = alt.eintraege[themaId];
+      if (e) { z.entwurf = { ...alt, eintraege: { ...alt.eintraege, [themaId]: { ...e, [feld]: "" } } }; setEntwurf(z.entwurf); }
+    }
+  };
+  const geschwaerztFuer = (themaId) => {
+    const r = {};
+    for (const f of FELD_KEYS) if (geschwaerzt.has(datum + "|" + themaId + "|" + f)) r[f] = true;
+    return r;
+  };
+
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
   const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
@@ -528,7 +574,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                 <ThemaKarte key={t.id} thema={t} nr={ti + 1} idPraefix={basis} nurLesen={nurLesen}
                   eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
-                  onAendern={(feld, wert) => textAendern(t.id, feld, wert)} />
+                  onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
+                  {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})} />
               );
             })}
           </section>
@@ -536,6 +583,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       })}
 
       {fehler && !fehler.ziel ? <p className="tb-fehler" role="alert">{fehler.text}</p> : null}
+      {schwaerzenAn && schwaerzFehler && schwaerzFehler.datum === datum
+        ? <p className="tb-fehler" role="alert" data-anker="tagesbericht.schwaerzen.fehler">{schwaerzFehler.text}</p> : null}
 
       {stand === "konflikt" ? (
         <div className="tb-fehler" role="alert">

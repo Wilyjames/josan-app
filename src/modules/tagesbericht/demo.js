@@ -33,13 +33,18 @@
 //  `teamPost` du magasin). La démo montre des personnes en retard (David, Anna, Ben) et une à jour (Carla, sur
 //  les trente derniers jours) ; David a été rappelé avant-hier, Ben aujourd'hui (bouton grisé).
 //
+//  A+2 (fiche TB.2 FICHE 2) — Datenschutz : `hinweisLesen`, `hinweisBestaetigen`, `auskunft`, `schwaerzen` suivent
+//  20261125100000 (mêmes formes, mêmes refus, MOT POUR MOT) ; personne n'a lu le Hinweis au départ (la carte se
+//  montre) ; Anna a un jour à l'heure corrigée (« Verlauf schwärzen ») et un rappel archivé. `datenschutz: false` =
+//  la clé AUS (42501 « Datenschutz-Funktionen sind ausgeschaltet »).
+//
 //  DONNÉES INVENTÉES : trois fonctions, huit tâches en vigueur (+ deux d'historique), quatre
 //  personnes de démo en activité et une partie. Aucun nom réel, aucune donnée du classeur. Rien n'est écrit au serveur ni sur
 //  l'appareil : un rechargement de la page repart du magasin d'origine.
 // ============================================================
 import { heuteIso, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { feiertageLand } from "../../lib/feiertageLand.js";
-import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND } from "./konstanten.js";
+import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND, HINWEIS_FASSUNG } from "./konstanten.js";
 import { sollTage, tagErfasst } from "./logic.js";
 import { erinnerungText } from "./erinnerung.js";
 
@@ -133,10 +138,11 @@ function anfang(heute) {
     zu(9, P.eva, "verwaltung", "haupt", { gueltig_bis: "2026-05-31" }),
   ];
   const personen = [
-    { profil_id: P.anna, std_von: null, std_bis: null, farbe: "tuerkisblau" },
-    { profil_id: P.ben, std_von: "08:00", std_bis: "16:30", farbe: "bernstein" },
-    { profil_id: P.carla, std_von: "09:00", std_bis: "13:00", farbe: "smaragd" },
-    { profil_id: P.david, std_von: null, std_bis: null, farbe: "amethyst" },
+    // A+2 : hinweis_fassung / hinweis_am (20261125100000) — personne n'a encore lu le Datenschutzhinweis
+    { profil_id: P.anna, std_von: null, std_bis: null, farbe: "tuerkisblau", geaendert_am: `${START}T08:00:00.000Z`, hinweis_fassung: null, hinweis_am: null },
+    { profil_id: P.ben, std_von: "08:00", std_bis: "16:30", farbe: "bernstein", geaendert_am: `${START}T08:00:00.000Z`, hinweis_fassung: null, hinweis_am: null },
+    { profil_id: P.carla, std_von: "09:00", std_bis: "13:00", farbe: "smaragd", geaendert_am: `${START}T08:00:00.000Z`, hinweis_fassung: null, hinweis_am: null },
+    { profil_id: P.david, std_von: null, std_bis: null, farbe: "amethyst", geaendert_am: `${START}T08:00:00.000Z`, hinweis_fassung: null, hinweis_am: null },
   ];
   const signale = [];   // vide jusqu'à la Stufe C (le serveur refuse l'op « signal » en Stufe A)
 
@@ -245,6 +251,9 @@ function anfang(heute) {
         gesendet_am: `${berlinTagPlus(heute, -2)}T08:40:00.000Z`, kanal: "team", archiviert_am: null },
       { id: eid(2), an_profil: P.ben, von_profil: P.anna, tage: [werktage[9]].filter(Boolean), tag: heute,
         gesendet_am: `${heute}T07:15:00.000Z`, kanal: "team", archiviert_am: null },
+      // A+2 (« Meine Daten ») : un rappel à Anna, dont le Team a échoué (archivé : il ne compte plus au stand)
+      { id: eid(3), an_profil: P.anna, von_profil: P.ben, tage: [werktage[23]].filter(Boolean), tag: berlinTagPlus(heute, -20),
+        gesendet_am: `${berlinTagPlus(heute, -20)}T09:05:00.000Z`, kanal: "fehlgeschlagen", archiviert_am: `${berlinTagPlus(heute, -20)}T09:05:01.000Z` },
     ],
     teamPost: [],
   };
@@ -567,12 +576,84 @@ function kanalAuf(s, ich, id, kanal) {
   return { id: r.id, kanal };
 }
 
-export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false } = {}) {
+// ---- A+2 · Datenschutz (mêmes règles et messages que 20261125100000) ----
+const DATENSCHUTZ_AUS = "Datenschutz-Funktionen sind ausgeschaltet";
+/** = tagesbericht_hinweis_fassung() du serveur = HINWEIS_FASSUNG de konstanten.js. */
+const DEMO_HINWEIS_FASSUNG = HINWEIS_FASSUNG;
+function hinweisAuf(s, ich) {
+  const p = s.personen.find((x) => x.profil_id === ich);
+  return { aktuell: DEMO_HINWEIS_FASSUNG, fassung: p ? p.hinweis_fassung ?? null : null, am: p ? p.hinweis_am ?? null : null };
+}
+function bestaetigenAuf(s, ich, fassung) {
+  if (fassung !== DEMO_HINWEIS_FASSUNG) refus("Veraltete Fassung des Datenschutzhinweises — bitte neu laden", "22023");
+  let p = s.personen.find((x) => x.profil_id === ich);
+  const jetzt = new Date().toISOString();
+  // une ligne absente est créée sans toucher std_*, farbe ; rejeu = la première date
+  if (!p) { p = { profil_id: ich, std_von: null, std_bis: null, farbe: null, geaendert_am: jetzt, hinweis_fassung: null, hinweis_am: null }; s.personen.push(p); }
+  if (p.hinweis_fassung !== fassung) p.hinweis_am = jetzt;
+  p.hinweis_fassung = fassung;
+  return hinweisAuf(s, ich);
+}
+function auskunftAuf(s, ich, heute, jahr) {
+  if (jahr != null && (!Number.isInteger(jahr) || jahr < 2000 || jahr > Number(heute.slice(0, 4)))) refus("Jahr ungültig", "22023");
+  const meine = s.tage.filter((g) => g.profil_id === ich);
+  if (jahr == null) {
+    const p = s.personen.find((x) => x.profil_id === ich);
+    const funktion = (id) => (s.funktionen.find((f) => f.id === id) || { name: null }).name;
+    const jahre = new Map();
+    for (const g of meine) { const j = Number(g.datum.slice(0, 4)); jahre.set(j, (jahre.get(j) || 0) + 1); }
+    return {
+      person: p ? { profil_id: p.profil_id, std_von: p.std_von, std_bis: p.std_bis, farbe: p.farbe, geaendert_am: p.geaendert_am ?? null,
+        hinweis_fassung: p.hinweis_fassung ?? null, hinweis_am: p.hinweis_am ?? null } : null,
+      zuordnungen: s.zuordnungen.filter((z) => z.profil_id === ich)
+        .sort((a, b) => nachTyp(a.gueltig_ab, b.gueltig_ab) || nachTyp(a.funktion_id, b.funktion_id))
+        .map((z) => ({ funktion_id: z.funktion_id, funktion: funktion(z.funktion_id), art: z.art, gueltig_ab: z.gueltig_ab, gueltig_bis: z.gueltig_bis, archiviert: !!z.archiviert_am })),
+      jahre: [...jahre.entries()].sort((a, b) => a[0] - b[0]).map(([j, n]) => ({ jahr: j, tage: n })),
+      // jamais von_profil (qui a rappelé)
+      erinnerungen: s.erinnerungen.filter((e) => e.an_profil === ich).sort((a, b) => nachTyp(a.gesendet_am, b.gesendet_am))
+        .map((e) => ({ tag: e.tag, tage: [...e.tage], gesendet_am: e.gesendet_am, kanal: e.kanal, archiviert: !!e.archiviert_am })),
+    };
+  }
+  const tage = meine.filter((g) => Number(g.datum.slice(0, 4)) === jahr).sort((a, b) => nachTyp(a.datum, b.datum));
+  const zitiert = new Set(tage.flatMap((g) => g.eintraege.map((e) => e.thema_id)));
+  return {
+    jahr,
+    tage: tage.map((g) => ({ ...tagJson(g), korrekturen: kopie(g.korrekturen || []), erstellt_am: g.erstellt_am || g.geaendert_am, archiviert: !!g.archiviert_am })),
+    themen: s.themen.filter((t) => zitiert.has(t.id)).sort((a, b) => nachTyp(a.funktion_id, b.funktion_id) || a.position - b.position || nachTyp(a.id, b.id))
+      .map((t) => ({ id: t.id, funktion_id: t.funktion_id, titel: t.titel })),
+  };
+}
+function schwaerzenAuf(s, ich, leitung, { p_profil = null, p_datum, p_thema_id = null, p_feld, p_version } = {}) {
+  // l'ordre des refus est celui de tagesbericht_text_schwaerzen
+  const wer = p_profil || ich;
+  if (wer !== ich && !leitung) refus("Keine Berechtigung — nur den eigenen Tagesbericht", "42501");
+  if (p_feld == null || !["erledigt", "geplant", "zielbezug", "verlauf"].includes(p_feld) || (p_feld === "verlauf") !== (p_thema_id == null)) refus("Schwärzen: Feld ungültig", "22023");
+  const g = s.tage.find((x) => x.profil_id === wer && x.datum === p_datum && !x.archiviert_am);
+  if (!g) refus("Kein Eintrag an diesem Tag", "22023");
+  if (p_version == null || Number(p_version) !== g.version) refus(KONFLIKT, "40001");
+  const k = g.korrekturen || (g.korrekturen = []);
+  if (p_feld === "verlauf") {
+    if (!k.some((e) => e && Object.prototype.hasOwnProperty.call(e, "vorher") && e.vorher != null)) refus("Nichts zu schwärzen", "22023");
+    g.korrekturen = k.map((e) => (e && Object.prototype.hasOwnProperty.call(e, "vorher") ? { ...e, vorher: null } : e));
+  } else {
+    const e = g.eintraege.find((x) => x.thema_id === p_thema_id && x[p_feld] != null);
+    if (!e) refus("Nichts zu schwärzen", "22023");
+    e[p_feld] = null;
+  }
+  const jetzt = new Date().toISOString();
+  g.version += 1;
+  g.geaendert_am = jetzt;
+  g.korrekturen.push({ art: "geschwaerzt", feld: p_feld, thema_id: p_thema_id, am: jetzt, durch: wer === ich ? "selbst" : "leitung" });   // un rôle, jamais un uuid
+  return tagJson(g);
+}
+
+export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true } = {}) {
   const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
   let s = anfang(heuteJetzt());
   const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
   const nurLeitung = () => { if (!leitung) refus("Keine Berechtigung", "42501"); };
   const nurStand = () => { if (!leitung && !qm) refus(STAND_NUR, "42501"); };
+  const nurDatenschutz = () => { if (!datenschutz) refus(DATENSCHUTZ_AUS, "42501"); };
   return Object.freeze({
     ich,
     lesen: ({ profil = null, von, bis } = {}) => tor(() => {
@@ -607,6 +688,13 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
       s.teamPost.push(m);
       return { nachricht: kopie(m) };
     },
+    /** A+2 · le Datenschutzhinweis de soi (clé tagesbericht:datenschutz : `datenschutz`). */
+    hinweisLesen: () => tor(() => { nurDatenschutz(); return hinweisAuf(s, ich); }),
+    hinweisBestaetigen: (fassung) => tor(() => { nurDatenschutz(); return bestaetigenAuf(s, ich, fassung); }),
+    /** A+2 · l'Auskunft de SOI (aucun profil en paramètre). */
+    auskunft: (jahr = null) => tor(() => { nurDatenschutz(); return auskunftAuf(s, ich, heuteJetzt(), jahr); }),
+    /** A+2 · Schwärzen : soi, ou un autre profil pour la leitung seule. */
+    schwaerzen: (args = {}) => tor(() => { nurDatenschutz(); return schwaerzenAuf(s, ich, leitung, args); }),
     /** Bancs : l'état brut (copie). */
     _stand: () => kopie(s),
   });

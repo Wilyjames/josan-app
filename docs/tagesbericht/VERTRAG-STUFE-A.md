@@ -186,6 +186,8 @@ tb-marker-gelb tb-marker-gruen tb-marker-blau tb-marker-rosa       (A11 : le cha
 tb-stand tb-stand-filter tb-stand-gruppe tb-stand-gruppe-titel tb-stand-liste tb-stand-person tb-stand-person--offen
 tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-stand-chip tb-stand-meta tb-stand-aktion
 tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
+tb-datenschutz tb-datenschutz-kopf tb-datenschutz-text tb-datenschutz-aktion tb-meine-daten tb-meine-daten-jahr
+tb-meine-daten-tag tb-korrektur tb-korrektur--geschwaerzt tb-schwaerzen tb-geschwaerzt   (A+2 : Datenschutz, §18 ; button.tb-schwaerzen = 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

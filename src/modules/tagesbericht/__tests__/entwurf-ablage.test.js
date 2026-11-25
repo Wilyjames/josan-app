@@ -39,6 +39,26 @@ describe("entwurfAblage · forme et lecture", () => {
   });
 });
 
+describe("fiche TB.2 FICHE 2 · plus de repli « ich »", () => {
+  it("pas de profil → pas de brouillon, localStorage identique (clé null : rien écrit, rien lu, rien effacé)", () => {
+    ls.setItem("tagesbericht:entwurf:ich:2026-11-24", JSON.stringify({ version: 1, entwurf: { eintraege: {} }, am: JETZT }));
+    ls.setItem("tagesbericht:ansicht", "tag");
+    const vorher = JSON.stringify([...ls.m.entries()]);
+    for (const p of [null, undefined, "", "  "]) {
+      const k = entwurfSchluessel(p, "2026-11-24");
+      expect(k).toBeNull();
+      entwurfSchreiben(k, { version: 9, entwurf: { eintraege: {} }, am: JETZT });
+      expect(entwurfLesen(k, JETZT)).toBeNull();
+      entwurfLoeschen(k);
+    }
+    // une clé qui n'est pas celle d'un brouillon n'est ni lue ni écrite ni effacée
+    entwurfSchreiben("tagesbericht:ansicht", { x: 1 });
+    entwurfLoeschen("tagesbericht:ansicht");
+    expect(entwurfLesen("tagesbericht:ansicht", JETZT)).toBeNull();
+    expect(JSON.stringify([...ls.m.entries()])).toBe(vorher);
+  });
+});
+
 describe("N2 ③ · durée de vie 14 jours (décision du propriétaire Q5)", () => {
   it("un brouillon de plus de 14 jours n'est jamais lu et est effacé ; 14 jours pile reste", () => {
     expect(ENTWURF_TAGE).toBe(14);

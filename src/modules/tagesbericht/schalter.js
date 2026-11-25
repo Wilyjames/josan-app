@@ -21,6 +21,10 @@
 //  (sonder.vollzugriff), SEULEMENT si les DEUX clés sont "an" : `tagesbericht:modul` ET `tagesbericht:erinnerung`.
 //  L'une absente : le menu d'hier, LE MÊME objet. Le droit est jugé par l'appelant (`darfTagesberichtStand`,
 //  rechtOderStandard comme istAdmin), et de toute façon par le serveur (tagesbericht_erinnerung_konto).
+//
+//  A+2 (fiche TB.2 FICHE 2, Datenschutz) — clé propre `tagesbericht:datenschutz`, EN PLUS de la clé du module :
+//  Datenschutzhinweis (Art. 13), « Meine Daten » (Art. 15/20), « Schwärzen » (Art. 17). Aucun droit neuf, aucune vue
+//  neuve, aucun menu : les écrans d'hier se montrent tels quels tant que `tagesberichtDatenschutzAn()` est faux.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -51,6 +55,15 @@ export function tagesberichtAn() {
 /** Lot 5 : la clé propre du stand est-elle allumée ? (seule, elle n'ouvre rien : il faut aussi la clé du module) */
 export function tagesberichtErinnerungAn() {
   try { return schalterAn(ERINNERUNG_SCHALTER) === true; } catch { return false; }
+}
+
+/** A+2 : la clé propre du Datenschutz (fiche docs/schalter/tagesbericht-datenschutz.md). */
+export const DATENSCHUTZ_SCHALTER = "tagesbericht:datenschutz";
+
+/** A+2 : Datenschutzhinweis, « Meine Daten » et « Schwärzen » sont-ils allumés ? Il faut les DEUX clés
+ *  (`tagesbericht:modul` ET `tagesbericht:datenschutz`) ; sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtDatenschutzAn() {
+  try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

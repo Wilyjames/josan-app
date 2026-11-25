@@ -16,6 +16,10 @@
 //  chaque champ est un SchreibFeld (grande zone, barre de mise en forme, « Groß schreiben ») ; la
 //  valeur reste du TEXTE (syntaxe de textFormat.js). En lecture et sous « Deine nicht gespeicherte
 //  Eingabe », le texte est rendu par TextAnzeige (formaté, jamais de HTML).
+//
+//  A+2 (fiche TB.2 FICHE 2, Art. 17 — sous la clé tagesbericht:datenschutz, passée par TagEditor) : en lecture,
+//  `onSchwaerzen(feldKey)` facultatif pose un bouton « Schwärzen » sous chaque champ NON VIDE ; `geschwaerzt`
+//  ({[feldKey]: true}) rend un champ vidé à l'instant « — geschwärzt — ». Les deux absents : le rendu d'hier.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
@@ -35,7 +39,8 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false }) {
   );
 }
 
-export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest }) {
+export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
+  onSchwaerzen, geschwaerzt = null }) {
   const eigen = useId();
   const basis = (idPraefix || "tb-thema-" + eigen) + "-" + String((thema && thema.id) || nr);
   const titelId = basis + "-titel";
@@ -55,10 +60,19 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
         const wert = werte[f.key] == null ? "" : String(werte[f.key]);
         const meldung = fehler && fehler[f.key];
         if (nurLesen) {
+          const weg = !!(geschwaerzt && geschwaerzt[f.key]) && wert === "";
           return (
             <div key={f.key} className="tb-feld">
               <span className="tb-feld-label" id={feldId + "-label"}>{tt(f.label)}</span>
-              <TextAnzeige text={wert} role="group" aria-labelledby={feldId + "-label"} />
+              {weg
+                ? <span className="tb-geschwaerzt" role="group" aria-labelledby={feldId + "-label"}>{tt("— geschwärzt —")}</span>
+                : <TextAnzeige text={wert} role="group" aria-labelledby={feldId + "-label"} />}
+              {typeof onSchwaerzen === "function" && wert !== "" ? (
+                <button type="button" className="tb-schwaerzen" data-anker={"tagesbericht.schwaerzen." + f.key}
+                  aria-label={tt("Schwärzen") + ": " + tt(f.label)} onClick={() => onSchwaerzen(f.key)}>
+                  {tt("Schwärzen")}
+                </button>
+              ) : null}
             </div>
           );
         }

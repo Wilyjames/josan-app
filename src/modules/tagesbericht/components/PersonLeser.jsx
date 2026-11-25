@@ -12,12 +12,17 @@
 //  MeinTagesbericht nurLesen porte déjà le nom (nameAnzeige) et « Nur lesen » dans son tb-kopf,
 //  avec les onglets de vue. Il ne garde que « ‹ Andere Person ».
 //  Contrôlé par le parent (profil + onWahl) ; seul, il garde son choix.
+//  A+2 (fiche TB.2 FICHE 2, Art. 17) : sous la clé `tagesbericht:datenschutz`, la vue lue reçoit `onSchwaerzen`
+//  (useSchwaerzen, le profil lu) — la leitung schwärzt un texte d'autrui ; le serveur juge le droit (42501 sinon).
+//  Aucun droit neuf : ce lecteur n'est monté que pour la leitung (TagesberichteTeam). Clé AUS : le rendu d'hier.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import MeinTagesbericht from "./MeinTagesbericht.jsx";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { REGISTERFARBEN } from "../konstanten.js";
+import { tagesberichtDatenschutzAn } from "../schalter.js";
+import { useSchwaerzen } from "../hooks.js";
 
 // Les mêmes règles d'affichage que TeamKalender.jsx (un fichier .jsx n'exporte que son composant).
 const FARBEN = new Set(REGISTERFARBEN.map((f) => f.key));
@@ -26,6 +31,13 @@ const personAnzeige = (p, namen) => nameSauber((namen || {})[p && p.profil_id])
 const monogramm = (name) => { const w = String(name || "").trim().split(/[\s.-]+/).filter(Boolean);
   return w.length ? (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase() : "?"; };
 const farbKlasse = (p) => { const f = p && p.person && p.person.farbe; return FARBEN.has(f) ? `tb-farbe-${f}` : ""; };
+
+/** A+2 : la vue lue, avec « Schwärzen » pour le profil lu (sous la clé seulement — le hook ne vit qu'ici). */
+function LeserMitSchwaerzen({ profil, ...rest }) {
+  const { schwaerzen } = useSchwaerzen();
+  return <MeinTagesbericht {...rest} profil={profil}
+    onSchwaerzen={({ datum, thema_id, feld, version }) => schwaerzen({ profil, datum, thema_id, feld, version })} />;
+}
 
 /**
  * @param {{ profil?: string|null, personen?: Array<{profil_id:string, email?:string, person?:object}>,
@@ -50,8 +62,13 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
         <div className="tb-werkzeug">
           <button type="button" className="tb-knopf" data-anker="tagesbericht.leser.andere" onClick={() => waehlen(null)}>{tt("‹ Andere Person")}</button>
         </div>
-        <MeinTagesbericht key={`${aktiv}|${datum || ""}|${ansicht || ""}`} profil={aktiv} nurLesen
-          nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />
+        {tagesberichtDatenschutzAn() ? (
+          <LeserMitSchwaerzen key={`${aktiv}|${datum || ""}|${ansicht || ""}`} profil={aktiv} nurLesen
+            nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />
+        ) : (
+          <MeinTagesbericht key={`${aktiv}|${datum || ""}|${ansicht || ""}`} profil={aktiv} nurLesen
+            nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />
+        )}
       </section>
     );
   }

@@ -3,13 +3,19 @@
 //  ① rendu RÉEL (react-dom/server) : en-tête, blocs, tâches, labels liés, vertretung seulement si présente.
 //  ② COMPORTEMENT (moteur miniHooks du dépôt, sans navigateur) : proposition d'heure, débounce 1,5 s et forme
 //     de p_tag, 40001 (jamais d'écrasement), 22023 (message sous le champ), nurLesen sans champ éditable.
+//  ⑥ A+2 (fiche TB.2 FICHE 2) : onSchwaerzen absent = DOM identique (empreinte du rendu d'hier) ; présent (leitung,
+//     nurLesen) → « Schwärzen » sous un champ non vide seulement, confirmation, appel avec la version lue ; refus ·
+//     jamais en écriture ; plus de repli « ich » : sans profil_id, aucun brouillon (localStorage identique).
 //  logic.js (A2) et hooks.js (A3) sont remplacés par des doubles qui suivent le contrat (§5).
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import { TEXT_MAX } from "../konstanten.js";
 
-const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, auth: [] }));
+const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, auth: [], frage: null }));
+// A+2 : la boîte de confirmation de la maison (lib/frage.js) — un double qui répond oui/non
+vi.mock("../../../lib/frage.js", () => ({ frage: (...a) => D.frage(...a) }));
 // le client Supabase : un double (aucun réseau) ; la garde des brouillons s'y inscrit (onAuthStateChange)
 vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: (f) => { D.auth.push(f); return { data: { subscription: { unsubscribe() {} } } }; } } } }));
 
@@ -166,6 +172,33 @@ describe("① rendu réel (react-dom/server)", async () => {
     expect(h).toContain("tb-status-buero");
     expect(h).toContain("8,5 Std.");
     expect(h).not.toContain("Vorschlag");
+  });
+
+  // A+2 · l'empreinte du rendu d'hier (34f37f969b), lecture GF du lundi : mêmes octets sans onSchwaerzen
+  const EMPREINTE_LESEN = "5b683a79a80fa4af9306fb23b52fc83b371bd45659b71c03c178deab0deb638b";
+  const sha = (x) => createHash("sha256").update(x).digest("hex");
+  const mitSchwaerzen = (b, datum, nurLesen) => renderToStaticMarkup(<TagEditor bericht={b} datum={datum} nurLesen={nurLesen} onGespeichert={() => {}} onSchwaerzen={() => {}} />);
+  const lesenBericht = () => demoBericht([{ ...demoBericht().tage[0], von: "08:00", bis: "16:30" }]);
+
+  it("A+2 · onSchwaerzen absent = DOM identique (empreinte du rendu d'hier, lecture GF)", () => {
+    expect(sha(html(lesenBericht(), MO, true))).toBe(EMPREINTE_LESEN);
+    expect(html(lesenBericht(), MO, true)).not.toContain("Schwärzen");
+  });
+
+  it("A+2 · présent en lecture (leitung) : « Schwärzen » sous chaque champ NON VIDE seulement, nommé par son champ", () => {
+    const b = demoBericht([{ ...demoBericht().tage[0], eintraege: [{ thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: "Ziel X" }, { thema_id: T2, erledigt: "", geplant: null, zielbezug: null }] }]);
+    const h = mitSchwaerzen(b, MO, true);
+    const knoepfe = [...h.matchAll(/<button type="button" class="tb-schwaerzen" data-anker="tagesbericht\.schwaerzen\.([a-z]+)" aria-label="([^"]+)">Schwärzen<\/button>/g)];
+    expect(knoepfe.map((m) => m[1])).toEqual(["erledigt", "zielbezug"]);
+    expect(knoepfe[0][2]).toBe("Schwärzen: Erledigt — was genau? Ergebnis?");
+    expect(h).not.toMatch(/<(textarea|input|select)\b/);
+    expect(h).not.toContain("geschwärzt");
+  });
+
+  it("refus · A+2 : jamais en écriture — sur son propre éditeur (aujourd'hui, absence à l'avance) onSchwaerzen ne change rien", () => {
+    for (const tag of [MO, DI, MI]) expect(mitSchwaerzen(demoBericht(), tag, false), tag).toBe(html(demoBericht(), tag));
+    // un jour futur au-delà de J+90 est en lecture FORCÉE, pas en lecture voulue : aucun bouton non plus
+    expect(mitSchwaerzen(demoBericht([{ ...demoBericht().tage[0], datum: WEIT }]), WEIT, false)).not.toContain("tb-schwaerzen");
   });
 
   it("source : aucune couleur en dur, aucun style en ligne, aucun import de paie, textes par tt()", () => {
@@ -800,6 +833,76 @@ describe("② comportement (miniHooks)", async () => {
       expect(ls.daten.size).toBe(0);                                         // le balayage prend aussi les autres jours périmés
       vi.advanceTimersByTime(5000); await ruhe();
       expect(D.schreib).not.toHaveBeenCalled();
+    });
+  });
+
+  // ⑥ A+2 ------------------------------------------------------------------------------------------------------
+  describe("⑥ A+2 · Schwärzen (leitung, lecture) et brouillons sans profil", () => {
+    const lesen = (b, datum, onSchwaerzen) => <TagEditor bericht={b} datum={datum} nurLesen onSchwaerzen={onSchwaerzen} />;
+    const schwaerzKnopf = (b, feld) => finden(b, "data-anker", "tagesbericht.schwaerzen." + feld)[0];
+
+    it("Schwärzen demande confirmation ; Abbrechen = aucun appel", async () => {
+      D.frage = vi.fn(async () => false);
+      const on = vi.fn();
+      const e = lesen(demoBericht(), MO, on);
+      const b = await rendern(e, R);
+      schwaerzKnopf(b, "erledigt").props.onClick(); await ruhe();
+      expect(D.frage).toHaveBeenCalledTimes(1);
+      expect(D.frage.mock.calls[0][0]).toMatchObject({
+        titel: "Diesen Text endgültig schwärzen?",
+        text: "Er wird gelöscht und kann nicht wiederhergestellt werden. Die Person sieht unter „Meine Daten“, dass die Geschäftsführung geschwärzt hat.",
+        okLabel: "Schwärzen", abbrechenLabel: "Abbrechen",
+      });
+      expect(on).not.toHaveBeenCalled();
+    });
+
+    it("confirmé : appel avec la date, la tâche, le champ et la version LUE ; le champ se lit « — geschwärzt — »", async () => {
+      D.frage = vi.fn(async () => true);
+      const on = vi.fn(async ({ datum, version }) => gespeichert(datum, version + 1, { eintraege: [{ thema_id: T1, erledigt: null, geplant: null, zielbezug: null }] }));
+      const e = lesen(demoBericht(), MO, on);
+      let b = await rendern(e, R);
+      schwaerzKnopf(b, "erledigt").props.onClick(); await ruhe();
+      expect(on).toHaveBeenCalledWith({ datum: MO, thema_id: T1, feld: "erledigt", version: 3 });
+      b = await rendern(e, R, 1);
+      const weg = finden(b, "className", "tb-geschwaerzt");
+      expect(weg).toHaveLength(1);
+      expect(text(weg[0])).toBe("— geschwärzt —");
+      expect(text(b)).not.toContain("Karten geprüft");
+      expect(schwaerzKnopf(b, "erledigt")).toBeUndefined();
+      expect(D.schreib).not.toHaveBeenCalled();
+    });
+
+    it("refus · le serveur refuse (40001, 42501) : son message tel quel, le texte reste", async () => {
+      D.frage = vi.fn(async () => true);
+      for (const r of [{ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }, { fehler: "Keine Berechtigung — nur den eigenen Tagesbericht", code: "42501" }]) {
+        zuruecksetzen();
+        const e = lesen(demoBericht(), MO, vi.fn(async () => r));
+        let b = await rendern(e, R);
+        schwaerzKnopf(b, "erledigt").props.onClick(); await ruhe();
+        b = await rendern(e, R, 1);
+        expect(text(finden(b, "data-anker", "tagesbericht.schwaerzen.fehler")[0])).toBe(r.fehler);
+        expect(text(b)).toContain("Karten geprüft");
+        expect(finden(b, "className", "tb-geschwaerzt")).toHaveLength(0);
+      }
+    });
+
+    it("pas de profil → pas de brouillon, localStorage identique (plus de repli « ich »)", async () => {
+      const { ls } = umgebung({ online: false });
+      ls.setItem("tagesbericht:ansicht", "tag");
+      const vorher = JSON.stringify([...ls.daten.entries()]);
+      const ohne = { ...demoBericht() }; delete ohne.profil_id;
+      const e = el(ohne, MO);
+      let b = await rendern(e, R);
+      tippen(feld(b, T2, "erledigt"), "Ohne Profil getippt"); await rendern(e, R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(JSON.stringify([...ls.daten.entries()])).toBe(vorher);
+      expect([...ls.daten.keys()].some((k) => k.includes(":ich:"))).toBe(false);
+      // TÉMOIN : avec un profil, le même geste écrit bien un brouillon
+      zuruecksetzen();
+      const e2 = el(demoBericht(), MO);
+      b = await rendern(e2, R);
+      tippen(feld(b, T2, "erledigt"), "Mit Profil getippt"); await rendern(e2, R, 1);
+      expect(ls.getItem(SCHLUESSEL)).not.toBeNull();
     });
   });
 });

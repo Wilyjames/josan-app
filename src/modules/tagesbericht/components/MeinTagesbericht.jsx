@@ -24,6 +24,10 @@
 //  (repli) : une ligne de titre discrète et les onglets de l'écran.
 //  En lecture (`nurLesen`, dans TagesberichteTeam) rien n'est annoncé : la
 //  bande appartient à l'écran d'équipe qui monte celui-ci.
+//  A+2 (fiche TB.2 FICHE 2) — sous la clé `tagesbericht:datenschutz` (tagesberichtDatenschutzAn) et hors
+//  lecture : DatenschutzHinweis à la place de « Wer liest meinen Bericht? » (la carte Art. 13 tant qu'elle n'est
+//  pas confirmée, puis « Datenschutzhinweis » · « Meine Daten »). Clé AUS : les lignes d'hier, mêmes octets.
+//  `onSchwaerzen` (PersonLeser, leitung, sous la clé) va au TagEditor, en lecture seulement.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -37,6 +41,8 @@ import PeriodenNavi from "./PeriodenNavi.jsx";
 import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
+import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
+import { tagesberichtDatenschutzAn } from "../schalter.js";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -156,7 +162,7 @@ function funktionenText(bericht, datum) {
  *   heute : le jour de Berlin (par défaut aujourd'hui ; sert aux bancs).
  */
 export default function MeinTagesbericht({ profil = null, nurLesen = false, nameAnzeige, bandMelden, datum: startDatum,
-  ansicht: startAnsicht, heute: heuteProp }) {
+  ansicht: startAnsicht, heute: heuteProp, onSchwaerzen }) {
   const heute = heuteProp || heuteIso();
   const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
   const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
@@ -164,6 +170,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const [infoOffen, setInfoOffen] = useState(false);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
+  const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
@@ -212,7 +219,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
   else
     inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
-      onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} />;
+      onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
+      {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})} />;
 
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
@@ -223,7 +231,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         </div>
       )}
       <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
-      {nurLesen ? null : <>
+      {!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}
+      {nurLesen || datenschutzAn ? null : <>
         <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
           aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
           {tt(DATENSCHUTZ_FRAGE)}

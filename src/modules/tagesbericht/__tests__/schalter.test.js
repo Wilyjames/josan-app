@@ -14,6 +14,8 @@
 //     propre bascule : la coque repeint) ; sa valeur rendue reste « le module est-il allumé ».
 //  ⑨ lot 5 : le droit neuf sonder.tagesbericht_stand est au catalogue du code SOUS la clé tagesbericht:erinnerung
 //     (modèle de sonder.gf_abteilung_steuerung), hors du bloc W4 (NACH_W4), texte = celui de la migration.
+//  ⑩ A+2 (fiche TB.2 FICHE 2) : tagesberichtDatenschutzAn() = module ET tagesbericht:datenschutz ; faux sans module,
+//     sans clé, autre valeur, carte illisible ; la clé propre n'ouvre ni menu ni vue (le menu d'hier, LE MÊME objet).
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -33,7 +35,7 @@ import {
   tagesberichtAn, tagesberichtMenue, tagesberichtNav, istHauptprofil, useTagesberichtSchalter, tagesberichtKartenAnkunft,
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
-  tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD,
+  tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
 } from "../schalter.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -338,5 +340,39 @@ describe("⑨ lot 5 : le droit neuf au catalogue du code, sous la clé propre (m
     expect(rp).toContain("('qualitaetsmanagement', '" + STAND_RECHT + "')");
     expect(rp, "décision écrite du propriétaire 25.11 : l'administrator est semé, pas seulement tiré par le déclencheur").toContain("('administrator', '" + STAND_RECHT + "')");
     expect(sql).toMatch(/if v_erster and to_regclass\('public\.role_permissions'\)/);
+  });
+});
+
+describe("⑩ A+2 : tagesberichtDatenschutzAn — les DEUX clés, sinon faux", () => {
+  it("la clé propre est « tagesbericht:datenschutz »", () => {
+    expect(DATENSCHUTZ_SCHALTER).toBe("tagesbericht:datenschutz");
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [DATENSCHUTZ_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module, clé à une autre valeur", { [TAGESBERICHT_SCHALTER]: "an", [DATENSCHUTZ_SCHALTER]: "ein" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [DATENSCHUTZ_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtDatenschutzAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtDatenschutzAn()).not.toThrow();
+    expect(tagesberichtDatenschutzAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai — et la clé propre n'ajoute ni vue ni entrée de menu (même objet qu'avec le module seul)", () => {
+    karte({ ...AN, [DATENSCHUTZ_SCHALTER]: "an" });
+    expect(tagesberichtDatenschutzAn()).toBe(true);
+    const menu = ansichtenVon(PROFIL);
+    const mit = tagesberichtMenue(menu, PROFIL, BEIDE);
+    karte(AN);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
+    karte({ ...AN, [DATENSCHUTZ_SCHALTER]: "an" });
+    const nav = tagesberichtNav(NAV, mit, "i");
+    karte(AN);
+    expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
   });
 });
