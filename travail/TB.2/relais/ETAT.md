@@ -16,6 +16,10 @@ Règle : un relais ne fait QUE la tâche que TB.2 lui attribue par send_message.
 - Correctifs A+2b r3 (A1, A2, A4, A5) et FIX10 r2 (F1)
 - k97p E4 r1 ; k97p G1 r2 t2 / 340000 + G2 r3 ; k97p r3 ersatz (G2 @10a70d5632, F3/F4 @f535ba5949, G1 @fe248c0206)
 
+## ATTRIBUÉ
+- M3 place 1 : contre-vérification tête étape 1 @e2e8bdf76f
+- M3 place 2 : k97p additifs ersatz 350000 / 360000 / 370000
+
 ## LIBRE (attribuable aux relais)
 - Rôle 5 : Design proposé + intégration code (après la prod pour la fusion) — voir BRIEF-RELAIS.md
 - (le reste est attribué au fil de l'eau par TB.2 ; cette liste est mise à jour à chaque attribution)
