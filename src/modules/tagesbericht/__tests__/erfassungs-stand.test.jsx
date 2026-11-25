@@ -497,7 +497,8 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     expect(A12.E25.nachher).toContain('"tagesberichte_team", "tagesbericht_stand"]');
   });
   // A10e (25.11.2026) : deux états admis seulement (aide _patchStand.js) — « offen » : les « avant » d'A10 à leurs
-  // lignes ; « gesetzt » (jeton 38c00245e8) : les « après » d'A12, et le fichier vivant = base d'hier + A10 + A12.
+  // lignes ; « gesetzt » (jeton 38c00245e8) : les « après » d'A12, et le fichier vivant = base d'hier + A10 + A12
+  // + AERSATZ (A-ersatz, App.jsx l.6126 seule ; enteteModell.js n'en a aucune ligne).
   it("App.jsx et enteteModell.js : rien de posé, ou A10 PUIS A12 posés mot pour mot — jamais un état entre deux", () => {
     const S = patchStand();
     expect(S.fehler, `état « ${S.zustand} »`).toEqual([]);
@@ -510,9 +511,13 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     expect(em.liveZeilen[24], `enteteModell.js:25 : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? A12.E25.nachher : A10.E25.vorher);
     // la ligne 4041 d'A10 ne change pas avec A12 : posé, c'est l'« après » d'A10
     expect(app.liveZeilen[4040]).toBe(S.zustand === "gesetzt" ? A10.A4041.nachher : A10.A4041.vorher);
+    // la ligne 6126 (A-ersatz) : ni A10 ni A12 ne la touchent ; posé, c'est l'« après » d'AERSATZ
+    expect(app.basisZeilen[6125]).toBe(S.AERSATZ[0].vorher);
+    expect(app.liveZeilen[6125], `6126 : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? S.AERSATZ[0].nachher : S.AERSATZ[0].vorher);
     if (S.zustand === "gesetzt") {
       const hin = (zeilen, plan) => zeilen.map((z, i) => { for (const b of plan) if (b.n === i + 1 && z === b.vorher) z = b.nachher; return z; });
-      expect(hin(hin(app.basisZeilen, app.a10), app.a12).join("\n") === app.live, "App.jsx = base + A10 + A12").toBe(true);
+      expect(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ").toBe(true);
+      expect(em.aersatz).toEqual([]);
       expect(hin(hin(em.basisZeilen, em.a10), em.a12).join("\n") === em.live, "enteteModell.js = base + A10 + A12").toBe(true);
     }
   });

@@ -396,4 +396,19 @@ describe("⑪ App.jsx : la ligne 6126, posée APRÈS A10 et A12, et rien d'autre
     expect(attr[2]).toBe("go");
   });
 
+  // A-ersatz posé (25.11.2026, AX, jeton M8.ctrl) : l'aide _patchStand.js porte la troisième couche ; App.jsx est
+  // « offen » (l'« avant » à 6126, rien d'autre de posé) ou « gesetzt » (base + A10 + A12 + AERSATZ, l'« après » à 6126)
+  it("l'état d'App.jsx (aide _patchStand.js) : « offen » = l'« avant » à 6126, « gesetzt » = l'« après » — jamais A10 + A12 sans la ligne", async () => {
+    const { patchStand } = await import("../../tagesbericht/__tests__/_patchStand.js");
+    const S = patchStand();
+    expect(S.fehler, `état « ${S.zustand} »`).toEqual([]);
+    expect(["offen", "gesetzt"]).toContain(S.zustand);
+    const app = S.dateien.app;
+    expect(app.aersatz.map((b) => b.n)).toEqual([6126]);
+    expect(app.aersatz[0].nachher).toBe(ERSATZ[0].nachher);
+    expect(app.basisZeilen[6125]).toBe(ERSATZ[0].vorher);
+    expect(Z[6125]).toBe(S.zustand === "gesetzt" ? ERSATZ[0].nachher : ERSATZ[0].vorher);
+    if (S.zustand === "gesetzt") expect(posen(posen(posen(app.basisZeilen, A10), A12), ERSATZ).join("\n") === APP, "App.jsx = base + A10 + A12 + AERSATZ").toBe(true);
+  });
+
 });
