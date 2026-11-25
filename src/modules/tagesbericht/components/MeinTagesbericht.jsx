@@ -60,10 +60,9 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
-import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import WochenVorrat from "./WochenVorrat.jsx";
 import AuftraegeBlock from "./AuftraegeBlock.jsx";
-import MeineAblaufSchritte from "./MeineAblaufSchritte.jsx";
 import UebergabeNotiz from "./UebergabeNotiz.jsx";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
@@ -216,7 +215,6 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
   const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
-  const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
   const uebergabe = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
@@ -320,7 +318,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   // la case du Hinweis (FIX8 + A+2b) : rien en lecture d'autrui ; sous la clé, DatenschutzTor (la carte Art. 13 si les
   // Angaben sont complètes, sinon la question d'hier) ; clé AUS : la question d'hier, le même fragment
   const hinweisTeil = nurLesen ? null : datenschutzAn ? <DatenschutzTor alt={frage} /> : frage;
-  // la case entière (FIX8) : le bandeau des brouillons (F1) puis le Hinweis ; G2 y ajoute « Meine Ablauf-Schritte »
+  // la case entière (FIX8) : le bandeau des brouillons (F1) puis le Hinweis
   const hinweisFach = entwuerfe.length ? <>{entwuerfeBand}{hinweisTeil}</> : hinweisTeil;
 
   return (
@@ -335,8 +333,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       {/* FIX8 : UNE seule case pour le Hinweis (A+2) et le bandeau des brouillons (F1), celle de « Wer liest meinen
           Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
           aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
-      {/* G2 : « Meine Ablauf-Schritte » partage la MÊME case (clé AUS : la case d'hier, mêmes useId, mêmes octets) */}
-      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
+      {hinweisFach}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}

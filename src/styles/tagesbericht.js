@@ -672,35 +672,6 @@ textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
 }
 
-/* — 25 · Abläufe (G2, clé tagesbericht:ablauf) : les modèles de chaîne, les dossiers en cours, « Meine Ablauf-Schritte » (posée APRÈS 18, AVANT 21, 19 et 17 — hors des tranches 21→19 de G3 et 19→17 de F1 ; 17 reste la dernière ; 20, 22, 23, 24 réservées) — */
-.tb-ablauf{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
-.tb-ablauf-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0}
-.tb-ablauf-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
-.tb-ablauf-schritte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
-.tb-ablauf-schritt{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-inline-start:4px solid var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte);overflow-wrap:break-word}
-[data-theme=dark] .tb-ablauf-schritt{border-color:var(--linie);border-inline-start-color:var(--linie-stark)}
-.tb-ablauf-schritt--erledigt{border-inline-start-color:var(--st-ok)}
-.tb-ablauf-schritt--offen{border-inline-start-color:var(--akzent)}
-.tb-ablauf-schritt--wartet{border-inline-start-color:var(--st-warn)}
-.tb-ablauf-schritt--spaeter{border-inline-start-color:var(--linie)}
-.tb-ablauf-schritt--storniert{border-inline-start-color:var(--linie)}
-[data-theme=dark] .tb-ablauf-schritt--erledigt{border-inline-start-color:var(--st-ok)}
-[data-theme=dark] .tb-ablauf-schritt--offen{border-inline-start-color:var(--akzent)}
-[data-theme=dark] .tb-ablauf-schritt--wartet{border-inline-start-color:var(--st-warn)}
-.tb-ablauf-name{min-width:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
-.tb-ablauf-titel{min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
-.tb-ablauf-stand{font-size:var(--fs-xs);font-weight:650;line-height:1.45;color:var(--tx-body)}
-.tb-ablauf-aktion{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2) var(--sp-3);min-width:0}
-.tb-ablauf-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
-.tb-ablauf-aktion>.tb-feld{flex:1 1 12rem;min-width:0}
-.tb-ablauf-aktion .tb-feld-text{min-height:var(--tap);max-width:100%;box-sizing:border-box}
-.tb-ablauf-schritt>.tb-knopf{align-self:flex-start;min-height:var(--tap);min-width:var(--tap)}
-fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
-@media(max-width:640px){
-  .tb-ablauf{padding:var(--sp-3)}
-  .tb-ablauf-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
-}
-
 /* — 30 · Vorschlag (F2, §27 de la r3 renuméroté 30 à l'intégration TB.2 — 27 est C1-c, 29 est A+2b ; concept v7 §4 F2+) : le panneau « Aus dem Cockpit » et la pastille « aus Vorschlag » (posée après 18, AVANT 21, 19 et 17 ; 17 reste la dernière) — */
 .tb-vorschlag{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-vorschlag-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
