@@ -489,6 +489,11 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-navi{display:grid;grid-template-columns:var(--tap) minmax(0,1fr) var(--tap) auto;gap:var(--sp-1)}
   .tb-navi>:not(.tb-navi-pfeil):not(.tb-navi-heute){font-size:var(--fs-md)}
   .tb-navi-heute{padding:0 var(--sp-3)}
+  /* banc 390 : la barre du Team a 7 enfants (Jahr · Monat · KW · ‹ · période · › · Heute) — la grille à 4 colonnes de
+     PeriodenNavi la cassait. Elle reste en flex : les trois périodes sur une ligne, puis ‹ période › Heute. */
+  .tb-navi.tb-navi-team{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+  .tb-navi.tb-navi-team>button[data-periode]{flex:1 1 calc((100% - 2 * var(--sp-1)) / 3 - 1px)}
+  .tb-navi.tb-navi-team>[aria-live]{flex:1 1 0}
   .tb-monat>table,table.tb-monat{border-spacing:2px}
   .tb-monat-kopf{letter-spacing:.02em}
   .tb-monat-kopf>th:last-child{width:var(--tap)}

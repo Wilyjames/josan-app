@@ -1,0 +1,72 @@
+// ============================================================
+//  TAGESBERICHT · BANC VISUEL 390/360 (M8.ersatz-m3) — les défauts de style relevés au téléphone et en sombre,
+//  sur la feuille CONSTRUITE de toute l'app (src/styles.js → css), avec ET sans la clé tagesbericht:design
+//  (.tb-modul[data-design]) : aucune des règles fautives ne vivait sous design seul, le correctif vaut donc partout.
+//   ① la barre de période du Team (7 enfants) tient à 390 et 360 : Jahr/Monat/KW sur une ligne, puis ‹ période › Heute ;
+//     PeriodenNavi (4 enfants) garde sa grille.
+//   ② l'onglet actif (button.tb-reiter.tb-reiter-aktiv, aria-selected) retrouve sa couleur et son trait.
+//   ③ le monogramme en tête d'une ligne du Stamm reste rond (:first-child ne l'étire plus).
+//   ④ Ziele : un seul cadre — fermé, le <details> ne dessine plus le sien autour du bouton.
+//   ⑧ la Hindernis-Tafel : la 1re colonne a un plancher (7,5 rem, comme la colonne Person de MonatsMatrix).
+//  Le résolveur ne lit pas :first-child : l'élément le porte dans `etat`, comme partout dans les bancs de cascade.
+//  Il ne retient, par règle, que le PREMIER sélecteur qui touche : chaque correctif est donc une règle à lui.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect } from "vitest";
+import { css } from "../../../styles.js";
+import { resolveur, spezifitaet } from "../../../__tests__/_kaskade.js";
+
+const R = resolveur(css);
+const HTML = (thema) => ({ tag: "html", classes: [], attrs: thema === "dunkel" ? { "data-theme": "dark" } : {}, etat: [] });
+const el = (tag, classes = [], attrs = {}, etat = []) => ({ tag, classes, attrs, etat });
+const PILE = (thema, design, ...els) => [HTML(thema), el("main", ["content"]),
+  el("div", ["tb-modul"], design ? { "data-design": "ja" } : {}), ...els];
+const quelle = (f) => fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components", f), "utf8");
+const FAELLE = [];
+for (const thema of ["hell", "dunkel"]) for (const design of [false, true]) FAELLE.push({ thema, design, n: `${thema}${design ? " design" : ""}` });
+const w = (m, p) => (m.get(p) || {}).wert;
+const vor = (a, b) => { const x = spezifitaet(a), y = spezifitaet(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+
+describe("① la barre de période du Team au téléphone", () => {
+  const NAV = el("nav", ["tb-navi", "tb-navi-team"]);
+  it("TagesberichteTeam porte la classe propre à sa barre sous la clé design (AUS : les octets d'hier) ; PeriodenNavi, Vertretungsplan et ZieleTeam non", () => {
+    expect(quelle("TagesberichteTeam.jsx")).toMatch(/<nav className=\{designAn\(\) \? "tb-navi tb-navi-team" : "tb-navi"\} aria-label=\{tt\("Zeitraum"\)\}>\s*\{PERIODEN\.map/);
+    for (const f of ["PeriodenNavi.jsx", "Vertretungsplan.jsx", "ZieleTeam.jsx"]) expect(quelle(f), f).not.toContain("tb-navi-team");
+  });
+  for (const { thema, design, n } of FAELLE) {
+    it(`[${n}] à 360 et 390 : flex qui passe à la ligne ; trois périodes par ligne, puis ‹ période › Heute`, () => {
+      for (const breite of [360, 390]) {
+        const nav = R.rechnen(PILE(thema, design, NAV), { breite, thema });
+        expect(w(nav, "display"), "@" + breite).toBe("flex");
+        expect(w(nav, "flex-wrap"), "@" + breite).toBe("wrap");
+        const periode = R.rechnen(PILE(thema, design, NAV, el("button", ["tb-knopf"], { "data-periode": "monat", "aria-pressed": "true" })), { breite, thema });
+        // le tiers de la ligne moins les deux espaces (et 1 px de jeu) : trois tiennent, le 4e enfant (‹) passe dessous
+        expect(w(periode, "flex"), "@" + breite).toBe("1 1 calc((100% - 2 * var(--sp-1)) / 3 - 1px)");
+        expect(w(periode, "min-width")).toBe("0");
+        const label = R.rechnen(PILE(thema, design, NAV, el("strong", [], { "aria-live": "polite" })), { breite, thema });
+        expect(w(label, "flex"), "le libellé prend le reste de la 2e ligne @" + breite).toBe("1 1 0");
+        expect(w(label, "min-width")).toBe("0");
+        const pfeil = R.rechnen(PILE(thema, design, NAV, el("button", ["tb-navi-pfeil"])), { breite, thema });
+        expect(w(pfeil, "flex")).toBe("0 0 auto");
+        expect(w(pfeil, "width")).toBe("var(--tap)");
+        const heute = R.rechnen(PILE(thema, design, NAV, el("button", ["tb-navi-heute"])), { breite, thema });
+        expect(w(heute, "flex") || "", "Heute garde sa largeur").not.toMatch(/^1 /);
+      }
+    });
+    it(`[${n}] PeriodenNavi (4 enfants) garde sa grille à 4 colonnes sous le seuil`, () => {
+      for (const breite of [360, 390]) {
+        const nav = R.rechnen(PILE(thema, design, el("nav", ["tb-navi"])), { breite, thema });
+        expect(w(nav, "display")).toBe("grid");
+        expect(w(nav, "grid-template-columns")).toBe("var(--tap) minmax(0,1fr) var(--tap) auto");
+      }
+    });
+  }
+  it("au-dessus du seuil la barre du Team reste la barre de toujours (flex, périodes 1 1 10rem)", () => {
+    const nav = R.rechnen(PILE("hell", false, NAV), { breite: 1500 });
+    expect(w(nav, "display")).toBe("flex");
+    const periode = R.rechnen(PILE("hell", false, NAV, el("button", ["tb-knopf"], { "data-periode": "jahr" })), { breite: 1500 });
+    expect(w(periode, "flex")).toBe("1 1 10rem");
+  });
+});

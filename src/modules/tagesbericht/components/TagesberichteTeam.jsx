@@ -287,7 +287,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       )}
 
       {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && reiter !== "ziele" && reiter !== "auftraege" && reiter !== "ablauf" && !liestPerson && (
-        <nav className="tb-navi" aria-label={tt("Zeitraum")}>
+        <nav className={designAn() ? "tb-navi tb-navi-team" : "tb-navi"} aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
               className={art === x.key ? "tb-knopf tb-knopf-prim" : "tb-knopf"} onClick={() => setArt(x.key)}>
