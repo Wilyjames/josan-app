@@ -223,6 +223,11 @@ tb-geplant-punkt tb-geplant-text tb-geplant-aktion tb-thema--zu tb-thema-vorscha
 tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwuerfe   (F1 : saisie éclair, §19 ; la seule barre collante du module)
 tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
 tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
+tb-vertr tb-vertr-titel tb-vertr-untertitel tb-vertr-teil tb-vertr-block tb-vertr-block-titel tb-vertr-text tb-vertr-themen
+tb-vertr-uebergabe tb-vertr-von tb-vertr-notiz tb-vertr-nichtdran tb-vertr-summary tb-vertr-liste tb-vertr-fenster tb-vertr-luecke
+tb-vertr-form tb-vertr-check tb-vertr-plan tb-vertr-alarm tb-vertr-hinweise tb-vertr-hinweis tb-vertr-hinweis--alarm
+tb-vertr-zelle--gehalten tb-vertr-zelle--vertreten tb-vertr-zelle--ungedeckt tb-vertr-last tb-vertr-last--hoch
+                                                                   (D3 : « Meine Vertretung », Vertretungsplan, §20 ; contrat docs/tagesbericht/D3-VERTRAG-ENTWURF.md)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

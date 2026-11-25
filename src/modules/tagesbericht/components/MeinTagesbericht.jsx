@@ -52,6 +52,10 @@ import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
 import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
+// D3 · la Vertretung, SEULEMENT sous la clé tagesbericht:vertretung (AUS : rien de monté, l'écran d'hier)
+import MeineVertretung from "./MeineVertretung.jsx";
+import { tagesberichtVertretungAn } from "../schalter.js";
+const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -229,11 +233,15 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
   else if (ansicht === "kw")
     inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
-  else
+  else {
     inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
       {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
       {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+    // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
+    if (!nurLesen && vertretungAn())
+      inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} />}{inhalt}</>;
+  }
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
   const entwuerfe = schnell && bericht && bericht.profil_id

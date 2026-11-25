@@ -164,6 +164,15 @@ export function tagesberichtKartenAnkunft(melden) {
   return () => { lebt = false; };
 }
 
+// ---- D3 · Vertretung (écrans de D) — clé read_from["tagesbericht:vertretung"], EN PLUS de tagesbericht:modul ----
+//  Absente (ou autre valeur que "an") : aucun écran de D ne se monte, « Mein Tagesbericht » et « Tagesberichte ·
+//  Team » restent ceux d'hier, au bit près (aucun hook D3 appelé). Fiche : docs/schalter/tagesbericht-vertretung.md.
+export const VERTRETUNG_SCHALTER = "tagesbericht:vertretung";
+/** D3 : la Vertretung est-elle allumée ? Il faut AUSSI la clé du module. Sans carte : éteinte. */
+export function tagesberichtVertretungAn() {
+  try { return tagesberichtAn() && schalterAn(VERTRETUNG_SCHALTER) === true; } catch { return false; }
+}
+
 /** L'instantané des DEUX clés du module, pour la repeinte : 0 = module AUS, 1 = module seul, 2 = module ET
  *  tagesbericht:erinnerung (lot 5). Un nombre : useSyncExternalStore le compare par valeur ; il change quand
  *  SEULE la clé propre bascule, et la coque repeint (l'entrée « Tagesbericht · Stand » paraît ou part). */

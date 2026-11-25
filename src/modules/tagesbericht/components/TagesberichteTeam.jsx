@@ -34,6 +34,9 @@ import TeamKalender from "./TeamKalender.jsx";
 import PersonLeser from "./PersonLeser.jsx";
 import ErfassungsStand from "./ErfassungsStand.jsx";
 import LernVorschlaege from "./LernVorschlaege.jsx";
+// D3 · l'onglet « Vertretung » (Vertretungsplan), SEULEMENT sous la clé tagesbericht:vertretung
+import Vertretungsplan from "./Vertretungsplan.jsx";
+import { tagesberichtVertretungAn } from "../schalter.js";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -65,6 +68,11 @@ const REITER_MIT_STAND_LERNEN = Object.freeze([...REITER_MIT_STAND, LERNEN_REITE
 const TB_BEREICHE_MIT_LERNEN = Object.freeze([...TB_BEREICHE, LERNEN_BEREICH]);
 const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LERNEN_BEREICH]);
 const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
+// D3 : l'onglet « Vertretung » s'ajoute EN DERNIER sous read_from["tagesbericht:vertretung"] = "an".
+//  Clé AUS : les listes d'hier, LES MÊMES objets (REITER / REITER_MIT_STAND, TB_BEREICHE / TB_BEREICHE_MIT_STAND).
+const VERTRETUNG_REITER = Object.freeze({ key: "vertretung", label: "Vertretung" });
+const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel: "Vertretung", unter: "Wer welche Funktion an welchem Tag trägt.", segs: ["vertretung"] });
+const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -130,8 +138,12 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
   const mitLernen = lernenAn();
-  const reiterListe = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
-  const bereiche = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
+  const mitVertretung = vertretungAn();
+  // G3 seul (ou rien) : les listes de G3, les MÊMES objets ; D3 « an » : base, puis Vertretung, puis Vorschläge en dernier
+  const reiterListe = mitVertretung ? [...(mitStand ? REITER_MIT_STAND : REITER), VERTRETUNG_REITER, ...(mitLernen ? [LERNEN_REITER] : [])]
+    : mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
+  const bereiche = mitVertretung ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), VERTRETUNG_BEREICH, ...(mitLernen ? [LERNEN_BEREICH] : [])]
+    : mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -189,7 +201,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -218,6 +230,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stamm" && <StammEditor namen={namen} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
+        {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
       </div>
     </div>
   );
