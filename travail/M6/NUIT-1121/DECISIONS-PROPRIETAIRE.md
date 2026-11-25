@@ -88,3 +88,4 @@ Réponse : « Oui »
   - jeton Bestaetigen.jsx accordé à M8.tb2 (contraste) ;
   - extension de la purge A+3 à 12 tables admise dans 1065p, seulement si toutes sont tagesbericht_* en liste fermée, aux mêmes conditions que A+1b ;
   - R6 de C (règle des remplaçants avec vertretung AUS) acceptée.
+- **25.11 10:4xZ, décision M8 sans question :** M8.ctrl n'a pas confirmé à 10:30Z la relecture du code TB.2 que le propriétaire lui avait confiée (choix de 09:29Z). M8 la fait en repli : il n'est l'auteur d'aucun de ces lots. Premier k97p : FIX9, OUI. Pour A+2b r3 et FIX10 r3, M8 fera le k97p si M8.ctrl ne les prend pas.
