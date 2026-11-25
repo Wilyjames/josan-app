@@ -91,6 +91,7 @@ vi.mock("../logic.js", async (orig) => {
 });
 
 import MeinTagesbericht from "../components/MeinTagesbericht.jsx";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import * as hooks from "../hooks.js";
 import { LEITSATZ } from "../konstanten.js";
 
@@ -786,5 +787,47 @@ describe("les sources du lot A5 tiennent le contrat", () => {
       expect(src, f).not.toMatch(/from\s+["'][^"']*(lohn|abwesenheit|zeitbefund|stundenzettel|repository)[^"']*["']/i);
       expect(src, f).not.toMatch(/useTagSpeichern|tagSchreiben|supabase/);
     }
+  });
+});
+
+// ============================================================
+describe("F1 (fiche TB.2 FICHE 3) · clé tagesbericht:schnell : la lecture −14 j et « Nächster offener Tag »", () => {
+  const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
+  const MODUL = { "tagesbericht:modul": "an" };
+  afterEach(() => karte(undefined));
+
+  it.each([["sans carte", undefined], ["module seul", MODUL], ["clé « aus »", { ...MODUL, "tagesbericht:schnell": "aus" }]])(
+    "cas 1 · clé AUS (%s) : la lecture d'hier (von − 1), TagEditor sans onTagOeffnen ni lesebereich", (_n, k) => {
+      karte(k);
+      montieren(<MeinTagesbericht profil={null} heute={HEUTE} />);
+      expect(letzterLesen()).toEqual([null, "2026-10-25", "2026-12-06"]);
+      expect(Object.keys(D.editor.at(-1))).not.toContain("onTagOeffnen");
+      expect(Object.keys(D.editor.at(-1))).not.toContain("lesebereich");
+    });
+
+  it("AN · onglet Tag : lecture 14 jours avant la grille (même RPC) ; TagEditor reçoit la période lue et onTagOeffnen, qui ouvre le jour", () => {
+    karte({ ...MODUL, "tagesbericht:schnell": "an" });
+    const app = montieren(<MeinTagesbericht profil={null} heute={HEUTE} />);
+    expect(letzterLesen()).toEqual([null, "2026-10-12", "2026-12-06"]);
+    const p = D.editor.at(-1);
+    expect(p.lesebereich).toEqual({ von: "2026-10-12", bis: "2026-12-06" });
+    expect(typeof p.onTagOeffnen).toBe("function");
+    expect(p.bericht).toBe(BERICHT);                                  // le rapport entier : le dernier rapport et le Soll des 14 jours
+    p.onTagOeffnen("2026-11-19");
+    app.render();
+    expect(D.editor.at(-1).datum).toBe("2026-11-19");
+  });
+
+  it("AN · Monat / KW / Jahr : la lecture d'hier (la veille) ; nurLesen (lecteur) : la lecture d'hier, rien de F1", () => {
+    karte({ ...MODUL, "tagesbericht:schnell": "an" });
+    const app = montieren(<MeinTagesbericht profil={null} heute={HEUTE} />);
+    app.klick(reiter(app, "monat"));
+    expect(letzterLesen()).toEqual([null, "2026-10-25", "2026-12-06"]);
+    app.klick(reiter(app, "kw"));
+    expect(letzterLesen()).toEqual([null, "2026-11-22", "2026-11-29"]);
+    hooks.useBericht.mockClear(); D.editor.length = 0; H.store.clear();
+    montieren(<MeinTagesbericht profil="p-anna" heute={HEUTE} nurLesen ansicht="tag" />);
+    expect(letzterLesen()).toEqual(["p-anna", "2026-10-25", "2026-12-06"]);
+    expect(Object.keys(D.editor.at(-1))).not.toContain("onTagOeffnen");
   });
 });

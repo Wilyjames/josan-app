@@ -3,7 +3,8 @@
 //  Contrat : docs/tagesbericht/VERTRAG-STUFE-A.md §4 — les composants n'emploient QUE
 //  ces classes tb-*. Même discipline que styles/modulPremium.js : UNIQUEMENT des jetons
 //  (var(--…), color-mix) ; aucun hex, aucun rgba, aucun dégradé, aucun !important ;
-//  aucune position fixe ou collante, aucun z-index, aucun transform, aucun filtre ;
+//  aucune position fixe ou collante (une seule exception, nommée : la barre basse de la saisie éclair F1,
+//  .tb-schnell-leiste, §19), aucun z-index, aucun transform, aucun filtre ;
 //  aucun bloc d'impression (charte4b lit le retour d'impression de la maison).
 //  Les ombres passent par --sh-1 / --sh-2 : elles changent avec le thème.
 //
@@ -39,6 +40,12 @@
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
+//   · F1 (saisie éclair, §19) : div.tb-status-puecke[role=radiogroup] > button.tb-status-puck[role=radio]
+//     (--an = choisi, --zuletzt = entouré « wie zuletzt ») ; button.tb-knopf.tb-zeit-wieimmer ; section.tb-geplant-block >
+//     header.tb-geplant-kopf + ul > li.tb-geplant-punkt (p.tb-geplant-text + div.tb-geplant-aktion) ; article.tb-thema--zu
+//     > header > h4 > button.tb-thema-umschalter (+ span.tb-thema-vorschau) ; div.tb-schnell-leiste (sticky, bottom 0 —
+//     statique au téléphone tant qu'un champ du jour a le focus) > span.tb-schnell-stand + div.tb-schnell-aktion ;
+//     div.tb-konflikt-zwei > 2 div.tb-konflikt-spalte + div.tb-werkzeug ; div.tb-entwuerfe (span + button.tb-knopf).
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -483,6 +490,45 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-datenschutz,.tb-meine-daten{padding:var(--sp-3)}
   .tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
+}
+
+/* — 19 · La saisie éclair (F1, fiche TB.2 FICHE 3, clé tagesbericht:schnell) : puces de statut, « Wie immer », le Geplant du dernier rapport, tâches repliées, la barre collante, le 40001 en deux colonnes, les entwürfe (posée AVANT 17, que A12 garde la dernière) — */
+.tb-status-puecke{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-status-puck{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.tb-status-puck:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie-stark));background:color-mix(in oklab,var(--akzent) 6%,var(--flaeche))}
+.tb-status-puck--zuletzt{border:2px dashed var(--akzent-tx);color:var(--tinte)}
+.tb-status-puck--an,.tb-status-puck--an:hover{border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font-weight:700;box-shadow:var(--sh-1)}
+.tb-zeit-wieimmer{border-style:dashed;font-variant-numeric:tabular-nums}
+.tb-geplant-block{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-geplant-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-geplant-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-geplant-kopf>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-geplant-block>ul{display:flex;flex-direction:column;gap:0;min-width:0;margin:0;padding:0;list-style:none}
+.tb-geplant-punkt{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-2) 0;border-top:1px solid var(--linie)}
+.tb-geplant-text{margin:0;min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
+.tb-geplant-text>strong{font-weight:650}
+.tb-geplant-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-geplant-aktion>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-thema--zu{gap:0;padding-block:var(--sp-1)}
+.tb-thema-umschalter{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-1);width:100%;min-width:var(--tap);min-height:var(--tap);margin:0;padding:var(--sp-1) 0;box-sizing:border-box;border:0;border-radius:8px;background:transparent;color:var(--tinte);font:inherit;font-weight:650;line-height:1.4;text-align:left;overflow-wrap:break-word;cursor:pointer}
+.tb-thema-umschalter:hover{color:var(--akzent-tx)}
+.tb-thema-vorschau{min-width:0;font-size:var(--fs-sm);font-weight:400;color:var(--tx-body);overflow-wrap:break-word}
+.tb-schnell-leiste{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-2)}
+.tb-schnell-leiste>.tb-fehler{flex:1 1 100%;min-width:0}
+.tb-schnell-stand{min-width:0;white-space:normal;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.tb-schnell-aktion{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-2);min-width:0;margin-inline-start:auto}
+.tb-schnell-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-konflikt-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--flaeche);color:var(--tinte)}
+.tb-konflikt-zwei>.tb-werkzeug{grid-column:1/-1}
+.tb-konflikt-spalte{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.tb-entwuerfe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-sm);font-weight:600;overflow-wrap:break-word}
+.tb-entwuerfe>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+@media(max-width:639.98px){
+  .tb-konflikt-zwei{grid-template-columns:minmax(0,1fr)}
+  .tb-schnell-aktion{flex:1 1 100%}
+  .tb-schnell-aktion>:is(.tb-knopf,.tb-knopf-prim),.tb-geplant-aktion>.tb-knopf{flex:1 1 auto}
+  /* le clavier du téléphone : tant qu'un champ du jour a le focus, la barre reprend sa place (statique) */
+  .tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within){position:static}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */

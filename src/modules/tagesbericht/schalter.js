@@ -25,6 +25,10 @@
 //  A+2 (fiche TB.2 FICHE 2, Datenschutz) — clé propre `tagesbericht:datenschutz`, EN PLUS de la clé du module :
 //  Datenschutzhinweis (Art. 13), « Meine Daten » (Art. 15/20), « Schwärzen » (Art. 17). Aucun droit neuf, aucune vue
 //  neuve, aucun menu : les écrans d'hier se montrent tels quels tant que `tagesberichtDatenschutzAn()` est faux.
+//
+//  F1 (fiche TB.2 FICHE 3, saisie éclair) — clé propre `tagesbericht:schnell`, EN PLUS de la clé du module, client
+//  seul (aucun serveur, aucune migration, aucun droit, aucune vue, aucun menu) : tant que `tagesberichtSchnellAn()`
+//  est faux, TagEditor, ThemaKarte et « Mein Tagesbericht » rendent les octets d'hier.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -64,6 +68,15 @@ export const DATENSCHUTZ_SCHALTER = "tagesbericht:datenschutz";
  *  (`tagesbericht:modul` ET `tagesbericht:datenschutz`) ; sans carte, carte illisible ou lecteur en panne : faux. */
 export function tagesberichtDatenschutzAn() {
   try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
+}
+
+/** F1 : la clé propre de la saisie éclair (fiche docs/schalter/tagesbericht-schnell.md). */
+export const SCHNELL_SCHALTER = "tagesbericht:schnell";
+
+/** F1 : la saisie éclair est-elle allumée ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:schnell`) ;
+ *  sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtSchnellAn() {
+  try { return tagesberichtAn() && schalterAn(SCHNELL_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

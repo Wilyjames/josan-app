@@ -8,7 +8,8 @@
 //
 //  Props : { thema:{id,titel}, nr, eintrag:{erledigt,geplant,zielbezug}|null, onAendern(feldKey, text),
 //            nurLesen, fehler:{[feldKey]:text}|null, idPraefix,
-//            rest:{[feldKey]:text}|null, onRest(feldKey, uebernehmen:bool) }
+//            rest:{[feldKey]:text}|null, onRest(feldKey, uebernehmen:bool),
+//            (F1, facultatives) zu, onZu(zu), onFokus(dedans), zweiSpalten }
 //  `rest` : une saisie NON enregistrée (après un 40001 relu, ou un brouillon local plus vieux que le
 //  serveur). Elle n'est jamais appliquée seule : on la montre sous son champ, avec « Übernehmen ».
 //
@@ -20,15 +21,57 @@
 //  A+2 (fiche TB.2 FICHE 2, Art. 17 — sous la clé tagesbericht:datenschutz, passée par TagEditor) : en lecture,
 //  `onSchwaerzen(feldKey)` facultatif pose un bouton « Schwärzen » sous chaque champ NON VIDE ; `geschwaerzt`
 //  ({[feldKey]: true}) rend un champ vidé à l'instant « — geschwärzt — ». Les deux absents : le rendu d'hier.
+//
+//  F1 (fiche TB.2 FICHE 3, clé tagesbericht:schnell, passée par TagEditor) — trois props facultatives ; absentes,
+//  le rendu d'hier, mêmes octets :
+//   · `onZu(zu:bool)` (+ `zu`) : au téléphone, le titre devient un bouton (tb-thema-umschalter, aria-expanded) ;
+//     repliée (`zu`), la carte n'est plus qu'une ligne « {nr} · {titre} · {aperçu Erledigt | „noch leer“} »
+//     (tb-thema--zu, tb-thema-vorschau) — un tap déplie. Les champs ne rétrécissent jamais (ordre A11) : on REPLIE.
+//   · `onFokus(dedans:bool)` : la carte dit quand un de ses champs a le focus (TagEditor ne la replie pas alors) ;
+//   · `zweiSpalten` : une saisie non enregistrée (après 40001) se montre en deux colonnes « Auf dem Server » |
+//     « Deine Eingabe (dieses Gerät) », « Meine übernehmen » / « Server behalten ». Aucune fusion.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
 import { FELDER, TEXT_MAX } from "../konstanten.js";
+import { reinText, istLeer } from "../textFormat.js";
 import SchreibFeld from "./SchreibFeld.jsx";
 import TextAnzeige from "./TextAnzeige.jsx";
 
-/** Une saisie non enregistrée, montrée sous son champ : la reprendre d'un geste, ou l'écarter. */
-export function EingabeRest({ ziel, wert, onRest, formatiert = false }) {
+/** F1 : l'aperçu d'une tâche repliée — la 1re ligne de son Erledigt, en texte nu, sans préfixe de liste. */
+const VORSCHAU_MAX = 60;
+function vorschauVon(text) {
+  const t = text == null ? "" : String(text);
+  if (istLeer(t)) return "";
+  const z = reinText(t).split("\n").map((x) => x.replace(/^\s*(?:-|\d{1,4}\.|\[[ xX]?\])\s*/, "").trim()).find(Boolean) || "";
+  return z.length > VORSCHAU_MAX ? z.slice(0, VORSCHAU_MAX - 1).trimEnd() + "…" : z;
+}
+
+/** F1 : un champ de saisie (le focus d'un bouton ne compte pas : on doit pouvoir replier d'un tap). */
+const istFeld = (n) => !!n && /^(TEXTAREA|INPUT)$/i.test(String(n.tagName || ""));
+
+/** Une saisie non enregistrée, montrée sous son champ : la reprendre d'un geste, ou l'écarter.
+ *  F1 : avec `server` (la valeur du serveur, "" si vide), la forme en deux colonnes ; sans, le rendu d'hier. */
+export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) {
+  if (server !== undefined) {
+    const zeigen = (t) => (formatiert ? <TextAnzeige text={t} /> : <span>{t === "" || t == null ? "—" : t}</span>);
+    return (
+      <div className="tb-konflikt-zwei" data-anker={"tagesbericht.rest." + ziel}>
+        <div className="tb-konflikt-spalte">
+          <span className="tb-feld-label">{tt("Auf dem Server")}</span>
+          {zeigen(server)}
+        </div>
+        <div className="tb-konflikt-spalte">
+          <span className="tb-feld-label">{tt("Deine Eingabe (dieses Gerät)")}</span>
+          {zeigen(wert)}
+        </div>
+        <div className="tb-werkzeug">
+          <button type="button" className="tb-knopf tb-knopf-prim" onClick={() => onRest && onRest(true)}>{tt("Meine übernehmen")}</button>
+          <button type="button" className="tb-knopf" onClick={() => onRest && onRest(false)}>{tt("Server behalten")}</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="tb-hinweis" data-anker={"tagesbericht.rest." + ziel}>
       <span>{tt("Deine nicht gespeicherte Eingabe")}:</span>{" "}
@@ -40,17 +83,46 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false }) {
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null }) {
+  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false }) {
   const eigen = useId();
   const basis = (idPraefix || "tb-thema-" + eigen) + "-" + String((thema && thema.id) || nr);
   const titelId = basis + "-titel";
   const werte = eintrag || {};
+  const klappbar = typeof onZu === "function";       // F1 : au téléphone seulement (TagEditor)
+  const zugeklappt = klappbar && !!zu;
+  const fokus = typeof onFokus === "function"
+    ? {
+      onFocus: (e) => { if (istFeld(e && e.target)) onFokus(true); },
+      onBlur: (e) => { const n = e && e.relatedTarget, c = e && e.currentTarget; if (!(istFeld(n) && c && typeof c.contains === "function" && c.contains(n))) onFokus(false); },
+    }
+    : {};
+
+  if (zugeklappt) {
+    const vorschau = vorschauVon(werte.erledigt);
+    return (
+      <article className="tb-thema tb-thema--zu" aria-labelledby={titelId} {...fokus}>
+        <header className="tb-thema-kopf">
+          <span className="tb-thema-nr" aria-hidden="true">{nr}</span>
+          <h4 id={titelId}>
+            <button type="button" className="tb-thema-umschalter" aria-expanded="false" onClick={() => onZu(false)}>
+              {thema && thema.titel}
+              <span className="tb-thema-vorschau">{" · "}{vorschau || "„" + tt("noch leer") + "“"}</span>
+            </button>
+          </h4>
+        </header>
+      </article>
+    );
+  }
 
   return (
-    <article className="tb-thema" aria-labelledby={titelId}>
+    <article className="tb-thema" aria-labelledby={titelId} {...fokus}>
       <header className="tb-thema-kopf">
         <span className="tb-thema-nr" aria-hidden="true">{nr}</span>
-        <h4 id={titelId}>{thema && thema.titel}</h4>
+        {klappbar ? (
+          <h4 id={titelId}>
+            <button type="button" className="tb-thema-umschalter" aria-expanded="true" onClick={() => onZu(true)}>{thema && thema.titel}</button>
+          </h4>
+        ) : <h4 id={titelId}>{thema && thema.titel}</h4>}
       </header>
       {FELDER.map((f) => {
         const feldId = basis + "-" + f.key;
@@ -93,6 +165,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}
             {rest && rest[f.key] != null ? (
               <EingabeRest ziel={String(thema && thema.id) + ":" + f.key} wert={rest[f.key]} formatiert
+                {...(zweiSpalten ? { server: wert } : {})}
                 onRest={(nehmen) => { if (typeof onRest === "function") onRest(f.key, nehmen); }} />
             ) : null}
           </div>

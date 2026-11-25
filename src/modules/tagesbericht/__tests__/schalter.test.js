@@ -14,6 +14,8 @@
 //     propre bascule : la coque repeint) ; sa valeur rendue reste « le module est-il allumé ».
 //  ⑨ lot 5 : le droit neuf sonder.tagesbericht_stand est au catalogue du code SOUS la clé tagesbericht:erinnerung
 //     (modèle de sonder.gf_abteilung_steuerung), hors du bloc W4 (NACH_W4), texte = celui de la migration.
+//  ⑪ F1 (fiche TB.2 FICHE 3) : tagesberichtSchnellAn() = module ET tagesbericht:schnell ; faux sans module, sans carte,
+//     carte illisible ; la clé n'ajoute ni vue, ni menu, ni repeinte de la coque (client seul).
 //  ⑩ A+2 (fiche TB.2 FICHE 2) : tagesberichtDatenschutzAn() = module ET tagesbericht:datenschutz ; faux sans module,
 //     sans clé, autre valeur, carte illisible ; la clé propre n'ouvre ni menu ni vue (le menu d'hier, LE MÊME objet).
 //  Données inventées.
@@ -36,6 +38,7 @@ import {
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
   tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
+  tagesberichtSchnellAn, SCHNELL_SCHALTER,
 } from "../schalter.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -374,5 +377,39 @@ describe("⑩ A+2 : tagesberichtDatenschutzAn — les DEUX clés, sinon faux", (
     const nav = tagesberichtNav(NAV, mit, "i");
     karte(AN);
     expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+  });
+});
+
+describe("⑪ F1 : tagesberichtSchnellAn — les DEUX clés, sinon faux ; client seul", () => {
+  it("la clé propre est « tagesbericht:schnell »", () => {
+    expect(SCHNELL_SCHALTER).toBe("tagesbericht:schnell");
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [SCHNELL_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module, clé « aus »", { [TAGESBERICHT_SCHALTER]: "an", [SCHNELL_SCHALTER]: "aus" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [SCHNELL_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtSchnellAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtSchnellAn()).not.toThrow();
+    expect(tagesberichtSchnellAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai — ni vue, ni entrée de menu, ni changement de l'instantané de la coque", () => {
+    karte({ ...AN, [SCHNELL_SCHALTER]: "an" });
+    expect(tagesberichtSchnellAn()).toBe(true);
+    const menu = ansichtenVon(PROFIL);
+    const mit = tagesberichtMenue(menu, PROFIL, BEIDE);
+    const nav = tagesberichtNav(NAV, mit, "i");
+    const stand = tagesberichtSchalterStand();
+    karte(AN);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
+    expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+    expect(tagesberichtSchalterStand()).toBe(stand);
   });
 });

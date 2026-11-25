@@ -188,6 +188,9 @@ tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-s
 tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
 tb-datenschutz tb-datenschutz-kopf tb-datenschutz-text tb-datenschutz-aktion tb-meine-daten tb-meine-daten-jahr
 tb-meine-daten-tag tb-korrektur tb-korrektur--geschwaerzt tb-schwaerzen tb-geschwaerzt   (A+2 : Datenschutz, §18 ; button.tb-schwaerzen = 44 px)
+tb-status-puecke tb-status-puck tb-status-puck--an tb-status-puck--zuletzt tb-zeit-wieimmer tb-geplant-block tb-geplant-kopf
+tb-geplant-punkt tb-geplant-text tb-geplant-aktion tb-thema--zu tb-thema-vorschau tb-thema-umschalter tb-schnell-leiste
+tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwuerfe   (F1 : saisie éclair, §19 ; la seule barre collante du module)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

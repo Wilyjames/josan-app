@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { TEXT_MAX } from "../konstanten.js";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 
 const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, auth: [], frage: null }));
 // A+2 : la boîte de confirmation de la maison (lib/frage.js) — un double qui répond oui/non
@@ -199,6 +200,26 @@ describe("① rendu réel (react-dom/server)", async () => {
     for (const tag of [MO, DI, MI]) expect(mitSchwaerzen(demoBericht(), tag, false), tag).toBe(html(demoBericht(), tag));
     // un jour futur au-delà de J+90 est en lecture FORCÉE, pas en lecture voulue : aucun bouton non plus
     expect(mitSchwaerzen(demoBericht([{ ...demoBericht().tage[0], datum: WEIT }]), WEIT, false)).not.toContain("tb-schwaerzen");
+  });
+
+  it("F1 · cas 1 · clé tagesbericht:schnell AUS (module seul, clé « aus », clé sans module) : mêmes octets ; AN : jamais en lecture", () => {
+    const tage = [MO, DI, MI, GRENZE, WEIT];
+    const ohne = tage.map((t) => html(demoBericht(), t));
+    const lesen = html(lesenBericht(), MO, true);
+    try {
+      for (const k of [{ "tagesbericht:modul": "an" }, { "tagesbericht:modul": "an", "tagesbericht:schnell": "aus" }, { "tagesbericht:schnell": "an" }]) {
+        schalterLeserSetzen(() => k);
+        expect(tage.map((t) => html(demoBericht(), t)), JSON.stringify(k)).toEqual(ohne);
+        expect(html(lesenBericht(), MO, true)).toBe(lesen);
+      }
+      schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:schnell": "an" }));
+      expect(sha(html(lesenBericht(), MO, true))).toBe(EMPREINTE_LESEN);             // la GF lit le rendu d'hier
+      expect(html(demoBericht(), WEIT)).toBe(ohne[4]);                                  // au-delà de J+90 : rien de F1
+      const an = html(demoBericht(), MO);
+      expect(an).toContain('class="tb-status-puecke" role="radiogroup"');
+      expect(an).toContain("tb-schnell-leiste");
+      expect(an).not.toContain("<select");
+    } finally { schalterLeserSetzen(null); }
   });
 
   it("source : aucune couleur en dur, aucun style en ligne, aucun import de paie, textes par tt()", () => {

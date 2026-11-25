@@ -28,6 +28,13 @@
 //  lecture : DatenschutzHinweis à la place de « Wer liest meinen Bericht? » (la carte Art. 13 tant qu'elle n'est
 //  pas confirmée, puis « Datenschutzhinweis » · « Meine Daten »). Clé AUS : les lignes d'hier, mêmes octets.
 //  `onSchwaerzen` (PersonLeser, leitung, sous la clé) va au TagEditor, en lecture seulement.
+//  F1 (fiche TB.2 FICHE 3) — sous la clé `tagesbericht:schnell` (tagesberichtSchnellAn) et hors lecture :
+//   · onglet Tag : la lecture commence 14 jours avant la grille (von − 14 au lieu de von − 1 : même RPC, même droit,
+//     ≤ 400 jours) — le dernier rapport (le vendredi d'un lundi) et le Soll des 14 derniers jours sont là ; TagEditor
+//     reçoit `onTagOeffnen` (« Nächster offener Tag ») et la période lue ;
+//   · en tête : « Nicht gesendete Entwürfe auf diesem Gerät: {TT.MM.} öffnen » (entwuerfeListe du profil du rapport,
+//     jamais un autre profil ; le jour ouvert n'y est pas) — ouvrir = le jour ; l'envoi suit la reprise d'hier.
+//  Clé AUS : les lignes d'hier, mêmes octets (lecture von − 1 comprise).
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -42,7 +49,9 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn } from "../schalter.js";
+import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
+import { entwuerfeListe } from "../entwurfAblage.js";
+import { tagMonat } from "../schnell.js";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -171,13 +180,16 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
+  const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
 
   const { von, bis } = zeitraum(ansicht, datum);
-  // Un jour de plus avant `von` : la veille dont TagEditor reprend le « Geplant ».
-  const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, berlinTagPlus(von, -1), bis));
+  // Un jour de plus avant `von` : la veille dont TagEditor reprend le « Geplant ». F1 (onglet Tag, sous la clé) :
+  // 14 jours avant la grille — le dernier rapport et le Soll des 14 derniers jours.
+  const leseVon = berlinTagPlus(von, schnell && ansicht === "tag" ? -14 : -1);
+  const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, leseVon, bis));
   const anzeige = nurZeitraum(bericht, von, bis);
   const [j, m] = teile(datum);
 
@@ -220,7 +232,22 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   else
     inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
-      {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})} />;
+      {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+      {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+
+  // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
+  const entwuerfe = schnell && bericht && bericht.profil_id
+    ? entwuerfeListe(bericht.profil_id).filter((e) => !(ansicht === "tag" && e.datum === datum)) : [];
+  const entwuerfeBand = entwuerfe.length ? (
+    <div className="tb-entwuerfe" data-anker="tagesbericht.entwuerfe">
+      <span>{tt("Nicht gesendete Entwürfe auf diesem Gerät:")}</span>
+      {entwuerfe.map((e) => (
+        <button key={e.datum} type="button" className="tb-knopf" onClick={() => tagOeffnen(e.datum)}>
+          {tt("{TT.MM.} öffnen").replace("{TT.MM.}", tagMonat(e.datum))}
+        </button>
+      ))}
+    </div>
+  ) : null;
 
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
@@ -231,7 +258,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         </div>
       )}
       <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
-      {!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}
+      {/* F1 : le bandeau partage la case du Hinweis — sans brouillon, l'arbre d'hier (mêmes useId, mêmes octets) */}
+      {entwuerfe.length ? <>{entwuerfeBand}{!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}</>
+        : !nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}
       {nurLesen || datenschutzAn ? null : <>
         <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
           aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
