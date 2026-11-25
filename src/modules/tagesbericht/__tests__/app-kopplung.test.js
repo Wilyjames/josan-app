@@ -8,6 +8,7 @@
 //   ④ les vues : montées seulement par leur nom ; les deux écrans dans UN morceau ; le forçage local de démo
 //     n'existe qu'en DEV, sous ?demo=dispo&tagesbericht=an
 //   ④bis la bande : enteteVueAn des deux vues sous ui:entete_alle an / aus (copie du module posé, trois variantes)
+//   ④ter la fin de session : AuthGate.jsx (54, 423, 450) appelle alleEntwuerfeLoeschen() à SIGNED_OUT et au 401
 //   ⑤ index.js réexporte MeinTagesbericht, TagesberichteTeam et schalter.js (et useTagesberichtSchalter quand A3 le livre)
 //  Doubles : tagesberichtMenue / tagesberichtNav (A3) sont joués par des doubles au contrat (§5).
 // ============================================================
@@ -304,6 +305,58 @@ describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)"
     expect(tafel.modell.prod_heute).toEqual(zwei(true, true, false));
     // les deux listes : 1055 décide (lue d'abord), 1058 seule ne les allume pas
     expect(tafel.beide.nur_1058).toEqual(zwei(false, false, true));
+  });
+});
+
+describe("④ter la fin de session (AuthGate.jsx, troisième pièce du patch) : les brouillons partent", () => {
+  const GATE = lies("src", "AuthGate.jsx").split("\n");
+  const AB = [...PATCH.matchAll(/## AuthGate\.jsx · ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/g)]
+    .map((m) => ({ n: Number(m[1]), vorher: m[2], nachher: m[3] }));
+  const gesetzt = GATE.map((z, i) => { const b = AB.find((x) => x.n === i + 1); return b && z === b.vorher ? b.nachher : z; });
+  const ab = (n) => AB.find((b) => b.n === n);
+
+  it("trois lignes remplacées mot pour mot (54, 423, 450), aucune insertion, seul un appel et un import s'ajoutent", () => {
+    expect(AB.map((b) => b.n)).toEqual([54, 423, 450]);
+    for (const b of AB) {
+      expect(GATE[b.n - 1] === b.vorher || GATE[b.n - 1] === b.nachher, `ligne ${b.n}`).toBe(true);
+      expect(b.nachher.includes("\n")).toBe(false);
+    }
+    expect(gesetzt.length).toBe(GATE.length);
+    expect(ab(54).nachher.startsWith(ab(54).vorher + " import { alleEntwuerfeLoeschen } from \"./modules/tagesbericht/entwurfAblage.js\";")).toBe(true);
+    for (const n of [423, 450]) {
+      expect(ab(n).nachher).toBe(ab(n).vorher.replace("kontoWerteVergessen(); kopfBasisVergessen();", "kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();"));
+    }
+    const text = gesetzt.join("\n");
+    expect(text.split("alleEntwuerfeLoeschen();").length - 1).toBe(2);
+    // l'épingle de s17 (hotfix-1115) : la suite des trois oublis reste écrite 4 fois
+    expect(text.split("spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();").length - 1).toBe(4);
+  });
+
+  it("la purge est dans la branche SIGNED_OUT et dans beiSitzungTot, pas ailleurs", () => {
+    const oben = (n, re) => gesetzt.slice(Math.max(0, n - 8), n - 1).some((z) => re.test(z));
+    expect(oben(423, /if \(event === "SIGNED_OUT"\) \{/)).toBe(true);
+    expect(oben(450, /const beiSitzungTot = \(\) => \{/)).toBe(true);
+    const wo = gesetzt.map((z, i) => (z.includes("alleEntwuerfeLoeschen();") ? i + 1 : null)).filter(Boolean);
+    expect(wo).toEqual([423, 450]);
+  });
+
+  it("posée dans une copie, la ligne de SIGNED_OUT (et celle du 401) efface les brouillons du Tagesbericht, et rien d'autre", async () => {
+    const { alleEntwuerfeLoeschen, entwurfSchluessel } = await import("../entwurfAblage.js");
+    for (const n of [423, 450]) {
+      const lager = new Map([[entwurfSchluessel("p1", "2026-11-20"), JSON.stringify({ am: Date.now(), wert: {} })],
+        [entwurfSchluessel("p2", "2026-11-21"), "{}"], ["v2:schalter_gemerkt", "{}"], ["andere:entwurf", "x"]]);
+      const ls = { getItem: (k) => (lager.has(k) ? lager.get(k) : null), setItem: (k, v) => lager.set(k, String(v)), removeItem: (k) => lager.delete(k),
+        key: (i) => [...lager.keys()][i] ?? null, get length() { return lager.size; } };
+      vi.stubGlobal("window", { localStorage: ls });
+      try {
+        const namen = ["weltVergessen", "weltRef", "setWelt", "spiegelVergessen", "kontoWerteVergessen", "kopfBasisVergessen", "alleEntwuerfeLoeschen"];
+        const doubles = { weltVergessen: vi.fn(), weltRef: { current: 1 }, setWelt: vi.fn(), spiegelVergessen: vi.fn(), kontoWerteVergessen: vi.fn(), kopfBasisVergessen: vi.fn(), alleEntwuerfeLoeschen: vi.fn(alleEntwuerfeLoeschen) };
+        new Function(...namen, gesetzt[n - 1])(...namen.map((k) => doubles[k]));
+        expect(doubles.alleEntwuerfeLoeschen, `ligne ${n}`).toHaveBeenCalledTimes(1);
+        expect(doubles.kopfBasisVergessen.mock.invocationCallOrder[0]).toBeLessThan(doubles.alleEntwuerfeLoeschen.mock.invocationCallOrder[0]);
+        expect([...lager.keys()].sort(), `ligne ${n}`).toEqual(["andere:entwurf", "v2:schalter_gemerkt"]);
+      } finally { vi.unstubAllGlobals(); }
+    }
   });
 });
 

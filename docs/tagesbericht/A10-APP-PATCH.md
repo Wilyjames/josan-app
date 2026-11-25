@@ -134,3 +134,65 @@ export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fa
 ~~~~text
 export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage", "tagesbericht", "tagesberichte_team"]);
 ~~~~
+
+# Troisième pièce — la fin de session : `src/AuthGate.jsx` (N2 DSGVO, A4)
+
+Les brouillons locaux du Tagesbericht (`src/modules/tagesbericht/entwurfAblage.js`, clés `tagesbericht:entwurf:*`)
+doivent partir à TOUTE fin de session, même dans un onglet où le TagEditor n'a jamais été monté (sa garde
+`entwurfWacheStarten` n'y est pas inscrite) et quand la session meurt en 401 sans `SIGNED_OUT`. AuthGate appelle
+donc `alleEntwuerfeLoeschen()` (efface les seuls brouillons du Tagesbericht, rien d'autre) là où il oublie déjà
+le reste de la session : juste après `kopfBasisVergessen();`, dans la branche `SIGNED_OUT` et dans `beiSitzungTot`.
+Trois lignes REMPLACÉES, aucune insertion ; le fichier garde 1248 lignes.
+
+Bancs qui lisent ces lignes : `src/__tests__/hotfix-1115-wochenplan-schnell/s17-tetes-de-documents-base-sur-appareil.test.js:125`
+compte `spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();` (4 fois) — l'ajout vient APRÈS, le compte ne
+bouge pas. Aucun banc à mettre à jour (rejoué sur une copie posée : voir le compte rendu A10).
+
+## AuthGate.jsx · ligne 54
+
+L'import, collé en fin de la ligne d'import de `kopfBasisVergessen` (aucune insertion).
+
+#### avant
+
+~~~~text
+import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js";
+~~~~
+
+#### après
+
+~~~~text
+import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js"; import { alleEntwuerfeLoeschen } from "./modules/tagesbericht/entwurfAblage.js";   /* Tagesbericht A10 (N2 DSGVO, A4) : les brouillons locaux du Tagesbericht partent avec TOUTE fin de session (SIGNED_OUT, session morte 401), même dans un onglet où le TagEditor n a jamais été monté */
+~~~~
+
+## AuthGate.jsx · ligne 423
+
+Branche `SIGNED_OUT` de `onAuthStateChange` : la purge juste après `kopfBasisVergessen();`.
+
+#### avant
+
+~~~~text
+        weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // 14.10 — le monde part avec la session · 09.11 Audit K4 G32 (31 #3) : le miroir aussi, départ voulu OU subi (après un rechargement, werteKontoAngleichen ne voit plus l'ancien compte)
+~~~~
+
+#### après
+
+~~~~text
+        weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();   // 14.10 — le monde part avec la session · 09.11 Audit K4 G32 (31 #3) : le miroir aussi, départ voulu OU subi (après un rechargement, werteKontoAngleichen ne voit plus l'ancien compte)
+~~~~
+
+## AuthGate.jsx · ligne 450
+
+`beiSitzungTot` (premier 401 lu par `storage.js`, avant que la bibliothèque ne dise `SIGNED_OUT`) : la même purge, au même endroit.
+
+#### avant
+
+~~~~text
+      weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // 14.10 — et le monde choisi à la porte · 09.11 G32 : le miroir part avec la session morte (401)
+~~~~
+
+#### après
+
+~~~~text
+      weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();   // 14.10 — et le monde choisi à la porte · 09.11 G32 : le miroir part avec la session morte (401)
+~~~~
+
