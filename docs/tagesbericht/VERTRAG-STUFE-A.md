@@ -224,12 +224,16 @@ partir d'aujourd'hui : « Funktion X am TT.MM. ungedeckt », ziel `{view:"tagesb
 quelle_id `tagesbericht:vertretung:<funktion>:<jour>` / `tagesbericht:ungedeckt:<funktion>:<jour>` ; retrait SANS DELETE
 (`zurueckgezogen_am`) quand le jour (≥ heute) n'est plus dû ; aucun nom de personne. Réel : les trois clés, sinon 42501.
 
-**Auskunft** (§2 ter, sommaire `p_jahr` null) : + `uebergaben:[{ id, fenster_id, funktion_id, funktion, text, version,
-erstellt_am, geaendert_am, korrekturen, archiviert }]` — SEULEMENT si la personne a une note ; sinon le JSON d'hier au bit
-près. Les tables de D1 (`fenster`, `absagen`) : lot A+3 (`20261125310000`), pas ici. **Purge** (§2 ter) :
-la liste fermée a QUATRE tables (+ `tagesbericht_uebergaben` : échue quand le dernier jour de sa fenêtre — `bis`, sinon le
-jour de l'archivage de la fenêtre — est avant `grenze`) ; `Loeschlauf` porte une quatrième clé de nombres.
-Écran : `UebergabeNotiz` (§22), monté par « Mein Tagesbericht » sous les trois clés, soi seulement.
+**Exige A+3** (`20261125310000`, TB.2) : ordre de pose D1 → B (220000) → E (240000) → A+3 (310000) → D4 (320000) ;
+garde de tête (`tagesbericht_stufen_schwaerzen`, `tagesbericht_stufen_version`) : sans A+3, « A+3 (20261125310000) doit
+être posée avant » et rien n'est posé. **Auskunft** (sommaire `p_jahr` null) : le JSON d'A+3 (§2 sexies : sections dialog,
+ziele, vertretung = fenster / absagen / zuordnungen, chacune sous sa clé), + `uebergaben:[{ id, fenster_id, funktion_id,
+funktion, text, version, erstellt_am, geaendert_am, korrekturen, archiviert }]` — SEULEMENT si la personne a une note ;
+sinon le JSON d'A+3 au bit près. **Purge** : la liste fermée d'A+3 (12 tables) + `tagesbericht_uebergaben` = 13 (échue
+quand le dernier jour de sa fenêtre — `bis`, sinon le jour de l'archivage de la fenêtre — est avant `grenze`), effacée
+AVANT `tagesbericht_fenster` (clé étrangère sans ON DELETE) ; `Loeschlauf` porte une clé de nombres de plus. L'inverse
+remet les corps d'A+3 à l'octet.
+Écran : `UebergabeNotiz` (§28), monté par « Mein Tagesbericht » sous les trois clés, soi seulement.
 
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
@@ -279,7 +283,7 @@ tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwue
 tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
 tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
 tb-uebergabe tb-uebergabe-kopf tb-uebergabe-gruppe tb-uebergabe-gruppe-titel tb-uebergabe-notiz tb-uebergabe-titel
-tb-uebergabe-meta tb-uebergabe-hinweis tb-uebergabe-text tb-uebergabe-form tb-uebergabe-zaehler tb-uebergabe-aktion   (D4 : Übergabe, §22 ; 44 px)
+tb-uebergabe-meta tb-uebergabe-hinweis tb-uebergabe-text tb-uebergabe-form tb-uebergabe-zaehler tb-uebergabe-aktion   (D4 : Übergabe, §28 ; 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

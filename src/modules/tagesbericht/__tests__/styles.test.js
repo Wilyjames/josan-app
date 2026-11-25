@@ -29,9 +29,9 @@
 //   ⑩ G3, Lernen (§21) : les classes tb-lernen-* sont au contrat §4 et déclarées ; texte, preuve et titres de fonction
 //     tiennent 4,5:1 clair ET sombre ; « Als Thema übernehmen », « Ablehnen », « Übernehmen », « Abbrechen » font 44 px
 //     (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §21 après 18, avant 19 et 17 (la dernière).
-//   ⑪ D4, Übergabe (§22) : les classes tb-uebergabe-* sont au contrat §4 et déclarées ; textes 4,5:1 clair ET sombre ;
+//   ⑪ D4, Übergabe (§28, table TB.2) : les classes tb-uebergabe-* sont au contrat §4 et déclarées ; textes 4,5:1 clair ET sombre ;
 //     « Speichern », « Ändern », « Archivieren », « Abbrechen » font 44 px (375 et 1500 px) ; rien ne déborde à 360 px ;
-//     §22 après 21, avant 19 et 17 (la dernière) ; la note garde ses retours à la ligne (pre-wrap).
+//     §28 après 21, avant 19 et 17 (la dernière) ; la note garde ses retours à la ligne (pre-wrap).
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -963,7 +963,7 @@ describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonc
   });
 });
 
-describe("⑪ D4 : Übergabe (§22) — la note de passation", () => {
+describe("⑪ D4 : Übergabe (§28) — la note de passation", () => {
   const UEB = ["tb-uebergabe", "tb-uebergabe-kopf", "tb-uebergabe-gruppe", "tb-uebergabe-gruppe-titel", "tb-uebergabe-notiz",
     "tb-uebergabe-titel", "tb-uebergabe-meta", "tb-uebergabe-hinweis", "tb-uebergabe-text", "tb-uebergabe-form", "tb-uebergabe-zaehler",
     "tb-uebergabe-aktion"];
@@ -975,8 +975,8 @@ describe("⑪ D4 : Übergabe (§22) — la note de passation", () => {
     expect(KLASSEN.filter((k) => k.startsWith("tb-uebergabe")).sort()).toEqual([...UEB].sort());
     expect(UEB.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
   });
-  it("la section 22 est posée après 21, avant 19 (F1) et 17, qui reste la dernière (banc ⑦)", () => {
-    const a = TAGESBERICHT_CSS.indexOf("/* — 22 ·");
+  it("la section 28 (table TB.2 ; §22 = B) est posée après 21, avant 19 (F1) et 17, qui reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 28 ·");
     expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
@@ -1021,7 +1021,7 @@ describe("⑪ D4 : Übergabe (§22) — la note de passation", () => {
     }
     expect(wert(".tb-uebergabe-text", "white-space")).toBe("pre-wrap");
     expect(wert(".tb-uebergabe-aktion", "flex-wrap")).toBe("wrap");
-    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 22 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 28 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
   });

@@ -1,10 +1,12 @@
 // ============================================================
 //  TAGESBERICHT · D4 — ÜBERGABE ET CLOCHES DE LA VERTRETUNG (20261125320000) sous un vrai Postgres (PGlite).
 //  Le monde : toutes les migrations ; le module joué après les droits de table de Supabase (comme en prod), dans
-//  l'ordre de pose ; puis la VRAIE migration D1 (cddb48b1ff, bus kvfh) en FIXTURE (__tests__/fixtures/, md5 épinglé,
-//  jamais dans supabase/migrations — même chemin et même nom que la fenêtre sœur C), puis G3, puis la nôtre.
+//  l'ordre de pose ; puis la CHAÎNE RÉELLE en FIXTURES (__tests__/fixtures/, md5 épinglés, jamais dans
+//  supabase/migrations) : D1 (cddb48b1ff, bus kvfh) 200000, B 220000, G3 230000 (du dépôt), E 240000, A+3 310000
+//  (TB.2, branche pensive-fermat @2b088865ae = 2c7b702064), puis la nôtre (r1 : ordre de pose A+3 → D4).
 //  Jour de Berlin FIXÉ par le banc (tagesbericht_heute() relit `tb.heute`) : mercredi 25.11.2026. Données INVENTÉES.
-//   ⓪ refuse sans D1 : la garde lève, rien n'est posé ; md5 de la fixture ; la migration ne définit rien de D1
+//   ⓪ refuse sans D1, refuse sans A+3 : la garde lève, rien n'est posé ; md5 des fixtures ; la migration ne redéfinit
+//     rien de D1, B, E ni A+3 hors de l'Auskunft et de la purge
 //   ① clé AUS (uebergabe absente / « aus », vertretung absente, module absent) → 42501 partout, rien écrit ;
 //     le job des cloches : réel 42501, à blanc permis (nombres seuls)
 //   ② refus · anon, Mitarbeiter, compte inactif → 42501
@@ -18,11 +20,13 @@
 //   ⑧ cloches : porteur du jour, ungedeckt des 3 jours ouvrés à la leitung (jamais le Teamleiter), aucun nom de
 //     personne, quelle_id stable, rejeu sans écriture, retrait sans DELETE quand le jour redevient couvert,
 //     résurrection datée, changement de porteur, week-end, notification_upsert absente
-//   ⑨ Auskunft : sans note = le JSON d'hier au bit près ; avec : uebergaben (jamais fenster ni absagen de D1 : lot A+3)
-//   ⑩ purge : quatre tables, la note échue avec sa fenêtre, les trois autres comptes comme l'ancienne fonction
+//   ⑨ Auskunft = corps A+3 + uebergaben : sans note = le JSON d'A+3 au bit près (sections dialog / ziele / vertretung
+//     comprises) ; avec : + uebergaben ; le texte = celui d'A+3 avec la seule insertion de D4
+//   ⑩ purge : la liste d'A+3 (12) + les notes (13), les 12 comptes comme la purge d'A+3 ; la purge RÉELLE réussit
+//     avec une note posée sur une fenêtre à purger (notes effacées AVANT les fenêtres : clé étrangère)
 //   ⑪ (wortlaut-532 ⑪) aucune fonction de la maison ne lève 40001 ; PT409 ; texte de la migration ; droits ;
 //     ni event_log ni app_state ; aucune table de paie
-//   ⑫ aller → retour (corps d'Auskunft et de purge À L'OCTET, table gardée) → re-aller
+//   ⑫ aller → retour (corps d'Auskunft et de purge d'A+3 À L'OCTET, table gardée) → re-aller
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -34,16 +38,23 @@ import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__test
 const MIG = "20261125320000_tagesbericht_uebergabe.sql";
 const MIG_PFAD = path.join(process.cwd(), "supabase", "migrations", MIG);
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125320000_tagesbericht_uebergabe_inverse.sql");
-const DATENSCHUTZ = path.join(process.cwd(), "supabase", "migrations", "20261125100000_tagesbericht_datenschutz.sql");
-const AUFBEWAHRUNG = path.join(process.cwd(), "supabase", "migrations", "20261125110000_tagesbericht_aufbewahrung.sql");
+const FIX = path.join(process.cwd(), "src", "modules", "tagesbericht", "__tests__", "fixtures");
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
   "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
   "20261125120000_tagesbericht_kein_40001.sql"];
 const LERNEN = "20261125230000_tagesbericht_lernen.sql";
 /** La VRAIE migration de D1 (cddb48b1ff), en fixture de banc — md5 épinglé ; M8.ctrl la remplace à l'intégration. */
-const D1_FIXTURE = path.join(process.cwd(), "src", "modules", "tagesbericht", "__tests__", "fixtures", "20261125200000_tagesbericht_vertretung.sql");
+const D1_FIXTURE = path.join(FIX, "20261125200000_tagesbericht_vertretung.sql");
 const D1_MD5 = "9cb200f70358";
+/** La chaîne d'A+3 (TB.2 @2b088865ae), en fixtures : B, E et A+3, md5 épinglés (A+3 = b9758599b121, runbook). */
+const KETTE_FIX = [["20261125220000_tagesbericht_dialog.sql", "13c71ade897f"], ["20261125240000_tagesbericht_ziele.sql", "30f836685707"],
+  ["20261125310000_tagesbericht_dsgvo_etapes.sql", "b9758599b121"]];
+const A3 = path.join(FIX, "20261125310000_tagesbericht_dsgvo_etapes.sql");
+const fixSpielen = async (f) => {
+  try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(FIX, f), "utf8"))); }
+  catch (e) { throw new Error(`${f} (fixture) : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
+};
 
 const uid = (i) => `00000000-0000-4000-8000-0000112532${String(i).padStart(2, "0")}`;
 const K = Object.freeze({
@@ -59,7 +70,7 @@ const K = Object.freeze({
 const HEUTE = "2026-11-25";   // mercredi ; 3 jours ouvrés : 25, 26, 27
 const AN = { "tagesbericht:modul": "an", "tagesbericht:vertretung": "an", "tagesbericht:uebergabe": "an" };
 
-let db, ohneD1Fehler, ohneD1Reste, vorProsrc, d1Prosrc;
+let db, ohneD1Fehler, ohneD1Reste, ohneA3Fehler, ohneA3Reste, vorProsrc, a3Prosrc, vorD4;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
 async function als(wer, fn) {
@@ -76,7 +87,7 @@ const meldung = async (p) => { try { await p; return "ok"; } catch (e) { return 
 const schalter = (werte) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul'
     - 'tagesbericht:vertretung' - 'tagesbericht:uebergabe' - 'tagesbericht:datenschutz' - 'tagesbericht:aufbewahrung_loeschen'
-    - 'glocke:keine_auferstehung_1064') || excluded.value`, [JSON.stringify(werte)]);
+    - 'glocke:keine_auferstehung_1064' - 'tagesbericht:dialog' - 'tagesbericht:ziele') || excluded.value`, [JSON.stringify(werte)]);
 const heute = (d) => q("select set_config('tb.heute', $1, false)", [d]);
 const lesen = (wer) => rpc(wer, "select public.tagesbericht_uebergabe_lesen() r");
 const schreiben = (wer, notiz, version = null) =>
@@ -125,9 +136,18 @@ beforeAll(async () => {
   vorProsrc = { auskunft: await prosrcMd5("public.tagesbericht_auskunft(int)"),
     purgen: await prosrcMd5("public.tagesbericht_aufbewahrung_purgen(date,boolean)") };
   await db.exec(ohneSupabaseExtension(lies(D1_FIXTURE)));
-  d1Prosrc = (await q(`select p.proname, md5(p.prosrc) m from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname = 'public' and p.proname like 'tagesbericht%' order by 1`));
-  await spielen(db, LERNEN);
+  await fixSpielen(KETTE_FIX[0][0]);   // B 220000
+  await spielen(db, LERNEN);           // G3 230000 (dépôt)
+  await fixSpielen(KETTE_FIX[1][0]);   // E 240000
+  // ⓪ SANS A+3 : la garde doit lever (sinon D4 écraserait l'Auskunft et la purge d'A+3), et rien ne doit rester
+  ohneA3Fehler = await meldung(db.exec(ohneSupabaseExtension(lies(MIG_PFAD))));
+  ohneA3Reste = await eins(`select to_regclass('public.tagesbericht_uebergaben') t,
+    to_regprocedure('public.tagesbericht_uebergabe_lesen()') l, (select md5(prosrc) from pg_proc where oid = to_regprocedure('public.tagesbericht_auskunft(int)')) a`);
+  await fixSpielen(KETTE_FIX[2][0]);   // A+3 310000
+  a3Prosrc = { auskunft: await prosrcMd5("public.tagesbericht_auskunft(int)"),
+    purgen: await prosrcMd5("public.tagesbericht_aufbewahrung_purgen(date,boolean)") };
+  vorD4 = await q(`select p.oid::regprocedure::text sig, md5(p.prosrc) m, p.proacl::text acl from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' order by 1`);
   await spielen(db, MIG);
   // le référentiel
   await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('tank', 'Tank', 1), ('akten', 'Akten', 2),
@@ -150,8 +170,22 @@ describe("⓪ D1 d'abord", () => {
     expect(ohneD1Fehler).toMatch(/D1 \(20261125200000_tagesbericht_vertretung\) doit être posée avant 20261125320000/);
     expect(ohneD1Reste).toEqual({ t: null, l: null, a: vorProsrc.auskunft });
   });
-  it("la fixture est la vraie D1 (md5 épinglé) ; la migration n'en définit RIEN (elle l'appelle) ; D1 intacte après D4", async () => {
+  it("refuse sans A+3 : la garde lève (« A+3 (20261125310000) doit être posée avant »), rien n'est posé, l'Auskunft reste", () => {
+    expect(ohneA3Fehler).toMatch(/A\+3 \(20261125310000\) doit être posée avant 20261125320000/);
+    expect(ohneA3Reste.t).toBeNull();
+    expect(ohneA3Reste.l).toBeNull();
+    expect(ohneA3Reste.a).toBe(vorProsrc.auskunft);   // sans A+3, l'Auskunft est encore celle de 100000
+    expect(a3Prosrc.auskunft).not.toBe(vorProsrc.auskunft);
+  });
+  it("les fixtures sont la vraie chaîne (md5 épinglés) : D1, B, E, A+3 ; jamais dans supabase/migrations", () => {
     expect(md5(lies(D1_FIXTURE)).slice(0, 12)).toBe(D1_MD5);
+    for (const [f, m] of KETTE_FIX) {
+      expect(md5(lies(path.join(FIX, f))).slice(0, 12), f).toBe(m);
+      expect(migrationsListe(), f).not.toContain(f);
+    }
+    expect(migrationsListe()).not.toContain("20261125200000_tagesbericht_vertretung.sql");
+  });
+  it("la migration ne définit RIEN de D1 (elle l'appelle) ; après D4, toute fonction d'avant (D1, B, E, A+3…) est intacte, sauf l'Auskunft et la purge", async () => {
     const t = lies(MIG_PFAD).replace(/--[^\n]*/g, "");
     expect(t).toContain("to_regprocedure('public.tagesbericht_traeger_am(text,date)')");
     expect(t).toMatch(/public\.tagesbericht_traeger_am\(/);
@@ -161,12 +195,10 @@ describe("⓪ D1 d'abord", () => {
       expect(t, n).not.toMatch(new RegExp(`function\\s+public\\.${n}\\(`));
     }
     expect(t).not.toMatch(/(alter\s+table|create\s+table\s+if\s+not\s+exists)\s+public\.tagesbericht_(fenster|absagen|zuordnungen|funktionen)\b/i);
-    const jetzt = await q(`select p.proname, md5(p.prosrc) m from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-      where n.nspname = 'public' and p.proname like 'tagesbericht%' order by 1`);
-    const d1 = Object.fromEntries(d1Prosrc.map((r) => [r.proname, r.m]));
-    for (const r of jetzt) if (d1[r.proname] && !["tagesbericht_auskunft", "tagesbericht_aufbewahrung_purgen"].includes(r.proname)) {
-      expect(r.m, r.proname).toBe(d1[r.proname]);
-    }
+    const jetzt = Object.fromEntries((await q(`select p.oid::regprocedure::text sig, md5(p.prosrc) m, p.proacl::text acl from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' order by 1`)).map((r) => [r.sig, r]));
+    const geaendert = vorD4.filter((r) => !jetzt[r.sig] || jetzt[r.sig].m !== r.m || jetzt[r.sig].acl !== r.acl).map((r) => r.sig);
+    expect(geaendert.sort()).toEqual(["tagesbericht_aufbewahrung_purgen(date,boolean)", "tagesbericht_auskunft(integer)"]);
   });
 });
 
@@ -502,12 +534,13 @@ describe("⑧ cloches", () => {
 });
 
 describe("⑨ Auskunft (Art. 15)", () => {
-  const ALT = () => block(lies(DATENSCHUTZ), "tagesbericht_auskunft")
+  const ALT = () => block(lies(A3), "tagesbericht_auskunft")
     .replace("create or replace function public.tagesbericht_auskunft(", "create or replace function public.tagesbericht_auskunft_gestern(")
     .replace(/\nrevoke[\s\S]*$/, "");
-  it("sans note : le JSON d'hier, au bit près (sommaire et année), même clé uebergabe « an »", async () => {
+  it("Auskunft = corps A+3 + uebergaben · sans note : le JSON d'A+3, au bit près (sommaire et année), sections d'A+3 comprises", async () => {
     await db.exec(ALT());
-    await schalter({ "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an", "tagesbericht:vertretung": "an", "tagesbericht:uebergabe": "an" });
+    await schalter({ "tagesbericht:modul": "an", "tagesbericht:datenschutz": "an", "tagesbericht:vertretung": "an", "tagesbericht:uebergabe": "an",
+      "tagesbericht:dialog": "an", "tagesbericht:ziele": "an" });
     await q("insert into public.tagesbericht_tage (profil_id, datum, status) values ($1, '2026-11-24', 'buero')", [K.tl.sub]);
     for (const w of ["tl", "gf"]) {
       for (const j of [null, 2026]) {
@@ -517,7 +550,7 @@ describe("⑨ Auskunft (Art. 15)", () => {
       }
     }
   });
-  it("avec : `uebergaben` seule (texte actuel, korrekturen sans texte, archivées comprises) ; JAMAIS fenster ni absagen de D1 (lot A+3) ; l'année : inchangée", async () => {
+  it("Auskunft = corps A+3 + uebergaben · avec note : les sections d'A+3 telles quelles (vertretung : fenster, absagen) + `uebergaben` (korrekturen sans texte) ; l'année : celle d'A+3", async () => {
     await kannNicht("carl", "tank", "2026-11-27");
     const b = await als("bea", () => q("select public.tagesbericht_auskunft() r")).then((r) => r[0].r);
     const gestern = await als("bea", () => q("select public.tagesbericht_auskunft_gestern() r")).then((r) => r[0].r);
@@ -531,12 +564,23 @@ describe("⑨ Auskunft (Art. 15)", () => {
     // Carl a une absage et (plus tard) une fenêtre, mais aucune note : le JSON d'hier, au bit près
     const c = await als("carl", () => q("select public.tagesbericht_auskunft()::text r")).then((r) => r[0].r);
     expect(c).toBe(await als("carl", () => q("select public.tagesbericht_auskunft_gestern()::text r")).then((r) => r[0].r));
-    expect(c).not.toMatch(/"fenster"|"absagen"/);
+    expect(JSON.parse(c).vertretung.absagen.length).toBeGreaterThan(0);   // la section d'A+3 est gardée
+    expect(b.vertretung.fenster.length).toBeGreaterThan(0);
     for (const w of ["bea", "carl"]) {
       const j = await als(w, () => q("select public.tagesbericht_auskunft(2026)::text r")).then((r) => r[0].r);
       expect(j).toBe(await als(w, () => q("select public.tagesbericht_auskunft_gestern(2026)::text r")).then((r) => r[0].r));
     }
-    expect(lies(MIG_PFAD).replace(/--[^\n]*/g, "")).not.toMatch(/'(fenster|absagen)'\s*,\s*coalesce/);
+    // le texte : celui d'A+3, coupé en UN point (avant le « return v_aus » du sommaire), où s'insère seul le bloc de D4
+    const a3 = block(lies(A3), "tagesbericht_auskunft");
+    const d4 = block(lies(MIG_PFAD), "tagesbericht_auskunft");
+    const k = a3.indexOf("    return v_aus;\n  end if;\n  v_aus := jsonb_build_object(\n    'jahr'");
+    expect(k).toBeGreaterThan(1000);
+    expect(d4.startsWith(a3.slice(0, k))).toBe(true);
+    expect(d4.endsWith(a3.slice(k))).toBe(true);
+    const zusatz = d4.slice(k, d4.length - (a3.length - k));
+    expect(zusatz).toMatch(/^ {4}-- D4 \(20261125320000\)/);
+    expect(zusatz).toMatch(/'uebergaben'/);
+    expect(zusatz).not.toMatch(/tagesbericht_(fenster|absagen|rueckmeldungen|ziele)\b/);
     await db.exec("drop function public.tagesbericht_auskunft_gestern(int)");
   });
   it("refus · clé datenschutz absente → 42501 (inchangé)", async () => {
@@ -545,11 +589,11 @@ describe("⑨ Auskunft (Art. 15)", () => {
   });
 });
 
-describe("⑩ purge (Q5) : quatre tables", () => {
-  const ALT = () => block(lies(AUFBEWAHRUNG), "tagesbericht_aufbewahrung_purgen")
+describe("⑩ purge (Q5) : la liste d'A+3 + les notes", () => {
+  const ALT = () => block(lies(A3), "tagesbericht_aufbewahrung_purgen")
     .replace("create or replace function public.tagesbericht_aufbewahrung_purgen(", "create or replace function public.tagesbericht_purgen_gestern(")
     .replace(/\ncomment on[\s\S]*$/, "");
-  it("à blanc : les trois tables d'hier comptent comme l'ancienne fonction ; la quatrième s'ajoute ; la note d'une fenêtre finie échoit, une fenêtre ouverte garde la sienne", async () => {
+  it("à blanc : les 12 tables d'A+3 comptent comme la purge d'A+3 ; les notes s'ajoutent ; la note d'une fenêtre finie échoit, une fenêtre ouverte garde la sienne", async () => {
     await db.exec(ALT());
     await heute("2030-01-05");
     await schalter({});
@@ -558,6 +602,7 @@ describe("⑩ purge (Q5) : quatre tables", () => {
     for (const k of ["vorher", "faellig", "geloescht", "nachher"]) {
       const { tagesbericht_uebergaben: u, ...rest } = r[k];
       expect(rest, k).toEqual(g[k]);
+      expect(Object.keys(rest).length, k).toBe(12);
       expect(typeof u, k).toBe("number");
     }
     const alle = (await eins("select count(*)::int n from public.tagesbericht_uebergaben")).n;
@@ -567,7 +612,7 @@ describe("⑩ purge (Q5) : quatre tables", () => {
     expect(r.faellig.tagesbericht_uebergaben).toBe(faellig);
     expect(faellig).toBeGreaterThan(0);
   });
-  it("réel (clé aufbewahrung_loeschen) : les notes échues partent avec le compte AVANT / APRÈS ; une note d'une fenêtre ouverte RESTE ; rejeu = 0", async () => {
+  it("réel (clé aufbewahrung_loeschen) : la purge réelle RÉUSSIT avec des notes posées sur des fenêtres à purger (notes avant fenêtres) ; compte AVANT / APRÈS ; une note d'une fenêtre ouverte RESTE ; rejeu = 0", async () => {
     const offen = await (async () => { await heute(HEUTE); await schalter(AN); const f = await fenster("carl", { von: "2026-12-01", bis: null });
       await schreiben("carl", { fenster_id: f.id, funktion_id: "ln", text: "LN offen." }); return f.id; })();
     await heute("2030-01-05");
@@ -576,20 +621,34 @@ describe("⑩ purge (Q5) : quatre tables", () => {
     expect(r.geloescht.tagesbericht_uebergaben).toBe(r.faellig.tagesbericht_uebergaben);
     expect(r.nachher.tagesbericht_uebergaben).toBe(r.vorher.tagesbericht_uebergaben - r.geloescht.tagesbericht_uebergaben);
     expect((await q("select fenster_id from public.tagesbericht_uebergaben")).map((x) => x.fenster_id)).toEqual([offen]);
+    // la fenêtre de Bea (bis 27.11.2026 < 01.01.2027) est partie AVEC A+3, et ses notes AVANT elle
+    expect(r.geloescht.tagesbericht_fenster).toBeGreaterThan(0);
+    expect(await eins("select count(*)::int n from public.tagesbericht_fenster where id = $1", [FENSTER_BEA])).toEqual({ n: 0 });
+    expect(r.geloescht.tagesbericht_uebergaben).toBeGreaterThan(0);
     const p = await eins("select zahlen from public.tagesbericht_loeschprotokoll order by am desc limit 1");
-    expect(Object.keys(p.zahlen.geloescht).sort()).toEqual(["tagesbericht_eintraege", "tagesbericht_erinnerungen", "tagesbericht_tage", "tagesbericht_uebergaben"]);
+    expect(Object.keys(p.zahlen.geloescht).sort()).toEqual(["tagesbericht_absagen", "tagesbericht_eintraege", "tagesbericht_erinnerungen", "tagesbericht_faden_gelesen",
+      "tagesbericht_fenster", "tagesbericht_gf_punkte", "tagesbericht_rueckmeldungen", "tagesbericht_tage", "tagesbericht_uebergaben", "tagesbericht_weitergaben",
+      "tagesbericht_ziel_messpunkte", "tagesbericht_ziel_schritte", "tagesbericht_ziele"]);
     const r2 = await als("dienst", () => q("select public.tagesbericht_aufbewahrung_purgen(null, true) r")).then((x) => x[0].r);
     expect(r2.geloescht.tagesbericht_uebergaben).toBe(0);
     await db.exec("drop function public.tagesbericht_purgen_gestern(date, boolean)");
     await heute(HEUTE);
     await schalter({});
   });
-  it("le texte : chaque DELETE de la migration est dans la purge et vise une des quatre tables ; ni TRUNCATE ni DROP TABLE", () => {
+  it("le texte : chaque DELETE de la migration est dans la purge (celle d'A+3 + les notes, AVANT les fenêtres) ; ni TRUNCATE ni DROP TABLE ; les lignes d'A+3 toutes gardées, dans l'ordre", () => {
     const t = lies(MIG_PFAD).replace(/--[^\n]*/g, "");
     const purge = block(t, "tagesbericht_aufbewahrung_purgen");
     const deletes = [...t.matchAll(/\bdelete\s+from\s+public\.(\w+)/gi)].map((m) => m[1]);
-    expect(deletes).toEqual(["tagesbericht_eintraege", "tagesbericht_tage", "tagesbericht_erinnerungen", "tagesbericht_uebergaben"]);
-    expect([...purge.matchAll(/\bdelete\s+from/gi)]).toHaveLength(4);
+    expect(deletes).toEqual(["tagesbericht_eintraege", "tagesbericht_tage", "tagesbericht_erinnerungen", "tagesbericht_rueckmeldungen",
+      "tagesbericht_faden_gelesen", "tagesbericht_gf_punkte", "tagesbericht_weitergaben", "tagesbericht_ziel_messpunkte", "tagesbericht_ziel_schritte",
+      "tagesbericht_ziele", "tagesbericht_absagen", "tagesbericht_uebergaben", "tagesbericht_fenster"]);
+    expect([...purge.matchAll(/\bdelete\s+from/gi)]).toHaveLength(13);
+    // chaque ligne du corps d'A+3 se retrouve, dans l'ordre, dans le nôtre — sauf exactement les deux qu'on étend
+    const a3 = block(lies(A3), "tagesbericht_aufbewahrung_purgen").split("\n");
+    const d4 = block(lies(MIG_PFAD), "tagesbericht_aufbewahrung_purgen").split("\n");
+    let j = 0; const fehlt = [];
+    for (const z of a3) { const i = d4.indexOf(z, j); if (i === -1) fehlt.push(z.trim().slice(0, 40)); else j = i + 1; }
+    expect(fehlt).toEqual(["public.tagesbericht_ziele, public.tagesb", "'Tagesbericht A+ (Q5) + A+3 : Aufbewahru"]);
     expect(t).not.toMatch(/\btruncate\b|\bdrop\s+table\b/i);
   });
 });
@@ -648,15 +707,16 @@ describe("⑪ la maison", () => {
 });
 
 describe("⑫ aller → retour → re-aller", () => {
-  it("l'inverse remet tagesbericht_auskunft (20261125100000) et la purge (20261125110000) À L'OCTET : le texte, puis le corps en base", async () => {
+  it("l'inverse remet tagesbericht_auskunft et la purge d'A+3 (20261125310000) À L'OCTET : le texte, puis le corps en base", async () => {
     const inv = lies(INVERSE);
-    expect(block(inv, "tagesbericht_auskunft")).toBe(block(lies(DATENSCHUTZ), "tagesbericht_auskunft"));
-    expect(block(inv, "tagesbericht_aufbewahrung_purgen")).toBe(block(lies(AUFBEWAHRUNG), "tagesbericht_aufbewahrung_purgen"));
+    expect(block(inv, "tagesbericht_auskunft")).toBe(block(lies(A3), "tagesbericht_auskunft"));
+    expect(block(inv, "tagesbericht_aufbewahrung_purgen")).toBe(block(lies(A3), "tagesbericht_aufbewahrung_purgen"));
     expect(block(inv, "tagesbericht_auskunft").length).toBeGreaterThan(2000);
     const zeilen = (await eins("select count(*)::int n from public.tagesbericht_uebergaben")).n;
     await db.exec(ohneSupabaseExtension(inv));
-    expect(await prosrcMd5("public.tagesbericht_auskunft(int)")).toBe(vorProsrc.auskunft);
-    expect(await prosrcMd5("public.tagesbericht_aufbewahrung_purgen(date,boolean)")).toBe(vorProsrc.purgen);
+    expect(await prosrcMd5("public.tagesbericht_auskunft(int)")).toBe(a3Prosrc.auskunft);
+    expect(await prosrcMd5("public.tagesbericht_aufbewahrung_purgen(date,boolean)")).toBe(a3Prosrc.purgen);
+    expect(await prosrcMd5("public.tagesbericht_stufen_schwaerzen(text,uuid,text,integer)")).not.toBeNull();   // A+3 intacte
     expect((await q("select proname from pg_proc where proname like 'tagesbericht_uebergabe%'"))).toEqual([]);
     expect((await eins("select count(*)::int n from public.tagesbericht_uebergaben")).n).toBe(zeilen);
     expect(await prosrcMd5("public.tagesbericht_traeger_am(text,date)")).not.toBeNull();   // D1 intacte
@@ -666,7 +726,7 @@ describe("⑫ aller → retour → re-aller", () => {
     await schalter(AN);
     const b = await lesen("carl");
     expect(b.eigene.flatMap((f) => f.funktionen).filter((x) => x.notiz).map((x) => x.notiz.text)).toEqual(["LN offen."]);
-    expect(await prosrcMd5("public.tagesbericht_auskunft(int)")).not.toBe(vorProsrc.auskunft);
+    expect(await prosrcMd5("public.tagesbericht_auskunft(int)")).not.toBe(a3Prosrc.auskunft);
     await schalter({});
   });
 });
