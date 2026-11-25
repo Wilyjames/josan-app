@@ -224,7 +224,7 @@ tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwue
 tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
 tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
 tb-josan tb-josan-kopf tb-josan-meta tb-josan-text tb-josan-gruppe tb-josan-liste tb-josan-zeile tb-josan-zeile-text
-tb-josan-aktion tb-diktat tb-diktat-frage tb-diktat-text tb-diktat-knopf tb-diktat-vorlaeufig   (F3/F4 : Josan et dictée, §20 ; boutons 44 px)
+tb-josan-aktion tb-diktat tb-diktat-frage tb-diktat-text tb-diktat-knopf tb-diktat-vorlaeufig   (F3/F4 : Josan et dictée, §24 ; boutons 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

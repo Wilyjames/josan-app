@@ -32,7 +32,7 @@ vi.mock("../../../lib/ki/pseudonym.js", () => new Proxy({}, { get: (_, k) => (k 
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
 import { JOSAN_SCHALTER, DIKTAT_SCHALTER, tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
-import { josanVorschlaege, vorschlagAnhaengen, istAbend, nenntLohn, JOSAN_FELDER, MAX_ZEILEN } from "../josan.js";
+import { josanVorschlaege, vorschlagAnhaengen, istAbend, msBisAbend, nenntLohn, JOSAN_FELDER, MAX_ZEILEN } from "../josan.js";
 import { lokalBereit, lokalDiktieren, zustimmungLesen, DIKTAT_ZUSTIMMUNG_KEY } from "../diktat.js";
 import { AUFTRAEGE_KEY } from "../../../lib/assistent/auftraege.js";
 
@@ -47,7 +47,7 @@ const GEHEIM = "BERICHTSTEXT-NUR-FUER-DIE-GF-7Q";    // un texte du rapport : il
 
 /** Le livre des ordres inventé : soldé aujourd'hui, soldé hier, ouvert, écarté, et deux lignes de paie. */
 const BUCH = [
-  { id: "a1", titel: "Wochenplan KW 48 geprüft", stand: "erledigt", stufe: "zeigen", person: "Demo-Konto", frage: "zeig den Wochenplan", zeit: "2026-11-24T08:00:00Z", geaendert: "2026-11-24T09:00:00Z" },
+  { id: "a1", titel: "Wochenplan KW 48 geprüft", stand: "erledigt", stufe: "ausfuehren", person: "Demo-Konto", frage: "prüf den Wochenplan", zeit: "2026-11-24T08:00:00Z", geaendert: "2026-11-24T09:00:00Z" },
   { id: "a2", titel: "Lohnabrechnung November vorbereiten", stand: "erledigt", stufe: "ausfuehren", person: "Demo-Konto", zeit: "2026-11-24T08:00:00Z", geaendert: "2026-11-24T10:00:00Z" },
   { id: "a3", titel: "Tourenliste verschickt", stand: "erledigt", stufe: "zeigen", person: "Demo-Konto", zeit: "2026-11-23T08:00:00Z", geaendert: "2026-11-23T10:00:00Z" },
   { id: "a4", titel: "Fahrer für Freitag anfragen", stand: "offen", stufe: "vorbereiten", person: "Demo-Konto", zeit: "2026-11-24T11:00:00Z", geaendert: null },
@@ -96,6 +96,28 @@ describe("① josan.js : ce qui est proposé, et ce qui ne l'est jamais", () => 
     expect(vorschlagAnhaengen("Touren fertig\n", "Wochenplan geprüft")).toBe("Touren fertig\n- Wochenplan geprüft");
     expect(vorschlagAnhaengen("Touren fertig\n- Wochenplan geprüft", "Wochenplan geprüft")).toBe("Touren fertig\n- Wochenplan geprüft");
     expect(vorschlagAnhaengen("Touren fertig", "   ")).toBe("Touren fertig");
+  });
+  it("zeigen · une simple consultation (stufe « zeigen », née soldée) n'est jamais proposée comme « Heute erledigt »", () => {
+    const heute = { stand: "erledigt", zeit: "2026-11-24T08:00:00Z", geaendert: "2026-11-24T09:30:00Z" };
+    const v = josanVorschlaege([{ id: "z1", titel: "Tourenplan KW 48 angezeigt", stufe: "zeigen", ...heute },
+      { id: "z2", titel: "Tourenplan KW 48 verschickt", stufe: "ausfuehren", ...heute }], { heute: HEUTE });
+    expect(v.erledigt.map((z) => z.text)).toEqual(["Tourenplan KW 48 verschickt"]);   // TÉMOIN : le travail fait reste proposé
+    // le livre inventé : son ordre « zeigen » d'hier n'y est pas non plus
+    expect(josanVorschlaege(BUCH, { heute: HEUTE }).erledigt.map((z) => z.text)).not.toContain("Tourenliste verschickt");
+  });
+  it("Krankenhaus · la paie se cherche comme MOT : « Krankenhausfahrt », « Tourabrechnung », « Nettogewicht » restent proposables", () => {
+    for (const t of ["Krankenhausfahrt Freitag planen", "Krankenhaus anfahren", "Tourabrechnung prüfen", "Nettogewicht notieren", "Krankenwagen umparken"]) expect(nenntLohn(t), t).toBe(false);
+    // les mots et les composés de paie restent écartés (liste fermée + racines)
+    for (const t of ["krank", "Krank gemeldet", "Krankmeldung weiterleiten", "Lohnabrechnung November", "Urlaubsantrag", "Überstunden prüfen",
+      "Netto prüfen", "Abrechnung Oktober", "Gehaltszettel", "Zeitbefund ansehen"]) expect(nenntLohn(t), t).toBe(true);
+    const v = josanVorschlaege([{ id: "k1", titel: "Krankenhausfahrt Freitag planen", stand: "offen" }, { id: "k2", titel: "Krankmeldung weiterleiten", stand: "offen" }], { heute: HEUTE });
+    expect(v.offen.map((z) => z.text)).toEqual(["Krankenhausfahrt Freitag planen"]);
+  });
+  it("le soir à l'heure : msBisAbend dit combien d'attente jusqu'à 16 h (Berlin), 0 le soir", () => {
+    expect(msBisAbend(NACHMITTAG)).toBe(60000);
+    expect(msBisAbend(ABEND)).toBe(0);
+    expect(msBisAbend(new Date("2026-11-24T07:00:00Z"))).toBe(8 * 3600 * 1000);   // 8 h à Berlin → 8 h d'attente
+    expect(msBisAbend("kaputt")).toBeNull();
   });
   it("le soir commence à 16 h (Berlin)", () => {
     expect(istAbend(NACHMITTAG)).toBe(false);
@@ -323,7 +345,7 @@ describe("④ comportement (miniHooks)", async () => {
     expect(text(b)).not.toMatch(/Lohnabrechnung|Urlaubsantrag|Tourenliste verschickt|Altauftrag/);
     // « In den Tagesbericht » reste fermé tant qu'aucune tâche n'est choisie
     // S38 : fermé, il dit pourquoi (title en allemand)
-    for (const k of knoepfe(b, "In den Tagesbericht")) { expect(k.props.disabled).toBe(true); expect(k.props.title).toBe("Bitte zuerst eine Aufgabe für diese Zeile wählen"); }
+    for (const k of knoepfe(b, "In den Tagesbericht")) { expect(k.props.disabled).toBe(true); expect(k.props.title).toBe("Zuerst die Aufgabe wählen"); }
     vi.advanceTimersByTime(10000); await ruhe(); b = await rendern(e, R, 1);
     expect(D.schreib).not.toHaveBeenCalled();
     expect(feld(b, T_TOUREN, "erledigt").props.value).toBe("");
@@ -514,5 +536,103 @@ describe("④ comportement (miniHooks)", async () => {
     expect(instanzen[0].gestartet).toBe(false);
     expect(await lokalBereit({ w: { SpeechRecognition: moteur({ stand: "downloading" }).Rek } })).toBe(false);
     expect(await lokalBereit({ w: { SpeechRecognition: moteur().Rek } })).toBe(true);   // TÉMOIN
+  });
+
+  it("R1 · un seul accord pour tout l'écran : retiré sous un champ, les autres micros redemandent l'accord ; « nicht_erlaubt » ramène le dialogue", async () => {
+    const { Rek, instanzen } = moteur();
+    const { ls } = umgebung({ rek: Rek }); k2(DIKTAT);
+    const e = el();
+    await rendern(e, R); await ruhe();
+    let b = await rendern(e, R, 2);
+    const mikro = (bb, wort) => alle(bb, (n) => n.type === "button" && String(n.props["aria-label"] || "").startsWith("Diktieren: " + wort))[0];
+    // accord donné sous « Geplante … » : tous les micros le savent
+    mikro(b, "Geplante").props.onClick(); b = await rendern(e, R, 1);
+    knoepfe(b, "Zustimmen und diktieren")[0].props.onClick(); b = await rendern(e, R, 1);
+    instanzen[0].stop(); b = await rendern(e, R, 2);
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toHaveLength(6);
+    // retiré sous UN champ → retiré partout, aucun bouton « zurückziehen » ne reste
+    knoepfe(b, "Zustimmung zurückziehen")[3].props.onClick(); b = await rendern(e, R, 2);
+    expect(ls.getItem(DIKTAT_ZUSTIMMUNG_KEY)).toBeNull();
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toEqual([]);
+    // un autre champ : « Diktieren » montre de nouveau l'accord, aucun moteur créé
+    mikro(b, "Erledigt").props.onClick(); b = await rendern(e, R, 1);
+    expect(knoepfe(b, "Zustimmen und diktieren")).toHaveLength(1);
+    expect(instanzen).toHaveLength(1);
+    knoepfe(b, "Abbrechen")[0].props.onClick(); b = await rendern(e, R, 1);
+    // l'accord retiré hors de l'écran (autre onglet, stockage vidé) : le moteur répond « nicht_erlaubt »,
+    // le micro revient au dialogue d'accord avec un motif en allemand — jamais « Die Spracherkennung wurde beendet. »
+    ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");
+    window.dispatchEvent(Object.assign(new Event("storage"), { key: DIKTAT_ZUSTIMMUNG_KEY }));
+    b = await rendern(e, R, 2);
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toHaveLength(6);   // l'événement storage est suivi
+    ls.removeItem(DIKTAT_ZUSTIMMUNG_KEY);                              // … sans prévenir cette fois
+    mikro(b, "Erledigt").props.onClick(); b = await rendern(e, R, 1);
+    expect(instanzen).toHaveLength(1);
+    expect(knoepfe(b, "Zustimmen und diktieren")).toHaveLength(1);
+    expect(text(b)).toContain("Die Zustimmung zum Diktat auf diesem Gerät fehlt — bitte zuerst zustimmen.");
+    expect(text(b)).not.toContain("Die Spracherkennung wurde beendet.");
+  });
+
+  it("R2 · le focus suit le geste : « Übernommen » après « In den Tagesbericht » ; Zustimmen → Diktat beenden → Diktieren", async () => {
+    umgebung(); k2(JOSAN);
+    const e = el();
+    let b = await oeffnen(e);
+    b = await waehlen(e, b, "Wochenplan", T_TOUREN);
+    alle(zeileVon(b, "Wochenplan"), (n) => n.type === "button" && text(n).includes("In den Tagesbericht"))[0].props.onClick();
+    b = await rendern(e, R, 1);
+    const status = alle(zeileVon(b, "Wochenplan"), (n) => n.props && n.props.role === "status")[0];
+    expect(status.props.tabIndex).toBe(-1);
+    const f1 = { focus: vi.fn() };
+    status.props.ref(f1);
+    expect(f1.focus).toHaveBeenCalledTimes(1);
+    const f2 = { focus: vi.fn() };
+    status.props.ref(f2);                       // une fois seulement : un rendu suivant ne vole pas le focus
+    expect(f2.focus).not.toHaveBeenCalled();
+
+    zuruecksetzen();
+    const { Rek, instanzen } = moteur();
+    umgebung({ rek: Rek }); k2(DIKTAT);
+    const d = el();
+    await rendern(d, R); await ruhe();
+    let c = await rendern(d, R, 2);
+    const fokusVon = (knopf) => { const f = { focus: vi.fn() }; knopf.props.ref(f); return f.focus; };
+    const mikro = (bb) => alle(bb, (n) => n.type === "button" && String(n.props["aria-label"] || "").startsWith("Diktieren: Geplante"))[0];
+    expect(fokusVon(mikro(c))).not.toHaveBeenCalled();             // TÉMOIN : sans geste, personne ne prend le focus
+    mikro(c).props.onClick(); c = await rendern(d, R, 1);
+    expect(fokusVon(knoepfe(c, "Zustimmen und diktieren")[0])).toHaveBeenCalledTimes(1);
+    knoepfe(c, "Zustimmen und diktieren")[0].props.onClick(); c = await rendern(d, R, 1);
+    const beenden = alle(c, (n) => n.type === "button" && String(n.props["aria-label"] || "") .startsWith("Diktat beenden: Geplante"))[0];
+    expect(beenden.props["aria-pressed"]).toBeUndefined();
+    expect(fokusVon(beenden)).toHaveBeenCalledTimes(1);
+    beenden.props.onClick(); c = await rendern(d, R, 1);
+    expect(instanzen[0].gestartet).toBe(true);
+    expect(fokusVon(mikro(c))).toHaveBeenCalledTimes(1);
+    // une seule région d'annonce par micro, toujours montée
+    expect(alle(c, (n) => n.props && n.props.role === "status" && n.props.className === "tb-diktat-text")).toHaveLength(6);
+  });
+
+  it("R3 · jeter une dictée : abort() (jamais stop), gestionnaires libérés tout de suite, plus rien de livré", () => {
+    const { Rek, instanzen } = moteur();
+    Rek.prototype.abort = vi.fn();
+    Rek.prototype.stop = vi.fn();
+    const { ls } = umgebung({ rek: Rek });
+    ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");
+    const onText = vi.fn(), onEnde = vi.fn();
+    const lauf = lokalDiktieren({ w: window, speicher: ls, onText, onEnde });
+    const r = instanzen[0];
+    expect(r.gestartet).toBe(true);
+    lauf.verwerfen();
+    expect(Rek.prototype.abort).toHaveBeenCalledTimes(1);
+    expect(Rek.prototype.stop).not.toHaveBeenCalled();
+    expect(onEnde).toHaveBeenCalledWith("verworfen");
+    expect([r.onresult, r.onerror, r.onend]).toEqual([null, null, null]);   // sans attendre un onend qui pourrait ne jamais venir
+    lauf.verwerfen(); lauf.stop();
+    expect(Rek.prototype.abort).toHaveBeenCalledTimes(1);
+    expect(onEnde).toHaveBeenCalledTimes(1);
+    expect(onText).not.toHaveBeenCalled();
+    // TÉMOIN : stop() termine proprement, par stop
+    const zwei = lokalDiktieren({ w: window, speicher: ls, onText, onEnde });
+    zwei.stop();
+    expect(Rek.prototype.stop).toHaveBeenCalledTimes(1);
   });
 });

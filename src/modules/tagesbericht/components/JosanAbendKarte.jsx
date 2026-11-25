@@ -14,8 +14,10 @@
 //  `onNehmen`, que TagEditor ajoute au champ (jamais d'écrasement) et enregistre par SA voie habituelle.
 //  CETTE CARTE N'A AUCUNE PORTE D'ÉCRITURE : ni dépôt, ni hooks, ni RPC, ni modèle de langue (banc d'import).
 //  Elle ne propose jamais un statut, une heure, un autre jour ; aucune ligne de paie (josan.js, liste fermée).
+//  S38 : « In den Tagesbericht » fermé (aucune tâche choisie) dit pourquoi (title). FOCUS : après le geste, le
+//  bouton cède la place à « Übernommen … », qui prend le focus (tabIndex -1) — il ne retombe pas sur la page.
 // ============================================================
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { josanVorschlaege } from "../josan.js";
@@ -36,6 +38,7 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
   const [daten, setDaten] = useState(null);          // null = pas encore lu ; sinon ce que rend josanVorschlaege
   const [ziel, setZiel] = useState({});              // ligne → tâche choisie par la personne
   const [genommen, setGenommen] = useState(() => new Set());
+  const fokusNach = useRef(null);                    // la ligne dont la mention « Übernommen » prend le focus
 
   useEffect(() => {
     if (!offen || daten) return undefined;
@@ -51,7 +54,14 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
     const themaId = ziel[z.id];
     if (!themaId || genommen.has(z.id) || typeof onNehmen !== "function") return;
     onNehmen({ themaId, feld: z.feld, text: z.text });
+    fokusNach.current = z.id;
     setGenommen((alt) => new Set([...alt, z.id]));
+  };
+  /** Ref de rappel : la mention de la ligne qu'on vient de reprendre prend le focus, une fois. */
+  const fokusRef = (id) => (el) => {
+    if (!el || fokusNach.current !== id) return;
+    fokusNach.current = null;
+    try { if (typeof el.focus === "function") el.focus(); } catch { /* rien à faire */ }
   };
 
   const zeile = (z) => {
@@ -60,14 +70,14 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
     return (
       <li key={z.id} className="tb-josan-zeile" data-anker="tagesbericht.josan.zeile" data-feld={z.feld}>
         <span className="tb-josan-zeile-text">{z.text}</span>
-        {fertig ? <span className="tb-josan-meta" role="status">{tt("Übernommen — wird mit deinem Bericht gespeichert")}</span> : (
+        {fertig ? <span className="tb-josan-meta" role="status" tabIndex={-1} ref={fokusRef(z.id)}>{tt("Übernommen — wird mit deinem Bericht gespeichert")}</span> : (
           <span className="tb-josan-aktion">
             <JosanWahl id={wahlId} aria-label={tt("Aufgabe für diese Zeile")} value={ziel[z.id] || ""}
               onChange={(e) => { const v = e.target.value; setZiel((alt) => ({ ...alt, [z.id]: v })); }}>
               <option value="">{tt("— Aufgabe wählen —")}</option>
               {themen.map((t) => <option key={t.id} value={t.id}>{t.titel}</option>)}
             </JosanWahl>
-            <button type="button" className="tb-knopf" disabled={!ziel[z.id]} title={!ziel[z.id] ? tt("Bitte zuerst eine Aufgabe für diese Zeile wählen") : undefined} onClick={() => nehmen(z)}>
+            <button type="button" className="tb-knopf" disabled={!ziel[z.id]} title={!ziel[z.id] ? tt("Zuerst die Aufgabe wählen") : undefined} onClick={() => nehmen(z)}>
               {tt("In den Tagesbericht")}
             </button>
           </span>

@@ -89,7 +89,7 @@ import StatusPuecke from "./StatusPuecke.jsx";
 import GeplantBlock from "./GeplantBlock.jsx";
 import SchnellLeiste from "./SchnellLeiste.jsx";
 import { tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
-import { istAbend, vorschlagAnhaengen, JOSAN_FELDER } from "../josan.js";
+import { istAbend, msBisAbend, vorschlagAnhaengen, JOSAN_FELDER } from "../josan.js";
 import { lokalBereit } from "../diktat.js";
 import JosanAbendKarte from "./JosanAbendKarte.jsx";
 import DiktatKnopf from "./DiktatKnopf.jsx";
@@ -287,6 +287,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // F4 : le micro n'existe que si la clé est allumée ET la reconnaissance SUR L'APPAREIL répond « available ».
   const diktatSchalter = !nurLesen && !imVoraus && tagesberichtDiktatAn();
   const [diktatLokal, setDiktatLokal] = useState(false);
+  // F3 : écran ouvert avant 16 h — une seule minuterie jusqu'au soir, pour que la carte paraisse sans attendre une frappe.
+  const josanSoll = !nurLesen && !imVoraus && datum === heute && tagesberichtJosanAn();
+  const [, setAbendDa] = useState(0);
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
   // la minuterie, l'écriture en cours. Lu et écrit dans les gestes et les effets seulement.
@@ -463,6 +466,13 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     Promise.resolve().then(() => lokalBereit({ sprache: activeLocale() })).then((ok) => { if (lebt) setDiktatLokal(ok === true); }, () => {});
     return () => { lebt = false; };
   }, [diktatSchalter]);
+  useEffect(() => {
+    if (!josanSoll) return undefined;
+    const ms = msBisAbend(new Date());
+    if (ms == null || ms <= 0) return undefined;
+    const t = setTimeout(() => setAbendDa((n) => n + 1), ms + 1000);
+    return () => clearTimeout(t);
+  }, [josanSoll]);
 
   const aendern = (wie, ziel) => {
     if (nurLesen) return;
@@ -582,7 +592,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
   const statusFehler = fehler && fehler.ziel === "status" ? fehler.text : "";
-  const josanAn = !nurLesen && !imVoraus && datum === heute && !STATUS_OHNE_BERICHT.includes(entwurf.status) && tagesberichtJosanAn() && istAbend(new Date());
+  const josanAn = josanSoll && !STATUS_OHNE_BERICHT.includes(entwurf.status) && istAbend(new Date());
   const diktatBereit = diktatSchalter && diktatLokal === true;
   const restFuer = (themaId) => {
     if (!rest) return null;

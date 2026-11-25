@@ -18,7 +18,11 @@
 - **Josan schlägt vor, die Person entscheidet.** Pro Zeile wählt die Person die Aufgabe (JosanWahl) und tippt **„In den Tagesbericht“**: die Zeile wird an das Feld **angehängt** (nie überschrieben; schon vorhanden → nichts), und der Bildschirm der Person speichert sie auf dem üblichen Weg (Pause, dann die bestehende RPC `tagesbericht_tag_schreiben`). **Josan hat keine Schreibtür** zum Tagesbericht (Bank: Importprüfung von `josan.js` und `JosanAbendKarte.jsx`).
 - **Status und Uhrzeiten setzt die KI nie**: ein Vorschlag besteht nur aus `{ feld: "erledigt" | "geplant", text }`.
 - **Kein Text des Berichts geht an ein Sprachmodell.** F3 ruft das Modell des Hauses **gar nicht** auf: der Vorschlag entsteht Regel für Regel aus dem Auftragsbuch, ohne Modell (Entscheid: von Q7 erlaubt, aber nicht nötig — die engste Lösung). Keine Datei des Moduls importiert den KI-Pfad (Bank).
-- **Keine Lohndaten**: ein Auftrag, dessen Titel Lohn/Gehalt/Entgelt/Vorschuss/Abrechnung/Urlaub/Abwesenheit/Krank/Zeitbefund/Stundenzettel/Überstunden … nennt (geschlossene Liste `PAIE_WOERTER` in `josan.js`), wird nie vorgeschlagen. Keine Tabelle oder Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund, Stundenzettel wird gelesen.
+- **Keine Lohndaten**: ein Auftrag, dessen Titel Lohn/Gehalt/Entgelt/Vorschuss/Abrechnung/Urlaub/Abwesenheit/Krank/Zeitbefund/Stundenzettel/Überstunden … nennt (geschlossene Liste `PAIE_WOERTER` in `josan.js`), wird nie vorgeschlagen. Gesucht wird das **Wort** (Unicode-Wortgrenzen), nicht ein Wortteil: „Krankenhausfahrt“, „Tourabrechnung“, „Nettogewicht“ bleiben vorschlagbar; Lohn-Komposita („Lohnabrechnung“, „Urlaubsantrag“, „Krankmeldung“) fängt die Liste der Wortanfänge `PAIE_STAEMME`. Keine Tabelle oder Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund, Stundenzettel wird gelesen.
+- Eine reine Abfrage (Auftrag `stufe: "zeigen"`, „zeig den Wochenplan“ — entsteht schon erledigt) ist keine Arbeit und wird **nie** als „Heute erledigt“ vorgeschlagen.
+- Grenze: ein Auftragstitel kann eine Kollegin oder einen Kollegen nennen (Daten Dritter); gefiltert werden nur Lohnwörter — die Person sieht die Zeile und entscheidet allein.
+- „In den Tagesbericht“ ist gesperrt, solange keine Aufgabe gewählt ist, und sagt warum (`title` „Zuerst die Aufgabe wählen“, Regel S38). Nach dem Tippen erhält „Übernommen …“ den Fokus.
+- Ist der Bildschirm vor 16 Uhr offen, erscheint die Karte um 16 Uhr von selbst (ein Zeitgeber), ohne Tippen.
 - Nicht gelesenes Auftragsbuch → „Josans Auftragsbuch wurde nicht gelesen.“ (nie „nichts erledigt“).
 
 ## Datenschutz — von der Geschäftsführung zu erledigen
@@ -29,11 +33,11 @@
 
 ## Beweise
 
-`src/modules/tagesbericht/__tests__/josan-diktat.test.jsx` — ① josan.js (heute/gestern/verworfen, Lohn nie, nur `{id, feld, text}`, drei Zustände, nie überschreiben, ab 16 Uhr, Schlüssel nur mit Modul) · ② Quellen (keine Schreibtür, kein KI-Import im Modul, keine Lohn-Importe) · ③ Rendering (AUS byte-gleich; Karte nur heute ab 16 Uhr, nie GF, nie Urlaub/Krank/Frei) · ④ Verhalten („Josan schreibt nie allein“, „In den Tagesbericht“ hängt an, Status/Von/Bis unverändert, kein Berichtstext an das Modell — `fetch` und KI-Pfad bleiben stumm). Styles: `styles.test.js` ⑪.
+`src/modules/tagesbericht/__tests__/josan-diktat.test.jsx` — ① josan.js (heute/gestern/verworfen, Lohn nie, nur `{id, feld, text}`, drei Zustände, nie überschreiben, ab 16 Uhr, Schlüssel nur mit Modul) · ② Quellen (keine Schreibtür, kein KI-Import im Modul, keine Lohn-Importe) · ③ Rendering (AUS byte-gleich; Karte nur heute ab 16 Uhr, nie GF, nie Urlaub/Krank/Frei) · ④ Verhalten („Josan schreibt nie allein“, „In den Tagesbericht“ hängt an, Status/Von/Bis unverändert, kein Berichtstext an das Modell — `fetch` und KI-Pfad bleiben stumm; „R2“ Fokus) · ① „zeigen“, „Krankenhaus“ (Wortgrenzen). Styles: `styles.test.js` ⑪.
 
 ## Vor dem Einschalten
 
-1. Durchsicht M8.ersatz-m3 (kein Lohnbezug: `josan.js` Liste `PAIE_WOERTER`).
+1. Durchsicht durch eine zweite Instanz, nicht den Autor (Verdict M8.ctrl k97p; B1, R1–R3 und die Nits in r2 behoben) — kein Lohnbezug: `josan.js` `PAIE_WOERTER`/`PAIE_STAEMME`.
 2. GF: Modell/Anbieter im Hinweis (Art. 13) eingetragen; Art.-28-Vertrag geprüft.
 3. Code in Produktion; dann:
 

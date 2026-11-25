@@ -8,17 +8,26 @@
 //  JOSAN N'A AUCUNE PORTE D'ÉCRITURE vers le Tagesbericht. C'est l'écran de la personne (TagEditor) qui
 //  écrit, par la RPC existante tagesbericht_tag_schreiben, APRÈS le geste nommé « In den Tagesbericht ».
 //
-//  LES RÈGLES (refus compris, chacune a son banc dans __tests__/josan-abend.test.jsx) :
+//  LES RÈGLES (refus compris, chacune a son banc) :
 //   · proposer ≠ écrire : une ligne proposée vit à l'écran ; elle n'entre dans le brouillon que par le geste ;
 //   · jamais un statut, jamais Von/Bis, jamais Urlaub/Krank/Frei, jamais un autre jour qu'aujourd'hui :
 //     une proposition n'a QUE { feld: "erledigt" | "geplant", text } — rien d'autre ne sort d'ici ;
 //   · jamais un champ écrasé : la ligne s'ajoute à la fin (`vorschlagAnhaengen`) ; déjà présente, rien ne change ;
 //   · le texte du rapport n'est JAMAIS envoyé à un modèle de langue (Q7, limite du propriétaire), et ce
 //     fichier n'en appelle aucun : le brouillon se fait règle par règle, sans modèle ;
-//   · aucune donnée de paie : un ordre qui nomme la paie (liste fermée PAIE_WOERTER) n'est jamais proposé ;
+//   · aucune donnée de paie : un ordre qui nomme la paie (liste fermée PAIE_WOERTER) n'est jamais proposé ; le mot
+//     est cherché comme MOT (limites Unicode), pas comme morceau : « Krankenhausfahrt », « Tourabrechnung »,
+//     « Nettogewicht » restent proposables ; les composés de paie (« Lohnabrechnung », « Urlaubsantrag ») sont pris
+//     par les racines PAIE_STAEMME, qui ouvrent un mot ;
+//   · une simple consultation (ordre `stufe: "zeigen"`, née déjà soldée dans auftraege.js) n'est pas un travail :
+//     elle n'est jamais proposée comme « Heute erledigt » ;
 //   · ce qui décrit, pas ce qui juge : le titre de l'ordre tel que la personne l'a donné, sans personne, sans
 //     question, sans geste, sans heure ; au plus MAX_ZEILEN par temps.
 //  Trois états : la liste non lue (`null`) se dit « nicht gelesen », jamais « rien fait aujourd'hui ».
+//  Limite connue : un titre d'ordre peut nommer un collègue (donnée de tiers) ; seuls les mots de paie sont filtrés —
+//  la personne voit la ligne et décide seule de la reprendre.
+//  Voisin : `schnell.anhaengen` (F1) ajoute aussi sans écraser ; `vorschlagAnhaengen` reste à part parce qu'il
+//  préfixe « - » et n'ajoute pas une ligne déjà présente (une proposition peut revenir d'un soir à l'autre).
 // ============================================================
 import { berlinTag } from "../../lib/dates.js";
 
@@ -31,13 +40,24 @@ export const JOSAN_FELDER = Object.freeze(["erledigt", "geplant"]);
 /** Les états d'un ordre que lit la carte (ceux de lib/assistent/auftraege.js, recopiés : aucun import). */
 const ERLEDIGT = "erledigt";
 const OFFEN = "offen";
+/** La stufe d'une simple consultation (auftraege.js STUFE.ZEIGEN) : jamais « Heute erledigt ». */
+const ZEIGEN = "zeigen";
 
 /** LISTE FERMÉE des mots de paie : un ordre qui en porte un n'est jamais proposé (P2/P6 : NON ; aucun lien paie). */
 export const PAIE_WOERTER = Object.freeze([
   "lohn", "gehalt", "entgelt", "vorschuss", "abrechnung", "urlaub", "abwesenheit", "krank", "zeitbefund",
   "stundenzettel", "arbeitszeitkonto", "überstunden", "ueberstunden", "lohnsteuer", "sozialversicherung", "netto", "brutto",
 ]);
-const PAIE_RE = new RegExp("(" + PAIE_WOERTER.join("|") + ")", "i");
+/** Les racines de paie qui OUVRENT un mot composé (« Lohnabrechnung », « Gehaltszettel », « Urlaubsantrag »,
+ *  « Krankmeldung ») ; « krank » seul n'en est pas une : « Krankenhaus », « Krankenwagen » ne parlent pas de paie. */
+export const PAIE_STAEMME = Object.freeze([
+  "lohn", "gehalt", "entgelt", "vorschuss", "urlaub", "abwesenheit", "zeitbefund", "stundenzettel", "arbeitszeitkonto",
+  "überstunden", "ueberstunden", "krankmeld", "krankschreib", "krankgeschrieben", "sozialversicherung",
+]);
+// Limites de MOT Unicode (\b de JS ne connaît pas « ü ») ; un mot de la liste peut porter une flexion courte.
+const VOR = "(?<![\\p{L}\\p{N}])", NACH = "(?![\\p{L}\\p{N}])";
+const PAIE_RE = new RegExp(
+  VOR + "(?:(?:" + PAIE_WOERTER.join("|") + ")(?:e|en|er|es|s|n)?" + NACH + "|(?:" + PAIE_STAEMME.join("|") + "))", "iu");
 
 const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
 
@@ -57,6 +77,21 @@ export function berlinStunde(jetzt) {
 
 /** Est-ce le soir (≥ ABEND_AB_STUNDE, Berlin) ? */
 export const istAbend = (jetzt) => { const h = berlinStunde(jetzt); return h != null && h >= ABEND_AB_STUNDE; };
+
+/** Combien de millisecondes jusqu'au soir (16:00 Berlin) ? 0 déjà le soir ; null si l'heure ne se lit pas.
+ *  Sert à l'écran ouvert avant 16 h : la carte paraît à 16 h sans attendre une frappe. */
+export function msBisAbend(jetzt) {
+  try {
+    const d = jetzt instanceof Date ? jetzt : new Date(jetzt == null ? Date.now() : jetzt);
+    if (isNaN(d)) return null;
+    const t = Object.fromEntries(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "numeric", minute: "numeric",
+      second: "numeric", hourCycle: "h23" }).formatToParts(d).map((x) => [x.type, x.value]));
+    const h = parseInt(t.hour, 10) % 24, m = parseInt(t.minute, 10), s = parseInt(t.second, 10);
+    if (![h, m, s].every(Number.isFinite)) return null;
+    if (h >= ABEND_AB_STUNDE) return 0;
+    return ((ABEND_AB_STUNDE - h) * 3600 - m * 60 - s) * 1000 - d.getMilliseconds();
+  } catch { return null; }
+}
 
 /**
  *  LES LIGNES PROPOSÉES DU SOIR.
@@ -79,7 +114,7 @@ export function josanVorschlaege(auftraege, { heute } = {}) {
   };
   const liste = auftraege.filter((a) => a && typeof a === "object");
   const erledigt = liste
-    .filter((a) => txt(a.stand) === ERLEDIGT && tag && berlinTag(txt(a.geaendert) || txt(a.zeit)) === tag)
+    .filter((a) => txt(a.stand) === ERLEDIGT && txt(a.stufe) !== ZEIGEN && tag && berlinTag(txt(a.geaendert) || txt(a.zeit)) === tag)
     .map((a) => zeile(a, "erledigt")).filter(Boolean).slice(0, MAX_ZEILEN);
   const offen = liste
     .filter((a) => txt(a.stand) === OFFEN)

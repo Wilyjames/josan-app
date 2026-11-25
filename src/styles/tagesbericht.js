@@ -49,7 +49,7 @@
 //   · G3 (Lernen, §21, posée entre 18 et 19) : section.tb-lernen > header.tb-lernen-kopf (h3 + p.tb-lernen-meta) ; section.tb-lernen-gruppe
 //     (h4.tb-lernen-gruppe-titel + ul.tb-lernen-liste > li.tb-lernen-vorschlag : p.tb-lernen-text, p.tb-lernen-meta,
 //     div.tb-lernen-form (label.tb-feld), div.tb-lernen-aktion > button.tb-knopf[.tb-knopf-prim] = 44 px).
-//   · F3/F4 (Josan, dictée, §20, posée entre 18 et 21) : tb-josan* (section > header + p + div.tb-werkzeug + groupes ul > li.tb-josan-zeile),
+//   · F3/F4 (Josan, dictée, §24, posée entre 18 et 21) : tb-josan* (section > header + p + div.tb-werkzeug + groupes ul > li.tb-josan-zeile),
 //     tb-diktat* (div sous un champ : boutons 44 px, accord, texte provisoire en tx-muted italique).
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
@@ -497,7 +497,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
 }
 
-/* — 20 · Josan et la dictée (F3/F4, clés tagesbericht:josan et tagesbericht:diktat ; posée après 18, AVANT 21, 19 et 17, qui reste la dernière) — */
+/* — 24 · Josan et la dictée (F3/F4, clés tagesbericht:josan et tagesbericht:diktat ; posée après 18, AVANT 21, 19 et 17, qui reste la dernière ; 20, 22 et 23 sont réservées à D3, B et E4 de TB.2) — */
 .tb-josan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-josan-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-josan-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
@@ -515,7 +515,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-diktat-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
 .tb-diktat-knopf,.tb-diktat .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
 .tb-diktat-vorlaeufig{margin:0;font-size:var(--fs-sm);font-style:italic;line-height:1.5;color:var(--tx-muted);overflow-wrap:break-word}
-@media(max-width:640px){
+@media(max-width:639.98px){
   .tb-josan{padding:var(--sp-3)}
   .tb-josan-aktion,.tb-josan-aktion>.tb-knopf{flex:1 1 auto}
 }

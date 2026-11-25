@@ -29,9 +29,9 @@
 //   ⑩ G3, Lernen (§21) : les classes tb-lernen-* sont au contrat §4 et déclarées ; texte, preuve et titres de fonction
 //     tiennent 4,5:1 clair ET sombre ; « Als Thema übernehmen », « Ablehnen », « Übernehmen », « Abbrechen » font 44 px
 //     (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §21 après 18, avant 19 et 17 (la dernière).
-//   ⑪ F3/F4, Josan et dictée (§20) : les classes tb-josan*, tb-diktat* sont au contrat §4 et déclarées ; textes et
+//   ⑪ F3/F4, Josan et dictée (§24) : les classes tb-josan*, tb-diktat* sont au contrat §4 et déclarées ; textes et
 //     provisoire tiennent 4,5:1 clair ET sombre ; « In den Tagesbericht », « Vorschlag ansehen », « Diktieren » font
-//     44 px (375 et 1500 px) ; rien ne déborde ; §20 après §18, avant §21, §19 et §17 (la dernière).
+//     44 px (375 et 1500 px) ; rien ne déborde, rupture à 639.98px comme F1 ; §24 après §18, avant §21, §19 et §17 (la dernière).
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -964,7 +964,7 @@ describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonc
 });
 
 // ------------------------------------------------------------------ F3/F4 · Josan et dictée
-describe("⑪ F3/F4 : Josan et la dictée (§20)", () => {
+describe("⑪ F3/F4 : Josan et la dictée (§24)", () => {
   const JD = ["tb-josan", "tb-josan-kopf", "tb-josan-meta", "tb-josan-text", "tb-josan-gruppe", "tb-josan-liste", "tb-josan-zeile",
     "tb-josan-zeile-text", "tb-josan-aktion", "tb-diktat", "tb-diktat-frage", "tb-diktat-text", "tb-diktat-knopf", "tb-diktat-vorlaeufig"];
   const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
@@ -975,8 +975,8 @@ describe("⑪ F3/F4 : Josan et la dictée (§20)", () => {
     expect(KLASSEN.filter((k) => /^tb-(josan|diktat)/.test(k)).sort()).toEqual([...JD].sort());
     expect(JD.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
   });
-  it("la section 20 est après 18, avant 21 (G3), 19 (F1) et 17, qui reste la dernière ; aucune classe josan/diktat ailleurs", () => {
-    const a = TAGESBERICHT_CSS.indexOf("/* — 20 ·");
+  it("la section 24 est après 18, avant 21 (G3), 19 (F1) et 17, qui reste la dernière ; aucune classe josan/diktat ailleurs", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 24 ·");
     expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
@@ -1025,7 +1025,10 @@ describe("⑪ F3/F4 : Josan et la dictée (§20)", () => {
       ".tb-josan-aktion", ".tb-diktat", ".tb-diktat-frage"]) expect(wert(k, "min-width"), k).toBe("0");
     for (const k of [".tb-josan", ".tb-josan-text", ".tb-josan-zeile-text", ".tb-diktat-text", ".tb-diktat-vorlaeufig"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
     for (const k of [".tb-josan-kopf", ".tb-josan-zeile", ".tb-josan-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
-    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 20 ·"), TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 24 ·"), TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    // le point de rupture du téléphone est celui de F1 et G3 (639.98px) : à 640 px pile, les règles ne divergent pas
+    expect(sec).toContain("@media(max-width:639.98px)");
+    expect(sec).not.toMatch(/max-width:640px/);
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
     // TÉMOIN : le détecteur dit non

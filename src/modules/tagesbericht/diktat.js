@@ -55,10 +55,22 @@ export function zustimmungLesen(speicher) {
   try { return speicher.getItem(DIKTAT_ZUSTIMMUNG_KEY) === "ja"; } catch { return null; }
 }
 
-/** Donner (ja) ou retirer l'accord. Rend vrai si le stockage l'a pris. */
+/** Les micros d'un même écran (un par champ) écoutent l'accord ensemble : retiré sous un champ, il l'est partout. */
+const zuhoerer = new Set();
+/** S'abonner aux changements de l'accord sur cet appareil (cet onglet). Rend la fonction de désabonnement. */
+export function zustimmungAbonnieren(fn) {
+  if (typeof fn !== "function") return () => {};
+  zuhoerer.add(fn);
+  return () => { zuhoerer.delete(fn); };
+}
+const zustimmungMelden = () => { for (const fn of [...zuhoerer]) { try { fn(); } catch { /* un micro ne casse pas les autres */ } } };
+
+/** Donner (ja) ou retirer l'accord. Rend vrai si le stockage l'a pris ; prévient alors tous les micros abonnés. */
 export function zustimmungSetzen(speicher, ja) {
   if (!speicher || typeof speicher.setItem !== "function") return false;
-  try { if (ja) speicher.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja"); else speicher.removeItem(DIKTAT_ZUSTIMMUNG_KEY); return true; } catch { return false; }
+  try { if (ja) speicher.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja"); else speicher.removeItem(DIKTAT_ZUSTIMMUNG_KEY); } catch { return false; }
+  zustimmungMelden();
+  return true;
 }
 
 /** Le stockage de l'appareil, ou null (banc, navigation privée, stockage refusé). */
@@ -67,10 +79,11 @@ export function geraetSpeicher() {
 }
 
 /**
- *  UNE DICTÉE, SUR L'APPAREIL SEULEMENT. Rend `{ stop, verwerfen }`.
+ *  UNE DICTÉE, SUR L'APPAREIL SEULEMENT. Rend `{ stop, verwerfen }` : `stop` termine proprement (le texte final
+ *  arrive encore) ; `verwerfen` JETTE — `abort()`, rien de ce qui suit n'est livré, gestionnaires libérés tout de suite.
  *  `onText(text, endgueltig)` reçoit le texte reconnu (provisoire, puis final) ; `onEnde(grund)` la fin :
  *  « ende », « nicht_verfuegbar », « nicht_lokal » (l'instance refuse processLocally : rien n'est démarré),
- *  « nicht_erlaubt » (pas d'accord), « fehler:<code> ». Jamais de repli vers le service en ligne.
+ *  « nicht_erlaubt » (pas d'accord), « verworfen » (jetée), « fehler:<code> ». Jamais de repli vers le service en ligne.
  */
 export function lokalDiktieren({ w = fenster(), sprache = "de", speicher = null, onText, onEnde } = {}) {
   const nichts = { stop: () => {}, verwerfen: () => {} };
@@ -103,6 +116,9 @@ export function lokalDiktieren({ w = fenster(), sprache = "de", speicher = null,
   r.onerror = (ev) => ende("fehler:" + String((ev && ev.error) || "unbekannt"));
   r.onend = () => ende("ende");
   try { r.start(); } catch { ende("fehler:start"); return nichts; }
-  const halt = (stumm) => () => { still = still || stumm; try { r.stop(); } catch { ende("ende"); } };
-  return { stop: halt(false), verwerfen: halt(true) };
+  const stop = () => { if (fertig) return; try { r.stop(); } catch { ende("ende"); } };
+  // Jeter : abort() (l'API le prévoit pour abandonner, stop() attendrait le résultat micro ouvert), puis fin
+  // immédiate — on n'attend pas un onend que le navigateur pourrait ne jamais émettre.
+  const verwerfen = () => { if (fertig) return; still = true; try { r.abort(); } catch { /* fin quand même */ } ende("verworfen"); };
+  return { stop, verwerfen };
 }
