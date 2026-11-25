@@ -149,7 +149,8 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
             onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
         </label>
         <div className="tb-werkzeug">
-          <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.profil_id}>{tt("Heute vertreten")}</button>
+          <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.profil_id}
+            title={laeuft ? tt("Wird gespeichert …") : !formular.profil_id ? tt("Zuerst eine Person wählen") : ""}>{tt("Heute vertreten")}</button>
         </div>
         <MeldungZeile meldung={meldung} onNeuLaden={onNeuLaden} />
       </form>
