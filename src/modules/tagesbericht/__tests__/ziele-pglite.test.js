@@ -508,7 +508,10 @@ describe("Tagesbericht · E1 · Ziele", () => {
     // C1-c (WochenVorrat.jsx, 20261125210000, relu M3 en r3) prend « Als Aufgabe » par le chemin EXISTANT de la maison,
     // useKoordination().todoSpeichern (koordination/hooks.js), comme l'Entscheidungsfeld ; aucune note, aucun Ziel :
     // hors de cette Brandmauer, nommé ici comme lernen.js (intégration TB.2 de C).
-    const AUSNAHMEN = ["lernen.js", "WochenVorrat.jsx"];
+    // G1 (auftrag.js, auftragDienst.js, 20261125260000) : un Auftrag EST un todo existant de state:koordination.todos, écrit
+    // par la porte existante (koordinationRepository.todoSpeichern, KOORD_ROLLEN / todoFehler de koordination/logic.js) ;
+    // aucune note, aucun Ziel : hors de cette Brandmauer, nommé ici comme lernen.js et WochenVorrat.jsx (intégration TB.2 de G1).
+    const AUSNAHMEN = ["lernen.js", "WochenVorrat.jsx", "auftrag.js", "auftragDienst.js"];
     for (const f of dateien.filter((d) => !AUSNAHMEN.includes(path.basename(d)))) {
       const t = fs.readFileSync(f, "utf8");
       expect(t, f).not.toMatch(/(from|import)\s*\(?\s*["'][^"']*\/(notation|lohn[^"']*|statistik|koordination|praemie)[/"']/i);

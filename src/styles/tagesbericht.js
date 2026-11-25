@@ -66,7 +66,7 @@
 //     (--vertretung) > p.tb-auftrag-titel + p.tb-auftrag-meta (span.tb-auftrag-zustand--<ueberfaellig|ohne-quittung|
 //     uebernommen>) + div.tb-auftrag-aktion (boutons 44 px) ; div.tb-auftrag-form (div.tb-auftrag-frist) ;
 //     ul.tb-auftrag-uebersicht (la tuile par fonction).
-//   · F2 (Vorschlag, §29 — §27 de la r3, renuméroté à l'intégration TB.2 : 27 est C1-c, posée entre 18 et 21) : section.tb-vorschlag > header.tb-vorschlag-kopf (h3, span.tb-vorschlag-marke, button) +
+//   · F2 (Vorschlag, §30 — §27 de la r3, renuméroté à l'intégration TB.2 : 27 est C1-c, 29 est A+2b, posée entre 18 et 21) : section.tb-vorschlag > header.tb-vorschlag-kopf (h3, span.tb-vorschlag-marke, button) +
 //     div.tb-vorschlag-quelle (h4 + ul.tb-vorschlag-liste > li.tb-vorschlag-zeile : span.tb-vorschlag-text,
 //     span.tb-vorschlag-ziel, span.tb-vorschlag-aktion > button.tb-knopf 44 px) ; span.tb-herkunft = « aus Vorschlag »
 //     près du label d'un champ. Le « proposé » se voit par le trait TIRETÉ (pas de dégradé : banc ②).
@@ -697,7 +697,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-ablauf-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
-/* — 29 · Vorschlag (F2, §27 de la r3 renuméroté 29 à l'intégration TB.2 — 27 est C1-c ; concept v7 §4 F2+) : le panneau « Aus dem Cockpit » et la pastille « aus Vorschlag » (posée après 18, AVANT 21, 19 et 17 ; 17 reste la dernière) — */
+/* — 30 · Vorschlag (F2, §27 de la r3 renuméroté 30 à l'intégration TB.2 — 27 est C1-c, 29 est A+2b ; concept v7 §4 F2+) : le panneau « Aus dem Cockpit » et la pastille « aus Vorschlag » (posée après 18, AVANT 21, 19 et 17 ; 17 reste la dernière) — */
 .tb-vorschlag{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-vorschlag-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-vorschlag-kopf>h3{flex:1 1 10rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}

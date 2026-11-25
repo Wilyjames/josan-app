@@ -688,7 +688,7 @@ tb-auftrag tb-auftrag-kopf tb-auftrag-liste tb-auftrag-karte tb-auftrag-karte--v
 tb-auftrag-zustand tb-auftrag-zustand--ueberfaellig tb-auftrag-zustand--ohne-quittung tb-auftrag-zustand--uebernommen
 tb-auftrag-aktion tb-auftrag-form tb-auftrag-frist tb-auftrag-uebersicht   (G1 : Aufträge, §26 ; boutons de tb-auftrag-aktion = 44 px)
 tb-vorschlag tb-vorschlag-kopf tb-vorschlag-marke tb-vorschlag-quelle tb-vorschlag-liste tb-vorschlag-zeile tb-vorschlag-text
-tb-vorschlag-ziel tb-vorschlag-aktion tb-herkunft   (F2 : Vorschlag « Aus dem Cockpit », §29 — §27 de la r3, renuméroté : 27 est C1-c ; boutons 44 px)
+tb-vorschlag-ziel tb-vorschlag-aktion tb-herkunft   (F2 : Vorschlag « Aus dem Cockpit », §30 — §27 de la r3, renuméroté : 27 est C1-c ; boutons 44 px)
 tb-josan tb-josan-kopf tb-josan-meta tb-josan-text tb-josan-gruppe tb-josan-liste tb-josan-zeile tb-josan-zeile-text
 tb-josan-aktion tb-diktat tb-diktat-frage tb-diktat-text tb-diktat-knopf tb-diktat-vorlaeufig   (F3/F4 : Josan et dictée, §24 ; boutons 44 px)
 tb-zg tb-zg-inhalt tb-zg-liste tb-zg-karte tb-zg-karte--zu tb-zg-kopf tb-zg-status tb-zg-text tb-zg-teil tb-zg-punkte

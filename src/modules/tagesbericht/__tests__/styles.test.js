@@ -1233,8 +1233,8 @@ describe("⑭ G2 : Abläufe (§25) — modèles, dossiers, « Meine Ablauf-Schri
   });
 });
 
-// ------------------------------------------------------------------ F2 · Vorschlag (§29)
-describe("⑮ F2 : Vorschlag (§29, §27 de la r3 renuméroté à l'intégration TB.2) — le panneau « Aus dem Cockpit » et la pastille « aus Vorschlag »", () => {
+// ------------------------------------------------------------------ F2 · Vorschlag (§30)
+describe("⑮ F2 : Vorschlag (§30, §27 de la r3 renuméroté à l'intégration TB.2) — le panneau « Aus dem Cockpit » et la pastille « aus Vorschlag »", () => {
   const VS = ["tb-vorschlag", "tb-vorschlag-kopf", "tb-vorschlag-marke", "tb-vorschlag-quelle", "tb-vorschlag-liste",
     "tb-vorschlag-zeile", "tb-vorschlag-text", "tb-vorschlag-ziel", "tb-vorschlag-aktion", "tb-herkunft"];
   const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
@@ -1244,8 +1244,8 @@ describe("⑮ F2 : Vorschlag (§29, §27 de la r3 renuméroté à l'intégration
     expect(VS.filter((k) => !KLASSEN.includes(k))).toEqual([]);
     expect(VS.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
   });
-  it("la section 29 (27 de la r3) est posée après 18, avant 21 (G3), 19 (F1) et 17 (la dernière) : hors des tranches de F1 et G3", () => {
-    const a = TAGESBERICHT_CSS.indexOf("/* — 29 ·");
+  it("la section 30 (27 de la r3) est posée après 18, avant 21 (G3), 19 (F1) et 17 (la dernière) : hors des tranches de F1 et G3", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 30 ·");
     expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
     for (const n of ["21", "19", "17"]) expect(a, n).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — " + n + " ·"));
     const sec = TAGESBERICHT_CSS.slice(a, TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
@@ -1291,7 +1291,7 @@ describe("⑮ F2 : Vorschlag (§29, §27 de la r3 renuméroté à l'intégration
       ".tb-vorschlag-text", ".tb-vorschlag-ziel", ".tb-vorschlag-aktion"]) expect(wert(k, "min-width"), k).toBe("0");
     for (const k of [".tb-vorschlag", ".tb-vorschlag-text"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
     for (const k of [".tb-vorschlag-kopf", ".tb-vorschlag-zeile", ".tb-vorschlag-aktion", ".tb-vorschlag-ziel"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
-    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 29 ·"), TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 30 ·"), TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap|gradient/);
   });
