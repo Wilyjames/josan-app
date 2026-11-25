@@ -6,7 +6,7 @@
   "tor": 58,
   "admin_fest": 17,
   "empfaenger": 66,
-  "kein_recht": 34,
+  "kein_recht": 37,
   "standardliste": 33,
   "zuordnung": 22
  },
@@ -2658,6 +2658,45 @@
    "einordnung": "admin_fest",
    "recht": "—",
    "notiz": "B Dialog (20261125220000) : das technische Administrator-Konto wird aus den GF-Empfängern von « Braucht GF » ausgenommen ; gewährt kein Recht"
+  },
+  {
+   "sig": "src/modules/tagesbericht/vorschlag.js#konstante#VORSCHLAG_ROLLEN = ['teamleiter', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'projektmanager', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'qm']#1",
+   "art": "konstante",
+   "ort": "src/modules/tagesbericht/vorschlag.js:18",
+   "rollen": [
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "E4 Vorschlag (20261125280000) : Zulassungsliste der Rollen-CODES, die eine Verlauf-Zeile nennen darf — Zwilling von v_rollen der Migration ; entscheidet über Anzeige eines Codes, nicht über ein Recht (das Recht prüft der Server)"
+  },
+  {
+   "sig": "src/modules/tagesbericht/auftrag.js#verwendung#KOORD_ROLLEN.includes(clean(rolle)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/auftrag.js:60",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "D4 Auftrag : Formularprüfung, ob die gewählte Abteilung ein gültiger Koordinations-Code ist (gleicher Text wie der Server) ; Gültigkeitsprüfung eines Werts, keine Berechtigung"
+  },
+  {
+   "sig": "src/modules/tagesbericht/vorschlag.js#verwendung#VORSCHLAG_ROLLEN.includes(g.rolle)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/vorschlag.js:38",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "E4 Vorschlag : verlaufZeile blendet Gruppen mit Rollen-Code außerhalb der Zulassungsliste aus ; Anzeigefilter, keine Berechtigung"
   }
  ],
  "nachtraege": [
@@ -2780,6 +2819,12 @@
    "basis": "tb2/e-fix (TB.2 Integration Stufe 1, nach m3/tb-rechte)",
    "stellen": 2,
    "grund": "Tagesbericht C und B : DEMO_VORRAT_PROFIL (kein_recht, nur Demo) und tagesbericht_dialog_gf (admin_fest, schließt das technische Administrator-Konto aus) ; kein Recht geändert ; kein_recht +1, admin_fest +1 (TB.2 als Koordinator)"
+  },
+  {
+   "am": "2026-11-25",
+   "basis": "tb2/int3 (TB.2 Integration Stufe 2, auf tb2/e-fix 3646c8d6e3)",
+   "stellen": 3,
+   "grund": "Tagesbericht E4 und D4 : VORSCHLAG_ROLLEN (Zulassungsliste der Anzeige-Codes, Konstante + Verwendung) und KOORD_ROLLEN.includes in auftragFehler (Gültigkeit der Abteilung) ; Anzeige- und Wertprüfung, kein Recht geändert ; kein_recht +3 (TB.2 als Koordinator)"
   }
  ]
 }
