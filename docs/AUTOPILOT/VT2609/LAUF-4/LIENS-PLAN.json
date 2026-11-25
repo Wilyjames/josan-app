@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-22T23:36:45.511Z",
+ "erzeugtAm": "2026-11-25T11:15:03.952Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,13 +24,13 @@
   ]
  },
  "summe": {
-  "liens": 6001,
+  "liens": 6007,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8088,
   "gestesPorteurs": 6036,
-  "liensOuverts": 6001,
-  "liensFermes": 970,
+  "liensOuverts": 6007,
+  "liensFermes": 976,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 613,
@@ -330,6 +330,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -16693,6 +16694,7 @@
     "baustellenQrRepository.baustellenQrErzeugen>tabelle:role_permissions",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -18907,6 +18909,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -27321,6 +27324,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -57682,6 +57686,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -57703,6 +57708,7 @@
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:koordination",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:v2:boot_auto_neu_laden",
@@ -57723,6 +57729,7 @@
      "deckt": [
       "lien:befundRepository.befundAbschliessen>kv:state:eventlog",
       "lien:befundRepository.befundAbschliessen>kv:state:notifv2",
+      "lien:befundRepository.befundAbschliessen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -57743,6 +57750,7 @@
      "deckt": [
       "lien:befundRepository.befundAnlegen>kv:state:eventlog",
       "lien:befundRepository.befundAnlegen>kv:state:notifv2",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -57763,6 +57771,7 @@
      "deckt": [
       "lien:befundRepository.befundWiedereroeffnen>kv:state:eventlog",
       "lien:befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+      "lien:befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -57783,6 +57792,7 @@
      "deckt": [
       "lien:befundRepository.befundZuruecknehmen>kv:state:eventlog",
       "lien:befundRepository.befundZuruecknehmen>kv:state:notifv2",
+      "lien:befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -60954,6 +60964,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -60975,6 +60986,7 @@
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:koordination",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:v2:boot_auto_neu_laden",
@@ -60995,6 +61007,7 @@
      "deckt": [
       "lien:befundRepository.befundAbschliessen>kv:state:eventlog",
       "lien:befundRepository.befundAbschliessen>kv:state:notifv2",
+      "lien:befundRepository.befundAbschliessen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -61015,6 +61028,7 @@
      "deckt": [
       "lien:befundRepository.befundAnlegen>kv:state:eventlog",
       "lien:befundRepository.befundAnlegen>kv:state:notifv2",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -61035,6 +61049,7 @@
      "deckt": [
       "lien:befundRepository.befundWiedereroeffnen>kv:state:eventlog",
       "lien:befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+      "lien:befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -61055,6 +61070,7 @@
      "deckt": [
       "lien:befundRepository.befundZuruecknehmen>kv:state:eventlog",
       "lien:befundRepository.befundZuruecknehmen>kv:state:notifv2",
+      "lien:befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -62016,6 +62032,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -62036,6 +62053,7 @@
      "deckt": [
       "lien:befundRepository.befundAbschliessen>kv:state:eventlog",
       "lien:befundRepository.befundAbschliessen>kv:state:notifv2",
+      "lien:befundRepository.befundAbschliessen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -62056,6 +62074,7 @@
      "deckt": [
       "lien:befundRepository.befundWiedereroeffnen>kv:state:eventlog",
       "lien:befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+      "lien:befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -62076,6 +62095,7 @@
      "deckt": [
       "lien:befundRepository.befundZuruecknehmen>kv:state:eventlog",
       "lien:befundRepository.befundZuruecknehmen>kv:state:notifv2",
+      "lien:befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -62149,6 +62169,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -62170,6 +62191,7 @@
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:koordination",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:v2:boot_auto_neu_laden",
@@ -62190,6 +62212,7 @@
      "deckt": [
       "lien:befundRepository.befundAbschliessen>kv:state:eventlog",
       "lien:befundRepository.befundAbschliessen>kv:state:notifv2",
+      "lien:befundRepository.befundAbschliessen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -62210,6 +62233,7 @@
      "deckt": [
       "lien:befundRepository.befundAnlegen>kv:state:eventlog",
       "lien:befundRepository.befundAnlegen>kv:state:notifv2",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -62230,6 +62254,7 @@
      "deckt": [
       "lien:befundRepository.befundWiedereroeffnen>kv:state:eventlog",
       "lien:befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+      "lien:befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -62250,6 +62275,7 @@
      "deckt": [
       "lien:befundRepository.befundZuruecknehmen>kv:state:eventlog",
       "lien:befundRepository.befundZuruecknehmen>kv:state:notifv2",
+      "lien:befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -62323,6 +62349,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -62344,6 +62371,7 @@
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:koordination",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:v2:boot_auto_neu_laden",
@@ -62364,6 +62392,7 @@
      "deckt": [
       "lien:befundRepository.befundAbschliessen>kv:state:eventlog",
       "lien:befundRepository.befundAbschliessen>kv:state:notifv2",
+      "lien:befundRepository.befundAbschliessen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -62384,6 +62413,7 @@
      "deckt": [
       "lien:befundRepository.befundAnlegen>kv:state:eventlog",
       "lien:befundRepository.befundAnlegen>kv:state:notifv2",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -62404,6 +62434,7 @@
      "deckt": [
       "lien:befundRepository.befundWiedereroeffnen>kv:state:eventlog",
       "lien:befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+      "lien:befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -62424,6 +62455,7 @@
      "deckt": [
       "lien:befundRepository.befundZuruecknehmen>kv:state:eventlog",
       "lien:befundRepository.befundZuruecknehmen>kv:state:notifv2",
+      "lien:befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -66819,6 +66851,7 @@
      "deckt": [
       "lien:befundRepository.befundAnlegen>kv:state:eventlog",
       "lien:befundRepository.befundAnlegen>kv:state:notifv2",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -67312,6 +67345,7 @@
     "baustellenQrRepository.baustellenQrErzeugen>tabelle:role_permissions",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -67326,6 +67360,7 @@
     "befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
     "befundRepository.aufgabeVerknuepfen>kv:state:koordination",
     "befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+    "befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
     "befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeVerknuepfen>lokal:v2:boot_auto_neu_laden",
@@ -67339,6 +67374,7 @@
     "befundRepository.aufgabeVerknuepfen>tabelle:role_permissions",
     "befundRepository.befundAbschliessen>kv:state:eventlog",
     "befundRepository.befundAbschliessen>kv:state:notifv2",
+    "befundRepository.befundAbschliessen>kv:state:statistik_befunde",
     "befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -67352,6 +67388,7 @@
     "befundRepository.befundAbschliessen>tabelle:role_permissions",
     "befundRepository.befundAnlegen>kv:state:eventlog",
     "befundRepository.befundAnlegen>kv:state:notifv2",
+    "befundRepository.befundAnlegen>kv:state:statistik_befunde",
     "befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -67365,6 +67402,7 @@
     "befundRepository.befundAnlegen>tabelle:role_permissions",
     "befundRepository.befundWiedereroeffnen>kv:state:eventlog",
     "befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+    "befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
     "befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -67378,6 +67416,7 @@
     "befundRepository.befundWiedereroeffnen>tabelle:role_permissions",
     "befundRepository.befundZuruecknehmen>kv:state:eventlog",
     "befundRepository.befundZuruecknehmen>kv:state:notifv2",
+    "befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
     "befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -73927,7 +73966,13 @@
      "tor": "befundRepository.liste",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
+      "lien:befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
+      "lien:befundRepository.befundAbschliessen>kv:state:statistik_befunde",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
+      "lien:befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
+      "lien:befundRepository.befundZuruecknehmen>kv:state:statistik_befunde"
      ]
     },
     {
@@ -79386,12 +79431,18 @@
     "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
     "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeVerknuepfen>kv:state:koordination",
     "befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+    "befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
     "befundRepository.befundAbschliessen>kv:state:notifv2",
+    "befundRepository.befundAbschliessen>kv:state:statistik_befunde",
     "befundRepository.befundAnlegen>kv:state:notifv2",
+    "befundRepository.befundAnlegen>kv:state:statistik_befunde",
     "befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+    "befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
     "befundRepository.befundZuruecknehmen>kv:state:notifv2",
+    "befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
     "bestaetigungNamenRepository.umhaengen>kv:state:warueck",
     "bestaetigungRepository.antwort>kv:state:conf2",
@@ -80555,6 +80606,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -85340,6 +85392,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -85361,6 +85414,7 @@
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:koordination",
       "lien:befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeVerknuepfen>lokal:v2:boot_auto_neu_laden",
@@ -85381,6 +85435,7 @@
      "deckt": [
       "lien:befundRepository.befundAbschliessen>kv:state:eventlog",
       "lien:befundRepository.befundAbschliessen>kv:state:notifv2",
+      "lien:befundRepository.befundAbschliessen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -85401,6 +85456,7 @@
      "deckt": [
       "lien:befundRepository.befundAnlegen>kv:state:eventlog",
       "lien:befundRepository.befundAnlegen>kv:state:notifv2",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -85421,6 +85477,7 @@
      "deckt": [
       "lien:befundRepository.befundWiedereroeffnen>kv:state:eventlog",
       "lien:befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+      "lien:befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -85441,6 +85498,7 @@
      "deckt": [
       "lien:befundRepository.befundZuruecknehmen>kv:state:eventlog",
       "lien:befundRepository.befundZuruecknehmen>kv:state:notifv2",
+      "lien:befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -89238,6 +89296,7 @@
     "azkKorrekturRepository.zuruecknehmen>tabelle:role_permissions",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -89252,6 +89311,7 @@
     "befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
     "befundRepository.aufgabeVerknuepfen>kv:state:koordination",
     "befundRepository.aufgabeVerknuepfen>kv:state:notifv2",
+    "befundRepository.aufgabeVerknuepfen>kv:state:statistik_befunde",
     "befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeVerknuepfen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeVerknuepfen>lokal:v2:boot_auto_neu_laden",
@@ -89265,6 +89325,7 @@
     "befundRepository.aufgabeVerknuepfen>tabelle:role_permissions",
     "befundRepository.befundAbschliessen>kv:state:eventlog",
     "befundRepository.befundAbschliessen>kv:state:notifv2",
+    "befundRepository.befundAbschliessen>kv:state:statistik_befunde",
     "befundRepository.befundAbschliessen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundAbschliessen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundAbschliessen>lokal:v2:boot_auto_neu_laden",
@@ -89278,6 +89339,7 @@
     "befundRepository.befundAbschliessen>tabelle:role_permissions",
     "befundRepository.befundAnlegen>kv:state:eventlog",
     "befundRepository.befundAnlegen>kv:state:notifv2",
+    "befundRepository.befundAnlegen>kv:state:statistik_befunde",
     "befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -89291,6 +89353,7 @@
     "befundRepository.befundAnlegen>tabelle:role_permissions",
     "befundRepository.befundWiedereroeffnen>kv:state:eventlog",
     "befundRepository.befundWiedereroeffnen>kv:state:notifv2",
+    "befundRepository.befundWiedereroeffnen>kv:state:statistik_befunde",
     "befundRepository.befundWiedereroeffnen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundWiedereroeffnen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundWiedereroeffnen>lokal:v2:boot_auto_neu_laden",
@@ -89304,6 +89367,7 @@
     "befundRepository.befundWiedereroeffnen>tabelle:role_permissions",
     "befundRepository.befundZuruecknehmen>kv:state:eventlog",
     "befundRepository.befundZuruecknehmen>kv:state:notifv2",
+    "befundRepository.befundZuruecknehmen>kv:state:statistik_befunde",
     "befundRepository.befundZuruecknehmen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundZuruecknehmen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundZuruecknehmen>lokal:v2:boot_auto_neu_laden",
@@ -92326,6 +92390,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -101432,6 +101497,7 @@
     "baustellenQrRepository.baustellenQrErzeugen>tabelle:role_permissions",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -125989,6 +126055,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -126181,6 +126248,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -127152,6 +127220,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -127775,6 +127844,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -128327,6 +128397,7 @@
     "auditMappeRepository.anlegen>tabelle:role_permissions",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -128593,6 +128664,7 @@
      "deckt": [
       "lien:befundRepository.aufgabeTrennen>kv:state:eventlog",
       "lien:befundRepository.aufgabeTrennen>kv:state:notifv2",
+      "lien:befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -129224,6 +129296,7 @@
     "abschlussRepository.oeffnen>tabelle:role_permissions",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
+    "befundRepository.aufgabeTrennen>kv:state:statistik_befunde",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.rueckzug",
     "befundRepository.aufgabeTrennen>lokal:josan.glocke.warteschlange",
     "befundRepository.aufgabeTrennen>lokal:v2:boot_auto_neu_laden",
@@ -132811,6 +132884,7 @@
      "deckt": [
       "lien:befundRepository.befundAnlegen>kv:state:eventlog",
       "lien:befundRepository.befundAnlegen>kv:state:notifv2",
+      "lien:befundRepository.befundAnlegen>kv:state:statistik_befunde",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
       "lien:befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
       "lien:befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
@@ -132984,6 +133058,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "befundRepository.befundAnlegen>kv:state:eventlog",
     "befundRepository.befundAnlegen>kv:state:notifv2",
+    "befundRepository.befundAnlegen>kv:state:statistik_befunde",
     "befundRepository.befundAnlegen>lokal:josan.glocke.rueckzug",
     "befundRepository.befundAnlegen>lokal:josan.glocke.warteschlange",
     "befundRepository.befundAnlegen>lokal:v2:boot_auto_neu_laden",
