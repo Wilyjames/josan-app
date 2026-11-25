@@ -41,12 +41,15 @@ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125330000
 // Textfassung 2 : jouée au ⑧ter seulement (le monde ne la porte pas : sa garde exige 330000)
 const MIG_TEXT2 = "20261125400000_tagesbericht_hinweis_textfassung_2.sql";
 const INVERSE_TEXT2 = path.join(process.cwd(), "supabase", "rollback", "20261125400000_tagesbericht_hinweis_textfassung_2_inverse.sql");
-/** Le corps de tagesbericht_hinweis_textfassung() tel que le pose la DERNIÈRE migration qui le définit. */
-const TEXTFASSUNG_KOPF = "create or replace function public.tagesbericht_hinweis_textfassung()\nreturns int\nlanguage sql\nimmutable\nsecurity definer\nset search_path = ''\nas $$ select ";
+/** Le corps de tagesbericht_hinweis_textfassung() tel que le pose la DERNIÈRE migration qui le définit. Tolérant au
+ *  formatage (verdict k97p, NIT4) : repéré par le NOM de la fonction, espaces, casse et retours à la ligne libres ;
+ *  l'en-tête jusqu'à « as $$ » ne contient aucun « $ » (on ne déborde jamais sur une autre fonction). */
+const TEXTFASSUNG_RE = /create\s+or\s+replace\s+function\s+public\.tagesbericht_hinweis_textfassung\s*\(\s*\)[^$]*?\bas\s+\$\$\s*select\s+(\d+)\s*;?\s*\$\$\s*;/gi;
+const textFassungWerte = (sql) => [...sql.matchAll(TEXTFASSUNG_RE)].map((m) => Number(m[1]));
 const textFassungDerLetztenMigration = () => {
-  const letzte = migrationsListe().filter((f) => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", f), "utf8").includes(TEXTFASSUNG_KOPF)).at(-1);
-  const t = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", letzte), "utf8");
-  return { letzte, wert: Number(t.slice(t.lastIndexOf(TEXTFASSUNG_KOPF) + TEXTFASSUNG_KOPF.length).match(/^(\d+) \$\$;/)[1]) };
+  const lies = (f) => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", f), "utf8");
+  const letzte = migrationsListe().filter((f) => textFassungWerte(lies(f)).length > 0).at(-1);
+  return { letzte, wert: textFassungWerte(lies(letzte)).at(-1) };
 };
 const DATENSCHUTZ_TEXT = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125100000_tagesbericht_datenschutz.sql"), "utf8");
 const RPC = ["tagesbericht_hinweis_angaben_lesen()", "tagesbericht_hinweis_angaben_schreiben(jsonb,integer)",
@@ -353,7 +356,9 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect(textFassungDerLetztenMigration(), "la dernière migration de la fonction = la constante du code")
       .toEqual({ letzte: MIG_TEXT2, wert: KONST.HINWEIS_TEXT_FASSUNG });
     expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t, "330000 seule : version 1").toBe(1);
-    expect(MIG_TEXT).toContain(`${TEXTFASSUNG_KOPF}1 $$;`);
+    expect(textFassungWerte(MIG_TEXT), "330000 pose la version 1").toEqual([1]);
+    // NIT4 : le repérage ne dépend pas du formatage
+    expect(textFassungWerte("CREATE OR REPLACE FUNCTION public.tagesbericht_hinweis_textfassung( )\n  RETURNS int LANGUAGE sql IMMUTABLE\n  AS $$\n    select 7\n  $$;")).toEqual([7]);
     await schalter(BEIDE);
     const due = (h) => h.fassung == null || h.text == null || h.fassung < h.aktuell || h.text < h.text_aktuell;
     const person = () => eins("select std_von, std_bis, farbe, geaendert_am, geaendert_von, hinweis_fassung f, hinweis_textfassung t, hinweis_am am from public.tagesbericht_personen where profil_id = $1", [K.bea.sub]);
