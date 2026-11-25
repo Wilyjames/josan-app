@@ -1,0 +1,1101 @@
+{
+ "mein-tag_390_hell": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Disposition · Abrechnung (»",
+   "5.26 tb-reiter «Jahr»",
+   "5.26 tb-reiter «Monat»",
+   "5.26 tb-reiter «KW»"
+  ],
+  "nText": 258,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «Speichern»"
+  ],
+  "motive": [
+   "«Speichern» → AUCUN"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»"
+  ],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ Mittwoch, 25.11.2026 ▶ Heute Wer liest meinen Bericht? Meine Vertretung Vertretung (",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "mein-kw_390_hell": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Disposition · Abrechnung (»",
+   "5.26 tb-reiter «Jahr»",
+   "5.26 tb-reiter «Monat»",
+   "5.26 tb-reiter «KW»"
+  ],
+  "nText": 48,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Speichern» → «2 / 5 Tage»"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ KW 48 · 23.11.2026 – 29.11.2026 ▶ Heute Wer liest meinen Bericht? Übergabe Für dich ",
+  "kons": []
+ },
+ "team-cockpit_390_hell": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 270,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 526,
+    "rahmen": "370/auto",
+    "rechts": 537
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 560,
+    "rahmen": "370/auto",
+    "rechts": 571
+   },
+   {
+    "k": "tb-spiegel",
+    "tw": 1611,
+    "rahmen": "370/auto",
+    "rechts": 1621
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Jahr Monat KW ‹ Nov 2026 › Heute 3 Braucht GF 1 dringend Offen",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "team-stamm_390_hell": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 47,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «↑»",
+   "tb-knopf «↓»"
+  ],
+  "motive": [
+   "«↑» → AUCUN",
+   "«↓» → AUCUN"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-stamm-personen_390_hell": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 72,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-vertretung_390_hell": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 134,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Heute vertreten» → «Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele e»"
+  ],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 918,
+    "rahmen": "344/auto",
+    "rechts": 942
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 869,
+    "rahmen": "344/auto",
+    "rechts": 893
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Vertretungsplan ‹ Mo 23.11. – Fr 04.12. › Heute 1 Tage ungedec",
+  "kons": []
+ },
+ "team-ziele_390_hell": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 109,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×69 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×69 / 370×94)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×95 / 370×94)"
+  ],
+  "tabellen": [
+   {
+    "k": "tb-ziel-tafel",
+    "tw": 569,
+    "rahmen": "370/auto",
+    "rechts": 579
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm ‹ Q4 2026 › Heute Ziele dienen der Steuerung der Arbeit und d",
+  "kons": []
+ },
+ "mein-tag_390_dunkel": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "4.88 tb-marker-gelb «Marker»",
+   "4.88 tb-marker-gelb «Marker»",
+   "4.88 tb-marker-gelb «Marker»",
+   "4.88 tb-marker-gelb «Marker»"
+  ],
+  "nText": 258,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «Speichern»"
+  ],
+  "motive": [
+   "«Speichern» → AUCUN"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 315×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»"
+  ],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ Mittwoch, 25.11.2026 ▶ Heute Wer liest meinen Bericht? Meine Vertretung Vertretung (",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "mein-kw_390_dunkel": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "6.34 tb-vorrat-unter «Vorschläge aus dem Cockpit»",
+   "6.34 tb-vorrat-quelle «Quelle: Entscheidungen»",
+   "6.34 tb-uebergabe-meta «Zu vertreten am 26.11., 27»",
+   "6.34 tb-feld-label «Übergabe-Notiz für Disposi»"
+  ],
+  "nText": 48,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Speichern» → «2 / 5 Tage»"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ KW 48 · 23.11.2026 – 29.11.2026 ▶ Heute Wer liest meinen Bericht? Übergabe Für dich ",
+  "kons": []
+ },
+ "team-cockpit_390_dunkel": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.59 tb-dialog-meta «· 24.11. · Rechnungen vorb»",
+   "5.59 tb-dialog-meta «· 25.11. · Rückfragen von »",
+   "5.59 tb-dialog-meta «· 25.11. · ganzer Tag»",
+   "5.91 tb-matrix-kopf «Person»"
+  ],
+  "nText": 270,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 526,
+    "rahmen": "370/auto",
+    "rechts": 537
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 560,
+    "rahmen": "370/auto",
+    "rechts": 571
+   },
+   {
+    "k": "tb-spiegel",
+    "tw": 1611,
+    "rahmen": "370/auto",
+    "rechts": 1621
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Jahr Monat KW ‹ Nov 2026 › Heute 3 Braucht GF 1 dringend Offen",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "team-stamm_390_dunkel": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "6.99 tb-kopf-unter «Tagesberichte · Team»",
+   "6.99 tb-reiter «Cockpit»",
+   "6.99 tb-reiter «Kalender»",
+   "6.99 tb-reiter «Lesen»"
+  ],
+  "nText": 47,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «↑»",
+   "tb-knopf «↓»"
+  ],
+  "motive": [
+   "«↑» → AUCUN",
+   "«↓» → AUCUN"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-stamm-personen_390_dunkel": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "6.99 tb-kopf-unter «Tagesberichte · Team»",
+   "6.99 tb-reiter «Cockpit»",
+   "6.99 tb-reiter «Kalender»",
+   "6.99 tb-reiter «Lesen»"
+  ],
+  "nText": 72,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-vertretung_390_dunkel": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.59 tb-vertr-untertitel «Heute vertreten»",
+   "5.59 tb-hinweis «Ohne Grund. Die Vertretung»",
+   "5.91 tb-matrix-kopf «Funktion»",
+   "5.91 tb-matrix-kopf «Mo 23.11.»"
+  ],
+  "nText": 134,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Heute vertreten» → «Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele e»"
+  ],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 918,
+    "rahmen": "344/auto",
+    "rechts": 942
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 869,
+    "rahmen": "344/auto",
+    "rechts": 893
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Vertretungsplan ‹ Mo 23.11. – Fr 04.12. › Heute 1 Tage ungedec",
+  "kons": []
+ },
+ "team-ziele_390_dunkel": {
+  "iw": 390,
+  "sw": 390,
+  "cw": 390,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.91 tb-ziel-tafel «Funktion»",
+   "5.91 tb-ziel-tafel «Rückmeldung fehlt»",
+   "5.91 tb-ziel-tafel «Information/Unterlage fehl»",
+   "5.91 tb-ziel-tafel «Technik/System»"
+  ],
+  "nText": 109,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×69 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×44 / 370×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×69 / 370×94)",
+   "tb-ziel-eingabe dans tb-ziel-form (344×95 / 370×94)"
+  ],
+  "tabellen": [
+   {
+    "k": "tb-ziel-tafel",
+    "tw": 569,
+    "rahmen": "370/auto",
+    "rechts": 579
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm ‹ Q4 2026 › Heute Ziele dienen der Steuerung der Arbeit und d",
+  "kons": []
+ },
+ "mein-tag_360_hell": {
+  "iw": 360,
+  "sw": 360,
+  "cw": 360,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Disposition · Abrechnung (»",
+   "5.26 tb-reiter «Jahr»",
+   "5.26 tb-reiter «Monat»",
+   "5.26 tb-reiter «KW»"
+  ],
+  "nText": 258,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «Speichern»"
+  ],
+  "motive": [
+   "«Speichern» → AUCUN"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 285×48 «»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 44×44 «Diktieren: Zielbezug»"
+  ],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ Mittwoch, 25.11.2026 ▶ Heute Wer liest meinen Bericht? Meine Vertretung Vertretung (",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "mein-kw_360_hell": {
+  "iw": 360,
+  "sw": 360,
+  "cw": 360,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Disposition · Abrechnung (»",
+   "5.26 tb-reiter «Jahr»",
+   "5.26 tb-reiter «Monat»",
+   "5.26 tb-reiter «KW»"
+  ],
+  "nText": 48,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Speichern» → «2 / 5 Tage»"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ KW 48 · 23.11.2026 – 29.11.2026 ▶ Heute Wer liest meinen Bericht? Übergabe Für dich ",
+  "kons": []
+ },
+ "team-cockpit_360_hell": {
+  "iw": 360,
+  "sw": 360,
+  "cw": 360,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 270,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 526,
+    "rahmen": "340/auto",
+    "rechts": 537
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 560,
+    "rahmen": "340/auto",
+    "rechts": 571
+   },
+   {
+    "k": "tb-spiegel",
+    "tw": 1611,
+    "rahmen": "340/auto",
+    "rechts": 1621
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Jahr Monat KW ‹ Nov 2026 › Heute 3 Braucht GF 1 dringend Offen",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "team-stamm_360_hell": {
+  "iw": 360,
+  "sw": 360,
+  "cw": 360,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 47,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «↑»"
+  ],
+  "motive": [
+   "«↑» → AUCUN",
+   "«↓» → «Neue Funktion»"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-stamm-personen_360_hell": {
+  "iw": 360,
+  "sw": 360,
+  "cw": 360,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 72,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-vertretung_360_hell": {
+  "iw": 360,
+  "sw": 360,
+  "cw": 360,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 134,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Heute vertreten» → «Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele e»"
+  ],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 918,
+    "rahmen": "314/auto",
+    "rechts": 942
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 869,
+    "rahmen": "314/auto",
+    "rechts": 893
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Vertretungsplan ‹ Mo 23.11. – Fr 04.12. › Heute 1 Tage ungedec",
+  "kons": []
+ },
+ "team-ziele_360_hell": {
+  "iw": 360,
+  "sw": 360,
+  "cw": 360,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.26 tb-kopf-unter «Tagesberichte · Team»",
+   "5.26 tb-reiter «Cockpit»",
+   "5.26 tb-reiter «Kalender»",
+   "5.26 tb-reiter «Lesen»"
+  ],
+  "nText": 109,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [
+   "tb-ziel-eingabe dans tb-ziel-form (314×44 / 340×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (314×69 / 340×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (314×44 / 340×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (314×44 / 340×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (314×44 / 340×78)",
+   "tb-ziel-eingabe dans tb-ziel-form (314×69 / 340×94)",
+   "tb-ziel-eingabe dans tb-ziel-form (314×95 / 340×94)"
+  ],
+  "tabellen": [
+   {
+    "k": "tb-ziel-tafel",
+    "tw": 569,
+    "rahmen": "340/auto",
+    "rechts": 579
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "light",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm ‹ Q4 2026 › Heute Ziele dienen der Steuerung der Arbeit und d",
+  "kons": []
+ },
+ "mein-tag_1500_dunkel": {
+  "iw": 1500,
+  "sw": 1500,
+  "cw": 1500,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "4.88 tb-marker-gelb «Marker»",
+   "4.88 tb-marker-gelb «Marker»",
+   "4.88 tb-marker-gelb «Marker»",
+   "4.88 tb-marker-gelb «Marker»"
+  ],
+  "nText": 269,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «Speichern»"
+  ],
+  "motive": [
+   "«Speichern» → AUCUN"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Zielbezug»",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Erledigt »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Geplante »",
+   "DIV.tb-diktat 697×48 «Diktieren»",
+   "BUTTON.tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro 89×44 «Diktieren: Zielbezug»"
+  ],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ Mittwoch, 25.11.2026 ▶ Heute Wer liest meinen Bericht? Meine Vertretung Vertretung (",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "mein-kw_1500_dunkel": {
+  "iw": 1500,
+  "sw": 1500,
+  "cw": 1500,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "6.34 tb-vorrat-unter «Vorschläge aus dem Cockpit»",
+   "6.34 tb-vorrat-quelle «Quelle: Entscheidungen»",
+   "6.34 tb-uebergabe-meta «Zu vertreten am 26.11., 27»",
+   "6.34 tb-feld-label «Übergabe-Notiz für Disposi»"
+  ],
+  "nText": 48,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Speichern» → «2 / 5 Tage»"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Mein Tagesbericht Disposition · Abrechnung (Vertretung) Jahr Monat KW Tag ◀ KW 48 · 23.11.2026 – 29.11.2026 ▶ Heute Wer liest meinen Bericht? Übergabe Für dich ",
+  "kons": []
+ },
+ "team-cockpit_1500_dunkel": {
+  "iw": 1500,
+  "sw": 1500,
+  "cw": 1500,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.59 tb-dialog-meta «· 24.11. · Rechnungen vorb»",
+   "5.59 tb-dialog-meta «· 25.11. · Rückfragen von »",
+   "5.59 tb-dialog-meta «· 25.11. · ganzer Tag»",
+   "5.91 tb-matrix-kopf «Person»"
+  ],
+  "nText": 270,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 1158,
+    "rahmen": "1160/auto",
+    "rechts": 1469
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 1158,
+    "rahmen": "1160/auto",
+    "rechts": 1469
+   },
+   {
+    "k": "tb-spiegel",
+    "tw": 1468,
+    "rahmen": "1160/auto",
+    "rechts": 1778
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Jahr Monat KW ‹ Nov 2026 › Heute 3 Braucht GF 1 dringend Offen",
+  "kons": [],
+  "fokus": "ok"
+ },
+ "team-stamm_1500_dunkel": {
+  "iw": 1500,
+  "sw": 1500,
+  "cw": 1500,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "6.99 tb-kopf-unter «Tagesberichte · Team»",
+   "6.99 tb-reiter «Cockpit»",
+   "6.99 tb-reiter «Kalender»",
+   "6.99 tb-reiter «Lesen»"
+  ],
+  "nText": 47,
+  "nKontr": 0,
+  "ohneMotiv": [
+   "tb-knopf «↑»",
+   "tb-knopf «↓»"
+  ],
+  "motive": [
+   "«↑» → AUCUN",
+   "«↓» → AUCUN"
+  ],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-stamm-personen_1500_dunkel": {
+  "iw": 1500,
+  "sw": 1500,
+  "cw": 1500,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "6.99 tb-kopf-unter «Tagesberichte · Team»",
+   "6.99 tb-reiter «Cockpit»",
+   "6.99 tb-reiter «Kalender»",
+   "6.99 tb-reiter «Lesen»"
+  ],
+  "nText": 72,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Funktionen Aufgaben Zuordnungen Funktion übergeben Personen Ei",
+  "kons": []
+ },
+ "team-vertretung_1500_dunkel": {
+  "iw": 1500,
+  "sw": 1500,
+  "cw": 1500,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.59 tb-vertr-untertitel «Heute vertreten»",
+   "5.59 tb-hinweis «Ohne Grund. Die Vertretung»",
+   "5.91 tb-matrix-kopf «Funktion»",
+   "5.91 tb-matrix-kopf «Mo 23.11.»"
+  ],
+  "nText": 134,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [
+   "«Heute vertreten» → «Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele e»"
+  ],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-matrix",
+    "tw": 853,
+    "rahmen": "1126/auto",
+    "rechts": 1181
+   },
+   {
+    "k": "tb-matrix",
+    "tw": 785,
+    "rahmen": "1126/auto",
+    "rechts": 1113
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm Vertretungsplan ‹ Mo 23.11. – Fr 04.12. › Heute 1 Tage ungedec",
+  "kons": []
+ },
+ "team-ziele_1500_dunkel": {
+  "iw": 1500,
+  "sw": 1500,
+  "cw": 1500,
+  "ueber": [],
+  "klein": [],
+  "gekappt": [],
+  "kontr": [],
+  "kMin": [
+   "5.91 tb-ziel-tafel «Funktion»",
+   "5.91 tb-ziel-tafel «Rückmeldung fehlt»",
+   "5.91 tb-ziel-tafel «Information/Unterlage fehl»",
+   "5.91 tb-ziel-tafel «Technik/System»"
+  ],
+  "nText": 109,
+  "nKontr": 0,
+  "ohneMotiv": [],
+  "motive": [],
+  "doppel": [],
+  "tabellen": [
+   {
+    "k": "tb-ziel-tafel",
+    "tw": 1160,
+    "rahmen": "1160/auto",
+    "rechts": 1470
+   }
+  ],
+  "diktat": [],
+  "mails": [],
+  "theme": "dark",
+  "modul": true,
+  "text": "Tagesberichte · Team Cockpit Kalender Lesen Vertretung Aufträge Abläufe Ziele Stand Lernen Stamm ‹ Q4 2026 › Heute Ziele dienen der Steuerung der Arbeit und d",
+  "kons": []
+ }
+}
