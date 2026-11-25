@@ -176,6 +176,61 @@ puis écrit la décision — tout ou rien. Refus : 42501 (clé, compte, pas GF p
 höchstens 90 Tage im Voraus », « Grund ist Pflicht (3 bis 300 Zeichen) ». Aucune écriture dans `event_log` ni
 `app_state` (hors ce que l'op `thema` fait déjà). Écran : onglet « Vorschläge » de « Tagesberichte · Team » (§21).
 
+### 2 quinquies. Übergabe et cloches de la Vertretung (D4, `20261125320000` — concept v7 §4 D, axe T3 §2.3)
+
+**Exige D1** (`20261125200000`, contrat §D du VERTRAG de D1) : la migration commence par une garde
+(`to_regprocedure('public.tagesbericht_traeger_am(text,date)')`, `tagesbericht_fenster`) qui lève sans elle ; elle ne
+redéfinit rien de D1, elle APPELLE `tagesbericht_traeger_am` depuis ses fonctions DEFINER. Clés : `tagesbericht:modul`
+**ET** `tagesbericht:vertretung` **ET** `tagesbericht:uebergabe` = "an" (fiche `docs/schalter/tagesbericht-uebergabe.md`) ;
+l'une absente = 42501 « Übergabe-Funktionen sind ausgeschaltet » (ou le refus de D1 / du module, qui passe avant). Qui :
+`tagesbericht_vertretung_konto()` (leitung = `sonder.vollzugriff`, GF et Admin ; buero = compte bureau actif ; anon,
+Mitarbeiter, inactif → 42501). Aucun droit neuf. `SECURITY DEFINER`, `search_path ''`.
+
+| RPC (EXECUTE `authenticated`, `service_role`) | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_uebergabe_lesen` | — (toujours soi) | tout compte bureau ; `leitung` en plus pour la leitung | `Uebergaben` |
+| `tagesbericht_uebergabe_schreiben` | `p_notiz jsonb`, `p_version int\|null` (null/0 = neuve) | titulaire de la fenêtre ; leitung : archiver / schwärzen seulement | `Notiz` |
+
+```
+Notiz      = { id, fenster_id, funktion_id, text:string|null (≤ 500, texte brut), version:int, archiviert:bool, geaendert_am:iso }
+Uebergaben = { heute,
+               eigene:[{ fenster_id, von, bis|null, funktionen:[{ funktion_id, name, notiz:Notiz|null }] }],
+                         // ses fenêtres vivantes (fin ≥ heute − 7 ou ouverte) ; les fonctions qu'il/elle y tient (haupt)
+               fuer_mich:[{ id, funktion_id, funktion, text, tage:["YYYY-MM-DD"] }],
+                         // les jours où il/elle PORTE la fonction par remplacement (traeger_am, jour par jour) dans la
+                         // fenêtre ∩ [heute − 7 ; heute + 55] (62 jours, la borne de D1) ; JAMAIS la fenêtre, l'id ni le nom
+                         // du/de la titulaire, un statut, une quelle, une date de pose
+               leitung?:[Notiz & { profil_id, funktion, von, bis }] }   // la leitung seule ; jamais le Teamleiter
+p_notiz    = { fenster_id, funktion_id, text } | { id, text } | { id, archiviert:true } | { id, schwaerzen:true }
+             // tout autre champ ignoré : AUCUN motif ; schwärzen = texte → null ET archivée (Art. 17)
+korrekturen (serveur, Auskunft) = [{ art:"text_geaendert"|"archiviert"|"geschwaerzt", am, durch:"selbst"|"leitung" }]
+             // un rôle, JAMAIS un uuid, JAMAIS l'ancien texte
+```
+
+Refus, dans l'ordre : `42501` clé / compte · `22023` « Eingabe ungültig — keine Übergabe » (pas un objet, id / fenster_id
+mal formés ou inconnus, sans fonction, archiver sans note) · `22023` « Übergabe: Text erwartet » · `42501` « Keine
+Berechtigung — nur die eigene Übergabe » (fenêtre d'autrui ; leitung qui écrit un texte) · `22023` « Übergabe ist archiviert »
+(rejeu d'un archivage = la note) · `22023` « Abwesenheit ist archiviert » · `22023` « Abwesenheit liegt mehr als 7 Tage
+zurück » · `42501` « Keine Berechtigung — keine eigene Funktion in dieser Abwesenheit » · `22023` « Übergabe: Text fehlt
+(zum Entfernen archivieren) » · « Übergabe: höchstens 500 Zeichen » · « Übergabe: nur einfacher Text » · rejeu identique =
+la note telle quelle · **`PT409`** « Ein anderes Gerät war schneller — bitte neu laden » (jamais 40001).
+
+**Cloches** (`tagesbericht_uebergabe_glocken(p_ausfuehren boolean default false)`, service_role SEUL, job ; à blanc par
+défaut : `{ heute, ausgefuehrt, glocke:"da"|"fehlt", soll, senden, zurueckziehen, unveraendert }`, des nombres) : par la
+fonction EXISTANTE `notification_upsert` (si `to_regprocedure` la trouve) ; typ `tagesbericht_vertretung` (au porteur
+`vertretung` d'aujourd'hui, jour ouvré : « Funktion X heute zu vertreten », ziel `{view:"tagesbericht"}`) et
+`tagesbericht_ungedeckt` (à chaque compte actif de la leitung, par fonction et jour ouvré `ungedeckt` des 3 jours ouvrés à
+partir d'aujourd'hui : « Funktion X am TT.MM. ungedeckt », ziel `{view:"tagesberichte_team"}`), prioritaet `wichtig` ;
+quelle_id `tagesbericht:vertretung:<funktion>:<jour>` / `tagesbericht:ungedeckt:<funktion>:<jour>` ; retrait SANS DELETE
+(`zurueckgezogen_am`) quand le jour (≥ heute) n'est plus dû ; aucun nom de personne. Réel : les trois clés, sinon 42501.
+
+**Auskunft** (§2 ter, sommaire `p_jahr` null) : + `uebergaben:[{ id, fenster_id, funktion_id, funktion, text, version,
+erstellt_am, geaendert_am, korrekturen, archiviert }]` — SEULEMENT si la personne a une note ; sinon le JSON d'hier au bit
+près. Les tables de D1 (`fenster`, `absagen`) : lot A+3 (`20261125310000`), pas ici. **Purge** (§2 ter) :
+la liste fermée a QUATRE tables (+ `tagesbericht_uebergaben` : échue quand le dernier jour de sa fenêtre — `bis`, sinon le
+jour de l'archivage de la fenêtre — est avant `grenze`) ; `Loeschlauf` porte une quatrième clé de nombres.
+Écran : `UebergabeNotiz` (§22), monté par « Mein Tagesbericht » sous les trois clés, soi seulement.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -223,6 +278,8 @@ tb-geplant-punkt tb-geplant-text tb-geplant-aktion tb-thema--zu tb-thema-vorscha
 tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwuerfe   (F1 : saisie éclair, §19 ; la seule barre collante du module)
 tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
 tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
+tb-uebergabe tb-uebergabe-kopf tb-uebergabe-gruppe tb-uebergabe-gruppe-titel tb-uebergabe-notiz tb-uebergabe-titel
+tb-uebergabe-meta tb-uebergabe-hinweis tb-uebergabe-text tb-uebergabe-form tb-uebergabe-zaehler tb-uebergabe-aktion   (D4 : Übergabe, §22 ; 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

@@ -28,6 +28,8 @@
 //  lecture : DatenschutzHinweis à la place de « Wer liest meinen Bericht? » (la carte Art. 13 tant qu'elle n'est
 //  pas confirmée, puis « Datenschutzhinweis » · « Meine Daten »). Clé AUS : les lignes d'hier, mêmes octets.
 //  `onSchwaerzen` (PersonLeser, leitung, sous la clé) va au TagEditor, en lecture seulement.
+//  D4 (Übergabe) — sous la clé `tagesbericht:uebergabe` (tagesberichtUebergabeAn : module, vertretung, uebergabe), hors
+//  lecture et pour soi : UebergabeNotiz après le panneau. Clé AUS : rien n'est monté, mêmes octets.
 //  F1 (fiche TB.2 FICHE 3) — sous la clé `tagesbericht:schnell` (tagesberichtSchnellAn) et hors lecture :
 //   · onglet Tag : la lecture commence 14 jours avant la grille (von − 14 au lieu de von − 1 : même RPC, même droit,
 //     ≤ 400 jours) — le dernier rapport (le vendredi d'un lundi) et le Soll des 14 derniers jours sont là ; TagEditor
@@ -49,7 +51,8 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
+import { tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn } from "../schalter.js";
+import UebergabeNotiz from "./UebergabeNotiz.jsx";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
 
@@ -181,6 +184,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const basisId = useId();
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
+  const uebergabe = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
@@ -287,6 +291,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
         {inhalt}
       </div>
+      {/* D4 : l'Übergabe (soi seulement), APRÈS le panneau — clé AUS : rien, l'arbre d'hier aux mêmes octets */}
+      {uebergabe ? <UebergabeNotiz /> : null}
     </div>
   );
 }

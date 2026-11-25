@@ -254,7 +254,7 @@ describe("⑤ chemins, dépôt, réseau", () => {
 describe("⑥ bout à bout, sous un vrai Postgres", () => {
   it("les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables", async () => {
     const { weltAufbauen } = await import("../../../__tests__/team-t2k/_welt.js");
-    const db = await weltAufbauen();
+    const db = await weltAufbauen({ ohne: ["20261125200000_tagesbericht_vertretung.sql", "20261125320000_tagesbericht_uebergabe.sql"] });   // D1 (20261125200000, fixture sur cette branche) et D4 (20261125320000, qui exige D1) : hors du monde (D4 redéfinit l'Auskunft et la purge)
     try {
       const gf = "00000000-0000-4000-8000-0000112423f0";
       await db.query("insert into auth.users (id, email) values ($1, 'gf@tb-classeur.test')", [gf]);

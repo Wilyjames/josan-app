@@ -40,6 +40,10 @@
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
+//   · D4 (Übergabe, §22) : section.tb-uebergabe > header.tb-uebergabe-kopf > h3 ; div.tb-uebergabe-gruppe > h4.tb-uebergabe-gruppe-titel
+//     + article.tb-uebergabe-notiz > h5.tb-uebergabe-titel + p.tb-uebergabe-meta / p.tb-uebergabe-text (pre-wrap) /
+//     div.tb-uebergabe-form (label.tb-feld-label + textarea.tb-feld-text + span.tb-uebergabe-zaehler) + div.tb-uebergabe-aktion ;
+//     p.tb-uebergabe-hinweis (le rappel fixe « Bitte keinen Grund … »).
 //   · F1 (saisie éclair, §19) : div.tb-status-puecke[role=radiogroup] > button.tb-status-puck[role=radio]
 //     (--an = choisi, --zuletzt = entouré « wie zuletzt ») ; button.tb-knopf.tb-zeit-wieimmer ; section.tb-geplant-block >
 //     header.tb-geplant-kopf + ul > li.tb-geplant-punkt (p.tb-geplant-text + div.tb-geplant-aktion) ; article.tb-thema--zu
@@ -512,6 +516,28 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 @media(max-width:640px){
   .tb-lernen-vorschlag{padding:var(--sp-3)}
   .tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
+/* — 22 · Übergabe (D4, clé tagesbericht:uebergabe) : la note de passation — « Für dich », « Meine Übergaben », « Übergaben (Leitung) » (posée après 21, AVANT 19 et 17 ; 17 reste la dernière) — */
+.tb-uebergabe{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;margin-top:var(--sp-4);padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-uebergabe-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-uebergabe-gruppe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);overflow-wrap:break-word}
+.tb-uebergabe-notiz{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+[data-theme=dark] .tb-uebergabe-notiz{border-color:var(--linie)}
+.tb-uebergabe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-uebergabe-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-uebergabe-hinweis{margin:0;font-size:var(--fs-sm);font-weight:600;line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-uebergabe-text{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
+.tb-uebergabe-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-uebergabe-form .tb-feld-text{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.tb-uebergabe-zaehler{align-self:flex-end;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body)}
+.tb-uebergabe-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-uebergabe-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+@media(max-width:640px){
+  .tb-uebergabe{padding:var(--sp-3)}
+  .tb-uebergabe-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
 /* — 19 · La saisie éclair (F1, fiche TB.2 FICHE 3, clé tagesbericht:schnell) : puces de statut, « Wie immer », le Geplant du dernier rapport, tâches repliées, la barre collante, le 40001 en deux colonnes, les entwürfe (posée AVANT 17, que A12 garde la dernière) — */
