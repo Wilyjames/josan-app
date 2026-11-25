@@ -35,6 +35,8 @@
 //   · en tête : « Nicht gesendete Entwürfe auf diesem Gerät: {TT.MM.} öffnen » (entwuerfeListe du profil du rapport,
 //     jamais un autre profil ; le jour ouvert n'y est pas) — ouvrir = le jour ; l'envoi suit la reprise d'hier.
 //  Clé AUS : les lignes d'hier, mêmes octets (lecture von − 1 comprise).
+//  G1 (Auftrag) — sous la clé `tagesbericht:auftrag` (tagesberichtAuftragAn), onglet Tag, hors lecture : le bloc
+//  « Aufträge » (AuftraegeBlock) au-dessus du TagEditor. Clé AUS : rien n'est monté, l'écran d'hier.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -49,7 +51,8 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
+import AuftraegeBlock from "./AuftraegeBlock.jsx";
+import { tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
 
@@ -234,6 +237,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
       {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
       {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+  // G1 : les Aufträge du jour, sous la clé seulement (AUS : `inhalt` d'hier, le même élément)
+  if (ansicht === "tag" && !nurLesen && bericht && !fehler && tagesberichtAuftragAn())
+    inhalt = <><AuftraegeBlock key={datum} datum={datum} heute={heute} />{inhalt}</>;
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
   const entwuerfe = schnell && bericht && bericht.profil_id

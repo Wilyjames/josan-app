@@ -7,6 +7,8 @@
 //    · Lesen    — <PersonLeser/> (ici) → <MeinTagesbericht nurLesen/> (A5) ;
 //    · Stamm    — <StammEditor/> (A8) ;
 //    · Stand    — <ErfassungsStand/> (A12, lot 5), SEULEMENT sous la clé tagesbericht:erinnerung = "an" ;
+//    · Aufträge — <AuftraegeLeitung/> (G1), SEULEMENT sous la clé tagesbericht:auftrag = "an" (clé AUS : les
+//      listes d'onglets d'hier, les mêmes objets) ; avant « Vorschläge » ;
 //    · Vorschläge — <LernVorschlaege/> (G3, Lernen), SEULEMENT sous la clé tagesbericht:lernen = "an" (en dernier).
 //  Ouvrir une personne (cockpit, calendrier) bascule sur Lesen, à la
 //  bonne date. Les noms viennent de la liste des comptes existante
@@ -27,12 +29,13 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { LEITSATZ } from "../konstanten.js";
 import { useTeam } from "../hooks.js";
-import { tagesberichtErinnerungAn, tagesberichtLernenAn } from "../schalter.js";
+import { tagesberichtAuftragAn, tagesberichtErinnerungAn, tagesberichtLernenAn } from "../schalter.js";
 import TeamCockpit from "./TeamCockpit.jsx";
 import StammEditor from "./StammEditor.jsx";
 import TeamKalender from "./TeamKalender.jsx";
 import PersonLeser from "./PersonLeser.jsx";
 import ErfassungsStand from "./ErfassungsStand.jsx";
+import AuftraegeLeitung from "./AuftraegeLeitung.jsx";
 import LernVorschlaege from "./LernVorschlaege.jsx";
 
 const REITER = Object.freeze([
@@ -65,6 +68,18 @@ const REITER_MIT_STAND_LERNEN = Object.freeze([...REITER_MIT_STAND, LERNEN_REITE
 const TB_BEREICHE_MIT_LERNEN = Object.freeze([...TB_BEREICHE, LERNEN_BEREICH]);
 const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LERNEN_BEREICH]);
 const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
+// G1 : l'onglet « Aufträge » — SEULEMENT sous read_from["tagesbericht:auftrag"] = "an" (et la clé du module),
+//  avant « Vorschläge » (G3 reste le dernier). Clé AUS : les listes ci-dessus, les mêmes objets, rien d'ajouté.
+const AUFTRAG_REITER = Object.freeze({ key: "auftraege", label: "Aufträge" });
+const AUFTRAG_BEREICH = Object.freeze({ id: "auftraege", icon: "liste", titel: "Aufträge", unter: "Aufträge an Funktionen: senden und verfolgen.", segs: ["auftraege"] });
+const vorLernen = (liste, neu, lernen) => Object.freeze(liste[liste.length - 1] === lernen
+  ? [...liste.slice(0, -1), neu, lernen] : [...liste, neu]);
+const MIT_AUFTRAG = new Map([
+  ...[REITER, REITER_MIT_STAND, REITER_MIT_LERNEN, REITER_MIT_STAND_LERNEN].map((l) => [l, vorLernen(l, AUFTRAG_REITER, LERNEN_REITER)]),
+  ...[TB_BEREICHE, TB_BEREICHE_MIT_STAND, TB_BEREICHE_MIT_LERNEN, TB_BEREICHE_MIT_STAND_LERNEN].map((l) => [l, vorLernen(l, AUFTRAG_BEREICH, LERNEN_BEREICH)]),
+]);
+const auftragAn = () => { try { return tagesberichtAuftragAn() === true; } catch { return false; } };
+const mitAuftrag = (liste, an) => (an ? MIT_AUFTRAG.get(liste) || liste : liste);
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -130,8 +145,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
   const mitLernen = lernenAn();
-  const reiterListe = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
-  const bereiche = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
+  const auftraegeAn = auftragAn();
+  const reiterListe = mitAuftrag(mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER), auftraegeAn);
+  const bereiche = mitAuftrag(mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), auftraegeAn);
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -189,7 +205,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "auftraege" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -217,6 +233,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         )}
         {reiter === "stamm" && <StammEditor namen={namen} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
+        {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
       </div>
     </div>
