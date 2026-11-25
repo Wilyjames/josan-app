@@ -47,9 +47,12 @@
 //    · auftragAbteilungSetzen({ funktion, rolle })  → { funktion_id, rolle } (leitung)
 //    · auftragAnlegen({ id, funktion, frist })        → Auftrag (leitung ; porte e18_01 non scharf → 42501)
 //    · auftraegeLesen({ datum })                      → { datum, quittung_stunden, auftraege, abteilungen? }
-//    · auftragUebernehmen({ id })                     → Auftrag (40001 « Schon übernommen » tel quel)
+//    · auftragUebernehmen({ id })                     → Auftrag (PT409 « Schon übernommen » → code KONFLIKT_CODE)
 //    · auftragAuskunft()                              → { quittungen } (Art. 15, toujours soi)
 //  DÉMO : aucune requête ; la lecture rend une liste vide, une écriture un refus lisible (auftragDemo.js).
+//  Conflit : le serveur G1 lève PT409 (HTTP 409, jamais rejoué ; règle 20261021225500). Mappage LOCAL à G1
+//  (`aufrufG1`) : PT409 → KONFLIKT_CODE avec le message du serveur — FIX6 (20261125120000) le fait pour tout le
+//  module dans fehlerAus ; une fois intégré, ce mappage local devient redondant, sans effet contraire.
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -105,6 +108,17 @@ async function aufruf(generisch, rufen) {
   const { data, error } = res || {};
   if (error) return fehlerAus(error, generisch);
   return data;
+}
+
+/** G1 : PT409 (conflit, HTTP 409) → KONFLIKT_CODE, le message du serveur gardé (« Schon übernommen »). */
+export const G1_KONFLIKT_SERVER = "PT409";
+function aufrufG1(generisch, rufen) {
+  return aufruf(generisch, async (supabase) => {
+    const res = await rufen(supabase);
+    const e = res && res.error;
+    if (e && String(e.code) === G1_KONFLIKT_SERVER) return { ...res, error: { ...e, code: KONFLIKT_CODE } };
+    return res;
+  });
 }
 
 /** Démo : la panne simulée (demo.js, `demoStoerung`) rendue comme le serveur la rendrait, ou null. */
@@ -237,30 +251,30 @@ export const tagesberichtRepository = Object.freeze({
   auftragAbteilungSetzen({ funktion, rolle = null } = {}) {
     const args = { p_funktion: funktion == null ? null : String(funktion), p_rolle: rolle == null || rolle === "" ? null : String(rolle) };
     if (demoAktiv()) return demo(() => demoAuftrag().abteilungSetzen(args), { schreibt: true });
-    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_abteilung_setzen", args));
+    return aufrufG1(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_abteilung_setzen", args));
   },
   /** G1 · un Auftrag naît au serveur (leitung) ; le todo du même id s'écrit ensuite. → Auftrag */
   auftragAnlegen({ id, funktion, frist } = {}) {
     const args = { p_id: id == null ? null : String(id), p_funktion: funktion == null ? null : String(funktion), p_frist: frist || null };
     if (demoAktiv()) return demo(() => demoAuftrag().anlegen(args), { schreibt: true });
-    return aufruf(AUFTRAG_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_anlegen", args));
+    return aufrufG1(AUFTRAG_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_anlegen", args));
   },
   /** G1 · les Aufträge d'un jour (datum null = aujourd'hui) : la leitung tout, un bureau ce qu'il porte. */
   auftraegeLesen({ datum = null } = {}) {
     const args = { p_datum: datum || null };
     if (demoAktiv()) return demo(() => demoAuftrag().lesen(args));
-    return aufruf(AUFTRAEGE_NICHT, (supabase) => supabase.rpc("tagesbericht_auftraege_lesen", args));
+    return aufrufG1(AUFTRAEGE_NICHT, (supabase) => supabase.rpc("tagesbericht_auftraege_lesen", args));
   },
   /** G1 · « Übernehmen » : la quittance (une seule par Auftrag). → Auftrag */
   auftragUebernehmen({ id } = {}) {
     const args = { p_id: id == null ? null : String(id) };
     if (demoAktiv()) return demo(() => demoAuftrag().uebernehmen(args), { schreibt: true });
-    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_uebernehmen", args));
+    return aufrufG1(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_uebernehmen", args));
   },
   /** G1 · Art. 15 : ses propres quittances. → { quittungen } */
   auftragAuskunft() {
     if (demoAktiv()) return demo(() => demoAuftrag().auskunft());
-    return aufruf(AUSKUNFT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_auskunft", {}));
+    return aufrufG1(AUSKUNFT_NICHT, (supabase) => supabase.rpc("tagesbericht_auftrag_auskunft", {}));
   },
 });
 

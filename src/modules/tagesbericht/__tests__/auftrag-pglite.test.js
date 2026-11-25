@@ -17,7 +17,7 @@
 //   ⑤ règle ohne Quittung : après 4 h sans quittance, les remplaçants le voient (als vertretung, aucun grund)
 //   ⑥ règle vertretung_aktiv : titulaire absent → le remplaçant le voit tout de suite ; jamais le statut
 //   ⑦ Übernehmen : refus · non visible → 42501 ; titulaire → art haupt ; rejeu = même ligne ; refus · un autre →
-//     40001 « Schon übernommen » ; quittancé par un autre, le remplaçant ne le voit plus ; remplaçant (ohne
+//     PT409 « Schon übernommen » (jamais 40001, règle 20261021225500) ; quittancé par un autre, le remplaçant ne le voit plus ; remplaçant (ohne
 //     Quittung) → art vertretung ; deux remplaçants à la fois : un seul passe ; refus · Auftrag inconnu → 22023
 //   ⑧ Auskunft : soi seul, aucun paramètre de profil
 //   ⑨ aucune ligne neuve dans event_log ni app_state (le magasin des todos n'est jamais écrit par le serveur)
@@ -279,7 +279,7 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(ids(await lesen("vert1"))).toEqual([A.erst]);
   });
 
-  it("⑦ Übernehmen : refus · non visible → 42501 ; titulaire → haupt ; rejeu ; refus · un autre → 40001 ; le remplaçant ne le voit plus ; refus · Auftrag inconnu → 22023", async () => {
+  it("⑦ Übernehmen : refus · non visible → 42501 ; titulaire → haupt ; rejeu ; « Schon übernommen » → PT409 ; le remplaçant ne le voit plus ; refus · Auftrag inconnu → 22023", async () => {
     await schalter(AN);
     const vorher = await stand();
     expect(await code(uebernehmen("vert1", A.zwei)), "refus · frais, titulaire présent").toBe("42501");
@@ -294,21 +294,23 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(r.empfang).not.toHaveProperty("grund");
     expect(await uebernehmen("haupt", A.erst), "rejeu").toEqual(r);
     expect((await eins("select count(*)::int n from public.tagesbericht_auftrag_empfang")).n).toBe(1);
-    expect(await code(uebernehmen("vert1", A.erst)), "refus · déjà quittancé").toBe("40001");
+    const sp = await uebernehmen("vert1", A.erst).then(() => null, (e) => e);
+    expect(sp && sp.code, "Schon übernommen → PT409").toBe("PT409");
+    expect(sp.message).toBe("Schon übernommen");
     expect(ids(await lesen("vert1")), "quittancé par un autre : le remplaçant ne le voit plus").toEqual([]);
     const g = (await lesen("gf")).auftraege.find((a) => a.id === A.erst);
     expect(g.empfang).toMatchObject({ art: "haupt", grund: "haupt", datum: HEUTE, profil_id: K.haupt.sub });
     expect(g.ohne_quittung).toBe(false);
   });
 
-  it("⑦ un remplaçant quittance après 4 h (art vertretung) ; deux remplaçants à la fois : un seul passe, l'autre 40001", async () => {
+  it("⑦ un remplaçant quittance après 4 h (art vertretung) ; deux remplaçants à la fois : un seul passe, l'autre PT409", async () => {
     await schalter(AN);
     await anlegen("gf", A.drei, "tank", frist(30));
     await altern(A.drei, 6);
     // PGlite : une seule connexion, les deux gestes passent l'un après l'autre (l'index unique tranche aussi en vrai)
     const a = await code(uebernehmen("vert1", A.drei));
     const b = await code(uebernehmen("vert2", A.drei));
-    expect([a, b]).toEqual(["ok", "40001"]);
+    expect([a, b]).toEqual(["ok", "PT409"]);
     const sieger = "vert1";
     const r = (await lesen(sieger)).auftraege.find((x) => x.id === A.drei);
     expect(r).toMatchObject({ als: "vertretung", empfang: { art: "vertretung", von_mir: true } });
@@ -380,6 +382,30 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(nu, "STUB D : jamais tagesbericht_traeger_am (D1 la pose)").not.toMatch(/tagesbericht_traeger_am/);
     expect(nu, "la porte e18_01 n'est jamais armée ici").not.toMatch(/app_state_c15_schalter|scharf\s*=/);
     expect(roh).toContain("STUB D");
+  });
+
+  it("⑦bis aucune fonction de 20261125260000 ne contient 40001 (texte + prosrc) ; TÉMOIN · la mutation 40001 est vue rouge", async () => {
+    const roh = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    const hat40001 = (t) => /40001/.test(t);
+    expect(hat40001(roh), "texte de la migration (commentaires compris)").toBe(false);
+    expect(roh.match(/errcode = 'PT409'/g), "les trois conflits en PT409").toHaveLength(3);
+    const namen = [...RPC, ...HELFER].map((f) => f.split("(")[0]);
+    const src = async () => q(`select p.proname n, p.prosrc s from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
+      where ns.nspname = 'public' and p.proname = any($1::text[])`, [namen]);
+    const vorher = await src();
+    expect(vorher.map((x) => x.n).sort()).toEqual([...new Set(namen)].sort());
+    expect(vorher.filter((x) => hat40001(x.s)).map((x) => x.n), "prosrc").toEqual([]);
+    // mutation : la même migration avec 40001 à la place de PT409 → le détecteur la voit, et le refus redevient 40001
+    const mutant = roh.replace(/'PT409'/g, "'40001'");
+    expect(hat40001(mutant), "TÉMOIN texte").toBe(true);
+    await db.exec(ohneSupabaseExtension(mutant));
+    expect((await src()).filter((x) => hat40001(x.s)).map((x) => x.n).sort(), "TÉMOIN prosrc")
+      .toEqual(["tagesbericht_auftrag_anlegen", "tagesbericht_auftrag_uebernehmen"]);
+    await schalter(AN);
+    expect(await code(uebernehmen("vert1", A.erst)), "TÉMOIN : la mutation rend 40001 (rouge)").toBe("40001");
+    await spielen(db, MIG);   // la vraie migration revient
+    expect((await src()).filter((x) => hat40001(x.s))).toEqual([]);
+    expect(await code(uebernehmen("vert1", A.erst))).toBe("PT409");
   });
 
   it("⑪ le délai de quittance du serveur = QUITTUNG_STUNDEN du client (auftrag.js)", async () => {

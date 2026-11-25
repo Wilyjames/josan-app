@@ -34,13 +34,13 @@ Konzept TB.2 v7 §4 „G · Commandement“ (Achse T6 §2.1–2.2): die Geschäf
 
 - **Leitung** (`sonder.vollzugriff`, bestehendes Recht — GF, Administrator): Reiter „Aufträge“ — Funktion, Abteilung der Funktion (einmal gesetzt, gemerkt), Titel, Frist (Tag + Uhrzeit, Pflicht), Beschreibung; „Heute: der Titular / die Vertretung / nicht besetzt“ (nie ein Abwesenheitsgrund); Kachel **je Funktion** (offen, ohne Quittung, überfällig, übernommen — nie je Person); Liste mit Empfang (Rolle und Datum).
 - **Büro**: im Tag von „Mein Tagesbericht“ der Block „Aufträge“ — nur Aufträge an die eigenen Funktionen: Titular immer; Vertretung, wenn alle Titulare an dem Tag abwesend sind (urlaub/krank/frei, wie Stufe A, ohne Grund), oder 4 h nach dem Senden ohne Quittung; Label „Vertretung“. „Übernehmen“ (nur heute) = Quittung, danach Träger + „in Bearbeitung“ in der Aufgabe. „Erledigt melden“, Prüfen, Unzureichend, Zurückziehen: im bestehenden Aufgaben-Zyklus (Meine Aufgaben / Koordination).
-- Abgelehnt (benannt): Funktion unbekannt / archiviert; ohne Abteilung; ohne Frist; Frist in der Vergangenheit; Frist > 1 Jahr; Funktion heute nicht besetzt; Auftrag-ID schon vergeben (`22023`); Büro gibt Auftrag (`42501`); nicht sichtbar für den Übernehmenden (`42501`); schon übernommen (`40001`).
+- Abgelehnt (benannt): Funktion unbekannt / archiviert; ohne Abteilung; ohne Frist; Frist in der Vergangenheit; Frist > 1 Jahr; Funktion heute nicht besetzt; Auftrag-ID schon vergeben (`22023`); Büro gibt Auftrag (`42501`); nicht sichtbar für den Übernehmenden (`42501`); schon übernommen (`PT409`, HTTP 409, nie wiederholt — Hausregel 20261021225500; der Client zeigt ihn als Konflikt).
 - **Lohn: kein Bezug.** Keine Tabelle, keine Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund oder Stundenzettel wird gelesen oder geschrieben.
 - **Kein neues Recht**, kein Eintrag in `role_permissions`; keine Zeile in `event_log` oder `app_state` durch den Server (die Aufgabe schreibt der Client über die bestehende Pforte, mit ihrem bestehenden Verlauf und ihrer bestehenden Glocke `dispo:<Abteilung>`).
 
 ## Beweise
 
-- `src/modules/tagesbericht/__tests__/auftrag-pglite.test.js` — ⓪ ohne Migration 42883 / ohne Schlüssel 42501; ① anon, Mitarbeiter, inaktiv 42501; ② Abteilung; ③ e18_01 nicht scharf 42501, benannte Ablehnungen 22023, Entstehen, Wiederholung; ④ Lesen (Leitung, Titular, Vertretung nicht vor 4 h, Fremde nichts, Datum außerhalb 22023); ⑤ ohne Quittung; ⑥ vertretung_aktiv ohne Status; ⑦ Übernehmen (42501, haupt, Wiederholung, 40001, Vertretung); ⑧ Auskunft; ⑨ `event_log` / `app_state` unverändert; ⑩ Tabellen und interne Funktionen direkt 42501, EXECUTE, RLS, Text der Migration; ⑪ 4 h = `QUITTUNG_STUNDEN`; ⑫ Hin / Rück / Wieder-hin.
+- `src/modules/tagesbericht/__tests__/auftrag-pglite.test.js` — ⓪ ohne Migration 42883 / ohne Schlüssel 42501; ① anon, Mitarbeiter, inaktiv 42501; ② Abteilung; ③ e18_01 nicht scharf 42501, benannte Ablehnungen 22023, Entstehen, Wiederholung; ④ Lesen (Leitung, Titular, Vertretung nicht vor 4 h, Fremde nichts, Datum außerhalb 22023); ⑤ ohne Quittung; ⑥ vertretung_aktiv ohne Status; ⑦ Übernehmen (42501, haupt, Wiederholung, „Schon übernommen“ → PT409, Vertretung), ⑦bis keine Funktion von 20261125260000 enthält 40001 (Text + prosrc, Mutation rot); ⑧ Auskunft; ⑨ `event_log` / `app_state` unverändert; ⑩ Tabellen und interne Funktionen direkt 42501, EXECUTE, RLS, Text der Migration; ⑪ 4 h = `QUITTUNG_STUNDEN`; ⑫ Hin / Rück / Wieder-hin.
 - `auftrag.test.js` (Regeln, STUB D, Geste in zwei Schritten), `auftrag-ansichten.test.jsx` (AUS = gleiche Bytes), `auftrag-bloecke.test.jsx` (Verhalten der Bildschirme), `styles.test.js` ⑨ (§19, 44 px, 4,5:1 hell und dunkel).
 
 ## Vor dem Einschalten (M8, in dieser Reihenfolge)
@@ -58,7 +58,7 @@ update public.app_config set value = value || '{"tagesbericht:auftrag":"an"}'::j
 ```
 
 7. Sonde (`docs/schalter/sonde-etat-cible.sql`) und `ETAT-CIBLE.json` im selben Zug auf `"an"`.
-8. Beobachtung: PostgREST `tagesbericht_auftrag_*`, `tagesbericht_auftraege_lesen`: 200 gut; 42501 Recht / AUS / e18_01; 22023 Eingabe; 40001 schon übernommen.
+8. Beobachtung: PostgREST `tagesbericht_auftrag_*`, `tagesbericht_auftraege_lesen`: 200 gut; 42501 Recht / AUS / e18_01; 22023 Eingabe; 409 (PT409) schon übernommen.
 
 ## Rückweg — Wert `"aus"`, nie ein Löschen
 
