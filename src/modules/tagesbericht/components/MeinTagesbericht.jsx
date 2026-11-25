@@ -27,6 +27,8 @@
 //  A+2 (fiche TB.2 FICHE 2) — sous la clé `tagesbericht:datenschutz` (tagesberichtDatenschutzAn) et hors
 //  lecture : DatenschutzHinweis à la place de « Wer liest meinen Bericht? » (la carte Art. 13 tant qu'elle n'est
 //  pas confirmée, puis « Datenschutzhinweis » · « Meine Daten »). Clé AUS : les lignes d'hier, mêmes octets.
+//  A+2b r2 : par DatenschutzTor — tant que les six Angaben Art. 13 ne sont pas complètes, la case d'hier reste (`frage`),
+//  au bit près comme clé AUS.
 //  `onSchwaerzen` (PersonLeser, leitung, sous la clé) va au TagEditor, en lecture seulement.
 //  D4 (Übergabe) — sous la clé `tagesbericht:uebergabe` (tagesberichtUebergabeAn : module, vertretung, uebergabe), hors
 //  lecture et pour soi : UebergabeNotiz après le panneau. Clé AUS : rien n'est monté, mêmes octets.
@@ -57,7 +59,7 @@ import PeriodenNavi from "./PeriodenNavi.jsx";
 import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
-import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
+import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
 import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import WochenVorrat from "./WochenVorrat.jsx";
 import AuftraegeBlock from "./AuftraegeBlock.jsx";
@@ -305,14 +307,19 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       ))}
     </div>
   ) : null;
-  // la case du Hinweis : rien en lecture d'autrui ; la carte Art. 13 sous la clé ; sinon la question d'hier
-  const hinweisTeil = nurLesen ? null : datenschutzAn ? <DatenschutzHinweis /> : <>
-    <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
-      aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
-      {tt(DATENSCHUTZ_FRAGE)}
-    </button>
-    {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
-  </>;
+  // la case d'hier « Wer liest meinen Bericht? » : clé AUS, ou (A+2b r2) clé AN tant que les Angaben ne sont pas complètes
+  const frage = nurLesen ? null : (
+    <>
+      <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
+        aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
+        {tt(DATENSCHUTZ_FRAGE)}
+      </button>
+      {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
+    </>
+  );
+  // la case du Hinweis (FIX8 + A+2b) : rien en lecture d'autrui ; sous la clé, DatenschutzTor (la carte Art. 13 si les
+  // Angaben sont complètes, sinon la question d'hier) ; clé AUS : la question d'hier, le même fragment
+  const hinweisTeil = nurLesen ? null : datenschutzAn ? <DatenschutzTor alt={frage} /> : frage;
   // la case entière (FIX8) : le bandeau des brouillons (F1) puis le Hinweis ; G2 y ajoute « Meine Ablauf-Schritte »
   const hinweisFach = entwuerfe.length ? <>{entwuerfeBand}{hinweisTeil}</> : hinweisTeil;
 

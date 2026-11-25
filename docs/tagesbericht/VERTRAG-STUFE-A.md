@@ -112,7 +112,8 @@ Mitarbeiter, compte inactif → 42501. Aucun droit neuf. Toutes `SECURITY DEFINE
 | `tagesbericht_aufbewahrung_purgen` (A+1b) | `p_stichtag date\|null` (01.01.2026 … aujourd'hui), `p_ausfuehren bool` (défaut false = à blanc, sans clé ni verrou ; true = réel, clé PROPRE `read_from["tagesbericht:aufbewahrung_loeschen"] = "an"`, fiche `docs/schalter/tagesbericht-aufbewahrung-loeschen.md` — PAS `tagesbericht:datenschutz`) | **`service_role` seul** — aucun appel client, aucun écran | `Loeschlauf` |
 
 Internes (EXECUTE `service_role` seul, jamais du client) : `tagesbericht_datenschutz_an()`, `tagesbericht_hinweis_fassung()`
-(= 1 = `HINWEIS_FASSUNG` de `konstanten.js`), `tagesbericht_datenschutz_konto()`.
+(= 1 = `HINWEIS_FASSUNG` de `konstanten.js` ; depuis A+2b, §2 quinquies : la `fassung` des Angaben, 1 sans ligne),
+`tagesbericht_datenschutz_konto()`.
 
 Refus de `tagesbericht_text_schwaerzen`, dans cet ordre :
 `42501` clé / compte, ou un bureau sur le profil d'un autre (« Keine Berechtigung — nur den eigenen Tagesbericht ») ·
@@ -621,6 +622,96 @@ AVANT `tagesbericht_fenster` (clé étrangère sans ON DELETE) ; `Loeschlauf` po
 remet les corps d'A+3 à l'octet.
 Écran : `UebergabeNotiz` (§28), monté par « Mein Tagesbericht » sous les trois clés, soi seulement.
 
+### 2 duodecies. Les Angaben du Datenschutzhinweis (A+2b, `20261125330000` — décision du propriétaire 24.11 / 25.11)
+
+La Geschäftsführung remplit les trous du texte Art. 13 (`HINWEIS_TEXT`) DANS L'APP ; `tagesbericht:datenschutz` ne passe
+« an » qu'ensuite (fiche `docs/schalter/tagesbericht-datenschutz.md`, « Die Angaben füllt die Geschäftsführung »).
+Clé : `read_from["tagesbericht:modul"] = "an"` SEULE (par `tagesbericht_konto()`) — PAS `tagesbericht:datenschutz` ; module
+absent = 42501. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`, EXECUTE `authenticated` et `service_role`
+(jamais `anon`) ; les appels aux fonctions du module passent par une garde `to_regprocedure`.
+
+| RPC | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_hinweis_angaben_lesen` | — | tout compte du module (leitung, bureau) | `Angaben` |
+| `tagesbericht_hinweis_angaben_schreiben` | `p_felder jsonb` (objet ; une clé absente garde sa valeur ; `""` / blancs = null), `p_version int` (la version LUE ; null = 0 = rien encore) | **leitung** (`sonder.vollzugriff`) ; bureau, Teamleiter → 42501 | `Angaben` |
+
+```
+Angaben = { felder:{ verantwortlich, kontakt, auftragsverarbeiter, rechtsgrundlagen, freigabe:text|null,   // une ligne chacun
+                     freigabe_am:"YYYY-MM-DD"|null },
+            version:int,            // 0 = aucune ligne
+            fassung:int,            // = tagesbericht_hinweis_fassung() ; sans ligne 1 (= HINWEIS_FASSUNG, défaut)
+            vollstaendig:bool,      // les six remplis
+            geaendert_am:iso|null } // JAMAIS korrekturen, jamais un uuid
+```
+
+Refus de `…_schreiben`, dans cet ordre : `42501` (module, compte, pas la leitung : « Keine Berechtigung — die Angaben des
+Datenschutzhinweises füllt die Geschäftsführung ») · `22023` « Eingabe ungültig — die Angaben als Objekt », « Unbekanntes
+Feld: … », « <Feld>: Text erwartet », « <Feld>: nur eine Zeile, ohne Zeilenumbruch », « <Feld>: höchstens N Zeichen »
+(300 / 200 / 500 / 300 / 200), « Datum der Unterschrift ungültig — als JJJJ-MM-TT », « Datum der Unterschrift: frühestens
+01.01.2026, spätestens heute » · `PT409` « Ein anderes Gerät war schneller — bitte neu laden » (HTTP 409, jamais rejoué ;
+le client le lit comme `KONFLIKT_CODE` → « Neu laden »). Un rejeu IDENTIQUE rend `Angaben` tel quel, sans écrire, quelle
+que soit `p_version`. Une modification d'un texte DÉJÀ complet → `fassung + 1` (chacun reconfirme : `Hinweis.aktuell`
+suit) ; tant qu'il n'était pas complet, `fassung` ne bouge pas. L'ancienne valeur de chaque champ changé reste dans
+`korrekturen` (`{ feld, vorher, am, version, durch:"leitung" }`, côté serveur seulement). Aucune écriture dans
+`event_log` ni `app_state`. Table `tagesbericht_hinweis_angaben` : une ligne (id = 1), RLS sans policy, classe `betrieb`,
+jamais de DELETE. Interne (service_role seul) : `tagesbericht_hinweis_angaben_json()`.
+
+Client : `tagesberichtRepository.hinweisAngabenLesen()` / `.hinweisAngabenSchreiben({ felder, version })`, hook
+`useHinweisAngaben({ an })` ; `hinweisAngaben.js` (pur : champs, mêmes refus, `hinweisTextMit` — tout vide = `HINWEIS_TEXT`
+octet pour octet, un champ vide garde son trou) ; `DatenschutzHinweis` montre les valeurs et confirme la Fassung du SERVEUR ;
+l'éditeur `HinweisAngaben.jsx` (onglet Stamm de « Tagesberichte · Team », §29 des styles).
+
+Ce que A+2b change au §2 ter (sans en réécrire la table) : `tagesbericht_hinweis_bestaetigen(p_fassung)` attend la Fassung
+du SERVEUR (`Hinweis.aktuell` = `Angaben.fassung`), plus la constante ; `HINWEIS_FASSUNG` (= 1) n'est que le défaut sans
+ligne. Le client confirme `max(Hinweis.aktuell, Angaben.fassung)` (`fassungVon` de `DatenschutzHinweis.jsx`) et attend la
+lecture des Angaben avant « Verstanden ». Concurrence : la ligne est verrouillée (`FOR UPDATE`) ; la toute première
+écriture (aucune ligne à verrouiller) est gardée par `ON CONFLICT … WHERE version = la version lue` — deux premiers
+enregistrements simultanés : le second → `PT409`.
+
+**r2 (verdict k97p de M3, tranché par TB.2) :**
+
+1. **Garde « Angaben vollständig ».** Tant que les six Angaben ne sont pas complètes (`Angaben.vollstaendig` ≠ `true`,
+   ou Angaben pas encore lues / illisibles), la carte Datenschutzhinweis NE S'AFFICHE PAS, même clé
+   `tagesbericht:datenschutz` AN : `MeinTagesbericht` monte `DatenschutzTor` (`DatenschutzHinweis.jsx`), qui rend
+   l'ancienne case « Wer liest meinen Bericht? » telle quelle — au bit près comme clé AUS (empreintes de
+   `datenschutz-hinweis.test.jsx` ③) — et ne lit pas le Hinweis. Le serveur refuse aussi « Verstanden » d'un texte
+   incomplet : `22023` « Der Datenschutzhinweis ist noch nicht vollständig ». Fiche : « Clé tagesbericht:datenschutz :
+   à allumer seulement après Art. 13 vollständig. »
+2. **Qui écrit.** La leitung (`sonder.vollzugriff`, droit EXISTANT) : la GF ET l'Administration, même règle que le Stamm
+   (acté). « Unterschrift der Geschäftsführung » reste la responsabilité de la GF : l'écran l'affiche en clair sous le
+   champ (`ANGABEN_UNTERSCHRIFT_GF` : « Unterschreiben muss die Geschäftsführung selbst — auch wenn die Administration die
+   Angaben speichert. », relié par `aria-describedby`).
+3. **Version du texte.** La Fassung EFFECTIVE est le couple (`fassung` en base, version du texte dans le code =
+   `HINWEIS_TEXT_FASSUNG` de `konstanten.js` = `tagesbericht_hinweis_textfassung()`, interne, service_role seul ; banc
+   d'égalité). Une hausse de l'un OU de l'autre fait revenir la carte chez chacun. Côté serveur (20261125330000 ⑤) :
+
+   | RPC | Paramètres | Rend |
+   |---|---|---|
+   | `tagesbericht_hinweis_lesen` (recréée) | — | `Hinweis = { aktuell, text_aktuell, fassung, text, am, vollstaendig }` |
+   | `tagesbericht_hinweis_bestaetigen` (NEUVE) | `p_fassung int`, `p_textfassung int` — le couple, stocké (`tagesbericht_personen.hinweis_fassung`, `.hinweis_textfassung`) | `Hinweis` |
+   | `tagesbericht_hinweis_bestaetigen` (recréée) | `p_fassung int` — l'appel d'avant A+2b (texte à trous, sans les Angaben) : r3, ne confirme RIEN — 42501 (clé, compte) sinon toujours `22023` « Veraltete Fassung – bitte die Seite neu laden. » | — |
+
+   Refus de « Verstanden », dans cet ordre : `42501` (clé, compte) · `22023` « Der Datenschutzhinweis ist noch nicht
+   vollständig » · `22023` « Veraltete Fassung des Datenschutzhinweises — bitte neu laden » (l'une OU l'autre ≠ la
+   courante). Rejeu du même couple : la première date reste. La carte est due si `fassung` ou `text` manque, ou si
+   `fassung < aktuell` ou `text < max(text_aktuell, HINWEIS_TEXT_FASSUNG)` (`faelligFuer`) ; « Verstanden » envoie
+   `(angaben.fassung, HINWEIS_TEXT_FASSUNG)` — r3 : la Fassung du texte RÉELLEMENT affiché (les Angaben lues), jamais
+   le max avec `aktuell` ; la carte affiche « Fassung <fassung>.<texte> ». « Verstanden » désactivé dit son motif en
+   texte visible sous le bouton (envoi en cours, Angaben en lecture, Angaben illisibles).
+   Une confirmation d'avant r2 (`text` null) ne vaut plus : la carte revient. **Une mention ajoutée au texte par un lot
+   à venir (décision G2 n° 6) monte la version du code** : dans le même lot, `HINWEIS_TEXT_FASSUNG` + 1 ET une migration
+   qui recrée `tagesbericht_hinweis_textfassung()` à la même valeur ; r3 (k97p A3) : **client d'abord, puis la migration du
+   texte**, aussitôt après (fiche datenschutz, « Reihenfolge ») — aucun code pour la fenêtre. Bancs :
+   `hinweis-angaben-pglite.test.js` ⑧ (texte incomplet → 22023) et ⑧bis (le couple : texte seul, fassung seule, appel
+   d'avant r2, confirmation d'avant r2), `datenschutz-hinweis.test.jsx` ③, `repository.test.js` ⑥.
+
+Invariant : clé `tagesbericht:datenschutz` AUS, compte non leitung → `MeinTagesbericht` rend les octets d'hier (empreintes
+de `datenschutz-hinweis.test.jsx` ①, inchangées) et ne lit pas les Angaben ; « Tagesberichte · Team » (seul lieu de
+l'éditeur) reste réservé à la leitung (`tagesberichtMenue`, `istLeitung`). Clé `tagesbericht:modul` AUS : l'éditeur rend
+`null`, aucune lecture. Rollback : `supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql` (la table
+reste, avec ses valeurs ; r2 : la colonne `hinweis_textfassung` aussi ; Hinweis et `bestaetigen(int)` reprennent leur corps de 20261125100000). Fiche : `docs/schalter/tagesbericht-datenschutz.md`. Bancs : `hinweis-angaben-pglite.test.js`
+(⓪–⑪, ②bis la course), `hinweis-angaben.test.jsx`, `datenschutz-hinweis.test.jsx` ①, `styles.test.js` (§29).
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -695,6 +786,8 @@ tb-zg tb-zg-inhalt tb-zg-liste tb-zg-karte tb-zg-karte--zu tb-zg-kopf tb-zg-stat
 tb-zg-aktionen tb-zg-person tb-zg-meta                           (E4 : Zielgespräch, §2 decies, §23 après la §21, avant la §19 et la §17)
 tb-uebergabe tb-uebergabe-kopf tb-uebergabe-gruppe tb-uebergabe-gruppe-titel tb-uebergabe-notiz tb-uebergabe-titel
 tb-uebergabe-meta tb-uebergabe-hinweis tb-uebergabe-text tb-uebergabe-form tb-uebergabe-zaehler tb-uebergabe-aktion   (D4 : Übergabe, §28 ; 44 px)
+tb-angaben tb-angaben-kopf tb-angaben-meta tb-angaben-stand tb-angaben-stand--voll tb-angaben-stand--offen tb-angaben-form
+tb-angaben-aktion tb-angaben-vorschau tb-angaben-meldung tb-angaben-ok   (A+2b : Angaben Art. 13, §29 ; button.tb-knopf dans tb-angaben-aktion = 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

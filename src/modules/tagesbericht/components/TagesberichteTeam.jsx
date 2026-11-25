@@ -5,7 +5,8 @@
 //    · Cockpit  — <TeamCockpit von bis onPersonOeffnen onMonatOeffnen/> (A6) ;
 //    · Kalender — <TeamKalender/> (ici) : une ligne par personne, un jour par colonne ;
 //    · Lesen    — <PersonLeser/> (ici) → <MeinTagesbericht nurLesen/> (A5) ;
-//    · Stamm    — <StammEditor/> (A8) ;
+//    · Stamm    — <StammEditor/> (A8), puis <HinweisAngaben/> (A+2b : la GF remplit les Angaben du Datenschutzhinweis,
+//                 Art. 13 — sous la seule clé tagesbericht:modul, AVANT l'allumage de tagesbericht:datenschutz) ;
 //    · Stand    — <ErfassungsStand/> (A12, lot 5), SEULEMENT sous la clé tagesbericht:erinnerung = "an" ;
 //    · Aufträge — <AuftraegeLeitung/> (G1), SEULEMENT sous la clé tagesbericht:auftrag = "an" (clé AUS : les
 //      listes d'onglets d'hier, les mêmes objets) ; avant « Vorschläge » ;
@@ -49,6 +50,7 @@ import AblaufVerwaltung from "./AblaufVerwaltung.jsx";
 // E4 (25.11.2026) : les Zielgespräche sous l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:zielgespraech.
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
+import HinweisAngaben from "./HinweisAngaben.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -287,6 +289,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
         )}
         {reiter === "stamm" && <StammEditor namen={namen} />}
+        {reiter === "stamm" && <HinweisAngaben heute={heute} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}

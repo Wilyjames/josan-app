@@ -42,6 +42,17 @@
 //    · schwaerzen({ profil, datum, thema_id, feld, version }) → Tag (version + 1) ; profil null = soi, un autre :
 //      la leitung seule (42501) ; feld "verlauf" sans thema, un texte avec thema (22023) ; 40001 tel quel.
 //
+//  A+2b (20261125330000, clé tagesbericht:modul SEULE — la GF remplit avant l'allumage de tagesbericht:datenschutz) :
+//    · hinweisAngabenLesen()                 → Angaben { felder, version, fassung, vollstaendig, geaendert_am } (tout compte
+//      du module) ;
+//    · hinweisAngabenSchreiben({ felder, version }) → Angaben (la leitung ; 42501 sinon) ; 22023 saisie ; version dépassée =
+//      PT409 au serveur = KONFLIKT_CODE ici (« Neu laden ») ; un rejeu identique rend la ligne telle quelle.
+//  A+2b r2 (verdict k97p) — la Fassung EFFECTIVE = le couple (fassung en base, version du texte) :
+//    · hinweisLesen() → Hinweis { aktuell, text_aktuell, fassung, text, am, vollstaendig } ;
+//    · hinweisBestaetigen(fassung, text = HINWEIS_TEXT_FASSUNG) → tagesbericht_hinweis_bestaetigen(p_fassung, p_textfassung)
+//      (l'un ou l'autre ≠ le courant → 22023 « Veraltete Fassung … » ; Angaben incomplètes → 22023 « Der
+//      Datenschutzhinweis ist noch nicht vollständig »).
+//
 //  G3 (Lernen, 20261125230000, clés tagesbericht:modul ET tagesbericht:lernen) — `lernenRepository` :
 //    · quellen({ von, bis }) → { berichte } (tagesbericht_team, puis tagesbericht_lesen par personne : la leitung lit
 //      tout ; les profil_id ne servent qu'au calcul pur de lernen.js et n'en sortent jamais) ;
@@ -98,6 +109,7 @@ import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
 import { demoAuftrag } from "./auftragDemo.js";
+import { HINWEIS_TEXT_FASSUNG } from "./konstanten.js";
 
 export const KONFLIKT_CODE = "40001";
 export const OHNE_NETZ_TEXT = "Keine Verbindung — bitte später erneut versuchen.";
@@ -263,11 +275,28 @@ export const tagesberichtRepository = Object.freeze({
     if (demoAktiv()) return demo(() => demoTagesbericht().hinweisLesen());
     return aufruf(HINWEIS_NICHT, (supabase) => supabase.rpc("tagesbericht_hinweis_lesen", {}));
   },
-  /** A+2 · « Verstanden » : la personne a lu la Fassung `fassung` (une information, pas un consentement). → Hinweis */
-  hinweisBestaetigen(fassung) {
-    const p_fassung = fassung == null || fassung === "" || !Number.isFinite(Number(fassung)) ? null : Number(fassung);
-    if (demoAktiv()) return demo(() => demoTagesbericht().hinweisBestaetigen(p_fassung), { schreibt: true });
-    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_hinweis_bestaetigen", { p_fassung }));
+  /** A+2 · « Verstanden » : la personne a lu la Fassung `fassung` (une information, pas un consentement). r2 : avec la
+   *  version du texte `text` (défaut : celle du code, le texte que ce client montre) — le couple. → Hinweis */
+  hinweisBestaetigen(fassung, text = HINWEIS_TEXT_FASSUNG) {
+    const zahl = (x) => (x == null || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
+    const args = { p_fassung: zahl(fassung), p_textfassung: zahl(text) };
+    if (demoAktiv()) return demo(() => demoTagesbericht().hinweisBestaetigen(args.p_fassung, args.p_textfassung), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_hinweis_bestaetigen", args));
+  },
+  /** A+2b · les Angaben du Datenschutzhinweis (Art. 13) que la GF remplit (clé tagesbericht:modul seule). → Angaben */
+  hinweisAngabenLesen() {
+    if (demoAktiv()) return demo(() => demoTagesbericht().hinweisAngabenLesen());
+    return aufruf(ANGABEN_NICHT, (supabase) => supabase.rpc("tagesbericht_hinweis_angaben_lesen", {}));
+  },
+  /** A+2b · écrire les Angaben (la leitung) : `felder` = les champs changés (une clé absente garde sa valeur ; "" vide le
+   *  champ) ; `version` = la version LUE (0 tant que rien n'est rempli). → Angaben */
+  hinweisAngabenSchreiben({ felder, version } = {}) {
+    const args = {
+      p_felder: felder && typeof felder === "object" && !Array.isArray(felder) ? felder : null,
+      p_version: version == null || version === "" || !Number.isFinite(Number(version)) ? null : Number(version),
+    };
+    if (demoAktiv()) return demo(() => demoTagesbericht().hinweisAngabenSchreiben(args), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_hinweis_angaben_schreiben", args));
   },
   /** A+2 · l'Auskunft (Art. 15) de SOI : `jahr` null = le sommaire, sinon les jours de l'année, korrekturen comprises.
    *  Aucun profil ne se passe : c'est toujours le compte connecté. → Auskunft | AuskunftJahr */
@@ -515,6 +544,7 @@ const VORSCHLAG_NICHT = "Vorschlag konnte nicht geladen werden.";
 
 // ---- A+2 · Datenschutz ----
 const HINWEIS_NICHT = "Datenschutzhinweis konnte nicht geladen werden.";
+const ANGABEN_NICHT = "Angaben des Datenschutzhinweises konnten nicht geladen werden.";
 const AUSKUNFT_NICHT = "Meine Daten konnten nicht geladen werden.";
 const SCHWAERZEN_NICHT = "Nicht geschwärzt — bitte erneut versuchen.";
 const VORRAT_NICHT = "Wochenvorrat konnte nicht geladen werden.";   // C1 (tagesbericht_vorrat_lesen)

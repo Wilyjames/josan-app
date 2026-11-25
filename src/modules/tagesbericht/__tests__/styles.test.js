@@ -39,6 +39,9 @@
 //   ⑰ D4, Übergabe (§28, table TB.2) : les classes tb-uebergabe-* sont au contrat §4 et déclarées ; textes 4,5:1 clair ET sombre ;
 //     « Speichern », « Ändern », « Archivieren », « Abbrechen » font 44 px (375 et 1500 px) ; rien ne déborde à 360 px ;
 //     §28 après 21, avant 19 et 17 (la dernière) ; la note garde ses retours à la ligne (pre-wrap).
+//   ⑱ A+2b, les Angaben Art. 13 (§29, table commune des sections) : les classes tb-angaben-* sont au contrat §4 et déclarées ; l'état (vollständig /
+//     noch offen), les méta, le titre, « Gespeichert » et l'aperçu tiennent 4,5:1 clair ET sombre ; « Speichern »,
+//     « Vorschau », « Neu laden » font 44 px (375 et 1500 px) ; rien ne déborde ; §29 après 21, avant 19 et 17 (la dernière).
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -191,6 +194,75 @@ describe("③ qualitaet.js concatène la feuille", () => {
     expect(src.split("\n").filter((l) => l.includes("TAGESBERICHT_CSS"))).toHaveLength(1);
     expect(src).toMatch(/import \{ TAGESBERICHT_CSS \} from "\.\/tagesbericht\.js"/);
     expect(QUALITAET_CSS.endsWith(BREITE_FEIN_CSS + REFONTE_CSS + MOBIL_FEIN_CSS)).toBe(true);
+  });
+});
+
+describe("⑱ A+2b : les Angaben du Datenschutzhinweis (§29) — l'éditeur de la GF", () => {
+  const ANG = ["tb-angaben", "tb-angaben-kopf", "tb-angaben-meta", "tb-angaben-stand", "tb-angaben-stand--voll", "tb-angaben-stand--offen",
+    "tb-angaben-form", "tb-angaben-aktion", "tb-angaben-vorschau", "tb-angaben-meldung", "tb-angaben-ok"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(ANG.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-angaben")).sort()).toEqual([...ANG].sort());
+    expect(ANG.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 29 (table commune : 19 F1 … 28 D4) est posée après 21, avant 19 (F1) et 17, qui reste la dernière (banc ⑦) ; rien de tb-angaben avant", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 29 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/\.tb-angaben/);
+    expect(TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 19 ·"))).not.toMatch(/\.tb-angaben/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] l'état, les méta, le titre, « Gespeichert » et l'aperçu se lisent (≥ 4,5:1)`, () => {
+      const F = wert(".tb-angaben", "background");
+      const paires = [
+        ["angaben", wert(".tb-angaben", "color"), F],
+        ["angaben-kopf h3", wert(".tb-angaben-kopf>h3", "color"), F],
+        ["angaben-meta", wert(".tb-angaben-meta", "color"), F],
+        ["angaben-stand--voll", wert(".tb-angaben-stand--voll", "color"), wert(".tb-angaben-stand--voll", "background")],
+        ["angaben-stand--offen", wert(".tb-angaben-stand--offen", "color"), wert(".tb-angaben-stand--offen", "background")],
+        ["angaben-ok", wert(".tb-angaben-ok", "color"), F],
+        ["aperçu (tb-datenschutz-text>p)", wert(".tb-datenschutz-text>p", "color"), wert(".tb-angaben-vorschau", "background")],
+        ["feld-label", "var(--tx-body)", F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+      // les deux états se distinguent (fond)
+      expect(wert(".tb-angaben-stand--voll", "background")).not.toBe(wert(".tb-angaben-stand--offen", "background"));
+    });
+  }
+  it("« Speichern », « Vorschau », « Neu laden » et les champs font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        const m = R.rechnen(PILE("hell", el("section", "tb-angaben"), el("form", "tb-angaben-form"), el("div", "tb-angaben-aktion"), el("button", k)), { breite });
+        expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+        expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+        const n = R.rechnen(PILE("hell", el("section", "tb-angaben"), el("div", "tb-angaben-meldung"), el("div", "tb-angaben-aktion"), el("button", k)), { breite });
+        expect(n.get("min-height").wert, "Neu laden " + k + " @" + breite).toBe("var(--tap)");
+      }
+      const f = R.rechnen(PILE("hell", el("form", "tb-angaben-form"), el("label", "tb-feld"), el("input", "tb-feld-text")), { breite });
+      expect(f.get("min-height").wert, "champ @" + breite).toBe("var(--tap)");
+    }
+    // TÉMOIN : l'état est un texte, pas une cible
+    expect(R.rechnen(PILE("hell", el("p", "tb-angaben-stand")), { breite: 375 }).get("min-height")).toBeUndefined();
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe", () => {
+    for (const k of [".tb-angaben", ".tb-angaben-kopf", ".tb-angaben-form", ".tb-angaben-aktion", ".tb-angaben-vorschau", ".tb-angaben-meldung"]) {
+      expect(wert(k, "min-width"), k).toBe("0");
+    }
+    for (const k of [".tb-angaben", ".tb-angaben-kopf>h3", ".tb-angaben-meta", ".tb-angaben-stand", ".tb-angaben-ok"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    expect(wert(".tb-angaben-aktion", "flex-wrap")).toBe("wrap");
+    expect(wert(".tb-angaben", "max-width")).toBe("100%");
+    expect(wert(".tb-angaben-form .tb-feld-text", "max-width")).toBe("100%");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 29 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(sec).not.toMatch(/(?<![\w(-])(width|min-width|max-width):\s*\d{3,}px/);   // (max-width:640px) de @media n'est pas une largeur
+    expect(sec).not.toMatch(/white-space:\s*nowrap|text-overflow|ellipsis/);
   });
 });
 

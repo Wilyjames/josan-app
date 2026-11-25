@@ -77,16 +77,25 @@ export const ANSICHTEN = Object.freeze(["jahr", "monat", "kw", "tag"]);
 export const LEITSATZ = "Ich werde Gespräche führen, bis wir gemeinsam unsere Ziele erreichen.";
 
 // ---- A+2 · Datenschutz (fiche TB.2 FICHE 2, clé tagesbericht:datenschutz) ----
-/** La Fassung du Datenschutzhinweis. = tagesbericht_hinweis_fassung() du serveur (20261125100000) : la changer
- *  ici sans migration fait refuser « Verstanden » (22023 « Veraltete Fassung … »). Un texte neuf = une Fassung neuve
- *  = la carte revient chez chacun. */
+/** La Fassung du Datenschutzhinweis PAR DÉFAUT. A+2b (20261125330000) : la Fassung en vigueur vient du serveur
+ *  (tagesbericht_hinweis_fassung() lit tagesbericht_hinweis_angaben.fassung ; sans ligne = 1 = cette constante). Le
+ *  client confirme la Fassung que le SERVEUR rend (Angaben, sinon Hinweis.aktuell) ; celle-ci ne sert qu'à défaut.
+ *  Chaque changement d'un texte complet = une Fassung neuve = la carte revient chez chacun. */
 export const HINWEIS_FASSUNG = 1;
+/** A+2b r2 (verdict k97p, tranché par TB.2) : la version du TEXTE (HINWEIS_TEXT ci-dessous). La Fassung EFFECTIVE est le
+ *  couple (fassung en base, HINWEIS_TEXT_FASSUNG) : une hausse de l'un OU de l'autre rend la carte due chez chacun, et
+ *  « Verstanden » envoie et fait stocker le couple. Un lot qui change HINWEIS_TEXT (ex. la mention G2, décision n° 6 du
+ *  propriétaire) monte cette constante ET, dans le même lot, une migration qui recrée tagesbericht_hinweis_textfassung()
+ *  à la même valeur (banc hinweis-angaben-pglite ⑧bis) ; ordre de déploiement (A3) : le client d'abord, puis la
+ *  migration du texte. */
+export const HINWEIS_TEXT_FASSUNG = 1;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
 /** Le texte (Art. 13 DSGVO), en TEXTE NU — jamais de HTML : un paragraphe par bloc séparé d'une ligne vide, chacun
  *  « Kopf: Text ». Les crochets sont des TROUS VISIBLES que la Geschäftsführung remplit (responsable, prestataire IA
  *  et contrat Art. 28, contrôle des bases légales, signature) : la clé ne passe pas « an » avant (décision du
- *  propriétaire 25.11). Aucun nom de personne. Le QM et la vue « Tagesbericht · Stand » y sont nommés (risque de la
+ *  propriétaire 25.11). A+2b : la GF les remplit DANS L'APP (Tagesberichte Team · Stamm, HinweisAngaben.jsx) ;
+ *  hinweisAngaben.js (hinweisTextMit) pose ses valeurs dans ce texte, un champ vide garde son trou. Aucun nom de personne. Le QM et la vue « Tagesbericht · Stand » y sont nommés (risque de la
  *  fiche : le texte d'hier ne les nommait pas). */
 export const HINWEIS_TEXT = [
   "Verantwortlich: [Unternehmen, Anschrift, Kontakt — von der Geschäftsführung einzutragen].",

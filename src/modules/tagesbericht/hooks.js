@@ -12,9 +12,13 @@
 //    useErinnern()                → { erinnern({ profil, email, tage, absender }), vermerken({ id, kanal }), laeuft, fehler }   (lot 5 ; vermerken : FIX5)
 //      `erinnern` ne lève jamais : { id, text, kanal } ou { fehler, code } ; après chaque essai (accepté ou
 //      refusé : « Heute schon erinnert », jours plus ouverts…), le stand est relu.
-//    useHinweis({ an })           → { hinweis, laedt, fehler, bestaetigen(fassung), laeuft, bestaetigenFehler }   (A+2)
+//    useHinweis({ an })           → { hinweis, laedt, fehler, bestaetigen(fassung, text), laeuft, bestaetigenFehler }   (A+2 ; r2 : le couple)
 //      `an` faux (clé tagesbericht:datenschutz AUS, lecture d'un autre) : AUCUNE requête ; « Verstanden » pose la
 //      réponse du serveur dans le cache (la carte part sans relecture).
+//    useHinweisAngaben({ an })    → { angaben, laedt, fehler, neuLaden, schreiben({ felder, version }), laeuft }   (A+2b)
+//      `an` faux : AUCUNE requête. `schreiben` ne lève jamais : Angaben ou { fehler, code } ; un accepté pose la réponse
+//      dans le cache et relit le Hinweis (Fassung neuve) ; un conflit (PT409 → KONFLIKT_CODE) ne relit RIEN de lui-même :
+//      l'éditeur offre « Neu laden » (= neuLaden), pour que la saisie en cours ne disparaisse pas sans un geste.
 //    useAuskunft(jahr, { an })    → { auskunft, laedt, fehler, neuLaden }   (A+2 ; jahr null = le sommaire ; toujours soi)
 //    auskunftHolen(jahr)          → la même réponse, hors rendu (le téléchargement Art. 20) : AuskunftJahr | { fehler, code }
 //    useSchwaerzen()              → { schwaerzen({ profil, datum, thema_id, feld, version }), laeuft, fehler }   (A+2)
@@ -59,6 +63,7 @@ export const teamSchluessel = (von, bis) => ["tagesbericht", "team", von || "", 
 export const stammSchluessel = () => ["tagesbericht", "stamm"];
 export const standSchluessel = (von, bis) => ["tagesbericht", "stand", von || "", bis || ""];
 export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
+export const angabenSchluessel = () => ["tagesbericht", "hinweis_angaben"];
 export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
 export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
 export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
@@ -188,15 +193,39 @@ export function useHinweis({ an = true } = {}) {
     retry: nochmal,
   }, queryClient);
   const m = useMutation({
-    mutationFn: (fassung) => lesenOderWerfen(() => tagesberichtRepository.hinweisBestaetigen(fassung))(),
+    // r2 : le couple (fassung en base, version du texte) ; un nombre seul = l'appel d'avant r2 (le repository y met la version du code)
+    mutationFn: (a) => lesenOderWerfen(() => (a && typeof a === "object"
+      ? tagesberichtRepository.hinweisBestaetigen(a.fassung, a.text)
+      : tagesberichtRepository.hinweisBestaetigen(a)))(),
     onSuccess: (r) => {
       queryClient.setQueryData(hinweisSchluessel(), r);
       queryClient.invalidateQueries({ queryKey: ["tagesbericht", "auskunft"] }).then(() => {}, () => {});
     },
   }, queryClient);
   const { mutateAsync } = m;
-  const bestaetigen = useCallback((fassung) => mutateAsync(fassung).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  const bestaetigen = useCallback((fassung, text) => mutateAsync(text === undefined ? fassung : { fassung, text })
+    .then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
   return { hinweis: q.data || null, ...leseErgebnis(q), bestaetigen, laeuft: m.isPending, bestaetigenFehler: fehlerVon(m.error) };
+}
+
+/** A+2b · les Angaben du Datenschutzhinweis (Art. 13) ; `schreiben` pour la leitung. `an` faux : rien n'est demandé. */
+export function useHinweisAngaben({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: angabenSchluessel(),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.hinweisAngabenLesen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  const m = useMutation({
+    mutationFn: (args) => lesenOderWerfen(() => tagesberichtRepository.hinweisAngabenSchreiben(args || {}))(),
+    onSuccess: (r) => {
+      queryClient.setQueryData(angabenSchluessel(), r);
+      queryClient.invalidateQueries({ queryKey: hinweisSchluessel() }).then(() => {}, () => {});
+    },
+  }, queryClient);
+  const { mutateAsync } = m;
+  const schreiben = useCallback((args) => mutateAsync(args || {}).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { angaben: q.data || null, ...leseErgebnis(q), schreiben, laeuft: m.isPending };
 }
 
 /** L'Auskunft de soi : `jahr` null = le sommaire ; sinon les jours de l'année. `an` faux : rien n'est demandé. */

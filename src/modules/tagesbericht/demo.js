@@ -37,6 +37,12 @@
 //  20261125100000 (mêmes formes, mêmes refus, MOT POUR MOT) ; personne n'a lu le Hinweis au départ (la carte se
 //  montre) ; Anna a un jour à l'heure corrigée (« Verlauf schwärzen ») et un rappel archivé. `datenschutz: false` =
 //  la clé AUS (42501 « Datenschutz-Funktionen sind ausgeschaltet »).
+//  A+2b — les Angaben du Hinweis (Art. 13) : `hinweisAngabenLesen`, `hinweisAngabenSchreiben` suivent 20261125330000
+//  (clé tagesbericht:modul seule ; écrire : la leitung ; mêmes refus que le serveur par hinweisAngaben.js ; conflit de
+//  version = le conflit du module ; rejeu identique = rien ; texte complet modifié = Fassung + 1). Au départ, rien de
+//  rempli : la carte montre les trous, et `hinweisLesen` rend la Fassung des Angaben.
+//  A+2b r2 : `hinweisLesen` rend le couple { aktuell, text_aktuell, fassung, text, am, vollstaendig } ; `hinweisBestaetigen`
+//  refuse un texte incomplet (22023) et confirme le couple (fassung, version du texte) — mêmes refus que 20261125330000 ⑤.
 //
 //  D2 (étape D, clé tagesbericht:vertretung — ALIGNÉ sur D1, 20261125200000, contrat VERTRAG-STUFE-A.md §D) —
 //  `vertretungLesen`, `vertretungsplan`, `fensterSchreiben`, `kannNicht`, et dans `stammSchreiben` le rang (op
@@ -63,12 +69,13 @@
 // ============================================================
 import { heuteIso, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { feiertageLand } from "../../lib/feiertageLand.js";
-import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND, HINWEIS_FASSUNG } from "./konstanten.js";
+import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND, HINWEIS_FASSUNG, HINWEIS_TEXT_FASSUNG } from "./konstanten.js";
 import { sollTage, tagErfasst } from "./logic.js";
 import { erinnerungText } from "./erinnerung.js";
 import { traegerAm, zuVertretenZeitraum, fensterPruefen, fensterRueckwirkend, zuordnungPruefen, geteiltPruefen, tageVonBis } from "./traegerAm.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { demoVorratAuf } from "./vorratDemo.js";   // C1 : la réserve de la KW (données de démo seulement)
+import { ANGABEN_KEYS, ANGABEN_LEER, angabenPruefen, angabenVollstaendig } from "./hinweisAngaben.js";
 
 // ---- les identifiants de démo (uuid valides, inventés) ----
 const pid = (n) => `7b000000-0000-4000-8000-00000000a00${n}`;
@@ -642,21 +649,52 @@ function kanalAuf(s, ich, id, kanal) {
 
 // ---- A+2 · Datenschutz (mêmes règles et messages que 20261125100000) ----
 const DATENSCHUTZ_AUS = "Datenschutz-Funktionen sind ausgeschaltet";
-/** = tagesbericht_hinweis_fassung() du serveur = HINWEIS_FASSUNG de konstanten.js. */
+/** Sans Angaben = tagesbericht_hinweis_fassung() du serveur sans ligne = HINWEIS_FASSUNG de konstanten.js (le défaut). */
 const DEMO_HINWEIS_FASSUNG = HINWEIS_FASSUNG;
+/** A+2b : la Fassung en vigueur = celle des Angaben (20261125330000), sinon le défaut. */
+const fassungAuf = (s) => (s.angaben && s.angaben.fassung) || DEMO_HINWEIS_FASSUNG;
+/** A+2b r2 : la Fassung effective = le couple (fassung, version du texte = tagesbericht_hinweis_textfassung() = HINWEIS_TEXT_FASSUNG). */
 function hinweisAuf(s, ich) {
   const p = s.personen.find((x) => x.profil_id === ich);
-  return { aktuell: DEMO_HINWEIS_FASSUNG, fassung: p ? p.hinweis_fassung ?? null : null, am: p ? p.hinweis_am ?? null : null };
+  return { aktuell: fassungAuf(s), text_aktuell: HINWEIS_TEXT_FASSUNG, fassung: p ? p.hinweis_fassung ?? null : null,
+    text: p ? p.hinweis_textfassung ?? null : null, am: p ? p.hinweis_am ?? null : null,
+    vollstaendig: angabenJsonAuf(s).vollstaendig === true };
 }
-function bestaetigenAuf(s, ich, fassung) {
-  if (fassung !== DEMO_HINWEIS_FASSUNG) refus("Veraltete Fassung des Datenschutzhinweises — bitte neu laden", "22023");
+function bestaetigenAuf(s, ich, fassung, text) {
+  if (angabenJsonAuf(s).vollstaendig !== true) refus("Der Datenschutzhinweis ist noch nicht vollständig", "22023");
+  if (fassung !== fassungAuf(s) || text !== HINWEIS_TEXT_FASSUNG) refus("Veraltete Fassung des Datenschutzhinweises — bitte neu laden", "22023");
   let p = s.personen.find((x) => x.profil_id === ich);
   const jetzt = new Date().toISOString();
   // une ligne absente est créée sans toucher std_*, farbe ; rejeu = la première date
   if (!p) { p = { profil_id: ich, std_von: null, std_bis: null, farbe: null, geaendert_am: jetzt, hinweis_fassung: null, hinweis_am: null }; s.personen.push(p); }
-  if (p.hinweis_fassung !== fassung) p.hinweis_am = jetzt;
+  if (p.hinweis_fassung !== fassung || p.hinweis_textfassung !== text) p.hinweis_am = jetzt;
   p.hinweis_fassung = fassung;
+  p.hinweis_textfassung = text;
   return hinweisAuf(s, ich);
+}
+// ---- A+2b · les Angaben du Hinweis (mêmes règles que 20261125330000) ----
+const ANGABEN_KEIN_RECHT = "Keine Berechtigung — die Angaben des Datenschutzhinweises füllt die Geschäftsführung";
+function angabenJsonAuf(s) {
+  const a = s.angaben || null;
+  const felder = a ? Object.fromEntries(ANGABEN_KEYS.map((k) => [k, a.felder[k] ?? null])) : { ...ANGABEN_LEER };
+  return { felder, version: a ? a.version : 0, fassung: fassungAuf(s), vollstaendig: !!a && angabenVollstaendig(felder),
+    geaendert_am: a ? a.geaendert_am : null };
+}
+function angabenSchreibenAuf(s, heute, p_felder, p_version) {
+  const r = angabenPruefen(p_felder, { heute });
+  if (r.fehler) refus(r.fehler, r.code);
+  const alt = angabenJsonAuf(s);
+  const neu = { ...alt.felder, ...r.felder };
+  if (ANGABEN_KEYS.every((k) => neu[k] === alt.felder[k])) return alt;   // rejeu identique : rien
+  if ((p_version == null ? 0 : Number(p_version)) !== alt.version) refus(KONFLIKT, "40001");
+  const jetzt = new Date().toISOString();
+  const korrekturen = ANGABEN_KEYS.filter((k) => neu[k] !== alt.felder[k])
+    .map((k) => ({ feld: k, vorher: alt.felder[k], am: jetzt, version: alt.version + 1, durch: "leitung" }));
+  s.angaben = {
+    felder: neu, version: alt.version + 1, fassung: alt.fassung + (alt.vollstaendig ? 1 : 0),
+    korrekturen: [...((s.angaben && s.angaben.korrekturen) || []), ...korrekturen], geaendert_am: jetzt,
+  };
+  return angabenJsonAuf(s);
 }
 function auskunftAuf(s, ich, heute, jahr) {
   if (jahr != null && (!Number.isInteger(jahr) || jahr < 2000 || jahr > Number(heute.slice(0, 4)))) refus("Jahr ungültig", "22023");
@@ -668,7 +706,7 @@ function auskunftAuf(s, ich, heute, jahr) {
     for (const g of meine) { const j = Number(g.datum.slice(0, 4)); jahre.set(j, (jahre.get(j) || 0) + 1); }
     return {
       person: p ? { profil_id: p.profil_id, std_von: p.std_von, std_bis: p.std_bis, farbe: p.farbe, geaendert_am: p.geaendert_am ?? null,
-        hinweis_fassung: p.hinweis_fassung ?? null, hinweis_am: p.hinweis_am ?? null } : null,
+        hinweis_fassung: p.hinweis_fassung ?? null, hinweis_am: p.hinweis_am ?? null, hinweis_textfassung: p.hinweis_textfassung ?? null } : null,
       zuordnungen: s.zuordnungen.filter((z) => z.profil_id === ich)
         .sort((a, b) => nachTyp(a.gueltig_ab, b.gueltig_ab) || nachTyp(a.funktion_id, b.funktion_id))
         .map((z) => ({ funktion_id: z.funktion_id, funktion: funktion(z.funktion_id), art: z.art, gueltig_ab: z.gueltig_ab, gueltig_bis: z.gueltig_bis, archiviert: !!z.archiviert_am })),
@@ -990,7 +1028,14 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
     },
     /** A+2 · le Datenschutzhinweis de soi (clé tagesbericht:datenschutz : `datenschutz`). */
     hinweisLesen: () => tor(() => { nurDatenschutz(); return hinweisAuf(s, ich); }),
-    hinweisBestaetigen: (fassung) => tor(() => { nurDatenschutz(); return bestaetigenAuf(s, ich, fassung); }),
+    /** r2 : le couple ; un seul argument = l'appel d'avant r2 (texte 1), comme tagesbericht_hinweis_bestaetigen(int). */
+    hinweisBestaetigen: (fassung, text = 1) => tor(() => { nurDatenschutz(); return bestaetigenAuf(s, ich, fassung, text); }),
+    /** A+2b · les Angaben du Hinweis : lire (tout compte du module), écrire (la leitung). La clé datenschutz n'y joue pas. */
+    hinweisAngabenLesen: () => tor(() => angabenJsonAuf(s)),
+    hinweisAngabenSchreiben: ({ p_felder, p_version } = {}) => tor(() => {
+      if (!leitung) refus(ANGABEN_KEIN_RECHT, "42501");
+      return angabenSchreibenAuf(s, heuteJetzt(), p_felder, p_version);
+    }),
     /** A+2 · l'Auskunft de SOI (aucun profil en paramètre). */
     auskunft: (jahr = null) => tor(() => { nurDatenschutz(); return auskunftAuf(s, ich, heuteJetzt(), jahr); }),
     /** A+2 · Schwärzen : soi, ou un autre profil pour la leitung seule. */

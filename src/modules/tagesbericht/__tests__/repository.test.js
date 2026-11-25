@@ -28,7 +28,7 @@ import {
   tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT,
   vertretungRepository as vrepo, VERTRETUNG_RPC, fensterNutzlast, rangOp, geteiltOp, KONFLIKT_CODE,
 } from "../repository.js";
-import { TEXT_MAX, HINWEIS_FASSUNG, AUFBEWAHRUNG } from "../konstanten.js";
+import { TEXT_MAX, HINWEIS_FASSUNG, HINWEIS_TEXT_FASSUNG, AUFBEWAHRUNG } from "../konstanten.js";
 import {
   demoSpeicherErstellen, _demoZuruecksetzen, demoStoerungSetzen, demoTagesbericht, DEMO_ICH, DEMO_PROFILE, DEMO_THEMEN,
 } from "../demo.js";
@@ -106,17 +106,20 @@ describe("① les RPC du contrat", () => {
       "tagesbericht_auftrag_uebernehmen"];
     // F2 (Vorschlag, 20261125280000) : ses quatre RPC
     const F2 = ["tagesbericht_herkunft_lesen", "tagesbericht_herkunft_setzen", "tagesbericht_vorschlag_abwahl", "tagesbericht_vorschlag_lesen"];
-    expect(genannt).toEqual([...G1, "tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_herkunft_lesen", "tagesbericht_herkunft_setzen", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
+    // A+2b (Angaben Art. 13, 20261125330000) : ses deux RPC
+    const A2B = ["tagesbericht_hinweis_angaben_lesen", "tagesbericht_hinweis_angaben_schreiben"];
+    expect(genannt).toEqual([...G1, "tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_herkunft_lesen", "tagesbericht_herkunft_setzen", ...A2B, "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
       ...G3, "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen",
       "tagesbericht_vorrat_lesen", "tagesbericht_vorschlag_abwahl", "tagesbericht_vorschlag_lesen"]);
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
     const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
     const migDs = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
     const migG3 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125230000_tagesbericht_lernen.sql"), "utf8");
+    const migA2b = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql"), "utf8");
     const migF2 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql"), "utf8");
     const migC = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125210000_tagesbericht_vorrat.sql"), "utf8");
     const migG1 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125260000_tagesbericht_auftrag.sql"), "utf8");
-    for (const n of genannt) expect(F2.includes(n) ? migF2 : G1.includes(n) ? migG1 : VORRAT.includes(n) ? migC : G3.includes(n) ? migG3 : DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
+    for (const n of genannt) expect(A2B.includes(n) ? migA2b : F2.includes(n) ? migF2 : G1.includes(n) ? migG1 : VORRAT.includes(n) ? migC : G3.includes(n) ? migG3 : DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
     // F2b SUPPRIMÉ (P2 NON) : aucune porte de paie depuis le client
     expect(quelle).not.toMatch(/vorschlag_lohn/);
     // A+2 : jamais la purge (A+1b, service_role seul) depuis le client
@@ -505,22 +508,30 @@ describe("⑤ alignée sur le serveur corrigé (relecture TB.2)", () => {
 
 // ============================================================
 describe("⑥ A+2 · Datenschutz : la porte et la démo (contrat §2 ter)", () => {
+  // A+2b r2 : des Angaben INVENTÉES, complètes (la garde « vollständig » de « Verstanden »)
+  const ANGABEN_DEMO = { verantwortlich: "Beispiel GmbH, Musterweg 1, 00000 Musterstadt", kontakt: "datenschutz@beispiel.invalid",
+    auftragsverarbeiter: "Beispiel-KI-Anbieter; Vertrag nach Art. 28 DSGVO vom 01.11.2026", rechtsgrundlagen: "Rechtsgrundlagen geprüft am 20.11.2026",
+    freigabe: "Die Geschäftsführung", freigabe_am: "2026-11-20" };
   const HEUTE = "2026-11-24";
   const neu = (o = {}) => demoSpeicherErstellen({ heute: HEUTE, ...o });
   const KEIN_RECHT = "Keine Berechtigung — nur den eigenen Tagesbericht";
 
-  it("les RPC : hinweis_lesen({}), hinweis_bestaetigen(p_fassung), auskunft(p_jahr) SANS profil, text_schwaerzen(les 5 p_*)", async () => {
+  it("les RPC : hinweis_lesen({}), hinweis_bestaetigen(p_fassung, p_textfassung — r2 : le couple, défaut la version du texte du code), auskunft(p_jahr) SANS profil, text_schwaerzen(les 5 p_*)", async () => {
     await repo.hinweisLesen();
     await repo.hinweisBestaetigen(1);
     await repo.hinweisBestaetigen(undefined);
+    await repo.hinweisBestaetigen(3, 2);
+    await repo.hinweisBestaetigen("2", null);
     await repo.auskunft();
     await repo.auskunft({ jahr: 2026, profil: DEMO_PROFILE.ben });   // un profil glissé n'est JAMAIS transmis
     await repo.schwaerzen({ datum: "2026-11-23", thema_id: DEMO_THEMEN.einsatzplanung, feld: "erledigt", version: 2 });
     await repo.schwaerzen({ profil: DEMO_PROFILE.ben, datum: "2026-11-23", feld: "verlauf", version: "3" });
     expect(aufrufe).toEqual([
       ["tagesbericht_hinweis_lesen", {}],
-      ["tagesbericht_hinweis_bestaetigen", { p_fassung: 1 }],
-      ["tagesbericht_hinweis_bestaetigen", { p_fassung: null }],
+      ["tagesbericht_hinweis_bestaetigen", { p_fassung: 1, p_textfassung: HINWEIS_TEXT_FASSUNG }],
+      ["tagesbericht_hinweis_bestaetigen", { p_fassung: null, p_textfassung: HINWEIS_TEXT_FASSUNG }],
+      ["tagesbericht_hinweis_bestaetigen", { p_fassung: 3, p_textfassung: 2 }],
+      ["tagesbericht_hinweis_bestaetigen", { p_fassung: 2, p_textfassung: null }],
       ["tagesbericht_auskunft", { p_jahr: null }],
       ["tagesbericht_auskunft", { p_jahr: 2026 }],
       ["tagesbericht_text_schwaerzen", { p_profil: null, p_datum: "2026-11-23", p_thema_id: DEMO_THEMEN.einsatzplanung, p_feld: "erledigt", p_version: 2 }],
@@ -533,6 +544,8 @@ describe("⑥ A+2 · Datenschutz : la porte et la démo (contrat §2 ter)", () =
     expect(await repo.hinweisLesen()).toEqual({ fehler: "Datenschutz-Funktionen sind ausgeschaltet", code: "42501" });
     antwort({ data: null, error: { code: "22023", message: "Veraltete Fassung des Datenschutzhinweises — bitte neu laden" } });
     expect(await repo.hinweisBestaetigen(2)).toEqual({ fehler: "Veraltete Fassung des Datenschutzhinweises — bitte neu laden", code: "22023" });
+    antwort({ data: null, error: { code: "22023", message: "Der Datenschutzhinweis ist noch nicht vollständig" } });
+    expect(await repo.hinweisBestaetigen(1)).toEqual({ fehler: "Der Datenschutzhinweis ist noch nicht vollständig", code: "22023" });
     antwort({ data: null, error: { code: "22023", message: "Jahr ungültig" } });
     expect(await repo.auskunft({ jahr: 1999 })).toEqual({ fehler: "Jahr ungültig", code: "22023" });
     antwort({ data: null, error: { code: "40001", message: KONFLIKT } });
@@ -548,21 +561,26 @@ describe("⑥ A+2 · Datenschutz : la porte et la démo (contrat §2 ter)", () =
     expect(AUFBEWAHRUNG).toEqual({ textJahre: 3, vorschlagTage: 90, entwurfTage: 14 });
   });
 
-  it("démo · sous DEMO aucune requête ; Hinweis : rien de lu, puis « Verstanden » ; rejeu garde la première date", async () => {
+  it("démo · sous DEMO aucune requête ; Hinweis : rien de lu, puis (Angaben complètes, r2) « Verstanden » ; rejeu garde la première date", async () => {
     zustand.demo = true;
     const h0 = await repo.hinweisLesen();
-    expect(h0).toEqual({ aktuell: HINWEIS_FASSUNG, fassung: null, am: null });
+    expect(h0).toEqual({ aktuell: HINWEIS_FASSUNG, text_aktuell: HINWEIS_TEXT_FASSUNG, fassung: null, text: null, am: null, vollstaendig: false });
+    expect(await repo.hinweisBestaetigen(HINWEIS_FASSUNG), "r2 : texte incomplet").toEqual({ fehler: "Der Datenschutzhinweis ist noch nicht vollständig", code: "22023" });
+    await repo.hinweisAngabenSchreiben({ felder: ANGABEN_DEMO, version: 0 });
     const h1 = await repo.hinweisBestaetigen(HINWEIS_FASSUNG);
-    expect(h1).toMatchObject({ aktuell: 1, fassung: 1 });
+    expect(h1).toMatchObject({ aktuell: 1, fassung: 1, text: HINWEIS_TEXT_FASSUNG, vollstaendig: true });
     expect(typeof h1.am).toBe("string");
     const h2 = await repo.hinweisBestaetigen(HINWEIS_FASSUNG);
     expect(h2.am).toBe(h1.am);
     expect(aufrufe).toEqual([]);
   });
 
-  it("refus · démo : Fassung 0, 2 ou null → 22023 ; clé AUS → 42501 sur les quatre ; rien écrit", () => {
+  it("refus · démo : texte incomplet → 22023 (r2) ; Fassung 0, 2 ou null, ou texte ≠ celui du code → 22023 ; clé AUS → 42501 sur les quatre ; rien écrit", () => {
     const s = neu();
+    expect(s.hinweisBestaetigen(1, HINWEIS_TEXT_FASSUNG)).toEqual({ fehler: "Der Datenschutzhinweis ist noch nicht vollständig", code: "22023" });
+    s.hinweisAngabenSchreiben({ p_felder: ANGABEN_DEMO, p_version: 0 });
     for (const f of [0, 2, null]) expect(s.hinweisBestaetigen(f)).toEqual({ fehler: "Veraltete Fassung des Datenschutzhinweises — bitte neu laden", code: "22023" });
+    for (const t of [0, HINWEIS_TEXT_FASSUNG + 1, null]) expect(s.hinweisBestaetigen(1, t)).toEqual({ fehler: "Veraltete Fassung des Datenschutzhinweises — bitte neu laden", code: "22023" });
     expect(s.hinweisLesen().fassung).toBeNull();
     const aus = neu({ datenschutz: false });
     const vorher = JSON.stringify(aus._stand());
@@ -576,7 +594,7 @@ describe("⑥ A+2 · Datenschutz : la porte et la démo (contrat §2 ter)", () =
     const s = neu();
     const a = s.auskunft(null);
     expect(Object.keys(a).sort()).toEqual(["erinnerungen", "jahre", "person", "zuordnungen"]);
-    expect(Object.keys(a.person).sort()).toEqual(["farbe", "geaendert_am", "hinweis_am", "hinweis_fassung", "profil_id", "std_bis", "std_von"]);
+    expect(Object.keys(a.person).sort()).toEqual(["farbe", "geaendert_am", "hinweis_am", "hinweis_fassung", "hinweis_textfassung", "profil_id", "std_bis", "std_von"]);   // r2 : + hinweis_textfassung (to_jsonb de la ligne)
     expect(a.person.profil_id).toBe(DEMO_ICH);
     expect(a.zuordnungen.map((z) => [z.funktion, z.art])).toEqual(expect.arrayContaining([["Disposition", "haupt"], ["Abrechnung", "vertretung"]]));
     for (const z of a.zuordnungen) expect(Object.keys(z).sort()).toEqual(["archiviert", "art", "funktion", "funktion_id", "gueltig_ab", "gueltig_bis"]);

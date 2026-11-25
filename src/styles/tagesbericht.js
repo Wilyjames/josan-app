@@ -72,6 +72,9 @@
 //     près du label d'un champ. Le « proposé » se voit par le trait TIRETÉ (pas de dégradé : banc ②).
 //   · F3/F4 (Josan, dictée, §24, posée entre 18 et 21) : tb-josan* (section > header + p + div.tb-werkzeug + groupes ul > li.tb-josan-zeile),
 //     tb-diktat* (div sous un champ : boutons 44 px, accord, texte provisoire en tx-muted italique).
+//   · A+2b (Angaben Art. 13, §29 — table commune : 19 F1 … 28 D4 ; posée entre 21 et 19) : section.tb-angaben > header.tb-angaben-kopf (h3 + p.tb-angaben-meta) ;
+//     p.tb-angaben-stand(--voll|--offen) ; form.tb-angaben-form (label.tb-feld > input.tb-feld-text) ; div.tb-angaben-aktion >
+//     button.tb-knopf[.tb-knopf-prim] = 44 px ; div.tb-angaben-vorschau.tb-datenschutz-text ; div.tb-angaben-meldung ; p.tb-angaben-ok.
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -650,6 +653,7 @@ textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
 .tb-datenschutz-text strong{font-weight:650}
 .tb-datenschutz-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
 .tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-datenschutz-grund{flex:1 1 100%;margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
 .tb-meine-daten :is(h4,h5,h6){margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body)}
 .tb-meine-daten :is(ul){margin:0;padding-inline-start:1.2em;min-width:0}
 .tb-meine-daten li{overflow-wrap:break-word}
@@ -803,6 +807,26 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 @media(max-width:640px){
   .tb-uebergabe{padding:var(--sp-3)}
   .tb-uebergabe-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
+/* — 29 · Les Angaben du Datenschutzhinweis (A+2b, Art. 13) : l'éditeur de la GF au Stamm — l'état, six champs, l'aperçu, « Neu laden » (posée AVANT 19 et 17 ; 17 reste la dernière) — */
+.tb-angaben{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-angaben-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-angaben-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-angaben-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-angaben-stand{align-self:flex-start;max-width:100%;margin:0;padding:var(--sp-1) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:999px;font-size:var(--fs-sm);font-weight:650;line-height:1.4;overflow-wrap:break-word}
+.tb-angaben-stand--voll{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:var(--st-ok-fl);color:var(--st-ok)}
+.tb-angaben-stand--offen{border-color:color-mix(in oklab,var(--st-warn) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche));color:var(--tinte)}
+.tb-angaben-form{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.tb-angaben-form .tb-feld-text{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.tb-angaben-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-angaben-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-angaben-vorschau{min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch)}
+.tb-angaben-meldung{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-angaben-ok{align-self:flex-start;max-width:100%;margin:0;font-size:var(--fs-sm);font-weight:600;line-height:1.45;color:var(--st-ok);overflow-wrap:break-word}
+@media(max-width:640px){
+  .tb-angaben{padding:var(--sp-3)}
+  .tb-angaben-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
 /* — 19 · La saisie éclair (F1, fiche TB.2 FICHE 3, clé tagesbericht:schnell) : puces de statut, « Wie immer », le Geplant du dernier rapport, tâches repliées, la barre collante, le 40001 en deux colonnes, les entwürfe (posée AVANT 17, que A12 garde la dernière) — */

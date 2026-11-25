@@ -8,6 +8,8 @@
 //     · le texte : texte nu, trous visibles pour la GF, QM et « Tagesbericht · Stand » nommés, aucun nom de personne.
 //  ② comportement (moteur miniHooks, sans navigateur) : « Verstanden » → hinweisBestaetigen(1) ; refus du serveur →
 //     son message, la carte reste, l'éditeur aussi ; relire la carte ; ouvrir « Meine Daten ».
+//  ③ (avant ② : miniHooks remplace React pour la suite du fichier) r2 (verdict k97p) : garde « Angaben vollständig » — clé AN mais Angaben incomplètes (ou pas encore lues) : la case
+//     d'hier, MÊMES OCTETS que clé AUS, aucune lecture du Hinweis ; la Fassung effective = le couple (fassung, texte).
 //  hooks.js, TagEditor, MeineDaten et la bande sont des doubles. Données inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -15,10 +17,14 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const D = vi.hoisted(() => ({ hinweis: null, bestaetigen: null, useHinweis: null, bandAn: false, editor: 0 }));
+const D = vi.hoisted(() => ({ hinweis: null, bestaetigen: null, useHinweis: null, useHinweisAngaben: null, angaben: null, bandAn: false, editor: 0 }));
 vi.mock("../hooks.js", () => ({
   useBericht: () => ({ bericht: D.bericht, laedt: false, fehler: null, neuLaden: () => {} }),
   useHinweis: (...a) => { D.useHinweis(...a); return D.hinweis; },
+  // A+2b : les Angaben de la GF (null = rien de rempli : le texte garde ses trous ; hinweis-angaben.test.jsx les remplit)
+  // r2 : le double dit les Angaben complètes (la garde de DatenschutzTor laisse passer) ; les VALEURS restent null (le texte
+  // garde ses trous : hinweis-angaben.test.jsx les remplit) ; ③ teste la garde elle-même
+  useHinweisAngaben: (...a) => { if (D.useHinweisAngaben) D.useHinweisAngaben(...a); return { angaben: D.angaben, laedt: !!D.angabenLaedt, fehler: null, neuLaden: () => {}, schreiben: async () => ({}), laeuft: false }; },
   useTagSpeichern: () => ({ speichern: () => {} }),
 }));
 vi.mock("../components/TagEditor.jsx", async () => {
@@ -33,7 +39,7 @@ vi.mock("../../gemeinsam/enteteModell.js", () => ({ useModulBandMelden: () => {}
 vi.mock("../../../lib/frage.js", () => ({ frage: async () => true }));
 
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
-import { TAGESBERICHT_SCHALTER, HINWEIS_TEXT, HINWEIS_TITEL, HINWEIS_FASSUNG } from "../konstanten.js";
+import { TAGESBERICHT_SCHALTER, HINWEIS_TEXT, HINWEIS_TITEL, HINWEIS_FASSUNG, HINWEIS_TEXT_FASSUNG } from "../konstanten.js";
 import { DATENSCHUTZ_SCHALTER, MENUE_EINTRAG_STAND } from "../schalter.js";
 import { DEMO_KONTEN } from "../demo.js";
 
@@ -52,7 +58,13 @@ const sha = (x) => createHash("sha256").update(x).digest("hex");
 const nurText = (h) => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 const ABSAETZE = String(HINWEIS_TEXT || "").split(/\n\s*\n/);
-const hinweisVon = (h, extra = {}) => ({ hinweis: h, laedt: false, fehler: null, neuLaden: () => {}, bestaetigen: (...a) => D.bestaetigen(...a), laeuft: false, bestaetigenFehler: null, ...extra });
+// r2 : le serveur rend le couple ; un Hinweis écrit d'avant r2 dans ce banc ({ aktuell, fassung, am }) reçoit la version du
+// texte du code (text_aktuell) et, s'il est confirmé, celle du texte confirmé (text) — comme le rendrait 20261125330000 ⑤
+const r2 = (h) => (h && typeof h === "object"
+  ? { text_aktuell: HINWEIS_TEXT_FASSUNG, text: h.fassung == null ? null : HINWEIS_TEXT_FASSUNG, vollstaendig: true, ...h } : h);
+const FASSUNG_TEXT = `${HINWEIS_FASSUNG}.${HINWEIS_TEXT_FASSUNG}`;
+const ANGABEN_VOLL = Object.freeze({ felder: null, version: 6, fassung: 1, vollstaendig: true, geaendert_am: "2026-11-24T08:00:00.000Z" });
+const hinweisVon = (h, extra = {}) => ({ hinweis: r2(h), laedt: false, fehler: null, neuLaden: () => {}, bestaetigen: (...a) => D.bestaetigen(...a), laeuft: false, bestaetigenFehler: null, ...extra });
 
 // Les empreintes du rendu d'HIER (34f37f969b, avant A+2), mêmes doubles : arrivée (onglet Tag), bande du Ressort, lecture.
 const EMPREINTE_AUS = "61ac52af6e295908ab663577cc5e30a8bdd8e93ba922337eb6cfffb02dff491d";
@@ -60,8 +72,8 @@ const EMPREINTE_AUS_BAND = "0abbcb96356e8e3347ff0bf3a29b9673d7d69c972eb42f682c3e
 const EMPREINTE_LESEN = "5527a5ab0075f231ded9c6235129911dde41b5997d3261ddd036b351adf5f034";
 
 beforeEach(() => {
-  D.useHinweis = vi.fn(); D.bestaetigen = vi.fn(async () => ({ aktuell: 1, fassung: 1, am: "2026-11-24T08:00:00.000Z" }));
-  D.hinweis = hinweisVon({ aktuell: 1, fassung: null, am: null }); D.bandAn = false; D.editor = 0;
+  D.useHinweis = vi.fn(); D.useHinweisAngaben = vi.fn(); D.bestaetigen = vi.fn(async () => ({ aktuell: 1, fassung: 1, am: "2026-11-24T08:00:00.000Z" }));
+  D.hinweis = hinweisVon({ aktuell: 1, fassung: null, am: null }); D.bandAn = false; D.editor = 0; D.angaben = ANGABEN_VOLL; D.angabenLaedt = false;
 });
 afterEach(() => { karte(undefined); });
 
@@ -83,6 +95,8 @@ describe("① rendu réel : clé AUS = mêmes octets ; AN = la carte puis les li
     expect(h).toContain(">Wer liest meinen Bericht?</button>");
     expect(h).not.toContain(HINWEIS_TITEL);
     expect(D.useHinweis).not.toHaveBeenCalled();
+    // A+2b : sans la clé datenschutz, les Angaben de la GF ne sont ni lues ni rendues (invariant : mêmes octets, aucune requête)
+    expect(D.useHinweisAngaben).not.toHaveBeenCalled();
   });
 
   it("clé AUS identique, bande du Ressort et lecture (nurLesen) : mêmes octets qu'hier", () => {
@@ -108,7 +122,7 @@ describe("① rendu réel : clé AUS = mêmes octets ; AN = la carte puis les li
     const h = html();
     const t = nurText(h);
     expect(h).toContain('class="tb-datenschutz"');
-    expect(t).toContain(`${HINWEIS_TITEL} (Fassung ${HINWEIS_FASSUNG})`);
+    expect(t).toContain(`${HINWEIS_TITEL} (Fassung ${FASSUNG_TEXT})`);
     for (const a of ABSAETZE) expect(t).toContain(a.replace(/\s+/g, " "));
     expect((h.match(/<button[^>]*>Verstanden<\/button>/g) || []).length).toBe(1);
     expect(h).not.toContain("Wer liest meinen Bericht?");
@@ -124,6 +138,16 @@ describe("① rendu réel : clé AUS = mêmes octets ; AN = la carte puis les li
     expect(html()).toContain(">Verstanden</button>");
     D.hinweis = hinweisVon({ aktuell: 2, fassung: 1, am: "2026-01-01T00:00:00Z" });
     expect(html()).toContain(">Verstanden</button>");
+  });
+
+  it("r2 · Fassung effective = le couple : la version du texte seule plus neuve (serveur), ou absente (confirmé avant r2) → la carte revient", () => {
+    karte(BEIDE);
+    D.hinweis = hinweisVon({ aktuell: 1, fassung: 1, text: HINWEIS_TEXT_FASSUNG, text_aktuell: HINWEIS_TEXT_FASSUNG + 1, am: "2026-11-20T08:00:00Z" });
+    expect(html()).toContain(">Verstanden</button>");
+    D.hinweis = hinweisVon({ aktuell: 1, fassung: 1, text: null, am: "2026-11-20T08:00:00Z" });
+    expect(html()).toContain(">Verstanden</button>");
+    D.hinweis = hinweisVon({ aktuell: 1, fassung: 1, text: HINWEIS_TEXT_FASSUNG, am: "2026-11-20T08:00:00Z" });
+    expect(html()).not.toContain("Verstanden");
   });
 
   it("AN + fassung courante → les liens seulement : « Datenschutzhinweis » · « Meine Daten » (44 px : button.tb-hinweis)", () => {
@@ -176,6 +200,60 @@ describe("① rendu réel : clé AUS = mêmes octets ; AN = la carte puis les li
   });
 });
 
+// ③ ------------------------------------------------------------------------------------------------
+describe("③ r2 · garde « Angaben vollständig » (verdict k97p) : clé AN, Angaben incomplètes → la case d'hier, mêmes octets", async () => {
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { default: MeinTagesbericht } = await import("../components/MeinTagesbericht.jsx");
+  const { faelligFuer, textFassungVon } = await import("../components/DatenschutzHinweis.jsx");
+  const html = (p = {}) => renderToStaticMarkup(<MeinTagesbericht heute={HEUTE} {...p} />);
+
+  it.each([
+    ["rien de rempli (aucune ligne)", { felder: null, version: 0, fassung: 1, vollstaendig: false, geaendert_am: null }],
+    ["cinq sur six", { felder: null, version: 5, fassung: 1, vollstaendig: false, geaendert_am: "2026-11-24T08:00:00.000Z" }],
+    ["pas encore lues, ou illisibles (serveur sans 20261125330000)", null],
+    ["réponse sans le champ", { felder: null, version: 3, fassung: 1 }],
+  ])("clé AN, %s : « Wer liest meinen Bericht? », le rendu de la clé AUS au bit près, le Hinweis non lu", (_n, angaben) => {
+    karte(BEIDE);
+    D.angaben = angaben;
+    const h = html();
+    expect(sha(h)).toBe(EMPREINTE_AUS);
+    expect(h).toContain(">Wer liest meinen Bericht?</button>");
+    expect(h).not.toContain(HINWEIS_TITEL);
+    expect(h).not.toContain("Verstanden");
+    expect(D.useHinweis, "la carte n'est pas montée : le Hinweis n'est pas lu").not.toHaveBeenCalled();
+    expect(D.useHinweisAngaben).toHaveBeenCalledWith({ an: true });
+    D.bandAn = true;
+    expect(sha(html()), "bande du Ressort : mêmes octets").toBe(EMPREINTE_AUS_BAND);
+  });
+
+  it("clé AN, lecture (nurLesen) : la garde ne lit rien, le rendu de lecture d'hier", () => {
+    karte(BEIDE);
+    D.angaben = { felder: null, version: 0, fassung: 1, vollstaendig: false, geaendert_am: null };
+    expect(sha(html({ profil: "p-ben", nurLesen: true, bandMelden: false }))).toBe(EMPREINTE_LESEN);
+    expect(D.useHinweisAngaben).not.toHaveBeenCalled();
+  });
+
+  it("clé AN, les six remplies (vollstaendig) : la carte, à la place de la case", () => {
+    karte(BEIDE);
+    D.angaben = ANGABEN_VOLL;
+    const h = html();
+    expect(h).toContain('class="tb-datenschutz"');
+    expect(h).not.toContain("Wer liest meinen Bericht?");
+    expect(D.useHinweis).toHaveBeenCalledWith({ an: true });
+  });
+
+  it("faelligFuer : le couple — fassung OU texte plus vieux, ou absent → due ; le même couple → pas due", () => {
+    expect(faelligFuer({ fassung: 1, text: 1 }, 1, 1)).toBe(false);
+    expect(faelligFuer({ fassung: 1, text: 1 }, 2, 1), "la fassung en base monte").toBe(true);
+    expect(faelligFuer({ fassung: 1, text: 1 }, 1, 2), "la version du texte monte").toBe(true);
+    expect(faelligFuer({ fassung: 1, text: null }, 1, 1), "confirmé avant r2").toBe(true);
+    expect(faelligFuer({ fassung: null, text: null }, 1, 1)).toBe(true);
+    expect(faelligFuer(null, 1, 1)).toBe(false);
+    expect(textFassungVon(null)).toBe(HINWEIS_TEXT_FASSUNG);
+    expect(textFassungVon({ text_aktuell: HINWEIS_TEXT_FASSUNG + 3 }), "le serveur plus neuf que ce client").toBe(HINWEIS_TEXT_FASSUNG + 3);
+  });
+});
+
 // ② ------------------------------------------------------------------------------------------------
 describe("② comportement (miniHooks)", async () => {
   vi.resetModules();
@@ -187,13 +265,13 @@ describe("② comportement (miniHooks)", async () => {
   const anker = (b, a) => finden(b, "data-anker", a)[0];
   beforeEach(() => { zuruecksetzen(); });
 
-  it("« Verstanden » appelle hinweisBestaetigen(HINWEIS_FASSUNG) ; la réponse acceptée → les liens", async () => {
+  it("« Verstanden » appelle hinweisBestaetigen(HINWEIS_FASSUNG, HINWEIS_TEXT_FASSUNG) ; la réponse acceptée → les liens", async () => {
     const e = <DatenschutzHinweis />;
     let b = await rendern(e, R);
     expect(text(anker(b, "tagesbericht.datenschutz.verstanden"))).toBe("Verstanden");
     anker(b, "tagesbericht.datenschutz.verstanden").props.onClick(); await ruhe();
     expect(D.bestaetigen).toHaveBeenCalledTimes(1);
-    expect(D.bestaetigen).toHaveBeenCalledWith(HINWEIS_FASSUNG);
+    expect(D.bestaetigen, "r2 : le couple (fassung, version du texte du code)").toHaveBeenCalledWith(HINWEIS_FASSUNG, HINWEIS_TEXT_FASSUNG);
     D.hinweis = hinweisVon({ aktuell: 1, fassung: 1, am: "2026-11-24T08:00:00.000Z" });   // le cache posé par useHinweis
     b = await rendern(e, R);
     expect(anker(b, "tagesbericht.datenschutz.karte")).toBeUndefined();
@@ -208,6 +286,41 @@ describe("② comportement (miniHooks)", async () => {
     b = await rendern(e, R);
     expect(text(finden(b, "role", "alert")[0])).toBe("Veraltete Fassung des Datenschutzhinweises — bitte neu laden");
     expect(anker(b, "tagesbericht.datenschutz.verstanden")).toBeTruthy();
+  });
+
+  it("r3 (k97p A2) · « Verstanden » envoie la Fassung du texte AFFICHÉ (angaben.fassung), pas le max avec le Hinweis", async () => {
+    D.hinweis = hinweisVon({ aktuell: 2, fassung: 1, am: "2026-11-20T08:00:00Z" });   // le Hinweis plus frais que les Angaben
+    D.angaben = { ...ANGABEN_VOLL, fassung: 1 };
+    const e = <DatenschutzHinweis />;
+    const b = await rendern(e, R);
+    expect(text(anker(b, "tagesbericht.datenschutz.karte"))).toContain(`Fassung 1.${HINWEIS_TEXT_FASSUNG}`);
+    anker(b, "tagesbericht.datenschutz.verstanden").props.onClick(); await ruhe();
+    expect(D.bestaetigen).toHaveBeenCalledWith(1, HINWEIS_TEXT_FASSUNG);
+    expect(D.bestaetigen).not.toHaveBeenCalledWith(2, expect.anything());
+  });
+
+  it("r3 (k97p A5) · « Verstanden » désactivé dit son motif en texte visible sous le bouton (aria-describedby)", async () => {
+    const e = <DatenschutzHinweis />;
+    for (const [setzen, motif] of [
+      [() => { D.hinweis = hinweisVon({ aktuell: 1, fassung: null, am: null }, { laeuft: true }); }, "Wird gespeichert …"],
+      [() => { D.angabenLaedt = true; }, "Der Hinweistext wird geladen …"],
+      [() => { D.angaben = { ...ANGABEN_VOLL, fassung: null }; }, "Der Hinweistext konnte nicht geladen werden – bitte die Seite neu laden."],
+    ]) {
+      D.hinweis = hinweisVon({ aktuell: 1, fassung: null, am: null }); D.angaben = ANGABEN_VOLL; D.angabenLaedt = false;
+      setzen();
+      const b = await rendern(e, R);
+      const k = anker(b, "tagesbericht.datenschutz.verstanden");
+      expect(k.props.disabled, motif).toBe(true);
+      const g = anker(b, "tagesbericht.datenschutz.verstanden-grund");
+      expect(g, motif).toBeTruthy();
+      expect(text(g)).toBe(motif);
+      expect(k.props["aria-describedby"]).toBe(g.props.id);
+      expect(k.props.title).toBe(motif);
+    }
+    D.hinweis = hinweisVon({ aktuell: 1, fassung: null, am: null }); D.angaben = ANGABEN_VOLL; D.angabenLaedt = false;
+    const b = await rendern(e, R);
+    expect(anker(b, "tagesbericht.datenschutz.verstanden").props.disabled, "actif : aucun motif").toBe(false);
+    expect(anker(b, "tagesbericht.datenschutz.verstanden-grund")).toBeUndefined();
   });
 
   it("relire : « Datenschutzhinweis » rouvre la carte (avec « Schließen », sans « Verstanden ») ; « Schließen » → les liens", async () => {
@@ -239,3 +352,4 @@ describe("② comportement (miniHooks)", async () => {
     expect(finden(b, "data-meine-daten")).toHaveLength(0);
   });
 });
+
