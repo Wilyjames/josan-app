@@ -127,9 +127,9 @@ async function daten() {
   await q(`insert into public.tagesbericht_zielgespraech_ziele (gespraech_id, ziel_id) values ($1, $2), ($3, $4), ($5, $6)`,
     [G.a, Z.a, G.b, Z.b, G.c, Z.c]);
   // G1 : deux Aufträge, une quittance chacun (index unique) ; l'une échue, l'autre gardée
-  await q(`insert into public.tagesbericht_auftraege (id, funktion_id, rolle, frist, erstellt_am, erstellt_von) values
-    ('tba-banc-alt-0001', 'tank', 'verwaltung', '2026-04-10T12:00:00Z', '2026-04-01T08:00:00Z', $1),
-    ('tba-banc-neu-0001', 'tank', 'verwaltung', '2027-03-10T12:00:00Z', '2027-03-01T08:00:00Z', $1)`, [K.gf.sub]);
+  await q(`insert into public.tagesbericht_auftraege (id, funktion_id, rolle, frist, erstellt_am) values
+    ('tba-banc-alt-0001', 'tank', 'verwaltung', '2026-04-10T12:00:00Z', '2026-04-01T08:00:00Z'),
+    ('tba-banc-neu-0001', 'tank', 'verwaltung', '2027-03-10T12:00:00Z', '2027-03-01T08:00:00Z')`);
   await q(`insert into public.tagesbericht_auftrag_empfang (id, auftrag_id, profil_id, art, grund, datum, am) values
     ($1, 'tba-banc-alt-0001', $2, 'haupt', 'haupt', '2026-04-01', '2026-04-01T09:00:00Z'),
     ($3, 'tba-banc-neu-0001', $4, 'haupt', 'haupt', '2027-03-01', '2027-03-01T09:00:00Z')`, [EMP.alt, K.bea.sub, EMP.neu, K.carl.sub]);
