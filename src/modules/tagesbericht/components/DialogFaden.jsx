@@ -75,15 +75,19 @@ function Nachricht({ n, jetzt, onKorrigieren, onZuruecknehmen, idPraefix }) {
 export default function DialogFaden({ nachrichten = [], rolle = "selbst", darfSchreiben = true, offenerPunkt = null, jetzt = null,
   idPraefix = "", titel = "", onSenden, onKorrigieren, onZuruecknehmen }) {
   const eigen = useId();
-  // k97p n° 7 : la fenêtre de 15 minutes court depuis l'heure SERVEUR d'écriture (korrigierbar_bis) contre une horloge
-  // qui avance (relue toutes les 30 s) — plus l'heure du montage ; les bancs passent `jetzt`
+  // k97p n° 7 : la fenêtre de 15 minutes court depuis l'heure SERVEUR d'écriture (korrigierbar_bis), contre l'heure
+  // relue au rendu — plus l'heure du montage. Une seule minuterie (jamais répétée, cas 13 de F1) : elle tombe à la
+  // prochaine fin de fenêtre d'un message à soi et repeint. Les bancs passent `jetzt`.
   const [uhr, setUhr] = useState(() => Date.now());
+  const naechstesEnde = (Array.isArray(nachrichten) ? nachrichten : [])
+    .filter((n) => n && n.eigen && !n.zurueckgezogen && n.korrigierbar_bis)
+    .map((n) => Date.parse(n.korrigierbar_bis)).filter((t) => Number.isFinite(t) && t >= uhr).sort((a, b) => a - b)[0];
   useEffect(() => {
-    if (jetzt != null) return undefined;
-    const t = setInterval(() => setUhr(Date.now()), 30000);
-    return () => clearInterval(t);
-  }, [jetzt]);
-  const jetztWert = jetzt == null ? uhr : jetzt;
+    if (jetzt != null || naechstesEnde == null) return undefined;
+    const t = setTimeout(() => setUhr(Date.now()), Math.max(0, naechstesEnde - Date.now()) + 1000);
+    return () => clearTimeout(t);
+  }, [jetzt, naechstesEnde]);
+  const jetztWert = jetzt == null ? Math.max(uhr, Date.now()) : jetzt;
   const basis = (idPraefix || "tb-dialog-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, ""));
   const [offen, setOffen] = useState(false);
   const [text, setText] = useState("");
