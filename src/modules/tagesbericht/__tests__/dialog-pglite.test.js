@@ -38,7 +38,8 @@ const MIG = "20261125220000_tagesbericht_dialog.sql";
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125220000_tagesbericht_dialog_inverse.sql");
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
-const ANDERE = ["20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql"];
+const ANDERE = ["20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
+  "20261125240000_tagesbericht_ziele.sql"];   // E1 (Ziele) : hors du monde du dialogue
 const RPC = ["tagesbericht_dialog_lesen(uuid,date,date)",
   "tagesbericht_rueckmeldung_schreiben(uuid,date,uuid,text,text,text,text,boolean)",
   "tagesbericht_rueckmeldung_korrigieren(uuid,text)", "tagesbericht_rueckmeldung_zuruecknehmen(uuid)",
