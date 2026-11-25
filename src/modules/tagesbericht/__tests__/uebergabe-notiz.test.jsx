@@ -91,6 +91,15 @@ const EMPREINTE = {
   "mein lesen": "d88f8d5d16d322ef2583c2108686759d0c889a7103b3f54e520417be7bcec144",
   "mein band": "e36e6edee475973038b0d871c061c0ad3d3c4cdefcf76ab991d8b5d671c4f1db",
 };
+// « Hier » sous la clé vertretung allumée (module ET vertretung) : D3 (MeineVertretung) est rendu sur la base intégrée.
+// Verdict TB.2 (concept v7) : hier = la base intégrée tb2/e-fix 0b5cc3a809, mêmes clés, mêmes doubles, SANS D4 — mesuré
+// là (rendu de MeinTagesbericht de 0b5cc3a809 sur ce monde). « mein lesen » (nurLesen) : D3 n'y est pas, même empreinte.
+const EMPREINTE_V = {
+  "mein": "ae2e9bb732440fad21b9a33198b14ebe6482827cc1e620a412b5465e2799ccf9",
+  "mein lesen": "d88f8d5d16d322ef2583c2108686759d0c889a7103b3f54e520417be7bcec144",
+  "mein band": "3df90bc2d7759e52839cc96f53be41562a9ac54f0785caa3fba05ec56bddab8f",
+};
+const vertretungWirksam = (k) => !!k && k["tagesbericht:modul"] === "an" && k["tagesbericht:vertretung"] === "an";
 const LESEN_GESTERN = [null, "2026-10-25", "2026-12-06"];
 const FUER_MICH = [{ id: "n-1", funktion_id: "verw", funktion: "Verwaltung", text: "Post liegt im Fach.\nBitte Montag verteilen.", tage: ["2026-11-23", "2026-11-24"] }];
 
@@ -117,8 +126,9 @@ describe("① clé AUS = l'écran d'hier au bit près", async () => {
     ["uebergabe « AN » (autre valeur)", { ...AN, "tagesbericht:uebergabe": "AN" }],
   ])("AUS (%s) : Mein Tagesbericht = les octets d'hier ; même lecture ; aucune requête d'Übergabe", (_n, k) => {
     karte(k);
+    const hier = vertretungWirksam(k) ? EMPREINTE_V : EMPREINTE;
     for (const [name, h] of Object.entries(FAELLE())) {
-      expect(sha(h), name).toBe(EMPREINTE[name]);
+      expect(sha(h), name).toBe(hier[name]);
       expect(h, name).not.toMatch(/tb-uebergabe/);
     }
     expect(D.lesen).toEqual([LESEN_GESTERN, ["p-x", "2026-10-25", "2026-12-06"], LESEN_GESTERN]);
@@ -128,14 +138,14 @@ describe("① clé AUS = l'écran d'hier au bit près", async () => {
     karte(AN);
     const h = mein();
     expect(h).toMatch(/<section class="tb-uebergabe"/);
-    expect(sha(h)).not.toBe(EMPREINTE.mein);
+    expect(sha(h)).not.toBe(EMPREINTE_V.mein);
     expect(h.indexOf("tb-uebergabe")).toBeGreaterThan(h.indexOf('role="tabpanel"'));
     expect(sha(mein({ profil: "p-x", nurLesen: true, bandMelden: false }))).toBe(EMPREINTE["mein lesen"]);
   });
   it("trois clés « an » sans rien à montrer (aucune fenêtre, aucune note) : rien n'est ajouté, les octets d'hier", () => {
     karte(AN);
     D.ueb = { eigene: [], fuer_mich: [] };
-    expect(sha(mein())).toBe(EMPREINTE.mein);
+    expect(sha(mein())).toBe(EMPREINTE_V.mein);
   });
 });
 
