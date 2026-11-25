@@ -46,6 +46,9 @@ import { tagesberichtDialogAn } from "../schalter.js";
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZieleTeam from "./ZieleTeam.jsx";
 import AblaufVerwaltung from "./AblaufVerwaltung.jsx";
+// E4 (25.11.2026) : les Zielgespräche sous l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:zielgespraech.
+import { tagesberichtZielgespraechAn } from "../schalter.js";
+import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -115,6 +118,7 @@ function mitAblauf(liste, extra) {
   if (!MIT_ABLAUF.has(liste)) MIT_ABLAUF.set(liste, Object.freeze([...liste, extra]));
   return MIT_ABLAUF.get(liste);
 }
+const zielgespraechAn = () => { try { return tagesberichtZielgespraechAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -289,6 +293,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
         {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
+        {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
       </div>
     </div>
   );

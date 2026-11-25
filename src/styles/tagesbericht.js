@@ -755,6 +755,30 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
+/* — 23 · Le Zielgespräch (E4, clé tagesbericht:zielgespraech) : « Mein Zielgespräch » de la personne, les Zielgespräche
+   de la GF dans l'onglet « Ziele » (posée après 21, AVANT 19 — F1 garde 19…17 pour elle — et 17, qui reste la dernière). Aucune couleur par personne, aucune échelle : le statut est un texte, jamais une note. — */
+.tb-zg{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.tb-zg>.tb-knopf{align-self:flex-start;min-height:var(--tap)}
+.tb-zg-inhalt,.tb-zg-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin:0;padding:0;list-style:none}
+.tb-zg-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
+.tb-zg-karte--zu{border-inline-start-color:var(--linie-stark)}
+.tb-zg-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-zg-kopf>h4{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
+.tb-zg-status{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche-tief);color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
+.tb-zg-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
+.tb-zg-teil{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-zg-teil>h5{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+.tb-zg-punkte{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0 0 0 var(--sp-4);font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-zg-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-zg-aktionen>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-zg-person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-2) 0;border-bottom:1px solid var(--linie)}
+.tb-zg-person>.tb-knopf{min-height:var(--tap)}
+.tb-zg-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body)}
+@media(max-width:640px){
+  .tb-zg-karte{padding:var(--sp-3)}
+  .tb-zg-aktionen>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
 /* — 19 · La saisie éclair (F1, fiche TB.2 FICHE 3, clé tagesbericht:schnell) : puces de statut, « Wie immer », le Geplant du dernier rapport, tâches repliées, la barre collante, le 40001 en deux colonnes, les entwürfe (posée AVANT 17, que A12 garde la dernière) — */
 .tb-status-puecke{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .tb-status-puck{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix),box-shadow var(--tr-fix)}

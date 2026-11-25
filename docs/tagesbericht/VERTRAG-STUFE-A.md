@@ -542,6 +542,26 @@ Vorschlag = { datum, abgewaehlt:true, gesperrt:false }                       // 
               auftragsbuch:{ erledigt:int }|null }                             // null = nicht gelesen
 ```
 
+### 2 decies. E4 · Zielgespräch (`20261125300000_tagesbericht_zielgespraech.sql`, clé `tagesbericht:zielgespraech`)
+Clé effective seulement avec `tagesbericht:modul` ET `tagesbericht:ziele`. RPC (authenticated, jamais anon) :
+- `tagesbericht_zielgespraech_lesen(p_profil uuid default null)` → `{ heute, profil_id, darf_planen, gespraeche:[Gespraech] }`
+  (soi ; une autre personne : leitung seulement, sinon 42501).
+- `tagesbericht_zielgespraech_schreiben(p_op jsonb)` → `Gespraech` ; UNE op, liste blanche des clés (autre clé → 22023) :
+  `planen {id, profil_id, datum, termin_ref}` (la GF = `sonder.vollzugriff` sans Administrator ; rejeu = même ligne) ·
+  `verschieben {id, version, datum, termin_ref}` · `absagen {id, version}` · `protokoll {id, version, rueckblick, unterstuetzung,
+  entwicklungsziele, vereinbarungen}` · `abschliessen {id, version}` (la GF qui a ouvert) · `vorbereiten {id, version, markiert,
+  punkte}` · `freigeben {id, version}` · `bestaetigen {id, version}` · `stellungnahme {id, version, text}` (la personne).
+  Version périmée → 40001.
+- `tagesbericht_zielgespraeche_uebersicht()` → `{ heute, darf_planen, personen:[{ profil_id, letztes, naechstes, status }] }` (leitung).
+`Gespraech` = `{ id, profil_id, datum, termin_ref, status ('geplant'|'gefuehrt'|'bestaetigt'|'stellungnahme'|'abgesagt'), version,
+vorbereitet, freigegeben_am, vorbereitung (leitung : null tant que non freigegeben), protokoll (personne : null tant que geplant),
+gefuehrt_am, frist_bis, nicht_bestaetigt, bestaetigt_am, stellungnahme, stellungnahme_am, eigen_gf, eigen_person, ziele:[uuid] }` —
+jamais l'uuid de la GF. Protocole : `{ rueckblick:[{ziel_id, text}] ≤ 20, unterstuetzung:[{text, wer:'leitung'|'person', bis}] ≤ 10,
+entwicklungsziele:[{titel, beschreibung, messart:'meilensteine'|'janein', bis, schritte:[text]}] ≤ 3, vereinbarungen }` — aucune
+valeur numérique. Les Entwicklungsziele proposés naissent dans `tagesbericht_ziele` à `bestaetigen` seulement. Client :
+`zielgespraech.js` (logique pure), `zielgespraechRepository.js`, `zielgespraechHooks.js` ; écrans `MeinZielgespraech` (Mein
+Tagesbericht), `ZielgespraecheTeam` (onglet « Ziele »), `ZielgespraechTeile`. Clé AUS : rien de cela.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -612,6 +632,8 @@ tb-vorschlag tb-vorschlag-kopf tb-vorschlag-marke tb-vorschlag-quelle tb-vorschl
 tb-vorschlag-ziel tb-vorschlag-aktion tb-herkunft   (F2 : Vorschlag « Aus dem Cockpit », §29 — §27 de la r3, renuméroté : 27 est C1-c ; boutons 44 px)
 tb-josan tb-josan-kopf tb-josan-meta tb-josan-text tb-josan-gruppe tb-josan-liste tb-josan-zeile tb-josan-zeile-text
 tb-josan-aktion tb-diktat tb-diktat-frage tb-diktat-text tb-diktat-knopf tb-diktat-vorlaeufig   (F3/F4 : Josan et dictée, §24 ; boutons 44 px)
+tb-zg tb-zg-inhalt tb-zg-liste tb-zg-karte tb-zg-karte--zu tb-zg-kopf tb-zg-status tb-zg-text tb-zg-teil tb-zg-punkte
+tb-zg-aktionen tb-zg-person tb-zg-meta                           (E4 : Zielgespräch, §2 decies, §23 après la §21, avant la §19 et la §17)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

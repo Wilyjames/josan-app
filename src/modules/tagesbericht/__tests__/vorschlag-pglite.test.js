@@ -127,7 +127,7 @@ const buch = (wer, liste) => q(`insert into public.smart_konto_ablage (profil, a
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, "20261125200000_tagesbericht_vertretung.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125270000_tagesbericht_ablauf.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // D1, C, B, E, G1, G2, A+3 (tb2/int2) : hors du monde de F2 (intégration TB.2)
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG, "20261125200000_tagesbericht_vertretung.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125270000_tagesbericht_ablauf.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125300000_tagesbericht_zielgespraech.sql"] });   // D1, C, B, E, G1, G2, A+3 (tb2/int2) : hors du monde de F2 (intégration TB.2)   // E4 (300000) : hors du monde (intégration TB.2)
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

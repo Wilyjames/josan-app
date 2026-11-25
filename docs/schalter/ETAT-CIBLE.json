@@ -1922,6 +1922,16 @@
    "fiche": "docs/schalter/tagesbericht-vorschlag.md",
    "migration": "20261125280000_tagesbericht_vorschlag.sql",
    "bemerkung": "25.11 (Tagesbericht F2, concept v7 §4 F2+, ordre direct du propriétaire) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vorschlag_lesen, tagesbericht_herkunft_lesen, tagesbericht_herkunft_setzen, tagesbericht_vorschlag_abwahl (tagesbericht_vorschlag_konto, 20261125280000) et par le client (panneau « Aus dem Cockpit », tagesberichtVorschlagAn). Absente (null) = AUS : 42501, rien lu ni écrit, aucun panneau, Stufe A au bit près. F2b (compteur du profil de paie) SUPPRIMÉ par décision du propriétaire (P2 NON) : aucune sous-clé. Valeur d allumage \"an\" après la relecture M8.ersatz-m3 et la DSFA (Art. 35) ; RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Retour : valeur \"aus\" par UPDATE, jamais de retrait de données (herkunft, vorschlag_aus restent)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:zielgespraech",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-zielgespraech.md",
+   "migration": "20261125300000_tagesbericht_zielgespraech.sql",
+   "bemerkung": "25.11 (Tagesbericht E4 · Zielgespräch, concept v7 §0 Q1/Q4 et §4 E, axe T4 §2.4) : clé PROPRE, effective seulement si tagesbericht:modul ET tagesbericht:ziele sont \"an\", lue par tagesbericht_zielgespraech_lesen, tagesbericht_zielgespraech_schreiben, tagesbericht_zielgespraeche_uebersicht (tagesbericht_zielgespraech_konto). Absente (null) = AUS : 42501, rien lu ni écrit ; client : Mein Tagesbericht et l onglet Ziele d hier. RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 (protocole sans échelle ni note ni classement, aucun lien de rémunération — P4 refusé par garde serveur). Retour : valeur \"aus\" par UPDATE, aucune donnée retirée."
   }
  ]
 }
