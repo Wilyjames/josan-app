@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tagesberichte Team – Kalender</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E6B6B}a:hover{color:#0A4F4F}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; background: #F5F3EE; font-family: Inter, system-ui, sans-serif; color: #1B1D21">
+
+<header style="background: #1B1D21; color: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 12px">
+<div style="width: 36px; height: 36px; border-radius: 10px; background: #0E6B6B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C7CBD1; text-transform: uppercase; letter-spacing: 0.05em">Geschäftsführung</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">Tagesberichte · Team</span></div>
+</div>
+<nav aria-label="Bereiche" style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Cockpit.dc.html" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Cockpit</a>
+<a href="Kalender.dc.html" aria-current="page" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #FFFFFF; font-weight: 600; border-bottom: 3px solid #5FC4BB">Kalender</a>
+<a href="Lesen.dc.html" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Lesen</a>
+<a href="Ziele.dc.html" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Ziele</a>
+<a href="#" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Stand</a>
+<a href="#" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Stamm</a>
+</nav>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Voriger Monat" style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #D6D1C7; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1D21" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">November 2026</h1>
+<button aria-label="Nächster Monat" style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #D6D1C7; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1D21" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<ul aria-label="Legende" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #4A4F57">
+<li style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #0E6B6B"></span>Berichtet</li>
+<li style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #FFFFFF; border: 2px solid #B4540F; box-sizing: border-box"></span>Offen</li>
+<li style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #E4E0D8"></span>Abwesend / frei</li>
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 20px; padding: 16px; overflow-x: auto; box-shadow: 0 1px 2px rgba(27,29,33,0.06)">
+<table style="border-collapse: separate; border-spacing: 4px; min-width: 980px; width: 100%">
+<thead>
+<tr>
+<th scope="col" style="text-align: left; font-size: 13px; color: #5B616B; font-weight: 600; padding: 4px 8px; width: 180px">Person</th>
+<sc-for list="{{tage}}" as="d" hint-placeholder-count="15">
+<th scope="col" style="{{d.kopf}}"><span style="display: block; font-size: 11px; color: #5B616B; font-weight: 500">{{d.wt}}</span>{{d.nr}}</th>
+</sc-for>
+<th scope="col" style="font-size: 13px; color: #5B616B; font-weight: 600; padding: 4px 8px; text-align: right">Quote</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{zeilen}}" as="z" hint-placeholder-count="6">
+<tr>
+<th scope="row" style="text-align: left; padding: 4px 8px; font-size: 14px; font-weight: 600; white-space: nowrap"><span style="display: block">{{z.name}}</span><span style="display: block; font-size: 12px; font-weight: 400; color: #5B616B">{{z.funktion}}</span></th>
+<sc-for list="{{z.zellen}}" as="c" hint-placeholder-count="15">
+<td style="padding: 0"><a href="Lesen.dc.html" aria-label="{{c.aria}}" style="{{c.style}}">{{c.txt}}</a></td>
+</sc-for>
+<td style="text-align: right; padding: 4px 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">{{z.quote}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5B616B">Ein Feld öffnet den Bericht dieses Tages in „Lesen“. Abwesenheiten zeigen nie den Grund.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const wt = ['Mo', 'Di', 'Mi', 'Do', 'Fr'];
+    const nrs = [9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 23, 24, 25, 26, 27];
+    const heuteIdx = 12;
+    const tage = nrs.map((n, i) => ({
+      wt: wt[i % 5], nr: String(n),
+      kopf: 'font-size: 14px; font-weight: 600; padding: 4px 0; text-align: center; min-width: 44px; ' + (i === heuteIdx ? 'color: #0E6B6B; border-bottom: 3px solid #0E6B6B;' : 'color: #1B1D21;')
+    }));
+    const muster = [
+      'bbbbbbbbbbbbb..', 'bbbbaabbbbbbb..', 'bbbbbbbboobbo..', 'bbbaaaaabbbbb..', 'bbbbbbbbbbbbb..', 'bbbbbbboooobo..'
+    ];
+    const leute = [['Anna', 'Disposition'], ['Ben', 'Qualitätsmanagement'], ['Clara', 'Einkauf'], ['David', 'Buchhaltung'], ['Ela', 'Personal'], ['Finn', 'Disposition']];
+    const cell = 'display: flex; align-items: center; justify-content: center; width: 100%; min-width: 44px; height: 44px; border-radius: 10px; box-sizing: border-box; text-decoration: none; font-size: 12px; font-weight: 600; ';
+    const zeilen = leute.map((p, r) => {
+      let ok = 0, soll = 0;
+      const zellen = nrs.map((n, i) => {
+        const c = muster[r][i];
+        const tag = wt[i % 5] + ' ' + n + '.11.';
+        if (c === 'b') { ok++; soll++; return { txt: '', aria: p[0] + ', ' + tag + ': berichtet', style: cell + 'background: #0E6B6B; color: #FFFFFF;' }; }
+        if (c === 'o') { soll++; return { txt: '!', aria: p[0] + ', ' + tag + ': offen', style: cell + 'background: #FFFFFF; border: 2px solid #B4540F; color: #8A4A0B;' }; }
+        if (c === 'a') { return { txt: '–', aria: p[0] + ', ' + tag + ': abwesend', style: cell + 'background: #E4E0D8; color: #4A4F57;' }; }
+        return { txt: '', aria: p[0] + ', ' + tag + ': noch nicht fällig', style: cell + 'background: #F5F3EE; border: 1.5px dashed #D6D1C7;' };
+      });
+      return { name: p[0], funktion: p[1], zellen, quote: Math.round(100 * ok / Math.max(soll, 1)) + ' %' };
+    });
+    return { tage, zeilen };
+  }
+}
+</script>
+</body>
+</html>

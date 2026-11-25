@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tagesberichte Team – Lesen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E6B6B}a:hover{color:#0A4F4F}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1100px; box-sizing: border-box; background: #F5F3EE; font-family: Inter, system-ui, sans-serif; color: #1B1D21">
+
+<header style="background: #1B1D21; color: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 12px">
+<div style="width: 36px; height: 36px; border-radius: 10px; background: #0E6B6B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C7CBD1; text-transform: uppercase; letter-spacing: 0.05em">Geschäftsführung</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">Tagesberichte · Team</span></div>
+</div>
+<nav aria-label="Bereiche" style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Cockpit.dc.html" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Cockpit</a>
+<a href="Kalender.dc.html" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Kalender</a>
+<a href="Lesen.dc.html" aria-current="page" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #FFFFFF; font-weight: 600; border-bottom: 3px solid #5FC4BB">Lesen</a>
+<a href="Ziele.dc.html" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Ziele</a>
+<a href="#" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Stand</a>
+<a href="#" style="display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 14px; text-decoration: none; color: #C7CBD1; border-bottom: 3px solid transparent">Stamm</a>
+</nav>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 28px 24px 48px; display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #5B616B; text-transform: uppercase; letter-spacing: 0.05em">Personen</h2>
+<sc-for list="{{leute}}" as="p" hint-placeholder-count="6">
+<a href="#" style="{{p.style}}" aria-current="{{p.current}}">
+<span style="{{p.avatar}}">{{p.init}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">{{p.name}}</span><span style="font-size: 12px; color: #5B616B">{{p.funktion}}</span></span>
+</a>
+</sc-for>
+</aside>
+
+<article style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: 0 1px 2px rgba(27,29,33,0.06)">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #0E6B6B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px">AN</span>
+<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Anna</h1><p style="margin: 2px 0 0; color: #5B616B; font-size: 14px">Disposition · Mittwoch, 25. November</p></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="height: 36px; padding: 0 12px; border-radius: 999px; background: #E3F0EE; color: #0A4F4F; font-size: 13px; font-weight: 600; display: flex; align-items: center">Büro</span>
+<span style="height: 36px; padding: 0 12px; border-radius: 999px; background: #F1EEE7; color: #1B1D21; font-size: 13px; font-weight: 600; display: flex; align-items: center">08:00 – 16:30 · 8,5 h</span>
+<button aria-label="Vorheriger Tag" style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #D6D1C7; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1D21" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button aria-label="Nächster Tag" style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #D6D1C7; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1D21" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+
+<section style="background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(27,29,33,0.06)">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid #EEEAE2">
+<span style="width: 10px; height: 32px; border-radius: 6px; background: #12808A"></span>
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Tourenplanung</h2>
+<span style="margin-left: auto; font-size: 12px; font-weight: 600; color: #1F4E8C; background: #E6EDF7; padding: 5px 10px; border-radius: 999px">Ziel: Leerfahrten senken</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0">
+<div style="padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #EEEAE2"><span style="font-size: 12px; font-weight: 600; color: #5B616B; text-transform: uppercase; letter-spacing: 0.04em">Erledigt</span><p style="margin: 0; font-size: 15px; line-height: 1.55">Touren Nord für Donnerstag geplant, zwei Fahrzeuge getauscht. Kunde Lager West bestätigt.</p></div>
+<div style="padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #EEEAE2"><span style="font-size: 12px; font-weight: 600; color: #5B616B; text-transform: uppercase; letter-spacing: 0.04em">Geplant</span><p style="margin: 0; font-size: 15px; line-height: 1.55">Wochenplan KW 49 bis Freitag fertig.</p></div>
+<div style="padding: 18px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5B616B; text-transform: uppercase; letter-spacing: 0.04em">Zielbezug &amp; Hindernisse</span><p style="margin: 0; font-size: 15px; line-height: 1.55">Fahrzeug 12 fällt aus, Ersatz erst ab Montag.</p><span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #8A4A0B; background: #FBEFE2; padding: 4px 10px; border-radius: 999px">Hindernis · Material</span></div>
+</div>
+
+<div style="background: #FAF9F6; border-top: 1px solid #EEEAE2; padding: 18px 24px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 600; color: #5B616B; text-transform: uppercase; letter-spacing: 0.05em">Dialog</h3>
+<div style="display: flex; gap: 10px; max-width: 560px">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #1B1D21; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">GF</span>
+<div style="background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 4px 14px 14px 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; line-height: 1.5">Danke! Bitte die Ersatzfahrzeuge im Plan markieren.</span><span style="font-size: 12px; color: #5B616B">11:05 · korrigierbar bis 11:20</span></div>
+</div>
+<div style="display: flex; gap: 10px; max-width: 560px; align-self: flex-end; flex-direction: row-reverse">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #0E6B6B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">AN</span>
+<div style="background: #E3F0EE; border-radius: 14px 4px 14px 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; line-height: 1.5">Ist erledigt, im Plan gelb markiert.</span><span style="font-size: 12px; color: #4A4F57">11:32 · gelesen</span></div>
+</div>
+<form style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap">
+<label style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5B616B">Rückmeldung
+<textarea rows="2" placeholder="Kurz und freundlich …" style="border-radius: 12px; border: 1.5px solid #D6D1C7; padding: 10px 12px; font-family: inherit; font-size: 14px; resize: vertical; background: #FFFFFF; color: #1B1D21"></textarea></label>
+<button type="button" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #D6D1C7; background: #FFFFFF; font-size: 14px; color: #1B1D21">Braucht GF</button>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #0E6B6B; color: #FFFFFF; font-size: 14px; font-weight: 600">Senden</button>
+</form>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 20px; padding: 16px 24px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 2px rgba(27,29,33,0.06)">
+<span style="width: 10px; height: 32px; border-radius: 6px; background: #B7791F"></span>
+<div style="flex: 1"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Reklamationen</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5B616B">Qualitätsmanagement · Vertretung</p></div>
+<span style="font-size: 12px; font-weight: 600; color: #8A4A0B; background: #FBEFE2; padding: 5px 10px; border-radius: 999px">nicht geschrieben</span>
+</section>
+</article>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const farben = ['#0E6B6B', '#1F4E8C', '#8A4A0B', '#6B3FA0', '#1D6B3A', '#9B2C4B'];
+    const raw = [['Anna', 'Disposition'], ['Ben', 'Qualitätsmanagement'], ['Clara', 'Einkauf'], ['David', 'Buchhaltung'], ['Ela', 'Personal'], ['Finn', 'Disposition']];
+    const leute = raw.map((p, i) => ({
+      name: p[0], funktion: p[1], init: p[0].slice(0, 2).toUpperCase(), current: i === 0 ? 'page' : 'false',
+      avatar: 'width: 36px; height: 36px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #FFFFFF; background: ' + farben[i] + ';',
+      style: 'display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border-radius: 14px; text-decoration: none; color: #1B1D21; ' + (i === 0 ? 'background: #FFFFFF; box-shadow: 0 1px 3px rgba(27,29,33,0.1); border: 1.5px solid #0E6B6B;' : 'background: transparent; border: 1.5px solid transparent;')
+    }));
+    return { leute };
+  }
+}
+</script>
+</body>
+</html>
