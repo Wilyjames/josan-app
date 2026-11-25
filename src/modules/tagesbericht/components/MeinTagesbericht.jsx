@@ -56,9 +56,10 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import WochenVorrat from "./WochenVorrat.jsx";
 import AuftraegeBlock from "./AuftraegeBlock.jsx";
+import MeineAblaufSchritte from "./MeineAblaufSchritte.jsx";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
 // D3 · la Vertretung, SEULEMENT sous la clé tagesbericht:vertretung (AUS : rien de monté, l'écran d'hier)
@@ -206,6 +207,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
   const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
+  const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
@@ -292,7 +294,6 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       ))}
     </div>
   ) : null;
-
   // la case du Hinweis : rien en lecture d'autrui ; la carte Art. 13 sous la clé ; sinon la question d'hier
   const hinweisTeil = nurLesen ? null : datenschutzAn ? <DatenschutzHinweis /> : <>
     <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
@@ -301,6 +302,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     </button>
     {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
   </>;
+  // la case entière (FIX8) : le bandeau des brouillons (F1) puis le Hinweis ; G2 y ajoute « Meine Ablauf-Schritte »
+  const hinweisFach = entwuerfe.length ? <>{entwuerfeBand}{hinweisTeil}</> : hinweisTeil;
 
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
@@ -314,7 +317,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       {/* FIX8 : UNE seule case pour le Hinweis (A+2) et le bandeau des brouillons (F1), celle de « Wer liest meinen
           Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
           aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
-      {entwuerfe.length ? <>{entwuerfeBand}{hinweisTeil}</> : hinweisTeil}
+      {/* G2 : « Meine Ablauf-Schritte » partage la MÊME case (clé AUS : la case d'hier, mêmes useId, mêmes octets) */}
+      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}

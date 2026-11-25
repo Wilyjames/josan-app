@@ -1902,6 +1902,16 @@
    "fiche": "docs/schalter/tagesbericht-auftrag.md",
    "migration": "20261125260000_tagesbericht_auftrag.sql",
    "bemerkung": "25.11 (Tagesbericht G1 · Auftrag, concept TB.2 v7 §4 G) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_auftrag_abteilung_setzen, tagesbericht_auftrag_anlegen, tagesbericht_auftraege_lesen, tagesbericht_auftrag_uebernehmen, tagesbericht_auftrag_auskunft (tagesbericht_auftrag_konto, 20261125260000). Absente (null) = AUS : 42501, rien lu ni écrit, aucun todo né, écrans d hier (mêmes objets). RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" SEULEMENT après que M8 a armé la porte C15 e18_01 (garde serveur des todos, 20261113432920, scharf = false aujourd hui) — tagesbericht_auftrag_anlegen refuse (42501) tant qu elle ne l est pas — et après la relecture M8.ersatz-m3. Retour : valeur \"aus\" par UPDATE ; les todos nés restent des todos, aucune donnée retirée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:ablauf",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-ablauf.md",
+   "migration": "20261125270000_tagesbericht_ablauf.sql",
+   "bemerkung": "25.11 (Tagesbericht G2 · Ablauf, chaînes de fonctions, ordre du propriétaire ; concept v7 §4 G) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_ablaeufe_lesen, tagesbericht_ablauf_schreiben, tagesbericht_ablauf_empfaenger, tagesbericht_ablauf_weitergabe_eintragen (le porteur du jour inscrit le relais de SON étape, sans droit neuf ; tagesbericht_ablauf_konto, 20261125270000) et, côté client, par src/modules/tagesbericht/ablaufKette.js (code générique funktion_folge de state:ketten, refus vorgaenger_offen de kette.js) et schalter.js (tagesberichtAblaufAn : onglet « Abläufe », bloc « Meine Ablauf-Schritte »). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit ; funktion_folge n existe pas ; les chaînes existantes au bit près (banc ablauf-kette.test.js). RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 (P5 : aucun lien paie) et la pose de D si possible (D1 ; en attendant, stub propre tagesbericht_ablauf_traeger = règle de la Stufe A). Retour : valeur \"aus\" par UPDATE ; les modèles restent, les dossiers lancés se figent (refus nommé), leurs tâches restent."
   }
  ]
 }

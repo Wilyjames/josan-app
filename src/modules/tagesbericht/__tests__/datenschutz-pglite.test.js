@@ -96,7 +96,7 @@ const zaehler = async () => ({
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   // D (20261125200000), C (20261125210000), B (20261125220000), G3 (20261125230000) E (20261125240000) et A+3 (20261125310000) lisent les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc)
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // G1 (260000, et 340000 qui exige D4) hors du monde (intégration TB.2)
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125270000_tagesbericht_ablauf.sql"] });   // G1 (260000, et 340000 qui exige D4) hors du monde (intégration TB.2) ; G2 (270000) hors du monde (intégration TB.2)
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

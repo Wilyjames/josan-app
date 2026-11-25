@@ -252,3 +252,12 @@ export { ZIELE_SCHALTER } from "./ziele.js";
 export function tagesberichtZieleAn() {
   try { return tagesberichtAn() && schalterAn("tagesbericht:ziele") === true; } catch { return false; }
 }
+
+/** G2 (Ablauf, chaînes de fonctions) : la clé propre (fiche docs/schalter/tagesbericht-ablauf.md). */
+export const ABLAUF_SCHALTER = "tagesbericht:ablauf";
+
+/** G2 : l'onglet « Abläufe » (leitung) et « Meine Ablauf-Schritte » (bureau) sont-ils allumés ? Il faut les DEUX clés
+ *  (`tagesbericht:modul` ET `tagesbericht:ablauf`) ; sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtAblaufAn() {
+  try { return tagesberichtAn() && schalterAn(ABLAUF_SCHALTER) === true; } catch { return false; }
+}

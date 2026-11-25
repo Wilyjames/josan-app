@@ -29,7 +29,7 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { LEITSATZ } from "../konstanten.js";
 import { useTeam } from "../hooks.js";
-import { tagesberichtAuftragAn, tagesberichtErinnerungAn, tagesberichtLernenAn } from "../schalter.js";
+import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtErinnerungAn, tagesberichtLernenAn } from "../schalter.js";
 import TeamCockpit from "./TeamCockpit.jsx";
 import StammEditor from "./StammEditor.jsx";
 import TeamKalender from "./TeamKalender.jsx";
@@ -45,6 +45,7 @@ import { tagesberichtDialogAn } from "../schalter.js";
 // E3 (25.11.2026) : l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : les onglets d'hier, mêmes objets).
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZieleTeam from "./ZieleTeam.jsx";
+import AblaufVerwaltung from "./AblaufVerwaltung.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -103,6 +104,17 @@ const MIT_AUFTRAG = new Map([
 ]);
 const auftragAn = () => { try { return tagesberichtAuftragAn() === true; } catch { return false; } };
 const mitAuftrag = (liste, an) => (an ? MIT_AUFTRAG.get(liste) || liste : liste);
+// G2 : l'onglet « Abläufe » — SEULEMENT sous read_from["tagesbericht:ablauf"] = "an" (et le module). Clé AUS : la liste
+//  REÇUE, le même objet ; allumée : une copie gelée, la même à chaque rendu (la bande ne repeint pas pour rien).
+const ablaufAn = () => { try { return tagesberichtAblaufAn() === true; } catch { return false; } };
+const ABLAUF_REITER = Object.freeze({ key: "ablauf", label: "Abläufe" });
+const ABLAUF_BEREICH = Object.freeze({ id: "ablauf", icon: "liste", titel: "Abläufe", unter: "Ketten von Funktionen: Vorlagen und laufende Abläufe.", segs: ["ablauf"] });
+const MIT_ABLAUF = new WeakMap();   // intégration TB.2 : plusieurs clés d'onglet = une liste neuve à chaque rendu, rien ne s'accumule
+function mitAblauf(liste, extra) {
+  if (!ablaufAn()) return liste;
+  if (!MIT_ABLAUF.has(liste)) MIT_ABLAUF.set(liste, Object.freeze([...liste, extra]));
+  return MIT_ABLAUF.get(liste);
+}
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -174,16 +186,18 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // Une seule clé d'onglet (ou aucune) : les listes figées de SON lot, les MÊMES objets (AUS = l'écran d'hier) ;
   // plusieurs : la base, puis Vertretung (D3), Ziele (E), Aufträge (G1, avant Vorschläge), Vorschläge (G3) en dernier.
   const plusieurs = [mitVertretung, mitZiele, auftraegeAn, mitLernen].filter(Boolean).length > 1;
-  const reiterListe = plusieurs
+  const reiterListe0 = plusieurs
     ? [...(mitStand ? REITER_MIT_STAND : REITER), ...(mitVertretung ? [VERTRETUNG_REITER] : []), ...(mitZiele ? [ZIELE_REITER] : []), ...(auftraegeAn ? [AUFTRAG_REITER] : []), ...(mitLernen ? [LERNEN_REITER] : [])]
     : mitVertretung ? [...(mitStand ? REITER_MIT_STAND : REITER), VERTRETUNG_REITER]
     : mitZiele ? (mitStand ? REITER_MIT_STAND_ZIELE : REITER_MIT_ZIELE)
     : mitAuftrag(mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER), auftraegeAn);
-  const bereiche = plusieurs
+  const bereiche0 = plusieurs
     ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), ...(mitVertretung ? [VERTRETUNG_BEREICH] : []), ...(mitZiele ? [ZIELE_BEREICH] : []), ...(auftraegeAn ? [AUFTRAG_BEREICH] : []), ...(mitLernen ? [LERNEN_BEREICH] : [])]
     : mitVertretung ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), VERTRETUNG_BEREICH]
     : mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE)
     : mitAuftrag(mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), auftraegeAn);
+  const reiterListe = mitAblauf(reiterListe0, ABLAUF_REITER);   // G2 : clé AUS, la même liste ; allumée, « Abläufe » en dernier
+  const bereiche = mitAblauf(bereiche0, ABLAUF_BEREICH);
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -241,7 +255,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && reiter !== "ziele" && reiter !== "auftraege" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && reiter !== "ziele" && reiter !== "auftraege" && reiter !== "ablauf" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -274,6 +288,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
         {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
+        {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
       </div>
     </div>
   );
