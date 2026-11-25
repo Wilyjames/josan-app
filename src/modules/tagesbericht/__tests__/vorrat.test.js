@@ -104,6 +104,7 @@ describe("② garde paie : un cas par code exclu, un par fragment", () => {
     ["krank", "krankmeldung_fehlt"], ["arbeitsunfaehig", "arbeitsunfaehigkeit_offen"], ["_au_", "au_fehlt"],
     ["vorschuss", "vorschuss_offen"], ["zeitbefund", "zeitbefund_offen"], ["zeitmeldung", "zeitmeldung_fehlt"],
     ["stundenzettel", "stundenzettel_fehlt"],
+    ["zeit_", "zeit_erfassung_offen"], ["zeiterfassung", "neue_zeiterfassung"], ["abzug", "fuhrpark_abzug_offen"],
   ])("fragment %s : un code à venir (%s) est exclu", (w, code) => {
     expect(VORRAT_LOHN_WORTTEILE).toContain(w);
     expect(istLohnRegel(code)).toBe(true);
@@ -114,6 +115,52 @@ describe("② garde paie : un cas par code exclu, un par fragment", () => {
     for (const c of andere) expect(istLohnRegel(c), c).toBe(false);
     expect(istLohnRegel("aufgabe_ueberfaellig")).toBe(false);
     expect(istLohnRegel("fahrer_au_fehlt")).toBe(true);
+  });
+  // r3 (R2, bus sf2r / l4wo) : les 31 règles réelles HORS paie, écrites EN TOUTES LETTRES (relecture P3) ; aucune n'est
+  // exclue à tort, en particulier par « abzug » ou « zeit_ » (ni par aucun autre fragment).
+  const HORS_PAIE_31 = Object.freeze([
+  "schicht_problem",
+  "ln_fehlt",
+  "ln_abgelehnt",
+  "schicht_unbestaetigt",
+  "kraftstoff_offen",
+  "beleg_fehlt",
+  "ma_nicht_planbar",
+  "aufgabe_ueberfaellig",
+  "einweisung_fehlt",
+  "kontrolle_offen",
+  "material_nicht_bereit",
+  "unterkunft_fehlt",
+  "fahrt_nach_planaenderung",
+  "bericht_kritisch",
+  "aufgabe_blockiert",
+  "ln_scan_ohne_zuordnung",
+  "ln_freigabe_ohne_empfaenger",
+  "ln_unterschrift_fehlt",
+  "ln_ruecklauf_zu_pruefen",
+  "ln_zuordnung_abweichung",
+  "pflicht_vor_einsatz",
+  "ln_korrektur_angefordert",
+  "nachweis_laeuft_ab",
+  "fahrzeug_tuev_laeuft_ab",
+  "fuehrerschein_laeuft_ab",
+  "material_rueckgabe_ueberfaellig",
+  "nk_wirksamkeit_offen",
+  "nk_frist_ueberschritten",
+  "dokument_auffaelligkeit",
+  "kette_schritt_wartet",
+  "nk_bewertung_offen",
+]);
+  it("la liste écrite des 31 règles hors paie = les règles réelles de entscheidungen.js moins les 4 codes de paie", () => {
+    const echt = [...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel).filter((c) => !VORRAT_LOHN_REGELN.includes(c));
+    expect([...HORS_PAIE_31].sort()).toEqual([...echt].sort());
+    expect(HORS_PAIE_31).toHaveLength(31);
+  });
+  it.each(HORS_PAIE_31.map((c) => [c]))("règle hors paie %s : ni « abzug » ni « zeit_ », aucun fragment, jamais exclue", (c) => {
+    expect(("_" + c + "_").includes("abzug"), "abzug").toBe(false);
+    expect(("_" + c + "_").includes("zeit_"), "zeit_").toBe(false);
+    expect(VORRAT_LOHN_WORTTEILE.filter((w) => ("_" + c + "_").includes(w))).toEqual([]);
+    expect(istLohnRegel(c)).toBe(false);
   });
   it("null / vide : refusé (rien d'inconnu n'entre)", () => {
     expect(istLohnRegel(null)).toBe(true);

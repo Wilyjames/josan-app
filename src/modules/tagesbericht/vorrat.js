@@ -42,6 +42,9 @@ export const VORRAT_LOHN_REGELN = Object.freeze([
 export const VORRAT_LOHN_WORTTEILE = Object.freeze([
   "lohn", "urlaub", "abwesenheit", "krank", "arbeitsunfaehig", "_au_", "vorschuss", "zeitbefund",
   "zeitmeldung", "stundenzettel",
+  "zeit_",           // r3 (R2) : le préfixe de T2 §4.1-2 (« zeit_… »), et tout mot qui finit par « zeit »
+  "zeiterfassung",   // r3 (R2)
+  "abzug",           // r3 (R2) : Fuhrpark-Abzug (retenue sur la paie)
 ]);
 
 /** LA TABLE signal → fonction → tâche, VALIDÉE par le propriétaire (bus ayfw ; proposition T2 §4.3), LISTE FERMÉE.

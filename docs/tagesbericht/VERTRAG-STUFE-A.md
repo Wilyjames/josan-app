@@ -182,7 +182,8 @@ Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht
 `docs/schalter/tagesbericht-vorrat.md`). **Dépend de D1** (`20261125200000`) : `public.tagesbericht_traeger_am(p_funktion text,
 p_datum date) → jsonb` (§D) ; la migration refuse de se poser sans elle (garde `to_regprocedure`). Pour chaque jour d de la KW et
 chaque fonction f d'une affectation non archivée du lecteur, (f, d) est rendu quand `traeger = soi` et `in_kraft` ; `art`, `rang`
-viennent du Traeger. La table signal → fonction → tâche **validée** (bus ayfw) est une constante, `tagesbericht_vorrat_standard()`
+viennent du Traeger ; clé `tagesbericht:vertretung` AUS (ou absente) : seulement `art = "haupt"` (R6, le remplacement ne
+se voit pas avant sa clé). La table signal → fonction → tâche **validée** (bus ayfw) est une constante, `tagesbericht_vorrat_standard()`
 = `VORRAT_STANDARD` de `vorrat.js` (27 lignes) : appliquée pour un typ que la GF n'a pas posé ; une ligne de la GF l'emporte, même
 éteinte. Aucun droit neuf, aucun `40001`. Toutes `SECURITY DEFINER` (sauf les constantes), `search_path ''`.
 

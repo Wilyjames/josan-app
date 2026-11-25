@@ -29,8 +29,10 @@
 --        monat_nicht_abschliessbar  (ziel « lohnmonat » : clôture du mois de paie)
 --      Les 29 autres règles (+ 2 à interrupteur) ne lisent ni n'écrivent la paie : le banc les pose une par une.
 --    · tagesbericht_vorrat_lohn_wortteile() : pour les codes À VENIR, tout code qui CONTIENT lohn, urlaub,
---      abwesenheit, krank, arbeitsunfaehig, vorschuss, zeitbefund, zeitmeldung, stundenzettel, ou le mot entier au
---      (« _au_ » dans « _<code>_ ») est refusé lui aussi.
+--      abwesenheit, krank, arbeitsunfaehig, vorschuss, zeitbefund, zeitmeldung, stundenzettel, le mot entier au
+--      (« _au_ » dans « _<code>_ »), zeit_ (le préfixe de T2 §4.1-2 : « zeit_… », et tout mot qui finit par zeit),
+--      zeiterfassung ou abzug (Fuhrpark-Abzug) est refusé lui aussi (r3, réserve R2 de M8.ersatz-m3, bus sf2r/l4wo ;
+--      le banc vérifie une à une que les 31 règles réelles hors paie passent).
 --    · tagesbericht_vorrat_ist_lohn(typ) = l'une ou l'autre. Refus de l'op : 22023 (T2 §4.1-2) « Änderung Nr. n
 --      ungültig — Signal der Lohnabrechnung … nie im Wochenvorrat ». La lecture filtre AUSSI.
 --  ②bis LA TABLE VALIDÉE (27 lignes, T2 §4.3) : tagesbericht_vorrat_standard(), une CONSTANTE jsonb (jumelle
@@ -46,7 +48,9 @@
 --    · traeger : pour chaque jour d de la KW et chaque fonction f d'une affectation NON archivée du lecteur (haupt
 --      ou vertretung) en vigueur ce jour, (f, d) est gardé quand tagesbericht_traeger_am(f, d) ->> 'traeger' = soi
 --      ET in_kraft ; art et rang viennent du Traeger. Aucune règle de D recopiée ici. Jamais un statut, jamais
---      l'id d'une autre personne ;
+--      l'id d'une autre personne. R6 (r3, M8.ctrl, bus l4wo) : clé tagesbericht:vertretung AUS (ou absente) =
+--      l'état d'avant, le remplacement ne se voit pas — seules les lignes art = 'haupt' sont gardées ; clé AN
+--      (tagesbericht_vertretung_an() de D1) : la règle complète de D1 ;
 --    · signale : les lignes ACTIVES de la GF, puis la table validée pour un typ que la GF n'a pas posé ; seulement
 --      les fonctions portées au moins un jour, non archivées ; jamais un code de paie ; thema_id null si la tâche
 --      est archivée (ou introuvable par son titre exact pour la table validée).
@@ -114,7 +118,7 @@ immutable
 set search_path = ''
 as $$
   select array['lohn', 'urlaub', 'abwesenheit', 'krank', 'arbeitsunfaehig', '_au_', 'vorschuss', 'zeitbefund',
-               'zeitmeldung', 'stundenzettel']::text[]
+               'zeitmeldung', 'stundenzettel', 'zeit_', 'zeiterfassung', 'abzug']::text[]
 $$;
 revoke all on function public.tagesbericht_vorrat_lohn_wortteile() from public, anon, authenticated;
 grant execute on function public.tagesbericht_vorrat_lohn_wortteile() to service_role;
@@ -526,7 +530,9 @@ begin
                     join public.tagesbericht_zuordnungen z
                       on z.profil_id = ich and z.archiviert_am is null
                      and z.gueltig_ab <= v_von + i and (z.gueltig_bis is null or z.gueltig_bis >= v_von + i)) k) x
-   where x.t ->> 'traeger' = ich::text and coalesce((x.t ->> 'in_kraft')::boolean, false);
+   where x.t ->> 'traeger' = ich::text and coalesce((x.t ->> 'in_kraft')::boolean, false)
+     -- R6 : sans la clé de D (tagesbericht:vertretung), le remplacement ne se voit pas — titulaire seulement
+     and (x.t ->> 'art' = 'haupt' or public.tagesbericht_vertretung_an());
   select coalesce(array_agg(distinct e ->> 'funktion_id'), '{}') into v_funk from jsonb_array_elements(v_traeger) e;
   return jsonb_build_object(
     'von', v_von, 'bis', v_von + 6, 'heute', v_heute,

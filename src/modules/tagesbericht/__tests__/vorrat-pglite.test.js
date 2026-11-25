@@ -13,6 +13,7 @@
 //   ③ op « signal » (clé AN) : posée, upsert (réaffectée), aktiv false, tout ou rien ; un cas par refus 22023
 //   ④ GARDE PAIE : un cas nommé par code exclu, un par fragment ; les 31 autres règles réelles passent
 //   ⑤ tagesbericht_vorrat_lesen : soi seul, KW en cours, (fonction, jour) gardé quand traeger_am(f, d).traeger = soi
+//     (R6, r3 : art vertretung seulement avec la clé tagesbericht:vertretung AN — un cas par état de la clé)
 //     et in_kraft (week-end : le titulaire ; jour d'absence du titulaire : le remplaçant) ; lignes de la GF, puis la
 //     table validée (tâche par titre exact) ; ligne éteinte = la table ne s'applique pas ; fonction non portée /
 //     archivée / code de paie posé en base : jamais ; tâche archivée → thema_id null ; aucune donnée d'autrui
@@ -86,9 +87,12 @@ const stammSchreiben = (wer, ops) => rpc(wer, "select public.tagesbericht_stamm_
 const schreiben = (wer, datum, t, version = null) =>
   rpc(wer, "select public.tagesbericht_tag_schreiben($1, $2::jsonb, $3) r", [datum, JSON.stringify(t), version]);
 const schalter = (werte) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
-  on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:vorrat') || excluded.value`,
+  on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:vorrat'
+    - 'tagesbericht:vertretung') || excluded.value`,
   [JSON.stringify(werte)]);
 const AN = { "tagesbericht:modul": "an", "tagesbericht:vorrat": "an" };
+/** R6 (r3) : la clé de D en plus — le remplacement ne se voit qu'avec elle. */
+const AN_D = { ...AN, "tagesbericht:vertretung": "an" };
 const signale = () => q("select typ, funktion_id, thema_id, aktiv from public.tagesbericht_signale order by typ");
 const sig = (typ, funktion_id = "tank", thema_id = T.tank, extra = {}) => ({ art: "signal", typ, funktion_id, thema_id, ...extra });
 const RECHTE = "select permission, rolle::text r from public.role_permissions order by 1, 2";
@@ -263,6 +267,7 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     ["krank", "krankmeldung_fehlt"], ["arbeitsunfaehig", "arbeitsunfaehigkeit_offen"], ["_au_", "au_fehlt"],
     ["vorschuss", "vorschuss_offen"], ["zeitbefund", "zeitbefund_offen"], ["zeitmeldung", "zeitmeldung_fehlt"],
     ["stundenzettel", "stundenzettel_fehlt"],
+    ["zeit_", "zeit_erfassung_offen"], ["zeiterfassung", "neue_zeiterfassung"], ["abzug", "fuhrpark_abzug_offen"],
   ])("④ GARDE PAIE · fragment %s : un code à venir (%s) → 22023, rien écrit", async (_w, c) => {
     await schalter(AN);
     const vorher = await signale();
@@ -281,6 +286,43 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect(await signale()).toEqual(vorher);
   });
 
+  // r3 (R2) : les 31 règles hors paie, une par une, au SERVEUR (tagesbericht_vorrat_ist_lohn) — aucune exclue à tort
+  it.each([
+  "schicht_problem",
+  "ln_fehlt",
+  "ln_abgelehnt",
+  "schicht_unbestaetigt",
+  "kraftstoff_offen",
+  "beleg_fehlt",
+  "ma_nicht_planbar",
+  "aufgabe_ueberfaellig",
+  "einweisung_fehlt",
+  "kontrolle_offen",
+  "material_nicht_bereit",
+  "unterkunft_fehlt",
+  "fahrt_nach_planaenderung",
+  "bericht_kritisch",
+  "aufgabe_blockiert",
+  "ln_scan_ohne_zuordnung",
+  "ln_freigabe_ohne_empfaenger",
+  "ln_unterschrift_fehlt",
+  "ln_ruecklauf_zu_pruefen",
+  "ln_zuordnung_abweichung",
+  "pflicht_vor_einsatz",
+  "ln_korrektur_angefordert",
+  "nachweis_laeuft_ab",
+  "fahrzeug_tuev_laeuft_ab",
+  "fuehrerschein_laeuft_ab",
+  "material_rueckgabe_ueberfaellig",
+  "nk_wirksamkeit_offen",
+  "nk_frist_ueberschritten",
+  "dokument_auffaelligkeit",
+  "kette_schritt_wartet",
+  "nk_bewertung_offen",
+].map((c) => [c]))("④ règle hors paie %s : tagesbericht_vorrat_ist_lohn = false (ni « abzug » ni « zeit_ »)", async (c) => {
+    expect((await eins("select public.tagesbericht_vorrat_ist_lohn($1) b", [c])).b).toBe(false);
+  });
+
   it("⑤ lesen : soi seul, KW en cours ; Bea porte « tank » (D1 : sauf le jeudi où elle est absente ; le week-end, elle) ; ses signaux", async () => {
     await schalter(AN);
     const r = await vorratLesen("bea");
@@ -292,8 +334,8 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect(r.signale).toEqual([{ typ: "beleg_fehlt", funktion_id: "tank", thema_id: T.tank, standard: false }]);
   });
 
-  it("⑤ lesen : Carl porte « ln » (titulaire) et « tank » le seul jeudi (remplaçant, D1) ; table validée pour ln (tâche par titre exact) ; jamais le statut de Bea", async () => {
-    await schalter(AN);
+  it("⑤ lesen : Carl porte « ln » (titulaire) et « tank » le seul jeudi (remplaçant, D1, clé tagesbericht:vertretung AN) ; table validée pour ln (tâche par titre exact) ; jamais le statut de Bea", async () => {
+    await schalter(AN_D);
     const r = await vorratLesen("carl");
     expect(r.traeger.filter((t) => t.funktion_id === "tank")).toEqual([{ funktion_id: "tank", datum: "2026-11-26", art: "vertretung", rang: null }]);
     expect(r.traeger.filter((t) => t.funktion_id === "ln").map((t) => t.art)).toEqual(Array(7).fill("haupt"));
@@ -312,6 +354,23 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect(json).not.toMatch(/"(urlaub|krank|frei)"|status/);
     expect(json).not.toContain(K.bea.sub);
     expect(json).not.toContain(K.gf.sub);
+  });
+
+  it.each([
+    ["absente", false, AN],
+    ["« aus »", false, { ...AN, "tagesbericht:vertretung": "aus" }],
+    ["« an »", true, AN_D],
+  ])("⑤ R6 · clé tagesbericht:vertretung %s : remplacement visible = %s", async (_n, sichtbar, werte) => {
+    await schalter(werte);
+    const r = await vorratLesen("carl");
+    // le titulaire (ln, 7 jours) dans les trois états ; le remplacement (tank, jeudi) seulement clé AN
+    expect(r.traeger.filter((t) => t.funktion_id === "ln").map((t) => t.art)).toEqual(Array(7).fill("haupt"));
+    expect(r.traeger.filter((t) => t.funktion_id === "tank")).toEqual(sichtbar ? [{ funktion_id: "tank", datum: "2026-11-26", art: "vertretung", rang: null }] : []);
+    expect(r.traeger.every((t) => sichtbar || t.art === "haupt")).toBe(true);
+    expect(r.signale.some((s) => s.funktion_id === "tank"), "les signaux suivent les fonctions portées").toBe(sichtbar);
+    // Bea (titulaire de tank) : la même chose dans les trois états — son jeudi d'absence n'est jamais à elle
+    const b = await vorratLesen("bea");
+    expect(b.traeger.map((t) => t.datum)).toEqual(["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-28", "2026-11-29"]);
   });
 
   it("⑤ lesen : une ligne de la GF l'emporte sur la table validée (autre tâche, ou éteinte)", async () => {
