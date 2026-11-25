@@ -70,6 +70,14 @@
 //  futur) et la tâche du jour : la ligne s'AJOUTE à la fin du champ Geplant de la tâche (rien n'est enlevé, Erledigt
 //  jamais touché), comme une frappe (même brouillon, même envoi après la pause, même version) ;
 //  `onZusatzUebernommen()` prévient l'appelant, qui oublie le geste. Absent : le rendu et le comportement d'hier.
+//
+//  F2 (Vorschlag, clé tagesbericht:vorschlag EN PLUS du module — `tagesberichtVorschlagAn()`) : pour SON jour, de
+//  aujourd'hui à J−7, jamais en lecture, jamais un jour futur ni un jour Urlaub / Krank / Frei, le panneau « Aus dem
+//  Cockpit » (VorschlagPanel) au-dessus des tâches. Un geste « Übernehmen » / « Anhängen » / « Erledigt » / « Noch
+//  offen » est une frappe comme une autre (même enregistrement, même conflit PT409 depuis FIX6) : jamais un champ rempli écrasé (on
+//  ajoute une ligne), jamais un statut ni une heure. La marque « aus Vorschlag » s'affiche aussitôt et part au serveur
+//  (tagesbericht_herkunft_setzen) APRÈS l'enregistrement réussi du champ ; une frappe sur un champ « vorschlag » le
+//  marque « vorschlag_bearbeitet ». Clé AUS : aucun panneau, aucune marque, aucune requête — l'éditeur d'hier.
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -78,6 +86,8 @@ import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
 import { STATUS, FELDER, statusLabel } from "../konstanten.js";
 import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
 import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
+import { tagesberichtVorschlagAn } from "../schalter.js";
+import VorschlagPanel, { HerkunftQuelle } from "./VorschlagPanel.jsx";
 import ThemaKarte, { EingabeRest } from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
@@ -303,6 +313,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [fokusThema, setFokusThema] = useState(null);
   const [gespeichertUm, setGespeichertUm] = useState(() => uhrzeit(serverTag && serverTag.geaendert_am));
   const [naechster, setNaechster] = useState(null);
+  // F2 : le Vorschlag, pour SON jour de J−7 à aujourd'hui seulement ; la marque « aus Vorschlag » (posée à l'instant,
+  // en attente d'envoi : { "thema:feld": wert }) par-dessus celle que le serveur a rendue.
+  const vorschlagAn = !nurLesen && !zukunft && /^\d{4}-\d{2}-\d{2}$/.test(String(datum || ""))
+    && String(datum) >= berlinTagPlus(heute, -7) && sicher(() => tagesberichtVorschlagAn(), false) === true;
+  // la provenance lue au serveur et la porte d'écriture de la marque : tenues par <HerkunftQuelle> (montée seulement
+  // clé AN : aucun hook ni requête de plus quand la clé est AUS — l'éditeur d'hier)
+  const [herkunftQ, setHerkunftQ] = useState(() => ({ herkunft: null, setzen: null }));
+  const [marken, setMarken] = useState(() => ({}));
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
   // la minuterie, l'écriture en cours. Lu et écrit dans les gestes et les effets seulement.
@@ -310,7 +328,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   if (box.current === null) {
     box.current = { entwurf: start.entwurf, version: serverVersion, serverVersion, datum, schluessel, dirty: start.dirty, beruehrt: new Set(start.beruehrt),
       geschrieben: geschriebenAus(serverTag), serverTag,
-      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null, fertig: false };
+      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null, fertig: false,
+      markenOffen: {}, markenSenden: null };
   }
 
   const speichern = async () => {
@@ -365,6 +384,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       }
     }
     if (typeof onGespeichert === "function") onGespeichert(out.tag);
+    if (z.markenSenden) z.markenSenden(tagDatum, out.tag);      // F2 : la marque part APRÈS le champ enregistré
     if (z.nochmal) { z.nochmal = false; z.speichern(); }
   };
 
@@ -400,7 +420,27 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     setNachgetragen(!!(st && st.nachgetragen));
   };
 
-  useEffect(() => { Object.assign(box.current, { speichern, planen, aufsetzen, serverTag }); });
+  /** F2 : envoyer les marques en attente dont le champ est enregistré et non vide (un refus les garde pour le prochain
+   *  enregistrement ; jamais avant le texte, jamais pour un autre jour). */
+  const markenSenden = (tagDatum, tag) => {
+    const z = box.current;
+    if (!vorschlagAn || tagDatum !== datum) return;
+    const gespeichert = {};
+    for (const e of (tag && tag.eintraege) || []) if (e && e.thema_id) gespeichert[e.thema_id] = e;
+    for (const [k, wert] of Object.entries(z.markenOffen)) {
+      if (!k.startsWith(tagDatum + "|")) continue;              // la marque d'un autre jour ne part jamais ici
+      const i = k.lastIndexOf(":");
+      const themaId = k.slice(tagDatum.length + 1, i), feld = k.slice(i + 1);
+      const e = gespeichert[themaId];
+      if (!e || e[feld] == null || String(e[feld]).trim() === "") continue;
+      if (typeof herkunftQ.setzen !== "function") continue;
+      Promise.resolve(herkunftQ.setzen({ thema_id: themaId, feld, wert })).then((r) => {
+        if (r && !r.fehler && z.markenOffen[k] === wert) delete z.markenOffen[k];
+      }, () => {});
+    }
+  };
+
+  useEffect(() => { Object.assign(box.current, { speichern, planen, aufsetzen, serverTag, markenSenden }); });
 
   // Un autre jour, ou une version neuve relue du serveur (après « Neu laden », ou d'un autre
   // appareil) : le brouillon repart du serveur — sauf pendant une frappe, et sauf notre propre écho.
@@ -511,6 +551,33 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (!schnell || !FELD_KEYS.includes(feld)) return;
     const alt = (box.current.entwurf.eintraege[themaId] || {})[feld];
     textAendern(themaId, feld, anhaengen(alt, zeile));
+  };
+  /** F2 : la marque d'un champ — celle posée à l'instant (clé « datum|thema:feld »), sinon celle du serveur. */
+  const markeVon = (themaId, feld) => {
+    const k = datum + "|" + themaId + ":" + feld;
+    if (Object.prototype.hasOwnProperty.call(marken, k)) return marken[k];
+    const h = herkunftQ.herkunft && herkunftQ.herkunft[themaId];
+    return (h && h[feld]) || null;
+  };
+  const markeSetzen = (themaId, feld, wert) => {
+    const k = datum + "|" + themaId + ":" + feld;
+    box.current.markenOffen[k] = wert;
+    setMarken((alt) => ({ ...alt, [k]: wert }));
+  };
+  /** F2 : une frappe de la personne ; sur un champ « vorschlag », la marque devient « vorschlag_bearbeitet ». */
+  const tippen = (themaId, feld, wert) => {
+    if (vorschlagAn && markeVon(themaId, feld) === "vorschlag") markeSetzen(themaId, feld, "vorschlag_bearbeitet");
+    textAendern(themaId, feld, wert);
+  };
+  /** F2 · « Übernehmen » / « Anhängen » : le texte proposé entre dans le brouillon (jamais un champ rempli écrasé :
+   *  une ligne de plus), puis part comme une frappe ; la marque suit après l'enregistrement. */
+  const uebernehmen = (themaId, feld, text, art) => {
+    if (!vorschlagAn || nurLesen || !themaId || !["erledigt", "geplant", "zielbezug"].includes(feld)) return;
+    const neu = String(text == null ? "" : text).trim();
+    if (!neu) return;
+    const alt = String(((box.current.entwurf.eintraege || {})[themaId] || {})[feld] || "");
+    textAendern(themaId, feld, alt.trim() ? alt.replace(/\s+$/, "") + "\n" + neu : neu);
+    markeSetzen(themaId, feld, art === "geplant_uebernommen" ? "geplant_uebernommen" : "vorschlag");
   };
 
   /** Reprendre (ou écarter) une saisie non enregistrée proposée sous son champ. */
@@ -728,6 +795,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         </div>
       ) : null}
 
+      {vorschlagAn ? <HerkunftQuelle datum={datum} onStand={setHerkunftQ} /> : null}
+      {vorschlagAn && !imVoraus && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status) ? (
+        <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell} />
+      ) : null}
+
       {(imVoraus ? [] : bloecke).map((b, bi) => {
         const f = (b && b.funktion) || {};
         const kopfId = basis + "-f-" + String(f.id || bi);
@@ -746,7 +818,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                 <ThemaKarte key={t.id} thema={t} nr={ti + 1} idPraefix={basis} nurLesen={nurLesen}
                   eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
-                  onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
+                  onAendern={(feld, wert) => (vorschlagAn ? tippen(t.id, feld, wert) : textAendern(t.id, feld, wert))}
+                  {...(vorschlagAn ? { herkunft: { erledigt: markeVon(t.id, "erledigt"), geplant: markeVon(t.id, "geplant"), zielbezug: markeVon(t.id, "zielbezug") } } : {})}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
                   {...(schnell ? { zweiSpalten: true, onFokus: (dedans) => fokusSetzen(t.id, dedans) } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}

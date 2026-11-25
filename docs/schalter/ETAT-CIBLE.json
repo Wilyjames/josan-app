@@ -1912,6 +1912,16 @@
    "fiche": "docs/schalter/tagesbericht-ablauf.md",
    "migration": "20261125270000_tagesbericht_ablauf.sql",
    "bemerkung": "25.11 (Tagesbericht G2 · Ablauf, chaînes de fonctions, ordre du propriétaire ; concept v7 §4 G) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_ablaeufe_lesen, tagesbericht_ablauf_schreiben, tagesbericht_ablauf_empfaenger, tagesbericht_ablauf_weitergabe_eintragen (le porteur du jour inscrit le relais de SON étape, sans droit neuf ; tagesbericht_ablauf_konto, 20261125270000) et, côté client, par src/modules/tagesbericht/ablaufKette.js (code générique funktion_folge de state:ketten, refus vorgaenger_offen de kette.js) et schalter.js (tagesberichtAblaufAn : onglet « Abläufe », bloc « Meine Ablauf-Schritte »). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit ; funktion_folge n existe pas ; les chaînes existantes au bit près (banc ablauf-kette.test.js). RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 (P5 : aucun lien paie) et la pose de D si possible (D1 ; en attendant, stub propre tagesbericht_ablauf_traeger = règle de la Stufe A). Retour : valeur \"aus\" par UPDATE ; les modèles restent, les dossiers lancés se figent (refus nommé), leurs tâches restent."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:vorschlag",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-vorschlag.md",
+   "migration": "20261125280000_tagesbericht_vorschlag.sql",
+   "bemerkung": "25.11 (Tagesbericht F2, concept v7 §4 F2+, ordre direct du propriétaire) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vorschlag_lesen, tagesbericht_herkunft_lesen, tagesbericht_herkunft_setzen, tagesbericht_vorschlag_abwahl (tagesbericht_vorschlag_konto, 20261125280000) et par le client (panneau « Aus dem Cockpit », tagesberichtVorschlagAn). Absente (null) = AUS : 42501, rien lu ni écrit, aucun panneau, Stufe A au bit près. F2b (compteur du profil de paie) SUPPRIMÉ par décision du propriétaire (P2 NON) : aucune sous-clé. Valeur d allumage \"an\" après la relecture M8.ersatz-m3 et la DSFA (Art. 35) ; RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Retour : valeur \"aus\" par UPDATE, jamais de retrait de données (herkunft, vorschlag_aus restent)."
   }
  ]
 }

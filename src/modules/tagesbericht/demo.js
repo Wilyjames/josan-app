@@ -52,6 +52,10 @@
 //  ausgeschaltet », `lesen` et `stammLesen` rendent la forme d'hier au bit près, le référentiel ignore rang et geteilt.
 //  AN = `lesen` rend vertretung_aktiv v2 [{ funktion_id, datum, rang }] (traegerAm, [heute − 7 ; heute + 90]) et le
 //  rang des affectations ; `stammLesen` rend geteilt, rang et korrekturen (D0).
+//  F2 (Vorschlag) — `vorschlagLesen`, `herkunftLesen`, `herkunftSetzen`, `vorschlagAbwahl` suivent 20261125280000 (mêmes
+//  formes, mêmes refus) ; le Verlauf de démo est INVENTÉ (quelques actes d'Anna, aujourd'hui et hier ; aucun journal lu),
+//  le livre des ordres aussi. `vorschlag: false` = la clé AUS (42501 « Der Vorschlag ist ausgeschaltet »). Écart voulu :
+//  la démo ouvre le Vorschlag à Anna bien qu'elle voie aussi la vue de la Leitung (le serveur refuse la leitung).
 //
 //  DONNÉES INVENTÉES : trois fonctions, huit tâches en vigueur (+ deux d'historique), quatre
 //  personnes de démo en activité et une partie. Aucun nom réel, aucune donnée du classeur. Rien n'est écrit au serveur ni sur
@@ -870,7 +874,71 @@ function vertretungKarteAn() {
   try { return schalterAn("tagesbericht:modul") === true && schalterAn("tagesbericht:vertretung") === true; } catch { return false; }
 }
 
-export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true, vertretung = vertretungKarteAn, vorrat = true } = {}) {
+// ---- F2 · Vorschlag (20261125280000) : mêmes formes, mêmes refus, MOT POUR MOT ; comptes seulement ----
+const VORSCHLAG_AUS = "Der Vorschlag ist ausgeschaltet";
+const VORSCHLAG_FENSTER = "Vorschlag nur für heute und die letzten 7 Tage";
+const HERKUNFT_WERTE = Object.freeze(["vorschlag", "vorschlag_bearbeitet", "geplant_uebernommen"]);
+function vorschlagFenster(heute, datum) {
+  if (!istDatum(datum) || datum > heute || datum < berlinTagPlus(heute, -7)) refus(VORSCHLAG_FENSTER, "22023");
+}
+const herkunftSchl = (ich, datum, thema) => `${ich}|${datum}|${thema}`;
+function vorschlagAuf(s, ich, heute, datum) {
+  vorschlagFenster(heute, datum);
+  if ((s.vorschlagAus || []).includes(ich)) return { datum, abgewaehlt: true, gesperrt: false };
+  const tag = s.tage.find((g) => g.profil_id === ich && g.datum === datum);
+  if (tag && STATUS_OHNE_BERICHT.includes(tag.status)) return { datum, abgewaehlt: false, gesperrt: true };
+  const frueher = s.tage.filter((g) => g.profil_id === ich && g.datum < datum && g.datum >= berlinTagPlus(datum, -14)
+    && g.eintraege.some((e) => e.geplant != null)).sort((a, b) => nachTyp(b.datum, a.datum))[0];
+  const letzter_tag = frueher ? { datum: frueher.datum, geplant: frueher.eintraege.filter((e) => e.geplant != null).length } : null;
+  // le Verlauf de démo : quelques actes INVENTÉS d'Anna, le jour même et la veille (aucun journal réel n'est lu)
+  const erste = [...themenAm(s, ich, datum)].sort(nachTyp)[0] || null;
+  const gruppen = datum === heute ? [
+    { rolle: "verwaltung", domaene: "planung", anzahl: 14, aktionen: [{ aktion: "schicht_zugewiesen", anzahl: 9 }, { aktion: "schicht_geaendert", anzahl: 5 }], thema_id: erste },
+    { rolle: "verwaltung", domaene: "material", anzahl: 3, aktionen: [{ aktion: "ausgabe_gebucht", anzahl: 3 }], thema_id: null },
+  ] : datum === berlinTagPlus(heute, -1) ? [
+    { rolle: "verwaltung", domaene: "planung", anzahl: 6, aktionen: [{ aktion: "schicht_zugewiesen", anzahl: 6 }], thema_id: erste },
+  ] : [];
+  return { datum, abgewaehlt: false, gesperrt: false, letzter_tag,
+    verlauf: { anzahl: gruppen.reduce((n, g) => n + g.anzahl, 0), gruppen },
+    auftragsbuch: datum === heute ? { erledigt: 2 } : { erledigt: 0 } };
+}
+function herkunftLesenAuf(s, ich, datum) {
+  if (!istDatum(datum)) refus("Datum fehlt", "22023");
+  const tag = s.tage.find((g) => g.profil_id === ich && g.datum === datum);
+  const herkunft = {};
+  for (const e of (tag && tag.eintraege) || []) {
+    const h = (s.herkunft || {})[herkunftSchl(ich, datum, e.thema_id)] || {};
+    const w = {};
+    for (const f of FELDER) if (e[f] != null && h[f]) w[f] = h[f];
+    if (Object.keys(w).length) herkunft[e.thema_id] = w;
+  }
+  return { datum, herkunft };
+}
+function herkunftSetzenAuf(s, ich, heute, { p_datum, p_thema_id, p_feld, p_wert } = {}) {
+  vorschlagFenster(heute, p_datum);
+  if (!FELDER.includes(p_feld)) refus("Herkunft: Feld ungültig", "22023");
+  if (p_wert != null && !HERKUNFT_WERTE.includes(p_wert)) refus("Herkunft: Wert ungültig", "22023");
+  const tag = s.tage.find((g) => g.profil_id === ich && g.datum === p_datum);
+  if (!tag) refus("Bitte zuerst speichern", "22023");
+  if (STATUS_OHNE_BERICHT.includes(tag.status)) refus("An diesem Tag gibt es keinen Vorschlag", "22023");
+  const e = tag.eintraege.find((x) => x.thema_id === p_thema_id);
+  if (!e || (p_wert != null && e[p_feld] == null)) refus("Bitte zuerst speichern", "22023");
+  if (!s.herkunft) s.herkunft = {};
+  const k = herkunftSchl(ich, p_datum, p_thema_id);
+  const neu = { ...(s.herkunft[k] || {}) };
+  if (p_wert == null) delete neu[p_feld]; else neu[p_feld] = p_wert;
+  for (const f of FELDER) if (e[f] == null) delete neu[f];
+  s.herkunft[k] = neu;
+  return { datum: p_datum, thema_id: p_thema_id, herkunft: neu };
+}
+function abwahlAuf(s, ich, aus) {
+  if (typeof aus !== "boolean") refus("Ja oder Nein", "22023");
+  const rest = (s.vorschlagAus || []).filter((p) => p !== ich);
+  s.vorschlagAus = aus ? [...rest, ich] : rest;
+  return { abgewaehlt: aus };
+}
+
+export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true, vertretung = vertretungKarteAn, vorrat = true, vorschlag = true } = {}) {
   const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
   let s = anfang(heuteJetzt());
   const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
@@ -881,6 +949,9 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
   const vertretungAn = () => { try { return (typeof vertretung === "function" ? vertretung() : vertretung) === true; } catch { return false; } };
   const nurVertretung = () => { if (!vertretungAn()) refus(VERTRETUNG_AUS, "42501"); };
   const nurVorrat = () => { if (!vorrat) refus("Wochenvorrat ist ausgeschaltet", "42501"); };   // C1 : clé tagesbericht:vorrat
+  // F2 : la démo ouvre le Vorschlag à la personne de démo, même si elle voit aussi la vue de la Leitung (comme le
+  // reste de la démo, pour que l'écran se montre) ; le serveur, lui, refuse la leitung (42501).
+  const nurVorschlag = () => { if (!vorschlag) refus(VORSCHLAG_AUS, "42501"); };
   return Object.freeze({
     ich,
     lesen: ({ profil = null, von, bis } = {}) => tor(() => {
@@ -934,6 +1005,11 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
     kannNicht: (args = {}) => tor(() => { nurVertretung(); return kannNichtAuf(s, ich, heuteJetzt(), args); }),
     /** C1 · la réserve de la KW en cours de SOI (tagesbericht_vorrat_lesen ; vorratDemo.js, démo seulement). */
     vorratLesen: () => tor(() => { nurVorrat(); return demoVorratAuf(s, ich, heuteJetzt()); }),
+    /** F2 · les sources du brouillon de SOI (comptes seulement ; le Verlauf de démo est inventé). */
+    vorschlagLesen: (datum) => tor(() => { nurVorschlag(); return vorschlagAuf(s, ich, heuteJetzt(), datum); }),
+    herkunftLesen: (datum) => tor(() => { nurVorschlag(); return herkunftLesenAuf(s, ich, datum); }),
+    herkunftSetzen: (args = {}) => tor(() => { nurVorschlag(); return herkunftSetzenAuf(s, ich, heuteJetzt(), args); }),
+    vorschlagAbwahl: (aus) => tor(() => { nurVorschlag(); return abwahlAuf(s, ich, aus); }),
     /** Bancs : l'état brut (copie). */
     _stand: () => kopie(s),
   });

@@ -33,6 +33,8 @@ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125110000
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
 const DATENSCHUTZ = "20261125100000_tagesbericht_datenschutz.sql";
+// F2 (20261125280000) lit les tables du lot 1 : hors du monde (son banc : vorschlag-pglite.test.js)
+const VORSCHLAG = "20261125280000_tagesbericht_vorschlag.sql";
 const LOESCHEN = "tagesbericht:aufbewahrung_loeschen";
 // l'étape D (20261125200000) suit le lot 1 : hors du monde (elle lit les tables du lot 1)
 const VERTRETUNG = "20261125200000_tagesbericht_vertretung.sql";
@@ -92,7 +94,7 @@ const erinnerung = (an, tagDatum, extra = {}) => q(`insert into public.tagesberi
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   // D (20261125200000), C (20261125210000), B (20261125220000), G3 (20261125230000) E (20261125240000) et A+3 (20261125310000) lisent les tables du lot 1 : hors du monde (rejouée après la base, elle n'est pas l'objet de ce banc)
-  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125270000_tagesbericht_ablauf.sql"] });   // G1 (260000, et 340000 qui exige D4) hors du monde (intégration TB.2) ; G2 (270000) hors du monde (intégration TB.2)
+  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125270000_tagesbericht_ablauf.sql", VORSCHLAG] });   // G1 (260000, et 340000 qui exige D4) hors du monde (intégration TB.2) ; G2 (270000) hors du monde (intégration TB.2)   // F2 (280000) hors du monde (intégration TB.2)
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

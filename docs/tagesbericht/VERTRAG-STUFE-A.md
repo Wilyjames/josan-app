@@ -511,6 +511,37 @@ Auskunft (Art. 15 / 20) : 20261125340000 (numéro PROPOSÉ, après D4 2026112532
 `tagesbericht_auskunft()` la section `auftrag_quittungen: [{ auftrag_id, funktion_id, funktion, rolle, art, datum, am,
 frist }]` — seulement s'il y en a (sinon le JSON de D4 au bit près) ; jamais le `grund`.
 
+### 2 nonies. Vorschlag (F2 `20261125280000` — concept v7 §4 F2+ ; F2b SUPPRIMÉ, décision du propriétaire P2 NON)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vorschlag"] = "an"` (fiche
+`docs/schalter/tagesbericht-vorschlag.md`) ; l'une absente = 42501 « Der Vorschlag ist ausgeschaltet ». Qui :
+`tagesbericht_konto()` = `buero` SEULEMENT (la leitung, `sonder.vollzugriff`, reçoit 42501 « Keine Berechtigung — der
+Vorschlag gehört nur zum eigenen Büro-Konto ») ; anon, Mitarbeiter, inactif → 42501. **Aucun paramètre de profil.**
+Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''` ; aucune n'écrit dans `event_log` ni `app_state`.
+
+| RPC (EXECUTE `authenticated`, `service_role`) | Paramètres | Rend |
+|---|---|---|
+| `tagesbericht_vorschlag_lesen` | `p_datum date` ∈ [heute − 7 ; heute] (Berlin), sinon 22023 « Vorschlag nur für heute und die letzten 7 Tage » | `Vorschlag` |
+| `tagesbericht_herkunft_lesen` | `p_datum date` (null → 22023 « Datum fehlt ») | `{ datum, herkunft: { <thema_id>: { feld: wert } } }` (champs non vides) |
+| `tagesbericht_herkunft_setzen` | `p_datum date` (fenêtre ci-dessus), `p_thema_id uuid`, `p_feld "erledigt"\|"geplant"\|"zielbezug"`, `p_wert "vorschlag"\|"vorschlag_bearbeitet"\|"geplant_uebernommen"\|null` (null = retirer) | `{ datum, thema_id, herkunft }` |
+| `tagesbericht_vorschlag_abwahl` | `p_aus bool` (null → 22023 « Ja oder Nein ») | `{ abgewaehlt }` |
+
+Internes (`service_role` seul) : `tagesbericht_vorschlag_an()`, `tagesbericht_vorschlag_konto()`, `tagesbericht_vorschlag_iso_tag(text)`.
+Refus de `herkunft_setzen` : 22023 « Herkunft: Feld ungültig » / « Herkunft: Wert ungültig » ; 22023 « Bitte zuerst
+speichern » (aucun jour, aucune entrée, ou champ vide) ; 22023 « An diesem Tag gibt es keinen Vorschlag » (Urlaub /
+Krank / Frei). Ni version ni korrektur : la marque n'est pas le texte. `tagesbericht_tag_json` ne rend JAMAIS la marque
+(la leitung ne la voit pas) ; `Auskunft.person` porte désormais aussi `vorschlag_aus`.
+
+```
+Vorschlag = { datum, abgewaehlt:true, gesperrt:false }                       // opposition (Art. 21) : rien lu
+          | { datum, abgewaehlt:false, gesperrt:true }                       // Urlaub / Krank / Frei du jour : rien lu
+          | { datum, abgewaehlt:false, gesperrt:false,
+              letzter_tag:{ datum, geplant:int }|null,                         // le dernier jour (≤ 14 j) avec un « Geplant »
+              verlauf:{ anzahl:int, gruppen:[{ rolle, domaene, anzahl:int,
+                        aktionen:[{ aktion, anzahl:int }] /* ≤ 3 */, thema_id|null }] }|null,   // null = nicht gelesen
+              auftragsbuch:{ erledigt:int }|null }                             // null = nicht gelesen
+```
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -577,6 +608,8 @@ tb-ziel-auszug-liste                                               (E1–E3 : Zi
 tb-auftrag tb-auftrag-kopf tb-auftrag-liste tb-auftrag-karte tb-auftrag-karte--vertretung tb-auftrag-titel tb-auftrag-meta
 tb-auftrag-zustand tb-auftrag-zustand--ueberfaellig tb-auftrag-zustand--ohne-quittung tb-auftrag-zustand--uebernommen
 tb-auftrag-aktion tb-auftrag-form tb-auftrag-frist tb-auftrag-uebersicht   (G1 : Aufträge, §26 ; boutons de tb-auftrag-aktion = 44 px)
+tb-vorschlag tb-vorschlag-kopf tb-vorschlag-marke tb-vorschlag-quelle tb-vorschlag-liste tb-vorschlag-zeile tb-vorschlag-text
+tb-vorschlag-ziel tb-vorschlag-aktion tb-herkunft   (F2 : Vorschlag « Aus dem Cockpit », §29 — §27 de la r3, renuméroté : 27 est C1-c ; boutons 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
