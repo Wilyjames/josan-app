@@ -29,6 +29,8 @@ const BAND = !args.includes("--ohne-band");   // --app : la clé ui:entete_model
 const NODE_MODULES = process.env.TB_BANC_NODE_MODULES || "/home/user/josan-app/node_modules";
 fs.mkdirSync(OUT, { recursive: true });
 
+// --nur id1,id2 : seulement ces écrans (noms de capture sans largeur/thème) ; --themen hell,dunkel
+const NUR = (opt("--nur", "") || "").split(",").map((x) => x.trim()).filter(Boolean);
 const BREITEN = [390, 1500].concat(args.includes("--a9-360") ? [360] : []);
 // bruit du banc lui-même (client Vite sans websocket dans le navigateur de banc) : jamais compté
 const HARNAIS_BRUIT = /\[vite\]|WebSocket connection to 'ws:|Failed to send error to Vite server/;
@@ -216,7 +218,7 @@ function messen() {
         const konsole = [];
         page.on("console", (m) => { if (m.type() === "error" && !HARNAIS_BRUIT.test(m.text())) konsole.push(m.text().slice(0, 160)); });
         page.on("pageerror", (e) => konsole.push("pageerror: " + String(e.message).slice(0, 160)));
-        if ((breite === 360 && sz.id !== "mein-monat") || (sz.nur && !sz.nur.includes(breite))) { await page.close(); continue; }
+        if ((breite === 360 && sz.id !== "mein-monat") || (sz.nur && !sz.nur.includes(breite)) || (NUR.length && !NUR.includes(sz.name || sz.id))) { await page.close(); continue; }
         const q = new URLSearchParams({ demo: "dispo", szene: sz.id, theme: thema }); if (sz.fehler) q.set("tb_fehler", sz.fehler);
         let fehler = null, m = null;
         try {

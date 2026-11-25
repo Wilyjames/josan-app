@@ -1,0 +1,27 @@
+# T10 · Relecture de la tête `81e028fea4`
+
+Base : worktree neuf `/home/user/tb-wt-81e`. Diff relu : `fbe7554b13..81e028fea4` (3 commits : a8a16b2a2b Lesen, 9826c5df7c brouillons, 81e028fea4 garde « thema » ; 9 fichiers, +736/−19). Banc visuel sur la copie jetable avec A10 puis A12 et `ui:entete_alle_1123` = an ; contraste normalisé par canvas. Seuls les écrans touchés ont été rejoués, avec la matrice des heures en sombre (`css/stufe-a-81e/VERDICT.md`, 20 captures).
+Bancs du module : `TZ=Europe/Berlin npx vitest run src/modules/tagesbericht` → 19 fichiers, 541 tests, **EXIT=0** (`vitest-81e.log`).
+Aucune pose, rien sur le bus, rien commité, démo seulement.
+
+## Verdict ligne par ligne
+
+| Point | Verdict | Preuve |
+|---|---|---|
+| **Lesen (doublon)** | **LEVÉ** | `components/PersonLeser.jsx` (a8a16b2a2b) ne rend plus que « ‹ Andere Person » (`data-anker="tagesbericht.leser.andere"`). Le nom et « Nur lesen » n'apparaissent qu'une fois, dans le `tb-kopf` de MeinTagesbericht. Captures `mein-nurlesen_{390,1500}_{hell,dunkel}.png` : un seul en-tête, une seule barre de période. Le critère automatique marque encore « ÉCART » (2 h2) : le second h2 est la date du jour, ce n'est pas un doublon. Banc `team-kalender.test.jsx` (+17). |
+| **Upsert `thema`** | **LEVÉ** | Migration neuve `20261125000000_tagesbericht_thema_garde.sql`. Elle ne fait qu'un `create or replace` de `tagesbericht_stamm_schreiben`. Comparé ligne à ligne au corps de 20261124210000, la **seule** différence est la garde : sur un id existant, `funktion_id` ne change jamais (22023) ; `titel` ne change que sans aucune entrée (22023) ; `on conflict` ne met plus `funktion_id` à jour. Au gabarit : `security definer` + `search_path ''` ; `tagesbericht_konto() <> 'leitung'` → 42501 ; aucun DELETE ; mêmes `revoke … from public, anon` / `grant … to authenticated, service_role`. L'inverse `supabase/rollback/20261125000000_tagesbericht_thema_garde_inverse.sql` remet le corps de 20261124210000 **identique mot pour mot** (vérifié par diff) ; aucune table touchée. Banc pglite ⑳a–e (⑳e : aller → retour → re-aller). Nit : `gueltig_ab` reste modifiable sur une tâche avec entrées (voulu, ⑳d) ; les entrées passées restent lisibles par `v_mit_eintrag`. |
+| **N2 brouillons** | **LEVÉ en grande partie, un trou à corriger** | `entwurfAblage.js` : clé `tagesbericht:entwurf:<profil>:<datum>` (profil = `profiles.id` = `auth.uid`) ; durée de vie 14 j (`ENTWURF_TAGE`), effacé à la lecture ; `SIGNED_OUT` (ou session perdue) → `alleEntwuerfeLoeschen()` ; autre compte → purge des brouillons des autres profils ; seule porte d'accès depuis TagEditor. Banc `entwurf-ablage.test.js`. **Trou :** la garde de session ne s'inscrit qu'au montage d'un TagEditor (`TagEditor.jsx:352-355`, `entwurfWacheStarten()`). Scénario : Person A tape hors ligne puis ferme l'onglet ; plus tard elle se reconnecte et se déconnecte sans ouvrir le Tagesbericht. Aucune purge : le texte reste jusqu'à 14 j sur l'appareil partagé, et l'utilisateur suivant ne le purge qu'en ouvrant le Tagesbericht. Correction : brancher `entwurfWacheStarten()` (et `entwuerfeAufraeumen`) au démarrage de la coque ou de `index.js`. Gravité : à corriger. |
+| **N3 contraste TEAM GESAMT (sombre)** | **PAS LEVÉ** | `src/styles/tagesbericht.js` n'a pas bougé depuis fbe. Mesuré **1,26:1** sur « 285,5 » (`tb-matrix-zelle`, ligne de somme, `components/MonatsMatrix.jsx`) dans `team-cockpit_{390,1500}_dunkel.png`. Cause probable : la couleur de `.tb-matrix-summe` (`tagesbericht.js:291`) sur le fond `.tb-heat-4` (`:296`). À corriger. |
+| **N4 stand / fonction archivée** | **PAS LEVÉ** | `20261124230000_tagesbericht_erinnerung.sql` n'a pas bougé : `tagesbericht_soll_tage` exige seulement une affectation non archivée, sans joindre `tagesbericht_funktionen.archiviert_am`. Une personne dont la fonction est archivée (affectation ouverte) reste « nicht auf dem Laufenden » et peut être rappelée. À corriger. |
+| **Administrator pour `sonder.tagesbericht_stand`** | **CONFORME** à la décision du propriétaire (GF + QM + admin) | La migration sème `geschaeftsfuehrung` et `qualitaetsmanagement`. Le déclencheur existant `trg_rechte_katalog_nachziehen` (`20261028030000_w4_rechte_einheit.sql:1290-1300`, « master/administrator hat immer alles ») ajoute `administrator` dès la première insertion ; le catalogue le rend `unentziehbar` pour master. `konto` accepte aussi `sonder.vollzugriff`. Reste ouvert, inchangé depuis fbe : l'inverse laisse le droit en place. |
+| **N5 migration de base posée** | **OK, pas de réécriture** | `md5sum supabase/migrations/20261124210000_tagesbericht_basis.sql` à `81e028fea4` = **2ac20162cc0ce22ee5e9e91e8f542184**, identique à fbe7554b13 et à l'empreinte posée (2ac20162cc0c). `git diff fbe7554b13 81e028fea4 -- …20261124210000…` est vide. TEXT_MAX 20000 est donc celui qui est posé en prod. La garde « thema » passe bien par une migration neuve. |
+
+## Bloquants
+- **Aucun nouveau bloquant sur cette tête.**
+- Le **droit neuf** `sonder.tagesbericht_stand` (N1) reste soumis au OUI de M3 tant que ce OUI n'est pas écrit (ce n'est pas à moi de le constater). Son inverse ne retire pas le droit.
+
+## À corriger (restants)
+- N2-bis : brancher la purge des brouillons au démarrage, pas au montage du TagEditor.
+- N3 : contraste de la ligne TEAM GESAMT en sombre.
+- N4 : soll/stand sans les fonctions archivées.
+- Nit : les onglets Jahr/Monat/KW/Tag du lecteur s'affichent comme du texte simple (`mein-nurlesen_390_hell.png`).
