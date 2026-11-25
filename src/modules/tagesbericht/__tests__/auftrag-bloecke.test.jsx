@@ -186,6 +186,17 @@ describe("G1 · les écrans", async () => {
       knopf(b, "Erneut versuchen").props.onClick(); await ruhe();
       expect(D.senden.mock.calls[0][0].id).toBe(D.senden.mock.calls[1][0].id);
     });
+    it("Abteilung choisie sans l'enregistrer → pas de « Funktion ohne Abteilung »", async () => {
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await rendern(e, R);
+      wahl(b, "funktion").props.onWahl("ln"); b = await rendern(e, R);
+      wahl(b, "abteilung").props.onWahl("verwaltung"); b = await rendern(e, R);
+      feld(b, "titel").props.onChange({ target: { value: "Kasse" } }); b = await rendern(e, R);
+      knopf(b, "Auftrag senden").props.onClick(); await ruhe();
+      b = await rendern(e, R);
+      expect(text(b)).not.toContain("Funktion ohne Abteilung");
+      expect(D.abteilung).not.toHaveBeenCalled();
+    });
     it("« Abteilung speichern » : seulement quand le choix diffère de l'Abteilung posée", async () => {
       const e = <AuftraegeLeitung heute={HEUTE} />;
       let b = await rendern(e, R);

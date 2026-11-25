@@ -79,7 +79,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
 
   const senden = useCallback(async () => {
     const frist = fristAus(form.datum, form.zeit);
-    const f = auftragFehler({ titel: form.titel, funktionId: form.funktion, rolle: gespeicherteRolle, frist });
+    const f = auftragFehler({ titel: form.titel, funktionId: form.funktion, rolle, frist });
     if (f) { setMeldung({ text: tt(f), fehler: true }); return; }
     setLaeuft(true);
     setMeldung(null);
@@ -94,7 +94,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
     setForm((x) => ({ ...LEER, funktion: x.funktion, datum: x.datum, zeit: x.zeit }));
     setId(neueAuftragId());
     setRunde((n) => n + 1);
-  }, [form, gespeicherteRolle, funktionName, id]);
+  }, [form, rolle, funktionName, id]);
 
   const funktionOptionen = [{ value: "", label: tt("— Funktion wählen —") }, ...funktionen.map((f) => ({ value: f.id, label: f.name }))];
   const rollenOptionen = [{ value: "", label: tt("— Abteilung wählen —") }, ...abteilungOptionen()];
