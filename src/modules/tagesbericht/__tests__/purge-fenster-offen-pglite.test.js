@@ -63,9 +63,14 @@ const W = {
   zuNeu:    uid(14),   // début 20.12.2026 < grenze, fin 05.01.2027 ≥ grenze → gardée (inchangé : la FIN compte)
   archAlt:  uid(15),   // sans fin, archivée le 01.08.2026 : note échue d'avant ; R4 : la fenêtre part aussi
   archNeu:  uid(16),   // sans fin, début 10.01.2027, archivée le 01.02.2027 → gardée, sa note aussi
+  // les BORDS (R1 de M3) : grenze = make_date(année(Stichtag) − 3, 1, 1) = 01.01.2027 ; la règle est « < grenze » strict
+  randVon:  uid(17),   // sans fin, von = grenze (01.01.2027) → gardée, sa note aussi (le mutant « <= » l'efface)
+  randVor:  uid(18),   // sans fin, von = grenze − 1 jour (31.12.2026) → effacée, sa note aussi
+  randBis:  uid(19),   // début 15.12.2026, bis = grenze (01.01.2027) → gardée, sa note aussi (le mutant « <= » l'efface)
 };
 const N = {
   offenAlt1: uid(21), offenAlt2: uid(22), offenNeu: uid(23), zuAlt: uid(24), zuNeu: uid(25), archAlt: uid(26), archNeu: uid(27),
+  randVon: uid(28), randVor: uid(29), randBis: uid(30),
 };
 
 let db, ohne370, ohne370Pro, m370, m390, rot;
@@ -115,6 +120,9 @@ async function daten() {
   await fenster(W.zuNeu, "2026-12-20", "2027-01-05", null);
   await fenster(W.archAlt, "2026-06-01", null, "2026-08-01T10:00:00Z");
   await fenster(W.archNeu, "2027-01-10", null, "2027-02-01T10:00:00Z");
+  await fenster(W.randVon, "2027-01-01", null, null);
+  await fenster(W.randVor, "2026-12-31", null, null);
+  await fenster(W.randBis, "2026-12-15", "2027-01-01", null);
   const notiz = (id, w, f, arch) => q(`insert into public.tagesbericht_uebergaben (id, fenster_id, funktion_id, profil_id, text, archiviert_am)
     values ($1, $2, $3, $4, 'Notiz Banc', $5)`, [id, w, f, K.bea.sub, arch]);
   await notiz(N.offenAlt1, W.offenAlt, "tank", null);
@@ -124,6 +132,9 @@ async function daten() {
   await notiz(N.zuNeu, W.zuNeu, "tank", null);
   await notiz(N.archAlt, W.archAlt, "tank", null);
   await notiz(N.archNeu, W.archNeu, "tank", null);
+  await notiz(N.randVon, W.randVon, "tank", null);
+  await notiz(N.randVor, W.randVor, "tank", null);
+  await notiz(N.randBis, W.randBis, "tank", null);
 }
 
 beforeAll(async () => {
@@ -206,9 +217,10 @@ describe("Tagesbericht · purge Q5 · R4 : la fenêtre « bis auf Weiteres » (3
     expect(blanc.ausgefuehrt).toBe(false);
     expect(blanc.nachher).toEqual(blanc.vorher);
     expect(Object.values(blanc.geloescht).every((n) => n === 0)).toBe(true);
-    // fenêtres : offenAlt (R4), zuAlt (inchangé), archAlt (R4 : von < grenze) ; notes : 2 + 1 + 1
-    expect(blanc.faellig).toMatchObject({ tagesbericht_fenster: 3, tagesbericht_uebergaben: 4 });
-    expect(blanc.vorher).toMatchObject({ tagesbericht_fenster: 6, tagesbericht_uebergaben: 7 });
+    // fenêtres : offenAlt (R4), zuAlt (inchangé), archAlt (R4 : von < grenze), randVor (von = grenze − 1) ;
+    // notes : 2 + 1 + 1 + 1 ; aux bords, randVon (von = grenze) et randBis (bis = grenze) ne sont PAS comptées
+    expect(blanc.faellig).toMatchObject({ tagesbericht_fenster: 4, tagesbericht_uebergaben: 5 });
+    expect(blanc.vorher).toMatchObject({ tagesbericht_fenster: 9, tagesbericht_uebergaben: 10 });
     expect(Object.keys(blanc.vorher)).toHaveLength(16);
     expect(await ids("tagesbericht_fenster")).toEqual(vorF);
     expect(await ids("tagesbericht_uebergaben")).toEqual(vorN);
@@ -225,12 +237,13 @@ describe("Tagesbericht · purge Q5 · R4 : la fenêtre « bis auf Weiteres » (3
     expect(real.ausgefuehrt).toBe(true);
     expect(real.geloescht).toEqual(real.faellig);
     for (const t of Object.keys(real.vorher)) expect(real.vorher[t] - real.geloescht[t], t).toBe(real.nachher[t]);
-    expect(real.geloescht).toMatchObject({ tagesbericht_fenster: 3, tagesbericht_uebergaben: 4 });
-    expect(real.nachher).toMatchObject({ tagesbericht_fenster: 3, tagesbericht_uebergaben: 3 });
+    expect(real.geloescht).toMatchObject({ tagesbericht_fenster: 4, tagesbericht_uebergaben: 5 });
+    expect(real.nachher).toMatchObject({ tagesbericht_fenster: 5, tagesbericht_uebergaben: 5 });
     // sans fin, ancienne : partie, avec TOUTES ses notes (active et archivée) ; sans fin, récente : gardée
     // avec fin : en dessous partie, au-dessus gardée ; archivée : la note suit la règle d'avant
-    expect(await ids("tagesbericht_fenster")).toEqual(sortiert(W.offenNeu, W.zuNeu, W.archNeu));
-    expect(await ids("tagesbericht_uebergaben")).toEqual(sortiert(N.offenNeu, N.zuNeu, N.archNeu));
+    // aux bords : von = grenze gardée, von = grenze − 1 partie, bis = grenze gardée ; chaque note suit sa fenêtre
+    expect(await ids("tagesbericht_fenster")).toEqual(sortiert(W.offenNeu, W.zuNeu, W.archNeu, W.randVon, W.randBis));
+    expect(await ids("tagesbericht_uebergaben")).toEqual(sortiert(N.offenNeu, N.zuNeu, N.archNeu, N.randVon, N.randBis));
     expect(await eins("select count(*)::int n from public.tagesbericht_uebergaben u where not exists (select 1 from public.tagesbericht_fenster w where w.id = u.fenster_id)"))
       .toEqual({ n: 0 });
     expect(await protokolle()).toBe(p + 1);
@@ -252,7 +265,10 @@ describe("Tagesbericht · purge Q5 · R4 : la fenêtre « bis auf Weiteres » (3
       "where w.id = u.fenster_id and coalesce(w.bis, (w.archiviert_am at time zone 'Europe/Berlin')::date) < grenze;",
       "delete from public.tagesbericht_fenster r where r.bis < grenze;"]);
     expect(neu).toHaveLength(8);
-    for (const z of neu) expect(z, "390000 ne change que la fenêtre").toMatch(/coalesce\((w|r)\.bis, \1\.von\)|-- R4 |-- ses notes partent|coalesce\(w\.bis, \(w\.archiviert_am/);
+    // l'opérateur est FIXÉ : « < grenze » strict (un « <= » ne passe pas), sur les 4 prédicats R4
+    const R4 = /coalesce\((w|r)\.bis, \1\.von\) < grenze[);]/;
+    for (const z of neu) expect(z, "390000 ne change que la fenêtre").toMatch(new RegExp(`${R4.source}|-- R4 |-- ses notes partent|coalesce\\(w\\.bis, \\(w\\.archiviert_am`));
+    expect(neu.filter((z) => R4.test(z) && !/^\s*--/.test(z)), "les 4 prédicats R4, en « < »").toHaveLength(4);
     expect(lockListe(b390)).toEqual(deleteListe(b390));
     expect(deleteListe(b390)).toEqual(deleteListe(b370));
     const t = lies(MIG(M390)); const nu = t.replace(/--[^\n]*/g, "");
