@@ -64,7 +64,7 @@
 --      règle ⑥, empfang réduit (art, datum, am, von_mir) — jamais le profil d'un autre, jamais un grund.
 --      datum null = aujourd'hui (Berlin) ; hors [heute − 60 ; heute + 7] → 22023.
 --    · tagesbericht_auftrag_uebernehmen(id)                     « Übernehmen » : qui le voit AUJOURD'HUI
---      selon ⑥ (sinon 42501) ; déjà quittancé par un autre → 40001 « Schon übernommen » ; rejeu par le
+--      selon ⑥ (sinon 42501) ; déjà quittancé par un autre → PT409 « Schon übernommen » ; rejeu par le
 --      même profil → la même ligne, rien d'écrit ; Auftrag inconnu → 22023.
 --    · tagesbericht_auftrag_auskunft()                          Art. 15 de SOI : ses quittances (aucun
 --      paramètre de profil).
@@ -74,7 +74,8 @@
 --    tagesbericht_auftrag_sicht(uuid, date), tagesbericht_auftrag_json(text, text, uuid).
 --
 -- SAISIE : toute forme invalide → 22023, message allemand. Deux appareils : la quittance est UNE ligne
--- (index unique) ; le second « Übernehmen » reçoit 40001, jamais une violation d'unicité.
+-- (index unique) ; le second « Übernehmen » reçoit PT409 (HTTP 409, jamais rejoué — règle de la maison
+-- 20261021225500), jamais une violation d'unicité, jamais le code de sérialisation que PostgREST rejoue.
 --
 -- PAIE : aucun lien. Aucune table ni fonction de Lohn, d'Urlaub, d'Abwesenheit, de Zeitbefund ou du
 -- Stundenzettel n'est lue ni écrite. Un Auftrag adressé à une fonction « Lohn » n'est qu'un texte de tâche.
@@ -371,7 +372,7 @@ begin
   values (p_id, p_funktion, v_rolle, p_frist, now(), auth.uid())
   on conflict (id) do nothing;
   if not found then
-    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
   end if;
   return public.tagesbericht_auftrag_json(p_id, null, auth.uid());
 end;
@@ -441,7 +442,7 @@ begin
     if e.profil_id = ich then
       return public.tagesbericht_auftrag_json(p_id, e.art, ich);   -- rejeu : la même quittance, rien d'écrit
     end if;
-    raise exception 'Schon übernommen' using errcode = '40001';
+    raise exception 'Schon übernommen' using errcode = 'PT409';
   end if;
   select * into s from public.tagesbericht_auftrag_sicht(ich, v_heute) x where x.auftrag_id = p_id;
   if not found then
@@ -451,7 +452,7 @@ begin
   values (p_id, 'uebernommen', ich, s.als, s.grund, v_heute, now())
   on conflict (auftrag_id) where ereignis = 'uebernommen' do nothing;
   if not found then
-    raise exception 'Schon übernommen' using errcode = '40001';
+    raise exception 'Schon übernommen' using errcode = 'PT409';
   end if;
   return public.tagesbericht_auftrag_json(p_id, s.als, ich);
 end;

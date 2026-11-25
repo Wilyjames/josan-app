@@ -49,7 +49,7 @@
 //   · G3 (Lernen, §21, posée entre 18 et 19) : section.tb-lernen > header.tb-lernen-kopf (h3 + p.tb-lernen-meta) ; section.tb-lernen-gruppe
 //     (h4.tb-lernen-gruppe-titel + ul.tb-lernen-liste > li.tb-lernen-vorschlag : p.tb-lernen-text, p.tb-lernen-meta,
 //     div.tb-lernen-form (label.tb-feld), div.tb-lernen-aktion > button.tb-knopf[.tb-knopf-prim] = 44 px).
-//   · G1 (Aufträge, §24, posée entre 15 et 18 : avant 19 et 17) : section.tb-auftrag > header.tb-auftrag-kopf + ul.tb-auftrag-liste > li.tb-auftrag-karte
+//   · G1 (Aufträge, §26, posée entre 15 et 18 : avant 19 et 17) : section.tb-auftrag > header.tb-auftrag-kopf + ul.tb-auftrag-liste > li.tb-auftrag-karte
 //     (--vertretung) > p.tb-auftrag-titel + p.tb-auftrag-meta (span.tb-auftrag-zustand--<ueberfaellig|ohne-quittung|
 //     uebernommen>) + div.tb-auftrag-aktion (boutons 44 px) ; div.tb-auftrag-form (div.tb-auftrag-frist) ;
 //     ul.tb-auftrag-uebersicht (la tuile par fonction).
@@ -470,7 +470,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-gespeichert{animation:none}
 }
 
-/* — 24 · Aufträge (G1, clé tagesbericht:auftrag) : le bloc « Aufträge » du jour, l'onglet de la leitung, la tuile par fonction (posée entre 15 et 18, donc AVANT 21, 19 et 17 ; 17 reste la dernière) — */
+/* — 26 · Aufträge (G1, clé tagesbericht:auftrag) : le bloc « Aufträge » du jour, l'onglet de la leitung, la tuile par fonction (posée entre 15 et 18, donc AVANT 21, 19 et 17 ; 17 reste la dernière) — */
 .tb-auftrag{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-auftrag+.tb-auftrag,.tb-auftrag+*{margin-top:var(--sp-3)}
 .tb-auftrag-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}

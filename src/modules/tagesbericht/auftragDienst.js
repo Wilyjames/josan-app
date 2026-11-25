@@ -3,7 +3,7 @@
 //  · senden : ① tagesbericht_auftrag_anlegen (le serveur juge : leitung, porte e18_01 scharf, fonction,
 //    Abteilung, Frist, besetzt) ; ② le todo du MÊME id par la porte existante des todos
 //    (koordinationRepository.todoSpeichern) — sauf s'il existe déjà (rejeu : rien de double).
-//  · quittieren : ① tagesbericht_auftrag_uebernehmen (une quittance par Auftrag ; 40001 « Schon übernommen ») ;
+//  · quittieren : ① tagesbericht_auftrag_uebernehmen (une quittance par Auftrag ; PT409 « Schon übernommen », rendu sous KONFLIKT_CODE) ;
 //    ② le todo RELU puis patché { besitzerId, besitzerName, status « in_arbeit » } (comme
 //    abteilungsUebernahme : on juge sur la tâche fraîche).
 //  · laden : les Aufträge du serveur joints à leurs todos (titre, statut) — l'état vient des deux.

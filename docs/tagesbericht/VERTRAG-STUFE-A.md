@@ -189,7 +189,7 @@ Client : `auftrag.js` (règles pures), `auftragDienst.js` (geste en deux temps),
 | `tagesbericht_auftrag_abteilung_setzen(p_funktion text, p_rolle text)` | leitung | `{ funktion_id, rolle }` |
 | `tagesbericht_auftrag_anlegen(p_id text, p_funktion text, p_frist timestamptz)` | leitung, porte `e18_01` scharf | Auftrag |
 | `tagesbericht_auftraege_lesen(p_datum date)` | leitung : tout ; bureau : ses fonctions (règle ci-dessous) | `{ datum, quittung_stunden, auftraege, abteilungen? }` |
-| `tagesbericht_auftrag_uebernehmen(p_id text)` | qui voit l'Auftrag aujourd'hui | Auftrag (PT409 « Schon übernommen ») |
+| `tagesbericht_auftrag_uebernehmen(p_id text)` | qui voit l'Auftrag aujourd'hui | Auftrag (PT409 « Schon übernommen » → client KONFLIKT_CODE) |
 | `tagesbericht_auftrag_auskunft()` | soi | `{ quittungen: [{ auftrag_id, funktion_id, art, grund, datum, am }] }` |
 
 Auftrag = `{ id, funktion_id, funktion, rolle, frist, erstellt_am, als: null|"haupt"|"vertretung", ohne_quittung,
@@ -246,7 +246,7 @@ tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel 
 tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
 tb-auftrag tb-auftrag-kopf tb-auftrag-liste tb-auftrag-karte tb-auftrag-karte--vertretung tb-auftrag-titel tb-auftrag-meta
 tb-auftrag-zustand tb-auftrag-zustand--ueberfaellig tb-auftrag-zustand--ohne-quittung tb-auftrag-zustand--uebernommen
-tb-auftrag-aktion tb-auftrag-form tb-auftrag-frist tb-auftrag-uebersicht   (G1 : Aufträge, §24 ; boutons de tb-auftrag-aktion = 44 px)
+tb-auftrag-aktion tb-auftrag-form tb-auftrag-frist tb-auftrag-uebersicht   (G1 : Aufträge, §26 ; boutons de tb-auftrag-aktion = 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
