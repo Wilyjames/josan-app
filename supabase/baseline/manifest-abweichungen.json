@@ -481,7 +481,6 @@
       "recht:tagesbericht_funktion_abteilungen authenticated",
       "recht:tagesbericht_funktion_abteilungen service_role",
       "spalte:tagesbericht_auftraege.erstellt_am",
-      "spalte:tagesbericht_auftraege.erstellt_von",
       "spalte:tagesbericht_auftraege.frist",
       "spalte:tagesbericht_auftraege.funktion_id",
       "spalte:tagesbericht_auftraege.id",
