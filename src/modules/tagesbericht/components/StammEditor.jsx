@@ -7,7 +7,7 @@
 //
 //  Chaque geste fabrique une LISTE d'ops (stammOps.js), jugée localement avec les règles de
 //  la RPC, montrée dans « Was sich ändert », puis envoyée EN BLOC (tout ou rien) par
-//  stammSchreiben. Les erreurs du serveur (22023, 40001, 42501) s'affichent telles quelles.
+//  stammSchreiben. Les erreurs du serveur (22023, 40001, 42501) s'affichent par fehlerKlartext.
 //  Rien ne s'efface : renommer, retirer, passer une fonction = clore à la veille, ouvrir à `ab`.
 //
 //  Données : useStamm() (hooks.js, A3). Écriture : le `stammSchreiben` du hook s'il en
@@ -20,6 +20,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { berlinTag } from "../../../lib/dates.js";
 import { nameAusEmail } from "../../../lib/roles.js";   // TB-3 : la voie de FIX10 (namenAus) pour un compte que `konten` ne nomme pas
@@ -108,7 +109,7 @@ export function StammEditor({ konten = [] } = {}) {
       setMeldung(null);
       setVorschau({ titel, ops, zeilen: aenderungenText(ops, stamm, { name }) });
     } catch (e) {
-      setMeldung({ art: "fehler", text: String((e && e.message) || e), code: e && e.code });
+      setMeldung({ art: "fehler", text: fehlerKlartext(String((e && e.message) || e)), code: e && e.code });
     }
   }
 
@@ -119,7 +120,7 @@ export function StammEditor({ konten = [] } = {}) {
     try {
       const r = lage.schreiben ? await lage.schreiben(ops) : await tagesberichtRepository.stammSchreiben(ops);
       if (r && r.fehler) {
-        setMeldung({ art: "fehler", text: String(r.fehler.message ?? r.fehler), code: r.code ?? null });
+        setMeldung({ art: "fehler", text: fehlerKlartext(String(r.fehler.message ?? r.fehler)), code: r.code ?? null });
         return;
       }
       const n = (r && (r.angewendet ?? (r.data && r.data.angewendet))) ?? ops.length;
@@ -128,7 +129,7 @@ export function StammEditor({ konten = [] } = {}) {
       setMeldung({ art: "ok", text: `${tt("Gespeichert")} — ${n} ${n === 1 ? tt("Änderung") : tt("Änderungen")}` });
       if (lage.neuLaden) lage.neuLaden();
     } catch (e) {
-      setMeldung({ art: "fehler", text: String((e && (e.fehler || e.message)) || e), code: (e && e.code) || null });
+      setMeldung({ art: "fehler", text: fehlerKlartext(String((e && (e.fehler || e.message)) || e)), code: (e && e.code) || null });
     } finally {
       setSendet(false);
     }
