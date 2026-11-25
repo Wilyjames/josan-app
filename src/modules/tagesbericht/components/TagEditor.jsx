@@ -64,6 +64,14 @@ import { entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen, ent
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZielBezugWahl from "./ZielBezugWahl.jsx";
 
+/** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
+ *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
+function zusatzVereint(ziel, dialog) {
+  if (ziel != null && dialog != null) return <>{ziel}{dialog}</>;
+  if (ziel != null) return ziel;
+  return dialog != null ? dialog : undefined;
+}
+
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
 const FELD_KEYS = FELDER.map((f) => f.key);
@@ -546,8 +554,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
                   onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
-                  zusatz={typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : undefined}
-                  {...(mitZielen ? { zusatz: <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null} /> } : {})} />
+                  zusatz={zusatzVereint(
+                    mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null} /> : null,
+                    typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : null)} />
               );
             })}
           </section>

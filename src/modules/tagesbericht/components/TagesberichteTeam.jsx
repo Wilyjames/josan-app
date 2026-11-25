@@ -143,8 +143,11 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const mitStand = erinnerungAn();
   const mitVertretung = vertretungAn();
   const mitZiele = zieleAn();
-  const reiterOhneD3 = mitZiele ? (mitStand ? REITER_MIT_STAND_ZIELE : REITER_MIT_ZIELE) : mitStand ? REITER_MIT_STAND : REITER;
-  const reiterListe = mitVertretung ? [...reiterOhneD3, VERTRETUNG_REITER] : reiterOhneD3;
+  // Intégration D3+E : l'ordre est …, Vertretung, Ziele. Une seule des deux clés : les listes de son lot (E : les
+  //  MÊMES objets) ; aucune : celles d'hier.
+  const reiterBasis = mitStand ? REITER_MIT_STAND : REITER;
+  const reiterListe = mitVertretung ? (mitZiele ? [...reiterBasis, VERTRETUNG_REITER, ZIELE_REITER] : [...reiterBasis, VERTRETUNG_REITER])
+    : mitZiele ? (mitStand ? REITER_MIT_STAND_ZIELE : REITER_MIT_ZIELE) : reiterBasis;
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -175,8 +178,10 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
-  const bereicheOhneD3 = mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE) : mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE;
-  useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitVertretung ? [...bereicheOhneD3, VERTRETUNG_BEREICH] : bereicheOhneD3, aktiv: reiter, onWahl: waehlen,
+  const bereicheBasis = mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE;
+  const bereiche = mitVertretung ? (mitZiele ? [...bereicheBasis, VERTRETUNG_BEREICH, ZIELE_BEREICH] : [...bereicheBasis, VERTRETUNG_BEREICH])
+    : mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE) : bereicheBasis;
+  useModulBandMelden(TB_TEAM_VIEW, { bereiche, aktiv: reiter, onWahl: waehlen,
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
