@@ -28,6 +28,8 @@
 //  lecture : DatenschutzHinweis à la place de « Wer liest meinen Bericht? » (la carte Art. 13 tant qu'elle n'est
 //  pas confirmée, puis « Datenschutzhinweis » · « Meine Daten »). Clé AUS : les lignes d'hier, mêmes octets.
 //  `onSchwaerzen` (PersonLeser, leitung, sous la clé) va au TagEditor, en lecture seulement.
+//  G1 (Auftrag) — sous la clé `tagesbericht:auftrag` (tagesberichtAuftragAn), onglet Tag, hors lecture : le bloc
+//  « Aufträge » (AuftraegeBlock) au-dessus du TagEditor. Clé AUS : rien n'est monté, l'écran d'hier.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -42,7 +44,8 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn } from "../schalter.js";
+import AuftraegeBlock from "./AuftraegeBlock.jsx";
+import { tagesberichtAuftragAn, tagesberichtDatenschutzAn } from "../schalter.js";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -221,6 +224,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
       {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})} />;
+  // G1 : les Aufträge du jour, sous la clé seulement (AUS : `inhalt` d'hier, le même élément)
+  if (ansicht === "tag" && !nurLesen && bericht && !fehler && tagesberichtAuftragAn())
+    inhalt = <><AuftraegeBlock key={datum} datum={datum} heute={heute} />{inhalt}</>;
 
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>

@@ -25,6 +25,10 @@
 //  A+2 (fiche TB.2 FICHE 2, Datenschutz) — clé propre `tagesbericht:datenschutz`, EN PLUS de la clé du module :
 //  Datenschutzhinweis (Art. 13), « Meine Daten » (Art. 15/20), « Schwärzen » (Art. 17). Aucun droit neuf, aucune vue
 //  neuve, aucun menu : les écrans d'hier se montrent tels quels tant que `tagesberichtDatenschutzAn()` est faux.
+//
+//  G1 (Auftrag) — clé propre `tagesbericht:auftrag`, EN PLUS de la clé du module : le bloc « Aufträge » dans le jour
+//  de « Mein Tagesbericht », l'onglet « Aufträge » de « Tagesberichte Team ». Aucun droit neuf, aucune vue neuve,
+//  aucun menu : tant que `tagesberichtAuftragAn()` est faux, les écrans d'hier, mêmes objets.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -64,6 +68,16 @@ export const DATENSCHUTZ_SCHALTER = "tagesbericht:datenschutz";
  *  (`tagesbericht:modul` ET `tagesbericht:datenschutz`) ; sans carte, carte illisible ou lecteur en panne : faux. */
 export function tagesberichtDatenschutzAn() {
   try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
+}
+
+/** G1 (Auftrag) : la clé propre `tagesbericht:auftrag` (fiche docs/schalter/tagesbericht-auftrag.md). */
+export const AUFTRAG_SCHALTER = "tagesbericht:auftrag";
+
+/** G1 : les Aufträge (bloc « Aufträge » du jour, onglet « Aufträge » de la leitung) sont-ils allumés ? Il faut les
+ *  DEUX clés (`tagesbericht:modul` ET `tagesbericht:auftrag`) ; sans carte, carte illisible ou lecteur en panne : faux.
+ *  Faux : aucun écran ne change, aucune requête ne part, aucun todo n'est écrit. */
+export function tagesberichtAuftragAn() {
+  try { return tagesberichtAn() && schalterAn(AUFTRAG_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

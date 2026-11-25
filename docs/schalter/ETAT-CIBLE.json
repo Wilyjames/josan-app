@@ -1842,6 +1842,16 @@
    "fiche": "docs/schalter/tagesbericht-aufbewahrung-loeschen.md",
    "migration": "20261125110000_tagesbericht_aufbewahrung.sql",
    "bemerkung": "25.11 (Tagesbericht A+1c, relecture TB.2 de 34f37f969b : une clé propre pour la purge réelle) : lue SEULE par l appel RÉEL de tagesbericht_aufbewahrung_purgen (p_ausfuehren => true, service_role ; 20261125110000) ; le probelauf (défaut) n en a pas besoin. tagesbericht:datenschutz et tagesbericht:modul ne l arment pas. Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien effacé, aucun protocole. Valeur À LA POSE : \"aus\" (écrite par M8 ; cette ligne passe alors à \"aus\" dans le même train ; null jusque-là = état d une base neuve). Allumée \"an\" par M8 SEUL, après que M8.ersatz-m3 a relu le compte AVANT / APRÈS sur staging, le temps du lauf. Risque connu, accepté : tagesbericht_import (20261124220000, inchangée) peut recréer après une purge des jours déjà échus (sans effet avant 2030 ; garde éventuelle par sa propre migration). Retour : valeur \"aus\" par UPDATE, jamais un retrait de la clé ; ce qui a été purgé ne revient pas."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:auftrag",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-auftrag.md",
+   "migration": "20261125260000_tagesbericht_auftrag.sql",
+   "bemerkung": "25.11 (Tagesbericht G1 · Auftrag, concept TB.2 v7 §4 G) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_auftrag_abteilung_setzen, tagesbericht_auftrag_anlegen, tagesbericht_auftraege_lesen, tagesbericht_auftrag_uebernehmen, tagesbericht_auftrag_auskunft (tagesbericht_auftrag_konto, 20261125260000). Absente (null) = AUS : 42501, rien lu ni écrit, aucun todo né, écrans d hier (mêmes objets). RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" SEULEMENT après que M8 a armé la porte C15 e18_01 (garde serveur des todos, 20261113432920, scharf = false aujourd hui) — tagesbericht_auftrag_anlegen refuse (42501) tant qu elle ne l est pas — et après la relecture M8.ersatz-m3. Retour : valeur \"aus\" par UPDATE ; les todos nés restent des todos, aucune donnée retirée."
   }
  ]
 }

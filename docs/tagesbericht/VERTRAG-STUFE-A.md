@@ -146,6 +146,27 @@ dans `event_log` ni `app_state`. Purge (A+1b) : un jour de l'année J vit jusqu'
 sans `tagesbericht:aufbewahrung_loeschen` = "an" ; `tagesbericht:datenschutz` ne l'arme pas), `P0001` (compte AVANT /
 APRÈS faux : rien effacé). Verrou SHARE ROW EXCLUSIVE des trois tables au réel seul ; à blanc, aucun.
 
+### 2 quater. Auftrag (G1 `20261125260000` — concept TB.2 v7 §4 G, clé `tagesbericht:auftrag`)
+
+Clés `tagesbericht:modul` ET `tagesbericht:auftrag` ; l'une absente → 42501 « Aufträge sind ausgeschaltet ». Le commandement EST un
+todo existant de `state:koordination.todos` (id = id de l'Auftrag `tba-…`, champs existants seulement, `refTabelle`
+« tagesbericht_auftraege ») ; le serveur du module garde l'adresse (fonction), la Frist et le journal de réception.
+Client : `auftrag.js` (règles pures), `auftragDienst.js` (geste en deux temps), `traegerAm.js` (STUB D), écrans
+`AuftraegeBlock.jsx` (jour de la personne) et `AuftraegeLeitung.jsx` (onglet « Aufträge » de la leitung).
+
+| RPC | Qui | Rend |
+|---|---|---|
+| `tagesbericht_auftrag_abteilung_setzen(p_funktion text, p_rolle text)` | leitung | `{ funktion_id, rolle }` |
+| `tagesbericht_auftrag_anlegen(p_id text, p_funktion text, p_frist timestamptz)` | leitung, porte `e18_01` scharf | Auftrag |
+| `tagesbericht_auftraege_lesen(p_datum date)` | leitung : tout ; bureau : ses fonctions (règle ci-dessous) | `{ datum, quittung_stunden, auftraege, abteilungen? }` |
+| `tagesbericht_auftrag_uebernehmen(p_id text)` | qui voit l'Auftrag aujourd'hui | Auftrag (40001 « Schon übernommen ») |
+| `tagesbericht_auftrag_auskunft()` | soi | `{ quittungen: [{ auftrag_id, funktion_id, art, grund, datum, am }] }` |
+
+Auftrag = `{ id, funktion_id, funktion, rolle, frist, erstellt_am, als: null|"haupt"|"vertretung", ohne_quittung,
+empfang: null | leitung { art, grund, datum, am, profil_id } | bureau { art, datum, am, von_mir } }`.
+Visibilité d'un bureau (jour `p_datum`, fenêtre : envoyé dans les 60 jours) : titulaire en vigueur toujours ; remplaçant si
+tous les titulaires sont absents ce jour-là (sans motif), ou 4 h (`QUITTUNG_STUNDEN`) sans quittance, ou s'il l'a quittancé.
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -188,6 +209,9 @@ tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-s
 tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
 tb-datenschutz tb-datenschutz-kopf tb-datenschutz-text tb-datenschutz-aktion tb-meine-daten tb-meine-daten-jahr
 tb-meine-daten-tag tb-korrektur tb-korrektur--geschwaerzt tb-schwaerzen tb-geschwaerzt   (A+2 : Datenschutz, §18 ; button.tb-schwaerzen = 44 px)
+tb-auftrag tb-auftrag-kopf tb-auftrag-liste tb-auftrag-karte tb-auftrag-karte--vertretung tb-auftrag-titel tb-auftrag-meta
+tb-auftrag-zustand tb-auftrag-zustand--ueberfaellig tb-auftrag-zustand--ohne-quittung tb-auftrag-zustand--uebernommen
+tb-auftrag-aktion tb-auftrag-form tb-auftrag-frist tb-auftrag-uebersicht   (G1 : Aufträge, §19 ; boutons de tb-auftrag-aktion = 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

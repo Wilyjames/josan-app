@@ -69,17 +69,20 @@ describe("① les RPC du contrat", () => {
     ]);
   });
 
-  it("les noms sont écrits EN LITTÉRAL dans le code (relevés de la maison), et chacun existe dans SA migration (lot 1, lot 5)", () => {
+  it("les noms sont écrits EN LITTÉRAL dans le code (relevés de la maison), et chacun existe dans SA migration (lot 1, lot 5, A+1a, G1)", () => {
     const quelle = fs.readFileSync(path.resolve(process.cwd(), "src/modules/tagesbericht/repository.js"), "utf8");
     const genannt = [...quelle.matchAll(/supabase\.rpc\("([a-z_]+)"/g)].map((m) => m[1]).sort();
     const LOT5 = ["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_stand"];
     const DS = ["tagesbericht_auskunft", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen", "tagesbericht_text_schwaerzen"];
-    expect(genannt).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
+    const G1 = ["tagesbericht_auftraege_lesen", "tagesbericht_auftrag_abteilung_setzen", "tagesbericht_auftrag_anlegen", "tagesbericht_auftrag_auskunft",
+      "tagesbericht_auftrag_uebernehmen"];
+    expect(genannt).toEqual([...G1, "tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
       "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen"]);
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
     const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
     const migDs = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
-    for (const n of genannt) expect(DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
+    const migG1 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125260000_tagesbericht_auftrag.sql"), "utf8");
+    for (const n of genannt) expect(G1.includes(n) ? migG1 : DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
     // A+2 : jamais la purge (A+1b, service_role seul) depuis le client
     expect(quelle).not.toMatch(/aufbewahrung_purgen/);
   });

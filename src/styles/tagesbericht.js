@@ -39,6 +39,10 @@
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
+//   · G1 (Aufträge, §19) : section.tb-auftrag > header.tb-auftrag-kopf + ul.tb-auftrag-liste > li.tb-auftrag-karte
+//     (--vertretung) > p.tb-auftrag-titel + p.tb-auftrag-meta (span.tb-auftrag-zustand--<ueberfaellig|ohne-quittung|
+//     uebernommen>) + div.tb-auftrag-aktion (boutons 44 px) ; div.tb-auftrag-form (div.tb-auftrag-frist) ;
+//     ul.tb-auftrag-uebersicht (la tuile par fonction).
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -454,6 +458,37 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-modul,.tb-modul *,.tb-modul *::after{transition:none;animation:none}
   .tb-schreib-blatt,.tb-schreib-blatt *{transition:none;animation:none}
   .tb-gespeichert{animation:none}
+}
+
+/* — 19 · Aufträge (G1) : le bloc « Aufträge » du jour, l'onglet de la leitung, la tuile par fonction (posée AVANT 18 et 17 : 18 reste entre 15 et 17, 17 la dernière) — */
+.tb-auftrag{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-auftrag+.tb-auftrag,.tb-auftrag+*{margin-top:var(--sp-3)}
+.tb-auftrag-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-auftrag-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-auftrag-kopf>span{font-size:var(--fs-xs);color:var(--tx-muted)}
+.tb-auftrag-liste,.tb-auftrag-uebersicht{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-auftrag-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-weich);border-inline-start:4px solid var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+[data-theme=dark] .tb-auftrag-karte{border-color:var(--linie);border-inline-start-color:var(--linie-stark)}
+.tb-auftrag-karte--vertretung{border-inline-start-color:var(--st-info)}
+[data-theme=dark] .tb-auftrag-karte--vertretung{border-inline-start-color:var(--st-info)}
+.tb-auftrag-titel{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.4;color:var(--tinte);overflow-wrap:break-word}
+.tb-auftrag-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-3);min-width:0;margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-auftrag-zustand{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:650;line-height:1.5;white-space:nowrap}
+.tb-auftrag-zustand--ueberfaellig{border-color:color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche));background:color-mix(in oklab,var(--st-gefahr) 12%,var(--flaeche))}
+.tb-auftrag-zustand--ohne-quittung{border-color:color-mix(in oklab,var(--st-warn) 45%,var(--flaeche));background:color-mix(in oklab,var(--st-warn) 12%,var(--flaeche))}
+.tb-auftrag-zustand--uebernommen{border-color:color-mix(in oklab,var(--st-ok) 45%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 12%,var(--flaeche))}
+.tb-auftrag-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-auftrag-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-auftrag-form{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:72ch}
+.tb-auftrag-frist{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-auftrag-frist>.tb-feld{flex:1 1 10rem;min-width:0}
+.tb-auftrag-uebersicht>li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte);font-size:var(--fs-sm);line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.tb-auftrag-uebersicht>li>strong{flex:1 1 10rem;min-width:0;font-weight:650}
+.tb-auftrag-uebersicht>li>span{color:var(--tx-body)}
+@media(max-width:640px){
+  .tb-auftrag{padding:var(--sp-3)}
+  .tb-auftrag-karte{padding:var(--sp-3)}
+  .tb-auftrag-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
 /* — 18 · Datenschutz (A+2, fiche TB.2 FICHE 2) : la carte Art. 13, « Meine Daten », « Schwärzen » (posée AVANT 17, que A12 garde la dernière) — */
