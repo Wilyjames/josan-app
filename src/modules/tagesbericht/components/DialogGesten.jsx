@@ -116,6 +116,7 @@ export function Weitergeben({ datum, thema, kollegen = [], gegeben = [], heute, 
           <p className="tb-hinweis">{tt("Die Person sieht nur die Aufgabe, den Tag und deine Notiz — nie deinen Bericht.")}</p>
           <div className="tb-dialog-aktionen">
             <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !an}
+              title={!an ? tt("Bitte zuerst eine Person wählen.") : ""}
               onClick={() => tun("weitergabeAnbieten", { thema, datum, an, notiz: notiz.trim() || null }, () => { setOffen(false); setAn(""); setNotiz(""); })}>
               {tt("Anbieten")}
             </button>
