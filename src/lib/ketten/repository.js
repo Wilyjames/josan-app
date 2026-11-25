@@ -145,7 +145,7 @@ export const AUFGABEN_KETTEN = Object.freeze({
   }),
 });
 const aufgabenKette = (code) =>
-  Object.prototype.hasOwnProperty.call(AUFGABEN_KETTEN, txt(code)) ? AUFGABEN_KETTEN[txt(code)] : null;
+  Object.prototype.hasOwnProperty.call(AUFGABEN_KETTEN, txt(code)) ? AUFGABEN_KETTEN[txt(code)] : folgeAufgabenKette(txt(code));   // G2 (tagesbericht:ablauf) : null hors `funktion_folge` sous la clé — l'ancien `null` au bit près
 
 const txt = (v) => clean(v);
 const nurListe = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
@@ -197,7 +197,7 @@ const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || null;
 /** La définition d'une chaîne, ou `null`. */
 export const definitionVon = (code, kontext = null) =>   // PLAN SMART 12.11 · CH10 : + les étapes de leçon du contexte (fin de chantier seulement ; voir mitLektionSchritten en fin de fichier)
   Object.prototype.hasOwnProperty.call(KETTEN_DEFINITIONEN, txt(code))
-    ? mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext) : null;
+    ? mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext) : folgeDefinition(txt(code), kontext);   // G2 (tagesbericht:ablauf) : null hors `funktion_folge` sous la clé
 
 export const KETTEN_REFUS = Object.freeze({
   unbekannte_kette: "Diese Handlungskette ist nicht definiert.",
@@ -208,7 +208,7 @@ export const KETTEN_REFUS = Object.freeze({
   ohne_person: "Ohne benannte Person wird keine Aufnahme vorbereitet.",
   ohne_ziel: "Ohne Akte oder Baustelle wird keine Audit-Probe vorbereitet.",
   ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.", ohne_objekt: "Ohne die Frist, um die es geht, wird keine Kette geöffnet.",   // SMART CH8
-  ohne_grund: "Ohne Grund wird nichts zurückgenommen.",
+  ohne_grund: "Ohne Grund wird nichts zurückgenommen.", ohne_ablauf: "Ohne vollständigen Ablauf (Funktionen, Anlass) wird keine Kette geöffnet.",   // G2 (tagesbericht:ablauf) : le refus de la seule chaîne `funktion_folge`
   schon_abgebrochen: "Diese Kette ist schon abgebrochen.", ersatz_gesperrt: "Der Ersatz ist schon eingeplant — ein anderer Ersatz geht erst, wenn Schritt 1 zurückgezogen ist.",   // FAUTE-A2-partiels-01 (audit 13.11) : une étape est partie — le remplaçant ne change plus, et cela se DIT
 });
 const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(extra || null) } });
@@ -878,7 +878,7 @@ const _kettenRoh = {
     const frischeBasis = woche ? basisSignatur(planLage(woche, k.kontext || {})) : null;
     const { person, rolle } = handelnde(von, drole);
     const pruef = schrittAusfuehrbar(def, k, code, {
-      vorbedingungen, frischeBasis, darfBereich: darfBereichFuer(rolle),
+      vorbedingungen, frischeBasis, darfBereich: darfBereichFuer(rolle), ...(def.folge === true ? { vorgaenger: await folgeVorgaengerLesen(k, d) } : null),   // G2 : relu pour la seule chaîne séquentielle (kette.js ③bis)
     });
     if (pruef.refus) {
       // ------------------------------------------------------------
@@ -915,7 +915,7 @@ const _kettenRoh = {
         details: { kette: k.kette, schritt: code, code: pruef.refus.code } });
       return { ...pruef, kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
     }
-    const fuehre = AUSFUEHRER[code];
+    const fuehre = AUSFUEHRER[code] || (def.folge === true ? (kk, opt) => folgeAusfuehren(kk, code, opt) : null);   // G2 : l'exécutant de `funktion_folge` (modules/tagesbericht/ablaufKette.js)
     if (!fuehre) return schrittRefus("unbekannt");
     let r = null;
     try { r = await fuehre(k, { woche, person, empfaenger }); }
@@ -1246,3 +1246,8 @@ function lektionAusfuehrer() {
   return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
     aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
 } export const JA_AN_ERSATZ_SCHALTER = "ketten.ja_an_ersatz"; function jaAnErsatzAn() { try { return schalterAn(JA_AN_ERSATZ_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-13 (OUI M1 …zgkh) : interrupteur read_from["ketten.ja_an_ersatz"], fiche docs/schalter/ketten-ja-an-ersatz.md
+
+// G2 · 25.11.2026 (Tagesbericht, clé tagesbericht:ablauf) — le code générique `funktion_folge` (chaînes de
+// fonctions). Import EN FIN de fichier (hissé) : les lignes au-dessus ne bougent pas. Clé AUS : chacune de ces
+// fonctions rend null / n'est jamais appelée → les chaînes d'hier au bit près (banc ablauf-kette.test.js).
+import { folgeDefinition, folgeAufgabenKette, folgeAusfuehren, folgeVorgaengerLesen } from "../../modules/tagesbericht/ablaufKette.js";

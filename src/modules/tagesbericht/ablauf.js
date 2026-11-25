@@ -1,0 +1,302 @@
+// ============================================================
+//  TAGESBERICHT · G2 — ABLAUF : LA LOGIQUE PURE DES CHAÎNES DE FONCTIONS (clé tagesbericht:ablauf).
+//  Concept v7 §4 G ; T6 §2.3. Aucune écriture ici, aucun réseau : des refus nommés et des formes.
+//
+//  · Un MODÈLE (« Ablaufvorlage », serveur 20261125270000) = { id, name, version, schritte:[{ nr, funktion_id,
+//    titel, frist_werktage }] } : une LISTE de 1 à 8 étapes, sans retour (nr = 1, 2, 3 … ; aucun champ
+//    « zurück », « nächster », « Link », « Ablauf »), sans récursion (une étape ne démarre jamais une chaîne,
+//    une tâche née d'une chaîne n'en démarre jamais une autre).
+//  · Une CHAÎNE en cours = un dossier `funktion_folge` de state:ketten (src/lib/ketten) dont le contexte porte
+//    une COPIE FIGÉE (`folge`) des étapes, prise au départ : modifier le modèle ensuite ne touche pas le dossier.
+//  · Chaque étape = UNE tâche (state:koordination.todos), id DÉTERMINISTE `kette:<dossier>:folge_<nr>`,
+//    adressée à la personne qui porte la fonction ce jour-là (tagesbericht_ablauf_traeger, règle de D1 côté serveur), Frist =
+//    jour du relais + frist_werktage jours ouvrés (lundi–vendredi hors fériés RP).
+//  · RELAIS PAR GESTE : « Erledigt melden und an ‹Funktion› weitergeben » (SAMMEL_JA_ERLAUBT reste false).
+//    Sans ce geste, l'étape suivante ATTEND (« wartet auf Weitergabe »).
+//  · P5 : une étape vers une fonction de paie n'est qu'un TEXTE de tâche — aucune tâche de chaîne ne porte
+//    de lien, de vue, de cible ou de porte vers un écran ou une donnée (`folgeAufgabeEntwurf`, liste fermée).
+//  Aucun nom de personne, aucun montant ici.
+// ============================================================
+import { ausfuehrungsSchluessel } from "../../lib/ketten/kette.js";
+import { berlinTagPlus } from "../../lib/dates.js";
+import { feiertageRP, istWochenende } from "./logic.js";
+
+/** Le code générique de la chaîne dans state:ketten. */
+export const FOLGE_KETTE = "funktion_folge";
+/** Le code d'étape d'une chaîne de fonctions. */
+export const folgeSchrittCode = (nr) => `folge_${Number(nr)}`;
+/** La condition annoncée d'une étape (sa tâche est faite). */
+export const folgeBedingung = (nr) => `folge_${Number(nr)}_fertig`;
+export const ABLAUF_MAX_SCHRITTE = 8;
+export const FRIST_WERKTAGE_MAX = 30;
+/** Les seules clés d'une étape de modèle (forme fermée, la même que le serveur). */
+export const SCHRITT_FELDER = Object.freeze(["nr", "funktion_id", "titel", "frist_werktage"]);
+/** Les seules clés d'un modèle envoyé au serveur. */
+export const ABLAUF_FELDER = Object.freeze(["id", "name", "version", "schritte", "archiviert"]);
+/** Les champs d'une tâche de chaîne (liste FERMÉE : aucun lien, aucune vue, aucune cible — P5). */
+export const FOLGE_AUFGABE_FELDER = Object.freeze(["id", "titel", "besitzerId", "besitzerRolle", "prioritaet", "status",
+  "quelle", "gesetztVon", "zugewiesenVon", "refTabelle", "refId", "deadline", "abhaengigVon", "beschreibung"]);
+/** Le libellé du geste de relais (avec ‹Funktion›). */
+export const WEITERGEBEN_LABEL = "Erledigt melden und an {funktion} weitergeben";
+export const ERLEDIGT_LABEL = "Erledigt melden";
+
+/** Pourquoi un modèle, un départ ou un relais est refusé. Textes sans chiffre ni nom. */
+export const ABLAUF_REFUS = Object.freeze({
+  ohne_modell: "Ohne Ablauf wird keine Kette gestartet.",
+  id: "Die Kennung des Ablaufs ist ungültig (Kleinbuchstaben, Ziffern, Unterstrich).",
+  name: "Der Ablauf braucht einen Namen.",
+  leer: "Ein Ablauf hat mindestens einen Schritt.",
+  zu_lang: "Ein Ablauf hat höchstens acht Schritte.",
+  reihenfolge: "Die Schritte folgen der Reihe nach: kein Rücksprung.",
+  unbekanntes_feld: "Ein Schritt kennt nur Funktion, Titel und Frist: kein Rücksprung, kein Ablauf im Ablauf, kein Link.",
+  funktion_unbekannt: "Diese Funktion gibt es nicht.",
+  funktion_archiviert: "Diese Funktion ist archiviert.",
+  titel: "Jeder Schritt braucht einen Titel.",
+  frist: "Die Frist ist eine ganze Zahl von Werktagen, höchstens dreißig.",
+  archiviert: "Dieser Ablauf ist archiviert.",
+  ohne_anlass: "Ohne Anlass wird keine Kette gestartet.",
+  rekursion: "Eine Aufgabe aus einer Kette startet keine weitere Kette.",
+  nicht_besetzt: "Die Funktion ist an diesem Tag nicht besetzt.",
+  mehrdeutig: "Die Funktion hat an diesem Tag mehr als einen Träger: die Geschäftsführung klärt die Zuordnung.",
+  empfaenger_ungelesen: "Wer die Funktion heute trägt, konnte nicht gelesen werden.",
+  kette_unbekannt: "Diese Kette ist nicht bekannt.",
+  kette_abgebrochen: "Diese Kette ist abgebrochen.",
+  nicht_dein_schritt: "Dieser Schritt ist nicht deine Aufgabe.",
+  schon_erledigt: "Dieser Schritt ist schon erledigt.",
+  vorgaenger_offen: "Ein vorhergehender Schritt ist noch nicht erledigt.",
+});
+export const ablaufRefus = (code, extra) => ({ refus: { code, text: ABLAUF_REFUS[code], ...(extra || null) } });
+
+const txt = (v) => (v == null ? "" : String(v).trim());
+const liste = (v) => (Array.isArray(v) ? v : []);
+const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const ganz = (v) => typeof v === "number" && Number.isInteger(v);
+
+/**
+ * Le modèle est-il recevable ? (la même règle que le serveur, pour dire non AVANT d'envoyer)
+ * `funktionen` : [{ id, archiviert? | archiviert_am? }] du référentiel ; absent = non vérifié ici (le serveur juge).
+ * → { ok: true } | { refus: { code, text, nr? } }
+ */
+export function ablaufPruefen(modell, { funktionen = null } = {}) {
+  const m = istObjekt(modell) ? modell : null;
+  if (!m) return ablaufRefus("ohne_modell");
+  if (txt(m.name).length < 1 || txt(m.name).length > 80) return ablaufRefus("name");
+  if (!/^[a-z0-9_]{2,40}$/.test(txt(m.id))) return ablaufRefus("id");
+  const ss = liste(m.schritte);
+  if (!ss.length) return ablaufRefus("leer");
+  if (ss.length > ABLAUF_MAX_SCHRITTE) return ablaufRefus("zu_lang");
+  const fk = Array.isArray(funktionen) ? new Map(funktionen.filter(Boolean).map((f) => [txt(f.id), f])) : null;
+  for (let i = 0; i < ss.length; i += 1) {
+    const s = ss[i];
+    const nr = i + 1;
+    if (!istObjekt(s)) return ablaufRefus("unbekanntes_feld", { nr });
+    if (Object.keys(s).some((k) => !SCHRITT_FELDER.includes(k))) return ablaufRefus("unbekanntes_feld", { nr });
+    if (s.nr !== nr) return ablaufRefus("reihenfolge", { nr });
+    if (fk) {
+      const f = fk.get(txt(s.funktion_id));
+      if (!f) return ablaufRefus("funktion_unbekannt", { nr });
+      if (f.archiviert === true || !!f.archiviert_am) return ablaufRefus("funktion_archiviert", { nr });
+    } else if (!txt(s.funktion_id)) return ablaufRefus("funktion_unbekannt", { nr });
+    if (typeof s.titel !== "string" || txt(s.titel).length < 1 || txt(s.titel).length > 120) return ablaufRefus("titel", { nr });
+    if (!ganz(s.frist_werktage) || s.frist_werktage < 0 || s.frist_werktage > FRIST_WERKTAGE_MAX) return ablaufRefus("frist", { nr });
+  }
+  return { ok: true };
+}
+
+/** Le modèle tel qu'il part au serveur : seulement les clés du contrat, étapes renumérotées dans l'ordre. */
+export function ablaufNutzlast(modell) {
+  const m = istObjekt(modell) ? modell : {};
+  return {
+    id: txt(m.id), name: txt(m.name), version: m.version == null ? null : Number(m.version),
+    archiviert: m.archiviert === true,
+    schritte: liste(m.schritte).map((s, i) => ({
+      nr: i + 1, funktion_id: txt(s && s.funktion_id), titel: txt(s && s.titel),
+      frist_werktage: Number.isFinite(Number(s && s.frist_werktage)) ? Number(s.frist_werktage) : 0,
+    })),
+  };
+}
+
+/** Une kennung lisible tirée d'un nom (« Monatsabschluss Büro » → « monatsabschluss_buero »). */
+export function kennungAus(name) {
+  const s = txt(name).toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40).replace(/_+$/g, "");
+  return s.length >= 2 ? s : "";
+}
+
+/**
+ * LA COPIE FIGÉE prise au départ : ce que le dossier garde du modèle, et rien d'autre. Un objet gelé en
+ * profondeur ; les noms de fonction viennent du référentiel lu (ou de l'id, faute de mieux).
+ */
+export function ablaufKopie(modell, funktionen = null) {
+  const m = istObjekt(modell) ? modell : {};
+  const namen = new Map(liste(funktionen).filter(Boolean).map((f) => [txt(f.id), txt(f.name)]));
+  return Object.freeze({
+    modell: Object.freeze({ id: txt(m.id), version: Number(m.version) || 1, name: txt(m.name) }),
+    schritte: Object.freeze(liste(m.schritte).map((s, i) => Object.freeze({
+      nr: i + 1, funktion_id: txt(s.funktion_id), funktion_name: namen.get(txt(s.funktion_id)) || txt(s.funktion_id),
+      titel: txt(s.titel), frist_werktage: Number(s.frist_werktage) || 0,
+    }))),
+  });
+}
+
+/** Un anlass (texte court de la GF) → la clé du dossier (même anlass = même dossier, rejouer ne double rien). */
+export function anlassSchluessel(anlass) {
+  return kennungAus(anlass);
+}
+
+/**
+ * Le contexte d'un dossier `funktion_folge` est-il complet ? → null | code de refus.
+ * { folge: copie figée, anlass, ausloeser? } ; `ausloeser.refTabelle === "ketten"` = une tâche née d'une
+ * chaîne : refusé (pas de récursion).
+ */
+export function folgeKontextFehler(kontext) {
+  const k = istObjekt(kontext) ? kontext : null;
+  if (!k || !istObjekt(k.folge) || !istObjekt(k.folge.modell) || !/^[a-z0-9_]{2,40}$/.test(txt(k.folge.modell.id))) return "ohne_modell";
+  const ss = liste(k.folge.schritte);
+  if (!ss.length) return "leer";
+  if (ss.length > ABLAUF_MAX_SCHRITTE) return "zu_lang";
+  if (ss.some((s, i) => !istObjekt(s) || s.nr !== i + 1)) return "reihenfolge";
+  if (ss.some((s) => !txt(s.funktion_id) || !txt(s.titel))) return "titel";
+  if (istObjekt(k.ausloeser) && txt(k.ausloeser.refTabelle) === "ketten") return "rekursion";
+  if (!anlassSchluessel(k.anlass)) return "ohne_anlass";
+  return null;
+}
+
+/** La partie variable de l'id du dossier : `<modell>:<anlass>` (le moteur la préfixe de `funktion_folge:`). */
+export const folgeDossierTeil = (kontext) =>
+  `${txt(kontext && kontext.folge && kontext.folge.modell && kontext.folge.modell.id)}:${anlassSchluessel(kontext && kontext.anlass)}`;
+
+/** L'id de la tâche d'une étape : la clé d'exécution du moteur (rejouer = la même tâche). */
+export const folgeAufgabeId = (ketteId, nr) => ausfuehrungsSchluessel(ketteId, folgeSchrittCode(nr));
+
+/** L'étape `nr` de la copie figée, ou null. */
+export function folgeSchritt(kette, nr) {
+  const ss = liste(kette && kette.kontext && kette.kontext.folge && kette.kontext.folge.schritte);
+  return ss.find((s) => s && s.nr === Number(nr)) || null;
+}
+
+/** Le numéro d'étape d'une tâche de chaîne (« kette:<dossier>:folge_<n> »), ou null. */
+export function folgeNrVonAufgabe(aufgabe) {
+  const m = /:folge_(\d+)$/.exec(txt(aufgabe && aufgabe.id));
+  return m ? Number(m[1]) : null;
+}
+
+/** Ce jour est-il ouvré (lundi–vendredi, hors fériés RP) ? */
+export function istWerktag(datum) {
+  const d = txt(datum);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  return !istWochenende(d) && !feiertageRP(Number(d.slice(0, 4))).has(d);
+}
+
+/** Le jour ouvré `n` jours ouvrés après `datum` (n = 0 : `datum` s'il est ouvré, sinon le suivant ouvré). */
+export function werktagePlus(datum, n) {
+  let d = txt(datum);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return "";
+  let rest = Math.max(0, Math.floor(Number(n) || 0));
+  while (!istWerktag(d)) d = berlinTagPlus(d, 1);
+  while (rest > 0) { d = berlinTagPlus(d, 1); if (istWerktag(d)) rest -= 1; }
+  return d;
+}
+
+const FERTIG = ["erledigt", "geprueft"];
+const ABGEBROCHEN = ["storniert", "verworfen"];
+export const aufgabeFertig = (t) => !!t && FERTIG.includes(t.status);
+
+/**
+ * La réponse du serveur (tagesbericht_ablauf_empfaenger) → le destinataire unique, ou le refus nommé.
+ * Le serveur suit la règle de D1 (tagesbericht_traeger_am) : 0 ou 1 porteur, jamais plus — 0 → nicht_besetzt
+ * (personne, konflikt de D1 compris). ≥ 2 n'arrive plus du serveur : la branche « mehrdeutig » reste une garde
+ * du client (aucun choix au hasard si un serveur fautif en rendait deux).
+ */
+export function empfaengerAus(antwort) {
+  if (!istObjekt(antwort) || typeof antwort.fehler === "string") return ablaufRefus("empfaenger_ungelesen");
+  const ids = liste(antwort.empfaenger).map(txt).filter(Boolean);
+  if (!ids.length) return ablaufRefus("nicht_besetzt");
+  if (ids.length > 1) return ablaufRefus("mehrdeutig");
+  return { id: ids[0] };
+}
+
+/**
+ * La tâche d'une étape — liste FERMÉE de champs (P5 : ni lien, ni vue, ni cible). `von` / `drole` : qui la pose
+ * (la GF au départ, la personne qui relaie ensuite) ; `vorgaengerId` : la tâche de l'étape d'avant
+ * (`abhaengigVon` : la tâche ne se déclare pas faite tant que la précédente est ouverte).
+ */
+export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole = null, heute, vorgaengerId = null }) {
+  const s = folgeSchritt(kette, nr);
+  if (!s) return null;
+  const modell = (kette.kontext.folge.modell || {});
+  const entwurf = {
+    id: folgeAufgabeId(kette.id, nr),
+    titel: s.titel,
+    besitzerId: txt(empfaengerId),
+    besitzerRolle: null,
+    prioritaet: "wichtig",
+    status: "zugewiesen",
+    quelle: "zugewiesen",
+    gesetztVon: txt(von) || null,
+    zugewiesenVon: txt(drole) || null,
+    refTabelle: "ketten",
+    refId: kette.id,
+    deadline: werktagePlus(heute, s.frist_werktage),
+    abhaengigVon: txt(vorgaengerId) || null,
+    // un texte, jamais un lien (P5) : le nom de la chaîne et le numéro d'étape
+    beschreibung: `${txt(modell.name)} · ${nr}/${liste(kette.kontext.folge.schritte).length}`,
+  };
+  return Object.fromEntries(FOLGE_AUFGABE_FELDER.map((k) => [k, entwurf[k]]));
+}
+
+/** Les tâches de chaîne ouvertes d'un compte (le porteur voit SES étapes, jamais les autres porteurs). */
+export function meineFolgeAufgaben(todos, kontoId) {
+  const ich = txt(kontoId);
+  if (!ich) return [];
+  return liste(todos).filter((t) => t && t.refTabelle === "ketten" && txt(t.refId).startsWith(FOLGE_KETTE + ":")
+    && txt(t.besitzerId) === ich && !FERTIG.includes(t.status) && !ABGEBROCHEN.includes(t.status)
+    && folgeNrVonAufgabe(t) != null);
+}
+
+/**
+ * L'état VIVANT de chaque étape, lu sur les tâches (la vérité des relais faits par geste) :
+ *  erledigt (tâche faite) · offen (tâche posée, ouverte) · storniert · wartet (l'étape d'avant est faite, la
+ *  tâche n'est pas posée : « wartet auf Weitergabe ») · spaeter (l'étape d'avant n'est pas faite).
+ * `nachziehen` : la tâche existe mais le dossier ne la connaît pas encore (relais par geste à inscrire).
+ */
+export function folgeLage(kette, todos) {
+  const ss = liste(kette && kette.kontext && kette.kontext.folge && kette.kontext.folge.schritte);
+  const nachId = new Map(liste(todos).filter(Boolean).map((t) => [t.id, t]));
+  let vorFertig = true;
+  return ss.map((s) => {
+    const t = nachId.get(folgeAufgabeId(kette.id, s.nr)) || null;
+    const st = (liste(kette.schritte).find((x) => x && x.code === folgeSchrittCode(s.nr)) || {}).stand || null;
+    let stand;
+    if (t && FERTIG.includes(t.status)) stand = "erledigt";
+    else if (t && ABGEBROCHEN.includes(t.status)) stand = "storniert";
+    else if (t) stand = "offen";
+    else stand = vorFertig ? "wartet" : "spaeter";
+    const zeile = { nr: s.nr, funktion_id: s.funktion_id, funktion_name: s.funktion_name, titel: s.titel,
+      frist_werktage: s.frist_werktage, stand, aufgabe: t, dossierStand: st,
+      nachziehen: !!t && st !== "erledigt" };
+    vorFertig = stand === "erledigt";
+    return zeile;
+  });
+}
+
+/**
+ * Le relais par geste, décidé AVANT toute écriture : la tâche est-elle la mienne, ouverte, l'étape suivante
+ * existe-t-elle ? → { nr, naechster: étape | null } | { refus }
+ */
+export function weitergabePruefen({ kette, aufgabe, kontoId }) {
+  if (!kette) return ablaufRefus("kette_unbekannt");
+  if (kette.abgebrochen) return ablaufRefus("kette_abgebrochen");
+  const nr = folgeNrVonAufgabe(aufgabe);
+  if (nr == null || !folgeSchritt(kette, nr) || txt(aufgabe.id) !== folgeAufgabeId(kette.id, nr)) return ablaufRefus("nicht_dein_schritt");
+  if (!txt(kontoId) || txt(aufgabe.besitzerId) !== txt(kontoId)) return ablaufRefus("nicht_dein_schritt");
+  if (ABGEBROCHEN.includes(aufgabe.status)) return ablaufRefus("nicht_dein_schritt");
+  return { nr, naechster: folgeSchritt(kette, nr + 1) };
+}
+
+/** Le libellé du geste, ‹Funktion› remplacée (le nom de la fonction suivante ; sans suivante : « Erledigt melden »). */
+export function weitergebenText(naechster) {
+  return naechster ? WEITERGEBEN_LABEL.replace("{funktion}", txt(naechster.funktion_name) || txt(naechster.funktion_id)) : ERLEDIGT_LABEL;
+}
