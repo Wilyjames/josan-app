@@ -411,7 +411,7 @@ describe("Tagesbericht · E1 · Ziele", () => {
       expect(t, f).not.toMatch(/(from|import)\s*\(?\s*["'][^"']*\/(notation|lohn[^"']*|statistik|koordination|praemie)[/"']/i);
     }
     // les fichiers E du client : aucune de ces références, même en texte
-    for (const f of ["ziele.js", "components/ZieleTeam.jsx", "components/MeineZiele.jsx", "components/ZielBezugWahl.jsx"]) {
+    for (const f of ["ziele.js", "components/ZieleTeam.jsx", "components/MeineZiele.jsx", "components/ZielBezugWahl.jsx", "components/ZielKarte.jsx"]) {
       const p = path.join(wurzel, f);
       if (!fs.existsSync(p)) continue;
       const code_ = fs.readFileSync(p, "utf8").replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "");

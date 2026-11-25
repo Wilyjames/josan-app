@@ -468,6 +468,54 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-gespeichert{animation:none}
 }
 
+/* — 16 bis · E · Ziele (étape E1–E3, 25.11.2026, clé tagesbericht:ziele) : « Bezug zu Ziel » et « Hindernis » sous une tâche,
+   « Meine Ziele », l'onglet « Ziele » (Zielkarten, Hindernis-Tafel) ; aucune couleur par personne, aucun classement — */
+.tb-ziel-bezug{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding-top:var(--sp-2);border-top:1px dashed var(--linie)}
+.tb-ziel-bezug>.tb-fehler,.tb-ziel-bezug>.tb-gespeichert{grid-column:1/-1;justify-self:start}
+.tb-ziel-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);font-weight:600;color:var(--tinte);cursor:pointer}
+.tb-ziel-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
+.tb-ziele{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.tb-ziele>.tb-knopf{align-self:flex-start}
+.tb-ziele-inhalt,.tb-ziel-karten{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+@media(min-width:1024px){.tb-ziel-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.tb-ziel-zweck{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-body)}
+.tb-ziel-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
+.tb-ziel-karte--zu{border-inline-start-color:var(--linie-stark)}
+.tb-ziel-kopf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tb-ziel-kopf>h4{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
+.tb-ziel-zeile{display:grid;grid-template-columns:minmax(3rem,auto) minmax(0,1fr);align-items:center;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-ziel-zeile>.tb-ziel-wert{grid-column:2}
+.tb-ziel-balken{height:10px;min-width:0;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche-tief);overflow:hidden}
+.tb-ziel-balken-fuellung{display:block;height:100%;border-radius:999px;background:var(--akzent)}
+.tb-ziel-wert{font-size:var(--fs-sm);font-weight:600;color:var(--tinte);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.tb-ziel-jauge,.tb-ziel-ergebnis{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-ziel-jauge[data-klein]{color:var(--tx-body)}
+.tb-ziel-gesten{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-ziel-schritte{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.tb-ziel-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche)}
+.tb-ziel-form>:is(summary,.tb-hinweis,.tb-fehler,.tb-gespeichert,.tb-ziel-schritte,button){grid-column:1/-1}
+.tb-ziel-form>:is(.tb-gespeichert,button){justify-self:start}
+details.tb-ziel-form>summary{list-style:none;justify-self:start}
+details.tb-ziel-form>summary::-webkit-details-marker{display:none}
+.tb-ziel-form .tb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-ziel-eingabe{width:100%;min-height:var(--tap);max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
+.tb-ziel-tafel-bereich{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-ziel-tafel{min-width:0;max-width:100%;overflow-x:auto;box-sizing:border-box}
+.tb-ziel-tafel>table{border-collapse:collapse;min-width:100%;font-size:var(--fs-sm)}
+.tb-ziel-tafel :is(th,td){padding:var(--sp-1) var(--sp-2);border-bottom:1px solid var(--linie);text-align:start;vertical-align:top;color:var(--tinte)}
+.tb-ziel-tafel thead th{font-size:var(--fs-xs);font-weight:650;color:var(--tx-body)}
+.tb-ziel-zelle{white-space:nowrap}
+.tb-ziel-zelle>.tb-knopf{padding:var(--sp-1) var(--sp-3);font-variant-numeric:tabular-nums}
+.tb-ziel-wiederkehrend{display:inline-flex;align-items:center;margin-inline-start:var(--sp-1);padding:2px 8px;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-radius:999px;background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche));color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
+.tb-ziel-auszuege{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche)}
+.tb-ziel-auszug-liste{display:flex;flex-direction:column;gap:var(--sp-1);margin:0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+@media(max-width:640px){
+  .tb-ziel-karte{padding:var(--sp-3)}
+  .tb-ziel-zeile{grid-template-columns:minmax(0,1fr)}
+  .tb-ziel-zeile>.tb-ziel-wert{grid-column:1}
+}
+
 /* — 20 · La Vertretung (D3, clé tagesbericht:vertretung) : « Meine Vertretung » et le Vertretungsplan de la GF.
    « Funktion zu vertreten » en couleur d'information (--st-info), jamais une couleur de statut d'absence ;
    « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Section placée AVANT la 18 (Datenschutz) et la 17, qui reste la dernière ; numérotée 20 au rebase sur A+2, qui a pris la 18. — */

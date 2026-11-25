@@ -57,6 +57,9 @@ import MeineVertretung from "./MeineVertretung.jsx";
 import { tagesberichtVertretungAn } from "../schalter.js";
 import DialogTagRahmen from "./DialogTagRahmen.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
 import { tagesberichtDialogAn } from "../schalter.js";
+// E2 (25.11.2026) : le panneau « Meine Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : l'écran d'hier).
+import { tagesberichtZieleAn } from "../schalter.js";
+import MeineZiele from "./MeineZiele.jsx";
 const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
@@ -114,6 +117,7 @@ function montagVon(datum) {
 }
 
 const istTag = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ""));
+const zieleAn = () => { try { return tagesberichtZieleAn() === true; } catch { return false; } };
 
 /** Le pas de ◀ ▶ selon l'onglet. */
 function verschieben(ansicht, datum, schritt) {
@@ -309,6 +313,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
         {inhalt}
       </div>
+      {!nurLesen && zieleAn() ? <MeineZiele heute={heute} profilId={(bericht && bericht.profil_id) || null} bericht={bericht} /> : null}
     </div>
   );
 }

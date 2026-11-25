@@ -198,3 +198,15 @@ export const DIALOG_SCHALTER_KEY = "tagesbericht:dialog";
 export function tagesberichtDialogAn() {
   try { return tagesberichtAn() && schalterAn(DIALOG_SCHALTER_KEY) === true; } catch { return false; }
 }
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026) — clé PROPRE `tagesbericht:ziele`, effective seulement avec
+//  `tagesbericht:modul`. Absente (ou autre valeur que "an") : Mein Tagesbericht, la carte de tâche, le
+//  Status-Spiegel et Tagesberichte Team d'hier, LES MÊMES objets. Le serveur juge de toute façon (42501).
+// ============================================================
+export { ZIELE_SCHALTER } from "./ziele.js";
+
+/** E : la clé des Ziele est-elle allumée (avec le module) ? Sans carte : éteint. */
+export function tagesberichtZieleAn() {
+  try { return tagesberichtAn() && schalterAn("tagesbericht:ziele") === true; } catch { return false; }
+}
