@@ -1,0 +1,201 @@
+From 0396a3c5132b2e7261ccfe54162ded72dc498e42 Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 09:01:08 +0100
+Subject: [PATCH 3/3] =?UTF-8?q?Tagesbericht=20A+2b=20retouches=20:=20secti?=
+ =?UTF-8?q?on=20de=20style=20renum=C3=A9rot=C3=A9e=20=C2=A729=20(table=20c?=
+ =?UTF-8?q?ommune=20des=20sections=20:=2019=20F1=20=E2=80=A6=2028=20D4=20;?=
+ =?UTF-8?q?=2017=20reste=20la=20derni=C3=A8re),=20bancs=20styles=20adapt?=
+ =?UTF-8?q?=C3=A9s=20;=20libell=C3=A9=20GF=20sans=20nom=20technique=20de?=
+ =?UTF-8?q?=20cl=C3=A9=20(=C2=AB=20Die=20Datenschutz-Information=20wird=20?=
+ =?UTF-8?q?erst=20angezeigt,=20wenn=20der=20Datenschutzhinweis=20eingescha?=
+ =?UTF-8?q?ltet=20ist.=20=C2=BB),=20banc=20:=20aucun=20nom=20de=20cl=C3=A9?=
+ =?UTF-8?q?=20=C3=A0=20l'=C3=A9cran=20;=20contrat=20et=20fiche=20align?=
+ =?UTF-8?q?=C3=A9s?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/schalter/tagesbericht-datenschutz.md            |  2 +-
+ docs/tagesbericht/VERTRAG-STUFE-A.md                 |  6 +++---
+ .../tagesbericht/__tests__/hinweis-angaben.test.jsx  |  9 +++++----
+ src/modules/tagesbericht/__tests__/styles.test.js    | 12 ++++++------
+ .../tagesbericht/components/HinweisAngaben.jsx       |  6 +++---
+ src/styles/tagesbericht.js                           |  4 ++--
+ 6 files changed, 20 insertions(+), 19 deletions(-)
+
+diff --git a/docs/schalter/tagesbericht-datenschutz.md b/docs/schalter/tagesbericht-datenschutz.md
+index 15e1fcec71..cba6617e61 100644
+--- a/docs/schalter/tagesbericht-datenschutz.md
++++ b/docs/schalter/tagesbericht-datenschutz.md
+@@ -47,7 +47,7 @@ Die Lücken des Hinweistextes sind keine Konstanten des Codes mehr: die Geschäf
+ 
+ - **Wo:** „Tagesberichte Team“ → Reiter **Stamm** → Abschnitt „Datenschutzhinweis · Angaben der Geschäftsführung (Art. 13 DSGVO)“ (`src/modules/tagesbericht/components/HinweisAngaben.jsx`). Sichtbar für die Leitung (`sonder.vollzugriff`, bestehendes Recht), **nur mit `tagesbericht:modul` = `"an"`** — dieser Schlüssel hier (`tagesbericht:datenschutz`) muss dafür AUS bleiben dürfen: die Angaben werden VOR dem Einschalten gefüllt.
+ - **Felder** (eine Zeile je Feld, kein HTML; leer = die Lücke bleibt sichtbar): Verantwortlicher (Unternehmen, Anschrift; ≤ 300) · Kontakt für Datenschutzfragen (≤ 200) · KI-Dienstleister und Vertrag nach Art. 28 DSGVO (≤ 500) · Prüfung der Rechtsgrundlagen (Vermerk, ≤ 300) · Unterschrift der Geschäftsführung (≤ 200) · Datum der Unterschrift (01.01.2026 bis heute).
+-- **Anzeige:** „Art. 13 vollständig“ oder „noch offen: …“ (die leeren Felder); „Vorschau“ zeigt den Text so, wie ihn jeder lesen wird. Der Satz „Die Datenschutz-Information wird erst nach dem Einschalten von tagesbericht:datenschutz angezeigt.“ steht im Abschnitt.
++- **Anzeige:** „Art. 13 vollständig“ oder „noch offen: …“ (die leeren Felder); „Vorschau“ zeigt den Text so, wie ihn jeder lesen wird. Der Satz „Die Datenschutz-Information wird erst angezeigt, wenn der Datenschutzhinweis eingeschaltet ist.“ steht im Abschnitt.
+ - **Fassung:** solange der Text nicht vollständig war, bleibt sie (1); jede Änderung am **vollständigen** Text erhöht sie um 1 → alle bestätigen den Hinweis erneut. Alte Werte bleiben in `korrekturen` (Rolle `leitung`, nie eine Kennung).
+ - **Konflikt:** zwei Geräte gleichzeitig → `PT409` (HTTP 409, nie 40001) → im Abschnitt „Neu laden“. Ein identischer zweiter Klick ändert nichts.
+ - **Server:** `tagesbericht_hinweis_angaben_lesen()` (jedes Konto des Moduls) und `tagesbericht_hinweis_angaben_schreiben(p_felder, p_version)` (Leitung); beide lehnen bei `tagesbericht:modul` AUS ab (42501). Tabelle `tagesbericht_hinweis_angaben` (eine Zeile, RLS ohne Policy, Klasse `betrieb`, nie gelöscht).
+diff --git a/docs/tagesbericht/VERTRAG-STUFE-A.md b/docs/tagesbericht/VERTRAG-STUFE-A.md
+index ebcc00f8fa..5172a693b0 100644
+--- a/docs/tagesbericht/VERTRAG-STUFE-A.md
++++ b/docs/tagesbericht/VERTRAG-STUFE-A.md
+@@ -214,7 +214,7 @@ jamais de DELETE. Interne (service_role seul) : `tagesbericht_hinweis_angaben_js
+ Client : `tagesberichtRepository.hinweisAngabenLesen()` / `.hinweisAngabenSchreiben({ felder, version })`, hook
+ `useHinweisAngaben({ an })` ; `hinweisAngaben.js` (pur : champs, mêmes refus, `hinweisTextMit` — tout vide = `HINWEIS_TEXT`
+ octet pour octet, un champ vide garde son trou) ; `DatenschutzHinweis` montre les valeurs et confirme la Fassung du SERVEUR ;
+-l'éditeur `HinweisAngaben.jsx` (onglet Stamm de « Tagesberichte · Team », §23 des styles).
++l'éditeur `HinweisAngaben.jsx` (onglet Stamm de « Tagesberichte · Team », §29 des styles).
+ 
+ Ce que A+2b change au §2 ter (sans en réécrire la table) : `tagesbericht_hinweis_bestaetigen(p_fassung)` attend la Fassung
+ du SERVEUR (`Hinweis.aktuell` = `Angaben.fassung`), plus la constante ; `HINWEIS_FASSUNG` (= 1) n'est que le défaut sans
+@@ -228,7 +228,7 @@ de `datenschutz-hinweis.test.jsx` ①, inchangées) et ne lit pas les Angaben ;
+ l'éditeur) reste réservé à la leitung (`tagesberichtMenue`, `istLeitung`). Clé `tagesbericht:modul` AUS : l'éditeur rend
+ `null`, aucune lecture. Rollback : `supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql` (la table
+ reste, avec ses valeurs). Fiche : `docs/schalter/tagesbericht-datenschutz.md`. Bancs : `hinweis-angaben-pglite.test.js`
+-(⓪–⑪, ②bis la course), `hinweis-angaben.test.jsx`, `datenschutz-hinweis.test.jsx` ①, `styles.test.js` (§23).
++(⓪–⑪, ②bis la course), `hinweis-angaben.test.jsx`, `datenschutz-hinweis.test.jsx` ①, `styles.test.js` (§29).
+ 
+ ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
+ 
+@@ -278,7 +278,7 @@ tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwue
+ tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
+ tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
+ tb-angaben tb-angaben-kopf tb-angaben-meta tb-angaben-stand tb-angaben-stand--voll tb-angaben-stand--offen tb-angaben-form
+-tb-angaben-aktion tb-angaben-vorschau tb-angaben-meldung tb-angaben-ok   (A+2b : Angaben Art. 13, §23 ; button.tb-knopf dans tb-angaben-aktion = 44 px)
++tb-angaben-aktion tb-angaben-vorschau tb-angaben-meldung tb-angaben-ok   (A+2b : Angaben Art. 13, §29 ; button.tb-knopf dans tb-angaben-aktion = 44 px)
+ ```
+ 
+ ## 5. Le découpage : un agent = ses fichiers
+diff --git a/src/modules/tagesbericht/__tests__/hinweis-angaben.test.jsx b/src/modules/tagesbericht/__tests__/hinweis-angaben.test.jsx
+index 5d7835af2f..4ed82d4d1f 100644
+--- a/src/modules/tagesbericht/__tests__/hinweis-angaben.test.jsx
++++ b/src/modules/tagesbericht/__tests__/hinweis-angaben.test.jsx
+@@ -6,7 +6,7 @@
+ //     règles (leitung seule écrit, rejeu identique, version, Fassung + 1 après complet, le Hinweis suit)
+ //  ③ DatenschutzHinweis montre les VALEURS (rendu réel) ; un champ vide garde son trou ; la Fassung et « Verstanden »
+ //     viennent du serveur (Angaben), la constante n'est qu'un défaut
+-//  ④ l'éditeur HinweisAngaben : « Art. 13 vollständig » / « noch offen: … », la phrase « erst nach dem Einschalten »,
++//  ④ l'éditeur HinweisAngaben : « Art. 13 vollständig » / « noch offen: … », la phrase « erst angezeigt, wenn … eingeschaltet ist » (sans nom de clé),
+ //     aucun tb-kopf, aucun bouton désactivé sans motif (seul l'aller-retour) ; comportement (miniHooks) : « Speichern »
+ //     envoie la saisie et la version lue, un refus 22023 tel quel, contrôle local sans requête, PT409 → « Neu laden »
+ //  ⑤ Tagesberichte · Team : l'éditeur sous l'onglet Stamm (clé tagesbericht:modul seule), nulle part ailleurs
+@@ -215,11 +215,12 @@ describe("④ l'éditeur HinweisAngaben (rendu réel)", async () => {
+   const M = await import("../components/HinweisAngaben.jsx");
+   const html = (p) => renderToStaticMarkup(<M.HinweisAngabenAnsicht heute={HEUTE} {...p} />);
+ 
+-  it("rien de rempli : « noch offen: » + les six libellés, la phrase « erst nach dem Einschalten », Fassung 1, six champs", () => {
++  it("rien de rempli : « noch offen: » + les six libellés, la phrase « erst angezeigt, wenn … eingeschaltet ist » (sans nom de clé), Fassung 1, six champs", () => {
+     const h = html({ angaben: null });
+     const t = nurText(h);
+     expect(t).toContain(`noch offen: ${ANGABEN_FELDER.map((f) => f.label).join(", ")}`);
+-    expect(t).toContain("Die Datenschutz-Information wird erst nach dem Einschalten von tagesbericht:datenschutz angezeigt.");
++    expect(t).toContain("Die Datenschutz-Information wird erst angezeigt, wenn der Datenschutzhinweis eingeschaltet ist.");
++    expect(t, "aucun nom technique de clé à l'écran").not.toMatch(/tagesbericht:|read_from/);
+     expect(t).toContain("Fassung 1");
+     expect((h.match(/<input /g) || []).length).toBe(6);
+     expect(h).toContain('type="date"');
+@@ -279,7 +280,7 @@ describe("⑤ Tagesberichte · Team : l'éditeur sous Stamm, sous la clé tagesb
+       karte(k);
+       const h = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
+       expect(h, JSON.stringify(k)).toContain('data-anker="tagesbericht.angaben"');
+-      expect(h).toContain("Die Datenschutz-Information wird erst nach dem Einschalten von tagesbericht:datenschutz angezeigt.");
++      expect(h).toContain("Die Datenschutz-Information wird erst angezeigt, wenn der Datenschutzhinweis eingeschaltet ist.");
+       for (const start of ["cockpit", "kalender", "lesen"]) {
+         expect(renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start={start} />), start).not.toContain("tb-angaben");
+       }
+diff --git a/src/modules/tagesbericht/__tests__/styles.test.js b/src/modules/tagesbericht/__tests__/styles.test.js
+index 68c64c5cf6..8f3ed269d6 100644
+--- a/src/modules/tagesbericht/__tests__/styles.test.js
++++ b/src/modules/tagesbericht/__tests__/styles.test.js
+@@ -29,9 +29,9 @@
+ //   ⑩ G3, Lernen (§21) : les classes tb-lernen-* sont au contrat §4 et déclarées ; texte, preuve et titres de fonction
+ //     tiennent 4,5:1 clair ET sombre ; « Als Thema übernehmen », « Ablehnen », « Übernehmen », « Abbrechen » font 44 px
+ //     (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §21 après 18, avant 19 et 17 (la dernière).
+-//   ⑪ A+2b, les Angaben Art. 13 (§23) : les classes tb-angaben-* sont au contrat §4 et déclarées ; l'état (vollständig /
++//   ⑪ A+2b, les Angaben Art. 13 (§29, table commune des sections) : les classes tb-angaben-* sont au contrat §4 et déclarées ; l'état (vollständig /
+ //     noch offen), les méta, le titre, « Gespeichert » et l'aperçu tiennent 4,5:1 clair ET sombre ; « Speichern »,
+-//     « Vorschau », « Neu laden » font 44 px (375 et 1500 px) ; rien ne déborde ; §23 après 21, avant 19 et 17 (la dernière).
++//     « Vorschau », « Neu laden » font 44 px (375 et 1500 px) ; rien ne déborde ; §29 après 21, avant 19 et 17 (la dernière).
+ //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
+ //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
+ // ============================================================
+@@ -182,7 +182,7 @@ describe("③ qualitaet.js concatène la feuille", () => {
+   });
+ });
+ 
+-describe("⑪ A+2b : les Angaben du Datenschutzhinweis (§23) — l'éditeur de la GF", () => {
++describe("⑪ A+2b : les Angaben du Datenschutzhinweis (§29) — l'éditeur de la GF", () => {
+   const ANG = ["tb-angaben", "tb-angaben-kopf", "tb-angaben-meta", "tb-angaben-stand", "tb-angaben-stand--voll", "tb-angaben-stand--offen",
+     "tb-angaben-form", "tb-angaben-aktion", "tb-angaben-vorschau", "tb-angaben-meldung", "tb-angaben-ok"];
+   const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+@@ -193,8 +193,8 @@ describe("⑪ A+2b : les Angaben du Datenschutzhinweis (§23) — l'éditeur de
+     expect(KLASSEN.filter((k) => k.startsWith("tb-angaben")).sort()).toEqual([...ANG].sort());
+     expect(ANG.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+   });
+-  it("la section 23 est posée après 21, avant 19 (F1) et 17, qui reste la dernière (banc ⑦) ; rien de tb-angaben avant", () => {
+-    const a = TAGESBERICHT_CSS.indexOf("/* — 23 ·");
++  it("la section 29 (table commune : 19 F1 … 28 D4) est posée après 21, avant 19 (F1) et 17, qui reste la dernière (banc ⑦) ; rien de tb-angaben avant", () => {
++    const a = TAGESBERICHT_CSS.indexOf("/* — 29 ·");
+     expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 21 ·"));
+     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+     expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+@@ -245,7 +245,7 @@ describe("⑪ A+2b : les Angaben du Datenschutzhinweis (§23) — l'éditeur de
+     expect(wert(".tb-angaben-aktion", "flex-wrap")).toBe("wrap");
+     expect(wert(".tb-angaben", "max-width")).toBe("100%");
+     expect(wert(".tb-angaben-form .tb-feld-text", "max-width")).toBe("100%");
+-    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 23 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
++    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 29 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+     expect(sec).not.toMatch(/(?<![\w(-])(width|min-width|max-width):\s*\d{3,}px/);   // (max-width:640px) de @media n'est pas une largeur
+     expect(sec).not.toMatch(/white-space:\s*nowrap|text-overflow|ellipsis/);
+   });
+diff --git a/src/modules/tagesbericht/components/HinweisAngaben.jsx b/src/modules/tagesbericht/components/HinweisAngaben.jsx
+index dbfe43b505..ea4727523f 100644
+--- a/src/modules/tagesbericht/components/HinweisAngaben.jsx
++++ b/src/modules/tagesbericht/components/HinweisAngaben.jsx
+@@ -4,8 +4,8 @@
+ //
+ //  Monté dans « Tagesberichte · Team », onglet Stamm (l'espace de la leitung), SOUS la seule clé tagesbericht:modul :
+ //  la GF remplit AVANT que tagesbericht:datenschutz soit allumée — l'ordre : remplir → vérifier (l'aperçu) → M8
+-//  allume la clé. L'écran le dit : « Die Datenschutz-Information wird erst nach dem Einschalten von
+-//  tagesbericht:datenschutz angezeigt. »
++//  allume la clé. L'écran le dit : « Die Datenschutz-Information wird erst angezeigt, wenn
++//  der Datenschutzhinweis eingeschaltet ist. » (aucun nom technique de clé à l'écran)
+ //  · L'état : « Art. 13 vollständig » ou « noch offen: … » (les libellés des champs vides, dans l'ordre du texte).
+ //  · Six champs (hinweisAngaben.js ANGABEN_FELDER) ; « Speichern » envoie la version LUE ; les refus du serveur
+ //    tels quels (22023 : le message allemand) ; la version dépassée (PT409 → KONFLIKT_CODE) : « Neu laden », qui relit
+@@ -25,7 +25,7 @@ import { ANGABEN_FELDER, ANGABEN_LEER, FREIGABE_AB, angabenAus, angabenOffen, an
+ import { HinweisText } from "./DatenschutzHinweis.jsx";
+ 
+ export const ANGABEN_TITEL = "Datenschutzhinweis · Angaben der Geschäftsführung (Art. 13 DSGVO)";
+-export const ANGABEN_ERST_NACH = "Die Datenschutz-Information wird erst nach dem Einschalten von tagesbericht:datenschutz angezeigt.";
++export const ANGABEN_ERST_NACH = "Die Datenschutz-Information wird erst angezeigt, wenn der Datenschutzhinweis eingeschaltet ist.";
+ export const ANGABEN_FASSUNG_TEXT = "Ist der Text vollständig, ergibt jede weitere Änderung eine neue Fassung: Alle bestätigen den Hinweis dann erneut.";
+ export const ANGABEN_VOLL = "Art. 13 vollständig";
+ export const ANGABEN_OFFEN = "noch offen:";
+diff --git a/src/styles/tagesbericht.js b/src/styles/tagesbericht.js
+index 332b536071..ae96f16d57 100644
+--- a/src/styles/tagesbericht.js
++++ b/src/styles/tagesbericht.js
+@@ -49,7 +49,7 @@
+ //   · G3 (Lernen, §21, posée entre 18 et 19) : section.tb-lernen > header.tb-lernen-kopf (h3 + p.tb-lernen-meta) ; section.tb-lernen-gruppe
+ //     (h4.tb-lernen-gruppe-titel + ul.tb-lernen-liste > li.tb-lernen-vorschlag : p.tb-lernen-text, p.tb-lernen-meta,
+ //     div.tb-lernen-form (label.tb-feld), div.tb-lernen-aktion > button.tb-knopf[.tb-knopf-prim] = 44 px).
+-//   · A+2b (Angaben Art. 13, §23, posée entre 21 et 19) : section.tb-angaben > header.tb-angaben-kopf (h3 + p.tb-angaben-meta) ;
++//   · A+2b (Angaben Art. 13, §29 — table commune : 19 F1 … 28 D4 ; posée entre 21 et 19) : section.tb-angaben > header.tb-angaben-kopf (h3 + p.tb-angaben-meta) ;
+ //     p.tb-angaben-stand(--voll|--offen) ; form.tb-angaben-form (label.tb-feld > input.tb-feld-text) ; div.tb-angaben-aktion >
+ //     button.tb-knopf[.tb-knopf-prim] = 44 px ; div.tb-angaben-vorschau.tb-datenschutz-text ; div.tb-angaben-meldung ; p.tb-angaben-ok.
+ // ============================================================
+@@ -517,7 +517,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
+   .tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+ }
+ 
+-/* — 23 · Les Angaben du Datenschutzhinweis (A+2b, Art. 13) : l'éditeur de la GF au Stamm — l'état, six champs, l'aperçu, « Neu laden » (posée AVANT 19 et 17 ; 17 reste la dernière) — */
++/* — 29 · Les Angaben du Datenschutzhinweis (A+2b, Art. 13) : l'éditeur de la GF au Stamm — l'état, six champs, l'aperçu, « Neu laden » (posée AVANT 19 et 17 ; 17 reste la dernière) — */
+ .tb-angaben{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+ .tb-angaben-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+ .tb-angaben-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+-- 
+2.43.0
+

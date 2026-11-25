@@ -1,0 +1,989 @@
+From 5626e844cea02498b1fbbd3cd2efcd752eecd584 Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 08:56:23 +0100
+Subject: [PATCH 1/3] =?UTF-8?q?Tagesbericht=20A+2b=20serveur=20:=20migrati?=
+ =?UTF-8?q?on=2020261125330000=5Ftagesbericht=5Fhinweis=5Fangaben=20(une?=
+ =?UTF-8?q?=20ligne=20bureau=20:=20Angaben=20Art.=2013,=20version,=20fassu?=
+ =?UTF-8?q?ng,=20korrekturen=20;=20RLS=20sans=20policy,=20revoke=20anon/au?=
+ =?UTF-8?q?thenticated=20;=20lesen()=20module=20seul,=20schreiben(p=5Ffeld?=
+ =?UTF-8?q?er,=20p=5Fversion)=20leitung=20seule,=2042501=20/=2022023=20/?=
+ =?UTF-8?q?=20PT409,=20premi=C3=A8re=20=C3=A9criture=20gard=C3=A9e=20par?=
+ =?UTF-8?q?=20ON=20CONFLICT=20=E2=80=A6=20WHERE=20version=20;=20hinweis=5F?=
+ =?UTF-8?q?fassung()=20lit=20la=20fassung=20en=20base)=20+=20inverse=20(ta?=
+ =?UTF-8?q?ble=20gard=C3=A9e)=20;=20hinweisAngaben.js=20(champs,=20refus,?=
+ =?UTF-8?q?=20texte=20avec=20valeurs)=20;=20banc=20pglite=20=E2=93=AA?=
+ =?UTF-8?q?=E2=80=93=E2=91=AA=20et=20=E2=91=A1bis=20(course)=20;=20manifes?=
+ =?UTF-8?q?te=20ausstehend=20330000=20;=20bancs=20pglite=20voisins=20sans?=
+ =?UTF-8?q?=20330000?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../__tests__/aufbewahrung-pglite.test.js     |   4 +-
+ .../__tests__/datenschutz-pglite.test.js      |  12 +-
+ .../__tests__/hinweis-angaben-pglite.test.js  | 402 ++++++++++++++++++
+ .../tagesbericht-basis-pglite.test.js         |   2 +-
+ src/modules/tagesbericht/hinweisAngaben.js    | 118 +++++
+ supabase/baseline/manifest-abweichungen.json  |  35 ++
+ ...125330000_tagesbericht_hinweis_angaben.sql | 273 ++++++++++++
+ ...0_tagesbericht_hinweis_angaben_inverse.sql |  26 ++
+ 8 files changed, 866 insertions(+), 6 deletions(-)
+ create mode 100644 src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
+ create mode 100644 src/modules/tagesbericht/hinweisAngaben.js
+ create mode 100644 supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql
+ create mode 100644 supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
+
+diff --git a/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js b/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js
+index b58f94ae62..f13005c287 100644
+--- a/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js
+@@ -90,7 +90,9 @@ const erinnerung = (an, tagDatum, extra = {}) => q(`insert into public.tagesberi
+ beforeAll(async () => {
+   expect(migrationsListe()).toContain(MIG);
+   // G3 (20261125230000) lit les tables du lot 1 : hors du monde (rejouée après la base, elle n'est pas l'objet de ce banc)
+-  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"] });
++  // A+2b (20261125330000) recrée tagesbericht_hinweis_fassung() d'A+1a, jouée à part ici : hors du monde avec elle
++  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql",
++    "20261125330000_tagesbericht_hinweis_angaben.sql"] });
+   for (const f of DAVOR) await spielen(db, f);
+   for (const k of Object.values(K)) {
+     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+diff --git a/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js b/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js
+index d8b2ab4aa4..52cb499354 100644
+--- a/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js
+@@ -93,8 +93,10 @@ const zaehler = async () => ({
+ 
+ beforeAll(async () => {
+   expect(migrationsListe()).toContain(MIG);
+-  // G3 (20261125230000) lit les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc)
+-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"] });
++  // G3 (20261125230000) lit les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc) ; A+2b (20261125330000)
++  // recrée tagesbericht_hinweis_fassung() (⓪ la veut absente avant A+1a) : hors du monde aussi, son banc est hinweis-angaben-pglite
++  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql",
++    "20261125330000_tagesbericht_hinweis_angaben.sql"] });
+   for (const f of DAVOR) await spielen(db, f);
+   for (const k of Object.values(K)) {
+     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+@@ -182,11 +184,13 @@ describe("Tagesbericht · A+1a · Datenschutz", () => {
+ 
+   it("② Hinweis : lire, bestätigen(1) ; refus · 0, 2, null → 22023 ; rejeu = première date ; = HINWEIS_FASSUNG", async () => {
+     await schalter(AN);
+-    // R1 (FIX5) : sans condition — le serveur = konstanten.js = 1 (une constante absente ou autre = rouge)
++    // R1 (FIX5) : sans condition — le serveur = konstanten.js = 1 (une constante absente ou autre = rouge).
++    // A+2b (20261125330000) : la Fassung vient désormais de tagesbericht_hinweis_angaben ; HINWEIS_FASSUNG n'est plus
++    // que la valeur PAR DÉFAUT (aucune ligne) — ici, sans A+2b, le corps de A+1a : 1 (hinweis-angaben-pglite ⓪ ⑧ ⑪).
+     const fassungServeur = (await eins("select public.tagesbericht_hinweis_fassung() f")).f;
+     expect(fassungServeur).toBe(1);
+     expect(Object.hasOwn(KONST, "HINWEIS_FASSUNG"), "konstanten.js exporte HINWEIS_FASSUNG").toBe(true);
+-    expect(KONST.HINWEIS_FASSUNG, "konstanten.js = serveur").toBe(fassungServeur);
++    expect(KONST.HINWEIS_FASSUNG, "konstanten.js = serveur (la valeur par défaut)").toBe(fassungServeur);
+     expect(KONST.HINWEIS_FASSUNG).toBe(1);
+     expect(await hinweisLesen("bea")).toEqual({ aktuell: 1, fassung: null, am: null });
+     const personVorher = await eins("select std_von::text, std_bis::text, farbe, geaendert_am, geaendert_von from public.tagesbericht_personen where profil_id = $1", [K.bea.sub]);
+diff --git a/src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js b/src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
+new file mode 100644
+index 0000000000..51914a44bc
+--- /dev/null
++++ b/src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
+@@ -0,0 +1,402 @@
++// ============================================================
++//  TAGESBERICHT · A+2b — LES ANGABEN DU DATENSCHUTZHINWEIS (20261125330000) sous un vrai Postgres (PGlite, toutes
++//  les migrations ; la nôtre jouée APRÈS les droits de table de Supabase, comme en prod). Données INVENTÉES.
++//  Le jour de Berlin est FIXÉ par le banc (public.tagesbericht_heute() relit `tb.heute`) : 25.11.2026.
++//   ⓪ sans la migration : aucune RPC (42883), Fassung = 1 ; puis la migration
++//   ① refus · anon → 42501 (lire, écrire) ; Mitarbeiter, inactif → 42501
++//   ② refus · tagesbericht:modul absent / « aus » → 42501 (lire, écrire), rien écrit
++//   ③ clé tagesbericht:datenschutz AUS (absente) : lire (bureau, leitung) et écrire (leitung) MARCHENT
++//   ④ refus · écrire : compte bureau, Teamleiter → 42501, rien écrit
++//   ⑤ refus · saisie : forme, champ inconnu, type, longueur, saut de ligne, date → 22023 ; "" = null ; trim
++//   ②bis deux premiers enregistrements simultanés (aucune ligne) : le second → PT409 (ON CONFLICT … WHERE version)
++//   ⑥ refus · version périmée → PT409 (jamais 40001), rien écrit
++//   ⑦ rejeu identique → la ligne telle quelle (même version), même avec une version périmée
++//   ⑧ fassung : ne bouge pas tant que le texte n'est pas complet ; + 1 à chaque changement d'un texte complet ;
++//     tagesbericht_hinweis_lesen / _bestaetigen suivent (« Verstanden » de l'ancienne Fassung → 22023)
++//   ⑨ korrekturen : l'ancienne valeur gardée, un rôle, jamais un uuid ; lire ne les rend pas
++//   ⑩ event_log / app_state intacts ; table RLS, 0 policy, aucun droit client, classe betrieb ; EXECUTE ;
++//     role_permissions intact ; texte de la migration (aucun DELETE, aucun 40001, aucun lien paie)
++//   ⑪ aller → retour (hinweis_fassung = le corps de 20261125100000 mot pour mot, fonctions parties, table et
++//     valeurs gardées) → l'inverse se rejoue → re-aller (la Fassung se relit de la table)
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { weltAufbauen, KONTEN, code } from "../../../__tests__/team-t2k/_welt.js";
++import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
++import * as KONST from "../konstanten.js";
++import { ANGABEN_FELDER } from "../hinweisAngaben.js";
++
++const MIG = "20261125330000_tagesbericht_hinweis_angaben.sql";
++const MIG_TEXT = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
++const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125330000_tagesbericht_hinweis_angaben_inverse.sql");
++const DATENSCHUTZ_TEXT = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125100000_tagesbericht_datenschutz.sql"), "utf8");
++const RPC = ["tagesbericht_hinweis_angaben_lesen()", "tagesbericht_hinweis_angaben_schreiben(jsonb,integer)"];
++const HELFER = ["tagesbericht_hinweis_angaben_json()"];
++const TABELLE = "tagesbericht_hinweis_angaben";
++
++const uid = (i) => `00000000-0000-4000-8000-0000112533${String(i).padStart(2, "0")}`;
++const K = Object.freeze({
++  gf:   { sub: uid(1), email: "gabi.gerlach@tbha.test", role: "disposition", drole: "chefin",     name: "Gabi Gerlach", aktiv: true },
++  bea:  { sub: uid(2), email: "bea.berg@tbha.test",     role: "disposition", drole: "verwaltung", name: "Bea Berg",     aktiv: true },
++  mia:  { sub: uid(4), email: "mia.moser@tbha.test",    role: "mitarbeiter", maId: "mia-m-tbha",  name: "Mia Moser",    aktiv: true },
++  ina:  { sub: uid(5), email: "ina.inaktiv@tbha.test",  role: "disposition", drole: "verwaltung", name: "Ina Inaktiv",  aktiv: false },
++  ada:  { sub: uid(6), email: "ada.admin@tbha.test",    role: "admin",       drole: "master",     name: "Ada Admin",    aktiv: true },
++});
++// le Teamleiter du monde commun (_welt.js : drole teamleiter, compte bureau actif)
++const SUB = (wer) => (wer === "tom" ? KONTEN.tom.sub : K[wer].sub);
++const HEUTE = "2026-11-25";
++// des valeurs INVENTÉES (aucune société, aucune personne réelle)
++const VOLL = Object.freeze({
++  verantwortlich: "Beispiel GmbH, Musterweg 1, 00000 Musterstadt",
++  kontakt: "datenschutz@beispiel.invalid",
++  auftragsverarbeiter: "Beispiel-KI-Anbieter; Vertrag nach Art. 28 DSGVO vom 01.11.2026",
++  rechtsgrundlagen: "Rechtsgrundlagen geprüft am 20.11.2026",
++  freigabe: "Die Geschäftsführung",
++  freigabe_am: "2026-11-24",
++});
++const LEER = Object.freeze(Object.fromEntries(Object.keys(VOLL).map((k) => [k, null])));
++
++let db, rechteVorher, zaehlerVorher;
++const q = async (sql, p) => (await db.query(sql, p)).rows;
++const eins = async (sql, p) => (await q(sql, p))[0];
++async function als(wer, fn) {
++  const claims = wer ? { sub: SUB(wer), role: "authenticated" } : { role: "anon" };
++  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
++  await db.exec(wer ? "set role authenticated" : "set role anon");
++  try { return await fn(); } finally {
++    await db.exec("reset role");
++    await db.query("select set_config('request.jwt.claims', '', false)");
++  }
++}
++const rpc = (wer, sql, p) => als(wer, () => q(sql, p)).then((r) => r[0].r);
++const lesen = (wer) => rpc(wer, "select public.tagesbericht_hinweis_angaben_lesen() r");
++const schreiben = (wer, felder, version) => rpc(wer, "select public.tagesbericht_hinweis_angaben_schreiben($1::jsonb, $2) r",
++  [felder === undefined ? null : JSON.stringify(felder), version]);
++const hinweisLesen = (wer) => rpc(wer, "select public.tagesbericht_hinweis_lesen() r");
++const bestaetigen = (wer, f) => rpc(wer, "select public.tagesbericht_hinweis_bestaetigen($1) r", [f]);
++async function fehlerVon(p) { try { await p; return null; } catch (e) { return { code: e.code, message: e.message }; } }
++const schalter = (werte) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
++  on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:datenschutz') || excluded.value`,
++  [JSON.stringify(werte)]);
++const MODUL = { "tagesbericht:modul": "an" };
++const BEIDE = { ...MODUL, "tagesbericht:datenschutz": "an" };
++const RECHTE = "select permission, rolle::text r from public.role_permissions order by 1, 2";
++const schl = (x) => x.permission + "|" + x.r;
++const zeile = () => eins(`select to_jsonb(x) v from public.${TABELLE} x`).then((r) => (r ? r.v : null));
++const zaehler = async () => ({
++  event_log: (await eins("select count(*)::int n from public.event_log where tabelle is distinct from 'app_config'")).n,
++  event_log_tb: (await eins("select count(*)::int n from public.event_log where tabelle like 'tagesbericht%'")).n,
++  app_state: (await eins("select count(*)::int n from public.app_state")).n,
++});
++
++beforeAll(async () => {
++  expect(migrationsListe()).toContain(MIG);
++  db = await weltAufbauen({ ohne: [MIG] });
++  for (const k of Object.values(K)) {
++    await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
++    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
++      [k.sub, k.email, k.role, k.drole || null, k.maId || null, k.name, k.aktiv]);
++  }
++  await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
++    as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$;`);
++  await q("select set_config('tb.heute', $1, false)", [HEUTE]);
++  await schalter({});
++  rechteVorher = await q(RECHTE);
++  zaehlerVorher = await zaehler();
++}, 600_000);
++afterAll(async () => { await db?.close(); });
++
++describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", () => {
++  it("⓪ sans la migration : aucune RPC (42883), Fassung = 1 ; puis la migration se joue", async () => {
++    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
++    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(1);
++    await schalter(MODUL);
++    expect(await code(lesen("gf"))).toBe("42883");
++    await schalter({});
++    await spielen(db, MIG);
++    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
++    expect(await zeile(), "aucune ligne posée par la migration").toBeNull();
++    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f, "sans ligne : 1 = HINWEIS_FASSUNG (défaut)").toBe(KONST.HINWEIS_FASSUNG);
++  });
++
++  it("① refus · anon (lire, écrire) → 42501 ; Mitarbeiter et compte inactif → 42501 ; rien écrit", async () => {
++    await schalter(MODUL);
++    for (const wer of [null, "mia", "ina"]) {
++      expect(await code(lesen(wer)), String(wer)).toBe("42501");
++      expect(await code(schreiben(wer, { kontakt: "x@beispiel.invalid" }, 0)), String(wer)).toBe("42501");
++    }
++    expect(await zeile()).toBeNull();
++  });
++
++  it("② refus · tagesbericht:modul absent, « aus » ou autre (même datenschutz « an ») → 42501 pour lire et écrire, rien écrit", async () => {
++    for (const werte of [{}, { "tagesbericht:modul": "aus" }, { "tagesbericht:modul": "ja" }, { "tagesbericht:datenschutz": "an" },
++      { "tagesbericht:modul": "aus", "tagesbericht:datenschutz": "an" }]) {
++      await schalter(werte);
++      for (const wer of ["gf", "ada", "bea"]) {
++        const w = JSON.stringify(werte) + " " + wer;
++        expect(await code(lesen(wer)), w).toBe("42501");
++        expect(await code(schreiben(wer, { kontakt: "x@beispiel.invalid" }, 0)), w).toBe("42501");
++      }
++    }
++    expect(await zeile()).toBeNull();
++  });
++
++  it("②bis deux premiers enregistrements simultanés (aucune ligne à verrouiller) : le second → PT409, rien écrit", async () => {
++    // la course simulée : entre la lecture (aucune ligne, rien à verrouiller) et l'insert, la RPC appelle
++    // tagesbericht_heute() (la date de la signature) ; le banc lui fait poser la ligne d'un « autre appareil » à ce
++    // moment-là — comme un premier enregistrement validé entre les deux
++    await schalter(MODUL);
++    expect(await zeile()).toBeNull();
++    await db.exec(`create or replace function public.tagesbericht_heute() returns date language plpgsql volatile set search_path = ''
++      as $f$ begin
++        if current_setting('tb.anderes_geraet', true) = '1' then
++          perform set_config('tb.anderes_geraet', '', false);
++          insert into public.${TABELLE} (id, kontakt, version, fassung) values (1, 'anderes-geraet@beispiel.invalid', 1, 1);
++        end if;
++        return coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date;
++      end $f$;`);
++    try {
++      await q("select set_config('tb.anderes_geraet', '1', false)");
++      const f = await fehlerVon(schreiben("gf", { verantwortlich: VOLL.verantwortlich, freigabe_am: VOLL.freigabe_am }, 0));
++      expect(f && f.code, "le second appareil, version 0 lue").toBe("PT409");
++      expect(f.message).toBe("Ein anderes Gerät war schneller — bitte neu laden");
++    } finally {
++      await q("select set_config('tb.anderes_geraet', '', false)");
++      await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
++        as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$;`);
++    }
++    expect(await zeile(), "l'appel refusé n'a rien laissé (la ligne de l'autre appareil part avec lui)").toBeNull();
++  });
++
++  it("③ clé tagesbericht:datenschutz AUS : lire (bureau, GF, admin) et écrire (GF) MARCHENT — la GF remplit avant l'allumage", async () => {
++    await schalter(MODUL);
++    expect(await code(hinweisLesen("bea")), "le Hinweis lui-même reste éteint").toBe("42501");
++    const leer = { felder: LEER, version: 0, fassung: 1, vollstaendig: false, geaendert_am: null };
++    for (const wer of ["bea", "gf", "ada", "tom"]) expect(await lesen(wer), String(wer)).toEqual(leer);
++    const r = await schreiben("gf", { verantwortlich: VOLL.verantwortlich }, 0);
++    expect(r).toMatchObject({ felder: { ...LEER, verantwortlich: VOLL.verantwortlich }, version: 1, fassung: 1, vollstaendig: false });
++    expect(typeof r.geaendert_am).toBe("string");
++    expect(await lesen("bea"), "le bureau lit la même chose").toEqual(r);
++  });
++
++  it("④ refus · écrire : compte bureau, Teamleiter → 42501 (droit EXISTANT sonder.vollzugriff), rien écrit ; l'admin (leitung) écrit", async () => {
++    await schalter(MODUL);
++    expect(KONTEN.tom.drole, "le Teamleiter du monde").toBe("teamleiter");
++    const vorher = await zeile();
++    for (const wer of ["bea", "tom"]) {
++      const f = await fehlerVon(schreiben(wer, { kontakt: VOLL.kontakt }, 1));
++      expect(f && f.code, String(wer)).toBe("42501");
++      expect(f.message).toMatch(/Geschäftsführung/);
++    }
++    expect(await zeile()).toEqual(vorher);
++    const r = await schreiben("ada", { kontakt: VOLL.kontakt }, 1);
++    expect(r).toMatchObject({ version: 2, fassung: 1, vollstaendig: false, felder: { kontakt: VOLL.kontakt } });
++  });
++
++  it("⑤ refus · saisie → 22023 avec un message allemand ; \"\" et blancs = null (jamais de chaîne vide) ; trim", async () => {
++    await schalter(MODUL);
++    const vorher = await zeile();
++    const v = vorher.version;
++    const faelle = [
++      [null, /als Objekt/], [[], /als Objekt/], ["text", /als Objekt/],
++      [{ firma: "x" }, /Unbekanntes Feld: firma/],
++      [{ kontakt: 12 }, /Kontakt für Datenschutzfragen: Text erwartet/],
++      [{ kontakt: { a: 1 } }, /Text erwartet/],
++      [{ verantwortlich: "x".repeat(301) }, /höchstens 300 Zeichen/],
++      [{ kontakt: "x".repeat(201) }, /höchstens 200 Zeichen/],
++      [{ auftragsverarbeiter: "x".repeat(501) }, /höchstens 500 Zeichen/],
++      [{ rechtsgrundlagen: "x".repeat(301) }, /höchstens 300 Zeichen/],
++      [{ freigabe: "x".repeat(201) }, /höchstens 200 Zeichen/],
++      [{ verantwortlich: "Zeile 1\nZeile 2" }, /nur eine Zeile/],
++      [{ freigabe: "a\tb" }, /nur eine Zeile/],
++      [{ freigabe_am: "24.11.2026" }, /Datum der Unterschrift ungültig/],
++      [{ freigabe_am: "2026-02-30" }, /Datum der Unterschrift ungültig/],
++      [{ freigabe_am: 20261124 }, /Datum der Unterschrift ungültig/],
++      [{ freigabe_am: "2026-11-26" }, /spätestens heute/],
++      [{ freigabe_am: "2025-12-31" }, /frühestens 01\.01\.2026/],
++    ];
++    for (const [felder, msg] of faelle) {
++      const f = await fehlerVon(schreiben("gf", felder, v));
++      expect(f && f.code, JSON.stringify(felder).slice(0, 60)).toBe("22023");
++      expect(f.message, JSON.stringify(felder).slice(0, 60)).toMatch(msg);
++    }
++    expect(await zeile(), "rien écrit").toEqual(vorher);
++    // la longueur maximale passe ; les blancs autour partent ; "" efface (null)
++    const r = await schreiben("gf", { verantwortlich: `  ${"v".repeat(300)}  `, kontakt: "   " }, v);
++    expect(r.felder.verantwortlich).toBe("v".repeat(300));
++    expect(r.felder.kontakt).toBeNull();
++    const roh = await zeile();
++    expect(roh.kontakt).toBeNull();
++    for (const f of ANGABEN_FELDER) expect(roh[f.key], f.key).not.toBe("");
++    // les longueurs du client = celles du serveur
++    for (const f of ANGABEN_FELDER.filter((x) => x.max)) {
++      expect(MIG_TEXT, f.key).toMatch(new RegExp(`${f.key}\\) between 1 and ${f.max}`));
++    }
++    const r2 = await schreiben("gf", { verantwortlich: VOLL.verantwortlich, kontakt: VOLL.kontakt }, r.version);
++    expect(r2.felder).toMatchObject({ verantwortlich: VOLL.verantwortlich, kontakt: VOLL.kontakt });
++  });
++
++  it("⑥ refus · version périmée → PT409 « Ein anderes Gerät war schneller — bitte neu laden » (jamais 40001), rien écrit", async () => {
++    await schalter(MODUL);
++    const vorher = await zeile();
++    for (const v of [vorher.version - 1, vorher.version + 1, 0, null]) {
++      const f = await fehlerVon(schreiben("gf", { rechtsgrundlagen: VOLL.rechtsgrundlagen }, v));
++      expect(f && f.code, String(v)).toBe("PT409");
++      expect(f.code).not.toBe("40001");
++      expect(f.message).toBe("Ein anderes Gerät war schneller — bitte neu laden");
++    }
++    expect(await zeile()).toEqual(vorher);
++  });
++
++  it("⑦ rejeu identique → la ligne telle quelle (même version, rien écrit), même avec une version périmée ; {} aussi", async () => {
++    await schalter(MODUL);
++    const vorher = await zeile();
++    const gelesen = await lesen("gf");
++    const gleich = { verantwortlich: vorher.verantwortlich, kontakt: ` ${vorher.kontakt} ` };
++    expect(await schreiben("gf", gleich, vorher.version)).toEqual(gelesen);
++    expect(await schreiben("gf", gleich, vorher.version - 1), "un rejeu après coup (ancienne version)").toEqual(gelesen);
++    expect(await schreiben("gf", {}, 0)).toEqual(gelesen);
++    expect(await zeile(), "rien écrit (ni version, ni korrekturen, ni geaendert_am)").toEqual(vorher);
++  });
++
++  it("⑧ fassung : fixe tant que le texte n'est pas complet ; + 1 à chaque changement d'un texte complet ; le Hinweis suit", async () => {
++    await schalter(MODUL);
++    let a = await lesen("gf");
++    expect(a.fassung).toBe(1);
++    // compléter : la Fassung reste 1 (le texte n'était pas complet avant)
++    a = await schreiben("gf", { auftragsverarbeiter: VOLL.auftragsverarbeiter, rechtsgrundlagen: VOLL.rechtsgrundlagen, freigabe: VOLL.freigabe }, a.version);
++    expect(a).toMatchObject({ fassung: 1, vollstaendig: false });
++    a = await schreiben("gf", { freigabe_am: VOLL.freigabe_am }, a.version);
++    expect(a).toMatchObject({ felder: VOLL, fassung: 1, vollstaendig: true });
++    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(1);
++    // la clé allumée : chacun confirme la Fassung 1
++    await schalter(BEIDE);
++    expect(await hinweisLesen("bea")).toEqual({ aktuell: 1, fassung: null, am: null });
++    expect((await bestaetigen("bea", 1)).fassung).toBe(1);
++    // un changement du texte complet : Fassung 2 ; l'ancienne confirmation ne suffit plus
++    a = await schreiben("gf", { kontakt: "dsb@beispiel.invalid" }, a.version);
++    expect(a).toMatchObject({ fassung: 2, vollstaendig: true });
++    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(2);
++    const h = await hinweisLesen("bea");
++    expect(h).toMatchObject({ aktuell: 2, fassung: 1 });
++    expect(await code(bestaetigen("bea", 1)), "« Verstanden » de l'ancienne Fassung").toBe("22023");
++    expect((await bestaetigen("bea", 2)).fassung).toBe(2);
++    // le rejeu identique ne fait pas de Fassung neuve
++    expect((await schreiben("gf", { kontakt: "dsb@beispiel.invalid" }, a.version - 1)).fassung).toBe(2);
++    // vider un champ d'un texte complet : c'est un changement → Fassung 3, plus complet
++    a = await schreiben("gf", { freigabe_am: "" }, a.version);
++    expect(a).toMatchObject({ fassung: 3, vollstaendig: false });
++    // le recompléter : le texte n'était pas complet → Fassung inchangée (3)
++    a = await schreiben("gf", { freigabe_am: "2026-11-25" }, a.version);
++    expect(a).toMatchObject({ fassung: 3, vollstaendig: true });
++    expect((await hinweisLesen("bea")).aktuell).toBe(3);
++    // marche aussi clé datenschutz éteinte (lire et écrire) ; le Hinweis, lui, se tait
++    await schalter(MODUL);
++    expect((await lesen("bea")).fassung).toBe(3);
++    expect(await code(hinweisLesen("bea"))).toBe("42501");
++  });
++
++  it("⑨ korrekturen : l'ANCIENNE valeur gardée (règle de la maison), le rôle « leitung », jamais un uuid ; lire ne les rend pas", async () => {
++    await schalter(MODUL);
++    const roh = await zeile();
++    const korr = roh.korrekturen;
++    expect(Array.isArray(korr) && korr.length).toBeGreaterThanOrEqual(8);
++    for (const k of korr) {
++      expect(Object.keys(k).sort()).toEqual(["am", "durch", "feld", "version", "vorher"]);
++      expect(k.durch).toBe("leitung");
++    }
++    const kontakt = korr.filter((k) => k.feld === "kontakt").map((k) => k.vorher);
++    expect(kontakt).toContain(VOLL.kontakt);   // la valeur d'avant « dsb@… »
++    const datum = korr.filter((k) => k.feld === "freigabe_am").map((k) => k.vorher);
++    expect(datum).toContain(VOLL.freigabe_am);
++    const s = JSON.stringify(korr);
++    for (const k of [...Object.values(K), ...Object.values(KONTEN)]) expect(s, k.email).not.toContain(k.sub);
++    expect(s).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/);
++    const l = await lesen("gf");
++    expect(Object.keys(l).sort()).toEqual(["fassung", "felder", "geaendert_am", "version", "vollstaendig"]);
++    expect(JSON.stringify(l)).not.toContain("korrekturen");
++    // les versions des korrekturen montent avec la ligne
++    expect(Math.max(...korr.map((k) => k.version))).toBe(roh.version);
++  });
++
++  it("⑩ event_log / app_state intacts ; table RLS 0 policy, aucun droit client, classe betrieb ; EXECUTE ; role_permissions intact ; texte", async () => {
++    expect(await zaehler(), "aucune ligne neuve dans event_log ni app_state").toEqual(zaehlerVorher);
++    const t = await eins("select relrowsecurity r from pg_class where oid = $1::regclass", [`public.${TABELLE}`]);
++    expect(t.r).toBe(true);
++    expect((await eins("select count(*)::int n from pg_policies where tablename = $1", [TABELLE])).n).toBe(0);
++    for (const rolle of ["anon", "authenticated", "public"]) {
++      const g = await q("select privilege_type from information_schema.role_table_grants where table_name = $1 and grantee = $2", [TABELLE, rolle]);
++      expect(g, rolle).toEqual([]);
++    }
++    for (const wer of [null, "bea", "gf"]) {
++      expect(await code(als(wer, () => q(`select * from public.${TABELLE}`))), String(wer)).toBe("42501");
++      expect(await code(als(wer, () => q(`update public.${TABELLE} set kontakt = 'x'`))), String(wer)).toBe("42501");
++      expect(await code(als(wer, () => q(`delete from public.${TABELLE}`))), String(wer)).toBe("42501");
++      for (const f of [...HELFER, "tagesbericht_hinweis_fassung()"]) {
++        expect(await code(als(wer, () => q(`select public.${f}`))), `${wer} ${f}`).toBe("42501");
++      }
++    }
++    expect((await eins("select klasse from public.tabellen_klassen where tabelle = $1", [TABELLE])).klasse).toBe("betrieb");
++    const exec = async (f, rolle) => (await eins(`select has_function_privilege($1, 'public.${f}', 'execute') x`, [rolle])).x;
++    for (const f of RPC) {
++      expect(await exec(f, "anon"), f).toBe(false);
++      expect(await exec(f, "authenticated"), f).toBe(true);
++      expect(await exec(f, "service_role"), f).toBe(true);
++      const p = await eins("select prosecdef, proconfig from pg_proc where oid = $1::regprocedure", [`public.${f}`]);
++      expect(p.prosecdef, f).toBe(true);
++      expect(p.proconfig, f).toEqual(["search_path=\"\""]);
++    }
++    for (const f of [...HELFER, "tagesbericht_hinweis_fassung()"]) {
++      expect(await exec(f, "anon"), f).toBe(false);
++      expect(await exec(f, "authenticated"), f).toBe(false);
++      expect(await exec(f, "service_role"), f).toBe(true);
++    }
++    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
++    // le texte : aucun DELETE, aucun droit, aucun lien paie, aucun 40001 ; chaque appel à une fonction du module gardé
++    const nu = MIG_TEXT.replace(/--[^\n]*/g, "");
++    expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
++    expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
++    expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
++    expect(MIG_TEXT).not.toContain("40001");
++    expect(nu).not.toMatch(/tagesbericht:datenschutz|tagesbericht_datenschutz_/);   // la clé datenschutz n'est PAS lue
++    expect(nu).toMatch(/to_regprocedure\('public\.tagesbericht_konto\(\)'\) is null/);
++    expect(nu).toMatch(/to_regprocedure\('public\.tagesbericht_heute\(\)'\) is null/);
++    const reste = await q("select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace "
++      + "where n.nspname = 'public' and p.prosrc ~ '40001'");
++    expect(reste.map((r) => r.proname), "wortlaut-532 ⑪").toEqual([]);
++  });
++
++  it("⑪ aller → retour (hinweis_fassung = 20261125100000 mot pour mot ; fonctions parties ; table gardée) → l'inverse se rejoue → re-aller", async () => {
++    await schalter(BEIDE);
++    const vorher = await lesen("gf");
++    const roh = await zeile();
++    expect(roh.fassung).toBe(3);
++    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
++    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
++    expect(await code(lesen("gf"))).toBe("42883");
++    // le corps de 20261125100000, mot pour mot, et ses attributs
++    const alt = /create or replace function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?as \$\$([\s\S]*?)\$\$;/.exec(DATENSCHUTZ_TEXT);
++    expect(alt && alt[1]).toBe(" select 1 ");
++    const inv = /create or replace function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?\$\$;/.exec(fs.readFileSync(INVERSE, "utf8"));
++    const orig = /create or replace function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?\$\$;/.exec(DATENSCHUTZ_TEXT);
++    expect(inv[0], "la définition de l'inverse = celle de 20261125100000").toBe(orig[0]);
++    const p = await eins("select prosrc, provolatile, prosecdef, proconfig, obj_description(oid, 'pg_proc') c from pg_proc where oid = 'public.tagesbericht_hinweis_fassung()'::regprocedure");
++    expect(p).toEqual({ prosrc: " select 1 ", provolatile: "i", prosecdef: false, proconfig: ["search_path=\"\""], c: null });
++    for (const [rolle, x] of [["anon", false], ["authenticated", false], ["service_role", true]]) {
++      expect((await eins("select has_function_privilege($1, 'public.tagesbericht_hinweis_fassung()', 'execute') x", [rolle])).x, rolle).toBe(x);
++    }
++    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(1);
++    expect((await hinweisLesen("bea")).aktuell, "le Hinweis revient à la Fassung 1").toBe(1);
++    expect(await zeile(), "la table et ses valeurs restent").toEqual(roh);
++    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
++    expect(await zeile()).toEqual(roh);
++    await spielen(db, MIG);
++    await spielen(db, MIG);   // et la migration aussi
++    expect(await lesen("gf"), "re-aller : les valeurs se relisent").toEqual(vorher);
++    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f, "la Fassung se relit de la table").toBe(3);
++    expect((await hinweisLesen("bea")).aktuell).toBe(3);
++    expect(await zaehler()).toEqual(zaehlerVorher);
++    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
++  });
++});
+diff --git a/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js b/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js
+index 841abce9c6..fb42476744 100644
+--- a/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js
+@@ -109,7 +109,7 @@ beforeAll(async () => {
+   expect(migrationsListe()).toContain(MIG);
+   db = await weltAufbauen({ ohne: [MIG, "20261124220000_tagesbericht_import.sql", "20261124230000_tagesbericht_erinnerung.sql", GARDE,
+     "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql", "20261125120000_tagesbericht_kein_40001.sql",
+-    "20261125230000_tagesbericht_lernen.sql"] });   // G3 (Lernen) aussi : elle lit les tables du lot 1
++    "20261125230000_tagesbericht_lernen.sql", "20261125330000_tagesbericht_hinweis_angaben.sql"] });   // G3 (Lernen) et A+2b (Angaben) aussi : elles lisent les tables du lot 1
+       // les lots 4 et 5, FIX6 (qui recrée tag_schreiben ; ⑥ mesure la base seule), la garde ⑳ et A+1a / A+1b suivent le lot 1 : hors du monde, ils lisent les tables du lot 1 (et ⑫ veut 0 fonction tagesbericht* après l'inverse)
+   for (const k of Object.values(K)) {
+     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+diff --git a/src/modules/tagesbericht/hinweisAngaben.js b/src/modules/tagesbericht/hinweisAngaben.js
+new file mode 100644
+index 0000000000..d8714d442c
+--- /dev/null
++++ b/src/modules/tagesbericht/hinweisAngaben.js
+@@ -0,0 +1,118 @@
++// ============================================================
++//  TAGESBERICHT · A+2b — LES ANGABEN DU DATENSCHUTZHINWEIS (Art. 13 DSGVO), PUR (aucun réseau, aucun React).
++//  La Geschäftsführung remplit dans l'app les trous du texte (konstanten.js, HINWEIS_TEXT) ; le serveur les garde
++//  (20261125330000, tagesbericht_hinweis_angaben_lesen / _schreiben). Ce fichier dit :
++//    · ANGABEN_FELDER : les six champs, leurs libellés, leurs longueurs (= les checks du serveur, banc pglite ⑤) ;
++//    · angabenPruefen(felder) : les mêmes refus que le serveur, mêmes messages (démo, éditeur) ;
++//    · angabenOffen(felder) / angabenVollstaendig(felder) : ce qui manque encore ;
++//    · hinweisTextMit(felder) : le texte Art. 13 avec les valeurs ; un champ vide garde son trou visible
++//      « [… von der Geschäftsführung einzutragen] ». Tout vide = HINWEIS_TEXT, octet pour octet.
++//  Texte NU, jamais de HTML. Aucune donnée réelle ici : la GF saisit dans l'app.
++// ============================================================
++import { HINWEIS_TEXT } from "./konstanten.js";
++
++/** Les champs, dans l'ordre du texte. `max` = la longueur du serveur ; `art: "datum"` = « YYYY-MM-DD ». */
++export const ANGABEN_FELDER = Object.freeze([
++  { key: "verantwortlich", label: "Verantwortlicher (Unternehmen, Anschrift)", max: 300, beispiel: "Name des Unternehmens, Straße, PLZ Ort" },
++  { key: "kontakt", label: "Kontakt für Datenschutzfragen", max: 200, beispiel: "E-Mail-Adresse oder Telefon" },
++  { key: "auftragsverarbeiter", label: "KI-Dienstleister und Vertrag nach Art. 28 DSGVO", max: 500, beispiel: "Anbieter des Sprachmodells; Vertrag nach Art. 28 vom …" },
++  { key: "rechtsgrundlagen", label: "Prüfung der Rechtsgrundlagen", max: 300, beispiel: "z. B. „Rechtsgrundlagen geprüft am …“" },
++  { key: "freigabe", label: "Unterschrift der Geschäftsführung", max: 200, beispiel: "Name und Funktion" },
++  { key: "freigabe_am", label: "Datum der Unterschrift", art: "datum" },
++]);
++export const ANGABEN_KEYS = Object.freeze(ANGABEN_FELDER.map((f) => f.key));
++/** Rien de rempli (aucune ligne au serveur). */
++export const ANGABEN_LEER = Object.freeze(Object.fromEntries(ANGABEN_KEYS.map((k) => [k, null])));
++/** La première date de signature acceptée (le serveur : 01.01.2026 ; la fin : aujourd'hui, Berlin). */
++export const FREIGABE_AB = "2026-01-01";
++
++const labelVon = (k) => (ANGABEN_FELDER.find((f) => f.key === k) || { label: k }).label;
++const leer = (v) => v == null || String(v).trim() === "";
++/** btrim() du serveur : les ESPACES autour seulement (un saut de ligne reste, et se refuse). */
++const trimm = (s) => s.replace(/^ +| +$/g, "");
++// eslint-disable-next-line no-control-regex
++const STEUERZEICHEN = /[\u0000-\u001f\u007f]/;
++const DATUM = /^\d{4}-\d{2}-\d{2}$/;
++const echtesDatum = (s) => {
++  if (!DATUM.test(s)) return false;
++  const d = new Date(`${s}T12:00:00Z`);
++  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
++};
++
++/** Les valeurs lues (forme du serveur ou partielle) → un objet complet, null = trou. */
++export function angabenAus(felder) {
++  const f = felder && typeof felder === "object" ? felder : {};
++  return Object.fromEntries(ANGABEN_KEYS.map((k) => [k, leer(f[k]) ? null : String(f[k]).trim()]));
++}
++
++/** Les mêmes refus que tagesbericht_hinweis_angaben_schreiben (22023), dans le même ordre.
++ *  → { felder } (normalisés : trim, "" = null) | { fehler, code: "22023" }. `heute` = « YYYY-MM-DD » de Berlin. */
++export function angabenPruefen(felder, { heute = null } = {}) {
++  const refus = (fehler) => ({ fehler, code: "22023" });
++  if (!felder || typeof felder !== "object" || Array.isArray(felder)) return refus("Eingabe ungültig — die Angaben als Objekt");
++  for (const k of Object.keys(felder)) if (!ANGABEN_KEYS.includes(k)) return refus(`Unbekanntes Feld: ${k}`);
++  const out = {};
++  for (const f of ANGABEN_FELDER.filter((x) => x.art !== "datum")) {
++    if (!Object.hasOwn(felder, f.key)) continue;
++    const v = felder[f.key];
++    if (v != null && typeof v !== "string") return refus(`${f.label}: Text erwartet`);
++    const s = v == null || trimm(v) === "" ? null : trimm(v);
++    if (s != null && STEUERZEICHEN.test(s)) return refus(`${f.label}: nur eine Zeile, ohne Zeilenumbruch`);
++    if (s != null && [...s].length > f.max) return refus(`${f.label}: höchstens ${f.max} Zeichen`);
++    out[f.key] = s;
++  }
++  if (Object.hasOwn(felder, "freigabe_am")) {
++    const v = felder.freigabe_am;
++    let d = null;
++    if (v == null || (typeof v === "string" && v.trim() === "")) d = null;
++    else if (typeof v === "string" && echtesDatum(v.trim())) d = v.trim();   // le serveur : btrim, puis le motif
++    else return refus("Datum der Unterschrift ungültig — als JJJJ-MM-TT");
++    if (d != null && (d < FREIGABE_AB || (heute && d > heute))) return refus("Datum der Unterschrift: frühestens 01.01.2026, spätestens heute");
++    out.freigabe_am = d;
++  }
++  return { felder: out };
++}
++
++/** Les libellés des champs encore vides, dans l'ordre du texte. */
++export function angabenOffen(felder) {
++  const a = angabenAus(felder);
++  return ANGABEN_FELDER.filter((f) => a[f.key] == null).map((f) => f.label);
++}
++export const angabenVollstaendig = (felder) => angabenOffen(felder).length === 0;
++
++// ---- le texte ----
++// Les trous de HINWEIS_TEXT (konstanten.js), tels quels : chacun est remplacé par sa valeur, ou reste.
++export const LUECKE = Object.freeze({
++  verantwortlichKontakt: "[Unternehmen, Anschrift, Kontakt — von der Geschäftsführung einzutragen]",
++  rechtsgrundlagen: "[Rechtsgrundlagen von der Geschäftsführung prüfen lassen]",
++  auftragsverarbeiter: "[Anbieter und Vertrag nach Art. 28 DSGVO — von der Geschäftsführung einzutragen]",
++  freigabe: "[Unterschrift der Geschäftsführung und Datum — von der Geschäftsführung einzutragen]",
++});
++// Les trous d'un seul champ quand l'autre de la même ligne est rempli.
++const TEIL = Object.freeze({
++  verantwortlich: "[Unternehmen, Anschrift — von der Geschäftsführung einzutragen]",
++  kontakt: "[Kontakt — von der Geschäftsführung einzutragen]",
++  freigabe: "[Unterschrift der Geschäftsführung — von der Geschäftsführung einzutragen]",
++  freigabe_am: "[Datum — von der Geschäftsführung einzutragen]",
++});
++/** Une valeur glissée avant un point du texte : sans son propre point final (« … GmbH.. » jamais). */
++const ohnePunkt = (s) => String(s).replace(/[.\s]+$/, "");
++/** « YYYY-MM-DD » → « TT.MM.JJJJ ». */
++export const datumDeutsch = (iso) => (DATUM.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
++
++/** Le texte Art. 13 avec les valeurs de la GF ; un champ vide garde son trou. Tout vide = HINWEIS_TEXT. */
++export function hinweisTextMit(felder) {
++  const a = angabenAus(felder);
++  let t = HINWEIS_TEXT;
++  if (a.verantwortlich != null || a.kontakt != null) {
++    t = t.replace(LUECKE.verantwortlichKontakt,
++      () => `${a.verantwortlich != null ? ohnePunkt(a.verantwortlich) : TEIL.verantwortlich}; Kontakt: ${a.kontakt != null ? ohnePunkt(a.kontakt) : TEIL.kontakt}`);
++  }
++  if (a.rechtsgrundlagen != null) t = t.replace(LUECKE.rechtsgrundlagen, () => `(${ohnePunkt(a.rechtsgrundlagen)})`);
++  if (a.auftragsverarbeiter != null) t = t.replace(LUECKE.auftragsverarbeiter, () => `(${ohnePunkt(a.auftragsverarbeiter)})`);
++  if (a.freigabe != null || a.freigabe_am != null) {
++    t = t.replace(LUECKE.freigabe,
++      () => `${a.freigabe != null ? a.freigabe : TEIL.freigabe}, ${a.freigabe_am != null ? datumDeutsch(a.freigabe_am) : TEIL.freigabe_am}`);
++  }
++  return t;
++}
+diff --git a/supabase/baseline/manifest-abweichungen.json b/supabase/baseline/manifest-abweichungen.json
+index 006a8c52aa..243335bcc7 100644
+--- a/supabase/baseline/manifest-abweichungen.json
++++ b/supabase/baseline/manifest-abweichungen.json
+@@ -428,6 +428,41 @@
+       "spalte:tagesbericht_lernentscheide.schluessel",
+       "spalte:tagesbericht_lernentscheide.thema_id",
+       "tabelle:tagesbericht_lernentscheide"
++    ],
++    "20261125330000": [
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_auftragsverarbeiter_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_fassung_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_freigabe_am_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_freigabe_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_id_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_kontakt_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_korrekturen_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_pkey",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_rechtsgrundlagen_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_verantwortlich_check",
++      "constraint:tagesbericht_hinweis_angaben.tagesbericht_hinweis_angaben_version_check",
++      "funktion:tagesbericht_hinweis_angaben_json()",
++      "funktion:tagesbericht_hinweis_angaben_lesen()",
++      "funktion:tagesbericht_hinweis_angaben_schreiben(p_felder jsonb, p_version integer)",
++      "index:tagesbericht_hinweis_angaben_pkey",
++      "koerper:tagesbericht_hinweis_angaben_json()",
++      "koerper:tagesbericht_hinweis_angaben_lesen()",
++      "koerper:tagesbericht_hinweis_angaben_schreiben(p_felder jsonb, p_version integer)",
++      "recht:tagesbericht_hinweis_angaben anon",
++      "recht:tagesbericht_hinweis_angaben authenticated",
++      "recht:tagesbericht_hinweis_angaben service_role",
++      "spalte:tagesbericht_hinweis_angaben.auftragsverarbeiter",
++      "spalte:tagesbericht_hinweis_angaben.fassung",
++      "spalte:tagesbericht_hinweis_angaben.freigabe",
++      "spalte:tagesbericht_hinweis_angaben.freigabe_am",
++      "spalte:tagesbericht_hinweis_angaben.geaendert_am",
++      "spalte:tagesbericht_hinweis_angaben.id",
++      "spalte:tagesbericht_hinweis_angaben.kontakt",
++      "spalte:tagesbericht_hinweis_angaben.korrekturen",
++      "spalte:tagesbericht_hinweis_angaben.rechtsgrundlagen",
++      "spalte:tagesbericht_hinweis_angaben.verantwortlich",
++      "spalte:tagesbericht_hinweis_angaben.version",
++      "tabelle:tagesbericht_hinweis_angaben"
+     ]
+   },
+   "jamais": {
+diff --git a/supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql b/supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql
+new file mode 100644
+index 0000000000..9004d8a9c6
+--- /dev/null
++++ b/supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql
+@@ -0,0 +1,273 @@
++-- =============================================================================
++-- 20261125330000 · TAGESBERICHT — A+2b : DIE ANGABEN DES DATENSCHUTZHINWEISES (Art. 13 DSGVO) IN DER APP.
++-- Décision du propriétaire (24.11 / 25.11) : la Geschäftsführung remplit les trous du texte Art. 13 DANS
++-- L'APP ; la clé tagesbericht:datenschutz ne passe « an » qu'ensuite. Jusqu'ici les trous étaient des
++-- constantes du code (src/modules/tagesbericht/konstanten.js, HINWEIS_TEXT « [… von der Geschäftsführung
++-- einzutragen] ») : la GF ne pouvait pas les remplir, la clé ne pouvait jamais passer « an ».
++-- Lu ligne à ligne contre 20261124210000 (posée en prod, INCHANGÉE), 20261125100000 (INCHANGÉE) et
++-- 20261125120000 (la règle PT409, INCHANGÉE).
++-- =============================================================================
++-- CE QUE CE FICHIER POSE (rejouable ; AUCUNE donnée existante touchée ; AUCUN droit neuf ou retiré ;
++-- AUCUN DELETE ; AUCUNE écriture dans event_log ni app_state ; AUCUNE migration existante modifiée) :
++--  ① public.tagesbericht_hinweis_angaben : UNE ligne pour le bureau (id = 1). Une colonne par trou du texte :
++--    verantwortlich (Unternehmen, Anschrift), kontakt, auftragsverarbeiter (KI-Dienstleister et contrat
++--    Art. 28), rechtsgrundlagen (le vermerk de la vérification), freigabe (la ligne de signature, en texte)
++--    et freigabe_am (sa date) ; version (le conflit), fassung (la Fassung du Hinweis), korrekturen (la règle
++--    de la maison : l'ANCIENNE valeur est gardée — { feld, vorher, am, version, durch:'leitung' }, jamais un
++--    uuid), geaendert_am. Jamais une chaîne vide (null = trou). RLS ACTIVÉE, AUCUNE policy, tout REVOKÉ
++--    (seules les RPC ci-dessous y vont) ; classe « betrieb ». Jamais de DELETE.
++--  ② tagesbericht_hinweis_fassung() (20261125100000 : « select 1 ») est RECRÉÉE : elle lit la fassung de la
++--    ligne ; pas de ligne = 1 (= HINWEIS_FASSUNG de konstanten.js, qui n'est plus qu'une valeur par défaut).
++--    tagesbericht_hinweis_lesen / _bestaetigen (INCHANGÉES) l'appellent : une Fassung neuve = la carte
++--    revient chez chacun.
++--  ③ RPC (EXECUTE à authenticated et service_role ; jamais anon). Elles ne demandent QUE la clé
++--    tagesbericht:modul (par tagesbericht_konto(), EXISTANTE : module, anon, profil inactif, Mitarbeiter,
++--    compte non bureau → 42501) — PAS tagesbericht:datenschutz : la GF remplit AVANT l'allumage.
++--    · tagesbericht_hinweis_angaben_lesen()  → { felder, version, fassung, vollstaendig, geaendert_am }
++--      (tout compte du module : le texte est montré à chacun quand la clé datenschutz est « an »).
++--    · tagesbericht_hinweis_angaben_schreiben(p_felder jsonb, p_version int) : la LEITUNG seule
++--      (sonder.vollzugriff, droit EXISTANT ; un compte bureau → 42501). p_felder = un objet ; une clé absente
++--      garde sa valeur ; "" ou des blancs = null (le trou revient). Refus, dans cet ordre : 42501 · 22023
++--      (forme, champ inconnu, type, longueur, saut de ligne / caractère de contrôle, date) · PT409 « Ein
++--      anderes Gerät war schneller — bitte neu laden » (p_version ≠ la version lue ; null = 0 = aucune ligne)
++--      — JAMAIS le code de serialization_failure (règle de la maison 20261021225500, cf. 20261125120000).
++--      Un rejeu IDENTIQUE (mêmes valeurs que la ligne) rend la ligne telle quelle, sans écrire, quelle que
++--      soit p_version. La ligne est verrouillée (FOR UPDATE) ; la toute première écriture, sans ligne à verrouiller,
++--      est gardée par ON CONFLICT … WHERE version = la version lue (deux premiers enregistrements simultanés : le
++--      second → PT409). Une modification d'un texte DÉJÀ COMPLET passe fassung + 1 (chacun reconfirme) ;
++--      tant que le texte n'était pas complet, fassung ne bouge pas.
++--  ④ interne (EXECUTE service_role seul) : tagesbericht_hinweis_angaben_json().
++--  Les appels à d'autres fonctions du module passent par une garde to_regprocedure (42501 « Tagesbericht ist
++--  nicht eingerichtet » si la base du module manque).
++--
++-- PAIE : aucun lien. Aucune table ni fonction de Lohn, d'Urlaub, d'Abwesenheit, de Zeitbefund ou du
++-- Stundenzettel n'est lue ni écrite.
++--
++-- ORDRE DE POSE : APRÈS 20261125100000 (qui pose tagesbericht_hinweis_fassung « select 1 ») — rejouer
++-- 20261125100000 après celle-ci ramènerait la Fassung à 1 ; rejouer celle-ci la relit de la table.
++-- ROLLBACK (jamais joué d'office) : supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
++-- (tagesbericht_hinweis_fassung() reprend son corps de 20261125100000 mot pour mot ; les fonctions neuves
++-- tombent ; la TABLE RESTE avec ses valeurs et se relit au re-aller).
++-- Fiche : docs/schalter/tagesbericht-datenschutz.md (« Die Angaben füllt die Geschäftsführung »).
++-- Bancs : src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js (serveur),
++--         hinweis-angaben.test.jsx (éditeur, Hinweis avec les valeurs).
++-- =============================================================================
++
++-- ① ---------------------------------------------------------------------------
++create table if not exists public.tagesbericht_hinweis_angaben (
++  id                  smallint primary key default 1 check (id = 1),
++  verantwortlich      text check (verantwortlich is null or (length(verantwortlich) between 1 and 300 and verantwortlich = btrim(verantwortlich))),
++  kontakt             text check (kontakt is null or (length(kontakt) between 1 and 200 and kontakt = btrim(kontakt))),
++  auftragsverarbeiter text check (auftragsverarbeiter is null or (length(auftragsverarbeiter) between 1 and 500 and auftragsverarbeiter = btrim(auftragsverarbeiter))),
++  rechtsgrundlagen    text check (rechtsgrundlagen is null or (length(rechtsgrundlagen) between 1 and 300 and rechtsgrundlagen = btrim(rechtsgrundlagen))),
++  freigabe            text check (freigabe is null or (length(freigabe) between 1 and 200 and freigabe = btrim(freigabe))),
++  freigabe_am         date check (freigabe_am is null or freigabe_am >= date '2026-01-01'),
++  version             int not null default 1 check (version >= 1),
++  fassung             int not null default 1 check (fassung >= 1),
++  korrekturen         jsonb not null default '[]'::jsonb check (jsonb_typeof(korrekturen) = 'array'),
++  geaendert_am        timestamptz not null default now()
++);
++comment on table public.tagesbericht_hinweis_angaben is
++  'Tagesbericht A+2b : die Angaben der Geschäftsführung im Datenschutzhinweis (Art. 13 DSGVO) — eine Zeile (id = 1). Leer = Lücke. Alte Werte in korrekturen. Nur über RPC. Nie löschen.';
++
++alter table public.tagesbericht_hinweis_angaben enable row level security;
++revoke all on public.tagesbericht_hinweis_angaben from public, anon, authenticated;
++grant all on public.tagesbericht_hinweis_angaben to service_role;
++
++insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
++  ('tagesbericht_hinweis_angaben', 'betrieb', 'Tagesbericht A+2b : Angaben der Geschäftsführung im Datenschutzhinweis (Art. 13), eine Zeile für das Büro.', null, 0)
++on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
++  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
++
++-- ② La Fassung courante : celle de la ligne ; sans ligne, 1 (= HINWEIS_FASSUNG de konstanten.js, défaut).
++create or replace function public.tagesbericht_hinweis_fassung()
++returns int
++language sql
++stable
++security definer
++set search_path = ''
++as $$
++  select coalesce((select a.fassung from public.tagesbericht_hinweis_angaben a where a.id = 1), 1);
++$$;
++comment on function public.tagesbericht_hinweis_fassung() is
++  'Tagesbericht A+2b : die gültige Fassung des Datenschutzhinweises = tagesbericht_hinweis_angaben.fassung (ohne Zeile: 1).';
++revoke all on function public.tagesbericht_hinweis_fassung() from public, anon, authenticated;
++grant execute on function public.tagesbericht_hinweis_fassung() to service_role;
++
++-- ④ L'état rendu au client (aucun korrekturen, aucun uuid). Sans ligne : tout null, version 0, fassung 1.
++create or replace function public.tagesbericht_hinweis_angaben_json()
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  a public.tagesbericht_hinweis_angaben;
++begin
++  select * into a from public.tagesbericht_hinweis_angaben x where x.id = 1;
++  return jsonb_build_object(
++    'felder', jsonb_build_object('verantwortlich', a.verantwortlich, 'kontakt', a.kontakt,
++      'auftragsverarbeiter', a.auftragsverarbeiter, 'rechtsgrundlagen', a.rechtsgrundlagen,
++      'freigabe', a.freigabe, 'freigabe_am', a.freigabe_am),
++    'version', coalesce(a.version, 0),
++    'fassung', coalesce(a.fassung, 1),
++    'vollstaendig', a.id is not null and a.verantwortlich is not null and a.kontakt is not null
++      and a.auftragsverarbeiter is not null and a.rechtsgrundlagen is not null
++      and a.freigabe is not null and a.freigabe_am is not null,
++    'geaendert_am', a.geaendert_am);
++end;
++$$;
++revoke all on function public.tagesbericht_hinweis_angaben_json() from public, anon, authenticated;
++grant execute on function public.tagesbericht_hinweis_angaben_json() to service_role;
++
++-- ③ ---------------------------------------------------------------------------
++-- Lire : tout compte du module (clé tagesbericht:modul seule).
++create or replace function public.tagesbericht_hinweis_angaben_lesen()
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++begin
++  if to_regprocedure('public.tagesbericht_konto()') is null then
++    raise exception 'Tagesbericht ist nicht eingerichtet' using errcode = '42501';
++  end if;
++  perform public.tagesbericht_konto();
++  return public.tagesbericht_hinweis_angaben_json();
++end;
++$$;
++revoke execute on function public.tagesbericht_hinweis_angaben_lesen() from public, anon;
++grant execute on function public.tagesbericht_hinweis_angaben_lesen() to authenticated, service_role;
++
++-- Écrire : la leitung seule. Clé absente = garder ; "" = null ; rejeu identique = rien ; texte complet modifié = fassung + 1.
++create or replace function public.tagesbericht_hinweis_angaben_schreiben(p_felder jsonb, p_version int)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++declare
++  a public.tagesbericht_hinweis_angaben;
++  da boolean;
++  v_text text[] := array['verantwortlich', 'kontakt', 'auftragsverarbeiter', 'rechtsgrundlagen', 'freigabe'];
++  v_max int[] := array[300, 200, 500, 300, 200];
++  v_label text[] := array['Verantwortlicher (Unternehmen, Anschrift)', 'Kontakt für Datenschutzfragen',
++    'KI-Dienstleister und Vertrag nach Art. 28 DSGVO', 'Prüfung der Rechtsgrundlagen',
++    'Unterschrift der Geschäftsführung'];
++  v_alt jsonb;
++  v_neu jsonb;
++  v_wert jsonb;
++  v_s text;
++  v_d date;
++  v_heute date;
++  k text;
++  i int;
++  v_korr jsonb := '[]'::jsonb;
++  v_vollst_vorher boolean;
++  v_jetzt timestamptz := now();
++begin
++  if to_regprocedure('public.tagesbericht_konto()') is null or to_regprocedure('public.tagesbericht_heute()') is null then
++    raise exception 'Tagesbericht ist nicht eingerichtet' using errcode = '42501';
++  end if;
++  if public.tagesbericht_konto() is distinct from 'leitung' then
++    raise exception 'Keine Berechtigung — die Angaben des Datenschutzhinweises füllt die Geschäftsführung' using errcode = '42501';
++  end if;
++  if p_felder is null or jsonb_typeof(p_felder) <> 'object' then
++    raise exception 'Eingabe ungültig — die Angaben als Objekt' using errcode = '22023';
++  end if;
++  for k in select jsonb_object_keys(p_felder) loop
++    if not (k = any (v_text) or k = 'freigabe_am') then
++      raise exception 'Unbekanntes Feld: %', k using errcode = '22023';
++    end if;
++  end loop;
++
++  select * into a from public.tagesbericht_hinweis_angaben x where x.id = 1 for update;
++  da := found;
++  v_alt := jsonb_build_object('verantwortlich', a.verantwortlich, 'kontakt', a.kontakt,
++    'auftragsverarbeiter', a.auftragsverarbeiter, 'rechtsgrundlagen', a.rechtsgrundlagen,
++    'freigabe', a.freigabe, 'freigabe_am', a.freigabe_am);
++  v_neu := v_alt;
++
++  -- les textes : une ligne, sans caractère de contrôle ; blancs autour retirés ; "" = null
++  for i in 1 .. array_length(v_text, 1) loop
++    continue when not (p_felder ? v_text[i]);
++    v_wert := p_felder -> v_text[i];
++    if jsonb_typeof(v_wert) = 'null' then
++      v_s := null;
++    elsif jsonb_typeof(v_wert) = 'string' then
++      v_s := nullif(btrim(v_wert #>> '{}'), '');
++    else
++      raise exception '%: Text erwartet', v_label[i] using errcode = '22023';
++    end if;
++    if v_s is not null and v_s ~ '[[:cntrl:]]' then
++      raise exception '%: nur eine Zeile, ohne Zeilenumbruch', v_label[i] using errcode = '22023';
++    end if;
++    if v_s is not null and length(v_s) > v_max[i] then
++      raise exception '%: höchstens % Zeichen', v_label[i], v_max[i] using errcode = '22023';
++    end if;
++    v_neu := jsonb_set(v_neu, array[v_text[i]], coalesce(to_jsonb(v_s), 'null'::jsonb));
++  end loop;
++  -- la date de la signature : « YYYY-MM-DD », du 01.01.2026 à aujourd'hui (Berlin)
++  if p_felder ? 'freigabe_am' then
++    v_wert := p_felder -> 'freigabe_am';
++    if jsonb_typeof(v_wert) = 'null' or (jsonb_typeof(v_wert) = 'string' and btrim(v_wert #>> '{}') = '') then
++      v_d := null;
++    elsif jsonb_typeof(v_wert) = 'string' and btrim(v_wert #>> '{}') ~ '^\d{4}-\d{2}-\d{2}$' then
++      begin
++        v_d := (btrim(v_wert #>> '{}'))::date;
++      exception when others then
++        raise exception 'Datum der Unterschrift ungültig — als JJJJ-MM-TT' using errcode = '22023';
++      end;
++    else
++      raise exception 'Datum der Unterschrift ungültig — als JJJJ-MM-TT' using errcode = '22023';
++    end if;
++    v_heute := public.tagesbericht_heute();
++    if v_d is not null and (v_d < date '2026-01-01' or v_d > v_heute) then
++      raise exception 'Datum der Unterschrift: frühestens 01.01.2026, spätestens heute' using errcode = '22023';
++    end if;
++    v_neu := jsonb_set(v_neu, '{freigabe_am}', coalesce(to_jsonb(v_d::text), 'null'::jsonb));
++  end if;
++
++  -- rejeu identique (ou rien de neuf) : la ligne telle quelle, rien n'est écrit, quelle que soit la version
++  if v_neu = v_alt then
++    return public.tagesbericht_hinweis_angaben_json();
++  end if;
++  if coalesce(p_version, 0) is distinct from coalesce(a.version, 0) then
++    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
++  end if;
++
++  -- l'ancienne valeur de chaque champ changé est GARDÉE (règle de la maison) ; un rôle, jamais un uuid
++  for k in select x from unnest(v_text || array['freigabe_am']) x loop
++    if (v_neu -> k) is distinct from (v_alt -> k) then
++      v_korr := v_korr || jsonb_build_array(jsonb_build_object('feld', k, 'vorher', v_alt -> k, 'am', v_jetzt,
++        'version', coalesce(a.version, 0) + 1, 'durch', 'leitung'));
++    end if;
++  end loop;
++  v_vollst_vorher := da and a.verantwortlich is not null and a.kontakt is not null and a.auftragsverarbeiter is not null
++    and a.rechtsgrundlagen is not null and a.freigabe is not null and a.freigabe_am is not null;
++
++  insert into public.tagesbericht_hinweis_angaben as x (id, verantwortlich, kontakt, auftragsverarbeiter,
++    rechtsgrundlagen, freigabe, freigabe_am, version, fassung, korrekturen, geaendert_am)
++  values (1, v_neu ->> 'verantwortlich', v_neu ->> 'kontakt', v_neu ->> 'auftragsverarbeiter',
++    v_neu ->> 'rechtsgrundlagen', v_neu ->> 'freigabe', (v_neu ->> 'freigabe_am')::date, 1, 1, v_korr, v_jetzt)
++  on conflict (id) do update set
++    verantwortlich = excluded.verantwortlich, kontakt = excluded.kontakt,
++    auftragsverarbeiter = excluded.auftragsverarbeiter, rechtsgrundlagen = excluded.rechtsgrundlagen,
++    freigabe = excluded.freigabe, freigabe_am = excluded.freigabe_am,
++    version = x.version + 1,
++    fassung = x.fassung + case when v_vollst_vorher then 1 else 0 end,
++    korrekturen = x.korrekturen || excluded.korrekturen,
++    geaendert_am = excluded.geaendert_am
++  where x.version = coalesce(a.version, 0);
++  -- deux premiers enregistrements simultanés (aucune ligne à verrouiller) : le second voit la ligne du premier → PT409
++  if not found then
++    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
++  end if;
++  return public.tagesbericht_hinweis_angaben_json();
++end;
++$$;
++revoke execute on function public.tagesbericht_hinweis_angaben_schreiben(jsonb, int) from public, anon;
++grant execute on function public.tagesbericht_hinweis_angaben_schreiben(jsonb, int) to authenticated, service_role;
+diff --git a/supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql b/supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
+new file mode 100644
+index 0000000000..b4d06a4550
+--- /dev/null
++++ b/supabase/rollback/20261125330000_tagesbericht_hinweis_angaben_inverse.sql
+@@ -0,0 +1,26 @@
++-- =============================================================================
++-- INVERSE (ROLLBACK) de supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql (Tagesbericht A+2b).
++-- JAMAIS posé d'office. D'abord : la clé read_from["tagesbericht:datenschutz"] = "aus" (UPDATE ||) éteint le
++-- Hinweis chez chacun ; les deux RPC de cette migration ne dépendent que de tagesbericht:modul.
++-- Cet inverse :
++--  · rend à public.tagesbericht_hinweis_fassung() son corps de 20261125100000, MOT POUR MOT (« select 1 »,
++--    sql, immutable, sans security definer), avec ses droits (service_role seul) ;
++--  · retire les 3 fonctions neuves (ordre inverse) ;
++--  · garde la TABLE public.tagesbericht_hinweis_angaben avec ses valeurs, sa version, sa fassung et ses
++--    korrekturen (aucune donnée perdue, jamais de DELETE) : elle se relit si la migration est rejouée (re-aller).
++-- =============================================================================
++drop function if exists public.tagesbericht_hinweis_angaben_schreiben(jsonb, int);
++drop function if exists public.tagesbericht_hinweis_angaben_lesen();
++drop function if exists public.tagesbericht_hinweis_angaben_json();
++
++-- La Fassung courante du Datenschutzhinweis = HINWEIS_FASSUNG de konstanten.js (banc).
++create or replace function public.tagesbericht_hinweis_fassung()
++returns int
++language sql
++immutable
++set search_path = ''
++as $$ select 1 $$;
++revoke all on function public.tagesbericht_hinweis_fassung() from public, anon, authenticated;
++grant execute on function public.tagesbericht_hinweis_fassung() to service_role;
++-- 20261125100000 ne commentait pas cette fonction : le commentaire de 20261125330000 part avec elle.
++comment on function public.tagesbericht_hinweis_fassung() is null;
+-- 
+2.43.0
+
