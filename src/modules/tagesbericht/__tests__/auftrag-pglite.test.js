@@ -4,7 +4,12 @@
 //  pour mesurer avant / après). Concept TB.2 v7 §4 G, axe T6 §2.1–2.2. Données INVENTÉES, rôles seulement.
 //  Le jour de Berlin est celui de la base (tagesbericht_heute) ; l'âge d'un Auftrag se règle en base
 //  (erstellt_am reculé) pour juger le délai de quittance sans attendre.
-//   ⓪ sans la migration : aucune RPC (42883) ; puis la migration ; refus · clé tagesbericht:auftrag absente ou
+//  D1 (20261125200000, « qui porte la fonction ») : la VRAIE migration de D1 en FIXTURE de banc
+//  (__tests__/fixtures/, md5 9cb200f70358 épinglé, jamais dans supabase/migrations) ; M8 la remplace à l'intégration.
+//  Le jour du banc : tagesbericht_heute() relit `tb.heute` = le premier jour ouvré (lun–ven, hors fériés RP) à partir
+//  d'aujourd'hui — la règle de D1 n'appelle aucun remplaçant le week-end.
+//   ⓪ sans la migration : aucune RPC (42883) ; SANS D1 : la garde lève (P0001), rien n'est posé ; puis D1 (fixture)
+//     et la migration ; refus · clé tagesbericht:auftrag absente ou
 //     « aus », module absent ou « aus » → les 5 RPC 42501, rien écrit
 //   ① refus · anon, Mitarbeiter, bureau inactif, GF inactive → 42501, rien écrit
 //   ② Abteilung : leitung ; refus · bureau → 42501 ; refus · fonction inconnue / archivée, rolle mal formée → 22023 ;
@@ -15,26 +20,55 @@
 //   ④ lesen : la leitung tout (empfang complet, Abteilungen) ; le titulaire ; le remplaçant ne le voit pas avant
 //     4 h (titulaire présent) ; un bureau sans la fonction ne voit rien ; refus · datum hors fenêtre → 22023
 //   ⑤ règle ohne Quittung : après 4 h sans quittance, les remplaçants le voient (als vertretung, aucun grund)
-//   ⑥ règle vertretung_aktiv : titulaire absent → le remplaçant le voit tout de suite ; jamais le statut
+//   ⑥ règle vertretung_aktiv : titulaire absent → le remplaçant DÉSIGNÉ PAR D1 le voit tout de suite (l'autre non) ;
+//     jamais le statut
+//   ⑥bis selon D1 : fenêtre d'absence du titulaire, rang (le rang 1 passe devant), « Kann nicht » (le rang suivant) ;
+//     TÉMOIN · l'ancien bouchon (lecture des zuordnungen) rejoué en mutant : le second remplaçant le verrait (rouge)
 //   ⑦ Übernehmen : refus · non visible → 42501 ; titulaire → art haupt ; rejeu = même ligne ; refus · un autre →
 //     PT409 « Schon übernommen » (jamais 40001, règle 20261021225500) ; quittancé par un autre, le remplaçant ne le voit plus ; remplaçant (ohne
 //     Quittung) → art vertretung ; deux remplaçants à la fois : un seul passe ; refus · Auftrag inconnu → 22023
 //   ⑧ Auskunft : soi seul, aucun paramètre de profil
 //   ⑨ aucune ligne neuve dans event_log ni app_state (le magasin des todos n'est jamais écrit par le serveur)
 //   ⑩ refus · tables et fonctions internes en direct → 42501 ; droits EXECUTE ; RLS ; role_permissions intact ;
-//     texte de la migration (aucun DELETE, aucun droit, aucune paie, aucune tagesbericht_traeger_am)
+//     texte de la migration (aucun DELETE, aucun droit, aucune paie ; tagesbericht_traeger_am APPELÉE, jamais définie)
 //   ⑩bis « Nie löschen » : service_role = SELECT, INSERT, UPDATE seulement (ni DELETE ni TRUNCATE, 42501, lignes gardées)
 //   ⑪ le délai de quittance du serveur = QUITTUNG_STUNDEN du client
 //   ⑫ aller → retour (fonctions parties, tables et lignes gardées, la base marche) → re-aller
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 import { QUITTUNG_STUNDEN } from "../auftrag.js";
 
 const MIG = "20261125260000_tagesbericht_auftrag.sql";
+const MIG_AUSKUNFT = "20261125340000_tagesbericht_auftrag_auskunft.sql";   // après D4 : banc auftrag-auskunft-pglite
+const FIX = path.join(process.cwd(), "src", "modules", "tagesbericht", "__tests__", "fixtures");
+/** La VRAIE migration de D1 (bus kvfh), en fixture de banc — md5 épinglé ; M8 la remplace à l'intégration. */
+const D1_FIXTURE = path.join(FIX, "20261125200000_tagesbericht_vertretung.sql");
+const D1_MD5 = "9cb200f70358";
+/** L'ANCIEN bouchon serveur (lecture des zuordnungen, avant D1) : il ne vit plus qu'ici, comme mutant (⑥bis). */
+const ALTER_STUB = `create or replace function public.tagesbericht_auftrag_traeger(p_profil uuid, p_datum date)
+returns table (funktion_id text, art text, zu_vertreten boolean)
+language sql stable security definer set search_path = ''
+as $$
+  select distinct on (z.funktion_id) z.funktion_id, z.art,
+         not exists (
+           select 1 from public.tagesbericht_zuordnungen h
+            where h.funktion_id = z.funktion_id and h.art = 'haupt' and h.archiviert_am is null
+              and h.profil_id <> p_profil
+              and h.gueltig_ab <= p_datum and (h.gueltig_bis is null or h.gueltig_bis >= p_datum)
+              and not exists (select 1 from public.tagesbericht_tage g
+                               where g.profil_id = h.profil_id and g.datum = p_datum and g.archiviert_am is null
+                                 and g.status in ('urlaub', 'krank', 'frei'))) as zu_vertreten
+    from public.tagesbericht_zuordnungen z
+    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
+   where z.profil_id = p_profil and z.archiviert_am is null
+     and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)
+   order by z.funktion_id, case z.art when 'haupt' then 0 else 1 end;
+$$;`;
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125260000_tagesbericht_auftrag_inverse.sql");
 const RPC = ["tagesbericht_auftrag_abteilung_setzen(text,text)", "tagesbericht_auftrag_anlegen(text,text,timestamptz)",
   "tagesbericht_auftraege_lesen(date)", "tagesbericht_auftrag_uebernehmen(text)", "tagesbericht_auftrag_auskunft()"];
@@ -54,7 +88,7 @@ const K = Object.freeze({
   gfx:  { sub: uid(8), email: "leitung-h@tbg1.test", role: "disposition", drole: "chefin",    name: "Leitung H", aktiv: false },
 });
 
-let db, rechteVorher, zaehlerVorher, HEUTE;
+let db, rechteVorher, zaehlerVorher, HEUTE, ohneD1Fehler, ohneD1Reste;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
 async function als(wer, fn) {
@@ -93,17 +127,26 @@ const zaehler = async () => ({
   app_state_werte: (await eins("select coalesce(md5(string_agg(key || coalesce(value::text, ''), '|' order by key)), '') h from public.app_state")).h,
 });
 const ids = (r) => r.auftraege.map((a) => a.id);
-const A = { erst: "tba-g1-erster-0001", zwei: "tba-g1-zweiter-0002", drei: "tba-g1-dritter-0003", vier: "tba-g1-vierter-0004" };
+const A = { erst: "tba-g1-erster-0001", zwei: "tba-g1-zweiter-0002", drei: "tba-g1-dritter-0003", vier: "tba-g1-vierter-0004",
+  fuenf: "tba-g1-fuenfter-0005" };
+const md5 = (t) => crypto.createHash("md5").update(t).digest("hex");
+const meldung = async (p) => { try { await p; return "ok"; } catch (e) { return `${e.code} ${String(e.message || e)}`; } };
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, MIG_AUSKUNFT] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
       [k.sub, k.email, k.role, k.drole || null, k.maId || null, k.name, k.aktiv]);
   }
-  HEUTE = (await eins("select public.tagesbericht_heute()::text d")).d;
+  // le jour du banc : le premier jour ouvré (RP) à partir d'aujourd'hui (Berlin) ; tagesbericht_heute() le relit
+  HEUTE = (await eins(`select min(d)::text d from (select ((now() at time zone 'Europe/Berlin')::date + i) d
+      from generate_series(0, 10) i) x
+    where extract(isodow from d) < 6 and not (d = any (coalesce(public.tagesbericht_feiertage_rp(extract(year from d)::int), '{}'::date[])))`)).d;
+  await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
+    as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$;`);
+  await q("select set_config('tb.heute', $1, false)", [HEUTE]);
   await schalter({ "tagesbericht:modul": "an" });
   await stammSchreiben([
     { art: "funktion", id: "tank", name: "Tank", position: 1 },
@@ -123,11 +166,21 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("Tagesbericht · G1 · Auftrag", () => {
-  it("⓪ sans la migration : aucune RPC (42883) ; puis la migration se joue", async () => {
+  it("⓪ sans la migration : aucune RPC (42883) ; SANS D1 → P0001, rien posé ; avec D1 (fixture) la migration se joue", async () => {
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     await schalter(AN);
     expect(await code(lesen("haupt"))).toBe("42883");
     await schalter({});
+    // SANS D1 : la garde ⓪ lève P0001, et rien ne reste (ni table, ni fonction)
+    ohneD1Fehler = await meldung(db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8"))));
+    ohneD1Reste = await eins(`select to_regclass('public.tagesbericht_auftraege')::text t,
+      to_regprocedure('public.tagesbericht_auftrag_traeger(uuid,date)')::text f`);
+    expect(ohneD1Fehler).toMatch(/^P0001 D1 \(20261125200000_tagesbericht_vertretung\) doit être posée avant 20261125260000/);
+    expect(ohneD1Reste).toEqual({ t: null, f: null });
+    // D1 (fixture, md5 épinglé), puis la nôtre
+    expect(md5(fs.readFileSync(D1_FIXTURE, "utf8")).slice(0, 12)).toBe(D1_MD5);
+    expect(migrationsListe()).not.toContain("20261125200000_tagesbericht_vertretung.sql");
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(D1_FIXTURE, "utf8")));
     await spielen(db, MIG);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
     for (const t of TABELLEN) expect((await eins("select to_regclass('public.' || $1)::text t", [t])).t, t).not.toBeNull();
@@ -240,7 +293,7 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(ids(await lesen("vert1")), "frais : le remplaçant ne le voit pas").toEqual([]);
     expect(ids(await lesen("vert2"))).toEqual([]);
     expect(ids(await lesen("fremd")), "sans la fonction : rien").toEqual([]);
-    const gestern = (await eins("select (public.tagesbericht_heute() - 1)::text d")).d;
+    const gestern = (await eins("select ((now() at time zone 'Europe/Berlin')::date - 1)::text d")).d;
     expect(ids(await lesen("haupt", gestern)), "envoyé aujourd'hui : rien la veille").toEqual([]);
     for (const d of [-61, 8]) {
       const datum = (await eins("select (public.tagesbericht_heute() + $1::int)::text d", [d])).d;
@@ -272,12 +325,51 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     const r = await lesen("vert1");
     expect(ids(r)).toEqual([A.erst, A.zwei]);
     expect(r.auftraege[1]).toMatchObject({ als: "vertretung", ohne_quittung: false });
+    expect(ids(await lesen("vert2")), "D1 désigne UN remplaçant (sans rang : le plus ancien, puis le profil) — l'autre ne voit que l'Auftrag sans quittance (⑤)").toEqual([A.erst]);
     expect(JSON.stringify(r), "jamais le statut ni sa raison").not.toMatch(/krank|urlaub|frei|grund|status/);
     expect(ids(await lesen("haupt")), "le titulaire le voit aussi").toEqual([A.erst, A.zwei]);
     // le titulaire revient (statut corrigé) : le remplaçant ne voit plus l'Auftrag frais
     const v = (await eins("select version from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.haupt.sub, HEUTE])).version;
     await rpc("haupt", "select public.tagesbericht_tag_schreiben($1, $2::jsonb, $3) r", [HEUTE, JSON.stringify({ status: "buero", eintraege: [] }), v]);
     expect(ids(await lesen("vert1"))).toEqual([A.erst]);
+  });
+
+  it("⑥bis selon D1 : fenêtre d'absence du titulaire, rang, « Kann nicht » ; TÉMOIN · l'ancien bouchon en mutant (rouge)", async () => {
+    await schalter(AN);
+    await anlegen("gf", A.fuenf, "tank", frist(24));
+    const sieht = async (wer) => ids(await lesen(wer)).includes(A.fuenf);
+    expect([await sieht("vert1"), await sieht("vert2")], "titulaire présent : aucun").toEqual([false, false]);
+    // une fenêtre d'absence (D1, sans motif) couvre le jour du titulaire → D1 appelle le remplaçant
+    const fen = "00000000-0000-4000-8000-000011252690";
+    await q(`insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values ($1, $2, $3::date, $3::date, 'leitung')`, [fen, K.haupt.sub, HEUTE]);
+    expect([await sieht("vert1"), await sieht("vert2")], "fenêtre : le désigné seul").toEqual([true, false]);
+    // le rang : vert2 au rang 1, vert1 au rang 2 → vert2 passe devant
+    await q("update public.tagesbericht_zuordnungen set rang = case id when $1 then 2 when $2 then 1 end where id in ($1, $2)", [uid(22), uid(23)]);
+    expect([await sieht("vert1"), await sieht("vert2")], "rang 1 d'abord").toEqual([false, true]);
+    // « Kann nicht » du rang 1 ce jour → le rang suivant
+    await q("insert into public.tagesbericht_absagen (funktion_id, profil_id, datum) values ('tank', $1, $2::date)", [K.vert2.sub, HEUTE]);
+    expect([await sieht("vert1"), await sieht("vert2")], "Kann nicht → le rang suivant").toEqual([true, false]);
+    const r = (await lesen("vert1")).auftraege.find((a) => a.id === A.fuenf);
+    expect(r).toMatchObject({ als: "vertretung", ohne_quittung: false });
+    expect(JSON.stringify(await lesen("vert1")), "jamais la fenêtre, le rang ni le motif").not.toMatch(/fenster|rang|absage|grund|krank|urlaub/);
+    // TÉMOIN : l'ancien bouchon (avant D1) ne connaît ni la fenêtre, ni le rang, ni « Kann nicht » — ici, personne
+    // (la fenêtre lui échappe) ; avec un statut krank, TOUS les remplaçants (le rang ignoré) : le banc voit rouge
+    await db.exec(ALTER_STUB);
+    expect([await sieht("vert1"), await sieht("vert2")], "TÉMOIN : le bouchon ignore la fenêtre de D1").toEqual([false, false]);
+    const tagStatus = async (status) => {
+      const tv = (await eins("select version from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.haupt.sub, HEUTE])).version;
+      await rpc("haupt", "select public.tagesbericht_tag_schreiben($1, $2::jsonb, $3) r", [HEUTE, JSON.stringify({ status, eintraege: [] }), tv]);
+    };
+    await tagStatus("krank");
+    expect([await sieht("vert1"), await sieht("vert2")], "TÉMOIN : le bouchon ignore rang et « Kann nicht »").toEqual([true, true]);
+    await tagStatus("buero");
+    await spielen(db, MIG);   // la vraie migration revient
+    expect([await sieht("vert1"), await sieht("vert2")]).toEqual([true, false]);
+    // remise en état (sans DELETE) : fenêtre et absage archivées, rangs retirés
+    await q("update public.tagesbericht_fenster set archiviert_am = now() where id = $1", [fen]);
+    await q("update public.tagesbericht_absagen set archiviert_am = now() where profil_id = $1", [K.vert2.sub]);
+    await q("update public.tagesbericht_zuordnungen set rang = null where id in ($1, $2)", [uid(22), uid(23)]);
+    expect([await sieht("vert1"), await sieht("vert2")]).toEqual([false, false]);
   });
 
   it("⑦ Übernehmen : refus · non visible → 42501 ; titulaire → haupt ; rejeu ; « Schon übernommen » → PT409 ; le remplaçant ne le voit plus ; refus · Auftrag inconnu → 22023", async () => {
@@ -380,9 +472,11 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
     expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state|koordination/i);
     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
-    expect(nu, "STUB D : jamais tagesbericht_traeger_am (D1 la pose)").not.toMatch(/tagesbericht_traeger_am/);
+    expect(nu, "D1 : tagesbericht_traeger_am est APPELÉE").toMatch(/public\.tagesbericht_traeger_am\(z\.funktion_id, p_datum\)/);
+    expect(nu, "D1 : jamais définie ici (D1 la pose)").not.toMatch(/function\s+public\.tagesbericht_traeger_am\(/);
+    expect(nu, "la garde ⓪ en tête").toMatch(/^\s*do \$garde\$[\s\S]*to_regprocedure\('public\.tagesbericht_traeger_am\(text,date\)'\) is null[\s\S]*errcode = 'P0001'/);
     expect(nu, "la porte e18_01 n'est jamais armée ici").not.toMatch(/app_state_c15_schalter|scharf\s*=/);
-    expect(roh).toContain("STUB D");
+    expect(roh, "l'ancien bouchon n'est plus dans la migration").not.toMatch(/STUB D|not exists \(\s*select 1 from public\.tagesbericht_zuordnungen h/);
   });
 
   it("⑩bis « Nie löschen » : service_role reçoit SELECT, INSERT, UPDATE seulement — ni DELETE ni TRUNCATE (42501, les lignes restent) ; TÉMOIN · « grant all » est vu", async () => {

@@ -254,7 +254,7 @@ describe("⑤ chemins, dépôt, réseau", () => {
 describe("⑥ bout à bout, sous un vrai Postgres", () => {
   it("les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables", async () => {
     const { weltAufbauen } = await import("../../../__tests__/team-t2k/_welt.js");
-    const db = await weltAufbauen();
+    const db = await weltAufbauen({ ohne: ["20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // G1 (260000 exige D1 : garde P0001) et sa fusion dans l'Auskunft (340000 exige D4) : hors de ce monde
     try {
       const gf = "00000000-0000-4000-8000-0000112423f0";
       await db.query("insert into auth.users (id, email) values ($1, 'gf@tb-classeur.test')", [gf]);

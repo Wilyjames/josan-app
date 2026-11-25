@@ -195,7 +195,12 @@ Client : `auftrag.js` (règles pures), `auftragDienst.js` (geste en deux temps),
 Auftrag = `{ id, funktion_id, funktion, rolle, frist, erstellt_am, als: null|"haupt"|"vertretung", ohne_quittung,
 empfang: null | leitung { art, grund, datum, am, profil_id } | bureau { art, datum, am, von_mir } }`.
 Visibilité d'un bureau (jour `p_datum`, fenêtre : envoyé dans les 60 jours) : titulaire en vigueur toujours ; remplaçant si
-tous les titulaires sont absents ce jour-là (sans motif), ou 4 h (`QUITTUNG_STUNDEN`) sans quittance, ou s'il l'a quittancé.
+D1 (`tagesbericht_traeger_am`, 20261125200000) le désigne porteur du jour (titulaires absents, rang, « Kann nicht », jours
+ouvrés RP), ou 4 h d'horloge (`QUITTUNG_STUNDEN`) sans quittance, ou s'il l'a quittancé. Sans D1, 20261125260000 refuse
+de se poser (P0001).
+Auskunft (Art. 15 / 20) : 20261125340000 (numéro PROPOSÉ, après D4 20261125320000) ajoute au sommaire de
+`tagesbericht_auskunft()` la section `auftrag_quittungen: [{ auftrag_id, funktion_id, funktion, rolle, art, datum, am,
+frist }]` — seulement s'il y en a (sinon le JSON de D4 au bit près) ; jamais le `grund`.
 
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 

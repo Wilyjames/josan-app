@@ -35,14 +35,15 @@
 --  ④ QUI (tagesbericht_auftrag_konto) : exactement tagesbericht_konto() (module, anon, profil inactif,
 --    ni sonder.vollzugriff ni compte bureau → 42501 ; rend 'leitung' | 'buero'), PUIS la clé.
 --    Aucun droit neuf : la leitung = le droit EXISTANT sonder.vollzugriff (GF, Administrator).
---  ⑤ « QUI PORTE LA FONCTION CE JOUR-LÀ » — STUB D : tagesbericht_auftrag_traeger(profil, datum)
---    lit tagesbericht_zuordnungen haupt / vertretung, comme la Stufe A (tagesbericht_themen_am,
---    vertretung_aktiv de tagesbericht_lesen, Q6 : un jour est « zu vertreten » quand TOUS les
---    titulaires en vigueur sont absents — urlaub / krank / frei — ou qu'il n'y en a aucun).
---    Ce fichier NE DÉFINIT PAS et N'APPELLE PAS tagesbericht_traeger_am(uuid, date) (D1, 20261125200000,
---    correction M8.ctrl 65a4 : un create or replace ici écraserait la vraie fonction de D1). À
---    l'intégration de D1, M8.ctrl remplace le CORPS de tagesbericht_auftrag_traeger par une lecture de
---    tagesbericht_traeger_am (même forme : funktion_id, art, zu_vertreten), sans toucher aux RPC.
+--  ⑤ « QUI PORTE LA FONCTION CE JOUR-LÀ » — LA RÈGLE DE D1 (20261125200000) : tagesbericht_auftrag_traeger(profil,
+--    datum), interne, garde sa forme (funktion_id, art, zu_vertreten) pour que les RPC ne changent pas, et APPELLE
+--    tagesbericht_traeger_am(funktion, datum) de D1 pour chaque fonction que le profil tient (haupt) ou remplace
+--    (vertretung) ce jour-là : une fonction hors vigueur pour D1 (in_kraft false) ne compte pas ; zu_vertreten =
+--    D1 désigne CE remplaçant comme porteur du jour (art vertretung, traeger = le profil : titulaires absents,
+--    rang, « Kann nicht », week-end et fériés compris — la règle est celle de D1, pas une copie).
+--    Ce fichier NE DÉFINIT PAS tagesbericht_traeger_am (un create or replace ici écraserait celle de D1,
+--    correction M8.ctrl 65a4). GARDE ⓪ : sans D1, la migration s'arrête (P0001) sans rien poser.
+--    L'ancien bouchon (lecture des zuordnungen) ne vit plus que dans le banc, comme mutant.
 --  ⑥ QUI VOIT UN AUFTRAG un jour donné (tagesbericht_auftrag_sicht) :
 --    · le titulaire (haupt) en vigueur : toujours ;
 --    · un remplaçant (vertretung) en vigueur : si le jour est « zu vertreten » (grund vertretung_aktiv),
@@ -70,7 +71,7 @@
 --      paramètre de profil).
 --  ⑧ fonctions internes (EXECUTE service_role seul) : tagesbericht_auftrag_an(),
 --    tagesbericht_auftrag_konto(), tagesbericht_auftrag_quittung_stunden() (= QUITTUNG_STUNDEN de
---    src/modules/tagesbericht/auftrag.js, juge le banc), tagesbericht_auftrag_traeger(uuid, date) (STUB D),
+--    src/modules/tagesbericht/auftrag.js, juge le banc), tagesbericht_auftrag_traeger(uuid, date) (règle de D1),
 --    tagesbericht_auftrag_sicht(uuid, date), tagesbericht_auftrag_json(text, text, uuid).
 --
 -- SAISIE : toute forme invalide → 22023, message allemand. Deux appareils : la quittance est UNE ligne
@@ -86,6 +87,16 @@
 -- Fiche : docs/schalter/tagesbericht-auftrag.md
 -- Bancs : src/modules/tagesbericht/__tests__/auftrag-pglite.test.js
 -- =============================================================================
+
+-- ⓪ ---------------------------------------------------------------------------
+do $garde$
+begin
+  if to_regprocedure('public.tagesbericht_traeger_am(text,date)') is null then
+    raise exception 'D1 (20261125200000_tagesbericht_vertretung) doit être posée avant 20261125260000 : tagesbericht_traeger_am(text, date) manque'
+      using errcode = 'P0001';
+  end if;
+end
+$garde$;
 
 -- ① ---------------------------------------------------------------------------
 create table if not exists public.tagesbericht_funktion_abteilungen (
@@ -193,8 +204,8 @@ $$;
 revoke all on function public.tagesbericht_auftrag_konto() from public, anon, authenticated;
 grant execute on function public.tagesbericht_auftrag_konto() to service_role;
 
--- ⑤ STUB D — les fonctions qu'un profil porte un jour donné, et si ce jour est « zu vertreten ».
--- Lecture de tagesbericht_zuordnungen comme la Stufe A ; remplacée à l'intégration de D1 (tagesbericht_traeger_am).
+-- ⑤ Les fonctions qu'un profil tient (haupt) ou remplace (vertretung) un jour donné, et si D1 le désigne
+-- porteur du jour par remplacement (zu_vertreten). La règle est celle de tagesbericht_traeger_am (D1).
 create or replace function public.tagesbericht_auftrag_traeger(p_profil uuid, p_datum date)
 returns table (funktion_id text, art text, zu_vertreten boolean)
 language sql
@@ -202,24 +213,20 @@ stable
 security definer
 set search_path = ''
 as $$
-  select distinct on (z.funktion_id) z.funktion_id, z.art,
-         -- Q6 : aucun titulaire (autre que soi) en vigueur ce jour-là n'est présent (sans jour écrit = présent)
-         not exists (
-           select 1 from public.tagesbericht_zuordnungen h
-            where h.funktion_id = z.funktion_id and h.art = 'haupt' and h.archiviert_am is null
-              and h.profil_id <> p_profil
-              and h.gueltig_ab <= p_datum and (h.gueltig_bis is null or h.gueltig_bis >= p_datum)
-              and not exists (select 1 from public.tagesbericht_tage g
-                               where g.profil_id = h.profil_id and g.datum = p_datum and g.archiviert_am is null
-                                 and g.status in ('urlaub', 'krank', 'frei'))) as zu_vertreten
-    from public.tagesbericht_zuordnungen z
-    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
-   where z.profil_id = p_profil and z.archiviert_am is null
-     and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)
-   order by z.funktion_id, case z.art when 'haupt' then 0 else 1 end;
+  select x.funktion_id, x.art,
+         x.art = 'vertretung'
+           and coalesce(x.t ->> 'art' = 'vertretung' and x.t ->> 'traeger' = p_profil::text, false) as zu_vertreten
+    from (select distinct on (z.funktion_id) z.funktion_id, z.art,
+                 public.tagesbericht_traeger_am(z.funktion_id, p_datum) t
+            from public.tagesbericht_zuordnungen z
+            join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
+           where z.profil_id = p_profil and z.archiviert_am is null
+             and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)
+           order by z.funktion_id, case z.art when 'haupt' then 0 else 1 end) x
+   where coalesce((x.t ->> 'in_kraft')::boolean, false);
 $$;
 comment on function public.tagesbericht_auftrag_traeger(uuid, date) is
-  'Tagesbericht G1 · STUB D : Funktionen eines Profils an einem Tag (haupt/vertretung, zu_vertreten). Bei D1 (20261125200000) durch deren Funktion ersetzen.';
+  'Tagesbericht G1 : Funktionen eines Profils an einem Tag (haupt/vertretung); zu_vertreten = D1 (tagesbericht_traeger_am) nennt dieses Profil als Vertretung des Tages.';
 revoke all on function public.tagesbericht_auftrag_traeger(uuid, date) from public, anon, authenticated;
 grant execute on function public.tagesbericht_auftrag_traeger(uuid, date) to service_role;
 
