@@ -1,7 +1,7 @@
 # tagesbericht:design
 
 **Schlüssel:** `app_config.read_from["tagesbericht:design"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
-**Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtDesignAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:design")`, unter try/catch → sonst falsch). Gelesen von `components/TagesberichteTeam.jsx` (`nachDesign`) und `components/MeinTagesbericht.jsx` (`designZwei`).
+**Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtDesignAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:design")`, unter try/catch → sonst falsch). Gelesen von `components/TagesberichteTeam.jsx` (`nachDesign`), `components/MeinTagesbericht.jsx` (`designEigen`, `designLesen`) und `components/TeamCockpit.jsx` (`matrixVon`).
 **Server:** keiner. Keine Migration, keine RPC, kein Recht, keine Ansicht, kein Menüeintrag.
 **Eintrag in `ETAT-CIBLE.json`:** keiner (nur Client) — Vermerk in `docs/schalter/ETAT-CIBLE.md`.
 
@@ -27,6 +27,10 @@ Design-Entscheidungen TB.2 (Bus `travail/TB.2/design/DECISIONS.md`), nach der Pr
 - **Entscheidungen 1, 2, 3 — der Tag am PC (Lot 2):** „Mein Tagesbericht“, Ansicht „Tag“, nur die eigene Erfassung (nie beim Lesen eines anderen Berichts, nie in Monat/KW/Jahr): links die ARBEIT (das Panel des Tages), rechts der KONTEXT (360 px, ab 1024 px) — oben der Hinweis und die Ablauf-Schritte, dann die Übergabe-Notiz; unten Meine Ziele und Mein Zielgespräch. Unter 1024 px eine Spalte in der Reihenfolge von Entscheidung 3. Der Leitsatz steht UNTEN, zentriert (Entscheidung 2). Banc `design-tag-zwei.test.jsx`.
 
 - **Lot 3:** im Kontext rechts zusätzlich „Meine Vertretung“ und die Aufträge des Tages (Reihenfolge: Hinweis, Ablauf-Schritte, Meine Vertretung, Übergabe-Notiz, Aufträge). Team: `div.tb-modul[data-design]`; MonatsMatrix rechtsbündige Zahlen (tabular-nums), Spalte Person linksbündig und auf 14rem begrenzt.
+
+- **R1 des k97p M3 (2cos) — ein Gerüst für alle Ansichten:** bei der eigenen Erfassung haben Tag, KW, Monat und Jahr DASSELBE Gerüst (Kopf, Reiter, Navigation, `.tb-zwei` mit oben · Arbeit · unten, Leitsatz unten). Nur `data-tag="ja"` (Ansicht Tag) schaltet ab 1024 px die zwei Spalten ein; sonst eine Spalte (Hinweis und Übergabe, die Ansicht, Ziele). Der Wechsel der Ansicht hängt die Reiter und die Übergabe-Notiz nicht mehr ab: der Fokus der Pfeiltasten und eine angefangene Notiz bleiben. Die Spalte unten heißt „Ziele und Zielgespräch“. Banc `design-tag-zwei.test.jsx` ③ ⑤.
+
+- **Cockpit Team — die Monate des Jahres (Rückmeldung der Eigentümerin, m37e):** Zeitraum „Monat“ (ein ganzer Monat, nicht Januar): die Matrizen „Erfasste Tage / Arbeitsstunden je Monat“ zeigen eine Spalte je Monat vom ersten Monat mit erfassten Tagen im Team (frühestens Januar) bis zum gewählten Monat, wie die Excel-Mappe. Gelesen wird dafür ab dem 1. Januar (`useTeam`, nur Lesen). Kacheln, Karten und Status-Spiegel bleiben beim gewählten Monat; Personen ohne Funktion und ohne Tag im Monat erscheinen nicht. KW und Jahr: wie gestern. Banc `design-cockpit-jahr.test.jsx`.
 
 ## Rückweg
 

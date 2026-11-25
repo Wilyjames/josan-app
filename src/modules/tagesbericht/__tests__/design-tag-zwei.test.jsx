@@ -1,7 +1,10 @@
 // DESIGN TB.2 lot 2 (25.11.2026) — décisions n° 1, 2, 3 sous la clé PROPRE `tagesbericht:design` (client seul).
 //   ① Clé AUS (absente, « aus », sans le module) : Mein Tagesbericht = les octets rendus sans la clé, toutes vues.
 //   ② Clé AN, vue « Tag », sa propre saisie : .tb-zwei (oben · arbeit · unten), le Leitsatz EN BAS, une seule fois.
-//   ③ Clé AN en lecture d'un autre, ou hors vue « Tag » : l'écran d'hier (aucune .tb-zwei).
+//   ③ Clé AN en lecture d'un autre : l'écran d'hier (aucune .tb-zwei), le Leitsatz en bas. Hors vue « Tag » (sa propre
+//      saisie) : la MÊME charpente que Tag, en une colonne (.tb-zwei sans data-tag) — R1 du k97p M3 (2cos).
+//   ⑤ R1 (M3, 2cos) : sa propre saisie, clé AN — Tag, KW, Monat, Jahr rendent la MÊME charpente d'enfants (balise, classe,
+//      rôle) dans div.tb-modul et dans .tb-zwei : React ne démonte plus la tablist ni l'Übergabe au changement de vue.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const D = vi.hoisted(() => ({ bandAn: false, bericht: null }));
@@ -36,6 +39,26 @@ const FAELLE = () => ({
   band: (() => { D.bandAn = true; const h = mein({ ansicht: "tag" }); D.bandAn = false; return h; })(),
 });
 const vorkommen = (h, s) => h.split(s).length - 1;
+// la charpente : les enfants directs de div.tb-modul et de .tb-zwei (balise · classe · rôle), dans l'ordre — ce que
+// React compare pour garder ou remonter un sous-arbre. Les attributs d'état (aria-selected, data-tag…) n'y comptent pas.
+function charpente(html) {
+  const re = /<(\/?)([a-z0-9]+)([^>]*?)(\/?)>/g, VIDE = new Set(["input", "br", "img", "hr", "meta", "link"]);
+  const pile = [], aus = [];
+  let m, tiefeModul = -1, tiefeZwei = -1;
+  while ((m = re.exec(html))) {
+    const [, zu, tag, attr, selbst] = m;
+    if (zu) { pile.pop(); if (pile.length === tiefeZwei) tiefeZwei = -1; continue; }
+    const klasse = (attr.match(/class="([^"]*)"/) || [])[1] || "";
+    const rolle = (attr.match(/role="([^"]*)"/) || [])[1] || "";
+    const d = pile.length;
+    if (tiefeModul < 0 && /(^| )tb-modul( |$)/.test(klasse)) tiefeModul = d;
+    else if (d === tiefeModul + 1 && tiefeModul >= 0) aus.push(`${tag}.${klasse}@${rolle}`);
+    else if (tiefeZwei >= 0 && d === tiefeZwei + 1) aus.push(`  ${tag}.${klasse}@${rolle}`);
+    if (tiefeModul >= 0 && d === tiefeModul + 1 && klasse.split(" ").includes("tb-zwei")) tiefeZwei = d;
+    if (!selbst && !VIDE.has(tag)) pile.push(tag);
+  }
+  return aus;
+}
 
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-23T10:00:00Z")); D.bandAn = false; D.bericht = null; });
 afterEach(() => { vi.useRealTimers(); karte(undefined); });
@@ -68,11 +91,14 @@ describe("Design TB.2 lot 2 · le jour au PC", () => {
       expect(h).not.toMatch(/<select/);
     }
   });
-  it("③ clé AN : la vue Monat et la lecture d'un autre gardent leur écran, le Leitsatz passe en bas (décision n° 2)", () => {
+  it("③ clé AN : la lecture d'un autre garde son écran ; la vue Monat, une colonne ; le Leitsatz en bas (décision n° 2)", () => {
     karte({ ...MODUL, "tagesbericht:design": "an" });
     const jetzt = FAELLE();
+    expect(jetzt.lesen).not.toContain("tb-zwei");
+    expect(jetzt.monat).toContain('class="tb-zwei"');
+    expect(jetzt.monat).not.toContain('data-tag="ja"');
+    expect(jetzt.tag).toContain('data-tag="ja"');
     for (const h of [jetzt.lesen, jetzt.monat]) {
-      expect(h).not.toContain("tb-zwei");
       expect(vorkommen(h, LEITSATZ)).toBe(1);
       expect(h).toContain("tb-leitsatz-fuss");
     }
@@ -90,5 +116,15 @@ describe("Design TB.2 lot 2 · le jour au PC", () => {
     expect(oben).toContain('class="tb-vertr"');
     const arbeit = an.slice(an.indexOf('class="tb-zwei-arbeit"'));
     expect(arbeit).not.toContain('class="tb-vertr"');
+  });
+  it("⑤ R1 (M3) : Tag, KW, Monat, Jahr — la même charpente d'enfants, donc ni focus ni saisie Übergabe perdus", () => {
+    D.bericht = { profil_id: "p-ich", standard: { von: "09:00", bis: "17:30" }, person: {}, funktionen: [], zuordnungen: [], themen: [], tage: [] };
+    karte({ ...MODUL, "tagesbericht:uebergabe": "an", "tagesbericht:vertretung": "an", "tagesbericht:design": "an" });
+    for (const bandAn of [false, true]) {
+      D.bandAn = bandAn;
+      const [tag, ...rest] = ["tag", "kw", "monat", "jahr"].map((a) => charpente(mein({ ansicht: a })));
+      expect(tag.length).toBeGreaterThan(3);
+      for (const r of rest) expect(r).toEqual(tag);
+    }
   });
 });

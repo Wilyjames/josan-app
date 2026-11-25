@@ -21,6 +21,7 @@ import { heuteIso, MONATE } from "../../../lib/dates.js";
 import { STATUS_OHNE_BERICHT, STATUS } from "../konstanten.js";
 import { teamKennzahlen, sollTage, stundenText } from "../logic.js";
 import { useTeam } from "../hooks.js";
+import { tagesberichtDesignAn } from "../schalter.js";
 import KachelReihe from "./KachelReihe.jsx";
 import PersonenKarten from "./PersonenKarten.jsx";
 import MonatsMatrix, { quoteText, zahlText } from "./MonatsMatrix.jsx";
@@ -73,6 +74,12 @@ export function monateIn(von, bis) {
   return out;
 }
 
+/** Vrai si von–bis est un mois entier (la période « Monat » de Team), jamais une KW qui tient dans un mois. */
+function ganzerMonat(von, bis) {
+  const m = monateIn(von, bis);
+  return m.length === 1 && String(von).endsWith("-01") && String(bis) === `${m[0].jahr}-${zwei(m[0].monat)}-${zwei(letzterTag(m[0].jahr, m[0].monat))}`;
+}
+
 /** Les chiffres d'une personne dans le résultat de teamKennzahlen — liste `personen`
  *  (avec ou sans sous-objet `kennzahlen`), ou dictionnaire par profil_id. */
 export function kennzahlenVon(erg, profilId) {
@@ -113,15 +120,27 @@ const std = (n) => (n === null || n === undefined ? "—" : stundenText(n));
 const gilt = (z, d) => (!z.gueltig_ab || z.gueltig_ab <= d) && (!z.gueltig_bis || d <= z.gueltig_bis);
 
 /** Tout ce que l'écran affiche, calculé une fois (à chaque rendu de TeamCockpit). */
-export function cockpitDaten({ team, von, bis, heute, namen = null, funktionsNamen = null }) {
-  const monate = monateIn(von, bis);
+export function cockpitDaten({ team, von, bis, heute, namen = null, funktionsNamen = null, matrixVon = null }) {
+  // Design (retour propriétaire, m37e) : `matrixVon` avance le début des MATRICES seules (l'année en cours, une colonne
+  //  par mois comme le classeur) ; les mois d'avant la période sans aucun jour saisi dans l'équipe sont omis. Tuiles,
+  //  cartes et Status-Spiegel restent sur von–bis. Sans `matrixVon` : le calcul d'hier.
+  let monate = monateIn(matrixVon && matrixVon < von ? matrixVon : von, bis);
+  let monatsErg = monate.map((m) => teamKennzahlen(team, m.von, m.bis, heute));
+  if (matrixVon && matrixVon < von) {
+    const tageIn = (m) => (team.personen || []).some((p) => (p.tage || []).some((t) => t && t.datum >= m.von && t.datum <= m.bis && teamTagErfasst(t)));
+    let ab = 0;
+    while (ab < monate.length - 1 && monate[ab].bis < von && !tageIn(monate[ab])) ab += 1;
+    monate = monate.slice(ab); monatsErg = monatsErg.slice(ab);
+  }
   const gesamtErg = teamKennzahlen(team, von, bis, heute);
-  const monatsErg = monate.map((m) => teamKennzahlen(team, m.von, m.bis, heute));
   // le mois des cartes : celui d'aujourd'hui, ramené dans la période
   const bezug = heute < von ? von : heute > bis ? bis : heute;
   const bezugIdx = Math.max(0, monate.findIndex((m) => m.von <= bezug && bezug <= m.bis));
 
-  const personen = (team.personen || []).map((p) => {
+  // avec `matrixVon`, la lecture couvre l'année : on ne garde que les personnes de la période (fonction ou jour saisi)
+  const imZeitraum = (p) => (p.funktionen || []).some((f) => (!f.gueltig_ab || f.gueltig_ab <= bis) && (!f.gueltig_bis || f.gueltig_bis >= von))
+    || (p.tage || []).some((t) => t && t.datum >= von && t.datum <= bis);
+  const personen = (team.personen || []).filter((p) => !matrixVon || imZeitraum(p)).map((p) => {
     const id = p.profil_id;
     const name = (namen && namen[id]) || p.email || tt("Unbekannt");
     const tage = (p.tage || []).filter((t) => t && t.datum >= von && t.datum <= bis)
@@ -300,12 +319,16 @@ function fehlerText(f) {
  * (la forme Team ne porte pas le nom des fonctions), heute="YYYY-MM-DD" (sinon le jour de Berlin).
  */
 export default function TeamCockpit({ von, bis, onPersonOeffnen, onMonatOeffnen, namen = null, funktionsNamen = null, heute = null }) {
-  const r = useTeam(von, bis);
+  // Design (m37e) : clé tagesbericht:design, période d'UN mois — les matrices montrent l'année jusqu'à ce mois (lecture
+  //  depuis le 1er janvier). Clé AUS, ou KW / Jahr : la lecture et le calcul d'hier.
+  let matrixVon = null;
+  try { if (tagesberichtDesignAn() === true && ganzerMonat(von, bis) && !String(von).endsWith("-01-01")) matrixVon = String(von).slice(0, 4) + "-01-01"; } catch { matrixVon = null; }
+  const r = useTeam(matrixVon || von, bis);
   const { team, laedt, fehler } = teamZustand(r);
   const [filter, setFilter] = useState(null);
   const tag = heute || heuteIso();
   // pas de useMemo à la main : le React Compiler de la maison mémorise ce calcul (et refuse une mémoire manuelle ici)
-  const daten = team ? cockpitDaten({ team, von, bis, heute: tag, namen, funktionsNamen }) : null;
+  const daten = team ? cockpitDaten({ team, von, bis, heute: tag, namen, funktionsNamen, ...(matrixVon ? { matrixVon } : {}) }) : null;
   if (fehler) return <p className="tb-fehler" role="alert">{fehlerText(fehler)}</p>;
   if (!daten) return <p className="tb-hinweis" aria-busy={laedt ? "true" : "false"}>{laedt ? tt("Lade Tagesberichte …") : tt("Keine Daten im Zeitraum.")}</p>;
   if (!daten.personen.length) return <p className="tb-hinweis">{tt("Noch keine Person mit Funktion im Zeitraum.")}</p>;

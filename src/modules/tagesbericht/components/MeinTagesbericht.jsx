@@ -347,9 +347,14 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   //  Clé AUS : le return ci-dessous, inchangé (mêmes octets, mêmes useId).
   // DESIGN TB.2 lot 4 (décision n° 2) : en lecture (Lesen, la GF) et hors vue Tag, le Leitsatz passe aussi EN BAS.
   //  Clé AUS : faux, le return d'hier aux mêmes octets.
+  // R1 du k97p M3 (2cos) : sa propre saisie, clé AN — UNE seule charpente pour Tag, KW, Monat et Jahr (seul data-tag
+  //  change) : changer de vue ne démonte plus la tablist (le focus des flèches reste) ni l'Übergabe (la saisie reste).
+  //  Hors Tag, .tb-zwei reste en une colonne (Hinweis et Übergabe, la vue, Ziele). Lecture d'un autre : designLesen.
+  let designEigen = false;
+  try { designEigen = !nurLesen && !profil && tagesberichtDesignAn() === true; } catch { designEigen = false; }
   let designLesen = false;
-  try { designLesen = !designFrueh && tagesberichtDesignAn() === true; } catch { designLesen = false; }
-  if (designFrueh) {
+  try { designLesen = !designEigen && tagesberichtDesignAn() === true; } catch { designLesen = false; }
+  if (designEigen) {
     const oben = uebergabe ? nachPanel.slice(-1) : [];
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
     return (
@@ -374,7 +379,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           onZurueck={() => setDatum((d) => verschieben(ansicht, d, -1))}
           onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
           onHeute={() => setDatum(heute)} />
-        <div className="tb-zwei">
+        <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined}>
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Hinweise und Übergabe")}>
             {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
             {kontext.vertretung}
@@ -386,7 +391,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {inhalt}
           </div>
-          {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Meine Ziele")}>{unten}</div> : null}
+          {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten}</div> : null}
         </div>
         <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
       </div>
