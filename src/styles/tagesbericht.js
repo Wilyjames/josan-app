@@ -318,6 +318,11 @@ button.tb-hinweis:focus-visible{outline:2px solid var(--fokus);outline-offset:2p
 /* — 10 · Les matrices : le cadre défile, jamais la page ; carte de chaleur à l'or — */
 .tb-matrix{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);-webkit-overflow-scrolling:touch}
 table.tb-matrix{border-collapse:separate;border-spacing:0}
+/* TB-3 (point 5 du lot Design) : MonatsMatrix (div.tb-matrix[data-matrix], « Erfasste Tage / Arbeitsstunden je Monat »)
+   — au PC, avec peu de mois, le tableau n'occupait qu'un sixième de sa carte. Il prend la largeur de son cadre ; les
+   colonnes de mois et de sommes se répartissent, la colonne Person garde son plancher (9rem, 7.5rem au téléphone).
+   Plus de mois que de place (téléphone) : le tableau reste plus large que 100 % et défile DANS le cadre (overflow-x). */
+.tb-matrix[data-matrix]>table{width:100%}
 .tb-matrix-zeile:not(tr){display:grid;grid-auto-flow:column;grid-template-columns:minmax(9rem,12rem);grid-auto-columns:minmax(3.25rem,1fr);width:max-content;min-width:100%}
 .tb-matrix-zeile{border-bottom:1px solid var(--linie-weich)}
 .tb-matrix-kopf{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}

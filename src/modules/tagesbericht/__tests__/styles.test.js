@@ -562,6 +562,30 @@ describe("⑤ le téléphone d'abord : 44 px, le cadre qui défile, le mouvement
       else expect(media, r.selector).toBe("media (max-width:639.98px)");
     }
   });
+  it("TB-3 · MonatsMatrix au PC : le tableau prend la largeur de son cadre ; au téléphone il défile DANS le cadre ; Cockpit et Vertretungsplan intouchés", () => {
+    const rahmen = (attrs) => ({ tag: "div", classes: ["tb-matrix"], attrs, etat: [] });
+    for (const thema of ["hell", "dunkel"]) {
+      for (const breite of [360, 390, 1500, 1920]) {
+        for (const art of ["tage", "stunden"]) {
+          const t = R.rechnen(PILE(thema, rahmen({ "data-matrix": art }), el("table")), { breite, thema });
+          expect((t.get("width") || {}).wert, art + " " + thema + " @" + breite).toBe("100%");
+          const r = R.rechnen(PILE(thema, rahmen({ "data-matrix": art })), { breite, thema });
+          expect(r.get("overflow-x").wert, "le défilement reste dans le cadre @" + breite).toBe("auto");
+          expect(r.get("max-width").wert).toBe("100%");
+        }
+        // les autres tb-matrix (TeamCockpit, Vertretungsplan) : pas de data-matrix, rien ne change
+        const andere = R.rechnen(PILE(thema, rahmen({}), el("table")), { breite, thema });
+        expect((andere.get("width") || {}).wert, "sans data-matrix @" + breite).toBeUndefined();
+      }
+    }
+    // la colonne Person garde son plancher (le résolveur ne lit pas :first-child : la feuille le dit), les noms courts ne se coupent pas
+    expect(TAGESBERICHT_CSS).toContain(".tb-matrix-zeile>:first-child{min-width:9rem;");
+    expect(TAGESBERICHT_CSS).toContain(".tb-matrix-zeile>:first-child,.tb-teamkal-name{min-width:7.5rem}");
+    expect(TAGESBERICHT_CSS).toMatch(/\.tb-matrix\[data-matrix\]>table\{width:100%\}/);
+    // MonatsMatrix porte bien data-matrix sur son cadre
+    const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/MonatsMatrix.jsx"), "utf8");
+    expect(quelle).toMatch(/<div className="tb-matrix" data-matrix=\{art\}/);
+  });
   it("A6 : tb-matrix-zelle sur un <button> est remise à zéro, la chaleur garde son fond, le focus reste", () => {
     const nu = R.rechnen(PILE("hell", el("div", "tb-matrix"), el("div", "tb-matrix-zeile"), el("button", "tb-matrix-zelle")), { breite: 375 });
     expect(nu.get("background").wert).toBe("transparent");
