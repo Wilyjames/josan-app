@@ -1842,6 +1842,16 @@
    "fiche": "docs/schalter/tagesbericht-aufbewahrung-loeschen.md",
    "migration": "20261125110000_tagesbericht_aufbewahrung.sql",
    "bemerkung": "25.11 (Tagesbericht A+1c, relecture TB.2 de 34f37f969b : une clé propre pour la purge réelle) : lue SEULE par l appel RÉEL de tagesbericht_aufbewahrung_purgen (p_ausfuehren => true, service_role ; 20261125110000) ; le probelauf (défaut) n en a pas besoin. tagesbericht:datenschutz et tagesbericht:modul ne l arment pas. Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien effacé, aucun protocole. Valeur À LA POSE : \"aus\" (écrite par M8 ; cette ligne passe alors à \"aus\" dans le même train ; null jusque-là = état d une base neuve). Allumée \"an\" par M8 SEUL, après que M8.ersatz-m3 a relu le compte AVANT / APRÈS sur staging, le temps du lauf. Risque connu, accepté : tagesbericht_import (20261124220000, inchangée) peut recréer après une purge des jours déjà échus (sans effet avant 2030 ; garde éventuelle par sa propre migration). Retour : valeur \"aus\" par UPDATE, jamais un retrait de la clé ; ce qui a été purgé ne revient pas."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:vorrat",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-vorrat.md",
+   "migration": "20261125210000_tagesbericht_vorrat.sql",
+   "bemerkung": "25.11 (Tagesbericht C1, Wochenvorrat, concept v7 §4 C, axe T2 ; M3) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vorrat_lesen et par l op signal de tagesbericht_stamm_schreiben (tagesbericht_vorrat_an, 20261125210000) ; côté client tagesberichtVorratAn (bloc Wochenvorrat de l onglet KW). Absente (null) = AUS : l op signal refuse avec le message de la Stufe A (22023 « Signale kommen erst mit Stufe C »), tagesbericht_vorrat_lesen 42501, Mein Tagesbericht d hier aux mêmes octets. La migration exige D1 (20261125200000, tagesbericht_traeger_am) posée avant. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement quand la GF a posé la correspondance signal → fonction → tâche (C1-d) et après la relecture M8.ersatz-m3 de la liste fermée P3. Retour : valeur \"aus\" par UPDATE, jamais de retrait de données (les lignes de tagesbericht_signale restent)."
   }
  ]
 }

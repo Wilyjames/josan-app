@@ -62,6 +62,11 @@
 //     suite, puis « Nächster offener Tag » (onTagOeffnen, facultatif) ; le 40001 y vit ;
 //   · 40001 : la saisie proposée en deux colonnes (« Auf dem Server » | « Deine Eingabe (dieses Gerät) »).
 //  Aucun envoi sans cet écran ouvert : seuls les envois d'hier (pause, quitter, online) ; aucun worker, aucune file.
+//  C1 (clé tagesbericht:vorrat, Wochenvorrat) : `geplantZusatz = { datum, thema_id, zeile, id, n }` facultatif — le
+//  geste « In Geplant übernehmen » du Wochenvorrat. Une fois par geste (id|n), si le jour est éditable (ni lecture, ni
+//  futur) et la tâche du jour : la ligne s'AJOUTE à la fin du champ Geplant de la tâche (rien n'est enlevé, Erledigt
+//  jamais touché), comme une frappe (même brouillon, même envoi après la pause, même version) ;
+//  `onZusatzUebernommen()` prévient l'appelant, qui oublie le geste. Absent : le rendu et le comportement d'hier.
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -82,6 +87,7 @@ import { berlinTeile } from "../../../lib/dates.js";
 import StatusPuecke from "./StatusPuecke.jsx";
 import GeplantBlock from "./GeplantBlock.jsx";
 import SchnellLeiste from "./SchnellLeiste.jsx";
+import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant übernehmen » (clé tagesbericht:vorrat)
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -239,7 +245,7 @@ const uhrzeit = (x) => { const t = x ? sicher(() => berlinTeile(x), null) : null
 const SCHMAL = "(max-width: 639.98px)";
 const schmalJetzt = () => { try { return typeof window !== "undefined" && !!window && typeof window.matchMedia === "function" && !!window.matchMedia(SCHMAL).matches; } catch { return false; } };
 
-export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null }) {
+export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, geplantZusatz, onZusatzUebernommen }) {
   const heute = heuteIso();
   const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heute;
   const imVoraus = zukunft && !nurLesenProp && String(datum) <= berlinTagPlus(heute, VORAUS_TAGE);   // absence à l'avance
@@ -455,6 +461,21 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     setStand("ungespeichert");
     planen();                                                  // (une heure incomplète ne part pas seule)
   };
+
+  // C1 : « In Geplant übernehmen » — une fois par geste, seulement sur un jour éditable et une tâche du jour.
+  const zusatzGemacht = useRef("");
+  useEffect(() => {
+    const g = geplantZusatz;
+    if (!g || typeof g !== "object" || nurLesen || imVoraus || g.datum !== datum || !themaIds.includes(g.thema_id)) return;
+    const schluessel = `${g.id}|${g.n}`;
+    if (zusatzGemacht.current === schluessel) return;
+    zusatzGemacht.current = schluessel;
+    aendern((alt) => {
+      const e = { erledigt: "", geplant: "", zielbezug: "", ...(alt.eintraege[g.thema_id] || {}) };
+      return { ...alt, eintraege: { ...alt.eintraege, [g.thema_id]: { ...e, geplant: geplantMitZeile(e.geplant, g.zeile) } } };
+    }, g.thema_id + ":geplant");
+    if (typeof onZusatzUebernommen === "function") onZusatzUebernommen(g);
+  }, [geplantZusatz, datum, themaIds]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const textAendern = (themaId, feld, wert) => aendern((alt) => ({
     ...alt,
