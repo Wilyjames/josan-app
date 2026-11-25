@@ -1,0 +1,1636 @@
+From c81ce04521027449b6119228e5137dfcedaa0c9b Mon Sep 17 00:00:00 2001
+From: "M8.ctrl" <m8ctrl@bus>
+Date: Wed, 25 Nov 2026 06:53:14 +0100
+Subject: [PATCH 03/11] =?UTF-8?q?Tagesbericht=20D2=20:=20fonctions=20vivan?=
+ =?UTF-8?q?tes=20c=C3=B4t=C3=A9=20client=20(cl=C3=A9=20tagesbericht:vertre?=
+ =?UTF-8?q?tung)=20=E2=80=94=20logique=20pure=20traegerAm,=20porte=20et=20?=
+ =?UTF-8?q?d=C3=A9mo,=20sans=20=C3=A9cran=20ni=20serveur?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- traegerAm.js (pur) : porteur du jour d'une fonction { traeger, art haupt|vertretung|ungedeckt, rang, geteilt, werktag, inKraft, konflikt } ; absent = fenêtre, statut du jour urlaub/krank/frei ou compte inactif, jamais Abwesenheit (P6 NON) ; rangs 1, 2, 3…, « Kann nicht » → rang suivant ; un seul porteur sinon ungedeckt ; deux haupt seulement si geteilt (Q6), sinon konflikt ; week-end et fériés RP sans appel ; fonction archivée close au jour de Berlin (N4). Aides : traegerZeitraum, zuVertretenAm/Zeitraum, vertretungenAm, ungedecktZeitraum, zuMelden, fensterPruefen, zuordnungPruefen, geteiltPruefen.
+- schalter.js : tagesberichtVertretungAn() = module ET tagesbericht:vertretung, try/catch → faux ; aucune vue, aucun menu, aucune repeinte.
+- repository.js : vertretungRepository (lesen, planLesen, fensterSchreiben, kannNicht, rangSetzen, geteiltSetzen) ; un adaptateur par RPC, contrat D1 à confirmer (noms T3 : tagesbericht_vertretung_lesen, _vertretungsplan, _fenster_schreiben, _kann_nicht ; rang/geteilt par op de tagesbericht_stamm_schreiben).
+- hooks.js : useVertretung, useVertretungsplan (an faux = aucune requête), useFensterSchreiben, useKannNicht, useRang.
+- demo.js : mêmes formes et refus (42501, 22023, 40001) ; Disposition partagée, fenêtre future de Carla avec un jour ungedeckt (« Kann nicht »), fenêtre future d'Anna ; vertretung:false = clé AUS ; lectures d'hier identiques au bit près à d44266ad49.
+- bancs : traeger-am.test.js (74), repository.test.js ⑦, schalter.test.js ⑪ ; non-fuite : ni statut d'autrui, ni catégorie d'absence, ni source, ni titulaire dans ce que reçoit un remplaçant.
+---
+ .../tagesbericht/__tests__/repository.test.js | 261 +++++++++++-
+ .../tagesbericht/__tests__/schalter.test.js   |  42 +-
+ .../tagesbericht/__tests__/traeger-am.test.js | 390 ++++++++++++++++++
+ src/modules/tagesbericht/demo.js              | 175 +++++++-
+ src/modules/tagesbericht/hooks.js             |  82 +++-
+ src/modules/tagesbericht/repository.js        |  97 +++++
+ src/modules/tagesbericht/schalter.js          |  13 +
+ src/modules/tagesbericht/traegerAm.js         | 319 ++++++++++++++
+ 8 files changed, 1367 insertions(+), 12 deletions(-)
+ create mode 100644 src/modules/tagesbericht/__tests__/traeger-am.test.js
+ create mode 100644 src/modules/tagesbericht/traegerAm.js
+
+diff --git a/src/modules/tagesbericht/__tests__/repository.test.js b/src/modules/tagesbericht/__tests__/repository.test.js
+index de1c1c6921..5cb92d6f58 100644
+--- a/src/modules/tagesbericht/__tests__/repository.test.js
++++ b/src/modules/tagesbericht/__tests__/repository.test.js
+@@ -10,6 +10,9 @@
+ //  ⑥ A+2 (fiche TB.2 FICHE 2) : hinweisLesen, hinweisBestaetigen, auskunft, schwaerzen — paramètres p_* du contrat
+ //     §2 ter (tous passés, null compris ; aucun profil pour l'Auskunft) ; la démo rend les mêmes formes et les
+ //     mêmes refus, dans le même ordre que 20261125100000 ; HINWEIS_FASSUNG = tagesbericht_hinweis_fassung().
++//  ⑦ D2 (étape D, clé tagesbericht:vertretung — contrat D1 à confirmer) : vertretung_lesen, vertretungsplan,
++//     fenster_schreiben, kann_nicht, rang/geteilt par stamm_schreiben ; la démo : mêmes formes, mêmes refus (42501, 22023,
++//     40001), NON-FUITE (aucun statut, aucune source, aucune catégorie) ; clé AUS = 42501 et lectures d'hier au bit près.
+ //  Supabase simulé (vi.mock) : aucun appel réseau. Données inventées.
+ // ============================================================
+ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+@@ -21,7 +24,10 @@ vi.mock("../../../lib/storage.js", () => ({ get DEMO() { return zustand.demo; }
+ import fs from "node:fs";
+ import path from "node:path";
+ import process from "node:process";
+-import { tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT } from "../repository.js";
++import {
++  tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT,
++  vertretungRepository as vrepo, VERTRETUNG_RPC, fensterNutzlast, rangOp, geteiltOp,
++} from "../repository.js";
+ import { TEXT_MAX, HINWEIS_FASSUNG, AUFBEWAHRUNG } from "../konstanten.js";
+ import {
+   demoSpeicherErstellen, _demoZuruecksetzen, demoStoerungSetzen, demoTagesbericht, DEMO_ICH, DEMO_PROFILE, DEMO_THEMEN,
+@@ -76,8 +82,12 @@ describe("① les RPC du contrat", () => {
+     const DS = ["tagesbericht_auskunft", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen", "tagesbericht_text_schwaerzen"];
+     // G3 (Lernen, 20261125230000) : ses trois RPC
+     const G3 = ["tagesbericht_lernen_ablehnen", "tagesbericht_lernen_annehmen", "tagesbericht_lernen_lesen"];
+-    expect(genannt).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
++    // D2 : les RPC de l'étape D (contrat D1 à confirmer) — vérifiées contre la migration de D1 au bloc ⑦
++    const D = [...VERTRETUNG_RPC];
++    expect(genannt.filter((n) => D.includes(n))).toEqual(D);
++    expect(genannt.filter((n) => !D.includes(n))).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
+       ...G3, "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen"]);
++    genannt.splice(0, genannt.length, ...genannt.filter((n) => !D.includes(n)));
+     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
+     const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
+     const migDs = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
+@@ -624,3 +634,250 @@ describe("⑥ A+2 · Datenschutz : la porte et la démo (contrat §2 ter)", () =
+     expect(s.schwaerzen({ p_datum: tag.datum, p_feld: "verlauf", p_version: r.version })).toEqual({ fehler: "Nichts zu schwärzen", code: "22023" });
+   });
+ });
++
++// ============================================================
++describe("⑦ D2 · Vertretung : la porte (contrat D1 à confirmer) et la démo", () => {
++  const HEUTE = "2026-11-24";   // mardi ; jours ouvrés suivants : 25, 26, 27.11, 30.11, 01.12, 02.12, 03.12, 04.12, 07.12…
++  const neu = (o = {}) => demoSpeicherErstellen({ heute: HEUTE, ...o });
++  const AUS = { fehler: "Vertretungs-Funktionen sind ausgeschaltet", code: "42501" };
++  const P = DEMO_PROFILE;
++  // les libellés de statut et les catégories d'absence : jamais dans ce que reçoit un remplaçant
++  const LIBELLES = ["urlaub", "krank", "frei", "Urlaub", "Krank", "Frei", "Abwesend", "Nicht verfügbar", "quelle", "selbst", "leitung", "grund", "kategorie"];
++  const D1_MIGRATION = (() => {
++    const dir = path.resolve(process.cwd(), "supabase/migrations");
++    const f = fs.readdirSync(dir).find((n) => n.startsWith("20261125200000_") && !/inverse|rueck|down/i.test(n));
++    return f ? path.join(dir, f) : null;
++  })();
++
++  it("les RPC : vertretung_lesen(p_von, p_bis), vertretungsplan(p_von, p_bis), fenster_schreiben(p_fenster, p_version), kann_nicht(p_funktion_id, p_datum)", async () => {
++    await vrepo.lesen({ von: "2026-11-24", bis: "2026-12-31" });
++    await vrepo.planLesen({ von: "2026-11-24", bis: "2026-12-24" });
++    await vrepo.fensterSchreiben({ fenster: { von: "2026-12-01", bis: "", grund: "GEHEIM", quelle: "selbst", kategorie: "krank" }, version: "2" });
++    await vrepo.fensterSchreiben({ fenster: { id: "x", profil_id: P.ben, von: "2026-12-01T00:00:00Z", bis: "2026-12-02", archiviert: true } });
++    await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" });
++    expect(aufrufe).toEqual([
++      ["tagesbericht_vertretung_lesen", { p_von: "2026-11-24", p_bis: "2026-12-31" }],
++      ["tagesbericht_vertretungsplan", { p_von: "2026-11-24", p_bis: "2026-12-24" }],
++      ["tagesbericht_fenster_schreiben", { p_fenster: { id: null, profil_id: null, von: "2026-12-01", bis: null, archiviert: false }, p_version: 2 }],
++      ["tagesbericht_fenster_schreiben", { p_fenster: { id: "x", profil_id: P.ben, von: "2026-12-01", bis: "2026-12-02", archiviert: true }, p_version: null }],
++      ["tagesbericht_kann_nicht", { p_funktion_id: "abrechnung", p_datum: "2026-12-04" }],
++    ]);
++    // aucun motif ne part : un champ glissé (grund, quelle, kategorie) n'est jamais transmis
++    expect(JSON.stringify(aufrufe)).not.toMatch(/GEHEIM|quelle|kategorie|krank/);
++    expect(Object.keys(fensterNutzlast({ grund: "x" })).sort()).toEqual(["archiviert", "bis", "id", "profil_id", "von"]);
++  });
++
++  it("rang et geteilt : UNE op de tagesbericht_stamm_schreiben, bâtie sur la ligne du Stamm, le reste inchangé", async () => {
++    const z = { id: "7b000000-0000-4000-8000-00000000b002", profil_id: P.anna, email: "x@demo.invalid", funktion_id: "abrechnung", art: "vertretung", gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false };
++    const f = { id: "disposition", name: "Disposition", position: 10, archiviert: false };
++    await vrepo.rangSetzen(z, 2);
++    await vrepo.rangSetzen(z, null);
++    await vrepo.geteiltSetzen(f, true);
++    expect(aufrufe).toEqual([
++      ["tagesbericht_stamm_schreiben", { p_ops: [{ art: "zuordnung", id: z.id, profil_id: P.anna, funktion_id: "abrechnung", rolle: "vertretung", gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false, rang: 2 }] }],
++      ["tagesbericht_stamm_schreiben", { p_ops: [{ ...rangOp(z, null) }] }],
++      ["tagesbericht_stamm_schreiben", { p_ops: [{ art: "funktion", id: "disposition", name: "Disposition", position: 10, archiviert: false, geteilt: true }] }],
++    ]);
++    expect(rangOp(z, null).rang).toBeNull();
++    expect(geteiltOp({ ...f, archiviert: true }, "ja")).toMatchObject({ archiviert: true, geteilt: false });
++  });
++
++  it("contrat D1 : les quatre noms de T3 ; dès que la migration 20261125200000 est dans l'arbre, chacun y est défini", () => {
++    expect([...VERTRETUNG_RPC]).toEqual(["tagesbericht_fenster_schreiben", "tagesbericht_kann_nicht", "tagesbericht_vertretung_lesen", "tagesbericht_vertretungsplan"]);
++    if (!D1_MIGRATION) return;   // D1 pas encore fusionné : le contrat reste « à confirmer » (repository.js)
++    const mig = fs.readFileSync(D1_MIGRATION, "utf8");
++    for (const n of VERTRETUNG_RPC) expect(mig, n).toContain(`create or replace function public.${n}(`);
++  });
++
++  it("refus · les messages du serveur tels quels : 42501 clé AUS, 22023 « Rang schon vergeben », 40001", async () => {
++    antwort({ data: null, error: { code: "42501", message: AUS.fehler } });
++    expect(await vrepo.lesen({ von: HEUTE, bis: HEUTE })).toEqual(AUS);
++    antwort({ data: null, error: { code: "22023", message: "Änderung Nr. 1 ungültig — Rang schon vergeben" } });
++    expect(await vrepo.rangSetzen({ id: "z" }, 1)).toEqual({ fehler: "Änderung Nr. 1 ungültig — Rang schon vergeben", code: "22023" });
++    antwort({ data: null, error: { code: "40001", message: KONFLIKT } });
++    expect(await vrepo.fensterSchreiben({ fenster: { von: HEUTE }, version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
++    antwort({ data: null, error: { code: "PGRST202", message: "Could not find the function public.tagesbericht_vertretungsplan" } });
++    expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toEqual({ fehler: "Vertretungsplan konnte nicht geladen werden.", code: "PGRST202" });
++  });
++
++  it("démo · sous DEMO aucune requête ; une panne simulée est rendue comme le serveur", async () => {
++    zustand.demo = true;
++    const v = await vrepo.lesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 30) });
++    expect(Object.keys(v).sort()).toEqual(["bis", "fenster", "kann_nicht", "vertreter", "von", "zu_vertreten"]);
++    demoStoerungSetzen("42501");
++    expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toMatchObject({ code: "42501" });
++    demoStoerungSetzen("40001");
++    expect(await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })).toMatchObject({ code: "40001" });
++    expect(aufrufe).toEqual([]);
++  });
++
++  it("démo · Anna : l'Abrechnung « zu vertreten » les jours d'absence de Ben (rang 1), sa fenêtre future, sans un mot du motif", () => {
++    const s = neu();
++    const v = s.vertretungLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 30) });
++    expect(v.zu_vertreten).toEqual(expect.arrayContaining([{ funktion_id: "abrechnung", datum: "2026-12-04", rang: 1 }, { funktion_id: "abrechnung", datum: "2026-12-07", rang: 1 }]));
++    for (const x of v.zu_vertreten) expect(Object.keys(x).sort()).toEqual(["datum", "funktion_id", "rang"]);
++    expect(v.fenster).toEqual([{ id: expect.any(String), profil_id: DEMO_ICH, von: "2026-12-15", bis: "2026-12-19", version: 1, archiviert: false }]);
++    // la Disposition est partagée : Anna absente, David la tient — Ben (rang 1) n'est pas appelé
++    expect(neu({ ich: P.ben }).vertretungLesen({ von: "2026-12-15", bis: "2026-12-19" }).zu_vertreten).toEqual([]);
++    expect(v.vertreter).toEqual([{ funktion_id: "disposition", profil_id: P.ben, rang: 1 }]);
++    // NON-FUITE
++    const json = JSON.stringify(v);
++    for (const mot of LIBELLES) expect(json, mot).not.toContain(mot);
++    expect(JSON.stringify(v.zu_vertreten)).not.toContain(P.ben);
++  });
++
++  it("démo · borné comme vertretung_aktiv : jamais avant heute − 7 ni après heute + 90 ; refus · plus de 62 jours → 22023", () => {
++    const s = neu();
++    const v = s.vertretungLesen({ von: berlinTagPlus(HEUTE, -60), bis: HEUTE });
++    for (const x of v.zu_vertreten) expect(x.datum >= berlinTagPlus(HEUTE, -7)).toBe(true);
++    // Ben a des jours d'Urlaub il y a trois semaines : ils ne sortent pas
++    const alt = s._stand().tage.filter((g) => g.profil_id === P.ben && g.status === "urlaub" && g.datum < berlinTagPlus(HEUTE, -7));
++    expect(alt.length).toBeGreaterThan(0);
++    for (const g of alt) expect(v.zu_vertreten.some((x) => x.datum === g.datum)).toBe(false);
++    expect(s.vertretungLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 63) })).toEqual({ fehler: "Zeitraum ungültig (höchstens 62 Tage)", code: "22023" });
++    expect(s.vertretungLesen({ von: HEUTE, bis: "2026-11-23" })).toMatchObject({ code: "22023" });
++  });
++
++  it("démo · David : la Verwaltung pendant la fenêtre FUTURE de Carla, sauf le jour de son « Kann nicht »", () => {
++    const v = neu({ ich: P.david }).vertretungLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 30) });
++    const verw = v.zu_vertreten.filter((x) => x.funktion_id === "verwaltung").map((x) => x.datum);
++    expect(verw).toEqual(["2026-12-01", "2026-12-03"]);
++    expect(v.kann_nicht).toEqual([{ funktion_id: "verwaltung", datum: "2026-12-02" }]);
++    expect(JSON.stringify(v)).not.toContain(P.carla);
++  });
++
++  it("démo · Vertretungsplan (leitung) : partagée, ungedeckt, fenêtres avec quelle, rangs ; refus · un bureau → 42501", () => {
++    const s = neu();
++    const plan = s.vertretungsplan({ von: "2026-11-30", bis: "2026-12-07" });
++    const am = (f, d) => plan.tage.find((x) => x.funktion_id === f && x.datum === d);
++    expect(plan.funktionen.find((f) => f.id === "disposition").geteilt).toBe(true);
++    expect(am("verwaltung", "2026-12-01")).toMatchObject({ traeger: P.david, art: "vertretung", rang: 1, werktag: true });
++    expect(am("verwaltung", "2026-12-02")).toMatchObject({ traeger: null, art: "ungedeckt", werktag: true, konflikt: false });
++    expect(am("abrechnung", "2026-12-04")).toMatchObject({ traeger: P.anna, art: "vertretung", rang: 1 });
++    expect(am("abrechnung", "2026-12-05")).toMatchObject({ traeger: P.ben, art: "haupt", werktag: false });
++    expect(plan.fenster.every((f) => f.quelle === "selbst" || f.quelle === "leitung")).toBe(true);
++    expect(plan.fenster.some((f) => f.archiviert)).toBe(false);
++    expect(plan.raenge).toEqual(expect.arrayContaining([expect.objectContaining({ funktion_id: "verwaltung", profil_id: P.david, rang: 1 })]));
++    expect(plan.kann_nicht).toEqual([{ funktion_id: "verwaltung", datum: "2026-12-02", profil_id: P.david }]);
++    expect(neu({ leitung: false }).vertretungsplan({ von: "2026-11-30", bis: "2026-12-07" })).toEqual({ fehler: "Keine Berechtigung", code: "42501" });
++  });
++
++  it("démo · fenêtre : poser (future), relire, déplacer (version + 1), archiver — jamais effacée", () => {
++    const s = neu({ ich: P.ben, leitung: false });
++    const f = s.fensterSchreiben({ fenster: { von: "2027-01-11", bis: "2027-01-15" }, version: null });
++    expect(f).toEqual({ id: expect.any(String), profil_id: P.ben, von: "2027-01-11", bis: "2027-01-15", version: 1, archiviert: false });
++    expect(s.vertretungLesen({ von: "2027-01-01", bis: "2027-01-31" }).fenster).toEqual([f]);
++    const g = s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: null }, version: 1 });
++    expect(g).toMatchObject({ version: 2, bis: null });
++    const rejeu = s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: null }, version: 1 });
++    expect(rejeu).toEqual(g);
++    const a = s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: null, archiviert: true }, version: 2 });
++    expect(a).toMatchObject({ version: 3, archiviert: true });
++    expect(s.vertretungLesen({ von: "2027-01-01", bis: "2027-01-31" }).fenster).toEqual([]);
++    expect(s._stand().fenster.some((x) => x.id === f.id)).toBe(true);
++    expect(s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: "2027-01-12" }, version: 3 })).toEqual({ fehler: "Abwesenheit ist archiviert", code: "22023" });
++  });
++
++  it("démo · la leitung pose la fenêtre d'un autre (l'appel du matin) : quelle « leitung » au plan seulement", () => {
++    const s = neu();
++    const f = s.fensterSchreiben({ fenster: { profil_id: P.ben, von: HEUTE, bis: HEUTE }, version: null });
++    expect(f).not.toHaveProperty("quelle");
++    expect(s.vertretungsplan({ von: HEUTE, bis: HEUTE }).fenster.find((x) => x.id === f.id).quelle).toBe("leitung");
++    expect(s.vertretungLesen({ von: HEUTE, bis: HEUTE }).zu_vertreten).toEqual([{ funktion_id: "abrechnung", datum: HEUTE, rang: 1 }]);
++  });
++
++  it.each([
++    ["bis avant von", { von: "2026-12-10", bis: "2026-12-09" }, null, "Abwesenheit: bis liegt vor von", "22023"],
++    ["date illisible", { von: "10.12.2026", bis: null }, null, "Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)", "22023"],
++    ["plus de 400 jours", { von: "2027-01-01", bis: "2028-02-05" }, null, "Abwesenheit: höchstens 400 Tage", "22023"],
++    ["chevauche sa fenêtre du 15.12", { von: "2026-12-18", bis: "2026-12-22" }, null, "Abwesenheit überschneidet sich mit einer anderen — bitte die bestehende ändern", "22023"],
++    ["version d'une fenêtre neuve ≠ 0", { von: "2027-03-01", bis: "2027-03-02" }, 4, KONFLIKT, "40001"],
++    ["pas un objet", null, null, "Eingabe ungültig — keine Abwesenheit", "22023"],
++  ])("refus · démo, fenêtre : %s → %s, rien écrit", (_n, fenster, version, text, code) => {
++    const s = neu();
++    const vorher = JSON.stringify(s._stand());
++    expect(s.fensterSchreiben({ fenster, version })).toEqual({ fehler: text, code });
++    expect(JSON.stringify(s._stand())).toBe(vorher);
++  });
++
++  it("refus · démo : un bureau pour un autre → 42501 ; version périmée → 40001 ; personne partie → 22023 ; rien écrit", () => {
++    const buero = neu({ leitung: false });
++    const vorher = JSON.stringify(buero._stand());
++    expect(buero.fensterSchreiben({ fenster: { profil_id: P.ben, von: "2027-01-04", bis: null } })).toEqual({ fehler: "Keine Berechtigung — nur die eigene Abwesenheit", code: "42501" });
++    const eigene = buero.vertretungLesen({ von: "2026-12-01", bis: "2026-12-31" }).fenster[0];
++    expect(buero.fensterSchreiben({ fenster: { id: eigene.id, von: "2026-12-15", bis: "2026-12-16" }, version: 7 })).toEqual({ fehler: KONFLIKT, code: "40001" });
++    expect(JSON.stringify(buero._stand())).toBe(vorher);
++    expect(neu().fensterSchreiben({ fenster: { profil_id: P.eva, von: "2027-01-04", bis: null } })).toEqual({ fehler: "Person unbekannt oder kein aktives Büro-Konto", code: "22023" });
++  });
++
++  it("démo · « Kann nicht vertreten » : le rang suivant (ici aucun) → ungedeckt ; rejeu = la même réponse", () => {
++    const s = neu({ ich: P.david });
++    expect(s.kannNicht({ funktion_id: "verwaltung", datum: "2026-12-01" })).toEqual({ funktion_id: "verwaltung", datum: "2026-12-01", kann_nicht: true });
++    expect(s.kannNicht({ funktion_id: "verwaltung", datum: "2026-12-01" })).toEqual({ funktion_id: "verwaltung", datum: "2026-12-01", kann_nicht: true });
++    expect(s.vertretungLesen({ von: HEUTE, bis: "2026-12-31" }).zu_vertreten.filter((x) => x.funktion_id === "verwaltung").map((x) => x.datum)).toEqual(["2026-12-03"]);
++    expect(s._stand().kannNicht.filter((k) => k.datum === "2026-12-01")).toHaveLength(1);
++  });
++
++  it.each([
++    ["pas appelé ce jour (Ben présent)", { ich: DEMO_ICH }, { funktion_id: "abrechnung", datum: "2026-11-25" }, "Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht", "42501"],
++    ["titulaire, pas remplaçant", { ich: DEMO_PROFILE.ben }, { funktion_id: "abrechnung", datum: "2026-12-04" }, "Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht", "42501"],
++    ["jour passé", { ich: DEMO_ICH }, { funktion_id: "abrechnung", datum: "2026-11-23" }, "Datum ungültig — heute oder später (höchstens 90 Tage im Voraus)", "22023"],
++    ["fonction inconnue", { ich: DEMO_ICH }, { funktion_id: "lager", datum: "2026-12-04" }, "Funktion unbekannt", "22023"],
++  ])("refus · démo, Kann nicht : %s → %s, rien écrit", (_n, o, args, text, code) => {
++    const s = neu(o);
++    const vorher = JSON.stringify(s._stand());
++    expect(s.kannNicht(args)).toEqual({ fehler: text, code });
++    expect(JSON.stringify(s._stand())).toBe(vorher);
++  });
++
++  it("démo · le rang au référentiel ; refus · « Rang schon vergeben », deux titulaires sans la case, retirer la case → 22023, tout ou rien", () => {
++    const s = neu();
++    const stamm = s.stammLesen();
++    const z = (id) => stamm.zuordnungen.find((x) => x.id === id);
++    expect(s.stammSchreiben([rangOp(z("7b000000-0000-4000-8000-00000000b004"), 3)])).toEqual({ angewendet: 1 });
++    expect(s._stand().zuordnungen.find((x) => x.id === "7b000000-0000-4000-8000-00000000b004").rang).toBe(3);
++    const vorher = JSON.stringify(s._stand());
++    const carla = { art: "zuordnung", id: "7b000000-0000-4000-8000-00000000b0f1", profil_id: P.carla, funktion_id: "abrechnung", gueltig_ab: "2026-12-01", gueltig_bis: null };
++    expect(s.stammSchreiben([{ ...carla, rolle: "vertretung", rang: 1 }])).toEqual({ fehler: "Änderung Nr. 1 ungültig — Rang schon vergeben", code: "22023" });
++    expect(s.stammSchreiben([{ art: "person", profil_id: P.ben, std_von: "07:00", std_bis: "15:00" }, { ...carla, rolle: "haupt" }]))
++      .toEqual({ fehler: "Änderung Nr. 2 ungültig — Zwei Hauptverantwortliche gleichzeitig nur bei geteilter Funktion", code: "22023" });
++    expect(s.stammSchreiben([geteiltOp(stamm.funktionen.find((f) => f.id === "disposition"), false)]))
++      .toEqual({ fehler: "Änderung Nr. 1 ungültig — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden", code: "22023" });
++    expect(s.stammSchreiben([{ ...carla, rolle: "vertretung", rang: 0 }])).toMatchObject({ code: "22023" });
++    expect(JSON.stringify(s._stand())).toBe(vorher);
++    // la case posée, le second titulaire passe
++    expect(s.stammSchreiben([geteiltOp(stamm.funktionen.find((f) => f.id === "abrechnung"), true), { ...carla, rolle: "haupt" }])).toEqual({ angewendet: 2 });
++    expect(s.vertretungsplan({ von: "2026-12-04", bis: "2026-12-04" }).tage.find((x) => x.funktion_id === "abrechnung")).toMatchObject({ traeger: P.carla, art: "haupt" });
++  });
++
++  it("clé AUS (vertretung:false) : les quatre RPC D → 42501 ; le référentiel ignore rang et geteilt (Stufe A) ; rien écrit par un refus", () => {
++    const aus = neu({ vertretung: false });
++    const vorher = JSON.stringify(aus._stand());
++    for (const r of [aus.vertretungLesen({ von: HEUTE, bis: HEUTE }), aus.vertretungsplan({ von: HEUTE, bis: HEUTE }),
++      aus.fensterSchreiben({ fenster: { von: HEUTE, bis: HEUTE } }), aus.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })]) expect(r).toEqual(AUS);
++    expect(JSON.stringify(aus._stand())).toBe(vorher);
++    const carla = { art: "zuordnung", id: "7b000000-0000-4000-8000-00000000b0f1", profil_id: P.carla, funktion_id: "abrechnung", rolle: "haupt", gueltig_ab: "2026-12-01", gueltig_bis: null, rang: 1 };
++    expect(aus.stammSchreiben([carla])).toEqual({ angewendet: 1 });
++    expect(aus._stand().zuordnungen.find((x) => x.id === carla.id)).not.toHaveProperty("rang");
++  });
++
++  it("hooks · éteint : une clé de cache à part (jamais celle d'une période) ; relire = Vertretung, plan, rapport", async () => {
++    const { vertretungSchluessel, vertretungsplanSchluessel, vertretungNeuLaden } = await import("../hooks.js");
++    expect(vertretungSchluessel(HEUTE, HEUTE)).toEqual(["tagesbericht", "vertretung", HEUTE, HEUTE]);
++    expect(vertretungSchluessel(HEUTE, HEUTE, false)).toEqual(["tagesbericht", "vertretung", "aus"]);
++    expect(vertretungsplanSchluessel(HEUTE, HEUTE, false)).toEqual(["tagesbericht", "vertretungsplan", "aus"]);
++    const client = { invalidateQueries: vi.fn(async () => {}) };
++    await vertretungNeuLaden(client);
++    expect(client.invalidateQueries.mock.calls.map((c) => c[0].queryKey)).toEqual([["tagesbericht", "vertretung"], ["tagesbericht", "vertretungsplan"], ["tagesbericht", "bericht"]]);
++  });
++
++  it("clé AN ou AUS : les lectures d'hier (lesen, team, stammLesen, standLesen, auskunft) sont les MÊMES au bit près", () => {
++    const an = neu(), aus = neu({ vertretung: false });
++    const lire = (s) => JSON.stringify([
++      s.lesen({ von: "2026-10-01", bis: "2026-12-31" }), s.lesen({ profil: P.ben, von: "2026-10-01", bis: "2026-12-31" }),
++      s.team({ von: "2026-10-01", bis: "2026-12-31" }), s.stammLesen(), s.standLesen({ von: "2026-10-01", bis: "2026-11-24" }), s.auskunft(null),
++    ]);
++    expect(lire(an)).toBe(lire(aus));
++    expect(lire(an)).not.toMatch(/"rang"|"geteilt"|"fenster"|"kann_nicht"/);
++  });
++});
+diff --git a/src/modules/tagesbericht/__tests__/schalter.test.js b/src/modules/tagesbericht/__tests__/schalter.test.js
+index b7caff6398..35004cd46d 100644
+--- a/src/modules/tagesbericht/__tests__/schalter.test.js
++++ b/src/modules/tagesbericht/__tests__/schalter.test.js
+@@ -18,6 +18,8 @@
+ //     carte illisible ; la clé n'ajoute ni vue, ni menu, ni repeinte de la coque (client seul).
+ //  ⑩ A+2 (fiche TB.2 FICHE 2) : tagesberichtDatenschutzAn() = module ET tagesbericht:datenschutz ; faux sans module,
+ //     sans clé, autre valeur, carte illisible ; la clé propre n'ouvre ni menu ni vue (le menu d'hier, LE MÊME objet).
++//  ⑫ D2 (étape D) : tagesberichtVertretungAn() = module ET tagesbericht:vertretung ; mêmes refus ; la clé propre
++//     n'ouvre ni menu, ni vue, ni repeinte (tagesberichtSchalterStand inchangé).
+ //  Données inventées.
+ // ============================================================
+ import { describe, it, expect, afterEach, vi } from "vitest";
+@@ -38,7 +40,7 @@ import {
+   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
+   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
+   tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
+-  tagesberichtSchnellAn, SCHNELL_SCHALTER,
++  tagesberichtSchnellAn, SCHNELL_SCHALTER, tagesberichtVertretungAn, VERTRETUNG_SCHALTER,
+ } from "../schalter.js";
+ import fs from "node:fs";
+ import path from "node:path";
+@@ -413,3 +415,41 @@ describe("⑪ F1 : tagesberichtSchnellAn — les DEUX clés, sinon faux ; client
+     expect(tagesberichtSchalterStand()).toBe(stand);
+   });
+ });
++
++describe("⑫ D2 : tagesberichtVertretungAn — les DEUX clés, sinon faux", () => {
++  it("la clé propre est « tagesbericht:vertretung »", () => {
++    expect(VERTRETUNG_SCHALTER).toBe("tagesbericht:vertretung");
++  });
++  it.each([
++    ["sans carte", undefined],
++    ["carte vide", {}],
++    ["clé seule, module absent", { [VERTRETUNG_SCHALTER]: "an" }],
++    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
++    ["module, clé à une autre valeur", { [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "ein" }],
++    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [VERTRETUNG_SCHALTER]: "an" }],
++    ["module et la clé d'une AUTRE étape (datenschutz)", { [TAGESBERICHT_SCHALTER]: "an", [DATENSCHUTZ_SCHALTER]: "an" }],
++  ])("refus · %s : faux", (_n, k) => {
++    karte(k);
++    expect(tagesberichtVertretungAn()).toBe(false);
++  });
++  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
++    schalterLeserSetzen(() => { throw new Error("kaputt"); });
++    expect(() => tagesberichtVertretungAn()).not.toThrow();
++    expect(tagesberichtVertretungAn()).toBe(false);
++  });
++  it("les deux clés « an » : vrai — et la clé propre n'ajoute ni vue, ni entrée de menu, ni repeinte", () => {
++    karte({ ...AN, [VERTRETUNG_SCHALTER]: "an" });
++    expect(tagesberichtVertretungAn()).toBe(true);
++    const menu = ansichtenVon(PROFIL);
++    const mit = tagesberichtMenue(menu, PROFIL, BEIDE);
++    const nav = tagesberichtNav(NAV, mit, "i");
++    const stand = tagesberichtSchalterStand();
++    karte(AN);
++    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
++    expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
++    expect(tagesberichtSchalterStand()).toBe(stand);
++    // AUS : le menu d'hier, LE MÊME objet
++    karte({});
++    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toBe(menu);
++  });
++});
+diff --git a/src/modules/tagesbericht/__tests__/traeger-am.test.js b/src/modules/tagesbericht/__tests__/traeger-am.test.js
+new file mode 100644
+index 0000000000..4d8307fef8
+--- /dev/null
++++ b/src/modules/tagesbericht/__tests__/traeger-am.test.js
+@@ -0,0 +1,390 @@
++// ============================================================
++//  TAGESBERICHT · D2 — BANC PUR DE traegerAm (étape D « fonctions vivantes », clé tagesbericht:vertretung ;
++//  concept v7 §4 D, axe T3 §2.1–2.2, §2.5, §2.6 ; contrat N4).
++//  Un cas nommé par règle et par refus :
++//   ① absent = fenêtre, ou statut du jour urlaub/krank/frei, ou compte inactif — JAMAIS le module Abwesenheit (P6) ;
++//   ② titulaire présent → haupt ; ③ remplaçants par rang, « Kann nicht » → rang suivant ; ④ un seul porteur, sinon
++//   ungedeckt ; ⑤ deux haupt seulement pour une fonction partagée (Q6) ; ⑥ fenêtre future, ouverte, archivée ;
++//   ⑦ week-end et fériés RP ; ⑧ fonction archivée (N4), affectation archivée ou close ; ⑨ les aides (période,
++//   « zu vertreten », tuile GF) ; ⑩ NON-FUITE : ce que reçoit un remplaçant ; ⑪ refus d'écriture (fenêtre, rang,
++//   deux haupt, case geteilt) ; ⑫ pureté (aucun import paie, aucune horloge).
++//  Données inventées (uuid de démo), aucun nom.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import process from "node:process";
++import {
++  traegerAm, traegerZeitraum, abwesendAm, vertretungenAm, zuVertretenAm, zuVertretenZeitraum, ungedecktZeitraum, zuMelden,
++  werktagRP, rangVon, fensterPruefen, zuordnungPruefen, geteiltPruefen, tageVonBis, VERTRETUNG_TEXTE, TRAEGER_ARTEN, RANG_MAX,
++} from "../traegerAm.js";
++import { STATUS, STATUS_KEYS, STATUS_OHNE_BERICHT } from "../konstanten.js";
++
++const p = (n) => `7b000000-0000-4000-8000-0000000d000${n}`;
++const A = p(1), B = p(2), C = p(3), D = p(4), E = p(5);
++const zu = (id, profil_id, funktion_id, art, extra = {}) => ({ id: `z${id}`, profil_id, funktion_id, art, gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false, ...extra });
++const MO = "2026-11-30", DI = "2026-12-01", MI = "2026-12-02", DO = "2026-12-03", FR = "2026-12-04", SA = "2026-12-05", SO = "2026-12-06";
++
++/** Le monde de référence. abrechnung : B titulaire, A rang 1, D rang 2 · disposition (partagée) : A et D titulaires,
++ *  B rang 1 · verwaltung : C titulaire, D rang 1 · vakant : sans titulaire, B rang 1 · archiv : archivée le 01.12. */
++function welt(extra = {}) {
++  return {
++    funktionen: [
++      { id: "abrechnung" }, { id: "disposition", geteilt: true }, { id: "verwaltung" }, { id: "vakant" },
++      { id: "archiv", archiviert_am: "2026-12-01T10:00:00.000Z" },
++    ],
++    zuordnungen: [
++      zu(1, B, "abrechnung", "haupt"), zu(2, A, "abrechnung", "vertretung", { rang: 1 }), zu(3, D, "abrechnung", "vertretung", { rang: 2 }),
++      zu(4, A, "disposition", "haupt"), zu(5, D, "disposition", "haupt"), zu(6, B, "disposition", "vertretung", { rang: 1 }),
++      zu(7, C, "verwaltung", "haupt"), zu(8, D, "verwaltung", "vertretung", { rang: 1 }),
++      zu(9, B, "vakant", "vertretung", { rang: 1 }),
++      zu(10, C, "archiv", "haupt"), zu(11, A, "archiv", "vertretung", { rang: 1 }),
++    ],
++    fenster: [], tage: [], kannNicht: [], raenge: [],
++    ...extra,
++  };
++}
++const fenster = (profil_id, von, bis, extra = {}) => ({ id: `f-${profil_id.slice(-1)}-${von}`, profil_id, von, bis, ...extra });
++const tag = (profil_id, datum, status) => ({ profil_id, datum, status });
++
++describe("① absent : fenêtre, statut du jour, compte inactif — jamais le module Abwesenheit", () => {
++  it("titulaire présent (aucune fenêtre, aucun statut) : il porte, art haupt, rang null", () => {
++    expect(traegerAm("abrechnung", MO, welt())).toEqual({ traeger: B, art: "haupt", rang: null, geteilt: false, werktag: true, inKraft: true, konflikt: false });
++  });
++  it("titulaire absent par sa FENÊTRE → le remplaçant de rang 1", () => {
++    const r = traegerAm("abrechnung", MO, welt({ fenster: [fenster(B, MO, FR)] }));
++    expect(r).toMatchObject({ traeger: A, art: "vertretung", rang: 1 });
++  });
++  it.each(STATUS_OHNE_BERICHT.map((s) => [s]))("titulaire absent par son statut du jour « %s » → rang 1", (status) => {
++    expect(traegerAm("abrechnung", MO, welt({ tage: [tag(B, MO, status)] }))).toMatchObject({ traeger: A, art: "vertretung", rang: 1 });
++  });
++  it.each(STATUS_KEYS.filter((k) => !STATUS_OHNE_BERICHT.includes(k)).map((s) => [s]))("refus · le statut « %s » ne rend PAS absent", (status) => {
++    expect(traegerAm("abrechnung", MO, welt({ tage: [tag(B, MO, status)] }))).toMatchObject({ traeger: B, art: "haupt" });
++  });
++  it("le statut d'un AUTRE jour ne compte pas", () => {
++    expect(traegerAm("abrechnung", MO, welt({ tage: [tag(B, DI, "krank")] }))).toMatchObject({ traeger: B, art: "haupt" });
++  });
++  it("compte inactif (titulaire parti) : compte comme absent → rang 1", () => {
++    expect(traegerAm("abrechnung", MO, welt({ inaktiv: [B] }))).toMatchObject({ traeger: A, art: "vertretung", rang: 1 });
++    expect(traegerAm("abrechnung", MO, welt({ inaktiv: new Set([B]) }))).toMatchObject({ traeger: A });
++  });
++  it("refus · P6 = NON : une absence du module Abwesenheit (Antrag accordé, catégorie) glissée dans le monde est IGNORÉE", () => {
++    const w = welt({
++      abwesenheiten: [{ profil_id: B, von: MO, bis: FR, kategorie: "urlaub", status: "genehmigt" }],
++      antraege: [{ maId: B, von: MO, bis: FR, art: "Krank", status: "genehmigt" }],
++    });
++    expect(traegerAm("abrechnung", MO, w)).toMatchObject({ traeger: B, art: "haupt" });
++    expect(abwesendAm(B, MO, w)).toBe(false);
++  });
++  it("abwesendAm rend un booléen, jamais la raison", () => {
++    const w = welt({ fenster: [fenster(B, MO, MO)], tage: [tag(C, MO, "krank")] });
++    expect(abwesendAm(B, MO, w)).toBe(true);
++    expect(abwesendAm(C, MO, w)).toBe(true);
++    expect(abwesendAm(A, MO, w)).toBe(false);
++    expect(abwesendAm(null, MO, w)).toBe(false);
++    expect(abwesendAm(B, "kein-datum", w)).toBe(false);
++  });
++});
++
++describe("② ③ ④ le porteur : titulaire, puis remplaçants par rang, sinon ungedeckt", () => {
++  it("rang 2 quand le rang 1 est lui-même absent", () => {
++    const r = traegerAm("abrechnung", MO, welt({ fenster: [fenster(B, MO, FR), fenster(A, MO, MO)] }));
++    expect(r).toMatchObject({ traeger: D, art: "vertretung", rang: 2 });
++  });
++  it("rang 2 quand le rang 1 dit « Kann nicht vertreten » — ce jour et cette fonction seulement", () => {
++    const w = welt({ fenster: [fenster(B, MO, FR)], kannNicht: [{ funktion_id: "abrechnung", datum: MO, profil_id: A }] });
++    expect(traegerAm("abrechnung", MO, w)).toMatchObject({ traeger: D, art: "vertretung", rang: 2 });
++    expect(traegerAm("abrechnung", DI, w)).toMatchObject({ traeger: A, rang: 1 });
++    // le « Kann nicht » d'une autre fonction ne compte pas
++    const w2 = welt({ fenster: [fenster(B, MO, FR)], kannNicht: [{ funktion_id: "verwaltung", datum: MO, profil_id: A }] });
++    expect(traegerAm("abrechnung", MO, w2)).toMatchObject({ traeger: A, rang: 1 });
++  });
++  it("le rang 2 dit aussi « Kann nicht » → ungedeckt (un seul porteur effectif, ou aucun)", () => {
++    const w = welt({ fenster: [fenster(B, MO, FR)], kannNicht: [{ funktion_id: "abrechnung", datum: MO, profil_id: A }, { funktion_id: "abrechnung", datum: MO, profil_id: D }] });
++    expect(traegerAm("abrechnung", MO, w)).toEqual({ traeger: null, art: "ungedeckt", rang: null, geteilt: false, werktag: true, inKraft: true, konflikt: false });
++  });
++  it("titulaire et tous les remplaçants absents → ungedeckt, la tuile GF s'allume (zuMelden)", () => {
++    const r = traegerAm("verwaltung", MO, welt({ fenster: [fenster(C, MO, FR), fenster(D, MO, FR)] }));
++    expect(r).toMatchObject({ traeger: null, art: "ungedeckt" });
++    expect(zuMelden(r)).toBe(true);
++  });
++  it("le rang se lit sur la zuordnung, sinon dans `raenge` (par id, puis fonction+personne) ; les sans-rang viennent après", () => {
++    const zuordnungen = [zu(1, B, "abrechnung", "haupt"), zu(2, A, "abrechnung", "vertretung", { gueltig_ab: "2025-01-01" }), zu(3, D, "abrechnung", "vertretung")];
++    const w = { zuordnungen, fenster: [fenster(B, MO, MO)], raenge: [{ zuordnung_id: "z3", funktion_id: "abrechnung", profil_id: D, rang: 1 }] };
++    expect(traegerAm("abrechnung", MO, w)).toMatchObject({ traeger: D, rang: 1 });
++    expect(rangVon(zuordnungen[2], w.raenge)).toBe(1);
++    expect(rangVon(zuordnungen[1], [{ funktion_id: "abrechnung", profil_id: A, rang: 4 }])).toBe(4);
++    expect(rangVon({ rang: 0 }, [])).toBeNull();
++    // sans aucun rang : le plus ancien début d'abord
++    expect(traegerAm("abrechnung", MO, { zuordnungen, fenster: [fenster(B, MO, MO)] })).toMatchObject({ traeger: A, rang: null });
++  });
++  it("un même remplaçant sur deux lignes : une seule candidature, au plus petit rang", () => {
++    const w = welt({ fenster: [fenster(B, MO, MO)] });
++    w.zuordnungen.push(zu(20, D, "abrechnung", "vertretung", { rang: 5 }));
++    w.kannNicht = [{ funktion_id: "abrechnung", datum: MO, profil_id: A }];
++    expect(traegerAm("abrechnung", MO, w)).toMatchObject({ traeger: D, rang: 2 });
++  });
++  it("le remplaçant qui est aussi titulaire de la fonction n'est pas candidat (il est absent comme titulaire)", () => {
++    const w = welt({ fenster: [fenster(B, MO, MO)] });
++    w.zuordnungen.push(zu(21, B, "abrechnung", "vertretung", { rang: 1, gueltig_ab: "2025-01-01" }));
++    expect(traegerAm("abrechnung", MO, w).traeger).not.toBe(B);
++  });
++  it("fonction sans titulaire (poste vacant) : rang 1 chaque jour ouvré ; sans remplaçant → ungedeckt permanent", () => {
++    expect(traegerAm("vakant", MO, welt())).toMatchObject({ traeger: B, art: "vertretung", rang: 1 });
++    expect(traegerAm("inconnue", MO, welt())).toMatchObject({ traeger: null, art: "ungedeckt", inKraft: true });
++  });
++  it("chaque jour d'une période : exactement un résultat, un porteur au plus, l'art parmi les trois", () => {
++    const w = welt({ fenster: [fenster(B, DI, MI)], tage: [tag(B, DO, "urlaub")] });
++    const reihe = traegerZeitraum("abrechnung", MO, SO, w);
++    expect(reihe.map((r) => r.datum)).toEqual([MO, DI, MI, DO, FR, SA, SO]);
++    for (const r of reihe) expect(TRAEGER_ARTEN).toContain(r.art);
++    expect(reihe.map((r) => [r.traeger, r.art])).toEqual([[B, "haupt"], [A, "vertretung"], [A, "vertretung"], [A, "vertretung"], [B, "haupt"], [B, "haupt"], [B, "haupt"]]);
++  });
++});
++
++describe("⑤ fonction partagée (Q6) : deux titulaires seulement avec la case", () => {
++  it("partagée, un titulaire absent : l'autre porte, aucun remplaçant n'est appelé", () => {
++    const r = traegerAm("disposition", MO, welt({ fenster: [fenster(A, MO, FR)] }));
++    expect(r).toMatchObject({ traeger: D, art: "haupt", geteilt: true, rang: null });
++  });
++  it("partagée, TOUS les titulaires absents → « zu vertreten » : le rang 1", () => {
++    const r = traegerAm("disposition", MO, welt({ fenster: [fenster(A, MO, FR)], tage: [tag(D, MO, "frei")] }));
++    expect(r).toMatchObject({ traeger: B, art: "vertretung", rang: 1, geteilt: true });
++  });
++  it("partagée, les deux présents : un seul porteur rendu (le plus ancien, puis l'id), geteilt:true", () => {
++    expect(traegerAm("disposition", MO, welt())).toMatchObject({ traeger: A, art: "haupt", geteilt: true });
++  });
++  it("refus · SANS la case, deux titulaires actifs le même jour → konflikt, ungedeckt (la GF corrige)", () => {
++    const w = welt();
++    w.zuordnungen.push(zu(30, E, "abrechnung", "haupt", { gueltig_ab: "2026-11-01" }));
++    const r = traegerAm("abrechnung", MO, w);
++    expect(r).toMatchObject({ traeger: null, art: "ungedeckt", konflikt: true, geteilt: false });
++    expect(zuMelden(r)).toBe(true);
++    // avant l'arrivée du second : pas de conflit
++    expect(traegerAm("abrechnung", "2026-10-30", w)).toMatchObject({ traeger: B, konflikt: false });
++  });
++  it("un second titulaire INACTIF (parti) ne fait pas de conflit", () => {
++    const w = welt({ inaktiv: [E] });
++    w.zuordnungen.push(zu(30, E, "abrechnung", "haupt"));
++    expect(traegerAm("abrechnung", MO, w)).toMatchObject({ traeger: B, art: "haupt", konflikt: false });
++  });
++});
++
++describe("⑥ la fenêtre : future permise, ouverte, archivée", () => {
++  it("une fenêtre FUTURE (2027) appelle le remplaçant ces jours-là, pas avant", () => {
++    const w = welt({ fenster: [fenster(B, "2027-02-01", "2027-02-05")] });
++    expect(traegerAm("abrechnung", "2027-02-03", w)).toMatchObject({ traeger: A, art: "vertretung", rang: 1 });
++    expect(traegerAm("abrechnung", "2027-01-29", w)).toMatchObject({ traeger: B, art: "haupt" });
++  });
++  it("fenêtre « bis auf Weiteres » (bis null) : couvre tout jour à partir de von", () => {
++    const w = welt({ fenster: [fenster(B, MO, null)] });
++    expect(traegerAm("abrechnung", "2027-06-01", w)).toMatchObject({ traeger: A });
++    expect(traegerAm("abrechnung", "2026-11-27", w)).toMatchObject({ traeger: B });
++  });
++  it("refus · une fenêtre ARCHIVÉE ne compte plus (archiviert ou archiviert_am)", () => {
++    expect(traegerAm("abrechnung", MO, welt({ fenster: [fenster(B, MO, FR, { archiviert: true })] }))).toMatchObject({ traeger: B });
++    expect(traegerAm("abrechnung", MO, welt({ fenster: [fenster(B, MO, FR, { archiviert_am: "2026-11-29T10:00:00Z" })] }))).toMatchObject({ traeger: B });
++  });
++  it("la fenêtre d'une autre personne ne rend pas le titulaire absent", () => {
++    expect(traegerAm("abrechnung", MO, welt({ fenster: [fenster(C, MO, FR)] }))).toMatchObject({ traeger: B });
++  });
++});
++
++describe("⑦ week-end et fériés RP : personne n'est appelé, rien à signaler", () => {
++  it.each([["samedi", SA], ["dimanche", SO], ["Noël (RP)", "2026-12-25"], ["Fronleichnam (RP, un jeudi)", "2026-06-04"]])(
++    "%s : titulaire absent → il reste le porteur, werktag:false, aucune tuile", (_n, d) => {
++      const w = welt({ fenster: [fenster(B, "2026-06-01", "2026-12-31")] });
++      const r = traegerAm("abrechnung", d, w);
++      expect(r).toMatchObject({ traeger: B, art: "haupt", werktag: false, rang: null });
++      expect(zuMelden(r)).toBe(false);
++      expect(zuVertretenAm(A, d, w)).toEqual([]);
++    });
++  it("poste vacant un dimanche : ungedeckt mais jamais signalé", () => {
++    const r = traegerAm("vakant", SO, welt());
++    expect(r).toMatchObject({ traeger: null, art: "ungedeckt", werktag: false });
++    expect(zuMelden(r)).toBe(false);
++  });
++  it("werktagRP : lundi–vendredi hors fériés RP", () => {
++    expect([MO, FR, SA, SO, "2026-12-25", "2026-06-04", "2026-10-03", "x"].map(werktagRP)).toEqual([true, true, false, false, false, false, false, false]);
++  });
++  it("ungedecktZeitraum saute le week-end", () => {
++    const w = welt({ fenster: [fenster(C, MO, SO), fenster(D, MO, SO)] });
++    expect(ungedecktZeitraum(["verwaltung"], MO, SO, w).map((x) => x.datum)).toEqual([MO, DI, MI, DO, FR]);
++  });
++});
++
++describe("⑧ archivage (N4) : fonction archivée, affectation archivée ou close", () => {
++  it("fonction archivée le 01.12 (Berlin) : le jour même encore portée, le lendemain inKraft:false, ni porteur ni tuile", () => {
++    const w = welt({ fenster: [fenster(C, MO, FR)] });
++    expect(traegerAm("archiv", MO, w)).toMatchObject({ traeger: A, art: "vertretung", inKraft: true });
++    expect(traegerAm("archiv", DI, w)).toMatchObject({ traeger: A, inKraft: true });
++    const r = traegerAm("archiv", MI, w);
++    expect(r).toMatchObject({ traeger: null, art: "ungedeckt", inKraft: false });
++    expect(zuMelden(r)).toBe(false);
++    expect(zuVertretenAm(A, MI, w)).toEqual([]);
++    expect(ungedecktZeitraum(["archiv"], MO, FR, welt({ fenster: [fenster(C, MO, FR), fenster(A, MO, FR)] })).map((x) => x.datum)).toEqual([MO, DI]);
++  });
++  it("le jour de Berlin compte, pas le jour UTC : archivée le 01.12 à 23:30 UTC = le 02.12 à Berlin", () => {
++    const w = welt();
++    w.funktionen.find((f) => f.id === "archiv").archiviert_am = "2026-12-01T23:30:00.000Z";
++    expect(traegerAm("archiv", MI, w)).toMatchObject({ traeger: C, inKraft: true });
++    expect(traegerAm("archiv", DO, w)).toMatchObject({ inKraft: false });
++  });
++  it("fonction archivée sans date connue (forme Stamm, archiviert:true) : hors vigueur", () => {
++    expect(traegerAm("x", MO, { funktionen: [{ id: "x", archiviert: true }], zuordnungen: [zu(1, B, "x", "haupt")] })).toMatchObject({ inKraft: false, traeger: null });
++  });
++  it("refus · une affectation archivée, ou close avant le jour, ne porte rien", () => {
++    const w = welt();
++    w.zuordnungen.find((z) => z.id === "z1").archiviert = true;
++    expect(traegerAm("abrechnung", MO, w)).toMatchObject({ traeger: A, art: "vertretung" });
++    const w2 = welt({ fenster: [fenster(B, MO, MO)] });
++    w2.zuordnungen.find((z) => z.id === "z2").gueltig_bis = "2026-11-29";
++    expect(traegerAm("abrechnung", MO, w2)).toMatchObject({ traeger: D, rang: 2 });
++  });
++  it("refus · un jour ou une fonction illisible : aucun porteur", () => {
++    for (const r of [traegerAm("abrechnung", "31.12.2026", welt()), traegerAm(null, MO, welt()), traegerAm("abrechnung", MO, null)]) {
++      expect(r.traeger).toBeNull();
++    }
++    expect(traegerAm("abrechnung", MO, null)).toMatchObject({ art: "ungedeckt" });
++  });
++});
++
++describe("⑨ les aides : période, « zu vertreten » d'une personne, tuile GF", () => {
++  it("zuVertretenAm : les fonctions que la personne porte comme remplaçante ce jour", () => {
++    const w = welt({ fenster: [fenster(B, MO, FR), fenster(C, MO, MO)] });
++    expect(zuVertretenAm(A, MO, w)).toEqual([{ funktion_id: "abrechnung", datum: MO, rang: 1 }, { funktion_id: "archiv", datum: MO, rang: 1 }]);
++    expect(zuVertretenAm(D, MO, w)).toEqual([{ funktion_id: "verwaltung", datum: MO, rang: 1 }]);
++    // absent lui-même, B ne remplace rien ; présent, il porte le poste vacant
++    expect(zuVertretenAm(B, MO, w)).toEqual([]);
++    expect(zuVertretenAm(B, MO, welt())).toEqual([{ funktion_id: "vakant", datum: MO, rang: 1 }]);
++  });
++  it("vertretungenAm : aussi les fonctions « nicht dran » (zu_vertreten:false), jamais celles dont elle est titulaire", () => {
++    const w = welt({ fenster: [fenster(B, MO, FR)] });
++    expect(vertretungenAm(D, MO, w)).toEqual([
++      { funktion_id: "abrechnung", datum: MO, rang: 2, zu_vertreten: false },
++      { funktion_id: "verwaltung", datum: MO, rang: 1, zu_vertreten: false },
++    ]);
++    expect(vertretungenAm(A, MO, w).map((v) => v.funktion_id)).toEqual(["abrechnung", "archiv"]);
++  });
++  it("zuVertretenZeitraum : jour par jour, triés", () => {
++    const w = welt({ fenster: [fenster(B, DI, MI)], tage: [tag(B, FR, "krank")] });
++    expect(zuVertretenZeitraum(A, MO, SO, w)).toEqual([
++      { funktion_id: "abrechnung", datum: DI, rang: 1 }, { funktion_id: "abrechnung", datum: MI, rang: 1 }, { funktion_id: "abrechnung", datum: FR, rang: 1 },
++    ]);
++  });
++  it("tageVonBis : bornes, période fausse ou trop longue → vide", () => {
++    expect(tageVonBis(MO, MI)).toEqual([MO, DI, MI]);
++    expect(tageVonBis(MI, MO)).toEqual([]);
++    expect(tageVonBis("2026-01-01", "2027-12-31")).toEqual([]);
++    expect(tageVonBis("x", MO)).toEqual([]);
++  });
++  it("ungedecktZeitraum : une ligne par jour ouvré non couvert, konflikt rapporté", () => {
++    const w = welt({ fenster: [fenster(C, MO, DI), fenster(D, MO, MO)] });
++    expect(ungedecktZeitraum(["verwaltung", "abrechnung"], MO, DI, w)).toEqual([{ funktion_id: "verwaltung", datum: MO, konflikt: false }]);
++  });
++});
++
++describe("⑩ NON-FUITE : ce que reçoit un remplaçant (T3 §2.6)", () => {
++  // le titulaire (B) est absent par chacune des sources ; les libellés de statut et les catégories d'absence
++  const LIBELLES = [...STATUS_KEYS, ...STATUS.map((s) => s.label), "Abwesend", "abwesend", "Nicht verfügbar", "Krankmeldung", "Antrag", "kategorie", "quelle", "grund", "motiv"];
++  const w = welt({
++    fenster: [fenster(B, MO, DI, { quelle: "leitung", grund: "GEHEIM" })],
++    tage: [tag(B, MI, "krank"), tag(B, DO, "urlaub"), tag(B, FR, "frei")],
++  });
++  it("zuVertretenAm / zuVertretenZeitraum : SEULEMENT funktion_id, datum, rang", () => {
++    const r = zuVertretenZeitraum(A, MO, FR, w);
++    expect(r).toHaveLength(5);
++    for (const x of r) expect(Object.keys(x).sort()).toEqual(["datum", "funktion_id", "rang"]);
++  });
++  it("aucun libellé de statut d'autrui, aucune catégorie d'absence, aucune source, ni le titulaire, ni la fenêtre", () => {
++    const json = JSON.stringify([zuVertretenZeitraum(A, MO, FR, w), ...[MO, DI, MI, DO, FR].map((d) => vertretungenAm(A, d, w))]);
++    for (const mot of LIBELLES) expect(json, mot).not.toContain(mot);
++    expect(json).not.toContain(B);
++    expect(json).not.toContain("GEHEIM");
++    expect(json).not.toContain(w.fenster[0].id);
++  });
++  it("vertretungenAm : SEULEMENT funktion_id, datum, rang, zu_vertreten", () => {
++    for (const x of vertretungenAm(A, MI, w)) expect(Object.keys(x).sort()).toEqual(["datum", "funktion_id", "rang", "zu_vertreten"]);
++  });
++  it("le motif ne se déduit pas de la forme : krank, urlaub, frei et fenêtre rendent le MÊME objet", () => {
++    const forme = (d) => JSON.stringify(zuVertretenAm(A, d, w).map(({ funktion_id, rang }) => ({ funktion_id, rang })));
++    expect(new Set([MO, MI, DO, FR].map(forme)).size).toBe(1);
++  });
++});
++
++describe("⑪ refus d'écriture : fenêtre, rang, deux titulaires, case geteilt (22023)", () => {
++  const T = VERTRETUNG_TEXTE;
++  it("fenêtre recevable : future, ouverte, de 400 jours pile", () => {
++    expect(fensterPruefen({ von: "2027-03-01", bis: "2027-03-05" })).toBeNull();
++    expect(fensterPruefen({ von: MO, bis: null })).toBeNull();
++    expect(fensterPruefen({ von: "2026-01-01", bis: "2027-02-04" })).toBeNull();
++  });
++  it.each([
++    ["von manquant", { von: null, bis: FR }, T.fensterDatum],
++    ["von illisible", { von: "30.11.2026", bis: FR }, T.fensterDatum],
++    ["bis illisible", { von: MO, bis: "2026-02-30" }, T.fensterDatum],
++    ["bis avant von", { von: FR, bis: MO }, T.fensterReihe],
++    ["plus de 400 jours", { von: "2026-01-01", bis: "2027-02-05" }, T.fensterLang],
++  ])("refus · fenêtre %s → 22023", (_n, f, text) => {
++    expect(fensterPruefen(f)).toEqual({ fehler: text, code: "22023" });
++  });
++  it("refus · chevauchement avec une autre fenêtre de la personne (ouverte comprise) → 22023 ; l'archivée et elle-même ne comptent pas", () => {
++    const andere = [{ id: "f1", profil_id: B, von: MI, bis: DO }, { id: "f2", profil_id: B, von: "2027-01-01", bis: null }, { id: "f3", profil_id: B, von: MO, bis: FR, archiviert: true }];
++    expect(fensterPruefen({ profil_id: B, von: MO, bis: MI }, { andere })).toEqual({ fehler: T.fensterUeberschneidung, code: "22023" });
++    expect(fensterPruefen({ profil_id: B, von: "2027-06-01", bis: "2027-06-02" }, { andere })).toEqual({ fehler: T.fensterUeberschneidung, code: "22023" });
++    expect(fensterPruefen({ profil_id: B, von: MO, bis: DI }, { andere })).toBeNull();
++    expect(fensterPruefen({ id: "f1", profil_id: B, von: MI, bis: FR }, { andere })).toBeNull();
++    expect(fensterPruefen({ profil_id: C, von: MI, bis: DO }, { andere })).toBeNull();
++    expect(fensterPruefen({ profil_id: B, von: MI, bis: DO, archiviert: true }, { andere })).toBeNull();
++  });
++  it.each([["0", 0], ["négatif", -1], [`> ${RANG_MAX}`, RANG_MAX + 1], ["décimal", 1.5], ["texte", "2"]])("refus · rang %s → 22023", (_n, rang) => {
++    expect(zuordnungPruefen(zu(40, E, "abrechnung", "vertretung", { rang }), { zuordnungen: welt().zuordnungen })).toEqual({ fehler: T.rangUngueltig, code: "22023" });
++  });
++  it("refus · un rang sur un titulaire (haupt) → 22023", () => {
++    expect(zuordnungPruefen(zu(40, E, "abrechnung", "haupt", { rang: 1 }), {})).toEqual({ fehler: T.rangNurVertretung, code: "22023" });
++  });
++  it("refus · « Rang schon vergeben » : même rang, même fonction, périodes qui se recouvrent → 22023 ; sans recouvrement : accepté", () => {
++    const { zuordnungen, funktionen } = welt();
++    expect(zuordnungPruefen(zu(40, E, "abrechnung", "vertretung", { rang: 1 }), { zuordnungen, funktionen })).toEqual({ fehler: T.rangVergeben, code: "22023" });
++    expect(zuordnungPruefen(zu(40, E, "abrechnung", "vertretung", { rang: 3 }), { zuordnungen, funktionen })).toBeNull();
++    expect(zuordnungPruefen(zu(40, E, "abrechnung", "vertretung", { rang: 1, gueltig_ab: "2025-01-01", gueltig_bis: "2025-12-31" }), { zuordnungen, funktionen })).toBeNull();
++    expect(zuordnungPruefen(zu(40, E, "verwaltung", "vertretung", { rang: 2 }), { zuordnungen, funktionen })).toBeNull();
++    // sa propre ligne (même id) ne se bat pas contre elle-même
++    expect(zuordnungPruefen(zu(2, A, "abrechnung", "vertretung", { rang: 1 }), { zuordnungen, funktionen, alt: zuordnungen[1] })).toBeNull();
++  });
++  it("refus · deux titulaires qui se recouvrent sur une fonction NON partagée → 22023 ; partagée : accepté", () => {
++    const { zuordnungen, funktionen } = welt();
++    expect(zuordnungPruefen(zu(41, E, "abrechnung", "haupt"), { zuordnungen, funktionen })).toEqual({ fehler: T.zweiHaupt, code: "22023" });
++    expect(zuordnungPruefen(zu(41, E, "disposition", "haupt"), { zuordnungen, funktionen })).toBeNull();
++    expect(zuordnungPruefen(zu(41, E, "abrechnung", "haupt", { gueltig_ab: "2025-01-01", gueltig_bis: "2025-12-31" }), { zuordnungen, funktionen })).toBeNull();
++    expect(zuordnungPruefen(zu(41, E, "abrechnung", "haupt"), { zuordnungen, funktionen, inaktiv: [E] })).toBeNull();
++  });
++  it("clore, archiver ou ne rien élargir n'est JAMAIS refusé (le passé déjà écrit reste tel quel)", () => {
++    const zuordnungen = [zu(1, B, "abrechnung", "haupt"), zu(2, E, "abrechnung", "haupt", { gueltig_ab: "2026-06-01" })];
++    const alt = zuordnungen[1];
++    expect(zuordnungPruefen({ ...alt, gueltig_bis: "2026-06-30" }, { zuordnungen, alt })).toBeNull();
++    expect(zuordnungPruefen({ ...alt, archiviert: true }, { zuordnungen, alt })).toBeNull();
++    expect(zuordnungPruefen({ ...alt, gueltig_ab: "2026-05-01" }, { zuordnungen, alt })).toEqual({ fehler: T.zweiHaupt, code: "22023" });
++  });
++  it("refus · retirer la case « geteilt » tant que deux titulaires se recouvrent → 22023 ; la poser : toujours", () => {
++    const { zuordnungen } = welt();
++    expect(geteiltPruefen("disposition", false, { zuordnungen })).toEqual({ fehler: T.geteiltNoetig, code: "22023" });
++    expect(geteiltPruefen("disposition", true, { zuordnungen })).toBeNull();
++    expect(geteiltPruefen("abrechnung", false, { zuordnungen })).toBeNull();
++    expect(geteiltPruefen("disposition", false, { zuordnungen, inaktiv: [D] })).toBeNull();
++  });
++});
++
++describe("⑫ pureté : aucun lien paie, aucune horloge, aucun React", () => {
++  // le code seul (les commentaires nomment ce qui est interdit)
++  const quelle = fs.readFileSync(path.resolve(process.cwd(), "src/modules/tagesbericht/traegerAm.js"), "utf8")
++    .split("\n").filter((l) => !/^\s*(\/\/|\/\*\*|\*)/.test(l)).join("\n");
++  const importe = [...quelle.matchAll(/^import .* from "([^"]+)";$/gm)].map((m) => m[1]);
++  it("les imports : dates, constantes et logique du module seulement", () => {
++    expect(importe.sort()).toEqual(["../../lib/dates.js", "./konstanten.js", "./logic.js"]);
++    expect(quelle).not.toMatch(/lohn\/|abwesenheit\/|zeitbefund\/|stundenzettel|from "react"/i);
++  });
++  it("aucune horloge : ni Date.now, ni new Date(), ni heuteIso", () => {
++    expect(quelle).not.toMatch(/Date\.now|new Date\(\)|heuteIso/);
++  });
++});
+diff --git a/src/modules/tagesbericht/demo.js b/src/modules/tagesbericht/demo.js
+index c6318bd401..f5c61a3dce 100644
+--- a/src/modules/tagesbericht/demo.js
++++ b/src/modules/tagesbericht/demo.js
+@@ -38,6 +38,16 @@
+ //  montre) ; Anna a un jour à l'heure corrigée (« Verlauf schwärzen ») et un rappel archivé. `datenschutz: false` =
+ //  la clé AUS (42501 « Datenschutz-Funktionen sind ausgeschaltet »).
+ //
++//  D2 (étape D, clé tagesbericht:vertretung — contrat D1 à confirmer, voir repository.js) — `vertretungLesen`,
++//  `vertretungsplan`, `fensterSchreiben`, `kannNicht`, et dans `stammSchreiben` le rang (op zuordnung) et la case
++//  « geteilt » (op funktion) : mêmes formes et mêmes refus que ceux attendus de D1 ; le porteur du jour est celui de
++//  traegerAm.js (la règle unique). La démo montre : Disposition partagée (Anna et David, Q6) ; Anna appelée pour
++//  l'Abrechnung les jours d'absence de Ben (rang 1) ; une fenêtre FUTURE de Carla (Verwaltung → David, rang 1) dont
++//  un jour reste « ungedeckt » (David « Kann nicht vertreten », pas de rang 2) ; une fenêtre future d'Anna.
++//  `vertretung: false` = la clé AUS : les RPC D refusent 42501 « Vertretungs-Funktionen sind ausgeschaltet », et le
++//  référentiel ignore rang et geteilt (Stufe A au bit près). Les lectures d'hier (lesen, team, stammLesen…) ne
++//  changent JAMAIS, clé ou pas : rien de D n'y entre.
++//
+ //  DONNÉES INVENTÉES : trois fonctions, huit tâches en vigueur (+ deux d'historique), quatre
+ //  personnes de démo en activité et une partie. Aucun nom réel, aucune donnée du classeur. Rien n'est écrit au serveur ni sur
+ //  l'appareil : un rechargement de la page repart du magasin d'origine.
+@@ -47,12 +57,14 @@ import { feiertageLand } from "../../lib/feiertageLand.js";
+ import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND, HINWEIS_FASSUNG } from "./konstanten.js";
+ import { sollTage, tagErfasst } from "./logic.js";
+ import { erinnerungText } from "./erinnerung.js";
++import { traegerAm, zuVertretenZeitraum, fensterPruefen, zuordnungPruefen, geteiltPruefen, tageVonBis } from "./traegerAm.js";
+ 
+ // ---- les identifiants de démo (uuid valides, inventés) ----
+ const pid = (n) => `7b000000-0000-4000-8000-00000000a00${n}`;
+ const tid = (n) => `7b000000-0000-4000-8000-0000000000${String(n).padStart(2, "0")}`;
+ const zid = (n) => `7b000000-0000-4000-8000-00000000b0${String(n).padStart(2, "0")}`;
+ const eid = (n) => `7b000000-0000-4000-8000-0000000e${String(n).padStart(4, "0")}`;
++const fid = (n) => `7b000000-0000-4000-8000-0000000f${String(n).padStart(4, "0")}`;
+ 
+ export const DEMO_PROFILE = Object.freeze({ anna: pid(1), ben: pid(2), carla: pid(3), david: pid(4), eva: pid(5) });
+ /** La personne de démo connectée. */
+@@ -106,7 +118,8 @@ const nachTyp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+ // ---- le magasin d'origine ----
+ function anfang(heute) {
+   const funktionen = [
+-    { id: "disposition", name: "Disposition", position: 10, archiviert_am: null },
++    // D2 : la Disposition est PARTAGÉE (Anna et David titulaires en même temps, Q6) — lu par l'étape D seule
++    { id: "disposition", name: "Disposition", position: 10, archiviert_am: null, geteilt: true },
+     { id: "abrechnung", name: "Abrechnung", position: 20, archiviert_am: null },
+     { id: "verwaltung", name: "Verwaltung", position: 30, archiviert_am: null },
+   ];
+@@ -128,12 +141,13 @@ function anfang(heute) {
+   const P = DEMO_PROFILE;
+   const zu = (n, profil_id, funktion_id, art, extra = {}) => ({ id: zid(n), profil_id, funktion_id, art, gueltig_ab: START, gueltig_bis: null, archiviert_am: null, ...extra });
+   const zuordnungen = [
+-    zu(1, P.anna, "disposition", "haupt"), zu(2, P.anna, "abrechnung", "vertretung"),
+-    zu(3, P.ben, "abrechnung", "haupt"), zu(4, P.ben, "disposition", "vertretung"),
++    // D2 : `rang` des remplaçants (lu par l'étape D seule ; jamais rendu par les lectures d'hier)
++    zu(1, P.anna, "disposition", "haupt"), zu(2, P.anna, "abrechnung", "vertretung", { rang: 1 }),
++    zu(3, P.ben, "abrechnung", "haupt"), zu(4, P.ben, "disposition", "vertretung", { rang: 1 }),
+     zu(5, P.carla, "verwaltung", "haupt"),
+-    zu(6, P.david, "disposition", "haupt"), zu(7, P.david, "verwaltung", "vertretung"),
++    zu(6, P.david, "disposition", "haupt"), zu(7, P.david, "verwaltung", "vertretung", { rang: 1 }),
+     // une affectation close (le passé reste visible au référentiel)
+-    zu(8, P.david, "abrechnung", "vertretung", { gueltig_bis: "2026-06-30" }),
++    zu(8, P.david, "abrechnung", "vertretung", { gueltig_bis: "2026-06-30", rang: 2 }),
+     // une personne partie (compte inactif) : son affectation close reste visible
+     zu(9, P.eva, "verwaltung", "haupt", { gueltig_bis: "2026-05-31" }),
+   ];
+@@ -256,6 +270,20 @@ function anfang(heute) {
+         gesendet_am: `${berlinTagPlus(heute, -20)}T09:05:00.000Z`, kanal: "fehlgeschlagen", archiviert_am: `${berlinTagPlus(heute, -20)}T09:05:01.000Z` },
+     ],
+     teamPost: [],
++    // D2 · les fenêtres d'absence (SANS motif) et les « Kann nicht vertreten »
++    fenster: [
++      // Carla, dans 5 à 7 jours ouvrés : la Verwaltung passe à David (rang 1)
++      ...(kuenftig[4] && kuenftig[6] ? [{ id: fid(1), profil_id: P.carla, von: kuenftig[4], bis: kuenftig[6], quelle: "selbst", version: 1,
++        erstellt_von: P.carla, erstellt_am: stempel(heute), archiviert_am: null }] : []),
++      // Anna, dans trois semaines (sa carte « Meine Vertretung ») ; la Disposition reste tenue par David (partagée)
++      { id: fid(2), profil_id: P.anna, von: berlinTagPlus(heute, 21), bis: berlinTagPlus(heute, 25), quelle: "selbst", version: 1,
++        erstellt_von: P.anna, erstellt_am: stempel(heute), archiviert_am: null },
++      // une fenêtre archivée (jamais effacée) : elle ne compte plus
++      { id: fid(3), profil_id: P.ben, von: berlinTagPlus(heute, 30), bis: berlinTagPlus(heute, 31), quelle: "leitung", version: 2,
++        erstellt_von: P.anna, erstellt_am: stempel(heute, -3), archiviert_am: `${berlinTagPlus(heute, -2)}T09:00:00.000Z` },
++    ],
++    // David ne peut pas le 2e jour de la fenêtre de Carla : pas de rang 2 sur la Verwaltung → « ungedeckt »
++    kannNicht: kuenftig[5] ? [{ funktion_id: "verwaltung", datum: kuenftig[5], profil_id: P.david, am: stempel(heute) }] : [],
+   };
+ }
+ 
+@@ -426,7 +454,7 @@ function stammJson(s) {
+ }
+ 
+ /** Une op du référentiel ; `nr` = son rang (1…), pour les messages « Änderung Nr. n ungültig … » du serveur. */
+-function opAnwenden(s, o, jetzt, nr) {
++function opAnwenden(s, o, jetzt, nr, { vertretung = false } = {}) {
+   if (!o || typeof o !== "object" || Array.isArray(o)) refus("Änderung ungültig", "22023");
+   // une valeur mal formée (uuid, date…) ou hors des bornes des tables : le message générique du serveur
+   const ungueltig = () => refus(`Änderung Nr. ${nr} ungültig — Kennung, Datum, Zahl oder Ja/Nein prüfen`, "22023");
+@@ -441,6 +469,11 @@ function opAnwenden(s, o, jetzt, nr) {
+       if (!/^[a-z0-9_]{2,40}$/.test(String(o.id || "")) || name.length < 1 || name.length > 80) refus("Funktion: Kennung (a-z, 0-9, _) und Name nötig", "22023");
+       const alt = s.funktionen.find((f) => f.id === o.id);
+       const neu = { id: o.id, name, position: Number(o.position) || 0 };
++      // D2 (clé tagesbericht:vertretung) : la case « geteilte Funktion » ; absente de l'op = inchangée. Clé AUS : ignorée.
++      if (vertretung && "geteilt" in o) {
++        if (typeof o.geteilt !== "boolean") ungueltig();
++        neu.geteilt = o.geteilt;
++      }
+       if (alt) Object.assign(alt, neu, { archiviert_am: archiv(alt.archiviert_am) });
+       else s.funktionen.push({ ...neu, archiviert_am: archiv(null) });
+       return;
+@@ -472,6 +505,8 @@ function opAnwenden(s, o, jetzt, nr) {
+       }
+       if (bis != null && bis < ab) ungueltig();   // check de la table
+       const neu = { id, profil_id: profil, funktion_id: o.funktion_id, art: o.rolle, gueltig_ab: ab, gueltig_bis: bis };
++      // D2 (clé tagesbericht:vertretung) : le rang ; absent de l'op = inchangé (null pour une ligne neuve). Clé AUS : ignoré.
++      if (vertretung && "rang" in o) neu.rang = o.rang == null ? null : o.rang;
+       if (alt) Object.assign(alt, neu, { archiviert_am: archiv(alt.archiviert_am) });
+       else s.zuordnungen.push({ ...neu, archiviert_am: archiv(null) });
+       return;
+@@ -647,13 +682,128 @@ function schwaerzenAuf(s, ich, leitung, { p_profil = null, p_datum, p_thema_id =
+   return tagJson(g);
+ }
+ 
+-export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true } = {}) {
++// ---- D2 · Vertretung (contrat D1 à confirmer ; la règle du porteur : traegerAm.js) ----
++const VERTRETUNG_AUS = "Vertretungs-Funktionen sind ausgeschaltet";
++const VERTRETUNG_MAX_TAGE = 62;
++const inaktiveProfile = () => DEMO_KONTEN.filter((k) => !k.aktiv).map((k) => k.profil_id);
++/** Le monde de traegerAm, lu sur l'état du magasin. */
++const weltVon = (s) => ({ zuordnungen: s.zuordnungen, fenster: s.fenster, tage: s.tage, kannNicht: s.kannNicht, funktionen: s.funktionen, inaktiv: inaktiveProfile() });
++function vertretungZeitraum(von, bis) {
++  if (!istDatum(von) || !istDatum(bis) || bis < von || tageZwischen(von, bis) > VERTRETUNG_MAX_TAGE) refus("Zeitraum ungültig (höchstens 62 Tage)", "22023");
++}
++const fensterJson = (f, { mitQuelle = false } = {}) => ({
++  id: f.id, profil_id: f.profil_id, von: f.von, bis: f.bis, version: f.version, archiviert: !!f.archiviert_am,
++  ...(mitQuelle ? { quelle: f.quelle } : {}),
++});
++/** Après les ops du référentiel (copie `neu`), sous la clé : rangs uniques, deux haupt seulement si partagée. */
++function vertretungStammPruefen(alt, neu, ops) {
++  const inaktiv = inaktiveProfile();
++  ops.forEach((o, i) => {
++    const nein = (r) => refus(`Änderung Nr. ${i + 1} ungültig — ${r.fehler}`, r.code);
++    if (o && o.art === "zuordnung") {
++      const z = neu.zuordnungen.find((x) => x.id === String(o.id).toLowerCase());
++      const vorher = alt.zuordnungen.find((x) => x.id === (z && z.id)) || null;
++      const r = z && zuordnungPruefen(z, { zuordnungen: neu.zuordnungen, funktionen: neu.funktionen, inaktiv, alt: vorher });
++      if (r) nein(r);
++    }
++    if (o && o.art === "funktion" && o.geteilt === false) {
++      const r = geteiltPruefen(o.id, false, { zuordnungen: neu.zuordnungen, inaktiv });
++      if (r) nein(r);
++    }
++  });
++}
++function vertretungLesenAuf(s, ich, heute, von, bis) {
++  vertretungZeitraum(von, bis);
++  const welt = weltVon(s);
++  // comme vertretung_aktiv (relecture TB.2) : jamais la carte annuelle des absences — [heute − 7 ; heute + 90]
++  const a = von > berlinTagPlus(heute, -7) ? von : berlinTagPlus(heute, -7);
++  const b = bis < berlinTagPlus(heute, 90) ? bis : berlinTagPlus(heute, 90);
++  const meineHaupt = new Set(s.zuordnungen.filter((z) => z.profil_id === ich && z.art === "haupt" && !z.archiviert_am && ueberlappt(z, von, bis)).map((z) => z.funktion_id));
++  return {
++    von, bis,
++    fenster: s.fenster.filter((f) => f.profil_id === ich && !f.archiviert_am && f.von <= bis && (f.bis == null || f.bis >= von))
++      .sort((x, y) => nachTyp(x.von, y.von)).map((f) => fensterJson(f)),
++    zu_vertreten: a <= b ? zuVertretenZeitraum(ich, a, b, welt) : [],
++    kann_nicht: s.kannNicht.filter((k) => k.profil_id === ich && k.datum >= von && k.datum <= bis)
++      .sort((x, y) => nachTyp(x.datum, y.datum) || nachTyp(x.funktion_id, y.funktion_id)).map((k) => ({ funktion_id: k.funktion_id, datum: k.datum })),
++    vertreter: s.zuordnungen.filter((z) => meineHaupt.has(z.funktion_id) && z.art === "vertretung" && z.profil_id !== ich && !z.archiviert_am && ueberlappt(z, von, bis))
++      .sort((x, y) => nachTyp(x.funktion_id, y.funktion_id) || (x.rang ?? 99) - (y.rang ?? 99) || nachTyp(x.profil_id, y.profil_id))
++      .map((z) => ({ funktion_id: z.funktion_id, profil_id: z.profil_id, rang: z.rang ?? null })),
++  };
++}
++function planAuf(s, von, bis) {
++  vertretungZeitraum(von, bis);
++  const welt = weltVon(s);
++  const funktionen = s.funktionen.filter((f) => !f.archiviert_am || berlinTag(f.archiviert_am) >= von)
++    .sort((a, b) => a.position - b.position || nachTyp(a.id, b.id));
++  const tage = [];
++  for (const datum of tageVonBis(von, bis)) {
++    for (const f of funktionen) {
++      const r = traegerAm(f.id, datum, welt);
++      if (r.inKraft) tage.push({ funktion_id: f.id, datum, traeger: r.traeger, art: r.art, rang: r.rang, werktag: r.werktag, konflikt: r.konflikt });
++    }
++  }
++  return {
++    von, bis,
++    funktionen: funktionen.map((f) => ({ id: f.id, name: f.name, position: f.position, geteilt: f.geteilt === true })),
++    tage,
++    fenster: s.fenster.filter((f) => !f.archiviert_am && f.von <= bis && (f.bis == null || f.bis >= von))
++      .sort((x, y) => nachTyp(x.von, y.von) || nachTyp(x.profil_id, y.profil_id)).map((f) => fensterJson(f, { mitQuelle: true })),
++    raenge: s.zuordnungen.filter((z) => z.art === "vertretung" && !z.archiviert_am && ueberlappt(z, von, bis))
++      .sort((x, y) => nachTyp(x.funktion_id, y.funktion_id) || (x.rang ?? 99) - (y.rang ?? 99) || nachTyp(x.profil_id, y.profil_id))
++      .map((z) => ({ zuordnung_id: z.id, funktion_id: z.funktion_id, profil_id: z.profil_id, rang: z.rang ?? null, gueltig_ab: z.gueltig_ab, gueltig_bis: z.gueltig_bis })),
++    kann_nicht: s.kannNicht.filter((k) => k.datum >= von && k.datum <= bis)
++      .sort((x, y) => nachTyp(x.datum, y.datum) || nachTyp(x.funktion_id, y.funktion_id)).map((k) => ({ funktion_id: k.funktion_id, datum: k.datum, profil_id: k.profil_id })),
++  };
++}
++function fensterSchreibenAuf(s, ich, leitung, { fenster, version = null } = {}) {
++  // l'ordre des refus attendu de tagesbericht_fenster_schreiben (contrat D1 à confirmer)
++  if (!fenster || typeof fenster !== "object" || Array.isArray(fenster)) refus("Eingabe ungültig — keine Abwesenheit", "22023");
++  if (fenster.id != null && !UUID_RE.test(String(fenster.id))) refus("Eingabe ungültig — keine Abwesenheit", "22023");
++  const profil = fenster.profil_id || ich;
++  if (profil !== ich && !leitung) refus("Keine Berechtigung — nur die eigene Abwesenheit", "42501");
++  const id = fenster.id == null ? null : String(fenster.id).toLowerCase();
++  const alt = id ? s.fenster.find((f) => f.id === id) || null : null;
++  if (alt && alt.profil_id !== profil) refus("Eingabe ungültig — eine Abwesenheit wechselt nie die Person", "22023");
++  if (alt && alt.archiviert_am) refus("Abwesenheit ist archiviert", "22023");
++  const archiv = fenster.archiviert === true;
++  const neu = { id: id || fid(s.fenster.length + 1), profil_id: profil, von: fenster.von ?? null, bis: fenster.bis ?? null, archiviert: archiv };
++  const f = fensterPruefen(neu, { andere: s.fenster.filter((x) => x.profil_id === profil) });
++  if (f) refus(f.fehler, f.code);
++  if (!archiv && !aktivesKonto(profil)) refus("Person unbekannt oder kein aktives Büro-Konto", "22023");
++  // rejeu identique : rien ne bouge, la fenêtre est rendue — sans 40001
++  if (alt && alt.von === neu.von && alt.bis === neu.bis && !archiv) return fensterJson(alt);
++  const v = version == null ? null : Number(version);
++  if (!alt ? (v || 0) !== 0 : v !== alt.version) refus(KONFLIKT, "40001");
++  const jetzt = new Date().toISOString();
++  if (alt) {
++    Object.assign(alt, { von: neu.von, bis: neu.bis, version: alt.version + 1, archiviert_am: archiv ? jetzt : null });
++    return fensterJson(alt);
++  }
++  const zeile = { id: neu.id, profil_id: profil, von: neu.von, bis: neu.bis, quelle: profil === ich ? "selbst" : "leitung", version: 1,
++    erstellt_von: ich, erstellt_am: jetzt, archiviert_am: archiv ? jetzt : null };
++  s.fenster.push(zeile);
++  return fensterJson(zeile);
++}
++function kannNichtAuf(s, ich, heute, { funktion_id, datum } = {}) {
++  if (!istDatum(datum) || datum < heute || datum > berlinTagPlus(heute, VORAUS_TAGE)) refus("Datum ungültig — heute oder später (höchstens 90 Tage im Voraus)", "22023");
++  if (!s.funktionen.some((f) => f.id === funktion_id)) refus("Funktion unbekannt", "22023");
++  const antwort = { funktion_id, datum, kann_nicht: true };
++  if (s.kannNicht.some((k) => k.profil_id === ich && k.funktion_id === funktion_id && k.datum === datum)) return antwort;
++  const r = traegerAm(funktion_id, datum, weltVon(s));
++  if (r.art !== "vertretung" || r.traeger !== ich) refus("Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht", "42501");
++  s.kannNicht.push({ funktion_id, datum, profil_id: ich, am: new Date().toISOString() });
++  return antwort;
++}
++
++export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true, vertretung = true } = {}) {
+   const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
+   let s = anfang(heuteJetzt());
+   const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
+   const nurLeitung = () => { if (!leitung) refus("Keine Berechtigung", "42501"); };
+   const nurStand = () => { if (!leitung && !qm) refus(STAND_NUR, "42501"); };
+   const nurDatenschutz = () => { if (!datenschutz) refus(DATENSCHUTZ_AUS, "42501"); };
++  const nurVertretung = () => { if (!vertretung) refus(VERTRETUNG_AUS, "42501"); };
+   return Object.freeze({
+     ich,
+     lesen: ({ profil = null, von, bis } = {}) => tor(() => {
+@@ -670,7 +820,8 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
+       if (!Array.isArray(ops) || ops.length === 0 || ops.length > 500) refus("Eingabe ungültig — 1 bis 500 Änderungen", "22023");
+       const neu = kopie(s);
+       const jetzt = new Date().toISOString();
+-      ops.forEach((o, i) => opAnwenden(neu, o, jetzt, i + 1));
++      ops.forEach((o, i) => opAnwenden(neu, o, jetzt, i + 1, { vertretung }));
++      if (vertretung) vertretungStammPruefen(s, neu, ops);
+       s = neu;
+       return { angewendet: ops.length };
+     }),
+@@ -695,6 +846,14 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
+     auskunft: (jahr = null) => tor(() => { nurDatenschutz(); return auskunftAuf(s, ich, heuteJetzt(), jahr); }),
+     /** A+2 · Schwärzen : soi, ou un autre profil pour la leitung seule. */
+     schwaerzen: (args = {}) => tor(() => { nurDatenschutz(); return schwaerzenAuf(s, ich, leitung, args); }),
++    /** D2 · ma Vertretung (soi) : jours « zu vertreten », mes fenêtres, mes « Kann nicht », qui remplace mes fonctions. */
++    vertretungLesen: ({ von, bis } = {}) => tor(() => { nurVertretung(); return vertretungLesenAuf(s, ich, heuteJetzt(), von, bis); }),
++    /** D2 · le Vertretungsplan (leitung). */
++    vertretungsplan: ({ von, bis } = {}) => tor(() => { nurVertretung(); nurLeitung(); return planAuf(s, von, bis); }),
++    /** D2 · une fenêtre d'absence (soi ; la leitung pour quiconque), sans motif, future permise. */
++    fensterSchreiben: (args = {}) => tor(() => { nurVertretung(); return fensterSchreibenAuf(s, ich, leitung, args); }),
++    /** D2 · « Kann nicht vertreten » (le remplaçant appelé, sans motif). */
++    kannNicht: (args = {}) => tor(() => { nurVertretung(); return kannNichtAuf(s, ich, heuteJetzt(), args); }),
+     /** Bancs : l'état brut (copie). */
+     _stand: () => kopie(s),
+   });
+diff --git a/src/modules/tagesbericht/hooks.js b/src/modules/tagesbericht/hooks.js
+index 249859ccd5..090c68d805 100644
+--- a/src/modules/tagesbericht/hooks.js
++++ b/src/modules/tagesbericht/hooks.js
+@@ -24,6 +24,15 @@
+ //    useLernen(von, bis, { an })  → { quellen, entscheide, laedt, fehler, neuLaden, annehmen(args), ablehnen(args), laeuft }   (G3)
+ //      `an` faux (clé tagesbericht:lernen AUS) : AUCUNE requête. Les deux gestes ne lèvent jamais ; après un accepté,
+ //      les décisions, le référentiel et les sources sont relus (la tâche neuve apparaît au Stamm).
++//  D2 (étape D, clé tagesbericht:vertretung — contrat D1 à confirmer, voir repository.js) :
++//    useVertretung(von, bis, { an })      → { vertretung, laedt, fehler, neuLaden }        (soi)
++//    useVertretungsplan(von, bis, { an }) → { plan, laedt, fehler, neuLaden }              (leitung)
++//    useFensterSchreiben()  → { schreiben({ fenster, version }), laeuft, fehler }
++//    useKannNicht()         → { kannNicht({ funktion_id, datum }), laeuft, fehler }
++//    useRang()              → { rangSetzen(zuordnung, rang), geteiltSetzen(funktion, geteilt), laeuft, fehler }
++//      `an` faux (tagesberichtVertretungAn() faux) : AUCUNE requête, une clé de cache à part. Les écritures ne lèvent
++//      jamais (la donnée ou { fehler, code }) ; après un accepté ET après un 40001, la Vertretung, le plan et le
++//      rapport sont relus (un rang ou la case « geteilt » : tout le module) ; un 22023/42501 ne relit rien.
+ //
+ //  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.
+ //  `speichern` et `schreiben` ne lèvent jamais : ils rendent la donnée du serveur, ou `{ fehler, code }`.
+@@ -36,7 +45,7 @@
+ import { useCallback } from "react";
+ import { useMutation, useQuery } from "@tanstack/react-query";
+ import { queryClient } from "../../data/queryClient.js";
+-import { tagesberichtRepository, lernenRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
++import { tagesberichtRepository, lernenRepository, vertretungRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
+ 
+ /** La racine de toutes les clés du module. */
+ export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
+@@ -48,6 +57,9 @@ export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
+ export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
+ export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
+ export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
++/** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période. */
++export const vertretungSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretung", von || "", bis || ""] : ["tagesbericht", "vertretung", "aus"]);
++export const vertretungsplanSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretungsplan", von || "", bis || ""] : ["tagesbericht", "vertretungsplan", "aus"]);
+ 
+ /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
+ function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
+@@ -249,3 +261,71 @@ export function useLernen(von, bis, { an = true } = {}) {
+     annehmen, ablehnen, laeuft: mAn.isPending || mAb.isPending,
+   };
+ }
++
++// ---- D2 · Vertretung (clé tagesbericht:vertretung) ----
++
++/** Relire ce que l'étape D montre : ma Vertretung, le plan, et le rapport (le serveur y calcule vertretung_aktiv). */
++export function vertretungNeuLaden(client = queryClient) {
++  return Promise.all([
++    client.invalidateQueries({ queryKey: ["tagesbericht", "vertretung"] }),
++    client.invalidateQueries({ queryKey: ["tagesbericht", "vertretungsplan"] }),
++    client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
++  ]).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
++}
++
++/** Mes jours « zu vertreten », mes fenêtres, mes « Kann nicht » (soi). `an` faux : rien n'est demandé. */
++export function useVertretung(von, bis, { an = true } = {}) {
++  const q = useQuery({
++    queryKey: vertretungSchluessel(von, bis, !!an),
++    queryFn: lesenOderWerfen(() => vertretungRepository.lesen({ von, bis })),
++    enabled: !!an && !!von && !!bis,
++    retry: nochmal,
++  }, queryClient);
++  return { vertretung: q.data || null, ...leseErgebnis(q) };
++}
++
++/** Le Vertretungsplan (leitung). `an` faux : rien n'est demandé. */
++export function useVertretungsplan(von, bis, { an = true } = {}) {
++  const q = useQuery({
++    queryKey: vertretungsplanSchluessel(von, bis, !!an),
++    queryFn: lesenOderWerfen(() => vertretungRepository.planLesen({ von, bis })),
++    enabled: !!an && !!von && !!bis,
++    retry: nochmal,
++  }, queryClient);
++  return { plan: q.data || null, ...leseErgebnis(q) };
++}
++
++/** Une écriture de l'étape D : relit après un accepté et après un 40001 ; ne lève jamais. */
++function useVertretungSchreiben(fn, neu = () => vertretungNeuLaden()) {
++  const m = useMutation({
++    mutationFn: (args) => lesenOderWerfen(() => fn(args))(),
++    onSuccess: neu,
++    onError: (e) => (e && e.code === KONFLIKT_CODE ? neu() : undefined),
++  }, queryClient);
++  const { mutateAsync } = m;
++  const los = useCallback((args) => mutateAsync(args).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
++  return { los, laeuft: m.isPending, fehler: fehlerVon(m.error) };
++}
++
++/** « Ich bin abwesend » (ou la leitung pour quiconque) : poser, déplacer, archiver une fenêtre. */
++export function useFensterSchreiben() {
++  const { los, laeuft, fehler } = useVertretungSchreiben((args) => vertretungRepository.fensterSchreiben(args || {}));
++  return { schreiben: los, laeuft, fehler };
++}
++
++/** « Kann nicht vertreten » (sans motif). */
++export function useKannNicht() {
++  const { los, laeuft, fehler } = useVertretungSchreiben((args) => vertretungRepository.kannNicht(args || {}));
++  return { kannNicht: los, laeuft, fehler };
++}
++
++/** Le rang d'un remplaçant, la case « geteilte Funktion » (référentiel, leitung) : tout le module est relu. */
++export function useRang() {
++  const alles = () => tagesberichtNeuLaden({ alles: true });
++  const r = useVertretungSchreiben(({ zuordnung, rang } = {}) => vertretungRepository.rangSetzen(zuordnung, rang), alles);
++  const g = useVertretungSchreiben(({ funktion, geteilt } = {}) => vertretungRepository.geteiltSetzen(funktion, geteilt), alles);
++  const rangLos = r.los, geteiltLos = g.los;
++  const rangSetzen = useCallback((zuordnung, rang) => rangLos({ zuordnung, rang }), [rangLos]);
++  const geteiltSetzen = useCallback((funktion, geteilt) => geteiltLos({ funktion, geteilt }), [geteiltLos]);
++  return { rangSetzen, geteiltSetzen, laeuft: r.laeuft || g.laeuft, fehler: r.fehler || g.fehler };
++}
+diff --git a/src/modules/tagesbericht/repository.js b/src/modules/tagesbericht/repository.js
+index 3250e5d889..df3b9965bc 100644
+--- a/src/modules/tagesbericht/repository.js
++++ b/src/modules/tagesbericht/repository.js
+@@ -47,6 +47,27 @@
+ //      tout ; les profil_id ne servent qu'au calcul pur de lernen.js et n'en sortent jamais) ;
+ //    · lesen() → { darf_entscheiden, entscheide } ; annehmen({ funktion_id, schluessel, titel, gueltig_ab }) ;
+ //      ablehnen({ funktion_id, schluessel, grund }) — la GF seule décide (42501 sinon, Teamleiter compris).
++//  D2 (étape D « fonctions vivantes », clés tagesbericht:modul ET tagesbericht:vertretung ; l'une absente = 42501
++//  « Vertretungs-Funktionen sind ausgeschaltet ») — CONTRAT D1 À CONFIRMER : le serveur (D1, migration
++//  20261125200000) publie le sien dans docs/tagesbericht/VERTRAG-STUFE-A.md §D ; d'ici là, noms et formes sont ceux
++//  de l'axe T3 §4, chacun isolé dans UNE fonction d'adaptation ci-dessous (`vertretungRpc`), et la démo rend les
++//  mêmes formes et les mêmes refus (42501, 22023, 40001). Ce qui change à la confirmation : ces adaptateurs seuls.
++//    · vertretungLesen({ von, bis })  → Vertretung (soi ; ≤ 62 jours) :
++//        { von, bis, fenster:[Fenster], zu_vertreten:[{ funktion_id, datum, rang }], kann_nicht:[{ funktion_id, datum }],
++//          vertreter:[{ funktion_id, profil_id, rang }] }   // vertreter : qui remplace MES fonctions de titulaire
++//        NON-FUITE (T3 §2.6) : jamais un statut, une `quelle`, la fenêtre ni l'identité d'un titulaire ;
++//    · vertretungsplanLesen({ von, bis }) → Vertretungsplan (leitung ; ≤ 62 jours) :
++//        { von, bis, funktionen:[{ id, name, position, geteilt }], tage:[{ funktion_id, datum, traeger, art, rang,
++//          werktag, konflikt }], fenster:[Fenster & { profil_id, quelle }], raenge:[{ zuordnung_id, funktion_id,
++//          profil_id, rang, gueltig_ab, gueltig_bis }], kann_nicht:[{ funktion_id, datum, profil_id }] } ;
++//    · fensterSchreiben({ fenster:{ id, profil_id, von, bis, archiviert }, version }) → Fenster
++//        { id, profil_id, von, bis|null, version, archiviert } — soi (profil null) ; un autre : la leitung seule (42501) ;
++//        sans motif, future permise ; 22023 (dates, > 400 jours, chevauchement), 40001 (version) ;
++//    · kannNicht({ funktion_id, datum }) → { funktion_id, datum, kann_nicht:true } — le remplaçant appelé ce jour
++//        seulement (42501), aujourd'hui ou plus tard (22023) ; sans motif ; rejeu = la même réponse ;
++//    · rangSetzen(zuordnung, rang) / geteiltSetzen(funktion, geteilt) : une op de tagesbericht_stamm_schreiben
++//        (T3 §4 : op « zuordnung » + rang, op « funktion » + geteilt) bâtie sur la ligne du Stamm, tout le reste
++//        inchangé → { angewendet: 1 } ; 22023 « Rang schon vergeben », « Zwei Hauptverantwortliche … ».
+ // ============================================================
+ import { DEMO } from "../../lib/storage.js";
+ import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
+@@ -318,6 +339,82 @@ export const lernenRepository = Object.freeze({
+   },
+ });
+ 
++// ---- D2 · Vertretung (contrat D1 à confirmer) ----
++const VERTRETUNG_NICHT = "Vertretung konnte nicht geladen werden.";
++const PLAN_NICHT = "Vertretungsplan konnte nicht geladen werden.";
++
++/** Les RPC de l'étape D, telles que l'axe T3 les nomme (contrat D1 à confirmer). Le banc les compare à la
++ *  migration de D1 (20261125200000) dès qu'elle est dans l'arbre. */
++export const VERTRETUNG_RPC = Object.freeze(["tagesbericht_fenster_schreiben", "tagesbericht_kann_nicht", "tagesbericht_vertretung_lesen", "tagesbericht_vertretungsplan"]);
++
++const datumOderNull = (v) => (v == null || String(v).trim() === "" ? null : String(v).trim().slice(0, 10));
++const zahlOderNull = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
++
++/** La fenêtre envoyée : seulement les champs du contrat — AUCUN motif (un champ glissé n'est jamais transmis). */
++export function fensterNutzlast(fenster) {
++  const f = fenster && typeof fenster === "object" ? fenster : {};
++  return { id: f.id || null, profil_id: f.profil_id || null, von: datumOderNull(f.von), bis: datumOderNull(f.bis), archiviert: f.archiviert === true };
++}
++
++/** L'op du référentiel qui pose le rang d'une affectation `vertretung` : la ligne du Stamm telle quelle, + rang.
++ *  (contrat D1 à confirmer : T3 §4, op « zuordnung » + rang ; rang null = sans rang) */
++export function rangOp(zuordnung, rang) {
++  const z = zuordnung && typeof zuordnung === "object" ? zuordnung : {};
++  return { art: "zuordnung", id: z.id, profil_id: z.profil_id, funktion_id: z.funktion_id, rolle: z.rolle ?? z.art,
++    gueltig_ab: z.gueltig_ab, gueltig_bis: datumOderNull(z.gueltig_bis), archiviert: z.archiviert === true, rang: zahlOderNull(rang) };
++}
++
++/** L'op du référentiel qui pose la case « geteilte Funktion » (Q6) : la ligne du Stamm telle quelle, + geteilt.
++ *  (contrat D1 à confirmer : T3 §4 / concept §0 Q6, op « funktion » + geteilt) */
++export function geteiltOp(funktion, geteilt) {
++  const f = funktion && typeof funktion === "object" ? funktion : {};
++  return { art: "funktion", id: f.id, name: f.name, position: f.position ?? 0, archiviert: f.archiviert === true, geteilt: geteilt === true };
++}
++
++/** LES ADAPTATEURS : un par RPC de D1, le seul endroit où son nom et ses paramètres sont écrits (contrat D1 à confirmer).
++ *  Les noms restent EN LITTÉRAL (relevés de la maison). */
++const vertretungRpc = Object.freeze({
++  lesen: (supabase, { von, bis }) => supabase.rpc("tagesbericht_vertretung_lesen", { p_von: von ?? null, p_bis: bis ?? null }),
++  plan: (supabase, { von, bis }) => supabase.rpc("tagesbericht_vertretungsplan", { p_von: von ?? null, p_bis: bis ?? null }),
++  fenster: (supabase, { p_fenster, p_version }) => supabase.rpc("tagesbericht_fenster_schreiben", { p_fenster, p_version }),
++  kannNicht: (supabase, { p_funktion_id, p_datum }) => supabase.rpc("tagesbericht_kann_nicht", { p_funktion_id, p_datum }),
++});
++
++/** D2 · la porte de l'étape D. Mêmes règles que le reste de la porte : la forme du serveur, ou `{ fehler, code }`. */
++export const vertretungRepository = Object.freeze({
++  /** Mes jours « Funktion zu vertreten », mes fenêtres, mes « Kann nicht », qui remplace mes fonctions. → Vertretung */
++  lesen({ von, bis } = {}) {
++    if (demoAktiv()) return demo(() => demoTagesbericht().vertretungLesen({ von, bis }));
++    return aufruf(VERTRETUNG_NICHT, (supabase) => vertretungRpc.lesen(supabase, { von, bis }));
++  },
++  /** Le Vertretungsplan de la leitung : porteur de chaque fonction chaque jour, fenêtres, rangs. → Vertretungsplan */
++  planLesen({ von, bis } = {}) {
++    if (demoAktiv()) return demo(() => demoTagesbericht().vertretungsplan({ von, bis }));
++    return aufruf(PLAN_NICHT, (supabase) => vertretungRpc.plan(supabase, { von, bis }));
++  },
++  /** Poser, déplacer ou archiver une fenêtre d'absence (« Ich bin abwesend » ; la leitung pour quiconque). → Fenster */
++  fensterSchreiben({ fenster, version = null } = {}) {
++    const p_fenster = fensterNutzlast(fenster);
++    const p_version = zahlOderNull(version);
++    if (demoAktiv()) return demo(() => demoTagesbericht().fensterSchreiben({ fenster: p_fenster, version: p_version }), { schreibt: true });
++    return aufruf(GESPEICHERT_NICHT, (supabase) => vertretungRpc.fenster(supabase, { p_fenster, p_version }));
++  },
++  /** « Kann nicht vertreten » : la fonction passe au rang suivant ce jour-là, sans motif. → { funktion_id, datum, kann_nicht } */
++  kannNicht({ funktion_id, datum } = {}) {
++    const args = { p_funktion_id: funktion_id == null || funktion_id === "" ? null : String(funktion_id), p_datum: datumOderNull(datum) };
++    if (demoAktiv()) return demo(() => demoTagesbericht().kannNicht({ funktion_id: args.p_funktion_id, datum: args.p_datum }), { schreibt: true });
++    return aufruf(GESPEICHERT_NICHT, (supabase) => vertretungRpc.kannNicht(supabase, args));
++  },
++  /** Le rang (1, 2, 3… ; null = sans rang) d'une affectation `vertretung` du Stamm. → { angewendet: 1 } */
++  rangSetzen(zuordnung, rang) {
++    return tagesberichtRepository.stammSchreiben([rangOp(zuordnung, rang)]);
++  },
++  /** La case « geteilte Funktion » (deux titulaires en même temps, Q6). → { angewendet: 1 } */
++  geteiltSetzen(funktion, geteilt) {
++    return tagesberichtRepository.stammSchreiben([geteiltOp(funktion, geteilt)]);
++  },
++});
++
+ // ---- A+2 · Datenschutz ----
+ const HINWEIS_NICHT = "Datenschutzhinweis konnte nicht geladen werden.";
+ const AUSKUNFT_NICHT = "Meine Daten konnten nicht geladen werden.";
+diff --git a/src/modules/tagesbericht/schalter.js b/src/modules/tagesbericht/schalter.js
+index fdcda36a66..aa5f8acd74 100644
+--- a/src/modules/tagesbericht/schalter.js
++++ b/src/modules/tagesbericht/schalter.js
+@@ -33,6 +33,10 @@
+ //  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
+ //  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; la GF seule décide, jugé par le serveur). Aucun droit
+ //  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
++//  D2 (étape D « fonctions vivantes », concept v7 §4 D, axe T3) — clé propre `tagesbericht:vertretung`, EN PLUS de
++//  la clé du module : fenêtre d'absence, rangs des remplaçants, « Kann nicht vertreten », Vertretungsplan. Aucun
++//  droit neuf, aucune vue neuve, aucun menu, aucune repeinte de la coque : tant que `tagesberichtVertretungAn()` est
++//  faux, rien ne change (aucune requête D, les écrans d'hier tels quels). Les écrans viennent en D3.
+ // ============================================================
+ import { useSyncExternalStore } from "react";
+ import { schalterAn } from "../../lib/schalterKarte.js";
+@@ -93,6 +97,15 @@ export function tagesberichtLernenAn() {
+   try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
+ }
+ 
++/** D2 : la clé propre de l'étape D (fiche docs/schalter/tagesbericht-vertretung.md, posée avec D1). */
++export const VERTRETUNG_SCHALTER = "tagesbericht:vertretung";
++
++/** D2 : fenêtre d'absence, rangs, « Kann nicht vertreten » et Vertretungsplan sont-ils allumés ? Il faut les DEUX clés
++ *  (`tagesbericht:modul` ET `tagesbericht:vertretung`) ; sans carte, carte illisible ou lecteur en panne : faux. */
++export function tagesberichtVertretungAn() {
++  try { return tagesberichtAn() && schalterAn(VERTRETUNG_SCHALTER) === true; } catch { return false; }
++}
++
+ /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */
+ export function darfTagesberichtStand(drole) {
+   try {
+diff --git a/src/modules/tagesbericht/traegerAm.js b/src/modules/tagesbericht/traegerAm.js
+new file mode 100644
+index 0000000000..4069d97945
+--- /dev/null
++++ b/src/modules/tagesbericht/traegerAm.js
+@@ -0,0 +1,319 @@
++// ============================================================
++//  TAGESBERICHT · D2 — QUI PORTE LA FONCTION CE JOUR-LÀ (étape D « fonctions vivantes », clé
++//  `tagesbericht:vertretung` ; concept v7 §4 D, axe T3 §2.1–2.2, §2.5, §2.6).
++//
++//  LOGIQUE PURE : aucune dépendance à React, au réseau, au magasin ni à l'horloge (« heute » n'est jamais
++//  lu ici). Une règle, une fois : la jumelle du serveur (tagesbericht_traeger de D1), lue aussi par la démo
++//  et, plus tard, par C (réserve), B (dialogue) et G (chaînes) — « D fournit traegerAm à C, B, G ».
++//  PAIE : aucun lien (P6 = NON). Ce fichier n'importe ni lohn/, ni abwesenheit/, ni zeitbefund/, ni le
++//  Stundenzettel : un titulaire est « absent » par SA fenêtre (D1) ou par SON statut du jour, jamais par le
++//  module Abwesenheit (D6 supprimé).
++//
++//  LE MONDE (`welt`) — tout est facultatif, une liste absente vaut vide :
++//    · zuordnungen : [{ id, profil_id, funktion_id, art|rolle:"haupt"|"vertretung", gueltig_ab, gueltig_bis|null,
++//                       rang?:int≥1|null, archiviert?:bool, archiviert_am?:iso }]   (forme Stamm, ou op)
++//    · fenster     : [{ id, profil_id, von, bis|null, archiviert?:bool, archiviert_am?:iso }]   (bis null = offen)
++//    · tage        : [{ profil_id, datum, status }]   seuls urlaub/krank/frei (STATUS_OHNE_BERICHT) rendent absent
++//    · raenge      : [{ zuordnung_id?, funktion_id, profil_id, rang }]   le rang quand la zuordnung n'en porte pas
++//    · kannNicht   : [{ funktion_id, datum, profil_id }]   « Kann nicht vertreten » (sans motif)
++//    · funktionen  : [{ id, geteilt?:bool, archiviert_am?:iso, archiviert?:bool }]   (Q6 : geteilte Funktion ; N4)
++//    · inaktiv     : Set|[profil_id]   comptes inactifs (T3 §2.5 : un titulaire parti compte comme absent)
++//
++//  LES RÈGLES (T3 §2.2, concept §0 Q6, contrat N4) :
++//    ① un titulaire est absent ce jour : fenêtre non archivée qui couvre le jour, OU statut du jour
++//       urlaub/krank/frei, OU compte inactif. Rien d'autre (aucune absence du module Abwesenheit) ;
++//    ② un `haupt` présent porte la fonction ; aucun remplaçant n'est appelé ;
++//    ③ fonction partagée (`geteilt`) : elle n'est « zu vertreten » que si TOUS ses `haupt` sont absents ;
++//       SANS la case, deux `haupt` (actifs) en vigueur le même jour = `konflikt` → « ungedeckt » (la GF corrige :
++//       le serveur refuse d'ailleurs l'écriture, `zuordnungPruefen`) ;
++//    ④ sinon, le remplaçant en vigueur de plus petit rang (1, 2, 3…), lui-même présent et actif, qui n'a pas dit
++//       « Kann nicht vertreten » ce jour-là pour cette fonction ; les remplaçants sans rang viennent après les
++//       rangés (gueltig_ab, puis profil_id) ;
++//    ⑤ personne → « ungedeckt » : un seul porteur effectif par jour, ou aucun ;
++//    ⑥ week-end et fériés RP : aucun remplaçant n'est appelé et rien n'est « ungedeckt » à signaler —
++//       le porteur est le `haupt` en vigueur (présent ou non), `werktag:false` ;
++//    ⑦ fonction archivée (N4) : ses affectations valent jusqu'au jour de Berlin de l'archivage inclus ; après,
++//       `inKraft:false` (ni porteur, ni tuile « ungedeckt »).
++//
++//  EXPORTS
++//  · traegerAm(funktionId, datum, welt) → { traeger:profilId|null, art:"haupt"|"vertretung"|"ungedeckt",
++//      rang:int|null, geteilt:bool, werktag:bool, inKraft:bool, konflikt:bool }        (leitung, démo, serveur)
++//  · traegerZeitraum(funktionId, von, bis, welt) → [{ datum, ...traegerAm }]           (≤ ZEITRAUM_MAX_TAGE)
++//  · zuMelden(r) → bool : la tuile GF « ungedeckt » (jour ouvré, fonction en vigueur)
++//  · ungedecktZeitraum(funktionIds, von, bis, welt) → [{ funktion_id, datum, konflikt }]
++//  · abwesendAm(profilId, datum, welt) → bool                                           (jamais POURQUOI)
++//  · vertretungenAm(profilId, datum, welt) → [{ funktion_id, datum, rang, zu_vertreten }]   (pour le remplaçant)
++//  · zuVertretenAm(profilId, datum, welt) → [{ funktion_id, datum, rang }]                  (pour le remplaçant)
++//  · zuVertretenZeitraum(profilId, von, bis, welt) → idem sur une période
++//      NON-FUITE (T3 §2.6) : ces trois-là ne rendent QUE funktion_id, datum, rang (et zu_vertreten) — jamais un
++//      statut, une source, une fenêtre, ni l'identité du titulaire.
++//  · werktagRP(datum) → bool : lundi–vendredi hors fériés RP
++//  · rangVon(zuordnung, raenge) → int|null
++//  · fensterPruefen(fenster, { andere }) → null | { fehler, code }   (22023, messages du serveur, contrat D1)
++//  · zuordnungPruefen(neu, { zuordnungen, funktionen, alt }) → null | { fehler, code }   (rang, deux haupt)
++//  · geteiltPruefen(funktionId, geteilt, { zuordnungen, inaktiv }) → null | { fehler, code }
++// ============================================================
++import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
++import { STATUS_OHNE_BERICHT, ZEITRAUM_MAX_TAGE } from "./konstanten.js";
++import { tagIso, feiertageRP, istWochenende } from "./logic.js";
++
++export const TRAEGER_ARTEN = Object.freeze(["haupt", "vertretung", "ungedeckt"]);
++/** Une fenêtre d'absence : au plus 400 jours (T3 §2.1). */
++export const FENSTER_MAX_TAGE = 400;
++/** Le rang d'un remplaçant : 1 … RANG_MAX. */
++export const RANG_MAX = 20;
++
++/** Les messages des refus (22023), mot pour mot ceux que D1 doit rendre (contrat D1 à confirmer). */
++export const VERTRETUNG_TEXTE = Object.freeze({
++  fensterDatum: "Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)",
++  fensterReihe: "Abwesenheit: bis liegt vor von",
++  fensterLang: `Abwesenheit: höchstens ${FENSTER_MAX_TAGE} Tage`,
++  fensterUeberschneidung: "Abwesenheit überschneidet sich mit einer anderen — bitte die bestehende ändern",
++  rangUngueltig: `Rang: ganze Zahl von 1 bis ${RANG_MAX}`,
++  rangNurVertretung: "Rang: nur für eine Vertretung",
++  rangVergeben: "Rang schon vergeben",
++  zweiHaupt: "Zwei Hauptverantwortliche gleichzeitig nur bei geteilter Funktion",
++  geteiltNoetig: "Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden",
++});
++
++const leer = (v) => v == null || v === "";
++const liste = (x) => (Array.isArray(x) ? x : []);
++const alsSet = (x) => (x instanceof Set ? x : new Set(liste(x)));
++const archiviert = (x) => !!x && (x.archiviert === true || !leer(x.archiviert_am));
++const artVon = (z) => (z && (z.art ?? z.rolle)) || null;
++/** La ligne vaut-elle ce jour ? (gueltig_ab ≤ d ≤ gueltig_bis|∞) */
++const gilt = (z, d) => !!z && !leer(z.gueltig_ab) && String(z.gueltig_ab) <= d && (leer(z.gueltig_bis) || d <= String(z.gueltig_bis));
++/** Deux périodes [a1, b1] et [a2, b2] (b null = ouverte) se recouvrent-elles ? */
++const ueberlappt = (a1, b1, a2, b2) => (leer(b2) || String(a1) <= String(b2)) && (leer(b1) || String(a2) <= String(b1));
++const vergleich = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
++const fehler = (text, code = "22023") => ({ fehler: text, code });
++
++/** Lundi–vendredi, hors fériés RP (le calendrier de logic.js, celui du Soll). */
++export function werktagRP(datum) {
++  const d = tagIso(datum);
++  return !!d && !istWochenende(d) && !feiertageRP(Number(d.slice(0, 4))).has(d);
++}
++
++/** Le rang d'une affectation : le sien (entier ≥ 1), sinon celui de `raenge` (par id, puis par fonction+personne). */
++export function rangVon(z, raenge = []) {
++  const ok = (r) => Number.isInteger(r) && r >= 1;
++  if (!z) return null;
++  if (ok(z.rang)) return z.rang;
++  const l = liste(raenge);
++  const r = (z.id != null && l.find((x) => x && x.zuordnung_id === z.id))
++    || l.find((x) => x && leer(x.zuordnung_id) && x.funktion_id === z.funktion_id && x.profil_id === z.profil_id);
++  return r && ok(r.rang) ? r.rang : null;
++}
++
++/** Le jour de Berlin de l'archivage d'une fonction ("" = jamais archivée ; null = archivée sans date connue). */
++function archivTag(f) {
++  if (!f) return "";
++  if (!leer(f.archiviert_am)) return berlinTag(f.archiviert_am) || null;
++  return f.archiviert === true ? null : "";
++}
++
++/** La personne est-elle absente ce jour ? Fenêtre, statut du jour (urlaub/krank/frei), ou compte inactif.
++ *  Rend un booléen, JAMAIS la raison. */
++export function abwesendAm(profilId, datum, welt = {}) {
++  const d = tagIso(datum);
++  if (!d || leer(profilId)) return false;
++  const w = welt || {};
++  if (alsSet(w.inaktiv).has(profilId)) return true;
++  if (liste(w.fenster).some((f) => f && f.profil_id === profilId && !archiviert(f) && !leer(f.von)
++    && String(f.von) <= d && (leer(f.bis) || d <= String(f.bis)))) return true;
++  return liste(w.tage).some((t) => t && t.profil_id === profilId && tagIso(t.datum) === d && STATUS_OHNE_BERICHT.includes(t.status));
++}
++
++const UNBEKANNT = Object.freeze({ traeger: null, art: "ungedeckt", rang: null, geteilt: false, werktag: false, inKraft: false, konflikt: false });
++
++/** Les affectations en vigueur d'une fonction ce jour (non archivées, qui couvrent le jour). */
++function inKraftAm(funktionId, d, w) {
++  return liste(w.zuordnungen).filter((z) => z && z.funktion_id === funktionId && !archiviert(z) && gilt(z, d));
++}
++
++/** Les personnes distinctes, triées par début d'affectation puis par id. */
++function personen(zeilen, mitRang = null) {
++  const best = new Map();
++  for (const z of zeilen) {
++    const p = z.profil_id;
++    if (leer(p)) continue;
++    const rang = mitRang ? rangVon(z, mitRang) : null;
++    const alt = best.get(p);
++    const schluessel = { profil_id: p, rang, ab: String(z.gueltig_ab) };
++    if (!alt) { best.set(p, schluessel); continue; }
++    // une même personne deux fois : le plus petit rang, puis le plus ancien début
++    const besser = mitRang
++      ? (rang != null && (alt.rang == null || rang < alt.rang)) || (rang === alt.rang && schluessel.ab < alt.ab)
++      : schluessel.ab < alt.ab;
++    if (besser) best.set(p, schluessel);
++  }
++  return [...best.values()].sort((a, b) => {
++    if (mitRang) {
++      if (a.rang != null && b.rang == null) return -1;
++      if (a.rang == null && b.rang != null) return 1;
++      if (a.rang !== b.rang) return a.rang - b.rang;
++    }
++    return vergleich(a.ab, b.ab) || vergleich(String(a.profil_id), String(b.profil_id));
++  });
++}
++
++/** Qui porte la fonction `funktionId` le jour `datum` ? Voir les règles ① – ⑦ en tête. */
++export function traegerAm(funktionId, datum, welt = {}) {
++  const d = tagIso(datum);
++  if (!d || leer(funktionId)) return { ...UNBEKANNT };
++  const w = welt || {};
++  const funktion = liste(w.funktionen).find((f) => f && f.id === funktionId) || null;
++  const geteilt = !!funktion && funktion.geteilt === true;
++  const ende = archivTag(funktion);
++  const inKraft = ende === "" || (ende !== null && d <= ende);
++  const werktag = werktagRP(d);
++  const basis = { geteilt, werktag, inKraft, konflikt: false };
++  if (!inKraft) return { traeger: null, art: "ungedeckt", rang: null, ...basis };
++
++  const inaktiv = alsSet(w.inaktiv);
++  const zeilen = inKraftAm(funktionId, d, w);
++  const haupt = personen(zeilen.filter((z) => artVon(z) === "haupt"));
++  const hauptIds = new Set(haupt.map((h) => h.profil_id));
++  // ③ sans la case « geteilt », deux titulaires actifs le même jour : un état refusé à l'écriture → la GF le voit
++  if (!geteilt && haupt.filter((h) => !inaktiv.has(h.profil_id)).length > 1) {
++    return { traeger: null, art: "ungedeckt", rang: null, ...basis, konflikt: true };
++  }
++  // ⑥ week-end, férié RP : personne n'est appelé
++  if (!werktag) return haupt.length ? { traeger: haupt[0].profil_id, art: "haupt", rang: null, ...basis } : { traeger: null, art: "ungedeckt", rang: null, ...basis };
++  // ② un titulaire présent
++  const da = haupt.find((h) => !abwesendAm(h.profil_id, d, w));
++  if (da) return { traeger: da.profil_id, art: "haupt", rang: null, ...basis };
++  // ④ les remplaçants, par rang
++  const nicht = new Set(liste(w.kannNicht).filter((k) => k && k.funktion_id === funktionId && tagIso(k.datum) === d).map((k) => k.profil_id));
++  const kandidaten = personen(zeilen.filter((z) => artVon(z) === "vertretung" && !hauptIds.has(z.profil_id)), liste(w.raenge));
++  const v = kandidaten.find((k) => !nicht.has(k.profil_id) && !abwesendAm(k.profil_id, d, w));
++  if (v) return { traeger: v.profil_id, art: "vertretung", rang: v.rang, ...basis };
++  // ⑤
++  return { traeger: null, art: "ungedeckt", rang: null, ...basis };
++}
++
++/** Les jours de von à bis inclus (vide si la période est fausse ou dépasse ZEITRAUM_MAX_TAGE). */
++export function tageVonBis(von, bis) {
++  const a = tagIso(von), b = tagIso(bis);
++  if (!a || !b || a > b) return [];
++  const out = [];
++  for (let d = a; d <= b; d = berlinTagPlus(d, 1)) {
++    out.push(d);
++    if (out.length > ZEITRAUM_MAX_TAGE + 1) return [];
++  }
++  return out;
++}
++
++/** Le porteur de chaque jour d'une période. */
++export function traegerZeitraum(funktionId, von, bis, welt = {}) {
++  return tageVonBis(von, bis).map((datum) => ({ datum, ...traegerAm(funktionId, datum, welt) }));
++}
++
++/** La tuile GF « ungedeckt » : un jour ouvré où une fonction en vigueur n'a aucun porteur. */
++export const zuMelden = (r) => !!r && r.art === "ungedeckt" && r.werktag === true && r.inKraft === true;
++
++/** Les jours « ungedeckt » à signaler (GF), pour une liste de fonctions. */
++export function ungedecktZeitraum(funktionIds, von, bis, welt = {}) {
++  const out = [];
++  for (const datum of tageVonBis(von, bis)) {
++    for (const f of liste(funktionIds)) {
++      const r = traegerAm(f, datum, welt);
++      if (zuMelden(r)) out.push({ funktion_id: f, datum, konflikt: r.konflikt });
++    }
++  }
++  return out;
++}
++
++/** Les fonctions où `profilId` est remplaçant en vigueur ce jour, et s'il est appelé (`zu_vertreten`).
++ *  NON-FUITE : funktion_id, datum, rang, zu_vertreten — rien d'autre. */
++export function vertretungenAm(profilId, datum, welt = {}) {
++  const d = tagIso(datum);
++  if (!d || leer(profilId)) return [];
++  const w = welt || {};
++  const funktionen = [...new Set(liste(w.zuordnungen)
++    .filter((z) => z && z.profil_id === profilId && artVon(z) === "vertretung" && !archiviert(z) && gilt(z, d))
++    .map((z) => z.funktion_id))].sort((a, b) => vergleich(String(a), String(b)));
++  const out = [];
++  for (const f of funktionen) {
++    const r = traegerAm(f, d, w);
++    if (!r.inKraft) continue;
++    const zeilen = inKraftAm(f, d, w);
++    // titulaire ET remplaçant de la même fonction ce jour : il la tient comme titulaire, pas comme remplaçant
++    if (zeilen.some((z) => artVon(z) === "haupt" && z.profil_id === profilId)) continue;
++    const eigen = personen(zeilen.filter((z) => artVon(z) === "vertretung" && z.profil_id === profilId), liste(w.raenge))[0];
++    if (!eigen) continue;
++    out.push({ funktion_id: f, datum: d, rang: eigen.rang, zu_vertreten: r.art === "vertretung" && r.traeger === profilId });
++  }
++  return out;
++}
++
++/** Les fonctions que `profilId` porte comme remplaçant ce jour (« Funktion zu vertreten »).
++ *  NON-FUITE : funktion_id, datum, rang — jamais un statut, une source, une fenêtre, ni le titulaire. */
++export function zuVertretenAm(profilId, datum, welt = {}) {
++  return vertretungenAm(profilId, datum, welt).filter((v) => v.zu_vertreten).map(({ funktion_id, datum: d, rang }) => ({ funktion_id, datum: d, rang }));
++}
++
++/** Idem sur une période (triés par jour, puis par fonction). */
++export function zuVertretenZeitraum(profilId, von, bis, welt = {}) {
++  return tageVonBis(von, bis).flatMap((d) => zuVertretenAm(profilId, d, welt));
++}
++
++const jours = (von, bis) => Math.round((Date.parse(`${bis}T00:00:00Z`) - Date.parse(`${von}T00:00:00Z`)) / 86_400_000);
++
++/** Une fenêtre d'absence est-elle recevable ? (22023 ; l'ordre des refus est celui du serveur, contrat D1 à confirmer)
++ *  `andere` : les autres fenêtres de la MÊME personne (les archivées et celle de même id sont ignorées). */
++export function fensterPruefen(fenster, { andere = [] } = {}) {
++  const f = fenster && typeof fenster === "object" ? fenster : {};
++  const von = tagIso(f.von);
++  const bis = leer(f.bis) ? null : tagIso(f.bis);
++  if (!von || (!leer(f.bis) && !bis)) return fehler(VERTRETUNG_TEXTE.fensterDatum);
++  if (bis != null && bis < von) return fehler(VERTRETUNG_TEXTE.fensterReihe);
++  if (bis != null && jours(von, bis) + 1 > FENSTER_MAX_TAGE) return fehler(VERTRETUNG_TEXTE.fensterLang);
++  if (archiviert(f)) return null;
++  const kreuzt = liste(andere).some((x) => x && !archiviert(x) && (f.id == null || x.id !== f.id)
++    && (f.profil_id == null || x.profil_id == null || x.profil_id === f.profil_id) && !leer(x.von)
++    && ueberlappt(von, bis, x.von, x.bis));
++  return kreuzt ? fehler(VERTRETUNG_TEXTE.fensterUeberschneidung) : null;
++}
++
++/** Une affectation (op ou ligne) est-elle recevable sous la clé ? Rang 1…RANG_MAX, seulement pour une vertretung,
++ *  unique par fonction sur des périodes qui se recouvrent ; deux `haupt` (personnes différentes, actives) qui se
++ *  recouvrent seulement pour une fonction `geteilt`. `alt` : la ligne d'avant (clore, archiver ou ne rien élargir
++ *  n'est JAMAIS refusé — le passé déjà écrit reste tel quel). */
++export function zuordnungPruefen(neu, { zuordnungen = [], funktionen = [], inaktiv = [], alt = null } = {}) {
++  const z = neu && typeof neu === "object" ? neu : {};
++  const art = artVon(z);
++  const rang = z.rang;
++  if (rang != null && art !== "vertretung") return fehler(VERTRETUNG_TEXTE.rangNurVertretung);
++  if (rang != null && !(Number.isInteger(rang) && rang >= 1 && rang <= RANG_MAX)) return fehler(VERTRETUNG_TEXTE.rangUngueltig);
++  if (archiviert(z)) return null;
++  const altArt = alt ? artVon(alt) : null;
++  const breiter = !alt || altArt !== art || String(z.gueltig_ab) < String(alt.gueltig_ab)
++    || (leer(z.gueltig_bis) && !leer(alt.gueltig_bis)) || (!leer(z.gueltig_bis) && !leer(alt.gueltig_bis) && String(z.gueltig_bis) > String(alt.gueltig_bis))
++    || archiviert(alt);
++  const andere = liste(zuordnungen).filter((x) => x && x.id !== z.id && x.funktion_id === z.funktion_id && !archiviert(x)
++    && ueberlappt(z.gueltig_ab, z.gueltig_bis, x.gueltig_ab, x.gueltig_bis));
++  if (art === "vertretung" && rang != null && (breiter || (alt && alt.rang !== rang))) {
++    if (andere.some((x) => artVon(x) === "vertretung" && x.profil_id !== z.profil_id && x.rang === rang)) return fehler(VERTRETUNG_TEXTE.rangVergeben);
++  }
++  if (art === "haupt" && breiter) {
++    const f = liste(funktionen).find((x) => x && x.id === z.funktion_id);
++    const aus = alsSet(inaktiv);
++    if (!(f && f.geteilt === true) && !aus.has(z.profil_id)
++      && andere.some((x) => artVon(x) === "haupt" && x.profil_id !== z.profil_id && !aus.has(x.profil_id))) return fehler(VERTRETUNG_TEXTE.zweiHaupt);
++  }
++  return null;
++}
++
++/** Retirer la case « geteilt » n'est recevable que si aucun jour n'a deux `haupt` actifs (personnes différentes). */
++export function geteiltPruefen(funktionId, geteilt, { zuordnungen = [], inaktiv = [] } = {}) {
++  if (geteilt === true) return null;
++  const aus = alsSet(inaktiv);
++  const h = liste(zuordnungen).filter((x) => x && x.funktion_id === funktionId && artVon(x) === "haupt" && !archiviert(x) && !aus.has(x.profil_id));
++  for (let i = 0; i < h.length; i += 1) {
++    for (let j = i + 1; j < h.length; j += 1) {
++      if (h[i].profil_id !== h[j].profil_id && ueberlappt(h[i].gueltig_ab, h[i].gueltig_bis, h[j].gueltig_ab, h[j].gueltig_bis)) return fehler(VERTRETUNG_TEXTE.geteiltNoetig);
++    }
++  }
++  return null;
++}
+-- 
+2.43.0
+

@@ -1,0 +1,2510 @@
+From dc4e660e8c00f4551f63ae94bb1647e9e8703c53 Mon Sep 17 00:00:00 2001
+From: "M8.ctrl" <m8ctrl@bus>
+Date: Wed, 25 Nov 2026 07:20:46 +0100
+Subject: [PATCH 02/11] =?UTF-8?q?Tagesbericht=20D0=20+=20D1=20:=20vertretu?=
+ =?UTF-8?q?ng=20c=C3=B4t=C3=A9=20serveur=20(cl=C3=A9=20tagesbericht:vertre?=
+ =?UTF-8?q?tung,=20AUS=20par=20d=C3=A9faut)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+D0 : korrekturen sur les zuordnungen, plus jamais de réécriture sans trace.
+D1 : fenêtres d'absence von–bis sans motif, rangs 1–20, fonction geteilt (Q6),
+tagesbericht_traeger_am (un seul porteur par jour ou ungedeckt), Kann nicht
+vertreten, vertretung_aktiv v2 borné à la période, plan de la leitung.
+Aucun lien avec le module Abwesenheit ni la paie. Conflit de version en PT409.
+Contrat client : VERTRAG-STUFE-A §D ; fiche et ETAT-CIBLE (null).
+---
+ docs/schalter/ETAT-CIBLE.json                 |   10 +
+ docs/schalter/tagesbericht-vertretung.md      |   61 +
+ docs/tagesbericht/VERTRAG-STUFE-A.md          |  119 ++
+ .../__tests__/aufbewahrung-pglite.test.js     |    6 +-
+ .../__tests__/datenschutz-pglite.test.js      |    6 +-
+ .../tagesbericht-basis-pglite.test.js         |    2 +-
+ .../__tests__/vertretung-pglite.test.js       |  729 ++++++++++++
+ supabase/baseline/manifest-abweichungen.json  |   69 +-
+ ...20261125200000_tagesbericht_vertretung.sql | 1060 +++++++++++++++++
+ ...200000_tagesbericht_vertretung_inverse.sql |  301 +++++
+ 10 files changed, 2357 insertions(+), 6 deletions(-)
+ create mode 100644 docs/schalter/tagesbericht-vertretung.md
+ create mode 100644 src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
+ create mode 100644 supabase/migrations/20261125200000_tagesbericht_vertretung.sql
+ create mode 100644 supabase/rollback/20261125200000_tagesbericht_vertretung_inverse.sql
+
+diff --git a/docs/schalter/ETAT-CIBLE.json b/docs/schalter/ETAT-CIBLE.json
+index f6c2bbab9b..dfd2c26c01 100644
+--- a/docs/schalter/ETAT-CIBLE.json
++++ b/docs/schalter/ETAT-CIBLE.json
+@@ -1852,6 +1852,16 @@
+    "fiche": "docs/schalter/tagesbericht-lernen.md",
+    "migration": "20261125230000_tagesbericht_lernen.sql",
+    "bemerkung": "25.11 (Tagesbericht G3 Lernen, concept v7 §4 G, axe T6 ; fenêtre M3-2) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_lernen_lesen, tagesbericht_lernen_annehmen, tagesbericht_lernen_ablehnen (tagesbericht_lernen_konto, 20261125230000) et par le client (schalter.js tagesberichtLernenAn : onglet Vorschläge de Tagesberichte Team). Absente (null) = AUS : 42501, rien lu ni écrit, l onglet d hier. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M3 / M8.ersatz-m3 et la mention de la finalité dans l information Art. 13 (T6 §6). Retour : valeur \"aus\" par UPDATE ; les décisions et les tâches acceptées restent."
++  },
++  {
++   "quelle": "read_from",
++   "cle": "tagesbericht:vertretung",
++   "prod": null,
++   "staging": null,
++   "valeur_ein": "an",
++   "fiche": "docs/schalter/tagesbericht-vertretung.md",
++   "migration": "20261125200000_tagesbericht_vertretung.sql",
++   "bemerkung": "25.11 (Tagesbericht étape D, lots D0 + D1, concept TB.2 v7 §4 D, Q6, P6 = NON) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vertretung_lesen, tagesbericht_fenster_schreiben, tagesbericht_kann_nicht, tagesbericht_vertretungsplan (tagesbericht_vertretung_konto) et par tagesbericht_lesen / tagesbericht_stamm_lesen / tagesbericht_stamm_schreiben (tagesbericht_vertretung_an). Absente (null) = AUS : 42501 « Vertretungs-Funktionen sind ausgeschaltet », lecture et référentiel d hier au bit près (seule trace passive : korrekturen des affectations, D0). RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement avec les écrans D3 posés et après la relecture M8.ersatz-m3. Aucun lien avec le module Abwesenheit ni la paie. Retour : valeur \"aus\" par UPDATE ; les fenêtres et « Kann nicht » restent (archivées, jamais effacées)."
+   }
+  ]
+ }
+diff --git a/docs/schalter/tagesbericht-vertretung.md b/docs/schalter/tagesbericht-vertretung.md
+new file mode 100644
+index 0000000000..49fae85b94
+--- /dev/null
++++ b/docs/schalter/tagesbericht-vertretung.md
+@@ -0,0 +1,61 @@
++# tagesbericht:vertretung
++
++**Schlüssel:** `app_config.read_from["tagesbericht:vertretung"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
++**Leser:**
++- Server, D0 + D1: `public.tagesbericht_vertretung_an()` (Migration `supabase/migrations/20261125200000_tagesbericht_vertretung.sql`), über `public.tagesbericht_vertretung_konto()` von jeder neuen RPC gelesen: `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan`; direkt von `tagesbericht_lesen`, `tagesbericht_stamm_lesen`, `tagesbericht_stamm_schreiben`.
++- Client (D2, Zweig `tb-d2`): `src/modules/tagesbericht/schalter.js` und `repository.js` (`vertretungRepository`); Bildschirme D3 (später).
++**Eintrag:** `docs/schalter/ETAT-CIBLE.json`.
++**Rückweg komplett (nie von selbst gespielt):** `supabase/rollback/20261125200000_tagesbericht_vertretung_inverse.sql`.
++**Vertrag für den Client:** `docs/tagesbericht/VERTRAG-STUFE-A.md` §D.
++
++## Stand bei der Lieferung
++
++- Im Repository: der Schlüssel steht in KEINER Migration und in keinem Seed → jede frische Datenbank ist **AUS**.
++- **Bei der Setzung bleibt er AUS.** `ETAT-CIBLE.json` steht auf `null`.
++- **Einschaltwert `"an"`** — erst wenn die Bildschirme D3 („Meine Vertretung“, Block „Funktion zu vertreten“, Vertretungsplan) in Produktion sind und M8.ersatz-m3 die Migration durchgesehen hat.
++
++## Warum
++
++Konzept TB.2 v7 §4 D (Entscheid des Inhabers Q6: geteilte Funktion möglich; P6 = NEIN: kein Bezug zum Modul Abwesenheit). Eine Funktion hat an jedem Tag genau einen Träger oder ist „ungedeckt“; der Träger wird berechnet, nie Tag für Tag eingetragen. Die Vertretung sieht die Funktion an dem Tag, an dem sie sie trägt — auch wenn die Abwesenheit vorher angekündigt wurde (Abwesenheitsfenster, Zukunft erlaubt).
++
++## AUS (Schlüssel fehlt, `"aus"` oder ein anderer Wert)
++
++- `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan` lehnen ab (`42501` „Vertretungs-Funktionen sind ausgeschaltet“); nichts wird gelesen oder geschrieben.
++- `tagesbericht_lesen` und `tagesbericht_stamm_lesen`: der Körper von gestern, Wort für Wort (`vertretung_aktiv` wie in der Stufe A: nur der Tagesstatus urlaub/krank/frei des Titulars).
++- `tagesbericht_stamm_schreiben`: wie gestern; `rang` und `geteilt` einer Änderung werden übergangen, keine neue Regel.
++- Einzige Spur ohne Schlüssel (D0, passiv): ändert die Leitung eine bestehende Zuordnung, bleibt der frühere Wert in `tagesbericht_zuordnungen.korrekturen` (`{ feld, vorher, am }`) — unsichtbar, keine RPC gibt ihn ohne Schlüssel heraus.
++
++## AN (`"an"`, und `tagesbericht:modul` = `"an"`)
++
++- **Abwesenheitsfenster** (`tagesbericht_fenster`): von–bis (bis leer = bis auf Weiteres), **ohne Grund**, auch in der Zukunft; die Person selbst oder die Leitung (`sonder.vollzugriff`, bestehendes Recht) für jedes Büro-Konto. Höchstens 400 Tage, keine Überschneidung, nie gelöscht (archiviert). Rückwirkend (mehr als 7 Tage) erlaubt und als `rueckwirkend` vermerkt. Kein Urlaubsantrag.
++- **Rang** der Vertretungen (1…20), **geteilte Funktion** (Q6): zwei Hauptverantwortliche gleichzeitig nur mit dem Kästchen „geteilt“.
++- **Träger des Tages** (`tagesbericht_traeger_am`, intern): ein anwesender Hauptverantwortlicher trägt; sonst die anwesende Vertretung mit dem kleinsten Rang, die nicht „Kann nicht vertreten“ gesagt hat; sonst „ungedeckt“. Wochenende und Feiertag RP: niemand wird gerufen. Abwesend = Fenster, Tagesstatus urlaub/krank/frei oder inaktives Konto — **nie** das Modul Abwesenheit.
++- **„Kann nicht vertreten“** (`tagesbericht_kann_nicht`): nur die gerufene Vertretung, ohne Grund; der nächste Rang ist dran.
++- **Nicht-Weitergabe:** die Vertretung sieht nur „Funktion zu vertreten“ (Funktion, Datum, Rang) — nie den Status, das Fenster, wer es eingetragen hat, oder die Kennung des Titulars.
++- **Vertretungsplan** für die Leitung (≤ 62 Tage): Funktion × Tag, Fenster mit Quelle, Ränge, „Kann nicht“.
++- **Lohn: kein Bezug.** Keine Tabelle, keine Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund oder Stundenzettel wird gelesen oder geschrieben. **Kein neues Recht**, keine Zeile in `event_log` oder `app_state`.
++
++## Beweise
++
++- `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js` — ⓪ ohne Migration, ① AUS = gestern bitgenau / 42501, ② anon / Mitarbeiter / inaktiv 42501, ③ AUS: Rang und geteilt übergangen, ④ D0 `korrekturen`, ⑤ Rang (1…20, null, vergeben) und `funktionUebergeben`, ⑥ Q6, ⑦ Fenster (selbst, Leitung, Zukunft, offen, Refus 42501/22023/PT409, rückwirkend), ⑧ Träger (Fenster, Status, Rang, Wochenende, Feiertag, inaktiv, Konflikt, archiviert, geteilt, vakant, Gleichstand), ⑨ „Kann nicht“, ⑩ Lesen, ⑪ Nicht-Weitergabe, ⑫ Plan, ⑬ AUS mit Daten, ⑭ `event_log` / `app_state`, ⑮ Tabellen und interne Funktionen 42501, Text der Migration, ⑯ Hin / Rück / Wieder-hin.
++
++## Vor dem Einschalten
++
++1. Durchsicht M8.ersatz-m3 (Migration und Inverse; Nicht-Weitergabe; kein Bezug zum Modul Abwesenheit).
++2. Code in Produktion (D2, D3); Migration `20261125200000` auf Staging, dann Produktion (nach `20261124230000`: der Träger liest die Feiertage RP von `tagesbericht_feiertage_rp`).
++3. Schalter EIN:
++
++```sql
++update public.app_config set value = value || '{"tagesbericht:vertretung":"an"}'::jsonb where key = 'read_from';
++```
++
++4. Sonde (`docs/schalter/sonde-etat-cible.sql`) und `ETAT-CIBLE.json` im selben Zug auf `"an"`.
++5. Beobachtung: PostgREST `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; PT409 neu laden (nie 40001: PostgREST 14 wiederholt 40001 endlos).
++
++## Zurück
++
++```sql
++update public.app_config set value = value || '{"tagesbericht:vertretung":"aus"}'::jsonb where key = 'read_from';
++```
++
++Fenster und „Kann nicht“ bleiben (archiviert, nie gelöscht); beim Wiedereinschalten gelten sie wieder.
+diff --git a/docs/tagesbericht/VERTRAG-STUFE-A.md b/docs/tagesbericht/VERTRAG-STUFE-A.md
+index 1a5eeee4ba..fdd39ad060 100644
+--- a/docs/tagesbericht/VERTRAG-STUFE-A.md
++++ b/docs/tagesbericht/VERTRAG-STUFE-A.md
+@@ -176,6 +176,125 @@ puis écrit la décision — tout ou rien. Refus : 42501 (clé, compte, pas GF p
+ höchstens 90 Tage im Voraus », « Grund ist Pflicht (3 bis 300 Zeichen) ». Aucune écriture dans `event_log` ni
+ `app_state` (hors ce que l'op `thema` fait déjà). Écran : onglet « Vorschläge » de « Tagesberichte · Team » (§21).
+ 
++### §D. Fonctions vivantes — Vertretung (D0 + D1 `20261125200000`, concept TB.2 v7 §4 D, axe T3)
++
++Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vertretung"] = "an"` (fiche
++`docs/schalter/tagesbericht-vertretung.md`) ; l'une absente = `42501` « Vertretungs-Funktionen sind ausgeschaltet »
++pour les 4 RPC neuves. Qui : exactement `tagesbericht_konto()` (leitung = `sonder.vollzugriff` ; buero = compte bureau
++actif) ; anon, Mitarbeiter, compte inactif → 42501. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
++**Clé AUS = Stufe A au bit près** : `tagesbericht_lesen`, `tagesbericht_stamm_lesen` reprennent leur corps d'avant ;
++`tagesbericht_stamm_schreiben` ignore `rang` et `geteilt`. Seule trace passive sans clé (D0) : les `korrekturen` des
++affectations, jamais rendues sans la clé. **Aucun lien avec le module Abwesenheit ni la paie (P6 = NON).**
++
++| RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres (nommés) | Qui | Rend |
++|---|---|---|---|
++| `tagesbericht_vertretung_lesen` | `p_von date, p_bis date` (`p_bis − p_von ≤ 62`) | **toujours soi** (aucun paramètre de profil) | `Vertretung` |
++| `tagesbericht_fenster_schreiben` | `p_fenster jsonb` (`FensterEin`), `p_version int\|null` (la version lue ; null/0 = neuve) | soi ; un autre compte bureau : leitung seule | `Fenster` |
++| `tagesbericht_kann_nicht` | `p_funktion_id text`, `p_datum date`, `p_zurueck bool` (facultatif, défaut false ; true = retirer) | le remplaçant **appelé** ce jour-là | `{ funktion_id, datum, kann_nicht:bool }` |
++| `tagesbericht_vertretungsplan` | `p_von date, p_bis date` (`p_bis − p_von ≤ 62`) | leitung seule | `Plan` |
++| `tagesbericht_lesen` (§2, remplacée) | inchangés | inchangés | `Bericht` ; sous la clé : `vertretung_aktiv` v2 = `[{ funktion_id, datum, rang }]`, `zuordnungen[].rang` |
++| `tagesbericht_stamm_lesen` (§2, remplacée) | — | leitung | `Stamm` ; sous la clé : `funktionen[].geteilt`, `zuordnungen[].rang`, `zuordnungen[].korrekturen` |
++| `tagesbericht_stamm_schreiben` (§2, remplacée) | `p_ops` ; sous la clé : op `zuordnung` + `rang`, op `funktion` + `geteilt` | leitung | `{ angewendet: n }` |
++
++Internes (EXECUTE `service_role` seul, jamais du client) : `tagesbericht_vertretung_an()`, `tagesbericht_vertretung_konto()`,
++`tagesbericht_abwesend_am(p_profil uuid, p_datum date) → bool`, **`tagesbericht_traeger_am(p_funktion text, p_datum date) → Traeger|null`**,
++`tagesbericht_zu_vertreten(p_profil uuid, p_von date, p_bis date) → [{ funktion_id, datum, rang }]`, `tagesbericht_fenster_json(uuid)`.
++**`p_funktion` est `text`** : l'id d'une fonction est un code (`tank`, `ln`…), pas un uuid (`tagesbericht_funktionen.id`, §2).
++
++```
++FensterEin = { id:uuid|null (null = neuve, id du serveur), profil_id:uuid|null (null = soi), von:"YYYY-MM-DD",
++               bis:"YYYY-MM-DD"|null (null = bis auf Weiteres), archiviert?:bool }   // tout autre champ ignoré : AUCUN motif
++Fenster    = { id, profil_id, von, bis|null, version:int, archiviert:bool, rueckwirkend:bool }   // jamais `quelle`
++Vertretung = { von, bis,
++               fenster:[Fenster],                                   // les siennes, non archivées, qui touchent [von ; bis]
++               zu_vertreten:[{ funktion_id, datum, rang:int|null }],// jours où il EST le porteur par remplacement,
++                                                                    // bornés à [heute − 7 ; heute + 90] ∩ [von ; bis] ; tri jour, fonction
++               kann_nicht:[{ funktion_id, datum }],                 // ses « Kann nicht » actifs dans [von ; bis]
++               vertreter:[{ funktion_id, profil_id, rang:int|null }] }  // qui remplace les fonctions qu'il TIENT (haupt) :
++                                                                    // l'affectation, jamais qui porte tel jour ; tri fonction, rang (null en dernier), profil
++Traeger    = { funktion_id, datum, traeger:uuid|null, art:"haupt"|"vertretung"|"ungedeckt", rang:int|null,
++               geteilt:bool, werktag:bool, in_kraft:bool, konflikt:bool }
++Plan       = { von, bis,
++               funktionen:[{ id, name, position, geteilt }],        // non archivées, ou archivées le jour de Berlin ≥ von
++               tage:[Traeger sans geteilt ni in_kraft],             // jour d'abord, puis fonction (position, id) ; seulement in_kraft
++               fenster:[Fenster & { quelle:"selbst"|"leitung" }],   // toutes, non archivées, qui touchent la période
++               raenge:[{ zuordnung_id, funktion_id, profil_id, rang:int|null, gueltig_ab, gueltig_bis }],   // vertretung non archivées
++               kann_nicht:[{ funktion_id, datum, profil_id }] }
++KorrekturZ = { feld:"art"|"gueltig_ab"|"gueltig_bis"|"archiviert"|"rang", vorher, am }   // D0 ; jamais un uuid ni un texte
++KorrekturF = { feld:"von"|"bis"|"archiviert", vorher, am, durch:"selbst"|"leitung" }    // fenêtre (serveur seul ; pas encore rendue)
++```
++
++**`traegerAm` — la règle, exacte** (une écriture SQL `tagesbericht_traeger_am` ; jumelle pure `traegerAm.js` de D2,
++mêmes cas ; dans cet ordre, la première qui s'applique gagne) :
++1. `p_funktion` ou `p_datum` null, ou fonction inconnue → **`null`** (la jumelle rend `inKraft:false`).
++2. **Fonction archivée** : en vigueur jusqu'au jour de Berlin de `archiviert_am` **inclus** ; après → `in_kraft:false`,
++   `art:"ungedeckt"`, `traeger:null`, `konflikt:false`.
++3. Les **titulaires en vigueur** ce jour = affectations `haupt` non archivées avec `gueltig_ab ≤ jour ≤ gueltig_bis|∞`,
++   une personne une fois, ordonnées par **leur début le plus ancien, puis `profil_id`** (ordre des uuid en minuscules).
++4. **Konflikt** : fonction NON `geteilt` et **plus d'un titulaire ACTIF** (compte `aktiv`) → `art:"ungedeckt"`,
++   `traeger:null`, `konflikt:true` (même un week-end). Sous la clé, l'écriture le refuse ; seule une donnée d'avant le porte.
++5. **Week-end ou férié RP** (`werktag:false` ; lundi–vendredi hors `tagesbericht_feiertage_rp` = `feiertageRP` de
++   `logic.js`) : **personne n'est appelé** — `traeger` = le premier titulaire du 3 (présent ou non), `art:"haupt"` ;
++   sans titulaire → `"ungedeckt"` (à ne pas signaler : `werktag:false`).
++6. Le **premier titulaire présent** (ordre du 3) → `art:"haupt"`, `rang:null`. **Fonction partagée** (`geteilt`) :
++   « zu vertreten » seulement si TOUS ses titulaires sont absents.
++7. Sinon les **remplaçants** = affectations `vertretung` en vigueur dont la personne n'est pas titulaire en vigueur ;
++   par personne, sa ligne de plus petit rang (null en dernier) puis de début le plus ancien ; ordre : **rang croissant,
++   les sans-rang APRÈS tous les rangés, puis début le plus ancien, puis `profil_id`** ; le premier **présent** et sans
++   « Kann nicht » actif ce jour pour cette fonction → `art:"vertretung"`, `rang` = son rang (null possible).
++8. Sinon → **`"ungedeckt"`** (`traeger:null`). Un seul porteur par jour, ou aucun.
++- **Absent** (`tagesbericht_abwesend_am`) = compte inexistant ou **inactif** (état présent du compte, sans date) **OU**
++  une fenêtre non archivée couvre le jour (`von ≤ jour ≤ bis|∞`) **OU** son jour non archivé porte `urlaub`/`krank`/`frei`.
++  **Jamais** le module Abwesenheit, aucune table de paie. Une fenêtre ne remplit pas le statut du jour et ne touche pas au Soll.
++- Aucune clé lue : la règle porte sur les données ; chaque appelant (C, B, G) garde sa porte. **Ne jamais rendre un
++  `Traeger` tel quel à un compte bureau** : `traeger` + `art` d'un autre jour diraient qui est absent.
++
++**Sous la clé, le référentiel** (`tagesbericht_stamm_schreiben`) :
++- op `zuordnung` + `rang` : entier JSON **1…20**, seulement pour `rolle:"vertretung"` ; **absent = gardé** (null pour une
++  neuve : aucun rang deviné) ; **`null` explicite = sans rang** ; une `haupt` n'a jamais de rang.
++- op `funktion` + `geteilt` : Ja/Nein ; absent = gardé.
++- Jugé **sur l'état FINAL du lot** (un lot qui ouvre avant de clore passe, `funktionUebergeben` aussi), pour chaque op
++  (= `zuordnungPruefen` / `geteiltPruefen` de D2) : même rang, autre personne, périodes qui se recouvrent, quand l'op élargit
++  ou change le rang ; un `haupt` neuf ou élargi (début plus tôt, fin plus tard ou ouverte, autre rolle, désarchivé) à côté
++  d'un autre `haupt` actif d'une autre personne sans `geteilt` ; `geteilt:false` explicite sur deux `haupt` actifs qui se
++  recouvrent. Clore ou archiver ne tombe jamais. Une affectation existante ne change jamais de personne ni de fonction (T-7).
++
++**Refus, dans l'ordre** (messages en allemand, à montrer tels quels) :
++- `tagesbericht_vertretung_lesen` / `tagesbericht_vertretungsplan` : `42501` clé / compte · `42501` « Keine Berechtigung »
++  (plan, non leitung) · `22023` « Zeitraum ungültig (höchstens 62 Tage) » (null, `bis < von`, plus de 62).
++- `tagesbericht_fenster_schreiben` : `42501` clé / compte · `22023` « Eingabe ungültig — keine Abwesenheit » (pas un objet,
++  id / profil_id / archiviert mal formés, archiver une fenêtre qui n'existe pas) · `42501` « Keine Berechtigung — nur die
++  eigene Abwesenheit » (un bureau pour un autre, ou l'id de la fenêtre d'un autre) · `22023` « Eingabe ungültig — eine
++  Abwesenheit wechselt nie die Person » (leitung) · `22023` « Abwesenheit ist archiviert » (modifier une archivée ;
++  l'archiver à nouveau = rejeu) · `22023` « Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres) » (von absent ou
++  mal formé, avant 2026, plus de 400 jours devant heute) · `22023` « Abwesenheit: bis liegt vor von » · `22023`
++  « Abwesenheit: höchstens 400 Tage » (`bis − von + 1 > 400`) · `22023` « Abwesenheit überschneidet sich mit einer anderen —
++  bitte die bestehende ändern » · `22023` « Person unbekannt oder kein aktives Büro-Konto » (non bureau ; inactif pour une
++  neuve) · **rejeu identique** (mêmes von/bis, quelle que soit la version) = la fenêtre telle quelle · **`PT409`** (pas
++  40001 : règle de la maison, PostgREST 14 rejoue 40001 sans fin, cf. `20261021225500`) « Ein anderes Gerät war schneller —
++  bitte neu laden » (version ≠ celle lue ; neuve avec version ≠ 0). Le client traite `PT409` comme `40001` (recharger). Rétroactif (le premier jour qui
++  change à plus de 7 jours derrière heute) : **permis**, marqué `rueckwirkend:true` (D3 demande la confirmation à l'écran).
++  Archiver = `{ id, archiviert:true }` (von/bis ignorés), version + 1. Rien n'est jamais effacé.
++- `tagesbericht_kann_nicht` : `42501` clé / compte · `22023` « Datum ungültig — heute oder später (höchstens 90 Tage im
++  Voraus) » · `22023` « Funktion unbekannt » (inconnue ou archivée) · **rejeu** (déjà dit) = `{ kann_nicht:true }` ·
++  `42501` « Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht » (pas le porteur `vertretung` de ce jour ;
++  pour `p_zurueck:true` : pas remplaçant en vigueur). Retirer sans absage = sans effet, `{ kann_nicht:false }`.
++- `tagesbericht_stamm_schreiben` (sous la clé) : `22023` « Änderung Nr. n ungültig — Rang: ganze Zahl von 1 bis 20 » ·
++  « … — Rang: nur für eine Vertretung » · « … — Rang schon vergeben » · « … — Zwei Hauptverantwortliche gleichzeitig nur bei
++  geteilter Funktion » · « … — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden ».
++
++**Non-fuite (contrat testable, banc ⑪)** : un compte bureau reçoit de D seulement ses propres fenêtres (sans `quelle`), ses
++jours `{ funktion_id, datum, rang }`, ses « Kann nicht », et pour ses fonctions de titulaire l'affectation de ses
++remplaçants. **Jamais** : un statut d'autrui, la fenêtre / la `quelle` / la date de pose d'une fenêtre d'autrui, l'id du
++titulaire, un `Traeger`. Aucune colonne ni clé de motif ou de catégorie n'existe. Libellé d'écran unique : « Funktion zu
++vertreten ». Risque résiduel accepté : l'inférence par le moment (T3 §1.2-1).
++
++**Ce que D3 / D4 / D5 doivent savoir** : le client choisit les jours « zu vertreten » par `vertretung_aktiv` (lesen) ou
++`zu_vertreten` (vertretung_lesen) — les deux sont la même liste ; les remplaçants non appelés gardent le droit d'écrire
++(serveur inchangé, `tagesbericht_themen_am`) : bloc replié « nicht dran » ; la fenêtre ne change ni le Soll ni le statut du
++titulaire (« abwesend laut Vertretungsplan — Status wählen » à l'écran) ; les `korrekturen` des fenêtres ne sortent encore
++d'aucune RPC (à ajouter à l'Auskunft, Art. 15, avec D4) ; aucune notification n'est envoyée par D1.
++
+ ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
+ 
+ - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
+diff --git a/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js b/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js
+index b58f94ae62..3e2695d5d3 100644
+--- a/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js
+@@ -34,6 +34,8 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
+   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
+ const DATENSCHUTZ = "20261125100000_tagesbericht_datenschutz.sql";
+ const LOESCHEN = "tagesbericht:aufbewahrung_loeschen";
++// l'étape D (20261125200000) suit le lot 1 : hors du monde (elle lit les tables du lot 1)
++const VERTRETUNG = "20261125200000_tagesbericht_vertretung.sql";
+ const F = "tagesbericht_aufbewahrung_purgen(date,boolean)";
+ const LISTE = ["tagesbericht_eintraege", "tagesbericht_tage", "tagesbericht_erinnerungen"];
+ const REFERENZ = ["tagesbericht_funktionen", "tagesbericht_themen", "tagesbericht_zuordnungen", "tagesbericht_personen",
+@@ -89,8 +91,8 @@ const erinnerung = (an, tagDatum, extra = {}) => q(`insert into public.tagesberi
+ 
+ beforeAll(async () => {
+   expect(migrationsListe()).toContain(MIG);
+-  // G3 (20261125230000) lit les tables du lot 1 : hors du monde (rejouée après la base, elle n'est pas l'objet de ce banc)
+-  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"] });
++  // D (20261125200000) et G3 (20261125230000) lisent les tables du lot 1 : hors du monde (rejouée après la base, elle n'est pas l'objet de ce banc)
++  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql"] });
+   for (const f of DAVOR) await spielen(db, f);
+   for (const k of Object.values(K)) {
+     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+diff --git a/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js b/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js
+index d8b2ab4aa4..c94e3a83ec 100644
+--- a/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/datenschutz-pglite.test.js
+@@ -33,6 +33,8 @@ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125100000
+ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
+   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
+ const PURGE = "20261125110000_tagesbericht_aufbewahrung.sql";
++// l'étape D (20261125200000) suit le lot 1 : hors du monde (elle lit les tables du lot 1)
++const VERTRETUNG = "20261125200000_tagesbericht_vertretung.sql";
+ const RPC = ["tagesbericht_hinweis_lesen()", "tagesbericht_hinweis_bestaetigen(integer)", "tagesbericht_auskunft(integer)",
+   "tagesbericht_text_schwaerzen(uuid,date,uuid,text,integer)"];
+ const HELFER = ["tagesbericht_datenschutz_an()", "tagesbericht_hinweis_fassung()", "tagesbericht_datenschutz_konto()"];
+@@ -93,8 +95,8 @@ const zaehler = async () => ({
+ 
+ beforeAll(async () => {
+   expect(migrationsListe()).toContain(MIG);
+-  // G3 (20261125230000) lit les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc)
+-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", "20261125230000_tagesbericht_lernen.sql"] });
++  // D (20261125200000) et G3 (20261125230000) lisent les tables du lot 1 : hors du monde (elle n'est pas l'objet de ce banc)
++  db = await weltAufbauen({ ohne: [...DAVOR, MIG, PURGE, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql"] });
+   for (const f of DAVOR) await spielen(db, f);
+   for (const k of Object.values(K)) {
+     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+diff --git a/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js b/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js
+index 841abce9c6..25202f1527 100644
+--- a/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/tagesbericht-basis-pglite.test.js
+@@ -109,7 +109,7 @@ beforeAll(async () => {
+   expect(migrationsListe()).toContain(MIG);
+   db = await weltAufbauen({ ohne: [MIG, "20261124220000_tagesbericht_import.sql", "20261124230000_tagesbericht_erinnerung.sql", GARDE,
+     "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql", "20261125120000_tagesbericht_kein_40001.sql",
+-    "20261125230000_tagesbericht_lernen.sql"] });   // G3 (Lernen) aussi : elle lit les tables du lot 1
++    "20261125200000_tagesbericht_vertretung.sql", "20261125230000_tagesbericht_lernen.sql"] });   // D (vertretung) et G3 (Lernen) aussi : elles lisent les tables du lot 1
+       // les lots 4 et 5, FIX6 (qui recrée tag_schreiben ; ⑥ mesure la base seule), la garde ⑳ et A+1a / A+1b suivent le lot 1 : hors du monde, ils lisent les tables du lot 1 (et ⑫ veut 0 fonction tagesbericht* après l'inverse)
+   for (const k of Object.values(K)) {
+     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
+diff --git a/src/modules/tagesbericht/__tests__/vertretung-pglite.test.js b/src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
+new file mode 100644
+index 0000000000..62e6e7744f
+--- /dev/null
++++ b/src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
+@@ -0,0 +1,729 @@
++// ============================================================
++//  TAGESBERICHT · ÉTAPE D, LOTS D0 + D1 — FONCTIONS VIVANTES (20261125200000) sous un vrai Postgres (PGlite,
++//  toutes les migrations ; la nôtre jouée à part, APRÈS les droits de table de Supabase comme en prod, pour
++//  mesurer avant / après). Concept TB.2 v7 §0 (Q6, P6 = NON), §4 D ; axe T3 §2, §4. Données INVENTÉES.
++//  Le jour de Berlin est FIXÉ par le banc (public.tagesbericht_heute() relit `tb.heute`) : mercredi 18.11.2026.
++//   ⓪ sans la migration : aucune fonction neuve ; puis la migration
++//   ① clé tagesbericht:vertretung absente / « aus » / autre valeur : lecture et référentiel AU BIT PRÈS d'avant ;
++//     refus · les 4 RPC neuves → 42501, rien écrit ; refus · module absent → 42501
++//   ② refus · anon, Mitarbeiter, bureau inactif, GF inactive → 42501
++//   ③ clé AUS : rang et geteilt d'une op ignorés, deux titulaires acceptés (Stufe A) ; D0 passif (trace sans clé)
++//   ④ D0 : une affectation modifiée garde l'ancienne valeur (korrekturen), jamais d'uuid ; rejeu = rien
++//   ⑤ rang : donné (1…20), gardé, null = sans rang ; refus · même rang qui se chevauche · 0 / 21 / x · rang d'un haupt
++//     → 22023 ; funktionUebergeben (stammOps) passe, jugé sur l'état FINAL du lot (ouvrir avant de clore passe aussi)
++//   ⑥ Q6 : konflikt d'avant visible ; refus · un titulaire de plus / élargi sans « geteilt », décocher → 22023 ;
++//     les rangs d'une fonction à conflit restent réglables ; avec la case → partagée
++//   ⑦ fenêtre : soi, leitung pour un autre, future, ouverte, id du serveur ; refus · un bureau pour un autre → 42501 ;
++//     refus · dates, chevauchement, archivée, inactif, non bureau, forme → 22023 ; PT409 ; rejeu ; rétroactif marqué
++//   ⑧ traeger_am (= traegerAm.js, D2) : haupt / vertretung (fenêtre, statut) / rang suivant / ungedeckt ; week-end et
++//     férié RP ; inactif ; konflikt ; archivée (jusqu'à son jour) ; partagée ; vacante ; égalités ; interne (42501)
++//   ⑨ « Kann nicht vertreten » : le remplaçant appelé seul, rang suivant, sans motif, rejeu, retrait ;
++//     refus · pas appelé → 42501 ; refus · date, fonction → 22023
++//   ⑩ tagesbericht_lesen sous la clé : vertretung_aktiv v2 (rang, borné), rang ; tagesbericht_vertretung_lesen (soi)
++//   ⑪ NON-FUITE : aucun statut d'autrui, aucune fenêtre ni id d'autrui chez le remplaçant ; aucune colonne de motif
++//   ⑫ Vertretungsplan (leitung) ; refus · > 62 jours → 22023, bureau → 42501
++//   ⑬ clé remise AUS avec des données D : lecture d'avant (v1), RPC neuves 42501
++//   ⑭ aucune ligne neuve dans event_log ni app_state
++//   ⑮ refus · tables et fonctions internes en direct → 42501 ; droits ; RLS ; role_permissions ; texte (aucun DELETE,
++//     aucun lien paie, jamais le module des absences RH)
++//   ⑯ aller → retour (les 3 corps d'avant mot pour mot, données gardées, la base marche) → re-aller
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
++import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
++import { STATUS_OHNE_BERICHT } from "../konstanten.js";
++import { funktionUebergeben } from "../stammOps.js";
++
++const MIG = "20261125200000_tagesbericht_vertretung.sql";
++const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125200000_tagesbericht_vertretung_inverse.sql");
++const RPC = ["tagesbericht_vertretung_lesen(date,date)", "tagesbericht_fenster_schreiben(jsonb,integer)",
++  "tagesbericht_kann_nicht(text,date,boolean)", "tagesbericht_vertretungsplan(date,date)"];
++const HELFER = ["tagesbericht_vertretung_an()", "tagesbericht_vertretung_konto()", "tagesbericht_abwesend_am(uuid,date)",
++  "tagesbericht_traeger_am(text,date)", "tagesbericht_zu_vertreten(uuid,date,date)", "tagesbericht_fenster_json(uuid)"];
++const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
++  "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
++  "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql"];
++const ERSETZT = ["tagesbericht_lesen(uuid,date,date)", "tagesbericht_stamm_lesen()", "tagesbericht_stamm_schreiben(jsonb)"];
++
++const uid = (i) => `00000000-0000-4000-8000-0000112520${String(i).padStart(2, "0")}`;
++const K = Object.freeze({
++  gf:   { sub: uid(1), email: "gabi.gerlach@tbvt.test", role: "disposition", drole: "chefin",     name: "Gabi Gerlach", aktiv: true },
++  anna: { sub: uid(2), email: "anna.arndt@tbvt.test",   role: "disposition", drole: "verwaltung", name: "Anna Arndt",   aktiv: true },
++  ben:  { sub: uid(3), email: "ben.bauer@tbvt.test",    role: "disposition", drole: "verwaltung", name: "Ben Bauer",    aktiv: true },
++  carl: { sub: uid(4), email: "carl.conrad@tbvt.test",  role: "disposition", drole: "verwaltung", name: "Carl Conrad",  aktiv: true },
++  dora: { sub: uid(5), email: "dora.dahl@tbvt.test",    role: "disposition", drole: "verwaltung", name: "Dora Dahl",    aktiv: true },
++  emil: { sub: uid(6), email: "emil.engel@tbvt.test",   role: "disposition", drole: "verwaltung", name: "Emil Engel",   aktiv: true },
++  mia:  { sub: uid(7), email: "mia.moser@tbvt.test",    role: "mitarbeiter", maId: "mia-m-tbvt",  name: "Mia Moser",    aktiv: true },
++  ina:  { sub: uid(8), email: "ina.inaktiv@tbvt.test",  role: "disposition", drole: "verwaltung", name: "Ina Inaktiv",  aktiv: false },
++  gfx:  { sub: uid(9), email: "gerd.gestern@tbvt.test", role: "disposition", drole: "chefin",     name: "Gerd Gestern", aktiv: false },
++});
++const T = { tank: uid(11), ln: uid(12), kasse: uid(13) };
++const Z = {
++  anna_tank: uid(21), ben_tank: uid(22), carl_tank: uid(23), dora_ln: uid(24), emil_ln: uid(25), ben_ln: uid(26),
++  anna_kasse: uid(27), dora_kasse: uid(28), carl_kasse: uid(29),
++};
++const F = { anna: uid(51), anna_alt: uid(52), ben: uid(53), gf: uid(54), anna_spaet: uid(55), dora: uid(56) };
++const HEUTE = "2026-11-18";
++const tag = (n) => { const d = new Date(`${HEUTE}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
++const TXT = { anna: "Anna Erledigt 15", ben: "Ben Erledigt 15" };
++
++let db, rechteVorher, zaehlerVorher, vorherLesen, vorherStamm, koerperVorher;
++const q = async (sql, p) => (await db.query(sql, p)).rows;
++const eins = async (sql, p) => (await q(sql, p))[0];
++async function als(wer, fn) {
++  const claims = wer ? { sub: K[wer].sub, role: "authenticated" } : { role: "anon" };
++  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
++  await db.exec(wer ? "set role authenticated" : "set role anon");
++  try { return await fn(); } finally {
++    await db.exec("reset role");
++    await db.query("select set_config('request.jwt.claims', '', false)");
++  }
++}
++const rpc = (wer, sql, p) => als(wer, () => q(sql, p)).then((r) => r[0].r);
++const lesen = (wer, profil, von, bis) => rpc(wer, "select public.tagesbericht_lesen($1, $2, $3) r", [profil, von, bis]);
++const stammLesen = (wer = "gf") => rpc(wer, "select public.tagesbericht_stamm_lesen() r");
++const stamm = (ops, wer = "gf") => rpc(wer, "select public.tagesbericht_stamm_schreiben($1::jsonb) r", [JSON.stringify(ops)]);
++const schreiben = (wer, datum, t, version = null) =>
++  rpc(wer, "select public.tagesbericht_tag_schreiben($1, $2::jsonb, $3) r", [datum, JSON.stringify(t), version]);
++const fenster = (wer, f, version = null) =>
++  rpc(wer, "select public.tagesbericht_fenster_schreiben($1::jsonb, $2) r", [JSON.stringify(f), version]);
++// comme l'adaptateur de D2 (repository.js, vertretungRpc) : paramètres nommés, p_zurueck seulement pour retirer
++const kannNicht = (wer, funktion, datum, zurueck) => (zurueck === undefined
++  ? rpc(wer, "select public.tagesbericht_kann_nicht(p_funktion_id => $1, p_datum => $2) r", [funktion, datum])
++  : rpc(wer, "select public.tagesbericht_kann_nicht(p_funktion_id => $1, p_datum => $2, p_zurueck => $3) r", [funktion, datum, zurueck]));
++const vLesen = (wer, von, bis) => rpc(wer, "select public.tagesbericht_vertretung_lesen(p_von => $1, p_bis => $2) r", [von, bis]);
++const plan = (wer, von, bis) => rpc(wer, "select public.tagesbericht_vertretungsplan($1, $2) r", [von, bis]);
++const traeger = async (f, d) => (await eins("select public.tagesbericht_traeger_am($1, $2) r", [f, d])).r;
++const wer = (t) => Object.keys(K).find((k) => K[k].sub === t?.traeger) ?? null;
++/** [art, qui, rang] et les drapeaux qui ne valent pas leur défaut (werktag false, konflikt true, in_kraft false). */
++const kurz = (t) => t && [t.art, wer(t), t.rang, ...(t.werktag ? [] : ["we"]), ...(t.konflikt ? ["konflikt"] : []), ...(t.in_kraft ? [] : ["aus"])];
++const schalter = (werte) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
++  on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'tagesbericht:modul' - 'tagesbericht:vertretung') || excluded.value`,
++  [JSON.stringify(werte)]);
++const AUS = { "tagesbericht:modul": "an" };
++const AN = { "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" };
++const RECHTE = "select permission, rolle::text r from public.role_permissions order by 1, 2";
++const schl = (x) => x.permission + "|" + x.r;
++const zuord = (id) => eins("select art, rang, gueltig_ab::text ab, gueltig_bis::text bis, archiviert_am is not null arch, korrekturen from public.tagesbericht_zuordnungen where id = $1", [id]);
++/** Ce que D écrit (pour « rien écrit »). */
++const standD = () => q(`select 'w' t, to_jsonb(w)::text v from public.tagesbericht_fenster w
++  union all select 'a', to_jsonb(a)::text from public.tagesbericht_absagen a
++  union all select 'z', to_jsonb(z)::text from public.tagesbericht_zuordnungen z
++  union all select 'f', to_jsonb(f)::text from public.tagesbericht_funktionen f order by 1, 2`);
++const zaehler = async () => ({
++  // les bascules de la clé (app_config) et les comptes inactivés par le banc lui-même (profiles, ⑧) : hors du compte
++  event_log: (await eins("select count(*)::int n from public.event_log where tabelle is distinct from 'app_config' and tabelle is distinct from 'profiles'")).n,
++  event_log_tb: (await eins("select count(*)::int n from public.event_log where tabelle like 'tagesbericht%'")).n,
++  app_state: (await eins("select count(*)::int n from public.app_state")).n,
++});
++const LESUNGEN = () => [["anna", null, tag(-30), tag(100)], ["ben", null, tag(-30), tag(100)], ["carl", null, tag(-10), tag(10)],
++  ["dora", null, tag(-10), tag(10)], ["gf", K.ben.sub, tag(-30), tag(100)], ["gf", K.anna.sub, tag(-3), tag(3)]];
++// l'une après l'autre : une seule connexion, et als() y pose le rôle et les claims
++const alleLesen = async () => { const out = []; for (const [w, p, v, b] of LESUNGEN()) out.push(await lesen(w, p, v, b)); return out; };
++const koerper = async () => Object.fromEntries(await Promise.all(ERSETZT.map(async (f) =>
++  [f, (await eins(`select prosrc from pg_proc where oid = 'public.${f}'::regprocedure`)).prosrc])));
++
++beforeAll(async () => {
++  expect(migrationsListe()).toContain(MIG);
++  expect(migrationsListe().at(-1), "la dernière du module").toBe(MIG);
++  // le module joué APRÈS les droits de table de Supabase, comme en prod (ses revoke tiennent alors)
++  db = await weltAufbauen({ ohne: [...DAVOR, MIG] });
++  for (const f of DAVOR) await spielen(db, f);
++  for (const k of Object.values(K)) {
++    await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
++    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
++      [k.sub, k.email, k.role, k.drole || null, k.maId || null, k.name, k.aktiv]);
++  }
++  await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
++    as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$;`);
++  await q("select set_config('tb.heute', $1, false)", [HEUTE]);
++
++  // le décor de la Stufe A, par ses RPC (clé du module seule)
++  await schalter(AUS);
++  const ab = tag(-60);
++  await stamm([
++    { art: "funktion", id: "tank", name: "Tank", position: 1 },
++    { art: "funktion", id: "ln", name: "Leistungsnachweise", position: 2 },
++    { art: "funktion", id: "kasse", name: "Kasse", position: 3 },
++    { art: "thema", id: T.tank, funktion_id: "tank", titel: "Tankbelege prüfen", position: 1, gueltig_ab: ab },
++    { art: "thema", id: T.ln, funktion_id: "ln", titel: "LN schreiben", position: 1, gueltig_ab: ab },
++    { art: "thema", id: T.kasse, funktion_id: "kasse", titel: "Kassenbuch", position: 1, gueltig_ab: ab },
++    { art: "zuordnung", id: Z.anna_tank, profil_id: K.anna.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: ab },
++    { art: "zuordnung", id: Z.ben_tank, profil_id: K.ben.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab },
++    { art: "zuordnung", id: Z.carl_tank, profil_id: K.carl.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab },
++    { art: "zuordnung", id: Z.dora_ln, profil_id: K.dora.sub, funktion_id: "ln", rolle: "haupt", gueltig_ab: ab },
++    { art: "zuordnung", id: Z.emil_ln, profil_id: K.emil.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab },
++    { art: "zuordnung", id: Z.ben_ln, profil_id: K.ben.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab },
++    // Q6 en Stufe A : deux titulaires de la caisse, sans case (rien ne l'interdisait)
++    { art: "zuordnung", id: Z.anna_kasse, profil_id: K.anna.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: ab },
++    { art: "zuordnung", id: Z.dora_kasse, profil_id: K.dora.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: ab },
++    { art: "zuordnung", id: Z.carl_kasse, profil_id: K.carl.sub, funktion_id: "kasse", rolle: "vertretung", gueltig_ab: ab },
++  ]);
++  await schreiben("anna", tag(-3), { status: "buero", eintraege: [{ thema_id: T.tank, erledigt: TXT.anna }] });
++  await schreiben("anna", tag(-1), { status: "urlaub" });
++  await schreiben("ben", tag(-3), { status: "buero", eintraege: [{ thema_id: T.tank, erledigt: TXT.ben }] });
++  await schreiben("dora", tag(-2), { status: "frei" });
++
++  vorherLesen = await alleLesen();
++  vorherStamm = await stammLesen();
++  koerperVorher = await koerper();
++  await schalter({});
++  rechteVorher = await q(RECHTE);
++  zaehlerVorher = await zaehler();
++}, 600_000);
++afterAll(async () => { await db?.close(); });
++
++describe("Tagesbericht · D0 + D1 · Vertretung", () => {
++  it("⓪ sans la migration : aucune fonction neuve ; puis la migration se joue (deux fois)", async () => {
++    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
++    expect(vorherLesen[1].vertretung_aktiv.map((x) => [x.funktion_id, x.datum]).sort(), "le décor : Stufe A").toEqual([["ln", tag(-2)], ["tank", tag(-1)]]);
++    await spielen(db, MIG);
++    await spielen(db, MIG);
++    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
++  });
++
++  it("① clé absente / « aus » / « ja » : lecture et référentiel au bit près d'avant ; refus · RPC neuves → 42501, rien écrit", async () => {
++    const vorher = await standD();
++    for (const werte of [AUS, { ...AUS, "tagesbericht:vertretung": "aus" }, { ...AUS, "tagesbericht:vertretung": "ja" }]) {
++      await schalter(werte);
++      const w = JSON.stringify(werte);
++      expect(await alleLesen(), w).toEqual(vorherLesen);
++      expect(await stammLesen(), w).toEqual(vorherStamm);
++      for (const k of ["anna", "gf"]) {
++        expect(await code(vLesen(k, tag(0), tag(5))), `${w} ${k}`).toBe("42501");
++        expect(await code(fenster(k, { id: F.anna, von: tag(1), bis: tag(5) })), `${w} ${k}`).toBe("42501");
++        expect(await code(kannNicht(k, "tank", tag(1))), `${w} ${k}`).toBe("42501");
++        expect(await code(plan(k, tag(0), tag(5))), `${w} ${k}`).toBe("42501");
++      }
++    }
++    await schalter(AUS);
++    let meldung = null;
++    try { await vLesen("anna", tag(0), tag(5)); } catch (e) { meldung = e.message; }
++    expect(meldung).toBe("Vertretungs-Funktionen sind ausgeschaltet");
++    for (const werte of [{ "tagesbericht:vertretung": "an" }, { "tagesbericht:modul": "aus", "tagesbericht:vertretung": "an" }]) {
++      await schalter(werte);
++      expect(await code(lesen("ben", null, tag(0), tag(1))), "refus · module absent").toBe("42501");
++      expect(await code(vLesen("ben", tag(0), tag(1)))).toBe("42501");
++      expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(5) }))).toBe("42501");
++      expect(await code(kannNicht("ben", "tank", tag(1)))).toBe("42501");
++      expect(await code(plan("gf", tag(0), tag(5)))).toBe("42501");
++    }
++    expect(await standD(), "rien écrit").toEqual(vorher);
++  });
++
++  it("② refus · anon, Mitarbeiter, bureau inactif, GF inactive → 42501", async () => {
++    await schalter(AN);
++    const vorher = await standD();
++    for (const k of [null, "mia", "ina", "gfx"]) {
++      expect(await code(vLesen(k, tag(0), tag(5))), String(k)).toBe("42501");
++      expect(await code(fenster(k, { id: F.anna, von: tag(1), bis: tag(5) })), String(k)).toBe("42501");
++      expect(await code(kannNicht(k, "tank", tag(1))), String(k)).toBe("42501");
++      expect(await code(plan(k, tag(0), tag(5))), String(k)).toBe("42501");
++    }
++    expect(await standD()).toEqual(vorher);
++  });
++
++  it("③ clé AUS : rang et geteilt ignorés, deux titulaires acceptés (Stufe A) ; D0 trace quand même (passif)", async () => {
++    await schalter(AUS);
++    const ab = tag(-60);
++    expect(await stamm([
++      { art: "funktion", id: "probe", name: "Probe", position: 9, geteilt: true },
++      { art: "zuordnung", id: uid(31), profil_id: K.anna.sub, funktion_id: "probe", rolle: "haupt", gueltig_ab: ab },
++      { art: "zuordnung", id: uid(32), profil_id: K.dora.sub, funktion_id: "probe", rolle: "haupt", gueltig_ab: ab },
++      { art: "zuordnung", id: uid(33), profil_id: K.ben.sub, funktion_id: "probe", rolle: "vertretung", gueltig_ab: ab, rang: 5 },
++      // pour ⑧ (égalités) : des remplaçants sans rang, posés comme en Stufe A, sur des fonctions sans titulaire
++      { art: "funktion", id: "reihe", name: "Reihe", position: 10 },
++      { art: "zuordnung", id: uid(34), profil_id: K.ben.sub, funktion_id: "reihe", rolle: "vertretung", gueltig_ab: tag(-30) },
++      { art: "zuordnung", id: uid(35), profil_id: K.carl.sub, funktion_id: "reihe", rolle: "vertretung", gueltig_ab: tag(-60) },
++      { art: "funktion", id: "reihe2", name: "Reihe 2", position: 11 },
++      { art: "zuordnung", id: uid(36), profil_id: K.carl.sub, funktion_id: "reihe2", rolle: "vertretung", gueltig_ab: ab },
++      { art: "zuordnung", id: uid(37), profil_id: K.ben.sub, funktion_id: "reihe2", rolle: "vertretung", gueltig_ab: ab },
++    ])).toEqual({ angewendet: 10 });
++    expect(await eins("select geteilt from public.tagesbericht_funktionen where id = 'probe'")).toEqual({ geteilt: false });
++    expect((await zuord(uid(33))).rang, "rang ignoré sans la clé").toBeNull();
++    const s = await stammLesen();
++    expect(s.zuordnungen.find((z) => z.id === uid(33))).not.toHaveProperty("rang");
++    expect(s.funktionen.find((f) => f.id === "probe")).not.toHaveProperty("geteilt");
++    // D0 sans clé : la trace est posée (invisible), l'écriture reste celle d'avant
++    expect(await stamm([{ art: "zuordnung", id: uid(33), profil_id: K.ben.sub, funktion_id: "probe", rolle: "vertretung", gueltig_ab: ab, gueltig_bis: tag(50) }]))
++      .toEqual({ angewendet: 1 });
++    const z = await zuord(uid(33));
++    expect(z).toMatchObject({ bis: tag(50), rang: null });
++    expect(z.korrekturen.map((k) => [k.feld, k.vorher])).toEqual([["gueltig_bis", null]]);
++    expect(await stamm([{ art: "funktion", id: "probe", name: "Probe", position: 9, archiviert: true }])).toEqual({ angewendet: 1 });
++  });
++
++  it("④ D0 : une affectation modifiée garde l'ancienne valeur ({ feld, vorher, am }) ; rejeu identique = aucune trace", async () => {
++    await schalter(AN);
++    const ab = tag(-60);
++    const ops = [
++      { art: "zuordnung", id: Z.ben_tank, profil_id: K.ben.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
++      { art: "zuordnung", id: Z.carl_tank, profil_id: K.carl.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab, rang: 2 },
++      { art: "zuordnung", id: Z.emil_ln, profil_id: K.emil.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
++      { art: "zuordnung", id: Z.ben_ln, profil_id: K.ben.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang: 2 },
++    ];
++    expect(await stamm(ops)).toEqual({ angewendet: 4 });
++    const z = await zuord(Z.ben_tank);
++    expect(z.rang).toBe(1);
++    expect(z.korrekturen).toHaveLength(1);
++    expect(z.korrekturen[0]).toMatchObject({ feld: "rang", vorher: null });
++    expect(Object.keys(z.korrekturen[0]).sort()).toEqual(["am", "feld", "vorher"]);
++    expect(await stamm(ops), "rejeu").toEqual({ angewendet: 4 });
++    expect((await zuord(Z.ben_tank)).korrekturen, "rejeu identique : aucune trace").toHaveLength(1);
++    // dates, puis retour : chaque ancienne valeur reste ; rang absent = gardé
++    const c = { art: "zuordnung", id: Z.carl_tank, profil_id: K.carl.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: ab };
++    await stamm([{ ...c, gueltig_bis: tag(200) }]);
++    await stamm([{ ...c, gueltig_ab: tag(-59), gueltig_bis: null }]);
++    await stamm([c]);
++    expect((await zuord(Z.carl_tank)).korrekturen.map((k) => [k.feld, k.vorher])).toEqual([
++      ["rang", null], ["gueltig_bis", null], ["gueltig_ab", ab], ["gueltig_bis", tag(200)], ["gueltig_ab", tag(-59)]]);
++    expect((await zuord(Z.carl_tank)).rang, "rang absent = gardé").toBe(2);
++    // la leitung lit rang, geteilt et korrekturen ; jamais un uuid dans une korrektur
++    const s = await stammLesen();
++    expect(s.zuordnungen.find((x) => x.id === Z.carl_tank)).toMatchObject({ rang: 2, archiviert: false });
++    expect(s.zuordnungen.find((x) => x.id === Z.anna_tank)).toMatchObject({ rang: null, korrekturen: [] });
++    expect(s.funktionen.find((f) => f.id === "kasse")).toMatchObject({ geteilt: false });
++    const alle = JSON.stringify(await q("select korrekturen from public.tagesbericht_zuordnungen"));
++    for (const k of Object.values(K)) expect(alle, k.email).not.toContain(k.sub);
++  });
++
++  it("⑤ rang : null = sans rang ; refus · même rang qui se chevauche → 22023 (tout ou rien) ; refus · 0, 21, x, 1.5 ; refus · rang d'un haupt", async () => {
++    await schalter(AN);
++    const ab = tag(-60);
++    const vorher = await standD();
++    const meldung = async (p) => { try { await p; return null; } catch (e) { return [e.code, e.message]; } };
++    expect(await meldung(stamm([
++      { art: "funktion", id: "ln", name: "LN umbenannt", position: 2 },
++      { art: "zuordnung", id: Z.ben_ln, profil_id: K.ben.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
++    ]))).toEqual(["22023", "Änderung Nr. 2 ungültig — Rang schon vergeben"]);
++    expect(await code(stamm([{ art: "zuordnung", id: uid(40), profil_id: K.carl.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: tag(5), rang: 2 }])),
++      "rang 2 déjà tenu dans la période").toBe("22023");
++    for (const rang of [0, 21, -1, "x", "1", 1.5, true]) {
++      expect(await meldung(stamm([{ art: "zuordnung", id: uid(40), profil_id: K.carl.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: ab, rang }])), String(rang))
++        .toEqual(["22023", "Änderung Nr. 1 ungültig — Rang: ganze Zahl von 1 bis 20"]);
++    }
++    expect(await meldung(stamm([{ art: "zuordnung", id: uid(40), profil_id: K.carl.sub, funktion_id: "ln", rolle: "haupt", gueltig_ab: tag(300), rang: 1 }])),
++      "refus · rang d'un haupt").toEqual(["22023", "Änderung Nr. 1 ungültig — Rang: nur für eine Vertretung"]);
++    expect(await standD(), "rien écrit").toEqual(vorher);
++    // neuve sans rang : sans rang (pas de rang deviné) ; 20 ; null explicite = sans rang ; puis archivée (une trace)
++    const neu = { art: "zuordnung", id: uid(41), profil_id: K.anna.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: tag(-10) };
++    expect(await stamm([neu])).toEqual({ angewendet: 1 });
++    expect((await zuord(uid(41))).rang).toBeNull();
++    await stamm([{ ...neu, rang: 20 }]);
++    expect((await zuord(uid(41))).rang).toBe(20);
++    await stamm([{ ...neu, rang: null }]);
++    expect((await zuord(uid(41))).rang, "null = sans rang").toBeNull();
++    await stamm([{ ...neu, archiviert: true }]);
++    expect((await zuord(uid(41))).korrekturen.map((k) => [k.feld, k.vorher])).toEqual([["rang", null], ["rang", 20], ["archiviert", false]]);
++    // même rang sans chevauchement : permis
++    expect(await stamm([
++      { art: "funktion", id: "post", name: "Post", position: 12 },
++      { art: "zuordnung", id: uid(42), profil_id: K.carl.sub, funktion_id: "post", rolle: "vertretung", gueltig_ab: ab, gueltig_bis: tag(11), rang: 1 },
++      { art: "zuordnung", id: uid(43), profil_id: K.dora.sub, funktion_id: "post", rolle: "vertretung", gueltig_ab: tag(12), rang: 1 },
++    ])).toEqual({ angewendet: 3 });
++  });
++
++  it("⑤ funktionUebergeben (stammOps) passe ; jugé sur l'état FINAL du lot (ouvrir avant de clore passe)", async () => {
++    await schalter(AN);
++    const ab = tag(-60);
++    await stamm([
++      { art: "funktion", id: "abgabe", name: "Abgabe", position: 13 },
++      { art: "zuordnung", id: uid(44), profil_id: K.anna.sub, funktion_id: "abgabe", rolle: "haupt", gueltig_ab: ab },
++      { art: "zuordnung", id: uid(45), profil_id: K.carl.sub, funktion_id: "abgabe", rolle: "vertretung", gueltig_ab: ab, rang: 1 },
++    ]);
++    const ops = funktionUebergeben({ stamm: await stammLesen(), funktion_id: "abgabe", von_profil: K.anna.sub, an_profil: K.carl.sub, ab: tag(5), vonWirdVertretung: true });
++    expect(await stamm(ops)).toEqual({ angewendet: ops.length });
++    const offen = (await stammLesen()).zuordnungen.filter((z) => z.funktion_id === "abgabe" && !z.archiviert && z.gueltig_bis === null);
++    expect(offen.map((z) => [z.profil_id === K.carl.sub ? "carl" : "anna", z.art, z.rang]).sort()).toEqual([["anna", "vertretung", null], ["carl", "haupt", null]]);
++    expect((await zuord(uid(44))).korrekturen.map((k) => [k.feld, k.vorher])).toEqual([["gueltig_bis", null]]);
++    const zurueck = funktionUebergeben({ stamm: await stammLesen(), funktion_id: "abgabe", von_profil: K.carl.sub, an_profil: K.anna.sub, ab: tag(20) });
++    expect(await stamm([...zurueck].reverse()), "ouvrir avant de clore").toEqual({ angewendet: zurueck.length });
++    await stamm([{ art: "funktion", id: "abgabe", name: "Abgabe", position: 13, archiviert: true }]);
++  });
++
++  it("⑥ Q6 : konflikt d'avant ; refus · un titulaire de plus ou élargi sans « geteilt », décocher → 22023 ; avec la case → partagée", async () => {
++    await schalter(AN);
++    const ab = tag(-60);
++    expect(kurz(await traeger("kasse", tag(0))), "deux titulaires d'avant, sans case").toEqual(["ungedeckt", null, null, "konflikt"]);
++    const carlKasse = { art: "zuordnung", id: Z.carl_kasse, profil_id: K.carl.sub, funktion_id: "kasse", rolle: "vertretung", gueltig_ab: ab, rang: 1 };
++    expect(await stamm([carlKasse]), "un rang reste réglable").toEqual({ angewendet: 1 });
++    const vorher = await standD();
++    const meldung = async (p) => { try { await p; return null; } catch (e) { return [e.code, e.message]; } };
++    const zwei = ["22023", "Änderung Nr. 1 ungültig — Zwei Hauptverantwortliche gleichzeitig nur bei geteilter Funktion"];
++    expect(await meldung(stamm([{ art: "zuordnung", id: uid(46), profil_id: K.carl.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: tag(30) }])),
++      "refus · un second titulaire de Tank").toEqual(zwei);
++    expect(await meldung(stamm([{ art: "zuordnung", id: Z.dora_kasse, profil_id: K.dora.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: tag(-61) }])),
++      "refus · élargir un titulaire en conflit").toEqual(zwei);
++    expect(await meldung(stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3, geteilt: false }])), "refus · décocher")
++      .toEqual(["22023", "Änderung Nr. 1 ungültig — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden"]);
++    expect(await standD(), "rien écrit").toEqual(vorher);
++    expect(await stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3, geteilt: true }])).toEqual({ angewendet: 1 });
++    expect((await stammLesen()).funktionen.find((f) => f.id === "kasse")).toMatchObject({ geteilt: true });
++    expect(kurz(await traeger("kasse", tag(0)))).toEqual(["haupt", "anna", null]);
++    expect(await stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3 }]), "absente = gardée").toEqual({ angewendet: 1 });
++    expect(await eins("select geteilt from public.tagesbericht_funktionen where id = 'kasse'")).toEqual({ geteilt: true });
++  });
++
++  it("⑦ fenêtre : soi, future ; rejeu ; modifier (trace par rôle) ; refus · version → PT409", async () => {
++    await schalter(AN);
++    const w = await fenster("anna", { id: F.anna, von: tag(1), bis: tag(5) });
++    expect(w).toEqual({ id: F.anna, profil_id: K.anna.sub, von: tag(1), bis: tag(5), version: 1, archiviert: false, rueckwirkend: false });
++    expect(await eins("select quelle from public.tagesbericht_fenster where id = $1", [F.anna])).toEqual({ quelle: "selbst" });
++    expect(await fenster("anna", { id: F.anna, von: tag(1), bis: tag(5) }), "rejeu (sans version)").toEqual(w);
++    expect(await fenster("anna", { id: F.anna, profil_id: K.anna.sub, von: tag(1), bis: tag(5), grund: "ignoriert" }, 7), "rejeu (version quelconque, champ en trop)").toEqual(w);
++    expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(6) }, 2)), "refus · version").toBe("PT409");
++    expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(6) })), "refus · version absente").toBe("PT409");
++    expect(await fenster("anna", { id: F.anna, von: tag(1), bis: tag(6) }, 1)).toMatchObject({ bis: tag(6), version: 2 });
++    const k = (await eins("select korrekturen from public.tagesbericht_fenster where id = $1", [F.anna])).korrekturen;
++    expect(k).toHaveLength(1);
++    expect(k[0]).toMatchObject({ feld: "bis", vorher: tag(5), durch: "selbst" });
++    expect(Object.keys(k[0]).sort()).toEqual(["am", "durch", "feld", "vorher"]);
++  });
++
++  it("⑦ la leitung pose pour un autre (quelle leitung) ; ouverte puis finie ; id du serveur ; refus · un bureau pour un autre → 42501", async () => {
++    await schalter(AN);
++    expect(await fenster("gf", { id: F.ben, profil_id: K.ben.sub, von: tag(2), bis: tag(2) })).toMatchObject({ profil_id: K.ben.sub, version: 1 });
++    expect(await fenster("gf", { id: F.dora, profil_id: K.dora.sub, von: tag(5), bis: tag(5) })).toMatchObject({ profil_id: K.dora.sub });
++    expect(await fenster("gf", { id: F.anna_spaet, profil_id: K.anna.sub, von: tag(95), bis: tag(96) })).toMatchObject({ profil_id: K.anna.sub });
++    expect((await q("select quelle from public.tagesbericht_fenster where id = any ($1) order by quelle", [[F.ben, F.dora, F.anna_spaet]])).map((x) => x.quelle))
++      .toEqual(["leitung", "leitung", "leitung"]);
++    expect(await fenster("gf", { id: F.gf, von: tag(30), bis: null })).toMatchObject({ profil_id: K.gf.sub, bis: null });
++    expect(await fenster("gf", { id: F.gf, von: tag(30), bis: tag(31) }, 1)).toMatchObject({ bis: tag(31), version: 2 });
++    const ohneId = await fenster("gf", { id: null, von: tag(40), bis: tag(41) });
++    expect(ohneId.id).toMatch(/^[0-9a-f-]{36}$/);
++    const vorher = await standD();
++    expect(await code(fenster("ben", { id: uid(60), profil_id: K.anna.sub, von: tag(7), bis: tag(8) }))).toBe("42501");
++    expect(await code(fenster("ben", { id: F.anna, von: tag(1), bis: tag(9) }, 2)), "l'id de la fenêtre d'un autre").toBe("42501");
++    expect(await code(fenster("ben", { id: F.anna, archiviert: true }, 2))).toBe("42501");
++    expect(await standD()).toEqual(vorher);
++  });
++
++  it("⑦ refus · dates, chevauchement, forme, personne → 22023 (messages de traegerAm.js), rien écrit", async () => {
++    await schalter(AN);
++    const vorher = await standD();
++    const meldung = async (p) => { try { await p; return null; } catch (e) { return [e.code, e.message]; } };
++    const DATUM = "Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)";
++    const FORM = "Eingabe ungültig — keine Abwesenheit";
++    const neu = (x) => ({ id: uid(61), von: tag(10), bis: tag(12), ...x });
++    for (const [x, m] of [[{ bis: tag(9) }, "Abwesenheit: bis liegt vor von"], [{ von: tag(10), bis: tag(410) }, "Abwesenheit: höchstens 400 Tage"],
++      [{ von: tag(401), bis: tag(402) }, DATUM], [{ von: "2025-12-31", bis: "2026-01-02" }, DATUM], [{ von: null }, DATUM],
++      [{ von: "2026-13-01" }, DATUM], [{ bis: "morgen" }, DATUM], [{ id: "keine-uuid" }, FORM], [{ profil_id: "x" }, FORM],
++      [{ archiviert: "vielleicht" }, FORM], [{ archiviert: true }, FORM],
++      [{ von: tag(6), bis: tag(7) }, "Abwesenheit überschneidet sich mit einer anderen — bitte die bestehende ändern"]]) {
++      expect(await meldung(fenster("anna", neu(x))), JSON.stringify(x)).toEqual(["22023", m]);
++    }
++    expect(await code(fenster("gf", { id: uid(61), profil_id: K.emil.sub, von: tag(100), bis: tag(499) })), "400 jours : permis").toBe("ok");
++    await fenster("gf", { id: uid(61), profil_id: K.emil.sub, archiviert: true }, 1);
++    expect(await code(fenster("anna", null)), "null").toBe("22023");
++    expect(await code(rpc("anna", "select public.tagesbericht_fenster_schreiben('[1]'::jsonb, null) r")), "tableau").toBe("22023");
++    for (const p of [K.ina.sub, K.mia.sub]) {
++      expect(await meldung(fenster("gf", { id: uid(62), profil_id: p, von: tag(10), bis: tag(11) })))
++        .toEqual(["22023", "Person unbekannt oder kein aktives Büro-Konto"]);
++    }
++    expect(await meldung(fenster("gf", { id: F.ben, profil_id: K.anna.sub, von: tag(2), bis: tag(2) }, 1)))
++      .toEqual(["22023", "Eingabe ungültig — eine Abwesenheit wechselt nie die Person"]);
++    const nachher = await standD();
++    expect(nachher.filter((x) => !x.v.includes(uid(61)))).toEqual(vorher);
++  });
++
++  it("⑦ rétroactif (> 7 jours) : permis et marqué rueckwirkend ; archiver ; rejeu ; refus · modifier l'archivée → 22023", async () => {
++    await schalter(AN);
++    expect(await fenster("anna", { id: F.anna_alt, von: tag(-7), bis: tag(-7) }), "7 jours : pas rétroactif").toMatchObject({ rueckwirkend: false });
++    const w = await fenster("anna", { id: F.anna_alt, von: tag(-20), bis: tag(-7) }, 1);
++    expect(w).toMatchObject({ von: tag(-20), rueckwirkend: true, version: 2 });
++    const a = await fenster("anna", { id: F.anna_alt, von: tag(-20), bis: tag(-7), archiviert: true }, 2);
++    expect(a).toMatchObject({ archiviert: true, version: 3, rueckwirkend: true });
++    expect(await fenster("anna", { id: F.anna_alt, archiviert: true }, 1), "rejeu").toEqual(a);
++    let m = null;
++    try { await fenster("anna", { id: F.anna_alt, von: tag(-20), bis: tag(-7) }, 3); } catch (e) { m = [e.code, e.message]; }
++    expect(m).toEqual(["22023", "Abwesenheit ist archiviert"]);
++    expect((await eins("select korrekturen from public.tagesbericht_fenster where id = $1", [F.anna_alt])).korrekturen.map((k) => [k.feld, k.vorher, k.durch]))
++      .toEqual([["von", tag(-7), "selbst"], ["archiviert", false, "selbst"]]);
++    expect((await eins("select count(*)::int n from public.tagesbericht_fenster")).n, "aucun DELETE").toBe(8);
++  });
++
++  it("⑧ traeger_am : haupt ; vertretung (fenêtre, statut) avec rang ; rang suivant ; inactif ; week-end, férié RP ; inconnue → null", async () => {
++    await schalter(AN);
++    expect(await traeger("tank", tag(0))).toEqual({ funktion_id: "tank", datum: tag(0), traeger: K.anna.sub, art: "haupt", rang: null,
++      geteilt: false, werktag: true, in_kraft: true, konflikt: false });
++    expect(kurz(await traeger("tank", tag(1))), "fenêtre de la titulaire").toEqual(["vertretung", "ben", 1]);
++    expect(kurz(await traeger("tank", tag(2))), "le rang 1 aussi absent").toEqual(["vertretung", "carl", 2]);
++    expect(kurz(await traeger("tank", tag(3))), "samedi : personne n'est appelé").toEqual(["haupt", "anna", null, "we"]);
++    expect(kurz(await traeger("tank", "2026-12-25")), "férié RP").toEqual(["haupt", "anna", null, "we"]);
++    expect(kurz(await traeger("tank", tag(-1))), "statut urlaub du jour").toEqual(["vertretung", "ben", 1]);
++    expect(kurz(await traeger("ln", tag(-2))), "statut frei du jour").toEqual(["vertretung", "emil", 1]);
++    await q("update public.profiles set aktiv = false where id = $1", [K.emil.sub]);
++    expect(kurz(await traeger("ln", tag(-2))), "remplaçant inactif : sauté").toEqual(["vertretung", "ben", 2]);
++    await q("update public.profiles set aktiv = true where id = $1", [K.emil.sub]);
++    await q("update public.profiles set aktiv = false where id = $1", [K.dora.sub]);
++    expect(kurz(await traeger("ln", tag(0))), "titulaire inactive = absente").toEqual(["vertretung", "emil", 1]);
++    await q("update public.profiles set aktiv = true where id = $1", [K.dora.sub]);
++    expect(kurz(await traeger("ln", tag(0)))).toEqual(["haupt", "dora", null]);
++    for (const [f, d] of [["gibtsnicht", tag(0)], [null, tag(0)], ["tank", null]]) expect(await traeger(f, d), `${f} ${d}`).toBeNull();
++    // archivée (Berlin, 20.11 00:30) : en vigueur jusqu'à ce jour inclus, puis plus
++    await q("update public.tagesbericht_funktionen set archiviert_am = '2026-11-19T23:30:00Z' where id = 'probe'");
++    expect(kurz(await traeger("probe", tag(2))), "le jour de l'archivage (deux titulaires sans case)").toEqual(["ungedeckt", null, null, "konflikt"]);
++    expect(kurz(await traeger("probe", tag(5)))).toEqual(["ungedeckt", null, null, "aus"]);
++  });
++
++  it("⑧ traeger_am : fonction partagée ; vacante ; égalités (rang null en dernier, début, profil) ; refus · appel direct → 42501", async () => {
++    await schalter(AN);
++    expect(kurz(await traeger("kasse", tag(0))), "les deux là : la première").toEqual(["haupt", "anna", null]);
++    expect((await traeger("kasse", tag(0))).geteilt).toBe(true);
++    expect(kurz(await traeger("kasse", tag(1))), "une absente : l'autre tient").toEqual(["haupt", "dora", null]);
++    expect(kurz(await traeger("kasse", tag(5))), "les deux absentes").toEqual(["vertretung", "carl", 1]);
++    expect(kurz(await traeger("post", tag(0))), "vacante : rang 1").toEqual(["vertretung", "carl", 1]);
++    expect(kurz(await traeger("post", tag(12)))).toEqual(["vertretung", "dora", 1]);
++    expect(kurz(await traeger("post", tag(5))), "carl encore là le 23").toEqual(["vertretung", "carl", 1]);
++    expect(kurz(await traeger("post", tag(3))), "vacante, samedi").toEqual(["ungedeckt", null, null, "we"]);
++    await stamm([{ art: "funktion", id: "leer", name: "Leer", position: 14 }]);
++    expect(kurz(await traeger("leer", tag(0))), "personne").toEqual(["ungedeckt", null, null]);
++    expect(kurz(await traeger("reihe", tag(0))), "sans rang : le début le plus ancien").toEqual(["vertretung", "carl", null]);
++    expect(kurz(await traeger("reihe2", tag(0))), "même début : le profil").toEqual(["vertretung", "ben", null]);
++    await stamm([{ art: "zuordnung", id: uid(34), profil_id: K.ben.sub, funktion_id: "reihe", rolle: "vertretung", gueltig_ab: tag(-30), rang: 1 }]);
++    expect(kurz(await traeger("reihe", tag(0))), "un rang passe avant null").toEqual(["vertretung", "ben", 1]);
++    expect((await zuord(uid(35))).rang, "l'autre reste sans rang").toBeNull();
++    for (const k of ["ben", "gf", null]) {
++      expect(await code(als(k, () => q("select public.tagesbericht_traeger_am('tank', $1)", [tag(0)]))), String(k)).toBe("42501");
++      expect(await code(als(k, () => q("select public.tagesbericht_abwesend_am($1, $2)", [K.anna.sub, tag(1)]))), String(k)).toBe("42501");
++    }
++    // ces fonctions d'essai sortent du monde (archivées, à une date passée fixe) : la suite ne lit que tank, ln, kasse
++    await stamm(["post", "leer", "reihe", "reihe2"].map((id, i) => ({ art: "funktion", id, name: id, position: 20 + i, archiviert: true })));
++    await q("update public.tagesbericht_funktionen set archiviert_am = '2026-11-01T10:00:00Z' where archiviert_am is not null");
++  });
++
++  it("⑨ « Kann nicht vertreten » : l'appelé seul, rang suivant, sans motif ; rejeu ; retrait ; rend { funktion_id, datum, kann_nicht }", async () => {
++    await schalter(AN);
++    const r = await kannNicht("carl", "tank", tag(2));
++    expect(r).toEqual({ funktion_id: "tank", datum: tag(2), kann_nicht: true });
++    expect(kurz(await traeger("tank", tag(2))), "plus personne").toEqual(["ungedeckt", null, null]);
++    expect(await kannNicht("carl", "tank", tag(2)), "rejeu (il n'est plus appelé)").toEqual(r);
++    expect((await eins("select count(*)::int n from public.tagesbericht_absagen where profil_id = $1", [K.carl.sub])).n, "une ligne").toBe(1);
++    expect(await kannNicht("carl", "tank", tag(2), true)).toEqual({ funktion_id: "tank", datum: tag(2), kann_nicht: false });
++    expect(kurz(await traeger("tank", tag(2)))).toEqual(["vertretung", "carl", 2]);
++    expect(await kannNicht("carl", "tank", tag(2), true), "retrait rejoué").toMatchObject({ kann_nicht: false });
++    await kannNicht("carl", "tank", tag(2));
++    expect(await eins("select count(*)::int n, count(archiviert_am)::int arch from public.tagesbericht_absagen where profil_id = $1", [K.carl.sub]))
++      .toEqual({ n: 2, arch: 1 });
++    expect(await kannNicht("ben", "tank", tag(1))).toMatchObject({ kann_nicht: true });
++    expect(kurz(await traeger("tank", tag(1))), "le rang suivant").toEqual(["vertretung", "carl", 2]);
++    expect(Object.keys(await kannNicht("ben", "tank", tag(1))).sort()).toEqual(["datum", "funktion_id", "kann_nicht"]);
++  });
++
++  it("⑨ refus · pas appelé ce jour-là → 42501 ; date passée / > 90 jours, fonction inconnue ou archivée → 22023 ; rien écrit", async () => {
++    await schalter(AN);
++    const vorher = await standD();
++    expect(await code(kannNicht("carl", "tank", tag(5))), "rang 2, le rang 1 est là").toBe("42501");
++    expect(await code(kannNicht("ben", "tank", tag(0))), "la titulaire est là").toBe("42501");
++    expect(await code(kannNicht("anna", "tank", tag(1))), "titulaire").toBe("42501");
++    expect(await code(kannNicht("dora", "tank", tag(1))), "sans affectation").toBe("42501");
++    expect(await code(kannNicht("anna", "tank", tag(1), true)), "retrait sans affectation").toBe("42501");
++    for (const [f, d] of [["tank", tag(-1)], ["tank", tag(91)], ["tank", null], ["gibtsnicht", tag(1)], ["probe", tag(1)], [null, tag(1)]]) {
++      expect(await code(kannNicht("ben", f, d)), `${f} ${d}`).toBe("22023");
++    }
++    expect(await standD()).toEqual(vorher);
++  });
++
++  it("⑩ tagesbericht_lesen sous la clé : vertretung_aktiv v2 (rang, borné à [heute − 7 ; heute + 90]) et rang, même forme", async () => {
++    await schalter(AN);
++    const b = await lesen("ben", null, tag(-10), tag(10));
++    expect(b.vertretung_aktiv).toEqual([
++      { funktion_id: "tank", datum: tag(-1), rang: 1 }, { funktion_id: "tank", datum: tag(5), rang: 1 }, { funktion_id: "tank", datum: tag(6), rang: 1 }]);
++    const c = await lesen("carl", null, tag(-10), tag(10));
++    expect(c.vertretung_aktiv).toEqual([{ funktion_id: "tank", datum: tag(1), rang: 2 }, { funktion_id: "kasse", datum: tag(5), rang: 1 }]);
++    expect((await lesen("emil", null, tag(-10), tag(10))).vertretung_aktiv).toEqual([
++      { funktion_id: "ln", datum: tag(-2), rang: 1 }, { funktion_id: "ln", datum: tag(5), rang: 1 }]);
++    expect(await lesen("gf", K.ben.sub, tag(-10), tag(10)), "la leitung lit la même chose").toEqual(b);
++    expect((await lesen("ben", null, tag(80), tag(100))).vertretung_aktiv, "heute + 95 : hors borne").toEqual([]);
++    expect((await lesen("ben", null, tag(5), tag(5))).vertretung_aktiv).toEqual([{ funktion_id: "tank", datum: tag(5), rang: 1 }]);
++    expect(b.zuordnungen.map((z) => [z.funktion_id, z.art, z.rang]).sort()).toEqual([["ln", "vertretung", 2], ["tank", "vertretung", 1]]);
++    expect(Object.keys(b).sort(), "aucune clé neuve").toEqual(Object.keys(vorherLesen[1]).sort());
++  });
++
++  it("⑩ tagesbericht_vertretung_lesen (soi, ≤ 62 jours) : fenster, zu_vertreten, kann_nicht, vertreter ; refus · période → 22023", async () => {
++    await schalter(AN);
++    const b = await vLesen("ben", tag(-10), tag(10));
++    expect(Object.keys(b).sort()).toEqual(["bis", "fenster", "kann_nicht", "vertreter", "von", "zu_vertreten"]);
++    expect(b.zu_vertreten).toEqual((await lesen("ben", null, tag(-10), tag(10))).vertretung_aktiv);
++    expect(b.fenster).toEqual([{ id: F.ben, profil_id: K.ben.sub, von: tag(2), bis: tag(2), version: 1, archiviert: false, rueckwirkend: false }]);
++    expect(b.kann_nicht).toEqual([{ funktion_id: "tank", datum: tag(1) }]);
++    expect(b.vertreter).toEqual([]);
++    expect((await vLesen("carl", tag(-10), tag(10))).kann_nicht).toEqual([{ funktion_id: "tank", datum: tag(2) }]);
++    const a = await vLesen("anna", tag(-10), tag(10));
++    expect(a.fenster.map((w) => [w.id, w.von, w.bis])).toEqual([[F.anna, tag(1), tag(6)]]);
++    expect(a.vertreter.map((v) => [v.funktion_id, Object.keys(K).find((k) => K[k].sub === v.profil_id), v.rang])).toEqual([
++      ["kasse", "carl", 1], ["tank", "ben", 1], ["tank", "carl", 2]]);
++    expect(Object.keys(a.vertreter[0]).sort()).toEqual(["funktion_id", "profil_id", "rang"]);
++    expect(a.zu_vertreten).toEqual([]);
++    for (const [v, bis] of [[tag(0), tag(63)], [tag(5), tag(4)], [null, tag(1)], [tag(1), null]]) expect(await code(vLesen("ben", v, bis)), `${v} ${bis}`).toBe("22023");
++    expect(await code(vLesen("ben", tag(0), tag(62)))).toBe("ok");
++    const sig = await q(`select pg_get_function_identity_arguments(p.oid) a from pg_proc p join pg_namespace n on n.oid = p.pronamespace
++      where n.nspname = 'public' and p.proname = 'tagesbericht_vertretung_lesen'`);
++    expect(sig, "aucun paramètre de profil").toEqual([{ a: "p_von date, p_bis date" }]);
++  });
++
++  it("⑪ NON-FUITE : le remplaçant ne reçoit aucun statut d'autrui, aucune fenêtre, aucune source ni id de titulaire", async () => {
++    await schalter(AN);
++    await schreiben("anna", tag(0), { status: "krank" });   // l'appel du matin, dans SON rapport
++    for (const k of ["ben", "carl", "emil"]) {
++      for (const r of [await lesen(k, null, tag(-10), tag(10)), await lesen(k, null, tag(-30), tag(100)), await vLesen(k, tag(-10), tag(10)),
++        await vLesen(k, tag(0), tag(62))]) {
++        const json = JSON.stringify(r);
++        for (const s of STATUS_OHNE_BERICHT) expect(json, `${k} ${s}`).not.toContain(`"${s}"`);
++        for (const andere of ["anna", "dora"]) expect(json, `${k} : id de ${andere}`).not.toContain(K[andere].sub);
++        for (const id of [F.anna, F.anna_alt, F.anna_spaet, F.dora, F.gf]) expect(json, `${k} : fenêtre d'autrui`).not.toContain(id);
++        for (const wort of ["quelle", "leitung", "selbst", "korrekturen", TXT.anna]) expect(json, `${k} ${wort}`).not.toContain(wort);
++        for (const w of r.fenster ?? []) expect(w.profil_id, "seulement les siennes").toBe(K[k].sub);
++        for (const v of r.vertretung_aktiv ?? r.zu_vertreten) expect(Object.keys(v).sort()).toEqual(["datum", "funktion_id", "rang"]);
++      }
++    }
++    expect((await vLesen("ben", tag(0), tag(0))).zu_vertreten, "la fonction est « zu vertreten », sans dire pourquoi")
++      .toEqual([{ funktion_id: "tank", datum: tag(0), rang: 1 }]);
++    expect(JSON.stringify(await fenster("ben", { id: F.ben, profil_id: K.ben.sub, von: tag(2), bis: tag(2) }))).not.toMatch(/leitung|quelle/);
++    // aucune colonne de motif, de catégorie ni de statut dans les objets D
++    const spalten = async (t) => (await q("select column_name c from information_schema.columns where table_schema = 'public' and table_name = $1 order by 1", [t])).map((x) => x.c);
++    expect(await spalten("tagesbericht_fenster")).toEqual(["archiviert_am", "bis", "erstellt_am", "geaendert_am", "id", "korrekturen",
++      "profil_id", "quelle", "rueckwirkend", "version", "von"]);
++    expect(await spalten("tagesbericht_absagen")).toEqual(["archiviert_am", "datum", "erstellt_am", "funktion_id", "id", "profil_id"]);
++    const alles = JSON.stringify(await q("select * from public.tagesbericht_fenster")) + JSON.stringify(await q("select * from public.tagesbericht_absagen"));
++    for (const s of STATUS_OHNE_BERICHT) expect(alles, s).not.toContain(s);
++    expect(await code(plan("ben", tag(0), tag(5))), "un bureau ne lit jamais le plan").toBe("42501");
++  });
++
++  it("⑫ Vertretungsplan (leitung) : jour × fonction = traeger_am ; fenêtres avec quelle, rangs, « Kann nicht » ; refus · > 62 jours → 22023", async () => {
++    await schalter(AN);
++    const p = await plan("gf", tag(0), tag(6));
++    expect(Object.keys(p).sort()).toEqual(["bis", "fenster", "funktionen", "kann_nicht", "raenge", "tage", "von"]);
++    expect(p.funktionen.map((f) => [f.id, f.geteilt])).toEqual([["tank", false], ["ln", false], ["kasse", true]]);
++    expect(p.tage).toHaveLength(21);
++    for (const z of p.tage) {
++      const t = await traeger(z.funktion_id, z.datum);
++      delete t.geteilt; delete t.in_kraft;
++      expect(z, `${z.funktion_id} ${z.datum}`).toEqual(t);
++    }
++    expect(Object.keys(p.tage[0]).sort()).toEqual(["art", "datum", "funktion_id", "konflikt", "rang", "traeger", "werktag"]);
++    expect(p.tage.slice(0, 3).map((z) => z.funktion_id), "jour d'abord, puis fonction").toEqual(["tank", "ln", "kasse"]);
++    expect(p.tage.filter((z) => z.funktion_id === "tank").map((z) => [z.datum, z.art, wer(z), z.werktag])).toEqual([
++      [tag(0), "vertretung", "ben", true], [tag(1), "vertretung", "carl", true], [tag(2), "ungedeckt", null, true],
++      [tag(3), "haupt", "anna", false], [tag(4), "haupt", "anna", false], [tag(5), "vertretung", "ben", true], [tag(6), "vertretung", "ben", true]]);
++    expect(p.fenster.map((w) => [w.id, w.quelle])).toEqual([[F.anna, "selbst"], [F.ben, "leitung"], [F.dora, "leitung"]]);
++    expect(p.raenge.map((r) => [r.funktion_id, wer({ traeger: r.profil_id }), r.rang])).toEqual([
++      ["kasse", "carl", 1], ["ln", "emil", 1], ["ln", "ben", 2], ["tank", "ben", 1], ["tank", "carl", 2]]);
++    expect(Object.keys(p.raenge[0]).sort()).toEqual(["funktion_id", "gueltig_ab", "gueltig_bis", "profil_id", "rang", "zuordnung_id"]);
++    expect(p.kann_nicht.map((a) => [a.funktion_id, wer({ traeger: a.profil_id }), a.datum])).toEqual([["tank", "ben", tag(1)], ["tank", "carl", tag(2)]]);
++    expect((await plan("gf", tag(0), tag(62))).tage).toHaveLength(3 * 63);
++    for (const [v, b] of [[tag(0), tag(63)], [tag(5), tag(4)], [null, tag(1)]]) expect(await code(plan("gf", v, b)), `${v} ${b}`).toBe("22023");
++  });
++
++  it("⑬ clé remise AUS avec des données D : lecture d'avant (v1 par le statut seul), référentiel d'avant, RPC neuves 42501", async () => {
++    await schalter(AUS);
++    const b = await lesen("ben", null, tag(-10), tag(10));
++    expect(Object.keys(b).sort()).toEqual(["funktionen", "person", "profil_id", "standard", "tage", "themen", "vertretung_aktiv", "zuordnungen"]);
++    expect(b.vertretung_aktiv.map((x) => [x.funktion_id, x.datum]).sort(), "les fenêtres et « Kann nicht » ne comptent plus")
++      .toEqual([["ln", tag(-2)], ["tank", tag(-1)], ["tank", tag(0)]]);
++    for (const v of b.vertretung_aktiv) expect(Object.keys(v).sort()).toEqual(["datum", "funktion_id"]);
++    for (const z of b.zuordnungen) expect(z).not.toHaveProperty("rang");
++    const s = await stammLesen();
++    for (const z of s.zuordnungen) { expect(z).not.toHaveProperty("rang"); expect(z).not.toHaveProperty("korrekturen"); }
++    for (const f of s.funktionen) expect(f).not.toHaveProperty("geteilt");
++    expect(await code(vLesen("ben", tag(0), tag(1)))).toBe("42501");
++    expect(await code(fenster("anna", { id: F.anna, von: tag(1), bis: tag(7) }, 2))).toBe("42501");
++    expect(await code(kannNicht("ben", "tank", tag(5)))).toBe("42501");
++    expect(await code(plan("gf", tag(0), tag(1)))).toBe("42501");
++    // sans la clé, un deuxième titulaire passe comme en Stufe A (puis on le retire : archivé)
++    const z = { art: "zuordnung", id: uid(47), profil_id: K.carl.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: tag(30) };
++    expect(await stamm([z])).toEqual({ angewendet: 1 });
++    expect(await stamm([{ ...z, archiviert: true }])).toEqual({ angewendet: 1 });
++  });
++
++  it("⑭ aucune ligne neuve dans event_log ni app_state", async () => {
++    expect(await zaehler()).toEqual(zaehlerVorher);
++  });
++
++  it("⑮ refus · tables et fonctions internes en direct → 42501 ; droits EXECUTE ; RLS ; classes ; role_permissions ; texte de la migration", async () => {
++    await schalter(AN);
++    const ARG = { "()": "", "(uuid,date)": `'${K.anna.sub}', '${tag(0)}'`, "(text,date)": `'tank', '${tag(0)}'`,
++      "(uuid,date,date)": `'${K.anna.sub}', '${tag(0)}', '${tag(1)}'`, "(uuid)": `'${F.anna}'` };
++    for (const k of ["ben", "gf", null]) {
++      for (const t of ["tagesbericht_fenster", "tagesbericht_absagen"]) {
++        expect(await code(als(k, () => q(`select * from public.${t}`))), `${k} ${t}`).toBe("42501");
++        expect(await code(als(k, () => q(`update public.${t} set archiviert_am = now()`))), `${k} ${t}`).toBe("42501");
++      }
++      expect(await code(als(k, () => q("select rang, korrekturen from public.tagesbericht_zuordnungen"))), String(k)).toBe("42501");
++      expect(await code(als(k, () => q("select geteilt from public.tagesbericht_funktionen"))), String(k)).toBe("42501");
++      for (const f of HELFER) {
++        const sig = f.slice(f.indexOf("("));
++        expect(await code(als(k, () => q(`select public.${f.slice(0, f.indexOf("("))}(${ARG[sig]})`))), `${k} ${f}`).toBe("42501");
++      }
++    }
++    for (const f of [...RPC, ...ERSETZT]) {
++      expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') anon,
++        has_function_privilege('authenticated', 'public.${f}', 'execute') auth,
++        (select prosecdef from pg_proc where oid = 'public.${f}'::regprocedure) def,
++        (select proconfig from pg_proc where oid = 'public.${f}'::regprocedure) cfg`), f)
++        .toEqual({ anon: false, auth: true, def: true, cfg: ['search_path=""'] });
++    }
++    for (const f of HELFER) {
++      expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') anon,
++        has_function_privilege('authenticated', 'public.${f}', 'execute') auth,
++        has_function_privilege('service_role', 'public.${f}', 'execute') srv,
++        (select prosecdef from pg_proc where oid = 'public.${f}'::regprocedure) def,
++        (select proconfig from pg_proc where oid = 'public.${f}'::regprocedure) cfg`), f)
++        .toEqual({ anon: false, auth: false, srv: true, def: true, cfg: ['search_path=""'] });
++    }
++    for (const t of ["tagesbericht_fenster", "tagesbericht_absagen", "tagesbericht_zuordnungen", "tagesbericht_funktionen"]) {
++      expect(await eins(`select c.relrowsecurity rls,
++          (select count(*)::int from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname) pol,
++          has_table_privilege('anon', c.oid, 'select,insert,update,delete') anon,
++          has_table_privilege('authenticated', c.oid, 'select,insert,update,delete') auth,
++          (select klasse from public.tabellen_klassen k where k.tabelle = c.relname) klasse
++        from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname = $1`, [t]), t)
++        .toEqual({ rls: true, pol: 0, anon: false, auth: false, klasse: "betrieb" });
++    }
++    expect((await q(RECHTE)).map(schl).sort(), "aucun droit neuf ni retiré").toEqual(rechteVorher.map(schl).sort());
++    const nu = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
++    expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b/i);
++    expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
++    // les seules relations lues ou écrites : celles du module, profiles, app_config, tabellen_klassen — jamais le module
++    // des absences RH, la paie, les congés, le relevé de temps ni le Stundenzettel
++    const rel = [...new Set([...nu.matchAll(/\bpublic\.(\w+)/g)].map((m) => m[1]))].filter((x) => !x.startsWith("tagesbericht_"));
++    expect(rel.sort()).toEqual(["app_config", "profiles", "tabellen_klassen"]);
++    expect(nu, "jamais le module des absences RH ni la paie").not.toMatch(/\b(lohn|urlaub_|abwesenheit_|zeitbefund|stundenzettel|antraege|antrag_)\w*/i);
++    expect(nu, "règle de la maison : jamais 40001 (PostgREST 14 rejoue sans fin), PT409").not.toMatch(/errcode\s*=\s*'40001'/);
++    expect(nu, "aucune colonne ni clé de motif").not.toMatch(/\b(grund|motiv|kategorie)\s+(text|jsonb|varchar)|'(grund|motiv|kategorie|status)'\s*,/i);
++  });
++
++  it("⑯ aller → retour (les 3 corps d'avant mot pour mot, données gardées, la base marche) → re-aller", async () => {
++    await schalter(AN);
++    const anVorher = await alleLesen();
++    const planVorher = await plan("gf", tag(0), tag(6));
++    const vVorher = await vLesen("anna", tag(-10), tag(10));
++    const zeilen = async () => q(`select 'w' t, count(*)::int n from public.tagesbericht_fenster union all
++      select 'a', count(*)::int from public.tagesbericht_absagen union all
++      select 'z', count(*)::int from public.tagesbericht_zuordnungen where rang is not null or korrekturen <> '[]'::jsonb union all
++      select 'f', count(*)::int from public.tagesbericht_funktionen where geteilt order by 1`);
++    const zVorher = await zeilen();
++    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
++    for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
++    expect(await koerper(), "les corps d'avant, mot pour mot").toEqual(koerperVorher);
++    for (const f of ERSETZT) {
++      expect(await eins(`select has_function_privilege('anon', 'public.${f}', 'execute') anon,
++        has_function_privilege('authenticated', 'public.${f}', 'execute') auth`), f).toEqual({ anon: false, auth: true });
++    }
++    expect(await zeilen(), "données gardées").toEqual(zVorher);
++    expect(await code(vLesen("anna", tag(0), tag(1)))).toBe("42883");
++    const b = await lesen("ben", null, tag(-10), tag(10));
++    expect(b.vertretung_aktiv.map((x) => [x.funktion_id, x.datum]).sort(), "v1").toEqual([["ln", tag(-2)], ["tank", tag(-1)], ["tank", tag(0)]]);
++    expect(await stamm([{ art: "funktion", id: "kasse", name: "Kasse", position: 3 }]), "le référentiel d'avant marche").toEqual({ angewendet: 1 });
++    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
++    await spielen(db, MIG);
++    await spielen(db, MIG);   // et la migration aussi
++    expect(await alleLesen()).toEqual(anVorher);
++    expect(await plan("gf", tag(0), tag(6))).toEqual(planVorher);
++    expect(await vLesen("anna", tag(-10), tag(10))).toEqual(vVorher);
++    expect(await zeilen()).toEqual(zVorher);
++    expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
++  });
++});
+diff --git a/supabase/baseline/manifest-abweichungen.json b/supabase/baseline/manifest-abweichungen.json
+index 006a8c52aa..81fdaa9bda 100644
+--- a/supabase/baseline/manifest-abweichungen.json
++++ b/supabase/baseline/manifest-abweichungen.json
+@@ -300,7 +300,7 @@
+     "policy:zuweisungen.konto_gueltig_sperre": "ACTE D'EXPLOITATION, pas une migration : konto_gueltig_sperre_setzen(true) (fonction de 20261111424000 ; 20261111424010 la rappelle avec false à la pose et nomme ce geste pour le passage à EIN) pose la policy RESTRICTIVE konto_gueltig_sperre (ALL, authenticated, using/check konto_gueltig()) sur chaque table RLS de public ouverte à authenticated, hors profiles. En Production : porte app_state_c15_schalter « e42_40 » scharf = true, 265 policies dans public (+1 sur storage.objects, hors manifeste), lus en lecture seule le 25.11 01:23:58Z. Le PGlite rejoue 424010 : aucune policy. Sans objet si la porte revient à AUS avec konto_gueltig_sperre_setzen(false)."
+   },
+   "ausstehend": {
+-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · REMESURÉ 25.11 (manifeste de Production relu 01:16Z en lecture seule, 1094 migrations, dernière 20261124210000) : les lignes des versions posées depuis le 11.11 sont retirées, avec leurs notes (historique : git log de ce fichier). · 20261124220000 (Tagesbericht, import du classeur) : tagesbericht_import (fonction + corps), colonne tagesbericht_tage.quelle et sa contrainte ; mesuré par rejeu PGlite pas à pas sur ef19f00be8. · 20261124230000 (Tagesbericht, rappels) : table tagesbericht_erinnerungen (colonnes, contraintes, index, droits) et les fonctions tagesbericht_erinnern, tagesbericht_erinnerung_*, tagesbericht_feiertage_rp, tagesbericht_soll_tage, tagesbericht_stand, tagesbericht_tag_erfasst (fonction + corps) ; mesuré pas à pas sur ef19f00be8 ; la migration est encore en travail sur une autre branche : sa liste se remesure à la fusion (un écart neuf rougit vergleich, c'est voulu). · 20261125000000 (thema_garde) : corps de tagesbericht_stamm_schreiben (la Production garde celui de 20261124210000). · 20261113433820, 20261113433830, 20261116100000 : absentes du registre de Production, mais leur contenu y est (lu en lecture seule le 25.11 01:23Z : table sicherung_tabellen_teile et corps à l'identique du manifeste, 0 écart ; les 6 lignes de matrice de 16100000 présentes : 2 schreibmatrix, 1 ergaenzung, 3 lesematrix) : aucune ligne ici ; le registre est à rapprocher (point ouvert M8).",
++    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · REMESURÉ 25.11 (manifeste de Production relu 01:16Z en lecture seule, 1094 migrations, dernière 20261124210000) : les lignes des versions posées depuis le 11.11 sont retirées, avec leurs notes (historique : git log de ce fichier). · 20261124220000 (Tagesbericht, import du classeur) : tagesbericht_import (fonction + corps), colonne tagesbericht_tage.quelle et sa contrainte ; mesuré par rejeu PGlite pas à pas sur ef19f00be8. · 20261124230000 (Tagesbericht, rappels) : table tagesbericht_erinnerungen (colonnes, contraintes, index, droits) et les fonctions tagesbericht_erinnern, tagesbericht_erinnerung_*, tagesbericht_feiertage_rp, tagesbericht_soll_tage, tagesbericht_stand, tagesbericht_tag_erfasst (fonction + corps) ; mesuré pas à pas sur ef19f00be8 ; la migration est encore en travail sur une autre branche : sa liste se remesure à la fusion (un écart neuf rougit vergleich, c'est voulu). · 20261125000000 (thema_garde) : corps de tagesbericht_stamm_schreiben (la Production garde celui de 20261124210000). · 20261113433820, 20261113433830, 20261116100000 : absentes du registre de Production, mais leur contenu y est (lu en lecture seule le 25.11 01:23Z : table sicherung_tabellen_teile et corps à l'identique du manifeste, 0 écart ; les 6 lignes de matrice de 16100000 présentes : 2 schreibmatrix, 1 ergaenzung, 3 lesematrix) : aucune ligne ici ; le registre est à rapprocher (point ouvert M8). · 20261125200000 (Tagesbericht D0 + D1, vertretung) : tables tagesbericht_fenster et tagesbericht_absagen (colonnes, contraintes, index, droits), colonnes tagesbericht_zuordnungen.rang / .korrekturen (+ contrainte de rang 1…20) et tagesbericht_funktionen.geteilt, les 10 fonctions tagesbericht_vertretung_an / _konto / _lesen, abwesend_am, traeger_am, zu_vertreten, fenster_json, fenster_schreiben, kann_nicht, vertretungsplan (fonction + corps), corps de tagesbericht_lesen et tagesbericht_stamm_lesen ; corps de tagesbericht_stamm_schreiben aussi (déjà en écart sous 20261125000000, remplacé ici) ; mesuré par vergleich sur d44266ad49 + la migration.",
+     "20261105030100": [
+       "koerper:eventlog_kv_eintrag(l event_log)",
+       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
+@@ -393,6 +393,73 @@
+     "20261125120000": [
+       "koerper:tagesbericht_tag_schreiben(p_datum date, p_tag jsonb, p_version integer)"
+     ],
++    "20261125200000": [
++      "constraint:tagesbericht_absagen.tagesbericht_absagen_funktion_id_fkey",
++      "constraint:tagesbericht_absagen.tagesbericht_absagen_pkey",
++      "constraint:tagesbericht_absagen.tagesbericht_absagen_profil_id_fkey",
++      "constraint:tagesbericht_fenster.tagesbericht_fenster_check",
++      "constraint:tagesbericht_fenster.tagesbericht_fenster_pkey",
++      "constraint:tagesbericht_fenster.tagesbericht_fenster_profil_id_fkey",
++      "constraint:tagesbericht_fenster.tagesbericht_fenster_quelle_check",
++      "constraint:tagesbericht_fenster.tagesbericht_fenster_version_check",
++      "constraint:tagesbericht_fenster.tagesbericht_fenster_von_check",
++      "constraint:tagesbericht_zuordnungen.tagesbericht_zuordnungen_rang_check",
++      "funktion:tagesbericht_abwesend_am(p_profil uuid, p_datum date)",
++      "funktion:tagesbericht_fenster_json(p_id uuid)",
++      "funktion:tagesbericht_fenster_schreiben(p_fenster jsonb, p_version integer)",
++      "funktion:tagesbericht_kann_nicht(p_funktion_id text, p_datum date, p_zurueck boolean)",
++      "funktion:tagesbericht_traeger_am(p_funktion text, p_datum date)",
++      "funktion:tagesbericht_vertretung_an()",
++      "funktion:tagesbericht_vertretung_konto()",
++      "funktion:tagesbericht_vertretung_lesen(p_von date, p_bis date)",
++      "funktion:tagesbericht_vertretungsplan(p_von date, p_bis date)",
++      "funktion:tagesbericht_zu_vertreten(p_profil uuid, p_von date, p_bis date)",
++      "index:tagesbericht_absagen_pkey",
++      "index:tagesbericht_absagen_tag_uidx",
++      "index:tagesbericht_fenster_pkey",
++      "index:tagesbericht_fenster_profil_idx",
++      "koerper:tagesbericht_abwesend_am(p_profil uuid, p_datum date)",
++      "koerper:tagesbericht_fenster_json(p_id uuid)",
++      "koerper:tagesbericht_fenster_schreiben(p_fenster jsonb, p_version integer)",
++      "koerper:tagesbericht_kann_nicht(p_funktion_id text, p_datum date, p_zurueck boolean)",
++      "koerper:tagesbericht_lesen(p_profil uuid, p_von date, p_bis date)",
++      "koerper:tagesbericht_stamm_lesen()",
++      "koerper:tagesbericht_stamm_schreiben(p_ops jsonb)",
++      "koerper:tagesbericht_traeger_am(p_funktion text, p_datum date)",
++      "koerper:tagesbericht_vertretung_an()",
++      "koerper:tagesbericht_vertretung_konto()",
++      "koerper:tagesbericht_vertretung_lesen(p_von date, p_bis date)",
++      "koerper:tagesbericht_vertretungsplan(p_von date, p_bis date)",
++      "koerper:tagesbericht_zu_vertreten(p_profil uuid, p_von date, p_bis date)",
++      "recht:tagesbericht_absagen anon",
++      "recht:tagesbericht_absagen authenticated",
++      "recht:tagesbericht_absagen service_role",
++      "recht:tagesbericht_fenster anon",
++      "recht:tagesbericht_fenster authenticated",
++      "recht:tagesbericht_fenster service_role",
++      "spalte:tagesbericht_absagen.archiviert_am",
++      "spalte:tagesbericht_absagen.datum",
++      "spalte:tagesbericht_absagen.erstellt_am",
++      "spalte:tagesbericht_absagen.funktion_id",
++      "spalte:tagesbericht_absagen.id",
++      "spalte:tagesbericht_absagen.profil_id",
++      "spalte:tagesbericht_fenster.archiviert_am",
++      "spalte:tagesbericht_fenster.bis",
++      "spalte:tagesbericht_fenster.erstellt_am",
++      "spalte:tagesbericht_fenster.geaendert_am",
++      "spalte:tagesbericht_fenster.id",
++      "spalte:tagesbericht_fenster.korrekturen",
++      "spalte:tagesbericht_fenster.profil_id",
++      "spalte:tagesbericht_fenster.quelle",
++      "spalte:tagesbericht_fenster.rueckwirkend",
++      "spalte:tagesbericht_fenster.version",
++      "spalte:tagesbericht_fenster.von",
++      "spalte:tagesbericht_funktionen.geteilt",
++      "spalte:tagesbericht_zuordnungen.korrekturen",
++      "spalte:tagesbericht_zuordnungen.rang",
++      "tabelle:tagesbericht_absagen",
++      "tabelle:tagesbericht_fenster"
++    ],
+     "20261125230000": [
+       "constraint:tagesbericht_lernentscheide.tagesbericht_lernentscheide_art_check",
+       "constraint:tagesbericht_lernentscheide.tagesbericht_lernentscheide_check",
+diff --git a/supabase/migrations/20261125200000_tagesbericht_vertretung.sql b/supabase/migrations/20261125200000_tagesbericht_vertretung.sql
+new file mode 100644
+index 0000000000..db44f9084f
+--- /dev/null
++++ b/supabase/migrations/20261125200000_tagesbericht_vertretung.sql
+@@ -0,0 +1,1060 @@
++-- =============================================================================
++-- 20261125200000 · TAGESBERICHT — ÉTAPE D, LOTS D0 + D1 : FONCTIONS VIVANTES (serveur seul).
++-- Concept TB.2 v7 §0 (Q6, P6 = NON), §3, §4 « D · Fonctions vivantes », axe T3 §2, §4, §5.
++-- 20261124210000 est POSÉE en prod : JAMAIS modifiée ; les trois fonctions existantes qui changent
++-- (tagesbericht_lesen, tagesbericht_stamm_lesen, tagesbericht_stamm_schreiben) sont remplacées ici par
++-- create or replace ; l'inverse remet leurs corps précédents MOT POUR MOT.
++-- =============================================================================
++-- CE QUE CE FICHIER POSE (rejouable ; AUCUNE donnée existante touchée ; AUCUN droit neuf ou retiré ;
++-- AUCUN DELETE ; AUCUNE écriture dans le journal ni dans l'état partagé de l'app) :
++--  ① D0 · l'historique du référentiel : tagesbericht_zuordnungen reçoit `korrekturen` (jsonb) ; toute
++--    modification d'une affectation existante (art, gueltig_ab, gueltig_bis, archivage, rang) y laisse
++--    l'ANCIENNE valeur { feld, vorher, am } — plus jamais de réécriture en place sans trace (règle T-7
++--    généralisée). Passif, SANS clé (comme la garde T-7 bis de 20261125000000) : rien de visible ne change
++--    tant que la clé est absente, aucune RPC ne rend `korrekturen` sans elle.
++--  ② D1 · trois objets de données, RLS ACTIVÉE, AUCUNE policy, tout REVOKÉ :
++--    · tagesbericht_zuordnungen.rang  smallint, 1…99, le rang d'un remplaçant (null pour un titulaire) ;
++--    · tagesbericht_funktionen.geteilt  boolean, la case « geteilte Funktion » (Q6) ;
++--    · tagesbericht_fenster  la fenêtre d'absence d'une personne : von – bis (bis null = « bis auf
++--      Weiteres »), FUTURE PERMISE, posée par la personne (« selbst ») ou par la leitung ; AUCUNE colonne
++--      de motif, de catégorie ni de statut (pas de colonne = pas de fuite) ;
++--    · tagesbericht_absagen  « Kann nicht vertreten » : (fonction, remplaçant, jour), SANS motif ; on
++--      la retire en l'archivant.
++--  ③ l'interrupteur PROPRE read_from["tagesbericht:vertretung"] = "an", EN PLUS de
++--    read_from["tagesbericht:modul"] = "an". Absente (ou autre valeur) = AUS : les RPC neuves refusent
++--    (42501 « Vertretungs-Funktionen sind ausgeschaltet ») ; tagesbericht_lesen, tagesbericht_stamm_lesen et
++--    tagesbericht_stamm_schreiben rendent et font EXACTEMENT ce qu'ils faisaient (corps précédent pour la lecture ;
++--    rang et geteilt d'une op ignorés, aucune règle neuve) — l'étape d'avant au bit près.
++--  ④ LA RÈGLE (une seule écriture SQL ; jumelle pure côté client : traegerAm.js du lot D2, mêmes règles) —
++--    tagesbericht_traeger_am(p_funktion, p_datum), interne : fonction archivée (en vigueur jusqu'à son jour
++--    d'archivage) → deux titulaires actifs sans « geteilt » = konflikt, ungedeckt → week-end / férié RP : personne
++--    n'est appelé → le premier titulaire présent → sinon le remplaçant présent, sans « Kann nicht », de plus petit
++--    rang (sans rang en dernier ; puis début, puis profil) → sinon ungedeckt.
++--    ABSENT (tagesbericht_abwesend_am), par force : compte inactif ; fenêtre d'absence ; statut du jour
++--    urlaub / krank / frei. JAMAIS le module des absences RH (D6 retiré : décision du propriétaire P6 = NON),
++--    aucune table de paie.
++--  ⑤ RPC neuves (EXECUTE authenticated et service_role ; jamais anon ; clé ③ ET module) :
++--    · tagesbericht_vertretung_lesen(von, bis)                 soi, ≤ 62 jours
++--    · tagesbericht_fenster_schreiben(fenster, version)        soi ; la leitung pour tout compte bureau
++--    · tagesbericht_kann_nicht(funktion_id, datum, zurueck)    le remplaçant appelé ce jour, de heute à heute + 90
++--    · tagesbericht_vertretungsplan(von, bis)                  leitung (sonder.vollzugriff), ≤ 62 jours
++--    et, sous la clé : tagesbericht_lesen rend vertretung_aktiv v2 (règle ④, rang ajouté, borné à
++--    [heute − 7 ; heute + 90] ∩ la période affichée) et le rang des affectations ; tagesbericht_stamm_lesen rend
++--    geteilt, rang et korrekturen ; tagesbericht_stamm_schreiben tient le rang (1…20 ; absent = gardé ; null = sans
++--    rang) et la case geteilt (absente = gardée), et refuse — jugé sur l'état FINAL du lot — deux remplaçants de
++--    même rang qui se chevauchent, un titulaire de plus sans « geteilt », décocher « geteilt » sur deux titulaires.
++--  ⑥ NON-FUITE : le remplaçant reçoit seulement { funktion_id, datum, rang } — jamais un statut d'autrui,
++--    jamais la `quelle` ni la date de pose d'une fenêtre, jamais l'id du titulaire. Une catégorie d'absence
++--    n'existe nulle part dans ce fichier.
++--
++-- PAIE : aucun lien. Aucune table ni fonction de paie, de congés, d'absences RH, de relevé de temps ni du
++-- Stundenzettel n'est lue ni écrite.
++--
++-- ROLLBACK : la clé read_from["tagesbericht:vertretung"] = "aus" éteint tout (42501 ; lecture d'hier).
++-- Complet (jamais joué d'office) : supabase/rollback/20261125200000_tagesbericht_vertretung_inverse.sql
++-- (les fonctions neuves tombent, les trois fonctions remplacées reprennent leur corps précédent mot pour
++-- mot ; tables et colonnes RESTENT avec leurs valeurs et se relisent au re-aller).
++-- Fiche : docs/schalter/tagesbericht-vertretung.md · Contrat client : docs/tagesbericht/VERTRAG-STUFE-A.md §D
++-- Banc : src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
++-- =============================================================================
++
++-- ① ② ------------------------------------------------------------------------
++alter table public.tagesbericht_zuordnungen add column if not exists rang smallint;
++alter table public.tagesbericht_zuordnungen add column if not exists korrekturen jsonb not null default '[]'::jsonb;
++do $do$
++begin
++  if not exists (select 1 from pg_catalog.pg_constraint
++                  where conname = 'tagesbericht_zuordnungen_rang_check'
++                    and conrelid = 'public.tagesbericht_zuordnungen'::regclass) then
++    alter table public.tagesbericht_zuordnungen
++      add constraint tagesbericht_zuordnungen_rang_check check (rang is null or rang between 1 and 20);
++  end if;
++end
++$do$;
++comment on column public.tagesbericht_zuordnungen.rang is
++  'Tagesbericht D : Rang einer Vertretung (1 = zuerst gefragt, bis 20). Null für haupt oder ohne Rang. Nur über RPC.';
++comment on column public.tagesbericht_zuordnungen.korrekturen is
++  'Tagesbericht D0 : frühere Werte einer geänderten Zuordnung [{ feld, vorher, am }] — nie ohne Spur überschrieben. Nur über RPC.';
++
++alter table public.tagesbericht_funktionen add column if not exists geteilt boolean not null default false;
++comment on column public.tagesbericht_funktionen.geteilt is
++  'Tagesbericht D (Q6) : geteilte Funktion — zwei Inhaber:innen zur selben Zeit erlaubt; zu vertreten erst, wenn alle fehlen.';
++
++create table if not exists public.tagesbericht_fenster (
++  id            uuid primary key,
++  profil_id     uuid not null references public.profiles (id),
++  von           date not null check (von >= date '2026-01-01'),
++  bis           date,
++  quelle        text not null check (quelle in ('selbst', 'leitung')),
++  rueckwirkend  boolean not null default false,
++  version       int  not null default 1 check (version >= 1),
++  erstellt_am   timestamptz not null default now(),
++  geaendert_am  timestamptz not null default now(),
++  korrekturen   jsonb not null default '[]'::jsonb,
++  archiviert_am timestamptz,
++  check (bis is null or (bis >= von and bis - von < 400))
++);
++create index if not exists tagesbericht_fenster_profil_idx on public.tagesbericht_fenster (profil_id);
++comment on table public.tagesbericht_fenster is
++  'Tagesbericht D : Abwesenheitsfenster einer Büro-Person (von–bis, bis offen möglich), OHNE Grund. Kein Antrag, keine Abrechnung. Nur über RPC. Nie löschen, archivieren.';
++
++create table if not exists public.tagesbericht_absagen (
++  id            uuid primary key default gen_random_uuid(),
++  funktion_id   text not null references public.tagesbericht_funktionen (id),
++  profil_id     uuid not null references public.profiles (id),
++  datum         date not null,
++  erstellt_am   timestamptz not null default now(),
++  archiviert_am timestamptz
++);
++create unique index if not exists tagesbericht_absagen_tag_uidx
++  on public.tagesbericht_absagen (funktion_id, profil_id, datum) where archiviert_am is null;
++comment on table public.tagesbericht_absagen is
++  'Tagesbericht D : « Kann nicht vertreten » einer Vertretung an einem Tag, OHNE Grund — der nächste Rang ist dran. Nur über RPC. Nie löschen, archivieren.';
++
++do $do$
++declare
++  t text;
++begin
++  foreach t in array array['tagesbericht_fenster', 'tagesbericht_absagen'] loop
++    execute format('alter table public.%I enable row level security', t);
++    execute format('revoke all on public.%I from public, anon, authenticated', t);
++    execute format('grant all on public.%I to service_role', t);
++  end loop;
++end
++$do$;
++
++insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
++  ('tagesbericht_fenster', 'betrieb', 'Tagesbericht D : Abwesenheitsfenster ohne Grund (Vertretung).', null, 0),
++  ('tagesbericht_absagen', 'betrieb', 'Tagesbericht D : « Kann nicht vertreten » je Funktion und Tag, ohne Grund.', null, 0)
++on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
++  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
++
++-- ③ ---------------------------------------------------------------------------
++create or replace function public.tagesbericht_vertretung_an()
++returns boolean
++language sql
++stable
++security definer
++set search_path = ''
++as $$
++  select coalesce((select c.value ->> 'tagesbericht:vertretung' = 'an'
++                     from public.app_config c where c.key = 'read_from'), false);
++$$;
++comment on function public.tagesbericht_vertretung_an() is
++  'Tagesbericht D : read_from["tagesbericht:vertretung"] = "an" (zusätzlich zu tagesbericht:modul). Absent = AUS.';
++revoke all on function public.tagesbericht_vertretung_an() from public, anon, authenticated;
++grant execute on function public.tagesbericht_vertretung_an() to service_role;
++
++-- 'leitung' | 'buero' : tagesbericht_konto() d'abord (module, anon, inactif, non bureau → 42501), puis la clé.
++create or replace function public.tagesbericht_vertretung_konto()
++returns text
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  k text := public.tagesbericht_konto();
++begin
++  if not public.tagesbericht_vertretung_an() then
++    raise exception 'Vertretungs-Funktionen sind ausgeschaltet' using errcode = '42501';
++  end if;
++  return k;
++end;
++$$;
++revoke all on function public.tagesbericht_vertretung_konto() from public, anon, authenticated;
++grant execute on function public.tagesbericht_vertretung_konto() to service_role;
++
++-- ④ ---------------------------------------------------------------------------
++-- Une personne est-elle ABSENTE ce jour-là ? compte inexistant ou inactif (état présent du compte) ; une
++-- fenêtre non archivée couvre le jour ; son jour (non archivé) porte urlaub / krank / frei. Rien d'autre.
++create or replace function public.tagesbericht_abwesend_am(p_profil uuid, p_datum date)
++returns boolean
++language sql
++stable
++security definer
++set search_path = ''
++as $$
++  select p_profil is null or p_datum is null
++      or not exists (select 1 from public.profiles p where p.id = p_profil and coalesce(p.aktiv, true))
++      or exists (select 1 from public.tagesbericht_fenster w
++                  where w.profil_id = p_profil and w.archiviert_am is null
++                    and w.von <= p_datum and (w.bis is null or w.bis >= p_datum))
++      or exists (select 1 from public.tagesbericht_tage g
++                  where g.profil_id = p_profil and g.datum = p_datum and g.archiviert_am is null
++                    and g.status in ('urlaub', 'krank', 'frei'));
++$$;
++revoke all on function public.tagesbericht_abwesend_am(uuid, date) from public, anon, authenticated;
++grant execute on function public.tagesbericht_abwesend_am(uuid, date) to service_role;
++
++-- Le porteur effectif d'une fonction un jour donné — LA règle, jumelle de traegerAm.js (lot D2, mêmes cas) :
++-- le contrat que les étapes C, B et G appellent à la place de leur bouchon. Interne ; ne lit AUCUNE clé (la
++-- règle porte sur les données ; chaque appelant garde sa propre porte). null = fonction inconnue ou argument null.
++-- Rend { funktion_id, datum, traeger:uuid|null, art:'haupt'|'vertretung'|'ungedeckt', rang:int|null,
++--        geteilt:bool, werktag:bool, in_kraft:bool, konflikt:bool }, dans cet ordre de règles :
++--  ⑦ fonction archivée : en vigueur jusqu'au jour de Berlin de l'archivage inclus ; après → in_kraft false, ungedeckt ;
++--  ③ sans « geteilt », deux titulaires ACTIFS en vigueur ce jour → konflikt true, ungedeckt (état refusé à l'écriture
++--    sous la clé ; seule une donnée d'avant peut le porter : la GF le voit) ;
++--  ⑥ week-end ou férié RP (tagesbericht_feiertage_rp, 20261124230000) : personne n'est appelé — le premier titulaire
++--    en vigueur (présent ou non), sinon ungedeckt ; werktag false ;
++--  ② le premier titulaire présent (début d'affectation le plus ancien, puis profil) → haupt ;
++--  ④ sinon le remplaçant en vigueur, qui n'est pas titulaire, présent, sans « Kann nicht » ce jour : rang croissant,
++--    les sans-rang après (début, puis profil) → vertretung ;
++--  ⑤ sinon ungedeckt.
++create or replace function public.tagesbericht_traeger_am(p_funktion text, p_datum date)
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  v_f public.tagesbericht_funktionen;
++  v_kraft boolean;
++  v_werktag boolean;
++  v_haupt uuid[];
++  v_aktiv int;
++  v_wer uuid;
++  v_rang int;
++  v_art text;
++  v_konflikt boolean := false;
++begin
++  if p_funktion is null or p_datum is null then return null; end if;
++  select * into v_f from public.tagesbericht_funktionen f where f.id = p_funktion;
++  if v_f.id is null then return null; end if;
++  v_kraft := v_f.archiviert_am is null or p_datum <= (v_f.archiviert_am at time zone 'Europe/Berlin')::date;
++  v_werktag := extract(isodow from p_datum) < 6
++               and not (p_datum = any (coalesce(public.tagesbericht_feiertage_rp(extract(year from p_datum)::int), '{}'::date[])));
++  if v_kraft then
++    -- les titulaires en vigueur (une personne une fois), du début d'affectation le plus ancien au plus récent
++    select coalesce(array_agg(h.profil_id order by h.ab, h.profil_id), '{}') into v_haupt
++      from (select z.profil_id, min(z.gueltig_ab) ab
++              from public.tagesbericht_zuordnungen z
++             where z.funktion_id = p_funktion and z.art = 'haupt' and z.archiviert_am is null
++               and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)
++             group by z.profil_id) h;
++    select count(*) into v_aktiv from unnest(v_haupt) u(x)
++     where exists (select 1 from public.profiles p where p.id = u.x and coalesce(p.aktiv, true));
++    if not v_f.geteilt and v_aktiv > 1 then
++      v_konflikt := true;
++    elsif not v_werktag then
++      v_wer := v_haupt[1];
++      v_art := case when v_wer is null then null else 'haupt' end;
++    else
++      select u.x into v_wer from unnest(v_haupt) with ordinality u(x, o)
++       where not public.tagesbericht_abwesend_am(u.x, p_datum) order by u.o limit 1;
++      if v_wer is not null then
++        v_art := 'haupt';
++      else
++        select v.profil_id, v.rang into v_wer, v_rang
++          from (select distinct on (z.profil_id) z.profil_id, z.rang::int rang, z.gueltig_ab ab
++                  from public.tagesbericht_zuordnungen z
++                 where z.funktion_id = p_funktion and z.art = 'vertretung' and z.archiviert_am is null
++                   and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)
++                   and z.profil_id <> all (v_haupt)
++                 order by z.profil_id, z.rang nulls last, z.gueltig_ab) v
++         where not public.tagesbericht_abwesend_am(v.profil_id, p_datum)
++           and not exists (select 1 from public.tagesbericht_absagen a
++                            where a.funktion_id = p_funktion and a.profil_id = v.profil_id and a.datum = p_datum
++                              and a.archiviert_am is null)
++         order by v.rang nulls last, v.ab, v.profil_id
++         limit 1;
++        v_art := case when v_wer is null then null else 'vertretung' end;
++      end if;
++    end if;
++  end if;
++  return jsonb_build_object('funktion_id', p_funktion, 'datum', p_datum, 'traeger', v_wer,
++    'art', coalesce(v_art, 'ungedeckt'), 'rang', v_rang, 'geteilt', v_f.geteilt, 'werktag', v_werktag,
++    'in_kraft', v_kraft, 'konflikt', v_konflikt);
++end;
++$$;
++comment on function public.tagesbericht_traeger_am(text, date) is
++  'Tagesbericht D : wer trägt die Funktion an diesem Tag (haupt / vertretung / ungedeckt). Intern (service_role); nie unverändert an ein Büro-Konto weitergeben.';
++revoke all on function public.tagesbericht_traeger_am(text, date) from public, anon, authenticated;
++grant execute on function public.tagesbericht_traeger_am(text, date) to service_role;
++
++-- Les jours où p_profil EST le porteur effectif d'une fonction par remplacement (art vertretung) :
++-- [{ funktion_id, datum, rang }], bornés à [heute − 7 ; heute + 90] (Berlin) ∩ [p_von ; p_bis], triés par jour puis
++-- fonction. Une fonction archivée n'y entre pas (comme dans tagesbericht_lesen). Jamais le pourquoi, jamais le titulaire.
++create or replace function public.tagesbericht_zu_vertreten(p_profil uuid, p_von date, p_bis date)
++returns jsonb
++language sql
++stable
++security definer
++set search_path = ''
++as $$
++  select coalesce(jsonb_agg(jsonb_build_object('funktion_id', x.funktion_id, 'datum', x.datum, 'rang', x.t -> 'rang')
++                            order by x.datum, x.funktion_id), '[]'::jsonb)
++    from (select k.funktion_id, k.datum, public.tagesbericht_traeger_am(k.funktion_id, k.datum) t
++            from (select distinct z.funktion_id, b.a + i datum
++                    from (select greatest(p_von, public.tagesbericht_heute() - 7) a,
++                                 least(p_bis, public.tagesbericht_heute() + 90) e) b
++                    cross join lateral generate_series(0, b.e - b.a) i
++                    join public.tagesbericht_zuordnungen z
++                      on z.profil_id = p_profil and z.art = 'vertretung' and z.archiviert_am is null
++                     and z.gueltig_ab <= b.a + i and (z.gueltig_bis is null or z.gueltig_bis >= b.a + i)
++                    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null) k) x
++   where x.t ->> 'art' = 'vertretung' and x.t ->> 'traeger' = p_profil::text;
++$$;
++revoke all on function public.tagesbericht_zu_vertreten(uuid, date, date) from public, anon, authenticated;
++grant execute on function public.tagesbericht_zu_vertreten(uuid, date, date) to service_role;
++
++-- Une fenêtre, telle que la personne (ou la leitung) la lit. Sans `quelle` (le plan de la leitung l'ajoute).
++-- Jamais rendue à un remplaçant.
++create or replace function public.tagesbericht_fenster_json(p_id uuid)
++returns jsonb
++language sql
++stable
++security definer
++set search_path = ''
++as $$
++  select jsonb_build_object('id', w.id, 'profil_id', w.profil_id, 'von', w.von, 'bis', w.bis,
++           'version', w.version, 'archiviert', w.archiviert_am is not null, 'rueckwirkend', w.rueckwirkend)
++    from public.tagesbericht_fenster w where w.id = p_id;
++$$;
++revoke all on function public.tagesbericht_fenster_json(uuid) from public, anon, authenticated;
++grant execute on function public.tagesbericht_fenster_json(uuid) to service_role;
++
++-- ⑤ ---------------------------------------------------------------------------
++-- Ce que voit SOI (≤ 62 jours) : ses fenêtres, ses jours « Funktion zu vertreten », ses « Kann nicht », et qui
++-- remplace les fonctions qu'il tient (l'affectation et son rang — jamais qui porte tel jour : ce serait dire qui
++-- d'autre est absent). Aucun paramètre de profil.
++create or replace function public.tagesbericht_vertretung_lesen(p_von date, p_bis date)
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++begin
++  perform public.tagesbericht_vertretung_konto();
++  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 62 then
++    raise exception 'Zeitraum ungültig (höchstens 62 Tage)' using errcode = '22023';
++  end if;
++  return jsonb_build_object(
++    'von', p_von, 'bis', p_bis,
++    'fenster', coalesce((select jsonb_agg(public.tagesbericht_fenster_json(w.id) order by w.von, w.id)
++                           from public.tagesbericht_fenster w
++                          where w.profil_id = ich and w.archiviert_am is null
++                            and w.von <= p_bis and (w.bis is null or w.bis >= p_von)), '[]'::jsonb),
++    'zu_vertreten', public.tagesbericht_zu_vertreten(ich, p_von, p_bis),
++    'kann_nicht', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', a.funktion_id, 'datum', a.datum)
++                              order by a.datum, a.funktion_id)
++                              from public.tagesbericht_absagen a
++                             where a.profil_id = ich and a.archiviert_am is null and a.datum between p_von and p_bis), '[]'::jsonb),
++    'vertreter', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', v.funktion_id, 'profil_id', v.profil_id, 'rang', v.rang)
++                             order by v.funktion_id, v.rang nulls last, v.profil_id, v.gueltig_ab)
++                             from public.tagesbericht_zuordnungen v
++                            where v.art = 'vertretung' and v.archiviert_am is null and v.profil_id <> ich
++                              and v.gueltig_ab <= p_bis and (v.gueltig_bis is null or v.gueltig_bis >= p_von)
++                              and v.funktion_id in (select h.funktion_id from public.tagesbericht_zuordnungen h
++                                                      join public.tagesbericht_funktionen f on f.id = h.funktion_id and f.archiviert_am is null
++                                                     where h.profil_id = ich and h.art = 'haupt' and h.archiviert_am is null
++                                                       and h.gueltig_ab <= p_bis and (h.gueltig_bis is null or h.gueltig_bis >= p_von))), '[]'::jsonb)
++  );
++end;
++$$;
++revoke execute on function public.tagesbericht_vertretung_lesen(date, date) from public, anon;
++grant execute on function public.tagesbericht_vertretung_lesen(date, date) to authenticated, service_role;
++
++-- Poser, déplacer, finir ou archiver une fenêtre d'absence. p_fenster = { id (uuid ; null = neuve, id du serveur),
++-- profil_id (null = soi), von, bis (null = bis auf Weiteres), archiviert? } ; p_version = la version lue (null pour
++-- une neuve). SANS motif : aucun champ ne le porte, un champ en trop est ignoré. Rétroactif (le premier jour qui
++-- change est à plus de 7 jours derrière heute) : permis, marqué `rueckwirkend` (trace, jamais un refus).
++-- Ordre : clé/compte (42501) → forme (22023) → personne (42501) → fenêtre d'autrui (42501/22023) → archivée (22023) →
++-- dates et chevauchement (22023) → compte visé (22023) → rejeu identique (rendu tel quel) → version (PT409, jamais 40001 : PostgREST 14 rejoue 40001 sans fin, cf. 20261021225500).
++create or replace function public.tagesbericht_fenster_schreiben(p_fenster jsonb, p_version int)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++  k text := public.tagesbericht_vertretung_konto();
++  v_heute date := public.tagesbericht_heute();
++  v_id uuid;
++  wer uuid;
++  v_von date;
++  v_bis date;
++  v_arch boolean;
++  alt public.tagesbericht_fenster;
++  v_role text;
++  v_aktiv boolean;
++  v_frueh date;
++  v_rueck boolean;
++  v_durch text;
++  v_korr jsonb := '[]'::jsonb;
++begin
++  if p_fenster is null or jsonb_typeof(p_fenster) <> 'object' then
++    raise exception 'Eingabe ungültig — keine Abwesenheit' using errcode = '22023';
++  end if;
++  begin
++    v_id := nullif(p_fenster ->> 'id', '')::uuid;
++    wer := coalesce(nullif(p_fenster ->> 'profil_id', '')::uuid, ich);
++    v_arch := coalesce((p_fenster ->> 'archiviert')::boolean, false);
++  exception when invalid_text_representation then
++    raise exception 'Eingabe ungültig — keine Abwesenheit' using errcode = '22023';
++  end;
++  if wer <> ich and k <> 'leitung' then
++    raise exception 'Keine Berechtigung — nur die eigene Abwesenheit' using errcode = '42501';
++  end if;
++  -- une personne à la fois : deux appareils ne posent pas deux fenêtres qui se chevauchent
++  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('tagesbericht_fenster'), pg_catalog.hashtext(wer::text));
++  if v_id is not null then
++    select * into alt from public.tagesbericht_fenster x where x.id = v_id for update;
++  end if;
++  if alt.id is not null and alt.profil_id <> wer then
++    if k <> 'leitung' and alt.profil_id <> ich then
++      raise exception 'Keine Berechtigung — nur die eigene Abwesenheit' using errcode = '42501';
++    end if;
++    raise exception 'Eingabe ungültig — eine Abwesenheit wechselt nie die Person' using errcode = '22023';
++  end if;
++  if alt.archiviert_am is not null then
++    if v_arch then return public.tagesbericht_fenster_json(alt.id); end if;   -- rejeu
++    raise exception 'Abwesenheit ist archiviert' using errcode = '22023';
++  end if;
++  if alt.id is null and v_arch then
++    raise exception 'Eingabe ungültig — keine Abwesenheit' using errcode = '22023';
++  end if;
++  if not v_arch then
++    begin
++      v_von := nullif(p_fenster ->> 'von', '')::date;
++      v_bis := nullif(p_fenster ->> 'bis', '')::date;
++    exception when invalid_text_representation or invalid_datetime_format or datetime_field_overflow then
++      raise exception 'Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)' using errcode = '22023';
++    end;
++    if v_von is null or v_von < date '2026-01-01' or v_von > v_heute + 400 then
++      raise exception 'Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)' using errcode = '22023';
++    end if;
++    if v_bis is not null and v_bis < v_von then
++      raise exception 'Abwesenheit: bis liegt vor von' using errcode = '22023';
++    end if;
++    if v_bis is not null and v_bis - v_von + 1 > 400 then
++      raise exception 'Abwesenheit: höchstens 400 Tage' using errcode = '22023';
++    end if;
++    if exists (select 1 from public.tagesbericht_fenster x
++                where x.profil_id = wer and x.archiviert_am is null and x.id is distinct from v_id
++                  and x.von <= coalesce(v_bis, 'infinity'::date) and v_von <= coalesce(x.bis, 'infinity'::date)) then
++      raise exception 'Abwesenheit überschneidet sich mit einer anderen — bitte die bestehende ändern' using errcode = '22023';
++    end if;
++  end if;
++  select p.role, coalesce(p.aktiv, true) into v_role, v_aktiv from public.profiles p where p.id = wer;
++  if v_role is distinct from 'disposition' or (alt.id is null and not v_aktiv) then
++    raise exception 'Person unbekannt oder kein aktives Büro-Konto' using errcode = '22023';
++  end if;
++  -- rejeu identique : rien ne bouge
++  if alt.id is not null and not v_arch and alt.von = v_von and alt.bis is not distinct from v_bis then
++    return public.tagesbericht_fenster_json(alt.id);
++  end if;
++  if alt.id is null then
++    if coalesce(p_version, 0) <> 0 then
++      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
++    end if;
++  elsif p_version is distinct from alt.version then
++    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
++  end if;
++  -- le premier jour dont la couverture change ; plus de 7 jours en arrière : marqué rueckwirkend
++  if alt.id is null then
++    v_frueh := v_von;
++  elsif v_arch then
++    v_frueh := alt.von;
++  else
++    v_frueh := least(case when alt.von is distinct from v_von then least(alt.von, v_von) end,
++                     case when alt.bis is distinct from v_bis
++                          then least(coalesce(alt.bis, 'infinity'::date), coalesce(v_bis, 'infinity'::date)) + 1 end);
++  end if;
++  v_rueck := coalesce(v_frueh < v_heute - 7, false);
++
++  v_durch := case when wer = ich then 'selbst' else 'leitung' end;   -- un RÔLE, jamais un uuid
++  if alt.id is null then
++    v_id := coalesce(v_id, gen_random_uuid());
++    begin
++      insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle, rueckwirkend)
++      values (v_id, wer, v_von, v_bis, v_durch, v_rueck);
++    exception when unique_violation then
++      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
++    end;
++  else
++    if v_arch then
++      v_korr := jsonb_build_array(jsonb_build_object('feld', 'archiviert', 'vorher', false, 'am', now(), 'durch', v_durch));
++    else
++      if alt.von is distinct from v_von then
++        v_korr := v_korr || jsonb_build_object('feld', 'von', 'vorher', alt.von, 'am', now(), 'durch', v_durch);
++      end if;
++      if alt.bis is distinct from v_bis then
++        v_korr := v_korr || jsonb_build_object('feld', 'bis', 'vorher', alt.bis, 'am', now(), 'durch', v_durch);
++      end if;
++    end if;
++    update public.tagesbericht_fenster x
++       set von = case when v_arch then x.von else v_von end,
++           bis = case when v_arch then x.bis else v_bis end,
++           archiviert_am = case when v_arch then now() else null end,
++           rueckwirkend = x.rueckwirkend or v_rueck,
++           version = x.version + 1, geaendert_am = now(), korrekturen = x.korrekturen || v_korr
++     where x.id = v_id;
++  end if;
++  return public.tagesbericht_fenster_json(v_id);
++end;
++$$;
++revoke execute on function public.tagesbericht_fenster_schreiben(jsonb, int) from public, anon;
++grant execute on function public.tagesbericht_fenster_schreiben(jsonb, int) to authenticated, service_role;
++
++-- « Kann nicht vertreten » : le remplaçant APPELÉ ce jour-là (le porteur effectif par remplacement), de heute à
++-- heute + 90 (Berlin), SANS motif → la fonction passe au rang suivant. Rejeu = la même réponse. p_zurueck true :
++-- retirer sa propre absage (tout remplaçant en vigueur ; sans absage = sans effet). Rend { funktion_id, datum,
++-- kann_nicht } — jamais qui porte la fonction à sa place. Ordre : clé/compte (42501) → date (22023) → fonction
++-- (22023) → rejeu → appelé ? (42501).
++create or replace function public.tagesbericht_kann_nicht(p_funktion_id text, p_datum date, p_zurueck boolean default false)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++  v_heute date;
++  v_t jsonb;
++begin
++  perform public.tagesbericht_vertretung_konto();
++  v_heute := public.tagesbericht_heute();
++  if p_datum is null or p_datum < v_heute or p_datum > v_heute + 90 then
++    raise exception 'Datum ungültig — heute oder später (höchstens 90 Tage im Voraus)' using errcode = '22023';
++  end if;
++  if p_funktion_id is null or not exists (select 1 from public.tagesbericht_funktionen f
++                                           where f.id = p_funktion_id and f.archiviert_am is null) then
++    raise exception 'Funktion unbekannt' using errcode = '22023';
++  end if;
++  -- une absage par (fonction, remplaçant, jour) à la fois ; deux appareils attendent l'un l'autre
++  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('tagesbericht_absagen'), pg_catalog.hashtext(ich::text));
++  if coalesce(p_zurueck, false) then
++    if not exists (select 1 from public.tagesbericht_zuordnungen z
++                    where z.profil_id = ich and z.funktion_id = p_funktion_id and z.art = 'vertretung'
++                      and z.archiviert_am is null
++                      and z.gueltig_ab <= p_datum and (z.gueltig_bis is null or z.gueltig_bis >= p_datum)) then
++      raise exception 'Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht' using errcode = '42501';
++    end if;
++    update public.tagesbericht_absagen a set archiviert_am = now()
++     where a.funktion_id = p_funktion_id and a.profil_id = ich and a.datum = p_datum and a.archiviert_am is null;
++    return jsonb_build_object('funktion_id', p_funktion_id, 'datum', p_datum, 'kann_nicht', false);
++  end if;
++  if not exists (select 1 from public.tagesbericht_absagen a
++                  where a.funktion_id = p_funktion_id and a.profil_id = ich and a.datum = p_datum and a.archiviert_am is null) then
++    v_t := public.tagesbericht_traeger_am(p_funktion_id, p_datum);
++    if v_t ->> 'art' is distinct from 'vertretung' or v_t ->> 'traeger' is distinct from ich::text then
++      raise exception 'Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht' using errcode = '42501';
++    end if;
++    insert into public.tagesbericht_absagen (funktion_id, profil_id, datum) values (p_funktion_id, ich, p_datum);
++  end if;
++  return jsonb_build_object('funktion_id', p_funktion_id, 'datum', p_datum, 'kann_nicht', true);
++end;
++$$;
++revoke execute on function public.tagesbericht_kann_nicht(text, date, boolean) from public, anon;
++grant execute on function public.tagesbericht_kann_nicht(text, date, boolean) to authenticated, service_role;
++
++-- Le Vertretungsplan de la leitung (≤ 62 jours) : pour chaque jour puis chaque fonction EN VIGUEUR ce jour-là, le
++-- porteur (règle ④) ; les fenêtres de la période avec leur `quelle` ; les rangs ; les « Kann nicht ». Une fonction
++-- archivée pendant la période y reste jusqu'à son jour d'archivage. Jamais un motif : il n'existe pas ici.
++create or replace function public.tagesbericht_vertretungsplan(p_von date, p_bis date)
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++begin
++  if public.tagesbericht_vertretung_konto() <> 'leitung' then
++    raise exception 'Keine Berechtigung' using errcode = '42501';
++  end if;
++  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 62 then
++    raise exception 'Zeitraum ungültig (höchstens 62 Tage)' using errcode = '22023';
++  end if;
++  return jsonb_build_object(
++    'von', p_von, 'bis', p_bis,
++    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position,
++                     'geteilt', f.geteilt) order by f.position, f.id)
++                    from public.tagesbericht_funktionen f
++                   where f.archiviert_am is null or (f.archiviert_am at time zone 'Europe/Berlin')::date >= p_von), '[]'::jsonb),
++    'tage', coalesce((select jsonb_agg(x.t - 'geteilt' - 'in_kraft' order by x.i, x.position, x.id)
++                        from (select i, f.position, f.id, public.tagesbericht_traeger_am(f.id, p_von + i) t
++                                from public.tagesbericht_funktionen f cross join generate_series(0, p_bis - p_von) i
++                               where f.archiviert_am is null or (f.archiviert_am at time zone 'Europe/Berlin')::date >= p_von) x
++                       where (x.t ->> 'in_kraft')::boolean), '[]'::jsonb),
++    'fenster', coalesce((select jsonb_agg(public.tagesbericht_fenster_json(w.id) || jsonb_build_object('quelle', w.quelle)
++                           order by w.von, w.profil_id, w.id)
++                           from public.tagesbericht_fenster w
++                          where w.archiviert_am is null and w.von <= p_bis and (w.bis is null or w.bis >= p_von)), '[]'::jsonb),
++    'raenge', coalesce((select jsonb_agg(jsonb_build_object('zuordnung_id', z.id, 'funktion_id', z.funktion_id,
++                          'profil_id', z.profil_id, 'rang', z.rang, 'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis)
++                          order by z.funktion_id, z.rang nulls last, z.profil_id, z.gueltig_ab)
++                          from public.tagesbericht_zuordnungen z
++                          join public.tagesbericht_funktionen f on f.id = z.funktion_id
++                               and (f.archiviert_am is null or (f.archiviert_am at time zone 'Europe/Berlin')::date >= p_von)
++                         where z.art = 'vertretung' and z.archiviert_am is null
++                           and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)), '[]'::jsonb),
++    'kann_nicht', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', a.funktion_id, 'datum', a.datum,
++                              'profil_id', a.profil_id) order by a.datum, a.funktion_id, a.profil_id)
++                              from public.tagesbericht_absagen a
++                             where a.archiviert_am is null and a.datum between p_von and p_bis), '[]'::jsonb)
++  );
++end;
++$$;
++revoke execute on function public.tagesbericht_vertretungsplan(date, date) from public, anon;
++grant execute on function public.tagesbericht_vertretungsplan(date, date) to authenticated, service_role;
++
++-- ⑥ ---------------------------------------------------------------------------
++-- tagesbericht_lesen : clé AUS → le corps de 20261124210000, mot pour mot ; clé AN → la même forme, avec
++-- vertretung_aktiv v2 = tagesbericht_zu_vertreten (règle ④ : les jours où la personne EST le porteur effectif par
++-- remplacement, avec son rang ; bornés à [heute − 7 ; heute + 90] ∩ la période ; jamais le statut, la fenêtre ni l'id
++-- du titulaire) et le rang de chaque affectation. Rien d'autre (fenêtres, « Kann nicht », vertreter : vertretung_lesen).
++create or replace function public.tagesbericht_lesen(p_profil uuid, p_von date, p_bis date)
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  v_konto text := public.tagesbericht_konto();
++  v_wer uuid := coalesce(p_profil, auth.uid());
++  v_funk text[];
++  v_mit_eintrag uuid[];
++begin
++  if v_wer <> auth.uid() and v_konto <> 'leitung' then
++    raise exception 'Keine Berechtigung — nur den eigenen Tagesbericht' using errcode = '42501';
++  end if;
++  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 400 then
++    raise exception 'Zeitraum ungültig (höchstens 400 Tage)' using errcode = '22023';
++  end if;
++  -- B1 (banc visuel TB.2) : ce qui est archivé (fonction, tâche, affectation) n'est plus rendu, comme dans
++  -- tagesbericht_themen_am ; seule exception : une tâche (et sa fonction) qui porte déjà une ENTRÉE de la
++  -- personne dans la période — le passé reste lisible avec son titre.
++  select coalesce(array_agg(distinct z.funktion_id), '{}') into v_funk
++    from public.tagesbericht_zuordnungen z
++    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
++   where z.profil_id = v_wer and z.archiviert_am is null
++     and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von);
++  select coalesce(array_agg(distinct e.thema_id), '{}') into v_mit_eintrag
++    from public.tagesbericht_eintraege e join public.tagesbericht_tage g on g.id = e.tag_id
++   where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis;
++  if not public.tagesbericht_vertretung_an() then
++  return jsonb_build_object(
++    'profil_id', v_wer,
++    'standard', (select e.wert from public.tagesbericht_einstellungen e where e.schluessel = 'standardzeit'),
++    'person', (select jsonb_build_object('std_von', to_char(p.std_von, 'HH24:MI'), 'std_bis', to_char(p.std_bis, 'HH24:MI'), 'farbe', p.farbe)
++                 from public.tagesbericht_personen p where p.profil_id = v_wer),
++    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position) order by f.position, f.id)
++                              from public.tagesbericht_funktionen f
++                             where f.id = any (v_funk)
++                                or f.id in (select t.funktion_id from public.tagesbericht_themen t where t.id = any (v_mit_eintrag))), '[]'::jsonb),
++    'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'art', z.art,
++                                'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis) order by z.gueltig_ab, z.funktion_id)
++                               from public.tagesbericht_zuordnungen z
++                              where z.profil_id = v_wer and z.archiviert_am is null and z.funktion_id = any (v_funk)
++                                and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)), '[]'::jsonb),
++    'themen', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'funktion_id', t.funktion_id, 'titel', t.titel,
++                           'position', t.position, 'gueltig_ab', t.gueltig_ab, 'gueltig_bis', t.gueltig_bis)
++                           order by t.funktion_id, t.position, t.gueltig_ab)
++                          from public.tagesbericht_themen t
++                         where (t.archiviert_am is null and t.funktion_id = any (v_funk)
++                                and t.gueltig_ab <= p_bis and (t.gueltig_bis is null or t.gueltig_bis >= p_von))
++                            or t.id = any (v_mit_eintrag)), '[]'::jsonb),
++    'tage', coalesce((select jsonb_agg(public.tagesbericht_tag_json(g.id) order by g.datum)
++                        from public.tagesbericht_tage g
++                       where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis), '[]'::jsonb),
++    -- les jours où la personne REMPLACE : TOUS les titulaires (haupt) en vigueur ce jour-là sont absents
++    -- (urlaub / krank / frei) — Q6 (24.11) : une fonction peut avoir deux titulaires, un présent la couvre.
++    -- Sans dire pourquoi (jamais le statut), bornés à [heute − 7 ; heute + 90] (Berlin) ∩ la période.
++    'vertretung_aktiv', coalesce((select jsonb_agg(distinct jsonb_build_object('funktion_id', z.funktion_id, 'datum', g.datum))
++                                    from public.tagesbericht_zuordnungen z
++                                    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
++                                    join public.tagesbericht_zuordnungen h on h.funktion_id = z.funktion_id and h.art = 'haupt'
++                                         and h.archiviert_am is null and h.profil_id <> v_wer
++                                    join public.tagesbericht_tage g on g.profil_id = h.profil_id and g.archiviert_am is null
++                                         and g.status in ('urlaub', 'krank', 'frei')
++                                   where z.profil_id = v_wer and z.art = 'vertretung' and z.archiviert_am is null
++                                     and g.datum between p_von and p_bis
++                                     -- relecture TB.2 : jamais la carte annuelle des absences du titulaire
++                                     and g.datum between public.tagesbericht_heute() - 7 and public.tagesbericht_heute() + 90
++                                     and g.datum >= z.gueltig_ab and (z.gueltig_bis is null or g.datum <= z.gueltig_bis)
++                                     and g.datum >= h.gueltig_ab and (h.gueltig_bis is null or g.datum <= h.gueltig_bis)
++                                     -- Q6 : aucun AUTRE titulaire en vigueur ce jour-là n'est présent (sans jour écrit = présent)
++                                     and not exists (
++                                       select 1 from public.tagesbericht_zuordnungen h2
++                                        where h2.funktion_id = z.funktion_id and h2.art = 'haupt' and h2.archiviert_am is null
++                                          and h2.profil_id <> v_wer
++                                          and h2.gueltig_ab <= g.datum and (h2.gueltig_bis is null or h2.gueltig_bis >= g.datum)
++                                          and not exists (select 1 from public.tagesbericht_tage g2
++                                                           where g2.profil_id = h2.profil_id and g2.datum = g.datum
++                                                             and g2.archiviert_am is null and g2.status in ('urlaub', 'krank', 'frei')))), '[]'::jsonb)
++  );
++  end if;
++
++  -- D (tagesbericht:vertretung = an) -----------------------------------------------------------------
++  return jsonb_build_object(
++    'profil_id', v_wer,
++    'standard', (select e.wert from public.tagesbericht_einstellungen e where e.schluessel = 'standardzeit'),
++    'person', (select jsonb_build_object('std_von', to_char(p.std_von, 'HH24:MI'), 'std_bis', to_char(p.std_bis, 'HH24:MI'), 'farbe', p.farbe)
++                 from public.tagesbericht_personen p where p.profil_id = v_wer),
++    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position) order by f.position, f.id)
++                              from public.tagesbericht_funktionen f
++                             where f.id = any (v_funk)
++                                or f.id in (select t.funktion_id from public.tagesbericht_themen t where t.id = any (v_mit_eintrag))), '[]'::jsonb),
++    'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'art', z.art,
++                                'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis, 'rang', z.rang) order by z.gueltig_ab, z.funktion_id)
++                               from public.tagesbericht_zuordnungen z
++                              where z.profil_id = v_wer and z.archiviert_am is null and z.funktion_id = any (v_funk)
++                                and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)), '[]'::jsonb),
++    'themen', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'funktion_id', t.funktion_id, 'titel', t.titel,
++                           'position', t.position, 'gueltig_ab', t.gueltig_ab, 'gueltig_bis', t.gueltig_bis)
++                           order by t.funktion_id, t.position, t.gueltig_ab)
++                          from public.tagesbericht_themen t
++                         where (t.archiviert_am is null and t.funktion_id = any (v_funk)
++                                and t.gueltig_ab <= p_bis and (t.gueltig_bis is null or t.gueltig_bis >= p_von))
++                            or t.id = any (v_mit_eintrag)), '[]'::jsonb),
++    'tage', coalesce((select jsonb_agg(public.tagesbericht_tag_json(g.id) order by g.datum)
++                        from public.tagesbericht_tage g
++                       where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis), '[]'::jsonb),
++    'vertretung_aktiv', public.tagesbericht_zu_vertreten(v_wer, p_von, p_bis)
++  );
++end;
++$$;
++revoke execute on function public.tagesbericht_lesen(uuid, date, date) from public, anon;
++grant execute on function public.tagesbericht_lesen(uuid, date, date) to authenticated, service_role;
++
++-- tagesbericht_stamm_lesen : clé AUS → le corps de 20261124210000 ; clé AN → + geteilt, rang, korrekturen.
++create or replace function public.tagesbericht_stamm_lesen()
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++begin
++  if public.tagesbericht_konto() <> 'leitung' then
++    raise exception 'Keine Berechtigung' using errcode = '42501';
++  end if;
++  if not public.tagesbericht_vertretung_an() then
++  return jsonb_build_object(
++    'einstellungen', coalesce((select jsonb_object_agg(e.schluessel, e.wert) from public.tagesbericht_einstellungen e), '{}'::jsonb),
++    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position,
++                     'archiviert', f.archiviert_am is not null) order by f.position, f.id) from public.tagesbericht_funktionen f), '[]'::jsonb),
++    'themen', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'funktion_id', t.funktion_id, 'titel', t.titel,
++                 'position', t.position, 'gueltig_ab', t.gueltig_ab, 'gueltig_bis', t.gueltig_bis,
++                 'archiviert', t.archiviert_am is not null) order by t.funktion_id, t.position, t.gueltig_ab) from public.tagesbericht_themen t), '[]'::jsonb),
++    'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('id', z.id, 'profil_id', z.profil_id,
++                      'email', (select p.email from public.profiles p where p.id = z.profil_id),
++                      'funktion_id', z.funktion_id, 'art', z.art, 'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis,
++                      'archiviert', z.archiviert_am is not null) order by z.funktion_id, z.art, z.gueltig_ab) from public.tagesbericht_zuordnungen z), '[]'::jsonb),
++    'personen', coalesce((select jsonb_agg(jsonb_build_object('profil_id', x.profil_id,
++                   'std_von', to_char(x.std_von, 'HH24:MI'), 'std_bis', to_char(x.std_bis, 'HH24:MI'), 'farbe', x.farbe)
++                   order by x.profil_id) from public.tagesbericht_personen x), '[]'::jsonb),
++    'signale', coalesce((select jsonb_agg(jsonb_build_object('typ', s.typ, 'funktion_id', s.funktion_id, 'thema_id', s.thema_id,
++                  'aktiv', s.aktiv) order by s.typ) from public.tagesbericht_signale s), '[]'::jsonb)
++  );
++  end if;
++  return jsonb_build_object(
++    'einstellungen', coalesce((select jsonb_object_agg(e.schluessel, e.wert) from public.tagesbericht_einstellungen e), '{}'::jsonb),
++    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position,
++                     'archiviert', f.archiviert_am is not null, 'geteilt', f.geteilt) order by f.position, f.id) from public.tagesbericht_funktionen f), '[]'::jsonb),
++    'themen', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'funktion_id', t.funktion_id, 'titel', t.titel,
++                 'position', t.position, 'gueltig_ab', t.gueltig_ab, 'gueltig_bis', t.gueltig_bis,
++                 'archiviert', t.archiviert_am is not null) order by t.funktion_id, t.position, t.gueltig_ab) from public.tagesbericht_themen t), '[]'::jsonb),
++    'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('id', z.id, 'profil_id', z.profil_id,
++                      'email', (select p.email from public.profiles p where p.id = z.profil_id),
++                      'funktion_id', z.funktion_id, 'art', z.art, 'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis,
++                      'archiviert', z.archiviert_am is not null, 'rang', z.rang, 'korrekturen', z.korrekturen)
++                      order by z.funktion_id, z.art, z.gueltig_ab) from public.tagesbericht_zuordnungen z), '[]'::jsonb),
++    'personen', coalesce((select jsonb_agg(jsonb_build_object('profil_id', x.profil_id,
++                   'std_von', to_char(x.std_von, 'HH24:MI'), 'std_bis', to_char(x.std_bis, 'HH24:MI'), 'farbe', x.farbe)
++                   order by x.profil_id) from public.tagesbericht_personen x), '[]'::jsonb),
++    'signale', coalesce((select jsonb_agg(jsonb_build_object('typ', s.typ, 'funktion_id', s.funktion_id, 'thema_id', s.thema_id,
++                  'aktiv', s.aktiv) order by s.typ) from public.tagesbericht_signale s), '[]'::jsonb)
++  );
++end;
++$$;
++revoke execute on function public.tagesbericht_stamm_lesen() from public, anon;
++grant execute on function public.tagesbericht_stamm_lesen() to authenticated, service_role;
++
++-- tagesbericht_stamm_schreiben : le corps de 20261125000000 (garde T-7 bis comprise), plus :
++--  · D0 (toujours) : une affectation existante qui change garde l'ancienne valeur dans `korrekturen` ;
++--    un titulaire (haupt) n'a jamais de rang ;
++--  · sous la clé : op funktion `geteilt` (Ja/Nein ; absent = gardé) ; op zuordnung `rang` (1…20, seulement pour
++--    une vertretung ; absent = gardé ; null = sans rang) ; EN FIN de lot, sur l'état final, pour chaque op (même
++--    règle que zuordnungPruefen / geteiltPruefen de traegerAm.js, D2) : « Rang schon vergeben » (même rang, autre
++--    personne, périodes qui se recouvrent, quand l'op élargit ou change le rang) ; « Zwei Hauptverantwortliche
++--    gleichzeitig nur bei geteilter Funktion » (un haupt élargi ou neuf, comptes actifs) ; « Die Funktion hat zwei
++--    Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden » (geteilt décoché). Clore ou archiver ne
++--    tombe jamais : le passé reste tel quel.
++--  Clé AUS : rang et geteilt d'une op sont ignorés, aucune règle neuve (l'étape d'avant au bit près).
++create or replace function public.tagesbericht_stamm_schreiben(p_ops jsonb)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++  o jsonb;
++  n int := 0;
++  v_ab date;
++  v_bis date;
++  v_id uuid;
++  v_von time;
++  v_bis_t time;
++  v_z public.tagesbericht_zuordnungen;
++  v_t public.tagesbericht_themen;
++  v_role text;
++  v_aktiv boolean;
++  v_arch boolean;
++  v_d boolean;
++  v_geteilt boolean;
++  v_rang int;
++  v_korr jsonb;
++  v_breit boolean;
++  v_pn int[] := '{}';
++  v_pid uuid[] := '{}';
++  v_pbreit boolean[] := '{}';
++  v_prang boolean[] := '{}';
++  v_gn int[] := '{}';
++  v_gf text[] := '{}';
++  v_neu public.tagesbericht_zuordnungen;
++  i int;
++begin
++  if public.tagesbericht_konto() <> 'leitung' then
++    raise exception 'Keine Berechtigung' using errcode = '42501';
++  end if;
++  if p_ops is null or jsonb_typeof(p_ops) <> 'array' or jsonb_array_length(p_ops) = 0 or jsonb_array_length(p_ops) > 500 then
++    raise exception 'Eingabe ungültig — 1 bis 500 Änderungen' using errcode = '22023';
++  end if;
++  v_d := public.tagesbericht_vertretung_an();
++  -- tout le bloc dans une transaction : une op qui tombe annule les précédentes (tout ou rien) ;
++  -- une valeur mal formée (uuid, date, nombre, booléen) ou hors des bornes des tables → 22023, en allemand.
++  begin
++  for o in select * from jsonb_array_elements(p_ops) loop
++    if jsonb_typeof(o) <> 'object' then raise exception 'Änderung ungültig' using errcode = '22023'; end if;
++    case o ->> 'art'
++    when 'funktion' then
++      if coalesce(o ->> 'id', '') !~ '^[a-z0-9_]{2,40}$' or length(btrim(coalesce(o ->> 'name', ''))) not between 1 and 80 then
++        raise exception 'Funktion: Kennung (a-z, 0-9, _) und Name nötig' using errcode = '22023';
++      end if;
++      -- D (sous la clé) : la case « geteilte Funktion » ; absente = gardée
++      v_geteilt := null;
++      if v_d then
++        v_geteilt := (o ->> 'geteilt')::boolean;
++        if v_geteilt is false then
++          v_gn := v_gn || (n + 1);
++          v_gf := v_gf || (o ->> 'id');
++        end if;
++      end if;
++      insert into public.tagesbericht_funktionen as f (id, name, position, geaendert_von, archiviert_am, geteilt)
++      values (o ->> 'id', btrim(o ->> 'name'), coalesce((o ->> 'position')::int, 0), ich,
++              case when (o ->> 'archiviert')::boolean then now() end, coalesce(v_geteilt, false))
++      on conflict (id) do update set name = excluded.name, position = excluded.position, geaendert_am = now(),
++        geaendert_von = ich,
++        archiviert_am = case when (o ->> 'archiviert')::boolean then coalesce(f.archiviert_am, now()) else null end,
++        geteilt = coalesce(v_geteilt, f.geteilt);
++    when 'thema' then
++      v_id := (o ->> 'id')::uuid;
++      v_ab := (o ->> 'gueltig_ab')::date;
++      v_bis := nullif(o ->> 'gueltig_bis', '')::date;
++      if v_id is null or v_ab is null or length(btrim(coalesce(o ->> 'titel', ''))) not between 1 and 120
++         or not exists (select 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id') then
++        raise exception 'Aufgabe: Id, Funktion, Titel und gültig ab nötig' using errcode = '22023';
++      end if;
++      -- T-7 bis (constat TB.2) : l'historique d'une tâche n'est jamais réécrit. Sur un id existant, la fonction
++      -- ne change jamais ; le titre seulement tant qu'aucune entrée n'est écrite (même vidée depuis) ;
++      -- dates, position et archivage restent modifiables. Renommer : ab einem Datum neue Aufgabe anlegen.
++      select * into v_t from public.tagesbericht_themen x where x.id = v_id for update;
++      if v_t.id is not null then
++        if v_t.funktion_id is distinct from o ->> 'funktion_id' then
++          raise exception 'Änderung Nr. % ungültig — eine Aufgabe wechselt nie die Funktion (neue Aufgabe anlegen)', n + 1
++            using errcode = '22023';
++        end if;
++        if v_t.titel is distinct from btrim(o ->> 'titel')
++           and exists (select 1 from public.tagesbericht_eintraege e where e.thema_id = v_id) then
++          raise exception 'Änderung Nr. % ungültig — Aufgabe hat schon Einträge: ab einem Datum neue Aufgabe anlegen', n + 1
++            using errcode = '22023';
++        end if;
++      end if;
++      insert into public.tagesbericht_themen as t (id, funktion_id, titel, position, gueltig_ab, gueltig_bis, geaendert_von, archiviert_am)
++      values (v_id, o ->> 'funktion_id', btrim(o ->> 'titel'), coalesce((o ->> 'position')::int, 0), v_ab, v_bis, ich,
++              case when (o ->> 'archiviert')::boolean then now() end)
++      on conflict (id) do update set titel = excluded.titel, position = excluded.position,
++        gueltig_ab = excluded.gueltig_ab, gueltig_bis = excluded.gueltig_bis, geaendert_am = now(), geaendert_von = ich,
++        archiviert_am = case when (o ->> 'archiviert')::boolean then coalesce(t.archiviert_am, now()) else null end;
++    when 'zuordnung' then
++      v_id := (o ->> 'id')::uuid;
++      v_ab := (o ->> 'gueltig_ab')::date;
++      v_bis := nullif(o ->> 'gueltig_bis', '')::date;
++      if v_id is null or v_ab is null or coalesce(o ->> 'rolle', '') not in ('haupt', 'vertretung')
++         or not exists (select 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id') then
++        raise exception 'Zuordnung: Id, Funktion, Rolle (haupt/vertretung) und gültig ab nötig' using errcode = '22023';
++      end if;
++      v_arch := coalesce((o ->> 'archiviert')::boolean, false);
++      -- T-7 (relecture TB.2) : une affectation existante ne change JAMAIS de personne ni de fonction
++      -- (l'historique des jours écrits en dépend) ; seulement dates, rolle et archivage.
++      select * into v_z from public.tagesbericht_zuordnungen x where x.id = v_id for update;
++      if v_z.id is not null and (v_z.profil_id is distinct from (o ->> 'profil_id')::uuid
++                                 or v_z.funktion_id is distinct from o ->> 'funktion_id') then
++        raise exception 'Änderung Nr. % ungültig — eine Zuordnung wechselt nie Person oder Funktion (neue Zuordnung anlegen)', n + 1
++          using errcode = '22023';
++      end if;
++      -- la personne visée : un compte bureau ACTIF. Pour une personne partie (inactive), seule l'affectation
++      -- existante peut être close (gueltig_bis) ou archivée — même rolle, même début, jamais rouverte.
++      v_role := null;
++      v_aktiv := null;
++      select p.role, coalesce(p.aktiv, true) into v_role, v_aktiv from public.profiles p where p.id = (o ->> 'profil_id')::uuid;
++      if v_role is distinct from 'disposition' then
++        raise exception 'Änderung Nr. % ungültig — Zuordnung: nur ein Büro-Konto', n + 1 using errcode = '22023';
++      end if;
++      if not v_aktiv and not (v_z.id is not null and o ->> 'rolle' = v_z.art and v_ab = v_z.gueltig_ab
++                              and (v_arch or (v_bis is not null and v_z.archiviert_am is null))) then
++        raise exception 'Änderung Nr. % ungültig — Zuordnung: nur ein aktives Büro-Konto (eine bestehende wird nur beendet oder archiviert)', n + 1
++          using errcode = '22023';
++      end if;
++      -- D : le rang (1…20), seulement pour une vertretung. Clé AUS : celui de la ligne, tel quel (null pour une
++      -- neuve ; un haupt n'en a jamais). Clé AN : donné ; null explicite = sans rang ; absent = gardé.
++      if o ->> 'rolle' = 'vertretung' then v_rang := v_z.rang; else v_rang := null; end if;
++      if v_d then
++        perform 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id' for update;
++        if o ? 'rang' and jsonb_typeof(o -> 'rang') <> 'null' then
++          if o ->> 'rolle' <> 'vertretung' then
++            raise exception 'Änderung Nr. % ungültig — Rang: nur für eine Vertretung', n + 1 using errcode = '22023';
++          end if;
++          if jsonb_typeof(o -> 'rang') <> 'number' or (o ->> 'rang') !~ '^[0-9]{1,3}$'
++             or (o ->> 'rang')::int not between 1 and 20 then
++            raise exception 'Änderung Nr. % ungültig — Rang: ganze Zahl von 1 bis 20', n + 1 using errcode = '22023';
++          end if;
++          v_rang := (o ->> 'rang')::int;
++        elsif o ? 'rang' then
++          v_rang := null;
++        end if;
++        -- élargit-elle ? (neuve, autre rolle, début plus tôt, fin plus tard ou ouverte, désarchivée)
++        v_breit := v_z.id is null or v_z.art is distinct from o ->> 'rolle' or v_ab < v_z.gueltig_ab
++          or (v_bis is null and v_z.gueltig_bis is not null)
++          or (v_bis is not null and v_z.gueltig_bis is not null and v_bis > v_z.gueltig_bis)
++          or v_z.archiviert_am is not null;
++        v_pn := v_pn || (n + 1);
++        v_pid := v_pid || v_id;
++        v_pbreit := v_pbreit || v_breit;
++        v_prang := v_prang || (v_z.rang is distinct from v_rang);
++      end if;
++      -- D0 : ce qui change sur une affectation existante garde son ancienne valeur (jamais d'uuid, jamais de texte)
++      v_korr := '[]'::jsonb;
++      if v_z.id is not null then
++        if v_z.art is distinct from o ->> 'rolle' then
++          v_korr := v_korr || jsonb_build_object('feld', 'art', 'vorher', v_z.art, 'am', now());
++        end if;
++        if v_z.gueltig_ab is distinct from v_ab then
++          v_korr := v_korr || jsonb_build_object('feld', 'gueltig_ab', 'vorher', v_z.gueltig_ab, 'am', now());
++        end if;
++        if v_z.gueltig_bis is distinct from v_bis then
++          v_korr := v_korr || jsonb_build_object('feld', 'gueltig_bis', 'vorher', v_z.gueltig_bis, 'am', now());
++        end if;
++        if (v_z.archiviert_am is not null) is distinct from v_arch then
++          v_korr := v_korr || jsonb_build_object('feld', 'archiviert', 'vorher', v_z.archiviert_am is not null, 'am', now());
++        end if;
++        if v_z.rang is distinct from v_rang then
++          v_korr := v_korr || jsonb_build_object('feld', 'rang', 'vorher', v_z.rang, 'am', now());
++        end if;
++      end if;
++      insert into public.tagesbericht_zuordnungen as z (id, profil_id, funktion_id, art, gueltig_ab, gueltig_bis, geaendert_von, archiviert_am, rang)
++      values (v_id, (o ->> 'profil_id')::uuid, o ->> 'funktion_id', o ->> 'rolle', v_ab, v_bis, ich,
++              case when v_arch then now() end, v_rang)
++      on conflict (id) do update set art = excluded.art,
++        gueltig_ab = excluded.gueltig_ab, gueltig_bis = excluded.gueltig_bis, geaendert_am = now(), geaendert_von = ich,
++        archiviert_am = case when (o ->> 'archiviert')::boolean then coalesce(z.archiviert_am, now()) else null end,
++        rang = excluded.rang, korrekturen = z.korrekturen || v_korr;
++    when 'person' then
++      if not exists (select 1 from public.profiles p where p.id = (o ->> 'profil_id')::uuid and p.role = 'disposition') then
++        raise exception 'Person: nur ein Büro-Konto' using errcode = '22023';
++      end if;
++      v_von := public.tagesbericht_zeit(o ->> 'std_von', 'Standard von');
++      v_bis_t := public.tagesbericht_zeit(o ->> 'std_bis', 'Standard bis');
++      if (v_von is null) <> (v_bis_t is null) or (v_bis_t is not null and v_bis_t <= v_von) then
++        raise exception 'Person: Standardzeit von/bis ungültig' using errcode = '22023';
++      end if;
++      if o ->> 'farbe' is not null and (o ->> 'farbe') !~ '^[a-z_]{2,30}$' then
++        raise exception 'Person: Farbe ungültig' using errcode = '22023';
++      end if;
++      insert into public.tagesbericht_personen as x (profil_id, std_von, std_bis, farbe, geaendert_von)
++      values ((o ->> 'profil_id')::uuid, v_von, v_bis_t, o ->> 'farbe', ich)
++      on conflict (profil_id) do update set std_von = excluded.std_von, std_bis = excluded.std_bis, farbe = excluded.farbe,
++        geaendert_am = now(), geaendert_von = ich;
++    when 'signal' then
++      -- relecture TB.2 (DSGVO) : aucun écran de la Stufe A ne s'en sert ; un code libre (même de paie) ne
++      -- doit pas entrer. Refusée entièrement ; la table reste vide jusqu'à la Stufe C.
++      raise exception 'Änderung Nr. % ungültig — Signale kommen erst mit Stufe C', n + 1 using errcode = '22023';
++    when 'einstellung' then
++      if o ->> 'schluessel' is distinct from 'standardzeit' then
++        raise exception 'Einstellung unbekannt' using errcode = '22023';
++      end if;
++      v_von := public.tagesbericht_zeit(o -> 'wert' ->> 'von', 'Standard von');
++      v_bis_t := public.tagesbericht_zeit(o -> 'wert' ->> 'bis', 'Standard bis');
++      if v_von is null or v_bis_t is null or v_bis_t <= v_von then
++        raise exception 'Standardzeit: von und bis nötig, bis nach von' using errcode = '22023';
++      end if;
++      update public.tagesbericht_einstellungen e
++         set wert = jsonb_build_object('von', to_char(v_von, 'HH24:MI'), 'bis', to_char(v_bis_t, 'HH24:MI')),
++             geaendert_am = now(), geaendert_von = ich
++       where e.schluessel = 'standardzeit';
++    else
++      raise exception 'Änderung unbekannt: %', coalesce(o ->> 'art', '—') using errcode = '22023';
++    end case;
++    n := n + 1;
++  end loop;
++  -- D (sous la clé) : les règles du référentiel, jugées sur l'état FINAL du lot (un lot qui ouvre avant de clore passe)
++  for i in 1 .. coalesce(array_length(v_pn, 1), 0) loop
++    select * into v_neu from public.tagesbericht_zuordnungen x where x.id = v_pid[i];
++    continue when v_neu.archiviert_am is not null;
++    if v_neu.art = 'vertretung' and v_neu.rang is not null and (v_pbreit[i] or v_prang[i])
++       and exists (select 1 from public.tagesbericht_zuordnungen x
++                    where x.funktion_id = v_neu.funktion_id and x.id <> v_neu.id and x.art = 'vertretung'
++                      and x.archiviert_am is null and x.profil_id <> v_neu.profil_id and x.rang = v_neu.rang
++                      and x.gueltig_ab <= coalesce(v_neu.gueltig_bis, 'infinity'::date)
++                      and v_neu.gueltig_ab <= coalesce(x.gueltig_bis, 'infinity'::date)) then
++      raise exception 'Änderung Nr. % ungültig — Rang schon vergeben', v_pn[i] using errcode = '22023';
++    end if;
++    if v_neu.art = 'haupt' and v_pbreit[i]
++       and not coalesce((select f.geteilt from public.tagesbericht_funktionen f where f.id = v_neu.funktion_id), false)
++       and exists (select 1 from public.profiles p where p.id = v_neu.profil_id and coalesce(p.aktiv, true))
++       and exists (select 1 from public.tagesbericht_zuordnungen x
++                    join public.profiles p on p.id = x.profil_id and coalesce(p.aktiv, true)
++                   where x.funktion_id = v_neu.funktion_id and x.id <> v_neu.id and x.art = 'haupt'
++                     and x.archiviert_am is null and x.profil_id <> v_neu.profil_id
++                     and x.gueltig_ab <= coalesce(v_neu.gueltig_bis, 'infinity'::date)
++                     and v_neu.gueltig_ab <= coalesce(x.gueltig_bis, 'infinity'::date)) then
++      raise exception 'Änderung Nr. % ungültig — Zwei Hauptverantwortliche gleichzeitig nur bei geteilter Funktion', v_pn[i]
++        using errcode = '22023';
++    end if;
++  end loop;
++  for i in 1 .. coalesce(array_length(v_gn, 1), 0) loop
++    if not coalesce((select f.geteilt from public.tagesbericht_funktionen f where f.id = v_gf[i]), false)
++       and exists (select 1 from public.tagesbericht_zuordnungen a
++                     join public.profiles pa on pa.id = a.profil_id and coalesce(pa.aktiv, true)
++                     join public.tagesbericht_zuordnungen b on b.funktion_id = a.funktion_id and b.id > a.id
++                     join public.profiles pb on pb.id = b.profil_id and coalesce(pb.aktiv, true)
++                    where a.funktion_id = v_gf[i] and a.art = 'haupt' and b.art = 'haupt'
++                      and a.archiviert_am is null and b.archiviert_am is null and a.profil_id <> b.profil_id
++                      and a.gueltig_ab <= coalesce(b.gueltig_bis, 'infinity'::date)
++                      and b.gueltig_ab <= coalesce(a.gueltig_bis, 'infinity'::date)) then
++      raise exception 'Änderung Nr. % ungültig — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden', v_gn[i]
++        using errcode = '22023';
++    end if;
++  end loop;
++  exception
++    when invalid_text_representation or invalid_datetime_format or datetime_field_overflow
++      or numeric_value_out_of_range or check_violation or not_null_violation or foreign_key_violation then
++      raise exception 'Änderung Nr. % ungültig — Kennung, Datum, Zahl oder Ja/Nein prüfen', n + 1 using errcode = '22023';
++  end;
++  return jsonb_build_object('angewendet', n);
++end;
++$$;
++revoke execute on function public.tagesbericht_stamm_schreiben(jsonb) from public, anon;
++grant execute on function public.tagesbericht_stamm_schreiben(jsonb) to authenticated, service_role;
+diff --git a/supabase/rollback/20261125200000_tagesbericht_vertretung_inverse.sql b/supabase/rollback/20261125200000_tagesbericht_vertretung_inverse.sql
+new file mode 100644
+index 0000000000..c87c755e09
+--- /dev/null
++++ b/supabase/rollback/20261125200000_tagesbericht_vertretung_inverse.sql
+@@ -0,0 +1,301 @@
++-- =============================================================================
++-- INVERSE (ROLLBACK) de supabase/migrations/20261125200000_tagesbericht_vertretung.sql (Tagesbericht,
++-- étape D, lots D0 + D1). JAMAIS posé d'office. D'abord : la clé read_from["tagesbericht:vertretung"] = "aus"
++-- (UPDATE ||) suffit à tout éteindre (RPC neuves 42501, lecture d'hier). Cet inverse en plus :
++--  · remet les trois fonctions remplacées à leur corps précédent, MOT POUR MOT, mêmes droits :
++--    tagesbericht_lesen et tagesbericht_stamm_lesen = 20261124210000_tagesbericht_basis.sql,
++--    tagesbericht_stamm_schreiben = 20261125000000_tagesbericht_thema_garde.sql ;
++--  · retire les 10 fonctions neuves (ordre inverse de leur pose).
++-- Les TABLES tagesbericht_fenster et tagesbericht_absagen, les COLONNES tagesbericht_zuordnungen.rang /
++-- .korrekturen et tagesbericht_funktionen.geteilt, la contrainte de rang et les index RESTENT avec leurs
++-- valeurs (aucune donnée perdue : on archive, on ne supprime pas) et se relisent si la migration est
++-- rejouée (re-aller). Le corps rendu ne lit ni n'écrit ces colonnes : la base d'hier marche telle quelle.
++-- =============================================================================
++create or replace function public.tagesbericht_stamm_schreiben(p_ops jsonb)
++returns jsonb
++language plpgsql
++volatile
++security definer
++set search_path = ''
++as $$
++declare
++  ich uuid := auth.uid();
++  o jsonb;
++  n int := 0;
++  v_ab date;
++  v_bis date;
++  v_id uuid;
++  v_von time;
++  v_bis_t time;
++  v_z public.tagesbericht_zuordnungen;
++  v_t public.tagesbericht_themen;
++  v_role text;
++  v_aktiv boolean;
++  v_arch boolean;
++begin
++  if public.tagesbericht_konto() <> 'leitung' then
++    raise exception 'Keine Berechtigung' using errcode = '42501';
++  end if;
++  if p_ops is null or jsonb_typeof(p_ops) <> 'array' or jsonb_array_length(p_ops) = 0 or jsonb_array_length(p_ops) > 500 then
++    raise exception 'Eingabe ungültig — 1 bis 500 Änderungen' using errcode = '22023';
++  end if;
++  -- tout le bloc dans une transaction : une op qui tombe annule les précédentes (tout ou rien) ;
++  -- une valeur mal formée (uuid, date, nombre, booléen) ou hors des bornes des tables → 22023, en allemand.
++  begin
++  for o in select * from jsonb_array_elements(p_ops) loop
++    if jsonb_typeof(o) <> 'object' then raise exception 'Änderung ungültig' using errcode = '22023'; end if;
++    case o ->> 'art'
++    when 'funktion' then
++      if coalesce(o ->> 'id', '') !~ '^[a-z0-9_]{2,40}$' or length(btrim(coalesce(o ->> 'name', ''))) not between 1 and 80 then
++        raise exception 'Funktion: Kennung (a-z, 0-9, _) und Name nötig' using errcode = '22023';
++      end if;
++      insert into public.tagesbericht_funktionen as f (id, name, position, geaendert_von, archiviert_am)
++      values (o ->> 'id', btrim(o ->> 'name'), coalesce((o ->> 'position')::int, 0), ich,
++              case when (o ->> 'archiviert')::boolean then now() end)
++      on conflict (id) do update set name = excluded.name, position = excluded.position, geaendert_am = now(),
++        geaendert_von = ich,
++        archiviert_am = case when (o ->> 'archiviert')::boolean then coalesce(f.archiviert_am, now()) else null end;
++    when 'thema' then
++      v_id := (o ->> 'id')::uuid;
++      v_ab := (o ->> 'gueltig_ab')::date;
++      v_bis := nullif(o ->> 'gueltig_bis', '')::date;
++      if v_id is null or v_ab is null or length(btrim(coalesce(o ->> 'titel', ''))) not between 1 and 120
++         or not exists (select 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id') then
++        raise exception 'Aufgabe: Id, Funktion, Titel und gültig ab nötig' using errcode = '22023';
++      end if;
++      -- T-7 bis (constat TB.2) : l'historique d'une tâche n'est jamais réécrit. Sur un id existant, la fonction
++      -- ne change jamais ; le titre seulement tant qu'aucune entrée n'est écrite (même vidée depuis) ;
++      -- dates, position et archivage restent modifiables. Renommer : ab einem Datum neue Aufgabe anlegen.
++      select * into v_t from public.tagesbericht_themen x where x.id = v_id for update;
++      if v_t.id is not null then
++        if v_t.funktion_id is distinct from o ->> 'funktion_id' then
++          raise exception 'Änderung Nr. % ungültig — eine Aufgabe wechselt nie die Funktion (neue Aufgabe anlegen)', n + 1
++            using errcode = '22023';
++        end if;
++        if v_t.titel is distinct from btrim(o ->> 'titel')
++           and exists (select 1 from public.tagesbericht_eintraege e where e.thema_id = v_id) then
++          raise exception 'Änderung Nr. % ungültig — Aufgabe hat schon Einträge: ab einem Datum neue Aufgabe anlegen', n + 1
++            using errcode = '22023';
++        end if;
++      end if;
++      insert into public.tagesbericht_themen as t (id, funktion_id, titel, position, gueltig_ab, gueltig_bis, geaendert_von, archiviert_am)
++      values (v_id, o ->> 'funktion_id', btrim(o ->> 'titel'), coalesce((o ->> 'position')::int, 0), v_ab, v_bis, ich,
++              case when (o ->> 'archiviert')::boolean then now() end)
++      on conflict (id) do update set titel = excluded.titel, position = excluded.position,
++        gueltig_ab = excluded.gueltig_ab, gueltig_bis = excluded.gueltig_bis, geaendert_am = now(), geaendert_von = ich,
++        archiviert_am = case when (o ->> 'archiviert')::boolean then coalesce(t.archiviert_am, now()) else null end;
++    when 'zuordnung' then
++      v_id := (o ->> 'id')::uuid;
++      v_ab := (o ->> 'gueltig_ab')::date;
++      v_bis := nullif(o ->> 'gueltig_bis', '')::date;
++      if v_id is null or v_ab is null or coalesce(o ->> 'rolle', '') not in ('haupt', 'vertretung')
++         or not exists (select 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id') then
++        raise exception 'Zuordnung: Id, Funktion, Rolle (haupt/vertretung) und gültig ab nötig' using errcode = '22023';
++      end if;
++      v_arch := coalesce((o ->> 'archiviert')::boolean, false);
++      -- T-7 (relecture TB.2) : une affectation existante ne change JAMAIS de personne ni de fonction
++      -- (l'historique des jours écrits en dépend) ; seulement dates, rolle et archivage.
++      select * into v_z from public.tagesbericht_zuordnungen x where x.id = v_id for update;
++      if v_z.id is not null and (v_z.profil_id is distinct from (o ->> 'profil_id')::uuid
++                                 or v_z.funktion_id is distinct from o ->> 'funktion_id') then
++        raise exception 'Änderung Nr. % ungültig — eine Zuordnung wechselt nie Person oder Funktion (neue Zuordnung anlegen)', n + 1
++          using errcode = '22023';
++      end if;
++      -- la personne visée : un compte bureau ACTIF. Pour une personne partie (inactive), seule l'affectation
++      -- existante peut être close (gueltig_bis) ou archivée — même rolle, même début, jamais rouverte.
++      v_role := null;
++      v_aktiv := null;
++      select p.role, coalesce(p.aktiv, true) into v_role, v_aktiv from public.profiles p where p.id = (o ->> 'profil_id')::uuid;
++      if v_role is distinct from 'disposition' then
++        raise exception 'Änderung Nr. % ungültig — Zuordnung: nur ein Büro-Konto', n + 1 using errcode = '22023';
++      end if;
++      if not v_aktiv and not (v_z.id is not null and o ->> 'rolle' = v_z.art and v_ab = v_z.gueltig_ab
++                              and (v_arch or (v_bis is not null and v_z.archiviert_am is null))) then
++        raise exception 'Änderung Nr. % ungültig — Zuordnung: nur ein aktives Büro-Konto (eine bestehende wird nur beendet oder archiviert)', n + 1
++          using errcode = '22023';
++      end if;
++      insert into public.tagesbericht_zuordnungen as z (id, profil_id, funktion_id, art, gueltig_ab, gueltig_bis, geaendert_von, archiviert_am)
++      values (v_id, (o ->> 'profil_id')::uuid, o ->> 'funktion_id', o ->> 'rolle', v_ab, v_bis, ich,
++              case when v_arch then now() end)
++      on conflict (id) do update set art = excluded.art,
++        gueltig_ab = excluded.gueltig_ab, gueltig_bis = excluded.gueltig_bis, geaendert_am = now(), geaendert_von = ich,
++        archiviert_am = case when (o ->> 'archiviert')::boolean then coalesce(z.archiviert_am, now()) else null end;
++    when 'person' then
++      if not exists (select 1 from public.profiles p where p.id = (o ->> 'profil_id')::uuid and p.role = 'disposition') then
++        raise exception 'Person: nur ein Büro-Konto' using errcode = '22023';
++      end if;
++      v_von := public.tagesbericht_zeit(o ->> 'std_von', 'Standard von');
++      v_bis_t := public.tagesbericht_zeit(o ->> 'std_bis', 'Standard bis');
++      if (v_von is null) <> (v_bis_t is null) or (v_bis_t is not null and v_bis_t <= v_von) then
++        raise exception 'Person: Standardzeit von/bis ungültig' using errcode = '22023';
++      end if;
++      if o ->> 'farbe' is not null and (o ->> 'farbe') !~ '^[a-z_]{2,30}$' then
++        raise exception 'Person: Farbe ungültig' using errcode = '22023';
++      end if;
++      insert into public.tagesbericht_personen as x (profil_id, std_von, std_bis, farbe, geaendert_von)
++      values ((o ->> 'profil_id')::uuid, v_von, v_bis_t, o ->> 'farbe', ich)
++      on conflict (profil_id) do update set std_von = excluded.std_von, std_bis = excluded.std_bis, farbe = excluded.farbe,
++        geaendert_am = now(), geaendert_von = ich;
++    when 'signal' then
++      -- relecture TB.2 (DSGVO) : aucun écran de la Stufe A ne s'en sert ; un code libre (même de paie) ne
++      -- doit pas entrer. Refusée entièrement ; la table reste vide jusqu'à la Stufe C.
++      raise exception 'Änderung Nr. % ungültig — Signale kommen erst mit Stufe C', n + 1 using errcode = '22023';
++    when 'einstellung' then
++      if o ->> 'schluessel' is distinct from 'standardzeit' then
++        raise exception 'Einstellung unbekannt' using errcode = '22023';
++      end if;
++      v_von := public.tagesbericht_zeit(o -> 'wert' ->> 'von', 'Standard von');
++      v_bis_t := public.tagesbericht_zeit(o -> 'wert' ->> 'bis', 'Standard bis');
++      if v_von is null or v_bis_t is null or v_bis_t <= v_von then
++        raise exception 'Standardzeit: von und bis nötig, bis nach von' using errcode = '22023';
++      end if;
++      update public.tagesbericht_einstellungen e
++         set wert = jsonb_build_object('von', to_char(v_von, 'HH24:MI'), 'bis', to_char(v_bis_t, 'HH24:MI')),
++             geaendert_am = now(), geaendert_von = ich
++       where e.schluessel = 'standardzeit';
++    else
++      raise exception 'Änderung unbekannt: %', coalesce(o ->> 'art', '—') using errcode = '22023';
++    end case;
++    n := n + 1;
++  end loop;
++  exception
++    when invalid_text_representation or invalid_datetime_format or datetime_field_overflow
++      or numeric_value_out_of_range or check_violation or not_null_violation or foreign_key_violation then
++      raise exception 'Änderung Nr. % ungültig — Kennung, Datum, Zahl oder Ja/Nein prüfen', n + 1 using errcode = '22023';
++  end;
++  return jsonb_build_object('angewendet', n);
++end;
++$$;
++revoke execute on function public.tagesbericht_stamm_schreiben(jsonb) from public, anon;
++grant execute on function public.tagesbericht_stamm_schreiben(jsonb) to authenticated, service_role;
++
++-- Le référentiel entier (pour l'écran de la GF).
++create or replace function public.tagesbericht_stamm_lesen()
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++begin
++  if public.tagesbericht_konto() <> 'leitung' then
++    raise exception 'Keine Berechtigung' using errcode = '42501';
++  end if;
++  return jsonb_build_object(
++    'einstellungen', coalesce((select jsonb_object_agg(e.schluessel, e.wert) from public.tagesbericht_einstellungen e), '{}'::jsonb),
++    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position,
++                     'archiviert', f.archiviert_am is not null) order by f.position, f.id) from public.tagesbericht_funktionen f), '[]'::jsonb),
++    'themen', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'funktion_id', t.funktion_id, 'titel', t.titel,
++                 'position', t.position, 'gueltig_ab', t.gueltig_ab, 'gueltig_bis', t.gueltig_bis,
++                 'archiviert', t.archiviert_am is not null) order by t.funktion_id, t.position, t.gueltig_ab) from public.tagesbericht_themen t), '[]'::jsonb),
++    'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('id', z.id, 'profil_id', z.profil_id,
++                      'email', (select p.email from public.profiles p where p.id = z.profil_id),
++                      'funktion_id', z.funktion_id, 'art', z.art, 'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis,
++                      'archiviert', z.archiviert_am is not null) order by z.funktion_id, z.art, z.gueltig_ab) from public.tagesbericht_zuordnungen z), '[]'::jsonb),
++    'personen', coalesce((select jsonb_agg(jsonb_build_object('profil_id', x.profil_id,
++                   'std_von', to_char(x.std_von, 'HH24:MI'), 'std_bis', to_char(x.std_bis, 'HH24:MI'), 'farbe', x.farbe)
++                   order by x.profil_id) from public.tagesbericht_personen x), '[]'::jsonb),
++    'signale', coalesce((select jsonb_agg(jsonb_build_object('typ', s.typ, 'funktion_id', s.funktion_id, 'thema_id', s.thema_id,
++                  'aktiv', s.aktiv) order by s.typ) from public.tagesbericht_signale s), '[]'::jsonb)
++  );
++end;
++$$;
++revoke execute on function public.tagesbericht_stamm_lesen() from public, anon;
++grant execute on function public.tagesbericht_stamm_lesen() to authenticated, service_role;
++
++-- Lire un rapport sur une période (≤ 400 jours) : le sien, ou celui d'un autre avec sonder.vollzugriff.
++create or replace function public.tagesbericht_lesen(p_profil uuid, p_von date, p_bis date)
++returns jsonb
++language plpgsql
++stable
++security definer
++set search_path = ''
++as $$
++declare
++  v_konto text := public.tagesbericht_konto();
++  v_wer uuid := coalesce(p_profil, auth.uid());
++  v_funk text[];
++  v_mit_eintrag uuid[];
++begin
++  if v_wer <> auth.uid() and v_konto <> 'leitung' then
++    raise exception 'Keine Berechtigung — nur den eigenen Tagesbericht' using errcode = '42501';
++  end if;
++  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 400 then
++    raise exception 'Zeitraum ungültig (höchstens 400 Tage)' using errcode = '22023';
++  end if;
++  -- B1 (banc visuel TB.2) : ce qui est archivé (fonction, tâche, affectation) n'est plus rendu, comme dans
++  -- tagesbericht_themen_am ; seule exception : une tâche (et sa fonction) qui porte déjà une ENTRÉE de la
++  -- personne dans la période — le passé reste lisible avec son titre.
++  select coalesce(array_agg(distinct z.funktion_id), '{}') into v_funk
++    from public.tagesbericht_zuordnungen z
++    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
++   where z.profil_id = v_wer and z.archiviert_am is null
++     and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von);
++  select coalesce(array_agg(distinct e.thema_id), '{}') into v_mit_eintrag
++    from public.tagesbericht_eintraege e join public.tagesbericht_tage g on g.id = e.tag_id
++   where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis;
++  return jsonb_build_object(
++    'profil_id', v_wer,
++    'standard', (select e.wert from public.tagesbericht_einstellungen e where e.schluessel = 'standardzeit'),
++    'person', (select jsonb_build_object('std_von', to_char(p.std_von, 'HH24:MI'), 'std_bis', to_char(p.std_bis, 'HH24:MI'), 'farbe', p.farbe)
++                 from public.tagesbericht_personen p where p.profil_id = v_wer),
++    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position) order by f.position, f.id)
++                              from public.tagesbericht_funktionen f
++                             where f.id = any (v_funk)
++                                or f.id in (select t.funktion_id from public.tagesbericht_themen t where t.id = any (v_mit_eintrag))), '[]'::jsonb),
++    'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'art', z.art,
++                                'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis) order by z.gueltig_ab, z.funktion_id)
++                               from public.tagesbericht_zuordnungen z
++                              where z.profil_id = v_wer and z.archiviert_am is null and z.funktion_id = any (v_funk)
++                                and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)), '[]'::jsonb),
++    'themen', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'funktion_id', t.funktion_id, 'titel', t.titel,
++                           'position', t.position, 'gueltig_ab', t.gueltig_ab, 'gueltig_bis', t.gueltig_bis)
++                           order by t.funktion_id, t.position, t.gueltig_ab)
++                          from public.tagesbericht_themen t
++                         where (t.archiviert_am is null and t.funktion_id = any (v_funk)
++                                and t.gueltig_ab <= p_bis and (t.gueltig_bis is null or t.gueltig_bis >= p_von))
++                            or t.id = any (v_mit_eintrag)), '[]'::jsonb),
++    'tage', coalesce((select jsonb_agg(public.tagesbericht_tag_json(g.id) order by g.datum)
++                        from public.tagesbericht_tage g
++                       where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis), '[]'::jsonb),
++    -- les jours où la personne REMPLACE : TOUS les titulaires (haupt) en vigueur ce jour-là sont absents
++    -- (urlaub / krank / frei) — Q6 (24.11) : une fonction peut avoir deux titulaires, un présent la couvre.
++    -- Sans dire pourquoi (jamais le statut), bornés à [heute − 7 ; heute + 90] (Berlin) ∩ la période.
++    'vertretung_aktiv', coalesce((select jsonb_agg(distinct jsonb_build_object('funktion_id', z.funktion_id, 'datum', g.datum))
++                                    from public.tagesbericht_zuordnungen z
++                                    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
++                                    join public.tagesbericht_zuordnungen h on h.funktion_id = z.funktion_id and h.art = 'haupt'
++                                         and h.archiviert_am is null and h.profil_id <> v_wer
++                                    join public.tagesbericht_tage g on g.profil_id = h.profil_id and g.archiviert_am is null
++                                         and g.status in ('urlaub', 'krank', 'frei')
++                                   where z.profil_id = v_wer and z.art = 'vertretung' and z.archiviert_am is null
++                                     and g.datum between p_von and p_bis
++                                     -- relecture TB.2 : jamais la carte annuelle des absences du titulaire
++                                     and g.datum between public.tagesbericht_heute() - 7 and public.tagesbericht_heute() + 90
++                                     and g.datum >= z.gueltig_ab and (z.gueltig_bis is null or g.datum <= z.gueltig_bis)
++                                     and g.datum >= h.gueltig_ab and (h.gueltig_bis is null or g.datum <= h.gueltig_bis)
++                                     -- Q6 : aucun AUTRE titulaire en vigueur ce jour-là n'est présent (sans jour écrit = présent)
++                                     and not exists (
++                                       select 1 from public.tagesbericht_zuordnungen h2
++                                        where h2.funktion_id = z.funktion_id and h2.art = 'haupt' and h2.archiviert_am is null
++                                          and h2.profil_id <> v_wer
++                                          and h2.gueltig_ab <= g.datum and (h2.gueltig_bis is null or h2.gueltig_bis >= g.datum)
++                                          and not exists (select 1 from public.tagesbericht_tage g2
++                                                           where g2.profil_id = h2.profil_id and g2.datum = g.datum
++                                                             and g2.archiviert_am is null and g2.status in ('urlaub', 'krank', 'frei')))), '[]'::jsonb)
++  );
++end;
++$$;
++revoke execute on function public.tagesbericht_lesen(uuid, date, date) from public, anon;
++grant execute on function public.tagesbericht_lesen(uuid, date, date) to authenticated, service_role;
++
++drop function if exists public.tagesbericht_vertretungsplan(date, date);
++drop function if exists public.tagesbericht_kann_nicht(text, date, boolean);
++drop function if exists public.tagesbericht_fenster_schreiben(jsonb, int);
++drop function if exists public.tagesbericht_vertretung_lesen(date, date);
++drop function if exists public.tagesbericht_fenster_json(uuid);
++drop function if exists public.tagesbericht_zu_vertreten(uuid, date, date);
++drop function if exists public.tagesbericht_traeger_am(text, date);
++drop function if exists public.tagesbericht_abwesend_am(uuid, date);
++drop function if exists public.tagesbericht_vertretung_konto();
++drop function if exists public.tagesbericht_vertretung_an();
+-- 
+2.43.0
+

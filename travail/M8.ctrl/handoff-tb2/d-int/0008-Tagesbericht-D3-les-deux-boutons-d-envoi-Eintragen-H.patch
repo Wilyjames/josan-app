@@ -1,0 +1,47 @@
+From 602980e381084aa62687f598c5c057fabf426eb4 Mon Sep 17 00:00:00 2001
+From: "M8.ctrl" <m8ctrl@bus>
+Date: Wed, 25 Nov 2026 08:20:02 +0100
+Subject: [PATCH 08/11] =?UTF-8?q?Tagesbericht=20D3=20:=20les=20deux=20bout?=
+ =?UTF-8?q?ons=20d'envoi=20(=C2=AB=20Eintragen=20=C2=BB,=20=C2=AB=20Heute?=
+ =?UTF-8?q?=20vertreten=20=C2=BB)=20disent=20pourquoi=20ils=20refusent=20(?=
+ =?UTF-8?q?title,=20banc=20audit-knopf-ohne-grund=20S38)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/modules/tagesbericht/components/MeineVertretung.jsx | 3 ++-
+ src/modules/tagesbericht/components/Vertretungsplan.jsx | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/modules/tagesbericht/components/MeineVertretung.jsx b/src/modules/tagesbericht/components/MeineVertretung.jsx
+index 2f5ee30817..34ab08b4fe 100644
+--- a/src/modules/tagesbericht/components/MeineVertretung.jsx
++++ b/src/modules/tagesbericht/components/MeineVertretung.jsx
+@@ -230,7 +230,8 @@ export function MeineVertretungAnsicht({ daten, laedt = false, fehler = null, da
+             <span>{tt("Ende offen")}</span>
+           </label>
+           <div className="tb-werkzeug">
+-            <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.von}>{tt("Eintragen")}</button>
++            <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.von}
++              title={laeuft ? tt("Wird gespeichert …") : !formular.von ? tt("Zuerst „Von“ wählen") : ""}>{tt("Eintragen")}</button>
+             <button type="button" className="tb-knopf" onClick={() => onFormular(null)}>{tt("Abbrechen")}</button>
+           </div>
+         </form>
+diff --git a/src/modules/tagesbericht/components/Vertretungsplan.jsx b/src/modules/tagesbericht/components/Vertretungsplan.jsx
+index 720d72ccd9..548473d8ef 100644
+--- a/src/modules/tagesbericht/components/Vertretungsplan.jsx
++++ b/src/modules/tagesbericht/components/Vertretungsplan.jsx
+@@ -149,7 +149,8 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
+             onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
+         </label>
+         <div className="tb-werkzeug">
+-          <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.profil_id}>{tt("Heute vertreten")}</button>
++          <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.profil_id}
++            title={laeuft ? tt("Wird gespeichert …") : !formular.profil_id ? tt("Zuerst eine Person wählen") : ""}>{tt("Heute vertreten")}</button>
+         </div>
+         <MeldungZeile meldung={meldung} onNeuLaden={onNeuLaden} />
+       </form>
+-- 
+2.43.0
+

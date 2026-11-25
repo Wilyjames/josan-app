@@ -1,0 +1,163 @@
+From 6b1a87ea1619c0a506936f2f0654b008b01291e1 Mon Sep 17 00:00:00 2001
+From: "M8.ctrl" <m8ctrl@bus>
+Date: Wed, 25 Nov 2026 08:31:03 +0100
+Subject: [PATCH 11/11] =?UTF-8?q?Tagesbericht=20D=20:=20cl=C3=A9s=20de=20c?=
+ =?UTF-8?q?ache=20vertretung/vertretungsplan=20lisibles=20par=20la=20carte?=
+ =?UTF-8?q?=20du=20temps=20r=C3=A9el=20(racine=20en=20t=C3=AAte,=20banc=20?=
+ =?UTF-8?q?w2-datenschicht=20P04)=20;=20plus=20aucun=20code=20de=20s=C3=A9?=
+ =?UTF-8?q?rialisation=20=C3=A9crit=20par=20D=20=E2=80=94=20PT409=20seul?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- hooks : vertretungSchluessel / vertretungsplanSchluessel rendent ["tagesbericht", "vertretung…", …] sans ternaire en
+  tête (mêmes clés qu'avant, AUS = […, "aus"]) ; echtzeit-karte --check à jour
+- bancs repository ⑦ et vertretung-pglite : les errcodes de D1 sont exactement 22023, 42501, PT409 ; la panne simulée
+  de la démo passe par KONFLIKT_CODE
+- VERTRAG §D, fiche tagesbericht-vertretung, commentaires : PT409, « jamais le code de sérialisation »
+---
+ docs/schalter/tagesbericht-vertretung.md              |  2 +-
+ docs/tagesbericht/VERTRAG-STUFE-A.md                  |  6 +++---
+ src/modules/tagesbericht/__tests__/repository.test.js | 11 ++++++-----
+ .../tagesbericht/__tests__/vertretung-pglite.test.js  |  3 ++-
+ src/modules/tagesbericht/demo.js                      |  2 +-
+ src/modules/tagesbericht/hooks.js                     |  8 ++++----
+ src/modules/tagesbericht/repository.js                |  2 +-
+ 7 files changed, 18 insertions(+), 16 deletions(-)
+
+diff --git a/docs/schalter/tagesbericht-vertretung.md b/docs/schalter/tagesbericht-vertretung.md
+index ac419bea3d..88069ce6a6 100644
+--- a/docs/schalter/tagesbericht-vertretung.md
++++ b/docs/schalter/tagesbericht-vertretung.md
+@@ -50,7 +50,7 @@ update public.app_config set value = value || '{"tagesbericht:vertretung":"an"}'
+ ```
+ 
+ 4. Sonde (`docs/schalter/sonde-etat-cible.sql`) und `ETAT-CIBLE.json` im selben Zug auf `"an"`.
+-5. Beobachtung: PostgREST `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; PT409 neu laden (nie 40001: PostgREST 14 wiederholt 40001 endlos).
++5. Beobachtung: PostgREST `tagesbericht_vertretung_lesen`, `tagesbericht_fenster_schreiben`, `tagesbericht_kann_nicht`, `tagesbericht_vertretungsplan`: 200 gut; 42501 Recht / AUS; 22023 Eingabe; PT409 neu laden (nie der Serialisierungscode: PostgREST 14 wiederholt ihn endlos).
+ 
+ ## Zurück
+ 
+diff --git a/docs/tagesbericht/VERTRAG-STUFE-A.md b/docs/tagesbericht/VERTRAG-STUFE-A.md
+index 49c8334f61..0ad9299345 100644
+--- a/docs/tagesbericht/VERTRAG-STUFE-A.md
++++ b/docs/tagesbericht/VERTRAG-STUFE-A.md
+@@ -271,9 +271,9 @@ mêmes cas ; dans cet ordre, la première qui s'applique gagne) :
+   mal formé, avant 2026, plus de 400 jours devant heute) · `22023` « Abwesenheit: bis liegt vor von » · `22023`
+   « Abwesenheit: höchstens 400 Tage » (`bis − von + 1 > 400`) · `22023` « Abwesenheit überschneidet sich mit einer anderen —
+   bitte die bestehende ändern » · `22023` « Person unbekannt oder kein aktives Büro-Konto » (non bureau ; inactif pour une
+-  neuve) · **rejeu identique** (mêmes von/bis, quelle que soit la version) = la fenêtre telle quelle · **`PT409`** (pas
+-  40001 : règle de la maison, PostgREST 14 rejoue 40001 sans fin, cf. `20261021225500`) « Ein anderes Gerät war schneller —
+-  bitte neu laden » (version ≠ celle lue ; neuve avec version ≠ 0). Le client traite `PT409` comme `40001` (recharger). Rétroactif (le premier jour qui
++  neuve) · **rejeu identique** (mêmes von/bis, quelle que soit la version) = la fenêtre telle quelle · **`PT409`** (jamais
++  le code de sérialisation : règle de la maison, PostgREST 14 le rejoue sans fin, cf. `20261021225500`) « Ein anderes Gerät war schneller —
++  bitte neu laden » (version ≠ celle lue ; neuve avec version ≠ 0). Le client traduit `PT409` en son `KONFLIKT_CODE` (recharger). Rétroactif (le premier jour qui
+   change à plus de 7 jours derrière heute) : **permis**, marqué `rueckwirkend:true` (D3 demande la confirmation à l'écran).
+   Archiver = `{ id, archiviert:true }` (von/bis ignorés), version + 1. Rien n'est jamais effacé.
+ - `tagesbericht_kann_nicht` : `42501` clé / compte · `22023` « Datum ungültig — heute oder später (höchstens 90 Tage im
+diff --git a/src/modules/tagesbericht/__tests__/repository.test.js b/src/modules/tagesbericht/__tests__/repository.test.js
+index c380731933..fd37fe8be5 100644
+--- a/src/modules/tagesbericht/__tests__/repository.test.js
++++ b/src/modules/tagesbericht/__tests__/repository.test.js
+@@ -12,7 +12,7 @@
+ //     mêmes refus, dans le même ordre que 20261125100000 ; HINWEIS_FASSUNG = tagesbericht_hinweis_fassung().
+ //  ⑦ D2 (étape D, clé tagesbericht:vertretung — contrat D1 à confirmer) : vertretung_lesen, vertretungsplan,
+ //     fenster_schreiben, kann_nicht, rang/geteilt par stamm_schreiben ; la démo : mêmes formes, mêmes refus (42501, 22023,
+-//     40001), NON-FUITE (aucun statut, aucune source, aucune catégorie) ; clé AUS = 42501 et lectures d'hier au bit près.
++//     PT409 → KONFLIKT_CODE), NON-FUITE (aucun statut, aucune source, aucune catégorie) ; clé AUS = 42501 et lectures d'hier au bit près.
+ //  Supabase simulé (vi.mock) : aucun appel réseau. Données inventées.
+ // ============================================================
+ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+@@ -697,9 +697,10 @@ describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
+     expect(mig).toContain("public.tagesbericht_fenster_schreiben(p_fenster jsonb, p_version int)");
+     expect(mig).toContain("public.tagesbericht_vertretung_lesen(p_von date, p_bis date)");
+     expect(mig).toContain("public.tagesbericht_vertretungsplan(p_von date, p_bis date)");
+-    // version dépassée : PT409, jamais 40001 dans un corps (règle 20261021225500)
++    // version dépassée : PT409, jamais le code de sérialisation dans un corps (règle 20261021225500) — D1 ne lève que
++    //  22023, 42501 et PT409
+     expect(mig).toMatch(/errcode = 'PT409'/);
+-    expect(mig).not.toMatch(/errcode = '40001'/);
++    expect([...new Set([...mig.matchAll(/errcode\s*=\s*'(\w+)'/g)].map((m) => m[1]))].sort()).toEqual(["22023", "42501", "PT409"]);
+   });
+ 
+   it("refus · les messages du serveur tels quels : 42501 clé AUS, 22023 « Rang schon vergeben », PT409 → KONFLIKT_CODE", async () => {
+@@ -725,8 +726,8 @@ describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
+     expect(await vrepo.fensterSchreiben({ fenster: { von: "2027-03-01", bis: "2027-03-02" }, version: 4 })).toEqual({ fehler: KONFLIKT, code: KONFLIKT_CODE });
+     demoStoerungSetzen("42501");
+     expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toMatchObject({ code: "42501" });
+-    demoStoerungSetzen("40001");
+-    expect(await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })).toMatchObject({ code: "40001" });
++    demoStoerungSetzen(KONFLIKT_CODE);
++    expect(await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })).toMatchObject({ code: KONFLIKT_CODE });
+     expect(aufrufe).toEqual([]);
+     schalterLeserSetzen(null);
+   });
+diff --git a/src/modules/tagesbericht/__tests__/vertretung-pglite.test.js b/src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
+index 5277873b84..0d8e84645c 100644
+--- a/src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
+@@ -694,7 +694,8 @@ describe("Tagesbericht · D0 + D1 · Vertretung", () => {
+     const rel = [...new Set([...nu.matchAll(/\bpublic\.(\w+)/g)].map((m) => m[1]))].filter((x) => !x.startsWith("tagesbericht_"));
+     expect(rel.sort()).toEqual(["app_config", "profiles", "tabellen_klassen"]);
+     expect(nu, "jamais le module des absences RH ni la paie").not.toMatch(/\b(lohn|urlaub_|abwesenheit_|zeitbefund|stundenzettel|antraege|antrag_)\w*/i);
+-    expect(nu, "règle de la maison : jamais 40001 (PostgREST 14 rejoue sans fin), PT409").not.toMatch(/errcode\s*=\s*'40001'/);
++    // règle de la maison : jamais le code de sérialisation (PostgREST 14 le rejoue sans fin) — 22023, 42501 et PT409 seuls
++    expect([...new Set([...nu.matchAll(/errcode\s*=\s*'(\w+)'/g)].map((m) => m[1]))].sort(), "errcodes de D1").toEqual(["22023", "42501", "PT409"]);
+     expect(nu, "aucune colonne ni clé de motif").not.toMatch(/\b(grund|motiv|kategorie)\s+(text|jsonb|varchar)|'(grund|motiv|kategorie|status)'\s*,/i);
+   });
+ 
+diff --git a/src/modules/tagesbericht/demo.js b/src/modules/tagesbericht/demo.js
+index 546d8a4e03..ac5cdee42d 100644
+--- a/src/modules/tagesbericht/demo.js
++++ b/src/modules/tagesbericht/demo.js
+@@ -709,7 +709,7 @@ function schwaerzenAuf(s, ich, leitung, { p_profil = null, p_datum, p_thema_id =
+ // ---- D2 · Vertretung (ALIGNÉ sur D1 20261125200000 ; la règle du porteur : traegerAm.js) ----
+ const VERTRETUNG_AUS = "Vertretungs-Funktionen sind ausgeschaltet";
+ const VERTRETUNG_MAX_TAGE = 62;
+-/** Le refus « version dépassée » de D1 : PT409 (jamais 40001) ; la porte le rend KONFLIKT_CODE, comme fehlerAus. */
++/** Le refus « version dépassée » de D1 : PT409 (jamais le code de sérialisation) ; la porte le rend KONFLIKT_CODE, comme fehlerAus. */
+ const VERSION_CODE = "PT409";
+ const inaktiveProfile = () => DEMO_KONTEN.filter((k) => !k.aktiv).map((k) => k.profil_id);
+ const bueroKontoVon = (profil) => DEMO_KONTEN.find((k) => k.profil_id === profil) || null;
+diff --git a/src/modules/tagesbericht/hooks.js b/src/modules/tagesbericht/hooks.js
+index af76ef7857..39a3f93b7d 100644
+--- a/src/modules/tagesbericht/hooks.js
++++ b/src/modules/tagesbericht/hooks.js
+@@ -57,9 +57,9 @@ export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
+ export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
+ export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
+ export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
+-/** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période. */
+-export const vertretungSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretung", von || "", bis || ""] : ["tagesbericht", "vertretung", "aus"]);
+-export const vertretungsplanSchluessel = (von, bis, an = true) => (an ? ["tagesbericht", "vertretungsplan", von || "", bis || ""] : ["tagesbericht", "vertretungsplan", "aus"]);
++/** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période (la racine en tête, lue par echtzeit-karte). */
++export const vertretungSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretung", ...(an ? [von || "", bis || ""] : ["aus"])];
++export const vertretungsplanSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretungsplan", ...(an ? [von || "", bis || ""] : ["aus"])];
+ 
+ /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
+ function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
+@@ -295,7 +295,7 @@ export function useVertretungsplan(von, bis, { an = true } = {}) {
+   return { plan: q.data || null, ...leseErgebnis(q) };
+ }
+ 
+-/** Une écriture de l'étape D : relit après un accepté et après un 40001 ; ne lève jamais. */
++/** Une écriture de l'étape D : relit après un accepté et après un conflit (KONFLIKT_CODE) ; ne lève jamais. */
+ function useVertretungSchreiben(fn, neu = () => vertretungNeuLaden()) {
+   const m = useMutation({
+     mutationFn: (args) => lesenOderWerfen(() => fn(args))(),
+diff --git a/src/modules/tagesbericht/repository.js b/src/modules/tagesbericht/repository.js
+index a0f942c103..6223baf0fc 100644
+--- a/src/modules/tagesbericht/repository.js
++++ b/src/modules/tagesbericht/repository.js
+@@ -52,7 +52,7 @@
+ //  docs/tagesbericht/VERTRAG-STUFE-A.md §D) : noms et paramètres sont écrits UNE fois, dans `vertretungRpc` ci-dessous ;
+ //  la démo rend les mêmes formes et les mêmes refus, dans le même ordre. C'est le SEUL adaptateur de l'étape D
+ //  (D3 n'en a pas d'autre ; vertretungQuelle.js ne garde que des projections pures).
+-//  Version dépassée : D1 lève PT409 (jamais 40001) ; fehlerAus (et la démo, par `demo`) le rendent KONFLIKT_CODE.
++//  Version dépassée : D1 lève PT409 (jamais le code de sérialisation) ; fehlerAus (et la démo, par `demo`) le rendent KONFLIKT_CODE.
+ //    · vertretungLesen({ von, bis })  → Vertretung (soi ; ≤ 62 jours) :
+ //        { von, bis, fenster:[Fenster], zu_vertreten:[{ funktion_id, datum, rang }], kann_nicht:[{ funktion_id, datum }],
+ //          vertreter:[{ funktion_id, profil_id, rang }] }   // vertreter : qui remplace MES fonctions de titulaire
+-- 
+2.43.0
+

@@ -1,0 +1,1922 @@
+From 0282a3150189952ca2b53c50127cd1b29e6daf45 Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 06:52:42 +0100
+Subject: [PATCH 05/11] =?UTF-8?q?Tagesbericht=20D3=20:=20=C3=A9crans=20de?=
+ =?UTF-8?q?=20la=20Vertretung=20sous=20tagesbericht:vertretung=20(client?=
+ =?UTF-8?q?=20seul,=20aucune=20migration)=20=E2=80=94=20contrat=20provisoi?=
+ =?UTF-8?q?re=20docs/tagesbericht/D3-VERTRAG-ENTWURF.md=20;=20adaptateur?=
+ =?UTF-8?q?=20vertretungQuelle.js=20(d=C3=A9mo=20maintenant,=20aucune=20RP?=
+ =?UTF-8?q?C=20tant=20que=20D1=20n'est=20pas=20pos=C3=A9,=20listes=20blanc?=
+ =?UTF-8?q?hes=20de=20non-fuite)=20;=20d=C3=A9mo=20D3=20invent=C3=A9e=20et?=
+ =?UTF-8?q?=20jumelle=20provisoire=20traegerEntwurf=20(vertretungDemo.js)?=
+ =?UTF-8?q?=20;=20=C2=AB=20Meine=20Vertretung=20=C2=BB=20(Funktion=20zu=20?=
+ =?UTF-8?q?vertreten=20en=20--st-info,=20Vertretung=20(nicht=20dran)=20rep?=
+ =?UTF-8?q?li=C3=A9,=20Kann=20nicht=20vertreten=20/=20Doch=20vertreten,=20?=
+ =?UTF-8?q?Ich=20bin=20abwesend=20sans=20motif,=20R=C3=BCckgabe-Notiz=20se?=
+ =?UTF-8?q?ule=20au=20retour)=20;=20Vertretungsplan=20GF=20(fonctions=20?=
+ =?UTF-8?q?=C3=97=20jours,=20ungedeckt=20en=20alerte,=20charge=20=3D=20nom?=
+ =?UTF-8?q?bre=20de=20fonctions,=20Heute=20vertreten)=20;=20cl=C3=A9=20AUS?=
+ =?UTF-8?q?=20=3D=20arbres=20d'hier=20;=20styles=20=C2=A718=20avant=20la?=
+ =?UTF-8?q?=2017=20;=20bancs=20d3-vertretung=20(50),=20d3-vertretung-schir?=
+ =?UTF-8?q?me=20(8),=20styles=20=E2=91=A7=20(7)=20dont=20le=20banc=20d'?=
+ =?UTF-8?q?=C3=A9cran=20:=20aucun=20libell=C3=A9=20de=20statut=20d'autrui?=
+ =?UTF-8?q?=20dans=20le=20DOM=20d'un=20rempla=C3=A7ant?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/schalter/tagesbericht-vertretung.md      |  12 +
+ docs/tagesbericht/D3-VERTRAG-ENTWURF.md       | 108 +++++
+ docs/tagesbericht/VERTRAG-STUFE-A.md          |   5 +
+ .../__tests__/d3-vertretung-schirme.test.jsx  | 136 ++++++
+ .../__tests__/d3-vertretung.test.jsx          | 414 ++++++++++++++++++
+ .../tagesbericht/__tests__/styles.test.js     |  52 +++
+ .../components/MeinTagesbericht.jsx           |  11 +-
+ .../components/MeineVertretung.jsx            | 228 ++++++++++
+ .../components/TagesberichteTeam.jsx          |  18 +-
+ .../components/Vertretungsplan.jsx            | 171 ++++++++
+ src/modules/tagesbericht/vertretungDemo.js    | 344 +++++++++++++++
+ src/modules/tagesbericht/vertretungHooks.js   |  51 +++
+ src/modules/tagesbericht/vertretungQuelle.js  | 128 ++++++
+ src/styles/tagesbericht.js                    |  40 ++
+ 14 files changed, 1713 insertions(+), 5 deletions(-)
+ create mode 100644 docs/tagesbericht/D3-VERTRAG-ENTWURF.md
+ create mode 100644 src/modules/tagesbericht/__tests__/d3-vertretung-schirme.test.jsx
+ create mode 100644 src/modules/tagesbericht/__tests__/d3-vertretung.test.jsx
+ create mode 100644 src/modules/tagesbericht/components/MeineVertretung.jsx
+ create mode 100644 src/modules/tagesbericht/components/Vertretungsplan.jsx
+ create mode 100644 src/modules/tagesbericht/vertretungDemo.js
+ create mode 100644 src/modules/tagesbericht/vertretungHooks.js
+ create mode 100644 src/modules/tagesbericht/vertretungQuelle.js
+
+diff --git a/docs/schalter/tagesbericht-vertretung.md b/docs/schalter/tagesbericht-vertretung.md
+index 49fae85b94..0cb0e0e5db 100644
+--- a/docs/schalter/tagesbericht-vertretung.md
++++ b/docs/schalter/tagesbericht-vertretung.md
+@@ -59,3 +59,15 @@ update public.app_config set value = value || '{"tagesbericht:vertretung":"aus"}
+ ```
+ 
+ Fenster und „Kann nicht“ bleiben (archiviert, nie gelöscht); beim Wiedereinschalten gelten sie wieder.
++
++## Bildschirme D3 (AN, und `tagesbericht:modul` = `"an"`)
++
++- **Meine Vertretung** (Reiter Tag, nur der eigene Bericht): Block „Funktion zu vertreten: <Funktion>“ (Informationsfarbe), Zeitraum, Themen, Übergabe; „Kann nicht vertreten“ (ohne Grund); zugeklappt „Vertretung (nicht dran)“ für einen nicht aufgerufenen Rang (schreiben bleibt möglich); „Demnächst“; „Meine Abwesenheiten“ (wer meine Funktionen trägt; nach der Rückkehr nur die Rückgabe-Notiz); „Ich bin abwesend“ (von, bis oder Ende offen — **kein Feld für einen Grund**).
++- **Vertretungsplan** (Leitung, `sonder.vollzugriff`, kein neues Recht): Funktion × Arbeitstag (gehalten / vertreten durch X mit Rang / **ungedeckt** in Alarmfarbe), Hinweise (ungedeckt, ohne Inhaber, ohne Ende), Last = Anzahl getragener Funktionen je Person und Tag, Abwesenheiten, „Heute vertreten“ (die Leitung trägt eine Abwesenheit ohne Grund ein).
++- **Nie:** ein Status des Tages einer anderen Person, ein Grund, die Quelle einer Abwesenheit oder ihr Anlagedatum im Bildschirm einer Vertretung. **Lohn: kein Bezug.**
++
++### Beweise (D3)
++
++- `src/modules/tagesbericht/__tests__/d3-vertretung.test.jsx` — ① Regel des Trägers (Rang, geteilte Funktion, inaktiv, ohne Inhaber, Kann nicht, ungedeckt), ② Demo und jede Ablehnung, ③ kein RPC ohne Server, Weißliste, ④ keine Daten-Lücke, ⑤ **Bildschirm-Prüfstand: kein Statuswort einer anderen Person im DOM einer Vertretung** (mit positivem Zeugen), ⑥ Vertretungsplan.
++- `src/modules/tagesbericht/__tests__/d3-vertretung-schirme.test.jsx` — Schlüssel AUS = gleicher Baum, AN = Block und Reiter.
++- `src/modules/tagesbericht/__tests__/styles.test.js` ⑧ — Klassen §18, Kontrast hell/dunkel, 44 px.
+diff --git a/docs/tagesbericht/D3-VERTRAG-ENTWURF.md b/docs/tagesbericht/D3-VERTRAG-ENTWURF.md
+new file mode 100644
+index 0000000000..770a81996a
+--- /dev/null
++++ b/docs/tagesbericht/D3-VERTRAG-ENTWURF.md
+@@ -0,0 +1,108 @@
++# Tagesbericht · D3 — contrat PROVISOIRE de la Vertretung (écrans de D)
++
++Écrit par TB-3 (étape D3, client seul, AUCUNE migration) pendant que M8.ctrl écrit le serveur D1
++(`20261125200000_tagesbericht_vertretung`) et la logique D2 (`traegerAm`). **Le contrat qui fait foi sera
++`docs/tagesbericht/VERTRAG-STUFE-A.md` §D**, publié par M8.ctrl ; ce document dit seulement ce que les écrans
++de D3 lisent et écrivent, pour que le branchement soit un travail de câblage et non de forme.
++
++Sources : concept v7 §4 « D », T3 §2–§4 (`concept/T3-fonctions-vivantes.md`), maquettes `t9/2-vertretung.html` et
++`t9/5-admin-stamm.html`, décisions TB.2 (délégation) : au retour le titulaire lit **seulement** l'Übergabe et la
++Rückgabe-Notiz ; un remplaçant non appelé peut écrire (bloc replié) ; fonction partagée possible (Q6), « zu vertreten »
++seulement si **tous** les titulaires sont absents ; échéance week-end/férié → Werktag précédent (D5, pas ici).
++
++## 0. Où ça vit
++
++| Fichier | Rôle |
++|---|---|
++| `src/modules/tagesbericht/vertretungQuelle.js` | **L'adaptateur** : la seule porte des écrans. Démo aujourd'hui ; hors démo, **aucune RPC** (rend `{ fehler, code:null, nichtAngeschlossen:true }`, les écrans se taisent). Listes blanches `meineProjizieren` / `planProjizieren`. |
++| `src/modules/tagesbericht/vertretungDemo.js` | La démo D3 (données inventées) et `traegerEntwurf`, **jumelle provisoire** de `traegerAm` (D2). |
++| `src/modules/tagesbericht/vertretungHooks.js` | TanStack Query (`["tagesbericht","vertretung",…]`). |
++| `components/MeineVertretung.jsx`, `components/Vertretungsplan.jsx` | Les écrans, sous `tagesbericht:vertretung` (+ `tagesbericht:modul`). |
++
++Branchement (M8.ctrl) : remplir `VERTRETUNG_RPC` (noms en littéral), appeler `supabase.rpc` dans `vertretungQuelle.js`
++(la fonction `quelle()`), garder les projections ; remplacer `traegerEntwurf` par `traegerAm` dans la démo.
++
++## 1. La règle du porteur (une règle, une fois)
++
++Pour une fonction `f` et un jour ouvré `d` (lun–ven, sans férié RP) :
++1. titulaire(s) `haupt` en vigueur, **actifs** et **présents** → `gehalten` (une fonction partagée reste tenue tant qu'un titulaire est là) ;
++2. sinon le remplaçant `vertretung` de plus petit `rang`, en vigueur, actif, présent, sans « Kann nicht » ce jour → `vertreten` ;
++3. sinon `ungedeckt`.
++
++« Absent » = une **fenêtre** couvre `d`, ou le statut du jour est `urlaub|krank|frei` (rattrapage Stufe A). Un compte inactif compte absent.
++Le statut ne sort **jamais** d'une RPC lue par un compte bureau.
++
++## 2. Formes JSON
++
++### 2.1 `MeineVertretung` — RPC proposée `tagesbericht_vertretung_meine(p_von date, p_bis date)` (soi seul ; ≤ 92 jours)
++```json
++{
++  "von": "2026-11-25", "bis": "2026-12-23", "heute": "2026-11-25",
++  "tage": [ { "datum": "2026-11-25",
++              "funktionen": [ { "funktion_id": "…", "name": "Abrechnung", "rolle": "zu_vertreten", "rang": 1 } ] } ],
++  "fenster": [ { "id": "…", "von": "2026-12-08", "bis": "2026-12-08", "version": 1,
++                 "vertretung": [ { "funktion_id": "…", "name": "Disposition", "traeger_name": null, "rang": null, "ungedeckt": true } ] } ],
++  "uebergaben": [ { "id": "…", "funktion_id": "…", "name": "Abrechnung", "ab": "2026-11-25", "bis": "2026-11-26",
++                    "von_name": "Ben Bauer", "notiz": "…", "offene_punkte": [ { "text": "…" } ] } ],
++  "rueckgaben": [ { "id": "…", "funktion_id": "…", "name": "Disposition", "fenster_id": "…", "von_name": "Ben Bauer", "notiz": "…", "am": "…" } ]
++}
++```
++- `tage` : seulement les jours ouvrés où la personne a une affectation `vertretung` en vigueur (hors fonctions dont elle est titulaire) **et n'est pas absente elle-même**.
++  `rolle` ∈ `zu_vertreten` (elle est le porteur effectif), `nicht_dran` (rang non appelé : titulaire présent ou rang plus petit présent — **même forme dans les deux cas**, rien ne dit lequel), `abgemeldet` (elle a dit « Kann nicht vertreten »).
++- `fenster` : **ses** fenêtres (fin ≥ heute − 30 j), et pour chacune de **ses** fonctions de titulaire, qui la porte au premier jour ouvré à venir : `traeger_name` (nom d'affichage, jamais un id), `rang` (null = co-titulaire), `ungedeckt`.
++- `uebergaben` : celles dont elle est le porteur effectif au premier jour (≥ heute) de la période. `von_name` = nom, jamais `von_profil`.
++- `rueckgaben` : pour ses fenêtres passées, la Rückgabe-Notiz **seule** (jamais les entrées du rapport du remplaçant).
++- **INTERDIT** dans cette forme (liste blanche côté client, banc ④/⑤) : tout statut (`urlaub`, `krank`, `frei`…), `quelle`, date de pose (`erstellt_am`), tout id de titulaire ou d'autre personne, tout motif.
++
++### 2.2 `Vertretungsplan` — RPC proposée `tagesbericht_vertretungsplan(p_von date, p_bis date)` (leitung = `sonder.vollzugriff` via `tagesbericht_konto()` ; ≤ 92 jours)
++```json
++{
++  "von": "2026-11-23", "bis": "2026-12-04", "heute": "2026-11-25",
++  "tage": ["2026-11-23", "…"],
++  "funktionen": [ { "funktion_id": "…", "name": "Disposition", "geteilt": true,
++                    "zellen": [ { "datum": "2026-11-23", "art": "gehalten", "traeger": [ { "profil_id": "…", "email": "…", "rang": null } ] } ] } ],
++  "last": [ { "profil_id": "…", "email": "…", "max": 2, "je_tag": [ { "datum": "2026-11-23", "anzahl": 1 } ] } ],
++  "fenster": [ { "id": "…", "profil_id": "…", "email": "…", "von": "…", "bis": null, "quelle": "leitung", "version": 1 } ],
++  "hinweise": [ { "art": "ungedeckt", "funktion_id": "…", "name": "Abrechnung", "datum": "…" },
++                { "art": "ohne_inhaber", "funktion_id": "…", "name": "…", "datum": "…" },
++                { "art": "ohne_ende", "profil_id": "…", "email": "…", "datum": "…" } ]
++}
++```
++- `art` ∈ `gehalten | vertreten | ungedeckt` ; `last.anzahl` = nombre de fonctions portées ce jour (titulaire présent ou porteur effectif) — **un nombre, jamais une note** (arbitrage v7 §5 « charge par personne seulement au Vertretungsplan »).
++- `quelle` (`selbst | leitung`) est lisible par la leitung seule (T3 §3). Jamais un statut du jour : la GF lit le motif ailleurs.
++- Les noms : le client les tire de la liste des comptes (`namen`, comme le reste de l'équipe), à défaut de l'adresse.
++
++### 2.3 Écrire une fenêtre — RPC proposée `tagesbericht_fenster_schreiben(p_fenster jsonb, p_version int)` → `{ "id", "version" }`
++`p_fenster` = `{ id?, profil_id?, von, bis }` — **aucune autre clé** (un `grund`, `status`, `quelle`, `motiv`… → 22023). `bis` null = Ende offen.
++
++| Refus | Code | Message (démo, mot pour mot) |
++|---|---|---|
++| clé hors `id/profil_id/von/bis` | 22023 | Eingabe ungültig — nur Von und Bis, ohne Grund |
++| date invalide | 22023 | Datum ungültig |
++| `bis < von` | 22023 | Bis liegt vor Von |
++| plus de 400 jours | 22023 | Höchstens 400 Tage |
++| soi : `von` < heute | 22023 | Abwesenheit ab heute eintragen |
++| leitung pour un autre : `von` < heute − 7 | 22023 | Rückwirkend höchstens 7 Tage |
++| chevauche une autre fenêtre de la même personne | 22023 | Überschneidet sich mit einer eingetragenen Abwesenheit |
++| compte bureau pour un autre | 42501 | Nur die eigene Abwesenheit — für andere trägt die Leitung ein |
++| personne inactive / fenêtre d'un autre | 42501 | Keine Berechtigung |
++| fenêtre inconnue | 22023 | Abwesenheit nicht gefunden |
++| version dépassée | 40001 | Ein anderes Gerät war schneller — bitte neu laden |
++
++`quelle` est posée par le serveur : `selbst` si la personne pose pour elle, `leitung` sinon. La fenêtre ne remplit **pas** le statut du jour.
++
++### 2.4 « Kann nicht vertreten » — RPC proposée `tagesbericht_kann_nicht(p_funktion_id text, p_datum date, p_zurueck boolean default false)` → `{ "ok": true }`
++Sans motif. Seulement le porteur effectif, pour aujourd'hui ou un jour à venir (≤ 90 j). Idempotent. `p_zurueck` = « Doch vertreten ».
++Refus : pas porteur ce jour → 22023 « Du vertrittst diese Funktion an diesem Tag nicht » ; passé → 22023 « Nur für heute oder einen kommenden Tag ».
++
++### 2.5 Clé
++`read_from["tagesbericht:vertretung"] = "an"`, effective seulement avec `tagesbericht:modul = "an"`. Absente = AUS : aucun écran D3 monté,
++aucun hook D3 appelé, « Mein Tagesbericht » et « Tagesberichte · Team » identiques (bancs `d3-vertretung-schirme`).
++L'entrée `ETAT-CIBLE.json` vient **avec la migration D1** (le banc T12 exige qu'ETAT-CIBLE couvre exactement les clés lues par une migration :
++l'ajouter avant D1 le casserait). Fiche : `docs/schalter/tagesbericht-vertretung.md`.
++
++## 3. Ce que D3 ne fait pas (reste à faire)
++- Écrire une Übergabe / la quittancer / écrire la Rückgabe (D4) ; Fristen (D5) ; pont Abwesenheit (D6 : supprimé, P6 NON).
++- `themenAmTag` v2 et `vertretung_aktiv` v2 (D2) : tant qu'ils ne sont pas là, TagEditor n'ouvre les tâches de la fonction que les jours
++  de statut du titulaire (Stufe A) ; le bloc « Funktion zu vertreten » liste les tâches de la fonction en attendant.
++- Rangs dans le référentiel (StammEditor, op `zuordnung` + `rang`) : avec D1.
+diff --git a/docs/tagesbericht/VERTRAG-STUFE-A.md b/docs/tagesbericht/VERTRAG-STUFE-A.md
+index c95706823e..39e9445615 100644
+--- a/docs/tagesbericht/VERTRAG-STUFE-A.md
++++ b/docs/tagesbericht/VERTRAG-STUFE-A.md
+@@ -343,6 +343,11 @@ tb-geplant-punkt tb-geplant-text tb-geplant-aktion tb-thema--zu tb-thema-vorscha
+ tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwuerfe   (F1 : saisie éclair, §19 ; la seule barre collante du module)
+ tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
+ tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
++tb-vertr tb-vertr-titel tb-vertr-untertitel tb-vertr-teil tb-vertr-block tb-vertr-block-titel tb-vertr-text tb-vertr-themen
++tb-vertr-uebergabe tb-vertr-von tb-vertr-notiz tb-vertr-nichtdran tb-vertr-summary tb-vertr-liste tb-vertr-fenster tb-vertr-luecke
++tb-vertr-form tb-vertr-check tb-vertr-plan tb-vertr-alarm tb-vertr-hinweise tb-vertr-hinweis tb-vertr-hinweis--alarm
++tb-vertr-zelle--gehalten tb-vertr-zelle--vertreten tb-vertr-zelle--ungedeckt tb-vertr-last tb-vertr-last--hoch
++                                                                   (D3 : « Meine Vertretung », Vertretungsplan, §18 ; contrat docs/tagesbericht/D3-VERTRAG-ENTWURF.md)
+ ```
+ 
+ ## 5. Le découpage : un agent = ses fichiers
+diff --git a/src/modules/tagesbericht/__tests__/d3-vertretung-schirme.test.jsx b/src/modules/tagesbericht/__tests__/d3-vertretung-schirme.test.jsx
+new file mode 100644
+index 0000000000..70ab2046eb
+--- /dev/null
++++ b/src/modules/tagesbericht/__tests__/d3-vertretung-schirme.test.jsx
+@@ -0,0 +1,136 @@
++// ============================================================
++//  TAGESBERICHT · D3 — LA CLÉ tagesbericht:vertretung DANS LES DEUX ÉCRANS (AUS = identique).
++//   ① la clé : "an" seulement avec tagesbericht:modul = "an" ; absente, autre valeur, lecteur en panne : AUS ;
++//   ② « Mein Tagesbericht », onglet Tag : clé AUS → l'arbre d'hier (aucun MeineVertretung, le même TagEditor) ;
++//     clé AN → « Meine Vertretung » au-dessus du jour, avec le jour, aujourd'hui et les tâches du rapport ;
++//     jamais en lecture (la GF qui lit le rapport d'un autre) ;
++//   ③ « Tagesberichte · Team » : clé AUS → les mêmes onglets et Bereiche (LES MÊMES objets) ;
++//     clé AN → l'onglet « Vertretung » en dernier, qui monte le Vertretungsplan (sans la barre de période commune).
++//  Sans DOM : petit banc à cases pour les hooks (comme team-kalender), arbres parcourus. Données inventées.
++// ============================================================
++import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
++import { Children, isValidElement, Fragment } from "react";
++
++const H = vi.hoisted(() => ({ cases: [], i: 0 }));
++vi.mock("react", async (orig) => {
++  const R = await orig();
++  const useState = (init) => {
++    const k = H.i++;
++    if (!(k in H.cases)) H.cases[k] = typeof init === "function" ? init() : init;
++    return [H.cases[k], (v) => { H.cases[k] = typeof v === "function" ? v(H.cases[k]) : v; }];
++  };
++  return { ...R, useState, useEffect: () => {}, useMemo: (f) => f(), useCallback: (f) => f, useRef: (v) => ({ current: v }), useId: () => "id" };
++});
++const D = vi.hoisted(() => ({ bericht: null }));
++vi.mock("../hooks.js", () => ({
++  useBericht: () => ({ bericht: D.bericht, laedt: false, fehler: null, neuLaden: () => {} }),
++  useTeam: () => ({ team: { personen: [] }, laedt: false, fehler: null }),
++  useTagSpeichern: () => ({ speichern: () => {} }), useStamm: () => ({ stamm: null }),
++}));
++const B = vi.hoisted(() => ({ meldungen: [] }));
++vi.mock("../../gemeinsam/enteteModell.js", () => ({ enteteVueAn: () => false, useModulBandMelden: (v, d) => { B.meldungen.push([v, d]); } }));
++vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () => ({ konten: null }) }));
++vi.mock("../components/TagEditor.jsx", () => ({ default: function TagEditor() { return null; } }));
++vi.mock("../components/MeineVertretung.jsx", () => ({ default: function MeineVertretung() { return null; } }));
++vi.mock("../components/Vertretungsplan.jsx", () => ({ default: function Vertretungsplan() { return null; } }));
++vi.mock("../components/TeamCockpit.jsx", () => ({ default: function TeamCockpit() { return null; } }));
++vi.mock("../components/StammEditor.jsx", () => ({ default: function StammEditor() { return null; } }));
++vi.mock("../components/ErfassungsStand.jsx", () => ({ default: function ErfassungsStand() { return null; } }));
++
++import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
++import { tagesberichtVertretungAn, VERTRETUNG_SCHALTER } from "../schalter.js";
++import MeinTagesbericht from "../components/MeinTagesbericht.jsx";
++import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
++import MeineVertretung from "../components/MeineVertretung.jsx";
++import Vertretungsplan from "../components/Vertretungsplan.jsx";
++import TagEditor from "../components/TagEditor.jsx";
++
++const HEUTE = "2026-11-25";
++const alle = (el, out = []) => {
++  if (Array.isArray(el)) { el.forEach((x) => alle(x, out)); return out; }
++  if (!isValidElement(el)) return out;
++  out.push(el); Children.forEach(el.props.children, (c) => alle(c, out)); return out;
++};
++const rendern = (C, props) => { H.i = 0; return alle(C(props)); };
++const neu = () => { H.cases = []; H.i = 0; B.meldungen = []; };
++const karte = (k) => schalterLeserSetzen(() => k);
++const ohneFunktionen = (baum) => baum.map((e) => [typeof e.type === "function" ? e.type.name : e.type === Fragment ? "F" : e.type, e.props["data-reiter"] || e.props["data-panel"] || ""]);
++
++beforeEach(() => {
++  neu();
++  D.bericht = { profil_id: "p", funktionen: [], zuordnungen: [], themen: [{ id: "t1", funktion_id: "f", titel: "Demo-Thema" }], tage: [], vertretung_aktiv: [] };
++  try { globalThis.localStorage?.clear?.(); } catch { /* sans stockage */ }
++});
++afterEach(() => schalterLeserSetzen(null));
++
++describe("① la clé tagesbericht:vertretung", () => {
++  it("\"an\" seulement avec la clé du module ; sinon AUS", () => {
++    expect(VERTRETUNG_SCHALTER).toBe("tagesbericht:vertretung");
++    karte({}); expect(tagesberichtVertretungAn()).toBe(false);
++    karte({ "tagesbericht:vertretung": "an" }); expect(tagesberichtVertretungAn()).toBe(false);
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "ein" }); expect(tagesberichtVertretungAn()).toBe(false);
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" }); expect(tagesberichtVertretungAn()).toBe(true);
++    schalterLeserSetzen(() => { throw new Error("panne"); }); expect(tagesberichtVertretungAn()).toBe(false);
++  });
++});
++
++describe("② « Mein Tagesbericht » (onglet Tag)", () => {
++  const props = { heute: HEUTE, ansicht: "tag", datum: HEUTE };
++  it("AUS : l'arbre d'hier — aucun MeineVertretung, le même TagEditor", () => {
++    karte({ "tagesbericht:modul": "an" });
++    const aus = rendern(MeinTagesbericht, props);
++    expect(aus.some((e) => e.type === MeineVertretung)).toBe(false);
++    neu();
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "aus" });
++    const auch = rendern(MeinTagesbericht, props);
++    expect(ohneFunktionen(auch)).toEqual(ohneFunktionen(aus));
++    expect(aus.filter((e) => e.type === TagEditor)).toHaveLength(1);
++  });
++  it("AN : « Meine Vertretung » au-dessus du jour, avec le jour, aujourd'hui et les tâches", () => {
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" });
++    const baum = rendern(MeinTagesbericht, props);
++    const mv = baum.find((e) => e.type === MeineVertretung);
++    expect(mv.props).toEqual({ datum: HEUTE, heute: HEUTE, themen: D.bericht.themen });
++    expect(baum.findIndex((e) => e.type === MeineVertretung)).toBeLessThan(baum.findIndex((e) => e.type === TagEditor));
++  });
++  it("AN mais en lecture (la GF lit le rapport d'un autre) : rien de D3", () => {
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" });
++    expect(rendern(MeinTagesbericht, { ...props, nurLesen: true, profil: "x" }).some((e) => e.type === MeineVertretung)).toBe(false);
++  });
++  it("AN, autres onglets (KW) : rien de D3", () => {
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" });
++    expect(rendern(MeinTagesbericht, { ...props, ansicht: "kw" }).some((e) => e.type === MeineVertretung)).toBe(false);
++  });
++});
++
++describe("③ « Tagesberichte · Team »", () => {
++  const reiter = (baum) => baum.filter((e) => e.props["data-reiter"]).map((e) => e.props["data-reiter"]);
++  it("AUS : les onglets et les Bereiche d'hier, LES MÊMES objets", () => {
++    karte({ "tagesbericht:modul": "an" });
++    rendern(TagesberichteTeam, { heute: HEUTE });
++    const ohne = B.meldungen.at(-1)[1].bereiche;
++    neu();
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "nein" });
++    const baum = rendern(TagesberichteTeam, { heute: HEUTE });
++    expect(reiter(baum)).toEqual(["cockpit", "kalender", "lesen", "stamm"]);
++    expect(B.meldungen.at(-1)[1].bereiche).toBe(ohne);
++    expect(baum.some((e) => e.type === Vertretungsplan)).toBe(false);
++    neu();
++    expect(rendern(TagesberichteTeam, { heute: HEUTE, start: "vertretung" }).some((e) => e.props["data-panel"] === "cockpit")).toBe(true);
++  });
++  it("AN : l'onglet « Vertretung » en dernier, il monte le Vertretungsplan sans la barre de période commune", () => {
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" });
++    let baum = rendern(TagesberichteTeam, { heute: HEUTE });
++    expect(reiter(baum)).toEqual(["cockpit", "kalender", "lesen", "stamm", "vertretung"]);
++    expect(B.meldungen.at(-1)[1].bereiche.at(-1)).toMatchObject({ id: "vertretung", titel: "Vertretung", segs: ["vertretung"] });
++    neu();
++    baum = rendern(TagesberichteTeam, { heute: HEUTE, start: "vertretung" });
++    const vp = baum.find((e) => e.type === Vertretungsplan);
++    expect(vp.props).toMatchObject({ heute: HEUTE });
++    expect(baum.some((e) => e.props["aria-label"] === "Zeitraum")).toBe(false);
++  });
++  it("AN avec tagesbericht:erinnerung : Stand puis Vertretung", () => {
++    karte({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an", "tagesbericht:erinnerung": "an" });
++    expect(reiter(rendern(TagesberichteTeam, { heute: HEUTE }))).toEqual(["cockpit", "kalender", "lesen", "stamm", "stand", "vertretung"]);
++  });
++});
+diff --git a/src/modules/tagesbericht/__tests__/d3-vertretung.test.jsx b/src/modules/tagesbericht/__tests__/d3-vertretung.test.jsx
+new file mode 100644
+index 0000000000..2c44dfe29f
+--- /dev/null
++++ b/src/modules/tagesbericht/__tests__/d3-vertretung.test.jsx
+@@ -0,0 +1,414 @@
++// ============================================================
++//  TAGESBERICHT · D3 — LES ÉCRANS DE LA VERTRETUNG (contrat provisoire docs/tagesbericht/D3-VERTRAG-ENTWURF.md).
++//   ① la jumelle provisoire du porteur (traegerEntwurf, remplacée par traegerAm de D2) : une règle par cas ;
++//   ② la démo D3 (section D3, données inventées) : « Meine Vertretung », le plan, chaque refus nommé ;
++//   ③ l'adaptateur : hors démo AUCUNE RPC (serveur D1 non posé) ; la liste blanche de projection ;
++//   ④ NON-FUITE des données : ce que reçoit un remplaçant ne porte ni statut, ni quelle, ni id de titulaire ;
++//   ⑤ BANC D'ÉCRAN OBLIGATOIRE : aucun libellé de statut d'autrui dans le DOM d'un remplaçant (chaque jour de
++//     la démo, chaque rôle), avec son TÉMOIN POSITIF ; le formulaire « Ich bin abwesend » n'a aucun champ de motif ;
++//   ⑥ le plan de la GF : ungedeckt en alerte, charge par personne, « Heute vertreten », JosanWahl.
++//  Pas de DOM : react-dom/server. Aucun réseau. Données inventées.
++// ============================================================
++import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++
++const Z = vi.hoisted(() => ({ demo: false, rpc: [] }));
++vi.mock("../../../lib/storage.js", async (original) => ({ ...(await original()), get DEMO() { return Z.demo; } }));
++vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => { Z.rpc.push(a); return Promise.resolve({ data: null, error: null }); } } }));
++
++import { traegerEntwurf, vertretungDemoErstellen, werktagPlus, werktage, D3_TEXTE, _vertretungDemoZuruecksetzen } from "../vertretungDemo.js";
++import { vertretungQuelle, meineProjizieren, planProjizieren, _bancQuelleSetzen, VERTRETUNG_RPC, NICHT_ANGESCHLOSSEN } from "../vertretungQuelle.js";
++import { demoSpeicherErstellen, DEMO_PROFILE, _demoZuruecksetzen } from "../demo.js";
++import { STATUS, STATUS_KEYS } from "../konstanten.js";
++import { MeineVertretungAnsicht, TEXTE, zeitraumText, meineZeitraum } from "../components/MeineVertretung.jsx";
++import { VertretungsplanAnsicht, planZeitraum } from "../components/Vertretungsplan.jsx";
++import { berlinTagPlus } from "../../../lib/dates.js";
++
++const HEUTE = "2026-11-25";   // mercredi
++const P = DEMO_PROFILE;
++const w = (n) => werktagPlus(HEUTE, n);
++
++function welt({ zu = [], weg = {}, inaktiv = [], kann = [] } = {}) {
++  return {
++    zuordnungen: zu.map(([profil_id, funktion_id, art, rang = null, extra = {}]) => ({ profil_id, funktion_id, art, rang, gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert_am: null, ...extra })),
++    abwesend: (p, d) => (weg[p] || []).includes(d),
++    aktiv: (p) => !inaktiv.includes(p),
++    kannNicht: (f, d, p) => kann.some((k) => k[0] === f && k[1] === d && k[2] === p),
++  };
++}
++function demo({ ich = P.anna, leitung = true } = {}) {
++  const basis = demoSpeicherErstellen({ heute: HEUTE, ich });
++  return { basis, d3: vertretungDemoErstellen({ heute: HEUTE, ich, leitung, basis: () => basis }) };
++}
++const meine = (d3, von = HEUTE, bis = berlinTagPlus(HEUTE, 28)) => d3.meineLesen({ von, bis });
++const tagVon = (m, d) => (m.tage.find((t) => t.datum === d) || { funktionen: [] }).funktionen;
++
++beforeEach(() => { Z.demo = false; Z.rpc = []; _bancQuelleSetzen(null); _demoZuruecksetzen(); _vertretungDemoZuruecksetzen(); });
++afterEach(() => { _bancQuelleSetzen(null); });
++
++// ------------------------------------------------------------------ ①
++describe("① le porteur effectif (jumelle provisoire de traegerAm, D2)", () => {
++  const D = "2026-11-25";
++  it("titulaire présent → gehalten, aucun remplaçant appelé", () => {
++    const t = traegerEntwurf("f", D, welt({ zu: [["a", "f", "haupt"], ["b", "f", "vertretung", 1]] }));
++    expect(t.art).toBe("gehalten");
++    expect(t.traeger).toEqual([{ profil_id: "a", rang: null }]);
++  });
++  it("titulaire absent → le rang 1 présent", () => {
++    const t = traegerEntwurf("f", D, welt({ zu: [["a", "f", "haupt"], ["c", "f", "vertretung", 2], ["b", "f", "vertretung", 1]], weg: { a: [D] } }));
++    expect(t).toMatchObject({ art: "vertreten", traeger: [{ profil_id: "b", rang: 1 }] });
++  });
++  it("rang 1 lui-même absent → rang 2", () => {
++    const t = traegerEntwurf("f", D, welt({ zu: [["a", "f", "haupt"], ["b", "f", "vertretung", 1], ["c", "f", "vertretung", 2]], weg: { a: [D], b: [D] } }));
++    expect(t.traeger[0].profil_id).toBe("c");
++  });
++  it("« Kann nicht vertreten » → rang suivant, sans motif", () => {
++    const t = traegerEntwurf("f", D, welt({ zu: [["a", "f", "haupt"], ["b", "f", "vertretung", 1], ["c", "f", "vertretung", 2]], weg: { a: [D] }, kann: [["f", D, "b"]] }));
++    expect(t.traeger[0].profil_id).toBe("c");
++  });
++  it("tous absents → ungedeckt", () => {
++    const t = traegerEntwurf("f", D, welt({ zu: [["a", "f", "haupt"], ["b", "f", "vertretung", 1]], weg: { a: [D], b: [D] } }));
++    expect(t).toMatchObject({ art: "ungedeckt", traeger: [] });
++  });
++  it("fonction partagée (Q6) : zu vertreten SEULEMENT si tous les titulaires sont absents", () => {
++    const zu = [["a", "f", "haupt"], ["d", "f", "haupt"], ["b", "f", "vertretung", 1]];
++    const un = traegerEntwurf("f", D, welt({ zu, weg: { a: [D] } }));
++    expect(un).toMatchObject({ art: "gehalten", geteilt: true, traeger: [{ profil_id: "d", rang: null }] });
++    expect(traegerEntwurf("f", D, welt({ zu, weg: { a: [D], d: [D] } }))).toMatchObject({ art: "vertreten", traeger: [{ profil_id: "b" }] });
++  });
++  it("titulaire inactif = absent, et la fonction est signalée « ohne Inhaber »", () => {
++    const t = traegerEntwurf("f", D, welt({ zu: [["a", "f", "haupt"], ["b", "f", "vertretung", 1]], inaktiv: ["a"] }));
++    expect(t).toMatchObject({ art: "vertreten", ohne_inhaber: true });
++  });
++  it("fonction sans titulaire : porteur = rang 1 ; sans remplaçant : ungedeckt", () => {
++    expect(traegerEntwurf("f", D, welt({ zu: [["b", "f", "vertretung", 1]] }))).toMatchObject({ art: "vertreten", ohne_inhaber: true });
++    expect(traegerEntwurf("f", D, welt({ zu: [] })).art).toBe("ungedeckt");
++  });
++  it("une affectation archivée ou hors période ne compte pas", () => {
++    const t = traegerEntwurf("f", D, welt({ zu: [["a", "f", "haupt", null, { gueltig_bis: "2026-11-01" }], ["b", "f", "vertretung", 1, { archiviert_am: "2026-11-02" }], ["c", "f", "vertretung", 2]] }));
++    expect(t.traeger[0].profil_id).toBe("c");
++  });
++});
++
++// ------------------------------------------------------------------ ②
++describe("② la démo D3 : « Meine Vertretung », le plan, les refus", () => {
++  it("Anna : aujourd'hui « zu vertreten » l'Abrechnung (fenêtre de Ben), rang 1, avec l'Übergabe de Ben", () => {
++    const m = meine(demo().d3);
++    expect(tagVon(m, w(0))).toEqual([{ funktion_id: "abrechnung", name: "Abrechnung", rolle: "zu_vertreten", rang: 1 }]);
++    expect(tagVon(m, w(1))[0].rolle).toBe("zu_vertreten");
++    expect(m.uebergaben).toHaveLength(1);
++    expect(m.uebergaben[0]).toMatchObject({ funktion_id: "abrechnung", von_name: "Ben Bauer" });
++    expect(m.uebergaben[0].offene_punkte.length).toBe(2);
++  });
++  it("un jour où Ben est là : « nicht dran » (rang non appelé)", () => {
++    const m = meine(demo().d3);
++    expect(tagVon(m, w(2))).toEqual([{ funktion_id: "abrechnung", name: "Abrechnung", rolle: "nicht_dran", rang: 1 }]);
++  });
++  it("le jour où Anna est elle-même absente : rien chez elle, et dans « Meine Abwesenheiten » l'Abrechnung est ungedeckt", () => {
++    const { d3 } = demo();
++    const f3 = d3._stand().fenster.find((f) => f.id.endsWith("d3f03"));
++    const m = meine(d3);
++    expect(tagVon(m, f3.von)).toEqual([]);
++    const meinF = m.fenster.find((f) => f.von === f3.von);
++    // Anna est titulaire de la Disposition (partagée avec David) : David aussi absent (F4, Ende offen), Ben (rang 1) aussi → ungedeckt
++    expect(meinF.vertretung).toEqual([{ funktion_id: "disposition", name: "Disposition", traeger_name: null, rang: null, ungedeckt: true }]);
++    // la fenêtre passée F5 (−12 à −11 jours ouvrés) : David portait (co-titulaire présent) — nom seul, jamais d'id
++    expect(m.fenster.find((f) => f.id.endsWith("d3f05")).vertretung).toEqual([{ funktion_id: "disposition", name: "Disposition", traeger_name: "David Dietz", rang: null, ungedeckt: false }]);
++
++  });
++  it("au retour : la Rückgabe-Notiz de la fenêtre passée (et rien du rapport du remplaçant)", () => {
++    const { d3 } = demo();
++    const m = d3.meineLesen({ von: berlinTagPlus(HEUTE, -20), bis: HEUTE });
++    expect(m.rueckgaben).toHaveLength(1);
++    expect(m.rueckgaben[0]).toMatchObject({ funktion_id: "disposition", von_name: "Ben Bauer" });
++    expect(Object.keys(m.rueckgaben[0]).sort()).toEqual(["am", "fenster_id", "funktion_id", "id", "name", "notiz", "von_name"]);
++  });
++  it("le plan (leitung) : Abrechnung ET Disposition ungedeckt le jour F3 ; Verwaltung ungedeckt quand David « kann nicht »", () => {
++    const { d3 } = demo();
++    const { von, bis } = planZeitraum(HEUTE);
++    const plan = d3.planLesen({ von, bis: berlinTagPlus(bis, 14) });
++    const f3 = d3._stand().fenster.find((f) => f.id.endsWith("d3f03")).von;
++    const zelle = (fid, d) => plan.funktionen.find((f) => f.funktion_id === fid).zellen.find((z) => z.datum === d);
++    expect(zelle("abrechnung", w(0))).toMatchObject({ art: "vertreten", traeger: [{ profil_id: P.anna, rang: 1 }] });
++    expect(zelle("abrechnung", f3).art).toBe("ungedeckt");
++    expect(zelle("disposition", f3).art).toBe("ungedeckt");
++    expect(zelle("verwaltung", w(3))).toMatchObject({ art: "vertreten", traeger: [{ profil_id: P.david }] });
++    expect(zelle("verwaltung", w(4)).art).toBe("ungedeckt");
++    expect(plan.funktionen.find((f) => f.funktion_id === "disposition").geteilt).toBe(true);
++    expect(plan.hinweise.filter((h) => h.art === "ungedeckt").map((h) => h.funktion_id).sort()).toEqual(["abrechnung", "disposition", "verwaltung"]);
++    expect(plan.hinweise.some((h) => h.art === "ohne_ende" && h.profil_id === P.david)).toBe(true);
++  });
++  it("la charge = nombre de fonctions portées : Anna porte 2 fonctions aujourd'hui (Disposition + Abrechnung)", () => {
++    const { d3 } = demo();
++    const plan = d3.planLesen({ von: HEUTE, bis: HEUTE });
++    const anna = plan.last.find((p) => p.profil_id === P.anna);
++    expect(anna.je_tag).toEqual([{ datum: HEUTE, anzahl: 2 }]);
++    expect(plan.last.find((p) => p.profil_id === P.ben).je_tag[0].anzahl).toBe(0);
++    expect(plan.last.some((p) => p.profil_id === P.eva)).toBe(false);   // partie : pas de charge
++  });
++  it("REFUS · le plan sans leitung → 42501", () => {
++    expect(demo({ leitung: false }).d3.planLesen({ von: HEUTE, bis: HEUTE })).toEqual({ fehler: D3_TEXTE.nurLeitung, code: "42501" });
++  });
++  it("REFUS · période invalide ou > 92 jours → 22023", () => {
++    const { d3 } = demo();
++    expect(d3.meineLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 93) }).code).toBe("22023");
++    expect(d3.meineLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, -1) }).code).toBe("22023");
++  });
++  it("« Ich bin abwesend » : une fenêtre future sans motif ; Anna n'est plus appelée ces jours-là", () => {
++    const { d3 } = demo();
++    expect(tagVon(meine(d3), w(1))[0].rolle).toBe("zu_vertreten");
++    const r = d3.fensterSchreiben({ fenster: { von: w(1), bis: w(1) } });
++    expect(r).toMatchObject({ version: 1 });
++    expect(tagVon(meine(d3), w(1))).toEqual([]);
++    expect(d3._stand().fenster.find((f) => f.id === r.id)).toMatchObject({ profil_id: P.anna, quelle: "selbst", von: w(1), bis: w(1) });
++  });
++  it("REFUS · un motif (ou toute clé hors von/bis/id/profil_id) → 22023, rien d'écrit", () => {
++    const { d3 } = demo();
++    const n = d3._stand().fenster.length;
++    for (const extra of [{ grund: "x" }, { status: "krank" }, { quelle: "tag" }, { motiv: "y" }]) {
++      expect(d3.fensterSchreiben({ fenster: { von: w(1), bis: w(1), ...extra } })).toEqual({ fehler: D3_TEXTE.felder, code: "22023" });
++    }
++    expect(d3._stand().fenster.length).toBe(n);
++  });
++  it("REFUS · bis avant von → 22023 ; plus de 400 jours → 22023 ; date invalide → 22023", () => {
++    const { d3 } = demo();
++    expect(d3.fensterSchreiben({ fenster: { von: w(2), bis: w(1) } })).toEqual({ fehler: D3_TEXTE.bisVorVon, code: "22023" });
++    expect(d3.fensterSchreiben({ fenster: { von: w(20), bis: berlinTagPlus(w(20), 401) } })).toEqual({ fehler: D3_TEXTE.zuLang, code: "22023" });
++    expect(d3.fensterSchreiben({ fenster: { von: "25.11.2026", bis: null } })).toEqual({ fehler: D3_TEXTE.datum, code: "22023" });
++  });
++  it("REFUS · la personne ne pose pas dans le passé → 22023 ; la leitung pas plus de 7 jours en arrière → 22023", () => {
++    const { d3 } = demo();
++    expect(d3.fensterSchreiben({ fenster: { von: berlinTagPlus(HEUTE, -1), bis: HEUTE } })).toEqual({ fehler: D3_TEXTE.abHeute, code: "22023" });
++    expect(d3.fensterSchreiben({ fenster: { profil_id: P.carla, von: berlinTagPlus(HEUTE, -8), bis: HEUTE } })).toEqual({ fehler: D3_TEXTE.ruckwirkend, code: "22023" });
++    expect(d3.fensterSchreiben({ fenster: { profil_id: P.carla, von: berlinTagPlus(HEUTE, -7), bis: berlinTagPlus(HEUTE, -7) } })).toMatchObject({ version: 1 });
++  });
++  it("REFUS · chevauchement d'une fenêtre de la même personne → 22023", () => {
++    const { d3 } = demo();
++    const f3 = d3._stand().fenster.find((f) => f.id.endsWith("d3f03")).von;
++    expect(d3.fensterSchreiben({ fenster: { von: f3, bis: f3 } })).toEqual({ fehler: D3_TEXTE.ueberschneidet, code: "22023" });
++  });
++  it("REFUS · un compte bureau pour un autre → 42501 ; la leitung pour un autre : quelle « leitung »", () => {
++    const sans = demo({ leitung: false }).d3;
++    expect(sans.fensterSchreiben({ fenster: { profil_id: P.carla, von: w(1), bis: w(1) } })).toEqual({ fehler: D3_TEXTE.nurEigene, code: "42501" });
++    const { d3 } = demo();
++    const r = d3.fensterSchreiben({ fenster: { profil_id: P.carla, von: HEUTE, bis: HEUTE } });
++    expect(d3._stand().fenster.find((f) => f.id === r.id).quelle).toBe("leitung");
++  });
++  it("REFUS · un compte inactif → 42501 ; version dépassée → 40001 ; fenêtre inconnue → 22023", () => {
++    const { d3 } = demo();
++    expect(d3.fensterSchreiben({ fenster: { profil_id: P.eva, von: w(1), bis: w(1) } }).code).toBe("42501");
++    const r = d3.fensterSchreiben({ fenster: { von: w(12), bis: w(12) } });
++    expect(d3.fensterSchreiben({ fenster: { id: r.id, von: w(12), bis: w(13) }, version: 7 })).toEqual({ fehler: D3_TEXTE.version, code: "40001" });
++    expect(d3.fensterSchreiben({ fenster: { id: r.id, von: w(12), bis: w(13) }, version: 1 })).toEqual({ id: r.id, version: 2 });
++    expect(d3.fensterSchreiben({ fenster: { id: "7b000000-0000-4000-8000-00000000ffff", von: w(12), bis: w(13) }, version: 1 }).code).toBe("22023");
++  });
++  it("« Kann nicht vertreten » : passe au rang suivant (ici : ungedeckt), « abgemeldet » chez Anna ; « Doch vertreten » reprend", () => {
++    const { d3 } = demo();
++    expect(d3.kannNicht({ funktion_id: "abrechnung", datum: HEUTE })).toEqual({ ok: true });
++    expect(tagVon(meine(d3), HEUTE)[0].rolle).toBe("abgemeldet");
++    expect(d3.planLesen({ von: HEUTE, bis: HEUTE }).funktionen.find((f) => f.funktion_id === "abrechnung").zellen[0].art).toBe("ungedeckt");
++    expect(d3.kannNicht({ funktion_id: "abrechnung", datum: HEUTE, zurueck: true })).toEqual({ ok: true });
++    expect(tagVon(meine(d3), HEUTE)[0].rolle).toBe("zu_vertreten");
++  });
++  it("REFUS · « Kann nicht » sans être porteur → 22023 ; dans le passé → 22023", () => {
++    const { d3 } = demo();
++    expect(d3.kannNicht({ funktion_id: "abrechnung", datum: w(2) })).toEqual({ fehler: D3_TEXTE.nichtDran, code: "22023" });
++    expect(d3.kannNicht({ funktion_id: "abrechnung", datum: berlinTagPlus(HEUTE, -1) })).toEqual({ fehler: D3_TEXTE.vergangen, code: "22023" });
++  });
++});
++
++// ------------------------------------------------------------------ ③
++describe("③ l'adaptateur : la démo maintenant, AUCUNE RPC tant que D1 n'est pas posé", () => {
++  it("hors démo : nichtAngeschlossen pour chaque méthode, et aucun appel au serveur", async () => {
++    expect(Object.values(VERTRETUNG_RPC)).toEqual([null, null, null, null]);
++    for (const [m, a] of [["meineLesen", { von: HEUTE, bis: HEUTE }], ["planLesen", { von: HEUTE, bis: HEUTE }], ["fensterSchreiben", { fenster: { von: HEUTE, bis: HEUTE } }], ["kannNicht", { funktion_id: "x", datum: HEUTE }]]) {
++      expect(await vertretungQuelle[m](a)).toEqual({ fehler: NICHT_ANGESCHLOSSEN, code: null, nichtAngeschlossen: true });
++    }
++    expect(Z.rpc).toEqual([]);
++  });
++  it("en démo : la démo répond, projetée ; un refus reste { fehler, code }", async () => {
++    Z.demo = true;
++    const m = await vertretungQuelle.meineLesen({ von: berlinTagPlus(HEUTE, -1), bis: berlinTagPlus(HEUTE, 20) });
++    expect(Array.isArray(m.tage)).toBe(true);
++    expect(await vertretungQuelle.meineLesen({ von: "x", bis: "y" })).toMatchObject({ code: "22023" });
++    expect(Z.rpc).toEqual([]);
++  });
++  it("la liste blanche : statut, quelle, id de titulaire, date de pose ne passent jamais (même mis par erreur par la source)", async () => {
++    const boese = {
++      von: HEUTE, bis: HEUTE, heute: HEUTE, status: "krank", quelle: "tag",
++      tage: [{ datum: HEUTE, status: "urlaub", inhaber_id: P.ben, funktionen: [{ funktion_id: "abrechnung", name: "Abrechnung", rolle: "zu_vertreten", rang: 1, status: "krank", inhaber: P.ben, grund: "krank" }, { funktion_id: "y", rolle: "krank" }] }],
++      fenster: [{ id: "f", von: HEUTE, bis: null, version: 1, quelle: "tag", erstellt_am: HEUTE, profil_id: P.ben, vertretung: [{ funktion_id: "a", name: "A", traeger_name: "X", rang: 1, ungedeckt: false, status: "frei" }] }],
++      uebergaben: [{ id: "u", funktion_id: "a", name: "A", ab: HEUTE, bis: HEUTE, von_name: "Ben Bauer", von_profil: P.ben, notiz: "n", offene_punkte: [{ text: "t", status: "urlaub" }], erstellt_am: HEUTE }],
++      rueckgaben: [],
++    };
++    _bancQuelleSetzen({ meineLesen: () => boese });
++    const r = await vertretungQuelle.meineLesen({ von: HEUTE, bis: HEUTE });
++    const s = JSON.stringify(r);
++    for (const k of [...STATUS_KEYS, "quelle", "erstellt_am", "grund", "inhaber", P.ben]) expect(s.includes(k), k).toBe(false);
++    expect(r.tage[0].funktionen).toEqual([{ funktion_id: "abrechnung", name: "Abrechnung", rolle: "zu_vertreten", rang: 1 }]);
++    // TÉMOIN POSITIF : sans la projection, la fuite se voit
++    expect(JSON.stringify(boese).includes("krank")).toBe(true);
++  });
++  it("le plan de la leitung : la quelle passe (la leitung la voit), un statut jamais", () => {
++    const p = planProjizieren({ tage: [HEUTE], funktionen: [{ funktion_id: "a", name: "A", zellen: [{ datum: HEUTE, art: "vertreten", status: "krank", traeger: [{ profil_id: "p", email: "e", rang: 1, status: "urlaub" }] }] }],
++      fenster: [{ id: "f", profil_id: "p", von: HEUTE, bis: null, quelle: "leitung", version: 1, grund: "krank" }], last: [], hinweise: [{ art: "boese" }] });
++    expect(p.fenster[0].quelle).toBe("leitung");
++    expect(JSON.stringify(p)).not.toMatch(/krank|urlaub|grund|boese/);
++    expect(meineProjizieren(null)).toBeNull();
++  });
++});
++
++// ------------------------------------------------------------------ ④
++const VERBOTEN_DATEN = (fremd) => [...STATUS_KEYS, "quelle", "leitung", "selbst", "erstellt", "status", ...fremd];
++describe("④ non-fuite des données : ce que reçoit un remplaçant", () => {
++  for (const [wer, fremd] of [["anna", [P.ben, P.carla, P.david]], ["david", [P.anna, P.ben, P.carla]], ["ben", [P.anna, P.carla, P.david]]]) {
++    it(`${wer} : « Meine Vertretung » sur 92 jours ne contient ni statut, ni quelle, ni id d'une autre personne`, () => {
++      const { d3 } = demo({ ich: P[wer] });
++      const s = JSON.stringify(d3.meineLesen({ von: berlinTagPlus(HEUTE, -30), bis: berlinTagPlus(HEUTE, 62) }));
++      for (const k of VERBOTEN_DATEN(fremd)) expect(s.includes(k), `${wer} : ${k}`).toBe(false);
++    });
++  }
++});
++
++// ------------------------------------------------------------------ ⑤
++/** Le détecteur : un libellé de statut (Krank, Urlaub, Frei…) ou une clé, dans le DOM rendu. */
++function statusImDom(html) {
++  const roh = html.replace(/<[^>]+>/g, " ");
++  const funde = [];
++  for (const s of STATUS) {
++    for (const wort of [s.label, s.key]) {
++      const muster = new RegExp(`(^|[^\\p{L}])${wort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "iu");
++      if (muster.test(roh) || muster.test(html)) funde.push(wort);
++    }
++  }
++  if (/urlaub|krank/i.test(html)) funde.push("urlaub/krank (Teilwort)");
++  return [...new Set(funde)];
++}
++const ansicht = (props) => renderToStaticMarkup(createElement(MeineVertretungAnsicht, { heute: HEUTE, basisId: "t", ...props }));
++
++describe("⑤ BANC D'ÉCRAN : aucun libellé de statut d'autrui dans le DOM d'un remplaçant", () => {
++  it("TÉMOIN POSITIF : le détecteur voit « Krank », « Urlaub », « frei », « Urlaubsantrag »", () => {
++    expect(statusImDom("<p>Ben ist Krank</p>")).toContain("Krank");
++    expect(statusImDom("<b>wegen Urlaub</b>")).toContain("Urlaub");
++    expect(statusImDom("<i data-x=\"frei\">x</i>")).toContain("frei");
++    expect(statusImDom("<p>Kein Urlaubsantrag</p>").length).toBeGreaterThan(0);
++    expect(statusImDom("<p>Fr 27.11. · Freigabe</p>")).toEqual([]);
++  });
++  for (const wer of ["anna", "ben", "carla", "david"]) {
++    it(`${wer} : chaque jour ouvré de −10 à +30, le DOM de « Meine Vertretung » (formulaire ouvert compris) est sans statut`, () => {
++      const { basis, d3 } = demo({ ich: P[wer] });
++      const tage = werktage(berlinTagPlus(HEUTE, -10), berlinTagPlus(HEUTE, 30));
++      let bloecke = 0;
++      for (const d of tage) {
++        const { von, bis } = meineZeitraum(d, HEUTE);
++        const daten = meineProjizieren(d3.meineLesen({ von, bis }));
++        const themen = basis.lesen({ von: d, bis: d }).themen;
++        for (const formular of [null, { von: HEUTE, bis: HEUTE, endeOffen: false }]) {
++          const html = ansicht({ daten, datum: d, themen, formular });
++          expect(statusImDom(html), `${wer} ${d}`).toEqual([]);
++          for (const id of Object.values(P).filter((p) => p !== P[wer])) expect(html.includes(id)).toBe(false);
++          expect(html).not.toMatch(/quelle|leitung|selbst eingetragen|Grund der|wegen/i);
++          bloecke += (html.match(/data-rolle="zu_vertreten"/g) || []).length;
++        }
++      }
++      if (wer === "anna" || wer === "david") expect(bloecke).toBeGreaterThan(0);   // le banc a bien vu des blocs « zu vertreten »
++    });
++  }
++  it("le bloc du jour : « Funktion zu vertreten: Abrechnung », couleur d'information (tb-vertr-block), tâches, Übergabe, « Kann nicht vertreten »", () => {
++    const { basis, d3 } = demo();
++    const daten = meineProjizieren(meine(d3));
++    const html = ansicht({ daten, datum: HEUTE, themen: basis.lesen({ von: HEUTE, bis: HEUTE }).themen });
++    expect(html).toContain('class="tb-vertr-block" role="note" data-rolle="zu_vertreten"');
++    expect(html).toContain(`${TEXTE.zuVertreten}: Abrechnung`);
++    expect(html).toContain("Leistungsnachweise prüfen");
++    expect(html).toContain(`${TEXTE.uebergabeVon} Ben Bauer`);
++    expect(html).toContain(`data-aktion="kann-nicht"`);
++    expect(html).toContain(zeitraumText(w(0), w(1)));
++  });
++  it("un rang non appelé : bloc REPLIÉ (details sans open) « Vertretung (nicht dran) »", () => {
++    const { d3 } = demo();
++    const html = ansicht({ daten: meineProjizieren(meine(d3)), datum: w(2) });
++    expect(html).toMatch(/<details class="tb-vertr-nichtdran" data-rolle="nicht_dran"><summary class="tb-vertr-summary">Vertretung \(nicht dran\): Abrechnung<\/summary>/);
++    expect(html).not.toMatch(/<details[^>]*\sopen/);
++    expect(html).not.toContain('data-aktion="kann-nicht"');
++  });
++  it("un jour passé : pas de « Kann nicht vertreten » ; « abgemeldet » propose « Doch vertreten »", () => {
++    const { d3 } = demo();
++    const daten = meineProjizieren(d3.meineLesen({ von: berlinTagPlus(HEUTE, -30), bis: berlinTagPlus(HEUTE, 10) }));
++    const vorbei = daten.tage.find((t) => t.datum < HEUTE && t.funktionen.some((f) => f.rolle === "zu_vertreten"));
++    expect(vorbei).toBeTruthy();
++    expect(ansicht({ daten, datum: vorbei.datum })).not.toContain("kann-nicht");
++    d3.kannNicht({ funktion_id: "abrechnung", datum: HEUTE });
++    expect(ansicht({ daten: meineProjizieren(meine(d3)), datum: HEUTE })).toContain('data-aktion="doch"');
++  });
++  it("« Ich bin abwesend » : von, bis, « Ende offen » — AUCUN champ de motif, aucune liste de statut", () => {
++    const { d3 } = demo();
++    const html = ansicht({ daten: meineProjizieren(meine(d3)), datum: HEUTE, formular: { von: HEUTE, bis: HEUTE, endeOffen: false } });
++    const namen = [...html.matchAll(/name="([^"]+)"/g)].map((m) => m[1]);
++    expect(namen).toEqual(["von", "bis", "ende_offen"]);
++    expect(html).not.toMatch(/<select|<textarea|role="listbox"/);
++    expect(html).toContain(TEXTE.ohneGrund);
++    const offen = ansicht({ daten: meineProjizieren(meine(d3)), datum: HEUTE, formular: { von: HEUTE, endeOffen: true } });
++    expect([...offen.matchAll(/name="([^"]+)"/g)].map((m) => m[1])).toEqual(["von", "ende_offen"]);
++  });
++  it("« Meine Abwesenheiten » : qui porte mes fonctions, « noch niemand » en alerte, la Rückgabe-Notiz au retour", () => {
++    const { d3 } = demo();
++    const daten = meineProjizieren(d3.meineLesen({ von: berlinTagPlus(HEUTE, -20), bis: berlinTagPlus(HEUTE, 28) }));
++    const html = ansicht({ daten, datum: HEUTE });
++    expect(html).toContain(`class="tb-vertr-luecke">Disposition → ${TEXTE.niemand}`);
++    expect(html).toContain('class="tb-vertr-text">Disposition → David Dietz');
++    expect(html).toContain(`${TEXTE.rueckgabeVon} Ben Bauer · Disposition`);
++  });
++  it("serveur non posé : rien n'est rendu ; chargement et refus ont leur ligne", () => {
++    expect(ansicht({ daten: null, fehler: { fehler: NICHT_ANGESCHLOSSEN, nichtAngeschlossen: true }, datum: HEUTE })).toBe("");
++    expect(ansicht({ daten: null, laedt: true, datum: HEUTE })).toContain('role="status"');
++    expect(ansicht({ daten: null, fehler: { fehler: "Keine Berechtigung", code: "42501" }, datum: HEUTE })).toContain('role="alert"');
++  });
++});
++
++// ------------------------------------------------------------------ ⑥
++describe("⑥ le Vertretungsplan de la GF", () => {
++  const plan = () => {
++    const { d3 } = demo();
++    const { von, bis } = planZeitraum(HEUTE);
++    return planProjizieren(d3.planLesen({ von, bis }));
++  };
++  const rendern = (props) => renderToStaticMarkup(createElement(VertretungsplanAnsicht, { heute: HEUTE, basisId: "p", ...props }));
++  it("deux semaines, du lundi au vendredi suivant ; une colonne par jour ouvré", () => {
++    expect(planZeitraum(HEUTE)).toEqual({ von: "2026-11-23", bis: "2026-12-04" });
++    const html = rendern({ daten: plan() });
++    expect((html.match(/<th scope="col">/g) || []).length).toBe(2 * (1 + 10));
++  });
++  it("ungedeckt en alerte (cellule et liste), vertreten avec le rang, gehalten avec le(s) titulaire(s), « geteilt »", () => {
++    const html = rendern({ daten: plan() });
++    expect(html).toMatch(/class="tb-matrix-zelle tb-vertr-zelle--ungedeckt" data-art="ungedeckt">ungedeckt</);
++    expect(html).toMatch(/tb-vertr-zelle--vertreten" data-art="vertreten">↪ Anna \(1\.\)</);
++    expect(html).toMatch(/tb-vertr-zelle--gehalten" data-art="gehalten">Anna · David</);
++    expect(html).toContain("tb-vertr-hinweis tb-vertr-hinweis--alarm");
++    expect(html).toContain(" · geteilt");
++    expect(html).toContain("tb-kachel tb-vertr-alarm");
++  });
++  it("la charge par personne : le nombre de fonctions portées ; ≥ 3 en ambre", () => {
++    const p = plan();
++    p.last[0].je_tag[0].anzahl = 3;
++    const html = rendern({ daten: p });
++    expect(html).toContain('class="tb-matrix-zelle tb-vertr-last tb-vertr-last--hoch">3<');
++  });
++  it("« Heute vertreten » : JosanWahl (jamais <select>), von/bis, sans champ de motif ; le geste pose une fenêtre leitung", async () => {
++    const html = rendern({ daten: plan(), formular: { profil_id: "", von: HEUTE, bis: HEUTE } });
++    expect(html).not.toMatch(/<select/);
++    const form = html.slice(html.indexOf('<form class="tb-vertr-form"'));
++    expect([...form.matchAll(/name="([^"]+)"/g)].map((m) => m[1])).toEqual(["von", "bis"]);
++    Z.demo = true;
++    const r = await vertretungQuelle.fensterSchreiben({ fenster: { profil_id: P.carla, von: HEUTE, bis: HEUTE } });
++    expect(r).toMatchObject({ version: 1 });
++  });
++  it("aucun statut dans le plan non plus (la GF lit le motif ailleurs, jamais dans D)", () => {
++    const html = rendern({ daten: plan() });
++    expect(statusImDom(html.replace(/Heute vertreten|Heute/g, ""))).toEqual([]);
++  });
++  it("serveur non posé : une ligne calme", () => {
++    expect(rendern({ daten: null, fehler: { nichtAngeschlossen: true } })).toContain("noch nicht angeschlossen");
++  });
++});
+diff --git a/src/modules/tagesbericht/__tests__/styles.test.js b/src/modules/tagesbericht/__tests__/styles.test.js
+index 0b331affdd..e772375ee9 100644
+--- a/src/modules/tagesbericht/__tests__/styles.test.js
++++ b/src/modules/tagesbericht/__tests__/styles.test.js
+@@ -959,3 +959,55 @@ describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonc
+     expect(sec).not.toMatch(/white-space:\s*nowrap/);
+   });
+ });
++
++// ------------------------------------------------------------------ D3 · la Vertretung (§18)
++describe("⑧ D3 : la Vertretung (§18) — « Funktion zu vertreten » en --st-info, « ungedeckt » en alerte", () => {
++  const VERTR = ["tb-vertr", "tb-vertr-titel", "tb-vertr-untertitel", "tb-vertr-teil", "tb-vertr-block", "tb-vertr-block-titel", "tb-vertr-text",
++    "tb-vertr-themen", "tb-vertr-uebergabe", "tb-vertr-von", "tb-vertr-notiz", "tb-vertr-nichtdran", "tb-vertr-summary", "tb-vertr-liste",
++    "tb-vertr-fenster", "tb-vertr-luecke", "tb-vertr-form", "tb-vertr-check", "tb-vertr-plan", "tb-vertr-alarm", "tb-vertr-hinweise",
++    "tb-vertr-hinweis", "tb-vertr-hinweis--alarm", "tb-vertr-zelle--gehalten", "tb-vertr-zelle--vertreten", "tb-vertr-zelle--ungedeckt",
++    "tb-vertr-last", "tb-vertr-last--hoch"];
++  it("les classes tb-vertr-* sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
++    expect(KLASSEN.filter((k) => k.startsWith("tb-vertr")).sort()).toEqual([...VERTR].sort());
++    expect(VERTR.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
++  });
++  it("la section 18 est AVANT la 17, qui reste la dernière", () => {
++    const a = TAGESBERICHT_CSS.indexOf("/* — 18 ·"), b = TAGESBERICHT_CSS.indexOf("/* — 17 ·");
++    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
++    expect(a).toBeLessThan(b);
++    expect(TAGESBERICHT_CSS.slice(b)).not.toMatch(/tb-vertr/);
++  });
++  it("le bloc « zu vertreten » est en couleur d'information (jamais une couleur de statut d'absence)", () => {
++    const fond = DECLS.find((d) => d.sel === ".tb-vertr-block" && d.prop === "background");
++    expect(fond.value).toBe("var(--st-info-fl)");
++    expect(DECLS.find((d) => d.sel === ".tb-vertr-block-titel" && d.prop === "color").value).toBe("var(--st-info)");
++    expect(DECLS.filter((d) => /tb-vertr/.test(d.sel)).some((d) => /tb-st\b|tb-status-/.test(d.value + d.sel))).toBe(false);
++  });
++  for (const thema of THEMEN) {
++    it(`[${thema}] encres sur leurs fonds ≥ 4,5:1 (bloc, ungedeckt, charge haute, Übergabe, hinweis)`, () => {
++      const paare = [["--st-info", "--st-info-fl"], ["--tinte", "--st-info-fl"], ["--st-gefahr", "--st-gefahr-fl"], ["--st-warn", "--st-warn-fl"],
++        ["--tinte", "--st-warn-fl"], ["--akzent-tx", "--flaeche"], ["--tinte", "--flaeche-hoch"], ["--tx-body", "--flaeche"], ["--st-gefahr", "--flaeche"]];
++      for (const [ink, grund] of paare) {
++        const k = kon(auswerten(`var(${ink})`, {}, thema), auswerten(`var(${grund})`, {}, thema));
++        expect(k, `${ink} sur ${grund}`).toBeGreaterThanOrEqual(4.5);
++      }
++    });
++  }
++  it("cibles 44 px : le résumé replié, la case « Ende offen », les boutons du bloc (375 et 1500 px)", () => {
++    for (const breite of [375, 1500]) {
++      const s = R.rechnen(PILE("hell", el("section", "tb-vertr"), el("details", "tb-vertr-nichtdran"), el("summary", "tb-vertr-summary")), { breite });
++      expect(s.get("min-height").wert, "summary @" + breite).toBe("var(--tap)");
++      const c = R.rechnen(PILE("hell", el("form", "tb-vertr-form"), el("label", "tb-vertr-check")), { breite });
++      expect(c.get("min-height").wert, "check @" + breite).toBe("var(--tap)");
++      const k = R.rechnen(PILE("hell", el("div", "tb-vertr-block"), el("div", "tb-werkzeug"), el("button", "tb-knopf")), { breite });
++      expect(k.get("min-height").wert, "knopf @" + breite).toBe("var(--tap)");
++    }
++  });
++  it("rien ne déborde : min-width:0 sur les cadres, la note passe à la ligne, le plan défile dans tb-matrix", () => {
++    for (const k of [".tb-vertr-block", ".tb-vertr-liste", ".tb-vertr-fenster", ".tb-vertr-form", ".tb-vertr-uebergabe"]) {
++      expect(DECLS.find((d) => d.sel === k && d.prop === "min-width").value, k).toBe("0");
++    }
++    expect(DECLS.find((d) => d.sel === ".tb-vertr-notiz" && d.prop === "white-space").value).toBe("pre-wrap");
++    expect(DECLS.find((d) => d.sel === ".tb-vertr-notiz" && d.prop === "overflow-wrap").value).toBe("break-word");
++  });
++});
+diff --git a/src/modules/tagesbericht/components/MeinTagesbericht.jsx b/src/modules/tagesbericht/components/MeinTagesbericht.jsx
+index 0da76a1683..74b8bdaa65 100644
+--- a/src/modules/tagesbericht/components/MeinTagesbericht.jsx
++++ b/src/modules/tagesbericht/components/MeinTagesbericht.jsx
+@@ -49,9 +49,12 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
+ import MonatKalender from "./MonatKalender.jsx";
+ import KwLeiste from "./KwLeiste.jsx";
+ import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
+-import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
++import { tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtVertretungAn } from "../schalter.js";
+ import { entwuerfeListe } from "../entwurfAblage.js";
+ import { tagMonat } from "../schnell.js";
++// D3 · la Vertretung, SEULEMENT sous la clé tagesbericht:vertretung (AUS : rien de monté, l'écran d'hier)
++import MeineVertretung from "./MeineVertretung.jsx";
++const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
+ 
+ const SPEICHER_KEY = "tagesbericht:ansicht";
+ const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
+@@ -229,11 +232,15 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
+       onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
+   else if (ansicht === "kw")
+     inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
+-  else
++  else {
+     inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
+       {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+       {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
++    // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
++    if (!nurLesen && vertretungAn())
++      inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} />}{inhalt}</>;
++  }
+ 
+   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
+   const entwuerfe = schnell && bericht && bericht.profil_id
+diff --git a/src/modules/tagesbericht/components/MeineVertretung.jsx b/src/modules/tagesbericht/components/MeineVertretung.jsx
+new file mode 100644
+index 0000000000..b144edd15e
+--- /dev/null
++++ b/src/modules/tagesbericht/components/MeineVertretung.jsx
+@@ -0,0 +1,228 @@
++// ============================================================
++//  TAGESBERICHT · D3 — « MEINE VERTRETUNG » (concept v7 §4 D ; T3 §3 ; maquette t9/2-vertretung.html).
++//  Monté par « Mein Tagesbericht », onglet Tag, SEULEMENT sous la clé tagesbericht:vertretung (et le module).
++//  Pour le jour affiché :
++//    · « Funktion zu vertreten: <Funktion> » — bloc couleur --st-info, la période, les tâches de la fonction,
++//      l'Übergabe reçue (note, points ouverts), le bouton « Kann nicht vertreten » (aujourd'hui ou plus tard) ;
++//    · « Kann nicht vertreten » déjà dit : « Doch vertreten » le reprend ;
++//    · « Vertretung (nicht dran) » — un bloc REPLIÉ (details) pour un rang non appelé : on peut écrire quand même.
++//  Puis « Demnächst » (les jours à venir où la personne porte une fonction), « Meine Abwesenheiten » (qui porte
++//  mes fonctions ; au retour : la Rückgabe-Notiz SEULE, jamais le rapport du remplaçant) et « Ich bin abwesend »
++//  (von, bis ou Ende offen — AUCUN champ de motif).
++//  NON-FUITE (banc d3-vertretung, ⑤) : rien ici ne nomme un statut (aucun libellé de STATUS), un motif, une
++//  source de fenêtre ou une date de pose ; la donnée arrive déjà projetée (vertretungQuelle.meineProjizieren).
++//  Texte brut partout (jamais d'HTML). Cibles 44 px (tb-knopf, summary). Classes tb-vertr-* (§18 de la feuille).
++// ============================================================
++/* eslint-disable react-refresh/only-export-components -- la période, le texte de période et les libellés sont exportés pour les bancs d3-vertretung */
++import { useId, useState } from "react";
++import { tt } from "../../../i18n.js";
++import { berlinTagPlus } from "../../../lib/dates.js";
++import { tagKurz } from "../erinnerung.js";
++import { useMeineVertretung, useVertretungSchreiben } from "../vertretungHooks.js";
++
++/** La période lue : du jour affiché (ou d'aujourd'hui, le plus tôt) à 28 jours après le plus tard des deux. */
++export function meineZeitraum(datum, heute) {
++  const a = datum && datum < heute ? datum : heute;
++  const b = datum && datum > heute ? datum : heute;
++  return { von: a, bis: berlinTagPlus(b, 28) };
++}
++
++/** « Mi 25.11. – Do 26.11. », « Mi 25.11. », « ab Mi 25.11., Ende offen ». */
++export function zeitraumText(von, bis) {
++  if (!von) return "";
++  if (!bis) return `${tt("ab")} ${tagKurz(von)}, ${tt("Ende offen")}`;
++  return von === bis ? tagKurz(von) : `${tagKurz(von)} – ${tagKurz(bis)}`;
++}
++
++export const TEXTE = Object.freeze({
++  titel: "Meine Vertretung",
++  zuVertreten: "Funktion zu vertreten",
++  nichtDran: "Vertretung (nicht dran)",
++  nichtDranText: "Du bist an diesem Tag nicht an der Reihe. Schreiben kannst du trotzdem.",
++  kannNicht: "Kann nicht vertreten",
++  kannNichtGemeldet: "Du hast gemeldet: Kann nicht vertreten. Die nächste Vertretung ist dran.",
++  dochVertreten: "Doch vertreten",
++  demnaechst: "Demnächst",
++  abwesenheiten: "Meine Abwesenheiten",
++  abwesend: "Ich bin abwesend",
++  ohneGrund: "Ohne Grund: niemand sieht, warum. Das ist kein Antrag und zieht keine Tage ab.",
++  niemand: "noch niemand (im Vertretungsplan gemeldet)",
++  uebergabeVon: "Übergabe von",
++  rueckgabeVon: "Rückgabe von",
++});
++
++const rangText = (r) => (Number.isInteger(r) ? `${r}.` : "");
++
++/** La vue pure (bancs : appelée directement). */
++export function MeineVertretungAnsicht({ daten, laedt = false, fehler = null, datum, heute, themen = [], formular = null,
++  onFormular = () => {}, onAbwesend = () => {}, onKannNicht = () => {}, laeuft = false, meldung = null, basisId = "vertr" }) {
++  if (fehler && fehler.nichtAngeschlossen) return null;
++  const titelId = `${basisId}-titel`;
++  if (fehler) return <section className="tb-vertr" aria-labelledby={titelId}><h3 className="tb-vertr-titel" id={titelId}>{tt(TEXTE.titel)}</h3><p className="tb-fehler" role="alert">{fehler.fehler}</p></section>;
++  if (laedt || !daten) return <section className="tb-vertr" aria-labelledby={titelId}><h3 className="tb-vertr-titel" id={titelId}>{tt(TEXTE.titel)}</h3><p className="tb-hinweis" role="status">{tt("Vertretung wird geladen …")}</p></section>;
++
++  const tag = (daten.tage || []).find((t) => t.datum === datum) || { funktionen: [] };
++  const themenVon = (fid) => (Array.isArray(themen) ? themen : []).filter((t) => t && t.funktion_id === fid
++    && (!t.gueltig_ab || t.gueltig_ab <= datum) && (!t.gueltig_bis || t.gueltig_bis >= datum));
++  const uebergabeFuer = (fid) => (daten.uebergaben || []).find((u) => u.funktion_id === fid && (!u.ab || u.ab <= datum) && (!u.bis || u.bis >= datum));
++  // la suite de jours « zu vertreten » d'une fonction autour du jour affiché
++  const lauf = (fid) => {
++    const tage = (daten.tage || []).filter((t) => t.funktionen.some((f) => f.funktion_id === fid && f.rolle === "zu_vertreten")).map((t) => t.datum);
++    const i = tage.indexOf(datum);
++    if (i < 0) return "";
++    let a = i, b = i;
++    while (a > 0 && tage[a - 1] >= berlinTagPlus(tage[a], -3)) a -= 1;
++    while (b < tage.length - 1 && tage[b + 1] <= berlinTagPlus(tage[b], 3)) b += 1;
++    return zeitraumText(tage[a], tage[b]);
++  };
++  const kommend = (daten.tage || []).filter((t) => t.datum > datum)
++    .flatMap((t) => t.funktionen.filter((f) => f.rolle === "zu_vertreten").map((f) => ({ datum: t.datum, ...f })));
++  const darfMelden = datum >= heute;
++
++  return (
++    <section className="tb-vertr" aria-labelledby={titelId} data-anker="tagesbericht.vertretung">
++      <h3 className="tb-vertr-titel" id={titelId}>{tt(TEXTE.titel)}</h3>
++
++      {tag.funktionen.filter((f) => f.rolle === "zu_vertreten").map((f) => {
++        const u = uebergabeFuer(f.funktion_id);
++        const th = themenVon(f.funktion_id);
++        return (
++          <div key={"z:" + f.funktion_id} className="tb-vertr-block" role="note" data-rolle="zu_vertreten">
++            <p className="tb-vertr-block-titel">{tt(TEXTE.zuVertreten)}: {f.name}</p>
++            <p className="tb-vertr-text">{lauf(f.funktion_id)}{rangText(f.rang) ? ` · ${tt("Rang")} ${rangText(f.rang)}` : ""}</p>
++            {th.length ? <ul className="tb-vertr-themen" aria-label={tt("Themen der Funktion")}>{th.map((t) => <li key={t.id}>{t.titel}</li>)}</ul> : null}
++            {u ? (
++              <div className="tb-vertr-uebergabe">
++                <p className="tb-vertr-von">{tt(TEXTE.uebergabeVon)} {u.von_name || "—"}</p>
++                {u.notiz ? <p className="tb-vertr-notiz">{u.notiz}</p> : null}
++                {u.offene_punkte.length ? <ul className="tb-vertr-themen" aria-label={tt("Offene Punkte")}>{u.offene_punkte.map((p, i) => <li key={i}>{p.text}</li>)}</ul> : null}
++              </div>
++            ) : null}
++            {darfMelden ? (
++              <div className="tb-werkzeug">
++                <button type="button" className="tb-knopf" disabled={laeuft} data-aktion="kann-nicht"
++                  onClick={() => onKannNicht({ funktion_id: f.funktion_id, datum })}>{tt(TEXTE.kannNicht)}</button>
++              </div>
++            ) : null}
++          </div>
++        );
++      })}
++
++      {tag.funktionen.filter((f) => f.rolle === "abgemeldet").map((f) => (
++        <div key={"a:" + f.funktion_id} className="tb-vertr-block" role="note" data-rolle="abgemeldet">
++          <p className="tb-vertr-block-titel">{f.name}</p>
++          <p className="tb-vertr-text">{tt(TEXTE.kannNichtGemeldet)}</p>
++          {darfMelden ? (
++            <div className="tb-werkzeug">
++              <button type="button" className="tb-knopf" disabled={laeuft} data-aktion="doch"
++                onClick={() => onKannNicht({ funktion_id: f.funktion_id, datum, zurueck: true })}>{tt(TEXTE.dochVertreten)}</button>
++            </div>
++          ) : null}
++        </div>
++      ))}
++
++      {tag.funktionen.filter((f) => f.rolle === "nicht_dran").map((f) => (
++        <details key={"n:" + f.funktion_id} className="tb-vertr-nichtdran" data-rolle="nicht_dran">
++          <summary className="tb-vertr-summary">{tt(TEXTE.nichtDran)}: {f.name}</summary>
++          <p className="tb-hinweis">{rangText(f.rang) ? `${tt("Rang")} ${rangText(f.rang)} · ` : ""}{tt(TEXTE.nichtDranText)}</p>
++        </details>
++      ))}
++
++      {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.fehler || meldung.text}</p> : null}
++
++      {kommend.length ? (
++        <div className="tb-vertr-teil">
++          <p className="tb-vertr-untertitel">{tt(TEXTE.demnaechst)}</p>
++          <ul className="tb-vertr-liste">
++            {kommend.slice(0, 10).map((k) => <li key={k.datum + k.funktion_id}>{tagKurz(k.datum)} · {k.name}</li>)}
++          </ul>
++        </div>
++      ) : null}
++
++      <div className="tb-vertr-teil">
++        <p className="tb-vertr-untertitel">{tt(TEXTE.abwesenheiten)}</p>
++        {(daten.fenster || []).length ? (
++          <ul className="tb-vertr-liste">
++            {daten.fenster.map((f) => {
++              const rueck = (daten.rueckgaben || []).filter((r) => r.fenster_id === f.id);
++              return (
++                <li key={f.id} className="tb-vertr-fenster">
++                  <span>{zeitraumText(f.von, f.bis)}</span>
++                  {f.vertretung.map((v) => (
++                    <span key={v.funktion_id} className={v.ungedeckt ? "tb-vertr-luecke" : "tb-vertr-text"}>
++                      {v.name} → {v.ungedeckt ? tt(TEXTE.niemand) : `${v.traeger_name || "—"}${rangText(v.rang) ? ` (${rangText(v.rang)})` : ""}`}
++                    </span>
++                  ))}
++                  {rueck.map((r) => (
++                    <span key={r.id} className="tb-vertr-uebergabe">
++                      <span className="tb-vertr-von">{tt(TEXTE.rueckgabeVon)} {r.von_name || "—"} · {r.name}</span>
++                      <span className="tb-vertr-notiz">{r.notiz}</span>
++                    </span>
++                  ))}
++                </li>
++              );
++            })}
++          </ul>
++        ) : <p className="tb-hinweis">{tt("Keine Abwesenheit eingetragen.")}</p>}
++      </div>
++
++      {formular ? (
++        <form className="tb-vertr-form" aria-label={tt(TEXTE.abwesend)} onSubmit={(e) => { if (e && e.preventDefault) e.preventDefault(); onAbwesend(formular); }}>
++          <p className="tb-hinweis">{tt(TEXTE.ohneGrund)}</p>
++          <label className="tb-feld" htmlFor={`${basisId}-von`}>
++            <span className="tb-feld-label">{tt("Von")}</span>
++            <input id={`${basisId}-von`} className="tb-feld-text" type="date" name="von" min={heute} value={formular.von || ""}
++              onChange={(e) => onFormular({ ...formular, von: e.target.value })} />
++          </label>
++          {formular.endeOffen ? null : (
++            <label className="tb-feld" htmlFor={`${basisId}-bis`}>
++              <span className="tb-feld-label">{tt("Bis")}</span>
++              <input id={`${basisId}-bis`} className="tb-feld-text" type="date" name="bis" min={formular.von || heute} value={formular.bis || ""}
++                onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
++            </label>
++          )}
++          <label className="tb-vertr-check">
++            <input type="checkbox" name="ende_offen" checked={!!formular.endeOffen} onChange={(e) => onFormular({ ...formular, endeOffen: !!e.target.checked })} />
++            <span>{tt("Ende offen")}</span>
++          </label>
++          <div className="tb-werkzeug">
++            <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.von}>{tt("Eintragen")}</button>
++            <button type="button" className="tb-knopf" onClick={() => onFormular(null)}>{tt("Abbrechen")}</button>
++          </div>
++        </form>
++      ) : (
++        <div className="tb-werkzeug">
++          <button type="button" className="tb-knopf" data-aktion="abwesend"
++            onClick={() => onFormular({ von: heute, bis: heute, endeOffen: false })}>{tt(TEXTE.abwesend)}</button>
++        </div>
++      )}
++    </section>
++  );
++}
++
++/** Le conteneur : lit par l'adaptateur (vertretungQuelle), écrit par ses gestes. */
++export default function MeineVertretung({ datum, heute, themen = [] }) {
++  const basisId = useId();
++  const { von, bis } = meineZeitraum(datum, heute);
++  const { daten, laedt, fehler } = useMeineVertretung(von, bis);
++  const { fensterSchreiben, kannNicht, laeuft } = useVertretungSchreiben();
++  const [formular, setFormular] = useState(null);
++  const [meldung, setMeldung] = useState(null);
++
++  const onAbwesend = async (f) => {
++    const r = await fensterSchreiben({ fenster: { von: f.von, bis: f.endeOffen ? null : (f.bis || f.von) }, version: null });
++    if (r && r.fehler) { setMeldung({ fehler: r.fehler }); return; }
++    setFormular(null);
++    setMeldung({ text: tt("Abwesenheit eingetragen.") });
++  };
++  const onKannNicht = async (args) => {
++    const r = await kannNicht(args);
++    setMeldung(r && r.fehler ? { fehler: r.fehler } : { text: args.zurueck ? tt("Du vertrittst wieder.") : tt("Gemeldet.") });
++  };
++
++  return (
++    <MeineVertretungAnsicht daten={daten} laedt={laedt} fehler={fehler} datum={datum} heute={heute} themen={themen}
++      formular={formular} onFormular={setFormular} onAbwesend={onAbwesend} onKannNicht={onKannNicht}
++      laeuft={laeuft} meldung={meldung} basisId={basisId} />
++  );
++}
+diff --git a/src/modules/tagesbericht/components/TagesberichteTeam.jsx b/src/modules/tagesbericht/components/TagesberichteTeam.jsx
+index d881a2ebc6..6eeac89ba5 100644
+--- a/src/modules/tagesbericht/components/TagesberichteTeam.jsx
++++ b/src/modules/tagesbericht/components/TagesberichteTeam.jsx
+@@ -34,6 +34,9 @@ import TeamKalender from "./TeamKalender.jsx";
+ import PersonLeser from "./PersonLeser.jsx";
+ import ErfassungsStand from "./ErfassungsStand.jsx";
+ import LernVorschlaege from "./LernVorschlaege.jsx";
++// D3 · l'onglet « Vertretung » (Vertretungsplan), SEULEMENT sous la clé tagesbericht:vertretung
++import Vertretungsplan from "./Vertretungsplan.jsx";
++import { tagesberichtVertretungAn } from "../schalter.js";
+ 
+ const REITER = Object.freeze([
+   { key: "cockpit", label: "Cockpit" },
+@@ -65,6 +68,11 @@ const REITER_MIT_STAND_LERNEN = Object.freeze([...REITER_MIT_STAND, LERNEN_REITE
+ const TB_BEREICHE_MIT_LERNEN = Object.freeze([...TB_BEREICHE, LERNEN_BEREICH]);
+ const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LERNEN_BEREICH]);
+ const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
++// D3 : l'onglet « Vertretung » s'ajoute EN DERNIER sous read_from["tagesbericht:vertretung"] = "an".
++//  Clé AUS : les listes d'hier, LES MÊMES objets (REITER / REITER_MIT_STAND, TB_BEREICHE / TB_BEREICHE_MIT_STAND).
++const VERTRETUNG_REITER = Object.freeze({ key: "vertretung", label: "Vertretung" });
++const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel: "Vertretung", unter: "Wer welche Funktion an welchem Tag trägt.", segs: ["vertretung"] });
++const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
+ const PERIODEN = Object.freeze([
+   { key: "jahr", label: "Jahr" },
+   { key: "monat", label: "Monat" },
+@@ -130,8 +138,11 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
+   const heute = heuteVorgabe || heuteIso();
+   const mitStand = erinnerungAn();
+   const mitLernen = lernenAn();
+-  const reiterListe = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
+-  const bereiche = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
++  const reiterOhneD3 = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
++  const bereicheOhneD3 = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
++  const mitVertretung = vertretungAn();
++  const reiterListe = mitVertretung ? [...reiterOhneD3, VERTRETUNG_REITER] : reiterOhneD3;
++  const bereiche = mitVertretung ? [...bereicheOhneD3, VERTRETUNG_BEREICH] : bereicheOhneD3;
+   const [gewaehlt, setReiter] = useState(start);
+   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
+   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
+@@ -189,7 +200,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
+         </div>
+       )}
+ 
+-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && !liestPerson && (
++      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && !liestPerson && (
+         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
+           {PERIODEN.map((x) => (
+             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
+@@ -218,6 +229,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
+         {reiter === "stamm" && <StammEditor namen={namen} />}
+         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
+         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
++        {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
+       </div>
+     </div>
+   );
+diff --git a/src/modules/tagesbericht/components/Vertretungsplan.jsx b/src/modules/tagesbericht/components/Vertretungsplan.jsx
+new file mode 100644
+index 0000000000..5b80e7feb5
+--- /dev/null
++++ b/src/modules/tagesbericht/components/Vertretungsplan.jsx
+@@ -0,0 +1,171 @@
++// ============================================================
++//  TAGESBERICHT · D3 — « VERTRETUNGSPLAN » de la Geschäftsführung (concept v7 §4 D ; T3 §3 ; T1 « Heute vertreten »).
++//  Onglet « Vertretung » de « Tagesberichte · Team », SEULEMENT sous la clé tagesbericht:vertretung.
++//  Lecture leitung (sonder.vollzugriff, par tagesbericht_konto au serveur — aucun droit neuf) :
++//    · les alertes : « ungedeckt » (rouge), fonction sans titulaire actif, absence sans fin ;
++//    · la matrice Funktion × Werktag (deux semaines) : gehalten (le ou les titulaires), vertreten durch X (rang),
++//      UNGEDECKT en alerte ; « geteilt » pour une fonction à deux titulaires ;
++//    · la charge : par personne et par jour, le NOMBRE de fonctions portées (≥ 3 en ambre) — jamais une note ;
++//    · les absences de la période (von, bis, posée par la personne ou par la Leitung) ;
++//    · « Heute vertreten » : la Leitung pose une fenêtre SANS MOTIF pour une personne (l'appel du matin).
++//  Jamais un statut du jour, jamais un motif. JosanWahl pour le choix de la personne (jamais <select> natif).
++//  Classes tb-vertr-* (§18), tb-matrix*, tb-kachel*, tb-navi* de la Stufe A.
++// ============================================================
++/* eslint-disable react-refresh/only-export-components -- la période de deux semaines est exportée pour le banc d3-vertretung */
++import { useState } from "react";
++import { tt } from "../../../i18n.js";
++import { berlinTagPlus } from "../../../lib/dates.js";
++import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
++import { tagKurz, nameVon } from "../erinnerung.js";
++import { useVertretungsplan, useVertretungSchreiben } from "../vertretungHooks.js";
++import { zeitraumText } from "./MeineVertretung.jsx";
++
++/** Le lundi de la semaine de `datum` et deux semaines (lundi → vendredi de la semaine suivante). */
++export function planZeitraum(datum) {
++  const wt = (new Date(datum + "T12:00:00Z").getUTCDay() + 6) % 7;
++  const von = berlinTagPlus(datum, -wt);
++  return { von, bis: berlinTagPlus(von, 11) };
++}
++const vorname = (s) => String(s || "").split(/\s+/)[0] || "—";
++export const LAST_HOCH = 3;
++
++/** La vue pure (bancs : appelée directement). `namen` = { profil_id: nom } (liste des comptes, comme le reste de l'équipe). */
++export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, namen = {}, heute, onWoche = () => {}, onHeute = () => {},
++  formular = { profil_id: "", von: "", bis: "" }, onFormular = () => {}, onEintragen = () => {}, laeuft = false, meldung = null, basisId = "vplan" }) {
++  if (fehler && fehler.nichtAngeschlossen) return <p className="tb-hinweis" role="status">{tt("Der Vertretungsplan ist noch nicht angeschlossen.")}</p>;
++  if (fehler) return <p className="tb-fehler" role="alert">{fehler.fehler}</p>;
++  if (laedt || !daten) return <p className="tb-hinweis" role="status">{tt("Vertretungsplan wird geladen …")}</p>;
++
++  const name = (p) => nameVon(p, namen);
++  const ungedeckt = daten.hinweise.filter((h) => h.art === "ungedeckt");
++  const vertretenZahl = daten.funktionen.reduce((n, f) => n + f.zellen.filter((z) => z.art === "vertreten" && z.datum >= heute).length, 0);
++  const ohneEnde = daten.hinweise.filter((h) => h.art === "ohne_ende");
++  const personen = daten.last.map((p) => ({ profil_id: p.profil_id, name: name(p) }));
++
++  const zelle = (z) => {
++    if (z.art === "ungedeckt") return { klasse: "tb-vertr-zelle--ungedeckt", text: tt("ungedeckt") };
++    if (z.art === "vertreten") {
++      const t = z.traeger[0] || {};
++      return { klasse: "tb-vertr-zelle--vertreten", text: `↪ ${vorname(name(t))}${Number.isInteger(t.rang) ? ` (${t.rang}.)` : ""}` };
++    }
++    return { klasse: "tb-vertr-zelle--gehalten", text: z.traeger.map((t) => vorname(name(t))).join(" · ") };
++  };
++
++  return (
++    <section className="tb-vertr-plan" aria-labelledby={`${basisId}-titel`} data-anker="tagesbericht.vertretungsplan">
++      <h3 className="tb-vertr-titel" id={`${basisId}-titel`}>{tt("Vertretungsplan")}</h3>
++      <nav className="tb-navi" aria-label={tt("Zeitraum")}>
++        <button type="button" className="tb-navi-pfeil" aria-label={tt("Zurück")} data-schritt="-1" onClick={() => onWoche(-1)}>‹</button>
++        <strong aria-live="polite">{tagKurz(daten.von)} – {tagKurz(daten.bis)}</strong>
++        <button type="button" className="tb-navi-pfeil" aria-label={tt("Weiter")} data-schritt="1" onClick={() => onWoche(1)}>›</button>
++        <button type="button" className="tb-navi-heute" onClick={onHeute}>{tt("Heute")}</button>
++      </nav>
++
++      <div className="tb-kachel-reihe">
++        <div className={"tb-kachel" + (ungedeckt.length ? " tb-vertr-alarm" : "")}><span className="tb-kachel-wert">{ungedeckt.length}</span><span className="tb-kachel-label">{tt("Tage ungedeckt (ab heute)")}</span></div>
++        <div className="tb-kachel"><span className="tb-kachel-wert">{vertretenZahl}</span><span className="tb-kachel-label">{tt("Tage in Vertretung (ab heute)")}</span></div>
++        <div className="tb-kachel"><span className="tb-kachel-wert">{ohneEnde.length}</span><span className="tb-kachel-label">{tt("Abwesenheiten ohne Ende")}</span></div>
++      </div>
++
++      {daten.hinweise.length ? (
++        <ul className="tb-vertr-hinweise" aria-label={tt("Hinweise")}>
++          {daten.hinweise.map((h, i) => (
++            <li key={i} className={"tb-vertr-hinweis" + (h.art === "ungedeckt" ? " tb-vertr-hinweis--alarm" : "")} data-art={h.art}>
++              {h.art === "ungedeckt" ? `${h.name} · ${tagKurz(h.datum)}: ${tt("ungedeckt — niemand vertritt")}`
++                : h.art === "ohne_inhaber" ? `${h.name}: ${tt("keine aktive Inhaberin, kein aktiver Inhaber")}`
++                  : `${name(h)}: ${tt("abwesend seit")} ${tagKurz(h.datum)}, ${tt("Ende offen — bitte ein Ende eintragen")}`}
++            </li>
++          ))}
++        </ul>
++      ) : <p className="tb-hinweis">{tt("Jede Funktion ist in diesem Zeitraum gedeckt.")}</p>}
++
++      <div className="tb-matrix" role="region" aria-label={tt("Funktionen und Tage")} tabIndex={0}>
++        <table>
++          <thead><tr className="tb-matrix-kopf"><th scope="col">{tt("Funktion")}</th>{daten.tage.map((d) => <th key={d} scope="col">{tagKurz(d)}</th>)}</tr></thead>
++          <tbody>
++            {daten.funktionen.map((f) => (
++              <tr key={f.funktion_id} className="tb-matrix-zeile">
++                <th scope="row">{f.name}{f.geteilt ? <span className="tb-hinweis"> · {tt("geteilt")}</span> : null}</th>
++                {f.zellen.map((z) => { const c = zelle(z); return <td key={z.datum} className={"tb-matrix-zelle " + c.klasse} data-art={z.art}>{c.text}</td>; })}
++              </tr>
++            ))}
++          </tbody>
++        </table>
++      </div>
++
++      <p className="tb-vertr-untertitel">{tt("Last: Funktionen je Person und Tag")}</p>
++      <div className="tb-matrix" role="region" aria-label={tt("Last je Person")} tabIndex={0}>
++        <table>
++          <thead><tr className="tb-matrix-kopf"><th scope="col">{tt("Person")}</th>{daten.tage.map((d) => <th key={d} scope="col">{tagKurz(d)}</th>)}</tr></thead>
++          <tbody>
++            {daten.last.map((p) => (
++              <tr key={p.profil_id} className="tb-matrix-zeile">
++                <th scope="row">{name(p)}</th>
++                {p.je_tag.map((x) => <td key={x.datum} className={"tb-matrix-zelle tb-vertr-last" + (x.anzahl >= LAST_HOCH ? " tb-vertr-last--hoch" : "")}>{x.anzahl}</td>)}
++              </tr>
++            ))}
++          </tbody>
++        </table>
++      </div>
++
++      <p className="tb-vertr-untertitel">{tt("Abwesenheiten")}</p>
++      {daten.fenster.length ? (
++        <ul className="tb-vertr-liste">
++          {daten.fenster.map((f) => (
++            <li key={f.id} className="tb-vertr-fenster">
++              <span>{name(f)}</span>
++              <span className="tb-vertr-text">{zeitraumText(f.von, f.bis)} · {f.quelle === "leitung" ? tt("eingetragen von der Leitung") : tt("selbst eingetragen")}</span>
++            </li>
++          ))}
++        </ul>
++      ) : <p className="tb-hinweis">{tt("Keine Abwesenheit in diesem Zeitraum.")}</p>}
++
++      <form className="tb-vertr-form" aria-label={tt("Heute vertreten")} onSubmit={(e) => { if (e && e.preventDefault) e.preventDefault(); onEintragen(formular); }}>
++        <p className="tb-vertr-untertitel">{tt("Heute vertreten")}</p>
++        <p className="tb-hinweis">{tt("Ohne Grund. Die Vertretung sieht nur: Funktion zu vertreten.")}</p>
++        <label className="tb-feld" htmlFor={`${basisId}-person`}>
++          <span className="tb-feld-label">{tt("Person")}</span>
++          <JosanWahl id={`${basisId}-person`} value={formular.profil_id || ""} onChange={(e) => onFormular({ ...formular, profil_id: e.target.value })}>
++            <option value="">{tt("— Person wählen —")}</option>
++            {personen.map((p) => <option key={p.profil_id} value={p.profil_id}>{p.name}</option>)}
++          </JosanWahl>
++        </label>
++        <label className="tb-feld" htmlFor={`${basisId}-von`}>
++          <span className="tb-feld-label">{tt("Von")}</span>
++          <input id={`${basisId}-von`} className="tb-feld-text" type="date" name="von" value={formular.von || heute}
++            onChange={(e) => onFormular({ ...formular, von: e.target.value })} />
++        </label>
++        <label className="tb-feld" htmlFor={`${basisId}-bis`}>
++          <span className="tb-feld-label">{tt("Bis")}</span>
++          <input id={`${basisId}-bis`} className="tb-feld-text" type="date" name="bis" value={formular.bis || heute}
++            onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
++        </label>
++        <div className="tb-werkzeug">
++          <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.profil_id}>{tt("Heute vertreten")}</button>
++        </div>
++        {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.fehler || meldung.text}</p> : null}
++      </form>
++    </section>
++  );
++}
++
++/** Le conteneur : deux semaines à partir du lundi de la semaine choisie. */
++export default function Vertretungsplan({ heute, namen = {} }) {
++  const [anker, setAnker] = useState(heute);
++  const [formular, setFormular] = useState({ profil_id: "", von: heute, bis: heute });
++  const [meldung, setMeldung] = useState(null);
++  const { von, bis } = planZeitraum(anker);
++  const { daten, laedt, fehler } = useVertretungsplan(von, bis);
++  const { fensterSchreiben, laeuft } = useVertretungSchreiben();
++  const onEintragen = async (f) => {
++    const r = await fensterSchreiben({ fenster: { profil_id: f.profil_id, von: f.von || heute, bis: f.bis || f.von || heute }, version: null });
++    if (r && r.fehler) { setMeldung({ fehler: r.fehler }); return; }
++    setMeldung({ text: tt("Eingetragen. Die Vertretung sieht: Funktion zu vertreten.") });
++    setFormular({ profil_id: "", von: heute, bis: heute });
++  };
++  return (
++    <VertretungsplanAnsicht daten={daten} laedt={laedt} fehler={fehler} namen={namen} heute={heute}
++      onWoche={(n) => setAnker((a) => berlinTagPlus(a, 7 * n))} onHeute={() => setAnker(heute)}
++      formular={formular} onFormular={setFormular} onEintragen={onEintragen} laeuft={laeuft} meldung={meldung} />
++  );
++}
+diff --git a/src/modules/tagesbericht/vertretungDemo.js b/src/modules/tagesbericht/vertretungDemo.js
+new file mode 100644
+index 0000000000..64d3994a1f
+--- /dev/null
++++ b/src/modules/tagesbericht/vertretungDemo.js
+@@ -0,0 +1,344 @@
++// ============================================================
++//  TAGESBERICHT · D3 — LA DÉMO DE LA VERTRETUNG (contrat provisoire docs/tagesbericht/D3-VERTRAG-ENTWURF.md).
++//
++//  POURQUOI CE FICHIER. Le serveur D1 (20261125200000_tagesbericht_vertretung) et la logique D2
++//  (`traegerAm`, logic.js) s'écrivent EN PARALLÈLE (M8.ctrl). Les écrans de D3 lisent donc la démo
++//  par l'adaptateur `vertretungQuelle.js`, aux formes du contrat provisoire. Quand D2 sera là,
++//  `traegerEntwurf` ci-dessous est remplacé par `traegerAm` (une règle, une fois) ; quand D1 sera
++//  posé, l'adaptateur appelle les RPC et ce fichier ne sert plus qu'au mode démo.
++//
++//  LA RÈGLE (concept v7 §4 D, T3 §2.2) — porteur effectif d'une fonction un jour ouvré :
++//    1. le(s) titulaire(s) `haupt` en vigueur, actif(s) et présent(s) → « gehalten » ; une fonction
++//       PARTAGÉE (deux titulaires, Q6) n'est « zu vertreten » que si TOUS sont absents ;
++//    2. sinon le remplaçant de plus petit rang, en vigueur, actif, présent, qui n'a pas dit
++//       « Kann nicht vertreten » ce jour-là → « vertreten » ;
++//    3. sinon « ungedeckt ».
++//  « Absent » = une fenêtre (Vertretungsfenster, SANS MOTIF) couvre le jour, OU le statut du jour est
++//  urlaub/krank/frei (rattrapage, règle de la Stufe A). Le motif ne sort JAMAIS : les fonctions de
++//  projection ne recopient aucun statut, aucune `quelle` (sauf au plan de la leitung), aucun id de titulaire.
++//
++//  DONNÉES INVENTÉES (section D3) : les personnes et les fonctions du magasin de démo du module
++//  (Anna, Ben, Carla, David ; Disposition partagée Anna + David, Abrechnung, Verwaltung), plus :
++//    · F1 Ben, aujourd'hui et le jour ouvré suivant (posée par la leitung) → Anna vertritt l'Abrechnung,
++//      avec une Übergabe de Ben ;
++//    · F2 Carla, dans 3 à 4 jours ouvrés (posée par elle) → David vertritt la Verwaltung ;
++//    · F3 Anna, « Ich bin abwesend », le jour où Ben est déjà absent → Abrechnung UNGEDECKT ;
++//    · F4 David, à partir du 6e jour ouvré, Ende offen → le même jour la Disposition est aussi ungedeckt
++//      (Anna absente, Ben remplaçant absent) ; alerte « ohne Ende » à la GF ;
++//    · F5 Anna, passée (−12 à −11 jours ouvrés), avec la Rückgabe-Notiz de Ben.
++//  Rien n'est écrit au serveur ni sur l'appareil.
++// ============================================================
++import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
++import { feiertageLand } from "../../lib/feiertageLand.js";
++import { demoTagesbericht, DEMO_PROFILE, DEMO_KONTEN, DEMO_ICH } from "./demo.js";
++
++/** Les statuts du jour qui rendent un titulaire absent (Stufe A, STATUS_OHNE_BERICHT) — JAMAIS projetés. */
++const ABWESEND_STATUS = Object.freeze(["urlaub", "krank", "frei"]);
++const LAND = "RP";
++const DATUM_RE = /^\d{4}-\d{2}-\d{2}$/;
++/** Une fenêtre : au plus 400 jours ; rétroactive au plus 7 jours (leitung) ; la personne pose à partir d'aujourd'hui. */
++export const FENSTER_MAX_TAGE = 400;
++export const RUECKWIRKEND_TAGE = 7;
++/** Une lecture : au plus 92 jours. */
++export const LESEN_MAX_TAGE = 92;
++/** Les seules clés qu'accepte une fenêtre : aucun motif possible. */
++export const FENSTER_FELDER = Object.freeze(["id", "profil_id", "von", "bis"]);
++
++export const D3_TEXTE = Object.freeze({
++  keinRecht: "Keine Berechtigung",
++  nurEigene: "Nur die eigene Abwesenheit — für andere trägt die Leitung ein",
++  nurLeitung: "Der Vertretungsplan gehört zur Leitung",
++  datum: "Datum ungültig",
++  bisVorVon: "Bis liegt vor Von",
++  zuLang: "Höchstens 400 Tage",
++  ruckwirkend: "Rückwirkend höchstens 7 Tage",
++  abHeute: "Abwesenheit ab heute eintragen",
++  ueberschneidet: "Überschneidet sich mit einer eingetragenen Abwesenheit",
++  felder: "Eingabe ungültig — nur Von und Bis, ohne Grund",
++  version: "Ein anderes Gerät war schneller — bitte neu laden",
++  unbekannt: "Abwesenheit nicht gefunden",
++  zeitraum: "Zeitraum ungültig (höchstens 92 Tage)",
++  nichtDran: "Du vertrittst diese Funktion an diesem Tag nicht",
++  vergangen: "Nur für heute oder einen kommenden Tag",
++});
++
++class Refus extends Error { constructor(text, code) { super(text); this.code = code; } }
++const refus = (text, code) => { throw new Refus(text, code); };
++const kopie = (x) => (x == null ? x : JSON.parse(JSON.stringify(x)));
++
++const istDatum = (d) => typeof d === "string" && DATUM_RE.test(d) && new Date(d + "T00:00:00Z").toISOString().slice(0, 10) === d;
++const tageZwischen = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86_400_000);
++const wochentag = (d) => (new Date(d + "T00:00:00Z").getUTCDay() + 6) % 7;   // 0 = lundi
++const gilt = (x, d) => !!x && x.gueltig_ab <= d && (x.gueltig_bis == null || x.gueltig_bis >= d);
++const FEIER = new Map();
++const istFeiertag = (d) => {
++  const j = Number(d.slice(0, 4));
++  if (!FEIER.has(j)) FEIER.set(j, new Set(feiertageLand(j, LAND)));
++  return FEIER.get(j).has(d);
++};
++/** Un jour ouvré : lundi–vendredi, sans férié RP. */
++export const istWerktag = (d) => istDatum(d) && wochentag(d) < 5 && !istFeiertag(d);
++/** Les jours ouvrés de von à bis inclus. */
++export function werktage(von, bis) {
++  const out = [];
++  if (!istDatum(von) || !istDatum(bis) || bis < von) return out;
++  for (let d = von; d <= bis; d = berlinTagPlus(d, 1)) if (istWerktag(d)) out.push(d);
++  return out;
++}
++/** Le n-ième jour ouvré à partir de `d` (n = 0 : `d` s'il est ouvré, sinon le suivant ; n < 0 : vers le passé). */
++export function werktagPlus(d, n) {
++  let x = d;
++  if (n >= 0) {
++    while (!istWerktag(x)) x = berlinTagPlus(x, 1);
++    for (let k = 0; k < n; k += 1) { x = berlinTagPlus(x, 1); while (!istWerktag(x)) x = berlinTagPlus(x, 1); }
++    return x;
++  }
++  for (let k = 0; k < -n; k += 1) { x = berlinTagPlus(x, -1); while (!istWerktag(x)) x = berlinTagPlus(x, -1); }
++  return x;
++}
++
++/** Les rangs des remplaçants de la démo, par affectation du magasin de base (zid). */
++const RANG = Object.freeze({ "7b000000-0000-4000-8000-00000000b002": 1, "7b000000-0000-4000-8000-00000000b004": 1,
++  "7b000000-0000-4000-8000-00000000b007": 1, "7b000000-0000-4000-8000-00000000b008": 2 });
++const fid = (n) => `7b000000-0000-4000-8000-0000000d3f0${n}`;
++const uid = (n) => `7b000000-0000-4000-8000-0000000d3e0${n}`;
++
++const kontoVon = (p) => DEMO_KONTEN.find((k) => k.profil_id === p) || null;
++const nameVon = (p) => (kontoVon(p) || { name: null }).name;
++const emailVon = (p) => (kontoVon(p) || { email: null }).email;
++const aktiv = (p) => !!(kontoVon(p) || {}).aktiv;
++
++/**
++ * LA JUMELLE PROVISOIRE de `traegerAm` (D2, logic.js — M8.ctrl) : le porteur d'une fonction un jour.
++ * Rend { art: "gehalten" | "vertreten" | "ungedeckt", traeger: [{ profil_id, rang }], geteilt, ohne_inhaber }.
++ * `welt` = { zuordnungen, abwesend(profil, datum), aktiv(profil), kannNicht(funktion_id, datum, profil) }.
++ */
++export function traegerEntwurf(funktion_id, datum, welt) {
++  const zu = (welt.zuordnungen || []).filter((z) => z && z.funktion_id === funktion_id && !z.archiviert_am && gilt(z, datum));
++  const haupt = zu.filter((z) => z.art === "haupt");
++  const da = haupt.filter((z) => welt.aktiv(z.profil_id) && !welt.abwesend(z.profil_id, datum));
++  const geteilt = new Set(haupt.map((z) => z.profil_id)).size > 1;
++  const ohne_inhaber = haupt.filter((z) => welt.aktiv(z.profil_id)).length === 0;
++  if (da.length) return { art: "gehalten", traeger: [...new Set(da.map((z) => z.profil_id))].map((p) => ({ profil_id: p, rang: null })), geteilt, ohne_inhaber };
++  const vert = zu.filter((z) => z.art === "vertretung" && !haupt.some((h) => h.profil_id === z.profil_id))
++    .sort((a, b) => (a.rang ?? 1e9) - (b.rang ?? 1e9) || (a.profil_id < b.profil_id ? -1 : 1));
++  for (const v of vert) {
++    if (welt.aktiv(v.profil_id) && !welt.abwesend(v.profil_id, datum) && !welt.kannNicht(funktion_id, datum, v.profil_id)) {
++      return { art: "vertreten", traeger: [{ profil_id: v.profil_id, rang: v.rang ?? null }], geteilt, ohne_inhaber };
++    }
++  }
++  return { art: "ungedeckt", traeger: [], geteilt, ohne_inhaber };
++}
++
++function anfang(heute, roh) {
++  const P = DEMO_PROFILE;
++  const w = (n) => werktagPlus(heute, n);
++  // le dernier jour futur où Ben est déjà absent au magasin de base (absence posée d'avance) : Anna s'y absente aussi
++  const benWeg = (roh && Array.isArray(roh.tage) ? roh.tage : [])
++    .filter((t) => t.profil_id === P.ben && t.datum > heute && ABWESEND_STATUS.includes(t.status)).map((t) => t.datum).sort();
++  const annaWeg = benWeg.length ? benWeg[benWeg.length - 1] : w(9);
++  const fenster = [
++    { id: fid(1), profil_id: P.ben, von: w(0), bis: w(1), quelle: "leitung", version: 1, archiviert_am: null },
++    { id: fid(2), profil_id: P.carla, von: w(3), bis: w(4), quelle: "selbst", version: 1, archiviert_am: null },
++    { id: fid(3), profil_id: P.anna, von: annaWeg, bis: annaWeg, quelle: "selbst", version: 1, archiviert_am: null },
++    { id: fid(4), profil_id: P.david, von: w(6), bis: null, quelle: "leitung", version: 1, archiviert_am: null },
++    { id: fid(5), profil_id: P.anna, von: w(-12), bis: w(-11), quelle: "selbst", version: 1, archiviert_am: null },
++  ];
++  const uebergaben = [
++    { id: uid(1), funktion_id: "abrechnung", fenster_id: fid(1), von_profil: P.ben, ab: w(0), bis: w(1),
++      notiz: "Demo: Bitte die Nachweise der Kolonne 2 bis Mittag prüfen. Die Sammelrechnung Projekt Nord liegt im Ordner.",
++      offene_punkte: [{ text: "Demo: Rückfrage Lieferant Süd beantworten" }, { text: "Demo: Mahnlauf nicht vor Donnerstag starten" }],
++      rueckgabe_notiz: null, rueckgabe_am: null, rueckgabe_von: null },
++    { id: uid(2), funktion_id: "disposition", fenster_id: fid(5), von_profil: P.anna, ab: w(-12), bis: w(-11),
++      notiz: "Demo: Wochenplan steht, Kolonne 3 braucht ab Mittwoch den Transporter.", offene_punkte: [],
++      rueckgabe_notiz: "Demo: Zwei Rückfragen von Baustelle Nord sind noch offen, der Rest ist erledigt.",
++      rueckgabe_am: `${w(-10)}T07:30:00.000Z`, rueckgabe_von: P.ben },
++  ];
++  // David sagt für den zweiten Tag von Carlas Abwesenheit « Kann nicht vertreten » (ohne Grund).
++  const kannNicht = [{ funktion_id: "verwaltung", datum: w(4), profil_id: P.david }];
++  return { fenster, uebergaben, kannNicht };
++}
++
++/**
++ * Le magasin D3 de démo. Il lit le magasin du module (`basis`, demo.js : affectations, statuts du jour)
++ * et y ajoute fenêtres, rangs, Übergaben, « Kann nicht ». `ich` = la personne connectée.
++ */
++export function vertretungDemoErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, basis = () => demoTagesbericht() } = {}) {
++  const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
++  const d3 = anfang(heuteJetzt(), (() => { try { return basis()._stand(); } catch { return null; } })());
++  const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return { fehler: e.message, code: e.code }; throw e; } };
++
++  /** Le monde de la règle, lu à chaque appel (le magasin de base peut avoir changé). */
++  function welt() {
++    const roh = basis()._stand();
++    const funktionAktiv = new Set(roh.funktionen.filter((f) => !f.archiviert_am).map((f) => f.id));
++    const zuordnungen = roh.zuordnungen.filter((z) => funktionAktiv.has(z.funktion_id)).map((z) => ({ ...z, rang: z.art === "vertretung" ? (RANG[z.id] ?? null) : null }));
++    const status = new Map(roh.tage.map((t) => [`${t.profil_id}|${t.datum}`, t.status]));
++    const fensterAn = (p, d) => d3.fenster.some((f) => !f.archiviert_am && f.profil_id === p && f.von <= d && (f.bis == null || f.bis >= d));
++    return {
++      roh, zuordnungen,
++      funktionen: roh.funktionen.filter((f) => !f.archiviert_am).sort((a, b) => a.position - b.position),
++      abwesend: (p, d) => fensterAn(p, d) || ABWESEND_STATUS.includes(status.get(`${p}|${d}`)),
++      aktiv,
++      kannNicht: (f, d, p) => d3.kannNicht.some((k) => k.funktion_id === f && k.datum === d && k.profil_id === p),
++    };
++  }
++  const funktionName = (W, id) => (W.funktionen.find((f) => f.id === id) || { name: "" }).name;
++  const zeitraum = (von, bis) => {
++    if (!istDatum(von) || !istDatum(bis) || bis < von || tageZwischen(von, bis) > LESEN_MAX_TAGE) refus(D3_TEXTE.zeitraum, "22023");
++  };
++
++  // ---- « Meine Vertretung » : ce que LA PERSONNE reçoit (jamais un statut, une quelle, un id de titulaire) ----
++  function meineLesen({ von, bis } = {}) {
++    zeitraum(von, bis);
++    const W = welt();
++    const h = heuteJetzt();
++    const meineVert = W.zuordnungen.filter((z) => z.profil_id === ich && z.art === "vertretung" && !z.archiviert_am);
++    const tage = [];
++    for (const d of werktage(von, bis)) {
++      if (W.abwesend(ich, d)) continue;   // abwesend soi-même : on ne m'appelle pas, rien à montrer
++      const funktionen = [];
++      for (const z of meineVert.filter((x) => gilt(x, d))) {
++        if (W.zuordnungen.some((x) => x.profil_id === ich && x.funktion_id === z.funktion_id && x.art === "haupt" && gilt(x, d))) continue;
++        const t = traegerEntwurf(z.funktion_id, d, W);
++        const rolle = W.kannNicht(z.funktion_id, d, ich) ? "abgemeldet"
++          : t.art === "vertreten" && t.traeger[0].profil_id === ich ? "zu_vertreten" : "nicht_dran";
++        funktionen.push({ funktion_id: z.funktion_id, name: funktionName(W, z.funktion_id), rolle, rang: z.rang });
++      }
++      if (funktionen.length) tage.push({ datum: d, funktionen });
++    }
++    // mes fenêtres : qui porte mes fonctions (au premier jour ouvré à venir de la fenêtre)
++    const fenster = d3.fenster.filter((f) => !f.archiviert_am && f.profil_id === ich && (f.bis == null || f.bis >= berlinTagPlus(h, -30)))
++      .sort((a, b) => (a.von < b.von ? -1 : 1))
++      .map((f) => {
++        const kandidat = f.von >= h ? f.von : (f.bis == null || f.bis >= h ? h : f.von);
++        const d0 = werktagPlus(kandidat, 0);
++        const meine = W.zuordnungen.filter((z) => z.profil_id === ich && z.art === "haupt" && gilt(z, d0));
++        return {
++          id: f.id, von: f.von, bis: f.bis, version: f.version,
++          vertretung: meine.map((z) => {
++            const t = traegerEntwurf(z.funktion_id, d0, W);
++            const wer = t.traeger[0] || null;
++            return { funktion_id: z.funktion_id, name: funktionName(W, z.funktion_id), traeger_name: wer ? nameVon(wer.profil_id) : null,
++              rang: wer ? wer.rang : null, ungedeckt: t.art === "ungedeckt" };
++          }),
++        };
++      });
++    // Übergaben à moi : je suis le porteur effectif au premier jour (≥ aujourd'hui) de la période
++    const uebergaben = d3.uebergaben.filter((u) => u.bis >= h && u.von_profil !== ich).filter((u) => {
++      const d0 = werktagPlus(u.ab >= h ? u.ab : h, 0);
++      const t = traegerEntwurf(u.funktion_id, d0, W);
++      return t.art === "vertreten" && t.traeger[0].profil_id === ich;
++    }).map((u) => ({ id: u.id, funktion_id: u.funktion_id, name: funktionName(W, u.funktion_id), ab: u.ab, bis: u.bis,
++      von_name: nameVon(u.von_profil), notiz: u.notiz, offene_punkte: u.offene_punkte.map((p) => ({ text: p.text })) }));
++    // au retour, le titulaire lit SEULEMENT l'Übergabe et la Rückgabe-Notiz (décision TB.2, délégation)
++    const rueckgaben = d3.uebergaben.filter((u) => u.von_profil === ich && u.rueckgabe_notiz)
++      .map((u) => ({ id: u.id, funktion_id: u.funktion_id, name: funktionName(W, u.funktion_id), fenster_id: u.fenster_id,
++        von_name: nameVon(u.rueckgabe_von), notiz: u.rueckgabe_notiz, am: u.rueckgabe_am }));
++    return { von, bis, heute: h, tage, fenster, uebergaben, rueckgaben };
++  }
++
++  // ---- le Vertretungsplan de la leitung ----
++  function planLesen({ von, bis } = {}) {
++    if (!leitung) refus(D3_TEXTE.nurLeitung, "42501");
++    zeitraum(von, bis);
++    const W = welt();
++    const h = heuteJetzt();
++    const tage = werktage(von, bis);
++    const personen = DEMO_KONTEN.filter((k) => k.aktiv).map((k) => k.profil_id);
++    const last = new Map(personen.map((p) => [p, new Map(tage.map((d) => [d, 0]))]));
++    const hinweise = [];
++    const funktionen = W.funktionen.map((f) => {
++      let geteilt = false;
++      const zellen = tage.map((d) => {
++        const t = traegerEntwurf(f.id, d, W);
++        geteilt = geteilt || t.geteilt;
++        for (const x of t.traeger) if (last.has(x.profil_id)) last.get(x.profil_id).set(d, last.get(x.profil_id).get(d) + 1);
++        if (t.art === "ungedeckt" && d >= h) hinweise.push({ art: "ungedeckt", funktion_id: f.id, name: f.name, datum: d });
++        if (t.ohne_inhaber && d >= h && !hinweise.some((x) => x.art === "ohne_inhaber" && x.funktion_id === f.id)) hinweise.push({ art: "ohne_inhaber", funktion_id: f.id, name: f.name, datum: d });
++        return { datum: d, art: t.art, traeger: t.traeger.map((x) => ({ profil_id: x.profil_id, email: emailVon(x.profil_id), rang: x.rang })) };
++      });
++      return { funktion_id: f.id, name: f.name, geteilt, zellen };
++    });
++    const fenster = d3.fenster.filter((f) => !f.archiviert_am && (f.bis == null || f.bis >= von) && f.von <= bis)
++      .sort((a, b) => (a.von < b.von ? -1 : a.von > b.von ? 1 : a.id < b.id ? -1 : 1))
++      .map((f) => ({ id: f.id, profil_id: f.profil_id, email: emailVon(f.profil_id), von: f.von, bis: f.bis, quelle: f.quelle, version: f.version }));
++    for (const f of d3.fenster.filter((x) => !x.archiviert_am && x.bis == null)) {
++      hinweise.push({ art: "ohne_ende", profil_id: f.profil_id, email: emailVon(f.profil_id), datum: f.von });
++    }
++    return {
++      von, bis, heute: h, tage, funktionen, fenster, hinweise,
++      last: personen.map((p) => {
++        const je = tage.map((d) => ({ datum: d, anzahl: last.get(p).get(d) }));
++        return { profil_id: p, email: emailVon(p), je_tag: je, max: je.reduce((m, x) => Math.max(m, x.anzahl), 0) };
++      }),
++    };
++  }
++
++  // ---- poser / changer une fenêtre (soi ; la leitung pour tous) ----
++  function fensterSchreiben({ fenster: f, version = null } = {}) {
++    if (!f || typeof f !== "object" || Array.isArray(f)) refus(D3_TEXTE.felder, "22023");
++    if (Object.keys(f).some((k) => !FENSTER_FELDER.includes(k))) refus(D3_TEXTE.felder, "22023");
++    const h = heuteJetzt();
++    const wer = f.profil_id || ich;
++    if (wer !== ich && !leitung) refus(D3_TEXTE.nurEigene, "42501");
++    if (!DEMO_KONTEN.some((k) => k.profil_id === wer && k.aktiv)) refus(D3_TEXTE.keinRecht, "42501");
++    const von = f.von, bis = f.bis == null || f.bis === "" ? null : f.bis;
++    if (!istDatum(von) || (bis != null && !istDatum(bis))) refus(D3_TEXTE.datum, "22023");
++    if (bis != null && bis < von) refus(D3_TEXTE.bisVorVon, "22023");
++    if (bis != null && tageZwischen(von, bis) > FENSTER_MAX_TAGE) refus(D3_TEXTE.zuLang, "22023");
++    const alt = f.id ? d3.fenster.find((x) => x.id === f.id && !x.archiviert_am) : null;
++    if (f.id && !alt) refus(D3_TEXTE.unbekannt, "22023");
++    if (alt && alt.profil_id !== wer) refus(D3_TEXTE.keinRecht, "42501");
++    if (alt && version !== alt.version) refus(D3_TEXTE.version, "40001");
++    // un début déjà passé et inchangé reste (on raccourcit une fenêtre en cours) ; un début neuf : règles de pose
++    if (!alt || alt.von !== von) {
++      if (leitung && wer !== ich ? von < berlinTagPlus(h, -RUECKWIRKEND_TAGE) : von < h) refus(leitung && wer !== ich ? D3_TEXTE.ruckwirkend : D3_TEXTE.abHeute, "22023");
++    }
++    const schneidet = d3.fenster.some((x) => !x.archiviert_am && x.profil_id === wer && x.id !== (alt && alt.id)
++      && x.von <= (bis ?? "9999-12-31") && (x.bis == null || x.bis >= von));
++    if (schneidet) refus(D3_TEXTE.ueberschneidet, "22023");
++    if (alt) { alt.von = von; alt.bis = bis; alt.version += 1; return { id: alt.id, version: alt.version }; }
++    const neu = { id: `7b000000-0000-4000-8000-0000000d3f${String(10 + d3.fenster.length).padStart(2, "0")}`, profil_id: wer, von, bis,
++      quelle: wer === ich ? "selbst" : "leitung", version: 1, archiviert_am: null };
++    d3.fenster.push(neu);
++    return { id: neu.id, version: 1 };
++  }
++
++  // ---- « Kann nicht vertreten » (sans motif), et le retour « Doch vertreten » ----
++  function kannNicht({ funktion_id, datum, zurueck = false } = {}) {
++    const h = heuteJetzt();
++    if (!istDatum(datum)) refus(D3_TEXTE.datum, "22023");
++    if (datum < h || tageZwischen(h, datum) > 90) refus(D3_TEXTE.vergangen, "22023");
++    const W = welt();
++    const ist = W.kannNicht(funktion_id, datum, ich);
++    if (zurueck) {
++      if (ist) d3.kannNicht = d3.kannNicht.filter((k) => !(k.funktion_id === funktion_id && k.datum === datum && k.profil_id === ich));
++      return { ok: true };
++    }
++    if (ist) return { ok: true };
++    const t = traegerEntwurf(funktion_id, datum, W);
++    if (!(t.art === "vertreten" && t.traeger[0].profil_id === ich)) refus(D3_TEXTE.nichtDran, "22023");
++    d3.kannNicht.push({ funktion_id, datum, profil_id: ich });
++    return { ok: true };
++  }
++
++  return Object.freeze({
++    ich,
++    meineLesen: (a) => tor(() => meineLesen(a)),
++    planLesen: (a) => tor(() => planLesen(a)),
++    fensterSchreiben: (a) => tor(() => fensterSchreiben(a)),
++    kannNicht: (a) => tor(() => kannNicht(a)),
++    /** Bancs : l'état brut D3 (copie). */
++    _stand: () => kopie(d3),
++  });
++}
++
++let speicher = null;
++/** Le magasin D3 de démo de l'onglet (créé au premier appel). */
++export function demoVertretung() {
++  if (!speicher) speicher = vertretungDemoErstellen();
++  return speicher;
++}
++/** Bancs : repartir du magasin d'origine. */
++export function _vertretungDemoZuruecksetzen() { speicher = null; }
+diff --git a/src/modules/tagesbericht/vertretungHooks.js b/src/modules/tagesbericht/vertretungHooks.js
+new file mode 100644
+index 0000000000..1697bd38e9
+--- /dev/null
++++ b/src/modules/tagesbericht/vertretungHooks.js
+@@ -0,0 +1,51 @@
++// ============================================================
++//  TAGESBERICHT · D3 — LES HOOKS DE LA VERTRETUNG (TanStack Query, client de l'app nommé, comme hooks.js).
++//  Fichier propre à D3 (hooks.js reste celui de la Stufe A) : les écrans montent ces hooks SEULEMENT
++//  sous la clé tagesbericht:vertretung. Rien n'est jamais relu ni appelé clé AUS.
++//    useMeineVertretung(von, bis) → { daten, laedt, fehler }
++//    useVertretungsplan(von, bis) → { daten, laedt, fehler }
++//    useVertretungSchreiben()     → { fensterSchreiben(args), kannNicht(args), laeuft }  — ne lèvent jamais
++//  Une écriture acceptée (ou un 40001) relit tout ["tagesbericht", "vertretung"].
++// ============================================================
++import { useCallback } from "react";
++import { useMutation, useQuery } from "@tanstack/react-query";
++import { queryClient } from "../../data/queryClient.js";
++import { vertretungQuelle, istVertretungFehler } from "./vertretungQuelle.js";
++
++export const VERTRETUNG_SCHLUESSEL = Object.freeze(["tagesbericht", "vertretung"]);
++export const meineSchluessel = (von, bis) => ["tagesbericht", "vertretung", "meine", von || "", bis || ""];
++export const planSchluessel = (von, bis) => ["tagesbericht", "vertretung", "plan", von || "", bis || ""];
++
++function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, nichtAngeschlossen: !!r.nichtAngeschlossen }); }
++const lesen = (fn) => async () => { const r = await fn(); if (istVertretungFehler(r)) throw alsFehler(r); return r; };
++const fehlerVon = (e) => (e ? { fehler: e.fehler || e.message || "Vertretung konnte nicht geladen werden.", code: e.code ?? null, ...(e.nichtAngeschlossen ? { nichtAngeschlossen: true } : {}) } : null);
++const ergebnis = (q) => ({ daten: q.data || null, laedt: q.isLoading, fehler: fehlerVon(q.error) });
++
++export function useMeineVertretung(von, bis) {
++  return ergebnis(useQuery({
++    queryKey: meineSchluessel(von, bis),
++    queryFn: lesen(() => vertretungQuelle.meineLesen({ von, bis })),
++    enabled: !!von && !!bis, retry: false,
++  }, queryClient));
++}
++
++export function useVertretungsplan(von, bis) {
++  return ergebnis(useQuery({
++    queryKey: planSchluessel(von, bis),
++    queryFn: lesen(() => vertretungQuelle.planLesen({ von, bis })),
++    enabled: !!von && !!bis, retry: false,
++  }, queryClient));
++}
++
++const neuLesen = () => queryClient.invalidateQueries({ queryKey: VERTRETUNG_SCHLUESSEL }).then(() => {}, (e) => console.warn("[tagesbericht] Vertretung", e));
++
++export function useVertretungSchreiben() {
++  const m = useMutation({
++    mutationFn: ({ art, args }) => (art === "fenster" ? vertretungQuelle.fensterSchreiben(args) : vertretungQuelle.kannNicht(args)),
++    onSuccess: (r) => { if (!istVertretungFehler(r) || r.code === "40001") neuLesen(); },
++  }, queryClient);
++  const { mutateAsync } = m;
++  const fensterSchreiben = useCallback((args) => mutateAsync({ art: "fenster", args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
++  const kannNicht = useCallback((args) => mutateAsync({ art: "kannNicht", args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
++  return { fensterSchreiben, kannNicht, laeuft: m.isPending };
++}
+diff --git a/src/modules/tagesbericht/vertretungQuelle.js b/src/modules/tagesbericht/vertretungQuelle.js
+new file mode 100644
+index 0000000000..86a720dd63
+--- /dev/null
++++ b/src/modules/tagesbericht/vertretungQuelle.js
+@@ -0,0 +1,128 @@
++// ============================================================
++//  TAGESBERICHT · D3 — L'ADAPTATEUR DE LA VERTRETUNG (contrat provisoire docs/tagesbericht/D3-VERTRAG-ENTWURF.md).
++//
++//  Les écrans de D3 (« Meine Vertretung », « Vertretungsplan ») ne lisent la Vertretung QUE par ici.
++//  AUJOURD'HUI : la démo (vertretungDemo.js) répond, aux formes du contrat provisoire. Hors démo, AUCUNE
++//  RPC n'est appelée (le serveur D1, 20261125200000_tagesbericht_vertretung, n'est pas posé) : chaque
++//  méthode rend `{ fehler, code: null, nichtAngeschlossen: true }` et les écrans se taisent.
++//  BRANCHEMENT (M8.ctrl, après D1/D2 et VERTRAG-STUFE-A.md §D) : remplir `VERTRETUNG_RPC` avec les noms
++//  EN LITTÉRAL et appeler `supabase.rpc(...)` dans `serverRufen` — les projections ci-dessous restent.
++//
++//  NON-FUITE (T3 §2.6, concept v7 §4 D) — défense en profondeur côté client : quoi que rende la source
++//  (démo ou serveur), la vue d'une personne passe par `meineProjizieren`, une LISTE BLANCHE de clés.
++//  Un statut (krank, urlaub…), une `quelle` de fenêtre, un id de titulaire, une date de pose ne passent
++//  pas, même si la source les mettait par erreur. Le plan de la leitung passe par `planProjizieren`
++//  (la `quelle` y est permise : la leitung la voit, T3 §3 ; jamais un statut).
++//  PAIE : aucun lien (aucun import de lohn/, abwesenheit/, zeitbefund/).
++// ============================================================
++import { demoAktiv } from "./repository.js";
++import { demoVertretung } from "./vertretungDemo.js";
++
++/** Les RPC du serveur D1, à remplir AU BRANCHEMENT (null = pas encore posées : rien n'est appelé). */
++export const VERTRETUNG_RPC = Object.freeze({ meine: null, plan: null, fenster: null, kannNicht: null });
++export const NICHT_ANGESCHLOSSEN = "Die Vertretung ist noch nicht angeschlossen.";
++export const ROLLEN = Object.freeze(["zu_vertreten", "nicht_dran", "abgemeldet"]);
++export const ZELL_ARTEN = Object.freeze(["gehalten", "vertreten", "ungedeckt"]);
++export const HINWEIS_ARTEN = Object.freeze(["ungedeckt", "ohne_inhaber", "ohne_ende"]);
++export const QUELLEN = Object.freeze(["selbst", "leitung"]);
++
++const istFehlerWert = (r) => !!r && typeof r === "object" && !Array.isArray(r) && typeof r.fehler === "string";
++const DATUM_RE = /^\d{4}-\d{2}-\d{2}$/;
++const datum = (x) => (typeof x === "string" && DATUM_RE.test(x) ? x : null);
++const text = (x) => (typeof x === "string" ? x : null);
++const ganz = (x) => (Number.isInteger(x) ? x : null);
++const liste = (x) => (Array.isArray(x) ? x : []);
++const aus = (x, erlaubt) => (erlaubt.includes(x) ? x : null);
++
++/** La vue d'UNE personne (« Meine Vertretung ») : liste blanche, rien d'autre ne passe. */
++export function meineProjizieren(r) {
++  if (!r || typeof r !== "object") return null;
++  return {
++    von: datum(r.von), bis: datum(r.bis), heute: datum(r.heute),
++    tage: liste(r.tage).filter((t) => t && datum(t.datum)).map((t) => ({
++      datum: t.datum,
++      funktionen: liste(t.funktionen).filter((f) => f && aus(f.rolle, ROLLEN)).map((f) => ({
++        funktion_id: text(f.funktion_id), name: text(f.name), rolle: f.rolle, rang: ganz(f.rang),
++      })),
++    })),
++    fenster: liste(r.fenster).filter((f) => f && datum(f.von)).map((f) => ({
++      id: text(f.id), von: f.von, bis: datum(f.bis), version: ganz(f.version),
++      vertretung: liste(f.vertretung).filter(Boolean).map((v) => ({
++        funktion_id: text(v.funktion_id), name: text(v.name), traeger_name: text(v.traeger_name), rang: ganz(v.rang), ungedeckt: v.ungedeckt === true,
++      })),
++    })),
++    uebergaben: liste(r.uebergaben).filter(Boolean).map((u) => ({
++      id: text(u.id), funktion_id: text(u.funktion_id), name: text(u.name), ab: datum(u.ab), bis: datum(u.bis),
++      von_name: text(u.von_name), notiz: text(u.notiz), offene_punkte: liste(u.offene_punkte).filter((p) => p && text(p.text)).map((p) => ({ text: p.text })),
++    })),
++    rueckgaben: liste(r.rueckgaben).filter(Boolean).map((u) => ({
++      id: text(u.id), funktion_id: text(u.funktion_id), name: text(u.name), fenster_id: text(u.fenster_id),
++      von_name: text(u.von_name), notiz: text(u.notiz), am: text(u.am),
++    })),
++  };
++}
++
++/** Le plan de la leitung : liste blanche aussi (jamais un statut ; la quelle d'une fenêtre, oui). */
++export function planProjizieren(r) {
++  if (!r || typeof r !== "object") return null;
++  const person = (p) => ({ profil_id: text(p.profil_id), email: text(p.email) });
++  return {
++    von: datum(r.von), bis: datum(r.bis), heute: datum(r.heute),
++    tage: liste(r.tage).map(datum).filter(Boolean),
++    funktionen: liste(r.funktionen).filter(Boolean).map((f) => ({
++      funktion_id: text(f.funktion_id), name: text(f.name), geteilt: f.geteilt === true,
++      zellen: liste(f.zellen).filter((z) => z && datum(z.datum)).map((z) => ({
++        datum: z.datum, art: aus(z.art, ZELL_ARTEN) || "ungedeckt",
++        traeger: liste(z.traeger).filter(Boolean).map((t) => ({ ...person(t), rang: ganz(t.rang) })),
++      })),
++    })),
++    last: liste(r.last).filter(Boolean).map((p) => ({
++      ...person(p), max: ganz(p.max) ?? 0,
++      je_tag: liste(p.je_tag).filter((x) => x && datum(x.datum)).map((x) => ({ datum: x.datum, anzahl: ganz(x.anzahl) ?? 0 })),
++    })),
++    fenster: liste(r.fenster).filter((f) => f && datum(f.von)).map((f) => ({
++      id: text(f.id), ...person(f), von: f.von, bis: datum(f.bis), quelle: aus(f.quelle, QUELLEN), version: ganz(f.version),
++    })),
++    hinweise: liste(r.hinweise).filter((h) => h && aus(h.art, HINWEIS_ARTEN)).map((h) => ({
++      art: h.art, funktion_id: text(h.funktion_id), name: text(h.name), profil_id: text(h.profil_id), email: text(h.email), datum: datum(h.datum),
++    })),
++  };
++}
++
++let bancQuelle = null;
++/** Bancs : poser une source simulée { meineLesen, planLesen, fensterSchreiben, kannNicht } (null = la vraie). */
++export function _bancQuelleSetzen(q) { bancQuelle = q || null; }
++
++const nichtAngeschlossen = () => ({ fehler: NICHT_ANGESCHLOSSEN, code: null, nichtAngeschlossen: true });
++
++/** La source du moment : un banc, la démo, sinon rien (serveur non posé). */
++function quelle() {
++  if (bancQuelle) return bancQuelle;
++  let demo;
++  try { demo = demoAktiv() === true; } catch { demo = false; }
++  return demo ? demoVertretung() : null;
++}
++
++async function rufen(methode, args, projektion = (x) => x) {
++  const q = quelle();
++  if (!q || typeof q[methode] !== "function") return nichtAngeschlossen();
++  let r;
++  try { r = await q[methode](args || {}); } catch (e) { return { fehler: (e && e.message) || "Vertretung konnte nicht geladen werden.", code: (e && e.code) || null }; }
++  if (istFehlerWert(r)) return { fehler: r.fehler, code: r.code ?? null, ...(r.nichtAngeschlossen ? { nichtAngeschlossen: true } : {}) };
++  return projektion(r);
++}
++
++/**
++ * La porte D3. Chaque méthode rend la forme du contrat provisoire, ou `{ fehler, code }` (jamais d'exception).
++ *  · meineLesen({ von, bis })                      → MeineVertretung (projetée)
++ *  · planLesen({ von, bis })                       → Vertretungsplan (leitung ; projeté)
++ *  · fensterSchreiben({ fenster:{ id?, profil_id?, von, bis }, version }) → { id, version }
++ *  · kannNicht({ funktion_id, datum, zurueck? })   → { ok: true }
++ */
++export const vertretungQuelle = Object.freeze({
++  meineLesen: (a) => rufen("meineLesen", a, meineProjizieren),
++  planLesen: (a) => rufen("planLesen", a, planProjizieren),
++  fensterSchreiben: (a) => rufen("fensterSchreiben", a),
++  kannNicht: (a) => rufen("kannNicht", a),
++});
++export const istVertretungFehler = istFehlerWert;
+diff --git a/src/styles/tagesbericht.js b/src/styles/tagesbericht.js
+index 1032f87867..d4bf456195 100644
+--- a/src/styles/tagesbericht.js
++++ b/src/styles/tagesbericht.js
+@@ -553,6 +553,46 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
+   .tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within){position:static}
+ }
+ 
++/* — 18 · La Vertretung (D3, clé tagesbericht:vertretung) : « Meine Vertretung » et le Vertretungsplan de la GF.
++   « Funktion zu vertreten » en couleur d'information (--st-info), jamais une couleur de statut d'absence ;
++   « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Section placée AVANT la 17, qui reste la dernière. — */
++.tb-vertr,.tb-vertr-plan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
++.tb-vertr-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--tinte)}
++.tb-vertr-untertitel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
++.tb-vertr-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
++.tb-vertr-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-info) 30%,var(--flaeche));border-inline-start:4px solid var(--st-info);border-radius:var(--r-m);background:var(--st-info-fl);color:var(--tinte)}
++.tb-vertr-block-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--st-info);overflow-wrap:break-word}
++.tb-vertr-text{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
++.tb-vertr-themen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0 0 0 var(--sp-4);font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
++.tb-vertr-uebergabe{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border-inline-start:3px solid var(--akzent);border-radius:0 10px 10px 0;background:var(--flaeche);color:var(--tinte)}
++.tb-vertr-von{margin:0;font-size:var(--fs-xs);font-weight:650;color:var(--akzent-tx)}
++.tb-vertr-notiz{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
++.tb-vertr-nichtdran{min-width:0;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
++.tb-vertr-nichtdran>.tb-hinweis{padding:0 var(--sp-4) var(--sp-3)}
++.tb-vertr-summary{display:flex;align-items:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);cursor:pointer;overflow-wrap:break-word}
++.tb-vertr-summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
++.tb-vertr-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
++.tb-vertr-fenster{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche-hoch)}
++.tb-vertr-luecke{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.45;color:var(--st-gefahr);overflow-wrap:break-word}
++.tb-vertr-form{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche-hoch)}
++.tb-vertr-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte);cursor:pointer}
++.tb-vertr-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
++.tb-vertr-alarm{border-color:color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche))}
++.tb-vertr-alarm>.tb-kachel-wert{color:var(--st-gefahr)}
++.tb-vertr-hinweise{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0;list-style:none}
++.tb-vertr-hinweis{padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--st-warn-fl);color:var(--tinte);font-size:var(--fs-sm);line-height:1.45;overflow-wrap:break-word}
++.tb-vertr-hinweis--alarm{border-inline-start-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:650}
++.tb-matrix td.tb-vertr-zelle--gehalten{background:var(--flaeche);color:var(--tinte);font-weight:500}
++.tb-matrix td.tb-vertr-zelle--vertreten{background:var(--st-info-fl);color:var(--st-info)}
++.tb-matrix td.tb-vertr-zelle--ungedeckt{background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:700}
++.tb-matrix td.tb-vertr-last{background:var(--flaeche);color:var(--tinte)}
++.tb-matrix td.tb-vertr-last--hoch{background:var(--st-warn-fl);color:var(--st-warn);font-weight:700}
++.tb-vertr-plan :is(th,td){white-space:nowrap}
++@media(max-width:640px){
++  .tb-vertr,.tb-vertr-plan{padding:var(--sp-3)}
++  .tb-vertr-block,.tb-vertr-form{padding:var(--sp-3)}
++}
++
+ /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */
+ .tb-stand .tb-stand-gruppe+.tb-stand-gruppe{margin-top:var(--sp-2)}
+ .tb-stand-filter{flex-wrap:wrap}
+-- 
+2.43.0
+
