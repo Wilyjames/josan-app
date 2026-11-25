@@ -21,6 +21,10 @@
 //      ne lève jamais : Tag ou { fehler, code } ; après un accepté ET après un 40001, le rapport et l'Auskunft
 //      sont relus (la version neuve) ; un 22023/42501 ne relit rien.
 //
+//    useLernen(von, bis, { an })  → { quellen, entscheide, laedt, fehler, neuLaden, annehmen(args), ablehnen(args), laeuft }   (G3)
+//      `an` faux (clé tagesbericht:lernen AUS) : AUCUNE requête. Les deux gestes ne lèvent jamais ; après un accepté,
+//      les décisions, le référentiel et les sources sont relus (la tâche neuve apparaît au Stamm).
+//
 //  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.
 //  `speichern` et `schreiben` ne lèvent jamais : ils rendent la donnée du serveur, ou `{ fehler, code }`.
 //  Après une écriture acceptée — et après un 40001, pour que l'écran relise la version neuve —
@@ -32,7 +36,7 @@
 import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { tagesberichtRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
+import { tagesberichtRepository, lernenRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
 
 /** La racine de toutes les clés du module. */
 export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
@@ -42,6 +46,8 @@ export const stammSchluessel = () => ["tagesbericht", "stamm"];
 export const standSchluessel = (von, bis) => ["tagesbericht", "stand", von || "", bis || ""];
 export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
 export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
+export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
+export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -206,4 +212,40 @@ export function useSchwaerzen() {
   const { mutateAsync } = m;
   const schwaerzen = useCallback((args) => mutateAsync(args || {}).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
   return { schwaerzen, laeuft: m.isPending, fehler: fehlerVon(m.error) };
+}
+
+// ---- G3 · Lernen ----
+
+/** G3 · les sources des propositions (`von`–`bis`) et les décisions ; les deux gestes de la GF. `an` faux : rien. */
+export function useLernen(von, bis, { an = true } = {}) {
+  const qQuellen = useQuery({
+    queryKey: lernQuellenSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => lernenRepository.quellen({ von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  const qEntscheide = useQuery({
+    queryKey: lernEntscheideSchluessel(),
+    queryFn: lesenOderWerfen(() => lernenRepository.lesen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  const neu = () => Promise.all([
+    queryClient.invalidateQueries({ queryKey: ["tagesbericht", "lernen"] }),
+    queryClient.invalidateQueries({ queryKey: stammSchluessel() }),
+  ]).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+  const mAn = useMutation({ mutationFn: (args) => lesenOderWerfen(() => lernenRepository.annehmen(args || {}))(), onSuccess: neu }, queryClient);
+  const mAb = useMutation({ mutationFn: (args) => lesenOderWerfen(() => lernenRepository.ablehnen(args || {}))(), onSuccess: neu }, queryClient);
+  const { mutateAsync: an1 } = mAn;
+  const { mutateAsync: ab1 } = mAb;
+  const annehmen = useCallback((args) => an1(args).then((r) => r, (e) => fehlerVon(e)), [an1]);
+  const ablehnen = useCallback((args) => ab1(args).then((r) => r, (e) => fehlerVon(e)), [ab1]);
+  return {
+    quellen: qQuellen.data || null,
+    entscheide: qEntscheide.data || null,
+    laedt: qQuellen.isLoading || qEntscheide.isLoading,
+    fehler: fehlerVon(qQuellen.error) || fehlerVon(qEntscheide.error),
+    neuLaden: () => Promise.all([qQuellen.refetch(), qEntscheide.refetch()]),
+    annehmen, ablehnen, laeuft: mAn.isPending || mAb.isPending,
+  };
 }
