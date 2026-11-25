@@ -4,8 +4,8 @@
 //  (.tb-modul[data-design]) : aucune des règles fautives ne vivait sous design seul, le correctif vaut donc partout.
 //   ① la barre de période du Team (7 enfants) tient à 390 et 360 : Jahr/Monat/KW sur une ligne, puis ‹ période › Heute ;
 //     PeriodenNavi (4 enfants) garde sa grille.
-//   ② l'onglet actif (button.tb-reiter.tb-reiter-aktiv, aria-selected) retrouve sa couleur et son trait.
-//   ③ le monogramme en tête d'une ligne du Stamm reste rond (:first-child ne l'étire plus).
+//   ② l'onglet actif (button.tb-reiter.tb-reiter-aktiv, aria-selected) retrouve sa couleur et son trait — sous la clé design.
+//   ③ le monogramme en tête d'une ligne du Stamm reste rond (:first-child ne l'étire plus) — sous la clé design.
 //   ④ Ziele : un seul cadre — fermé, le <details> ne dessine plus le sien autour du bouton.
 //   ⑧ la Hindernis-Tafel : la 1re colonne a un plancher (7,5 rem, comme la colonne Person de MonatsMatrix).
 //  Le résolveur ne lit pas :first-child : l'élément le porte dans `etat`, comme partout dans les bancs de cascade.
@@ -77,6 +77,11 @@ describe("② l'onglet actif est marqué", () => {
     it(`[${n}] button.tb-reiter.tb-reiter-aktiv (aria-selected) : encre et trait d'accent, à 390 et 1500`, () => {
       for (const breite of [390, 1500]) {
         const aktiv = R.rechnen(PILE(thema, design, WERKZEUG, el("button", ["tb-reiter", "tb-reiter-aktiv"], { role: "tab", "aria-selected": "true" })), { breite, thema });
+        if (!design) {
+          // clé AUS : le rendu d'hier (k97p M3 tefy), l'onglet actif n'est pas marqué par cette règle
+          expect(w(aktiv, "color"), "@" + breite).toBe("var(--tx-muted)");
+          continue;
+        }
         expect(w(aktiv, "color"), "@" + breite).toBe("var(--tinte)");
         expect(w(aktiv, "border-bottom-color"), "@" + breite).toBe("var(--akzent)");
         // le trait ne perd pas contre le raccourci border-bottom (2px solid transparent) de button.tb-reiter
@@ -100,6 +105,7 @@ describe("③ le monogramme du Stamm · Personen reste rond", () => {
       for (const breite of [360, 390, 1500]) {
         const m = R.rechnen(PILE(thema, design, el("section", ["tb-stamm-form"]), el("ul", ["tb-stamm-liste"]), el("li", ["tb-stamm-zeile"]),
           el("span", ["tb-monogramm"], { "aria-hidden": "true" }, ["first-child"])), { breite, thema });
+        if (!design) { expect(w(m, "flex"), "AUS = hier @" + breite).toBe("1 1 12rem"); continue; }
         expect(w(m, "flex"), "@" + breite).toBe("0 0 auto");
         expect(w(m, "width")).toBe("2.5rem");
         expect(w(m, "height")).toBe("2.5rem");
