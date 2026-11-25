@@ -473,6 +473,11 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 @media(min-width:1024px){.tb-zwei{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"arbeit oben" "arbeit unten";grid-template-rows:auto 1fr;column-gap:calc(2 * var(--sp-4));row-gap:var(--sp-4);align-items:start}.tb-zwei-arbeit{grid-area:arbeit}.tb-zwei-oben{grid-area:oben}.tb-zwei-unten{grid-area:unten}}
 .tb-leitsatz-fuss{padding:var(--sp-4) 0 0;border-left:0;text-align:center;font-size:var(--fs-sm);color:var(--tx-muted)}
 
+/* — Design TB.2 lot 3 (clé tagesbericht:design, Team) · MonatsMatrix : la colonne Person à gauche et bornée, les chiffres
+   alignés à droite en chiffres tabulaires sous des en-têtes alignés comme eux — */
+.tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td){text-align:right;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td):first-child{text-align:left;width:14rem}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}

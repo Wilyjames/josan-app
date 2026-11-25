@@ -4,19 +4,20 @@
 //   ③ Clé AN en lecture d'un autre, ou hors vue « Tag » : l'écran d'hier (aucune .tb-zwei).
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-const D = vi.hoisted(() => ({ bandAn: false }));
+const D = vi.hoisted(() => ({ bandAn: false, bericht: null }));
 vi.mock("../../../lib/frage.js", () => ({ frage: () => Promise.resolve(false) }));
 vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
 vi.mock("../hooks.js", () => ({
   useTagSpeichern: () => ({ speichern: () => Promise.resolve({}), laeuft: false, fehler: null, zuruecksetzen: () => {} }),
   tagesberichtNeuLaden: () => {},
-  useBericht: () => ({ bericht: null, laedt: false, fehler: null, neuLaden: () => {} }),
+  useBericht: () => ({ bericht: D.bericht, laedt: false, fehler: null, neuLaden: () => {} }),
   useHinweis: () => ({ hinweis: null, laedt: false, fehler: null }),
   useVertretung: () => ({ vertretung: null, laedt: false, fehler: null }),
   useFensterSchreiben: () => ({ schreiben: () => Promise.resolve({}), laeuft: false, fehler: null }),
   useKannNicht: () => ({ kannNicht: () => Promise.resolve({}), laeuft: false, fehler: null }),
   vertretungNeuLaden: () => {},
 }));
+vi.mock("../auftragDienst.js", async (o) => ({ ...(await o()), auftraegeLaden: () => Promise.resolve([]), auftragQuittieren: () => Promise.resolve({}) }));
 vi.mock("../../gemeinsam/enteteModell.js", () => ({ useModulBandMelden: () => {}, enteteVueAn: () => D.bandAn }));
 
 import { renderToStaticMarkup } from "react-dom/server";
@@ -36,7 +37,7 @@ const FAELLE = () => ({
 });
 const vorkommen = (h, s) => h.split(s).length - 1;
 
-beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-23T10:00:00Z")); D.bandAn = false; });
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-23T10:00:00Z")); D.bandAn = false; D.bericht = null; });
 afterEach(() => { vi.useRealTimers(); karte(undefined); });
 
 describe("Design TB.2 lot 2 · le jour au PC", () => {
@@ -74,5 +75,19 @@ describe("Design TB.2 lot 2 · le jour au PC", () => {
     const jetzt = FAELLE();
     expect(jetzt.lesen).toBe(hier.lesen);
     expect(jetzt.monat).toBe(hier.monat);
+  });
+  it("④ lot 3 : Meine Vertretung passe dans la colonne de contexte ; AUS : au-dessus du jour (les Aufträge suivent la même voie, sans liste en démo)", () => {
+    D.bericht = { profil_id: "p-ich", standard: { von: "09:00", bis: "17:30" }, person: {}, funktionen: [], zuordnungen: [], themen: [], tage: [] };
+    const k = { ...MODUL, "tagesbericht:vertretung": "an", "tagesbericht:auftrag": "an" };
+    karte(k);
+    const aus = mein({ ansicht: "tag" });
+    expect(aus).toContain('class="tb-vertr"');
+    expect(aus).not.toContain("tb-zwei");
+    karte({ ...k, "tagesbericht:design": "an" });
+    const an = mein({ ansicht: "tag" });
+    const oben = an.slice(an.indexOf('class="tb-zwei-oben"'), an.indexOf('class="tb-zwei-arbeit"'));
+    expect(oben).toContain('class="tb-vertr"');
+    const arbeit = an.slice(an.indexOf('class="tb-zwei-arbeit"'));
+    expect(arbeit).not.toContain('class="tb-vertr"');
   });
 });

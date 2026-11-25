@@ -268,7 +268,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const liestPerson = reiter === "lesen" && !!leser.profil;
 
   return (
-    <div className="tb-modul" data-anker="tagesbericht.team">
+    <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined}>
       {!bandAn && !liestPerson && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
           <strong>{tt("Tagesberichte · Team")}</strong> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span>

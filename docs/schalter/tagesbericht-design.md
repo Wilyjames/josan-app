@@ -26,6 +26,8 @@ Design-Entscheidungen TB.2 (Bus `travail/TB.2/design/DECISIONS.md`), nach der Pr
 
 - **Entscheidungen 1, 2, 3 — der Tag am PC (Lot 2):** „Mein Tagesbericht“, Ansicht „Tag“, nur die eigene Erfassung (nie beim Lesen eines anderen Berichts, nie in Monat/KW/Jahr): links die ARBEIT (das Panel des Tages), rechts der KONTEXT (360 px, ab 1024 px) — oben der Hinweis und die Ablauf-Schritte, dann die Übergabe-Notiz; unten Meine Ziele und Mein Zielgespräch. Unter 1024 px eine Spalte in der Reihenfolge von Entscheidung 3. Der Leitsatz steht UNTEN, zentriert (Entscheidung 2). Banc `design-tag-zwei.test.jsx`.
 
+- **Lot 3:** im Kontext rechts zusätzlich „Meine Vertretung“ und die Aufträge des Tages (Reihenfolge: Hinweis, Ablauf-Schritte, Meine Vertretung, Übergabe-Notiz, Aufträge). Team: `div.tb-modul[data-design]`; MonatsMatrix rechtsbündige Zahlen (tabular-nums), Spalte Person linksbündig und auf 14rem begrenzt.
+
 ## Rückweg
 
 `read_from["tagesbericht:design"] = "aus"` (oder entfernen): sofort die Ansicht von gestern; nichts wird gespeichert.

@@ -257,6 +257,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     if (knopf && typeof knopf.focus === "function") knopf.focus();
   }
 
+  // DESIGN TB.2 lot 3 : sous tagesbericht:design, vue Tag, sa propre saisie — Meine Vertretung et les Aufträge du jour
+  //  passent dans la colonne de contexte (décision n° 1 : la Vertretung et l'Übergabe, les Aufträge). AUS : rien ne change.
+  let designFrueh = false;
+  try { designFrueh = !nurLesen && !profil && ansicht === "tag" && tagesberichtDesignAn() === true; } catch { designFrueh = false; }
+  const kontext = { vertretung: null, auftraege: null };
   let inhalt;
   if (fehler) inhalt = <p className="tb-fehler" role="alert">{fehlerText(fehler)}</p>;
   else if (laedt || !bericht) inhalt = <p className="tb-hinweis" role="status">{tt("Tagesbericht wird geladen …")}</p>;
@@ -286,12 +291,16 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
         {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} />;
     // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
-    if (!nurLesen && vertretungAn())
-      inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />}{inhalt}</>;
+    if (!nurLesen && vertretungAn()) {
+      const mv = <MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />;
+      if (designFrueh) kontext.vertretung = mv;   // Design TB.2 lot 3 : dans la colonne de contexte (décision n° 1)
+      else inhalt = <>{mv}{inhalt}</>;
+    }
   }
   // G1 : les Aufträge du jour, sous la clé seulement (AUS : `inhalt` d'hier, le même élément)
   if (ansicht === "tag" && !nurLesen && bericht && !fehler && tagesberichtAuftragAn())
-    inhalt = <><AuftraegeBlock key={datum} datum={datum} heute={heute} />{inhalt}</>;
+    if (designFrueh) kontext.auftraege = <AuftraegeBlock key={datum} datum={datum} heute={heute} />;   // Design TB.2 lot 3
+    else inhalt = <><AuftraegeBlock key={datum} datum={datum} heute={heute} />{inhalt}</>;
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil. FIX9 (nit TB.2) : le rendu
   // ne fait que LIRE ; les brouillons périmés de ce profil s'effacent dans un effet.
@@ -336,9 +345,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   //  Ablauf-Schritte, puis l'Übergabe-Notiz ; en bas Meine Ziele et Mein Zielgespräch. Sous 1024 px, une colonne dans
   //  l'ordre de la décision n° 3 (Hinweis, Übergabe, le jour, Ziele, Zielgespräch). Le Leitsatz passe EN BAS (n° 2).
   //  Clé AUS : le return ci-dessous, inchangé (mêmes octets, mêmes useId).
-  let designZwei = false;
-  try { designZwei = !nurLesen && !profil && ansicht === "tag" && tagesberichtDesignAn() === true; } catch { designZwei = false; }
-  if (designZwei) {
+  if (designFrueh) {
     const oben = uebergabe ? nachPanel.slice(-1) : [];
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
     return (
@@ -366,7 +373,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         <div className="tb-zwei">
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Hinweise und Übergabe")}>
             {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
+            {kontext.vertretung}
             {oben}
+            {kontext.auftraege}
           </div>
           <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
