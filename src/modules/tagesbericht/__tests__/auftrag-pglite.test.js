@@ -135,9 +135,9 @@ const meldung = async (p) => { try { await p; return "ok"; } catch (e) { return 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   // intégration TB.2 : D1 est dans supabase/migrations ; ce banc la joue lui-même (garde ⓪ sans D1, puis D1) : hors du
-  // monde, avec ce qui l'exige (C 210000, A+3 310000, D4 320000)
+  // monde, avec ce qui l'exige (C 210000, A+3 310000, D4 320000) ; F2-Auskunft (350000 exige G1 : garde P0001) aussi (R-a de M3)
   db = await weltAufbauen({ ohne: [MIG, MIG_AUSKUNFT, "20261125200000_tagesbericht_vertretung.sql", "20261125210000_tagesbericht_vorrat.sql",
-    "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125320000_tagesbericht_uebergabe.sql"] });
+    "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125320000_tagesbericht_uebergabe.sql", "20261125350000_tagesbericht_auskunft_vorschlag.sql"] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
