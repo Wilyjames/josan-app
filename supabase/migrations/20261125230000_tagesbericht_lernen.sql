@@ -13,13 +13,13 @@
 -- tagesbericht_lesen (la leitung lit tout, Stufe A), normalise, écarte tout texte à MONTANT ou à NOM (jamais
 -- proposé, jamais stocké), groupe PAR FONCTION, applique le seuil. Le serveur ne garde QUE les décisions.
 --
--- CE QUE CE FICHIER POSE (rejouable ; AUCUNE donnée existante touchée ; AUCUN droit neuf ou retiré ;
+-- CE QUE CE FICHIER POSE (rejouable ; AUCUNE donnée existante touchée ; UN droit neuf, AUCUN retiré ;
 -- AUCUN DELETE ; AUCUNE écriture dans event_log ni app_state ; AUCUNE migration existante modifiée) :
 --  ① public.tagesbericht_lernentscheide : UNE décision par (fonction, schluessel) — pour toujours (une
 --    proposition refusée ne revient jamais ; une acceptée non plus : elle est devenue une tâche fixe).
 --    schluessel = l'empreinte FNV-1a (base 36) du texte NORMALISÉ (lernen.js, empreinte de lib/erfahrung) :
 --    le serveur ne garde AUCUN texte du rapport, aucun profil_id, aucun auteur, aucun compte par personne.
---    La trace d'une décision est un RÔLE ('geschaeftsfuehrung') et une date, jamais un uuid de compte.
+--    La trace d'une décision est la LEITUNG ('leitung', qui seule décide) et une date, jamais un uuid de compte.
 --    Refusée = archivée sous art 'abgelehnt' avec son motif ; jamais de DELETE. RLS ACTIVÉE, AUCUNE policy,
 --    tout REVOKÉ (seules les RPC ci-dessous y vont).
 --  ② l'interrupteur PROPRE read_from["tagesbericht:lernen"] = "an", EN PLUS de read_from["tagesbericht:modul"]
@@ -27,10 +27,18 @@
 --    rien n'est lu ni écrit.
 --  ③ QUI (tagesbericht_lernen_konto) : exactement tagesbericht_konto() (module, anon, profil inactif,
 --    Mitarbeiter → 42501), puis la clé, puis la LEITUNG seule (sonder.vollzugriff, droit EXISTANT : GF et
---    Administrator) — un compte bureau, le Teamleiter compris, → 42501. Rend 'gf' quand le compte tient le
---    rôle geschaeftsfuehrung (rollen_von, fonction EXISTANTE), sinon 'admin'.
---    LIRE : GF et admin (« GF et admin lisent tout », v6). DÉCIDER : la GF SEULE (concept v7 §4 G « proposition
---    à la GF seule ») ; l'admin → 42501.
+--    Administrator) — un compte bureau, le Teamleiter compris, → 42501, même s'il tenait le droit ci-dessous.
+--    Rend 'entscheiden' quand le compte tient le DROIT NEUF sonder.tagesbericht_lernen_entscheiden
+--    (hat_recht_fuer, role_permissions), sinon 'lesen'. AUCUN nom de rôle dans le code (Rechte-Regel ③,
+--    banc rechte/rollen-inventar-wache ; correction M3 sur ordre M8 12:05Z §5, avant la pose).
+--    LIRE : la leitung (« GF et admin lisent tout », v6). DÉCIDER : qui tient le droit.
+--  ③bis LE DROIT NEUF sonder.tagesbericht_lernen_entscheiden (modèle EXACT de 20261124230000 et de
+--    20261119191000) : catalogue, standard ['master','chefin'], jamais retirable au master ; semé UNE fois
+--    (premier passage seulement) à geschaeftsfuehrung (concept v7 §4 G « proposition à la GF ») ET à
+--    administrator : « master/administrator hat immer alles » (décision du propriétaire 27.10, déclencheur
+--    trg_rechte_katalog_nachziehen de 20261028030000, qui le redirait de toute façon). ÉCART AU CONCEPT, voulu :
+--    l'Administrator décide aussi (il pouvait déjà poser la même tâche par l'op « thema » de la leitung) ; le
+--    retrait d'un profil se décide dans la matrice des droits, jamais par le code. Aucun droit retiré.
 --  ④ RPC (EXECUTE à authenticated et service_role ; jamais anon) :
 --    · tagesbericht_lernen_lesen()  → { darf_entscheiden:bool, entscheide:[{ funktion_id, schluessel, art,
 --      grund, thema_id, am, rolle }] } — ce que le client retire de ses propositions.
@@ -40,7 +48,7 @@
 --      'angenommen' (thema_id). Tout ou rien : un refus après l'op annule aussi la tâche.
 --    · tagesbericht_lernen_ablehnen(funktion_id, schluessel, grund) « Ablehnen » : motif OBLIGATOIRE
 --      (3 à 300 caractères après trim), décision 'abgelehnt'.
---    Refus, dans cet ordre : 42501 (clé, compte, pas la leitung, pas la GF pour décider) · 22023 « Vorschlag
+--    Refus, dans cet ordre : 42501 (clé, compte, pas la leitung, sans le droit pour décider) · 22023 « Vorschlag
 --    ungültig » (schluessel mal formé) · 22023 « Funktion unbekannt oder archiviert » · 22023 « Vorschlag
 --    wurde abgelehnt — er kommt nicht wieder » / « Vorschlag schon übernommen » · 22023 titel (vide, > 120,
 --    avec un montant : « Titel mit Betrag — nicht als feste Aufgabe ») · 22023 « Gültig ab: heute bis
@@ -70,14 +78,14 @@ create table if not exists public.tagesbericht_lernentscheide (
   art            text not null check (art in ('angenommen', 'abgelehnt')),
   grund          text check (grund is null or length(btrim(grund)) between 3 and 300),
   thema_id       uuid references public.tagesbericht_themen (id),
-  rolle          text not null check (rolle in ('geschaeftsfuehrung')),
+  rolle          text not null check (rolle in ('leitung')),
   entschieden_am timestamptz not null default now(),
   check ((art = 'abgelehnt') = (grund is not null)),
   check ((art = 'angenommen') = (thema_id is not null)),
   unique (funktion_id, schluessel)
 );
 comment on table public.tagesbericht_lernentscheide is
-  'Tagesbericht G3 (Lernen) : Entscheid der Geschäftsführung über einen Vorschlag (feste Aufgabe aus wiederkehrendem Text) je Funktion. Nur Empreinte, nie Text, nie Person. Nur über RPC. Nie löschen.';
+  'Tagesbericht G3 (Lernen) : Entscheid der Leitung (Recht sonder.tagesbericht_lernen_entscheiden) über einen Vorschlag (feste Aufgabe aus wiederkehrendem Text) je Funktion. Nur Empreinte, nie Text, nie Person. Nur über RPC. Nie löschen.';
 
 alter table public.tagesbericht_lernentscheide enable row level security;
 revoke all on public.tagesbericht_lernentscheide from public, anon, authenticated;
@@ -87,6 +95,28 @@ insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, o
   ('tagesbericht_lernentscheide', 'betrieb', 'Tagesbericht G3 : Entscheide der GF über Lernvorschläge je Funktion (nur Empreinte, keine Person).', null, 0)
 on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
   quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
+
+-- ③bis Le droit neuf (voir l'en-tête) : catalogue, puis semis au PREMIER passage seulement.
+do $do$
+declare
+  v_erster boolean := true;
+begin
+  if to_regclass('public.rechte_katalog') is not null then
+    v_erster := not exists (select 1 from public.rechte_katalog where recht = 'sonder.tagesbericht_lernen_entscheiden');
+    insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
+      ('sonder.tagesbericht_lernen_entscheiden', 'sonder', 'Qualität', 'Tagesbericht-Lernvorschläge entscheiden',
+       'Entscheidet über die Vorschläge des Tagesberichts (ein Text, der in einer Funktion wiederkehrt): als feste Aufgabe übernehmen oder mit Grund ablehnen. Nur zusammen mit dem Vollzugriff der Leitung. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:lernen.',
+       array['master', 'chefin']::text[], array['master']::text[])
+    on conflict (recht) do nothing;
+  end if;
+  if v_erster and to_regclass('public.role_permissions') is not null then
+    insert into public.role_permissions (rolle, permission) values
+      ('geschaeftsfuehrung', 'sonder.tagesbericht_lernen_entscheiden'),
+      ('administrator', 'sonder.tagesbericht_lernen_entscheiden')
+    on conflict do nothing;
+  end if;
+end
+$do$;
 
 -- ② ---------------------------------------------------------------------------
 create or replace function public.tagesbericht_lernen_an()
@@ -104,8 +134,9 @@ comment on function public.tagesbericht_lernen_an() is
 revoke all on function public.tagesbericht_lernen_an() from public, anon, authenticated;
 grant execute on function public.tagesbericht_lernen_an() to service_role;
 
--- ③ 'gf' | 'admin' : tagesbericht_konto() d'abord (module, anon, inactif, Mitarbeiter → 42501), puis la clé,
--- puis la leitung seule (un compte bureau — Teamleiter compris — n'entre jamais).
+-- ③ 'entscheiden' | 'lesen' : tagesbericht_konto() d'abord (module, anon, inactif, Mitarbeiter → 42501), puis la
+-- clé, puis la leitung seule (un compte bureau — Teamleiter compris — n'entre jamais), puis le DROIT (jamais un nom
+-- de rôle).
 create or replace function public.tagesbericht_lernen_konto()
 returns text
 language plpgsql
@@ -122,17 +153,17 @@ begin
   if k is distinct from 'leitung' then
     raise exception 'Keine Berechtigung — Lernvorschläge sieht nur die Geschäftsführung' using errcode = '42501';
   end if;
-  if 'geschaeftsfuehrung' = any (coalesce(public.rollen_von(auth.uid()), '{}'::text[])) then
-    return 'gf';
+  if coalesce(public.hat_recht_fuer(auth.uid(), 'sonder.tagesbericht_lernen_entscheiden'), false) then
+    return 'entscheiden';
   end if;
-  return 'admin';
+  return 'lesen';
 end;
 $$;
 revoke all on function public.tagesbericht_lernen_konto() from public, anon, authenticated;
 grant execute on function public.tagesbericht_lernen_konto() to service_role;
 
 -- ④ ---------------------------------------------------------------------------
--- Les décisions (GF et admin) : ce que le client retire de ses propositions. Aucune personne.
+-- Les décisions (la leitung) : ce que le client retire de ses propositions. Aucune personne.
 create or replace function public.tagesbericht_lernen_lesen()
 returns jsonb
 language plpgsql
@@ -144,7 +175,7 @@ declare
   k text := public.tagesbericht_lernen_konto();
 begin
   return jsonb_build_object(
-    'darf_entscheiden', k = 'gf',
+    'darf_entscheiden', k = 'entscheiden',
     'entscheide', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', e.funktion_id, 'schluessel', e.schluessel,
                      'art', e.art, 'grund', e.grund, 'thema_id', e.thema_id, 'am', e.entschieden_am, 'rolle', e.rolle)
                      order by e.funktion_id, e.schluessel)
@@ -170,8 +201,8 @@ declare
   v_id uuid := gen_random_uuid();
   v_art text;
 begin
-  if public.tagesbericht_lernen_konto() <> 'gf' then
-    raise exception 'Keine Berechtigung — nur die Geschäftsführung entscheidet über Lernvorschläge' using errcode = '42501';
+  if public.tagesbericht_lernen_konto() <> 'entscheiden' then
+    raise exception 'Keine Berechtigung — über Lernvorschläge entscheidet nur, wer das Recht dazu hat' using errcode = '42501';
   end if;
   if p_schluessel is null or p_schluessel !~ '^[0-9a-z]{1,7}$' then
     raise exception 'Vorschlag ungültig' using errcode = '22023';
@@ -206,7 +237,7 @@ begin
     'art', 'thema', 'id', v_id, 'funktion_id', p_funktion_id, 'titel', v_titel, 'position', v_pos, 'gueltig_ab', v_ab)));
   begin
     insert into public.tagesbericht_lernentscheide (funktion_id, schluessel, art, thema_id, rolle)
-    values (p_funktion_id, p_schluessel, 'angenommen', v_id, 'geschaeftsfuehrung');
+    values (p_funktion_id, p_schluessel, 'angenommen', v_id, 'leitung');
   exception when unique_violation then
     -- deux gestes au même instant : le second est refusé, et sa tâche avec lui (l'exception annule tout)
     raise exception 'Vorschlag schon entschieden' using errcode = '22023';
@@ -231,8 +262,8 @@ declare
   v_art text;
   v_am timestamptz;
 begin
-  if public.tagesbericht_lernen_konto() <> 'gf' then
-    raise exception 'Keine Berechtigung — nur die Geschäftsführung entscheidet über Lernvorschläge' using errcode = '42501';
+  if public.tagesbericht_lernen_konto() <> 'entscheiden' then
+    raise exception 'Keine Berechtigung — über Lernvorschläge entscheidet nur, wer das Recht dazu hat' using errcode = '42501';
   end if;
   if p_schluessel is null or p_schluessel !~ '^[0-9a-z]{1,7}$' then
     raise exception 'Vorschlag ungültig' using errcode = '22023';
@@ -252,13 +283,13 @@ begin
   end if;
   begin
     insert into public.tagesbericht_lernentscheide (funktion_id, schluessel, art, grund, rolle)
-    values (p_funktion_id, p_schluessel, 'abgelehnt', v_grund, 'geschaeftsfuehrung')
+    values (p_funktion_id, p_schluessel, 'abgelehnt', v_grund, 'leitung')
     returning entschieden_am into v_am;
   exception when unique_violation then
     raise exception 'Vorschlag schon entschieden' using errcode = '22023';
   end;
   return jsonb_build_object('funktion_id', p_funktion_id, 'schluessel', p_schluessel, 'art', 'abgelehnt',
-    'grund', v_grund, 'am', v_am, 'rolle', 'geschaeftsfuehrung');
+    'grund', v_grund, 'am', v_am, 'rolle', 'leitung');
 end;
 $$;
 revoke execute on function public.tagesbericht_lernen_ablehnen(text, text, text) from public, anon;

@@ -46,7 +46,7 @@
 //    · quellen({ von, bis }) → { berichte } (tagesbericht_team, puis tagesbericht_lesen par personne : la leitung lit
 //      tout ; les profil_id ne servent qu'au calcul pur de lernen.js et n'en sortent jamais) ;
 //    · lesen() → { darf_entscheiden, entscheide } ; annehmen({ funktion_id, schluessel, titel, gueltig_ab }) ;
-//      ablehnen({ funktion_id, schluessel, grund }) — la GF seule décide (42501 sinon, Teamleiter compris).
+//      ablehnen({ funktion_id, schluessel, grund }) — décide qui tient le droit sonder.tagesbericht_lernen_entscheiden (GF + Administrator semés ; 42501 sinon, Teamleiter compris).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -267,7 +267,7 @@ async function lernQuellenLesen({ von, bis } = {}) {
   return { berichte };
 }
 
-/** G3 · la porte de l'apprentissage (la GF décide ; l'admin lit ; le serveur juge). */
+/** G3 · la porte de l'apprentissage (la leitung lit ; le droit sonder.tagesbericht_lernen_entscheiden décide ; le serveur juge). */
 export const lernenRepository = Object.freeze({
   /** Les sources (équipe + rapports) des `von`–`bis`. → { berichte } */
   // méthode abrégée (et non `quellen: lernQuellenLesen`) : le banc de la maison interaktion.repository-methodes ne lit
@@ -296,7 +296,7 @@ export const lernenRepository = Object.freeze({
         const ab = args.p_gueltig_ab || new Date().toISOString().slice(0, 10);
         const w = demoTagesbericht().stammSchreiben([{ art: "thema", id: thema_id, funktion_id: args.p_funktion_id, titel: t, position, gueltig_ab: ab }]);
         if (istFehler(w)) return w;
-        demoEntscheide.push({ funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", grund: null, thema_id, am: new Date().toISOString(), rolle: "geschaeftsfuehrung" });
+        demoEntscheide.push({ funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", grund: null, thema_id, am: new Date().toISOString(), rolle: "leitung" });
         return { funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", thema_id, titel: t, gueltig_ab: ab, position };
       }, { schreibt: true });
     }
@@ -311,7 +311,7 @@ export const lernenRepository = Object.freeze({
         if (r) return r;
         const g = String(args.p_grund || "").trim();
         if (g.length < 3 || g.length > 300) return demoRefus("Grund ist Pflicht (3 bis 300 Zeichen)");
-        const e = { funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "abgelehnt", grund: g, thema_id: null, am: new Date().toISOString(), rolle: "geschaeftsfuehrung" };
+        const e = { funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "abgelehnt", grund: g, thema_id: null, am: new Date().toISOString(), rolle: "leitung" };
         demoEntscheide.push(e);
         return { funktion_id: e.funktion_id, schluessel: e.schluessel, art: e.art, grund: g, am: e.am, rolle: e.rolle };
       }, { schreibt: true });

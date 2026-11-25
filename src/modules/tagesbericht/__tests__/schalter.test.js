@@ -38,7 +38,7 @@ import {
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
   tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
-  tagesberichtSchnellAn, SCHNELL_SCHALTER,
+  tagesberichtSchnellAn, SCHNELL_SCHALTER, LERNEN_SCHALTER, LERNEN_RECHT,
 } from "../schalter.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -342,6 +342,37 @@ describe("⑨ lot 5 : le droit neuf au catalogue du code, sous la clé propre (m
     expect(rp).toContain("('geschaeftsfuehrung', '" + STAND_RECHT + "')");
     expect(rp).toContain("('qualitaetsmanagement', '" + STAND_RECHT + "')");
     expect(rp, "décision écrite du propriétaire 25.11 : l'administrator est semé, pas seulement tiré par le déclencheur").toContain("('administrator', '" + STAND_RECHT + "')");
+    expect(sql).toMatch(/if v_erster and to_regclass\('public\.role_permissions'\)/);
+  });
+});
+
+describe("⑨bis G3 : le droit de décider des propositions au catalogue du code, sous la clé propre tagesbericht:lernen (modèle ⑨)", () => {
+  it("AUS (clé absente, « aus », autre valeur) : hors du catalogue du code — l'écran des droits d'hier, au bit près ; AN : sonder, standard master + chefin, inretirable au master", () => {
+    expect(LERNEN_RECHT).toBe("sonder.tagesbericht_lernen_entscheiden");
+    expect(RECHT_HINTER_SCHALTER[LERNEN_RECHT]).toBe(LERNEN_SCHALTER);
+    expect(NACH_W4.has(LERNEN_RECHT)).toBe(true);
+    expect(SONDERRECHTE.some((x) => x.recht === LERNEN_RECHT)).toBe(false);
+    karte({});
+    const hier = JSON.stringify(rechteKatalog());
+    for (const k of [{ [TAGESBERICHT_SCHALTER]: "an" }, { [LERNEN_SCHALTER]: "aus" }, { [LERNEN_SCHALTER]: "ein" }]) {
+      karte(k);
+      expect(rechteKatalog().find((x) => x.recht === LERNEN_RECHT), JSON.stringify(k)).toBeUndefined();
+      expect(JSON.stringify(rechteKatalog()), JSON.stringify(k)).toBe(hier);
+    }
+    karte({ [LERNEN_SCHALTER]: "an" });
+    expect(rechteKatalog().find((x) => x.recht === LERNEN_RECHT)).toMatchObject({ art: "sonder", gruppe: "Qualität", standard: ["master", "chefin"], unentziehbar: ["master"] });
+    expect(saatFehlt(), "la saat existe dans une migration").toEqual([]);
+  });
+  it("le texte du code = celui de la migration 20261125230000 (catalogue ; semé une fois : geschaeftsfuehrung, administrator)", () => {
+    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125230000_tagesbericht_lernen.sql"), "utf8");
+    const [e] = SONDERRECHTE_HINTER_SCHALTER.filter((x) => x.recht === LERNEN_RECHT);
+    const lit = (x) => "'" + String(x).replace(/'/g, "''") + "'";
+    for (const t of [e.label, e.erklaerung, e.gruppe]) expect(sql, t).toContain(lit(t));
+    expect(sql).toContain("('" + LERNEN_RECHT + "', 'sonder', ");
+    expect(sql).toContain("array['master', 'chefin']::text[], array['master']::text[])");
+    const rp = sql.slice(sql.indexOf("insert into public.role_permissions"));
+    expect(rp).toContain("('geschaeftsfuehrung', '" + LERNEN_RECHT + "')");
+    expect(rp).toContain("('administrator', '" + LERNEN_RECHT + "')");
     expect(sql).toMatch(/if v_erster and to_regclass\('public\.role_permissions'\)/);
   });
 });

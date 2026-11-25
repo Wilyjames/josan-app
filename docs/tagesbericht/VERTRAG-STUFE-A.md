@@ -150,19 +150,21 @@ APRÈS faux : rien effacé). Verrou SHARE ROW EXCLUSIVE des trois tables au rée
 
 Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:lernen"] = "an"` (fiche
 `docs/schalter/tagesbericht-lernen.md`) ; l'une absente = 42501 « Lernvorschläge sind ausgeschaltet ». Qui : la
-**leitung** (`sonder.vollzugriff`, GF et Administrator) lit ; la **GF seule** (rôle `geschaeftsfuehrung`, `rollen_von`)
-décide ; tout compte bureau (Teamleiter compris), Mitarbeiter, inactif, anon → 42501. Aucun droit neuf. Toutes
+**leitung** (`sonder.vollzugriff`, GF et Administrator) lit ; décide la leitung qui tient le **droit**
+`sonder.tagesbericht_lernen_entscheiden` (`hat_recht_fuer` ; catalogue, standard master + chefin, semé à geschaeftsfuehrung
+et administrator — « master hat immer alles », 27.10 ; jamais un nom de rôle dans le code, Rechte-Regel ③) ; tout compte
+bureau (Teamleiter compris, même avec le droit), Mitarbeiter, inactif, anon → 42501. Un droit neuf (ci-dessus). Toutes
 `SECURITY DEFINER`, `search_path ''`, EXECUTE `authenticated` et `service_role` (jamais `anon`).
 
 | RPC | Paramètres | Qui | Rend |
 |---|---|---|---|
 | `tagesbericht_lernen_lesen` | — | leitung | `{ darf_entscheiden:bool, entscheide:[Entscheid] }` |
-| `tagesbericht_lernen_annehmen` | `p_funktion_id text, p_schluessel text, p_titel text, p_gueltig_ab date\|null` (null = aujourd'hui ; ≤ +90 j) | GF | `{ funktion_id, schluessel, art:"angenommen", thema_id, titel, gueltig_ab, position }` |
-| `tagesbericht_lernen_ablehnen` | `p_funktion_id text, p_schluessel text, p_grund text` (3–300 après trim) | GF | `{ funktion_id, schluessel, art:"abgelehnt", grund, am, rolle }` |
+| `tagesbericht_lernen_annehmen` | `p_funktion_id text, p_schluessel text, p_titel text, p_gueltig_ab date\|null` (null = aujourd'hui ; ≤ +90 j) | leitung + droit | `{ funktion_id, schluessel, art:"angenommen", thema_id, titel, gueltig_ab, position }` |
+| `tagesbericht_lernen_ablehnen` | `p_funktion_id text, p_schluessel text, p_grund text` (3–300 après trim) | leitung + droit | `{ funktion_id, schluessel, art:"abgelehnt", grund, am, rolle }` |
 
 ```
 Entscheid = { funktion_id, schluessel:"[0-9a-z]{1,7}", art:"angenommen"|"abgelehnt", grund|null, thema_id|null, am:iso,
-              rolle:"geschaeftsfuehrung" }          // JAMAIS un profil, un auteur, un texte du rapport
+              rolle:"leitung" }                     // JAMAIS un profil, un auteur, un texte du rapport
 ```
 
 Les propositions se CALCULENT au client (`lernen.js`, pur) : sources = `tagesbericht_team` puis `tagesbericht_lesen` de
