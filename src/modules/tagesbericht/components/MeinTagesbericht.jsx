@@ -321,6 +321,12 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   // la case entière (FIX8) : le bandeau des brouillons (F1) puis le Hinweis
   const hinweisFach = entwuerfe.length ? <>{entwuerfeBand}{hinweisTeil}</> : hinweisTeil;
 
+  // les blocs facultatifs après le panneau (E, E4, D4), chacun sous sa clé ; rendus dans la case des Ziele d'hier
+  const nachPanel = [
+    !nurLesen && zieleAn() ? <MeineZiele heute={heute} profilId={(bericht && bericht.profil_id) || null} bericht={bericht} /> : null,
+    !nurLesen && zielgespraechAn() ? <MeinZielgespraech heute={heute} profilId={(bericht && bericht.profil_id) || null} /> : null,
+    uebergabe ? <UebergabeNotiz /> : null,
+  ].filter(Boolean);
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
       {bandDa ? null : (
@@ -353,10 +359,10 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
         {inhalt}
       </div>
-      {!nurLesen && zieleAn() ? <MeineZiele heute={heute} profilId={(bericht && bericht.profil_id) || null} bericht={bericht} /> : null}
-      {!nurLesen && zielgespraechAn() ? <MeinZielgespraech heute={heute} profilId={(bericht && bericht.profil_id) || null} /> : null}
-      {/* D4 : l'Übergabe (soi seulement), APRÈS le panneau — clé AUS : rien, l'arbre d'hier aux mêmes octets */}
-      {uebergabe ? <UebergabeNotiz /> : null}
+      {/* E (Ziele), E4 (Zielgespräch) et D4 (Übergabe), APRÈS le panneau, dans UNE seule case — celle des Ziele d'hier
+          (intégration TB.2 int2) : une case d'enfant de plus décale l'useId de tout le panneau (MeineVertretung sous la clé
+          vertretung) ; clés E4/D4 AUS = l'arbre d'hier aux mêmes octets, Ziele seuls = le même élément à la même place. */}
+      {nachPanel.length === 0 ? null : nachPanel.length === 1 ? nachPanel[0] : <>{nachPanel[0]}{nachPanel[1]}{nachPanel[2]}</>}
     </div>
   );
 }
