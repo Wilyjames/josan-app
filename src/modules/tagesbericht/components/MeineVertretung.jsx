@@ -186,7 +186,8 @@ export function MeineVertretungAnsicht({ daten, laedt = false, fehler = null, da
             <span>{tt("Ende offen")}</span>
           </label>
           <div className="tb-werkzeug">
-            <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.von}>{tt("Eintragen")}</button>
+            <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.von}
+              title={!formular.von ? tt("Bitte zuerst „von“ wählen.") : ""}>{tt("Eintragen")}</button>
             <button type="button" className="tb-knopf" onClick={() => onFormular(null)}>{tt("Abbrechen")}</button>
           </div>
         </form>

@@ -13,6 +13,7 @@
 // ============================================================
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { heuteIso } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import {
   ERGEBNIS_WERTE, HINDERNIS_ARTEN, hindernisLabel, KLEIN_TEXT, MESSARTEN, quartalPlus, quartalVon, RICHTUNGEN, standLabel, ZWECK_SATZ,
@@ -287,7 +288,8 @@ function HindernisTafel({ jauge, funktionen, q, auszuege }) {
 /**
  * @param {{ heute:string, namen?:Record<string,string> }} props — namen : profil_id → nom (liste des comptes, lecture seule).
  */
-export default function ZieleTeam({ heute, namen = {} }) {
+export default function ZieleTeam({ heute: heuteProp, namen = {} }) {
+  const heute = heuteProp || heuteIso();   // audit-schirm-rendu : sans prop, le jour de Berlin (jamais une chute)
   const [anker, setAnker] = useState(heute);
   const q = quartalVon(anker) || quartalVon(heute);
   const { ziele: daten, laedt, fehler } = useZiele(q.von, q.bis);

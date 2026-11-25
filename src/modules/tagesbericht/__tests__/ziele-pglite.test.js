@@ -105,7 +105,7 @@ const ZIEL_DISPO = { art: "ziel", id: Z.dispoQ4, typ: "funktion", funktion_id: "
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, MIG, "20261125220000_tagesbericht_dialog.sql"] });   // B (Dialog) : hors du monde des Ziele
+  db = await weltAufbauen({ ohne: [...DAVOR, MIG, "20261125220000_tagesbericht_dialog.sql", "20261125230000_tagesbericht_lernen.sql"] });   // + G3 (Lernen) : lit les tables du lot 1   // B (Dialog) : hors du monde des Ziele
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -440,7 +440,9 @@ describe("Tagesbericht · E1 · Ziele", () => {
       if (e.isDirectory()) { if (e.name !== "__tests__") gehen(path.join(d, e.name)); } else if (/\.(js|jsx)$/.test(e.name)) dateien.push(path.join(d, e.name));
     } };
     gehen(wurzel);
-    for (const f of dateien) {
+    // G3 (lernen.js, 20261125230000) importe le détecteur EXISTANT de koordination/logic.js (istWiederkehrend), par
+    // décision du lot G3 relue M3 ; il ne touche ni aux Ziele ni à une note : hors de cette Brandmauer, nommé ici.
+    for (const f of dateien.filter((d) => path.basename(d) !== "lernen.js")) {
       const t = fs.readFileSync(f, "utf8");
       expect(t, f).not.toMatch(/(from|import)\s*\(?\s*["'][^"']*\/(notation|lohn[^"']*|statistik|koordination|praemie)[/"']/i);
     }
