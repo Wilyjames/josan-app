@@ -7,7 +7,7 @@ Tous les md5 (12) sont RECALCULÉS par M3 avec `git show <sha>:<chemin> | md5sum
 
 ## Prérequis
 - Posées AVANT 200000 (encore « ausstehend » dans le manifeste de e7448b1dd1 : état réel en staging et prod À CONFIRMER par M8) : 20261124220000 import, 20261124230000 erinnerung, 20261125000000 thema_garde, 20261125100000 datenschutz, 20261125110000 aufbewahrung, 20261125120000 kein_40001. 230000 G3 est sur la tête mais se pose à son rang (fiche 230000).
-- Réservé, NON commité : 20261125330000 A+2b (Art. 13 Angaben, handoff a2b-wip). Pas de fiche tant qu'il n'existe pas de branche.
+- 20261125330000 A+2b (Art. 13 Angaben, TB.2) : patchs `travail/TB.2/a2b-patches/` (3, base e7448b1dd1, 0 conflit) ; migration 8f7a59f9c153, inverse 95b54b171eb2 ; k97p M3 OUI SOUS RÉSERVE (k682). **Condition d'allumage de `tagesbericht:datenschutz` (ajoutée 08:2xZ) :** aucune garde technique n'empêche l'allumage avec des mentions incomplètes → AVANT l'UPDATE « an », sonde en lecture seule : la fonction de lecture des Angaben d'A+2b doit rendre `vollstaendig = true` (nom exact de la fonction à reprendre dans 330000) ; sinon NE PAS allumer. À acter aussi : l'Administrator peut écrire les mentions (leitung) ; la mention G2 (décision 6) attend le mécanisme de version du texte (TB.2).
 - F3/F4 (290000) : client seul, AUCUNE migration (vérifié sur ersatz/tb-f3f4-josan-diktat-r2 @a08a2d5186). Clé tagesbericht:josan : NON avant correction du filtre paie au mot entier (gmc8 : Resturlaub, Krankheitstage, Krankenstand, Krankenschein passent).
 - Un fichier dont la garde refuse s'arrête sans rien poser (P0001) : ne jamais contourner, poser d'abord le prérequis.
 
