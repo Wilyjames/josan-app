@@ -411,6 +411,8 @@ ${mitStatus(".tb-teamkal-zelle")}{border-color:var(--tb-st-rand);background:var(
 .tb-stamm-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border-bottom:1px solid var(--linie-weich);border-inline-start:3px solid var(--tb-farbe,transparent);font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:break-word}
 .tb-stamm-zeile:last-child{border-bottom:0}
 .tb-stamm-zeile>:first-child{flex:1 1 12rem;min-width:0;font-weight:600}
+/* banc 390 : le monogramme en tête de ligne (Stamm · Personen) reste rond — :first-child ne l'étire plus en ovale */
+.tb-stamm-zeile>.tb-monogramm{flex:0 0 auto;font-weight:700}
 .tb-stamm-zeile:is(button,[role=button]){width:100%;border-top:0;border-right:0;background:transparent;font:inherit;text-align:left;cursor:pointer}
 .tb-stamm-zeile:is(button,[role=button]):hover{background:color-mix(in oklab,var(--akzent) 5%,var(--flaeche))}
 .tb-stamm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}

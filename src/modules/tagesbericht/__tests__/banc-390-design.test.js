@@ -93,3 +93,21 @@ describe("② l'onglet actif est marqué", () => {
     });
   }
 });
+
+describe("③ le monogramme du Stamm · Personen reste rond", () => {
+  for (const { thema, design, n } of FAELLE) {
+    it(`[${n}] en tête de ligne (:first-child) : ni étiré ni rétréci, 2,5 rem de côté`, () => {
+      for (const breite of [360, 390, 1500]) {
+        const m = R.rechnen(PILE(thema, design, el("section", ["tb-stamm-form"]), el("ul", ["tb-stamm-liste"]), el("li", ["tb-stamm-zeile"]),
+          el("span", ["tb-monogramm"], { "aria-hidden": "true" }, ["first-child"])), { breite, thema });
+        expect(w(m, "flex"), "@" + breite).toBe("0 0 auto");
+        expect(w(m, "width")).toBe("2.5rem");
+        expect(w(m, "height")).toBe("2.5rem");
+        expect(w(m, "font-weight")).toBe("700");
+      }
+      // le premier enfant ordinaire d'une ligne garde sa règle (le champ prend la place)
+      const feld = R.rechnen(PILE(thema, design, el("li", ["tb-stamm-zeile"]), el("label", ["tb-feld"], {}, ["first-child"])), { breite: 390, thema });
+      expect(w(feld, "flex")).toBe("1 1 12rem");
+    });
+  }
+});
