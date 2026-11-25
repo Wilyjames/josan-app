@@ -9,6 +9,10 @@
 //    · une année dépliée (« Anzeigen », useAuskunft(jahr)) : chaque jour, ses entrées et ses Änderungsvermerke en
 //      clair (« Status geändert, vorher: … », « Zeit geändert, vorher: … », « Text geändert (alter Text nicht
 //      aufbewahrt) », « Geschwärzt am … — von dir / von der Geschäftsführung ») ;
+//    · G1 (R2 de TB.2) : ses quittances d'Auftrag (« Übernehmen », section `auftrag_quittungen` du sommaire,
+//      20261125340000) — jour, fonction, « Vertretung » le cas échéant, Frist, la référence de l'Auftrag
+//      (« tba-… », jamais un uuid) ; ce que le bloc « Aufträge » lui montre déjà. Ni Abteilung, ni qui a
+//      envoyé, ni le motif. Aucune quittance : le serveur n'envoie pas la section, rien n'est rendu ;
 //  Art. 20 : « Als Datei herunterladen » = le JSON reçu de tagesbericht_auskunft, TEL QUEL, sans ajout.
 //  Art. 17 : « Verlauf schwärzen » sur un jour qui a d'anciennes valeurs (statut, heures) : confirmation (frage),
 //  puis tagesbericht_text_schwaerzen(feld "verlauf", profil null = soi, la version lue). Abbrechen : aucun appel.
@@ -23,6 +27,7 @@ import { berlinTag } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
 import { FELDER, REGISTERFARBEN, statusLabel } from "../konstanten.js";
 import { useAuskunft, useSchwaerzen, auskunftHolen } from "../hooks.js";
+import { AUFTRAG_ID_MUSTER, fristText } from "../auftrag.js";
 import TextAnzeige from "./TextAnzeige.jsx";
 // A+3 · les sections d'étape (montées seulement quand le serveur les rend)
 import MeineDatenStufen from "./MeineDatenStufen.jsx";
@@ -188,6 +193,7 @@ export default function MeineDaten({ id, onSchliessen, herunterladen = dateiHeru
     const zu = Array.isArray(auskunft.zuordnungen) ? auskunft.zuordnungen : [];
     const er = Array.isArray(auskunft.erinnerungen) ? auskunft.erinnerungen : [];
     const jahre = Array.isArray(auskunft.jahre) ? auskunft.jahre : [];
+    const qu = (Array.isArray(auskunft.auftrag_quittungen) ? auskunft.auftrag_quittungen : []).filter((q) => q && typeof q === "object");
     const farbe = p && p.farbe ? (REGISTERFARBEN.find((f) => f.key === p.farbe) || { label: p.farbe }).label : "";
     inhalt = (
       <>
@@ -219,6 +225,20 @@ export default function MeineDaten({ id, onSchliessen, herunterladen = dateiHeru
             ))}
           </ul>
         ) : <p className="tb-hinweis">{tt("Keine")}</p>}
+        {qu.length ? (
+          <section aria-label={tt("Aufträge")} data-anker="tagesbericht.meine-daten.auftraege">
+            <h4>{tt("Aufträge")}</h4>
+            <ul>
+              {qu.map((q, i) => (
+                <li key={i} data-datum={q.datum}>
+                  {datumText(q.datum)} — {tt("Von dir übernommen")} · {q.funktion || tt("Funktion")}
+                  {q.art === "vertretung" ? ` · ${tt("Vertretung")}` : ""} · {tt("Frist")}: {fristText(q.frist)}
+                  {AUFTRAG_ID_MUSTER.test(String(q.auftrag_id || "")) ? ` · ${tt("Auftrag")} ${q.auftrag_id}` : ""}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {mitStufen(auskunft) ? <MeineDatenStufen auskunft={auskunft} /> : null}
         <h4>{tt("Tagesberichte")}</h4>
         {meldung && !meldung.datum ? <p className="tb-fehler" role="alert">{meldung.text}</p> : null}
