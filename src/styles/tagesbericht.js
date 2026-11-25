@@ -284,6 +284,10 @@ select.tb-feld-text{cursor:pointer}
 .tb-feld-text:is([readonly],:disabled){background:var(--flaeche-tief);color:var(--tx-body);resize:none;cursor:default}
 :is(.tb-tag-zeit,.tb-tag-status)>label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
 .tb-feld-text::placeholder{color:var(--tx-muted)}
+/* TB-3 (verdicts C-c7ed00c n° 1, G1-9decd87 n° 2) : JosanWahl.tb-feld-text — la classe tombe sur l'ENVELOPPE div.jw, pas
+   sur le bouton ; son cadre de champ entourait la pilule .jw-knopf, qui a déjà le sien (double cadre). L'enveloppe garde
+   sa place (bloc, pleine ligne) et perd son cadre : un seul cadre, celui du bouton. Aucun jeton neuf, rien à redire en sombre. */
+.jw.tb-feld-text{padding:0;border:0;border-radius:0;background:transparent}
 .tb-hinweis{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);text-wrap:pretty}
 /* un hinweis qui s'ouvre d'un geste (A5, « Wer liest meinen Bericht? ») : un lien calme de 44 px */
 button.tb-hinweis{display:inline-flex;align-items:center;align-self:flex-start;min-height:var(--tap);padding:0;border:0;background:transparent;color:var(--tx-muted);font:inherit;font-size:var(--fs-xs);text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}

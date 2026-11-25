@@ -516,6 +516,28 @@ describe("⑤ le téléphone d'abord : 44 px, le cadre qui défile, le mouvement
     expect(m.get("color-scheme").wert).toBe("dark");
   });
 
+  it("TB-3 · JosanWahl.tb-feld-text : l'enveloppe div.jw n'a plus de cadre (un seul cadre, celui du bouton), clair et sombre, 390 et 1500", () => {
+    const voir = [];
+    for (const thema of ["hell", "dunkel"]) {
+      for (const breite of [390, 1500]) {
+        for (const eltern of [[el("section", "tb-vorrat"), el("div", "tb-vorrat-aktion")], [el("section", "tb-stamm-form"), el("label", "tb-feld")], [el("div", "tb-auftrag-form")]]) {
+          const m = R.rechnen(PILE(thema, ...eltern, el("div", "jw", "tb-feld-text")), { breite, thema });
+          const w = (p) => (m.get(p) || {}).wert;
+          voir.push(thema + breite);
+          expect(w("border"), thema + " @" + breite).toBe("0");
+          for (const s of ["top", "right", "bottom", "left"]) expect(w("padding-" + s), thema + " @" + breite + " " + s).toBe("0");
+          expect(w("background"), thema + " @" + breite).toBe("transparent");
+          // la place de l'enveloppe ne change pas : bloc, pleine ligne
+          expect(w("display")).toBe("block");
+          expect(w("width")).toBe("100%");
+        }
+      }
+    }
+    // un vrai champ tb-feld-text garde son cadre
+    const f = R.rechnen(PILE("hell", el("div", "tb-feld"), el("input", "tb-feld-text")), { breite: 1500 });
+    expect(f.get("border").wert).toBe("1px solid var(--linie-stark)");
+    expect(voir.length).toBe(12);
+  });
   it("A6 : tb-matrix-zelle sur un <button> est remise à zéro, la chaleur garde son fond, le focus reste", () => {
     const nu = R.rechnen(PILE("hell", el("div", "tb-matrix"), el("div", "tb-matrix-zeile"), el("button", "tb-matrix-zelle")), { breite: 375 });
     expect(nu.get("background").wert).toBe("transparent");
