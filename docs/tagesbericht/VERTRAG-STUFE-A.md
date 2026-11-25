@@ -234,7 +234,7 @@ richtung:"hoechstens"|"mindestens", startwert, zielwert, einheit, folgt_auf, ver
 exactement ; Entwicklungsziel : jamais `messpunkt`) · `{ art:"schritt", id, ziel_id, titel, position, erledigt, archiviert }` ·
 `{ art:"stand", ziel_id, stand:"offen"|"in_arbeit"|"erledigt"|"zurueckgestellt", notiz, version }` ·
 `{ art:"abschluss", ziel_id, ergebnis:"erreicht"|"teilweise"|"nicht_erreicht", warum (obligatoire si ≠ erreicht), version }` (Funktionsziel
-seulement) · `{ art:"janein", ziel_id, erfuellt:bool, version }`. Version périmée → 40001.
+seulement) · `{ art:"janein", ziel_id, erfuellt:bool, version }`. Version périmée → PT409 (R0 ; le client le lit comme KONFLIKT_CODE).
 
 Refus de `tagesbericht_zielbezug_schreiben` (22023) : « Bitte zuerst den Tag speichern » · « Bitte zuerst einen Text zu dieser Aufgabe
 speichern » · « Dieses Ziel gilt an diesem Tag nicht » (clos, archivé, hors période) · « Dieses Ziel passt nicht zu dieser Aufgabe »
