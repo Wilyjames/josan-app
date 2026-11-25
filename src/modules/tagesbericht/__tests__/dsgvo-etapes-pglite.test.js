@@ -251,7 +251,10 @@ describe("Tagesbericht · A+3 · DSGVO des étapes", () => {
       version: 1, titel: "Tankbelege prüfen" });
     expect(n.find((x) => x.id === R.beaStellung)).toMatchObject({ art: "stellungnahme", von_rolle: "selbst", text: TXT.beaStellung, schwaerzbar: true });
     expect(a.dialog.punkte).toHaveLength(2);
-    expect(a.dialog.punkte[0]).toMatchObject({ dringend: true, status: "erledigt" });
+    // les deux points sont posés dans la même transaction (même gesetzt_am) : l'ordre « gesetzt_am, id » départage par
+    // un uuid aléatoire — on cherche le point par sa date, pas par son rang (banc instable 1 fois sur 2 sinon)
+    expect(a.dialog.punkte.find((p) => p.datum === "2026-11-17")).toMatchObject({ dringend: true, status: "erledigt" });
+    expect(a.dialog.punkte.find((p) => p.datum === "2027-01-15")).toMatchObject({ dringend: false, status: "offen" });
     for (const p of a.dialog.punkte) expect(Object.keys(p)).not.toContain("erledigt_von");
     expect(a.dialog.weitergaben.gegeben.map((w) => w.id).sort()).toEqual([W.beaCarl, W.neu].sort());
     expect(a.dialog.weitergaben.gegeben.find((w) => w.id === W.beaCarl)).toMatchObject({ notiz: TXT.wBea, schwaerzbar: true, version: 1 });
