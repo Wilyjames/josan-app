@@ -27,7 +27,7 @@ RÈGLES COMMUNES (Tagesbericht, josan-app). Elles s'appliquent à tous les agent
   - lancer tout `TZ=Europe/Berlin npx vitest run src/modules/tagesbericht/__tests__/ --maxWorkers=2` avec `PGLITE_MODELL_ORT=<ton worktree>/.pgmodell` : tout vert ;
   - si tu ajoutes une migration : `node scripts/db-manifest.mjs vergleich` doit rester à 0 écart non accepté (ajoute tes objets en `ausstehend` sous TON numéro de version dans `supabase/baseline/manifest-abweichungen.json`, mesurés) ;
   - JAMAIS `pkill vitest` ; à la fin, efface ton `.pgmodell` (le disque est compté).
-- **Git :**
+- **Git** (agents de M8.ctrl ; M3 et TB.2 : leur identité réelle, M3|m3@bus ou M8.tb2|tb2@bus) :
   - commit `git -c user.name=M8.ctrl -c user.email=m8ctrl@bus commit`, message en français « Tagesbericht <ETAPE> : … » ;
   - jamais de ligne Co-Authored-By ni Claude-Session, jamais de nom de modèle ;
   - jamais git stash, --no-verify ni git add -A ;
