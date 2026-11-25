@@ -794,7 +794,6 @@ describe("⑧ A+2 : Datenschutz (§18) — la carte Art. 13, « Meine Daten », 
     const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 18 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
-    });
   });
 });
 
