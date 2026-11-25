@@ -29,6 +29,10 @@
 //  F1 (fiche TB.2 FICHE 3, saisie éclair) — clé propre `tagesbericht:schnell`, EN PLUS de la clé du module, client
 //  seul (aucun serveur, aucune migration, aucun droit, aucune vue, aucun menu) : tant que `tagesberichtSchnellAn()`
 //  est faux, TagEditor, ThemaKarte et « Mein Tagesbericht » rendent les octets d'hier.
+//
+//  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
+//  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; la GF seule décide, jugé par le serveur). Aucun droit
+//  neuf, aucune vue neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -77,6 +81,16 @@ export const SCHNELL_SCHALTER = "tagesbericht:schnell";
  *  sans carte, carte illisible ou lecteur en panne : faux. */
 export function tagesberichtSchnellAn() {
   try { return tagesberichtAn() && schalterAn(SCHNELL_SCHALTER) === true; } catch { return false; }
+}
+
+/** G3 (Lernen, concept v7 §4 G) : la clé propre `tagesbericht:lernen` (fiche docs/schalter/tagesbericht-lernen.md). */
+export const LERNEN_SCHALTER = "tagesbericht:lernen";
+
+/** G3 : l'onglet « Vorschläge » de « Tagesberichte · Team » (propositions de tâches fixes, GF seule pour décider)
+ *  est-il allumé ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:lernen`) ; sans carte, carte
+ *  illisible ou lecteur en panne : faux. Aucune vue neuve, aucun menu, aucun droit : l'écran d'hier sinon. */
+export function tagesberichtLernenAn() {
+  try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */

@@ -41,6 +41,12 @@
 //      aucun paramètre de profil n'existe, ni ici ni au serveur ;
 //    · schwaerzen({ profil, datum, thema_id, feld, version }) → Tag (version + 1) ; profil null = soi, un autre :
 //      la leitung seule (42501) ; feld "verlauf" sans thema, un texte avec thema (22023) ; 40001 tel quel.
+//
+//  G3 (Lernen, 20261125230000, clés tagesbericht:modul ET tagesbericht:lernen) — `lernenRepository` :
+//    · quellen({ von, bis }) → { berichte } (tagesbericht_team, puis tagesbericht_lesen par personne : la leitung lit
+//      tout ; les profil_id ne servent qu'au calcul pur de lernen.js et n'en sortent jamais) ;
+//    · lesen() → { darf_entscheiden, entscheide } ; annehmen({ funktion_id, schluessel, titel, gueltig_ab }) ;
+//      ablehnen({ funktion_id, schluessel, grund }) — la GF seule décide (42501 sinon, Teamleiter compris).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -225,6 +231,90 @@ export const tagesberichtRepository = Object.freeze({
     };
     if (demoAktiv()) return demo(() => demoTagesbericht().schwaerzen(args), { schreibt: true });
     return aufruf(SCHWAERZEN_NICHT, (supabase) => supabase.rpc("tagesbericht_text_schwaerzen", args));
+  },
+});
+
+// ---- G3 · Lernen (20261125230000, clés tagesbericht:modul ET tagesbericht:lernen) ----
+const LERNEN_NICHT = "Lernvorschläge konnten nicht geladen werden.";
+const ENTSCHEID_NICHT = "Nicht entschieden — bitte erneut versuchen.";
+const LERN_SCHLUESSEL = /^[0-9a-z]{1,7}$/;
+
+/** Démo : les décisions de l'onglet (aucun serveur). Mêmes règles que tagesbericht_lernen_* : une décision par
+ *  fonction et schluessel, motif 3–300, pas de montant dans le titre ; la tâche passe par l'op « thema » du magasin. */
+let demoEntscheide = [];
+/** Bancs, et sortie du mode démo : aucune décision de démo. */
+export function _demoLernenZuruecksetzen() { demoEntscheide = []; }
+const demoRefus = (fehler, code = "22023") => ({ fehler, code });
+function demoEntscheidPruefen(funktion_id, schluessel) {
+  if (!LERN_SCHLUESSEL.test(String(schluessel || ""))) return demoRefus("Vorschlag ungültig");
+  const e = demoEntscheide.find((x) => x.funktion_id === funktion_id && x.schluessel === schluessel);
+  if (e) return demoRefus(e.art === "abgelehnt" ? "Vorschlag wurde abgelehnt — er kommt nicht wieder" : "Vorschlag schon übernommen");
+  return null;
+}
+
+/** G3 · les sources d'une période (≤ 400 jours) pour le calcul des propositions (lernen.js) : le tableau d'équipe,
+ *  puis le rapport de chaque personne (tagesbericht_lesen, la leitung lit tout). → { berichte:[Bericht] } | { fehler } */
+async function lernQuellenLesen({ von, bis } = {}) {
+  const team = await tagesberichtRepository.team({ von, bis });
+  if (istFehler(team)) return team;
+  const ids = [...new Set((team && Array.isArray(team.personen) ? team.personen : []).map((p) => p && p.profil_id).filter(Boolean))];
+  const berichte = [];
+  for (const profil of ids) {
+    const b = await tagesberichtRepository.lesen({ profil, von, bis });
+    if (istFehler(b)) return b;
+    berichte.push(b);
+  }
+  return { berichte };
+}
+
+/** G3 · la porte de l'apprentissage (la GF décide ; l'admin lit ; le serveur juge). */
+export const lernenRepository = Object.freeze({
+  /** Les sources (équipe + rapports) des `von`–`bis`. → { berichte } */
+  quellen: lernQuellenLesen,
+  /** Les décisions déjà prises. → { darf_entscheiden, entscheide:[{ funktion_id, schluessel, art, grund, thema_id, am, rolle }] } */
+  lesen() {
+    if (demoAktiv()) return demo(() => ({ darf_entscheiden: true, entscheide: demoEntscheide.map((e) => ({ ...e })) }));
+    return aufruf(LERNEN_NICHT, (supabase) => supabase.rpc("tagesbericht_lernen_lesen", {}));
+  },
+  /** « Als Thema übernehmen » : l'op « thema » existante, puis la décision (tout ou rien, au serveur). */
+  annehmen({ funktion_id, schluessel, titel, gueltig_ab = null } = {}) {
+    const args = { p_funktion_id: funktion_id || null, p_schluessel: schluessel || null, p_titel: titel == null ? null : String(titel), p_gueltig_ab: gueltig_ab || null };
+    if (demoAktiv()) {
+      return demo(() => {
+        const r = demoEntscheidPruefen(args.p_funktion_id, args.p_schluessel);
+        if (r) return r;
+        const t = String(args.p_titel || "").trim();
+        if (t.length < 1 || t.length > 120) return demoRefus("Titel: 1 bis 120 Zeichen");
+        if (/€|\d\s*(eur|euro)\b|\b(eur|euro)\s*\d|\d,\d{2}(?!\d)/i.test(t)) return demoRefus("Titel mit Betrag — nicht als feste Aufgabe");
+        const stamm = demoTagesbericht().stammLesen();
+        if (istFehler(stamm)) return stamm;
+        const themen = (stamm.themen || []).filter((x) => x.funktion_id === args.p_funktion_id && !x.archiviert);
+        const position = Math.min(999, themen.reduce((m, x) => Math.max(m, Number(x.position) || 0), 0) + 1);
+        const thema_id = globalThis.crypto.randomUUID();
+        const ab = args.p_gueltig_ab || new Date().toISOString().slice(0, 10);
+        const w = demoTagesbericht().stammSchreiben([{ art: "thema", id: thema_id, funktion_id: args.p_funktion_id, titel: t, position, gueltig_ab: ab }]);
+        if (istFehler(w)) return w;
+        demoEntscheide.push({ funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", grund: null, thema_id, am: new Date().toISOString(), rolle: "geschaeftsfuehrung" });
+        return { funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", thema_id, titel: t, gueltig_ab: ab, position };
+      }, { schreibt: true });
+    }
+    return aufruf(ENTSCHEID_NICHT, (supabase) => supabase.rpc("tagesbericht_lernen_annehmen", args));
+  },
+  /** « Ablehnen » : motif obligatoire (3 à 300 caractères) ; la proposition ne revient jamais. */
+  ablehnen({ funktion_id, schluessel, grund } = {}) {
+    const args = { p_funktion_id: funktion_id || null, p_schluessel: schluessel || null, p_grund: grund == null ? null : String(grund) };
+    if (demoAktiv()) {
+      return demo(() => {
+        const r = demoEntscheidPruefen(args.p_funktion_id, args.p_schluessel);
+        if (r) return r;
+        const g = String(args.p_grund || "").trim();
+        if (g.length < 3 || g.length > 300) return demoRefus("Grund ist Pflicht (3 bis 300 Zeichen)");
+        const e = { funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "abgelehnt", grund: g, thema_id: null, am: new Date().toISOString(), rolle: "geschaeftsfuehrung" };
+        demoEntscheide.push(e);
+        return { funktion_id: e.funktion_id, schluessel: e.schluessel, art: e.art, grund: g, am: e.am, rolle: e.rolle };
+      }, { schreibt: true });
+    }
+    return aufruf(ENTSCHEID_NICHT, (supabase) => supabase.rpc("tagesbericht_lernen_ablehnen", args));
   },
 });
 

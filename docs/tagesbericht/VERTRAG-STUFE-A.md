@@ -146,6 +146,36 @@ dans `event_log` ni `app_state`. Purge (A+1b) : un jour de l'année J vit jusqu'
 sans `tagesbericht:aufbewahrung_loeschen` = "an" ; `tagesbericht:datenschutz` ne l'arme pas), `P0001` (compte AVANT /
 APRÈS faux : rien effacé). Verrou SHARE ROW EXCLUSIVE des trois tables au réel seul ; à blanc, aucun.
 
+### 2 quater. Lernen (G3, `20261125230000` — concept v7 §4 G, axe T6 §2.4)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:lernen"] = "an"` (fiche
+`docs/schalter/tagesbericht-lernen.md`) ; l'une absente = 42501 « Lernvorschläge sind ausgeschaltet ». Qui : la
+**leitung** (`sonder.vollzugriff`, GF et Administrator) lit ; la **GF seule** (rôle `geschaeftsfuehrung`, `rollen_von`)
+décide ; tout compte bureau (Teamleiter compris), Mitarbeiter, inactif, anon → 42501. Aucun droit neuf. Toutes
+`SECURITY DEFINER`, `search_path ''`, EXECUTE `authenticated` et `service_role` (jamais `anon`).
+
+| RPC | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_lernen_lesen` | — | leitung | `{ darf_entscheiden:bool, entscheide:[Entscheid] }` |
+| `tagesbericht_lernen_annehmen` | `p_funktion_id text, p_schluessel text, p_titel text, p_gueltig_ab date\|null` (null = aujourd'hui ; ≤ +90 j) | GF | `{ funktion_id, schluessel, art:"angenommen", thema_id, titel, gueltig_ab, position }` |
+| `tagesbericht_lernen_ablehnen` | `p_funktion_id text, p_schluessel text, p_grund text` (3–300 après trim) | GF | `{ funktion_id, schluessel, art:"abgelehnt", grund, am, rolle }` |
+
+```
+Entscheid = { funktion_id, schluessel:"[0-9a-z]{1,7}", art:"angenommen"|"abgelehnt", grund|null, thema_id|null, am:iso,
+              rolle:"geschaeftsfuehrung" }          // JAMAIS un profil, un auteur, un texte du rapport
+```
+
+Les propositions se CALCULENT au client (`lernen.js`, pur) : sources = `tagesbericht_team` puis `tagesbericht_lesen` de
+chaque personne sur les 28 derniers jours ; seuil = le détecteur existant (`koordination/logic.js`, `istWiederkehrend` :
+3 jours distincts sur 28) ; par fonction ; un texte à montant ou à nom n'est jamais proposé ; `schluessel` = empreinte
+(`lib/erfahrung/lehren.js`) du texte normalisé ; une décision (acceptée ou refusée) ne se repropose jamais ; < 2 auteurs :
+ni jours ni nombre. « Annehmen » passe par l'op `thema` EXISTANTE de `tagesbericht_stamm_schreiben` (id neuf, position +1),
+puis écrit la décision — tout ou rien. Refus : 42501 (clé, compte, pas GF pour décider) · 22023 « Vorschlag ungültig »,
+« Funktion unbekannt oder archiviert », « Vorschlag wurde abgelehnt — er kommt nicht wieder », « Vorschlag schon
+übernommen », « Titel: 1 bis 120 Zeichen », « Titel mit Betrag — nicht als feste Aufgabe », « Gültig ab: heute bis
+höchstens 90 Tage im Voraus », « Grund ist Pflicht (3 bis 300 Zeichen) ». Aucune écriture dans `event_log` ni
+`app_state` (hors ce que l'op `thema` fait déjà). Écran : onglet « Vorschläge » de « Tagesberichte · Team » (§21).
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -191,6 +221,8 @@ tb-meine-daten-tag tb-korrektur tb-korrektur--geschwaerzt tb-schwaerzen tb-gesch
 tb-status-puecke tb-status-puck tb-status-puck--an tb-status-puck--zuletzt tb-zeit-wieimmer tb-geplant-block tb-geplant-kopf
 tb-geplant-punkt tb-geplant-text tb-geplant-aktion tb-thema--zu tb-thema-vorschau tb-thema-umschalter tb-schnell-leiste
 tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwuerfe   (F1 : saisie éclair, §19 ; la seule barre collante du module)
+tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
+tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
