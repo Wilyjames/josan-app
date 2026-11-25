@@ -22,9 +22,9 @@ export const DIKTAT_ZUSTIMMUNG_KEY = "tagesbericht:diktat";
 /** Le texte de l'accord (concept T5 §2.4, mot pour mot). */
 export const DIKTAT_ZUSTIMMUNG_TEXT = "Die Spracherkennung läuft nur auf diesem Gerät. Es wird kein Ton gespeichert oder gesendet.";
 
-/** La langue du moteur pour la langue de l'écran ; le rapport est écrit en allemand par défaut. */
-const SPRACHEN = Object.freeze({ de: "de-DE", fr: "fr-FR", en: "en-GB", tr: "tr-TR", pl: "pl-PL", ro: "ro-RO" });
-export const diktatSprache = (sprache) => SPRACHEN[String(sprache || "").slice(0, 2)] || SPRACHEN.de;
+/** La langue du moteur : TOUJOURS l'allemand (décision du propriétaire, relecture k97p N10) — le rapport s'écrit en
+ *  allemand, quelle que soit la langue de l'écran. Aucun paramètre ne la change. */
+export const DIKTAT_SPRACHE = "de-DE";
 
 const fenster = () => (typeof window === "undefined" ? null : window);
 
@@ -43,10 +43,10 @@ function kannLokal(Rek) {
  *  pour `{ langs: [lang], processLocally: true }`. « downloadable », « downloading », « unavailable », une erreur, une
  *  API absente : faux — et l'écran ne montre aucun micro.
  */
-export async function lokalBereit({ w = fenster(), sprache = "de" } = {}) {
+export async function lokalBereit({ w = fenster() } = {}) {
   const Rek = erkennerKlasse(w);
   if (!kannLokal(Rek)) return false;
-  try { return (await Rek.available({ langs: [diktatSprache(sprache)], processLocally: true })) === "available"; } catch { return false; }
+  try { return (await Rek.available({ langs: [DIKTAT_SPRACHE], processLocally: true })) === "available"; } catch { return false; }
 }
 
 /** L'accord de la personne sur cet appareil : true / false ; null quand le stockage ne répond pas. */
@@ -85,7 +85,7 @@ export function geraetSpeicher() {
  *  « ende », « nicht_verfuegbar », « nicht_lokal » (l'instance refuse processLocally : rien n'est démarré),
  *  « nicht_erlaubt » (pas d'accord), « verworfen » (jetée), « fehler:<code> ». Jamais de repli vers le service en ligne.
  */
-export function lokalDiktieren({ w = fenster(), sprache = "de", speicher = null, onText, onEnde } = {}) {
+export function lokalDiktieren({ w = fenster(), speicher = null, onText, onEnde } = {}) {
   const nichts = { stop: () => {}, verwerfen: () => {} };
   const sag = (g) => { if (typeof onEnde === "function") { try { onEnde(g); } catch { /* l'écran ne casse pas la dictée */ } } };
   const Rek = erkennerKlasse(w);
@@ -96,7 +96,7 @@ export function lokalDiktieren({ w = fenster(), sprache = "de", speicher = null,
   // processLocally AVANT start, et vérifié : une instance qui ne le garde pas ne démarre jamais.
   try { r.processLocally = true; } catch { /* vérifié juste après */ }
   if (r.processLocally !== true) { sag("nicht_lokal"); return nichts; }
-  r.lang = diktatSprache(sprache);
+  r.lang = DIKTAT_SPRACHE;
   r.interimResults = true;
   r.continuous = false;
   r.maxAlternatives = 1;

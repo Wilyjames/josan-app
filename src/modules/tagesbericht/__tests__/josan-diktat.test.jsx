@@ -33,7 +33,7 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
 import { JOSAN_SCHALTER, DIKTAT_SCHALTER, tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
 import { josanVorschlaege, vorschlagAnhaengen, istAbend, msBisAbend, nenntLohn, JOSAN_FELDER, MAX_ZEILEN } from "../josan.js";
-import { lokalBereit, lokalDiktieren, zustimmungLesen, DIKTAT_ZUSTIMMUNG_KEY } from "../diktat.js";
+import { lokalBereit, lokalDiktieren, zustimmungLesen, DIKTAT_ZUSTIMMUNG_KEY, DIKTAT_SPRACHE } from "../diktat.js";
 import { AUFTRAEGE_KEY } from "../../../lib/assistent/auftraege.js";
 
 const karte = (k) => schalterLeserSetzen(k == null ? null : () => k);
@@ -105,13 +105,30 @@ describe("① josan.js : ce qui est proposé, et ce qui ne l'est jamais", () => 
     // le livre inventé : son ordre « zeigen » d'hier n'y est pas non plus
     expect(josanVorschlaege(BUCH, { heute: HEUTE }).erledigt.map((z) => z.text)).not.toContain("Tourenliste verschickt");
   });
-  it("Krankenhaus · la paie se cherche comme MOT : « Krankenhausfahrt », « Tourabrechnung », « Nettogewicht » restent proposables", () => {
-    for (const t of ["Krankenhausfahrt Freitag planen", "Krankenhaus anfahren", "Tourabrechnung prüfen", "Nettogewicht notieren", "Krankenwagen umparken"]) expect(nenntLohn(t), t).toBe(false);
-    // les mots et les composés de paie restent écartés (liste fermée + racines)
-    for (const t of ["krank", "Krank gemeldet", "Krankmeldung weiterleiten", "Lohnabrechnung November", "Urlaubsantrag", "Überstunden prüfen",
-      "Netto prüfen", "Abrechnung Oktober", "Gehaltszettel", "Zeitbefund ansehen"]) expect(nenntLohn(t), t).toBe(true);
+  it("Krankenhaus · exception nommée : « Krankenhausfahrt », « Krankenhaus » restent proposables ; « Nettogewicht » aussi (netto/brutto = mot entier)", () => {
+    for (const t of ["Krankenhausfahrt Freitag planen", "Krankenhaus anfahren", "Nettogewicht notieren", "Wochenplan KW 48 geprüft", "Bauabschnitt aufräumen"]) expect(nenntLohn(t), t).toBe(false);
+    // mais « Krankenhaus » ne blanchit pas le reste du titre
+    expect(nenntLohn("Krankenhausfahrt, danach Krankmeldung abgeben")).toBe(true);
     const v = josanVorschlaege([{ id: "k1", titel: "Krankenhausfahrt Freitag planen", stand: "offen" }, { id: "k2", titel: "Krankmeldung weiterleiten", stand: "offen" }], { heute: HEUTE });
     expect(v.offen.map((z) => z.text)).toEqual(["Krankenhausfahrt Freitag planen"]);
+  });
+  it("paie/absence · les RACINES se cherchent partout dans le mot, composés compris (contre-vérification gmc8)", () => {
+    const FAELLE = [
+      // gmc8 : proposables à tort en r2
+      "Resturlaub", "Sonderurlaub beantragen", "Krankheitstage eintragen", "Krankenstand melden", "Krankenschein abgeben",
+      // gmc8 : déjà en r1
+      "Fehlzeiten", "Arbeitsunfähigkeit", "Arbeitsunfaehigkeit melden", "AU-Bescheinigung", "AU abgeben",
+      // racines
+      "krank", "Krank gemeldet", "Krankmeldung weiterleiten", "Lohnabrechnung November", "Nettolohn", "Gehaltszettel", "Monatsgehalt",
+      "Abrechnung Projekt", "Tourabrechnung prüfen", "Vorschuss buchen", "Lohnvorschuss", "Zeitbefund ansehen", "Stundenzettel", "Wochenstundenzettel",
+      "Urlaubsantrag", "Überstunden prüfen", "Netto prüfen", "Brutto", "Abwesenheit eintragen", "Entgelt",
+    ];
+    const durch = FAELLE.filter((t) => !nenntLohn(t));
+    expect(durch).toEqual([]);
+    const v = josanVorschlaege(FAELLE.map((titel, i) => ({ id: "p" + i, titel, stand: "offen" })), { heute: HEUTE });
+    expect(v.offen).toEqual([]);
+    // « au » minuscule dans un mot n'est pas « AU » : « Bauabschnitt », « Aufräumen » restent proposables
+    expect(nenntLohn("Aufräumen Lager")).toBe(false);
   });
   it("le soir à l'heure : msBisAbend dit combien d'attente jusqu'à 16 h (Berlin), 0 le soir", () => {
     expect(msBisAbend(NACHMITTAG)).toBe(60000);
@@ -549,9 +566,9 @@ describe("④ comportement (miniHooks)", async () => {
     mikro(b, "Geplante").props.onClick(); b = await rendern(e, R, 1);
     knoepfe(b, "Zustimmen und diktieren")[0].props.onClick(); b = await rendern(e, R, 1);
     instanzen[0].stop(); b = await rendern(e, R, 2);
-    expect(knoepfe(b, "Zustimmung zurückziehen")).toHaveLength(6);
-    // retiré sous UN champ → retiré partout, aucun bouton « zurückziehen » ne reste
-    knoepfe(b, "Zustimmung zurückziehen")[3].props.onClick(); b = await rendern(e, R, 2);
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toHaveLength(1);   // N8 : un seul pour tout l'écran
+    // retiré → retiré pour tous les micros, aucun bouton « zurückziehen » ne reste
+    knoepfe(b, "Zustimmung zurückziehen")[0].props.onClick(); b = await rendern(e, R, 2);
     expect(ls.getItem(DIKTAT_ZUSTIMMUNG_KEY)).toBeNull();
     expect(knoepfe(b, "Zustimmung zurückziehen")).toEqual([]);
     // un autre champ : « Diktieren » montre de nouveau l'accord, aucun moteur créé
@@ -564,7 +581,7 @@ describe("④ comportement (miniHooks)", async () => {
     ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");
     window.dispatchEvent(Object.assign(new Event("storage"), { key: DIKTAT_ZUSTIMMUNG_KEY }));
     b = await rendern(e, R, 2);
-    expect(knoepfe(b, "Zustimmung zurückziehen")).toHaveLength(6);   // l'événement storage est suivi
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toHaveLength(1);   // l'événement storage est suivi
     ls.removeItem(DIKTAT_ZUSTIMMUNG_KEY);                              // … sans prévenir cette fois
     mikro(b, "Erledigt").props.onClick(); b = await rendern(e, R, 1);
     expect(instanzen).toHaveLength(1);
@@ -634,5 +651,52 @@ describe("④ comportement (miniHooks)", async () => {
     const zwei = lokalDiktieren({ w: window, speicher: ls, onText, onEnde });
     zwei.stop();
     expect(Rek.prototype.stop).toHaveBeenCalledTimes(1);
+  });
+
+  it("N8 · un seul « Zustimmung zurückziehen » pour tout l'écran, plus un par champ ; retiré, la mention prend le focus", async () => {
+    const { Rek } = moteur();
+    const { ls } = umgebung({ rek: Rek }); k2(DIKTAT);
+    const e = el();
+    await rendern(e, R); await ruhe();
+    let b = await rendern(e, R, 2);
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toEqual([]);              // sans accord : rien à retirer
+    expect(finden(b, "data-anker", "tagesbericht.diktat.zustimmung")).toEqual([]);
+    ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");
+    window.dispatchEvent(Object.assign(new Event("storage"), { key: DIKTAT_ZUSTIMMUNG_KEY }));
+    b = await rendern(e, R, 2);
+    expect(finden(b, "data-anker", "tagesbericht.diktat")).toHaveLength(6);   // six micros…
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toHaveLength(1);           // … un seul retrait
+    for (const m of finden(b, "data-anker", "tagesbericht.diktat")) expect(knoepfe(m, "Zustimmung zurückziehen"), "sous un champ").toEqual([]);
+    knoepfe(b, "Zustimmung zurückziehen")[0].props.onClick();
+    b = await rendern(e, R, 1);
+    expect(ls.getItem(DIKTAT_ZUSTIMMUNG_KEY)).toBeNull();
+    const meldung = alle(finden(b, "data-anker", "tagesbericht.diktat.zustimmung"), (n) => n.props && n.props.role === "status")[0];
+    expect(text(meldung)).toContain("Zustimmung zurückgezogen");
+    expect(meldung.props.tabIndex).toBe(-1);
+    const f = { focus: vi.fn() };
+    meldung.props.ref(f);
+    expect(f.focus).toHaveBeenCalledTimes(1);
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toEqual([]);
+  });
+
+  it("N10 · la dictée parle toujours allemand (de-DE), quelle que soit la langue de l'écran", async () => {
+    expect(DIKTAT_SPRACHE).toBe("de-DE");
+    const { Rek, instanzen } = moteur();
+    const { ls } = umgebung({ rek: Rek });
+    ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");
+    for (const sprache of ["fr", "tr", "en", "pl"]) {
+      Rek.available.mockClear();
+      await lokalBereit({ w: window, sprache });
+      expect(Rek.available, sprache).toHaveBeenCalledWith({ langs: ["de-DE"], processLocally: true });
+      lokalDiktieren({ w: window, speicher: ls, sprache });
+      expect(instanzen.at(-1).lang, sprache).toBe("de-DE");
+    }
+    // la source : ni l'écran ni le micro ne passent la langue de l'écran au moteur
+    const MODUL_DIR = fileURLToPath(new URL("../", import.meta.url));
+    for (const f of ["components/TagEditor.jsx", "components/DiktatKnopf.jsx"]) {
+      const q = readFileSync(path.join(MODUL_DIR, f), "utf8");
+      expect(q, f).not.toMatch(/lokalBereit\(\{[^}]*sprache|sprache=\{|sprache,\s*speicher/);
+    }
+    expect(readFileSync(path.join(MODUL_DIR, "diktat.js"), "utf8")).not.toMatch(/fr-FR|en-GB|tr-TR/);
   });
 });

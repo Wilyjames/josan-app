@@ -67,7 +67,8 @@
 //  est le geste de la personne : la ligne s'AJOUTE au champ choisi (josan.vorschlagAnhaengen, jamais d'écrasement) et
 //  part par la voie habituelle (pause, puis tagesbericht_tag_schreiben). Josan ne touche jamais statut, Von ni Bis.
 //  F4 (clé tagesbericht:diktat) : en écriture, un micro sous chaque champ SEULEMENT si la reconnaissance tourne sur
-//  l'appareil (diktat.lokalBereit) ; le texte dicté final s'ajoute au champ comme une frappe. Clés AUS : le rendu d'hier.
+//  l'appareil (diktat.lokalBereit, toujours en de-DE) ; le texte dicté final s'ajoute au champ comme une frappe ; un SEUL
+//  « Zustimmung zurückziehen » pour tout l'écran (DiktatZustimmungLeiste). Clés AUS : le rendu d'hier.
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -92,7 +93,7 @@ import { tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
 import { istAbend, msBisAbend, vorschlagAnhaengen, JOSAN_FELDER } from "../josan.js";
 import { lokalBereit } from "../diktat.js";
 import JosanAbendKarte from "./JosanAbendKarte.jsx";
-import DiktatKnopf from "./DiktatKnopf.jsx";
+import DiktatKnopf, { DiktatZustimmungLeiste } from "./DiktatKnopf.jsx";
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -463,7 +464,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   useEffect(() => {
     if (!diktatSchalter) return undefined;
     let lebt = true;
-    Promise.resolve().then(() => lokalBereit({ sprache: activeLocale() })).then((ok) => { if (lebt) setDiktatLokal(ok === true); }, () => {});
+    Promise.resolve().then(() => lokalBereit()).then((ok) => { if (lebt) setDiktatLokal(ok === true); }, () => {});
     return () => { lebt = false; };
   }, [diktatSchalter]);
   useEffect(() => {
@@ -749,7 +750,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
                   onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
                   {...(diktatBereit ? { feldZusatz: (feld) => <DiktatKnopf feldLabel={tt((FELDER.find((x) => x.key === feld) || {}).label || "")}
-                    sprache={activeLocale()} onText={(text) => diktatNehmen(t.id, feld, text)} /> } : {})}
+                    onText={(text) => diktatNehmen(t.id, feld, text)} /> } : {})}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
                   {...(schnell ? { zweiSpalten: true, onFokus: (dedans) => fokusSetzen(t.id, dedans) } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})} />
@@ -758,6 +759,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           </section>
         );
       })}
+
+      {diktatBereit ? <DiktatZustimmungLeiste /> : null}
 
       {josanAn ? <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
         themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} /> : null}

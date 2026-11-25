@@ -3,13 +3,16 @@
 //  axe T5 §2.4 ; clé `tagesbericht:diktat`). Monté par TagEditor seulement si la clé est allumée ET si
 //  diktat.lokalBereit() a répondu « available » : sinon, aucun bouton (pas de bouton gris, pas d'explication).
 //
-//  <DiktatKnopf feldLabel="…" onText={(endText) => …} sprache="de" speicher?={localStorage} w?={window} />
+//  <DiktatKnopf feldLabel="…" onText={(endText) => …} speicher?={localStorage} w?={window} />
+//  <DiktatZustimmungLeiste speicher?={localStorage} w?={window} /> — UNE fois par écran (TagEditor) : le seul
+//  « Zustimmung zurückziehen » (relecture k97p N8). Le moteur parle toujours allemand (diktat.DIKTAT_SPRACHE, N10).
 //
 //  Sans accord sur cet appareil : « Diktieren » ouvre le texte d'accord (« Die Spracherkennung läuft nur auf
 //  diesem Gerät. Es wird kein Ton gespeichert oder gesendet. ») — « Zustimmen und diktieren » / « Abbrechen ».
 //  Accord donné : « Diktieren » écoute ; le texte provisoire se lit en gris sous le champ ; le texte FINAL va à
 //  `onText` (c'est le texte de la personne : TagEditor l'ajoute au champ, l'enregistrement part comme après une
-//  frappe). « Zustimmung zurückziehen » retire l'accord. Aucun son gardé, aucun son envoyé (diktat.js).
+//  frappe). « Zustimmung zurückziehen » (une seule fois, DiktatZustimmungLeiste) retire l'accord. Aucun son gardé,
+//  aucun son envoyé (diktat.js).
 //  L'ACCORD EST UN SEUL pour tout l'écran : chaque micro s'abonne (diktat.zustimmungAbonnieren, et l'événement
 //  `storage` pour un autre onglet) ; retiré sous un champ, les autres micros redemandent l'accord. Un moteur qui
 //  répond « nicht_erlaubt » (accord retiré ailleurs) ramène le dialogue d'accord, avec un motif en allemand.
@@ -33,7 +36,7 @@ const GRUND_TEXT = Object.freeze({
 });
 
 /** L'accord de l'appareil, partagé par tous les micros de l'écran (et suivi d'un onglet à l'autre). */
-function useDiktatZustimmung(speicher, w) {
+export function useDiktatZustimmung(speicher, w) {
   const [zustimmung, setZustimmung] = useState(() => zustimmungLesen(speicher) === true);
   useEffect(() => {
     const lesen = () => setZustimmung(zustimmungLesen(speicher) === true);
@@ -50,7 +53,33 @@ function useDiktatZustimmung(speicher, w) {
   return [zustimmung, setZustimmung];
 }
 
-export default function DiktatKnopf({ feldLabel = "", onText, sprache = "de", speicher = geraetSpeicher(), w }) {
+/** Le seul « Zustimmung zurückziehen » de l'écran (N8) : visible tant que l'accord est donné ; retiré, la mention
+ *  « Zustimmung zurückgezogen » prend le focus (il ne retombe pas sur la page) et chaque micro redemandera l'accord. */
+export function DiktatZustimmungLeiste({ speicher = geraetSpeicher(), w }) {
+  const [zustimmung, setZustimmung] = useDiktatZustimmung(speicher, w);
+  const [zurueck, setZurueck] = useState(false);
+  const fokus = useRef(false);
+  const fokusRef = (el) => {
+    if (!el || !fokus.current) return;
+    fokus.current = false;
+    try { if (typeof el.focus === "function") el.focus(); } catch { /* rien à faire */ }
+  };
+  const zurueckziehen = () => { zustimmungSetzen(speicher, false); setZustimmung(false); fokus.current = true; setZurueck(true); };
+  if (!zustimmung && !zurueck) return null;
+  return (
+    <div className="tb-diktat" data-anker="tagesbericht.diktat.zustimmung">
+      {zustimmung ? (
+        <div className="tb-werkzeug">
+          <button type="button" className="tb-knopf" onClick={zurueckziehen}>{tt("Zustimmung zurückziehen")}</button>
+        </div>
+      ) : (
+        <p className="tb-diktat-text" role="status" tabIndex={-1} ref={fokusRef}>{tt("Zustimmung zurückgezogen — „Diktieren“ fragt wieder.")}</p>
+      )}
+    </div>
+  );
+}
+
+export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetSpeicher(), w }) {
   const [zustimmung, setZustimmung] = useDiktatZustimmung(speicher, w);
   const [stand, setStand] = useState("ruhe");         // ruhe · frage · hoert
   const [vorlaeufig, setVorlaeufig] = useState("");
@@ -81,7 +110,7 @@ export default function DiktatKnopf({ feldLabel = "", onText, sprache = "de", sp
     setMeldung(""); setVorlaeufig("");
     let vorbei = false;
     const l = lokalDiktieren({
-      ...(w ? { w } : {}), sprache, speicher,
+      ...(w ? { w } : {}), speicher,
       onText: (text, endgueltig) => {
         if (!endgueltig) { setVorlaeufig(text); return; }
         setVorlaeufig("");
@@ -108,7 +137,6 @@ export default function DiktatKnopf({ feldLabel = "", onText, sprache = "de", sp
     starten();
   };
   const abbrechen = () => { setMeldung(""); fokus.current = "diktieren"; setStand("ruhe"); };
-  const zurueckziehen = () => { zustimmungSetzen(speicher, false); setZustimmung(false); setMeldung(""); fokus.current = "diktieren"; setStand("ruhe"); };
   const beenden = () => { const l = lauf.current; if (l) l.stop(); };
 
   return (
@@ -135,9 +163,6 @@ export default function DiktatKnopf({ feldLabel = "", onText, sprache = "de", sp
               {tt("Diktieren")}
             </button>
           )}
-          {zustimmung && stand === "ruhe" ? (<>{" "}
-            <button type="button" className="tb-knopf" onClick={zurueckziehen}>{tt("Zustimmung zurückziehen")}</button>
-          </>) : null}
         </div>
       )}
       {stand === "hoert" && vorlaeufig ? <p className="tb-diktat-vorlaeufig">{vorlaeufig}</p> : null}

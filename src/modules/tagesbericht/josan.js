@@ -15,10 +15,9 @@
 //   · jamais un champ écrasé : la ligne s'ajoute à la fin (`vorschlagAnhaengen`) ; déjà présente, rien ne change ;
 //   · le texte du rapport n'est JAMAIS envoyé à un modèle de langue (Q7, limite du propriétaire), et ce
 //     fichier n'en appelle aucun : le brouillon se fait règle par règle, sans modèle ;
-//   · aucune donnée de paie : un ordre qui nomme la paie (liste fermée PAIE_WOERTER) n'est jamais proposé ; le mot
-//     est cherché comme MOT (limites Unicode), pas comme morceau : « Krankenhausfahrt », « Tourabrechnung »,
-//     « Nettogewicht » restent proposables ; les composés de paie (« Lohnabrechnung », « Urlaubsantrag ») sont pris
-//     par les racines PAIE_STAEMME, qui ouvrent un mot ;
+//   · aucune donnée de paie ni d'absence : un ordre qui porte une racine de PAIE_WURZELN (cherchée partout dans le
+//     mot : « Resturlaub », « Krankheitstage »), un mot PAIE_WOERTER (netto, brutto) ou « AU » n'est jamais proposé ;
+//     exception nommée PAIE_AUSNAHMEN (« Krankenhaus », « Krankenhausfahrt » restent proposables) ;
 //   · une simple consultation (ordre `stufe: "zeigen"`, née déjà soldée dans auftraege.js) n'est pas un travail :
 //     elle n'est jamais proposée comme « Heute erledigt » ;
 //   · ce qui décrit, pas ce qui juge : le titre de l'ordre tel que la personne l'a donné, sans personne, sans
@@ -43,26 +42,38 @@ const OFFEN = "offen";
 /** La stufe d'une simple consultation (auftraege.js STUFE.ZEIGEN) : jamais « Heute erledigt ». */
 const ZEIGEN = "zeigen";
 
-/** LISTE FERMÉE des mots de paie : un ordre qui en porte un n'est jamais proposé (P2/P6 : NON ; aucun lien paie). */
-export const PAIE_WOERTER = Object.freeze([
-  "lohn", "gehalt", "entgelt", "vorschuss", "abrechnung", "urlaub", "abwesenheit", "krank", "zeitbefund",
-  "stundenzettel", "arbeitszeitkonto", "überstunden", "ueberstunden", "lohnsteuer", "sozialversicherung", "netto", "brutto",
+/** LISTE FERMÉE des RACINES de paie et d'absence : cherchées PARTOUT dans le mot, composés compris
+ *  (« Resturlaub », « Sonderurlaub », « Krankheitstage », « Nettolohn », « Monatsgehalt », « Lohnvorschuss »,
+ *  « Tourabrechnung » — « Abrechnung » reste écartée telle quelle). Un ordre qui en porte une n'est jamais proposé. */
+export const PAIE_WURZELN = Object.freeze([
+  "urlaub", "krank", "krankheit", "krankenstand", "krankenschein", "fehlzeit", "arbeitsunfaehig", "arbeitsunfähig",
+  "lohn", "gehalt", "abrechnung", "vorschuss", "zeitbefund", "stundenzettel",
+  "entgelt", "abwesenheit", "überstunden", "ueberstunden", "arbeitszeitkonto", "sozialversicherung",
 ]);
-/** Les racines de paie qui OUVRENT un mot composé (« Lohnabrechnung », « Gehaltszettel », « Urlaubsantrag »,
- *  « Krankmeldung ») ; « krank » seul n'en est pas une : « Krankenhaus », « Krankenwagen » ne parlent pas de paie. */
-export const PAIE_STAEMME = Object.freeze([
-  "lohn", "gehalt", "entgelt", "vorschuss", "urlaub", "abwesenheit", "zeitbefund", "stundenzettel", "arbeitszeitkonto",
-  "überstunden", "ueberstunden", "krankmeld", "krankschreib", "krankgeschrieben", "sozialversicherung",
-]);
-// Limites de MOT Unicode (\b de JS ne connaît pas « ü ») ; un mot de la liste peut porter une flexion courte.
+/** Mots de paie cherchés comme MOT ENTIER (limites Unicode) : ils sont trop courts pour une racine
+ *  (« Nettogewicht » ne parle pas de paie). */
+export const PAIE_WOERTER = Object.freeze(["netto", "brutto"]);
+/** EXCEPTIONS NOMMÉES : ces mots contiennent une racine sans parler de paie. Elles sont retirées du titre AVANT
+ *  la recherche — le reste du titre est toujours lu (« Krankenhausfahrt, danach Krankmeldung » reste écarté). */
+export const PAIE_AUSNAHMEN = Object.freeze(["krankenhaus"]);
+// \b de JS ne connaît pas « ü » : limites de mot Unicode.
 const VOR = "(?<![\\p{L}\\p{N}])", NACH = "(?![\\p{L}\\p{N}])";
-const PAIE_RE = new RegExp(
-  VOR + "(?:(?:" + PAIE_WOERTER.join("|") + ")(?:e|en|er|es|s|n)?" + NACH + "|(?:" + PAIE_STAEMME.join("|") + "))", "iu");
+const WURZEL_RE = new RegExp("(?:" + PAIE_WURZELN.join("|") + ")", "iu");
+const WORT_RE = new RegExp(VOR + "(?:" + PAIE_WOERTER.join("|") + ")" + NACH, "iu");
+/** « AU » (Arbeitsunfähigkeit, « AU-Bescheinigung ») : en MAJUSCULES et comme mot — « au » dans « Bauabschnitt »
+ *  ou « Aufräumen » n'en est pas un. */
+const AU_RE = new RegExp(VOR + "AU" + NACH, "u");
+const AUSNAHME_RE = new RegExp("(?:" + PAIE_AUSNAHMEN.join("|") + ")", "giu");
 
 const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
 
-/** Un titre d'ordre nomme-t-il la paie ? */
-export const nenntLohn = (titel) => PAIE_RE.test(txt(titel));
+/** Un titre d'ordre nomme-t-il la paie ou une absence ? */
+export const nenntLohn = (titel) => {
+  const t = txt(titel);
+  if (AU_RE.test(t)) return true;
+  const ohne = t.replace(AUSNAHME_RE, " ");
+  return WURZEL_RE.test(ohne) || WORT_RE.test(ohne);
+};
 
 /** L'heure de Berlin d'un instant (0–23), ou null. */
 export function berlinStunde(jetzt) {

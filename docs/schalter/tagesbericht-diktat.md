@@ -11,10 +11,10 @@
 
 ## AN (`"an"`, und `tagesbericht:modul` = `"an"`)
 
-- Ein Knopf **„Diktieren“** unter jedem Feld der eigenen Eingabe — **nur** wenn der Browser die Spracherkennung **auf dem Gerät** anbietet: `SpeechRecognition.available({ langs: ["de-DE"], processLocally: true })` antwortet `"available"` **und** die Instanz nimmt `processLocally = true` an. Sonst (keine API, `"downloadable"`, `"downloading"`, `"unavailable"`, Fehler): **kein Knopf**, keine Erklärung, kein Ausweichen auf den Online-Dienst des Browsers. Nie in der Leseansicht der GF.
+- Ein Knopf **„Diktieren“** unter jedem Feld der eigenen Eingabe — **nur** wenn der Browser die Spracherkennung **auf dem Gerät** anbietet: `SpeechRecognition.available({ langs: ["de-DE"], processLocally: true })` (die Sprache des Motors ist **immer Deutsch**, `de-DE`, gleich welche Sprache der Bildschirm hat — Entscheid des Eigentümers) antwortet `"available"` **und** die Instanz nimmt `processLocally = true` an. Sonst (keine API, `"downloadable"`, `"downloading"`, `"unavailable"`, Fehler): **kein Knopf**, keine Erklärung, kein Ausweichen auf den Online-Dienst des Browsers. Nie in der Leseansicht der GF.
 - `processLocally = true` wird **vor** `start()` gesetzt und geprüft; eine Instanz, die es nicht behält, startet nie.
-- **Eigene Zustimmung** pro Gerät, widerrufbar: `localStorage["tagesbericht:diktat"] = "ja"` (nicht die Zustimmung der Josan-Stimme `josan:assistent:stimme`: anderer Zweck, anderer Inhalt). Text: „Die Spracherkennung läuft nur auf diesem Gerät. Es wird kein Ton gespeichert oder gesendet.“ — „Zustimmen und diktieren“ / „Abbrechen“; danach „Zustimmung zurückziehen“.
-- **Eine Zustimmung für den ganzen Bildschirm:** alle Mikrofone hören auf dieselbe Zustimmung (gemeinsames Abonnement in `diktat.js`, dazu das `storage`-Ereignis anderer Tabs). Unter einem Feld zurückgezogen, ist sie überall zurückgezogen; „Diktieren“ fragt dann wieder. Antwortet der Motor „nicht_erlaubt“, kommt der Zustimmungsdialog zurück, mit dem Grund „Die Zustimmung zum Diktat auf diesem Gerät fehlt — bitte zuerst zustimmen.“
+- **Eigene Zustimmung** pro Gerät, widerrufbar: `localStorage["tagesbericht:diktat"] = "ja"` (nicht die Zustimmung der Josan-Stimme `josan:assistent:stimme`: anderer Zweck, anderer Inhalt). Text: „Die Spracherkennung läuft nur auf diesem Gerät. Es wird kein Ton gespeichert oder gesendet.“ — „Zustimmen und diktieren“ / „Abbrechen“; danach **ein einziges** „Zustimmung zurückziehen“ für den ganzen Bildschirm (nicht unter jedem Feld); zurückgezogen, erhält die Meldung „Zustimmung zurückgezogen — „Diktieren“ fragt wieder.“ den Fokus.
+- **Eine Zustimmung für den ganzen Bildschirm:** alle Mikrofone hören auf dieselbe Zustimmung (gemeinsames Abonnement in `diktat.js`, dazu das `storage`-Ereignis anderer Tabs). Zurückgezogen (einmal für den ganzen Bildschirm), fragt jedes „Diktieren“ wieder. Antwortet der Motor „nicht_erlaubt“, kommt der Zustimmungsdialog zurück, mit dem Grund „Die Zustimmung zum Diktat auf diesem Gerät fehlt — bitte zuerst zustimmen.“
 - **Fokus:** jeder Zustandswechsel aus einem Tippen gibt den Fokus an den nächsten Knopf („Zustimmen und diktieren“ → „Diktat beenden: {Feld}“ → „Diktieren: {Feld}“), nie an die Seite. Eine einzige, immer vorhandene Statusregion (`role="status"`) sagt Zustand und Grund an; der vorläufige Text wird gezeigt, nicht Wort für Wort angesagt.
 - **Verlassen des Bildschirms:** die Diktat-Instanz wird mit `abort()` verworfen (nicht `stop()`), die Handler sofort freigegeben; danach kommt kein Text mehr an.
 - Der vorläufige Text erscheint grau unter dem Feld; der endgültige wird ans Feld **angehängt** — es ist der Text der Person (kein „Vorschlag“), gespeichert wie eine Eingabe.
@@ -26,15 +26,15 @@
 - **Art. 13:** Die Diktierfunktion verarbeitet Sprache nur auf dem Gerät; der Hinweis kann das in einer späteren Fassung erwähnen (eine neue Fassung ist eine Serveränderung, `tagesbericht_hinweis_fassung()`, nicht Teil von F4). F4 verwendet kein Sprachmodell.
 - **Art. 28:** Für die Diktierfunktion fließen keine Daten an einen Dienstleister.
 
-## Offen (Entscheid, nicht Code)
+## Entscheide des Eigentümers (Durchsicht k97p)
 
-- Name des Zustimmungsschlüssels im `localStorage`: `tagesbericht:diktat` ist gleich dem Namen des `read_from`-Schlüssels (keine technische Kollision, aber verwechselbar). Ein eigener Name (`tagesbericht:diktat:zustimmung`) verlangt einen **zusätzlichen** Eintrag in `src/modules/diagnose/sammler.js` — vor dem Einschalten zu entscheiden.
-- Sprache des Motors: sie folgt der Sprache des Bildschirms (`diktatSprache`), der Bericht ist standardmäßig deutsch — im Konzept zu bestätigen.
-- „Zustimmung zurückziehen“ steht unter jedem Mikrofon; ein einziger Ort im Editor wäre ruhiger (Gestaltung, nicht Datenschutz).
+- **N8 — umgesetzt:** ein einziges „Zustimmung zurückziehen“ pro Bildschirm (`DiktatZustimmungLeiste`), keines mehr unter den Feldern.
+- **N10 — umgesetzt:** die Sprache des Motors ist fest `de-DE` (`diktat.js` `DIKTAT_SPRACHE`); die Sprache des Bildschirms ändert sie nicht.
+- **N9 — abgelehnt:** der Zustimmungsschlüssel im `localStorage` bleibt `tagesbericht:diktat` (gleicher Name wie der `read_from`-Schlüssel, keine technische Kollision); keine Umbenennung, kein neuer Eintrag in `sammler.js`.
 
 ## Beweise
 
-`src/modules/tagesbericht/__tests__/josan-diktat.test.jsx` — ② „aucun son conservé“ (Quellen: kein Mikrofon, keine Aufnahme, nur die Zustimmung geschrieben; `processLocally` vor `start`) · ③ AUS byte-gleich, erstes Rendering ohne Mikrofon · ④ „Diktat fehlt ohne lokale Erkennung“ (7 Fälle + Gegenprobe 6 Mikrofone), „kein Mikrofon ohne Zustimmung“, „kein Ton gespeichert“ (kein `getUserMedia`, kein `MediaRecorder`, kein `fetch`; im Speicher nur Zustimmung und der bisherige Text-Entwurf), Instanz ohne `processLocally` startet nie; „R1“ eine Zustimmung für alle Mikrofone, „R2“ Fokus, „R3“ `abort()` beim Verwerfen. Styles: `styles.test.js` ⑪.
+`src/modules/tagesbericht/__tests__/josan-diktat.test.jsx` — ② „aucun son conservé“ (Quellen: kein Mikrofon, keine Aufnahme, nur die Zustimmung geschrieben; `processLocally` vor `start`) · ③ AUS byte-gleich, erstes Rendering ohne Mikrofon · ④ „Diktat fehlt ohne lokale Erkennung“ (7 Fälle + Gegenprobe 6 Mikrofone), „kein Mikrofon ohne Zustimmung“, „kein Ton gespeichert“ (kein `getUserMedia`, kein `MediaRecorder`, kein `fetch`; im Speicher nur Zustimmung und der bisherige Text-Entwurf), Instanz ohne `processLocally` startet nie; „R1“ eine Zustimmung für alle Mikrofone, „R2“ Fokus, „R3“ `abort()` beim Verwerfen, „N8“ ein einziges Zurückziehen, „N10“ immer `de-DE`. Styles: `styles.test.js` ⑪.
 
 ## Vor dem Einschalten
 
