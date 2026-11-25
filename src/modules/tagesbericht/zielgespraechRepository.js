@@ -8,14 +8,22 @@
 //    · uebersicht()           → { heute, darf_planen, personen:[{ profil_id, letztes, naechstes, status }] }   (leitung)
 //    · schreiben(op)          → Gespraech   (op : planen · verschieben · absagen · vorbereiten · freigeben · protokoll ·
 //                                            abschliessen · bestaetigen · stellungnahme)
+//  Conflit de version : le serveur lève PT409, rendu ici en KONFLIKT_CODE (fehlerAus ci-dessous).
 //  Aucune note, aucun classement, aucun lien avec une rémunération ; aucun import d'un autre module métier.
 // ============================================================
-import { demoAktiv, fehlerAus, demoStoerungAntwort } from "./repository.js";
+import { demoAktiv, fehlerAus as fehlerAusBasis, demoStoerungAntwort, KONFLIKT_CODE } from "./repository.js";
 import { demoStoerung } from "./demo.js";
 import { FRIST_TAGE, PROTOKOLL_SCHLUESSEL, plusTage, protokollFehler, protokollLeer } from "./zielgespraech.js";
 
 const NICHT = "Zielgespräche konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";
+
+/** Le serveur dit « version dépassée » par PT409 (HTTP 409, jamais rejoué — règle de la maison 20261021225500, FIX6) :
+ *  pour les écrans, c'est le conflit habituel (KONFLIKT_CODE). Le reste suit la porte de la Stufe A. */
+export function fehlerAus(error, generisch) {
+  const e = error && String(error.code || "") === "PT409" ? { ...error, code: KONFLIKT_CODE, message: error.message } : error;
+  return fehlerAusBasis(e, generisch);
+}
 
 let bancClient = null;
 /** Bancs : poser un client simulé (sinon le client de la maison, chargé au premier appel). */
@@ -82,7 +90,7 @@ function demoSchreiben(op) {
   }
   const g = w.gespraeche.find((x) => x.id === op.id);
   if (!g) return fehler("Zielgespräch unbekannt");
-  if (op.version !== g.version) return fehler("Ein anderes Gerät war schneller — bitte neu laden", "40001");
+  if (op.version !== g.version) return fehler("Ein anderes Gerät war schneller — bitte neu laden", KONFLIKT_CODE);
   const offen = g.status === "geplant";
   const ich = ["vorbereiten", "freigeben", "bestaetigen", "stellungnahme"].includes(op.art) ? g.profil_id : "demo-gf";
   if (["verschieben", "absagen", "protokoll", "abschliessen", "vorbereiten", "freigeben"].includes(op.art) && !offen) return fehler("Eingabe ungültig — das Zielgespräch ist nicht mehr offen");

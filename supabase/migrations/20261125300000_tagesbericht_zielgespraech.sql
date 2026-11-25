@@ -35,7 +35,7 @@
 --    · tagesbericht_zielgespraech_schreiben(op)        UNE op, LISTE BLANCHE des clés (toute autre → 22023) :
 --        planen · verschieben · absagen · protokoll · abschliessen      la GF (celle qui a ouvert, sauf planen)
 --        vorbereiten · freigeben · bestaetigen · stellungnahme          la personne de l'entretien
---      version périmée → 40001 ; planen rejoué (même id, même contenu) → la ligne telle quelle.
+--      version périmée → PT409 (HTTP 409, jamais rejoué : règle de la maison 20261021225500 / FIX6) ; planen rejoué (même id, même contenu) → la ligne telle quelle.
 --    · tagesbericht_zielgespraeche_uebersicht()       leitung : par personne, des DATES et un statut (dernier,
 --                                                     prochain), aucun chiffre, aucun tri par valeur.
 --  ⑤ internes (EXECUTE service_role seul) : tagesbericht_zielgespraech_an(), tagesbericht_zielgespraech_konto(),
@@ -487,7 +487,7 @@ begin
       raise exception 'Keine Berechtigung — nur die Person selbst' using errcode = '42501';
     end if;
     if (p_op ->> 'version')::int is distinct from g.version then
-      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';
     end if;
     if v_art in ('verschieben', 'absagen', 'protokoll', 'abschliessen', 'vorbereiten', 'freigeben') and g.status <> 'geplant' then
       raise exception 'Eingabe ungültig — das Zielgespräch ist nicht mehr offen' using errcode = '22023';

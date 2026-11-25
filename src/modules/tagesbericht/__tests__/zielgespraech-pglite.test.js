@@ -12,7 +12,8 @@
 //     clé hors liste, autre personne (42501), après freigabe → 22023 ; freigeben → cloche à la GF
 //   ④ protocole : structure fermée ; refus · échelle / note / classement / prime (P4) → 22023 (clé de tête et
 //     clé imbriquée), valeur numérique → 22023, objectif d'un collègue → 22023 ; refus · GF qui n'a pas ouvert,
-//     Admin, personne → 42501 ; brouillon invisible à la personne ; version → 40001
+//     Admin, personne → 42501 ; brouillon invisible à la personne ; version périmée → PT409
+//   ⑫ aucune fonction de 20261125300000 ne contient 40001 (règle de la maison : PT409, jamais rejoué)
 //   ⑤ abschliessen : refus · protocole vide, date future → 22023 ; la personne voit le protocole ; cloche
 //   ⑥ bestätigen : les Entwicklungsziele CONVENUS naissent (sans verdict, Stand offen, lisibles par la personne et
 //     la leitung) ; refus · bestätigen d'un autre (GF comprise) → 42501, deux fois → 22023
@@ -200,7 +201,7 @@ describe("Tagesbericht · E4 · Zielgespräch", () => {
     expect(await code(op("gf2", { art: "verschieben", id: G.bea, version: 1, datum: "2026-11-26" }))).toBe("42501");
     const v = await op("gf", { art: "verschieben", id: G.bea, version: 1, datum: "2026-11-19", termin_ref: "dispo-termin-demo-1" });
     expect(v).toMatchObject({ datum: "2026-11-19", termin_ref: "dispo-termin-demo-1", version: 2 });
-    expect(await code(op("gf", { art: "verschieben", id: G.bea, version: 1, datum: "2026-11-23" })), "version périmée").toBe("40001");
+    expect(await code(op("gf", { art: "verschieben", id: G.bea, version: 1, datum: "2026-11-23" })), "version périmée → PT409").toBe("PT409");
     expect((await glocken("bea"))[0].titel).toBe("Zielgespräch am 19.11.2026");
   });
 
@@ -260,7 +261,7 @@ describe("Tagesbericht · E4 · Zielgespräch", () => {
     const p2 = await op("gf", { art: "protokoll", id: G.bea, version: p.version, vereinbarungen: "Demo: in drei Monaten kurz sprechen" });
     expect(p2.protokoll.rueckblick).toEqual(PROT.rueckblick);
     expect(p2.protokoll.vereinbarungen).toBe("Demo: in drei Monaten kurz sprechen");
-    expect(await code(op("gf", { art: "protokoll", id: G.bea, version: p.version, vereinbarungen: "x" })), "version périmée").toBe("40001");
+    expect(await code(op("gf", { art: "protokoll", id: G.bea, version: p.version, vereinbarungen: "x" })), "version périmée → PT409").toBe("PT409");
     // le brouillon n'est pas montré à la personne
     expect((await gespraech("bea", G.bea)).protokoll).toBeNull();
     // aucune valeur numérique dans le protocole gardé
@@ -420,6 +421,16 @@ describe("Tagesbericht · E4 · Zielgespräch", () => {
     expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state|grant\s+\w+\s+on\s+function[^;]*\bto\s+anon/i);
     // aucune fonction de E ni de B, ni de la Stufe A, n'est redéfinie
     expect(nu).not.toMatch(/create or replace function public\.tagesbericht_(ziele_|zielbezug|messpunkt|hindernis|ziel_json|werktag|dialog_|rueckmeldung|gf_punkt|weitergabe|themen_am|tag_schreiben|lesen\(|team\(|konto\()/);
+  });
+
+  it("⑫ aucune fonction de 20261125300000 ne contient 40001 (le conflit de version est PT409, jamais rejoué)", async () => {
+    const nu = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8").replace(/--[^\n]*/g, "");
+    expect(nu).not.toContain("40001");
+    expect(nu).toContain("errcode = 'PT409'");
+    for (const f of [...RPC, ...HELFER]) {
+      const src = (await eins(`select prosrc s from pg_proc where oid = 'public.${f}'::regprocedure`)).s;
+      expect(src, f).not.toContain("40001");
+    }
   });
 
   it("⑪ aller → retour (fonctions parties, tables et objectifs gardés, E et B marchent) → re-aller", async () => {

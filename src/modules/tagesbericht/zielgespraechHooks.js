@@ -4,7 +4,7 @@
 //    useZielgespraeche(profil, { aktiv }) → { daten, laedt, fehler, neuLaden }     (soi : profil null ; leitung : une personne)
 //    useZielgespraechUebersicht({ aktiv }) → { daten, laedt, fehler, neuLaden }    (leitung)
 //    useZielgespraechSchreiben()           → { schreiben(op), laeuft }  — ne lève jamais : Gespraech ou { fehler, code } ;
-//      acceptée (ou 40001) → relecture des lectures E4 ET des lectures E (un Entwicklungsziel peut naître).
+//      acceptée (ou conflit de version : PT409 du serveur, KONFLIKT_CODE au client) → relecture des lectures E4 ET des lectures E (un Entwicklungsziel peut naître).
 // ============================================================
 import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";

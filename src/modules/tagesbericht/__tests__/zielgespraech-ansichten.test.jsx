@@ -28,7 +28,7 @@ import {
 } from "../zielgespraech.js";
 import { zielgespraechRepository, _bancZielgespraechClientSetzen, _demoZielgespraechZuruecksetzen } from "../zielgespraechRepository.js";
 import { zgSchluessel, zgUebersichtSchluessel } from "../zielgespraechHooks.js";
-import { istFehler } from "../repository.js";
+import { istFehler, KONFLIKT_CODE } from "../repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
@@ -107,6 +107,11 @@ describe("② la porte : une RPC par méthode, nom en littéral", () => {
     expect(genannt).toEqual(["tagesbericht_zielgespraech_lesen", "tagesbericht_zielgespraech_schreiben", "tagesbericht_zielgespraeche_uebersicht"]);
     for (const n of genannt) expect(MIG, n).toContain(`create or replace function public.${n}(`);
   });
+  it("version périmée : le serveur lève PT409 → l'écran reçoit KONFLIKT_CODE (le conflit habituel)", async () => {
+    _bancZielgespraechClientSetzen({ rpc: async () => ({ data: null, error: { message: "Ein anderes Gerät war schneller — bitte neu laden", code: "PT409" } }) });
+    expect(await zielgespraechRepository.schreiben({ art: "freigeben", id: ZID, version: 1 }))
+      .toEqual({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: KONFLIKT_CODE });
+  });
   it("un refus du serveur → { fehler, code }", async () => {
     _bancZielgespraechClientSetzen({ rpc: async () => ({ data: null, error: { message: "Zielgespräche sind ausgeschaltet", code: "42501" } }) });
     const r = await zielgespraechRepository.lesen();
@@ -130,7 +135,7 @@ describe("③ la démo suit le serveur", () => {
     await zielgespraechRepository.schreiben({ art: "freigeben", id, version: 2 });
     expect((await zielgespraechRepository.lesen({ profil: "demo-person" })).gespraeche[0].vorbereitung.punkte).toBe("Demo: Weiterbildung");
     expect(await zielgespraechRepository.schreiben({ art: "protokoll", id, version: 3, note: 1 })).toMatchObject({ code: "22023" });
-    expect(await zielgespraechRepository.schreiben({ art: "protokoll", id, version: 2, vereinbarungen: "x" })).toMatchObject({ code: "40001" });
+    expect(await zielgespraechRepository.schreiben({ art: "protokoll", id, version: 2, vereinbarungen: "x" })).toMatchObject({ code: KONFLIKT_CODE });
     expect(await zielgespraechRepository.schreiben({ art: "abschliessen", id, version: 3 })).toMatchObject({ code: "22023" });   // vide
     await zielgespraechRepository.schreiben({ art: "protokoll", id, version: 3, vereinbarungen: "Demo: Termin in drei Monaten" });
     const z = await zielgespraechRepository.schreiben({ art: "abschliessen", id, version: 4 });
