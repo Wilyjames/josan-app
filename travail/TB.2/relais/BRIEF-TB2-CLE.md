@@ -60,4 +60,4 @@ Tu ES désormais TB.2 (adresse bus M8.tb2), l'intégrateur du module Tagesberich
   - k97p de l'ersatz sur design lots 1–3 (mz2z, bn1p, u8kz) ; lot 4 à demander ;
   - M3 : t06x (G1 réserves + 390000) ;
   - M8 : pose de e5f71c44fb / 3c77592f31.
-- Question ouverte à la propriétaire, ne pas trancher : la photo depuis la galerie aussi pour Material ?
+- DÉCIDÉ par la propriétaire (25.11 ~16:30Z) : PAS de photo depuis la galerie pour Material — la caméra reste obligatoire là (hotfix-ausgabe-art.test.jsx:78). Ne rien changer à Material.
