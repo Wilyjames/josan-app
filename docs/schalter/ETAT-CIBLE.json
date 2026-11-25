@@ -1832,6 +1832,16 @@
    "fiche": "docs/schalter/tagesbericht-datenschutz.md",
    "migration": "20261125100000_tagesbericht_datenschutz.sql",
    "bemerkung": "25.11 (Tagesbericht A+1a / A+1b, fiche TB.2 FICHE 2, décisions Q1 Q5 Q7) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_hinweis_lesen, tagesbericht_hinweis_bestaetigen, tagesbericht_auskunft, tagesbericht_text_schwaerzen (tagesbericht_datenschutz_konto, 20261125100000), et seule par l appel RÉEL de tagesbericht_aufbewahrung_purgen (20261125110000, service_role ; à blanc sans elle). Absente (null) = AUS : 42501, rien lu ni écrit, rien effacé. RESTE AUS À LA POSE des deux migrations (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" seulement quand la GF a rempli les crochets du Datenschutzhinweis Art. 13 (décision TB.2 n° 4) et après la relecture M8.ersatz-m3. Retour : valeur \"aus\" par UPDATE ; ce qui a été schwärzé ou purgé ne revient pas."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:dialog",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-dialog.md",
+   "migration": "20261125220000_tagesbericht_dialog.sql",
+   "bemerkung": "25.11 (Tagesbericht étape B · Dialog, concept v7 §4 B, axe T1) : clé PROPRE, lue EN PLUS de tagesbericht:modul par les 12 RPC du dialogue (tagesbericht_dialog_konto) et par la branche Weitergabe de tagesbericht_themen_am (tagesbericht_dialog_an). Absente (null) = AUS : 42501, rien écrit, aucune cloche neuve, themen_am rend la Stufe A, aucun écran du dialogue monté (Mein Tagesbericht et Tagesberichte Team d hier, au bit près). RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M3 du lot B1 (types de cloches neufs, comportement silencieux) et le patch B4 (AKTIONEN_REGISTRY). Retour : valeur \"aus\" par UPDATE ; les fils, points et Weitergaben restent en table."
   }
  ]
 }
