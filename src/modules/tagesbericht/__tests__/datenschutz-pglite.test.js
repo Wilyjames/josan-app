@@ -181,8 +181,12 @@ describe("Tagesbericht · A+1a · Datenschutz", () => {
 
   it("② Hinweis : lire, bestätigen(1) ; refus · 0, 2, null → 22023 ; rejeu = première date ; = HINWEIS_FASSUNG", async () => {
     await schalter(AN);
-    expect((await eins("select public.tagesbericht_hinweis_fassung() f")).f).toBe(1);
-    if ("HINWEIS_FASSUNG" in KONST) expect(KONST.HINWEIS_FASSUNG, "konstanten.js = serveur").toBe(1);
+    // R1 (FIX5) : sans condition — le serveur = konstanten.js = 1 (une constante absente ou autre = rouge)
+    const fassungServeur = (await eins("select public.tagesbericht_hinweis_fassung() f")).f;
+    expect(fassungServeur).toBe(1);
+    expect(Object.hasOwn(KONST, "HINWEIS_FASSUNG"), "konstanten.js exporte HINWEIS_FASSUNG").toBe(true);
+    expect(KONST.HINWEIS_FASSUNG, "konstanten.js = serveur").toBe(fassungServeur);
+    expect(KONST.HINWEIS_FASSUNG).toBe(1);
     expect(await hinweisLesen("bea")).toEqual({ aktuell: 1, fassung: null, am: null });
     const personVorher = await eins("select std_von::text, std_bis::text, farbe, geaendert_am, geaendert_von from public.tagesbericht_personen where profil_id = $1", [K.bea.sub]);
     expect(personVorher.geaendert_von, "posée par la GF").toBe(K.gf.sub);
