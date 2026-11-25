@@ -66,9 +66,9 @@ update public.app_config set value = value || '{"tagesbericht:aufbewahrung_loesc
 - Wirkung: sofort am Server (nächster Aufruf).
 - **Keine Daten werden entfernt**: das Löschprotokoll bleibt. Was nach Ablauf gelöscht wurde, kommt nicht zurück (das ist der Zweck).
 
-## Geschlossene Liste — 16 Tabellen (Stand `20261125370000`)
+## Geschlossene Liste — 16 Tabellen (Stand `20261125390000`)
 
-Letzter Schreiber von `tagesbericht_aufbewahrung_purgen`: `20261125110000` (A+1b, 3 Tabellen) → A+3 `20261125310000` (12) → D4 `20261125320000` (13) → E4-Purge `20261125360000` (15) → G1-Purge `20261125370000` (**16**). Gleicher Schlüssel, gleiche Frist, Probelauf als Standard, gleiche Zählung (`vorher − geloescht = nachher`, im echten Lauf `geloescht = faellig`, sonst `P0001` und alles zurück). Das Protokoll zählt die 16 Tabellen (nur Zahlen).
+Letzter Schreiber von `tagesbericht_aufbewahrung_purgen`: `20261125110000` (A+1b, 3 Tabellen) → A+3 `20261125310000` (12) → D4 `20261125320000` (13) → E4-Purge `20261125360000` (15) → G1-Purge `20261125370000` (**16**) → R4 `20261125390000` (16 ; nur die Regel des Fensters und seiner Übergabe-Notizen ändert sich). Gleicher Schlüssel, gleiche Frist, Probelauf als Standard, gleiche Zählung (`vorher − geloescht = nachher`, im echten Lauf `geloescht = faellig`, sonst `P0001` und alles zurück). Das Protokoll zählt die 16 Tabellen (nur Zahlen).
 
 Reihenfolge der DELETE (= Reihenfolge, die die Fremdschlüssel verlangen; jede Zeile nennt, wann sie fällig ist):
 
@@ -86,17 +86,17 @@ Reihenfolge der DELETE (= Reihenfolge, die die Fremdschlüssel verlangen; jede Z
 12. `tagesbericht_auftrag_empfang` — `datum < grenze` (Tag der Quittung). Der Auftrag selbst (`tagesbericht_auftraege`) bleibt.
 13. `tagesbericht_ziele` — fällig, siehe die Regel unten.
 14. `tagesbericht_absagen` („Kann nicht vertreten“) — `datum < grenze`.
-15. `tagesbericht_uebergaben` — der letzte Tag ihres Fensters (`bis`, sonst der Tag der Archivierung des Fensters) liegt vor der Grenze; vor `tagesbericht_fenster` gelöscht (Fremdschlüssel ohne ON DELETE).
-16. `tagesbericht_fenster` — `bis < grenze`.
+15. `tagesbericht_uebergaben` — der letzte Tag ihres Fensters (`bis`, sonst der Tag der Archivierung des Fensters) liegt vor der Grenze, **oder** ihr Fenster ist nach Nr. 16 fällig (`coalesce(bis, von) < grenze`, R4); vor `tagesbericht_fenster` gelöscht (Fremdschlüssel ohne ON DELETE) — kein gelöschtes Fenster behält eine Notiz.
+16. `tagesbericht_fenster` — `coalesce(bis, von) < grenze`: mit `bis` wie bisher `bis < grenze`; **ohne** `bis` („bis auf Weiteres“) fällig, wenn sein Beginn `von` vor der Grenze liegt (R4, `20261125390000`).
 
 **Regel Zielgespräch / Ziel (E4, `20261125360000`):** Ein Zielgespräch ist fällig, wenn `datum < grenze` (der Tag des Gesprächs; auch Vorbereitung, Protokoll und Stellungnahme gehen mit ihm). Ein Ziel ist fällig, wenn `bis < grenze` — **außer** es wird von einem bleibenden Eintrag (`ziel_id`), von einem bleibenden Ziel (`folgt_auf`) oder von einem **bleibenden Zielgespräch** zitiert: dann bleibt es, und mit ihm seine ganze Kette `folgt_auf` (rekursiv), seine Meilensteine und die Verknüpfung des bleibenden Gesprächs. Nichts wird umgeschrieben, um ein Ziel freizugeben; der Lauf hebt nie `23503`.
 
 Nie in der Liste: Stammdaten (Funktionen, Themen, Zuordnungen, Personen, Signale, Einstellungen, `tagesbericht_funktion_abteilungen`), `tagesbericht_lernentscheide` (ohne Person), das Löschprotokoll, `tagesbericht_auftraege` (siehe R-c), Lohn, Zeit, Urlaub, Abwesenheiten der Personalabteilung, `event_log`, `app_state`.
 
-### Offene Entscheidungen der Inhaberin (vor dem ersten echten Lauf, der sie berührt)
+### Entscheidungen der Inhaberin
 
-- **R3 — Kette `folgt_auf`.** Ein fälliges Ziel, das ein bleibendes Ziel (oder seit `20261125360000` ein bleibendes Zielgespräch) zitiert, bleibt mit seiner ganzen Kette `folgt_auf` — ohne Obergrenze. Eine lange Kette hält also Ziele weit über J+3 hinaus. Ob die Kette gekürzt (z. B. `folgt_auf` auf null) oder so behalten wird, entscheidet die Inhaberin; bis dahin gilt „bleibt“.
-- **R4 — Fenster „bis auf Weiteres“.** Ein Abwesenheitsfenster ohne `bis` wird **nie** gelöscht (`bis < grenze` ist für null nie wahr), solange es offen ist; seine Übergabe-Notizen erst, wenn es archiviert ist. Ob ein seit Jahren offenes Fenster eine eigene Frist bekommt, entscheidet die Inhaberin.
+- **R3 — Kette `folgt_auf` — entschieden (Inhaberin, QCM): behalten.** Ein fälliges Ziel, das ein bleibendes Ziel (oder seit `20261125360000` ein bleibendes Zielgespräch) zitiert, bleibt mit seiner ganzen Kette `folgt_auf` — ohne Obergrenze. Eine lange Kette hält also Ziele weit über J+3 hinaus. Keine Änderung am Code.
+- **R4 — Fenster „bis auf Weiteres“ — entschieden (Inhaberin, QCM): gelöscht 3 Jahre nach seinem Beginn** (`20261125390000`). Ein Abwesenheitsfenster ohne `bis` ist fällig, wenn `coalesce(bis, von) < grenze` — also wenn sein Beginn `von` vor der Grenze liegt, auch ohne Ende; mit seinen Übergabe-Notizen (alle, vor dem Fenster gelöscht). Ein Fenster mit `bis`: unverändert `bis < grenze`. Die Notizen archivierter Fenster folgen weiter ihrer bisherigen Regel (letzter Tag = `bis`, sonst Tag der Archivierung). **Von der Inhaberin angenommene Folge:** eine Abwesenheit, die seit mehr als 3 Jahren noch läuft, verschwindet — und mit ihr ihre Vertretung (D1). Rückweg: `supabase/rollback/20261125390000_tagesbericht_purge_fenster_offen_inverse.sql` (Körper von `20261125370000` aufs Byte; schon Gelöschtes kommt nicht zurück). Banc: `purge-fenster-offen-pglite`.
 - R-c — entschieden (Inhaberin): Weg 1, `erstellt_von` in 20261125260000 entfernt; `tagesbericht_auftraege` speichert keine Absender-Kennung.
 
 **Zusammenführung (Integration TB.2, tb2/int2):** Dieser Abschnitt ersetzt die Aufzählung von A+3 mit „12 Tabellen“ (unten nur noch als Verlauf); die Übergabe-Notizen von D4 (Nr. 15) beschreibt außerdem `tagesbericht-uebergabe.md`.

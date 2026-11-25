@@ -92,7 +92,7 @@ beforeAll(async () => {
   expect(migrationsListe()).toContain(G1A);
   // intégration TB.2 : la chaîne (D1, B, E, A+3, D4, F2, E4) est aussi dans supabase/migrations ; hors du monde, rejouée
   // depuis les fixtures (même md5, ⓪) ; les autres étapes du module ne sont pas l'objet de ce banc (comme auftrag-auskunft)
-  const OHNE = [...DAVOR, LERNEN, G1, G1A, MIG, "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql", "20261125380000_tagesbericht_auskunft_zielgespraech.sql"];
+  const OHNE = [...DAVOR, LERNEN, G1, G1A, MIG, "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql", "20261125380000_tagesbericht_auskunft_zielgespraech.sql", "20261125390000_tagesbericht_purge_fenster_offen.sql"];
   const DEPOT = migrationsListe().filter((f) => /_tagesbericht_/.test(f) && !OHNE.includes(f));
   db = await weltAufbauen({ ohne: [...OHNE, ...DEPOT] });
   for (const f of DAVOR) await spielen(db, f);

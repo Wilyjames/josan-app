@@ -30,6 +30,10 @@ const ZUSTAND_KLASSE = Object.freeze({
   ohne_quittung: "tb-auftrag-zustand tb-auftrag-zustand--ohne-quittung",
   uebernommen: "tb-auftrag-zustand tb-auftrag-zustand--uebernommen",
 });
+// k97p R1 : la lecture des Aufträge est une RPC (repository.auftraegeLesen → { fehler } ; jamais de stockage local,
+// donc pas de leseFehlerFuer ici). Sans données lues, aucun contrôle d'Abteilung côté client : Senden refuse et dit
+// pourquoi, « Erneut laden » relit (motif d'AblaufVerwaltung, G2 r5). Texte : AUFTRAEGE_NICHT de repository.js.
+const NICHT_GELADEN = "Aufträge konnten nicht geladen werden.";
 const LEER = Object.freeze({ funktion: "", titel: "", beschreibung: "", datum: "", zeit: "12:00" });
 
 function heuteBei(funktionId, heute, stamm) {
@@ -52,14 +56,18 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
   const [rolleWahl, setRolleWahl] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const [speichert, setSpeichert] = useState(false);
+  // k97p NIT 1 : « Abteilung speichern » réussi, relecture pas encore revenue → { funktion, rolle } ; vidé au retour de
+  // TOUTE lecture (réussie : daten.abteilungen confirme ; échouée : c'est R1, erreur et « Erneut laden »).
+  const [nachlesenPending, setNachlesenPending] = useState(null);
   const [meldung, setMeldung] = useState(null);
 
   useEffect(() => {
     let lebt = true;
     Promise.resolve().then(() => auftraegeLaden({ datum: heute })).then((r) => {
       if (!lebt) return;
+      setNachlesenPending(null);
       if (r && typeof r.fehler === "string") { setLadeFehler(r.fehler); setDaten(null); } else { setLadeFehler(null); setDaten(r); }
-    }, () => { if (lebt) setLadeFehler(tt("Aufträge konnten nicht geladen werden.")); });
+    }, () => { if (lebt) { setNachlesenPending(null); setLadeFehler(tt(NICHT_GELADEN)); setDaten(null); } });
     return () => { lebt = false; };
   }, [heute, runde]);
 
@@ -69,13 +77,18 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
   const uebersicht = useMemo(() => auftragUebersicht(liste), [liste]);
   const rolle = rolleWahl || abteilungen.get(form.funktion) || "";
   const gespeicherteRolle = abteilungen.get(form.funktion) || "";
+  const gelesen = daten != null;   // sans lecture, les Abteilungen sont INCONNUES (jamais « vides »)
+  // NIT 1 : entre l'enregistrement réussi et le retour de la relecture, le choix COMPTE comme enregistré :
+  // ni « Bitte zuerst … », ni bouton actif — « Abteilung speichern » reste éteint, « Wird gespeichert … ».
+  const nachlesen = Boolean(nachlesenPending && nachlesenPending.funktion === form.funktion && nachlesenPending.rolle === rolle);
+  const speichertAnzeige = speichert || nachlesen;
   // Concept v7 : l'envoi ne modifie JAMAIS l'Abteilung ; seul « Abteilung speichern » le fait.
-  const abteilungOffen = Boolean(form.funktion && rolleWahl && rolleWahl !== gespeicherteRolle);
+  const abteilungOffen = Boolean(gelesen && !nachlesen && form.funktion && rolleWahl && rolleWahl !== gespeicherteRolle);
   const funktionName = (funktionen.find((f) => f.id === form.funktion) || {}).name || "";
   const setze = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
   const abteilungSpeichern = useCallback(async () => {
-    if (speichert || laeuft) return;
+    if (speichert || laeuft || nachlesen) return;
     setSpeichert(true);
     setMeldung(null);
     const r = await abteilungSetzen({ funktion: form.funktion, rolle });
@@ -83,10 +96,11 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
     // Refus : le choix reste tel quel, pas de relecture. Réussite : relecture tout de suite ; le choix reste
     // affiché jusqu'à ce que daten.abteilungen le confirme (jamais « Funktion ohne Abteilung » entre les deux).
     if (r && typeof r.fehler === "string") setMeldung({ text: r.fehler, fehler: true });
-    else { setRunde((n) => n + 1); setMeldung({ text: tt("Abteilung gespeichert."), fehler: false }); }
-  }, [form.funktion, rolle, speichert, laeuft]);
+    else { setNachlesenPending({ funktion: form.funktion, rolle }); setRunde((n) => n + 1); setMeldung({ text: tt("Abteilung gespeichert."), fehler: false }); }
+  }, [form.funktion, rolle, speichert, laeuft, nachlesen]);
 
   const senden = useCallback(async () => {
+    if (!gelesen) return;   // k97p R1 : aucun contrôle d'Abteilung sans données ; le bouton dit déjà pourquoi
     if (abteilungOffen) { setMeldung({ text: tt("Bitte zuerst die Abteilung speichern."), fehler: true }); return; }
     const frist = fristAus(form.datum, form.zeit);
     const f = auftragFehler({ titel: form.titel, funktionId: form.funktion, rolle, frist });
@@ -104,7 +118,10 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
     setForm((x) => ({ ...LEER, funktion: x.funktion, datum: x.datum, zeit: x.zeit }));
     setId(neueAuftragId());
     setRunde((n) => n + 1);
-  }, [form, rolle, abteilungOffen, funktionName, id]);
+  }, [form, rolle, gelesen, abteilungOffen, funktionName, id]);
+  const erneutLaden = () => { setLadeFehler(null); setMeldung(null); setRunde((n) => n + 1); };
+  const ladeHinweis = gelesen ? "" : ladeFehler ? tt(NICHT_GELADEN) : tt("Wird geladen …");
+  const ladeFehlerGesagt = Boolean(ladeFehler && ladeFehler === tt(NICHT_GELADEN));   // une seule alerte, jamais deux fois le même texte
 
   const funktionOptionen = [{ value: "", label: tt("— Funktion wählen —") }, ...funktionen.map((f) => ({ value: f.id, label: f.name }))];
   const rollenOptionen = [{ value: "", label: tt("— Abteilung wählen —") }, ...abteilungOptionen()];
@@ -125,7 +142,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
           </JosanWahl>
         </label>
         {form.funktion ? <p className="tb-auftrag-meta"><span>{heuteBei(form.funktion, heute, stamm)}</span></p> : null}
-        {form.funktion ? (
+        {form.funktion && gelesen ? (
           <label className="tb-feld">
             <span className="tb-feld-label">{tt("Abteilung der Funktion")}</span>
             <JosanWahl className="tb-feld-text" name="abteilung" aria-label={tt("Abteilung der Funktion")} value={rolle}
@@ -134,14 +151,14 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
             </JosanWahl>
           </label>
         ) : null}
-        {form.funktion && rolle && rolle !== gespeicherteRolle ? (
+        {gelesen && form.funktion && rolle && rolle !== gespeicherteRolle ? (
           <div className="tb-auftrag-aktion">
-            <button type="button" className="tb-knopf" disabled={speichert || laeuft} onClick={abteilungSpeichern}
-              title={speichert ? tt("Wird gespeichert …") : laeuft ? tt("Wird gesendet …") : undefined}>{tt("Abteilung speichern")}</button>
+            <button type="button" className="tb-knopf" disabled={speichertAnzeige || laeuft} onClick={abteilungSpeichern}
+              title={speichertAnzeige ? tt("Wird gespeichert …") : laeuft ? tt("Wird gesendet …") : undefined}>{tt("Abteilung speichern")}</button>
           </div>
         ) : null}
-        {form.funktion && rolle && rolle !== gespeicherteRolle && (speichert || laeuft) ? (
-          <p className="tb-hinweis">{speichert ? tt("Wird gespeichert …") : tt("Wird gesendet …")}</p>
+        {gelesen && form.funktion && rolle && rolle !== gespeicherteRolle && (speichertAnzeige || laeuft) ? (
+          <p className="tb-hinweis">{speichertAnzeige ? tt("Wird gespeichert …") : tt("Wird gesendet …")}</p>
         ) : null}
         <label className="tb-feld">
           <span className="tb-feld-label">{tt("Titel")}</span>
@@ -165,12 +182,14 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
           </label>
         </div>
         <div className="tb-auftrag-aktion">
-          <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || speichert || abteilungOffen} onClick={senden}
-            title={!laeuft && abteilungOffen ? tt("Bitte zuerst die Abteilung speichern.") : undefined}>
+          <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || speichertAnzeige || !gelesen || abteilungOffen} onClick={senden}
+            title={laeuft ? undefined : !gelesen ? ladeHinweis : speichertAnzeige ? tt("Wird gespeichert …") : abteilungOffen ? tt("Bitte zuerst die Abteilung speichern.") : undefined}>
             {laeuft ? tt("Wird gesendet …") : tt("Auftrag senden")}
           </button>
           {meldung && meldung.nochmal ? <button type="button" className="tb-knopf" onClick={senden}>{tt("Erneut versuchen")}</button> : null}
+          {ladeFehler && !gelesen ? <button type="button" className="tb-knopf" data-geste="erneut-laden" onClick={erneutLaden}>{tt("Erneut laden")}</button> : null}
         </div>
+        {ladeHinweis ? <p className="tb-hinweis" role={ladeFehlerGesagt ? "alert" : "status"}>{ladeHinweis}</p> : null}
         {abteilungOffen && !(meldung && meldung.text === tt("Bitte zuerst die Abteilung speichern.")) ? <p className="tb-hinweis">{tt("Bitte zuerst die Abteilung speichern.")}</p> : null}
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-gespeichert"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       </div>
@@ -179,7 +198,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
         <h3>{tt("Aufträge der letzten 60 Tage")}</h3>
         <span>{tt("Je Funktion, nie je Person.")}</span>
       </header>
-      {ladeFehler ? <p className="tb-fehler" role="alert">{ladeFehler}</p> : null}
+      {ladeFehler && !ladeFehlerGesagt ? <p className="tb-fehler" role="alert">{ladeFehler}</p> : null}
       {uebersicht.length ? (
         <ul className="tb-auftrag-uebersicht">
           {uebersicht.map((u) => (

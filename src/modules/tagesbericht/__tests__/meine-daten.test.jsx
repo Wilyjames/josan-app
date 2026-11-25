@@ -241,6 +241,25 @@ describe("② comportement (miniHooks)", async () => {
     expect(inhalt).toBe(JSON.stringify(JAHR, null, 2));
   });
 
+  it("k97p R2 · « Überblick als Datei herunterladen » : le sommaire déjà chargé, tel quel, quittances comprises ; aucune lecture de plus", async () => {
+    const Q = [{ auftrag_id: "tba-test-00000001", funktion_id: "tank", funktion: "Tank", rolle: "kraftstoff", art: "vertretung",
+      datum: "2026-11-24", am: "2026-11-24T09:00:00Z", frist: "2026-11-26T11:00:00Z" }];
+    const UEBER = { ...SUMME, auftrag_quittungen: Q };
+    D.summe = lesen(UEBER);
+    const datei = vi.fn();
+    const e = <MeineDaten herunterladen={datei} />;
+    const b = await rendern(e, R);
+    const k = anker(b, "tagesbericht.meine-daten.datei-ueberblick")[0];
+    expect(text(k)).toBe("Überblick als Datei herunterladen");
+    k.props.onClick(); await ruhe();
+    expect(D.holen).not.toHaveBeenCalled();
+    expect(datei).toHaveBeenCalledTimes(1);
+    const [name, inhalt] = datei.mock.calls[0];
+    expect(name).toBe("tagesbericht-meine-daten-ueberblick.json");
+    expect(inhalt).toBe(JSON.stringify(UEBER, null, 2));
+    expect(JSON.parse(inhalt).auftrag_quittungen).toEqual(Q);
+  });
+
   it("refus · le téléchargement ne se lit pas (42501) : le message du serveur, aucun fichier", async () => {
     D.holen = vi.fn(async () => ({ fehler: "Datenschutz-Funktionen sind ausgeschaltet", code: "42501" }));
     const datei = vi.fn();

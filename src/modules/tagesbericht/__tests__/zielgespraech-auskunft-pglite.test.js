@@ -141,7 +141,7 @@ beforeAll(async () => {
   expect(migrationsListe()).toContain(F2A);
   // intégration TB.2 : la chaîne (D1, B, E, A+3, D4, F2, E4) est aussi dans supabase/migrations ; hors du monde, rejouée
   // depuis les fixtures (même md5, ⓪) ; les autres étapes du module ne sont pas l'objet de ce banc (comme auftrag-auskunft)
-  const OHNE = [...DAVOR, LERNEN, G1, G1A, F2A, ...PURGEN, MIG];
+  const OHNE = [...DAVOR, LERNEN, G1, G1A, F2A, ...PURGEN, MIG, "20261125390000_tagesbericht_purge_fenster_offen.sql"];   // R4 (390000 exige 370000) : hors de ce monde
   const DEPOT = migrationsListe().filter((f) => /_tagesbericht_/.test(f) && !OHNE.includes(f));
   db = await weltAufbauen({ ohne: [...OHNE, ...DEPOT] });
   for (const f of DAVOR) await spielen(db, f);
