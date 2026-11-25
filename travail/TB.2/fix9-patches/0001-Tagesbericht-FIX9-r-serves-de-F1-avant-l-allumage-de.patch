@@ -1,0 +1,433 @@
+From 9410571e8c3732a62057fd3fd382858a5de5098a Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 09:01:30 +0100
+Subject: [PATCH] =?UTF-8?q?Tagesbericht=20FIX9=20:=20r=C3=A9serves=20de=20?=
+ =?UTF-8?q?F1=20avant=20l'allumage=20de=20tagesbericht:schnell=20=E2=80=94?=
+ =?UTF-8?q?=20B1=20barre=20collante=20au-dessus=20de=20.mobbar=20au=20t?=
+ =?UTF-8?q?=C3=A9l=C3=A9phone=20(--mobbar-raum=20+=20un=20pas=20+=20zone?=
+ =?UTF-8?q?=20s=C3=BBre)=20et=20place=20du=20rond=20Josan=20au=20bureau=20?=
+ =?UTF-8?q?;=20M3-4=20n=C2=B01=20statique=20au=20seul=20focus=20d'un=20cha?=
+ =?UTF-8?q?mp=20(:has(textarea,input:focus)),=20n=C2=B02=20aper=C3=A7u=20r?=
+ =?UTF-8?q?epli=C3=A9=20Geplant=20puis=20Zielbezug,=20n=C2=B03=20=C2=AB=20?=
+ =?UTF-8?q?Alles=20wie=20geplant=20=C2=BB=20sans=20gefahr,=20n=C2=B04=20si?=
+ =?UTF-8?q?ngulier,=20n=C2=B07=20pas=20de=20=C2=AB=20Tag=20fertig=20=C2=BB?=
+ =?UTF-8?q?=20d=C3=A9sactiv=C3=A9=20en=2040001,=20n=C2=B08=20puce=20choisi?=
+ =?UTF-8?q?e=20en=20--akzent-tx=20(=E2=89=A5=204,5:1=20clair=20et=20sombre?=
+ =?UTF-8?q?)=20;=20nits=20:=20entwuerfeListe=20lecture=20pure=20au=20rendu?=
+ =?UTF-8?q?,=20purge=20dans=20un=20effet=20;=20=C2=AB=20Noch=20nichts=20ge?=
+ =?UTF-8?q?speichert=20=C2=BB=20sur=20un=20jour=20jamais=20enregistr=C3=A9?=
+ =?UTF-8?q?=20;=20cl=C3=A9=20AUS=20inchang=C3=A9e=20(empreintes)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../__tests__/entwurf-ablage.test.js          |  7 ++
+ .../__tests__/schnell-ansicht.test.jsx        | 87 ++++++++++++++++++-
+ .../tagesbericht/__tests__/styles.test.js     | 13 ++-
+ .../tagesbericht/components/GeplantBlock.jsx  |  9 +-
+ .../components/MeinTagesbericht.jsx           | 11 ++-
+ .../tagesbericht/components/SchnellLeiste.jsx | 33 ++++---
+ .../tagesbericht/components/TagEditor.jsx     |  2 +-
+ .../tagesbericht/components/ThemaKarte.jsx    |  6 +-
+ src/modules/tagesbericht/entwurfAblage.js     |  8 +-
+ src/styles/tagesbericht.js                    | 18 +++-
+ 10 files changed, 159 insertions(+), 35 deletions(-)
+
+diff --git a/src/modules/tagesbericht/__tests__/entwurf-ablage.test.js b/src/modules/tagesbericht/__tests__/entwurf-ablage.test.js
+index 78af3adeae..f8a92d5107 100644
+--- a/src/modules/tagesbericht/__tests__/entwurf-ablage.test.js
++++ b/src/modules/tagesbericht/__tests__/entwurf-ablage.test.js
+@@ -200,6 +200,13 @@ describe("F1 (fiche TB.2 FICHE 3, règle 8) · entwuerfeListe : les brouillons n
+     expect(entwuerfeListe(null, JETZT)).toEqual([]);
+     expect(entwuerfeListe("  ", JETZT)).toEqual([]);
+   });
++  it("FIX9 · { raeumen: false } : lecture pure pour un rendu — le périmé n'est pas rendu, mais rien n'est effacé", () => {
++    ablegen(ICH, "2026-11-01", ENTWURF_TAGE + 1); ablegen(ICH, "2026-11-24", 0);
++    expect(entwuerfeListe(ICH, JETZT, { raeumen: false }).map((e) => e.datum)).toEqual(["2026-11-24"]);
++    expect(ls.m.has(entwurfSchluessel(ICH, "2026-11-01"))).toBe(true);
++    expect(entwuerfeListe(ICH, JETZT).map((e) => e.datum)).toEqual(["2026-11-24"]);   // par défaut : comme hier, effacé
++    expect(ls.m.has(entwurfSchluessel(ICH, "2026-11-01"))).toBe(false);
++  });
+   it("la liste ne rend que des dates : aucun texte ne sort", () => {
+     ablegen(ICH, "2026-11-24", 0, { entwurf: { eintraege: { t: { erledigt: "geheim" } } } });
+     expect(JSON.stringify(entwuerfeListe(ICH, JETZT))).not.toContain("geheim");
+diff --git a/src/modules/tagesbericht/__tests__/schnell-ansicht.test.jsx b/src/modules/tagesbericht/__tests__/schnell-ansicht.test.jsx
+index c7adfacb18..d27a0a9f08 100644
+--- a/src/modules/tagesbericht/__tests__/schnell-ansicht.test.jsx
++++ b/src/modules/tagesbericht/__tests__/schnell-ansicht.test.jsx
+@@ -14,7 +14,7 @@
+ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+ import { createHash } from "node:crypto";
+ 
+-const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, frage: null, bericht: null, lesen: [], bandAn: false }));
++const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, frage: null, bericht: null, lesen: [], bandAn: false, imEffekt: 0 }));
+ vi.mock("../../../lib/frage.js", () => ({ frage: (...a) => D.frage(...a) }));
+ vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
+ vi.mock("../hooks.js", () => ({
+@@ -160,7 +160,9 @@ describe("① rendu réel (react-dom/server)", async () => {
+     expect(h).not.toContain("Vorschlag");                                        // la proposition d'hier cède la place
+     expect(h).toContain("Seit deinem letzten Bericht (Fr 20.11.)");
+     expect(h).toMatch(/class="tb-schnell-leiste"/);
+-    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite"[^>]*>✓ Gespeichert · 0 von 4 Themen</);
++    // FIX9 · nit TB.2 : un jour JAMAIS enregistré ne dit pas « ✓ Gespeichert »
++    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite"[^>]*>Noch nichts gespeichert · 0 von 4 Themen</);
++    expect(h).not.toContain("✓");
+     expect((h.match(/role="status"/g) || []).length).toBe(1);                   // le role="status" déplacé, pas doublé
+     expect(h).toContain(">Tag fertig</button>");
+     expect(h).not.toContain(">Speichern</button>");
+@@ -249,7 +251,7 @@ describe("① rendu réel (react-dom/server)", async () => {
+     expect(h).not.toContain("tb-zeit-wieimmer");
+     expect(h).not.toContain("tb-tag-stunden");
+     expect(h).not.toContain("<textarea");
+-    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert"[^>]*>✓ Gespeichert</);   // pas de « x von n Themen » : aucune tâche à l'avance
++    expect(h).toMatch(/class="tb-schnell-stand tb-gespeichert"[^>]*>Noch nichts gespeichert</);   // pas de « x von n Themen » : aucune tâche à l'avance ; jamais enregistré : pas de ✓
+     expect(h).not.toContain("Themen");
+   });
+ 
+@@ -301,7 +303,9 @@ describe("② comportement (miniHooks)", async () => {
+   vi.doMock("react", async () => {
+     const m = miniReact(await vi.importActual("react"));
+     const useEffect = (fn, deps) => m.useEffect(() => {
+-      const c = fn();
++      let c;
++      D.imEffekt += 1;                                   // FIX9 : ce qui s'efface dans un effet, et non pendant le rendu
++      try { c = fn(); } finally { D.imEffekt -= 1; }
+       if (typeof c !== "function") return c;
+       const w = () => { AUFRAEUMEN.delete(w); c(); };
+       AUFRAEUMEN.add(w);
+@@ -712,4 +716,79 @@ describe("② comportement (miniHooks)", async () => {
+       expect(band(b)).toBeFalsy();
+     });
+   });
++
++  describe("FIX9 · réserves de F1 avant l'allumage (M3-4 n°2, 3, 4, 7 ; nits TB.2)", () => {
++    it("M3-4 n°2 · repliée, une tâche qui n'a qu'un Geplant ou qu'un Zielbezug ne dit pas « „noch leer“ » : l'aperçu tombe sur Geplant puis Zielbezug", async () => {
++      umgebung({ schmal: true });
++      const b0 = bericht([...bericht().tage, { datum: MO, status: null, von: null, bis: null, version: 2, geaendert_am: "2026-11-23T08:00:00Z", eintraege: [
++        { thema_id: T1, erledigt: "Karten geprüft", geplant: "Morgen weiter", zielbezug: null },
++        { thema_id: T2, erledigt: null, geplant: "- Rückfragen klären\n- Belege sortieren", zielbezug: null },
++        { thema_id: T3, erledigt: "", geplant: "", zielbezug: "Weniger Rückläufer" },
++      ] }]);
++      const b = await rendern(el(b0, MO), R);
++      const zeilen = alle(b, (n) => n.type === "button" && n.props.className === "tb-thema-umschalter").map((n) => text(n));
++      expect(zeilen).toEqual(["Tankkarten prüfen · Karten geprüft", "Belege abgleichen · Geplant: Rückfragen klären",
++        "LN-Postfach · Zielbezug: Weniger Rückläufer", "Post verteilen · „noch leer“"]);
++      expect(text(stand(b))).toContain("3 von 4 Themen");                              // la barre et l'aperçu disent la même chose
++    });
++
++    it("M3-4 n°3 + n°4 · « Alles wie geplant » : la boîte n'est PAS celle des actes graves (gefahr: false) ; 1 Punkt → le singulier", async () => {
++      umgebung();
++      const einer = bericht([{ datum: FR, status: "buero", von: "08:00", bis: "16:30", version: 4, geaendert_am: "2026-11-20T16:00:00Z",
++        eintraege: [{ thema_id: T3, erledigt: null, geplant: "Postfach leeren", zielbezug: null }] }]);
++      D.frage = vi.fn(async () => false);
++      let b = await rendern(el(einer, MO), R);
++      knopf(b, "Alles wie geplant").props.onClick(); await ruhe();
++      expect(D.frage).toHaveBeenCalledTimes(1);
++      expect(D.frage.mock.calls[0][0]).toMatchObject({ titel: "1 geplanten Punkt als erledigt übernehmen?", gefahr: false });
++      zuruecksetzen();
++      D.frage = vi.fn(async () => false);
++      b = await rendern(el(bericht(), MO), R);
++      knopf(b, "Alles wie geplant").props.onClick(); await ruhe();
++      expect(D.frage.mock.calls[0][0]).toMatchObject({ titel: "4 geplante Punkte als erledigt übernehmen?", gefahr: false });
++    });
++
++    it("M3-4 n°7 · 40001 : la barre ne porte plus un « Tag fertig » désactivé (inutile pendant le conflit) ; « Neu laden » une fois, dans le bandeau", async () => {
++      umgebung();
++      D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
++      const b0 = bericht([...bericht().tage, { datum: MO, status: null, von: null, bis: null, version: 2, eintraege: [] }]);
++      let b = await rendern(el(b0, MO), R);
++      tippen(feld(b, T2, "erledigt"), "Meine Fassung"); await rendern(el(b0, MO), R, 1);
++      vi.advanceTimersByTime(1500); await ruhe();
++      b = await rendern(el(b0, MO), R, 1);
++      const leiste = finden(b, "className", "tb-schnell-leiste")[0];
++      expect(text(leiste)).toContain("Ein anderes Gerät war schneller — bitte neu laden.");
++      expect(alle(leiste, (n) => n.type === "button" && text(n) === "Tag fertig")).toHaveLength(0);
++      expect(alle(leiste, (n) => n.type === "button" && text(n) === "Neu laden")).toHaveLength(1);
++      expect(finden(leiste, "className", "tb-schnell-aktion")).toHaveLength(0);         // aucune ligne vide sous l'état
++    });
++
++    it("nit TB.2 · « ✓ Gespeichert » seulement pour un jour enregistré : jamais enregistré → « Noch nichts gespeichert » ; après « Tag fertig » → ✓ et l'heure", async () => {
++      umgebung();
++      const e = el(bericht(), MO);
++      let b = await rendern(e, R);
++      expect(text(stand(b))).toBe("Noch nichts gespeichert · 0 von 4 Themen");
++      knopf(b, "Tag fertig").props.onClick(); await ruhe(); b = await rendern(e, R, 1);
++      expect(text(stand(b))).toBe("✓ Gespeichert · 10:42 · 0 von 4 Themen");
++      // un jour déjà saisi (lu du serveur) : ✓ et son heure, comme hier
++      zuruecksetzen();
++      const b1 = bericht([...bericht().tage, { datum: MO, status: "buero", von: null, bis: null, version: 2, geaendert_am: "2026-11-23T08:00:00Z", eintraege: [] }]);
++      b = await rendern(el(b1, MO), R);
++      expect(text(stand(b))).toBe("✓ Gespeichert · 09:00 · 0 von 4 Themen");
++    });
++
++    it("nit TB.2 · le bandeau des entwürfe ne purge rien PENDANT le rendu : le brouillon périmé part dans un effet, une fois monté", async () => {
++      const { ls } = umgebung();
++      D.bericht = bericht();
++      const alt = "tagesbericht:entwurf:" + PROFIL + ":2026-11-02";
++      ls.setItem(alt, JSON.stringify({ version: 1, entwurf: { status: "", von: null, bis: null, eintraege: {} }, beruehrt: [], am: Date.now() - 15 * 24 * 3600 * 1000 }));
++      const geloescht = [];
++      const weg = ls.removeItem;
++      ls.removeItem = (k) => { geloescht.push([k, D.imEffekt > 0]); return weg(k); };
++      const b = await rendern(<MeinTagesbericht heute={MO} />, R, 2);
++      expect(ls.getItem(alt)).toBeNull();                                                // effacé, une fois monté
++      expect(geloescht.filter(([k]) => k === alt)).toEqual([[alt, true]]);              // et jamais pendant un rendu
++      expect(finden(b, "className", "tb-entwuerfe")).toHaveLength(0);                    // jamais rendu
++    });
++  });
+ });
+diff --git a/src/modules/tagesbericht/__tests__/styles.test.js b/src/modules/tagesbericht/__tests__/styles.test.js
+index 0b331affdd..e7069784f5 100644
+--- a/src/modules/tagesbericht/__tests__/styles.test.js
++++ b/src/modules/tagesbericht/__tests__/styles.test.js
+@@ -823,7 +823,15 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
+     expect(wert(".tb-schnell-leiste", "background")).toBe("var(--flaeche)");
+     expect(DECLS.filter((d) => d.prop === "z-index")).toEqual([]);
+     const statisch = DECLS.filter((d) => d.prop === "position" && d.value === "static");
+-    expect(statisch.map((d) => d.sel + "|" + d.at)).toEqual([".tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within)|(max-width:639.98px)"]);
++    // FIX9 · M3-4 n°1 : seul le focus d'un CHAMP (le clavier) rend la barre statique — jamais celui d'un bouton (puce, Wie immer…)
++    expect(statisch.map((d) => d.sel + "|" + d.at)).toEqual([".tb-tag:has(:is(textarea,input):focus)>.tb-schnell-leiste|(max-width:639.98px)"]);
++    expect(statisch.some((d) => /focus-within/.test(d.sel))).toBe(false);
++  });
++  it("FIX9 · B1 : au téléphone (≤ 620 px, la barre mobile fixe de la coque), la barre colle AU-DESSUS de .mobbar ; au bureau, elle laisse la place du rond Josan", () => {
++    expect(wert(".tb-schnell-leiste", "bottom", "(max-width:620.98px)")).toBe("calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))");
++    expect(wert(".tb-schnell-leiste", "bottom")).toBe("0");                       // sans barre mobile : le bord de l'écran
++    expect(wert(".tb-schnell-leiste", "padding-inline-end", "(min-width:620.99px)")).toBe("calc(56px + var(--sp-4) + var(--sp-2))");   // .jd-knopf 56 px à --sp-4 du bord
++    expect(wert(".tb-schnell-leiste", "padding-inline-end", "(max-width:620.98px)")).toBeUndefined();   // au téléphone, le rond vit dans .mobbar
+   });
+   it("40001 : deux colonnes ≥ 640 px, une seule en dessous ; les boutons sur toute la ligne", () => {
+     expect(wert(".tb-konflikt-zwei", "grid-template-columns")).toBe("repeat(2,minmax(0,1fr))");
+@@ -855,6 +863,9 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
+       const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+         .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+       expect(faux).toEqual([]);
++      // FIX9 · M3-4 n°8 : la puce choisie se détache de la surface (fond de la puce au repos, carte) à 4,5:1 au moins, clair ET sombre
++      const anFond = auswerten(wert(".tb-status-puck--an", "background"), {}, thema);
++      for (const surf of [wert(".tb-status-puck", "background"), F, H]) expect(kon(anFond, auswerten(surf, {}, thema)), "puce choisie / " + surf).toBeGreaterThanOrEqual(4.5);
+       // la puce choisie se distingue de la puce au repos (fond), l'entourée par son liseré (≥ 3:1 sur la surface)
+       expect(wert(".tb-status-puck--an", "background")).not.toBe(wert(".tb-status-puck", "background"));
+       expect(kon(auswerten("var(--akzent-tx)", {}, thema), auswerten(F, {}, thema))).toBeGreaterThanOrEqual(3);
+diff --git a/src/modules/tagesbericht/components/GeplantBlock.jsx b/src/modules/tagesbericht/components/GeplantBlock.jsx
+index 1b1d1d79b0..bec1b12c4d 100644
+--- a/src/modules/tagesbericht/components/GeplantBlock.jsx
++++ b/src/modules/tagesbericht/components/GeplantBlock.jsx
+@@ -8,7 +8,8 @@
+ //     ajouté à son Geplant ; « Entfällt » → la ligne se cache (état d'écran seulement : rien écrit, rien stocké).
+ //     L'ajout passe par onUebernehmen (TagEditor : schnell.anhaengen, JAMAIS d'écrasement) ;
+ //   · un Punkt déjà dans l'Erledigt ou le Geplant d'aujourd'hui (schnell.schonDrin) ne s'affiche plus ;
+-//   · « Alles wie geplant » : la boîte de la maison (frage), « {n} geplante Punkte als erledigt übernehmen? » ;
++//   · « Alles wie geplant » : la boîte de la maison (frage, sans le rouge des actes graves), « {n} geplante Punkte als
++//     erledigt übernehmen? » (n = 1 : « 1 geplanten Punkt … ») ;
+ //     Übernehmen = « Erledigt » pour chaque Punkt visible ; Abbrechen = rien. Ni statut ni heure ne bougent.
+ //  JAMAIS l'Erledigt du dernier rapport, ni son Zielbezug, ni son statut, ni son heure. Texte nu, jamais de HTML.
+ // ============================================================
+@@ -43,9 +44,11 @@ export default function GeplantBlock({ bericht, datum, bloecke, entwurf, idPraef
+   const nehmen = (p, feld) => { if (typeof onUebernehmen === "function") onUebernehmen(p.themaId, feld, p.zeile); };
+   const alles = async () => {
+     const liste = sichtbar.slice();
++    // FIX9 (M3-4 n°3, n°4) : un ajout de texte qui n'écrase rien n'est pas un acte grave (gefahr: false) ; 1 → le singulier
+     const ja = await frage({
+-      titel: tt("{n} geplante Punkte als erledigt übernehmen?").replace("{n}", String(liste.length)),
+-      okLabel: tt("Übernehmen"), abbrechenLabel: tt("Abbrechen"),
++      titel: liste.length === 1 ? tt("1 geplanten Punkt als erledigt übernehmen?")
++        : tt("{n} geplante Punkte als erledigt übernehmen?").replace("{n}", String(liste.length)),
++      okLabel: tt("Übernehmen"), abbrechenLabel: tt("Abbrechen"), gefahr: false,
+     });
+     if (!ja) return;
+     for (const p of liste) nehmen(p, "erledigt");
+diff --git a/src/modules/tagesbericht/components/MeinTagesbericht.jsx b/src/modules/tagesbericht/components/MeinTagesbericht.jsx
+index 0da76a1683..3da8659d91 100644
+--- a/src/modules/tagesbericht/components/MeinTagesbericht.jsx
++++ b/src/modules/tagesbericht/components/MeinTagesbericht.jsx
+@@ -36,7 +36,7 @@
+ //     jamais un autre profil ; le jour ouvert n'y est pas) — ouvrir = le jour ; l'envoi suit la reprise d'hier.
+ //  Clé AUS : les lignes d'hier, mêmes octets (lecture von − 1 comprise).
+ // ============================================================
+-import { useId, useState } from "react";
++import { useEffect, useId, useState } from "react";
+ import { tt } from "../../../i18n.js";
+ import { berlinTagPlus, heuteIso } from "../../../lib/dates.js";
+ import { ANSICHTEN, LEITSATZ } from "../konstanten.js";
+@@ -235,9 +235,12 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
+       {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+       {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+ 
+-  // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
+-  const entwuerfe = schnell && bericht && bericht.profil_id
+-    ? entwuerfeListe(bericht.profil_id).filter((e) => !(ansicht === "tag" && e.datum === datum)) : [];
++  // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil. FIX9 (nit TB.2) : le rendu
++  // ne fait que LIRE ; les brouillons périmés de ce profil s'effacent dans un effet.
++  const entwurfProfil = schnell && bericht && bericht.profil_id ? bericht.profil_id : null;
++  useEffect(() => { if (entwurfProfil) entwuerfeListe(entwurfProfil); }, [entwurfProfil]);
++  const entwuerfe = entwurfProfil
++    ? entwuerfeListe(entwurfProfil, Date.now(), { raeumen: false }).filter((e) => !(ansicht === "tag" && e.datum === datum)) : [];
+   const entwuerfeBand = entwuerfe.length ? (
+     <div className="tb-entwuerfe" data-anker="tagesbericht.entwuerfe">
+       <span>{tt("Nicht gesendete Entwürfe auf diesem Gerät:")}</span>
+diff --git a/src/modules/tagesbericht/components/SchnellLeiste.jsx b/src/modules/tagesbericht/components/SchnellLeiste.jsx
+index 1bd7e67b4c..9fbf4cab46 100644
+--- a/src/modules/tagesbericht/components/SchnellLeiste.jsx
++++ b/src/modules/tagesbericht/components/SchnellLeiste.jsx
+@@ -7,15 +7,19 @@
+ //   · « Tag fertig » = l'enregistrement tout de suite (le même speichern que « Speichern ») ;
+ //   · au succès, si un autre jour du Soll des 14 derniers jours est offen : « Nächster offener Tag: {Wochentag TT.MM.} »
+ //     — un bouton, aucune navigation imposée ;
+-//   · 40001 : le bandeau « Ein anderes Gerät war schneller — bitte neu laden. » et « Neu laden » vivent ici.
++//   · 40001 : le bandeau « Ein anderes Gerät war schneller — bitte neu laden. » et « Neu laden » vivent ici ; pendant le
++//     conflit, « Tag fertig » n'est pas rendu (il ne servirait à rien, désactivé) ;
++//   · `nie` : le jour n'a jamais été enregistré (ni lu du serveur, ni envoyé ici) → « Noch nichts gespeichert », sans ✓.
+ //  La barre est collante (position: sticky; bottom: 0 — styles §19) ; au téléphone elle redevient statique tant
+ //  qu'un champ a le focus (le clavier). Aucune couleur ici : les classes tb-* du contrat (§4).
+ // ============================================================
+ import { tt } from "../../../i18n.js";
+ import { kurzDatum } from "../schnell.js";
+ 
+-export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster }) {
+-  const teile = [stand === "gespeichert" ? "✓ " + standText : standText];
++export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster,
++  nie = false }) {
++  // FIX9 (nit TB.2) : un jour jamais enregistré ne dit pas « ✓ Gespeichert »
++  const teile = [stand === "gespeichert" ? (nie ? tt("Noch nichts gespeichert") : "✓ " + standText) : standText];
+   if (stand === "gespeichert" && um) teile.push(um);
+   if (n > 0) teile.push(tt("{x} von {n} Themen").replace("{x}", String(x)).replace("{n}", String(n)));
+   return (
+@@ -27,17 +31,20 @@ export default function SchnellLeiste({ stand, standText, um = null, x = 0, n =
+         </div>
+       ) : null}
+       <span className="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{teile.join(" · ")}</span>
+-      <div className="tb-schnell-aktion">
+-        {naechster && typeof onNaechster === "function" ? (
+-          <button type="button" className="tb-knopf" data-anker="tagesbericht.schnell.naechster" onClick={() => onNaechster(naechster)}>
+-            {tt("Nächster offener Tag:")} {kurzDatum(naechster)}
++      {konflikt ? null : (
++        // FIX9 (M3-4 n°7) : pendant le 40001, « Neu laden » est le seul geste — aucun « Tag fertig » désactivé n'alourdit la barre
++        <div className="tb-schnell-aktion">
++          {naechster && typeof onNaechster === "function" ? (
++            <button type="button" className="tb-knopf" data-anker="tagesbericht.schnell.naechster" onClick={() => onNaechster(naechster)}>
++              {tt("Nächster offener Tag:")} {kurzDatum(naechster)}
++            </button>
++          ) : null}
++          <button type="button" className="tb-knopf tb-knopf-prim" onClick={onFertig} disabled={stand === "speichert"}
++            title={stand === "speichert" ? tt("Wird gespeichert …") : undefined}>
++            {tt("Tag fertig")}
+           </button>
+-        ) : null}
+-        <button type="button" className="tb-knopf tb-knopf-prim" onClick={onFertig} disabled={konflikt || stand === "speichert"}
+-          title={konflikt ? tt("Ein anderes Gerät war schneller — bitte neu laden.") : stand === "speichert" ? tt("Wird gespeichert …") : undefined}>
+-          {tt("Tag fertig")}
+-        </button>
+-      </div>
++        </div>
++      )}
+     </div>
+   );
+ }
+diff --git a/src/modules/tagesbericht/components/TagEditor.jsx b/src/modules/tagesbericht/components/TagEditor.jsx
+index f9cce009bf..6764e2e74c 100644
+--- a/src/modules/tagesbericht/components/TagEditor.jsx
++++ b/src/modules/tagesbericht/components/TagEditor.jsx
+@@ -721,7 +721,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
+       ) : null}
+ 
+       {schnell ? (
+-        <SchnellLeiste stand={stand} standText={standText} um={gespeichertUm} x={themaStand.x} n={themaStand.n}
++        <SchnellLeiste stand={stand} standText={standText} um={gespeichertUm} x={themaStand.x} n={themaStand.n} nie={!serverTag && !gespeichertUm}
+           konflikt={stand === "konflikt"} onNeuLaden={neuLaden}
+           onFertig={() => { box.current.fertig = true; speichern(); }}
+           naechster={naechster && naechster.fuer === datum ? naechster.ziel : null}
+diff --git a/src/modules/tagesbericht/components/ThemaKarte.jsx b/src/modules/tagesbericht/components/ThemaKarte.jsx
+index a8e095fa5a..720816834a 100644
+--- a/src/modules/tagesbericht/components/ThemaKarte.jsx
++++ b/src/modules/tagesbericht/components/ThemaKarte.jsx
+@@ -38,7 +38,8 @@ import { reinText, istLeer } from "../textFormat.js";
+ import SchreibFeld from "./SchreibFeld.jsx";
+ import TextAnzeige from "./TextAnzeige.jsx";
+ 
+-/** F1 : l'aperçu d'une tâche repliée — la 1re ligne de son Erledigt, en texte nu, sans préfixe de liste. */
++/** F1 : l'aperçu d'une tâche repliée — la 1re ligne de son Erledigt, en texte nu, sans préfixe de liste.
++ *  FIX9 (M3-4 n°2) : sans Erledigt, « Geplant: … » puis « Zielbezug: … » — la barre compte la tâche dès l'un des trois. */
+ const VORSCHAU_MAX = 60;
+ function vorschauVon(text) {
+   const t = text == null ? "" : String(text);
+@@ -101,7 +102,8 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
+     : {};
+ 
+   if (zugeklappt) {
+-    const vorschau = vorschauVon(werte.erledigt);
++    const geplant = vorschauVon(werte.geplant), ziel = vorschauVon(werte.zielbezug);
++    const vorschau = vorschauVon(werte.erledigt) || (geplant ? tt("Geplant:") + " " + geplant : "") || (ziel ? tt("Zielbezug:") + " " + ziel : "");
+     return (
+       <article className="tb-thema tb-thema--zu" aria-labelledby={titelId} {...fokus}>
+         <header className="tb-thema-kopf">
+diff --git a/src/modules/tagesbericht/entwurfAblage.js b/src/modules/tagesbericht/entwurfAblage.js
+index a5404ea38f..254542be28 100644
+--- a/src/modules/tagesbericht/entwurfAblage.js
++++ b/src/modules/tagesbericht/entwurfAblage.js
+@@ -91,8 +91,10 @@ export function entwuerfeAufraeumen({ profil = null, jetzt = Date.now() } = {})
+ 
+ /** F1 (fiche TB.2 FICHE 3, règle 8) : les brouillons NON ENVOYÉS de `profil` sur cet appareil, `[{ datum, am }]` triés
+  *  par date — jamais ceux d'un autre profil ; sans profil : aucun. Plus vieux que 14 jours ou illisible : effacé, jamais
+- *  rendu (comme entwurfLesen). Ne lit que les clés : aucun texte ne sort d'ici. */
+-export function entwuerfeListe(profil, jetzt = Date.now()) {
++ *  rendu (comme entwurfLesen). Ne lit que les clés : aucun texte ne sort d'ici.
++ *  FIX9 : `{ raeumen: false }` = lecture pure (jamais rendu, mais rien d'effacé) — pour un rendu React ; l'effacement
++ *  se fait alors dans un effet (MeinTagesbericht). */
++export function entwuerfeListe(profil, jetzt = Date.now(), { raeumen = true } = {}) {
+   const p = profil == null ? "" : String(profil).trim();
+   const a = ablage();
+   if (!p || !a) return [];
+@@ -101,7 +103,7 @@ export function entwuerfeListe(profil, jetzt = Date.now()) {
+     if (profilVon(k) !== p) continue;
+     const datum = k.slice(ENTWURF_PRAEFIX.length + p.length + 1);
+     const r = roh(a, k);
+-    if (r === undefined || abgelaufen(r, jetzt)) { entfernen(a, k); continue; }
++    if (r === undefined || abgelaufen(r, jetzt)) { if (raeumen) entfernen(a, k); continue; }
+     if (/^\d{4}-\d{2}-\d{2}$/.test(datum)) raus.push({ datum, am: r.am });
+   }
+   return raus.sort((x, y) => (x.datum < y.datum ? -1 : x.datum > y.datum ? 1 : 0));
+diff --git a/src/styles/tagesbericht.js b/src/styles/tagesbericht.js
+index 1032f87867..e1da0aedef 100644
+--- a/src/styles/tagesbericht.js
++++ b/src/styles/tagesbericht.js
+@@ -43,7 +43,7 @@
+ //   · F1 (saisie éclair, §19) : div.tb-status-puecke[role=radiogroup] > button.tb-status-puck[role=radio]
+ //     (--an = choisi, --zuletzt = entouré « wie zuletzt ») ; button.tb-knopf.tb-zeit-wieimmer ; section.tb-geplant-block >
+ //     header.tb-geplant-kopf + ul > li.tb-geplant-punkt (p.tb-geplant-text + div.tb-geplant-aktion) ; article.tb-thema--zu
+-//     > header > h4 > button.tb-thema-umschalter (+ span.tb-thema-vorschau) ; div.tb-schnell-leiste (sticky, bottom 0 —
++//     > header > h4 > button.tb-thema-umschalter (+ span.tb-thema-vorschau) ; div.tb-schnell-leiste (sticky, bottom 0, au-dessus de .mobbar au téléphone —
+ //     statique au téléphone tant qu'un champ du jour a le focus) > span.tb-schnell-stand + div.tb-schnell-aktion ;
+ //     div.tb-konflikt-zwei > 2 div.tb-konflikt-spalte + div.tb-werkzeug ; div.tb-entwuerfe (span + button.tb-knopf).
+ //   · G3 (Lernen, §21, posée entre 18 et 19) : section.tb-lernen > header.tb-lernen-kopf (h3 + p.tb-lernen-meta) ; section.tb-lernen-gruppe
+@@ -519,7 +519,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
+ .tb-status-puck{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix),box-shadow var(--tr-fix)}
+ .tb-status-puck:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie-stark));background:color-mix(in oklab,var(--akzent) 6%,var(--flaeche))}
+ .tb-status-puck--zuletzt{border:2px dashed var(--akzent-tx);color:var(--tinte)}
+-.tb-status-puck--an,.tb-status-puck--an:hover{border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font-weight:700;box-shadow:var(--sh-1)}
++.tb-status-puck--an,.tb-status-puck--an:hover{border:1px solid var(--akzent-tx);background:var(--akzent-tx);color:var(--flaeche);font-weight:700;box-shadow:var(--sh-1)}
+ .tb-zeit-wieimmer{border-style:dashed;font-variant-numeric:tabular-nums}
+ .tb-geplant-block{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+ .tb-geplant-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0}
+@@ -549,8 +549,18 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
+   .tb-konflikt-zwei{grid-template-columns:minmax(0,1fr)}
+   .tb-schnell-aktion{flex:1 1 100%}
+   .tb-schnell-aktion>:is(.tb-knopf,.tb-knopf-prim),.tb-geplant-aktion>.tb-knopf{flex:1 1 auto}
+-  /* le clavier du téléphone : tant qu'un champ du jour a le focus, la barre reprend sa place (statique) */
+-  .tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within){position:static}
++  /* le clavier du téléphone : tant qu'un CHAMP du jour a le focus, la barre reprend sa place (statique) ;
++     le focus d'un bouton (puce, « Wie immer », Erledigt…) la laisse collante (FIX9, M3-4 n°1) */
++  .tb-tag:has(:is(textarea,input):focus)>.tb-schnell-leiste{position:static}
++}
++/* FIX9 · B1 : au téléphone, la barre mobile de la coque (.mobbar, fixe) couvre le bas de l'écran : la barre colle
++   au-dessus d'elle (précédent de la maison [data-anker="bk-aktionen"] : --mobbar-raum + un pas + la zone sûre) */
++@media(max-width:620.98px){
++  .tb-schnell-leiste{bottom:calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))}
++}
++/* FIX9 · au bureau, le rond Josan (.jd-knopf, 56 px, fixe à --sp-4 du coin bas droit) ne couvre plus « Tag fertig » */
++@media(min-width:620.99px){
++  .tb-schnell-leiste{padding-inline-end:calc(56px + var(--sp-4) + var(--sp-2))}
+ }
+ 
+ /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */
+-- 
+2.43.0
+
