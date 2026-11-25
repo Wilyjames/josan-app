@@ -24,7 +24,7 @@ describe("n°1058 · ui:entete_alle_1123 (socle)", () => {
   it("la clé, la liste des vues, === an seulement", async () => {
     const { M } = await lade({ "ui:entete_alle_1123": "an" });
     expect(M.ENTETE_ALLE_SCHALTER).toBe("ui:entete_alle_1123");
-    expect(M.ENTETE_ALLE_VIEWS).toEqual(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage"]);
+    expect(M.ENTETE_ALLE_VIEWS).toEqual(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage", "tagesbericht", "tagesberichte_team", "tagesbericht_stand"]);
     expect(M.enteteAlleAn()).toBe(true);
     for (const v of M.ENTETE_ALLE_VIEWS) expect(M.enteteVueAn(v)).toBe(true);
     for (const autre of ["aus", "", "AN", "ein", true]) { const x = await lade({ "ui:entete_alle_1123": autre }); expect(x.M.enteteAlleAn()).toBe(false); }

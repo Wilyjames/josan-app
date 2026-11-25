@@ -51,7 +51,7 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js"; import { anzeigeBeiKon
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 import { imLeerlauf } from "./lib/imLeerlauf.js";
-import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js";
+import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js"; import { alleEntwuerfeLoeschen } from "./modules/tagesbericht/entwurfAblage.js";   /* Tagesbericht A10 (TB.2 N2, A4) : les brouillons locaux du Tagesbericht partent au seul départ VOULU (signOut, clic sur Abmelden) ; une session expirée (SIGNED_OUT subi, 401) les garde */
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
 import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
@@ -918,7 +918,7 @@ export default function AuthGate() {
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
-    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
     // ----------------------------------------------------------
     //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
     //

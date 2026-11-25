@@ -22,7 +22,7 @@ export function enteteModellAn() { try { return schalterAn(ENTETE_MODELL_SCHALTE
 //  Un écran demande `enteteVueAn(view)` : sous AUS (les deux clés), `false` — l'écran d'aujourd'hui, octet pour octet.
 //  Fiche : docs/schalter/ui-entete-alle-1123.md
 export const ENTETE_ALLE_SCHALTER = "ui:entete_alle_1123";
-export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage"]);
+export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage", "tagesbericht", "tagesberichte_team", "tagesbericht_stand"]);
 export function enteteAlleAn() { try { return schalterAn(ENTETE_ALLE_SCHALTER) === true; } catch { return false; } }
 /** Le modèle s'applique-t-il à CETTE vue ? n°1055 (3 vues, sa clé) ou n°1058 (les autres, sa clé). */
 export function enteteVueAn(view) {
