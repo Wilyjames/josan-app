@@ -36,6 +36,7 @@ import {
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
   tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
+  tagesberichtVorratAn, VORRAT_SCHALTER,
 } from "../schalter.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -374,5 +375,46 @@ describe("⑩ A+2 : tagesberichtDatenschutzAn — les DEUX clés, sinon faux", (
     const nav = tagesberichtNav(NAV, mit, "i");
     karte(AN);
     expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+  });
+});
+
+describe("⑪ C1 : tagesberichtVorratAn — les DEUX clés, sinon faux ; la clé propre n'ouvre ni vue ni menu", () => {
+  it("la clé propre est « tagesbericht:vorrat », et elle est dans ETAT-CIBLE.json (null = AUS) avec sa fiche", () => {
+    expect(VORRAT_SCHALTER).toBe("tagesbericht:vorrat");
+    const ziel = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs", "schalter", "ETAT-CIBLE.json"), "utf8"));
+    const e = ziel.eintraege.filter((x) => x.cle === VORRAT_SCHALTER);
+    expect(e).toHaveLength(1);
+    expect(e[0]).toMatchObject({ quelle: "read_from", prod: null, staging: null, valeur_ein: "an",
+      fiche: "docs/schalter/tagesbericht-vorrat.md", migration: "20261125210000_tagesbericht_vorrat.sql" });
+    expect(fs.existsSync(path.join(process.cwd(), e[0].fiche))).toBe(true);
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [VORRAT_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module, clé « aus »", { [TAGESBERICHT_SCHALTER]: "an", [VORRAT_SCHALTER]: "aus" }],
+    ["module, clé à une autre valeur", { [TAGESBERICHT_SCHALTER]: "an", [VORRAT_SCHALTER]: "ein" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [VORRAT_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtVorratAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtVorratAn()).not.toThrow();
+    expect(tagesberichtVorratAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai — menu, nav et instantané de repeinte identiques à ceux du module seul (aucune vue, aucune pastille)", () => {
+    karte(AN);
+    const menu = ansichtenVon(PROFIL);
+    const ohne = tagesberichtMenue(menu, PROFIL, BEIDE);
+    const navOhne = tagesberichtNav(NAV, ohne, "i");
+    const standOhne = tagesberichtSchalterStand();
+    karte({ ...AN, [VORRAT_SCHALTER]: "an" });
+    expect(tagesberichtVorratAn()).toBe(true);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(ohne);
+    expect(tagesberichtNav(NAV, ohne, "i")).toEqual(navOhne);
+    expect(tagesberichtSchalterStand()).toBe(standOhne);
   });
 });

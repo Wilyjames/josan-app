@@ -74,12 +74,15 @@ describe("① les RPC du contrat", () => {
     const genannt = [...quelle.matchAll(/supabase\.rpc\("([a-z_]+)"/g)].map((m) => m[1]).sort();
     const LOT5 = ["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_stand"];
     const DS = ["tagesbericht_auskunft", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen", "tagesbericht_text_schwaerzen"];
+    const VORRAT = ["tagesbericht_vorrat_lesen"];   // C1 (20261125210000, clé tagesbericht:vorrat)
     expect(genannt).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
-      "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen"]);
+      "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen",
+      "tagesbericht_vorrat_lesen"]);
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
     const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
     const migDs = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
-    for (const n of genannt) expect(DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
+    const migC = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125210000_tagesbericht_vorrat.sql"), "utf8");
+    for (const n of genannt) expect(VORRAT.includes(n) ? migC : DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
     // A+2 : jamais la purge (A+1b, service_role seul) depuis le client
     expect(quelle).not.toMatch(/aufbewahrung_purgen/);
   });

@@ -39,6 +39,10 @@
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
+//   · C1-c (Wochenvorrat, §19) : section.tb-vorrat > div.tb-vorrat-kopf (h3 + span.tb-vorrat-unter) + div.tb-vorrat-funktion
+//     (--vertretung ; h4) > div.tb-vorrat-thema > p.tb-vorrat-thema-titel + ul.tb-vorrat-liste > li.tb-vorrat-fall
+//     (--rot|--orange|--info) > span.tb-vorrat-text / -meta / -aufgabe + div.tb-vorrat-aktion (button.tb-knopf 44 px,
+//     JosanWahl.tb-feld-text) ; p.tb-vorrat-meldung, p.tb-vorrat-quelle.
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -483,6 +487,36 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-datenschutz,.tb-meine-daten{padding:var(--sp-3)}
   .tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
+}
+
+/* — 19 · Wochenvorrat (C1-c, clé tagesbericht:vorrat) : la réserve de la KW sous la KwLeiste ; ni cloche ni pastille (posée AVANT 17, qui reste la dernière) — */
+.tb-vorrat{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--st-info);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-vorrat-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-unter{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
+.tb-vorrat-funktion{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding-top:var(--sp-2);border-top:1px solid var(--linie)}
+.tb-vorrat-funktion>h4{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-funktion--vertretung>h4{color:var(--tx-body)}
+.tb-vorrat-thema{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+[data-theme=dark] .tb-vorrat-thema{border-color:var(--linie)}
+.tb-vorrat-thema-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin:0;padding:0;list-style:none}
+.tb-vorrat-fall{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding-inline-start:var(--sp-3);border-inline-start:3px solid var(--linie-stark)}
+.tb-vorrat-fall--rot{border-inline-start-color:var(--st-gefahr)}
+.tb-vorrat-fall--orange{border-inline-start-color:var(--st-warn)}
+.tb-vorrat-fall--info{border-inline-start-color:var(--st-info)}
+.tb-vorrat-text{font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-meta{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-vorrat-aufgabe{font-size:var(--fs-xs);font-weight:650;line-height:1.45;color:var(--tx-body)}
+.tb-vorrat-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-vorrat-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-vorrat-aktion>.tb-feld-text{width:auto;flex:0 1 12rem;min-height:var(--tap)}
+.tb-vorrat-meldung{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-vorrat-quelle{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
+@media(max-width:640px){
+  .tb-vorrat{padding:var(--sp-3)}
+  .tb-vorrat-thema{padding:var(--sp-2) var(--sp-3)}
+  .tb-vorrat-aktion>:is(.tb-knopf,.tb-knopf-prim,.tb-feld-text){flex:1 1 auto}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */

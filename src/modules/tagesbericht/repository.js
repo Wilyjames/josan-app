@@ -186,6 +186,12 @@ export const tagesberichtRepository = Object.freeze({
     if (istFehler(k)) return { id: r.id, text: r.text, kanal, vermerkFehlt: true };
     return { id: r.id, text: r.text, kanal };
   },
+  /** C1 · la réserve de la KW en cours, de SOI (aucun paramètre ; clés tagesbericht:modul ET tagesbericht:vorrat).
+   *  → { von, bis, heute, traeger:[{funktion_id, datum, art}], signale:[{typ, funktion_id, thema_id}] } */
+  vorratLesen() {
+    if (demoAktiv()) return demo(() => demoTagesbericht().vorratLesen());
+    return aufruf(VORRAT_NICHT, (supabase) => supabase.rpc("tagesbericht_vorrat_lesen", {}));
+  },
   /** A+2 · le Datenschutzhinweis : la Fassung en vigueur et celle que la personne a confirmée. → Hinweis */
   hinweisLesen() {
     if (demoAktiv()) return demo(() => demoTagesbericht().hinweisLesen());
@@ -220,6 +226,7 @@ export const tagesberichtRepository = Object.freeze({
 const HINWEIS_NICHT = "Datenschutzhinweis konnte nicht geladen werden.";
 const AUSKUNFT_NICHT = "Meine Daten konnten nicht geladen werden.";
 const SCHWAERZEN_NICHT = "Nicht geschwärzt — bitte erneut versuchen.";
+const VORRAT_NICHT = "Wochenvorrat konnte nicht geladen werden.";   // C1 (tagesbericht_vorrat_lesen)
 
 // ---- lot 5 · le canal Team ----
 const STAND_NICHT = "Tagesbericht-Stand konnte nicht geladen werden.";

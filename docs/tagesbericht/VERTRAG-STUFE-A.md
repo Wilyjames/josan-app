@@ -146,6 +146,31 @@ dans `event_log` ni `app_state`. Purge (A+1b) : un jour de l'année J vit jusqu'
 sans `tagesbericht:aufbewahrung_loeschen` = "an" ; `tagesbericht:datenschutz` ne l'arme pas), `P0001` (compte AVANT /
 APRÈS faux : rien effacé). Verrou SHARE ROW EXCLUSIVE des trois tables au réel seul ; à blanc, aucun.
 
+### 2 quater. Wochenvorrat (C1-a `20261125210000` — concept v7 §4 « C », axe T2 ; M3, fenêtre M3-1)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vorrat"] = "an"` (fiche
+`docs/schalter/tagesbericht-vorrat.md`). **Dépend de D1** (`20261125200000`) : `public.tagesbericht_traeger_am(uuid, date)`
+— contrat supposé `(p_profil, p_datum)` → lignes avec au moins `funktion_id` (et `art` si D1 la rend) ; la migration
+refuse de se poser sans elle (garde). Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+
+| RPC / op | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_vorrat_lesen` (EXECUTE `authenticated`, `service_role`) | — (la KW de Berlin en cours) | soi (`tagesbericht_konto()`) | `Vorrat` |
+| op `signal` de `tagesbericht_stamm_schreiben` | `{ art:"signal", typ, funktion_id, thema_id?, aktiv? }` | leitung (`sonder.vollzugriff`) | `{ angewendet }` |
+
+```
+Vorrat = { von:"YYYY-MM-DD" (lundi), bis (dimanche), heute,
+           traeger:[{ funktion_id, datum, art:"haupt"|"vertretung"|null }],   // = tagesbericht_traeger_am(soi, jour), 7 jours
+           signale:[{ typ, funktion_id, thema_id|null }] }   // actifs, fonction portée ≥ 1 jour, non archivée ; jamais un code de paie
+```
+Refus : `42501` clé / compte (« Wochenvorrat ist ausgeschaltet ») ; op `signal`, clé AUS : `22023` « Änderung Nr. n ungültig —
+Signale kommen erst mit Stufe C » (le refus d'hier, mot pour mot) ; clé AN : `22023` typ hors `^[a-z0-9_]{2,60}$`, **code de paie**
+(« Signal der Lohnabrechnung (Lohn, Urlaub, Abwesenheit, AU, Vorschuss, Zeiterfassung): nie im Wochenvorrat » ; liste fermée
+`tagesbericht_vorrat_lohn_regeln()` + fragments `tagesbericht_vorrat_lohn_wortteile()`, jumelles de `VORRAT_LOHN_REGELN` /
+`VORRAT_LOHN_WORTTEILE` de `vorrat.js`), fonction inconnue ou archivée, tâche d'une autre fonction ou archivée. Jamais de DELETE :
+`aktiv:false`. Client : `vorrat.js` (`wochenvorrat`, pur), `components/WochenVorrat.jsx` (onglet KW), `TagEditor` prop `geplantZusatz` ;
+coque : `docs/tagesbericht/C-APP-PATCH.md` (une ligne remplacée : `vorratWelt`, `drole`, `planMontag`).
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -188,6 +213,9 @@ tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-s
 tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
 tb-datenschutz tb-datenschutz-kopf tb-datenschutz-text tb-datenschutz-aktion tb-meine-daten tb-meine-daten-jahr
 tb-meine-daten-tag tb-korrektur tb-korrektur--geschwaerzt tb-schwaerzen tb-geschwaerzt   (A+2 : Datenschutz, §18 ; button.tb-schwaerzen = 44 px)
+tb-vorrat tb-vorrat-kopf tb-vorrat-unter tb-vorrat-funktion tb-vorrat-funktion--vertretung tb-vorrat-thema tb-vorrat-thema-titel
+tb-vorrat-liste tb-vorrat-fall tb-vorrat-fall--rot tb-vorrat-fall--orange tb-vorrat-fall--info tb-vorrat-text tb-vorrat-meta
+tb-vorrat-aufgabe tb-vorrat-aktion tb-vorrat-meldung tb-vorrat-quelle   (C1-c : Wochenvorrat, §19, avant 17 ; boutons 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

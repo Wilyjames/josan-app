@@ -47,6 +47,7 @@ import { feiertageLand } from "../../lib/feiertageLand.js";
 import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND, HINWEIS_FASSUNG } from "./konstanten.js";
 import { sollTage, tagErfasst } from "./logic.js";
 import { erinnerungText } from "./erinnerung.js";
+import { demoVorratAuf } from "./vorratDemo.js";   // C1 : la réserve de la KW (données de démo seulement)
 
 // ---- les identifiants de démo (uuid valides, inventés) ----
 const pid = (n) => `7b000000-0000-4000-8000-00000000a00${n}`;
@@ -647,13 +648,14 @@ function schwaerzenAuf(s, ich, leitung, { p_profil = null, p_datum, p_thema_id =
   return tagJson(g);
 }
 
-export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true } = {}) {
+export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false, datenschutz = true, vorrat = true } = {}) {
   const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
   let s = anfang(heuteJetzt());
   const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
   const nurLeitung = () => { if (!leitung) refus("Keine Berechtigung", "42501"); };
   const nurStand = () => { if (!leitung && !qm) refus(STAND_NUR, "42501"); };
   const nurDatenschutz = () => { if (!datenschutz) refus(DATENSCHUTZ_AUS, "42501"); };
+  const nurVorrat = () => { if (!vorrat) refus("Wochenvorrat ist ausgeschaltet", "42501"); };   // C1 : clé tagesbericht:vorrat
   return Object.freeze({
     ich,
     lesen: ({ profil = null, von, bis } = {}) => tor(() => {
@@ -695,6 +697,8 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
     auskunft: (jahr = null) => tor(() => { nurDatenschutz(); return auskunftAuf(s, ich, heuteJetzt(), jahr); }),
     /** A+2 · Schwärzen : soi, ou un autre profil pour la leitung seule. */
     schwaerzen: (args = {}) => tor(() => { nurDatenschutz(); return schwaerzenAuf(s, ich, leitung, args); }),
+    /** C1 · la réserve de la KW en cours de SOI (tagesbericht_vorrat_lesen ; vorratDemo.js, démo seulement). */
+    vorratLesen: () => tor(() => { nurVorrat(); return demoVorratAuf(s, ich, heuteJetzt()); }),
     /** Bancs : l'état brut (copie). */
     _stand: () => kopie(s),
   });

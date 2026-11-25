@@ -66,6 +66,17 @@ export function tagesberichtDatenschutzAn() {
   try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
 }
 
+/** C1 (Stufe C, Wochenvorrat, concept v7 §4 « C ») : la clé propre `tagesbericht:vorrat` (fiche
+ *  docs/schalter/tagesbericht-vorrat.md). Aucune vue, aucun menu, aucun droit : seulement le bloc « Wochenvorrat »
+ *  de l'onglet KW de « Mein Tagesbericht ». */
+export const VORRAT_SCHALTER = "tagesbericht:vorrat";
+
+/** C1 : le Wochenvorrat est-il allumé ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:vorrat`) ;
+ *  sans carte, carte illisible ou lecteur en panne : faux — « Mein Tagesbericht » d'hier, au bit près. */
+export function tagesberichtVorratAn() {
+  try { return tagesberichtAn() && schalterAn(VORRAT_SCHALTER) === true; } catch { return false; }
+}
+
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */
 export function darfTagesberichtStand(drole) {
   try {
