@@ -256,6 +256,20 @@ describe("③ comportement (miniHooks) : rien sans clic", async () => {
     expect(text(finden(b, "data-fall", "beleg_fehlt:gesamt")[0])).toContain("Aufgabe angelegt.");
   });
 
+  it("S38 · « Als Aufgabe » désactivé pendant l'écriture dit pourquoi (title seulement quand désactivé) ; jamais deux envois", async () => {
+    D.ko = koVon({ todoSpeichern: vi.fn(() => new Promise(() => {})) });   // l'écriture reste en vol
+    const e = <WochenVorrat bericht={D.bericht} heute={HEUTE} datum={HEUTE} welt={WELT} drole="master" />;
+    let b = await rendern(e, R);
+    expect(geste(b, "ln_fehlt:gesamt", "aufgabe").props.title, "actif : aucun title").toBeUndefined();
+    geste(b, "ln_fehlt:gesamt", "aufgabe").props.onClick();
+    b = await rendern(e, R);
+    const k = geste(b, "beleg_fehlt:gesamt", "aufgabe");
+    expect(k.props.disabled).toBe(true);
+    expect(k.props.title).toBe("Wird gespeichert …");
+    k.props.onClick();
+    expect(D.ko.todoSpeichern).toHaveBeenCalledTimes(1);
+  });
+
   it("refus · la porte des tâches refuse → son message ; le geste reste ; rien d'autre", async () => {
     D.ko = koVon({ todoSpeichern: vi.fn(async () => { throw new Error("Schon übernommen"); }) });
     const e = <WochenVorrat bericht={D.bericht} heute={HEUTE} datum={HEUTE} welt={WELT} drole="master" />;

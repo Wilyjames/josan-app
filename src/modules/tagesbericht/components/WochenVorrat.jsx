@@ -21,6 +21,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { heuteIso } from "../../../lib/dates.js";
 import { entscheidungenFuer, uebernahmeAufgabe } from "../../../lib/entscheidungen.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
@@ -67,7 +68,8 @@ function Fall({ fall, funktion, thema, kw, heute, uebernommen, busy, angelegt, m
             </button>
           ) : null}
           {aufgabe ? null : (
-            <button type="button" className="tb-knopf" data-geste="aufgabe" disabled={!!busy} aria-busy={busy ? "true" : undefined} onClick={() => onAufgabe(fall.id)}>
+            <button type="button" className="tb-knopf" data-geste="aufgabe" disabled={!!busy} aria-busy={busy ? "true" : undefined}
+              title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => onAufgabe(fall.id)}>
               {tt("Als Aufgabe")}
             </button>
           )}
@@ -82,7 +84,11 @@ function Fall({ fall, funktion, thema, kw, heute, uebernommen, busy, angelegt, m
  * @param {{ bericht, heute:string, datum:string, welt?:object, drole?:string, planMontag?:string|null,
  *           onInGeplant?:(x:{datum, thema_id, zeile, id})=>void }} props
  */
-export default function WochenVorrat({ bericht, heute, datum, welt = null, drole = "", planMontag = null, onInGeplant }) {
+export default function WochenVorrat({ bericht = null, heute: heuteProp, datum: datumProp, welt = null, drole = "", planMontag = null, onInGeplant }) {
+  // S38 (audit-schirm-rendu) : sans `heute` ni `datum`, le jour de Berlin — jamais une date invalide
+  const istTag = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ""));
+  const heute = istTag(heuteProp) ? heuteProp : heuteIso();
+  const datum = istTag(datumProp) ? datumProp : heute;
   const { vorrat, laedt, fehler } = useVorrat({ an: true });
   const ko = useKoordination({ drole, akteur: drole });
   const demo = !welt && sicher(() => demoAktiv(), false);
