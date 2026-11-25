@@ -1,0 +1,356 @@
+# Tagesbericht · Stufe A — le contrat commun des 10 lots (24.11.2026, SUIVI 1065n)
+
+Ordre direct du propriétaire. Concept : v6 (au bus, `travail/M8.ctrl/TAGESBERICHT-CONCEPT-v6.md`).
+Ce fichier fixe ce que les 10 agents partagent. **Un agent ne touche QUE ses fichiers** (§5).
+
+## 1. Règles pour chaque agent (non négociables)
+
+- Aucun nom de personne réelle, aucune donnée du classeur Excel, dans le code, les bancs, les commentaires ou les commits. Noms de démo seulement (« Anna Arndt », « Ben Bauer »… ou « Person A »).
+- Aucun secret. Aucune pose : ni migration, ni deploy, ni écriture en staging ou en prod. Aucun appel réseau vers Supabase.
+- Commits : `git -c user.name=M8.ctrl -c user.email=m8ctrl@bus commit -m "…"`. **Aucune ligne Co-Authored-By, Claude-Session ni nom de modèle.** Jamais `git add -A`, jamais `--no-verify`, jamais `git stash`, jamais de force-push.
+- Le module est éteint tant que `read_from["tagesbericht:modul"]` n'est pas `"an"` : sans la clé, AUCUN écran neuf ne se monte et le cockpit d'hier reste identique octet pour octet.
+- Textes d'écran en allemand, passés par `tt()` (`src/i18n.js`). Commentaires en français, comme la maison.
+- Styles : seulement les classes `tb-*` de §4, aucune couleur en dur dans les composants (pas de hex, pas de style en ligne de couleur).
+- **Paie** : aucun import de `lohn/`, `abwesenheit/`, `zeitbefund/`, `stundenzettel`, ni lecture d'Urlaub. Les heures du rapport ne vont dans aucun calcul.
+- `src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js` : **seul l'agent A10** y touche, et seulement en REMPLAÇANT des lignes existantes (jamais d'insertion), dans les bornes de `.claude/skills/lauf4-lot/SKILL.md`.
+- Bancs : vitest, `TZ=Europe/Berlin`. Un banc par fichier livré. Le banc doit être vert, et le reste de la suite ne doit pas rougir à cause du lot.
+
+## 2. Le serveur (lot 1, `supabase/migrations/20261124210000_tagesbericht_basis.sql`)
+
+Toutes les RPC refusent (42501) sans la clé. Appel client : `supabase.rpc(nom, params)`.
+
+| RPC | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_lesen` | `p_profil uuid|null, p_von date, p_bis date` (≤ 400 j) | soi ; un autre avec `sonder.vollzugriff` | `Bericht` |
+| `tagesbericht_tag_schreiben` | `p_datum date, p_tag jsonb, p_version int|null` | soi | `Tag` |
+| `tagesbericht_team` | `p_von date, p_bis date` | `sonder.vollzugriff` | `Team` |
+| `tagesbericht_stamm_lesen` | — | `sonder.vollzugriff` | `Stamm` |
+| `tagesbericht_stamm_schreiben` | `p_ops jsonb` (1–500 ops, tout ou rien) | `sonder.vollzugriff` | `{ angewendet: n }` |
+| `tagesbericht_stand` (lot 5, A12) | `p_von date, p_bis date` (≤ 62 j) | `sonder.tagesbericht_stand` (compte bureau : QM, GF, Administrator — décision du propriétaire 25.11 « gf qm admin ») ou `sonder.vollzugriff` ; clés `tagesbericht:modul` ET `tagesbericht:erinnerung` | `Stand` |
+| `tagesbericht_erinnern` (lot 5) | `p_profil uuid, p_tage date[]` (1–62 jours réellement ouverts ; un rappel par personne et jour de Berlin ; jamais soi-même) | idem | `{ id, text }` |
+| `tagesbericht_erinnerung_kanal` (lot 5) | `p_id uuid, p_kanal "team"\|"fehlgeschlagen"` | l'expéditeur seul | `{ id, kanal }` |
+
+Erreurs : `42501` pas le droit / clé AUS · `22023` saisie invalide (le message est en allemand, à montrer tel quel) · `40001` « Ein anderes Gerät war schneller — bitte neu laden » (recharger, ne jamais écraser).
+
+### Formes (JSON)
+
+```
+Tag      = { datum:"YYYY-MM-DD", status: <STATUS_KEYS>|null, von:"HH:MM"|null, bis:"HH:MM"|null,
+             version:int, nachgetragen:bool, geaendert_am:iso,
+             eintraege:[{ thema_id:uuid, erledigt:str|null, geplant:str|null, zielbezug:str|null }] }
+Bericht  = { profil_id, standard:{von,bis}, person:{std_von,std_bis,farbe}|null,
+             funktionen:[{id,name,position}], zuordnungen:[{funktion_id, art:"haupt"|"vertretung", gueltig_ab, gueltig_bis}],
+             themen:[{id,funktion_id,titel,position,gueltig_ab,gueltig_bis}], tage:[Tag],
+             vertretung_aktiv:[{funktion_id, datum}] }          // jours où la personne remplace (titulaire absent)
+Team     = { standard, personen:[{ profil_id, email, person|null, funktionen:[{funktion_id,art,gueltig_ab,gueltig_bis}],
+             tage:[{datum,status,von,bis,nachgetragen,n_erledigt,n_geplant,n_ziel}] }] }
+Stamm    = { einstellungen:{standardzeit:{von,bis}}, funktionen:[{id,name,position,archiviert}],
+             themen:[{id,funktion_id,titel,position,gueltig_ab,gueltig_bis,archiviert}],
+             zuordnungen:[{id,profil_id,email,funktion_id,art,gueltig_ab,gueltig_bis,archiviert}],
+             personen:[{profil_id,std_von,std_bis,farbe}], signale:[{typ,funktion_id,thema_id,aktiv}] }
+p_tag    = { status, von, bis, eintraege:[{thema_id, erledigt, geplant, zielbezug}] }   // texte vide = null
+Stand    = { heute, von, bis, personen:[{ profil_id, email, offen:["YYYY-MM-DD"], erfasst:int, soll:int,
+             letzter_tag:"YYYY-MM-DD"|null, letzte_erinnerung:iso|null, heute_erinnert:bool }] }
+             // lot 5 : JAMAIS un texte, un statut ou une heure ; offen = dû (logic.js sollTage, fériés RP au serveur,
+             // jusqu'à HIER) et non saisi (tagErfasst) ; text du rappel = erinnerung.js erinnerungText, mot pour mot
+             // N4 (TB.2) : une affectation archivée ne rend aucun jour dû ; une FONCTION archivée clôt ses affectations au
+             // jour de Berlin de l'archivage (les jours d'avant restent dus, ceux d'après non ; ni dus ni rappelables)
+op       = { art:"funktion", id, name, position, archiviert? }
+         | { art:"thema", id, funktion_id, titel, position, gueltig_ab, gueltig_bis?, archiviert? }
+         | { art:"zuordnung", id, profil_id, funktion_id, rolle:"haupt"|"vertretung", gueltig_ab, gueltig_bis?, archiviert? }
+         | { art:"person", profil_id, std_von?, std_bis?, farbe? }
+         | { art:"signal", typ, funktion_id, thema_id?, aktiv? }
+         | { art:"einstellung", schluessel:"standardzeit", wert:{von,bis} }
+```
+
+**Tâches d'un jour** (règle, à appliquer côté client par `logic.js`) : les tâches des fonctions où la personne est
+`haupt` ce jour-là (zuordnung et thema en vigueur, `gueltig_ab ≤ jour ≤ gueltig_bis|∞`), triées par position de
+fonction puis de tâche ; + les tâches des fonctions `vertretung` **les jours listés dans `vertretung_aktiv`** ;
++ toute tâche qui a déjà une entrée ce jour-là (le passé reste visible).
+
+
+### 2 bis. Le texte riche d'un champ (A11, 24.11.2026 — ordre du propriétaire : paragraphes, souligner, feutres)
+
+Le serveur garde du **texte**, jamais du HTML (limite `TEXT_MAX` = 20 000 caractères, marques comprises). La forme est une
+petite syntaxe, lue par `textFormat.js` et rendue par `components/TextAnzeige.jsx` en éléments React (jamais de
+`dangerouslySetInnerHTML` ; un `<script>` tapé reste du texte).
+
+| Forme | Syntaxe | Rendu |
+|---|---|---|
+| paragraphe | une ligne vide | `<p>` |
+| retour à la ligne | un saut simple | `<br>` |
+| gras | `**Text**` | `<strong>` |
+| italique | `//Text//` | `<em>` |
+| souligné | `__Text__` | `<u>` |
+| Textmarker gelb · grün · blau · rosa | `==Text==` · `=g=Text=g=` · `=b=Text=b=` · `=r=Text=r=` | `<mark class="tb-marker-gelb">` … |
+| puce (Spiegelstrich) | `- ` en début de ligne | `<ul class="tb-schreib-liste">` (marque « – ») |
+| numérotée | `1. ` en début de ligne (numéro gardé) | `<ol class="tb-schreib-liste"><li value>` |
+| point ouvert / fait | `[ ] ` / `[x] ` en début de ligne | `<ul class="tb-schreib-check">` ☐ / ☑ |
+
+Une marque ne compte que si elle tient : l'ouvrante n'est pas collée à une lettre ou un chiffre avant elle (ni `//` à
+un `:`, pour `https://`) et elle est suivie d'un non-blanc ; la fermante suit un non-blanc et n'est pas suivie d'une
+lettre ou d'un chiffre ; au moins un caractère entre les deux. Sinon les signes restent du texte (`5 * 3`, `a == b`,
+`datei__v2`). Une étoile simple n'est jamais une marque : un texte nu écrit avant se relit caractère pour caractère.
+Les marques s'imbriquent (`**fett //und kursiv//**`), une seule teinte de feutre à la fois.
+**Vide** (`istLeer`) : seulement des blancs, des marques et des préfixes de liste — un tel champ ne rend pas le jour
+« saisi » (`logic.js`, `tagErfasst` et les comptes `themen`/`geplant`/`ziel`). Aperçus courts, recherche et
+comptage : `reinText` ; lecture complète : `TextAnzeige`.
+
+### 2 ter. Datenschutz (A+1a `20261125100000`, A+1b `20261125110000` — fiche TB.2 FICHE 2)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:datenschutz"] = "an"` (fiche
+`docs/schalter/tagesbericht-datenschutz.md`) ; l'une absente = 42501 « Datenschutz-Funktionen sind ausgeschaltet ».
+Qui : exactement `tagesbericht_konto()` (leitung = `sonder.vollzugriff` ; buero = compte bureau actif) ; anon,
+Mitarbeiter, compte inactif → 42501. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+
+| RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres (tous à passer, `null` compris) | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_hinweis_lesen` | — | soi | `Hinweis` |
+| `tagesbericht_hinweis_bestaetigen` | `p_fassung int` (= `HINWEIS_FASSUNG` ; autre / null → 22023 « Veraltete Fassung des Datenschutzhinweises — bitte neu laden ») | soi | `Hinweis` |
+| `tagesbericht_auskunft` | `p_jahr int\|null` (null = sommaire ; 2000 … année de Berlin, sinon 22023 « Jahr ungültig ») | **toujours soi** (aucun paramètre de profil) | `Auskunft` \| `AuskunftJahr` |
+| `tagesbericht_text_schwaerzen` | `p_profil uuid\|null` (null = soi), `p_datum date`, `p_thema_id uuid\|null`, `p_feld "erledigt"\|"geplant"\|"zielbezug"\|"verlauf"`, `p_version int` (la version lue) | soi ; un autre profil : leitung seule | `Tag` (§2, version + 1) |
+| `tagesbericht_aufbewahrung_purgen` (A+1b) | `p_stichtag date\|null`, `p_ausfuehren bool` (défaut false = à blanc) | **`service_role` seul** — aucun appel client, aucun écran | `Loeschlauf` |
+
+Internes (EXECUTE `service_role` seul, jamais du client) : `tagesbericht_datenschutz_an()`, `tagesbericht_hinweis_fassung()`
+(= 1 = `HINWEIS_FASSUNG` de `konstanten.js`), `tagesbericht_datenschutz_konto()`.
+
+Refus de `tagesbericht_text_schwaerzen`, dans cet ordre :
+`42501` clé / compte, ou un bureau sur le profil d'un autre (« Keine Berechtigung — nur den eigenen Tagesbericht ») ·
+`22023` « Schwärzen: Feld ungültig » (feld inconnu ou null, `verlauf` AVEC thema, un texte SANS thema) ·
+`22023` « Kein Eintrag an diesem Tag » (aucun jour non archivé) · `40001` « Ein anderes Gerät war schneller — bitte
+neu laden » (version ≠ celle du jour ; recharger, rien écrit) · `22023` « Nichts zu schwärzen » (champ déjà vide, tâche
+sans entrée, ou `verlauf` sans aucune « vorher » non nulle). Un champ schwärzé reste une entrée à champ null (pas de
+DELETE) : la `TextAnzeige` d'un champ vide reste « — ».
+
+```
+Hinweis      = { aktuell:int, fassung:int|null, am:iso|null }      // fassung < aktuell (ou null) → montrer la carte
+Auskunft     = { person:{ profil_id, std_von:"HH:MM:SS"|null, std_bis, farbe, geaendert_am, hinweis_fassung, hinweis_am }|null,
+                 zuordnungen:[{ funktion_id, funktion:name, art:"haupt"|"vertretung", gueltig_ab, gueltig_bis, archiviert:bool }],
+                 jahre:[{ jahr:int, tage:int }],                     // jours archivés compris
+                 erinnerungen:[{ tag, tage:["YYYY-MM-DD"], gesendet_am:iso, kanal, archiviert:bool }] }   // JAMAIS von_profil
+AuskunftJahr = { jahr:int, tage:[ Tag & { korrekturen:[Korrektur], erstellt_am:iso, archiviert:bool } ],
+                 themen:[{ id, funktion_id, titel }] }               // les tâches citées par les entrées de l'année
+Korrektur    = { feld:"status", vorher:<statut>|null, am }
+             | { feld:"zeit", vorher:{von,bis}|null, am }
+             | { feld:"erledigt"|"geplant"|"zielbezug", thema_id, am, art:"text_geaendert" }   // jamais le texte
+             | { art:"geschwaerzt", feld:"erledigt"|"geplant"|"zielbezug"|"verlauf", thema_id|null, am,
+                 durch:"selbst"|"leitung" }                          // un rôle, JAMAIS un uuid
+             // après « verlauf » : vorher = null partout (feld et am gardés)
+Loeschlauf   = { stichtag, grenze:"YYYY-01-01", ausgefuehrt:bool, vorher, faellig, geloescht, nachher }
+             // chacun { tagesbericht_eintraege:int, tagesbericht_tage:int, tagesbericht_erinnerungen:int } ; nombres seuls
+```
+
+Téléchargement (Art. 20) : le JSON reçu de `tagesbericht_auskunft`, tel quel, sans ajout. Aucune de ces RPC n'écrit
+dans `event_log` ni `app_state`. Purge (A+1b) : un jour de l'année J vit jusqu'au 31.12.(J+3) ; refus `22023`
+« Stichtag liegt in der Zukunft », `42501` (appel réel sans la clé), `P0001` (compte AVANT / APRÈS faux : rien effacé).
+
+### §D. Fonctions vivantes — Vertretung (D0 + D1 `20261125200000`, concept TB.2 v7 §4 D, axe T3)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vertretung"] = "an"` (fiche
+`docs/schalter/tagesbericht-vertretung.md`) ; l'une absente = `42501` « Vertretungs-Funktionen sind ausgeschaltet »
+pour les 4 RPC neuves. Qui : exactement `tagesbericht_konto()` (leitung = `sonder.vollzugriff` ; buero = compte bureau
+actif) ; anon, Mitarbeiter, compte inactif → 42501. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+**Clé AUS = Stufe A au bit près** : `tagesbericht_lesen`, `tagesbericht_stamm_lesen` reprennent leur corps d'avant ;
+`tagesbericht_stamm_schreiben` ignore `rang` et `geteilt`. Seule trace passive sans clé (D0) : les `korrekturen` des
+affectations, jamais rendues sans la clé. **Aucun lien avec le module Abwesenheit ni la paie (P6 = NON).**
+
+| RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres (nommés) | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_vertretung_lesen` | `p_von date, p_bis date` (`p_bis − p_von ≤ 62`) | **toujours soi** (aucun paramètre de profil) | `Vertretung` |
+| `tagesbericht_fenster_schreiben` | `p_fenster jsonb` (`FensterEin`), `p_version int\|null` (la version lue ; null/0 = neuve) | soi ; un autre compte bureau : leitung seule | `Fenster` |
+| `tagesbericht_kann_nicht` | `p_funktion_id text`, `p_datum date`, `p_zurueck bool` (facultatif, défaut false ; true = retirer) | le remplaçant **appelé** ce jour-là | `{ funktion_id, datum, kann_nicht:bool }` |
+| `tagesbericht_vertretungsplan` | `p_von date, p_bis date` (`p_bis − p_von ≤ 62`) | leitung seule | `Plan` |
+| `tagesbericht_lesen` (§2, remplacée) | inchangés | inchangés | `Bericht` ; sous la clé : `vertretung_aktiv` v2 = `[{ funktion_id, datum, rang }]`, `zuordnungen[].rang` |
+| `tagesbericht_stamm_lesen` (§2, remplacée) | — | leitung | `Stamm` ; sous la clé : `funktionen[].geteilt`, `zuordnungen[].rang`, `zuordnungen[].korrekturen` |
+| `tagesbericht_stamm_schreiben` (§2, remplacée) | `p_ops` ; sous la clé : op `zuordnung` + `rang`, op `funktion` + `geteilt` | leitung | `{ angewendet: n }` |
+
+Internes (EXECUTE `service_role` seul, jamais du client) : `tagesbericht_vertretung_an()`, `tagesbericht_vertretung_konto()`,
+`tagesbericht_abwesend_am(p_profil uuid, p_datum date) → bool`, **`tagesbericht_traeger_am(p_funktion text, p_datum date) → Traeger|null`**,
+`tagesbericht_zu_vertreten(p_profil uuid, p_von date, p_bis date) → [{ funktion_id, datum, rang }]`, `tagesbericht_fenster_json(uuid)`.
+**`p_funktion` est `text`** : l'id d'une fonction est un code (`tank`, `ln`…), pas un uuid (`tagesbericht_funktionen.id`, §2).
+
+```
+FensterEin = { id:uuid|null (null = neuve, id du serveur), profil_id:uuid|null (null = soi), von:"YYYY-MM-DD",
+               bis:"YYYY-MM-DD"|null (null = bis auf Weiteres), archiviert?:bool }   // tout autre champ ignoré : AUCUN motif
+Fenster    = { id, profil_id, von, bis|null, version:int, archiviert:bool, rueckwirkend:bool }   // jamais `quelle`
+Vertretung = { von, bis,
+               fenster:[Fenster],                                   // les siennes, non archivées, qui touchent [von ; bis]
+               zu_vertreten:[{ funktion_id, datum, rang:int|null }],// jours où il EST le porteur par remplacement,
+                                                                    // bornés à [heute − 7 ; heute + 90] ∩ [von ; bis] ; tri jour, fonction
+               kann_nicht:[{ funktion_id, datum }],                 // ses « Kann nicht » actifs dans [von ; bis]
+               vertreter:[{ funktion_id, profil_id, rang:int|null }] }  // qui remplace les fonctions qu'il TIENT (haupt) :
+                                                                    // l'affectation, jamais qui porte tel jour ; tri fonction, rang (null en dernier), profil
+Traeger    = { funktion_id, datum, traeger:uuid|null, art:"haupt"|"vertretung"|"ungedeckt", rang:int|null,
+               geteilt:bool, werktag:bool, in_kraft:bool, konflikt:bool }
+Plan       = { von, bis,
+               funktionen:[{ id, name, position, geteilt }],        // non archivées, ou archivées le jour de Berlin ≥ von
+               tage:[Traeger sans geteilt ni in_kraft],             // jour d'abord, puis fonction (position, id) ; seulement in_kraft
+               fenster:[Fenster & { quelle:"selbst"|"leitung" }],   // toutes, non archivées, qui touchent la période
+               raenge:[{ zuordnung_id, funktion_id, profil_id, rang:int|null, gueltig_ab, gueltig_bis }],   // vertretung non archivées
+               kann_nicht:[{ funktion_id, datum, profil_id }] }
+KorrekturZ = { feld:"art"|"gueltig_ab"|"gueltig_bis"|"archiviert"|"rang", vorher, am }   // D0 ; jamais un uuid ni un texte
+KorrekturF = { feld:"von"|"bis"|"archiviert", vorher, am, durch:"selbst"|"leitung" }    // fenêtre (serveur seul ; pas encore rendue)
+```
+
+**`traegerAm` — la règle, exacte** (une écriture SQL `tagesbericht_traeger_am` ; jumelle pure `traegerAm.js` de D2,
+mêmes cas ; dans cet ordre, la première qui s'applique gagne) :
+1. `p_funktion` ou `p_datum` null, ou fonction inconnue → **`null`** (la jumelle rend `inKraft:false`).
+2. **Fonction archivée** : en vigueur jusqu'au jour de Berlin de `archiviert_am` **inclus** ; après → `in_kraft:false`,
+   `art:"ungedeckt"`, `traeger:null`, `konflikt:false`.
+3. Les **titulaires en vigueur** ce jour = affectations `haupt` non archivées avec `gueltig_ab ≤ jour ≤ gueltig_bis|∞`,
+   une personne une fois, ordonnées par **leur début le plus ancien, puis `profil_id`** (ordre des uuid en minuscules).
+4. **Konflikt** : fonction NON `geteilt` et **plus d'un titulaire ACTIF** (compte `aktiv`) → `art:"ungedeckt"`,
+   `traeger:null`, `konflikt:true` (même un week-end). Sous la clé, l'écriture le refuse ; seule une donnée d'avant le porte.
+5. **Week-end ou férié RP** (`werktag:false` ; lundi–vendredi hors `tagesbericht_feiertage_rp` = `feiertageRP` de
+   `logic.js`) : **personne n'est appelé** — `traeger` = le premier titulaire du 3 (présent ou non), `art:"haupt"` ;
+   sans titulaire → `"ungedeckt"` (à ne pas signaler : `werktag:false`).
+6. Le **premier titulaire présent** (ordre du 3) → `art:"haupt"`, `rang:null`. **Fonction partagée** (`geteilt`) :
+   « zu vertreten » seulement si TOUS ses titulaires sont absents.
+7. Sinon les **remplaçants** = affectations `vertretung` en vigueur dont la personne n'est pas titulaire en vigueur ;
+   par personne, sa ligne de plus petit rang (null en dernier) puis de début le plus ancien ; ordre : **rang croissant,
+   les sans-rang APRÈS tous les rangés, puis début le plus ancien, puis `profil_id`** ; le premier **présent** et sans
+   « Kann nicht » actif ce jour pour cette fonction → `art:"vertretung"`, `rang` = son rang (null possible).
+8. Sinon → **`"ungedeckt"`** (`traeger:null`). Un seul porteur par jour, ou aucun.
+- **Absent** (`tagesbericht_abwesend_am`) = compte inexistant ou **inactif** (état présent du compte, sans date) **OU**
+  une fenêtre non archivée couvre le jour (`von ≤ jour ≤ bis|∞`) **OU** son jour non archivé porte `urlaub`/`krank`/`frei`.
+  **Jamais** le module Abwesenheit, aucune table de paie. Une fenêtre ne remplit pas le statut du jour et ne touche pas au Soll.
+- Aucune clé lue : la règle porte sur les données ; chaque appelant (C, B, G) garde sa porte. **Ne jamais rendre un
+  `Traeger` tel quel à un compte bureau** : `traeger` + `art` d'un autre jour diraient qui est absent.
+
+**Sous la clé, le référentiel** (`tagesbericht_stamm_schreiben`) :
+- op `zuordnung` + `rang` : entier JSON **1…20**, seulement pour `rolle:"vertretung"` ; **absent = gardé** (null pour une
+  neuve : aucun rang deviné) ; **`null` explicite = sans rang** ; une `haupt` n'a jamais de rang.
+- op `funktion` + `geteilt` : Ja/Nein ; absent = gardé.
+- Jugé **sur l'état FINAL du lot** (un lot qui ouvre avant de clore passe, `funktionUebergeben` aussi), pour chaque op
+  (= `zuordnungPruefen` / `geteiltPruefen` de D2) : même rang, autre personne, périodes qui se recouvrent, quand l'op élargit
+  ou change le rang ; un `haupt` neuf ou élargi (début plus tôt, fin plus tard ou ouverte, autre rolle, désarchivé) à côté
+  d'un autre `haupt` actif d'une autre personne sans `geteilt` ; `geteilt:false` explicite sur deux `haupt` actifs qui se
+  recouvrent. Clore ou archiver ne tombe jamais. Une affectation existante ne change jamais de personne ni de fonction (T-7).
+
+**Refus, dans l'ordre** (messages en allemand, à montrer tels quels) :
+- `tagesbericht_vertretung_lesen` / `tagesbericht_vertretungsplan` : `42501` clé / compte · `42501` « Keine Berechtigung »
+  (plan, non leitung) · `22023` « Zeitraum ungültig (höchstens 62 Tage) » (null, `bis < von`, plus de 62).
+- `tagesbericht_fenster_schreiben` : `42501` clé / compte · `22023` « Eingabe ungültig — keine Abwesenheit » (pas un objet,
+  id / profil_id / archiviert mal formés, archiver une fenêtre qui n'existe pas) · `42501` « Keine Berechtigung — nur die
+  eigene Abwesenheit » (un bureau pour un autre, ou l'id de la fenêtre d'un autre) · `22023` « Eingabe ungültig — eine
+  Abwesenheit wechselt nie die Person » (leitung) · `22023` « Abwesenheit ist archiviert » (modifier une archivée ;
+  l'archiver à nouveau = rejeu) · `22023` « Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres) » (von absent ou
+  mal formé, avant 2026, plus de 400 jours devant heute) · `22023` « Abwesenheit: bis liegt vor von » · `22023`
+  « Abwesenheit: höchstens 400 Tage » (`bis − von + 1 > 400`) · `22023` « Abwesenheit überschneidet sich mit einer anderen —
+  bitte die bestehende ändern » · `22023` « Person unbekannt oder kein aktives Büro-Konto » (non bureau ; inactif pour une
+  neuve) · **rejeu identique** (mêmes von/bis, quelle que soit la version) = la fenêtre telle quelle · **`PT409`** (pas
+  40001 : règle de la maison, PostgREST 14 rejoue 40001 sans fin, cf. `20261021225500`) « Ein anderes Gerät war schneller —
+  bitte neu laden » (version ≠ celle lue ; neuve avec version ≠ 0). Le client traite `PT409` comme `40001` (recharger). Rétroactif (le premier jour qui
+  change à plus de 7 jours derrière heute) : **permis**, marqué `rueckwirkend:true` (D3 demande la confirmation à l'écran).
+  Archiver = `{ id, archiviert:true }` (von/bis ignorés), version + 1. Rien n'est jamais effacé.
+- `tagesbericht_kann_nicht` : `42501` clé / compte · `22023` « Datum ungültig — heute oder später (höchstens 90 Tage im
+  Voraus) » · `22023` « Funktion unbekannt » (inconnue ou archivée) · **rejeu** (déjà dit) = `{ kann_nicht:true }` ·
+  `42501` « Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht » (pas le porteur `vertretung` de ce jour ;
+  pour `p_zurueck:true` : pas remplaçant en vigueur). Retirer sans absage = sans effet, `{ kann_nicht:false }`.
+- `tagesbericht_stamm_schreiben` (sous la clé) : `22023` « Änderung Nr. n ungültig — Rang: ganze Zahl von 1 bis 20 » ·
+  « … — Rang: nur für eine Vertretung » · « … — Rang schon vergeben » · « … — Zwei Hauptverantwortliche gleichzeitig nur bei
+  geteilter Funktion » · « … — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden ».
+
+**Non-fuite (contrat testable, banc ⑪)** : un compte bureau reçoit de D seulement ses propres fenêtres (sans `quelle`), ses
+jours `{ funktion_id, datum, rang }`, ses « Kann nicht », et pour ses fonctions de titulaire l'affectation de ses
+remplaçants. **Jamais** : un statut d'autrui, la fenêtre / la `quelle` / la date de pose d'une fenêtre d'autrui, l'id du
+titulaire, un `Traeger`. Aucune colonne ni clé de motif ou de catégorie n'existe. Libellé d'écran unique : « Funktion zu
+vertreten ». Risque résiduel accepté : l'inférence par le moment (T3 §1.2-1).
+
+**Ce que D3 / D4 / D5 doivent savoir** : le client choisit les jours « zu vertreten » par `vertretung_aktiv` (lesen) ou
+`zu_vertreten` (vertretung_lesen) — les deux sont la même liste ; les remplaçants non appelés gardent le droit d'écrire
+(serveur inchangé, `tagesbericht_themen_am`) : bloc replié « nicht dran » ; la fenêtre ne change ni le Soll ni le statut du
+titulaire (« abwesend laut Vertretungsplan — Status wählen » à l'écran) ; les `korrekturen` des fenêtres ne sortent encore
+d'aucune RPC (à ajouter à l'Auskunft, Art. 15, avec D4) ; aucune notification n'est envoyée par D1.
+
+## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
+
+- **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
+- **Soll** : les jours du lundi au vendredi, sans `feiertageLand(jahr, "RP")` (`src/lib/feiertageLand.js`), jusqu'à aujourd'hui inclus, sans les jours avant la première affectation de la personne. Un jour au statut `feiertag` sort aussi du Soll.
+- **Week-end** : facultatif, compté à part (jamais dans le Soll, ni dans « saisi en jours ouvrés »). Ses heures comptent dans les totaux.
+- **Heures** : `bis − von` en heures décimales (8.5). **Heure manquante** : un jour saisi sans von/bis, compté à part, jamais dans la moyenne.
+- **Ø h/jour** = heures / jours avec heure. **Quote** = jours ouvrés saisis / Soll (borne à 1).
+- **Offen** : jours du Soll non saisis. **Nachgetragen** : rendu par le serveur.
+- **Proposition d'heure** : celle de la personne (`person.std_von/std_bis`), sinon `standard`, sinon `STANDARDZEIT`, dès que le jour a un contenu.
+- Les dates : jour de Berlin (`src/lib/dates.js`, `berlinTag`, `isoWeek`) ; une KW = lundi–dimanche.
+
+## 4. Les classes de style (`src/styles/tagesbericht.js`, lot A9)
+
+Préfixe `tb-`. Les composants n'utilisent que celles-ci (en ajouter = demander dans le RENDU, A9 les pose au lot suivant) :
+
+```
+tb-modul tb-kopf tb-kopf-titel tb-kopf-unter tb-leitsatz tb-reiter tb-reiter-aktiv tb-werkzeug tb-knopf tb-knopf-prim
+tb-navi tb-navi-pfeil tb-navi-heute
+tb-jahr tb-jahr-monat tb-jahr-zelle
+tb-monat tb-monat-kopf tb-monat-tag tb-monat-tag--erfasst tb-monat-tag--offen tb-monat-tag--heute tb-monat-tag--we
+tb-monat-tag--feiertag tb-monat-tag--urlaub tb-monat-tag--krank tb-monat-tag--frei tb-monat-tag--leer tb-kw-seite
+tb-kw tb-kw-tag tb-kw-fortschritt tb-kw-stunden
+tb-tag tb-tag-kopf tb-tag-status tb-tag-zeit tb-tag-stunden tb-funktion tb-funktion-kopf tb-funktion--vertretung
+tb-thema tb-thema-kopf tb-thema-nr tb-feld tb-feld-label tb-feld-text tb-hinweis tb-fehler tb-gespeichert tb-nachgetragen
+tb-kachel-reihe tb-kachel tb-kachel-wert tb-kachel-label
+tb-personen tb-person-karte tb-monogramm tb-person-name tb-person-quote
+tb-matrix tb-matrix-kopf tb-matrix-zeile tb-matrix-zelle tb-matrix-summe tb-heat-0 tb-heat-1 tb-heat-2 tb-heat-3 tb-heat-4
+tb-spiegel tb-spiegel-balken tb-legende tb-legende-punkt
+tb-teamkal tb-teamkal-zeile tb-teamkal-name tb-teamkal-zelle
+tb-stamm tb-stamm-liste tb-stamm-zeile tb-stamm-form
+tb-farbe-<REGISTERFARBEN.key>     (12 classes : bordure et monogramme)
+tb-status-<STATUS_KEYS>           (10 classes : pastille et case de calendrier)
+tb-filter-liste tb-hinweis--zukunft                                    (demandes A4/A6)
+tb-schreib tb-werkzeugleiste tb-schreib-knopf tb-schreib-knopf--trenner tb-schreib-farbe tb-schreib-text tb-schreib-zaehler
+tb-schreib-zaehler--nah tb-schreib-anzeige tb-schreib-anzeige--leer tb-schreib-vorschau tb-schreib-liste tb-schreib-check
+tb-schreib-haken tb-schreib-blatt tb-schreib-blatt-kopf tb-schreib-blatt-koerper tb-schreib-blatt-koerper--zwei
+tb-marker-gelb tb-marker-gruen tb-marker-blau tb-marker-rosa       (A11 : le champ d'écriture, §2 bis ; button.tb-hinweis = 44 px)
+tb-stand tb-stand-filter tb-stand-gruppe tb-stand-gruppe-titel tb-stand-liste tb-stand-person tb-stand-person--offen
+tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-stand-chip tb-stand-meta tb-stand-aktion
+tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
+tb-datenschutz tb-datenschutz-kopf tb-datenschutz-text tb-datenschutz-aktion tb-meine-daten tb-meine-daten-jahr
+tb-meine-daten-tag tb-korrektur tb-korrektur--geschwaerzt tb-schwaerzen tb-geschwaerzt   (A+2 : Datenschutz, §18 ; button.tb-schwaerzen = 44 px)
+```
+
+## 5. Le découpage : un agent = ses fichiers
+
+Tous sous `src/modules/tagesbericht/` sauf mention. Base de chaque agent : la tête de `claude/nice-brown-3bubyx` au lancement.
+
+| Agent | Lot | Fichiers (à lui seul) |
+|---|---|---|
+| **A1** | 1 · serveur | `supabase/migrations/20261124210000_tagesbericht_basis.sql`, `supabase/rollback/20261124210000_tagesbericht_basis_inverse.sql`, `__tests__/tagesbericht-basis-pglite.test.js` |
+| **A2** | 1 · logique | `logic.js`, `__tests__/logic.test.js` |
+| **A3** | 1 · données | `repository.js`, `hooks.js`, `schalter.js`, `demo.js`, `__tests__/repository.test.js`, `__tests__/schalter.test.js` |
+| **A4** | 2 · jour | `components/TagEditor.jsx`, `components/ThemaKarte.jsx`, `components/ZeitWahl.jsx`, `__tests__/tag-editor.test.jsx` |
+| **A5** | 2 · vues | `components/MeinTagesbericht.jsx`, `components/JahrAnsicht.jsx`, `components/MonatKalender.jsx`, `components/KwLeiste.jsx`, `components/PeriodenNavi.jsx`, `__tests__/ansichten.test.jsx` |
+| **A6** | 3 · cockpit | `components/TeamCockpit.jsx`, `components/KachelReihe.jsx`, `components/PersonenKarten.jsx`, `components/MonatsMatrix.jsx`, `components/StatusSpiegel.jsx`, `__tests__/team-cockpit.test.jsx` |
+| **A7** | 3 · calendrier GF | `components/TeamKalender.jsx`, `components/PersonLeser.jsx`, `components/TagesberichteTeam.jsx`, `__tests__/team-kalender.test.jsx` |
+| **A8** | 3 · référentiel | `components/StammEditor.jsx`, `stammOps.js`, `__tests__/stamm-editor.test.jsx`, `__tests__/stamm-ops.test.js` |
+| **A9** | 2-3 · style | `src/styles/tagesbericht.js`, une ligne dans `src/styles/qualitaet.js` (remplacement), `__tests__/styles.test.js` |
+| **A11** | 4 · texte riche | `textFormat.js`, `components/SchreibFeld.jsx`, `components/TextAnzeige.jsx`, `__tests__/text-format.test.js`, `__tests__/schreib-feld.test.jsx` ; pour ce lot : `components/ThemaKarte.jsx`, la règle `hatText` de `logic.js`, `src/styles/tagesbericht.js` + `__tests__/styles.test.js`, ce contrat (§2 bis, §4) |
+| **A12** | 5 · stand & rappel | `supabase/migrations/20261124230000_tagesbericht_erinnerung.sql` + son inverse + `__tests__/erinnerung-pglite.test.js`, `erinnerung.js`, `components/ErfassungsStand.jsx`, `__tests__/erfassungs-stand.test.jsx` ; pour ce lot : `repository.js`, `hooks.js`, `schalter.js`, `demo.js` (+ leurs bancs), §17 de `src/styles/tagesbericht.js` (+ `styles.test.js`), `docs/schalter/tagesbericht-erinnerung.md`, `docs/tagesbericht/A12-APP-PATCH.md` |
+| **A10** | 2-4 · câblage + reprise | `index.js`, la ligne de menu / de vue dans `App.jsx` (remplacement) et si besoin `roles.js` (remplacement), `docs/schalter/tagesbericht-modul.md`, `supabase/migrations/20261124220000_tagesbericht_import.sql` + son inverse + banc PGlite, `scripts/tagesbericht/classeur-ops.mjs` (lit un .xlsx LOCAL passé en argument, écrit un JSON d'ops ; ne lit aucun fichier du dépôt ; aucun appel réseau), `__tests__/import-pglite.test.js`, `__tests__/classeur-ops.test.js` |
+
+### Les interfaces entre agents (à respecter à la lettre)
+
+- **A2 `logic.js`** exporte au moins : `themenAmTag(bericht, datum)` → `[{ funktion, themen:[thema], vertretung:bool }]` ;
+  `tagErfasst(tag)` ; `tagStunden(tag)` → nombre|null ; `zeitVorschlag(bericht)` → `{von,bis}` ;
+  `sollTage(von, bis, { heute, ab })` → `["YYYY-MM-DD"]` ; `monatsKennzahlen(bericht, jahr, monat, heute)` et
+  `periodenKennzahlen(tage, von, bis, { heute, ab })` → `{ erfasst, soll, offen, wochenende, stunden, tageMitZeit, ohneZeit, schnitt, quote, einsatz, status:{<key>:n}, themen, geplant, ziel, nachgetragen }` ;
+  `teamKennzahlen(team, von, bis, heute)` → par personne et total, mêmes clés ;
+  `monatsGitter(jahr, monat)` → semaines (lundi d'abord) de jours `{ datum, imMonat, wochenende, feiertag }` ;
+  `kwVon(datum)`, `kwLabel(datum)`, `stundenText(n)` (« 8,5 Std. »), `zeitRaster()` → `["05:00",…,"23:00"]`.
+- **A3 `repository.js`** exporte `tagesberichtRepository` : `lesen({profil, von, bis})`, `tagSchreiben({datum, tag, version})`,
+  `team({von, bis})`, `stammLesen()`, `stammSchreiben(ops)` ; erreurs rendues `{ fehler, code }` (code SQLSTATE).
+  Sous `?demo=` : `demo.js` (données inventées, rien au serveur). **`hooks.js`** : `useBericht(profil, von, bis)`,
+  `useTagSpeichern()`, `useTeam(von, bis)`, `useStamm()`. **`schalter.js`** : `tagesberichtAn()`,
+  `tagesberichtMenue(menu, drole, { istHauptprofil, istLeitung })` et `tagesberichtNav(nav, allow, icon)` sur le modèle de
+  `src/modules/projektierung/schalter.js` (clé AUS = l'entrée telle quelle, même objet).
+  Vues : `"tagesbericht"` (Mein Tagesbericht, **profil principal seulement**) et `"tagesberichte_team"` (leitung).
+- **A4** : `<TagEditor bericht={Bericht} datum="YYYY-MM-DD" nurLesen={bool} onGespeichert={(tag)=>…} />`.
+- **A5** : `<MeinTagesbericht profil={uuid|null} nurLesen={bool} />` (contient PeriodenNavi + Jahr/Monat/KW/Tag, et monte `TagEditor`).
+- **A6** : `<TeamCockpit von bis onPersonOeffnen={(profil_id)=>…} onMonatOeffnen={(profil_id, jahr, monat)=>…} />`.
+- **A7** : `<TagesberichteTeam />` = onglets Cockpit (A6) · Kalender · Lesen (`PersonLeser` monte `MeinTagesbericht nurLesen`) · Stamm (A8).
+- **A8** : `<StammEditor />` ; `stammOps.js` exporte les constructeurs d'ops et `funktionUebergeben({funktion_id, von_profil, an_profil, ab})` (clôt l'affectation haupt à la veille, en ouvre une neuve, garde l'historique).
+- **A10** : `index.js` réexporte `MeinTagesbericht`, `TagesberichteTeam`, `schalter`. Le noms des personnes s'affiche par la liste des comptes existante (`dispoKontenLesen`, `src/modules/dispoteam/kontenLeser.js`) ; à défaut l'e-mail.
+
+## 6. Le rendu de chaque agent
+
+Une branche locale `tb-aN` (dans son worktree), un ou plusieurs commits M8.ctrl|M8.ctrl, et un compte rendu :
+fichiers, bancs lancés avec leur code de sortie, ce qui reste ouvert, toute classe de style ou export manquant demandé.
+M8.ctrl rassemble les branches sur `claude/nice-brown-3bubyx`, relance tous les bancs, puis remet le RENDU à M8 et M3.
