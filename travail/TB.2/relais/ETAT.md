@@ -11,7 +11,21 @@ Règle : un relais ne fait QUE la tâche que TB.2 lui attribue par send_message.
 - Intégration étape 1 (D, C r3, B+E, A+3) sur tb2/int @e2e8bdf76f (paquet travail/TB.2/bundle/) ; tranches de tests 1 et 2 passées
 - Maquette fidèle au code (37 planches) : M8.ersatz-m3, https://claude.ai/artifact/Voo8kPDuvszXFsB3twY1dp
 
+- 25.11 16:23–16:41Z (TB.2 sur clé API) :
+  - Tête étape 3 = claude/pensive-fermat-3zt4wa @12472a9e9f. Elle contient le FIX Stamm 36cc2059f4, les bords 390000 77891822c8, le lot 5 (R1 2cos + Cockpit m37e) et le lot 6 (R2/NIT prr6).
+  - Banc : 75 fichiers, 1970 verts.
+  - Migrations : 390000 seule (6ea9004f0304 / inverse 6e4cac988370).
+  - Cartes cibles : V 1184/36482568ac77, A 1186/088fa23758f2 (recommandée), B 1197/10613ad00903, B2 1198/c7d83a820049.
+  - VERDICT FIX Stamm : OUI.
+  - Captures : travail/TB.2/design/banc-lot5/.
+
 ## EN COURS chez TB.2 (ne pas toucher)
+- Bildprobe D4 (uebergabe) 360/390 en sombre, préalable de la carte A.
+- Attendus :
+  - k97p du lot 5 (M8.ersatz-m3) ;
+  - vote de levée R1/R2 (M3) ;
+  - défauts 1–6 du banc 390 (ersatz/tb-design-banc, à intégrer).
+- Design (a) Lesen : Aufgabe vide repliée, Von/Bis « — ».
 - Suivi de la pose du correctif G3 0f9f694682 ; intégration des rendus du rôle 5
 
 ## ATTRIBUÉ
