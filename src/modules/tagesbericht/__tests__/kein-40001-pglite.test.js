@@ -28,7 +28,7 @@ const q = async (sql) => (await db.query(sql)).rows;
 const zaehl = (name, wort) => q(`select (select count(*) from regexp_matches(p.prosrc, '${wort}', 'g'))::int as n
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = '${name}'`);
 
-beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125350000_tagesbericht_auskunft_vorschlag.sql", "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql"] }); }, 240000);
+beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125350000_tagesbericht_auskunft_vorschlag.sql", "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql", "20261125380000_tagesbericht_auskunft_zielgespraech.sql"] }); }, 240000);
 afterAll(async () => { await db?.close?.(); });
 
 describe("FIX6 · kein 40001 im Tagesbericht", () => {
