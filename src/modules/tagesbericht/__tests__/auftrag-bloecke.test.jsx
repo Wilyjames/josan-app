@@ -186,7 +186,7 @@ describe("G1 · les écrans", async () => {
       knopf(b, "Erneut versuchen").props.onClick(); await ruhe();
       expect(D.senden.mock.calls[0][0].id).toBe(D.senden.mock.calls[1][0].id);
     });
-    it("Abteilung choisie sans l'enregistrer → pas de « Funktion ohne Abteilung »", async () => {
+    it("Abteilung choisie sans l'enregistrer → enregistrée avant l'envoi, pas de « Funktion ohne Abteilung »", async () => {
       const e = <AuftraegeLeitung heute={HEUTE} />;
       let b = await rendern(e, R);
       wahl(b, "funktion").props.onWahl("ln"); b = await rendern(e, R);
@@ -195,7 +195,23 @@ describe("G1 · les écrans", async () => {
       knopf(b, "Auftrag senden").props.onClick(); await ruhe();
       b = await rendern(e, R);
       expect(text(b)).not.toContain("Funktion ohne Abteilung");
-      expect(D.abteilung).not.toHaveBeenCalled();
+      expect(D.abteilung).toHaveBeenCalledTimes(1);
+      expect(D.abteilung).toHaveBeenCalledWith({ funktion: "ln", rolle: "verwaltung" });
+      expect(D.senden).toHaveBeenCalledTimes(1);
+      expect(D.abteilung.mock.invocationCallOrder[0]).toBeLessThan(D.senden.mock.invocationCallOrder[0]);
+    });
+    it("refus · l'Abteilung choisie n'est pas enregistrée → son message, rien n'est envoyé", async () => {
+      D.abteilung = vi.fn(async () => ({ fehler: "Abteilung ungültig" }));
+      const e = <AuftraegeLeitung heute={HEUTE} />;
+      let b = await rendern(e, R);
+      wahl(b, "funktion").props.onWahl("ln"); b = await rendern(e, R);
+      wahl(b, "abteilung").props.onWahl("verwaltung"); b = await rendern(e, R);
+      feld(b, "titel").props.onChange({ target: { value: "Kasse" } }); b = await rendern(e, R);
+      knopf(b, "Auftrag senden").props.onClick(); await ruhe();
+      b = await rendern(e, R);
+      expect(D.abteilung).toHaveBeenCalledTimes(1);
+      expect(text(finden(b, "role", "alert")[0])).toBe("Abteilung ungültig");
+      expect(D.senden).not.toHaveBeenCalled();
     });
     it("« Abteilung speichern » : seulement quand le choix diffère de l'Abteilung posée", async () => {
       const e = <AuftraegeLeitung heute={HEUTE} />;

@@ -83,6 +83,11 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
     if (f) { setMeldung({ text: tt(f), fehler: true }); return; }
     setLaeuft(true);
     setMeldung(null);
+    if (rolleWahl && rolleWahl !== gespeicherteRolle) {
+      const ra = await abteilungSetzen({ funktion: form.funktion, rolle });
+      if (ra && typeof ra.fehler === "string") { setLaeuft(false); setMeldung({ text: ra.fehler, fehler: true }); return; }
+      setRolleWahl("");
+    }
     const r = await auftragSenden({ id, titel: form.titel, beschreibung: form.beschreibung, funktion: form.funktion, funktionName, frist });
     setLaeuft(false);
     if (r && typeof r.fehler === "string") {
@@ -94,7 +99,7 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
     setForm((x) => ({ ...LEER, funktion: x.funktion, datum: x.datum, zeit: x.zeit }));
     setId(neueAuftragId());
     setRunde((n) => n + 1);
-  }, [form, rolle, funktionName, id]);
+  }, [form, rolle, rolleWahl, gespeicherteRolle, funktionName, id]);
 
   const funktionOptionen = [{ value: "", label: tt("— Funktion wählen —") }, ...funktionen.map((f) => ({ value: f.id, label: f.name }))];
   const rollenOptionen = [{ value: "", label: tt("— Abteilung wählen —") }, ...abteilungOptionen()];
