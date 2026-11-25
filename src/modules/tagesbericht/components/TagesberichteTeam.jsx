@@ -69,7 +69,7 @@ const TB_BEREICHE_MIT_LERNEN = Object.freeze([...TB_BEREICHE, LERNEN_BEREICH]);
 const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LERNEN_BEREICH]);
 const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
 // D3 : l'onglet « Vertretung » s'ajoute EN DERNIER sous read_from["tagesbericht:vertretung"] = "an".
-//  Clé AUS : les listes d'hier, LES MÊMES objets (REITER / REITER_MIT_STAND, TB_BEREICHE / TB_BEREICHE_MIT_STAND).
+//  Clé AUS : les listes d'hier, LES MÊMES objets (celles de G3 et du Stand, sans rien d'ajouté).
 const VERTRETUNG_REITER = Object.freeze({ key: "vertretung", label: "Vertretung" });
 const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel: "Vertretung", unter: "Wer welche Funktion an welchem Tag trägt.", segs: ["vertretung"] });
 const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
