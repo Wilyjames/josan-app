@@ -1124,12 +1124,16 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
         const th = t.themen.find((x) => x.id === e.thema_id);
         const b = s.bezuege[`${g.profil_id}|${g.datum}|${e.thema_id}`] || {};
         out.push({ datum: g.datum, profil: g.profil_id, funktion_id: th ? th.funktion_id : null, thema_id: e.thema_id, titel: th ? th.titel : "",
-          mitText: !!(e.erledigt || e.geplant || e.zielbezug), zielbezug: e.zielbezug || null, ziel_id: b.ziel_id || null, hindernis_art: b.hindernis_art || null });
+          mitText: !!(e.erledigt || e.geplant || e.zielbezug), zielbezug: e.zielbezug || null,
+          // R2 (miroir du serveur) : un lien ne compte que sur une ligne écrite, un Hindernis qu'avec son texte
+          ziel_id: (e.erledigt || e.geplant || e.zielbezug) ? (b.ziel_id || null) : null, hindernis_art: e.zielbezug ? (b.hindernis_art || null) : null });
       }
     }
     return out;
   };
   const klein = (z, funktion) => new Set(z.filter((x) => x.funktion_id === funktion && x.mitText).map((x) => x.profil)).size < 2;
+  // R2 (miroir du serveur) : la jauge et les extraits ne se lisent que par trimestre civil entier
+  const quartalPruefen = (von, bis) => { const q = zQuartal(von); if (!q || q.von !== von || q.bis !== bis) refus("Zeitraum ungültig (genau ein Quartal)", "22023"); };
 
   return Object.freeze({
     zieleLesen: ({ von, bis } = {}) => tor(() => {
@@ -1305,7 +1309,7 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
     }),
     zieleJauge: ({ von, bis } = {}) => tor(() => {
       nurLeitung();
-      zeitraumPruefen(von, bis);
+      quartalPruefen(von, bis);
       const t = tbJetzt();
       const z = zeilen(t, von, bis);
       const fz = s.ziele.filter((x) => x.art === "funktion" && !x.archiviert_am && x.von <= bis && x.bis >= von);
@@ -1322,25 +1326,27 @@ export function demoZieleErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung =
         zellen.get(k).tage.add(r.datum);
       }
       const tafel = [];
-      const kleinGesehen = new Set();
       for (const c of zellen.values()) {
-        if (klein(z, c.funktion_id)) {
-          if (!kleinGesehen.has(c.funktion_id)) { kleinGesehen.add(c.funktion_id); tafel.push({ funktion_id: c.funktion_id, art: null, klein: true, n_tage: null, wiederkehrend: null }); }
-        } else {
-          tafel.push({ funktion_id: c.funktion_id, art: c.art, klein: false, n_tage: c.tage.size, wiederkehrend: zWieder([...c.tage]) });
-        }
+        if (!klein(z, c.funktion_id)) tafel.push({ funktion_id: c.funktion_id, art: c.art, klein: false, n_tage: c.tage.size, wiederkehrend: zWieder([...c.tage]) });
+      }
+      // R2 : une ligne klein pour CHAQUE fonction klein (active, ou écrite dans la période), avec ou sans Hindernis
+      for (const f of t.funktionen) {
+        if (klein(z, f.id) && (!f.archiviert_am || z.some((r) => r.funktion_id === f.id))) tafel.push({ funktion_id: f.id, art: null, klein: true, n_tage: null, wiederkehrend: null });
       }
       tafel.sort((a, b) => nachTyp(a.funktion_id, b.funktion_id) || nachTyp(a.art || "", b.art || ""));
+      // R2 : un total d'équipe dont la part klein vient d'UNE seule personne est tu (null)
+      const kleinPersonen = (pred) => new Set(z.filter((r) => pred(r) && klein(z, r.funktion_id)).map((r) => r.profil)).size;
       const hindernis_tage = {};
       for (const art of Z_ART_KEYS) {
         const n = new Set(z.filter((r) => r.hindernis_art === art).map((r) => r.datum)).size;
-        if (n) hindernis_tage[art] = n;
+        if (n) hindernis_tage[art] = kleinPersonen((r) => r.hindernis_art === art) === 1 ? null : n;
       }
-      return { von, bis, ziele, tafel, team: { n_bezuege: z.filter((r) => r.ziel_id && fz.some((x) => x.id === r.ziel_id)).length, hindernis_tage } };
+      const mitZiel = (r) => !!r.ziel_id && fz.some((x) => x.id === r.ziel_id);
+      return { von, bis, ziele, tafel, team: { n_bezuege: kleinPersonen(mitZiel) === 1 ? null : z.filter(mitZiel).length, hindernis_tage } };
     }),
     hindernisAuszuege: ({ funktion, art, von, bis } = {}) => tor(() => {
       nurLeitung();
-      zeitraumPruefen(von, bis);
+      quartalPruefen(von, bis);
       if (!Z_ART_KEYS.includes(art)) refus("Hindernis: Art aus der Liste", "22023");
       const z = zeilen(tbJetzt(), von, bis);
       if (klein(z, funktion)) return { klein: true, auszuege: [] };

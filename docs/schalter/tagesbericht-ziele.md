@@ -30,7 +30,9 @@ Konzept v7 §4 „E“ (vom Inhaber angenommen), Achse T4; Entscheid §0 Q4 des 
 - **Entwicklungsziel**: je Person (aktives Büro-Konto), mit ihr vereinbart, von der Leitung festgehalten; **kein Ergebnis**, keine Kennzahl; den Stand führt **nur die Person**; lesbar nur für sie und die Leitung.
 - **Aufgabe des Tages**: „Bezug zu Ziel“ (höchstens eins) und „Hindernis“ + Art (geschlossene Liste); der Text bleibt frei und wird nie ausgewertet. Die Version des Tages ändert sich nicht.
 - **Reiter „Ziele“** (Leitung): Zielkarten, Hindernis-Tafel (Funktion × Art, Tage, „wiederkehrend“ ≥ 3 Arbeitstage in 10), Auszüge ohne Namen, Entwicklungsziele (ohne Zahl, ohne Quote). Die Spalte „Zielbezüge“ je Person im Status-Spiegel entfällt.
-- **Schwelle**: weniger als 2 schreibende Personen in einer Funktion im Zeitraum → „kleine Gruppe — im Teamwert enthalten“ (Zahl nur in der Teamsumme). Die Jauge-RPC gibt nie `profil_id` und nie eine Personenzahl zurück.
+- **Schwelle**: weniger als 2 schreibende Personen in einer Funktion im Quartal → „kleine Gruppe — im Teamwert enthalten“ (Zahl nur in der Teamsumme; eine Zeile „kleine Gruppe“ für **jede** kleine Funktion, mit oder ohne Hindernis). Die Jauge-RPC gibt nie `profil_id` und nie eine Personenzahl zurück.
+- **R2 (Durchsicht M8.ctrl k97p, M3-3b)**: Jauge und Auszüge nur für **ein ganzes Kalenderquartal** (sonst 22023: keine zwei Fenster, deren Differenz die Tage einer Person zeigt). Die Teamsumme (`team.n_bezuege`, `team.hindernis_tage[Art]`) ist **leer (null)**, wenn ihr Anteil aus kleinen Funktionen von **einer einzigen Person** kommt: Teamsumme − sichtbare Felder verrät nie die Zahl einer Person. Ein Hindernis zählt nur mit seinem Text: wird „Zielbezug & Hindernisse“ geleert oder geschwärzt, setzt ein Trigger die Art auf null.
+- **Entscheid TB.2 (k97p, Bemerkung 4)**: die Leitung schreibt die Ziele — `sonder.vollzugriff`, **Administration eingeschlossen** (anders als im Dialog B, wo die Administration nur liest). So im Konzept („von der Leitung gesetzt“); kein neues Recht.
 - **Brandmauer**: keine Skala, keine Note, keine Rangfolge, kein Vergleich zwischen Personen, kein Bezug zu Vergütung; keine Verbindung zu anderen Zielsystemen oder Bewertungsmodulen (Bank `ziele-pglite` ⑨).
 - **Kein neues Recht**, kein Eintrag in `role_permissions`; keine Zeile in `event_log` oder `app_state`.
 
@@ -38,6 +40,12 @@ Konzept v7 §4 „E“ (vom Inhaber angenommen), Achse T4; Entscheid §0 Q4 des 
 
 - `src/modules/tagesbericht/__tests__/ziele-pglite.test.js` — ⓪ ohne Migration / ohne Schlüssel / ohne Modul, ① anon / Mitarbeiter / inaktiv 42501, ② Funktionsziel (Quartal, Positivliste der Schlüssel, alles oder nichts, Version), ③ Entwicklungsziel (Lesen, Stand nur die Person, kein Ergebnis), ④ Abschluss, ⑤ Messpunkt, ⑥ Zielbezug (Fehlerfälle, Vertretung, Version des Tages unverändert, Stufe A unverändert), ⑦ Jauge (keine Kennung, Schwelle, wiederkehrend), ⑧ Auszüge, ⑨ Brandmauer, ⑩ Rechte / RLS, ⑪ Hin / Rück / Wieder-hin.
 - `src/modules/tagesbericht/__tests__/ziele-ansichten.test.jsx` — Logik, Demo, Pforte, AUS = gestern, AN.
+
+## Datenschutz (R1, Migration `20261126020000_tagesbericht_dsgvo_be`)
+
+- Auskunft (Art. 15/20): `tagesbericht_auskunft(jahr)` gibt zusätzlich die eigenen Entwicklungsziele (mit Stand, Notiz und Verlauf), die eigenen Bezüge und Hindernis-Arten und die selbst erfassten Messpunkte zurück.
+- Schwärzen (Art. 17): `tagesbericht_dsgvo_schwaerzen` — Titel/Beschreibung/Stand-Notiz eines Entwicklungsziels, Notiz eines Messpunkts; der Hindernis-Text über das bestehende Schwärzen von „Zielbezug“ (die Art fällt mit).
+- Aufbewahrung (Q5): `tagesbericht_aufbewahrung_purgen` löscht zusätzlich Messpunkte (Datum) und Entwicklungsziele (Ende des Zeitraums) eines abgelaufenen Jahres (geschlossene Liste, gleiche Frist).
 
 ## Vor dem Einschalten
 

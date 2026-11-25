@@ -19,7 +19,8 @@
 --    · tagesbericht_ziel_messpunkte un relevé daté (unique par objectif et jour ; corrigé = korrekturen garde
 --                                   l'ancien NOMBRE)
 --    + deux colonnes NULLABLES, sans défaut, sur tagesbericht_eintraege : ziel_id (« Bezug zu Ziel », un au plus
---    par tâche et par jour) et hindernis_art (liste FERMÉE). Le texte « Zielbezug & Hindernisse » reste libre ;
+--    par tâche et par jour) et hindernis_art (liste FERMÉE) ; un trigger (R2) remet hindernis_art à null quand le
+--    texte « Zielbezug & Hindernisse » est vidé ou schwärzé. Le texte « Zielbezug & Hindernisse » reste libre ;
 --    le serveur ne le lit jamais pour en déduire quoi que ce soit. La purge (20261125110000) efface ces colonnes
 --    avec la ligne ; Schwärzen (20261125100000) n'y touche pas (une catégorie fermée, jamais un texte).
 --  ② l'interrupteur PROPRE read_from["tagesbericht:ziele"] = "an", EN PLUS de read_from["tagesbericht:modul"] ;
@@ -42,16 +43,19 @@
 --                                                  Entwicklungsziel) ; Hindernis sans texte → 22023 ; changement
 --                                                  noté dans korrekturen (jamais un contenu) ; la version du jour
 --                                                  NE CHANGE PAS (l'éditeur du jour garde la sienne).
---    · tagesbericht_ziele_jauge(von, bis)          leitung : comptes PAR FONCTION, agrégés AU SERVEUR ; ne rend
---                                                  JAMAIS profil_id ni le nombre d'auteurs ; moins de 2 auteurs
---                                                  sur une fonction dans la période → compte retiré (klein),
---                                                  versé seulement au total d'équipe ; « wiederkehrend » = même
+--    · tagesbericht_ziele_jauge(von, bis)          leitung : UN trimestre civil entier (sinon 22023) ; comptes PAR
+--                                                  FONCTION, agrégés AU SERVEUR ; ne rend JAMAIS profil_id ni le
+--                                                  nombre d'auteurs ; moins de 2 auteurs sur une fonction dans la
+--                                                  période → compte retiré (klein ; une ligne klein par fonction
+--                                                  klein) ; total d'équipe TU (null) quand sa part klein vient d'une
+--                                                  seule personne (R2) ; Hindernis compté seulement avec son texte ; « wiederkehrend » = même
 --                                                  Art, même fonction, ≥ 3 jours ouvrés distincts dans 10 jours
 --                                                  ouvrés ; les Entwicklungsziele n'entrent dans AUCUN compte.
---    · tagesbericht_hindernis_auszuege(funktion, art, von, bis)   leitung : extraits (date, tâche, texte) SANS
---                                                  auteur ; fonction klein → aucun extrait.
+--    · tagesbericht_hindernis_auszuege(funktion, art, von, bis)   leitung : un trimestre entier ; extraits (date,
+--                                                  tâche, texte) SANS auteur ; fonction klein → aucun extrait.
 --  ⑤ internes (EXECUTE service_role seul) : tagesbericht_ziele_an(), tagesbericht_ziele_konto(),
---    tagesbericht_hindernis_arten(), tagesbericht_werktag_nr(date), tagesbericht_ziel_json(uuid).
+--    tagesbericht_hindernis_arten(), tagesbericht_werktag_nr(date), tagesbericht_ziel_json(uuid) ; trigger
+--    tagesbericht_hindernis_ohne_text() (R2) sur tagesbericht_eintraege.
 --
 -- GARDE (« Brandmauer ») : aucune échelle, aucune note, aucun classement, aucun lien avec une rémunération.
 -- Les colonnes des trois tables sont une liste fermée (banc) ; les clés d'op aussi ; aucun objet hors du module
@@ -148,6 +152,28 @@ comment on column public.tagesbericht_eintraege.ziel_id is
   'Tagesbericht E : Bezug zu Ziel (höchstens eins je Aufgabe und Tag). Nur über tagesbericht_zielbezug_schreiben.';
 comment on column public.tagesbericht_eintraege.hindernis_art is
   'Tagesbericht E : Art des Hindernisses (geschlossene Liste). Nur über tagesbericht_zielbezug_schreiben.';
+
+-- R2 (relecture M3-3b, constat 2) : un Hindernis n'existe qu'avec son texte. Quand « Zielbezug & Hindernisse » est
+-- vidé (tagesbericht_tag_schreiben, Stufe A, inchangée) ou schwärzé (Art. 17, 20261125100000 / 20261125120000,
+-- inchangées), l'Art retombe à null dans la même écriture. Clé AUS : hindernis_art est toujours null, le trigger ne
+-- change rien (Stufe A au bit près). Aucune donnée existante touchée à la pose.
+create or replace function public.tagesbericht_hindernis_ohne_text()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.zielbezug is null and new.hindernis_art is not null then
+    new.hindernis_art := null;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.tagesbericht_hindernis_ohne_text() from public, anon, authenticated;
+grant execute on function public.tagesbericht_hindernis_ohne_text() to service_role;
+create or replace trigger tagesbericht_eintraege_hindernis_ohne_text
+  before insert or update of zielbezug, hindernis_art on public.tagesbericht_eintraege
+  for each row execute function public.tagesbericht_hindernis_ohne_text();
 
 do $do$
 declare
@@ -277,6 +303,15 @@ begin
     from public.tagesbericht_zuordnungen z
    where z.profil_id = ich and z.archiviert_am is null
      and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von);
+  -- (remarque k97p n° 1) + les fonctions des tâches REÇUES (B, Weitergabe acceptée) dans la période, par
+  -- tagesbericht_themen_am (branche Weitergabe sous la clé tagesbericht:dialog ; AUS : rien de plus) : sous une tâche
+  -- reçue, « Bezug zu Ziel » propose le Funktionsziel de la fonction de cette tâche (zielbezug_schreiben l'accepte)
+  if v_konto <> 'leitung' then
+    v_funk := v_funk || coalesce((select array_agg(distinct a.funktion_id)
+                                    from generate_series(p_von, p_bis, interval '1 day') d,
+                                         public.tagesbericht_themen_am(ich, d::date) a
+                                   where a.art = 'weitergabe'), '{}');
+  end if;
   return jsonb_build_object(
     'heute', public.tagesbericht_heute(),
     'hindernis_arten', to_jsonb(public.tagesbericht_hindernis_arten()),
@@ -749,21 +784,31 @@ begin
   if public.tagesbericht_ziele_konto() <> 'leitung' then
     raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
-  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 400 then
-    raise exception 'Zeitraum ungültig (höchstens 400 Tage)' using errcode = '22023';
+  -- R2 : la fenêtre est fixée au serveur = UN trimestre civil entier (l'écran ne lit que celle-là) ; deux fenêtres
+  -- libres qui se recouvrent ne permettent plus de retrouver par différence les jours d'une seule personne.
+  if p_von is null or p_bis is null or p_von <> date_trunc('quarter', p_von::timestamp)::date
+     or p_bis <> (date_trunc('quarter', p_von::timestamp) + interval '3 months')::date - 1 then
+    raise exception 'Zeitraum ungültig (genau ein Quartal)' using errcode = '22023';
   end if;
   return (
     with e as (
-      select g.datum, g.profil_id, t.funktion_id, x.ziel_id, x.hindernis_art,
+      -- R2 : un « Bezug » ne compte que sur une ligne qui a un texte ; un Hindernis seulement avec son texte
+      -- « Zielbezug & Hindernisse » (vidé par la personne ou schwärzé : il ne compte plus)
+      select g.datum, g.profil_id, t.funktion_id,
+             case when x.erledigt is not null or x.geplant is not null or x.zielbezug is not null then x.ziel_id end ziel_id,
+             case when x.zielbezug is not null then x.hindernis_art end hindernis_art,
              (x.erledigt is not null or x.geplant is not null or x.zielbezug is not null) mit_text
         from public.tagesbericht_eintraege x
         join public.tagesbericht_tage g on g.id = x.tag_id and g.archiviert_am is null
         join public.tagesbericht_themen t on t.id = x.thema_id
        where g.datum between p_von and p_bis),
     klein as (
-      select f.id funktion_id,
+      select f.id funktion_id, f.archiviert_am,
              (select count(distinct e.profil_id) from e where e.funktion_id = f.id and e.mit_text) < 2 klein
         from public.tagesbericht_funktionen f),
+    -- R2 : la part des fonctions klein dans un total d'équipe ; une seule personne derrière elle → total tu
+    kp as (
+      select e.profil_id, e.ziel_id, e.hindernis_art from e join klein k on k.funktion_id = e.funktion_id where k.klein),
     fz as (   -- les Funktionsziele de la période (jamais un Entwicklungsziel)
       select z.id, z.funktion_id from public.tagesbericht_ziele z
        where z.art = 'funktion' and z.archiviert_am is null and z.von <= p_bis and z.bis >= p_von),
@@ -792,13 +837,22 @@ begin
                                       where public.tagesbericht_werktag_nr(d2) - public.tagesbericht_werktag_nr(d1) between 0 and 9) >= 3)) c
                     from zelle z join klein k on k.funktion_id = z.funktion_id where not k.klein
                   union all
-                  select distinct jsonb_build_object('funktion_id', z.funktion_id, 'art', null, 'klein', true, 'n_tage', null,
+                  -- R2 : UNE ligne klein pour CHAQUE fonction klein (active, ou écrite dans la période), qu'elle ait un
+                  -- Hindernis ou non : sa présence ne dit plus « quelqu'un y a signalé un obstacle »
+                  select jsonb_build_object('funktion_id', k.funktion_id, 'art', null, 'klein', true, 'n_tage', null,
                            'wiederkehrend', null)
-                    from zelle z join klein k on k.funktion_id = z.funktion_id where k.klein) q), '[]'::jsonb),
+                    from klein k where k.klein
+                     and (k.archiviert_am is null or exists (select 1 from e where e.funktion_id = k.funktion_id))) q), '[]'::jsonb),
+      -- R2 : le total d'équipe est TU (null) quand la part klein qui y entre vient d'UNE seule personne : total − somme
+      -- des cases visibles ne rend plus jamais le compte d'une personne seule. 0 ou ≥ 2 personnes klein : rendu.
       'team', jsonb_build_object(
-                'n_bezuege', (select count(*) from e where e.ziel_id in (select fz.id from fz))::int,
+                'n_bezuege', case when (select count(distinct kp.profil_id) from kp where kp.ziel_id in (select fz.id from fz)) = 1 then null
+                                  else (select count(*) from e where e.ziel_id in (select fz.id from fz))::int end,
                 'hindernis_tage', coalesce((select jsonb_object_agg(a.art, a.n) from (
-                    select e.hindernis_art art, count(distinct e.datum)::int n from e where e.hindernis_art is not null group by 1) a), '{}'::jsonb))
+                    select e.hindernis_art art,
+                           case when (select count(distinct kp.profil_id) from kp where kp.hindernis_art = e.hindernis_art) = 1 then null
+                                else count(distinct e.datum)::int end n
+                      from e where e.hindernis_art is not null group by 1) a), '{}'::jsonb))
     ));
 end;
 $$;
@@ -817,8 +871,9 @@ begin
   if public.tagesbericht_ziele_konto() <> 'leitung' then
     raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
-  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 400 then
-    raise exception 'Zeitraum ungültig (höchstens 400 Tage)' using errcode = '22023';
+  if p_von is null or p_bis is null or p_von <> date_trunc('quarter', p_von::timestamp)::date
+     or p_bis <> (date_trunc('quarter', p_von::timestamp) + interval '3 months')::date - 1 then
+    raise exception 'Zeitraum ungültig (genau ein Quartal)' using errcode = '22023';   -- R2 : comme la jauge
   end if;
   if p_art is null or not p_art = any (public.tagesbericht_hindernis_arten()) then
     raise exception 'Hindernis: Art aus der Liste' using errcode = '22023';
@@ -837,7 +892,8 @@ begin
               from public.tagesbericht_eintraege x
               join public.tagesbericht_tage g on g.id = x.tag_id and g.archiviert_am is null
               join public.tagesbericht_themen t on t.id = x.thema_id
-             where t.funktion_id = p_funktion and x.hindernis_art = p_art and g.datum between p_von and p_bis
+             where t.funktion_id = p_funktion and x.hindernis_art = p_art and x.zielbezug is not null   -- R2 : jamais un extrait vide
+               and g.datum between p_von and p_bis
              order by g.datum desc, t.titel limit 50) y), '[]'::jsonb));
 end;
 $$;

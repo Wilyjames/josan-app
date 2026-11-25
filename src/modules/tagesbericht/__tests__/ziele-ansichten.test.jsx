@@ -168,6 +168,20 @@ describe("② le magasin de démo (section E) suit le serveur", () => {
     expect(a.klein).toBe(false);
     expect(Object.keys(a.auszuege[0]).sort()).toEqual(["datum", "text", "thema", "thema_id"]);
   });
+  it("R2 · démo = serveur : une ligne klein par fonction klein ; total − cases visibles = 0 ou total tu ; trimestre seul (22023)", () => {
+    const { z } = neuerSpeicher();
+    const j = z.zieleJauge({ von: Q.von, bis: Q.bis });
+    expect(j.tafel.filter((c) => c.funktion_id === "verwaltung")).toEqual([{ funktion_id: "verwaltung", art: null, klein: true, n_tage: null, wiederkehrend: null }]);
+    for (const [art, n] of Object.entries(j.team.hindernis_tage)) {
+      if (n == null) continue;
+      const sichtbar = new Set(j.tafel.filter((c) => c.art === art && !c.klein).map((c) => c.funktion_id));
+      expect(sichtbar.size, art + " : une case visible au moins").toBeGreaterThan(0);
+    }
+    const kleinArten = Object.entries(j.team.hindernis_tage).filter(([, n]) => n == null).map(([a]) => a);
+    for (const art of kleinArten) expect(j.tafel.some((c) => c.art === art && !c.klein), art).toBe(false);
+    expect(istFehler(z.zieleJauge({ von: "2026-11-01", bis: "2026-11-30" }))).toBe(true);
+    expect(istFehler(z.hindernisAuszuege({ funktion: "disposition", art: "rueckmeldung", von: "2026-11-01", bis: Q.bis }))).toBe(true);
+  });
 });
 
 describe("③ la porte : chaque méthode appelle SA RPC", () => {
