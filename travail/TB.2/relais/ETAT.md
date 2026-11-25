@@ -3,6 +3,7 @@
 Règle : un relais ne fait QUE la tâche que TB.2 lui attribue par send_message. Tout ce qui est « FAIT » ou « EN COURS chez TB.2 » ci-dessous est interdit aux relais. En cas de doute : demander à TB.2, ne pas refaire.
 
 ## FAIT (ne pas refaire)
+- PROD : étape 1 + hotfix photo (f72f420901, 14:32Z) ; étape 2 (beeffaab26, 15:10Z) ; correctif G3 S6-K ⑥ 0f9f694682 livré à M8 (15:20Z). Clés AUS — l'allumage est l'affaire de M8 seul.
 - Verdicts visuels (banc TB-3) : G3, C r2/r3, E4 r1, G1, G2, F2 r1, F3/F4 → travail/TB.2/tb3/
 - k97p F2 r3 @68c7fdc1b6 : OUI sous réserve → travail/TB.2/k97p-f2/VERDICT.md
 - k97p provisoire code TB.2 (FIX9, A+2b r2, FIX10) : OUI sous réserve → travail/TB.2/k97p-tb2code/VERDICT.md
@@ -11,15 +12,10 @@ Règle : un relais ne fait QUE la tâche que TB.2 lui attribue par send_message.
 - Maquette fidèle au code (37 planches) : M8.ersatz-m3, https://claude.ai/artifact/Voo8kPDuvszXFsB3twY1dp
 
 ## EN COURS chez TB.2 (ne pas toucher)
-- Étape 1 : tranche 3 (locale) ; tranches 4, 5, 6 (3 sessions cloud) sur e2e8bdf76f ; puis correctif E (seuil par case + NIT 4/5), push, proposition à M8
-- Étape 2 : assemblage tb2/int2 (G1 r3, G2 r3, F2 r3 + 15 conflits, F3/F4 r3, E4, D4 r1b, FIX9)
-- Correctifs A+2b r3 (A1, A2, A4, A5) et FIX10 r2 (F1)
-- k97p E4 r1 ; k97p G1 r2 t2 / 340000 + G2 r3 ; k97p r3 ersatz (G2 @10a70d5632, F3/F4 @f535ba5949, G1 @fe248c0206)
+- Suivi de la pose du correctif G3 0f9f694682 ; intégration des rendus du rôle 5
 
 ## ATTRIBUÉ
-- M3 place 1 : contre-vérification tête étape 1 @e2e8bdf76f
-- M3 place 2 : k97p additifs ersatz 350000 / 360000 / 370000
+- Rôle 5 Design + intégration code → M8.tb2.design (clé n°1, lancé par TB.2 le 25.11 ~15:25Z). Base de code : claude/pensive-fermat-3zt4wa @0f9f694682 (= prod + correctif G3).
 
 ## LIBRE (attribuable aux relais)
-- Rôle 5 : Design proposé + intégration code (après la prod pour la fusion) — voir BRIEF-RELAIS.md
 - (le reste est attribué au fil de l'eau par TB.2 ; cette liste est mise à jour à chaque attribution)
