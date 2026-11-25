@@ -450,6 +450,11 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
     // l'inverse : la définition de 330000 ⑤ à l'octet, se rejoue
     const INV2 = fs.readFileSync(INVERSE_TEXT2, "utf8");
+    // NIT2 (verdict k97p) : le commentaire dit ce que fait faelligFuer (« < ») — un couple (fassung, 2) confirmé ne
+    // rend PAS la carte due sous la version 1
+    const inv2Kommentar = INV2.split("\n").filter((z) => z.startsWith("--")).join("\n");
+    expect(inv2Kommentar).not.toMatch(/\(la carte revient\)/);
+    expect(inv2Kommentar).toMatch(/la carte ne revient PAS/);
     const re = /create or replace function public\.tagesbericht_hinweis_textfassung\(\)[\s\S]*?\ngrant[^\n]*\n/;
     expect(re.exec(INV2)?.[0]).toBe(re.exec(MIG_TEXT)[0]);
     await db.exec(ohneSupabaseExtension(INV2));
