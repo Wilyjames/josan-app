@@ -14,8 +14,12 @@
 //     propre bascule : la coque repeint) ; sa valeur rendue reste « le module est-il allumé ».
 //  ⑨ lot 5 : le droit neuf sonder.tagesbericht_stand est au catalogue du code SOUS la clé tagesbericht:erinnerung
 //     (modèle de sonder.gf_abteilung_steuerung), hors du bloc W4 (NACH_W4), texte = celui de la migration.
+//  ⑪ F1 (fiche TB.2 FICHE 3) : tagesberichtSchnellAn() = module ET tagesbericht:schnell ; faux sans module, sans carte,
+//     carte illisible ; la clé n'ajoute ni vue, ni menu, ni repeinte de la coque (client seul).
 //  ⑩ A+2 (fiche TB.2 FICHE 2) : tagesberichtDatenschutzAn() = module ET tagesbericht:datenschutz ; faux sans module,
 //     sans clé, autre valeur, carte illisible ; la clé propre n'ouvre ni menu ni vue (le menu d'hier, LE MÊME objet).
+//  ⑫ D2 (étape D) : tagesberichtVertretungAn() = module ET tagesbericht:vertretung ; mêmes refus ; la clé propre
+//     n'ouvre ni menu ni vue ; elle compte dans l'instantané de repeinte (3, 4), AUS = 0, 1, 2 comme hier.
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -36,6 +40,8 @@ import {
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
   STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
   tagesberichtSchalterStand, STAND_RECHT, STAND_STANDARD, tagesberichtDatenschutzAn, DATENSCHUTZ_SCHALTER,
+  tagesberichtSchnellAn, SCHNELL_SCHALTER, tagesberichtVertretungAn, VERTRETUNG_SCHALTER,
+  tagesberichtVorratAn, VORRAT_SCHALTER, LERNEN_SCHALTER, LERNEN_RECHT,
 } from "../schalter.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -343,6 +349,37 @@ describe("⑨ lot 5 : le droit neuf au catalogue du code, sous la clé propre (m
   });
 });
 
+describe("⑨bis G3 : le droit de décider des propositions au catalogue du code, sous la clé propre tagesbericht:lernen (modèle ⑨)", () => {
+  it("AUS (clé absente, « aus », autre valeur) : hors du catalogue du code — l'écran des droits d'hier, au bit près ; AN : sonder, standard master + chefin, inretirable au master", () => {
+    expect(LERNEN_RECHT).toBe("sonder.tagesbericht_lernen_entscheiden");
+    expect(RECHT_HINTER_SCHALTER[LERNEN_RECHT]).toBe(LERNEN_SCHALTER);
+    expect(NACH_W4.has(LERNEN_RECHT)).toBe(true);
+    expect(SONDERRECHTE.some((x) => x.recht === LERNEN_RECHT)).toBe(false);
+    karte({});
+    const hier = JSON.stringify(rechteKatalog());
+    for (const k of [{ [TAGESBERICHT_SCHALTER]: "an" }, { [LERNEN_SCHALTER]: "aus" }, { [LERNEN_SCHALTER]: "ein" }]) {
+      karte(k);
+      expect(rechteKatalog().find((x) => x.recht === LERNEN_RECHT), JSON.stringify(k)).toBeUndefined();
+      expect(JSON.stringify(rechteKatalog()), JSON.stringify(k)).toBe(hier);
+    }
+    karte({ [LERNEN_SCHALTER]: "an" });
+    expect(rechteKatalog().find((x) => x.recht === LERNEN_RECHT)).toMatchObject({ art: "sonder", gruppe: "Qualität", standard: ["master", "chefin"], unentziehbar: ["master"] });
+    expect(saatFehlt(), "la saat existe dans une migration").toEqual([]);
+  });
+  it("le texte du code = celui de la migration 20261125230000 (catalogue ; semé une fois : geschaeftsfuehrung, administrator)", () => {
+    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125230000_tagesbericht_lernen.sql"), "utf8");
+    const [e] = SONDERRECHTE_HINTER_SCHALTER.filter((x) => x.recht === LERNEN_RECHT);
+    const lit = (x) => "'" + String(x).replace(/'/g, "''") + "'";
+    for (const t of [e.label, e.erklaerung, e.gruppe]) expect(sql, t).toContain(lit(t));
+    expect(sql).toContain("('" + LERNEN_RECHT + "', 'sonder', ");
+    expect(sql).toContain("array['master', 'chefin']::text[], array['master']::text[])");
+    const rp = sql.slice(sql.indexOf("insert into public.role_permissions"));
+    expect(rp).toContain("('geschaeftsfuehrung', '" + LERNEN_RECHT + "')");
+    expect(rp).toContain("('administrator', '" + LERNEN_RECHT + "')");
+    expect(sql).toMatch(/if v_erster and to_regclass\('public\.role_permissions'\)/);
+  });
+});
+
 describe("⑩ A+2 : tagesberichtDatenschutzAn — les DEUX clés, sinon faux", () => {
   it("la clé propre est « tagesbericht:datenschutz »", () => {
     expect(DATENSCHUTZ_SCHALTER).toBe("tagesbericht:datenschutz");
@@ -374,5 +411,161 @@ describe("⑩ A+2 : tagesberichtDatenschutzAn — les DEUX clés, sinon faux", (
     const nav = tagesberichtNav(NAV, mit, "i");
     karte(AN);
     expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+  });
+});
+
+describe("⑪ F1 : tagesberichtSchnellAn — les DEUX clés, sinon faux ; client seul", () => {
+  it("la clé propre est « tagesbericht:schnell »", () => {
+    expect(SCHNELL_SCHALTER).toBe("tagesbericht:schnell");
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [SCHNELL_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module, clé « aus »", { [TAGESBERICHT_SCHALTER]: "an", [SCHNELL_SCHALTER]: "aus" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [SCHNELL_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtSchnellAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtSchnellAn()).not.toThrow();
+    expect(tagesberichtSchnellAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai — ni vue, ni entrée de menu, ni changement de l'instantané de la coque", () => {
+    karte({ ...AN, [SCHNELL_SCHALTER]: "an" });
+    expect(tagesberichtSchnellAn()).toBe(true);
+    const menu = ansichtenVon(PROFIL);
+    const mit = tagesberichtMenue(menu, PROFIL, BEIDE);
+    const nav = tagesberichtNav(NAV, mit, "i");
+    const stand = tagesberichtSchalterStand();
+    karte(AN);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
+    expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+    expect(tagesberichtSchalterStand()).toBe(stand);
+  });
+});
+
+describe("⑫ D2 : tagesberichtVertretungAn — les DEUX clés, sinon faux", () => {
+  it("la clé propre est « tagesbericht:vertretung »", () => {
+    expect(VERTRETUNG_SCHALTER).toBe("tagesbericht:vertretung");
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [VERTRETUNG_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module, clé à une autre valeur", { [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "ein" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [VERTRETUNG_SCHALTER]: "an" }],
+    ["module et la clé d'une AUTRE étape (datenschutz)", { [TAGESBERICHT_SCHALTER]: "an", [DATENSCHUTZ_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtVertretungAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtVertretungAn()).not.toThrow();
+    expect(tagesberichtVertretungAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai — la clé propre n'ajoute ni vue ni entrée de menu ; l'instantané de repeinte la compte", () => {
+    karte({ ...AN, [VERTRETUNG_SCHALTER]: "an" });
+    expect(tagesberichtVertretungAn()).toBe(true);
+    const menu = ansichtenVon(PROFIL);
+    const mit = tagesberichtMenue(menu, PROFIL, BEIDE);
+    const nav = tagesberichtNav(NAV, mit, "i");
+    const stand = tagesberichtSchalterStand();
+    karte(AN);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
+    expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
+    // la coque repeint quand SEULE la clé vertretung bascule (sinon l'onglet « Vertretung » attendrait un autre rendu)
+    expect(tagesberichtSchalterStand()).toBe(stand - 16);   // bit 16 (k97p n° 12 de TB.2 : 4 dialog, 8 ziele, 16 vertretung)
+    const faelle = [[{ [TAGESBERICHT_SCHALTER]: "an" }, 1], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an" }, 2],
+      [{ [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 17], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 18],
+      [{ [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "aus" }, 1], [{ [VERTRETUNG_SCHALTER]: "an" }, 0]];
+    for (const [k, soll] of faelle) { karte(k); expect(tagesberichtSchalterStand(), JSON.stringify(k)).toBe(soll); }
+    // AUS : le menu d'hier, LE MÊME objet
+    karte({});
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toBe(menu);
+  });
+});
+
+describe("⑬ C1 : tagesberichtVorratAn — les DEUX clés, sinon faux ; la clé propre n'ouvre ni vue ni menu", () => {
+  it("la clé propre est « tagesbericht:vorrat », et elle est dans ETAT-CIBLE.json (null = AUS) avec sa fiche", () => {
+    expect(VORRAT_SCHALTER).toBe("tagesbericht:vorrat");
+    const ziel = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs", "schalter", "ETAT-CIBLE.json"), "utf8"));
+    const e = ziel.eintraege.filter((x) => x.cle === VORRAT_SCHALTER);
+    expect(e).toHaveLength(1);
+    expect(e[0]).toMatchObject({ quelle: "read_from", prod: null, staging: null, valeur_ein: "an",
+      fiche: "docs/schalter/tagesbericht-vorrat.md", migration: "20261125210000_tagesbericht_vorrat.sql" });
+    expect(fs.existsSync(path.join(process.cwd(), e[0].fiche))).toBe(true);
+  });
+  it.each([
+    ["sans carte", undefined],
+    ["carte vide", {}],
+    ["clé seule, module absent", { [VORRAT_SCHALTER]: "an" }],
+    ["module seul, clé absente", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["module, clé « aus »", { [TAGESBERICHT_SCHALTER]: "an", [VORRAT_SCHALTER]: "aus" }],
+    ["module, clé à une autre valeur", { [TAGESBERICHT_SCHALTER]: "an", [VORRAT_SCHALTER]: "ein" }],
+    ["module « aus », clé « an »", { [TAGESBERICHT_SCHALTER]: "aus", [VORRAT_SCHALTER]: "an" }],
+  ])("refus · %s : faux", (_n, k) => {
+    karte(k);
+    expect(tagesberichtVorratAn()).toBe(false);
+  });
+  it("refus · carte illisible (lecteur en panne) : faux, sans lever", () => {
+    schalterLeserSetzen(() => { throw new Error("kaputt"); });
+    expect(() => tagesberichtVorratAn()).not.toThrow();
+    expect(tagesberichtVorratAn()).toBe(false);
+  });
+  it("les deux clés « an » : vrai — menu, nav et instantané de repeinte identiques à ceux du module seul (aucune vue, aucune pastille)", () => {
+    karte(AN);
+    const menu = ansichtenVon(PROFIL);
+    const ohne = tagesberichtMenue(menu, PROFIL, BEIDE);
+    const navOhne = tagesberichtNav(NAV, ohne, "i");
+    const standOhne = tagesberichtSchalterStand();
+    karte({ ...AN, [VORRAT_SCHALTER]: "an" });
+    expect(tagesberichtVorratAn()).toBe(true);
+    expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(ohne);
+    expect(tagesberichtNav(NAV, ohne, "i")).toEqual(navOhne);
+    expect(tagesberichtSchalterStand()).toBe(standOhne);
+  });
+});
+
+// ---- B / E / D3 (TB.2, remarque k97p n° 12) ----
+describe("k97p n° 12 : basculer SEULEMENT dialog, ziele ou vertretung change l'instantané de la coque (bits au-dessus de 2)", () => {
+  it("module seul = 1 comme hier ; + dialog / ziele / vertretung → 5 / 9 / 17 ; module AUS → 0 malgré les clés", () => {
+    const M = { [TAGESBERICHT_SCHALTER]: "an" };
+    const fall = [[M, 1], [{ ...M, "tagesbericht:dialog": "an" }, 5], [{ ...M, "tagesbericht:ziele": "an" }, 9],
+      [{ ...M, "tagesbericht:vertretung": "an" }, 17], [{ ...M, "tagesbericht:dialog": "aus" }, 1],
+      [{ "tagesbericht:dialog": "an", "tagesbericht:ziele": "an" }, 0]];
+    for (const [k, soll] of fall) { karte(k); expect(tagesberichtSchalterStand(), JSON.stringify(k)).toBe(soll); }
+    karte(undefined);
+  });
+});
+
+// ---- intégration TB.2 (inventaire) : chaque clé d'étape a SA puissance de 2 dans l'instantané de la coque ----
+describe("tagesberichtSchalterStand : bits disjoints — erinnerung 2, dialog 4, ziele 8, vertretung 16 ; aucune somme sur le bit d'une autre clé", () => {
+  const BITS = { erinnerung: 2, dialog: 4, ziele: 8, vertretung: 16 };
+  const NAMEN = Object.keys(BITS);
+  it("les 16 combinaisons (module « an ») : le bit de chaque clé est levé SI ET SEULEMENT SI la clé est « an »", () => {
+    const gesehen = new Map();
+    for (let maske = 0; maske < 1 << NAMEN.length; maske++) {
+      const an = NAMEN.filter((_, i) => maske & (1 << i));
+      karte({ [TAGESBERICHT_SCHALTER]: "an", ...Object.fromEntries(an.map((k) => ["tagesbericht:" + k, "an"])) });
+      const s = tagesberichtSchalterStand();
+      for (const k of NAMEN) expect(Boolean(s & BITS[k]), `${k} dans ${JSON.stringify(an)} → ${s}`).toBe(an.includes(k));
+      // aucun bit hors des leurs, hormis le 1 du module seul (l'instantané d'hier : 1 ou 2)
+      expect(s & ~(1 | 2 | 4 | 8 | 16), `${JSON.stringify(an)} → ${s}`).toBe(0);
+      expect(gesehen.has(s), `${JSON.stringify(an)} = ${JSON.stringify(gesehen.get(s))} → ${s}`).toBe(false);
+      gesehen.set(s, an);
+    }
+    expect(gesehen.size).toBe(16);
+    karte(undefined);
+  });
+  it("les bits des clés sont des puissances de 2 deux à deux disjointes", () => {
+    const werte = Object.values(BITS);
+    for (const b of werte) expect(b & (b - 1)).toBe(0);
+    for (let i = 0; i < werte.length; i++) for (let j = i + 1; j < werte.length; j++) expect(werte[i] & werte[j]).toBe(0);
   });
 });

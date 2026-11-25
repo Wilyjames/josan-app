@@ -432,3 +432,87 @@ export function zeitRaster() {
   return out;
 }
 
+
+// ============================================================
+//  B · DIALOG (étape B, clé tagesbericht:dialog, 20261125220000) — la logique pure du dialogue.
+//  La forme lue est celle de tagesbericht_dialog_lesen (contrat §2 quater) :
+//    { profil_id, rolle:"selbst"|"leitung"|"admin", darf_schreiben, heute, nachrichten:[…], gelesen:{datum:ts},
+//      gegenseite_gelesen:{datum:ts}, punkte:[…], weitergaben:{ gegeben:[…], erhalten:[…] } }
+//  Aucune horloge ici : « jetzt » (ms ou ISO) et « heute » sont passés par l'appelant.
+//  · fadenVon(dialog, datum, themaId|null) → les messages d'un fil (jour : themaId null), dans l'ordre
+//  · offenerPunkt(dialog, datum, themaId|null) → le point « Braucht GF » ouvert de ce fil, ou null
+//  · weitergabeZustand(w, heute) → "angeboten"|"angenommen"|"abgelehnt"|"zurueckgezogen"|"verfallen"
+//  · weitergabeBloecke(dialog, datum, vorhandeneIds) → les blocs de TagEditor des tâches REÇUES et acceptées ce
+//      jour-là (forme de themenAmTag, `weitergabe: true`), sans celles déjà montrées
+//  · korrigierbar(nachricht, jetzt) → bool : le sien, non retiré, dans les 15 minutes
+//  · ungelesenAmTag(dialog, datum) → nombre de messages de l'autre côté après la dernière lecture
+//  · offenePunkteSortiert(punkte) → Dringend d'abord, puis le plus ancien
+// ============================================================
+
+const dialogListe = (x) => (Array.isArray(x) ? x : []);
+const gleicherFaden = (datum, themaId) => (n) => n && tagIso(n.datum) === tagIso(datum)
+  && ((n.thema_id == null && themaId == null) || n.thema_id === themaId);
+
+/** Les messages d'un fil (jour si themaId est null), dans l'ordre d'écriture. */
+export function fadenVon(dialog, datum, themaId = null) {
+  if (!dialog || !tagIso(datum)) return [];
+  return dialogListe(dialog.nachrichten).filter(gleicherFaden(datum, themaId ?? null))
+    .slice().sort((a, b) => vergleich(String(a.erstellt_am || ""), String(b.erstellt_am || "")) || vergleich(String(a.id), String(b.id)));
+}
+
+/** Le point « Braucht GF » ouvert de ce fil, ou null. */
+export function offenerPunkt(dialog, datum, themaId = null) {
+  if (!dialog || !tagIso(datum)) return null;
+  return dialogListe(dialog.punkte).find((k) => gleicherFaden(datum, themaId ?? null)(k) && k.status === "offen") || null;
+}
+
+/** L'état lisible d'une Weitergabe ; « verfallen » : offerte et non décidée, jour passé. */
+export function weitergabeZustand(w, heute) {
+  if (!w) return null;
+  if (w.status === "angeboten" && (w.verfallen === true || (tagIso(heute) && tagIso(w.datum) && tagIso(w.datum) < tagIso(heute)))) return "verfallen";
+  return w.status || null;
+}
+
+/** Les blocs des tâches reçues et ACCEPTÉES ce jour-là, à la forme de themenAmTag (`weitergabe: true`). */
+export function weitergabeBloecke(dialog, datum, vorhandeneIds = []) {
+  const d = tagIso(datum);
+  if (!dialog || !d || !dialog.weitergaben) return [];
+  const schon = new Set(dialogListe(vorhandeneIds));
+  const gruppen = new Map();
+  for (const w of dialogListe(dialog.weitergaben.erhalten)) {
+    if (!w || w.status !== "angenommen" || tagIso(w.datum) !== d || schon.has(w.thema_id)) continue;
+    schon.add(w.thema_id);
+    let g = gruppen.get(w.funktion_id);
+    if (!g) {
+      g = { funktion: { id: w.funktion_id, name: w.funktion_name || "", position: null }, themen: [], vertretung: false, weitergabe: true, von_name: w.von_name || "" };
+      gruppen.set(w.funktion_id, g);
+    }
+    g.themen.push({ id: w.thema_id, funktion_id: w.funktion_id, titel: w.titel, position: w.position ?? null });
+  }
+  const liste = [...gruppen.values()];
+  for (const g of liste) g.themen.sort((a, b) => posNum(a.position) - posNum(b.position) || vergleich(String(a.titel || ""), String(b.titel || "")));
+  return liste.sort((a, b) => vergleich(String(a.funktion.name || ""), String(b.funktion.name || "")) || vergleich(String(a.funktion.id), String(b.funktion.id)));
+}
+
+/** Un message se corrige par son auteur, non retiré, dans les DIALOG_KORREKTUR_MIN minutes (serveur : 15). */
+export function korrigierbar(n, jetzt) {
+  if (!n || n.eigen !== true || n.zurueckgezogen || n.geschwaerzt || !n.korrigierbar_bis) return false;
+  const t = typeof jetzt === "number" ? jetzt : Date.parse(jetzt);
+  const bis = Date.parse(n.korrigierbar_bis);
+  return Number.isFinite(t) && Number.isFinite(bis) && t <= bis;
+}
+
+/** Les messages de l'autre côté écrits après la dernière lecture du jour (rien de retiré). */
+export function ungelesenAmTag(dialog, datum) {
+  const d = tagIso(datum);
+  if (!dialog || !d) return 0;
+  const gelesen = dialog.gelesen && dialog.gelesen[d] ? Date.parse(dialog.gelesen[d]) : null;
+  return dialogListe(dialog.nachrichten).filter((n) => n && tagIso(n.datum) === d && !n.eigen && !n.zurueckgezogen
+    && (gelesen == null || Date.parse(n.erstellt_am) > gelesen)).length;
+}
+
+/** Les points ouverts : Dringend d'abord, puis le plus ancien (comme le serveur). */
+export function offenePunkteSortiert(punkte) {
+  return dialogListe(punkte).slice().sort((a, b) => (b.dringend === true) - (a.dringend === true)
+    || vergleich(String(a.gesetzt_am || ""), String(b.gesetzt_am || "")) || vergleich(String(a.id), String(b.id)));
+}

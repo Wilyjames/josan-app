@@ -18,6 +18,9 @@
 //  assertions ci-dessous jouent sur cette base (ZEILEN, VORHER, GEPATCHT = base + A10, GATE, enteteModell) ;
 //  en plus, le fichier vivant doit être base + A10 + A12 aux octets près, et la base garder son empreinte d'hier.
 //  Tout autre état (partiel, A10 sans A12, ligne changée ailleurs) : rouge au premier test de ①, en clair.
+//  A-ersatz (25.11.2026, AX) : troisième couche, AERSATZ (docs/tagesbericht/AERSATZ-APP-PATCH.md, App.jsx l.6126
+//  seule) ; « gesetzt » = base + A10 + A12 + AERSATZ, et « A10 + A12 sans AERSATZ » est rouge comme A10 sans A12.
+//  ⑥ (FIX5) : la prose des docs (hors blocs) dit les vrais comptes de lignes et la liste par défaut du Stand.
 // ============================================================
 import fs from "node:fs";
 import os from "node:os";
@@ -106,19 +109,18 @@ function navSpielen(allow, { drole = "teamleiter", mitModul = true } = {}) {
 const hat = (nav, v) => nav.some(([, items]) => items.some((it) => it[0] === v));
 
 describe("① le patch se pose", () => {
-  it("l'état des trois fichiers : « offen » (rien de posé) ou « gesetzt » (A10 puis A12, mot pour mot) — rien d'autre", () => {
+  it("l'état des trois fichiers : « offen » (rien de posé) ou « gesetzt » (A10, A12 puis AERSATZ, mot pour mot) — rien d'autre", () => {
     expect(STAND.fehler, `état « ${STAND.zustand} »`).toEqual([]);
     expect(["offen", "gesetzt"]).toContain(STAND.zustand);
     for (const d of Object.values(STAND.dateien)) {
       expect(d.zustand, d.pfad).toBe(STAND.zustand);
       if (STAND.zustand === "offen") expect(d.live, `${d.pfad} : rien de posé, la base est le fichier vivant`).toBe(d.basis);
       else {
-        // le fichier vivant = base + A10 + A12, aux octets près, et seules les lignes nommées diffèrent
-        const hin = d.basisZeilen.map((z, i) => { const a = d.a10.find((b) => b.n === i + 1); const c = d.a12.find((b) => b.n === i + 1);
-          const z10 = a && z === a.vorher ? a.nachher : z; return c && z10 === c.vorher ? c.nachher : z10; }).join("\n");
-        expect(hin === d.live, `${d.pfad} : base + A10 + A12 = fichier vivant`).toBe(true);
+        // le fichier vivant = base + A10 + A12 + AERSATZ, aux octets près, et seules les lignes nommées diffèrent
+        const hin = d.basisZeilen.map((z, i) => { for (const plan of [d.a10, d.a12, d.aersatz]) { const b = plan.find((x) => x.n === i + 1); if (b && z === b.vorher) z = b.nachher; } return z; }).join("\n");
+        expect(hin === d.live, `${d.pfad} : base + A10 + A12 + AERSATZ = fichier vivant`).toBe(true);
         const diff = d.basisZeilen.map((z, i) => (z === d.liveZeilen[i] ? null : i + 1)).filter(Boolean);
-        expect(diff, d.pfad).toEqual([...new Set([...d.a10, ...d.a12].map((b) => b.n))].sort((x, y) => x - y));
+        expect(diff, d.pfad).toEqual([...new Set([...d.a10, ...d.a12, ...d.aersatz].map((b) => b.n))].sort((x, y) => x - y));
       }
     }
   });
@@ -174,9 +176,9 @@ describe("① le patch se pose", () => {
   it("ni roles.js ni styles.js ne nomment le module ; aucune vue neuve dans la matrice", () => {
     expect(lies("src", "lib", "roles.js")).not.toMatch(/tagesbericht/i);
     expect(VORHER).not.toMatch(/tagesbericht/i);
-    // posé : le module n'est nommé QUE sur les lignes du patch
+    // posé : le module n'est nommé QUE sur les lignes des patchs (6126 : AERSATZ, tagesberichtHaupt / tagesberichtHauptprofil)
     expect(LIVE.split("\n").map((z, i) => (/tagesbericht/i.test(z) ? i + 1 : null)).filter(Boolean))
-      .toEqual(STAND.zustand === "gesetzt" ? [717, 4037, 4041, 6127] : []);
+      .toEqual(STAND.zustand === "gesetzt" ? [717, 4037, 4041, 6126, 6127] : []);
     expect(PATCH).not.toMatch(/Co-Authored|Claude-Session/);
   });
 });
@@ -475,5 +477,21 @@ describe("⑤ index.js, la porte du module", () => {
   it.skipIf(!hook)("useTagesberichtSchalter (A3) est exporté : le patch 717/4037 peut se poser", async () => {
     const m = await import("../index.js");
     expect(typeof m.useTagesberichtSchalter).toBe("function");
+  });
+});
+
+describe("⑥ FIX5 · la prose des docs de patch dit les vrais comptes (hors des blocs « avant »/« après »)", () => {
+  it("A10 : « le fichier garde N lignes » = les lignes de App.jsx et d'AuthGate.jsx (wc -l / awk NR) ; A12 : la liste par défaut du Stand = STAND_STANDARD de schalter.js", async () => {
+    const { DATEIEN, awkNR } = await import("./_patchStand.js");
+    const garde = [...PATCH.matchAll(/le fichier garde (\d+) lignes/g)].map((m) => Number(m[1]));
+    expect(garde).toEqual([DATEIEN.app.nr, DATEIEN.gate.nr]);
+    expect(awkNR(lies(...DATEIEN.app.pfad.split("/")))).toBe(DATEIEN.app.nr);
+    expect(awkNR(lies(...DATEIEN.gate.pfad.split("/")))).toBe(DATEIEN.gate.nr);
+    const a12 = lies("docs", "tagesbericht", "A12-APP-PATCH.md");
+    const standard = /export const STAND_STANDARD = Object\.freeze\((\[[^\]]*\])\)/.exec(lies("src", "modules", "tagesbericht", "schalter.js"));
+    expect(standard, "STAND_STANDARD dans schalter.js").not.toBeNull();
+    const imDoc = /rechtOderStandard\("sonder\.tagesbericht_stand", drole, (\[[^\]]*\])\)/.exec(a12);
+    expect(imDoc, "A12 nomme la liste par défaut").not.toBeNull();
+    expect(JSON.parse(imDoc[1])).toEqual(JSON.parse(standard[1]));
   });
 });

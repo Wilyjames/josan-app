@@ -3,6 +3,9 @@
 //
 //  <TagEditor bericht={Bericht} datum="YYYY-MM-DD" nurLesen={bool} onGespeichert={(tag)=>…} />
 //  (+ onNeuLaden facultatif : relire le Bericht après un conflit 40001, voir plus bas).
+//  (+ B · Dialog, facultatifs, posés SEULEMENT par DialogTagRahmen sous la clé tagesbericht:dialog : zusatzBloecke —
+//  les tâches reçues et acceptées ce jour-là, bloc tb-funktion--weitergabe ; themaZusatz(thema) — le fil et les gestes
+//  sous chaque ThemaKarte. Absents : l'éditeur de la Stufe A au bit près.)
 //
 //  CE QU'IL MONTRE.
 //   · L'en-tête du jour : date longue en allemand, KW (kwLabel), statut (liste STATUS + vide, par
@@ -48,6 +51,25 @@
 //     VORAUS_STATUS (Urlaub, Frei) et vide ; ni heures, ni tâches ; p_tag part sans heures ni entrées
 //     (le serveur n'accepte pas plus, relecture TB.2 / T-1) ;
 //   · au-delà : lecture seule ; la planification s'écrit dans « Geplant » du jour même.
+//  F1 (fiche TB.2 FICHE 3, clé tagesbericht:schnell — client seul) : `schnell = tagesberichtSchnellAn() && !nurLesen`.
+//  Clé AUS : le rendu d'hier, mêmes octets. AN — PROPOSER ≠ ÉCRIRE : rien n'est posé sans un tap (ni statut, ni heure,
+//  ni texte), aucun champ rempli n'est écrasé :
+//   · le statut en puces (StatusPuecke ; le JosanWahl d'hier devient « Mehr … ») ; le statut du dernier rapport est
+//     entouré, jamais choisi ;
+//   · « Wie immer · {von}–{bis} » (zeitVorschlag) dès que Von et Bis sont vides, hors jour futur et hors statut sans
+//     heure — un tap pose les deux, par le même chemin que la saisie (aendern(…, "zeit")) ;
+//   · « Seit deinem letzten Bericht » (GeplantBlock) : le Geplant du dernier rapport, en Punkts à reprendre d'un tap ;
+//   · au téléphone (< 640 px), les tâches se replient (jamais celle qui a le focus, une erreur 22023 ou une saisie
+//     proposée après 40001) ; « Alle aufklappen » / « Zuklappen » ;
+//   · la barre basse collante (SchnellLeiste) : le role="status" d'hier y passe, « Tag fertig » = speichern() tout de
+//     suite, puis « Nächster offener Tag » (onTagOeffnen, facultatif) ; le 40001 y vit ;
+//   · 40001 : la saisie proposée en deux colonnes (« Auf dem Server » | « Deine Eingabe (dieses Gerät) »).
+//  Aucun envoi sans cet écran ouvert : seuls les envois d'hier (pause, quitter, online) ; aucun worker, aucune file.
+//  C1 (clé tagesbericht:vorrat, Wochenvorrat) : `geplantZusatz = { datum, thema_id, zeile, id, n }` facultatif — le
+//  geste « In Geplant übernehmen » du Wochenvorrat. Une fois par geste (id|n), si le jour est éditable (ni lecture, ni
+//  futur) et la tâche du jour : la ligne s'AJOUTE à la fin du champ Geplant de la tâche (rien n'est enlevé, Erledigt
+//  jamais touché), comme une frappe (même brouillon, même envoi après la pause, même version) ;
+//  `onZusatzUebernommen()` prévient l'appelant, qui oublie le geste. Absent : le rendu et le comportement d'hier.
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -62,6 +84,24 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamai
 import { istLeer } from "../textFormat.js";
 import { frage } from "../../../lib/frage.js";
 import { entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwuerfeAufraeumen, entwurfWacheStarten } from "../entwurfAblage.js";
+import { tagesberichtSchnellAn } from "../schalter.js";
+import { zuletztStatus, themenStand, naechsterOffen, anhaengen, STATUS_OHNE_ZEIT } from "../schnell.js";
+import { berlinTeile } from "../../../lib/dates.js";
+import StatusPuecke from "./StatusPuecke.jsx";
+import GeplantBlock from "./GeplantBlock.jsx";
+import SchnellLeiste from "./SchnellLeiste.jsx";
+import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant übernehmen » (clé tagesbericht:vorrat)
+// E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
+import { tagesberichtZieleAn } from "../schalter.js";
+import ZielBezugWahl from "./ZielBezugWahl.jsx";
+
+/** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
+ *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
+function zusatzVereint(ziel, dialog) {
+  if (ziel != null && dialog != null) return <>{ziel}{dialog}</>;
+  if (ziel != null) return ziel;
+  return dialog != null ? dialog : undefined;
+}
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -213,17 +253,35 @@ function langesDatum(datum) {
 
 const sicher = (f, ersatz) => { try { const v = f(); return v == null ? ersatz : v; } catch { return ersatz; } };
 
-export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen }) {
+/** F1 : « hh:mm » (heure de Berlin) d'un instant, ou null. */
+const uhrzeit = (x) => { const t = x ? sicher(() => berlinTeile(x), null) : null; return t ? String(t.stunde).padStart(2, "0") + ":" + String(t.minute).padStart(2, "0") : null; };
+/** F1 : le repli des tâches vaut sous 640 px (règle 5). */
+const SCHMAL = "(max-width: 639.98px)";
+const schmalJetzt = () => { try { return typeof window !== "undefined" && !!window && typeof window.matchMedia === "function" && !!window.matchMedia(SCHMAL).matches; } catch { return false; } };
+
+
+/** B (Dialog) : les blocs du jour + les blocs reçus (sans doublon de tâche). Sans zusatz : le tableau REÇU, le même. */
+function mitZusatz(bloecke, zusatz) {
+  if (!Array.isArray(zusatz) || zusatz.length === 0) return bloecke;
+  const da = new Set(bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id)));
+  const neu = zusatz.map((b) => ({ ...b, themen: ((b && b.themen) || []).filter((t) => t && !da.has(t.id)) })).filter((b) => b.themen.length);
+  return neu.length ? [...bloecke, ...neu] : bloecke;
+}
+
+export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, zusatzBloecke = null, themaZusatz = null, geplantZusatz, onZusatzUebernommen }) {
   const heute = heuteIso();
   const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heute;
   const imVoraus = zukunft && !nurLesenProp && String(datum) <= berlinTagPlus(heute, VORAUS_TAGE);   // absence à l'avance
   const nurLesen = !!nurLesenProp || (zukunft && !imVoraus);
+  // F1 : la saisie éclair, jamais en lecture (la GF, un lecteur, un jour au-delà de J+90)
+  const schnell = !nurLesen && sicher(() => tagesberichtSchnellAn(), false) === true;
   const eigen = useId();
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
   const serverTag = tagAusBericht(bericht, datum);
   const serverVersion = serverTag && serverTag.version != null ? serverTag.version : null;
-  const bloecke = useMemo(() => sicher(() => themenAmTag(bericht, datum), []), [bericht, datum]);
+  // B (Dialog) : `zusatzBloecke` = les tâches REÇUES et acceptées ce jour-là (DialogTagRahmen) ; absent : la Stufe A telle quelle.
+  const bloecke = useMemo(() => sicher(() => mitZusatz(themenAmTag(bericht, datum), zusatzBloecke), []), [bericht, datum, zusatzBloecke]);
   const themaIds = useMemo(() => bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id).filter(Boolean)), [bloecke]);
   const vorschlag = useMemo(() => sicher(() => zeitVorschlag(bericht), null), [bericht]);
 
@@ -238,6 +296,13 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const schwaerzenAn = !!nurLesenProp && typeof onSchwaerzen === "function";
   const [geschwaerzt, setGeschwaerzt] = useState(() => new Set());
   const [schwaerzFehler, setSchwaerzFehler] = useState(null);   // { datum, text }
+  // F1 : le téléphone (repli), les tâches dépliées à la main, celle qui a le focus, l'heure du dernier enregistrement,
+  // le prochain jour ouvert proposé après « Tag fertig » ({ fuer: datum, ziel }).
+  const [schmal, setSchmal] = useState(() => schnell && schmalJetzt());
+  const [offenThemen, setOffenThemen] = useState(() => new Set());
+  const [fokusThema, setFokusThema] = useState(null);
+  const [gespeichertUm, setGespeichertUm] = useState(() => uhrzeit(serverTag && serverTag.geaendert_am));
+  const [naechster, setNaechster] = useState(null);
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
   // la minuterie, l'écriture en cours. Lu et écrit dans les gestes et les effets seulement.
@@ -245,7 +310,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   if (box.current === null) {
     box.current = { entwurf: start.entwurf, version: serverVersion, serverVersion, datum, schluessel, dirty: start.dirty, beruehrt: new Set(start.beruehrt),
       geschrieben: geschriebenAus(serverTag), serverTag,
-      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null };
+      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null, fertig: false };
   }
 
   const speichern = async () => {
@@ -271,6 +336,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         z.konflikt = true;
         // B2 (b) : la version de l'autre appareil est DÉJÀ relue (pendant la frappe) — la relecture de
         // hooks.js ne changera rien aux props ; on repart d'elle tout de suite, la saisie proposée.
+        z.fertig = false;
         if (z.serverVersion !== z.version && z.aufsetzen) { z.aufsetzen(); return; }
         if (z.timer) { clearTimeout(z.timer); z.timer = null; }
         setFehler(null);
@@ -278,6 +344,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         return;
       }
       if (out.ohneNetz || (!out.code && offline())) { setStand("offline"); return; }
+      z.fertig = false;
       const text = out.fehler || tt("Nicht gespeichert");
       setFehler({ ziel: out.code === UNGUELTIG ? fehlerZiel(text, z.letztes) : "", text });
       setStand("ungespeichert");
@@ -289,6 +356,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     setFehler(null);
     if (z.entwurf === gesendet) { z.dirty = false; z.beruehrt.clear(); ablageLoeschen(z.schluessel); setStand("gespeichert"); }
     else { ablegen(); setStand("ungespeichert"); }              // frappe pendant l'envoi : le brouillon passe sur la version neuve
+    if (schnell) {
+      setGespeichertUm(uhrzeit(out.tag.geaendert_am) || uhrzeit(new Date()));
+      // « Tag fertig » réussi : le plus ancien autre jour du Soll des 14 derniers jours encore offen (proposé, jamais ouvert seul)
+      if (z.fertig && typeof onTagOeffnen === "function") {
+        z.fertig = false;
+        setNaechster({ fuer: tagDatum, ziel: sicher(() => naechsterOffen(bericht, tagDatum, heute, lesebereich || {}), null) });
+      }
+    }
     if (typeof onGespeichert === "function") onGespeichert(out.tag);
     if (z.nochmal) { z.nochmal = false; z.speichern(); }
   };
@@ -350,6 +425,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     setStand(neu.dirty ? "ungespeichert" : "gespeichert");
     setFehler(null);
     setNachgetragen(!!(serverTag && serverTag.nachgetragen));
+    setOffenThemen(new Set()); setFokusThema(null); setNaechster(null); z.fertig = false;
+    setGespeichertUm(uhrzeit(serverTag && serverTag.geaendert_am));
     if (neu.dirty && z.planen) z.planen();
   }, [datum, serverVersion]);   // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -380,6 +457,22 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     };
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- une fois au montage : le profil et la lecture seule du premier rendu
 
+  // F1 : le repli des tâches suit la largeur (< 640 px), seulement sous la clé.
+  useEffect(() => {
+    if (!schnell) return undefined;
+    let mq = null;
+    try { mq = typeof window !== "undefined" && window && typeof window.matchMedia === "function" ? window.matchMedia(SCHMAL) : null; } catch { mq = null; }
+    if (!mq) return undefined;
+    const folgen = () => setSchmal(!!mq.matches);
+    folgen();
+    if (typeof mq.addEventListener === "function") mq.addEventListener("change", folgen);
+    else if (typeof mq.addListener === "function") mq.addListener(folgen);
+    return () => {
+      if (typeof mq.removeEventListener === "function") mq.removeEventListener("change", folgen);
+      else if (typeof mq.removeListener === "function") mq.removeListener(folgen);
+    };
+  }, [schnell]);
+
   const aendern = (wie, ziel) => {
     if (nurLesen) return;
     const z = box.current;
@@ -393,10 +486,32 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     planen();                                                  // (une heure incomplète ne part pas seule)
   };
 
+  // C1 : « In Geplant übernehmen » — une fois par geste, seulement sur un jour éditable et une tâche du jour.
+  const zusatzGemacht = useRef("");
+  useEffect(() => {
+    const g = geplantZusatz;
+    if (!g || typeof g !== "object" || nurLesen || imVoraus || g.datum !== datum || !themaIds.includes(g.thema_id)) return;
+    const schluessel = `${g.id}|${g.n}`;
+    if (zusatzGemacht.current === schluessel) return;
+    zusatzGemacht.current = schluessel;
+    aendern((alt) => {
+      const e = { erledigt: "", geplant: "", zielbezug: "", ...(alt.eintraege[g.thema_id] || {}) };
+      return { ...alt, eintraege: { ...alt.eintraege, [g.thema_id]: { ...e, geplant: geplantMitZeile(e.geplant, g.zeile) } } };
+    }, g.thema_id + ":geplant");
+    if (typeof onZusatzUebernommen === "function") onZusatzUebernommen(g);
+  }, [geplantZusatz, datum, themaIds]);   // eslint-disable-line react-hooks/exhaustive-deps
+
   const textAendern = (themaId, feld, wert) => aendern((alt) => ({
     ...alt,
     eintraege: { ...alt.eintraege, [themaId]: { erledigt: "", geplant: "", zielbezug: "", ...(alt.eintraege[themaId] || {}), [feld]: wert } },
   }), themaId + ":" + feld);
+
+  /** F1 : ajouter un Punkt du dernier rapport à un champ d'aujourd'hui — JAMAIS d'écrasement (schnell.anhaengen). */
+  const punktUebernehmen = (themaId, feld, zeile) => {
+    if (!schnell || !FELD_KEYS.includes(feld)) return;
+    const alt = (box.current.entwurf.eintraege[themaId] || {})[feld];
+    textAendern(themaId, feld, anhaengen(alt, zeile));
+  };
 
   /** Reprendre (ou écarter) une saisie non enregistrée proposée sous son champ. */
   const restNehmen = (ziel, nehmen) => {
@@ -410,7 +525,16 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     const uebrig = { ...r }; delete uebrig[ziel];
     const leer = Object.keys(uebrig).length === 0;
     setRest(leer ? null : uebrig);
-    if (!nehmen) { const z = box.current; if (z.dirty) ablegen(); else if (leer) ablageLoeschen(z.schluessel); }
+    if (!nehmen) {
+      const z = box.current;
+      if (z.dirty) ablegen();
+      else if (leer) ablageLoeschen(z.schluessel);
+      else if (schnell) {
+        // F1 · « Server behalten » : la saisie écartée quitte aussi le brouillon local (elle ne reviendra pas au montage)
+        const roh = ablageLesen(z.schluessel);
+        if (roh && typeof roh === "object" && Array.isArray(roh.beruehrt)) ablageSchreiben(z.schluessel, { ...roh, beruehrt: roh.beruehrt.filter((k) => k !== ziel) });
+      }
+    }
   };
 
   // « Neu laden » relit (prop, sinon tagesberichtNeuLaden du module) et SORT du conflit : tout de suite si
@@ -463,21 +587,36 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     return r;
   };
 
+  const mitZielen = !nurLesen && !imVoraus && sicher(() => tagesberichtZieleAn() === true, false);   // E2 : clé AUS → rien de neuf
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
   const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
   const statusFehler = fehler && fehler.ziel === "status" ? fehler.text : "";
-  const zeigeVorschlag = !nurLesen && !imVoraus && vorschlag && vorschlag.von && vorschlag.bis && !entwurf.von && !entwurf.bis && hatText(entwurf);
-  const titelId = basis + "-titel";
-  const statusId = basis + "-status";
-  const zeitHinweisId = basis + "-zeit-hinweis";
-  const kw = sicher(() => kwLabel(datum), "");
   const restFuer = (themaId) => {
     if (!rest) return null;
     const r = {};
     for (const f of FELD_KEYS) if (rest[themaId + ":" + f] != null) r[f] = rest[themaId + ":" + f];
     return Object.keys(r).length ? r : null;
   };
+  const zeigeVorschlag = !schnell && !nurLesen && !imVoraus && vorschlag && vorschlag.von && vorschlag.bis && !entwurf.von && !entwurf.bis && hatText(entwurf);
+  // F1 · règle 2 : « Wie immer » sans condition de texte — Von et Bis vides, jour non futur, statut avec heure
+  const zeigeWieImmer = schnell && !zukunft && vorschlag && vorschlag.von && vorschlag.bis && !entwurf.von && !entwurf.bis
+    && !STATUS_OHNE_ZEIT.includes(entwurf.status);
+  const zuletzt = schnell ? sicher(() => zuletztStatus(bericht, datum), "") : "";
+  const themaStand = schnell ? themenStand(entwurf, imVoraus ? [] : themaIds) : { x: 0, n: 0 };
+  // F1 · règle 5 : repliée au téléphone, sauf la tâche qui a le focus, une erreur 22023 ou une saisie proposée
+  const zuFuer = (themaId) => schnell && schmal && !imVoraus && !offenThemen.has(themaId) && fokusThema !== themaId
+    && !(fehler && typeof fehler.ziel === "string" && fehler.ziel.startsWith(themaId + ":")) && !restFuer(themaId);
+  const irgendZu = schnell && schmal && !imVoraus && themaIds.some((id) => zuFuer(id));
+  const zuSetzen = (themaId, zu) => setOffenThemen((alt) => { const n = new Set(alt); if (zu) n.delete(themaId); else n.add(themaId); return n; });
+  const fokusSetzen = (themaId, dedans) => {
+    if (dedans) { setFokusThema(themaId); setOffenThemen((alt) => (alt.has(themaId) ? alt : new Set([...alt, themaId]))); }
+    else setFokusThema((alt) => (alt === themaId ? null : alt));
+  };
+  const titelId = basis + "-titel";
+  const statusId = basis + "-status";
+  const zeitHinweisId = basis + "-zeit-hinweis";
+  const kw = sicher(() => kwLabel(datum), "");
 
   const standText = {
     gespeichert: tt("Gespeichert"),
@@ -504,6 +643,18 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           <span className={"tb-tag-status" + (entwurf.status ? " tb-status-" + entwurf.status : "")}>
             {entwurf.status ? statusLabel(entwurf.status) : tt("Kein Status")}
           </span>
+        ) : schnell ? (
+          <div className="tb-tag-status" data-anker="tagesbericht.status">
+            <span className="tb-feld-label" id={statusId + "-label"}>{tt("Status")}</span>
+            <StatusPuecke id={statusId} labelId={statusId + "-label"} wert={entwurf.status} zuletzt={zuletzt} imVoraus={imVoraus}
+              describedBy={statusFehler ? statusId + "-fehler" : undefined}
+              onWahl={(v) => aendern((alt) => ({ ...alt, status: v }), "status")} />
+            {statusFehler ? <span id={statusId + "-fehler"} className="tb-fehler" role="alert">{statusFehler}</span> : null}
+            {rest && rest.status != null ? (
+              <EingabeRest ziel="status" wert={rest.status ? statusLabel(rest.status) : tt("Kein Status")}
+                server={entwurf.status ? statusLabel(entwurf.status) : tt("Kein Status")} onRest={(n) => restNehmen("status", n)} />
+            ) : null}
+          </div>
         ) : (
           <span className="tb-tag-status">
             <label className="tb-feld-label" htmlFor={statusId}>{tt("Status")}</label>{" "}
@@ -535,7 +686,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         <span className="tb-tag-stunden">{stunden == null ? "—" : sicher(() => stundenText(stunden), String(stunden))}</span>
         {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
         {!nurLesen && rest && rest.zeit ? (
-          <EingabeRest ziel="zeit" wert={(rest.zeit.von || "—") + "–" + (rest.zeit.bis || "—")} onRest={(n) => restNehmen("zeit", n)} />
+          <EingabeRest ziel="zeit" wert={(rest.zeit.von || "—") + "–" + (rest.zeit.bis || "—")} onRest={(n) => restNehmen("zeit", n)}
+            {...(schnell ? { server: (entwurf.von || "—") + "–" + (entwurf.bis || "—") } : {})} />
         ) : null}
         </>)}
 
@@ -548,6 +700,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             </button>
           </span>
         ) : null}
+        {zeigeWieImmer ? (
+          <button type="button" className="tb-knopf tb-zeit-wieimmer" data-anker="tagesbericht.wieimmer"
+            onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
+            {tt("Wie immer")} · {vorschlag.von}–{vorschlag.bis}
+          </button>
+        ) : null}
       </header>
 
       {!nurLesen && rest ? <p className="tb-hinweis" role="status">{tt("Nicht gespeicherte Eingaben — bitte unter den Feldern prüfen und übernehmen.")}</p> : null}
@@ -557,15 +715,29 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
       {!imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
 
+      {schnell && !zukunft ? (
+        <GeplantBlock key={datum} bericht={bericht} datum={datum} bloecke={bloecke} entwurf={entwurf} idPraefix={basis}
+          onUebernehmen={punktUebernehmen} />
+      ) : null}
+
+      {schnell && schmal && !imVoraus && themaIds.length ? (
+        <div className="tb-werkzeug" data-anker="tagesbericht.aufklappen">
+          {irgendZu
+            ? <button type="button" className="tb-knopf" onClick={() => setOffenThemen(new Set(themaIds))}>{tt("Alle aufklappen")}</button>
+            : <button type="button" className="tb-knopf" onClick={() => setOffenThemen(new Set())}>{tt("Zuklappen")}</button>}
+        </div>
+      ) : null}
+
       {(imVoraus ? [] : bloecke).map((b, bi) => {
         const f = (b && b.funktion) || {};
         const kopfId = basis + "-f-" + String(f.id || bi);
         return (
-          <section key={String(f.id || bi) + (b.vertretung ? ":v" : "")}
-            className={"tb-funktion" + (b.vertretung ? " tb-funktion--vertretung" : "")} aria-labelledby={kopfId}>
+          <section key={String(f.id || bi) + (b.vertretung ? ":v" : "") + (b.weitergabe ? ":w" : "")}
+            className={"tb-funktion" + (b.vertretung ? " tb-funktion--vertretung" : "") + (b.weitergabe ? " tb-funktion--weitergabe" : "")} aria-labelledby={kopfId}>
             <header className="tb-funktion-kopf">
               <h3 id={kopfId}>{f.name}</h3>
               {b.vertretung ? <span className="tb-hinweis">{tt("Vertretung")}</span> : null}
+              {b.weitergabe ? <span className="tb-hinweis">{tt("Übernommen")}{b.von_name ? " · " + tt("von") + " " + b.von_name : ""}</span> : null}
             </header>
             {((b && b.themen) || []).map((t, ti) => {
               const fm = fehler && typeof fehler.ziel === "string" && fehler.ziel.startsWith(t.id + ":")
@@ -575,7 +747,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   eintrag={entwurf.eintraege[t.id] || null} fehler={fm}
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
                   onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
-                  {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})} />
+                  {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
+                  {...(schnell ? { zweiSpalten: true, onFokus: (dedans) => fokusSetzen(t.id, dedans) } : {})}
+                  {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
+                  zusatz={zusatzVereint(
+                    mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null} /> : null,
+                    typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : null)} />
               );
             })}
           </section>
@@ -586,17 +763,24 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       {schwaerzenAn && schwaerzFehler && schwaerzFehler.datum === datum
         ? <p className="tb-fehler" role="alert" data-anker="tagesbericht.schwaerzen.fehler">{schwaerzFehler.text}</p> : null}
 
-      {stand === "konflikt" ? (
+      {stand === "konflikt" && !schnell ? (
         <div className="tb-fehler" role="alert">
           {tt("Ein anderes Gerät war schneller — bitte neu laden.")}{" "}
           <button type="button" className="tb-knopf" onClick={neuLaden}>{tt("Neu laden")}</button>
         </div>
       ) : null}
 
-      {nurLesen ? null : (
+      {schnell ? (
+        <SchnellLeiste stand={stand} standText={standText} um={gespeichertUm} x={themaStand.x} n={themaStand.n}
+          konflikt={stand === "konflikt"} onNeuLaden={neuLaden}
+          onFertig={() => { box.current.fertig = true; speichern(); }}
+          naechster={naechster && naechster.fuer === datum ? naechster.ziel : null}
+          onNaechster={typeof onTagOeffnen === "function" ? (d) => onTagOeffnen(d) : undefined} />
+      ) : nurLesen ? null : (
         <div className="tb-werkzeug">
           <button type="button" className="tb-knopf tb-knopf-prim" onClick={() => speichern()}
-            disabled={stand === "konflikt" || stand === "speichert"}>
+            disabled={stand === "konflikt" || stand === "speichert"}
+            title={stand === "konflikt" ? tt("Ein anderes Gerät war schneller — bitte neu laden.") : stand === "speichert" ? tt("Wird gespeichert …") : undefined}>
             {tt("Speichern")}
           </button>{" "}
           <span className="tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{standText}</span>

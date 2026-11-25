@@ -4,10 +4,10 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 58,
-  "admin_fest": 16,
+  "admin_fest": 17,
   "empfaenger": 66,
-  "kein_recht": 33,
-  "standardliste": 32,
+  "kein_recht": 34,
+  "standardliste": 33,
   "zuordnung": 22
  },
  "stellen": [
@@ -2623,6 +2623,41 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "e18_01 20261121070000 (registre seul, corps déjà en prod depuis 08:58:50Z) : repli du DONNEUR d'une Tätigkeit quand quelle = « zugewiesen » et qu'aucun profil ni zugewiesenVon n'est lu — libellé de source, pas une autorisation (CTRL 7t5z, 21.11 19:40Z) ; aucun droit changé"
+  },
+  {
+   "sig": "src/modules/tagesbericht/schalter.js#konstante#STAND_STANDARD = [\"master\", \"chefin\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/tagesbericht/schalter.js:57",
+   "rollen": [
+    "master",
+    "chefin",
+    "qm"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: sonder.tagesbericht_stand (rechte_katalog + role_permissions, Saat 20261124230000 — dieselben drei Profile, standard ['master','chefin','qm'])",
+   "notiz": "Rückfall an rechtOderStandard (darfTagesberichtStand, neben istAdmin) — Spiegel des Server-Standards von 20261124230000, nur gelesen, solange role_permissions nicht geladen ist ; das Recht entscheidet, der Server urteilt ohnehin (tagesbericht_erinnerung_konto, hat_recht_fuer). Name bleibt : schalter ⑨, app-kopplung A12 und w4-rechte-listen-gleich-katalog vergleichen ihn mit dem Katalog"
+  },
+  {
+   "sig": "src/modules/tagesbericht/vorratDemo.js#einzelkonstante#DEMO_VORRAT_PROFIL = \"master\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/tagesbericht/vorratDemo.js:34",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "C Wochenvorrat (20261125210000) : Profil der DEMO-Welt (vorratDemo), nur im Demomodus gelesen, entscheidet nichts ; keine Berechtigung"
+  },
+  {
+   "sig": "sql:funktion:tagesbericht_dialog_gf#and not ('administrator' = any (coalesce(public.rollen_von(p.id), '{}'::text[])))#1",
+   "art": "sql",
+   "ort": "sql:funktion:tagesbericht_dialog_gf(p_uid uuid):4",
+   "rollen": [
+    "administrator"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "B Dialog (20261125220000) : das technische Administrator-Konto wird aus den GF-Empfängern von « Braucht GF » ausgenommen ; gewährt kein Recht"
   }
  ],
  "nachtraege": [
@@ -2733,6 +2768,18 @@
    "basis": "m6/pile-v8f4-1121 @ 91fb41e1ff",
    "stellen": 1,
    "grund": "v8f4 étage 23 e18_01 (migration 20261121070000, registre seul) : 1 Stelle SQL koord_t1_geber l.7, inscrite sur attribution CTRL 7t5z ; aucun droit changé — 1 kein_recht (libellé de source du donneur) ; kein_recht 32 → 33"
+  },
+  {
+   "am": "2026-11-25",
+   "basis": "m3/tb-rechte @ e7448b1dd1 (M8 12:05Z §5, 6oqh)",
+   "stellen": 1,
+   "grund": "Tagesbericht lot 5 (A12) : STAND_STANDARD (schalter.js) inscrit — standardliste, Rückfall von rechtOderStandard(\"sonder.tagesbericht_stand\"), Spiegel des Katalog-Standards von 20261124230000 ; kein Recht geändert, nichts gelockert ; standardliste 32 → 33. Die 4 SQL-Stellen von G3 (20261125230000, 'geschaeftsfuehrung' in tagesbericht_lernen_konto/annehmen/ablehnen) sind NICHT eingetragen : umgebaut auf das Recht sonder.tagesbericht_lernen_entscheiden (hat_recht_fuer), in derselben, nicht gesetzten Migration"
+  },
+  {
+   "am": "2026-11-25",
+   "basis": "tb2/e-fix (TB.2 Integration Stufe 1, nach m3/tb-rechte)",
+   "stellen": 2,
+   "grund": "Tagesbericht C und B : DEMO_VORRAT_PROFIL (kein_recht, nur Demo) und tagesbericht_dialog_gf (admin_fest, schließt das technische Administrator-Konto aus) ; kein Recht geändert ; kein_recht +1, admin_fest +1 (TB.2 als Koordinator)"
   }
  ]
 }

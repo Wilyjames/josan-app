@@ -70,6 +70,7 @@ export const ERLAUBTE_PREFIXE = [
   "projektierung:offen" /* 17.11.2026 : le dernier dossier Projektierung ouvert, identifiant seul, sessionStorage de CET appareil (modules/projektierung/ergebnis.js OFFEN_SCHLUESSEL) — la clé s'ajoute à la liste, jamais l'inverse */, "bautagebuch:", // 12.11.2026 · T48 : les entrées du Bautagebuch en attente / refusées sur CET appareil (modules/bautagebuch/repository.js AUSSTEHEND_LAGER, ABGELEHNT_LAGER) — la clé s'ajoute à la liste, jamais l'inverse
   "diag:",       // journal d'erreurs de l'écran Diagnose
   "v2:",         // drapeaux et brouillons du palier v2
+  "tagesbericht:entwurf:", // 25.11.2026 · Tagesbericht (relevé A10e, posé par A-ersatz) : brouillons locaux du TagEditor, « tagesbericht:entwurf:<profil>:<datum> » (modules/tagesbericht/entwurfAblage.js ENTWURF_PRAEFIX), 14 jours au plus, CET appareil — la clé s'ajoute à la liste, jamais l'inverse
   "sb-",         // session Supabase — écrite par la librairie, pas par nous
   LOGIN_SPRACHE_KEY,      // langue choisie sur l'écran de connexion
   PROFIL_OFFLINE_KEY,     // profil minimal mémorisé pour un démarrage hors ligne

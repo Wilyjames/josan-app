@@ -3,7 +3,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   ENTWURF_PRAEFIX, ENTWURF_TAGE, entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen,
-  entwuerfeAufraeumen, alleEntwuerfeLoeschen, entwurfWacheStarten, entwurfWacheVergessen,
+  entwuerfeAufraeumen, alleEntwuerfeLoeschen, entwurfWacheStarten, entwurfWacheVergessen, entwuerfeListe,
 } from "../entwurfAblage.js";
 
 const ICH = "00000000-0000-4000-8000-0000000000aa", ANDERE = "00000000-0000-4000-8000-0000000000bb";
@@ -180,5 +180,32 @@ describe("stockage inaccessible (navigation privée, bloqué)", () => {
     expect(() => entwurfSchreiben("x", {})).not.toThrow();
     expect(entwuerfeAufraeumen({ profil: ICH })).toBe(0);
     expect(alleEntwuerfeLoeschen()).toBe(0);
+  });
+});
+
+describe("F1 (fiche TB.2 FICHE 3, règle 8) · entwuerfeListe : les brouillons non envoyés de CE profil", () => {
+  it("cas 14 · un brouillon d'un autre jour du même profil est listé ; d'un autre profil, jamais (et rien n'en est lu)", () => {
+    ablegen(ICH, "2026-11-24", 1); ablegen(ICH, "2026-11-20", 3); ablegen(ANDERE, "2026-11-23", 1);
+    ls.setItem("josan:andere-einstellung", "bleibt");
+    expect(entwuerfeListe(ICH, JETZT)).toEqual([{ datum: "2026-11-20", am: JETZT - 3 * TAG }, { datum: "2026-11-24", am: JETZT - TAG }]);
+    expect(entwuerfeListe(ANDERE, JETZT).map((e) => e.datum)).toEqual(["2026-11-23"]);
+    expect(ls.m.has(entwurfSchluessel(ANDERE, "2026-11-23"))).toBe(true);   // la liste ne purge pas les autres (règle ② ailleurs)
+  });
+  it("plus vieux que 14 jours ou illisible : effacé, jamais rendu ; sans profil : rien", () => {
+    ablegen(ICH, "2026-11-01", ENTWURF_TAGE + 1); ls.setItem(entwurfSchluessel(ICH, "2026-11-02"), "{kaputt");
+    ablegen(ICH, "2026-11-24", 0);
+    expect(entwuerfeListe(ICH, JETZT).map((e) => e.datum)).toEqual(["2026-11-24"]);
+    expect(ls.m.has(entwurfSchluessel(ICH, "2026-11-01"))).toBe(false);
+    expect(ls.m.has(entwurfSchluessel(ICH, "2026-11-02"))).toBe(false);
+    expect(entwuerfeListe(null, JETZT)).toEqual([]);
+    expect(entwuerfeListe("  ", JETZT)).toEqual([]);
+  });
+  it("la liste ne rend que des dates : aucun texte ne sort", () => {
+    ablegen(ICH, "2026-11-24", 0, { entwurf: { eintraege: { t: { erledigt: "geheim" } } } });
+    expect(JSON.stringify(entwuerfeListe(ICH, JETZT))).not.toContain("geheim");
+  });
+  it("stockage inaccessible : une liste vide, sans lever", () => {
+    vi.stubGlobal("window", Object.defineProperty({}, "localStorage", { get() { throw new Error("SecurityError"); } }));
+    expect(entwuerfeListe(ICH, JETZT)).toEqual([]);
   });
 });

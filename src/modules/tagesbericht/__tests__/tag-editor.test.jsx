@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { TEXT_MAX } from "../konstanten.js";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 
 const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null, auth: [], frage: null }));
 // A+2 : la boîte de confirmation de la maison (lib/frage.js) — un double qui répond oui/non
@@ -199,6 +200,26 @@ describe("① rendu réel (react-dom/server)", async () => {
     for (const tag of [MO, DI, MI]) expect(mitSchwaerzen(demoBericht(), tag, false), tag).toBe(html(demoBericht(), tag));
     // un jour futur au-delà de J+90 est en lecture FORCÉE, pas en lecture voulue : aucun bouton non plus
     expect(mitSchwaerzen(demoBericht([{ ...demoBericht().tage[0], datum: WEIT }]), WEIT, false)).not.toContain("tb-schwaerzen");
+  });
+
+  it("F1 · cas 1 · clé tagesbericht:schnell AUS (module seul, clé « aus », clé sans module) : mêmes octets ; AN : jamais en lecture", () => {
+    const tage = [MO, DI, MI, GRENZE, WEIT];
+    const ohne = tage.map((t) => html(demoBericht(), t));
+    const lesen = html(lesenBericht(), MO, true);
+    try {
+      for (const k of [{ "tagesbericht:modul": "an" }, { "tagesbericht:modul": "an", "tagesbericht:schnell": "aus" }, { "tagesbericht:schnell": "an" }]) {
+        schalterLeserSetzen(() => k);
+        expect(tage.map((t) => html(demoBericht(), t)), JSON.stringify(k)).toEqual(ohne);
+        expect(html(lesenBericht(), MO, true)).toBe(lesen);
+      }
+      schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:schnell": "an" }));
+      expect(sha(html(lesenBericht(), MO, true))).toBe(EMPREINTE_LESEN);             // la GF lit le rendu d'hier
+      expect(html(demoBericht(), WEIT)).toBe(ohne[4]);                                  // au-delà de J+90 : rien de F1
+      const an = html(demoBericht(), MO);
+      expect(an).toContain('class="tb-status-puecke" role="radiogroup"');
+      expect(an).toContain("tb-schnell-leiste");
+      expect(an).not.toContain("<select");
+    } finally { schalterLeserSetzen(null); }
   });
 
   it("source : aucune couleur en dur, aucun style en ligne, aucun import de paie, textes par tt()", () => {
@@ -905,4 +926,46 @@ describe("② comportement (miniHooks)", async () => {
       expect(ls.getItem(SCHLUESSEL)).not.toBeNull();
     });
   });
+
+  // C1 (clé tagesbericht:vorrat, Wochenvorrat) — « In Geplant übernehmen » : une ligne ajoutée, comme une frappe.
+  it("C1 · geplantZusatz : la ligne s'AJOUTE au Geplant de la tâche, Erledigt intouché, part par l'envoi normal (version lue), une seule fois", async () => {
+    const onZ = vi.fn();
+    const b0 = demoBericht();
+    b0.tage[0].eintraege[0].geplant = "Alt geplant";
+    const g = { datum: MO, thema_id: T1, zeile: "LN fehlt · 3 · KW 48", id: "ln_fehlt:gesamt", n: 1 };
+    const e = <TagEditor bericht={b0} datum={MO} onGespeichert={onGespeichert} onNeuLaden={onNeuLaden} geplantZusatz={g} onZusatzUebernommen={onZ} />;
+    let b = await rendern(e, R);
+    expect(feld(b, T1, "geplant").props.value).toBe("Alt geplant\nLN fehlt · 3 · KW 48");
+    expect(feld(b, T1, "erledigt").props.value).toBe("Karten geprüft");
+    expect(onZ).toHaveBeenCalledTimes(1);
+    expect(D.schreib, "rien ne part avant la pause").not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    expect(D.schreib.mock.calls[0][0]).toMatchObject({ datum: MO, version: 3 });
+    expect(D.schreib.mock.calls[0][0].tag.eintraege.find((x) => x.thema_id === T1))
+      .toEqual({ thema_id: T1, erledigt: "Karten geprüft", geplant: "Alt geplant\nLN fehlt · 3 · KW 48", zielbezug: null });
+    b = await rendern(e, R, 2);
+    expect(feld(b, T1, "geplant").props.value, "une seule fois par geste").toBe("Alt geplant\nLN fehlt · 3 · KW 48");
+    expect(onZ).toHaveBeenCalledTimes(1);
+  });
+
+  it("C1 · refus · geplantZusatz en lecture, pour un jour futur, une tâche hors du jour ou un autre jour : rien n'est touché ni envoyé", async () => {
+    const faelle = [
+      [MO, { datum: MO, thema_id: T1, zeile: "X", id: "a", n: 1 }, true],     // lecture
+      [MI, { datum: MI, thema_id: T1, zeile: "X", id: "b", n: 1 }, false],    // futur : absence à l'avance seulement
+      [DI, { datum: DI, thema_id: T4, zeile: "X", id: "c", n: 1 }, false],    // verwaltung : pas de vertretung le mardi
+      [DI, { datum: MO, thema_id: T1, zeile: "X", id: "d", n: 1 }, false],    // un autre jour que celui affiché
+    ];
+    for (const [datum, g, nurLesen] of faelle) {
+      zuruecksetzen();
+      const onZ = vi.fn();
+      const e = <TagEditor bericht={demoBericht()} datum={datum} nurLesen={nurLesen} onGespeichert={onGespeichert} onNeuLaden={onNeuLaden} geplantZusatz={g} onZusatzUebernommen={onZ} />;
+      const b = await rendern(e, R);
+      vi.advanceTimersByTime(2000); await ruhe();
+      expect(onZ, g.id).not.toHaveBeenCalled();
+      expect(D.schreib, g.id).not.toHaveBeenCalled();
+      expect(JSON.stringify(alle(b, (n) => n.type === "textarea").map((n) => n.props.value)), g.id).not.toContain("\"X\"");
+    }
+  });
+
 });

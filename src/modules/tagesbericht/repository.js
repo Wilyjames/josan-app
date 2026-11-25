@@ -29,6 +29,9 @@
 //      la geste serveur existante dispo_nachricht_senden, avec sa cloche) ; ③ tagesbericht_erinnerung_kanal note
 //      le canal réel : "team", ou "fehlgeschlagen" (la ligne est archivée : le rappel peut repartir).
 //      Rend { id, text, kanal } ou { fehler, code } (et `id`, `kanal` quand le Team a échoué).
+//      FIX5 (C2) : le canal se tente deux fois (un second essai). Team en échec ET canal manqué deux fois : la
+//      ligne resterait « ausstehend » et bloquerait le jour → { fehler: VERMERK_NICHT…, id, kanal, vermerkFehlt }
+//      et l'écran offre « Erneut versuchen » = erinnerungVermerken({ id, kanal }) avec l'issue de l'envoi.
 //
 //  A+2 (fiche TB.2 FICHE 2) — Datenschutz (20261125100000, clés tagesbericht:modul ET tagesbericht:datenschutz ;
 //  l'une absente = 42501 « Datenschutz-Funktionen sind ausgeschaltet ») :
@@ -38,6 +41,37 @@
 //      aucun paramètre de profil n'existe, ni ici ni au serveur ;
 //    · schwaerzen({ profil, datum, thema_id, feld, version }) → Tag (version + 1) ; profil null = soi, un autre :
 //      la leitung seule (42501) ; feld "verlauf" sans thema, un texte avec thema (22023) ; 40001 tel quel.
+//
+//  G3 (Lernen, 20261125230000, clés tagesbericht:modul ET tagesbericht:lernen) — `lernenRepository` :
+//    · quellen({ von, bis }) → { berichte } (tagesbericht_team, puis tagesbericht_lesen par personne : la leitung lit
+//      tout ; les profil_id ne servent qu'au calcul pur de lernen.js et n'en sortent jamais) ;
+//    · lesen() → { darf_entscheiden, entscheide } ; annehmen({ funktion_id, schluessel, titel, gueltig_ab }) ;
+//      ablehnen({ funktion_id, schluessel, grund }) — décide qui tient le droit sonder.tagesbericht_lernen_entscheiden (GF + Administrator semés ; 42501 sinon, Teamleiter compris).
+//  D2 (étape D « fonctions vivantes », clés tagesbericht:modul ET tagesbericht:vertretung ; l'une absente = 42501
+//  « Vertretungs-Funktionen sind ausgeschaltet ») — CONTRAT D1 CONFIRMÉ (migration 20261125200000,
+//  docs/tagesbericht/VERTRAG-STUFE-A.md §D) : noms et paramètres sont écrits UNE fois, dans `vertretungRpc` ci-dessous ;
+//  la démo rend les mêmes formes et les mêmes refus, dans le même ordre. C'est le SEUL adaptateur de l'étape D
+//  (D3 n'en a pas d'autre ; vertretungQuelle.js ne garde que des projections pures).
+//  Version dépassée : D1 lève PT409 (jamais le code de sérialisation) ; fehlerAus (et la démo, par `demo`) le rendent KONFLIKT_CODE.
+//    · vertretungLesen({ von, bis })  → Vertretung (soi ; ≤ 62 jours) :
+//        { von, bis, fenster:[Fenster], zu_vertreten:[{ funktion_id, datum, rang }], kann_nicht:[{ funktion_id, datum }],
+//          vertreter:[{ funktion_id, profil_id, rang }] }   // vertreter : qui remplace MES fonctions de titulaire
+//        NON-FUITE (T3 §2.6) : jamais un statut, une `quelle`, la fenêtre ni l'identité d'un titulaire ;
+//    · vertretungsplanLesen({ von, bis }) → Vertretungsplan (leitung seule ; ≤ 62 jours) :
+//        { von, bis, funktionen:[{ id, name, position, geteilt }], tage:[{ funktion_id, datum, traeger, art, rang,
+//          werktag, konflikt }], fenster:[Fenster & { quelle }], raenge:[{ zuordnung_id, funktion_id,
+//          profil_id, rang, gueltig_ab, gueltig_bis }], kann_nicht:[{ funktion_id, datum, profil_id }] } ;
+//    · fensterSchreiben({ fenster:{ id, profil_id, von, bis, archiviert }, version }) → Fenster
+//        { id, profil_id, von, bis|null, version, archiviert, rueckwirkend } — soi (profil null) ; un autre : la
+//        leitung seule ; un compte bureau et la fenêtre d'un autre : 42501 ; sans motif ; von ≥ 2026-01-01 et
+//        ≤ heute + 400, ≤ 400 jours ; RÉTROACTIVE permise, marquée `rueckwirkend` (l'écran demande confirmation) ;
+//        rejeu identique et archiver à nouveau = la fenêtre telle quelle ; 22023 (dates, chevauchement), PT409 → KONFLIKT_CODE ;
+//    · kannNicht({ funktion_id, datum, zurueck }) → { funktion_id, datum, kann_nicht } — `p_funktion_id` est un TEXTE
+//        (code de fonction) ; le remplaçant appelé ce jour seulement (42501), de heute à heute + 90 (22023) ; sans
+//        motif ; rejeu = la même réponse ; `zurueck: true` (« Doch vertreten ») ARCHIVE l'absage, jamais un DELETE ;
+//    · rangSetzen(zuordnung, rang) / geteiltSetzen(funktion, geteilt) : une op de tagesbericht_stamm_schreiben
+//        (T3 §4 : op « zuordnung » + rang, op « funktion » + geteilt) bâtie sur la ligne du Stamm, tout le reste
+//        inchangé → { angewendet: 1 } ; 22023 « Rang schon vergeben », « Zwei Hauptverantwortliche … ».
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -68,7 +102,10 @@ export function _bancClientSetzen(c) { bancClient = c || null; }
 /** Un refus du serveur (ou une chute du réseau) → `{ fehler, code }`. */
 export function fehlerAus(error, generisch = GELESEN_NICHT) {
   if (istNetzAusfall(error)) return { fehler: OHNE_NETZ_TEXT, code: (error && error.code) || null, ohneNetz: true };
-  const code = error && error.code != null && String(error.code) !== "" ? String(error.code) : null;
+  const roh0 = error && error.code != null && String(error.code) !== "" ? String(error.code) : null;
+  // FIX6 (20261125120000) : le serveur dit « version dépassée » par PT409 (HTTP 409, jamais rejoué), plus par 40001
+  // (PostgREST 14 rejoue 40001 sans fin, cf. 20261021225500). Pour les écrans, c'est le même conflit (KONFLIKT_CODE).
+  const code = roh0 === "PT409" ? KONFLIKT_CODE : roh0;
   const roh = error && typeof error.message === "string" ? error.message.trim() : "";
   const lesbar = roh && !TECHNIK.test(roh) ? roh : "";
   if (code === KONFLIKT_CODE) return { fehler: lesbar || KONFLIKT_TEXT, code };
@@ -101,8 +138,10 @@ export function demoStoerungAntwort(art, { schreibt = false } = {}) {
   if (art === KONFLIKT_CODE && schreibt) return { fehler: KONFLIKT_TEXT, code: KONFLIKT_CODE };
   return null;
 }
-/** Démo : le magasin répond (copie), en asynchrone comme la porte réelle. */
-const demo = (fn, art = {}) => Promise.resolve().then(() => demoStoerungAntwort(demoStoerung(), art) || fn());
+/** Démo : le magasin répond (copie), en asynchrone comme la porte réelle. Un refus PT409 (version dépassée, D1)
+ *  devient KONFLIKT_CODE, comme fehlerAus le fait pour le serveur. */
+const demo = (fn, art = {}) => Promise.resolve().then(() => demoStoerungAntwort(demoStoerung(), art) || fn())
+  .then((r) => (istFehler(r) && r.code === "PT409" ? { ...r, code: KONFLIKT_CODE } : r));
 
 /** Le jour envoyé : seulement les champs du contrat ; un texte vide vaut null. */
 export function tagNutzlast(tag) {
@@ -174,17 +213,29 @@ export const tagesberichtRepository = Object.freeze({
       kanal = "fehlgeschlagen";
       teamFehler = e;
     }
-    const k = demoAn
-      ? await demo(() => demoTagesbericht().erinnerungKanal({ id: r.id, kanal }))
-      : await aufruf(ERINNERT_NICHT, (supabase) => supabase.rpc("tagesbericht_erinnerung_kanal", { p_id: r.id, p_kanal: kanal }));
+    const k = await kanalVermerken(demoAn, r.id, kanal);
     if (teamFehler) {
       const grund = teamFehler && typeof teamFehler.message === "string" && teamFehler.message.trim() ? teamFehler.message.trim() : "";
+      // FIX5 (C2) : canal manqué deux fois — la ligne reste « ausstehend » (le jour est bloqué) : le dire, et garder
+      // de quoi vermerker plus tard (« Erneut versuchen »)
+      if (istFehler(k)) return { fehler: VERMERK_NICHT + (grund ? ` (${grund})` : ""), code: null, id: r.id, kanal, vermerkFehlt: true };
       return { fehler: TEAM_NICHT + (grund ? ` (${grund})` : ""), code: null, id: r.id, kanal };
     }
     // le message est parti : un vermerk manqué n'en fait pas un échec (la ligne reste « ausstehend » et compte
     // pour le jour — personne ne rappelle deux fois) ; l'écran dit « gesendet »
     if (istFehler(k)) return { id: r.id, text: r.text, kanal, vermerkFehlt: true };
     return { id: r.id, text: r.text, kanal };
+  },
+  /** FIX5 (C2) · « Erneut versuchen » : vermerker le canal d'un rappel déjà écrit, avec l'issue de l'envoi
+   *  ("team" | "fehlgeschlagen"), un second essai compris. → { id, kanal } | { fehler, code } */
+  erinnerungVermerken({ id, kanal } = {}) {
+    return kanalVermerken(demoAktiv(), id, kanal);
+  },
+  /** C1 · la réserve de la KW en cours, de SOI (aucun paramètre ; clés tagesbericht:modul ET tagesbericht:vorrat).
+   *  → { von, bis, heute, traeger:[{funktion_id, datum, art}], signale:[{typ, funktion_id, thema_id}] } */
+  vorratLesen() {
+    if (demoAktiv()) return demo(() => demoTagesbericht().vorratLesen());
+    return aufruf(VORRAT_NICHT, (supabase) => supabase.rpc("tagesbericht_vorrat_lesen", {}));
   },
   /** A+2 · le Datenschutzhinweis : la Fassung en vigueur et celle que la personne a confirmée. → Hinweis */
   hinweisLesen() {
@@ -216,15 +267,192 @@ export const tagesberichtRepository = Object.freeze({
   },
 });
 
+// ---- G3 · Lernen (20261125230000, clés tagesbericht:modul ET tagesbericht:lernen) ----
+const LERNEN_NICHT = "Lernvorschläge konnten nicht geladen werden.";
+const ENTSCHEID_NICHT = "Nicht entschieden — bitte erneut versuchen.";
+const LERN_SCHLUESSEL = /^[0-9a-z]{1,7}$/;
+
+/** Démo : les décisions de l'onglet (aucun serveur). Mêmes règles que tagesbericht_lernen_* : une décision par
+ *  fonction et schluessel, motif 3–300, pas de montant dans le titre ; la tâche passe par l'op « thema » du magasin. */
+let demoEntscheide = [];
+/** Bancs, et sortie du mode démo : aucune décision de démo. */
+export function _demoLernenZuruecksetzen() { demoEntscheide = []; }
+const demoRefus = (fehler, code = "22023") => ({ fehler, code });
+function demoEntscheidPruefen(funktion_id, schluessel) {
+  if (!LERN_SCHLUESSEL.test(String(schluessel || ""))) return demoRefus("Vorschlag ungültig");
+  const e = demoEntscheide.find((x) => x.funktion_id === funktion_id && x.schluessel === schluessel);
+  if (e) return demoRefus(e.art === "abgelehnt" ? "Vorschlag wurde abgelehnt — er kommt nicht wieder" : "Vorschlag schon übernommen");
+  return null;
+}
+
+/** G3 · les sources d'une période (≤ 400 jours) pour le calcul des propositions (lernen.js) : le tableau d'équipe,
+ *  puis le rapport de chaque personne (tagesbericht_lesen, la leitung lit tout). → { berichte:[Bericht] } | { fehler } */
+async function lernQuellenLesen({ von, bis } = {}) {
+  const team = await tagesberichtRepository.team({ von, bis });
+  if (istFehler(team)) return team;
+  const ids = [...new Set((team && Array.isArray(team.personen) ? team.personen : []).map((p) => p && p.profil_id).filter(Boolean))];
+  const berichte = [];
+  for (const profil of ids) {
+    const b = await tagesberichtRepository.lesen({ profil, von, bis });
+    if (istFehler(b)) return b;
+    berichte.push(b);
+  }
+  return { berichte };
+}
+
+/** G3 · la porte de l'apprentissage (la leitung lit ; le droit sonder.tagesbericht_lernen_entscheiden décide ; le serveur juge). */
+export const lernenRepository = Object.freeze({
+  /** Les sources (équipe + rapports) des `von`–`bis`. → { berichte } */
+  // méthode abrégée (et non `quellen: lernQuellenLesen`) : le banc de la maison interaktion.repository-methodes ne lit
+  // que les formes `nom(…) {`, `async nom(`, `nom: (`, `nom: async (` — une référence nue y passait pour un fantôme
+  quellen({ von, bis } = {}) { return lernQuellenLesen({ von, bis }); },
+  /** Les décisions déjà prises. → { darf_entscheiden, entscheide:[{ funktion_id, schluessel, art, grund, thema_id, am, rolle }] } */
+  lesen() {
+    if (demoAktiv()) return demo(() => ({ darf_entscheiden: true, entscheide: demoEntscheide.map((e) => ({ ...e })) }));
+    return aufruf(LERNEN_NICHT, (supabase) => supabase.rpc("tagesbericht_lernen_lesen", {}));
+  },
+  /** « Als Thema übernehmen » : l'op « thema » existante, puis la décision (tout ou rien, au serveur). */
+  annehmen({ funktion_id, schluessel, titel, gueltig_ab = null } = {}) {
+    const args = { p_funktion_id: funktion_id || null, p_schluessel: schluessel || null, p_titel: titel == null ? null : String(titel), p_gueltig_ab: gueltig_ab || null };
+    if (demoAktiv()) {
+      return demo(() => {
+        const r = demoEntscheidPruefen(args.p_funktion_id, args.p_schluessel);
+        if (r) return r;
+        const t = String(args.p_titel || "").trim();
+        if (t.length < 1 || t.length > 120) return demoRefus("Titel: 1 bis 120 Zeichen");
+        if (/€|\d\s*(eur|euro)\b|\b(eur|euro)\s*\d|\d,\d{2}(?!\d)/i.test(t)) return demoRefus("Titel mit Betrag — nicht als feste Aufgabe");
+        const stamm = demoTagesbericht().stammLesen();
+        if (istFehler(stamm)) return stamm;
+        const themen = (stamm.themen || []).filter((x) => x.funktion_id === args.p_funktion_id && !x.archiviert);
+        const position = Math.min(999, themen.reduce((m, x) => Math.max(m, Number(x.position) || 0), 0) + 1);
+        const thema_id = globalThis.crypto.randomUUID();
+        const ab = args.p_gueltig_ab || new Date().toISOString().slice(0, 10);
+        const w = demoTagesbericht().stammSchreiben([{ art: "thema", id: thema_id, funktion_id: args.p_funktion_id, titel: t, position, gueltig_ab: ab }]);
+        if (istFehler(w)) return w;
+        demoEntscheide.push({ funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", grund: null, thema_id, am: new Date().toISOString(), rolle: "leitung" });
+        return { funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", thema_id, titel: t, gueltig_ab: ab, position };
+      }, { schreibt: true });
+    }
+    return aufruf(ENTSCHEID_NICHT, (supabase) => supabase.rpc("tagesbericht_lernen_annehmen", args));
+  },
+  /** « Ablehnen » : motif obligatoire (3 à 300 caractères) ; la proposition ne revient jamais. */
+  ablehnen({ funktion_id, schluessel, grund } = {}) {
+    const args = { p_funktion_id: funktion_id || null, p_schluessel: schluessel || null, p_grund: grund == null ? null : String(grund) };
+    if (demoAktiv()) {
+      return demo(() => {
+        const r = demoEntscheidPruefen(args.p_funktion_id, args.p_schluessel);
+        if (r) return r;
+        const g = String(args.p_grund || "").trim();
+        if (g.length < 3 || g.length > 300) return demoRefus("Grund ist Pflicht (3 bis 300 Zeichen)");
+        const e = { funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "abgelehnt", grund: g, thema_id: null, am: new Date().toISOString(), rolle: "leitung" };
+        demoEntscheide.push(e);
+        return { funktion_id: e.funktion_id, schluessel: e.schluessel, art: e.art, grund: g, am: e.am, rolle: e.rolle };
+      }, { schreibt: true });
+    }
+    return aufruf(ENTSCHEID_NICHT, (supabase) => supabase.rpc("tagesbericht_lernen_ablehnen", args));
+  },
+});
+
+// ---- D2 · Vertretung (contrat D1 confirmé, 20261125200000) ----
+const VERTRETUNG_NICHT = "Vertretung konnte nicht geladen werden.";
+const PLAN_NICHT = "Vertretungsplan konnte nicht geladen werden.";
+
+/** Les RPC de l'étape D (D1, 20261125200000). Le banc les compare à la migration. */
+export const VERTRETUNG_RPC = Object.freeze(["tagesbericht_fenster_schreiben", "tagesbericht_kann_nicht", "tagesbericht_vertretung_lesen", "tagesbericht_vertretungsplan"]);
+
+const datumOderNull = (v) => (v == null || String(v).trim() === "" ? null : String(v).trim().slice(0, 10));
+const zahlOderNull = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+
+/** La fenêtre envoyée : seulement les champs du contrat — AUCUN motif (un champ glissé n'est jamais transmis). */
+export function fensterNutzlast(fenster) {
+  const f = fenster && typeof fenster === "object" ? fenster : {};
+  return { id: f.id || null, profil_id: f.profil_id || null, von: datumOderNull(f.von), bis: datumOderNull(f.bis), archiviert: f.archiviert === true };
+}
+
+/** L'op du référentiel qui pose le rang d'une affectation `vertretung` : la ligne du Stamm telle quelle, + rang.
+ *  (D1 : op « zuordnung » + rang 1…20 ; rang null = sans rang ; absent = gardé) */
+export function rangOp(zuordnung, rang) {
+  const z = zuordnung && typeof zuordnung === "object" ? zuordnung : {};
+  return { art: "zuordnung", id: z.id, profil_id: z.profil_id, funktion_id: z.funktion_id, rolle: z.rolle ?? z.art,
+    gueltig_ab: z.gueltig_ab, gueltig_bis: datumOderNull(z.gueltig_bis), archiviert: z.archiviert === true, rang: zahlOderNull(rang) };
+}
+
+/** L'op du référentiel qui pose la case « geteilte Funktion » (Q6) : la ligne du Stamm telle quelle, + geteilt.
+ *  (D1 : op « funktion » + geteilt ; absent = gardé) */
+export function geteiltOp(funktion, geteilt) {
+  const f = funktion && typeof funktion === "object" ? funktion : {};
+  return { art: "funktion", id: f.id, name: f.name, position: f.position ?? 0, archiviert: f.archiviert === true, geteilt: geteilt === true };
+}
+
+/** LES ADAPTATEURS : un par RPC de D1, le seul endroit où son nom et ses paramètres sont écrits.
+ *  Les noms restent EN LITTÉRAL (relevés de la maison). */
+const vertretungRpc = Object.freeze({
+  lesen: (supabase, { von, bis }) => supabase.rpc("tagesbericht_vertretung_lesen", { p_von: von ?? null, p_bis: bis ?? null }),
+  plan: (supabase, { von, bis }) => supabase.rpc("tagesbericht_vertretungsplan", { p_von: von ?? null, p_bis: bis ?? null }),
+  fenster: (supabase, { p_fenster, p_version }) => supabase.rpc("tagesbericht_fenster_schreiben", { p_fenster, p_version }),
+  kannNicht: (supabase, { p_funktion_id, p_datum, p_zurueck }) => supabase.rpc("tagesbericht_kann_nicht", { p_funktion_id, p_datum, p_zurueck }),
+});
+
+/** D2 · la porte de l'étape D. Mêmes règles que le reste de la porte : la forme du serveur, ou `{ fehler, code }`. */
+export const vertretungRepository = Object.freeze({
+  /** Mes jours « Funktion zu vertreten », mes fenêtres, mes « Kann nicht », qui remplace mes fonctions. → Vertretung */
+  lesen({ von, bis } = {}) {
+    if (demoAktiv()) return demo(() => demoTagesbericht().vertretungLesen({ von, bis }));
+    return aufruf(VERTRETUNG_NICHT, (supabase) => vertretungRpc.lesen(supabase, { von, bis }));
+  },
+  /** Le Vertretungsplan de la leitung : porteur de chaque fonction chaque jour, fenêtres, rangs. → Vertretungsplan */
+  planLesen({ von, bis } = {}) {
+    if (demoAktiv()) return demo(() => demoTagesbericht().vertretungsplan({ von, bis }));
+    return aufruf(PLAN_NICHT, (supabase) => vertretungRpc.plan(supabase, { von, bis }));
+  },
+  /** Poser, déplacer ou archiver une fenêtre d'absence (« Ich bin abwesend » ; la leitung pour quiconque). → Fenster */
+  fensterSchreiben({ fenster, version = null } = {}) {
+    const p_fenster = fensterNutzlast(fenster);
+    const p_version = zahlOderNull(version);
+    if (demoAktiv()) return demo(() => demoTagesbericht().fensterSchreiben({ fenster: p_fenster, version: p_version }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => vertretungRpc.fenster(supabase, { p_fenster, p_version }));
+  },
+  /** « Kann nicht vertreten » : la fonction passe au rang suivant ce jour-là, sans motif ; `zurueck` (« Doch
+   *  vertreten ») retire l'absage en l'ARCHIVANT. → { funktion_id, datum, kann_nicht } */
+  kannNicht({ funktion_id, datum, zurueck = false } = {}) {
+    const args = { p_funktion_id: funktion_id == null || funktion_id === "" ? null : String(funktion_id), p_datum: datumOderNull(datum), p_zurueck: zurueck === true };
+    if (demoAktiv()) return demo(() => demoTagesbericht().kannNicht({ funktion_id: args.p_funktion_id, datum: args.p_datum, zurueck: args.p_zurueck }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => vertretungRpc.kannNicht(supabase, args));
+  },
+  /** Le rang (1, 2, 3… ; null = sans rang) d'une affectation `vertretung` du Stamm. → { angewendet: 1 } */
+  rangSetzen(zuordnung, rang) {
+    return tagesberichtRepository.stammSchreiben([rangOp(zuordnung, rang)]);
+  },
+  /** La case « geteilte Funktion » (deux titulaires en même temps, Q6). → { angewendet: 1 } */
+  geteiltSetzen(funktion, geteilt) {
+    return tagesberichtRepository.stammSchreiben([geteiltOp(funktion, geteilt)]);
+  },
+});
+
 // ---- A+2 · Datenschutz ----
 const HINWEIS_NICHT = "Datenschutzhinweis konnte nicht geladen werden.";
 const AUSKUNFT_NICHT = "Meine Daten konnten nicht geladen werden.";
 const SCHWAERZEN_NICHT = "Nicht geschwärzt — bitte erneut versuchen.";
+const VORRAT_NICHT = "Wochenvorrat konnte nicht geladen werden.";   // C1 (tagesbericht_vorrat_lesen)
 
 // ---- lot 5 · le canal Team ----
 const STAND_NICHT = "Tagesbericht-Stand konnte nicht geladen werden.";
 const ERINNERT_NICHT = "Erinnerung nicht gesendet — bitte erneut versuchen.";
 export const TEAM_NICHT = "Über Team nicht gesendet — bitte erneut versuchen.";
+/** FIX5 (C2) : Team en échec ET le canal non vermerké après deux essais — la ligne bloque encore le jour. */
+export const VERMERK_NICHT = "Über Team nicht gesendet, und der Fehlschlag ist noch nicht vermerkt — bis dahin gilt „Heute schon erinnert“. Bitte „Erneut versuchen“.";
+/** Le canal d'un rappel : deux essais (un second essai après un échec). */
+const KANAL_VERSUCHE = 2;
+async function kanalVermerken(demoAn, id, kanal) {
+  let k = null;
+  for (let i = 0; i < KANAL_VERSUCHE; i += 1) {
+    k = demoAn
+      ? await demo(() => demoTagesbericht().erinnerungKanal({ id, kanal }))
+      : await aufruf(ERINNERT_NICHT, (supabase) => supabase.rpc("tagesbericht_erinnerung_kanal", { p_id: id, p_kanal: kanal }));
+    if (!istFehler(k)) return k;
+  }
+  return k;
+}
 /** L'identifiant du message dans le Team : le même rappel envoyé deux fois = un seul message (la maison dédoublonne). */
 export const TEAM_ID_PREFIX = "tb-erinnerung-";
 /** Le lien du message : il ouvre « Mein Tagesbericht » chez la personne. */
@@ -248,3 +476,85 @@ async function teamSendenEcht({ id, absender, an, text }) {
   if (!r || !r.nachricht) throw new Error("Team hat die Nachricht nicht angenommen");
   return r;
 }
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026 ; serveur 20261125240000_tagesbericht_ziele.sql, clé
+//  tagesbericht:ziele EN PLUS de tagesbericht:modul). Mêmes formes de retour que plus haut : la donnée du
+//  serveur, ou `{ fehler, code }` (jamais une exception). En démo : demo.js, section E (demoZiele).
+//    · zieleLesen({ von, bis })                 → { heute, hindernis_arten, ziele:[Ziel], bezuege:[{ datum, thema_id, ziel_id, hindernis_art }] }
+//    · zieleSchreiben(ops)                      → { angewendet, ziele:[Ziel] }   (1 à 50 ops, tout ou rien)
+//    · messpunktSchreiben({ ziel_id, datum, wert, notiz }) → [{ datum, wert, notiz }]
+//    · zielbezugSchreiben({ datum, bezuege })   → { datum, bezuege:[…] }  (la version du jour ne change pas)
+//    · zieleJauge({ von, bis })                 → { von, bis, ziele:[{ ziel_id, funktion_id, klein, n_bezuege, letzte_hindernisse }],
+//                                                   tafel:[{ funktion_id, art, klein, n_tage, wiederkehrend }], team:{ n_bezuege, hindernis_tage } }
+//    · hindernisAuszuege({ funktion, art, von, bis }) → { klein, auszuege:[{ datum, thema_id, thema, text }] }
+//  Aucune de ces formes ne porte un profil_id, sauf un Entwicklungsziel (lu par la personne et la leitung).
+// ============================================================
+const ZIELE_NICHT = "Ziele konnten nicht geladen werden.";
+let demoZieleModul = null;
+/** Démo : le magasin E (chargé à la demande, comme la porte réelle). */
+const demoZ = (fn, art = {}) => Promise.resolve()
+  .then(async () => { if (!demoZieleModul) demoZieleModul = await import("./demo.js"); return demoStoerungAntwort(demoStoerung(), art) || fn(demoZieleModul.demoZiele()); });
+
+export const zieleRepository = Object.freeze({
+  zieleLesen({ von, bis } = {}) {
+    if (demoAktiv()) return demoZ((d) => d.zieleLesen({ von, bis }));
+    return aufruf(ZIELE_NICHT, (supabase) => supabase.rpc("tagesbericht_ziele_lesen", { p_von: von, p_bis: bis }));
+  },
+  zieleSchreiben(ops) {
+    if (!Array.isArray(ops) || ops.length === 0 || ops.length > 50) return Promise.resolve({ fehler: "Eingabe ungültig — 1 bis 50 Änderungen", code: "22023" });
+    if (demoAktiv()) return demoZ((d) => d.zieleSchreiben(ops), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_ziele_schreiben", { p_ops: ops }));
+  },
+  messpunktSchreiben({ ziel_id, datum, wert = null, notiz = null } = {}) {
+    const w = wert == null || wert === "" ? null : Number(wert);
+    if (demoAktiv()) return demoZ((d) => d.messpunktSchreiben({ ziel_id, datum, wert: w, notiz }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_messpunkt_schreiben",
+      { p_ziel_id: ziel_id, p_datum: datum, p_wert: w, p_notiz: notiz == null || String(notiz).trim() === "" ? null : String(notiz) }));
+  },
+  zielbezugSchreiben({ datum, bezuege } = {}) {
+    const liste = (Array.isArray(bezuege) ? bezuege : []).map((b) => ({
+      thema_id: b && b.thema_id != null ? b.thema_id : null,
+      ziel_id: b && b.ziel_id ? b.ziel_id : null,
+      hindernis_art: b && b.hindernis_art ? b.hindernis_art : null,
+    }));
+    if (demoAktiv()) return demoZ((d) => d.zielbezugSchreiben({ datum, bezuege: liste }), { schreibt: true });
+    return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_zielbezug_schreiben", { p_datum: datum, p_bezuege: liste }));
+  },
+  zieleJauge({ von, bis } = {}) {
+    if (demoAktiv()) return demoZ((d) => d.zieleJauge({ von, bis }));
+    return aufruf(ZIELE_NICHT, (supabase) => supabase.rpc("tagesbericht_ziele_jauge", { p_von: von, p_bis: bis }));
+  },
+  hindernisAuszuege({ funktion, art, von, bis } = {}) {
+    if (demoAktiv()) return demoZ((d) => d.hindernisAuszuege({ funktion, art, von, bis }));
+    return aufruf(ZIELE_NICHT, (supabase) => supabase.rpc("tagesbericht_hindernis_auszuege", { p_funktion: funktion, p_art: art, p_von: von, p_bis: bis }));
+  },
+});
+
+// ============================================================
+//  SECTION A+3 · DSGVO DES ÉTAPES (20261125310000, clé tagesbericht:datenschutz ET la clé de l'étape :
+//  tagesbericht:dialog pour B, tagesbericht:ziele pour E ; aucune clé neuve). Mêmes formes de retour que plus haut.
+//    · stufenSchwaerzen({ objekt, id, feld, version }) → { objekt, id, feld, geschwaerzt: true, durch, version }
+//      objekt "rueckmeldung" (feld "text"), "weitergabe" ("notiz"), "ziel" ("titel" | "beschreibung" | "warum" |
+//      "stand_notiz"), "schritt" ("titel"), "messpunkt" ("notiz") ; `version` = celle rendue par l'Auskunft
+//      (tagesbericht_auskunft : sections dialog / ziele). Refus : 42501 (droit, clé), 22023 (rien à schwärzen,
+//      objet ou champ inconnu), PT409 → KONFLIKT_CODE (version dépassée : relire l'Auskunft).
+//  L'Auskunft (auskunft({ jahr }) plus haut) rend en plus, sous la clé de chaque étape : `dialog`, `ziele`,
+//  `vertretung` (sommaire) et `zielbezuege` (une année). En démo : aucune étape n'est servie — refus 42501.
+// ============================================================
+const STUFEN_SCHWAERZEN_NICHT = "Nicht geschwärzt — bitte erneut versuchen.";
+export const STUFEN_SCHWAERZEN_FELDER = Object.freeze({
+  rueckmeldung: Object.freeze(["text"]), weitergabe: Object.freeze(["notiz"]),
+  ziel: Object.freeze(["titel", "beschreibung", "warum", "stand_notiz"]), schritt: Object.freeze(["titel"]), messpunkt: Object.freeze(["notiz"]),
+});
+
+export const dsgvoStufenRepository = Object.freeze({
+  /** A+3 · Schwärzen (Art. 17) d'un texte de B ou E. → { objekt, id, feld, geschwaerzt, durch, version } */
+  stufenSchwaerzen({ objekt, id, feld, version } = {}) {
+    const felder = STUFEN_SCHWAERZEN_FELDER[objekt];
+    if (!felder || !felder.includes(feld) || !id) return Promise.resolve({ fehler: "Schwärzen: Objekt oder Feld ungültig", code: "22023" });
+    if (demoAktiv()) return demo(() => ({ fehler: "In der Demo nicht verfügbar", code: "42501" }), { schreibt: true });
+    return aufruf(STUFEN_SCHWAERZEN_NICHT, (supabase) => supabase.rpc("tagesbericht_stufen_schwaerzen",
+      { p_objekt: objekt, p_id: id, p_feld: feld, p_version: version == null ? null : Number(version) }));
+  },
+});

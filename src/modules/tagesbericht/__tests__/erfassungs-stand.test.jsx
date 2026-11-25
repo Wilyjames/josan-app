@@ -34,11 +34,11 @@ vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () =>
 
 import { tagKurz, erinnerungText, zeitraumFuer, standListe, offenText, nameVon, STAND_ZEITRAEUME } from "../erinnerung.js";
 import { demoSpeicherErstellen, DEMO_PROFILE, DEMO_ICH, _demoZuruecksetzen } from "../demo.js";
-import { tagesberichtRepository as repo, _bancClientSetzen, _bancTeamSetzen, TEAM_ID_PREFIX, TEAM_BEZUG, TEAM_NICHT, istFehler } from "../repository.js";
+import { tagesberichtRepository as repo, _bancClientSetzen, _bancTeamSetzen, TEAM_ID_PREFIX, TEAM_BEZUG, TEAM_NICHT, VERMERK_NICHT, istFehler } from "../repository.js";
 import { sollTage, tagErfasst } from "../logic.js";
 import { nachrichtBauen } from "../../dispoteam/logic.js";
 import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
-import ErfassungsStand, { ErfassungsStandAnsicht, sperrGrund, erinnerungSenden, namenAusKonten, GRUND_HEUTE, GRUND_SELBST, GESENDET } from "../components/ErfassungsStand.jsx";
+import ErfassungsStand, { ErfassungsStandAnsicht, sperrGrund, erinnerungSenden, vermerkNachtragen, namenAusKonten, GRUND_HEUTE, GRUND_SELBST, GESENDET } from "../components/ErfassungsStand.jsx";
 
 const MIG = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261124230000_tagesbericht_erinnerung.sql"), "utf8");
 const HEUTE = "2026-11-24";   // mardi
@@ -289,6 +289,74 @@ describe("③ la porte : standLesen, erinnern (serveur → Team au nom de l'exp�
     expect(istFehler(r)).toBe(false);
   });
 
+  // C2 (FIX5) : le serveur derrière la porte est le magasin de démo (mêmes règles que la migration) ; le canal tombe
+  // `pannes` fois avant de répondre. Une ligne « ausstehend » restée là bloquerait le jour (« Heute schon erinnert »).
+  const magasin = (pannes) => {
+    const st = demoSpeicherErstellen({ heute: HEUTE });
+    let rest = pannes;
+    const antwort = (r) => (istFehler(r) ? { data: null, error: { code: r.code, message: r.fehler } } : { data: r, error: null });
+    Z.rpc = async (name, args) => {
+      aufrufe.push([name, args]);
+      if (name === "tagesbericht_erinnern") return antwort(st.erinnern({ profil: args.p_profil, tage: args.p_tage }));
+      if (name === "tagesbericht_erinnerung_kanal") {
+        if (rest > 0) { rest -= 1; return { data: null, error: { code: "08006", message: "connection lost" } }; }
+        return antwort(st.erinnerungKanal({ id: args.p_id, kanal: args.p_kanal }));
+      }
+      throw new Error("inattendu : " + name);
+    };
+    const david = st.standLesen({ von: "2026-10-25", bis: HEUTE }).personen.find((p) => p.profil_id === DEMO_PROFILE.david);
+    return { st, david, zeile: () => st._stand().erinnerungen.filter((x) => x.an_profil === DEMO_PROFILE.david && x.tag === HEUTE) };
+  };
+  const teamKo = () => { Z.senden = vi.fn(async () => { throw new Error("Netzwerkfehler"); }); };
+
+  it("C2 (FIX5) : Team KO, canal KO puis OK au second essai → la ligne est archivée « fehlgeschlagen », rien ne reste « ausstehend », le jour n'est pas bloqué", async () => {
+    const { st, david, zeile } = magasin(1);
+    teamKo();
+    const r = await repo.erinnern({ profil: david.profil_id, email: david.email, tage: david.offen, absender: ICH });
+    expect(r).toEqual({ fehler: TEAM_NICHT + " (Netzwerkfehler)", code: null, id: r.id, kanal: "fehlgeschlagen" });
+    expect(r.vermerkFehlt).toBeUndefined();
+    expect(aufrufe.map((a) => a[0])).toEqual(["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_erinnerung_kanal"]);
+    expect(aufrufe.slice(1).map((a) => a[1])).toEqual([{ p_id: r.id, p_kanal: "fehlgeschlagen" }, { p_id: r.id, p_kanal: "fehlgeschlagen" }]);
+    expect(zeile().map((x) => x.kanal)).toEqual(["fehlgeschlagen"]);
+    expect(zeile().filter((x) => x.kanal === "ausstehend")).toEqual([]);
+    expect(st.standLesen({ von: "2026-10-25", bis: HEUTE }).personen.find((p) => p.profil_id === DEMO_PROFILE.david).heute_erinnert).toBe(false);
+    // le rappel peut repartir le jour même
+    expect(istFehler(st.erinnern({ profil: DEMO_PROFILE.david, tage: david.offen }))).toBe(false);
+  });
+
+  it("C2 (FIX5) : Team KO, canal KO deux fois → un message clair et « Erneut versuchen » ; le nouvel essai vermerke l'issue de l'envoi (fehlgeschlagen) et débloque le jour", async () => {
+    const { st, david, zeile } = magasin(2);
+    teamKo();
+    const r = await repo.erinnern({ profil: david.profil_id, email: david.email, tage: david.offen, absender: ICH });
+    expect(r).toEqual({ fehler: VERMERK_NICHT + " (Netzwerkfehler)", code: null, id: r.id, kanal: "fehlgeschlagen", vermerkFehlt: true });
+    expect(istFehler(r)).toBe(true);
+    expect(aufrufe.map((a) => a[0])).toEqual(["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_erinnerung_kanal"]);
+    expect(zeile().map((x) => x.kanal), "la ligne reste « ausstehend » : le jour est bloqué").toEqual(["ausstehend"]);
+    // l'écran : le message et le bouton
+    const m = await erinnerungSenden({ zeile: { profil_id: david.profil_id, email: david.email, offen: david.offen }, erinnern: async () => r, absender: ICH });
+    expect(m).toEqual({ profil_id: david.profil_id, fehler: true, text: r.fehler, nachtragen: { id: r.id, kanal: "fehlgeschlagen" } });
+    // « Erneut versuchen » : le canal, avec l'issue de l'envoi
+    aufrufe = [];
+    const k = await repo.erinnerungVermerken(m.nachtragen);
+    expect(k).toEqual({ id: r.id, kanal: "fehlgeschlagen" });
+    expect(aufrufe).toEqual([["tagesbericht_erinnerung_kanal", { p_id: r.id, p_kanal: "fehlgeschlagen" }]]);
+    expect(zeile().map((x) => x.kanal)).toEqual(["fehlgeschlagen"]);
+    expect(st.standLesen({ von: "2026-10-25", bis: HEUTE }).personen.find((p) => p.profil_id === DEMO_PROFILE.david).heute_erinnert).toBe(false);
+    expect(await vermerkNachtragen({ meldung: m, vermerken: async () => k })).toEqual({ profil_id: david.profil_id, fehler: true, text: TEAM_NICHT });
+    // un nouvel essai qui échoue encore : le message et le bouton restent
+    const nochmal = await vermerkNachtragen({ meldung: m, vermerken: async () => ({ fehler: "Erinnerung nicht gesendet — bitte erneut versuchen.", code: null }) });
+    expect(nochmal).toEqual(m);
+    for (const t of [VERMERK_NICHT]) expect(t).toMatch(/Erneut versuchen/);
+  });
+
+  it("C2 (FIX5) : le Team a pris le message, le canal tombe une fois → second essai, « team » vermerké", async () => {
+    const { david, zeile } = magasin(1);
+    Z.senden = vi.fn(async (e) => ({ nachricht: nachrichtBauen(e) }));
+    const r = await repo.erinnern({ profil: david.profil_id, email: david.email, tage: david.offen, absender: ICH });
+    expect(r).toEqual({ id: r.id, text: erinnerungText(david.offen), kanal: "team" });
+    expect(zeile().map((x) => x.kanal)).toEqual(["team"]);
+  });
+
   it("sans id d'expéditeur : le compte de la session (kontoAktuell)", async () => {
     serveur();
     Z.senden = vi.fn(async (e) => ({ nachricht: nachrichtBauen(e) }));
@@ -353,10 +421,21 @@ describe("④ l'écran « Tagesbericht · Stand »", () => {
     expect(html).toContain('<time dateTime="2026-11-19">Do 19.11.</time>');
     expect(html).toContain("Dora Dietz");
     expect(html).toContain("Zuletzt erfasst: Fr 20.11.2026");
-    expect(html).toContain("Zuletzt erinnert: 24.11.2026, 09:15");
+    expect(html).toContain("Zuletzt erinnert: Di 24.11.2026");
     expect(html).toContain("Zuletzt erinnert: noch nie");
     expect(html).toMatch(/class="tb-stand-person tb-stand-person--ok"[^>]*data-profil="p-carl"/);
     expect(html).toContain("23.11.2026 – 24.11.2026 · offen zählt bis gestern");
+  });
+
+  it("C1 (FIX5) : « Zuletzt erinnert » = le jour de Berlin seul (comme « Zuletzt erfasst ») — aucune heure nulle part dans le DOM du Stand", () => {
+    // 23:30 UTC le 24 = le 25 à Berlin : c'est le jour de Berlin qui s'affiche, jamais l'heure
+    const spaet = { ...STAND, personen: STAND.personen.map((p) => (p.profil_id === "p-bert" ? { ...p, letzte_erinnerung: "2026-11-24T23:30:00.000Z" } : p)) };
+    expect(renderToStaticMarkup(ansicht({ stand: spaet }))).toContain("Zuletzt erinnert: Mi 25.11.2026");
+    const meldung = { profil_id: "p-dora", fehler: true, text: "x", nachtragen: { id: "e1", kanal: "fehlgeschlagen" } };
+    for (const props of [{}, { stand: spaet }, { vorschau: "p-dora" }, { meldung }, { laedt: true }, { bandAn: true }]) {
+      const html = renderToStaticMarkup(ansicht(props));
+      expect(html, JSON.stringify(props)).not.toMatch(/\d{1,2}:\d{2}/);
+    }
   });
 
   it("« Erinnern » : un tb-knopf (44 px), grisé avec sa raison quand rappelé aujourd'hui ou soi-même", () => {
@@ -404,6 +483,24 @@ describe("④ l'écran « Tagesbericht · Stand »", () => {
     const html = renderToStaticMarkup(ansicht({ meldung: nein }));
     expect(html).toContain('<p class="tb-stand-meldung tb-fehler" role="alert">Heute schon erinnert</p>');
     expect(renderToStaticMarkup(ansicht({ meldung: ok }))).toContain('class="tb-stand-meldung tb-gespeichert" role="status"');
+  });
+
+  it("C2 (FIX5) : le vermerk manqué — le message (role alert) et « Erneut versuchen » (tb-knopf, 44 px) sous la bonne personne ; le clic rend la meldung", () => {
+    const meldung = { profil_id: "p-dora", fehler: true, text: VERMERK_NICHT, nachtragen: { id: "e1", kanal: "fehlgeschlagen" } };
+    const onNachtragen = vi.fn();
+    const el = ansicht({ meldung, onNachtragen });
+    const html = renderToStaticMarkup(el);
+    expect(html).toContain(`<p class="tb-stand-meldung tb-fehler" role="alert">${VERMERK_NICHT}</p>`);
+    const k = finde(el, (e) => e.type === "button" && e.props["data-aktion"] === "vermerk-erneut");
+    expect(k).toHaveLength(1);
+    expect(k[0].props.className).toBe("tb-knopf");
+    expect(text(k[0])).toBe("Erneut versuchen");
+    k[0].props.onClick();
+    expect(onNachtragen).toHaveBeenCalledWith(meldung);
+    expect(finde(ansicht({ meldung, laeuft: true }), (e) => e.type === "button" && e.props["data-aktion"] === "vermerk-erneut")[0].props.disabled).toBe(true);
+    // sans vermerk manqué : pas de bouton
+    expect(html.match(/data-aktion="vermerk-erneut"/g)).toHaveLength(1);
+    expect(renderToStaticMarkup(ansicht({ meldung: { profil_id: "p-dora", fehler: true, text: TEAM_NICHT } }))).not.toContain("vermerk-erneut");
   });
 
   it("le filtre de période : trois boutons tb-knopf, l'actif tb-knopf-prim et aria-pressed ; le clic change la période", () => {
@@ -497,7 +594,8 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     expect(A12.E25.nachher).toContain('"tagesberichte_team", "tagesbericht_stand"]');
   });
   // A10e (25.11.2026) : deux états admis seulement (aide _patchStand.js) — « offen » : les « avant » d'A10 à leurs
-  // lignes ; « gesetzt » (jeton 38c00245e8) : les « après » d'A12, et le fichier vivant = base d'hier + A10 + A12.
+  // lignes ; « gesetzt » (jeton 38c00245e8) : les « après » d'A12, et le fichier vivant = base d'hier + A10 + A12
+  // + AERSATZ (A-ersatz, App.jsx l.6126 seule ; enteteModell.js n'en a aucune ligne).
   it("App.jsx et enteteModell.js : rien de posé, ou A10 PUIS A12 posés mot pour mot — jamais un état entre deux", () => {
     const S = patchStand();
     expect(S.fehler, `état « ${S.zustand} »`).toEqual([]);
@@ -510,9 +608,13 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     expect(em.liveZeilen[24], `enteteModell.js:25 : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? A12.E25.nachher : A10.E25.vorher);
     // la ligne 4041 d'A10 ne change pas avec A12 : posé, c'est l'« après » d'A10
     expect(app.liveZeilen[4040]).toBe(S.zustand === "gesetzt" ? A10.A4041.nachher : A10.A4041.vorher);
+    // la ligne 6126 (A-ersatz) : ni A10 ni A12 ne la touchent ; posé, c'est l'« après » d'AERSATZ
+    expect(app.basisZeilen[6125]).toBe(S.AERSATZ[0].vorher);
+    expect(app.liveZeilen[6125], `6126 : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? S.AERSATZ[0].nachher : S.AERSATZ[0].vorher);
     if (S.zustand === "gesetzt") {
       const hin = (zeilen, plan) => zeilen.map((z, i) => { for (const b of plan) if (b.n === i + 1 && z === b.vorher) z = b.nachher; return z; });
-      expect(hin(hin(app.basisZeilen, app.a10), app.a12).join("\n") === app.live, "App.jsx = base + A10 + A12").toBe(true);
+      expect(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ").toBe(true);
+      expect(em.aersatz).toEqual([]);
       expect(hin(hin(em.basisZeilen, em.a10), em.a12).join("\n") === em.live, "enteteModell.js = base + A10 + A12").toBe(true);
     }
   });

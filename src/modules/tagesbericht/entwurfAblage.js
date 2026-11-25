@@ -89,6 +89,24 @@ export function entwuerfeAufraeumen({ profil = null, jetzt = Date.now() } = {}) 
   return n;
 }
 
+/** F1 (fiche TB.2 FICHE 3, règle 8) : les brouillons NON ENVOYÉS de `profil` sur cet appareil, `[{ datum, am }]` triés
+ *  par date — jamais ceux d'un autre profil ; sans profil : aucun. Plus vieux que 14 jours ou illisible : effacé, jamais
+ *  rendu (comme entwurfLesen). Ne lit que les clés : aucun texte ne sort d'ici. */
+export function entwuerfeListe(profil, jetzt = Date.now()) {
+  const p = profil == null ? "" : String(profil).trim();
+  const a = ablage();
+  if (!p || !a) return [];
+  const raus = [];
+  for (const k of entwurfSchluesselAlle(a)) {
+    if (profilVon(k) !== p) continue;
+    const datum = k.slice(ENTWURF_PRAEFIX.length + p.length + 1);
+    const r = roh(a, k);
+    if (r === undefined || abgelaufen(r, jetzt)) { entfernen(a, k); continue; }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(datum)) raus.push({ datum, am: r.am });
+  }
+  return raus.sort((x, y) => (x.datum < y.datum ? -1 : x.datum > y.datum ? 1 : 0));
+}
+
 /** ① : efface TOUS les brouillons du Tagesbericht (et rien d'autre). Appelée par AuthGate au seul
  *  départ VOULU (signOut) ; jamais sur un SIGNED_OUT quelconque. */
 export function alleEntwuerfeLoeschen() {

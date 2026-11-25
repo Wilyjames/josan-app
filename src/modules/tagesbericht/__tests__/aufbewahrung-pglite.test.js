@@ -34,6 +34,8 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql"];
 const DATENSCHUTZ = "20261125100000_tagesbericht_datenschutz.sql";
 const LOESCHEN = "tagesbericht:aufbewahrung_loeschen";
+// l'étape D (20261125200000) suit le lot 1 : hors du monde (elle lit les tables du lot 1)
+const VERTRETUNG = "20261125200000_tagesbericht_vertretung.sql";
 const F = "tagesbericht_aufbewahrung_purgen(date,boolean)";
 const LISTE = ["tagesbericht_eintraege", "tagesbericht_tage", "tagesbericht_erinnerungen"];
 const REFERENZ = ["tagesbericht_funktionen", "tagesbericht_themen", "tagesbericht_zuordnungen", "tagesbericht_personen",
@@ -89,7 +91,8 @@ const erinnerung = (an, tagDatum, extra = {}) => q(`insert into public.tagesberi
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG] });
+  // D (20261125200000), C (20261125210000), B (20261125220000), G3 (20261125230000) E (20261125240000) et A+3 (20261125310000) lisent les tables du lot 1 : hors du monde (rejouée après la base, elle n'est pas l'objet de ce banc)
+  db = await weltAufbauen({ ohne: [...DAVOR, DATENSCHUTZ, MIG, "20261125120000_tagesbericht_kein_40001.sql", VERTRETUNG, "20261125230000_tagesbericht_lernen.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql"] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -177,6 +180,28 @@ describe("Tagesbericht · A+1b · Aufbewahrung (purge Q5)", () => {
     // le protocole : des nombres seulement (aucun texte, aucun uuid, aucune date de rapport)
     const json = JSON.stringify(await q("select zahlen from public.tagesbericht_loeschprotokoll"));
     expect(json).not.toMatch(/Bea|Carl|0000-4000|2026-|2029-|buero/);
+  });
+
+  it("ⓑbis « Nie löschen » (FIX5, M8 point 4) : service_role lit et ajoute au protocole, mais ni UPDATE, ni DELETE, ni TRUNCATE → 42501, les lignes restent", async () => {
+    const vorher = await q("select * from public.tagesbericht_loeschprotokoll order by am, id");
+    expect(vorher.length, "le protocole a des lignes (ⓑ)").toBeGreaterThan(0);
+    for (const sql of [
+      "update public.tagesbericht_loeschprotokoll set ausgefuehrt = true",
+      "update public.tagesbericht_loeschprotokoll set zahlen = '{}'::jsonb where id = (select min(id::text)::uuid from public.tagesbericht_loeschprotokoll)",
+      "delete from public.tagesbericht_loeschprotokoll",
+      "truncate public.tagesbericht_loeschprotokoll",
+    ]) expect(await code(als("dienst", () => q(sql))), sql).toBe("42501");
+    expect(await q("select * from public.tagesbericht_loeschprotokoll order by am, id"), "rien n'a bougé").toEqual(vorher);
+    expect(await eins(`select has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'select') sel,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'insert') ins,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'update') upd,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'delete') del,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'truncate') trunc,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'references') ref,
+        has_table_privilege('service_role', 'public.tagesbericht_loeschprotokoll', 'trigger') trg`))
+      .toEqual({ sel: true, ins: true, upd: false, del: false, trunc: false, ref: false, trg: false });
+    // la lecture directe du service_role marche (les autres : 42501, ⓐ)
+    expect((await als("dienst", () => q("select count(*)::int n from public.tagesbericht_loeschprotokoll")))[0].n).toBe(vorher.length);
   });
 
   it("ⓒ refus · Stichtag futur → 22023, aucun protocole", async () => {

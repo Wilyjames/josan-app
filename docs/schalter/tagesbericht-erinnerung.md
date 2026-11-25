@@ -59,6 +59,12 @@ update public.app_config set value = value || '{"tagesbericht:erinnerung":"aus"}
 - Wirkung: sofort am Server, im Client nach höchstens 5 Minuten (der Menüpunkt verschwindet).
 - **Keine Daten werden entfernt**: die Erinnerungen bleiben (nie DELETE, `archiviert_am`); gesendete Team-Nachrichten bleiben im Team.
 
+## Risques connus
+
+- **Liegengebliebene Zeile „ausstehend“ (Server, offen).** `tagesbericht_erinnern` schreibt die Zeile mit `kanal = 'ausstehend'`; erst `tagesbericht_erinnerung_kanal` setzt `team` oder `fehlgeschlagen` (dann archiviert). Scheitert der Team-Versand UND bleibt der Vermerk aus (Netz weg, Tab geschlossen, Absturz zwischen den beiden Aufrufen), bleibt die Zeile „ausstehend“, nicht archiviert: der eindeutige Index `tagesbericht_erinnerungen_tag_uidx` und `heute_erinnert` sperren den Berliner Tag („Heute schon erinnert“), obwohl nichts gesendet wurde. Am Folgetag ist die Person wieder erinnerbar (der Index gilt je Tag).
+- **Client-seitig abgefangen (FIX5, C2):** der Kanal wird zweimal versucht; scheitert er zweimal nach einem Team-Fehler, zeigt „Tagesbericht · Stand“ eine klare Meldung und „Erneut versuchen“, das `tagesbericht_erinnerung_kanal` mit dem Ergebnis des Versands (`fehlgeschlagen`) erneut aufruft. Der Aufruf ist idempotent (gleicher Kanal = dieselbe Antwort). Bänke: `erfassungs-stand.test.jsx`, Fälle „C2 (FIX5)“.
+- **Bleibt am Server:** schließt die Person den Tab vor dem erneuten Versuch, bleibt die Zeile „ausstehend“ bis Tagesende. `20261124230000_tagesbericht_erinnerung.sql` wird dafür NICHT geändert (OUI k97p, vor der Setzung). Später, in einer eigenen Migration: eine „ausstehend“-Zeile, die älter als eine Frist ist (z. B. 15 Minuten), gilt als nicht gesendet und wird **archiviert** (`kanal = 'fehlgeschlagen'`, `archiviert_am = now()`, nie DELETE) — beim nächsten `tagesbericht_erinnern` für dieselbe Person oder durch einen Abräumer. Beobachtung bis dahin: `select count(*) from public.tagesbericht_erinnerungen where kanal = 'ausstehend' and archiviert_am is null and gesendet_am < now() - interval '15 minutes';`
+
 ## Lokal (Demo)
 
 Nur im Entwicklungsserver: `?demo=dispo&tagesbericht=an` (A10) setzt die Karte DIESES Browsers; der Patch `docs/tagesbericht/A12-APP-PATCH.md` setzt dort auch `tagesbericht:erinnerung`. Demo-Daten und ein simulierter Team-Kanal aus `src/modules/tagesbericht/demo.js`; nichts geht an einen Server.

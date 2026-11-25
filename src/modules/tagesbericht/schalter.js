@@ -25,6 +25,21 @@
 //  A+2 (fiche TB.2 FICHE 2, Datenschutz) — clé propre `tagesbericht:datenschutz`, EN PLUS de la clé du module :
 //  Datenschutzhinweis (Art. 13), « Meine Daten » (Art. 15/20), « Schwärzen » (Art. 17). Aucun droit neuf, aucune vue
 //  neuve, aucun menu : les écrans d'hier se montrent tels quels tant que `tagesberichtDatenschutzAn()` est faux.
+//
+//  F1 (fiche TB.2 FICHE 3, saisie éclair) — clé propre `tagesbericht:schnell`, EN PLUS de la clé du module, client
+//  seul (aucun serveur, aucune migration, aucun droit, aucune vue, aucun menu) : tant que `tagesberichtSchnellAn()`
+//  est faux, TagEditor, ThemaKarte et « Mein Tagesbericht » rendent les octets d'hier.
+//
+//  G3 (Lernen, concept v7 §4 G, axe T6) — clé propre `tagesbericht:lernen`, EN PLUS de la clé du module : l'onglet
+//  « Vorschläge » de « Tagesberichte · Team » (la leitung lit ; décide qui tient le droit sonder.tagesbericht_lernen_
+//  entscheiden — semé GF + Administrator —, jugé par le SERVEUR seul : le client suit `darf_entscheiden`). Aucune vue
+//  neuve, aucun menu, aucune cloche : clé absente = l'écran d'hier, les mêmes onglets (et l'écran des droits d'hier :
+//  le droit n'entre au catalogue du code que sous la clé, SONDERRECHTE_HINTER_SCHALTER).
+//  D2 (étape D « fonctions vivantes », concept v7 §4 D, axe T3) — clé propre `tagesbericht:vertretung`, EN PLUS de
+//  la clé du module : fenêtre d'absence, rangs des remplaçants, « Kann nicht vertreten », Vertretungsplan. Aucun
+//  droit neuf, aucune vue neuve, aucun menu : tant que `tagesberichtVertretungAn()` est faux, rien ne change (aucune
+//  requête D, les écrans d'hier tels quels, l'instantané de repeinte d'hier). Allumée, les écrans D3 se montrent
+//  dans les vues existantes, et l'instantané (`tagesberichtSchalterStand`) change pour que la coque repeigne.
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -64,6 +79,48 @@ export const DATENSCHUTZ_SCHALTER = "tagesbericht:datenschutz";
  *  (`tagesbericht:modul` ET `tagesbericht:datenschutz`) ; sans carte, carte illisible ou lecteur en panne : faux. */
 export function tagesberichtDatenschutzAn() {
   try { return tagesberichtAn() && schalterAn(DATENSCHUTZ_SCHALTER) === true; } catch { return false; }
+}
+
+/** F1 : la clé propre de la saisie éclair (fiche docs/schalter/tagesbericht-schnell.md). */
+export const SCHNELL_SCHALTER = "tagesbericht:schnell";
+
+/** F1 : la saisie éclair est-elle allumée ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:schnell`) ;
+ *  sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtSchnellAn() {
+  try { return tagesberichtAn() && schalterAn(SCHNELL_SCHALTER) === true; } catch { return false; }
+}
+
+/** G3 (Lernen, concept v7 §4 G) : la clé propre `tagesbericht:lernen` (fiche docs/schalter/tagesbericht-lernen.md). */
+export const LERNEN_SCHALTER = "tagesbericht:lernen";
+/** G3 : le droit de décider des propositions (20261125230000 ; standard master + chefin). Jugé par le serveur seul
+ *  (tagesbericht_lernen_konto, hat_recht_fuer) ; le client ne le lit pas, il suit `darf_entscheiden`. */
+export const LERNEN_RECHT = "sonder.tagesbericht_lernen_entscheiden";
+
+/** G3 : l'onglet « Vorschläge » de « Tagesberichte · Team » (propositions de tâches fixes, GF seule pour décider)
+ *  est-il allumé ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:lernen`) ; sans carte, carte
+ *  illisible ou lecteur en panne : faux. Aucune vue neuve, aucun menu, aucun droit : l'écran d'hier sinon. */
+export function tagesberichtLernenAn() {
+  try { return tagesberichtAn() && schalterAn(LERNEN_SCHALTER) === true; } catch { return false; }
+}
+
+/** D2 : la clé propre de l'étape D (fiche docs/schalter/tagesbericht-vertretung.md, posée avec D1). */
+export const VERTRETUNG_SCHALTER = "tagesbericht:vertretung";
+
+/** D2 : fenêtre d'absence, rangs, « Kann nicht vertreten » et Vertretungsplan sont-ils allumés ? Il faut les DEUX clés
+ *  (`tagesbericht:modul` ET `tagesbericht:vertretung`) ; sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtVertretungAn() {
+  try { return tagesberichtAn() && schalterAn(VERTRETUNG_SCHALTER) === true; } catch { return false; }
+}
+
+/** C1 (Stufe C, Wochenvorrat, concept v7 §4 « C ») : la clé propre `tagesbericht:vorrat` (fiche
+ *  docs/schalter/tagesbericht-vorrat.md). Aucune vue, aucun menu, aucun droit : seulement le bloc « Wochenvorrat »
+ *  de l'onglet KW de « Mein Tagesbericht ». */
+export const VORRAT_SCHALTER = "tagesbericht:vorrat";
+
+/** C1 : le Wochenvorrat est-il allumé ? Il faut les DEUX clés (`tagesbericht:modul` ET `tagesbericht:vorrat`) ;
+ *  sans carte, carte illisible ou lecteur en panne : faux — « Mein Tagesbericht » d'hier, au bit près. */
+export function tagesberichtVorratAn() {
+  try { return tagesberichtAn() && schalterAn(VORRAT_SCHALTER) === true; } catch { return false; }
 }
 
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */
@@ -137,12 +194,19 @@ export function tagesberichtKartenAnkunft(melden) {
   return () => { lebt = false; };
 }
 
-/** L'instantané des DEUX clés du module, pour la repeinte : 0 = module AUS, 1 = module seul, 2 = module ET
- *  tagesbericht:erinnerung (lot 5). Un nombre : useSyncExternalStore le compare par valeur ; il change quand
- *  SEULE la clé propre bascule, et la coque repeint (l'entrée « Tagesbericht · Stand » paraît ou part). */
+/** L'instantané des clés du module, pour la repeinte : 0 = module AUS, 1 = module seul, 2 = module ET
+ *  tagesbericht:erinnerung (lot 5) ; D (intégration) : + 2 quand tagesbericht:vertretung est aussi allumée (3, 4).
+ *  Un nombre : useSyncExternalStore le compare par valeur ; il change quand SEULE une clé propre bascule, et la coque
+ *  repeint (l'entrée « Tagesbericht · Stand » paraît ou part ; l'onglet « Vertretung » et « Meine Vertretung »
+ *  paraissent ou partent). Clé vertretung AUS : 0, 1, 2 comme hier. */
 export function tagesberichtSchalterStand() {
   if (!tagesberichtAn()) return 0;
-  return tagesberichtErinnerungAn() ? 2 : 1;
+  // k97p n° 12 (TB.2) : les clés des étapes B, E et D3 repeignent aussi la coque ; elles ajoutent des bits AU-DESSUS
+  // de 2, donc toutes absentes = les valeurs d'hier (1 ou 2), au chiffre près. Fonctions déclarées plus bas (hoistées).
+  // Bits : 4 dialog, 8 ziele, 16 vertretung (intégration D : l'onglet « Vertretung » repeint quand SEULE sa clé bascule).
+  const etapen = (an, bit) => { try { return an() === true ? bit : 0; } catch { return 0; } };
+  return (tagesberichtErinnerungAn() ? 2 : 1)
+    + etapen(() => tagesberichtDialogAn(), 4) + etapen(() => tagesberichtZieleAn(), 8) + etapen(() => tagesberichtVertretungAn(), 16);
 }
 
 /** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte
@@ -151,4 +215,26 @@ export function tagesberichtSchalterStand() {
  *  clé du module AUS : false, et rien ne se repeint tant qu'elle le reste. */
 export function useTagesberichtSchalter() {
   return useSyncExternalStore(tagesberichtKartenAnkunft, tagesberichtSchalterStand, tagesberichtSchalterStand) !== 0;
+}
+
+// ---- B · Dialog (étape B, 20261125220000) ----
+//  La clé PROPRE `tagesbericht:dialog`, lue EN PLUS de `tagesbericht:modul`. Aucune vue neuve, aucun menu neuf :
+//  les écrans du dialogue se montent DANS « Mein Tagesbericht » et « Tagesberichte · Team ». AUS (l'une ou l'autre
+//  absente) : rien n'est monté, les deux écrans d'hier au bit près.
+export const DIALOG_SCHALTER_KEY = "tagesbericht:dialog";
+/** Le dialogue est-il allumé ? (module ET clé propre ; sans carte : éteint) */
+export function tagesberichtDialogAn() {
+  try { return tagesberichtAn() && schalterAn(DIALOG_SCHALTER_KEY) === true; } catch { return false; }
+}
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026) — clé PROPRE `tagesbericht:ziele`, effective seulement avec
+//  `tagesbericht:modul`. Absente (ou autre valeur que "an") : Mein Tagesbericht, la carte de tâche, le
+//  Status-Spiegel et Tagesberichte Team d'hier, LES MÊMES objets. Le serveur juge de toute façon (42501).
+// ============================================================
+export { ZIELE_SCHALTER } from "./ziele.js";
+
+/** E : la clé des Ziele est-elle allumée (avec le module) ? Sans carte : éteint. */
+export function tagesberichtZieleAn() {
+  try { return tagesberichtAn() && schalterAn("tagesbericht:ziele") === true; } catch { return false; }
 }

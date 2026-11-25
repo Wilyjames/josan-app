@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen)
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
@@ -87,7 +87,7 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 //  fois. Le hint le dit à celui qui saisit, plutôt que de corriger sa date en
 //  silence.
 // ============================================================
-function BerichtBox({ drole, toast, akteur = "" }) {
+const KEIN_ERSATZ = Object.freeze({ ersatz: false, onGoto: null }); export const BerichtErsatzKontext = createContext(KEIN_ERSATZ); async function inKraftLesen(heute) { const [{ tagesberichtRepository, istFehler }, { inZuordnung }] = await Promise.all([import("../../tagesbericht/repository.js"), import("../../tagesbericht/logic.js")]); const b = await tagesberichtRepository.lesen({ profil: null, von: heute, bis: heute }); return !!b && !istFehler(b) && inZuordnung(heute, b.zuordnungen); } export const ersatzSchluessel = (heute) => ["tagesbericht", "bericht", "ich", heute || "", heute || "", "ersatz"]; export function useBerichtErsatz(haupt, onGoto) { const kandidat = haupt === true && tagesberichtAn(); const heute = isoDay(new Date()); const q = useQuery({ queryKey: ersatzSchluessel(heute), queryFn: () => inKraftLesen(heute), enabled: kandidat, retry: false }, queryClient); const ersatz = kandidat && q.data === true; const ziel = kandidat && typeof onGoto === "function" ? onGoto : null; return useMemo(() => (ersatz || ziel ? { ersatz, onGoto: ziel } : KEIN_ERSATZ), [ersatz, ziel]); }   /* Tagesbericht A-ersatz (fiche TB.2 FICHE 1, §0 Q2) : « Mein Tagesbericht » REMPLACE la période Tag du Bericht an die Leitung pour le profil principal d un compte bureau (tagesberichtHaupt = istHauptprofil, posé par la coque), sous tagesbericht:modul = an, et seulement s il a au moins une affectation en vigueur ce jour-là (décision TB.2 n° 1 : sans affectation, ou tant que la lecture n a pas répondu, le Tag reste). Clé AUS ou profil secondaire : aucune lecture (requête éteinte), KEIN_ERSATZ ; sous la clé, SON rapport du jour (tagesbericht_lesen, soi seul), le dépôt et logic.js du module chargés à la demande — le coin todo ne les embarque pas ; la clé de cache vit sous ["tagesbericht","bericht"] : chaque écriture du module la relit. Garde d ÉCRAN, pas de sécurité : la porte accepte toujours periode tag (anciens Berichte lisibles partout) */ export function BerichtBox({ drole, toast, akteur = "", ersatz: ersatzProp = null, onGoto: gotoProp = null }) { const tbErsatz = useContext(BerichtErsatzKontext) || KEIN_ERSATZ; const ersatz = ersatzProp == null ? tbErsatz.ersatz === true : ersatzProp === true; const onGoto = gotoProp || tbErsatz.onGoto || null;   // A-ersatz : par props (banc, autre montage) ou par le contexte de TodoEcke (la ligne du montage reste mot pour mot)
   // 05.09.2026 (09 h 05) — l'auteur DIT QUI IL EST : la porte lui rend SES
   // rapports (et ceux de son Abteilung), jamais ceux des autres — c'est la
   // moitié « l'auteur voit toujours SES Berichte » de l'ordre du matin.
@@ -155,10 +155,10 @@ function BerichtBox({ drole, toast, akteur = "" }) {
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
+          onClick={() => setF({ periode: ersatz ? "woche" : "tag", datum: ersatz ? montagVon(isoDay(new Date())) : isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
       </div>
       {f && <div className="sec-b">
-        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}
+        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} perioden={ersatz && f.periode !== "tag" ? ["woche"] : BERICHT_PERIODEN} onGoto={onGoto} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}
       </div>}
       {!f && !!meine.length && <div className="sec-b">
         <div className="hint">{tt("Meine Berichte")}</div>
@@ -189,7 +189,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
  *  RENDE (react-dom/server) au lieu de lire son texte source : « le choix de
  *  la période existe » et « il n'y a pas de destinataire » sont des faits
  *  d'écran, ils se mesurent à l'écran. */
-export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
+export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, perioden = BERICHT_PERIODEN, onGoto = null }) {   // A-ersatz : `perioden` = les choix offerts (défaut : les deux, l objet d aujourd hui) ; un formulaire ouvert en tag garde ses deux choix
   const vorschau = { periode: f.periode,
     datum: f.periode === "woche" ? montagVon(f.datum) : f.datum };
   const pi = berichtPeriode(vorschau);
@@ -234,14 +234,14 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
       <div className="fp-form">
         <div>
           <span className="lbl">{tt("Zeitraum")} *</span>
-          <div className="seg2 no-print">
-            {BERICHT_PERIODEN.map((p) => (
+          {perioden.length > 1 ? <div className="seg2 no-print">
+            {perioden.map((p) => (
               <button key={p} type="button" className={f.periode === p ? "on" : ""}
                 onClick={() => waehle(p)}>
                 {p === "tag" ? "☀ " + tt("Tagesbericht") : "🗓 " + tt("Wochenbericht")}
               </button>
             ))}
-          </div>
+          </div> : <span className={"kf-chip " + (perioden[0] === "tag" ? "blau" : "grau")}>{perioden[0] === "tag" ? "☀ " + tt("Tagesbericht") : "🗓 " + tt("Wochenbericht")}</span>}{!perioden.includes("tag") && <div className="hint">{tt("Deinen Tagesbericht schreibst du jetzt in „Mein Tagesbericht“.")}{onGoto ? <>{" "}<button type="button" className="btn-ghost sm no-print" onClick={() => onGoto(TAGESBERICHT_ANSICHT)}>{tt("Zu „Mein Tagesbericht“")}</button></> : null}</div>}
         </div>
         {/* `inp` NU, et pas `inp w-zeit` : `.datum-anzeige` (styles.js l.4022)
             vit entre `left:12px` et `right:40px` avec une ellipse, et
@@ -744,7 +744,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
 // ============================================================
 //  Écran
 // ============================================================
-export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null }) {   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile
+export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null, tagesberichtHaupt = false, onGoto = null }) { const tbErsatz = useBerichtErsatz(tagesberichtHaupt, onGoto);   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile ; A-ersatz : tagesberichtHaupt / onGoto posés par la coque (docs/tagesbericht/AERSATZ-APP-PATCH.md), absents = aucun remplacement
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
   const vorschlaege = useVorschlaege({ drole, week, lnState, mitarbeiter, todos: td.alleTodos });
@@ -930,7 +930,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {/* 05.09.2026 — `kontoId` est le NOM de l'auteur au sens de la maison
           (l'adresse du compte) : il signe son rapport, et la porte lui rend
           les siens même s'il change d'Abteilung. */}
-      <BerichtKachelKontext.Provider value={{ week, lnState, mitarbeiter, data }}><BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} /></BerichtKachelKontext.Provider>
+      <BerichtKachelKontext.Provider value={{ week, lnState, mitarbeiter, data }}><BerichtErsatzKontext.Provider value={tbErsatz}><BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} /></BerichtErsatzKontext.Provider></BerichtKachelKontext.Provider>
       {/* Wortlaut #22 : TROIS zones — la JOURNÉE (heute + überfällig), les
           Aufgaben MIT FRIST (jusqu'à erledigen), puis le reste (ohne Frist). */}
       {(() => {

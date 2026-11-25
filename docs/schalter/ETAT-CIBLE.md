@@ -28,3 +28,6 @@ Le banc échoue si une migration lit une garde absente du fichier, ou si le fich
 - `read_from` `antraege:motiv_nur_entscheider` (AUS, `valeur_ein` = `an`), lue par 20261118090000 (le motif d'un Antrag reste à son auteur et à son décideur), fiche `docs/schalter/antraege-motiv-nur-entscheider.md`.
 - porte `c15` `e19_01` (AUS : `scharf = false`), posée par 20261117110000 (e19b : chat d'Abteilung, écriture à l'Abteilung ; lecture des boîtes lohn / verwaltung / chefin), fiche `docs/schalter/c15-e19-01-chat-abteilung-schreiben.md`.
 - `read_from` `komm:antraege_ansicht` : **prod = `eigene`** (lu par M6 le 17.11.2026 à 12:30Z ; bascule déjà faite, la ligne suit la prod). Staging : non lu, reste `null`.
+
+## Clés client seules (hors fichier, volontairement)
+- `read_from` `tagesbericht:schnell` (F1, fiche TB.2 FICHE 3, 25.11.2026) : lue par le **client seul** (`src/modules/tagesbericht/schalter.js`, `tagesberichtSchnellAn`, en plus de `tagesbericht:modul`) ; aucune migration ne la lit, donc **aucune ligne dans `ETAT-CIBLE.json`** (le banc t12 refuse une entrée qu'aucune migration ne lit). État voulu à la livraison : absente (= AUS). Fiche : `docs/schalter/tagesbericht-schnell.md`.

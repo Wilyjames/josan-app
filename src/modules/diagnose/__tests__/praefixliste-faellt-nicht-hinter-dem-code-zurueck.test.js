@@ -302,10 +302,9 @@ const DYNAMISCHE_STELLEN = [
   //  « tagesbericht:entwurf:<profil>:<datum> », et vaut null SANS profil (rien n'est lu ni écrit). Les
   //  `removeItem(k)` de entwuerfeAufraeumen / alleEntwuerfeLoeschen balaient des clés DÉJÀ posées
   //  (`a.key(i)`, filtrées par le même préfixe) ; aucun autre nom ne peut en sortir. Valeur : { am, wert },
-  //  14 jours au plus. ATTENTION : le préfixe « tagesbericht:entwurf: » n'est PAS (encore) dans
-  //  ERLAUBTE_PREFIXE (sammler.js) — l'écran Diagnose compterait un brouillon présent parmi les
-  //  « Schlüssel außerhalb des Schemas ». À ajouter à la liste par le porteur de sammler.js (pas ici :
-  //  ce banc ne change pas le code qu'il contrôle).
+  //  14 jours au plus. Le préfixe « tagesbericht:entwurf: » manquait à ERLAUBTE_PREFIXE (sammler.js) :
+  //  l'écran Diagnose comptait un brouillon présent parmi les « Schlüssel außerhalb des Schemas ».
+  //  Ajouté le 25.11.2026 (A-ersatz, AX) ; cas nommé plus bas (« les brouillons du Tagesbericht »).
   "modules/tagesbericht/entwurfAblage.js  k",
 ];
 
@@ -371,5 +370,20 @@ describe("Le contrôle des clés suit le code, pas une photo", () => {
     for (const k of schluessel) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
     const b = (diagnose(diagnoseDaten({ schluessel })).befunde || []).find((x) => x.pruefung === "schluessel");
     expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+  });
+
+  it("les brouillons du Tagesbericht (« tagesbericht:entwurf: ») ne sont pas « außerhalb des Schemas » (25.11, A-ersatz)", async () => {
+    // Relevé par A10e : entwurfAblage.js range ses brouillons sous ENTWURF_PRAEFIX + <profil>:<datum>
+    // (une clé calculée, hors du relevé statique) ; c'est la constante elle-même, importée, qui dit la clé.
+    const { ENTWURF_PRAEFIX, entwurfSchluessel } = await import("../../tagesbericht/entwurfAblage.js");
+    expect(ENTWURF_PRAEFIX).toBe("tagesbericht:entwurf:");
+    expect(ERLAUBTE_PREFIXE, "le préfixe des brouillons manque à la liste").toContain(ENTWURF_PRAEFIX);
+    const k = entwurfSchluessel("kraftstoff", "2026-11-25");
+    expect(k.startsWith(ENTWURF_PRAEFIX)).toBe(true);
+    const b = (diagnose(diagnoseDaten({ schluessel: [k] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+    // le préfixe seul, pas tout « tagesbericht: » : une autre clé du module reste jugée
+    const fremd = (diagnose(diagnoseDaten({ schluessel: ["tagesbericht:irgendwas"] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(fremd.schwere).toBe("warnung");
   });
 });

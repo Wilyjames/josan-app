@@ -40,26 +40,30 @@ export function monogramm(name) {
  *           monatLabel?: string, onPersonOeffnen?: (profil_id:string)=>void }} props
  */
 export default function PersonenKarten({ personen = [], monatLabel = "", onPersonOeffnen }) {
-  if (!personen.length) return <p className="tb-hinweis">{tt("Keine Personen im Zeitraum.")}</p>;
+  // Une carte ouvre un profil : une entrée sans `profil_id` n'en est pas une (ni clé, ni cible) ; la liste
+  // qui n'en garde aucune montre l'état vide de la maison.
+  const liste = (Array.isArray(personen) ? personen : []).filter((p) => p && p.profil_id != null && p.profil_id !== "");
+  if (!liste.length) return <p className="tb-hinweis">{tt("Keine Personen im Zeitraum.")}</p>;
   return (
     <div className="tb-personen">
-      {personen.map((p) => {
+      {liste.map((p) => {
         const farbe = farbeFuer(p.profil_id, p.farbe);
+        const name = p.name == null || p.name === "" ? tt("Person") : p.name;
         return (
           <button
             key={p.profil_id}
             type="button"
             className={"tb-person-karte tb-farbe-" + farbe}
             data-person={p.profil_id}
-            aria-label={tt("Tagesbericht öffnen") + ": " + p.name}
+            aria-label={tt("Tagesbericht öffnen") + ": " + name}
             onClick={() => { if (onPersonOeffnen) onPersonOeffnen(p.profil_id); }}
           >
             <span className={"tb-monogramm tb-farbe-" + farbe} aria-hidden="true">{monogramm(p.name)}</span>
-            <span className="tb-person-name">{p.name}</span>
+            <span className="tb-person-name">{name}</span>
             <span className="tb-person-quote">
-              {p.quoteText}{monatLabel ? " · " + monatLabel : ""}
+              {p.quoteText == null || p.quoteText === "" ? "—" : p.quoteText}{monatLabel ? " · " + monatLabel : ""}
             </span>
-            <span className="tb-hinweis">{tt("Zuletzt erfasst")}: {p.letzterTagText}</span>
+            <span className="tb-hinweis">{tt("Zuletzt erfasst")}: {p.letzterTagText == null || p.letzterTagText === "" ? tt("noch nie") : p.letzterTagText}</span>
             <span className="tb-hinweis">
               {p.funktionen && p.funktionen.length ? p.funktionen.join(" · ") : tt("Keine Funktion")}
             </span>

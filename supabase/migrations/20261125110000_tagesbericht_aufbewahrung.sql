@@ -26,7 +26,8 @@
 --  ① public.tagesbericht_loeschprotokoll : une ligne par appel (à blanc ou réel) — Stichtag, grenze,
 --    ausgefuehrt, et des NOMBRES seulement (vorher, faellig, geloescht, nachher par table) : jamais un
 --    texte, un statut, une date de rapport ni un uuid de personne. RLS ACTIVÉE, AUCUNE policy, tout
---    REVOKÉ (service_role seul), classe 'betrieb'.
+--    REVOKÉ (service_role seul : SELECT et INSERT, jamais UPDATE, DELETE ni TRUNCATE — « Nie löschen »),
+--    classe 'betrieb'.
 --  ② public.tagesbericht_aufbewahrung_purgen(p_stichtag date default null, p_ausfuehren boolean default false)
 --    · EXECUTE à service_role SEUL (ni authenticated, ni anon : aucune RPC du client, aucun écran) ;
 --    · À BLANC PAR DÉFAUT : sans p_ausfuehren => true, rien n'est effacé ; le retour et le protocole
@@ -86,7 +87,9 @@ comment on table public.tagesbericht_loeschprotokoll is
 
 alter table public.tagesbericht_loeschprotokoll enable row level security;
 revoke all on public.tagesbericht_loeschprotokoll from public, anon, authenticated;
-grant all on public.tagesbericht_loeschprotokoll to service_role;
+-- « Nie löschen » : service_role lit et ajoute, rien d'autre (ni UPDATE, ni DELETE, ni TRUNCATE) — FIX5 (M8, point 4)
+revoke all on public.tagesbericht_loeschprotokoll from service_role;
+grant select, insert on public.tagesbericht_loeschprotokoll to service_role;
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
   ('tagesbericht_loeschprotokoll', 'betrieb', 'Tagesbericht A+ : Protokoll der Aufbewahrungslöschung (nur Zahlen).', null, 0)

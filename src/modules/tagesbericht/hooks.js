@@ -9,7 +9,7 @@
 //    useTeam(von, bis)            → { team, laedt, fehler, neuLaden }
 //    useStamm()                   → { stamm, laedt, fehler, neuLaden, schreiben(ops), laeuft, schreibFehler }
 //    useStand(von, bis)           → { stand, laedt, fehler, neuLaden }                       (lot 5, QM et leitung)
-//    useErinnern()                → { erinnern({ profil, email, tage, absender }), laeuft, fehler }   (lot 5)
+//    useErinnern()                → { erinnern({ profil, email, tage, absender }), vermerken({ id, kanal }), laeuft, fehler }   (lot 5 ; vermerken : FIX5)
 //      `erinnern` ne lève jamais : { id, text, kanal } ou { fehler, code } ; après chaque essai (accepté ou
 //      refusé : « Heute schon erinnert », jours plus ouverts…), le stand est relu.
 //    useHinweis({ an })           → { hinweis, laedt, fehler, bestaetigen(fassung), laeuft, bestaetigenFehler }   (A+2)
@@ -20,6 +20,19 @@
 //    useSchwaerzen()              → { schwaerzen({ profil, datum, thema_id, feld, version }), laeuft, fehler }   (A+2)
 //      ne lève jamais : Tag ou { fehler, code } ; après un accepté ET après un 40001, le rapport et l'Auskunft
 //      sont relus (la version neuve) ; un 22023/42501 ne relit rien.
+//
+//    useLernen(von, bis, { an })  → { quellen, entscheide, laedt, fehler, neuLaden, annehmen(args), ablehnen(args), laeuft }   (G3)
+//      `an` faux (clé tagesbericht:lernen AUS) : AUCUNE requête. Les deux gestes ne lèvent jamais ; après un accepté,
+//      les décisions, le référentiel et les sources sont relus (la tâche neuve apparaît au Stamm).
+//  D2 (étape D, clé tagesbericht:vertretung — contrat D1, voir repository.js ; LES hooks de l'étape D, D3 compris) :
+//    useVertretung(von, bis, { an })      → { vertretung, laedt, fehler, neuLaden }        (soi)
+//    useVertretungsplan(von, bis, { an }) → { plan, laedt, fehler, neuLaden }              (leitung)
+//    useFensterSchreiben()  → { schreiben({ fenster, version }), laeuft, fehler }
+//    useKannNicht()         → { kannNicht({ funktion_id, datum, zurueck }), laeuft, fehler }   (zurueck = archiver)
+//    useRang()              → { rangSetzen(zuordnung, rang), geteiltSetzen(funktion, geteilt), laeuft, fehler }
+//      `an` faux (tagesberichtVertretungAn() faux) : AUCUNE requête, une clé de cache à part. Les écritures ne lèvent
+//      jamais (la donnée ou { fehler, code }) ; après un accepté ET après un conflit (PT409 → KONFLIKT_CODE), la Vertretung, le plan et le
+//      rapport sont relus (un rang ou la case « geteilt » : tout le module) ; un 22023/42501 ne relit rien.
 //
 //  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.
 //  `speichern` et `schreiben` ne lèvent jamais : ils rendent la donnée du serveur, ou `{ fehler, code }`.
@@ -32,7 +45,8 @@
 import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { tagesberichtRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
+import { tagesberichtRepository, lernenRepository, vertretungRepository, istFehler, KONFLIKT_CODE, zieleRepository } from "./repository.js";
+import { dialogRepository } from "./dialogRepository.js";   // B · Dialog (k97p n° 16 : en tête, import/first)
 
 /** La racine de toutes les clés du module. */
 export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
@@ -42,6 +56,12 @@ export const stammSchluessel = () => ["tagesbericht", "stamm"];
 export const standSchluessel = (von, bis) => ["tagesbericht", "stand", von || "", bis || ""];
 export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
 export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
+export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
+export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
+/** D2 : éteint (`an` faux), une clé à part, jamais celle d'une période (la racine en tête, lue par echtzeit-karte). */
+export const vertretungSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretung", ...(an ? [von || "", bis || ""] : ["aus"])];
+export const vertretungsplanSchluessel = (von, bis, an = true) => ["tagesbericht", "vertretungsplan", ...(an ? [von || "", bis || ""] : ["aus"])];
+export const vorratSchluessel = () => ["tagesbericht", "vorrat"];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -138,10 +158,17 @@ export function useErinnern() {
     mutationFn: (args) => tagesberichtRepository.erinnern(args || {}),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["tagesbericht", "stand"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e)),
   }, queryClient);
+  // FIX5 (C2) · « Erneut versuchen » : vermerker le canal d'un rappel (l'issue de l'envoi), puis relire le stand
+  const v = useMutation({
+    mutationFn: (args) => tagesberichtRepository.erinnerungVermerken(args || {}),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["tagesbericht", "stand"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e)),
+  }, queryClient);
   const { mutateAsync } = m;
+  const { mutateAsync: vermerkenAsync } = v;
   const erinnern = useCallback((args) => mutateAsync(args).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  const vermerken = useCallback((args) => vermerkenAsync(args).then((r) => r, (e) => fehlerVon(e)), [vermerkenAsync]);
   const fehler = istFehler(m.data) ? m.data : fehlerVon(m.error);
-  return { erinnern, laeuft: m.isPending, fehler };
+  return { erinnern, vermerken, laeuft: m.isPending || v.isPending, fehler };
 }
 
 // ---- A+2 · Datenschutz ----
@@ -199,4 +226,275 @@ export function useSchwaerzen() {
   const { mutateAsync } = m;
   const schwaerzen = useCallback((args) => mutateAsync(args || {}).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
   return { schwaerzen, laeuft: m.isPending, fehler: fehlerVon(m.error) };
+}
+
+// ---- G3 · Lernen ----
+
+/** G3 · les sources des propositions (`von`–`bis`) et les décisions ; les deux gestes de la GF. `an` faux : rien. */
+export function useLernen(von, bis, { an = true } = {}) {
+  const qQuellen = useQuery({
+    queryKey: lernQuellenSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => lernenRepository.quellen({ von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  const qEntscheide = useQuery({
+    queryKey: lernEntscheideSchluessel(),
+    queryFn: lesenOderWerfen(() => lernenRepository.lesen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  const neu = () => Promise.all([
+    queryClient.invalidateQueries({ queryKey: ["tagesbericht", "lernen"] }),
+    queryClient.invalidateQueries({ queryKey: stammSchluessel() }),
+  ]).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+  const mAn = useMutation({ mutationFn: (args) => lesenOderWerfen(() => lernenRepository.annehmen(args || {}))(), onSuccess: neu }, queryClient);
+  const mAb = useMutation({ mutationFn: (args) => lesenOderWerfen(() => lernenRepository.ablehnen(args || {}))(), onSuccess: neu }, queryClient);
+  const { mutateAsync: an1 } = mAn;
+  const { mutateAsync: ab1 } = mAb;
+  const annehmen = useCallback((args) => an1(args).then((r) => r, (e) => fehlerVon(e)), [an1]);
+  const ablehnen = useCallback((args) => ab1(args).then((r) => r, (e) => fehlerVon(e)), [ab1]);
+  return {
+    quellen: qQuellen.data || null,
+    entscheide: qEntscheide.data || null,
+    laedt: qQuellen.isLoading || qEntscheide.isLoading,
+    fehler: fehlerVon(qQuellen.error) || fehlerVon(qEntscheide.error),
+    neuLaden: () => Promise.all([qQuellen.refetch(), qEntscheide.refetch()]),
+    annehmen, ablehnen, laeuft: mAn.isPending || mAb.isPending,
+  };
+}
+
+// ---- D2 · Vertretung (clé tagesbericht:vertretung) ----
+
+/** Relire ce que l'étape D montre : ma Vertretung, le plan, et le rapport (le serveur y calcule vertretung_aktiv). */
+export function vertretungNeuLaden(client = queryClient) {
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "vertretung"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "vertretungsplan"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
+  ]).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+}
+
+/** Mes jours « zu vertreten », mes fenêtres, mes « Kann nicht » (soi). `an` faux : rien n'est demandé. */
+export function useVertretung(von, bis, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: vertretungSchluessel(von, bis, !!an),
+    queryFn: lesenOderWerfen(() => vertretungRepository.lesen({ von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { vertretung: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Le Vertretungsplan (leitung). `an` faux : rien n'est demandé. */
+export function useVertretungsplan(von, bis, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: vertretungsplanSchluessel(von, bis, !!an),
+    queryFn: lesenOderWerfen(() => vertretungRepository.planLesen({ von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { plan: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Une écriture de l'étape D : relit après un accepté et après un conflit (KONFLIKT_CODE) ; ne lève jamais. */
+function useVertretungSchreiben(fn, neu = () => vertretungNeuLaden()) {
+  const m = useMutation({
+    mutationFn: (args) => lesenOderWerfen(() => fn(args))(),
+    onSuccess: neu,
+    onError: (e) => (e && e.code === KONFLIKT_CODE ? neu() : undefined),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const los = useCallback((args) => mutateAsync(args).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { los, laeuft: m.isPending, fehler: fehlerVon(m.error) };
+}
+
+/** « Ich bin abwesend » (ou la leitung pour quiconque) : poser, déplacer, archiver une fenêtre. */
+export function useFensterSchreiben() {
+  const { los, laeuft, fehler } = useVertretungSchreiben((args) => vertretungRepository.fensterSchreiben(args || {}));
+  return { schreiben: los, laeuft, fehler };
+}
+
+/** « Kann nicht vertreten » (sans motif). */
+export function useKannNicht() {
+  const { los, laeuft, fehler } = useVertretungSchreiben((args) => vertretungRepository.kannNicht(args || {}));
+  return { kannNicht: los, laeuft, fehler };
+}
+
+/** Le rang d'un remplaçant, la case « geteilte Funktion » (référentiel, leitung) : tout le module est relu. */
+export function useRang() {
+  const alles = () => tagesberichtNeuLaden({ alles: true });
+  const r = useVertretungSchreiben(({ zuordnung, rang } = {}) => vertretungRepository.rangSetzen(zuordnung, rang), alles);
+  const g = useVertretungSchreiben(({ funktion, geteilt } = {}) => vertretungRepository.geteiltSetzen(funktion, geteilt), alles);
+  const rangLos = r.los, geteiltLos = g.los;
+  const rangSetzen = useCallback((zuordnung, rang) => rangLos({ zuordnung, rang }), [rangLos]);
+  const geteiltSetzen = useCallback((funktion, geteilt) => geteiltLos({ funktion, geteilt }), [geteiltLos]);
+  return { rangSetzen, geteiltSetzen, laeuft: r.laeuft || g.laeuft, fehler: r.fehler || g.fehler };
+}
+
+/** C1 · la réserve de la KW en cours (soi). `an` faux (clé tagesbericht:vorrat AUS) : rien n'est demandé au serveur.
+ *  Relue avec le rapport (préfixe « tagesbericht ») ; aucune cloche, aucune pastille : une lecture, c'est tout. */
+export function useVorrat({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: vorratSchluessel(),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.vorratLesen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  return { vorrat: q.data || null, ...leseErgebnis(q) };
+}
+
+// ============================================================
+//  B · DIALOG (étape B, clé tagesbericht:dialog). Mêmes règles que plus haut : le client de l'app NOMMÉ, un refus
+//  devient `{ fehler, code }`, rien ne lève.
+//    useDialog(profil, von, bis, { an })  → { dialog, laedt, fehler, neuLaden }   (an = false : aucune requête)
+//    usePunkteOffen({ an })               → { offen, laedt, fehler, neuLaden }     (leitung)
+//    useDialogAktion()                    → { ausfuehren(name, args), laeuft }     (rend la donnée ou { fehler, code })
+//  Après une action acceptée (ou refusée : l'état a pu changer ailleurs), le dialogue, les points ouverts ET les
+//  rapports sont relus (une Weitergabe acceptée change les tâches du jour).
+// ============================================================
+//  (dialogRepository : importé en tête du fichier, avec les autres — remarque k97p n° 16, import/first)
+
+export const dialogSchluessel = (profil, von, bis) => ["tagesbericht", "dialog", profil || "ich", von || "", bis || ""];
+export const punkteSchluessel = () => ["tagesbericht", "punkte"];
+const DIALOG_AKTIONEN = Object.freeze(["schreiben", "korrigieren", "zuruecknehmen", "gelesen", "punktSetzen", "punktZurueckziehen",
+  "punktErledigen", "weitergabeAnbieten", "weitergabeEntscheiden", "weitergabeZurueckziehen"]);
+
+/** Le dialogue d'un rapport sur la période. `an` faux (clé AUS) : la requête ne part pas. */
+export function useDialog(profil, von, bis, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: dialogSchluessel(profil, von, bis),
+    queryFn: lesenOderWerfen(() => dialogRepository.lesen({ profil: profil || null, von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { dialog: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Les points « Braucht GF » ouverts (leitung). */
+export function usePunkteOffen({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: punkteSchluessel(),
+    queryFn: lesenOderWerfen(() => dialogRepository.punkteOffen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  return { offen: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Relire le dialogue, les points et les rapports. */
+export function dialogNeuLaden(client = queryClient) {
+  const warn = (e) => console.warn("[tagesbericht] Auffrischung", e);
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }),
+    client.invalidateQueries({ queryKey: punkteSchluessel() }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
+  ]).then(() => {}, warn);
+}
+
+/** Une action du dialogue par son nom (méthode de dialogRepository). « gelesen » ne relit que le dialogue. */
+export function useDialogAktion() {
+  const m = useMutation({
+    mutationFn: ({ name, args }) => {
+      if (!DIALOG_AKTIONEN.includes(name)) return Promise.resolve({ fehler: "Aktion unbekannt", code: "22023" });
+      return dialogRepository[name](args || {});
+    },
+    onSettled: (_r, _e, v) => (v && v.name === "gelesen"
+      ? queryClient.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }).then(() => {}, () => {})
+      : dialogNeuLaden()),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const ausfuehren = useCallback((name, args) => mutateAsync({ name, args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { ausfuehren, laeuft: m.isPending };
+}
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026). Mêmes règles que plus haut : `fehler` = { fehler, code } ou
+//  null ; les écritures ne lèvent jamais ; une écriture acceptée relit les lectures E (["tagesbericht", "ziele"]).
+//    useZiele(von, bis)        → { ziele, laedt, fehler, neuLaden }          (lecture : objectifs + ses Bezüge)
+//    useZieleJauge(von, bis)   → { jauge, laedt, fehler, neuLaden }          (leitung)
+//    useZieleSchreiben()       → { schreiben(ops), messpunkt(args), bezug(args), auszuege(args), laeuft }
+//  Le cache vit sous la racine du module : un changement d'identité le vide (data/queryClient.js).
+// ============================================================
+export const zieleSchluessel = (von, bis) => ["tagesbericht", "ziele", "lesen", von || "", bis || ""];
+export const jaugeSchluessel = (von, bis) => ["tagesbericht", "ziele", "jauge", von || "", bis || ""];
+
+/** Relire les lectures E. */
+export function zieleNeuLaden(client = queryClient) {
+  return client.invalidateQueries({ queryKey: ["tagesbericht", "ziele"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+}
+
+export function useZiele(von, bis, { aktiv = true } = {}) {
+  const q = useQuery({
+    queryKey: zieleSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => zieleRepository.zieleLesen({ von, bis })),
+    enabled: !!aktiv && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { ziele: q.data || null, ...leseErgebnis(q) };
+}
+
+export function useZieleJauge(von, bis, { aktiv = true } = {}) {
+  const q = useQuery({
+    queryKey: jaugeSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => zieleRepository.zieleJauge({ von, bis })),
+    enabled: !!aktiv && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { jauge: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Les écritures E : chacune rend la donnée du serveur ou { fehler, code } ; acceptée (ou 40001) → relecture E. */
+export function useZieleSchreiben() {
+  const m = useMutation({
+    mutationFn: async ({ art, args }) => {
+      const r = art === "ops" ? await zieleRepository.zieleSchreiben(args)
+        : art === "messpunkt" ? await zieleRepository.messpunktSchreiben(args)
+          : art === "bezug" ? await zieleRepository.zielbezugSchreiben(args)
+            : await zieleRepository.hindernisAuszuege(args);
+      return r;
+    },
+    onSettled: (r, _e, v) => {
+      if (v && v.art === "auszuege") return undefined;
+      if (!istFehler(r) || r.code === KONFLIKT_CODE) return zieleNeuLaden();
+      return undefined;
+    },
+  }, queryClient);
+  const { mutateAsync } = m;
+  const lauf = useCallback((art, args) => mutateAsync({ art, args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return {
+    schreiben: useCallback((ops) => lauf("ops", ops), [lauf]),
+    messpunkt: useCallback((args) => lauf("messpunkt", args), [lauf]),
+    bezug: useCallback((args) => lauf("bezug", args), [lauf]),
+    auszuege: useCallback((args) => lauf("auszuege", args), [lauf]),
+    laeuft: m.isPending,
+  };
+}
+
+// ============================================================
+//  A+3 · DSGVO DES ÉTAPES (20261125310000). Mêmes règles que plus haut : rien ne lève.
+//    useStufenSchwaerzen() → { schwaerzen({ objekt, id, feld, version }), laeuft }
+//      rend { objekt, id, feld, geschwaerzt, durch, version } ou { fehler, code } ; après un accepté ET après un
+//      conflit (version dépassée), l'Auskunft, le dialogue et les objectifs sont relus ; un 22023/42501 ne relit rien.
+// ============================================================
+import { dsgvoStufenRepository } from "./repository.js";
+
+/** Relire ce qu'un Schwärzen d'étape change : l'Auskunft, le dialogue (B), les objectifs (E). */
+export function stufenNeuLaden(client = queryClient) {
+  const warn = (e) => console.warn("[tagesbericht] Auffrischung", e);
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "auskunft"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "ziele"] }),
+  ]).then(() => {}, warn);
+}
+
+export function useStufenSchwaerzen() {
+  const m = useMutation({
+    mutationFn: (args) => dsgvoStufenRepository.stufenSchwaerzen(args || {}),
+    onSettled: (r) => (!istFehler(r) || r.code === KONFLIKT_CODE ? stufenNeuLaden() : undefined),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const schwaerzen = useCallback((args) => mutateAsync(args || {}).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { schwaerzen, laeuft: m.isPending };
 }

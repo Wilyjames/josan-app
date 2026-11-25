@@ -65,3 +65,14 @@ update public.app_config set value = value || '{"tagesbericht:datenschutz":"aus"
 
 - Wirkung: sofort am Server, im Client nach höchstens 5 Minuten.
 - **Keine Daten werden entfernt**: `hinweis_fassung` / `hinweis_am` bleiben. Was geschwärzt wurde, kommt nicht zurück (das ist der Zweck). Der Löschlauf A+1b hängt nicht an diesem Schlüssel.
+
+## A+3 — DSGVO der Stufen (`20261125310000`, kein neuer Schlüssel)
+
+- `tagesbericht_auskunft` zeigt zusätzlich, jeweils **nur unter dem Schlüssel der Stufe**: Rückmeldungen, Antworten,
+  Stellungnahmen, „Braucht GF“, Weitergaben, gelesene Fäden (`tagesbericht:dialog`); eigene Entwicklungsziele und eigene
+  Messpunkt-Notizen, im Jahr „Bezug zu Ziel“ und „Hindernis“ (`tagesbericht:ziele`); Abwesenheitsfenster, „Kann nicht
+  vertreten“, Rang (`tagesbericht:vertretung`). Ohne diese Schlüssel: genau die Auskunft von A+1a.
+- `tagesbericht_stufen_schwaerzen(objekt, id, feld, version)`: eigene Texte (die Person), alle Texte (Leitung); Text wird
+  „— geschwärzt —“, Vermerk nur mit Rolle; veraltete Version → PT409 (neu laden), nie 40001.
+- Beobachtung: PostgREST `tagesbericht_stufen_schwaerzen`: 200 gut; 42501 Recht / AUS; 22023 nichts zu schwärzen; 409 neu laden.
+- Rückweg: Stufen-Schlüssel auf `"aus"` (Auskunft ohne Stufen, Schwärzen der Stufen 42501). Geschwärztes kommt nicht zurück.

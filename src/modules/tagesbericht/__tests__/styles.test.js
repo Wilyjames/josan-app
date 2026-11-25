@@ -22,6 +22,14 @@
 //     tb-geschwaerzt sont au contrat §4 et déclarées ; texte, liens, « Schwärzen » et « — geschwärzt — » tiennent
 //     4,5:1 clair ET sombre ; « Verstanden », « Schwärzen », « Als Datei herunterladen », « Verlauf schwärzen » et
 //     les liens font 44 px (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §18 avant §17.
+//   ⑨ F1, la saisie éclair (§19) : les classes de la fiche 3 sont au contrat §4 et déclarées ; puces (choisie, entourée),
+//     Punkts, aperçu, barre et deux colonnes se lisent (4,5:1, clair ET sombre) ; chaque cible fait 44 px (375 et 1500 px) ;
+//     la SEULE position collante du module est .tb-schnell-leiste (bottom 0), statique au téléphone tant qu'un champ du
+//     jour a le focus ; deux colonnes ≥ 640 px, une seule en dessous ; rien ne déborde ; §19 avant 17.
+//   ⑩ G3, Lernen (§21) : les classes tb-lernen-* sont au contrat §4 et déclarées ; texte, preuve et titres de fonction
+//     tiennent 4,5:1 clair ET sombre ; « Als Thema übernehmen », « Ablehnen », « Übernehmen », « Abbrechen » font 44 px
+//     (375 et 1500 px) ; rien ne déborde (min-width 0, passage à la ligne) ; §21 après 18, avant 19 et 17 (la dernière).
+//   ⑪ D3, la Vertretung (§20) ; ⑫ C1-c, le Wochenvorrat (§27, avant 17) : classes au contrat §4, 4,5:1, 44 px, rien ne déborde.
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -70,7 +78,8 @@ describe("① chaque classe du contrat §4 est déclarée", () => {
   it("le contrat se lit : une centaine de classes, dont 12 couleurs et 10 statuts", () => {
     expect(KLASSEN.length).toBeGreaterThan(90);
     expect(KLASSEN.filter((k) => k.startsWith("tb-farbe-"))).toHaveLength(12);
-    expect(KLASSEN.filter((k) => k.startsWith("tb-status-"))).toHaveLength(10);
+    // F1 : tb-status-puecke / tb-status-puck* (les puces de la saisie éclair) ne sont pas des statuts
+    expect(KLASSEN.filter((k) => k.startsWith("tb-status-") && !/^tb-status-pu(ec|c)k/.test(k))).toHaveLength(10);
     expect(KLASSEN).toContain("tb-heat-4");
     expect(KLASSEN).toContain("tb-monat-tag--feiertag");
   });
@@ -107,9 +116,11 @@ describe("① chaque classe du contrat §4 est déclarée", () => {
   });
 });
 
+/** F1 (fiche TB.2 FICHE 3, règle 6) : la seule position collante permise, nommée — la barre basse de la saisie éclair. */
+const KLEBT_ERLAUBT = /(^|[}\s])\.tb-schnell-leiste\{position:sticky;bottom:0;/;
 /** Les fautes d'une feuille au regard de la discipline de modulPremium.js. */
 function fautes(feuille) {
-  const nu = ohneKommentare(feuille);
+  const nu = ohneKommentare(feuille).replace(KLEBT_ERLAUBT, "$1.tb-schnell-leiste{");
   const f = [];
   if (/#[0-9a-fA-F]{3,8}\b/.test(nu)) f.push("hex");
   if (/\b(rgba?|hsla?|hwb|lab|lch)\(/.test(nu.replace(/\bok(lab|lch)\b/g, ""))) f.push("fonction de couleur en dur");
@@ -145,6 +156,10 @@ describe("② aucune couleur en dur, rien qui passe par-dessus les barres", () =
     expect(fautes(".x{background:rgba(0,0,0,.2)}")).toContain("fonction de couleur en dur");
     expect(fautes(".x{color:white}")).toContain("couleur nommée .x color");
     expect(fautes(".x{z-index:3}")).toContain("z-index");
+    expect(fautes(".x{position:sticky;bottom:0}")).toContain("position fixe/collante");
+    expect(fautes(".tb-schnell-leiste .x{position:sticky;bottom:0;}")).toContain("position fixe/collante");   // F1 : l'exception ne vaut que pour la barre
+    expect(fautes(".tb-schnell-leiste{position:fixed;bottom:0;}")).toContain("position fixe/collante");
+    expect(fautes(".a{color:var(--a)}.tb-schnell-leiste{position:sticky;bottom:0;}.tb-schnell-leiste{position:sticky;bottom:0;}")).toContain("position fixe/collante");
     expect(fautes(".x{transform:scale(2)}")).toContain("transform .x");
     expect(fautes(".x{color:red!important}")).toContain("!important");
     expect(fautes("@media print{.x{color:var(--a)}}")).toContain("bloc d'impression");
@@ -780,5 +795,284 @@ describe("⑧ A+2 : Datenschutz (§18) — la carte Art. 13, « Meine Daten », 
     const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 18 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
     expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
+  });
+});
+
+describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre collante, deux colonnes, entwürfe", () => {
+  const F1 = ["tb-status-puecke", "tb-status-puck", "tb-status-puck--an", "tb-status-puck--zuletzt", "tb-zeit-wieimmer", "tb-geplant-block",
+    "tb-geplant-kopf", "tb-geplant-punkt", "tb-geplant-text", "tb-geplant-aktion", "tb-thema--zu", "tb-thema-vorschau", "tb-thema-umschalter",
+    "tb-schnell-leiste", "tb-schnell-stand", "tb-schnell-aktion", "tb-konflikt-zwei", "tb-konflikt-spalte", "tb-entwuerfe"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop, at = "") => (regel(sel).find((d) => d.prop === prop && d.at === at) || {}).value;
+  const SEC = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 19 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+
+  it("les classes de la fiche 3 sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(F1.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(F1.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 19 est posée après 18 et avant 17, qui reste la dernière (banc ⑦) ; rien de F1 ailleurs", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 19 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    const ailleurs = TAGESBERICHT_CSS.replace(SEC, "");
+    for (const k of F1) expect(deklariert(ailleurs, k), k).toBe(false);
+  });
+  it("la seule position collante : .tb-schnell-leiste, bottom 0, opaque ; statique au téléphone tant qu'un champ du jour a le focus", () => {
+    const klebt = DECLS.filter((d) => d.prop === "position" && /sticky|fixed/.test(d.value));
+    expect(klebt.map((d) => d.sel + "|" + d.at)).toEqual([".tb-schnell-leiste|"]);
+    expect(wert(".tb-schnell-leiste", "bottom")).toBe("0");
+    expect(wert(".tb-schnell-leiste", "background")).toBe("var(--flaeche)");
+    expect(DECLS.filter((d) => d.prop === "z-index")).toEqual([]);
+    const statisch = DECLS.filter((d) => d.prop === "position" && d.value === "static");
+    expect(statisch.map((d) => d.sel + "|" + d.at)).toEqual([".tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within)|(max-width:639.98px)"]);
+  });
+  it("40001 : deux colonnes ≥ 640 px, une seule en dessous ; les boutons sur toute la ligne", () => {
+    expect(wert(".tb-konflikt-zwei", "grid-template-columns")).toBe("repeat(2,minmax(0,1fr))");
+    expect(wert(".tb-konflikt-zwei", "grid-template-columns", "(max-width:639.98px)")).toBe("minmax(0,1fr)");
+    expect(wert(".tb-konflikt-zwei>.tb-werkzeug", "grid-column")).toBe("1/-1");
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] puce choisie, puce entourée, Punkt, aperçu, barre, deux colonnes et entwürfe se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["status-puck", wert(".tb-status-puck", "color"), wert(".tb-status-puck", "background")],
+        ["status-puck:hover", wert(".tb-status-puck", "color"), wert(".tb-status-puck:hover", "background")],
+        ["status-puck--zuletzt", wert(".tb-status-puck--zuletzt", "color"), wert(".tb-status-puck", "background")],
+        ["status-puck--zuletzt (liseré)", "var(--akzent-tx)", wert(".tb-status-puck", "background")],
+        ["status-puck--an", wert(".tb-status-puck--an", "color"), wert(".tb-status-puck--an", "background")],
+        ["geplant-text", wert(".tb-geplant-text", "color"), wert(".tb-geplant-block", "background")],
+        ["geplant-kopf h3", wert(".tb-geplant-kopf>h3", "color"), wert(".tb-geplant-block", "background")],
+        ["thema-umschalter", wert(".tb-thema-umschalter", "color"), H],
+        ["thema-umschalter:hover", wert(".tb-thema-umschalter:hover", "color"), H],
+        ["thema-vorschau", wert(".tb-thema-vorschau", "color"), H],
+        ["schnell-leiste", wert(".tb-schnell-leiste", "color"), wert(".tb-schnell-leiste", "background")],
+        ["schnell-stand (tb-gespeichert)", "var(--st-ok)", "var(--st-ok-fl)"],
+        ["konflikt-spalte", wert(".tb-konflikt-spalte", "color"), wert(".tb-konflikt-zwei", "background")],
+        ["konflikt-spalte sur la carte", wert(".tb-konflikt-spalte", "color"), H],
+        ["entwuerfe", wert(".tb-entwuerfe", "color"), wert(".tb-entwuerfe", "background")],
+        ["feld-label dans les colonnes", "var(--tx-body)", wert(".tb-konflikt-zwei", "background")],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+      // la puce choisie se distingue de la puce au repos (fond), l'entourée par son liseré (≥ 3:1 sur la surface)
+      expect(wert(".tb-status-puck--an", "background")).not.toBe(wert(".tb-status-puck", "background"));
+      expect(kon(auswerten("var(--akzent-tx)", {}, thema), auswerten(F, {}, thema))).toBeGreaterThanOrEqual(3);
+    });
+  }
+  it("chaque cible fait 44 px : puces, « Wie immer », Erledigt/Noch offen/Entfällt, « Alles wie geplant », la ligne repliée, « Tag fertig », les entwürfe (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      const ziele = [
+        ["puce", [el("div", "tb-tag-status"), el("div", "tb-status-puecke"), el("button", "tb-status-puck")]],
+        ["puce choisie", [el("div", "tb-status-puecke"), el("button", "tb-status-puck", "tb-status-puck--an")]],
+        ["Wie immer", [el("header", "tb-tag-kopf"), el("button", "tb-knopf", "tb-zeit-wieimmer")]],
+        ["Erledigt", [el("section", "tb-geplant-block"), el("li", "tb-geplant-punkt"), el("div", "tb-geplant-aktion"), el("button", "tb-knopf")]],
+        ["Alles wie geplant", [el("section", "tb-geplant-block"), el("header", "tb-geplant-kopf"), el("button", "tb-knopf")]],
+        ["ligne repliée", [el("article", "tb-thema", "tb-thema--zu"), el("header", "tb-thema-kopf"), el("h4"), el("button", "tb-thema-umschalter")]],
+        ["Tag fertig", [el("div", "tb-schnell-leiste"), el("div", "tb-schnell-aktion"), el("button", "tb-knopf", "tb-knopf-prim")]],
+        ["Nächster offener Tag", [el("div", "tb-schnell-leiste"), el("div", "tb-schnell-aktion"), el("button", "tb-knopf")]],
+        ["Neu laden", [el("div", "tb-schnell-leiste"), el("div", "tb-fehler"), el("button", "tb-knopf")]],
+        ["Meine übernehmen", [el("div", "tb-konflikt-zwei"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-knopf-prim")]],
+        ["entwurf öffnen", [el("div", "tb-entwuerfe"), el("button", "tb-knopf")]],
+        ["Alle aufklappen", [el("div", "tb-werkzeug"), el("button", "tb-knopf")]],
+      ];
+      for (const [n, els] of ziele) {
+        const m = R.rechnen(PILE("hell", ...els), { breite });
+        expect((m.get("min-height") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+        expect((m.get("min-width") || {}).wert, n + " @" + breite).toBe("var(--tap)");
+      }
+    }
+    // TÉMOIN : le texte d'un Punkt n'est pas une cible
+    expect(R.rechnen(PILE("hell", el("p", "tb-geplant-text")), { breite: 375 }).get("min-height")).toBeUndefined();
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, passage à la ligne, aucune largeur fixe, aucune coupe", () => {
+    for (const k of [".tb-status-puecke", ".tb-geplant-block", ".tb-geplant-kopf", ".tb-geplant-punkt", ".tb-geplant-text", ".tb-geplant-aktion",
+      ".tb-schnell-leiste", ".tb-schnell-stand", ".tb-schnell-aktion", ".tb-konflikt-zwei", ".tb-konflikt-spalte", ".tb-entwuerfe", ".tb-thema-vorschau"]) {
+      expect(wert(k, "min-width"), k).toBe("0");
+    }
+    for (const k of [".tb-status-puecke", ".tb-geplant-kopf", ".tb-geplant-aktion", ".tb-schnell-leiste", ".tb-schnell-aktion", ".tb-entwuerfe", ".tb-thema-umschalter"]) {
+      expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    }
+    for (const k of [".tb-geplant-block", ".tb-geplant-text", ".tb-schnell-stand", ".tb-konflikt-spalte", ".tb-entwuerfe", ".tb-thema-umschalter", ".tb-status-puck", ".tb-thema-vorschau"]) {
+      expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    }
+    expect(SEC).not.toMatch(/(?<![\w-])(width|min-width|max-width):\s*\d{3,}px/);
+    expect(SEC).not.toMatch(/white-space:\s*nowrap|text-overflow|ellipsis/);
+    // le champ d'écriture ne rétrécit jamais (ordre A11) : §19 ne touche ni tb-schreib* ni tb-feld-text
+    expect(SEC).not.toMatch(/tb-schreib|tb-feld-text/);
+  });
+});
+
+describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonction", () => {
+  const LERNEN = ["tb-lernen", "tb-lernen-kopf", "tb-lernen-meta", "tb-lernen-gruppe", "tb-lernen-gruppe-titel", "tb-lernen-liste",
+    "tb-lernen-vorschlag", "tb-lernen-text", "tb-lernen-form", "tb-lernen-aktion"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(LERNEN.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-lernen")).sort()).toEqual([...LERNEN].sort());
+    expect(LERNEN.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 21 est posée après 18, avant 19 (F1) et 17, qui reste la dernière (banc ⑦)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 21 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/\.tb-lernen/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] le texte proposé, la preuve, l'en-tête et le titre de fonction se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)";
+      const paires = [
+        ["lernen-text", wert(".tb-lernen-text", "color"), wert(".tb-lernen-vorschlag", "background")],
+        ["lernen-meta (carte)", wert(".tb-lernen-meta", "color"), wert(".tb-lernen-vorschlag", "background")],
+        ["lernen-meta (surface)", wert(".tb-lernen-meta", "color"), F],
+        ["lernen-kopf h3", wert(".tb-lernen-kopf>h3", "color"), F],
+        ["lernen-gruppe-titel", wert(".tb-lernen-gruppe-titel", "color"), F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("les gestes font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        const m = R.rechnen(PILE("hell", el("section", "tb-lernen"), el("ul", "tb-lernen-liste"), el("li", "tb-lernen-vorschlag"), el("div", "tb-lernen-aktion"), el("button", k)), { breite });
+        expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+        expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+        const f = R.rechnen(PILE("hell", el("li", "tb-lernen-vorschlag"), el("div", "tb-lernen-form"), el("div", "tb-lernen-aktion"), el("button", k)), { breite });
+        expect(f.get("min-height").wert, "form " + k + " @" + breite).toBe("var(--tap)");
+      }
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe", () => {
+    for (const k of [".tb-lernen", ".tb-lernen-kopf", ".tb-lernen-gruppe", ".tb-lernen-liste", ".tb-lernen-vorschlag", ".tb-lernen-form", ".tb-lernen-aktion"]) {
+      expect(wert(k, "min-width"), k).toBe("0");
+    }
+    for (const k of [".tb-lernen-text", ".tb-lernen-meta", ".tb-lernen-gruppe-titel", ".tb-lernen-kopf>h3"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    expect(wert(".tb-lernen-aktion", "flex-wrap")).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 21 ·"), TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
+  });
+});
+
+// ------------------------------------------------------------------ D3 · la Vertretung (§20)
+describe("⑪ D3 : la Vertretung (§20) — « Funktion zu vertreten » en --st-info, « ungedeckt » en alerte", () => {
+  const VERTR = ["tb-vertr", "tb-vertr-titel", "tb-vertr-untertitel", "tb-vertr-teil", "tb-vertr-block", "tb-vertr-block-titel", "tb-vertr-text",
+    "tb-vertr-themen", "tb-vertr-uebergabe", "tb-vertr-von", "tb-vertr-notiz", "tb-vertr-nichtdran", "tb-vertr-summary", "tb-vertr-liste",
+    "tb-vertr-fenster", "tb-vertr-luecke", "tb-vertr-form", "tb-vertr-check", "tb-vertr-plan", "tb-vertr-alarm", "tb-vertr-hinweise",
+    "tb-vertr-hinweis", "tb-vertr-hinweis--alarm", "tb-vertr-zelle--gehalten", "tb-vertr-zelle--vertreten", "tb-vertr-zelle--ungedeckt",
+    "tb-vertr-last", "tb-vertr-last--hoch", "tb-vertr-meldung"];
+  it("les classes tb-vertr-* sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(KLASSEN.filter((k) => k.startsWith("tb-vertr")).sort()).toEqual([...VERTR].sort());
+    expect(VERTR.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 20 est après 15, AVANT 18, 19 et 17, qui reste la dernière ; rien de D3 ailleurs", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 20 ·"), b = TAGESBERICHT_CSS.indexOf("/* — 17 ·"), c = TAGESBERICHT_CSS.indexOf("/* — 18 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
+    expect(a).toBeLessThan(c);
+    expect(a).toBeLessThan(b);
+    expect(TAGESBERICHT_CSS.indexOf("/* — 20 ·", a + 1)).toBe(-1);
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-vertr/);
+    expect(TAGESBERICHT_CSS.slice(c)).not.toMatch(/tb-vertr/);
+  });
+  it("le bloc « zu vertreten » est en couleur d'information (jamais une couleur de statut d'absence)", () => {
+    const fond = DECLS.find((d) => d.sel === ".tb-vertr-block" && d.prop === "background");
+    expect(fond.value).toBe("var(--st-info-fl)");
+    expect(DECLS.find((d) => d.sel === ".tb-vertr-block-titel" && d.prop === "color").value).toBe("var(--st-info)");
+    expect(DECLS.filter((d) => /tb-vertr/.test(d.sel)).some((d) => /tb-st\b|tb-status-/.test(d.value + d.sel))).toBe(false);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] encres sur leurs fonds ≥ 4,5:1 (bloc, ungedeckt, charge haute, Übergabe, hinweis)`, () => {
+      const paare = [["--st-info", "--st-info-fl"], ["--tinte", "--st-info-fl"], ["--st-gefahr", "--st-gefahr-fl"], ["--st-warn", "--st-warn-fl"],
+        ["--tinte", "--st-warn-fl"], ["--akzent-tx", "--flaeche"], ["--tinte", "--flaeche-hoch"], ["--tx-body", "--flaeche"], ["--st-gefahr", "--flaeche"]];
+      for (const [ink, grund] of paare) {
+        const k = kon(auswerten(`var(${ink})`, {}, thema), auswerten(`var(${grund})`, {}, thema));
+        expect(k, `${ink} sur ${grund}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+  it("cibles 44 px : le résumé replié, la case « Ende offen », les boutons du bloc (375 et 1500 px)", () => {
+    for (const breite of [375, 1500]) {
+      const s = R.rechnen(PILE("hell", el("section", "tb-vertr"), el("details", "tb-vertr-nichtdran"), el("summary", "tb-vertr-summary")), { breite });
+      expect(s.get("min-height").wert, "summary @" + breite).toBe("var(--tap)");
+      const c = R.rechnen(PILE("hell", el("form", "tb-vertr-form"), el("label", "tb-vertr-check")), { breite });
+      expect(c.get("min-height").wert, "check @" + breite).toBe("var(--tap)");
+      const k = R.rechnen(PILE("hell", el("div", "tb-vertr-block"), el("div", "tb-werkzeug"), el("button", "tb-knopf")), { breite });
+      expect(k.get("min-height").wert, "knopf @" + breite).toBe("var(--tap)");
+    }
+  });
+  it("rien ne déborde : min-width:0 sur les cadres, la note passe à la ligne, le plan défile dans tb-matrix", () => {
+    for (const k of [".tb-vertr-block", ".tb-vertr-liste", ".tb-vertr-fenster", ".tb-vertr-form", ".tb-vertr-uebergabe"]) {
+      expect(DECLS.find((d) => d.sel === k && d.prop === "min-width").value, k).toBe("0");
+    }
+    expect(DECLS.find((d) => d.sel === ".tb-vertr-notiz" && d.prop === "white-space").value).toBe("pre-wrap");
+    expect(DECLS.find((d) => d.sel === ".tb-vertr-notiz" && d.prop === "overflow-wrap").value).toBe("break-word");
+  });
+});
+
+// ------------------------------------------------------------------ C1-c · Wochenvorrat (§27)
+describe("⑫ C1-c : Wochenvorrat (§27) — la réserve de la KW", () => {
+  const VR = ["tb-vorrat", "tb-vorrat-kopf", "tb-vorrat-unter", "tb-vorrat-funktion", "tb-vorrat-funktion--vertretung", "tb-vorrat-thema",
+    "tb-vorrat-thema-titel", "tb-vorrat-liste", "tb-vorrat-fall", "tb-vorrat-fall--rot", "tb-vorrat-fall--orange", "tb-vorrat-fall--info",
+    "tb-vorrat-text", "tb-vorrat-meta", "tb-vorrat-aufgabe", "tb-vorrat-aktion", "tb-vorrat-meldung", "tb-vorrat-quelle"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(VR.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-vorrat")).sort()).toEqual([...VR].sort());
+    expect(VR.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 27 est posée après 19 (F1) et 18, avant 17 (qui reste la dernière)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 27 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-vorrat/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] texte, objets, « Aufgabe läuft », titres et messages se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["kopf>h3", wert(".tb-vorrat-kopf>h3", "color"), F], ["unter", wert(".tb-vorrat-unter", "color"), F],
+        ["funktion>h4", wert(".tb-vorrat-funktion>h4", "color"), F], ["vertretung>h4", wert(".tb-vorrat-funktion--vertretung>h4", "color"), F],
+        ["thema-titel", wert(".tb-vorrat-thema-titel", "color"), H], ["text", wert(".tb-vorrat-text", "color"), H],
+        ["meta", wert(".tb-vorrat-meta", "color"), H], ["aufgabe", wert(".tb-vorrat-aufgabe", "color"), H],
+        ["meldung (surface)", wert(".tb-vorrat-meldung", "color"), F], ["meldung (tâche)", wert(".tb-vorrat-meldung", "color"), H],
+        ["quelle", wert(".tb-vorrat-quelle", "color"), F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("« In Geplant übernehmen », « Als Aufgabe » et le choix du jour font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        const m = R.rechnen(PILE("hell", el("section", "tb-vorrat"), el("ul", "tb-vorrat-liste"), el("li", "tb-vorrat-fall"), el("div", "tb-vorrat-aktion"), el("button", k)), { breite });
+        expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+        expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+      }
+      const w = R.rechnen(PILE("hell", el("section", "tb-vorrat"), el("div", "tb-vorrat-aktion"), el("button", "tb-feld-text")), { breite });
+      expect((w.get("min-height") || {}).wert, "JosanWahl @" + breite).toBe("var(--tap)");
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe, aucun nowrap", () => {
+    for (const k of [".tb-vorrat", ".tb-vorrat-kopf", ".tb-vorrat-funktion", ".tb-vorrat-thema", ".tb-vorrat-liste", ".tb-vorrat-fall", ".tb-vorrat-aktion"]) {
+      expect(wert(k, "min-width"), k).toBe("0");
+    }
+    for (const k of [".tb-vorrat", ".tb-vorrat-text", ".tb-vorrat-meta", ".tb-vorrat-thema-titel"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    for (const k of [".tb-vorrat-kopf", ".tb-vorrat-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 27 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
+    expect(ohneKommentare(sec), "ni pastille ni badge").not.toMatch(/badge|pastille|tb-vorrat-zahl/);
   });
 });

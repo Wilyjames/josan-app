@@ -10,6 +10,9 @@
 //  ⑥ A+2 (fiche TB.2 FICHE 2) : hinweisLesen, hinweisBestaetigen, auskunft, schwaerzen — paramètres p_* du contrat
 //     §2 ter (tous passés, null compris ; aucun profil pour l'Auskunft) ; la démo rend les mêmes formes et les
 //     mêmes refus, dans le même ordre que 20261125100000 ; HINWEIS_FASSUNG = tagesbericht_hinweis_fassung().
+//  ⑦ D2 (étape D, clé tagesbericht:vertretung — contrat D1 à confirmer) : vertretung_lesen, vertretungsplan,
+//     fenster_schreiben, kann_nicht, rang/geteilt par stamm_schreiben ; la démo : mêmes formes, mêmes refus (42501, 22023,
+//     PT409 → KONFLIKT_CODE), NON-FUITE (aucun statut, aucune source, aucune catégorie) ; clé AUS = 42501 et lectures d'hier au bit près.
 //  Supabase simulé (vi.mock) : aucun appel réseau. Données inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -21,13 +24,17 @@ vi.mock("../../../lib/storage.js", () => ({ get DEMO() { return zustand.demo; } 
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT } from "../repository.js";
+import {
+  tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT,
+  vertretungRepository as vrepo, VERTRETUNG_RPC, fensterNutzlast, rangOp, geteiltOp, KONFLIKT_CODE,
+} from "../repository.js";
 import { TEXT_MAX, HINWEIS_FASSUNG, AUFBEWAHRUNG } from "../konstanten.js";
 import {
   demoSpeicherErstellen, _demoZuruecksetzen, demoStoerungSetzen, demoTagesbericht, DEMO_ICH, DEMO_PROFILE, DEMO_THEMEN,
 } from "../demo.js";
 import { feiertageLand } from "../../../lib/feiertageLand.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 
 const KONFLIKT = "Ein anderes Gerät war schneller — bitte neu laden";
 let aufrufe;
@@ -74,12 +81,35 @@ describe("① les RPC du contrat", () => {
     const genannt = [...quelle.matchAll(/supabase\.rpc\("([a-z_]+)"/g)].map((m) => m[1]).sort();
     const LOT5 = ["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_stand"];
     const DS = ["tagesbericht_auskunft", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen", "tagesbericht_text_schwaerzen"];
+    // G3 (Lernen, 20261125230000) : ses trois RPC
+    const G3 = ["tagesbericht_lernen_ablehnen", "tagesbericht_lernen_annehmen", "tagesbericht_lernen_lesen"];
+    // D2 : les RPC de l'étape D (contrat D1 à confirmer) — vérifiées contre la migration de D1 au bloc ⑦
+    const D = [...VERTRETUNG_RPC];
+    const VORRAT = ["tagesbericht_vorrat_lesen"];   // C1 (20261125210000, clé tagesbericht:vorrat)
+    expect(genannt.filter((n) => D.includes(n))).toEqual(D);
+    genannt.splice(0, genannt.length, ...genannt.filter((n) => !D.includes(n)));
+    // E (section E de repository.js, 20261125240000) : jugés à part, ci-dessous
+    const E = ["tagesbericht_hindernis_auszuege", "tagesbericht_messpunkt_schreiben", "tagesbericht_ziele_jauge", "tagesbericht_ziele_lesen",
+      "tagesbericht_ziele_schreiben", "tagesbericht_zielbezug_schreiben"];
+    const migE = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125240000_tagesbericht_ziele.sql"), "utf8");
+    expect(genannt.filter((n) => E.includes(n))).toEqual([...E].sort());
+    for (const n of E) expect(migE, n).toContain(`create or replace function public.${n}(`);
+    genannt.splice(0, genannt.length, ...genannt.filter((n) => !E.includes(n)));
+    // A+3 (section A+3 de repository.js, 20261125310000) : jugé à part
+    const A3 = ["tagesbericht_stufen_schwaerzen"];
+    const migA3 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125310000_tagesbericht_dsgvo_etapes.sql"), "utf8");
+    expect(genannt.filter((n) => A3.includes(n))).toEqual(A3);
+    for (const n of A3) expect(migA3, n).toContain(`create or replace function public.${n}(`);
+    genannt.splice(0, genannt.length, ...genannt.filter((n) => !A3.includes(n)));
     expect(genannt).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
-      "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen"]);
+      ...G3, "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen",
+      "tagesbericht_vorrat_lesen"]);
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
     const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
     const migDs = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
-    for (const n of genannt) expect(DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
+    const migG3 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125230000_tagesbericht_lernen.sql"), "utf8");
+    const migC = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125210000_tagesbericht_vorrat.sql"), "utf8");
+    for (const n of genannt) expect(VORRAT.includes(n) ? migC : G3.includes(n) ? migG3 : DS.includes(n) ? migDs : LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
     // A+2 : jamais la purge (A+1b, service_role seul) depuis le client
     expect(quelle).not.toMatch(/aufbewahrung_purgen/);
   });
@@ -109,6 +139,12 @@ describe("② les refus : { fehler, code }", () => {
   it("40001 rendu tel quel (l'écran recharge)", async () => {
     antwort({ data: null, error: { code: "40001", message: KONFLIKT } });
     expect(await repo.tagSchreiben({ datum: "2026-11-23", tag: {}, version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+  });
+
+  it("FIX6 : PT409 (version dépassée, HTTP 409, jamais rejoué par PostgREST) = le même conflit que 40001 pour les écrans", async () => {
+    antwort({ data: null, error: { code: "PT409", message: KONFLIKT } });
+    expect(await repo.tagSchreiben({ datum: "2026-11-23", tag: {}, version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+    expect(fehlerAus({ code: "PT409", message: "" })).toEqual({ fehler: KONFLIKT, code: "40001" });
   });
 
   it("42501 : le message du serveur ; un texte technique anglais devient générique", async () => {
@@ -613,5 +649,339 @@ describe("⑥ A+2 · Datenschutz : la porte et la démo (contrat §2 ter)", () =
     expect(nach.filter((k) => Object.prototype.hasOwnProperty.call(k, "vorher")).map((k) => [k.feld, k.am, k.vorher])).toEqual(alt.map((k) => [k.feld, k.am, null]));
     expect(nach.at(-1)).toMatchObject({ art: "geschwaerzt", feld: "verlauf", thema_id: null, durch: "selbst" });
     expect(s.schwaerzen({ p_datum: tag.datum, p_feld: "verlauf", p_version: r.version })).toEqual({ fehler: "Nichts zu schwärzen", code: "22023" });
+  });
+});
+
+// ============================================================
+describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
+  const HEUTE = "2026-11-24";   // mardi ; jours ouvrés suivants : 25, 26, 27.11, 30.11, 01.12, 02.12, 03.12, 04.12, 07.12…
+  // la démo suit la carte (clé du module ET tagesbericht:vertretung) comme le serveur ; ici : allumée, sauf mention
+  const neu = (o = {}) => demoSpeicherErstellen({ heute: HEUTE, vertretung: true, ...o });
+  const AUS = { fehler: "Vertretungs-Funktionen sind ausgeschaltet", code: "42501" };
+  const P = DEMO_PROFILE;
+  // les libellés de statut et les catégories d'absence : jamais dans ce que reçoit un remplaçant
+  const LIBELLES = ["urlaub", "krank", "frei", "Urlaub", "Krank", "Frei", "Abwesend", "Nicht verfügbar", "quelle", "selbst", "leitung", "grund", "kategorie"];
+  const D1_MIGRATION = (() => {
+    const dir = path.resolve(process.cwd(), "supabase/migrations");
+    const f = fs.readdirSync(dir).find((n) => n.startsWith("20261125200000_") && !/inverse|rueck|down/i.test(n));
+    return f ? path.join(dir, f) : null;
+  })();
+
+  it("les RPC : vertretung_lesen(p_von, p_bis), vertretungsplan(p_von, p_bis), fenster_schreiben(p_fenster, p_version), kann_nicht(p_funktion_id text, p_datum, p_zurueck)", async () => {
+    await vrepo.lesen({ von: "2026-11-24", bis: "2026-12-31" });
+    await vrepo.planLesen({ von: "2026-11-24", bis: "2026-12-24" });
+    await vrepo.fensterSchreiben({ fenster: { von: "2026-12-01", bis: "", grund: "GEHEIM", quelle: "selbst", kategorie: "krank" }, version: "2" });
+    await vrepo.fensterSchreiben({ fenster: { id: "x", profil_id: P.ben, von: "2026-12-01T00:00:00Z", bis: "2026-12-02", archiviert: true } });
+    await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" });
+    await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04", zurueck: true });
+    expect(aufrufe).toEqual([
+      ["tagesbericht_vertretung_lesen", { p_von: "2026-11-24", p_bis: "2026-12-31" }],
+      ["tagesbericht_vertretungsplan", { p_von: "2026-11-24", p_bis: "2026-12-24" }],
+      ["tagesbericht_fenster_schreiben", { p_fenster: { id: null, profil_id: null, von: "2026-12-01", bis: null, archiviert: false }, p_version: 2 }],
+      ["tagesbericht_fenster_schreiben", { p_fenster: { id: "x", profil_id: P.ben, von: "2026-12-01", bis: "2026-12-02", archiviert: true }, p_version: null }],
+      ["tagesbericht_kann_nicht", { p_funktion_id: "abrechnung", p_datum: "2026-12-04", p_zurueck: false }],
+      ["tagesbericht_kann_nicht", { p_funktion_id: "abrechnung", p_datum: "2026-12-04", p_zurueck: true }],
+    ]);
+    // D1 : p_funktion_id est un TEXTE (le code de la fonction), jamais un uuid
+    expect(typeof aufrufe[4][1].p_funktion_id).toBe("string");
+    // aucun motif ne part : un champ glissé (grund, quelle, kategorie) n'est jamais transmis
+    expect(JSON.stringify(aufrufe)).not.toMatch(/GEHEIM|quelle|kategorie|krank/);
+    expect(Object.keys(fensterNutzlast({ grund: "x" })).sort()).toEqual(["archiviert", "bis", "id", "profil_id", "von"]);
+  });
+
+  it("rang et geteilt : UNE op de tagesbericht_stamm_schreiben, bâtie sur la ligne du Stamm, le reste inchangé", async () => {
+    const z = { id: "7b000000-0000-4000-8000-00000000b002", profil_id: P.anna, email: "x@demo.invalid", funktion_id: "abrechnung", art: "vertretung", gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false };
+    const f = { id: "disposition", name: "Disposition", position: 10, archiviert: false };
+    await vrepo.rangSetzen(z, 2);
+    await vrepo.rangSetzen(z, null);
+    await vrepo.geteiltSetzen(f, true);
+    expect(aufrufe).toEqual([
+      ["tagesbericht_stamm_schreiben", { p_ops: [{ art: "zuordnung", id: z.id, profil_id: P.anna, funktion_id: "abrechnung", rolle: "vertretung", gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false, rang: 2 }] }],
+      ["tagesbericht_stamm_schreiben", { p_ops: [{ ...rangOp(z, null) }] }],
+      ["tagesbericht_stamm_schreiben", { p_ops: [{ art: "funktion", id: "disposition", name: "Disposition", position: 10, archiviert: false, geteilt: true }] }],
+    ]);
+    expect(rangOp(z, null).rang).toBeNull();
+    expect(geteiltOp({ ...f, archiviert: true }, "ja")).toMatchObject({ archiviert: true, geteilt: false });
+  });
+
+  it("contrat D1 : les quatre noms, chacun défini par la migration 20261125200000 avec ces paramètres", () => {
+    expect([...VERTRETUNG_RPC]).toEqual(["tagesbericht_fenster_schreiben", "tagesbericht_kann_nicht", "tagesbericht_vertretung_lesen", "tagesbericht_vertretungsplan"]);
+    expect(D1_MIGRATION).toBeTruthy();
+    const mig = fs.readFileSync(D1_MIGRATION, "utf8");
+    for (const n of VERTRETUNG_RPC) expect(mig, n).toContain(`create or replace function public.${n}(`);
+    expect(mig).toContain("public.tagesbericht_kann_nicht(p_funktion_id text, p_datum date, p_zurueck boolean default false)");
+    expect(mig).toContain("public.tagesbericht_fenster_schreiben(p_fenster jsonb, p_version int)");
+    expect(mig).toContain("public.tagesbericht_vertretung_lesen(p_von date, p_bis date)");
+    expect(mig).toContain("public.tagesbericht_vertretungsplan(p_von date, p_bis date)");
+    // version dépassée : PT409, jamais le code de sérialisation dans un corps (règle 20261021225500) — D1 ne lève que
+    //  22023, 42501 et PT409
+    expect(mig).toMatch(/errcode = 'PT409'/);
+    expect([...new Set([...mig.matchAll(/errcode\s*=\s*'(\w+)'/g)].map((m) => m[1]))].sort()).toEqual(["22023", "42501", "PT409"]);
+  });
+
+  it("refus · les messages du serveur tels quels : 42501 clé AUS, 22023 « Rang schon vergeben », PT409 → KONFLIKT_CODE", async () => {
+    antwort({ data: null, error: { code: "42501", message: AUS.fehler } });
+    expect(await vrepo.lesen({ von: HEUTE, bis: HEUTE })).toEqual(AUS);
+    antwort({ data: null, error: { code: "22023", message: "Änderung Nr. 1 ungültig — Rang schon vergeben" } });
+    expect(await vrepo.rangSetzen({ id: "z" }, 1)).toEqual({ fehler: "Änderung Nr. 1 ungültig — Rang schon vergeben", code: "22023" });
+    antwort({ data: null, error: { code: "PT409", message: KONFLIKT } });
+    expect(await vrepo.fensterSchreiben({ fenster: { von: HEUTE }, version: 1 })).toEqual({ fehler: KONFLIKT, code: KONFLIKT_CODE });
+    antwort({ data: null, error: { code: "PGRST202", message: "Could not find the function public.tagesbericht_vertretungsplan" } });
+    expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toEqual({ fehler: "Vertretungsplan konnte nicht geladen werden.", code: "PGRST202" });
+  });
+
+  it("démo · sous DEMO aucune requête ; la démo suit la carte comme le serveur ; une panne simulée est rendue comme le serveur", async () => {
+    zustand.demo = true;
+    // sans la clé (carte absente) : 42501, comme tagesbericht_vertretung_konto
+    expect(await vrepo.lesen({ von: HEUTE, bis: HEUTE })).toEqual(AUS);
+    _demoZuruecksetzen();
+    schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" }));
+    const v = await vrepo.lesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 30) });
+    expect(Object.keys(v).sort()).toEqual(["bis", "fenster", "kann_nicht", "vertreter", "von", "zu_vertreten"]);
+    // PT409 du magasin (comme D1) → KONFLIKT_CODE à la porte, comme fehlerAus pour le serveur
+    expect(await vrepo.fensterSchreiben({ fenster: { von: "2027-03-01", bis: "2027-03-02" }, version: 4 })).toEqual({ fehler: KONFLIKT, code: KONFLIKT_CODE });
+    demoStoerungSetzen("42501");
+    expect(await vrepo.planLesen({ von: HEUTE, bis: HEUTE })).toMatchObject({ code: "42501" });
+    demoStoerungSetzen(KONFLIKT_CODE);
+    expect(await vrepo.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })).toMatchObject({ code: KONFLIKT_CODE });
+    expect(aufrufe).toEqual([]);
+    schalterLeserSetzen(null);
+  });
+
+  it("démo · Anna : l'Abrechnung « zu vertreten » les jours d'absence de Ben (rang 1), sa fenêtre future, sans un mot du motif", () => {
+    const s = neu();
+    const v = s.vertretungLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 30) });
+    expect(v.zu_vertreten).toEqual(expect.arrayContaining([{ funktion_id: "abrechnung", datum: "2026-12-04", rang: 1 }, { funktion_id: "abrechnung", datum: "2026-12-07", rang: 1 }]));
+    for (const x of v.zu_vertreten) expect(Object.keys(x).sort()).toEqual(["datum", "funktion_id", "rang"]);
+    expect(v.fenster).toEqual([{ id: expect.any(String), profil_id: DEMO_ICH, von: "2026-12-15", bis: "2026-12-19", version: 1, archiviert: false, rueckwirkend: false }]);
+    // la Disposition est partagée : Anna absente, David la tient — Ben (rang 1) n'est pas appelé
+    expect(neu({ ich: P.ben }).vertretungLesen({ von: "2026-12-15", bis: "2026-12-19" }).zu_vertreten).toEqual([]);
+    expect(v.vertreter).toEqual([{ funktion_id: "disposition", profil_id: P.ben, rang: 1 }]);
+    // NON-FUITE
+    const json = JSON.stringify(v);
+    for (const mot of LIBELLES) expect(json, mot).not.toContain(mot);
+    expect(JSON.stringify(v.zu_vertreten)).not.toContain(P.ben);
+  });
+
+  it("démo · borné comme vertretung_aktiv : jamais avant heute − 7 ni après heute + 90 ; refus · plus de 62 jours → 22023", () => {
+    const s = neu();
+    const v = s.vertretungLesen({ von: berlinTagPlus(HEUTE, -60), bis: HEUTE });
+    for (const x of v.zu_vertreten) expect(x.datum >= berlinTagPlus(HEUTE, -7)).toBe(true);
+    // Ben a des jours d'Urlaub il y a trois semaines : ils ne sortent pas
+    const alt = s._stand().tage.filter((g) => g.profil_id === P.ben && g.status === "urlaub" && g.datum < berlinTagPlus(HEUTE, -7));
+    expect(alt.length).toBeGreaterThan(0);
+    for (const g of alt) expect(v.zu_vertreten.some((x) => x.datum === g.datum)).toBe(false);
+    expect(s.vertretungLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 63) })).toEqual({ fehler: "Zeitraum ungültig (höchstens 62 Tage)", code: "22023" });
+    expect(s.vertretungLesen({ von: HEUTE, bis: "2026-11-23" })).toMatchObject({ code: "22023" });
+  });
+
+  it("démo · David : la Verwaltung pendant la fenêtre FUTURE de Carla, sauf le jour de son « Kann nicht »", () => {
+    const v = neu({ ich: P.david }).vertretungLesen({ von: HEUTE, bis: berlinTagPlus(HEUTE, 30) });
+    const verw = v.zu_vertreten.filter((x) => x.funktion_id === "verwaltung").map((x) => x.datum);
+    expect(verw).toEqual(["2026-12-01", "2026-12-03"]);
+    expect(v.kann_nicht).toEqual([{ funktion_id: "verwaltung", datum: "2026-12-02" }]);
+    expect(JSON.stringify(v)).not.toContain(P.carla);
+  });
+
+  it("démo · Vertretungsplan (leitung) : partagée, ungedeckt, fenêtres avec quelle, rangs ; refus · un bureau → 42501", () => {
+    const s = neu();
+    const plan = s.vertretungsplan({ von: "2026-11-30", bis: "2026-12-07" });
+    const am = (f, d) => plan.tage.find((x) => x.funktion_id === f && x.datum === d);
+    expect(plan.funktionen.find((f) => f.id === "disposition").geteilt).toBe(true);
+    expect(am("verwaltung", "2026-12-01")).toMatchObject({ traeger: P.david, art: "vertretung", rang: 1, werktag: true });
+    expect(am("verwaltung", "2026-12-02")).toMatchObject({ traeger: null, art: "ungedeckt", werktag: true, konflikt: false });
+    expect(am("abrechnung", "2026-12-04")).toMatchObject({ traeger: P.anna, art: "vertretung", rang: 1 });
+    expect(am("abrechnung", "2026-12-05")).toMatchObject({ traeger: P.ben, art: "haupt", werktag: false });
+    expect(plan.fenster.every((f) => f.quelle === "selbst" || f.quelle === "leitung")).toBe(true);
+    expect(plan.fenster.some((f) => f.archiviert)).toBe(false);
+    expect(plan.raenge).toEqual(expect.arrayContaining([expect.objectContaining({ funktion_id: "verwaltung", profil_id: P.david, rang: 1 })]));
+    expect(plan.kann_nicht).toEqual([{ funktion_id: "verwaltung", datum: "2026-12-02", profil_id: P.david }]);
+    expect(neu({ leitung: false }).vertretungsplan({ von: "2026-11-30", bis: "2026-12-07" })).toEqual({ fehler: "Keine Berechtigung", code: "42501" });
+  });
+
+  it("démo · fenêtre : poser (future), relire, déplacer (version + 1), archiver — jamais effacée", () => {
+    const s = neu({ ich: P.ben, leitung: false });
+    const f = s.fensterSchreiben({ fenster: { von: "2027-01-11", bis: "2027-01-15" }, version: null });
+    expect(f).toEqual({ id: expect.any(String), profil_id: P.ben, von: "2027-01-11", bis: "2027-01-15", version: 1, archiviert: false, rueckwirkend: false });
+    expect(s.vertretungLesen({ von: "2027-01-01", bis: "2027-01-31" }).fenster).toEqual([f]);
+    const g = s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: null }, version: 1 });
+    expect(g).toMatchObject({ version: 2, bis: null });
+    const rejeu = s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: null }, version: 1 });
+    expect(rejeu).toEqual(g);
+    const a = s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: null, archiviert: true }, version: 2 });
+    expect(a).toMatchObject({ version: 3, archiviert: true });
+    expect(s.vertretungLesen({ von: "2027-01-01", bis: "2027-01-31" }).fenster).toEqual([]);
+    expect(s._stand().fenster.some((x) => x.id === f.id)).toBe(true);
+    expect(s.fensterSchreiben({ fenster: { id: f.id, von: "2027-01-11", bis: "2027-01-12" }, version: 3 })).toEqual({ fehler: "Abwesenheit ist archiviert", code: "22023" });
+    // D1 : archiver à nouveau = rejeu (la fenêtre telle quelle, quelle que soit la version), rien ne bouge
+    const vorher = JSON.stringify(s._stand());
+    expect(s.fensterSchreiben({ fenster: { id: f.id, archiviert: true }, version: 1 })).toEqual(a);
+    expect(JSON.stringify(s._stand())).toBe(vorher);
+    // archiver une fenêtre qui n'existe pas → 22023
+    expect(s.fensterSchreiben({ fenster: { id: "7b000000-0000-4000-8000-0000000f9999", archiviert: true }, version: 1 })).toEqual({ fehler: "Eingabe ungültig — keine Abwesenheit", code: "22023" });
+  });
+
+  it("démo · D1 : fenêtre RÉTROACTIVE permise et marquée rueckwirkend ; bornes von ≥ 2026-01-01 et ≤ heute + 400", () => {
+    const s = neu({ ich: P.ben, leitung: false });
+    const f = s.fensterSchreiben({ fenster: { von: "2026-11-02", bis: "2026-11-06" }, version: null });
+    expect(f).toMatchObject({ von: "2026-11-02", rueckwirkend: true, version: 1 });
+    // heute − 7 pile : pas encore rétroactif
+    expect(s.fensterSchreiben({ fenster: { von: "2026-11-17", bis: "2026-11-17" }, version: null })).toMatchObject({ rueckwirkend: false });
+    // la marque reste (trace) : allonger dans le futur ne l'efface pas
+    expect(s.fensterSchreiben({ fenster: { id: f.id, von: "2026-11-02", bis: "2026-11-09" }, version: 1 })).toMatchObject({ rueckwirkend: true, version: 2 });
+    const DATUM = { fehler: "Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)", code: "22023" };
+    expect(s.fensterSchreiben({ fenster: { von: "2025-12-31", bis: null }, version: null })).toEqual(DATUM);
+    expect(s.fensterSchreiben({ fenster: { von: berlinTagPlus(HEUTE, 401), bis: null }, version: null })).toEqual(DATUM);
+    expect(s.fensterSchreiben({ fenster: { von: berlinTagPlus(HEUTE, 400), bis: null }, version: null })).toMatchObject({ rueckwirkend: false });
+  });
+
+  it("refus · démo, D1 : un compte bureau et l'id de la fenêtre d'un AUTRE → 42501 ; la leitung → 22023 « wechselt nie die Person »", () => {
+    const fremd = neu().vertretungsplan({ von: "2026-12-01", bis: "2026-12-31" }).fenster.find((f) => f.profil_id === P.carla);
+    expect(fremd).toBeTruthy();
+    const buero = neu({ leitung: false });
+    const vorher = JSON.stringify(buero._stand());
+    expect(buero.fensterSchreiben({ fenster: { id: fremd.id, von: fremd.von, bis: fremd.bis }, version: fremd.version }))
+      .toEqual({ fehler: "Keine Berechtigung — nur die eigene Abwesenheit", code: "42501" });
+    expect(buero.fensterSchreiben({ fenster: { id: fremd.id, archiviert: true }, version: fremd.version }))
+      .toEqual({ fehler: "Keine Berechtigung — nur die eigene Abwesenheit", code: "42501" });
+    expect(JSON.stringify(buero._stand())).toBe(vorher);
+    expect(neu().fensterSchreiben({ fenster: { id: fremd.id, profil_id: P.ben, von: fremd.von, bis: fremd.bis }, version: fremd.version }))
+      .toEqual({ fehler: "Eingabe ungültig — eine Abwesenheit wechselt nie die Person", code: "22023" });
+  });
+
+  it("démo · la leitung pose la fenêtre d'un autre (l'appel du matin) : quelle « leitung » au plan seulement", () => {
+    const s = neu();
+    const f = s.fensterSchreiben({ fenster: { profil_id: P.ben, von: HEUTE, bis: HEUTE }, version: null });
+    expect(f).not.toHaveProperty("quelle");
+    expect(s.vertretungsplan({ von: HEUTE, bis: HEUTE }).fenster.find((x) => x.id === f.id).quelle).toBe("leitung");
+    expect(s.vertretungLesen({ von: HEUTE, bis: HEUTE }).zu_vertreten).toEqual([{ funktion_id: "abrechnung", datum: HEUTE, rang: 1 }]);
+  });
+
+  it.each([
+    ["bis avant von", { von: "2026-12-10", bis: "2026-12-09" }, null, "Abwesenheit: bis liegt vor von", "22023"],
+    ["date illisible", { von: "10.12.2026", bis: null }, null, "Abwesenheit: von und bis als Datum (bis leer = bis auf Weiteres)", "22023"],
+    ["plus de 400 jours", { von: "2027-01-01", bis: "2028-02-05" }, null, "Abwesenheit: höchstens 400 Tage", "22023"],
+    ["chevauche sa fenêtre du 15.12", { von: "2026-12-18", bis: "2026-12-22" }, null, "Abwesenheit überschneidet sich mit einer anderen — bitte die bestehende ändern", "22023"],
+    ["version d'une fenêtre neuve ≠ 0 (PT409 comme D1)", { von: "2027-03-01", bis: "2027-03-02" }, 4, KONFLIKT, "PT409"],
+    ["pas un objet", null, null, "Eingabe ungültig — keine Abwesenheit", "22023"],
+  ])("refus · démo, fenêtre : %s → %s, rien écrit", (_n, fenster, version, text, code) => {
+    const s = neu();
+    const vorher = JSON.stringify(s._stand());
+    expect(s.fensterSchreiben({ fenster, version })).toEqual({ fehler: text, code });
+    expect(JSON.stringify(s._stand())).toBe(vorher);
+  });
+
+  it("refus · démo : un bureau pour un autre → 42501 ; version périmée → PT409 ; personne partie → 22023 ; rien écrit", () => {
+    const buero = neu({ leitung: false });
+    const vorher = JSON.stringify(buero._stand());
+    expect(buero.fensterSchreiben({ fenster: { profil_id: P.ben, von: "2027-01-04", bis: null } })).toEqual({ fehler: "Keine Berechtigung — nur die eigene Abwesenheit", code: "42501" });
+    const eigene = buero.vertretungLesen({ von: "2026-12-01", bis: "2026-12-31" }).fenster[0];
+    expect(buero.fensterSchreiben({ fenster: { id: eigene.id, von: "2026-12-15", bis: "2026-12-16" }, version: 7 })).toEqual({ fehler: KONFLIKT, code: "PT409" });
+    expect(JSON.stringify(buero._stand())).toBe(vorher);
+    expect(neu().fensterSchreiben({ fenster: { profil_id: P.eva, von: "2027-01-04", bis: null } })).toEqual({ fehler: "Person unbekannt oder kein aktives Büro-Konto", code: "22023" });
+  });
+
+  it("démo · « Kann nicht vertreten » : le rang suivant (ici aucun) → ungedeckt ; rejeu = la même réponse", () => {
+    const s = neu({ ich: P.david });
+    expect(s.kannNicht({ funktion_id: "verwaltung", datum: "2026-12-01" })).toEqual({ funktion_id: "verwaltung", datum: "2026-12-01", kann_nicht: true });
+    expect(s.kannNicht({ funktion_id: "verwaltung", datum: "2026-12-01" })).toEqual({ funktion_id: "verwaltung", datum: "2026-12-01", kann_nicht: true });
+    expect(s.vertretungLesen({ von: HEUTE, bis: "2026-12-31" }).zu_vertreten.filter((x) => x.funktion_id === "verwaltung").map((x) => x.datum)).toEqual(["2026-12-03"]);
+    expect(s._stand().kannNicht.filter((k) => k.datum === "2026-12-01")).toHaveLength(1);
+  });
+
+  it("démo · « Doch vertreten » (zurueck) : l'absage est ARCHIVÉE, jamais effacée ; le jour revient ; sans absage = sans effet", () => {
+    const s = neu({ ich: P.david });
+    const n = s._stand().kannNicht.length;
+    expect(s.kannNicht({ funktion_id: "verwaltung", datum: "2026-12-02", zurueck: true })).toEqual({ funktion_id: "verwaltung", datum: "2026-12-02", kann_nicht: false });
+    const st = s._stand().kannNicht;
+    expect(st).toHaveLength(n);   // rien d'effacé
+    expect(st.find((k) => k.datum === "2026-12-02").archiviert_am).toEqual(expect.any(String));
+    const v = s.vertretungLesen({ von: HEUTE, bis: "2026-12-31" });
+    expect(v.kann_nicht).toEqual([]);
+    expect(v.zu_vertreten.filter((x) => x.funktion_id === "verwaltung").map((x) => x.datum)).toEqual(["2026-12-01", "2026-12-02", "2026-12-03"]);
+    // rejeu du retrait : sans effet, rien ne bouge
+    const vorher = JSON.stringify(s._stand());
+    expect(s.kannNicht({ funktion_id: "verwaltung", datum: "2026-12-02", zurueck: true })).toEqual({ funktion_id: "verwaltung", datum: "2026-12-02", kann_nicht: false });
+    expect(JSON.stringify(s._stand())).toBe(vorher);
+    // retirer sans être remplaçant en vigueur → 42501
+    expect(neu({ ich: P.ben }).kannNicht({ funktion_id: "verwaltung", datum: "2026-12-02", zurueck: true })).toMatchObject({ code: "42501" });
+  });
+
+  it.each([
+    ["pas appelé ce jour (Ben présent)", { ich: DEMO_ICH }, { funktion_id: "abrechnung", datum: "2026-11-25" }, "Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht", "42501"],
+    ["titulaire, pas remplaçant", { ich: DEMO_PROFILE.ben }, { funktion_id: "abrechnung", datum: "2026-12-04" }, "Keine Berechtigung — du vertrittst diese Funktion an diesem Tag nicht", "42501"],
+    ["jour passé", { ich: DEMO_ICH }, { funktion_id: "abrechnung", datum: "2026-11-23" }, "Datum ungültig — heute oder später (höchstens 90 Tage im Voraus)", "22023"],
+    ["fonction inconnue", { ich: DEMO_ICH }, { funktion_id: "lager", datum: "2026-12-04" }, "Funktion unbekannt", "22023"],
+  ])("refus · démo, Kann nicht : %s → %s, rien écrit", (_n, o, args, text, code) => {
+    const s = neu(o);
+    const vorher = JSON.stringify(s._stand());
+    expect(s.kannNicht(args)).toEqual({ fehler: text, code });
+    expect(JSON.stringify(s._stand())).toBe(vorher);
+  });
+
+  it("démo · le rang au référentiel ; refus · « Rang schon vergeben », deux titulaires sans la case, retirer la case → 22023, tout ou rien", () => {
+    const s = neu();
+    const stamm = s.stammLesen();
+    const z = (id) => stamm.zuordnungen.find((x) => x.id === id);
+    expect(s.stammSchreiben([rangOp(z("7b000000-0000-4000-8000-00000000b004"), 3)])).toEqual({ angewendet: 1 });
+    expect(s._stand().zuordnungen.find((x) => x.id === "7b000000-0000-4000-8000-00000000b004").rang).toBe(3);
+    const vorher = JSON.stringify(s._stand());
+    const carla = { art: "zuordnung", id: "7b000000-0000-4000-8000-00000000b0f1", profil_id: P.carla, funktion_id: "abrechnung", gueltig_ab: "2026-12-01", gueltig_bis: null };
+    expect(s.stammSchreiben([{ ...carla, rolle: "vertretung", rang: 1 }])).toEqual({ fehler: "Änderung Nr. 1 ungültig — Rang schon vergeben", code: "22023" });
+    expect(s.stammSchreiben([{ art: "person", profil_id: P.ben, std_von: "07:00", std_bis: "15:00" }, { ...carla, rolle: "haupt" }]))
+      .toEqual({ fehler: "Änderung Nr. 2 ungültig — Zwei Hauptverantwortliche gleichzeitig nur bei geteilter Funktion", code: "22023" });
+    expect(s.stammSchreiben([geteiltOp(stamm.funktionen.find((f) => f.id === "disposition"), false)]))
+      .toEqual({ fehler: "Änderung Nr. 1 ungültig — Die Funktion hat zwei Hauptverantwortliche gleichzeitig — erst eine Zuordnung beenden", code: "22023" });
+    expect(s.stammSchreiben([{ ...carla, rolle: "vertretung", rang: 0 }])).toMatchObject({ code: "22023" });
+    expect(JSON.stringify(s._stand())).toBe(vorher);
+    // la case posée, le second titulaire passe
+    expect(s.stammSchreiben([geteiltOp(stamm.funktionen.find((f) => f.id === "abrechnung"), true), { ...carla, rolle: "haupt" }])).toEqual({ angewendet: 2 });
+    expect(s.vertretungsplan({ von: "2026-12-04", bis: "2026-12-04" }).tage.find((x) => x.funktion_id === "abrechnung")).toMatchObject({ traeger: P.carla, art: "haupt" });
+  });
+
+  it("clé AUS (vertretung:false) : les quatre RPC D → 42501 ; le référentiel ignore rang et geteilt (Stufe A) ; rien écrit par un refus", () => {
+    const aus = neu({ vertretung: false });
+    const vorher = JSON.stringify(aus._stand());
+    for (const r of [aus.vertretungLesen({ von: HEUTE, bis: HEUTE }), aus.vertretungsplan({ von: HEUTE, bis: HEUTE }),
+      aus.fensterSchreiben({ fenster: { von: HEUTE, bis: HEUTE } }), aus.kannNicht({ funktion_id: "abrechnung", datum: "2026-12-04" })]) expect(r).toEqual(AUS);
+    expect(JSON.stringify(aus._stand())).toBe(vorher);
+    const carla = { art: "zuordnung", id: "7b000000-0000-4000-8000-00000000b0f1", profil_id: P.carla, funktion_id: "abrechnung", rolle: "haupt", gueltig_ab: "2026-12-01", gueltig_bis: null, rang: 1 };
+    expect(aus.stammSchreiben([carla])).toEqual({ angewendet: 1 });
+    // D1 clé AUS : le rang de l'op est ignoré (un haupt n'en a jamais) ; le Stamm d'hier ne le montre pas
+    expect(aus._stand().zuordnungen.find((x) => x.id === carla.id).rang).toBeNull();
+    expect(aus.stammLesen().zuordnungen.find((x) => x.id === carla.id)).not.toHaveProperty("rang");
+  });
+
+  it("hooks · éteint : une clé de cache à part (jamais celle d'une période) ; relire = Vertretung, plan, rapport", async () => {
+    const { vertretungSchluessel, vertretungsplanSchluessel, vertretungNeuLaden } = await import("../hooks.js");
+    expect(vertretungSchluessel(HEUTE, HEUTE)).toEqual(["tagesbericht", "vertretung", HEUTE, HEUTE]);
+    expect(vertretungSchluessel(HEUTE, HEUTE, false)).toEqual(["tagesbericht", "vertretung", "aus"]);
+    expect(vertretungsplanSchluessel(HEUTE, HEUTE, false)).toEqual(["tagesbericht", "vertretungsplan", "aus"]);
+    const client = { invalidateQueries: vi.fn(async () => {}) };
+    await vertretungNeuLaden(client);
+    expect(client.invalidateQueries.mock.calls.map((c) => c[0].queryKey)).toEqual([["tagesbericht", "vertretung"], ["tagesbericht", "vertretungsplan"], ["tagesbericht", "bericht"]]);
+  });
+
+  it("clé AUS : les lectures d'hier au bit près ; clé AN (D1) : team, stand, auskunft inchangés, lesen et stammLesen enrichis", () => {
+    const an = neu(), aus = neu({ vertretung: false });
+    const unveraendert = (s) => JSON.stringify([s.team({ von: "2026-10-01", bis: "2026-12-31" }), s.standLesen({ von: "2026-10-01", bis: "2026-11-24" }), s.auskunft(null)]);
+    expect(unveraendert(an)).toBe(unveraendert(aus));
+    const lA = aus.lesen({ von: "2026-10-01", bis: "2026-12-31" }), sA = aus.stammLesen();
+    expect(JSON.stringify([lA, sA])).not.toMatch(/"rang"|"geteilt"|"fenster"|"kann_nicht"|"korrekturen"/);
+    // vertretung_aktiv v1 (AUS) : { funktion_id, datum } seulement
+    for (const x of lA.vertretung_aktiv) expect(Object.keys(x).sort()).toEqual(["datum", "funktion_id"]);
+    // AN : vertretung_aktiv v2 = zu_vertreten de vertretung_lesen (même liste), rang des affectations
+    const lN = an.lesen({ von: "2026-11-24", bis: "2026-12-31" });
+    expect(lN.vertretung_aktiv).toEqual(an.vertretungLesen({ von: "2026-11-24", bis: "2026-12-24" }).zu_vertreten.concat(
+      an.vertretungLesen({ von: "2026-12-25", bis: "2026-12-31" }).zu_vertreten));
+    for (const x of lN.vertretung_aktiv) expect(Object.keys(x).sort()).toEqual(["datum", "funktion_id", "rang"]);
+    expect(lN.zuordnungen.find((z) => z.funktion_id === "abrechnung")).toMatchObject({ art: "vertretung", rang: 1 });
+    expect(lN.zuordnungen.find((z) => z.funktion_id === "disposition")).toMatchObject({ art: "haupt", rang: null });
+    // le reste du rapport : les mêmes octets que clé AUS
+    const ohne = (b) => JSON.stringify({ ...b, vertretung_aktiv: null, zuordnungen: b.zuordnungen.map((z) => { const o = { ...z }; delete o.rang; return o; }) });
+    expect(ohne(lN)).toBe(ohne(aus.lesen({ von: "2026-11-24", bis: "2026-12-31" })));
+    const sN = an.stammLesen();
+    expect(sN.funktionen.find((f) => f.id === "disposition").geteilt).toBe(true);
+    expect(sN.zuordnungen.find((z) => z.funktion_id === "verwaltung" && z.art === "vertretung")).toMatchObject({ rang: 1, korrekturen: [] });
   });
 });

@@ -11,7 +11,7 @@ lignes). La ligne 4041 d'A10 ne change pas : `tagesberichtNav` (schalter.js) ran
 `src/lib/roles.js` et `src/styles.js` : aucun changement (la vue n'entre pas dans `DISPO_ALLOW`).
 
 Dépendances (toutes sur `tb-a12`) : `src/modules/tagesbericht/schalter.js` exporte `darfTagesberichtStand(drole)`
-(sonder.vollzugriff via `istAdmin`, sinon `rechtOderStandard("sonder.tagesbericht_stand", drole, ["chefin","qm"])`) et
+(sonder.vollzugriff via `istAdmin`, sinon `rechtOderStandard("sonder.tagesbericht_stand", drole, ["master","chefin","qm"])`) et
 `tagesberichtMenue(menu, drole, { istHauptprofil, istLeitung, darfStand })` (une clé absente : LE MÊME tableau) ;
 `src/modules/tagesbericht/components/ErfassungsStand.jsx` (export par défaut ; `konto` = l'expéditeur du message Team).
 

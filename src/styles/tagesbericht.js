@@ -3,7 +3,8 @@
 //  Contrat : docs/tagesbericht/VERTRAG-STUFE-A.md §4 — les composants n'emploient QUE
 //  ces classes tb-*. Même discipline que styles/modulPremium.js : UNIQUEMENT des jetons
 //  (var(--…), color-mix) ; aucun hex, aucun rgba, aucun dégradé, aucun !important ;
-//  aucune position fixe ou collante, aucun z-index, aucun transform, aucun filtre ;
+//  aucune position fixe ou collante (une seule exception, nommée : la barre basse de la saisie éclair F1,
+//  .tb-schnell-leiste, §19), aucun z-index, aucun transform, aucun filtre ;
 //  aucun bloc d'impression (charte4b lit le retour d'impression de la maison).
 //  Les ombres passent par --sh-1 / --sh-2 : elles changent avec le thème.
 //
@@ -33,12 +34,30 @@
 //   · ajoutées après le contrat (demandes A4/A6) : tb-filter-liste, tb-hinweis--zukunft.
 //   · tb-kw-fortschritt : un <progress> ou un bloc dont l'enfant porte la largeur.
 //   · tb-reiter : la rangée d'onglets (boutons enfants) ; l'actif porte tb-reiter-aktiv.
+//   · B (dialogue, clé tagesbericht:dialog) : tb-dialog*, tb-funktion--weitergabe (§22, posée avant les §18, 21, 19 et la §17 qui reste la dernière) ;
+//   · D3 (Vertretung, clé tagesbericht:vertretung) : tb-vertr* (§20, après 15, avant 16 bis, 22, 18, 21, 19, 27 et la 17).
+//   · E1–E3 (Ziele, clé tagesbericht:ziele) : tb-ziel*, tb-ziele* (§16 bis, après 20, avant 22).
+//   · Table des sections du module (intégration TB.2) : §19 F1, §20 D3, §21 G3, §22 B, §23 E4, §24 F3/F4, §25 G2,
+//     §26 G1, §27 C1-c (Wochenvorrat) ; §16 bis E1–E3 ; la §17 reste la dernière.
 //   · A11 (champ d'écriture) : tb-schreib*, tb-werkzeugleiste, tb-marker-<gelb|gruen|blau|rosa> (§16) ;
 //     la feuille « Groß schreiben » est un <dialog> ouvert par showModal() : la couche haute du
 //     navigateur la pose au-dessus de tout, sans position fixe ni z-index ici. button.tb-hinweis : 44 px.
 //   · A+2 (Datenschutz, §18) : tb-datenschutz* (section > header + div de paragraphes + div d'actions),
 //     tb-meine-daten (même cadre), tb-meine-daten-jahr (section d'une année), tb-meine-daten-tag (article d'un
 //     jour), tb-korrektur (li, --geschwaerzt), button.tb-schwaerzen (44 px), tb-geschwaerzt (le champ vidé).
+//   · F1 (saisie éclair, §19) : div.tb-status-puecke[role=radiogroup] > button.tb-status-puck[role=radio]
+//     (--an = choisi, --zuletzt = entouré « wie zuletzt ») ; button.tb-knopf.tb-zeit-wieimmer ; section.tb-geplant-block >
+//     header.tb-geplant-kopf + ul > li.tb-geplant-punkt (p.tb-geplant-text + div.tb-geplant-aktion) ; article.tb-thema--zu
+//     > header > h4 > button.tb-thema-umschalter (+ span.tb-thema-vorschau) ; div.tb-schnell-leiste (sticky, bottom 0 —
+//     statique au téléphone tant qu'un champ du jour a le focus) > span.tb-schnell-stand + div.tb-schnell-aktion ;
+//     div.tb-konflikt-zwei > 2 div.tb-konflikt-spalte + div.tb-werkzeug ; div.tb-entwuerfe (span + button.tb-knopf).
+//   · G3 (Lernen, §21, posée entre 18 et 19) : section.tb-lernen > header.tb-lernen-kopf (h3 + p.tb-lernen-meta) ; section.tb-lernen-gruppe
+//     (h4.tb-lernen-gruppe-titel + ul.tb-lernen-liste > li.tb-lernen-vorschlag : p.tb-lernen-text, p.tb-lernen-meta,
+//     div.tb-lernen-form (label.tb-feld), div.tb-lernen-aktion > button.tb-knopf[.tb-knopf-prim] = 44 px).
+//   · C1-c (Wochenvorrat, §27) : section.tb-vorrat > div.tb-vorrat-kopf (h3 + span.tb-vorrat-unter) + div.tb-vorrat-funktion
+//     (--vertretung ; h4) > div.tb-vorrat-thema > p.tb-vorrat-thema-titel + ul.tb-vorrat-liste > li.tb-vorrat-fall
+//     (--rot|--orange|--info) > span.tb-vorrat-text / -meta / -aufgabe + div.tb-vorrat-aktion (button.tb-knopf 44 px,
+//     JosanWahl.tb-feld-text, pleine ligne, 44 px par sa règle de §7) ; p.tb-vorrat-meldung, p.tb-vorrat-quelle.
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 
@@ -456,6 +475,125 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-gespeichert{animation:none}
 }
 
+/* — 20 · La Vertretung (D3, clé tagesbericht:vertretung) : « Meine Vertretung » et le Vertretungsplan de la GF.
+   « Funktion zu vertreten » en couleur d'information (--st-info), jamais une couleur de statut d'absence ;
+   « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Numéro neuf (18 et 19 sont pris par
+   A+2 et F1), posée après 15 et AVANT 18, 19 et 17, qui reste la dernière (bancs ⑦, ⑧, ⑨, ⑩). — */
+.tb-vertr,.tb-vertr-plan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-vertr-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--tinte)}
+.tb-vertr-untertitel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+.tb-vertr-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-vertr-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-info) 30%,var(--flaeche));border-inline-start:4px solid var(--st-info);border-radius:var(--r-m);background:var(--st-info-fl);color:var(--tinte)}
+.tb-vertr-block-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--st-info);overflow-wrap:break-word}
+.tb-vertr-text{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-vertr-themen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0 0 0 var(--sp-4);font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
+.tb-vertr-uebergabe{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border-inline-start:3px solid var(--akzent);border-radius:0 10px 10px 0;background:var(--flaeche);color:var(--tinte)}
+.tb-vertr-von{margin:0;font-size:var(--fs-xs);font-weight:650;color:var(--akzent-tx)}
+.tb-vertr-notiz{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
+.tb-vertr-nichtdran{min-width:0;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.tb-vertr-nichtdran>.tb-hinweis{padding:0 var(--sp-4) var(--sp-3)}
+.tb-vertr-summary{display:flex;align-items:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);cursor:pointer;overflow-wrap:break-word}
+.tb-vertr-summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.tb-vertr-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte)}
+.tb-vertr-fenster{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche-hoch)}
+.tb-vertr-meldung{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-vertr-luecke{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.45;color:var(--st-gefahr);overflow-wrap:break-word}
+.tb-vertr-form{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche-hoch)}
+.tb-vertr-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte);cursor:pointer}
+.tb-vertr-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
+.tb-vertr-alarm{border-color:color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche))}
+.tb-vertr-alarm>.tb-kachel-wert{color:var(--st-gefahr)}
+.tb-vertr-hinweise{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0;list-style:none}
+.tb-vertr-hinweis{padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--st-warn-fl);color:var(--tinte);font-size:var(--fs-sm);line-height:1.45;overflow-wrap:break-word}
+.tb-vertr-hinweis--alarm{border-inline-start-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:650}
+.tb-matrix td.tb-vertr-zelle--gehalten{background:var(--flaeche);color:var(--tinte);font-weight:500}
+.tb-matrix td.tb-vertr-zelle--vertreten{background:var(--st-info-fl);color:var(--st-info)}
+.tb-matrix td.tb-vertr-zelle--ungedeckt{background:var(--st-gefahr-fl);color:var(--st-gefahr);font-weight:700}
+.tb-matrix td.tb-vertr-last{background:var(--flaeche);color:var(--tinte)}
+.tb-matrix td.tb-vertr-last--hoch{background:var(--st-warn-fl);color:var(--st-warn);font-weight:700}
+.tb-vertr-plan :is(th,td){white-space:nowrap}
+@media(max-width:640px){
+  .tb-vertr,.tb-vertr-plan{padding:var(--sp-3)}
+  .tb-vertr-block,.tb-vertr-form{padding:var(--sp-3)}
+}
+
+/* — 16 bis · E · Ziele (étape E1–E3, 25.11.2026, clé tagesbericht:ziele) : « Bezug zu Ziel » et « Hindernis » sous une tâche,
+   « Meine Ziele », l'onglet « Ziele » (Zielkarten, Hindernis-Tafel) ; aucune couleur par personne, aucun classement — */
+.tb-ziel-bezug{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding-top:var(--sp-2);border-top:1px dashed var(--linie)}
+.tb-ziel-bezug>.tb-fehler,.tb-ziel-bezug>.tb-gespeichert{grid-column:1/-1;justify-self:start}
+.tb-ziel-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);font-weight:600;color:var(--tinte);cursor:pointer}
+.tb-ziel-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
+.tb-ziele{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.tb-ziele>.tb-knopf{align-self:flex-start}
+.tb-ziele-inhalt,.tb-ziel-karten{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+@media(min-width:1024px){.tb-ziel-karten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.tb-ziel-zweck{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-body)}
+.tb-ziel-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
+.tb-ziel-karte--zu{border-inline-start-color:var(--linie-stark)}
+.tb-ziel-kopf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tb-ziel-kopf>h4{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
+.tb-ziel-zeile{display:grid;grid-template-columns:minmax(3rem,auto) minmax(0,1fr);align-items:center;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-ziel-zeile>.tb-ziel-wert{grid-column:2}
+.tb-ziel-balken{height:10px;min-width:0;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche-tief);overflow:hidden}
+.tb-ziel-balken-fuellung{display:block;height:100%;border-radius:999px;background:var(--akzent)}
+.tb-ziel-wert{font-size:var(--fs-sm);font-weight:600;color:var(--tinte);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.tb-ziel-jauge,.tb-ziel-ergebnis{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-ziel-jauge[data-klein]{color:var(--tx-body)}
+.tb-ziel-gesten{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-ziel-schritte{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.tb-ziel-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche)}
+.tb-ziel-form>:is(summary,.tb-hinweis,.tb-fehler,.tb-gespeichert,.tb-ziel-schritte,button){grid-column:1/-1}
+.tb-ziel-form>:is(.tb-gespeichert,button){justify-self:start}
+details.tb-ziel-form>summary{list-style:none;justify-self:start}
+details.tb-ziel-form>summary::-webkit-details-marker{display:none}
+.tb-ziel-form .tb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-ziel-eingabe{width:100%;min-height:var(--tap);max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
+.tb-ziel-tafel-bereich{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-ziel-tafel{min-width:0;max-width:100%;overflow-x:auto;box-sizing:border-box}
+.tb-ziel-tafel>table{border-collapse:collapse;min-width:100%;font-size:var(--fs-sm)}
+.tb-ziel-tafel :is(th,td){padding:var(--sp-1) var(--sp-2);border-bottom:1px solid var(--linie);text-align:start;vertical-align:top;color:var(--tinte)}
+.tb-ziel-tafel thead th{font-size:var(--fs-xs);font-weight:650;color:var(--tx-body)}
+.tb-ziel-zelle{white-space:nowrap}
+.tb-ziel-zelle>.tb-knopf{padding:var(--sp-1) var(--sp-3);font-variant-numeric:tabular-nums}
+.tb-ziel-wiederkehrend{display:inline-flex;align-items:center;margin-inline-start:var(--sp-1);padding:2px 8px;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-radius:999px;background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche));color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
+.tb-ziel-auszuege{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche)}
+.tb-ziel-auszug-liste{display:flex;flex-direction:column;gap:var(--sp-1);margin:0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+@media(max-width:640px){
+  .tb-ziel-karte{padding:var(--sp-3)}
+  .tb-ziel-zeile{grid-template-columns:minmax(0,1fr)}
+  .tb-ziel-zeile>.tb-ziel-wert{grid-column:1}
+}
+
+/* — 22 · Le dialogue (étape B, clé tagesbericht:dialog) : fils sous le jour et sous chaque tâche, « Braucht GF », Weitergabe, « Offene Punkte » — */
+.tb-funktion--weitergabe{border-style:dashed;border-inline-start-style:solid;background:color-mix(in oklab,var(--st-ok) 4%,var(--flaeche))}
+.tb-dialog{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-2) 0 0;box-sizing:border-box;border-top:1px dashed var(--linie)}
+.tb-dialog--tag{padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche)}
+.tb-dialog-titel{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-dialog-kopf,.tb-dialog-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-dialog-kopf>:is(.tb-knopf,.tb-knopf-prim),.tb-dialog-aktionen>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-dialog-faden,.tb-dialog-form,.tb-dialog-wg{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-dialog-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-dialog-nachricht,.tb-dialog-punkt{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+.tb-dialog-nachricht--leitung{border-inline-start-color:var(--akzent-tx)}
+.tb-dialog-nachricht--eigen{background:var(--flaeche)}
+.tb-dialog-nachricht--zurueck{border-style:dashed;border-inline-start-style:solid}
+.tb-dialog-nachricht--zurueck .tb-dialog-text{color:var(--tx-muted);font-style:italic}
+.tb-dialog-punkt--dringend{border-inline-start-color:var(--st-gefahr)}
+.tb-dialog-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);overflow-wrap:break-word}
+.tb-dialog-meta>strong{color:var(--tinte);font-weight:650}
+.tb-dialog-text{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte);overflow-wrap:break-word;white-space:pre-wrap}
+.tb-dialog-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte);cursor:pointer}
+.tb-dialog-check>input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent-tx)}
+.tb-dialog-marke{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:600;line-height:1.5;overflow-wrap:break-word}
+.tb-dialog-marke--offen{border-color:color-mix(in oklab,var(--st-warn) 45%,var(--flaeche));background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche))}
+.tb-dialog-marke--dringend{border-color:color-mix(in oklab,var(--st-gefahr) 45%,var(--flaeche));background:color-mix(in oklab,var(--st-gefahr) 10%,var(--flaeche))}
+.tb-dialog-punkte{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+@media(max-width:640px){
+  .tb-dialog--tag{padding:var(--sp-3)}
+  .tb-dialog-aktionen>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
 /* — 18 · Datenschutz (A+2, fiche TB.2 FICHE 2) : la carte Art. 13, « Meine Daten », « Schwärzen » (posée AVANT 17, que A12 garde la dernière) — */
 .tb-datenschutz,.tb-meine-daten{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-meine-daten{border-inline-start-color:var(--linie-stark)}
@@ -483,6 +621,93 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-datenschutz,.tb-meine-daten{padding:var(--sp-3)}
   .tb-datenschutz-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
   .tb-meine-daten-jahr>.tb-werkzeug>.tb-knopf{flex:1 1 auto}
+}
+
+/* — 21 · Lernen (G3, clé tagesbericht:lernen) : les propositions de tâches fixes, par fonction, pour la GF (posée AVANT 19 et 17 ; 17 reste la dernière) — */
+.tb-lernen{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%}
+.tb-lernen-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-lernen-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-lernen-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-lernen-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-lernen-gruppe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);overflow-wrap:break-word}
+.tb-lernen-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-lernen-vorschlag{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.tb-lernen-text{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-lernen-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-lernen-form .tb-feld-text{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.tb-lernen-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+@media(max-width:640px){
+  .tb-lernen-vorschlag{padding:var(--sp-3)}
+  .tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
+
+/* — 19 · La saisie éclair (F1, fiche TB.2 FICHE 3, clé tagesbericht:schnell) : puces de statut, « Wie immer », le Geplant du dernier rapport, tâches repliées, la barre collante, le 40001 en deux colonnes, les entwürfe (posée AVANT 17, que A12 garde la dernière) — */
+.tb-status-puecke{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-status-puck{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-weight:600;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;cursor:pointer;transition:background-color var(--tr-fix),border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.tb-status-puck:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie-stark));background:color-mix(in oklab,var(--akzent) 6%,var(--flaeche))}
+.tb-status-puck--zuletzt{border:2px dashed var(--akzent-tx);color:var(--tinte)}
+.tb-status-puck--an,.tb-status-puck--an:hover{border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font-weight:700;box-shadow:var(--sh-1)}
+.tb-zeit-wieimmer{border-style:dashed;font-variant-numeric:tabular-nums}
+.tb-geplant-block{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-geplant-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-geplant-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-geplant-kopf>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-geplant-block>ul{display:flex;flex-direction:column;gap:0;min-width:0;margin:0;padding:0;list-style:none}
+.tb-geplant-punkt{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-2) 0;border-top:1px solid var(--linie)}
+.tb-geplant-text{margin:0;min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
+.tb-geplant-text>strong{font-weight:650}
+.tb-geplant-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-geplant-aktion>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+.tb-thema--zu{gap:0;padding-block:var(--sp-1)}
+.tb-thema-umschalter{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-1);width:100%;min-width:var(--tap);min-height:var(--tap);margin:0;padding:var(--sp-1) 0;box-sizing:border-box;border:0;border-radius:8px;background:transparent;color:var(--tinte);font:inherit;font-weight:650;line-height:1.4;text-align:left;overflow-wrap:break-word;cursor:pointer}
+.tb-thema-umschalter:hover{color:var(--akzent-tx)}
+.tb-thema-vorschau{min-width:0;font-size:var(--fs-sm);font-weight:400;color:var(--tx-body);overflow-wrap:break-word}
+.tb-schnell-leiste{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-2)}
+.tb-schnell-leiste>.tb-fehler{flex:1 1 100%;min-width:0}
+.tb-schnell-stand{min-width:0;white-space:normal;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.tb-schnell-aktion{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-2);min-width:0;margin-inline-start:auto}
+.tb-schnell-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-konflikt-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--flaeche);color:var(--tinte)}
+.tb-konflikt-zwei>.tb-werkzeug{grid-column:1/-1}
+.tb-konflikt-spalte{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.tb-entwuerfe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-inline-start:3px solid var(--st-warn);border-radius:10px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-sm);font-weight:600;overflow-wrap:break-word}
+.tb-entwuerfe>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
+@media(max-width:639.98px){
+  .tb-konflikt-zwei{grid-template-columns:minmax(0,1fr)}
+  .tb-schnell-aktion{flex:1 1 100%}
+  .tb-schnell-aktion>:is(.tb-knopf,.tb-knopf-prim),.tb-geplant-aktion>.tb-knopf{flex:1 1 auto}
+  /* le clavier du téléphone : tant qu'un champ du jour a le focus, la barre reprend sa place (statique) */
+  .tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within){position:static}
+}
+
+/* — 27 · Wochenvorrat (C1-c, clé tagesbericht:vorrat) : la réserve de la KW sous la KwLeiste ; ni cloche ni pastille (posée AVANT 17, qui reste la dernière) — */
+.tb-vorrat{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--st-info);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-vorrat-kopf>h3{flex:1 1 12rem;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-unter{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
+.tb-vorrat-funktion{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding-top:var(--sp-2);border-top:1px solid var(--linie)}
+.tb-vorrat-funktion>h4{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-funktion--vertretung>h4{color:var(--tx-body)}
+.tb-vorrat-thema{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche-hoch);color:var(--tinte)}
+[data-theme=dark] .tb-vorrat-thema{border-color:var(--linie)}
+.tb-vorrat-thema-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin:0;padding:0;list-style:none}
+.tb-vorrat-fall{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding-inline-start:var(--sp-3);border-inline-start:3px solid var(--linie-stark)}
+.tb-vorrat-fall--rot{border-inline-start-color:var(--st-gefahr)}
+.tb-vorrat-fall--orange{border-inline-start-color:var(--st-warn)}
+.tb-vorrat-fall--info{border-inline-start-color:var(--st-info)}
+.tb-vorrat-text{font-size:var(--fs-sm);line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
+.tb-vorrat-meta{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-vorrat-aufgabe{font-size:var(--fs-xs);font-weight:650;line-height:1.45;color:var(--tx-body)}
+.tb-vorrat-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-vorrat-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-vorrat-meldung{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
+.tb-vorrat-quelle{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
+@media(max-width:639.98px){
+  .tb-vorrat{padding:var(--sp-3)}
+  .tb-vorrat-thema{padding:var(--sp-2) var(--sp-3)}
+  .tb-vorrat-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 
 /* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */

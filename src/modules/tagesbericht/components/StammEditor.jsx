@@ -358,11 +358,8 @@ export function StammEditor({ konten = [] } = {}) {
     uebergabe: uebergabeTeil, personen: personenTeil, einstellungen: einstellungenTeil };
 
   return (
-    <div className="tb-modul tb-stamm">
-      <div className="tb-kopf">
-        <h2 className="tb-kopf-titel">{tt("Stammdaten Tagesbericht")}</h2>
-        <p className="tb-kopf-unter">{tt("Funktionen, Aufgaben und Zuordnungen. Nichts wird gelöscht: Änderungen gelten ab einem Datum, die Vergangenheit bleibt.")}</p>
-      </div>
+    <section className="tb-modul tb-stamm" aria-label={tt("Stammdaten Tagesbericht")}>
+      {/* FIX8 : plus de tb-kopf propre — la bande du Ressort porte le titre (règle de la maison) */}
 
       {lage.laedt && <p className="tb-hinweis">{tt("Stammdaten werden geladen …")}</p>}
       {lage.fehler && <p className="tb-fehler" role="alert">{lage.fehler}</p>}
@@ -400,7 +397,7 @@ export function StammEditor({ konten = [] } = {}) {
           {TEILE[reiter]()}
         </>
       )}
-    </div>
+    </section>
   );
 }
 

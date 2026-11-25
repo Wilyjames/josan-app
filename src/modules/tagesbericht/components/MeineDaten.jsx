@@ -13,6 +13,9 @@
 //  Art. 17 : « Verlauf schwärzen » sur un jour qui a d'anciennes valeurs (statut, heures) : confirmation (frage),
 //  puis tagesbericht_text_schwaerzen(feld "verlauf", profil null = soi, la version lue). Abbrechen : aucun appel.
 //  Les refus du serveur : leur message tel quel. Monté seulement sous la clé (DatenschutzHinweis).
+//  A+3 (20261125310000) : les sections d'étape du sommaire (dialog, ziele, vertretung — chacune sous SA clé, rendue
+//  par le serveur) sont montrées par MeineDatenStufen, après les Erinnerungen ; une année rend aussi ses
+//  « Bezug zu Ziel » / « Hindernis » (zielbezuege). Sans ces sections : l'écran d'A+2 tel quel.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -21,6 +24,13 @@ import { frage } from "../../../lib/frage.js";
 import { FELDER, REGISTERFARBEN, statusLabel } from "../konstanten.js";
 import { useAuskunft, useSchwaerzen, auskunftHolen } from "../hooks.js";
 import TextAnzeige from "./TextAnzeige.jsx";
+// A+3 · les sections d'étape (montées seulement quand le serveur les rend)
+import MeineDatenStufen from "./MeineDatenStufen.jsx";
+
+// (les libellés de la liste fermée d'E, ziele.js HINDERNIS_ARTEN)
+const HINDERNIS_TEXT = { rueckmeldung: "Rückmeldung fehlt", information: "Information/Unterlage fehlt", technik: "Technik/System",
+  kapazitaet: "Kapazität/Zeit", extern: "Extern (Kunde, Baustelle, Behörde)", sonstiges: "Sonstiges" };
+const mitStufen = (a) => !!a && (a.dialog != null || a.ziele != null || a.vertretung != null);
 
 const ART_TEXT = { haupt: "Hauptfunktion", vertretung: "Vertretung" };
 const KANAL_TEXT = { team: "über Team gesendet", fehlgeschlagen: "über Team nicht zugestellt", ausstehend: "Versand ausstehend" };
@@ -78,7 +88,24 @@ function JahrTage({ daten, laedt, fehler, onVerlauf, meldung, laeuft }) {
   const titel = new Map((Array.isArray(daten.themen) ? daten.themen : []).map((t) => [t.id, t.titel]));
   const themaTitel = (id) => titel.get(id) || tt("Aufgabe");
   if (!tage.length) return <p className="tb-hinweis">{tt("Keine Tage in diesem Jahr.")}</p>;
-  return tage.map((g, i) => {
+  // A+3 · « Bezug zu Ziel » et « Hindernis » de ses entrées (section `zielbezuege`, sous la clé tagesbericht:ziele)
+  const bezuege = Array.isArray(daten.zielbezuege) ? daten.zielbezuege : null;
+  const bezugListe = bezuege ? (
+    <section key="zielbezuege" aria-label={tt("Bezug zu Ziel")} data-anker="tagesbericht.meine-daten.zielbezuege">
+      <h5>{tt("Bezug zu Ziel und Hindernisse")}</h5>
+      {bezuege.length ? (
+        <ul>
+          {bezuege.map((b, i) => (
+            <li key={i}>
+              {datumText(b.datum)} · {themaTitel(b.thema_id)}{b.ziel_id ? ` · ${tt("Ziel")}: ${b.ziel_titel || tt("Ziel")}` : ""}
+              {b.hindernis_art ? ` · ${tt("Hindernis")}: ${tt(HINDERNIS_TEXT[b.hindernis_art] || String(b.hindernis_art))}` : ""}
+            </li>
+          ))}
+        </ul>
+      ) : <p className="tb-hinweis">{tt("Keine")}</p>}
+    </section>
+  ) : null;
+  const tagListe = tage.map((g, i) => {
     const korr = Array.isArray(g.korrekturen) ? g.korrekturen : [];
     const eintraege = (Array.isArray(g.eintraege) ? g.eintraege : []).filter((e) => e && FELDER.some((f) => e[f.key] != null));
     const zeit = g.von || g.bis ? `${uhr(g.von) || "—"}–${uhr(g.bis) || "—"}` : tt("ohne Uhrzeit");
@@ -117,6 +144,7 @@ function JahrTage({ daten, laedt, fehler, onVerlauf, meldung, laeuft }) {
       </article>
     );
   });
+  return bezugListe ? [...tagListe, bezugListe] : tagListe;
 }
 
 /**
@@ -191,6 +219,7 @@ export default function MeineDaten({ id, onSchliessen, herunterladen = dateiHeru
             ))}
           </ul>
         ) : <p className="tb-hinweis">{tt("Keine")}</p>}
+        {mitStufen(auskunft) ? <MeineDatenStufen auskunft={auskunft} /> : null}
         <h4>{tt("Tagesberichte")}</h4>
         {meldung && !meldung.datum ? <p className="tb-fehler" role="alert">{meldung.text}</p> : null}
         {jahre.length ? jahre.map((j) => {

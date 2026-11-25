@@ -28,6 +28,18 @@
 //  lecture : DatenschutzHinweis à la place de « Wer liest meinen Bericht? » (la carte Art. 13 tant qu'elle n'est
 //  pas confirmée, puis « Datenschutzhinweis » · « Meine Daten »). Clé AUS : les lignes d'hier, mêmes octets.
 //  `onSchwaerzen` (PersonLeser, leitung, sous la clé) va au TagEditor, en lecture seulement.
+//  F1 (fiche TB.2 FICHE 3) — sous la clé `tagesbericht:schnell` (tagesberichtSchnellAn) et hors lecture :
+//   · onglet Tag : la lecture commence 14 jours avant la grille (von − 14 au lieu de von − 1 : même RPC, même droit,
+//     ≤ 400 jours) — le dernier rapport (le vendredi d'un lundi) et le Soll des 14 derniers jours sont là ; TagEditor
+//     reçoit `onTagOeffnen` (« Nächster offener Tag ») et la période lue ;
+//   · en tête : « Nicht gesendete Entwürfe auf diesem Gerät: {TT.MM.} öffnen » (entwuerfeListe du profil du rapport,
+//     jamais un autre profil ; le jour ouvert n'y est pas) — ouvrir = le jour ; l'envoi suit la reprise d'hier.
+//  Clé AUS : les lignes d'hier, mêmes octets (lecture von − 1 comprise).
+//  C1 (clé `tagesbericht:vorrat`, tagesberichtVorratAn, concept v7 §4 « C ») — hors lecture, l'onglet KW monte en plus le
+//  bloc WochenVorrat (la réserve de la KW en cours) sous la KwLeiste ; « In Geplant übernehmen » ouvre le jour choisi
+//  et passe la ligne au TagEditor (`geplantZusatz`), qui l'ajoute au champ Geplant comme une frappe. Props de la coque
+//  (docs/tagesbericht/C-APP-PATCH.md) : `vorratWelt` (le menueWelt), `drole` (le profil principal), `planMontag` (le
+//  lundi de la semaine ouverte du Wochenplan). Clé AUS : aucun de ces props n'est lu ; les arbres d'hier, mêmes octets.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -42,7 +54,18 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn } from "../schalter.js";
+import { tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import WochenVorrat from "./WochenVorrat.jsx";
+import { entwuerfeListe } from "../entwurfAblage.js";
+import { tagMonat } from "../schnell.js";
+// D3 · la Vertretung, SEULEMENT sous la clé tagesbericht:vertretung (AUS : rien de monté, l'écran d'hier)
+import MeineVertretung from "./MeineVertretung.jsx";
+const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
+import DialogTagRahmen from "./DialogTagRahmen.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
+// E2 (25.11.2026) : le panneau « Meine Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : l'écran d'hier).
+import { tagesberichtZieleAn } from "../schalter.js";
+import MeineZiele from "./MeineZiele.jsx";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -62,6 +85,11 @@ const BEREICHE = Object.freeze([
 const zwei = (n) => String(n).padStart(2, "0");
 const teile = (iso) => String(iso).split("-").map(Number);
 const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
+
+/** B · Dialog : la clé tagesbericht:dialog (avec le module) ; illisible = AUS (l'onglet Tag d'hier). */
+function dialogAn() {
+  try { return tagesberichtDialogAn() === true; } catch { return false; }
+}
 
 /** La bande du Ressort porte-t-elle les onglets de cette vue ? Illisible = non (repli). */
 function bandTraegt() {
@@ -94,6 +122,7 @@ function montagVon(datum) {
 }
 
 const istTag = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ""));
+const zieleAn = () => { try { return tagesberichtZieleAn() === true; } catch { return false; } };
 
 /** Le pas de ◀ ▶ selon l'onglet. */
 function verschieben(ansicht, datum, schritt) {
@@ -162,7 +191,7 @@ function funktionenText(bericht, datum) {
  *   heute : le jour de Berlin (par défaut aujourd'hui ; sert aux bancs).
  */
 export default function MeinTagesbericht({ profil = null, nurLesen = false, nameAnzeige, bandMelden, datum: startDatum,
-  ansicht: startAnsicht, heute: heuteProp, onSchwaerzen }) {
+  ansicht: startAnsicht, heute: heuteProp, onSchwaerzen, vorratWelt = null, drole = "", planMontag = null }) {
   const heute = heuteProp || heuteIso();
   const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
   const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
@@ -171,13 +200,18 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
+  const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
+  const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
+  const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
 
   const { von, bis } = zeitraum(ansicht, datum);
-  // Un jour de plus avant `von` : la veille dont TagEditor reprend le « Geplant ».
-  const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, berlinTagPlus(von, -1), bis));
+  // Un jour de plus avant `von` : la veille dont TagEditor reprend le « Geplant ». F1 (onglet Tag, sous la clé) :
+  // 14 jours avant la grille — le dernier rapport et le Soll des 14 derniers jours.
+  const leseVon = berlinTagPlus(von, schnell && ansicht === "tag" ? -14 : -1);
+  const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, leseVon, bis));
   const anzeige = nurZeitraum(bericht, von, bis);
   const [j, m] = teile(datum);
 
@@ -215,12 +249,52 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   else if (ansicht === "monat")
     inhalt = <MonatKalender key={`${j}-${m}`} bericht={anzeige} jahr={j} monat={m} heute={heute} fokusDatum={datum}
       onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
-  else if (ansicht === "kw")
+  else if (ansicht === "kw") {
     inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
-  else
-    inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
-      onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
-      {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})} />;
+    if (vorratAn) inhalt = <>{inhalt}<WochenVorrat bericht={bericht} heute={heute} datum={datum} welt={vorratWelt} drole={drole}
+      planMontag={planMontag} onInGeplant={(x) => { setGeplantZusatz({ ...x, n: Date.now() }); tagOeffnen(x.datum); }} /></>;
+  } else {
+    // C1 : la ligne « In Geplant übernehmen » en attente, pour le jour ouvert seulement (clé tagesbericht:vorrat)
+    const vorratZusatz = vorratAn && geplantZusatz && geplantZusatz.datum === datum
+      ? { geplantZusatz, onZusatzUebernommen: () => setGeplantZusatz(null) } : {};
+    if (dialogAn())
+      // B · Dialog (clé tagesbericht:dialog) : le même éditeur, avec le fil, « Braucht GF » et « Weitergeben »
+      inhalt = <DialogTagRahmen profil={profil} bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} heute={heute}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} />;
+    else
+      inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} />;
+    // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
+    if (!nurLesen && vertretungAn())
+      inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />}{inhalt}</>;
+  }
+
+  // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
+  const entwuerfe = schnell && bericht && bericht.profil_id
+    ? entwuerfeListe(bericht.profil_id).filter((e) => !(ansicht === "tag" && e.datum === datum)) : [];
+  const entwuerfeBand = entwuerfe.length ? (
+    <div className="tb-entwuerfe" data-anker="tagesbericht.entwuerfe">
+      <span>{tt("Nicht gesendete Entwürfe auf diesem Gerät:")}</span>
+      {entwuerfe.map((e) => (
+        <button key={e.datum} type="button" className="tb-knopf" onClick={() => tagOeffnen(e.datum)}>
+          {tt("{TT.MM.} öffnen").replace("{TT.MM.}", tagMonat(e.datum))}
+        </button>
+      ))}
+    </div>
+  ) : null;
+
+  // la case du Hinweis : rien en lecture d'autrui ; la carte Art. 13 sous la clé ; sinon la question d'hier
+  const hinweisTeil = nurLesen ? null : datenschutzAn ? <DatenschutzHinweis /> : <>
+    <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
+      aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
+      {tt(DATENSCHUTZ_FRAGE)}
+    </button>
+    {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
+  </>;
 
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
@@ -231,14 +305,10 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         </div>
       )}
       <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
-      {!nurLesen && datenschutzAn ? <DatenschutzHinweis /> : null}
-      {nurLesen || datenschutzAn ? null : <>
-        <button type="button" className="tb-hinweis" data-anker="tagesbericht.datenschutz"
-          aria-expanded={infoOffen} aria-controls={`${basisId}-datenschutz`} onClick={() => setInfoOffen((o) => !o)}>
-          {tt(DATENSCHUTZ_FRAGE)}
-        </button>
-        {infoOffen ? <p className="tb-hinweis" id={`${basisId}-datenschutz`}>{tt(DATENSCHUTZ_TEXT)}</p> : null}
-      </>}
+      {/* FIX8 : UNE seule case pour le Hinweis (A+2) et le bandeau des brouillons (F1), celle de « Wer liest meinen
+          Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
+          aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
+      {entwuerfe.length ? <>{entwuerfeBand}{hinweisTeil}</> : hinweisTeil}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}
@@ -258,6 +328,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
         {inhalt}
       </div>
+      {!nurLesen && zieleAn() ? <MeineZiele heute={heute} profilId={(bericht && bericht.profil_id) || null} bericht={bericht} /> : null}
     </div>
   );
 }

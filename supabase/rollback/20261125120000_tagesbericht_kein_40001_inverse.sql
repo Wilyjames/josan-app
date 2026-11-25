@@ -1,0 +1,269 @@
+-- Inverse de 20261125120000_tagesbericht_kein_40001.sql : rend les corps d'avant
+-- (20261124210000 pour tagesbericht_tag_schreiben, 20261125100000 pour
+-- tagesbericht_text_schwaerzen), mot pour mot, avec errcode 40001.
+-- ATTENTION : avec ces corps, une collision vraie boucle dans PostgREST 14 (cf. 20261021225500).
+
+create or replace function public.tagesbericht_tag_schreiben(p_datum date, p_tag jsonb, p_version int)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := auth.uid();
+  v_heute date;
+  v_status text;
+  v_von time;
+  v_bis time;
+  alt public.tagesbericht_tage;
+  v_tag_id uuid;
+  v_korr jsonb := '[]'::jsonb;
+  v_e jsonb;
+  v_thema uuid;
+  v_alt_e jsonb;
+  v_neu jsonb;
+  v_liste jsonb := '[]'::jsonb;
+  f text;
+  v_ids uuid[] := '{}';
+  v_gleich boolean;
+  v_war_erfasst boolean;
+  v_nach boolean;
+begin
+  perform public.tagesbericht_konto();
+  v_heute := public.tagesbericht_heute();
+  if p_datum is null or p_datum < date '2026-01-01' or p_datum > v_heute + 90 then
+    raise exception 'Datum ungültig — bis heute, oder höchstens 90 Tage im Voraus (Urlaub, Frei)' using errcode = '22023';
+  end if;
+  if p_tag is null or jsonb_typeof(p_tag) <> 'object' then
+    raise exception 'Eingabe ungültig — kein Tag' using errcode = '22023';
+  end if;
+  v_status := nullif(btrim(coalesce(p_tag ->> 'status', '')), '');
+  if v_status is not null and v_status not in ('buero', 'einsatz', 'aussendienst', 'bereitschaft', 'schulung',
+      'homeoffice', 'urlaub', 'krank', 'frei', 'feiertag') then
+    raise exception 'Status: bitte aus der Liste wählen' using errcode = '22023';
+  end if;
+  v_von := public.tagesbericht_zeit(p_tag ->> 'von', 'Von');
+  v_bis := public.tagesbericht_zeit(p_tag ->> 'bis', 'Bis');
+  if (v_von is null) <> (v_bis is null) then
+    raise exception 'Von und Bis gehören zusammen' using errcode = '22023';
+  end if;
+  if v_bis is not null and v_bis <= v_von then
+    raise exception 'Bis muss nach Von liegen' using errcode = '22023';
+  end if;
+  if p_tag ? 'eintraege' and (jsonb_typeof(p_tag -> 'eintraege') <> 'array' or jsonb_array_length(p_tag -> 'eintraege') > 60) then
+    raise exception 'Einträge: höchstens 60 Aufgaben' using errcode = '22023';
+  end if;
+  -- T-1 (relecture TB.2) : un jour FUTUR n'est qu'une absence posée d'avance — urlaub ou frei (jamais krank),
+  -- sans heures ni texte, au plus 90 jours devant (Berlin). Ainsi vertretung_aktiv s'allume le jour utile.
+  -- Aucune lecture du module Urlaub / Abwesenheit : c'est la personne qui le pose dans SON rapport.
+  if p_datum > v_heute and (v_status is null or v_status not in ('urlaub', 'frei') or v_von is not null
+      or exists (select 1 from jsonb_array_elements(coalesce(p_tag -> 'eintraege', '[]'::jsonb)) e
+                  where nullif(btrim(coalesce(e.value ->> 'erledigt', '')), '') is not null
+                     or nullif(btrim(coalesce(e.value ->> 'geplant', '')), '') is not null
+                     or nullif(btrim(coalesce(e.value ->> 'zielbezug', '')), '') is not null)) then
+    raise exception 'Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text' using errcode = '22023';
+  end if;
+
+  select * into alt from public.tagesbericht_tage g
+   where g.profil_id = ich and g.datum = p_datum and g.archiviert_am is null
+   for update;
+
+  -- 1er passage : forme et droit de chaque entrée, sans rien écrire.
+  for v_e in select * from jsonb_array_elements(coalesce(p_tag -> 'eintraege', '[]'::jsonb)) loop
+    if jsonb_typeof(v_e) <> 'object' then
+      raise exception 'Eintrag ungültig' using errcode = '22023';
+    end if;
+    begin
+      v_thema := (v_e ->> 'thema_id')::uuid;
+    exception when others then
+      raise exception 'Eintrag ungültig — keine Aufgabe' using errcode = '22023';
+    end;
+    if v_thema is null or v_thema = any (v_ids) then
+      raise exception 'Eintrag ungültig — Aufgabe fehlt oder doppelt' using errcode = '22023';
+    end if;
+    v_ids := v_ids || v_thema;
+    foreach f in array array['erledigt', 'geplant', 'zielbezug'] loop
+      if jsonb_typeof(v_e -> f) not in ('string', 'null') then
+        raise exception '%: Text erwartet', f using errcode = '22023';
+      end if;
+      if length(coalesce(v_e ->> f, '')) > 20000 then
+        raise exception '%: höchstens 20000 Zeichen', f using errcode = '22023';
+      end if;
+    end loop;
+    v_alt_e := null;
+    if alt.id is not null then
+      select jsonb_build_object('id', e.id, 'erledigt', e.erledigt, 'geplant', e.geplant, 'zielbezug', e.zielbezug)
+        into v_alt_e
+        from public.tagesbericht_eintraege e where e.tag_id = alt.id and e.thema_id = v_thema for update;
+    end if;
+    v_neu := jsonb_build_object(
+      'erledigt', nullif(btrim(coalesce(v_e ->> 'erledigt', '')), ''),
+      'geplant', nullif(btrim(coalesce(v_e ->> 'geplant', '')), ''),
+      'zielbezug', nullif(btrim(coalesce(v_e ->> 'zielbezug', '')), ''));
+    -- une tâche qui a déjà son entrée ce jour-là reste corrigeable (le passé reste visible) ;
+    -- sinon, seulement une tâche d'une de SES fonctions en vigueur ce jour-là. B1 (banc visuel TB.2) :
+    -- une entrée VIDE (3 champs null) pour une tâche non permise n'est pas une faute — ignorée, rien écrit ;
+    -- seule une entrée avec contenu donne 42501.
+    if v_alt_e is null and not exists (select 1 from public.tagesbericht_themen_am(ich, p_datum) a where a.thema_id = v_thema) then
+      if v_neu ->> 'erledigt' is null and v_neu ->> 'geplant' is null and v_neu ->> 'zielbezug' is null then
+        continue;
+      end if;
+      raise exception 'Diese Aufgabe gehört an diesem Tag nicht zu deinen Funktionen' using errcode = '42501';
+    end if;
+    v_liste := v_liste || jsonb_build_array(jsonb_build_object('thema_id', v_thema, 'alt', v_alt_e, 'neu', v_neu));
+  end loop;
+
+  -- Rejeu identique (même contenu que le jour tel qu'il est) : rien ne bouge, le jour est rendu.
+  if alt.id is not null then
+    v_gleich := alt.status is not distinct from v_status and alt.von is not distinct from v_von
+      and alt.bis is not distinct from v_bis
+      and not exists (select 1 from jsonb_array_elements(v_liste) x
+                       where (x.value -> 'neu' ->> 'erledigt') is distinct from (x.value -> 'alt' ->> 'erledigt')
+                          or (x.value -> 'neu' ->> 'geplant') is distinct from (x.value -> 'alt' ->> 'geplant')
+                          or (x.value -> 'neu' ->> 'zielbezug') is distinct from (x.value -> 'alt' ->> 'zielbezug'));
+    if v_gleich then
+      return public.tagesbericht_tag_json(alt.id);
+    end if;
+  end if;
+
+  if alt.id is null then
+    if coalesce(p_version, 0) <> 0 then
+      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+    end if;
+    v_war_erfasst := false;
+    begin
+      insert into public.tagesbericht_tage (profil_id, datum, status, von, bis)
+      values (ich, p_datum, v_status, v_von, v_bis)
+      returning id into v_tag_id;
+    exception when unique_violation then
+      -- deux appareils écrivent le même jour neuf au même instant : le second recharge
+      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+    end;
+  else
+    if p_version is distinct from alt.version then
+      raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+    end if;
+    v_tag_id := alt.id;
+    v_war_erfasst := alt.status in ('urlaub', 'krank', 'frei')
+      or exists (select 1 from public.tagesbericht_eintraege e where e.tag_id = alt.id
+                  and (e.erledigt is not null or e.geplant is not null or e.zielbezug is not null));
+    if alt.status is distinct from v_status then
+      v_korr := v_korr || jsonb_build_object('feld', 'status', 'vorher', alt.status, 'am', now());
+    end if;
+    if alt.von is distinct from v_von or alt.bis is distinct from v_bis then
+      v_korr := v_korr || jsonb_build_object('feld', 'zeit', 'vorher',
+        jsonb_build_object('von', to_char(alt.von, 'HH24:MI'), 'bis', to_char(alt.bis, 'HH24:MI')), 'am', now());
+    end if;
+  end if;
+
+  -- 2e passage : écrire. Un texte remplacé ou effacé laisse dans korrekturen SEULEMENT qu'il a changé
+  -- ({ feld, thema_id, am, art:'text_geaendert' }), JAMAIS son contenu (DSGVO Art. 17 : ce que la personne
+  -- efface disparaît). L'ancienne valeur n'est gardée que pour status et von/bis.
+  for v_e in select * from jsonb_array_elements(v_liste) loop
+    v_thema := (v_e ->> 'thema_id')::uuid;
+    v_alt_e := v_e -> 'alt';
+    v_neu := v_e -> 'neu';
+    if v_alt_e is null or jsonb_typeof(v_alt_e) = 'null' then
+      if v_neu ->> 'erledigt' is not null or v_neu ->> 'geplant' is not null or v_neu ->> 'zielbezug' is not null then
+        insert into public.tagesbericht_eintraege (tag_id, thema_id, erledigt, geplant, zielbezug)
+        values (v_tag_id, v_thema, v_neu ->> 'erledigt', v_neu ->> 'geplant', v_neu ->> 'zielbezug');
+      end if;
+    elsif (v_alt_e ->> 'erledigt') is distinct from (v_neu ->> 'erledigt')
+       or (v_alt_e ->> 'geplant') is distinct from (v_neu ->> 'geplant')
+       or (v_alt_e ->> 'zielbezug') is distinct from (v_neu ->> 'zielbezug') then
+      foreach f in array array['erledigt', 'geplant', 'zielbezug'] loop
+        if (v_alt_e ->> f) is not null and (v_alt_e ->> f) is distinct from (v_neu ->> f) then
+          v_korr := v_korr || jsonb_build_object('feld', f, 'thema_id', v_thema, 'am', now(), 'art', 'text_geaendert');
+        end if;
+      end loop;
+      update public.tagesbericht_eintraege e set erledigt = v_neu ->> 'erledigt', geplant = v_neu ->> 'geplant',
+        zielbezug = v_neu ->> 'zielbezug', geaendert_am = now()
+       where e.id = (v_alt_e ->> 'id')::uuid;
+    end if;
+  end loop;
+
+  -- nachgetragen : le jour DEVIENT saisi, plus de 7 jours après sa date
+  v_nach := p_datum < v_heute - 7 and not v_war_erfasst
+    and (v_status in ('urlaub', 'krank', 'frei')
+         or exists (select 1 from public.tagesbericht_eintraege e where e.tag_id = v_tag_id
+                     and (e.erledigt is not null or e.geplant is not null or e.zielbezug is not null)));
+
+  update public.tagesbericht_tage g set status = v_status, von = v_von, bis = v_bis,
+    version = case when alt.id is null then g.version else g.version + 1 end,
+    nachgetragen = g.nachgetragen or v_nach,
+    korrekturen = g.korrekturen || v_korr, geaendert_am = now()
+   where g.id = v_tag_id;
+  return public.tagesbericht_tag_json(v_tag_id);
+end;
+$$;
+revoke execute on function public.tagesbericht_tag_schreiben(date, jsonb, int) from public, anon;
+grant execute on function public.tagesbericht_tag_schreiben(date, jsonb, int) to authenticated, service_role;
+
+create or replace function public.tagesbericht_text_schwaerzen(p_profil uuid, p_datum date, p_thema_id uuid,
+  p_feld text, p_version int)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := auth.uid();
+  k text := public.tagesbericht_datenschutz_konto();
+  wer uuid := coalesce(p_profil, auth.uid());
+  g public.tagesbericht_tage;
+  n int;
+begin
+  if wer <> ich and k <> 'leitung' then
+    raise exception 'Keine Berechtigung — nur den eigenen Tagesbericht' using errcode = '42501';
+  end if;
+  if p_feld is null or p_feld not in ('erledigt', 'geplant', 'zielbezug', 'verlauf')
+     or (p_feld = 'verlauf') <> (p_thema_id is null) then
+    raise exception 'Schwärzen: Feld ungültig' using errcode = '22023';
+  end if;
+  select * into g from public.tagesbericht_tage x
+   where x.profil_id = wer and x.datum = p_datum and x.archiviert_am is null
+   for update;
+  if not found then
+    raise exception 'Kein Eintrag an diesem Tag' using errcode = '22023';
+  end if;
+  if p_version is distinct from g.version then
+    raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+  end if;
+  if p_feld = 'verlauf' then
+    if not exists (select 1 from jsonb_array_elements(g.korrekturen) e
+                    where e.value ? 'vorher' and e.value -> 'vorher' <> 'null'::jsonb) then
+      raise exception 'Nichts zu schwärzen' using errcode = '22023';
+    end if;
+    update public.tagesbericht_tage x
+       set korrekturen = (select coalesce(jsonb_agg(case when t.e ? 'vorher'
+                                    then (t.e - 'vorher') || jsonb_build_object('vorher', null) else t.e end
+                                  order by t.o), '[]'::jsonb)
+                            from jsonb_array_elements(x.korrekturen) with ordinality t(e, o))
+     where x.id = g.id;
+  else
+    update public.tagesbericht_eintraege e set
+      erledigt  = case when p_feld = 'erledigt'  then null else e.erledigt  end,
+      geplant   = case when p_feld = 'geplant'   then null else e.geplant   end,
+      zielbezug = case when p_feld = 'zielbezug' then null else e.zielbezug end,
+      geaendert_am = now()
+     where e.tag_id = g.id and e.thema_id = p_thema_id
+       and ((p_feld = 'erledigt' and e.erledigt is not null)
+            or (p_feld = 'geplant' and e.geplant is not null)
+            or (p_feld = 'zielbezug' and e.zielbezug is not null));
+    get diagnostics n = row_count;
+    if n = 0 then
+      raise exception 'Nichts zu schwärzen' using errcode = '22023';
+    end if;
+  end if;
+  update public.tagesbericht_tage x set version = x.version + 1, geaendert_am = now(),
+    korrekturen = x.korrekturen || jsonb_build_array(jsonb_build_object('art', 'geschwaerzt', 'feld', p_feld,
+      'thema_id', p_thema_id, 'am', now(),
+      'durch', case when wer = ich then 'selbst' else 'leitung' end))   -- un RÔLE, jamais un uuid
+   where x.id = g.id;
+  return public.tagesbericht_tag_json(g.id);
+end;
+$$;
+revoke execute on function public.tagesbericht_text_schwaerzen(uuid, date, uuid, text, int) from public, anon;
+grant execute on function public.tagesbericht_text_schwaerzen(uuid, date, uuid, text, int) to authenticated, service_role;

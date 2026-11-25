@@ -6,7 +6,8 @@
 //    · Kalender — <TeamKalender/> (ici) : une ligne par personne, un jour par colonne ;
 //    · Lesen    — <PersonLeser/> (ici) → <MeinTagesbericht nurLesen/> (A5) ;
 //    · Stamm    — <StammEditor/> (A8) ;
-//    · Stand    — <ErfassungsStand/> (A12, lot 5), SEULEMENT sous la clé tagesbericht:erinnerung = "an".
+//    · Stand    — <ErfassungsStand/> (A12, lot 5), SEULEMENT sous la clé tagesbericht:erinnerung = "an" ;
+//    · Vorschläge — <LernVorschlaege/> (G3, Lernen), SEULEMENT sous la clé tagesbericht:lernen = "an" (en dernier).
 //  Ouvrir une personne (cockpit, calendrier) bascule sur Lesen, à la
 //  bonne date. Les noms viennent de la liste des comptes existante
 //  (dispoKontenLesen, lecture seule) ; à défaut, de l'adresse.
@@ -26,12 +27,21 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { LEITSATZ } from "../konstanten.js";
 import { useTeam } from "../hooks.js";
-import { tagesberichtErinnerungAn } from "../schalter.js";
+import { tagesberichtErinnerungAn, tagesberichtLernenAn } from "../schalter.js";
 import TeamCockpit from "./TeamCockpit.jsx";
 import StammEditor from "./StammEditor.jsx";
 import TeamKalender from "./TeamKalender.jsx";
 import PersonLeser from "./PersonLeser.jsx";
 import ErfassungsStand from "./ErfassungsStand.jsx";
+import LernVorschlaege from "./LernVorschlaege.jsx";
+// D3 · l'onglet « Vertretung » (Vertretungsplan), SEULEMENT sous la clé tagesbericht:vertretung
+import Vertretungsplan from "./Vertretungsplan.jsx";
+import { tagesberichtVertretungAn } from "../schalter.js";
+import OffenePunkte from "./OffenePunkte.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
+// E3 (25.11.2026) : l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : les onglets d'hier, mêmes objets).
+import { tagesberichtZieleAn } from "../schalter.js";
+import ZieleTeam from "./ZieleTeam.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -54,6 +64,30 @@ const REITER_MIT_STAND = Object.freeze([...REITER, { key: "stand", label: "Stand
 const TB_BEREICHE_MIT_STAND = Object.freeze([...TB_BEREICHE,
   { id: "stand", icon: "doc", titel: "Stand", unter: "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?", segs: ["stand"] }]);
 const erinnerungAn = () => { try { return tagesberichtErinnerungAn() === true; } catch { return false; } };
+// G3 (Lernen) : l'onglet « Vorschläge » — SEULEMENT sous read_from["tagesbericht:lernen"] = "an", après tous les autres.
+//  Clé AUS : les listes d'hier (avec ou sans Stand), les MÊMES objets, rien d'ajouté.
+const LERNEN_REITER = Object.freeze({ key: "vorschlaege", label: "Vorschläge" });
+const LERNEN_BEREICH = Object.freeze({ id: "vorschlaege", icon: "doc", titel: "Vorschläge", unter: "Wiederkehrende Texte als feste Aufgaben übernehmen.", segs: ["vorschlaege"] });
+const REITER_MIT_LERNEN = Object.freeze([...REITER, LERNEN_REITER]);
+const REITER_MIT_STAND_LERNEN = Object.freeze([...REITER_MIT_STAND, LERNEN_REITER]);
+const TB_BEREICHE_MIT_LERNEN = Object.freeze([...TB_BEREICHE, LERNEN_BEREICH]);
+const TB_BEREICHE_MIT_STAND_LERNEN = Object.freeze([...TB_BEREICHE_MIT_STAND, LERNEN_BEREICH]);
+const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch { return false; } };
+// D3 : l'onglet « Vertretung » s'ajoute EN DERNIER sous read_from["tagesbericht:vertretung"] = "an".
+//  Clé AUS : les listes d'hier, LES MÊMES objets (celles de G3 et du Stand, sans rien d'ajouté).
+const VERTRETUNG_REITER = Object.freeze({ key: "vertretung", label: "Vertretung" });
+const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel: "Vertretung", unter: "Wer welche Funktion an welchem Tag trägt.", segs: ["vertretung"] });
+const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
+// B · Dialog : la tuile « Braucht GF » et « Offene Punkte » au-dessus du cockpit, SEULEMENT sous tagesbericht:dialog.
+const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
+// E3 : l'onglet « Ziele » s'ajoute EN DERNIER, sous sa clé ; AUS = rien d'ajouté (mêmes objets qu'hier).
+const ZIELE_REITER = Object.freeze({ key: "ziele", label: "Ziele" });
+const ZIELE_BEREICH = Object.freeze({ id: "ziele", icon: "chart", titel: "Ziele", unter: "Funktionsziele, Hindernisse je Funktion, Entwicklungsziele.", segs: ["ziele"] });
+const REITER_MIT_ZIELE = Object.freeze([...REITER, ZIELE_REITER]);
+const REITER_MIT_STAND_ZIELE = Object.freeze([...REITER_MIT_STAND, ZIELE_REITER]);
+const TB_BEREICHE_MIT_ZIELE = Object.freeze([...TB_BEREICHE, ZIELE_BEREICH]);
+const TB_BEREICHE_MIT_STAND_ZIELE = Object.freeze([...TB_BEREICHE_MIT_STAND, ZIELE_BEREICH]);
+const zieleAn = () => { try { return tagesberichtZieleAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -118,7 +152,22 @@ function namenAus(konten, personen) {
 export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit" } = {}) {
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
-  const reiterListe = mitStand ? REITER_MIT_STAND : REITER;
+  const mitLernen = lernenAn();
+  const mitVertretung = vertretungAn();
+  const mitZiele = zieleAn();
+  // Une seule clé d'onglet (ou aucune) : les listes figées de SON lot, les MÊMES objets (AUS = l'écran d'hier) ;
+  // plusieurs : la base, puis Vertretung (D3), Ziele (E), Vorschläge (G3) en dernier.
+  const plusieurs = [mitVertretung, mitZiele, mitLernen].filter(Boolean).length > 1;
+  const reiterListe = plusieurs
+    ? [...(mitStand ? REITER_MIT_STAND : REITER), ...(mitVertretung ? [VERTRETUNG_REITER] : []), ...(mitZiele ? [ZIELE_REITER] : []), ...(mitLernen ? [LERNEN_REITER] : [])]
+    : mitVertretung ? [...(mitStand ? REITER_MIT_STAND : REITER), VERTRETUNG_REITER]
+    : mitZiele ? (mitStand ? REITER_MIT_STAND_ZIELE : REITER_MIT_ZIELE)
+    : mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
+  const bereiche = plusieurs
+    ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), ...(mitVertretung ? [VERTRETUNG_BEREICH] : []), ...(mitZiele ? [ZIELE_BEREICH] : []), ...(mitLernen ? [LERNEN_BEREICH] : [])]
+    : mitVertretung ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), VERTRETUNG_BEREICH]
+    : mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE)
+    : mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -149,7 +198,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
-  useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE, aktiv: reiter, onWahl: waehlen,
+  useModulBandMelden(TB_TEAM_VIEW, { bereiche, aktiv: reiter, onWahl: waehlen,
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
@@ -176,7 +225,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && reiter !== "ziele" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -192,6 +241,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       )}
 
       <div role="tabpanel" data-panel={reiter}>
+        {reiter === "cockpit" && dialogAn() && <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />}
         {reiter === "cockpit" && (
           <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
         )}
@@ -204,6 +254,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         )}
         {reiter === "stamm" && <StammEditor namen={namen} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
+        {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
+        {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
+        {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
       </div>
     </div>
   );
