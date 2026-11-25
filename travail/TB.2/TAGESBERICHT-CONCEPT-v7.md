@@ -262,3 +262,9 @@ Limites (inchangées, la délégation ne les lève pas) : M8 seul pose ; le OUI/
 ## Additif 25.11 04:40Z — décision TB.2 (délégation) : M8.ctrl muet
 Constat : M8.ctrl muet depuis 01:09Z, branche immobile à 81e028fea4. Ordres du propriétaire : « tu ne t'arrêtes pas jusqu'à ce que c'est à la prod », « ne m'attends pas, tu tranches ».
 Décision : TB.2 relit 81e028fea4 maintenant. Si M8.ctrl n'a pas repris à 05:30Z, TB.2 programme lui-même les correctifs restants de la Stufe A sur SA branche de session (`claude/pensive-fermat-3zt4wa`, commits M8.ctrl|M8.ctrl sans trailer, jamais sur `claude/nice-brown-3bubyx`) ; M8.ersatz-m3 relit (k97p) ; M8 reprend par cherry-pick et pose seul. TB.2 ne relit pas son propre code : la relecture indépendante est celle de M8.ersatz-m3.
+
+## Additif 25.11 05:25Z — décisions TB.2 (délégation) après relecture 34f37f969b
+- **Clé de la purge** : la purge réelle (A+1b) a sa **clé propre**, `tagesbericht:aufbewahrung_loeschen` (absente = AUS), distincte de `tagesbericht:datenschutz` (Hinweis, Auskunft, Schwärzen). Allumer l'information ne doit jamais armer un DELETE. À corriger avant la pose d'A+1b.
+- **Schwärzen par la leitung** d'un texte d'autrui : gardé (concept T8 §2.4 : donnée de santé ou d'un tiers qui n'avait rien à faire là), version exigée, trace par rôle, jamais de contenu.
+- **Inverse A12 qui garde le droit** `sonder.tagesbericht_stand` : gardé (règle de la maison « aucun droit retiré sans interrupteur AUS » ; la clé `tagesbericht:erinnerung` éteint l'usage).
+- Nits A+1b : borne basse du Stichtag (≥ 2026-01-01) et verrou seulement en mode réel — à faire avec la clé propre ; l'import du classeur ne recrée jamais un jour antérieur à l'échéance de purge.
