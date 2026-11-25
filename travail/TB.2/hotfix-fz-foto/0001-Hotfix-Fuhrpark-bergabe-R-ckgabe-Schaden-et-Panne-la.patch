@@ -1,0 +1,106 @@
+From 9560ba7b07829d2a587facd19dc7b926c65c1b28 Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 13:57:59 +0100
+Subject: [PATCH] =?UTF-8?q?Hotfix=20Fuhrpark=20:=20=C3=9Cbergabe=20/=20R?=
+ =?UTF-8?q?=C3=BCckgabe,=20Schaden=20et=20Panne=20=E2=80=94=20la=20photo?=
+ =?UTF-8?q?=20du=20v=C3=A9hicule=20se=20choisit=20aussi=20dans=20la=20gale?=
+ =?UTF-8?q?rie=20(capture=3D"environment"=20retir=C3=A9=20des=204=20champs?=
+ =?UTF-8?q?=20photo)=20;=20banc=20hf-fz-foto-galerie=20;=20fuhrpark=20+=20?=
+ =?UTF-8?q?ma-profil=20102=20fichiers=20/=20985=20tests=20verts?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../__tests__/hf-fz-foto-galerie.test.js      | 23 +++++++++++++++++++
+ .../components/FahrzeugProtokollSheet.jsx     |  2 +-
+ .../fuhrpark/components/SchadenMelden.jsx     |  2 +-
+ src/modules/fuhrpark/josanSheet.jsx           |  2 +-
+ src/modules/ma-profil/ProfilMaquette.jsx      |  2 +-
+ 5 files changed, 27 insertions(+), 4 deletions(-)
+ create mode 100644 src/modules/fuhrpark/__tests__/hf-fz-foto-galerie.test.js
+
+diff --git a/src/modules/fuhrpark/__tests__/hf-fz-foto-galerie.test.js b/src/modules/fuhrpark/__tests__/hf-fz-foto-galerie.test.js
+new file mode 100644
+index 0000000000..f3f18d8cbf
+--- /dev/null
++++ b/src/modules/fuhrpark/__tests__/hf-fz-foto-galerie.test.js
+@@ -0,0 +1,23 @@
++// Hotfix 25.11.2026 — Übergabe / Rückgabe du véhicule : la photo doit pouvoir
++// être CHOISIE (galerie, fichier), pas seulement prise à la caméra.
++// `capture="environment"` force l'appareil photo sur téléphone et retire la
++// galerie : aucun champ photo du véhicule ne doit le porter.
++import { readFileSync } from "node:fs";
++import { describe, it, expect } from "vitest";
++
++const FICHIERS = [
++  "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
++  "src/modules/fuhrpark/josanSheet.jsx",
++  "src/modules/fuhrpark/components/SchadenMelden.jsx",
++  "src/modules/ma-profil/ProfilMaquette.jsx",
++];
++
++describe("hotfix fuhrpark : photo du véhicule depuis la galerie", () => {
++  for (const f of FICHIERS) {
++    it(`${f} : champ photo présent, sans capture forcée`, () => {
++      const src = readFileSync(f, "utf8");
++      expect(src).toMatch(/type="file"[^>]*accept="image\/\*"/);
++      expect(src).not.toMatch(/capture=/);
++    });
++  }
++});
+diff --git a/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx b/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx
+index 5d171820a2..d2b91f210c 100644
+--- a/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx
++++ b/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx
+@@ -200,7 +200,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
+             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand des Fahrzeugs (wird zugestimmt)")} *
+               <textarea className="inp ta" rows={3} value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
+             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mängel / vorhandene Schäden")}
+-              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label> <label className="lbl" style={{ gridColumn: "1 / -1" }} data-anker="fz-protokoll-fotos">{tt("Fotos (Zustand / Schäden)")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span> <input className="inp" type="file" accept="image/*" capture="environment" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} /> {fotos.length > 0 && <span className="hint">{fotos.map((f) => f.name).join(" · ")} <button type="button" className="linkbtn" onClick={() => setFotos([])}>{tt("Fotos entfernen")}</button></span>}</label>
++              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label> <label className="lbl" style={{ gridColumn: "1 / -1" }} data-anker="fz-protokoll-fotos">{tt("Fotos (Zustand / Schäden)")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span> <input className="inp" type="file" accept="image/*" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} /> {fotos.length > 0 && <span className="hint">{fotos.map((f) => f.name).join(" · ")} <button type="button" className="linkbtn" onClick={() => setFotos([])}>{tt("Fotos entfernen")}</button></span>}</label>
+             {art === "uebernahme" && <>
+               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Schriftliche Bedingungen")}
+                 <textarea className="inp ta" rows={4} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
+diff --git a/src/modules/fuhrpark/components/SchadenMelden.jsx b/src/modules/fuhrpark/components/SchadenMelden.jsx
+index b7679a8913..b80cb36b9f 100644
+--- a/src/modules/fuhrpark/components/SchadenMelden.jsx
++++ b/src/modules/fuhrpark/components/SchadenMelden.jsx
+@@ -59,7 +59,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
+         <label className="mx-fld">{tt("Wo? (optional)")}<input className="mx-inp2" value={ort} onChange={(e) => setOrt(e.target.value)} /></label>
+         <label className="mx-fld">{tt(SCHADEN_TEXTE.beschreibungPflicht)}<textarea className="mx-inp2" rows={3} value={text} onChange={(e) => setText(e.target.value)} /></label>
+         <label className="mx-btn line" data-anker="fuhrpark-schaden-foto-ma">📷 {foto ? tt("Foto gewählt") : tt("Foto")}
+-          <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return;
++          <input type="file" accept="image/*" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return;
+             try { const [v] = await fotosVorbereiten([f]); setFoto(v); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} /></label>
+         {fehler && <p className="mx-hint2" role="alert">{fehler}</p>}
+       </>}
+diff --git a/src/modules/fuhrpark/josanSheet.jsx b/src/modules/fuhrpark/josanSheet.jsx
+index 396965cb3b..4c7ffe1c38 100644
+--- a/src/modules/fuhrpark/josanSheet.jsx
++++ b/src/modules/fuhrpark/josanSheet.jsx
+@@ -176,7 +176,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
+               <Kreuz checked={f.schaedenDokumentiert} onChange={(v) => setze("schaedenDokumentiert", v)}>{ABSCHNITT_5.dokumentiert}</Kreuz></div>
+             <div className="jf-zeile"><span className="jf-l">{tt("Schadensskizze")}</span><div className="jf-w"><SignaturPad onChange={setSkizze} height={120} /></div></div>
+             <label className="jf-zeile" data-anker="jf-fotos"><span className="jf-l">{tt("Fotos")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span></span>
+-              <div className="jf-w"><input className="inp" type="file" accept="image/*" capture="environment" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} />
++              <div className="jf-w"><input className="inp" type="file" accept="image/*" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} />
+                 {fotos.length > 0 && <span className="hint">{fotos.map((x) => x.name).join(" · ")}</span>}</div></label>
+           </section>
+ 
+diff --git a/src/modules/ma-profil/ProfilMaquette.jsx b/src/modules/ma-profil/ProfilMaquette.jsx
+index 58b9e255a3..1ae5489ca2 100644
+--- a/src/modules/ma-profil/ProfilMaquette.jsx
++++ b/src/modules/ma-profil/ProfilMaquette.jsx
+@@ -780,7 +780,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
+             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
+             <div className="mx-fg-a">
+               {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
+-              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } }} /></label>}
++              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } }} /></label>}
+             </div>
+           </> : <>
+             <div className="mx-none">— kein Fahrzeug —</div>
+-- 
+2.43.0
+
