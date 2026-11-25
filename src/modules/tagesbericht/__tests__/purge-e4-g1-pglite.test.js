@@ -139,7 +139,7 @@ async function daten() {
 
 beforeAll(async () => {
   for (const f of [M360, M370]) expect(migrationsListe()).toContain(f);
-  db = await weltAufbauen({ ohne: [...DAVOR, LERNEN, G1, G1A, F2A, M360, M370] });
+  db = await weltAufbauen({ ohne: [...DAVOR, LERNEN, G1, G1A, F2A, M360, M370, "20261125380000_tagesbericht_auskunft_zielgespraech.sql"] });   // E4-Auskunft (380000 exige E4, une fixture) : hors de ce monde
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
