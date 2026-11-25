@@ -5,6 +5,8 @@
 -- trimestriels ; petites fonctions : comptes retirés des jauges ; objectifs d'autres modules NON reliés).
 -- Base : 20261124210000 (posée en prod, INCHANGÉE), 20261124220000, 20261124230000, 20261125000000,
 -- 20261125100000, 20261125110000 — aucune de leurs fonctions n'est redéfinie ici.
+-- Intégration TB.2 (garde K14 wortlaut-532) : le début du trimestre civil est calculé sur la DATE seule, par
+-- make_date(année, (trimestre − 1) × 3 + 1, 1) — jamais « ::timestamp)::date » ; même règle, mêmes jours.
 -- =============================================================================
 -- CE QUE CE FICHIER POSE (rejouable ; AUCUNE donnée existante touchée ; AUCUN droit neuf ou retiré ;
 -- AUCUN DELETE ; AUCUNE écriture dans event_log ni app_state) :
@@ -100,8 +102,8 @@ create table if not exists public.tagesbericht_ziele (
   check (bis >= von and bis - von <= 400),
   -- Funktionsziel : une fonction, aucune personne, un trimestre civil, aucun stand
   check (art <> 'funktion' or (funktion_id is not null and profil_id is null and stand is null and stand_notiz is null
-         and von = date_trunc('quarter', von::timestamp)::date
-         and bis = (date_trunc('quarter', von::timestamp) + interval '3 months')::date - 1)),
+         and von = make_date(extract(year from von)::int, (extract(quarter from von)::int - 1) * 3 + 1, 1)
+         and bis = (make_date(extract(year from von)::int, (extract(quarter from von)::int - 1) * 3 + 1, 1) + interval '3 months')::date - 1)),
   -- Entwicklungsziel : une personne, aucune fonction, AUCUN verdict, aucun relevé chiffré, un stand
   check (art <> 'person' or (profil_id is not null and funktion_id is null and ergebnis is null and warum is null
          and messart <> 'messpunkt' and erfuellt_am is null and status = 'aktiv' and stand is not null)),
@@ -431,7 +433,7 @@ begin
         if v_z.id is null and not exists (select 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id' and f.archiviert_am is null) then
           raise exception 'Änderung Nr. % ungültig — Funktion unbekannt', n + 1 using errcode = '22023';
         end if;
-        if v_von <> date_trunc('quarter', v_von::timestamp)::date or v_bis <> (date_trunc('quarter', v_von::timestamp) + interval '3 months')::date - 1 then
+        if v_von <> make_date(extract(year from v_von)::int, (extract(quarter from v_von)::int - 1) * 3 + 1, 1) or v_bis <> (make_date(extract(year from v_von)::int, (extract(quarter from v_von)::int - 1) * 3 + 1, 1) + interval '3 months')::date - 1 then
           raise exception 'Änderung Nr. % ungültig — ein Funktionsziel gilt genau ein Quartal', n + 1 using errcode = '22023';
         end if;
         if v_mess = 'messpunkt' and (coalesce(o ->> 'richtung', v_z.richtung) is null
@@ -786,8 +788,8 @@ begin
   end if;
   -- R2 : la fenêtre est fixée au serveur = UN trimestre civil entier (l'écran ne lit que celle-là) ; deux fenêtres
   -- libres qui se recouvrent ne permettent plus de retrouver par différence les jours d'une seule personne.
-  if p_von is null or p_bis is null or p_von <> date_trunc('quarter', p_von::timestamp)::date
-     or p_bis <> (date_trunc('quarter', p_von::timestamp) + interval '3 months')::date - 1 then
+  if p_von is null or p_bis is null or p_von <> make_date(extract(year from p_von)::int, (extract(quarter from p_von)::int - 1) * 3 + 1, 1)
+     or p_bis <> (make_date(extract(year from p_von)::int, (extract(quarter from p_von)::int - 1) * 3 + 1, 1) + interval '3 months')::date - 1 then
     raise exception 'Zeitraum ungültig (genau ein Quartal)' using errcode = '22023';
   end if;
   return (
@@ -871,8 +873,8 @@ begin
   if public.tagesbericht_ziele_konto() <> 'leitung' then
     raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
-  if p_von is null or p_bis is null or p_von <> date_trunc('quarter', p_von::timestamp)::date
-     or p_bis <> (date_trunc('quarter', p_von::timestamp) + interval '3 months')::date - 1 then
+  if p_von is null or p_bis is null or p_von <> make_date(extract(year from p_von)::int, (extract(quarter from p_von)::int - 1) * 3 + 1, 1)
+     or p_bis <> (make_date(extract(year from p_von)::int, (extract(quarter from p_von)::int - 1) * 3 + 1, 1) + interval '3 months')::date - 1 then
     raise exception 'Zeitraum ungültig (genau ein Quartal)' using errcode = '22023';   -- R2 : comme la jauge
   end if;
   if p_art is null or not p_art = any (public.tagesbericht_hindernis_arten()) then
