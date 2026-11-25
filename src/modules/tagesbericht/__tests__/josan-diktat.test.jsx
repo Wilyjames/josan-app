@@ -130,6 +130,55 @@ describe("① josan.js : ce qui est proposé, et ce qui ne l'est jamais", () => 
     // « au » minuscule dans un mot n'est pas « AU » : « Bauabschnitt », « Aufräumen » restent proposables
     expect(nenntLohn("Aufräumen Lager")).toBe(false);
   });
+  it("r4 · k97p R1 : pluriels et dérivés à Umlaut, abréviations, « Au- » en casse libre, Zeitkonto — filtrés ; le travail ordinaire reste proposable", () => {
+    const FAELLE = ["Löhne", "Löhne für November freigeben", "Gehälter", "Gehälter prüfen", "Abwesend", "Abwesend: Müller",
+      "Au-Schein", "Au-Schein abholen", "Überstd.", "Überstd. eintragen", "Ü-Stunden", "Ü-Stunden abbauen",
+      // M3 : « zeitkonto » seul, pas seulement « Arbeitszeitkonto »
+      "Zeitkonto prüfen", "Arbeitszeitkonto",
+      // NFD (Umlaut décomposé, saisie macOS) : même résultat qu'en NFC
+      "Löhne".normalize("NFD"), "Überstd. eintragen".normalize("NFD")];
+    for (const t of FAELLE) expect(nenntLohn(t), t).toBe(true);
+    const v = josanVorschlaege(FAELLE.map((titel, i) => ({ id: "r4-" + i, titel, stand: "offen" })), { heute: HEUTE });
+    expect(v.offen).toEqual([]);
+    // TÉMOINS : mots de travail ordinaires, voisins des nouvelles racines — toujours proposables
+    for (const t of ["Gehwege kehren", "Söhne von Kunde Meier anrufen", "Überstand am Dach messen", "Stundenplan Fahrer erstellen",
+      "Bau-Abschnitt 2 prüfen", "Aufbau-Plan Halle 3", "Kontoauszug ablegen", "Anwesend: Baubesprechung", "Haltestelle anfahren"]) expect(nenntLohn(t), t).toBe(false);
+  });
+  it("r5 · CMP-PAIE M3 §4 : toutes les fuites du verdict filtrées (MAJUSCULES, NFD, ae/oe/ue/ss, césure invisible) ; témoins proposables ; faux positifs acceptés", () => {
+    const FUITEN = [
+      // §2 · mots de la liste M3
+      "Zeiterfassung", "Stundennachweis", "Mehrarbeit", "Zeitausgleich", "Freizeitausgleich", "Zuschlag", "Spesen", "Minijob", "Überstunde",
+      "Zeiterfassungen", "Stundennachweise", "Mehrarbeitszeit", "Mehrarbeitszuschlag", "Zuschläge", "Nachtzuschlag", "Sonntagszuschlag", "Minijobber", "Minijobs",
+      // §2 · variantes directes des mots de R1
+      "Loehne", "LOEHNE", "Gehaelter", "GEHAELTER", "Ueberstunde", "Uberstunden", "Ü-Std.", "ÜStd", "Üstd.", "Überst.",
+      // §2 · ß et pluriel à Umlaut
+      "Vorschuß", "Vorschüsse",
+      // §2 · absence et temps, hors liste M3
+      "Fehltage", "Fehltag", "Stundenkonto", "Zeitguthaben", "Gleitzeit", "Arbeitszeit", "Kurzarbeit", "Elternzeit", "Mutterschutz", "Stempeluhr",
+      // §2 · paie, hors liste M3
+      "Pfändung", "SV-Nummer", "Weihnachtsgeld", "Sonderzahlung", "Verdienst", "Steuerklasse", "Personalakte",
+      // §2 · « Au Schein » sans trait d'union
+      "Au Schein", "Au Schein abholen",
+      // §2 · caractères invisibles (U+00AD, U+200B à U+200D, U+2060, U+FEFF)
+      "Ur\u00ADlaub", "Lo\u200Bhn", "Lo\u200Chn", "Lo\u200Dhn", "Lo\u2060hn", "Lo\uFEFFhn",
+      // §3 · décision M3 : restent filtrés
+      "Termin gehalten", "Termin eingehalten", "Abstand gehalten", "Krankenwagen", "Lohnhalle",
+    ];
+    const umschrift = (t) => t.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss");
+    // césure invisible (U+00AD) au milieu du dernier mot
+    const trenne = (t) => { const i = t.lastIndexOf(" ") + 1, m = i + Math.max(1, Math.floor((t.length - i) / 2)); return t.slice(0, m) + "\u00AD" + t.slice(m); };
+    const FORMEN = { roh: (t) => t, gross: (t) => t.toUpperCase(), nfd: (t) => t.normalize("NFD"), umschrift, trenne };
+    const durch = [];
+    for (const t of FUITEN) for (const [f, fn] of Object.entries(FORMEN)) if (!nenntLohn(fn(t))) durch.push(f + ": " + JSON.stringify(fn(t)));
+    expect(durch).toEqual([]);
+    const v = josanVorschlaege(FUITEN.map((titel, i) => ({ id: "r5-" + i, titel, stand: "offen" })), { heute: HEUTE });
+    expect(v.offen).toEqual([]);
+    // TÉMOINS (M3 §4) : voisins des nouvelles racines et des mots entiers — toujours proposables
+    for (const t of ["Gerüstdach montieren", "Gerüstdemontage", "Rüstdauer", "Zuschlagstoffe bestellen", "Überstand", "Pfand Paletten",
+      "Vorschub Fräse", "Ausgleichsmasse"]) expect(nenntLohn(t), t).toBe(false);
+    // FAUX POSITIFS ACCEPTÉS (M3 §4, doctrine §3) : écartés, c'est voulu
+    for (const t of ["Zuschlag erteilt", "Spesenfrei", "Arbeitszeitplan Kran", "Verdienstausfall", "Mutterschutzfrist"]) expect(nenntLohn(t), t).toBe(true);
+  });
   it("le soir à l'heure : msBisAbend dit combien d'attente jusqu'à 16 h (Berlin), 0 le soir", () => {
     expect(msBisAbend(NACHMITTAG)).toBe(60000);
     expect(msBisAbend(ABEND)).toBe(0);
@@ -375,6 +424,12 @@ describe("④ comportement (miniHooks)", async () => {
     const grund = (bb) => finden(bb, "data-anker", "tagesbericht.josan.grund");
     expect(grund(b)).toHaveLength(knoepfe(b, "In den Tagesbericht").length);
     for (const g of grund(b)) { expect(text(g)).toBe("Zuerst die Aufgabe wählen"); expect(g.props.className).toBe("tb-hinweis"); }
+    // r4 · k97p R3 : chaque bouton fermé est relié à SON motif (aria-describedby → id stable, unique)
+    const kn = knoepfe(b, "In den Tagesbericht"), gr = grund(b);
+    const ids = gr.map((g) => g.props.id);
+    expect(ids.every((i) => typeof i === "string" && i.length > 0)).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(kn.map((k) => k.props["aria-describedby"])).toEqual(ids);
     vi.advanceTimersByTime(10000); await ruhe(); b = await rendern(e, R, 1);
     expect(D.schreib).not.toHaveBeenCalled();
     expect(feld(b, T_TOUREN, "erledigt").props.value).toBe("");
@@ -385,6 +440,7 @@ describe("④ comportement (miniHooks)", async () => {
     // la tâche choisie : le bouton s'ouvre, son motif disparaît (les autres lignes gardent le leur)
     expect(alle(zeileVon(b, "Wochenplan"), (n) => n.type === "button" && text(n).includes("In den Tagesbericht"))[0].props.disabled).toBe(false);
     expect(grund(zeileVon(b, "Wochenplan"))).toEqual([]);
+    expect(alle(zeileVon(b, "Wochenplan"), (n) => n.type === "button" && text(n).includes("In den Tagesbericht"))[0].props["aria-describedby"]).toBeUndefined();
     expect(grund(b)).toHaveLength(vorher - 1);
     vi.advanceTimersByTime(5000); await ruhe();
     expect(D.schreib).not.toHaveBeenCalled();
