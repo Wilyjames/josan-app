@@ -207,6 +207,24 @@ describe("② comportement (miniHooks)", async () => {
     expect(alles(b), "rien de nommable : « keine Vorgänge »").toContain("An diesem Tag keine Vorgänge im Cockpit erfasst");
   });
 
+  it("schicht sans heures : même si le serveur rendait des heures, le panneau ne montre qu'un NOMBRE d'actes schicht_*", async () => {
+    const mitStunden = { anzahl: 5, gruppen: [{ rolle: "verwaltung", domaene: "planung", anzahl: 5, thema_id: T2,
+      beginn: "08:00", ende: "16:30", stunden: 7.5, minuten: 450, dauer: "PT7H30M", von: "2026-11-24T07:00:00Z",
+      aktionen: [{ aktion: "schicht_zugewiesen", anzahl: 2, beginn: "06:45", ende: "15:15", stunden: 8.5 },
+        { aktion: "schicht_geaendert", anzahl: 1, dauer: "PT8H" }, { aktion: "schicht_entfernt", anzahl: 1, minuten: 90 }] }] };
+    const z = verlaufZeile(mitStunden.gruppen[0]);
+    expect(z).toBe("Einsatzplanung: 5 Vorgänge im Cockpit (Schicht zugewiesen 2 · Schicht geändert 1 · Schicht entfernt 1)");
+    D.vorschlag = vorschlagVon({ ...VORSCHLAG, letzter_tag: null, verlauf: mitStunden });
+    const e = panel();
+    let b = await rendern(e, R);
+    knopf(b, "Vorschlag ansehen").props.onClick();
+    b = await rendern(e, R);
+    const t = alles(b);
+    expect(t).toContain(z);
+    expect(t, "aucune heure").not.toMatch(/\d{1,2}:\d{2}/);
+    for (const w of ["7.5", "7,5", "8.5", "450", "90", "PT", "Std", "Min", "Uhr", "Beginn", "Ende", "Stunden", "Dauer"]) expect(t, w).not.toContain(w);
+  });
+
   it("gesperrt et abgewaehlt : aucune ligne ; « Wieder einschalten » → abwaehlen(false)", async () => {
     const e = panel();
     let b = await rendern(e, R);

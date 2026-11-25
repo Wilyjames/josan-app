@@ -10,7 +10,7 @@
 //   ③ comptes seulement : ses actes du jour (Berlin) par (rolle, domaene), ≤ 3 aktionen ; jamais ceux d'un autre,
 //     jamais demo ; r1 : SEULS les codes de la liste d'ADMISSION (v_aktionen) comptent — un cas nommé par fragment
 //     exclu (lohn, urlaub, abwesenheit, krank, zeit, zeiterfassung, stundenzettel, zeitbefund, vorschuss, abzug),
-//     un cas « code inconnu NON compté » ; un cas « ln_eingereicht n'est pas compté » (LN hors liste, propriétaire) ; domaines hors liste (paie, absences, chat…) et profil de la paie
+//     un cas « code inconnu NON compté » ; « schicht sans heures » (un nombre, jamais une durée ni une heure) ; un cas « ln_eingereicht n'est pas compté » (LN hors liste, propriétaire) ; domaines hors liste (paie, absences, chat…) et profil de la paie
 //     jamais comptés ; aucun ref / details / vorher / nachher / grund / nom / heure rendu ; bornes du jour de
 //     Berlin ; thema_id par la correspondance de la GF, seulement pour une tâche tenue ce jour ; letzter_tag
 //   ④ jour Krank / Urlaub / Frei → gesperrt, event_log NON lu (table renommée : la lecture tomberait) ;
@@ -55,6 +55,7 @@ const FRAGMENTE = Object.freeze({
 });
 const UNBEKANNT = ["schicht_neu", "kommentar", "Schicht Neu mit Name", "neuer_code_2027"];
 const TAG_R1 = "2026-11-15";
+const TAG_H = "2026-11-13";   // « schicht sans heures » : des actes schicht_* dont le journal porte des heures
 const RPC = ["tagesbericht_vorschlag_lesen(date)", "tagesbericht_herkunft_lesen(date)",
   "tagesbericht_herkunft_setzen(date,uuid,text,text)", "tagesbericht_vorschlag_abwahl(boolean)"];
 const HELFER = ["tagesbericht_vorschlag_an()", "tagesbericht_vorschlag_konto()", "tagesbericht_vorschlag_iso_tag(text)"];
@@ -201,6 +202,19 @@ beforeAll(async () => {
   for (const domaene of ["planung", "verwaltung", "ln"]) await A(`2026-11-15T11:${String(minute++).padStart(2, "0")}:00Z`, domaene, "ln_eingereicht");
   await A(`2026-11-15T11:${String(minute++).padStart(2, "0")}:00Z`, "ln", "schicht_geaendert");
   await A(`2026-11-15T11:${String(minute++).padStart(2, "0")}:00Z`, "planung", "schicht_geaendert", { rolle: "lnb" });
+  // « schicht sans heures » (réserve paie de M3) : le 13.11, des actes schicht_* dont le journal porte des heures
+  // (ref, vorher, nachher, grund, payload : beginn, ende, von, bis, stunden, minuten, dauer) — seul un NOMBRE sort
+  let n13 = 0;
+  for (const aktion of ["schicht_zugewiesen", "schicht_zugewiesen", "schicht_geaendert", "schicht_entfernt", "schicht_status_geaendert"]) {
+    n13 += 1;
+    await q(`insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, vorher, nachher, grund,
+        payload, demo, idempotenz_key, quelle_key)
+      values ($1, $2, 'planung', $3, $4, 'Bea 07:15', 'verwaltung', 'Schicht 06:45–15:15', 'Beginn 07:00 Ende 15:30', 'Beginn 08:00 Ende 16:30',
+        '7,5 Std. / 450 Min.', $5::jsonb, false, $6, 'verlauf')`,
+    [`2026-11-13T0${n13}:00:00Z`, "planung." + aktion, aktion, K.bea.sub,
+      JSON.stringify({ beginn: "08:00", ende: "16:30", von: "2026-11-13T07:00:00Z", bis: "2026-11-13T15:30:00Z", stunden: 7.5, minuten: 450,
+        dauer: "PT7H30M", pause: 30, schicht: { start: "06:45", stop: "15:15", stunden: 8.5 } }), "tbvs:h" + n13]);
+  }
   await schalter({});
   lesenVorMig = await (async () => { await schalter({ "tagesbericht:modul": "an" }); const r = await berichtLesen("bea", null, "2026-11-01", HEUTE); await schalter({}); return r; })();
   rechteVorher = await q(RECHTE);
@@ -334,6 +348,31 @@ describe("Tagesbericht · F2 · Vorschlag", () => {
     for (const w of ["ln_", "\"ln\"", "lnb", "eingereicht"]) expect(json, w).not.toContain(w);
     expect((await eins("select count(*)::int n from public.event_log where akteur = $1 and aktion = 'ln_eingereicht' and am::date = $2::date",
       [K.bea.sub, TAG_R1])).n, "bien en base").toBe(3);
+  });
+
+  it("③ r1 · schicht sans heures : les codes schicht_* ne rendent qu'un NOMBRE d'actes — jamais une durée, une heure, une plage (beginn/ende), même si le journal en porte", async () => {
+    await schalter(AN);
+    const r = await lesen("bea", TAG_H);
+    expect(r.verlauf).toEqual({ anzahl: 5, gruppen: [{ rolle: "verwaltung", domaene: "planung", anzahl: 5, thema_id: T.tank,
+      aktionen: [{ aktion: "schicht_zugewiesen", anzahl: 2 }, { aktion: "schicht_entfernt", anzahl: 1 }, { aktion: "schicht_geaendert", anzahl: 1 }] }] });
+    // le journal porte bien des heures (sinon le cas ne prouve rien)
+    expect((await eins(`select count(*)::int n from public.event_log where akteur = $1 and am::date = $2::date
+      and payload ? 'beginn' and payload ? 'stunden' and vorher ~ '\\d{2}:\\d{2}'`, [K.bea.sub, TAG_H])).n).toBe(5);
+    // chaque clé du JSON rendu est une clé de COMPTE connue ; chaque nombre est un compte
+    const ERLAUBT = new Set(["datum", "abgewaehlt", "gesperrt", "letzter_tag", "verlauf", "auftragsbuch", "anzahl", "gruppen", "rolle",
+      "domaene", "aktionen", "aktion", "thema_id", "geplant", "erledigt"]);
+    const geh = (x, schluessel) => {
+      if (Array.isArray(x)) return x.forEach((y) => geh(y, schluessel));
+      if (x && typeof x === "object") return Object.entries(x).forEach(([k, v]) => { expect(ERLAUBT.has(k), k).toBe(true); geh(v, k); });
+      if (typeof x === "number") expect(["anzahl", "geplant", "erledigt"], `${schluessel}=${x}`).toContain(schluessel);
+      if (typeof x === "string") expect(x, schluessel).not.toMatch(/\d{1,2}:\d{2}|^PT|\bStd\b|\bMin\b/);
+    };
+    geh(r, "");
+    const json = JSON.stringify(r);
+    for (const w of ["beginn", "\"ende\"", "\"von\"", "\"bis\"", "stunden", "minuten", "dauer", "pause", "start", "stop",
+      "07:00", "08:00", "15:30", "16:30", "06:45", "15:15", "7.5", "8.5", "450", "PT7H30M", "Std", "Min"]) expect(json, w).not.toContain(w);
+    expect(json, "aucune heure").not.toMatch(/\d{1,2}:\d{2}/);
+    expect(json, "aucun horodatage").not.toMatch(/T\d{2}/);
   });
 
   it("④ jour Krank / Urlaub / Frei → gesperrt, event_log NON lu ; journal éteint → nicht gelesen (null) ; lu et vide → 0", async () => {
