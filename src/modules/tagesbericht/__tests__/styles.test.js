@@ -706,3 +706,55 @@ describe("⑦ A12 : le stand de saisie (§17)", () => {
     }
   });
 });
+
+// ------------------------------------------------------------------ D3 · la Vertretung (§18)
+describe("⑧ D3 : la Vertretung (§18) — « Funktion zu vertreten » en --st-info, « ungedeckt » en alerte", () => {
+  const VERTR = ["tb-vertr", "tb-vertr-titel", "tb-vertr-untertitel", "tb-vertr-teil", "tb-vertr-block", "tb-vertr-block-titel", "tb-vertr-text",
+    "tb-vertr-themen", "tb-vertr-uebergabe", "tb-vertr-von", "tb-vertr-notiz", "tb-vertr-nichtdran", "tb-vertr-summary", "tb-vertr-liste",
+    "tb-vertr-fenster", "tb-vertr-luecke", "tb-vertr-form", "tb-vertr-check", "tb-vertr-plan", "tb-vertr-alarm", "tb-vertr-hinweise",
+    "tb-vertr-hinweis", "tb-vertr-hinweis--alarm", "tb-vertr-zelle--gehalten", "tb-vertr-zelle--vertreten", "tb-vertr-zelle--ungedeckt",
+    "tb-vertr-last", "tb-vertr-last--hoch"];
+  it("les classes tb-vertr-* sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(KLASSEN.filter((k) => k.startsWith("tb-vertr")).sort()).toEqual([...VERTR].sort());
+    expect(VERTR.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 18 est AVANT la 17, qui reste la dernière", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 18 ·"), b = TAGESBERICHT_CSS.indexOf("/* — 17 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 15 ·"));
+    expect(a).toBeLessThan(b);
+    expect(TAGESBERICHT_CSS.slice(b)).not.toMatch(/tb-vertr/);
+  });
+  it("le bloc « zu vertreten » est en couleur d'information (jamais une couleur de statut d'absence)", () => {
+    const fond = DECLS.find((d) => d.sel === ".tb-vertr-block" && d.prop === "background");
+    expect(fond.value).toBe("var(--st-info-fl)");
+    expect(DECLS.find((d) => d.sel === ".tb-vertr-block-titel" && d.prop === "color").value).toBe("var(--st-info)");
+    expect(DECLS.filter((d) => /tb-vertr/.test(d.sel)).some((d) => /tb-st\b|tb-status-/.test(d.value + d.sel))).toBe(false);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] encres sur leurs fonds ≥ 4,5:1 (bloc, ungedeckt, charge haute, Übergabe, hinweis)`, () => {
+      const paare = [["--st-info", "--st-info-fl"], ["--tinte", "--st-info-fl"], ["--st-gefahr", "--st-gefahr-fl"], ["--st-warn", "--st-warn-fl"],
+        ["--tinte", "--st-warn-fl"], ["--akzent-tx", "--flaeche"], ["--tinte", "--flaeche-hoch"], ["--tx-body", "--flaeche"], ["--st-gefahr", "--flaeche"]];
+      for (const [ink, grund] of paare) {
+        const k = kon(auswerten(`var(${ink})`, {}, thema), auswerten(`var(${grund})`, {}, thema));
+        expect(k, `${ink} sur ${grund}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+  it("cibles 44 px : le résumé replié, la case « Ende offen », les boutons du bloc (375 et 1500 px)", () => {
+    for (const breite of [375, 1500]) {
+      const s = R.rechnen(PILE("hell", el("section", "tb-vertr"), el("details", "tb-vertr-nichtdran"), el("summary", "tb-vertr-summary")), { breite });
+      expect(s.get("min-height").wert, "summary @" + breite).toBe("var(--tap)");
+      const c = R.rechnen(PILE("hell", el("form", "tb-vertr-form"), el("label", "tb-vertr-check")), { breite });
+      expect(c.get("min-height").wert, "check @" + breite).toBe("var(--tap)");
+      const k = R.rechnen(PILE("hell", el("div", "tb-vertr-block"), el("div", "tb-werkzeug"), el("button", "tb-knopf")), { breite });
+      expect(k.get("min-height").wert, "knopf @" + breite).toBe("var(--tap)");
+    }
+  });
+  it("rien ne déborde : min-width:0 sur les cadres, la note passe à la ligne, le plan défile dans tb-matrix", () => {
+    for (const k of [".tb-vertr-block", ".tb-vertr-liste", ".tb-vertr-fenster", ".tb-vertr-form", ".tb-vertr-uebergabe"]) {
+      expect(DECLS.find((d) => d.sel === k && d.prop === "min-width").value, k).toBe("0");
+    }
+    expect(DECLS.find((d) => d.sel === ".tb-vertr-notiz" && d.prop === "white-space").value).toBe("pre-wrap");
+    expect(DECLS.find((d) => d.sel === ".tb-vertr-notiz" && d.prop === "overflow-wrap").value).toBe("break-word");
+  });
+});

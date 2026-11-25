@@ -184,6 +184,11 @@ tb-marker-gelb tb-marker-gruen tb-marker-blau tb-marker-rosa       (A11 : le cha
 tb-stand tb-stand-filter tb-stand-gruppe tb-stand-gruppe-titel tb-stand-liste tb-stand-person tb-stand-person--offen
 tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-stand-chip tb-stand-meta tb-stand-aktion
 tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
+tb-vertr tb-vertr-titel tb-vertr-untertitel tb-vertr-teil tb-vertr-block tb-vertr-block-titel tb-vertr-text tb-vertr-themen
+tb-vertr-uebergabe tb-vertr-von tb-vertr-notiz tb-vertr-nichtdran tb-vertr-summary tb-vertr-liste tb-vertr-fenster tb-vertr-luecke
+tb-vertr-form tb-vertr-check tb-vertr-plan tb-vertr-alarm tb-vertr-hinweise tb-vertr-hinweis tb-vertr-hinweis--alarm
+tb-vertr-zelle--gehalten tb-vertr-zelle--vertreten tb-vertr-zelle--ungedeckt tb-vertr-last tb-vertr-last--hoch
+                                                                   (D3 : « Meine Vertretung », Vertretungsplan, §18 ; contrat docs/tagesbericht/D3-VERTRAG-ENTWURF.md)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

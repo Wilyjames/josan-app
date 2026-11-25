@@ -32,6 +32,9 @@ import StammEditor from "./StammEditor.jsx";
 import TeamKalender from "./TeamKalender.jsx";
 import PersonLeser from "./PersonLeser.jsx";
 import ErfassungsStand from "./ErfassungsStand.jsx";
+// D3 · l'onglet « Vertretung » (Vertretungsplan), SEULEMENT sous la clé tagesbericht:vertretung
+import Vertretungsplan from "./Vertretungsplan.jsx";
+import { tagesberichtVertretungAn } from "../schalter.js";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -54,6 +57,11 @@ const REITER_MIT_STAND = Object.freeze([...REITER, { key: "stand", label: "Stand
 const TB_BEREICHE_MIT_STAND = Object.freeze([...TB_BEREICHE,
   { id: "stand", icon: "doc", titel: "Stand", unter: "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?", segs: ["stand"] }]);
 const erinnerungAn = () => { try { return tagesberichtErinnerungAn() === true; } catch { return false; } };
+// D3 : l'onglet « Vertretung » s'ajoute EN DERNIER sous read_from["tagesbericht:vertretung"] = "an".
+//  Clé AUS : les listes d'hier, LES MÊMES objets (REITER / REITER_MIT_STAND, TB_BEREICHE / TB_BEREICHE_MIT_STAND).
+const VERTRETUNG_REITER = Object.freeze({ key: "vertretung", label: "Vertretung" });
+const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel: "Vertretung", unter: "Wer welche Funktion an welchem Tag trägt.", segs: ["vertretung"] });
+const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -118,7 +126,9 @@ function namenAus(konten, personen) {
 export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit" } = {}) {
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
-  const reiterListe = mitStand ? REITER_MIT_STAND : REITER;
+  const mitVertretung = vertretungAn();
+  const reiterOhneD3 = mitStand ? REITER_MIT_STAND : REITER;
+  const reiterListe = mitVertretung ? [...reiterOhneD3, VERTRETUNG_REITER] : reiterOhneD3;
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -149,7 +159,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
-  useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE, aktiv: reiter, onWahl: waehlen,
+  const bereicheOhneD3 = mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE;
+  useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitVertretung ? [...bereicheOhneD3, VERTRETUNG_BEREICH] : bereicheOhneD3, aktiv: reiter, onWahl: waehlen,
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
@@ -176,7 +187,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vertretung" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -204,6 +215,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         )}
         {reiter === "stamm" && <StammEditor namen={namen} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
+        {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
       </div>
     </div>
   );
