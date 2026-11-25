@@ -196,7 +196,12 @@ export function tagesberichtKartenAnkunft(melden) {
  *  paraissent ou partent). Clé vertretung AUS : 0, 1, 2 comme hier. */
 export function tagesberichtSchalterStand() {
   if (!tagesberichtAn()) return 0;
-  return (tagesberichtErinnerungAn() ? 2 : 1) + (tagesberichtVertretungAn() ? 2 : 0);
+  // k97p n° 12 (TB.2) : les clés des étapes B, E et D3 repeignent aussi la coque ; elles ajoutent des bits AU-DESSUS
+  // de 2, donc toutes absentes = les valeurs d'hier (1 ou 2), au chiffre près. Fonctions déclarées plus bas (hoistées).
+  // Bits : 4 dialog, 8 ziele, 16 vertretung (intégration D : l'onglet « Vertretung » repeint quand SEULE sa clé bascule).
+  const etapen = (an, bit) => { try { return an() === true ? bit : 0; } catch { return 0; } };
+  return (tagesberichtErinnerungAn() ? 2 : 1)
+    + etapen(() => tagesberichtDialogAn(), 4) + etapen(() => tagesberichtZieleAn(), 8) + etapen(() => tagesberichtVertretungAn(), 16);
 }
 
 /** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte
@@ -205,4 +210,26 @@ export function tagesberichtSchalterStand() {
  *  clé du module AUS : false, et rien ne se repeint tant qu'elle le reste. */
 export function useTagesberichtSchalter() {
   return useSyncExternalStore(tagesberichtKartenAnkunft, tagesberichtSchalterStand, tagesberichtSchalterStand) !== 0;
+}
+
+// ---- B · Dialog (étape B, 20261125220000) ----
+//  La clé PROPRE `tagesbericht:dialog`, lue EN PLUS de `tagesbericht:modul`. Aucune vue neuve, aucun menu neuf :
+//  les écrans du dialogue se montent DANS « Mein Tagesbericht » et « Tagesberichte · Team ». AUS (l'une ou l'autre
+//  absente) : rien n'est monté, les deux écrans d'hier au bit près.
+export const DIALOG_SCHALTER_KEY = "tagesbericht:dialog";
+/** Le dialogue est-il allumé ? (module ET clé propre ; sans carte : éteint) */
+export function tagesberichtDialogAn() {
+  try { return tagesberichtAn() && schalterAn(DIALOG_SCHALTER_KEY) === true; } catch { return false; }
+}
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026) — clé PROPRE `tagesbericht:ziele`, effective seulement avec
+//  `tagesbericht:modul`. Absente (ou autre valeur que "an") : Mein Tagesbericht, la carte de tâche, le
+//  Status-Spiegel et Tagesberichte Team d'hier, LES MÊMES objets. Le serveur juge de toute façon (42501).
+// ============================================================
+export { ZIELE_SCHALTER } from "./ziele.js";
+
+/** E : la clé des Ziele est-elle allumée (avec le module) ? Sans carte : éteint. */
+export function tagesberichtZieleAn() {
+  try { return tagesberichtAn() && schalterAn("tagesbericht:ziele") === true; } catch { return false; }
 }

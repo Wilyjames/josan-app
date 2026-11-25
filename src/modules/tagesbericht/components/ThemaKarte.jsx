@@ -9,7 +9,10 @@
 //  Props : { thema:{id,titel}, nr, eintrag:{erledigt,geplant,zielbezug}|null, onAendern(feldKey, text),
 //            nurLesen, fehler:{[feldKey]:text}|null, idPraefix,
 //            rest:{[feldKey]:text}|null, onRest(feldKey, uebernehmen:bool),
-//            (F1, facultatives) zu, onZu(zu), onFokus(dedans), zweiSpalten }
+//            (F1, facultatives) zu, onZu(zu), onFokus(dedans), zweiSpalten, zusatz?:node }
+//  `zusatz` (B · Dialog, sous la clé tagesbericht:dialog) : le fil et les gestes de la tâche, sous les champs ;
+//  (E2, 25.11.2026) : « Bezug zu Ziel » et « Hindernis » SOUS la clé tagesbericht:ziele ;
+//  absent (clés AUS) : la carte de la Stufe A au bit près.
 //  `rest` : une saisie NON enregistrée (après un 40001 relu, ou un brouillon local plus vieux que le
 //  serveur). Elle n'est jamais appliquée seule : on la montre sous son champ, avec « Übernehmen ».
 //
@@ -83,7 +86,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) 
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false }) {
+  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, zusatz = null }) {
   const eigen = useId();
   // Sans tâche ni numéro (props absentes), l'id retombe sur le préfixe ou useId seul : jamais « -undefined ».
   const teil = (thema && thema.id) || nr;
@@ -174,6 +177,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
           </div>
         );
       })}
+      {zusatz != null ? zusatz : null}
     </article>
   );
 }

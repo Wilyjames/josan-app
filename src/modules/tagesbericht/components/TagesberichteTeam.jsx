@@ -37,6 +37,11 @@ import LernVorschlaege from "./LernVorschlaege.jsx";
 // D3 · l'onglet « Vertretung » (Vertretungsplan), SEULEMENT sous la clé tagesbericht:vertretung
 import Vertretungsplan from "./Vertretungsplan.jsx";
 import { tagesberichtVertretungAn } from "../schalter.js";
+import OffenePunkte from "./OffenePunkte.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
+// E3 (25.11.2026) : l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : les onglets d'hier, mêmes objets).
+import { tagesberichtZieleAn } from "../schalter.js";
+import ZieleTeam from "./ZieleTeam.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -73,6 +78,16 @@ const lernenAn = () => { try { return tagesberichtLernenAn() === true; } catch {
 const VERTRETUNG_REITER = Object.freeze({ key: "vertretung", label: "Vertretung" });
 const VERTRETUNG_BEREICH = Object.freeze({ id: "vertretung", icon: "plan", titel: "Vertretung", unter: "Wer welche Funktion an welchem Tag trägt.", segs: ["vertretung"] });
 const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
+// B · Dialog : la tuile « Braucht GF » et « Offene Punkte » au-dessus du cockpit, SEULEMENT sous tagesbericht:dialog.
+const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
+// E3 : l'onglet « Ziele » s'ajoute EN DERNIER, sous sa clé ; AUS = rien d'ajouté (mêmes objets qu'hier).
+const ZIELE_REITER = Object.freeze({ key: "ziele", label: "Ziele" });
+const ZIELE_BEREICH = Object.freeze({ id: "ziele", icon: "chart", titel: "Ziele", unter: "Funktionsziele, Hindernisse je Funktion, Entwicklungsziele.", segs: ["ziele"] });
+const REITER_MIT_ZIELE = Object.freeze([...REITER, ZIELE_REITER]);
+const REITER_MIT_STAND_ZIELE = Object.freeze([...REITER_MIT_STAND, ZIELE_REITER]);
+const TB_BEREICHE_MIT_ZIELE = Object.freeze([...TB_BEREICHE, ZIELE_BEREICH]);
+const TB_BEREICHE_MIT_STAND_ZIELE = Object.freeze([...TB_BEREICHE_MIT_STAND, ZIELE_BEREICH]);
+const zieleAn = () => { try { return tagesberichtZieleAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -138,11 +153,21 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
   const mitLernen = lernenAn();
-  const reiterOhneD3 = mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
-  const bereicheOhneD3 = mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
   const mitVertretung = vertretungAn();
-  const reiterListe = mitVertretung ? [...reiterOhneD3, VERTRETUNG_REITER] : reiterOhneD3;
-  const bereiche = mitVertretung ? [...bereicheOhneD3, VERTRETUNG_BEREICH] : bereicheOhneD3;
+  const mitZiele = zieleAn();
+  // Une seule clé d'onglet (ou aucune) : les listes figées de SON lot, les MÊMES objets (AUS = l'écran d'hier) ;
+  // plusieurs : la base, puis Vertretung (D3), Ziele (E), Vorschläge (G3) en dernier.
+  const plusieurs = [mitVertretung, mitZiele, mitLernen].filter(Boolean).length > 1;
+  const reiterListe = plusieurs
+    ? [...(mitStand ? REITER_MIT_STAND : REITER), ...(mitVertretung ? [VERTRETUNG_REITER] : []), ...(mitZiele ? [ZIELE_REITER] : []), ...(mitLernen ? [LERNEN_REITER] : [])]
+    : mitVertretung ? [...(mitStand ? REITER_MIT_STAND : REITER), VERTRETUNG_REITER]
+    : mitZiele ? (mitStand ? REITER_MIT_STAND_ZIELE : REITER_MIT_ZIELE)
+    : mitLernen ? (mitStand ? REITER_MIT_STAND_LERNEN : REITER_MIT_LERNEN) : (mitStand ? REITER_MIT_STAND : REITER);
+  const bereiche = plusieurs
+    ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), ...(mitVertretung ? [VERTRETUNG_BEREICH] : []), ...(mitZiele ? [ZIELE_BEREICH] : []), ...(mitLernen ? [LERNEN_BEREICH] : [])]
+    : mitVertretung ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), VERTRETUNG_BEREICH]
+    : mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE)
+    : mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE);
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -200,7 +225,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && reiter !== "vorschlaege" && reiter !== "vertretung" && reiter !== "ziele" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -216,6 +241,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       )}
 
       <div role="tabpanel" data-panel={reiter}>
+        {reiter === "cockpit" && dialogAn() && <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />}
         {reiter === "cockpit" && (
           <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
         )}
@@ -230,6 +256,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
         {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
+        {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
       </div>
     </div>
   );

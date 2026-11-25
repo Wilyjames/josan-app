@@ -45,7 +45,8 @@
 import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { tagesberichtRepository, lernenRepository, vertretungRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
+import { tagesberichtRepository, lernenRepository, vertretungRepository, istFehler, KONFLIKT_CODE, zieleRepository } from "./repository.js";
+import { dialogRepository } from "./dialogRepository.js";   // B · Dialog (k97p n° 16 : en tête, import/first)
 
 /** La racine de toutes les clés du module. */
 export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
@@ -341,4 +342,131 @@ export function useVorrat({ an = true } = {}) {
     retry: nochmal,
   }, queryClient);
   return { vorrat: q.data || null, ...leseErgebnis(q) };
+}
+
+// ============================================================
+//  B · DIALOG (étape B, clé tagesbericht:dialog). Mêmes règles que plus haut : le client de l'app NOMMÉ, un refus
+//  devient `{ fehler, code }`, rien ne lève.
+//    useDialog(profil, von, bis, { an })  → { dialog, laedt, fehler, neuLaden }   (an = false : aucune requête)
+//    usePunkteOffen({ an })               → { offen, laedt, fehler, neuLaden }     (leitung)
+//    useDialogAktion()                    → { ausfuehren(name, args), laeuft }     (rend la donnée ou { fehler, code })
+//  Après une action acceptée (ou refusée : l'état a pu changer ailleurs), le dialogue, les points ouverts ET les
+//  rapports sont relus (une Weitergabe acceptée change les tâches du jour).
+// ============================================================
+//  (dialogRepository : importé en tête du fichier, avec les autres — remarque k97p n° 16, import/first)
+
+export const dialogSchluessel = (profil, von, bis) => ["tagesbericht", "dialog", profil || "ich", von || "", bis || ""];
+export const punkteSchluessel = () => ["tagesbericht", "punkte"];
+const DIALOG_AKTIONEN = Object.freeze(["schreiben", "korrigieren", "zuruecknehmen", "gelesen", "punktSetzen", "punktZurueckziehen",
+  "punktErledigen", "weitergabeAnbieten", "weitergabeEntscheiden", "weitergabeZurueckziehen"]);
+
+/** Le dialogue d'un rapport sur la période. `an` faux (clé AUS) : la requête ne part pas. */
+export function useDialog(profil, von, bis, { an = true } = {}) {
+  const q = useQuery({
+    queryKey: dialogSchluessel(profil, von, bis),
+    queryFn: lesenOderWerfen(() => dialogRepository.lesen({ profil: profil || null, von, bis })),
+    enabled: !!an && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { dialog: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Les points « Braucht GF » ouverts (leitung). */
+export function usePunkteOffen({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: punkteSchluessel(),
+    queryFn: lesenOderWerfen(() => dialogRepository.punkteOffen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  return { offen: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Relire le dialogue, les points et les rapports. */
+export function dialogNeuLaden(client = queryClient) {
+  const warn = (e) => console.warn("[tagesbericht] Auffrischung", e);
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }),
+    client.invalidateQueries({ queryKey: punkteSchluessel() }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
+  ]).then(() => {}, warn);
+}
+
+/** Une action du dialogue par son nom (méthode de dialogRepository). « gelesen » ne relit que le dialogue. */
+export function useDialogAktion() {
+  const m = useMutation({
+    mutationFn: ({ name, args }) => {
+      if (!DIALOG_AKTIONEN.includes(name)) return Promise.resolve({ fehler: "Aktion unbekannt", code: "22023" });
+      return dialogRepository[name](args || {});
+    },
+    onSettled: (_r, _e, v) => (v && v.name === "gelesen"
+      ? queryClient.invalidateQueries({ queryKey: ["tagesbericht", "dialog"] }).then(() => {}, () => {})
+      : dialogNeuLaden()),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const ausfuehren = useCallback((name, args) => mutateAsync({ name, args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { ausfuehren, laeuft: m.isPending };
+}
+
+// ============================================================
+//  SECTION E · ZIELE (étape E1–E3, 25.11.2026). Mêmes règles que plus haut : `fehler` = { fehler, code } ou
+//  null ; les écritures ne lèvent jamais ; une écriture acceptée relit les lectures E (["tagesbericht", "ziele"]).
+//    useZiele(von, bis)        → { ziele, laedt, fehler, neuLaden }          (lecture : objectifs + ses Bezüge)
+//    useZieleJauge(von, bis)   → { jauge, laedt, fehler, neuLaden }          (leitung)
+//    useZieleSchreiben()       → { schreiben(ops), messpunkt(args), bezug(args), auszuege(args), laeuft }
+//  Le cache vit sous la racine du module : un changement d'identité le vide (data/queryClient.js).
+// ============================================================
+export const zieleSchluessel = (von, bis) => ["tagesbericht", "ziele", "lesen", von || "", bis || ""];
+export const jaugeSchluessel = (von, bis) => ["tagesbericht", "ziele", "jauge", von || "", bis || ""];
+
+/** Relire les lectures E. */
+export function zieleNeuLaden(client = queryClient) {
+  return client.invalidateQueries({ queryKey: ["tagesbericht", "ziele"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
+}
+
+export function useZiele(von, bis, { aktiv = true } = {}) {
+  const q = useQuery({
+    queryKey: zieleSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => zieleRepository.zieleLesen({ von, bis })),
+    enabled: !!aktiv && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { ziele: q.data || null, ...leseErgebnis(q) };
+}
+
+export function useZieleJauge(von, bis, { aktiv = true } = {}) {
+  const q = useQuery({
+    queryKey: jaugeSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => zieleRepository.zieleJauge({ von, bis })),
+    enabled: !!aktiv && !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { jauge: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Les écritures E : chacune rend la donnée du serveur ou { fehler, code } ; acceptée (ou 40001) → relecture E. */
+export function useZieleSchreiben() {
+  const m = useMutation({
+    mutationFn: async ({ art, args }) => {
+      const r = art === "ops" ? await zieleRepository.zieleSchreiben(args)
+        : art === "messpunkt" ? await zieleRepository.messpunktSchreiben(args)
+          : art === "bezug" ? await zieleRepository.zielbezugSchreiben(args)
+            : await zieleRepository.hindernisAuszuege(args);
+      return r;
+    },
+    onSettled: (r, _e, v) => {
+      if (v && v.art === "auszuege") return undefined;
+      if (!istFehler(r) || r.code === KONFLIKT_CODE) return zieleNeuLaden();
+      return undefined;
+    },
+  }, queryClient);
+  const { mutateAsync } = m;
+  const lauf = useCallback((art, args) => mutateAsync({ art, args }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return {
+    schreiben: useCallback((ops) => lauf("ops", ops), [lauf]),
+    messpunkt: useCallback((args) => lauf("messpunkt", args), [lauf]),
+    bezug: useCallback((args) => lauf("bezug", args), [lauf]),
+    auszuege: useCallback((args) => lauf("auszuege", args), [lauf]),
+    laeuft: m.isPending,
+  };
 }

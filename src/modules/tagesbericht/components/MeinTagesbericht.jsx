@@ -61,6 +61,11 @@ import { tagMonat } from "../schnell.js";
 // D3 · la Vertretung, SEULEMENT sous la clé tagesbericht:vertretung (AUS : rien de monté, l'écran d'hier)
 import MeineVertretung from "./MeineVertretung.jsx";
 const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; } catch { return false; } };
+import DialogTagRahmen from "./DialogTagRahmen.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
+import { tagesberichtDialogAn } from "../schalter.js";
+// E2 (25.11.2026) : le panneau « Meine Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : l'écran d'hier).
+import { tagesberichtZieleAn } from "../schalter.js";
+import MeineZiele from "./MeineZiele.jsx";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -80,6 +85,11 @@ const BEREICHE = Object.freeze([
 const zwei = (n) => String(n).padStart(2, "0");
 const teile = (iso) => String(iso).split("-").map(Number);
 const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
+
+/** B · Dialog : la clé tagesbericht:dialog (avec le module) ; illisible = AUS (l'onglet Tag d'hier). */
+function dialogAn() {
+  try { return tagesberichtDialogAn() === true; } catch { return false; }
+}
 
 /** La bande du Ressort porte-t-elle les onglets de cette vue ? Illisible = non (repli). */
 function bandTraegt() {
@@ -112,6 +122,7 @@ function montagVon(datum) {
 }
 
 const istTag = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ""));
+const zieleAn = () => { try { return tagesberichtZieleAn() === true; } catch { return false; } };
 
 /** Le pas de ◀ ▶ selon l'onglet. */
 function verschieben(ansicht, datum, schritt) {
@@ -243,12 +254,20 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     if (vorratAn) inhalt = <>{inhalt}<WochenVorrat bericht={bericht} heute={heute} datum={datum} welt={vorratWelt} drole={drole}
       planMontag={planMontag} onInGeplant={(x) => { setGeplantZusatz({ ...x, n: Date.now() }); tagOeffnen(x.datum); }} /></>;
   } else {
-    inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
-      onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
-      {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-      {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})}
-      {...(vorratAn && geplantZusatz && geplantZusatz.datum === datum
-        ? { geplantZusatz, onZusatzUebernommen: () => setGeplantZusatz(null) } : {})} />;
+    // C1 : la ligne « In Geplant übernehmen » en attente, pour le jour ouvert seulement (clé tagesbericht:vorrat)
+    const vorratZusatz = vorratAn && geplantZusatz && geplantZusatz.datum === datum
+      ? { geplantZusatz, onZusatzUebernommen: () => setGeplantZusatz(null) } : {};
+    if (dialogAn())
+      // B · Dialog (clé tagesbericht:dialog) : le même éditeur, avec le fil, « Braucht GF » et « Weitergeben »
+      inhalt = <DialogTagRahmen profil={profil} bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} heute={heute}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} />;
+    else
+      inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
+        onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
+        {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} />;
     // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
     if (!nurLesen && vertretungAn())
       inhalt = <>{<MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />}{inhalt}</>;
@@ -309,6 +328,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
         aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
         {inhalt}
       </div>
+      {!nurLesen && zieleAn() ? <MeineZiele heute={heute} profilId={(bericht && bericht.profil_id) || null} bericht={bericht} /> : null}
     </div>
   );
 }

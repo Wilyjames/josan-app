@@ -1872,6 +1872,26 @@
    "fiche": "docs/schalter/tagesbericht-vorrat.md",
    "migration": "20261125210000_tagesbericht_vorrat.sql",
    "bemerkung": "25.11 (Tagesbericht C1, Wochenvorrat, concept v7 §4 C, axe T2 ; M3) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_vorrat_lesen et par l op signal de tagesbericht_stamm_schreiben (tagesbericht_vorrat_an, 20261125210000) ; côté client tagesberichtVorratAn (bloc Wochenvorrat de l onglet KW). Absente (null) = AUS : l op signal refuse avec le message de la Stufe A (22023 « Signale kommen erst mit Stufe C »), tagesbericht_vorrat_lesen 42501, Mein Tagesbericht d hier aux mêmes octets. La migration exige D1 (20261125200000, tagesbericht_traeger_am(text, date)) posée avant. La table signal → fonction → tâche validée par le propriétaire (bus ayfw) est la constante tagesbericht_vorrat_standard() (27 lignes, aucune règle de paie), sous la clé seulement. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 de la liste fermée P3 et le banc visuel TB.2. Retour : valeur \"aus\" par UPDATE, jamais de retrait de données (les lignes de tagesbericht_signale restent)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:dialog",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-dialog.md",
+   "migration": "20261125220000_tagesbericht_dialog.sql",
+   "bemerkung": "25.11 (Tagesbericht étape B · Dialog, concept v7 §4 B, axe T1) : clé PROPRE, lue EN PLUS de tagesbericht:modul par les 12 RPC du dialogue (tagesbericht_dialog_konto) et par la branche Weitergabe de tagesbericht_themen_am (tagesbericht_dialog_an). Absente (null) = AUS : 42501, rien écrit, aucune cloche neuve, themen_am rend la Stufe A, aucun écran du dialogue monté (Mein Tagesbericht et Tagesberichte Team d hier, au bit près). RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M3 du lot B1 (types de cloches neufs, comportement silencieux) et le patch B4 (AKTIONEN_REGISTRY). Retour : valeur \"aus\" par UPDATE ; les fils, points et Weitergaben restent en table."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:ziele",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-ziele.md",
+   "migration": "20261125240000_tagesbericht_ziele.sql",
+   "bemerkung": "25.11 (Tagesbericht E1–E3 · Ziele, concept v7 §4 E, axe T4) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_ziele_lesen, tagesbericht_ziele_schreiben, tagesbericht_messpunkt_schreiben, tagesbericht_zielbezug_schreiben, tagesbericht_ziele_jauge, tagesbericht_hindernis_auszuege (tagesbericht_ziele_konto). Absente (null) = AUS : 42501, rien lu ni écrit ; client : Mein Tagesbericht, la carte de tâche, le Status-Spiegel et Tagesberichte Team d hier (même objet). RESTE AUS À LA POSE (null). Valeur d allumage \"an\" après la relecture M8.ersatz-m3 (contrôle des performances : aucune échelle, note, classement ni lien de rémunération ; jauges par fonction, seuil 2 auteurs). Retour : valeur \"aus\" par UPDATE, aucune donnée retirée."
   }
  ]
 }

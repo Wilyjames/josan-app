@@ -109,7 +109,7 @@ beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   db = await weltAufbauen({ ohne: [MIG, "20261124220000_tagesbericht_import.sql", "20261124230000_tagesbericht_erinnerung.sql", GARDE,
     "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql", "20261125120000_tagesbericht_kein_40001.sql",
-    "20261125200000_tagesbericht_vertretung.sql", "20261125230000_tagesbericht_lernen.sql", "20261125210000_tagesbericht_vorrat.sql"] });   // D (vertretung), C (vorrat) et G3 (Lernen) aussi : elles lisent les tables du lot 1
+    "20261125200000_tagesbericht_vertretung.sql", "20261125230000_tagesbericht_lernen.sql", "20261125210000_tagesbericht_vorrat.sql", "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql"] });   // D (vertretung), C (vorrat), B (dialog), G3 (Lernen) et E (ziele) aussi : elles lisent les tables du lot 1
       // les lots 4 et 5, FIX6 (qui recrée tag_schreiben ; ⑥ mesure la base seule), la garde ⑳ et A+1a / A+1b suivent le lot 1 : hors du monde, ils lisent les tables du lot 1 (et ⑫ veut 0 fonction tagesbericht* après l'inverse)
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

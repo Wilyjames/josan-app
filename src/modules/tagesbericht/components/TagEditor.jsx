@@ -3,6 +3,9 @@
 //
 //  <TagEditor bericht={Bericht} datum="YYYY-MM-DD" nurLesen={bool} onGespeichert={(tag)=>…} />
 //  (+ onNeuLaden facultatif : relire le Bericht après un conflit 40001, voir plus bas).
+//  (+ B · Dialog, facultatifs, posés SEULEMENT par DialogTagRahmen sous la clé tagesbericht:dialog : zusatzBloecke —
+//  les tâches reçues et acceptées ce jour-là, bloc tb-funktion--weitergabe ; themaZusatz(thema) — le fil et les gestes
+//  sous chaque ThemaKarte. Absents : l'éditeur de la Stufe A au bit près.)
 //
 //  CE QU'IL MONTRE.
 //   · L'en-tête du jour : date longue en allemand, KW (kwLabel), statut (liste STATUS + vide, par
@@ -88,6 +91,17 @@ import StatusPuecke from "./StatusPuecke.jsx";
 import GeplantBlock from "./GeplantBlock.jsx";
 import SchnellLeiste from "./SchnellLeiste.jsx";
 import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant übernehmen » (clé tagesbericht:vorrat)
+// E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
+import { tagesberichtZieleAn } from "../schalter.js";
+import ZielBezugWahl from "./ZielBezugWahl.jsx";
+
+/** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
+ *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
+function zusatzVereint(ziel, dialog) {
+  if (ziel != null && dialog != null) return <>{ziel}{dialog}</>;
+  if (ziel != null) return ziel;
+  return dialog != null ? dialog : undefined;
+}
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -245,7 +259,16 @@ const uhrzeit = (x) => { const t = x ? sicher(() => berlinTeile(x), null) : null
 const SCHMAL = "(max-width: 639.98px)";
 const schmalJetzt = () => { try { return typeof window !== "undefined" && !!window && typeof window.matchMedia === "function" && !!window.matchMedia(SCHMAL).matches; } catch { return false; } };
 
-export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, geplantZusatz, onZusatzUebernommen }) {
+
+/** B (Dialog) : les blocs du jour + les blocs reçus (sans doublon de tâche). Sans zusatz : le tableau REÇU, le même. */
+function mitZusatz(bloecke, zusatz) {
+  if (!Array.isArray(zusatz) || zusatz.length === 0) return bloecke;
+  const da = new Set(bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id)));
+  const neu = zusatz.map((b) => ({ ...b, themen: ((b && b.themen) || []).filter((t) => t && !da.has(t.id)) })).filter((b) => b.themen.length);
+  return neu.length ? [...bloecke, ...neu] : bloecke;
+}
+
+export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, zusatzBloecke = null, themaZusatz = null, geplantZusatz, onZusatzUebernommen }) {
   const heute = heuteIso();
   const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heute;
   const imVoraus = zukunft && !nurLesenProp && String(datum) <= berlinTagPlus(heute, VORAUS_TAGE);   // absence à l'avance
@@ -257,7 +280,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const speicher = useTagSpeichern();
   const serverTag = tagAusBericht(bericht, datum);
   const serverVersion = serverTag && serverTag.version != null ? serverTag.version : null;
-  const bloecke = useMemo(() => sicher(() => themenAmTag(bericht, datum), []), [bericht, datum]);
+  // B (Dialog) : `zusatzBloecke` = les tâches REÇUES et acceptées ce jour-là (DialogTagRahmen) ; absent : la Stufe A telle quelle.
+  const bloecke = useMemo(() => sicher(() => mitZusatz(themenAmTag(bericht, datum), zusatzBloecke), []), [bericht, datum, zusatzBloecke]);
   const themaIds = useMemo(() => bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id).filter(Boolean)), [bloecke]);
   const vorschlag = useMemo(() => sicher(() => zeitVorschlag(bericht), null), [bericht]);
 
@@ -563,6 +587,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     return r;
   };
 
+  const mitZielen = !nurLesen && !imVoraus && sicher(() => tagesberichtZieleAn() === true, false);   // E2 : clé AUS → rien de neuf
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
   const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
@@ -707,11 +732,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         const f = (b && b.funktion) || {};
         const kopfId = basis + "-f-" + String(f.id || bi);
         return (
-          <section key={String(f.id || bi) + (b.vertretung ? ":v" : "")}
-            className={"tb-funktion" + (b.vertretung ? " tb-funktion--vertretung" : "")} aria-labelledby={kopfId}>
+          <section key={String(f.id || bi) + (b.vertretung ? ":v" : "") + (b.weitergabe ? ":w" : "")}
+            className={"tb-funktion" + (b.vertretung ? " tb-funktion--vertretung" : "") + (b.weitergabe ? " tb-funktion--weitergabe" : "")} aria-labelledby={kopfId}>
             <header className="tb-funktion-kopf">
               <h3 id={kopfId}>{f.name}</h3>
               {b.vertretung ? <span className="tb-hinweis">{tt("Vertretung")}</span> : null}
+              {b.weitergabe ? <span className="tb-hinweis">{tt("Übernommen")}{b.von_name ? " · " + tt("von") + " " + b.von_name : ""}</span> : null}
             </header>
             {((b && b.themen) || []).map((t, ti) => {
               const fm = fehler && typeof fehler.ziel === "string" && fehler.ziel.startsWith(t.id + ":")
@@ -723,7 +749,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   onAendern={(feld, wert) => textAendern(t.id, feld, wert)}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
                   {...(schnell ? { zweiSpalten: true, onFokus: (dedans) => fokusSetzen(t.id, dedans) } : {})}
-                  {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})} />
+                  {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
+                  zusatz={zusatzVereint(
+                    mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null} /> : null,
+                    typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : null)} />
               );
             })}
           </section>

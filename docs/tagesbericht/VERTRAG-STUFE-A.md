@@ -306,7 +306,7 @@ la fait confirmer (`fensterRueckwirkend`, la règle de D1) avant l'envoi. PT409 
 message vaut pour son jour. « Doch vertreten » = `kannNicht({ zurueck: true })` (archive). La démo suit la carte comme
 le serveur (`demoSpeicherErstellen({ vertretung })`, défaut : la carte).
 
-### 2 quinquies. Wochenvorrat (C1-a `20261125210000` — concept v7 §4 « C », axe T2 ; M3, fenêtre M3-1)
+### 2 sexies. Wochenvorrat (C1-a `20261125210000` — concept v7 §4 « C », axe T2 ; M3, fenêtre M3-1)
 
 Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vorrat"] = "an"` (fiche
 `docs/schalter/tagesbericht-vorrat.md`). **Dépend de D1** (`20261125200000`) : `public.tagesbericht_traeger_am(p_funktion text,
@@ -335,6 +335,93 @@ Signale kommen erst mit Stufe C » (le refus d'hier, mot pour mot) ; clé AN : `
 `VORRAT_LOHN_WORTTEILE` de `vorrat.js`), fonction inconnue ou archivée, tâche d'une autre fonction ou archivée. Jamais de DELETE :
 `aktiv:false`. Client : `vorrat.js` (`wochenvorrat`, pur), `components/WochenVorrat.jsx` (onglet KW), `TagEditor` prop `geplantZusatz` ;
 coque : `docs/tagesbericht/C-APP-PATCH.md` (une ligne remplacée : `vorratWelt`, `drole`, `planMontag`).
+
+### 2 quater bis. B · Dialog (`20261125220000_tagesbericht_dialog.sql`, clé `tagesbericht:dialog`)
+
+Clé PROPRE, lue EN PLUS de `tagesbericht:modul` (`tagesbericht_dialog_konto()` = `tagesbericht_konto()` puis la clé ; l'une absente : 42501). La GF = `sonder.vollzugriff` **sans** Administrator (`rollen_von`) : elle seule écrit une Rückmeldung, clôt un point, reçoit « Braucht GF ». L'Administrator lit (`rolle: "admin"`, `darf_schreiben: false`), n'écrit rien, ne marque rien lu. Aucun droit neuf. Jamais `state:dispomsgs`, jamais `app_state` ni `event_log`.
+
+| RPC (authenticated) | Qui | Rend |
+|---|---|---|
+| `tagesbericht_dialog_lesen(p_profil uuid, p_von date, p_bis date)` (≤ 62 j) | soi ; leitung pour un autre | Dialog (ci-dessous) |
+| `tagesbericht_rueckmeldung_schreiben(p_profil, p_datum, p_thema, p_text, p_zitat_feld, p_art, p_client_id, p_erledigt)` | GF dans le rapport d'un autre (`rueckmeldung`, jour ≤ heute ; `p_erledigt` clôt le point du fil) ; soi (`antwort` \| `stellungnahme`, jour ≤ heute + 14) | Nachricht |
+| `tagesbericht_rueckmeldung_korrigieren(p_id, p_text)` | l'auteur, 15 minutes | Nachricht |
+| `tagesbericht_rueckmeldung_zuruecknehmen(p_id)` | l'auteur | Nachricht (`text: null`, `zurueckgezogen: true`) |
+| `tagesbericht_faden_gelesen(p_profil, p_datum)` | soi ; la GF ; l'Admin : `{ gemerkt: false }`, rien écrit | `{ gemerkt }` |
+| `tagesbericht_gf_punkt_setzen(p_datum, p_thema, p_dringend, p_text, p_client_id)` | soi (−30 … +14 j ; ≤ 1 ouvert par fil, ≤ 10 par personne ; texte ≤ 280 = premier message `anliegen`) | `{ id, datum, thema_id, dringend, status }` |
+| `tagesbericht_gf_punkt_zurueckziehen(p_id)` | soi, point ouvert | `{ id, status }` |
+| `tagesbericht_gf_punkt_erledigen(p_id, p_ohne_antwort)` | la GF | `{ id, status }` |
+| `tagesbericht_gf_punkte_offen()` | leitung (GF et Admin) | `{ heute, darf_schliessen, punkte:[{ id, profil_id, name, datum, thema_id, titel, dringend, gesetzt_am, anliegen }] }` (Dringend d'abord) |
+| `tagesbericht_weitergabe_anbieten(p_thema, p_datum, p_an, p_notiz, p_client_id)` | soi : une tâche de SES fonctions (pas une reçue), heute … +14, à un compte bureau actif qui ne l'a pas | `{ id, status }` |
+| `tagesbericht_weitergabe_entscheiden(p_id, p_ja)` | le collègue, jusqu'au jour même | `{ id, status }` |
+| `tagesbericht_weitergabe_zurueckziehen(p_id)` | le donneur, offre ouverte | `{ id, status }` |
+
+Rejeu : un `p_client_id` (8–80 `[A-Za-z0-9_:.-]`) déjà écrit par le même auteur rend la ligne telle quelle. Le préfixe `punkt:` est réservé au serveur (22023). La GF n'écrit une Rückmeldung que dans le rapport d'un compte bureau actif (22023 sinon). Les cloches réglées par le temps (offre « verfallen », « Braucht GF » d'un jour passé) sont retirées quand le lecteur marque un fil lu ou que la GF ouvre la liste (remarques k97p 3, 5, 6). Erreurs : 42501 (droit, clé), 22023 (message allemand à montrer).
+
+```
+Dialog = { profil_id, rolle: "selbst"|"leitung"|"admin", darf_schreiben, heute,
+  nachrichten: [{ id, datum, thema_id|null, art: "rueckmeldung"|"antwort"|"stellungnahme"|"anliegen", von_name, eigen,
+                  text|null, zitat_feld|null, erstellt_am, korrigiert, zurueckgezogen, geschwaerzt, korrigierbar_bis, version }],   // version = 1 + nombre de korrekturen (décision TB.2 : le Schwärzen A+3 depuis le fil)
+                    // A+3 : retiré ou schwärzé → text null ; en base, la marque seule
+  gelesen: { "YYYY-MM-DD": ts }, gegenseite_gelesen: { "YYYY-MM-DD": ts },
+  punkte: [{ id, datum, thema_id|null, dringend, gesetzt_am, status: "offen"|"erledigt"|"zurueckgezogen", erledigt_am, ohne_antwort }],
+  weitergaben: { gegeben:  [{ id, thema_id, titel, datum, an, an_name, notiz, status, verfallen }],
+                 erhalten: [{ id, thema_id, titel, position, funktion_id, funktion_name, datum, von_name, notiz, status, verfallen }] } }
+```
+`erhalten` ne porte JAMAIS le texte ni le statut du donneur ; aucune réponse du dialogue ne porte un statut de jour. `tagesbericht_themen_am` gagne, sous la clé, la branche `art = 'weitergabe'` (Weitergabe acceptée ce jour-là) : le collègue écrit la tâche dans SON rapport par `tagesbericht_tag_schreiben` ; le client la montre par `weitergabeBloecke` (logic.js, section B), bloc `tb-funktion--weitergabe`.
+
+Cloches (RPC existante `notification_upsert`, posées par le serveur ; `quelle_id` stable ; non lue = mise à jour sans push ; absent du jour = sans push ; jamais pour soi, jamais à l'Admin ni au Teamleiter ; retirées quand le fait est réglé ; titre et texte sans contenu du rapport ni statut) : `tb:rm:<profil>:<jour>:konto:<profil>` (`tagesbericht_rueckmeldung`, wichtig), `tb:aw:<profil>:<jour>:konto:<gf>` (`tagesbericht_antwort`, info), `tb:gf:<aujourd'hui>:konto:<gf>` (`tagesbericht_braucht_gf`, wichtig, la 1re du jour sonne), `tb:gfd:<punkt>:konto:<gf>` (`tagesbericht_braucht_gf`, kritisch), `tb:wg:<id>:konto:<an>` (`tagesbericht_weitergabe`, wichtig), `tb:wgd:<id>:konto:<von>` (`tagesbericht_weitergabe_entschieden`, info, silencieuse). Les actions de ces types dans la cloche : `docs/tagesbericht/B4-APP-PATCH.md`.
+
+Client : `schalter.js` `tagesberichtDialogAn()` ; `dialogRepository.js` `dialogRepository` (fichier à part : la liste des RPC de repository.js est close au banc) ; `hooks.js` `useDialog`, `usePunkteOffen`, `useDialogAktion` ; `logic.js` section B ; `demo.js` section B. Écrans : `DialogTagRahmen` (MeinTagesbericht, onglet Tag, À LA PLACE de TagEditor sous la clé), `DialogFaden`, `DialogGesten` (`BrauchtGf`, `Weitergeben`), `OffenePunkte` (TagesberichteTeam, au-dessus du cockpit). AUS : aucun de ces écrans ne se monte.
+
+### 2 quinquies. E · Ziele (E1–E3 `20261125240000` — concept v7 §4 « E », axe T4)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:ziele"] = "an"` (fiche
+`docs/schalter/tagesbericht-ziele.md`) ; l'une absente = 42501 « Ziele sind ausgeschaltet » ; client : `tagesberichtZieleAn()`
+(`schalter.js`, section E). Qui : `tagesbericht_konto()` puis la clé. Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+`tagesbericht_tag_schreiben`, `tagesbericht_lesen`, `tagesbericht_team`, `tagesbericht_tag_json` : **inchangées** (aucune
+colonne neuve dans `Tag`).
+
+| RPC (EXECUTE `authenticated`, `service_role` ; jamais `anon`) | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_ziele_lesen` | `p_von date`, `p_bis date` (≤ 400 j) | leitung : tout ; bureau : Funktionsziele de ses fonctions (haupt/vertretung, + celles de ses tâches reçues par Weitergabe acceptée sous `tagesbericht:dialog`) + SES Entwicklungsziele | `ZieleLesen` |
+| `tagesbericht_ziele_schreiben` | `p_ops jsonb` (1 … 50, tout ou rien ; **liste blanche des clés** par op, sinon 22023) | `ziel`/`schritt`/`abschluss`/`janein` : leitung (schritt d'un Entwicklungsziel : aussi la personne) ; `stand` : la personne SEULE | `{ angewendet, ziele:[Ziel] }` |
+| `tagesbericht_messpunkt_schreiben` | `p_ziel_id uuid`, `p_datum date` (≤ heute, dans la période), `p_wert int\|null` (null → 22023 « Nicht gemessen — kein Messpunkt »), `p_notiz text\|null` | leitung, ou titulaire (haupt) de la fonction ce jour-là | `[{ datum, wert, notiz }]` |
+| `tagesbericht_zielbezug_schreiben` | `p_datum date`, `p_bezuege jsonb` `[{ thema_id, ziel_id\|null, hindernis_art\|null }]` | soi (son jour) | `{ datum, bezuege:[{ thema_id, ziel_id, hindernis_art }] }` — **la version du jour ne change pas** |
+| `tagesbericht_ziele_jauge` | `p_von date`, `p_bis date` (**un trimestre civil entier**, sinon 22023 — R2) | leitung | `Jauge` (R2 : une ligne klein par fonction klein ; `team.*` = `null` quand sa part klein vient d'une seule personne ; un Hindernis ne compte qu'avec son texte) |
+| `tagesbericht_hindernis_auszuege` | `p_funktion text`, `p_art text`, `p_von date`, `p_bis date` (un trimestre entier, R2) | leitung | `{ klein:bool, auszuege:[{ datum, thema_id, thema, text }] }` (jamais l'auteur ; klein → []) |
+
+Ops : `{ art:"ziel", id, typ:"funktion"|"person", funktion_id|profil_id, titel, beschreibung, von, bis, messart:"messpunkt"|"meilensteine"|"janein",
+richtung:"hoechstens"|"mindestens", startwert, zielwert, einheit, folgt_auf, version, archiviert }` (Funktionsziel : un trimestre civil
+exactement ; Entwicklungsziel : jamais `messpunkt`) · `{ art:"schritt", id, ziel_id, titel, position, erledigt, archiviert }` ·
+`{ art:"stand", ziel_id, stand:"offen"|"in_arbeit"|"erledigt"|"zurueckgestellt", notiz, version }` ·
+`{ art:"abschluss", ziel_id, ergebnis:"erreicht"|"teilweise"|"nicht_erreicht", warum (obligatoire si ≠ erreicht), version }` (Funktionsziel
+seulement) · `{ art:"janein", ziel_id, erfuellt:bool, version }`. Version périmée → PT409 (R0 ; le client le lit comme KONFLIKT_CODE).
+
+Refus de `tagesbericht_zielbezug_schreiben` (22023) : « Bitte zuerst den Tag speichern » · « Bitte zuerst einen Text zu dieser Aufgabe
+speichern » · « Dieses Ziel gilt an diesem Tag nicht » (clos, archivé, hors période) · « Dieses Ziel passt nicht zu dieser Aufgabe »
+(autre fonction, Entwicklungsziel d'un autre) · « Hindernis kurz beschreiben (…) » (champ zielbezug vide) · Art hors liste · clé hors liste.
+R2 : quand « Zielbezug & Hindernisse » est vidé (`tag_schreiben`) ou schwärzé, un trigger de 20261125240000 remet `hindernis_art` à null.
+
+```
+Ziel       = { id, art:"funktion"|"person", funktion_id|null, profil_id|null (person seulement), titel, beschreibung, von, bis, messart,
+               richtung, startwert, zielwert, einheit, erfuellt_am, status:"aktiv"|"abgeschlossen", ergebnis, warum,
+               stand, stand_notiz, folgt_auf, version, faellig:bool,
+               schritte:[{ id, titel, position, erledigt_am }], messpunkte:[{ datum, wert, notiz }] }   // jamais d'auteur
+ZieleLesen = { heute, hindernis_arten:["rueckmeldung","information","technik","kapazitaet","extern","sonstiges"],
+               ziele:[Ziel], bezuege:[{ datum, thema_id, ziel_id, hindernis_art }] }                    // SES Bezüge seulement
+Jauge      = { von, bis,
+               ziele:[{ ziel_id, funktion_id, klein:bool, n_bezuege:int|null, letzte_hindernisse:[art] }],
+               tafel:[{ funktion_id, art|null, klein:bool, n_tage:int|null, wiederkehrend:bool|null }],
+               team:{ n_bezuege:int, hindernis_tage:{ [art]:int } } }    // JAMAIS profil_id ni nombre d'auteurs
+Korrektur += { feld:"ziel_bezug"|"hindernis", thema_id, am, art:"bezug_geaendert" }               // jamais l'ancienne valeur
+```
+
+Seuil : moins de 2 auteurs distincts (jours non archivés, entrée avec texte) sur une fonction dans la période → `klein` : comptes à
+null, une seule ligne `art:null` dans la Tafel, versés au `team`. « wiederkehrend » = même Art, même fonction, ≥ 3 jours ouvrés
+distincts dans une fenêtre de 10 jours ouvrés (`ziele.js` `wiederkehrend`, même règle). Les Entwicklungsziele n'entrent dans
+aucun compte. Client : `zieleRepository` (`repository.js`, section E), hooks `useZiele`, `useZieleJauge`, `useZieleSchreiben`.
+Écrans (sous la clé) : `ZielBezugWahl` (dans la `ThemaKarte`, prop `zusatz`), `MeineZiele` (Mein Tagesbericht), onglet « Ziele »
+`ZieleTeam` (Tagesberichte Team) ; la colonne « Zielbezüge » par personne du `StatusSpiegel` disparaît. Clé AUS : rien de cela.
 
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
@@ -391,6 +478,14 @@ tb-vertr-zelle--gehalten tb-vertr-zelle--vertreten tb-vertr-zelle--ungedeckt tb-
 tb-vorrat tb-vorrat-kopf tb-vorrat-unter tb-vorrat-funktion tb-vorrat-funktion--vertretung tb-vorrat-thema tb-vorrat-thema-titel
 tb-vorrat-liste tb-vorrat-fall tb-vorrat-fall--rot tb-vorrat-fall--orange tb-vorrat-fall--info tb-vorrat-text tb-vorrat-meta
 tb-vorrat-aufgabe tb-vorrat-aktion tb-vorrat-meldung tb-vorrat-quelle   (C1-c : Wochenvorrat, §27, avant 17 ; boutons 44 px)
+tb-dialog tb-dialog--tag tb-dialog-titel tb-dialog-kopf tb-dialog-aktionen tb-dialog-faden tb-dialog-form tb-dialog-wg
+tb-dialog-liste tb-dialog-nachricht tb-dialog-nachricht--leitung tb-dialog-nachricht--eigen tb-dialog-nachricht--zurueck
+tb-dialog-punkt tb-dialog-punkt--dringend tb-dialog-meta tb-dialog-text tb-dialog-check tb-dialog-marke tb-dialog-marke--offen
+tb-dialog-marke--dringend tb-dialog-punkte tb-funktion--weitergabe   (B : le dialogue, §2 quater bis ; feuille §22, avant les §18, 21, 19 et la §17)
+tb-ziel-bezug tb-ziel-check tb-ziele tb-ziele-inhalt tb-ziel-zweck tb-ziel-karten tb-ziel-karte tb-ziel-karte--zu tb-ziel-kopf
+tb-ziel-zeile tb-ziel-balken tb-ziel-balken-fuellung tb-ziel-wert tb-ziel-jauge tb-ziel-ergebnis tb-ziel-gesten tb-ziel-schritte
+tb-ziel-form tb-ziel-eingabe tb-ziel-tafel-bereich tb-ziel-tafel tb-ziel-zelle tb-ziel-wiederkehrend tb-ziel-auszuege
+tb-ziel-auszug-liste                                               (E1–E3 : Ziele, §2 quinquies, §16 bis)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

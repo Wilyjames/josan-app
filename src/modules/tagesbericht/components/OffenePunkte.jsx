@@ -1,0 +1,68 @@
+// ============================================================
+//  TAGESBERICHT · B · OffenePunkte — la tuile « Braucht GF » et la liste « Offene Punkte » du Team-Cockpit
+//  (leitung), sous la clé tagesbericht:dialog. TagesberichteTeam la monte AU-DESSUS du cockpit SEULEMENT quand
+//  tagesberichtDialogAn() est vrai ; AUS : jamais rendue.
+//
+//  <OffenePunkte namen={{[profil_id]: name}} onTagOeffnen(profil_id, datum) />
+//  La liste vient de tagesbericht_gf_punkte_offen : Dringend d'abord, puis le plus ancien. Une ligne = une personne,
+//  un jour, une tâche (ou « ganzer Tag »), « seit », « dringend », l'anliegen s'il y en a un. « Öffnen » ouvre le
+//  jour dans le lecteur (fil déplié) ; « Erledigt » (la GF seule : darf_schliessen) clôt sans réponse.
+//  AUCUNE statistique par personne (ni nombre de points posés, ni classement) : seulement ce qui est ouvert.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { usePunkteOffen, useDialogAktion } from "../hooks.js";
+import { offenePunkteSortiert } from "../logic.js";
+
+const tagText = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : String(iso || ""); };
+const fehlerAus = (r) => (r && typeof r === "object" && typeof r.fehler === "string" ? r.fehler : null);
+
+export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
+  const { offen, laedt, fehler } = usePunkteOffen({ an: true });
+  const { ausfuehren } = useDialogAktion();
+  const [liste, setListe] = useState(true);
+  const [aktFehler, setAktFehler] = useState(null);
+  const punkte = offenePunkteSortiert(offen && offen.punkte);
+  const dringend = punkte.filter((p) => p.dringend).length;
+  const listeId = "dialog-offene-punkte";
+
+  return (
+    <section className="tb-dialog-punkte" data-anker="tagesbericht.dialog.offen" aria-label={tt("Offene Punkte")}>
+      <div className="tb-kachel-reihe" role="group" aria-label={tt("Braucht GF")}>
+        <button type="button" className="tb-kachel" data-kachel="braucht_gf" aria-expanded={liste} aria-controls={listeId}
+          onClick={() => setListe((x) => !x)}>
+          <span className="tb-kachel-wert">{laedt ? "…" : punkte.length}</span>
+          <span className="tb-kachel-label">{tt("Braucht GF")}</span>
+          {dringend ? <span className="tb-hinweis">{dringend} {tt("dringend")}</span> : null}
+        </button>
+      </div>
+      {fehler ? <p className="tb-fehler" role="alert">{fehler.fehler}</p> : null}
+      {liste ? (
+        <div id={listeId}>
+          <h3 className="tb-dialog-titel">{tt("Offene Punkte")}</h3>
+          {!laedt && !punkte.length ? <p className="tb-hinweis">{tt("Keine offenen Punkte.")}</p> : null}
+          <ul className="tb-dialog-liste">
+            {punkte.map((p) => (
+              <li key={p.id} className={"tb-dialog-punkt" + (p.dringend ? " tb-dialog-punkt--dringend" : "")} data-punkt={p.id}>
+                <p className="tb-dialog-meta">
+                  <strong>{namen[p.profil_id] || p.name}</strong>{" · "}{tagText(p.datum)}{" · "}{p.titel || tt("ganzer Tag")}
+                  {p.dringend ? <>{" · "}<span className="tb-dialog-marke tb-dialog-marke--dringend">{tt("dringend")}</span></> : null}
+                </p>
+                {p.anliegen ? <p className="tb-dialog-text">{p.anliegen}</p> : null}
+                <div className="tb-dialog-aktionen">
+                  {onTagOeffnen ? <button type="button" className="tb-knopf tb-knopf-prim" onClick={() => onTagOeffnen(p.profil_id, p.datum)}>{tt("Öffnen")}</button> : null}
+                  {offen && offen.darf_schliessen ? (
+                    <button type="button" className="tb-knopf" onClick={async () => setAktFehler(fehlerAus(await ausfuehren("punktErledigen", { id: p.id, ohneAntwort: true })))}>
+                      {tt("Erledigt")}
+                    </button>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+          {aktFehler ? <p className="tb-fehler" role="alert">{aktFehler}</p> : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}

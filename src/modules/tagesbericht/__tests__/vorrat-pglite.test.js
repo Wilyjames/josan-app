@@ -113,7 +113,7 @@ function koerperAus(datei, name) {
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, D1, MIG, G3] });
+  db = await weltAufbauen({ ohne: [...DAVOR, D1, MIG, G3, "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql"] });   // B et E : hors du monde
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

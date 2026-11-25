@@ -449,9 +449,9 @@ describe("⑫ D2 : tagesberichtVertretungAn — les DEUX clés, sinon faux", () 
     expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(mit);
     expect(tagesberichtNav(NAV, mit, "i")).toEqual(nav);
     // la coque repeint quand SEULE la clé vertretung bascule (sinon l'onglet « Vertretung » attendrait un autre rendu)
-    expect(tagesberichtSchalterStand()).toBe(stand - 2);
+    expect(tagesberichtSchalterStand()).toBe(stand - 16);   // bit 16 (k97p n° 12 de TB.2 : 4 dialog, 8 ziele, 16 vertretung)
     const faelle = [[{ [TAGESBERICHT_SCHALTER]: "an" }, 1], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an" }, 2],
-      [{ [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 3], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 4],
+      [{ [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 17], [{ [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "an" }, 18],
       [{ [TAGESBERICHT_SCHALTER]: "an", [VERTRETUNG_SCHALTER]: "aus" }, 1], [{ [VERTRETUNG_SCHALTER]: "an" }, 0]];
     for (const [k, soll] of faelle) { karte(k); expect(tagesberichtSchalterStand(), JSON.stringify(k)).toBe(soll); }
     // AUS : le menu d'hier, LE MÊME objet
@@ -498,5 +498,43 @@ describe("⑬ C1 : tagesberichtVorratAn — les DEUX clés, sinon faux ; la clé
     expect(tagesberichtMenue(menu, PROFIL, BEIDE)).toEqual(ohne);
     expect(tagesberichtNav(NAV, ohne, "i")).toEqual(navOhne);
     expect(tagesberichtSchalterStand()).toBe(standOhne);
+  });
+});
+
+// ---- B / E / D3 (TB.2, remarque k97p n° 12) ----
+describe("k97p n° 12 : basculer SEULEMENT dialog, ziele ou vertretung change l'instantané de la coque (bits au-dessus de 2)", () => {
+  it("module seul = 1 comme hier ; + dialog / ziele / vertretung → 5 / 9 / 17 ; module AUS → 0 malgré les clés", () => {
+    const M = { [TAGESBERICHT_SCHALTER]: "an" };
+    const fall = [[M, 1], [{ ...M, "tagesbericht:dialog": "an" }, 5], [{ ...M, "tagesbericht:ziele": "an" }, 9],
+      [{ ...M, "tagesbericht:vertretung": "an" }, 17], [{ ...M, "tagesbericht:dialog": "aus" }, 1],
+      [{ "tagesbericht:dialog": "an", "tagesbericht:ziele": "an" }, 0]];
+    for (const [k, soll] of fall) { karte(k); expect(tagesberichtSchalterStand(), JSON.stringify(k)).toBe(soll); }
+    karte(undefined);
+  });
+});
+
+// ---- intégration TB.2 (inventaire) : chaque clé d'étape a SA puissance de 2 dans l'instantané de la coque ----
+describe("tagesberichtSchalterStand : bits disjoints — erinnerung 2, dialog 4, ziele 8, vertretung 16 ; aucune somme sur le bit d'une autre clé", () => {
+  const BITS = { erinnerung: 2, dialog: 4, ziele: 8, vertretung: 16 };
+  const NAMEN = Object.keys(BITS);
+  it("les 16 combinaisons (module « an ») : le bit de chaque clé est levé SI ET SEULEMENT SI la clé est « an »", () => {
+    const gesehen = new Map();
+    for (let maske = 0; maske < 1 << NAMEN.length; maske++) {
+      const an = NAMEN.filter((_, i) => maske & (1 << i));
+      karte({ [TAGESBERICHT_SCHALTER]: "an", ...Object.fromEntries(an.map((k) => ["tagesbericht:" + k, "an"])) });
+      const s = tagesberichtSchalterStand();
+      for (const k of NAMEN) expect(Boolean(s & BITS[k]), `${k} dans ${JSON.stringify(an)} → ${s}`).toBe(an.includes(k));
+      // aucun bit hors des leurs, hormis le 1 du module seul (l'instantané d'hier : 1 ou 2)
+      expect(s & ~(1 | 2 | 4 | 8 | 16), `${JSON.stringify(an)} → ${s}`).toBe(0);
+      expect(gesehen.has(s), `${JSON.stringify(an)} = ${JSON.stringify(gesehen.get(s))} → ${s}`).toBe(false);
+      gesehen.set(s, an);
+    }
+    expect(gesehen.size).toBe(16);
+    karte(undefined);
+  });
+  it("les bits des clés sont des puissances de 2 deux à deux disjointes", () => {
+    const werte = Object.values(BITS);
+    for (const b of werte) expect(b & (b - 1)).toBe(0);
+    for (let i = 0; i < werte.length; i++) for (let j = i + 1; j < werte.length; j++) expect(werte[i] & werte[j]).toBe(0);
   });
 });

@@ -87,10 +87,17 @@ describe("① les RPC du contrat", () => {
     const D = [...VERTRETUNG_RPC];
     const VORRAT = ["tagesbericht_vorrat_lesen"];   // C1 (20261125210000, clé tagesbericht:vorrat)
     expect(genannt.filter((n) => D.includes(n))).toEqual(D);
-    expect(genannt.filter((n) => !D.includes(n))).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
+    genannt.splice(0, genannt.length, ...genannt.filter((n) => !D.includes(n)));
+    // E (section E de repository.js, 20261125240000) : jugés à part, ci-dessous
+    const E = ["tagesbericht_hindernis_auszuege", "tagesbericht_messpunkt_schreiben", "tagesbericht_ziele_jauge", "tagesbericht_ziele_lesen",
+      "tagesbericht_ziele_schreiben", "tagesbericht_zielbezug_schreiben"];
+    const migE = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125240000_tagesbericht_ziele.sql"), "utf8");
+    expect(genannt.filter((n) => E.includes(n))).toEqual([...E].sort());
+    for (const n of E) expect(migE, n).toContain(`create or replace function public.${n}(`);
+    genannt.splice(0, genannt.length, ...genannt.filter((n) => !E.includes(n)));
+    expect(genannt).toEqual(["tagesbericht_auskunft", "tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_hinweis_bestaetigen", "tagesbericht_hinweis_lesen",
       ...G3, "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team", "tagesbericht_text_schwaerzen",
       "tagesbericht_vorrat_lesen"]);
-    genannt.splice(0, genannt.length, ...genannt.filter((n) => !D.includes(n)));
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
     const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
     const migDs = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261125100000_tagesbericht_datenschutz.sql"), "utf8");
