@@ -28,7 +28,7 @@ const q = async (sql) => (await db.query(sql)).rows;
 const zaehl = (name, wort) => q(`select (select count(*) from regexp_matches(p.prosrc, '${wort}', 'g'))::int as n
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = '${name}'`);
 
-beforeAll(async () => { db = await weltAufbauen(); }, 240000);
+beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261125200000_tagesbericht_vertretung.sql", "20261125320000_tagesbericht_uebergabe.sql"] }); }, 240000);   // D1 (20261125200000, fixture sur cette branche) et D4 (20261125320000, qui exige D1) : hors du monde (D4 redéfinit l'Auskunft et la purge)
 afterAll(async () => { await db?.close?.(); });
 
 describe("FIX6 · kein 40001 im Tagesbericht", () => {
