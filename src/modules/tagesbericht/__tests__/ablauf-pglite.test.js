@@ -93,6 +93,29 @@ const schritt = (nr, funktion_id, titel = "Schritt " + nr, frist_werktage = 2) =
 const MONAT = { id: "monatsabschluss", name: "Monatsabschluss Büro", version: null,
   schritte: [schritt(1, "tank", "Tankbelege abschließen"), schritt(2, "ln", "LN prüfen", 1), schritt(3, "lohn", "Unterlagen an Lohn", 3)] };
 
+// ⑧ / ⑩ : le dossier kw_48 (state:ketten) et ses tâches (state:koordination), comme le moteur
+const ID = "funktion_folge:monatsabschluss:kw_48";
+const JETZT = "2026-11-20T07:00:00.000Z";
+const s = (nr, funktion_id, titel) => ({ nr, funktion_id, funktion_name: funktion_id, titel, frist_werktage: 1 });
+const eintrag = (code) => ({ code, stand: "offen", rang: 0, freigabe: null, ergebnis: null, refus: null, versuche: 0 });
+const dossier = (id, extra = {}) => ({ id, kette: "funktion_folge",
+  kontext: { folge: { modell: { id: "monatsabschluss", version: 2, name: "Monatsabschluss" },
+    schritte: [s(1, "tank", "Tankbelege"), s(2, "ln", "LN prüfen"), s(3, "lohn", "Unterlagen an Lohn")] }, anlass: "KW 48" },
+  basis: null,
+  schritte: [{ code: "folge_1", stand: "erledigt", rang: 2, freigabe: { von: "Gabi Gerlach", rolle: "chefin", am: JETZT, rang: 1, sammel: true },
+    ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: `kette:${id}:folge_1`, von: "Gabi Gerlach" }, refus: null, versuche: 1, am: JETZT },
+  eintrag("folge_2"), eintrag("folge_3")],
+  abgebrochen: null, eroeffnetAm: JETZT, eroeffnetVon: "Gabi Gerlach", eroeffnetRolle: "chefin", geaendertAm: JETZT, ...extra });
+const ANDERE = { id: "auf-1", kette: "neuer_auftrag", kontext: { auftragId: "auf-1" }, schritte: [eintrag("baustelle_anlegen")], abgebrochen: null };
+const ABGEBROCHEN = dossier("funktion_folge:monatsabschluss:kw_47", { abgebrochen: { grund: "doppelt", von: "Gabi Gerlach", am: JETZT } });
+const aufgabe = (id, nr, besitzerId, status, extra = {}) => ({ id: `kette:${id}:folge_${nr}`, besitzerId, status, refTabelle: "ketten", refId: id,
+  abhaengigVon: nr > 1 ? `kette:${id}:folge_${nr - 1}` : null, titel: "x", ...extra });
+const legen = (key, wert) => q(`insert into public.app_state (key, value, version) values ($1, $2, 1)
+  on conflict (key) do update set value = excluded.value, version = coalesce(public.app_state.version, 0) + 1`, [key, JSON.stringify(wert)]);
+const ketten = async () => (await eins("select value, version from public.app_state where key = 'state:ketten'"));
+const dossierLesen = async (id = ID) => JSON.parse((await ketten()).value).find((d) => d.id === id);
+const eintragen = (wer, id, nr) => rpc(wer, "select public.tagesbericht_ablauf_weitergabe_eintragen($1, $2) r", [id, nr]);
+
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   db = await weltAufbauen({ ohne: [...DAVOR, MIG] });
@@ -357,28 +380,6 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
   });
 
   it("⑧ le porteur inscrit le relais de SON étape ; refus · autre bureau, étape suivante, anon, Mitarbeiter, inactif, GF, clé AUS, dossier inconnu → 42501 ; 22023 ; rejeu ; dernière étape", async () => {
-    const ID = "funktion_folge:monatsabschluss:kw_48";
-    const JETZT = "2026-11-20T07:00:00.000Z";
-    const s = (nr, funktion_id, titel) => ({ nr, funktion_id, funktion_name: funktion_id, titel, frist_werktage: 1 });
-    const eintrag = (code) => ({ code, stand: "offen", rang: 0, freigabe: null, ergebnis: null, refus: null, versuche: 0 });
-    const dossier = (id, extra = {}) => ({ id, kette: "funktion_folge",
-      kontext: { folge: { modell: { id: "monatsabschluss", version: 2, name: "Monatsabschluss" },
-        schritte: [s(1, "tank", "Tankbelege"), s(2, "ln", "LN prüfen"), s(3, "lohn", "Unterlagen an Lohn")] }, anlass: "KW 48" },
-      basis: null,
-      schritte: [{ code: "folge_1", stand: "erledigt", rang: 2, freigabe: { von: "Gabi Gerlach", rolle: "chefin", am: JETZT, rang: 1, sammel: true },
-        ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: `kette:${id}:folge_1`, von: "Gabi Gerlach" }, refus: null, versuche: 1, am: JETZT },
-      eintrag("folge_2"), eintrag("folge_3")],
-      abgebrochen: null, eroeffnetAm: JETZT, eroeffnetVon: "Gabi Gerlach", eroeffnetRolle: "chefin", geaendertAm: JETZT, ...extra });
-    const ANDERE = { id: "auf-1", kette: "neuer_auftrag", kontext: { auftragId: "auf-1" }, schritte: [eintrag("baustelle_anlegen")], abgebrochen: null };
-    const ABGEBROCHEN = dossier("funktion_folge:monatsabschluss:kw_47", { abgebrochen: { grund: "doppelt", von: "Gabi Gerlach", am: JETZT } });
-    const aufgabe = (id, nr, besitzerId, status, extra = {}) => ({ id: `kette:${id}:folge_${nr}`, besitzerId, status, refTabelle: "ketten", refId: id,
-      abhaengigVon: nr > 1 ? `kette:${id}:folge_${nr - 1}` : null, titel: "x", ...extra });
-    const legen = (key, wert) => q(`insert into public.app_state (key, value, version) values ($1, $2, 1)
-      on conflict (key) do update set value = excluded.value, version = coalesce(public.app_state.version, 0) + 1`, [key, JSON.stringify(wert)]);
-    const ketten = async () => (await eins("select value, version from public.app_state where key = 'state:ketten'"));
-    const dossierLesen = async (id = ID) => JSON.parse((await ketten()).value).find((d) => d.id === id);
-    const eintragen = (wer, id, nr) => rpc(wer, "select public.tagesbericht_ablauf_weitergabe_eintragen($1, $2) r", [id, nr]);
-
     await schalter(AN);
     await legen("state:ketten", [ANDERE, dossier(ID), ABGEBROCHEN]);
     await legen("state:koordination", { todos: [aufgabe(ID, 1, K.bea.sub, "zugewiesen"), aufgabe(ABGEBROCHEN.id, 1, K.bea.sub, "erledigt"),
@@ -468,5 +469,32 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     await q("update public.app_state set value = $1, version = version + 1 where key = 'state:ketten'",
       [JSON.stringify(JSON.parse(roh).filter((d) => d.id !== "funktion_folge:monatsabschluss:kw_48"))]);
     expect(await code(empf("bea", "ln", HEUTE)), "seul le dossier interrompu reste").toBe("42501");
+  });
+
+  it("⑩ refus · tâche n pas encore faite, puis faite et ROUVERTE, relais posé → 22023 « Dieser Schritt ist noch nicht erledigt » ; rien écrit ; refaite → relayée", async () => {
+    // (NIT 3 de M3) le relais de l'étape 2 est posé à chaque fois : seule la garde du statut de la tâche n peut refuser
+    const fehler = async (p) => { try { await p; return "ok"; } catch (e) { return `${e.code} ${e.message}`; } };
+    const NICHT = "22023 Dieser Schritt ist noch nicht erledigt";
+    const relais = aufgabe(ID, 2, K.carl.sub, "zugewiesen", { gesetztVon: "Bea Berg" });
+    const todos = (status1, extra1 = {}) => legen("state:koordination", { todos: [aufgabe(ID, 1, K.bea.sub, status1, extra1), relais,
+      aufgabe(ID, 3, K.dora.sub, "zugewiesen")], ziele: [], berichte: [] });
+
+    await schalter(AN);
+    await legen("state:ketten", [ANDERE, dossier(ID), ABGEBROCHEN]);
+    const roh0 = await ketten();
+    // pas encore faite (la tâche n n'a jamais été « erledigt »)
+    await todos("offen");
+    expect(await fehler(eintragen("bea", ID, 1)), "tâche n pas encore faite").toBe(NICHT);
+    // faite, puis rouverte : le statut repasse à un état non fait
+    await todos("erledigt", { erledigtAm: "2026-11-20T08:00:00.000Z" });
+    await todos("zugewiesen", { wiedereroeffnetAm: "2026-11-20T09:00:00.000Z" });
+    expect(await fehler(eintragen("bea", ID, 1)), "tâche n rouverte (zugewiesen)").toBe(NICHT);
+    await todos("offen");
+    expect(await fehler(eintragen("bea", ID, 1)), "tâche n rouverte (offen)").toBe(NICHT);
+    expect(await ketten(), "rien écrit par les refus").toEqual(roh0);
+    // refaite : le même relais passe (le refus venait bien de la garde du statut)
+    await todos("erledigt");
+    expect(await eintragen("bea", ID, 1)).toEqual({ kette_id: ID, nr: 1, eingetragen: 2, unveraendert: false });
+    expect((await dossierLesen()).schritte[1]).toMatchObject({ code: "folge_2", stand: "erledigt" });
   });
 });
