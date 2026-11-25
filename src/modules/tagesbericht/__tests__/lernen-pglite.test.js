@@ -83,7 +83,7 @@ const zaehler = async () => ({
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG, "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql"] });   // G1 (260000 exige D1 : garde P0001) et sa fusion dans l'Auskunft (340000 exige D4) : hors de ce monde
+  db = await weltAufbauen({ ohne: [MIG, "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125350000_tagesbericht_auskunft_vorschlag.sql"] });   // G1 (260000 exige D1 : garde P0001) et sa fusion dans l'Auskunft (340000 exige D4) : hors de ce monde
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
