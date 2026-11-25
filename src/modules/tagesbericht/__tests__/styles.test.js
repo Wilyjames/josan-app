@@ -959,3 +959,63 @@ describe("⑩ G3 : Lernen (§21) — les propositions de tâches fixes, par fonc
     expect(sec).not.toMatch(/white-space:\s*nowrap/);
   });
 });
+
+describe("⑪ C1-c : Wochenvorrat (§20) — la réserve de la KW", () => {
+  const VR = ["tb-vorrat", "tb-vorrat-kopf", "tb-vorrat-unter", "tb-vorrat-funktion", "tb-vorrat-funktion--vertretung", "tb-vorrat-thema",
+    "tb-vorrat-thema-titel", "tb-vorrat-liste", "tb-vorrat-fall", "tb-vorrat-fall--rot", "tb-vorrat-fall--orange", "tb-vorrat-fall--info",
+    "tb-vorrat-text", "tb-vorrat-meta", "tb-vorrat-aufgabe", "tb-vorrat-aktion", "tb-vorrat-meldung", "tb-vorrat-quelle"];
+  const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));
+  const wert = (sel, prop) => (regel(sel).find((d) => d.prop === prop && !d.at) || {}).value;
+
+  it("les classes sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(VR.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-vorrat")).sort()).toEqual([...VR].sort());
+    expect(VR.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 20 est posée après 19 (F1) et 18, avant 17 (qui reste la dernière)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 20 ·");
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 18 ·"));
+    expect(a).toBeGreaterThan(TAGESBERICHT_CSS.indexOf("/* — 19 ·"));
+    expect(a).toBeLessThan(TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(TAGESBERICHT_CSS.slice(0, a)).not.toMatch(/tb-vorrat/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] texte, objets, « Aufgabe läuft », titres et messages se lisent (≥ 4,5:1)`, () => {
+      const F = "var(--flaeche)", H = "var(--flaeche-hoch)";
+      const paires = [
+        ["kopf>h3", wert(".tb-vorrat-kopf>h3", "color"), F], ["unter", wert(".tb-vorrat-unter", "color"), F],
+        ["funktion>h4", wert(".tb-vorrat-funktion>h4", "color"), F], ["vertretung>h4", wert(".tb-vorrat-funktion--vertretung>h4", "color"), F],
+        ["thema-titel", wert(".tb-vorrat-thema-titel", "color"), H], ["text", wert(".tb-vorrat-text", "color"), H],
+        ["meta", wert(".tb-vorrat-meta", "color"), H], ["aufgabe", wert(".tb-vorrat-aufgabe", "color"), H],
+        ["meldung (surface)", wert(".tb-vorrat-meldung", "color"), F], ["meldung (tâche)", wert(".tb-vorrat-meldung", "color"), H],
+        ["quelle", wert(".tb-vorrat-quelle", "color"), F],
+      ];
+      for (const [n, e, f] of paires) { expect(e, n + " encre").toBeTruthy(); expect(f, n + " fond").toBeTruthy(); }
+      const faux = paires.filter(([, e, f]) => kon(auswerten(e, {}, thema), auswerten(f, {}, thema)) < 4.5)
+        .map(([n, e, f]) => `${n} = ${kon(auswerten(e, {}, thema), auswerten(f, {}, thema)).toFixed(2)}`);
+      expect(faux).toEqual([]);
+    });
+  }
+  it("« In Geplant übernehmen », « Als Aufgabe » et le choix du jour font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        const m = R.rechnen(PILE("hell", el("section", "tb-vorrat"), el("ul", "tb-vorrat-liste"), el("li", "tb-vorrat-fall"), el("div", "tb-vorrat-aktion"), el("button", k)), { breite });
+        expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+        expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+      }
+      const w = R.rechnen(PILE("hell", el("section", "tb-vorrat"), el("div", "tb-vorrat-aktion"), el("button", "tb-feld-text")), { breite });
+      expect((w.get("min-height") || {}).wert, "JosanWahl @" + breite).toBe("var(--tap)");
+    }
+  });
+  it("rien ne déborde à 360 px : cadres à min-width 0, le texte passe à la ligne, aucune largeur fixe, aucun nowrap", () => {
+    for (const k of [".tb-vorrat", ".tb-vorrat-kopf", ".tb-vorrat-funktion", ".tb-vorrat-thema", ".tb-vorrat-liste", ".tb-vorrat-fall", ".tb-vorrat-aktion"]) {
+      expect(wert(k, "min-width"), k).toBe("0");
+    }
+    for (const k of [".tb-vorrat", ".tb-vorrat-text", ".tb-vorrat-meta", ".tb-vorrat-thema-titel"]) expect(wert(k, "overflow-wrap"), k).toBe("break-word");
+    for (const k of [".tb-vorrat-kopf", ".tb-vorrat-aktion"]) expect(wert(k, "flex-wrap"), k).toBe("wrap");
+    const sec = TAGESBERICHT_CSS.slice(TAGESBERICHT_CSS.indexOf("/* — 20 ·"), TAGESBERICHT_CSS.indexOf("/* — 17 ·"));
+    expect(sec).not.toMatch(/(?<![\w-])(width|min-width):\s*\d{3,}px/);
+    expect(sec).not.toMatch(/white-space:\s*nowrap/);
+    expect(ohneKommentare(sec), "ni pastille ni badge").not.toMatch(/badge|pastille|tb-vorrat-zahl/);
+  });
+});

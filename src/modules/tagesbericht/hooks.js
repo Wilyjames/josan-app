@@ -48,6 +48,7 @@ export const hinweisSchluessel = () => ["tagesbericht", "hinweis"];
 export const auskunftSchluessel = (jahr) => ["tagesbericht", "auskunft", jahr == null ? "summe" : String(jahr)];
 export const lernQuellenSchluessel = (von, bis) => ["tagesbericht", "lernen", "quellen", von || "", bis || ""];
 export const lernEntscheideSchluessel = () => ["tagesbericht", "lernen", "entscheide"];
+export const vorratSchluessel = () => ["tagesbericht", "vorrat"];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -248,4 +249,16 @@ export function useLernen(von, bis, { an = true } = {}) {
     neuLaden: () => Promise.all([qQuellen.refetch(), qEntscheide.refetch()]),
     annehmen, ablehnen, laeuft: mAn.isPending || mAb.isPending,
   };
+}
+
+/** C1 · la réserve de la KW en cours (soi). `an` faux (clé tagesbericht:vorrat AUS) : rien n'est demandé au serveur.
+ *  Relue avec le rapport (préfixe « tagesbericht ») ; aucune cloche, aucune pastille : une lecture, c'est tout. */
+export function useVorrat({ an = true } = {}) {
+  const q = useQuery({
+    queryKey: vorratSchluessel(),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.vorratLesen()),
+    enabled: !!an,
+    retry: nochmal,
+  }, queryClient);
+  return { vorrat: q.data || null, ...leseErgebnis(q) };
 }

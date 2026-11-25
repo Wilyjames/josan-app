@@ -35,6 +35,11 @@
 //   · en tête : « Nicht gesendete Entwürfe auf diesem Gerät: {TT.MM.} öffnen » (entwuerfeListe du profil du rapport,
 //     jamais un autre profil ; le jour ouvert n'y est pas) — ouvrir = le jour ; l'envoi suit la reprise d'hier.
 //  Clé AUS : les lignes d'hier, mêmes octets (lecture von − 1 comprise).
+//  C1 (clé `tagesbericht:vorrat`, tagesberichtVorratAn, concept v7 §4 « C ») — hors lecture, l'onglet KW monte en plus le
+//  bloc WochenVorrat (la réserve de la KW en cours) sous la KwLeiste ; « In Geplant übernehmen » ouvre le jour choisi
+//  et passe la ligne au TagEditor (`geplantZusatz`), qui l'ajoute au champ Geplant comme une frappe. Props de la coque
+//  (docs/tagesbericht/C-APP-PATCH.md) : `vorratWelt` (le menueWelt), `drole` (le profil principal), `planMontag` (le
+//  lundi de la semaine ouverte du Wochenplan). Clé AUS : aucun de ces props n'est lu ; les arbres d'hier, mêmes octets.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -49,7 +54,8 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import DatenschutzHinweis from "./DatenschutzHinweis.jsx";
-import { tagesberichtDatenschutzAn, tagesberichtSchnellAn } from "../schalter.js";
+import { tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtVorratAn } from "../schalter.js";
+import WochenVorrat from "./WochenVorrat.jsx";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
 
@@ -171,7 +177,7 @@ function funktionenText(bericht, datum) {
  *   heute : le jour de Berlin (par défaut aujourd'hui ; sert aux bancs).
  */
 export default function MeinTagesbericht({ profil = null, nurLesen = false, nameAnzeige, bandMelden, datum: startDatum,
-  ansicht: startAnsicht, heute: heuteProp, onSchwaerzen }) {
+  ansicht: startAnsicht, heute: heuteProp, onSchwaerzen, vorratWelt = null, drole = "", planMontag = null }) {
   const heute = heuteProp || heuteIso();
   const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
   const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
@@ -181,6 +187,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const basisId = useId();
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
+  const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
+  const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
@@ -227,13 +235,17 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   else if (ansicht === "monat")
     inhalt = <MonatKalender key={`${j}-${m}`} bericht={anzeige} jahr={j} monat={m} heute={heute} fokusDatum={datum}
       onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
-  else if (ansicht === "kw")
+  else if (ansicht === "kw") {
     inhalt = <KwLeiste key={montagVon(datum)} bericht={anzeige} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
-  else
+    if (vorratAn) inhalt = <>{inhalt}<WochenVorrat bericht={bericht} heute={heute} datum={datum} welt={vorratWelt} drole={drole}
+      planMontag={planMontag} onInGeplant={(x) => { setGeplantZusatz({ ...x, n: Date.now() }); tagOeffnen(x.datum); }} /></>;
+  } else
     inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
       {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-      {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} />;
+      {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})}
+      {...(vorratAn && geplantZusatz && geplantZusatz.datum === datum
+        ? { geplantZusatz, onZusatzUebernommen: () => setGeplantZusatz(null) } : {})} />;
 
   // F1 · règle 8 : les brouillons non envoyés d'AUTRES jours, de ce profil, sur cet appareil
   const entwuerfe = schnell && bericht && bericht.profil_id

@@ -176,6 +176,31 @@ puis écrit la décision — tout ou rien. Refus : 42501 (clé, compte, pas GF p
 höchstens 90 Tage im Voraus », « Grund ist Pflicht (3 bis 300 Zeichen) ». Aucune écriture dans `event_log` ni
 `app_state` (hors ce que l'op `thema` fait déjà). Écran : onglet « Vorschläge » de « Tagesberichte · Team » (§21).
 
+### 2 quinquies. Wochenvorrat (C1-a `20261125210000` — concept v7 §4 « C », axe T2 ; M3, fenêtre M3-1)
+
+Clés : `read_from["tagesbericht:modul"] = "an"` **ET** `read_from["tagesbericht:vorrat"] = "an"` (fiche
+`docs/schalter/tagesbericht-vorrat.md`). **Dépend de D1** (`20261125200000`) : `public.tagesbericht_traeger_am(uuid, date)`
+— contrat supposé `(p_profil, p_datum)` → lignes avec au moins `funktion_id` (et `art` si D1 la rend) ; la migration
+refuse de se poser sans elle (garde). Aucun droit neuf. Toutes `SECURITY DEFINER`, `search_path ''`.
+
+| RPC / op | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_vorrat_lesen` (EXECUTE `authenticated`, `service_role`) | — (la KW de Berlin en cours) | soi (`tagesbericht_konto()`) | `Vorrat` |
+| op `signal` de `tagesbericht_stamm_schreiben` | `{ art:"signal", typ, funktion_id, thema_id?, aktiv? }` | leitung (`sonder.vollzugriff`) | `{ angewendet }` |
+
+```
+Vorrat = { von:"YYYY-MM-DD" (lundi), bis (dimanche), heute,
+           traeger:[{ funktion_id, datum, art:"haupt"|"vertretung"|null }],   // = tagesbericht_traeger_am(soi, jour), 7 jours
+           signale:[{ typ, funktion_id, thema_id|null }] }   // actifs, fonction portée ≥ 1 jour, non archivée ; jamais un code de paie
+```
+Refus : `42501` clé / compte (« Wochenvorrat ist ausgeschaltet ») ; op `signal`, clé AUS : `22023` « Änderung Nr. n ungültig —
+Signale kommen erst mit Stufe C » (le refus d'hier, mot pour mot) ; clé AN : `22023` typ hors `^[a-z0-9_]{2,60}$`, **code de paie**
+(« Signal der Lohnabrechnung (Lohn, Urlaub, Abwesenheit, AU, Vorschuss, Zeiterfassung): nie im Wochenvorrat » ; liste fermée
+`tagesbericht_vorrat_lohn_regeln()` + fragments `tagesbericht_vorrat_lohn_wortteile()`, jumelles de `VORRAT_LOHN_REGELN` /
+`VORRAT_LOHN_WORTTEILE` de `vorrat.js`), fonction inconnue ou archivée, tâche d'une autre fonction ou archivée. Jamais de DELETE :
+`aktiv:false`. Client : `vorrat.js` (`wochenvorrat`, pur), `components/WochenVorrat.jsx` (onglet KW), `TagEditor` prop `geplantZusatz` ;
+coque : `docs/tagesbericht/C-APP-PATCH.md` (une ligne remplacée : `vorratWelt`, `drole`, `planMontag`).
+
 ## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
 
 - **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
@@ -223,6 +248,9 @@ tb-geplant-punkt tb-geplant-text tb-geplant-aktion tb-thema--zu tb-thema-vorscha
 tb-schnell-stand tb-schnell-aktion tb-konflikt-zwei tb-konflikt-spalte tb-entwuerfe   (F1 : saisie éclair, §19 ; la seule barre collante du module)
 tb-lernen tb-lernen-kopf tb-lernen-meta tb-lernen-gruppe tb-lernen-gruppe-titel tb-lernen-liste tb-lernen-vorschlag
 tb-lernen-text tb-lernen-form tb-lernen-aktion   (G3 : Lernen, §21 ; button.tb-knopf dans tb-lernen-aktion = 44 px)
+tb-vorrat tb-vorrat-kopf tb-vorrat-unter tb-vorrat-funktion tb-vorrat-funktion--vertretung tb-vorrat-thema tb-vorrat-thema-titel
+tb-vorrat-liste tb-vorrat-fall tb-vorrat-fall--rot tb-vorrat-fall--orange tb-vorrat-fall--info tb-vorrat-text tb-vorrat-meta
+tb-vorrat-aufgabe tb-vorrat-aktion tb-vorrat-meldung tb-vorrat-quelle   (C1-c : Wochenvorrat, §20, avant 17 ; boutons 44 px)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
