@@ -370,7 +370,7 @@ begin
           raise exception 'Änderung Nr. % ungültig — ein Ziel wechselt nie Art, Funktion oder Person', n + 1 using errcode = '22023';
         end if;
         if (o ->> 'version')::int is distinct from v_z.version then
-          raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+          raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';   -- R0 : version dépassée = PT409 (HTTP 409, jamais rejoué)
         end if;
         if v_z.status = 'abgeschlossen' and not coalesce((o ->> 'archiviert')::boolean, false) then
           raise exception 'Änderung Nr. % ungültig — das Ziel ist abgeschlossen (verlängern = neues Ziel mit „folgt auf“)', n + 1 using errcode = '22023';
@@ -519,7 +519,7 @@ begin
           raise exception 'Änderung Nr. % ungültig — Notiz: höchstens 500 Zeichen', n + 1 using errcode = '22023';
         end if;
         if (o ->> 'version')::int is distinct from v_z.version then
-          raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+          raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';   -- R0 : version dépassée = PT409 (HTTP 409, jamais rejoué)
         end if;
         update public.tagesbericht_ziele z set stand = o ->> 'stand',
           stand_notiz = case when o ? 'notiz' then nullif(btrim(coalesce(o ->> 'notiz', '')), '') else z.stand_notiz end,
@@ -532,7 +532,7 @@ begin
           raise exception 'Änderung Nr. % ungültig — ein Entwicklungsziel hat kein Ergebnis', n + 1 using errcode = '22023';
         end if;
         if (o ->> 'version')::int is distinct from v_z.version then
-          raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = '40001';
+          raise exception 'Ein anderes Gerät war schneller — bitte neu laden' using errcode = 'PT409';   -- R0 : version dépassée = PT409 (HTTP 409, jamais rejoué)
         end if;
         if v_z.status = 'abgeschlossen' then
           raise exception 'Änderung Nr. % ungültig — das Ziel ist schon abgeschlossen', n + 1 using errcode = '22023';

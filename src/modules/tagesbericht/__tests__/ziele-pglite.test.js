@@ -7,7 +7,7 @@
 //   ① refus · anon, Mitarbeiter, bureau inactif → 42501
 //   ② Funktionsziel : leitung pose (trimestre) ; refus · bureau → 42501 ; refus · hors trimestre → 22023 ;
 //     refus · clé hors liste blanche (bewertung, praemie, note, rang) → 22023 ; refus · art inconnue → 22023 ;
-//     tout ou rien ; refus · version périmée → 40001 ; refus · changer de fonction → 22023
+//     tout ou rien ; refus · version périmée → PT409 (R0 : jamais 40001) ; refus · changer de fonction → 22023
 //   ③ Entwicklungsziel : pas de Messpunkt (22023) ; lecture : la personne et la leitung SEULES ; refus · le
 //     remplaçant ne lit pas l'Entwicklungsziel du titulaire ; Stand : la personne seule (leitung, collègue → 42501) ;
 //     refus · Ergebnis sur un Entwicklungsziel → 22023 (RPC) et violation de contrainte (table)
@@ -208,7 +208,7 @@ describe("Tagesbericht · E1 · Ziele", () => {
     expect(r.ziele.find((z) => z.id === Z.abrQ4).schritte.map((s) => s.titel)).toEqual(["Vorlage abgestimmt", "Ablauf eingeführt"]);
     // la table n'a AUCUNE colonne de personne pour un Funktionsziel
     expect((await eins("select profil_id from public.tagesbericht_ziele where id = $1", [Z.dispoQ4])).profil_id).toBeNull();
-    expect(await code(zs("gf", [{ art: "ziel", id: Z.dispoQ4, titel: "neu", version: 7 }])), "version périmée").toBe("40001");
+    expect(await code(zs("gf", [{ art: "ziel", id: Z.dispoQ4, titel: "neu", version: 7 }])), "version périmée (R0 : PT409, jamais 40001)").toBe("PT409");
     expect(await code(zs("gf", [{ art: "ziel", id: Z.dispoQ4, funktion_id: "abr", version: 1 }])), "jamais une autre fonction").toBe("22023");
     expect(await code(zs("gf", [{ art: "ziel", id: Z.dispoQ4, typ: "person", version: 1 }]))).toBe("22023");
     const neu = await zs("gf", [{ art: "ziel", id: Z.dispoQ4, titel: "Rückmeldungen schneller", version: 1 }]);
