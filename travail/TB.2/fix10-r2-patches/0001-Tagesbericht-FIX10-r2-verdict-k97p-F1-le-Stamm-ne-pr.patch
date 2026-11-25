@@ -1,0 +1,112 @@
+From 990f5344f5d27be458e8340289cbbed6dc0d1bf2 Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 12:28:18 +0100
+Subject: [PATCH] =?UTF-8?q?Tagesbericht=20FIX10=20r2=20(verdict=20k97p=20F?=
+ =?UTF-8?q?1)=20:=20le=20Stamm=20ne=20propose=20plus=20les=20comptes=20d?=
+ =?UTF-8?q?=C3=A9sactiv=C3=A9s=20=E2=80=94=20TagesberichteTeam=20marque=20?=
+ =?UTF-8?q?aktiv:false=20(dispo=5Fteam=5Fkonten=20rend=20aussi=20les=20ina?=
+ =?UTF-8?q?ctifs),=20StammEditor=20les=20=C3=A9carte=20sauf=20s'ils=20sont?=
+ =?UTF-8?q?=20d=C3=A9j=C3=A0=20connus=20du=20Stamm=20(Zuordnung,=20Persone?=
+ =?UTF-8?q?n)=20;=20bancs=20stamm-editor=20et=20team-kalender=20;=20.btn-g?=
+ =?UTF-8?q?host:hover=20global=20(styles.js:1246)=20hors=20p=C3=A9rim?=
+ =?UTF-8?q?=C3=A8tre,=20not=C3=A9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../tagesbericht/__tests__/stamm-editor.test.jsx   | 14 ++++++++++++++
+ .../tagesbericht/__tests__/team-kalender.test.jsx  | 13 ++++++++++++-
+ .../tagesbericht/components/StammEditor.jsx        |  4 +++-
+ .../tagesbericht/components/TagesberichteTeam.jsx  |  9 +++++++--
+ 4 files changed, 36 insertions(+), 4 deletions(-)
+
+diff --git a/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx b/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx
+index 21d2298809..a7a74c8b19 100644
+--- a/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx
++++ b/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx
+@@ -124,6 +124,20 @@ describe("StammEditor · rendu", () => {
+   });
+ });
+ 
++describe("StammEditor · FIX10 r2 (k97p F1) : comptes désactivés", () => {
++  it("un compte aktiv false n'est pas proposé, sauf s'il est déjà connu du Stamm (Personen)", () => {
++    const m = montieren({ konten: [{ profil_id: A, name: "Anna Arndt", aktiv: false }, { profil_id: B, name: "Ben Bauer", aktiv: true },
++      { profil_id: C, name: "Cem Cakir", aktiv: false }] });
++    m.reiter("personen");
++    const h = m.html();
++    expect(h, "connue du Stamm (Zuordnung), même désactivée").toContain('data-person="' + A + '"');
++    expect(h).toContain("Anna Arndt");
++    expect(h, "active").toContain("Ben Bauer");
++    expect(h, "désactivée, inconnue du Stamm").not.toContain("Cem Cakir");
++    expect(h).not.toContain('data-person="' + C + '"');
++  });
++});
++
+ describe("StammEditor · aperçu puis envoi d'UN bloc", () => {
+   it("Funktion übergeben (l'ancien devient remplaçant ✓) : aperçu, rien n'est parti ; Speichern → un seul appel, trois ops", async () => {
+     const m = montieren({ konten: KONTEN });
+diff --git a/src/modules/tagesbericht/__tests__/team-kalender.test.jsx b/src/modules/tagesbericht/__tests__/team-kalender.test.jsx
+index 31002962fc..7c043ddf20 100644
+--- a/src/modules/tagesbericht/__tests__/team-kalender.test.jsx
++++ b/src/modules/tagesbericht/__tests__/team-kalender.test.jsx
+@@ -250,7 +250,18 @@ describe("Tagesberichte · Team — en-tête, onglets, période", () => {
+     const b = rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
+     const st = vom(b, StammEditor);
+     expect(st.props.namen).toBeUndefined();
+-    expect(st.props.konten).toEqual([{ profil_id: "p-a", name: "Anna Arndt" }, { profil_id: "p-b", name: "Ben Bauer" }]);
++    expect(st.props.konten).toEqual([{ profil_id: "p-a", name: "Anna Arndt", aktiv: true }, { profil_id: "p-b", name: "Ben Bauer", aktiv: true }]);
++  });
++
++  it("FIX10 r2 (k97p F1) — un compte désactivé (aktiv false) arrive au Stamm marqué aktiv: false", async () => {
++    D.konten = [{ id: "p-a", email: "anna.arndt@example.test", aktiv: true }, { id: "p-x", name: "Xaver Weg", aktiv: false }];
++    rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
++    H.effekte.forEach((f) => f());
++    await new Promise((r) => setTimeout(r, 0));
++    const b = rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
++    const k = vom(b, StammEditor).props.konten;
++    expect(k.find((x) => x.profil_id === "p-x")).toEqual({ profil_id: "p-x", name: "Xaver Weg", aktiv: false });
++    expect(k.find((x) => x.profil_id === "p-a").aktiv).toBe(true);
+   });
+ 
+   it("le résultat du hook se lit sous ses formes usuelles (daten | data | l'objet), chargement et erreur", () => {
+diff --git a/src/modules/tagesbericht/components/StammEditor.jsx b/src/modules/tagesbericht/components/StammEditor.jsx
+index 2f197f3525..0abaa66ae0 100644
+--- a/src/modules/tagesbericht/components/StammEditor.jsx
++++ b/src/modules/tagesbericht/components/StammEditor.jsx
+@@ -73,9 +73,11 @@ export function StammEditor({ konten = [] } = {}) {
+   const wert = (k, vorgabe = "") => (form[k] === undefined ? vorgabe : form[k]);
+ 
+   // Les comptes bureau : la prop d'abord (noms), puis les e-mails du Stamm, puis les personnes.
++  // FIX10 r2 (verdict k97p F1) : un compte désactivé (aktiv false) n'est proposé que s'il est déjà connu du Stamm.
+   const personen = useMemo(() => {
+     const m = new Map();
+-    for (const k of konten || []) if (k && k.profil_id) m.set(k.profil_id, { profil_id: k.profil_id, name: k.name || "", email: k.email || "" });
++    const imStamm = new Set([...((stamm && stamm.zuordnungen) || []), ...((stamm && stamm.personen) || [])].map((x) => x && x.profil_id));
++    for (const k of konten || []) if (k && k.profil_id && (k.aktiv !== false || imStamm.has(k.profil_id))) m.set(k.profil_id, { profil_id: k.profil_id, name: k.name || "", email: k.email || "" });
+     for (const z of (stamm && stamm.zuordnungen) || []) {
+       const p = m.get(z.profil_id) || { profil_id: z.profil_id, name: "", email: "" };
+       if (!p.email && z.email) p.email = z.email;
+diff --git a/src/modules/tagesbericht/components/TagesberichteTeam.jsx b/src/modules/tagesbericht/components/TagesberichteTeam.jsx
+index d8d47a5124..ff607e5671 100644
+--- a/src/modules/tagesbericht/components/TagesberichteTeam.jsx
++++ b/src/modules/tagesbericht/components/TagesberichteTeam.jsx
+@@ -152,8 +152,13 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
+   const { team, laden, fehler } = teamAus(useTeam(p.von, p.bis));
+   const personen = useMemo(() => ((team && Array.isArray(team.personen)) ? team.personen : []), [team]);
+   const namen = useMemo(() => namenAus(konten, personen), [konten, personen]);
+-  // FIX10 : le Stamm lit `konten` [{ profil_id, name }] — la même source de noms que Kalender et Lesen.
+-  const stammKonten = useMemo(() => Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name })), [namen]);
++  // FIX10 : le Stamm lit `konten` [{ profil_id, name, aktiv }] — la même source de noms que Kalender et Lesen.
++  // FIX10 r2 (verdict k97p F1) : dispo_team_konten() rend aussi les comptes désactivés (aktiv false) ; ils portent
++  // `aktiv: false` et StammEditor ne les propose plus, sauf s'ils sont déjà connus du Stamm.
++  const stammKonten = useMemo(() => {
++    const inaktiv = new Set((Array.isArray(konten) ? konten : []).filter((k) => k && k.id && k.aktiv === false).map((k) => k.id));
++    return Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name, aktiv: !inaktiv.has(profil_id) }));
++  }, [namen, konten]);
+ 
+   const lesen = (profil, datum, ansicht) => { setLeser({ profil: profil || null, datum: datum || null, ansicht: ansicht || null }); setReiter("lesen"); };
+   const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);
+-- 
+2.43.0
+
