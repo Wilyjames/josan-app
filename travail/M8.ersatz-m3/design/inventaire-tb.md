@@ -315,7 +315,7 @@ Titre « Datenschutzhinweis zum Tagesbericht » « (Fassung 1) » ; 7 paragraphe
 
 ## 6. Cloches, notifications et textes neutres
 
-Aucune cloche en base (A–G3) : le seul « envoi » est le **rappel du QM par message direct Team** (A12) : « Erinnerung: Bitte trage deinen Tagesbericht für Mo 23.11., Di 24.11. und 2 weitere Tage nach. » (un rappel par personne et jour ; jamais soi-même).
+Aucune cloche en base (A–G3) : le seul « envoi » est le **rappel du QM par message direct Team** (A12) : « Erinnerung: Bitte trage deinen Tagesbericht für Do 19.11., Fr 20.11., Mo 23.11., Di 24.11. nach. » — jusqu'à 10 jours tous nommés (ERINNERUNG_MAX_LISTE = 10, erinnerung.js:20), « und n weitere Tage » seulement au-delà (un rappel par personne et jour ; jamais soi-même).
 
 Cloches en relecture (rubrique Team « Mitteilungen », via la RPC existante ; titres sans texte de rapport ni statut ; texte par défaut « Im Tagesbericht öffnen. ») :
 | Type | Titre | Destinataire | Geste (patch B4/E4) | Lot |
