@@ -1,0 +1,90 @@
+From 8155beb5c1564238ccaf64daae236cc3ffc5e1cb Mon Sep 17 00:00:00 2001
+From: "M8.tb2" <tb2@bus>
+Date: Wed, 25 Nov 2026 10:23:30 +0100
+Subject: [PATCH 1/2] =?UTF-8?q?Tagesbericht=20FIX10=20:=20le=20Stamm=20re?=
+ =?UTF-8?q?=C3=A7oit=20ses=20noms=20=E2=80=94=20TagesberichteTeam=20passai?=
+ =?UTF-8?q?t=20namen=20=C3=A0=20StammEditor,=20qui=20lit=20konten=20;=20ko?=
+ =?UTF-8?q?nten=20[{=20profil=5Fid,=20name=20}]=20tir=C3=A9=20de=20la=20m?=
+ =?UTF-8?q?=C3=AAme=20table=20namen=20que=20Kalender=20et=20Lesen=20(compt?=
+ =?UTF-8?q?es,=20sinon=20adresse=20du=20rapport)=20;=20bancs=20team-kalend?=
+ =?UTF-8?q?er=20(prop=20konten,=20rouge=20avant)=20et=20stamm-editor=20(no?=
+ =?UTF-8?q?m=20de=20d=C3=A9mo=20affich=C3=A9,=20pas=20l'adresse)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../tagesbericht/__tests__/stamm-editor.test.jsx      | 11 +++++++++++
+ .../tagesbericht/__tests__/team-kalender.test.jsx     | 11 +++++++++++
+ .../tagesbericht/components/TagesberichteTeam.jsx     |  4 +++-
+ 3 files changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx b/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx
+index 0391c01429..21d2298809 100644
+--- a/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx
++++ b/src/modules/tagesbericht/__tests__/stamm-editor.test.jsx
+@@ -111,6 +111,17 @@ describe("StammEditor · rendu", () => {
+     D.hook = { data: undefined, isLoading: false, error: { fehler: "Keine Berechtigung", code: "42501" } };
+     expect(montieren().html()).toContain("Keine Berechtigung");
+   });
++  it("FIX10 — les konten comme TagesberichteTeam les passe ({ profil_id, name }) : le Stamm affiche le nom de démo, pas l'adresse", () => {
++    const m = montieren({ konten: [{ profil_id: A, name: "Anna Arndt" }] });
++    m.reiter("zuordnungen");
++    const h = m.html();
++    expect(h).toContain("Anna Arndt");
++    expect(h).not.toContain("anna.arndt@demo.invalid");
++    // sans konten (le défaut d'avant FIX10) : l'adresse seulement
++    const ohne = montieren();
++    ohne.reiter("zuordnungen");
++    expect(ohne.html()).not.toContain("Anna Arndt");
++  });
+ });
+ 
+ describe("StammEditor · aperçu puis envoi d'UN bloc", () => {
+diff --git a/src/modules/tagesbericht/__tests__/team-kalender.test.jsx b/src/modules/tagesbericht/__tests__/team-kalender.test.jsx
+index 830a35de11..31002962fc 100644
+--- a/src/modules/tagesbericht/__tests__/team-kalender.test.jsx
++++ b/src/modules/tagesbericht/__tests__/team-kalender.test.jsx
+@@ -242,6 +242,17 @@ describe("Tagesberichte · Team — en-tête, onglets, période", () => {
+     expect(vom(b, TeamCockpit).props.namen).toEqual({ "p-a": "Person A", "p-b": "Ben Bauer" });
+   });
+ 
++  it("FIX10 — le Stamm reçoit les noms (prop konten), de la même source que Kalender et Lesen", async () => {
++    D.konten = [{ id: "p-a", email: "anna.arndt@example.test" }];
++    rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
++    H.effekte.forEach((f) => f());
++    await new Promise((r) => setTimeout(r, 0));
++    const b = rendern(TagesberichteTeam, { heute: HEUTE, start: "stamm" });
++    const st = vom(b, StammEditor);
++    expect(st.props.namen).toBeUndefined();
++    expect(st.props.konten).toEqual([{ profil_id: "p-a", name: "Anna Arndt" }, { profil_id: "p-b", name: "Ben Bauer" }]);
++  });
++
+   it("le résultat du hook se lit sous ses formes usuelles (daten | data | l'objet), chargement et erreur", () => {
+     const kalVon = (res) => { neu(); D.teamRes = res; return vom(rendern(TagesberichteTeam, { heute: HEUTE, start: "kalender" }), TeamKalender).props; };
+     expect(kalVon({ data: TEAM, isLoading: true })).toMatchObject({ team: TEAM, laden: true, fehler: null });
+diff --git a/src/modules/tagesbericht/components/TagesberichteTeam.jsx b/src/modules/tagesbericht/components/TagesberichteTeam.jsx
+index d881a2ebc6..d8d47a5124 100644
+--- a/src/modules/tagesbericht/components/TagesberichteTeam.jsx
++++ b/src/modules/tagesbericht/components/TagesberichteTeam.jsx
+@@ -152,6 +152,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
+   const { team, laden, fehler } = teamAus(useTeam(p.von, p.bis));
+   const personen = useMemo(() => ((team && Array.isArray(team.personen)) ? team.personen : []), [team]);
+   const namen = useMemo(() => namenAus(konten, personen), [konten, personen]);
++  // FIX10 : le Stamm lit `konten` [{ profil_id, name }] — la même source de noms que Kalender et Lesen.
++  const stammKonten = useMemo(() => Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name })), [namen]);
+ 
+   const lesen = (profil, datum, ansicht) => { setLeser({ profil: profil || null, datum: datum || null, ansicht: ansicht || null }); setReiter("lesen"); };
+   const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);
+@@ -215,7 +217,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
+           <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
+         )}
+-        {reiter === "stamm" && <StammEditor namen={namen} />}
++        {reiter === "stamm" && <StammEditor konten={stammKonten} />}
+         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
+         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
+       </div>
+-- 
+2.43.0
+
