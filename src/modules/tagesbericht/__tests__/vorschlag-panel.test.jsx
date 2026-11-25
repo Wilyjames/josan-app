@@ -253,6 +253,14 @@ describe("② comportement (miniHooks)", async () => {
     expect(ohne.props.disabled).toBe(true);
     expect(ohne.props.title, "S38 : un bouton désactivé dit pourquoi").toBe("Bitte zuerst eine Aufgabe wählen");
     expect(knoepfe(planung, "Übernehmen")[0].props.title, "actif : aucun title (undefined, pas \"\")").toBeUndefined();
+    // TB-3 (décision TB.2 n° 3) : au doigt, le motif se lit en ligne visible (même texte), nommée par le bouton fermé
+    const grund = alle(material, (n) => n.type === "span" && n.props.className === "tb-hinweis");
+    expect(grund, "une ligne visible sous le bouton fermé").toHaveLength(1);
+    expect(text(grund[0])).toBe("Bitte zuerst eine Aufgabe wählen");
+    expect(grund[0].props.id).toMatch(/-grund$/);
+    expect(ohne.props["aria-describedby"]).toBe(grund[0].props.id);
+    expect(knoepfe(planung, "Übernehmen")[0].props["aria-describedby"], "ouvert : aucun describedby").toBeUndefined();
+    expect(alle(planung, (n) => n.props && n.props["data-anker"] === "tagesbericht.vorschlag.grund"), "ouvert : aucune ligne").toHaveLength(0);
     ohne.props.onClick();
     expect(auf).toHaveBeenCalledTimes(1);
     b = await rendern(e, R);

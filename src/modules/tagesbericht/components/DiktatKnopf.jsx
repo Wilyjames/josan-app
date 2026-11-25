@@ -24,6 +24,9 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { lokalDiktieren, zustimmungLesen, zustimmungSetzen, zustimmungAbonnieren, geraetSpeicher, DIKTAT_ZUSTIMMUNG_TEXT, DIKTAT_ZUSTIMMUNG_KEY } from "../diktat.js";
+// TB-3 (décision TB.2 n° 5) : au téléphone, « Diktieren » devient un bouton-icône compact (le micro de la maison, celui des
+// Sprachnachrichten de dispoteam) ; au PC, le mot reste et l'icône est masquée (feuille §15). Le nom accessible ne change pas.
+import AudioIcon from "../../dispoteam/audio/AudioIcon.jsx";
 
 const GRUND_TEXT = Object.freeze({
   "fehler:no-speech": "Nichts gehört — bitte noch einmal.",
@@ -157,10 +160,11 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
               {tt("Diktat beenden")}
             </button>
           ) : (
-            <button type="button" className="tb-knopf tb-diktat-knopf" ref={fokusRef("diktieren")}
-              aria-label={tt("Diktieren") + name}
+            <button type="button" className="tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro" ref={fokusRef("diktieren")}
+              aria-label={tt("Diktieren") + name} title={tt("Diktieren")}
               onClick={() => (zustimmung ? starten() : fragen(""))}>
-              {tt("Diktieren")}
+              <span className="tb-diktat-ic" aria-hidden="true"><AudioIcon name="mikro" /></span>
+              <span className="tb-diktat-wort">{tt("Diktieren")}</span>
             </button>
           )}
         </div>

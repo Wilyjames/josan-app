@@ -12,7 +12,8 @@
 //
 //  Données : useStamm() (hooks.js, A3). Écriture : le `stammSchreiben` du hook s'il en
 //  donne un, sinon tagesberichtRepository.stammSchreiben (repository.js, A3) ; après un
-//  envoi réussi, le hook est relu (refetch). Les noms : la prop `konten`, sinon l'e-mail.
+//  envoi réussi, le hook est relu (refetch). Les noms : la prop `konten`, sinon le nom tiré de l'adresse
+//  (nameAusEmail, la voie de FIX10 — namenAus de TagesberichteTeam), jamais l'adresse brute quand un nom s'en tire.
 //  Tout l'état vit dans ce composant (les sections sont de simples fonctions de rendu).
 //  Styles : seulement les classes tb-* du contrat §4 (les listes de choix : JosanWahl, Wortlaut 459,
 //  qui porte ses propres classes jw-*). Aucun lien avec la paie.
@@ -21,6 +22,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { berlinTag } from "../../../lib/dates.js";
+import { nameAusEmail } from "../../../lib/roles.js";   // TB-3 : la voie de FIX10 (namenAus) pour un compte que `konten` ne nomme pas
 import { useStamm } from "../hooks.js";
 import { tagesberichtRepository } from "../repository.js";
 import { REGISTERFARBEN, STANDARDZEIT } from "../konstanten.js";
@@ -88,7 +90,7 @@ export function StammEditor({ konten = [] } = {}) {
   }, [konten, stamm]);
   const name = (id) => {
     const p = personen.find((x) => x.profil_id === id);
-    return (p && (p.name || p.email)) || `${tt("Konto")} ${String(id || "").slice(0, 8)}`;
+    return (p && (p.name || nameAusEmail(p.email) || p.email)) || `${tt("Konto")} ${String(id || "").slice(0, 8)}`;
   };
 
   const funktionen = useMemo(() => [...((stamm && stamm.funktionen) || [])].sort(nachPosition), [stamm]);

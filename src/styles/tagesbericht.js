@@ -284,6 +284,10 @@ select.tb-feld-text{cursor:pointer}
 .tb-feld-text:is([readonly],:disabled){background:var(--flaeche-tief);color:var(--tx-body);resize:none;cursor:default}
 :is(.tb-tag-zeit,.tb-tag-status)>label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
 .tb-feld-text::placeholder{color:var(--tx-muted)}
+/* TB-3 (verdicts C-c7ed00c n° 1, G1-9decd87 n° 2) : JosanWahl.tb-feld-text — la classe tombe sur l'ENVELOPPE div.jw, pas
+   sur le bouton ; son cadre de champ entourait la pilule .jw-knopf, qui a déjà le sien (double cadre). L'enveloppe garde
+   sa place (bloc, pleine ligne) et perd son cadre : un seul cadre, celui du bouton. Aucun jeton neuf, rien à redire en sombre. */
+.jw.tb-feld-text{padding:0;border:0;border-radius:0;background:transparent}
 .tb-hinweis{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted);text-wrap:pretty}
 /* un hinweis qui s'ouvre d'un geste (A5, « Wer liest meinen Bericht? ») : un lien calme de 44 px */
 button.tb-hinweis{display:inline-flex;align-items:center;align-self:flex-start;min-height:var(--tap);padding:0;border:0;background:transparent;color:var(--tx-muted);font:inherit;font-size:var(--fs-xs);text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
@@ -314,6 +318,11 @@ button.tb-hinweis:focus-visible{outline:2px solid var(--fokus);outline-offset:2p
 /* — 10 · Les matrices : le cadre défile, jamais la page ; carte de chaleur à l'or — */
 .tb-matrix{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);-webkit-overflow-scrolling:touch}
 table.tb-matrix{border-collapse:separate;border-spacing:0}
+/* TB-3 (point 5 du lot Design) : MonatsMatrix (div.tb-matrix[data-matrix], « Erfasste Tage / Arbeitsstunden je Monat »)
+   — au PC, avec peu de mois, le tableau n'occupait qu'un sixième de sa carte. Il prend la largeur de son cadre ; les
+   colonnes de mois et de sommes se répartissent, la colonne Person garde son plancher (9rem, 7.5rem au téléphone).
+   Plus de mois que de place (téléphone) : le tableau reste plus large que 100 % et défile DANS le cadre (overflow-x). */
+.tb-matrix[data-matrix]>table{width:100%}
 .tb-matrix-zeile:not(tr){display:grid;grid-auto-flow:column;grid-template-columns:minmax(9rem,12rem);grid-auto-columns:minmax(3.25rem,1fr);width:max-content;min-width:100%}
 .tb-matrix-zeile{border-bottom:1px solid var(--linie-weich)}
 .tb-matrix-kopf{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
@@ -721,6 +730,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-vorschlag-text{flex:1 1 14rem;min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
 .tb-vorschlag-ziel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
 .tb-vorschlag-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tb-vorschlag-aktion>.tb-hinweis{flex:1 0 100%}
 .tb-herkunft{display:inline-flex;align-items:center;margin-inline-start:var(--sp-2);padding:0 8px;border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tx-body);font-size:var(--fs-xs);font-weight:600;line-height:1.5;vertical-align:middle}
 @media(max-width:639.98px){
   .tb-vorschlag{padding:var(--sp-3)}
@@ -746,6 +756,14 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-diktat-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
 .tb-diktat-knopf,.tb-diktat .tb-werkzeug>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
 .tb-diktat-vorlaeufig{margin:0;font-size:var(--fs-sm);font-style:italic;line-height:1.5;color:var(--tx-muted);overflow-wrap:break-word}
+/* TB-3 (décision TB.2 n° 5) : « Diktieren » — au PC le mot seul (l'icône masquée) ; au téléphone un bouton-icône compact de
+   44 × 44 (jusqu'à 9 micros par jour : plus de pleine largeur), le nom reste l'aria-label, le title le dit au survol. */
+.tb-diktat-ic{display:none}
+@media(max-width:639.98px){
+  .tb-diktat .tb-werkzeug>.tb-diktat-knopf--mikro{flex:0 0 auto;width:var(--tap);height:var(--tap);padding:0;justify-content:center}
+  .tb-diktat-knopf--mikro>.tb-diktat-ic{display:inline-flex}
+  .tb-diktat-knopf--mikro>.tb-diktat-wort{display:none}
+}
 @media(max-width:639.98px){
   .tb-josan{padding:var(--sp-3)}
   .tb-josan-aktion,.tb-josan-aktion>.tb-knopf{flex:1 1 auto}

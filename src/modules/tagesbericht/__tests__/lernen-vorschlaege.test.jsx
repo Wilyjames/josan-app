@@ -29,7 +29,8 @@ vi.mock("react", async (orig) => {
     if (!(k in H.cases)) H.cases[k] = typeof init === "function" ? init() : init;
     return [H.cases[k], (v) => { H.cases[k] = typeof v === "function" ? v(H.cases[k]) : v; }];
   };
-  return { ...R, useState, useEffect: () => {}, useMemo: (f) => f(), useCallback: (f) => f, useRef: (v) => ({ current: v }) };
+  let n = 0;   // TB-3 : un id par appel, comme useId (le banc appelle les composants hors de React)
+  return { ...R, useState, useEffect: () => {}, useMemo: (f) => f(), useCallback: (f) => f, useRef: (v) => ({ current: v }), useId: () => ":b" + (n++) + ":" };
 });
 // ---- doubles ----
 const D = vi.hoisted(() => ({ lernen: null, lernenArgs: [], stamm: null, gesten: [] }));
@@ -214,6 +215,37 @@ describe("④ l'écran", () => {
     expect(b.find((e) => e.type === "input").props.value).toBe("Postfach leeren");
     expect(geste(b, "annehmen-ok").props.disabled).toBe(false);
     expect(geste(ansicht({ offen: { ...offen, titel: "   " }, setOffen }), "annehmen-ok").props.disabled).toBe(true);
+  });
+  it("TB-3 · boutons fermés : le motif se lit au doigt (ligne tb-hinweis visible, même texte que le title), aria-describedby sur le bouton fermé seulement", () => {
+    let offen = null;
+    const setOffen = (o) => { offen = o; };
+    const hinweise = (b) => b.filter((e) => e.type === "span" && e.props.className === "tb-hinweis");
+    for (const [geste0, ok, motiv, gut] of [
+      ["ablehnen", "ablehnen-ok", "Bitte einen Grund angeben: 3 bis 300 Zeichen", { grund: "Einmalige Aktion" }],
+      ["annehmen", "annehmen-ok", "Bitte einen Titel angeben: 1 bis 120 Zeichen", { titel: "Postfach leeren" }],
+    ]) {
+      geste(ansicht({ setOffen }), geste0).props.onClick();
+      const zu = { ...offen, ...(geste0 === "annehmen" ? { titel: "  " } : {}) };
+      let b = ansicht({ offen: zu, setOffen });
+      const k = geste(b, ok);
+      expect(k.props.disabled, ok).toBe(true);
+      expect(k.props.title, ok).toBe(motiv);
+      const h = hinweise(b);
+      expect(h, ok + " : une ligne visible").toHaveLength(1);
+      expect(text(h[0])).toBe(motiv);
+      expect(h[0].props.id, ok).toBeTruthy();
+      expect(k.props["aria-describedby"], ok).toBe(h[0].props.id);
+      // ouvert : ni ligne, ni describedby, ni title
+      b = ansicht({ offen: { ...offen, ...gut }, setOffen });
+      expect(geste(b, ok).props.disabled).toBe(false);
+      expect(geste(b, ok).props["aria-describedby"]).toBeUndefined();
+      expect(geste(b, ok).props.title).toBeUndefined();
+      expect(hinweise(b)).toHaveLength(0);
+      // en vol (laeuft) : passager, rien d'écrit
+      b = ansicht({ offen: zu, setOffen, laeuft: true });
+      expect(hinweise(b)).toHaveLength(0);
+      expect(geste(b, ok).props["aria-describedby"]).toBeUndefined();
+    }
   });
   it("entscheiden : un motif vide est refusé SANS appel ; sinon l'appel porte fonction, schluessel, titre / motif — jamais une personne", async () => {
     const annehmen = vi.fn(async () => ({ art: "angenommen" }));

@@ -516,6 +516,76 @@ describe("⑤ le téléphone d'abord : 44 px, le cadre qui défile, le mouvement
     expect(m.get("color-scheme").wert).toBe("dark");
   });
 
+  it("TB-3 · JosanWahl.tb-feld-text : l'enveloppe div.jw n'a plus de cadre (un seul cadre, celui du bouton), clair et sombre, 390 et 1500", () => {
+    const voir = [];
+    for (const thema of ["hell", "dunkel"]) {
+      for (const breite of [390, 1500]) {
+        for (const eltern of [[el("section", "tb-vorrat"), el("div", "tb-vorrat-aktion")], [el("section", "tb-stamm-form"), el("label", "tb-feld")], [el("div", "tb-auftrag-form")]]) {
+          const m = R.rechnen(PILE(thema, ...eltern, el("div", "jw", "tb-feld-text")), { breite, thema });
+          const w = (p) => (m.get(p) || {}).wert;
+          voir.push(thema + breite);
+          expect(w("border"), thema + " @" + breite).toBe("0");
+          for (const s of ["top", "right", "bottom", "left"]) expect(w("padding-" + s), thema + " @" + breite + " " + s).toBe("0");
+          expect(w("background"), thema + " @" + breite).toBe("transparent");
+          // la place de l'enveloppe ne change pas : bloc, pleine ligne
+          expect(w("display")).toBe("block");
+          expect(w("width")).toBe("100%");
+        }
+      }
+    }
+    // un vrai champ tb-feld-text garde son cadre
+    const f = R.rechnen(PILE("hell", el("div", "tb-feld"), el("input", "tb-feld-text")), { breite: 1500 });
+    expect(f.get("border").wert).toBe("1px solid var(--linie-stark)");
+    expect(voir.length).toBe(12);
+  });
+  it("TB-3 · « Diktieren » : au téléphone un bouton-icône 44 × 44 (plus de pleine largeur), au PC le mot seul ; clair et sombre", () => {
+    for (const thema of ["hell", "dunkel"]) {
+      const knopf = (breite) => R.rechnen(PILE(thema, el("div", "tb-diktat"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-diktat-knopf", "tb-diktat-knopf--mikro")), { breite, thema });
+      const kind = (breite, k) => R.rechnen(PILE(thema, el("div", "tb-diktat"), el("div", "tb-werkzeug"), el("button", "tb-knopf", "tb-diktat-knopf", "tb-diktat-knopf--mikro"), el("span", k)), { breite, thema });
+      const w = (m, p) => (m.get(p) || {}).wert;
+      for (const breite of [360, 390]) {
+        const m = knopf(breite);
+        expect(w(m, "flex"), thema + " @" + breite).toBe("0 0 auto");
+        for (const p of ["width", "height", "min-width", "min-height"]) expect(w(m, p), p + " @" + breite).toBe("var(--tap)");
+        expect(w(kind(breite, "tb-diktat-wort"), "display"), "le mot se tait @" + breite).toBe("none");
+        expect(w(kind(breite, "tb-diktat-ic"), "display"), "l'icône se montre @" + breite).toBe("inline-flex");
+      }
+    }
+    // PC : le résolveur ne lit pas « 639.98px » (il applique la règle partout) ; la feuille dit donc elle-même que tout ce qui
+    // touche le bouton compact et le mot vit sous @media(max-width:639.98px), et que l'icône est masquée hors de ce bloc.
+    const regeln = [];
+    postcss.parse(TAGESBERICHT_CSS).walkRules((r) => { if (/tb-diktat-(knopf--mikro|wort|ic)\b/.test(r.selector)) regeln.push(r); });
+    expect(regeln.length).toBe(4);
+    for (const r of regeln) {
+      const media = r.parent && r.parent.type === "atrule" ? r.parent.name + " " + r.parent.params : "racine";
+      if (r.selector === ".tb-diktat-ic") { expect(media).toBe("racine"); expect(r.toString()).toContain("display:none"); }
+      else expect(media, r.selector).toBe("media (max-width:639.98px)");
+    }
+  });
+  it("TB-3 · MonatsMatrix au PC : le tableau prend la largeur de son cadre ; au téléphone il défile DANS le cadre ; Cockpit et Vertretungsplan intouchés", () => {
+    const rahmen = (attrs) => ({ tag: "div", classes: ["tb-matrix"], attrs, etat: [] });
+    for (const thema of ["hell", "dunkel"]) {
+      for (const breite of [360, 390, 1500, 1920]) {
+        for (const art of ["tage", "stunden"]) {
+          const t = R.rechnen(PILE(thema, rahmen({ "data-matrix": art }), el("table")), { breite, thema });
+          expect((t.get("width") || {}).wert, art + " " + thema + " @" + breite).toBe("100%");
+          const r = R.rechnen(PILE(thema, rahmen({ "data-matrix": art })), { breite, thema });
+          expect(r.get("overflow-x").wert, "le défilement reste dans le cadre @" + breite).toBe("auto");
+          expect(r.get("max-width").wert).toBe("100%");
+        }
+        // les autres tb-matrix (TeamCockpit, Vertretungsplan) : pas de data-matrix, rien ne change
+        const andere = R.rechnen(PILE(thema, rahmen({}), el("table")), { breite, thema });
+        expect((andere.get("width") || {}).wert, "sans data-matrix @" + breite).toBeUndefined();
+      }
+    }
+    // la colonne Person garde son plancher (le résolveur ne lit pas :first-child : la feuille le dit), les noms courts ne se coupent pas
+    expect(TAGESBERICHT_CSS).toContain(".tb-matrix-zeile>:first-child{min-width:9rem;");
+    expect(TAGESBERICHT_CSS).toContain(".tb-matrix-zeile>:first-child,.tb-teamkal-name{min-width:7.5rem}");
+    expect(TAGESBERICHT_CSS).toMatch(/\.tb-matrix\[data-matrix\]>table\{width:100%\}/);
+    // MonatsMatrix porte bien data-matrix sur son cadre
+    const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/MonatsMatrix.jsx"), "utf8");
+    expect(quelle).toMatch(/<div className="tb-matrix" data-matrix=\{art\}/);
+  });
   it("A6 : tb-matrix-zelle sur un <button> est remise à zéro, la chaleur garde son fond, le focus reste", () => {
     const nu = R.rechnen(PILE("hell", el("div", "tb-matrix"), el("div", "tb-matrix-zeile"), el("button", "tb-matrix-zelle")), { breite: 375 });
     expect(nu.get("background").wert).toBe("transparent");

@@ -81,6 +81,10 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
     const t = zielFuer(key, vorgegeben);
     const anhaengen = t && !feldLeer(entwurf, t, "erledigt");
     const wahlId = basis + "-" + key.replace(/[^a-zA-Z0-9_-]/g, "") + "-ziel";
+    // TB-3 (décision TB.2 n° 3) : le motif du bouton fermé se lit aussi au doigt — ligne visible, même texte que le
+    // title, nommée par le bouton fermé seulement (aria-describedby), comme JosanAbendKarte.
+    const grundId = basis + "-" + key.replace(/[^a-zA-Z0-9_-]/g, "") + "-grund";
+    const motiv = !t ? tt("Bitte zuerst eine Aufgabe wählen") : undefined;
     return (
       <li key={key} className="tb-vorschlag-zeile" data-anker="tagesbericht.vorschlag">
         <span className="tb-vorschlag-text">{text}</span>
@@ -97,11 +101,12 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
         )}
         <span className="tb-vorschlag-aktion">
           <button type="button" className="tb-knopf" disabled={!t}
-            title={!t ? tt("Bitte zuerst eine Aufgabe wählen") : undefined}
+            title={motiv} aria-describedby={motiv ? grundId : undefined}
             onClick={() => nehmen(key, t, "erledigt", text, art)}>
             {anhaengen ? tt("Anhängen") : tt("Übernehmen")}
           </button>
           <button type="button" className="tb-knopf" onClick={() => setWeg((alt) => new Set([...alt, key]))}>{tt("Weg")}</button>
+          {motiv ? <span id={grundId} className="tb-hinweis" data-anker="tagesbericht.vorschlag.grund">{motiv}</span> : null}
         </span>
       </li>
     );

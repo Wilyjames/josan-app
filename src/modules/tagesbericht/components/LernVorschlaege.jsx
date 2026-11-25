@@ -10,7 +10,7 @@
 //  Écran : texte brut (jamais d'HTML), cibles 44 px (tb-knopf), classes tb-lernen-* (§21 de la feuille).
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- les textes et le geste `entscheiden` sont exportés pour le banc lernen-vorschlaege */
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { useLernen, useStamm } from "../hooks.js";
@@ -46,6 +46,11 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
   const meins = offen && offen.id === id;
   const titelOk = meins && offen.modus === "annehmen" && String(offen.titel || "").trim().length >= 1 && String(offen.titel || "").trim().length <= TITEL_MAX;
   const grundGut = meins && offen.modus === "ablehnen" && grundOk(offen.grund);
+  // TB-3 (décision TB.2 n° 3) : au doigt, un `title` ne se voit pas — le motif d'un bouton fermé s'écrit aussi en
+  // ligne visible sous les boutons (même texte), et le bouton fermé la nomme (aria-describedby), comme JosanAbendKarte.
+  const grundId = "tb-lernen-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "") + "-grund";
+  const titelMotiv = !laeuft && !titelOk ? tt("Bitte einen Titel angeben: 1 bis 120 Zeichen") : undefined;
+  const grundMotiv = !laeuft && !grundGut ? tt("Bitte einen Grund angeben: 3 bis 300 Zeichen") : undefined;
   return (
     <li className="tb-lernen-vorschlag" data-vorschlag={id}>
       <p className="tb-lernen-text">„{v.text}“</p>
@@ -66,10 +71,11 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
               onChange={(e) => setOffen({ ...offen, titel: e.target.value })} />
           </label>
           <div className="tb-lernen-aktion">
-            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="annehmen-ok" disabled={laeuft || !titelOk} title={!laeuft && !titelOk ? tt("Bitte einen Titel angeben: 1 bis 120 Zeichen") : undefined}
-              onClick={() => onSenden("annehmen", v)}>{tt("Übernehmen")}</button>
+            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="annehmen-ok" disabled={laeuft || !titelOk} title={titelMotiv}
+              aria-describedby={titelMotiv ? grundId : undefined} onClick={() => onSenden("annehmen", v)}>{tt("Übernehmen")}</button>
             <button type="button" className="tb-knopf" data-geste="abbrechen" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
           </div>
+          {titelMotiv ? <span id={grundId} className="tb-hinweis" data-anker="tagesbericht.lernen.grund">{titelMotiv}</span> : null}
         </div>
       )}
       {darf && meins && offen.modus === "ablehnen" && (
@@ -80,10 +86,11 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
               value={offen.grund} onChange={(e) => setOffen({ ...offen, grund: e.target.value })} />
           </label>
           <div className="tb-lernen-aktion">
-            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="ablehnen-ok" disabled={laeuft || !grundGut} title={!laeuft && !grundGut ? tt("Bitte einen Grund angeben: 3 bis 300 Zeichen") : undefined}
-              onClick={() => onSenden("ablehnen", v)}>{tt("Ablehnen")}</button>
+            <button type="button" className="tb-knopf tb-knopf-prim" data-geste="ablehnen-ok" disabled={laeuft || !grundGut} title={grundMotiv}
+              aria-describedby={grundMotiv ? grundId : undefined} onClick={() => onSenden("ablehnen", v)}>{tt("Ablehnen")}</button>
             <button type="button" className="tb-knopf" data-geste="abbrechen" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
           </div>
+          {grundMotiv ? <span id={grundId} className="tb-hinweis" data-anker="tagesbericht.lernen.grund">{grundMotiv}</span> : null}
         </div>
       )}
       {meldung && meldung.id === id && (
