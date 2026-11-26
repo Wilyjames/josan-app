@@ -314,3 +314,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - cmp AVANT (--apres-an) et APRÈS (1b24→fc5a) : IDENTIQUE (40 l., 847cba1b…).
   - +5 min : 0 cloche ; err24 0.
   - Retour : sg-aus.sh production (dialog → aus, UPDATE ||). (M8)
+
+- 2026-11-26T23:37:51Z · production · hotfix KW49 (30.11–06.12.26), à la demande de la propriétaire : le nouveau classeur remplace la version de 15:25Z.
+  - Outil woche-ersetzen-tabellen (plan_woche_schreiben v2). 14 sid gardés, 0 Schicht retirée, 37 Schichten. Aucune fiche créée.
+  - GO indépendant sous réserve. Staging non représentatif (fiches différentes).
+  - cmp AVANT et APRÈS (fc5a) : IDENTIQUE (40 l., 847cba1b…). 0 cloche. Plan NON envoyé : c'est l'Einsatzleiter qui l'envoie.
+  - Retour : --wiederherstellen=2026-11-26T23-37-51-908Z. (M8)
