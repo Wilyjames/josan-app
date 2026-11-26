@@ -25,16 +25,20 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucun
 import { berlinTag } from "../../../lib/dates.js";
 import { nameAusEmail } from "../../../lib/roles.js";   // TB-3 : la voie de FIX10 (namenAus) pour un compte que `konten` ne nomme pas
 import { useStamm } from "../hooks.js";
-import { tagesberichtRepository } from "../repository.js";
+import { tagesberichtRepository, rangOp, geteiltOp } from "../repository.js";
 import { REGISTERFARBEN, STANDARDZEIT } from "../konstanten.js";
 import {
   aenderungenText, datumText, einstellungOp, funktionenReihenfolge, funktionOp, funktionUebergeben, gilt,
   neueFunktionOp, opsPruefen, personOp, themaBeenden, themaOp, themaUmbenennen, themenReihenfolge,
   verschieben, zeitListe, zuordnungBeenden, zuordnungOp,
 } from "../stammOps.js";
-import { tagesberichtDesignAn } from "../schalter.js";
+import { tagesberichtDesignAn, tagesberichtVertretungAn } from "../schalter.js";
 
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
+// Design TB.2 n° 6 (lot 7) : le Rang des remplaçants et la case « geteilte Funktion » (D1, op « zuordnung » + rang,
+//  op « funktion » + geteilt de tagesbericht_stamm_schreiben — la RPC existante) — sous tagesbericht:design ET la clé
+//  de D (sans elle, le serveur ignore rang et geteilt). AUS : le formulaire d'hier aux mêmes octets.
+const rangAn = () => { try { return designAn() && tagesberichtVertretungAn() === true; } catch { return false; } };
 
 const REITER = [
   { key: "funktionen", label: "Funktionen" },
@@ -263,6 +267,27 @@ export function StammEditor({ konten = [] } = {}) {
     const liste = ((stamm && stamm.zuordnungen) || []).filter((z) => !z.archiviert)
       .sort((a, b) => (fpos(a.funktion_id) - fpos(b.funktion_id)) || String(a.art).localeCompare(String(b.art))
         || String(a.gueltig_ab).localeCompare(String(b.gueltig_ab)));
+    const mitRang = rangAn();
+    const nzFunktion = aktiveFunktionen.find((f) => f.id === wert("nz.funktion")) || null;
+    const nzGeteilt = form["nz.geteilt"] === undefined ? !!(nzFunktion && nzFunktion.geteilt === true) : form["nz.geteilt"] === true;
+    const rangFeld = (k, vorgabe) => (
+      <label className="tb-feld tb-stamm-rang">
+        <span className="tb-feld-label">{tt("Rang (1 = zuerst)")}</span>
+        <input className="tb-feld-text" type="number" inputMode="numeric" min="1" max="20" step="1" name={k}
+          value={wert(k, vorgabe)} onChange={(e) => setze(k, e.target.value)} />
+      </label>
+    );
+    // la nouvelle affectation : la case « geteilt » (si elle change) part dans le MÊME lot que la Zuordnung — le serveur
+    //  juge l'état final du lot (« Zwei Hauptverantwortliche … »)
+    const neueZuordnungOps = () => {
+      const zop = zuordnungOp({ profil_id: wert("nz.profil"), funktion_id: wert("nz.funktion"), rolle: wert("nz.rolle", "haupt"),
+        gueltig_ab: wert("nz.ab", heute), gueltig_bis: wert("nz.bis") });
+      if (!mitRang) return [zop];
+      const rang = String(wert("nz.rang", "")).trim();
+      if (zop.rolle === "vertretung" && rang !== "") zop.rang = Number(rang);
+      const vorab = nzFunktion && nzGeteilt !== (nzFunktion.geteilt === true) ? [geteiltOp(nzFunktion, nzGeteilt)] : [];
+      return [...vorab, zop];
+    };
     return (
       <div className="tb-stamm-form">
         <ul className="tb-stamm-liste">
@@ -275,6 +300,9 @@ export function StammEditor({ konten = [] } = {}) {
                 {offen && textFeld(tt("endet ab"), `zab.${z.id}`, heute, { typ: "date" })}
                 {offen && knopf(tt("Beenden ab Datum"), () => vorbereiten(tt("Zuordnung beenden"),
                   () => zuordnungBeenden({ zuordnung: z, ab: wert(`zab.${z.id}`, heute) })), { aktion: `zbeenden.${z.id}` })}
+                {mitRang && offen && z.art === "vertretung" ? rangFeld(`zrang.${z.id}`, Number.isInteger(z.rang) ? String(z.rang) : "") : null}
+                {mitRang && offen && z.art === "vertretung" ? knopf(tt("Rang setzen"), () => vorbereiten(tt("Rang setzen"),
+                  () => [rangOp(z, String(wert(`zrang.${z.id}`, Number.isInteger(z.rang) ? String(z.rang) : "")).trim())]), { aktion: `zrang.${z.id}` }) : null}
               </li>
             );
           })}
@@ -286,7 +314,15 @@ export function StammEditor({ konten = [] } = {}) {
           {auswahl(tt("Rolle"), "nz.rolle", "haupt", [{ value: "haupt", label: tt("Haupt") }, { value: "vertretung", label: tt("Vertretung") }])}
           {textFeld(tt("gültig ab"), "nz.ab", heute, { typ: "date" })}
           {textFeld(tt("gültig bis (leer = offen)"), "nz.bis", "", { typ: "date" })}
-          {knopf(tt("Zuordnung anlegen"), () => vorbereiten(tt("Neue Zuordnung"), () => [zuordnungOp({
+          {mitRang && wert("nz.rolle", "haupt") === "vertretung" ? rangFeld("nz.rang", "") : null}
+          {mitRang ? (
+            <label className="tb-vertr-check tb-stamm-geteilt">
+              <input type="checkbox" name="nz.geteilt" checked={nzGeteilt} disabled={!nzFunktion}
+                onChange={(e) => setze("nz.geteilt", !!e.target.checked)} />
+              <span>{tt("Funktion wird geteilt")}</span>
+            </label>
+          ) : null}
+          {knopf(tt("Zuordnung anlegen"), () => vorbereiten(tt("Neue Zuordnung"), mitRang ? neueZuordnungOps : () => [zuordnungOp({
             profil_id: wert("nz.profil"), funktion_id: wert("nz.funktion"), rolle: wert("nz.rolle", "haupt"),
             gueltig_ab: wert("nz.ab", heute), gueltig_bis: wert("nz.bis") })]), { aktion: "zanlegen" })}
         </div>

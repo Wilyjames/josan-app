@@ -25,7 +25,11 @@ vi.mock("react", async (orig) => {
 
 const D = vi.hoisted(() => ({ hook: null, schreiben: null }));
 vi.mock("../hooks.js", () => ({ useStamm: () => D.hook }));
-vi.mock("../repository.js", () => ({ tagesberichtRepository: { stammSchreiben: (ops) => D.schreiben(ops) } }));
+vi.mock("../repository.js", async (orig) => {
+  // design 7 (n° 6) : les ops du Rang et de la case « geteilt » sont celles de la porte (rangOp, geteiltOp), pures
+  const echt = await orig();
+  return { tagesberichtRepository: { stammSchreiben: (ops) => D.schreiben(ops) }, rangOp: echt.rangOp, geteiltOp: echt.geteiltOp };
+});
 
 import StammEditor, { StammEditor as Benannt } from "../components/StammEditor.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
@@ -334,5 +338,79 @@ describe("StammEditor · banc 390 : les flèches au bord disent pourquoi (audit-
     expect(m.knopf(`thoch.${T1}`).props.title).toBe("Steht schon ganz oben");
     expect(m.knopf(`trunter.${T2}`).props.title).toBe("Steht schon ganz unten");
     expect(m.knopf(`trunter.${T1}`).props.title).toBeUndefined();
+  });
+});
+
+describe("design 7 · n° 6 : Rang (1 = zuerst) et « Funktion wird geteilt » au formulaire Zuordnung", () => {
+  const V = "00000000-0000-4000-8000-0000000000d4";
+  const Z2 = "20000000-0000-4000-8000-000000000002";
+  const MIT_V = { ...STAMM,
+    funktionen: STAMM.funktionen.map((f) => ({ ...f, geteilt: false })),
+    zuordnungen: [...STAMM.zuordnungen.map((z) => ({ ...z, rang: null })),
+      { id: Z2, profil_id: V, email: "dora.demo@demo.invalid", funktion_id: "tank", art: "vertretung", gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false, rang: 2 }] };
+  const KARTE_AN = { "tagesbericht:modul": "an", "tagesbericht:design": "an", "tagesbericht:vertretung": "an" };
+  afterEach(() => { schalterLeserSetzen(null); });
+
+  it("clé AN (design + vertretung) : une Vertretung neue avec Rang 1 et la case cochée → UN lot (funktion geteilt + zuordnung rang)", async () => {
+    schalterLeserSetzen(() => KARTE_AN);
+    D.hook = { data: MIT_V, isLoading: false, error: null, refetch: vi.fn() };
+    const m = montieren({ konten: KONTEN });
+    m.reiter("zuordnungen");
+    let html = m.html();
+    expect(html).toContain("Funktion wird geteilt");
+    expect(html).not.toContain('name="nz.rang"');   // Haupt : pas de rang
+    m.tippe("nz.profil", B);
+    m.tippe("nz.funktion", "tank");
+    m.tippe("nz.rolle", "vertretung");
+    html = m.html();
+    expect(html).toContain("Rang (1 = zuerst)");
+    m.tippe("nz.rang", "1");
+    m.tippe("nz.geteilt", true);
+    await m.klick("zanlegen");
+    html = m.html();
+    expect(html).toContain("Funktion „Tank“ wird geteilt");
+    expect(html).toContain("Ben Bauer: „Tank“ als Vertretung");
+    expect(html).toContain("Rang 1");
+    await m.klick("speichern");
+    const ops = D.schreiben.mock.calls[0][0];
+    expect(ops).toHaveLength(2);
+    expect(ops[0]).toMatchObject({ art: "funktion", id: "tank", name: "Tank", geteilt: true });
+    expect(ops[1]).toMatchObject({ art: "zuordnung", profil_id: B, funktion_id: "tank", rolle: "vertretung", rang: 1 });
+  });
+
+  it("clé AN : le Rang d'une Vertretung existante se change (op zuordnung de la ligne + rang) ; 21 est refusé sur place", async () => {
+    schalterLeserSetzen(() => KARTE_AN);
+    D.hook = { data: MIT_V, isLoading: false, error: null, refetch: vi.fn() };
+    const m = montieren({ konten: KONTEN });
+    m.reiter("zuordnungen");
+    expect(m.html()).toContain(`name="zrang.${Z2}"`);
+    expect(m.html()).not.toContain(`name="zrang.${Z1}"`);   // Haupt : aucun rang
+    m.tippe(`zrang.${Z2}`, "21");
+    await m.klick(`zrang.${Z2}`);
+    expect(m.html()).toContain("Rang: ganze Zahl von 1 bis 20");
+    m.tippe(`zrang.${Z2}`, "3");
+    await m.klick(`zrang.${Z2}`);
+    expect(m.html()).toContain("Rang 2 → 3");
+    await m.klick("speichern");
+    const ops = D.schreiben.mock.calls[0][0];
+    expect(ops).toEqual([expect.objectContaining({ art: "zuordnung", id: Z2, profil_id: V, rolle: "vertretung", gueltig_ab: "2026-01-01", rang: 3 })]);
+  });
+
+  it.each([["design AUS", { "tagesbericht:modul": "an", "tagesbericht:vertretung": "an" }],
+    ["vertretung AUS", { "tagesbericht:modul": "an", "tagesbericht:design": "an" }]])("%s : le formulaire d'hier, une seule op sans rang", async (_n, k) => {
+    schalterLeserSetzen(() => k);
+    D.hook = { data: MIT_V, isLoading: false, error: null, refetch: vi.fn() };
+    const m = montieren({ konten: KONTEN });
+    m.reiter("zuordnungen");
+    const html = m.html();
+    expect(html).not.toContain("Funktion wird geteilt");
+    expect(html).not.toContain("Rang (1 = zuerst)");
+    m.tippe("nz.profil", B); m.tippe("nz.funktion", "tank"); m.tippe("nz.rolle", "vertretung");
+    expect(m.html()).not.toContain('name="nz.rang"');
+    await m.klick("zanlegen");
+    await m.klick("speichern");
+    const ops = D.schreiben.mock.calls[0][0];
+    expect(ops).toHaveLength(1);
+    expect(ops[0]).not.toHaveProperty("rang");
   });
 });
