@@ -239,3 +239,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - 14:24:26Z production dkp FIN : cmp APRÈS 1b24→c77f684d60 IDENTIQUE (40 l., 847cba1b…) ; +5 14:24:23Z cloches c6=2 (clé client sans serveur : aucune cloche possible de la dictée, activité ordinaire), err 0. (M8)
 - 15:25:13Z production DISPO KW49 (30.11–06.12.26) (ORDRE PROPRIÉTAIRE « mets les Schichten du KW49 en production… uniquement le KW49 », urgence ; GO = ordre direct de la propriétaire, staging refusé par la Plansperre sur une fiche de test, rien écrit en staging hors photo) : woche-ersetzen-tabellen, semaine NEUVE, 2 Kästen / 14 Schichten / 14 affectations / 0 matériel, 1 Baustelle déjà connue, 0 fiche créée (94 → 94), 0 cloche ; relu cellule à cellule contre le classeur : 14/14 identiques ; photo backup:woche-ersetzen:2026-11-26T15-25-13-145Z, retour --wiederherstellen ; cmp AVANT 15:21Z / APRÈS 15:26Z IDENTIQUE (40 l., 847cba1b…). (M8)
 - 16:53:46Z staging CLÉ vgs verlauf:ganz aus → an (ORDRE PROPRIÉTAIRE « verlauf:ganz allume ») : carte 1204/fb866bea9574 → 1204/e00ec3d5ba8b = avant + clé ; cmp AVANT / APRÈS IDENTIQUE (14 l., 988ef557…). GO prod indépendant en cours. (M8)
+- 17:02:19Z production CLÉ vgp verlauf:ganz aus → an. Ordre de la propriétaire : « verlauf:ganz allume ». GO contrôle indépendant VERDICT-GO-VERLAUF sous réserve : surveiller la lenteur et event_log par heure, avec une alerte au-delà de 300/h ; avant la pose, event_log comptait 3 à 21/h.
+  - Carte : 1195/9492ca11ea5c → 1195/32ef638f04da = cible.
+  - cmp AVANT / APRÈS IDENTIQUE (40 l., 847cba1b…).
+  - +5 à 17:07:19Z : c6=0, err 0.
+  - Retour : remettre « aus », sans perte. (M8)
