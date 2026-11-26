@@ -54,6 +54,10 @@ import HinweisAngaben from "./HinweisAngaben.jsx";
 // DESIGN TB.2 (décision n° 4) : sous tagesbericht:design SEULEMENT, l'ordre des onglets et le nom « Lernen ».
 import { tagesberichtDesignAn, tagesberichtUebergabeAn } from "../schalter.js";
 import { UebergabeLeitung } from "./UebergabeNotiz.jsx";
+// D5 (Fristen) : « Fristen der Woche » (par fonction, jamais par personne) sous le Cockpit, SEULEMENT sous tagesbericht:fristen.
+import { tagesberichtFristenAn } from "../schalter.js";
+import { FristenWoche } from "./Fristen.jsx";
+const fristenAn = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -310,9 +314,11 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
 
       <div role="tabpanel" data-panel={reiter}>
         {reiter === "cockpit" && dialogAn() && <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />}
-        {reiter === "cockpit" && (
-          <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
-        )}
+        {/* D5 : « Fristen der Woche » dans le MÊME emplacement d'enfant que le Cockpit (fragment sous la clé seulement) :
+            clé AUS, l'arbre et les useId d'hier, à l'octet */}
+        {reiter === "cockpit" && (fristenAn()
+          ? <><TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} /><FristenWoche heute={heute} /></>
+          : <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />)}
         {reiter === "kalender" && (
           <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen} />
         )}

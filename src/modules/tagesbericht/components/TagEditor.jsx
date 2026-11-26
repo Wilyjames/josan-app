@@ -116,6 +116,9 @@ import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant überneh
 // E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZielBezugWahl from "./ZielBezugWahl.jsx";
+// D5 (Fristen, 20261126120000) : « Frist: Mo 10.12. » sur la carte de SA tâche, SEULEMENT sous la clé tagesbericht:fristen.
+import { tagesberichtFristenAn } from "../schalter.js";
+import { FristMarke, FristenListe } from "./Fristen.jsx";
 
 /** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
  *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
@@ -297,6 +300,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const nurLesen = !!nurLesenProp || (zukunft && !imVoraus);
   // F1 : la saisie éclair, jamais en lecture (la GF, un lecteur, un jour au-delà de J+90)
   const schnell = !nurLesen && sicher(() => tagesberichtSchnellAn(), false) === true;
+  // D5 : SES échéances (le serveur ne rend que celles des jours où elle porte la fonction) ; jamais en lecture.
+  //  Clé AUS : aucun composant D5 monté (donc aucun hook, aucune requête), aucune prop neuve, la carte d'hier.
+  const fristenAn = !nurLesen && sicher(() => tagesberichtFristenAn(), false) === true;
   const eigen = useId();
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
@@ -882,6 +888,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(schnell ? { zweiSpalten: true } : {})}
                   {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
+                  {...(fristenAn ? { frist: <FristMarke themaId={t.id} heute={heute} /> } : {})}
                   zusatz={zusatzVereint(
                     mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null} /> : null,
                     typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : null)} />
@@ -891,7 +898,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         );
       })}
 
-      {diktatBereit ? <DiktatZustimmungLeiste /> : null}
+      {/* D5 : les échéances des tâches sans carte ce jour-là — dans le MÊME emplacement d'enfant que la Leiste de la dictée
+          (clé AUS : l'arbre d'hier, à l'octet) */}
+      {fristenAn
+        ? <><FristenListe ausser={themaIds} heute={heute} />{diktatBereit ? <DiktatZustimmungLeiste /> : null}</>
+        : diktatBereit ? <DiktatZustimmungLeiste /> : null}
 
       {josanAn ? <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
         themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} /> : null}

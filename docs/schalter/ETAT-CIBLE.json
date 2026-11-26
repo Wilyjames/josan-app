@@ -1942,6 +1942,16 @@
    "fiche": "docs/schalter/tagesbericht-uebergabe.md",
    "migration": "20261125320000_tagesbericht_uebergabe.sql",
    "bemerkung": "25.11 (Tagesbericht D4 Übergabe et cloches de la Vertretung, concept v7 §4 D, axe T3 ; fenêtre M3-D4, r1 ; EXIGE D1 20261125200000 et A+3 20261125310000, posée après elles) : clé PROPRE, lue EN PLUS de tagesbericht:modul ET tagesbericht:vertretung par tagesbericht_uebergabe_lesen, tagesbericht_uebergabe_schreiben (tagesbericht_uebergabe_konto) et par l appel RÉEL du job service_role tagesbericht_uebergabe_glocken (à blanc par défaut, sans clé) ; client : schalter.js tagesberichtUebergabeAn (UebergabeNotiz sous Mein Tagesbericht). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, aucune cloche, Mein Tagesbericht d hier aux mêmes octets ; l Auskunft d une personne sans note est celle d A+3. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après tagesbericht:vertretung \"an\", la relecture k97p de M8.ersatz-m3 et le banc visuel TB.2 ; la planification du job (pg_cron) est un acte séparé de M8 (fiche). Retour : valeur \"aus\" par UPDATE ; les notes restent (archivées, jamais supprimées hors purge Q5), les cloches parties restent."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:fristen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-fristen.md",
+   "migration": "20261126120000_tagesbericht_fristen.sql",
+   "bemerkung": "26.11 (Tagesbericht D5 · Fristen, concept v7 §4 D, axe T3 §2.4, runbook D5 ; EXIGE D1 20261125200000, 20261124230000, 20261125380000 et 20261125430000) : clé PROPRE, effective seulement avec tagesbericht:modul, lue par tagesbericht_fristen_lesen, tagesbericht_frist_erledigen, tagesbericht_frist_regeln, tagesbericht_frist_schreiben, tagesbericht_fristen_woche (tagesbericht_fristen_konto) ; client : schalter.js tagesberichtFristenAn (carte de la tâche dans TagEditor, Stamm › Aufgaben, « Fristen der Woche » du Cockpit). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, écrans d hier aux mêmes octets ; l Auskunft d une personne sans exécution est celle de 380000. Aucun droit neuf. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après la relecture M8.ersatz-m3 et le banc visuel TB.2. Retour : valeur \"aus\" par UPDATE ; règles et exécutions restent (archivées, jamais supprimées hors purge Q5)."
   }
  ]
 }
