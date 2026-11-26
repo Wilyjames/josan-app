@@ -4,10 +4,12 @@
 //   ⓪ se joue après C1-a et D1, et se rejoue ; sans elles (monde des autres bancs) : un avis, rien ne casse
 //   ① clé tagesbericht:vorrat_ruhe AUS (absente, « aus », autre valeur) ou vorrat AUS ou module AUS → 42501
 //   ② anon, Mitarbeiter, bureau inactif → 42501 ; un compte bureau et la GF lisent (aucune donnée de personne)
-//   ③ AN : la famille dont la fonction est portée AUJOURD'HUI par son titulaire (table validée ou ligne de la GF) ;
-//     titulaire absent sans clé de D → rien ; ligne de la GF éteinte → rien ; fonction archivée → rien ;
+//   ③ AN : la famille dont la fonction a un TITULAIRE AFFECTÉ aujourd'hui (table validée ou ligne de la GF) ;
+//     k97p R1 : la présence n'entre pas (titulaire absent → même verdict : un compte bureau n'en déduit rien) ;
+//     k97p R2 : beleg_fehlt (fait d'ensemble) jamais ; k97p N1 : samedi, dimanche, férié de RP → [] ;
+//     titulaire inactif, affectation pas encore en vigueur → rien ; ligne de la GF éteinte → rien ; fonction archivée → rien ;
 //     hors liste fermée → jamais ; un code de paie posé en base → jamais
-//   ④ jumelle : tagesbericht_vorrat_ruhe_familien() = RUHE_FAMILIEN ; droits : EXECUTE, SECURITY DEFINER,
+//   ④ jumelle : tagesbericht_vorrat_ruhe_familien() = RUHE_FAMILIEN ; droits : EXECUTE, SECURITY DEFINER (les 3, k97p N2),
 //     search_path '' ; internes service_role ; role_permissions, event_log, app_state intacts ; texte sans DELETE/DROP/GRANT de droit
 //   ⑤ aller → retour (les 3 fonctions parties, rien d'autre) → re-aller
 // ============================================================
@@ -37,7 +39,11 @@ const K = Object.freeze({
   mia:  { sub: uid(4), email: "mia@tbr.test",  role: "mitarbeiter", maId: "mia-tbr",     name: "Demo MA",      aktiv: true },
   ina:  { sub: uid(5), email: "ina@tbr.test",  role: "disposition", drole: "material",   name: "Demo Inaktiv", aktiv: false },
 });
-let db, rechteVorher, zaehlerVorher;
+let db, rechteVorher, zaehlerVorher, schemaVorher;
+// « cmp » du schéma : chaque fonction et chaque table de public (définition complète, droits) — avant l'aller = après le retour
+const SCHEMA = `select p.oid::regprocedure::text || '|' || md5(pg_get_functiondef(p.oid)) || '|' || coalesce(p.proacl::text, '') x
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind = 'f'
+  union all select 't|' || tablename || '|' || coalesce((select relacl::text from pg_class where oid = ('public.' || quote_ident(tablename))::regclass), '') from pg_tables where schemaname = 'public' order by 1`;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
 async function als(wer, fn) {
@@ -85,6 +91,7 @@ describe("Tagesbericht · C4 · tagesbericht_vorrat_ruhe", () => {
 
   it("⓪ après D1 et C1-a : se joue, se rejoue", async () => {
     await spielen(db, D1); await spielen(db, C1A);
+    schemaVorher = await q(SCHEMA);
     await spielen(db, MIG); await spielen(db, MIG);
     for (const f of FUNK) expect(await da(f), f).toBe(true);
     await schalter({ "tagesbericht:modul": "an", "tagesbericht:vorrat": "an" });
@@ -96,8 +103,8 @@ describe("Tagesbericht · C4 · tagesbericht_vorrat_ruhe", () => {
       { art: "zuordnung", id: uid(22), profil_id: K.carl.sub, funktion_id: "fuhrpark", rolle: "haupt", gueltig_ab: "2026-01-01" },
       { art: "zuordnung", id: uid(23), profil_id: K.carl.sub, funktion_id: "tank", rolle: "vertretung", gueltig_ab: "2026-01-01" },
     ]);
-    // la titulaire de « tank » absente jeudi (posé d'avance par elle)
-    await schreiben("bea", "2026-11-26", { status: "urlaub" });
+    // le titulaire de « fuhrpark » absent jeudi (posé d'avance par lui)
+    await schreiben("carl", "2026-11-26", { status: "urlaub" });
     rechteVorher = await q(RECHTE);
     zaehlerVorher = await zaehler();
   });
@@ -118,29 +125,56 @@ describe("Tagesbericht · C4 · tagesbericht_vorrat_ruhe", () => {
     expect(JSON.stringify(r)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-|Demo|urlaub|haupt/);
   });
 
-  it("③ AN : les familles dont la fonction est portée aujourd'hui par son titulaire (table validée)", async () => {
+  it("③ AN : les familles dont la fonction a un titulaire affecté aujourd'hui (table validée) ; jamais beleg_fehlt (R2)", async () => {
     await schalter(AN);
-    expect(await ruhe("bea")).toEqual(["beleg_fehlt", "fahrzeug_tuev_laeuft_ab"]);   // material : aucune titulaire → la cloche reste
-    await heute("2026-11-26");   // jeudi : la titulaire de « tank » est absente ; sans la clé de D, le remplaçant ne compte pas
-    expect(await ruhe("bea")).toEqual(["fahrzeug_tuev_laeuft_ab"]);
+    expect(await ruhe("bea")).toEqual(["fahrzeug_tuev_laeuft_ab"]);   // tank a sa titulaire, mais beleg_fehlt n'est pas une famille ; material : aucun titulaire
+    expect(await ruhe("bea")).not.toContain("beleg_fehlt");
+  });
+
+  it("③ k97p R1 : la présence n'entre pas — titulaire absent, remplaçant, clé de D : même verdict", async () => {
+    await schalter(AN);
+    const mercredi = await ruhe("bea");
+    await heute("2026-11-26");   // jeudi : le titulaire de « fuhrpark » est absent
+    expect(await ruhe("bea")).toEqual(mercredi);
     await schalter({ ...AN, "tagesbericht:vertretung": "an" });
-    expect(await ruhe("bea")).toEqual(["beleg_fehlt", "fahrzeug_tuev_laeuft_ab"]);
+    expect(await ruhe("bea")).toEqual(mercredi);
     await heute("2026-11-25");
     await schalter(AN);
   });
 
+  it("③ k97p N1 : samedi, dimanche, férié de RP → aucune cloche ne se tait", async () => {
+    await schalter(AN);
+    for (const d of ["2026-11-28", "2026-11-29", "2026-12-25", "2026-12-24"]) {
+      await heute(d);
+      expect(await ruhe("gf"), d).toEqual(d === "2026-12-24" ? ["fahrzeug_tuev_laeuft_ab"] : []);   // 24.12 (jeudi) : jour ouvré
+    }
+    await heute("2026-11-25");
+  });
+
+  it("③ titulaire inactif → rien ; affectation pas encore en vigueur → rien, puis oui", async () => {
+    await schalter(AN);
+    await q(`insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab) values
+      ($1, $2, 'material', 'haupt', '2026-01-01'), ($3, $4, 'material', 'haupt', '2026-11-27')`, [uid(31), K.ina.sub, uid(32), K.bea.sub]);   // banc seulement
+    expect(await ruhe("gf")).toEqual(["fahrzeug_tuev_laeuft_ab"]);
+    await heute("2026-11-27");
+    expect(await ruhe("gf")).toEqual(["fahrzeug_tuev_laeuft_ab", "material_rueckgabe_ueberfaellig"]);
+    await heute("2026-11-25");
+  });
+
   it("③ ligne de la GF : réaffectée → suit ; éteinte → la table ne s'applique plus ; fonction archivée → rien", async () => {
     await schalter(AN);
+    await stamm("gf", [{ art: "signal", typ: "fahrzeug_tuev_laeuft_ab", funktion_id: "tank", thema_id: null }]);
+    expect(await ruhe("gf")).toEqual(["fahrzeug_tuev_laeuft_ab"]);   // tank a sa titulaire
     await stamm("gf", [{ art: "signal", typ: "fahrzeug_tuev_laeuft_ab", funktion_id: "material", thema_id: null }]);
-    expect(await ruhe("gf")).toEqual(["beleg_fehlt"]);
+    expect(await ruhe("gf")).toEqual([]);   // material : pas de titulaire actif aujourd'hui
     await stamm("gf", [{ art: "signal", typ: "fahrzeug_tuev_laeuft_ab", funktion_id: "fuhrpark", thema_id: null, aktiv: false }]);
-    expect(await ruhe("gf")).toEqual(["beleg_fehlt"]);
+    expect(await ruhe("gf")).toEqual([]);
     await stamm("gf", [{ art: "signal", typ: "fahrzeug_tuev_laeuft_ab", funktion_id: "fuhrpark", thema_id: null }]);
-    expect(await ruhe("gf")).toEqual(["beleg_fehlt", "fahrzeug_tuev_laeuft_ab"]);
-    await stamm("gf", [{ art: "signal", typ: "schicht_problem", funktion_id: "tank", thema_id: null }]);   // hors liste fermée
-    expect(await ruhe("gf")).toEqual(["beleg_fehlt", "fahrzeug_tuev_laeuft_ab"]);
+    expect(await ruhe("gf")).toEqual(["fahrzeug_tuev_laeuft_ab"]);
+    for (const typ of ["schicht_problem", "beleg_fehlt"]) await stamm("gf", [{ art: "signal", typ, funktion_id: "tank", thema_id: null }]);   // hors liste fermée
+    expect(await ruhe("gf")).toEqual(["fahrzeug_tuev_laeuft_ab"]);
     await stamm("gf", [{ art: "funktion", id: "fuhrpark", name: "Fuhrpark", position: 2, archiviert: true }]);
-    expect(await ruhe("gf")).toEqual(["beleg_fehlt"]);
+    expect(await ruhe("gf")).toEqual([]);
     await stamm("gf", [{ art: "funktion", id: "fuhrpark", name: "Fuhrpark", position: 2, archiviert: false }]);
   });
 
@@ -155,7 +189,7 @@ describe("Tagesbericht · C4 · tagesbericht_vorrat_ruhe", () => {
     expect((await eins("select public.tagesbericht_vorrat_ruhe_familien() f")).f).toEqual([...RUHE_FAMILIEN]);
     for (const f of FUNK) {
       const p = await eins(`select prosecdef d, proconfig c from pg_proc where oid = 'public.${f}'::regprocedure`);
-      if (f !== "tagesbericht_vorrat_ruhe_familien()") expect(p.d, f).toBe(true);
+      expect(p.d, f).toBe(true);   // k97p N2 : les trois
       expect(String(p.c), f).toContain("search_path=");
     }
     const darf = async (rolle, f) => (await eins(`select has_function_privilege($1, 'public.${f}', 'execute') x`, [rolle])).x;
@@ -176,8 +210,9 @@ describe("Tagesbericht · C4 · tagesbericht_vorrat_ruhe", () => {
     expect(await da("tagesbericht_traeger_am(text,date)")).toBe(true);
     expect(await q("select count(*)::int n from pg_tables where schemaname = 'public'")).toEqual(tabellen);
     expect(await q(RECHTE)).toEqual(rechteVorher);
+    expect(await q(SCHEMA)).toEqual(schemaVorher);   // cmp : le retour rend le schéma d'avant l'aller, octet pour octet
     await spielen(db, MIG);
     await schalter(AN);
-    expect(await ruhe("gf")).toEqual(["beleg_fehlt", "fahrzeug_tuev_laeuft_ab"]);
+    expect(await ruhe("gf")).toEqual(["fahrzeug_tuev_laeuft_ab"]);
   });
 });

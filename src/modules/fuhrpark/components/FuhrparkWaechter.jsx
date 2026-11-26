@@ -63,7 +63,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
         //  l etat (etage franchi, ou perime).
         // ============================================================
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
-        const empfaenger = ruheEmpfaenger(fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen }), ruhe);   /* C4 : la Leitung se tait quand le titulaire actif de la fonction a le TÜV dans sa réserve ; le Fuhrpark et le Fahrer jamais */   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
+        const empfaenger = ruheEmpfaenger(fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen }), ruhe, { stufe, abgelaufen });   /* C4 : la Leitung se tait au palier de 30 jours seulement (k97p R3), quand la fonction a un titulaire ; le Fuhrpark et le Fahrer jamais */   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
         for (const an of empfaenger) soll.push(`${key}:${an}`);
         sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;

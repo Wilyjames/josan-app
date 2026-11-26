@@ -1,12 +1,14 @@
 // ============================================================
 //  TAGESBERICHT · C4 — MOINS DE CLOCHES (26.11.2026, clé tagesbericht:vorrat_ruhe ; concept v7 §4 « C », T2 §2.4).
-//  (a) Quand un fait est dans la réserve d'un TITULAIRE ACTIF aujourd'hui (le serveur le dit :
-//      tagesbericht_vorrat_ruhe(), 20261126110000 — des codes de règle, aucune personne), la cloche AU GESTIONNAIRE du
+//  (a) Quand la fonction d'un fait a un TITULAIRE affecté un jour ouvré (le serveur le dit : tagesbericht_vorrat_ruhe(),
+//      20261126110000 — des codes de règle, aucune personne, aucune présence : k97p R1), la cloche AU GESTIONNAIRE du
 //      même fait se tait (elle sort du soll : la sentinelle la retire). Les cloches aux Mitarbeiter ne changent JAMAIS.
 //      Familles (liste fermée, jumelle de tagesbericht_vorrat_ruhe_familien()) :
-//        · beleg_fehlt                     ↔ `ks-beleg-mahnung:<beleg>:14:kf` → dispo:kraftstoff (KraftstoffWaechter)
 //        · material_rueckgabe_ueberfaellig ↔ `material-rg-faellig:…:dispo`    → dispo:material   (MaterialWaechter)
-//        · fahrzeug_tuev_laeuft_ab         ↔ `fz-tuev:…:dispo:chefin`         → la Leitung       (FuhrparkWaechter)
+//        · fahrzeug_tuev_laeuft_ab         ↔ `fz-tuev:…:dispo:chefin`         → la Leitung       (FuhrparkWaechter),
+//          SEULEMENT au palier de 30 jours (k97p R3 : celui que la règle de la file couvre) ; à 60 jours, à 7 jours et
+//          une fois expiré, la Leitung est toujours prévenue.
+//      k97p R2 : beleg_fehlt (Tankbeleg 14 j → dispo:kraftstoff) ne se tait PAS : son fait est un compte d'ensemble.
 //  (b) La TodoEcke (« Meine Aufgaben ») ne propose plus les 5 familles de Vorschläge qui doublent la file :
 //      auto:ln (ln_fehlt), auto:beleg (beleg_fehlt), auto:dok (nachweis_laeuft_ab / ma_nicht_planbar),
 //      auto:anfrage (kraftstoff_offen), auto:unbest (schicht_unbestaetigt). Rechnung et Kosten restent.
@@ -14,11 +16,12 @@
 //  telle quelle (même objet) → sentinelles et TodoEcke d'hier, au bit près.
 //  Limite : une famille dont le SERVEUR mène les cloches (waechterUhr, serverFuehrt) n'est pas touchée ici.
 // ============================================================
-import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
 import { tagesberichtVorratRuheAn } from "./schalter.js";
 
-export const RUHE_FAMILIEN = Object.freeze(["beleg_fehlt", "material_rueckgabe_ueberfaellig", "fahrzeug_tuev_laeuft_ab"]);
+export const RUHE_FAMILIEN = Object.freeze(["material_rueckgabe_ueberfaellig", "fahrzeug_tuev_laeuft_ab"]);
+/** k97p R3 : le seul palier TÜV où la Leitung se tait (la règle fahrzeug_tuev_laeuft_ab couvre ≤ 30 jours). */
+export const RUHE_TUEV_STUFE = 30;
 export const RUHE_LEER = Object.freeze([]);
 /** Les préfixes des Vorschläge qui doublent la file (T2 §1.3 B, §2.3-4). */
 export const VORSCHLAG_DOPPEL = Object.freeze(["auto:ln:", "auto:beleg:", "auto:dok:", "auto:anfrage:", "auto:unbest"]);
@@ -26,7 +29,6 @@ export const VORSCHLAG_DOPPEL = Object.freeze(["auto:ln:", "auto:beleg:", "auto:
 /** La famille (code de règle) d'une cloche AU GESTIONNAIRE, ou null (cloche à une personne, ou hors liste). */
 export function ruheFamilie(id, an) {
   const i = String(id || ""), a = String(an || "");
-  if (a === "dispo:kraftstoff" && /^ks-beleg-mahnung:.+:kf$/.test(i)) return "beleg_fehlt";
   if (a === "dispo:material" && i.startsWith("material-rg-faellig:") && i.endsWith(":dispo")) return "material_rueckgabe_ueberfaellig";
   if (a === "dispo:chefin" && i.startsWith("fz-tuev:")) return "fahrzeug_tuev_laeuft_ab";
   return null;
@@ -38,19 +40,11 @@ export function ruheMeldungen(meldungen, ruhe = RUHE_LEER) {
   if (!Array.isArray(ruhe) || !ruhe.length || !Array.isArray(meldungen)) return meldungen;
   return meldungen.filter((m) => !(m && still(ruhe, m.id, m.an)));
 }
-/** (a) Le soll (ids), moins les mêmes : la sentinelle retire ce qui s'est tu. `an` se lit dans l'id (« …:dispo:chefin »)
- *  ou par la table des familles (kf → dispo:kraftstoff, :dispo → dispo:material). ruhe vide → la MÊME liste. */
-export function ruheSoll(soll, ruhe = RUHE_LEER) {
-  if (!Array.isArray(ruhe) || !ruhe.length || !Array.isArray(soll)) return soll;
-  return soll.filter((id) => {
-    const i = String(id || "");
-    const an = i.endsWith(":kf") ? "dispo:kraftstoff" : i.endsWith(":dispo") ? "dispo:material" : i.endsWith(":dispo:chefin") ? "dispo:chefin" : "";
-    return !still(ruhe, i, an);
-  });
-}
-/** (a) Les destinataires d'une cloche TÜV, moins la Leitung quand la famille est au repos. ruhe vide → la MÊME liste. */
-export function ruheEmpfaenger(empfaenger, ruhe = RUHE_LEER) {
+/** (a) Les destinataires d'une cloche TÜV, moins la Leitung quand la famille est au repos ET que la cloche est au palier
+ *  de 30 jours (jamais à 60 ni à 7, jamais expiré : k97p R3). ruhe vide, autre palier → la MÊME liste. */
+export function ruheEmpfaenger(empfaenger, ruhe = RUHE_LEER, { stufe = null, abgelaufen = false } = {}) {
   if (!Array.isArray(ruhe) || !ruhe.includes("fahrzeug_tuev_laeuft_ab") || !Array.isArray(empfaenger)) return empfaenger;
+  if (abgelaufen || stufe !== RUHE_TUEV_STUFE) return empfaenger;
   return empfaenger.filter((an) => an !== "dispo:chefin");
 }
 /** (b) Les Vorschläge de la TodoEcke, moins les 5 familles qui doublent la file — clé C4 seulement. AUS → la MÊME liste. */
@@ -68,11 +62,23 @@ async function ruheLesen() {
   if (error) throw new Error(error.message || "Ruhe nicht lesbar");
   return Array.isArray(data) ? Object.freeze(data.filter((x) => RUHE_FAMILIEN.includes(x))) : RUHE_LEER;
 }
-/** (a) Les familles au repos maintenant. Clé AUS, pas encore lu ou refus : RUHE_LEER (aucune cloche ne se tait). */
+const gleich = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+/** (a) Les familles au repos maintenant. Clé AUS, pas encore lu ou refus : RUHE_LEER (aucune cloche ne se tait).
+ *  Sans react-query (les sentinelles se montent aussi hors d'un QueryClientProvider : banc k4 glocken-waechter-nur-hinfaellig) :
+ *  useState + useEffect seulement ; lecture au montage puis toutes les 15 minutes ; même contenu → MÊME tableau. */
 export function useVorratRuhe() {
   const an = tagesberichtVorratRuheAn();
-  const q = useQuery({ queryKey: ["tagesbericht", "vorrat_ruhe"], queryFn: ruheLesen, enabled: an, retry: false, staleTime: 5 * 60000, refetchInterval: an ? 15 * 60000 : false });
-  return an && q.isSuccess && Array.isArray(q.data) && q.data.length ? q.data : RUHE_LEER;
+  const [stand, setStand] = useState(RUHE_LEER);
+  useEffect(() => {
+    if (!an) return undefined;
+    let lebt = true;
+    const setzen = (r) => { if (lebt) setStand((alt) => (r.length ? (gleich(alt, r) ? alt : r) : RUHE_LEER)); };
+    const holen = () => ruheLesen().then(setzen, () => setzen(RUHE_LEER));
+    holen();
+    const t = setInterval(holen, 15 * 60000);
+    return () => { lebt = false; clearInterval(t); };
+  }, [an]);
+  return an ? stand : RUHE_LEER;
 }
 
 /** FuhrparkWaechter : la liste des véhicules est une dépendance de son effet (ligne épinglée par ba05-tagestakt) ;
