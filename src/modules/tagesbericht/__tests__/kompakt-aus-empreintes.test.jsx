@@ -149,13 +149,14 @@ const EMPREINTE = {
   // Intégration M9 : cette carte allume tagesbericht:design, que Schrift (7065fe24a1) et design-rest (400b405cc5) changent
   // à dessein ; empreintes REMESURÉES par ce banc sur la même intégration SANS kompakt (c77f684d60 + Schrift + D5 + schnell
   // + design-rest, arbre local), égales à l’octet sur la tête d’intégration.
+  // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet.
   "saisie an": {
-    "mein tag": "986d1f4c245f3dea509da04e613e0b2ac03134657f49283ae33e4229e1f5d134",
-    "mein kw": "e600058d1978d7dc3620e8223aaeb6ee8e43adb4f9cfb30d130c66632960dfb4",
-    "mein monat": "e09e421632e12ff21eadeaccf669bc22d6c02c67703d0973511d925320c60582",
-    "mein gestern": "a8045cca4caef1da347a6b174b408c165dec87cc7502a603a7dafe67e0230aae",
+    "mein tag": "c09647373cbf72faf429b267dfefc033429cea8e3085350dcabcf975ab279168",
+    "mein kw": "a3f26cc272e1b45e16dbc2ef85f1558f4cecc68a44cbd0b449b5e33f26e455d2",
+    "mein monat": "8d581123834ac9b9e55327f0583bd0adc72f3e741d0cab12943fe2dc8ec1d629",
+    "mein gestern": "87c641b30bc36b6f0006a46eaaea4390e58d9f248fcdc7c2f253f2dc5ac0dac8",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "3401f46d0690138173cd7bfafbc7c73bd3d17d5c13d403b1d40a2609612077a7",
+    "mein band": "ddda3ece14bb6a94f9e45165ff2268703f9af3085dd5af3e0a454eb4885e050f",
     "team cockpit": "dbb5f4eb9907c4a2eb6dac54a1acfe6fc6a5dfa2b8e7465992875a35f39559e5",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
@@ -166,13 +167,14 @@ const EMPREINTE = {
   // Intégration M9 : cette carte allume tagesbericht:design, que Schrift (7065fe24a1) et design-rest (400b405cc5) changent
   // à dessein ; empreintes REMESURÉES par ce banc sur la même intégration SANS kompakt (c77f684d60 + Schrift + D5 + schnell
   // + design-rest, arbre local), égales à l’octet sur la tête d’intégration.
+  // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet.
   "saisie an, kompakt aus": {
-    "mein tag": "986d1f4c245f3dea509da04e613e0b2ac03134657f49283ae33e4229e1f5d134",
-    "mein kw": "e600058d1978d7dc3620e8223aaeb6ee8e43adb4f9cfb30d130c66632960dfb4",
-    "mein monat": "e09e421632e12ff21eadeaccf669bc22d6c02c67703d0973511d925320c60582",
-    "mein gestern": "a8045cca4caef1da347a6b174b408c165dec87cc7502a603a7dafe67e0230aae",
+    "mein tag": "c09647373cbf72faf429b267dfefc033429cea8e3085350dcabcf975ab279168",
+    "mein kw": "a3f26cc272e1b45e16dbc2ef85f1558f4cecc68a44cbd0b449b5e33f26e455d2",
+    "mein monat": "8d581123834ac9b9e55327f0583bd0adc72f3e741d0cab12943fe2dc8ec1d629",
+    "mein gestern": "87c641b30bc36b6f0006a46eaaea4390e58d9f248fcdc7c2f253f2dc5ac0dac8",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "3401f46d0690138173cd7bfafbc7c73bd3d17d5c13d403b1d40a2609612077a7",
+    "mein band": "ddda3ece14bb6a94f9e45165ff2268703f9af3085dd5af3e0a454eb4885e050f",
     "team cockpit": "dbb5f4eb9907c4a2eb6dac54a1acfe6fc6a5dfa2b8e7465992875a35f39559e5",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",

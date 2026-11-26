@@ -19,8 +19,11 @@
 //     de l'un OU de l'autre rend la carte due ; « Verstanden » reçoit et stocke le couple ; texte incomplet → 22023 ;
 //     330000 pose la version 1 ; la DERNIÈRE migration qui définit tagesbericht_hinweis_textfassung() pose
 //     HINWEIS_TEXT_FASSUNG de konstanten.js
-//   ⑧ter Textfassung 2 (20261125400000) jouée sur 330000 : garde (P0001 sans 330000), la fonction = HINWEIS_TEXT_FASSUNG,
+//   ⑧ter Textfassung 2 (20261125400000) jouée sur 330000 : garde (P0001 sans 330000), la fonction = 2,
 //     même forme et mêmes droits ; la carte revient, (fassung, 1) → 22023, (fassung, 2) confirme ; inverse → 1 ; rejouable
+//   ⑧quater Textfassung 3 (20261126210000) jouée sur 400000 : garde (P0001 sous la version 1), la fonction =
+//     HINWEIS_TEXT_FASSUNG = 3, la forme de 400000 à l'octet hors `select`, mêmes droits ; la carte revient chez qui a
+//     confirmé (fassung, 2), (fassung, 2) → 22023, (fassung, 3) confirme ; inverse = 400000 ① à l'octet → 2 ; rejouable
 //   ⑨ korrekturen : l'ancienne valeur gardée, un rôle, jamais un uuid ; lire ne les rend pas
 //   ⑩ event_log / app_state intacts ; table RLS, 0 policy, aucun droit client, classe betrieb ; EXECUTE ;
 //     role_permissions intact ; texte de la migration (aucun DELETE, aucun 40001, aucun lien paie)
@@ -41,6 +44,9 @@ const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125330000
 // Textfassung 2 : jouée au ⑧ter seulement (le monde ne la porte pas : sa garde exige 330000)
 const MIG_TEXT2 = "20261125400000_tagesbericht_hinweis_textfassung_2.sql";
 const INVERSE_TEXT2 = path.join(process.cwd(), "supabase", "rollback", "20261125400000_tagesbericht_hinweis_textfassung_2_inverse.sql");
+// Textfassung 3 (Art. 13 v3, M9) : jouée au ⑧quater seulement (sa garde exige la Textfassung 2)
+const MIG_TEXT3 = "20261126210000_tagesbericht_hinweis_textfassung3.sql";
+const INVERSE_TEXT3 = path.join(process.cwd(), "supabase", "rollback", "20261126210000_tagesbericht_hinweis_textfassung3_inverse.sql");
 /** Le corps de tagesbericht_hinweis_textfassung() tel que le pose la DERNIÈRE migration qui le définit. Tolérant au
  *  formatage (verdict k97p, NIT4) : repéré par le NOM de la fonction, espaces, casse et retours à la ligne libres ;
  *  l'en-tête jusqu'à « as $$ » ne contient aucun « $ » (on ne déborde jamais sur une autre fonction). */
@@ -122,7 +128,8 @@ const zaehler = async () => ({
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
   expect(migrationsListe()).toContain(MIG_TEXT2);
-  db = await weltAufbauen({ ohne: [MIG, MIG_TEXT2] });
+  expect(migrationsListe()).toContain(MIG_TEXT3);
+  db = await weltAufbauen({ ohne: [MIG, MIG_TEXT2, MIG_TEXT3] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
@@ -351,10 +358,11 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
 
   it("⑧bis r2 · Fassung effective = (fassung en base, version du texte) : l'une OU l'autre monte → la carte revient ; « Verstanden » stocke le couple", async () => {
     // la version du texte du serveur = celle du code (konstanten.js) : la DERNIÈRE migration qui définit la fonction
-    // la pose telle quelle (Textfassung 2 : 20261125400000, ⑧ter) ; 330000, jouée seule ici, pose la version 1
+    // la pose telle quelle (Textfassung 2 : 20261125400000, ⑧ter ; Textfassung 3 : 20261126210000, ⑧quater) ; 330000,
+    // jouée seule ici, pose la version 1
     expect(KONST.HINWEIS_TEXT_FASSUNG, "HINWEIS_TEXT_FASSUNG exportée").toEqual(expect.any(Number));
     expect(textFassungDerLetztenMigration(), "la dernière migration de la fonction = la constante du code")
-      .toEqual({ letzte: MIG_TEXT2, wert: KONST.HINWEIS_TEXT_FASSUNG });
+      .toEqual({ letzte: MIG_TEXT3, wert: KONST.HINWEIS_TEXT_FASSUNG });
     expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t, "330000 seule : version 1").toBe(1);
     expect(textFassungWerte(MIG_TEXT), "330000 pose la version 1").toEqual([1]);
     // NIT4 : le repérage ne dépend pas du formatage
@@ -413,7 +421,8 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect(await bestaetigen("bea", 4, 1)).toMatchObject({ fassung: 4, text: 1 });
   });
 
-  it("⑧ter Textfassung 2 (20261125400000) : garde, fonction = HINWEIS_TEXT_FASSUNG, mêmes droits ; la carte revient ; inverse → 1 ; rejouable", async () => {
+  it("⑧ter Textfassung 2 (20261125400000) : garde, fonction = 2, mêmes droits ; la carte revient ; inverse → 1 ; rejouable", async () => {
+    const TEXTFASSUNG_2 = 2;   // Art. 13 v3 (M9) : la constante du code est passée à 3 (⑧quater) ; 400000 pose 2
     // ⓪ la garde : sans tagesbericht_hinweis_textfassung() (330000 absente) → P0001, rien posé
     await db.exec("begin");
     try {
@@ -432,7 +441,7 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect(await hinweisLesen("bea")).toMatchObject({ aktuell: 4, text_aktuell: 1, fassung: 4, text: 1 });
     await spielen(db, MIG_TEXT2);
     await spielen(db, MIG_TEXT2);   // rejouable
-    expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t).toBe(KONST.HINWEIS_TEXT_FASSUNG);
+    expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t).toBe(TEXTFASSUNG_2);
     const nach = await fassungTeile();
     expect({ ...nach, prosrc: null }, "même forme que 330000 : sql, immutable, SECURITY DEFINER, search_path ''").toEqual({ ...vorher, prosrc: null });
     expect(nach.prosecdef).toBe(true);
@@ -442,11 +451,11 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect((await eins("select count(*)::int n from information_schema.routine_privileges where routine_name = 'tagesbericht_hinweis_textfassung' and grantee = 'PUBLIC'")).n, "aucun grant à public").toBe(0);
     // la carte revient ; l'ancien texte ne se confirme plus ; le couple neuf, oui
     let h = await hinweisLesen("bea");
-    expect(h).toMatchObject({ aktuell: 4, text_aktuell: KONST.HINWEIS_TEXT_FASSUNG, fassung: 4, text: 1 });
+    expect(h).toMatchObject({ aktuell: 4, text_aktuell: TEXTFASSUNG_2, fassung: 4, text: 1 });
     const e = await fehlerVon(bestaetigen("bea", 4, 1));
     expect(e && e.code, "(4, 1) : l'ancien texte").toBe("22023");
-    h = await bestaetigen("bea", 4, KONST.HINWEIS_TEXT_FASSUNG);
-    expect(h).toMatchObject({ aktuell: 4, text_aktuell: KONST.HINWEIS_TEXT_FASSUNG, fassung: 4, text: KONST.HINWEIS_TEXT_FASSUNG });
+    h = await bestaetigen("bea", 4, TEXTFASSUNG_2);
+    expect(h).toMatchObject({ aktuell: 4, text_aktuell: TEXTFASSUNG_2, fassung: 4, text: TEXTFASSUNG_2 });
     // le texte : aucune donnée, aucun droit client, aucun lien paie
     const nu = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG_TEXT2), "utf8").replace(/--[^\n]*/g, "");
     expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b|\binsert\b|\bupdate\b/i);
@@ -468,6 +477,57 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     for (const [rolle, x] of [["anon", false], ["authenticated", false], ["service_role", true]]) expect(await exec(rolle), rolle).toBe(x);
     expect((await hinweisLesen("bea")).text_aktuell).toBe(1);
     // l'état que la suite attend : bea a confirmé (4, 1)
+    expect(await bestaetigen("bea", 4, 1)).toMatchObject({ fassung: 4, text: 1 });
+  });
+
+  it("⑧quater Textfassung 3 (20261126210000) : garde, fonction = HINWEIS_TEXT_FASSUNG = 3, forme de 400000, mêmes droits ; la carte revient ; inverse → 2 ; rejouable", async () => {
+    const lies = (f) => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", f), "utf8");
+    expect(KONST.HINWEIS_TEXT_FASSUNG).toBe(3);
+    // ⓪ la garde : la version 1 seule (400000 absente) → P0001, rien posé
+    expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t).toBe(1);
+    const e0 = await fehlerVon(db.exec(ohneSupabaseExtension(lies(MIG_TEXT3))));
+    expect(e0 && e0.code, "garde 400000").toBe("P0001");
+    expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t, "rien posé").toBe(1);
+    const fassungTeile = async () => eins("select p.prosrc, p.prosecdef, p.proconfig, p.provolatile, l.lanname, "
+      + "obj_description(p.oid, 'pg_proc') kommentar from pg_proc p "
+      + "join pg_language l on l.oid = p.prolang where p.oid = 'public.tagesbericht_hinweis_textfassung()'::regprocedure");
+    // la prod d'aujourd'hui : la Textfassung 2 posée, bea a confirmé (4, 2)
+    await schalter(BEIDE);
+    await spielen(db, MIG_TEXT2);
+    expect(await bestaetigen("bea", 4, 2)).toMatchObject({ fassung: 4, text: 2 });
+    const vorher = await fassungTeile();
+    await spielen(db, MIG_TEXT3);
+    await spielen(db, MIG_TEXT3);   // rejouable
+    expect((await eins("select public.tagesbericht_hinweis_textfassung() t")).t).toBe(KONST.HINWEIS_TEXT_FASSUNG);
+    const nach = await fassungTeile();
+    expect({ ...nach, prosrc: null }, "la forme de 400000 : sql, immutable, SECURITY DEFINER, search_path '', même commentaire").toEqual({ ...vorher, prosrc: null });
+    const exec = async (rolle) => (await eins("select has_function_privilege($1, 'public.tagesbericht_hinweis_textfassung()', 'execute') x", [rolle])).x;
+    for (const [rolle, x] of [["anon", false], ["authenticated", false], ["service_role", true]]) expect(await exec(rolle), rolle).toBe(x);
+    expect((await eins("select count(*)::int n from information_schema.routine_privileges where routine_name = 'tagesbericht_hinweis_textfassung' and grantee = 'PUBLIC'")).n, "aucun grant à public").toBe(0);
+    // la carte revient chez qui a confirmé la version 2 ; (4, 2) ne se confirme plus ; (4, 3), oui
+    let h = await hinweisLesen("bea");
+    expect(h).toMatchObject({ aktuell: 4, text_aktuell: 3, fassung: 4, text: 2 });
+    const e = await fehlerVon(bestaetigen("bea", 4, 2));
+    expect(e && e.code, "(4, 2) : l'ancien texte").toBe("22023");
+    h = await bestaetigen("bea", 4, 3);
+    expect(h).toMatchObject({ aktuell: 4, text_aktuell: 3, fassung: 4, text: 3 });
+    // le texte : aucune donnée, aucun droit client, aucun lien paie
+    const nu = lies(MIG_TEXT3).replace(/--[^\n]*/g, "");
+    expect(nu).not.toMatch(/\bdelete\b|\btruncate\b|\bdrop\b|\binsert\b|\bupdate\b/i);
+    expect(nu).not.toMatch(/\bgrant\b[^;]*\bto\b[^;]*\b(anon|authenticated|public)\b/i);
+    expect(nu).not.toMatch(/role_permissions|rechte_katalog|event_log|app_state/i);
+    expect(nu).not.toMatch(/\b(lohn|urlaub_|abwesenheit|zeitbefund|stundenzettel)\w*/i);
+    // l'inverse : la définition de 400000 ① à l'octet, se rejoue
+    const INV3 = fs.readFileSync(INVERSE_TEXT3, "utf8");
+    const re = /create or replace function public\.tagesbericht_hinweis_textfassung\(\)[\s\S]*?\ngrant[^\n]*\n/;
+    expect(re.exec(INV3)?.[0]).toBe(re.exec(lies(MIG_TEXT2))[0]);
+    expect(INV3.split("\n").filter((z) => z.startsWith("--")).join("\n")).toMatch(/la carte ne revient PAS/);
+    await db.exec(ohneSupabaseExtension(INV3));
+    await db.exec(ohneSupabaseExtension(INV3));
+    expect(await fassungTeile(), "retour : 400000 à l'octet").toEqual(vorher);
+    expect((await hinweisLesen("bea")).text_aktuell).toBe(2);
+    // l'état que la suite attend : la version 1 (330000), bea a confirmé (4, 1)
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE_TEXT2, "utf8")));
     expect(await bestaetigen("bea", 4, 1)).toMatchObject({ fassung: 4, text: 1 });
   });
 

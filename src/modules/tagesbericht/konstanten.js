@@ -95,8 +95,11 @@ export const HINWEIS_FASSUNG = 1;
  *  et les rappels du Ablauf partent avec lui, la fin = sa dernière Bearbeitung (NIT2, comme le SQL), les avis gardent
  *  leur règle (6 mois, au plus 8 ; décision M8 : hors de l'autorisation « Verlauf 3 ans »), et ce qui peut rester (le
  *  rappel groupé : ce qu'il nomme (NIT10) ; 8 mois au plus dans la table, sans délai s'il est tombé dans le journal KV,
- *  verdict k97p de P2B R1) — Textfassung RESTE 2, même raison. */
-export const HINWEIS_TEXT_FASSUNG = 2;
+ *  verdict k97p de P2B R1) — Textfassung RESTE 2, même raison. Textfassung 3 (20261126210000, validée par la
+ *  propriétaire le 26.11, docs/tagesbericht/ART13-TEXTFASSUNG-3.md) : « Wozu », « Wiederkehrende Aufgaben » et « Ziele »
+ *  disent l'Aufgabe compacte (tagesbericht:kompakt) « je nach Einstellung » et le Geplant du jour — valable clé AN ET
+ *  AUS, donc aucune bascule par clé. */
+export const HINWEIS_TEXT_FASSUNG = 3;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
 /** Le texte (Art. 13 DSGVO), en TEXTE NU — jamais de HTML : un paragraphe par bloc séparé d'une ligne vide, chacun
@@ -107,7 +110,8 @@ export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
  *  fiche : le texte d'hier ne les nommait pas). */
 export const HINWEIS_TEXT = [
   "Verantwortlich: [Unternehmen, Anschrift, Kontakt — von der Geschäftsführung einzutragen].",
-  "Wozu: Der Tagesbericht dokumentiert deine Büroarbeit je Funktion und Aufgabe (Erledigt, Geplant, Zielbezug & Hindernisse), "
+  "Wozu: Der Tagesbericht dokumentiert deine Büroarbeit je Funktion und Aufgabe (Erledigt; je nach Einstellung auch "
+    + "Geplant, Zielbezug & Hindernisse je Aufgabe), was du für den Tag geplant hast („Geplant“ für den ganzen Tag), "
     + "deinen Tagesstatus und deine Uhrzeiten. Er dient der Abstimmung im Büro, der Planung und der Vertretung. "
     + "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Arbeitsverhältnisses); für den Status „Krank“ "
     + "Art. 9 Abs. 2 lit. b DSGVO [Rechtsgrundlagen von der Geschäftsführung prüfen lassen]. "
@@ -128,8 +132,9 @@ export const HINWEIS_TEXT = [
     + "Bestätigung übernommen. Status und Uhrzeiten setzt die KI nie, Lohndaten werden nie übermittelt. Es gibt keine "
     + "automatisierte Entscheidung über dich (Art. 22 DSGVO).",
   "Wiederkehrende Aufgaben: Sobald diese Funktion eingeschaltet ist, sucht die App in den Texten „Erledigt“ und "
-    + "„Geplant“ der letzten 28 Tage nach Texten, die in einer Funktion an mindestens drei verschiedenen Tagen "
-    + "vorkommen, und schlägt sie der Geschäftsführung als feste Aufgabe dieser Funktion vor. Ausgewertet wird nur je "
+    + "„Geplant“ einer Aufgabe der letzten 28 Tage nach Texten, die in einer Funktion an mindestens drei verschiedenen "
+    + "Tagen vorkommen, und schlägt sie der Geschäftsführung als feste Aufgabe dieser Funktion vor. Das „Geplant“ für "
+    + "den ganzen Tag gehört zu keiner Funktion und wird dafür nicht ausgewertet. Ausgewertet wird nur je "
     + "Funktion, nie je Person: Ein Vorschlag nennt keine Person und keinen Verfasser; stammt ein Text von weniger als "
     + "zwei Personen, zeigt er weder Tage noch Anzahl. Texte mit Beträgen oder Namen werden nie vorgeschlagen. Die "
     + "Vorschläge sehen nur die Geschäftsführung und die Administration; sie übernehmen einen Vorschlag als Aufgabe "
@@ -141,8 +146,9 @@ export const HINWEIS_TEXT = [
     + "Kalenderquartal ein Funktionsziel; Messpunkte tragen sie oder wer die Funktion innehat ein. Ein Entwicklungsziel "
     + "wird mit dir vereinbart und von der Geschäftsführung oder der Administration festgehalten; es hat kein Ergebnis "
     + "und keine Kennzahl, seinen Stand führst nur du, und lesen können es nur du, die Geschäftsführung und die "
-    + "Administration. Zu einer Aufgabe deines Tages kannst du einen Bezug zu einem Ziel und ein Hindernis mit einer "
-    + "Art aus einer festen Liste angeben; beides gehört zu deinem Bericht. Die Geschäftsführung und die Administration "
+    + "Administration. Je nach Einstellung kannst du zu einer Aufgabe deines Tages einen Bezug zu einem Ziel und ein "
+    + "Hindernis mit einer Art aus einer festen Liste angeben; schon gemachte Angaben bleiben sichtbar und gehören zu "
+    + "deinem Bericht, auch wenn sie nicht mehr angeboten werden. Die Geschäftsführung und die Administration "
     + "sehen Zählungen nur je Funktion und je ganzem Quartal, nie je Person; schreiben in einer Funktion weniger als "
     + "zwei Personen, erscheint keine eigene Zahl, und Auszüge aus Hindernissen werden ohne Namen gezeigt. Es gibt keine "
     + "Skala, keine Note, keine Rangfolge, keinen Vergleich zwischen Personen und keinen Bezug zur Vergütung. "

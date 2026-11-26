@@ -108,7 +108,7 @@ async function gardeProbe(vorbereiten) {
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG, "20261126200000_tagesbericht_konten_namen.sql"] });   // intégration M9 : 200000 vient après dans l’ordre de pose
+  db = await weltAufbauen({ ohne: [MIG, "20261126200000_tagesbericht_konten_namen.sql", "20261126210000_tagesbericht_hinweis_textfassung3.sql"] });   // intégration M9 : 200000 vient après dans l’ordre de pose
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     if (!k.ohneProfil) await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
