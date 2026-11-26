@@ -1,60 +1,59 @@
 # RENDU M9 · intégration (m9/tb-integration, base c77f684d60)
 
-Tête : voir le message RENDU. L'ordre est celui de M8 (15:54Z), c2c4 À LA FIN (16:12Z) : c2c4 n'y est pas encore. Une fusion par commit, en `--no-ff`, sans rebase.
-`git diff --stat c77f684d60` avant ce rendu : 102 fichiers, +8149 −142.
-## Fusions (first-parent)
-- 5a87994c06 : schrift 7065fe24a1 (FINALE, apporte jeton 08e40a60a5), sans conflit.
-- 53780c8b65 : kompakt b2da050f00 (FINALE, 100000), sans conflit.
-- d2b1b062aa : d5 bf3da9503d (FINALE, 120000).
-- ae7e8089c9 · 060cb655f2 : cherry-pick -x de schnell 741b1f11c0 et 796c2ec10c, sans conflit.
-- 31adb92c9f · 2c8d2cf57e · 1b070beab7 : design-rest 400b405cc5, 0d72ace3bd, puis 26756724e8 (R1 k97p n° 13 : choix ouverts gardés ; startAus prend mitTag kompakt ET mitOffen, et le Geplant du jour est un choix ouvert lui aussi) (200000).
-- 31d8f89af4 : couture des bancs.
-- App.jsx : la seule ligne 6127 (jeton) ; le patch C2 n'est pas appliqué. enteteModell, AuthGate, roles, styles.js intacts. Paie : rien.
+Tête : voir le message RENDU. Ordre de M8 : schrift, kompakt, d5, schnell, design-rest, puis jeton R1–R4, Art. 13 v3, c2c4. Une fusion par commit, en `--no-ff`, sans rebase.
+`git diff --stat c77f684d60` avant ce rendu : 139 fichiers, +10511 −196. App.jsx : la seule ligne 6127 (jeton) ; le patch C2 n'est pas appliqué. Paie : rien.
+
+## Fusions et commits (first-parent)
+- 5a87994c06 schrift 7065fe24a1 (apporte jeton 08e40a60a5) · 53780c8b65 kompakt b2da050f00 (100000) : sans conflit.
+- d2b1b062aa d5 bf3da9503d (120000) · ae7e8089c9 060cb655f2 schnell (cherry-pick -x).
+- 31adb92c9f 2c8d2cf57e 1b070beab7 design-rest (400b405cc5, 0d72ace3bd, 26756724e8 : R1 n° 13) (200000) · 31d8f89af4 couture des bancs.
+- Couture jeton k97p :
+  - c617b3b6d7 R1 : B4-3 sous la clé dialog (b4Termine.js) ;
+  - b727da23fb R2 : `typ` dans mitteilungZeile ;
+  - 3dc0a38446 R3 : banc b4-jeton ;
+  - 37c92de777 R4 : ETAT-CIBLE vorschlag « an ».
+- f3803cfe74 Art. 13 v3 (210000) · 3e9b39102f c2c4 977ab621b3 (110000) · e3d2f4a885 couture c2c4.
+
 ## Conflits, les deux côtés gardés
-- **Listes PGlite** (17 fichiers) : union des migrations.
-- **ETAT-CIBLE** : objets kompakt puis fristen (`quelle` remis), JSON valide.
-- **manifest-abweichungen** : `_zweck` et `ausstehend` gardent les trois entrées.
-- **schalter.js** : les deux blocs de clés.
-- **ThemaKarte** : `felder` ET `frist` ; aucun composant neuf nécessaire.
+- **Listes PGlite** : union. **ETAT-CIBLE** : kompakt, fristen, vorrat_ruhe (`quelle` remis). **manifest** : les cinq entrées. **schalter.js** : tous les blocs.
+- **ThemaKarte** : `felder` ET `frist`.
 - **TagEditor** :
-  - les imports et les props kompakt et d5 ;
-  - le Geplant du jour, puis l'emplacement d5 qui porte la Leiste de dictée (le même emplacement d'enfant qu'hier) ;
-  - `punktUebernehmen` : `schnell || seitKontext`, puis la règle kompakt ; `vorschlagPanel` garde `kompakt`.
-- **MeinTagesbericht** : SchriftWahl, puis le Provider des cases de contexte autour de `{inhalt}`.
-- **TagesberichteTeam** :
-  - Cockpit : « Nur lesen », puis « Fristen der Woche » dans l'emplacement du Cockpit ;
-  - Lesen : « Nur lesen » en tête du fragment Schrift.
-## Couture 31d8f89af4 (bancs seulement)
-- Mondes dans l'ordre de pose :
-  - 200000 est hors des 15 mondes qui excluaient 100000 et 120000 ;
-  - kompakt-pglite tourne sans 120000 ni 200000 ;
-  - fristen-pglite tourne sans 200000.
-- kompakt-aus-empreintes : les cartes « saisie an » et « … kompakt aus » allument tagesbericht:design, que Schrift et design-rest changent à dessein.
-  - Elles sont remesurées sur la même intégration SANS kompakt (arbre local).
-  - La tête rend les mêmes empreintes sur les 8 cartes ; les 6 autres gardent celles de 08e40a60a5.
-## Corps SQL remplacés (ordre de pose 100000 → 110000 → 120000 → 200000)
-| migration | corps | remplace | inverse |
+  - imports et props kompakt et d5 ;
+  - le Geplant du jour, puis l'emplacement d5 de la Leiste ;
+  - `punktUebernehmen` : `schnell || seitKontext`, puis la règle kompakt ;
+  - `startAus(…, mitTag, mitOffen)` ; à l'envoi, la garde kompakt, puis les choix ouverts ; `geplant` est un choix ouvert lui aussi.
+- **MeinTagesbericht** : SchriftWahl, puis le Provider des cases. **TagesberichteTeam** : Nur lesen + Fristen der Woche ; Nur lesen en tête du fragment Schrift.
+- **KommTeam** : les imports de c2c4 R5 (`dmTerminFaden`) ET de jeton R1 (`b4DmFaden`). Les deux lectures restent, chacune sous sa clé.
+
+## Coutures de bancs (aucune source)
+- Mondes dans l'ordre de pose : chaque monde exclut les migrations posées après lui ; vorrat-ruhe exclut celles du 26.11 comme celles des 24–25.11.
+- kompakt-aus-empreintes : « saisie an » allume design ; remesurée sur l'intégration sans kompakt, la tête est identique sur les 8 cartes.
+- Art. 13 v3 : d-aus (l'écart nommé datenschutz) et kompakt-aus remesurées pour les seuls écrans de la carte du Hinweis. Le texte v2 remis les redonne à l'octet.
+
+## Corps SQL (ordre de pose 100000 → 110000 → 120000 → 200000 → 210000)
+| migration | corps remplacé | remplace | inverse |
 |---|---|---|---|
 | 100000 kompakt | tag_json, team / tag_schreiben, text_schwaerzen / tag_erfasst | 24210000 / 25120000 / 24230000 | = à l'octet |
+| 110000 vorrat_ruhe | — (3 fonctions neuves) | — | drop |
 | 120000 fristen | auskunft / aufbewahrung_purgen | 25380000 / 25430000 | = à l'octet |
-| 200000 konten_namen | (fonction neuve) | — | drop |
+| 200000 konten_namen | — (fonction neuve) | — | drop |
+| 210000 Art. 13 v3 | hinweis_textfassung (`select 3`) | 25400000 | = à l'octet |
 
-- Aucun corps n'est remplacé par deux migrations neuves, donc aucune couture SQL n'est nécessaire.
-- L'Auskunft lit le jour par `tag_json`, donc le Geplant du jour y est.
-- md5 : 100000 f33ea56e9d4e / 29eb6ee5e7a7 · 120000 3bff54ede0e0 / 2824bba99665 · 200000 f04e86b7075f / 3c5cc41d96f1.
-- vergleich : 0 écart.
+- Aucun corps n'est remplacé par deux migrations neuves. vergleich : 0 écart.
+- md5 (migration / inverse) :
+  - 100000 f33ea56e9d4e / 29eb6ee5e7a7 ;
+  - 110000 2f6abfe17321 / 5ffa9539c571 ;
+  - 120000 3bff54ede0e0 / 2824bba99665 ;
+  - 200000 f04e86b7075f / 3c5cc41d96f1 ;
+  - 210000 1268326e5f14 / 20b0050d78b0.
+- Pose de l'Art. 13 v3 : le client d'abord (HINWEIS_TEXT_FASSUNG = 3), puis 210000. Entre les deux, « Verstanden » rend 22023.
+
 ## Bancs et build
-- Suite tagesbericht (TZ Berlin, PGLITE_MODELL_ORT, 2 workers) : **98/98 fichiers, 2280 verts, 0 rouge** (avec R1). auftrag-bloecke est vert aussi.
-- Clés AUS : d-aus-empreintes, design7-aus-teamziele, design8-miniwoche et kompakt-aus-empreintes sont verts.
-- Hors module : design.schrift-einheitlich et todo/tb-ersatz-bericht-tag : 37/37.
-- `npx vite build` : OK. Lint : seulement les erreurs des parents (TagEditor propre).
-## c2c4 (à sa tête finale)
-- Essai à blanc avec 8676a88dd7, en local, non poussé : 101/101 fichiers, 2298 verts ; build OK ; 0 écart.
-- 110000 a 3 fonctions neuves et ne chevauche rien.
-- Couture prévue :
-  - 110000 dans les 15 mondes ;
-  - kompakt-pglite sans 110000 ;
-  - le filtre de vorrat-ruhe-pglite étendu au 26.11, car ses migrations exigent celles des 24–25.11.
-- Art. 13 Textfassung 3 : proposition dans ART13-TEXTFASSUNG-3.md (konstanten.js intact).
+- tagesbericht + dispoteam + notifications + todo + c2 (lib) + schrift : 296 fichiers, 3993 verts.
+- **1 rouge**, schnell-ansicht cas 13 : `setInterval` dans tagesbericht/vorratRuhe.js. Il vient de c2c4 et rougit SUR sa propre branche (977ab621b3), donc ce n'est pas la fusion. Je ne touche pas le code de c2c4 ; à corriger par son auteur.
+- Clés AUS (d-aus, design7, design8, kompakt-aus) : vertes. `npx vite build` : OK. Lint : aucune erreur neuve.
+
+## Ouvert
+- Le cas 13 de c2c4 ci-dessus. Ensuite, la fusion de konzept-a (220000) et de konzept-b (230000).
 
 droits : code sur m9/tb-integration, aucune pose ; aucune donnée personnelle
