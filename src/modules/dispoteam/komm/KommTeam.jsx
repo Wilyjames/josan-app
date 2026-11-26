@@ -56,7 +56,7 @@ import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, Au
 import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus, antraegeSichtbar, ANTR_SCHALTER, antraegeNurEigene, antraegeEigene } from "./kommRubriken.js"; import { ALLE_SEHEN_SCHALTER, antraegeHeuteSichtbar, antraegeFuerAlle, postAbteilungEigene, postNurAnsichtGrund } from "./alleSehen.js"; import { schalterAn as karteAn } from "../../../lib/schalterKarte.js";   /* 17.11 komm:alle_sehen (AUS) — lue par le lecteur pur : la même carte que backendFlag y pose */
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
-import { teamPushHinweisSichtbar } from "../modern.js";
+import { teamPushHinweisSichtbar } from "../modern.js"; import { tagesberichtDialogAn } from "../../tagesbericht/schalter.js"; import { b4DmFaden, b4TermineLesen } from "./b4Termine.js";   /* couture jeton R1 : la clé du patch B4-3 */
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js";
 import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
@@ -582,7 +582,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const anheftLaden = useCallback(() => kommServer.angeheftetLesen().then((r) => setAngeheftet(Array.isArray(r) ? r : []), () => setAngeheftet([])), []);
   useEffect(() => { anheftLaden(); }, [anheftLaden]);
   const [termine, setTermine] = useState([]);
-  const termLaden = useCallback(() => { const p = String(cur || "").startsWith("dm:") ? personen.find((k) => k && k.email === String(cur).slice(3)) || null : null; const a = ich && ich.kontoId, b = p && (p.kontoId || p.id); return Promise.all([kommServer.termineLesen(FADEN_GRUPPE), a && b ? kommServer.termineLesen("dispo:dm:" + [a, b].sort().join(":")) : []]).then(([g, d]) => setTermine([...(Array.isArray(g) ? g : []), ...(Array.isArray(d) ? d : [])]), () => setTermine([])); }, [cur, personen, ich && ich.kontoId]);
+  const dmFaden = b4DmFaden(tagesberichtDialogAn(), cur, personen, ich && ich.kontoId);   /* couture jeton R1 (k97p) : B4-3 seulement sous tagesbericht:dialog et dans un fil à deux ; AUS : la lecture d'hier, une fois */ const termLaden = useCallback(() => b4TermineLesen(kommServer, FADEN_GRUPPE, dmFaden).then((r) => setTermine(r), () => setTermine([])), [dmFaden]);
   useEffect(() => { termLaden(); }, [termLaden]);
 
   // --- Alle Mitarbeiter (team_alle_*) : le même fil que l'app MA. ---
