@@ -254,3 +254,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - GO indépendant VERDICT-GO-VERTRETUNG ; staging posé à 18:05Z (19 ops).
   - cmp AVANT 18:09Z et APRÈS 18:13Z : IDENTIQUE (40 l., 847cba1b…).
   - Retour : archiviert:true sur les ops neuves, gueltig_bis null sur la clôture, Abteilung rolle null avant l'archivage de la fonction ; aucun DELETE. Noms : prive-rw seulement. (M8)
+- 18:25:55Z production DONNÉES Tagesbericht : lot « fonctions + Abläufe » validé par la GF.
+  - Contenu : fonction fuhrpark_uebergabe (Abteilung fuhrpark, titulaire = celui de lager_fuhrpark), +49 Aufgaben (fusions kraftstoff → tank_ln, unterkunft → rechnung_unterkunft), 48 Abläufe (240 étapes) par les RPC stamm_schreiben et ablauf_schreiben.
+  - Le fichier posé est celui vérifié, sha 861191fb ; le rollback est a96cb3d3.
+  - GO indépendant VERDICT-GO-LOT-ABLAEUFE ; staging posé à 18:16Z (15/181/48/15).
+  - Prod après : 15 fonctions, 181 Aufgaben, 48 Abläufe, 15 Abteilungen.
+  - cmp AVANT 18:25Z et APRÈS 18:28Z : IDENTIQUE (40 l., 847cba1b…) ; err24 0.
+  - Retour sans DELETE (archivage, Abteilung null d'abord). (M8)
