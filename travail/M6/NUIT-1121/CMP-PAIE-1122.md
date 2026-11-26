@@ -320,3 +320,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - GO indépendant sous réserve. Staging non représentatif (fiches différentes).
   - cmp AVANT et APRÈS (fc5a) : IDENTIQUE (40 l., 847cba1b…). 0 cloche. Plan NON envoyé : c'est l'Einsatzleiter qui l'envoie.
   - Retour : --wiederherstellen=2026-11-26T23-37-51-908Z. (M8)
+- 2026-11-26T23:48:59Z et 23:49:31Z · production · KW49 : rattachement de 2 noms, tranché par la propriétaire.
+  - INSERT app_config 'dispo:import_namen' (an:true) : les 4 constantes du code mot pour mot, + 2 entrées. Staging d'abord, GO indépendant.
+  - Relance de woche-ersetzen-tabellen : v3, 37 Schichten, 0 retirée.
+  - cmp AVANT et APRÈS : IDENTIQUE (40 l., 847cba1b…). 0 cloche. Plan NON envoyé.
+  - Retour : --wiederherstellen=2026-11-26T23-49-31-014Z. (M8)
