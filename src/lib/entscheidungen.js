@@ -1393,7 +1393,7 @@ export function brauchtQuelle(profil, quellen, nurRechtEin = nurRechtAn()) {
 //  un compteur juste à moitié se dit, il ne se tait pas.
 // ------------------------------------------------------------
 export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
-  const liste = entscheidungenFuer(profil, welt);
+  const liste = entscheidungenFuer(profil, welt).filter(mitPastille);   // TB C2 : une règle `pastille: false` (C2_REGELN) ne compte jamais au menu
   const zahl = new Map();
   const stumm = new Map();
   for (const e of liste) {
@@ -1415,7 +1415,7 @@ export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
 /** Les modules dont le chiffre est vrai mais INCOMPLET — au moins une source
  *  muette derrière un compteur qui affiche pourtant un nombre. */
 export function zaehlerUnvollstaendig(profil, welt) {
-  const liste = entscheidungenFuer(profil, welt);
+  const liste = entscheidungenFuer(profil, welt).filter(mitPastille);   // TB C2 : idem
   const mitZahl = new Set(liste.filter((e) => !e.nichtGemessen).map((e) => e.ziel));
   const mitStumm = new Set(liste.filter((e) => e.nichtGemessen).map((e) => e.ziel));
   return [...mitStumm].filter((z) => mitZahl.has(z)).sort();
@@ -1572,14 +1572,14 @@ export const SCHALTER_REGELN = Object.freeze([
 function regelnMitSchalter() {
   let karte = {};
   try { karte = readFromKarte() || {}; } catch { karte = {}; }
-  const an = SCHALTER_REGELN.filter((r) => karte[r.schalter] === "an");
+  const an = [...SCHALTER_REGELN, ...C2_REGELN].filter((r) => karte[r.schalter] === "an");   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé
   return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
 }
 
 /** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
 function schalterRegelVon(code) {
   const c = String(code || "");
-  return SCHALTER_REGELN.find((r) => r.regel === c) || null;
+  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || null;
 }
 
 /** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
@@ -1588,3 +1588,64 @@ function schalterRegelVon(code) {
 export function smartSchalterAn(name) {
   try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
 }
+
+// ------------------------------------------------------------
+//  TB C2 · 26.11.2026 — LES RÈGLES NEUVES DU CONCEPT TAGESBERICHT v7 (§4 « C », axe T2 §4.3).
+//  Six familles de faits que la maison produisait HORS de la file (T2 §1.3 B) entrent dans la file, chacune derrière
+//  SA clé read_from (absente = AUS : aucune entrée, la file d'avant au bit près ; fiches docs/schalter/entscheidungen-*.md).
+//  · `nurWennGefragt` : la source n'est livrée que par `useC2Quellen` (src/hooks/useC2Quellen.js) quand la clé est AN ;
+//    ailleurs elle est `undefined` et la règle se tait (jamais un « nicht gemessen » partout).
+//  · `pastille: false` : concept v7 §4 C « zéro cloche, zéro pastille neuve » — ces faits ne comptent jamais au menu
+//    (zaehlerFuerMenue / zaehlerUnvollstaendig) ; ils vivent dans la file (Entscheidungsfeld, Kompass, Wochenvorrat).
+//  · Aucune règle de paie (liste fermée P3 de tagesbericht/vorrat.js, banc c2-regeln.test.js).
+//  · `anforderung_ueberfaellig_<fluss>` : UNE famille (T2 §4.3), une clé, un code par flux de ANFORDERUNG_TYPEN.
+// ------------------------------------------------------------
+export const C2_SCHALTER = Object.freeze({
+  anforderung_ueberfaellig: "entscheidungen:anforderung_ueberfaellig",
+  tausch_offen: "entscheidungen:tausch_offen",
+  lv_alarm: "entscheidungen:lv_alarm",
+  bestand_niedrig: "entscheidungen:bestand_niedrig",
+  fahrzeug_bedarf: "entscheidungen:fahrzeug_bedarf",
+  rechnung_fehlt: "entscheidungen:rechnung_fehlt",
+});
+/** Les flux d'une Anforderung (`fluss` de ANFORDERUNG_TYPEN) → source de la file et rôle propriétaire. */
+export const C2_ANFORDERUNG_FLUSS = Object.freeze({
+  bestaetigung: Object.freeze({ quelle: "anforderungUeberfaelligBestaetigung", besitzer: "einsatzleiter" }),
+  ln: Object.freeze({ quelle: "anforderungUeberfaelligLn", besitzer: "lnb" }),
+  kraftstoff: Object.freeze({ quelle: "anforderungUeberfaelligKraftstoff", besitzer: "kraftstoff" }),
+  verfuegbarkeit: Object.freeze({ quelle: "anforderungUeberfaelligVerfuegbarkeit", besitzer: "teamleiter" }),
+  anschlaege: Object.freeze({ quelle: "anforderungUeberfaelligAnschlaege", besitzer: "teamleiter" }),
+  checkliste: Object.freeze({ quelle: "anforderungUeberfaelligCheckliste", besitzer: "teamleiter" }),
+});
+const c2 = (r) => Object.freeze({ herkunft: "tb-c2", nurWennGefragt: true, pastille: false, ...r });
+export const C2_REGELN = Object.freeze([
+  ...Object.entries(C2_ANFORDERUNG_FLUSS).map(([fluss, x]) => c2({
+    regel: `anforderung_ueberfaellig_${fluss}`, schalter: C2_SCHALTER.anforderung_ueberfaellig, quellen: [x.quelle],
+    schwere: "orange", ic: "📨", impakt: "termin", schicht: "beleg", ziel: "showroom", besitzer: x.besitzer,
+    text: "Anforderung überfällig",
+    abschluss: "Alle Empfänger haben geantwortet, oder die Anforderung ist zurückgezogen.",
+    ursache: "Die Frist einer Anforderung an Mitarbeiter ist verstrichen, und noch nicht alle haben geantwortet.",
+  })),
+  c2({ regel: "tausch_offen", schalter: C2_SCHALTER.tausch_offen, quellen: ["tauschOffen"],
+    schwere: "orange", ic: "🔁", impakt: "termin", schicht: "beleg", ziel: "antr", besitzer: "einsatzleiter",
+    text: "Schichttausch wartet auf Entscheidung", abschluss: "Der Tauschantrag ist entschieden.",
+    ursache: "Ein Antrag auf Schichttausch ist eingereicht und noch nicht entschieden." }),
+  c2({ regel: "lv_alarm", schalter: C2_SCHALTER.lv_alarm, quellen: ["lvAlarm"],
+    schwere: "orange", ic: "📉", impakt: "geld", schicht: "befund", ziel: "projekte", besitzer: "projektmanager",
+    text: "LV-Budget fast ausgeschöpft — Nachtrag prüfen", abschluss: "Das Los ist wieder im Rahmen (Nachtrag genehmigt).",
+    ursache: "Ein Los oder ein Projekt hat höchstens ein Viertel seines Solls übrig oder ist ausgeschöpft." }),
+  c2({ regel: "bestand_niedrig", schalter: C2_SCHALTER.bestand_niedrig, quellen: ["bestandNiedrig"],
+    schwere: "orange", ic: "📦", impakt: "termin", schicht: "befund", ziel: "material", besitzer: "material",
+    text: "Bestand unter Mindestmenge — nachbestellen", abschluss: "Der Bestand liegt wieder auf oder über der Mindestmenge.",
+    ursache: "Der Lagerbestand eines Artikels liegt unter seiner Mindestmenge." }),
+  c2({ regel: "fahrzeug_bedarf", schalter: C2_SCHALTER.fahrzeug_bedarf, quellen: ["fahrzeugBedarf"],
+    schwere: "orange", ic: "🚐", impakt: "termin", schicht: "plan", ziel: "fzzuord", besitzer: "fuhrpark",
+    text: "Fahrzeug benötigt", abschluss: "Für alle Tage ist ein passendes Fahrzeug zugeordnet, oder der Auto-Bedarf ist entfernt.",
+    ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
+  c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"],
+    schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb",
+    text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
+    ursache: "Eine aktive Baustelle dieser Woche hat weder Rechnungs-Nr. noch RE-Haken." }),
+]);
+/** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
+function mitPastille(e) { const r = e && regelVon(e.regel); return !r || r.pastille !== false; }

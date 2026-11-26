@@ -15,10 +15,10 @@ import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
   hinfaelligeUebernommenIds, uebernommenId,
   hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js"; import { useVorratRuhe, ruheMeldungen } from "../../tagesbericht/vorratRuhe.js";
 
 export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
-  const mat = useMaterial();
+  const mat = useMaterial(); const ruhe = useVorratRuhe();   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   // `null` et non `""` : une signature VIDE est un état légitime (« plus rien
   // n'est überfällig ») — c'est même celui du n°266. Partir de `""` faisait
   // taire le tout premier tour dans ce cas précis, donc le balayage de sortie
@@ -73,7 +73,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
           && (mitarbeiter || []).find((x) => clean(x.name).toLowerCase() === clean(t.name).toLowerCase());
         return { id: ausId || (m && m.id) || null, name: t.name, menge: t.menge };
       });
-    const notifs = rueckgabeFaelligNotifikationen(offen, traegerVon);
+    const notifs = ruheMeldungen(rueckgabeFaelligNotifikationen(offen, traegerVon), ruhe);   // C4 : l'avis :dispo (dispo:material) se tait quand le titulaire actif a la Rückgabe dans sa réserve
     // n°268 — CE QUE LES AVIS DU GESTE DEVRAIENT ENCORE DIRE, AUJOURD'HUI.
     // `traegerVon` avec la menge PLEINE (sans retirer l'inPrüfung) : « Material
     // übernommen » s'adresse au MA, et l'écran du MA (`meinMaterial`, NOCH BEI
@@ -214,7 +214,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // une sortie qui dépend d'un hasard de rendu n'est pas une sortie. Le
     // garde de signature absorbe les tours superflus.
   }, [offen, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
-    mat.vorschlagEntscheidungen, mitarbeiter, weeks]);
+    mat.vorschlagEntscheidungen, mitarbeiter, weeks, ruhe]);
 
   return null;
 }

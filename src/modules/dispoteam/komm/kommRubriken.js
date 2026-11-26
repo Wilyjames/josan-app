@@ -31,7 +31,9 @@ export function mitteilungZeile(n, jetzt = Date.now()) {
   const roh = String(n.text || ""), kopf = /^(🎤|📊)\uFE0F?\s*/u.exec(roh);
   const pvIc = kopf ? (kopf[1] === "🎤" ? "mic" : "poll") : d.art === "audio" ? "mic" : d.art === "umfrage" ? "poll" : null;
   return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: kopf ? roh.slice(kopf[0].length) : roh, pvIc,
-    ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || pvIc === "poll", ziel: n.ziel || null, chat: d.chat || null };
+    ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || pvIc === "poll", ziel: n.ziel || null, chat: d.chat || null,
+    // couture jeton R2 (k97p) : le type d'une cloche du Tagesbericht, pour le filtre « Aufgaben » (B4-2) ; toute autre ligne : l'objet d'hier
+    ...(/^tagesbericht_/.test(String((n && n.typ) || "")) ? { typ: n.typ } : {}) };
 }
 /** Les Mitteilungen non lues d'un fil (`daten.chat`) : ouvrir le fil les lit (palette : la cloche 10 → 9 en ouvrant « Alle »). */
 export function mitteilungenDesFadens(liste, chat) {

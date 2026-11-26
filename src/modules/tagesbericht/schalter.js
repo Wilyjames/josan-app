@@ -393,3 +393,58 @@ export const FRISTEN_SCHALTER = "tagesbericht:fristen";
 export function tagesberichtFristenAn() {
   try { return tagesberichtAn() && schalterAn(FRISTEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  TERMIN DU ZIELGESPRÄCH (26.11.2026, concept v7 §4 « B » : « Termin du fil à deux déjà au serveur, titre neutre ») —
+//  clé PROPRE `tagesbericht:zielgespraech_termin`, client seul, distincte de `tagesbericht:zielgespraech` (déjà AN en
+//  prod : rien ne change au deploy). Effective seulement avec la chaîne du Zielgespräch (module, Ziele, Zielgespräch).
+//  AUS : la carte du Zielgespräch d'hier, aux mêmes octets. Fiche : docs/schalter/tagesbericht-zielgespraech_termin.md.
+// ============================================================
+export const ZIELGESPRAECH_TERMIN_SCHALTER = "tagesbericht:zielgespraech_termin";
+
+/** « Termin vorschlagen » allumé (Zielgespräch ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtZielgespraechTerminAn() {
+  try { return tagesberichtZielgespraechAn() && schalterAn(ZIELGESPRAECH_TERMIN_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  C4 · MOINS DE CLOCHES (26.11.2026, concept v7 §4 « C », T2 §2.4) — clé PROPRE `tagesbericht:vorrat_ruhe`, lue aussi
+//  par le serveur (tagesbericht_vorrat_ruhe, 20261126110000). Effective seulement avec `tagesbericht:vorrat`.
+//  AUS : les cloches et les Vorschläge d'hier, les mêmes objets. Fiche : docs/schalter/tagesbericht-vorrat_ruhe.md.
+// ============================================================
+export const VORRAT_RUHE_SCHALTER = "tagesbericht:vorrat_ruhe";
+
+/** C4 allumé (Wochenvorrat ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtVorratRuheAn() {
+  try { return tagesberichtVorratAn() && schalterAn(VORRAT_RUHE_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  C1-d · SIGNALE (26.11.2026, concept v7 §4 C, axe T2 §3/§4.3) — clé PROPRE `tagesbericht:signale`, client seul,
+//  effective seulement avec `tagesbericht:modul`. AUS (absente, "aus", autre valeur, carte illisible) : le Stamm et le
+//  Cockpit d'hier aux mêmes octets, aucune écriture. AN : la section « Signale » du Stamm (la GF valide et modifie la
+//  table signal → fonction → tâche par l'op « signal » EXISTANTE ; rien n'est écrit sans son clic) et la tuile
+//  « Signale je Funktion » du Cockpit (par fonction, jamais par personne). Aucune migration, aucun droit neuf.
+//  Fiche : docs/schalter/tagesbericht-signale.md.
+// ============================================================
+export const SIGNALE_SCHALTER = "tagesbericht:signale";
+
+/** C1-d : le référentiel « Signale » et sa tuile sont-ils allumés (module ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtSignaleAn() {
+  try { return tagesberichtAn() && schalterAn(SIGNALE_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  D1 · UNGEDECKT (26.11.2026, audit TB.2 n° 1 ; R1 du k97p konzept-a, décision M8) — clé PROPRE `tagesbericht:ungedeckt`,
+//  client seul. La tuile « Ungedeckte Funktionen » du Cockpit n'agit qu'avec `tagesbericht:modul`, `tagesbericht:vertretung`
+//  ET `tagesbericht:design` ET sa clé. L'une absente (ou "aus", autre valeur, carte illisible) : faux — le Cockpit d'hier
+//  aux mêmes octets, aucune requête. Fiche : docs/schalter/tagesbericht-ungedeckt.md.
+// ============================================================
+export const UNGEDECKT_SCHALTER = "tagesbericht:ungedeckt";
+
+/** D1 : la tuile « Ungedeckt » est-elle allumée ? module, vertretung, design ET tagesbericht:ungedeckt ; sinon : faux. */
+export function tagesberichtUngedecktKachelAn() {
+  try {
+    return tagesberichtVertretungAn() === true && tagesberichtDesignAn() === true && schalterAn(UNGEDECKT_SCHALTER) === true;
+  } catch { return false; }
+}

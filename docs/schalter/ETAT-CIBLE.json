@@ -1916,7 +1916,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:vorschlag",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-vorschlag.md",
@@ -1962,6 +1962,16 @@
    "fiche": "docs/schalter/tagesbericht-fristen.md",
    "migration": "20261126120000_tagesbericht_fristen.sql",
    "bemerkung": "26.11 (Tagesbericht D5 · Fristen, concept v7 §4 D, axe T3 §2.4, runbook D5 ; EXIGE D1 20261125200000, 20261124230000, 20261125380000 et 20261125430000) : clé PROPRE, effective seulement avec tagesbericht:modul, lue par tagesbericht_fristen_lesen, tagesbericht_frist_erledigen, tagesbericht_frist_regeln, tagesbericht_frist_schreiben, tagesbericht_fristen_woche (tagesbericht_fristen_konto) ; client : schalter.js tagesberichtFristenAn (carte de la tâche dans TagEditor, Stamm › Aufgaben, « Fristen der Woche » du Cockpit). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, écrans d hier aux mêmes octets ; l Auskunft d une personne sans exécution est celle de 380000. Aucun droit neuf. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après la relecture M8.ersatz-m3 et le banc visuel TB.2. Retour : valeur \"aus\" par UPDATE ; règles et exécutions restent (archivées, jamais supprimées hors purge Q5)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:vorrat_ruhe",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-vorrat_ruhe.md",
+   "migration": "20261126110000_tagesbericht_vorrat_ruhe.sql",
+   "bemerkung": "26.11 (Tagesbericht C4 « moins de cloches », concept v7 §4 C, axe T2 §2.4 ; M3) : clé PROPRE, lue EN PLUS de tagesbericht:modul ET tagesbericht:vorrat par tagesbericht_vorrat_ruhe (tagesbericht_vorrat_ruhe_an, 20261126110000) ; côté client tagesberichtVorratRuheAn (MaterialWaechter, FuhrparkWaechter, TodoEcke). Absente (null) = AUS : 42501, aucune requête, cloches et Vorschläge d hier au bit près. AN : la cloche AU GESTIONNAIRE (Rückgabe → dispo:material, TÜV → Leitung au palier de 30 jours seul) se tait un jour ouvré de RP quand la fonction du fait a un titulaire affecté actif (sans présence : k97p R1) ; le Tankbeleg ne se tait jamais (k97p R2) ; jamais une cloche à une personne ; la TodoEcke ne propose plus les 5 familles de Vorschläge qui doublent la file. RESTE AUS À LA POSE (null). Allumage \"an\" après tagesbericht:vorrat \"an\" et la relecture M3 (comportement vivant changé). Retour : valeur \"aus\" par UPDATE ; aucune donnée."
   },
   {
    "quelle": "read_from",

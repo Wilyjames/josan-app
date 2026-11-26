@@ -14,6 +14,8 @@
 import { demoAktiv, fehlerAus as fehlerAusBasis, demoStoerungAntwort, KONFLIKT_CODE } from "./repository.js";
 import { demoStoerung } from "./demo.js";
 import { FRIST_TAGE, PROTOKOLL_SCHLUESSEL, plusTage, protokollFehler, protokollLeer } from "./zielgespraech.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
+import { tagesberichtZielgespraechAn } from "./schalter.js";
 
 const NICHT = "Zielgespräche konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";
@@ -124,6 +126,28 @@ function demoSchreiben(op) {
 }
 const demo = (fn, art = {}) => Promise.resolve().then(() => demoStoerungAntwort(demoStoerung(), art) || fn());
 
+// ---- termin_ref (concept v7 §4 B/E ; audit TB.2 n° 4, R5 du verdict C2C4T) -------------------------------------------
+//  Quand « Termin vorschlagen » (clé tagesbericht:zielgespraech_termin, ZielgespraechTermin.jsx de c2c4) a posé le
+//  Termin dans le fil à deux, l'entretien doit en garder la RÉFÉRENCE opaque (colonne termin_ref, 20261125300000 :
+//  ^[A-Za-z0-9_:.-]{1,80}$, op « verschieben » qui l'accepte). La ligne d'appel : docs/tagesbericht/TERMINREF-PATCH.md.
+const TERMIN_REF_RE = /^[A-Za-z0-9_:.-]{1,80}$/;
+
+/** PURE : l'op qui pose `terminId` comme termin_ref de l'entretien `g`, ou null (entretien absent, pas « geplant »,
+ *  sans version, id hors du format du serveur, ou déjà posée). « verschieben » SANS `datum` : le serveur garde la date
+ *  (aucune cloche — elle ne sonne que si la date change). Jamais d'autre champ. */
+export function terminRefSetzen(g, terminId) {
+  const ref = String(terminId == null ? "" : terminId).trim();
+  if (!g || typeof g !== "object" || !g.id || !Number.isInteger(g.version) || g.status !== "geplant") return null;
+  if (!TERMIN_REF_RE.test(ref) || g.termin_ref === ref) return null;
+  return { art: "verschieben", id: g.id, version: g.version, termin_ref: ref };
+}
+
+/** La clé du Termin (`tagesbericht:zielgespraech_termin`, posée par c2c4 ; écrite EN LITTÉRAL ici, comme la clé de D1 dans
+ *  tagesberichtUebergabeAn) EN PLUS de la chaîne du Zielgespräch. Sans elle : rien n'est écrit. */
+function terminRefAn() {
+  try { return tagesberichtZielgespraechAn() === true && schalterAn("tagesbericht:zielgespraech_termin") === true; } catch { return false; }
+}
+
 export const zielgespraechRepository = Object.freeze({
   /** Les entretiens d'une personne : les siens (`profil` null), ou ceux d'une personne (leitung). */
   lesen({ profil = null } = {}) {
@@ -145,5 +169,13 @@ export const zielgespraechRepository = Object.freeze({
   schreiben(op) {
     if (demoAktiv()) return demo(() => demoSchreiben(op), { schreibt: true });
     return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_zielgespraech_schreiben", { p_op: op }));
+  },
+  /** Le branchement de terminRefSetzen : après un Termin envoyé (`terminId` = l'id rendue par terminVorschlagen), la
+   *  référence entre dans l'entretien `g` par l'op « verschieben ». Clé du Termin AUS, ou rien à poser : null, AUCUN appel.
+   *  Sinon : l'entretien rendu par le serveur, ou { fehler, code } (jamais une exception). */
+  terminRefSchreiben(g, terminId) {
+    if (!terminRefAn()) return Promise.resolve(null);
+    const op = terminRefSetzen(g, terminId);
+    return op ? this.schreiben(op) : Promise.resolve(null);
   },
 });

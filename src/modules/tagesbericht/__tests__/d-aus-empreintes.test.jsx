@@ -218,13 +218,15 @@ const EMPREINTE = {
  *  remplace « Wer liest meinen Bericht? » dans les six écrans « mein » de soi ; ni la lecture d'autrui, ni l'éditeur, ni
  *  Team ne changent. Mesuré à la tête d'intégration tb2/int2 (A+2b r5). Les cartes « Modul » et AUS : aucun écart.
  *  Art. 13 Textfassung 2 (20261125400000) : la carte porte le texte v2 — ces six empreintes seules re-mesurées, rien d'autre ; re-mesurées encore (20261125410000 : Aufbewahrung der Abläufe), puis (20261125420000 : la phrase Aufbewahrung der Abläufe exacte, R1), puis (20261125430000 : Verlauf et rappels des Abläufe, G2c ; correctifs M8 et R1/NIT10). */
+// Art. 13 v3 (M9, 20261126210000) : la carte du Hinweis montre le texte v3 (sans clé) ; remesuré, le texte v2 remis redonne
+// les empreintes d’avant à l’octet.
 const MEIN_DATENSCHUTZ_AN = Object.freeze({
-  "mein tag": "284e2637df7289b5317be2a29771cedae6af1652098efd430a5c3a88d6690326",
-  "mein kw": "50dc9fb7c4fcfc510dff475ecdaf24139222f9447901f2f289e205cb0233541f",
-  "mein monat": "f1a3eaa4e95a9de43116ebbcb3f83f65243116b81de1080a13a068b39d197e4d",
-  "mein jahr": "9cda23560fec4f3264118eb4538acbcfb5ddf9961a9b48886640c8ffd67a2783",
-  "mein gestern": "0e2ccbdeb8730ba83d74f68898e09b47d0827d60e3a290a69885d325f4e9b963",
-  "mein band": "07bbe712d9b77fba89d6caa7a50aec1b8f520564015f42d4754df28941f0567c",
+  "mein tag": "8897ae6c1dc38fb0e6fca4c1bd31547911d4a504bb790c7b46ca52fef60a2f50",
+  "mein kw": "630c3d9fd27956d85b2289b4153157fd19893ae340afbc6aaa0ff760c14fd175",
+  "mein monat": "41c05fb5c51d574139c0b23eba50fa43c375cb15ce9f74a5eadaef87da680a17",
+  "mein jahr": "4404e5d87aeca384c37252fae1a63d51aa78a11a11c7a73e52c44c719eaf9ab2",
+  "mein gestern": "c120208daabf801383e4664f3d271699e46ed1d439e6ce76b2306545d0860cb7",
+  "mein band": "d255ed8f081d9058b9abfc647a365885a1411417b2b5f540424e7b55951f84a9",
 });
 const ECARTS = Object.freeze({
   "andere an": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },

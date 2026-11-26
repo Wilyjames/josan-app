@@ -151,13 +151,15 @@ const EMPREINTE = {
   // + design-rest, arbre local), égales à l’octet sur la tête d’intégration.
   // Konzept-Rest B (design n° 9 et n° 10, sous la clé design) : « {x} von {n} Aufgaben » (éditeur, Mein Tag) et la quote
   // neutre par personne (Cockpit) changent à dessein ; ces six empreintes REMESURÉES par ce banc, les autres inchangées.
+  // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet.
+  // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   "saisie an": {
-    "mein tag": "e397723793312dc4a3235815596630b0afc8db15186c776b63713fec483bb3a9",
-    "mein kw": "e600058d1978d7dc3620e8223aaeb6ee8e43adb4f9cfb30d130c66632960dfb4",
-    "mein monat": "e09e421632e12ff21eadeaccf669bc22d6c02c67703d0973511d925320c60582",
-    "mein gestern": "ecfbae5dbab7c77287edd6a72731a64228471c50154b73c1902ee7870c434988",
+    "mein tag": "97ce7f8110f03d9f460910a4ba6bedfba52269c73c80af2b7eda321b76305348",
+    "mein kw": "a3f26cc272e1b45e16dbc2ef85f1558f4cecc68a44cbd0b449b5e33f26e455d2",
+    "mein monat": "8d581123834ac9b9e55327f0583bd0adc72f3e741d0cab12943fe2dc8ec1d629",
+    "mein gestern": "60ea86a5e6dfdabf21bab95d714dd2adca9d3c93d5fcb197ced33f3bbad1a307",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "a88402063c3d7de44e53cf86f0dbfaa65d4b9e1a409d58960f3d2e60bff4bc20",
+    "mein band": "a929e2f3381c8e2279dd94b8d33e776ddbd44ac275b94b3191a03ae4a30c9b07",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
@@ -170,13 +172,15 @@ const EMPREINTE = {
   // + design-rest, arbre local), égales à l’octet sur la tête d’intégration.
   // Konzept-Rest B (design n° 9 et n° 10, sous la clé design) : « {x} von {n} Aufgaben » (éditeur, Mein Tag) et la quote
   // neutre par personne (Cockpit) changent à dessein ; ces six empreintes REMESURÉES par ce banc, les autres inchangées.
+  // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet.
+  // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   "saisie an, kompakt aus": {
-    "mein tag": "e397723793312dc4a3235815596630b0afc8db15186c776b63713fec483bb3a9",
-    "mein kw": "e600058d1978d7dc3620e8223aaeb6ee8e43adb4f9cfb30d130c66632960dfb4",
-    "mein monat": "e09e421632e12ff21eadeaccf669bc22d6c02c67703d0973511d925320c60582",
-    "mein gestern": "ecfbae5dbab7c77287edd6a72731a64228471c50154b73c1902ee7870c434988",
+    "mein tag": "97ce7f8110f03d9f460910a4ba6bedfba52269c73c80af2b7eda321b76305348",
+    "mein kw": "a3f26cc272e1b45e16dbc2ef85f1558f4cecc68a44cbd0b449b5e33f26e455d2",
+    "mein monat": "8d581123834ac9b9e55327f0583bd0adc72f3e741d0cab12943fe2dc8ec1d629",
+    "mein gestern": "60ea86a5e6dfdabf21bab95d714dd2adca9d3c93d5fcb197ced33f3bbad1a307",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "a88402063c3d7de44e53cf86f0dbfaa65d4b9e1a409d58960f3d2e60bff4bc20",
+    "mein band": "a929e2f3381c8e2279dd94b8d33e776ddbd44ac275b94b3191a03ae4a30c9b07",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",

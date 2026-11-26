@@ -1,0 +1,96 @@
+// ============================================================
+//  TB C2 · 26.11.2026 — LES SOURCES DES RÈGLES NEUVES, POUR LE MONDE DE LA FILE (menueWelt de la coque).
+//  Branché par UNE ligne de la coque (docs/tagesbericht/C2-APP-PATCH.md) : `...c2Menue` dans menueWeltBau.
+//  CHAQUE CLÉ ÉTEINTE = RIEN : aucune requête (enabled: false), aucune clé dans le monde ; toutes éteintes = LE MÊME
+//  objet gelé vide à chaque rendu → menueWelt identique à hier, au bit près (banc c2-quellen.test.jsx).
+//  Les requêtes réutilisent les clés de cache des modules (react-query : un seul appel réseau pour tous les lecteurs) ;
+//  la nouvelle est celle des Anforderungen (team_anforderungen_lesen), seulement sous sa clé.
+//  Pas encore lu → `undefined` (la règle se tait, nurWennGefragt) ; refusé/illisible → `null` (« nicht gemessen »).
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { readFromKarte } from "../data/backendFlag.js";
+import { C2_SCHALTER } from "../lib/entscheidungen.js";
+import { anforderungQuellen, tauschOffenQuelle, lvAlarmQuelle, bestandNiedrigQuelle, fahrzeugBedarfQuelle, rechnungFehltQuelle } from "../lib/c2Quellen.js";
+import { istProfil } from "../lib/roles.js";
+import { berlinTag } from "../lib/dates.js";
+import { rechteDienst } from "../lib/dienste.js";
+import { anforderungenRepository } from "../modules/anforderungen/anforderungen.js";
+import { sonstigeAntraegeRepository } from "../modules/antraege/repository.js";
+import { kannBearbeiten } from "../modules/antraege/logic.js";
+import { lvCockpitLesen, LV_COCKPIT_QK } from "../modules/projekte/lvCockpit.js";
+import { lvAlarme } from "../modules/projekte/lvLose.js";
+import { lvAlarmeTracker } from "../modules/projekte/alarmZentrale.js";
+import { trackerAn } from "../modules/projekte/trackerEinstellungen.js";
+import { materialRepository } from "../modules/material/repository.js";
+import { artikelStand } from "../modules/material/logic.js";
+import { bestandNiedrigNotifikationen, BESTAND_NIEDRIG_PRAEFIX } from "../modules/notifications/ereignisse.js";
+import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
+import { fahrzeugBedarf, bedarfWochen } from "../modules/fuhrpark/planBedarf.js";
+import { rechnungOffenListe } from "../modules/todo/logic.js";
+
+export const C2_LEER = Object.freeze({});
+
+/** Les clés C2 allumées (« an » seulement ; carte illisible = rien). */
+export function c2An() {
+  let k;
+  try { k = readFromKarte() || {}; } catch { k = {}; }
+  const an = {};
+  for (const [regel, schalter] of Object.entries(C2_SCHALTER)) if (k[schalter] === "an") an[regel] = true;
+  return an;
+}
+
+/** Quelles lectures partent (k97p R4) : chaque requête n'est activée que sous SA clé ET pour un profil qui a le droit de lire
+ *  ce qu'elle rapporte — le magasin des Anträge (Vorschuss compris) seulement pour qui décide un Tausch
+ *  (`kannBearbeiten(drole, "tausch")`), le LV-Cockpit seulement avec le droit `projekte`. */
+export function c2Abfragen(an = {}, drole = null) {
+  const profil = istProfil(drole);
+  const lvDarf = !!an.lv_alarm && profil && (() => { try { return !!rechteDienst.darf("projekte", drole); } catch { return false; } })();
+  return {
+    anforderungen: !!an.anforderung_ueberfaellig && profil,
+    tausch: !!an.tausch_offen && profil && kannBearbeiten(drole, "tausch"),
+    lv: lvDarf,
+    material: !!an.bestand_niedrig && profil,
+    fuhrpark: !!an.fahrzeug_bedarf && profil,
+  };
+}
+
+/** Trois états d'une requête : pas lue → undefined, refusée → null, lue → la donnée. */
+const stand = (q) => (q.isError ? null : q.isSuccess ? q.data : undefined);
+
+export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
+  const an = c2An();
+  const sig = Object.keys(an).sort().join(",");
+  const profil = istProfil(drole);
+  const ab = c2Abfragen(an, drole);
+  const anfQ = useQuery({ queryKey: ["c2", "anforderungen"], queryFn: () => anforderungenRepository.lesen(), enabled: ab.anforderungen, retry: false, staleTime: 60000 });
+  const tauschQ = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht(), enabled: ab.tausch });
+  const lvDarf = ab.lv;
+  const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen, enabled: lvDarf });
+  const matQ = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: ab.material });
+  const fpQ = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht(), enabled: ab.fuhrpark });
+  const tag = sig ? berlinTag(new Date()) : "";
+  const anfD = stand(anfQ), tauschD = stand(tauschQ), lvD = stand(lvQ), matD = stand(matQ), fpD = stand(fpQ);
+  return useMemo(() => {
+    if (!sig || !profil) return C2_LEER;
+    const w = {};
+    if (an.anforderung_ueberfaellig) Object.assign(w, anforderungQuellen(anfD));
+    if (ab.tausch) w.tauschOffen = tauschOffenQuelle(tauschD === undefined ? undefined : tauschD && tauschD.antraege);
+    if (an.lv_alarm && lvDarf) {
+      if (lvD === undefined || lvD === null) w.lvAlarm = lvD;
+      else { const tr = trackerAn(); w.lvAlarm = lvAlarmQuelle((tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }).meldungen); }
+    }
+    if (an.bestand_niedrig) {
+      w.bestandNiedrig = matD === undefined || matD === null || !Array.isArray(matD.inventar) ? (matD === undefined ? undefined : null)
+        : bestandNiedrigQuelle(bestandNiedrigNotifikationen(matD.inventar, (a) => artikelStand(a, matD.bewegungen || []).imLager), BESTAND_NIEDRIG_PRAEFIX);
+    }
+    if (an.fahrzeug_bedarf) {
+      w.fahrzeugBedarf = fpD === undefined || !data ? undefined : fpD === null ? null
+        : fahrzeugBedarfQuelle(fahrzeugBedarf({ data, montage: bedarfWochen(new Date(`${tag}T12:00:00`)), mitarbeiter: (data.stammdaten && data.stammdaten.mitarbeiter) || [],
+          fahrzeuge: fpD.fahrzeuge || [], zuordnungen: fpD.zuordnungen || [], fuehrerscheine: fpD.fuehrerscheine || {}, vorschlagMax: 0 }));
+    }
+    if (an.rechnung_fehlt) w.rechnungFehlt = week ? rechnungFehltQuelle(rechnungOffenListe(week)) : undefined;
+    for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k];
+    return Object.keys(w).length ? Object.freeze(w) : C2_LEER;
+  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag]);   // eslint-disable-line react-hooks/exhaustive-deps
+}

@@ -55,8 +55,8 @@ import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx"; import MarkierenEintrag from "./MarkierenEintrag.jsx"; import BlasenMenue from "./BlasenMenue.jsx"; import { langDruck } from "./langDruck.js";
 import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus, antraegeSichtbar, ANTR_SCHALTER, antraegeNurEigene, antraegeEigene } from "./kommRubriken.js"; import { ALLE_SEHEN_SCHALTER, antraegeHeuteSichtbar, antraegeFuerAlle, postAbteilungEigene, postNurAnsichtGrund } from "./alleSehen.js"; import { schalterAn as karteAn } from "../../../lib/schalterKarte.js";   /* 17.11 komm:alle_sehen (AUS) — lue par le lecteur pur : la même carte que backendFlag y pose */
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
-import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
-import { teamPushHinweisSichtbar } from "../modern.js";
+import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js"; import { dmTerminFaden } from "../../tagesbericht/zielgespraechTermin.js";   // Termin du Zielgespräch (k97p R5, clé tagesbericht:zielgespraech_termin ; AUS : rien lu)
+import { teamPushHinweisSichtbar } from "../modern.js"; import { tagesberichtDialogAn } from "../../tagesbericht/schalter.js"; import { b4DmFaden, b4TermineLesen } from "./b4Termine.js";   /* couture jeton R1 : la clé du patch B4-3 */
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js";
 import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
@@ -582,7 +582,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const anheftLaden = useCallback(() => kommServer.angeheftetLesen().then((r) => setAngeheftet(Array.isArray(r) ? r : []), () => setAngeheftet([])), []);
   useEffect(() => { anheftLaden(); }, [anheftLaden]);
   const [termine, setTermine] = useState([]);
-  const termLaden = useCallback(() => { const p = String(cur || "").startsWith("dm:") ? personen.find((k) => k && k.email === String(cur).slice(3)) || null : null; const a = ich && ich.kontoId, b = p && (p.kontoId || p.id); return Promise.all([kommServer.termineLesen(FADEN_GRUPPE), a && b ? kommServer.termineLesen("dispo:dm:" + [a, b].sort().join(":")) : []]).then(([g, d]) => setTermine([...(Array.isArray(g) ? g : []), ...(Array.isArray(d) ? d : [])]), () => setTermine([])); }, [cur, personen, ich && ich.kontoId]);
+  const dmFaden = b4DmFaden(tagesberichtDialogAn(), cur, personen, ich && ich.kontoId);   /* couture jeton R1 (k97p) : B4-3 seulement sous tagesbericht:dialog et dans un fil à deux ; AUS : la lecture d'hier, une fois */ const termLaden = useCallback(() => b4TermineLesen(kommServer, FADEN_GRUPPE, dmFaden).then((r) => setTermine(r), () => setTermine([])), [dmFaden]);
   useEffect(() => { termLaden(); }, [termLaden]);
 
   // --- Alle Mitarbeiter (team_alle_*) : le même fil que l'app MA. ---
@@ -661,10 +661,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const istMeinDm = (m) => [ich.email, ich.kontoId].filter(Boolean).map(em).some((x) => x === em(m.from) || x === em(m.fromId));
   // B12 · les Umfragen du fil ouvert (240400) : groupe Dispo, groupe team, DM.
   const uFaden = umfrageFaden({ cur, gruppeId: gId, ichId: ich.kontoId || "", kollegeId: (kf && (kf.kontoId || kf.id)) || "" });
-  const [uStand, setUStand] = useState({ faden: "", liste: [] });
+  const [uStand, setUStand] = useState({ faden: "", liste: [] }); const [dmT, setDmT] = useState({ faden: "", liste: [] }); const [dmTN, setDmTN] = useState(0);   // R5 : les Termine du fil à deux (clé zielgespraech_termin seulement)
   const uLaden = useCallback(() => (uFaden ? kommServer.umfragenLesen(uFaden).then((r) => setUStand({ faden: uFaden, liste: Array.isArray(r) ? r : [] }), () => setUStand({ faden: uFaden, liste: [] })) : Promise.resolve()), [uFaden]);
-  useEffect(() => { uLaden(); }, [uLaden]);
-  const umfragen = uFaden && uStand.faden === uFaden ? uStand.liste : [];
+  useEffect(() => { uLaden(); }, [uLaden]); const tFaden = dmTerminFaden(uFaden); useEffect(() => { if (!tFaden) return undefined; let lebt = true; kommServer.termineLesen(tFaden).then((r) => { if (lebt) setDmT({ faden: tFaden, liste: Array.isArray(r) ? r : [] }); }, () => { if (lebt) setDmT({ faden: tFaden, liste: [] }); }); return () => { lebt = false; }; }, [tFaden, dmTN]);   // R5 : lu à l'ouverture du fil à deux, relu après une Zusage
+  const umfragen = uFaden && uStand.faden === uFaden ? uStand.liste : []; const dmTerminE = (tFaden && dmT.faden === tFaden ? dmT.liste : []).filter((t) => t && !t.abgesagt).map((t) => { const p = Object.values(dispoProfiles || {}).find((x) => x && x.name === t.von_name) || {}; const ev = terminAnzeige(t); return { id: t.id, ts: t.am || t.beginn, from: p.email || t.von_name, fromName: t.von_name, _mein: !!t.eigene, _d: { id: t.id, ts: t.am || t.beginn, text: "", name: t.von_name, rolle: p.drole ? DROLE_LABEL[p.drole] || p.drole : "", nc: nameFarbe(p.email || t.von_name), ac: avatarFarbe(p.email || t.von_name), ini: initialen(t.von_name), reacts: [], event: ev ? { ...ev, titel: t.titel, meine: !!t.meine, abgesagt: !!t.abgesagt } : null, roh: t } }; });   // R5 : même carte que les Termine du groupe
   const umfrageE = umfragen.map((u) => {
     const p = Object.values(dispoProfiles || {}).find((x) => x && x.name === u.von_name) || {};
     const wer = p.email || u.von_name;
@@ -735,7 +735,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     sys = tt("Archiv des Showrooms: nur lesen. Neue Nachrichten an das Dispo-Team gehen über „Ganzes Team“.");
     sperre = tt("Archiv: nur lesen.");
   } else if (kollege) {
-    eintraege = blasen(nachZeit([...dmMsgs.map((m) => ({ ...m, _d: blaseDaten(m, { mein: istMeinDm(m), ich, kollege: kf, profile: dispoProfiles }) })), ...umfrageE]),
+    eintraege = blasen(nachZeit([...dmMsgs.map((m) => ({ ...m, _d: blaseDaten(m, { mein: istMeinDm(m), ich, kollege: kf, profile: dispoProfiles }) })), ...umfrageE, ...dmTerminE]),
       { istMein: (m) => (m._d && m._d.poll ? m._mein : istMeinDm(m)), jetzt });
     untertitel = kollege.online ? tt("online") : kollege.zuletzt ? tt("zuletzt online") + " " + tagUndZeit(kollege.zuletzt, jetzt) : tt(DROLE_LABEL[kollege.drole] || "Disposition");
     sys = tt("Nur Mitglieder dieses Chats sehen diese Nachrichten."); if (kollege.ehemalig) sperre = tt("Nicht mehr in der Disposition — dieses Gespräch ist nur noch zu lesen.");   // 11.11 (Audit K4) : die Regel von logic.js teamGruppen (« nur lesen »), wie im alten Fenster
@@ -957,7 +957,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const onAbstimmen = nurLesen || !uFaden ? null : (u, i) => mit(async () => { await kommServer.umfrageAbstimmen(u.id, umfrageWahl(u.meine, i, u.mehrfach), { nurLesen }); await uLaden(); }, "Stimme nicht gespeichert");
   const onUmfrageEnde = nurLesen || !uFaden ? null : (u) => mit(async () => { await kommServer.umfrageSchliessen(u.id, { nurLesen }); await uLaden(); }, "Nicht beendet");
   const onUmfrageNeu = nurLesen || !uFaden ? null : (frage, optionen, mehrfach) => mit(async () => { await kommServer.umfrageAnlegen(uFaden, neueId(), frage, optionen, mehrfach, { nurLesen }); await uLaden(); setRechts(""); }, "Umfrage nicht erstellt");
-  const onZusagen = nurLesen ? null : (t) => mit(async () => { await kommServer.terminZusagen(t.id, !t.meine); await termLaden(); }, "Nicht gespeichert");
+  const onZusagen = nurLesen ? null : (t) => mit(async () => { await kommServer.terminZusagen(t.id, !t.meine); await termLaden(); setDmTN((x) => x + 1); }, "Nicht gespeichert");
   const onAntwort = (m, wert) => (nurLesen ? Promise.resolve(false) : mit(() => dispoNachrichtenRepository.antworten(m.id, wert, { email: ich.email, id: ich.kontoId, name: ich.name }), "Antwort nicht gesendet"));   // 11.11 (Audit K15) : unter Nur-Ansicht wird nichts geschrieben
   const onErledigt = (m, wie) => (nurLesen ? Promise.resolve(false) : wie === "alle" ? mit(async () => { await kommServer.alleErledigt(m.id, { nurLesen }); await alleLaden(); }, "Nicht erledigt")
     : wie === "gruppe" ? mit(async () => { await kommServer.gruppeErledigt(m.id, { nurLesen }); await gruppeLaden(); }, "Nicht erledigt")
