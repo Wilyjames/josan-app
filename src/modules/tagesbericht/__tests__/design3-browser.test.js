@@ -271,3 +271,39 @@ describe("design3 · 2e passe — l'en-tête du jour", () => {
     expect(m.scroll).toBe(0);
   }, 180000);
 });
+
+// ── ⑬ l'éditeur : le champ vide démarre à ~96 px et grandit avec le texte ; la barre d'outils tient sur UNE ligne fine de
+//    boutons fantômes (44 px de cible) ; « Marker » est un bouton simple (aucun surlignage tant que la palette est fermée).
+const editor = async () => {
+  const feld = document.querySelector(".tb-funktion .tb-feld>.tb-schreib");
+  const ta = feld.querySelector("textarea.tb-schreib-text");
+  const knoepfe = [...feld.querySelectorAll(".tb-werkzeugleiste>button")];
+  const mark = feld.querySelector("[data-knopf=marker]>mark");
+  const r = {
+    leer: Math.round(ta.getBoundingClientRect().height),
+    tops: [...new Set(knoepfe.map((b) => Math.round(b.getBoundingClientRect().top)))].length,
+    minH: Math.min(...knoepfe.map((b) => Math.round(b.getBoundingClientRect().height))),
+    markBg: getComputedStyle(mark).backgroundColor,
+    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+  setter.call(ta, Array.from({ length: 12 }, (_, i) => "Zeile " + (i + 1)).join("\n"));
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+  await new Promise((x) => setTimeout(x, 300));
+  r.voll = Math.round(ta.getBoundingClientRect().height);
+  return r;
+};
+describe("design3 · 2e passe — l'éditeur", () => {
+  for (const breite of [1440, 1024]) {
+    it(`⑬ ${breite} px : champ vide ≈ 96 px qui grandit ; barre d'outils sur une ligne, cibles 44 px ; Marker sans surlignage`, async () => {
+      const m = await szene("k=" + KONTEXT.join(","), breite, editor, "section.tb-tag");
+      expect(m.leer).toBeGreaterThanOrEqual(90);
+      expect(m.leer).toBeLessThanOrEqual(104);
+      expect(m.voll).toBeGreaterThan(m.leer + 100);
+      expect(m.tops).toBe(1);
+      expect(m.minH).toBeGreaterThanOrEqual(44);
+      expect(m.markBg).toBe("rgba(0, 0, 0, 0)");
+      expect(m.scroll).toBe(0);
+    }, 180000);
+  }
+});

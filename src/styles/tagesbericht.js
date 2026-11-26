@@ -555,7 +555,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    Le texte repris d'Excel garde ses octets : espaces multiples et retraits tapés se replient au rendu (pre-line). */
 ${schriftVariablenCss()}
 .tb-modul[data-design] :is(.tb-schreib-text,.tb-schreib-anzeige){font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);line-height:1.5;letter-spacing:normal}
-.tb-modul[data-design] .tb-schreib .tb-schreib-text{min-height:calc(8 * 1.5em + 2 * var(--tbd-s3) + 2px)}
+.tb-modul[data-design] .tb-schreib .tb-schreib-text{min-height:6rem}
 /* la garde iOS de la maison (styles.js, :not(#ios-zoom), --fs-xl = 17 px) figeait le champ à 17 px quelle que soit la taille :
    ici, la taille choisie, jamais sous 16 px (pas de zoom iOS) — Klein reste 16 px au champ du téléphone */
 @media(max-width:1024px),(pointer:coarse){.tb-modul[data-design] .tb-schreib .tb-schreib-text:not(#ios-zoom){font-size:max(1rem,var(--tb-schriftgroesse))}}
@@ -1297,12 +1297,22 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    doux au focus sur tout le cadre. La paire Schrift/Größe (M9) garde sa place et son comportement, plus discrète. */
 .tb-modul[data-design] .tb-feld>.tb-schreib{gap:0;margin-top:var(--tbd-s1);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
 .tb-modul[data-design] .tb-feld>.tb-schreib:focus-within{border-color:var(--tbd-or-tief);box-shadow:0 0 0 3px color-mix(in srgb,var(--tbd-or) 22%,transparent)}
-.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-werkzeug-zeile{gap:var(--tbd-s1) var(--tbd-s2);padding:2px var(--tbd-s2);border-bottom:1px solid var(--tbd-line-weich)}
+/* 2e passe : une SEULE ligne fine de boutons fantômes (44 px de cible, sans bandeau) ; la paire Schrift/Größe à droite
+   de la même ligne si elle tient, sinon dessous, à droite, en petit. */
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-werkzeug-zeile{gap:0 var(--tbd-s2);padding:0 var(--tbd-s1);border-bottom:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-feld>.tb-schreib .tb-werkzeugleiste{gap:0}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:is([data-knopf=marker],[data-knopf=vorschau],[data-knopf=gross]){padding:0 6px;font-size:var(--tbd-t-xs)}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-werkzeug-zeile>.tb-werkzeugleiste{flex:0 1 auto}
+@media(max-width:1279.98px){.tb-modul[data-design] .tb-funktion{padding:var(--tbd-s5)}}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf[data-knopf=marker]>mark{padding:0;background:transparent;color:inherit}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf[data-knopf=marker][aria-expanded=true]>mark{padding:0 2px;background:var(--tb-mk);color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-feld>.tb-schreib .tb-schriftwahl--kompakt .tb-schriftwahl-label{font-size:var(--tbd-t-xs);font-weight:550}
+.tb-modul[data-design] .tb-feld>.tb-schreib .tb-schriftwahl--kompakt .jw-knopf{padding-inline:var(--tbd-s1) var(--tbd-s2)}
 .tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf{padding:0 var(--tbd-s2);border:0;border-radius:var(--tbd-r-s);color:var(--tbd-body);font-size:var(--tbd-t-sm);font-weight:550;transition:background-color var(--tbd-tr),color var(--tbd-tr)}
 .tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:hover{background:var(--tbd-line-weich);color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:is([aria-pressed=true],[aria-expanded=true]){background:var(--tbd-or-blass);color:var(--tbd-or-tief)}
-.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner{position:relative;margin-inline-start:var(--tbd-s3)}
-.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--tbd-s2) + 1px);top:12px;bottom:12px;width:1px;background:var(--tbd-line)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner{position:relative;margin-inline-start:var(--tbd-s2)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--tbd-s1) - 1px);top:12px;bottom:12px;width:1px;background:var(--tbd-line)}
 .tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text{border:0;border-radius:0 0 var(--tbd-r) var(--tbd-r);background:transparent;padding:var(--tbd-s4) var(--tbd-s5);box-shadow:none}
 .tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text:focus{box-shadow:none}
 .tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text:focus-visible{outline:0}
