@@ -186,3 +186,25 @@ export function planProjizieren(p, { heute } = {}) {
     hinweise,
   };
 }
+
+/**
+ * D1 · la tuile « Ungedeckt » du Cockpit (clés tagesbericht:vertretung ET tagesbericht:design) : depuis la projection
+ * du plan (planProjizieren), les fonctions NON COUVERTES aujourd'hui et cette semaine — la personne qui porte la fonction
+ * est absente et personne ne la remplace (cellule « ungedeckt » SANS konflikt : deux titulaires non partagés, ce n'est pas
+ * une absence). « Cette semaine » = les jours ouvrés de la KW de `heute` (lundi–dimanche), à partir d'aujourd'hui.
+ * PAR FONCTION, jamais par personne : { heute:n, woche:n, funktionen:[{ funktion_id, name, heute:bool, tage:[datum] }] }
+ * (seulement les fonctions ungedeckt au moins un de ces jours, dans l'ordre du plan). Sans plan : null.
+ */
+export function ungedecktJeFunktion(daten, heute) {
+  if (!daten || !datum(heute)) return null;
+  const wt = (new Date(heute + "T12:00:00Z").getUTCDay() + 6) % 7;
+  const sonntag = berlinTagPlus(heute, 6 - wt);
+  const tage = liste(daten.tage).filter((d) => d >= heute && d <= sonntag);
+  const funktionen = [];
+  for (const f of liste(daten.funktionen)) {
+    const z = (f && f.zellen) || {};
+    const offen = tage.filter((d) => z[d] && z[d].art === "ungedeckt" && z[d].konflikt !== true);
+    if (offen.length) funktionen.push({ funktion_id: f.funktion_id, name: text(f.name) || f.funktion_id, heute: offen.includes(heute), tage: offen });
+  }
+  return { heute: funktionen.filter((f) => f.heute).length, woche: funktionen.length, funktionen };
+}
