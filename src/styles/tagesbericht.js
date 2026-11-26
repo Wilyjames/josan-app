@@ -1220,6 +1220,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form>.tb-kopf-unter{margin:0}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-liste{border:0;border-radius:0;background:transparent;box-shadow:none}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile{gap:var(--tbd-s3) var(--tbd-s4);min-height:var(--tbd-zeile);margin-inline:calc(var(--tbd-s4) * -1);padding:var(--tbd-s3) var(--tbd-s4);border-bottom:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);font-size:var(--tbd-t-md);transition:background-color var(--tbd-tr)}
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile:last-child{border-bottom:0}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile:hover{background:color-mix(in oklab,var(--tbd-or) 4%,var(--tbd-card))}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile>:is(.tb-feld,label){flex:1 1 var(--tb3b-feld)}
 /* les actions de ligne : discrètes (sans cadre, en or profond), le cadre au survol et au focus ; toujours lisibles (AA) */
@@ -1242,7 +1243,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>.tb-werkzeug>.tb-feld{flex:1 1 var(--tb3b-feld)}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>.tb-stamm-liste+.tb-werkzeug{margin-top:0}
 @media(max-width:640px){
-  .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile{margin-inline:0;padding-inline:0}
+  .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile{margin-inline:calc(var(--tbd-s3) * -1);padding-inline:var(--tbd-s3)}
   .tb-modul[data-design] .tb-modul.tb-stamm .tb-werkzeug>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
 /* 3 · Stand (vue autonome et onglet : la racine porte data-design) : les personnes en cartes blanches sans cadre, le
@@ -1268,8 +1269,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-lernen-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-lernen{max-width:var(--tbd-breite)}
 .tb-modul[data-design] .tb-lernen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--tb3b-feld) * 2)),1fr));gap:var(--tbd-karten)}
-.tb-modul[data-design] .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-or-blass);background:var(--tbd-or-blass);color:var(--tbd-ink)}
-.tb-modul[data-design] .tb-lernen-vorschlag .tb-knopf-prim:not(:disabled):hover{border-color:var(--tbd-or);background:var(--tbd-or-blass)}
+:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-or-blass);background:var(--tbd-or-blass);color:var(--tbd-ink)}
+:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim:not(:disabled):hover{border-color:var(--tbd-or);background:var(--tbd-or-blass)}
 .tb-modul[data-design] .tb-lernen-vorschlag{gap:var(--tbd-s4);padding:var(--tbd-s5) var(--tbd-pad);border:0;border-inline-start:3px solid var(--tbd-or);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-lernen-text{font-size:var(--tbd-t-md);font-weight:700;line-height:1.5;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-lernen-meta{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
