@@ -219,14 +219,16 @@ const EMPREINTE = {
  *  Team ne changent. Mesuré à la tête d'intégration tb2/int2 (A+2b r5). Les cartes « Modul » et AUS : aucun écart.
  *  Art. 13 Textfassung 2 (20261125400000) : la carte porte le texte v2 — ces six empreintes seules re-mesurées, rien d'autre ; re-mesurées encore (20261125410000 : Aufbewahrung der Abläufe), puis (20261125420000 : la phrase Aufbewahrung der Abläufe exacte, R1), puis (20261125430000 : Verlauf et rappels des Abläufe, G2c ; correctifs M8 et R1/NIT10). */
 // Art. 13 v3 (M9, 20261126210000) : la carte du Hinweis montre le texte v3 (sans clé) ; remesuré, le texte v2 remis redonne
-// les empreintes d’avant à l’octet.
+// les empreintes d’avant à l’octet. Art. 13 v4 (M9, 20261126240000) : de même avec le texte v4 (paragraphe « Übergabe und
+// Rückgabe », phrase de la Vertretung) ; le texte v3 et la Fassung 3 remis (la carte
+// affiche « Fassung x.<texte> ») redonnent les empreintes v3 à l’octet.
 const MEIN_DATENSCHUTZ_AN = Object.freeze({
-  "mein tag": "8897ae6c1dc38fb0e6fca4c1bd31547911d4a504bb790c7b46ca52fef60a2f50",
-  "mein kw": "630c3d9fd27956d85b2289b4153157fd19893ae340afbc6aaa0ff760c14fd175",
-  "mein monat": "41c05fb5c51d574139c0b23eba50fa43c375cb15ce9f74a5eadaef87da680a17",
-  "mein jahr": "4404e5d87aeca384c37252fae1a63d51aa78a11a11c7a73e52c44c719eaf9ab2",
-  "mein gestern": "c120208daabf801383e4664f3d271699e46ed1d439e6ce76b2306545d0860cb7",
-  "mein band": "d255ed8f081d9058b9abfc647a365885a1411417b2b5f540424e7b55951f84a9",
+  "mein tag": "ad9c2bdf8764c044839bbbdcd0a0d0c06da37d4e4f7dd0e5d359f6af4602bfea",
+  "mein kw": "15211fd7cfe141c6d6a31398bce4aa8e72420d45a5bf4d8201acb876b1dfa1c7",
+  "mein monat": "d18a82f8251e524fe74dd493a8d4b5bb3649e7c021e83e7ccf5471fcd7dbd99c",
+  "mein jahr": "65875c93badfd0404ee3d886e74bcfce318887f3bd1f4ea778da1f0358a9c8f5",
+  "mein gestern": "e004c146bccdcba42e9db476e51680471be23ba221c6a98205e6aa3dce3e3c68",
+  "mein band": "bf2fe5d66abb1bb04c9ebdc9a759624e7737cb0377ad6a495f6011f8a93e34cf",
 });
 const ECARTS = Object.freeze({
   "andere an": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },

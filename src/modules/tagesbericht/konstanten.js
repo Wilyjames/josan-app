@@ -98,8 +98,11 @@ export const HINWEIS_FASSUNG = 1;
  *  verdict k97p de P2B R1) — Textfassung RESTE 2, même raison. Textfassung 3 (20261126210000, validée par la
  *  propriétaire le 26.11, docs/tagesbericht/ART13-TEXTFASSUNG-3.md) : « Wozu », « Wiederkehrende Aufgaben » et « Ziele »
  *  disent l'Aufgabe compacte (tagesbericht:kompakt) « je nach Einstellung » et le Geplant du jour — valable clé AN ET
- *  AUS, donc aucune bascule par clé. */
-export const HINWEIS_TEXT_FASSUNG = 3;
+ *  AUS, donc aucune bascule par clé. Textfassung 4 (20261126240000, validée par la propriétaire le 26.11) : un
+ *  paragraphe neuf « Übergabe und Rückgabe » après « Wer sieht was » (Übergabe-Notiz, « Gelesen und übernommen »,
+ *  Rückgabe-Notiz : 20261126230000), et la Vertretung voit aussi la Übergabe-Notiz — « je nach Einstellung » par
+ *  « Sobald diese Funktionen eingeschaltet sind » : aucune bascule par clé. */
+export const HINWEIS_TEXT_FASSUNG = 4;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
 /** Le texte (Art. 13 DSGVO), en TEXTE NU — jamais de HTML : un paragraphe par bloc séparé d'une ligne vide, chacun
@@ -119,9 +122,17 @@ export const HINWEIS_TEXT = [
   "Wer sieht was: Du siehst deinen ganzen Bericht. Die Geschäftsführung und die Administration lesen alle Berichte. "
     + "Qualitätsmanagement, Geschäftsführung und Administration sehen außerdem in der Ansicht „Tagesbericht · Stand“ "
     + "(sobald sie eingeschaltet ist), an welchen Tagen dein Bericht noch fehlt — nur das Datum, nie Text, Status oder "
-    + "Uhrzeit — und können dich daran erinnern. Wer deine Funktion vertritt, sieht nur, an welchen Tagen sie zu "
-    + "vertreten ist — nie den Grund. Es gibt keine Weitergabe an Dritte außerhalb des Unternehmens, außer wie unten "
+    + "Uhrzeit — und können dich daran erinnern. Wer deine Funktion vertritt, sieht, an welchen Tagen sie "
+    + "zu vertreten ist, und deine Übergabe-Notiz — nie den Grund. Es gibt keine Weitergabe an Dritte außerhalb des Unternehmens, außer wie unten "
     + "zur KI beschrieben.",
+  "Übergabe und Rückgabe: Sobald diese Funktionen eingeschaltet sind, kannst du für deine Vertretung eine "
+    + "Übergabe-Notiz schreiben, die sie, die Geschäftsführung und die Administration lesen; wer dich vertritt, "
+    + "bestätigt sie mit „Gelesen und übernommen“ (gespeichert wird, wer welche Fassung wann gelesen hat; du siehst "
+    + "nur das Datum, die Geschäftsführung und die Administration sehen es je Funktion, ohne Person) und kann dir bei "
+    + "deiner Rückkehr eine Rückgabe-Notiz von höchstens 500 Zeichen schreiben, die nur du liest, ohne Namen der "
+    + "verfassenden Person. Nenne in diesen Notizen keinen Grund der Abwesenheit; sie stehen in „Meine Daten“ der "
+    + "verfassenden Person und werden bis zum Ende des dritten Kalenderjahres nach dem letzten Tag der Abwesenheit "
+    + "aufbewahrt; Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
   "Wie lange: Berichte (Texte, Status, Uhrzeiten, Änderungsvermerke) und Erinnerungen bis zum Ende des dritten "
     + "Kalenderjahres nach dem Berichtstag, danach werden sie gelöscht. Entwürfe auf deinem Gerät höchstens 14 Tage; "
     + "beim Abmelden werden sie sofort gelöscht. Vorschläge, die du nicht übernimmst, 90 Tage. Wenn du einen Text "
