@@ -82,6 +82,8 @@ import { tagesberichtDesignAn } from "../schalter.js";
 import MeinZielgespraech from "./MeinZielgespraech.jsx";
 // DESIGN TB.2 lot 8 (décision n° 1) : la semaine en miniature, sous tagesbericht:design et dans la vue Tag seulement.
 import MiniWoche from "./MiniWoche.jsx";
+// Lot « Schrift » (26.11.2026) : police et taille du lecteur, sous tagesbericht:design seulement (variables CSS du conteneur).
+import SchriftWahl, { useSchrift } from "./SchriftWahl.jsx";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -230,6 +232,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const [infoOffen, setInfoOffen] = useState(false);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
+  const schrift = useSchrift();   // lot Schrift : lu toujours (règle des hooks), posé sous la clé seulement
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
@@ -376,7 +379,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
     // NIT1 (L4) / NIT-C (L5/L6) : posés un par un ({oben[0]}, {unten[0]}{unten[1]}), jamais en tableau sans key
     return (
-      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined}>
+      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} {...schrift.attribute}>
         {bandDa ? null : (
           <div className="tb-kopf" data-repli="ja">
             <h2 className="tb-kopf-titel">{titel}</h2>
@@ -407,6 +410,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
+            {/* Lot « Schrift » : « Schrift » et « Größe », discrets, au-dessus du jour (vue Tag : la saisie et les jours passés) */}
+            {designFrueh && !fehler && !laedt && bericht ? <SchriftWahl /> : null}
             {inhalt}
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>

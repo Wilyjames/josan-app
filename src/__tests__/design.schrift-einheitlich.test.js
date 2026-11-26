@@ -40,6 +40,11 @@ const ERLAUBT = [
   /^inherit$/, /^var\(--jf\)$/, /^var\(--jf-mono\)$/,
   /^\$\{FONT_STACK\}?$/, /^\$\{FONT_MONO\}?$/,
   /^"\s*\+\s*FONT_STACK\s*\+\s*"$/,
+  // 26.11.2026 · lot « Schrift » (demande de la propriétaire : « On doit pouvoir choisir la taille de la police et le
+  // style (par exemple Arial usw) ») : le texte des Tagesberichte suit la pile choisie par la personne, lue dans UNE
+  // variable (modules/tagesbericht/schrift.js : six piles SYSTÈME, rien de chargé de l'extérieur), sous la clé
+  // tagesbericht:design seulement. Toute autre pile écrite à la main reste rouge.
+  /^var\(--tb-schrift\)$/,
 ];
 
 describe("la police est uniforme dans toute l'app", () => {
