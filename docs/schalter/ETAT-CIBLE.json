@@ -1846,7 +1846,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:lernen",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-lernen.md",
@@ -1886,7 +1886,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:ziele",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-ziele.md",
@@ -1906,7 +1906,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:ablauf",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-ablauf.md",
@@ -1926,7 +1926,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:zielgespraech",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-zielgespraech.md",
