@@ -56,7 +56,9 @@ function farben(html, attr) {
 describe("① clé `tagesbericht:design` AN : la même couleur pour un même profil_id sur Cockpit, Kalender et Lesen", () => {
   it("chaque personne a UNE couleur du registre, la même sur les trois écrans (farbe posée ou rotation stable)", () => {
     karte(DESIGN);
-    const c = farben(cockpit(), "data-person"), k = farben(kalender(), "data-profil"), l = farben(leser(), "data-profil");
+    // M8 design3c : sous la clé, le monogramme du Kalender vit dans la colonne des noms (data-profil-name), à côté du
+    //  cadre qui défile ; la rangée (data-profil) garde son nom pour le lecteur d'écran
+    const c = farben(cockpit(), "data-person"), k = farben(kalender(), "data-profil-name"), l = farben(leser(), "data-profil");
     const keys = REGISTERFARBEN.map((f) => f.key);
     for (const id of IDS) {
       const erwartet = `tb-farbe-${farbeFuer(id, personVon(id) && personVon(id).farbe)}`;

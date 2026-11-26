@@ -75,8 +75,87 @@ Status-Spiegel et légende suivent la même grammaire de tableau. Les tuiles Ung
 
 **Captures** (`docs/tagesbericht/captures-design3c/`) : `cockpit-planche*.png`, `cockpit-avant-{1440,1280,390}.png`, `cockpit-rendu-{1440,1280,390}.png`. La démo de la maison a dialog AN, comme la prod.
 
-## Lesen — en cours
+## Lesen (Tagesbericht lesen, Person wählen, Jahr · Monat · KW) — FAIT
 
-## Ziele — en cours
+Fichiers : `PersonLeser.jsx` (deux panneaux sous la clé), `styles/tagesbericht.js` (portée `.tb-lz` et `.tb-lz-bericht` seulement ; MeinTagesbericht, TagEditor et les vues Jahr/Monat/KW de « Mein » ne sont PAS modifiés).
 
-## Kalender — en cours
+- **Deux panneaux.**
+  - À gauche, la liste aérée : surtitre « Wessen Bericht lesen? », monogramme en teinte douce, nom et « n Funktionen ».
+  - La personne active est nette (`aria-current`, fond or pâle et filet or).
+  - À droite, le rapport ; sans personne choisie, un état vide calme et impersonnel, sans « Sie » ni « du » (n° 11).
+- **Typographie de lecture.**
+  - Interligne 1,65 et 70 signes au plus par ligne. La taille reste celle de « Schrift / Größe », le choix du lecteur.
+  - Les tâches sont séparées par l'espace et un filet fin, sans boîte. La fonction est en surtitre, précédée d'un point.
+  - Erledigt et Geplant ont leur libellé de 13 px au-dessus du texte.
+- **Zielbezug** : la clé `kompakt` est AN en prod, donc le champ n'est pas rendu (décision de clé, pas de code).
+- **Rückmeldung** (dialog AN) : un fil sous sa tâche, avec un trait fin à gauche et un bouton discret ; « Rückmeldungen zum Tag » est en carte.
+- **Jahr, Monat, KW lus** : il n'y a plus de chaleur or par mois sur la personne lue (n° 10). Les cartes sont blanches, le mois courant est marqué d'un trait d'encre, et la légende des chaleurs est retirée. Le Monat a des cases blanches et des week-ends muted ; les absences gardent leur teinte douce.
+- **Téléphone** : la liste d'abord ; une fois la personne choisie, le rapport seul avec « ‹ Andere Person ».
+- **Écart 6 de l'audit**, « 3 colonnes Erledigt / Geplant / Zielbezug » : PARTIEL, par choix. La consigne plus récente (lecture à 65–75 signes, 16 px) l'emporte : trois colonnes dans un panneau de 800 px couperaient chaque ligne vers 25 signes.
+
+**Défauts corrigés après coup (capture) :**
+1. Le liseré d'encre de 3 px de la personne active suivait le rayon de la ligne et faisait une virgule : remplacé par un filet or d'1 px tout autour.
+2. Les libellés Erledigt et Geplant, en MAJUSCULES espacées, criaient au-dessus d'un texte de lecture : passés en 13 px, 600, casse normale.
+3. Au téléphone, le retrait des champs (36 px) mangeait la ligne, et « ‹ Andere Person » était centré : retrait supprimé, bouton aligné à gauche.
+
+**Banc :** `design3c-schirme` Lesen (choix ; une personne lue, une seule `aria-current`). **Mutant :** `aria-current={undefined}` est tué. **AUS** : les empreintes « team lesen », « lesen wahl », « lesen wahl laedt », « lesen tag|kw|monat|jahr ».
+
+**Captures :**
+- `lesen-planche.png` (Person wählen), `lesen-tag-planche.png`, `lesen-jmk-planche.png` ;
+- `lesen-{avant,rendu}-{1440,1280,390}.png` (choix), `lesen-tag-…`, `lesen-jahr-…`, `lesen-monat-…`, `lesen-kw-…`.
+
+## Ziele (Team) — FAIT
+
+Fichiers : `ZieleTeam.jsx` (mise en page sous la clé), `ZielKarte.jsx` (variante design, passée par ZieleTeam seulement ; MeineZiele ne change pas), `styles/tagesbericht.js`.
+
+- **Grandes cartes calmes**, 3 au plus par rangée.
+  - Fonction en surtitre et période. Titre en 18 px.
+  - Le stand en grand chiffre, 36 px : la part de l'objectif, puis le texte de mesure d'hier (« 12 → 7 → 4 offen »).
+  - Jauge fine bleu nuit, jamais une couleur de performance. Le temps en jauge plus discrète.
+  - Pied : « n Bezüge in Berichten » et le Messpunkt.
+  - Les gestes (Messpunkt, Meilensteine, Abschließen, Archivieren) sont repliés sous « Bearbeiten ».
+- **Hindernis-Tafel** en carte (2/3), à côté d'une **carte d'appel « Neues Ziel »** en bleu nuit (1/3). Celle-ci contient le formulaire d'hier, replié ; ouverte, elle devient claire pour que les champs restent lisibles.
+- **Entwicklungsziele** en carte, une ligne par objectif : nom, titre, dates, pastille « Stand ». Le formulaire d'hier suit.
+- **Données absentes** : la planche (maquette Ziele) montre une pastille « Auf Kurs / Knapp / Hinter Plan » et « Ziel 10 % ». Ni ce jugement ni une valeur cible séparée n'existent dans le code (`messStand` rend une part et un texte). Je ne les ai pas inventés.
+
+**Défauts corrigés après coup (capture) :**
+1. L'en-tête de la Hindernis-Tafel coupait les mots (« RÜCK-MEL-DUNG »), en petites capitales sur 4 lignes : casse normale, sans césure, aligné en bas.
+2. La ligne « kleine Gruppe » d'une fonction était coupée (« klei ») et alignée à droite : alignée à gauche, en italique muted, sur toute la ligne.
+3. La rangée « Team gesamt » gardait l'aplat beige du tableur : fond transparent et filet au-dessus.
+
+**Banc :** `design3c-schirme` Ziele. **Mutant :** ZielKarte sans `variante="design"` est tué. **AUS** : les empreintes « team ziele » et « ziele ».
+
+**Captures :** `ziele-planche.png`, `ziele-{avant,rendu}-{1440,1280,390}.png`.
+
+## Kalender (+ Telefon) — FAIT
+
+Fichiers : `TeamKalender.jsx` (KalenderDesign sous la clé), `styles/tagesbericht.js`, `__tests__/personen-farbe.test.jsx`.
+- Sous la clé, le monogramme du Kalender est lu dans la colonne des noms (`data-profil-name`).
+
+**Bureau :**
+- **Grille personnes × jours aérée.** Cases de 42 × 52 px, filets très légers.
+- **Aujourd'hui** : une colonne à peine teintée (or pâle) et la date dans un rond bleu nuit.
+- **Week-ends** en muted.
+- **États en pastilles douces** :
+  - erfasst : point vert ;
+  - offen : anneau pointillé warn ;
+  - Urlaub, Krank, Frei, Feiertag : pastille dans leur teinte douce ;
+  - un jour de travail (Büro, Einsatz…) n'est qu'un point « erfasst », sans aplat de couleur.
+- **Survol** de ligne et de colonne subtil. La colonne est gérée par `:has` sur les 32 premières colonnes, ce qui couvre Monat et KW ; en Jahr, la ligne seule.
+- **Légende discrète**, réduite aux états et aux absences.
+- **Aucune infobulle native** : le lecteur d'écran garde « Nom · Datum · État ».
+- **Colonne Personne et en-tête collants : PAS FAIT tel quel, banc ② (sticky interdit, non relâché).**
+  - La colonne des noms vit à côté du cadre qui défile : elle reste donc à l'écran pendant le défilement horizontal, sans `position:sticky`. Chaque rangée garde son nom (`role=rowheader`, masqué à l'œil).
+  - L'en-tête des jours ne colle pas au défilement vertical. Avec quelques personnes, la grille tient à l'écran.
+
+**Téléphone** : une vraie vue, une carte par personne (nom, « n erfasst · n offen », son mois en 7 colonnes Mo–So à partir du bon jour). Chaque jour est un bouton de 44 px qui ouvre le jour.
+
+**Défauts corrigés après coup (capture) :**
+1. Tous les jours saisis portaient une pastille bleue « Büro », puisque chaque statut de travail est un statut de la maison : la grille redevenait un aplat. La pastille est réservée aux absences ; le travail saisi n'a plus qu'un point.
+2. La légende disait « Feiertag » deux fois et listait tous les statuts de travail : réduite aux états et aux trois absences.
+3. La légende ne ressemblait pas à la grille (Feiertag en point or, Heute en anneau or) : pastille et rond bleu nuit, comme dans les cases.
+
+**Banc :** `design3c-schirme` Kalender. **Mutant :** décalage du premier jour à 0 est tué. **AUS** : les empreintes « team kalender » et « kalender ».
+
+**Captures :** `kalender-planche.png`, `kalender-planche-telefon.png`, `kalender-{avant,rendu}-{1440,1280,390}.png`.
+

@@ -6,26 +6,42 @@
 //              un seul tableau, NOV non répété quand le dernier mois EST la période (même calcul), répété sinon ;
 //              aucune infobulle native (title) dans les tableaux ; aucune chaleur or (n° 10) ; liste au téléphone.
 //   OFFENE PUNKTE : vide = une ligne (data-leer) ; avec des points = une carte, la liste et ses actions.
+//   LESEN    : deux panneaux — la liste à gauche (la personne active : aria-current), le rapport à droite (nurLesen) ;
+//              sans personne, un état vide impersonnel (n° 11) ; « ‹ Andere Person » reste (le téléphone).
+//   ZIELE    : grandes cartes (surtitre, titre, stand en grand chiffre, jauge fine, temps), gestes repliés sous
+//              « Bearbeiten » ; carte d'appel « Neues Ziel » avec le formulaire d'hier ; Entwicklungsziele en lignes.
+//   KALENDER : les noms dans une colonne à côté du cadre qui défile (pas de sticky), chaque rangée garde son nom
+//              (rowheader) ; aucune infobulle native ; pastille seulement pour les absences ; une carte par
+//              personne au téléphone (mois en sept colonnes, le décalage du premier jour).
 //  Les MÊMES données : aucun appel neuf (les hooks sont des doubles ; le bench team-cockpit garde l'absence d'écriture).
 //  MONDE INVENTÉ : prénoms fictifs, aucune donnée réelle.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 
-const D = vi.hoisted(() => ({ offen: null }));
+const D = vi.hoisted(() => ({ offen: null, ziele: null }));
 vi.mock("../hooks.js", async (orig) => ({
   ...(await orig()),
   usePunkteOffen: () => ({ offen: D.offen, laedt: false, fehler: null, neuLaden: () => {} }),
+  useZiele: () => ({ ziele: D.ziele, laedt: false, fehler: null }),
+  useZieleJauge: () => ({ jauge: { ziele: [{ ziel_id: "z1", n_bezuege: 6, klein: false, letzte_hindernisse: [] }], tafel: [], team: { n_bezuege: 6, hindernis_tage: {} } } }),
+  useStamm: () => ({ stamm: { funktionen: [{ id: "f-a", name: "Disposition", position: 1 }], zuordnungen: [] }, laedt: false, fehler: null }),
+  useZieleSchreiben: () => ({ schreiben: async () => ({}), messpunkt: async () => ({}), auszuege: async () => ({}) }),
   useDialogAktion: () => ({ ausfuehren: async () => ({}), laeuft: false }),
 }));
+
+vi.mock("../components/MeinTagesbericht.jsx", () => ({ default: (p) => "BERICHT " + p.profil + " " + (p.ansicht || "-") + (p.nurLesen ? " nurLesen" : "") }));
 
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { cockpitDaten, TeamCockpitAnsicht, wertTeile, HAUPT_KACHELN, NEBEN_KACHELN } from "../components/TeamCockpit.jsx";
 import OffenePunkte from "../components/OffenePunkte.jsx";
+import PersonLeser from "../components/PersonLeser.jsx";
+import ZieleTeam from "../components/ZieleTeam.jsx";
+import TeamKalender from "../components/TeamKalender.jsx";
 
 const AN = { "tagesbericht:modul": "an", "tagesbericht:design": "an", "tagesbericht:dialog": "an" };
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
-afterEach(() => { karte(undefined); D.offen = null; });
+afterEach(() => { karte(undefined); D.offen = null; D.ziele = null; });
 
 const plus = (iso, n) => new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + n)).toISOString().slice(0, 10);
 const werktage = (von, bis) => { const o = []; for (let d = von; d <= bis; d = plus(d, 1)) { const w = new Date(d + "T12:00:00Z").getUTCDay(); if (w >= 1 && w <= 5) o.push(d); } return o; };
@@ -133,5 +149,71 @@ describe("design3c · Offene Punkte (clés dialog + design AN)", () => {
     expect(h).toContain("Öffnen");
     expect(h).toContain("Erledigt");
     expect(h).toContain('aria-expanded="true"');
+  });
+});
+
+describe("design3c · Lesen (clé design AN)", () => {
+  const PERS = [{ profil_id: "p-ida", email: "ida@example.test", funktionen: [{ funktion_id: "f" }] }, { profil_id: "p-ole", email: "ole@example.test", funktionen: [] }];
+  it("le choix : la liste à gauche, l'état vide à droite, aucune personne active", () => {
+    karte(AN);
+    const h = renderToStaticMarkup(<PersonLeser profil={null} personen={PERS} namen={NAMEN} onWahl={() => {}} />);
+    expect(h).toContain('data-anker="tagesbericht.leser.wahl"');
+    expect(h).toMatch(/class="tb-lz-liste"[\s\S]*data-profil="p-ida"[\s\S]*data-profil="p-ole"/);
+    expect(h).toContain("tb-lz-leer");
+    expect(h).toContain("Wessen Bericht lesen?");
+    expect(h).not.toMatch(/\bSie\b|Wähle/);
+    expect(h).not.toContain("aria-current");
+    expect(h).toContain("1 Funktion");
+  });
+  it("une personne lue : la liste reste, elle seule est active ; le rapport à droite en lecture seule", () => {
+    karte(AN);
+    const h = renderToStaticMarkup(<PersonLeser profil="p-ole" personen={PERS} namen={NAMEN} ansicht="monat" onWahl={() => {}} />);
+    expect(h).toContain('data-anker="tagesbericht.leser"');
+    expect(h).toContain('data-gewaehlt="ja"');
+    expect((h.match(/aria-current="true"/g) || []).length).toBe(1);
+    expect(h).toMatch(/data-profil="p-ole" aria-current="true"/);
+    expect(h).toMatch(/class="tb-lz-bericht">[\s\S]*data-anker="tagesbericht.leser.andere"[\s\S]*BERICHT p-ole monat nurLesen/);
+  });
+});
+
+describe("design3c · Ziele (clé design AN)", () => {
+  const ZIELE = { ziele: [
+    { id: "z1", art: "funktion", funktion_id: "f-a", titel: "Rückfragen senken", von: "2026-10-01", bis: "2026-12-31", status: "aktiv", messart: "messpunkt",
+      richtung: "hoechstens", startwert: 12, zielwert: 4, einheit: "offen", messpunkte: [{ datum: "2026-11-20", wert: 7 }], schritte: [], version: 1 },
+    { id: "z2", art: "person", profil_id: "p-ida", titel: "Schulung", von: "2026-11-01", bis: "2027-04-30", status: "aktiv", messart: "meilensteine", stand: "offen", schritte: [] },
+  ] };
+  it("la grande carte : surtitre, chiffre, jauge, gestes repliés ; l'appel « Neues Ziel » ; les Entwicklungsziele en lignes", () => {
+    karte(AN);
+    D.ziele = ZIELE;
+    const h = renderToStaticMarkup(<ZieleTeam heute="2026-11-25" namen={NAMEN} />);
+    expect(h).toContain('class="tb-ziele tb-zt"');
+    const k = h.slice(h.indexOf('data-ziel="z1"'));
+    expect(k).toMatch(/class="tb-zt-ueber">Disposition</);
+    expect(k).toMatch(/class="tb-zt-gross">63<span class="tb-zt-einheit">%/);
+    expect(k).toContain("6 Bezüge in Berichten");
+    expect(k).toMatch(/<details class="tb-zt-aktionen"><summary class="tb-knopf tb-knopf--leise">Bearbeiten<\/summary>/);
+    expect(h).toMatch(/class="tb-zt-neu"[\s\S]*data-anker="tagesbericht.ziele.neu"/);
+    expect(h).toMatch(/class="tb-zt-zeile"[\s\S]*Ida Imker[\s\S]*Schulung/);
+    expect(h).not.toMatch(/<select/);
+  });
+});
+
+describe("design3c · Kalender (clé design AN)", () => {
+  const TK = { personen: [{ profil_id: "p-ida", email: "ida@example.test", person: null, funktionen: [funk("2026-11-01")],
+    tage: [tag("2026-11-02"), { ...tag("2026-11-03"), status: "urlaub", n_erledigt: 0 }] }] };
+  it("la grille : noms à part, rangées nommées, aucune infobulle, aujourd'hui marqué ; la carte du téléphone", () => {
+    karte(AN);
+    const h = renderToStaticMarkup(<TeamKalender team={TK} von="2026-11-01" bis="2026-11-30" heute="2026-11-25" namen={NAMEN} />);
+    expect(h).toMatch(/class="tb-tk-namen" aria-hidden="true">[\s\S]*data-profil-name="p-ida"[\s\S]*Ida Imker/);
+    expect(h).toMatch(/data-profil="p-ida"><span class="tb-tk-sr" role="rowheader">Ida Imker<\/span>/);
+    expect(h).not.toMatch(/ title="/);
+    expect(h).toMatch(/tb-tk-tag tb-monat-tag--heute" role="columnheader" data-datum="2026-11-25"/);
+    expect(h).toMatch(/data-datum="2026-11-03" aria-label="Ida Imker · 03\.11\.2026 · Urlaub"/);
+    const liste = h.slice(h.indexOf('class="tb-tk-liste"'));
+    expect(liste).toMatch(/data-profil-liste="p-ida"/);
+    expect((liste.match(/class="tb-tk-mini-leer"/g) || []).length).toBe(6);   // le 01.11.2026 est un dimanche
+    const leg = h.slice(h.indexOf("tb-tk-legende"));
+    expect(leg).toContain("Urlaub");
+    expect(leg).not.toContain("Büro");
   });
 });
