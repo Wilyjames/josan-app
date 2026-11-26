@@ -65,7 +65,9 @@ async function ruheLesen() {
 const gleich = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 /** (a) Les familles au repos maintenant. Clé AUS, pas encore lu ou refus : RUHE_LEER (aucune cloche ne se tait).
  *  Sans react-query (les sentinelles se montent aussi hors d'un QueryClientProvider : banc k4 glocken-waechter-nur-hinfaellig) :
- *  useState + useEffect seulement ; lecture au montage puis toutes les 15 minutes ; même contenu → MÊME tableau. */
+ *  useState + useEffect seulement ; lecture au montage, puis à chaque retour de l'écran au premier plan (`visibilitychange`
+ *  → visible, et `focus`) ; aucune minuterie répétée (règle schnell, cas 13) ; les écouteurs partent au démontage ;
+ *  même contenu → MÊME tableau. */
 export function useVorratRuhe() {
   const an = tagesberichtVorratRuheAn();
   const [stand, setStand] = useState(RUHE_LEER);
@@ -75,8 +77,16 @@ export function useVorratRuhe() {
     const setzen = (r) => { if (lebt) setStand((alt) => (r.length ? (gleich(alt, r) ? alt : r) : RUHE_LEER)); };
     const holen = () => ruheLesen().then(setzen, () => setzen(RUHE_LEER));
     holen();
-    const t = setInterval(holen, 15 * 60000);
-    return () => { lebt = false; clearInterval(t); };
+    const doc = typeof document !== "undefined" && document && typeof document.addEventListener === "function" ? document : null;
+    const win = typeof window !== "undefined" && window && typeof window.addEventListener === "function" ? window : null;
+    const sichtbar = () => { if (!doc || doc.visibilityState === undefined || doc.visibilityState === "visible") holen(); };
+    if (doc) doc.addEventListener("visibilitychange", sichtbar);
+    if (win) win.addEventListener("focus", sichtbar);
+    return () => {
+      lebt = false;
+      if (doc) doc.removeEventListener("visibilitychange", sichtbar);
+      if (win) win.removeEventListener("focus", sichtbar);
+    };
   }, [an]);
   return an ? stand : RUHE_LEER;
 }
