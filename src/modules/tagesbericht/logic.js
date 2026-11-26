@@ -14,7 +14,8 @@
 //      `vertretung_aktiv` ; + toute tâche qui a une entrée ce jour (le passé reste visible).
 //      Tri : position de la fonction, puis position de la tâche.
 //  · tagErfasst(tag) → bool : un texte (erledigt/geplant/zielbezug) OU un statut de
-//      STATUS_OHNE_BERICHT. Lit aussi la forme Team (n_erledigt / n_geplant / n_ziel).
+//      STATUS_OHNE_BERICHT. Lit aussi la forme Team (n_erledigt / n_geplant / n_ziel). Kompakt (20261126100000) :
+//      le Geplant du jour (`tag.geplant`, absent hier) compte comme un texte ; forme Team : il est dans n_geplant.
 //  · tagStunden(tag) → nombre|null : bis − von en heures décimales (8.5) ; null sans heure.
 //  · zeitVorschlag(bericht) → {von,bis} : person.std_* › standard › STANDARDZEIT.
 //  · zeitFuerTag(bericht, tag) → {von,bis}|null : l'heure du jour, sinon la proposition
@@ -128,7 +129,7 @@ export function tagErfasst(tag) {
   if (!tag) return false;
   if (STATUS_OHNE_BERICHT.includes(tag.status)) return true;
   if (Array.isArray(tag.eintraege)) {
-    return tag.eintraege.some((e) => e && TEXT_FELDER.some((f) => hatText(e[f])));
+    return tag.eintraege.some((e) => e && TEXT_FELDER.some((f) => hatText(e[f]))) || hatText(tag.geplant);
   }
   // forme Team : les comptes rendus par tagesbericht_team
   return (Number(tag.n_erledigt) || 0) + (Number(tag.n_geplant) || 0) + (Number(tag.n_ziel) || 0) > 0;
@@ -269,7 +270,7 @@ function abschliessen(k) {
   return k;
 }
 const zaehle = (tag, feld, nFeld) => (Array.isArray(tag.eintraege)
-  ? tag.eintraege.filter((e) => e && hatText(e[feld])).length
+  ? tag.eintraege.filter((e) => e && hatText(e[feld])).length + (feld === "geplant" && hatText(tag.geplant) ? 1 : 0)   // Kompakt : + le Geplant du jour (= n_geplant)
   : Number(tag[nFeld]) || 0);
 
 /** Les Kennzahlen d'une liste de jours (forme Bericht ou Team) sur [von, bis]. */

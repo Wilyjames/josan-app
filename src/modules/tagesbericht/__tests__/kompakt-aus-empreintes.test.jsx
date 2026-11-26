@@ -209,7 +209,11 @@ describe("kompakt · clé tagesbericht:kompakt AUS = le rendu de la base 08e40a6
     karte(KARTEN[name]);
     const ist = {};
     for (const fall of Object.keys(FAELLE)) ist[fall] = sha(rendern(fall));
-    if (process.env.KOMPAKT_EMPREINTE_AUFNEHMEN) { appendFileSync(process.env.KOMPAKT_EMPREINTE_AUFNEHMEN, JSON.stringify({ [name]: ist }) + "\n"); return; }
+    // N5 (k97p) : le mode d'enregistrement écrit les empreintes PUIS échoue — jamais un vert sans vérification
+    if (process.env.KOMPAKT_EMPREINTE_AUFNEHMEN) {
+      appendFileSync(process.env.KOMPAKT_EMPREINTE_AUFNEHMEN, JSON.stringify({ [name]: ist }) + "\n");
+      throw new Error("KOMPAKT_EMPREINTE_AUFNEHMEN posée : empreintes enregistrées, rien vérifié");
+    }
     expect(ist).toEqual(EMPREINTE[name]);
     for (const fall of Object.keys(FAELLE)) {
       const h = rendern(fall);

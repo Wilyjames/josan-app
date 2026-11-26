@@ -420,7 +420,8 @@ function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
   // On travaille sur une COPIE du jour : rien n'est à moitié écrit (le serveur est une transaction).
   const tag = alt ? kopie(alt) : { profil_id: ich, datum, status: null, von: null, bis: null, version: 1, nachgetragen: false, geaendert_am: null, korrekturen: [], eintraege: [] };
   const jetzt = new Date().toISOString();
-  const istErfasst = (g) => STATUS_OHNE_BERICHT.includes(g.status) || g.eintraege.some((e) => FELDER.some((f) => e[f] != null));
+  const istErfasst = (g) => STATUS_OHNE_BERICHT.includes(g.status) || g.eintraege.some((e) => FELDER.some((f) => e[f] != null))
+    || g.geplant != null;   // Kompakt : le Geplant du jour seul rend le jour saisi
   const warErfasst = alt ? istErfasst(alt) : false;
   // korrekturen : l'ancienne valeur pour status et von/bis ; un texte changé ne laisse que le fait (Art. 17).
   if (alt) {
@@ -472,7 +473,7 @@ function teamLesen(s, von, bis) {
         .map((z) => ({ funktion_id: z.funktion_id, art: z.art, gueltig_ab: z.gueltig_ab, gueltig_bis: z.gueltig_bis })),
       tage: s.tage.filter((g) => g.profil_id === profil_id && g.datum >= von && g.datum <= bis).sort((a, b) => nachTyp(a.datum, b.datum))
         .map((g) => ({ datum: g.datum, status: g.status, von: g.von, bis: g.bis, nachgetragen: g.nachgetragen,
-          n_erledigt: zaehle(g, "erledigt"), n_geplant: zaehle(g, "geplant"), n_ziel: zaehle(g, "zielbezug") })),
+          n_erledigt: zaehle(g, "erledigt"), n_geplant: zaehle(g, "geplant") + (g.geplant != null ? 1 : 0),   /* Kompakt : + le Geplant du jour */ n_ziel: zaehle(g, "zielbezug") })),
     })),
   };
 }

@@ -1,6 +1,6 @@
 -- Inverse de 20261126100000_tagesbericht_kompakt.sql : rend les corps d'avant, MOT POUR MOT
--- (20261124210000 pour tagesbericht_tag_json, 20261125120000 pour tagesbericht_tag_schreiben et
--- tagesbericht_text_schwaerzen), retire tagesbericht_kompakt_an(), puis la colonne tagesbericht_tage.geplant
+-- (20261124210000 pour tagesbericht_tag_json et tagesbericht_team, 20261125120000 pour tagesbericht_tag_schreiben et
+-- tagesbericht_text_schwaerzen, 20261124230000 pour tagesbericht_tag_erfasst), retire tagesbericht_kompakt_an(), puis la colonne tagesbericht_tage.geplant
 -- SEULEMENT si aucune ligne ne la porte (jamais de donnée perdue : sinon elle reste, ignorée, et un avis le dit).
 -- Aucun DELETE.
 
@@ -288,6 +288,74 @@ end;
 $$;
 revoke execute on function public.tagesbericht_text_schwaerzen(uuid, date, uuid, text, int) from public, anon;
 grant execute on function public.tagesbericht_text_schwaerzen(uuid, date, uuid, text, int) to authenticated, service_role;
+
+create or replace function public.tagesbericht_tag_erfasst(p_tag_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  return exists (select 1 from public.tagesbericht_tage g
+                  where g.id = p_tag_id
+                    and (g.status in ('urlaub', 'krank', 'frei')
+                         or exists (select 1 from public.tagesbericht_eintraege e where e.tag_id = g.id
+                                     and (nullif(btrim(coalesce(e.erledigt, '')), '') is not null
+                                       or nullif(btrim(coalesce(e.geplant, '')), '') is not null
+                                       or nullif(btrim(coalesce(e.zielbezug, '')), '') is not null))));
+end;
+$$;
+revoke all on function public.tagesbericht_tag_erfasst(uuid) from public, anon, authenticated;
+grant execute on function public.tagesbericht_tag_erfasst(uuid) to service_role;
+
+create or replace function public.tagesbericht_team(p_von date, p_bis date)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if public.tagesbericht_konto() <> 'leitung' then
+    raise exception 'Keine Berechtigung' using errcode = '42501';
+  end if;
+  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 400 then
+    raise exception 'Zeitraum ungültig (höchstens 400 Tage)' using errcode = '22023';
+  end if;
+  return jsonb_build_object(
+    'standard', (select e.wert from public.tagesbericht_einstellungen e where e.schluessel = 'standardzeit'),
+    'personen', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'profil_id', w.profil_id,
+               'email', (select p.email from public.profiles p where p.id = w.profil_id),
+               'person', (select jsonb_build_object('std_von', to_char(x.std_von, 'HH24:MI'), 'std_bis', to_char(x.std_bis, 'HH24:MI'), 'farbe', x.farbe)
+                            from public.tagesbericht_personen x where x.profil_id = w.profil_id),
+               'funktionen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'art', z.art,
+                                 'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis) order by z.funktion_id)
+                                from public.tagesbericht_zuordnungen z
+                               where z.profil_id = w.profil_id and z.archiviert_am is null
+                                 and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)), '[]'::jsonb),
+               'tage', coalesce((select jsonb_agg(jsonb_build_object(
+                           'datum', g.datum, 'status', g.status,
+                           'von', to_char(g.von, 'HH24:MI'), 'bis', to_char(g.bis, 'HH24:MI'), 'nachgetragen', g.nachgetragen,
+                           'n_erledigt', (select count(*) from public.tagesbericht_eintraege e where e.tag_id = g.id and e.erledigt is not null),
+                           'n_geplant', (select count(*) from public.tagesbericht_eintraege e where e.tag_id = g.id and e.geplant is not null),
+                           'n_ziel', (select count(*) from public.tagesbericht_eintraege e where e.tag_id = g.id and e.zielbezug is not null))
+                           order by g.datum)
+                          from public.tagesbericht_tage g
+                         where g.profil_id = w.profil_id and g.archiviert_am is null and g.datum between p_von and p_bis), '[]'::jsonb))
+             order by w.profil_id)
+        from (select z.profil_id from public.tagesbericht_zuordnungen z
+               where z.archiviert_am is null and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)
+              union
+              select g.profil_id from public.tagesbericht_tage g
+               where g.archiviert_am is null and g.datum between p_von and p_bis) w), '[]'::jsonb)
+  );
+end;
+$$;
+revoke execute on function public.tagesbericht_team(date, date) from public, anon;
+grant execute on function public.tagesbericht_team(date, date) to authenticated, service_role;
 
 drop function if exists public.tagesbericht_kompakt_an();
 

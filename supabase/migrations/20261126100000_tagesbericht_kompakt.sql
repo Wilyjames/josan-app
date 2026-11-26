@@ -19,14 +19,17 @@
 --     futur n'en accepte pas (22023, comme les textes) ; rejeu identique, korrekturen (le FAIT, jamais le contenu) ;
 --   ⑤ tagesbericht_text_schwaerzen : feld « geplant » SANS tâche = le Geplant du jour (Art. 17), seulement s'il existe ;
 --     sinon le refus d'hier (« Schwärzen: Feld ungültig », 22023).
+--   ⑥ « saisi » (réserve R2 du verdict k97p) : un jour qui n'a QUE le Geplant du jour est saisi partout —
+--     tagesbericht_tag_erfasst (donc soll_tage, Stand, rappels), v_war_erfasst / v_nach de tag_schreiben (④), et
+--     tagesbericht_team.n_geplant (+1 si le jour en a un : Cockpit, Kalender, logic.tagErfasst de la forme Team).
 --  Clé AUS (absente) et colonne vide : chaque appel rend ce qu'il rendait hier. Les jours passés ne sont JAMAIS réécrits
 --  (leurs geplant / zielbezug / ziel_id / hindernis_art par Aufgabe restent, lus comme avant).
 --  Inchangés, et pourquoi : tagesbericht_lesen et tagesbericht_auskunft lisent le jour par tag_json (③) ; la purge
---  efface des lignes entières de tagesbericht_tage (la colonne part avec) ; tagesbericht_tag_erfasst, tagesbericht_team
---  (n_geplant), tagesbericht_vorschlag_lesen (letzter_tag) ne comptent que les Aufgaben (points ouverts du lot) ;
+--  efface des lignes entières de tagesbericht_tage (la colonne part avec) ; tagesbericht_vorschlag_lesen (letzter_tag)
+--  ne compte que les Aufgaben (le client le complète, VorschlagPanel) ;
 --  Übergabe, Vertretung, Ablauf, Josan, Ziele, Lernen ne lisent pas le Geplant au serveur.
---  Droits : revoke public/anon, grant authenticated/service_role pour les deux écrivains (inchangés) ; tag_json et
---  kompakt_an : service_role seulement. SECURITY DEFINER, search_path ''. Aucun DELETE. Paie : aucun lien.
+--  Droits : revoke public/anon, grant authenticated/service_role pour les deux écrivains et team (inchangés) ; tag_json,
+--  tag_erfasst et kompakt_an : service_role seulement. SECURITY DEFINER, search_path ''. Aucun DELETE. Paie : aucun lien.
 --  Inverse : supabase/rollback/20261126100000_tagesbericht_kompakt_inverse.sql (les corps d'avant, à l'octet).
 --  Bancs : src/modules/tagesbericht/__tests__/kompakt-pglite.test.js
 -- ============================================================
@@ -251,7 +254,8 @@ begin
     v_tag_id := alt.id;
     v_war_erfasst := alt.status in ('urlaub', 'krank', 'frei')
       or exists (select 1 from public.tagesbericht_eintraege e where e.tag_id = alt.id
-                  and (e.erledigt is not null or e.geplant is not null or e.zielbezug is not null));
+                  and (e.erledigt is not null or e.geplant is not null or e.zielbezug is not null))
+      or alt.geplant is not null;   -- Kompakt : le Geplant du jour seul rend le jour saisi
     if alt.status is distinct from v_status then
       v_korr := v_korr || jsonb_build_object('feld', 'status', 'vorher', alt.status, 'am', now());
     end if;
@@ -296,7 +300,8 @@ begin
   v_nach := p_datum < v_heute - 7 and not v_war_erfasst
     and (v_status in ('urlaub', 'krank', 'frei')
          or exists (select 1 from public.tagesbericht_eintraege e where e.tag_id = v_tag_id
-                     and (e.erledigt is not null or e.geplant is not null or e.zielbezug is not null)));
+                     and (e.erledigt is not null or e.geplant is not null or e.zielbezug is not null))
+         or (case when v_mit_geplant then v_geplant else alt.geplant end) is not null);   -- Kompakt
 
   update public.tagesbericht_tage g set status = v_status, von = v_von, bis = v_bis,
     version = case when alt.id is null then g.version else g.version + 1 end,
@@ -386,3 +391,76 @@ end;
 $$;
 revoke execute on function public.tagesbericht_text_schwaerzen(uuid, date, uuid, text, int) from public, anon;
 grant execute on function public.tagesbericht_text_schwaerzen(uuid, date, uuid, text, int) to authenticated, service_role;
+
+-- ⑥ ---------------------------------------------------------------------------
+create or replace function public.tagesbericht_tag_erfasst(p_tag_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  return exists (select 1 from public.tagesbericht_tage g
+                  where g.id = p_tag_id
+                    and (g.status in ('urlaub', 'krank', 'frei')
+                         or exists (select 1 from public.tagesbericht_eintraege e where e.tag_id = g.id
+                                     and (nullif(btrim(coalesce(e.erledigt, '')), '') is not null
+                                       or nullif(btrim(coalesce(e.geplant, '')), '') is not null
+                                       or nullif(btrim(coalesce(e.zielbezug, '')), '') is not null))
+                         -- Kompakt (20261126100000) : le Geplant du jour seul suffit aussi
+                         or nullif(btrim(coalesce(g.geplant, '')), '') is not null));
+end;
+$$;
+revoke all on function public.tagesbericht_tag_erfasst(uuid) from public, anon, authenticated;
+grant execute on function public.tagesbericht_tag_erfasst(uuid) to service_role;
+
+create or replace function public.tagesbericht_team(p_von date, p_bis date)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if public.tagesbericht_konto() <> 'leitung' then
+    raise exception 'Keine Berechtigung' using errcode = '42501';
+  end if;
+  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 400 then
+    raise exception 'Zeitraum ungültig (höchstens 400 Tage)' using errcode = '22023';
+  end if;
+  return jsonb_build_object(
+    'standard', (select e.wert from public.tagesbericht_einstellungen e where e.schluessel = 'standardzeit'),
+    'personen', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'profil_id', w.profil_id,
+               'email', (select p.email from public.profiles p where p.id = w.profil_id),
+               'person', (select jsonb_build_object('std_von', to_char(x.std_von, 'HH24:MI'), 'std_bis', to_char(x.std_bis, 'HH24:MI'), 'farbe', x.farbe)
+                            from public.tagesbericht_personen x where x.profil_id = w.profil_id),
+               'funktionen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'art', z.art,
+                                 'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis) order by z.funktion_id)
+                                from public.tagesbericht_zuordnungen z
+                               where z.profil_id = w.profil_id and z.archiviert_am is null
+                                 and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)), '[]'::jsonb),
+               'tage', coalesce((select jsonb_agg(jsonb_build_object(
+                           'datum', g.datum, 'status', g.status,
+                           'von', to_char(g.von, 'HH24:MI'), 'bis', to_char(g.bis, 'HH24:MI'), 'nachgetragen', g.nachgetragen,
+                           'n_erledigt', (select count(*) from public.tagesbericht_eintraege e where e.tag_id = g.id and e.erledigt is not null),
+                           -- Kompakt (20261126100000) : le Geplant du jour compte comme un Geplant (vide : le compte d'hier)
+                           'n_geplant', (select count(*) from public.tagesbericht_eintraege e where e.tag_id = g.id and e.geplant is not null)
+                                        + case when g.geplant is not null then 1 else 0 end,
+                           'n_ziel', (select count(*) from public.tagesbericht_eintraege e where e.tag_id = g.id and e.zielbezug is not null))
+                           order by g.datum)
+                          from public.tagesbericht_tage g
+                         where g.profil_id = w.profil_id and g.archiviert_am is null and g.datum between p_von and p_bis), '[]'::jsonb))
+             order by w.profil_id)
+        from (select z.profil_id from public.tagesbericht_zuordnungen z
+               where z.archiviert_am is null and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)
+              union
+              select g.profil_id from public.tagesbericht_tage g
+               where g.archiviert_am is null and g.datum between p_von and p_bis) w), '[]'::jsonb)
+  );
+end;
+$$;
+revoke execute on function public.tagesbericht_team(date, date) from public, anon;
+grant execute on function public.tagesbericht_team(date, date) to authenticated, service_role;

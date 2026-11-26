@@ -428,7 +428,13 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     for (const id of geschriebenAus(out.tag)) z.geschrieben.add(id);
     setNachgetragen(!!out.tag.nachgetragen);
     setFehler(null);
-    if (z.entwurf === gesendet) { z.dirty = false; z.beruehrt.clear(); ablageLoeschen(z.schluessel); setStand("gespeichert"); }
+    // Kompakt · garde d'ordre (réserve R1 k97p) : un Geplant du jour envoyé que le serveur ne rend pas (serveur sans
+    // 20261126100000, qui ignore p_tag.geplant) n'est PAS perdu en silence — le brouillon reste, l'erreur se dit.
+    const verloren = typeof gesendet.geplant === "string" && leerZuNull(gesendet.geplant) !== null && out.tag.geplant == null;
+    if (verloren) {
+      z.dirty = true; ablegen(); setStand("ungespeichert");
+      setFehler({ ziel: "geplant", text: tt("Geplant für den Tag nicht gespeichert — der Server kennt dieses Feld noch nicht. Der Text bleibt auf diesem Gerät.") });
+    } else if (z.entwurf === gesendet) { z.dirty = false; z.beruehrt.clear(); ablageLoeschen(z.schluessel); setStand("gespeichert"); }
     else { ablegen(); setStand("ungespeichert"); }              // frappe pendant l'envoi : le brouillon passe sur la version neuve
     if (schnell) {
       setGespeichertUm(uhrzeit(out.tag.geaendert_am) || uhrzeit(new Date()));
@@ -600,9 +606,17 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     planen();                                                  // (une heure incomplète ne part pas seule)
   };
 
+  // Kompakt · N6 : les champs d'Aufgabe qui avaient un texte au serveur à l'ouverture du jour (« thema|feld »)
+  const anfangsFelder = useMemo(() => new Set(((serverTag && serverTag.eintraege) || []).flatMap((e) => (e && e.thema_id
+    ? ALT_FELDER.filter((f) => e[f] != null && !istLeer(String(e[f]))).map((f) => e.thema_id + "|" + f) : []))), [datum]);   // eslint-disable-line react-hooks/exhaustive-deps -- l'ouverture du jour seulement
   // Kompakt : un champ d'Aufgabe autre qu'Erledigt est montré s'il a DÉJÀ un texte (serveur, brouillon, saisie proposée,
   // ou noirci à l'instant en lecture) ; le Geplant d'une Aufgabe qui n'en montre pas reçoit les ajouts au Geplant du JOUR.
   const altGesetzt = (themaId, f) => {
+    // N6 (k97p) : un champ qui avait un texte à l'ouverture du jour reste montré (le vider ne le fait pas disparaître)
+    if (anfangsFelder.has(themaId + "|" + f)) return true;
+    return altGesetztRoh(themaId, f);
+  };
+  const altGesetztRoh = (themaId, f) => {
     const e = ((serverTag && serverTag.eintraege) || []).find((x) => x && x.thema_id === themaId);
     if (e && e[f] != null && !istLeer(String(e[f]))) return true;
     const w = ((entwurf.eintraege || {})[themaId] || {})[f];

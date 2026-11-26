@@ -24,7 +24,8 @@ const INVERSE = path.join(ROOT, "supabase", "rollback", "20261126100000_tagesber
 const BASIS = path.join(ROOT, "supabase", "migrations", "20261124210000_tagesbericht_basis.sql");
 const FIX6 = path.join(ROOT, "supabase", "migrations", "20261125120000_tagesbericht_kein_40001.sql");
 const FUNKTIONEN = ["tagesbericht_tag_json(uuid)", "tagesbericht_tag_schreiben(date,jsonb,integer)",
-  "tagesbericht_text_schwaerzen(uuid,date,uuid,text,integer)"];
+  "tagesbericht_text_schwaerzen(uuid,date,uuid,text,integer)", "tagesbericht_tag_erfasst(uuid)", "tagesbericht_team(date,date)"];
+const ERINNERUNG = path.join(ROOT, "supabase", "migrations", "20261124230000_tagesbericht_erinnerung.sql");
 
 const uid = (i) => `00000000-0000-4000-8000-0000112610${String(i).padStart(2, "0")}`;
 const K = Object.freeze({
@@ -209,6 +210,31 @@ describe("kompakt · 20261126100000 — le Geplant du jour", () => {
     expect(block(inv, "tagesbericht_tag_schreiben", "date, jsonb, int")).toBe(block(lies(FIX6), "tagesbericht_tag_schreiben", "date, jsonb, int"));
     expect(block(inv, "tagesbericht_text_schwaerzen", "uuid, date, uuid, text, int"))
       .toBe(block(lies(FIX6), "tagesbericht_text_schwaerzen", "uuid, date, uuid, text, int"));
+    expect(block(inv, "tagesbericht_tag_erfasst", "uuid")).toBe(block(lies(ERINNERUNG), "tagesbericht_tag_erfasst", "uuid"));
+    expect(block(inv, "tagesbericht_team", "date, date")).toBe(block(lies(BASIS), "tagesbericht_team", "date, date"));
+  });
+
+  it("⑤bis R2 (k97p) : un jour qui n'a QUE le Geplant du jour est saisi — tag_erfasst, soll_tage, nachgetragen, team", async () => {
+    const d = (await eins(`select max(x)::date::text d from generate_series(public.tagesbericht_heute() - 20, public.tagesbericht_heute() - 8, interval '1 day') x
+      where extract(isodow from x) < 6 and not (x::date = any (public.tagesbericht_feiertage_rp(extract(year from x)::int)))`)).d;
+    const r = await schreiben("bea", d, { status: null, geplant: "Nur der Plan", eintraege: [] });
+    expect(r.geplant).toBe("Nur der Plan");
+    expect(r.nachgetragen).toBe(true);                                   // v_nach : le jour DEVIENT saisi, > 7 jours après
+    const id = (await eins("select id from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, d])).id;
+    expect((await eins("select public.tagesbericht_tag_erfasst($1) e", [id])).e).toBe(true);
+    expect((await eins("select erfasst from public.tagesbericht_soll_tage($1, $2, $2) where datum = $2", [K.bea.sub, d])).erfasst).toBe(true);
+    const team = await rpc("gf", "select public.tagesbericht_team($1, $1) r", [d]);
+    const t = team.personen.find((p) => p.profil_id === K.bea.sub).tage.find((x) => x.datum === d);
+    expect(t).toMatchObject({ n_erledigt: 0, n_geplant: 1, n_ziel: 0 });
+    // v_war_erfasst : le jour était déjà saisi par son seul Geplant — ajouter un texte ne le rend pas « nachgetragen » une 2e fois
+    const r2 = await schreiben("bea", d, { status: null, geplant: "Nur der Plan", eintraege: [{ thema_id: T.tank, erledigt: "doch was" }] }, r.version);
+    expect(r2.nachgetragen).toBe(true);
+    const k = (await eins("select korrekturen k from public.tagesbericht_tage where id = $1", [id])).k;
+    expect(k).toEqual([]);
+    // vidé : plus saisi (rien d'autre), le compte d'hier
+    const r3 = await schreiben("bea", d, { status: null, geplant: null, eintraege: [{ thema_id: T.tank, erledigt: null }] }, r2.version);
+    expect(r3).not.toHaveProperty("geplant");
+    expect((await eins("select public.tagesbericht_tag_erfasst($1) e", [id])).e).toBe(false);
   });
 
   it("⑥ aller → retour (corps et droits à l'octet ; la colonne reste tant qu'elle porte des données) → re-aller", async () => {
