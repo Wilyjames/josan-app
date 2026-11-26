@@ -981,10 +981,34 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
     expect(wert(".tb-schnell-leiste", "bottom")).toBe("0");
     expect(wert(".tb-schnell-leiste", "background")).toBe("var(--flaeche)");
     expect(DECLS.filter((d) => d.prop === "z-index")).toEqual([]);
-    const statisch = DECLS.filter((d) => d.prop === "position" && d.value === "static");
+    // R1 k1jh : le repli :focus-within ne vit que sous @supports not selector(:has(…)) — banc suivant
+    const statisch = DECLS.filter((d) => d.prop === "position" && d.value === "static" && !/^not selector\(:has\(/.test(d.at));
     // FIX9 · M3-4 n°1 : seul le focus d'un CHAMP (le clavier) rend la barre statique — jamais celui d'un bouton (puce, Wie immer…)
     expect(statisch.map((d) => d.sel + "|" + d.at)).toEqual([".tb-tag:has(:is(textarea,input):focus)>.tb-schnell-leiste|(max-width:639.98px)"]);
     expect(statisch.some((d) => /focus-within/.test(d.sel))).toBe(false);
+  });
+  it("R1 k1jh : au téléphone, les DEUX sélecteurs — :has() (navigateur moderne) ET le repli :focus-within, seul sous @supports not selector(:has(…))", () => {
+    // chaque règle `position: static` de la barre, avec la chaîne de ses @-règles (de l'intérieur vers l'extérieur)
+    const regeln = [];
+    ARBRE.walkDecls((d) => {
+      if (d.prop !== "position" || d.value !== "static" || !/tb-schnell-leiste/.test(d.parent.selector || "")) return;
+      const kette = [];
+      for (let p = d.parent.parent; p && p.type === "atrule"; p = p.parent) kette.push("@" + p.name + " " + p.params.replace(/\s+/g, " ").trim());
+      regeln.push({ sel: d.parent.selector.replace(/\s+/g, " ").trim(), kette });
+    });
+    const modern = regeln.find((r) => /:has\(/.test(r.sel));
+    const repli = regeln.find((r) => /:focus-within/.test(r.sel));
+    expect(modern, "règle :has()").toBeTruthy();
+    expect(repli, "repli :focus-within (sans lui, Safari < 15.4 garde la barre collante sur le clavier)").toBeTruthy();
+    expect(regeln).toHaveLength(2);
+    expect(modern.kette).toEqual(["@media (max-width:639.98px)"]);
+    expect(repli.sel).toBe(".tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within)");   // un focus DANS la barre la laisse collante
+    expect(repli.kette).toEqual(["@supports not selector(:has(a))", "@media (max-width:639.98px)"]);
+    // jamais dans une même liste : un navigateur sans :has() jetterait la règle entière
+    expect(/:has\(/.test(repli.sel) || /focus-within/.test(modern.sel)).toBe(false);
+    // le moteur de cascade du banc (navigateur moderne) ignore @supports : le focus d'un bouton laisse la barre collante
+    const knopf = R.rechnen(PILE("hell", el("div", "tb-tag"), el("div", "tb-schnell-leiste")), { breite: 390 });
+    expect(knopf.get("position").wert).toBe("sticky");
   });
   it("FIX9 · B1 : au téléphone (≤ 620 px, la barre mobile fixe de la coque), la barre colle AU-DESSUS de .mobbar ; au bureau, elle laisse la place du rond Josan", () => {
     expect(wert(".tb-schnell-leiste", "bottom", "(max-width:620.98px)")).toBe("calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))");
