@@ -85,6 +85,17 @@
 //  F4 (clé tagesbericht:diktat) : en écriture, un micro sous chaque champ SEULEMENT si la reconnaissance tourne sur
 //  l'appareil (diktat.lokalBereit, toujours en de-DE) ; le texte dicté final s'ajoute au champ comme une frappe ; un SEUL
 //  « Zustimmung zurückziehen » pour tout l'écran (DiktatZustimmungLeiste). Clés AUS : le rendu d'hier.
+//  KOMPAKT (clé tagesbericht:kompakt, 26.11.2026 — demande de la propriétaire) : `kompakt = tagesberichtKompaktAn()`, en
+//  écriture seulement, jamais pour une absence à l'avance. AN :
+//   · chaque Aufgabe n'a plus que « Erledigt » ; un Geplant ou un Zielbezug DÉJÀ écrit (serveur, brouillon ou saisie
+//     proposée) reste montré et part tel quel (rien n'est jamais effacé ni réécrit) ; Bezug zu Ziel / Hindernis ne sont
+//     plus proposés (ZielBezugWahl `nurGesetzt` : seulement un lien déjà posé) ;
+//   · UN « Geplante Tätigkeiten » pour tout le jour, à la fin du Tagesbericht, après la dernière Aufgabe : `entwurf.geplant`
+//     → p_tag.geplant (tagesbericht_tage.geplant, 20261126100000) ; même brouillon, même envoi, même conflit ;
+//   · les gestes qui AJOUTENT au Geplant d'une Aufgabe (« Noch offen », Vorschlag, Josan, Wochenvorrat) ajoutent au
+//     Geplant du jour quand celui de l'Aufgabe n'est pas montré.
+//  En lecture, clé AN : un Geplant / Zielbezug vide d'une Aufgabe n'est plus montré. Le Geplant du jour se LIT dès qu'il
+//  existe (clé AN ou AUS : la donnée n'existe que si elle a été écrite sous la clé). Clé AUS : l'éditeur d'hier.
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -116,6 +127,16 @@ import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant überneh
 // E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZielBezugWahl from "./ZielBezugWahl.jsx";
+// Kompakt (26.11.2026) : un seul « Geplant » pour le jour, à la fin (clé tagesbericht:kompakt).
+import { tagesberichtKompaktAn } from "../schalter.js";
+import { TEXT_MAX } from "../konstanten.js";
+import SchreibFeld from "./SchreibFeld.jsx";
+import TextAnzeige from "./TextAnzeige.jsx";
+
+/** Kompakt : le champ du jour (même libellé et même aide que le Geplant d'une Aufgabe). */
+const TAG_GEPLANT = FELDER.find((f) => f.key === "geplant");
+/** Kompakt : les champs d'une Aufgabe autres qu'Erledigt, montrés seulement s'ils ont déjà un texte. */
+const ALT_FELDER = Object.freeze(["geplant", "zielbezug"]);
 
 /** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
  *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
@@ -146,7 +167,9 @@ const offline = () => typeof navigator !== "undefined" && !!navigator && navigat
 const tagAusBericht = (bericht, datum) => ((bericht && bericht.tage) || []).find((t) => t && t.datum === datum) || null;
 
 /** Le brouillon local d'un jour : les textes en chaînes (jamais null dans un champ). */
-function entwurfAus(tag) {
+//  Kompakt : `geplant` (le Geplant du jour, chaîne) n'y est que si la clé est allumée (`mitTag`) — sinon le brouillon
+//  d'hier, mêmes clés, et p_tag ne le porte pas (le serveur garde alors la valeur du jour).
+function entwurfAus(tag, mitTag = false) {
   const eintraege = {};
   for (const e of (tag && tag.eintraege) || []) {
     if (!e || !e.thema_id) continue;
@@ -154,11 +177,12 @@ function entwurfAus(tag) {
     for (const k of FELD_KEYS) z[k] = e[k] == null ? "" : String(e[k]);
     eintraege[e.thema_id] = z;
   }
-  return { status: (tag && tag.status) || "", von: (tag && tag.von) || null, bis: (tag && tag.bis) || null, eintraege };
+  const basis = { status: (tag && tag.status) || "", von: (tag && tag.von) || null, bis: (tag && tag.bis) || null, eintraege };
+  return mitTag ? { ...basis, geplant: tag && tag.geplant != null ? String(tag.geplant) : "" } : basis;
 }
 
 /** Un brouillon relu du stockage, remis en forme (ou null s'il est illisible). */
-function entwurfPruefen(x) {
+function entwurfPruefen(x, mitTag = false) {
   if (!x || typeof x !== "object" || !x.eintraege || typeof x.eintraege !== "object") return null;
   const eintraege = {};
   for (const [id, e] of Object.entries(x.eintraege)) {
@@ -168,7 +192,8 @@ function entwurfPruefen(x) {
     eintraege[id] = z;
   }
   const zeit = (v) => (typeof v === "string" && /^\d{2}:\d{2}$/.test(v) ? v : null);
-  return { status: typeof x.status === "string" ? x.status : "", von: zeit(x.von), bis: zeit(x.bis), eintraege };
+  const basis = { status: typeof x.status === "string" ? x.status : "", von: zeit(x.von), bis: zeit(x.bis), eintraege };
+  return mitTag && typeof x.geplant === "string" ? { ...basis, geplant: x.geplant } : basis;   // Kompakt : le Geplant du jour
 }
 
 /** Ce qui, des champs touchés en local, diffère du serveur : { status | zeit:{von,bis} | "<thema>:<feld>": text }. */
@@ -178,6 +203,11 @@ function restAus(lokal, beruehrt, server) {
     if (k === "status") { if ((lokal.status || "") !== (server.status || "")) r.status = lokal.status || ""; continue; }
     if (k === "zeit") {
       if ((lokal.von || null) !== (server.von || null) || (lokal.bis || null) !== (server.bis || null)) r.zeit = { von: lokal.von || null, bis: lokal.bis || null };
+      continue;
+    }
+    if (k === "geplant") {   // Kompakt : le Geplant du jour
+      const a = String(lokal.geplant || ""), b = String(server.geplant || "");
+      if (a.trim() && a.trim() !== b.trim()) r.geplant = a;
       continue;
     }
     const i = k.lastIndexOf(":");
@@ -191,12 +221,12 @@ function restAus(lokal, beruehrt, server) {
 }
 
 /** Le départ d'un jour : le serveur, ou le brouillon local de la MÊME version ; un brouillon plus vieux n'est que proposé. */
-function startAus(serverTag, serverVersion, schluessel, mitAblage) {
-  const server = entwurfAus(serverTag);
+function startAus(serverTag, serverVersion, schluessel, mitAblage, mitTag = false) {
+  const server = entwurfAus(serverTag, mitTag);
   const nur = { entwurf: server, dirty: false, beruehrt: [], rest: null };
   if (!mitAblage) return nur;
   const roh = ablageLesen(schluessel);
-  const lokal = roh && typeof roh === "object" ? entwurfPruefen(roh.entwurf) : null;
+  const lokal = roh && typeof roh === "object" ? entwurfPruefen(roh.entwurf, mitTag) : null;
   if (!lokal) return nur;
   const beruehrt = Array.isArray(roh.beruehrt) ? roh.beruehrt.filter((k) => typeof k === "string") : [];
   if ((roh.version == null ? null : roh.version) === serverVersion) return { entwurf: lokal, dirty: true, beruehrt, rest: null };
@@ -214,6 +244,8 @@ const leerZuNull = (s) => { const t = s == null ? "" : String(s); return istLeer
 function pTagAus(entwurf, themaIds, geschrieben) {
   const ids = [...new Set([...themaIds, ...Object.keys(entwurf.eintraege)])];
   return {
+    // Kompakt : le Geplant du jour, seulement s'il est dans le brouillon (clé AN) ; sinon p_tag d'hier
+    ...(typeof entwurf.geplant === "string" ? { geplant: leerZuNull(entwurf.geplant) } : {}),
     status: entwurf.status || null,
     von: entwurf.von || null,
     bis: entwurf.bis || null,
@@ -227,7 +259,8 @@ function pTagAus(entwurf, themaIds, geschrieben) {
 /** Les tâches qui ont une entrée au serveur ce jour-là (rendue par lesen ou par l'écriture). */
 const geschriebenAus = (tag) => new Set(((tag && tag.eintraege) || []).map((e) => e && e.thema_id).filter(Boolean));
 
-const hatText = (entwurf) => Object.values(entwurf.eintraege).some((e) => FELD_KEYS.some((k) => leerZuNull(e && e[k]) !== null));
+const hatText = (entwurf) => Object.values(entwurf.eintraege).some((e) => FELD_KEYS.some((k) => leerZuNull(e && e[k]) !== null))
+  || (typeof entwurf.geplant === "string" && leerZuNull(entwurf.geplant) !== null);
 
 function zeitProblem(von, bis) {
   if (!von !== !bis) return tt("Von und Bis gehören zusammen");
@@ -297,6 +330,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const nurLesen = !!nurLesenProp || (zukunft && !imVoraus);
   // F1 : la saisie éclair, jamais en lecture (la GF, un lecteur, un jour au-delà de J+90)
   const schnell = !nurLesen && sicher(() => tagesberichtSchnellAn(), false) === true;
+  // Kompakt : la clé (lue aussi en lecture : un champ vide d'Aufgabe n'est plus montré) ; la saisie compacte, jamais
+  // en lecture ni pour une absence à l'avance
+  const kompaktKarte = sicher(() => tagesberichtKompaktAn(), false) === true;
+  const kompakt = !nurLesen && !imVoraus && kompaktKarte;
   const eigen = useId();
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
@@ -308,7 +345,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const vorschlag = useMemo(() => sicher(() => zeitVorschlag(bericht), null), [bericht]);
 
   const schluessel = entwurfSchluesselFuer(bericht, datum);
-  const [start] = useState(() => startAus(serverTag, serverVersion, schluessel, !nurLesen));
+  const [start] = useState(() => startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt));
   const [entwurf, setEntwurf] = useState(start.entwurf);
   const [rest, setRest] = useState(start.rest);        // la saisie non enregistrée, proposée sous ses champs
   const [stand, setStand] = useState(start.dirty ? "ungespeichert" : "gespeichert");   // + speichert · konflikt · offline
@@ -426,7 +463,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const aufsetzen = () => {
     const z = box.current;
     const st = z.serverTag;
-    const server = entwurfAus(st);
+    const server = entwurfAus(st, kompakt);
     const neuRest = restAus(z.entwurf, [...z.beruehrt], server);
     if (z.timer) { clearTimeout(z.timer); z.timer = null; }
     Object.assign(z, { version: z.serverVersion, dirty: false, beruehrt: new Set(), konflikt: false, nochmal: false, letztes: "",
@@ -475,7 +512,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     // Relecture du serveur : il fait foi dans les champs. Après un conflit, ce qui avait été tapé
     // n'est pas jeté : il est PROPOSÉ sous ses champs (rest), jamais appliqué seul.
     if (!tagWechsel) { aufsetzen(); return; }                  // B2 (a) : la relecture n'efface jamais la frappe
-    const neu = startAus(serverTag, serverVersion, schluessel, !nurLesen);
+    const neu = startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt);
     Object.assign(z, { datum, schluessel, version: serverVersion, dirty: neu.dirty, beruehrt: new Set(neu.beruehrt),
       konflikt: false, nochmal: false, letztes: "", entwurf: neu.entwurf, geschrieben: geschriebenAus(serverTag) });
     setEntwurf(z.entwurf);
@@ -563,6 +600,26 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     planen();                                                  // (une heure incomplète ne part pas seule)
   };
 
+  // Kompakt : un champ d'Aufgabe autre qu'Erledigt est montré s'il a DÉJÀ un texte (serveur, brouillon, saisie proposée,
+  // ou noirci à l'instant en lecture) ; le Geplant d'une Aufgabe qui n'en montre pas reçoit les ajouts au Geplant du JOUR.
+  const altGesetzt = (themaId, f) => {
+    const e = ((serverTag && serverTag.eintraege) || []).find((x) => x && x.thema_id === themaId);
+    if (e && e[f] != null && !istLeer(String(e[f]))) return true;
+    const w = ((entwurf.eintraege || {})[themaId] || {})[f];
+    if (w != null && !istLeer(String(w))) return true;
+    return !!(rest && rest[themaId + ":" + f] != null) || geschwaerzt.has(datum + "|" + themaId + "|" + f);
+  };
+  const felderFuer = (themaId) => ["erledigt", ...ALT_FELDER.filter((f) => altGesetzt(themaId, f))];
+  const geplantZumTag = (themaId) => kompakt && (themaId == null || !altGesetzt(themaId, "geplant"));
+  /** Kompakt : le Geplant du jour devient `wie(alt)` — par le même chemin qu'une frappe (brouillon, pause, envoi). */
+  const tagGeplantSetzen = (wie) => {
+    if (!kompakt) return;
+    const alt = String(box.current.entwurf.geplant || "");
+    const neu = wie(alt);
+    if (neu == null || neu === alt) return;
+    aendern((a) => ({ ...a, geplant: neu }), "geplant");
+  };
+
   // C1 : « In Geplant übernehmen » — une fois par geste, seulement sur un jour éditable et une tâche du jour.
   const zusatzGemacht = useRef("");
   useEffect(() => {
@@ -571,7 +628,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     const schluessel = `${g.id}|${g.n}`;
     if (zusatzGemacht.current === schluessel) return;
     zusatzGemacht.current = schluessel;
-    aendern((alt) => {
+    if (geplantZumTag(g.thema_id)) tagGeplantSetzen((alt) => geplantMitZeile(alt, g.zeile));   // Kompakt : au Geplant du jour
+    else aendern((alt) => {
       const e = { erledigt: "", geplant: "", zielbezug: "", ...(alt.eintraege[g.thema_id] || {}) };
       return { ...alt, eintraege: { ...alt.eintraege, [g.thema_id]: { ...e, geplant: geplantMitZeile(e.geplant, g.zeile) } } };
     }, g.thema_id + ":geplant");
@@ -586,6 +644,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   /** F1 : ajouter un Punkt du dernier rapport à un champ d'aujourd'hui — JAMAIS d'écrasement (schnell.anhaengen). */
   const punktUebernehmen = (themaId, feld, zeile) => {
     if (!schnell || !FELD_KEYS.includes(feld)) return;
+    if (feld === "geplant" && geplantZumTag(themaId)) { tagGeplantSetzen((alt) => anhaengen(alt, zeile)); return; }   // Kompakt
+    if (!themaId) return;
     const alt = (box.current.entwurf.eintraege[themaId] || {})[feld];
     textAendern(themaId, feld, anhaengen(alt, zeile));
   };
@@ -609,6 +669,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   /** F2 · « Übernehmen » / « Anhängen » : le texte proposé entre dans le brouillon (jamais un champ rempli écrasé :
    *  une ligne de plus), puis part comme une frappe ; la marque suit après l'enregistrement. */
   const uebernehmen = (themaId, feld, text, art) => {
+    if (vorschlagAn && !nurLesen && feld === "geplant" && geplantZumTag(themaId)) {   // Kompakt : au Geplant du jour, sans marque
+      const neu = String(text == null ? "" : text).trim();
+      if (neu) tagGeplantSetzen((alt) => (alt.trim() ? alt.replace(/\s+$/, "") + "\n" + neu : neu));
+      return;
+    }
     if (!vorschlagAn || nurLesen || !themaId || !["erledigt", "geplant", "zielbezug"].includes(feld)) return;
     const neu = String(text == null ? "" : text).trim();
     if (!neu) return;
@@ -621,6 +686,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
    *  d'écrasement), ni statut ni heure ; seulement une tâche du jour, seulement Erledigt ou Geplant. */
   const josanNehmen = ({ themaId, feld, text }) => {
     if (!themaIds.includes(themaId) || !JOSAN_FELDER.includes(feld)) return;
+    if (feld === "geplant" && geplantZumTag(themaId)) { tagGeplantSetzen((alt) => vorschlagAnhaengen(alt, text)); return; }   // Kompakt
     const alt = ((box.current.entwurf.eintraege || {})[themaId] || {})[feld] || "";
     const neu = vorschlagAnhaengen(alt, text);
     if (neu !== alt) textAendern(themaId, feld, neu);
@@ -633,6 +699,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     textAendern(themaId, feld, alt.trim() ? alt.replace(/\s+$/, "") + " " + t : t);
   };
 
+  /** Kompakt : un texte dicté s'ajoute au Geplant du jour, comme une frappe. */
+  const tagDiktatNehmen = (text) => {
+    const neu = String(text || "").trim();
+    if (neu) tagGeplantSetzen((alt) => (alt.trim() ? alt.replace(/\s+$/, "") + " " + neu : neu));
+  };
+
   /** Reprendre (ou écarter) une saisie non enregistrée proposée sous son champ. */
   const restNehmen = (ziel, nehmen) => {
     const r = rest || {};
@@ -640,6 +712,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       const v = r[ziel];
       if (ziel === "status") aendern((alt) => ({ ...alt, status: v }), "status");
       else if (ziel === "zeit") aendern((alt) => ({ ...alt, von: v.von, bis: v.bis }), "zeit");
+      else if (ziel === "geplant") aendern((alt) => ({ ...alt, geplant: v }), "geplant");   // Kompakt : le Geplant du jour
       else { const i = ziel.lastIndexOf(":"); textAendern(ziel.slice(0, i), ziel.slice(i + 1), v); }
     }
     const uebrig = { ...r }; delete uebrig[ziel];
@@ -695,7 +768,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     setSchwaerzFehler(null);
     setGeschwaerzt((alt) => new Set([...alt, tagDatum + "|" + themaId + "|" + feld]));
     // le champ se vide tout de suite ; la relecture (hooks.js) apporte la version neuve
-    if (z.datum === tagDatum) {
+    if (z.datum === tagDatum && themaId == null) {   // Kompakt : le Geplant du jour (lu du serveur ; `geschwaerzt` le tait)
+      if (typeof z.entwurf.geplant === "string") { z.entwurf = { ...z.entwurf, geplant: "" }; setEntwurf(z.entwurf); }
+    } else if (z.datum === tagDatum) {
       const alt = z.entwurf;
       const e = alt.eintraege[themaId];
       if (e) { z.entwurf = { ...alt, eintraege: { ...alt.eintraege, [themaId]: { ...e, [feld]: "" } } }; setEntwurf(z.entwurf); }
@@ -735,6 +810,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (dedans) { setFokusThema(themaId); setOffenThemen((alt) => (alt.has(themaId) ? alt : new Set([...alt, themaId]))); }
     else setFokusThema((alt) => (alt === themaId ? null : alt));
   };
+  // Kompakt : le Geplant du jour — éditable sous la clé (le brouillon) ; sinon (lecture, ou clé AUS) LU du serveur,
+  // montré seulement s'il a un texte ou vient d'être noirci, jamais renvoyé. Jamais pour une absence à l'avance.
+  const tagGeplantWeg = !kompakt && geschwaerzt.has(datum + "|null|geplant");
+  const tagGeplantWert = kompakt ? String(entwurf.geplant || "")
+    : tagGeplantWeg ? "" : String((serverTag && serverTag.geplant != null && serverTag.geplant) || "");
+  const tagGeplantZeigen = !imVoraus && (kompakt || !istLeer(tagGeplantWert) || tagGeplantWeg);
+  const tagGeplantFehler = fehler && fehler.ziel === "geplant" ? fehler.text : "";
+  const tagGeplantId = basis + "-tag-geplant";
   const titelId = basis + "-titel";
   const statusId = basis + "-status";
   const zeitHinweisId = basis + "-zeit-hinweis";
@@ -853,7 +936,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
       {vorschlagAn ? <HerkunftQuelle datum={datum} onStand={setHerkunftQ} /> : null}
       {vorschlagAn && !imVoraus && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status) ? (
-        <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell} />
+        <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell}
+          {...(kompakt ? { kompakt: true } : {})} />
       ) : null}
 
       {(imVoraus ? [] : bloecke).map((b, bi) => {
@@ -882,14 +966,49 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(schnell ? { zweiSpalten: true } : {})}
                   {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
+                  {...(kompaktKarte ? { felder: felderFuer(t.id) } : {})}
                   zusatz={zusatzVereint(
-                    mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null} /> : null,
+                    mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null}
+                      {...(kompakt ? { nurGesetzt: true } : {})} /> : null,
                     typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : null)} />
               );
             })}
           </section>
         );
       })}
+
+      {tagGeplantZeigen ? (
+        <section className="tb-funktion" aria-labelledby={tagGeplantId + "-label"} data-anker="tagesbericht.tag-geplant"
+          onFocus={diktatSchalter ? () => diktatSondieren() : undefined}>
+          <div className="tb-feld">
+            {!kompakt ? (<>
+              <span className="tb-feld-label" id={tagGeplantId + "-label"}>{tt(TAG_GEPLANT.label)}</span>
+              {tagGeplantWeg
+                ? <span className="tb-geschwaerzt" role="group" aria-labelledby={tagGeplantId + "-label"}>{tt("— geschwärzt —")}</span>
+                : <TextAnzeige text={tagGeplantWert} role="group" aria-labelledby={tagGeplantId + "-label"} />}
+              {schwaerzenAn && tagGeplantWert !== "" ? (
+                <button type="button" className="tb-schwaerzen" data-anker="tagesbericht.schwaerzen.tag-geplant"
+                  aria-label={tt("Schwärzen") + ": " + tt(TAG_GEPLANT.label)} onClick={() => schwaerzenFragen(null, "geplant")}>
+                  {tt("Schwärzen")}
+                </button>
+              ) : null}
+            </>) : (<>
+              <label className="tb-feld-label" id={tagGeplantId + "-label"} htmlFor={tagGeplantId}>{tt(TAG_GEPLANT.label)}</label>
+              <span id={tagGeplantId + "-hinweis"} className="tb-hinweis">{tt(TAG_GEPLANT.hinweis)}</span>
+              <SchreibFeld id={tagGeplantId} titel={tt(TAG_GEPLANT.label)} max={TEXT_MAX} value={tagGeplantWert} zaehlerId={tagGeplantId + "-zaehler"}
+                aria-invalid={tagGeplantFehler ? "true" : undefined}
+                aria-describedby={[tagGeplantId + "-hinweis", tagGeplantId + "-zaehler", tagGeplantFehler ? tagGeplantId + "-fehler" : ""].filter(Boolean).join(" ")}
+                onChange={(text) => aendern((alt) => ({ ...alt, geplant: text }), "geplant")} />
+              {diktatBereit ? <DiktatKnopf feldLabel={tt(TAG_GEPLANT.label)} onText={tagDiktatNehmen} /> : null}
+              {tagGeplantFehler ? <span id={tagGeplantId + "-fehler"} className="tb-fehler" role="alert">{tagGeplantFehler}</span> : null}
+              {rest && rest.geplant != null ? (
+                <EingabeRest ziel="geplant" wert={rest.geplant} formatiert {...(schnell ? { server: tagGeplantWert } : {})}
+                  onRest={(n) => restNehmen("geplant", n)} />
+              ) : null}
+            </>)}
+          </div>
+        </section>
+      ) : null}
 
       {diktatBereit ? <DiktatZustimmungLeiste /> : null}
 

@@ -315,7 +315,11 @@ const tagJson = (g) => ({
   datum: g.datum, status: g.status, von: g.von, bis: g.bis, version: g.version, nachgetragen: g.nachgetragen,
   geaendert_am: g.geaendert_am,
   eintraege: [...g.eintraege].sort((a, b) => nachTyp(a.thema_id, b.thema_id)).map((e) => ({ thema_id: e.thema_id, erledigt: e.erledigt, geplant: e.geplant, zielbezug: e.zielbezug })),
+  // Kompakt (20261126100000) : le Geplant du jour, rendu SEULEMENT s'il existe (tag_json) — sinon le jour d'hier, mêmes clés
+  ...(g.geplant != null ? { geplant: g.geplant } : {}),
 });
+/** Kompakt : la clé tagesbericht_kompakt_an() (module ET tagesbericht:kompakt), lue sur la carte comme le serveur. */
+const kompaktAn = () => { try { return schalterAn("tagesbericht:modul") === true && schalterAn("tagesbericht:kompakt") === true; } catch { return false; } };
 const personJson = (s, profil) => {
   const p = s.personen.find((x) => x.profil_id === profil);
   return p ? { std_von: p.std_von, std_bis: p.std_bis, farbe: p.farbe } : null;
@@ -370,11 +374,18 @@ function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
   if (bis != null && bis <= von) refus("Bis muss nach Von liegen", "22023");
   if ("eintraege" in pTag && (!Array.isArray(pTag.eintraege) || pTag.eintraege.length > 60)) refus("Einträge: höchstens 60 Aufgaben", "22023");
   const eintraege = Array.isArray(pTag.eintraege) ? pTag.eintraege : [];
+  // Kompakt (20261126100000) : le Geplant du jour, seulement s'il est dans p_tag (absent : la valeur du jour reste)
+  const mitTagGeplant = Object.prototype.hasOwnProperty.call(pTag, "geplant");
+  if (mitTagGeplant && pTag.geplant != null && typeof pTag.geplant !== "string") refus("geplant: Text erwartet", "22023");
+  if (mitTagGeplant && String(pTag.geplant == null ? "" : pTag.geplant).length > TEXT_MAX) refus(`geplant: höchstens ${TEXT_MAX} Zeichen`, "22023");
+  const tagGeplant = mitTagGeplant ? leerAlsNull(pTag.geplant) : null;
   // T-1 : un jour FUTUR n'est qu'une absence posée d'avance — urlaub ou frei, sans heures ni texte.
   const textVon = (e) => e && typeof e === "object" && FELDER.some((f) => typeof e[f] === "string" && e[f].trim() !== "");
-  if (datum > heute && (!["urlaub", "frei"].includes(status) || von != null || eintraege.some(textVon))) refus("Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text", "22023");
+  if (datum > heute && (!["urlaub", "frei"].includes(status) || von != null || eintraege.some(textVon) || tagGeplant != null)) refus("Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text", "22023");
 
   const alt = s.tage.find((g) => g.profil_id === ich && g.datum === datum);
+  // Kompakt : un texte NEUF exige la clé (le texte inchangé, ou null, passe toujours)
+  if (tagGeplant != null && tagGeplant !== (alt && alt.geplant != null ? alt.geplant : null) && !kompaktAn()) refus("Geplant des Tages ist ausgeschaltet", "42501");
   const erlaubt = themenAm(s, ich, datum);
   // 1er passage : forme et droit de chaque entrée, sans rien écrire.
   const ids = new Set();
@@ -397,6 +408,7 @@ function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
   // Rejeu identique (même contenu que le jour tel qu'il est) : rien ne bouge, le jour est rendu — sans 40001.
   if (alt) {
     const gleich = alt.status === status && alt.von === von && alt.bis === bis
+      && (!mitTagGeplant || (alt.geplant == null ? null : alt.geplant) === tagGeplant)
       && liste.every(({ vorhanden, neu }) => FELDER.every((f) => (vorhanden ? vorhanden[f] : null) === neu[f]));
     if (gleich) return tagJson(alt);
   }
@@ -427,6 +439,12 @@ function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
     Object.assign(ziel, neu);
   }
   tag.status = status; tag.von = von; tag.bis = bis;
+  // Kompakt : le Geplant du jour — un texte remplacé ou effacé ne laisse que le fait (Art. 17), comme une Aufgabe
+  if (mitTagGeplant) {
+    const vorher = tag.geplant == null ? null : tag.geplant;
+    if (vorher != null && vorher !== tagGeplant) tag.korrekturen.push({ feld: "geplant", am: jetzt, art: "text_geaendert" });
+    if (tagGeplant != null) tag.geplant = tagGeplant; else delete tag.geplant;
+  }
   tag.geaendert_am = jetzt;
   // nachgetragen : le jour DEVIENT saisi, plus de 7 jours après sa date (une fois pour toutes).
   const nach = tageZwischen(datum, heute) > NACHTRAG_TAGE && !warErfasst && istErfasst(tag);
@@ -729,12 +747,18 @@ function schwaerzenAuf(s, ich, leitung, { p_profil = null, p_datum, p_thema_id =
   // l'ordre des refus est celui de tagesbericht_text_schwaerzen
   const wer = p_profil || ich;
   if (wer !== ich && !leitung) refus("Keine Berechtigung — nur den eigenen Tagesbericht", "42501");
-  if (p_feld == null || !["erledigt", "geplant", "zielbezug", "verlauf"].includes(p_feld) || (p_feld === "verlauf") !== (p_thema_id == null)) refus("Schwärzen: Feld ungültig", "22023");
+  // Kompakt : « geplant » SANS tâche = le Geplant du jour — seulement s'il existe ; sinon le refus d'hier
+  const tagFeld = p_feld === "geplant" && p_thema_id == null;
+  const gTag = tagFeld ? s.tage.find((x) => x.profil_id === wer && x.datum === p_datum && !x.archiviert_am) : null;
+  if (tagFeld && !(gTag && gTag.geplant != null)) refus("Schwärzen: Feld ungültig", "22023");
+  if (!tagFeld && (p_feld == null || !["erledigt", "geplant", "zielbezug", "verlauf"].includes(p_feld) || (p_feld === "verlauf") !== (p_thema_id == null))) refus("Schwärzen: Feld ungültig", "22023");
   const g = s.tage.find((x) => x.profil_id === wer && x.datum === p_datum && !x.archiviert_am);
   if (!g) refus("Kein Eintrag an diesem Tag", "22023");
   if (p_version == null || Number(p_version) !== g.version) refus(KONFLIKT, "40001");
   const k = g.korrekturen || (g.korrekturen = []);
-  if (p_feld === "verlauf") {
+  if (tagFeld) {
+    delete g.geplant;
+  } else if (p_feld === "verlauf") {
     if (!k.some((e) => e && Object.prototype.hasOwnProperty.call(e, "vorher") && e.vorher != null)) refus("Nichts zu schwärzen", "22023");
     g.korrekturen = k.map((e) => (e && Object.prototype.hasOwnProperty.call(e, "vorher") ? { ...e, vorher: null } : e));
   } else {

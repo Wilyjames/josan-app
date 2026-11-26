@@ -21,6 +21,10 @@
 //  Le panneau est replié au départ (« Vorschlag ansehen ») ; il ne lit le serveur qu'une fois ouvert.
 //  Opposition (Art. 21) : « Vorschlag abschalten » ; abgeschaltet, une ligne et « Wieder einschalten ».
 //  Paie : aucun lien (F2b supprimé) ; aucun import de lohn/, abwesenheit/, zeitbefund/, du Stundenzettel.
+//  Kompakt (clé tagesbericht:kompakt, prop `kompakt` posée par TagEditor) : le « dernier jour avec Geplant » compte AUSSI
+//  le Geplant du jour (tagesbericht_tage.geplant, que le comptage du serveur ignore) — lu dans SON rapport déjà chargé,
+//  retenu s'il est plus récent que celui du serveur ; sa ligne offre la tâche à choisir (« Übernehmen » → Erledigt),
+//  « Noch offen » (→ le Geplant du jour) et « Weg ». Prop absente : le panneau d'hier.
 // ============================================================
 import { useEffect, useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -37,9 +41,21 @@ export function HerkunftQuelle({ datum, onStand }) {
   return null;
 }
 
+/** Kompakt : le dernier jour d < datum (14 jours au plus) avec un Geplant — d'une tâche OU du jour — lu dans le rapport
+ *  chargé ; retenu s'il est au moins aussi récent que celui du serveur (qui ne compte pas le Geplant du jour). */
+function letzterKompakt(bericht, datum, server) {
+  const ab = (() => { const d = new Date(String(datum) + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 14); return d.toISOString().slice(0, 10); })();
+  const voll = (x) => x != null && String(x).trim() !== "";
+  const tag = ((bericht && bericht.tage) || []).filter((g) => g && g.datum < datum && g.datum >= ab)
+    .sort((a, b) => (a.datum < b.datum ? 1 : -1))
+    .find((g) => voll(g.geplant) || (g.eintraege || []).some((e) => e && voll(e.geplant)));
+  if (!tag || (server && server.datum > tag.datum)) return server;
+  return { datum: tag.datum, geplant: (tag.eintraege || []).filter((e) => e && voll(e.geplant)).length + (voll(tag.geplant) ? 1 : 0) };
+}
+
 const feldLeer = (entwurf, themaId, feld) => !String((((entwurf && entwurf.eintraege) || {})[themaId] || {})[feld] || "").trim();
 
-export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf = null, onUebernehmen, ohneLetzten = false }) {
+export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf = null, onUebernehmen, ohneLetzten = false, kompakt = false }) {
   const eigen = useId();
   const basis = "tb-vorschlag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const [offen, setOffen] = useState(false);
@@ -53,11 +69,14 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
   const titelVon = (id) => (themen.find((t) => t.id === id) || {}).titel || "";
 
   // le texte du « Geplant » du dernier jour : lu dans SON rapport déjà chargé (jamais au serveur du Vorschlag)
-  const letzter = vorschlag && vorschlag.letzter_tag ? vorschlag.letzter_tag : null;
+  const letzterServer = vorschlag && vorschlag.letzter_tag ? vorschlag.letzter_tag : null;
+  const letzter = kompakt ? letzterKompakt(bericht, datum, letzterServer) : letzterServer;
   const letzterTag = letzter ? ((bericht && bericht.tage) || []).find((g) => g && g.datum === letzter.datum) || null : null;
   const geplantZeilen = letzterTag ? (letzterTag.eintraege || [])
     .filter((e) => e && e.geplant && String(e.geplant).trim() && themaIds.has(e.thema_id))
     .map((e) => ({ key: "g:" + e.thema_id, thema_id: e.thema_id, text: String(e.geplant) })) : [];
+  // Kompakt : le Geplant du jour du dernier rapport (sans tâche)
+  const tagText = kompakt && letzterTag && letzterTag.geplant != null && String(letzterTag.geplant).trim() ? String(letzterTag.geplant) : "";
 
   const nehmen = (key, themaId, feld, text, art) => {
     if (!themaId || typeof onUebernehmen !== "function") return;
@@ -76,7 +95,7 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
   };
 
   /** Une ligne proposée avec sa tâche cible (choisie si le serveur n'en relie pas) et ses deux gestes. */
-  const zeile = (key, text, vorgegeben, art) => {
+  const zeile = (key, text, vorgegeben, art, extra) => {
     if (!text || weg.has(key)) return null;
     const t = zielFuer(key, vorgegeben);
     const anhaengen = t && !feldLeer(entwurf, t, "erledigt");
@@ -105,6 +124,7 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
             onClick={() => nehmen(key, t, "erledigt", text, art)}>
             {anhaengen ? tt("Anhängen") : tt("Übernehmen")}
           </button>
+          {extra}
           <button type="button" className="tb-knopf" onClick={() => setWeg((alt) => new Set([...alt, key]))}>{tt("Weg")}</button>
           {motiv ? <span id={grundId} className="tb-hinweis" data-anker="tagesbericht.vorschlag.grund">{motiv}</span> : null}
         </span>
@@ -140,7 +160,7 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
           {!letzter ? <p className="tb-hinweis">{tt("Kein geplanter Punkt in den letzten 14 Tagen.")}</p> : (
             <>
               <p className="tb-hinweis">{letzter.geplant} {letzter.geplant === 1 ? tt("geplanter Punkt") : tt("geplante Punkte")}</p>
-              {geplantZeilen.length ? (
+              {geplantZeilen.length || tagText ? (
                 <ul className="tb-vorschlag-liste">
                   {geplantZeilen.filter((z) => !weg.has(z.key)).map((z) => (
                     <li key={z.key} className="tb-vorschlag-zeile" data-anker="tagesbericht.vorschlag">
@@ -157,6 +177,10 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
                       </span>
                     </li>
                   ))}
+                  {tagText ? zeile("tg", tagText, null, "geplant_uebernommen",
+                    <button type="button" className="tb-knopf" onClick={() => { if (typeof onUebernehmen === "function") onUebernehmen(null, "geplant", tagText, "geplant_uebernommen"); setWeg((alt) => new Set([...alt, "tg"])); }}>
+                      {tt("Noch offen")}
+                    </button>) : null}
                 </ul>
               ) : null}
             </>

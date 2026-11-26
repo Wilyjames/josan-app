@@ -344,3 +344,17 @@ export const DESIGN_SCHALTER = "tagesbericht:design";
 export function tagesberichtDesignAn() {
   try { return tagesberichtAn() && schalterAn(DESIGN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  KOMPAKT (26.11.2026, demande de la propriétaire) — clé PROPRE `tagesbericht:kompakt`, client ET serveur
+//  (migration 20261126100000), effective seulement avec `tagesbericht:modul`. AUS (absente, "aus", autre valeur,
+//  carte illisible) : la saisie d'hier aux mêmes octets. AN : chaque Aufgabe n'a plus que « Erledigt » (un Geplant ou
+//  un Zielbezug DÉJÀ écrit reste montré), Bezug zu Ziel et Hindernis ne sont plus proposés, et UN « Geplant » pour
+//  tout le jour se saisit à la fin du Tagesbericht (tagesbericht_tage.geplant). Fiche : docs/schalter/tagesbericht-kompakt.md.
+// ============================================================
+export const KOMPAKT_SCHALTER = "tagesbericht:kompakt";
+
+/** Kompakt : allumé (module ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtKompaktAn() {
+  try { return tagesberichtAn() && schalterAn(KOMPAKT_SCHALTER) === true; } catch { return false; }
+}
