@@ -115,7 +115,8 @@ describe("③ la feuille : discipline de la maison, tout sous la clé", () => {
   it("les exigences de la planche : padding 32, rayon 16, ombre douce, texte 15 px / 1.6, boutons ≥ 44 px, focus doux", () => {
     expect(BESTAETIGEN_DESIGN_CSS).toContain(`${B} .frage-box{max-width:480px;border-radius:16px;background:var(--flaeche);box-shadow:var(--sh-2);`);
     expect(BESTAETIGEN_DESIGN_CSS).toMatch(/\.frage-box\{[^}]*padding:32px/);
-    expect(BESTAETIGEN_DESIGN_CSS).toContain(".frage-t{margin:0;font-size:15px;line-height:1.6;");
+    expect(BESTAETIGEN_DESIGN_CSS).toContain(".frage-t{margin:0;font-size:var(--fs-lg);line-height:1.6;");   // --fs-lg = 15 px (FS_SKALA)
+    expect(BESTAETIGEN_DESIGN_CSS).not.toMatch(/font-size:\d/);   // l'échelle de la maison seule (design.schrift-einheitlich)
     expect(BESTAETIGEN_DESIGN_CSS).toContain(".m-actions>button{min-height:var(--tap);");
     expect(BESTAETIGEN_DESIGN_CSS).toMatch(/:focus-visible\{outline:2px solid color-mix\(in oklab,var\(--fokus\) 60%,transparent\);outline-offset:3px;box-shadow:none\}/);
     // l'accent de la maison pour l'action principale SEULE ; rouge pour l'acte grave
