@@ -290,3 +290,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Carte prod après : 1195/db9b0795228b, seule cette clé a changé.
   - cmp AVANT et APRÈS : IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 cloche ; err24 1 info.
   - Retour : CHANGE_AUS=1 sg-m8 (aus → an). (M8)
+- 20:43:52Z production CLÉS ×10 en UN UPDATE (ORDRE PROPRIÉTAIRE « allume toutes les clés en même temps ») : tagesbericht:schnell, kompakt, ungedeckt, zielgespraech_termin, uebergabe_quittung, rueckgabe, fristen, vorrat, signale, vorrat_ruhe.
+  - Avant : audit AUDIT-CLES-CONCEPT-PROD et GO indépendant VERDICT-GO-CLES10.
+  - Staging posé à 20:31Z (schnell) et 20:33Z (les 9 autres), cmp IDENTIQUE.
+  - Carte prod 1195/db9b0795228b → 1205/8af4045e4f21 = cible.
+  - cmp AVANT (--apres-an) et APRÈS (1b24→fc5a) : IDENTIQUE (40 l., 847cba1b…).
+  - +5 min : 0 cloche ; err24 1 info ; event_log 2/h.
+  - Retour : un UPDATE || des 10 clés à "aus". (M8)
