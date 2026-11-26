@@ -1,0 +1,48 @@
+{
+ "_quelle": "m9/tb-integration @6b10f739f6 (TagesberichteTeam.jsx d'avant le lot Konzept-Rest A), banc signale-ansicht ①, TZ=Europe/Berlin",
+ "ohne Karte": {
+  "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+  "team stamm": "9df07033b3c72bf149c0077ed546b311ff7ad41593c77cfa06f6322cdd160239",
+  "team vertretung": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66"
+ },
+ "Modul": {
+  "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+  "team stamm": "9df07033b3c72bf149c0077ed546b311ff7ad41593c77cfa06f6322cdd160239",
+  "team vertretung": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66"
+ },
+ "Modul + Fristen": {
+  "team cockpit": "27af58350d533e694bdfaff3cbf7541af71a2954e16e6e21c7072e3548846d9e",
+  "team stamm": "9df07033b3c72bf149c0077ed546b311ff7ad41593c77cfa06f6322cdd160239",
+  "team vertretung": "27af58350d533e694bdfaff3cbf7541af71a2954e16e6e21c7072e3548846d9e"
+ },
+ "Modul + Vertretung": {
+  "team cockpit": "af09e0080eb4864b54512d1ccb114bcf95d2a187eebe284e8ffc0229b755f418",
+  "team stamm": "4afb46f973775643e9dd83ffd3fe568340d520f722ca08b64280a4c3f35964f1",
+  "team vertretung": "d4a638fbc7f251117f2c0ca1b1cc614450737f93882cb97c4388a153b8e94210"
+ },
+ "Modul + Design": {
+  "team cockpit": "5359e4e2d677734be107e2f826262ceee3ca7ce9f8a7157fe80888b9d9abf6bb",
+  "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
+  "team vertretung": "5359e4e2d677734be107e2f826262ceee3ca7ce9f8a7157fe80888b9d9abf6bb"
+ },
+ "Modul + Vertretung + Fristen, Design aus": {
+  "team cockpit": "6f6f046918d351378a461b8cf440974ce187c4e8eb2270abae28541e86ba4d36",
+  "team stamm": "4afb46f973775643e9dd83ffd3fe568340d520f722ca08b64280a4c3f35964f1",
+  "team vertretung": "d4a638fbc7f251117f2c0ca1b1cc614450737f93882cb97c4388a153b8e94210"
+ },
+ "Modul + Design + Fristen, Vertretung aus": {
+  "team cockpit": "829379557eb8fd906a3ff62161b12446f5038a8439dd24b6f10f117ddd91d2ce",
+  "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
+  "team vertretung": "829379557eb8fd906a3ff62161b12446f5038a8439dd24b6f10f117ddd91d2ce"
+ },
+ "Modul + Signale aus, Vertretung, Design true": {
+  "team cockpit": "af09e0080eb4864b54512d1ccb114bcf95d2a187eebe284e8ffc0229b755f418",
+  "team stamm": "4afb46f973775643e9dd83ffd3fe568340d520f722ca08b64280a4c3f35964f1",
+  "team vertretung": "d4a638fbc7f251117f2c0ca1b1cc614450737f93882cb97c4388a153b8e94210"
+ },
+ "alles an ohne Modul": {
+  "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+  "team stamm": "9df07033b3c72bf149c0077ed546b311ff7ad41593c77cfa06f6322cdd160239",
+  "team vertretung": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66"
+ }
+}

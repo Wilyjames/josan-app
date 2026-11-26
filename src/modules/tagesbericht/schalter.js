@@ -371,3 +371,25 @@ export const FRISTEN_SCHALTER = "tagesbericht:fristen";
 export function tagesberichtFristenAn() {
   try { return tagesberichtAn() && schalterAn(FRISTEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  C1-d · SIGNALE (26.11.2026, concept v7 §4 C, axe T2 §3/§4.3) — clé PROPRE `tagesbericht:signale`, client seul,
+//  effective seulement avec `tagesbericht:modul`. AUS (absente, "aus", autre valeur, carte illisible) : le Stamm et le
+//  Cockpit d'hier aux mêmes octets, aucune écriture. AN : la section « Signale » du Stamm (la GF valide et modifie la
+//  table signal → fonction → tâche par l'op « signal » EXISTANTE ; rien n'est écrit sans son clic) et la tuile
+//  « Signale je Funktion » du Cockpit (par fonction, jamais par personne). Aucune migration, aucun droit neuf.
+//  Fiche : docs/schalter/tagesbericht-signale.md.
+// ============================================================
+export const SIGNALE_SCHALTER = "tagesbericht:signale";
+
+/** C1-d : le référentiel « Signale » et sa tuile sont-ils allumés (module ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtSignaleAn() {
+  try { return tagesberichtAn() && schalterAn(SIGNALE_SCHALTER) === true; } catch { return false; }
+}
+
+/** D1 · la tuile « Ungedeckt » du Cockpit (audit TB.2 n° 1) : AUCUNE clé neuve — elle vit sous les clés EXISTANTES
+ *  `tagesbericht:vertretung` (tagesberichtVertretungAn, avec le module) ET `tagesbericht:design`. L'une absente (ou carte
+ *  illisible) : faux — le Cockpit d'hier aux mêmes octets, aucune requête. Fiches : tagesbericht-vertretung.md, -design.md. */
+export function tagesberichtUngedecktKachelAn() {
+  try { return tagesberichtVertretungAn() === true && tagesberichtDesignAn() === true; } catch { return false; }
+}

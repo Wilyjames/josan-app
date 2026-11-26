@@ -1,0 +1,265 @@
+// ============================================================
+//  TAGESBERICHT · C1-d « SIGNALE » (clé tagesbericht:signale) et D1 « UNGEDECKT » (clés tagesbericht:vertretung ET
+//  tagesbericht:design) — LES ÉCRANS DE LA GF dans « Tagesberichte · Team ».
+//   ① AUS : Cockpit, Stamm et Vertretung rendent LES OCTETS DE LA BASE (empreintes sha256 prises sur m9/tb-integration
+//     @6b10f739f6, par CE banc, mêmes doubles, même démo) sous neuf cartes où l'une des clés manque ; et les mêmes octets
+//     avec signale absente, « aus », « true », ou « an » sans le module
+//   ② AN Signale : Stamm › « Signale » pré-rempli (T2 §4.3 puis C2), RIEN n'est écrit au rendu ; Cockpit › « Signale je
+//     Funktion » par fonction, aucun nom de personne
+//   ③ gestes (miniHooks) : « Übernehmen » d'une ligne = UNE op « signal » ; « Alle Vorschläge übernehmen » = les
+//     propositions non posées dont la fonction existe, en UN envoi ; un refus du serveur s'affiche tel quel
+//   ④ AN Ungedeckt : la tuile au Cockpit (aujourd'hui, la semaine, par fonction, aucune personne), lien vers l'onglet
+//     Vertretung ; une seule des deux clés : rien, aucune lecture allumée depuis le Cockpit
+//  Le monde : la démo de la maison (noms et uuid inventés), doubles des hooks comme d-aus-empreintes.
+// ============================================================
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
+const D = vi.hoisted(() => ({ speicher: null, bandAn: false }));
+const S = vi.hoisted(() => ({ stamm: null, schreiben: null, plan: null, vplan: [] }));
+vi.mock("../../../lib/frage.js", () => ({ frage: async () => null }));
+vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
+vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () => ({ konten: null, grund: "lokal" }) }));
+vi.mock("../../gemeinsam/enteteModell.js", async (orig) => ({ ...(await orig()), useModulBandMelden: () => {}, enteteVueAn: () => D.bandAn }));
+vi.mock("../hooks.js", async (orig) => ({
+  ...(await orig()),
+  useBericht: (profil, von, bis) => ({ bericht: D.speicher.lesen({ profil, von, bis }), laedt: false, fehler: null, neuLaden: () => {} }),
+  useTagSpeichern: () => ({ speichern: async () => null, laeuft: false, fehler: null, zuruecksetzen: () => {} }),
+  useTeam: (von, bis) => ({ team: D.speicher.team({ von, bis }), laedt: false, fehler: null, neuLaden: () => {} }),
+  useStamm: () => ({ stamm: S.stamm || D.speicher.stammLesen(), laedt: false, fehler: null, neuLaden: () => {},
+    schreiben: (ops) => (S.schreiben ? S.schreiben(ops) : Promise.resolve(null)), laeuft: false, schreibFehler: null }),
+  useStand: (von, bis) => ({ stand: D.speicher.standLesen({ von, bis }), laedt: false, fehler: null, neuLaden: () => {} }),
+  useErinnern: () => ({ erinnern: async () => null, vermerken: async () => null, laeuft: false, fehler: null }),
+  useHinweis: () => ({ hinweis: D.speicher.hinweisLesen(), laedt: false, fehler: null, bestaetigen: async () => null, laeuft: false, bestaetigenFehler: null }),
+  useAuskunft: (jahr) => ({ auskunft: D.speicher.auskunft(jahr), laedt: false, fehler: null }),
+  useSchwaerzen: () => ({ schwaerzen: async () => null, laeuft: false, fehler: null }),
+  useHinweisAngaben: ({ an = true } = {}) => ({ angaben: an ? D.speicher.hinweisAngabenLesen() : null, laedt: false, fehler: null, neuLaden: () => {}, schreiben: async () => null, laeuft: false }),
+  useVertretungsplan: (von, bis, { an = true } = {}) => { S.vplan.push([von, bis, !!an]); return { plan: an ? S.plan : null, laedt: false, fehler: null, neuLaden: () => {} }; },
+  tagesberichtNeuLaden: () => {},
+}));
+
+import { renderToStaticMarkup } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { demoSpeicherErstellen } from "../demo.js";
+import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
+
+const sha = (x) => createHash("sha256").update(x).digest("hex");
+const HEUTE = "2026-11-25";                      // mercredi, jour de Berlin
+const JETZT = new Date("2026-11-25T10:00:00Z");
+const M = "tagesbericht:modul", SG = "tagesbericht:signale", V = "tagesbericht:vertretung", DS = "tagesbericht:design", FR = "tagesbericht:fristen";
+const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
+const NAMEN = /Anna|Ben Bauer|Carla|David|Eva Ernst|Arndt|Conrad|Dietz/;
+
+const FAELLE = {
+  "team cockpit": () => <TagesberichteTeam heute={HEUTE} start="cockpit" />,
+  "team stamm": () => <TagesberichteTeam heute={HEUTE} start="stamm" />,
+  "team vertretung": () => <TagesberichteTeam heute={HEUTE} start="vertretung" />,
+};
+function rendern(fall) {
+  D.bandAn = false;
+  D.speicher = demoSpeicherErstellen({ heute: HEUTE });
+  return renderToStaticMarkup(FAELLE[fall]());
+}
+const alle = () => Object.fromEntries(Object.keys(FAELLE).map((f) => [f, rendern(f)]));
+
+// Les cartes où la tuile D1 ou les Signale sont AUS (l'une des clés manque), le reste allumé autour.
+const KARTEN = {
+  "ohne Karte": undefined,
+  "Modul": { [M]: "an" },
+  "Modul + Fristen": { [M]: "an", [FR]: "an" },
+  "Modul + Vertretung": { [M]: "an", [V]: "an" },
+  "Modul + Design": { [M]: "an", [DS]: "an" },
+  "Modul + Vertretung + Fristen, Design aus": { [M]: "an", [V]: "an", [FR]: "an", [DS]: "aus" },
+  "Modul + Design + Fristen, Vertretung aus": { [M]: "an", [DS]: "an", [FR]: "an", [V]: "aus" },
+  "Modul + Signale aus, Vertretung, Design true": { [M]: "an", [SG]: "aus", [V]: "an", [DS]: "true" },
+  "alles an ohne Modul": { [SG]: "an", [V]: "an", [DS]: "an", [FR]: "an" },
+};
+// Empreintes de la BASE (m9/tb-integration @6b10f739f6, TagesberichteTeam.jsx d'avant ce lot), prises par ce banc.
+const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/signale-aus-empreintes.json"), "utf8"));
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT);
+  try { globalThis.localStorage?.clear?.(); } catch { /* sans stockage */ }
+  S.stamm = null; S.schreiben = null; S.plan = null; S.vplan = [];
+});
+afterEach(() => { vi.useRealTimers(); karte(undefined); });
+
+describe("① AUS : les octets de la base", () => {
+  it.each(Object.keys(KARTEN))("%s : Cockpit, Stamm et Vertretung = les empreintes de la base", (k) => {
+    karte(KARTEN[k]);
+    const h = alle();
+    const ist = Object.fromEntries(Object.entries(h).map(([f, x]) => [f, sha(x)]));
+    if (process.env.SIGNALE_EMPREINTEN_SCHREIBEN) { fs.appendFileSync(process.env.SIGNALE_EMPREINTEN_SCHREIBEN, JSON.stringify({ [k]: ist }) + "\n"); return; }
+    expect(ist).toEqual(BASIS[k]);
+    for (const x of Object.values(h)) expect(x).not.toMatch(/tagesbericht\.signale|tagesbericht\.ungedeckt/);
+  });
+  it.each([
+    ["signale « aus »", { [M]: "an", [SG]: "aus" }],
+    ["signale « true »", { [M]: "an", [SG]: "true" }],
+    ["signale « AN » (majuscules)", { [M]: "an", [SG]: "AN" }],
+  ])("%s = signale absente, aux mêmes octets", (_n, k) => {
+    karte({ [M]: "an" });
+    const vor = alle();
+    karte(k);
+    expect(alle()).toEqual(vor);
+  });
+  it("TÉMOIN : allumées, les écrans changent (le banc sait voir)", () => {
+    karte({ [M]: "an" });
+    const vor = alle();
+    karte({ [M]: "an", [SG]: "an" });
+    const nach = alle();
+    expect(nach["team cockpit"]).not.toBe(vor["team cockpit"]);
+    expect(nach["team stamm"]).not.toBe(vor["team stamm"]);
+    karte({ [M]: "an", [V]: "an", [DS]: "an" });
+    expect(rendern("team cockpit")).toContain('data-anker="tagesbericht.ungedeckt.kachel"');
+  });
+});
+
+describe("② AN Signale : le Stamm et la tuile", () => {
+  beforeEach(() => karte({ [M]: "an", [SG]: "an" }));
+  it("Stamm › « Signale » : 38 lignes pré-remplies (T2 §4.3 puis C2), aucune écriture au rendu, aucune liste native", () => {
+    S.schreiben = vi.fn(async () => null);
+    const h = rendern("team stamm");
+    expect(h).toContain('data-anker="tagesbericht.signale"');
+    expect((h.match(/data-signal="/g) || [])).toHaveLength(38);
+    expect(h).toMatch(/data-signal="schicht_problem" data-stand="vorschlag"/);
+    expect(h).toMatch(/data-signal="tausch_offen" data-stand="vorschlag"/);
+    expect(h).toContain("Alle Vorschläge übernehmen");
+    expect(h).toContain("Regel ohne Funktion");   // la démo n'a ni ln ni tank : la proposition le dit
+    expect(S.schreiben).not.toHaveBeenCalled();
+    const teil = h.slice(h.indexOf('data-anker="tagesbericht.signale"'));
+    expect(teil).not.toMatch(/<select\b/);
+    expect(h.indexOf('data-anker="tagesbericht.signale"')).toBeLessThan(h.indexOf("Datenschutzhinweis") < 0 ? Infinity : h.lastIndexOf("Datenschutzhinweis"));
+  });
+  it("une ligne déjà posée par la GF se lit « gesetzt » (même éteinte)", () => {
+    const st = demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
+    S.stamm = { ...st, signale: [{ typ: "schicht_problem", funktion_id: "disposition", thema_id: null, aktiv: false }] };
+    const h = rendern("team stamm");
+    expect(h).toMatch(/data-signal="schicht_problem" data-stand="gesetzt"/);
+    expect(h).toMatch(/gesetzt<!-- --> \(aus\)|gesetzt \(aus\)/);
+  });
+  it("Cockpit › « Signale je Funktion » : une tuile par fonction, les signaux ACTIFS, aucun nom de personne", () => {
+    const st = demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
+    S.stamm = { ...st, signale: [
+      { typ: "schicht_problem", funktion_id: "disposition", thema_id: null, aktiv: true },
+      { typ: "schicht_unbestaetigt", funktion_id: "disposition", thema_id: null, aktiv: true },
+      { typ: "nachweis_laeuft_ab", funktion_id: "verwaltung", thema_id: null, aktiv: false }] };
+    const h = rendern("team cockpit");
+    const teil = h.slice(h.indexOf('data-anker="tagesbericht.signale.kachel"'));
+    expect(teil).toMatch(/data-funktion="disposition"><span class="tb-kachel-wert">2<\/span><span class="tb-kachel-label">Disposition<\/span>/);
+    expect(teil).toMatch(/data-funktion="verwaltung"><span class="tb-kachel-wert">0<\/span>/);
+    expect(teil).not.toMatch(NAMEN);
+    expect(teil).not.toMatch(/profil|[0-9a-f]{8}-[0-9a-f]{4}-/);
+  });
+});
+
+describe("③ gestes (miniHooks) : rien sans clic, une op par clic", async () => {
+  vi.resetModules();
+  const { miniReact, rendern: mini, finden, text, zuruecksetzen } = await import("../../anforderungen/__tests__/miniHooks.js");
+  vi.doMock("react", async () => miniReact(await vi.importActual("react")));
+  // la liste de la maison écoute le document (hors DOM ici) : un double sans effet, mêmes props
+  vi.doMock("../../gemeinsam/JosanWahl.jsx", () => ({ default: function JosanWahl({ children, value, onChange, ...r }) { return <span data-wahl={r["aria-label"]} data-wert={value} onChange={onChange}>{children}</span>; } }));
+  const R = await import("react");
+  const { SignaleReferenz } = await import("../components/Signale.jsx");
+  const { UngedecktAnsicht } = await import("../components/UngedecktKachel.jsx");
+  const schalter = await import("../../../lib/schalterKarte.js");
+  const demo = await import("../demo.js");
+  const knopf = (b, typ) => finden(finden(b, "data-signal", typ)[0], "data-geste", "signal-senden")[0];
+  beforeEach(() => {
+    zuruecksetzen();
+    schalter.schalterLeserSetzen(() => ({ [M]: "an", [SG]: "an", "tagesbericht:vorrat": "an" }));
+    S.stamm = demo.demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
+  });
+  afterEach(() => schalter.schalterLeserSetzen(null));
+
+  it("« Übernehmen » d'une ligne : UNE op « signal » (la proposition) ; avant le clic, rien", async () => {
+    S.schreiben = vi.fn(async () => ({}));
+    const e = <SignaleReferenz heute={HEUTE} />;
+    let b = await mini(e, R);
+    expect(S.schreiben).not.toHaveBeenCalled();
+    await knopf(b, "schicht_problem").props.onClick();
+    expect(S.schreiben).toHaveBeenCalledTimes(1);
+    expect(S.schreiben).toHaveBeenCalledWith([{ art: "signal", typ: "schicht_problem", funktion_id: "disposition", thema_id: null, aktiv: true }]);
+    b = await mini(e, R);
+    expect(text(b)).toContain("Gespeichert.");
+  });
+  it("une ligne sans fonction (proposition « ln » absente de la démo) : le bouton est grisé, rien ne part", async () => {
+    S.schreiben = vi.fn(async () => ({}));
+    const b = await mini(<SignaleReferenz heute={HEUTE} />, R);
+    expect(knopf(b, "ln_fehlt").props.disabled).toBe(true);
+    expect(S.schreiben).not.toHaveBeenCalled();
+  });
+  it("« Alle Vorschläge übernehmen » : un seul envoi, les seules propositions dont la fonction existe", async () => {
+    S.schreiben = vi.fn(async () => ({}));
+    const e = <SignaleReferenz heute={HEUTE} />;
+    const b = await mini(e, R);
+    const alleKnopf = finden(b, "data-geste", "signale-alle")[0];
+    expect(text(alleKnopf)).toMatch(/^Alle Vorschläge übernehmen \(\d+\)$/);
+    await alleKnopf.props.onClick();
+    expect(S.schreiben).toHaveBeenCalledTimes(1);
+    const ops = S.schreiben.mock.calls[0][0];
+    expect(ops.length).toBeGreaterThan(0);
+    expect(new Set(ops.map((o) => o.funktion_id))).toEqual(new Set(["disposition", "verwaltung"]));
+    expect(ops.every((o) => o.art === "signal" && Object.keys(o).sort().join() === "aktiv,art,funktion_id,thema_id,typ")).toBe(true);
+  });
+  it("un refus du serveur s'affiche tel quel (clé vorrat AUS : « Signale kommen erst mit Stufe C »)", async () => {
+    S.schreiben = vi.fn(async () => ({ fehler: "Änderung Nr. 1 ungültig — Signale kommen erst mit Stufe C", code: "22023" }));
+    const e = <SignaleReferenz heute={HEUTE} />;
+    let b = await mini(e, R);
+    await knopf(b, "schicht_problem").props.onClick();
+    b = await mini(e, R);
+    expect(text(b)).toContain("Signale kommen erst mit Stufe C");
+  });
+  it("Ungedeckt : le lien appelle onVertretung", async () => {
+    const onVertretung = vi.fn();
+    const b = await mini(<UngedecktAnsicht lage={{ heute: 0, woche: 0, funktionen: [] }} onVertretung={onVertretung} />, R);
+    finden(b, "data-ziel", "vertretung")[0].props.onClick();
+    expect(onVertretung).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("④ AN Ungedeckt : la tuile au Cockpit (vertretung ET design)", () => {
+  const PLAN = {
+    von: "2026-11-23", bis: "2026-12-04",
+    funktionen: [{ id: "disposition", name: "Disposition", geteilt: false }, { id: "abrechnung", name: "Abrechnung", geteilt: false }, { id: "verwaltung", name: "Verwaltung" }],
+    tage: [
+      { funktion_id: "disposition", datum: "2026-11-25", werktag: true, art: "ungedeckt", traeger: null, konflikt: false },
+      { funktion_id: "disposition", datum: "2026-11-27", werktag: true, art: "ungedeckt", traeger: null, konflikt: false },
+      { funktion_id: "abrechnung", datum: "2026-11-25", werktag: true, art: "vertretung", traeger: "00000000-0000-4000-8000-000000000001", rang: 1 },
+      { funktion_id: "abrechnung", datum: "2026-11-26", werktag: true, art: "ungedeckt", traeger: null, konflikt: false },
+      { funktion_id: "verwaltung", datum: "2026-11-25", werktag: true, art: "ungedeckt", traeger: null, konflikt: true },
+      { funktion_id: "verwaltung", datum: "2026-11-30", werktag: true, art: "ungedeckt", traeger: null, konflikt: false },
+    ],
+    fenster: [], raenge: [],
+  };
+  it("aujourd'hui 1, la semaine 2, par fonction ; konflikt et semaine suivante exclus ; aucune personne ; lien Vertretung", () => {
+    karte({ [M]: "an", [V]: "an", [DS]: "an" });
+    S.plan = PLAN;
+    const h = rendern("team cockpit");
+    const teil = h.slice(h.indexOf('data-anker="tagesbericht.ungedeckt.kachel"'), h.indexOf("</section>", h.indexOf('data-anker="tagesbericht.ungedeckt.kachel"')));
+    expect(teil).toMatch(/data-kachel="heute"><span class="tb-kachel-wert">1<\/span>/);
+    expect(teil).toMatch(/data-kachel="woche"><span class="tb-kachel-wert">2<\/span>/);
+    expect(teil).toContain('data-funktion="disposition"');
+    expect(teil).toContain('data-funktion="abrechnung"');
+    expect(teil).not.toContain('data-funktion="verwaltung"');
+    expect(teil).toContain('data-ziel="vertretung"');
+    expect(teil).not.toMatch(NAMEN);
+    expect(teil).not.toMatch(/00000000-0000|profil/);
+    expect(S.vplan).toContainEqual(["2026-11-23", "2026-12-04", true]);   // la même lecture que l'onglet Vertretung
+    const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/TagesberichteTeam.jsx"), "utf8");
+    expect(quelle).toContain('<UngedecktKachel heute={heute} onVertretung={() => waehlen("vertretung")} />');
+  });
+  it.each([
+    ["vertretung seule", { [M]: "an", [V]: "an" }],
+    ["design seul", { [M]: "an", [DS]: "an" }],
+    ["les deux sans module", { [V]: "an", [DS]: "an" }],
+  ])("%s : aucune tuile, aucune lecture allumée depuis le Cockpit", (_n, k) => {
+    karte(k);
+    S.plan = PLAN;
+    const h = rendern("team cockpit");
+    expect(h).not.toContain("tagesbericht.ungedeckt.kachel");
+    expect(S.vplan.filter(([, , an]) => an)).toEqual([]);
+  });
+});

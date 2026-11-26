@@ -1,0 +1,134 @@
+// ============================================================
+//  TAGESBERICHT · C1-d — LES ÉCRANS « SIGNALE » DE LA GF (clé tagesbericht:signale, avec tagesbericht:modul).
+//  Montés SEULEMENT sous la clé (TagesberichteTeam : onglet Stamm et Cockpit) ; AUS : aucun de ces composants n'est
+//  rendu, rien n'est lu de plus, rien n'est écrit — le Stamm et le Cockpit d'hier, aux mêmes octets.
+//   · <SignaleReferenz heute /> : Stamm › « Signale » — la table signal → fonction → tâche (T2 §4.3, puis les
+//     correspondances des fiches C2), une ligne par règle : la proposition, la fonction et la tâche (JosanWahl, jamais
+//     de liste native), « aktiv ». Pré-remplie par la proposition ; RIEN n'est écrit sans un clic de la GF :
+//     « Übernehmen » / « Speichern » par ligne, ou « Alle Vorschläge übernehmen » (un seul envoi, tout ou rien).
+//     L'écriture = l'op « signal » EXISTANTE de tagesbericht_stamm_schreiben (useStamm().schreiben) ; le serveur juge
+//     (sans tagesbericht:vorrat il refuse « Signale kommen erst mit Stufe C » : le message s'affiche tel quel).
+//   · <SignaleKachel onStamm /> : Cockpit — par fonction, le nombre de signaux ACTIFS, jamais par personne.
+//  Seulement des classes tb-* existantes (feuille du module inchangée). Aucun lien avec la paie : un code de paie
+//  n'est ni proposé ni envoyé (istLohnRegel, la garde du serveur juge de toute façon).
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native
+import { useStamm } from "../hooks.js";
+import { tagesberichtVorratAn } from "../schalter.js";
+import { aktiveFunktionen, signalAufgaben, signalGeaendert, signalOp, signaleJeFunktion, signaleTabelle, vorschlaegeOps } from "../signale.js";
+
+const WARNUNG = Object.freeze({
+  funktion_fehlt: "Regel ohne Funktion — die vorgeschlagene Funktion fehlt im Stamm",
+  aufgabe_fehlt: "Aufgabe nicht im Stamm — ohne feste Aufgabe",
+  aufgabe_archiviert: "Aufgabe archiviert",
+});
+const vorratAnSicher = () => { try { return tagesberichtVorratAn() === true; } catch { return false; } };
+const fehlerText = (r) => fehlerKlartext(String((r && (r.fehler && (r.fehler.message ?? r.fehler))) || tt("Nicht gespeichert — bitte erneut versuchen.")));
+
+/** Une ligne de la table : la proposition, les choix, le geste. */
+function SignalZeile({ z, stamm, heute, wahl, onWahl, onSenden, laeuft }) {
+  const funktionen = aktiveFunktionen(stamm);
+  const aufgaben = wahl.funktion_id ? signalAufgaben(stamm, wahl.funktion_id, heute) : [];
+  const op = signalOp({ typ: z.typ, ...wahl });
+  const geaendert = signalGeaendert(z, wahl);
+  const vorschlag = z.vorschlag ? `${tt("Vorschlag")}: ${z.vorschlag.funktion_id} · ${z.vorschlag.aufgabe}` : tt("von der GF gesetzt");
+  return (
+    <li className="tb-stamm-zeile" data-signal={z.typ} data-stand={z.gesetzt ? "gesetzt" : "vorschlag"}>
+      <span><code>{z.typ}</code> <span className="tb-hinweis">{vorschlag}</span>
+        {z.gesetzt ? <span className="tb-gespeichert">{` · ${tt("gesetzt")}`}{z.gesetzt.aktiv ? "" : ` (${tt("aus")})`}</span> : null}
+        {z.warnung ? <span className="tb-fehler" data-warnung={z.warnung}>{` · ${tt(WARNUNG[z.warnung])}`}</span> : null}</span>
+      <JosanWahl aria-label={`${tt("Funktion")} · ${z.typ}`} value={wahl.funktion_id || ""}
+        onChange={(e) => onWahl({ ...wahl, funktion_id: e.target.value, thema_id: null })}>
+        <option value="">{tt("— Funktion wählen —")}</option>
+        {funktionen.map((f) => <option key={f.id} value={f.id}>{f.name || f.id}</option>)}
+      </JosanWahl>
+      <JosanWahl aria-label={`${tt("Aufgabe")} · ${z.typ}`} value={wahl.thema_id || ""}
+        onChange={(e) => onWahl({ ...wahl, thema_id: e.target.value || null })}>
+        <option value="">{tt("Ohne feste Aufgabe")}</option>
+        {aufgaben.map((t) => <option key={t.id} value={t.id}>{t.titel}</option>)}
+      </JosanWahl>
+      <label className="tb-vertr-check">
+        <input type="checkbox" checked={wahl.aktiv !== false} onChange={(e) => onWahl({ ...wahl, aktiv: !!e.target.checked })} />
+        <span>{tt("aktiv")}</span>
+      </label>
+      <button type="button" data-geste="signal-senden" className={z.gesetzt ? "tb-knopf" : "tb-knopf tb-knopf-prim"} disabled={laeuft || !op || !geaendert}
+        title={!op ? tt("Zuerst eine Funktion wählen") : !geaendert ? tt("Keine Änderung") : undefined}
+        onClick={() => { if (op) onSenden([op]); }}>{z.gesetzt ? tt("Speichern") : tt("Übernehmen")}</button>
+    </li>
+  );
+}
+
+/** Stamm › « Signale » (GF). */
+export function SignaleReferenz({ heute = "" }) {
+  const { stamm, laedt, fehler, schreiben, laeuft } = useStamm();
+  const zeilen = useMemo(() => (stamm ? signaleTabelle(stamm, heute) : []), [stamm, heute]);
+  const [eigene, setEigene] = useState({});   // la saisie de la GF, par typ ; sinon le pré-remplissage
+  const [meldung, setMeldung] = useState(null);
+  const senden = async (ops) => {
+    if (!ops.length) return;
+    setMeldung(null);
+    const r = await schreiben(ops);
+    if (r && r.fehler) { setMeldung({ fehler: true, text: fehlerText(r) }); return; }
+    setEigene((alt) => { const neu = { ...alt }; for (const o of ops) delete neu[o.typ]; return neu; });
+    setMeldung({ fehler: false, text: ops.length === 1 ? tt("Gespeichert.") : `${ops.length} ${tt("Signale gespeichert.")}` });
+  };
+  const alle = vorschlaegeOps(zeilen);
+  return (
+    <section className="tb-funktion" aria-label={tt("Signale")} data-anker="tagesbericht.signale">
+      <header className="tb-funktion-kopf">
+        <h3>{tt("Signale")}</h3>
+        <span className="tb-hinweis">{tt("Welcher Hinweis aus dem Cockpit gehört zu welcher Funktion und Aufgabe (Wochenvorrat).")}</span>
+      </header>
+      {!vorratAnSicher() ? <p className="tb-hinweis">{tt("Der Wochenvorrat ist ausgeschaltet: der Server nimmt Signale erst an, wenn er eingeschaltet ist.")}</p> : null}
+      {fehler ? <p className="tb-fehler" role="alert">{fehler.fehler}</p> : null}
+      {laedt && !stamm ? <p className="tb-hinweis" role="status">{tt("Lädt …")}</p> : null}
+      {stamm ? (
+        <>
+          <p className="tb-hinweis">{tt("Die Vorschläge sind vorausgefüllt. Nichts wird gespeichert, bevor Sie übernehmen.")}</p>
+          <div className="tb-werkzeug">
+            <button type="button" data-geste="signale-alle" className="tb-knopf tb-knopf-prim" disabled={laeuft || !alle.length}
+              title={!alle.length ? tt("Kein offener Vorschlag mit vorhandener Funktion") : undefined}
+              onClick={() => senden(alle)}>{`${tt("Alle Vorschläge übernehmen")} (${alle.length})`}</button>
+          </div>
+          <ul className="tb-stamm-liste">
+            {zeilen.map((z) => (
+              <SignalZeile key={z.typ} z={z} stamm={stamm} heute={heute} wahl={eigene[z.typ] || z.wahl} laeuft={laeuft}
+                onWahl={(w) => setEigene((alt) => ({ ...alt, [z.typ]: w }))} onSenden={senden} />
+            ))}
+          </ul>
+        </>
+      ) : null}
+      {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-gespeichert"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+    </section>
+  );
+}
+
+/** Cockpit : « Signale je Funktion » — par fonction, jamais par personne. */
+export function SignaleKachel({ onStamm }) {
+  const { stamm, fehler } = useStamm();
+  const je = useMemo(() => (stamm ? signaleJeFunktion(stamm) : null), [stamm]);
+  return (
+    <section className="tb-funktion" aria-label={tt("Signale je Funktion")} data-anker="tagesbericht.signale.kachel">
+      <header className="tb-funktion-kopf">
+        <h3>{tt("Signale je Funktion")}</h3>
+        <span className="tb-hinweis">{tt("Aktive Zuordnungen für den Wochenvorrat")}</span>
+      </header>
+      {fehler ? <p className="tb-fehler" role="alert">{fehler.fehler}</p> : null}
+      {je ? (
+        <div className="tb-kachel-reihe" role="group" aria-label={tt("Signale je Funktion")}>
+          {je.funktionen.map((f) => (
+            <div key={f.funktion_id} className="tb-kachel" data-funktion={f.funktion_id}>
+              <span className="tb-kachel-wert">{f.anzahl}</span>
+              <span className="tb-kachel-label">{f.name}</span>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {je && !je.gesamt ? <p className="tb-hinweis">{tt("Noch kein Signal gesetzt.")}</p> : null}
+      {onStamm ? <div className="tb-werkzeug"><button type="button" className="tb-knopf" onClick={onStamm}>{tt("Signale im Stamm bearbeiten")}</button></div> : null}
+    </section>
+  );
+}

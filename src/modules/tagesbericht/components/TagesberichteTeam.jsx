@@ -60,6 +60,14 @@ import SchriftWahl, { useSchrift } from "./SchriftWahl.jsx";
 import { tagesberichtFristenAn } from "../schalter.js";
 import { FristenWoche } from "./Fristen.jsx";
 const fristenAn = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
+// C1-d (Signale) : « Signale » au Stamm et « Signale je Funktion » au Cockpit, SEULEMENT sous tagesbericht:signale.
+// D1 (audit TB.2 n° 1) : la tuile « Ungedeckte Funktionen » au Cockpit, SEULEMENT sous tagesbericht:vertretung ET tagesbericht:design.
+//  L'une et l'autre AUS : les expressions d'hier, mot pour mot (même emplacement d'enfant, mêmes octets, mêmes useId).
+import { tagesberichtSignaleAn, tagesberichtUngedecktKachelAn } from "../schalter.js";
+import { SignaleKachel, SignaleReferenz } from "./Signale.jsx";
+import UngedecktKachel from "./UngedecktKachel.jsx";
+const signaleAn = () => { try { return tagesberichtSignaleAn() === true; } catch { return false; } };
+const ungedecktAn = () => { try { return tagesberichtUngedecktKachelAn() === true; } catch { return false; } };
 // DESIGN TB.2 n° 12 (M9) : « Nur lesen » par onglet pour l'Administration — la règle du serveur (darf_schliessen).
 import { AdminLeseQuelle, NurLesenMarke } from "./NurLesen.jsx";
 /** Les onglets où l'Administration n'écrit rien (Cockpit : fermer les points ; Lesen : la Rückmeldung). Le Stamm n'y
@@ -350,7 +358,13 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           : <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />)}
         {/* D5 : « Fristen der Woche » dans le MÊME emplacement d'enfant que le Cockpit (fragment sous la clé seulement) :
             clé AUS, l'arbre et les useId d'hier, à l'octet */}
-        {reiter === "cockpit" && (fristenAn()
+        {/* C1-d et D1 : sous l'une de leurs clés seulement, un fragment dans le MÊME emplacement ; AUS : l'expression d'hier */}
+        {reiter === "cockpit" && (signaleAn() || ungedecktAn()
+          ? <><TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
+            {ungedecktAn() ? <UngedecktKachel heute={heute} onVertretung={() => waehlen("vertretung")} /> : null}
+            {fristenAn() ? <FristenWoche heute={heute} /> : null}
+            {signaleAn() ? <SignaleKachel onStamm={() => waehlen("stamm")} /> : null}</>
+          : fristenAn()
           ? <><TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} /><FristenWoche heute={heute} /></>
           : <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />)}
         {reiter === "kalender" && (
@@ -365,7 +379,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           : <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />)}
         {reiter === "stamm" && <StammEditor konten={stammKonten} />}
-        {reiter === "stamm" && <HinweisAngaben heute={heute} />}
+        {reiter === "stamm" && (signaleAn() ? <><SignaleReferenz heute={heute} /><HinweisAngaben heute={heute} /></> : <HinweisAngaben heute={heute} />)}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
