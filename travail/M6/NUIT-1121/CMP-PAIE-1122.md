@@ -285,3 +285,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 20:13:52Z → 20:14:37Z, Version 61cc83f6, bundle index-BSDCeTO2.js.
   - Carte INCHANGÉE (1195/32ef638f04da) ; cmp c77→fc5a APRÈS : IDENTIQUE ; +5 min : notifications 0, err24 1 info.
   - Retour : inverses 240000→100000 par sql-mondes, puis redeploy de c77f684d60. (M8)
+- 20:29:57Z production CLÉ tagesbericht:datenschutz an → aus. ORDRE PROPRIÉTAIRE : le texte Art. 13 a été lu et accepté en équipe, la carte n'est plus montrée.
+  - Staging posé à 20:25Z.
+  - Carte prod après : 1195/db9b0795228b, seule cette clé a changé.
+  - cmp AVANT et APRÈS : IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 cloche ; err24 1 info.
+  - Retour : CHANGE_AUS=1 sg-m8 (aus → an). (M8)
