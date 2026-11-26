@@ -574,7 +574,7 @@ ${schriftVariablenCss()}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-haken{width:1.5em;margin-inline-end:.25em;text-align:end;text-indent:0}
 .tb-modul[data-design] .tb-schreib-anzeige :is(.tb-schreib-liste,.tb-schreib-check)>li+li{margin-top:.25em}
 .tb-modul[data-design] .tb-schreib-anzeige mark{padding:.04em .2em;border-radius:.25em}
-.tb-modul[data-design] .tb-thema-kopf{align-items:center;gap:var(--tbd-s3);font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);font-weight:650;line-height:1.35;letter-spacing:-.01em}
+.tb-modul[data-design] .tb-thema-kopf{font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);font-weight:650;line-height:1.35;letter-spacing:-.01em;align-items:center;gap:var(--tbd-s3)}
 .tb-modul[data-design] .tb-thema-kopf>.tb-thema-nr{min-width:28px;height:28px;border-radius:var(--tbd-r-s);background:var(--tbd-line-weich);color:var(--tbd-body);font-family:inherit;font-size:max(var(--tbd-t-xs),calc(var(--tb-schriftgroesse) * .75));font-weight:650}
 .tb-modul[data-design] .tb-thema .tb-feld-label{font-family:var(--tb-schrift);font-size:max(var(--tbd-t-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
 .tb-modul[data-design] .tb-thema .tb-feld-label{font-weight:650;letter-spacing:.01em;color:var(--tbd-body)}
@@ -589,8 +589,9 @@ ${schriftVariablenCss()}
    visibles) : rien de coupé ; cibles ≥ 44 px (--tap). Au bureau, le champ garde sa mesure de lecture (≈ 576 px) : la
    barre (≈ 540 px) et la paire (≈ 210 px) n'y tiennent pas côte à côte, la paire se range sous la barre, à droite.
    La phrase « Gilt für alle … » est lue, pas vue. — */
-/* design3 (fusion) : la barre fantôme, sans bandeau ni cadre — le cadre est celui du champ (§B du bloc M8 design3) */
-.tb-modul[data-design] .tb-werkzeugleiste{gap:2px;padding:0;border:0;border-radius:0;background:transparent}
+/* design3 (fusion) : la barre fantôme, sans bandeau ni cadre — le cadre est celui du champ (§B du bloc M8 design3) ;
+   elle passe à la ligne à toute largeur (à 1024 px, « Groß schreiben » était coupé par le défilement) */
+.tb-modul[data-design] .tb-werkzeugleiste{flex-wrap:wrap;gap:2px;padding:0;border:0;border-radius:0;background:transparent;overflow-x:visible}
 .tb-modul[data-design] .tb-werkzeug-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s2);min-width:0;max-width:100%}
 .tb-modul[data-design] .tb-werkzeug-zeile>.tb-werkzeugleiste{flex:1 1 auto}
 .tb-modul[data-design] .tb-werkzeug-zeile>.tb-schriftwahl--kompakt{flex:0 1 auto;margin-inline-start:auto;flex-wrap:nowrap;gap:var(--tbd-s1)}
