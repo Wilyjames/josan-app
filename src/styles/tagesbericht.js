@@ -482,6 +482,9 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    alignés à droite en chiffres tabulaires sous des en-têtes alignés comme eux — */
 .tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td),.tb-modul[data-design] .tb-matrix[data-matrix] button.tb-matrix-zelle{text-align:right;font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-matrix[data-matrix]>table :is(th,td):first-child{text-align:left;width:14rem}
+/* R2 (k97p M3, lots 5/6) : button.tb-matrix-zelle est une grille place-items:center (:340), où text-align ne bouge pas
+   l'élément de grille — le chiffre se range à droite par justify-items, sous la clé seulement (AUS : centré comme hier) */
+.tb-modul[data-design] .tb-matrix[data-matrix] button.tb-matrix-zelle{justify-items:end}
 
 /* — Design TB.2 lot 4 (clé tagesbericht:design, Team › Stamm) : au PC, les onglets du Stamm sur toute la ligne et le
    formulaire dessous, pleine largeur — plus de colonne gauche vide à côté d'un formulaire tassé à droite — */
