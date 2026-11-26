@@ -224,9 +224,9 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
     expect(regel(".tb-modul[data-design].tb-stand .tb-stand-person>.tb-stand-aktion{grid-column:2;")).toBe(true);
     expect(regel(".tb-modul[data-design].tb-stand .tb-stand-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase")).toBe(true);
   });
-  it("Lernen : grille de cartes, l'action en or pâle (l'or reste rare)", () => {
+  it("Lernen : grille de cartes, l'action en secondaire blanc (2e passe : ni or ni aplat beige dans la liste)", () => {
     expect(regel(".tb-modul[data-design] .tb-lernen-liste{display:grid;")).toBe(true);
-    expect(regel(RACINES + " .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-or-blass);background:var(--tbd-or-blass)")).toBe(true);
+    expect(regel(RACINES + " .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink)}")).toBe(true);
   });
   it("Vertretung : tableaux pleine largeur, À PLAT dans la carte (par data-anker : la classe reste dans §20, garde ⑪)", () => {
     expect(regel('.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix>table{width:100%')).toBe(true);

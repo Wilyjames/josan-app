@@ -1188,7 +1188,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    le calque : toucher l'un fait chevaucher l'autre) ; son enveloppe .datum-feld prend seulement le filet et le rayon */
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) :is(input:not([type=checkbox]):not([type=radio]):not(.datum-feld>input),textarea,.jw-knopf){min-height:calc(var(--tap) + var(--tbd-s1));padding-inline:var(--tbd-s4);box-sizing:border-box;border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--tbd-t-md);font-weight:400;font-variant-numeric:tabular-nums;transition:border-color var(--tbd-tr)}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) :is(input:not([type=checkbox]):not([type=radio]):not(.datum-feld>input),textarea,.jw-knopf):not(:disabled):hover{border-color:var(--tbd-muted)}
-:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .datum-feld{border-color:var(--tbd-line);border-radius:var(--tbd-r)}
+:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .datum-feld{display:inline-flex;align-items:center;min-height:calc(var(--tap) + var(--tbd-s1));border-color:var(--tbd-line);border-radius:var(--tbd-r)}
+:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .datum-feld>.datum-anzeige{top:0;bottom:0;display:flex;align-items:center}
 /* la liste « JosanWahl » : le cadre est celui du bouton, pas de l'enveloppe (plus de boîte dans la boîte) */
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .jw.tb-feld-text{min-height:0;padding:0;border:0;background:transparent}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .jw-knopf{display:flex;align-items:center;justify-content:space-between;gap:var(--tbd-s2);width:100%;text-align:left}
@@ -1258,7 +1259,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>.tb-werkzeug{flex-wrap:wrap;gap:var(--tbd-s4);align-items:flex-end;padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>.tb-werkzeug>.tb-feld{flex:1 1 var(--tb3b-feld);max-width:calc(var(--tb3b-feld) * 2.5)}
 .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>.tb-stamm-liste+.tb-werkzeug{margin-top:0}
-.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>:is(.tb-feld,label.tb-feld){max-width:calc(var(--tb3b-feld) * 2.5)}
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>label.tb-feld:has(>input[type=checkbox]){grid-column:1/-1;flex-direction:row;align-items:center;gap:var(--tbd-s3);min-height:var(--tap);font-size:var(--tbd-t-md);color:var(--tbd-ink);cursor:pointer}
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>label.tb-feld:has(>input[type=checkbox])>.tb-feld-label{font-size:var(--tbd-t-md);color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>label.tb-feld>input[type=checkbox]{width:calc(var(--tbd-s4) + 2px);height:calc(var(--tbd-s4) + 2px);margin:0;accent-color:var(--tbd-or-tief)}
 @media(max-width:640px){
   .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile{flex-wrap:wrap;margin-inline:calc(var(--tbd-s3) * -1);padding-inline:var(--tbd-s3)}
   .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile[data-funktion]{flex-wrap:wrap;column-gap:var(--tbd-s1)}
@@ -1327,16 +1330,17 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-modul[data-design].tb-stand .tb-stand-person{grid-template-columns:minmax(0,1fr)}
   .tb-modul[data-design].tb-stand .tb-stand-person>.tb-stand-aktion{grid-column:1;grid-row:auto;justify-content:flex-start}
 }
-/* 4 · Lernen (« Vorschläge für feste Aufgaben ») : la proposition en carte blanche (rayon 16, ombre, sans cadre, le
-   sans trait coloré : 2e passe), le texte en titre */
+/* 4 · Lernen (« Vorschläge für feste Aufgaben ») : la proposition en carte blanche (rayon 16, ombre, sans cadre ni
+   trait coloré), le texte en titre ; 2e passe : « Als Aufgabe übernehmen » en secondaire blanc, « Ablehnen » fantôme */
 .tb-modul[data-design] .tb-lernen{gap:var(--tbd-s5)}
 .tb-modul[data-design] .tb-lernen-kopf>h3{font-size:var(--tbd-t-lg);font-weight:700}
 .tb-modul[data-design] .tb-lernen-gruppe{gap:var(--tbd-s4);margin-top:var(--tbd-s4)}
 .tb-modul[data-design] .tb-lernen-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-lernen{max-width:var(--tbd-breite)}
 .tb-modul[data-design] .tb-lernen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--tb3b-feld) * 2)),1fr));gap:var(--tbd-karten)}
-:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-or-blass);background:var(--tbd-or-blass);color:var(--tbd-ink)}
-:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim:not(:disabled):hover{border-color:var(--tbd-or);background:var(--tbd-or-blass)}
+:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink)}
+:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf:not(.tb-knopf-prim){border-color:transparent;background:transparent;color:var(--tbd-muted)}
+:is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim:not(:disabled):hover{border-color:var(--tbd-or);background:var(--tbd-card)}
 .tb-modul[data-design] .tb-lernen-vorschlag{gap:var(--tbd-s4);padding:var(--tbd-s5) var(--tbd-pad);border:0;border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-lernen-text{font-size:var(--tbd-t-md);font-weight:700;line-height:1.5;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-lernen-meta{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
