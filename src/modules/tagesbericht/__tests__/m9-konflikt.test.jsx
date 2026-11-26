@@ -9,6 +9,10 @@
 //   ③ Übergabe-Notiz, clé design AN : PT409 avec une saisie locale → deux colonnes (serveur relu | ce qui était tapé),
 //     la personne choisit ; « Meine übernehmen » garde la saisie, « Server behalten » revient à la note du serveur ;
 //     sans saisie (archiver) : le message d'hier ; clé AUS : le message d'hier, jamais de colonnes.
+//   ④ R1 du k97p : un choix OUVERT reste dans le brouillon local jusqu'à ce qu'il soit tranché, champ par champ —
+//     deux choix (champs T1 et T2), « Meine übernehmen » sur T2, puis la page recharge (avant l'envoi, ou après l'envoi
+//     réussi) : le choix de T1 est toujours là ; tranché à son tour, il quitte le brouillon. Sous design ET sous
+//     schnell (le même code).
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
@@ -179,6 +183,63 @@ describe("M9 · Design n° 13 (miniHooks)", async () => {
     b = await rendern(el(ANDERES()), R, 2);
     expect(text(rest(b, T2 + ":erledigt")[0])).toContain("Deine nicht gespeicherte Eingabe");
     expect(spalten(b, T2 + ":erledigt")).toEqual([]);
+  });
+
+  describe("④ R1 k97p : un choix ouvert survit au rechargement jusqu'à ce qu'il soit tranché", () => {
+    /** Champs T1 et T2 tapés, 40001, relecture : deux choix ouverts (T1, T2). */
+    async function zweiOffen(mitSchnell) {
+      D.schreib = vi.fn(async () => KONFLIKT);
+      let b = await rendern(el(bericht()), R);
+      tippen(feld(b, T1, "erledigt"), "Meine Karten");
+      b = await rendern(el(bericht()), R, 1);
+      tippen(feld(b, T2, "erledigt"), "Meine Fassung");
+      await rendern(el(bericht()), R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      b = await rendern(el(bericht()), R, 1);
+      if (mitSchnell) knopf(b, "Neu laden").props.onClick();
+      b = await rendern(el(ANDERES()), R, 2);
+      expect(rest(b, T1 + ":erledigt")).toHaveLength(1);
+      expect(rest(b, T2 + ":erledigt")).toHaveLength(1);
+      return b;
+    }
+    const neuLadenSeite = async (bb) => { zuruecksetzen(); return rendern(el(bb), R, 2); };
+    const NACH = () => bericht([{ datum: MO, status: "einsatz", von: null, bis: null, version: 6, nachgetragen: false, geaendert_am: "2026-11-23T17:05:00Z",
+      eintraege: [{ thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: null }, { thema_id: T2, erledigt: "Meine Fassung", geplant: null, zielbezug: null }] }]);
+
+    it.each([["design", false], ["schnell", true]])("clé %s : rechargement AVANT l'envoi → T1 reste à trancher", async (_n, mitSchnell) => {
+      karte(mitSchnell ? { ...MODUL, "tagesbericht:schnell": "an" } : DESIGN);
+      let b = await zweiOffen(mitSchnell);
+      restKnopf(b, T2 + ":erledigt", "Meine übernehmen").props.onClick();
+      b = await rendern(el(ANDERES()), R, 1);
+      expect(rest(b, T1 + ":erledigt")).toHaveLength(1);
+      b = await neuLadenSeite(ANDERES());
+      expect(feld(b, T2, "erledigt").props.value, "le champ tranché garde ma saisie").toBe("Meine Fassung");
+      expect(rest(b, T2 + ":erledigt")).toHaveLength(0);
+      expect(rest(b, T1 + ":erledigt"), "le choix encore ouvert est toujours là").toHaveLength(1);
+      expect(spalten(b, T1 + ":erledigt").join(" ")).toContain("Meine Karten");
+    });
+
+    it.each([["design", false], ["schnell", true]])("clé %s : rechargement APRÈS l'envoi réussi → T1 reste ; tranché, il part du brouillon", async (_n, mitSchnell) => {
+      karte(mitSchnell ? { ...MODUL, "tagesbericht:schnell": "an" } : DESIGN);
+      let b = await zweiOffen(mitSchnell);
+      D.schreib = vi.fn(async ({ datum, version }) => ({ ...gespeichert(datum, version + 1), status: "einsatz",
+        eintraege: [{ thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: null }, { thema_id: T2, erledigt: "Meine Fassung", geplant: null, zielbezug: null }] }));
+      restKnopf(b, T2 + ":erledigt", "Meine übernehmen").props.onClick();
+      await rendern(el(ANDERES()), R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib).toHaveBeenCalledTimes(1);
+      b = await rendern(el(NACH()), R, 2);
+      expect(rest(b, T1 + ":erledigt")).toHaveLength(1);
+      b = await neuLadenSeite(NACH());
+      expect(rest(b, T1 + ":erledigt"), "le choix encore ouvert est toujours là").toHaveLength(1);
+      expect(rest(b, T2 + ":erledigt")).toHaveLength(0);
+      restKnopf(b, T1 + ":erledigt", "Server behalten").props.onClick();
+      b = await rendern(el(NACH()), R, 1);
+      expect(rest(b, T1 + ":erledigt")).toHaveLength(0);
+      b = await neuLadenSeite(NACH());
+      expect(rest(b, T1 + ":erledigt"), "tranché : il ne revient plus").toHaveLength(0);
+      expect(ls.getItem(SCHLUESSEL), "plus rien d'ouvert : le brouillon part").toBeNull();
+    });
   });
 
   describe("③ Übergabe-Notiz", () => {

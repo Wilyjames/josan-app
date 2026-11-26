@@ -230,17 +230,53 @@ function restAus(lokal, beruehrt, server) {
   return Object.keys(r).length ? r : null;
 }
 
-/** Le départ d'un jour : le serveur, ou le brouillon local de la MÊME version ; un brouillon plus vieux n'est que proposé. */
-function startAus(serverTag, serverVersion, schluessel, mitAblage, mitTag = false) {
+/** Design n° 13 · R1 k97p : les choix encore OUVERTS gardés dans le brouillon (`offen`, { ziel: wert }), relus tels quels
+ *  (statut, heure, Geplant du jour (kompakt), champ d'une tâche du jour) ; toute autre forme : rien. */
+function offenPruefen(o) {
+  if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+  const r = {};
+  for (const [k, v] of Object.entries(o)) {
+    if (k === "status") { if (typeof v === "string") r.status = v; continue; }
+    if (k === "geplant") { if (typeof v === "string") r.geplant = v; continue; }   // Kompakt : le Geplant du jour
+    if (k === "zeit") {
+      if (v && typeof v === "object" && [v.von, v.bis].every((x) => x == null || typeof x === "string")) r.zeit = { von: v.von || null, bis: v.bis || null };
+      continue;
+    }
+    const i = k.lastIndexOf(":");
+    if (i > 0 && FELD_KEYS.includes(k.slice(i + 1)) && typeof v === "string") r[k] = v;
+  }
+  return Object.keys(r).length ? r : null;
+}
+/** Les choix ouverts qui diffèrent ENCORE du serveur (même règle que restAus). */
+function offenGegen(offen, server) {
+  if (!offen) return null;
+  const lokal = { ...server, eintraege: { ...(server.eintraege || {}) } };
+  for (const [k, v] of Object.entries(offen)) {
+    if (k === "status") lokal.status = v;
+    else if (k === "geplant") lokal.geplant = v;
+    else if (k === "zeit") { lokal.von = v.von; lokal.bis = v.bis; }
+    else { const i = k.lastIndexOf(":"), id = k.slice(0, i); lokal.eintraege[id] = { ...(lokal.eintraege[id] || {}), [k.slice(i + 1)]: v }; }
+  }
+  return restAus(lokal, Object.keys(offen), server);
+}
+const restVereint = (a, b) => (a || b ? { ...(b || {}), ...(a || {}) } : null);
+
+/** Le départ d'un jour : le serveur, ou le brouillon local de la MÊME version ; un brouillon plus vieux n'est que proposé.
+ *  `mitOffen` (schnell ou design) : les choix encore ouverts du brouillon reviennent aussi, tant qu'ils diffèrent. */
+function startAus(serverTag, serverVersion, schluessel, mitAblage, mitTag = false, mitOffen = false) {
   const server = entwurfAus(serverTag, mitTag);
   const nur = { entwurf: server, dirty: false, beruehrt: [], rest: null };
   if (!mitAblage) return nur;
   const roh = ablageLesen(schluessel);
+  const offen = mitOffen && roh && typeof roh === "object" ? offenGegen(offenPruefen(roh.offen), server) : null;
   const lokal = roh && typeof roh === "object" ? entwurfPruefen(roh.entwurf, mitTag) : null;
-  if (!lokal) return nur;
+  if (!lokal) return offen ? { ...nur, rest: offen } : nur;
   const beruehrt = Array.isArray(roh.beruehrt) ? roh.beruehrt.filter((k) => typeof k === "string") : [];
-  if ((roh.version == null ? null : roh.version) === serverVersion) return { entwurf: lokal, dirty: true, beruehrt, rest: null };
-  return { ...nur, rest: restAus(lokal, beruehrt, server) };
+  if ((roh.version == null ? null : roh.version) === serverVersion) {
+    if (mitOffen && roh.sauber === true) return { ...nur, rest: offen };      // enregistré ; seuls des choix restent ouverts
+    return { entwurf: lokal, dirty: true, beruehrt, rest: offen };
+  }
+  return { ...nur, rest: restVereint(restAus(lokal, beruehrt, server), offen) };
 }
 
 // Un champ vide, de blancs, ou fait seulement de marques (« **** », « - », « [ ] ») part en null :
@@ -358,8 +394,13 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const themaIds = useMemo(() => bloecke.flatMap((b) => ((b && b.themen) || []).map((t) => t && t.id).filter(Boolean)), [bloecke]);
   const vorschlag = useMemo(() => sicher(() => zeitVorschlag(bericht), null), [bericht]);
 
+  // Design n° 13 (clé design, sans schnell) : le conflit en deux colonnes (voir plus bas). R1 k97p : sous schnell OU
+  //  design, un choix encore ouvert reste dans le brouillon local (`offen`) jusqu'à ce qu'il soit tranché, champ par
+  //  champ — recharger la page ne le perd plus. Clés AUS : le brouillon d'hier, les mêmes champs.
+  const designKonflikt = !schnell && !nurLesen && sicher(() => tagesberichtDesignAn() === true, false);
+  const offenMerken = schnell || designKonflikt;
   const schluessel = entwurfSchluesselFuer(bericht, datum);
-  const [start] = useState(() => startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt));
+  const [start] = useState(() => startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt, offenMerken));
   const [entwurf, setEntwurf] = useState(start.entwurf);
   const [rest, setRest] = useState(start.rest);        // la saisie non enregistrée, proposée sous ses champs
   const [stand, setStand] = useState(start.dirty ? "ungespeichert" : "gespeichert");   // + speichert · konflikt · offline
@@ -398,7 +439,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // Design n° 17 (clés design ET dialog) : une tâche reçue dit « Angeboten von {Funktion} · angenommen » — la FONCTION qui
   //  propose, jamais le nom, le texte ni le statut de la personne ; bordure en pointillé (feuille, bloc M9).
   const weitergabeDesign = sicher(() => tagesberichtDesignAn() === true && tagesberichtDialogAn() === true, false);
-  const designKonflikt = !schnell && !nurLesen && sicher(() => tagesberichtDesignAn() === true, false);
+  //  (designKonflikt et offenMerken : plus haut, avant le départ du jour)
   const [, setAbendDa] = useState(0);
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
@@ -406,6 +447,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const box = useRef(null);
   if (box.current === null) {
     box.current = { entwurf: start.entwurf, version: serverVersion, serverVersion, datum, schluessel, dirty: start.dirty, beruehrt: new Set(start.beruehrt),
+      offen: start.rest,
       geschrieben: geschriebenAus(serverTag), serverTag,
       laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null, fertig: false,
       markenOffen: {}, markenSenden: null };
@@ -459,7 +501,13 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (verloren) {
       z.dirty = true; ablegen(); setStand("ungespeichert");
       setFehler({ ziel: "geplant", text: tt("Geplant für den Tag nicht gespeichert — der Server kennt dieses Feld noch nicht. Der Text bleibt auf diesem Gerät.") });
-    } else if (z.entwurf === gesendet) { z.dirty = false; z.beruehrt.clear(); ablageLoeschen(z.schluessel); setStand("gespeichert"); }
+    } else if (z.entwurf === gesendet) {
+      z.dirty = false; z.beruehrt.clear();
+      // R1 k97p : des choix encore ouverts restent dans le brouillon (enregistré, `sauber`) ; sinon il part, comme hier
+      if (offenMerken && z.offen) ablegen({ sauber: true });
+      else ablageLoeschen(z.schluessel);
+      setStand("gespeichert");
+    }
     else { ablegen(); setStand("ungespeichert"); }              // frappe pendant l'envoi : le brouillon passe sur la version neuve
     if (schnell) {
       setGespeichertUm(uhrzeit(out.tag.geaendert_am) || uhrzeit(new Date()));
@@ -475,10 +523,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   };
 
   /** Le brouillon local, sur la version LUE (jamais en lecture seule). */
-  const ablegen = () => {
+  const ablegen = (sauber = null) => {
     const z = box.current;
     if (nurLesen) return;
-    ablageSchreiben(z.schluessel, { version: z.version, entwurf: z.entwurf, beruehrt: [...z.beruehrt], am: Date.now() });
+    ablageSchreiben(z.schluessel, { version: z.version, entwurf: z.entwurf, beruehrt: [...z.beruehrt], am: Date.now(),
+      ...(offenMerken && z.offen ? { offen: z.offen, ...(sauber || {}) } : {}) });
   };
 
   /** L'envoi automatique après la pause de frappe (jamais après un conflit, jamais avec une heure incomplète). */
@@ -500,7 +549,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     Object.assign(z, { version: z.serverVersion, dirty: false, beruehrt: new Set(), konflikt: false, nochmal: false, letztes: "",
       entwurf: server, geschrieben: geschriebenAus(st) });
     setEntwurf(server);
-    setRest((alt) => (neuRest ? { ...(alt || {}), ...neuRest } : alt));
+    if (neuRest) z.offen = { ...(z.offen || {}), ...neuRest };
+    setRest(z.offen);
     setStand("gespeichert");
     setFehler(null);
     setNachgetragen(!!(st && st.nachgetragen));
@@ -543,9 +593,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     // Relecture du serveur : il fait foi dans les champs. Après un conflit, ce qui avait été tapé
     // n'est pas jeté : il est PROPOSÉ sous ses champs (rest), jamais appliqué seul.
     if (!tagWechsel) { aufsetzen(); return; }                  // B2 (a) : la relecture n'efface jamais la frappe
-    const neu = startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt);
+    const neu = startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt, offenMerken);
     Object.assign(z, { datum, schluessel, version: serverVersion, dirty: neu.dirty, beruehrt: new Set(neu.beruehrt),
       konflikt: false, nochmal: false, letztes: "", entwurf: neu.entwurf, geschrieben: geschriebenAus(serverTag) });
+    z.offen = neu.rest;
     setEntwurf(z.entwurf);
     setRest(neu.rest);
     setStand(neu.dirty ? "ungespeichert" : "gespeichert");
@@ -747,6 +798,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   /** Reprendre (ou écarter) une saisie non enregistrée proposée sous son champ. */
   const restNehmen = (ziel, nehmen) => {
     const r = rest || {};
+    { const u = { ...r }; delete u[ziel]; box.current.offen = Object.keys(u).length ? u : null; }   // avant le brouillon (ablegen)
     if (nehmen && Object.prototype.hasOwnProperty.call(r, ziel)) {
       const v = r[ziel];
       if (ziel === "status") aendern((alt) => ({ ...alt, status: v }), "status");
@@ -764,7 +816,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       else if (schnell || designKonflikt) {
         // F1 (et Design n° 13) · « Server behalten » : la saisie écartée quitte aussi le brouillon local (elle ne reviendra pas au montage)
         const roh = ablageLesen(z.schluessel);
-        if (roh && typeof roh === "object" && Array.isArray(roh.beruehrt)) ablageSchreiben(z.schluessel, { ...roh, beruehrt: roh.beruehrt.filter((k) => k !== ziel) });
+        if (roh && typeof roh === "object" && Array.isArray(roh.beruehrt)) {
+          const neu = { ...roh, beruehrt: roh.beruehrt.filter((k) => k !== ziel) };
+          if (z.offen) neu.offen = z.offen; else delete neu.offen;
+          ablageSchreiben(z.schluessel, neu);
+        }
       }
     }
   };
