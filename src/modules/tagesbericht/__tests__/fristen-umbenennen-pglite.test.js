@@ -6,6 +6,8 @@
 //   ① la règle est reportée sur la tâche neuve à partir du jour ; l'ancienne garde sa règle et ses exécutions ;
 //      la personne voit les échéances de l'ancienne jusqu'à la veille, celles de la neuve à partir du jour
 //   ② rejeu : rien de doublé ; clé fristen AUS : le report refuse (42501) et rien n'est écrit
+//   ③ k97p R2 : renommage daté dans le passé (16.11, heute 25.11) → la règle de la neuve part du 25.11 : aucune
+//      échéance « überfällig » sur la neuve ; l'ancienne garde les siennes jusqu'au 15.11
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/team-t2k/_welt.js";
@@ -100,5 +102,23 @@ describe("② rejeu et clé AUS", () => {
       expect(await fristUmziehen({ ...PLAN, neu: uid(41) }, porte)).toMatchObject({ code: "42501" });
       expect(await eins("select count(*)::int n from public.tagesbericht_fristen")).toEqual(vor);
     } finally { await schalter(AN); }
+  });
+});
+
+describe("③ k97p R2 : renommage daté dans le passé", () => {
+  const T_ZWEI = uid(42);
+  it("la Frist reportée part d'aujourd'hui : la neuve n'a aucune échéance passée", async () => {
+    await q(`insert into public.tagesbericht_themen (id, funktion_id, titel, position, gueltig_ab) values ($1, 'buch', 'Mahnwesen', 2, '2026-01-01')`, [T_ZWEI]);
+    const F_ZWEI = (await porte.schreiben({ frist: { thema_id: T_ZWEI, regel: { art: "woechentlich", wochentag: 5 }, gueltig_ab: "2026-11-01" } })).id;
+    expect(F_ZWEI).toBeTruthy();
+    const thema = (await rpc("gf", "select public.tagesbericht_stamm_lesen() r")).themen.find((t) => t.id === T_ZWEI);
+    const ops = themaUmbenennen({ thema, neuerTitel: "Mahnungen", ab: "2026-11-16" });
+    const plan = fristUmzugPlan(ops, thema);
+    await rpc("gf", "select public.tagesbericht_stamm_schreiben($1::jsonb) r", [JSON.stringify(ops)]);
+    expect(await fristUmziehen({ ...plan, heute: "2026-11-25" }, porte)).toMatchObject({ uebertragen: true, regel: { thema_id: plan.neu, gueltig_ab: "2026-11-25" } });
+    const faelle = (await rpc("bea", "select public.tagesbericht_fristen_lesen() r")).fristen
+      .filter((f) => f.thema_id === T_ZWEI || f.thema_id === plan.neu)
+      .map((f) => `${f.thema_id === T_ZWEI ? "alt" : "neu"}:${f.faellig_am}`);
+    expect(faelle).toEqual(["alt:2026-11-06", "alt:2026-11-13", "neu:2026-11-27"]);
   });
 });

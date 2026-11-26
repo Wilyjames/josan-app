@@ -173,11 +173,18 @@ export function fristUmzugPlan(ops, thema) {
   return { alt: String(thema.id), neu: String(neu.id), ab };
 }
 
-/** Pose sur la tâche neuve la règle active de l'ancienne, à partir de `ab` (ou de son propre début, s'il est plus
- *  tard). → { uebertragen: false } (aucune règle), { uebertragen: true, regel }, ou { fehler, code } (jamais une
+/** Pose sur la tâche neuve la règle active de l'ancienne, à partir de max(`ab`, `heute`) (ou de son propre début,
+ *  s'il est plus tard). → { uebertragen: false } (aucune règle), { uebertragen: true, regel }, ou { fehler, code } (jamais une
  *  exception). Rejouable : la même règle, le même jour, sur la même tâche = rendue telle quelle par le serveur. */
-export async function fristUmziehen({ alt, neu, ab } = {}, repo = fristenRepository) {
-  const tag = fristTag(ab);
+/** k97p R2 : le jour où la Frist reportée commence — `ab`, ou `heute` s'il est plus tard (un renommage daté dans le
+ *  passé ne fait pas naître d'échéances « überfällig » sur la tâche neuve ; celles d'avant restent à l'ancienne). */
+export function fristUmzugAb(ab, heute) {
+  const a = fristTag(ab), h = fristTag(heute);
+  return a && h && h > a ? h : a;
+}
+
+export async function fristUmziehen({ alt, neu, ab, heute } = {}, repo = fristenRepository) {
+  const tag = fristUmzugAb(ab, heute);
   if (!alt || !neu || !tag) return { uebertragen: false };
   const regeln = await repo.regeln();
   if (istFehler(regeln)) return { fehler: regeln.fehler, code: regeln.code ?? null };

@@ -38,7 +38,7 @@ import { tagesberichtDesignAn, tagesberichtVertretungAn } from "../schalter.js";
 import { tagesberichtFristenAn } from "../schalter.js";
 import { FristStamm } from "./Fristen.jsx";
 // Konzept-Rest B (D5) : « Umbenennen ab Datum » reporte la Frist sur la tâche neuve, sous la même clé seulement.
-import { fristUmzugPlan, fristUmziehen, fristVorgaenger } from "../fristenRepository.js";
+import { fristUmzugAb, fristUmzugPlan, fristUmziehen, fristVorgaenger } from "../fristenRepository.js";
 import { fristenNeuLaden } from "../fristenHooks.js";
 const fristenAnSicher = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
 
@@ -124,10 +124,13 @@ export function StammEditor({ konten = [] } = {}) {
       const pruef = opsPruefen(ops, stamm);
       if (pruef) { setMeldung({ art: "fehler", text: pruef.meldung, code: "22023" }); return; }
       setMeldung(null);
-      const umzug = fristVon ? fristUmzugPlan(ops, fristVon) : null;
-      if (umzug) {
+      const plan = fristVon ? fristUmzugPlan(ops, fristVon) : null;
+      if (plan) {
+        // k97p R2 : daté dans le passé → la Frist de la neuve part d'aujourd'hui, et l'aperçu le dit
+        const umzug = { ...plan, heute }, start = fristUmzugAb(umzug.ab, heute);
         setVorschau({ titel, ops, zeilen: [...aenderungenText(ops, stamm, { name }),
-          `${tt("Frist (falls gesetzt) gilt ab")} ${datumText(umzug.ab)} ${tt("für die neue Aufgabe; die alte behält ihre Erledigungen")}`], fristUmzug: umzug });
+          `${tt("Frist (falls gesetzt) gilt ab")} ${datumText(start)} ${tt("für die neue Aufgabe; die alte behält ihre Erledigungen")}`
+          + (start !== umzug.ab ? ` ${tt("(rückwirkend umbenannt: Fälligkeiten vor heute werden nicht übertragen)")}` : "")], fristUmzug: umzug });
         return;
       }
       setVorschau({ titel, ops, zeilen: aenderungenText(ops, stamm, { name }) });
@@ -154,7 +157,7 @@ export function StammEditor({ konten = [] } = {}) {
         const u = await fristUmziehen(fristUmzug);
         fristenNeuLaden();
         const fristText = u && u.fehler ? ` · ${tt("Frist nicht übertragen")}: ${fehlerKlartext(String(u.fehler))} — ${tt("„Frist erneut übertragen“ an der neuen Aufgabe")}`
-          : u && u.uebertragen ? ` · ${tt("Frist übertragen ab")} ${datumText(fristUmzug.ab)}` : "";
+          : u && u.uebertragen ? ` · ${tt("Frist übertragen ab")} ${datumText((u.regel && u.regel.gueltig_ab) || fristUmzugAb(fristUmzug.ab, fristUmzug.heute))}` : "";
         setMeldung({ art: u && u.fehler ? "fehler" : "ok", text: `${tt("Gespeichert")} — ${n} ${n === 1 ? tt("Änderung") : tt("Änderungen")}${fristText}`,
           code: (u && u.code) || null });
       } else {

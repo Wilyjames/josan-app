@@ -8,6 +8,7 @@
 //      un envoi refusé : aucun report
 //   ③ règles pures : fristUmzugPlan, fristUmziehen (règle active de l'ancienne → la neuve, à partir du jour ou de son
 //      propre début s'il est plus tard ; sans règle : rien ; un refus : { fehler, code })
+//   ④ k97p R2 : renommage daté dans le passé → la Frist de la neuve part d'aujourd'hui (fristUmzugAb), l'aperçu le dit
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -87,7 +88,9 @@ function montieren(props = {}) {
   };
 }
 
+const HEUTE = "2026-11-26";
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(`${HEUTE}T10:00:00Z`));
   D.umzug = []; D.neu = 0; D.umzugAntwort = { uebertragen: true, regel: {} };
   D.schreiben = vi.fn(async (ops) => ({ angewendet: ops.length }));
   D.hook = { data: STAMM, isLoading: false, error: null, refetch: vi.fn() };
@@ -95,7 +98,7 @@ beforeEach(() => {
 
 const M = "tagesbericht:modul", F = "tagesbericht:fristen";
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
-afterEach(() => { karte(undefined); });
+afterEach(() => { karte(undefined); vi.useRealTimers(); });
 
 async function umbenennen(ab = "2026-12-01", thema = T2) {
   const m = montieren({ konten: KONTEN });
@@ -130,7 +133,7 @@ describe("② clé AN : la Frist suit la tâche neuve", () => {
     expect(m.html()).toContain("Frist (falls gesetzt) gilt ab 01.12.2026 für die neue Aufgabe; die alte behält ihre Erledigungen");
     await m.klick("speichern");
     const ops = D.schreiben.mock.calls[0][0];
-    expect(D.umzug).toEqual([{ alt: T2, neu: ops[1].id, ab: "2026-12-01" }]);
+    expect(D.umzug).toEqual([{ alt: T2, neu: ops[1].id, ab: "2026-12-01", heute: HEUTE }]);
     expect(D.neu).toBe(1);
     expect(m.html()).toContain("Gespeichert — 2 Änderungen · Frist übertragen ab 01.12.2026");
   });
@@ -196,5 +199,40 @@ describe("③ règles pures", async () => {
       .toEqual({ fehler: "Fristen sind ausgeschaltet", code: "42501" });
     expect(await R.fristUmziehen({ alt: T2, neu: "n", ab: "2026-12-01" }, repo([{ id: "x", thema_id: T2, regel }], () => ({ fehler: "gültig ab: zwischen 01.01.2026 und heute + 366 Tagen", code: "22023" }))))
       .toEqual({ fehler: "gültig ab: zwischen 01.01.2026 und heute + 366 Tagen", code: "22023" });
+  });
+});
+
+describe("④ k97p R2 : renommage daté dans le passé", async () => {
+  const R = await vi.importActual("../fristenRepository.js");
+  it("fristUmzugAb : max(ab, heute)", () => {
+    expect(R.fristUmzugAb("2026-11-16", "2026-11-26")).toBe("2026-11-26");
+    expect(R.fristUmzugAb("2026-12-01", "2026-11-26")).toBe("2026-12-01");
+    expect(R.fristUmzugAb("2026-11-26", "2026-11-26")).toBe("2026-11-26");
+    expect(R.fristUmzugAb("2026-12-01", undefined)).toBe("2026-12-01");
+    expect(R.fristUmzugAb("x", "2026-11-26")).toBe("");
+  });
+  it("fristUmziehen : la règle de la neuve part d'aujourd'hui, jamais du jour passé", async () => {
+    const aufrufe = [];
+    const repo = { regeln: async () => [{ id: "x", thema_id: T2, regel: { art: "woechentlich", wochentag: 5 }, gueltig_ab: "2026-11-01" }],
+      schreiben: async (a) => { aufrufe.push(a.frist.gueltig_ab); return { id: "n", ...a.frist }; } };
+    expect(await R.fristUmziehen({ alt: T2, neu: "n", ab: "2026-11-16", heute: HEUTE }, repo)).toMatchObject({ uebertragen: true, regel: { gueltig_ab: HEUTE } });
+    expect(await R.fristUmziehen({ alt: T2, neu: "m", ab: "2026-12-01", heute: HEUTE }, repo)).toMatchObject({ uebertragen: true });
+    expect(aufrufe).toEqual([HEUTE, "2026-12-01"]);
+  });
+  it("l'écran : l'aperçu dit le jour réel et pourquoi ; le report part avec heute ; le message dit le jour posé", async () => {
+    karte({ [M]: "an", [F]: "an" });
+    D.umzugAntwort = { uebertragen: true, regel: { gueltig_ab: HEUTE } };
+    const m = await umbenennen("2026-11-16");
+    expect(m.html()).toContain("Frist (falls gesetzt) gilt ab 26.11.2026 für die neue Aufgabe; die alte behält ihre Erledigungen (rückwirkend umbenannt: Fälligkeiten vor heute werden nicht übertragen)");
+    await m.klick("speichern");
+    const ops = D.schreiben.mock.calls[0][0];
+    expect(D.umzug).toEqual([{ alt: T2, neu: ops[1].id, ab: "2026-11-16", heute: HEUTE }]);
+    expect(m.html()).toContain("Gespeichert — 2 Änderungen · Frist übertragen ab 26.11.2026");
+  });
+  it("daté dans le futur : l'aperçu d'avant, sans la parenthèse", async () => {
+    karte({ [M]: "an", [F]: "an" });
+    const m = await umbenennen("2026-12-01");
+    expect(m.html()).toContain("gilt ab 01.12.2026 für die neue Aufgabe; die alte behält ihre Erledigungen<");
+    expect(m.html()).not.toContain("rückwirkend");
   });
 });
