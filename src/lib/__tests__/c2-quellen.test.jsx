@@ -11,7 +11,8 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as F from "../../data/backendFlag.js";
-import { useC2Quellen, C2_LEER, c2An } from "../../hooks/useC2Quellen.js";
+import { useC2Quellen, C2_LEER, c2An, c2Abfragen } from "../../hooks/useC2Quellen.js";
+import { istProfil } from "../roles.js";
 import { C2_SCHALTER } from "../entscheidungen.js";
 
 afterEach(() => { F._readFromFuerBank({}); vi.restoreAllMocks(); });
@@ -80,4 +81,21 @@ describe("③ le patch de la coque", () => {
       expect(rest).toBe(b.vor);
     });
   }
+});
+
+describe("④ k97p R4 — tausch_offen AN : le magasin des Anträge (Vorschuss compris) n'est lu QUE par qui décide un Tausch", () => {
+  it("lohn / verwaltung (profils Dispo, pas décideurs du Tausch) : aucune lecture ; einsatzleiter, chefin : lecture", () => {
+    for (const r of ["lohn", "verwaltung"]) {
+      expect(istProfil(r)).toBe(true);
+      expect(c2Abfragen({ tausch_offen: true }, r).tausch).toBe(false);
+    }
+    for (const r of ["einsatzleiter", "chefin"]) expect(c2Abfragen({ tausch_offen: true }, r).tausch).toBe(true);
+  });
+  it("clé AUS : jamais de lecture, même pour le décideur", () => {
+    expect(c2Abfragen({}, "chefin").tausch).toBe(false);
+  });
+  it("le hook passe par c2Abfragen pour activer la lecture des Anträge", () => {
+    const src = fs.readFileSync(path.join(process.cwd(), "src", "hooks", "useC2Quellen.js"), "utf8");
+    expect(src).toMatch(/sonstigeAntraegeRepository\.uebersicht\(\), enabled: ab\.tausch \}/);
+  });
 });

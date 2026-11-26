@@ -40,6 +40,21 @@ export function c2An() {
   return an;
 }
 
+/** Quelles lectures partent (k97p R4) : chaque requête n'est activée que sous SA clé ET pour un profil qui a le droit de lire
+ *  ce qu'elle rapporte — le magasin des Anträge (Vorschuss compris) seulement pour qui décide un Tausch
+ *  (`kannBearbeiten(drole, "tausch")`), le LV-Cockpit seulement avec le droit `projekte`. */
+export function c2Abfragen(an = {}, drole = null) {
+  const profil = istProfil(drole);
+  const lvDarf = !!an.lv_alarm && profil && (() => { try { return !!rechteDienst.darf("projekte", drole); } catch { return false; } })();
+  return {
+    anforderungen: !!an.anforderung_ueberfaellig && profil,
+    tausch: !!an.tausch_offen && profil && kannBearbeiten(drole, "tausch"),
+    lv: lvDarf,
+    material: !!an.bestand_niedrig && profil,
+    fuhrpark: !!an.fahrzeug_bedarf && profil,
+  };
+}
+
 /** Trois états d'une requête : pas lue → undefined, refusée → null, lue → la donnée. */
 const stand = (q) => (q.isError ? null : q.isSuccess ? q.data : undefined);
 
@@ -47,19 +62,20 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const an = c2An();
   const sig = Object.keys(an).sort().join(",");
   const profil = istProfil(drole);
-  const anfQ = useQuery({ queryKey: ["c2", "anforderungen"], queryFn: () => anforderungenRepository.lesen(), enabled: !!an.anforderung_ueberfaellig && profil, retry: false, staleTime: 60000 });
-  const tauschQ = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht(), enabled: !!an.tausch_offen && profil });
-  const lvDarf = !!an.lv_alarm && profil && (() => { try { return !!rechteDienst.darf("projekte", drole); } catch { return false; } })();
+  const ab = c2Abfragen(an, drole);
+  const anfQ = useQuery({ queryKey: ["c2", "anforderungen"], queryFn: () => anforderungenRepository.lesen(), enabled: ab.anforderungen, retry: false, staleTime: 60000 });
+  const tauschQ = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht(), enabled: ab.tausch });
+  const lvDarf = ab.lv;
   const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen, enabled: lvDarf });
-  const matQ = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: !!an.bestand_niedrig && profil });
-  const fpQ = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht(), enabled: !!an.fahrzeug_bedarf && profil });
+  const matQ = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: ab.material });
+  const fpQ = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht(), enabled: ab.fuhrpark });
   const tag = sig ? berlinTag(new Date()) : "";
   const anfD = stand(anfQ), tauschD = stand(tauschQ), lvD = stand(lvQ), matD = stand(matQ), fpD = stand(fpQ);
   return useMemo(() => {
     if (!sig || !profil) return C2_LEER;
     const w = {};
     if (an.anforderung_ueberfaellig) Object.assign(w, anforderungQuellen(anfD));
-    if (an.tausch_offen && kannBearbeiten(drole, "tausch")) w.tauschOffen = tauschOffenQuelle(tauschD === undefined ? undefined : tauschD && tauschD.antraege);
+    if (ab.tausch) w.tauschOffen = tauschOffenQuelle(tauschD === undefined ? undefined : tauschD && tauschD.antraege);
     if (an.lv_alarm && lvDarf) {
       if (lvD === undefined || lvD === null) w.lvAlarm = lvD;
       else { const tr = trackerAn(); w.lvAlarm = lvAlarmQuelle((tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }).meldungen); }
@@ -76,5 +92,5 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (an.rechnung_fehlt) w.rechnungFehlt = week ? rechnungFehltQuelle(rechnungOffenListe(week)) : undefined;
     for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k];
     return Object.keys(w).length ? Object.freeze(w) : C2_LEER;
-  }, [sig, profil, drole, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag]);   // eslint-disable-line react-hooks/exhaustive-deps
 }
