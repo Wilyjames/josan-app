@@ -494,6 +494,19 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
    la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
 .tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
+/* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») et n° 7 (Team › Vertretung, « Übergabe-Notizen ») — */
+.tb-modul[data-design] .tb-stamm-rang{flex:0 1 11rem;min-width:8rem}
+.tb-modul[data-design] .tb-stamm-geteilt{flex:0 0 auto}
+.tb-modul[data-design] .tb-uebergabe-leitung{margin-top:var(--sp-4)}
+/* — lot 7 · n° 1 : au bureau (≥ 1024 px), les champs du jour gardent une largeur de lecture de 72 caractères environ, et
+   les raccourcis clavier existants se disent sous le jour (au téléphone : rien) — */
+.tb-modul[data-design] .tb-tasten{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit .tb-feld{max-width:72ch}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"] .tb-tasten{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-4);margin:var(--sp-4) 0 0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+  .tb-modul[data-design] .tb-tasten-titel{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .tb-modul[data-design] .tb-tasten kbd{display:inline-block;min-width:1.5em;padding:0 4px;border:1px solid var(--linie-stark);border-radius:6px;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;text-align:center}
+}
 .tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px solid color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-radius:999px;background:var(--flaeche);color:var(--st-info);font-weight:700}
 
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */

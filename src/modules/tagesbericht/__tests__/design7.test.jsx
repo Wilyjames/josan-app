@@ -37,6 +37,7 @@ import ThemaKarte from "../components/ThemaKarte.jsx";
 import StatusSpiegel from "../components/StatusSpiegel.jsx";
 import { MeineVertretungAnsicht } from "../components/MeineVertretung.jsx";
 import UebergabeNotiz from "../components/UebergabeNotiz.jsx";
+import MeinTagesbericht from "../components/MeinTagesbericht.jsx";
 
 const HEUTE = "2026-11-25";
 const M = "tagesbericht:modul", DS = "tagesbericht:design";
@@ -204,5 +205,29 @@ describe("n° 7 : Team › Vertretung, « Übergabe-Notizen » (la leitung lit, 
     D.ueb = { ...LEER, leitung: [NOTIZ] };
     expect(team("vertretung")).not.toContain("Übergabe-Notizen");
     expect(renderToStaticMarkup(<UebergabeNotiz />)).toContain("Übergaben (Leitung)");
+  });
+});
+
+describe("n° 1 : au bureau, 72 caractères et les raccourcis visibles (la semaine en miniature : données non lues, non fait)", () => {
+  const mein = (ansicht = "tag", extra = {}) => rendern(<MeinTagesbericht heute={HEUTE} ansicht={ansicht} {...extra} />);
+  it("clé AN, sa saisie, vue Tag : les raccourcis (Strg+S, Strg+B/I/U, Esc) dans la colonne de travail ; ni hors Tag ni en lecture", () => {
+    karte(AN);
+    const h = mein("tag");
+    expect(h).toContain('data-anker="tagesbericht.tasten"');
+    for (const t of ["<kbd>S</kbd>", "<kbd>B</kbd>", "<kbd>I</kbd>", "<kbd>U</kbd>", "<kbd>Esc</kbd>"]) expect(h).toContain(t);
+    const arbeit = h.indexOf('class="tb-zwei-arbeit"');
+    expect(h.indexOf("tagesbericht.tasten")).toBeGreaterThan(arbeit);
+    expect(mein("kw")).not.toContain("tagesbericht.tasten");
+    expect(rendern(<MeinTagesbericht heute={HEUTE} ansicht="tag" profil="00000000-0000-4000-8000-000000000002" nurLesen bandMelden={false} />)).not.toContain("tagesbericht.tasten");
+  });
+  it("feuille : 72ch pour les champs du jour et les raccourcis seulement ≥ 1024 px, sous .tb-modul[data-design]", async () => {
+    const { TAGESBERICHT_CSS: css } = await import("../../../styles/tagesbericht.js");
+    expect(css).toContain(".tb-modul[data-design] .tb-tasten{display:none}");
+    const i = css.indexOf("@media(min-width:1024px){\n  .tb-modul[data-design] .tb-zwei[data-tag=\"ja\"]>.tb-zwei-arbeit .tb-feld{max-width:72ch}");
+    expect(i).toBeGreaterThan(0);
+  });
+  it.each(Object.keys(AUS))("clé AUS (%s) : aucun raccourci affiché", (n) => {
+    karte(AUS[n]);
+    expect(mein("tag")).not.toContain("tagesbericht.tasten");
   });
 });

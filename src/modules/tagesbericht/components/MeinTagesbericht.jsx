@@ -86,6 +86,18 @@ const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
 const BAND_VIEW = "tagesbericht";
 // Design lot 7 (n° 2) : la phrase de la bande sans fonction (clé tagesbericht:design) — les quatre vues, jamais le Leitsatz.
 const MEIN_SATZ = "Dein Tag, deine Woche, dein Monat, dein Jahr.";
+// Design lot 7 (n° 1) : les raccourcis clavier qui EXISTENT (TagEditor : Strg/Cmd+S ; SchreibFeld : Strg+B/I/U, Esc ferme
+//  « Groß schreiben »), dits au bureau seulement (≥ 1024 px, la feuille les tait au téléphone). Jamais en lecture.
+function TastenHinweis() {
+  return (
+    <p className="tb-tasten" data-anker="tagesbericht.tasten">
+      <span className="tb-tasten-titel">{tt("Tastenkürzel")}</span>
+      <span><kbd>{tt("Strg")}</kbd>+<kbd>S</kbd> {tt("speichern")}</span>
+      <span><kbd>{tt("Strg")}</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> {tt("fett, kursiv, unterstrichen")}</span>
+      <span><kbd>Esc</kbd> {tt("schließt „Groß schreiben“")}</span>
+    </p>
+  );
+}
 /** Art. 13 DSGVO : qui lit le rapport (ordre du propriétaire, relayé par le coordinateur). */
 const DATENSCHUTZ_FRAGE = "Wer liest meinen Bericht?";
 const DATENSCHUTZ_TEXT = "Deinen Tagesbericht lesen nur du und die Geschäftsführung (sowie die Administration). "
@@ -394,6 +406,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {inhalt}
+            {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
         </div>
