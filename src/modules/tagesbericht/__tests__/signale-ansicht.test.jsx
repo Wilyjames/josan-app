@@ -49,6 +49,7 @@ const sha = (x) => createHash("sha256").update(x).digest("hex");
 const HEUTE = "2026-11-25";                      // mercredi, jour de Berlin
 const JETZT = new Date("2026-11-25T10:00:00Z");
 const M = "tagesbericht:modul", SG = "tagesbericht:signale", V = "tagesbericht:vertretung", DS = "tagesbericht:design", FR = "tagesbericht:fristen";
+const UG = "tagesbericht:ungedeckt";   // R1 du k97p : la clé PROPRE de la tuile D1
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
 const NAMEN = /Anna|Ben Bauer|Carla|David|Eva Ernst|Arndt|Conrad|Dietz/;
 
@@ -75,6 +76,12 @@ const KARTEN = {
   "Modul + Design + Fristen, Vertretung aus": { [M]: "an", [DS]: "an", [FR]: "an", [V]: "aus" },
   "Modul + Signale aus, Vertretung, Design true": { [M]: "an", [SG]: "aus", [V]: "an", [DS]: "true" },
   "alles an ohne Modul": { [SG]: "an", [V]: "an", [DS]: "an", [FR]: "an" },
+  // R1 du k97p : vertretung ET design AN (la prod), la clé propre de la tuile absente / « aus » / sans design : la base
+  "Modul + Vertretung + Design, ungedeckt absente": { [M]: "an", [V]: "an", [DS]: "an" },
+  "Modul + Vertretung + Design + Fristen, ungedeckt « aus »": { [M]: "an", [V]: "an", [DS]: "an", [FR]: "an", [UG]: "aus" },
+  "Modul + Vertretung + ungedeckt, Design absent": { [M]: "an", [V]: "an", [UG]: "an" },
+  "Modul + Design + ungedeckt, Vertretung aus": { [M]: "an", [DS]: "an", [V]: "aus", [UG]: "an" },
+  "ungedeckt + Vertretung + Design sans module": { [V]: "an", [DS]: "an", [UG]: "an" },
 };
 // Empreintes de la BASE (m9/tb-integration @6b10f739f6, TagesberichteTeam.jsx d'avant ce lot), prises par ce banc.
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/signale-aus-empreintes.json"), "utf8"));
@@ -112,7 +119,7 @@ describe("① AUS : les octets de la base", () => {
     const nach = alle();
     expect(nach["team cockpit"]).not.toBe(vor["team cockpit"]);
     expect(nach["team stamm"]).not.toBe(vor["team stamm"]);
-    karte({ [M]: "an", [V]: "an", [DS]: "an" });
+    karte({ [M]: "an", [V]: "an", [DS]: "an", [UG]: "an" });
     expect(rendern("team cockpit")).toContain('data-anker="tagesbericht.ungedeckt.kachel"');
   });
 });
@@ -220,7 +227,7 @@ describe("③ gestes (miniHooks) : rien sans clic, une op par clic", async () =>
   });
 });
 
-describe("④ AN Ungedeckt : la tuile au Cockpit (vertretung ET design)", () => {
+describe("④ AN Ungedeckt : la tuile au Cockpit (modul, vertretung, design ET tagesbericht:ungedeckt)", () => {
   const PLAN = {
     von: "2026-11-23", bis: "2026-12-04",
     funktionen: [{ id: "disposition", name: "Disposition", geteilt: false }, { id: "abrechnung", name: "Abrechnung", geteilt: false }, { id: "verwaltung", name: "Verwaltung" }],
@@ -235,7 +242,7 @@ describe("④ AN Ungedeckt : la tuile au Cockpit (vertretung ET design)", () => 
     fenster: [], raenge: [],
   };
   it("aujourd'hui 1, la semaine 2, par fonction ; konflikt et semaine suivante exclus ; aucune personne ; lien Vertretung", () => {
-    karte({ [M]: "an", [V]: "an", [DS]: "an" });
+    karte({ [M]: "an", [V]: "an", [DS]: "an", [UG]: "an" });
     S.plan = PLAN;
     const h = rendern("team cockpit");
     const teil = h.slice(h.indexOf('data-anker="tagesbericht.ungedeckt.kachel"'), h.indexOf("</section>", h.indexOf('data-anker="tagesbericht.ungedeckt.kachel"')));
@@ -251,10 +258,24 @@ describe("④ AN Ungedeckt : la tuile au Cockpit (vertretung ET design)", () => 
     const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/TagesberichteTeam.jsx"), "utf8");
     expect(quelle).toContain('<UngedecktKachel heute={heute} onVertretung={() => waehlen("vertretung")} />');
   });
+  it("R1 : la clé propre « tagesbericht:ungedeckt », sa fiche, la note « client seul » d'ETAT-CIBLE.md, aucune ligne dans le JSON", async () => {
+    const { UNGEDECKT_SCHALTER } = await import("../schalter.js");
+    expect(UNGEDECKT_SCHALTER).toBe("tagesbericht:ungedeckt");
+    expect(fs.existsSync(path.join(process.cwd(), "docs/schalter/tagesbericht-ungedeckt.md"))).toBe(true);
+    expect(fs.readFileSync(path.join(process.cwd(), "docs/schalter/ETAT-CIBLE.md"), "utf8")).toContain("`read_from` `tagesbericht:ungedeckt`");
+    const ziel = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs/schalter/ETAT-CIBLE.json"), "utf8"));
+    expect(ziel.eintraege.filter((e) => e.cle === UNGEDECKT_SCHALTER)).toEqual([]);
+  });
   it.each([
     ["vertretung seule", { [M]: "an", [V]: "an" }],
     ["design seul", { [M]: "an", [DS]: "an" }],
     ["les deux sans module", { [V]: "an", [DS]: "an" }],
+    ["R1 · vertretung + design, sans la clé propre", { [M]: "an", [V]: "an", [DS]: "an" }],
+    ["R1 · vertretung + design, clé propre « aus »", { [M]: "an", [V]: "an", [DS]: "an", [UG]: "aus" }],
+    ["R1 · vertretung + design, clé propre « true »", { [M]: "an", [V]: "an", [DS]: "an", [UG]: "true" }],
+    ["R1 · clé propre sans design", { [M]: "an", [V]: "an", [UG]: "an" }],
+    ["R1 · clé propre sans vertretung", { [M]: "an", [DS]: "an", [UG]: "an" }],
+    ["R1 · tout sans module", { [V]: "an", [DS]: "an", [UG]: "an" }],
   ])("%s : aucune tuile, aucune lecture allumée depuis le Cockpit", (_n, k) => {
     karte(k);
     S.plan = PLAN;

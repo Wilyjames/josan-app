@@ -387,9 +387,17 @@ export function tagesberichtSignaleAn() {
   try { return tagesberichtAn() && schalterAn(SIGNALE_SCHALTER) === true; } catch { return false; }
 }
 
-/** D1 · la tuile « Ungedeckt » du Cockpit (audit TB.2 n° 1) : AUCUNE clé neuve — elle vit sous les clés EXISTANTES
- *  `tagesbericht:vertretung` (tagesberichtVertretungAn, avec le module) ET `tagesbericht:design`. L'une absente (ou carte
- *  illisible) : faux — le Cockpit d'hier aux mêmes octets, aucune requête. Fiches : tagesbericht-vertretung.md, -design.md. */
+// ============================================================
+//  D1 · UNGEDECKT (26.11.2026, audit TB.2 n° 1 ; R1 du k97p konzept-a, décision M8) — clé PROPRE `tagesbericht:ungedeckt`,
+//  client seul. La tuile « Ungedeckte Funktionen » du Cockpit n'agit qu'avec `tagesbericht:modul`, `tagesbericht:vertretung`
+//  ET `tagesbericht:design` ET sa clé. L'une absente (ou "aus", autre valeur, carte illisible) : faux — le Cockpit d'hier
+//  aux mêmes octets, aucune requête. Fiche : docs/schalter/tagesbericht-ungedeckt.md.
+// ============================================================
+export const UNGEDECKT_SCHALTER = "tagesbericht:ungedeckt";
+
+/** D1 : la tuile « Ungedeckt » est-elle allumée ? module, vertretung, design ET tagesbericht:ungedeckt ; sinon : faux. */
 export function tagesberichtUngedecktKachelAn() {
-  try { return tagesberichtVertretungAn() === true && tagesberichtDesignAn() === true; } catch { return false; }
+  try {
+    return tagesberichtVertretungAn() === true && tagesberichtDesignAn() === true && schalterAn(UNGEDECKT_SCHALTER) === true;
+  } catch { return false; }
 }

@@ -61,7 +61,7 @@ import { tagesberichtFristenAn } from "../schalter.js";
 import { FristenWoche } from "./Fristen.jsx";
 const fristenAn = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
 // C1-d (Signale) : « Signale » au Stamm et « Signale je Funktion » au Cockpit, SEULEMENT sous tagesbericht:signale.
-// D1 (audit TB.2 n° 1) : la tuile « Ungedeckte Funktionen » au Cockpit, SEULEMENT sous tagesbericht:vertretung ET tagesbericht:design.
+// D1 (audit TB.2 n° 1) : la tuile « Ungedeckte Funktionen » au Cockpit, SEULEMENT sous tagesbericht:ungedeckt (+ vertretung, design).
 //  L'une et l'autre AUS : les expressions d'hier, mot pour mot (même emplacement d'enfant, mêmes octets, mêmes useId).
 import { tagesberichtSignaleAn, tagesberichtUngedecktKachelAn } from "../schalter.js";
 import { SignaleKachel, SignaleReferenz } from "./Signale.jsx";

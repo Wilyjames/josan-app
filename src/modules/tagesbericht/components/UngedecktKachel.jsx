@@ -1,6 +1,6 @@
 // ============================================================
-//  TAGESBERICHT · D1 — LA TUILE « UNGEDECKT » DU COCKPIT (GF), SEULEMENT sous les clés tagesbericht:vertretung ET
-//  tagesbericht:design (avec tagesbericht:modul). Concept v7 §4 D (D1 rang : « ungedeckt ») ; audit TB.2 n° 1.
+//  TAGESBERICHT · D1 — LA TUILE « UNGEDECKT » DU COCKPIT (GF), SEULEMENT sous sa clé propre tagesbericht:ungedeckt ET
+//  tagesbericht:vertretung ET tagesbericht:design (avec tagesbericht:modul ; R1 du k97p). Concept v7 §4 D (D1 rang : « ungedeckt ») ; audit TB.2 n° 1.
 //  AUS (l'une absente) : jamais montée, aucune requête — le Cockpit d'hier aux mêmes octets.
 //  Ce qu'elle montre : le nombre de fonctions NON COUVERTES aujourd'hui et cette semaine (la personne qui porte la
 //  fonction est absente, personne ne la remplace), PAR FONCTION, jamais par personne (aucun nom, aucun id de profil),

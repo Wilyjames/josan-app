@@ -44,5 +44,30 @@
   "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
   "team stamm": "9df07033b3c72bf149c0077ed546b311ff7ad41593c77cfa06f6322cdd160239",
   "team vertretung": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66"
+ },
+ "Modul + Vertretung + Design, ungedeckt absente": {
+  "team cockpit": "086eeba42c8337463c675a7792ad43977c511ae6c6496716c7fe4acbd548935c",
+  "team stamm": "b73c1917357f361d12975140435fa7ac1c19d618dbe01c8398581df1bc763360",
+  "team vertretung": "7ae3cac3361d2e074fa25940b87e1cbbc60c8333766ee7923483436b94fff7de"
+ },
+ "Modul + Vertretung + Design + Fristen, ungedeckt « aus »": {
+  "team cockpit": "f9f8739db1fc1cedb5d7d31c497a6ee74348a9d3490ab7799b1c424b52b2e7f0",
+  "team stamm": "b73c1917357f361d12975140435fa7ac1c19d618dbe01c8398581df1bc763360",
+  "team vertretung": "7ae3cac3361d2e074fa25940b87e1cbbc60c8333766ee7923483436b94fff7de"
+ },
+ "Modul + Vertretung + ungedeckt, Design absent": {
+  "team cockpit": "af09e0080eb4864b54512d1ccb114bcf95d2a187eebe284e8ffc0229b755f418",
+  "team stamm": "4afb46f973775643e9dd83ffd3fe568340d520f722ca08b64280a4c3f35964f1",
+  "team vertretung": "d4a638fbc7f251117f2c0ca1b1cc614450737f93882cb97c4388a153b8e94210"
+ },
+ "Modul + Design + ungedeckt, Vertretung aus": {
+  "team cockpit": "5359e4e2d677734be107e2f826262ceee3ca7ce9f8a7157fe80888b9d9abf6bb",
+  "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
+  "team vertretung": "5359e4e2d677734be107e2f826262ceee3ca7ce9f8a7157fe80888b9d9abf6bb"
+ },
+ "ungedeckt + Vertretung + Design sans module": {
+  "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+  "team stamm": "9df07033b3c72bf149c0077ed546b311ff7ad41593c77cfa06f6322cdd160239",
+  "team vertretung": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66"
  }
 }
