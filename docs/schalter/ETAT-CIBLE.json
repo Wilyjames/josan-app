@@ -1916,7 +1916,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:vorschlag",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-vorschlag.md",
