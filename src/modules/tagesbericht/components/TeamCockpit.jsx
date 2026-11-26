@@ -124,30 +124,36 @@ export function cockpitDaten({ team, von, bis, heute, namen = null, funktionsNam
   // Design (retour propriétaire, m37e) : `matrixVon` avance le début des MATRICES seules (l'année en cours, une colonne
   //  par mois comme le classeur) ; les mois d'avant la période sans aucun jour saisi dans l'équipe sont omis. Tuiles,
   //  cartes et Status-Spiegel restent sur von–bis. Sans `matrixVon` : le calcul d'hier.
+  // avec `matrixVon`, la lecture couvre l'année : on ne garde que les personnes de la période (fonction ou jour saisi).
+  //  R3 du k97p M3 (lot 5) : TOUT le calcul part de ces personnes-là (matrices, TEAM GESAMT, tuiles), pour que la ligne
+  //  TEAM GESAMT de chaque mois soit la somme des lignes affichées (« Personen ohne Funktion und ohne Tag im Monat
+  //  erscheinen nicht », docs/schalter/tagesbericht-design.md). Sans `matrixVon` : l'équipe lue, comme hier.
+  const imZeitraum = (p) => (p.funktionen || []).some((f) => (!f.gueltig_ab || f.gueltig_ab <= bis) && (!f.gueltig_bis || f.gueltig_bis >= von))
+    || (p.tage || []).some((t) => t && t.datum >= von && t.datum <= bis);
+  const basis = matrixVon ? { ...team, personen: (team.personen || []).filter(imZeitraum) } : team;
   let monate = monateIn(matrixVon && matrixVon < von ? matrixVon : von, bis);
-  let monatsErg = monate.map((m) => teamKennzahlen(team, m.von, m.bis, heute));
+  let monatsErg = monate.map((m) => teamKennzahlen(basis, m.von, m.bis, heute));
   if (matrixVon && matrixVon < von) {
-    const tageIn = (m) => (team.personen || []).some((p) => (p.tage || []).some((t) => t && t.datum >= m.von && t.datum <= m.bis && teamTagErfasst(t)));
+    const tageIn = (m) => (basis.personen || []).some((p) => (p.tage || []).some((t) => t && t.datum >= m.von && t.datum <= m.bis && teamTagErfasst(t)));
     let ab = 0;
     while (ab < monate.length - 1 && monate[ab].bis < von && !tageIn(monate[ab])) ab += 1;
     monate = monate.slice(ab); monatsErg = monatsErg.slice(ab);
   }
-  const gesamtErg = teamKennzahlen(team, von, bis, heute);
+  const gesamtErg = teamKennzahlen(basis, von, bis, heute);
   // le mois des cartes : celui d'aujourd'hui, ramené dans la période
   const bezug = heute < von ? von : heute > bis ? bis : heute;
   const bezugIdx = Math.max(0, monate.findIndex((m) => m.von <= bezug && bezug <= m.bis));
 
-  // avec `matrixVon`, la lecture couvre l'année : on ne garde que les personnes de la période (fonction ou jour saisi)
-  const imZeitraum = (p) => (p.funktionen || []).some((f) => (!f.gueltig_ab || f.gueltig_ab <= bis) && (!f.gueltig_bis || f.gueltig_bis >= von))
-    || (p.tage || []).some((t) => t && t.datum >= von && t.datum <= bis);
-  const personen = (team.personen || []).filter((p) => !matrixVon || imZeitraum(p)).map((p) => {
+  const personen = (basis.personen || []).map((p) => {
     const id = p.profil_id;
     const name = (namen && namen[id]) || p.email || tt("Unbekannt");
     const tage = (p.tage || []).filter((t) => t && t.datum >= von && t.datum <= bis)
       .slice().sort((a, b) => (a.datum < b.datum ? -1 : 1));
     const erfasst = tage.filter(teamTagErfasst);
     const ab = (p.funktionen || []).map((f) => f.gueltig_ab).filter(Boolean).sort()[0] || null;
-    const sollListe = sollTage(von, bis, { heute, ab }) || [];
+    // NIT-A du k97p M3 (lot 5) : avec `matrixVon`, les fonctions lues couvrent l'année ; la liste ne garde que les jours
+    //  de ses fonctions, comme la tuile (periodenKennzahlen), et non tout depuis la plus ancienne gueltig_ab
+    const sollListe = sollTage(von, bis, matrixVon ? { heute, ab, zuordnungen: p.funktionen || [] } : { heute, ab }) || [];
     const erfasstSet = new Set(erfasst.map((t) => t.datum));
     const feiertagSet = new Set(tage.filter((t) => t.status === "feiertag").map((t) => t.datum));
     const funktionen = (p.funktionen || []).filter((f) => gilt(f, bezug)).map((f) => {
