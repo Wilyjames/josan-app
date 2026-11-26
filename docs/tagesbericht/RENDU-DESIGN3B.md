@@ -2,7 +2,9 @@
 
 Branche `m3/tb-design3b`, partie de `origin/m9/tb-schrift2` @df25e5eebc. Repris du travail non committé d'un premier agent
 (gardé : en-tête du Stamm, `data-design` du Stand, les deux bancs), puis le CSS retravaillé en profondeur selon les quatre
-messages de la GF relayés par la coordinatrice (« ultra premium », « aéré », « confortable »).
+messages de la GF relayés par la coordinatrice (« ultra premium », « aéré », « confortable »), puis une **2e passe**
+demandée par la coordinatrice sur les captures (Stamm en une colonne, Signale, Stand en cartes de groupe, chasse aux
+traits colorés, aux aplats beige et aux boîtes dans les boîtes).
 
 Tout passe derrière `tagesbericht:design`. Clé AUS : rendu d'hier à l'octet (bancs d'empreintes ci-dessous). Les portes des
 autres clés (vertretung, auftrag, ablauf, zielgespraech, ziele, lernen, erinnerung…) sont inchangées.
@@ -11,17 +13,18 @@ autres clés (vertretung, auftrag, ablauf, zielgespraech, ziele, lernen, erinner
 
 | Planche | État | Ce qui est fait / pourquoi |
 |---|---|---|
-| Team · Stamm · Funktionen | **fait** | En-tête « Stammdaten Tagesbericht » + phrase (JSX sous la clé). ≥ 1024 px : deux colonnes 3fr · 2fr **placées** (en-tête et onglets à gauche ; « Was sich ändert » puis la carte de l'onglet à droite), comme la planche. Onglets en mot souligné d'or. Carte blanche rayon 16, sans cadre, padding `--tbd-pad` (32/20). Lignes ≥ 52 px, filet très léger, survol doux. Actions de ligne discrètes (fantômes en or profond, cadre au survol/focus). Flèches rondes de 44 px. |
-| Team · Stamm · Aufgaben | **fait** | Même cadre ; le rang en pastille d'or pâle seule sur sa ligne. La planche montre un bandeau pleine largeur : gardé en petite pastille (« l'or est rare », consigne GF). |
-| Team · Stamm · Zuordnungen | **fait** | Nom en gras sur sa ligne ; Vertretung = ligne teintée bleu très pâle + trait pointillé `--tbd-info` (planche « Zeile gestrichelt », n° 17 ; le mot « Vertretung » reste dans la ligne). |
-| Team · Stamm · Funktion übergeben | **fait** | Formulaire : libellés 13 px au-dessus, à 6 px du champ, champs 48 px, listes JosanWahl sans boîte dans la boîte, action principale en or alignée. |
-| Team · Stamm · Personen | **fait** | Monogramme rond + nom sur une ligne, trois listes dessous, « Übernehmen » fantôme. Le monogramme ovale de la planche (artefact de flex) n'est pas reproduit. |
+| Team · Stamm · Funktionen | **fait** (écart voulu) | En-tête « Stammdaten Tagesbericht » + phrase (JSX sous la clé). **2e passe : UNE colonne** (en-tête, onglets, « Was sich ändert », carte de l'onglet, pleine largeur, 1200 au plus) — la grille 3fr · 2fr de la planche est abandonnée sur demande (liste étroite à droite d'un vide). Chaque fonction sur UNE ligne : le nom en 18 px dans un champ discret (cadre au survol/focus), ↑ ↓ « Umbenennen » « Archivieren » en fantômes à droite ; « Name » masqué à l'œil (lu par le lecteur d'écran) sauf « Name (archiviert) », qui dit l'état. « Neue Funktion » : champ + bouton sur une ligne. |
+| Team · Stamm · Aufgaben | **fait** | Même grille ; le rang en petite pastille devant le titre, titre large, date et actions à droite, « Frist » dessous. |
+| Team · Stamm · Zuordnungen | **fait** | Nom en gras sur sa ligne, le reste dessous, « endet ab » et « Beenden » à droite ; Vertretung = ligne teintée bleu très pâle (2e passe : plus de trait pointillé à gauche ; le mot « Vertretung » est dans la ligne). |
+| Team · Stamm · Funktion übergeben | **fait** | Libellés 13 px au-dessus à 6 px du champ, quatre choix sur une ligne au bureau, la case « Die bisherige Person wird Vertretung » et son libellé sur une ligne, action principale or. |
+| Team · Stamm · Personen | **fait** | Une ligne par personne au bureau : monogramme + nom à gauche, trois choix et « Übernehmen » fantôme à droite. |
 | Team · Stamm · Einstellungen | **fait** | Même socle de formulaire. |
-| Team · Stamm · Zustände | **fait** | « Gespeichert — n Änderungen » et les erreurs du lot en tête de la colonne de droite (≥ 1024 px). Conflit 40001 : texte et bouton existants, inchangés. |
-| Tagesbericht · Stand (+ Telefon) | **fait** | La vue autonome porte `data-design` sous la clé (JSX). Personnes en cartes blanches sans cadre, statut en trait de 3 px + mot ; titres de groupe en petites capitales ; jours en pastilles neutres à chiffres tabulaires ; filtre en pastilles. Téléphone 390 : aucune page plus large que l'écran. |
-| Vorschläge für feste Aufgaben (Lernen) | **fait** | Grille de cartes (auto-fill, ≥ 24 rem), trait d'or fin, « Als Aufgabe übernehmen » en or pâle (plus de rangée d'aplats d'or), « Ablehnen » fantôme. |
+| Team · Stamm · Zustände | **fait** | En une colonne, « Gespeichert — n Änderungen » et les erreurs restent à leur place dans le flux (en tête, avant « Was sich ändert »). Conflit 40001 : texte et bouton existants. |
+| Signale (dans le Stamm, M9) | **fait en CSS** (JSX de M9 intouché) | Carte blanche sans trait doré ; la proposition en titre 15 px (« Vorschlag: disposition · Schichten mit Problem klären »), le code `schicht_problem` en 12 px muted après ; « Aufgabe nicht im Stamm » / « archiviert » / « Vorschlag nicht im Stamm » en petite note muted à pastille ; seule la vraie erreur (`funktion_fehlt` d'une règle posée) reste en pastille rouge ; Funktion et Aufgabe en deux choix alignés ; « aktiv » en interrupteur (case redessinée, mot à côté) ; « Übernehmen » secondaire à droite — l'or reste à « Alle Vorschläge übernehmen ». **Reste (JSX de M9)** : le préfixe « Vorschlag: disposition · » est dans le même texte que le libellé humain ; le séparer demande le JSX. |
+| Tagesbericht · Stand (+ Telefon) | **fait** | 2e passe : UNE carte par groupe (« Nicht auf dem Laufenden », « Auf dem Laufenden »), titre en petites capitales dedans, personnes en lignes à filet fin ; plus de trait coloré à gauche ; statut en pastille (« 2 Tage offen » warn, « Auf dem Laufenden » ok) à côté du nom ; jours en petites pastilles neutres ; « Erinnern » secondaire à droite (dessous au téléphone) ; l'aperçu « An: … » à plat sous un filet. |
+| Vorschläge für feste Aufgaben (Lernen) | **fait** | Grille de cartes blanches sans trait coloré ; 2e passe : plus d'aplat beige — « Als Aufgabe übernehmen » secondaire blanc, « Ablehnen » fantôme muted. |
 | Tagesberichte Team – Vertretung | **partiel** | Tableaux pleine largeur, en-têtes en petites capitales, lignes de 52 px, filets très légers, 1re colonne en gras ; tableaux, liste et formulaire « Heute vertreten » À PLAT dans la carte de l'écran (lot 7). **Pas fait** : « aujourd'hui marqué par un anneau fin » — les cellules ne portent aucun marqueur du jour (il faudrait un attribut JSX nouveau sous la clé ; reporté pour ne pas toucher au balisage AN verrouillé par le banc ②). Le tableau défile horizontalement DANS sa carte à 1440 (10 jours) : défilement confiné, inévitable. |
-| Tagesberichte Team – Aufträge | **fait** | Carte blanche rayon 16, padding `--tbd-pad`, sans cadre ; cartes de liste sans ombre (pas de boîte dans la boîte) ; DatumFeld et listes au socle. |
+| Tagesberichte Team – Aufträge | **fait** | Carte blanche rayon 16, padding `--tbd-pad`, sans cadre ; 2e passe : la liste à plat (lignes à filet, sans cadre ni trait coloré) ; DatumFeld à 48 px, date centrée dans son champ. |
 | Tagesberichte Team – Abläufe | **partiel** | Mêmes cartes ; la démo affiche « Abläufe sind in der Demo nicht verfügbar » : seules les cartes vides sont vérifiables en capture. |
 | Tagesberichte Team – Zielgespräche | **partiel** | Titre 18 px, carte du Gespräch blanche rayon 16 sans cadre, statut en pastille douce. La démo n'a aucune personne (« Noch keine Person im Tagesbericht ») : les cartes ne sont pas visibles en capture. Termin : pas de calendrier propre dans ces composants. |
 | Bestätigungen | **pas fait** | Les boîtes sont `src/components/Bestaetigen.jsx` / FrageHost (frage → FrageHost → Bestaetigen) : **hors de `src/modules/tagesbericht/**`**, fichier interdit au lot. Rien n'y est touché. |
@@ -29,22 +32,26 @@ autres clés (vertretung, auftrag, ablauf, zielgespraech, ziele, lernen, erinner
 ## Cadre (à l'autre agent, m3/tb-design3) — noté, pas fait
 - Marge de page 40/20 et largeur 1200 centrée : c'est le cadre ; la couche `.tb-modul[data-design]` de design3 le fait. Ici,
   seuls le Stamm et le Stand prennent `max-width:var(--tbd-breite)`.
-- La carte « Signale » (M9, sous l'onglet Stamm) garde ses gros boutons or : composant hors de ma liste.
+- « Alle Vorschläge übernehmen » (Signale) garde le style or en relief de la maison : c'est la seule action or de la carte.
+- Signale : à la fusion avec m9/tb-schrift2, mes règles visent `[data-anker="tagesbericht.signale"]` et les classes de M9
+  (`.tb-signal-warnung`, `.tb-signal-notiz`, `data-warnung`) : si M9 renomme ces classes, les règles tombent sans casser.
 - Le tableau de la Vertretung est dans la carte de l'écran du lot 7 ; si design3 pose « une carte par onglet », vérifier
   qu'il n'y a pas deux cartes empilées à la fusion.
 
 ## CSS : avant / après (bloc « M8 design3b » de `src/styles/tagesbericht.js`)
 
-Mesure par `mess.py` (commentaires retirés) — avant = le bloc du premier agent (576bcf98e0), après = HEAD.
+Mesure par `mess.py` (commentaires retirés) — avant = le bloc du premier agent (576bcf98e0), passe 1 = 3cbd59db36,
+passe 2 = HEAD. La hausse vient des écrans ajoutés (Signale, Stand en groupes, Funktionen en ligne, interrupteur).
 
-| | avant | après |
-|---|---|---|
-| règles | 34 | 101 |
-| déclarations | 89 | 372 |
-| hex en dur | 0 | 0 |
-| longueurs en dur hors couche (filets 1–3 px, pastille 999 px et seuils @media compris) | 14 | 24 — dont **0** hors filets/pastilles/@media/interlettrage (banc) |
-| `var(--…)` de la maison | 41 | 40 (dont 25 dans la couche de repli, qui mappe --tbd-* sur les jetons) |
-| `var(--tbd-…)` | 0 | 190 |
+| | avant | passe 1 | passe 2 |
+|---|---|---|---|
+| règles | 34 | 101 | 148 |
+| déclarations | 89 | 372 | 589 |
+| hex en dur | 0 | 0 | 0 |
+| longueurs en dur hors couche (filets 1–3 px, pastille 999 px, seuils @media et le masque 1 px compris) | 14 | 24 | 45 — dont **0** hors filets/pastilles/@media/interlettrage (banc) |
+| `var(--…)` de la maison | 41 | 40 | 52 (dont 25 dans la couche de repli ; `--tap`, `--sh` via la couche) |
+| `var(--tbd-…)` | 0 | 190 | 277 |
+| traits colorés à gauche | 0 | 4 | **0** (banc) |
 
 - La couche `--tbd-*` est un **repli identique** au bloc « M8 design3 » de `origin/m3/tb-design3` @3c2d297cb2 (variables
   seulement, pas la mise en page du cadre). `${C.x}` n'est pas utilisable : la feuille construite ne peut porter aucun hex
@@ -75,6 +82,23 @@ Mesure par `mess.py` (commentaires retirés) — avant = le bloc du premier agen
 - **Abläufe** : (1) carte au rayon 20 → 16 ; (2) padding 24 → `--tbd-pad` ; (3) titres 15 → 18.
 - **Zielgespräche** : (1) titre 15 → 18 ; (2) carte bordée → ombre ; (3) statut à cadre → pastille douce.
 
+## 2e passe — défauts relevés sur les captures et corrigés
+- **Stamm** : (1) liste étroite à droite d'un grand vide → une colonne pleine largeur ; (2) un gros cadre de champ et
+  « Name » répétés à chaque fonction → nom en 18 px dans un champ discret, libellé masqué à l'œil ; (3) au téléphone,
+  les actions d'une fonction débordaient, rognées (nowrap plus fort que la règle du téléphone) → retour à la ligne, les
+  quatre actions sur une ou deux lignes ; aussi : Zuordnungen, le champ « endet ab » s'étirait sur 400 px → champs à droite.
+- **Signale** : (1) un bouton or par ligne → secondaire ; (2) encadrés rose et rouge → note muted à pastille, le rouge
+  pour la vraie erreur ; (3) le code en titre gras monospace → libellé humain d'abord, code 12 px muted (et une coupure
+  « Pro-blem » par césure → `hyphens:manual`).
+- **Stand** : (1) traits colorés à gauche → aucun ; (2) une carte par personne → une carte par groupe à lignes ; (3)
+  « Erinnern » perdu sous les jours → à droite, aligné.
+- **Lernen** : (1) douze aplats beige → secondaire blanc ; (2) trait d'or à gauche → aucun ; (3) « Ablehnen » au même
+  poids que l'action → fantôme muted.
+- **Aufträge** : (1) la date collée en haut de son champ (calque de DatumFeld) → centrée ; (2) champ de date à 44 px
+  quand les autres font 48 → 48 ; (3) cartes de liste encadrées → à plat.
+- **Funktion übergeben** : (1) la case seule au-dessus de son libellé → sur une ligne ; (2)–(3) voir Stamm.
+- **Zielgespräche** : (1) trait d'or à gauche → aucun ; (2) carte « zu » au trait gris → même carte, statut en pastille.
+
 ## Fichiers
 - `src/modules/tagesbericht/components/StammEditor.jsx` — l'en-tête (STAMM_TITEL, STAMM_SATZ) sous la clé.
 - `src/modules/tagesbericht/components/ErfassungsStand.jsx` — `data-design` sous la clé.
@@ -101,13 +125,14 @@ Aucune migration, aucun App.jsx, aucun fichier hors périmètre, aucun appel ré
     élément, même spécificité) parce que la §31 pose déjà `.tb-modul[data-design]{…}`. **Risque à la fusion** : le bloc
     « M8 design3 » de m3/tb-design3 pose lui aussi `.tb-modul[data-design]{…}` — si ce bloc n'est pas dans la §31, ⑧ rougira
     de son côté ; la copie de repli de ce bloc-ci est à retirer à la fusion de toute façon.
-- **Suite complète `src/modules/tagesbericht`** : 120 fichiers, 2649 tests verts, 1 sauté (préexistant).
+- **Suite complète `src/modules/tagesbericht`** (2e passe, HEAD) : 120 fichiers, 2651 tests verts, 1 sauté (préexistant).
 
-## Mutants (14, tous tués)
+## Mutants (17, tous tués — `mut3.log`)
 Stamm JSX en-tête sans clé · Stand JSX data-design sans clé · socle : une branche du `:is` hors clé · un hex · DatumFeld
-de nouveau touché · « gold » dans une valeur · Stamm : carte en colonne 1 · Vertretung sans pointillé · longueur en dur ·
-Stand : cadre rendu · Lernen : or plein · Vertretung : tableau redevenu carte · Aufträge/Abläufe : padding 24 ·
-Zielgespräche : titre 15.
+de nouveau touché · « gold » dans une valeur · Stamm : longueur en dur · Stamm : la grille 3fr revient · Funktionen : le
+champ du nom retrouve son cadre · Stand : trait coloré revenu · Stand : statut ok sans pastille · Lernen : l'action
+redevient or · Signale : « Übernehmen » redevient or · Signale : la note redevient encadré · Vertretung : tableau redevenu
+carte · Aufträge/Abläufe : padding 24 · Zielgespräche : titre 15.
 
 ## Captures (`docs/tagesbericht/captures-design3b/`)
 Démo de la maison (`?demo=dispo`, Administrator, clés de la prod + `tagesbericht:*` des écrans), Chromium, 1440 × 900 et
