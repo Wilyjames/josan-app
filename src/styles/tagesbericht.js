@@ -1068,4 +1068,14 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten";grid-template-rows:auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-josan{grid-area:josan}
 }
+/* — M9 · Design TB.2 n° 16 · « Seit deinem letzten Bericht » : UN bloc (le Geplant du dernier jour, puis « Aus dem
+   Cockpit » sous sa clé) dans la case .tb-zwei-seit — au bureau en TÊTE de la colonne de contexte (rangée posée par :has
+   seulement si remplie), en une colonne juste avant le jour (ordre du DOM) ; vide : display none. — */
+.tb-modul[data-design] .tb-zwei-seit{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-modul[data-design] .tb-zwei-seit:empty{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit unten";grid-template-rows:auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)):has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-seit{grid-area:seit}
+}
 `;

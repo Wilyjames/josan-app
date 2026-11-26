@@ -6,6 +6,11 @@
 //          contexte (à droite du travail, sous la semaine), plus dans le jour (section.tb-tag) ;
 //        ② clé design AN, 390 px : la même carte, SOUS le jour (après .tb-zwei-arbeit) ; aucun débord horizontal ;
 //        ③ clé design AUS (josan seule) : la carte d'hier, dans le jour, aucune case tb-zwei-josan.
+//   n° 16 ① clé design + vorschlag AN, 1500 px : UN bloc .tb-zwei-seit en TÊTE de la colonne de contexte (au-dessus du
+//          Hinweis), qui réunit le Geplant du dernier jour et « Aus dem Cockpit » ; panneau ouvert, « Seit deinem
+//          letzten Bericht » ne se lit qu'UNE fois ; rien de tout cela dans le jour ; un geste « Erledigt » écrit au jour ;
+//        ② 390 px : le bloc juste AVANT le jour, débord 0 ;
+//        ③ clé design AUS (vorschlag seule) : le panneau d'hier dans le jour, avec sa propre section « Seit … ».
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -28,13 +33,14 @@ beforeAll(async () => {
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
 /** La scène à `breite` px, clés `k` ; `messen` s'évalue dans la page une fois le jour rendu. */
-async function szene(k, breite, messen, { warten = "section.tb-tag" } = {}) {
+async function szene(k, breite, messen, { warten = "section.tb-tag", vorher = null } = {}) {
   const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
   await page.clock.setFixedTime(ABEND);
   await page.goto(basis + SEITE + "?k=" + k.join(","));
   await page.waitForSelector(warten, { timeout: 90000 });
   await page.waitForTimeout(300);   // le second rendu (les cases de contexte posées par ref)
+  if (vorher) { await vorher(page); await page.waitForTimeout(600); }
   const m = await page.evaluate(messen);
   await page.close();
   return m;
@@ -78,5 +84,62 @@ describe("M9 · Design n° 15 — la carte du soir de Josan dans la colonne de c
     expect(m.n).toBe(1);
     expect(m.imTag).toBe(true);
     expect(m.fachDa).toBe(false);
+  }, 180000);
+});
+
+/** Ouvrir « Aus dem Cockpit » (le panneau ne lit qu'une fois ouvert). */
+const cockpitOeffnen = async (page) => { await page.getByRole("button", { name: "Vorschlag ansehen" }).click(); };
+const seitMessen = () => {
+  const box = (el) => (el ? el.getBoundingClientRect().toJSON() : null);
+  const seit = document.querySelector(".tb-zwei-seit");
+  const text = document.body.innerText;
+  const tag = document.querySelector("section.tb-tag");
+  return {
+    fachDa: !!seit,
+    seitTitel: (text.match(/Seit deinem letzten Bericht/g) || []).length,
+    geplantImFach: !!(seit && seit.querySelector("section.tb-geplant-block")),
+    cockpitImFach: !!(seit && seit.querySelector("section.tb-vorschlag")),
+    imTag: { geplant: !!(tag && tag.querySelector("section.tb-geplant-block")), cockpit: !!(tag && tag.querySelector("section.tb-vorschlag")) },
+    cockpitOffen: !!document.querySelector("section.tb-vorschlag .tb-vorschlag-quelle"),
+    seit: box(seit), oben: box(document.querySelector(".tb-zwei-oben")), arbeit: box(document.querySelector(".tb-zwei-arbeit")),
+    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+};
+
+describe("M9 · Design n° 16 — un seul bloc « Seit deinem letzten Bericht », en tête du contexte", () => {
+  it("① clé AN (+ vorschlag), 1500 px : un bloc en tête du contexte, Geplant + « Aus dem Cockpit », le titre une fois", async () => {
+    const m = await szene(["design", "vorschlag"], 1500, seitMessen, { vorher: cockpitOeffnen });
+    expect(m.geplantImFach).toBe(true);
+    expect(m.cockpitImFach).toBe(true);
+    expect(m.cockpitOffen, "le panneau s'est ouvert").toBe(true);
+    expect(m.imTag).toEqual({ geplant: false, cockpit: false });
+    expect(m.seitTitel, "jamais deux fois").toBe(1);
+    expect(m.seit.left).toBeGreaterThanOrEqual(m.arbeit.right);
+    expect(m.seit.bottom, "en tête : au-dessus du Hinweis").toBeLessThanOrEqual(m.oben.top);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it("① bis · « Erledigt » d'un Punkt du bloc : la ligne entre dans l'Erledigt du jour (même chemin que la saisie)", async () => {
+    const m = await szene(["design"], 1500, () => [...document.querySelectorAll("section.tb-tag textarea")].map((t) => t.value).join("\n"), {
+      vorher: async (page) => {
+        const punkt = page.locator(".tb-zwei-seit li.tb-geplant-punkt").first();
+        globalThis.__m9Text = (await punkt.locator(".tb-geplant-text").innerText()).replace(/^.*Geplant:\s*/, "").trim();
+        await punkt.getByRole("button", { name: "Erledigt" }).click();
+      },
+    });
+    expect(globalThis.__m9Text.length).toBeGreaterThan(3);
+    expect(m).toContain(globalThis.__m9Text.slice(0, 20));
+  }, 180000);
+  it("② clé AN, 390 px : le bloc juste avant le jour ; aucun débord", async () => {
+    const m = await szene(["design", "vorschlag"], 390, seitMessen);
+    expect(m.geplantImFach && m.cockpitImFach).toBe(true);
+    expect(m.seit.bottom).toBeLessThanOrEqual(m.arbeit.top);
+    expect(m.seit.top).toBeGreaterThanOrEqual(m.oben.bottom);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it("③ clé design AUS (vorschlag seule) : le panneau d'hier dans le jour, sa section « Seit … » à lui, aucune case", async () => {
+    const m = await szene(["vorschlag"], 1500, seitMessen, { vorher: cockpitOeffnen });
+    expect(m.fachDa).toBe(false);
+    expect(m.imTag).toEqual({ geplant: false, cockpit: true });
+    expect(m.seitTitel).toBe(1);
   }, 180000);
 });

@@ -345,6 +345,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [diktatLokal, setDiktatLokal] = useState(false);
   // F3 : écran ouvert avant 16 h — une seule minuterie jusqu'au soir, pour que la carte paraisse sans attendre une frappe.
   const josanSoll = !nurLesen && !imVoraus && datum === heute && tagesberichtJosanAn();
+  // Design n° 16 (clé design, sa saisie, vue Tag) : UN seul bloc « Seit deinem letzten Bericht » en tête du contexte —
+  //  le Geplant du dernier jour (GeplantBlock) puis, sous la clé vorschlag, « Aus dem Cockpit » sans sa section doublon
+  const seitKontext = !!fach && !nurLesen;
   const [, setAbendDa] = useState(0);
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
@@ -592,7 +595,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
   /** F1 : ajouter un Punkt du dernier rapport à un champ d'aujourd'hui — JAMAIS d'écrasement (schnell.anhaengen). */
   const punktUebernehmen = (themaId, feld, zeile) => {
-    if (!schnell || !FELD_KEYS.includes(feld)) return;
+    if (!(schnell || seitKontext) || !FELD_KEYS.includes(feld)) return;
     const alt = (box.current.entwurf.eintraege[themaId] || {})[feld];
     textAendern(themaId, feld, anhaengen(alt, zeile));
   };
@@ -742,6 +745,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (dedans) { setFokusThema(themaId); setOffenThemen((alt) => (alt.has(themaId) ? alt : new Set([...alt, themaId]))); }
     else setFokusThema((alt) => (alt === themaId ? null : alt));
   };
+  const vorschlagZeigen = vorschlagAn && !imVoraus && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status);
+  const vorschlagPanel = vorschlagZeigen
+    ? <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell || seitKontext} />
+    : null;
   const titelId = basis + "-titel";
   const statusId = basis + "-status";
   const zeitHinweisId = basis + "-zeit-hinweis";
@@ -845,10 +852,16 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
       {!imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
 
-      {schnell && !zukunft ? (
-        <GeplantBlock key={datum} bericht={bericht} datum={datum} bloecke={bloecke} entwurf={entwurf} idPraefix={basis}
-          onUebernehmen={punktUebernehmen} />
-      ) : null}
+      {(() => {
+        const geplant = (schnell || seitKontext) && !zukunft ? (
+          <GeplantBlock key={datum} bericht={bericht} datum={datum} bloecke={bloecke} entwurf={entwurf} idPraefix={basis}
+            onUebernehmen={punktUebernehmen} />
+        ) : null;
+        if (!seitKontext) return geplant;
+        // Design n° 16 : le bloc unique, dans la case tb-zwei-seit (portail) ; avant qu'elle existe : ici
+        const cockpit = vorschlagZeigen ? vorschlagPanel : null;
+        return geplant || cockpit ? imFach(fach.seit, <>{geplant}{cockpit}</>) : null;
+      })()}
 
       {schnell && schmal && !imVoraus && themaIds.length ? (
         <div className="tb-werkzeug" data-anker="tagesbericht.aufklappen">
@@ -859,9 +872,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       ) : null}
 
       {vorschlagAn ? <HerkunftQuelle datum={datum} onStand={setHerkunftQ} /> : null}
-      {vorschlagAn && !imVoraus && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status) ? (
-        <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell} />
-      ) : null}
+      {vorschlagZeigen && !seitKontext ? vorschlagPanel : null}
 
       {(imVoraus ? [] : bloecke).map((b, bi) => {
         const f = (b && b.funktion) || {};

@@ -232,6 +232,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const [infoOffen, setInfoOffen] = useState(false);
   // Design n° 15 / 16 : les nœuds des cases de contexte, posés par React (ref) dans la charpente design ; AUS : jamais lus
   const [josanFach, setJosanFach] = useState(null);
+  const [seitFach, setSeitFach] = useState(null);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
@@ -408,10 +409,13 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             {oben[0]}
             {kontext.auftraege}
           </div>
+          {/* Design n° 16 : « Seit deinem letzten Bericht » (+ « Aus dem Cockpit »), UN bloc rempli par TagEditor (portail) —
+              au bureau en tête de la colonne de contexte, au téléphone juste avant le jour ; vide : display none (R1) */}
+          <div className="tb-zwei-seit" ref={setSeitFach} />
           <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
-            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach } : null}>{inhalt}</KontextFachContext.Provider>
+            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach, seit: seitFach } : null}>{inhalt}</KontextFachContext.Provider>
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>
           {/* Design n° 15 : la carte du soir de Josan (TagEditor, portail) — une case TOUJOURS là (R1), vide hors vue Tag
