@@ -21,6 +21,7 @@ import { tt } from "../../../i18n.js";
 import MeinTagesbericht from "./MeinTagesbericht.jsx";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { REGISTERFARBEN } from "../konstanten.js";
+import { farbeFuer } from "../farben.js";
 import { tagesberichtDatenschutzAn, tagesberichtDesignAn } from "../schalter.js";
 import { useSchwaerzen } from "../hooks.js";
 
@@ -28,11 +29,14 @@ import { useSchwaerzen } from "../hooks.js";
 // Design TB.2 n° 11 (clé tagesbericht:design) : la direction est impersonnelle, sans « Sie ». AUS : la phrase d'hier.
 const wahlFrage = () => { try { return tagesberichtDesignAn() === true ? "Wessen Bericht lesen?" : "Wessen Tagesbericht möchten Sie lesen?"; } catch { return "Wessen Tagesbericht möchten Sie lesen?"; } };
 const FARBEN = new Set(REGISTERFARBEN.map((f) => f.key));
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 const personAnzeige = (p, namen) => nameSauber((namen || {})[p && p.profil_id])
   || nameAusEmail(String((p && p.email) || "").trim()) || String((p && p.email) || "").trim() || tt("Person");
 const monogramm = (name) => { const w = String(name || "").trim().split(/[\s.-]+/).filter(Boolean);
   return w.length ? (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase() : "?"; };
-const farbKlasse = (p) => { const f = p && p.person && p.person.farbe; return FARBEN.has(f) ? `tb-farbe-${f}` : ""; };
+/** Clé `tagesbericht:design` AN : la couleur du Cockpit (farbeFuer, rotation stable sur l'id), même sans `person.farbe` ;
+ *  AUS : l'écran d'hier (une classe seulement si la couleur posée est du registre). */
+const farbKlasse = (p) => { const f = p && p.person && p.person.farbe; if (designAn()) return `tb-farbe-${farbeFuer(p && p.profil_id, f)}`; return FARBEN.has(f) ? `tb-farbe-${f}` : ""; };
 
 /** A+2 : la vue lue, avec « Schwärzen » pour le profil lu (sous la clé seulement — le hook ne vit qu'ici). */
 function LeserMitSchwaerzen({ profil, ...rest }) {
