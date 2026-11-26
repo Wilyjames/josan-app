@@ -297,3 +297,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - cmp AVANT (--apres-an) et APRÈS (1b24→fc5a) : IDENTIQUE (40 l., 847cba1b…).
   - +5 min : 0 cloche ; err24 1 info ; event_log 2/h.
   - Retour : un UPDATE || des 10 clés à "aus". (M8)
+- 21:12:26Z production DONNÉES SIGNALE : 38 règles signal → vraie fonction (36 ops par tagesbericht_stamm_schreiben ; 30 neuves, 6 dont seule l'Aufgabe change ; aucun DELETE). Demande : la capture « Regel ohne Funktion » de la propriétaire.
+  - Avant : staging posé à 20:57:54Z, puis le rejeu donne 0 op. GO indépendant VERDICT-GO-SIGNALE, « sous réserve » ; la réserve porte sur les signaux LN à confirmer par la propriétaire.
+  - Fichier : sha 887aca53d09c ; rollback 841ebf35cdbf, gardé à part (prive-rw).
+  - cmp AVANT 21:10Z et APRÈS 21:12Z (fc5a→fc5a) : IDENTIQUE (40 l., 847cba1b…). Rejeu prod : 0 op, 38/38.
+  - err24 0.2 h : 1 info.
+  - Effet annoncé (vorrat_ruhe AN) : deux familles de cloches cèdent la place au Vorrat, material-rg-faellig dispo et TÜV au palier 30 ; aucune cloche ouverte n'était touchée.
+  - Retour : rollback-production.sql (garde). (M8)
