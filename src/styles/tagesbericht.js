@@ -494,10 +494,9 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
    la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
 .tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
-/* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») et n° 7 (Team › Vertretung, « Übergabe-Notizen ») — */
+/* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») ; le n° 7 (« Übergabe-Notizen ») vit en §28 — */
 .tb-modul[data-design] .tb-stamm-rang{flex:0 1 11rem;min-width:8rem}
 .tb-modul[data-design] .tb-stamm-geteilt{flex:0 0 auto}
-.tb-modul[data-design] .tb-uebergabe-leitung{margin-top:var(--sp-4)}
 /* — lot 7 · n° 1 : au bureau (≥ 1024 px), les champs du jour gardent une largeur de lecture de 72 caractères environ, et
    les raccourcis clavier existants se disent sous le jour (au téléphone : rien) — */
 .tb-modul[data-design] .tb-tasten{display:none}
@@ -860,6 +859,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 
 /* — 28 · Übergabe (D4, clé tagesbericht:uebergabe) : la note de passation — « Für dich », « Meine Übergaben », « Übergaben (Leitung) » (table TB.2 : §19 F1, §20 D3, §21 G3, §22 B, §23 E4, §24 F3/F4, §25 G2, §26 G1, §27 F2, §28 D4 ; posée après 21, AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-uebergabe{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;margin-top:var(--sp-4);padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+/* lot 7 · n° 7 (clé tagesbericht:design) : Team › Vertretung, « Übergabe-Notizen » — la même carte, sous le plan */
+.tb-modul[data-design] .tb-uebergabe-leitung{margin-top:var(--sp-4)}
 .tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-uebergabe-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
