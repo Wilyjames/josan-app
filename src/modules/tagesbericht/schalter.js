@@ -371,3 +371,28 @@ export const FRISTEN_SCHALTER = "tagesbericht:fristen";
 export function tagesberichtFristenAn() {
   try { return tagesberichtAn() && schalterAn(FRISTEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  TERMIN DU ZIELGESPRÄCH (26.11.2026, concept v7 §4 « B » : « Termin du fil à deux déjà au serveur, titre neutre ») —
+//  clé PROPRE `tagesbericht:zielgespraech_termin`, client seul, distincte de `tagesbericht:zielgespraech` (déjà AN en
+//  prod : rien ne change au deploy). Effective seulement avec la chaîne du Zielgespräch (module, Ziele, Zielgespräch).
+//  AUS : la carte du Zielgespräch d'hier, aux mêmes octets. Fiche : docs/schalter/tagesbericht-zielgespraech_termin.md.
+// ============================================================
+export const ZIELGESPRAECH_TERMIN_SCHALTER = "tagesbericht:zielgespraech_termin";
+
+/** « Termin vorschlagen » allumé (Zielgespräch ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtZielgespraechTerminAn() {
+  try { return tagesberichtZielgespraechAn() && schalterAn(ZIELGESPRAECH_TERMIN_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  C4 · MOINS DE CLOCHES (26.11.2026, concept v7 §4 « C », T2 §2.4) — clé PROPRE `tagesbericht:vorrat_ruhe`, lue aussi
+//  par le serveur (tagesbericht_vorrat_ruhe, 20261126110000). Effective seulement avec `tagesbericht:vorrat`.
+//  AUS : les cloches et les Vorschläge d'hier, les mêmes objets. Fiche : docs/schalter/tagesbericht-vorrat_ruhe.md.
+// ============================================================
+export const VORRAT_RUHE_SCHALTER = "tagesbericht:vorrat_ruhe";
+
+/** C4 allumé (Wochenvorrat ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtVorratRuheAn() {
+  try { return tagesberichtVorratAn() && schalterAn(VORRAT_RUHE_SCHALTER) === true; } catch { return false; }
+}

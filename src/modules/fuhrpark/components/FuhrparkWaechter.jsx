@@ -10,14 +10,14 @@
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
-import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
+import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js"; import { useVorratRuhe, useMitRuhe, ruheEmpfaenger } from "../../tagesbericht/vorratRuhe.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js"; import { useBerlinTag } from "../tagesTakt.js"; import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx"; import { useOhneUebergabeGlocke } from "../ohneUebergabeGlocke.js";   // n°1065f ③ : cloche « ohne Übergabe » (AUS fuhrpark:glocke_ohne_uebergabe_1124 : aucun appel)   // BA-05 F-03 : les paliers TÜV se recalculent à minuit (ligne collée : fichier zeilenneutral, k3-fuhrpark-mittel-09) · FZ-02 (09-K6)
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
 export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {}) {   // HOTFIX-FLOTTE F-BEDARF : le plan (props, App.jsx) nourrit la cloche du besoin véhicule
-  const fp = useFuhrpark();
+  const ruhe = useVorratRuhe(); const fp = useMitRuhe(useFuhrpark(), ruhe); const ruheRef = useRef(ruhe);   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
   // (mesuré : `raeumeAuf` relisait `state:notifv2` à chaque relecture du parc).
@@ -39,7 +39,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     if (!fp.fahrzeuge) return;
     // On rassemble d'abord, on envoie ensuite EN UN LOT : avec vingt véhicules
     // à deux destinataires, la boucle relisait quarante fois la même liste.
-    const lot = [];
+    const lot = []; if (ruheRef.current !== ruhe) { ruheRef.current = ruhe; gesendet.current.clear(); }   // C4 : le repos change → tout se repose (une cloche rendue à la Leitung revient)
     const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     const neueKeys = [];
     const sig = []; // ce que la règle dirait, cache compris : la signature du tour
@@ -63,7 +63,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
         //  l etat (etage franchi, ou perime).
         // ============================================================
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
-        const empfaenger = fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen });   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
+        const empfaenger = ruheEmpfaenger(fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen }), ruhe, { stufe, abgelaufen });   /* C4 : la Leitung se tait au palier de 30 jours seulement (k97p R3), quand la fonction a un titulaire ; le Fuhrpark et le Fahrer jamais */   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
         for (const an of empfaenger) soll.push(`${key}:${an}`);
         sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;
