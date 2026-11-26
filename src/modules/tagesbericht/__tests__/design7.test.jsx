@@ -136,7 +136,8 @@ describe("n° 17 : la Vertretung est bleue (feuille, sous .tb-modul[data-design]
     const { TAGESBERICHT_CSS: css } = await import("../../../styles/tagesbericht.js");
     const regel = (sel) => { const i = css.indexOf(sel + "{"); return i < 0 ? "" : css.slice(i, css.indexOf("}", i)); };
     const block = regel(".tb-modul[data-design] .tb-funktion--vertretung");
-    expect(block).toContain("border-inline-start-color:var(--st-info)");
+    expect(block).toContain("border-color:color-mix(in oklab,var(--st-info) 45%");
+    expect(block).not.toContain("border-inline-start");   // design3 2e passe : plus de barre à gauche
     expect(block).toContain("background:var(--st-info-fl)");
     expect(regel(".tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis")).toContain("color:var(--st-info)");
     // AUS : la règle d'hier, intacte (aplat à 4 %)
@@ -233,17 +234,21 @@ describe("n° 1 : au bureau, 72 caractères et les raccourcis visibles (la semai
 });
 
 describe("n° 18 : la palette Atelier — bouton principal, rayons (feuille, sous .tb-modul[data-design])", () => {
-  it("dégradé d'or, texte d'encre (--akzent-tinte), rayon 13 ; cartes 20 ; la règle d'hier reste pour AUS", async () => {
+  // M8 design3 (demande de la gérante : « retravailler le CSS en profondeur », l'or RARE, jamais de grands aplats) : le faux
+  //  dégradé d'or et le rayon 13 du lot 7 cèdent à la couche commune --tbd-* — le principal en or plein, texte d'encre, rayon
+  //  --tbd-r (12) ; les cartes à --tbd-r-l (16). Ce que le n° 18 protégeait reste : jamais d'or en TEXTE, la règle AUS d'hier.
+  it("bouton principal en or plein, texte d'encre (--akzent-tinte), rayon --tbd-r ; cartes --tbd-r-l ; la règle d'hier reste pour AUS", async () => {
     const { TAGESBERICHT_CSS: css } = await import("../../../styles/tagesbericht.js");
     const regel = (sel) => { const i = css.indexOf(sel + "{"); return i < 0 ? "" : css.slice(i, css.indexOf("}", i)); };
     const prim = regel(".tb-modul[data-design] .tb-knopf-prim");
-    expect(prim).toContain("inset 0 -1.6em 1.4em -0.6em var(--akzent)");   // le passage clair → or (sans linear-gradient : garde ② de styles.test)
+    expect(prim).toContain("background:var(--tbd-or)");
     expect(prim).toContain("color:var(--akzent-tinte)");
-    expect(prim).toContain("font-weight:800");
-    expect(regel(".tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim)")).toContain("border-radius:13px");
-    for (const sel of [".tb-modul[data-design] .tb-funktion", ".tb-modul[data-design] :is(.tb-vertr,.tb-vertr-plan)", ".tb-modul[data-design] .tb-uebergabe"]) expect(regel(sel), sel).toContain("border-radius:var(--r-l)");
+    expect(prim).not.toContain("inset 0 -1.6em");
+    expect(regel(".tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim)")).toContain("border-radius:var(--tbd-r)");
+    expect(regel(".tb-modul[data-design] .tb-funktion")).toContain("border-radius:var(--tbd-r-l)");
+    for (const sel of [".tb-modul[data-design] :is(.tb-vertr,.tb-vertr-plan)", ".tb-modul[data-design] .tb-uebergabe"]) expect(regel(sel), sel).toContain("border-radius:var(--tbd-r-l)");
     // l'or n'est jamais une couleur de TEXTE dans la feuille du module (le texte or passe par --akzent-tx = #6F5926)
-    expect(css).not.toMatch(/[;{]color:var\(--akzent\)[;}](?![^{]*progress)/);
+    expect(css).not.toMatch(/[;{]color:var\(--(akzent|tbd-or|tbd-gold)\)[;}](?![^{]*progress)/);
     expect(css).toContain(".tb-knopf-prim{border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font-weight:650;box-shadow:var(--sh-1)}");
   });
 });
