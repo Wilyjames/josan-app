@@ -495,18 +495,9 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
    la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
 .tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--tbd-card));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
-/* — lot 7 · n° 18 : la palette Atelier (STYLE.md) — le bouton principal en or (clair → plein) (texte d'encre --akzent-tinte,
-   jamais de l'or sur du pâle), rayon 13 ; le secondaire bordé 1,5 px, rayon 13 ; les cartes à 20 (Vertretung : §20,
-   Übergabe : §28), les cartes internes à 14. AUS : les boutons en pastille et les cartes d'hier. — */
-.tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim){border-radius:var(--tbd-r)}
-.tb-modul[data-design] .tb-knopf{border-width:1.5px}
-/* le « dégradé » de la charte sans linear-gradient (la garde ② de styles.test l'interdit dans la feuille du module) :
-   un aplat d'or éclairci, et l'or plein qui monte du bas par une ombre interne — le même passage clair → or */
-.tb-modul[data-design] .tb-knopf-prim{border-color:transparent;background:color-mix(in oklab,var(--akzent) 70%,var(--tbd-card));color:var(--akzent-tinte);font-weight:800;box-shadow:inset 0 -1.6em 1.4em -0.6em var(--akzent),inset 0 1px 0 color-mix(in srgb,var(--tbd-card) 35%,transparent),0 6px 18px color-mix(in srgb,var(--akzent) 35%,transparent)}
-[data-theme=dark] .tb-modul[data-design] .tb-knopf-prim{background:color-mix(in oklab,var(--akzent) 78%,var(--tinte))}
-.tb-modul[data-design] .tb-knopf-prim:hover{border-color:transparent;background:var(--akzent)}
-.tb-modul[data-design] .tb-funktion{border-radius:var(--tbd-r-l)}
-.tb-modul[data-design] .tb-thema{border-radius:var(--tbd-r)}
+/* — lot 7 · n° 18 : la palette Atelier (STYLE.md). M8 design3 (nettoyage) : les boutons, les cartes de fonction et les
+   tâches viennent désormais de la couche commune --tbd-* (§A et §B du bloc « M8 design3 ») ; leurs anciennes règles d'ici
+   (rayon 13, bord 1,5 px, faux dégradé d'or) y étaient toutes écrasées et sont retirées. — */
 
 /* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») ; le n° 7 (« Übergabe-Notizen ») vit en §28 — */
 .tb-modul[data-design] .tb-stamm-rang{flex:0 1 11rem;min-width:8rem}
@@ -541,13 +532,13 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-modul[data-design] .tb-miniwoche-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2);min-width:0}
 .tb-modul[data-design] .tb-miniwoche-kw{min-height:var(--tap);font-size:var(--tbd-t-xs)}
 .tb-modul[data-design] .tb-miniwoche-titel{margin:0;font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:var(--tx-muted)}
-.tb-modul[data-design] .tb-miniwoche-liste{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0;list-style:none}
+.tb-modul[data-design] .tb-miniwoche-liste{display:flex;flex-direction:column;gap:var(--tbd-s1);min-width:0;margin:0;padding:0;list-style:none}
 .tb-modul[data-design] .tb-miniwoche-liste>li{min-width:0;margin:0;padding:0}
-.tb-modul[data-design] button.tb-miniwoche-tag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(4.5em,auto);align-items:center;gap:var(--tbd-s2);width:100%;min-height:var(--tap);padding:var(--tbd-s1) var(--tbd-s3);box-sizing:border-box;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-s);background:var(--tbd-card);color:var(--tinte);font:inherit;font-size:var(--tbd-t-xs);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3;text-align:left;cursor:pointer;transition:border-color var(--tr-fix),background-color var(--tr-fix)}
-.tb-modul[data-design] button.tb-miniwoche-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
-.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--tbd-card));background:color-mix(in oklab,var(--st-ok) 6%,var(--tbd-card))}
-.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border-style:dashed;border-color:color-mix(in oklab,var(--st-warn) 60%,var(--tbd-card))}
-.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--akzent);font-weight:700}
+.tb-modul[data-design] button.tb-miniwoche-tag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(4.5em,auto);align-items:center;gap:var(--tbd-s2);width:100%;min-height:var(--tap);padding:var(--tbd-s1) var(--tbd-s3);box-sizing:border-box;border:1px solid transparent;border-radius:var(--tbd-r);background:transparent;color:var(--tinte);font:inherit;font-size:var(--tbd-t-xs);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3;text-align:left;cursor:pointer;transition:border-color var(--tr-fix),background-color var(--tr-fix)}
+.tb-modul[data-design] button.tb-miniwoche-tag:hover{border-color:transparent;background:var(--tbd-line-weich)}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:transparent;background:transparent}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border:1px dashed color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--tbd-or);background:var(--tbd-card);font-weight:700}
 .tb-modul[data-design] .tb-miniwoche-datum{min-width:0}
 .tb-modul[data-design] .tb-miniwoche-heute{font-weight:650;color:var(--akzent-tx)}
 .tb-modul[data-design] .tb-miniwoche-zustand{white-space:nowrap;font-weight:650;color:var(--tx-muted)}
@@ -1304,12 +1295,6 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-zwei>:is(.tb-zwei-oben,.tb-zwei-seit)>section,.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]>section{margin:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]>section{border-inline-start-width:1px}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-woche>.tb-miniwoche{padding:var(--tbd-s5);gap:var(--tbd-s4)}
-.tb-modul[data-design] .tb-miniwoche-liste{gap:var(--tbd-s1)}
-.tb-modul[data-design] button.tb-miniwoche-tag{border-color:transparent;border-radius:var(--tbd-r);background:transparent}
-.tb-modul[data-design] button.tb-miniwoche-tag:hover{background:var(--tbd-line-weich);border-color:transparent}
-.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:transparent;background:transparent}
-.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border:1px dashed color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card))}
-.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--tbd-or);background:var(--tbd-card)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section>.tb-knopf{width:100%;justify-content:flex-start}
 .tb-modul[data-design] .tb-tasten{margin-top:var(--tbd-s4)}
 .tb-modul[data-design] .tb-leitsatz-fuss{padding-top:var(--tbd-s6);font-size:var(--tbd-t-sm);font-style:italic;color:var(--tbd-muted)}
