@@ -84,6 +84,8 @@ describe("B4-3 · les Termine du fil à deux (R1)", () => {
     const zeile = src.split("\n").find((l) => l.includes("const termLaden = useCallback("));
     expect(zeile).toMatch(/const dmFaden = b4DmFaden\(tagesberichtDialogAn\(\), cur, personen, ich && ich\.kontoId\)/);
     expect(zeile).toMatch(/b4TermineLesen\(kommServer, FADEN_GRUPPE, dmFaden\)[^\n]*\[dmFaden\]\);$/);
-    expect(src.match(/kommServer\.termineLesen\(/g) || [], "aucune autre lecture des Termine dans KommTeam").toHaveLength(0);
+    // la seule autre lecture des Termine : celle du Termin du Zielgespräch (c2c4 R5), sous SA clé (dmTerminFaden → null hors clé)
+    expect(src.match(/kommServer\.termineLesen\(/g) || []).toHaveLength(1);
+    expect(src).toMatch(/const tFaden = dmTerminFaden\(uFaden\); useEffect\(\(\) => \{ if \(!tFaden\) return undefined;[^\n]*kommServer\.termineLesen\(tFaden\)/);
   });
 });

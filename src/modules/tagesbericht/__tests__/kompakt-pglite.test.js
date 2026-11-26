@@ -72,7 +72,7 @@ const block = (sql, name, sig) => {
 };
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG, "20261126120000_tagesbericht_fristen.sql", "20261126200000_tagesbericht_konten_namen.sql", "20261126210000_tagesbericht_hinweis_textfassung3.sql"] });   // intégration M9 : le monde d’AVANT 100000 dans l’ordre de pose (120000 et 200000 viennent après)
+  db = await weltAufbauen({ ohne: [MIG, "20261126110000_tagesbericht_vorrat_ruhe.sql", "20261126120000_tagesbericht_fristen.sql", "20261126200000_tagesbericht_konten_namen.sql", "20261126210000_tagesbericht_hinweis_textfassung3.sql"] });   // intégration M9 : le monde d’AVANT 100000 dans l’ordre de pose (110000, 120000, 200000 et 210000 viennent après)
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, $3, $4, $5, true)",
