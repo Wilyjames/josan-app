@@ -27,7 +27,7 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { tagKurz, nameVon } from "../erinnerung.js";
 import { useVertretung, useFensterSchreiben, useKannNicht, vertretungNeuLaden } from "../hooks.js";
 import { KONFLIKT_CODE } from "../repository.js";
-import { tagesberichtVertretungAn } from "../schalter.js";
+import { tagesberichtVertretungAn, tagesberichtDesignAn } from "../schalter.js";
 import { fensterRueckwirkend, FENSTER_AB, FENSTER_VORAUS_TAGE } from "../traegerAm.js";
 import { meineProjizieren, meineZeitraum, kontenNamen, VORAUS_TAGE } from "../vertretungQuelle.js";
 
@@ -139,7 +139,7 @@ export function MeineVertretungAnsicht({ daten, laedt = false, fehler = null, da
               <div className="tb-vertr-uebergabe">
                 <p className="tb-vertr-von">{tt(TEXTE.uebergabe)}</p>
                 {u.notiz ? <p className="tb-vertr-notiz">{u.notiz}</p> : null}
-                {u.offene_punkte && u.offene_punkte.length ? <ul className="tb-vertr-themen" aria-label={tt("Offene Punkte")}>{u.offene_punkte.map((p, i) => <li key={i}>{p.text}</li>)}</ul> : null}
+                {u.offene_punkte && u.offene_punkte.length ? <ul className="tb-vertr-themen" aria-label={tt(tagesberichtDesignAn() ? "Themen der Funktion" : "Offene Punkte")}>{u.offene_punkte.map((p, i) => <li key={i}>{p.text}</li>)}</ul> : null}
               </div>
             ) : null}
             {darfMelden ? (

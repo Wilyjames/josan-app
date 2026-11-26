@@ -194,8 +194,11 @@ function nachDesign(liste) {
   const sig = liste.map((x) => (x.key ? `r:${x.key}:${x.label}` : `b:${x.id}:${x.titel}`)).join("|");   // onglets (key) et Bereiche (id) à part
   if (!DESIGN_LISTEN.has(sig)) {
     const rang = (x) => { const i = DESIGN_REIHE.indexOf(x.key || x.id); return i < 0 ? DESIGN_REIHE.length : i; };
-    const neu = [...liste].sort((a, b) => rang(a) - rang(b)).map((x) => ((x.key || x.id) !== "vorschlaege" ? x
-      : x.key ? Object.freeze({ ...x, label: "Lernen" }) : Object.freeze({ ...x, titel: "Lernen" })));
+    // n° 9 (lot 7) : le sous-titre du Stamm dit « Aufgaben », pas « Themen » (libellé seul ; l'id ne change pas)
+    const neu = [...liste].sort((a, b) => rang(a) - rang(b)).map((x) => ((x.key || x.id) === "stamm" && !x.key && typeof x.unter === "string"
+      ? Object.freeze({ ...x, unter: x.unter.replace(/\bThemen\b/g, "Aufgaben") })
+      : (x.key || x.id) !== "vorschlaege" ? x
+        : x.key ? Object.freeze({ ...x, label: "Lernen" }) : Object.freeze({ ...x, titel: "Lernen" })));
     DESIGN_LISTEN.set(sig, Object.freeze(neu));
   }
   return DESIGN_LISTEN.get(sig);

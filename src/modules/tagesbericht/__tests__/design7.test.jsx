@@ -31,6 +31,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { demoSpeicherErstellen } from "../demo.js";
 import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
+import ThemaKarte from "../components/ThemaKarte.jsx";
+import StatusSpiegel from "../components/StatusSpiegel.jsx";
+import { MeineVertretungAnsicht } from "../components/MeineVertretung.jsx";
 
 const HEUTE = "2026-11-25";
 const M = "tagesbericht:modul", DS = "tagesbericht:design";
@@ -64,5 +67,41 @@ describe("n° 11 : la direction est impersonnelle (Team › Lesen, choix de la p
     const h = team("lesen");
     expect(h).toContain("Wessen Tagesbericht möchten Sie lesen?");
     expect(h).not.toContain("Wessen Bericht lesen?");
+  });
+});
+
+// une journée « zu vertreten » avec une Übergabe-Notiz et ses points (MeineVertretungAnsicht, la vue pure)
+const VDATEN = {
+  tage: [{ datum: HEUTE, funktionen: [{ funktion_id: "f-qm", name: "Qualitätsmanagement", rolle: "zu_vertreten", rang: 1 }] }],
+  uebergaben: [{ funktion_id: "f-qm", ab: HEUTE, bis: HEUTE, notiz: "Audit vorbereiten", offene_punkte: [{ text: "Checkliste" }] }],
+  fenster: [], rueckgaben: [],
+};
+const vertretung = (extra = {}) => renderToStaticMarkup(<MeineVertretungAnsicht daten={VDATEN} datum={HEUTE} heute={HEUTE} basisId="t" {...extra} />);
+
+describe("n° 9 : le vocabulaire (Aufgabe, Themen der Funktion)", () => {
+  const karteH = () => renderToStaticMarkup(<ThemaKarte thema={{ id: "t1", titel: "Post" }} nr={1} idPraefix="x" />);
+  const spiegel = () => renderToStaticMarkup(<StatusSpiegel zeilen={[{ profil_id: "p1", name: "Anna", status: { buero: 1 }, themen: 2, geplant: 1, ziel: 0, erfasst: 1, offen: 0 }]} />);
+  it("clé AN : « Pro Aufgabe konkret », « Aufgabeneinträge », le Stamm dit « Aufgaben », Übergabe « Themen der Funktion »", () => {
+    karte(AN);
+    const k = karteH();
+    expect(k).toContain("Pro Aufgabe konkret, mit Bezug und Ergebnis");
+    expect(k).not.toContain("Thema");
+    const sp = spiegel();
+    expect(sp).toContain("Aufgabeneinträge");
+    expect(sp).not.toContain("Themeneinträge");
+    team("cockpit");
+    const b = D.band.at(-1).x.bereiche.find((x) => x.id === "stamm");
+    expect(b.unter).toBe("Funktionen, Aufgaben und Zuordnungen.");
+    const v = vertretung();
+    expect(v).not.toContain('aria-label="Offene Punkte"');
+    expect(v.split('aria-label="Themen der Funktion"').length - 1).toBe(1);
+  });
+  it.each(Object.keys(AUS))("clé AUS (%s) : les libellés d'hier", (n) => {
+    karte(AUS[n]);
+    expect(karteH()).toContain("Pro Thema konkret, mit Bezug und Ergebnis");
+    expect(spiegel()).toContain("Themeneinträge");
+    team("cockpit");
+    expect(D.band.at(-1).x.bereiche.find((x) => x.id === "stamm").unter).toBe("Funktionen, Themen und Zuordnungen.");
+    expect(vertretung()).toContain('aria-label="Offene Punkte"');
   });
 });

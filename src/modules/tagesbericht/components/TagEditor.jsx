@@ -93,7 +93,7 @@ import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
 import { STATUS, FELDER, statusLabel, STATUS_OHNE_BERICHT } from "../konstanten.js";
 import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
 import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
-import { tagesberichtVorschlagAn } from "../schalter.js";
+import { tagesberichtVorschlagAn, tagesberichtDesignAn } from "../schalter.js";
 import VorschlagPanel, { HerkunftQuelle } from "./VorschlagPanel.jsx";
 import ThemaKarte, { EingabeRest } from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
@@ -815,7 +815,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
         {zeigeVorschlag ? (
           <span className="tb-hinweis" data-anker="tagesbericht.zeitvorschlag">
-            {tt("Vorschlag")}: {vorschlag.von}–{vorschlag.bis}{" "}
+            {/* Design TB.2 n° 9 (clé tagesbericht:design) : l'heure dit « Wie immer » ; AUS : « Vorschlag » d'hier */}
+            {tt(tagesberichtDesignAn() ? "Wie immer" : "Vorschlag")}: {vorschlag.von}–{vorschlag.bis}{" "}
             <button type="button" className="tb-knopf"
               onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
               {tt("Übernehmen")}
