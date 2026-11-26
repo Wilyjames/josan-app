@@ -186,6 +186,8 @@ function namenAus(konten, personen) {
 /** @param {{ heute?: string, start?: string }} props — `heute` et `start` (onglet) servent aux bancs. */
 // Décision n° 4 : Cockpit · Kalender · Lesen · Vertretung · Aufträge · Abläufe · Ziele · Stand · Lernen · Stamm.
 //  Clé AUS : la liste REÇUE, le même objet. AN : une copie gelée, la même à chaque rendu (pas de repeinte pour rien).
+// Design lot 7 (n° 2) : sous la clé, la bande porte la phrase du Ressort, et le Leitsatz passe en bas de page.
+export const TEAM_SATZ = "Tagesberichte, Kalender und Vertretung des Teams.";
 export const DESIGN_REIHE = Object.freeze(["cockpit", "kalender", "lesen", "vertretung", "auftraege", "ablauf", "ziele", "stand", "vorschlaege", "stamm"]);
 const DESIGN_LISTEN = new Map();   // clé = la signature (ids + libellés) : plusieurs clés d'onglet rendent une liste neuve à chaque rendu
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
@@ -263,7 +265,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
   useModulBandMelden(TB_TEAM_VIEW, { bereiche, aktiv: reiter, onWahl: waehlen,
-    zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
+    zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: designAn() ? TEAM_SATZ : LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
   // (MeinTagesbericht nurLesen) — la barre de période et la ligne de titre de l'écran se taisent,
@@ -326,7 +328,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
       </div>
-      {designAn() && !bandAn && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
+      {/* Design lot 7 (n° 2) : le Leitsatz EN BAS, une fois, AUSSI sous la bande (elle porte la phrase du Ressort) ;
+          une personne ouverte dans Lesen apporte le sien (MeinTagesbericht, designLesen) */}
+      {designAn() && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
     </div>
   );
 }

@@ -84,6 +84,8 @@ import MeinZielgespraech from "./MeinZielgespraech.jsx";
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
 const BAND_VIEW = "tagesbericht";
+// Design lot 7 (n° 2) : la phrase de la bande sans fonction (clé tagesbericht:design) — les quatre vues, jamais le Leitsatz.
+const MEIN_SATZ = "Dein Tag, deine Woche, dein Monat, dein Jahr.";
 /** Art. 13 DSGVO : qui lit le rapport (ordre du propriétaire, relayé par le coordinateur). */
 const DATENSCHUTZ_FRAGE = "Wer liest meinen Bericht?";
 const DATENSCHUTZ_TEXT = "Deinen Tagesbericht lesen nur du und die Geschäftsführung (sowie die Administration). "
@@ -241,7 +243,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const wahl = (x) => { if (ANSICHTEN.includes(x)) setAnsicht(x); };
   useModulBandMelden(BAND_VIEW, !melden ? null : {
     bereiche: BEREICHE, aktiv: ansicht, onWahl: wahl,
-    zentrale: { id: BAND_VIEW, linie: "doc", titel: "Mein Tagesbericht", satz: unter || tt(LEITSATZ) },
+    // Design lot 7 (n° 2) : sous la clé, sans fonction, la bande dit la phrase du Ressort ; le Leitsatz reste en bas
+    zentrale: { id: BAND_VIEW, linie: "doc", titel: "Mein Tagesbericht", satz: unter || (tagesberichtDesignAn() === true ? tt(MEIN_SATZ) : tt(LEITSATZ)) },
   });
   const bandDa = melden && bandTraegt();
 
