@@ -11,10 +11,13 @@
 //  · L'ÉCRITURE : l'op « signal » EXISTANTE de tagesbericht_stamm_schreiben (20261125210000 : typ, fonction existante,
 //    tâche facultative de cette fonction, aktiv ; upsert sur typ ; jamais de DELETE : aktiv = false). Le serveur juge
 //    (clé tagesbericht:vorrat, garde paie) ; ici, aucun code de paie n'est jamais proposé ni envoyé (istLohnRegel).
-//  · LA TUILE : le nombre de signaux ACTIFS posés par la GF, PAR FONCTION — jamais par personne (aucune donnée de
-//    personne n'entre ici).
+//  · LA TUILE (R2 du k97p : T2 §3 fait foi) : par fonction, le nombre de FAITS OUVERTS de la file des décisions de la GF
+//    (entscheidungenFuer, la lecture de la réserve KW), rattachés à la fonction par la table EFFECTIVE (ligne active de
+//    la GF, sinon la table validée — comme tagesbericht_vorrat_lesen), comptés par wochenvorrat() de vorrat.js (mêmes
+//    règles : dédoublonnage par id, paie exclue, « nicht gemessen » jamais un zéro) ; « unbesetzt » si personne n'est
+//    titulaire ce jour. Jamais par personne : aucun nom, aucun id de profil n'en sort.
 // ============================================================
-import { VORRAT_STANDARD, istLohnRegel } from "./vorrat.js";
+import { VORRAT_STANDARD, istLohnRegel, wochenvorrat } from "./vorrat.js";
 
 /** Les correspondances des fiches C2 (origin/m3/tb-c2c4, docs/schalter/entscheidungen-*.md, § « Zuordnung Signal →
  *  Funktion → Aufgabe ») : la proposition de T2 §4.3 pour les règles neuves. Liste fermée, aucune règle de paie. */
@@ -124,14 +127,52 @@ export function vorschlaegeOps(zeilen) {
     .map((z) => signalOp({ typ: z.typ, ...z.wahl })).filter(Boolean);
 }
 
-/** La tuile GF : par fonction vivante, le nombre de signaux ACTIFS posés par la GF (0 compris). JAMAIS par personne :
- *  [{ funktion_id, name, anzahl }], dans l'ordre du Stamm ; `gesamt` = la somme. */
-export function signaleJeFunktion(stamm) {
-  const zahl = new Map();
-  for (const s of liste(stamm && stamm.signale)) {
-    if (!s || s.aktiv === false || !TYP_RE.test(text(s.typ)) || istLohnRegel(s.typ)) continue;
-    zahl.set(s.funktion_id, (zahl.get(s.funktion_id) || 0) + 1);
+/** La table EFFECTIVE signal → fonction → tâche, comme tagesbericht_vorrat_lesen (20261125210000) : les lignes ACTIVES
+ *  de la GF, puis la table validée pour un typ que la GF n'a pas posé (une ligne éteinte l'emporte : rien) ; seulement
+ *  vers une fonction vivante ; jamais un code de paie. [{ typ, funktion_id, thema_id, standard }] */
+export function wirksameSignale(stamm) {
+  const funk = new Set(aktiveFunktionen(stamm).map((f) => f.id));
+  const gf = liste(stamm && stamm.signale).filter((s) => s && TYP_RE.test(text(s.typ)) && !istLohnRegel(s.typ));
+  const gesetzt = new Set(gf.map((s) => s.typ));
+  const themen = liste(stamm && stamm.themen);
+  const titel = (f, a) => { const t = themen.find((x) => x && x.funktion_id === f && x.archiviert !== true && text(x.titel) === a); return t ? t.id : null; };
+  return [
+    ...gf.filter((s) => s.aktiv !== false && funk.has(s.funktion_id)).map((s) => ({ typ: s.typ, funktion_id: s.funktion_id, thema_id: text(s.thema_id) || null, standard: false })),
+    ...VORRAT_STANDARD.filter((x) => !gesetzt.has(x.typ) && funk.has(x.funktion_id) && !istLohnRegel(x.typ))
+      .map((x) => ({ typ: x.typ, funktion_id: x.funktion_id, thema_id: titel(x.funktion_id, x.aufgabe), standard: true })),
+  ];
+}
+
+/** Une fonction a-t-elle un titulaire (« haupt ») en vigueur le `heute` ? (le Stamm de la leitung ; jamais qui) */
+function besetzt(stamm, funktionId, heute) {
+  return liste(stamm && stamm.zuordnungen).some((z) => z && z.funktion_id === funktionId && z.art === "haupt" && z.archiviert !== true
+    && (!z.gueltig_ab || z.gueltig_ab <= heute) && (!z.gueltig_bis || z.gueltig_bis >= heute));
+}
+
+/**
+ * La tuile GF (T2 §3) : par fonction vivante, les FAITS OUVERTS de la file de la GF. `file` = entscheidungenFuer(profil
+ * de la GF, menueWelt) — null = pas lu : « nicht gemessen » pour toute la tuile (jamais un zéro).
+ * → { gemessen, gesamt, funktionen:[{ funktion_id, name, anzahl, faelle, nichtGemessen, besetzt }] } — anzahl = la somme
+ *   des faits mesurés (comme la réserve KW), nichtGemessen = nombre de sources muettes ; JAMAIS une personne.
+ */
+export function faelleJeFunktion({ stamm, file, heute }) {
+  const funktionen = aktiveFunktionen(stamm);
+  const gemessen = Array.isArray(file);
+  const je = new Map();
+  if (gemessen && funktionen.length) {
+    // la réserve KW elle-même (vorrat.js) : toute fonction vivante est « portée » ce jour, la table effective rattache
+    const vorrat = { traeger: funktionen.map((f) => ({ funktion_id: f.id, datum: heute, art: "haupt", rang: null })), signale: wirksameSignale(stamm) };
+    const r = wochenvorrat({ vorrat, bericht: { funktionen, themen: [] }, file, heute, datum: heute });
+    for (const f of r.funktionen) {
+      const faelle = f.themen.flatMap((t) => t.faelle);
+      je.set(f.funktion_id, {
+        anzahl: faelle.filter((x) => !x.nichtGemessen).reduce((n, x) => n + (x.anzahl || 1), 0),
+        faelle: faelle.filter((x) => !x.nichtGemessen).length,
+        nichtGemessen: faelle.filter((x) => x.nichtGemessen).length,
+      });
+    }
   }
-  const funktionen = aktiveFunktionen(stamm).map((f) => ({ funktion_id: f.id, name: text(f.name) || f.id, anzahl: zahl.get(f.id) || 0 }));
-  return { funktionen, gesamt: funktionen.reduce((n, f) => n + f.anzahl, 0) };
+  const zeilen = funktionen.map((f) => ({ funktion_id: f.id, name: text(f.name) || f.id, anzahl: 0, faelle: 0, nichtGemessen: 0,
+    ...(je.get(f.id) || {}), besetzt: besetzt(stamm, f.id, heute) }));
+  return { gemessen, gesamt: zeilen.reduce((n, f) => n + f.anzahl, 0), funktionen: zeilen };
 }

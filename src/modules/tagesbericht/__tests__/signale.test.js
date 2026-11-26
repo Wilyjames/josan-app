@@ -6,12 +6,12 @@
 //     l'emporte (même éteinte), avertissements ; une ligne de paie qui traînerait n'est jamais montrée
 //   ③ l'op « signal » : forme de l'op existante de tagesbericht_stamm_schreiben ; jamais un code de paie ; « Alle
 //     Vorschläge » = les seules propositions non posées dont la fonction existe
-//   ④ la tuile : signaux ACTIFS par fonction (0 compris), jamais par personne
+//   ④ la tuile (R2 du k97p) : les FAITS ouverts de la file de la GF par fonction, « unbesetzt », « nicht gemessen », jamais par personne
 //   ⑤ ungedeckt par fonction : aujourd'hui et la KW à partir d'aujourd'hui, konflikt exclu, aucune personne
 //  Données inventées (aucun nom réel).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { SIGNALE_C2, SIGNAL_VORSCHLAEGE, signaleTabelle, signalOp, signalGeaendert, vorschlaegeOps, signaleJeFunktion, signalAufgaben } from "../signale.js";
+import { SIGNALE_C2, SIGNAL_VORSCHLAEGE, signaleTabelle, signalOp, signalGeaendert, vorschlaegeOps, faelleJeFunktion, wirksameSignale, signalAufgaben } from "../signale.js";
 import { VORRAT_STANDARD, istLohnRegel } from "../vorrat.js";
 import { ungedecktJeFunktion } from "../vertretungQuelle.js";
 
@@ -107,11 +107,42 @@ describe("③ l'op « signal »", () => {
   });
 });
 
-describe("④ la tuile : par fonction, jamais par personne", () => {
-  it("les signaux ACTIFS de la GF par fonction vivante, 0 compris ; aucune paie ; aucune donnée de personne", () => {
-    const j = signaleJeFunktion(STAMM);
-    expect(j).toEqual({ funktionen: [{ funktion_id: "disposition", name: "Disposition", anzahl: 0 }, { funktion_id: "ln", name: "Leistungsnachweise", anzahl: 2 }], gesamt: 2 });
-    expect(JSON.stringify(j)).not.toMatch(/profil|email|name":"[A-Z][a-z]+ [A-Z]/);
+describe("④ la tuile (R2 du k97p, T2 §3) : les FAITS OUVERTS de la file de la GF, par fonction, jamais par personne", () => {
+  const MIT = { ...STAMM, zuordnungen: [
+    { id: "z1", profil_id: "p-9", funktion_id: "disposition", art: "haupt", gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false },
+    { id: "z2", profil_id: "p-8", funktion_id: "ln", art: "vertretung", gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: false }] };
+  const FILE = [
+    { id: "schicht_problem:s1", regel: "schicht_problem", text: "Schicht mit Problem", anzahl: 2, schwere: "rot" },
+    { id: "schicht_problem:s1", regel: "schicht_problem", text: "doublon", anzahl: 5 },                 // même id : une fois
+    { id: "eigene_regel:x", regel: "eigene_regel", text: "Eigene Regel", anzahl: 1 },                     // ligne active de la GF → ln
+    { id: "ln_abgelehnt:y", regel: "ln_abgelehnt", text: "LN abgelehnt", anzahl: 4 },                     // ligne ÉTEINTE de la GF : rien
+    { id: "ln_fehlt", regel: "ln_fehlt", text: "LN fehlt", nichtGemessen: true },                         // table validée → ln, muette
+    { id: "lohn_ist_abweichung:z", regel: "lohn_ist_abweichung", text: "Lohn", anzahl: 9 },               // paie : jamais
+    { id: "kraftstoff_offen", regel: "kraftstoff_offen", text: "Kraftstoff", anzahl: 3 },                 // tank archivée : rien
+    { id: "aufgabe_ueberfaellig:t", regel: "aufgabe_ueberfaellig", text: "Aufgabe", anzahl: 7 },          // non mappée : rien
+  ];
+  it("la table effective : lignes ACTIVES de la GF, puis la table validée pour un typ non posé, fonction vivante, jamais la paie", () => {
+    const w = wirksameSignale(MIT);
+    expect(w.filter((x) => !x.standard).map((x) => x.typ)).toEqual(["eigene_regel", "ln_scan_ohne_zuordnung"]);
+    expect(w.find((x) => x.typ === "ln_abgelehnt")).toBeUndefined();
+    expect(w.find((x) => x.typ === "schicht_problem")).toEqual({ typ: "schicht_problem", funktion_id: "disposition", thema_id: "t-schicht", standard: true });
+    expect(w.some((x) => x.funktion_id === "tank" || istLohnRegel(x.typ))).toBe(false);
+  });
+  it("les faits ouverts par fonction (dédoublonnés, paie exclue, muets à part), « unbesetzt », aucune personne", () => {
+    const j = faelleJeFunktion({ stamm: MIT, file: FILE, heute: HEUTE });
+    expect(j).toEqual({ gemessen: true, gesamt: 3, funktionen: [
+      { funktion_id: "disposition", name: "Disposition", anzahl: 2, faelle: 1, nichtGemessen: 0, besetzt: true },
+      { funktion_id: "ln", name: "Leistungsnachweise", anzahl: 1, faelle: 1, nichtGemessen: 1, besetzt: false },
+    ] });
+    expect(JSON.stringify(j)).not.toMatch(/p-9|p-8|profil|email/);
+  });
+  it("sans file (pas lue) : « nicht gemessen », jamais un zéro qui passerait pour mesuré", () => {
+    const j = faelleJeFunktion({ stamm: MIT, file: null, heute: HEUTE });
+    expect(j.gemessen).toBe(false);
+    expect(j.funktionen.map((f) => f.funktion_id)).toEqual(["disposition", "ln"]);
+  });
+  it("une règle posée sans fait ouvert ne compte pas (on compte des faits, pas des règles)", () => {
+    expect(faelleJeFunktion({ stamm: MIT, file: [], heute: HEUTE }).gesamt).toBe(0);
   });
 });
 

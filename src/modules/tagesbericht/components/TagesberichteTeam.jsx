@@ -237,7 +237,9 @@ function nachDesign(liste) {
   }
   return DESIGN_LISTEN.get(sig);
 }
-export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit" } = {}) {
+// R2 du k97p (C1-d) : `vorratWelt` (le menueWelt de la coque) et `drole`, lus SEULEMENT par la tuile sous tagesbericht:signale
+//  (docs/tagesbericht/SIGNALE-APP-PATCH.md) ; clé AUS : jamais lus.
+export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit", vorratWelt = null, drole = "" } = {}) {
   const heute = heuteVorgabe || heuteIso();
   const mitStand = erinnerungAn();
   const mitLernen = lernenAn();
@@ -363,7 +365,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           ? <><TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
             {ungedecktAn() ? <UngedecktKachel heute={heute} onVertretung={() => waehlen("vertretung")} /> : null}
             {fristenAn() ? <FristenWoche heute={heute} /> : null}
-            {signaleAn() ? <SignaleKachel onStamm={() => waehlen("stamm")} /> : null}</>
+            {signaleAn() ? <SignaleKachel onStamm={() => waehlen("stamm")} welt={vorratWelt} drole={drole} heute={heute} /> : null}</>
           : fristenAn()
           ? <><TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} /><FristenWoche heute={heute} /></>
           : <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />)}

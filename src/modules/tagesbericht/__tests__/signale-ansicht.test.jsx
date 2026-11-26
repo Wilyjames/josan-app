@@ -4,8 +4,8 @@
 //   ① AUS : Cockpit, Stamm et Vertretung rendent LES OCTETS DE LA BASE (empreintes sha256 prises sur m9/tb-integration
 //     @6b10f739f6, par CE banc, mêmes doubles, même démo) sous neuf cartes où l'une des clés manque ; et les mêmes octets
 //     avec signale absente, « aus », « true », ou « an » sans le module
-//   ② AN Signale : Stamm › « Signale » pré-rempli (T2 §4.3 puis C2), RIEN n'est écrit au rendu ; Cockpit › « Signale je
-//     Funktion » par fonction, aucun nom de personne
+//   ② AN Signale : Stamm › « Signale » pré-rempli (T2 §4.3 puis C2), RIEN n'est écrit au rendu ; Cockpit › « Wochenvorrat
+//     je Funktion » (R2 du k97p) : les FAITS ouverts de la file de la GF par fonction, « nicht gemessen », aucun nom
 //   ③ gestes (miniHooks) : « Übernehmen » d'une ligne = UNE op « signal » ; « Alle Vorschläge übernehmen » = les
 //     propositions non posées dont la fonction existe, en UN envoi ; un refus du serveur s'affiche tel quel
 //   ④ AN Ungedeckt : la tuile au Cockpit (aujourd'hui, la semaine, par fonction, aucune personne), lien vers l'onglet
@@ -44,6 +44,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { demoSpeicherErstellen } from "../demo.js";
 import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
+import { demoVorratWelt, DEMO_VORRAT_PROFIL } from "../vorratDemo.js";
+import { entscheidungenFuer } from "../../../lib/entscheidungen.js";
+import { faelleJeFunktion } from "../signale.js";
 
 const sha = (x) => createHash("sha256").update(x).digest("hex");
 const HEUTE = "2026-11-25";                      // mercredi, jour de Berlin
@@ -147,18 +150,40 @@ describe("② AN Signale : le Stamm et la tuile", () => {
     expect(h).toMatch(/data-signal="schicht_problem" data-stand="gesetzt"/);
     expect(h).toMatch(/gesetzt<!-- --> \(aus\)|gesetzt \(aus\)/);
   });
-  it("Cockpit › « Signale je Funktion » : une tuile par fonction, les signaux ACTIFS, aucun nom de personne", () => {
+  // R2 du k97p (T2 §3 fait foi) : la tuile compte les FAITS OUVERTS de la file de la GF, pas les règles posées.
+  const tuile = (h) => h.slice(h.indexOf('data-anker="tagesbericht.signale.kachel"'), h.indexOf("</section>", h.indexOf('data-anker="tagesbericht.signale.kachel"')));
+  const wert = (teil, f) => { const m = new RegExp(`data-funktion="${f}" data-gemessen="ja"><span class="tb-kachel-wert">(\\d+)</span>`).exec(teil); return m ? +m[1] : null; };
+  const mitWelt = () => { D.bandAn = false; D.speicher = demoSpeicherErstellen({ heute: HEUTE });
+    return renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="cockpit" vorratWelt={demoVorratWelt(HEUTE)} drole={DEMO_VORRAT_PROFIL} />); };
+  it("Cockpit › « Wochenvorrat je Funktion » : les FAITS ouverts de la file de la GF par fonction (= faelleJeFunktion), aucun nom", () => {
     const st = demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
-    S.stamm = { ...st, signale: [
-      { typ: "schicht_problem", funktion_id: "disposition", thema_id: null, aktiv: true },
-      { typ: "schicht_unbestaetigt", funktion_id: "disposition", thema_id: null, aktiv: true },
-      { typ: "nachweis_laeuft_ab", funktion_id: "verwaltung", thema_id: null, aktiv: false }] };
-    const h = rendern("team cockpit");
-    const teil = h.slice(h.indexOf('data-anker="tagesbericht.signale.kachel"'));
-    expect(teil).toMatch(/data-funktion="disposition"><span class="tb-kachel-wert">2<\/span><span class="tb-kachel-label">Disposition<\/span>/);
-    expect(teil).toMatch(/data-funktion="verwaltung"><span class="tb-kachel-wert">0<\/span>/);
+    S.stamm = { ...st, signale: [] };   // AUCUNE règle posée par la GF : les faits se comptent quand même (table validée)
+    const teil = tuile(mitWelt());
+    const soll = faelleJeFunktion({ stamm: S.stamm, file: entscheidungenFuer(DEMO_VORRAT_PROFIL, demoVorratWelt(HEUTE)), heute: HEUTE });
+    expect(soll.gesamt).toBeGreaterThan(0);
+    for (const f of soll.funktionen) expect(wert(teil, f.funktion_id), f.funktion_id).toBe(f.anzahl);
+    expect(wert(teil, "disposition")).toBeGreaterThan(0);   // Schicht-Probleme, Bestätigungen offen
+    expect(teil).toContain("Wochenvorrat je Funktion");
     expect(teil).not.toMatch(NAMEN);
     expect(teil).not.toMatch(/profil|[0-9a-f]{8}-[0-9a-f]{4}-/);
+  });
+  it("une règle ÉTEINTE par la GF retire ses faits ; une règle posée sans fait ne compte rien", () => {
+    const st = demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
+    S.stamm = { ...st, signale: [] };
+    const vor = wert(tuile(mitWelt()), "disposition");
+    S.stamm = { ...st, signale: [{ typ: "schicht_problem", funktion_id: "disposition", thema_id: null, aktiv: false },
+      { typ: "tausch_offen", funktion_id: "verwaltung", thema_id: null, aktiv: true }] };
+    const teil = tuile(mitWelt());
+    expect(wert(teil, "disposition")).toBeLessThan(vor);
+    const ohne = faelleJeFunktion({ stamm: S.stamm, file: entscheidungenFuer(DEMO_VORRAT_PROFIL, demoVorratWelt(HEUTE)), heute: HEUTE });
+    expect(wert(teil, "verwaltung")).toBe(ohne.funktionen.find((f) => f.funktion_id === "verwaltung").anzahl);
+  });
+  it("sans la file de la coque (patch SIGNALE-APP-PATCH pas posé, hors démo) : « nicht gemessen », jamais un zéro", () => {
+    const h = rendern("team cockpit");
+    const teil = tuile(h);
+    expect(teil).toContain('data-gemessen="nein"');
+    expect(teil).toContain("nicht gemessen");
+    expect(teil).not.toMatch(/data-gemessen="ja"/);
   });
 });
 

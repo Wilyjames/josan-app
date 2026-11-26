@@ -8,7 +8,9 @@
 //     « Übernehmen » / « Speichern » par ligne, ou « Alle Vorschläge übernehmen » (un seul envoi, tout ou rien).
 //     L'écriture = l'op « signal » EXISTANTE de tagesbericht_stamm_schreiben (useStamm().schreiben) ; le serveur juge
 //     (sans tagesbericht:vorrat il refuse « Signale kommen erst mit Stufe C » : le message s'affiche tel quel).
-//   · <SignaleKachel onStamm /> : Cockpit — par fonction, le nombre de signaux ACTIFS, jamais par personne.
+//   · <SignaleKachel onStamm welt drole /> : Cockpit — « Wochenvorrat je Funktion » (T2 §3, R2 du k97p) : par fonction,
+//     les FAITS OUVERTS de la file de la GF (entscheidungenFuer sur le menueWelt de la coque, comme la réserve KW),
+//     « unbesetzt », « nicht gemessen » ; jamais par personne.
 //  Seulement des classes tb-* existantes (feuille du module inchangée). Aucun lien avec la paie : un code de paie
 //  n'est ni proposé ni envoyé (istLohnRegel, la garde du serveur juge de toute façon).
 // ============================================================
@@ -18,7 +20,13 @@ import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native
 import { useStamm } from "../hooks.js";
 import { tagesberichtVorratAn } from "../schalter.js";
-import { aktiveFunktionen, signalAufgaben, signalGeaendert, signalOp, signaleJeFunktion, signaleTabelle, vorschlaegeOps } from "../signale.js";
+import { aktiveFunktionen, faelleJeFunktion, signalAufgaben, signalGeaendert, signalOp, signaleTabelle, vorschlaegeOps } from "../signale.js";
+// R2 du k97p : la tuile compte les FAITS de la file des décisions (la lecture de la réserve KW, WochenVorrat.jsx)
+import { heuteIso } from "../../../lib/dates.js";
+import { entscheidungenFuer } from "../../../lib/entscheidungen.js";
+import { demoAktiv } from "../repository.js";
+import { demoVorratWelt, DEMO_VORRAT_PROFIL } from "../vorratDemo.js";
+const sicher = (f, ersatz) => { try { const v = f(); return v == null ? ersatz : v; } catch { return ersatz; } };
 
 const WARNUNG = Object.freeze({
   funktion_fehlt: "Regel ohne Funktion — die vorgeschlagene Funktion fehlt im Stamm",
@@ -106,28 +114,37 @@ export function SignaleReferenz({ heute = "" }) {
   );
 }
 
-/** Cockpit : « Signale je Funktion » — par fonction, jamais par personne. */
-export function SignaleKachel({ onStamm }) {
+/** Cockpit : « Wochenvorrat je Funktion » (T2 §3, R2 du k97p) — par fonction, les FAITS OUVERTS de la file de la GF ;
+ *  « unbesetzt », « nicht gemessen » ; jamais par personne. `welt` = le menueWelt de la coque (SIGNALE-APP-PATCH.md),
+ *  `drole` = le profil de la GF ; sans eux : en démo, le petit monde de vorratDemo.js ; sinon « nicht gemessen ». */
+export function SignaleKachel({ onStamm, welt = null, drole = "", heute: heuteProp }) {
+  const heute = /^\d{4}-\d{2}-\d{2}$/.test(String(heuteProp || "")) ? heuteProp : heuteIso();
   const { stamm, fehler } = useStamm();
-  const je = useMemo(() => (stamm ? signaleJeFunktion(stamm) : null), [stamm]);
+  const demo = !welt && sicher(() => demoAktiv(), false);
+  const profil = demo ? DEMO_VORRAT_PROFIL : drole;
+  const quelle = welt || (demo ? demoVorratWelt(heute) : null);
+  const file = useMemo(() => (quelle && profil ? sicher(() => entscheidungenFuer(profil, quelle), null) : null), [quelle, profil]);
+  const je = useMemo(() => (stamm ? faelleJeFunktion({ stamm, file, heute }) : null), [stamm, file, heute]);
   return (
-    <section className="tb-funktion" aria-label={tt("Signale je Funktion")} data-anker="tagesbericht.signale.kachel">
+    <section className="tb-funktion" aria-label={tt("Wochenvorrat je Funktion")} data-anker="tagesbericht.signale.kachel">
       <header className="tb-funktion-kopf">
-        <h3>{tt("Signale je Funktion")}</h3>
-        <span className="tb-hinweis">{tt("Aktive Zuordnungen für den Wochenvorrat")}</span>
+        <h3>{tt("Wochenvorrat je Funktion")}</h3>
+        <span className="tb-hinweis">{tt("Offene Fälle aus dem Cockpit, je Funktion")}</span>
       </header>
       {fehler ? <p className="tb-fehler" role="alert">{fehler.fehler}</p> : null}
       {je ? (
-        <div className="tb-kachel-reihe" role="group" aria-label={tt("Signale je Funktion")}>
+        <div className="tb-kachel-reihe" role="group" aria-label={tt("Wochenvorrat je Funktion")}>
           {je.funktionen.map((f) => (
-            <div key={f.funktion_id} className="tb-kachel" data-funktion={f.funktion_id}>
-              <span className="tb-kachel-wert">{f.anzahl}</span>
+            <div key={f.funktion_id} className="tb-kachel" data-funktion={f.funktion_id} data-gemessen={je.gemessen ? "ja" : "nein"}>
+              <span className="tb-kachel-wert">{je.gemessen ? f.anzahl : "—"}</span>
               <span className="tb-kachel-label">{f.name}</span>
+              {!je.gemessen ? <span className="tb-hinweis">{tt("nicht gemessen")}</span>
+                : f.nichtGemessen ? <span className="tb-hinweis">{`${f.nichtGemessen} ${tt("Quelle stumm — nicht gemessen")}`}</span> : null}
+              {!f.besetzt ? <span className="tb-fehler">{tt("Funktion unbesetzt")}</span> : null}
             </div>
           ))}
         </div>
       ) : null}
-      {je && !je.gesamt ? <p className="tb-hinweis">{tt("Noch kein Signal gesetzt.")}</p> : null}
       {onStamm ? <div className="tb-werkzeug"><button type="button" className="tb-knopf" onClick={onStamm}>{tt("Signale im Stamm bearbeiten")}</button></div> : null}
     </section>
   );
