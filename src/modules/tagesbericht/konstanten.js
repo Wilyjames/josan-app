@@ -87,8 +87,9 @@ export const HINWEIS_FASSUNG = 1;
  *  « Verstanden » envoie et fait stocker le couple. Un lot qui change HINWEIS_TEXT (ex. la mention G2, décision n° 6 du
  *  propriétaire) monte cette constante ET, dans le même lot, une migration qui recrée tagesbericht_hinweis_textfassung()
  *  à la même valeur (banc hinweis-angaben-pglite ⑧bis) ; ordre de déploiement (A3) : le client d'abord, puis la
- *  migration du texte. */
-export const HINWEIS_TEXT_FASSUNG = 1;
+ *  migration du texte. Textfassung 2 (20261125400000) : le texte complet avec Wiederkehrende Aufgaben, Ziele,
+ *  Zielgespräch, Vorschlag aus dem Cockpit et Abläufe, et le Widerspruch du Vorschlag sous « Deine Rechte ». */
+export const HINWEIS_TEXT_FASSUNG = 2;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
 /** Le texte (Art. 13 DSGVO), en TEXTE NU — jamais de HTML : un paragraphe par bloc séparé d'une ligne vide, chacun
@@ -119,9 +120,65 @@ export const HINWEIS_TEXT = [
     + "Art. 28 DSGVO — von der Geschäftsführung einzutragen]. Josan schlägt nur vor: Nichts wird ohne deine "
     + "Bestätigung übernommen. Status und Uhrzeiten setzt die KI nie, Lohndaten werden nie übermittelt. Es gibt keine "
     + "automatisierte Entscheidung über dich (Art. 22 DSGVO).",
+  "Wiederkehrende Aufgaben: Sobald diese Funktion eingeschaltet ist, sucht die App in den Texten „Erledigt“ und "
+    + "„Geplant“ der letzten 28 Tage nach Texten, die in einer Funktion an mindestens drei verschiedenen Tagen "
+    + "vorkommen, und schlägt sie der Geschäftsführung als feste Aufgabe dieser Funktion vor. Ausgewertet wird nur je "
+    + "Funktion, nie je Person: Ein Vorschlag nennt keine Person und keinen Verfasser; stammt ein Text von weniger als "
+    + "zwei Personen, zeigt er weder Tage noch Anzahl. Texte mit Beträgen oder Namen werden nie vorgeschlagen. Die "
+    + "Vorschläge sehen nur die Geschäftsführung und die Administration; sie übernehmen einen Vorschlag als Aufgabe "
+    + "oder lehnen ihn mit Grund ab. Gespeichert wird nur diese Entscheidung — mit Funktion, Grund und einem Prüfwert "
+    + "des Textes, nie dem Text selbst und nie einer Person; sie wird nicht gelöscht, damit ein abgelehnter Vorschlag "
+    + "nicht wiederkommt. Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
+  "Ziele: Sobald diese Funktion eingeschaltet ist, dienen Ziele der Steuerung der Arbeit und der Unterstützung, nicht "
+    + "der Leistungsbeurteilung einzelner Personen. Die Geschäftsführung und die Administration setzen je Funktion und "
+    + "Kalenderquartal ein Funktionsziel; Messpunkte tragen sie oder wer die Funktion innehat ein. Ein Entwicklungsziel "
+    + "wird mit dir vereinbart und von der Geschäftsführung oder der Administration festgehalten; es hat kein Ergebnis "
+    + "und keine Kennzahl, seinen Stand führst nur du, und lesen können es nur du, die Geschäftsführung und die "
+    + "Administration. Zu einer Aufgabe deines Tages kannst du einen Bezug zu einem Ziel und ein Hindernis mit einer "
+    + "Art aus einer festen Liste angeben; beides gehört zu deinem Bericht. Die Geschäftsführung und die Administration "
+    + "sehen Zählungen nur je Funktion und je ganzem Quartal, nie je Person; schreiben in einer Funktion weniger als "
+    + "zwei Personen, erscheint keine eigene Zahl, und Auszüge aus Hindernissen werden ohne Namen gezeigt. Es gibt keine "
+    + "Skala, keine Note, keine Rangfolge, keinen Vergleich zwischen Personen und keinen Bezug zur Vergütung. "
+    + "Aufbewahrung: Bezug und Hindernis wie dein Bericht; Ziele mit Meilensteinen und Messpunkten bis zum Ende des "
+    + "dritten Kalenderjahres nach dem Ende ihres Zeitraums — ein Ziel, auf das ein noch aufbewahrter Bericht, ein noch "
+    + "aufbewahrtes Ziel oder ein noch aufbewahrtes Zielgespräch verweist, bleibt so lange wie dieses. "
+    + "Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
+  "Zielgespräch: Sobald diese Funktion eingeschaltet ist, kann die Geschäftsführung mit dir ein Zielgespräch planen — "
+    + "zur Unterstützung und gemeinsamen Planung, nicht zur Leistungsbeurteilung. Deine Vorbereitung (eigene Ziele, "
+    + "„Meine Punkte“) bleibt privat, bis du sie für das Gespräch freigibst. Das Protokoll schreibt die "
+    + "Geschäftsführung in fester Form (Rückblick, Hindernisse und Unterstützung, Entwicklungsziele, Vereinbarungen) — "
+    + "ohne Zahl, Note, Skala, Rangfolge oder Bezug zu einer Prämie. Du siehst es nach dem Abschluss und kannst es "
+    + "innerhalb von 14 Tagen bestätigen — erst dann entstehen die vereinbarten Entwicklungsziele — oder eine "
+    + "Stellungnahme schreiben, die unverändert angehängt bleibt. Ohne Antwort gilt es als „nicht bestätigt“, ohne "
+    + "Folgen. Die Administration kann die Gespräche lesen. Die Geschäftsführung und die Administration sehen in einer "
+    + "Übersicht je Person das letzte und das nächste Datum und den Stand — keine Zahl. Benachrichtigungen nennen "
+    + "keinen Inhalt. Aufbewahrung: bis zum Ende des dritten Kalenderjahres nach dem Tag des Gesprächs, mit "
+    + "Vorbereitung, Protokoll und Stellungnahme. Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
+  "Vorschlag aus dem Cockpit: Sobald diese Funktion eingeschaltet ist, kann dir die App beim Schreiben deines "
+    + "Berichts einen Vorschlag zeigen, nur aus deinen eigenen Spuren: dein letzter Tag mit „Geplant“ (höchstens 14 "
+    + "Tage zurück), die Zahl deiner eigenen Vorgänge des Tages im Verlauf der App (nur Anzahl und Art des Vorgangs aus "
+    + "einer festen Liste — nie Inhalte, Namen oder Uhrzeiten, nie Lohn, Urlaub, Abwesenheit oder Zeiten) und die Zahl "
+    + "deiner an dem Tag erledigten Josan-Aufträge. Das gilt nur für heute und die sieben Tage davor; an einem Tag mit "
+    + "Status Urlaub, Krank oder Frei wird nichts gelesen. Der Vorschlag wird nur gezeigt: Nichts wird ohne deine "
+    + "Bestätigung übernommen. Er folgt festen Regeln; kein Text geht an ein Sprachmodell. Nur du siehst den "
+    + "Vorschlag; die Geschäftsführung und die Administration sehen weder den Vorschlag noch die Zahlen noch die Marke "
+    + "„aus Vorschlag“. Gespeichert werden nur diese Marke an deinem Eintrag (sie wird mit dem Bericht gelöscht) und, "
+    + "wenn du den Vorschlag abschaltest, diese Einstellung, bis du sie änderst. Mit „Vorschlag abschalten“ "
+    + "widersprichst du (Art. 21 DSGVO): Dann wird für deinen Bericht nichts mehr aus dem Cockpit gelesen. "
+    + "Rechtsgrundlage: wie von der Geschäftsführung oben unter „Wozu“ zu den Rechtsgrundlagen angegeben.",
+  "Abläufe: Sobald diese Funktion eingeschaltet ist, kann die Geschäftsführung einen Ablauf über mehrere Funktionen "
+    + "starten, zum Beispiel einen Monatsabschluss. Jeder Schritt wird eine Aufgabe bei der Person, die die Funktion an "
+    + "diesem Tag trägt — auch bei einer Vertretung. Wer seinen Schritt erledigt, meldet das und gibt an die nächste "
+    + "Funktion weiter; dabei wird festgehalten, wer weitergegeben hat. Wer in einem Ablauf seinen Schritt weitergibt, "
+    + "sieht, wer die nächste Funktion heute trägt (auch eine Vertretung); ein Grund wird nie angezeigt. Die "
+    + "Geschäftsführung und die Administration sehen die Träger der Funktionen ihrer Abläufe, höchstens sieben Tage "
+    + "zurück und voraus. Ein Ablauf liest keine Lohndaten und verweist auf keine. Aufbewahrung: bis zum Ende des "
+    + "dritten Kalenderjahres nach dem Abschluss des Ablaufs, danach werden die Angaben zum Ablauf gelöscht; die "
+    + "Aufgaben der einzelnen Schritte nach den Regeln der Aufgabenverwaltung der App. Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
   "Deine Rechte: Auskunft (Art. 15) — unter „Meine Daten“; Berichtigung (Art. 16) — du änderst deinen Bericht "
     + "selbst; Löschung (Art. 17) — „Verlauf schwärzen“ unter „Meine Daten“ oder Antrag an die Geschäftsführung; "
-    + "Einschränkung (Art. 18); Datenübertragbarkeit (Art. 20) — „Als Datei herunterladen“; Widerspruch (Art. 21). "
+    + "Einschränkung (Art. 18); Datenübertragbarkeit (Art. 20) — „Als Datei herunterladen“; Widerspruch (Art. 21), "
+    + "beim Vorschlag aus dem Cockpit mit „Vorschlag abschalten“. "
     + "Beschwerde bei der Aufsichtsbehörde (Art. 77): Der Landesbeauftragte für den Datenschutz und die "
     + "Informationsfreiheit Rheinland-Pfalz.",
   "[Unterschrift der Geschäftsführung und Datum — von der Geschäftsführung einzutragen]",
