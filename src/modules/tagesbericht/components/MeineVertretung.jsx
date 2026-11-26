@@ -123,9 +123,46 @@ export function MeineVertretungAnsicht({ daten, laedt = false, fehler = null, da
   const meldungHier = meldung && meldung.datum === datum ? meldung : null;
   const name = (pid) => nameVon({ profil_id: pid }, namen);
 
+  // « Ich bin abwesend » (le formulaire ou son bouton). Design TB.2 n° 8 (clé tagesbericht:design) : EN TÊTE du bloc,
+  //  juste sous le titre — une absence se déclare d'abord ainsi. AUS : en bas, comme hier (mêmes octets).
+  const design = tagesberichtDesignAn() === true;
+  const abwesendTeil = (formular ? (
+        <form className="tb-vertr-form" aria-label={tt(TEXTE.abwesend)} onSubmit={(e) => { if (e && e.preventDefault) e.preventDefault(); onAbwesend(formular); }}>
+          <p className="tb-hinweis">{tt(TEXTE.ohneGrund)}</p>
+          <label className="tb-feld" htmlFor={`${basisId}-von`}>
+            <span className="tb-feld-label">{tt("Von")}</span>
+            <DatumFeld id={`${basisId}-von`} className="tb-feld-text" name="von" min={FENSTER_AB} max={berlinTagPlus(heute, FENSTER_VORAUS_TAGE)} value={formular.von || ""}
+              onChange={(e) => onFormular({ ...formular, von: e.target.value })} />
+          </label>
+          {formular.endeOffen ? null : (
+            <label className="tb-feld" htmlFor={`${basisId}-bis`}>
+              <span className="tb-feld-label">{tt("Bis")}</span>
+              <DatumFeld id={`${basisId}-bis`} className="tb-feld-text" name="bis" min={formular.von || FENSTER_AB} value={formular.bis || ""}
+                onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
+            </label>
+          )}
+          <label className="tb-vertr-check">
+            <input type="checkbox" name="ende_offen" checked={!!formular.endeOffen} onChange={(e) => onFormular({ ...formular, endeOffen: !!e.target.checked })} />
+            <span>{tt("Ende offen")}</span>
+          </label>
+          <div className="tb-werkzeug">
+            <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.von}
+              title={laeuft ? tt("Wird gespeichert …") : !formular.von ? tt("Zuerst „Von“ wählen") : ""}>{tt("Eintragen")}</button>
+            <button type="button" className="tb-knopf" onClick={() => onFormular(null)}>{tt("Abbrechen")}</button>
+          </div>
+        </form>
+      ) : (
+        <div className="tb-werkzeug">
+          <button type="button" className="tb-knopf" data-aktion="abwesend"
+            onClick={() => onFormular({ von: heute, bis: heute, endeOffen: false })}>{tt(TEXTE.abwesend)}</button>
+        </div>
+      ));
+
   return (
     <section className="tb-vertr" aria-labelledby={titelId} data-anker="tagesbericht.vertretung">
-      <h3 className="tb-vertr-titel" id={titelId}>{tt(TEXTE.titel)}</h3>
+      {/* un seul emplacement d'enfant, comme hier (AUS : le h3 seul ; les mêmes useId en aval) */}
+      {design ? <><h3 className="tb-vertr-titel" id={titelId}>{tt(TEXTE.titel)}</h3>{abwesendTeil}</>
+        : <h3 className="tb-vertr-titel" id={titelId}>{tt(TEXTE.titel)}</h3>}
 
       {tag.funktionen.filter((f) => f.rolle === "zu_vertreten").map((f) => {
         const u = uebergabeFuer(f.funktion_id);
@@ -211,37 +248,7 @@ export function MeineVertretungAnsicht({ daten, laedt = false, fehler = null, da
         ) : <p className="tb-hinweis">{tt("Keine Abwesenheit eingetragen.")}</p>}
       </div>
 
-      {formular ? (
-        <form className="tb-vertr-form" aria-label={tt(TEXTE.abwesend)} onSubmit={(e) => { if (e && e.preventDefault) e.preventDefault(); onAbwesend(formular); }}>
-          <p className="tb-hinweis">{tt(TEXTE.ohneGrund)}</p>
-          <label className="tb-feld" htmlFor={`${basisId}-von`}>
-            <span className="tb-feld-label">{tt("Von")}</span>
-            <DatumFeld id={`${basisId}-von`} className="tb-feld-text" name="von" min={FENSTER_AB} max={berlinTagPlus(heute, FENSTER_VORAUS_TAGE)} value={formular.von || ""}
-              onChange={(e) => onFormular({ ...formular, von: e.target.value })} />
-          </label>
-          {formular.endeOffen ? null : (
-            <label className="tb-feld" htmlFor={`${basisId}-bis`}>
-              <span className="tb-feld-label">{tt("Bis")}</span>
-              <DatumFeld id={`${basisId}-bis`} className="tb-feld-text" name="bis" min={formular.von || FENSTER_AB} value={formular.bis || ""}
-                onChange={(e) => onFormular({ ...formular, bis: e.target.value })} />
-            </label>
-          )}
-          <label className="tb-vertr-check">
-            <input type="checkbox" name="ende_offen" checked={!!formular.endeOffen} onChange={(e) => onFormular({ ...formular, endeOffen: !!e.target.checked })} />
-            <span>{tt("Ende offen")}</span>
-          </label>
-          <div className="tb-werkzeug">
-            <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.von}
-              title={laeuft ? tt("Wird gespeichert …") : !formular.von ? tt("Zuerst „Von“ wählen") : ""}>{tt("Eintragen")}</button>
-            <button type="button" className="tb-knopf" onClick={() => onFormular(null)}>{tt("Abbrechen")}</button>
-          </div>
-        </form>
-      ) : (
-        <div className="tb-werkzeug">
-          <button type="button" className="tb-knopf" data-aktion="abwesend"
-            onClick={() => onFormular({ von: heute, bis: heute, endeOffen: false })}>{tt(TEXTE.abwesend)}</button>
-        </div>
-      )}
+      {design ? null : abwesendTeil}
     </section>
   );
 }

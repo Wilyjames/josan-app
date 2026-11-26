@@ -105,3 +105,24 @@ describe("n° 9 : le vocabulaire (Aufgabe, Themen der Funktion)", () => {
     expect(vertretung()).toContain('aria-label="Offene Punkte"');
   });
 });
+
+describe("n° 8 : « Ich bin abwesend » en tête du bloc Meine Vertretung", () => {
+  const pos = (h) => ({ abw: h.indexOf('data-aktion="abwesend"'), titel: h.indexOf('class="tb-vertr-titel"'), block: h.indexOf('data-rolle="zu_vertreten"'), abwesenheiten: h.indexOf("Meine Abwesenheiten") });
+  it("clé AN : juste sous le titre, avant les blocs « zu vertreten » et « Meine Abwesenheiten » (bouton et formulaire)", () => {
+    karte(AN);
+    const p = pos(vertretung());
+    expect(p.titel).toBeGreaterThan(0);
+    expect(p.abw).toBeGreaterThan(p.titel);
+    expect(p.abw).toBeLessThan(p.block);
+    expect(p.abw).toBeLessThan(p.abwesenheiten);
+    const f = vertretung({ formular: { von: HEUTE, bis: HEUTE, endeOffen: false } });
+    expect(f.indexOf('class="tb-vertr-form"')).toBeLessThan(f.indexOf('data-rolle="zu_vertreten"'));
+    expect(f.split('class="tb-vertr-form"').length - 1).toBe(1);
+  });
+  it.each(Object.keys(AUS))("clé AUS (%s) : en bas, comme hier", (n) => {
+    karte(AUS[n]);
+    const p = pos(vertretung());
+    expect(p.abw).toBeGreaterThan(p.abwesenheiten);
+    expect(p.abw).toBeGreaterThan(p.block);
+  });
+});
