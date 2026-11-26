@@ -1264,9 +1264,10 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* — design3 · §B · MEIN · LA SAISIE DU JOUR (planche Main). Tout est calme : une carte par bloc, de l'air, des filets
    doux, l'or réservé à l'action et à l'actif. — */
 .tb-modul[data-design] .tb-tag{gap:var(--tbd-sektion)}
-/* n° 3 · l'en-tête du jour : la grande date entre ‹ ›, « Gespeichert » à droite ; puis Status sur toute la largeur, sur une
+/* n° 3 · l'en-tête du jour : la grande date entre ‹ ›, « Gespeichert » à droite (la barre de période se tait alors :
+   data-tagkopf posé par MeinTagesbericht selon la vue, 2e passe n° 8, sans :has) ; puis Status sur toute la largeur, sur une
    ligne (2e passe : plus de puces repliées en trois lignes), puis Arbeitszeit sous un filet doux */
-.tb-modul[data-design]:has(.tb-tag-kopf[data-d3])>nav.tb-navi{display:none}
+.tb-modul[data-design][data-tagkopf]>nav.tb-navi{display:none}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s5) var(--tbd-s6);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>*{min-width:0}
 .tb-modul[data-design] .tb-d3-datum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s3);min-width:0}

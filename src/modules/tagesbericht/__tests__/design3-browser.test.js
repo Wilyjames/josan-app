@@ -457,3 +457,18 @@ describe("design3 · 2e passe — Aufgaben repliables au bureau (audit n° 8)", 
     expect(m.modul).toBeTruthy();
   }, 180000);
 });
+
+// ── ⑱ 2e passe n° 8 : la barre de période se tait en vue Tag (l'en-tête du jour la porte) par data-tagkopf, posé par le
+//    JSX selon la vue — plus de :has() dans la feuille ; en KW elle est là et visible.
+describe("design3 · 2e passe — une seule barre de période", () => {
+  it("⑱ Tag : data-tagkopf posé, la barre invisible ; KW : ni l'un ni l'autre ; aucune règle :has(.tb-tag-kopf…)", async () => {
+    const mess = () => { const n = document.querySelector(".tb-modul>nav.tb-navi"); return { attr: document.querySelector(".tb-modul").getAttribute("data-tagkopf"), sichtbar: !!(n && n.getBoundingClientRect().height > 0) }; };
+    const tag = await szene("k=" + KONTEXT.join(","), 1440, mess, "section.tb-tag");
+    const kw = await szene("k=" + KONTEXT.join(",") + "&ansicht=kw", 1440, mess, ".tb-kw");
+    expect(tag).toEqual({ attr: "ja", sichtbar: false });
+    expect(kw).toEqual({ attr: null, sichtbar: true });
+    const { TAGESBERICHT_CSS } = await import("../../../styles/tagesbericht.js");
+    expect(TAGESBERICHT_CSS).not.toMatch(/:has\(\.tb-tag-kopf/);
+    expect(TAGESBERICHT_CSS).toContain(".tb-modul[data-design][data-tagkopf]>nav.tb-navi{display:none}");
+  }, 180000);
+});

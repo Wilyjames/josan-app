@@ -395,7 +395,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
     // NIT1 (L4) / NIT-C (L5/L6) : posés un par un ({oben[0]}, {unten[0]}{unten[1]}), jamais en tableau sans key
     return (
-      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} {...schrift.attribute}>
+      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} data-tagkopf={designFrueh && !fehler ? "ja" : undefined} {...schrift.attribute}>
+        {/* 2e passe (n° 8) : vue Tag, sa saisie, clé design — la date et ses flèches ‹ › vivent dans l'en-tête du jour
+          (TagEditor) : data-tagkopf, posé ICI selon la vue, fait taire la barre de période d'au-dessus (hier : :has dans la
+          feuille). La barre reste MONTÉE (même charpente d'enfants pour Tag, KW, Monat, Jahr : R1) ; en cas d'erreur de
+          lecture l'en-tête du jour manque, data-tagkopf aussi, et la barre revient : jamais bloqué sur un jour. */}
         {bandDa ? null : (
           <div className="tb-kopf" data-repli="ja">
             <h2 className="tb-kopf-titel">{titel}</h2>
