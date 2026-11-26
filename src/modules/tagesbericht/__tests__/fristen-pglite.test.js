@@ -6,7 +6,7 @@
 //   ⓪ gardes : sans D1 / sans l'Auskunft de 380000 / sans la purge de 430000 → P0001, rien posé (transaction) ;
 //     la migration ne redéfinit rien d'autre que l'Auskunft et la purge (toute autre fonction intacte)
 //   ① clé AUS (fristen absente, « aus », fristen « an » sans module) → 42501 partout, rien écrit
-//   ② refus nommés : anon, Mitarbeiter, compte inactif → 42501 ; compte bureau sur les RPC de la leitung → 42501
+//   ② refus nommés, un banc par garde (message exact) : anon, Mitarbeiter, compte inactif, sans ligne profiles → 42501 ; compte bureau sur les RPC de la leitung → 42501
 //   ③ règles (leitung) : poser, rejeu, changer (version, korrekturen sans uuid), PT409, archiver, liste fermée (22023)
 //   ④ qui voit : le titulaire présent ; le remplaçant SEULEMENT le jour où il porte la fonction ; le titulaire absent
 //     ne voit rien ; fonction partagée (premier titulaire, puis l'autre quand il est absent) ; Werktag précédent
@@ -41,6 +41,7 @@ const K = Object.freeze({
   dora: { sub: uid(4), email: "person-d@tbfr.test",  role: "disposition", drole: "verwaltung", name: "Person D",  aktiv: true },
   mia:  { sub: uid(5), email: "person-m@tbfr.test",  role: "mitarbeiter", maId: "m-tbfr",      name: "Person M",  aktiv: true },
   ina:  { sub: uid(6), email: "person-i@tbfr.test",  role: "disposition", drole: "verwaltung", name: "Person I",  aktiv: false },
+  otto: { sub: uid(7), email: "person-o@tbfr.test",  ohneProfil: true,                         name: "Person O" },   // auth.users seul
 });
 const T = { ust: uid(40), post: uid(41), kasse: uid(42), alt: uid(43) };
 const HEUTE = "2026-11-25";   // mercredi
@@ -110,7 +111,7 @@ beforeAll(async () => {
   db = await weltAufbauen({ ohne: [MIG] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
-    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
+    if (!k.ohneProfil) await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
       [k.sub, k.email, k.role, k.drole || null, k.maId || null, k.name, k.aktiv]);
   }
   await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
@@ -190,15 +191,36 @@ describe("① clé AUS : 42501 partout, rien écrit", () => {
 });
 
 describe("② refus nommés", () => {
-  it("anon → 42501 (aucun EXECUTE) ; Mitarbeiter → 42501 ; compte inactif → 42501", async () => {
+  // Les cinq RPC pour une personne : « code message » de chacune. Le message exact nomme la garde qui refuse,
+  // si bien que chaque banc ROUGIT quand on retire SA garde (une autre garde plus loin refuserait autrement).
+  const fuenf = async (wer) => ({
+    lesen: await meldung(lesen(wer)),
+    regeln: await meldung(regeln(wer)),
+    schreiben: await meldung(schreiben(wer, { thema_id: T.ust, regel: { art: "monatlich", tag: 10 } })),
+    woche: await meldung(woche(wer, "2026-11-23")),
+    erledigen: await meldung(erledigen(wer, uid(99), HEUTE)),
+  });
+  const alle = (f) => ({ lesen: f("tagesbericht_fristen_lesen"), regeln: f("tagesbericht_frist_regeln"),
+    schreiben: f("tagesbericht_frist_schreiben"), woche: f("tagesbericht_fristen_woche"), erledigen: f("tagesbericht_frist_erledigen") });
+  const ohneZeile = async () => (await eins("select count(*)::int n from public.profiles where id = $1", [K.otto.sub])).n;
+
+  it("anon → 42501 : aucun EXECUTE sur les cinq RPC (garde = les droits)", async () => {
     await schalter(AN);
-    for (const wer of [null, "mia", "ina"]) {
-      expect(await codeVon(lesen(wer)), String(wer)).toBe("42501");
-      expect(await codeVon(regeln(wer)), String(wer)).toBe("42501");
-      expect(await codeVon(schreiben(wer, { thema_id: T.ust, regel: { art: "monatlich", tag: 10 } })), String(wer)).toBe("42501");
-      expect(await codeVon(woche(wer, "2026-11-23")), String(wer)).toBe("42501");
-      expect(await codeVon(erledigen(wer, uid(99), HEUTE)), String(wer)).toBe("42501");
-    }
+    expect(await fuenf(null)).toEqual(alle((f) => `42501 permission denied for function ${f}`));
+  });
+  it("Mitarbeiter → 42501 « Büro-Konto » (garde = role disposition)", async () => {
+    await schalter(AN);
+    expect(await fuenf("mia")).toEqual(alle(() => "42501 Keine Berechtigung — der Tagesbericht gehört zu einem Büro-Konto"));
+  });
+  it("compte inactif → 42501 (garde = aktiv)", async () => {
+    await schalter(AN);
+    expect(await fuenf("ina")).toEqual(alle(() => "42501 Keine Berechtigung"));
+  });
+  it("sans ligne profiles (auth.users seul) → 42501 (garde = not found)", async () => {
+    await schalter(AN);
+    expect(await ohneZeile()).toBe(0);
+    expect(await fuenf("otto")).toEqual(alle(() => "42501 Keine Berechtigung"));
+    expect(await ohneZeile()).toBe(0);
   });
   it("un compte bureau ne pose ni ne lit les règles, ni la semaine de la leitung → 42501", async () => {
     expect(await meldung(regeln("bea"))).toMatch(/^42501 Keine Berechtigung — Fristen legt die Leitung fest/);
