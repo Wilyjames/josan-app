@@ -220,10 +220,10 @@ describe("n° 1 : au bureau, 72 caractères et les raccourcis visibles (la semai
     expect(mein("kw")).not.toContain("tagesbericht.tasten");
     expect(rendern(<MeinTagesbericht heute={HEUTE} ansicht="tag" profil="00000000-0000-4000-8000-000000000002" nurLesen bandMelden={false} />)).not.toContain("tagesbericht.tasten");
   });
-  it("feuille : 72ch pour les champs du jour et les raccourcis seulement ≥ 1024 px, sous .tb-modul[data-design]", async () => {
+  it("feuille : ≈ 72 caractères (42rem) pour les champs du jour et les raccourcis seulement ≥ 1024 px, sous .tb-modul[data-design]", async () => {
     const { TAGESBERICHT_CSS: css } = await import("../../../styles/tagesbericht.js");
     expect(css).toContain(".tb-modul[data-design] .tb-tasten{display:none}");
-    const i = css.indexOf("@media(min-width:1024px){\n  .tb-modul[data-design] .tb-zwei[data-tag=\"ja\"]>.tb-zwei-arbeit .tb-feld{max-width:72ch}");
+    const i = css.indexOf("@media(min-width:1024px){\n  .tb-modul[data-design] .tb-zwei[data-tag=\"ja\"]>.tb-zwei-arbeit .tb-feld{max-width:min(100%,42rem)}");   // ≈ 72 signes de 16 px
     expect(i).toBeGreaterThan(0);
   });
   it.each(Object.keys(AUS))("clé AUS (%s) : aucun raccourci affiché", (n) => {

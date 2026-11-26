@@ -512,11 +512,13 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-modul[data-design] .tb-stamm-form label.tb-stamm-geteilt{flex-direction:row;align-items:center;align-self:end;min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte)}
 /* la liste du Stamm prend toute la ligne de sa grille (hier : une colonne de 13rem, le reste vide au bureau) */
 .tb-modul[data-design] .tb-stamm-form>.tb-stamm-liste{grid-column:1/-1}
-/* — lot 7 · n° 1 : au bureau (≥ 1024 px), les champs du jour gardent une largeur de lecture de 72 caractères environ, et
+/* — lot 7 · n° 1 : au bureau (≥ 1024 px), les champs du jour gardent une largeur de lecture de 72 caractères environ (le
+   texte s'écrit en 16 px : 42rem ≈ 72 signes Inter + les marges ; 72ch se mesurerait sur les 13 px du label et couperait
+   la barre de forme), et
    les raccourcis clavier existants se disent sous le jour (au téléphone : rien) — */
 .tb-modul[data-design] .tb-tasten{display:none}
 @media(min-width:1024px){
-  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit .tb-feld{max-width:72ch}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit .tb-feld{max-width:min(100%,42rem)}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"] .tb-tasten{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-4);margin:var(--sp-4) 0 0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
   .tb-modul[data-design] .tb-tasten-titel{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .tb-modul[data-design] .tb-tasten kbd{display:inline-block;min-width:1.5em;padding:0 4px;border:1px solid var(--linie-stark);border-radius:6px;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;text-align:center}
