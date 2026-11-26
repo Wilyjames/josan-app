@@ -277,3 +277,11 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - k97p final : OUI sous réserve (R1 App.jsx l.6127 confirmée par M8 ; R2/R3 bancs → M9). k97p suivi-1 : OUI.
   - cmp staging AVANT 19:57Z (c77→c77), AVANT deploy et APRÈS (c77→fc5a) : IDENTIQUE (14 l., 988ef557…).
   - GO prod indépendant en cours. (M8)
+- 20:08:48Z production TRAIN Tagesbericht m3/tb-suivi1 @fc5a00fd16 (intégration 4a4866c513 + suivi-1).
+  - GO indépendant VERDICT-GO-INT-PROD ; Ra et Rb appliquées (carte de référence = carte-cible-vgp 32ef638f04da, recomparée avant le deploy).
+  - cmp AVANT 20:08Z (c77→c77) : IDENTIQUE (40 l., 847cba1b…).
+  - Migrations 100000→240000 entre 20:10 et 20:11Z : rc=0 ×7.
+  - cmp c77→fc5a AVANT deploy 20:13Z : IDENTIQUE.
+  - Deploy 20:13:52Z → 20:14:37Z, Version 61cc83f6, bundle index-BSDCeTO2.js.
+  - Carte INCHANGÉE (1195/32ef638f04da) ; cmp c77→fc5a APRÈS : IDENTIQUE ; +5 min : notifications 0, err24 1 info.
+  - Retour : inverses 240000→100000 par sql-mondes, puis redeploy de c77f684d60. (M8)
