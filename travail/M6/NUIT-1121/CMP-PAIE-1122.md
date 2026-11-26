@@ -248,3 +248,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Staging posé à 17:24Z (13 lignes), puis prod (13 lignes, table vide avant).
   - cmp AVANT 17:27Z et APRÈS 17:34Z : IDENTIQUE (40 l., 847cba1b…).
   - Retour : rolle = null, sans DELETE. (M8)
+- 18:11:49Z production DONNÉES Tagesbericht : fonction material_logistik (position 14, 7 Aufgaben, Abteilung material) puis Zuordnungen par tagesbericht_stamm_schreiben (20 ops).
+  - Détail des ops : 1 clôture de titulaire (tank_ln), 2 titulaires neufs, 17 Vertretungen avec rang.
+  - ORDRE PROPRIÉTAIRE : la liste des Vertretungen de la GF.
+  - GO indépendant VERDICT-GO-VERTRETUNG ; staging posé à 18:05Z (19 ops).
+  - cmp AVANT 18:09Z et APRÈS 18:13Z : IDENTIQUE (40 l., 847cba1b…).
+  - Retour : archiviert:true sur les ops neuves, gueltig_bis null sur la clôture, Abteilung rolle null avant l'archivage de la fonction ; aucun DELETE. Noms : prive-rw seulement. (M8)
