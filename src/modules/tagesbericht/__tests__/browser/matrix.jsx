@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components -- scène de banc, jamais servie en HMR */
 // ============================================================
 //  TAGESBERICHT · SCÈNE DU BANC NAVIGATEUR de la MonatsMatrix (design-matrix-browser.test.js).
 //  Le VRAI composant, la VRAIE feuille de l'app (styles.js → css), des chiffres INVENTÉS, aucun réseau.

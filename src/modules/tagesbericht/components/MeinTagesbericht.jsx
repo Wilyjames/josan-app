@@ -357,6 +357,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   if (designEigen) {
     const oben = uebergabe ? nachPanel.slice(-1) : [];
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
+    // NIT1 (L4) / NIT-C (L5/L6) : posés un par un ({oben[0]}, {unten[0]}{unten[1]}), jamais en tableau sans key
     return (
       <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined}>
         {bandDa ? null : (
@@ -383,7 +384,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
             {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
             {kontext.vertretung}
-            {oben}
+            {oben[0]}
             {kontext.auftraege}
           </div>
           <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
@@ -391,7 +392,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {inhalt}
           </div>
-          {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten}</div> : null}
+          {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
         </div>
         <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
       </div>
@@ -433,8 +434,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       {/* E (Ziele), E4 (Zielgespräch) et D4 (Übergabe), APRÈS le panneau, dans UNE seule case — celle des Ziele d'hier
           (intégration TB.2 int2) : une case d'enfant de plus décale l'useId de tout le panneau (MeineVertretung sous la clé
           vertretung) ; clés E4/D4 AUS = l'arbre d'hier aux mêmes octets, Ziele seuls = le même élément à la même place. */}
-      {/* Design lot 4 : le Leitsatz du bas vit DANS cette case (aucune case d'enfant de plus : les mêmes useId sous AUS) */}
-      {designLesen ? <>{nachPanel}<p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p></>
+      {/* Design lot 4 : le Leitsatz du bas vit DANS cette case (aucune case d'enfant de plus : les mêmes useId sous AUS) ;
+          NIT1 (L4) : les blocs un par un, comme le chemin AUS — un tableau sans key fâchait React sous la clé */}
+      {designLesen ? <>{nachPanel[0]}{nachPanel[1]}{nachPanel[2]}<p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p></>
         : nachPanel.length === 0 ? null : nachPanel.length === 1 ? nachPanel[0] : <>{nachPanel[0]}{nachPanel[1]}{nachPanel[2]}</>}
     </div>
   );

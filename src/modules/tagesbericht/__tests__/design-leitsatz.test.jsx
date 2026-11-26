@@ -9,6 +9,10 @@
 //      aucun dans la ligne de titre (mutant M4 : doublon) ; avec la bande, AUCUN (la bande le porte, mutant M1).
 //   ③ clé AN, Mein : sa saisie (Tag, KW, Monat, Jahr, avec et sans la bande) et la lecture d'un autre (4 vues) —
 //      UN Leitsatz, tb-leitsatz-fuss, dernier enfant de .tb-modul, après le panneau (mutants M2 : fuss en haut).
+//   ④ NIT1 du k97p M3 (L4) : Ziele + Zielgespräch + Übergabe allumées, aucun avertissement React « unique key » —
+//      lecture d'un autre et profil sans nurLesen ({nachPanel} était un tableau sans key), sa propre saisie ({oben} et
+//      {unten} de la charpente du lot 5, NIT-C du verdict L5/L6 : le même défaut, là où la vue propre passe depuis R1) ;
+//      clé AUS : aucun non plus.
 //  Lecture d'une personne DANS Team (liestPerson) : non joignable en rendu serveur (un clic) — gardé par le harnais
 //  Chromium des verdicts, pas ici.
 //  Aucune personne réelle : la démo (noms inventés, uuid inventés).
@@ -132,5 +136,26 @@ describe("③ clé design AN, Mein : le Leitsatz en bas, dernier enfant, une foi
     }
     expect(lesen(a)).not.toContain("tb-zwei");
     expect(mein(a)).toContain('class="tb-zwei"');
+  });
+});
+
+describe("④ NIT1 (L4) : aucun avertissement React « unique key »", () => {
+  const ALLES = { "tagesbericht:ziele": "an", "tagesbericht:zielgespraech": "an", "tagesbericht:uebergabe": "an" };
+  it.each([["AN", { ...AN, ...ALLES }], ["AUS", { [M]: "an", ...ALLES }]])("clé design %s : sa saisie et la lecture d'un autre, 4 vues", (_n, k) => {
+    karte(k);
+    // chaque rendu à part : React ne redit pas deux fois le même avertissement dans un module, et le rendu serveur
+    // le donne à chaque appel — on compte donc par écran
+    const warnungen = (rendre) => {
+      const fehler = [];
+      const spion = vi.spyOn(console, "error").mockImplementation((...a) => { fehler.push(a.map(String).join(" ")); });
+      try { rendre(); } finally { spion.mockRestore(); }
+      return fehler.filter((f) => /unique "key"|unique key/i.test(f));
+    };
+    for (const a of ANSICHTEN) {
+      expect(warnungen(() => lesen(a)), "lecture d'un autre · " + a).toEqual([]);
+      expect(warnungen(() => mein(a)), "sa saisie · " + a).toEqual([]);
+      // un profil sans nurLesen passe aussi par designLesen : Ziele, Zielgespräch et Übergabe, les trois (nachPanel)
+      expect(warnungen(() => rendern(<MeinTagesbericht heute={HEUTE} ansicht={a} profil={DEMO_PROFILE.ben} bandMelden={false} />)), "profil sans nurLesen · " + a).toEqual([]);
+    }
   });
 });
