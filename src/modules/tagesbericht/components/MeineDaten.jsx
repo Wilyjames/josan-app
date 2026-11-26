@@ -23,6 +23,8 @@
 //  A+3 (20261125310000) : les sections d'étape du sommaire (dialog, ziele, vertretung — chacune sous SA clé, rendue
 //  par le serveur) sont montrées par MeineDatenStufen, après les Erinnerungen ; une année rend aussi ses
 //  « Bezug zu Ziel » / « Hindernis » (zielbezuege). Sans ces sections : l'écran d'A+2 tel quel.
+//  Kompakt (20261126100000) : un jour qui a un « Geplant » du jour (tagesbericht_tage.geplant, rendu par tag_json
+//  seulement s'il existe) le montre après ses Aufgaben. Sans lui : l'écran d'hier.
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -57,7 +59,8 @@ const hat = (o, k) => !!o && typeof o === "object" && Object.prototype.hasOwnPro
 /** Un Änderungsvermerk en clair (jamais un texte ancien : le serveur n'en garde aucun). */
 function korrekturText(k, themaTitel = () => "") {
   if (!k || typeof k !== "object") return "";
-  const wo = k.thema_id ? [themaTitel(k.thema_id), k.feld && k.feld !== "verlauf" ? tt(feldLabel(k.feld)) : ""].filter(Boolean).join(" · ") : "";
+  const wo = k.thema_id ? [themaTitel(k.thema_id), k.feld && k.feld !== "verlauf" ? tt(feldLabel(k.feld)) : ""].filter(Boolean).join(" · ")
+    : k.feld === "geplant" ? tt(feldLabel(k.feld)) : "";   // Kompakt : le Geplant du jour (sans tâche)
   if (k.art === "geschwaerzt") {
     const von = k.durch === "leitung" ? tt("von der Geschäftsführung") : tt("von dir");
     const was = k.feld === "verlauf" ? tt("Verlauf") : wo;
@@ -132,6 +135,12 @@ function JahrTage({ daten, laedt, fehler, onVerlauf, meldung, laeuft }) {
             ))}
           </div>
         ))}
+        {g.geplant != null ? (
+          <div className="tb-feld" data-anker="tagesbericht.meine-daten.tag-geplant">
+            <span className="tb-feld-label">{tt(feldLabel("geplant"))}</span>
+            <TextAnzeige text={String(g.geplant)} />
+          </div>
+        ) : null}
         {korr.length ? (
           <>
             <h6>{tt("Änderungsvermerke")}</h6>

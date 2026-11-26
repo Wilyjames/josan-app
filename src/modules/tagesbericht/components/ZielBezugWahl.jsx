@@ -8,6 +8,9 @@
 //  Écrit TOUT DE SUITE (tagesbericht_zielbezug_schreiben) : la version du jour ne change pas, l'éditeur du jour
 //  garde la sienne. Le serveur exige l'entrée (un texte enregistré) et, pour un Hindernis, le texte du champ
 //  « Zielbezug & Hindernisse » : son message est montré tel quel.
+//  Kompakt (clé tagesbericht:kompakt, passée par TagEditor) : `nurGesetzt` — le bloc ne paraît que si un Bezug ou un
+//  Hindernis est DÉJÀ posé pour cette tâche ce jour-là (un jour ancien le montre toujours) ; rien de neuf n'est proposé.
+//  Absent : le bloc d'hier.
 // ============================================================
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -19,7 +22,7 @@ import { istFehler } from "../repository.js";
 /**
  * @param {{ datum:string, themaId:string, funktionId:string, profilId:string|null }} props
  */
-export default function ZielBezugWahl({ datum, themaId, funktionId, profilId = null }) {
+export default function ZielBezugWahl({ datum, themaId, funktionId, profilId = null, nurGesetzt = false }) {
   const basis = "tb-zb-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "");
   const { ziele: daten } = useZiele(datum, datum);
   const { bezug } = useZieleSchreiben();
@@ -51,6 +54,7 @@ export default function ZielBezugWahl({ datum, themaId, funktionId, profilId = n
 
   const zielLabel = (z) => z.titel + (z.art === "person" ? " · " + tt("Entwicklungsziel") : "") + (z.status === "abgeschlossen" ? " " + tt("(abgeschlossen)") : "");
   const hindernisAn = !!wert.hindernis_art || artWahl;
+  if (nurGesetzt && !server.ziel_id && !server.hindernis_art && !lokal) return null;
 
   return (
     <div className="tb-ziel-bezug" data-anker="tagesbericht.zielbezug">

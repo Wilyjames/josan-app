@@ -39,6 +39,8 @@
 //  lecture : la leitung ne voit pas la marque). Absent : le rendu d'hier.
 //  F4 (clé tagesbericht:diktat, passée par TagEditor) : `feldZusatz(feldKey, wert)` facultatif, en écriture
 //  seulement, pose ce qu'il rend juste sous le champ (le micro de la dictée sur l'appareil). Absent : le rendu d'hier.
+//  Kompakt (clé tagesbericht:kompakt, passée par TagEditor) : `felder` (liste de clés de FELDER) facultatif — seuls ces
+//  champs sont montrés, dans l'ordre de FELDER (« erledigt », et un Geplant / Zielbezug déjà écrit). Absent : les trois.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
@@ -98,7 +100,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) 
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, zusatz = null, herkunft = null, feldZusatz }) {
+  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, zusatz = null, herkunft = null, feldZusatz, felder }) {
   const eigen = useId();
   const design = tagesberichtDesignAn();
   // Sans tâche ni numéro (props absentes), l'id retombe sur le préfixe ou useId seul : jamais « -undefined ».
@@ -159,7 +161,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
           </h4>
         ) : <h4 id={titelId}>{thema && thema.titel}</h4>}
       </header>
-      {FELDER.map((f) => {
+      {(Array.isArray(felder) ? FELDER.filter((f) => felder.includes(f.key)) : FELDER).map((f) => {
         const feldId = basis + "-" + f.key;
         const hinweisId = feldId + "-hinweis";
         const zaehlerId = feldId + "-zaehler";

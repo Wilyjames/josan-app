@@ -1,0 +1,231 @@
+// ============================================================
+//  TAGESBERICHT · KOMPAKT (clé tagesbericht:kompakt, 26.11.2026) — CLÉ AUS = LE RENDU DE LA BASE, MÊMES OCTETS.
+//  Les empreintes sha256 ci-dessous ont été prises sur 08e40a60a5 (tête de m3/tb-jeton), AVANT ce lot, par CE banc,
+//  avec ces mêmes doubles et ces mêmes données (le magasin de démo de demo.js, sans option).
+//  Chaque écran du module (« Mein Tagesbericht » dans ses vues, en lecture et sous la bande ; « Tagesberichte · Team »
+//  dans ses onglets ; TagEditor aujourd'hui, hier, en lecture) est rendu sous des cartes où la clé kompakt est
+//  ABSENTE, « aus », ou « an » SANS le module ; les autres clés de la saisie (schnell, ziele, vorschlag, diktat, josan,
+//  design, datenschutz, erinnerung, lernen) éteintes puis allumées.
+//  Sentinelle (ROUGE sans le lot) : la même carte avec kompakt « an » change l'éditeur (la clé agit).
+//  Aucune personne réelle : la démo de la maison (noms inventés, uuid inventés).
+// ============================================================
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { createHash } from "node:crypto";
+import { appendFileSync } from "node:fs";
+
+const D = vi.hoisted(() => ({ speicher: null, bandAn: false }));
+vi.mock("../../../lib/frage.js", () => ({ frage: async () => null }));
+vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
+vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () => ({ konten: null, grund: "lokal" }) }));
+vi.mock("../../gemeinsam/enteteModell.js", async (orig) => ({ ...(await orig()), useModulBandMelden: () => {}, enteteVueAn: () => D.bandAn }));
+vi.mock("../hooks.js", async (orig) => ({
+  ...(await orig()),
+  useBericht: (profil, von, bis) => ({ bericht: D.speicher.lesen({ profil, von, bis }), laedt: false, fehler: null, neuLaden: () => {} }),
+  useTagSpeichern: () => ({ speichern: async () => null, laeuft: false, fehler: null, zuruecksetzen: () => {} }),
+  useTeam: (von, bis) => ({ team: D.speicher.team({ von, bis }), laedt: false, fehler: null, neuLaden: () => {} }),
+  useStamm: () => ({ stamm: D.speicher.stammLesen(), laedt: false, fehler: null, neuLaden: () => {}, schreiben: async () => null, laeuft: false, schreibFehler: null }),
+  useStand: (von, bis) => ({ stand: D.speicher.standLesen({ von, bis }), laedt: false, fehler: null, neuLaden: () => {} }),
+  useErinnern: () => ({ erinnern: async () => null, vermerken: async () => null, laeuft: false, fehler: null }),
+  useHinweis: () => ({ hinweis: D.speicher.hinweisLesen(), laedt: false, fehler: null, bestaetigen: async () => null, laeuft: false, bestaetigenFehler: null }),
+  useAuskunft: (jahr) => ({ auskunft: D.speicher.auskunft(jahr), laedt: false, fehler: null }),
+  useSchwaerzen: () => ({ schwaerzen: async () => null, laeuft: false, fehler: null }),
+  useHinweisAngaben: ({ an = true } = {}) => ({ angaben: an ? D.speicher.hinweisAngabenLesen() : null, laedt: false, fehler: null, neuLaden: () => {}, schreiben: async () => null, laeuft: false }),
+  tagesberichtNeuLaden: () => {},
+}));
+
+import { renderToStaticMarkup } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { demoSpeicherErstellen, DEMO_PROFILE } from "../demo.js";
+import MeinTagesbericht from "../components/MeinTagesbericht.jsx";
+import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
+import TagEditor from "../components/TagEditor.jsx";
+
+const sha = (x) => createHash("sha256").update(x).digest("hex");
+const HEUTE = "2026-11-25";                      // mercredi, jour de Berlin
+const GESTERN = "2026-11-24";
+const JETZT = new Date("2026-11-25T10:00:00Z");
+const M = "tagesbericht:modul", K = "tagesbericht:kompakt";
+const SAISIE = { "tagesbericht:schnell": "an", "tagesbericht:ziele": "an", "tagesbericht:vorschlag": "an", "tagesbericht:diktat": "an",
+  "tagesbericht:josan": "an", "tagesbericht:design": "an", "tagesbericht:datenschutz": "an", "tagesbericht:erinnerung": "an", "tagesbericht:lernen": "an" };
+const KARTEN = {
+  "ohne Karte": undefined,
+  "Modul": { [M]: "an" },
+  "Modul, kompakt aus": { [M]: "an", [K]: "aus" },
+  "kompakt an ohne Modul": { [K]: "an" },
+  "Modul, kompakt autre valeur": { [M]: "an", [K]: "ja" },
+  "saisie an": { [M]: "an", ...SAISIE },
+  "saisie an, kompakt aus": { [M]: "an", ...SAISIE, [K]: "aus" },
+  "saisie + kompakt an ohne Modul": { ...SAISIE, [K]: "an" },
+};
+const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
+
+const FAELLE = {
+  "mein tag": () => <MeinTagesbericht heute={HEUTE} ansicht="tag" />,
+  "mein kw": () => <MeinTagesbericht heute={HEUTE} ansicht="kw" />,
+  "mein monat": () => <MeinTagesbericht heute={HEUTE} ansicht="monat" />,
+  "mein gestern": () => <MeinTagesbericht heute={HEUTE} ansicht="tag" datum={GESTERN} />,
+  "mein lesen": () => <MeinTagesbericht heute={HEUTE} ansicht="tag" profil={DEMO_PROFILE.ben} nurLesen bandMelden={false} />,
+  "mein band": () => { D.bandAn = true; return <MeinTagesbericht heute={HEUTE} ansicht="tag" />; },
+  "team cockpit": () => <TagesberichteTeam heute={HEUTE} start="cockpit" />,
+  "team kalender": () => <TagesberichteTeam heute={HEUTE} start="kalender" />,
+  "team lesen": () => <TagesberichteTeam heute={HEUTE} start="lesen" />,
+  "editor heute": () => <TagEditor bericht={D.speicher.lesen({ von: "2026-11-10", bis: HEUTE })} datum={HEUTE} onGespeichert={() => {}} />,
+  "editor gestern": () => <TagEditor bericht={D.speicher.lesen({ von: "2026-11-10", bis: HEUTE })} datum={GESTERN} onGespeichert={() => {}} />,
+  "editor lesen": () => <TagEditor bericht={D.speicher.lesen({ von: "2026-11-10", bis: HEUTE })} datum={GESTERN} nurLesen />,
+};
+
+// Les empreintes de 08e40a60a5 (avant le lot), par carte et par cas.
+const EMPREINTE = {
+  "ohne Karte": {
+    "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
+    "mein kw": "3482eec2fd6258213e4658d6abc5b2ec4554e1ef4a90a73feff97af1c49d2408",
+    "mein monat": "a4a8f9ae62473b1ba14d45eac88f707f8c1ae1d645eb17d20aa79209dab3200b",
+    "mein gestern": "3b836557e0e9714806caf5984b1a7b858366d00e24eabb9282ff09a5a5d836d9",
+    "mein lesen": "9c00db4361da487f8236c0a494897ff34a69fc8cac014ba46382f1ef32d86085",
+    "mein band": "56e08467b0464de4fe4b3f1296291330467e77f1226b3ee047ba2819fe78c1ce",
+    "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+    "team kalender": "1a1ebb7dd8896a651dd33909d18064afa7d53f07f55406e203810fdfd832555c",
+    "team lesen": "091fe184e56f822c45fa67a6125047c0cd6b87d7b4cf0f1a80f393ad40111062",
+    "editor heute": "15ec1c12527580093f720d0857af69d9a9eaf3f738973f3ee91548d9b71064ab",
+    "editor gestern": "ebd8bad77053d188f62fbc72cd05d88f92b2e6b37fc543851d70368d356ad973",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+  "Modul": {
+    "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
+    "mein kw": "3482eec2fd6258213e4658d6abc5b2ec4554e1ef4a90a73feff97af1c49d2408",
+    "mein monat": "a4a8f9ae62473b1ba14d45eac88f707f8c1ae1d645eb17d20aa79209dab3200b",
+    "mein gestern": "3b836557e0e9714806caf5984b1a7b858366d00e24eabb9282ff09a5a5d836d9",
+    "mein lesen": "9c00db4361da487f8236c0a494897ff34a69fc8cac014ba46382f1ef32d86085",
+    "mein band": "56e08467b0464de4fe4b3f1296291330467e77f1226b3ee047ba2819fe78c1ce",
+    "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+    "team kalender": "1a1ebb7dd8896a651dd33909d18064afa7d53f07f55406e203810fdfd832555c",
+    "team lesen": "091fe184e56f822c45fa67a6125047c0cd6b87d7b4cf0f1a80f393ad40111062",
+    "editor heute": "15ec1c12527580093f720d0857af69d9a9eaf3f738973f3ee91548d9b71064ab",
+    "editor gestern": "ebd8bad77053d188f62fbc72cd05d88f92b2e6b37fc543851d70368d356ad973",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+  "Modul, kompakt aus": {
+    "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
+    "mein kw": "3482eec2fd6258213e4658d6abc5b2ec4554e1ef4a90a73feff97af1c49d2408",
+    "mein monat": "a4a8f9ae62473b1ba14d45eac88f707f8c1ae1d645eb17d20aa79209dab3200b",
+    "mein gestern": "3b836557e0e9714806caf5984b1a7b858366d00e24eabb9282ff09a5a5d836d9",
+    "mein lesen": "9c00db4361da487f8236c0a494897ff34a69fc8cac014ba46382f1ef32d86085",
+    "mein band": "56e08467b0464de4fe4b3f1296291330467e77f1226b3ee047ba2819fe78c1ce",
+    "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+    "team kalender": "1a1ebb7dd8896a651dd33909d18064afa7d53f07f55406e203810fdfd832555c",
+    "team lesen": "091fe184e56f822c45fa67a6125047c0cd6b87d7b4cf0f1a80f393ad40111062",
+    "editor heute": "15ec1c12527580093f720d0857af69d9a9eaf3f738973f3ee91548d9b71064ab",
+    "editor gestern": "ebd8bad77053d188f62fbc72cd05d88f92b2e6b37fc543851d70368d356ad973",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+  "kompakt an ohne Modul": {
+    "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
+    "mein kw": "3482eec2fd6258213e4658d6abc5b2ec4554e1ef4a90a73feff97af1c49d2408",
+    "mein monat": "a4a8f9ae62473b1ba14d45eac88f707f8c1ae1d645eb17d20aa79209dab3200b",
+    "mein gestern": "3b836557e0e9714806caf5984b1a7b858366d00e24eabb9282ff09a5a5d836d9",
+    "mein lesen": "9c00db4361da487f8236c0a494897ff34a69fc8cac014ba46382f1ef32d86085",
+    "mein band": "56e08467b0464de4fe4b3f1296291330467e77f1226b3ee047ba2819fe78c1ce",
+    "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+    "team kalender": "1a1ebb7dd8896a651dd33909d18064afa7d53f07f55406e203810fdfd832555c",
+    "team lesen": "091fe184e56f822c45fa67a6125047c0cd6b87d7b4cf0f1a80f393ad40111062",
+    "editor heute": "15ec1c12527580093f720d0857af69d9a9eaf3f738973f3ee91548d9b71064ab",
+    "editor gestern": "ebd8bad77053d188f62fbc72cd05d88f92b2e6b37fc543851d70368d356ad973",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+  "Modul, kompakt autre valeur": {
+    "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
+    "mein kw": "3482eec2fd6258213e4658d6abc5b2ec4554e1ef4a90a73feff97af1c49d2408",
+    "mein monat": "a4a8f9ae62473b1ba14d45eac88f707f8c1ae1d645eb17d20aa79209dab3200b",
+    "mein gestern": "3b836557e0e9714806caf5984b1a7b858366d00e24eabb9282ff09a5a5d836d9",
+    "mein lesen": "9c00db4361da487f8236c0a494897ff34a69fc8cac014ba46382f1ef32d86085",
+    "mein band": "56e08467b0464de4fe4b3f1296291330467e77f1226b3ee047ba2819fe78c1ce",
+    "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
+    "team kalender": "1a1ebb7dd8896a651dd33909d18064afa7d53f07f55406e203810fdfd832555c",
+    "team lesen": "091fe184e56f822c45fa67a6125047c0cd6b87d7b4cf0f1a80f393ad40111062",
+    "editor heute": "15ec1c12527580093f720d0857af69d9a9eaf3f738973f3ee91548d9b71064ab",
+    "editor gestern": "ebd8bad77053d188f62fbc72cd05d88f92b2e6b37fc543851d70368d356ad973",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+  "saisie an": {
+    "mein tag": "ad7d824e174078103024c343ac965343abb2557704235079e8d493866799de36",
+    "mein kw": "13d55e9cb1c6e086db62c194f01d730d28f3b68a90ddfd0d2aa8b92b17a742f1",
+    "mein monat": "47d16c88661f51db048dcdb756101f15f12694d9ff06736af7492a9d5f56d06e",
+    "mein gestern": "89781155801417485f4f9abe645ff3eab399433c2f1617196bde486dba5a5b9e",
+    "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
+    "mein band": "7b4742c4d5fb3016f441c025a0460daca847f8ae9c36324d30ad382f592b777a",
+    "team cockpit": "b60851c848ec9379e2669a5f8aeff67b43cb309e4ad9ed1de9b4b33f504877de",
+    "team kalender": "75eb1654aa27fc2933df58c69379b2edf3925ff6bd3d13f57e0c500c6e4dc422",
+    "team lesen": "d58315638b7a34378c7015040464a5fba8d722ab8508ab1bfb6f80d592f94a8b",
+    "editor heute": "26675d1585f2895e61dafc4e058b136eada7f2d4012b2b3d36bd19c238e36519",
+    "editor gestern": "da174c105933dca9e923bff5792dba3786674a0f4d51b55c73aaa9e7188bf17c",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+  "saisie an, kompakt aus": {
+    "mein tag": "ad7d824e174078103024c343ac965343abb2557704235079e8d493866799de36",
+    "mein kw": "13d55e9cb1c6e086db62c194f01d730d28f3b68a90ddfd0d2aa8b92b17a742f1",
+    "mein monat": "47d16c88661f51db048dcdb756101f15f12694d9ff06736af7492a9d5f56d06e",
+    "mein gestern": "89781155801417485f4f9abe645ff3eab399433c2f1617196bde486dba5a5b9e",
+    "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
+    "mein band": "7b4742c4d5fb3016f441c025a0460daca847f8ae9c36324d30ad382f592b777a",
+    "team cockpit": "b60851c848ec9379e2669a5f8aeff67b43cb309e4ad9ed1de9b4b33f504877de",
+    "team kalender": "75eb1654aa27fc2933df58c69379b2edf3925ff6bd3d13f57e0c500c6e4dc422",
+    "team lesen": "d58315638b7a34378c7015040464a5fba8d722ab8508ab1bfb6f80d592f94a8b",
+    "editor heute": "26675d1585f2895e61dafc4e058b136eada7f2d4012b2b3d36bd19c238e36519",
+    "editor gestern": "da174c105933dca9e923bff5792dba3786674a0f4d51b55c73aaa9e7188bf17c",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+  "saisie + kompakt an ohne Modul": {
+    "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
+    "mein kw": "3482eec2fd6258213e4658d6abc5b2ec4554e1ef4a90a73feff97af1c49d2408",
+    "mein monat": "a4a8f9ae62473b1ba14d45eac88f707f8c1ae1d645eb17d20aa79209dab3200b",
+    "mein gestern": "3b836557e0e9714806caf5984b1a7b858366d00e24eabb9282ff09a5a5d836d9",
+    "mein lesen": "9c00db4361da487f8236c0a494897ff34a69fc8cac014ba46382f1ef32d86085",
+    "mein band": "56e08467b0464de4fe4b3f1296291330467e77f1226b3ee047ba2819fe78c1ce",
+    "team cockpit": "3995e957236ac1d67dc9c151a1665f9f3948565743d5964c4e4a238cc7a729ec",
+    "team kalender": "20fff15c4db5f33336c6b3292eba808939d5cba6911d79043d63e64e798b2add",
+    "team lesen": "6307816416649972cce6af4dc6d3e2f2a7b72038ea137bdc2a90e750684f9052",
+    "editor heute": "15ec1c12527580093f720d0857af69d9a9eaf3f738973f3ee91548d9b71064ab",
+    "editor gestern": "ebd8bad77053d188f62fbc72cd05d88f92b2e6b37fc543851d70368d356ad973",
+    "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
+  },
+};
+
+function rendern(fall) {
+  D.bandAn = false;
+  D.speicher = demoSpeicherErstellen({ heute: HEUTE });
+  D.speicher.hinweisAngabenSchreiben({ p_felder: { verantwortlich: "Beispiel GmbH, Musterweg 1, 00000 Musterstadt",
+    kontakt: "datenschutz@beispiel.invalid", auftragsverarbeiter: "Beispiel-KI-Anbieter; Vertrag nach Art. 28 DSGVO vom 01.11.2026",
+    rechtsgrundlagen: "Rechtsgrundlagen geprüft am 20.11.2026", freigabe: "Die Geschäftsführung", freigabe_am: "2026-11-24" }, p_version: 0 });
+  const h = renderToStaticMarkup(FAELLE[fall]());
+  D.bandAn = false;
+  return h;
+}
+
+describe("kompakt · clé tagesbericht:kompakt AUS = le rendu de la base 08e40a60a5, mêmes octets", () => {
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT); try { globalThis.localStorage?.clear?.(); } catch { /* sans stockage */ } });
+  afterEach(() => { vi.useRealTimers(); karte(undefined); });
+
+  it.each(Object.keys(KARTEN))("carte « %s » : chaque écran = l'empreinte de 08e40a60a5", (name) => {
+    karte(KARTEN[name]);
+    const ist = {};
+    for (const fall of Object.keys(FAELLE)) ist[fall] = sha(rendern(fall));
+    // N5 (k97p) : le mode d'enregistrement écrit les empreintes PUIS échoue — jamais un vert sans vérification
+    if (process.env.KOMPAKT_EMPREINTE_AUFNEHMEN) {
+      appendFileSync(process.env.KOMPAKT_EMPREINTE_AUFNEHMEN, JSON.stringify({ [name]: ist }) + "\n");
+      throw new Error("KOMPAKT_EMPREINTE_AUFNEHMEN posée : empreintes enregistrées, rien vérifié");
+    }
+    expect(ist).toEqual(EMPREINTE[name]);
+    for (const fall of Object.keys(FAELLE)) {
+      const h = rendern(fall);
+      expect(h.length, fall).toBeGreaterThan(400);
+      expect(h, fall).not.toContain("tagesbericht.tag-geplant");
+    }
+  });
+
+  it("sentinelle : kompakt « an » (avec le module) change l'éditeur du jour — la clé agit", () => {
+    karte({ [M]: "an", ...SAISIE, [K]: "an" });
+    const an = sha(rendern("editor heute"));
+    expect(an).not.toBe(EMPREINTE["saisie an"]["editor heute"]);
+    expect(rendern("editor heute")).toContain("tagesbericht.tag-geplant");
+  });
+});

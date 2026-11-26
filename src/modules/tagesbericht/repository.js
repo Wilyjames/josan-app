@@ -191,6 +191,9 @@ export function tagNutzlast(tag) {
       geplant: text(e && e.geplant),
       zielbezug: text(e && e.zielbezug),
     })),
+    // Kompakt (clé tagesbericht:kompakt) : le « Geplant » du jour, SEULEMENT s'il est dans le jour envoyé — absent, le
+    // corps d'hier au bit près (le serveur garde alors la valeur du jour telle quelle).
+    ...(Object.prototype.hasOwnProperty.call(t, "geplant") ? { geplant: text(t.geplant) } : {}),
   };
 }
 

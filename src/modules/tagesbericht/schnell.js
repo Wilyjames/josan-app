@@ -10,7 +10,8 @@
 //  · letzterGeplantTag(bericht, datum, themaIds, { tage = 14 }) → { datum, geplant:{[thema_id]: text} } | null
 //      le DERNIER jour d < datum (au plus `tage` jours avant) où une tâche d'AUJOURD'HUI (themaIds) a un Geplant
 //      non vide. Jamais l'Erledigt, le Zielbezug, le statut ni l'heure de ce jour ; une tâche absente aujourd'hui :
-//      rien.
+//      rien. Kompakt : un jour dont le Geplant DU JOUR (`t.geplant`, tagesbericht_tage.geplant) est non vide compte aussi,
+//      et le rend dans `tag` : { datum, geplant, tag } (sans Geplant du jour — clé AUS — : la forme d'hier).
 //  · punkteAus(text) → [{ text, zeile, liste }] : un Punkt = un élément de liste (`- `, `1. `, `[ ] `) ou, sans liste,
 //      le texte entier ; `[x] ` (déjà coché) ignoré. Avec une liste, un paragraphe hors liste est un Punkt à lui seul.
 //      `zeile` = ce qui s'ajoute au champ (« - » + texte pour un élément de liste, le texte sinon).
@@ -51,6 +52,8 @@ export function letzterGeplantTag(bericht, datum, themaIds, { tage = 14 } = {}) 
       if (!e || !ids.has(e.thema_id) || istLeer(s(e.geplant))) continue;
       geplant[e.thema_id] = s(e.geplant);
     }
+    const tag = istLeer(s(t.geplant)) ? "" : s(t.geplant);   // Kompakt : le Geplant du jour
+    if (tag) return { datum: t.datum, geplant, tag };
     if (Object.keys(geplant).length) return { datum: t.datum, geplant };
   }
   return null;

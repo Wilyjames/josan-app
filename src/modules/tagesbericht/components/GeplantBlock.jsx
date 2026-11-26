@@ -12,12 +12,17 @@
 //     erledigt übernehmen? » (n = 1 : « 1 geplanten Punkt … ») ;
 //     Übernehmen = « Erledigt » pour chaque Punkt visible ; Abbrechen = rien. Ni statut ni heure ne bougent.
 //  JAMAIS l'Erledigt du dernier rapport, ni son Zielbezug, ni son statut, ni son heure. Texte nu, jamais de HTML.
+//  Kompakt (clé tagesbericht:kompakt) : le Geplant DU JOUR du dernier rapport (letzterGeplantTag → `tag`) donne aussi ses
+//  Punkts, sans tâche : « Erledigt bei … » (la tâche d'aujourd'hui choisie, JosanWahl) → son Erledigt ; « Noch offen » →
+//  onUebernehmen(null, "geplant", zeile), le Geplant du jour ; « Entfällt ». « Alles wie geplant » ne prend que les Punkts
+//  d'une tâche. Sans Geplant du jour (clé AUS : il n'existe pas) : le bloc d'hier.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { reinText } from "../textFormat.js";
 import { letzterGeplantTag, punkteAus, schonDrin, kurzDatum } from "../schnell.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 
 export default function GeplantBlock({ bericht, datum, bloecke, entwurf, idPraefix = "geplant", onUebernehmen }) {
   const [entfallen, setEntfallen] = useState(() => new Set());
@@ -38,7 +43,17 @@ export default function GeplantBlock({ bericht, datum, bloecke, entwurf, idPraef
       sichtbar.push({ ...p, key, themaId: t.id, titel: t.titel });
     });
   }
-  if (!sichtbar.length) return null;
+  // Kompakt : les Punkts du Geplant du jour (sans tâche) — absents si le dernier rapport n'en a pas
+  const tagPunkte = [];
+  if (letzter.tag) {
+    const heuteTag = entwurf && typeof entwurf.geplant === "string" ? entwurf.geplant : "";
+    punkteAus(letzter.tag).forEach((p, i) => {
+      const key = "tag|" + i + "|" + p.text;
+      if (entfallen.has(key) || schonDrin(heuteTag, p) || Object.values(eintraege).some((e) => e && schonDrin(e.erledigt, p))) return;
+      tagPunkte.push({ ...p, key, themaId: null, titel: "" });
+    });
+  }
+  if (!sichtbar.length && !tagPunkte.length) return null;
 
   const kopfId = idPraefix + "-geplant";
   const nehmen = (p, feld) => { if (typeof onUebernehmen === "function") onUebernehmen(p.themaId, feld, p.zeile); };
@@ -58,7 +73,7 @@ export default function GeplantBlock({ bericht, datum, bloecke, entwurf, idPraef
     <section className="tb-geplant-block" aria-labelledby={kopfId} data-anker="tagesbericht.geplant">
       <header className="tb-geplant-kopf">
         <h3 id={kopfId}>{tt("Seit deinem letzten Bericht")} ({kurzDatum(letzter.datum)})</h3>
-        <button type="button" className="tb-knopf" onClick={alles}>{tt("Alles wie geplant")}</button>
+        {sichtbar.length ? <button type="button" className="tb-knopf" onClick={alles}>{tt("Alles wie geplant")}</button> : null}
       </header>
       <ul>
         {sichtbar.map((p, i) => {
@@ -70,6 +85,23 @@ export default function GeplantBlock({ bericht, datum, bloecke, entwurf, idPraef
               </p>
               <div className="tb-geplant-aktion" role="group" aria-labelledby={textId}>
                 <button type="button" className="tb-knopf" onClick={() => nehmen(p, "erledigt")}>{tt("Erledigt")}</button>
+                <button type="button" className="tb-knopf" onClick={() => nehmen(p, "geplant")}>{tt("Noch offen")}</button>
+                <button type="button" className="tb-knopf" onClick={() => setEntfallen((alt) => new Set([...alt, p.key]))}>{tt("Entfällt")}</button>
+              </div>
+            </li>
+          );
+        })}
+        {tagPunkte.map((p, i) => {
+          const textId = kopfId + "-tag-" + i;
+          return (
+            <li key={p.key} className="tb-geplant-punkt" data-anker="tagesbericht.geplant.tag">
+              <p className="tb-geplant-text" id={textId}>{tt("Geplant:")}{" "}{reinText(p.text)}</p>
+              <div className="tb-geplant-aktion" role="group" aria-labelledby={textId}>
+                <JosanWahl id={textId + "-bei"} value="" aria-label={tt("Erledigt bei …")}
+                  onChange={(e) => { const v = e.target.value; if (v) nehmen({ ...p, themaId: v }, "erledigt"); }}>
+                  <option value="">{tt("Erledigt bei …")}</option>
+                  {themen.map((t) => <option key={t.id} value={t.id}>{t.titel}</option>)}
+                </JosanWahl>
                 <button type="button" className="tb-knopf" onClick={() => nehmen(p, "geplant")}>{tt("Noch offen")}</button>
                 <button type="button" className="tb-knopf" onClick={() => setEntfallen((alt) => new Set([...alt, p.key]))}>{tt("Entfällt")}</button>
               </div>
