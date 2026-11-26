@@ -416,6 +416,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [schmal, setSchmal] = useState(() => schnell && schmalJetzt());
   const [offenThemen, setOffenThemen] = useState(() => new Set());
   const [fokusThema, setFokusThema] = useState(null);
+  // M8 design3, 2e passe (audit n° 8) : au bureau, la première tâche reste ouverte tant qu'on ne la replie pas
+  const [ersteZu, setErsteZu] = useState(false);
   const [gespeichertUm, setGespeichertUm] = useState(() => uhrzeit(serverTag && serverTag.geaendert_am));
   const [naechster, setNaechster] = useState(null);
   // F2 : le Vorschlag, pour SON jour de J−7 à aujourd'hui seulement ; la marque « aus Vorschlag » (posée à l'instant,
@@ -603,7 +605,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     setStand(neu.dirty ? "ungespeichert" : "gespeichert");
     setFehler(null);
     setNachgetragen(!!(serverTag && serverTag.nachgetragen));
-    setOffenThemen(new Set()); setFokusThema(null); setNaechster(null); z.fertig = false;
+    setOffenThemen(new Set()); setErsteZu(false); setFokusThema(null); setNaechster(null); z.fertig = false;
     setGespeichertUm(uhrzeit(serverTag && serverTag.geaendert_am));
     if (neu.dirty && z.planen) z.planen();
   }, [datum, serverVersion]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -902,10 +904,19 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const zuletzt = schnell ? sicher(() => zuletztStatus(bericht, datum), "") : "";
   const themaStand = schnell ? themenStand(entwurf, imVoraus ? [] : themaIds) : { x: 0, n: 0 };
   // F1 · règle 5 : repliée au téléphone, sauf la tâche qui a le focus, une erreur 22023 ou une saisie proposée
-  const zuFuer = (themaId) => schnell && schmal && !imVoraus && !offenThemen.has(themaId) && fokusThema !== themaId
+  // M8 design3, 2e passe (audit n° 8) : sous l'en-tête du jour de la clé design (sa saisie, vue Tag), les Aufgaben se
+  //  replient AUSSI au bureau — même repli que F1 (aperçu « {titre} · {Erledigt …} », un clic déplie), la première
+  //  ouverte d'office. Aucune donnée ne change : c'est un état d'écran. Clé AUS ou lecture : le rendu d'hier.
+  const klappBuero = !!(fach && fach.navi) && !nurLesen && !imVoraus;
+  const klappbar = (schnell && schmal && !imVoraus) || klappBuero;
+  const zuFuer = (themaId) => klappbar && !offenThemen.has(themaId) && fokusThema !== themaId
+    && !(klappBuero && !(schnell && schmal) && themaId === themaIds[0] && !ersteZu)
     && !(fehler && typeof fehler.ziel === "string" && fehler.ziel.startsWith(themaId + ":")) && !restFuer(themaId);
   const irgendZu = schnell && schmal && !imVoraus && themaIds.some((id) => zuFuer(id));
-  const zuSetzen = (themaId, zu) => setOffenThemen((alt) => { const n = new Set(alt); if (zu) n.delete(themaId); else n.add(themaId); return n; });
+  const zuSetzen = (themaId, zu) => {
+    if (themaId === themaIds[0]) setErsteZu(!!zu);
+    setOffenThemen((alt) => { const n = new Set(alt); if (zu) n.delete(themaId); else n.add(themaId); return n; });
+  };
   const fokusSetzen = (themaId, dedans) => {
     if (dedans) { setFokusThema(themaId); setOffenThemen((alt) => (alt.has(themaId) ? alt : new Set([...alt, themaId]))); }
     else setFokusThema((alt) => (alt === themaId ? null : alt));
@@ -1122,7 +1133,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
                   {...(schnell || designKonflikt ? { zweiSpalten: true } : {})}
                   {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
-                  {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
+                  {...((schnell && schmal) || klappBuero ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
                   {...(kompaktKarte ? { felder: felderFuer(t.id) } : {})}
                   {...(fristenAn ? { frist: <FristMarke themaId={t.id} heute={heute} /> } : {})}
                   zusatz={zusatzVereint(

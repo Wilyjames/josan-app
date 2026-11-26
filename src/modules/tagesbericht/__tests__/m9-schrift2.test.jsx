@@ -54,7 +54,10 @@ function rendern(el) { D.speicher = demoSpeicherErstellen({ heute: HEUTE }); D.w
 const mein = () => rendern(<MeinTagesbericht heute={HEUTE} ansicht="tag" />);
 const lesen = () => rendern(<TagesberichteTeam heute={HEUTE} start="lesen" />);
 const zahl = (h, re) => (h.match(re) || []).length;
-const KASTEN = /<article class="tb-thema/g;
+// M8 design3, 2e passe (audit n° 8) : sous la clé design, les Aufgaben se replient au bureau (la 1re ouverte) — une tâche
+// repliée n'a pas de Kasten ; on compte les Kästen OUVERTS, et une repliée ne porte aucune paire.
+const KASTEN = /<article class="tb-thema"[ >]/g;
+const ZU = /<article class="tb-thema tb-thema--zu"/g;
 const PAAR = /class="tb-schriftwahl tb-schriftwahl--kompakt"/g;
 /** Les morceaux « rangée » : la barre (role=toolbar) PUIS la paire, dans la même rangée. */
 const zeilen = (h) => h.split('<div class="tb-werkzeug-zeile">').slice(1);
@@ -67,7 +70,8 @@ describe("M9 schrift2 · « Schrift » et « Größe » dans chaque Kasten", () 
     karte(AN);
     const h = mein();
     const kaesten = zahl(h, KASTEN);
-    expect(kaesten).toBeGreaterThanOrEqual(2);
+    expect(kaesten).toBeGreaterThanOrEqual(1);
+    expect(zahl(h, ZU)).toBeGreaterThanOrEqual(1);
     expect(zahl(h, PAAR)).toBe(kaesten);
     expect(zahl(h, /class="tb-werkzeug-zeile"/g)).toBe(kaesten);
     expect(h).not.toMatch(/class="tb-schriftwahl" role="group"/);
@@ -92,9 +96,11 @@ describe("M9 schrift2 · « Schrift » et « Größe » dans chaque Kasten", () 
     mein();
     const schrift = D.wahlen.filter((w) => w["data-wahl"] === "schrift");
     const groesse = D.wahlen.filter((w) => w["data-wahl"] === "groesse");
-    expect(schrift.length).toBeGreaterThanOrEqual(2);
-    schrift[1].onChange({ target: { value: "georgia" } });
-    groesse[1].onChange({ target: { value: "gross" } });
+    // design3 2e passe : un seul Kasten ouvert au rendu serveur (les autres repliés) ; le cas « 2e Kasten » se rejoue
+    // dans Chromium (design3-browser ⑰ : on déplie la 2e tâche et on choisit dans SA paire)
+    expect(schrift.length).toBeGreaterThanOrEqual(1);
+    schrift.at(-1).onChange({ target: { value: "georgia" } });
+    groesse.at(-1).onChange({ target: { value: "gross" } });
     const h = mein();
     const werte = D.wahlen.filter((w) => w["data-wahl"] === "schrift").map((w) => w.value);
     expect(new Set(werte)).toEqual(new Set(["georgia"]));

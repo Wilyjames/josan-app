@@ -89,8 +89,8 @@ describe("design3 · la couche montée (retour de la gérante : « trop serré, 
   });
   it(".tb-d3-raster : 12 colonnes, gap 24, 1200 px au plus, centrée ; tableaux : colonnes fixes, 100 %, même marge, nombres à droite", () => {
     expect(TAGESBERICHT_CSS).toMatch(/\.tb-modul\[data-design\] \.tb-d3-raster\{display:grid;grid-template-columns:repeat\(12,minmax\(0,1fr\)\);gap:var\(--tbd-grille-gap\);[^}]*max-width:var\(--tbd-breite\);margin-inline:auto/);
-    expect(TAGESBERICHT_CSS).toMatch(/table:not\(\[role=grid\]\)\{table-layout:fixed;width:100%/);
-    expect(TAGESBERICHT_CSS).toMatch(/table:not\(\[role=grid\]\) :is\(th,td\)\{height:var\(--tbd-zeile\);padding:0 var\(--tbd-zelle-x\);[^}]*background:transparent/);
+    expect(TAGESBERICHT_CSS).toMatch(/:where\(table:not\(\[role=grid\]\):not\(\.tb-matrix>table\)\)\{table-layout:fixed;width:100%/);
+    expect(TAGESBERICHT_CSS).toMatch(/:where\(table:not\(\[role=grid\]\):not\(\.tb-matrix>table\)\) :where\(th,td\)\{height:var\(--tbd-zeile\);padding:0 var\(--tbd-zelle-x\);[^}]*background:transparent/);
     expect(TAGESBERICHT_CSS).toMatch(/:is\(\[data-zahl\],\.tb-zahl,\.tb-num\)\{text-align:end;font-variant-numeric:tabular-nums\}/);
   });
 });

@@ -402,3 +402,47 @@ describe("design3 · la couche montée — Mein", () => {
     expect(Math.abs(m.kontext - m.soll)).toBeLessThanOrEqual(1);
   }, 180000);
 });
+
+// ── ⑰ audit n° 8 : au bureau, les Aufgaben se replient (la 1re ouverte) — titre, aperçu, « Aufklappen » ; un clic déplie.
+//    Et le réglage Schrift reste UNIQUE : choisi dans la paire de la 2e tâche dépliée, il vaut pour la 1re et le module.
+const klappen = async () => {
+  const warte = (ms) => new Promise((x) => setTimeout(x, ms));
+  const artikel = () => [...document.querySelectorAll(".tb-funktion .tb-thema")];
+  const r = { vorher: artikel().map((a) => a.classList.contains("tb-thema--zu")) };
+  const zu = artikel().find((a) => a.classList.contains("tb-thema--zu"));
+  r.auf = zu ? zu.querySelector(".tb-thema-auf")?.textContent : null;
+  r.aufH = zu ? Math.round(zu.querySelector(".tb-thema-umschalter").getBoundingClientRect().height) : 0;
+  const id = zu && zu.getAttribute("aria-labelledby");
+  zu.querySelector(".tb-thema-umschalter").click();
+  await warte(400);
+  const offen = document.querySelector(`.tb-thema[aria-labelledby="${id}"]`);
+  r.offenZu = offen.classList.contains("tb-thema--zu");
+  r.felder = offen.querySelectorAll("textarea").length;
+  const knopf = offen.querySelector(".jw-knopf[data-wahl=schrift]");
+  r.paar = !!knopf;
+  if (knopf) {
+    knopf.click(); await warte(300);
+    const opt = [...document.querySelectorAll("[role=option]")].find((o) => o.getAttribute("aria-selected") !== "true");
+    r.wahl = opt ? opt.textContent.trim() : null;
+    if (opt) { opt.click(); await warte(400); }
+    r.alle = [...document.querySelectorAll(".jw-knopf[data-wahl=schrift]")].map((b) => b.textContent.trim());
+    r.modul = document.querySelector(".tb-modul").getAttribute("data-schrift");
+  }
+  return r;
+};
+describe("design3 · 2e passe — Aufgaben repliables au bureau (audit n° 8)", () => {
+  it("⑰ 1440 px : la 1re ouverte, les autres repliées avec « Aufklappen » ; un clic déplie ; Schrift choisi dans la 2e vaut partout", async () => {
+    const m = await szene("k=" + KONTEXT.join(","), 1440, klappen, "section.tb-tag");
+    expect(m.vorher[0]).toBe(false);
+    expect(m.vorher.slice(1).some(Boolean)).toBe(true);
+    expect(m.auf).toBe("Aufklappen");
+    expect(m.aufH).toBeGreaterThanOrEqual(44);
+    expect(m.offenZu).toBe(false);
+    expect(m.felder).toBeGreaterThan(0);
+    expect(m.paar).toBe(true);
+    expect(m.wahl).toBeTruthy();
+    expect(new Set(m.alle).size).toBe(1);
+    expect(m.alle[0]).toContain(m.wahl);
+    expect(m.modul).toBeTruthy();
+  }, 180000);
+});

@@ -158,14 +158,14 @@ const EMPREINTE = {
   // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet ; Art. 13 v4 (20261126240000) : remesurées de même (texte v4, « Fassung x.4 ») ; le texte v3 et la Fassung 3 remis redonnent celles de la v3.
   // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   // M9 schrift2 (26.11, demande de la GF) : cette carte allume tagesbericht:design ; « Schrift » et « Größe » quittent le dessus du jour pour la barre d'outils de chaque Kasten — écrans remesurés, la tête d'avant rendue par ce banc redonne celles d'avant.
-  // M8 design3, 2e passe (clé design) : l'en-tête du jour (n° 2) et la colonne de droite de la KW (n° 4) changent à dessein ; « mein tag », « mein band » et « mein kw » REMESURÉES par ce banc.
+  // M8 design3, 2e passe (clé design) : l'en-tête du jour (n° 2), la colonne de droite de la KW (n° 4) et les Aufgaben repliées au bureau (audit n° 8) changent à dessein ; « mein tag », « mein gestern », « mein band » et « mein kw » REMESURÉES par ce banc.
   "saisie an": {
-    "mein tag": "6cd93b4367200358008665c6b433bbb8b967570f292fe41d504c6978d8bd4e63",
+    "mein tag": "b6fd0a281808df5d8b5286a831bf75b2f283ae4657818ebd56aeea7ed21a8241",
     "mein kw": "d7bee5371ea5e3f32c59d873f64ef63f62900b2db7fe175b86f4326e6a2ac42e",
     "mein monat": "d129ca512fe569138d65a57d1d0f80ef20a01ecee6f87385027aff916a7c7905",
-    "mein gestern": "b4949109105ba52614bcc10c33ea1bfd3094913fd6c7357f4dfcd9d8ef72c6d8",
+    "mein gestern": "5519c42b981239d01a51adb96661ce9908ac3cc62cfb1e91f89cc984e366bf55",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "a1cebe8c2d117f5b44de3df90489785ec98390c7e8918f724b00e1bee3d0bf59",
+    "mein band": "90665359000fcb9ad8d9f4fde8f48dbefb292f36e1c2067baf34c280e7606f58",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
@@ -181,14 +181,14 @@ const EMPREINTE = {
   // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet ; Art. 13 v4 (20261126240000) : remesurées de même (texte v4, « Fassung x.4 ») ; le texte v3 et la Fassung 3 remis redonnent celles de la v3.
   // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   // M9 schrift2 (26.11, demande de la GF) : cette carte allume tagesbericht:design ; « Schrift » et « Größe » quittent le dessus du jour pour la barre d'outils de chaque Kasten — écrans remesurés, la tête d'avant rendue par ce banc redonne celles d'avant.
-  // M8 design3, 2e passe (clé design) : l'en-tête du jour (n° 2) et la colonne de droite de la KW (n° 4) changent à dessein ; « mein tag », « mein band » et « mein kw » REMESURÉES par ce banc.
+  // M8 design3, 2e passe (clé design) : l'en-tête du jour (n° 2), la colonne de droite de la KW (n° 4) et les Aufgaben repliées au bureau (audit n° 8) changent à dessein ; « mein tag », « mein gestern », « mein band » et « mein kw » REMESURÉES par ce banc.
   "saisie an, kompakt aus": {
-    "mein tag": "6cd93b4367200358008665c6b433bbb8b967570f292fe41d504c6978d8bd4e63",
+    "mein tag": "b6fd0a281808df5d8b5286a831bf75b2f283ae4657818ebd56aeea7ed21a8241",
     "mein kw": "d7bee5371ea5e3f32c59d873f64ef63f62900b2db7fe175b86f4326e6a2ac42e",
     "mein monat": "d129ca512fe569138d65a57d1d0f80ef20a01ecee6f87385027aff916a7c7905",
-    "mein gestern": "b4949109105ba52614bcc10c33ea1bfd3094913fd6c7357f4dfcd9d8ef72c6d8",
+    "mein gestern": "5519c42b981239d01a51adb96661ce9908ac3cc62cfb1e91f89cc984e366bf55",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "a1cebe8c2d117f5b44de3df90489785ec98390c7e8918f724b00e1bee3d0bf59",
+    "mein band": "90665359000fcb9ad8d9f4fde8f48dbefb292f36e1c2067baf34c280e7606f58",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",

@@ -1092,6 +1092,11 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    la place) ; au téléphone, une grille 2 × 2 juste, « Mehr … » sur toute la largeur. */
 .tb-modul[data-design] .tb-tag-kopf[data-d3] .tb-status-puecke{flex-wrap:nowrap}
 @media(max-width:639.98px){.tb-modul[data-design] .tb-tag-kopf[data-d3] .tb-status-puecke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}}
+/* 2e passe (audit n° 8) : la tâche repliée au bureau, comme la planche Main — le titre, l'aperçu en gris (jamais coupé), « Aufklappen » en bouton fantôme or à droite ; une ligne de 56 px, un filet doux au-dessus. */
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px var(--tbd-s4);min-height:var(--tbd-zeile);padding:var(--tbd-s2) 0;text-align:start;font-size:var(--tbd-t-md);font-weight:650;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter>.tb-thema-vorschau{grid-column:1;font-weight:400;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter>.tb-thema-auf{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--tbd-s3);border-radius:var(--tbd-r);color:var(--tbd-or-tief);font-family:var(--tbd-font);font-size:var(--tbd-t-sm);font-weight:650}
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter:hover>.tb-thema-auf{background:var(--tbd-or-blass)}
 .tb-modul[data-design] .tb-status-puecke>button[aria-checked=true]{border-color:var(--tbd-or);background:var(--tbd-or-blass);color:var(--tbd-ink);font-weight:650}
 /* Barre basse collante (la seule permise) : carte claire, ombre portée vers le haut, pas de cadre lourd. */
 .tb-modul[data-design] .tb-schnell-leiste{padding:var(--tbd-s2) var(--tbd-s2) var(--tbd-s2) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:color-mix(in srgb,var(--tbd-card) 96%,transparent);box-shadow:0 -1px 0 var(--tbd-line-weich),0 8px 28px color-mix(in srgb,var(--tinte) 12%,transparent)}
@@ -1207,12 +1212,14 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-d3-raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--tbd-grille-gap);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;min-width:0}
 .tb-modul[data-design] .tb-d3-raster>*{grid-column:1/-1;min-width:0}
 /* Base des tableaux (hors grilles de calendrier, role=grid) : colonnes fixes, toute la largeur, la même marge dans
-   l'en-tête et les cellules, les nombres à droite et tabulaires, des filets très légers, aucun aplat. */
-.tb-modul[data-design] table:not([role=grid]){table-layout:fixed;width:100%;border-collapse:collapse;border-spacing:0;background:transparent;font-variant-numeric:tabular-nums}
-.tb-modul[data-design] table:not([role=grid]) :is(th,td){height:var(--tbd-zeile);padding:0 var(--tbd-zelle-x);border:0;border-bottom:1px solid var(--tbd-line-weich);background:transparent;text-align:start;vertical-align:middle}
-.tb-modul[data-design] table:not([role=grid]) th{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
-.tb-modul[data-design] table:not([role=grid]) tr:last-child>td{border-bottom:0}
-.tb-modul[data-design] table:not([role=grid]) :is(th,td):is([data-zahl],.tb-zahl,.tb-num){text-align:end;font-variant-numeric:tabular-nums}
+   l'en-tête et les cellules, les nombres à droite et tabulaires, des filets très légers, aucun aplat. Spécificité basse
+   (:where) : c'est un socle, chaque vue l'affine ; la MonatsMatrix (.tb-matrix>table), grille de chiffres à
+   colonnes serrées, en est exclue : son banc R2 mesure ses en-têtes et ses chiffres au pixel). */
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)){table-layout:fixed;width:100%;border-collapse:collapse;border-spacing:0;background:transparent;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(th,td){height:var(--tbd-zeile);padding:0 var(--tbd-zelle-x);border:0;border-bottom:1px solid var(--tbd-line-weich);background:transparent;vertical-align:middle}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(th){font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(tr:last-child>td){border-bottom:0}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(th,td):is([data-zahl],.tb-zahl,.tb-num){text-align:end;font-variant-numeric:tabular-nums}
 /* — §A · composants de base. Carte : blanche, filet doux, ombre très douce, rayon 16, padding constant (24 / 16). — */
 .tb-modul[data-design] :is(.tb-d3-karte,.tb-kachel,.tb-miniwoche){padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 /* En-tête de section : titre 18 px 650, tracking négatif, de l'air au-dessus, pas de filet ; la méta à droite en muted. */
