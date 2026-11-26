@@ -963,7 +963,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     <ZeitWahl id={basis + "-bis"} label={tt("Bis")} wert={entwurf.bis} nurLesen={nurLesen}
       beschrieben={zeitHinweis ? zeitHinweisId : ""} fehler={zeitFehler}
       onChange={(v) => aendern((alt) => ({ ...alt, bis: v }), "zeit")} />
-    <span className="tb-tag-stunden">{stunden == null ? "—" : sicher(() => stundenText(stunden), String(stunden))}</span>
+    <span className="tb-tag-stunden" data-leer={stunden == null ? "ja" : undefined}>{stunden == null ? "—" : sicher(() => stundenText(stunden), String(stunden))}</span>
     {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
     {rest && rest.zeit ? (
       <EingabeRest ziel="zeit" wert={(rest.zeit.von || "—") + "–" + (rest.zeit.bis || "—")} onRest={(n) => restNehmen("zeit", n)}

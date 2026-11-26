@@ -226,3 +226,48 @@ describe("design3 · n° 3 et audit 1.4 — l'en-tête du jour, kompakt", () => 
     expect(aus.zielbezug).toBe(0);
   }, 180000);
 });
+
+// ── 2e passe (retour de la gérante sur les captures). ⑫ Status sur une ligne (4 puces, « Mehr … » à côté) dès que la
+//    carte le permet, une grille 2 × 2 juste au téléphone ; la case Std. neutre (ni or pâle ni or), « — » en muted si vide.
+const statusZeile = () => {
+  const k = document.querySelector(".tb-tag-kopf[data-d3]");
+  const puecke = k ? [...k.querySelectorAll(".tb-status-puecke>button")] : [];
+  const mehr = k && k.querySelector(".tb-tag-status>.jw");
+  const std = k && k.querySelector(".tb-d3-zeit-felder>.tb-tag-stunden");
+  const probe = document.createElement("div"); document.querySelector(".tb-modul").appendChild(probe);
+  const farbe = (v) => { probe.style.background = v; return getComputedStyle(probe).backgroundColor; };
+  const r = {
+    n: puecke.length, tops: puecke.map((b) => Math.round(b.getBoundingClientRect().top)),
+    mehrTop: mehr ? Math.round(mehr.getBoundingClientRect().top) : null,
+    stdLeer: std && std.getAttribute("data-leer"), stdText: std && std.textContent,
+    stdBg: std && getComputedStyle(std).backgroundColor, stdFarbe: std && getComputedStyle(std).color,
+    blass: farbe("var(--tbd-or-blass)"), or: farbe("var(--tbd-or)"),
+    muted: (() => { probe.style.color = "var(--tbd-muted)"; return getComputedStyle(probe).color; })(),
+    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+  probe.remove();
+  return r;
+};
+describe("design3 · 2e passe — l'en-tête du jour", () => {
+  for (const breite of [1440, 1024]) {
+    it(`⑫ ${breite} px : les quatre puces de Status sur UNE ligne, « Mehr … » à côté ; Std. neutre, « — » muted`, async () => {
+      const m = await szene("k=" + KONTEXT.join(","), breite, statusZeile, "section.tb-tag");
+      expect(m.n).toBe(4);
+      expect(new Set(m.tops).size).toBe(1);
+      expect(Math.abs(m.mehrTop - m.tops[0])).toBeLessThanOrEqual(2);
+      expect(m.stdLeer).toBe("ja");
+      expect(m.stdText).toBe("—");
+      expect(m.stdBg).not.toBe(m.blass);
+      expect(m.stdBg).not.toBe(m.or);
+      expect(m.stdFarbe).toBe(m.muted);
+      expect(m.scroll).toBe(0);
+    }, 180000);
+  }
+  it("⑫ 390 px : une grille 2 × 2 juste (deux lignes de deux), rien ne déborde", async () => {
+    const m = await szene("k=" + KONTEXT.join(","), 390, statusZeile, "section.tb-tag");
+    const zeilen = [...new Set(m.tops)];
+    expect(zeilen).toHaveLength(2);
+    expect(m.tops.filter((t) => t === zeilen[0])).toHaveLength(2);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+});

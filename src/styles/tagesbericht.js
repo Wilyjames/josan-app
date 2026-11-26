@@ -1088,6 +1088,10 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-status-puecke>button{min-height:var(--tap);padding:0 var(--tbd-s4);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--tbd-t-sm);font-weight:550;transition:background-color var(--tbd-tr),border-color var(--tbd-tr)}
 .tb-modul[data-design] .tb-status-puecke>button:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line))}
 .tb-modul[data-design] .tb-entwuerfe,.tb-modul[data-design] .tb-konflikt-zwei{border-inline-start-width:1px;border-inline-start-color:color-mix(in oklab,var(--st-warn) 35%,var(--flaeche))}
+/* 2e passe : dans l'en-tête du jour, les quatre puces tiennent sur une ligne (« Mehr … » à côté, ou dessous s'il manque
+   la place) ; au téléphone, une grille 2 × 2 juste, « Mehr … » sur toute la largeur. */
+.tb-modul[data-design] .tb-tag-kopf[data-d3] .tb-status-puecke{flex-wrap:nowrap}
+@media(max-width:639.98px){.tb-modul[data-design] .tb-tag-kopf[data-d3] .tb-status-puecke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}}
 .tb-modul[data-design] .tb-status-puecke>button[aria-checked=true]{border-color:var(--tbd-or);background:var(--tbd-or-blass);color:var(--tbd-ink);font-weight:650}
 /* Barre basse collante (la seule permise) : carte claire, ombre portée vers le haut, pas de cadre lourd. */
 .tb-modul[data-design] .tb-schnell-leiste{padding:var(--tbd-s2) var(--tbd-s2) var(--tbd-s2) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:color-mix(in srgb,var(--tbd-card) 96%,transparent);box-shadow:0 -1px 0 var(--tbd-line-weich),0 8px 28px color-mix(in srgb,var(--tinte) 12%,transparent)}
@@ -1240,9 +1244,10 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* — design3 · §B · MEIN · LA SAISIE DU JOUR (planche Main). Tout est calme : une carte par bloc, de l'air, des filets
    doux, l'or réservé à l'action et à l'actif. — */
 .tb-modul[data-design] .tb-tag{gap:var(--tbd-karten)}
-/* n° 3 · l'en-tête du jour : la grande date entre ‹ ›, « Gespeichert » à droite ; Status | Arbeitszeit en deux colonnes */
+/* n° 3 · l'en-tête du jour : la grande date entre ‹ ›, « Gespeichert » à droite ; puis Status sur toute la largeur, sur une
+   ligne (2e passe : plus de puces repliées en trois lignes), puis Arbeitszeit sous un filet doux */
 .tb-modul[data-design]:has(.tb-tag-kopf[data-d3])>nav.tb-navi{display:none}
-.tb-modul[data-design] .tb-tag-kopf[data-d3]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:var(--tbd-s5) var(--tbd-s6);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s5) var(--tbd-s6);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>*{min-width:0}
 .tb-modul[data-design] .tb-d3-datum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s3);min-width:0}
 .tb-modul[data-design] .tb-d3-datum-text{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -1252,21 +1257,30 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-d3-datum>.tb-navi-pfeil:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));background:var(--tbd-or-blass)}
 .tb-modul[data-design] .tb-d3-gespeichert{margin-inline-start:auto;padding:var(--tbd-s1) var(--tbd-s3);font-size:var(--tbd-t-sm)}
 .tb-modul[data-design] .tb-d3-gespeichert:not([data-ton]){background:transparent;color:var(--tbd-muted)}
-.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status{flex-direction:column;align-items:flex-start;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>:not([role=radiogroup],.jw){flex-basis:100%}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.tb-feld-label{margin-bottom:var(--tbd-s1)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-d3-zeit{padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.tb-feld-label,.tb-modul[data-design] .tb-d3-zeit>.tb-d3-ueber{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-d3-zeit{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
 .tb-modul[data-design] .tb-d3-zeit-felder{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--tbd-s3);min-width:0}
 .tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-zeit{flex:1 1 7.5rem;flex-direction:column;align-items:stretch;gap:var(--tbd-label);min-width:0}
 .tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-zeit>.tb-feld-label{font-size:var(--tbd-t-sm);font-weight:500;color:var(--tbd-body)}
 .tb-modul[data-design] .tb-d3-zeit-felder .tb-feld-text{flex:none;width:100%;height:var(--tap);min-height:var(--tap);padding:0 var(--tbd-s4);font-size:var(--tbd-t-lg);font-weight:500}
-.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden{flex:0 0 auto;min-height:var(--tap);padding:0 var(--tbd-s4);border-radius:var(--tbd-r);background:var(--tbd-or-blass);color:var(--tbd-or-tief);font-size:var(--tbd-t-lg);font-weight:700}
+/* la case Std. : neutre (2e passe), la somme à l'encre ; vide, un « — » en muted */
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden{flex:0 0 auto;justify-content:center;min-width:5.5rem;min-height:var(--tap);padding:0 var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-line-weich) 45%,var(--tbd-card));color:var(--tbd-ink);font-size:var(--tbd-t-lg);font-weight:650;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden[data-leer]{color:var(--tbd-muted);font-weight:500}
 .tb-modul[data-design] .tb-d3-zeit>:is(.tb-hinweis,button){align-self:flex-start}
 .tb-modul[data-design] .tb-d3-lohn{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
-@media(max-width:760px){.tb-modul[data-design] .tb-tag-kopf[data-d3]{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .tb-modul[data-design] .tb-d3-datum .tb-kopf-titel{font-size:var(--tbd-t-xl)}
   .tb-modul[data-design] .tb-d3-datum-text{flex:1 1 0}
   .tb-modul[data-design] .tb-d3-gespeichert{flex-basis:100%;margin-inline-start:0;width:fit-content}
+  .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.jw{flex-basis:100%}
+  .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.jw>.jw-knopf{width:100%}
+  .tb-modul[data-design] .tb-d3-zeit-felder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+  .tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden{min-width:4.5rem}
+  .tb-modul[data-design] .tb-d3-zeit-felder>:not(.tb-tag-zeit,.tb-tag-stunden){grid-column:1/-1}
 }
 /* Les blocs de fonction : une carte blanche au filet doux, SANS barre colorée à gauche (2e passe), titre 18 px ; les tâches ne sont plus des
    boîtes dans la boîte : séparées par l'espace et un filet doux. */
