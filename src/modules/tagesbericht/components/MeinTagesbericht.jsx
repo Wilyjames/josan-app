@@ -84,6 +84,8 @@ import MeinZielgespraech from "./MeinZielgespraech.jsx";
 import MiniWoche from "./MiniWoche.jsx";
 // Lot « Schrift » (26.11.2026) : police et taille du lecteur, sous tagesbericht:design seulement (variables CSS du conteneur).
 import SchriftWahl, { useSchrift } from "./SchriftWahl.jsx";
+// DESIGN TB.2 n° 15 / 16 : les cases de la colonne de contexte que TagEditor remplit par un portail (clé design, vue Tag).
+import { KontextFachContext } from "../kontextFach.js";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -230,6 +232,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
   const [datum, setDatum] = useState(() => (istTag(startDatum) ? startDatum : heute));
   const [infoOffen, setInfoOffen] = useState(false);
+  // Design n° 15 / 16 : les nœuds des cases de contexte, posés par React (ref) dans la charpente design ; AUS : jamais lus
+  const [josanFach, setJosanFach] = useState(null);
+  const [seitFach, setSeitFach] = useState(null);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
   // lot Schrift : le crochet est toujours appelé (règle des hooks), mais le navigateur n'est lu que sous la clé, pour sa
@@ -411,14 +416,20 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             {oben[0]}
             {kontext.auftraege}
           </div>
+          {/* Design n° 16 : « Seit deinem letzten Bericht » (+ « Aus dem Cockpit »), UN bloc rempli par TagEditor (portail) —
+              au bureau en tête de la colonne de contexte, au téléphone juste avant le jour ; vide : display none (R1) */}
+          <div className="tb-zwei-seit" ref={setSeitFach} />
           <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {/* Lot « Schrift » : « Schrift » et « Größe », discrets, au-dessus du jour (vue Tag : la saisie et les jours passés) */}
             {designFrueh && !fehler && !laedt && bericht ? <SchriftWahl /> : null}
-            {inhalt}
+            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach, seit: seitFach } : null}>{inhalt}</KontextFachContext.Provider>
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>
+          {/* Design n° 15 : la carte du soir de Josan (TagEditor, portail) — une case TOUJOURS là (R1), vide hors vue Tag
+              et avant 16 h (display none) ; au bureau dans la colonne de contexte sous la semaine, au téléphone sous le jour */}
+          <div className="tb-zwei-josan" ref={setJosanFach} />
           {/* Design lot 8 : la semaine en miniature — une case TOUJOURS là (Tag, KW, Monat, Jahr : la même charpente, R1),
               remplie dans la vue Tag seulement, avec le rapport DÉJÀ lu (la grille du mois couvre la KW : aucune lecture
               de plus). Au bureau la feuille la pose dans la colonne de contexte sous les Aufträge (décision n° 1) ; en

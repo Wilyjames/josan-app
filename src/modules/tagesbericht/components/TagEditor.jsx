@@ -99,6 +99,7 @@
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { tt, activeLocale } from "../../../i18n.js";
 import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
 import { STATUS, FELDER, statusLabel, STATUS_OHNE_BERICHT } from "../konstanten.js";
@@ -140,6 +141,12 @@ const ALT_FELDER = Object.freeze(["geplant", "zielbezug"]);
 // D5 (Fristen, 20261126120000) : « Frist: Mo 10.12. » sur la carte de SA tâche, SEULEMENT sous la clé tagesbericht:fristen.
 import { tagesberichtFristenAn } from "../schalter.js";
 import { FristMarke, FristenListe } from "./Fristen.jsx";
+// Design TB.2 n° 15 / n° 16 (clé tagesbericht:design) : les cases de la colonne de contexte (null hors clé : rien ne bouge).
+import { useKontextFach } from "../kontextFach.js";
+import { tagesberichtDialogAn } from "../schalter.js";   // Design n° 17 : la Weitergabe (clé dialog) sous la clé design
+
+/** Design n° 15 / 16 : `inhalt` dans la case de contexte `fach` (un portail), sinon à sa place d'hier. */
+const imFach = (fach, inhalt) => (fach && inhalt ? createPortal(inhalt, fach) : inhalt);
 
 /** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
  *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
@@ -341,6 +348,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   //  Clé AUS : aucun composant D5 monté (donc aucun hook, aucune requête), aucune prop neuve, la carte d'hier.
   const fristenAn = !nurLesen && sicher(() => tagesberichtFristenAn(), false) === true;
   const eigen = useId();
+  const fach = useKontextFach();   // Design n° 15 / 16 : { seit, josan } sous la clé (vue Tag, sa saisie) ; sinon null
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
   const serverTag = tagAusBericht(bericht, datum);
@@ -381,6 +389,16 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [diktatLokal, setDiktatLokal] = useState(false);
   // F3 : écran ouvert avant 16 h — une seule minuterie jusqu'au soir, pour que la carte paraisse sans attendre une frappe.
   const josanSoll = !nurLesen && !imVoraus && datum === heute && tagesberichtJosanAn();
+  // Design n° 16 (clé design, sa saisie, vue Tag) : UN seul bloc « Seit deinem letzten Bericht » en tête du contexte —
+  //  le Geplant du dernier jour (GeplantBlock) puis, sous la clé vorschlag, « Aus dem Cockpit » sans sa section doublon
+  const seitKontext = !!fach && !nurLesen;
+  // Design n° 13 (clé design, sans schnell qui le fait déjà) : après un 40001, la relecture part d'elle-même et la
+  //  saisie qui diffère se montre en DEUX colonnes « Auf dem Server » | « Deine Eingabe (dieses Gerät) » — la personne
+  //  choisit ; rien ne s'applique seul, rien de tapé ne se perd. Sans saisie qui diffère : le bandeau « Neu laden ».
+  // Design n° 17 (clés design ET dialog) : une tâche reçue dit « Angeboten von {Funktion} · angenommen » — la FONCTION qui
+  //  propose, jamais le nom, le texte ni le statut de la personne ; bordure en pointillé (feuille, bloc M9).
+  const weitergabeDesign = sicher(() => tagesberichtDesignAn() === true && tagesberichtDialogAn() === true, false);
+  const designKonflikt = !schnell && !nurLesen && sicher(() => tagesberichtDesignAn() === true, false);
   const [, setAbendDa] = useState(0);
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
@@ -421,6 +439,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         if (z.timer) { clearTimeout(z.timer); z.timer = null; }
         setFehler(null);
         setStand("konflikt");
+        if (designKonflikt && z.neuLaden) z.neuLaden();          // n° 13 : relire tout de suite, puis proposer
         return;
       }
       if (out.ohneNetz || (!out.code && offline())) { setStand("offline"); return; }
@@ -663,7 +682,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
   /** F1 : ajouter un Punkt du dernier rapport à un champ d'aujourd'hui — JAMAIS d'écrasement (schnell.anhaengen). */
   const punktUebernehmen = (themaId, feld, zeile) => {
-    if (!schnell || !FELD_KEYS.includes(feld)) return;
+    if (!(schnell || seitKontext) || !FELD_KEYS.includes(feld)) return;
     if (feld === "geplant" && geplantZumTag(themaId)) { tagGeplantSetzen((alt) => anhaengen(alt, zeile)); return; }   // Kompakt
     if (!themaId) return;
     const alt = (box.current.entwurf.eintraege[themaId] || {})[feld];
@@ -742,8 +761,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       const z = box.current;
       if (z.dirty) ablegen();
       else if (leer) ablageLoeschen(z.schluessel);
-      else if (schnell) {
-        // F1 · « Server behalten » : la saisie écartée quitte aussi le brouillon local (elle ne reviendra pas au montage)
+      else if (schnell || designKonflikt) {
+        // F1 (et Design n° 13) · « Server behalten » : la saisie écartée quitte aussi le brouillon local (elle ne reviendra pas au montage)
         const roh = ablageLesen(z.schluessel);
         if (roh && typeof roh === "object" && Array.isArray(roh.beruehrt)) ablageSchreiben(z.schluessel, { ...roh, beruehrt: roh.beruehrt.filter((k) => k !== ziel) });
       }
@@ -763,6 +782,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (z.konflikt && z.serverVersion !== z.version) { aufsetzen(); return; }
     Promise.resolve(p).then(() => setTimeout(() => { const y = box.current; if (y.konflikt && y.aufsetzen) y.aufsetzen(); }, 0), () => {});
   };
+  useEffect(() => { box.current.neuLaden = neuLaden; });   // n° 13 : la relecture du conflit, pour planen
 
   /** A+2 : confirmer, puis schwärzen le champ `feld` de la tâche `themaId`, avec la version LUE. */
   const schwaerzenFragen = async (themaId, feld) => {
@@ -838,6 +858,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const tagGeplantZeigen = !imVoraus && (kompakt || !istLeer(tagGeplantWert) || tagGeplantWeg);
   const tagGeplantFehler = fehler && fehler.ziel === "geplant" ? fehler.text : "";
   const tagGeplantId = basis + "-tag-geplant";
+  const vorschlagZeigen = vorschlagAn && !imVoraus && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status);
+  const vorschlagPanel = vorschlagZeigen
+    ? <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell || seitKontext}
+      {...(kompakt ? { kompakt: true } : {})} />
+    : null;
   const titelId = basis + "-titel";
   const statusId = basis + "-status";
   const zeitHinweisId = basis + "-zeit-hinweis";
@@ -896,7 +921,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             </JosanWahl>
             {statusFehler ? <span id={statusId + "-fehler"} className="tb-fehler" role="alert">{statusFehler}</span> : null}
             {rest && rest.status != null ? (
-              <EingabeRest ziel="status" wert={rest.status ? statusLabel(rest.status) : tt("Kein Status")} onRest={(n) => restNehmen("status", n)} />
+              <EingabeRest ziel="status" wert={rest.status ? statusLabel(rest.status) : tt("Kein Status")} onRest={(n) => restNehmen("status", n)}
+                {...(designKonflikt ? { server: entwurf.status ? statusLabel(entwurf.status) : tt("Kein Status") } : {})} />
             ) : null}
           </span>
         )}
@@ -912,7 +938,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
         {!nurLesen && rest && rest.zeit ? (
           <EingabeRest ziel="zeit" wert={(rest.zeit.von || "—") + "–" + (rest.zeit.bis || "—")} onRest={(n) => restNehmen("zeit", n)}
-            {...(schnell ? { server: (entwurf.von || "—") + "–" + (entwurf.bis || "—") } : {})} />
+            {...(schnell || designKonflikt ? { server: (entwurf.von || "—") + "–" + (entwurf.bis || "—") } : {})} />
         ) : null}
         </>)}
 
@@ -941,10 +967,16 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
       {!imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
 
-      {schnell && !zukunft ? (
-        <GeplantBlock key={datum} bericht={bericht} datum={datum} bloecke={bloecke} entwurf={entwurf} idPraefix={basis}
-          onUebernehmen={punktUebernehmen} />
-      ) : null}
+      {(() => {
+        const geplant = (schnell || seitKontext) && !zukunft ? (
+          <GeplantBlock key={datum} bericht={bericht} datum={datum} bloecke={bloecke} entwurf={entwurf} idPraefix={basis}
+            onUebernehmen={punktUebernehmen} />
+        ) : null;
+        if (!seitKontext) return geplant;
+        // Design n° 16 : le bloc unique, dans la case tb-zwei-seit (portail) ; avant qu'elle existe : ici
+        const cockpit = vorschlagZeigen ? vorschlagPanel : null;
+        return geplant || cockpit ? imFach(fach.seit, <>{geplant}{cockpit}</>) : null;
+      })()}
 
       {schnell && schmal && !imVoraus && themaIds.length ? (
         <div className="tb-werkzeug" data-anker="tagesbericht.aufklappen">
@@ -955,10 +987,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       ) : null}
 
       {vorschlagAn ? <HerkunftQuelle datum={datum} onStand={setHerkunftQ} /> : null}
-      {vorschlagAn && !imVoraus && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status) ? (
-        <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell}
-          {...(kompakt ? { kompakt: true } : {})} />
-      ) : null}
+      {vorschlagZeigen && !seitKontext ? vorschlagPanel : null}
 
       {(imVoraus ? [] : bloecke).map((b, bi) => {
         const f = (b && b.funktion) || {};
@@ -969,7 +998,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             <header className="tb-funktion-kopf">
               <h3 id={kopfId}>{f.name}</h3>
               {b.vertretung ? <span className="tb-hinweis">{tt("Vertretung")}</span> : null}
-              {b.weitergabe ? <span className="tb-hinweis">{tt("Übernommen")}{b.von_name ? " · " + tt("von") + " " + b.von_name : ""}</span> : null}
+              {b.weitergabe ? (weitergabeDesign
+                ? <span className="tb-hinweis tb-weitergabe-marke" data-anker="tagesbericht.weitergabe.marke">{tt("Angeboten von {Funktion} · angenommen").replace("{Funktion}", f.name || "")}</span>
+                : <span className="tb-hinweis">{tt("Übernommen")}{b.von_name ? " · " + tt("von") + " " + b.von_name : ""}</span>) : null}
             </header>
             {((b && b.themen) || []).map((t, ti) => {
               const fm = fehler && typeof fehler.ziel === "string" && fehler.ziel.startsWith(t.id + ":")
@@ -983,7 +1014,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(diktatBereit ? { feldZusatz: (feld) => <DiktatKnopf feldLabel={tt((FELDER.find((x) => x.key === feld) || {}).label || "")}
                     onText={(text) => diktatNehmen(t.id, feld, text)} /> } : {})}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
-                  {...(schnell ? { zweiSpalten: true } : {})}
+                  {...(schnell || designKonflikt ? { zweiSpalten: true } : {})}
                   {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
                   {...(kompaktKarte ? { felder: felderFuer(t.id) } : {})}
@@ -1037,8 +1068,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         ? <><FristenListe ausser={themaIds} heute={heute} />{diktatBereit ? <DiktatZustimmungLeiste /> : null}</>
         : diktatBereit ? <DiktatZustimmungLeiste /> : null}
 
-      {josanAn ? <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
-        themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} /> : null}
+      {/* Design n° 15 : sous la clé, la carte du soir va dans la colonne de contexte (case tb-zwei-josan, au téléphone
+          sous le jour) — même composant, mêmes props, mêmes gestes ; AUS : ici, comme hier */}
+      {josanAn ? imFach(fach && fach.josan, <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
+        themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} />) : null}
 
       {fehler && !fehler.ziel ? <p className="tb-fehler" role="alert">{fehler.text}</p> : null}
       {schwaerzenAn && schwaerzFehler && schwaerzFehler.datum === datum

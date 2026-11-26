@@ -1101,4 +1101,35 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-stand-person{padding:var(--sp-3)}
   .tb-stand-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
+
+/* ====== M9 (m9/tb-design-rest) · Design TB.2 n° 12, 13, 15, 16, 17 — tout sous .tb-modul[data-design] (clé AUS : rien) ====== */
+/* — M9 · Design TB.2 n° 15 (clé tagesbericht:design) · la carte du soir de Josan dans la colonne de contexte. Une case
+   .tb-zwei-josan toujours là (vide : rien) ; au bureau (≥ 1024 px) elle prend la colonne de contexte sous la semaine et
+   au-dessus des Ziele (décision n° 1) — la rangée n'existe que si la case est remplie (:has), sans trou ; en une colonne
+   elle suit le jour (ordre du DOM). — */
+.tb-modul[data-design] .tb-zwei-josan{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-modul[data-design] .tb-zwei-josan:empty{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten";grid-template-rows:auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-josan{grid-area:josan}
+}
+/* — M9 · Design TB.2 n° 16 · « Seit deinem letzten Bericht » : UN bloc (le Geplant du dernier jour, puis « Aus dem
+   Cockpit » sous sa clé) dans la case .tb-zwei-seit — au bureau en TÊTE de la colonne de contexte (rangée posée par :has
+   seulement si remplie), en une colonne juste avant le jour (ordre du DOM) ; vide : display none. — */
+.tb-modul[data-design] .tb-zwei-seit{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-modul[data-design] .tb-zwei-seit:empty{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit unten";grid-template-rows:auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)):has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-seit{grid-area:seit}
+}
+/* — M9 · Design TB.2 n° 12 · « Nur lesen » (l'Administration, par onglet, quand le serveur dit qu'elle n'écrit rien là) :
+   une petite pastille à côté du titre de l'onglet, et une ligne en tête du panneau — encre sur blanc (≥ 4,5:1 en clair
+   et en sombre), le mot dit tout, jamais la couleur seule. — */
+.tb-modul[data-design] .tb-nur-lesen{display:inline-flex;align-items:center;padding:1px var(--sp-2);border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:650;line-height:1.4;white-space:nowrap;vertical-align:middle}
+.tb-modul[data-design] .tb-nur-lesen-zeile{margin:0 0 var(--sp-3)}
+/* — M9 · Design TB.2 n° 17 · une tâche reçue (Weitergabe, clé dialog) : la bordure entière en pointillé (hier : le trait de
+   tête restait plein) et la mention « Angeboten von {Funktion} · angenommen » en pastille, encre sur blanc. — */
+.tb-modul[data-design] .tb-funktion--weitergabe{border-style:dashed;border-inline-start-style:dashed}
+.tb-modul[data-design] .tb-funktion--weitergabe>.tb-funktion-kopf>.tb-weitergabe-marke{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px dashed var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-weight:650;overflow-wrap:break-word}
 `;
