@@ -271,3 +271,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Prod après : 48 Abläufe, 227 étapes, 161 Aufgaben ouvertes, 34 Zuordnungen.
   - cmp AVANT 19:38Z et APRÈS 19:43Z : IDENTIQUE (40 l., 847cba1b…) ; err24 0.
   - Retour sans DELETE. (M8)
+- 19:57:25Z staging TRAIN Tagesbericht m3/tb-suivi1 @fc5a00fd16 (intégration 4a4866c513 + suivi-1).
+  - Migrations 100000→110000→120000→200000→210000→230000→240000 : rc=0 ×7.
+  - Deploy staging 20:00:16Z → 20:01:11Z, Version 74c978fd, bundle index-BSDCeTO2.js.
+  - k97p final : OUI sous réserve (R1 App.jsx l.6127 confirmée par M8 ; R2/R3 bancs → M9). k97p suivi-1 : OUI.
+  - cmp staging AVANT 19:57Z (c77→c77), AVANT deploy et APRÈS (c77→fc5a) : IDENTIQUE (14 l., 988ef557…).
+  - GO prod indépendant en cours. (M8)
