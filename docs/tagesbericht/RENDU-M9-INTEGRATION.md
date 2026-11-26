@@ -7,7 +7,7 @@ Tête : voir le message RENDU. L'ordre est celui de M8 (15:54Z), c2c4 À LA FIN 
 - 53780c8b65 : kompakt b2da050f00 (FINALE, 100000), sans conflit.
 - d2b1b062aa : d5 bf3da9503d (FINALE, 120000).
 - ae7e8089c9 · 060cb655f2 : cherry-pick -x de schnell 741b1f11c0 et 796c2ec10c, sans conflit.
-- 31adb92c9f · 2c8d2cf57e : design-rest 400b405cc5, puis 0d72ace3bd (200000).
+- 31adb92c9f · 2c8d2cf57e · 1b070beab7 : design-rest 400b405cc5, 0d72ace3bd, puis 26756724e8 (R1 k97p n° 13 : choix ouverts gardés ; startAus prend mitTag kompakt ET mitOffen, et le Geplant du jour est un choix ouvert lui aussi) (200000).
 - 31d8f89af4 : couture des bancs.
 - App.jsx : la seule ligne 6127 (jeton) ; le patch C2 n'est pas appliqué. enteteModell, AuthGate, roles, styles.js intacts. Paie : rien.
 ## Conflits, les deux côtés gardés
@@ -44,7 +44,7 @@ Tête : voir le message RENDU. L'ordre est celui de M8 (15:54Z), c2c4 À LA FIN 
 - md5 : 100000 f33ea56e9d4e / 29eb6ee5e7a7 · 120000 3bff54ede0e0 / 2824bba99665 · 200000 f04e86b7075f / 3c5cc41d96f1.
 - vergleich : 0 écart.
 ## Bancs et build
-- Suite tagesbericht (TZ Berlin, PGLITE_MODELL_ORT, 2 workers) : **98/98 fichiers, 2276 verts, 0 rouge**. auftrag-bloecke est vert aussi.
+- Suite tagesbericht (TZ Berlin, PGLITE_MODELL_ORT, 2 workers) : **98/98 fichiers, 2280 verts, 0 rouge** (avec R1). auftrag-bloecke est vert aussi.
 - Clés AUS : d-aus-empreintes, design7-aus-teamziele, design8-miniwoche et kompakt-aus-empreintes sont verts.
 - Hors module : design.schrift-einheitlich et todo/tb-ersatz-bericht-tag : 37/37.
 - `npx vite build` : OK. Lint : seulement les erreurs des parents (TagEditor propre).
