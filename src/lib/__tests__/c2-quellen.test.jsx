@@ -2,8 +2,9 @@
 //  TB C2 · 26.11.2026 — le hook des sources (useC2Quellen) et le patch de la coque (docs/tagesbericht/C2-APP-PATCH.md).
 //   ① toutes clés AUS : le MÊME objet gelé vide à chaque rendu, aucune requête lancée (fetch jamais appelé)
 //   ② clé AN : la source arrive (rechnung_fehlt, sans requête : la semaine ouverte) ; les autres clés restent muettes
-//   ③ le patch : trois lignes remplacées, chaque « avant » = la ligne vivante, chaque « après » n'ajoute que le texte nommé ;
-//      App.jsx n'est pas touché sur la branche (22520 lignes)
+//   ③ le patch : trois lignes remplacées, chaque « après » n'ajoute que le texte nommé à son « avant » ;
+//      POSÉ (m3/tb-app2, jeton M8, 26.11) : chaque « après » = la ligne vivante, App.jsx garde ses 22520 lignes
+//      (le montage lui-même se joue dans app2-c2-montage.test.jsx)
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
@@ -66,16 +67,16 @@ describe("③ le patch de la coque", () => {
   const re = /^## Ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/gm;
   const bl = [...doc.matchAll(re)].map((m) => ({ n: +m[1], vor: m[2], nach: m[3] }));
   const ZUSATZ = { 200: 'import { useC2Quellen } from "../hooks/useC2Quellen.js";', 4524: "const c2Menue=useC2Quellen({drole,week,data});...c2Menue,", 4577: ",c2Menue" };
-  it("trois blocs, lignes 200, 4524, 4577 ; App.jsx non touché (22520 lignes)", () => {
+  it("trois blocs, lignes 200, 4524, 4577 ; posé (jeton M8), App.jsx garde ses 22520 lignes", () => {
     expect(bl.map((b) => b.n)).toEqual([200, 4524, 4577]);
     expect((doc.match(/^#### avant$/gm) || []).length).toBe(3);
     expect(app.length - (app[app.length - 1] === "" ? 1 : 0)).toBe(22520);
-    expect(app.join("\n")).not.toMatch(/useC2Quellen|c2Menue/);
+    expect(app.map((z, i) => (/useC2Quellen|c2Menue/.test(z) ? i + 1 : null)).filter(Boolean)).toEqual([200, 4524, 4577]);
   });
   for (const n of [200, 4524, 4577]) {
-    it(`ligne ${n} : « avant » = la ligne vivante ; « après » = « avant » + le seul ajout nommé`, () => {
+    it(`ligne ${n} : « après » = la ligne vivante (posé) ; « après » = « avant » + le seul ajout nommé`, () => {
       const b = bl.find((x) => x.n === n);
-      expect(app[n - 1]).toBe(b.vor);
+      expect(app[n - 1]).toBe(b.nach);
       expect(b.nach.length - b.vor.length).toBe(ZUSATZ[n].length);
       let rest = b.nach; for (const teil of ZUSATZ[n].split("...c2Menue,").length > 1 ? [ZUSATZ[n].replace("...c2Menue,", ""), "...c2Menue,"] : [ZUSATZ[n]]) rest = rest.replace(teil, "");
       expect(rest).toBe(b.vor);
