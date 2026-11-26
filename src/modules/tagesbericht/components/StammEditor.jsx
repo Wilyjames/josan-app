@@ -37,6 +37,9 @@ import { tagesberichtDesignAn, tagesberichtVertretungAn } from "../schalter.js";
 //  formulaire d'hier aux mêmes octets, aucune requête).
 import { tagesberichtFristenAn } from "../schalter.js";
 import { FristStamm } from "./Fristen.jsx";
+// Konzept-Rest B (D5) : « Umbenennen ab Datum » reporte la Frist sur la tâche neuve, sous la même clé seulement.
+import { fristUmzugAb, fristUmzugPlan, fristUmziehen, fristVorgaenger } from "../fristenRepository.js";
+import { fristenNeuLaden } from "../fristenHooks.js";
 const fristenAnSicher = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
 
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
@@ -113,13 +116,23 @@ export function StammEditor({ konten = [] } = {}) {
 
   const gesperrt = !!vorschau || sendet;
 
-  /** Un geste → ses ops → jugées → l'aperçu. Une faute locale s'affiche, rien ne part. */
-  function vorbereiten(titel, baue) {
+  /** Un geste → ses ops → jugées → l'aperçu. Une faute locale s'affiche, rien ne part.
+   *  `fristVon` (D5, sous la clé fristen seulement) : la tâche renommée — sa Frist suivra la tâche neuve. */
+  function vorbereiten(titel, baue, fristVon) {
     try {
       const ops = baue();
       const pruef = opsPruefen(ops, stamm);
       if (pruef) { setMeldung({ art: "fehler", text: pruef.meldung, code: "22023" }); return; }
       setMeldung(null);
+      const plan = fristVon ? fristUmzugPlan(ops, fristVon) : null;
+      if (plan) {
+        // k97p R2 : daté dans le passé → la Frist de la neuve part d'aujourd'hui, et l'aperçu le dit
+        const umzug = { ...plan, heute }, start = fristUmzugAb(umzug.ab, heute);
+        setVorschau({ titel, ops, zeilen: [...aenderungenText(ops, stamm, { name }),
+          `${tt("Frist (falls gesetzt) gilt ab")} ${datumText(start)} ${tt("für die neue Aufgabe; die alte behält ihre Erledigungen")}`
+          + (start !== umzug.ab ? ` ${tt("(rückwirkend umbenannt: Fälligkeiten vor heute werden nicht übertragen)")}` : "")], fristUmzug: umzug });
+        return;
+      }
       setVorschau({ titel, ops, zeilen: aenderungenText(ops, stamm, { name }) });
     } catch (e) {
       setMeldung({ art: "fehler", text: fehlerKlartext(String((e && e.message) || e)), code: e && e.code });
@@ -128,7 +141,7 @@ export function StammEditor({ konten = [] } = {}) {
 
   async function speichern() {
     if (!vorschau || sendet) return;
-    const { ops } = vorschau;
+    const { ops, fristUmzug } = vorschau;
     setSendet(true);
     try {
       const r = lage.schreiben ? await lage.schreiben(ops) : await tagesberichtRepository.stammSchreiben(ops);
@@ -139,7 +152,17 @@ export function StammEditor({ konten = [] } = {}) {
       const n = (r && (r.angewendet ?? (r.data && r.data.angewendet))) ?? ops.length;
       setVorschau(null);
       setForm({});
-      setMeldung({ art: "ok", text: `${tt("Gespeichert")} — ${n} ${n === 1 ? tt("Änderung") : tt("Änderungen")}` });
+      if (fristUmzug) {
+        // D5 : la tâche neuve existe ; sa Frist ensuite (la RPC existante). Un refus se dit, le renommage reste.
+        const u = await fristUmziehen(fristUmzug);
+        fristenNeuLaden();
+        const fristText = u && u.fehler ? ` · ${tt("Frist nicht übertragen")}: ${fehlerKlartext(String(u.fehler))} — ${tt("„Frist erneut übertragen“ an der neuen Aufgabe")}`
+          : u && u.uebertragen ? ` · ${tt("Frist übertragen ab")} ${datumText((u.regel && u.regel.gueltig_ab) || fristUmzugAb(fristUmzug.ab, fristUmzug.heute))}` : "";
+        setMeldung({ art: u && u.fehler ? "fehler" : "ok", text: `${tt("Gespeichert")} — ${n} ${n === 1 ? tt("Änderung") : tt("Änderungen")}${fristText}`,
+          code: (u && u.code) || null });
+      } else {
+        setMeldung({ art: "ok", text: `${tt("Gespeichert")} — ${n} ${n === 1 ? tt("Änderung") : tt("Änderungen")}` });
+      }
       if (lage.neuLaden) lage.neuLaden();
     } catch (e) {
       setMeldung({ art: "fehler", text: fehlerKlartext(String((e && (e.fehler || e.message)) || e)), code: (e && e.code) || null });
@@ -236,10 +259,11 @@ export function StammEditor({ konten = [] } = {}) {
               {knopf("↓", () => vorbereiten(tt("Reihenfolge der Aufgaben"), () => themenReihenfolge(verschieben(aktuelle, i, 1))),
                 { aktion: `trunter.${t.id}`, aria: tt("Nach unten"), aus: gesperrt || i >= aktuelle.length - 1, grund: randGrund(i, aktuelle.length, 1) })}
               {knopf(tt("Umbenennen ab Datum"), () => vorbereiten(tt("Aufgabe umbenennen"),
-                () => themaUmbenennen({ thema: t, neuerTitel: wert(`ttitel.${t.id}`, t.titel), ab: wert(`tab.${t.id}`, heute) })), { aktion: `tumbenennen.${t.id}` })}
+                () => themaUmbenennen({ thema: t, neuerTitel: wert(`ttitel.${t.id}`, t.titel), ab: wert(`tab.${t.id}`, heute) }),
+                fristenAn ? t : undefined), { aktion: `tumbenennen.${t.id}` })}
               {knopf(tt("Entfällt ab Datum"), () => vorbereiten(tt("Aufgabe entfällt"),
                 () => themaBeenden({ thema: t, ab: wert(`tab.${t.id}`, heute) })), { aktion: `tbeenden.${t.id}` })}
-              {fristenAn ? <FristStamm thema={t} heute={heute} /> : null}
+              {fristenAn ? <FristStamm thema={t} heute={heute} vorgaenger={fristVorgaenger(t, alle)} /> : null}
             </li>
           ))}
         </ul>

@@ -61,6 +61,8 @@ import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
 import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtRueckgabeAn } from "../schalter.js";
+const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
 import WochenVorrat from "./WochenVorrat.jsx";
 import AuftraegeBlock from "./AuftraegeBlock.jsx";
 import MeineAblaufSchritte from "./MeineAblaufSchritte.jsx";
@@ -247,7 +249,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
   const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
   const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
-  const uebergabe = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
+  const uebergabeNotiz = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
+  // Konzept-Rest B : la Rückgabe-Notiz (clé tagesbericht:rueckgabe) vit dans la même case que l'Übergabe ; les deux clés
+  //  AUS : `uebergabe` est celui d'hier, mêmes octets
+  const rueckgabeAn = !nurLesen && !profil && rueckgabeAnSicher();
+  const uebergabe = uebergabeNotiz || rueckgabeAn;
 
   // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
   const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
@@ -367,7 +373,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const nachPanel = [
     !nurLesen && zieleAn() ? <MeineZiele heute={heute} profilId={(bericht && bericht.profil_id) || null} bericht={bericht} /> : null,
     !nurLesen && zielgespraechAn() ? <MeinZielgespraech heute={heute} profilId={(bericht && bericht.profil_id) || null} /> : null,
-    uebergabe ? <UebergabeNotiz /> : null,
+    uebergabe ? <UebergabeNotiz notizAn={uebergabeNotiz} /> : null,
   ].filter(Boolean);
   // DESIGN TB.2 lot 2 — clé tagesbericht:design, vue « Tag », sa propre saisie seulement (jamais en lecture d'un autre).
   //  Le TRAVAIL à gauche (le panneau), le CONTEXTE à droite (360 px, ≥ 1024 px) : en haut la case du Hinweis et des

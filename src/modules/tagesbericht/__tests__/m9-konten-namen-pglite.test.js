@@ -52,7 +52,7 @@ const RECHTE = "select permission, rolle::text r from public.role_permissions or
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261126230000_tagesbericht_uebergabe_quittung.sql"] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",

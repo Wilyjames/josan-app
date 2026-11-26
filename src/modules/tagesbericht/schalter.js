@@ -195,6 +195,28 @@ export function tagesberichtUebergabeAn() {
   } catch { return false; }
 }
 
+/** D4 · Konzept-Rest B : la clé propre de « Gelesen und übernommen » (fiche docs/schalter/tagesbericht-uebergabe_quittung.md,
+ *  migration 20261126230000). */
+export const UEBERGABE_QUITTUNG_SCHALTER = "tagesbericht:uebergabe_quittung";
+
+/** « Gelesen und übernommen » est-il allumé ? Il faut les clés de D4 (module, vertretung, uebergabe) ET
+ *  `tagesbericht:uebergabe_quittung` ; sans carte, carte illisible ou lecteur en panne : faux. */
+export function tagesberichtUebergabeQuittungAn() {
+  try { return tagesberichtUebergabeAn() && schalterAn(UEBERGABE_QUITTUNG_SCHALTER) === true; } catch { return false; }
+}
+
+/** D4 · Konzept-Rest B : la clé propre de la Rückgabe-Notiz (fiche docs/schalter/tagesbericht-rueckgabe.md, migration
+ *  20261126230000) — séparée de « Gelesen ». */
+export const RUECKGABE_SCHALTER = "tagesbericht:rueckgabe";
+
+/** La Rückgabe-Notiz est-elle allumée ? Il faut `tagesbericht:modul`, `tagesbericht:vertretung` (une fenêtre n'existe
+ *  que sous D1 ; nom EN LITTÉRAL comme tagesberichtUebergabeAn) ET `tagesbericht:rueckgabe` ; sinon : faux. */
+export function tagesberichtRueckgabeAn() {
+  try {
+    return tagesberichtAn() && schalterAn("tagesbericht:vertretung") === true && schalterAn(RUECKGABE_SCHALTER) === true;
+  } catch { return false; }
+}
+
 /** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */
 export function darfTagesberichtStand(drole) {
   try {

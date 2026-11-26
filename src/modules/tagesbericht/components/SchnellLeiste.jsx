@@ -15,13 +15,17 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { kurzDatum } from "../schnell.js";
+import { tagesberichtDesignAn } from "../schalter.js";
+
+/** Design TB.2 n° 9 (vocabulaire) : « Aufgabe » partout, pas « Thema » — sous la clé design seulement ; AUS : le texte d'hier. */
+const standMuster = () => { try { return tagesberichtDesignAn() === true ? "{x} von {n} Aufgaben" : "{x} von {n} Themen"; } catch { return "{x} von {n} Themen"; } };
 
 export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster,
   nie = false }) {
   // FIX9 (nit TB.2) : un jour jamais enregistré ne dit pas « ✓ Gespeichert »
   const teile = [stand === "gespeichert" ? (nie ? tt("Noch nichts gespeichert") : "✓ " + standText) : standText];
   if (stand === "gespeichert" && um) teile.push(um);
-  if (n > 0) teile.push(tt("{x} von {n} Themen").replace("{x}", String(x)).replace("{n}", String(n)));
+  if (n > 0) teile.push(tt(standMuster()).replace("{x}", String(x)).replace("{n}", String(n)));
   return (
     <div className="tb-schnell-leiste" data-anker="tagesbericht.schnell.leiste">
       {konflikt ? (

@@ -10,6 +10,7 @@
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- les formats et la chaleur sont exportés pour TeamCockpit et le banc */
 import { tt } from "../../../i18n.js";
+import { tagesberichtDesignAn } from "../schalter.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 export const zahlText = (n) => (n === null || n === undefined || !Number.isFinite(Number(n)) ? "—" : ZAHL.format(Number(n)));
@@ -59,6 +60,10 @@ export default function MonatsMatrix({ titel = "", art = "tage", monate = [], ze
   const spalten = SPALTEN[stunden ? "stunden" : "tage"];
   const wert = (k) => (stunden ? Number(k && k.stunden) || 0 : Number(k && k.erfasst) || 0);
   const max = stunden ? Math.max(0, ...zeilen.flatMap((z) => (z.proMonat || []).map(wert))) : 0;
+  // Design TB.2 n° 10 : aucune couleur de performance par personne — sous la clé design, la case « jours » d'une PERSONNE
+  // (la quote du mois) n'a plus de chaleur or (bouton neutre) ; la ligne TEAM GESAMT la garde. AUS : la chaleur d'hier.
+  let neutral = false;
+  try { neutral = !stunden && tagesberichtDesignAn() === true; } catch { neutral = false; }
   const heat = (k) => (stunden ? heatStunden(wert(k), max) : heatTage(k));
   const fuss = summe || { proMonat: [], gesamt: {} };
   const maxSumme = stunden ? Math.max(0, ...(fuss.proMonat || []).map(wert)) : 0;
@@ -89,7 +94,7 @@ export default function MonatsMatrix({ titel = "", art = "tage", monate = [], ze
                   <td key={m.jahr + "-" + m.monat}>
                     <button
                       type="button"
-                      className={"tb-matrix-zelle tb-heat-" + heat(k)}
+                      className={neutral ? "tb-matrix-zelle" : "tb-matrix-zelle tb-heat-" + heat(k)}
                       data-monat={m.jahr + "-" + m.monat}
                       title={titelZelle}
                       aria-label={titelZelle + " — " + tt("Monat öffnen")}

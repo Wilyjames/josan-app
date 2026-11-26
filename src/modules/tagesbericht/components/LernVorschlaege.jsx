@@ -14,6 +14,7 @@ import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { useLernen, useStamm } from "../hooks.js";
+import { tagesberichtDesignAn } from "../schalter.js";
 import { vorschlaegeBerechnen, nachFunktion, belegText, lernZeitraum, grundOk, GRUND_MAX, TITEL_MAX } from "../lernen.js";
 
 export const LERNEN_TITEL = "Vorschläge für feste Aufgaben";
@@ -25,6 +26,8 @@ export const UEBERNOMMEN = "Als feste Aufgabe übernommen.";
 export const ABGELEHNT = "Abgelehnt — dieser Vorschlag kommt nicht wieder.";
 
 const idVon = (v) => `${v.funktion_id}|${v.schluessel}`;
+/** Design TB.2 n° 9 (vocabulaire) : « Aufgabe » partout, pas « Thema » — sous la clé design seulement ; AUS : le texte d'hier. */
+export const annehmenText = () => { try { return tagesberichtDesignAn() === true ? "Als Aufgabe übernehmen" : "Als Thema übernehmen"; } catch { return "Als Thema übernehmen"; } };
 
 /** Un geste (annehmen / ablehnen) envoyé ; rend la réponse du serveur ou { fehler, code }. Ne lève jamais. */
 export async function entscheiden({ modus, vorschlag, titel, grund, annehmen, ablehnen }) {
@@ -58,7 +61,7 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
       {darf && !meins && (
         <div className="tb-lernen-aktion">
           <button type="button" className="tb-knopf tb-knopf-prim" data-geste="annehmen" disabled={laeuft}
-            onClick={() => setOffen({ id, modus: "annehmen", titel: v.text, grund: "" })}>{tt("Als Thema übernehmen")}</button>
+            onClick={() => setOffen({ id, modus: "annehmen", titel: v.text, grund: "" })}>{tt(annehmenText())}</button>
           <button type="button" className="tb-knopf" data-geste="ablehnen" disabled={laeuft}
             onClick={() => setOffen({ id, modus: "ablehnen", titel: v.text, grund: "" })}>{tt("Ablehnen")}</button>
         </div>
