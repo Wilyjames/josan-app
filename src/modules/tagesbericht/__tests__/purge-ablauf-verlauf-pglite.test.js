@@ -150,13 +150,16 @@ const E = {
   fremdErinnert: ev("aufgabe_erinnert", TID(A.fremdAlt, 1), { details: { anzahl: 1, tag: "2026-02-15", aufgaben: [TID(A.fremdAlt, 1)] } }),
   fremdZurueckErinnerung: ev("aufgabe_erinnerung_zurueckgenommen", TID(A.fremdAlt, 1), { details: { aufgabeId: TID(A.fremdAlt, 1) } }),
   archivAnders: ev("bericht_erstellt", "bericht-2"),
+  archivAnders2: ev("ziel_angelegt", "ziel-7"),                            // reste dans la tranche évincée : son reste diffère de l'autre
+  fremdeTranche: ev("bericht_erstellt", "bericht-3"),                      // une tranche d'archive SANS Ablauf : jamais écrite
 };
 const LIVE = [E.eroeffnet, E.freigabeNeu, E.angelegt, E.statusNeu, E.bericht, E.abwKette, E.abwAufgabe, E.erinnertWeg,
   E.erinnertMix, E.andereAktion, E.suffixX, E.abgebrochen, E.zwei, E.zweiAufgabe, "keine Eintrag", null];
 const TAG = [E.fremdFrei, E.bericht, E.fremdNachr];
 const ALT = [E.abwAlt, E.fremdErl, E.lohnAndere];
 const ARCH_TAG = [E.fremdBlock, E.archivAnders, E.fremdZurueck];
-const EVINCE = [E.archivAnders, E.fremdErinnert, E.fremdZurueckErinnerung];
+const EVINCE = [E.archivAnders2, E.fremdErinnert, E.fremdZurueckErinnerung];
+const FREMD_ARCHIV = JSON.stringify([E.fremdeTranche]);                    // archiv.eventlog_kv_tage, clé non concernée
 const WEG_E = new Set([E.eroeffnet, E.angelegt, E.erinnertWeg, E.abgebrochen, E.fremdFrei, E.fremdNachr, E.fremdErl,
   E.fremdBlock, E.fremdZurueck, E.fremdErinnert, E.fremdZurueckErinnerung].map((x) => x.id));
 const bleibt = (l) => l.filter((x) => !(x && typeof x === "object" && WEG_E.has(x.id)));
@@ -164,6 +167,7 @@ const KEYS = {
   live: "state:eventlog", tag: "state:eventlog_tag_2026-11-02", alt: "state:eventlog_archiv",
   archTag: "state:eventlog_archiv_tag_2026-03-01", evince: "state:eventlog_archiv_tag_2026-02-15",
   kaputt: "state:eventlog_archiv_tag_ohne-datum", demo: "demo:state:eventlog",
+  fremdArchiv: "state:eventlog_archiv_tag_2026-01-10",
 };
 const md5 = (t) => crypto.createHash("md5").update(t).digest("hex");
 const RENVOI = (m) => `{"t20_ausgelagert":"archiv.eventlog_kv_tage","md5":"${m}"}`;
@@ -223,6 +227,8 @@ const setzen = (key, value, version = 7) => q(`insert into public.app_state (key
 const archivSetzen = (key, value) => q(`insert into archiv.eventlog_kv_tage (key, value, octets, md5, kv_version)
   values ($1, $2, octet_length($2), md5($2), 7) on conflict (key) do update set value = excluded.value,
   octets = excluded.octets, md5 = excluded.md5`, [key, value]);
+const archivRoh = async (key) => ((await eins("select to_regclass('archiv.eventlog_kv_tage') is not null da")).da
+  ? eins("select key, value, octets::int octets, md5, kv_version::int kv_version, kv_updated_at, archiviert_am from archiv.eventlog_kv_tage where key = $1", [key]) : null);
 const archiv = async (key) => ((await eins("select to_regclass('archiv.eventlog_kv_tage') is not null da")).da
   ? eins("select value, octets::int octets, md5 from archiv.eventlog_kv_tage where key = $1", [key]) : null);
 const notifs = async () => (await q("select quelle_id from public.notifications")).map((r) => r.quelle_id ?? "<null>").sort();
@@ -247,6 +253,8 @@ async function daten() {
   await archivSetzen(KEYS.archTag, JSON.stringify(ARCH_TAG));          // la copie à l'octet d'une tranche non évincée
   await archivSetzen(KEYS.evince, JSON.stringify(EVINCE));             // une tranche évincée : son contenu n'est que là
   await setzen(KEYS.evince, RENVOI(md5(JSON.stringify(EVINCE))));
+  await archivSetzen(KEYS.fremdArchiv, FREMD_ARCHIV);                  // une archive non concernée (R2) : intacte à l'octet
+  await setzen(KEYS.fremdArchiv, RENVOI(md5(FREMD_ARCHIV)));
   await setzen(KEYS.kaputt, KAPUTT);
   await setzen(KEYS.demo, JSON.stringify([E.eroeffnet]));             // le monde démo : jamais lu
   await setzen("state:aufgabenerinnerung", JSON.stringify(ERIN));
@@ -261,7 +269,8 @@ async function daten() {
 const bild = async () => {
   const z = {};
   for (const k of BEOBACHTET) z[k] = await zustand(k);
-  return { app: z, archTag: await archiv(KEYS.archTag), evince: await archiv(KEYS.evince), notifs: await notifs() };
+  return { app: z, archTag: await archiv(KEYS.archTag), evince: await archiv(KEYS.evince),
+    fremdArchiv: await archivRoh(KEYS.fremdArchiv), notifs: await notifs() };
 };
 
 /** Un réel dans une transaction annulée : le monde reste. */
@@ -402,7 +411,11 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     expect(nach.archTag.value).toBe(nach.app[KEYS.archTag].value);
     expect(nach.archTag.md5).toBe(md5(nach.archTag.value));
     expect(nach.archTag.octets).toBe(Buffer.byteLength(nach.archTag.value));
-    expect(JSON.parse(nach.evince.value)).toEqual([E.archivAnders]);
+    expect(JSON.parse(nach.evince.value)).toEqual([E.archivAnders2]);
+    expect(nach.evince.value, "deux tranches purgées, deux restes différents").not.toBe(nach.archTag.value);
+    // R2 : une ligne d'archive NON concernée reste à l'octet (valeur, md5, octets, kv_version, dates)
+    expect(nach.fremdArchiv).toEqual(vor.fremdArchiv);
+    expect(nach.fremdArchiv.value).toBe(FREMD_ARCHIV);
     expect(nach.evince.md5).toBe(md5(nach.evince.value));
     expect(nach.app[KEYS.evince]).toEqual(vor.app[KEYS.evince]);
     // les avis : TOUS intacts (hors de l'autorisation, décision M8), state:notifv2 version comprise

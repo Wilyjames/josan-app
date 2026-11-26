@@ -217,14 +217,14 @@ const EMPREINTE = {
  *  allumée et les Angaben Art. 13 sont complètes (la sonde l'exige) : la carte r2 du Datenschutzhinweis (DatenschutzTor)
  *  remplace « Wer liest meinen Bericht? » dans les six écrans « mein » de soi ; ni la lecture d'autrui, ni l'éditeur, ni
  *  Team ne changent. Mesuré à la tête d'intégration tb2/int2 (A+2b r5). Les cartes « Modul » et AUS : aucun écart.
- *  Art. 13 Textfassung 2 (20261125400000) : la carte porte le texte v2 — ces six empreintes seules re-mesurées, rien d'autre ; re-mesurées encore (20261125410000 : Aufbewahrung der Abläufe), puis (20261125420000 : la phrase Aufbewahrung der Abläufe exacte, R1), puis (20261125430000 : Verlauf, rappels et avis des Abläufe, G2c). */
+ *  Art. 13 Textfassung 2 (20261125400000) : la carte porte le texte v2 — ces six empreintes seules re-mesurées, rien d'autre ; re-mesurées encore (20261125410000 : Aufbewahrung der Abläufe), puis (20261125420000 : la phrase Aufbewahrung der Abläufe exacte, R1), puis (20261125430000 : Verlauf et rappels des Abläufe, G2c ; correctifs M8 et R1/NIT10). */
 const MEIN_DATENSCHUTZ_AN = Object.freeze({
-  "mein tag": "1b3600eba0d2e60e7ff51aef779d7262b4720ebd1b8c248db2bc9aa534a774ef",
-  "mein kw": "1f9f40b6b3cceec6e8bda3b5959f54d79ccd71701fc4b4498cb66c05ac7981d2",
-  "mein monat": "586ca54fc438dae7beb4264e541addd568f61f460958b0b8906f4c00a4d2dfac",
-  "mein jahr": "01875f44b943e4c4bc2fb0376d98f60456b4cd13c89556deb9489dd9ddfea2dd",
-  "mein gestern": "9454d66bc9d112ad83b01cc5b1f19f5c6e6f493eb00b7914f439ad5d6daea138",
-  "mein band": "7a84a07207b0b248724ac3e4d59209d7d80e433988335df9cda118f52fba36ca",
+  "mein tag": "284e2637df7289b5317be2a29771cedae6af1652098efd430a5c3a88d6690326",
+  "mein kw": "50dc9fb7c4fcfc510dff475ecdaf24139222f9447901f2f289e205cb0233541f",
+  "mein monat": "f1a3eaa4e95a9de43116ebbcb3f83f65243116b81de1080a13a068b39d197e4d",
+  "mein jahr": "9cda23560fec4f3264118eb4538acbcfb5ddf9961a9b48886640c8ffd67a2783",
+  "mein gestern": "0e2ccbdeb8730ba83d74f68898e09b47d0827d60e3a290a69885d325f4e9b963",
+  "mein band": "07bbe712d9b77fba89d6caa7a50aec1b8f520564015f42d4754df28941f0567c",
 });
 const ECARTS = Object.freeze({
   "andere an": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },

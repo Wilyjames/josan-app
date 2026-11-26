@@ -94,7 +94,8 @@ export const HINWEIS_FASSUNG = 1;
  *  le texte v2 n'a jamais été montré. 20261125430000 (G2c, R1 du verdict de 420000) : la même phrase dit que le Verlauf,
  *  et les rappels du Ablauf partent avec lui, la fin = sa dernière Bearbeitung (NIT2, comme le SQL), les avis gardent
  *  leur règle (6 mois, au plus 8 ; décision M8 : hors de l'autorisation « Verlauf 3 ans »), et ce qui peut rester (le
- *  rappel groupé, avec la table du Verlauf) — Textfassung RESTE 2, même raison. */
+ *  rappel groupé : ce qu'il nomme (NIT10) ; 8 mois au plus dans la table, sans délai s'il est tombé dans le journal KV,
+ *  verdict k97p de P2B R1) — Textfassung RESTE 2, même raison. */
 export const HINWEIS_TEXT_FASSUNG = 2;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
@@ -183,8 +184,10 @@ export const HINWEIS_TEXT = [
     + "Angaben zum Ablauf, die Aufgaben seiner Schritte, die Einträge im Verlauf der App zu diesem Ablauf und seinen "
     + "Aufgaben und die Erinnerungen an diese Aufgaben gelöscht. Benachrichtigungen zu einem Ablauf und seinen Aufgaben "
     + "sowie die Einträge in der Verlaufstabelle der App löscht die App nach sechs Monaten, spätestens nach acht. "
-    + "Bleiben kann nur eine Sammel-Erinnerung im Verlauf, die zugleich andere Aufgaben nennt; sie enthält nur die "
-    + "Kennung der Aufgabe und wird mit der Verlaufstabelle spätestens nach acht Monaten gelöscht. "
+    + "Bleiben kann nur eine Sammel-Erinnerung im Verlauf, die zugleich andere Aufgaben nennt; sie nennt die Kennung "
+    + "der Aufgabe (mit dem Anlass des Ablaufs), wer die Erinnerung ausgelöst hat, und den Tag. In der Verlaufstabelle "
+    + "wird sie spätestens nach acht Monaten gelöscht; liegt sie ausnahmsweise im älteren Verlaufsspeicher der App, "
+    + "wird sie dort nicht nach einer festen Frist gelöscht. "
     + "Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
   "Deine Rechte: Auskunft (Art. 15) — unter „Meine Daten“; Berichtigung (Art. 16) — du änderst deinen Bericht "
     + "selbst; Löschung (Art. 17) — „Verlauf schwärzen“ unter „Meine Daten“ oder Antrag an die Geschäftsführung; "
