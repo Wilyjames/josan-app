@@ -38,7 +38,7 @@ import { tagesberichtDesignAn, tagesberichtVertretungAn } from "../schalter.js";
 import { tagesberichtFristenAn } from "../schalter.js";
 import { FristStamm } from "./Fristen.jsx";
 // Konzept-Rest B (D5) : « Umbenennen ab Datum » reporte la Frist sur la tâche neuve, sous la même clé seulement.
-import { fristUmzugAb, fristUmzugPlan, fristUmziehen, fristVorgaenger } from "../fristenRepository.js";
+import { fristNachholenOffen, fristUmzugAb, fristUmzugPlan, fristUmziehen, fristVorgaenger } from "../fristenRepository.js";
 import { fristenNeuLaden } from "../fristenHooks.js";
 const fristenAnSicher = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
 
@@ -156,7 +156,9 @@ export function StammEditor({ konten = [] } = {}) {
         // D5 : la tâche neuve existe ; sa Frist ensuite (la RPC existante). Un refus se dit, le renommage reste.
         const u = await fristUmziehen(fristUmzug);
         fristenNeuLaden();
-        const fristText = u && u.fehler ? ` · ${tt("Frist nicht übertragen")}: ${fehlerKlartext(String(u.fehler))} — ${tt("„Frist erneut übertragen“ an der neuen Aufgabe")}`
+        // k97p R1' : le message ne nomme le bouton que s'il s'offrira (fenêtre de rattrapage de la tâche neuve)
+        const nachholen = fristNachholenOffen({ gueltig_ab: fristUmzug.ab }, fristUmzug.heute) ? ` — ${tt("„Frist erneut übertragen“ an der neuen Aufgabe")}` : "";
+        const fristText = u && u.fehler ? ` · ${tt("Frist nicht übertragen")}: ${fehlerKlartext(String(u.fehler))}${nachholen}`
           : u && u.uebertragen ? ` · ${tt("Frist übertragen ab")} ${datumText((u.regel && u.regel.gueltig_ab) || fristUmzugAb(fristUmzug.ab, fristUmzug.heute))}` : "";
         setMeldung({ art: u && u.fehler ? "fehler" : "ok", text: `${tt("Gespeichert")} — ${n} ${n === 1 ? tt("Änderung") : tt("Änderungen")}${fristText}`,
           code: (u && u.code) || null });

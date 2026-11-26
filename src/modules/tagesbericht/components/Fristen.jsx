@@ -201,7 +201,7 @@ export function FristStamm({ thema, heute, vorgaenger = null }) {
   const regel = Array.isArray(daten) ? daten.find((r) => r && thema && r.thema_id === thema.id) || null : null;
   const editor = <FristEditor key={`frist-${(thema && thema.id) || ""}-${(regel && regel.version) || 0}`} thema={thema} regel={regel} heute={heute} />;
   // k97p R1 : seulement quand la Frist du prédécesseur n'est pas reportée (sinon : le rendu d'avant, aux mêmes octets)
-  if (!fristNachzuholen(thema, vorgaenger, daten)) return editor;
+  if (!fristNachzuholen(thema, vorgaenger, daten, heute)) return editor;   // k97p R1' : borné à la fenêtre de rattrapage
   return <>{editor}<FristNachholen thema={thema} vorgaenger={vorgaenger} heute={heute} /></>;
 }
 

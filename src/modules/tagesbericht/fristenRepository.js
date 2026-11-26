@@ -214,9 +214,27 @@ export function fristVorgaenger(thema, themen) {
     && v.position === thema.position && v.gueltig_bis === vortag) || null;
 }
 
-/** Vrai tant que la Frist du prédécesseur n'est pas reportée : il a une règle active, la tâche neuve aucune. */
-export function fristNachzuholen(thema, vorgaenger, regeln) {
+// ---- k97p R1' (suivi-1, 26.11) : le rappel s'éteint ----
+//  tagesbericht_frist_regeln ne rend que les règles ACTIVES. Si la leitung retire exprès la Frist de la tâche neuve,
+//  « rien sur la neuve, une règle active sur l'ancienne » redevient vrai pour toujours : le bouton revenait, et un clic
+//  recréait la Frist retirée. Il ne s'offre donc que dans les FRIST_NACHHOLEN_TAGE jours qui suivent le début de la
+//  tâche neuve (son gueltig_ab, le jour du renommage daté). Au-delà, la Frist se pose à la main dans l'éditeur, juste
+//  au-dessus. Rien ne change côté serveur ni sous la clé AUS (FristStamm n'est monté que sous la clé).
+
+/** Le nombre de jours, après le début de la tâche neuve, pendant lesquels « Frist erneut übertragen » s'offre. */
+export const FRIST_NACHHOLEN_TAGE = 14;
+
+/** Vrai si, le jour `heute`, la tâche neuve est encore dans sa fenêtre de rattrapage (début + FRIST_NACHHOLEN_TAGE inclus). */
+export function fristNachholenOffen(thema, heute) {
+  const ab = thema && fristTag(thema.gueltig_ab), h = fristTag(heute);
+  return !!(ab && h && h <= plusTage(ab, FRIST_NACHHOLEN_TAGE));
+}
+
+/** Vrai tant que la Frist du prédécesseur n'est pas reportée (il a une règle active, la tâche neuve aucune), et
+ *  seulement dans la fenêtre de rattrapage (k97p R1' : `heute` est exigé ; sans lui, jamais). */
+export function fristNachzuholen(thema, vorgaenger, regeln, heute) {
   if (!thema || !thema.id || !vorgaenger || !Array.isArray(regeln)) return false;
+  if (!fristNachholenOffen(thema, heute)) return false;
   if (regeln.some((r) => r && r.thema_id === thema.id)) return false;
   return regeln.some((r) => r && r.thema_id === vorgaenger.id && !r.archiviert);
 }

@@ -7,6 +7,9 @@
 //   ② FristStamm : le bouton seulement tant que la Frist n'est pas reportée ; sinon les octets d'avant
 //   ③ le geste : rejoue le report (ancienne, neuve, jour, heute), relit ; un refus se dit et le bouton reste ; rejouable
 //   ④ StammEditor : la tâche neuve reçoit son prédécesseur ; le message d'échec du renommage nomme le bouton
+//   ⑤ k97p R1' (suivi-1, 26.11) : le bouton ne s'offre que FRIST_NACHHOLEN_TAGE (14) jours après le début de la tâche
+//      neuve — la Frist retirée exprès par la leitung n'est plus rappelée pour toujours ; le message d'échec d'un
+//      renommage daté plus loin dans le passé ne nomme plus un bouton qui ne s'offrira pas
 //  Harnais de fristen-umbenennen.test.jsx (useState en tiroir à cases). Données inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -104,12 +107,13 @@ describe("① règles pures", async () => {
     expect(R.fristVorgaenger(NEU, null)).toBeNull();
   });
   it("fristNachzuholen : vrai tant que le prédécesseur a une règle active et la neuve aucune", () => {
-    expect(R.fristNachzuholen(NEU, ALT, [R_ALT])).toBe(true);
-    expect(R.fristNachzuholen(NEU, ALT, [R_ALT, R_NEU])).toBe(false);
-    expect(R.fristNachzuholen(NEU, ALT, [])).toBe(false);
-    expect(R.fristNachzuholen(NEU, ALT, [{ ...R_ALT, archiviert: true }])).toBe(false);
-    expect(R.fristNachzuholen(NEU, null, [R_ALT])).toBe(false);
-    expect(R.fristNachzuholen(NEU, ALT, null)).toBe(false);
+    // k97p R1' (suivi-1) : `heute` est désormais exigé (fenêtre de rattrapage, ⑤)
+    expect(R.fristNachzuholen(NEU, ALT, [R_ALT], HEUTE)).toBe(true);
+    expect(R.fristNachzuholen(NEU, ALT, [R_ALT, R_NEU], HEUTE)).toBe(false);
+    expect(R.fristNachzuholen(NEU, ALT, [], HEUTE)).toBe(false);
+    expect(R.fristNachzuholen(NEU, ALT, [{ ...R_ALT, archiviert: true }], HEUTE)).toBe(false);
+    expect(R.fristNachzuholen(NEU, null, [R_ALT], HEUTE)).toBe(false);
+    expect(R.fristNachzuholen(NEU, ALT, null, HEUTE)).toBe(false);
   });
   it("fristUmziehen idempotent : une règle déjà sur la neuve → rendue telle quelle, rien n'est écrit", async () => {
     const aufrufe = [];
@@ -217,5 +221,61 @@ describe("④ StammEditor : la tâche neuve connaît son prédécesseur", () => 
     await m.klick("speichern");
     expect(m.html()).toContain("Frist nicht übertragen:");
     expect(m.html()).toContain("„Frist erneut übertragen“ an der neuen Aufgabe");
+  });
+});
+
+describe("⑤ k97p R1' : la fenêtre de rattrapage (FRIST_NACHHOLEN_TAGE jours après le début de la tâche neuve)", async () => {
+  const R = await vi.importActual("../fristenRepository.js");
+  // NEU commence le 01.12. : dernier jour offert = 15.12. (01.12. + 14)
+  it("la règle pure : 14 jours, bornes comprises ; sans `heute`, jamais", () => {
+    expect(R.FRIST_NACHHOLEN_TAGE).toBe(14);
+    expect(R.fristNachholenOffen(NEU, "2026-11-26")).toBe(true);
+    expect(R.fristNachholenOffen(NEU, "2026-12-15")).toBe(true);
+    expect(R.fristNachholenOffen(NEU, "2026-12-16")).toBe(false);
+    expect(R.fristNachholenOffen(NEU, null)).toBe(false);
+    expect(R.fristNachzuholen(NEU, ALT, [R_ALT], "2026-12-15")).toBe(true);
+    expect(R.fristNachzuholen(NEU, ALT, [R_ALT], "2026-12-16")).toBe(false);
+    expect(R.fristNachzuholen(NEU, ALT, [R_ALT])).toBe(false);
+  });
+  it("R1' : la leitung a retiré exprès la Frist de la neuve (seule l'ancienne reste active) — le bouton s'éteint après la fenêtre", () => {
+    const seul = (h) => html(<FristEditor key="x" thema={NEU} regel={null} heute={h} />);
+    D.regeln = [R_ALT];   // la règle archivée de la neuve n'est pas rendue par tagesbericht_frist_regeln
+    expect(html(<FristStamm thema={NEU} heute="2026-12-15" vorgaenger={ALT} />)).toContain("Frist erneut übertragen");
+    for (const h of ["2026-12-16", "2027-01-20", "2027-06-01"]) {
+      const out = html(<FristStamm thema={NEU} heute={h} vorgaenger={ALT} />);
+      expect(out, h).toBe(seul(h));
+      expect(out, h).not.toContain("erneut");
+    }
+  });
+  describe("le message d'échec d'un renommage daté dans le passé", () => {
+    beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(`${HEUTE}T10:00:00Z`)); });
+    afterEach(() => { vi.useRealTimers(); });
+    const renommer = async (ab) => {
+      karte({ [M]: "an", [F]: "an" });
+      D.hook = { ...D.hook, data: { ...STAMM, themen: [T1_, { ...ALT, gueltig_ab: "2026-01-01", gueltig_bis: null }] } };
+      D.umzugAntwort = { fehler: "Keine Berechtigung", code: "42501" };
+      H.slots = [];
+      let baum = null;
+      const rendern = () => { H.i = 0; baum = StammEditor({ konten: KONTEN }); return baum; };
+      rendern();
+      const finde = (pred) => baumKnoten(baum).find(pred);
+      finde((e) => e.props["data-reiter"] === "aufgaben").props.onClick(); rendern();
+      finde((e) => e.props.name === `ttitel.${T2}` && e.props.onChange).props.onChange({ target: { value: "Rechnungen" } }); rendern();
+      finde((e) => e.props.name === `tab.${T2}` && e.props.onChange).props.onChange({ target: { value: ab } }); rendern();
+      await finde((e) => e.type === "button" && e.props["data-aktion"] === `tumbenennen.${T2}`).props.onClick(); rendern();
+      await finde((e) => e.type === "button" && e.props["data-aktion"] === "speichern").props.onClick();
+      await new Promise((r) => setTimeout(r, 0)); rendern();
+      return renderToStaticMarkup(baum);
+    };
+    it("dans la fenêtre (début il y a 14 jours) : le message nomme le bouton", async () => {
+      const h = await renommer("2026-11-12");
+      expect(h).toContain("Frist nicht übertragen:");
+      expect(h).toContain("„Frist erneut übertragen“ an der neuen Aufgabe");
+    });
+    it("hors fenêtre (début il y a 15 jours) : l'échec se dit, sans nommer un bouton qui ne s'offrira pas", async () => {
+      const h = await renommer("2026-11-11");
+      expect(h).toContain("Frist nicht übertragen:");
+      expect(h).not.toContain("erneut übertragen");
+    });
   });
 });
