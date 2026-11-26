@@ -244,3 +244,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - cmp AVANT / APRÈS IDENTIQUE (40 l., 847cba1b…).
   - +5 à 17:07:19Z : c6=0, err 0.
   - Retour : remettre « aus », sans perte. (M8)
+- 17:31:01Z production DONNÉES Tagesbericht G1 : Abteilung par fonction, 13 INSERT on conflict do nothing dans tagesbericht_funktion_abteilungen. ORDRE PROPRIÉTAIRE « Aufträge, gère ça toi-même… selon le profil des personnes qui font les Aufgaben » ; GO contrôle indépendant VERDICT-GO-ABTEILUNG, sous réserve d'un défaut ANTÉRIEUR de visibilité du todo d'Auftrag (noms de rôles RLS todos), à corriger par un lot.
+  - Staging posé à 17:24Z (13 lignes), puis prod (13 lignes, table vide avant).
+  - cmp AVANT 17:27Z et APRÈS 17:34Z : IDENTIQUE (40 l., 847cba1b…).
+  - Retour : rolle = null, sans DELETE. (M8)
