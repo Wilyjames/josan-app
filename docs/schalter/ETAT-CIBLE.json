@@ -1473,7 +1473,7 @@
   {
    "quelle": "c15",
    "cle": "e18_01",
-   "prod": false,
+   "prod": true,
    "staging": false,
    "fiche": "docs/schalter/koordination-aufgaben-garde.md",
    "migration": "20261113432920_t1_koord_aufgaben_garde.sql"
@@ -1806,7 +1806,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:modul",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-modul.md",
@@ -1816,7 +1816,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:erinnerung",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-erinnerung.md",
@@ -1826,7 +1826,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:datenschutz",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-datenschutz.md",
@@ -1856,7 +1856,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:vertretung",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-vertretung.md",
@@ -1896,7 +1896,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:auftrag",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-auftrag.md",
@@ -1936,7 +1936,7 @@
   {
    "quelle": "read_from",
    "cle": "tagesbericht:uebergabe",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/tagesbericht-uebergabe.md",
