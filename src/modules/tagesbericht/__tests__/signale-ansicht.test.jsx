@@ -100,7 +100,11 @@ describe("① AUS : les octets de la base", () => {
   it.each(Object.keys(KARTEN))("%s : Cockpit, Stamm et Vertretung = les empreintes de la base", (k) => {
     karte(KARTEN[k]);
     const h = alle();
-    const ist = Object.fromEntries(Object.entries(h).map(([f, x]) => [f, sha(x)]));
+    // M8 design3b (planches TB.2, clé design) : sous la clé design, le Stamm gagne SON en-tête « Stammdaten Tagesbericht »
+    //  (header.tb-stamm-kopf, verrouillé par design3b-stamm : AN = le rendu d'hier + cet en-tête seul). Ce banc juge les
+    //  Signale : l'en-tête est retiré avant l'empreinte, le reste doit rester aux octets de la base.
+    const ohneKopf = (x) => x.replace(/<header class="tb-stamm-kopf"[^>]*>[\s\S]*?<\/header>/, "");
+    const ist = Object.fromEntries(Object.entries(h).map(([f, x]) => [f, sha(ohneKopf(x))]));
     if (process.env.SIGNALE_EMPREINTEN_SCHREIBEN) { fs.appendFileSync(process.env.SIGNALE_EMPREINTEN_SCHREIBEN, JSON.stringify({ [k]: ist }) + "\n"); return; }
     expect(ist).toEqual(BASIS[k]);
     for (const x of Object.values(h)) expect(x).not.toMatch(/tagesbericht\.signale|tagesbericht\.ungedeckt/);

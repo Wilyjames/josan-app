@@ -175,10 +175,10 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
     expect(regel(RACINES + " :is(.tb-knopf,.tb-knopf-prim){display:inline-flex;align-items:center;justify-content:center;gap:var(--tbd-s2);min-height:var(--tap)")).toBe(true);
   });
   it("la couche --tbd-* : le repli identique à M8 design3 (sur les jetons de la maison), les alias --tbd-or*", () => {
-    expect(regel(".tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);")).toBe(true);
+    expect(regel(".tb-modul[data-design]:where(*){--tbd-bg:var(--grund);--tbd-card:var(--flaeche);")).toBe(true);
     expect(regel("--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich)")).toBe(true);
     expect(regel("--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px")).toBe(true);
-    expect(regel("@media(max-width:640px){.tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon)")).toBe(true);
+    expect(regel("@media(max-width:640px){.tb-modul[data-design]:where(*){--tbd-pad:var(--tbd-pad-telefon)")).toBe(true);
   });
   it("hors de la couche, aucune longueur en dur sauf filets (1–3 px), pastilles (999 px), interlettrage et seuils @media", () => {
     const corps = ohneKommentare(BLOCK).replace(/@media\([^)]*\)/g, "");
@@ -197,6 +197,7 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
     expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,3fr) minmax(calc(var(--tb3b-feld) * 1.5),2fr)")).toBe(true);
     expect(BLOCK).toMatch(/@media\(min-width:1024px\)\{\s*\.tb-modul\[data-design\] \.tb-modul\.tb-stamm:has/);
     expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>.tb-stamm-form{grid-column:2}")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>:is(.tb-fehler,.tb-gespeichert){grid-column:2}")).toBe(true);
     expect(regel("button.tb-knopf[aria-selected=true]{border-bottom-color:var(--tbd-or);color:var(--tbd-ink)}")).toBe(true);
     expect(regel(".tb-stamm-zeile{gap:var(--tbd-s3) var(--tbd-s4);min-height:var(--tbd-zeile)")).toBe(true);
     expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form{gap:var(--tbd-s5);padding:var(--tbd-pad);border:0;border-radius:var(--tbd-r-l)")).toBe(true);

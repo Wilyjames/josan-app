@@ -1167,12 +1167,15 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    maison bâti sur C de tokens.js (--grund = C.paper, --flaeche = C.card, --linie = C.line, --tinte = C.ink, --akzent =
    C.prim, --st-* = C.green/amber/red/blue …), redéfini en sombre : la feuille ne porte AUCUN hex (styles.test ②). Les
    règles écrivent --tbd-or* (le mot « gold » dans une valeur de couleur est lu comme la couleur nommée, banc ②). Seule
-   variable locale : --tb3b-feld, la base de largeur d'un champ dans une rangée (12rem). */
-.tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:var(--tbd-s7);--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:52px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1)}
-[data-theme=dark] .tb-modul[data-design]{--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-schatten:var(--sh-1)}
-@media(max-width:640px){.tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px}}
-@media(prefers-reduced-motion:reduce){.tb-modul[data-design]{--tbd-tr:0ms}}
-.tb-modul[data-design]{--tb3b-feld:12rem}
+   variable locale : --tb3b-feld, la base de largeur d'un champ dans une rangée (12rem). Sélecteur de la couche :
+   « .tb-modul[data-design]:where(*) » — même élément, même spécificité que « .tb-modul[data-design] », mais une autre écriture :
+   la §31 (Schrift) pose déjà « .tb-modul[data-design]{…} », et le banc ⑧ de parcours-complet refuse qu'un même sélecteur
+   vive dans deux étapes. */
+.tb-modul[data-design]:where(*){--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:var(--tbd-s7);--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:52px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1)}
+[data-theme=dark] .tb-modul[data-design]:where(*){--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-schatten:var(--sh-1)}
+@media(max-width:640px){.tb-modul[data-design]:where(*){--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px}}
+@media(prefers-reduced-motion:reduce){.tb-modul[data-design]:where(*){--tbd-tr:0ms}}
+.tb-modul[data-design]:where(*){--tb3b-feld:12rem}
 /* 1 · Le socle commun de MES écrans (racines : Stamm, Lernen, Vertretung, Aufträge, Abläufe, Zielgespräche, et le Stand,
    qui porte lui-même data-design) : texte 15/1.6, libellés 13 px à 8 px du champ, champs et boutons de 44 px au rayon
    12, focus en anneau d'or profond de 2 px avec écart, transitions de 140 ms coupées sous reduced-motion. */
@@ -1207,6 +1210,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,3fr) minmax(calc(var(--tb3b-feld) * 1.5),2fr);column-gap:var(--tbd-sektion);align-items:start}
   .tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>:not(.tb-stamm-form){grid-column:1}
   .tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>.tb-stamm-form{grid-column:2}
+  /* planche « Zustände » : « Gespeichert — n Änderungen » et les erreurs du lot en tête de la colonne de droite */
+  .tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>:is(.tb-fehler,.tb-gespeichert){grid-column:2}
 }
 /* les onglets : le mot seul, souligné d'or quand il est actif ; un filet très léger dessous */
 .tb-modul[data-design] .tb-modul.tb-stamm>.tb-reiter{gap:0 var(--tbd-s1);border-bottom-color:var(--tbd-line-weich)}
