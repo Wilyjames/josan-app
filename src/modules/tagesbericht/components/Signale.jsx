@@ -20,6 +20,7 @@ import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native
 import { useStamm } from "../hooks.js";
 import { tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtDesignAn } from "../schalter.js";   // M9 schrift2 · Signale (capture GF) : sous la clé design seulement
 import { aktiveFunktionen, faelleJeFunktion, signalAufgaben, signalGeaendert, signalOp, signaleTabelle, vorschlaegeOps } from "../signale.js";
 // R2 du k97p : la tuile compte les FAITS de la file des décisions (la lecture de la réserve KW, WochenVorrat.jsx)
 import { heuteIso } from "../../../lib/dates.js";
@@ -34,6 +35,25 @@ const WARNUNG = Object.freeze({
   aufgabe_archiviert: "Aufgabe archiviert",
 });
 const vorratAnSicher = () => { try { return tagesberichtVorratAn() === true; } catch { return false; } };
+const designAnSicher = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
+
+/** M9 schrift2 · Signale (clé design) : l'avertissement d'une ligne, SOUS le texte, à la ligne, sans chevauchement
+ *  (hier : la boîte .tb-fehler posée en ligne débordait sur le libellé et la proposition). Une PROPOSITION dont la
+ *  fonction ou la tâche manque au Stamm n'est pas une erreur : une note grise (« Vorschlag nicht im Stamm », le choix
+ *  reste « — Funktion wählen — » ; ou « Aufgabe nicht im Stamm »). Une ligne de la GF dont la fonction ou la tâche a
+ *  disparu garde l'avertissement rouge. */
+function SignalWarnung({ z }) {
+  if (!z.warnung) return null;
+  if (z.warnung === "funktion_fehlt" && !z.gesetzt) {
+    return <span className="tb-hinweis tb-signal-notiz" data-warnung="vorschlag_nicht_im_stamm">{tt("Vorschlag nicht im Stamm")}</span>;
+  }
+  // M8 (26.11) : une PROPOSITION dont la tâche manque n'est pas une erreur non plus : note grise ; le rouge reste pour une
+  // ligne POSÉE dont la tâche a disparu (aufgabe_archiviert).
+  if (z.warnung === "aufgabe_fehlt" && !z.gesetzt) {
+    return <span className="tb-hinweis tb-signal-notiz" data-warnung="aufgabe_fehlt">{tt("Aufgabe nicht im Stamm — ohne feste Aufgabe")}</span>;
+  }
+  return <span className="tb-fehler tb-signal-warnung" data-warnung={z.warnung}>{tt(WARNUNG[z.warnung])}</span>;
+}
 const fehlerText = (r) => fehlerKlartext(String((r && (r.fehler && (r.fehler.message ?? r.fehler))) || tt("Nicht gespeichert — bitte erneut versuchen.")));
 
 /** Une ligne de la table : la proposition, les choix, le geste. */
@@ -42,12 +62,13 @@ function SignalZeile({ z, stamm, heute, wahl, onWahl, onSenden, laeuft }) {
   const aufgaben = wahl.funktion_id ? signalAufgaben(stamm, wahl.funktion_id, heute) : [];
   const op = signalOp({ typ: z.typ, ...wahl });
   const geaendert = signalGeaendert(z, wahl);
-  const vorschlag = z.vorschlag ? `${tt("Vorschlag")}: ${z.vorschlag.funktion_id} · ${z.vorschlag.aufgabe}` : tt("von der GF gesetzt");
+  const vorschlag = z.vorschlag ? `${tt("Vorschlag")}: ${z.vorschlag.funktion_id} · ${z.vorschlag.aufgabe == null ? tt("ohne feste Aufgabe") : z.vorschlag.aufgabe}` : tt("von der GF gesetzt");
   return (
     <li className="tb-stamm-zeile" data-signal={z.typ} data-stand={z.gesetzt ? "gesetzt" : "vorschlag"}>
       <span><code>{z.typ}</code> <span className="tb-hinweis">{vorschlag}</span>
         {z.gesetzt ? <span className="tb-gespeichert">{` · ${tt("gesetzt")}`}{z.gesetzt.aktiv ? "" : ` (${tt("aus")})`}</span> : null}
-        {z.warnung ? <span className="tb-fehler" data-warnung={z.warnung}>{` · ${tt(WARNUNG[z.warnung])}`}</span> : null}</span>
+        {designAnSicher() ? <SignalWarnung z={z} />
+          : z.warnung ? <span className="tb-fehler" data-warnung={z.warnung}>{` · ${tt(WARNUNG[z.warnung])}`}</span> : null}</span>
       <JosanWahl aria-label={`${tt("Funktion")} · ${z.typ}`} value={wahl.funktion_id || ""}
         onChange={(e) => onWahl({ ...wahl, funktion_id: e.target.value, thema_id: null })}>
         <option value="">{tt("— Funktion wählen —")}</option>

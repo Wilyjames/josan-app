@@ -50,6 +50,7 @@ import { FELDER, TEXT_MAX } from "../konstanten.js";
 import { tagesberichtDesignAn } from "../schalter.js";
 import { reinText, istLeer } from "../textFormat.js";
 import SchreibFeld from "./SchreibFeld.jsx";
+import SchriftWahl from "./SchriftWahl.jsx";   // M9 schrift2 (clé design) : « Schrift » et « Größe » dans chaque Kasten
 import TextAnzeige from "./TextAnzeige.jsx";
 
 /** F1 : l'aperçu d'une tâche repliée — la 1re ligne de son Erledigt, en texte nu, sans préfixe de liste.
@@ -164,7 +165,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
         ) : <h4 id={titelId}>{thema && thema.titel}</h4>}
         {frist != null ? frist : null}
       </header>
-      {(Array.isArray(felder) ? FELDER.filter((f) => felder.includes(f.key)) : FELDER).map((f) => {
+      {(Array.isArray(felder) ? FELDER.filter((f) => felder.includes(f.key)) : FELDER).map((f, feldNr) => {
         const feldId = basis + "-" + f.key;
         const hinweisId = feldId + "-hinweis";
         const zaehlerId = feldId + "-zaehler";
@@ -207,6 +208,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
               aria-invalid={meldung ? "true" : undefined}
               aria-describedby={[hinweisId, zaehlerId, meldung ? fehlerId : ""].filter(Boolean).join(" ")}
               onChange={(text) => { if (typeof onAendern === "function") onAendern(f.key, text); }}
+              {...(design && feldNr === 0 ? { werkzeugEnde: <SchriftWahl kompakt /> } : {})}
             />
             {typeof feldZusatz === "function" ? feldZusatz(f.key, wert) : null}
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}

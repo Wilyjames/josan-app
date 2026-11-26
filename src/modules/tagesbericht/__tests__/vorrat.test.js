@@ -16,8 +16,10 @@ import {
   VORRAT_LOHN_REGELN, VORRAT_LOHN_WORTTEILE, VORRAT_STANDARD, istLohnRegel, wochenvorrat, vorratKw, geplantZeile, uebernahmeTage, geplantMitZeile,
 } from "../vorrat.js";
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, entscheidungen } from "../../../lib/entscheidungen.js";
+import { SIGNALE_C2_TYPEN } from "../signale.js";
 
 const MIG = path.join(process.cwd(), "supabase", "migrations", "20261125210000_tagesbericht_vorrat.sql");
+const MIG_STD = path.join(process.cwd(), "supabase", "migrations", "20261126250000_tagesbericht_vorrat_standard_reell.sql");
 const sqlListe = (name) => {
   const t = fs.readFileSync(MIG, "utf8").replace(/--[^\n]*/g, "");
   const m = new RegExp(`function public\\.${name}\\(\\)[\\s\\S]*?select array\\[([\\s\\S]*?)\\]::text\\[\\]`).exec(t);
@@ -72,22 +74,26 @@ describe("① jumelles SQL ↔ client (liste fermée relue par M8.ersatz-m3)", (
   it("VORRAT_LOHN_WORTTEILE = tagesbericht_vorrat_lohn_wortteile() du fichier de migration, au caractère près", () => {
     expect(sqlListe("tagesbericht_vorrat_lohn_wortteile")).toEqual([...VORRAT_LOHN_WORTTEILE]);
   });
-  it("VORRAT_STANDARD (table validée, bus ayfw) = tagesbericht_vorrat_standard() du fichier de migration, au caractère près", () => {
-    const t = fs.readFileSync(MIG, "utf8").replace(/--[^\n]*/g, "");
+  // Lot Signale (bus n1ik) : la DERNIÈRE migration qui définit tagesbericht_vorrat_standard() est 20261126250000 (38 lignes).
+  it("VORRAT_STANDARD (table réelle, bus n1ik) = tagesbericht_vorrat_standard() de la dernière migration (250000), au caractère près", () => {
+    const t = fs.readFileSync(MIG_STD, "utf8").replace(/--[^\n]*/g, "");
     const m = /function public\.tagesbericht_vorrat_standard\(\)[\s\S]*?select '(\[[\s\S]*?\])'::jsonb/.exec(t);
     expect(m).not.toBeNull();
     expect(JSON.parse(m[1])).toEqual(VORRAT_STANDARD.map((x) => ({ ...x })));
   });
-  it("VORRAT_STANDARD : 27 lignes fermées, codes réels, un typ = une fonction, AUCUNE règle de paie, aucun uuid", () => {
+  it("VORRAT_STANDARD : 38 lignes fermées (27 règles réelles + 11 typs C2), un typ = une fonction, AUCUNE règle de paie, aucun uuid", () => {
     const echt = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel));
-    expect(VORRAT_STANDARD).toHaveLength(27);
-    expect(new Set(VORRAT_STANDARD.map((x) => x.typ)).size).toBe(27);
+    expect(VORRAT_STANDARD).toHaveLength(38);
+    expect(new Set(VORRAT_STANDARD.map((x) => x.typ)).size).toBe(38);
+    expect(VORRAT_STANDARD.filter((x) => echt.has(x.typ))).toHaveLength(27);
+    expect(VORRAT_STANDARD.filter((x) => SIGNALE_C2_TYPEN.includes(x.typ))).toHaveLength(11);
     for (const x of VORRAT_STANDARD) {
-      expect(echt.has(x.typ), x.typ).toBe(true);
+      expect(echt.has(x.typ) !== SIGNALE_C2_TYPEN.includes(x.typ), x.typ).toBe(true);
       expect(istLohnRegel(x.typ), x.typ).toBe(false);
       expect(x.funktion_id).toMatch(/^[a-z0-9_]{2,40}$/);
-      expect(x.aufgabe.length).toBeGreaterThan(3);
+      expect(x.aufgabe === null || (typeof x.aufgabe === "string" && x.aufgabe.length > 3), x.typ).toBe(true);
     }
+    expect(VORRAT_STANDARD.filter((x) => x.aufgabe === null)).toHaveLength(5);
     expect(JSON.stringify(VORRAT_STANDARD)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);
     expect(Object.isFrozen(VORRAT_STANDARD) && Object.isFrozen(VORRAT_STANDARD[0])).toBe(true);
   });

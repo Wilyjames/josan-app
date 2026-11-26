@@ -64,6 +64,8 @@ function speicherStellen({ kaputt = false } = {}) {
 }
 /** Les lectures du réglage Schrift depuis le dernier remise à zéro (l'espion de la réserve R1). */
 const schriftLesungen = () => D.gelesen.filter((k) => /^tagesbericht:schrift/.test(k));
+/** La première paire Schrift / Größe rendue (M9 schrift2 : celle du premier Kasten ; d'autres JosanWahl précèdent). */
+const wahlPaar = () => [D.wahlen.find((w) => w["data-wahl"] === "schrift"), D.wahlen.find((w) => w["data-wahl"] === "groesse")];
 function rendern(el) { D.speicher = demoSpeicherErstellen({ heute: HEUTE }); D.wahlen = []; return renderToStaticMarkup(el); }
 const mein = (p = {}) => rendern(<MeinTagesbericht heute={HEUTE} ansicht="tag" {...p} />);
 const team = (start = "lesen") => rendern(<TagesberichteTeam heute={HEUTE} start={start} />);
@@ -125,10 +127,12 @@ describe("② clé AN : les variables sur le conteneur, le contrôle, le choix r
     const h = mein();
     traegt(modulTag(h), "system", "normal");
     expect(TAGESBERICHT_CSS).toContain(`.tb-modul[data-design]{--tb-schrift:${stapel("system")};--tb-schriftgroesse:${groesse("normal")}}`);
-    expect(h).toMatch(/class="tb-schriftwahl" role="group" aria-label="Schrift und Größe"/);
+    // M9 schrift2 : le contrôle vit dans la barre d'outils de chaque Kasten (variante compacte), plus au-dessus du jour
+    expect(h).toMatch(/class="tb-schriftwahl tb-schriftwahl--kompakt" role="group" aria-label="Schrift und Größe"/);
+    expect(h).not.toMatch(/class="tb-schriftwahl" role="group"/);
     expect(h).toContain(">Schrift</span>");
     expect(h).toContain(">Größe</span>");
-    const [s, g] = D.wahlen;
+    const [s, g] = wahlPaar();
     expect(s["data-wahl"]).toBe("schrift");
     expect(g["data-wahl"]).toBe("groesse");
   });
@@ -144,7 +148,7 @@ describe("② clé AN : les variables sur le conteneur, le contrôle, le choix r
   it("un choix fait au contrôle s'écrit dans le navigateur, et le conteneur le relit au rendu suivant", () => {
     karte(AN);
     mein();
-    const [s, g] = D.wahlen;
+    const [s, g] = wahlPaar();
     s.onChange({ target: { value: "times" } });
     g.onChange({ target: { value: "sehrgross" } });
     expect(globalThis.localStorage.getItem("tagesbericht:schrift")).toBe("times");

@@ -4,7 +4,8 @@
 //  Aucun import React, aucune I/O : le Stamm (tagesbericht_stamm_lesen, qui rend déjà `signale`) entre, des lignes
 //  à montrer et des ops à envoyer sortent. Le banc : __tests__/signale.test.js.
 //
-//  · LES PROPOSITIONS : la table validée de T2 §4.3 (VORRAT_STANDARD de vorrat.js, jumelle du serveur) PUIS les
+//  · LES PROPOSITIONS : la table validée (VORRAT_STANDARD de vorrat.js, jumelle du serveur ; 38 règles depuis le 26.11 :
+//    T2 §4.3 puis C2, sur les fonctions réelles) — à l'origine, T2 §4.3 PUIS les
 //    correspondances que les fiches C2 écrivent en clair (docs/schalter/entscheidungen-*.md, lot C2 : six familles
 //    de règles neuves dans la file). Ce ne sont QUE des propositions : elles pré-remplissent l'écran, la GF les valide
 //    une à une (ou « Alle Vorschläge übernehmen ») — RIEN n'est écrit sans son clic.
@@ -19,27 +20,18 @@
 // ============================================================
 import { VORRAT_STANDARD, istLohnRegel, wochenvorrat } from "./vorrat.js";
 
-/** Les correspondances des fiches C2 (origin/m3/tb-c2c4, docs/schalter/entscheidungen-*.md, § « Zuordnung Signal →
- *  Funktion → Aufgabe ») : la proposition de T2 §4.3 pour les règles neuves. Liste fermée, aucune règle de paie. */
-export const SIGNALE_C2 = Object.freeze([
-  ["anforderung_ueberfaellig_bestaetigung", "disposition", "Anforderungen nachfassen"],
-  ["anforderung_ueberfaellig_ln", "ln", "Anforderungen nachfassen"],
-  ["anforderung_ueberfaellig_kraftstoff", "tank", "Anforderungen nachfassen"],
-  ["anforderung_ueberfaellig_verfuegbarkeit", "disposition", "Anforderungen nachfassen"],
-  ["anforderung_ueberfaellig_anschlaege", "disposition", "Anforderungen nachfassen"],
-  ["anforderung_ueberfaellig_checkliste", "disposition", "Anforderungen nachfassen"],
-  ["tausch_offen", "disposition", "Tauschanträge entscheiden"],
-  ["lv_alarm", "projekte", "Nachträge / LV-Budget nachfassen"],
-  ["bestand_niedrig", "material", "Nachbestellen"],
-  ["fahrzeug_bedarf", "fuhrpark", "Fahrzeuge zuteilen"],
-  ["rechnung_fehlt", "ln", "Rechnungen zuordnen"],
-].map(([typ, funktion_id, aufgabe]) => Object.freeze({ typ, funktion_id, aufgabe })));
+/** Les règles neuves des fiches C2 (origin/m3/tb-c2c4, docs/schalter/entscheidungen-*.md) : depuis le tableau re-validé
+ *  de M8 (26.11, 38 règles), leur signal → fonction → tâche vit DANS VORRAT_STANDARD (la jumelle du serveur, une seule
+ *  source) ; cette liste ne dit plus que QUELLES lignes viennent des fiches C2 (`quelle` = "c2"). Liste fermée. */
+export const SIGNALE_C2_TYPEN = Object.freeze(["anforderung_ueberfaellig_bestaetigung", "anforderung_ueberfaellig_ln",
+  "anforderung_ueberfaellig_kraftstoff", "anforderung_ueberfaellig_verfuegbarkeit", "anforderung_ueberfaellig_anschlaege",
+  "anforderung_ueberfaellig_checkliste", "tausch_offen", "lv_alarm", "bestand_niedrig", "fahrzeug_bedarf", "rechnung_fehlt"]);
+export const SIGNALE_C2 = Object.freeze(VORRAT_STANDARD.filter((x) => SIGNALE_C2_TYPEN.includes(x.typ)));
 
-/** Toutes les propositions, dans l'ordre : T2 §4.3 (validée), puis C2. `quelle` dit d'où vient la ligne. */
-export const SIGNAL_VORSCHLAEGE = Object.freeze([
-  ...VORRAT_STANDARD.map((x) => Object.freeze({ ...x, quelle: "standard" })),
-  ...SIGNALE_C2.map((x) => Object.freeze({ ...x, quelle: "c2" })),
-].filter((x) => !istLohnRegel(x.typ)));
+/** Toutes les propositions, dans l'ordre du tableau validé (T2 §4.3 puis C2). `quelle` dit d'où vient la ligne. */
+export const SIGNAL_VORSCHLAEGE = Object.freeze(VORRAT_STANDARD
+  .map((x) => Object.freeze({ ...x, quelle: SIGNALE_C2_TYPEN.includes(x.typ) ? "c2" : "standard" }))
+  .filter((x) => !istLohnRegel(x.typ)));
 
 const TYP_RE = /^[a-z0-9_]{2,60}$/;
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -93,9 +85,11 @@ export function signaleTabelle(stamm, heute = "") {
       wahl = { funktion_id: g.funktion_id, thema_id: g.thema_id && t && t.archiviert !== true ? g.thema_id : null, aktiv: g.aktiv };
     } else {
       const fDa = funk.has(vorschlag.funktion_id);
-      const t = fDa ? signalAufgaben(stamm, vorschlag.funktion_id, heute).find((x) => text(x.titel) === vorschlag.aufgabe) : null;
+      // aufgabe null (tableau validé du 26.11) : sans tâche, VOULU — aucun avertissement, « Ohne feste Aufgabe »
+      const ohneAufgabe = vorschlag.aufgabe == null;
+      const t = fDa && !ohneAufgabe ? signalAufgaben(stamm, vorschlag.funktion_id, heute).find((x) => text(x.titel) === vorschlag.aufgabe) : null;
       if (!fDa) warnung = "funktion_fehlt";
-      else if (!t) warnung = "aufgabe_fehlt";
+      else if (!t && !ohneAufgabe) warnung = "aufgabe_fehlt";
       wahl = { funktion_id: fDa ? vorschlag.funktion_id : "", thema_id: t ? t.id : null, aktiv: true };
     }
     return { typ, quelle, vorschlag: vorschlag ? { funktion_id: vorschlag.funktion_id, aufgabe: vorschlag.aufgabe } : null,

@@ -39,6 +39,7 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
 import { VORRAT_SCHALTER } from "../schalter.js";
 import { VORRAT_LOHN_REGELN, VORRAT_STANDARD, istLohnRegel } from "../vorrat.js";
+import { SIGNALE_C2_TYPEN } from "../signale.js";
 import { DEMO_VORRAT_SIGNALE, demoVorratAuf, demoVorratWelt } from "../vorratDemo.js";
 import { demoSpeicherErstellen, DEMO_ICH } from "../demo.js";
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, ENTSCHEIDUNG_REF_TABELLE } from "../../../lib/entscheidungen.js";
@@ -309,8 +310,9 @@ describe("④ sources et démo", () => {
     const src = lire("src/modules/tagesbericht/components/WochenVorrat.jsx");
     expect([...src.matchAll(/\bko\.([a-zA-Z]+)\(/g)].map((m) => m[1])).toEqual(["todoSpeichern"]);
   });
-  it("la table validée (VORRAT_STANDARD) et les lignes de démo : codes réels, aucune règle de paie ; la migration n'écrit aucune ligne", () => {
-    const echt = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel));
+  // Lot Signale (bus n1ik) : la table réelle porte aussi les 11 typs des fiches C2 (hors entscheidungen.js, codes des fiches).
+  it("la table validée (VORRAT_STANDARD) et les lignes de démo : codes réels (ou typs C2), aucune règle de paie ; la migration n'écrit aucune ligne", () => {
+    const echt = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel).concat(SIGNALE_C2_TYPEN));
     for (const x of [...VORRAT_STANDARD, ...DEMO_VORRAT_SIGNALE]) {
       expect(echt.has(x.typ), x.typ).toBe(true);
       expect(istLohnRegel(x.typ), x.typ).toBe(false);

@@ -4,6 +4,8 @@
 //  ?k=design,josan,vorschlag  les clés tagesbericht:<k> allumées (avec tagesbericht:modul) ; aucune : le module seul.
 //  ?dark=1                   html[data-theme=dark].
 //  ?team=<onglet>            « Tagesberichte · Team » ouvert sur cet onglet, au lieu de « Mein Tagesbericht ».
+//  ?stamm=echt               (sans la démo) le Stamm lu est celui de la fixture m9-stamm-echt.js : les fonctions RÉELLES et les
+//                            titres de la table signal → fonction → tâche (bus actq, option C) ; la démo reste telle quelle.
 //  ?rolle=admin|gf           sans la démo : un client simulé où tagesbericht_gf_punkte_offen rend darf_schliessen
 //                            false (l'Administration) ou true (la GF) ; toute autre RPC est refusée (42501) (n° 12).
 //  ?namen=1                  (avec rolle) tagesbericht_team rend deux personnes inventées (adresses seules) et
@@ -18,6 +20,7 @@ import TagesberichteTeam from "../../components/TagesberichteTeam.jsx";
 import { _bancDialogClientSetzen } from "../../dialogRepository.js";
 import { _bancClientSetzen } from "../../repository.js";
 import { _bancKontenNamenClientSetzen } from "../../kontenNamen.js";
+import { stammEcht } from "./m9-stamm-echt.js";
 
 const q = new URLSearchParams(location.search);
 const karte = { "tagesbericht:modul": "an" };
@@ -40,6 +43,20 @@ if (rolle) {
   _bancKontenNamenClientSetzen(client);
 }
 schalterLeserSetzen(() => karte);
+if (!rolle && q.get("stamm") === "echt") {
+  // hors démo (le magasin de démo est gelé) : un client de banc qui ne rend QUE le Stamm de la fixture ; toute autre
+  // RPC est refusée (42501), aucun réseau. window.__rpc : les RPC appelées.
+  setDemo(false);
+  window.__rpc = [];
+  const client = { rpc: async (name) => {
+    window.__rpc.push(name);
+    if (name === "tagesbericht_stamm_lesen") return { data: { einstellungen: { standardzeit: { von: "07:00", bis: "16:00" } }, ...stammEcht(), zuordnungen: [], personen: [] }, error: null };
+    return { data: null, error: { code: "42501", message: "Keine Berechtigung" } };
+  } };
+  _bancDialogClientSetzen(client);
+  _bancClientSetzen(client);
+  _bancKontenNamenClientSetzen(client);
+}
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 
 const s = document.createElement("style");

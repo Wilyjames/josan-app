@@ -85,7 +85,7 @@ import MeinZielgespraech from "./MeinZielgespraech.jsx";
 // DESIGN TB.2 lot 8 (décision n° 1) : la semaine en miniature, sous tagesbericht:design et dans la vue Tag seulement.
 import MiniWoche from "./MiniWoche.jsx";
 // Lot « Schrift » (26.11.2026) : police et taille du lecteur, sous tagesbericht:design seulement (variables CSS du conteneur).
-import SchriftWahl, { useSchrift } from "./SchriftWahl.jsx";
+import { useSchrift } from "./SchriftWahl.jsx";   // M9 schrift2 : la paire vit dans chaque Kasten (ThemaKarte)
 // DESIGN TB.2 n° 15 / 16 : les cases de la colonne de contexte que TagEditor remplit par un portail (clé design, vue Tag).
 import { KontextFachContext } from "../kontextFach.js";
 
@@ -428,8 +428,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
-            {/* Lot « Schrift » : « Schrift » et « Größe », discrets, au-dessus du jour (vue Tag : la saisie et les jours passés) */}
-            {designFrueh && !fehler && !laedt && bericht ? <SchriftWahl /> : null}
+            {/* Lot « Schrift » → M9 schrift2 (demande de la GF) : « Schrift » et « Größe » ne sont plus au-dessus du jour,
+                mais dans la barre d'outils de CHAQUE Kasten (ThemaKarte → SchriftWahl kompakt) ; le réglage reste unique */}
             <KontextFachContext.Provider value={designFrueh ? { josan: josanFach, seit: seitFach } : null}>{inhalt}</KontextFachContext.Provider>
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>
