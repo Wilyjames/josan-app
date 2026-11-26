@@ -430,9 +430,25 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(km, "KontingentMarke.jsx : le portail vise le corps, après un clic").toMatch(/\{auf && typeof document !== "undefined" && createPortal\(<KontingentPanel [^>]*\/>, document\.body\)\}/);
       expect(km, "KontingentMarke.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
     }
+    //  26.11.2026 · TAGESBERICHT DESIGN TB.2 n° 15 / n° 16 (M9, c7fdc48f4f ; clé tagesbericht:design ; R2a du k97p final) —
+    //  UN PORTAIL QUI N'EST PAS UN VOILE : `modules/tagesbericht/components/TagEditor.jsx` (imFach) rend la carte du soir
+    //  « Josan · Dein Tag » et le bloc « Seit deinem letzten Bericht » / « Aus dem Cockpit » dans les CASES de la colonne de
+    //  contexte que « Mein Tagesbericht » pose dans sa grille (.tb-zwei, nœuds passés par kontextFach.js) : ces blocs vivent
+    //  de l'état de saisie du TagEditor, mais leur place est dans la colonne. Aucun `position: fixed`, jamais le corps.
+    //  Clé AUS (ou lecture d'un autre, autres vues) : la case est null, AUCUN portail n'est monté, tout reste à sa place
+    //  d'hier. Vérifié ici : un seul appel, la cible est la case, jamais le corps, et seulement quand la case existe.
+    {
+      const te = readFileSync(join(RACINE, "modules", "tagesbericht", "components", "TagEditor.jsx"), "utf8");
+      expect((te.match(/createPortal\(/g) || []).length, "TagEditor.jsx : un seul appel").toBe(1);
+      expect(te, "TagEditor.jsx : la cible est la case de contexte, seulement si elle existe")
+        .toContain("const imFach = (fach, inhalt) => (fach && inhalt ? createPortal(inhalt, fach) : inhalt);");
+      expect(te, "TagEditor.jsx : jamais le corps").not.toMatch(/document\.body/);
+      const kf = readFileSync(join(RACINE, "modules", "tagesbericht", "kontextFach.js"), "utf8");
+      expect(kf, "kontextFach.js : la case vient de la grille de Mein Tagesbericht, null hors clé").toContain("Hors de ce contexte (clé AUS, lecture d'un autre, autres vues) : null");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

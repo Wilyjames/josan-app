@@ -20,6 +20,12 @@
 //  que le doc ; aucun commit de la branche ne porte l'aide à trois couches avec App.jsx à mi-chemin.
 //  C (26.11.2026, jeton M8, docs/tagesbericht/C-APP-PATCH.md) : quatrième couche, App.jsx l.6127 seule, posée sur
 //  l'« après » d'A12 ; « gesetzt » = base + A10 + A12 + AERSATZ + C (clé `tagesbericht:vorrat` AUS : props non lues).
+//  C2 et SIGNALE (26.11.2026, jeton M8, m3/tb-app2) : cinquième et sixième couches, App.jsx seul.
+//   · C2 (docs/tagesbericht/C2-APP-PATCH.md) : l.200, 4524, 4577, aucune ligne d'une autre couche ;
+//   · SIGNALE (docs/tagesbericht/SIGNALE-APP-PATCH.md) : l.6127, posée sur l'« après » de C. Le doc ne donne pas la ligne
+//     entière mais UN remplacement dans la ligne (deux extraits ```js « Avant » / « Après ») : le bloc se BÂTIT ici en
+//     remplaçant, dans l'« après » de C, l'extrait « avant » (présent UNE fois, sinon fehler) par l'extrait « après ».
+//  « gesetzt » = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE (clés entscheidungen:* et tagesbericht:signale AUS : rien).
 // ============================================================
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -41,6 +47,8 @@ export const SCHICHTEN = Object.freeze([
   { wer: "A12", doc: "A12-APP-PATCH.md", de: "d'A12", feld: "a12" },
   { wer: "AERSATZ", doc: "AERSATZ-APP-PATCH.md", de: "d'AERSATZ", feld: "aersatz" },
   { wer: "C", doc: "C-APP-PATCH.md", de: "de C", feld: "c" },
+  { wer: "C2", doc: "C2-APP-PATCH.md", de: "de C2", feld: "c2" },
+  { wer: "SIGNALE", doc: "SIGNALE-APP-PATCH.md", de: "de SIGNALE", feld: "signale", extrait: true },
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -48,6 +56,8 @@ export const GENANNT = Object.freeze({
   A12: { app: [717, 4037, 6127], entete: [25], gate: [] },
   AERSATZ: { app: [6126], entete: [], gate: [] },
   C: { app: [6127], entete: [], gate: [] },
+  C2: { app: [200, 4524, 4577], entete: [], gate: [] },
+  SIGNALE: { app: [6127], entete: [], gate: [] },
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */
@@ -59,6 +69,18 @@ const TITEL = { Ligne: "app", "enteteModell.js · ligne": "entete", "AuthGate.js
 export function bloeckeAus(doc) {
   const re = /^## (Ligne|enteteModell\.js · ligne|AuthGate\.jsx · ligne) (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/gm;
   return [...doc.matchAll(re)].map((m) => ({ datei: TITEL[m[1]], n: Number(m[2]), vorher: m[3], nachher: m[4] }));
+}
+/** SIGNALE : « ## Ligne N » puis deux extraits ```js (avant, après), posés DANS la ligne laissée par la couche précédente.
+ *  Rend { bloecke, fehler } ; l'extrait « avant » doit être UNE fois dans la ligne de base de la couche. */
+export function extraitBloecke(doc, frueher) {
+  const m = /^## Ligne (\d+)\n[\s\S]*?```js\n([^\n]+)\n```[\s\S]*?```js\n([^\n]+)\n```/m.exec(doc);
+  if (!m) return { bloecke: [], fehler: ["SIGNALE-APP-PATCH.md : ni « ## Ligne N » ni les deux extraits ```js"] };
+  const n = Number(m[1]), vor = m[2], nach = m[3];
+  const unter = frueher(n);
+  if (unter == null) return { bloecke: [], fehler: [`SIGNALE-APP-PATCH.md : la ligne ${n} n'est l'« après » d'aucune couche précédente`] };
+  const fois = unter.split(vor).length - 1;
+  if (fois !== 1) return { bloecke: [], fehler: [`SIGNALE-APP-PATCH.md : l'extrait « avant » est ${fois} fois dans la ligne ${n} (une seule attendue)`] };
+  return { bloecke: [{ datei: "app", n, vorher: unter, nachher: unter.replace(vor, nach), extrait: { vor, nach } }], fehler: [] };
 }
 /** Remplacer des lignes (une pour une), en exigeant l'état d'arrivée de chacune : rend { zeilen, fehler }. */
 function ersetzen(zeilen, bloecke, von, nach, wer, pfad) {
@@ -73,9 +95,17 @@ function ersetzen(zeilen, bloecke, von, nach, wer, pfad) {
 
 /** L'état des trois fichiers, la base d'hier reconstruite, et la liste des fehler (vide = un des deux états admis). */
 export function patchStand() {
-  const B = Object.fromEntries(SCHICHTEN.map((s) => [s.wer, bloeckeAus(lies("docs", "tagesbericht", s.doc))]));
   const fehler = [];
+  const B = {};
   for (const s of SCHICHTEN) {
+    if (!s.extrait) { B[s.wer] = bloeckeAus(lies("docs", "tagesbericht", s.doc)); continue; }
+    const k = SCHICHTEN.indexOf(s);
+    const frueher = (n) => { for (const t of SCHICHTEN.slice(0, k).reverse()) { const b = (B[t.wer] || []).find((x) => x.datei === "app" && x.n === n); if (b) return b.nachher; } return null; };
+    const r = extraitBloecke(lies("docs", "tagesbericht", s.doc), frueher);
+    B[s.wer] = r.bloecke; fehler.push(...r.fehler);
+  }
+  for (const s of SCHICHTEN) {
+    if (s.extrait) continue;
     const avant = (lies("docs", "tagesbericht", s.doc).match(/^#### avant$/gm) || []).length;
     if (avant !== B[s.wer].length) fehler.push(`${s.doc} : ${avant} « avant » pour ${B[s.wer].length} blocs lus — un bloc mal formé`);
     for (const id of Object.keys(DATEIEN)) {
@@ -117,17 +147,17 @@ export function patchStand() {
       if (!f.length) { zustand = "gesetzt"; basisZeilen = w; }
       else {
         zustand = "anders";
-        fehler.push(`${d.pfad} : ni « offen » ni « gesetzt » (A10, A12, AERSATZ puis C) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
+        fehler.push(`${d.pfad} : ni « offen » ni « gesetzt » (A10, A12, AERSATZ, C, C2 puis SIGNALE) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
       }
     }
     const basis = basisZeilen ? basisZeilen.join("\n") : null;
     if (basis !== null && sha256(basis) !== d.basisSha256)
       fehler.push(`${d.pfad} : la base d'hier reconstruite a l'empreinte ${sha256(basis)} au lieu de ${d.basisSha256} — une ligne a changé HORS des lignes du patch ; la relire, puis réépingler DATEIEN dans _patchStand.js en disant pourquoi`);
     if (zustand === "gesetzt") {
-      // aller : base + A10 + A12 + AERSATZ + C = le fichier vivant, aux octets près ; seules les lignes nommées diffèrent
+      // aller : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE = le fichier vivant, aux octets près ; seules les lignes nommées diffèrent
       let w = basisZeilen;
       for (const p of plan) { const r = ersetzen(w, p.bloecke, "vorher", "nachher", p.de, d.pfad); w = r.zeilen; fehler.push(...r.fehler); }
-      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ + C n'est pas le fichier vivant aux octets près`);
+      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE n'est pas le fichier vivant aux octets près`);
       const diff = basisZeilen.map((z, i) => (z === liveZeilen[i] ? null : i + 1)).filter(Boolean);
       if (basisZeilen.length !== liveZeilen.length || JSON.stringify(diff) !== JSON.stringify(genannt))
         fehler.push(`${d.pfad} : base et fichier vivant diffèrent aux lignes ${JSON.stringify(diff)} au lieu de ${JSON.stringify(genannt)}`);
@@ -136,7 +166,7 @@ export function patchStand() {
       ...Object.fromEntries(plan.map((p) => [p.feld, p.bloecke])) };
   }
   const zustaende = [...new Set(Object.values(dateien).map((x) => x.zustand))];
-  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ puis C) ou pas du tout`);
+  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ, C, C2 puis SIGNALE) ou pas du tout`);
   const zustand = zustaende.length === 1 && zustaende[0] !== "anders" ? zustaende[0] : "anders";
-  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, dateien };
+  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, dateien };
 }

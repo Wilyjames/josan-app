@@ -49,6 +49,6 @@ describe("AUD-D15-003 — producteurs QM", () => {
     const app = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain('const qmMenue=useQmQuellen({week,aktivEinweisung:brauchtQuelle(drole,["einweisungFehlt"]),aktivKontrolle:brauchtQuelle(drole,["kontrolleOffen"])});');
     expect(app).toContain("...nkMenue,...qmMenue,");
-    expect(app).toContain("koSchale.gelesen,koSchale.entscheidungen,qmMenue,minuteTick]);");
+    expect(app).toContain("koSchale.gelesen,koSchale.entscheidungen,qmMenue,minuteTick,c2Menue]);");   // C2 posé (m3/tb-app2) : c2Menue ferme la liste
   });
 });

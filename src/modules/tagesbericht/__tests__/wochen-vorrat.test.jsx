@@ -335,14 +335,19 @@ describe("④ sources et démo", () => {
 
 // ⑤ ------------------------------------------------------------------------------------------------
 describe("⑤ le câblage : docs/tagesbericht/C-APP-PATCH.md (une ligne remplacée, posée par le jeton)", async () => {
-  const { bloeckeAus, awkNR } = await import("./_patchStand.js");
+  const { bloeckeAus, awkNR, patchStand } = await import("./_patchStand.js");
   const doc = fs.readFileSync(path.join(process.cwd(), "docs", "tagesbericht", "C-APP-PATCH.md"), "utf8");
   const app = fs.readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
   const B = bloeckeAus(doc);
-  it("un seul bloc, App.jsx ligne 6127 ; l'« après » est la ligne vivante mot pour mot (posé, jeton M8) ; App.jsx garde ses 22520 lignes", () => {
+  it("un seul bloc, App.jsx ligne 6127 ; l'« après » est la ligne vivante mot pour mot (posé, jeton M8) — sous SIGNALE ; App.jsx garde ses 22520 lignes", () => {
     expect(B.map((b) => [b.datei, b.n])).toEqual([["app", 6127]]);
     expect((doc.match(/^#### avant$/gm) || []).length).toBe(1);
-    expect(app.split("\n")[6126]).toBe(B[0].nachher);
+    // m3/tb-app2 (jeton M8) : SIGNALE-APP-PATCH se pose DANS la même ligne, sur l'« après » de C ; défait, c'est l'« après » de C
+    const sig = patchStand().SIGNALE;
+    expect(sig.map((b) => b.n)).toEqual([6127]);
+    expect(sig[0].vorher).toBe(B[0].nachher);
+    expect(app.split("\n")[6126]).toBe(sig[0].nachher);
+    expect(sig[0].nachher.replace(sig[0].extrait.nach, sig[0].extrait.vor)).toBe(B[0].nachher);
     expect(awkNR(app)).toBe(22520);
   });
   it("l'« après » ne change que l'élément MeinTagesbericht : trois props de plus, rien d'autre", () => {

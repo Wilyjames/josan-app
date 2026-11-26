@@ -347,6 +347,9 @@ describe("⑪ App.jsx : la ligne 6126, posée APRÈS A10 et A12, et rien d'autre
   const A12 = bloecke(lies("docs", "tagesbericht", "A12-APP-PATCH.md").split("# Seconde pièce")[0]);
   const ERSATZ = bloecke(lies("docs", "tagesbericht", "AERSATZ-APP-PATCH.md"));
   const C = bloecke(lies("docs", "tagesbericht", "C-APP-PATCH.md"));   // 4e couche (jeton M8, 26.11) : App.jsx l.6127 seule, sur l'« après » d'A12
+  const C2 = bloecke(lies("docs", "tagesbericht", "C2-APP-PATCH.md"));   // 5e couche (jeton M8, m3/tb-app2) : l.200, 4524, 4577
+  // 6e couche (jeton M8, m3/tb-app2) : SIGNALE, UN remplacement DANS la ligne 6127, sur l'« après » de C (deux extraits ```js)
+  const SIG = (() => { const m = /```js\n([^\n]+)\n```[\s\S]*?```js\n([^\n]+)\n```/.exec(lies("docs", "tagesbericht", "SIGNALE-APP-PATCH.md")); return [{ n: 6127, vorher: C[0].nachher, nachher: C[0].nachher.replace(m[1], m[2]) }]; })();
   const posen = (zeilen, B) => zeilen.map((z, i) => { const b = B.find((x) => x.n === i + 1); if (!b) return z; if (z === b.vorher) return b.nachher; return z; });
 
   it("un seul remplacement, ligne 6126 ; l'« avant » est la ligne d'App.jsx mot pour mot (ou l'« après » déjà posé)", () => {
@@ -363,7 +366,7 @@ describe("⑪ App.jsx : la ligne 6126, posée APRÈS A10 et A12, et rien d'autre
     expect(A10.map((b) => b.n)).toEqual([717, 4037, 4041, 6127]);
     expect(A12.map((b) => b.n)).toEqual([717, 4037, 6127]);
     expect(A10.concat(A12).some((b) => b.n === 6126)).toBe(false);
-    const basisZ = Z.map((z, i) => (i === 6125 && z === ERSATZ[0].nachher ? ERSATZ[0].vorher : i === 6126 && z === C[0].nachher ? C[0].vorher : z));   // déjà posé (AERSATZ, C) : on repart d'avant
+    const basisZ = Z.map((z, i) => (i === 6125 && z === ERSATZ[0].nachher ? ERSATZ[0].vorher : i === 6126 && (z === C[0].nachher || z === SIG[0].nachher) ? C[0].vorher : z));   // déjà posé (AERSATZ, C, SIGNALE) : on repart d'avant
     const nachA10 = posen(basisZ, A10);
     const nachA12 = posen(nachA10, A12);
     for (const b of A12) expect(nachA12[b.n - 1], `A12 ligne ${b.n}`).toBe(b.nachher);
@@ -409,7 +412,7 @@ describe("⑪ App.jsx : la ligne 6126, posée APRÈS A10 et A12, et rien d'autre
     expect(app.aersatz[0].nachher).toBe(ERSATZ[0].nachher);
     expect(app.basisZeilen[6125]).toBe(ERSATZ[0].vorher);
     expect(Z[6125]).toBe(S.zustand === "gesetzt" ? ERSATZ[0].nachher : ERSATZ[0].vorher);
-    if (S.zustand === "gesetzt") expect(posen(posen(posen(posen(app.basisZeilen, A10), A12), ERSATZ), C).join("\n") === APP, "App.jsx = base + A10 + A12 + AERSATZ + C").toBe(true);
+    if (S.zustand === "gesetzt") expect(posen(posen(posen(posen(posen(posen(app.basisZeilen, A10), A12), ERSATZ), C), C2), SIG).join("\n") === APP, "App.jsx = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE").toBe(true);
   });
 
 });
