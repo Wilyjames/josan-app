@@ -132,3 +132,6 @@ export function SignaleKachel({ onStamm }) {
     </section>
   );
 }
+
+/** Le défaut du fichier (banc maison audit-schirm-rendu : un écran par fichier) : la section « Signale » du Stamm. */
+export default SignaleReferenz;
