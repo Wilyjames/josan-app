@@ -132,6 +132,14 @@ describe("⑤ ungedeckt par fonction (D1)", () => {
       { funktion_id: "ln", name: "LN", heute: false, tage: ["2026-11-27"] },
     ] });
   });
+  it("R4 k97p : un remplaçant PRÉSENT (cellule « vertreten ») ⇒ la fonction n'est PAS ungedeckt, ni aujourd'hui ni dans la semaine", () => {
+    const traeger = [{ profil_id: "p-2", rang: 1 }];
+    const MIT = { ...DATEN, funktionen: [...DATEN.funktionen,
+      { funktion_id: "abrechnung", name: "Abrechnung", zellen: { "2026-11-25": { art: "vertreten", konflikt: false, traeger }, "2026-11-26": { art: "vertreten", konflikt: false, traeger } } }] };
+    const r = ungedecktJeFunktion(MIT, "2026-11-25");
+    expect(r.funktionen.map((f) => f.funktion_id)).toEqual(["disposition", "ln"]);
+    expect(r).toMatchObject({ heute: 1, woche: 2 });
+  });
   it("jamais une personne ; sans plan : null", () => {
     expect(JSON.stringify(ungedecktJeFunktion(DATEN, "2026-11-25"))).not.toMatch(/p-1|profil|traeger/);
     expect(ungedecktJeFunktion(null, "2026-11-25")).toBeNull();
