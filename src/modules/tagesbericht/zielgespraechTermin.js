@@ -11,6 +11,7 @@
 //  Pur, sauf `terminFaden` (charge la règle du fil) et `terminVorschlagen` (un appel RPC). Jamais en démo (aucun faux envoi).
 // ============================================================
 import { demoAktiv } from "./repository.js";
+import { tagesberichtZielgespraechTerminAn } from "./schalter.js";
 
 export const TERMIN_TITEL = "Gespräch";
 export const TERMIN_ORT_MAX = 60;
@@ -25,10 +26,33 @@ export async function terminFaden(ichId, personId) {
   return umfrageFaden({ cur: "dm:", ichId: a, kollegeId: b });
 }
 
-/** Une id de Termin (le serveur accepte ^[A-Za-z0-9_-]{6,80}$ et rend la même si on la renvoie : un double clic = un Termin). */
+/** Une id de Termin, préfixe NEUTRE « tm- » (k97p N4 : rien ne dit « Zielgespräch », ni le titre ni l'id ; le serveur accepte ^[A-Za-z0-9_-]{6,80}$ et rend la même si on la renvoie : un double clic = un Termin). */
 export function terminId() {
-  try { if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") return "zg-" + globalThis.crypto.randomUUID(); } catch { /* ci-dessous */ }
-  return "zg-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  try { if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") return "tm-" + globalThis.crypto.randomUUID(); } catch { /* ci-dessous */ }
+  return "tm-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
+
+const BERLIN = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+function berlinVersatzMs(ms) {
+  const p = {};
+  for (const x of BERLIN.formatToParts(new Date(ms))) if (x.type !== "literal") p[x.type] = x.value;
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - Math.floor(ms / 1000) * 1000;
+}
+/** k97p N5 : « JJJJ-MM-TT » + « HH:MM » lus à BERLIN, quel que soit le fuseau du poste (heure d'été comprise). */
+export function berlinZeitpunkt(datum, zeit) {
+  const [y, m, d] = String(datum).split("-").map(Number), [h, mi] = String(zeit).split(":").map(Number);
+  const wand = Date.UTC(y, m - 1, d, h, mi, 0);
+  if (!Number.isFinite(wand)) return new Date(NaN);
+  let ms = wand - berlinVersatzMs(wand);
+  ms = wand - berlinVersatzMs(ms);
+  return new Date(ms);
+}
+
+/** k97p R5 — le fil à deux dont la vue Team doit LIRE les Termine (KommTeam, sous la clé) : le fil direct ouvert
+ *  (« dispo:dm:… », calculé par la vue avec umfrageFaden) ; clé AUS ou autre fil → "" (rien n'est lu, l'écran d'hier). */
+export function dmTerminFaden(faden) {
+  const f = String(faden || "");
+  return f.startsWith("dispo:dm:") && tagesberichtZielgespraechTerminAn() ? f : "";
 }
 
 /** Date (JJJJ-MM-TT), heure (HH:MM), lieu → { fehler:[...], beginn:ISO|null, ort:string|null }. Bornes du serveur. */
@@ -39,7 +63,7 @@ export function terminEntwurf({ datum = "", zeit = "", ort = "" } = {}, jetzt = 
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(z)) fehler.push("Uhrzeit wählen");
   let beginn = null;
   if (!fehler.length) {
-    const t = new Date(`${d}T${z}:00`);
+    const t = berlinZeitpunkt(d, z);
     if (Number.isNaN(t.getTime())) fehler.push("Datum wählen");
     else if (t.getTime() < jetzt.getTime()) fehler.push("Der Termin liegt in der Vergangenheit");
     else if (t.getTime() > jetzt.getTime() + 365 * 864e5) fehler.push("Höchstens ein Jahr im Voraus");

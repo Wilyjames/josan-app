@@ -7,8 +7,12 @@
 //   ③ le fil : la règle de l'app (umfrageFaden) — « dispo:dm:<a>:<b> », ids triés ; soi / non-uuid → ""
 //   ④ l'envoi : dispo_chat_termin_anlegen(fil à deux, id stable, « Gespräch », beginn ISO, lieu) ; jamais « Zielgespräch » ;
 //     bornes (passé, +365 j, 60 signes) refusées avant l'appel ; refus du serveur rendu ; démo : aucun envoi
+//   ⑤ k97p R5 : le Termin se VOIT dans le fil à deux (KommTeam lit les Termine du fil DM ouvert, sous la clé seule ;
+//     AUS → aucun fil lu, l'écran d'hier) — pour la GF et pour la personne (le même fil des deux côtés)
+//   ⑥ k97p N4 : id au préfixe neutre « tm- » ; ⑦ k97p N5 : date et heure lues à Europe/Berlin, quel que soit le fuseau du poste
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import fs from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -19,7 +23,7 @@ vi.mock("../../../lib/storage.js", async (original) => ({ ...(await original()),
 
 import { GespraechKarte } from "../components/ZielgespraecheTeam.jsx";
 import { tagesberichtZielgespraechTerminAn, ZIELGESPRAECH_TERMIN_SCHALTER } from "../schalter.js";
-import { terminFaden, terminEntwurf, terminVorschlagen, _bancTerminClientSetzen, TERMIN_TITEL } from "../zielgespraechTermin.js";
+import { terminFaden, terminEntwurf, terminVorschlagen, _bancTerminClientSetzen, TERMIN_TITEL, dmTerminFaden, terminId, berlinZeitpunkt } from "../zielgespraechTermin.js";
 import { umfrageFaden } from "../../dispoteam/kommServer.js";
 
 const HEUTE = "2026-11-24";
@@ -117,5 +121,59 @@ describe("④ l'envoi", () => {
     Z.demo = true;
     const r = await terminVorschlagen({ personId: P.anna, datum: "2026-12-02", zeit: "09:00" }, JETZT);
     expect(r.fehler).toMatch(/Demo/);
+  });
+});
+
+describe("⑤ k97p R5 — le Termin se voit dans le fil à deux", () => {
+  const DM = `dispo:dm:${P.anna}:${P.gf}`;
+  it("clé AN : le fil DM ouvert est lu — le même pour la GF et pour la personne ; clé AUS ou autre fil : rien", async () => {
+    Z.karte = { ...ZG, [ZIELGESPRAECH_TERMIN_SCHALTER]: "an" };
+    const vonGf = umfrageFaden({ cur: "dm:x", ichId: P.gf, kollegeId: P.anna }), vonAnna = umfrageFaden({ cur: "dm:y", ichId: P.anna, kollegeId: P.gf });
+    expect(vonGf).toBe(DM); expect(vonAnna).toBe(DM);
+    expect(await terminFaden(P.gf, P.anna)).toBe(DM);   // là où le Termin est écrit
+    expect(dmTerminFaden(vonGf)).toBe(DM);
+    expect(dmTerminFaden(vonAnna)).toBe(DM);
+    for (const f of ["dispo:gruppe", "team:gruppe:g1", "", null]) expect(dmTerminFaden(f), String(f)).toBe("");
+    for (const k of [ZG, { ...ZG, [ZIELGESPRAECH_TERMIN_SCHALTER]: "aus" }, { ...ZG, [ZIELGESPRAECH_TERMIN_SCHALTER]: "ja" }]) {
+      Z.karte = k;
+      expect(dmTerminFaden(DM)).toBe("");
+    }
+  });
+  it("KommTeam : lit les Termine du fil DM (clé seule), les montre comme ceux du groupe, recharge après une Zusage ; lignes inchangées", () => {
+    const src = fs.readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
+    expect(src.split("\n").length - 1).toBe(1270);   // wc -l : le nombre de lignes d'hier
+    expect(src).toContain('import { dmTerminFaden } from "../../tagesbericht/zielgespraechTermin.js";');
+    expect(src).toContain("const tFaden = dmTerminFaden(uFaden);");
+    expect(src).toContain("useEffect(() => { if (!tFaden) return undefined; let lebt = true; kommServer.termineLesen(tFaden).then(");
+    expect(src).toContain("}, [tFaden, dmTN]);");
+    expect(src).toContain("const dmTerminE = (tFaden && dmT.faden === tFaden ? dmT.liste : []).filter((t) => t && !t.abgesagt)");
+    expect(src).toContain("...umfrageE, ...dmTerminE]),");
+    expect(src).toContain("await termLaden(); setDmTN((x) => x + 1);");
+    expect(src).toContain("const [termine, setTermine]");   // le groupe : inchangé
+  });
+});
+
+describe("⑥ k97p N4 — id neutre", () => {
+  it("« tm- » + uuid ; jamais « zg »", () => {
+    const id = terminId();
+    expect(id).toMatch(/^tm-[A-Za-z0-9_-]{6,77}$/);
+    expect(id).not.toMatch(/zg/i);
+  });
+});
+
+describe("⑦ k97p N5 — Europe/Berlin explicite", () => {
+  it("le début est l'heure de Berlin, même si le poste est à New York (hiver, été, passage à l'heure d'été)", () => {
+    const vorher = process.env.TZ;
+    try {
+      process.env.TZ = "America/New_York";
+      expect(berlinZeitpunkt("2026-11-30", "10:00").toISOString()).toBe("2026-11-30T09:00:00.000Z");
+      expect(berlinZeitpunkt("2027-07-01", "10:00").toISOString()).toBe("2027-07-01T08:00:00.000Z");
+      expect(berlinZeitpunkt("2027-03-28", "12:15").toISOString()).toBe("2027-03-28T10:15:00.000Z");
+      const e = terminEntwurf({ datum: "2026-12-02", zeit: "09:30", ort: "" }, JETZT);
+      expect(e.fehler).toEqual([]);
+      expect(e.beginn).toBe("2026-12-02T08:30:00.000Z");
+    } finally {
+      if (vorher === undefined) delete process.env.TZ; else process.env.TZ = vorher;
+    }
   });
 });

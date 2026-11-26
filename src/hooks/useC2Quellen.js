@@ -33,7 +33,7 @@ export const C2_LEER = Object.freeze({});
 
 /** Les clés C2 allumées (« an » seulement ; carte illisible = rien). */
 export function c2An() {
-  let k = {};
+  let k;
   try { k = readFromKarte() || {}; } catch { k = {}; }
   const an = {};
   for (const [regel, schalter] of Object.entries(C2_SCHALTER)) if (k[schalter] === "an") an[regel] = true;
