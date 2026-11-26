@@ -494,7 +494,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 /* — Design TB.2 lot 7 (clé tagesbericht:design) · n° 17 : la Vertretung est BLEUE (--st-info) — trait, bord et aplat
    d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
    la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
-.tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--tbd-card));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
+.tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--tbd-card));background:var(--st-info-fl)}
 /* — lot 7 · n° 18 : la palette Atelier (STYLE.md). M8 design3 (nettoyage) : les boutons, les cartes de fonction et les
    tâches viennent désormais de la couche commune --tbd-* (§A et §B du bloc « M8 design3 ») ; leurs anciennes règles d'ici
    (rayon 13, bord 1,5 px, faux dégradé d'or) y étaient toutes écrasées et sont retirées. — */
@@ -712,6 +712,7 @@ ${schriftVariablenCss()}
 .tb-ziel-zweck{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-body)}
 .tb-ziel-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
 .tb-ziel-karte--zu{border-inline-start-color:var(--linie-stark)}
+.tb-modul[data-design] .tb-zwei .tb-ziel-karte{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-ziel-kopf{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tb-ziel-kopf>h4{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
 .tb-ziel-zeile{display:grid;grid-template-columns:minmax(3rem,auto) minmax(0,1fr);align-items:center;gap:var(--sp-1) var(--sp-3);min-width:0}
@@ -857,6 +858,7 @@ textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
 [data-theme=dark] .tb-ablauf-schritt--erledigt{border-inline-start-color:var(--st-ok)}
 [data-theme=dark] .tb-ablauf-schritt--offen{border-inline-start-color:var(--akzent)}
 [data-theme=dark] .tb-ablauf-schritt--wartet{border-inline-start-color:var(--st-warn)}
+.tb-modul[data-design] .tb-zwei .tb-ablauf-schritt{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-ablauf-name{min-width:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
 .tb-ablauf-titel{min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-ablauf-stand{font-size:var(--fs-xs);font-weight:650;line-height:1.45;color:var(--tx-body)}
@@ -940,6 +942,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-lernen-gruppe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);overflow-wrap:break-word}
 .tb-lernen-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
 .tb-lernen-vorschlag{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.tb-modul[data-design] .tb-zwei .tb-lernen-vorschlag{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-lernen-text{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
 .tb-lernen-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .tb-lernen-form .tb-feld-text{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
@@ -957,6 +960,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-zg-inhalt,.tb-zg-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin:0;padding:0;list-style:none}
 .tb-zg-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
 .tb-zg-karte--zu{border-inline-start-color:var(--linie-stark)}
+.tb-modul[data-design] .tb-zwei .tb-zg-karte{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-zg-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-zg-kopf>h4{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
 .tb-zg-status{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche-tief);color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
@@ -1001,6 +1005,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 
 /* — 29 · Les Angaben du Datenschutzhinweis (A+2b, Art. 13) : l'éditeur de la GF au Stamm — l'état, six champs, l'aperçu, « Neu laden » (posée AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-angaben{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-zwei .tb-angaben{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-angaben-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .tb-angaben-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-angaben-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
@@ -1082,6 +1087,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* Choix (puces de statut, sélecteur de la maison) : pastilles de 44 px, l'actif en or pâle bordé d'or, texte d'encre. */
 .tb-modul[data-design] .tb-status-puecke>button{min-height:var(--tap);padding:0 var(--tbd-s4);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--tbd-t-sm);font-weight:550;transition:background-color var(--tbd-tr),border-color var(--tbd-tr)}
 .tb-modul[data-design] .tb-status-puecke>button:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line))}
+.tb-modul[data-design] .tb-entwuerfe,.tb-modul[data-design] .tb-konflikt-zwei{border-inline-start-width:1px;border-inline-start-color:color-mix(in oklab,var(--st-warn) 35%,var(--flaeche))}
 .tb-modul[data-design] .tb-status-puecke>button[aria-checked=true]{border-color:var(--tbd-or);background:var(--tbd-or-blass);color:var(--tbd-ink);font-weight:650}
 /* Barre basse collante (la seule permise) : carte claire, ombre portée vers le haut, pas de cadre lourd. */
 .tb-modul[data-design] .tb-schnell-leiste{padding:var(--tbd-s2) var(--tbd-s2) var(--tbd-s2) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:color-mix(in srgb,var(--tbd-card) 96%,transparent);box-shadow:0 -1px 0 var(--tbd-line-weich),0 8px 28px color-mix(in srgb,var(--tinte) 12%,transparent)}
@@ -1262,9 +1268,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-modul[data-design] .tb-d3-datum-text{flex:1 1 0}
   .tb-modul[data-design] .tb-d3-gespeichert{flex-basis:100%;margin-inline-start:0;width:fit-content}
 }
-/* Les blocs de fonction : une carte blanche au liseré de registre fin (n° 17), titre 18 px ; les tâches ne sont plus des
+/* Les blocs de fonction : une carte blanche au filet doux, SANS barre colorée à gauche (2e passe), titre 18 px ; les tâches ne sont plus des
    boîtes dans la boîte : séparées par l'espace et un filet doux. */
-.tb-modul[data-design] .tb-funktion{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-inline-start:3px solid var(--tb-farbe,var(--tbd-or));border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-funktion{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-funktion-kopf{gap:var(--tbd-s1) var(--tbd-s3);font-size:var(--tbd-t-lg);font-weight:650;line-height:1.2;letter-spacing:-.015em}
 .tb-modul[data-design] .tb-funktion-kopf>h3{margin:0;font:inherit;letter-spacing:inherit}
 .tb-modul[data-design] .tb-funktion-kopf>:not(:first-child){font-size:var(--tbd-t-sm);font-weight:500;letter-spacing:0;color:var(--tbd-muted)}
@@ -1357,7 +1363,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-vorrat-thema{gap:var(--tbd-s3);padding:0;border:0;background:transparent}
 .tb-modul[data-design] .tb-vorrat-thema-titel{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-vorrat-liste{gap:var(--tbd-s4)}
-.tb-modul[data-design] .tb-vorrat-fall{gap:var(--tbd-s2);padding-inline-start:var(--tbd-s4);border-inline-start-width:2px;font-size:var(--tbd-t-md);line-height:1.5}
+.tb-modul[data-design] .tb-vorrat-fall{gap:var(--tbd-s2);padding-inline-start:0;border-inline-start:0;font-size:var(--tbd-t-md);line-height:1.5}
+.tb-modul[data-design] .tb-vorrat-fall+.tb-vorrat-fall{padding-top:var(--tbd-s3);border-top:1px solid var(--tbd-line-weich)}
 /* Monat : des cases blanches arrondies, le numéro net, l'état en point coloré, les heures en petit ; la colonne KW discrète. */
 .tb-modul[data-design] .tb-monat table{border-collapse:separate;border-spacing:var(--tbd-s1)}
 .tb-modul[data-design] .tb-monat-kopf :is(th,td){padding-bottom:var(--tbd-s2);font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;color:var(--tbd-muted)}

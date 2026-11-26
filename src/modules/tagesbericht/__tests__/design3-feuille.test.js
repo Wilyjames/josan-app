@@ -48,3 +48,36 @@ describe("design3 · la feuille clé AUS", () => {
     for (const [px, n] of [["4px", "s1"], ["8px", "s2"], ["12px", "s3"], ["16px", "s4"], ["24px", "s5"], ["32px", "s6"], ["48px", "s7"]]) expect(def[0]).toContain(`--tbd-${n}:${px}`);
   });
 });
+
+// 2e passe, n° 1 : la gérante ne veut plus de barre colorée à gauche dans Mein. Pour chaque classe, on rejoue la cascade
+// (règle de base, puis les règles [data-design] qui la visent, dans l'ordre) et la largeur finale du bord gauche est ≤ 1 px.
+function bordGauche(css, cls) {
+  let w = 0;
+  const px = (v) => { const m = String(v).match(/(^|\s)(\d+(?:\.\d+)?)px\b/); return m ? Number(m[2]) : (/^0\b|none/.test(v) ? 0 : null); };
+  postcss.parse(css).walkRules((r) => {
+    if (r.parent && r.parent.type === "atrule") return;
+    const vise = r.selector.split(",").some((x) => new RegExp("\\." + cls + "$").test(x.trim()) && (!/\[data-theme/.test(x)));
+    if (!vise) return;
+    r.walkDecls((d) => {
+      if (d.prop === "border" || d.prop === "border-inline-start") { const v = px(d.value); if (v != null) w = v; }
+      if (d.prop === "border-inline-start-width" || d.prop === "border-width") { const v = px(d.value); if (v != null) w = v; }
+    });
+  });
+  return w;
+}
+describe("design3 2e passe · n° 1 : plus de barre colorée à gauche (Mein)", () => {
+  const KLASSEN = ["tb-funktion", "tb-vorrat-fall", "tb-ablauf-schritt", "tb-lernen-vorschlag", "tb-angaben", "tb-zg-karte", "tb-ziel-karte", "tb-entwuerfe", "tb-konflikt-zwei"];
+  it("la feuille clé AN : chaque bord gauche finit à 1 px au plus", () => {
+    for (const k of KLASSEN) expect(bordGauche(TAGESBERICHT_CSS, k), k).toBeLessThanOrEqual(1);
+  });
+  it("témoin : la barre or de la Disposition remise à 3 px est vue", () => {
+    const m = TAGESBERICHT_CSS.replace(".tb-modul[data-design] .tb-funktion{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);",
+      ".tb-modul[data-design] .tb-funktion{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-inline-start:3px solid var(--tbd-or);");
+    expect(m).not.toBe(TAGESBERICHT_CSS);
+    expect(bordGauche(m, "tb-funktion")).toBe(3);
+  });
+  it("témoin : la feuille clé AUS garde ses barres (règle de base seule)", () => {
+    const aus = TAGESBERICHT_CSS.split("\n").filter((l) => !/data-design/.test(l)).join("\n");
+    expect(bordGauche(aus, "tb-funktion")).toBeGreaterThan(1);
+  });
+});
