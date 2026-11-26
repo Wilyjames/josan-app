@@ -261,3 +261,13 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Prod après : 15 fonctions, 181 Aufgaben, 48 Abläufe, 15 Abteilungen.
   - cmp AVANT 18:25Z et APRÈS 18:28Z : IDENTIQUE (40 l., 847cba1b…) ; err24 0.
   - Retour sans DELETE (archivage, Abteilung null d'abord). (M8)
+- 19:43:38Z production DONNÉES Tagesbericht : lot « doublons », décisions GF 1 à 4.
+  - 5 Abläufe réduits en « (Ergänzung zur Kette) » : 14 étapes que la chaîne crée déjà, sans archivage.
+  - nachtrag#5 scindé ; storno#4 → rechnung_unterkunft.
+  - 3 Aufgaben « Ausgangsrechnungs-Tabelle » terminées par gueltig_bis 26.11 (ln_ausgang, rechnungswesen, tank_ln).
+  - Vertretung de fuhrpark_uebergabe : rang 1.
+  - Le fichier posé est celui vérifié : sha 317ae232 (rollback 88729248).
+  - GO indépendant VERDICT-GO-LOT-DOUBLONS ; staging posé à 19:32Z.
+  - Prod après : 48 Abläufe, 227 étapes, 161 Aufgaben ouvertes, 34 Zuordnungen.
+  - cmp AVANT 19:38Z et APRÈS 19:43Z : IDENTIQUE (40 l., 847cba1b…) ; err24 0.
+  - Retour sans DELETE. (M8)
