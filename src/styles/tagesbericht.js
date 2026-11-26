@@ -604,6 +604,14 @@ ${schriftVariablenCss()}
 .tb-modul[data-design] .tb-schriftwahl--kompakt .tb-schriftwahl-label{font-weight:600;color:var(--tx-muted)}
 .tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf{min-height:var(--tap);padding-inline:var(--sp-2);font-size:var(--fs-xs)}
 .tb-modul[data-design] .tb-schriftwahl-alle{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* — M9 schrift2 · Signale (capture GF, clés design ET signale) : l'avertissement d'une ligne passe SOUS le libellé et
+   la proposition, sur sa propre ligne, jamais par-dessus (hier : la boîte .tb-fehler en ligne débordait) ; le code du
+   signal se coupe s'il est trop long. La proposition sans fonction au Stamm : une note grise, pas une erreur. — */
+.tb-modul[data-design] .tb-stamm-zeile[data-signal]>:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-stamm-zeile[data-signal] code{overflow-wrap:break-word}
+.tb-modul[data-design] .tb-stamm-zeile[data-signal] :is(.tb-signal-warnung,.tb-signal-notiz){flex:1 0 100%;box-sizing:border-box;max-width:100%;width:fit-content;font-weight:400;overflow-wrap:break-word}
+.tb-modul[data-design] .tb-stamm-zeile[data-signal] .tb-signal-warnung{padding:var(--sp-1) var(--sp-2)}
+.tb-modul[data-design] .tb-stamm-zeile[data-signal] .tb-signal-notiz{color:var(--tx-muted)}
 @media(max-width:640px){
   .tb-modul[data-design] .tb-werkzeugleiste{flex-wrap:wrap;overflow-x:visible}
   .tb-modul[data-design] .tb-werkzeug-zeile>.tb-werkzeugleiste{flex-basis:100%}
