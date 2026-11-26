@@ -7,7 +7,7 @@
 //   n° 2  ③ vue Tag : l'Übergabe dans la colonne de contexte ; ④ vues KW / Monat / Jahr : montée mais cachée, jamais
 //          en tête de la vue.
 //   n° 13 ⑤ « Wer liest meinen Bericht? » EN BAS de la colonne de contexte (sous toutes les autres cases).
-//   zoom  ⑥ 910 et 1152 px CSS (1366 à 150 %, 1440 à 125 %) : deux colonnes ; 1500 : contexte 360 px.
+//   zoom  ⑥ 910 et 1152 px CSS (1366 à 150 %, 1440 à 125 %) : deux colonnes ; 1500 : contexte sur 4 des 12 colonnes du raster.
 //   ⑦ 390 px : rien ne déborde ; les onglets de la bande font 44 px.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -111,7 +111,8 @@ describe("design3 · n° 2 et n° 13 — la colonne de contexte", () => {
     expect(m.frageOben).toBe(false);
     expect(m.fuss.left).toBeGreaterThanOrEqual(m.arbeit.right);
     expect(m.fuss.top).toBeGreaterThanOrEqual(m.maxUnten - 1);
-    expect(m.oben.right - m.oben.left).toBe(360);
+    // la couche montée : le contexte occupe 4 des 12 colonnes du raster (pas de 24 px), plus 360 px fixes
+    expect(Math.abs((m.oben.right - m.oben.left) - (((m.oben.right - m.arbeit.left) - 11 * 24) * 4 / 12 + 3 * 24))).toBeLessThanOrEqual(1);
     expect(m.scroll).toBe(0);
   }, 180000);
   for (const ansicht of ["kw", "monat", "jahr"]) {
@@ -378,5 +379,26 @@ describe("design3 · 2e passe — la colonne de droite de la KW", () => {
     expect(m.titel).toEqual(["Noch offen"]);
     expect(m.unter).toBe(true);
     expect(m.scroll).toBe(0);
+  }, 180000);
+});
+
+// ── ⑯ la couche montée, appliquée à Mein : la bande et le contenu sur les mêmes verticales, 64 px entre les sections du
+//    travail, la colonne de contexte à 24 px (le pas du raster), sur 4 des 12 colonnes.
+const raster = () => {
+  const box = (s) => document.querySelector(s)?.getBoundingClientRect();
+  const band = box("section.zentrale"), zwei = box(".tb-zwei"), arbeit = box(".tb-zwei-arbeit"), oben = box(".tb-zwei-oben");
+  const kopf = box(".tb-tag-kopf"), funktion = box(".tb-funktion");
+  return { bandL: Math.round(band.left), bandR: Math.round(band.right), zweiL: Math.round(zwei.left), zweiR: Math.round(zwei.right),
+    sektion: Math.round(funktion.top - kopf.bottom), spalt: Math.round(oben.left - arbeit.right),
+    kontext: Math.round(oben.width), soll: Math.round((zwei.width - 11 * 24) * 4 / 12 + 3 * 24) };
+};
+describe("design3 · la couche montée — Mein", () => {
+  it("⑯ 1440 px : mêmes verticales (bande = contenu), 64 px entre les sections, contexte sur 4 colonnes à 24 px", async () => {
+    const m = await szene("k=" + KONTEXT.join(","), 1440, raster, "section.tb-tag");
+    expect(Math.abs(m.bandL - m.zweiL)).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.bandR - m.zweiR)).toBeLessThanOrEqual(1);
+    expect(m.sektion).toBe(64);
+    expect(m.spalt).toBe(24);
+    expect(Math.abs(m.kontext - m.soll)).toBeLessThanOrEqual(1);
   }, 180000);
 });

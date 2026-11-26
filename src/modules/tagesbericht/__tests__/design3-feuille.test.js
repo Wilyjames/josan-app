@@ -81,3 +81,16 @@ describe("design3 2e passe · n° 1 : plus de barre colorée à gauche (Mein)", 
     expect(bordGauche(aus, "tb-funktion")).toBeGreaterThan(1);
   });
 });
+
+describe("design3 · la couche montée (retour de la gérante : « trop serré, rien n'est aligné »)", () => {
+  const def = () => TAGESBERICHT_CSS.match(/:root \.tb-modul\[data-design\]\{[^}]+\}/)[0];
+  it("les jetons : 64 px entre les sections, grille au pas de 24, lignes de 56, cellules à 20", () => {
+    for (const t of ["--tbd-sektion:64px", "--tbd-grille-gap:24px", "--tbd-zeile:56px", "--tbd-zelle-x:20px"]) expect(def()).toContain(t);
+  });
+  it(".tb-d3-raster : 12 colonnes, gap 24, 1200 px au plus, centrée ; tableaux : colonnes fixes, 100 %, même marge, nombres à droite", () => {
+    expect(TAGESBERICHT_CSS).toMatch(/\.tb-modul\[data-design\] \.tb-d3-raster\{display:grid;grid-template-columns:repeat\(12,minmax\(0,1fr\)\);gap:var\(--tbd-grille-gap\);[^}]*max-width:var\(--tbd-breite\);margin-inline:auto/);
+    expect(TAGESBERICHT_CSS).toMatch(/table:not\(\[role=grid\]\)\{table-layout:fixed;width:100%/);
+    expect(TAGESBERICHT_CSS).toMatch(/table:not\(\[role=grid\]\) :is\(th,td\)\{height:var\(--tbd-zeile\);padding:0 var\(--tbd-zelle-x\);[^}]*background:transparent/);
+    expect(TAGESBERICHT_CSS).toMatch(/:is\(\[data-zahl\],\.tb-zahl,\.tb-num\)\{text-align:end;font-variant-numeric:tabular-nums\}/);
+  });
+});

@@ -1196,10 +1196,23 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    ATTENTION (banc styles.test ②, « couleur nommée ») : le mot « gold » dans la VALEUR d'une propriété de couleur est lu
    comme la couleur nommée gold — var(--tbd-gold) y échoue. Les règles écrivent donc les alias --tbd-or, --tbd-or-tief,
    --tbd-or-blass (mêmes valeurs) ; --tbd-gold* restent définies (les noms fixés) pour les propriétés non colorées. — */
-:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-nacht-text:var(--tbd-card);--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:var(--tbd-s7);--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:52px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--tbd-font);font-size:var(--tbd-t-md);line-height:1.6}
+:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-nacht-text:var(--tbd-card);--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:64px;--tbd-grille-gap:24px;--tbd-zelle-x:20px;--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:56px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--tbd-font);font-size:var(--tbd-t-md);line-height:1.6}
 [data-theme=dark] .tb-modul[data-design]{--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-nacht-text:var(--tinte);--tbd-schatten:var(--sh-1)}
-@media(max-width:640px){:root .tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
+@media(max-width:640px){:root .tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;--tbd-sektion:40px;--tbd-grille-gap:16px;--tbd-zelle-x:12px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
 @media(prefers-reduced-motion:reduce){:root .tb-modul[data-design]{--tbd-tr:0ms}}
+/* Couche commune, montée (retour de la gérante sur le Cockpit : « tout est trop serré, rien n'est aligné ») :
+   64 px entre les sections (--tbd-sektion), une grille de 12 colonnes au pas de 24 px (.tb-d3-raster, 1200 px au plus,
+   centrée), des lignes de 56 px (--tbd-zeile) et des cellules à 20 px de marge (--tbd-zelle-x). Toutes les vues en
+   héritent ; au téléphone 40 / 16 / 12 px. */
+.tb-modul[data-design] .tb-d3-raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--tbd-grille-gap);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;min-width:0}
+.tb-modul[data-design] .tb-d3-raster>*{grid-column:1/-1;min-width:0}
+/* Base des tableaux (hors grilles de calendrier, role=grid) : colonnes fixes, toute la largeur, la même marge dans
+   l'en-tête et les cellules, les nombres à droite et tabulaires, des filets très légers, aucun aplat. */
+.tb-modul[data-design] table:not([role=grid]){table-layout:fixed;width:100%;border-collapse:collapse;border-spacing:0;background:transparent;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] table:not([role=grid]) :is(th,td){height:var(--tbd-zeile);padding:0 var(--tbd-zelle-x);border:0;border-bottom:1px solid var(--tbd-line-weich);background:transparent;text-align:start;vertical-align:middle}
+.tb-modul[data-design] table:not([role=grid]) th{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] table:not([role=grid]) tr:last-child>td{border-bottom:0}
+.tb-modul[data-design] table:not([role=grid]) :is(th,td):is([data-zahl],.tb-zahl,.tb-num){text-align:end;font-variant-numeric:tabular-nums}
 /* — §A · composants de base. Carte : blanche, filet doux, ombre très douce, rayon 16, padding constant (24 / 16). — */
 .tb-modul[data-design] :is(.tb-d3-karte,.tb-kachel,.tb-miniwoche){padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 /* En-tête de section : titre 18 px 650, tracking négatif, de l'air au-dessus, pas de filet ; la méta à droite en muted. */
@@ -1243,7 +1256,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-d3-leer{margin:0;padding:var(--tbd-s2) 0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted)}
 /* — design3 · §B · MEIN · LA SAISIE DU JOUR (planche Main). Tout est calme : une carte par bloc, de l'air, des filets
    doux, l'or réservé à l'action et à l'actif. — */
-.tb-modul[data-design] .tb-tag{gap:var(--tbd-karten)}
+.tb-modul[data-design] .tb-tag{gap:var(--tbd-sektion)}
 /* n° 3 · l'en-tête du jour : la grande date entre ‹ ›, « Gespeichert » à droite ; puis Status sur toute la largeur, sur une
    ligne (2e passe : plus de puces repliées en trois lignes), puis Arbeitszeit sous un filet doux */
 .tb-modul[data-design]:has(.tb-tag-kopf[data-d3])>nav.tb-navi{display:none}
@@ -1260,6 +1273,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2)}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>:not([role=radiogroup],.jw){flex-basis:100%}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.tb-feld-label{margin-bottom:var(--tbd-s1)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.jw{flex:0 1 auto;min-width:7rem}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-d3-zeit{padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.tb-feld-label,.tb-modul[data-design] .tb-d3-zeit>.tb-d3-ueber{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-d3-zeit{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
@@ -1328,7 +1342,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-woche>.tb-miniwoche{padding:var(--tbd-s5);gap:var(--tbd-s4)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section>.tb-knopf{width:100%;justify-content:flex-start}
 .tb-modul[data-design] .tb-tasten{margin-top:var(--tbd-s4)}
-.tb-modul[data-design] .tb-leitsatz-fuss{padding-top:var(--tbd-s6);font-size:var(--tbd-t-sm);font-style:italic;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-leitsatz-fuss{padding-top:var(--tbd-sektion);font-size:var(--tbd-t-sm);font-style:italic;color:var(--tbd-muted)}
 /* n° 10 (partiel) · « Meine Ziele » dans la colonne : une carte au titre en surtitre ; dépliée, les objectifs et leurs
    jauges (ZielKarte) s'y rangent. L'ouvrir d'office montrait tous les objectifs ET leurs formulaires : trop lourd. */
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele{display:flex;flex-direction:column;gap:var(--tbd-s3);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
@@ -1362,7 +1376,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* hors vue Tag, la case de contexte vide ne laisse plus de trou */
 .tb-modul[data-design] .tb-zwei:not([data-tag])>.tb-zwei-oben:not(:has(>:not([hidden]):not(:empty))){display:none}
 .tb-modul[data-design] .tb-zwei:not([data-tag])>.tb-zwei-seit:empty{display:none}
-.tb-modul[data-design] .tb-zwei-arbeit{display:flex;flex-direction:column;gap:var(--tbd-karten)}
+.tb-modul[data-design] .tb-zwei-arbeit{display:flex;flex-direction:column;gap:var(--tbd-sektion)}
 /* KW (planche Woche, n° 4) : sept cartes de jour ; jour en surtitre, date en grand, l'état en pastille douce, les heures en bas. */
 .tb-modul[data-design] .tb-kw{gap:var(--tbd-s4)}
 .tb-modul[data-design] .tb-kw>p[role=status]{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s2);margin:0;font-size:var(--tbd-t-md);color:var(--tbd-muted)}
@@ -1413,7 +1427,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-vorrat-aktion>.tb-knopf:hover{background:var(--tbd-or-blass)}
 /* 2e passe (audit n° 4) : la colonne de droite de la KW (KwSeite.jsx) — des cartes de contexte calmes, le surtitre en
    petites capitales, le jour ouvert en grand, un seul bouton or ; les trois phrases du Vorrat numérotées. */
-.tb-modul[data-design] .tb-kw-rechts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));align-items:start;gap:var(--tbd-karten);min-width:0}
+.tb-modul[data-design] .tb-kw-rechts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));align-items:stretch;gap:var(--tbd-karten);min-width:0}
 .tb-modul[data-design] .tb-kw-karte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--tbd-s2);min-width:0;margin:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-kw-karte-titel{margin:0 0 var(--tbd-s1);font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-kw-offen-tag{margin:0;font-size:var(--tbd-t-lg);font-weight:650;line-height:1.3;letter-spacing:-.01em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
@@ -1489,7 +1503,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    de la bande de la maison (szene.js), l'or local --tb3-or = l'accent de la maison éclairci : la même nuit en clair et en sombre. Aucune autre bande n'est touchée.
    « Mein » (planche Main) : les pastilles à droite du titre. « Team » (export PNG de la gérante, variante « bande ») :
    la pastille du sigle, puis une carte par onglet (libellé + sous-titre) sur une grille. — */
-:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;min-height:0;margin:0 0 var(--sp-4);padding:22px 28px;border:0;--tb3-or:color-mix(in srgb,var(--akzent) 80%,var(--rf-zahl-an));border-radius:20px;background:var(--rf-nacht);box-shadow:var(--sh-2);overflow:visible}
+/* la couche montée : la bande s'aligne sur les verticales du contenu (1200 px = --tbd-breite, 14 px = --tbd-seite − 26 px
+   de .content) — une marge, jamais une largeur fixe */
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;min-height:0;margin:0 calc(max(0px,(100% - 1200px) / 2) + 14px) 24px;padding:22px 28px;border:0;--tb3-or:color-mix(in srgb,var(--akzent) 80%,var(--rf-zahl-an));border-radius:20px;background:var(--rf-nacht);box-shadow:var(--sh-2);overflow:visible}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::before,:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::after{content:none;display:none}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:1 1 320px;height:auto;min-width:0;margin:0;padding:0;border:0;gap:16px}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-text{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -1525,7 +1541,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{overflow:visible;height:auto;max-height:none}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-auto-rows:auto;align-content:start;align-items:stretch;height:auto}
 @media(max-width:640px){
-  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-direction:column;align-items:stretch;gap:12px;padding:18px 16px;border-radius:16px}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-direction:column;align-items:stretch;gap:12px;padding:18px 16px;border-radius:16px;margin-inline:6px}
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:none}
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:22px}
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex-wrap:nowrap;justify-content:flex-start;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
@@ -1557,7 +1573,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    contexte passe de 360 à 300 px, pour laisser au travail sa largeur. La grille reprend les cases de M9 (seit, oben,
    woche, josan, unten) et y ajoute « fuss » (n° 13) ; même spécificité que les règles M9, posée après : elle les remplace. — */
 @media(min-width:900px){
-  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:calc(2 * var(--tbd-s4));row-gap:var(--tbd-s4);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:calc(2 * var(--tbd-s4));row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)):has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto auto 1fr}
@@ -1570,11 +1586,13 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]>[data-zwei=fuss]{grid-area:fuss}
 }
 @media(min-width:1280px){
-  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{grid-template-columns:minmax(0,1fr) 360px}
+  /* la couche montée : travail sur 8 colonnes du raster, contexte sur 4, au pas de 24 px — les mêmes verticales que
+     .tb-d3-raster (et que les vues Team qui s'y alignent) */
+  .tb-modul[data-design] .tb-zwei:is([data-tag="ja"],[data-kw="ja"]){grid-template-columns:minmax(0,calc((100% - 11 * var(--tbd-grille-gap)) * 8 / 12 + 7 * var(--tbd-grille-gap))) minmax(0,1fr);column-gap:var(--tbd-grille-gap)}
   /* 2e passe (audit n° 4) : la KW prend la même charpente — la semaine et le Wochenvorrat à gauche ; à droite « Noch
      offen », « So wirkt der Vorrat » (case woche) puis Meine Ziele (case unten) ; data-kw posé par le JSX selon la vue. Dès 1280 px seulement : plus étroit, les sept tuiles n'ont plus
      la place de leur date et de leur statut — la colonne passe alors sous la semaine. */
-  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:calc(2 * var(--tbd-s4));row-gap:var(--tbd-s4);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-arbeit{grid-area:arbeit}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-oben{grid-area:oben}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-woche{grid-area:woche}
