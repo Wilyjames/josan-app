@@ -21,7 +21,8 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucun
 import {
   FRIST_ARTEN, WOCHENTAGE_LANG, fristDatumKurz, fristZustand, fristenFuerThema, naechsteTermine, plusTage, regelNorm, regelText, wochenAnfang,
 } from "../fristen.js";
-import { useFristErledigen, useFristRegeln, useFristSchreiben, useFristenWoche, useMeineFristen } from "../fristenHooks.js";
+import { fristenNeuLaden, useFristErledigen, useFristRegeln, useFristSchreiben, useFristenWoche, useMeineFristen } from "../fristenHooks.js";
+import { fristNachzuholen, fristUmziehen } from "../fristenRepository.js";
 
 const ZUSTAND_TEXT = Object.freeze({ erledigt: "erledigt", offen: "offen", ueberfaellig: "überfällig" });
 const klasseVon = (zustand) => (zustand === "ueberfaellig" ? "tb-fehler" : zustand === "erledigt" ? "tb-hinweis" : "tb-hinweis--zukunft");
@@ -195,10 +196,39 @@ export function FristEditor({ thema, regel = null, heute, offenStart = false }) 
 }
 
 /** Stamm › Aufgaben : la règle active de la tâche (lecture partagée des règles), puis l'éditeur. Monté SEULEMENT sous la clé. */
-export function FristStamm({ thema, heute }) {
+export function FristStamm({ thema, heute, vorgaenger = null }) {
   const { daten } = useFristRegeln();
   const regel = Array.isArray(daten) ? daten.find((r) => r && thema && r.thema_id === thema.id) || null : null;
-  return <FristEditor key={`frist-${(thema && thema.id) || ""}-${(regel && regel.version) || 0}`} thema={thema} regel={regel} heute={heute} />;
+  const editor = <FristEditor key={`frist-${(thema && thema.id) || ""}-${(regel && regel.version) || 0}`} thema={thema} regel={regel} heute={heute} />;
+  // k97p R1 : seulement quand la Frist du prédécesseur n'est pas reportée (sinon : le rendu d'avant, aux mêmes octets)
+  if (!fristNachzuholen(thema, vorgaenger, daten)) return editor;
+  return <>{editor}<FristNachholen thema={thema} vorgaenger={vorgaenger} heute={heute} /></>;
+}
+
+/** k97p R1 : « Frist erneut übertragen » — rejoue le report (idempotent) ; disparaît dès que la règle est posée. */
+function FristNachholen({ thema, vorgaenger, heute }) {
+  const [laeuft, setLaeuft] = useState(false);
+  const [fehler, setFehler] = useState(null);
+  async function los() {
+    if (laeuft) return;
+    setLaeuft(true);
+    setFehler(null);
+    try {
+      const u = await fristUmziehen({ alt: String(vorgaenger.id), neu: String(thema.id), ab: thema.gueltig_ab, heute });
+      if (u && u.fehler) setFehler(String(u.fehler));
+      fristenNeuLaden();
+    } finally {
+      setLaeuft(false);
+    }
+  }
+  return (
+    <p className="tb-hinweis" data-anker="tagesbericht.frist.nachholen">
+      <span>{tt("Die Frist der bisherigen Aufgabe ist noch nicht übertragen.")}</span>{" "}
+      <button type="button" className="tb-knopf" data-aktion={`fnachholen.${thema.id}`} disabled={laeuft}
+        title={laeuft ? tt("Wird gespeichert …") : undefined} onClick={los}>{tt("Frist erneut übertragen")}</button>
+      {fehler ? <span className="tb-fehler" role="alert">{` ${fehler}`}</span> : null}
+    </p>
+  );
 }
 
 /** Cockpit der Leitung : die Fristen der Woche je Funktion — nie je Person. */

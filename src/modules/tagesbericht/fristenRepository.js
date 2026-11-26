@@ -181,10 +181,35 @@ export async function fristUmziehen({ alt, neu, ab } = {}, repo = fristenReposit
   if (!alt || !neu || !tag) return { uebertragen: false };
   const regeln = await repo.regeln();
   if (istFehler(regeln)) return { fehler: regeln.fehler, code: regeln.code ?? null };
-  const r = (Array.isArray(regeln) ? regeln : []).find((x) => x && x.thema_id === alt && !x.archiviert);
+  const liste = Array.isArray(regeln) ? regeln : [];
+  // k97p R1 : idempotent — la tâche neuve a déjà une règle (report fait, ou posée à la main) : rien n'est réécrit.
+  const schon = liste.find((x) => x && x.thema_id === neu);
+  if (schon) return schon.archiviert ? { uebertragen: false } : { uebertragen: true, regel: schon, schon: true };
+  const r = liste.find((x) => x && x.thema_id === alt && !x.archiviert);
   if (!r) return { uebertragen: false };
   const gueltig_ab = fristTag(r.gueltig_ab) && fristTag(r.gueltig_ab) > tag ? fristTag(r.gueltig_ab) : tag;
   const neuR = await repo.schreiben({ frist: { thema_id: neu, regel: r.regel, gueltig_ab } });
   if (istFehler(neuR)) return { fehler: neuR.fehler, code: neuR.code ?? null };
   return { uebertragen: true, regel: neuR };
+}
+
+// ---- k97p R1 : « Frist erneut übertragen » ----
+//  Si le second appel échoue (ou si l'onglet se ferme entre les deux), la tâche neuve reste sans Frist. L'état se lit
+//  dans les données : la tâche qui la précède (même fonction, même place, close la veille de son début) a une règle
+//  active, la neuve n'en a aucune. Tant que c'est vrai, l'éditeur offre de rejouer fristUmziehen (idempotent).
+
+/** La tâche dont `thema` est le renommage daté (même fonction, même position, close la veille), ou null. */
+export function fristVorgaenger(thema, themen) {
+  const ab = thema && fristTag(thema.gueltig_ab);
+  if (!ab || !thema.id || !Array.isArray(themen)) return null;
+  const vortag = plusTage(ab, -1);
+  return themen.find((v) => v && v.id && v.id !== thema.id && !v.archiviert && v.funktion_id === thema.funktion_id
+    && v.position === thema.position && v.gueltig_bis === vortag) || null;
+}
+
+/** Vrai tant que la Frist du prédécesseur n'est pas reportée : il a une règle active, la tâche neuve aucune. */
+export function fristNachzuholen(thema, vorgaenger, regeln) {
+  if (!thema || !thema.id || !vorgaenger || !Array.isArray(regeln)) return false;
+  if (regeln.some((r) => r && r.thema_id === thema.id)) return false;
+  return regeln.some((r) => r && r.thema_id === vorgaenger.id && !r.archiviert);
 }

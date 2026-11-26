@@ -38,7 +38,7 @@ import { tagesberichtDesignAn, tagesberichtVertretungAn } from "../schalter.js";
 import { tagesberichtFristenAn } from "../schalter.js";
 import { FristStamm } from "./Fristen.jsx";
 // Konzept-Rest B (D5) : « Umbenennen ab Datum » reporte la Frist sur la tâche neuve, sous la même clé seulement.
-import { fristUmzugPlan, fristUmziehen } from "../fristenRepository.js";
+import { fristUmzugPlan, fristUmziehen, fristVorgaenger } from "../fristenRepository.js";
 import { fristenNeuLaden } from "../fristenHooks.js";
 const fristenAnSicher = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
 
@@ -153,7 +153,7 @@ export function StammEditor({ konten = [] } = {}) {
         // D5 : la tâche neuve existe ; sa Frist ensuite (la RPC existante). Un refus se dit, le renommage reste.
         const u = await fristUmziehen(fristUmzug);
         fristenNeuLaden();
-        const fristText = u && u.fehler ? ` · ${tt("Frist nicht übertragen")}: ${fehlerKlartext(String(u.fehler))}`
+        const fristText = u && u.fehler ? ` · ${tt("Frist nicht übertragen")}: ${fehlerKlartext(String(u.fehler))} — ${tt("„Frist erneut übertragen“ an der neuen Aufgabe")}`
           : u && u.uebertragen ? ` · ${tt("Frist übertragen ab")} ${datumText(fristUmzug.ab)}` : "";
         setMeldung({ art: u && u.fehler ? "fehler" : "ok", text: `${tt("Gespeichert")} — ${n} ${n === 1 ? tt("Änderung") : tt("Änderungen")}${fristText}`,
           code: (u && u.code) || null });
@@ -260,7 +260,7 @@ export function StammEditor({ konten = [] } = {}) {
                 fristenAn ? t : undefined), { aktion: `tumbenennen.${t.id}` })}
               {knopf(tt("Entfällt ab Datum"), () => vorbereiten(tt("Aufgabe entfällt"),
                 () => themaBeenden({ thema: t, ab: wert(`tab.${t.id}`, heute) })), { aktion: `tbeenden.${t.id}` })}
-              {fristenAn ? <FristStamm thema={t} heute={heute} /> : null}
+              {fristenAn ? <FristStamm thema={t} heute={heute} vorgaenger={fristVorgaenger(t, alle)} /> : null}
             </li>
           ))}
         </ul>
