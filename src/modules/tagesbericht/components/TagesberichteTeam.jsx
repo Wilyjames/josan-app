@@ -52,7 +52,8 @@ import { tagesberichtZielgespraechAn } from "../schalter.js";
 import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
 import HinweisAngaben from "./HinweisAngaben.jsx";
 // DESIGN TB.2 (décision n° 4) : sous tagesbericht:design SEULEMENT, l'ordre des onglets et le nom « Lernen ».
-import { tagesberichtDesignAn } from "../schalter.js";
+import { tagesberichtDesignAn, tagesberichtUebergabeAn } from "../schalter.js";
+import { UebergabeLeitung } from "./UebergabeNotiz.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -186,16 +187,22 @@ function namenAus(konten, personen) {
 /** @param {{ heute?: string, start?: string }} props — `heute` et `start` (onglet) servent aux bancs. */
 // Décision n° 4 : Cockpit · Kalender · Lesen · Vertretung · Aufträge · Abläufe · Ziele · Stand · Lernen · Stamm.
 //  Clé AUS : la liste REÇUE, le même objet. AN : une copie gelée, la même à chaque rendu (pas de repeinte pour rien).
+// Design lot 7 (n° 2) : sous la clé, la bande porte la phrase du Ressort, et le Leitsatz passe en bas de page.
+export const TEAM_SATZ = "Tagesberichte, Kalender und Vertretung des Teams.";
 export const DESIGN_REIHE = Object.freeze(["cockpit", "kalender", "lesen", "vertretung", "auftraege", "ablauf", "ziele", "stand", "vorschlaege", "stamm"]);
 const DESIGN_LISTEN = new Map();   // clé = la signature (ids + libellés) : plusieurs clés d'onglet rendent une liste neuve à chaque rendu
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
+const uebergabeAnSicher = () => { try { return tagesberichtUebergabeAn() === true; } catch { return false; } };
 function nachDesign(liste) {
   if (!designAn()) return liste;
   const sig = liste.map((x) => (x.key ? `r:${x.key}:${x.label}` : `b:${x.id}:${x.titel}`)).join("|");   // onglets (key) et Bereiche (id) à part
   if (!DESIGN_LISTEN.has(sig)) {
     const rang = (x) => { const i = DESIGN_REIHE.indexOf(x.key || x.id); return i < 0 ? DESIGN_REIHE.length : i; };
-    const neu = [...liste].sort((a, b) => rang(a) - rang(b)).map((x) => ((x.key || x.id) !== "vorschlaege" ? x
-      : x.key ? Object.freeze({ ...x, label: "Lernen" }) : Object.freeze({ ...x, titel: "Lernen" })));
+    // n° 9 (lot 7) : le sous-titre du Stamm dit « Aufgaben », pas « Themen » (libellé seul ; l'id ne change pas)
+    const neu = [...liste].sort((a, b) => rang(a) - rang(b)).map((x) => ((x.key || x.id) === "stamm" && !x.key && typeof x.unter === "string"
+      ? Object.freeze({ ...x, unter: x.unter.replace(/\bThemen\b/g, "Aufgaben") })
+      : (x.key || x.id) !== "vorschlaege" ? x
+        : x.key ? Object.freeze({ ...x, label: "Lernen" }) : Object.freeze({ ...x, titel: "Lernen" })));
     DESIGN_LISTEN.set(sig, Object.freeze(neu));
   }
   return DESIGN_LISTEN.get(sig);
@@ -260,7 +267,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
   useModulBandMelden(TB_TEAM_VIEW, { bereiche, aktiv: reiter, onWahl: waehlen,
-    zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
+    zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: designAn() ? TEAM_SATZ : LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
   // (MeinTagesbericht nurLesen) — la barre de période et la ligne de titre de l'écran se taisent,
@@ -318,12 +325,19 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
-        {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
+        {/* Design TB.2 n° 7 : « Übergabe-Notizen » (lecture, la leitung), sous tagesbericht:design et la clé de D4 —
+            dans le MÊME emplacement d'enfant que le Vertretungsplan (fragment sous la clé seulement) : clé AUS, l'arbre
+            et les useId des onglets suivants (Ziele) restent ceux d'hier, à l'octet (R1 du k97p design 7) */}
+        {reiter === "vertretung" && (designAn() && uebergabeAnSicher()
+          ? <><Vertretungsplan heute={heute} namen={namen} /><UebergabeLeitung namen={namen} /></>
+          : <Vertretungsplan heute={heute} namen={namen} />)}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
         {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
       </div>
-      {designAn() && !bandAn && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
+      {/* Design lot 7 (n° 2) : le Leitsatz EN BAS, une fois, AUSSI sous la bande (elle porte la phrase du Ressort) ;
+          une personne ouverte dans Lesen apporte le sien (MeinTagesbericht, designLesen) */}
+      {designAn() && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
     </div>
   );
 }

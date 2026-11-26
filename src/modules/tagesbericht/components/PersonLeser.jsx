@@ -21,10 +21,12 @@ import { tt } from "../../../i18n.js";
 import MeinTagesbericht from "./MeinTagesbericht.jsx";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { REGISTERFARBEN } from "../konstanten.js";
-import { tagesberichtDatenschutzAn } from "../schalter.js";
+import { tagesberichtDatenschutzAn, tagesberichtDesignAn } from "../schalter.js";
 import { useSchwaerzen } from "../hooks.js";
 
 // Les mêmes règles d'affichage que TeamKalender.jsx (un fichier .jsx n'exporte que son composant).
+// Design TB.2 n° 11 (clé tagesbericht:design) : la direction est impersonnelle, sans « Sie ». AUS : la phrase d'hier.
+const wahlFrage = () => { try { return tagesberichtDesignAn() === true ? "Wessen Bericht lesen?" : "Wessen Tagesbericht möchten Sie lesen?"; } catch { return "Wessen Tagesbericht möchten Sie lesen?"; } };
 const FARBEN = new Set(REGISTERFARBEN.map((f) => f.key));
 const personAnzeige = (p, namen) => nameSauber((namen || {})[p && p.profil_id])
   || nameAusEmail(String((p && p.email) || "").trim()) || String((p && p.email) || "").trim() || tt("Person");
@@ -76,7 +78,7 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
 
   return (
     <section className="tb-personen" aria-label={tt("Person wählen")} data-anker="tagesbericht.leser.wahl">
-      <p className="tb-hinweis">{laden ? tt("Personen werden geladen …") : liste.length ? tt("Wessen Tagesbericht möchten Sie lesen?") : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
+      <p className="tb-hinweis">{laden ? tt("Personen werden geladen …") : liste.length ? tt(wahlFrage()) : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
       {liste.map((p) => {
         const name = personAnzeige(p, namen);
         return (

@@ -43,6 +43,7 @@
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
 import { FELDER, TEXT_MAX } from "../konstanten.js";
+import { tagesberichtDesignAn } from "../schalter.js";
 import { reinText, istLeer } from "../textFormat.js";
 import SchreibFeld from "./SchreibFeld.jsx";
 import TextAnzeige from "./TextAnzeige.jsx";
@@ -56,6 +57,10 @@ function vorschauVon(text) {
   const z = reinText(t).split("\n").map((x) => x.replace(/^\s*(?:-|\d{1,4}\.|\[[ xX]?\])\s*/, "").trim()).find(Boolean) || "";
   return z.length > VORSCHAU_MAX ? z.slice(0, VORSCHAU_MAX - 1).trimEnd() + "…" : z;
 }
+
+// Design TB.2 n° 9 (clé tagesbericht:design) : on écrit « Aufgabe », pas « Thema » (libellé visible seulement ;
+//  la clé de données `f.key` et FELDER ne changent pas). AUS : le hinweis d'hier.
+const feldHinweis = (f) => String(f.hinweis).replace(/\bThema\b/g, "Aufgabe").replace(/\bThemen\b/g, "Aufgaben");
 
 /** F1 : un champ de saisie (le focus d'un bouton ne compte pas : on doit pouvoir replier d'un tap). */
 const istFeld = (n) => !!n && /^(TEXTAREA|INPUT)$/i.test(String(n.tagName || ""));
@@ -95,6 +100,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
   onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, zusatz = null, herkunft = null, feldZusatz }) {
   const eigen = useId();
+  const design = tagesberichtDesignAn();
   // Sans tâche ni numéro (props absentes), l'id retombe sur le préfixe ou useId seul : jamais « -undefined ».
   const teil = (thema && thema.id) || nr;
   const basis = (idPraefix || "tb-thema-" + eigen) + (teil == null || teil === "" ? "" : "-" + String(teil));
@@ -123,6 +129,21 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
               <span className="tb-thema-vorschau">{" · "}{vorschau || "„" + tt("noch leer") + "“"}</span>
             </button>
           </h4>
+        </header>
+      </article>
+    );
+  }
+
+  // Design TB.2 · ETAT (a), Lesen (clé tagesbericht:design) : en lecture, une Aufgabe dont les trois champs sont vides
+  //  (et rien de noirci, aucun fil sous elle) se replie en une ligne « {nr} · {titre} · „noch leer“ » — rien à déplier,
+  //  aucun libellé vide. AUS : les trois champs d'hier, chacun « — ».
+  if (design && nurLesen && zusatz == null && FELDER.every((f) => istLeer(werte[f.key] == null ? "" : String(werte[f.key])))
+    && !(geschwaerzt && FELDER.some((f) => geschwaerzt[f.key]))) {
+    return (
+      <article className="tb-thema tb-thema--zu" aria-labelledby={titelId} data-leer="ja">
+        <header className="tb-thema-kopf">
+          <span className="tb-thema-nr" aria-hidden="true">{nr}</span>
+          <h4 id={titelId}>{thema && thema.titel}<span className="tb-thema-vorschau">{" · "}{"„" + tt("noch leer") + "“"}</span></h4>
         </header>
       </article>
     );
@@ -171,7 +192,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
                 {tt("aus Vorschlag")}
               </span>
             ) : null}
-            <span id={hinweisId} className="tb-hinweis">{tt(f.hinweis)}</span>
+            <span id={hinweisId} className="tb-hinweis">{tt(design ? feldHinweis(f) : f.hinweis)}</span>
             <SchreibFeld
               id={feldId}
               titel={tt(f.label)}

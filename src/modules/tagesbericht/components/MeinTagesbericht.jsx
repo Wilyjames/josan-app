@@ -80,10 +80,26 @@ import { tagesberichtZielgespraechAn } from "../schalter.js";
 // DESIGN TB.2 lot 2 (décisions n° 1, 2, 3) : sous tagesbericht:design SEULEMENT, le jour au PC en deux colonnes.
 import { tagesberichtDesignAn } from "../schalter.js";
 import MeinZielgespraech from "./MeinZielgespraech.jsx";
+// DESIGN TB.2 lot 8 (décision n° 1) : la semaine en miniature, sous tagesbericht:design et dans la vue Tag seulement.
+import MiniWoche from "./MiniWoche.jsx";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
 const BAND_VIEW = "tagesbericht";
+// Design lot 7 (n° 2) : la phrase de la bande sans fonction (clé tagesbericht:design) — les quatre vues, jamais le Leitsatz.
+const MEIN_SATZ = "Dein Tag, deine Woche, dein Monat, dein Jahr.";
+// Design lot 7 (n° 1) : les raccourcis clavier qui EXISTENT (TagEditor : Strg/Cmd+S ; SchreibFeld : Strg+B/I/U, Esc ferme
+//  « Groß schreiben »), dits au bureau seulement (≥ 1024 px, la feuille les tait au téléphone). Jamais en lecture.
+function TastenHinweis() {
+  return (
+    <p className="tb-tasten" data-anker="tagesbericht.tasten">
+      <span className="tb-tasten-titel">{tt("Tastenkürzel")}</span>
+      <span><kbd>{tt("Strg")}</kbd>+<kbd>S</kbd> {tt("speichern")}</span>
+      <span><kbd>{tt("Strg")}</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> {tt("fett, kursiv, unterstrichen")}</span>
+      <span><kbd>Esc</kbd> {tt("schließt „Groß schreiben“")}</span>
+    </p>
+  );
+}
 /** Art. 13 DSGVO : qui lit le rapport (ordre du propriétaire, relayé par le coordinateur). */
 const DATENSCHUTZ_FRAGE = "Wer liest meinen Bericht?";
 const DATENSCHUTZ_TEXT = "Deinen Tagesbericht lesen nur du und die Geschäftsführung (sowie die Administration). "
@@ -241,7 +257,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const wahl = (x) => { if (ANSICHTEN.includes(x)) setAnsicht(x); };
   useModulBandMelden(BAND_VIEW, !melden ? null : {
     bereiche: BEREICHE, aktiv: ansicht, onWahl: wahl,
-    zentrale: { id: BAND_VIEW, linie: "doc", titel: "Mein Tagesbericht", satz: unter || tt(LEITSATZ) },
+    // Design lot 7 (n° 2) : sous la clé, sans fonction, la bande dit la phrase du Ressort ; le Leitsatz reste en bas
+    zentrale: { id: BAND_VIEW, linie: "doc", titel: "Mein Tagesbericht", satz: unter || (tagesberichtDesignAn() === true ? tt(MEIN_SATZ) : tt(LEITSATZ)) },
   });
   const bandDa = melden && bandTraegt();
 
@@ -391,6 +408,16 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {inhalt}
+            {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
+          </div>
+          {/* Design lot 8 : la semaine en miniature — une case TOUJOURS là (Tag, KW, Monat, Jahr : la même charpente, R1),
+              remplie dans la vue Tag seulement, avec le rapport DÉJÀ lu (la grille du mois couvre la KW : aucune lecture
+              de plus). Au bureau la feuille la pose dans la colonne de contexte sous les Aufträge (décision n° 1) ; en
+              une colonne, après le jour (la décision n° 3 ne la place pas). Vide : display none. */}
+          <div className="tb-zwei-woche">
+            {designFrueh && !fehler && !laedt && bericht
+              ? <MiniWoche bericht={bericht} datum={datum} heute={heute} onTagOeffnen={tagOeffnen} onKwOeffnen={() => setAnsicht("kw")} />
+              : null}
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
         </div>

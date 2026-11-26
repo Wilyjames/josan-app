@@ -22,6 +22,8 @@ import {
   useUebergabe, uebergabePruefen, uebergabeText, zeichen, tageText, fensterText,
   UEBERGABE_MAX, UEBERGABE_HINWEIS, KONFLIKT_CODES, UEBERGABE_KONFLIKT,
 } from "../uebergabe.js";
+import { tagesberichtDesignAn } from "../schalter.js";
+import { nameVon } from "../erinnerung.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const text = (x) => (typeof x === "string" ? x : "");
@@ -109,7 +111,10 @@ export default function UebergabeNotiz({ an = true } = {}) {
   if (!an) return null;
   const eigene = liste(daten && daten.eigene).filter((f) => f && typeof f === "object" && f.fenster_id);
   const fuerMich = liste(daten && daten.fuer_mich).filter((n) => n && typeof n === "object" && n.id);
-  const leitung = daten && Array.isArray(daten.leitung) ? daten.leitung.filter((n) => n && typeof n === "object" && n.id) : null;
+  // Design TB.2 n° 7 (clé tagesbericht:design) : les notes de la leitung se lisent dans Team › Vertretung
+  //  (UebergabeLeitung, « Übergabe-Notizen ») — plus ici. AUS : « Übergaben (Leitung) » d'hier.
+  const leitung = daten && Array.isArray(daten.leitung) && tagesberichtDesignAn() !== true
+    ? daten.leitung.filter((n) => n && typeof n === "object" && n.id) : null;
   if (!fehler && !eigene.length && !fuerMich.length && !(leitung && leitung.length)) return null;
 
   const fenster = eigene.find((f) => f.fenster_id === gewaehlt) || eigene[0] || null;
@@ -171,4 +176,42 @@ export default function UebergabeNotiz({ an = true } = {}) {
       ) : null}
     </section>
   );
+}
+
+/** Design TB.2 n° 7 — la vue pure de « Übergabe-Notizen » (Team › Vertretung, la leitung, lecture seule).
+ *  `leitung` = la part `leitung` de tagesbericht_uebergabe_lesen (D4, la RPC existante) ; `namen` = { profil_id: nom }.
+ *  Rien à lire (ni note ni erreur) : rien n'est rendu — aucun libellé vide. */
+export function UebergabeLeitungAnsicht({ leitung, fehler = null, namen = {}, basisId = "ul" }) {
+  const notizen = liste(leitung).filter((n) => n && typeof n === "object" && n.id && text(n.text) !== "");
+  if (!fehler && !notizen.length) return null;
+  const titelId = `${basisId}-titel`;
+  return (
+    <section className="tb-uebergabe tb-leitung-notizen" aria-labelledby={titelId} data-anker="tagesbericht.uebergabe.leitung">
+      <header className="tb-uebergabe-kopf">
+        <h3 id={titelId}>{tt("Übergabe-Notizen")}</h3>
+      </header>
+      {fehler ? <p className="tb-fehler" role="alert">{text(fehler.fehler) || tt("Übergabe konnte nicht geladen werden.")}</p> : null}
+      {notizen.map((n) => {
+        const wer = n.profil_id ? nameVon({ profil_id: n.profil_id }, namen) : "";
+        const meta = [wer, fensterText(n)].filter(Boolean).join(" · ");
+        return (
+          <article key={n.id} className="tb-uebergabe-notiz" data-funktion={text(n.funktion_id)}>
+            <h4 className="tb-uebergabe-titel">{text(n.funktion) || text(n.funktion_id)}</h4>
+            {meta ? <p className="tb-uebergabe-meta">{meta}</p> : null}
+            <p className="tb-uebergabe-text">{text(n.text)}</p>
+          </article>
+        );
+      })}
+    </section>
+  );
+}
+
+/** Le conteneur : la même lecture que « Mein Tagesbericht » (useUebergabe, même cache). Hors leitung, le serveur ne
+ *  rend pas la part `leitung` : rien n'est rendu. */
+export function UebergabeLeitung({ namen = {} }) {
+  const basisId = useId();
+  const { daten, fehler } = useUebergabe({ an: true });
+  const leitung = daten && Array.isArray(daten.leitung) ? daten.leitung : null;
+  // une erreur de lecture ne se montre qu'à la leitung — on ne sait pas qui lit tant que rien n'est revenu : on se tait
+  return <UebergabeLeitungAnsicht leitung={leitung} fehler={leitung ? fehler : null} namen={namen} basisId={basisId} />;
 }

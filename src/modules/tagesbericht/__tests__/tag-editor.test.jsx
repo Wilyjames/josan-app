@@ -363,6 +363,24 @@ describe("② comportement (miniHooks)", async () => {
     expect(D.schreib.mock.calls.at(-1)[0].tag).toMatchObject({ von: "08:00", bis: "16:30" });
   });
 
+  it("design 7 · n° 9 : sous tagesbericht:design, la proposition d'heure dit « Wie immer: » (AUS : « Vorschlag: »)", async () => {
+    for (const [k, soll, nicht] of [[{ "tagesbericht:modul": "an", "tagesbericht:design": "an" }, "Wie immer: 08:00–16:30", "Vorschlag"],
+      [{ "tagesbericht:modul": "an" }, "Vorschlag: 08:00–16:30", "Wie immer"]]) {
+      // le registre a été remis à zéro (vi.resetModules) : la carte de CE TagEditor est celle du module rechargé
+      const { schalterLeserSetzen: setzen } = await import("../../../lib/schalterKarte.js");
+      setzen(() => k);
+      try {
+        const e = el(demoBericht(), DI);
+        let b = await rendern(e, R);
+        tippen(feld(b, T1, "erledigt"), "Karten geprüft"); b = await rendern(e, R, 1);
+        const v = finden(b, "data-anker", "tagesbericht.zeitvorschlag");
+        expect(v).toHaveLength(1);
+        expect(text(v[0])).toContain(soll);
+        expect(text(v[0])).not.toContain(nicht);
+      } finally { setzen(null); }
+    }
+  });
+
   it("une heure incomplète ne part pas seule (Von sans Bis) : le champ le dit", async () => {
     const e = el(demoBericht(), DI);
     let b = await rendern(e, R);

@@ -2,7 +2,8 @@
 //   ① Clé AUS (absente, « aus », autre valeur) : TeamCockpit lit von–bis et rend les octets d'hier (une colonne NOV).
 //   ② Clé AN, période d'UN mois : la lecture part du 1er janvier ; les matrices montrent les mois depuis le premier mois
 //      saisi dans l'équipe jusqu'au mois choisi (AUG, SEP, OKT, NOV, comme le classeur) ; tuiles et cartes restent sur NOV.
-//   ③ Clé AN, période KW ou Jahr, ou mois de janvier : la lecture et le rendu d'hier.
+//   ③ Clé AN, période KW ou Jahr, ou mois de janvier : la lecture et le rendu d'hier (au libellé « Aufgabeneinträge » près,
+//      design 7 n° 9).
 //   ④ R3 du k97p M3 lot 5 : clé AN, un mois — TEAM GESAMT de CHAQUE colonne (mois de l'année, puis Erfasst / Soll /
 //      Offen, Gesamt / Einsatztage) = la somme des lignes AFFICHÉES (les personnes du mois choisi), quand une personne
 //      part en cours d'année et qu'une autre arrive ; serveur simulé comme tagesbericht_team (personnes, fonctions et
@@ -84,7 +85,9 @@ describe("Design · Cockpit Team, les mois de l'année (m37e)", () => {
       karte({ ...MODUL, "tagesbericht:design": "an" });
       const jetzt = cockpit(p);
       expect(H.aufrufe.every(([v, b]) => v === p.von && b === p.bis)).toBe(true);
-      expect(jetzt).toBe(hier);
+      // design 7 (n° 9) : sous la clé, le seul écart est le libellé « Aufgabeneinträge » (« Aufgabe », pas « Thema »)
+      expect(jetzt).toContain("Aufgabeneinträge");
+      expect(jetzt).toBe(hier.replaceAll("Themeneinträge", "Aufgabeneinträge"));
     }
   });
 });

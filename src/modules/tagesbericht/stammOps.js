@@ -248,6 +248,10 @@ export function opPruefen(op, { funktionIds = new Set() } = {}) {
       if (!UUID_RE.test(String(op.profil_id ?? ""))) return "Zuordnung: nur ein Büro-Konto";
       if (leerZuNull(op.gueltig_bis) !== null && (!istDatum(op.gueltig_bis) || op.gueltig_bis < op.gueltig_ab))
         return "Zuordnung: gültig bis muss am oder nach gültig ab liegen";
+      // Design lot 7 (n° 6) : le rang d'un remplaçant (D1 : 1…20 ; null = sans rang ; absent = gardé)
+      if (op.rang !== undefined && op.rang !== null && !(Number.isInteger(op.rang) && op.rang >= 1 && op.rang <= 20))
+        return "Rang: ganze Zahl von 1 bis 20";
+      if (op.rang != null && op.rolle !== "vertretung") return "Rang: nur für eine Vertretung";
       return null;
     case "person": {
       if (!UUID_RE.test(String(op.profil_id ?? ""))) return "Person: nur ein Büro-Konto";
@@ -313,6 +317,8 @@ export function aenderungenText(ops, stamm, { name = (id) => id } = {}) {
       if (alt.position !== op.position) z.push(`Funktion „${op.name}“: Position ${alt.position + 1} → ${op.position + 1}`);
       if (!alt.archiviert && op.archiviert) z.push(`Funktion „${op.name}“ wird archiviert`);
       if (alt.archiviert && !op.archiviert) z.push(`Funktion „${op.name}“ wird wieder aktiv`);
+      if (op.geteilt !== undefined && (alt.geteilt === true) !== (op.geteilt === true))
+        z.push(op.geteilt ? `Funktion „${op.name}“ wird geteilt` : `Funktion „${op.name}“ wird nicht mehr geteilt`);
       return z.length ? z : [`Funktion „${op.name}“: unverändert`];
     }
     if (op.art === "thema") {
@@ -332,8 +338,11 @@ export function aenderungenText(ops, stamm, { name = (id) => id } = {}) {
     if (op.art === "zuordnung") {
       const alt = zuordnungen.get(op.id);
       const wer = name(op.profil_id), rolle = ROLLE_TEXT[op.rolle] || op.rolle;
-      if (!alt) return [`${wer}: „${fName(op.funktion_id)}“ als ${rolle}, ${zeitraumText(op.gueltig_ab, op.gueltig_bis)}`];
+      const rangNeu = op.rang !== undefined && op.rang !== null ? `, Rang ${op.rang}` : "";
+      if (!alt) return [`${wer}: „${fName(op.funktion_id)}“ als ${rolle}, ${zeitraumText(op.gueltig_ab, op.gueltig_bis)}${rangNeu}`];
       const z = [];
+      if (op.rang !== undefined && (alt.rang ?? null) !== (op.rang ?? null))
+        z.push(`${wer}: „${fName(op.funktion_id)}“ als ${rolle}: Rang ${alt.rang ?? "—"} → ${op.rang ?? "—"}`);
       if ((alt.gueltig_bis ?? null) !== (op.gueltig_bis ?? null))
         z.push(op.gueltig_bis ? `${wer}: „${fName(op.funktion_id)}“ als ${rolle} endet am ${datumText(op.gueltig_bis)}`
           : `${wer}: „${fName(op.funktion_id)}“ als ${rolle} gilt wieder ohne Ende`);

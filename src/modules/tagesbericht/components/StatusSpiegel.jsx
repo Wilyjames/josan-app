@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { STATUS } from "../konstanten.js";
 // E3 (25.11.2026) : sous la clé tagesbericht:ziele, la colonne « Zielbezüge » PAR PERSONNE disparaît (les Zielbezüge
 // se lisent par fonction dans l'onglet « Ziele »). Clé AUS : EXTRA d'hier, le même objet.
-import { tagesberichtZieleAn } from "../schalter.js";
+import { tagesberichtZieleAn, tagesberichtDesignAn } from "../schalter.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const z = (n) => ZAHL.format(Number(n) || 0);
@@ -24,7 +24,15 @@ const EXTRA = [
   { key: "offen", label: "offene Tage" },
 ];
 const EXTRA_OHNE_ZIEL = EXTRA.filter((e) => e.key !== "ziel");
-const extraSpalten = () => { try { return tagesberichtZieleAn() === true ? EXTRA_OHNE_ZIEL : EXTRA; } catch { return EXTRA; } };
+// Design TB.2 n° 9 (clé tagesbericht:design) : « Aufgabe » plutôt que « Thema » dans le libellé visible (la clé `themen`
+//  des données ne change pas). AUS : EXTRA / EXTRA_OHNE_ZIEL d'hier, les mêmes objets.
+const DESIGN_LABEL = Object.freeze({ themen: "Aufgabeneinträge" });
+const mitDesign = (liste) => Object.freeze(liste.map((e) => (DESIGN_LABEL[e.key] ? Object.freeze({ ...e, label: DESIGN_LABEL[e.key] }) : e)));
+const EXTRA_D = mitDesign(EXTRA), EXTRA_OHNE_ZIEL_D = mitDesign(EXTRA_OHNE_ZIEL);
+const extraSpalten = () => {
+  const d = tagesberichtDesignAn() === true;
+  try { return tagesberichtZieleAn() === true ? (d ? EXTRA_OHNE_ZIEL_D : EXTRA_OHNE_ZIEL) : (d ? EXTRA_D : EXTRA); } catch { return d ? EXTRA_D : EXTRA; }
+};
 
 /** Les segments de la barre : un par statut présent, en part du total des jours à statut. */
 export function balkenTeile(status) {

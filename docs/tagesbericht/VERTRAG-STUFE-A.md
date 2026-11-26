@@ -792,6 +792,8 @@ tb-uebergabe-meta tb-uebergabe-hinweis tb-uebergabe-text tb-uebergabe-form tb-ue
 tb-angaben tb-angaben-kopf tb-angaben-meta tb-angaben-stand tb-angaben-stand--voll tb-angaben-stand--offen tb-angaben-form
 tb-angaben-aktion tb-angaben-vorschau tb-angaben-meldung tb-angaben-ok   (A+2b : Angaben Art. 13, §29 ; button.tb-knopf dans tb-angaben-aktion = 44 px)
 tb-zwei tb-zwei-oben tb-zwei-arbeit tb-zwei-unten tb-leitsatz-fuss   (Design TB.2 lot 2 : le jour au PC en deux colonnes, clé tagesbericht:design ; Leitsatz en bas)
+tb-tasten tb-tasten-titel tb-stamm-rang tb-stamm-geteilt tb-leitung-notizen   (Design TB.2 lot 7, clé tagesbericht:design : raccourcis au bureau, Rang/geteilt au Stamm, Übergabe-Notizen)
+tb-zwei-woche tb-miniwoche tb-miniwoche-kopf tb-miniwoche-titel tb-miniwoche-kw tb-miniwoche-liste tb-miniwoche-tag tb-miniwoche-datum tb-miniwoche-heute tb-miniwoche-zustand tb-miniwoche-stunden tb-miniwoche-summe   (Design TB.2 lot 8, clé tagesbericht:design : la semaine en miniature)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

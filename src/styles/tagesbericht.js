@@ -490,6 +490,71 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    formulaire dessous, pleine largeur — plus de colonne gauche vide à côté d'un formulaire tassé à droite — */
 .tb-modul[data-design] .tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,1fr)}
 
+/* — Design TB.2 lot 7 (clé tagesbericht:design) · n° 17 : la Vertretung est BLEUE (--st-info) — trait, bord et aplat
+   d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
+   la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
+.tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
+/* — lot 7 · n° 18 : la palette Atelier (STYLE.md) — le bouton principal en or (clair → plein) (texte d'encre --akzent-tinte,
+   jamais de l'or sur du pâle), rayon 13 ; le secondaire bordé 1,5 px, rayon 13 ; les cartes à 20 (Vertretung : §20,
+   Übergabe : §28), les cartes internes à 14. AUS : les boutons en pastille et les cartes d'hier. — */
+.tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim){border-radius:13px}
+.tb-modul[data-design] .tb-knopf{border-width:1.5px}
+/* le « dégradé » de la charte sans linear-gradient (la garde ② de styles.test l'interdit dans la feuille du module) :
+   un aplat d'or éclairci, et l'or plein qui monte du bas par une ombre interne — le même passage clair → or */
+.tb-modul[data-design] .tb-knopf-prim{border-color:transparent;background:color-mix(in oklab,var(--akzent) 70%,var(--flaeche));color:var(--akzent-tinte);font-weight:800;box-shadow:inset 0 -1.6em 1.4em -0.6em var(--akzent),inset 0 1px 0 color-mix(in srgb,var(--flaeche) 35%,transparent),0 6px 18px color-mix(in srgb,var(--akzent) 35%,transparent)}
+[data-theme=dark] .tb-modul[data-design] .tb-knopf-prim{background:color-mix(in oklab,var(--akzent) 78%,var(--tinte))}
+.tb-modul[data-design] .tb-knopf-prim:hover{border-color:transparent;background:var(--akzent)}
+.tb-modul[data-design] .tb-funktion{border-radius:var(--r-l)}
+.tb-modul[data-design] .tb-thema{border-radius:var(--r-m)}
+
+/* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») ; le n° 7 (« Übergabe-Notizen ») vit en §28 — */
+.tb-modul[data-design] .tb-stamm-rang{flex:0 1 11rem;min-width:8rem}
+.tb-modul[data-design] .tb-stamm-form label.tb-stamm-geteilt{flex-direction:row;align-items:center;align-self:end;min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte)}
+/* la liste du Stamm prend toute la ligne de sa grille (hier : une colonne de 13rem, le reste vide au bureau) */
+.tb-modul[data-design] .tb-stamm-form>.tb-stamm-liste{grid-column:1/-1}
+/* — lot 7 · n° 1 : au bureau (≥ 1024 px), les champs du jour gardent une largeur de lecture de 72 caractères environ (le
+   texte s'écrit en 16 px, le cadre .tb-feld est en 13 px : 72ch × 16/13 = 72 signes du TEXTE ; 72ch nus couperaient la
+   barre de forme), et
+   les raccourcis clavier existants se disent sous le jour (au téléphone : rien) — */
+.tb-modul[data-design] .tb-tasten{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit .tb-feld{max-width:min(100%,calc(72ch * 16 / 13))}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"] .tb-tasten{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-4);margin:var(--sp-4) 0 0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+  .tb-modul[data-design] .tb-tasten-titel{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .tb-modul[data-design] .tb-tasten kbd{display:inline-block;min-width:1.5em;padding:0 4px;border:1px solid var(--linie-stark);border-radius:6px;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;text-align:center}
+}
+.tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px solid color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-radius:999px;background:var(--flaeche);color:var(--st-info);font-weight:700}
+
+/* — Design TB.2 lot 8 (clé tagesbericht:design) · la semaine en miniature (décision n° 1). Une case .tb-zwei-woche toujours
+   là (vide hors vue Tag : rien) ; au bureau (≥ 1024 px) elle prend la colonne de contexte entre « oben » (Hinweis,
+   Vertretung, Übergabe, Aufträge) et « unten » (Ziele) ; en une colonne elle suit le jour (ordre du DOM). Sept lignes
+   ol > li > button de 44 px : jour, état (marque + mot), heures en chiffres tabulaires ; le jour affiché (aria-current)
+   porte un liseré d'or plein et le gras — jamais la couleur seule. — */
+.tb-modul[data-design] .tb-zwei-woche{min-width:0}
+.tb-modul[data-design] .tb-zwei-woche:empty{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten";grid-template-rows:auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-woche{grid-area:woche}
+}
+.tb-modul[data-design] .tb-miniwoche{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-miniwoche-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:0}
+.tb-modul[data-design] .tb-miniwoche-kw{min-height:var(--tap);font-size:var(--fs-xs)}
+.tb-modul[data-design] .tb-miniwoche-titel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:var(--tx-muted)}
+.tb-modul[data-design] .tb-miniwoche-liste{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0;list-style:none}
+.tb-modul[data-design] .tb-miniwoche-liste>li{min-width:0;margin:0;padding:0}
+.tb-modul[data-design] button.tb-miniwoche-tag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(4.5em,auto);align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap);padding:var(--sp-1) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3;text-align:left;cursor:pointer;transition:border-color var(--tr-fix),background-color var(--tr-fix)}
+.tb-modul[data-design] button.tb-miniwoche-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 6%,var(--flaeche))}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border-style:dashed;border-color:color-mix(in oklab,var(--st-warn) 60%,var(--flaeche))}
+.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--akzent);font-weight:700}
+.tb-modul[data-design] .tb-miniwoche-datum{min-width:0}
+.tb-modul[data-design] .tb-miniwoche-heute{font-weight:650;color:var(--akzent-tx)}
+.tb-modul[data-design] .tb-miniwoche-zustand{white-space:nowrap;font-weight:650;color:var(--tx-muted)}
+.tb-modul[data-design] [data-zustand=erfasst]>.tb-miniwoche-zustand{color:var(--st-ok)}
+.tb-modul[data-design] [data-zustand=offen]>.tb-miniwoche-zustand{color:var(--st-warn)}
+.tb-modul[data-design] .tb-miniwoche-stunden{justify-self:end;white-space:nowrap;color:var(--tx-body)}
+.tb-modul[data-design] .tb-miniwoche-summe{margin:0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}
@@ -535,6 +600,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Numéro neuf (18 et 19 sont pris par
    A+2 et F1), posée après 15 et AVANT 18, 19 et 17, qui reste la dernière (bancs ⑦, ⑧, ⑨, ⑩). — */
 .tb-vertr,.tb-vertr-plan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-modul[data-design] :is(.tb-vertr,.tb-vertr-plan){border-radius:var(--r-l)}   /* lot 7 · n° 18 : la carte à 20 */
 .tb-vertr-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--tinte)}
 .tb-vertr-untertitel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 .tb-vertr-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -841,6 +907,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 
 /* — 28 · Übergabe (D4, clé tagesbericht:uebergabe) : la note de passation — « Für dich », « Meine Übergaben », « Übergaben (Leitung) » (table TB.2 : §19 F1, §20 D3, §21 G3, §22 B, §23 E4, §24 F3/F4, §25 G2, §26 G1, §27 F2, §28 D4 ; posée après 21, AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-uebergabe{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;margin-top:var(--sp-4);padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+/* lot 7 · n° 7 (clé tagesbericht:design) : Team › Vertretung, « Übergabe-Notizen » — la même carte, sous le plan */
+.tb-modul[data-design] .tb-leitung-notizen{margin-top:var(--sp-4)}
+.tb-modul[data-design] .tb-uebergabe{border-radius:var(--r-l)}   /* lot 7 · n° 18 : la carte à 20 */
 .tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-uebergabe-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
