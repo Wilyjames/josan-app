@@ -33,6 +33,11 @@ import {
   verschieben, zeitListe, zuordnungBeenden, zuordnungOp,
 } from "../stammOps.js";
 import { tagesberichtDesignAn, tagesberichtVertretungAn } from "../schalter.js";
+// D5 (Fristen, 20261126120000) : « Frist » sur chaque Aufgabe, SEULEMENT sous la clé tagesbericht:fristen (AUS : le
+//  formulaire d'hier aux mêmes octets, aucune requête).
+import { tagesberichtFristenAn } from "../schalter.js";
+import { FristStamm } from "./Fristen.jsx";
+const fristenAnSicher = () => { try { return tagesberichtFristenAn() === true; } catch { return false; } };
 
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 // Design TB.2 n° 6 (lot 7) : le Rang des remplaçants et la case « geteilte Funktion » (D1, op « zuordnung » + rang,
@@ -72,6 +77,7 @@ export function StammEditor({ konten = [] } = {}) {
   const lage = stammLage(useStamm());
   const { stamm } = lage;
   const heute = berlinTag(new Date());
+  const fristenAn = fristenAnSicher();
 
   const [reiter, setReiter] = useState("funktionen");
   const [form, setForm] = useState({});
@@ -233,6 +239,7 @@ export function StammEditor({ konten = [] } = {}) {
                 () => themaUmbenennen({ thema: t, neuerTitel: wert(`ttitel.${t.id}`, t.titel), ab: wert(`tab.${t.id}`, heute) })), { aktion: `tumbenennen.${t.id}` })}
               {knopf(tt("Entfällt ab Datum"), () => vorbereiten(tt("Aufgabe entfällt"),
                 () => themaBeenden({ thema: t, ab: wert(`tab.${t.id}`, heute) })), { aktion: `tbeenden.${t.id}` })}
+              {fristenAn ? <FristStamm thema={t} heute={heute} /> : null}
             </li>
           ))}
         </ul>

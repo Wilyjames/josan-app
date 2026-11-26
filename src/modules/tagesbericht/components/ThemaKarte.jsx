@@ -41,6 +41,8 @@
 //  seulement, pose ce qu'il rend juste sous le champ (le micro de la dictée sur l'appareil). Absent : le rendu d'hier.
 //  Kompakt (clé tagesbericht:kompakt, passée par TagEditor) : `felder` (liste de clés de FELDER) facultatif — seuls ces
 //  champs sont montrés, dans l'ordre de FELDER (« erledigt », et un Geplant / Zielbezug déjà écrit). Absent : les trois.
+//  D5 (clé tagesbericht:fristen, passée par TagEditor) : `frist` (un nœud : « Frist: Mo 10.12. » et « Erledigt »), posé
+//  dans l'en-tête de la carte dépliée, sous le titre. Absent : le rendu d'hier.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
@@ -100,7 +102,7 @@ export function EingabeRest({ ziel, wert, onRest, formatiert = false, server }) 
 }
 
 export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLesen = false, fehler = null, idPraefix = "", rest = null, onRest,
-  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, zusatz = null, herkunft = null, feldZusatz, felder }) {
+  onSchwaerzen, geschwaerzt = null, zu = false, onZu, onFokus, zweiSpalten = false, zusatz = null, herkunft = null, feldZusatz, felder, frist = null }) {
   const eigen = useId();
   const design = tagesberichtDesignAn();
   // Sans tâche ni numéro (props absentes), l'id retombe sur le préfixe ou useId seul : jamais « -undefined ».
@@ -160,6 +162,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
             <button type="button" className="tb-thema-umschalter" aria-expanded="true" onClick={() => onZu(true)}>{thema && thema.titel}</button>
           </h4>
         ) : <h4 id={titelId}>{thema && thema.titel}</h4>}
+        {frist != null ? frist : null}
       </header>
       {(Array.isArray(felder) ? FELDER.filter((f) => felder.includes(f.key)) : FELDER).map((f) => {
         const feldId = basis + "-" + f.key;

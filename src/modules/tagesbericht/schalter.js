@@ -358,3 +358,16 @@ export const KOMPAKT_SCHALTER = "tagesbericht:kompakt";
 export function tagesberichtKompaktAn() {
   try { return tagesberichtAn() && schalterAn(KOMPAKT_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  D5 · FRISTEN (26.11.2026, migration 20261126120000) — clé PROPRE `tagesbericht:fristen`, effective seulement avec
+//  `tagesbericht:modul`. AUS (absente, "aus", autre valeur, carte illisible) : aucun écran ne change (TagEditor,
+//  StammEditor et le Cockpit d'hier, mêmes octets), aucune requête ne part ; le serveur refuse de toute façon (42501).
+//  Aucun droit neuf, aucune vue, aucun menu. Fiche : docs/schalter/tagesbericht-fristen.md.
+// ============================================================
+export const FRISTEN_SCHALTER = "tagesbericht:fristen";
+
+/** D5 : les Fristen sont-elles allumées (module ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtFristenAn() {
+  try { return tagesberichtAn() && schalterAn(FRISTEN_SCHALTER) === true; } catch { return false; }
+}

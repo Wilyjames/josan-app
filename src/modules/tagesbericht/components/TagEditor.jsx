@@ -137,6 +137,9 @@ import TextAnzeige from "./TextAnzeige.jsx";
 const TAG_GEPLANT = FELDER.find((f) => f.key === "geplant");
 /** Kompakt : les champs d'une Aufgabe autres qu'Erledigt, montrés seulement s'ils ont déjà un texte. */
 const ALT_FELDER = Object.freeze(["geplant", "zielbezug"]);
+// D5 (Fristen, 20261126120000) : « Frist: Mo 10.12. » sur la carte de SA tâche, SEULEMENT sous la clé tagesbericht:fristen.
+import { tagesberichtFristenAn } from "../schalter.js";
+import { FristMarke, FristenListe } from "./Fristen.jsx";
 
 /** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
  *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
@@ -334,6 +337,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // en lecture ni pour une absence à l'avance
   const kompaktKarte = sicher(() => tagesberichtKompaktAn(), false) === true;
   const kompakt = !nurLesen && !imVoraus && kompaktKarte;
+  // D5 : SES échéances (le serveur ne rend que celles des jours où elle porte la fonction) ; jamais en lecture.
+  //  Clé AUS : aucun composant D5 monté (donc aucun hook, aucune requête), aucune prop neuve, la carte d'hier.
+  const fristenAn = !nurLesen && sicher(() => tagesberichtFristenAn(), false) === true;
   const eigen = useId();
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
@@ -981,6 +987,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
                   {...(kompaktKarte ? { felder: felderFuer(t.id) } : {})}
+                  {...(fristenAn ? { frist: <FristMarke themaId={t.id} heute={heute} /> } : {})}
                   zusatz={zusatzVereint(
                     mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null}
                       {...(kompakt ? { nurGesetzt: true } : {})} /> : null,
@@ -1024,7 +1031,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         </section>
       ) : null}
 
-      {diktatBereit ? <DiktatZustimmungLeiste /> : null}
+      {/* D5 : les échéances des tâches sans carte ce jour-là — dans le MÊME emplacement d'enfant que la Leiste de la dictée
+          (clé AUS : l'arbre d'hier, à l'octet) */}
+      {fristenAn
+        ? <><FristenListe ausser={themaIds} heute={heute} />{diktatBereit ? <DiktatZustimmungLeiste /> : null}</>
+        : diktatBereit ? <DiktatZustimmungLeiste /> : null}
 
       {josanAn ? <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
         themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} /> : null}
