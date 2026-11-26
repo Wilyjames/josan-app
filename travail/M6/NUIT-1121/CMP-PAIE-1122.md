@@ -304,3 +304,13 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - err24 0.2 h : 1 info.
   - Effet annoncé (vorrat_ruhe AN) : deux familles de cloches cèdent la place au Vorrat, material-rg-faellig dispo et TÜV au palier 30 ; aucune cloche ouverte n'était touchée.
   - Retour : rollback-production.sql (garde). (M8)
+- 21:35:20Z production CLÉ tagesbericht:dialog → an (ORDRE PROPRIÉTAIRE : « 4 écrans cachés par des réglages, tu ne peux pas corriger ça ? »).
+  - Avant : staging posé à 21:26:19Z, cmp IDENTIQUE avant et après. GO indépendant VERDICT-GO-DIALOG, « sous réserve » :
+    - les 12 RPC refusent quand la clé est AUS ;
+    - aucune cloche ne part à l'allumage ;
+    - le dialogue ne dépend pas de datenschutz ;
+    - PAIE : aucun lien.
+  - Carte prod 1205/8af4045e4f21 → 1206/e0d6a4a8ac3c = cible.
+  - cmp AVANT (--apres-an) et APRÈS (1b24→fc5a) : IDENTIQUE (40 l., 847cba1b…).
+  - +5 min : 0 cloche ; err24 0.
+  - Retour : sg-aus.sh production (dialog → aus, UPDATE ||). (M8)
