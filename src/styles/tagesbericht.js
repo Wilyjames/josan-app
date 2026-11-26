@@ -509,7 +509,9 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 
 /* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») ; le n° 7 (« Übergabe-Notizen ») vit en §28 — */
 .tb-modul[data-design] .tb-stamm-rang{flex:0 1 11rem;min-width:8rem}
-.tb-modul[data-design] .tb-stamm-geteilt{flex:0 0 auto}
+.tb-modul[data-design] .tb-stamm-form label.tb-stamm-geteilt{flex-direction:row;align-items:center;align-self:end;min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte)}
+/* la liste du Stamm prend toute la ligne de sa grille (hier : une colonne de 13rem, le reste vide au bureau) */
+.tb-modul[data-design] .tb-stamm-form>.tb-stamm-liste{grid-column:1/-1}
 /* — lot 7 · n° 1 : au bureau (≥ 1024 px), les champs du jour gardent une largeur de lecture de 72 caractères environ, et
    les raccourcis clavier existants se disent sous le jour (au téléphone : rien) — */
 .tb-modul[data-design] .tb-tasten{display:none}
