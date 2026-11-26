@@ -82,6 +82,8 @@ import { tagesberichtDesignAn } from "../schalter.js";
 import MeinZielgespraech from "./MeinZielgespraech.jsx";
 // DESIGN TB.2 lot 8 (décision n° 1) : la semaine en miniature, sous tagesbericht:design et dans la vue Tag seulement.
 import MiniWoche from "./MiniWoche.jsx";
+// DESIGN TB.2 n° 15 / 16 : les cases de la colonne de contexte que TagEditor remplit par un portail (clé design, vue Tag).
+import { KontextFachContext } from "../kontextFach.js";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -228,6 +230,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
   const [datum, setDatum] = useState(() => (istTag(startDatum) ? startDatum : heute));
   const [infoOffen, setInfoOffen] = useState(false);
+  // Design n° 15 / 16 : les nœuds des cases de contexte, posés par React (ref) dans la charpente design ; AUS : jamais lus
+  const [josanFach, setJosanFach] = useState(null);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
@@ -407,9 +411,12 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-arbeit" role={bandDa ? "region" : "tabpanel"} id={panelId}
             aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
-            {inhalt}
+            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach } : null}>{inhalt}</KontextFachContext.Provider>
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>
+          {/* Design n° 15 : la carte du soir de Josan (TagEditor, portail) — une case TOUJOURS là (R1), vide hors vue Tag
+              et avant 16 h (display none) ; au bureau dans la colonne de contexte sous la semaine, au téléphone sous le jour */}
+          <div className="tb-zwei-josan" ref={setJosanFach} />
           {/* Design lot 8 : la semaine en miniature — une case TOUJOURS là (Tag, KW, Monat, Jahr : la même charpente, R1),
               remplie dans la vue Tag seulement, avec le rapport DÉJÀ lu (la grille du mois couvre la KW : aucune lecture
               de plus). Au bureau la feuille la pose dans la colonne de contexte sous les Aufträge (décision n° 1) ; en

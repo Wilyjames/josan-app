@@ -88,6 +88,7 @@
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { tt, activeLocale } from "../../../i18n.js";
 import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
 import { STATUS, FELDER, statusLabel, STATUS_OHNE_BERICHT } from "../konstanten.js";
@@ -116,6 +117,11 @@ import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant überneh
 // E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZielBezugWahl from "./ZielBezugWahl.jsx";
+// Design TB.2 n° 15 / n° 16 (clé tagesbericht:design) : les cases de la colonne de contexte (null hors clé : rien ne bouge).
+import { useKontextFach } from "../kontextFach.js";
+
+/** Design n° 15 / 16 : `inhalt` dans la case de contexte `fach` (un portail), sinon à sa place d'hier. */
+const imFach = (fach, inhalt) => (fach && inhalt ? createPortal(inhalt, fach) : inhalt);
 
 /** Intégration B+E : sous une tâche, « Bezug zu Ziel » (E, clé tagesbericht:ziele) PUIS le fil du dialogue
  *  (B, clé tagesbericht:dialog). Une seule clé allumée : son bloc tel quel ; aucune : undefined (la carte d'hier). */
@@ -298,6 +304,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // F1 : la saisie éclair, jamais en lecture (la GF, un lecteur, un jour au-delà de J+90)
   const schnell = !nurLesen && sicher(() => tagesberichtSchnellAn(), false) === true;
   const eigen = useId();
+  const fach = useKontextFach();   // Design n° 15 / 16 : { seit, josan } sous la clé (vue Tag, sa saisie) ; sinon null
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
   const serverTag = tagAusBericht(bericht, datum);
@@ -893,8 +900,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
       {diktatBereit ? <DiktatZustimmungLeiste /> : null}
 
-      {josanAn ? <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
-        themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} /> : null}
+      {/* Design n° 15 : sous la clé, la carte du soir va dans la colonne de contexte (case tb-zwei-josan, au téléphone
+          sous le jour) — même composant, mêmes props, mêmes gestes ; AUS : ici, comme hier */}
+      {josanAn ? imFach(fach && fach.josan, <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
+        themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} />) : null}
 
       {fehler && !fehler.ziel ? <p className="tb-fehler" role="alert">{fehler.text}</p> : null}
       {schwaerzenAn && schwaerzFehler && schwaerzFehler.datum === datum

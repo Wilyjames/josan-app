@@ -1,0 +1,82 @@
+// ============================================================
+//  TAGESBERICHT · M9 — Design TB.2 n° 15 (et n° 16) MESURÉS dans Chromium : le vrai « Mein Tagesbericht » sur la démo
+//  de la maison (données inventées, aucun réseau), sous la vraie feuille (scène browser/m9-kontext.jsx).
+//  L'heure de la page est FIXÉE au jeudi 26.11.2026, 17:30 (Berlin) : la carte du soir de Josan est due.
+//   n° 15 ① clé design AN, 1500 px : UNE carte « Josan · Dein Tag », dans la case .tb-zwei-josan de la colonne de
+//          contexte (à droite du travail, sous la semaine), plus dans le jour (section.tb-tag) ;
+//        ② clé design AN, 390 px : la même carte, SOUS le jour (après .tb-zwei-arbeit) ; aucun débord horizontal ;
+//        ③ clé design AUS (josan seule) : la carte d'hier, dans le jour, aucune case tb-zwei-josan.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
+const SEITE = "/src/modules/tagesbericht/__tests__/browser/m9-kontext.html";
+const ABEND = new Date("2026-11-26T17:30:00+01:00");
+let server, browser, basis;
+
+beforeAll(async () => {
+  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error",
+    server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+  await server.listen();
+  basis = "http://127.0.0.1:" + server.httpServer.address().port;
+  browser = await chromium.launch();
+}, 120000);
+afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
+
+/** La scène à `breite` px, clés `k` ; `messen` s'évalue dans la page une fois le jour rendu. */
+async function szene(k, breite, messen, { warten = "section.tb-tag" } = {}) {
+  const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
+  await page.clock.setFixedTime(ABEND);
+  await page.goto(basis + SEITE + "?k=" + k.join(","));
+  await page.waitForSelector(warten, { timeout: 90000 });
+  await page.waitForTimeout(300);   // le second rendu (les cases de contexte posées par ref)
+  const m = await page.evaluate(messen);
+  await page.close();
+  return m;
+}
+
+const josanMessen = () => {
+  const box = (el) => (el ? el.getBoundingClientRect().toJSON() : null);
+  const karten = [...document.querySelectorAll("section.tb-josan")];
+  const k = karten[0] || null;
+  return {
+    n: karten.length,
+    titel: k ? k.textContent : "",
+    imTag: !!(k && k.closest("section.tb-tag")),
+    imFach: !!(k && k.closest(".tb-zwei-josan")),
+    fachDa: !!document.querySelector(".tb-zwei-josan"),
+    karte: box(k), arbeit: box(document.querySelector(".tb-zwei-arbeit")), woche: box(document.querySelector(".tb-miniwoche")),
+    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+};
+
+describe("M9 · Design n° 15 — la carte du soir de Josan dans la colonne de contexte", () => {
+  it("① clé AN, 1500 px : une seule carte, dans la colonne de contexte, sous la semaine — plus dans le jour", async () => {
+    const m = await szene(["design", "josan"], 1500, josanMessen);
+    expect(m.n).toBe(1);
+    expect(m.titel).toContain("Josan · Dein Tag");
+    expect(m.imFach).toBe(true);
+    expect(m.imTag).toBe(false);
+    expect(m.karte.left, "à droite du travail").toBeGreaterThanOrEqual(m.arbeit.right);
+    expect(m.karte.top, "sous la semaine").toBeGreaterThanOrEqual(m.woche.bottom);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it("② clé AN, 390 px : la même carte, sous le jour ; aucun débord", async () => {
+    const m = await szene(["design", "josan"], 390, josanMessen);
+    expect(m.n).toBe(1);
+    expect(m.imFach).toBe(true);
+    expect(m.karte.top, "sous le jour").toBeGreaterThanOrEqual(m.arbeit.bottom);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it("③ clé design AUS (josan seule) : la carte d'hier, dans le jour ; aucune case de contexte", async () => {
+    const m = await szene(["josan"], 1500, josanMessen);
+    expect(m.n).toBe(1);
+    expect(m.imTag).toBe(true);
+    expect(m.fachDa).toBe(false);
+  }, 180000);
+});

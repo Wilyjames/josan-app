@@ -1056,4 +1056,16 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-stand-person{padding:var(--sp-3)}
   .tb-stand-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
 }
+
+/* ====== M9 (m9/tb-design-rest) · Design TB.2 n° 12, 13, 15, 16, 17 — tout sous .tb-modul[data-design] (clé AUS : rien) ====== */
+/* — M9 · Design TB.2 n° 15 (clé tagesbericht:design) · la carte du soir de Josan dans la colonne de contexte. Une case
+   .tb-zwei-josan toujours là (vide : rien) ; au bureau (≥ 1024 px) elle prend la colonne de contexte sous la semaine et
+   au-dessus des Ziele (décision n° 1) — la rangée n'existe que si la case est remplie (:has), sans trou ; en une colonne
+   elle suit le jour (ordre du DOM). — */
+.tb-modul[data-design] .tb-zwei-josan{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-modul[data-design] .tb-zwei-josan:empty{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten";grid-template-rows:auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-josan{grid-area:josan}
+}
 `;
