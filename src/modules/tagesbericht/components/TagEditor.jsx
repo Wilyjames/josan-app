@@ -119,6 +119,7 @@ import { tagesberichtZieleAn } from "../schalter.js";
 import ZielBezugWahl from "./ZielBezugWahl.jsx";
 // Design TB.2 n° 15 / n° 16 (clé tagesbericht:design) : les cases de la colonne de contexte (null hors clé : rien ne bouge).
 import { useKontextFach } from "../kontextFach.js";
+import { tagesberichtDialogAn } from "../schalter.js";   // Design n° 17 : la Weitergabe (clé dialog) sous la clé design
 
 /** Design n° 15 / 16 : `inhalt` dans la case de contexte `fach` (un portail), sinon à sa place d'hier. */
 const imFach = (fach, inhalt) => (fach && inhalt ? createPortal(inhalt, fach) : inhalt);
@@ -351,6 +352,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // Design n° 13 (clé design, sans schnell qui le fait déjà) : après un 40001, la relecture part d'elle-même et la
   //  saisie qui diffère se montre en DEUX colonnes « Auf dem Server » | « Deine Eingabe (dieses Gerät) » — la personne
   //  choisit ; rien ne s'applique seul, rien de tapé ne se perd. Sans saisie qui diffère : le bandeau « Neu laden ».
+  // Design n° 17 (clés design ET dialog) : une tâche reçue dit « Angeboten von {Funktion} · angenommen » — la FONCTION qui
+  //  propose, jamais le nom, le texte ni le statut de la personne ; bordure en pointillé (feuille, bloc M9).
+  const weitergabeDesign = sicher(() => tagesberichtDesignAn() === true && tagesberichtDialogAn() === true, false);
   const designKonflikt = !schnell && !nurLesen && sicher(() => tagesberichtDesignAn() === true, false);
   const [, setAbendDa] = useState(0);
 
@@ -889,7 +893,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             <header className="tb-funktion-kopf">
               <h3 id={kopfId}>{f.name}</h3>
               {b.vertretung ? <span className="tb-hinweis">{tt("Vertretung")}</span> : null}
-              {b.weitergabe ? <span className="tb-hinweis">{tt("Übernommen")}{b.von_name ? " · " + tt("von") + " " + b.von_name : ""}</span> : null}
+              {b.weitergabe ? (weitergabeDesign
+                ? <span className="tb-hinweis tb-weitergabe-marke" data-anker="tagesbericht.weitergabe.marke">{tt("Angeboten von {Funktion} · angenommen").replace("{Funktion}", f.name || "")}</span>
+                : <span className="tb-hinweis">{tt("Übernommen")}{b.von_name ? " · " + tt("von") + " " + b.von_name : ""}</span>) : null}
             </header>
             {((b && b.themen) || []).map((t, ti) => {
               const fm = fehler && typeof fehler.ziel === "string" && fehler.ziel.startsWith(t.id + ":")

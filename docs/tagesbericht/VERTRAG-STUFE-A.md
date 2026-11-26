@@ -796,6 +796,7 @@ tb-tasten tb-tasten-titel tb-stamm-rang tb-stamm-geteilt tb-leitung-notizen   (D
 tb-zwei-woche tb-miniwoche tb-miniwoche-kopf tb-miniwoche-titel tb-miniwoche-kw tb-miniwoche-liste tb-miniwoche-tag tb-miniwoche-datum tb-miniwoche-heute tb-miniwoche-zustand tb-miniwoche-stunden tb-miniwoche-summe   (Design TB.2 lot 8, clé tagesbericht:design : la semaine en miniature)
 tb-zwei-seit tb-zwei-josan   (M9, Design TB.2 n° 16 et n° 15, clé tagesbericht:design : les cases de contexte « Seit deinem letzten Bericht » et la carte du soir de Josan)
 tb-nur-lesen tb-nur-lesen-zeile   (M9, Design TB.2 n° 12, clé tagesbericht:design : « Nur lesen » de l'Administration, par onglet)
+tb-weitergabe-marke   (M9, Design TB.2 n° 17, clés tagesbericht:design + dialog : « Angeboten von {Funktion} · angenommen »)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers

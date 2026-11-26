@@ -1083,4 +1083,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    et en sombre), le mot dit tout, jamais la couleur seule. — */
 .tb-modul[data-design] .tb-nur-lesen{display:inline-flex;align-items:center;padding:1px var(--sp-2);border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:650;line-height:1.4;white-space:nowrap;vertical-align:middle}
 .tb-modul[data-design] .tb-nur-lesen-zeile{margin:0 0 var(--sp-3)}
+/* — M9 · Design TB.2 n° 17 · une tâche reçue (Weitergabe, clé dialog) : la bordure entière en pointillé (hier : le trait de
+   tête restait plein) et la mention « Angeboten von {Funktion} · angenommen » en pastille, encre sur blanc. — */
+.tb-modul[data-design] .tb-funktion--weitergabe{border-style:dashed;border-inline-start-style:dashed}
+.tb-modul[data-design] .tb-funktion--weitergabe>.tb-funktion-kopf>.tb-weitergabe-marke{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px dashed var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-weight:650;overflow-wrap:break-word}
 `;
