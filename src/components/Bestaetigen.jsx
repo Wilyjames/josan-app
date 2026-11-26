@@ -27,6 +27,8 @@ import { C } from "../styles.js";
 import { wortStimmt } from "../lib/frage.js";
 // La règle du libellé vit dans son fichier (Fast Refresh + testabilité).
 import { labelZusatz } from "./bestaetigenLabel.js";
+// bus aq4q (26.11.2026) : la boîte « aérée » de la GF, sous la clé tagesbericht:design seule (AUS : les octets d'hier).
+import { bestaetigenDesignAn, BESTAETIGEN_DESIGN_CSS } from "./bestaetigenDesign.js";
 
 export default function Bestaetigen({
   titel, text, details = null,
@@ -45,6 +47,7 @@ export default function Bestaetigen({
   // un motif que l'on peut sauter n'est pas un motif.
   const textOk = !eingabe || !eingabe.pflicht || !!freitext.trim();
   const frei = wortStimmt(wort, wortEingabe) && textOk;
+  const design = bestaetigenDesignAn();
 
   // Échap = annuler. Le focus part sur ANNULER, jamais sur le bouton rouge :
   // une pression sur Entrée par réflexe ne doit rien détruire.
@@ -73,11 +76,13 @@ export default function Bestaetigen({
   // DERRIÈRE lui, invisible et sans réponse possible (mesuré au navigateur,
   // Wortlaut 270 ④). `frage-bg` la pose au-dessus de tout voile de contenu.
   return (
-    <div className="modal-bg frage-bg" role="dialog" aria-modal="true"
+    <div className="modal-bg frage-bg" role="dialog" aria-modal="true" {...(design ? { "data-design": "tb" } : {})}
       onClick={(e) => !geheimnis && e.target === e.currentTarget && offenSeit.current > 0 && Date.now() - offenSeit.current > 400 && onAbbrechen && onAbbrechen()}>
       <div className="modal frage-box">
+        {design && <style>{BESTAETIGEN_DESIGN_CSS}</style>}
         <div className="modal-h">
-          <span className="antrag-ic" style={{ background: gefahr ? "var(--st-gefahr)" : "var(--akzent)", color: gefahr ? "var(--st-voll-tx)" : "var(--akzent-tinte)" }}>
+          <span className="antrag-ic" {...(design ? { "data-art": gefahr ? "gefahr" : "frage" }
+            : { style: { background: gefahr ? "var(--st-gefahr)" : "var(--akzent)", color: gefahr ? "var(--st-voll-tx)" : "var(--akzent-tinte)" } })}>
             {ic || (gefahr ? (!titel || /l(ö|oe|o)sch|entfern|papierkorb|verwerf|supprim|delete|remove|\bsil\b/i.test(`${titel} ${okLabel || ""}`) ? "🗑" : "⚠") : "?")}</span>
           <b>{titel || tt("Wirklich löschen?")}</b>
           {!geheimnis && <button className="m-x" aria-label={tt("Schließen")} onClick={onAbbrechen}>{tt("×")}</button>}
@@ -147,7 +152,8 @@ export default function Bestaetigen({
               absurde, et la vraie cause — le champ obligatoire vide — n'était
               dite nulle part. Le titre nomme désormais CE QUI MANQUE. */}
           <button ref={geheimnis ? okRef : undefined}
-            className="btn-prim" style={gefahr && !geheimnis ? { background: C.red, color: C.card } : undefined}
+            className="btn-prim" {...(design ? (gefahr && !geheimnis ? { "data-gefahr": "" } : {})
+              : { style: gefahr && !geheimnis ? { background: C.red, color: C.card } : undefined })}
             disabled={!frei} aria-disabled={!frei}
             title={frei ? undefined
               : (wort && !wortStimmt(wort, wortEingabe)

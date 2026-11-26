@@ -33,6 +33,7 @@ import { kurzDatum, verlaufZeile } from "../vorschlag.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import TextAnzeige from "./TextAnzeige.jsx";
 import { frage } from "../../../lib/frage.js";
+import { tagesberichtDesignAn } from "../schalter.js";
 
 /** La provenance de SES champs ce jour-là, remontée au TagEditor ({ herkunft, setzen }). Montée seulement clé AN. */
 export function HerkunftQuelle({ datum, onStand }) {
@@ -90,6 +91,9 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
       titel: tt("Vorschlag abschalten?"),
       text: tt("Dann wird für deinen Bericht nichts mehr aus dem Cockpit gelesen. Du kannst ihn jederzeit wieder einschalten."),
       okLabel: tt("Abschalten"), abbrechenLabel: tt("Abbrechen"),
+      // bus aq4q (planche Bestätigungen) : couper la proposition se rallume d'un geste — ce n'est pas un acte grave.
+      // Sous la clé design seule : bouton de l'accent, point d'interrogation ; AUS, la boîte d'hier (rouge).
+      ...(tagesberichtDesignAn() ? { gefahr: false } : {}),
     });
     if (ja) await abwaehlen(true);
   };
