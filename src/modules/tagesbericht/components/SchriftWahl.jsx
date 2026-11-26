@@ -29,13 +29,19 @@ export function useSchrift(an = true) {
   return { art, groesse, attribute: schriftAttribute({ art, groesse }), setzen };
 }
 
-export default function SchriftWahl() {
+/** `kompakt` (M9 schrift2, demande de la GF) : la même paire, petite, à droite de la barre d'outils de CHAQUE Kasten.
+ *  Un seul réglage de la personne : le changer ici l'applique aussitôt à tous les Kästen et à la lecture (useSchrift
+ *  abonné) — un title et une description discrète le disent. Sans `kompakt` : le contrôle d'hier, aux mêmes octets. */
+export default function SchriftWahl({ kompakt = false }) {
   const basis = useId();
   const { art, groesse, setzen } = useSchrift();
   const wert = (e) => String((e && e.target && e.target.value) || "");
+  const fuerAlle = tt("Gilt für alle Aufgaben und das Lesen");
   return (
-    <div className="tb-schriftwahl" role="group" aria-label={tt("Schrift und Größe")} data-anker="tagesbericht.schrift"
+    <div className={kompakt ? "tb-schriftwahl tb-schriftwahl--kompakt" : "tb-schriftwahl"} role="group" aria-label={tt("Schrift und Größe")}
+      {...(kompakt ? { title: fuerAlle, "aria-describedby": basis + "-alle", "data-ort": "kasten" } : {})} data-anker="tagesbericht.schrift"
       data-schrift={art} data-groesse={groesse}>
+      {kompakt ? <span className="tb-schriftwahl-alle" id={basis + "-alle"}>{fuerAlle}</span> : null}
       <span className="tb-schriftwahl-label" id={basis + "-schrift"}>{tt("Schrift")}</span>
       <JosanWahl value={art} id={basis + "-schrift-wahl"} aria-labelledby={basis + "-schrift" + " " + basis + "-schrift-wahl"} data-wahl="schrift"
         onChange={(e) => setzen({ art: wert(e) })}>

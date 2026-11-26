@@ -56,6 +56,7 @@ const zeilenVon = (t) => Math.min(MAX_ZEILEN, Math.max(MIN_ZEILEN, String(t || "
 export default function SchreibFeld({
   id, value = "", onChange, onBlur, titel = "", max = TEXT_MAX, disabled = false, nurLesen = false,
   zaehlerId, "aria-describedby": beschrieben, "aria-invalid": ungueltig, "aria-labelledby": benannt,
+  werkzeugEnde = null,   // M9 schrift2 (clé design) : un bloc à DROITE de la barre, hors du role=toolbar ; null : la barre d'hier
 }) {
   const eigen = useId();
   const basis = String(id || "tb-schreib-" + eigen);
@@ -252,7 +253,7 @@ export default function SchreibFeld({
 
   return (
     <div className="tb-schreib">
-      {leiste}
+      {werkzeugEnde ? <div className="tb-werkzeug-zeile">{leiste}{werkzeugEnde}</div> : leiste}
       {textfeld}
       {zaehler}
       {vorschauBlock}

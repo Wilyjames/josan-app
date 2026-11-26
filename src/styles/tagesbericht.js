@@ -591,6 +591,24 @@ ${schriftVariablenCss()}
 .tb-modul[data-design] .tb-schriftwahl-label{font-weight:650}
 .tb-modul[data-design] .tb-schriftwahl>.jw{flex:0 1 auto;width:auto;min-width:0;max-width:100%}
 .tb-modul[data-design] .tb-schriftwahl .jw-knopf{min-width:0;min-height:var(--tap);font-size:var(--fs-sm)}
+/* — M9 schrift2 (demande de la GF, clé tagesbericht:design) · « Schrift » et « Größe » dans CHAQUE Kasten : une rangée
+   qui porte la barre d'outils (inchangée, role=toolbar) et, à DROITE, la paire compacte (hors de la barre : ses flèches
+   ne volent pas le clavier des choix). Au téléphone la rangée passe à la ligne proprement : la paire descend sous la
+   barre, alignée à droite, et la barre elle-même passe à la ligne au lieu de défiler (Vorschau, Groß schreiben restent
+   visibles) : rien de coupé ; cibles ≥ 44 px (--tap). Au bureau, le champ garde sa mesure de lecture (≈ 576 px) : la
+   barre (≈ 540 px) et la paire (≈ 210 px) n'y tiennent pas côte à côte, la paire se range sous la barre, à droite.
+   La phrase « Gilt für alle … » est lue, pas vue. — */
+.tb-modul[data-design] .tb-werkzeug-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0;max-width:100%}
+.tb-modul[data-design] .tb-werkzeug-zeile>.tb-werkzeugleiste{flex:1 1 auto}
+.tb-modul[data-design] .tb-werkzeug-zeile>.tb-schriftwahl--kompakt{flex:0 1 auto;margin-inline-start:auto;flex-wrap:nowrap;gap:var(--sp-1)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt .tb-schriftwahl-label{font-weight:600;color:var(--tx-muted)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf{min-height:var(--tap);padding-inline:var(--sp-2);font-size:var(--fs-xs)}
+.tb-modul[data-design] .tb-schriftwahl-alle{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-werkzeugleiste{flex-wrap:wrap;overflow-x:visible}
+  .tb-modul[data-design] .tb-werkzeug-zeile>.tb-werkzeugleiste{flex-basis:100%}
+  .tb-modul[data-design] .tb-werkzeug-zeile>.tb-schriftwahl--kompakt{flex-wrap:wrap;justify-content:flex-end}
+}
 
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
