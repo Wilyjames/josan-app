@@ -77,6 +77,7 @@ import { tagesberichtDialogAn } from "../schalter.js";
 // E2 (25.11.2026) : le panneau « Meine Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : l'écran d'hier).
 import { tagesberichtZieleAn } from "../schalter.js";
 import MeineZiele from "./MeineZiele.jsx";
+import KwSeite from "./KwSeite.jsx";   // M8 design3, 2e passe (n° 4) : la colonne de droite de la KW
 // E4 (25.11.2026) : « Mein Zielgespräch », SEULEMENT sous la clé tagesbericht:zielgespraech (avec le module et les Ziele).
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 // DESIGN TB.2 lot 2 (décisions n° 1, 2, 3) : sous tagesbericht:design SEULEMENT, le jour au PC en deux colonnes.
@@ -394,7 +395,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
     // NIT1 (L4) / NIT-C (L5/L6) : posés un par un ({oben[0]}, {unten[0]}{unten[1]}), jamais en tableau sans key
     return (
-      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} {...schrift.attribute}>
+      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} data-tagkopf={designFrueh && !fehler ? "ja" : undefined} {...schrift.attribute}>
+        {/* 2e passe (n° 8) : vue Tag, sa saisie, clé design — la date et ses flèches ‹ › vivent dans l'en-tête du jour
+          (TagEditor) : data-tagkopf, posé ICI selon la vue, fait taire la barre de période d'au-dessus (hier : :has dans la
+          feuille). La barre reste MONTÉE (même charpente d'enfants pour Tag, KW, Monat, Jahr : R1) ; en cas d'erreur de
+          lecture l'en-tête du jour manque, data-tagkopf aussi, et la barre revient : jamais bloqué sur un jour. */}
         {bandDa ? null : (
           <div className="tb-kopf" data-repli="ja">
             <h2 className="tb-kopf-titel">{titel}</h2>
@@ -415,11 +420,15 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           onZurueck={() => setDatum((d) => verschieben(ansicht, d, -1))}
           onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
           onHeute={() => setDatum(heute)} />
-        <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined}>
+        <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined} data-kw={ansicht === "kw" ? "ja" : undefined}>
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
-            {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
+            {/* DESIGN3 (M3, audit n° 13) : en tête, seulement les brouillons (F1) et les Ablauf-Schritte ; « Wer liest meinen
+                Bericht? » descend EN BAS de la colonne (case [data-zwei=fuss], hors contrat §4 : un attribut, pas une classe) */}
+            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} /></> : entwuerfeBand}
             {kontext.vertretung}
-            {oben[0]}
+            {/* DESIGN3 (audit n° 2) : l'Übergabe/Rückgabe vit dans la vue Tag seulement. Hors Tag elle reste MONTÉE mais
+                cachée (hidden) : une note en cours de saisie survit au passage par KW, Monat ou Jahr (R1 du k97p). */}
+            {oben[0] ? <div data-zwei="uebergabe" data-anker="tagesbericht.uebergabe-fach" hidden={ansicht !== "tag" ? true : undefined}>{oben[0]}</div> : null}
             {kontext.auftraege}
           </div>
           {/* Design n° 16 : « Seit deinem letzten Bericht » (+ « Aus dem Cockpit »), UN bloc rempli par TagEditor (portail) —
@@ -430,7 +439,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {/* Lot « Schrift » → M9 schrift2 (demande de la GF) : « Schrift » et « Größe » ne sont plus au-dessus du jour,
                 mais dans la barre d'outils de CHAQUE Kasten (ThemaKarte → SchriftWahl kompakt) ; le réglage reste unique */}
-            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach, seit: seitFach } : null}>{inhalt}</KontextFachContext.Provider>
+            {/* DESIGN3 n° 3 : l'en-tête du jour de la maquette Main porte la grande date et ses flèches ‹ › (TagEditor les rend
+                sous ce contexte ; la barre de période d'au-dessus se tait alors, par la feuille) */}
+            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach, seit: seitFach, navi: {
+              zurueck: () => setDatum((d) => verschieben("tag", d, -1)), vor: () => setDatum((d) => verschieben("tag", d, 1)),
+              heute: datum === heute ? null : () => setDatum(heute) } } : null}>{inhalt}</KontextFachContext.Provider>
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>
           {/* Design n° 15 : la carte du soir de Josan (TagEditor, portail) — une case TOUJOURS là (R1), vide hors vue Tag
@@ -443,9 +456,19 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-woche">
             {designFrueh && !fehler && !laedt && bericht
               ? <MiniWoche bericht={bericht} datum={datum} heute={heute} onTagOeffnen={tagOeffnen} onKwOeffnen={() => setAnsicht("kw")} />
-              : null}
+              // M8 design3, 2e passe (audit n° 4) : vue KW, la colonne de droite de la planche « Woche » — « Noch offen » et
+              // « So wirkt der Vorrat », avec le rapport DÉJÀ lu (aucune lecture de plus) ; « Meine Ziele » vient dessous
+              : ansicht === "kw" && !fehler && !laedt && bericht
+                ? <KwSeite bericht={bericht} datum={datum} heute={heute} vorrat={!!vorratAn} onTagOeffnen={tagOeffnen} />
+                : null}
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
+          {/* DESIGN3 (audit n° 13) : « Wer liest meinen Bericht? » (ou, clé datenschutz, DatenschutzTor) EN BAS de la colonne
+              de contexte, comme la maquette Main ; en une colonne, après les Ziele. 2e passe (gérante, 27.11) : clé
+              datenschutz AUS, PLUS de lien « Datenschutz & meine Daten » — « Meine Daten » y menait au refus 42501, et le
+              seul texte Datenschutz que le client a sans appel serveur est celui que « Wer liest … » ouvre déjà, en
+              lecture (le Art. 13 complet attend les Angaben de la GF, une lecture serveur). Un lien ne mène jamais à une erreur. */}
+          <div data-zwei="fuss" data-anker="tagesbericht.kontext-fuss">{hinweisTeil}</div>
         </div>
         <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
       </div>

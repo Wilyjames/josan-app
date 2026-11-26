@@ -131,7 +131,9 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
           <h4 id={titelId}>
             <button type="button" className="tb-thema-umschalter" aria-expanded="false" onClick={() => onZu(false)}>
               {thema && thema.titel}
-              <span className="tb-thema-vorschau">{" · "}{vorschau || "„" + tt("noch leer") + "“"}</span>
+              <span className="tb-thema-vorschau">{design ? null : " · "}{vorschau || "„" + tt("noch leer") + "“"}</span>
+              {/* M8 design3, 2e passe (audit n° 8) : le mot de la planche Main, visible ; l'état est dit par aria-expanded */}
+              {design ? <span className="tb-thema-auf" aria-hidden="true">{tt("Aufklappen")}</span> : null}
             </button>
           </h4>
         </header>
