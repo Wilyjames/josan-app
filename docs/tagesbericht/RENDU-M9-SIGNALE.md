@@ -39,13 +39,21 @@ Aucun fichier de style du design touché (tagesbericht.js, MeinTagesbericht.jsx,
 - `m9-signale-zeile.test.jsx` : ⑤ (note grise Aufgabe ; posée et archivée : rouge ; null : rien) et ⑤bis (design AUS).
 - `c2-quellen.test.jsx` ⑤ : clés AUS → 0 requête et 0 observer ; profil sans droit → 0 ; une clé AN → la seule requête material/inventar.
 
+## Suite et build (tête 2ef64fb6a6)
+- Modules (tagesbericht, lib, hooks, dispoteam, notifications, todo, fuhrpark, kraftstoff, material, anforderungen, projekte, antraege) : **1666 fichiers, 18241 verts, 2 skipped, 0 rouge**.
+- `src/__tests__` : 8 rouges vus, TOUS rouges aussi à df25e5eebc (rejoués sur un worktree de df25e5eebc) — voir « Ouvert ».
+- `vite build` : OK. Lint des fichiers touchés : aucune erreur. vergleich : 0 écart.
+
 ## Mutants (tous rouges, puis restaurés)
 - Note grise Aufgabe retirée (Signale.jsx) → m9-signale-zeile ⑤.
 - `ohneAufgabe` forcé à faux (signale.js) → signale ② et m9-signale-zeile ⑤.
 - useC2Quellen d'hier (5 useQuery montées avec enabled) → c2-quellen ⑤ (3 cas) et ④.
 
-## Ouvert (hors lot, préexistant)
-- `src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx` ② est rouge : `MeineDaten.jsx` (fe179c1fe6, G1 R2) nomme deux fichiers `.json` non épinglés dans PFADE.
-- Ni ce fichier ni ce banc ne sont touchés par ce lot. À épingler par le lot G1, ou par M8.
+## Ouvert (hors lot, préexistant : rouges aussi à df25e5eebc)
+- `perf-0511/diagnose-register-projektion-lecteurs` ② : `MeineDaten.jsx` (fe179c1fe6, G1 R2) nomme deux fichiers `.json` non épinglés dans PFADE.
+- `lauf4/kontrollen` ①, `lauf4/liens` ⑦ ⑧, `lauf4/leser-anker-poser` ⑬, `v10.loi` ③c : fichiers générés en retard sur leur source.
+- `m8-nuit-1121/zuruecknehmen-glocke-tabellen-pglite` : dépend de la date (« Die Schicht ist vorbei »).
+- `rechte/zurueck-auf-27-10-entscheide-pglite` ③ : note du hotfix des droits du 24.11.
+- Aucun de ces fichiers n'est touché par ce lot.
 
 droits : code sur m9/tb-schrift2, aucune pose ; aucune donnée personnelle
