@@ -6,12 +6,14 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-const D = vi.hoisted(() => ({ speicher: null, bandAn: false, band: [] }));
+const D = vi.hoisted(() => ({ speicher: null, bandAn: false, band: [], ueb: null }));
 vi.mock("../../../lib/frage.js", () => ({ frage: async () => null }));
 vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
 vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () => ({ konten: null, grund: "lokal" }) }));
 vi.mock("../../gemeinsam/enteteModell.js", async (orig) => ({ ...(await orig()),
   useModulBandMelden: (view, x) => { D.band.push({ view, x }); }, enteteVueAn: () => D.bandAn }));
+vi.mock("../uebergabe.js", async (orig) => ({ ...(await orig()),
+  useUebergabe: () => ({ daten: D.ueb, laedt: false, fehler: null, schreiben: async () => null, laeuft: false }) }));
 vi.mock("../hooks.js", async (orig) => ({
   ...(await orig()),
   useBericht: (profil, von, bis) => ({ bericht: D.speicher.lesen({ profil, von, bis }), laedt: false, fehler: null, neuLaden: () => {} }),
@@ -34,6 +36,7 @@ import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
 import ThemaKarte from "../components/ThemaKarte.jsx";
 import StatusSpiegel from "../components/StatusSpiegel.jsx";
 import { MeineVertretungAnsicht } from "../components/MeineVertretung.jsx";
+import UebergabeNotiz from "../components/UebergabeNotiz.jsx";
 
 const HEUTE = "2026-11-25";
 const M = "tagesbericht:modul", DS = "tagesbericht:design";
@@ -53,7 +56,7 @@ function rendern(el, band = false) {
 const team = (start, band = false) => rendern(<TagesberichteTeam heute={HEUTE} start={start} />, band);
 
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-25T10:00:00Z")); try { globalThis.localStorage?.clear?.(); } catch { /* sans stockage */ } });
-afterEach(() => { vi.useRealTimers(); karte(undefined); });
+afterEach(() => { vi.useRealTimers(); karte(undefined); D.ueb = null; });
 
 describe("n° 11 : la direction est impersonnelle (Team › Lesen, choix de la personne)", () => {
   it("clé AN : « Wessen Bericht lesen? », aucun « Sie »", () => {
@@ -166,5 +169,40 @@ describe("ETAT (a), Lesen : une Aufgabe vide se replie en lecture", () => {
     const h = lesen(null);
     expect(h).not.toContain('data-leer="ja"');
     expect(h.split("tb-feld-label").length - 1).toBe(3);
+  });
+});
+
+describe("n° 7 : Team › Vertretung, « Übergabe-Notizen » (la leitung lit, RPC D4 tagesbericht_uebergabe_lesen)", () => {
+  const UEB = "tagesbericht:uebergabe", V = "tagesbericht:vertretung";
+  const NOTIZ = { id: "00000000-0000-4000-8000-0000000000n1", fenster_id: "w1", funktion_id: "f-qm", funktion: "Qualitätsmanagement",
+    text: "Audit-Ordner liegt im Schrank.", version: 1, archiviert: false, profil_id: "00000000-0000-4000-8000-000000000002", von: "2026-11-30", bis: "2026-12-04" };
+  const LEER = { heute: HEUTE, eigene: [], fuer_mich: [] };
+  it("clé AN (+ vertretung + uebergabe) : la section, sa note, son titre ; rien dans Mein (déplacée)", () => {
+    karte({ ...AN, [V]: "an", [UEB]: "an" });
+    D.ueb = { ...LEER, leitung: [NOTIZ] };
+    const h = team("vertretung");
+    expect(h).toContain('data-anker="tagesbericht.uebergabe.leitung"');
+    expect(h).toContain("Übergabe-Notizen");
+    expect(h).toContain("Audit-Ordner liegt im Schrank.");
+    expect(h).toContain("30.11.2026 – 04.12.2026");
+    expect(renderToStaticMarkup(<UebergabeNotiz />)).not.toContain("Übergaben (Leitung)");
+    // aucune note (hors leitung : pas de part `leitung` ; leitung sans note) : aucun libellé vide
+    for (const d of [LEER, { ...LEER, leitung: [] }, null]) {
+      D.ueb = d;
+      const x = team("vertretung");
+      expect(x).not.toContain("Übergabe-Notizen");
+      expect(x).not.toContain("tagesbericht.uebergabe.leitung");
+    }
+  });
+  it("clé uebergabe AUS : aucune section, même sous la clé design", () => {
+    karte({ ...AN, [V]: "an" });
+    D.ueb = { ...LEER, leitung: [NOTIZ] };
+    expect(team("vertretung")).not.toContain("Übergabe-Notizen");
+  });
+  it.each(Object.keys(AUS))("clé design AUS (%s) : Team › Vertretung d'hier, et Mein garde « Übergaben (Leitung) »", (n) => {
+    karte({ ...AUS[n], [V]: "an", [UEB]: "an" });
+    D.ueb = { ...LEER, leitung: [NOTIZ] };
+    expect(team("vertretung")).not.toContain("Übergabe-Notizen");
+    expect(renderToStaticMarkup(<UebergabeNotiz />)).toContain("Übergaben (Leitung)");
   });
 });

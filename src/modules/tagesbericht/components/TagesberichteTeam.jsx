@@ -52,7 +52,8 @@ import { tagesberichtZielgespraechAn } from "../schalter.js";
 import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
 import HinweisAngaben from "./HinweisAngaben.jsx";
 // DESIGN TB.2 (décision n° 4) : sous tagesbericht:design SEULEMENT, l'ordre des onglets et le nom « Lernen ».
-import { tagesberichtDesignAn } from "../schalter.js";
+import { tagesberichtDesignAn, tagesberichtUebergabeAn } from "../schalter.js";
+import { UebergabeLeitung } from "./UebergabeNotiz.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -191,6 +192,7 @@ export const TEAM_SATZ = "Tagesberichte, Kalender und Vertretung des Teams.";
 export const DESIGN_REIHE = Object.freeze(["cockpit", "kalender", "lesen", "vertretung", "auftraege", "ablauf", "ziele", "stand", "vorschlaege", "stamm"]);
 const DESIGN_LISTEN = new Map();   // clé = la signature (ids + libellés) : plusieurs clés d'onglet rendent une liste neuve à chaque rendu
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
+const uebergabeAnSicher = () => { try { return tagesberichtUebergabeAn() === true; } catch { return false; } };
 function nachDesign(liste) {
   if (!designAn()) return liste;
   const sig = liste.map((x) => (x.key ? `r:${x.key}:${x.label}` : `b:${x.id}:${x.titel}`)).join("|");   // onglets (key) et Bereiche (id) à part
@@ -324,6 +326,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
         {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
+        {/* Design TB.2 n° 7 : « Übergabe-Notizen » (lecture, la leitung), sous tagesbericht:design et la clé de D4 */}
+        {reiter === "vertretung" && designAn() && uebergabeAnSicher() ? <UebergabeLeitung namen={namen} /> : null}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
         {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
