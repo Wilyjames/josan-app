@@ -186,7 +186,7 @@ export function UebergabeLeitungAnsicht({ leitung, fehler = null, namen = {}, ba
   if (!fehler && !notizen.length) return null;
   const titelId = `${basisId}-titel`;
   return (
-    <section className="tb-uebergabe tb-uebergabe-leitung" aria-labelledby={titelId} data-anker="tagesbericht.uebergabe.leitung">
+    <section className="tb-uebergabe tb-leitung-notizen" aria-labelledby={titelId} data-anker="tagesbericht.uebergabe.leitung">
       <header className="tb-uebergabe-kopf">
         <h3 id={titelId}>{tt("Übergabe-Notizen")}</h3>
       </header>

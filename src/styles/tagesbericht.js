@@ -874,7 +874,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* — 28 · Übergabe (D4, clé tagesbericht:uebergabe) : la note de passation — « Für dich », « Meine Übergaben », « Übergaben (Leitung) » (table TB.2 : §19 F1, §20 D3, §21 G3, §22 B, §23 E4, §24 F3/F4, §25 G2, §26 G1, §27 F2, §28 D4 ; posée après 21, AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-uebergabe{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;margin-top:var(--sp-4);padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 /* lot 7 · n° 7 (clé tagesbericht:design) : Team › Vertretung, « Übergabe-Notizen » — la même carte, sous le plan */
-.tb-modul[data-design] .tb-uebergabe-leitung{margin-top:var(--sp-4)}
+.tb-modul[data-design] .tb-leitung-notizen{margin-top:var(--sp-4)}
 .tb-modul[data-design] .tb-uebergabe{border-radius:var(--r-l)}   /* lot 7 · n° 18 : la carte à 20 */
 .tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
