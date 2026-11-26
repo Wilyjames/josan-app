@@ -7,7 +7,7 @@
 //  tâches du référentiel de la démo — la démo ne juge pas le porteur du jour (le serveur le fait).
 //  Aucun lien avec la paie.
 // ============================================================
-import { demoAktiv, fehlerAus, demoStoerungAntwort, KONFLIKT_CODE } from "./repository.js";
+import { demoAktiv, fehlerAus, demoStoerungAntwort, KONFLIKT_CODE, istFehler } from "./repository.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
 import { fristTermine, plusTage, regelNorm, fristTag } from "./fristen.js";
 
@@ -155,3 +155,36 @@ export const fristenRepository = Object.freeze({
     return aufruf(FRISTEN_NICHT, (supabase) => supabase.rpc("tagesbericht_fristen_woche", { p_von }));
   },
 });
+
+// ---- « Umbenennen ab Datum » : la Frist suit la tâche (Konzept-Rest B, D5, clé tagesbericht:fristen) ----
+//  Renommer une tâche à partir d'un jour (stammOps.themaUmbenennen) clôt l'ancienne la veille et en ouvre une neuve
+//  (nouvel id) : sans rien de plus, la Frist resterait sur l'ancienne. Après l'envoi accepté du renommage, la RÈGLE
+//  active de l'ancienne est posée sur la neuve à partir de ce jour (la RPC existante tagesbericht_frist_schreiben,
+//  leitung) ; l'ancienne règle et ses exécutions RESTENT (historique), ses échéances s'arrêtent avec la tâche.
+
+/** Le report à faire après un renommage, ou null : seulement le renommage « daté » (deux ops : l'ancienne close la
+ *  veille de `ab`, une neuve à `ab`) ; un renommage sur place (même id) garde sa Frist sans rien faire. */
+export function fristUmzugPlan(ops, thema) {
+  if (!Array.isArray(ops) || ops.length !== 2 || !thema || !thema.id) return null;
+  const [alt, neu] = ops;
+  if (!alt || !neu || alt.art !== "thema" || neu.art !== "thema" || alt.id !== thema.id || !neu.id || neu.id === thema.id) return null;
+  const ab = fristTag(neu.gueltig_ab);
+  if (!ab || neu.funktion_id !== thema.funktion_id || alt.gueltig_bis !== plusTage(ab, -1)) return null;
+  return { alt: String(thema.id), neu: String(neu.id), ab };
+}
+
+/** Pose sur la tâche neuve la règle active de l'ancienne, à partir de `ab` (ou de son propre début, s'il est plus
+ *  tard). → { uebertragen: false } (aucune règle), { uebertragen: true, regel }, ou { fehler, code } (jamais une
+ *  exception). Rejouable : la même règle, le même jour, sur la même tâche = rendue telle quelle par le serveur. */
+export async function fristUmziehen({ alt, neu, ab } = {}, repo = fristenRepository) {
+  const tag = fristTag(ab);
+  if (!alt || !neu || !tag) return { uebertragen: false };
+  const regeln = await repo.regeln();
+  if (istFehler(regeln)) return { fehler: regeln.fehler, code: regeln.code ?? null };
+  const r = (Array.isArray(regeln) ? regeln : []).find((x) => x && x.thema_id === alt && !x.archiviert);
+  if (!r) return { uebertragen: false };
+  const gueltig_ab = fristTag(r.gueltig_ab) && fristTag(r.gueltig_ab) > tag ? fristTag(r.gueltig_ab) : tag;
+  const neuR = await repo.schreiben({ frist: { thema_id: neu, regel: r.regel, gueltig_ab } });
+  if (istFehler(neuR)) return { fehler: neuR.fehler, code: neuR.code ?? null };
+  return { uebertragen: true, regel: neuR };
+}
