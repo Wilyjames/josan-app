@@ -60,6 +60,7 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
+import DatenschutzLink from "./DatenschutzLink.jsx";   // DESIGN3 (audit 1.12/1.13) : le lien discret, clé design + datenschutz AUS
 import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import { tagesberichtRueckgabeAn } from "../schalter.js";
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
@@ -434,7 +435,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {/* Lot « Schrift » → M9 schrift2 (demande de la GF) : « Schrift » et « Größe » ne sont plus au-dessus du jour,
                 mais dans la barre d'outils de CHAQUE Kasten (ThemaKarte → SchriftWahl kompakt) ; le réglage reste unique */}
-            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach, seit: seitFach } : null}>{inhalt}</KontextFachContext.Provider>
+            {/* DESIGN3 n° 3 : l'en-tête du jour de la maquette Main porte la grande date et ses flèches ‹ › (TagEditor les rend
+                sous ce contexte ; la barre de période d'au-dessus se tait alors, par la feuille) */}
+            <KontextFachContext.Provider value={designFrueh ? { josan: josanFach, seit: seitFach, navi: {
+              zurueck: () => setDatum((d) => verschieben("tag", d, -1)), vor: () => setDatum((d) => verschieben("tag", d, 1)),
+              heute: datum === heute ? null : () => setDatum(heute) } } : null}>{inhalt}</KontextFachContext.Provider>
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
           </div>
           {/* Design n° 15 : la carte du soir de Josan (TagEditor, portail) — une case TOUJOURS là (R1), vide hors vue Tag
@@ -451,8 +456,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
           {/* DESIGN3 (audit n° 13) : « Wer liest meinen Bericht? » (ou, clé datenschutz, DatenschutzTor) EN BAS de la colonne
-              de contexte, comme la maquette Main ; en une colonne, après les Ziele */}
-          <div data-zwei="fuss" data-anker="tagesbericht.kontext-fuss">{hinweisTeil}</div>
+              de contexte, comme la maquette Main ; en une colonne, après les Ziele. Clé datenschutz AUS : dessous, le lien
+              discret « Datenschutz & meine Daten » (rien ne s'ouvre seul, rien n'est écrit) */}
+          <div data-zwei="fuss" data-anker="tagesbericht.kontext-fuss">{hinweisTeil}{datenschutzAn ? null : <DatenschutzLink />}</div>
         </div>
         <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
       </div>

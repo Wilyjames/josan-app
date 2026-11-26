@@ -583,8 +583,8 @@ ${schriftVariablenCss()}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-haken{width:1.5em;margin-inline-end:.25em;text-align:end;text-indent:0}
 .tb-modul[data-design] .tb-schreib-anzeige :is(.tb-schreib-liste,.tb-schreib-check)>li+li{margin-top:.25em}
 .tb-modul[data-design] .tb-schreib-anzeige mark{padding:.04em .2em;border-radius:.25em}
-.tb-modul[data-design] .tb-thema-kopf{font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);font-weight:650;line-height:1.35}
-.tb-modul[data-design] .tb-thema-kopf>.tb-thema-nr{font-family:inherit;font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .75))}
+.tb-modul[data-design] .tb-thema-kopf{align-items:center;gap:var(--tbd-s3);font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);font-weight:650;line-height:1.35;letter-spacing:-.01em}
+.tb-modul[data-design] .tb-thema-kopf>.tb-thema-nr{min-width:28px;height:28px;border-radius:var(--tbd-r-s);background:var(--tbd-line-weich);color:var(--tbd-body);font-family:inherit;font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .75));font-weight:650}
 .tb-modul[data-design] .tb-thema .tb-feld-label{font-family:var(--tb-schrift);font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
 .tb-modul[data-design] .tb-thema .tb-feld-label{font-weight:650;letter-spacing:.01em;color:var(--tx-body)}
 .tb-modul[data-design] .tb-schriftwahl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-1) var(--sp-2);min-width:0;max-width:100%;font-size:var(--fs-xs);line-height:1.3;color:var(--tx-body)}
@@ -598,11 +598,13 @@ ${schriftVariablenCss()}
    visibles) : rien de coupé ; cibles ≥ 44 px (--tap). Au bureau, le champ garde sa mesure de lecture (≈ 576 px) : la
    barre (≈ 540 px) et la paire (≈ 210 px) n'y tiennent pas côte à côte, la paire se range sous la barre, à droite.
    La phrase « Gilt für alle … » est lue, pas vue. — */
+/* design3 (fusion) : la barre fantôme, sans bandeau ni cadre — le cadre est celui du champ (§B du bloc M8 design3) */
+.tb-modul[data-design] .tb-werkzeugleiste{gap:2px;padding:0;border:0;border-radius:0;background:transparent}
 .tb-modul[data-design] .tb-werkzeug-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0;max-width:100%}
 .tb-modul[data-design] .tb-werkzeug-zeile>.tb-werkzeugleiste{flex:1 1 auto}
 .tb-modul[data-design] .tb-werkzeug-zeile>.tb-schriftwahl--kompakt{flex:0 1 auto;margin-inline-start:auto;flex-wrap:nowrap;gap:var(--sp-1)}
 .tb-modul[data-design] .tb-schriftwahl--kompakt .tb-schriftwahl-label{font-weight:600;color:var(--tx-muted)}
-.tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf{min-height:var(--tap);padding-inline:var(--sp-2);font-size:var(--fs-xs)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf{min-height:var(--tap);padding-inline:var(--tbd-s2);border-color:transparent;background:transparent;color:var(--tbd-body);font-size:var(--tbd-t-xs)}
 .tb-modul[data-design] .tb-schriftwahl-alle{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* — M9 schrift2 · Signale (capture GF, clés design ET signale) : l'avertissement d'une ligne passe SOUS le libellé et
    la proposition, sur sa propre ligne, jamais par-dessus (hier : la boîte .tb-fehler en ligne débordait) ; le code du
@@ -701,6 +703,10 @@ ${schriftVariablenCss()}
   .tb-vertr-block,.tb-vertr-form{padding:var(--sp-3)}
 }
 
+/* — M8 design3 (clé tagesbericht:design), DANS la §20 (le banc de styles.test veut tb-vertr* ici seulement) : n° 9,
+   « Meine Vertretung » dans la colonne de contexte est une carte BLEUE (--st-info), titre bleu. — */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr{border-color:color-mix(in oklab,var(--tbd-info) 25%,var(--tbd-card));background:var(--tbd-info-fl)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel{color:var(--tbd-info)}
 /* — 16 bis · E · Ziele (étape E1–E3, 25.11.2026, clé tagesbericht:ziele) : « Bezug zu Ziel » et « Hindernis » sous une tâche,
    « Meine Ziele », l'onglet « Ziele » (Zielkarten, Hindernis-Tafel) ; aucune couleur par personne, aucun classement — */
 .tb-ziel-bezug{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding-top:var(--sp-2);border-top:1px dashed var(--linie)}
@@ -1180,10 +1186,10 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    ATTENTION (banc styles.test ②, « couleur nommée ») : le mot « gold » dans la VALEUR d'une propriété de couleur est lu
    comme la couleur nommée gold — var(--tbd-gold) y échoue. Les règles écrivent donc les alias --tbd-or, --tbd-or-tief,
    --tbd-or-blass (mêmes valeurs) ; --tbd-gold* restent définies (les noms fixés) pour les propriétés non colorées. — */
-.tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:var(--tbd-s7);--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:52px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--tbd-font);font-size:var(--tbd-t-md);line-height:1.6}
+:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:var(--tbd-s7);--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:52px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--tbd-font);font-size:var(--tbd-t-md);line-height:1.6}
 [data-theme=dark] .tb-modul[data-design]{--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-schatten:var(--sh-1)}
-@media(max-width:640px){.tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
-@media(prefers-reduced-motion:reduce){.tb-modul[data-design]{--tbd-tr:0ms}}
+@media(max-width:640px){:root .tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
+@media(prefers-reduced-motion:reduce){:root .tb-modul[data-design]{--tbd-tr:0ms}}
 /* — §A · composants de base. Carte : blanche, filet doux, ombre très douce, rayon 16, padding constant (24 / 16). — */
 .tb-modul[data-design] :is(.tb-d3-karte,.tb-kachel,.tb-miniwoche){padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 /* En-tête de section : titre 18 px 650, tracking négatif, de l'air au-dessus, pas de filet ; la méta à droite en muted. */
@@ -1193,7 +1199,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-d3-ueber{margin:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
 /* Boutons : secondaire (blanc, filet), primaire (or plein, encre — l'or est rare), discret (texte or, sans cadre). Rayon 12. */
 .tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);padding:0 var(--tbd-s4);border-radius:var(--tbd-r);font-size:var(--tbd-t-sm);font-weight:600;letter-spacing:-.005em;transition:background-color var(--tbd-tr),border-color var(--tbd-tr),color var(--tbd-tr),box-shadow var(--tbd-tr)}
-.tb-modul[data-design] .tb-knopf{border:1px solid var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink);box-shadow:none}
+.tb-modul[data-design] .tb-knopf{border:1px solid var(--linie-stark);background:var(--tbd-card);color:var(--tbd-ink);box-shadow:none}
 .tb-modul[data-design] .tb-knopf:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));background:color-mix(in oklab,var(--tbd-or) 5%,var(--tbd-card))}
 .tb-modul[data-design] .tb-knopf:active{background:color-mix(in oklab,var(--tbd-or) 10%,var(--tbd-card))}
 .tb-modul[data-design] .tb-knopf-prim{border:1px solid var(--tbd-or);background:var(--tbd-or);color:var(--akzent-tinte);font-weight:650;box-shadow:0 1px 2px color-mix(in srgb,var(--tbd-or-tief) 25%,transparent)}
@@ -1216,13 +1222,97 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-d3-pastille[data-ton=warn]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}
 .tb-modul[data-design] .tb-d3-pastille[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
 .tb-modul[data-design] .tb-d3-pastille[data-ton=info]{background:var(--tbd-info-fl);color:var(--tbd-info)}
-/* Onglets de l'écran (repli sans bande) : soulignés d'or 2 px, 14 px, l'actif en encre. */
+/* Onglets de l'écran (repli sans bande) : soulignés d'or 2 px, 13 px, l'actif en encre. Les couleurs gardent les jetons
+   de la maison (--tinte, --akzent, --tx-muted) : banc-390-design les lit à la lettre ; le bouton secondaire garde
+   --linie-stark (même banc : summary.tb-knopf des Ziele). */
 .tb-modul[data-design] .tb-werkzeug[role=tablist]{gap:0 var(--tbd-s1);border-bottom:1px solid var(--tbd-line-weich)}
-.tb-modul[data-design] button.tb-reiter{min-height:var(--tap);padding:0 var(--tbd-s3);border-bottom:2px solid transparent;color:var(--tbd-muted);font-size:var(--tbd-t-sm);font-weight:600;transition:color var(--tbd-tr),border-color var(--tbd-tr)}
-.tb-modul[data-design] button.tb-reiter:hover{color:var(--tbd-ink)}
-.tb-modul[data-design] :is(button.tb-reiter.tb-reiter-aktiv,button.tb-reiter[aria-selected=true]){border-bottom-color:var(--tbd-or);color:var(--tbd-ink)}
+.tb-modul[data-design] button.tb-reiter{min-height:var(--tap);padding:0 var(--tbd-s3);border-bottom:2px solid transparent;color:var(--tx-muted);font-size:var(--tbd-t-sm);font-weight:600;transition:color var(--tbd-tr),border-color var(--tbd-tr)}
+.tb-modul[data-design] button.tb-reiter:hover{color:var(--tinte)}
+.tb-modul[data-design] :is(button.tb-reiter.tb-reiter-aktiv,button.tb-reiter[aria-selected=true]){border-bottom-color:var(--akzent);color:var(--tinte)}
 /* État vide : une ligne discrète, centrée sur sa carte, jamais un cadre de plus. */
 .tb-modul[data-design] .tb-d3-leer{margin:0;padding:var(--tbd-s2) 0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted)}
+/* — design3 · §B · MEIN · LA SAISIE DU JOUR (planche Main). Tout est calme : une carte par bloc, de l'air, des filets
+   doux, l'or réservé à l'action et à l'actif. — */
+.tb-modul[data-design] .tb-tag{gap:var(--tbd-karten)}
+/* n° 3 · l'en-tête du jour : la grande date entre ‹ ›, « Gespeichert » à droite ; Status | Arbeitszeit en deux colonnes */
+.tb-modul[data-design]:has(.tb-tag-kopf[data-d3])>nav.tb-navi{display:none}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:var(--tbd-s5) var(--tbd-s6);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>*{min-width:0}
+.tb-modul[data-design] .tb-d3-datum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-d3-datum-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tb-modul[data-design] .tb-d3-datum .tb-kopf-titel{margin:0;font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-d3-datum .tb-kopf-unter{font-size:var(--tbd-t-sm);color:var(--tbd-muted);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-d3-datum>.tb-navi-pfeil{width:var(--tap);height:var(--tap);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--tbd-t-lg);line-height:1;transition:border-color var(--tbd-tr),background-color var(--tbd-tr)}
+.tb-modul[data-design] .tb-d3-datum>.tb-navi-pfeil:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));background:var(--tbd-or-blass)}
+.tb-modul[data-design] .tb-d3-gespeichert{margin-inline-start:auto;padding:var(--tbd-s1) var(--tbd-s3);font-size:var(--tbd-t-sm)}
+.tb-modul[data-design] .tb-d3-gespeichert:not([data-ton]){background:transparent;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status{flex-direction:column;align-items:flex-start;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.tb-feld-label,.tb-modul[data-design] .tb-d3-zeit>.tb-d3-ueber{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-d3-zeit{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-d3-zeit-felder{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-zeit{flex:1 1 7.5rem;flex-direction:column;align-items:stretch;gap:var(--tbd-label);min-width:0}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-zeit>.tb-feld-label{font-size:var(--tbd-t-sm);font-weight:500;color:var(--tbd-body)}
+.tb-modul[data-design] .tb-d3-zeit-felder .tb-feld-text{flex:none;width:100%;height:var(--tap);min-height:var(--tap);padding:0 var(--tbd-s4);font-size:var(--tbd-t-lg);font-weight:500}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden{flex:0 0 auto;min-height:var(--tap);padding:0 var(--tbd-s4);border-radius:var(--tbd-r);background:var(--tbd-or-blass);color:var(--tbd-or-tief);font-size:var(--tbd-t-lg);font-weight:700}
+.tb-modul[data-design] .tb-d3-zeit>:is(.tb-hinweis,button){align-self:flex-start}
+.tb-modul[data-design] .tb-d3-lohn{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+@media(max-width:760px){.tb-modul[data-design] .tb-tag-kopf[data-d3]{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-d3-datum .tb-kopf-titel{font-size:var(--tbd-t-xl)}
+  .tb-modul[data-design] .tb-d3-datum-text{flex:1 1 0}
+  .tb-modul[data-design] .tb-d3-gespeichert{flex-basis:100%;margin-inline-start:0;width:fit-content}
+}
+/* Les blocs de fonction : une carte blanche au liseré de registre fin (n° 17), titre 18 px ; les tâches ne sont plus des
+   boîtes dans la boîte : séparées par l'espace et un filet doux. */
+.tb-modul[data-design] .tb-funktion{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-inline-start:3px solid var(--tb-farbe,var(--tbd-or));border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-funktion-kopf{gap:var(--tbd-s1) var(--tbd-s3);font-size:var(--tbd-t-lg);font-weight:650;line-height:1.2;letter-spacing:-.015em}
+.tb-modul[data-design] .tb-funktion-kopf>h3{margin:0;font:inherit;letter-spacing:inherit}
+.tb-modul[data-design] .tb-funktion-kopf>:not(:first-child){font-size:var(--tbd-t-sm);font-weight:500;letter-spacing:0;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-thema{gap:var(--tbd-s4);padding:0;border:0;border-radius:0;background:transparent}
+.tb-modul[data-design] .tb-thema+.tb-thema{padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-feld{gap:var(--tbd-label)}
+.tb-modul[data-design] .tb-feld>.tb-feld-label{font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-feld>.tb-hinweis{margin-top:-2px;font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+/* Le champ d'écriture : UN cadre qui porte la barre d'outils (fantôme, sans bandeau) et la zone de texte ; l'anneau
+   doux au focus sur tout le cadre. La paire Schrift/Größe (M9) garde sa place et son comportement, plus discrète. */
+.tb-modul[data-design] .tb-feld>.tb-schreib{gap:0;margin-top:var(--tbd-s1);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
+.tb-modul[data-design] .tb-feld>.tb-schreib:focus-within{border-color:var(--tbd-or-tief);box-shadow:0 0 0 3px color-mix(in srgb,var(--tbd-or) 22%,transparent)}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-werkzeug-zeile{gap:var(--tbd-s1) var(--tbd-s2);padding:2px var(--tbd-s2);border-bottom:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf{padding:0 var(--tbd-s2);border:0;border-radius:var(--tbd-r-s);color:var(--tbd-body);font-size:var(--tbd-t-sm);font-weight:550;transition:background-color var(--tbd-tr),color var(--tbd-tr)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:hover{background:var(--tbd-line-weich);color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:is([aria-pressed=true],[aria-expanded=true]){background:var(--tbd-or-blass);color:var(--tbd-or-tief)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner{position:relative;margin-inline-start:var(--tbd-s3)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--tbd-s2) + 1px);top:12px;bottom:12px;width:1px;background:var(--tbd-line)}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text{border:0;border-radius:0 0 var(--tbd-r) var(--tbd-r);background:transparent;padding:var(--tbd-s4) var(--tbd-s5);box-shadow:none}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text:focus{box-shadow:none}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text:focus-visible{outline:0}
+.tb-modul[data-design] .tb-feld>.tb-schreib>:is(.tb-schreib-zaehler,.tb-hinweis){padding:0 var(--tbd-s4) var(--tbd-s2);font-size:var(--tbd-t-xs);color:color-mix(in oklab,var(--tbd-muted) 75%,var(--tbd-card))}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-zaehler--nah{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt{color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf:hover{background:var(--tbd-line-weich)}
+/* La colonne de contexte : des cartes pleines (plus de pointillés), 24 px dedans, 24 px entre elles. */
+.tb-modul[data-design] .tb-zwei{row-gap:var(--tbd-karten)}
+.tb-modul[data-design] .tb-zwei>:is(.tb-zwei-oben,.tb-zwei-seit,.tb-zwei-unten){display:flex;flex-direction:column;gap:var(--tbd-karten);min-width:0}
+.tb-modul[data-design] .tb-zwei>:is(.tb-zwei-oben,.tb-zwei-seit)>section,.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]>section{margin:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]>section{border-inline-start-width:1px}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-woche>.tb-miniwoche{padding:var(--tbd-s5);gap:var(--tbd-s4)}
+.tb-modul[data-design] .tb-miniwoche-liste{gap:var(--tbd-s1)}
+.tb-modul[data-design] button.tb-miniwoche-tag{border-color:transparent;border-radius:var(--tbd-r);background:transparent}
+.tb-modul[data-design] button.tb-miniwoche-tag:hover{background:var(--tbd-line-weich);border-color:transparent}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:transparent;background:transparent}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border:1px dashed color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--tbd-or);background:var(--tbd-card)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section>.tb-knopf{width:100%;justify-content:flex-start}
+.tb-modul[data-design] .tb-tasten{margin-top:var(--tbd-s4)}
+.tb-modul[data-design] .tb-leitsatz-fuss{padding-top:var(--tbd-s6);font-size:var(--tbd-t-sm);font-style:italic;color:var(--tbd-muted)}
+/* Le pied de la colonne : « Wer liest meinen Bericht? » (n° 13) puis le lien discret « Datenschutz & meine Daten »
+   (audit 1.12/1.13) — un lien, jamais une carte ; son texte ne s'ouvre qu'au clic, en lecture, dans la colonne. */
+.tb-modul[data-design] .tb-d3-ds{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
+.tb-modul[data-design] .tb-d3-ds-link{align-self:flex-start;min-height:var(--tap);padding:0 var(--tbd-s1);border:0;background:transparent;color:var(--tbd-muted);font:inherit;font-size:var(--tbd-t-sm);text-decoration:underline;text-decoration-color:var(--tbd-line);text-underline-offset:3px;cursor:pointer;transition:color var(--tbd-tr),text-decoration-color var(--tbd-tr)}
+.tb-modul[data-design] .tb-d3-ds-link:hover{color:var(--tbd-ink);text-decoration-color:currentColor}
+.tb-modul[data-design] .tb-d3-ds-text{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);font-size:var(--tbd-t-sm);line-height:1.6;color:var(--tbd-body);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-d3-ds-text>h4{margin:0;font-size:var(--tbd-t-md);font-weight:650;line-height:1.2;letter-spacing:-.01em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-d3-ds-text>p{margin:0}
 /* — design3 · n° 1 · LA BANDE DE NUIT DU MODULE. La bande commune de la maison (ZentraleBand, Ressort-Leiste de 56 px,
    refonte/szene.js) devient, POUR LE MODULE TAGESBERICHT SEUL (data-anker zentrale.tagesbericht, et seulement quand
    l'écran ouvert porte .tb-modul[data-design]), la bande de nuit des maquettes : carte au rayon 20, surtitre or en

@@ -380,6 +380,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // en lecture ni pour une absence à l'avance
   const kompaktKarte = sicher(() => tagesberichtKompaktAn(), false) === true;
   const kompakt = !nurLesen && !imVoraus && kompaktKarte;
+  const kompaktZiel = kompaktKarte && !nurLesen && sicher(() => tagesberichtDesignAn() === true, false) === true;   // DESIGN3 (audit 1.4)
   // D5 : SES échéances (le serveur ne rend que celles des jours où elle porte la fonction) ; jamais en lecture.
   //  Clé AUS : aucun composant D5 monté (donc aucun hook, aucune requête), aucune prop neuve, la carte d'hier.
   const fristenAn = !nurLesen && sicher(() => tagesberichtFristenAn(), false) === true;
@@ -699,7 +700,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (w != null && !istLeer(String(w))) return true;
     return !!(rest && rest[themaId + ":" + f] != null) || geschwaerzt.has(datum + "|" + themaId + "|" + f);
   };
-  const felderFuer = (themaId) => ["erledigt", ...ALT_FELDER.filter((f) => altGesetzt(themaId, f))];
+  // DESIGN3 (audit 1.4, clé design) : kompakt ne retire plus « Zielbezug & Hindernisse » (ni « Bezug zu Ziel » / Hindernis) ;
+  //  client seulement — le serveur prend zielbezug par Aufgabe avec ou sans kompakt (20261126100000). AUS : la liste d'hier.
+  const felderFuer = (themaId) => ["erledigt", ...(kompaktZiel ? ["zielbezug"] : []),
+    ...ALT_FELDER.filter((f) => altGesetzt(themaId, f) && !(kompaktZiel && f === "zielbezug"))];
   const geplantZumTag = (themaId) => kompakt && (themaId == null || !altGesetzt(themaId, "geplant"));
   /** Kompakt : le Geplant du jour devient `wie(alt)` — par le même chemin qu'une frappe (brouillon, pause, envoi). */
   const tagGeplantSetzen = (wie) => {
@@ -931,6 +935,41 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     konflikt: tt("Nicht gespeichert"),
     offline: tt("Offline — wird gesendet, sobald Verbindung besteht"),
   }[stand];
+  // « Vorschlag » / « Wie immer » de l'heure (un fragment : hier en fin d'en-tête ; DESIGN3 : dans la colonne Arbeitszeit)
+  const zeitZusatz = <>
+        {zeigeVorschlag ? (
+          <span className="tb-hinweis" data-anker="tagesbericht.zeitvorschlag">
+            {/* Design TB.2 n° 9 (clé tagesbericht:design) : l'heure dit « Wie immer » ; AUS : « Vorschlag » d'hier */}
+            {tt(tagesberichtDesignAn() ? "Wie immer" : "Vorschlag")}: {vorschlag.von}–{vorschlag.bis}{" "}
+            <button type="button" className="tb-knopf"
+              onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
+              {tt("Übernehmen")}
+            </button>
+          </span>
+        ) : null}
+        {zeigeWieImmer ? (
+          <button type="button" className="tb-knopf tb-zeit-wieimmer" data-anker="tagesbericht.wieimmer"
+            onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
+            {tt("Wie immer")} · {vorschlag.von}–{vorschlag.bis}
+          </button>
+        ) : null}
+  </>;
+  // DESIGN3 n° 3 : sous le contexte de la colonne (clé design, sa propre saisie, vue Tag) seulement ; sinon l'en-tête d'hier
+  const kopfD3 = !!(fach && fach.navi) && !nurLesen;
+  const zeitFelder = kopfD3 && !imVoraus ? <>
+    <ZeitWahl id={basis + "-von"} label={tt("Von")} wert={entwurf.von} nurLesen={nurLesen}
+      beschrieben={zeitHinweis ? zeitHinweisId : ""}
+      onChange={(v) => aendern((alt) => ({ ...alt, von: v }), "zeit")} />
+    <ZeitWahl id={basis + "-bis"} label={tt("Bis")} wert={entwurf.bis} nurLesen={nurLesen}
+      beschrieben={zeitHinweis ? zeitHinweisId : ""} fehler={zeitFehler}
+      onChange={(v) => aendern((alt) => ({ ...alt, bis: v }), "zeit")} />
+    <span className="tb-tag-stunden">{stunden == null ? "—" : sicher(() => stundenText(stunden), String(stunden))}</span>
+    {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
+    {rest && rest.zeit ? (
+      <EingabeRest ziel="zeit" wert={(rest.zeit.von || "—") + "–" + (rest.zeit.bis || "—")} onRest={(n) => restNehmen("zeit", n)}
+        server={(entwurf.von || "—") + "–" + (entwurf.bis || "—")} />
+    ) : null}
+  </> : null;
 
   return (
     <section
@@ -940,10 +979,28 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "s") { e.preventDefault(); speichern(); }
       }}
     >
-      <header className="tb-tag-kopf">
+      <header className="tb-tag-kopf" data-d3={kopfD3 ? "ja" : undefined}>
+        {kopfD3 ? (
+          // DESIGN3 n° 3 (clé design, sa saisie, vue Tag) : la grande date entre ‹ › (maquette Main), la KW dessous, et à
+          // droite la pastille « Gespeichert · hh:mm » (visuelle : la barre basse garde l'annonce role=status)
+          <div className="tb-d3-datum">
+            <button type="button" className="tb-navi-pfeil" aria-label={tt("Vorheriger Tag")} onClick={fach.navi.zurueck}><span aria-hidden="true">‹</span></button>
+            <div className="tb-d3-datum-text">
+              <h2 id={titelId} className="tb-kopf-titel">{langesDatum(datum)}</h2>
+              {kw ? <span className="tb-kopf-unter">{kw}</span> : null}
+            </div>
+            <button type="button" className="tb-navi-pfeil" aria-label={tt("Nächster Tag")} onClick={fach.navi.vor}><span aria-hidden="true">›</span></button>
+            {fach.navi.heute ? <button type="button" className="tb-knopf tb-knopf--leise" onClick={fach.navi.heute}>{tt("Heute")}</button> : null}
+            {nachgetragen ? <span className="tb-nachgetragen">{tt("Nachgetragen")}</span> : null}
+            <span className="tb-d3-pastille tb-d3-gespeichert" aria-hidden="true" data-ton={stand === "gespeichert" && gespeichertUm ? "ok" : undefined}>
+              {stand === "gespeichert" && gespeichertUm ? <>{"✓ "}{tt("Gespeichert")} · {gespeichertUm}</> : stand === "gespeichert" ? tt("Noch nichts gespeichert") : standText}
+            </span>
+          </div>
+        ) : <>
         <h2 id={titelId} className="tb-kopf-titel">{langesDatum(datum)}</h2>
         {kw ? <span className="tb-kopf-unter">{kw}</span> : null}
         {nachgetragen ? <span className="tb-nachgetragen">{tt("Nachgetragen")}</span> : null}
+        </>}
 
         {nurLesen ? (
           <span className={"tb-tag-status" + (entwurf.status ? " tb-status-" + entwurf.status : "")}>
@@ -983,7 +1040,15 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           </span>
         )}
 
-        {imVoraus ? null : (<>
+        {imVoraus ? null : kopfD3 ? (
+          // DESIGN3 n° 3 : « Arbeitszeit » en colonne (Von, Bis, la case Std.) et la phrase fixe sur la paie
+          <div className="tb-d3-zeit" role="group" aria-labelledby={basis + "-arbeitszeit"}>
+            <span className="tb-d3-ueber" id={basis + "-arbeitszeit"}>{tt("Arbeitszeit")}</span>
+            <div className="tb-d3-zeit-felder">{zeitFelder}</div>
+            {zeitZusatz}
+            <p className="tb-hinweis tb-d3-lohn">{tt("Die Stunden gehen in keine Lohnabrechnung.")}</p>
+          </div>
+        ) : (<>
         <ZeitWahl id={basis + "-von"} label={tt("Von")} wert={entwurf.von} nurLesen={nurLesen}
           beschrieben={zeitHinweis ? zeitHinweisId : ""}
           onChange={(v) => aendern((alt) => ({ ...alt, von: v }), "zeit")} />
@@ -998,22 +1063,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         ) : null}
         </>)}
 
-        {zeigeVorschlag ? (
-          <span className="tb-hinweis" data-anker="tagesbericht.zeitvorschlag">
-            {/* Design TB.2 n° 9 (clé tagesbericht:design) : l'heure dit « Wie immer » ; AUS : « Vorschlag » d'hier */}
-            {tt(tagesberichtDesignAn() ? "Wie immer" : "Vorschlag")}: {vorschlag.von}–{vorschlag.bis}{" "}
-            <button type="button" className="tb-knopf"
-              onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
-              {tt("Übernehmen")}
-            </button>
-          </span>
-        ) : null}
-        {zeigeWieImmer ? (
-          <button type="button" className="tb-knopf tb-zeit-wieimmer" data-anker="tagesbericht.wieimmer"
-            onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
-            {tt("Wie immer")} · {vorschlag.von}–{vorschlag.bis}
-          </button>
-        ) : null}
+        {kopfD3 ? null : zeitZusatz}
       </header>
 
       {!nurLesen && rest ? <p className="tb-hinweis" role="status">{tt("Nicht gespeicherte Eingaben — bitte unter den Feldern prüfen und übernehmen.")}</p> : null}
@@ -1077,7 +1127,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(fristenAn ? { frist: <FristMarke themaId={t.id} heute={heute} /> } : {})}
                   zusatz={zusatzVereint(
                     mitZielen ? <ZielBezugWahl datum={datum} themaId={t.id} funktionId={f.id || t.funktion_id} profilId={(bericht && bericht.profil_id) || null}
-                      {...(kompakt ? { nurGesetzt: true } : {})} /> : null,
+                      {...(kompakt && !kompaktZiel ? { nurGesetzt: true } : {})} /> : null,
                     typeof themaZusatz === "function" ? themaZusatz(t, { weitergabe: !!b.weitergabe }) : null)} />
               );
             })}

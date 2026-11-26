@@ -145,3 +145,84 @@ describe("design3 · zoom — deux colonnes dès 900 px CSS", () => {
     expect(b.scroll).toBe(0);
   }, 180000);
 });
+
+// ── audit 1.12 / 1.13 (clé design, datenschutz AUS) : ⑧ au chargement, rien de modal, aucune carte, aucun
+//    « Verstanden » ; le lien discret est là, en bas de la colonne de contexte ; ⑨ au clic, le texte s'ouvre EN LECTURE
+//    dans la colonne — et rien n'est écrit (aucun POST, le stockage local ne bouge pas).
+const datenschutz = async () => {
+  const sicht = () => ({
+    modal: [...document.querySelectorAll("dialog[open],[role=dialog],[aria-modal=true]")].length,
+    karte: !!document.querySelector(".tb-datenschutz"),
+    verstanden: [...document.querySelectorAll("button")].some((b) => /Verstanden/.test(b.textContent)),
+    link: (() => { const l = document.querySelector(".tb-zwei>[data-zwei=fuss] .tb-d3-ds-link"); return l ? { t: l.textContent, h: Math.round(l.getBoundingClientRect().height), offen: l.getAttribute("aria-expanded") } : null; })(),
+    text: (() => { const t = document.querySelector(".tb-d3-ds-text"); return t ? t.textContent.length : 0; })(),
+    speicher: JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))),
+  });
+  const vor = sicht();
+  window.__posts = 0;
+  const f = window.fetch; window.fetch = (...a) => { if (String((a[1] && a[1].method) || "GET").toUpperCase() !== "GET") window.__posts++; return f(...a); };
+  document.querySelector(".tb-d3-ds-link").click();
+  await new Promise((r) => setTimeout(r, 600));
+  const nach = sicht();
+  return { vor, nach, posts: window.__posts };
+};
+describe("design3 · Datenschutz (datenschutz AUS) — un lien, jamais une carte", () => {
+  it("⑧ chargement : rien de modal, aucune carte, aucun « Verstanden », le lien est là ; ⑨ clic : le texte en lecture, rien d'écrit", async () => {
+    const m = await szene("k=" + KONTEXT.join(",") + "&aus=datenschutz", 1440, datenschutz, ".tb-d3-ds-link");
+    expect(m.vor.modal).toBe(0);
+    expect(m.vor.karte).toBe(false);
+    expect(m.vor.verstanden).toBe(false);
+    expect(m.vor.link && m.vor.link.t).toBe("Datenschutz & meine Daten");
+    expect(m.vor.link.h).toBeGreaterThanOrEqual(44);
+    expect(m.vor.link.offen).toBe("false");
+    expect(m.vor.text).toBe(0);
+    expect(m.nach.link.offen).toBe("true");
+    expect(m.nach.text).toBeGreaterThan(200);
+    expect(m.nach.modal).toBe(0);
+    expect(m.nach.karte).toBe(false);
+    expect(m.nach.verstanden).toBe(false);
+    expect(m.posts).toBe(0);
+    expect(m.nach.speicher).toBe(m.vor.speicher);
+  }, 180000);
+});
+
+// ── n° 3 (en-tête du jour) et audit 1.4 (kompakt) : ⑩ la grande date entre ‹ › DANS l'en-tête du jour, la barre de
+//    période d'au-dessus se tait, « Arbeitszeit » et la phrase fixe sur la paie ; ‹ change bien de jour.
+//    ⑪ clé design + kompakt : chaque Aufgabe garde « Zielbezug & Hindernisse » ; clé design AUS + kompakt : non (hier).
+const kopf = async () => {
+  const k = document.querySelector(".tb-tag-kopf[data-d3]");
+  const navi = document.querySelector(".tb-modul>nav.tb-navi");
+  const labels = [...document.querySelectorAll(".tb-thema .tb-feld-label")].map((l) => l.textContent);
+  const r = {
+    d3: !!k, titel: k && k.querySelector(".tb-kopf-titel").textContent,
+    pfeile: k ? k.querySelectorAll(".tb-d3-datum>.tb-navi-pfeil").length : 0,
+    naviSichtbar: !!(navi && navi.getBoundingClientRect().height > 0),
+    arbeitszeit: !!(k && /Arbeitszeit/.test(k.textContent)), lohn: !!(k && /keine Lohnabrechnung/.test(k.textContent)),
+    zielbezug: labels.filter((t) => /Zielbezug/.test(t)).length, erledigt: labels.filter((t) => /Erledigt/.test(t)).length,
+    titelGroesse: k && getComputedStyle(k.querySelector(".tb-kopf-titel")).fontSize,
+    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+  if (k) { k.querySelector(".tb-d3-datum>.tb-navi-pfeil").click(); await new Promise((x) => setTimeout(x, 500)); }
+  r.danach = document.querySelector(".tb-tag-kopf .tb-kopf-titel")?.textContent;
+  return r;
+};
+describe("design3 · n° 3 et audit 1.4 — l'en-tête du jour, kompakt", () => {
+  it("⑩ la grande date et ses flèches dans l'en-tête, la barre de période cachée, Arbeitszeit et la phrase sur la paie", async () => {
+    const m = await szene("k=" + KONTEXT.join(",") + ",kompakt", 1440, kopf, "section.tb-tag");
+    expect(m.d3).toBe(true);
+    expect(m.pfeile).toBe(2);
+    expect(m.naviSichtbar).toBe(false);
+    expect(m.arbeitszeit && m.lohn).toBe(true);
+    expect(m.titelGroesse).toBe("26px");
+    expect(m.danach).not.toBe(m.titel);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it("⑪ clé design + kompakt : « Zielbezug & Hindernisse » sous chaque Aufgabe ; design AUS + kompakt : rien (hier)", async () => {
+    const an = await szene("k=" + KONTEXT.join(",") + ",kompakt", 1440, kopf, "section.tb-tag");
+    expect(an.erledigt).toBeGreaterThan(0);
+    expect(an.zielbezug).toBe(an.erledigt);
+    const aus = await szene("k=" + KONTEXT.filter((k) => k !== "design").join(",") + ",kompakt&aus=design", 1440, kopf, "section.tb-tag");
+    expect(aus.d3).toBe(false);
+    expect(aus.zielbezug).toBe(0);
+  }, 180000);
+});

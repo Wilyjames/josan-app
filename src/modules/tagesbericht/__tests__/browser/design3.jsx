@@ -8,6 +8,7 @@
 //  ?dark=1                html[data-theme=dark].   ?band=aus  la bande du Ressort éteinte (repli de l'écran).
 // ============================================================
 import { createRoot } from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { css } from "../../../../styles.js";
 import { setDemo } from "../../../../lib/storage.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
@@ -34,11 +35,11 @@ document.head.appendChild(s);
 const team = q.get("team");
 const view = team ? "tagesberichte_team" : "tagesbericht";
 createRoot(document.getElementById("root")).render(
-  <div className="shell">
+  <QueryClientProvider client={new QueryClient()}><div className="shell">
     {/* la coque sans menu latéral : la colonne du menu (≥ 1021 px) est laissée vide, le contenu prend toute la ligne */}
     <main className="content" style={{ gridColumn: "1 / -1" }}>
       <ZentraleBand view={view} nav={[]} go={() => {}} />
       {team ? <TagesberichteTeam start={team} /> : <MeinTagesbericht ansicht={q.get("ansicht") || "tag"} />}
     </main>
-  </div>,
+  </div></QueryClientProvider>,
 );
