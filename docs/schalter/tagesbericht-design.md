@@ -32,6 +32,8 @@ Design-Entscheidungen TB.2 (Bus `travail/TB.2/design/DECISIONS.md`), nach der Pr
 
 - **Cockpit Team — die Monate des Jahres (Rückmeldung der Eigentümerin, m37e):** Zeitraum „Monat“ (ein ganzer Monat, nicht Januar): die Matrizen „Erfasste Tage / Arbeitsstunden je Monat“ zeigen eine Spalte je Monat vom ersten Monat mit erfassten Tagen im Team (frühestens Januar) bis zum gewählten Monat, wie die Excel-Mappe. Gelesen wird dafür ab dem 1. Januar (`useTeam`, nur Lesen). Kacheln, Karten und Status-Spiegel bleiben beim gewählten Monat; Personen ohne Funktion und ohne Tag im Monat erscheinen nicht. Gerechnet wird nur mit diesen Personen (R3 des k97p M3, Lot 5): TEAM GESAMT ist in jeder Spalte die Summe der angezeigten Zeilen, auch für die früheren Monate; die Liste „offene Tage“ zählt nur die Tage der eigenen Funktionen, wie die Kachel (NIT-A). KW und Jahr: wie gestern. Banc `design-cockpit-jahr.test.jsx` (④ ⑤ ⑥).
 
+- **Entscheidungen 9 und 10 — Wortschatz und keine Leistungsfarbe je Person (Konzept-Rest B):** „Als Aufgabe übernehmen“ statt „Als Thema übernehmen“ (Lernen) und „{x} von {n} Aufgaben“ statt „{x} von {n} Themen“ (Leiste der Schnellerfassung). In der Matrix „Erfasste Tage je Monat“ tragen die Felder einer PERSON (die Quote des Monats) keine Goldwärme mehr (neutraler Knopf); TEAM GESAMT und „Arbeitsstunden je Monat“ bleiben wie gestern. AUS: die Texte und die Wärme von gestern. Banc `design-wortschatz-quote.test.jsx`.
+
 ## Rückweg
 
 `read_from["tagesbericht:design"] = "aus"` (oder entfernen): sofort die Ansicht von gestern; nichts wird gespeichert.

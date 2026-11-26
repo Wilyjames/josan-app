@@ -77,6 +77,12 @@ describe("Design · Cockpit Team, les mois de l'année (m37e)", () => {
     expect(h).not.toMatch(/<select/);
   });
 
+  const ohneQuoteWaerme = (h) => {
+    const [vor, rest] = h.split('data-matrix="tage"');
+    if (rest === undefined) return h;
+    const i = rest.indexOf("</table>");
+    return vor + 'data-matrix="tage"' + rest.slice(0, i).replace(/<button type="button" class="tb-matrix-zelle tb-heat-\d"/g, '<button type="button" class="tb-matrix-zelle"') + rest.slice(i);
+  };
   it("③ clé AN, KW / Jahr / janvier : la lecture et le rendu d'hier", () => {
     H.team = TEAM;
     for (const p of [{ von: "2026-11-23", bis: "2026-11-29" }, { von: "2026-01-01", bis: "2026-12-31" }, { von: "2026-01-01", bis: "2026-01-31" }]) {
@@ -87,7 +93,9 @@ describe("Design · Cockpit Team, les mois de l'année (m37e)", () => {
       expect(H.aufrufe.every(([v, b]) => v === p.von && b === p.bis)).toBe(true);
       // design 7 (n° 9) : sous la clé, le seul écart est le libellé « Aufgabeneinträge » (« Aufgabe », pas « Thema »)
       expect(jetzt).toContain("Aufgabeneinträge");
-      expect(jetzt).toBe(hier.replaceAll("Themeneinträge", "Aufgabeneinträge"));
+      // Konzept-Rest B (design n° 10) : sous la clé, les cases « jours » d'une PERSONNE (boutons de la grille « tage »)
+      // perdent leur chaleur ; la ligne TEAM GESAMT et la grille « stunden » restent celles d'hier
+      expect(jetzt).toBe(ohneQuoteWaerme(hier.replaceAll("Themeneinträge", "Aufgabeneinträge")));
     }
   });
 });

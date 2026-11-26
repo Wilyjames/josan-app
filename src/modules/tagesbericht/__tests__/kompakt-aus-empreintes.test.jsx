@@ -149,35 +149,39 @@ const EMPREINTE = {
   // Intégration M9 : cette carte allume tagesbericht:design, que Schrift (7065fe24a1) et design-rest (400b405cc5) changent
   // à dessein ; empreintes REMESURÉES par ce banc sur la même intégration SANS kompakt (c77f684d60 + Schrift + D5 + schnell
   // + design-rest, arbre local), égales à l’octet sur la tête d’intégration.
+  // Konzept-Rest B (design n° 9 et n° 10, sous la clé design) : « {x} von {n} Aufgaben » (éditeur, Mein Tag) et la quote
+  // neutre par personne (Cockpit) changent à dessein ; ces six empreintes REMESURÉES par ce banc, les autres inchangées.
   "saisie an": {
-    "mein tag": "986d1f4c245f3dea509da04e613e0b2ac03134657f49283ae33e4229e1f5d134",
+    "mein tag": "e397723793312dc4a3235815596630b0afc8db15186c776b63713fec483bb3a9",
     "mein kw": "e600058d1978d7dc3620e8223aaeb6ee8e43adb4f9cfb30d130c66632960dfb4",
     "mein monat": "e09e421632e12ff21eadeaccf669bc22d6c02c67703d0973511d925320c60582",
-    "mein gestern": "a8045cca4caef1da347a6b174b408c165dec87cc7502a603a7dafe67e0230aae",
+    "mein gestern": "ecfbae5dbab7c77287edd6a72731a64228471c50154b73c1902ee7870c434988",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "3401f46d0690138173cd7bfafbc7c73bd3d17d5c13d403b1d40a2609612077a7",
-    "team cockpit": "dbb5f4eb9907c4a2eb6dac54a1acfe6fc6a5dfa2b8e7465992875a35f39559e5",
+    "mein band": "a88402063c3d7de44e53cf86f0dbfaa65d4b9e1a409d58960f3d2e60bff4bc20",
+    "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
-    "editor heute": "26675d1585f2895e61dafc4e058b136eada7f2d4012b2b3d36bd19c238e36519",
-    "editor gestern": "da174c105933dca9e923bff5792dba3786674a0f4d51b55c73aaa9e7188bf17c",
+    "editor heute": "f3e7883774eaf08bc22a06a0da0e554f7a4d449c4f32bc9b3bcf615dfb60a6dd",
+    "editor gestern": "f7f7d0c6ffcf1fb4f051a150106f75c7c376eead67f38f2c99f69c85aea7acb0",
     "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
   },
   // Intégration M9 : cette carte allume tagesbericht:design, que Schrift (7065fe24a1) et design-rest (400b405cc5) changent
   // à dessein ; empreintes REMESURÉES par ce banc sur la même intégration SANS kompakt (c77f684d60 + Schrift + D5 + schnell
   // + design-rest, arbre local), égales à l’octet sur la tête d’intégration.
+  // Konzept-Rest B (design n° 9 et n° 10, sous la clé design) : « {x} von {n} Aufgaben » (éditeur, Mein Tag) et la quote
+  // neutre par personne (Cockpit) changent à dessein ; ces six empreintes REMESURÉES par ce banc, les autres inchangées.
   "saisie an, kompakt aus": {
-    "mein tag": "986d1f4c245f3dea509da04e613e0b2ac03134657f49283ae33e4229e1f5d134",
+    "mein tag": "e397723793312dc4a3235815596630b0afc8db15186c776b63713fec483bb3a9",
     "mein kw": "e600058d1978d7dc3620e8223aaeb6ee8e43adb4f9cfb30d130c66632960dfb4",
     "mein monat": "e09e421632e12ff21eadeaccf669bc22d6c02c67703d0973511d925320c60582",
-    "mein gestern": "a8045cca4caef1da347a6b174b408c165dec87cc7502a603a7dafe67e0230aae",
+    "mein gestern": "ecfbae5dbab7c77287edd6a72731a64228471c50154b73c1902ee7870c434988",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "3401f46d0690138173cd7bfafbc7c73bd3d17d5c13d403b1d40a2609612077a7",
-    "team cockpit": "dbb5f4eb9907c4a2eb6dac54a1acfe6fc6a5dfa2b8e7465992875a35f39559e5",
+    "mein band": "a88402063c3d7de44e53cf86f0dbfaa65d4b9e1a409d58960f3d2e60bff4bc20",
+    "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
-    "editor heute": "26675d1585f2895e61dafc4e058b136eada7f2d4012b2b3d36bd19c238e36519",
-    "editor gestern": "da174c105933dca9e923bff5792dba3786674a0f4d51b55c73aaa9e7188bf17c",
+    "editor heute": "f3e7883774eaf08bc22a06a0da0e554f7a4d449c4f32bc9b3bcf615dfb60a6dd",
+    "editor gestern": "f7f7d0c6ffcf1fb4f051a150106f75c7c376eead67f38f2c99f69c85aea7acb0",
     "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
   },
   "saisie + kompakt an ohne Modul": {
