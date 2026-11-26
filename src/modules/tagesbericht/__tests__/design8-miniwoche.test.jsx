@@ -10,6 +10,7 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
+import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 import path from "node:path";
 
 const D = vi.hoisted(() => ({ speicher: null, bericht: null, lesungen: [], bandAn: false }));
@@ -212,5 +213,22 @@ describe("⑤ clé AUS : pas une trace, les octets et les lectures d'hier", () =
       expect(D.lesungen, f).toEqual(hierL);
       expect(jetzt, f).not.toMatch(/tb-miniwoche|tb-zwei-woche|Diese Woche/);
     }
+  });
+});
+
+// R1 du k97p D78 : le scope CSS de la mini-semaine est gardé par un banc — toute règle qui nomme tb-miniwoche ou
+// tb-zwei-woche commence par .tb-modul[data-design] (à l'intérieur d'un @media aussi) ; tue les mutants M6/M7.
+describe("⑤ le scope CSS de la mini-semaine : sous .tb-modul[data-design], toujours", () => {
+  it("chaque sélecteur tb-miniwoche / tb-zwei-woche commence par .tb-modul[data-design]", () => {
+    const regeln = TAGESBERICHT_CSS.replace(/\/\*[\s\S]*?\*\//g, "").split("}").map((x) => x.trim()).filter(Boolean);
+    let n = 0;
+    for (const regel of regeln) {
+      const teile = regel.split("{");
+      if (teile.length < 2) continue;
+      const selektor = teile[teile.length - 2];
+      if (!/tb-miniwoche|tb-zwei-woche/.test(selektor)) continue;
+      for (const sel of selektor.split(/,(?![^(]*\))/)) { n++; expect(sel.trim().startsWith(".tb-modul[data-design]"), sel).toBe(true); }
+    }
+    expect(n).toBeGreaterThanOrEqual(15);
   });
 });
