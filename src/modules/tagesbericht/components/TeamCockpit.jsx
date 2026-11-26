@@ -333,15 +333,15 @@ function TeamCockpitDesign({ daten: d, filter, onFilter, onPersonOeffnen, onMona
         <SektionKopf id="tbcp-personen" titel={tt("Schnellzugriff")} meta={tt("Quote im Monat") + (bezug ? " " + bezug.label : "")} />
         <PersonenKarten variante="design" personen={karten} monatLabel={bezug ? bezug.label : ""} onPersonOeffnen={onPersonOeffnen} />
       </section>
-      <section data-block="matrix-tage" className="tb-cp-sektion" aria-labelledby="tbcp-tage">
+      <section data-block="matrix-tage" className="tb-cp-sektion tb-cp-tafel" aria-labelledby="tbcp-tage">
         <SektionKopf id="tbcp-tage" titel={tt("Erfasste Tage je Monat")} meta={tt("Erfasst von Soll, je Person")} />
         <MonatsMatrix variante="design" periode={periode} titel={tt("Erfasste Tage je Monat")} art="tage" monate={d.monate} zeilen={zeilen} summe={summe} onMonatOeffnen={onMonatOeffnen} />
       </section>
-      <section data-block="matrix-stunden" className="tb-cp-sektion" aria-labelledby="tbcp-stunden">
+      <section data-block="matrix-stunden" className="tb-cp-sektion tb-cp-tafel" aria-labelledby="tbcp-stunden">
         <SektionKopf id="tbcp-stunden" titel={tt("Arbeitsstunden je Monat")} meta={tt("Stunden je Person, ohne Bewertung")} />
         <MonatsMatrix variante="design" periode={periode} titel={tt("Arbeitsstunden je Monat")} art="stunden" monate={d.monate} zeilen={zeilen} summe={summe} onMonatOeffnen={onMonatOeffnen} />
       </section>
-      <section data-block="spiegel" className="tb-cp-sektion" aria-labelledby="tbcp-spiegel">
+      <section data-block="spiegel" className="tb-cp-sektion tb-cp-tafel" aria-labelledby="tbcp-spiegel">
         <SektionKopf id="tbcp-spiegel" titel={tt("Status-Spiegel")} meta={tt("Tage je Status und Einträge im Zeitraum")} />
         <StatusSpiegel zeilen={d.personen.map((p) => ({ profil_id: p.profil_id, name: p.name, k: p.k }))} summe={d.gesamt} />
         <Legende />

@@ -137,8 +137,8 @@ Fichiers : `TeamKalender.jsx` (KalenderDesign sous la clé), `styles/tagesberich
 - **Aujourd'hui** : une colonne à peine teintée (or pâle) et la date dans un rond bleu nuit.
 - **Week-ends** en muted.
 - **États en pastilles douces** :
-  - erfasst : point vert ;
-  - offen : anneau pointillé warn ;
+  - erfasst : point vert plein de 10 px sur un fond de case vert très doux ;
+  - offen : anneau plein de 2 px, warn, 10 px ;
   - Urlaub, Krank, Frei, Feiertag : pastille dans leur teinte douce ;
   - un jour de travail (Büro, Einsatz…) n'est qu'un point « erfasst », sans aplat de couleur.
 - **Survol** de ligne et de colonne subtil. La colonne est gérée par `:has` sur les 32 premières colonnes, ce qui couvre Monat et KW ; en Jahr, la ligne seule.
@@ -159,3 +159,43 @@ Fichiers : `TeamKalender.jsx` (KalenderDesign sous la clé), `styles/tagesberich
 
 **Captures :** `kalender-planche.png`, `kalender-planche-telefon.png`, `kalender-{avant,rendu}-{1440,1280,390}.png`.
 
+## Retours de la coordinatrice (27.11), après les captures
+
+- **Ziele** : ZielKarte (variante design) et la mise en page de ZieleTeam sont livrées. Cartes 3/2/1 colonnes, chiffre de 36 px, jauges fines, Hindernis-Tafel et carte d'appel côte à côte, Entwicklungsziele en lignes. Revérifié à 1440, 1280 et 390.
+- **Offene Punkte** : trois « Öffnen » or à la suite, c'était trop d'or.
+  - « Öffnen » passe en secondaire (`tb-knopf tb-cp-oeffnen`, contour neutre, encre ; or pâle au survol).
+  - « Erledigt » passe en fantôme (`tb-knopf--leise`, muted).
+  - Banc : `design3c-schirme` Offene Punkte. Mutant : « Öffnen » remis en `tb-knopf-prim` est tué.
+- **Kalender** : les points étaient trop pâles et trop petits.
+  - Ils font 10 px au bureau et 8 px au téléphone, au lieu de 8 et 6 px.
+  - erfasst : plein, vert de la maison (6,4:1 sur la carte).
+  - offen : anneau plein de 2 px, ambre de la maison (5,6:1), au lieu d'un pointillé de 1,5 px.
+  - Le fond de case « erfasst » est vert très doux (`--tbd-ok-fl` à 55 % sur la carte), sans aplat criard.
+  - Le week-end garde son fond muted : sa règle vient après « erfasst », au même poids.
+  - La légende suit (points de 10 px, anneau « offen »).
+  - Banc : `design3c-schirme` Kalender (règles CSS). Mutant : l'anneau « offen » remis en pointillé est tué.
+- **Lesen, rapport ouvert** (`lesen-tag-rendu-*`) : la typographie de lecture est en place.
+  - Titre du jour, étiquettes de 13 px, texte de 16 px à 1,65, au plus 70 ch, tâches séparées par l'espace et un filet.
+  - Le fil de la Rückmeldung est un trait à gauche ; « Rückmeldung schreiben » reste l'action, en contour.
+  - Défaut corrigé : « Erledigt ohne Antwort » sortait de l'alignement du fil et pesait autant que la Rückmeldung. Il s'aligne maintenant sur le fil, en fantôme.
+- **Toast « Aus dem Wochenplan abgeleitet… »** : il chevauche la carte Josan en bas à droite (visible sur `kalender-rendu-1440` et `ziele-rendu-1440`). Ce n'est **pas** de mon périmètre (toast de la maison, hors `tagesbericht/**`) et je n'y ai pas touché. À reprendre par le propriétaire du toast ou de la carte Josan.
+- **Bancs remesurés, à dessein** :
+  - Sous la clé design, `kompakt-aus-empreintes` (cartes « saisie an » et « saisie an, kompakt aus » : team cockpit, kalender, lesen) et `fixtures/signale-aus-empreintes.json` (cartes Modul + Design : team cockpit ; « team vertretung » rend le Cockpit quand Vertretung est éteinte) épinglent le rendu design **AN** de mes écrans.
+  - Ces empreintes sont remesurées par leurs propres bancs, avec une note de source. Les autres sont inchangées.
+  - La clé design AUS reste au même octet (`design3c-aus-empreintes`).
+- **Banc ⑧ de parcours-complet** (aucun sélecteur dans deux sections) : mon repli `.tb-modul[data-design]{--tbd-*}` doublait le sélecteur nu de la Stufe A. Il s'écrit maintenant `.tb-modul[data-design]:where(*)` : même poids, autre écriture. Le banc n'est pas relâché.
+
+## Écart 15 (« Nur lesen » de l'Admin sans dialog) — PAS FAIT, sans objet en prod
+
+- `AdminLeseQuelle` (NurLesen.jsx) lit `usePunkteOffen`, c'est-à-dire le RPC du dialog. Elle n'est montée que sous `designAn() && dialogAn()` (TagesberichteTeam.jsx).
+- En prod, dialog est AN : la vue est donc déjà active.
+- La rendre indépendante de dialog ajouterait un appel réseau quand dialog est AUS, ce que le brief interdit. Cela toucherait aussi le cadre Team (TagesberichteTeam.jsx), qui appartient à design3.
+- Je n'y ai pas touché.
+
+## Données absentes
+
+- Ziele : la pastille d'état « Auf Kurs / Knapp / Hinter Plan » et la valeur cible chiffrée (voir § Ziele). Elles ne sont pas inventées.
+
+## Vote PAIE
+
+**OUI** : rien de paie n'est touché. Aucune table, fonction ou écran de paie ; aucune migration ; aucun appel réseau ni RPC neuf.

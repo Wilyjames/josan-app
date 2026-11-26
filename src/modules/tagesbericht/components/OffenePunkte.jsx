@@ -64,8 +64,9 @@ export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
                   {p.anliegen ? <p className="tb-dialog-text">{p.anliegen}</p> : null}
                 </div>
                 <div className="tb-dialog-aktionen">
-                  {onTagOeffnen ? <button type="button" className="tb-knopf tb-knopf-prim" onClick={() => onTagOeffnen(p.profil_id, p.datum)}>{tt("Öffnen")}</button> : null}
-                  {offen && offen.darf_schliessen ? <button type="button" className="tb-knopf" onClick={() => erledigen(p.id)}>{tt("Erledigt")}</button> : null}
+                  {/* design3c (retour coordinatrice) : trois « Öffnen » or à la suite = trop d'or ; Öffnen en secondaire (contour), Erledigt en fantôme */}
+                  {onTagOeffnen ? <button type="button" className="tb-knopf tb-cp-oeffnen" onClick={() => onTagOeffnen(p.profil_id, p.datum)}>{tt("Öffnen")}</button> : null}
+                  {offen && offen.darf_schliessen ? <button type="button" className="tb-knopf tb-knopf--leise" onClick={() => erledigen(p.id)}>{tt("Erledigt")}</button> : null}
                 </div>
               </li>
             ))}

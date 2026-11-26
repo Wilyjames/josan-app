@@ -38,6 +38,7 @@ import OffenePunkte from "../components/OffenePunkte.jsx";
 import PersonLeser from "../components/PersonLeser.jsx";
 import ZieleTeam from "../components/ZieleTeam.jsx";
 import TeamKalender from "../components/TeamKalender.jsx";
+import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 
 const AN = { "tagesbericht:modul": "an", "tagesbericht:design": "an", "tagesbericht:dialog": "an" };
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
@@ -146,8 +147,10 @@ describe("design3c · Offene Punkte (clés dialog + design AN)", () => {
     expect(h).not.toContain("data-leer");
     expect(h).toContain("Braucht GF · 1");
     expect(h).toMatch(/data-ton="gefahr">1 dringend/);
-    expect(h).toContain("Öffnen");
-    expect(h).toContain("Erledigt");
+    // retour coordinatrice : pas d'or en rafale — « Öffnen » en secondaire (contour), « Erledigt » en fantôme
+    expect(h).toMatch(/class="tb-knopf tb-cp-oeffnen">Öffnen</);
+    expect(h).toMatch(/class="tb-knopf tb-knopf--leise">Erledigt</);
+    expect(h).not.toContain("tb-knopf-prim");
     expect(h).toContain('aria-expanded="true"');
   });
 });
@@ -201,6 +204,15 @@ describe("design3c · Ziele (clé design AN)", () => {
 describe("design3c · Kalender (clé design AN)", () => {
   const TK = { personen: [{ profil_id: "p-ida", email: "ida@example.test", person: null, funktionen: [funk("2026-11-01")],
     tage: [tag("2026-11-02"), { ...tag("2026-11-03"), status: "urlaub", n_erledigt: 0 }] }] };
+  it("retour coordinatrice : des points de 10 px (anneau plein pour « offen »), un fond très doux pour « erfasst », le week-end muted", () => {
+    const css = TAGESBERICHT_CSS.replace(/\s+/g, " ");
+    expect(css).toContain(".tb-tk .tb-teamkal-zelle.tb-tk-zelle::after{content:\"\";display:block;width:10px;height:10px;");
+    expect(css).toContain(".tb-tk .tb-tk-zelle.tb-monat-tag--erfasst{background:color-mix(in oklab,var(--tbd-ok-fl) 55%,var(--tbd-card))}");
+    expect(css).toContain(".tb-tk .tb-tk-zelle.tb-monat-tag--offen::after{border:2px solid var(--tbd-warn)");
+    expect(css).not.toMatch(/tb-tk[^{}]*::after\{[^}]*dashed/);
+    // le week-end vient APRÈS « erfasst » (même poids) : il garde son fond muted
+    expect(css.indexOf(".tb-tk .tb-tk-zelle.tb-monat-tag--we{")).toBeGreaterThan(css.indexOf(".tb-tk .tb-tk-zelle.tb-monat-tag--erfasst{"));
+  });
   it("la grille : noms à part, rangées nommées, aucune infobulle, aujourd'hui marqué ; la carte du téléphone", () => {
     karte(AN);
     const h = renderToStaticMarkup(<TeamKalender team={TK} von="2026-11-01" bis="2026-11-30" heute="2026-11-25" namen={NAMEN} />);

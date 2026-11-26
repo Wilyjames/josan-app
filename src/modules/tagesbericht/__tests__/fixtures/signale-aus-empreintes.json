@@ -1,5 +1,5 @@
 {
- "_quelle": "m9/tb-integration @6b10f739f6 (TagesberichteTeam.jsx d'avant le lot Konzept-Rest A), banc signale-ansicht ①, TZ=Europe/Berlin",
+ "_quelle": "m9/tb-integration @6b10f739f6 (TagesberichteTeam.jsx d'avant le lot Konzept-Rest A), banc signale-ansicht ①, TZ=Europe/Berlin ; M8 design3c (27.11) : sous la clé design, le Cockpit change à dessein (« team vertretung » = le Cockpit quand Vertretung est éteinte) — ces empreintes remesurées par ce banc, Stamm et les cartes sans design inchangés",
  "ohne Karte": {
   "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
   "team stamm": "9df07033b3c72bf149c0077ed546b311ff7ad41593c77cfa06f6322cdd160239",
@@ -21,9 +21,9 @@
   "team vertretung": "d4a638fbc7f251117f2c0ca1b1cc614450737f93882cb97c4388a153b8e94210"
  },
  "Modul + Design": {
-  "team cockpit": "e9fe3264456cb0deac7e3cbdc2ffa17ad34addd68a0d66e77b564cfe2a15e5cb",
+  "team cockpit": "209d821850cd7b236d8b40a2d50b68e294de9a89ce905f9c0080ae67f569f25b",
   "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
-  "team vertretung": "e9fe3264456cb0deac7e3cbdc2ffa17ad34addd68a0d66e77b564cfe2a15e5cb"
+  "team vertretung": "209d821850cd7b236d8b40a2d50b68e294de9a89ce905f9c0080ae67f569f25b"
  },
  "Modul + Vertretung + Fristen, Design aus": {
   "team cockpit": "6f6f046918d351378a461b8cf440974ce187c4e8eb2270abae28541e86ba4d36",
@@ -31,9 +31,9 @@
   "team vertretung": "d4a638fbc7f251117f2c0ca1b1cc614450737f93882cb97c4388a153b8e94210"
  },
  "Modul + Design + Fristen, Vertretung aus": {
-  "team cockpit": "d1111b9198450000a9f6fdb1ef0d2d270dc18c2f8caee3cdb979f7153f6c70a6",
+  "team cockpit": "96da00e94ae0b5b6b8cadbe08d1ab014f99ebe962bc108149a8361e70133ec39",
   "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
-  "team vertretung": "d1111b9198450000a9f6fdb1ef0d2d270dc18c2f8caee3cdb979f7153f6c70a6"
+  "team vertretung": "96da00e94ae0b5b6b8cadbe08d1ab014f99ebe962bc108149a8361e70133ec39"
  },
  "Modul + Signale aus, Vertretung, Design true": {
   "team cockpit": "af09e0080eb4864b54512d1ccb114bcf95d2a187eebe284e8ffc0229b755f418",
@@ -46,12 +46,12 @@
   "team vertretung": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66"
  },
  "Modul + Vertretung + Design, ungedeckt absente": {
-  "team cockpit": "55d31d8efc6f509f373abb18e89a196b660dd4c4a0c380f98ad553c13b382c5b",
+  "team cockpit": "567c7558a6af54161da58deea1de545f9c70168659b972b9da6f47fd9c35bcb0",
   "team stamm": "b73c1917357f361d12975140435fa7ac1c19d618dbe01c8398581df1bc763360",
   "team vertretung": "7ae3cac3361d2e074fa25940b87e1cbbc60c8333766ee7923483436b94fff7de"
  },
  "Modul + Vertretung + Design + Fristen, ungedeckt « aus »": {
-  "team cockpit": "9378ae983ef015da68fca9956a5debac88e941b3b553ab2773ebca8bbc4c544d",
+  "team cockpit": "3006c4b2c9dbadf6d60023c0e7ba84c574db1c4d3ad9f8e5760427281012f97f",
   "team stamm": "b73c1917357f361d12975140435fa7ac1c19d618dbe01c8398581df1bc763360",
   "team vertretung": "7ae3cac3361d2e074fa25940b87e1cbbc60c8333766ee7923483436b94fff7de"
  },
@@ -61,9 +61,9 @@
   "team vertretung": "d4a638fbc7f251117f2c0ca1b1cc614450737f93882cb97c4388a153b8e94210"
  },
  "Modul + Design + ungedeckt, Vertretung aus": {
-  "team cockpit": "e9fe3264456cb0deac7e3cbdc2ffa17ad34addd68a0d66e77b564cfe2a15e5cb",
+  "team cockpit": "209d821850cd7b236d8b40a2d50b68e294de9a89ce905f9c0080ae67f569f25b",
   "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
-  "team vertretung": "e9fe3264456cb0deac7e3cbdc2ffa17ad34addd68a0d66e77b564cfe2a15e5cb"
+  "team vertretung": "209d821850cd7b236d8b40a2d50b68e294de9a89ce905f9c0080ae67f569f25b"
  },
  "ungedeckt + Vertretung + Design sans module": {
   "team cockpit": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
