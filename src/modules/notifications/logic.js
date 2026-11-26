@@ -311,7 +311,7 @@ const AKTIONEN_REGISTRY = {
   // (même type, porteuse de `ref.relais`) n'offre pas ce geste (aktionenFuer).
   assistent_relais: [
     { key: "antw", label: "Antworten", kind: "antworten", prim: true },
-  ],
+  ], tagesbericht_rueckmeldung: [{ key: "open", label: "Im Tagesbericht lesen", kind: "nav", prim: true }], tagesbericht_antwort: [{ key: "open", label: "Antwort lesen", kind: "nav", prim: true }], tagesbericht_braucht_gf: [{ key: "open", label: "Offene Punkte", kind: "nav", prim: true }], tagesbericht_weitergabe: [{ key: "open", label: "Annehmen oder ablehnen", kind: "nav", prim: true }], tagesbericht_weitergabe_entschieden: [{ key: "open", label: "Öffnen", kind: "nav", prim: true }],
 };
 
 // ============================================================

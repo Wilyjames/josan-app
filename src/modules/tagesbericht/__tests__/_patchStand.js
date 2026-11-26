@@ -18,6 +18,8 @@
 //  A-ersatz (25.11.2026, AX) : l'état intermédiaire « A10 + A12 sans AERSATZ » n'est PAS admis — le jeton pose les
 //  trois couches et le code qui lit la ligne 6126 (TodoEcke `tagesberichtHaupt` / `onGoto`) vit dans le même arbre
 //  que le doc ; aucun commit de la branche ne porte l'aide à trois couches avec App.jsx à mi-chemin.
+//  C (26.11.2026, jeton M8, docs/tagesbericht/C-APP-PATCH.md) : quatrième couche, App.jsx l.6127 seule, posée sur
+//  l'« après » d'A12 ; « gesetzt » = base + A10 + A12 + AERSATZ + C (clé `tagesbericht:vorrat` AUS : props non lues).
 // ============================================================
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -38,12 +40,14 @@ export const SCHICHTEN = Object.freeze([
   { wer: "A10", doc: "A10-APP-PATCH.md", de: "d'A10", feld: "a10" },
   { wer: "A12", doc: "A12-APP-PATCH.md", de: "d'A12", feld: "a12" },
   { wer: "AERSATZ", doc: "AERSATZ-APP-PATCH.md", de: "d'AERSATZ", feld: "aersatz" },
+  { wer: "C", doc: "C-APP-PATCH.md", de: "de C", feld: "c" },
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
   A10: { app: [717, 4037, 4041, 6127], entete: [25], gate: [54, 921] },
   A12: { app: [717, 4037, 6127], entete: [25], gate: [] },
   AERSATZ: { app: [6126], entete: [], gate: [] },
+  C: { app: [6127], entete: [], gate: [] },
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */
@@ -113,17 +117,17 @@ export function patchStand() {
       if (!f.length) { zustand = "gesetzt"; basisZeilen = w; }
       else {
         zustand = "anders";
-        fehler.push(`${d.pfad} : ni « offen » ni « gesetzt » (A10, A12 puis AERSATZ) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
+        fehler.push(`${d.pfad} : ni « offen » ni « gesetzt » (A10, A12, AERSATZ puis C) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
       }
     }
     const basis = basisZeilen ? basisZeilen.join("\n") : null;
     if (basis !== null && sha256(basis) !== d.basisSha256)
       fehler.push(`${d.pfad} : la base d'hier reconstruite a l'empreinte ${sha256(basis)} au lieu de ${d.basisSha256} — une ligne a changé HORS des lignes du patch ; la relire, puis réépingler DATEIEN dans _patchStand.js en disant pourquoi`);
     if (zustand === "gesetzt") {
-      // aller : base + A10 + A12 + AERSATZ = le fichier vivant, aux octets près ; seules les lignes nommées diffèrent
+      // aller : base + A10 + A12 + AERSATZ + C = le fichier vivant, aux octets près ; seules les lignes nommées diffèrent
       let w = basisZeilen;
       for (const p of plan) { const r = ersetzen(w, p.bloecke, "vorher", "nachher", p.de, d.pfad); w = r.zeilen; fehler.push(...r.fehler); }
-      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ n'est pas le fichier vivant aux octets près`);
+      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ + C n'est pas le fichier vivant aux octets près`);
       const diff = basisZeilen.map((z, i) => (z === liveZeilen[i] ? null : i + 1)).filter(Boolean);
       if (basisZeilen.length !== liveZeilen.length || JSON.stringify(diff) !== JSON.stringify(genannt))
         fehler.push(`${d.pfad} : base et fichier vivant diffèrent aux lignes ${JSON.stringify(diff)} au lieu de ${JSON.stringify(genannt)}`);
@@ -132,7 +136,7 @@ export function patchStand() {
       ...Object.fromEntries(plan.map((p) => [p.feld, p.bloecke])) };
   }
   const zustaende = [...new Set(Object.values(dateien).map((x) => x.zustand))];
-  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12 puis AERSATZ) ou pas du tout`);
+  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ puis C) ou pas du tout`);
   const zustand = zustaende.length === 1 && zustaende[0] !== "anders" ? zustaende[0] : "anders";
-  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, dateien };
+  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, dateien };
 }

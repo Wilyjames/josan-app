@@ -24,7 +24,12 @@ vi.mock("../../gemeinsam/JosanWahl.jsx", async () => {
   return { default: function JosanWahl(p) { return ce("div", { "data-wahl": p.name, value: p.value, onWahl: (v) => p.onChange({ target: { value: v } }) }, p.children); } };
 });
 
-const HEUTE = "2026-11-25";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+
+// HEUTE = le jour de Berlin du test (26.11.2026 : la date fixe « 2026-11-25 » était passée, et la Frist par défaut
+// du formulaire — HEUTE + 1, 12:00 — tombait dans le passé : « Frist liegt in der Vergangenheit »). Rien d'autre ne change.
+const HEUTE = berlinTag(new Date());
+const GESTERN = berlinTagPlus(HEUTE, -1);
 const BALD = new Date(Date.now() + 48 * 3600_000).toISOString();
 const ALT = new Date(Date.now() - 2 * 3600_000).toISOString();
 const IN_ZEHN = (() => { const d = new Date(Date.now() + 10 * 86_400_000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
@@ -85,7 +90,7 @@ describe("G1 · les écrans", async () => {
       expect(D.laden.mock.calls.length).toBeGreaterThanOrEqual(2);
     });
     it("refus · un autre jour que aujourd'hui : aucun « Übernehmen »", async () => {
-      const b = await rendern(<AuftraegeBlock datum="2026-11-24" heute={HEUTE} />, R);
+      const b = await rendern(<AuftraegeBlock datum={GESTERN} heute={HEUTE} />, R);
       expect(finden(b, "type", "button").filter((n) => text(n) === "Übernehmen")).toEqual([]);
     });
     it("refus · « Schon übernommen » (PT409 au serveur, KONFLIKT_CODE au client) → le message, aucun « Erneut versuchen »", async () => {

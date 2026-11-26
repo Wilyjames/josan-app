@@ -6124,7 +6124,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           toast={props.toast} onGoto={go}/>}
         {view==="todos"&&<TodoEcke drole={drole} kontoId={emLow(props.account?.email)||null} toast={props.toast} tagesberichtHaupt={tagesberichtHauptprofil(props.account,drole)} onGoto={go}
-          week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}{view==="tagesbericht"&&<MeinTagesbericht profil={null} nurLesen={false}/>}{view==="tagesberichte_team"&&<TagesberichteTeam/>}{view==="tagesbericht_stand"&&<TagesberichtStand konto={props.account}/>}
+          week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}{view==="tagesbericht"&&<MeinTagesbericht profil={null} nurLesen={false} vorratWelt={menueWelt} drole={drole} planMontag={week&&week.monday?isoDay(revDate(week.monday)):null}/>}{view==="tagesberichte_team"&&<TagesberichteTeam/>}{view==="tagesbericht_stand"&&<TagesberichtStand konto={props.account}/>}
         {/* P5 (§2.6) : Notation & Stellungnahme — note objective (bestätigt-Quote +
             Pünktlichkeit) & manuelle, Verursacher senkt die Note. Nur Dispo/Leitung. */}
         {view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}

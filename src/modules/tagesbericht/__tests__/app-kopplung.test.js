@@ -116,11 +116,11 @@ describe("① le patch se pose", () => {
       expect(d.zustand, d.pfad).toBe(STAND.zustand);
       if (STAND.zustand === "offen") expect(d.live, `${d.pfad} : rien de posé, la base est le fichier vivant`).toBe(d.basis);
       else {
-        // le fichier vivant = base + A10 + A12 + AERSATZ, aux octets près, et seules les lignes nommées diffèrent
-        const hin = d.basisZeilen.map((z, i) => { for (const plan of [d.a10, d.a12, d.aersatz]) { const b = plan.find((x) => x.n === i + 1); if (b && z === b.vorher) z = b.nachher; } return z; }).join("\n");
-        expect(hin === d.live, `${d.pfad} : base + A10 + A12 + AERSATZ = fichier vivant`).toBe(true);
+        // le fichier vivant = base + A10 + A12 + AERSATZ + C (C-APP-PATCH, l.6127), aux octets près, et seules les lignes nommées diffèrent
+        const hin = d.basisZeilen.map((z, i) => { for (const plan of [d.a10, d.a12, d.aersatz, d.c]) { const b = plan.find((x) => x.n === i + 1); if (b && z === b.vorher) z = b.nachher; } return z; }).join("\n");
+        expect(hin === d.live, `${d.pfad} : base + A10 + A12 + AERSATZ + C = fichier vivant`).toBe(true);
         const diff = d.basisZeilen.map((z, i) => (z === d.liveZeilen[i] ? null : i + 1)).filter(Boolean);
-        expect(diff, d.pfad).toEqual([...new Set([...d.a10, ...d.a12, ...d.aersatz].map((b) => b.n))].sort((x, y) => x - y));
+        expect(diff, d.pfad).toEqual([...new Set([...d.a10, ...d.a12, ...d.aersatz, ...d.c].map((b) => b.n))].sort((x, y) => x - y));
       }
     }
   });

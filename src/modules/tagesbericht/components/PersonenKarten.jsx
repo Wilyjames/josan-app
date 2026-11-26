@@ -8,19 +8,11 @@
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- la couleur et le monogramme sont exportés pour le banc */
 import { tt } from "../../../i18n.js";
-import { REGISTERFARBEN } from "../konstanten.js";
+import { farbeFuer } from "../farben.js";
 
-const FARB_KEYS = REGISTERFARBEN.map((f) => f.key);
-
-/** La couleur d'une personne : la sienne si elle est connue, sinon une couleur
- *  de registre tirée de son identifiant (toujours la même pour le même id). */
-export function farbeFuer(profilId, farbe) {
-  if (farbe && FARB_KEYS.includes(farbe)) return farbe;
-  const s = String(profilId || "");
-  let h = 0;
-  for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return FARB_KEYS[h % FARB_KEYS.length];
-}
+/** La couleur d'une personne : déplacée dans ../farben.js (module non-composant, lu aussi par
+ *  Teamkalender et Lesen sous `tagesbericht:design`) ; réexportée ici pour les lecteurs d'hier. */
+export { farbeFuer };
 
 /** Deux lettres : prénom et nom (« Anna Arndt » → « AA ») ; d'une adresse,
  *  les morceaux avant l'arobase (« ben.bauer@… » → « BB »). */

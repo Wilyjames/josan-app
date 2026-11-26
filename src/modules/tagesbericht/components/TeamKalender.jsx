@@ -19,9 +19,12 @@ import { DAYS_S, berlinTagPlus } from "../../../lib/dates.js";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { STATUS, STATUS_KEYS, REGISTERFARBEN, statusLabel } from "../konstanten.js";
 import { tagErfasst, sollTage, monatsGitter } from "../logic.js";
+import { tagesberichtDesignAn } from "../schalter.js";
+import { farbeFuer } from "../farben.js";
 
 const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 const FARBEN = new Set(REGISTERFARBEN.map((f) => f.key));
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 
 /** Les jours de `von` à `bis` inclus (borne : 400 jours, comme le serveur). */
 function tageListe(von, bis) {
@@ -59,7 +62,9 @@ function monogramm(name) {
 }
 
 /** La classe de couleur d'une personne (tb-farbe-<key>), rien si la couleur n'est pas du registre. */
-const farbKlasse = (p) => { const f = p && p.person && p.person.farbe; return FARBEN.has(f) ? `tb-farbe-${f}` : ""; };
+/** Clé `tagesbericht:design` AN : la couleur du Cockpit (farbeFuer, rotation stable sur l'id), même sans `person.farbe` ;
+ *  AUS : l'écran d'hier (une classe seulement si la couleur posée est du registre). */
+const farbKlasse = (p) => { const f = p && p.person && p.person.farbe; if (designAn()) return `tb-farbe-${farbeFuer(p && p.profil_id, f)}`; return FARBEN.has(f) ? `tb-farbe-${f}` : ""; };
 
 /** Le premier jour d'affectation d'une personne (le Soll ne commence pas avant). */
 function ersteZuordnung(p) {

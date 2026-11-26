@@ -164,7 +164,9 @@ describe("② aucune couleur en dur, rien qui passe par-dessus les barres", () =
     expect(lire("src/styles/tagesbericht.js")).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
   it("chaque couleur passe par un jeton : var(--…) ou color-mix de jetons", () => {
-    const COULEUR = /^(color|background(-color)?|border(-[a-z-]*)?-color|accent-color|--tb-[a-z-]+)$/;
+    // lot « Schrift » (26.11.2026) : --tb-schrift et --tb-schriftgroesse portent une pile de polices et une taille, pas
+    // une couleur ; toute autre variable --tb-* reste jugée comme une couleur.
+    const COULEUR = /^(color|background(-color)?|border(-[a-z-]*)?-color|accent-color|--tb-(?!schrift(groesse)?$)[a-z-]+)$/;
     const hors = DECLS.filter((d) => COULEUR.test(d.prop) && !/var\(--|^transparent$|^currentColor$|^inherit$/.test(d.value.trim()));
     expect(hors.map((d) => d.sel + " " + d.prop + ":" + d.value)).toEqual([]);
   });

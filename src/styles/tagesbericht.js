@@ -77,6 +77,7 @@
 //     button.tb-knopf[.tb-knopf-prim] = 44 px ; div.tb-angaben-vorschau.tb-datenschutz-text ; div.tb-angaben-meldung ; p.tb-angaben-ok.
 // ============================================================
 import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
+import { schriftVariablenCss } from "../modules/tagesbericht/schrift.js";   // lot « Schrift » (§31)
 
 /** Un mélange : [espace, A, part de A en %, B]. A et B sont des jetons (sans « -- ») ou
  *  un autre mélange. oklch garde la saturation (teintes franches), oklab les gris. */
@@ -555,6 +556,42 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-modul[data-design] .tb-miniwoche-stunden{justify-self:end;white-space:nowrap;color:var(--tx-body)}
 .tb-modul[data-design] .tb-miniwoche-summe{margin:0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
 
+/* — 31 · La Schrift du lecteur (lot « Schrift », 26.11.2026, clé tagesbericht:design seulement) — police et taille
+   choisies par la personne (schrift.js : data-schrift / data-schriftgroesse du conteneur .tb-modul[data-design] → --tb-schrift,
+   --tb-schriftgroesse) ; le libellé replié (.tb-thema-vorschau) et la ligne Geplant suivent en §19 ;
+   UNE échelle pour la saisie ET la lecture : corps 16 px par défaut, interligne 1,5, pas réguliers entre paragraphes et
+   points ; listes – / • / 1. / ☐ (tapées ou de la barre) alignées : la marque finit à 1,5em, le texte part à 1,75em.
+   Le texte repris d'Excel garde ses octets : espaces multiples et retraits tapés se replient au rendu (pre-line). */
+${schriftVariablenCss()}
+.tb-modul[data-design] :is(.tb-schreib-text,.tb-schreib-anzeige){font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);line-height:1.5;letter-spacing:normal}
+.tb-modul[data-design] .tb-schreib .tb-schreib-text{min-height:calc(8 * 1.5em + 2 * var(--sp-3) + 2px)}
+/* la garde iOS de la maison (styles.js, :not(#ios-zoom), --fs-xl = 17 px) figeait le champ à 17 px quelle que soit la taille :
+   ici, la taille choisie, jamais sous 16 px (pas de zoom iOS) — Klein reste 16 px au champ du téléphone */
+@media(max-width:1024px),(pointer:coarse){.tb-modul[data-design] .tb-schreib .tb-schreib-text:not(#ios-zoom){font-size:max(1rem,var(--tb-schriftgroesse))}}
+.tb-modul[data-design] .tb-hinweis .tb-schreib-anzeige{font-size:inherit}
+.tb-modul[data-design] .tb-schreib-anzeige>*+*{margin-top:.75em}
+.tb-modul[data-design] .tb-schreib-anzeige>[data-fortsetzung]{margin-top:.25em}
+.tb-modul[data-design] .tb-schreib-anzeige :is(p,li){white-space:pre-line}
+.tb-modul[data-design] .tb-schreib-anzeige :is(.tb-schreib-liste,.tb-schreib-check){padding-inline-start:1.5em}
+.tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-liste>li{padding-inline-start:.25em}
+.tb-modul[data-design] .tb-schreib-anzeige ul.tb-schreib-liste{list-style-type:"–"}
+.tb-modul[data-design] .tb-schreib-anzeige ol.tb-schreib-liste{list-style-type:decimal}
+.tb-modul[data-design] .tb-schreib-anzeige ul.tb-schreib-liste[data-getippt=punkt]{list-style-type:"•"}
+.tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-liste>li::marker{font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-check{padding-inline-start:0}
+.tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-check>li{padding-inline-start:1.75em;text-indent:-1.75em}
+.tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-haken{width:1.5em;margin-inline-end:.25em;text-align:end;text-indent:0}
+.tb-modul[data-design] .tb-schreib-anzeige :is(.tb-schreib-liste,.tb-schreib-check)>li+li{margin-top:.25em}
+.tb-modul[data-design] .tb-schreib-anzeige mark{padding:.04em .2em;border-radius:.25em}
+.tb-modul[data-design] .tb-thema-kopf{font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);font-weight:650;line-height:1.35}
+.tb-modul[data-design] .tb-thema-kopf>.tb-thema-nr{font-family:inherit;font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .75))}
+.tb-modul[data-design] .tb-thema .tb-feld-label{font-family:var(--tb-schrift);font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
+.tb-modul[data-design] .tb-thema .tb-feld-label{font-weight:650;letter-spacing:.01em;color:var(--tx-body)}
+.tb-modul[data-design] .tb-schriftwahl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-1) var(--sp-2);min-width:0;max-width:100%;font-size:var(--fs-xs);line-height:1.3;color:var(--tx-body)}
+.tb-modul[data-design] .tb-schriftwahl-label{font-weight:650}
+.tb-modul[data-design] .tb-schriftwahl>.jw{flex:0 1 auto;width:auto;min-width:0;max-width:100%}
+.tb-modul[data-design] .tb-schriftwahl .jw-knopf{min-width:0;min-height:var(--tap);font-size:var(--fs-sm)}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}
@@ -965,6 +1002,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-geplant-punkt{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-2) 0;border-top:1px solid var(--linie)}
 .tb-geplant-text{margin:0;min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);white-space:pre-wrap;overflow-wrap:break-word}
 .tb-geplant-text>strong{font-weight:650}
+/* lot « Schrift » (§31, clé tagesbericht:design) : la ligne « Geplant » dans la police du lecteur, retraits tapés repliés */
+.tb-modul[data-design] .tb-geplant-text{font-family:var(--tb-schrift);white-space:pre-line}
+.tb-modul[data-design] .tb-thema .tb-thema-vorschau{font-family:var(--tb-schrift);font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
 .tb-geplant-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .tb-geplant-aktion>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
 .tb-thema--zu{gap:0;padding-block:var(--sp-1)}

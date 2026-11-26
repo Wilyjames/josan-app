@@ -54,6 +54,8 @@ import HinweisAngaben from "./HinweisAngaben.jsx";
 // DESIGN TB.2 (décision n° 4) : sous tagesbericht:design SEULEMENT, l'ordre des onglets et le nom « Lernen ».
 import { tagesberichtDesignAn, tagesberichtUebergabeAn } from "../schalter.js";
 import { UebergabeLeitung } from "./UebergabeNotiz.jsx";
+// Lot « Schrift » (26.11.2026) : police et taille du lecteur, sous tagesbericht:design seulement.
+import SchriftWahl, { useSchrift } from "./SchriftWahl.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -236,6 +238,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const [anker, setAnker] = useState(heute);
   const [leser, setLeser] = useState({ profil: null, datum: null, ansicht: null });
   const [konten, setKonten] = useState(null);
+  const schrift = useSchrift(designAn());   // lot Schrift : toujours appelé (règle des hooks) ; clé AUS, rien n'est lu (R1 du k97p)
 
   useEffect(() => {
     let lebt = true;
@@ -275,7 +278,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const liestPerson = reiter === "lesen" && !!leser.profil;
 
   return (
-    <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined}>
+    <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined} {...(designAn() ? schrift.attribute : {})}>
       {!bandAn && !liestPerson && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
           <strong>{tt("Tagesberichte · Team")}</strong>{designAn() ? null : <> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span></>}
@@ -316,10 +319,13 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "kalender" && (
           <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen} />
         )}
-        {reiter === "lesen" && (
-          <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
-            datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
-        )}
+        {/* Lot « Schrift » : sous tagesbericht:design, « Schrift » et « Größe » du lecteur en tête de Lesen — dans le MÊME
+            emplacement d'enfant (fragment sous la clé seulement) : clé AUS, l'arbre et les useId d'hier, à l'octet */}
+        {reiter === "lesen" && (designAn()
+          ? <><SchriftWahl /><PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+            datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} /></>
+          : <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+            datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />)}
         {reiter === "stamm" && <StammEditor konten={stammKonten} />}
         {reiter === "stamm" && <HinweisAngaben heute={heute} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}

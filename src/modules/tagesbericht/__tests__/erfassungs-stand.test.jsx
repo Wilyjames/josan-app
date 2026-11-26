@@ -602,7 +602,7 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     const app = S.dateien.app, em = S.dateien.entete;
     for (const n of [717, 4037, 6127]) {
       expect(app.basisZeilen[n - 1], `${n} : l'« avant » d'A10 sur la base d'hier`).toBe(A10["A" + n].vorher);
-      expect(app.liveZeilen[n - 1], `${n} : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? A12["A" + n].nachher : A10["A" + n].vorher);
+      expect(app.liveZeilen[n - 1], `${n} : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? (n === 6127 ? S.C[0].nachher : A12["A" + n].nachher) : A10["A" + n].vorher);   // 6127 posé : C (C-APP-PATCH) sur l'« après » d'A12
     }
     expect(em.basisZeilen[24]).toBe(A10.E25.vorher);
     expect(em.liveZeilen[24], `enteteModell.js:25 : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? A12.E25.nachher : A10.E25.vorher);
@@ -613,8 +613,10 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     expect(app.liveZeilen[6125], `6126 : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? S.AERSATZ[0].nachher : S.AERSATZ[0].vorher);
     if (S.zustand === "gesetzt") {
       const hin = (zeilen, plan) => zeilen.map((z, i) => { for (const b of plan) if (b.n === i + 1 && z === b.vorher) z = b.nachher; return z; });
-      expect(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ").toBe(true);
+      expect(S.C[0].vorher).toBe(A12.A6127.nachher);
+      expect(hin(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz), app.c).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ + C").toBe(true);
       expect(em.aersatz).toEqual([]);
+      expect(em.c).toEqual([]);
       expect(hin(hin(em.basisZeilen, em.a10), em.a12).join("\n") === em.live, "enteteModell.js = base + A10 + A12").toBe(true);
     }
   });
