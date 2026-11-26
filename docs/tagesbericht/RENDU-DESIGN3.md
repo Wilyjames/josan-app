@@ -91,7 +91,7 @@ Plafonds : aucun banc relâché. Un seul banc a été réécrit, `design7.test.j
 | n° 10 Meine Ziele | PARTIEL | Carte avec titre en surtitre. L'ouverture d'office a été essayée puis retirée : elle montrait tous les objectifs avec leurs formulaires, trop lourd. |
 | n° 11 Josan sombre | FAIT | Carte de nuit, texte clair, boutons au trait (§24). |
 | 1.4 kompakt | FAIT | Sous la clé design, chaque Aufgabe garde « Zielbezug & Hindernisse », « Bezug zu Ziel » et Hindernis. Client seulement : le serveur (20261126100000) prend `zielbezug` avec ou sans kompakt. Pas de repli au téléphone. |
-| 1.12 / 1.13 Datenschutz (AUS) | FAIT | Un lien discret « Datenschutz & meine Daten » en bas de la colonne. Rien ne s'ouvre seul : pas de carte, pas de « Verstanden », pas de notification. Au clic : le Datenschutzhinweis en lecture. Un 2e clic monte MeineDaten.jsx tel quel ; sous datenschutz AUS, le serveur y répond 42501 (affiché tel quel). Aucune écriture. |
+| 1.12 / 1.13 Datenschutz (AUS) | FAIT, revu en 2e passe | Rien ne s'ouvre seul : pas de carte, pas de « Verstanden », pas de notification. 2e passe : le lien « Datenschutz & meine Daten » est retiré (« Meine Daten » menait au refus 42501) ; « Wer liest meinen Bericht? » ouvre le texte du client, en lecture, sans appel serveur. Aucune écriture. |
 | Dialog (AN en prod) sous la tâche | FAIT | Rangée d'actions fantômes au texte or (Rückmeldungen, Braucht GF, Zurückziehen, Weitergeben), fil sur fond ivoire sans cadre, messages séparés par l'air. « Braucht GF » et « Offene Punkte » au-dessus du Cockpit : au 3e agent (Cockpit). |
 | Zoom | FAIT | Deux colonnes dès 900 px CSS (1366 et 1440 à 125 % = 1093 et 1152 px ; 1366 à 150 % = 910). Contexte en 300 px sous 1280 et en 360 au-delà. Mesuré par design3-browser ⑥. |
 | Monat | FAIT | Cases blanches arrondies, état en point coloré, heures en petit, aujourd'hui en anneau or, week-end muted, colonne KW discrète. |
@@ -154,14 +154,68 @@ Aucune page n'a de défilement horizontal : scrollWidth = clientWidth à 390, 10
 
 ## Données absentes
 - **Planche Woche** :
-  - colonne « Noch offen : nächster offener Arbeitstag » (non calculée par la vue KW) ;
-  - « So wirkt der Vorrat » (texte d'aide absent du code) ;
-  - compteurs « 3 Aufgaben · 6 offene Punkte » par fonction dans le Vorrat.
+  - compteurs « 3 Aufgaben · 6 offene Punkte » par fonction dans le Vorrat (non calculés par vorrat.js) ;
+  - (2e passe : « Noch offen » et « So wirkt der Vorrat » sont FAITS — voir plus bas.)
 - **Planche Main** :
   - « Gestern: Büro · Status setzt du selbst. » sous les statuts (StatusPuecke n'a pas cette phrase dans la vue design) ;
   - l'avatar « GF » dans le fil.
 
 ## Risques
-- `:has()` sert à masquer la barre de période dans la vue Tag et la case de contexte vide. Sans `:has` (vieux navigateurs), la barre de période reste visible en plus des flèches de l'en-tête. La page reste juste.
-- Le menu ne se repeint pas tout seul sur une bascule de `tagesbericht:design` à onglet ouvert (bits de repeinte, audit cause 7) : l'entrée « Stand » part au rendu suivant.
-- Le lien « Meine Daten » sous datenschutz AUS affiche le refus du serveur (42501). C'est voulu, puisque rien n'est confirmé ni écrit, mais la gérante verra un message d'erreur si elle clique.
+- Le menu latéral ne se repeint pas tout seul quand on bascule `tagesbericht:design` avec l'onglet ouvert (bits de repeinte, audit cause 7) : l'entrée « Stand » part au rendu suivant. Accepté par la coordinatrice (2e passe, n° 9), noté ici.
+- Aufgaben repliées au bureau (audit n° 8) : une tâche repliée cache aussi son fil de Rückmeldungen (le Dialog vit sous la tâche). Une demande « Braucht GF · offen » sur une tâche repliée ne se voit qu'en la dépliant ; l'aperçu ne compte pas les messages. À trancher par la gérante si c'est gênant (option : garder ouverte toute tâche avec un fil ouvert — demande une donnée du Dialog dans TagEditor).
+- La bande s'aligne sur les verticales du contenu par une marge `calc(max(0px,(100% - 1200px) / 2) + 14px)` : les 1200 px y sont écrits en dur (miroir de `--tbd-breite`, qui n'est pas défini au niveau de la bande). Changer `--tbd-breite` demande de changer ce nombre.
+- Trois tests pglite échouent AUSSI sur la base a5152e4062, sans aucun fichier de ce lot : `uebergabe-quittung-pglite` (NON-FUITE, Auskunft) et `vorrat-pglite` ⑤. Ils dépendent de la date du jour (horloge passée au 27.11) ; hors périmètre (SQL), signalés.
+- La paire Schrift/Größe ne tient pas sur la ligne de la barre (barre ≈ 546 px + paire ≈ 237 px > 704 px à 1440) : elle passe dessous, à droite, en petit, à toutes les largeurs.
+
+## Deuxième passe (retours de la gérante sur les captures, 27.11) — m3/tb-design3, mêmes règles
+
+| n° | Demande | Fait | Banc · mutant |
+|---|---|---|---|
+| 1 | Plus de barres colorées à gauche | Disposition (`tb-funktion`), lignes du Wochenvorrat, Vertretung, et dans Mein : Ablauf-Schritte, Lernen, Angaben, Zielgespräch, Ziele, brouillons, conflits. Séparation par l'espace et un filet doux ; la gravité du Vorrat en petit point devant le texte. | `design3-feuille` (cascade rejouée, bord gauche ≤ 1 px) · M6 |
+| 2 | Status sur une ligne, Std. neutre | Status sur toute la largeur de la carte : 4 puces + « Mehr … » sur une ligne (1440 et 1024), une grille 2 × 2 au téléphone. Arbeitszeit dessous, sous un filet. Case Std. neutre, « — » muted (`data-leer` posé par le JSX). | `design3-browser` ⑫ · M7 |
+| 3 | Éditeur | Champ vide à 96 px (`min-height:6rem`, `field-sizing:content` : il grandit). Barre d'outils sur UNE ligne fine de boutons fantômes, cibles de 44 px. « Marker » est un bouton simple, surligné seulement quand sa palette est ouverte. Schrift/Größe dessous à droite, en petit (elle ne tient pas sur la ligne). | ⑬ · M8 |
+| 4 | Wochenvorrat compact, week-end muted | Une ligne par proposition : texte et Frist à gauche ; à droite le jour et deux boutons fantômes. Sous 1280 px, les actions passent dessous. Tuiles du week-end sans aplat (KW et Monat). | ⑭ · M9 |
+| 5 | Colonne droite de la Woche (audit n° 4) | `KwSeite.jsx` (nouveau) : « Noch offen » (prochain jour ouvré ouvert, calculé avec les règles de la KW-Leiste sur le rapport DÉJÀ lu, bouton qui ouvre le jour), « So wirkt der Vorrat » (clé vorrat seulement, trois phrases vérifiées dans WochenVorrat.jsx et vorrat.js), puis Meine Ziele. `data-kw` posé par le JSX ; à droite dès 1280 px, dessous plus étroit (sous 1280, les sept tuiles n'ont plus la place). | ⑮ · M10 |
+| 6 | Aufgaben repliables au bureau (audit n° 8) | Faisable sans toucher aux données : même repli que F1 (état d'écran), sous l'en-tête du jour de la clé design. La 1re tâche est ouverte, les autres repliées : titre, aperçu, « Aufklappen » fantôme or. Un clic déplie. | ⑰ (et Schrift choisi dans la 2e tâche vaut partout) · M12 |
+| 7 | « Meine Daten » → 42501 | Clé datenschutz AUS : le lien « Datenschutz & meine Daten » est RETIRÉ (DatenschutzLink.jsx supprimé). Le seul texte Datenschutz que le client a sans appel serveur est celui que « Wer liest meinen Bericht? » ouvre déjà, en lecture. Le Art. 13 complet attend les Angaben de la GF (lecture serveur), donc il n'est pas montré. Un lien ne mène jamais à une erreur. | ⑧⑨ réécrits : clic → aucune requête, aucune refusée, aucun `.tb-fehler`, aucun « Meine Daten », rien d'écrit · M13 (MeineDaten remonté) |
+| 8 | Barre de période en double (Tag) | `data-tagkopf` posé sur `.tb-modul` par le JSX selon la vue (Tag, sa saisie, clé design, sans erreur de lecture). La barre reste montée (R1 : même charpente d'enfants) et revient si la lecture échoue. Plus de `:has()`. | ⑩ ⑱ · M14 |
+| 9 | Menu non repeint à la bascule | Accepté, noté dans les risques. | — |
+
+**Couche montée** (message de la coordinatrice, Cockpit rejeté) :
+- `--tbd-sektion` 64 px, `--tbd-grille-gap` 24, `--tbd-zeile` 56, `--tbd-zelle-x` 20 ; au téléphone 40 / 16 / 12.
+- `.tb-d3-raster` : 12 colonnes, gap 24, 1200 px au plus, centrée.
+- Base des tableaux en `:where` (un socle que chaque vue affine) :
+  - `table-layout:fixed`, 100 % ;
+  - même marge dans l'en-tête et les cellules ;
+  - `[data-zahl]`, `.tb-zahl` ou `.tb-num` : nombres à droite, tabulaires ;
+  - filets légers, sans aplat ;
+  - les grilles `role=grid` et la MonatsMatrix (son banc R2 mesure au pixel) en sont exclues.
+- Appliquée à Mein :
+  - bande et contenu sur les mêmes verticales ;
+  - 64 px entre les sections du travail ;
+  - contexte sur 4 des 12 colonnes au pas de 24 ;
+  - cartes d'une même rangée à hauteur égale.
+- Bancs : ⑯ et `design3-feuille`. Mutant M11.
+
+**Jugement d'art (captures 2e passe)** :
+- **Tag 1440** : l'en-tête respire. Status tient sur une ligne. La case Std. ne crie plus. La barre d'outils est une ligne calme. Les tâches 2 et 3 repliées rendent le jour lisible d'un coup d'œil. Bande, en-tête et colonne sont sur les mêmes verticales.
+- **Tag 1024** : même ordre. La barre d'outils tient sur une ligne (546 px) grâce au padding de carte à 24 sous 1280.
+- **Tag 390** : Status en 2 × 2 juste. Von, Bis et Std. sur une ligne.
+- **KW 1440** : la colonne de droite répond à la planche. Les tuiles du week-end sont plus étroites et muted. Le Vorrat se lit en lignes.
+- **KW 390** :
+  - défaut de la 1re passe trouvé et corrigé : le titre « KW 48 · … » se cassait chiffre par chiffre (`order:-1` le jetait dans la case de 44 px de la grille) ;
+  - le titre a repris sa case du milieu (banc-390 garde la grille à 4 colonnes).
+- Défauts restants :
+  - la paire Schrift/Größe sur sa propre ligne ;
+  - à 1440, deux lignes de texte dans certaines lignes du Vorrat (colonne de droite présente).
+
+**Captures** :
+- avant (1re passe, a5152e4062) : `passe1-mein-{tag-1440,tag-1024,tag-390,kw-1440,kw-390}` ;
+- après :
+  - `rendu-mein-{tag-1440,tag-1024,tag-390,kw-1440,kw-390}` ;
+  - `rendu-mein-tag-1440-zoom125`, `rendu-mein-monat-1440`, `rendu-mein-jahr-1440`, recapturées.
+- scrollWidth = clientWidth partout.
+
+**Empreintes** :
+- clé AUS : inchangées (`design3-aus-empreintes`, `design3-feuille` : 706 règles, même empreinte) ;
+- cartes « saisie an » de `kompakt-aus-empreintes` (clé design AN) : écrans « mein … » remesurés à dessein, Team inchangé.

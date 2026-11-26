@@ -1439,6 +1439,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 @media(max-width:1279.98px){
   .tb-modul[data-design] .tb-vorrat-fall{grid-template-columns:minmax(0,1fr)}
   .tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion{grid-column:1;grid-row:auto;flex-wrap:wrap;justify-content:flex-start;margin-top:var(--tbd-s2)}
+  .tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion>.tb-knopf{flex:0 0 auto}
 }
 /* Monat : des cases blanches arrondies, le numéro net, l'état en point coloré, les heures en petit ; la colonne KW discrète. */
 .tb-modul[data-design] .tb-monat table{border-collapse:separate;border-spacing:var(--tbd-s1)}
@@ -1473,7 +1474,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] button.tb-jahr-zelle.tb-heat-0{background:color-mix(in oklab,var(--tbd-line-weich) 50%,var(--tbd-bg));color:var(--tbd-muted);box-shadow:none}
 .tb-modul[data-design] button.tb-jahr-zelle[aria-current]{border:2px solid var(--tbd-or)}
 @media(max-width:640px){
-  .tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>strong{font-size:var(--tbd-t-xl)}
+  /* 2e passe : au téléphone la barre reste la grille de la maison (‹ titre › Heute, banc-390) ; le titre reprend SA case
+     du milieu (order:-1 le jetait dans la case de 44 px de ‹, où il se cassait chiffre par chiffre) */
+  .tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>strong{order:0;font-size:var(--tbd-t-lg);text-align:center;overflow-wrap:normal}
   .tb-modul[data-design] button.tb-kw-tag{min-height:7rem;padding:var(--tbd-s3)}
   .tb-modul[data-design] .tb-jahr-monat{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s3)}
   .tb-modul[data-design] button.tb-jahr-zelle{min-height:5.5rem;padding:var(--tbd-s3) var(--tbd-s4)}
