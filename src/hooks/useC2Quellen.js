@@ -1,14 +1,14 @@
 // ============================================================
 //  TB C2 · 26.11.2026 — LES SOURCES DES RÈGLES NEUVES, POUR LE MONDE DE LA FILE (menueWelt de la coque).
 //  Branché par UNE ligne de la coque (docs/tagesbericht/C2-APP-PATCH.md) : `...c2Menue` dans menueWeltBau.
-//  CHAQUE CLÉ ÉTEINTE = RIEN : aucune requête (enabled: false), aucune clé dans le monde ; toutes éteintes = LE MÊME
+//  CHAQUE CLÉ ÉTEINTE = RIEN : aucune requête montée (ni observer ni entrée de cache), aucune clé dans le monde ; toutes éteintes = LE MÊME
 //  objet gelé vide à chaque rendu → menueWelt identique à hier, au bit près (banc c2-quellen.test.jsx).
 //  Les requêtes réutilisent les clés de cache des modules (react-query : un seul appel réseau pour tous les lecteurs) ;
 //  la nouvelle est celle des Anforderungen (team_anforderungen_lesen), seulement sous sa clé.
 //  Pas encore lu → `undefined` (la règle se tait, nurWennGefragt) ; refusé/illisible → `null` (« nicht gemessen »).
 // ============================================================
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQueries } from "@tanstack/react-query";
 import { readFromKarte } from "../data/backendFlag.js";
 import { C2_SCHALTER } from "../lib/entscheidungen.js";
 import { anforderungQuellen, tauschOffenQuelle, lvAlarmQuelle, bestandNiedrigQuelle, fahrzeugBedarfQuelle, rechnungFehltQuelle } from "../lib/c2Quellen.js";
@@ -56,21 +56,29 @@ export function c2Abfragen(an = {}, drole = null) {
 }
 
 /** Trois états d'une requête : pas lue → undefined, refusée → null, lue → la donnée. */
-const stand = (q) => (q.isError ? null : q.isSuccess ? q.data : undefined);
+const stand = (q) => (!q ? undefined : q.isError ? null : q.isSuccess ? q.data : undefined);
 
 export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const an = c2An();
   const sig = Object.keys(an).sort().join(",");
   const profil = istProfil(drole);
   const ab = c2Abfragen(an, drole);
-  const anfQ = useQuery({ queryKey: ["c2", "anforderungen"], queryFn: () => anforderungenRepository.lesen(), enabled: ab.anforderungen, retry: false, staleTime: 60000 });
-  const tauschQ = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht(), enabled: ab.tausch });
+  // Réserve m3/tb-app2 (bus n1ik) : seules les requêtes ALLUMÉES sont montées (tableau filtré pour useQueries). Une clé
+  // AUS ne monte AUCUN observer : les clés de cache partagées avec les modules (material, fuhrpark, sonstige_antraege,
+  // LV) gardent leur cycle d'hier (la donnée inutilisée est effacée après gcTime).
   const lvDarf = ab.lv;
-  const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen, enabled: lvDarf });
-  const matQ = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: ab.material });
-  const fpQ = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht(), enabled: ab.fuhrpark });
+  const defs = [
+    ab.anforderungen && { name: "anf", queryKey: ["c2", "anforderungen"], queryFn: () => anforderungenRepository.lesen(), retry: false, staleTime: 60000 },
+    ab.tausch && { name: "tausch", queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht() },
+    lvDarf && { name: "lv", queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen },
+    ab.material && { name: "mat", queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() },
+    ab.fuhrpark && { name: "fp", queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() },
+  ].filter(Boolean);
+  const ergebnisse = useQueries({ queries: defs.map(({ name, ...q }) => q) });   // eslint-disable-line no-unused-vars
+  const q = {};
+  defs.forEach((d, i) => { q[d.name] = ergebnisse[i]; });
   const tag = sig ? berlinTag(new Date()) : "";
-  const anfD = stand(anfQ), tauschD = stand(tauschQ), lvD = stand(lvQ), matD = stand(matQ), fpD = stand(fpQ);
+  const anfD = stand(q.anf), tauschD = stand(q.tausch), lvD = stand(q.lv), matD = stand(q.mat), fpD = stand(q.fp);
   return useMemo(() => {
     if (!sig || !profil) return C2_LEER;
     const w = {};

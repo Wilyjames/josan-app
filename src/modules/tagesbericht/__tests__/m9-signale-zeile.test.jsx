@@ -5,7 +5,10 @@
 //   ② une ligne posée par la GF dont la fonction a disparu : l'avertissement rouge reste ;
 //   ③ clé design AUS (signale AN) : la ligne d'hier (« · Regel ohne Funktion … » rouge en ligne), aucune classe neuve ;
 //   ④ la feuille : l'avertissement sous le texte (ligne propre, 100 %), le code se coupe, tout sous .tb-modul[data-design].
-//  Mutants (rouges) : la note grise retirée (toujours rouge) → ① ; la garde design retirée → ③.
+//   ⑤ (lot Signale, bus n1ik) une PROPOSITION dont la tâche manque : note grise « Aufgabe nicht im Stamm — ohne feste
+//      Aufgabe » ; une ligne posée dont la tâche est archivée : rouge ; aufgabe null : « ohne feste Aufgabe », aucune note ;
+//      ⑤bis clé design AUS : le span rouge d'hier.
+//  Mutants (rouges) : la note grise retirée (toujours rouge) → ① ; la garde design retirée → ③ ; la note Aufgabe retirée → ⑤.
 //  Le monde : la démo de la maison (fonctions inventées), doubles des hooks de signale-ansicht.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -72,8 +75,9 @@ describe("M9 schrift2 · Signale : la note grise et l'avertissement sous le text
       expect(z.wahl.funktion_id).toBe("");
     }
     expect(h).not.toContain("Regel ohne Funktion");
-    // les autres avertissements : rouges, sur leur ligne (classe propre), sans le « · » collé d'hier
-    const andere = t.filter((z) => z.warnung && !(z.warnung === "funktion_fehlt" && !z.gesetzt));
+    // les autres avertissements (hors propositions grises, ⑤) : rouges, sur leur ligne (classe propre), sans le « · » collé d'hier
+    const grau = (z) => !z.gesetzt && (z.warnung === "funktion_fehlt" || z.warnung === "aufgabe_fehlt");
+    const andere = t.filter((z) => z.warnung && !grau(z));
     for (const z of andere) expect(zeile(h, z.typ), z.typ).toMatch(new RegExp(`<span class="tb-fehler tb-signal-warnung" data-warnung="${z.warnung}">[^·<]`));
   });
   it("② une ligne de la GF dont la fonction a disparu : l'avertissement rouge reste", () => {
@@ -87,6 +91,34 @@ describe("M9 schrift2 · Signale : la note grise et l'avertissement sous le text
     karte({ [M]: "an", [SG]: "an", [VR]: "an" });
     const h = stamm();
     expect(h).toContain('<span class="tb-fehler" data-warnung="funktion_fehlt"> · Regel ohne Funktion — die vorgeschlagene Funktion fehlt im Stamm</span>');
+    expect(h).not.toMatch(/tb-signal-(notiz|warnung)/);
+  });
+  // Lot Signale (bus n1ik) : une PROPOSITION dont la tâche manque au Stamm → note grise ; une ligne POSÉE dont la tâche
+  // est archivée → rouge ; aufgabe null dans la table → « ohne feste Aufgabe », aucune note.
+  it("⑤ proposition sans tâche au Stamm : note grise « Aufgabe nicht im Stamm — ohne feste Aufgabe » ; posée et archivée : rouge ; null : rien", () => {
+    karte({ [M]: "an", [SG]: "an", [DS]: "an", [VR]: "an" });
+    D.speicher = demoSpeicherErstellen({ heute: HEUTE });
+    const st = D.speicher.stammLesen();
+    const arch = { id: "t-banc-arch", funktion_id: "verwaltung", titel: "Alte Ablage", position: 99, gueltig_ab: "2026-01-01", gueltig_bis: null, archiviert: true };
+    S.stamm = { ...st, themen: [...(st.themen || []), arch], signale: [{ typ: "tausch_offen", funktion_id: "verwaltung", thema_id: arch.id, aktiv: true }] };
+    const h = renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="stamm" />);
+    const t = tabelle();
+    const auf = t.filter((z) => z.warnung === "aufgabe_fehlt" && !z.gesetzt);
+    expect(auf.map((z) => z.typ)).toContain("ma_nicht_planbar");
+    for (const z of auf) {
+      const li = zeile(h, z.typ);
+      expect(li, z.typ).toContain('<span class="tb-hinweis tb-signal-notiz" data-warnung="aufgabe_fehlt">Aufgabe nicht im Stamm — ohne feste Aufgabe</span>');
+      expect(li, z.typ).not.toContain("tb-fehler");
+    }
+    expect(zeile(h, "tausch_offen")).toContain('<span class="tb-fehler tb-signal-warnung" data-warnung="aufgabe_archiviert">');
+    const leer = zeile(h, "kontrolle_offen");
+    expect(leer).toContain("Vorschlag: verwaltung · ohne feste Aufgabe");
+    expect(leer).not.toMatch(/data-warnung=/);
+  });
+  it("⑤bis clé design AUS : la proposition sans tâche garde le span rouge d'hier", () => {
+    karte({ [M]: "an", [SG]: "an", [VR]: "an" });
+    const h = stamm();
+    expect(zeile(h, "ma_nicht_planbar")).toMatch(/<span class="tb-fehler" data-warnung="aufgabe_fehlt"> · /);
     expect(h).not.toMatch(/tb-signal-(notiz|warnung)/);
   });
   it("④ la feuille : sous le texte, ligne propre, le code se coupe, tout sous la clé", () => {

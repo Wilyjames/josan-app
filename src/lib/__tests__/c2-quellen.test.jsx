@@ -4,6 +4,7 @@
 //   ② clé AN : la source arrive (rechnung_fehlt, sans requête : la semaine ouverte) ; les autres clés restent muettes
 //   ③ le patch : trois lignes remplacées, chaque « avant » = la ligne vivante, chaque « après » n'ajoute que le texte nommé ;
 //      App.jsx n'est pas touché sur la branche (22520 lignes)
+//   ⑤ (réserve m3/tb-app2) seules les requêtes allumées sont montées : clé AUS → 0 requête, 0 observer dans le cache
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
@@ -96,6 +97,30 @@ describe("④ k97p R4 — tausch_offen AN : le magasin des Anträge (Vorschuss c
   });
   it("le hook passe par c2Abfragen pour activer la lecture des Anträge", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src", "hooks", "useC2Quellen.js"), "utf8");
-    expect(src).toMatch(/sonstigeAntraegeRepository\.uebersicht\(\), enabled: ab\.tausch \}/);
+    expect(src).toMatch(/ab\.tausch && \{ name: "tausch", queryKey: \["sonstige_antraege", "uebersicht"\], queryFn: \(\) => sonstigeAntraegeRepository\.uebersicht\(\) \}/);
+  });
+});
+
+// Réserve m3/tb-app2 (bus n1ik) : une clé AUS ne monte AUCUNE requête — ni observer ni entrée de cache sur les clés partagées
+// avec les modules (material, fuhrpark, sonstige_antraege, LV) ; seule la requête allumée est montée.
+describe("⑤ seules les requêtes allumées sont montées (useQueries, tableau filtré)", () => {
+  const KEYS = [["c2", "anforderungen"], ["sonstige_antraege", "uebersicht"], ["material", "inventar"], ["fuhrpark", "uebersicht"]];
+  const zahl = (qc) => qc.getQueryCache().getAll().reduce((n, q) => n + q.getObserversCount(), 0);
+  it("toutes clés AUS (décideur, droit projekte compris) : 0 requête dans le cache, 0 observer", () => {
+    F._readFromFuerBank({});
+    const { qc } = lauf({ drole: "chefin", week: WEEK, data: { stammdaten: { mitarbeiter: [] } } });
+    expect(qc.getQueryCache().getAll()).toEqual([]);
+    expect(zahl(qc)).toBe(0);
+    for (const k of KEYS) expect(qc.getQueryCache().find({ queryKey: k }), k.join("/")).toBeUndefined();
+  });
+  it("clés AN mais profil sans droit (tausch pour lohn) : 0 requête", () => {
+    F._readFromFuerBank({ [C2_SCHALTER.tausch_offen]: "an" });
+    expect(lauf({ drole: "lohn", week: WEEK }).qc.getQueryCache().getAll()).toEqual([]);
+  });
+  it("une clé AN (bestand_niedrig) : la seule requête material/inventar ; les autres clés de cache restent absentes", () => {
+    F._readFromFuerBank({ [C2_SCHALTER.bestand_niedrig]: "an" });
+    const { qc } = lauf({ drole: "chefin", week: WEEK });
+    expect(qc.getQueryCache().getAll().map((q) => q.queryKey)).toEqual([["material", "inventar"]]);
+    for (const k of KEYS.filter((k) => k[0] !== "material")) expect(qc.getQueryCache().find({ queryKey: k }), k.join("/")).toBeUndefined();
   });
 });

@@ -47,39 +47,52 @@ export const VORRAT_LOHN_WORTTEILE = Object.freeze([
   "abzug",           // r3 (R2) : Fuhrpark-Abzug (retenue sur la paie)
 ]);
 
-/** LA TABLE signal → fonction → tâche, VALIDÉE par le propriétaire (bus ayfw ; proposition T2 §4.3), LISTE FERMÉE.
- *  Jumelle de public.tagesbericht_vorrat_standard() (20261125210000) — même ordre, mêmes caractères (banc). Le serveur
- *  l'applique pour un typ que la GF n'a pas posé dans tagesbericht_signale (une ligne de la GF l'emporte, même éteinte) ;
- *  la fonction vaut si une fonction non archivée porte cet id, la tâche si une tâche non archivée de la fonction porte
- *  exactement ce titre. Aucune règle de paie (banc), aucun nom de personne, aucun uuid. Sous la clé seulement. */
+/** LA TABLE signal → fonction → tâche, VALIDÉE (bus ayfw ; T2 §4.3), puis RE-VALIDÉE sur les fonctions RÉELLES du Stamm
+ *  (M8, 26.11, travail/M8/signale/mapping-signale.json, 38 règles : les 27 de T2 §4.3 puis les 11 des fiches C2, même
+ *  ordre ; GO indépendant). LISTE FERMÉE. Jumelle de public.tagesbericht_vorrat_standard() (20261126250000) — même
+ *  ordre, mêmes caractères (banc). Le serveur l'applique pour un typ que la GF n'a pas posé dans tagesbericht_signale
+ *  (une ligne de la GF l'emporte, même éteinte) ; la fonction vaut si une fonction non archivée porte cet id, la tâche
+ *  si une tâche non archivée de la fonction porte exactement ce titre ; `aufgabe` null = sans tâche, VOULU (« Ohne feste
+ *  Aufgabe »). Aucune règle de paie (banc), aucun nom de personne, aucun uuid. Sous la clé seulement. */
 export const VORRAT_STANDARD = Object.freeze([
-  ["schicht_problem", "disposition", "Schichten mit Problem klären"],
-  ["schicht_unbestaetigt", "disposition", "Bestätigungen nachfassen"],
-  ["einweisung_fehlt", "disposition", "Einweisungen vor Einsatz sichern"],
-  ["fahrt_nach_planaenderung", "disposition", "Fahrgemeinschaften nach Planänderung"],
-  ["unterkunft_fehlt", "unterkunft", "Unterkünfte buchen"],
-  ["ln_fehlt", "ln", "LN der Woche einsammeln"],
-  ["ln_abgelehnt", "ln", "Abgelehnte LN nachfassen"],
-  ["ln_korrektur_angefordert", "ln", "Abgelehnte LN nachfassen"],
-  ["ln_scan_ohne_zuordnung", "ln", "LN-Postfach abarbeiten"],
-  ["ln_freigabe_ohne_empfaenger", "ln", "LN-Postfach abarbeiten"],
-  ["ln_unterschrift_fehlt", "ln", "LN-Postfach abarbeiten"],
-  ["ln_ruecklauf_zu_pruefen", "ln", "LN-Postfach abarbeiten"],
-  ["ln_zuordnung_abweichung", "ln", "LN-Postfach abarbeiten"],
-  ["kraftstoff_offen", "tank", "Kraftstoff-Anfragen entscheiden"],
-  ["beleg_fehlt", "tank", "Tankbelege nachfassen"],
-  ["ma_nicht_planbar", "verwaltung", "Sperren wegen Nachweisen lösen"],
-  ["pflicht_vor_einsatz", "verwaltung", "Sperren wegen Nachweisen lösen"],
-  ["nachweis_laeuft_ab", "verwaltung", "Ablaufende Nachweise erneuern"],
-  ["kontrolle_offen", "verwaltung", "Kontrollen vervollständigen"],
-  ["material_nicht_bereit", "material", "Material bereitstellen"],
-  ["material_rueckgabe_ueberfaellig", "material", "Rückgaben einfordern"],
-  ["fahrzeug_tuev_laeuft_ab", "fuhrpark", "TÜV-Termine vereinbaren"],
-  ["fuehrerschein_laeuft_ab", "fuhrpark", "Führerscheine prüfen"],
-  ["nk_wirksamkeit_offen", "qm", "Abweichungen bearbeiten"],
-  ["nk_frist_ueberschritten", "qm", "Abweichungen bearbeiten"],
-  ["nk_bewertung_offen", "qm", "Abweichungen bearbeiten"],
-  ["dokument_auffaelligkeit", "verwaltung", "Datencenter-Auffälligkeiten sichten"],
+  ["schicht_problem", "einsatzleitung", "Baustelle verfolgen"],
+  ["schicht_unbestaetigt", "einsatzleitung", "Wochenplan senden und Bestätigungen nachhalten"],
+  ["einweisung_fehlt", "einsatzleitung", null],
+  ["fahrt_nach_planaenderung", "einsatzleitung", "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen"],
+  ["unterkunft_fehlt", "rechnung_unterkunft", "Unterkünfte suchen und buchen"],
+  ["ln_fehlt", "ln_ausgang", "LN-Anforderungen senden und anmahnen"],
+  ["ln_abgelehnt", "ln_ausgang", "LN pflegen"],
+  ["ln_korrektur_angefordert", "ln_ausgang", "LN pflegen"],
+  ["ln_scan_ohne_zuordnung", "ln_ausgang", "LN pflegen"],
+  ["ln_freigabe_ohne_empfaenger", "ln_ausgang", "LN pflegen"],
+  ["ln_unterschrift_fehlt", "ln_ausgang", "LN pflegen"],
+  ["ln_ruecklauf_zu_pruefen", "ln_ausgang", "LN pflegen"],
+  ["ln_zuordnung_abweichung", "ln_ausgang", "LN pflegen"],
+  ["kraftstoff_offen", "tank_ln", "Tankanfragen bearbeiten und freigeben"],
+  ["beleg_fehlt", "tank_ln", "Fehlende Belege anmahnen und Belegverlust erfassen"],
+  ["ma_nicht_planbar", "verwaltung", "Ablauf von Nachweisen überwachen und Dokumente anfordern"],
+  ["pflicht_vor_einsatz", "verwaltung", "Ablauf von Nachweisen überwachen und Dokumente anfordern"],
+  ["nachweis_laeuft_ab", "verwaltung", "Ablauf von Nachweisen überwachen und Dokumente anfordern"],
+  ["kontrolle_offen", "verwaltung", null],
+  ["material_nicht_bereit", "material_logistik", "Nicht erhalten, Verlust und Defekt bearbeiten"],
+  ["material_rueckgabe_ueberfaellig", "material_logistik", "Ausgabe & Rücknahme Baustellen"],
+  ["fahrzeug_tuev_laeuft_ab", "lager_fuhrpark", "Fuhrpark — Anmeldung, TÜV, Wartung"],
+  ["fuehrerschein_laeuft_ab", "fuhrpark_uebergabe", "Führerscheine der Fahrer kontrollieren"],
+  ["nk_wirksamkeit_offen", "qm", "Nichtkonformitäten bewerten und Maßnahmen verfolgen"],
+  ["nk_frist_ueberschritten", "qm", "Nichtkonformitäten bewerten und Maßnahmen verfolgen"],
+  ["nk_bewertung_offen", "qm", "Nichtkonformitäten bewerten und Maßnahmen verfolgen"],
+  ["dokument_auffaelligkeit", "verwaltung", null],
+  ["anforderung_ueberfaellig_bestaetigung", "einsatzleitung", "Wochenplan senden und Bestätigungen nachhalten"],
+  ["anforderung_ueberfaellig_ln", "ln_ausgang", "LN-Anforderungen senden und anmahnen"],
+  ["anforderung_ueberfaellig_kraftstoff", "tank_ln", "Fehlende Belege anmahnen und Belegverlust erfassen"],
+  ["anforderung_ueberfaellig_verfuegbarkeit", "einsatzleitung", null],
+  ["anforderung_ueberfaellig_anschlaege", "einsatzleitung", null],
+  ["anforderung_ueberfaellig_checkliste", "sicherung", "Baustellencheck"],
+  ["tausch_offen", "einsatzleitung", "Abwesenheiten und Ersatz einplanen"],
+  ["lv_alarm", "rechnungswesen", "Nachträge erfassen, prüfen und beim Kunden einreichen"],
+  ["bestand_niedrig", "material_logistik", "Lagerbestand verfolgen"],
+  ["fahrzeug_bedarf", "fuhrpark_uebergabe", "Fahrzeugbedarf aus dem Wochenplan decken"],
+  ["rechnung_fehlt", "ln_ausgang", "Rechnung der Baustelle im Plan bestätigen (RE-Haken)"],
 ].map(([typ, funktion_id, aufgabe]) => Object.freeze({ typ, funktion_id, aufgabe })));
 
 /** Un code de règle de la paie ? (même règle que public.tagesbericht_vorrat_ist_lohn ; null / vide = oui) */

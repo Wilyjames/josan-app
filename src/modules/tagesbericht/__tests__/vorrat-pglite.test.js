@@ -39,6 +39,13 @@ const MIG = "20261125210000_tagesbericht_vorrat.sql";
 const G3 = "20261125230000_tagesbericht_lernen.sql";
 const MIG_PFAD = path.join(process.cwd(), "supabase", "migrations", MIG);
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261125210000_tagesbericht_vorrat_inverse.sql");
+// Lot Signale (bus n1ik) : 20261126250000 recrée tagesbericht_vorrat_standard() sur les fonctions réelles (38 lignes) ;
+// le monde l'exclut (ordre de pose) et ⑥bis la joue ; std210 = le littéral de 210000 ②bis, lu dans le fichier.
+const STD = "20261126250000_tagesbericht_vorrat_standard_reell.sql";
+const STD_PFAD = path.join(process.cwd(), "supabase", "migrations", STD);
+const STD_INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261126250000_tagesbericht_vorrat_standard_reell_inverse.sql");
+const std210 = () => JSON.parse(/function public\.tagesbericht_vorrat_standard\(\)[\s\S]*?select '(\[[\s\S]*?\])'::jsonb/
+  .exec(fs.readFileSync(MIG_PFAD, "utf8").replace(/--[^\n]*/g, ""))[1]);
 // le module, dans l'ordre de pose, joué après les droits de table de Supabase (comme en prod) ; puis D1, puis C
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
@@ -118,7 +125,7 @@ function koerperAus(datei, name) {
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [...DAVOR, D1, MIG, G3, "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125280000_tagesbericht_vorschlag.sql", "20261125300000_tagesbericht_zielgespraech.sql", "20261125320000_tagesbericht_uebergabe.sql", "20261125330000_tagesbericht_hinweis_angaben.sql", "20261125400000_tagesbericht_hinweis_textfassung_2.sql", "20261125350000_tagesbericht_auskunft_vorschlag.sql", "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql", "20261125380000_tagesbericht_auskunft_zielgespraech.sql", "20261125390000_tagesbericht_purge_fenster_offen.sql", "20261125410000_tagesbericht_purge_ablauf.sql", "20261125420000_tagesbericht_purge_ablauf_aufgaben.sql", "20261125430000_tagesbericht_purge_ablauf_verlauf.sql", "20261126100000_tagesbericht_kompakt.sql", "20261126110000_tagesbericht_vorrat_ruhe.sql", "20261126120000_tagesbericht_fristen.sql", "20261126200000_tagesbericht_konten_namen.sql", "20261126210000_tagesbericht_hinweis_textfassung3.sql", "20261126230000_tagesbericht_uebergabe_quittung.sql", "20261126240000_tagesbericht_hinweis_textfassung4.sql", "20261125270000_tagesbericht_ablauf.sql"] });   // B, E et A+3 : hors du monde   // G1 (260000, 340000) : hors du monde (intégration TB.2)   // F2 (280000) : hors du monde (intégration TB.2)   // E4 (300000) : hors du monde (intégration TB.2)   // D4 (320000) : hors du monde (intégration TB.2)   // A+2b (330000) : hors du monde (intégration TB.2)
+  db = await weltAufbauen({ ohne: [...DAVOR, D1, MIG, G3, "20261125220000_tagesbericht_dialog.sql", "20261125240000_tagesbericht_ziele.sql", "20261125310000_tagesbericht_dsgvo_etapes.sql", "20261125260000_tagesbericht_auftrag.sql", "20261125340000_tagesbericht_auftrag_auskunft.sql", "20261125280000_tagesbericht_vorschlag.sql", "20261125300000_tagesbericht_zielgespraech.sql", "20261125320000_tagesbericht_uebergabe.sql", "20261125330000_tagesbericht_hinweis_angaben.sql", "20261125400000_tagesbericht_hinweis_textfassung_2.sql", "20261125350000_tagesbericht_auskunft_vorschlag.sql", "20261125360000_tagesbericht_purge_zielgespraech.sql", "20261125370000_tagesbericht_purge_auftrag_empfang.sql", "20261125380000_tagesbericht_auskunft_zielgespraech.sql", "20261125390000_tagesbericht_purge_fenster_offen.sql", "20261125410000_tagesbericht_purge_ablauf.sql", "20261125420000_tagesbericht_purge_ablauf_aufgaben.sql", "20261125430000_tagesbericht_purge_ablauf_verlauf.sql", "20261126100000_tagesbericht_kompakt.sql", "20261126110000_tagesbericht_vorrat_ruhe.sql", "20261126120000_tagesbericht_fristen.sql", "20261126200000_tagesbericht_konten_namen.sql", "20261126210000_tagesbericht_hinweis_textfassung3.sql", "20261126230000_tagesbericht_uebergabe_quittung.sql", "20261126240000_tagesbericht_hinweis_textfassung4.sql", "20261126250000_tagesbericht_vorrat_standard_reell.sql", "20261125270000_tagesbericht_ablauf.sql"] });   // B, E et A+3 : hors du monde   // G1 (260000, 340000) : hors du monde (intégration TB.2)   // F2 (280000) : hors du monde (intégration TB.2)   // E4 (300000) : hors du monde (intégration TB.2)   // D4 (320000) : hors du monde (intégration TB.2)   // A+2b (330000) : hors du monde (intégration TB.2)
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
@@ -418,15 +425,56 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     for (const c of [...ALLE_REGELN, "au_fehlt", "aufgabe_x", "lohnx", "x_krank", "zeit_x", null]) {
       expect((await eins("select public.tagesbericht_vorrat_ist_lohn($1) b", [c])).b, String(c)).toBe(istLohnRegel(c));
     }
-    // la table validée : jumelle exacte, codes réels, aucune règle de paie (au serveur comme au client)
+    // la table de 210000 (ce monde n'a pas 20261126250000) : jumelle exacte du littéral du fichier, codes réels,
+    // aucune règle de paie. La table réelle (38 lignes, = VORRAT_STANDARD) est jugée en ⑥bis.
     const std = (await eins("select public.tagesbericht_vorrat_standard() r")).r;
-    expect(std).toEqual(VORRAT_STANDARD.map((x) => ({ ...x })));
+    expect(std).toEqual(std210());
     expect(std).toHaveLength(27);
     for (const x of std) {
       expect(ALLE_REGELN, x.typ).toContain(x.typ);
       expect((await eins("select public.tagesbericht_vorrat_ist_lohn($1) b", [x.typ])).b, x.typ).toBe(false);
     }
     expect(new Set(std.map((x) => x.typ)).size, "un typ, une fonction").toBe(27);
+  });
+
+  it("⑥bis 20261126250000 : serveur = VORRAT_STANDARD sur les 38 lignes ; garde P0001 ; même forme et mêmes droits ; rejouable ; inverse = 210000", async () => {
+    const lesen = async () => (await eins("select public.tagesbericht_vorrat_standard() r")).r;
+    const form = () => eins(`select has_function_privilege('anon', 'public.tagesbericht_vorrat_standard()', 'execute') anon,
+      has_function_privilege('authenticated', 'public.tagesbericht_vorrat_standard()', 'execute') auth,
+      has_function_privilege('service_role', 'public.tagesbericht_vorrat_standard()', 'execute') srv,
+      p.prosecdef def, p.proconfig cfg, p.provolatile vol, l.lanname lang
+      from pg_proc p join pg_language l on l.oid = p.prolang where p.oid = 'public.tagesbericht_vorrat_standard()'::regprocedure`);
+    const vorher = await form();
+    // ⓪ garde : sans la fonction d'origine, P0001 et rien posé (dans une transaction annulée)
+    await db.exec("begin; alter function public.tagesbericht_vorrat_standard() rename to tagesbericht_vorrat_standard_banc;");
+    expect(await meldung(db.exec(ohneSupabaseExtension(fs.readFileSync(STD_PFAD, "utf8"))))).toContain("doit être posée avant 20261126250000");
+    await db.exec("rollback;");
+    expect(await lesen()).toEqual(std210());
+    // ① posée, puis rejouée : la jumelle exacte du client, 38 lignes, aucune règle de paie
+    for (let k = 0; k < 2; k++) {
+      await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_PFAD, "utf8")));
+      const std = await lesen();
+      expect(std).toEqual(VORRAT_STANDARD.map((x) => ({ ...x })));
+      expect(std).toHaveLength(38);
+      expect(new Set(std.map((x) => x.typ)).size, "un typ, une fonction").toBe(38);
+      for (const x of std) expect((await eins("select public.tagesbericht_vorrat_ist_lohn($1) b", [x.typ])).b, x.typ).toBe(false);
+    }
+    // même forme et mêmes droits qu'en 210000 : sql, immutable, search_path '', service_role seul
+    expect(await form()).toEqual(vorher);
+    expect(vorher).toEqual({ anon: false, auth: false, srv: true, def: false, cfg: ['search_path=""'], vol: "i", lang: "sql" });
+    // seule la constante change : le reste du corps est celui de 210000
+    const ohneKonst = (k) => k.replace(/'\[[\s\S]*?\]'/, "'[]'");
+    expect(ohneKonst(koerperAus(STD_PFAD, "tagesbericht_vorrat_standard"))).toBe(ohneKonst(koerperAus(MIG_PFAD, "tagesbericht_vorrat_standard")));
+    // inverse : la constante de 210000, à l'octet ; rejouable ; on repose 250000 ensuite (ordre de pose)
+    expect(koerperAus(STD_INVERSE, "tagesbericht_vorrat_standard")).toBe(koerperAus(MIG_PFAD, "tagesbericht_vorrat_standard"));
+    for (let k = 0; k < 2; k++) {
+      await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_INVERSE, "utf8")));
+      expect(await lesen()).toEqual(std210());
+      expect(await form()).toEqual(vorher);
+    }
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_PFAD, "utf8")));
+    expect(await lesen()).toHaveLength(38);
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_INVERSE, "utf8")));
   });
 
   it("⑦ droits : RPC (authenticated, SECURITY DEFINER, search_path '') ; internes service_role seul ; table directe 42501", async () => {

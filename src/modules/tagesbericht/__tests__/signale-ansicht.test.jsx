@@ -55,6 +55,14 @@ const M = "tagesbericht:modul", SG = "tagesbericht:signale", V = "tagesbericht:v
 const UG = "tagesbericht:ungedeckt";   // R1 du k97p : la clé PROPRE de la tuile D1
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
 const NAMEN = /Anna|Ben Bauer|Carla|David|Eva Ernst|Arndt|Conrad|Dietz/;
+// Lot Signale (bus n1ik) : la table vise les fonctions RÉELLES (einsatzleitung, verwaltung…) ; la démo garde ses ids
+// d'hier (disposition, abrechnung, verwaltung). Pour juger les gestes et la tuile, la fonction « disposition » de la démo
+// prend l'id réel « einsatzleitung » (fonctions, tâches et Zuordnungen), le reste de la démo est inchangé.
+const ECHT = { disposition: "einsatzleitung" };
+const umb = (id) => ECHT[id] || id;
+const echt = (st) => ({ ...st, funktionen: (st.funktionen || []).map((f) => ({ ...f, id: umb(f.id) })),
+  themen: (st.themen || []).map((t) => ({ ...t, funktion_id: umb(t.funktion_id) })),
+  zuordnungen: (st.zuordnungen || []).map((z) => ({ ...z, funktion_id: umb(z.funktion_id) })) });
 
 const FAELLE = {
   "team cockpit": () => <TagesberichteTeam heute={HEUTE} start="cockpit" />,
@@ -157,24 +165,24 @@ describe("② AN Signale : le Stamm et la tuile", () => {
     return renderToStaticMarkup(<TagesberichteTeam heute={HEUTE} start="cockpit" vorratWelt={demoVorratWelt(HEUTE)} drole={DEMO_VORRAT_PROFIL} />); };
   it("Cockpit › « Wochenvorrat je Funktion » : les FAITS ouverts de la file de la GF par fonction (= faelleJeFunktion), aucun nom", () => {
     const st = demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
-    S.stamm = { ...st, signale: [] };   // AUCUNE règle posée par la GF : les faits se comptent quand même (table validée)
+    S.stamm = { ...echt(st), signale: [] };   // AUCUNE règle posée par la GF : les faits se comptent quand même (table validée)
     const teil = tuile(mitWelt());
     const soll = faelleJeFunktion({ stamm: S.stamm, file: entscheidungenFuer(DEMO_VORRAT_PROFIL, demoVorratWelt(HEUTE)), heute: HEUTE });
     expect(soll.gesamt).toBeGreaterThan(0);
     for (const f of soll.funktionen) expect(wert(teil, f.funktion_id), f.funktion_id).toBe(f.anzahl);
-    expect(wert(teil, "disposition")).toBeGreaterThan(0);   // Schicht-Probleme, Bestätigungen offen
+    expect(wert(teil, "einsatzleitung")).toBeGreaterThan(0);   // Schicht-Probleme, Bestätigungen offen
     expect(teil).toContain("Wochenvorrat je Funktion");
     expect(teil).not.toMatch(NAMEN);
     expect(teil).not.toMatch(/profil|[0-9a-f]{8}-[0-9a-f]{4}-/);
   });
   it("une règle ÉTEINTE par la GF retire ses faits ; une règle posée sans fait ne compte rien", () => {
     const st = demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
-    S.stamm = { ...st, signale: [] };
-    const vor = wert(tuile(mitWelt()), "disposition");
-    S.stamm = { ...st, signale: [{ typ: "schicht_problem", funktion_id: "disposition", thema_id: null, aktiv: false },
+    S.stamm = { ...echt(st), signale: [] };
+    const vor = wert(tuile(mitWelt()), "einsatzleitung");
+    S.stamm = { ...echt(st), signale: [{ typ: "schicht_problem", funktion_id: "einsatzleitung", thema_id: null, aktiv: false },
       { typ: "tausch_offen", funktion_id: "verwaltung", thema_id: null, aktiv: true }] };
     const teil = tuile(mitWelt());
-    expect(wert(teil, "disposition")).toBeLessThan(vor);
+    expect(wert(teil, "einsatzleitung")).toBeLessThan(vor);
     const ohne = faelleJeFunktion({ stamm: S.stamm, file: entscheidungenFuer(DEMO_VORRAT_PROFIL, demoVorratWelt(HEUTE)), heute: HEUTE });
     expect(wert(teil, "verwaltung")).toBe(ohne.funktionen.find((f) => f.funktion_id === "verwaltung").anzahl);
   });
@@ -202,7 +210,7 @@ describe("③ gestes (miniHooks) : rien sans clic, une op par clic", async () =>
   beforeEach(() => {
     zuruecksetzen();
     schalter.schalterLeserSetzen(() => ({ [M]: "an", [SG]: "an", "tagesbericht:vorrat": "an" }));
-    S.stamm = demo.demoSpeicherErstellen({ heute: HEUTE }).stammLesen();
+    S.stamm = echt(demo.demoSpeicherErstellen({ heute: HEUTE }).stammLesen());
   });
   afterEach(() => schalter.schalterLeserSetzen(null));
 
@@ -213,7 +221,7 @@ describe("③ gestes (miniHooks) : rien sans clic, une op par clic", async () =>
     expect(S.schreiben).not.toHaveBeenCalled();
     await knopf(b, "schicht_problem").props.onClick();
     expect(S.schreiben).toHaveBeenCalledTimes(1);
-    expect(S.schreiben).toHaveBeenCalledWith([{ art: "signal", typ: "schicht_problem", funktion_id: "disposition", thema_id: null, aktiv: true }]);
+    expect(S.schreiben).toHaveBeenCalledWith([{ art: "signal", typ: "schicht_problem", funktion_id: "einsatzleitung", thema_id: null, aktiv: true }]);
     b = await mini(e, R);
     expect(text(b)).toContain("Gespeichert.");
   });
@@ -233,7 +241,7 @@ describe("③ gestes (miniHooks) : rien sans clic, une op par clic", async () =>
     expect(S.schreiben).toHaveBeenCalledTimes(1);
     const ops = S.schreiben.mock.calls[0][0];
     expect(ops.length).toBeGreaterThan(0);
-    expect(new Set(ops.map((o) => o.funktion_id))).toEqual(new Set(["disposition", "verwaltung"]));
+    expect(new Set(ops.map((o) => o.funktion_id))).toEqual(new Set(["einsatzleitung", "verwaltung"]));
     expect(ops.every((o) => o.art === "signal" && Object.keys(o).sort().join() === "aktiv,art,funktion_id,thema_id,typ")).toBe(true);
   });
   it("un refus du serveur s'affiche tel quel (clé vorrat AUS : « Signale kommen erst mit Stufe C »)", async () => {

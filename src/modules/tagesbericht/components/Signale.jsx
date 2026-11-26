@@ -39,12 +39,18 @@ const designAnSicher = () => { try { return tagesberichtDesignAn() === true; } c
 
 /** M9 schrift2 · Signale (clé design) : l'avertissement d'une ligne, SOUS le texte, à la ligne, sans chevauchement
  *  (hier : la boîte .tb-fehler posée en ligne débordait sur le libellé et la proposition). Une PROPOSITION dont la
- *  fonction manque au Stamm n'est pas une erreur : une note grise « Vorschlag nicht im Stamm » (le choix reste
- *  « — Funktion wählen — »). Une ligne de la GF dont la fonction a disparu garde l'avertissement rouge. */
+ *  fonction ou la tâche manque au Stamm n'est pas une erreur : une note grise (« Vorschlag nicht im Stamm », le choix
+ *  reste « — Funktion wählen — » ; ou « Aufgabe nicht im Stamm »). Une ligne de la GF dont la fonction ou la tâche a
+ *  disparu garde l'avertissement rouge. */
 function SignalWarnung({ z }) {
   if (!z.warnung) return null;
   if (z.warnung === "funktion_fehlt" && !z.gesetzt) {
     return <span className="tb-hinweis tb-signal-notiz" data-warnung="vorschlag_nicht_im_stamm">{tt("Vorschlag nicht im Stamm")}</span>;
+  }
+  // M8 (26.11) : une PROPOSITION dont la tâche manque n'est pas une erreur non plus : note grise ; le rouge reste pour une
+  // ligne POSÉE dont la tâche a disparu (aufgabe_archiviert).
+  if (z.warnung === "aufgabe_fehlt" && !z.gesetzt) {
+    return <span className="tb-hinweis tb-signal-notiz" data-warnung="aufgabe_fehlt">{tt("Aufgabe nicht im Stamm — ohne feste Aufgabe")}</span>;
   }
   return <span className="tb-fehler tb-signal-warnung" data-warnung={z.warnung}>{tt(WARNUNG[z.warnung])}</span>;
 }
@@ -56,7 +62,7 @@ function SignalZeile({ z, stamm, heute, wahl, onWahl, onSenden, laeuft }) {
   const aufgaben = wahl.funktion_id ? signalAufgaben(stamm, wahl.funktion_id, heute) : [];
   const op = signalOp({ typ: z.typ, ...wahl });
   const geaendert = signalGeaendert(z, wahl);
-  const vorschlag = z.vorschlag ? `${tt("Vorschlag")}: ${z.vorschlag.funktion_id} · ${z.vorschlag.aufgabe}` : tt("von der GF gesetzt");
+  const vorschlag = z.vorschlag ? `${tt("Vorschlag")}: ${z.vorschlag.funktion_id} · ${z.vorschlag.aufgabe == null ? tt("ohne feste Aufgabe") : z.vorschlag.aufgabe}` : tt("von der GF gesetzt");
   return (
     <li className="tb-stamm-zeile" data-signal={z.typ} data-stand={z.gesetzt ? "gesetzt" : "vorschlag"}>
       <span><code>{z.typ}</code> <span className="tb-hinweis">{vorschlag}</span>
