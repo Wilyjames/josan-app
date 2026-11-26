@@ -1962,6 +1962,26 @@
    "fiche": "docs/schalter/tagesbericht-fristen.md",
    "migration": "20261126120000_tagesbericht_fristen.sql",
    "bemerkung": "26.11 (Tagesbericht D5 · Fristen, concept v7 §4 D, axe T3 §2.4, runbook D5 ; EXIGE D1 20261125200000, 20261124230000, 20261125380000 et 20261125430000) : clé PROPRE, effective seulement avec tagesbericht:modul, lue par tagesbericht_fristen_lesen, tagesbericht_frist_erledigen, tagesbericht_frist_regeln, tagesbericht_frist_schreiben, tagesbericht_fristen_woche (tagesbericht_fristen_konto) ; client : schalter.js tagesberichtFristenAn (carte de la tâche dans TagEditor, Stamm › Aufgaben, « Fristen der Woche » du Cockpit). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, écrans d hier aux mêmes octets ; l Auskunft d une personne sans exécution est celle de 380000. Aucun droit neuf. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après la relecture M8.ersatz-m3 et le banc visuel TB.2. Retour : valeur \"aus\" par UPDATE ; règles et exécutions restent (archivées, jamais supprimées hors purge Q5)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:uebergabe_quittung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-uebergabe_quittung.md",
+   "migration": "20261126230000_tagesbericht_uebergabe_quittung.sql",
+   "bemerkung": "26.11 (Tagesbericht Konzept-Rest B, D4 « Gelesen und übernommen », concept v7 §4 D, axe T3 §2.3 ; EXIGE D4 20261125320000 et D5 20261126120000) : clé PROPRE, effective seulement avec tagesbericht:modul, tagesbericht:vertretung et tagesbericht:uebergabe, lue par tagesbericht_uebergabe_quittieren et tagesbericht_uebergabe_quittungen_lesen (tagesbericht_uebergabe_quittung_konto) ; client : schalter.js tagesberichtUebergabeQuittungAn (UebergabeNotiz, Team › Vertretung). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, écrans d hier aux mêmes octets ; l Auskunft d une personne sans accusé est celle de 120000. Aucun droit neuf. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après tagesbericht:uebergabe \"an\", la relecture k97p de M8.ersatz-m3 et le banc visuel TB.2. Retour : valeur \"aus\" par UPDATE ; les accusés restent (immuables, jamais supprimés hors purge Q5)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:rueckgabe",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-rueckgabe.md",
+   "migration": "20261126230000_tagesbericht_uebergabe_quittung.sql",
+   "bemerkung": "26.11 (Tagesbericht Konzept-Rest B, D4 Rückgabe-Notiz, concept v7 §4 D, axe T3 §2.3 ; la décision de design n° 7 l avait reportée, la propriétaire demande tout le concept ; EXIGE D4 20261125320000 et D5 20261126120000) : clé PROPRE, séparée de tagesbericht:uebergabe_quittung, effective seulement avec tagesbericht:modul et tagesbericht:vertretung, lue par tagesbericht_rueckgabe_lesen et tagesbericht_rueckgabe_schreiben (tagesbericht_rueckgabe_konto) ; client : schalter.js tagesberichtRueckgabeAn (UebergabeNotiz sous Mein Tagesbericht, même sans tagesbericht:uebergabe). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, Mein Tagesbericht d hier aux mêmes octets ; l Auskunft d une personne sans Rückgabe est celle de 120000. Aucun droit neuf. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après tagesbericht:vertretung \"an\", la relecture k97p de M8.ersatz-m3 et le banc visuel TB.2. Retour : valeur \"aus\" par UPDATE ; les Rückgabe-Notizen restent (archivées, jamais supprimées hors purge Q5)."
   }
  ]
 }

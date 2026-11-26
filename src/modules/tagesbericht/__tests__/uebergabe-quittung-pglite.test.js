@@ -340,7 +340,9 @@ describe("⑤ Auskunft (Art. 15)", () => {
     expect(c.rueckgaben.map((x) => [x.text, x.archiviert])).toEqual([["Alles erledigt. Bank hat angerufen.", true], [null, true], ["Dritte Notiz", false]]);
     expect(Object.keys(c.rueckgaben[0]).sort()).toEqual(["archiviert", "erstellt_am", "funktion", "funktion_id", "geaendert_am", "id", "korrekturen", "text", "version"]);
     expect(JSON.stringify(c.rueckgaben) + JSON.stringify(c.uebergabe_quittungen)).not.toMatch(new RegExp(`${K.bea.sub}|${FENSTER}|2026-11-27`));
-    const { uebergabe_quittungen: _q, rueckgaben: _r, ...rest } = c;
+    const rest = { ...c };
+    delete rest.uebergabe_quittungen;
+    delete rest.rueckgaben;
     expect(rest).toEqual(auskunftVor.carl);
   });
 });
