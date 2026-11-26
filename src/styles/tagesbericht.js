@@ -494,6 +494,19 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
    la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
 .tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
+/* — lot 7 · n° 18 : la palette Atelier (STYLE.md) — le bouton principal en or (clair → plein) (texte d'encre --akzent-tinte,
+   jamais de l'or sur du pâle), rayon 13 ; le secondaire bordé 1,5 px, rayon 13 ; les cartes à 20 (Vertretung : §20,
+   Übergabe : §28), les cartes internes à 14. AUS : les boutons en pastille et les cartes d'hier. — */
+.tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim){border-radius:13px}
+.tb-modul[data-design] .tb-knopf{border-width:1.5px}
+/* le « dégradé » de la charte sans linear-gradient (la garde ② de styles.test l'interdit dans la feuille du module) :
+   un aplat d'or éclairci, et l'or plein qui monte du bas par une ombre interne — le même passage clair → or */
+.tb-modul[data-design] .tb-knopf-prim{border-color:transparent;background:color-mix(in oklab,var(--akzent) 70%,var(--flaeche));color:var(--akzent-tinte);font-weight:800;box-shadow:inset 0 -1.6em 1.4em -0.6em var(--akzent),inset 0 1px 0 color-mix(in srgb,var(--flaeche) 35%,transparent),0 6px 18px color-mix(in srgb,var(--akzent) 35%,transparent)}
+[data-theme=dark] .tb-modul[data-design] .tb-knopf-prim{background:color-mix(in oklab,var(--akzent) 78%,var(--tinte))}
+.tb-modul[data-design] .tb-knopf-prim:hover{border-color:transparent;background:var(--akzent)}
+.tb-modul[data-design] .tb-funktion{border-radius:var(--r-l)}
+.tb-modul[data-design] .tb-thema{border-radius:var(--r-m)}
+
 /* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») ; le n° 7 (« Übergabe-Notizen ») vit en §28 — */
 .tb-modul[data-design] .tb-stamm-rang{flex:0 1 11rem;min-width:8rem}
 .tb-modul[data-design] .tb-stamm-geteilt{flex:0 0 auto}
@@ -553,6 +566,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Numéro neuf (18 et 19 sont pris par
    A+2 et F1), posée après 15 et AVANT 18, 19 et 17, qui reste la dernière (bancs ⑦, ⑧, ⑨, ⑩). — */
 .tb-vertr,.tb-vertr-plan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-modul[data-design] :is(.tb-vertr,.tb-vertr-plan){border-radius:var(--r-l)}   /* lot 7 · n° 18 : la carte à 20 */
 .tb-vertr-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--tinte)}
 .tb-vertr-untertitel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 .tb-vertr-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -861,6 +875,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-uebergabe{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;margin-top:var(--sp-4);padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 /* lot 7 · n° 7 (clé tagesbericht:design) : Team › Vertretung, « Übergabe-Notizen » — la même carte, sous le plan */
 .tb-modul[data-design] .tb-uebergabe-leitung{margin-top:var(--sp-4)}
+.tb-modul[data-design] .tb-uebergabe{border-radius:var(--r-l)}   /* lot 7 · n° 18 : la carte à 20 */
 .tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-uebergabe-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}

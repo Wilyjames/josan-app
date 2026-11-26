@@ -231,3 +231,19 @@ describe("n° 1 : au bureau, 72 caractères et les raccourcis visibles (la semai
     expect(mein("tag")).not.toContain("tagesbericht.tasten");
   });
 });
+
+describe("n° 18 : la palette Atelier — bouton principal, rayons (feuille, sous .tb-modul[data-design])", () => {
+  it("dégradé d'or, texte d'encre (--akzent-tinte), rayon 13 ; cartes 20 ; la règle d'hier reste pour AUS", async () => {
+    const { TAGESBERICHT_CSS: css } = await import("../../../styles/tagesbericht.js");
+    const regel = (sel) => { const i = css.indexOf(sel + "{"); return i < 0 ? "" : css.slice(i, css.indexOf("}", i)); };
+    const prim = regel(".tb-modul[data-design] .tb-knopf-prim");
+    expect(prim).toContain("inset 0 -1.6em 1.4em -0.6em var(--akzent)");   // le passage clair → or (sans linear-gradient : garde ② de styles.test)
+    expect(prim).toContain("color:var(--akzent-tinte)");
+    expect(prim).toContain("font-weight:800");
+    expect(regel(".tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim)")).toContain("border-radius:13px");
+    for (const sel of [".tb-modul[data-design] .tb-funktion", ".tb-modul[data-design] :is(.tb-vertr,.tb-vertr-plan)", ".tb-modul[data-design] .tb-uebergabe"]) expect(regel(sel), sel).toContain("border-radius:var(--r-l)");
+    // l'or n'est jamais une couleur de TEXTE dans la feuille du module (le texte or passe par --akzent-tx = #6F5926)
+    expect(css).not.toMatch(/[;{]color:var\(--akzent\)[;}](?![^{]*progress)/);
+    expect(css).toContain(".tb-knopf-prim{border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font-weight:650;box-shadow:var(--sh-1)}");
+  });
+});
