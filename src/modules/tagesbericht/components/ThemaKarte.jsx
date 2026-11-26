@@ -134,6 +134,21 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
     );
   }
 
+  // Design TB.2 · ETAT (a), Lesen (clé tagesbericht:design) : en lecture, une Aufgabe dont les trois champs sont vides
+  //  (et rien de noirci, aucun fil sous elle) se replie en une ligne « {nr} · {titre} · „noch leer“ » — rien à déplier,
+  //  aucun libellé vide. AUS : les trois champs d'hier, chacun « — ».
+  if (design && nurLesen && zusatz == null && FELDER.every((f) => istLeer(werte[f.key] == null ? "" : String(werte[f.key])))
+    && !(geschwaerzt && FELDER.some((f) => geschwaerzt[f.key]))) {
+    return (
+      <article className="tb-thema tb-thema--zu" aria-labelledby={titelId} data-leer="ja">
+        <header className="tb-thema-kopf">
+          <span className="tb-thema-nr" aria-hidden="true">{nr}</span>
+          <h4 id={titelId}>{thema && thema.titel}<span className="tb-thema-vorschau">{" · "}{"„" + tt("noch leer") + "“"}</span></h4>
+        </header>
+      </article>
+    );
+  }
+
   return (
     <article className="tb-thema" aria-labelledby={titelId} {...fokus}>
       <header className="tb-thema-kopf">

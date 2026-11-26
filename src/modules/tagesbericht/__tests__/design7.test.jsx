@@ -139,3 +139,32 @@ describe("n° 17 : la Vertretung est bleue (feuille, sous .tb-modul[data-design]
     expect(css).toContain(".tb-funktion--vertretung{border-style:dashed;border-inline-start-style:solid;background:color-mix(in oklab,var(--st-info) 4%,var(--flaeche))}");
   });
 });
+
+describe("ETAT (a), Lesen : une Aufgabe vide se replie en lecture", () => {
+  const T = { id: "t9", titel: "Post" };
+  const lesen = (eintrag, extra = {}) => renderToStaticMarkup(<ThemaKarte thema={T} nr={2} idPraefix="x" nurLesen eintrag={eintrag} {...extra} />);
+  it("clé AN : vide → une ligne « Post · „noch leer“ », aucun des trois libellés ; non vide → les trois champs", () => {
+    karte(AN);
+    for (const leer of [null, { erledigt: "", geplant: null, zielbezug: "  " }]) {
+      const h = lesen(leer);
+      expect(h).toContain('data-leer="ja"');
+      expect(h).toContain("tb-thema--zu");
+      expect(h).toContain("Post");
+      expect(h).toContain("noch leer");
+      expect(h).not.toContain("tb-feld-label");
+    }
+    const voll = lesen({ erledigt: "Belege geprüft", geplant: null, zielbezug: null });
+    expect(voll).not.toContain('data-leer="ja"');
+    expect(voll.split("tb-feld-label").length - 1).toBe(3);
+    // noirci : jamais replié (la marque « — geschwärzt — » reste lisible)
+    expect(lesen(null, { geschwaerzt: { erledigt: true } })).toContain("geschwärzt");
+    // en saisie : jamais replié (les champs restent)
+    expect(renderToStaticMarkup(<ThemaKarte thema={T} nr={2} idPraefix="x" eintrag={null} />)).not.toContain('data-leer="ja"');
+  });
+  it.each(Object.keys(AUS))("clé AUS (%s) : les trois champs d'hier", (n) => {
+    karte(AUS[n]);
+    const h = lesen(null);
+    expect(h).not.toContain('data-leer="ja"');
+    expect(h.split("tb-feld-label").length - 1).toBe(3);
+  });
+});
