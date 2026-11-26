@@ -1008,6 +1008,24 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
     const knopf = R.rechnen(PILE("hell", el("div", "tb-tag"), el("div", "tb-schnell-leiste")), { breite: 390 });
     expect(knopf.get("position").wert).toBe("sticky");
   });
+  it("R3 k1jh : la fiche de la clé décrit la barre SERVIE (40001 = « Neu laden » seul, « Noch nichts gespeichert », .mobbar, Josan, :has() + repli) et le banc à 480 px", () => {
+    const fiche = lire("docs/schalter/tagesbericht-schnell.md");
+    const leiste = fiche.slice(fiche.indexOf("- **Untere Leiste**"), fiche.indexOf("- **40001 in zwei Spalten**"));
+    expect(leiste.length).toBeGreaterThan(0);
+    expect(leiste).not.toMatch(/40001: Hinweis und „Neu laden“ in der Leiste\./);          // la phrase d'avant FIX9
+    expect(leiste).toMatch(/„Neu laden“ als einzigem Knopf/);
+    expect(leiste).toMatch(/„Tag fertig“ und „Nächster offener Tag“ werden \*\*nicht\*\* gezeigt/);
+    expect(leiste).toMatch(/Noch nichts gespeichert/);
+    // les sélecteurs et les seuils cités sont ceux de la feuille
+    for (const s of [".tb-tag:has(:is(textarea,input):focus)", ".tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within)", "@supports not selector(:has(a))",
+      "calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))", "calc(56px + var(--sp-4) + var(--sp-2))"]) {
+      expect(leiste, "fiche : " + s).toContain(s);
+      expect(TAGESBERICHT_CSS, "feuille : " + s).toContain(s);
+    }
+    expect(leiste).toMatch(/≤ 620 px/);
+    expect(leiste).toMatch(/Ab 621 px/);
+    expect(fiche).toMatch(/360 \/ 390 \/ 480 \/ 1500 px, hell und dunkel/);
+  });
   it("FIX9 · B1 : au téléphone (≤ 620 px, la barre mobile fixe de la coque), la barre colle AU-DESSUS de .mobbar ; au bureau, elle laisse la place du rond Josan", () => {
     expect(wert(".tb-schnell-leiste", "bottom", "(max-width:620.98px)")).toBe("calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))");
     expect(wert(".tb-schnell-leiste", "bottom")).toBe("0");                       // sans barre mobile : le bord de l'écran
