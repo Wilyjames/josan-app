@@ -54,6 +54,17 @@ import HinweisAngaben from "./HinweisAngaben.jsx";
 // DESIGN TB.2 (décision n° 4) : sous tagesbericht:design SEULEMENT, l'ordre des onglets et le nom « Lernen ».
 import { tagesberichtDesignAn, tagesberichtUebergabeAn } from "../schalter.js";
 import { UebergabeLeitung } from "./UebergabeNotiz.jsx";
+// DESIGN TB.2 n° 12 (M9) : « Nur lesen » par onglet pour l'Administration — la règle du serveur (darf_schliessen).
+import { AdminLeseQuelle, NurLesenMarke, NUR_LESEN_REITER } from "./NurLesen.jsx";
+/** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
+ *  rendu) ; sinon la liste REÇUE, le même objet. */
+const MIT_NUR_LESEN = new WeakMap();
+function mitNurLesen(liste, an) {
+  if (!an) return liste;
+  if (!MIT_NUR_LESEN.has(liste)) MIT_NUR_LESEN.set(liste, Object.freeze(liste.map((x) => (NUR_LESEN_REITER.includes(x.id)
+    ? Object.freeze({ ...x, unter: ["Nur lesen", x.unter].filter(Boolean).join(" · ") }) : x))));
+  return MIT_NUR_LESEN.get(liste);
+}
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -236,6 +247,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const [anker, setAnker] = useState(heute);
   const [leser, setLeser] = useState({ profil: null, datum: null, ansicht: null });
   const [konten, setKonten] = useState(null);
+  const [adminLiest, setAdminLiest] = useState(false);   // n° 12 : vrai seulement si le serveur le dit (AdminLeseQuelle)
+  const nurLesenDa = designAn() && dialogAn() && adminLiest;
+  const nurLesenHier = (key) => nurLesenDa && NUR_LESEN_REITER.includes(key);
 
   useEffect(() => {
     let lebt = true;
@@ -266,7 +280,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
-  useModulBandMelden(TB_TEAM_VIEW, { bereiche, aktiv: reiter, onWahl: waehlen,
+  useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitNurLesen(bereiche, nurLesenDa), aktiv: reiter, onWahl: waehlen,
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: designAn() ? TEAM_SATZ : LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
@@ -287,7 +301,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           {reiterListe.map((r) => (
             <button key={r.key} type="button" role="tab" aria-selected={reiter === r.key} data-reiter={r.key}
               className={reiter === r.key ? "tb-reiter tb-reiter-aktiv" : "tb-reiter"} onClick={() => waehlen(r.key)}>
-              {tt(r.label)}
+              {tt(r.label)}{nurLesenHier(r.key) ? <> <NurLesenMarke /></> : null}
             </button>
           ))}
         </div>
@@ -309,17 +323,23 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       )}
 
       <div role="tabpanel" data-panel={reiter}>
-        {reiter === "cockpit" && dialogAn() && <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />}
+        {reiter === "cockpit" && dialogAn() && (nurLesenHier("cockpit")
+          ? <><p className="tb-nur-lesen-zeile"><NurLesenMarke /></p><OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} /></>
+          : <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />)}
         {reiter === "cockpit" && (
           <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
         )}
         {reiter === "kalender" && (
           <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen} />
         )}
-        {reiter === "lesen" && (
+        {reiter === "lesen" && (nurLesenHier("lesen") ? <>
+          <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p>
           <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
-        )}
+        </> : (
+          <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+            datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
+        ))}
         {reiter === "stamm" && <StammEditor konten={stammKonten} />}
         {reiter === "stamm" && <HinweisAngaben heute={heute} />}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
@@ -337,7 +357,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       </div>
       {/* Design lot 7 (n° 2) : le Leitsatz EN BAS, une fois, AUSSI sous la bande (elle porte la phrase du Ressort) ;
           une personne ouverte dans Lesen apporte le sien (MeinTagesbericht, designLesen) */}
-      {designAn() && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
+      {/* n° 12 (M9) : la source du repère « Nur lesen » vit dans la MÊME case (clé design seulement ; elle ne rend rien) */}
+      {designAn() && dialogAn() ? <><AdminLeseQuelle onStand={setAdminLiest} />{!liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}</>
+        : designAn() && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
     </div>
   );
 }

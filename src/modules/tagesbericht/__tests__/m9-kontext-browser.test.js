@@ -11,6 +11,9 @@
 //          letzten Bericht » ne se lit qu'UNE fois ; rien de tout cela dans le jour ; un geste « Erledigt » écrit au jour ;
 //        ② 390 px : le bloc juste AVANT le jour, débord 0 ;
 //        ③ clé design AUS (vorschlag seule) : le panneau d'hier dans le jour, avec sa propre section « Seit … ».
+//   n° 12 ① design + dialog, l'Administration (le serveur rend darf_schliessen false) : « Nur lesen » à côté des titres
+//          Cockpit et Lesen, et en tête de leur panneau ; jamais sur Kalender ni Stamm ; contraste ≥ 4,5 clair et sombre ;
+//        ② la GF (darf_schliessen true) : jamais ; ③ clé design AUS, ou sans dialog : jamais.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -33,11 +36,11 @@ beforeAll(async () => {
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
 /** La scène à `breite` px, clés `k` ; `messen` s'évalue dans la page une fois le jour rendu. */
-async function szene(k, breite, messen, { warten = "section.tb-tag", vorher = null } = {}) {
+async function szene(k, breite, messen, { warten = "section.tb-tag", vorher = null, extra = "" } = {}) {
   const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
   await page.clock.setFixedTime(ABEND);
-  await page.goto(basis + SEITE + "?k=" + k.join(","));
+  await page.goto(basis + SEITE + "?k=" + k.join(",") + extra);
   await page.waitForSelector(warten, { timeout: 90000 });
   await page.waitForTimeout(300);   // le second rendu (les cases de contexte posées par ref)
   if (vorher) { await vorher(page); await page.waitForTimeout(600); }
@@ -141,5 +144,48 @@ describe("M9 · Design n° 16 — un seul bloc « Seit deinem letzten Bericht »
     expect(m.fachDa).toBe(false);
     expect(m.imTag).toEqual({ geplant: false, cockpit: true });
     expect(m.seitTitel).toBe(1);
+  }, 180000);
+});
+
+const nurLesenMessen = () => {
+  const lum = (c) => {
+    const [r, g, b] = (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const marken = [...document.querySelectorAll(".tb-nur-lesen")];
+  return {
+    reiter: [...document.querySelectorAll("[data-reiter]")].filter((b) => b.querySelector(".tb-nur-lesen")).map((b) => b.dataset.reiter),
+    zeile: !!document.querySelector("[role=tabpanel] > .tb-nur-lesen-zeile .tb-nur-lesen"),
+    n: marken.length,
+    kontrast: marken.map((m) => { const s = getComputedStyle(m); const a = lum(s.color), b = lum(s.backgroundColor); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }),
+    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+};
+
+describe("M9 · Design n° 12 — « Nur lesen » par onglet pour l'Administration", () => {
+  for (const dark of ["", "&dark=1"]) {
+    it("① Administration" + (dark ? " (sombre)" : "") + " : Cockpit et Lesen portent « Nur lesen », Kalender et Stamm non ; contraste ≥ 4,5", async () => {
+      const m = await szene(["design", "dialog"], 1500, nurLesenMessen, { warten: "[data-reiter=cockpit] .tb-nur-lesen", extra: "&team=cockpit&rolle=admin" + dark });
+      expect(m.reiter).toEqual(["cockpit", "lesen"]);
+      expect(m.zeile, "en tête du panneau ouvert").toBe(true);
+      for (const k of m.kontrast) expect(k).toBeGreaterThanOrEqual(4.5);
+      expect(m.scroll).toBe(0);
+    }, 180000);
+  }
+  it("① bis · 390 px : les mêmes repères, aucun débord", async () => {
+    const m = await szene(["design", "dialog"], 390, nurLesenMessen, { warten: "[data-reiter=cockpit] .tb-nur-lesen", extra: "&team=lesen&rolle=admin" });
+    expect(m.reiter).toEqual(["cockpit", "lesen"]);
+    expect(m.zeile).toBe(true);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it.each([
+    ["la GF (darf_schliessen true)", ["design", "dialog"], "gf"],
+    ["clé design AUS", ["dialog"], "admin"],
+    ["sans la clé dialog", ["design"], "admin"],
+  ])("②③ %s : aucun « Nur lesen »", async (_n, k, rolle) => {
+    // la lecture des points a le temps de revenir (le repère ne se pose qu'après elle)
+    const n = await szene(k, 1500, nurLesenMessen, { warten: "[data-reiter=cockpit]", extra: "&team=cockpit&rolle=" + rolle,
+      vorher: (page) => page.waitForTimeout(1500) });
+    expect(n.n).toBe(0);
   }, 180000);
 });

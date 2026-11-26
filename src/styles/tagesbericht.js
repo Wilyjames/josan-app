@@ -1078,4 +1078,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)):has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten";grid-template-rows:auto auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-seit{grid-area:seit}
 }
+/* — M9 · Design TB.2 n° 12 · « Nur lesen » (l'Administration, par onglet, quand le serveur dit qu'elle n'écrit rien là) :
+   une petite pastille à côté du titre de l'onglet, et une ligne en tête du panneau — encre sur blanc (≥ 4,5:1 en clair
+   et en sombre), le mot dit tout, jamais la couleur seule. — */
+.tb-modul[data-design] .tb-nur-lesen{display:inline-flex;align-items:center;padding:1px var(--sp-2);border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:650;line-height:1.4;white-space:nowrap;vertical-align:middle}
+.tb-modul[data-design] .tb-nur-lesen-zeile{margin:0 0 var(--sp-3)}
 `;
