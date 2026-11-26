@@ -560,7 +560,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    choisies par la personne (schrift.js : data-schrift / data-schriftgroesse du conteneur .tb-modul[data-design] → --tb-schrift,
    --tb-schriftgroesse) ; le libellé replié (.tb-thema-vorschau) et la ligne Geplant suivent en §19 ;
    UNE échelle pour la saisie ET la lecture : corps 16 px par défaut, interligne 1,5, pas réguliers entre paragraphes et
-   points ; listes – / 1. / ☐ (tapées ou de la barre) alignées : la marque finit à 1,5em, le texte part à 1,75em.
+   points ; listes – / • / 1. / ☐ (tapées ou de la barre) alignées : la marque finit à 1,5em, le texte part à 1,75em.
    Le texte repris d'Excel garde ses octets : espaces multiples et retraits tapés se replient au rendu (pre-line). */
 ${schriftVariablenCss()}
 .tb-modul[data-design] :is(.tb-schreib-text,.tb-schreib-anzeige){font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);line-height:1.5;letter-spacing:normal}
@@ -576,6 +576,7 @@ ${schriftVariablenCss()}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-liste>li{padding-inline-start:.25em}
 .tb-modul[data-design] .tb-schreib-anzeige ul.tb-schreib-liste{list-style-type:"–"}
 .tb-modul[data-design] .tb-schreib-anzeige ol.tb-schreib-liste{list-style-type:decimal}
+.tb-modul[data-design] .tb-schreib-anzeige ul.tb-schreib-liste[data-getippt=punkt]{list-style-type:"•"}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-liste>li::marker{font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-check{padding-inline-start:0}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-check>li{padding-inline-start:1.75em;text-indent:-1.75em}

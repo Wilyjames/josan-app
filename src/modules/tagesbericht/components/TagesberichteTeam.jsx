@@ -238,7 +238,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const [anker, setAnker] = useState(heute);
   const [leser, setLeser] = useState({ profil: null, datum: null, ansicht: null });
   const [konten, setKonten] = useState(null);
-  const schrift = useSchrift();   // lot Schrift : lu toujours (règle des hooks), posé sous la clé seulement
+  const schrift = useSchrift(designAn());   // lot Schrift : toujours appelé (règle des hooks) ; clé AUS, rien n'est lu (R1 du k97p)
 
   useEffect(() => {
     let lebt = true;

@@ -8,15 +8,23 @@
 import { useCallback, useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
-import { SCHRIFTEN, GROESSEN, schriftAbonnieren, schriftAttribute, schriftSchnappschuss, schriftSchreiben } from "../schrift.js";
+import { SCHRIFTEN, GROESSEN, SCHRIFT_STANDARD, GROESSE_STANDARD, schriftAbonnieren, schriftAttribute, schriftSchnappschuss, schriftSchreiben } from "../schrift.js";
 
 /** Le réglage, vivant : chaque écran qui le lit suit le choix fait ailleurs (même onglet, ou un autre).
+ *  `an` : la clé tagesbericht:design est-elle allumée pour cet écran ? Faux (clé AUS) : le navigateur n'est JAMAIS lu,
+ *  ni abonné (réserve R1 du k97p) — le défaut, sans attributs à poser de toute façon.
  *  useState + useEffect (et non useSyncExternalStore) : les bancs à mini-hooks de la maison ne connaissent que ceux-là.
  *  → { art, groesse, attribute (pour le conteneur), setzen({ art?, groesse? }) } */
-export function useSchrift() {
-  const [roh, setRoh] = useState(schriftSchnappschuss);
-  useEffect(() => { const neu = () => setRoh(schriftSchnappschuss()); neu(); return schriftAbonnieren(neu); }, []);
-  const [art, groesse] = String(roh).split("|");
+const STANDARD = SCHRIFT_STANDARD + "|" + GROESSE_STANDARD;
+export function useSchrift(an = true) {
+  const [roh, setRoh] = useState(() => (an ? schriftSchnappschuss() : STANDARD));
+  useEffect(() => {
+    if (!an) return undefined;
+    const neu = () => setRoh(schriftSchnappschuss());
+    neu();
+    return schriftAbonnieren(neu);
+  }, [an]);
+  const [art, groesse] = String(an ? roh : STANDARD).split("|");
   const setzen = useCallback((teil) => schriftSchreiben(teil), []);
   return { art, groesse, attribute: schriftAttribute({ art, groesse }), setzen };
 }

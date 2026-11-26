@@ -16,7 +16,7 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-const D = vi.hoisted(() => ({ speicher: null, wahlen: [] }));
+const D = vi.hoisted(() => ({ speicher: null, wahlen: [], gelesen: [] }));
 vi.mock("../../../lib/frage.js", () => ({ frage: async () => null }));
 vi.mock("../../../supabase.js", () => ({ supabase: { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
 vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () => ({ konten: null, grund: "lokal" }) }));
@@ -55,12 +55,15 @@ const groesse = (k) => GROESSEN.find((g) => g.key === k).wert;
 /** Un localStorage de banc (Map) ; `kaputt` : chaque accès lève, comme un navigateur aux données bloquées. */
 function speicherStellen({ kaputt = false } = {}) {
   const m = new Map();
+  D.gelesen = [];
   const fehler = () => { throw new Error("SecurityError"); };
   vi.stubGlobal("localStorage", kaputt
     ? { getItem: fehler, setItem: fehler, removeItem: fehler, clear: fehler }
-    : { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), clear: () => m.clear() });
+    : { getItem: (k) => { D.gelesen.push(k); return m.has(k) ? m.get(k) : null; }, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), clear: () => m.clear() });
   return m;
 }
+/** Les lectures du réglage Schrift depuis le dernier remise à zéro (l'espion de la réserve R1). */
+const schriftLesungen = () => D.gelesen.filter((k) => /^tagesbericht:schrift/.test(k));
 function rendern(el) { D.speicher = demoSpeicherErstellen({ heute: HEUTE }); D.wahlen = []; return renderToStaticMarkup(el); }
 const mein = (p = {}) => rendern(<MeinTagesbericht heute={HEUTE} ansicht="tag" {...p} />);
 const team = (start = "lesen") => rendern(<TagesberichteTeam heute={HEUTE} start={start} />);
@@ -163,38 +166,88 @@ describe("② clé AN : les variables sur le conteneur, le contrôle, le choix r
   });
 });
 
-describe("③ le texte repris d'Excel : puces et numéros tapés, au rendu seulement", () => {
-  const EXCEL = "Telefonate:\n• Kunde A angerufen\n•Kunde B  zurückgerufen\n* Angebot geschickt\n1)Rechnung geprüft\n2) Ablage";
-  it("clé AN : une vraie liste (– et 1.), alignée comme celles de la barre ; le texte stocké est intact", () => {
-    karte(AN);
-    const vorher = EXCEL;
-    const h = renderToStaticMarkup(<TextAnzeige text={EXCEL} />);
-    expect(EXCEL).toBe(vorher);
-    expect(h).toContain("<p>Telefonate:</p>");
-    expect(h).toContain('<ul class="tb-schreib-liste" data-getippt="ja" data-fortsetzung="ja"><li>Kunde A angerufen</li><li>Kunde B  zurückgerufen</li><li>Angebot geschickt</li></ul>');
-    expect(h).toContain('<ol class="tb-schreib-liste" data-getippt="ja" data-fortsetzung="ja"><li value="1">Rechnung geprüft</li><li value="2">Ablage</li></ol>');
+describe("③ le texte repris d'Excel : listes tapées au rendu seulement, jamais inventées (R2 du k97p)", () => {
+  const an = (text) => { karte(AN); return renderToStaticMarkup(<TextAnzeige text={text} />); };
+  const roh = (inner) => `<div class="tb-schreib-anzeige">${inner}</div>`;
+  it("au moins deux lignes « • » suivies d'une espace : une liste à puces •, alignée comme celles de la barre", () => {
+    const h = an("Telefonate:\n• Kunde A angerufen\n• Kunde B  zurückgerufen\n• **Angebot** geschickt");
+    expect(h).toBe(roh('<p>Telefonate:</p><ul class="tb-schreib-liste" data-getippt="punkt" data-fortsetzung="ja"><li>Kunde A angerufen</li><li>Kunde B  zurückgerufen</li><li><strong>Angebot</strong> geschickt</li></ul>'));
   });
-  it("ce qui n'est pas une puce reste une ligne : « 1.5 Std », « -5 € », « 2024 »", () => {
-    karte(AN);
-    const h = renderToStaticMarkup(<TextAnzeige text={"1.5 Std Pause\n-5 € Rabatt\n2024 abgeschlossen"} />);
-    expect(h).toBe('<div class="tb-schreib-anzeige"><p>1.5 Std Pause<br/>-5 € Rabatt<br/>2024 abgeschlossen</p></div>');
+  it("au moins deux lignes « - » ou « 1. » (retrait de plus de trois espaces, que la barre ne lit pas) : une liste", () => {
+    expect(an("Offen:\n    - Rechnung prüfen\n    - Ablage")).toBe(roh('<p>Offen:</p><ul class="tb-schreib-liste" data-getippt="ja" data-fortsetzung="ja"><li>Rechnung prüfen</li><li>Ablage</li></ul>'));
+    expect(an("Offen:\n    3. Rechnung\n    4. Ablage")).toBe(roh('<p>Offen:</p><ol class="tb-schreib-liste" data-getippt="ja" data-fortsetzung="ja"><li value="3">Rechnung</li><li value="4">Ablage</li></ol>'));
   });
+  // les cas du relecteur (VERDICT k97p Schrift, contrôle 3 et R2) : du texte, tel quel, toujours
+  const BLEIBT = {
+    "« 2.OG fertig » seul": "2.OG fertig",
+    "« 3.Oktober Termin » seul": "3.Oktober Termin",
+    "« 1.FC Köln » seul": "1.FC Köln",
+    "« 2.OG » / « 3.OG » (sans espace)": "2.OG fertig\n3.OG offen",
+    "« 1)Text » garde sa parenthèse": "1)Rechnung geprüft\n2)Ablage",
+    "« 1) Text » garde sa parenthèse": "1) Rechnung\n2) Ablage",
+    "« *Preise netto » garde son astérisque": "Angebot verschickt\n*Preise netto",
+    "« * a » / « * b » gardent leurs astérisques": "* Angebot\n* Rechnung",
+    "« → siehe oben » garde sa flèche": "Rückruf\n→ siehe oben",
+    "« → a » / « → b » gardent leurs flèches": "→ Angebot\n→ Rechnung",
+    "« • » une seule fois": "Telefonate:\n• Kunde A angerufen",
+    "« •Text » sans espace": "•Kunde A\n•Kunde B",
+    "« -Text » sans espace": "Notiz\n-Kunde A\n-Kunde B",
+    "« 1.5 Std », « -5 € », « 2024 »": "1.5 Std Pause\n-5 € Rabatt\n2024 abgeschlossen",
+    "« 1.234,56 € », « 12.30 Uhr », « 24.11.2026 »": "1.234,56 €\n12.30 Uhr\n24.11.2026",
+    "« Wand - Decke », « A – B »": "Wand - Decke\nA – B",
+  };
+  for (const [name, text] of Object.entries(BLEIBT)) {
+    it(name + " : reste du texte, ligne pour ligne, aucun signe perdu ni changé", () => {
+      const h = an(text);
+      expect(h).not.toMatch(/<(ul|ol|li)\b/);
+      expect(h).toBe(roh(`<p>${text.split("\n").map((z) => z.replace(/&/g, "&amp;")).join("<br/>")}</p>`));
+    });
+  }
   it("Checkliste : la case et le texte sans espace tapé entre eux (l'écart est celui de la feuille)", () => {
-    karte(AN);
-    const h = renderToStaticMarkup(<TextAnzeige text={"[ ] offen\n[x] fertig"} />);
-    expect(h).toContain('aria-label="offen">☐</span>offen</li>');
+    expect(an("[ ] offen\n[x] fertig")).toContain('aria-label="offen">☐</span>offen</li>');
   });
 });
 
 describe("④ la feuille : sous la clé, lue dans les variables, rien de l'extérieur", () => {
-  const regeln = TAGESBERICHT_CSS.split("\n").filter((z) => /--tb-schrift|tb-schriftwahl|data-fortsetzung/.test(z));
-  it("chaque règle neuve vit sous .tb-modul[data-design]", () => {
-    expect(regeln.length).toBeGreaterThan(5);
-    for (const z of regeln) {
-      if (z.startsWith("/*") || z.startsWith("   ")) continue;
-      const sel = z.startsWith("@media") ? z.slice(z.indexOf("{") + 1) : z;
-      for (const teil of sel.slice(0, sel.indexOf("{")).split(/,(?![^(]*\))/)) expect(teil.trim(), z).toMatch(/^\.tb-modul\[data-design\](\[data-schrift(groesse)?=[a-z]+\])?( |$)/);
-    }
+  /** Les règles d'un morceau de feuille (commentaires ôtés, @media dépliés) → [{ sel, body }]. */
+  const regelnVon = (css) => {
+    const out = [];
+    const lesen = (t) => {
+      let i = 0;
+      while (i < t.length) {
+        const a = t.indexOf("{", i);
+        if (a < 0) break;
+        let d = 1, j = a + 1;
+        while (j < t.length && d) { if (t[j] === "{") d++; else if (t[j] === "}") d--; j++; }
+        const sel = t.slice(i, a).trim(), body = t.slice(a + 1, j - 1);
+        if (sel.startsWith("@")) lesen(body); else out.push({ sel, body });
+        i = j;
+      }
+    };
+    lesen(css.replace(/\/\*[\s\S]*?\*\//g, ""));
+    return out;
+  };
+  const SCOPE = /^\.tb-modul\[data-design\](\[data-schrift(groesse)?=[a-z]+\])?( |$)/;
+  const teile = (sel) => sel.split(/,(?![^(]*\))/).map((x) => x.trim());
+  it("TOUTE règle du §31 vit sous .tb-modul[data-design] (sélecteur par sélecteur, @media compris)", () => {
+    const a = TAGESBERICHT_CSS.indexOf("/* — 31 ·"), b = TAGESBERICHT_CSS.indexOf("/* — 14 ·");
+    expect(a).toBeGreaterThan(0);
+    expect(b).toBeGreaterThan(a);
+    const regeln = regelnVon(TAGESBERICHT_CSS.slice(a, b));
+    expect(regeln.length).toBeGreaterThan(25);
+    for (const r of regeln) for (const t of teile(r.sel)) expect(t, r.sel).toMatch(SCOPE);
+  });
+  it("hors du §31 aussi : toute règle qui lit les variables ou vise les classes du lot est sous la clé", () => {
+    const regeln = regelnVon(TAGESBERICHT_CSS).filter((r) => /--tb-schrift/.test(r.body) || /tb-schriftwahl|data-fortsetzung|data-getippt|data-schrift/.test(r.sel));
+    expect(regeln.length).toBeGreaterThan(20);
+    for (const r of regeln) for (const t of teile(r.sel)) expect(t, r.sel).toMatch(SCOPE);
+  });
+  it("TÉMOIN · le détecteur voit une règle déscopée, dans un @media aussi", () => {
+    const fautes = (css) => regelnVon(css).flatMap((r) => teile(r.sel)).filter((t) => !SCOPE.test(t));
+    expect(fautes("ul.tb-schreib-liste{list-style-type:\"–\"}")).toEqual(["ul.tb-schreib-liste"]);
+    expect(fautes("@media(pointer:coarse){.tb-schreib-text{font-size:1rem}}")).toEqual([".tb-schreib-text"]);
+    expect(fautes(".tb-modul[data-design] .a,.b{color:var(--x)}")).toEqual([".b"]);
+    expect(fautes(".tb-modul[data-design][data-schrift=arial]{--tb-schrift:Arial}")).toEqual([]);
   });
   it("saisie et lecture : la même pile et la même taille ; interligne 1,5 ; titres et libellés d'Aufgabe dans la pile", () => {
     expect(TAGESBERICHT_CSS).toContain(".tb-modul[data-design] :is(.tb-schreib-text,.tb-schreib-anzeige){font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);line-height:1.5");
@@ -214,6 +267,7 @@ describe("⑤ clé AUS : aucune variable, aucune classe — même avec un régla
     it(name, () => {
       karte(k);
       schriftSchreiben({ art: "arial", groesse: "gross" });
+      D.gelesen = [];
       for (const h of [mein(), mein({ datum: "2026-11-24" }), team("lesen"), team("kalender"), renderToStaticMarkup(<TextAnzeige text={"• eins\n• zwei"} />)]) {
         expect(h).not.toContain("--tb-schrift");
         expect(h).not.toMatch(/data-schrift(groesse)?=/);
@@ -221,6 +275,43 @@ describe("⑤ clé AUS : aucune variable, aucune classe — même avec un régla
         expect(h).not.toContain("data-getippt");
       }
       expect(renderToStaticMarkup(<TextAnzeige text={"• eins\n• zwei"} />)).toBe('<div class="tb-schreib-anzeige"><p>• eins<br/>• zwei</p></div>');
+      // R1 du k97p : clé AUS, le navigateur n'est JAMAIS lu pour le réglage Schrift (l'espion compte les lectures)
+      expect(schriftLesungen()).toEqual([]);
     });
   }
+  it("TÉMOIN de l'espion : clé AN, les mêmes écrans lisent bien le réglage", () => {
+    karte(AN);
+    D.gelesen = [];
+    mein(); team("lesen");
+    expect(schriftLesungen().length).toBeGreaterThan(0);
+  });
+});
+
+// ⑥ ------------------------------------------------------------------------------------------------
+//  N1 du k97p : le texte stocké est celui qui est TAPÉ. La saisie (SchreibFeld, clé AN) remonte à onChange la chaîne
+//  telle quelle — puces tapées, espaces multiples, retraits, astérisques, flèches : rien n'est réécrit pour l'affichage.
+describe("⑥ la saisie remonte le texte tapé, octet pour octet (clé AN)", async () => {
+  vi.resetModules();
+  const { miniReact, rendern, zuruecksetzen } = await import("../../anforderungen/__tests__/miniHooks.js");
+  vi.doMock("react", async () => miniReact(await vi.importActual("react")));
+  const R = await import("react");
+  const { default: SchreibFeld } = await import("../components/SchreibFeld.jsx");
+  const { schalterLeserSetzen: setzen } = await import("../../../lib/schalterKarte.js");
+  const alle = (b, pred) => { const r = []; const geh = (n) => { if (Array.isArray(n)) return n.forEach(geh); if (!n || typeof n !== "object") return; if (pred(n)) r.push(n); (n.kinder || []).forEach(geh); }; geh(b); return r; };
+  let aenderungen;
+  function Buehne({ start = "" }) {
+    const [v, setV] = R.useState(start);
+    return <SchreibFeld id="f1" value={v} onChange={(t) => { aenderungen.push(t); setV(t); }} />;
+  }
+  beforeEach(() => { zuruecksetzen(); aenderungen = []; setzen(() => AN); });
+  const EXCEL = "Telefonate:\n• Kunde A  angerufen\n•Kunde B\n   * Spam\n→ siehe oben\n1)Rechnung\n2.OG fertig\t(Tab)";
+  it("frappe : onChange reçoit la chaîne exacte, et le champ la garde", async () => {
+    const e = <Buehne />;
+    let b = await rendern(e, R);
+    const feld = alle(b, (n) => n.type === "textarea")[0];
+    feld.props.onChange({ target: { value: EXCEL, selectionStart: EXCEL.length, selectionEnd: EXCEL.length } });
+    b = await rendern(e, R, 1);
+    expect(aenderungen.at(-1)).toBe(EXCEL);
+    expect(alle(b, (n) => n.type === "textarea")[0].props.value).toBe(EXCEL);
+  });
 });

@@ -12,36 +12,43 @@ import { tt } from "../../../i18n.js";
 import { parse } from "../textFormat.js";
 import { tagesberichtDesignAn } from "../schalter.js";
 
-// Lot « Schrift » (26.11.2026, clé tagesbericht:design) : les textes repris du classeur Excel portent souvent des puces
-//  TAPÉES (« • », « * », « – », « -Text »…) et des numéros tapés sans espace (« 1)Text », « 2.Text »). Au RENDU seulement
-//  (le texte stocké ne change pas d'un octet), une suite de telles lignes se lit comme une vraie liste, alignée comme
-//  celles de la barre (– et 1.) ; les autres lignes du paragraphe restent des lignes. Clé AUS : le rendu d'hier.
+// Lot « Schrift » (26.11.2026, clé tagesbericht:design) : les textes repris du classeur Excel portent souvent des listes
+//  TAPÉES que la syntaxe de la barre ne lit pas : puces « • », ou « - » / « 1. » au-delà de trois espaces de retrait.
+//  Au RENDU seulement (le texte stocké ne change pas d'un octet), une suite d'AU MOINS DEUX lignes consécutives tapées de
+//  la même façon — « • », « - » ou « 1. », SUIVI D'UNE ESPACE — se lit comme une vraie liste, alignée comme celles de la
+//  barre, avec SA marque (• reste •, - devient la marque – de la barre, 1. garde son numéro). On n'invente jamais de
+//  liste (réserve R2 du k97p) : une ligne seule, « 2.OG », « 1.FC Köln », « 1)Text », « *Preise netto », « → siehe oben »
+//  restent du texte, tels quels. Clé AUS : le rendu d'hier.
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
-const GETIPPT_PUNKT = /^\s*(?:[•·◦▪▫‣●○■►▶➢➤→*–—-])(?:\s+|(?=[\p{L}"„(]))(?=\S)/u;
-const GETIPPT_NUMMER = /^\s*(\d{1,3})[.)](?!\d)\s*(?=\S)/;
+const GETIPPT_PUNKT = /^\s*([•-])\s+/u;
+const GETIPPT_NUMMER = /^\s*(\d{1,3})\.\s+/;
 
-/** La ligne (ses nœuds) commence-t-elle par une puce ou un numéro tapés ? → { art, nr, rest } (rest : les nœuds sans). */
+/** La ligne (ses nœuds) commence-t-elle par une puce ou un numéro tapés suivis d'une espace ?
+ *  → { art: "punkt"|"nummer", zeichen, nr, rest } (rest : les nœuds sans la marque), ou null. */
 function getippt(zeile) {
   const erst = zeile[0];
   if (typeof erst !== "string") return null;
-  let m = GETIPPT_PUNKT.exec(erst), art = "punkt", nr = null;
-  if (!m) { m = GETIPPT_NUMMER.exec(erst); art = "nummer"; nr = m ? Number(m[1]) : null; }
+  let m = GETIPPT_PUNKT.exec(erst), art = "punkt", nr = null, zeichen = m ? m[1] : null;
+  if (!m) { m = GETIPPT_NUMMER.exec(erst); art = "nummer"; nr = m ? Number(m[1]) : null; zeichen = "1."; }
   if (!m) return null;
   const vorn = erst.slice(m[0].length);
   const rest = vorn ? [vorn, ...zeile.slice(1)] : zeile.slice(1);
-  return rest.length ? { art, nr, rest } : null;
+  const inhalt = rest.some((k) => typeof k !== "string" || k.trim() !== "");
+  return inhalt ? { art, zeichen, nr, rest } : null;
 }
 
-/** Un paragraphe sous la clé : ses lignes, groupées en morceaux (lignes simples / liste tapée). */
+/** Un paragraphe sous la clé : ses lignes, groupées en morceaux (lignes simples / liste tapée d'au moins deux lignes). */
 function absatzMitGetippt(b, key) {
   const teile = [];
-  for (const z of b.zeilen) {
-    const g = getippt(z);
-    const letzt = teile[teile.length - 1];
-    if (g && letzt && letzt.art === g.art) letzt.punkte.push(g);
-    else if (g) teile.push({ art: g.art, punkte: [g] });
-    else if (letzt && letzt.art === "zeilen") letzt.zeilen.push(z);
-    else teile.push({ art: "zeilen", zeilen: [z] });
+  const zeile = (z) => { const l = teile[teile.length - 1]; if (l && l.art === "zeilen") l.zeilen.push(z); else teile.push({ art: "zeilen", zeilen: [z] }); };
+  const gs = b.zeilen.map(getippt);
+  for (let i = 0; i < b.zeilen.length;) {
+    const g = gs[i];
+    let j = i + 1;
+    if (g) while (j < b.zeilen.length && gs[j] && gs[j].art === g.art && gs[j].zeichen === g.zeichen) j++;
+    if (g && j - i >= 2) teile.push({ art: g.art, zeichen: g.zeichen, punkte: gs.slice(i, j) });
+    else for (let n = i; n < j; n++) zeile(b.zeilen[n]);
+    i = j;
   }
   if (teile.length === 1 && teile[0].art === "zeilen") return [<p key={key}>{zeilenMitUmbruch(b.zeilen, key)}</p>];
   return teile.map((t, i) => {
@@ -52,7 +59,7 @@ function absatzMitGetippt(b, key) {
       return <ol key={k} className="tb-schreib-liste" data-getippt="ja" data-fortsetzung={weiter}>
         {t.punkte.map((p, n) => <li key={n} value={p.nr}>{inline(p.rest, k + "." + n)}</li>)}</ol>;
     }
-    return <ul key={k} className="tb-schreib-liste" data-getippt="ja" data-fortsetzung={weiter}>
+    return <ul key={k} className="tb-schreib-liste" data-getippt={t.zeichen === "•" ? "punkt" : "ja"} data-fortsetzung={weiter}>
       {t.punkte.map((p, n) => <li key={n}>{inline(p.rest, k + "." + n)}</li>)}</ul>;
   });
 }

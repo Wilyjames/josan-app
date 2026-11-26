@@ -232,7 +232,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const [infoOffen, setInfoOffen] = useState(false);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
-  const schrift = useSchrift();   // lot Schrift : lu toujours (règle des hooks), posé sous la clé seulement
+  // lot Schrift : le crochet est toujours appelé (règle des hooks), mais le navigateur n'est lu que sous la clé, pour sa
+  //  propre saisie (R1 du k97p : clé AUS, aucune lecture de tagesbericht:schrift*)
+  let schriftAn = false;
+  try { schriftAn = !nurLesen && !profil && tagesberichtDesignAn() === true; } catch { schriftAn = false; }
+  const schrift = useSchrift(schriftAn);
   const datenschutzAn = tagesberichtDatenschutzAn();   // A+2 : sans la clé, l'écran d'hier
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
