@@ -126,3 +126,16 @@ describe("n° 8 : « Ich bin abwesend » en tête du bloc Meine Vertretung", () 
     expect(p.abw).toBeGreaterThan(p.block);
   });
 });
+
+describe("n° 17 : la Vertretung est bleue (feuille, sous .tb-modul[data-design] seulement)", () => {
+  it("le bloc de remplacement prend --st-info (trait, bord, aplat) et la mention « Vertretung » est en --st-info", async () => {
+    const { TAGESBERICHT_CSS: css } = await import("../../../styles/tagesbericht.js");
+    const regel = (sel) => { const i = css.indexOf(sel + "{"); return i < 0 ? "" : css.slice(i, css.indexOf("}", i)); };
+    const block = regel(".tb-modul[data-design] .tb-funktion--vertretung");
+    expect(block).toContain("border-inline-start-color:var(--st-info)");
+    expect(block).toContain("background:var(--st-info-fl)");
+    expect(regel(".tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis")).toContain("color:var(--st-info)");
+    // AUS : la règle d'hier, intacte (aplat à 4 %)
+    expect(css).toContain(".tb-funktion--vertretung{border-style:dashed;border-inline-start-style:solid;background:color-mix(in oklab,var(--st-info) 4%,var(--flaeche))}");
+  });
+});

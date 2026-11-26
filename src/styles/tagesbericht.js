@@ -490,6 +490,12 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    formulaire dessous, pleine largeur — plus de colonne gauche vide à côté d'un formulaire tassé à droite — */
 .tb-modul[data-design] .tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,1fr)}
 
+/* — Design TB.2 lot 7 (clé tagesbericht:design) · n° 17 : la Vertretung est BLEUE (--st-info) — trait, bord et aplat
+   d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
+   la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
+.tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
+.tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px solid color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-radius:999px;background:var(--flaeche);color:var(--st-info);font-weight:700}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}
