@@ -19,6 +19,8 @@ import { istFehler } from "../repository.js";
 import { useZielgespraeche, useZielgespraechSchreiben, useZielgespraechUebersicht } from "../zielgespraechHooks.js";
 import { datumDe, EZ_MESSARTEN, ezBisGrenzen, planGrenzen, protokollFehler, statusAnzeige, WER_WERTE, ZG_ZWECK_SATZ } from "../zielgespraech.js";
 import { ProtokollAnsicht } from "./ZielgespraechTeile.jsx";
+import ZielgespraechTermin from "./ZielgespraechTermin.jsx";   // Termin du Zielgespräch (26.11, clé tagesbericht:zielgespraech_termin)
+import { tagesberichtZielgespraechTerminAn } from "../schalter.js";
 
 const neueId = () => {
   try { if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") return globalThis.crypto.randomUUID(); } catch { /* ci-dessous */ }
@@ -197,6 +199,7 @@ export function GespraechKarte({ g, heute, ziele, titel, schreiben }) {
         </div>
       ) : null}
       <Meldung m={m} />
+      {offen && g.eigen_gf && tagesberichtZielgespraechTerminAn() ? <ZielgespraechTermin g={g} heute={heute} /> : null}
       {offen ? (g.vorbereitet && g.vorbereitung ? (
         <div className="tb-zg-teil">
           <h5>{tt("Vorbereitung der Person (freigegeben)")}</h5>
