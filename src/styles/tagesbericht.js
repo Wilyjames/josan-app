@@ -1158,4 +1158,61 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    tête restait plein) et la mention « Angeboten von {Funktion} · angenommen » en pastille, encre sur blanc. — */
 .tb-modul[data-design] .tb-funktion--weitergabe{border-style:dashed;border-inline-start-style:dashed}
 .tb-modul[data-design] .tb-funktion--weitergabe>.tb-funktion-kopf>.tb-weitergabe-marke{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px dashed var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-weight:650;overflow-wrap:break-word}
+/* ====== M8 design3b (m3/tb-design3b, 26.11.2026) · les planches TB.2 « Team · Stamm », « Tagesbericht · Stand »,
+   « Vorschläge für feste Aufgaben », « Tagesberichte Team – Vertretung / Aufträge / Abläufe / Zielgespräche » — palette
+   Atelier (STYLE.md) par jetons, TOUT sous .tb-modul[data-design] (clé tagesbericht:design ; AUS : rien ne change) ====== */
+/* — Stamm (StammEditor = section.tb-modul.tb-stamm ; AblaufVerwaltung porte aussi .tb-stamm, sans .tb-modul : hors de ces
+   règles). En-tête « Stammdaten Tagesbericht » et sa phrase, filet dessous. — */
+.tb-modul[data-design] .tb-stamm-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;margin:0;padding:0 0 var(--sp-3);border-bottom:1px solid var(--linie)}
+.tb-modul[data-design] .tb-stamm-titel{margin:0;font-size:var(--fs-lg);font-weight:700;line-height:1.3;color:var(--tinte)}
+.tb-modul[data-design] .tb-stamm-satz{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted);overflow-wrap:break-word}
+/* planche : « ab 1024 px zwei Spalten 3fr · 2fr, Reihenfolge wie im Code » (remplace la colonne unique du lot 4) */
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,3fr) minmax(18rem,2fr);align-items:start}
+}
+/* les onglets du Stamm : le mot seul, souligné d'or quand il est actif — plus de bouton encadré */
+.tb-modul[data-design] .tb-modul.tb-stamm>.tb-reiter>button.tb-knopf{min-height:var(--tap);padding:var(--sp-2) var(--sp-3);border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;box-shadow:none;color:var(--tx-muted);font-weight:600}
+.tb-modul[data-design] .tb-modul.tb-stamm>.tb-reiter>button.tb-knopf:hover{color:var(--tinte);background:transparent}
+.tb-modul[data-design] .tb-modul.tb-stamm>.tb-reiter>button.tb-knopf[aria-selected=true]{color:var(--tinte);border-bottom-color:var(--akzent)}
+/* la carte du formulaire et « Was sich ändert » : blanc, rayon 20, ombre de carte ; la liste dedans, rayon 14, sans ombre */
+.tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form{padding:var(--sp-4);border-radius:var(--r-l);background:var(--flaeche);box-shadow:var(--sh-1)}
+.tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form .tb-stamm-liste{border-radius:14px;box-shadow:none}
+.tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form>.tb-kopf-titel{margin:0;font-size:var(--fs-lg);font-weight:700;line-height:1.3;color:var(--tinte)}
+.tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form>.tb-kopf-unter{margin:0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-feld-text{font-weight:400}
+/* les flèches ↑ ↓ : des ronds de 44 px */
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-knopf:is([data-aktion^="fhoch."],[data-aktion^="frunter."],[data-aktion^="thoch."],[data-aktion^="trunter."]){display:inline-flex;align-items:center;justify-content:center;width:var(--tap);min-width:var(--tap);min-height:var(--tap);padding:0;border-radius:999px}
+/* Zuordnungen : le nom sur sa ligne, le reste dessous ; la Vertretung en trait bleu POINTILLÉ (planche : « Zeile
+   gestrichelt » ; n° 17 : bleu --st-info, jamais la couleur seule : le mot « Vertretung » est dans la ligne) */
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile[data-zuordnung]>.tb-person-name{flex:1 0 100%;font-weight:700}
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile[data-zuordnung].tb-funktion--vertretung{border-inline-start:3px dashed var(--st-info)}
+/* — les boutons des écrans des planches : en pastille (rayon 999), 44 px — */
+.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-stand,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg) :is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);border-radius:999px}
+.tb-modul[data-design] .tb-stand-filter>:is(.tb-knopf,.tb-knopf-prim){padding-inline:var(--sp-4)}
+.tb-modul[data-design] .tb-stand-filter>.tb-knopf-prim{font-weight:800}
+/* — Stand : la ligne de personne en carte (rayon 14) — */
+.tb-modul[data-design] .tb-stand-person{border-radius:14px;box-shadow:var(--sh-1)}
+/* — Lernen (« Vorschläge für feste Aufgaben ») : la proposition en carte (rayon 14, ombre), le texte en titre — */
+.tb-modul[data-design] .tb-lernen-vorschlag{border-radius:14px;box-shadow:var(--sh-1)}
+.tb-modul[data-design] .tb-lernen-text{font-weight:700}
+/* — Vertretung : les deux tableaux sur toute la largeur, une ligne fine par rangée, l'en-tête en petites capitales ;
+   le nom de la fonction ou de la personne à gauche, en gras ; « Heute vertreten » en carte blanche (rayon 14) — */
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix{border-radius:14px}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix>table{width:100%;border-collapse:collapse}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix :is(th,td){padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--linie-weich);text-align:center;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix tbody tr:last-child>:is(th,td){border-bottom:0}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix thead th{border-bottom:1px solid var(--linie)}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix :is(thead th,tbody th):first-child{text-align:left}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix tbody th{font-weight:700;color:var(--tinte)}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] ul>li{border-radius:14px;background:var(--flaeche)}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] form{border-radius:14px;background:var(--flaeche)}
+/* — Aufträge et Abläufe : les cartes à 20 (n° 18) ; les écrans des clés D3, G1 et G2 sont visés par leur data-anker
+   (leurs classes restent dans leurs sections 20, 26 et 25 : gardes ⑪ ⑬ ⑭ de styles.test) — */
+.tb-modul[data-design] :is([data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"]>section){border-radius:var(--r-l);box-shadow:var(--sh-1)}
+/* — Zielgespräche : le titre à 17 px, la carte du Gespräch à 20 — */
+.tb-modul[data-design] .tb-zg>h3{font-size:var(--fs-lg)}
+.tb-modul[data-design] .tb-zg-karte{border-radius:var(--r-l)}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-modul.tb-stamm .tb-werkzeug>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
 `;
