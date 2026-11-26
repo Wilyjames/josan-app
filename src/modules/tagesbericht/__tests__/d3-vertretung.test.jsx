@@ -290,6 +290,21 @@ describe("⑥ le Vertretungsplan de la GF", () => {
     const form = html.slice(html.indexOf('<form class="tb-vertr-form"'));
     expect([...form.matchAll(/name="([^"]+)"/g)].map((m) => m[1])).toEqual(["von", "bis"]);
   });
+  it("banc 390 · « Heute vertreten » sans personne : le motif « Zuerst eine Person wählen » est une ligne VISIBLE, liée par aria-describedby", () => {
+    const html = rendern({ daten: plan(), formular: { profil_id: "", von: HEUTE, bis: HEUTE } });
+    const knopf = html.match(/<button type="submit" class="tb-knopf tb-knopf-prim"[^>]*>/)[0];
+    expect(knopf).toContain('disabled=""');
+    expect(knopf).toContain('title="Zuerst eine Person wählen"');
+    const id = (knopf.match(/aria-describedby="([^"]+)"/) || [])[1];
+    expect(id, "aria-describedby sur le bouton refusé").toBeTruthy();
+    expect(html).toContain(`<p id="${id}" class="tb-hinweis" data-anker="tagesbericht.vertretungsplan.grund">Zuerst eine Person wählen</p>`);
+    // une personne choisie : le bouton s'ouvre, ni ligne ni aria-describedby
+    const offen = rendern({ daten: plan(), formular: { profil_id: "p-ben", von: HEUTE, bis: HEUTE } });
+    const k2 = offen.match(/<button type="submit" class="tb-knopf tb-knopf-prim"[^>]*>/)[0];
+    expect(k2).not.toContain("disabled");
+    expect(k2).not.toContain("aria-describedby");
+    expect(offen).not.toContain("tagesbericht.vertretungsplan.grund");
+  });
   it("aucun statut dans le plan non plus ; la quelle d'une fenêtre, oui (la leitung la voit)", () => {
     const html = rendern({ daten: plan() });
     expect(statusImDom(html.replace(/Heute vertreten|Heute/g, ""))).toEqual([]);

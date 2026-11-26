@@ -176,6 +176,16 @@ describe("② UebergabeNotiz, rendu réel", async () => {
     expect(h).toMatch(/<button type="button" class="tb-knopf tb-knopf-prim"[^>]*disabled=""[^>]*title="Übergabe: Text fehlt \(zum Entfernen archivieren\)"/);
     expect(h).not.toContain("<select");
   });
+  it("banc 390 · « Speichern » refusé : le motif est aussi une ligne VISIBLE (tb-hinweis), liée par aria-describedby", () => {
+    const h = html({ eigene: EIGENE(), fuer_mich: [] });
+    const knopf = h.match(/<button type="button" class="tb-knopf tb-knopf-prim"[^>]*data-anker="tagesbericht.uebergabe.speichern"[^>]*>/)[0];
+    expect(knopf).toContain('disabled=""');
+    const id = (knopf.match(/aria-describedby="([^"]+)"/) || [])[1];
+    expect(id, "aria-describedby sur le bouton refusé").toBeTruthy();
+    expect(h).toContain(`<p id="${id}" class="tb-hinweis" data-anker="tagesbericht.uebergabe.grund">Übergabe: Text fehlt (zum Entfernen archivieren)</p>`);
+    // le title garde le même texte (la règle de la maison)
+    expect(knopf).toContain('title="Übergabe: Text fehlt (zum Entfernen archivieren)"');
+  });
   it("titulaire avec note : le texte, « Ändern » et « Archivieren » ; la fenêtre ouverte dit « bis auf Weiteres »", () => {
     const e = EIGENE({ id: "n-9", text: "Belege im Fach.", version: 2 });
     e[0].bis = null;
@@ -253,6 +263,24 @@ describe("③ comportement (miniHooks)", async () => {
     b = await rendern(<UebergabeNotiz />, R);
     knopf(b, "Speichern").props.onClick(); await ruhe();
     expect(D.schreib).toEqual([[{ id: "n-1", text: "Neu." }, 3]]);
+  });
+  it("banc 390 · le motif visible suit le refus : « Nichts geändert » se lit sous le bouton ; un texte changé l'efface (ni ligne ni aria-describedby)", async () => {
+    D.ueb.eigene[0].funktionen[0].notiz = { id: "n-1", text: "Alt.", version: 3 };
+    let b = await rendern(<UebergabeNotiz />, R);
+    knopf(b, "Ändern").props.onClick();
+    b = await rendern(<UebergabeNotiz />, R);
+    const k = knopf(b, "Speichern");
+    expect(k.props["aria-describedby"]).toBeTruthy();
+    const grund = (x) => alle(x, (n) => n.type === "p" && n.props["data-anker"] === "tagesbericht.uebergabe.grund");
+    expect(grund(b)).toHaveLength(1);
+    expect(grund(b)[0].props.id).toBe(k.props["aria-describedby"]);
+    expect(grund(b)[0].props.className).toBe("tb-hinweis");
+    expect(text(grund(b)[0])).toBe("Nichts geändert");
+    feld(b).props.onChange({ target: { value: "Neu." } });
+    b = await rendern(<UebergabeNotiz />, R);
+    expect(knopf(b, "Speichern").props.disabled).toBe(false);
+    expect(knopf(b, "Speichern").props["aria-describedby"]).toBeUndefined();
+    expect(grund(b)).toEqual([]);
   });
   it("archiver : { id, archiviert:true } avec la version lue", async () => {
     D.ueb.eigene[0].funktionen[0].notiz = { id: "n-1", text: "Alt.", version: 3 };

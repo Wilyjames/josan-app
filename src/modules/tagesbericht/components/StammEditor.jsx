@@ -32,6 +32,9 @@ import {
   neueFunktionOp, opsPruefen, personOp, themaBeenden, themaOp, themaUmbenennen, themenReihenfolge,
   verschieben, zeitListe, zuordnungBeenden, zuordnungOp,
 } from "../stammOps.js";
+import { tagesberichtDesignAn } from "../schalter.js";
+
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 
 const REITER = [
   { key: "funktionen", label: "Funktionen" },
@@ -138,9 +141,14 @@ export function StammEditor({ konten = [] } = {}) {
   function verwerfen() { setVorschau(null); setMeldung(null); }
 
   // --- petits éléments --------------------------------------------------------
-  const knopf = (label, onClick, { prim = false, aktion, aria, aus = gesperrt } = {}) => (
+  const knopf = (label, onClick, { prim = false, aktion, aria, aus = gesperrt, grund } = {}) => (
     <button type="button" className={prim ? "tb-knopf tb-knopf-prim" : "tb-knopf"} data-aktion={aktion}
-      aria-label={aria} disabled={aus} onClick={onClick}>{label}</button>
+      aria-label={aria} disabled={aus} title={aus && grund ? grund : undefined} onClick={onClick}>{label}</button>
+  );
+  // banc 390 (audit-knopf-ohne-grund : « déjà en première place » se DIT) : une flèche au bord dit pourquoi elle refuse ;
+  // sous la clé tagesbericht:design seulement (AUS : les octets d'hier, empreintes d-aus)
+  const randGrund = (i, n, schritt) => (!designAn() ? undefined : schritt < 0 ? (i <= 0 ? tt("Steht schon ganz oben") : undefined)
+    : (i >= n - 1 ? tt("Steht schon ganz unten") : undefined)
   );
   const textFeld = (label, k, vorgabe = "", { typ = "text" } = {}) => (
     <label className="tb-feld">
@@ -175,9 +183,9 @@ export function StammEditor({ konten = [] } = {}) {
               <li key={f.id} className="tb-stamm-zeile" data-funktion={f.id}>
                 {textFeld(f.archiviert ? `${tt("Name")} (${tt("archiviert")})` : tt("Name"), `fname.${f.id}`, f.name)}
                 {!f.archiviert && knopf("↑", () => vorbereiten(tt("Reihenfolge der Funktionen"),
-                  () => funktionenReihenfolge(verschieben(aktiveFunktionen, i, -1))), { aktion: `fhoch.${f.id}`, aria: tt("Nach oben"), aus: gesperrt || i <= 0 })}
+                  () => funktionenReihenfolge(verschieben(aktiveFunktionen, i, -1))), { aktion: `fhoch.${f.id}`, aria: tt("Nach oben"), aus: gesperrt || i <= 0, grund: randGrund(i, aktiveFunktionen.length, -1) })}
                 {!f.archiviert && knopf("↓", () => vorbereiten(tt("Reihenfolge der Funktionen"),
-                  () => funktionenReihenfolge(verschieben(aktiveFunktionen, i, 1))), { aktion: `frunter.${f.id}`, aria: tt("Nach unten"), aus: gesperrt || i >= aktiveFunktionen.length - 1 })}
+                  () => funktionenReihenfolge(verschieben(aktiveFunktionen, i, 1))), { aktion: `frunter.${f.id}`, aria: tt("Nach unten"), aus: gesperrt || i >= aktiveFunktionen.length - 1, grund: randGrund(i, aktiveFunktionen.length, 1) })}
                 {knopf(tt("Umbenennen"), () => vorbereiten(tt("Funktion umbenennen"),
                   () => [funktionOp({ ...f, name: wert(`fname.${f.id}`, f.name) })]), { aktion: `fumbenennen.${f.id}` })}
                 {f.archiviert
@@ -214,9 +222,9 @@ export function StammEditor({ konten = [] } = {}) {
               {textFeld(`${tt("Titel")} · ${zeitraum(t.gueltig_ab, t.gueltig_bis)}`, `ttitel.${t.id}`, t.titel)}
               {textFeld(tt("ab"), `tab.${t.id}`, heute, { typ: "date" })}
               {knopf("↑", () => vorbereiten(tt("Reihenfolge der Aufgaben"), () => themenReihenfolge(verschieben(aktuelle, i, -1))),
-                { aktion: `thoch.${t.id}`, aria: tt("Nach oben"), aus: gesperrt || i <= 0 })}
+                { aktion: `thoch.${t.id}`, aria: tt("Nach oben"), aus: gesperrt || i <= 0, grund: randGrund(i, aktuelle.length, -1) })}
               {knopf("↓", () => vorbereiten(tt("Reihenfolge der Aufgaben"), () => themenReihenfolge(verschieben(aktuelle, i, 1))),
-                { aktion: `trunter.${t.id}`, aria: tt("Nach unten"), aus: gesperrt || i >= aktuelle.length - 1 })}
+                { aktion: `trunter.${t.id}`, aria: tt("Nach unten"), aus: gesperrt || i >= aktuelle.length - 1, grund: randGrund(i, aktuelle.length, 1) })}
               {knopf(tt("Umbenennen ab Datum"), () => vorbereiten(tt("Aufgabe umbenennen"),
                 () => themaUmbenennen({ thema: t, neuerTitel: wert(`ttitel.${t.id}`, t.titel), ab: wert(`tab.${t.id}`, heute) })), { aktion: `tumbenennen.${t.id}` })}
               {knopf(tt("Entfällt ab Datum"), () => vorbereiten(tt("Aufgabe entfällt"),

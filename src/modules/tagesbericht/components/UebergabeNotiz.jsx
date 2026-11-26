@@ -40,6 +40,7 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft }) {
   const name = text(funktion && funktion.name) || text(funktion && funktion.funktion_id);
   const feldId = `${basis}-text`;
   const zaehlerId = `${basis}-zaehler`;
+  const grundId = `${basis}-grund`;   // banc 390 : le motif du refus, visible et lié au bouton (modèle JosanAbendKarte)
 
   const antwort = (r) => {
     if (r && typeof r === "object" && r.fehler != null) {
@@ -72,7 +73,8 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft }) {
           <span className="tb-uebergabe-zaehler" id={zaehlerId} aria-live="polite">{zeichen(wert)} / {UEBERGABE_MAX}</span>
           <div className="tb-uebergabe-aktion">
             <button type="button" className="tb-knopf tb-knopf-prim" data-anker="tagesbericht.uebergabe.speichern"
-              disabled={laeuft || !!grund} title={!laeuft && grund ? grund : undefined} onClick={speichern}>
+              disabled={laeuft || !!grund} title={!laeuft && grund ? grund : undefined}
+              aria-describedby={!laeuft && grund ? grundId : undefined} onClick={speichern}>
               {tt("Speichern")}
             </button>
             {notiz ? (
@@ -80,6 +82,7 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft }) {
                 onClick={() => { setEntwurf(null); setMeldung(""); }}>{tt("Abbrechen")}</button>
             ) : null}
           </div>
+          {!laeuft && grund ? <p id={grundId} className="tb-hinweis" data-anker="tagesbericht.uebergabe.grund">{grund}</p> : null}
         </div>
       ) : (
         <>

@@ -53,6 +53,16 @@ describe("Design TB.2 · onglets Team (décision n° 4)", () => {
     Z.karte = { "tagesbericht:modul": "an", [DESIGN_SCHALTER]: "an" };
     expect(reiter(rendern())).toEqual(["cockpit", "kalender", "lesen", "stamm"]);
   });
+  it("banc 390 · la barre de période du Team : clé AN → nav.tb-navi.tb-navi-team (3 périodes puis ‹ période › Heute au téléphone) ; AUS → nav.tb-navi d'hier", () => {
+    Z.karte = { ...ALLE, [DESIGN_SCHALTER]: "an" };
+    const an = rendern();
+    expect(an).toContain('<nav class="tb-navi tb-navi-team" aria-label="Zeitraum">');
+    expect((an.match(/<nav class="tb-navi tb-navi-team"[\s\S]*?<\/nav>/) || [""])[0].match(/data-periode=/g)).toHaveLength(3);
+    Z.karte = { ...ALLE };
+    const aus = rendern();
+    expect(aus).toContain('<nav class="tb-navi" aria-label="Zeitraum">');
+    expect(aus).not.toContain("tb-navi-team");
+  });
   it("③ sans le module : éteinte", () => {
     Z.karte = { [DESIGN_SCHALTER]: "an" };
     expect(tagesberichtDesignAn()).toBe(false);

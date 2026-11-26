@@ -172,6 +172,9 @@ ${STATUS_SEL}{--tb-st-fl:color-mix(in oklab,var(--tb-st) ${TB_FL_HELL}%,var(--fl
 .tb-reiter>button,button.tb-reiter{display:inline-flex;align-items:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:600;line-height:1.3;cursor:pointer;transition:color var(--tr-fix),border-color var(--tr-fix)}
 .tb-reiter>button:hover,button.tb-reiter:hover{color:var(--tinte)}
 .tb-reiter>button.tb-reiter-aktiv,.tb-reiter-aktiv,.tb-reiter>button[aria-selected=true]{color:var(--tinte);border-bottom-color:var(--akzent)}
+/* banc 390 : button.tb-reiter (0,1,1) battait .tb-reiter-aktiv (0,1,0) — les onglets du Team et de « Mein Tagesbericht »
+   sont des button.tb-reiter sous .tb-werkzeug (pas sous .tb-reiter) ; l'actif se marque ici, sous tagesbericht:design (k97p M3 tefy : AUS = le rendu d'hier) */
+.tb-modul[data-design] button.tb-reiter.tb-reiter-aktiv,.tb-modul[data-design] button.tb-reiter[aria-selected=true]{color:var(--tinte);border-bottom-color:var(--akzent)}
 
 /* La barre d'outils et les boutons */
 .tb-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
@@ -408,6 +411,8 @@ ${mitStatus(".tb-teamkal-zelle")}{border-color:var(--tb-st-rand);background:var(
 .tb-stamm-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0;min-height:var(--tap);padding:var(--sp-2) var(--sp-4);box-sizing:border-box;border-bottom:1px solid var(--linie-weich);border-inline-start:3px solid var(--tb-farbe,transparent);font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:break-word}
 .tb-stamm-zeile:last-child{border-bottom:0}
 .tb-stamm-zeile>:first-child{flex:1 1 12rem;min-width:0;font-weight:600}
+/* banc 390 : le monogramme en tête de ligne (Stamm · Personen) reste rond — :first-child ne l'étire plus en ovale ; sous tagesbericht:design (k97p M3 tefy) */
+.tb-modul[data-design] .tb-stamm-zeile>.tb-monogramm{flex:0 0 auto;font-weight:700}
 .tb-stamm-zeile:is(button,[role=button]){width:100%;border-top:0;border-right:0;background:transparent;font:inherit;text-align:left;cursor:pointer}
 .tb-stamm-zeile:is(button,[role=button]):hover{background:color-mix(in oklab,var(--akzent) 5%,var(--flaeche))}
 .tb-stamm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
@@ -489,6 +494,11 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-navi{display:grid;grid-template-columns:var(--tap) minmax(0,1fr) var(--tap) auto;gap:var(--sp-1)}
   .tb-navi>:not(.tb-navi-pfeil):not(.tb-navi-heute){font-size:var(--fs-md)}
   .tb-navi-heute{padding:0 var(--sp-3)}
+  /* banc 390 : la barre du Team a 7 enfants (Jahr · Monat · KW · ‹ · période · › · Heute) — la grille à 4 colonnes de
+     PeriodenNavi la cassait. Elle reste en flex : les trois périodes sur une ligne, puis ‹ période › Heute. */
+  .tb-navi.tb-navi-team{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+  .tb-navi.tb-navi-team>button[data-periode]{flex:1 1 calc((100% - 2 * var(--sp-1)) / 3 - 1px)}
+  .tb-navi.tb-navi-team>[aria-live]{flex:1 1 0}
   .tb-monat>table,table.tb-monat{border-spacing:2px}
   .tb-monat-kopf{letter-spacing:.02em}
   .tb-monat-kopf>th:last-child{width:var(--tap)}
@@ -588,6 +598,8 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-ziel-form>:is(.tb-gespeichert,button){justify-self:start}
 details.tb-ziel-form>summary{list-style:none;justify-self:start}
 details.tb-ziel-form>summary::-webkit-details-marker{display:none}
+/* banc 390 : un seul cadre — fermé, seul le bouton (summary.tb-knopf) en porte un ; le cadre du formulaire paraît à l'ouverture */
+details.tb-ziel-form:not([open]){padding:0;border:1px solid transparent;background:transparent}
 .tb-ziel-form .tb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .tb-ziel-eingabe{width:100%;min-height:var(--tap);max-width:100%;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-stark);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
 textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
@@ -597,6 +609,9 @@ textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
 .tb-ziel-tafel :is(th,td){padding:var(--sp-1) var(--sp-2);border-bottom:1px solid var(--linie);text-align:start;vertical-align:top;color:var(--tinte)}
 .tb-ziel-tafel thead th{font-size:var(--fs-xs);font-weight:650;color:var(--tx-body)}
 .tb-ziel-zelle{white-space:nowrap}
+/* banc 390 : la 1re colonne de la Hindernis-Tafel a un plancher (comme la colonne Person de MonatsMatrix) — au téléphone
+   les noms de fonction ne se coupent plus en syllabes ; le tableau défile dans son cadre */
+.tb-ziel-tafel tr>:first-child{min-width:7.5rem}
 .tb-ziel-zelle>.tb-knopf{padding:var(--sp-1) var(--sp-3);font-variant-numeric:tabular-nums}
 .tb-ziel-wiederkehrend{display:inline-flex;align-items:center;margin-inline-start:var(--sp-1);padding:2px 8px;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-radius:999px;background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche));color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
 .tb-ziel-auszuege{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche)}

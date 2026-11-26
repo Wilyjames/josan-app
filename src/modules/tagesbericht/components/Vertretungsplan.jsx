@@ -16,7 +16,7 @@
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- la période de deux semaines est exportée pour le banc d3-vertretung */
 import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
-import { useState } from "react";
+import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
@@ -39,6 +39,8 @@ const vertretungAnSicher = () => { try { return tagesberichtVertretungAn() === t
 /** La vue pure (bancs : appelée directement). `daten` = planProjizieren(…) ; `namen` = { profil_id: nom }. */
 export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, namen = {}, heute, onWoche = () => {}, onHeute = () => {},
   formular = { profil_id: "", von: "", bis: "" }, onFormular = () => {}, onEintragen = () => {}, onNeuLaden = () => {}, laeuft = false, meldung = null, basisId = "vplan" }) {
+  // banc 390 : le motif de « Heute vertreten » refusé, visible et lié au bouton (modèle JosanAbendKarte) ; le hook avant les retours
+  const grundId = "tb-vplan-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "") + "-grund";
   if (fehler) return <p className="tb-fehler" role="alert">{fehler.fehler}</p>;
   if (laedt || !daten) return <p className="tb-hinweis" role="status">{tt("Vertretungsplan wird geladen …")}</p>;
 
@@ -151,8 +153,10 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
         </label>
         <div className="tb-werkzeug">
           <button type="submit" className="tb-knopf tb-knopf-prim" disabled={laeuft || !formular.profil_id}
-            title={laeuft ? tt("Wird gespeichert …") : !formular.profil_id ? tt("Zuerst eine Person wählen") : ""}>{tt("Heute vertreten")}</button>
+            title={laeuft ? tt("Wird gespeichert …") : !formular.profil_id ? tt("Zuerst eine Person wählen") : ""}
+            aria-describedby={!laeuft && !formular.profil_id ? grundId : undefined}>{tt("Heute vertreten")}</button>
         </div>
+        {!laeuft && !formular.profil_id ? <p id={grundId} className="tb-hinweis" data-anker="tagesbericht.vertretungsplan.grund">{tt("Zuerst eine Person wählen")}</p> : null}
         <MeldungZeile meldung={meldung} onNeuLaden={onNeuLaden} />
       </form>
     </section>
