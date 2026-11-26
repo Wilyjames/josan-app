@@ -14,10 +14,6 @@ import { useEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { usePunkteOffen } from "../hooks.js";
 
-/** Les onglets où l'Administration n'écrit rien (Cockpit : fermer les points ; Lesen : la Rückmeldung). Le Stamm n'y
- *  est PAS : le serveur (tagesbericht_stamm_schreiben, tagesbericht_konto() = 'leitung') l'ouvre aussi à l'Admin. */
-export const NUR_LESEN_REITER = Object.freeze(["cockpit", "lesen"]);
-
 /** Remonte `true` seulement si le serveur dit que ce compte de la leitung n'est pas la GF. Ne rend rien. */
 export function AdminLeseQuelle({ onStand }) {
   const { offen } = usePunkteOffen({ an: true });

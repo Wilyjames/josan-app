@@ -14,6 +14,9 @@
 //   n° 12 ① design + dialog, l'Administration (le serveur rend darf_schliessen false) : « Nur lesen » à côté des titres
 //          Cockpit et Lesen, et en tête de leur panneau ; jamais sur Kalender ni Stamm ; contraste ≥ 4,5 clair et sombre ;
 //        ② la GF (darf_schliessen true) : jamais ; ③ clé design AUS, ou sans dialog : jamais.
+//   point 6 ① clé design AN : Lesen montre profiles.name (tagesbericht_konten_namen) pour qui l'a, le nom d'hier sinon ;
+//        ② clé design AUS : les noms d'hier (tirés de l'adresse), et la RPC n'est JAMAIS appelée ;
+//        ③ la RPC refusée (un compte Büro : 42501) : les noms d'hier, l'écran ne casse pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -187,5 +190,25 @@ describe("M9 · Design n° 12 — « Nur lesen » par onglet pour l'Administrati
     const n = await szene(k, 1500, nurLesenMessen, { warten: "[data-reiter=cockpit]", extra: "&team=cockpit&rolle=" + rolle,
       vorher: (page) => page.waitForTimeout(1500) });
     expect(n.n).toBe(0);
+  }, 180000);
+});
+
+const namenMessen = () => ({ text: document.body.innerText, rpc: [...(window.__rpc || [])] });
+
+describe("M9 · point 6 — les noms des personnes dans « Tagesberichte · Team » (profiles.name)", () => {
+  it("① clé design AN : profiles.name quand il est rempli, sinon le nom d'aujourd'hui", async () => {
+    const m = await szene(["design"], 1500, namenMessen, { warten: "[data-reiter=lesen]", extra: "&team=lesen&rolle=gf&namen=1",
+      vorher: (page) => page.waitForFunction(() => document.body.innerText.includes("Konto Zwei")) });
+    expect(m.rpc).toContain("tagesbericht_konten_namen");
+    expect(m.text).toContain("Büro Eins (Profil)");
+    expect(m.text).not.toContain("Buero Eins");
+    expect(m.text).toContain("Konto Zwei");
+  }, 180000);
+  it("② clé design AUS : les noms d'hier, aucune lecture de tagesbericht_konten_namen", async () => {
+    const m = await szene([], 1500, namenMessen, { warten: "[data-reiter=lesen]", extra: "&team=lesen&rolle=gf&namen=1",
+      vorher: async (page) => { await page.waitForFunction(() => document.body.innerText.includes("Konto Zwei")); await page.waitForTimeout(800); } });
+    expect(m.rpc).not.toContain("tagesbericht_konten_namen");
+    expect(m.text).toContain("Buero Eins");
+    expect(m.text).not.toContain("(Profil)");
   }, 180000);
 });

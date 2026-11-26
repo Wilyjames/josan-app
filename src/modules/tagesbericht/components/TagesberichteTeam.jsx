@@ -55,7 +55,12 @@ import HinweisAngaben from "./HinweisAngaben.jsx";
 import { tagesberichtDesignAn, tagesberichtUebergabeAn } from "../schalter.js";
 import { UebergabeLeitung } from "./UebergabeNotiz.jsx";
 // DESIGN TB.2 n° 12 (M9) : « Nur lesen » par onglet pour l'Administration — la règle du serveur (darf_schliessen).
-import { AdminLeseQuelle, NurLesenMarke, NUR_LESEN_REITER } from "./NurLesen.jsx";
+import { AdminLeseQuelle, NurLesenMarke } from "./NurLesen.jsx";
+/** Les onglets où l'Administration n'écrit rien (Cockpit : fermer les points ; Lesen : la Rückmeldung). Le Stamm n'y
+ *  est PAS : le serveur (tagesbericht_stamm_schreiben, tagesbericht_konto() = 'leitung') l'ouvre aussi à l'Admin. */
+const NUR_LESEN_REITER = Object.freeze(["cockpit", "lesen"]);
+// M9 point 6 : sous tagesbericht:design, profiles.name (RPC tagesbericht_konten_namen, leitung) avant le nom tiré de l'adresse.
+import { kontenNamenLesen, namenMitProfil } from "../kontenNamen.js";
 /** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
  *  rendu) ; sinon la liste REÇUE, le même objet. */
 const MIT_NUR_LESEN = new WeakMap();
@@ -262,7 +267,17 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const p = useMemo(() => periode(art, anker), [art, anker]);
   const { team, laden, fehler } = teamAus(useTeam(p.von, p.bis));
   const personen = useMemo(() => ((team && Array.isArray(team.personen)) ? team.personen : []), [team]);
-  const namen = useMemo(() => namenAus(konten, personen), [konten, personen]);
+  // M9 point 6 : clé design seulement — une lecture de profiles.name ; AUS : aucune requête, les noms d'hier
+  const mitProfilNamen = designAn();
+  const [profilNamen, setProfilNamen] = useState(null);
+  useEffect(() => {
+    if (!mitProfilNamen) return undefined;
+    let lebt = true;
+    kontenNamenLesen().then((r) => { if (lebt) setProfilNamen(r); }, () => {});
+    return () => { lebt = false; };
+  }, [mitProfilNamen]);
+  const namen = useMemo(() => (mitProfilNamen ? namenMitProfil(namenAus(konten, personen), profilNamen) : namenAus(konten, personen)),
+    [konten, personen, profilNamen, mitProfilNamen]);
   // FIX10 : le Stamm lit `konten` [{ profil_id, name, aktiv }] — la même source de noms que Kalender et Lesen.
   // FIX10 r2 (verdict k97p F1) : dispo_team_konten() rend aussi les comptes désactivés (aktiv false) ; ils portent
   // `aktiv: false` et StammEditor ne les propose plus, sauf s'ils sont déjà connus du Stamm.
