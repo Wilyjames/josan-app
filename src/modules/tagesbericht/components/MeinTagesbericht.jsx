@@ -417,9 +417,13 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           onHeute={() => setDatum(heute)} />
         <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined}>
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
-            {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
+            {/* DESIGN3 (M3, audit n° 13) : en tête, seulement les brouillons (F1) et les Ablauf-Schritte ; « Wer liest meinen
+                Bericht? » descend EN BAS de la colonne (case [data-zwei=fuss], hors contrat §4 : un attribut, pas une classe) */}
+            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} /></> : entwuerfeBand}
             {kontext.vertretung}
-            {oben[0]}
+            {/* DESIGN3 (audit n° 2) : l'Übergabe/Rückgabe vit dans la vue Tag seulement. Hors Tag elle reste MONTÉE mais
+                cachée (hidden) : une note en cours de saisie survit au passage par KW, Monat ou Jahr (R1 du k97p). */}
+            {oben[0] ? <div data-zwei="uebergabe" data-anker="tagesbericht.uebergabe-fach" hidden={ansicht !== "tag" ? true : undefined}>{oben[0]}</div> : null}
             {kontext.auftraege}
           </div>
           {/* Design n° 16 : « Seit deinem letzten Bericht » (+ « Aus dem Cockpit »), UN bloc rempli par TagEditor (portail) —
@@ -446,6 +450,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
               : null}
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
+          {/* DESIGN3 (audit n° 13) : « Wer liest meinen Bericht? » (ou, clé datenschutz, DatenschutzTor) EN BAS de la colonne
+              de contexte, comme la maquette Main ; en une colonne, après les Ziele */}
+          <div data-zwei="fuss" data-anker="tagesbericht.kontext-fuss">{hinweisTeil}</div>
         </div>
         <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
       </div>

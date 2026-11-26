@@ -1158,4 +1158,98 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    tête restait plein) et la mention « Angeboten von {Funktion} · angenommen » en pastille, encre sur blanc. — */
 .tb-modul[data-design] .tb-funktion--weitergabe{border-style:dashed;border-inline-start-style:dashed}
 .tb-modul[data-design] .tb-funktion--weitergabe>.tb-funktion-kopf>.tb-weitergabe-marke{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px dashed var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-weight:650;overflow-wrap:break-word}
+
+/* ====== M8 design3 (m3/tb-design3, « le design TB.2 en prod ») — TOUT sous la clé tagesbericht:design : chaque sélecteur
+   passe par .tb-modul[data-design] (posé par le module sous la clé seulement) ; clé AUS, aucune règle ne prend. ====== */
+/* — design3 · n° 1 · LA BANDE DE NUIT DU MODULE. La bande commune de la maison (ZentraleBand, Ressort-Leiste de 56 px,
+   refonte/szene.js) devient, POUR LE MODULE TAGESBERICHT SEUL (data-anker zentrale.tagesbericht, et seulement quand
+   l'écran ouvert porte .tb-modul[data-design]), la bande de nuit des maquettes : carte au rayon 20, surtitre or en
+   petites capitales, titre 26 px, phrase, onglets de 44 px avec leur icône, l'actif en or. Les jetons --rf-* sont ceux
+   de la bande de la maison (szene.js), l'or local --tb3-or = l'accent de la maison éclairci : la même nuit en clair et en sombre. Aucune autre bande n'est touchée.
+   « Mein » (planche Main) : les pastilles à droite du titre. « Team » (export PNG de la gérante, variante « bande ») :
+   la pastille du sigle, puis une carte par onglet (libellé + sous-titre) sur une grille. — */
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;min-height:0;margin:0 0 var(--sp-4);padding:22px 28px;border:0;--tb3-or:color-mix(in srgb,var(--akzent) 80%,var(--rf-zahl-an));border-radius:20px;background:var(--rf-nacht);box-shadow:var(--sh-2);overflow:visible}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::before,:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::after{content:none;display:none}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:1 1 320px;height:auto;min-width:0;margin:0;padding:0;border:0;gap:16px}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ueber{display:block;margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--tb3-or)}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ueber::before{content:none;display:none}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{margin:0;font-size:26px;font-weight:650;letter-spacing:-.01em;line-height:1.15;color:var(--rf-creme);white-space:normal;overflow-wrap:break-word}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-satz{display:block;margin:0;font-size:14px;line-height:1.45;color:var(--rf-nacht-text);overflow-wrap:break-word}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;min-width:0;margin:0 0 0 auto;padding:0;overflow:visible}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:44px;height:auto;padding:0 18px;border:1px solid color-mix(in srgb,var(--rf-creme) 22%,var(--rf-nacht));border-radius:999px;background:transparent;color:var(--rf-creme);font-size:14px;font-weight:600;white-space:nowrap}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{display:inline-flex;flex:none;width:auto;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic svg{width:16px;height:16px}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:14px;font-weight:inherit;color:inherit}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied:hover{border-color:var(--rf-creme);background:var(--rf-nacht-hoch);color:var(--rf-weiss)}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied:focus-visible{outline:2px solid var(--rf-creme);outline-offset:2px}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an{border-color:var(--tb3-or);background:var(--tb3-or);color:var(--rf-nacht);font-weight:700}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
+/* Team (PNG « Team-Cockpit », variante bande) : la tête en ligne (pastille du sigle, surtitre, titre, phrase), puis la
+   grille des onglets : une carte par onglet, libellé + sous-titre, icône or ; l'actif en or plein. */
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;padding:28px}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:none;align-items:center}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;box-sizing:border-box;border-radius:12px;background:var(--rf-nacht-hoch);color:var(--tb3-or)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic svg{width:22px;height:22px}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:28px;font-weight:700}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin:0}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:12px 14px;border-radius:12px;border-color:var(--rf-nacht-linie);background:color-mix(in srgb,var(--rf-nacht-hoch) 70%,var(--rf-nacht));white-space:normal;text-align:left}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{padding-top:2px;color:var(--tb3-or)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an .zentrale-glied-ic{color:var(--rf-nacht)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:15px;font-weight:700;line-height:1.25;white-space:normal}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-u{position:relative;display:block;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:13px;font-weight:400;line-height:1.35;color:var(--rf-nacht-text)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an .zentrale-glied-u{color:var(--rf-nacht)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an{border-color:var(--tb3-or);background:var(--tb3-or);color:var(--rf-nacht)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{overflow:visible;height:auto;max-height:none}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-auto-rows:auto;align-content:start;align-items:stretch;height:auto}
+@media(max-width:640px){
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-direction:column;align-items:stretch;gap:12px;padding:18px 16px;border-radius:16px}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:none}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:22px}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex-wrap:nowrap;justify-content:flex-start;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic{display:none}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{padding:0 14px}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{display:none}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex-wrap:nowrap;overflow-x:auto}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{padding:18px 16px}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:22px}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{flex:0 0 auto;align-items:center;padding:0 14px;border-radius:999px;white-space:nowrap}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-u{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+/* — design3 · cadre Team (PNG) : la barre de période garde ses pastilles Jahr · Monat · KW à leur largeur (plus de tiers
+   étirés au bureau), le mois au centre. — */
+@media(min-width:641px){
+  .tb-modul[data-design] .tb-navi.tb-navi-team>button[data-periode]{flex:0 0 auto;min-width:4.5rem;padding:0 18px;border-radius:999px}
+}
+/* — design3 · n° 2 / n° 13 · la colonne de contexte : l'Übergabe n'y vit que dans la vue Tag (hors Tag : hidden) ;
+   « Wer liest meinen Bericht? » EN BAS (case [data-zwei=fuss]), un lien-carte discret. — */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe][hidden]{display:none}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]:empty{display:none}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]>button.tb-hinweis{align-self:stretch;gap:var(--sp-2);padding:0 var(--sp-4);border:1px solid var(--linie);border-radius:14px;background:var(--flaeche);color:var(--tx-body);font-size:var(--fs-sm);text-decoration:none}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]>button.tb-hinweis:hover{border-color:var(--linie-stark);color:var(--tinte)}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]>p.tb-hinweis{padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche)}
+/* — design3 · ZOOM (125–150 %) : deux colonnes dès 900 px CSS (hier 1024). 1366 ou 1440 px à 125 % (1093 / 1152 px
+   CSS) et même 1366 à 150 % (910 px) gardent le travail à gauche et le contexte à droite ; sous 1280 px la colonne de
+   contexte passe de 360 à 300 px, pour laisser au travail sa largeur. La grille reprend les cases de M9 (seit, oben,
+   woche, josan, unten) et y ajoute « fuss » (n° 13) ; même spécificité que les règles M9, posée après : elle les remplace. — */
+@media(min-width:900px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:calc(2 * var(--sp-4));row-gap:var(--sp-4);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)):has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit{grid-area:arbeit}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-seit{grid-area:seit}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-oben{grid-area:oben}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-woche{grid-area:woche}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-josan{grid-area:josan}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-unten{grid-area:unten}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>[data-zwei=fuss]{grid-area:fuss}
+}
+@media(min-width:1280px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{grid-template-columns:minmax(0,1fr) 360px}
+}
+/* ====== fin M8 design3 ====== */
 `;

@@ -74,7 +74,9 @@ const FAELLE = {
   "editor lesen": () => <TagEditor bericht={D.speicher.lesen({ von: "2026-11-10", bis: HEUTE })} datum={GESTERN} nurLesen />,
 };
 
-// Les empreintes de 08e40a60a5 (avant le lot), par carte et par cas.
+// Les empreintes de 08e40a60a5 (avant le lot), par carte et par cas. M8 design3 (m3/tb-design3, clé tagesbericht:design
+// seulement) : sous les deux cartes « saisie an… » (design allumée), « mein tag / kw / monat / gestern / band » re-mesurés —
+// la case « Wer liest meinen Bericht? » descend en bas de la colonne de contexte (n° 13) ; aucune autre carte ne bouge.
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -155,12 +157,12 @@ const EMPREINTE = {
   // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   // M9 schrift2 (26.11, demande de la GF) : cette carte allume tagesbericht:design ; « Schrift » et « Größe » quittent le dessus du jour pour la barre d'outils de chaque Kasten — écrans remesurés, la tête d'avant rendue par ce banc redonne celles d'avant.
   "saisie an": {
-    "mein tag": "2b9d4af8126d890285b46518e94ea73481870323d586deb0ee21af925521c349",
-    "mein kw": "48642dfe62a03d85c3d36f4c20e600b32265bb8740ee1ef92a423aefbfbd271d",
-    "mein monat": "371f5189f27b81f9cd4f4cc8c2e164c470c32168e97643e01a4a924a478876ac",
-    "mein gestern": "7a125fe52e4dbc396ac3de8c53dca8e6474346e18c8bbdd3fe00214398e0d68d",
+    "mein tag": "ab010705b7ecb95d32e794b9e5c575492b3718fc5d2f48738bc639c04bf3b9c1",
+    "mein kw": "dd9b0abf702d405656d5ead8ff77c2beb66c6dc5b68a44154b6feea9092987ff",
+    "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
+    "mein gestern": "354fd4960301478f2f59948c82cfabd26cc21799287ba7b102f139ef843df083",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "8e6584563ecb702ed4b8c1e4d4740cd3ba696332844f2993834e504d5c6c1c7a",
+    "mein band": "0e11fe5dfc1f6c17269f1081bff266b26d017cc652de189036890d0589f82a4a",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
@@ -177,12 +179,12 @@ const EMPREINTE = {
   // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   // M9 schrift2 (26.11, demande de la GF) : cette carte allume tagesbericht:design ; « Schrift » et « Größe » quittent le dessus du jour pour la barre d'outils de chaque Kasten — écrans remesurés, la tête d'avant rendue par ce banc redonne celles d'avant.
   "saisie an, kompakt aus": {
-    "mein tag": "2b9d4af8126d890285b46518e94ea73481870323d586deb0ee21af925521c349",
-    "mein kw": "48642dfe62a03d85c3d36f4c20e600b32265bb8740ee1ef92a423aefbfbd271d",
-    "mein monat": "371f5189f27b81f9cd4f4cc8c2e164c470c32168e97643e01a4a924a478876ac",
-    "mein gestern": "7a125fe52e4dbc396ac3de8c53dca8e6474346e18c8bbdd3fe00214398e0d68d",
+    "mein tag": "ab010705b7ecb95d32e794b9e5c575492b3718fc5d2f48738bc639c04bf3b9c1",
+    "mein kw": "dd9b0abf702d405656d5ead8ff77c2beb66c6dc5b68a44154b6feea9092987ff",
+    "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
+    "mein gestern": "354fd4960301478f2f59948c82cfabd26cc21799287ba7b102f139ef843df083",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "8e6584563ecb702ed4b8c1e4d4740cd3ba696332844f2993834e504d5c6c1c7a",
+    "mein band": "0e11fe5dfc1f6c17269f1081bff266b26d017cc652de189036890d0589f82a4a",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
