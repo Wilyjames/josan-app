@@ -11,6 +11,8 @@ import { tt } from "../../../i18n.js";
 import ZeitWahl from "./ZeitWahl.jsx";
 import { terminId, terminVorschlagen, TERMIN_ORT_MAX } from "../zielgespraechTermin.js";
 import { planGrenzen } from "../zielgespraech.js";
+import { zielgespraechRepository } from "../zielgespraechRepository.js";
+import { zielgespraechNeuLaden } from "../zielgespraechHooks.js";
 
 export default function ZielgespraechTermin({ g, heute }) {
   const basis = "tb-zgtermin-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "");
@@ -34,7 +36,7 @@ export default function ZielgespraechTermin({ g, heute }) {
     setLaeuft(true);
     const r = await terminVorschlagen({ personId: g.profil_id, datum, zeit: zeit || "", ort, id });
     setLaeuft(false);
-    if (r && r.ok) { setM({ text: tt("Termin im Chat vorgeschlagen"), fehler: false }); setOffen(false); setId(terminId()); }
+    if (r && r.ok) { await zielgespraechRepository.terminRefSchreiben(g, r.id); zielgespraechNeuLaden(); setM({ text: tt("Termin im Chat vorgeschlagen"), fehler: false }); setOffen(false); setId(terminId()); }
     else setM({ text: (r && r.fehler) || tt("Termin nicht gesendet"), fehler: true });
   };
   return (
