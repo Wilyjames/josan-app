@@ -348,6 +348,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // Design n° 16 (clé design, sa saisie, vue Tag) : UN seul bloc « Seit deinem letzten Bericht » en tête du contexte —
   //  le Geplant du dernier jour (GeplantBlock) puis, sous la clé vorschlag, « Aus dem Cockpit » sans sa section doublon
   const seitKontext = !!fach && !nurLesen;
+  // Design n° 13 (clé design, sans schnell qui le fait déjà) : après un 40001, la relecture part d'elle-même et la
+  //  saisie qui diffère se montre en DEUX colonnes « Auf dem Server » | « Deine Eingabe (dieses Gerät) » — la personne
+  //  choisit ; rien ne s'applique seul, rien de tapé ne se perd. Sans saisie qui diffère : le bandeau « Neu laden ».
+  const designKonflikt = !schnell && !nurLesen && sicher(() => tagesberichtDesignAn() === true, false);
   const [, setAbendDa] = useState(0);
 
   // L'état qui vit entre deux rendus sans en provoquer : le brouillon courant, la version LUE,
@@ -388,6 +392,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         if (z.timer) { clearTimeout(z.timer); z.timer = null; }
         setFehler(null);
         setStand("konflikt");
+        if (designKonflikt && z.neuLaden) z.neuLaden();          // n° 13 : relire tout de suite, puis proposer
         return;
       }
       if (out.ohneNetz || (!out.code && offline())) { setStand("offline"); return; }
@@ -468,7 +473,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     }
   };
 
-  useEffect(() => { Object.assign(box.current, { speichern, planen, aufsetzen, serverTag, markenSenden }); });
+  useEffect(() => { Object.assign(box.current, { speichern, planen, aufsetzen, serverTag, markenSenden, neuLaden }); });
 
   // Un autre jour, ou une version neuve relue du serveur (après « Neu laden », ou d'un autre
   // appareil) : le brouillon repart du serveur — sauf pendant une frappe, et sauf notre propre écho.
@@ -659,8 +664,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       const z = box.current;
       if (z.dirty) ablegen();
       else if (leer) ablageLoeschen(z.schluessel);
-      else if (schnell) {
-        // F1 · « Server behalten » : la saisie écartée quitte aussi le brouillon local (elle ne reviendra pas au montage)
+      else if (schnell || designKonflikt) {
+        // F1 (et Design n° 13) · « Server behalten » : la saisie écartée quitte aussi le brouillon local (elle ne reviendra pas au montage)
         const roh = ablageLesen(z.schluessel);
         if (roh && typeof roh === "object" && Array.isArray(roh.beruehrt)) ablageSchreiben(z.schluessel, { ...roh, beruehrt: roh.beruehrt.filter((k) => k !== ziel) });
       }
@@ -807,7 +812,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             </JosanWahl>
             {statusFehler ? <span id={statusId + "-fehler"} className="tb-fehler" role="alert">{statusFehler}</span> : null}
             {rest && rest.status != null ? (
-              <EingabeRest ziel="status" wert={rest.status ? statusLabel(rest.status) : tt("Kein Status")} onRest={(n) => restNehmen("status", n)} />
+              <EingabeRest ziel="status" wert={rest.status ? statusLabel(rest.status) : tt("Kein Status")} onRest={(n) => restNehmen("status", n)}
+                {...(designKonflikt ? { server: entwurf.status ? statusLabel(entwurf.status) : tt("Kein Status") } : {})} />
             ) : null}
           </span>
         )}
@@ -823,7 +829,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
         {!nurLesen && rest && rest.zeit ? (
           <EingabeRest ziel="zeit" wert={(rest.zeit.von || "—") + "–" + (rest.zeit.bis || "—")} onRest={(n) => restNehmen("zeit", n)}
-            {...(schnell ? { server: (entwurf.von || "—") + "–" + (entwurf.bis || "—") } : {})} />
+            {...(schnell || designKonflikt ? { server: (entwurf.von || "—") + "–" + (entwurf.bis || "—") } : {})} />
         ) : null}
         </>)}
 
@@ -897,7 +903,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   {...(diktatBereit ? { feldZusatz: (feld) => <DiktatKnopf feldLabel={tt((FELDER.find((x) => x.key === feld) || {}).label || "")}
                     onText={(text) => diktatNehmen(t.id, feld, text)} /> } : {})}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
-                  {...(schnell ? { zweiSpalten: true } : {})}
+                  {...(schnell || designKonflikt ? { zweiSpalten: true } : {})}
                   {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
                   {...(schnell && schmal ? { zu: zuFuer(t.id), onZu: (zu) => zuSetzen(t.id, zu) } : {})}
                   zusatz={zusatzVereint(

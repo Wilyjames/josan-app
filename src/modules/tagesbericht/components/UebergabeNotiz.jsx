@@ -24,6 +24,8 @@ import {
 } from "../uebergabe.js";
 import { tagesberichtDesignAn } from "../schalter.js";
 import { nameVon } from "../erinnerung.js";
+// Design TB.2 n° 13 (M9, clé tagesbericht:design) : le conflit de version en deux colonnes, comme le jour.
+import { EingabeRest } from "./ThemaKarte.jsx";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const text = (x) => (typeof x === "string" ? x : "");
@@ -34,6 +36,9 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft }) {
   const notiz = funktion && funktion.notiz && typeof funktion.notiz === "object" ? funktion.notiz : null;
   const [entwurf, setEntwurf] = useState(null);   // null = lecture ; texte = en saisie
   const [meldung, setMeldung] = useState("");
+  // n° 13 : après un PT409 avec une saisie locale, « Auf dem Server » | « Deine Eingabe (dieses Gerät) » (la relecture
+  //  part d'elle-même, useUebergabe) ; la personne choisit, rien ne s'applique seul. AUS : le message d'hier.
+  const [konflikt, setKonflikt] = useState(false);
   const bearbeiten = entwurf !== null || !notiz;
   const wert = entwurf !== null ? entwurf : (notiz ? text(notiz.text) : "");
   const fehler = uebergabePruefen(wert);
@@ -53,8 +58,15 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft }) {
     return true;
   };
   const speichern = async () => {
+    const lokal = wert;
     const r = await schreiben(notiz ? { id: notiz.id, text: uebergabeText(wert) }
       : { fenster_id: fenster.fenster_id, funktion_id: funktion.funktion_id, text: uebergabeText(wert) }, notiz ? notiz.version : null);
+    if (r && typeof r === "object" && r.fehler != null && KONFLIKT_CODES.includes(r.code) && uebergabeText(lokal)
+      && tagesberichtDesignAn() === true) {
+      setEntwurf(lokal); setKonflikt(true); setMeldung("");
+      return;
+    }
+    setKonflikt(false);
     if (antwort(r)) setEntwurf(null);
   };
   const archivieren = async () => {
@@ -68,6 +80,10 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft }) {
       {meldung ? <p className="tb-fehler" role="alert">{meldung}</p> : null}
       {bearbeiten ? (
         <div className="tb-uebergabe-form">
+          {konflikt ? (
+            <EingabeRest ziel={"uebergabe." + text(funktion && funktion.funktion_id)} wert={wert} server={notiz ? text(notiz.text) : ""}
+              onRest={(nehmen) => { setKonflikt(false); if (!nehmen) setEntwurf(null); }} />
+          ) : null}
           <label className="tb-feld-label" htmlFor={feldId}>{tt("Übergabe-Notiz für {Funktion}").replace("{Funktion}", name)}</label>
           <textarea id={feldId} className="tb-feld-text" rows={4} maxLength={UEBERGABE_MAX} value={wert}
             placeholder={tt("Was ist offen? Wo liegt was? Was ist bis wann zu tun?")} aria-describedby={zaehlerId}
