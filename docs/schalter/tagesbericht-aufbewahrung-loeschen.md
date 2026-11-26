@@ -26,9 +26,9 @@ Entscheid §0 Q5 des Inhabers: Aufbewahrung „Ende des Jahres + 3 Jahre“ mit 
 
 ## AN (`"an"`)
 
-- Der echte Lauf (`p_ausfuehren => true`) sperrt die **16 Tabellen** der geschlossenen Liste (Stand `20261125370000`, siehe „Geschlossene Liste — 16 Tabellen“ unten; SHARE ROW EXCLUSIVE bis zum Ende der Transaktion), zählt VORHER, löscht in der dort genannten Reihenfolge alles, was vor der Grenze fällig ist, zählt NACHHER. `grenze = 01.01.(Jahr(Stichtag) − 3)`: ein Tag des Jahres J bleibt bis 31.12.(J+3). (Bis `20261125110000` waren es drei Tabellen: `tagesbericht_eintraege`, `tagesbericht_tage`, `tagesbericht_erinnerungen`.)
+- Der echte Lauf (`p_ausfuehren => true`) sperrt die **16 Tabellen** der geschlossenen Liste (Stand `20261125420000`, siehe „Geschlossene Liste — 16 Tabellen und zwei Schlüssel von `app_state`“ unten; SHARE ROW EXCLUSIVE bis zum Ende der Transaktion) und die Zeilen `state:ketten` und `state:koordination` von `app_state` (`FOR UPDATE`), zählt VORHER, löscht in der dort genannten Reihenfolge alles, was vor der Grenze fällig ist, zählt NACHHER. `grenze = 01.01.(Jahr(Stichtag) − 3)`: ein Tag des Jahres J bleibt bis 31.12.(J+3). (Bis `20261125110000` waren es drei Tabellen: `tagesbericht_eintraege`, `tagesbericht_tage`, `tagesbericht_erinnerungen`.)
 - `vorher − geloescht = nachher` und `geloescht = faellig`, sonst `P0001` und **alles** zurück (nichts gelöscht, kein Protokoll). Wiederholbar: ein zweiter Lauf löscht 0.
-- Nie die Stammdaten, `event_log`, `app_state`, Lohn, Zeit, Urlaub, Abwesenheit. Kein neues Recht.
+- Nie die Stammdaten, `event_log`, Lohn, Zeit, Urlaub, Abwesenheit. In `app_state` **nur** zwei Schlüssel, und dort nur Fälliges: in `state:ketten` die fälligen Ablauf-Dossiers (`funktion_folge`, `20261125410000`), in `state:koordination` die Aufgaben der Schritte genau dieser Dossiers (`20261125420000`); jede andere Kette, jede andere Aufgabe, jeder andere Schlüssel bleibt. Kein neues Recht.
 
 ## Stichtag
 
@@ -66,9 +66,11 @@ update public.app_config set value = value || '{"tagesbericht:aufbewahrung_loesc
 - Wirkung: sofort am Server (nächster Aufruf).
 - **Keine Daten werden entfernt**: das Löschprotokoll bleibt. Was nach Ablauf gelöscht wurde, kommt nicht zurück (das ist der Zweck).
 
-## Geschlossene Liste — 16 Tabellen (Stand `20261125390000`)
+## Geschlossene Liste — 16 Tabellen und zwei Schlüssel von `app_state` (Stand `20261125420000`)
 
-Letzter Schreiber von `tagesbericht_aufbewahrung_purgen`: `20261125110000` (A+1b, 3 Tabellen) → A+3 `20261125310000` (12) → D4 `20261125320000` (13) → E4-Purge `20261125360000` (15) → G1-Purge `20261125370000` (**16**) → R4 `20261125390000` (16 ; nur die Regel des Fensters und seiner Übergabe-Notizen ändert sich). Gleicher Schlüssel, gleiche Frist, Probelauf als Standard, gleiche Zählung (`vorher − geloescht = nachher`, im echten Lauf `geloescht = faellig`, sonst `P0001` und alles zurück). Das Protokoll zählt die 16 Tabellen (nur Zahlen).
+Letzter Schreiber von `tagesbericht_aufbewahrung_purgen`: `20261125110000` (A+1b, 3 Tabellen) → A+3 `20261125310000` (12) → D4 `20261125320000` (13) → E4-Purge `20261125360000` (15) → G1-Purge `20261125370000` (**16**) → R4 `20261125390000` (16 ; nur die Regel des Fensters und seiner Übergabe-Notizen ändert sich) → G2 `20261125410000` (16 + die Ablauf-Dossiers in `state:ketten`) → G2b `20261125420000` (16 + die Dossiers + die Aufgaben ihrer Schritte in `state:koordination`). Gleicher Schlüssel, gleiche Frist, Probelauf als Standard, gleiche Zählung (`vorher − geloescht = nachher`, im echten Lauf `geloescht = faellig`, sonst `P0001` und alles zurück). Das Protokoll zählt die 16 Tabellen, `tagesbericht_ablauf_dossiers` und `tagesbericht_ablauf_aufgaben` (nur Zahlen).
+
+**Ablauf-Dossiers und ihre Aufgaben (G2 `20261125410000`, G2b `20261125420000`; Einzelheiten in `tagesbericht-ablauf.md`):** ein Dossier `funktion_folge` von `state:ketten` ist fällig, wenn `coalesce(Ende, Beginn) < grenze` (Ende = letzte datierte Tatsache des Ablaufs). Mit ihm gehen die Aufgaben `kette:<Dossier>:folge_<n>` seiner Schritte aus `state:koordination.todos` — nur diese; die anderen Ketten, Aufgaben und Teile der Schlüssel bleiben in ihrer Reihenfolge. Je Schlüssel eine Schreibung unter der gelesenen Version (`FOR UPDATE`, sonst `PT409`). `state:ketten` unlesbar → nichts; `state:koordination` unlesbar oder `todos` null → kein Dossier, keine Aufgabe; fehlt sie → Dossiers nach ihren eigenen Daten, keine Aufgabe. Nicht gelöscht: die Einträge im Verlauf der App (Start, Freigabe, Abbruch, Aufgaben) und die Vorlagen. Bancs: `purge-ablauf-pglite`, `purge-ablauf-aufgaben-pglite`. Rückweg: `supabase/rollback/20261125420000_tagesbericht_purge_ablauf_aufgaben_inverse.sql` (Körper von `20261125410000` aufs Byte), dann `…410000…_inverse.sql`; schon Gelöschtes kommt nicht zurück.
 
 Reihenfolge der DELETE (= Reihenfolge, die die Fremdschlüssel verlangen; jede Zeile nennt, wann sie fällig ist):
 
@@ -91,7 +93,7 @@ Reihenfolge der DELETE (= Reihenfolge, die die Fremdschlüssel verlangen; jede Z
 
 **Regel Zielgespräch / Ziel (E4, `20261125360000`):** Ein Zielgespräch ist fällig, wenn `datum < grenze` (der Tag des Gesprächs; auch Vorbereitung, Protokoll und Stellungnahme gehen mit ihm). Ein Ziel ist fällig, wenn `bis < grenze` — **außer** es wird von einem bleibenden Eintrag (`ziel_id`), von einem bleibenden Ziel (`folgt_auf`) oder von einem **bleibenden Zielgespräch** zitiert: dann bleibt es, und mit ihm seine ganze Kette `folgt_auf` (rekursiv), seine Meilensteine und die Verknüpfung des bleibenden Gesprächs. Nichts wird umgeschrieben, um ein Ziel freizugeben; der Lauf hebt nie `23503`.
 
-Nie in der Liste: Stammdaten (Funktionen, Themen, Zuordnungen, Personen, Signale, Einstellungen, `tagesbericht_funktion_abteilungen`), `tagesbericht_lernentscheide` (ohne Person), das Löschprotokoll, `tagesbericht_auftraege` (siehe R-c), Lohn, Zeit, Urlaub, Abwesenheiten der Personalabteilung, `event_log`, `app_state`.
+Nie in der Liste: Stammdaten (Funktionen, Themen, Zuordnungen, Personen, Signale, Einstellungen, `tagesbericht_funktion_abteilungen`), `tagesbericht_lernentscheide` (ohne Person), das Löschprotokoll, `tagesbericht_auftraege` (siehe R-c), Lohn, Zeit, Urlaub, Abwesenheiten der Personalabteilung, `event_log`, `app_state` außer den fälligen Ablauf-Dossiers in `state:ketten` und den Aufgaben ihrer Schritte in `state:koordination` (siehe oben).
 
 ### Entscheidungen der Inhaberin
 
@@ -107,5 +109,5 @@ Gleicher Schlüssel, gleiche Frist (Jahresende + 3 Jahre), Probelauf als Standar
 gelesene Fäden, „Braucht GF“, Weitergaben (Tag < Grenze); Messpunkte (Tag < Grenze), Meilensteine und Ziele, deren Zeitraum vor
 der Grenze endet (ein Ziel bleibt, solange ein bleibendes Ziel oder ein bleibender Eintrag darauf verweist); „Kann nicht
 vertreten“ (Tag < Grenze) und Abwesenheitsfenster, die vor der Grenze enden („bis auf Weiteres“ nie). Nie: Stammdaten, Lohn,
-Zeit, Urlaub, Abwesenheiten der Personalabteilung, event_log, app_state. Das Protokoll zählt die 12 Tabellen (vorher, fällig,
+Zeit, Urlaub, Abwesenheiten der Personalabteilung, event_log, app_state (Stand A+3 ; seit `20261125410000` / `20261125420000` siehe oben). Das Protokoll zählt die 12 Tabellen (vorher, fällig,
 gelöscht, nachher).

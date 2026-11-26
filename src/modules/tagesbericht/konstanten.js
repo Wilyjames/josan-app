@@ -88,7 +88,10 @@ export const HINWEIS_FASSUNG = 1;
  *  propriétaire) monte cette constante ET, dans le même lot, une migration qui recrée tagesbericht_hinweis_textfassung()
  *  à la même valeur (banc hinweis-angaben-pglite ⑧bis) ; ordre de déploiement (A3) : le client d'abord, puis la
  *  migration du texte. Textfassung 2 (20261125400000) : le texte complet avec Wiederkehrende Aufgaben, Ziele,
- *  Zielgespräch, Vorschlag aus dem Cockpit et Abläufe, et le Widerspruch du Vorschlag sous « Deine Rechte ». */
+ *  Zielgespräch, Vorschlag aus dem Cockpit et Abläufe, et le Widerspruch du Vorschlag sous « Deine Rechte ».
+ *  20261125420000 (correctif (a), R1) : la phrase Aufbewahrung des Abläufe dit ce que 410000 + 420000 effacent (dossier
+ *  et tâches de ses étapes) et ce qui reste (Verlauf de la App) — Textfassung RESTE 2 : 400000 n'est posée nulle part,
+ *  le texte v2 n'a jamais été montré. */
 export const HINWEIS_TEXT_FASSUNG = 2;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
@@ -173,8 +176,11 @@ export const HINWEIS_TEXT = [
     + "sieht, wer die nächste Funktion heute trägt (auch eine Vertretung); ein Grund wird nie angezeigt. Die "
     + "Geschäftsführung und die Administration sehen die Träger der Funktionen ihrer Abläufe, höchstens sieben Tage "
     + "zurück und voraus. Ein Ablauf liest keine Lohndaten und verweist auf keine. Aufbewahrung: bis zum Ende des "
-    + "dritten Kalenderjahres nach dem Abschluss des Ablaufs, danach werden die Angaben zum Ablauf gelöscht; die "
-    + "Aufgaben der einzelnen Schritte nach den Regeln der Aufgabenverwaltung der App. Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
+    + "dritten Kalenderjahres nach dem Abschluss des Ablaufs — bei einem abgebrochenen oder noch offenen Ablauf nach "
+    + "seiner letzten Bearbeitung —, danach werden die Angaben zum Ablauf und die Aufgaben seiner Schritte gelöscht. "
+    + "Nicht gelöscht werden dabei die Einträge im Verlauf der App, die festhalten, wer einen Ablauf gestartet, einen "
+    + "Schritt freigegeben, weitergegeben oder erledigt oder den Ablauf abgebrochen hat; sie bleiben im Verlauf der App. "
+    + "Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
   "Deine Rechte: Auskunft (Art. 15) — unter „Meine Daten“; Berichtigung (Art. 16) — du änderst deinen Bericht "
     + "selbst; Löschung (Art. 17) — „Verlauf schwärzen“ unter „Meine Daten“ oder Antrag an die Geschäftsführung; "
     + "Einschränkung (Art. 18); Datenübertragbarkeit (Art. 20) — „Als Datei herunterladen“; Widerspruch (Art. 21), "
