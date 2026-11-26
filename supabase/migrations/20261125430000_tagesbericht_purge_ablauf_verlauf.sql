@@ -3,7 +3,8 @@
 -- Décision de la propriétaire : le Verlauf d'un Ablauf est gardé 3 ans. Les entrées du Verlauf de la App qui portent
 -- sur un dossier d'Ablauf purgé, ou sur les tâches de ses étapes, sont effacées par la même purge, selon la même règle
 -- que le dossier (fin de la 3e année civile, même v_weg). EXTENSION NOMMÉE ET ÉTROITE de l'exception de DELETE :
--- seulement ces entrées-là, rien d'autre du journal. Avec elles (NIT1) : les rappels de leurs tâches et leurs avis.
+-- seulement ces entrées-là, rien d'autre du journal. Avec elles (NIT1) : les rappels de leurs tâches (données des
+-- tâches effacées par G2b). Les avis (notifications) NE sont PAS couverts (décision M8) : ils suivent leur règle (S2).
 -- Aucun effet tant que read_from « tagesbericht:aufbewahrung_loeschen » est absente : la purge réelle l'exige (42501).
 -- La dernière définition de tagesbericht_aufbewahrung_purgen est celle de 20261125420000 : la règle s'ajoute ICI
 -- (on ne réécrit jamais une migration posée).
@@ -19,16 +20,13 @@
 --      les tranches du journal d'app_state (state:eventlog, state:eventlog_tag_*, state:eventlog_archiv,
 --      state:eventlog_archiv_tag_*) et leur copie archiv.eventlog_kv_tage. Les autres entrées restent, dans leur ordre.
 --    · LES RAPPELS — clés « kette:<dossier>:folge_<n> » de state:aufgabenerinnerung et state:aufgabenerinnerung-zurueck.
---    · LES AVIS — lignes de public.notifications (et entrées de state:notifv2) dont l'id est « kette:<dossier>:
---      ja-noetig:… », « aufgabe:kette:<dossier>:folge_<n>:… » ou « aufgabe-zugewiesen:kette:<dossier>:folge_<n>:… » :
---      un DELETE BORNÉ aux lignes comptées et verrouillées (FOR UPDATE).
---    Comptes (des nombres) : tagesbericht_ablauf_verlauf, _verlauf_archiv, _erinnerungen, _notifications, _notifv2
+--    Comptes (des nombres) : tagesbericht_ablauf_verlauf, _verlauf_archiv, _erinnerungen
 --    (vorher = ce qui porte sur un Ablauf quelconque, faellig = ce qui porte sur un dossier effacé).
 --    · PRUDENCE : une clé absente, vide, illisible ou d'une autre forme (une tranche évincée est un renvoi, pas un
 --      tableau) → 0, jamais écrite ; seules les tranches qui contiennent « funktion_folge: » sont lues.
 --    · ÉCRITURE : au réel, verrous FOR UPDATE APRÈS state:ketten et state:koordination (ordre de 410000/420000, et de
---      270000 qui ne verrouille que state:ketten) : les deux registres de rappels et state:notifv2, les avis visés,
---      les tranches du journal (ordre des clés), leur copie d'archive. Chaque clé d'app_state écrite l'est UNE fois,
+--      270000 qui ne verrouille que state:ketten) : les deux registres de rappels, les tranches du journal (ordre des
+--      clés), leur copie d'archive. Chaque clé d'app_state écrite l'est UNE fois,
 --      sous la version lue, version + 1 ; PT409 si elle a bougé (jamais le code de sérialisation). À blanc : compté,
 --      rien écrit, version comprise.
 --    Mêmes verrous qu'avant : service_role seul, à blanc par défaut, la clé propre tagesbericht:aufbewahrung_loeschen,
@@ -38,8 +36,8 @@
 --
 -- NON TOUCHÉ : public.event_log (le Verlauf écrit en table depuis le 02.11 : s2_aufbewahrung_purgen l'efface après
 -- 6 mois — la partition d'un mois part quand sa fin a 6 mois, cron le 2 du mois — et audit_kette interdit d'en retirer
--- une ligne seule) ; un rappel groupé qui nomme aussi une autre tâche ; state:notifstatus (marques lu/accusé par id,
--- sans contenu) ; state:eventlog_archiv_stand (compteur) ; les clés demo:* ; les modèles (tagesbericht_ablaeufe).
+-- une ligne seule) ; un rappel groupé qui nomme aussi une autre tâche ; les avis (public.notifications,
+-- state:notifv2, state:notifstatus : hors de l'autorisation de la propriétaire, décision M8 ; la table suit S2, 6 mois) ; state:eventlog_archiv_stand (compteur) ; les clés demo:* ; les modèles (tagesbericht_ablaeufe).
 -- PAIE : aucun lien (aucune table ni fonction Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel ; les dossiers
 -- « abwesenheit » de state:ketten et leur Verlauf ne sont jamais visés).
 -- ROLLBACK : supabase/rollback/20261125430000_tagesbericht_purge_ablauf_verlauf_inverse.sql remet le corps de
@@ -60,8 +58,8 @@ end
 $garde$;
 
 -- ① ---------------------------------------------------------------------------
--- tagesbericht_aufbewahrung_purgen : corps POSÉ PAR 20261125420000 MOT POUR MOT, plus le Verlauf, les rappels et les
--- avis des dossiers effacés (G2c).
+-- tagesbericht_aufbewahrung_purgen : corps POSÉ PAR 20261125420000 MOT POUR MOT, plus le Verlauf et les rappels des
+-- dossiers effacés (G2c).
 create or replace function public.tagesbericht_aufbewahrung_purgen(p_stichtag date default null,
   p_ausfuehren boolean default false)
 returns jsonb
@@ -104,7 +102,7 @@ declare
   v_aufg_alle int := 0;
   v_aufg_weg int := 0;
   v_tneu jsonb;
-  -- G2c (20261125430000) : le Verlauf, les rappels et les avis des dossiers Ablauf effacés
+  -- G2c (20261125430000) : le Verlauf et les rappels des dossiers Ablauf effacés
   v_vb record;
   v_varr jsonb;
   v_vneu jsonb;
@@ -126,11 +124,6 @@ declare
   v_erin_alle int := 0;
   v_erin_weg int := 0;
   v_erin_nach int := 0;
-  v_nv2_alle int := 0;
-  v_nv2_weg int := 0;
-  v_nv2_nach int := 0;
-  v_notif_alle int := 0;
-  v_notif_ids uuid[] := '{}'::uuid[];
 begin
   if s > heute then
     raise exception 'Stichtag liegt in der Zukunft' using errcode = '22023';
@@ -323,21 +316,17 @@ begin
   -- les tranches qui contiennent « funktion_folge: » sont lues. La table public.event_log n'est PAS touchée (S2 la
   -- purge à 6 mois, et la chaîne audit_kette interdit d'en retirer une ligne).
   -- Avec eux : les rappels de ces tâches (state:aufgabenerinnerung, state:aufgabenerinnerung-zurueck : clé = id de
-  -- tâche) et leurs avis (public.notifications.quelle_id, state:notifv2[].id : « kette:<dossier>:ja-noetig:… »,
-  -- « aufgabe:kette:<dossier>:folge_<n>:… », « aufgabe-zugewiesen:kette:<dossier>:folge_<n>:… »).
+  -- tâche ; des données des tâches effacées par G2b). Les avis (public.notifications, state:notifv2) NE sont PAS
+  -- touchés : l'autorisation de la propriétaire ne les couvre pas (décision M8) ; ils suivent leur règle (S2).
   -- Comptés (des nombres) : vorher = ce qui porte sur un Ablauf quelconque, faellig = ce qui porte sur un dossier
   -- effacé. PRUDENCE : une valeur absente, illisible ou d'une autre forme compte 0 et n'est jamais écrite.
-  -- VERROUS (au réel, après state:ketten et state:koordination) : les deux registres de rappels et state:notifv2, les
-  -- avis visés, les tranches du journal (ordre des clés), leur copie d'archive ; chaque clé d'app_state écrite l'est
-  -- sous sa version lue (version + 1, PT409).
+  -- VERROUS (au réel, après state:ketten et state:koordination) : les deux registres de rappels, les tranches du
+  -- journal (ordre des clés), leur copie d'archive ; chaque clé d'app_state écrite l'est sous sa version lue
+  -- (version + 1, PT409).
   if aus then
     perform 1 from public.app_state a
-     where a.key in ('state:aufgabenerinnerung', 'state:aufgabenerinnerung-zurueck', 'state:notifv2')
+     where a.key in ('state:aufgabenerinnerung', 'state:aufgabenerinnerung-zurueck')
      order by a.key for update;
-    select coalesce(array_agg(q.id order by q.id), '{}'::uuid[]) into v_notif_ids
-      from (select n.id from public.notifications n
-             where strpos(coalesce(n.quelle_id, ''), 'funktion_folge:') > 0 and coalesce(coalesce(substring(n.quelle_id from '^kette:(.*):ja-noetig:'), substring(n.quelle_id from '^aufgabe:kette:(.*):folge_[0-9]+:'), substring(n.quelle_id from '^aufgabe-zugewiesen:kette:(.*):folge_[0-9]+:')) = any (v_wegids), false)
-             order by n.id for update) q;
     if cardinality(v_wegids) > 0 then
       perform 1 from public.app_state a
        where (a.key in ('state:eventlog', 'state:eventlog_archiv') or a.key like 'state:eventlog\_tag\_%'
@@ -350,13 +339,7 @@ begin
          order by e.key for update;
       end if;
     end if;
-  else
-    select coalesce(array_agg(n.id order by n.id), '{}'::uuid[]) into v_notif_ids
-      from public.notifications n
-     where strpos(coalesce(n.quelle_id, ''), 'funktion_folge:') > 0 and coalesce(coalesce(substring(n.quelle_id from '^kette:(.*):ja-noetig:'), substring(n.quelle_id from '^aufgabe:kette:(.*):folge_[0-9]+:'), substring(n.quelle_id from '^aufgabe-zugewiesen:kette:(.*):folge_[0-9]+:')) = any (v_wegids), false);
   end if;
-  select count(*)::int into v_notif_alle from public.notifications n
-   where strpos(coalesce(n.quelle_id, ''), 'funktion_folge:') > 0 and left(coalesce(coalesce(substring(n.quelle_id from '^kette:(.*):ja-noetig:'), substring(n.quelle_id from '^aufgabe:kette:(.*):folge_[0-9]+:'), substring(n.quelle_id from '^aufgabe-zugewiesen:kette:(.*):folge_[0-9]+:')), ''), 15) = 'funktion_folge:';
   -- les deux registres de rappels : { <id de tâche> : <jour> }
   for v_vb in select a.key, a.value, a.version from public.app_state a
                where a.key in ('state:aufgabenerinnerung', 'state:aufgabenerinnerung-zurueck') order by a.key loop
@@ -376,28 +359,6 @@ begin
     v_erin_weg := v_erin_weg + v_vw;
     v_erin_nach := v_erin_nach + (select count(*)::int from jsonb_object_keys(v_vneu) o(key)
                                    where left(coalesce(substring(o.key from '^kette:(.*):folge_[0-9]+$'), ''), 15) = 'funktion_folge:');
-    if v_vw > 0 then
-      v_wkeys := v_wkeys || v_vb.key::text; v_wvers := v_wvers || v_vb.version::bigint; v_wwerte := v_wwerte || v_vneu::text;
-    end if;
-  end loop;
-  -- la copie des avis dans le KV : [ { id, … } ]
-  for v_vb in select a.key, a.value, a.version from public.app_state a where a.key = 'state:notifv2' loop
-    begin
-      v_varr := nullif(v_vb.value, '')::jsonb;
-    exception when others then
-      continue;   -- illisible : 0
-    end;
-    continue when jsonb_typeof(v_varr) is distinct from 'array';
-    select count(*) filter (where jsonb_typeof(x.e) = 'object' and left(coalesce(coalesce(substring(x.e ->> 'id' from '^kette:(.*):ja-noetig:'), substring(x.e ->> 'id' from '^aufgabe:kette:(.*):folge_[0-9]+:'), substring(x.e ->> 'id' from '^aufgabe-zugewiesen:kette:(.*):folge_[0-9]+:')), ''), 15) = 'funktion_folge:'),
-           count(*) filter (where jsonb_typeof(x.e) = 'object' and coalesce(coalesce(substring(x.e ->> 'id' from '^kette:(.*):ja-noetig:'), substring(x.e ->> 'id' from '^aufgabe:kette:(.*):folge_[0-9]+:'), substring(x.e ->> 'id' from '^aufgabe-zugewiesen:kette:(.*):folge_[0-9]+:')) = any (v_wegids), false)),
-           coalesce(jsonb_agg(x.e order by x.i) filter (where not (jsonb_typeof(x.e) = 'object' and coalesce(coalesce(substring(x.e ->> 'id' from '^kette:(.*):ja-noetig:'), substring(x.e ->> 'id' from '^aufgabe:kette:(.*):folge_[0-9]+:'), substring(x.e ->> 'id' from '^aufgabe-zugewiesen:kette:(.*):folge_[0-9]+:')) = any (v_wegids), false))),
-                    '[]'::jsonb)
-      into v_va, v_vw, v_vneu
-      from jsonb_array_elements(v_varr) with ordinality x(e, i);
-    v_nv2_alle := v_nv2_alle + v_va;
-    v_nv2_weg := v_nv2_weg + v_vw;
-    v_nv2_nach := v_nv2_nach + (select count(*)::int from jsonb_array_elements(v_vneu) x(e)
-                                 where jsonb_typeof(x.e) = 'object' and left(coalesce(coalesce(substring(x.e ->> 'id' from '^kette:(.*):ja-noetig:'), substring(x.e ->> 'id' from '^aufgabe:kette:(.*):folge_[0-9]+:'), substring(x.e ->> 'id' from '^aufgabe-zugewiesen:kette:(.*):folge_[0-9]+:')), ''), 15) = 'funktion_folge:');
     if v_vw > 0 then
       v_wkeys := v_wkeys || v_vb.key::text; v_wvers := v_wvers || v_vb.version::bigint; v_wwerte := v_wwerte || v_vneu::text;
     end if;
@@ -497,11 +458,9 @@ begin
     end loop;
   end if;
   vorher := vorher || jsonb_build_object('tagesbericht_ablauf_verlauf', v_verl_alle,
-    'tagesbericht_ablauf_verlauf_archiv', v_arch_alle, 'tagesbericht_ablauf_erinnerungen', v_erin_alle,
-    'tagesbericht_ablauf_notifications', v_notif_alle, 'tagesbericht_ablauf_notifv2', v_nv2_alle);
+    'tagesbericht_ablauf_verlauf_archiv', v_arch_alle, 'tagesbericht_ablauf_erinnerungen', v_erin_alle);
   faellig := faellig || jsonb_build_object('tagesbericht_ablauf_verlauf', v_verl_weg,
-    'tagesbericht_ablauf_verlauf_archiv', v_arch_weg, 'tagesbericht_ablauf_erinnerungen', v_erin_weg,
-    'tagesbericht_ablauf_notifications', cardinality(v_notif_ids), 'tagesbericht_ablauf_notifv2', v_nv2_weg);
+    'tagesbericht_ablauf_verlauf_archiv', v_arch_weg, 'tagesbericht_ablauf_erinnerungen', v_erin_weg);
   nachher := vorher;   -- à blanc : rien effacé, APRÈS = AVANT par construction (aucune fausse alarme sans verrou)
   geloescht := (select jsonb_object_agg(x.key, 0) from jsonb_each(vorher) x);
   if aus then
@@ -606,9 +565,9 @@ begin
       (select count(*) from jsonb_array_elements(case when jsonb_typeof(coalesce(v_tneu, v_todos)) = 'array'
                                                       then coalesce(v_tneu, v_todos) else '[]'::jsonb end) a(value)
         where jsonb_typeof(a.value) = 'object' and coalesce(a.value ->> 'id', '') ~ '^kette:funktion_folge:.*:folge_[0-9]+$'));
-    -- G2c (20261125430000) : le Verlauf, les rappels et les avis des dossiers effacés partent, EUX SEULS ; chaque clé
+    -- G2c (20261125430000) : le Verlauf et les rappels des dossiers effacés partent, EUX SEULS ; chaque clé
     -- d'app_state sous sa version lue FOR UPDATE (version + 1 ; PT409 si elle a bougé) ; les autres entrées restent,
-    -- dans leur ordre ; la copie d'archive suit sa tranche ; les avis : exactement les lignes comptées et verrouillées
+    -- dans leur ordre ; la copie d'archive suit sa tranche
     for v_j in 1 .. coalesce(array_length(v_wkeys, 1), 0) loop
       update public.app_state
          set value = v_wwerte[v_j], version = coalesce(v_wvers[v_j], 0) + 1, updated_at = now()
@@ -622,14 +581,10 @@ begin
          set value = v_awerte[v_j], octets = octet_length(v_awerte[v_j]), md5 = md5(v_awerte[v_j])
        where key = v_akeys[v_j];
     end loop;
-    delete from public.notifications n where n.id = any (v_notif_ids);
-    get diagnostics n = row_count;
     geloescht := geloescht || jsonb_build_object('tagesbericht_ablauf_verlauf', v_verl_weg,
-      'tagesbericht_ablauf_verlauf_archiv', v_arch_weg, 'tagesbericht_ablauf_erinnerungen', v_erin_weg,
-      'tagesbericht_ablauf_notifications', n, 'tagesbericht_ablauf_notifv2', v_nv2_weg);
+      'tagesbericht_ablauf_verlauf_archiv', v_arch_weg, 'tagesbericht_ablauf_erinnerungen', v_erin_weg);
     nachher := nachher || jsonb_build_object('tagesbericht_ablauf_verlauf', v_verl_nach,
-      'tagesbericht_ablauf_verlauf_archiv', v_arch_nach, 'tagesbericht_ablauf_erinnerungen', v_erin_nach,
-      'tagesbericht_ablauf_notifications', v_notif_alle - n, 'tagesbericht_ablauf_notifv2', v_nv2_nach);
+      'tagesbericht_ablauf_verlauf_archiv', v_arch_nach, 'tagesbericht_ablauf_erinnerungen', v_erin_nach);
   end if;
   -- COMPTE AVANT / APRÈS, table par table : vorher − geloescht = nachher, et au réel geloescht = faellig
   for t in select x.key from jsonb_each(vorher) x loop
@@ -646,6 +601,6 @@ begin
 end;
 $$;
 comment on function public.tagesbericht_aufbewahrung_purgen(date, boolean) is
-  'Tagesbericht A+ (Q5) + A+3 : Aufbewahrungslöschung, GESCHLOSSENE LISTE (tagesbericht_eintraege, _tage, _erinnerungen, _rueckmeldungen, _faden_gelesen, _gf_punkte, _weitergaben, _ziel_messpunkte, _ziel_schritte, _zielgespraech_ziele, _zielgespraeche, _auftrag_empfang, _ziele, _absagen, _fenster, _uebergaben — D4 20261125320000, vor _fenster gelöscht ; E4 20261125360000 : Zielgespräch mit datum vor der Grenze, Verknüpfungen zuerst, vor _ziele ; ein von einem behaltenen Zielgespräch zitiertes Ziel bleibt ; G1 20261125370000 : Empfangsjournal mit datum vor der Grenze, der Auftrag bleibt ; R4 20261125390000 : ein Fenster ohne bis (bis auf Weiteres) mit von vor der Grenze, samt seinen Übergabe-Notizen ; G2 20261125410000 : Ablauf-Dossiers (funktion_folge in state:ketten, sonst nichts dort) mit Ende vor der Grenze — Ende = letzte datierte Tatsache des Ablaufs, sonst sein Beginn ; G2b 20261125420000 : mit jedem gelöschten Ablauf-Dossier die Aufgaben seiner Schritte (state:koordination, kette:<Dossier>:folge_<n>), sonst keine Aufgabe ; G2c 20261125430000 : mit jedem gelöschten Ablauf-Dossier seine Verlaufseinträge (kette_* zum Dossier, aufgabe_* zu seinen Aufgaben ; state:eventlog*, archiv.eventlog_kv_tage — nicht event_log), die Erinnerungen seiner Aufgaben (state:aufgabenerinnerung, -zurueck) und ihre Benachrichtigungen (notifications, state:notifv2)), Tag des Jahres J bis 31.12.(J+3); Übergabe-Notiz: letzter Tag ihres Fensters. Standard: Probelauf (ohne Sperre). Echt nur mit read_from tagesbericht:aufbewahrung_loeschen = an. Stichtag 01.01.2026 bis heute. Nur service_role.';
+  'Tagesbericht A+ (Q5) + A+3 : Aufbewahrungslöschung, GESCHLOSSENE LISTE (tagesbericht_eintraege, _tage, _erinnerungen, _rueckmeldungen, _faden_gelesen, _gf_punkte, _weitergaben, _ziel_messpunkte, _ziel_schritte, _zielgespraech_ziele, _zielgespraeche, _auftrag_empfang, _ziele, _absagen, _fenster, _uebergaben — D4 20261125320000, vor _fenster gelöscht ; E4 20261125360000 : Zielgespräch mit datum vor der Grenze, Verknüpfungen zuerst, vor _ziele ; ein von einem behaltenen Zielgespräch zitiertes Ziel bleibt ; G1 20261125370000 : Empfangsjournal mit datum vor der Grenze, der Auftrag bleibt ; R4 20261125390000 : ein Fenster ohne bis (bis auf Weiteres) mit von vor der Grenze, samt seinen Übergabe-Notizen ; G2 20261125410000 : Ablauf-Dossiers (funktion_folge in state:ketten, sonst nichts dort) mit Ende vor der Grenze — Ende = letzte datierte Tatsache des Ablaufs, sonst sein Beginn ; G2b 20261125420000 : mit jedem gelöschten Ablauf-Dossier die Aufgaben seiner Schritte (state:koordination, kette:<Dossier>:folge_<n>), sonst keine Aufgabe ; G2c 20261125430000 : mit jedem gelöschten Ablauf-Dossier seine Verlaufseinträge (kette_* zum Dossier, aufgabe_* zu seinen Aufgaben ; state:eventlog*, archiv.eventlog_kv_tage — nicht event_log), und die Erinnerungen seiner Aufgaben (state:aufgabenerinnerung, -zurueck) ; keine Benachrichtigung), Tag des Jahres J bis 31.12.(J+3); Übergabe-Notiz: letzter Tag ihres Fensters. Standard: Probelauf (ohne Sperre). Echt nur mit read_from tagesbericht:aufbewahrung_loeschen = an. Stichtag 01.01.2026 bis heute. Nur service_role.';
 revoke all on function public.tagesbericht_aufbewahrung_purgen(date, boolean) from public, anon, authenticated;
 grant execute on function public.tagesbericht_aufbewahrung_purgen(date, boolean) to service_role;

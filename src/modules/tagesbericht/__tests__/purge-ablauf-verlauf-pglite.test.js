@@ -4,14 +4,14 @@
 //  Décision de la propriétaire : le Verlauf d'un Ablauf est gardé 3 ans. Les entrées du Verlauf de la App qui portent
 //  sur un dossier d'Ablauf purgé (kette_*, ref = l'id du dossier) ou sur les tâches de ses étapes (aufgabe_*, ref =
 //  « kette:<dossier>:folge_<n> » ; un rappel groupé dont TOUTES les tâches sont de ces dossiers) sont effacées par la
-//  même purge, et elles seules. Avec elles : les rappels de ces tâches (state:aufgabenerinnerung, -zurueck) et leurs
-//  avis (public.notifications, state:notifv2).
+//  même purge, et elles seules. Avec elles : les rappels de ces tâches (state:aufgabenerinnerung, -zurueck). Les avis
+//  (public.notifications, state:notifv2) ne sont PAS couverts par l'autorisation (décision M8) : ils restent intacts.
 //  Le monde : celui de purge-ablauf-aufgaben (toutes les migrations ; la CHAÎNE RÉELLE en FIXTURES, md5 épinglés), puis
 //  360000, 370000, 390000, 410000, 420000 (posées), puis la nôtre.
 //  Le jour de Berlin est FIXÉ (public.tagesbericht_heute() relit `tb.heute`) : 15.03.2030 → grenze 01.01.2027.
 //  Données INVENTÉES, rôles seulement.
 //   (e) la garde : 430000 sans 420000 → P0001 ; la purge d'avant reste
-//   ROUGE : avec 420000 seule, dossiers et tâches partent, leur Verlauf, leurs rappels et leurs avis restent
+//   ROUGE : avec 420000 seule, dossiers et tâches partent, leur Verlauf et leurs rappels restent
 //   (i)   au réel : les entrées du Verlauf des dossiers échus partent (fenêtre, tranches du jour, archive ancienne,
 //         tranches d'archive, copie archiv.eventlog_kv_tage d'une tranche évincée) ; celles d'un autre dossier, d'un
 //         dossier non échu, un rappel groupé mêlé et toute autre activité restent, dans leur ordre ; version + 1 sur les
@@ -19,10 +19,10 @@
 //   (ii)  à blanc : le compte juste, 0 écriture, versions inchangées
 //   (iii) blobs absents, vides, illisibles ou d'une autre forme : 0 effacé, aucune erreur
 //   (iv)  rien de ce qui porte sur une « abwesenheit » ou sur la paie n'est touché
-//   (v)   rappels et avis : ceux des tâches des dossiers échus partent, les autres restent ; un id encore porté par
-//         une entrée gardée ne libère rien
-//   (f) le texte : le corps de 420000 MOT POUR MOT (ordre gardé) ; LOCK = DELETE de la liste fermée ; chaque écriture
-//       d'app_state sous sa version ; le DELETE des avis borné aux ids verrouillés ; droits ; jamais 40001
+//   (v)   rappels : ceux des tâches des dossiers échus partent, les autres restent ; les avis restent TOUS (table et
+//         state:notifv2, version comprise) ; un id encore porté par une entrée gardée ne libère rien
+//   (f) le texte : le corps de 420000 MOT POUR MOT (ordre gardé) ; LOCK = DELETE de la liste fermée (aucun DELETE de
+//       plus, aucun avis lu ni écrit) ; chaque écriture d'app_state sous sa version ; droits ; jamais 40001
 //   (g) aller → retour (md5 du prosrc + ACL, à l'octet) → re-aller
 // ============================================================
 import fs from "node:fs";
@@ -68,9 +68,7 @@ const AUF = "tagesbericht_ablauf_aufgaben";
 const VL = "tagesbericht_ablauf_verlauf";
 const VA = "tagesbericht_ablauf_verlauf_archiv";
 const ER = "tagesbericht_ablauf_erinnerungen";
-const NO = "tagesbericht_ablauf_notifications";
-const N2 = "tagesbericht_ablauf_notifv2";
-const NEU = [VL, VA, ER, NO, N2];
+const NEU = [VL, VA, ER];
 
 const uid = (i) => `00000000-0000-4000-8000-0000114300${String(i).padStart(2, "0")}`;
 const K = Object.freeze({
@@ -175,17 +173,17 @@ const ERIN = { [TID(A.vorTag, 2)]: "2026-11-21", [TID(A.nachTag, 2)]: "2027-01-0
   [`kette:${ABW}:ersatz`]: "2026-01-06" };
 const ERIN_Z = { [TID(A.abgebr, 1)]: "2026-09-05", "eigene-aufgabe-1": "2026-11-22" };
 const NOTIF = [
-  { q: `aufgabe:${TID(A.vorTag, 2)}:erinnerung`, weg: true },
-  { q: `aufgabe:${TID(A.fremdAlt, 1)}:rueckmeldung`, weg: true },
-  { q: `aufgabe-zugewiesen:${TID(A.abgebr, 1)}:verwaltung`, weg: true },
-  { q: `kette:${A.vorTag}:ja-noetig:tank:chefin`, weg: true },
-  { q: `aufgabe:${TID(A.nachTag, 2)}:erinnerung`, weg: false },
-  { q: `aufgabe:${TID(A.zwei, 1)}:erinnerung`, weg: false },
-  { q: `kette:${A.zwei}:ja-noetig:tank:chefin`, weg: false },
-  { q: "aufgabe:eigene-aufgabe-1:erinnerung", weg: false },
-  { q: `kette:${ABW}:ja-noetig:schichten:chefin`, weg: false },
-  { q: `aufgabe:${TID(A.vorTag, 1)}`, weg: false },   // pas une des formes (rien après l'étape) : reste
-  { q: null, weg: false },
+  { q: `aufgabe:${TID(A.vorTag, 2)}:erinnerung`, zumGeloeschten: true },
+  { q: `aufgabe:${TID(A.fremdAlt, 1)}:rueckmeldung`, zumGeloeschten: true },
+  { q: `aufgabe-zugewiesen:${TID(A.abgebr, 1)}:verwaltung`, zumGeloeschten: true },
+  { q: `kette:${A.vorTag}:ja-noetig:tank:chefin`, zumGeloeschten: true },
+  { q: `aufgabe:${TID(A.nachTag, 2)}:erinnerung`, zumGeloeschten: false },
+  { q: `aufgabe:${TID(A.zwei, 1)}:erinnerung`, zumGeloeschten: false },
+  { q: `kette:${A.zwei}:ja-noetig:tank:chefin`, zumGeloeschten: false },
+  { q: "aufgabe:eigene-aufgabe-1:erinnerung", zumGeloeschten: false },
+  { q: `kette:${ABW}:ja-noetig:schichten:chefin`, zumGeloeschten: false },
+  { q: `aufgabe:${TID(A.vorTag, 1)}`, zumGeloeschten: false },   // pas une des formes (rien après l'étape) : reste
+  { q: null, zumGeloeschten: false },
 ];
 const NOTIFV2 = [
   { id: `aufgabe:${TID(A.vorTag, 1)}:erinnerung`, typ: "aufgabe_erinnerung", titel: "Banc" },
@@ -194,7 +192,6 @@ const NOTIFV2 = [
   { id: `aufgabe:${TID(A.nachTag, 2)}:erinnerung`, typ: "aufgabe_erinnerung", titel: "Banc" },
   "kein Objekt",
 ];
-const NOTIFV2_WEG = [0, 2];
 
 let db, ohne420, ohne420Pro, m420, m430, rot;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -339,7 +336,7 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     expect(m430.acl, "ACL inchangée").toBe(m420.acl);
   });
 
-  it("ROUGE (420000 seule) : dossiers et tâches partent ; le Verlauf, les rappels et les avis restent", () => {
+  it("ROUGE (420000 seule) : dossiers et tâches partent ; le Verlauf et les rappels restent", () => {
     for (const k of NEU) expect(rot.blanc.faellig, k).not.toHaveProperty(k);
     expect(rot.haupt.meldung).toBe("ok");
     expect(rot.haupt.real.geloescht[AB]).toBe(WEG.length);
@@ -365,13 +362,10 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     expect(blanc.faellig[VA]).toBe(4);
     expect(blanc.vorher[ER]).toBe(3);
     expect(blanc.faellig[ER]).toBe(2);
-    expect(blanc.vorher[NO]).toBe(7);
-    expect(blanc.faellig[NO]).toBe(NOTIF.filter((n) => n.weg).length);
-    expect(blanc.vorher[N2]).toBe(3);
-    expect(blanc.faellig[N2]).toBe(NOTIFV2_WEG.length);
+    for (const k of ["tagesbericht_ablauf_notifications", "tagesbericht_ablauf_notifv2"]) expect(blanc.vorher, k).not.toHaveProperty(k);
     for (const k of NEU) expect(blanc.geloescht[k], k).toBe(0);
     expect(blanc.nachher).toEqual(blanc.vorher);
-    expect(Object.keys(blanc.vorher)).toHaveLength(23);
+    expect(Object.keys(blanc.vorher)).toHaveLength(21);
     expect(ohne(blanc.vorher, ...NEU)).toEqual(rot.blanc.vorher);
     expect(ohne(blanc.faellig, ...NEU)).toEqual(rot.blanc.faellig);
     expect(await bild(), "rien écrit, versions comprises").toEqual(vor);
@@ -411,6 +405,10 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     expect(JSON.parse(nach.evince.value)).toEqual([E.archivAnders]);
     expect(nach.evince.md5).toBe(md5(nach.evince.value));
     expect(nach.app[KEYS.evince]).toEqual(vor.app[KEYS.evince]);
+    // les avis : TOUS intacts (hors de l'autorisation, décision M8), state:notifv2 version comprise
+    expect(nach.notifs).toEqual(vor.notifs);
+    expect(nach.notifs).toHaveLength(NOTIF.length);
+    expect(nach.app["state:notifv2"]).toEqual(vor.app["state:notifv2"]);
     // illisible, démo : intacts
     expect(nach.app[KEYS.kaputt]).toEqual(vor.app[KEYS.kaputt]);
     expect(nach.app[KEYS.demo]).toEqual(vor.app[KEYS.demo]);
@@ -428,15 +426,15 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     await schalter({});
   });
 
-  it("(v) rappels et avis : ceux des tâches des dossiers échus partent, les autres restent ; un id gardé ne libère rien", async () => {
+  it("(v) rappels : ceux des tâches des dossiers échus partent, les autres restent ; les avis restent tous ; un id gardé ne libère rien", async () => {
     // l'état laissé par (i)
     expect(JSON.parse((await zustand("state:aufgabenerinnerung")).value)).toEqual({ [TID(A.nachTag, 2)]: "2027-01-02",
       "eigene-aufgabe-1": "2026-11-21", [`kette:${ABW}:ersatz`]: "2026-01-06" });
     expect(JSON.parse((await zustand("state:aufgabenerinnerung-zurueck")).value)).toEqual({ "eigene-aufgabe-1": "2026-11-22" });
     expect(Number((await zustand("state:aufgabenerinnerung")).version)).toBe(8);
-    expect(JSON.parse((await zustand("state:notifv2")).value)).toEqual(NOTIFV2.filter((_, i) => !NOTIFV2_WEG.includes(i)));
-    expect(Number((await zustand("state:notifv2")).version)).toBe(8);
-    expect(await notifs()).toEqual(NOTIF.filter((n) => !n.weg).map((n) => n.q ?? "<null>").sort());
+    expect(JSON.parse((await zustand("state:notifv2")).value), "avis intacts").toEqual(NOTIFV2);
+    expect(Number((await zustand("state:notifv2")).version)).toBe(7);
+    expect(await notifs(), "avis intacts, ceux des dossiers effacés compris").toEqual(NOTIF.map((n) => n.q ?? "<null>").sort());
     // un id de dossier qu'une entrée GARDÉE porte encore (doublon, l'une échue, l'autre non) : rien ne part de son Verlauf
     const doppelt = FF("monat:doppelt");
     const alt = dossier(doppelt, { beginn: "2026-02-01T08:00:00.000Z", schritte: ["2026-02-01T08:00:00.000Z"], geaendert: "2026-02-01T08:00:00.000Z" });
@@ -474,7 +472,7 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     for (const [n, vorbereiten] of Object.entries(faelle)) {
       const z = await realImRollback(async () => { await daten(); await vorbereiten(); });
       expect(z.meldung, n).toBe("ok");
-      for (const k of [VL, ER, N2]) expect(z.real.geloescht[k], `${n} ${k}`).toBe(0);
+      for (const k of [VL, ER]) expect(z.real.geloescht[k], `${n} ${k}`).toBe(0);
       for (const k of famille) expect(z.nach.app[k], `${n} ${k}`).toEqual(z.vor.app[k]);
       expect(z.real.geloescht[AB], n).toBe(WEG.length);
     }
@@ -493,7 +491,7 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
       await daten();
       await vorbereiten();
       const b = await purgen("dienst");
-      for (const k of [VL, ER, N2]) expect(b.faellig[k]).toBe(0);
+      for (const k of [VL, ER]) expect(b.faellig[k]).toBe(0);
       await db.exec("rollback");
     }
   });
@@ -513,18 +511,18 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     expect(nu).not.toMatch(/lohn|urlaub|abwesenheit|zeitbefund|stundenzettel/i);
     const tabellen = [...nu.matchAll(/\b(?:from|update|into|join)\s+(public|archiv)\.(\w+)/g)].map((m) => `${m[1]}.${m[2]}`);
     expect([...new Set(tabellen)].filter((t) => !/^public\.tagesbericht_/.test(t)).sort())
-      .toEqual(["archiv.eventlog_kv_tage", "public.app_config", "public.app_state", "public.notifications"]);
+      .toEqual(["archiv.eventlog_kv_tage", "public.app_config", "public.app_state"]);
   });
 
-  it("(f) le texte : le corps de 420000 MOT POUR MOT (ordre gardé) ; écritures sous version ; DELETE borné ; droits", async () => {
+  it("(f) le texte : le corps de 420000 MOT POUR MOT (ordre gardé) ; écritures sous version ; aucun avis ; droits", async () => {
     const b420 = koerper(lies(MIG(M420)));
     const b430 = koerper(lies(MIG(M430)));
     expect(nur(b420.split("\n"), b430.split("\n")), "aucune ligne de 420000 ne sort").toEqual([]);
     const z430 = b430.split("\n"); let j = 0;
     for (const z of b420.split("\n")) { j = z430.indexOf(z, j); expect(j, z).toBeGreaterThanOrEqual(0); j += 1; }
     expect(lockListe(b430)).toEqual(lockListe(b420));
-    expect(deleteListe(b430)).toEqual([...deleteListe(b420), "notifications"]);
-    expect(b430).toMatch(/delete from public\.notifications n where n\.id = any \(v_notif_ids\);/);
+    expect(deleteListe(b430), "aucun DELETE de plus (ni avis)").toEqual(deleteListe(b420));
+    expect(b430.replace(/--[^\n]*/g, ""), "aucun avis lu ni écrit").not.toMatch(/notification|notifv2/);
     const t = lies(MIG(M430)); const nu = t.replace(/--[^\n]*/g, "");
     const ecr = [...nu.matchAll(/(update|insert into|delete from)\s+public\.app_state\b[\s\S]*?;/g)].map((m) => m[0]);
     expect(ecr).toHaveLength(3);
@@ -532,19 +530,16 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     expect(nu.match(/errcode = 'PT409'/g)).toHaveLength(3);
     // les verrous : au réel, après state:ketten et state:koordination ; les écritures dans la branche du réel, après les comptes
     const i420 = nu.indexOf("where a.key = 'state:koordination' for update;");
-    const iVerrou = nu.indexOf("where a.key in ('state:aufgabenerinnerung', 'state:aufgabenerinnerung-zurueck', 'state:notifv2')\n     order by a.key for update;");
+    const iVerrou = nu.indexOf("where a.key in ('state:aufgabenerinnerung', 'state:aufgabenerinnerung-zurueck')\n     order by a.key for update;");
     expect(i420).toBeGreaterThan(0);
     expect(iVerrou).toBeGreaterThan(i420);
-    const iNotif = nu.indexOf("order by n.id for update) q;");
-    const iVerl = nu.indexOf("order by a.key for update;", iNotif);
+    const iVerl = nu.indexOf("order by a.key for update;", iVerrou + 120);
     const iArch = nu.indexOf("order by e.key for update;");
-    expect(iNotif).toBeGreaterThan(iVerrou);
-    expect(iVerl).toBeGreaterThan(iNotif);
+    expect(iVerl).toBeGreaterThan(iVerrou);
     expect(iArch).toBeGreaterThan(iVerl);
     const aus = b430.indexOf("  if aus then\n    -- EXCEPTION NOMMÉE");
     expect(b430.indexOf("where key = v_wkeys[v_j]")).toBeGreaterThan(aus);
     expect(b430.indexOf("update archiv.eventlog_kv_tage")).toBeGreaterThan(aus);
-    expect(b430.indexOf("delete from public.notifications")).toBeGreaterThan(aus);
     expect(nu.match(/update archiv\.eventlog_kv_tage/g)).toHaveLength(1);
     expect(grants(t), "les droits de 420000 mot pour mot").toEqual(grants(lies(MIG(M420))));
     expect(nu.match(/create or replace function/g), "une seule fonction").toHaveLength(1);
@@ -572,7 +567,7 @@ describe("Tagesbericht · purge Q5 · G2c : le Verlauf des Abläufe purgés (430
     await spielen(db, M430);
     await spielen(db, M430);
     expect(await prosrc(), "re-aller").toEqual(m430);
-    expect(Object.keys((await purgen("dienst")).vorher)).toHaveLength(23);
+    expect(Object.keys((await purgen("dienst")).vorher)).toHaveLength(21);
     await schalter({});
   });
 });

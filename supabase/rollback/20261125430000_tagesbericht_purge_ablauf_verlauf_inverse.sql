@@ -3,8 +3,8 @@
 -- Jamais joué d'office. Remet tagesbericht_aufbewahrung_purgen(date, boolean) au corps POSÉ PAR 20261125420000
 -- À L'OCTET (bloc create … grant extrait de 420000 ; md5 du prosrc égal, ACL égale ; banc
 -- purge-ablauf-verlauf-pglite), avec son commentaire et ses droits.
--- Aucune table, aucune donnée touchée : le Verlauf, les rappels et les avis d'un Ablauf purgé ne partent plus avec
--- lui ; ce qui a déjà été effacé (app_state, archiv.eventlog_kv_tage, notifications) ne revient pas.
+-- Aucune table, aucune donnée touchée : le Verlauf et les rappels d'un Ablauf purgé ne partent plus avec lui ; ce
+-- qui a déjà été effacé (app_state, archiv.eventlog_kv_tage) ne revient pas.
 -- Ordre de retour : l'inverse de la pose (celui-ci AVANT celui de 20261125420000).
 -- =============================================================================
 

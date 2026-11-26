@@ -92,8 +92,9 @@ export const HINWEIS_FASSUNG = 1;
  *  20261125420000 (correctif (a), R1) : la phrase Aufbewahrung des Abläufe dit ce que 410000 + 420000 effacent (dossier
  *  et tâches de ses étapes) et ce qui reste (Verlauf de la App) — Textfassung RESTE 2 : 400000 n'est posée nulle part,
  *  le texte v2 n'a jamais été montré. 20261125430000 (G2c, R1 du verdict de 420000) : la même phrase dit que le Verlauf,
- *  les rappels et les avis du Ablauf partent avec lui, la fin = sa dernière Bearbeitung (NIT2, comme le SQL), et ce qui
- *  peut rester (le rappel groupé, avec la table du Verlauf : 6 mois, au plus 8) — Textfassung RESTE 2, même raison. */
+ *  et les rappels du Ablauf partent avec lui, la fin = sa dernière Bearbeitung (NIT2, comme le SQL), les avis gardent
+ *  leur règle (6 mois, au plus 8 ; décision M8 : hors de l'autorisation « Verlauf 3 ans »), et ce qui peut rester (le
+ *  rappel groupé, avec la table du Verlauf) — Textfassung RESTE 2, même raison. */
 export const HINWEIS_TEXT_FASSUNG = 2;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
@@ -180,9 +181,9 @@ export const HINWEIS_TEXT = [
     + "zurück und voraus. Ein Ablauf liest keine Lohndaten und verweist auf keine. Aufbewahrung: bis zum Ende des "
     + "dritten Kalenderjahres nach der letzten Bearbeitung des Ablaufs oder einer seiner Aufgaben; danach werden die "
     + "Angaben zum Ablauf, die Aufgaben seiner Schritte, die Einträge im Verlauf der App zu diesem Ablauf und seinen "
-    + "Aufgaben, die Erinnerungen an diese Aufgaben und die Benachrichtigungen dazu gelöscht. Einträge in der "
-    + "Verlaufstabelle der App und Benachrichtigungen löscht die App ohnehin schon nach sechs Monaten, spätestens nach "
-    + "acht. Bleiben kann nur eine Sammel-Erinnerung im Verlauf, die zugleich andere Aufgaben nennt; sie enthält nur die "
+    + "Aufgaben und die Erinnerungen an diese Aufgaben gelöscht. Benachrichtigungen zu einem Ablauf und seinen Aufgaben "
+    + "sowie die Einträge in der Verlaufstabelle der App löscht die App nach sechs Monaten, spätestens nach acht. "
+    + "Bleiben kann nur eine Sammel-Erinnerung im Verlauf, die zugleich andere Aufgaben nennt; sie enthält nur die "
     + "Kennung der Aufgabe und wird mit der Verlaufstabelle spätestens nach acht Monaten gelöscht. "
     + "Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
   "Deine Rechte: Auskunft (Art. 15) — unter „Meine Daten“; Berichtigung (Art. 16) — du änderst deinen Bericht "
