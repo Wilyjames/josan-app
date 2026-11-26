@@ -31,7 +31,7 @@ import { useLeitstand } from "../hooks.js";
 //  non une copie de son gabarit — le dépôt n'a ni jsdom ni testing-library,
 //  aucun banc ne peut monter ce composant, et une copie qui dérive rend un
 //  PASS qui commente le désastre.
-import { tankbelegMahnungen } from "../logic.js";
+import { tankbelegMahnungen } from "../logic.js"; import { useVorratRuhe, ruheMeldungen, ruheSoll } from "../../tagesbericht/vorratRuhe.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 //  30.10.2026 · QCM Q-143 (W1K.2) — « Cloches automatiques sans navigateur
@@ -43,7 +43,7 @@ import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notific
 
 
 export default function KraftstoffWaechter({ aktiv = true }) {
-  const lt = useLeitstand({ enabled: !!aktiv, bearbeiter: "Kraftstoff" });
+  const lt = useLeitstand({ enabled: !!aktiv, bearbeiter: "Kraftstoff" }); const ruhe = useVorratRuhe(); const ruheRef = useRef(ruhe);   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
   // (mesuré au repos : `raeumeAuf` relisait `state:notifv2` à chaque relecture).
@@ -53,7 +53,7 @@ export default function KraftstoffWaechter({ aktiv = true }) {
   useEffect(() => {
     if (!aktiv || !lt.anfragen || !lt.anfragen.length) return;
     // Rassembler puis envoyer EN UN LOT — une lecture pour tout le paquet.
-    const { meldungen, soll } = tankbelegMahnungen(lt.anfragen, new Date());
+    if (ruheRef.current !== ruhe) { ruheRef.current = ruhe; gesendet.current.clear(); } const mahn = tankbelegMahnungen(lt.anfragen, new Date()); const meldungen = ruheMeldungen(mahn.meldungen, ruhe), soll = ruheSoll(mahn.soll, ruhe);   // C4 : la cloche au gestionnaire (:kf) se tait quand le titulaire actif a beleg_fehlt dans sa réserve
     // Le cache de SESSION : ce que cet onglet a déjà posé ne se repose pas.
     // 24.09.2026 · n°453 — il ne juge plus que l'IDENTIFIANT, seul porteur de
     // l'étage, donc seul fait dont le changement doit réveiller la cloche.
@@ -81,7 +81,7 @@ export default function KraftstoffWaechter({ aktiv = true }) {
           typen: ["tankbeleg_mahnung"], sollIds: soll });
       });
     })().catch((e) => console.warn("[kraftstoff] Mahnungen", e));
-  }, [aktiv, lt.anfragen, tor]);
+  }, [aktiv, lt.anfragen, tor, ruhe]);
 
   return null;
 }

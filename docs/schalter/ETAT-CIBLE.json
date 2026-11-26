@@ -1942,6 +1942,16 @@
    "fiche": "docs/schalter/tagesbericht-uebergabe.md",
    "migration": "20261125320000_tagesbericht_uebergabe.sql",
    "bemerkung": "25.11 (Tagesbericht D4 Übergabe et cloches de la Vertretung, concept v7 §4 D, axe T3 ; fenêtre M3-D4, r1 ; EXIGE D1 20261125200000 et A+3 20261125310000, posée après elles) : clé PROPRE, lue EN PLUS de tagesbericht:modul ET tagesbericht:vertretung par tagesbericht_uebergabe_lesen, tagesbericht_uebergabe_schreiben (tagesbericht_uebergabe_konto) et par l appel RÉEL du job service_role tagesbericht_uebergabe_glocken (à blanc par défaut, sans clé) ; client : schalter.js tagesberichtUebergabeAn (UebergabeNotiz sous Mein Tagesbericht). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, rien lu ni écrit, aucune cloche, Mein Tagesbericht d hier aux mêmes octets ; l Auskunft d une personne sans note est celle d A+3. RESTE AUS À LA POSE (null ; si M8 écrit \"aus\", cette ligne passe à \"aus\" dans le même train). Allumage \"an\" après tagesbericht:vertretung \"an\", la relecture k97p de M8.ersatz-m3 et le banc visuel TB.2 ; la planification du job (pg_cron) est un acte séparé de M8 (fiche). Retour : valeur \"aus\" par UPDATE ; les notes restent (archivées, jamais supprimées hors purge Q5), les cloches parties restent."
-  }
+  },
+ {
+  "quelle": "read_from",
+  "cle": "tagesbericht:vorrat_ruhe",
+  "prod": null,
+  "staging": null,
+  "valeur_ein": "an",
+  "fiche": "docs/schalter/tagesbericht-vorrat_ruhe.md",
+  "migration": "20261126110000_tagesbericht_vorrat_ruhe.sql",
+  "bemerkung": "26.11 (Tagesbericht C4 « moins de cloches », concept v7 §4 C, axe T2 §2.4 ; M3) : clé PROPRE, lue EN PLUS de tagesbericht:modul ET tagesbericht:vorrat par tagesbericht_vorrat_ruhe (tagesbericht_vorrat_ruhe_an, 20261126110000) ; côté client tagesberichtVorratRuheAn (KraftstoffWaechter, MaterialWaechter, FuhrparkWaechter, TodoEcke). Absente (null) = AUS : 42501, aucune requête, cloches et Vorschläge d hier au bit près. AN : la cloche AU GESTIONNAIRE (Tankbeleg 14 j → dispo:kraftstoff, Rückgabe → dispo:material, TÜV → Leitung) se tait quand le titulaire actif de la fonction a le fait dans sa réserve ; jamais une cloche à une personne ; la TodoEcke ne propose plus les 5 familles de Vorschläge qui doublent la file. RESTE AUS À LA POSE (null). Allumage \"an\" après tagesbericht:vorrat \"an\" et la relecture M3 (comportement vivant changé). Retour : valeur \"aus\" par UPDATE ; aucune donnée."
+ }
  ]
 }
