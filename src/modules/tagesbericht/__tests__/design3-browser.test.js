@@ -328,7 +328,7 @@ describe("design3 · 2e passe — KW", () => {
     expect(m.zeilen.length).toBeGreaterThan(2);
     for (const z of m.zeilen) {
       expect(z.rechts && z.ueberlappt).toBe(true);
-      expect(z.h).toBeLessThanOrEqual(80);
+      expect(z.h).toBeLessThanOrEqual(100);   // deux lignes de texte au plus à côté des actions (colonne de droite présente)
       expect(z.links).toBe("0px");
       expect(z.knopfBg).toBe("rgba(0, 0, 0, 0)");
     }
@@ -339,6 +339,44 @@ describe("design3 · 2e passe — KW", () => {
   it("⑭ 390 px : la ligne se replie proprement (actions dessous), rien ne déborde", async () => {
     const m = await szene("k=" + KONTEXT.join(",") + ",vorrat&ansicht=kw", 390, vorrat, ".tb-vorrat-fall");
     expect(m.zeilen.length).toBeGreaterThan(2);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+});
+
+// ── ⑮ audit n° 4 : la colonne de droite de la planche « Woche » (données existantes seulement) — dès 1280 px à droite de
+//    la semaine : « Noch offen » (le prochain jour ouvré ouvert, un bouton qui l'ouvre), « So wirkt der Vorrat » (clé
+//    vorrat seulement), puis Meine Ziele ; plus étroit, sous la semaine. Le bouton ouvre bien ce jour (vue Tag).
+const kwRechts = async () => {
+  const kw = document.querySelector(".tb-kw").getBoundingClientRect();
+  const re = document.querySelector(".tb-kw-rechts");
+  const ziele = document.querySelector(".tb-zwei-unten");
+  const r = {
+    da: !!re, titel: re ? [...re.querySelectorAll(".tb-kw-karte-titel")].map((h) => h.textContent) : [],
+    rechts: re ? re.getBoundingClientRect().left >= kw.right : false,
+    unter: re ? re.getBoundingClientRect().top >= kw.bottom : false,
+    zieleRechts: ziele ? ziele.getBoundingClientRect().left >= kw.right : false,
+    tag: re && re.querySelector(".tb-kw-offen-tag") ? re.querySelector(".tb-kw-offen-tag").textContent : null,
+    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+  const b = re && re.querySelector(".tb-kw-karte>.tb-knopf");
+  if (b) { b.click(); await new Promise((x) => setTimeout(x, 600)); }
+  r.danach = document.querySelector(".tb-tag-kopf .tb-kopf-titel")?.textContent || null;
+  return r;
+};
+describe("design3 · 2e passe — la colonne de droite de la KW", () => {
+  it("⑮ 1440 px : Noch offen, So wirkt der Vorrat et Meine Ziele à droite de la semaine ; le bouton ouvre le jour", async () => {
+    const m = await szene("k=" + KONTEXT.join(",") + ",vorrat&ansicht=kw", 1440, kwRechts, ".tb-kw-rechts");
+    expect(m.titel).toEqual(["Noch offen", "So wirkt der Vorrat"]);
+    expect(m.rechts).toBe(true);
+    expect(m.zieleRechts).toBe(true);
+    expect(m.tag).toBe("Donnerstag, 26.11.");
+    expect(m.danach).toMatch(/Donnerstag, 26\. November 2026/);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it("⑮ 1024 px : sous la semaine ; sans la clé vorrat, pas de « So wirkt der Vorrat »", async () => {
+    const m = await szene("k=" + KONTEXT.join(",") + "&ansicht=kw", 1024, kwRechts, ".tb-kw-rechts");
+    expect(m.titel).toEqual(["Noch offen"]);
+    expect(m.unter).toBe(true);
     expect(m.scroll).toBe(0);
   }, 180000);
 });

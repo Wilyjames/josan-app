@@ -78,6 +78,7 @@ import { tagesberichtDialogAn } from "../schalter.js";
 // E2 (25.11.2026) : le panneau « Meine Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : l'écran d'hier).
 import { tagesberichtZieleAn } from "../schalter.js";
 import MeineZiele from "./MeineZiele.jsx";
+import KwSeite from "./KwSeite.jsx";   // M8 design3, 2e passe (n° 4) : la colonne de droite de la KW
 // E4 (25.11.2026) : « Mein Zielgespräch », SEULEMENT sous la clé tagesbericht:zielgespraech (avec le module et les Ziele).
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 // DESIGN TB.2 lot 2 (décisions n° 1, 2, 3) : sous tagesbericht:design SEULEMENT, le jour au PC en deux colonnes.
@@ -416,7 +417,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           onZurueck={() => setDatum((d) => verschieben(ansicht, d, -1))}
           onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
           onHeute={() => setDatum(heute)} />
-        <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined}>
+        <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined} data-kw={ansicht === "kw" ? "ja" : undefined}>
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
             {/* DESIGN3 (M3, audit n° 13) : en tête, seulement les brouillons (F1) et les Ablauf-Schritte ; « Wer liest meinen
                 Bericht? » descend EN BAS de la colonne (case [data-zwei=fuss], hors contrat §4 : un attribut, pas une classe) */}
@@ -452,7 +453,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-woche">
             {designFrueh && !fehler && !laedt && bericht
               ? <MiniWoche bericht={bericht} datum={datum} heute={heute} onTagOeffnen={tagOeffnen} onKwOeffnen={() => setAnsicht("kw")} />
-              : null}
+              // M8 design3, 2e passe (audit n° 4) : vue KW, la colonne de droite de la planche « Woche » — « Noch offen » et
+              // « So wirkt der Vorrat », avec le rapport DÉJÀ lu (aucune lecture de plus) ; « Meine Ziele » vient dessous
+              : ansicht === "kw" && !fehler && !laedt && bericht
+                ? <KwSeite bericht={bericht} datum={datum} heute={heute} vorrat={!!vorratAn} onTagOeffnen={tagOeffnen} />
+                : null}
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
           {/* DESIGN3 (audit n° 13) : « Wer liest meinen Bericht? » (ou, clé datenschutz, DatenschutzTor) EN BAS de la colonne

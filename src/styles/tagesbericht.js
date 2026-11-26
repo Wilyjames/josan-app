@@ -1333,6 +1333,10 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    jauges (ZielKarte) s'y rangent. L'ouvrir d'office montrait tous les objectifs ET leurs formulaires : trop lourd. */
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele{display:flex;flex-direction:column;gap:var(--tbd-s3);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf{min-height:var(--tap);padding:0;border:0;background:transparent;box-shadow:none;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+/* 2e passe : le titre replié se lit comme une ligne qu'on ouvre — toute la largeur, un chevron à droite (dessiné) */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded]{justify-content:space-between;width:100%;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded]::after{content:"";flex:none;width:7px;height:7px;margin-inline-end:var(--tbd-s1);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--tbd-tr)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded=true]::after{transform:rotate(45deg)}
 /* Le pied de la colonne : « Wer liest meinen Bericht? » (n° 13) puis le lien discret « Datenschutz & meine Daten »
    (audit 1.12/1.13) — un lien, jamais une carte ; son texte ne s'ouvre qu'au clic, en lecture, dans la colonne. */
 .tb-modul[data-design] .tb-d3-ds{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
@@ -1364,7 +1368,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-kw>p[role=status]{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s2);margin:0;font-size:var(--tbd-t-md);color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-kw>p[role=status]>.tb-kw-fortschritt{font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-kw>p[role=status]>.tb-kw-stunden{padding:2px var(--tbd-s3);border-radius:999px;background:var(--tbd-or-blass);color:var(--tbd-or-tief);font-weight:650;font-variant-numeric:tabular-nums}
-.tb-modul[data-design] .tb-kw>[role=toolbar]{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-kw>[role=toolbar]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.7fr));gap:var(--tbd-s3)}
 .tb-modul[data-design] button.tb-kw-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tag mark" "datum datum" "status status" "std std";grid-template-rows:auto auto 1fr auto;align-items:start;justify-items:start;gap:var(--tbd-s1) var(--tbd-s2);min-height:9.5rem;padding:var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);color:var(--tbd-ink);box-shadow:var(--tbd-schatten);text-align:left;transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
 .tb-modul[data-design] button.tb-kw-tag:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));box-shadow:var(--tbd-schatten-hoch)}
 .tb-modul[data-design] button.tb-kw-tag>strong{grid-area:tag;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
@@ -1376,6 +1380,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--leer{border:1px dashed var(--tbd-line);background:transparent;box-shadow:none}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we{border-color:transparent;background:transparent;box-shadow:none}   /* 2e passe : le week-end en simple muted, sans aplat */
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>:is(strong,span){color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>span:nth-of-type(1){font-size:var(--tbd-t-lg)}
+.tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){hyphens:manual}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>span:nth-of-type(1){color:var(--tbd-muted)}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--heute,.tb-modul[data-design] button.tb-kw-tag[aria-current]{border:2px solid var(--tbd-or);box-shadow:var(--tbd-schatten)}
 @media(max-width:900px){.tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}}
@@ -1405,7 +1411,18 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-vorrat-aktion>.jw>.jw-knopf{min-height:var(--tap);padding-inline:var(--tbd-s3) var(--tbd-s2);border-color:var(--tbd-line-weich);background:transparent;font-size:var(--tbd-t-sm)}
 .tb-modul[data-design] .tb-vorrat-aktion>.tb-knopf{padding-inline:var(--tbd-s3);border-color:transparent;background:transparent;box-shadow:none;color:var(--tbd-or-tief);font-size:var(--tbd-t-sm);font-weight:600}
 .tb-modul[data-design] .tb-vorrat-aktion>.tb-knopf:hover{background:var(--tbd-or-blass)}
-@media(max-width:899.98px){
+/* 2e passe (audit n° 4) : la colonne de droite de la KW (KwSeite.jsx) — des cartes de contexte calmes, le surtitre en
+   petites capitales, le jour ouvert en grand, un seul bouton or ; les trois phrases du Vorrat numérotées. */
+.tb-modul[data-design] .tb-kw-rechts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));align-items:start;gap:var(--tbd-karten);min-width:0}
+.tb-modul[data-design] .tb-kw-karte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--tbd-s2);min-width:0;margin:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-kw-karte-titel{margin:0 0 var(--tbd-s1);font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-kw-offen-tag{margin:0;font-size:var(--tbd-t-lg);font-weight:650;line-height:1.3;letter-spacing:-.01em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-kw-karte-text{margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-kw-karte>.tb-knopf{margin-top:var(--tbd-s2);max-width:100%;white-space:normal;text-align:start}
+.tb-modul[data-design] .tb-kw-schritte{display:flex;flex-direction:column;gap:var(--tbd-s3);margin:0;padding-inline-start:var(--tbd-s5);font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-kw-schritte>li::marker{font-weight:650;color:var(--tbd-or-tief);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-kw-schritte strong{font-weight:650;color:var(--tbd-ink)}
+@media(max-width:1279.98px){
   .tb-modul[data-design] .tb-vorrat-fall{grid-template-columns:minmax(0,1fr)}
   .tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion{grid-column:1;grid-row:auto;flex-wrap:wrap;justify-content:flex-start;margin-top:var(--tbd-s2)}
 }
@@ -1554,6 +1571,19 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 }
 @media(min-width:1280px){
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]{grid-template-columns:minmax(0,1fr) 360px}
+  /* 2e passe (audit n° 4) : la KW prend la même charpente — la semaine et le Wochenvorrat à gauche ; à droite « Noch
+     offen », « So wirkt der Vorrat » (case woche) puis Meine Ziele (case unten) ; data-kw posé par le JSX selon la vue. Dès 1280 px seulement : plus étroit, les sept tuiles n'ont plus
+     la place de leur date et de leur statut — la colonne passe alors sous la semaine. */
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:calc(2 * var(--tbd-s4));row-gap:var(--tbd-s4);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-arbeit{grid-area:arbeit}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-oben{grid-area:oben}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-woche{grid-area:woche}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-unten{grid-area:unten}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>[data-zwei=fuss]{grid-area:fuss}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>:is(.tb-zwei-seit,.tb-zwei-josan){display:none}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-woche>.tb-kw-rechts{grid-template-columns:minmax(0,1fr)}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"] .tb-kw>[role=toolbar]{grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.8fr));gap:var(--tbd-s2)}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"] button.tb-kw-tag{padding:var(--tbd-s3)}
 }
 /* ====== fin M8 design3 ====== */
 `;
