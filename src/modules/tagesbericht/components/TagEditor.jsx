@@ -477,7 +477,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     }
   };
 
-  useEffect(() => { Object.assign(box.current, { speichern, planen, aufsetzen, serverTag, markenSenden, neuLaden }); });
+  useEffect(() => { Object.assign(box.current, { speichern, planen, aufsetzen, serverTag, markenSenden }); });
 
   // Un autre jour, ou une version neuve relue du serveur (après « Neu laden », ou d'un autre
   // appareil) : le brouillon repart du serveur — sauf pendant une frappe, et sauf notre propre écho.
@@ -689,6 +689,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (z.konflikt && z.serverVersion !== z.version) { aufsetzen(); return; }
     Promise.resolve(p).then(() => setTimeout(() => { const y = box.current; if (y.konflikt && y.aufsetzen) y.aufsetzen(); }, 0), () => {});
   };
+  useEffect(() => { box.current.neuLaden = neuLaden; });   // n° 13 : la relecture du conflit, pour planen
 
   /** A+2 : confirmer, puis schwärzen le champ `feld` de la tâche `themaId`, avec la version LUE. */
   const schwaerzenFragen = async (themaId, feld) => {
