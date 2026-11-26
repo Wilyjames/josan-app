@@ -307,3 +307,38 @@ describe("design3 · 2e passe — l'éditeur", () => {
     }, 180000);
   }
 });
+
+// ── ⑭ KW : chaque proposition du Wochenvorrat est UNE ligne (texte et Frist à gauche, jour + deux boutons fantômes à
+//    droite, même hauteur), sans barre à gauche ; les tuiles du week-end sans aplat (simple muted).
+const vorrat = () => {
+  const faelle = [...document.querySelectorAll(".tb-vorrat-fall")].filter((li) => li.querySelector(".tb-vorrat-aktion>button"));
+  const zeilen = faelle.map((li) => {
+    const t = li.querySelector(".tb-vorrat-text").getBoundingClientRect();
+    const a = li.querySelector(".tb-vorrat-aktion").getBoundingClientRect();
+    const knopf = li.querySelector(".tb-vorrat-aktion>.tb-knopf");
+    return { rechts: a.left > t.left + 200, ueberlappt: a.top < t.bottom + 30, h: Math.round(li.getBoundingClientRect().height),
+      links: getComputedStyle(li).borderInlineStartWidth, knopfBg: getComputedStyle(knopf).backgroundColor };
+  });
+  const we = [...document.querySelectorAll("button.tb-kw-tag.tb-monat-tag--we")].map((b) => getComputedStyle(b).backgroundColor);
+  return { zeilen, we, scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+};
+describe("design3 · 2e passe — KW", () => {
+  it("⑭ 1440 px : le Wochenvorrat en lignes compactes, boutons fantômes, sans barre ; le week-end sans aplat", async () => {
+    const m = await szene("k=" + KONTEXT.join(",") + ",vorrat&ansicht=kw", 1440, vorrat, ".tb-vorrat-fall");
+    expect(m.zeilen.length).toBeGreaterThan(2);
+    for (const z of m.zeilen) {
+      expect(z.rechts && z.ueberlappt).toBe(true);
+      expect(z.h).toBeLessThanOrEqual(80);
+      expect(z.links).toBe("0px");
+      expect(z.knopfBg).toBe("rgba(0, 0, 0, 0)");
+    }
+    expect(m.we.length).toBe(2);
+    for (const bg of m.we) expect(bg).toBe("rgba(0, 0, 0, 0)");
+    expect(m.scroll).toBe(0);
+  }, 180000);
+  it("⑭ 390 px : la ligne se replie proprement (actions dessous), rien ne déborde", async () => {
+    const m = await szene("k=" + KONTEXT.join(",") + ",vorrat&ansicht=kw", 390, vorrat, ".tb-vorrat-fall");
+    expect(m.zeilen.length).toBeGreaterThan(2);
+    expect(m.scroll).toBe(0);
+  }, 180000);
+});

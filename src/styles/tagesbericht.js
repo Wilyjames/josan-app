@@ -1374,7 +1374,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] button.tb-kw-tag>.tb-kw-stunden{grid-area:std;align-self:end;font-size:var(--tbd-t-md);font-weight:650;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--offen{border:1px dashed color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card));box-shadow:none}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--leer{border:1px dashed var(--tbd-line);background:transparent;box-shadow:none}
-.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we{border-color:transparent;background:color-mix(in oklab,var(--tbd-line-weich) 60%,var(--tbd-bg));box-shadow:none}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we{border-color:transparent;background:transparent;box-shadow:none}   /* 2e passe : le week-end en simple muted, sans aplat */
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>:is(strong,span){color:var(--tbd-muted)}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>span:nth-of-type(1){color:var(--tbd-muted)}
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--heute,.tb-modul[data-design] button.tb-kw-tag[aria-current]{border:2px solid var(--tbd-or);box-shadow:var(--tbd-schatten)}
 @media(max-width:900px){.tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}}
@@ -1387,8 +1388,27 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-vorrat-thema{gap:var(--tbd-s3);padding:0;border:0;background:transparent}
 .tb-modul[data-design] .tb-vorrat-thema-titel{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-vorrat-liste{gap:var(--tbd-s4)}
-.tb-modul[data-design] .tb-vorrat-fall{gap:var(--tbd-s2);padding-inline-start:0;border-inline-start:0;font-size:var(--tbd-t-md);line-height:1.5}
-.tb-modul[data-design] .tb-vorrat-fall+.tb-vorrat-fall{padding-top:var(--tbd-s3);border-top:1px solid var(--tbd-line-weich)}
+/* 2e passe : chaque proposition est UNE ligne compacte — le texte et la Frist à gauche, à droite le choix du jour et
+   deux boutons fantômes ; la gravité en petit point devant le texte (plus de barre) ; un filet entre deux lignes. */
+.tb-modul[data-design] .tb-vorrat-liste{gap:0}
+.tb-modul[data-design] .tb-vorrat-fall{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--tbd-s4);min-height:var(--tbd-zeile);padding:var(--tbd-s3) 0;padding-inline-start:0;border-inline-start:0;font-size:var(--tbd-t-md);line-height:1.5}
+.tb-modul[data-design] .tb-vorrat-fall+.tb-vorrat-fall{border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-vorrat-fall>*{grid-column:1}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion{grid-column:2;grid-row:1/span 4;flex-wrap:nowrap;justify-content:flex-end;gap:var(--tbd-s1)}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-meldung{grid-column:1/-1}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-text{font-size:var(--tbd-t-md);font-weight:550;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-text::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:var(--tbd-s2);border-radius:50%;background:var(--tbd-info);vertical-align:1px}
+.tb-modul[data-design] .tb-vorrat-fall--rot>.tb-vorrat-text::before{background:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-vorrat-fall--orange>.tb-vorrat-text::before{background:var(--tbd-warn)}
+.tb-modul[data-design] .tb-vorrat-fall>:is(.tb-vorrat-meta,.tb-vorrat-aufgabe){padding-inline-start:var(--tbd-s4);font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-vorrat-aktion>.jw{flex:none;width:auto}
+.tb-modul[data-design] .tb-vorrat-aktion>.jw>.jw-knopf{min-height:var(--tap);padding-inline:var(--tbd-s3) var(--tbd-s2);border-color:var(--tbd-line-weich);background:transparent;font-size:var(--tbd-t-sm)}
+.tb-modul[data-design] .tb-vorrat-aktion>.tb-knopf{padding-inline:var(--tbd-s3);border-color:transparent;background:transparent;box-shadow:none;color:var(--tbd-or-tief);font-size:var(--tbd-t-sm);font-weight:600}
+.tb-modul[data-design] .tb-vorrat-aktion>.tb-knopf:hover{background:var(--tbd-or-blass)}
+@media(max-width:899.98px){
+  .tb-modul[data-design] .tb-vorrat-fall{grid-template-columns:minmax(0,1fr)}
+  .tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion{grid-column:1;grid-row:auto;flex-wrap:wrap;justify-content:flex-start;margin-top:var(--tbd-s2)}
+}
 /* Monat : des cases blanches arrondies, le numéro net, l'état en point coloré, les heures en petit ; la colonne KW discrète. */
 .tb-modul[data-design] .tb-monat table{border-collapse:separate;border-spacing:var(--tbd-s1)}
 .tb-modul[data-design] .tb-monat-kopf :is(th,td){padding-bottom:var(--tbd-s2);font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;color:var(--tbd-muted)}
@@ -1399,7 +1419,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] button.tb-monat-tag>small{font-size:var(--tbd-t-xs);font-weight:500;color:var(--tbd-muted)}
 .tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--offen{border-style:dashed;border-color:color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card))}
 .tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--offen>span:nth-child(2){color:var(--tbd-warn)}
-.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--we{border-color:transparent;background:color-mix(in oklab,var(--tbd-line-weich) 60%,var(--tbd-bg));color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--we{border-color:transparent;background:transparent;color:var(--tbd-muted)}
 .tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--leer{border-color:transparent;background:transparent;color:color-mix(in oklab,var(--tbd-muted) 70%,var(--tbd-bg))}
 .tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--heute{border:2px solid var(--tbd-or);box-shadow:none}
 .tb-modul[data-design] .tb-kw-seite>.tb-knopf{border-color:transparent;border-radius:var(--tbd-r);background:transparent;box-shadow:none}
