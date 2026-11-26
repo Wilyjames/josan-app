@@ -128,58 +128,100 @@ describe("② design3b · écrans — clé AN", () => {
 const BLOCK_START = TAGESBERICHT_CSS.indexOf("/* ====== M8 design3b");
 const BLOCK = BLOCK_START < 0 ? "" : TAGESBERICHT_CSS.slice(BLOCK_START);
 const ohneKommentare = (x) => x.replace(/\/\*[\s\S]*?\*\//g, "");
-/** les sélecteurs du bloc, @media déballés */
-function selektoren(css) {
-  const out = []; const t = ohneKommentare(css);
-  const re = /([^{}]+)\{([^{}]*)\}/g; let m;
-  const flach = t.replace(/@media[^{]*\{/g, "");
-  while ((m = re.exec(flach))) for (const s of m[1].split(/,(?![^()]*\))/)) if (s.trim()) out.push(s.trim());
+/** coupe aux virgules de profondeur 0 (les :is(…, …) imbriqués restent entiers) */
+function couper(x) {
+  const out = []; let d = 0, cur = "";
+  for (const ch of x) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && d === 0) { out.push(cur.trim()); cur = ""; } else cur += ch; }
+  if (cur.trim()) out.push(cur.trim());
   return out;
 }
+/** les sélecteurs du bloc, @media déballés */
+function selektoren(css) {
+  const out = []; const t = ohneKommentare(css).replace(/@media[^{]*\{/g, "");
+  const re = /([^{}]+)\{([^{}]*)\}/g; let m;
+  while ((m = re.exec(t))) for (const s of couper(m[1])) if (s) out.push(s);
+  return out;
+}
+/** un sélecteur n'agit que sous la clé : il part de .tb-modul[data-design] (ou de [data-theme=dark] .tb-modul[data-design]),
+ *  ou d'un :is(…) dont CHAQUE branche en part */
+function sousCle(x) {
+  if (/^(\[data-theme=dark\] )?\.tb-modul\[data-design\]/.test(x)) return true;
+  if (!x.startsWith(":is(")) return false;
+  let d = 0, k = 0; for (; k < x.length; k++) { if (x[k] === "(") d++; if (x[k] === ")") { d--; if (d === 0) break; } }
+  return couper(x.slice(4, k)).every((b) => b.startsWith(".tb-modul[data-design]"));
+}
 const regel = (needle) => ohneKommentare(BLOCK).includes(needle);
+const RACINES = ':is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand)';
 
 describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-modul[data-design]", () => {
   it("un seul bloc, à la fin de la feuille", () => {
     expect(BLOCK_START).toBeGreaterThan(0);
     expect(TAGESBERICHT_CSS.split("/* ====== M8 design3b")).toHaveLength(2);
   });
-  it("chaque sélecteur du bloc commence par .tb-modul[data-design] (clé AUS : aucune règle n'agit)", () => {
+  it("chaque sélecteur du bloc n'agit que sous .tb-modul[data-design] (clé AUS : aucune règle n'agit)", () => {
     const s = selektoren(BLOCK);
-    expect(s.length).toBeGreaterThan(30);
-    expect(s.filter((x) => !x.startsWith(".tb-modul[data-design] "))).toEqual([]);
+    expect(s.length).toBeGreaterThan(60);
+    expect(s.filter((x) => !sousCle(x))).toEqual([]);
   });
-  it("maison : pas d'overflow-wrap:anywhere, pas de hex, des cibles de 44 px", () => {
+  it("TÉMOIN · le juge dit non à une règle hors clé, à un :is dont une branche est hors clé", () => {
+    expect(sousCle(".tb-stamm-kopf")).toBe(false);
+    expect(sousCle(":is(.tb-modul[data-design] .a,.tb-stand) .b")).toBe(false);
+    expect(sousCle(RACINES + " .tb-knopf")).toBe(true);
+  });
+  it("maison : pas d'overflow-wrap:anywhere, pas de hex, pas de « gold » dans une valeur, des cibles de 44 px", () => {
     expect(BLOCK).not.toMatch(/overflow-wrap:\s*anywhere/);
     expect(BLOCK).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-    expect(regel("min-height:var(--tap);border-radius:999px")).toBe(true);
+    expect(ohneKommentare(BLOCK)).not.toMatch(/var\(--tbd-gold/);
+    expect(regel(RACINES + " :is(.tb-knopf,.tb-knopf-prim){display:inline-flex;align-items:center;justify-content:center;gap:var(--tbd-s2);min-height:var(--tap)")).toBe(true);
   });
-  it("Stamm : l'en-tête, 3fr · 2fr dès 1024 px, les onglets soulignés, les flèches rondes, la Vertretung en pointillé bleu", () => {
+  it("la couche --tbd-* : le repli identique à M8 design3 (sur les jetons de la maison), les alias --tbd-or*", () => {
+    expect(regel(".tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);")).toBe(true);
+    expect(regel("--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich)")).toBe(true);
+    expect(regel("--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px")).toBe(true);
+    expect(regel("@media(max-width:640px){.tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon)")).toBe(true);
+  });
+  it("hors de la couche, aucune longueur en dur sauf filets (1–3 px), pastilles (999 px), interlettrage et seuils @media", () => {
+    const corps = ohneKommentare(BLOCK).replace(/@media\([^)]*\)/g, "");
+    const decls = [...corps.matchAll(/(?<![\w-])([\w-]+):([^;{}]+)/g)].filter(([, p]) => !p.startsWith("--") && p !== "letter-spacing");
+    const dur = decls.flatMap(([, p, v]) => (v.match(/(?<![\w-])\d*\.?\d+(px|rem|em)\b/g) || []).map((x) => p + ":" + x))
+      .filter((x) => !/:(1|2|3|999)px$/.test(x));
+    expect(dur).toEqual([]);
+  });
+  it("socle : champs de 48 px (sans toucher l'input de DatumFeld), focus en anneau or profond, transitions coupées sous reduced-motion", () => {
+    expect(regel(":is(input:not([type=checkbox]):not([type=radio]):not(.datum-feld>input),textarea,.jw-knopf){min-height:calc(var(--tap) + var(--tbd-s1));padding-inline:var(--tbd-s4)")).toBe(true);
+    expect(regel(":focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}")).toBe(true);
+    expect(BLOCK).toMatch(/@media\(prefers-reduced-motion:reduce\)\{\s*:is\(/);
+  });
+  it("Stamm : l'en-tête ; 3fr · 2fr dès 1024 px, en-tête et onglets à gauche, cartes à droite ; lignes de 52 px ; la Vertretung en pointillé bleu", () => {
     expect(regel(".tb-modul[data-design] .tb-stamm-kopf{")).toBe(true);
-    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,3fr) minmax(18rem,2fr)")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,3fr) minmax(calc(var(--tb3b-feld) * 1.5),2fr)")).toBe(true);
     expect(BLOCK).toMatch(/@media\(min-width:1024px\)\{\s*\.tb-modul\[data-design\] \.tb-modul\.tb-stamm:has/);
-    expect(regel("button.tb-knopf[aria-selected=true]{color:var(--tinte);border-bottom-color:var(--akzent)}")).toBe(true);
-    expect(regel('[data-aktion^="fhoch."]')).toBe(true);
-    expect(regel("tb-funktion--vertretung{border-inline-start:3px dashed var(--st-info)}")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>.tb-stamm-form{grid-column:2}")).toBe(true);
+    expect(regel("button.tb-knopf[aria-selected=true]{border-bottom-color:var(--tbd-or);color:var(--tbd-ink)}")).toBe(true);
+    expect(regel(".tb-stamm-zeile{gap:var(--tbd-s3) var(--tbd-s4);min-height:var(--tbd-zeile)")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form{gap:var(--tbd-s5);padding:var(--tbd-pad);border:0;border-radius:var(--tbd-r-l)")).toBe(true);
+    expect(regel("tb-funktion--vertretung{border:0;border-bottom:1px solid var(--tbd-line-weich);border-inline-start:3px dashed var(--tbd-info)")).toBe(true);
   });
-  it("Stand : le filtre actif en gras 800 ; la ligne en carte", () => {
-    expect(regel(".tb-modul[data-design] .tb-stand-filter>.tb-knopf-prim{font-weight:800}")).toBe(true);
-    expect(regel(".tb-modul[data-design] .tb-stand-person{border-radius:14px")).toBe(true);
+  it("Stand : la personne en carte blanche sans cadre ; les titres de groupe en petites capitales", () => {
+    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-person{gap:var(--tbd-s3);padding:var(--tbd-s5) var(--tbd-pad);border:0;border-inline-start:3px solid var(--tbd-line);border-radius:var(--tbd-r-l)")).toBe(true);
+    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase")).toBe(true);
   });
-  it("Lernen : la proposition en carte, le texte en gras", () => {
-    expect(regel(".tb-modul[data-design] .tb-lernen-vorschlag{border-radius:14px")).toBe(true);
-    expect(regel(".tb-modul[data-design] .tb-lernen-text{font-weight:700}")).toBe(true);
+  it("Lernen : grille de cartes, l'action en or pâle (l'or reste rare)", () => {
+    expect(regel(".tb-modul[data-design] .tb-lernen-liste{display:grid;")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-or-blass);background:var(--tbd-or-blass)")).toBe(true);
   });
-  it("Vertretung : les tableaux sur toute la largeur (par data-anker : la classe reste dans §20, garde ⑪)", () => {
+  it("Vertretung : tableaux pleine largeur, À PLAT dans la carte (par data-anker : la classe reste dans §20, garde ⑪)", () => {
     expect(regel('.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix>table{width:100%')).toBe(true);
+    expect(regel('[data-anker="tagesbericht.vertretungsplan"] .tb-matrix{border:0;border-radius:0;background:transparent;box-shadow:none}')).toBe(true);
     expect(ohneKommentare(BLOCK)).not.toMatch(/tb-vertr/);
   });
-  it("Aufträge et Abläufe : la carte à 20 (par data-anker : gardes ⑬ et ⑭)", () => {
-    expect(regel('[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"]>section){border-radius:var(--r-l)')).toBe(true);
+  it("Aufträge et Abläufe : la carte à 16, padding --tbd-pad (par data-anker : gardes ⑬ et ⑭)", () => {
+    expect(regel('[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"]>section){gap:var(--tbd-s5);padding:var(--tbd-pad);border:0;border-radius:var(--tbd-r-l)')).toBe(true);
     expect(ohneKommentare(BLOCK)).not.toMatch(/tb-auftrag|tb-ablauf/);
   });
-  it("Zielgespräche : le titre à 17 px, la carte à 20", () => {
-    expect(regel(".tb-modul[data-design] .tb-zg>h3{font-size:var(--fs-lg)}")).toBe(true);
-    expect(regel(".tb-modul[data-design] .tb-zg-karte{border-radius:var(--r-l)}")).toBe(true);
+  it("Zielgespräche : le titre à 18 px, la carte à 16", () => {
+    expect(regel(".tb-modul[data-design] .tb-zg>h3{margin:0;font-size:var(--tbd-t-lg)")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-zg-karte{gap:var(--tbd-s3);padding:var(--tbd-s5) var(--tbd-pad);border:0;")).toBe(true);
   });
 });
 
