@@ -988,6 +988,11 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   /* le clavier du téléphone : tant qu'un CHAMP du jour a le focus, la barre reprend sa place (statique) ;
      le focus d'un bouton (puce, « Wie immer », Erledigt…) la laisse collante (FIX9, M3-4 n°1) */
   .tb-tag:has(:is(textarea,input):focus)>.tb-schnell-leiste{position:static}
+  /* R1 k1jh : repli sans :has() (Safari < 15.4, Firefox < 121) — tout focus du jour hors de la barre la rend statique,
+     le clavier ne la pose jamais sur le champ ; une règle à part (un sélecteur inconnu invaliderait toute une liste) */
+  @supports not selector(:has(a)){
+    .tb-tag:focus-within>.tb-schnell-leiste:not(:focus-within){position:static}
+  }
 }
 /* FIX9 · B1 : au téléphone, la barre mobile de la coque (.mobbar, fixe) couvre le bas de l'écran : la barre colle
    au-dessus d'elle (précédent de la maison [data-anker="bk-aktionen"] : --mobbar-raum + un pas + la zone sûre) */
