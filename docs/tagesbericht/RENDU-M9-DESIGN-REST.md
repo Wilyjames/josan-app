@@ -1,7 +1,7 @@
 # RENDU M9 · design-rest (branche m9/tb-design-rest, base c77f684d60)
 
 ## Commits (signés, M9, sans trailer)
-c7fdc48f4f n°15 · 28540ddc0b n°16 · 83177e8606 n°12 (+ contrat §4) · 33133364c5 point 6 · 8e1540c65b n°13 · dc1b6ba9b6 n°17 · 3f7a3ba66d point 6 (mondes PGlite) · tête : ce commit (rendu, diagnostic, captures)
+c7fdc48f4f n°15 · 28540ddc0b n°16 · 83177e8606 n°12 (+ contrat §4) · 33133364c5 point 6 · 8e1540c65b n°13 · dc1b6ba9b6 n°17 · 3f7a3ba66d point 6 (mondes PGlite) · 06793095cc rendu, diagnostic, captures · 400b405cc5 n°13 lint (react-hooks/immutability) · tête : ce commit
 
 ## git diff --stat c77f684d60 (avant ce commit)
 21 fichiers, +1061 −28 : TagEditor, MeinTagesbericht, TagesberichteTeam, UebergabeNotiz ; neufs kontextFach.js, kontenNamen.js, NurLesen.jsx ;
