@@ -192,19 +192,36 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
     expect(regel(":focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}")).toBe(true);
     expect(BLOCK).toMatch(/@media\(prefers-reduced-motion:reduce\)\{\s*:is\(/);
   });
-  it("Stamm : l'en-tête ; 3fr · 2fr dès 1024 px, en-tête et onglets à gauche, cartes à droite ; lignes de 52 px ; la Vertretung en pointillé bleu", () => {
+  it("Stamm (2e passe) : UNE colonne pleine largeur (plus de 3fr · 2fr) ; lignes de 52 px ; Funktionen sur une ligne, nom en grand dans un champ discret", () => {
     expect(regel(".tb-modul[data-design] .tb-stamm-kopf{")).toBe(true);
-    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form){grid-template-columns:minmax(0,3fr) minmax(calc(var(--tb3b-feld) * 1.5),2fr)")).toBe(true);
-    expect(BLOCK).toMatch(/@media\(min-width:1024px\)\{\s*\.tb-modul\[data-design\] \.tb-modul\.tb-stamm:has/);
-    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>.tb-stamm-form{grid-column:2}")).toBe(true);
-    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm:has(>.tb-stamm-form)>:is(.tb-fehler,.tb-gespeichert){grid-column:2}")).toBe(true);
+    expect(ohneKommentare(BLOCK)).not.toMatch(/3fr|grid-column:2;?\}/);
     expect(regel("button.tb-knopf[aria-selected=true]{border-bottom-color:var(--tbd-or);color:var(--tbd-ink)}")).toBe(true);
-    expect(regel(".tb-stamm-zeile{gap:var(--tbd-s3) var(--tbd-s4);min-height:var(--tbd-zeile)")).toBe(true);
+    expect(regel(".tb-stamm-zeile{gap:var(--tbd-s3) var(--tbd-s4);align-items:flex-end;min-height:var(--tbd-zeile)")).toBe(true);
     expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm>.tb-stamm-form{gap:var(--tbd-s5);padding:var(--tbd-pad);border:0;border-radius:var(--tbd-r-l)")).toBe(true);
-    expect(regel("tb-funktion--vertretung{border:0;border-bottom:1px solid var(--tbd-line-weich);border-inline-start:3px dashed var(--tbd-info)")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile[data-funktion]{flex-wrap:nowrap;align-items:center}")).toBe(true);
+    expect(regel("[data-funktion] input.tb-feld-text:not([type=checkbox]):not([type=radio]):not([type=date]){min-height:var(--tap);margin-inline-start:calc(var(--tbd-s3) * -1);padding-inline:var(--tbd-s3);border-color:transparent;background:transparent;font-size:var(--tbd-t-lg)")).toBe(true);
+    expect(regel('[data-funktion]:has([data-aktion^="fhoch."])>.tb-feld>.tb-feld-label{position:absolute;width:1px;height:1px')).toBe(true);
+    expect(regel("tb-funktion--vertretung{border:0;border-bottom:1px solid var(--tbd-line-weich);background:color-mix(in oklab,var(--tbd-info) 5%,var(--tbd-card))}")).toBe(true);
   });
-  it("Stand : la personne en carte blanche sans cadre ; les titres de groupe en petites capitales", () => {
-    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-person{gap:var(--tbd-s3);padding:var(--tbd-s5) var(--tbd-pad);border:0;border-inline-start:3px solid var(--tbd-line);border-radius:var(--tbd-r-l)")).toBe(true);
+  it("partout (2e passe) : aucun trait coloré à gauche", () => {
+    expect(ohneKommentare(BLOCK)).not.toMatch(/border-inline-start(-color)?:[^;}]*var\(--tbd-(or|info|warn|ok|gefahr|line)/);
+    expect(ohneKommentare(BLOCK)).not.toMatch(/border-inline-start:\s*[1-9]/);
+  });
+  it("Signale (2e passe, CSS sur le JSX de M9) : carte sans trait, libellé humain d'abord, code en petit muted, note muted, interrupteur, action secondaire", () => {
+    const S = '.tb-modul[data-design] [data-anker="tagesbericht.signale"]';
+    expect(regel(S + "{gap:var(--tbd-s4);max-width:var(--tbd-breite);padding:var(--tbd-pad);border:0;")).toBe(true);
+    expect(regel(S + " .tb-stamm-zeile[data-signal] code{order:2;font-size:var(--tbd-t-xs);font-weight:400;color:var(--tbd-muted)}")).toBe(true);
+    expect(regel(S + " .tb-stamm-zeile[data-signal] :is(.tb-signal-warnung,.tb-signal-notiz){order:4;display:inline-flex;align-items:center;gap:var(--tbd-s2);padding:0;border:0;border-radius:0;background:transparent;color:var(--tbd-muted)")).toBe(true);
+    expect(regel(S + " .tb-stamm-zeile[data-signal] .tb-signal-warnung[data-warnung=funktion_fehlt]{")).toBe(true);
+    expect(regel(S + " .tb-stamm-zeile[data-signal]>label>input[type=checkbox]{appearance:none;")).toBe(true);
+    expect(regel(S + " .tb-stamm-zeile[data-signal]>button.tb-knopf{flex:0 0 auto;min-height:var(--tap);margin-inline-start:auto;padding:0 var(--tbd-s4);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card)")).toBe(true);
+  });
+  it("Stand (2e passe) : une carte par groupe, lignes à filet, statut en pastille warn / ok, Erinnern à droite", () => {
+    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-gruppe{gap:var(--tbd-s2);margin-top:var(--tbd-s2);padding:var(--tbd-s5) var(--tbd-pad) var(--tbd-s2);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}")).toBe(true);
+    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-person{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s2) var(--tbd-s5);padding:var(--tbd-s4) 0;border:0;border-bottom:1px solid var(--tbd-line-weich);border-radius:0;background:transparent;box-shadow:none}")).toBe(true);
+    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-person--offen .tb-stand-zahl{background:var(--tbd-warn-fl);color:var(--tbd-warn)}")).toBe(true);
+    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-person--ok .tb-stand-zahl{background:var(--tbd-ok-fl);color:var(--tbd-ok)}")).toBe(true);
+    expect(regel(".tb-modul[data-design].tb-stand .tb-stand-person>.tb-stand-aktion{grid-column:2;")).toBe(true);
     expect(regel(".tb-modul[data-design].tb-stand .tb-stand-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase")).toBe(true);
   });
   it("Lernen : grille de cartes, l'action en or pâle (l'or reste rare)", () => {
