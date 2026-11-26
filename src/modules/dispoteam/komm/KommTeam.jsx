@@ -582,7 +582,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const anheftLaden = useCallback(() => kommServer.angeheftetLesen().then((r) => setAngeheftet(Array.isArray(r) ? r : []), () => setAngeheftet([])), []);
   useEffect(() => { anheftLaden(); }, [anheftLaden]);
   const [termine, setTermine] = useState([]);
-  const termLaden = useCallback(() => kommServer.termineLesen(FADEN_GRUPPE).then((r) => setTermine(Array.isArray(r) ? r : []), () => setTermine([])), []);
+  const termLaden = useCallback(() => { const p = String(cur || "").startsWith("dm:") ? personen.find((k) => k && k.email === String(cur).slice(3)) || null : null; const a = ich && ich.kontoId, b = p && (p.kontoId || p.id); return Promise.all([kommServer.termineLesen(FADEN_GRUPPE), a && b ? kommServer.termineLesen("dispo:dm:" + [a, b].sort().join(":")) : []]).then(([g, d]) => setTermine([...(Array.isArray(g) ? g : []), ...(Array.isArray(d) ? d : [])]), () => setTermine([])); }, [cur, personen, ich && ich.kontoId]);
   useEffect(() => { termLaden(); }, [termLaden]);
 
   // --- Alle Mitarbeiter (team_alle_*) : le même fil que l'app MA. ---

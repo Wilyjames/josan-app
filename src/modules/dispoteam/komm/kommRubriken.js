@@ -40,7 +40,7 @@ export function mitteilungenDesFadens(liste, chat) {
 }
 export const MITTEILUNG_FILTER = Object.freeze([["alle", "Alle"], ["ungelesen", "Ungelesen"], ["erwaehnt", "Erwähnungen"], ["aufgaben", "Aufgaben"]]);
 export function mitteilungenFiltern(zeilen, f) {
-  return zeilen.filter((z) => f === "alle" || (f === "ungelesen" && z.ungelesen) || (f === "erwaehnt" && z.erwaehnt) || (f === "aufgaben" && z.aufgabe));
+  return zeilen.filter((z) => f === "alle" || (f === "ungelesen" && z.ungelesen) || (f === "erwaehnt" && z.erwaehnt) || (f === "aufgaben" && (z.aufgabe || /^tagesbericht_(braucht_gf|weitergabe)$/.test(String(z.typ || "")))));
 }
 
 /** Les deux lettres d'une Abteilung (« LN », « KR »). */
