@@ -1358,14 +1358,6 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded]{justify-content:space-between;width:100%;gap:var(--tbd-s3)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded]::after{content:"";flex:none;width:7px;height:7px;margin-inline-end:var(--tbd-s1);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--tbd-tr)}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded=true]::after{transform:rotate(45deg)}
-/* Le pied de la colonne : « Wer liest meinen Bericht? » (n° 13) puis le lien discret « Datenschutz & meine Daten »
-   (audit 1.12/1.13) — un lien, jamais une carte ; son texte ne s'ouvre qu'au clic, en lecture, dans la colonne. */
-.tb-modul[data-design] .tb-d3-ds{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
-.tb-modul[data-design] .tb-d3-ds-link{align-self:flex-start;min-height:var(--tap);padding:0 var(--tbd-s1);border:0;background:transparent;color:var(--tbd-muted);font:inherit;font-size:var(--tbd-t-sm);text-decoration:underline;text-decoration-color:var(--tbd-line);text-underline-offset:3px;cursor:pointer;transition:color var(--tbd-tr),text-decoration-color var(--tbd-tr)}
-.tb-modul[data-design] .tb-d3-ds-link:hover{color:var(--tbd-ink);text-decoration-color:currentColor}
-.tb-modul[data-design] .tb-d3-ds-text{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);font-size:var(--tbd-t-sm);line-height:1.6;color:var(--tbd-body);overflow-wrap:break-word}
-.tb-modul[data-design] .tb-d3-ds-text>h4{margin:0;font-size:var(--tbd-t-md);font-weight:650;line-height:1.2;letter-spacing:-.01em;color:var(--tbd-ink)}
-.tb-modul[data-design] .tb-d3-ds-text>p{margin:0}
 /* — design3 · §C · MEIN · LES CALENDRIERS (planche Woche ; Monat, Jahr). Des cases blanches et généreuses, des chiffres
    tabulaires, l'état en petite pastille de couleur (jamais un aplat), aujourd'hui en anneau d'or fin, le week-end en muted. — */
 /* La barre de période (KW, Monat, Jahr) : ‹ › en carrés doux de 44 px, le libellé en titre de page, « Heute » discret. */

@@ -147,42 +147,53 @@ describe("design3 · zoom — deux colonnes dès 900 px CSS", () => {
   }, 180000);
 });
 
-// ── audit 1.12 / 1.13 (clé design, datenschutz AUS) : ⑧ au chargement, rien de modal, aucune carte, aucun
-//    « Verstanden » ; le lien discret est là, en bas de la colonne de contexte ; ⑨ au clic, le texte s'ouvre EN LECTURE
-//    dans la colonne — et rien n'est écrit (aucun POST, le stockage local ne bouge pas).
-const datenschutz = async () => {
-  const sicht = () => ({
+// ── audit 1.12 / 1.13 + 2e passe (clé design, datenschutz AUS) : ⑧ au chargement, rien de modal, aucune carte, aucun
+//    « Verstanden », et PLUS de lien « Datenschutz & meine Daten » (« Meine Daten » menait au refus 42501) ; ⑨ au clic sur
+//    « Wer liest meinen Bericht? », le texte Datenschutz du client s'ouvre EN LECTURE — aucune requête (donc aucune
+//    refusée), aucun .tb-fehler, aucun « Meine Daten », rien d'écrit (le stockage local ne bouge pas).
+async function datenschutzSzene(query) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
+  await page.clock.setFixedTime(JETZT);
+  await page.goto(basis + SEITE + "?" + query);
+  await page.waitForSelector("[data-zwei=fuss]", { timeout: 90000 });
+  await page.waitForTimeout(800);
+  const sicht = () => page.evaluate(() => ({
     modal: [...document.querySelectorAll("dialog[open],[role=dialog],[aria-modal=true]")].length,
     karte: !!document.querySelector(".tb-datenschutz"),
     verstanden: [...document.querySelectorAll("button")].some((b) => /Verstanden/.test(b.textContent)),
-    link: (() => { const l = document.querySelector(".tb-zwei>[data-zwei=fuss] .tb-d3-ds-link"); return l ? { t: l.textContent, h: Math.round(l.getBoundingClientRect().height), offen: l.getAttribute("aria-expanded") } : null; })(),
-    text: (() => { const t = document.querySelector(".tb-d3-ds-text"); return t ? t.textContent.length : 0; })(),
+    link: /meine Daten|Meine Daten/.test(document.querySelector(".tb-modul").textContent),
+    fehler: document.querySelectorAll(".tb-zwei .tb-fehler,[role=alert]").length,
+    text: (() => { const f = document.querySelector("[data-zwei=fuss]"); return f ? f.textContent : ""; })(),
     speicher: JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))),
-  });
-  const vor = sicht();
-  window.__posts = 0;
-  const f = window.fetch; window.fetch = (...a) => { if (String((a[1] && a[1].method) || "GET").toUpperCase() !== "GET") window.__posts++; return f(...a); };
-  document.querySelector(".tb-d3-ds-link").click();
-  await new Promise((r) => setTimeout(r, 600));
-  const nach = sicht();
-  return { vor, nach, posts: window.__posts };
-};
-describe("design3 · Datenschutz (datenschutz AUS) — un lien, jamais une carte", () => {
-  it("⑧ chargement : rien de modal, aucune carte, aucun « Verstanden », le lien est là ; ⑨ clic : le texte en lecture, rien d'écrit", async () => {
-    const m = await szene("k=" + KONTEXT.join(",") + "&aus=datenschutz", 1440, datenschutz, ".tb-d3-ds-link");
+  }));
+  const vor = await sicht();
+  const anfragen = [];
+  const abgelehnt = [];
+  page.on("request", (r) => { const u = r.url(); if (!/\/(src|node_modules|@vite|@id|@fs)\//.test(u) && !/\.(js|jsx|css|svg|png|woff2?)(\?|$)/.test(u)) anfragen.push(r.method() + " " + u); });
+  page.on("response", (r) => { if (r.status() >= 400) abgelehnt.push(r.status() + " " + r.url()); });
+  page.on("requestfailed", (r) => abgelehnt.push("failed " + r.url()));
+  const frage = page.locator("[data-zwei=fuss] button", { hasText: "Wer liest meinen Bericht?" });
+  const da = await frage.count();
+  if (da) { await frage.first().click(); await page.waitForTimeout(800); }
+  const nach = await sicht();
+  await page.close();
+  return { vor, nach, da, anfragen, abgelehnt };
+}
+describe("design3 · Datenschutz (datenschutz AUS) — jamais d'erreur, jamais « Meine Daten »", () => {
+  it("⑧ chargement : rien de modal, aucune carte, aucun « Verstanden », aucun lien « Meine Daten » ; ⑨ clic : le texte du client, aucune requête", async () => {
+    const m = await datenschutzSzene("k=" + KONTEXT.join(",") + "&aus=datenschutz");
     expect(m.vor.modal).toBe(0);
     expect(m.vor.karte).toBe(false);
     expect(m.vor.verstanden).toBe(false);
-    expect(m.vor.link && m.vor.link.t).toBe("Datenschutz & meine Daten");
-    expect(m.vor.link.h).toBeGreaterThanOrEqual(44);
-    expect(m.vor.link.offen).toBe("false");
-    expect(m.vor.text).toBe(0);
-    expect(m.nach.link.offen).toBe("true");
-    expect(m.nach.text).toBeGreaterThan(200);
+    expect(m.vor.link).toBe(false);
+    expect(m.da).toBe(1);
+    expect(m.nach.text).toContain("Deinen Tagesbericht lesen nur du und die Geschäftsführung");
+    expect(m.nach.link).toBe(false);
+    expect(m.nach.fehler).toBe(0);
     expect(m.nach.modal).toBe(0);
-    expect(m.nach.karte).toBe(false);
-    expect(m.nach.verstanden).toBe(false);
-    expect(m.posts).toBe(0);
+    expect(m.anfragen).toEqual([]);
+    expect(m.abgelehnt).toEqual([]);
     expect(m.nach.speicher).toBe(m.vor.speicher);
   }, 180000);
 });

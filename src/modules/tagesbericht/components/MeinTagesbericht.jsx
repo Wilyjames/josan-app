@@ -60,7 +60,6 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
-import DatenschutzLink from "./DatenschutzLink.jsx";   // DESIGN3 (audit 1.12/1.13) : le lien discret, clé design + datenschutz AUS
 import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import { tagesberichtRueckgabeAn } from "../schalter.js";
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
@@ -461,9 +460,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
           {/* DESIGN3 (audit n° 13) : « Wer liest meinen Bericht? » (ou, clé datenschutz, DatenschutzTor) EN BAS de la colonne
-              de contexte, comme la maquette Main ; en une colonne, après les Ziele. Clé datenschutz AUS : dessous, le lien
-              discret « Datenschutz & meine Daten » (rien ne s'ouvre seul, rien n'est écrit) */}
-          <div data-zwei="fuss" data-anker="tagesbericht.kontext-fuss">{hinweisTeil}{datenschutzAn ? null : <DatenschutzLink />}</div>
+              de contexte, comme la maquette Main ; en une colonne, après les Ziele. 2e passe (gérante, 27.11) : clé
+              datenschutz AUS, PLUS de lien « Datenschutz & meine Daten » — « Meine Daten » y menait au refus 42501, et le
+              seul texte Datenschutz que le client a sans appel serveur est celui que « Wer liest … » ouvre déjà, en
+              lecture (le Art. 13 complet attend les Angaben de la GF, une lecture serveur). Un lien ne mène jamais à une erreur. */}
+          <div data-zwei="fuss" data-anker="tagesbericht.kontext-fuss">{hinweisTeil}</div>
         </div>
         <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
       </div>
