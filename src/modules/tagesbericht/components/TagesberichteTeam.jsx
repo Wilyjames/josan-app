@@ -325,9 +325,12 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}
         {reiter === "vorschlaege" && <LernVorschlaege heute={heute} namen={namen} />}
-        {reiter === "vertretung" && <Vertretungsplan heute={heute} namen={namen} />}
-        {/* Design TB.2 n° 7 : « Übergabe-Notizen » (lecture, la leitung), sous tagesbericht:design et la clé de D4 */}
-        {reiter === "vertretung" && designAn() && uebergabeAnSicher() ? <UebergabeLeitung namen={namen} /> : null}
+        {/* Design TB.2 n° 7 : « Übergabe-Notizen » (lecture, la leitung), sous tagesbericht:design et la clé de D4 —
+            dans le MÊME emplacement d'enfant que le Vertretungsplan (fragment sous la clé seulement) : clé AUS, l'arbre
+            et les useId des onglets suivants (Ziele) restent ceux d'hier, à l'octet (R1 du k97p design 7) */}
+        {reiter === "vertretung" && (designAn() && uebergabeAnSicher()
+          ? <><Vertretungsplan heute={heute} namen={namen} /><UebergabeLeitung namen={namen} /></>
+          : <Vertretungsplan heute={heute} namen={namen} />)}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
         {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
