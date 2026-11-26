@@ -7,20 +7,9 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { berlinTagPlus } from "../../../lib/dates.js";
-import { kwLabel, kwVon, monatsGitter } from "../logic.js";
+import { kwLabel } from "../logic.js";
+import { wocheVon } from "../kalenderZustand.js";   // Design lot 8 : partagé avec MiniWoche
 import { KwFortschritt, TagKnopf } from "./MonatKalender.jsx";
-
-/** Les sept jours de la semaine de `datum`, tels que monatsGitter les rend
- *  (fériés compris) ; à défaut, reconstruits (lundi d'abord). */
-function wocheVon(datum) {
-  const w = kwVon(datum);   // { kw, jahr, von, bis, tage } (logic.js) ; une chaîne « lundi » est acceptée aussi
-  const montag = typeof w === "string" ? w : w?.von;
-  const [j, m] = String(montag).split("-").map(Number);
-  const woche = (monatsGitter(j, m) || []).find((w) => w[0]?.datum === montag);
-  if (woche) return woche;
-  return Array.from({ length: 7 }, (_, i) => ({ datum: berlinTagPlus(montag, i), imMonat: true, wochenende: i >= 5, feiertag: false }));
-}
 
 /**
  * @param {{ bericht:object|null, datum:string, heute:string, fokusDatum?:string,

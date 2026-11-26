@@ -80,6 +80,8 @@ import { tagesberichtZielgespraechAn } from "../schalter.js";
 // DESIGN TB.2 lot 2 (décisions n° 1, 2, 3) : sous tagesbericht:design SEULEMENT, le jour au PC en deux colonnes.
 import { tagesberichtDesignAn } from "../schalter.js";
 import MeinZielgespraech from "./MeinZielgespraech.jsx";
+// DESIGN TB.2 lot 8 (décision n° 1) : la semaine en miniature, sous tagesbericht:design et dans la vue Tag seulement.
+import MiniWoche from "./MiniWoche.jsx";
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -407,6 +409,15 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
             {inhalt}
             {designFrueh && !fehler && !laedt && bericht ? <TastenHinweis /> : null}
+          </div>
+          {/* Design lot 8 : la semaine en miniature — une case TOUJOURS là (Tag, KW, Monat, Jahr : la même charpente, R1),
+              remplie dans la vue Tag seulement, avec le rapport DÉJÀ lu (la grille du mois couvre la KW : aucune lecture
+              de plus). Au bureau la feuille la pose dans la colonne de contexte sous les Aufträge (décision n° 1) ; en
+              une colonne, après le jour (la décision n° 3 ne la place pas). Vide : display none. */}
+          <div className="tb-zwei-woche">
+            {designFrueh && !fehler && !laedt && bericht
+              ? <MiniWoche bericht={bericht} datum={datum} heute={heute} onTagOeffnen={tagOeffnen} onKwOeffnen={() => setAnsicht("kw")} />
+              : null}
           </div>
           {unten.length ? <div className="tb-zwei-unten" role="complementary" aria-label={tt("Ziele und Zielgespräch")}>{unten[0]}{unten[1]}</div> : null}
         </div>

@@ -525,6 +525,36 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 }
 .tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px solid color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-radius:999px;background:var(--flaeche);color:var(--st-info);font-weight:700}
 
+/* — Design TB.2 lot 8 (clé tagesbericht:design) · la semaine en miniature (décision n° 1). Une case .tb-zwei-woche toujours
+   là (vide hors vue Tag : rien) ; au bureau (≥ 1024 px) elle prend la colonne de contexte entre « oben » (Hinweis,
+   Vertretung, Übergabe, Aufträge) et « unten » (Ziele) ; en une colonne elle suit le jour (ordre du DOM). Sept lignes
+   ol > li > button de 44 px : jour, état (marque + mot), heures en chiffres tabulaires ; le jour affiché (aria-current)
+   porte un liseré d'or plein et le gras — jamais la couleur seule. — */
+.tb-modul[data-design] .tb-zwei-woche{min-width:0}
+.tb-modul[data-design] .tb-zwei-woche:empty{display:none}
+@media(min-width:1024px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten";grid-template-rows:auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-woche{grid-area:woche}
+}
+.tb-modul[data-design] .tb-miniwoche{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-miniwoche-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:0}
+.tb-modul[data-design] .tb-miniwoche-kw{min-height:var(--tap);font-size:var(--fs-xs)}
+.tb-modul[data-design] .tb-miniwoche-titel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:var(--tx-muted)}
+.tb-modul[data-design] .tb-miniwoche-liste{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0;list-style:none}
+.tb-modul[data-design] .tb-miniwoche-liste>li{min-width:0;margin:0;padding:0}
+.tb-modul[data-design] button.tb-miniwoche-tag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(4.5em,auto);align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap);padding:var(--sp-1) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3;text-align:left;cursor:pointer;transition:border-color var(--tr-fix),background-color var(--tr-fix)}
+.tb-modul[data-design] button.tb-miniwoche-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 6%,var(--flaeche))}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border-style:dashed;border-color:color-mix(in oklab,var(--st-warn) 60%,var(--flaeche))}
+.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--akzent);font-weight:700}
+.tb-modul[data-design] .tb-miniwoche-datum{min-width:0}
+.tb-modul[data-design] .tb-miniwoche-heute{font-weight:650;color:var(--akzent-tx)}
+.tb-modul[data-design] .tb-miniwoche-zustand{white-space:nowrap;font-weight:650;color:var(--tx-muted)}
+.tb-modul[data-design] [data-zustand=erfasst]>.tb-miniwoche-zustand{color:var(--st-ok)}
+.tb-modul[data-design] [data-zustand=offen]>.tb-miniwoche-zustand{color:var(--st-warn)}
+.tb-modul[data-design] .tb-miniwoche-stunden{justify-self:end;white-space:nowrap;color:var(--tx-body)}
+.tb-modul[data-design] .tb-miniwoche-summe{margin:0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+
 /* — 14 · Le téléphone d'abord (390 / 360 px) — */
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}
