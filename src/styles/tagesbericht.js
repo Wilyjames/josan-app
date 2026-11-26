@@ -565,12 +565,14 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 ${schriftVariablenCss()}
 .tb-modul[data-design] :is(.tb-schreib-text,.tb-schreib-anzeige){font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);line-height:1.5;letter-spacing:normal}
 .tb-modul[data-design] .tb-schreib .tb-schreib-text{min-height:calc(8 * 1.5em + 2 * var(--sp-3) + 2px)}
-@media(pointer:coarse){.tb-modul[data-design] .tb-schreib .tb-schreib-text{font-size:max(1rem,var(--tb-schriftgroesse))}}
+/* la garde iOS de la maison (styles.js, :not(#ios-zoom), --fs-xl = 17 px) figeait le champ à 17 px quelle que soit la taille :
+   ici, la taille choisie, jamais sous 16 px (pas de zoom iOS) — Klein reste 16 px au champ du téléphone */
+@media(max-width:1024px),(pointer:coarse){.tb-modul[data-design] .tb-schreib .tb-schreib-text:not(#ios-zoom){font-size:max(1rem,var(--tb-schriftgroesse))}}
 .tb-modul[data-design] .tb-hinweis .tb-schreib-anzeige{font-size:inherit}
 .tb-modul[data-design] .tb-schreib-anzeige>*+*{margin-top:.75em}
 .tb-modul[data-design] .tb-schreib-anzeige>[data-fortsetzung]{margin-top:.25em}
 .tb-modul[data-design] .tb-schreib-anzeige :is(p,li){white-space:pre-line}
-.tb-modul[data-design] .tb-schreib-anzeige :is(.tb-schreib-liste,.tb-schreib-check){margin-block:0;padding-inline-start:1.5em}
+.tb-modul[data-design] .tb-schreib-anzeige :is(.tb-schreib-liste,.tb-schreib-check){padding-inline-start:1.5em}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-liste>li{padding-inline-start:.25em}
 .tb-modul[data-design] .tb-schreib-anzeige ul.tb-schreib-liste{list-style-type:"–"}
 .tb-modul[data-design] .tb-schreib-anzeige ol.tb-schreib-liste{list-style-type:decimal}
