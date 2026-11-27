@@ -416,3 +416,5 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Clé tagesbericht:anhang = an : staging 10:03:38Z, prod 10:07:39Z ; carte 1213 = cible (a7eb4b798b24) ; cmp-paie IDENTIQUE ; +5 : 0 erreur, 0 cloche.
   - Reste : la purge Aufbewahrung/DSGVO ne connaît pas les pièces (23503 sur un jour qui en porte) — à étendre avant toute purge réelle (aufbewahrung_loeschen reste AUS).
   - diktat_online reste éteinte (essai sur un vrai appareil + Art. 13 à valider par la propriétaire). (M8)
+- 27.11 · Clé tagesbericht:diktat_online = an (accord de la propriétaire, ordre « tout allumer ») : staging 10:32Z, prod ~10:35Z ; carte 1214 = cible (b193f0d579c5) ; cmp-paie IDENTIQUE ; +5 : 0 erreur, 0 cloche.
+  - Restent AUS par ordre permanent : tagesbericht:datenschutz, tagesbericht:aufbewahrung_loeschen. (M8)
