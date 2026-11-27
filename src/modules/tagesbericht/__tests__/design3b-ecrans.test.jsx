@@ -174,10 +174,10 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
     expect(ohneKommentare(BLOCK)).not.toMatch(/var\(--tbd-gold/);
     expect(regel(RACINES + " :is(.tb-knopf,.tb-knopf-prim){display:inline-flex;align-items:center;justify-content:center;gap:var(--tbd-s2);min-height:var(--tap)")).toBe(true);
   });
-  it("la couche --tbd-* : celle de design3 (montée : 64 / 24 / 56 / 20), plus de repli en double ; seule --tb3b-feld est locale", () => {
+  it("la couche --tbd-* : celle de design3, resserrée par la révision 2 de la charte (40 / 20 / 56 / 20), plus de repli en double ; seule --tb3b-feld est locale", () => {
     const def = TAGESBERICHT_CSS.match(/:root \.tb-modul\[data-design\]\{[^}]+\}/);
     expect(def).not.toBeNull();
-    for (const t of ["--tbd-sektion:64px", "--tbd-grille-gap:24px", "--tbd-zeile:56px", "--tbd-zelle-x:20px", "--tbd-or:var(--akzent)"]) expect(def[0]).toContain(t);
+    for (const t of ["--tbd-sektion:40px", "--tbd-grille-gap:20px", "--tbd-zeile:56px", "--tbd-zelle-x:20px", "--tbd-or:var(--akzent)"]) expect(def[0]).toContain(t);
     expect(ohneKommentare(BLOCK)).not.toMatch(/--tbd-[\w-]+:/);
     expect(regel(".tb-modul[data-design]:where(*){--tb3b-feld:12rem;--tb3b-titel:calc(var(--fs-2xl) + 1px)}")).toBe(true);
     expect(TAGESBERICHT_CSS.match(/--tbd-sektion:/g)).toHaveLength(2);

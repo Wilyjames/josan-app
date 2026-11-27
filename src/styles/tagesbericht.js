@@ -76,7 +76,7 @@
 //     p.tb-angaben-stand(--voll|--offen) ; form.tb-angaben-form (label.tb-feld > input.tb-feld-text) ; div.tb-angaben-aktion >
 //     button.tb-knopf[.tb-knopf-prim] = 44 px ; div.tb-angaben-vorschau.tb-datenschutz-text ; div.tb-angaben-meldung ; p.tb-angaben-ok.
 // ============================================================
-import { REGISTERFARBEN, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
+import { REGISTERFARBEN, STATUS, STATUS_KEYS } from "../modules/tagesbericht/konstanten.js";
 import { schriftVariablenCss } from "../modules/tagesbericht/schrift.js";   // lot « Schrift » (§31)
 
 /** Un mélange : [espace, A, part de A en %, B]. A et B sont des jetons (sans « -- ») ou
@@ -1172,7 +1172,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* design3c · LES PANNEAUX de ce lot : 40 px entre les blocs, et 96 px sous le dernier — le bouton flottant « J » de la
    maison (coin bas droit) ne recouvre plus rien (capture 4.png, défaut 8). */
 .tb-modul[data-design]>[role=tabpanel]:is([data-panel=cockpit],[data-panel=kalender],[data-panel=lesen],[data-panel=ziele]){--tb3c-schatten:0 1px 2px color-mix(in oklab,var(--schleier) 10%,transparent),0 8px 24px color-mix(in oklab,var(--schleier) 7%,transparent);display:flex;flex-direction:column;gap:var(--tbd-sektion);width:100%;max-width:var(--tbd-breite);min-width:0;margin-inline:auto;box-sizing:border-box;padding-bottom:0}
-@media(min-width:641px){.tb-modul[data-design]>[role=tabpanel]:is([data-panel=cockpit],[data-panel=kalender],[data-panel=lesen],[data-panel=ziele]){--tbd-pad:28px}}
+@media(min-width:641px){.tb-modul[data-design]>[role=tabpanel]:is([data-panel=cockpit],[data-panel=kalender],[data-panel=lesen],[data-panel=ziele]){--tbd-pad:24px}}
 
 /* —— design3c · LA BARRE DE PÉRIODE (Cockpit, Kalender, Lesen) : un contrôle segmenté plat à gauche (piste --tbd-line-weich,
    40 px, rayon 10, 4 px de marge ; le segment actif en carte, encre, 600 — sans dégradé, sans relief, sans or), et à droite
@@ -1678,6 +1678,46 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-tk .tb-tk-minitag.tb-monat-tag--heute{box-shadow:inset 0 0 0 1.5px var(--tbd-nacht)}
 /* ====== fin M8 design3c ====== */
 
+/* ====== M3 responsive · partie A (m3/tb-responsive, 27.11.2026) : les règles à requête de conteneur ou hors du module
+   (bande, menu latéral), posées avant la couche design3b ; la partie B est en fin de feuille. ====== */
+/* R2 · la bande « Josan denkt mit » (bas de page, Team ET Mein) sur les bords du contenu, à toutes les largeurs : au bureau
+   (1920, 2560) elle ne s'étire plus sur la page entière (1540 / 2164 px) mais tient les 1172 px du hub et des cartes. */
+:root:has(.tb-modul[data-design][data-anker]) .jd-band-ende{margin-inline:max(14px,calc((100% - 1172px) / 2))}
+@media(max-width:640px){:root:has(.tb-modul[data-design][data-anker]) .jd-band-ende{margin-inline:6px}}
+/* R3 · Status-Spiegel en CARTES sous ~860 px de contenu (tablette, téléphone) : 13 colonnes ne tiennent pas sans couper
+   « Außen-dienst » lettre à lettre ni défiler. Une carte par personne (le nom en tête, puis chaque chiffre sous son libellé,
+   libellés écrits par la feuille depuis STATUS : aucun attribut neuf, empreintes AN et AUS inchangées), la barre de Verteilung sur toute la largeur ; TEAM GESAMT en dernier. */
+@container tbcp (max-width:860px){
+  .tb-modul[data-design] .tb-cp .tb-spiegel{overflow:visible;padding-inline:var(--tbd-pad)}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table{display:block;width:100%;table-layout:auto}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>thead{display:none}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody{display:flex;flex-direction:column;gap:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr[data-person]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,7.5rem),1fr));gap:var(--tbd-s3) var(--tbd-s4);padding:var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-card)}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr[data-person]:hover>*{background:transparent}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr[data-person]>th:first-child{grid-column:1/-1;width:auto;height:auto;padding:0 0 var(--tbd-s2);border:0;border-bottom:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-md);text-align:left}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr[data-person]>td{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:auto;height:auto;min-width:0;padding:0;border:0;box-shadow:none;font-size:var(--tbd-t-md);text-align:left}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr[data-person]>td::before{font-size:var(--tbd-t-xs);font-weight:600;line-height:1.3;letter-spacing:0;color:var(--tbd-muted);hyphens:manual}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr[data-person]>td:last-child{grid-column:1/-1;padding:0}
+  ${[...STATUS.map((x) => [`[data-status=${x.key}]`, x.label]), ["[data-wert=themen]", "Aufgaben"], ["[data-wert=geplant]", "geplant"], ["[data-wert=ziel]", "Zielbezüge"], [":last-child", "Verteilung"]].map(([sel, t]) => `.tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr[data-person]>td${sel}::before{content:"${t}"}`).join("\n")}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr.tb-matrix-summe[data-person]{background:color-mix(in oklab,var(--tbd-line-weich) 40%,var(--tbd-card))}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr.tb-matrix-summe[data-person]>*{border-top:0;background:transparent}
+  .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr.tb-matrix-summe[data-person]>th:first-child{border-bottom:1px solid var(--tbd-line-weich)}
+}
+/* R4 · les tableaux du Cockpit (Erfasste Tage, Arbeitsstunden) en tablette : les en-têtes ne se coupent plus (« ER-FASST »,
+   « EIN-SATZ-TAGE ») — largeurs au contenu, en-têtes d'une pièce ; s'il le faut, le tableau défile dans SA carte. */
+@container tbcp (max-width:860px){
+  .tb-modul[data-design] .tb-cp .tb-matrix.tb-cp-tabelle[data-matrix]>table{table-layout:auto;min-width:100%;width:max-content}
+  .tb-modul[data-design] .tb-cp .tb-matrix.tb-cp-tabelle[data-matrix]>table>thead :is(th,td){white-space:nowrap;hyphens:manual;letter-spacing:.03em}
+  .tb-modul[data-design] .tb-cp .tb-matrix.tb-cp-tabelle[data-matrix]>table :is(th,td){padding-inline:var(--tbd-s3)}
+}
+/* R8 · Mein Tag avec le menu latéral entre 1024 et 1159 : une colonne (le jour, puis le contexte) — à 1024 la colonne de
+   travail tombait à 300 px à côté du contexte (« Ho-me-of-fice »). Sans menu (zoom, banc design3 ⑥) : deux colonnes dès 900 ;
+   avec le menu, elles reviennent à 1160, quand le travail retrouve ses 480 px. */
+@media(min-width:1024px) and (max-width:1159.98px){
+  :root:has(aside.side) .tb-modul[data-design] .tb-zwei[data-tag="ja"]{display:flex;flex-direction:column;align-items:stretch;gap:var(--tbd-grille-gap)}
+}
+/* ====== fin M3 responsive · partie A ====== */
+
 /* ====== M9 (m9/tb-design-rest) · Design TB.2 n° 12, 13, 15, 16, 17 — tout sous .tb-modul[data-design] (clé AUS : rien) ====== */
 /* — M9 · Design TB.2 n° 15 (clé tagesbericht:design) · la carte du soir de Josan dans la colonne de contexte. Une case
    .tb-zwei-josan toujours là (vide : rien) ; au bureau (≥ 1024 px) elle prend la colonne de contexte sous la semaine et
@@ -1721,9 +1761,9 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
    ATTENTION (banc styles.test ②, « couleur nommée ») : le mot « gold » dans la VALEUR d'une propriété de couleur est lu
    comme la couleur nommée gold — var(--tbd-gold) y échoue. Les règles écrivent donc les alias --tbd-or, --tbd-or-tief,
    --tbd-or-blass (mêmes valeurs) ; --tbd-gold* restent définies (les noms fixés) pour les propriétés non colorées. — */
-:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-nacht-text:var(--tbd-card);--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:64px;--tbd-grille-gap:24px;--tbd-zelle-x:20px;--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:56px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--jf);font-size:var(--tbd-t-md);line-height:1.6}
+:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-nacht-text:var(--tbd-card);--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s5);--tbd-pad-telefon:16px;--tbd-sektion:40px;--tbd-grille-gap:20px;--tbd-zelle-x:20px;--tbd-karten:calc(var(--tbd-s4) + var(--tbd-s1));--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:56px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--jf);font-size:var(--tbd-t-md);line-height:1.6}
 [data-theme=dark] .tb-modul[data-design]{--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-nacht-text:var(--tinte);--tbd-schatten:var(--sh-1)}
-@media(max-width:640px){:root .tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;--tbd-sektion:40px;--tbd-grille-gap:16px;--tbd-zelle-x:12px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
+@media(max-width:640px){:root .tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;--tbd-sektion:24px;--tbd-grille-gap:12px;--tbd-zelle-x:12px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
 @media(prefers-reduced-motion:reduce){:root .tb-modul[data-design]{--tbd-tr:0ms}}
 /* Couche commune, montée (retour de la gérante sur le Cockpit : « tout est trop serré, rien n'est aligné ») :
    64 px entre les sections (--tbd-sektion), une grille de 12 colonnes au pas de 24 px (.tb-d3-raster, 1200 px au plus,
@@ -2409,4 +2449,111 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-right:0;border-bottom:1px solid var(--tbd-line-weich)}
   .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:has(>label+label){grid-template-columns:minmax(0,1fr)}
 }
+/* ====== M3 responsive · partie B (m3/tb-responsive, 27.11.2026) · TOUS les écrans du design aux largeurs 360 · 390 · 768 ·
+   1024 · 1280 · 1440 · 1920 · 2560 (audit Playwright, docs/tagesbericht/RENDU-RESPONSIVE.md). Tout sous .tb-modul[data-design]
+   (clé AUS : aucune règle ne prend) ; jetons seulement, aucune taille brute, aucun hex, aucune position collante. Les tranches
+   de largeur s'écrivent en @media imbriquées. ====== */
+.tb-modul[data-design].tb-modul{--tb3r-namenspalte:8.5rem}
+/* R1 · tablettes et téléphones (≤ 1024) : cibles tactiles de 44 px — la barre de période (segments, flèches, Heute), les
+   flèches de Lesen et du Vertretungsplan, le filtre du Stand. La piste segmentée suit (44 + 2 × 4). */
+@media(max-width:1024px){
+  .tb-modul[data-design] nav.tb-navi.tb-navi-team::before{height:calc(var(--tap) + var(--tbd-s2))}
+  .tb-modul[data-design] nav.tb-navi.tb-navi-team>button[data-periode]{height:var(--tap);min-height:var(--tap)}
+  .tb-modul[data-design] nav.tb-navi.tb-navi-team>.tb-navi-pfeil{width:var(--tap);height:var(--tap);min-width:var(--tap)}
+  .tb-modul[data-design] nav.tb-navi.tb-navi-team>.tb-navi-heute{height:var(--tap);min-height:var(--tap)}
+  .tb-modul[data-design] .tb-navi-pfeil{min-width:var(--tap);min-height:var(--tap)}
+  .tb-modul[data-design].tb-stand .tb-stand-filter>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap)}
+}
+/* R5 · Fristen der Woche entre 641 et 1279 : le titre et la navigation sur une ligne, la phrase dessous (à 1024 elle tombait
+   dans une colonne de 40 px, « in die-ser »). */
+@media(min-width:641px){@media(max-width:1279.98px){
+  .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.fristen.woche"]:has(>p.tb-hinweis:last-child){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"kopf nav" "text text";row-gap:var(--tbd-s3)}
+}}
+/* R6 · Kalender (Jahr, Monat, KW) en tablette (≤ 1024) : la liste de cartes du téléphone (le mois en 7 colonnes de cases de
+   44 px) au lieu de la grille personnes × jours, dont les cases tombaient à 20 px (cible tactile manquée). */
+@media(max-width:1024px){
+  .tb-modul[data-design] .tb-tk-karte{display:none}
+  .tb-modul[data-design] .tb-tk-liste{display:flex;flex-direction:column;gap:var(--tbd-s4);margin:0;padding:0;list-style:none}
+}
+/* R7 · Lesen entre 901 et 1279 (1024 avec le menu : 664 px de contenu) : la liste sur 4 colonnes de 12, le rapport sur 8 — la
+   liste n'est plus réduite à 120 px (« Baue-r », « Funk-tionen »). */
+@media(min-width:901px){@media(max-width:1279.98px){
+  .tb-modul[data-design] .tb-lz{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tb-modul[data-design] .tb-lz>.tb-lz-bericht{grid-column:span 2}
+}}
+/* R9 · Lernen entre 1024 et 1279 : deux cartes par rangée (trois de 200 px coupaient « Sammel-rechnung »). */
+@media(min-width:1024px){@media(max-width:1279.98px){
+  .tb-modul[data-design] .tb-lernen-liste>*{flex-basis:calc((100% - var(--tbd-grille-gap)) / 2)}
+}}
+/* R10 · Vertretungsplan et Ziele (tableaux) en tablette : aucun mot coupé dans une cellule (« Da-vid », « Abrech-nung »),
+   la 1re colonne garde la place d'un nom de fonction ; au téléphone le tableau des Ziele défile dans SA carte (comme le
+   Vertretungsplan, règle du lot 7). Kalender au téléphone : la carte à 12 px de bord, les cases du mois à 44 px. Flèches de
+   Lesen à 44 px en tablette. */
+@media(max-width:1024px){
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix :is(th,td){hyphens:manual;overflow-wrap:normal}
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix>table :is(th,td):first-child{width:var(--tb3r-namenspalte)}
+  .tb-modul[data-design] .tb-zt .tb-ziel-tafel thead th{padding-inline:var(--tbd-s2);overflow-wrap:normal}
+  .tb-modul[data-design] .tb-lz-bericht nav.tb-navi>.tb-navi-pfeil{width:var(--tap);height:var(--tap)}
+}
+.tb-modul[data-design] .tb-zt .tb-ziel-tafel :is(th,td){hyphens:manual}
+.tb-modul[data-design] .tb-zt .tb-ziel-tafel :is(th,td):first-child{width:max(14%,var(--tb3r-namenspalte))}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-tk-person{padding-inline:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-tk-mini{gap:2px}
+  .tb-modul[data-design] .tb-zt .tb-ziel-tafel>table{table-layout:auto;width:max-content;min-width:100%}
+  .tb-modul[data-design] .tb-zt .tb-ziel-tafel :is(th,td):not(.tb-hinweis){white-space:nowrap}
+}
+/* ====== fin M3 responsive · partie B ====== */
+/* ====== M3 · RÉVISION 2 de la charte (27.11.2026, retour de la propriétaire sur la prod : « trop d'espace, trop fade, il faut
+   des couleurs ») — tout le module sous .tb-modul[data-design] (clé AUS : rien). Rythme resserré : 40 entre les sections,
+   16 entre un titre et sa carte, 20 entre les cartes, cartes à 24 de padding ; téléphone 24 / 12 / 12. Couleurs par les jetons
+   de la maison seulement (--tbd-ok, warn, gefahr, info, nacht et leurs -fl) ; l'or reste l'action principale et l'actif. ====== */
+.tb-modul[data-design].tb-modul{--tb3r-titel-abstand:var(--tbd-s4);--tb3r-navi-h:40px;--tb3r-nurlesen-x:344px;--tb3r-kpi:var(--tbd-info);--tb3r-kpi-fl:var(--tbd-info-fl)}
+@media(max-width:1024px){.tb-modul[data-design].tb-modul{--tb3r-navi-h:52px}}
+@media(max-width:640px){.tb-modul[data-design].tb-modul{--tb3r-titel-abstand:var(--tbd-s3)}}
+/* C1 · le titre de section à 16 de sa carte (12 au téléphone) */
+.tb-modul[data-design] .tb-cp-sektion{gap:var(--tb3r-titel-abstand)}
+/* C2 · « Nur lesen » se pose sur la ligne de la barre de période (à droite des trois segments), plus jamais seul sous elle */
+@media(min-width:641px){
+  .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-nur-lesen-zeile{display:flex;align-items:center;height:var(--tb3r-navi-h);margin:calc(-1 * (var(--sp-4) + var(--tb3r-navi-h))) 0 0 var(--tb3r-nurlesen-x);pointer-events:none}
+  .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-nur-lesen-zeile>.tb-nur-lesen{pointer-events:auto}
+}
+@media(max-width:640px){.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-nur-lesen-zeile{margin:0}}
+/* C3 · un état vide « Offene Punkte » tient en une ligne fine sur toute la largeur (et non une pastille isolée) */
+.tb-modul[data-design] .tb-cp-punkte[data-leer] .tb-cp-ruhig{display:flex;align-self:stretch;width:100%;box-sizing:border-box;padding:var(--tbd-s2) var(--tbd-s4);border-radius:var(--tbd-r)}
+.tb-modul[data-design] .tb-cp-punkte[data-leer]{padding:0;border:0;background:transparent;box-shadow:none}
+/* C4 · KPI compacts : 20 / 24 de padding, chiffre en 36, hauteur au contenu ; une pastille d'icône teintée et un liseré de la
+   même teinte (Quote ok · Offene Tage warn · Stunden info · Ø nacht) */
+.tb-modul[data-design] .tb-cp button.tb-kachel.tb-cp-kachel{position:relative;gap:var(--tbd-s2);padding:calc(var(--tbd-s4) + var(--tbd-s1)) var(--tbd-s5);overflow:hidden}
+.tb-modul[data-design] .tb-cp button.tb-kachel.tb-cp-kachel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--tb3r-kpi)}
+.tb-modul[data-design] .tb-cp [data-kachel=quote]{--tb3r-kpi:var(--tbd-ok);--tb3r-kpi-fl:var(--tbd-ok-fl);--tb3r-kpi-zeichen:"✓"}
+.tb-modul[data-design] .tb-cp [data-kachel=offen]{--tb3r-kpi:var(--tbd-warn);--tb3r-kpi-fl:var(--tbd-warn-fl);--tb3r-kpi-zeichen:"!"}
+.tb-modul[data-design] .tb-cp [data-kachel=stunden]{--tb3r-kpi:var(--tbd-info);--tb3r-kpi-fl:var(--tbd-info-fl);--tb3r-kpi-zeichen:"◷"}
+.tb-modul[data-design] .tb-cp [data-kachel=schnitt]{--tb3r-kpi:var(--tbd-nacht);--tb3r-kpi-fl:color-mix(in oklab,var(--tbd-nacht) 12%,var(--tbd-card));--tb3r-kpi-zeichen:"Ø"}
+.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-ueber{display:flex;align-items:center;gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-ueber::before{content:var(--tb3r-kpi-zeichen,"•");display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s5);height:var(--tbd-s5);border-radius:999px;background:var(--tb3r-kpi-fl);color:var(--tb3r-kpi);font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:0}
+.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-zahl{font-size:calc(var(--tbd-t-lg) * 2)}
+.tb-modul[data-design] .tb-cp button.tb-cp-mini .tb-cp-zahl{color:var(--tbd-ink)}
+@media(max-width:640px){.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-ueber{flex-direction:column;align-items:flex-start;letter-spacing:.02em}.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-zahl{font-size:var(--fs-5xl)}.tb-modul[data-design] .tb-cp button.tb-kachel.tb-cp-kachel{padding:var(--tbd-s4)}}
+/* C5 · jauges colorées selon le niveau : ≥ 90 vert, 70 à 89 ambre, < 70 rouge doux (la largeur posée en ligne est lue telle
+   quelle : aucune donnée neuve, aucun attribut neuf) */
+.tb-modul[data-design] .tb-cp .tb-cp-balken>span{background:color-mix(in oklab,var(--tbd-gefahr) 70%,var(--tbd-card))}
+.tb-modul[data-design] .tb-cp .tb-cp-balken>span:is([style^="width: 7"],[style^="width: 8"]):not([style^="width: 7%"],[style^="width: 8%"],[style^="width: 7."],[style^="width: 8."]){background:var(--tbd-warn)}
+.tb-modul[data-design] .tb-cp .tb-cp-balken>span:is([style^="width: 9"],[style^="width: 100"]):not([style^="width: 9%"],[style^="width: 9."]){background:var(--tbd-ok)}
+/* C6 · Schnellzugriff : chaque carte en sous-grille des rangées de la rangée de cartes — le nom, la jauge et « Zuletzt
+   erfasst » tombent sur les MÊMES lignes d'une carte à l'autre, même quand un nom passe sur deux lignes ; padding 20 / 24,
+   avatar teinté de la personne (teinte stable dérivée de l'id, jamais de la performance) */
+.tb-modul[data-design] .tb-cp .tb-personen.tb-cp-personen{grid-auto-rows:auto;row-gap:0}
+.tb-modul[data-design] .tb-cp button.tb-person-karte.tb-cp-person{grid-row:span 3;grid-template-rows:subgrid;row-gap:var(--tbd-s3);margin-bottom:var(--tbd-grille-gap);padding:calc(var(--tbd-s4) + var(--tbd-s1)) var(--tbd-s5)}
+.tb-modul[data-design] .tb-cp .tb-monogramm.tb-cp-mono{background:color-mix(in oklab,var(--tb-farbe,var(--tbd-info)) 18%,var(--tbd-card));color:var(--tb-farbe,var(--tbd-info))}
+/* C7 · titres de section : une pastille d'icône teintée à gauche */
+.tb-modul[data-design] .tb-cp-titel{display:flex;align-items:center;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-cp-titel::before{content:var(--tb3r-sek-zeichen,"•");display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s6);height:var(--tbd-s6);border-radius:var(--tbd-r-s);background:var(--tb3r-sek-fl,var(--tbd-info-fl));color:var(--tb3r-sek,var(--tbd-info));font-size:var(--tbd-t-sm);font-weight:700;letter-spacing:0}
+.tb-modul[data-design] .tb-cp [data-block=kacheln]{--tb3r-sek:var(--tbd-info);--tb3r-sek-fl:var(--tbd-info-fl);--tb3r-sek-zeichen:"▦"}
+.tb-modul[data-design] .tb-cp [data-block=personen]{--tb3r-sek:var(--tbd-ok);--tb3r-sek-fl:var(--tbd-ok-fl);--tb3r-sek-zeichen:"◉"}
+.tb-modul[data-design] .tb-cp [data-block=matrix-tage]{--tb3r-sek:var(--tbd-ok);--tb3r-sek-fl:var(--tbd-ok-fl);--tb3r-sek-zeichen:"✓"}
+.tb-modul[data-design] .tb-cp [data-block=matrix-stunden]{--tb3r-sek:var(--tbd-info);--tb3r-sek-fl:var(--tbd-info-fl);--tb3r-sek-zeichen:"◷"}
+.tb-modul[data-design] .tb-cp [data-block=spiegel]{--tb3r-sek:var(--tbd-warn);--tb3r-sek-fl:var(--tbd-warn-fl);--tb3r-sek-zeichen:"◫"}
+.tb-modul[data-design] .tb-cp-punkte{--tb3r-sek:var(--tbd-warn);--tb3r-sek-fl:var(--tbd-warn-fl);--tb3r-sek-zeichen:"!"}
+/* ====== fin M3 · révision 2 ====== */
 `;
