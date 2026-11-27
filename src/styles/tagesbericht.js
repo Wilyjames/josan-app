@@ -3227,4 +3227,38 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
 .tb-modul[data-design] .tb-stamm-fokus-unter{max-width:72ch;margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted);overflow-wrap:break-word}
 .tb-modul[data-design] .tb-stamm-fokus>.tb-werkzeug{display:flex;flex-wrap:wrap;gap:var(--tbd-s2);margin:0;padding:0;border:0}
 /* ====== fin M3 · hotfix « Aufgaben bearbeiten » ====== */
+/* ====== M3 · hotfix Monat au téléphone (27.11, capture de la propriétaire : Lesen › Monat à 412 px, grande police
+   Android ; clé design seule). Mein › Monat et Lesen › Monat sont le MÊME composant (MonatKalender) : une seule passe.
+   ① les onglets Jahr / Monat / KW / Tag ne se coupent jamais (ni césure « Mo-nat », ni retour) : la largeur du mot d'abord ;
+   ② le week-end : la COLONNE Sa / So teintée dans toutes les semaines, jour saisi compris (il garde son marqueur), et non
+      plus la seule case « we » sans saisie (un jour saisi prenait l'état « erfasst » et perdait la teinte) ;
+   ③ grille étroite (carte < 520 px : téléphone 360–430, grande police comprise) : chaque case = le numéro, puis le
+      marqueur et les heures sur UNE ligne (« 8,5 » ; l'unité se tait à l'œil, « 8,5 Std. » reste dans l'étiquette lue et le
+      title), cases de même hauteur, rien ne déborde ; la colonne KW en trois lignes courtes « KW 44 » · « 5/5 » · « 42,5 h ».
+      Si un chiffre long ne tient pas à côté du marqueur (« 10,75 » à 360), il passe sous le marqueur, dans la case. ====== */
+.tb-modul[data-design] .tb-werkzeug[role=tablist]>button.tb-reiter,.tb-modul[data-design] nav.tb-navi.tb-navi-team>button[data-periode]{white-space:nowrap;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:keep-all}
+.tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter{flex:1 0 auto;min-width:var(--tap)}
+@media(max-width:640px){.tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter{padding:0 var(--tbd-s2)}}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td:is(:nth-child(6),:nth-child(7)){background-color:var(--tbm-we)}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td:is(:nth-child(6),:nth-child(7))>button.tb-monat-tag:not(:hover){background-color:transparent}
+.tb-modul[data-design] .tb-monat{container:tbmo/inline-size}
+@media(max-width:640px){.tb-modul[data-design] div.tb-monat:has(>table){padding-inline:var(--tbd-s1)}}
+@container tbmo (width < 520px){
+.tb-modul[data-design] .tb-monat>table>thead th{height:auto;padding:var(--tbd-s1) 0;letter-spacing:0}
+.tb-modul[data-design] .tb-monat .tb-monat-kopf>th:last-child{width:calc(var(--fs-3xs) * 3.6)}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td>button.tb-monat-tag[data-datum]{display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;align-items:center;justify-content:center;gap:var(--tbd-s1) calc(var(--tbd-s1) / 4);width:100%;min-width:0;height:100%;min-height:calc(var(--tbd-s5) + var(--tbm-g) + var(--tbd-s3));margin:0;padding:var(--tbd-s1) 0;box-sizing:border-box;text-align:center;line-height:1.2}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td>button.tb-monat-tag[data-datum]>span:first-child{flex:0 0 100%;width:100%;max-width:none;font-size:var(--tbd-t-sm);line-height:1.2;text-align:center}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td>button.tb-monat-tag[data-datum]>span[data-marken]{flex:0 0 auto;min-height:var(--tbm-g)}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td>button.tb-monat-tag[data-datum]>span[data-marken]>span.tb-marke{width:var(--tbm-g);height:var(--tbm-g);min-width:var(--tbm-g);font-size:var(--fs-3xs)}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td>button.tb-monat-tag[data-datum]>small{flex:0 0 auto;align-self:center;min-width:0;margin:0;padding:0;border-radius:0;background:transparent;color:var(--tbd-info);font-size:calc(var(--fs-3xs) * .92);font-weight:650;line-height:1;white-space:nowrap;font-variant-numeric:proportional-nums}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td>button.tb-monat-tag[data-datum]>small>[data-einheit]{display:none}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;min-width:0;height:100%;min-height:0;margin:0;padding:var(--tbd-s1) 0;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:var(--fs-3xs);line-height:1.25;white-space:nowrap}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>:first-child{font-size:var(--fs-3xs);font-weight:700;letter-spacing:0;color:var(--tbd-or-tief)}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>:is(.tb-kw-fortschritt,.tb-kw-stunden){margin:0;padding:0;border-radius:0;background:transparent;font-size:var(--fs-3xs);font-weight:600;white-space:nowrap}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>.tb-kw-fortschritt{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>.tb-kw-stunden{color:var(--tbd-info)}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>:is(.tb-kw-fortschritt,.tb-kw-stunden)>:is([data-einheit],[data-luft]){display:none}
+.tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>.tb-kw-stunden:has(>[data-einheit])::after{content:"\\00a0h"}
+}
+/* ====== fin M3 · hotfix Monat au téléphone ====== */
 `;
