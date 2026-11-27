@@ -425,3 +425,6 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - 27.11 · TRAIN16 @0b031c96f8 (Kraftstoff « Beleg stellvertretend », clé kraftstoff:beleg_stellvertretend AUS) · migration 20261127140000 staging 12:54Z, prod 13:01:14Z→13:01:19Z ; front staging 12:56Z, GO indépendant : GO, prod 13:03:50Z→13:04:40Z
   - carte INCHANGÉE (1214, b193f0d579c5) ; cmp-paie IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 erreur, 0 cloche.
   - clé kraftstoff:beleg_stellvertretend reste AUS (correctif Betrag obligatoire à poser d'abord). (M8)
+- 27.11 · TRAIN17 @38955241c8 (Kraftstoff : Betrag obligatoire > 0 pour hochladen/ersetzen — dialogue, logique, RPC) · migration 20261127150000 staging 13:10Z, prod 13:11:45Z ; front staging 13:13Z, GO indépendant : GO, prod ~13:15Z
+  - carte INCHANGÉE (1214) ; cmp-paie IDENTIQUE (40 l., 847cba1b…) ; +5 : 2 lignes d'erreur (niveau habituel), 0 cloche.
+- 27.11 · Clé kraftstoff:beleg_stellvertretend = an (réponses de la propriétaire : paie auto comme aujourd'hui, manager + management, aucune notification, montant plus bas = écart) : staging 13:23Z, prod ~13:26Z ; carte 1215 = cible (aa252a30419a) ; cmp-paie IDENTIQUE ; +5 : 0 erreur, 0 cloche. (M8)
