@@ -21,6 +21,7 @@ import RevisionKnopf from "./RevisionKnopf.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
 // (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
 import TransaktionsChat from "./TransaktionsChat.jsx";
+import { StellvertretendZeile, StellvertretendKontrolle } from "./BelegStellvertretend.jsx"; import { belegStellvertretendAn } from "../belegStellvertretend.js"; import { istAdmin } from "../../../lib/roles.js";   // M3 27.11 : kraftstoff:beleg_stellvertretend (AUS)
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -306,6 +307,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         {a.beleg && a.beleg.status !== "fehlt" && a.beleg.belegBetrag != null &&
           <span>🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b></span>}
       </div>
+      <StellvertretendZeile a={a} phase={phase} optionen={(lt.anfragen || []).filter((x) => x && x.transaktion)} darf={darfRevidieren} wer={wer} toast={toast} />
       {/* §4.3 : une perte RECONNUE clot la chasse — plus de badge, plus de
           Mahnungen. La carte reste visible avec son Verlauf (qui, quand,
           pourquoi) : reconnaitre une perte n'est pas l'effacer. */}
@@ -451,6 +453,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
   const verlustVon = new Map((lt.belegverluste || []).map((v) => [v.transaktionId, v]));
 
   return (<>
+    {belegStellvertretendAn() && istAdmin(drole) && <StellvertretendKontrolle namen={Object.fromEntries((mitarbeiter || []).map((m) => [m.id, m.name]))} />}
     {PHASEN_UI.map(([phase, ic, titel]) => {
       const liste = phasen[phase] || [];
       if (phase === "eingereicht")

@@ -20,7 +20,7 @@ import TankBlattDetail from "./TankBlattDetail.jsx";
 import TankBlattBeleg from "./TankBlattBeleg.jsx";
 import TankBlattNeu from "./TankBlattNeu.jsx";
 import TankBlattFil from "./TankBlattFil.jsx";
-import TankBelegAkte from "./TankBelegAkte.jsx";
+import TankBelegAkte from "./TankBelegAkte.jsx"; import { markeText } from "../kraftstoff/belegStellvertretend.js";   // M3 27.11 : la marque « im Auftrag » sur SA transaction (rien sans marque)
 import { TankBlattNotfall, TankMaAktionen } from "./TankNachtraeglich.jsx"; import { nachtraeglichAn } from "../kraftstoff/maNachtraeglich.js";   // T04 (12.11) : derrière read_from["kraftstoff:ma_nachtraeglich"] = "ein", AUS = rien de monté
 import { korrekturAn, korrigierbar } from "../kraftstoff/anfrageKorrektur.js"; import "./ma-b3.css";   // HOTFIX TANK (C) 13.11 : derrière read_from["kraftstoff:anfrage_korrektur"] = "ein", AUS = rien de neuf
 
@@ -250,7 +250,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                         </i>}{tagAbsageAn() && fahrtenAbgesagtDer(a).length > 0 && <i className="mx-r" data-testid="mx-tk-absage">{"✕ Abgesagt: " + absageText(fahrtenAbgesagtDer(a))}</i>}
                         {a.beleg && a.beleg.status !== "fehlt" && <i>
                           {"Beleg " + euro(a.beleg.belegBetrag)}
-                        </i>}
+                        </i>}{a.beleg && a.beleg.stellvertretend && <i data-testid="mx-tk-stellvertretend">{"🛈 " + markeText(a.beleg.stellvertretend)}</i>}
                         {fehlt && <i className="mx-r">
                           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />

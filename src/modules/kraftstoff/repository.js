@@ -700,7 +700,7 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, nurEigene = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, nurEigene = null, stellvertretend = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // M3 27.11 : `stellvertretend` = la marque du dépôt au nom du Mitarbeiter (belegStellvertretend.js, clé kraftstoff:beleg_stellvertretend ; absente = rien ne change) · R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden"); if (nurEigene === true || (nurEigene == null && belegNurEigeneAn(readFromKarte()))) { const eigner = tx.maId || (S.anfragen.find((x) => x.id === tx.anfrageId) || {}).maId || null; if (clean(maId) && eigner && clean(maId) !== clean(eigner)) throw new Error(BELEG_NUR_EIGENE_TEXT); maId = eigner || maId; }   // FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) : sous read_from["kraftstoff:beleg_nur_eigene"] = "an", le Beleg ne se dépose que sur SA transaction (l'écart va au propriétaire, comme l.1425/1517/1564) ; AUS (défaut) : rien ne change
@@ -757,7 +757,7 @@ const kv = {
       //  prime si elle existe, sinon la première station lue par l'OCR — le
       //  même rang que `ocrBetrag`, qui n'est qu'un Vorschlag.
       // ------------------------------------------------------------
-      tankstelle: clean(tankstelle) || erstStation(ocrTickets),
+      tankstelle: clean(tankstelle) || erstStation(ocrTickets), ...(stellvertretend && typeof stellvertretend === "object" ? { stellvertretend } : {}),   // M3 27.11 : marque « im Auftrag » (protocole serveur 20261127140000)
     };
     const bewegungen = diff < 0
       ? [...S.bewegungen, { id: uid(), maId, betrag: diff, grund: "tankbeleg_differenz",
