@@ -409,3 +409,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - 27.11 · STAMM 09:19Z · Geschäftsführung hors Tagesbericht (ordre de la propriétaire) : 2 Zuordnungen « vertretung » (buchhaltung, einsatzleitung, ab 26.11) archivées
   - via tagesbericht_stamm_schreiben archiviert:true, essai rollback d'abord ; Stand ne la liste plus (1 → 0). Jamais de DELETE.
   - Règle durable (rolle geschaeftsfuehrung exclue des rédacteurs attendus) : migration en préparation, train13. Aucune donnée paie. (M8)
+
+- 27.11 · TRAIN13 @c5196c396a (légendes à marqueurs uniques, Schulung = erfasst, GF hors Tagesbericht, pièces jointes, diktat en ligne clé éteinte, hotfix Diese Woche)
+  - Migrations prod 09:54:10Z→09:54:24Z : 20261127100000, 110000, 120000 (staging d'abord) ; GO indépendant : GO, sans bloquant.
+  - Front prod 09:56:44Z→09:57:36Z : carte INCHANGÉE (1212, efa327bf0988) ; cmp-paie IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 erreur.
+  - Clé tagesbericht:anhang = an : staging 10:03:38Z, prod 10:07:39Z ; carte 1213 = cible (a7eb4b798b24) ; cmp-paie IDENTIQUE ; +5 : 0 erreur, 0 cloche.
+  - Reste : la purge Aufbewahrung/DSGVO ne connaît pas les pièces (23503 sur un jour qui en porte) — à étendre avant toute purge réelle (aufbewahrung_loeschen reste AUS).
+  - diktat_online reste éteinte (essai sur un vrai appareil + Art. 13 à valider par la propriétaire). (M8)
