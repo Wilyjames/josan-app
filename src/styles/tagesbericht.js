@@ -2732,10 +2732,11 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-kw-rechts>*{min-width:0}
 /* ====== fin M3 · lot 2 de M8 ====== */
 /* ====== M3 · train7 (clé design seule) ====== */
-/* G1 · barre basse « Tag fertig » : rien d'enregistré = pastille warn douce (texte foncé) ; enregistré = ok (data-nie /
-   data-ok posés par SchnellLeiste sous la clé design seulement) */
-.tb-modul[data-design] [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand][data-nie]{background:var(--tbd-warn-fl);color:var(--tbd-ink)}
-.tb-modul[data-design] [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand][data-ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}
+/* G1 · barre basse « Tag fertig » : rien d'enregistré = pastille warn douce (texte foncé) ; enregistré = ok. CSS seul (aucun
+   attribut neuf : les empreintes de la clé design allumée restent) — l'état se lit sur la pastille de l'en-tête du jour du
+   même .tb-tag (data-ton="ok" posé par TagEditor quand le jour est enregistré) */
+.tb-modul[data-design] .tb-tag:has(.tb-d3-gespeichert:not([data-ton])) [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand=gespeichert]{background:var(--tbd-warn-fl);color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-tag:has(.tb-d3-gespeichert[data-ton=ok]) [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand=gespeichert]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}
 /* G3 · Mein › Monat : la passe couleur de Woche — erfasst ok doux, offen warn-fl doux, heute or (filet), week-end muted,
    heures en chip info ; la colonne KW en KPI teinté (x / n Tage en ok, heures en chip info) */
 .tb-modul[data-design] .tb-zwei button.tb-monat-tag.tb-monat-tag--erfasst{background:color-mix(in oklab,var(--tbd-ok-fl) 55%,var(--tbd-card));box-shadow:inset 0 3px 0 var(--tbd-ok)}
@@ -2756,7 +2757,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-4{--tb7-j:var(--tbd-ok);--tb7-j-fl:var(--tbd-ok-fl)}
 .tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-3{--tb7-j:var(--tbd-ok);--tb7-j-fl:color-mix(in oklab,var(--tbd-ok-fl) 60%,var(--tbd-card))}
 .tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-2{--tb7-j:var(--tbd-warn);--tb7-j-fl:var(--tbd-warn-fl)}
-.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-1{--tb7-j:var(--tbd-gefahr);--tb7-j-fl:var(--tbd-gefahr-fl)}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-1{--tb7-j:var(--tbd-gefahr);--tb7-j-fl:color-mix(in oklab,var(--tbd-gefahr-fl) 45%,var(--tbd-card))}
 .tb-modul[data-design] .tb-zwei button.tb-jahr-zelle>span:nth-of-type(1){padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-size:var(--tbd-t-xs);font-weight:600}
 .tb-modul[data-design] .tb-zwei button.tb-jahr-zelle>span:last-child{color:var(--tb7-j);font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-0>span:last-child{color:var(--tbd-muted)}
@@ -2766,6 +2767,15 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-2{background:var(--tbd-warn-fl);box-shadow:inset 0 0 0 1px var(--tbd-warn)}
 .tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-3{background:color-mix(in oklab,var(--tbd-ok-fl) 60%,var(--tbd-card));box-shadow:inset 0 0 0 1px var(--tbd-ok)}
 .tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-4{background:var(--tbd-ok-fl);box-shadow:inset 0 0 0 1px var(--tbd-ok)}
+/* G4b · les douze mois sur une grille pleine, sans orphelins : 6 × 2 au bureau, 4 × 3 en tablette, 2 × 6 au téléphone */
+.tb-modul[data-design] .tb-zwei .tb-jahr-monat{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1025px){.tb-modul[data-design] .tb-zwei .tb-jahr-monat{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:640px){.tb-modul[data-design] .tb-zwei .tb-jahr-monat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* G7 · Team › Ziele : le libellé du trimestre ne s'étire plus (flex 1 1 160px d'une règle antérieure) — ‹ Q4 2026 › Heute
+   tiennent ensemble à gauche, sur une ligne, flèches collées au libellé */
+.tb-modul[data-design] .tb-zt>nav.tb-navi{flex-wrap:nowrap;gap:var(--tbd-s1)}
+.tb-modul[data-design] .tb-zt>nav.tb-navi>strong{flex:0 0 auto;min-width:0}
+.tb-modul[data-design] .tb-zt>nav.tb-navi>.tb-navi-heute{margin-inline-start:var(--tbd-s2)}
 /* G5 · Kalender au téléphone étroit (≤ 400) : les cases du mois par personne passent à ≥ 44 px de large (padding latéral de
    la carte réduit, gouttières de 1 px ; l'en-tête garde son retrait) */
 @media(max-width:400px){
