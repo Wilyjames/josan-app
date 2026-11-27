@@ -2362,10 +2362,10 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
    trait coloré), le texte en titre ; 2e passe : « Als Aufgabe übernehmen » en secondaire blanc, « Ablehnen » fantôme */
 .tb-modul[data-design] .tb-lernen{gap:var(--tbd-s5)}
 .tb-modul[data-design] .tb-lernen-kopf>h3{font-size:var(--tbd-t-lg);font-weight:700}
-.tb-modul[data-design] .tb-lernen-gruppe{gap:var(--tbd-s5);margin-top:var(--tbd-s6)}
+.tb-modul[data-design] .tb-lernen-gruppe{gap:var(--tbd-s3);margin-top:var(--tbd-s5)}
 .tb-modul[data-design] .tb-lernen-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-lernen{max-width:var(--tbd-breite)}
-.tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:var(--tbd-grille-gap)}
+.tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:var(--tbd-grille-gap)}
 .tb-modul[data-design] .tb-lernen-liste>*{flex:0 0 calc((100% - 2 * var(--tbd-grille-gap)) / 3);min-width:0;box-sizing:border-box}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink)}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf:not(.tb-knopf-prim){border-color:transparent;background:transparent;color:var(--tbd-muted)}

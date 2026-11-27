@@ -227,8 +227,7 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
     expect(regel(".tb-modul[data-design].tb-stand .tb-stand-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase")).toBe(true);
   });
   it("Lernen : grille de cartes, l'action en secondaire blanc (2e passe : ni or ni aplat beige dans la liste)", () => {
-    // révision 2 (propriétaire, 27.11) : jamais de carte orpheline centrée — elle part de la gauche (la grille de M3 · D1 prend ensuite)
-    expect(regel(".tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:var(--tbd-grille-gap)}")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:var(--tbd-grille-gap)}")).toBe(true);
     expect(regel(RACINES + " .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink)}")).toBe(true);
   });
   it("Vertretung : tableaux pleine largeur, À PLAT dans la carte (par data-anker : la classe reste dans §20, garde ⑪)", () => {
