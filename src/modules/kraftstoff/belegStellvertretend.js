@@ -36,6 +36,19 @@ const tag = (x) => { const s = String(x || "").slice(0, 10); return /^\d{4}-\d{2
 const tageZwischen = (a, b) => Math.round(Math.abs(Date.parse(a + "T00:00:00Z") - Date.parse(b + "T00:00:00Z")) / 86400000);
 const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
 
+/** 27.11.2026 (fausse dette) — LE MONTANT DU BELEG, OBLIGATOIRE pour « hochladen » et « ersetzen ».
+ *  Sans lui, belegEinreichen recevait 0 et la règle existante (Beleg < montant versé → tankbeleg_differenz)
+ *  inscrivait TOUTE l'avance comme dette du Mitarbeiter. Rend un nombre > 0 (virgule ou point décimal),
+ *  sinon null — jamais 0, jamais NaN. La règle de paie ne change pas. Pure. */
+export const BETRAG_PFLICHT_TEXT = "Betrag laut Beleg ist Pflicht";
+export function betragZahl(x) {
+  if (typeof x === "number") return Number.isFinite(x) && x > 0 ? x : null;
+  const s = String(x == null ? "" : x).trim().replace(/\s/g, "").replace(",", ".");
+  if (!/^\d+(\.\d+)?$/.test(s)) return null;
+  const n = +s;
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
 /** La plausibilité montrée AVANT de confirmer — mêmes règles que la porte serveur
  *  (même Mitarbeiter, date ±3 jours, montant ±max(1 €, 10 %), litres ±max(1 l, 5 %)). Pure. */
 export function plausibilitaet({ anfrage = null, transaktion = null, maId = null, belegDatum = null, belegBetrag = null, liter = null } = {}) {
@@ -49,7 +62,7 @@ export function plausibilitaet({ anfrage = null, transaktion = null, maId = null
     pruefungen.push({ regel: "datum", ok: d <= DATUM_TOLERANZ_TAGE, text: `Datum ±${DATUM_TOLERANZ_TAGE} Tage (Abstand ${d} Tag${d === 1 ? "" : "e"})` });
   } else pruefungen.push({ regel: "datum", ok: null, text: "Datum nicht bekannt — nicht geprüft" });
   const txBetrag = zahl(anfrage && anfrage.betragFreigegeben) ?? zahl(transaktion && transaktion.betrag);
-  const bBetrag = zahl(belegBetrag);
+  const bBetrag = betragZahl(belegBetrag);
   if (bBetrag != null && txBetrag != null && txBetrag > 0)
     pruefungen.push({ regel: "betrag", ok: Math.abs(bBetrag - txBetrag) <= Math.max(1, txBetrag * 0.1), text: `Betrag passt zur Transaktion (${txBetrag.toFixed(2)} €)` });
   else pruefungen.push({ regel: "betrag", ok: null, text: "Betrag nicht bekannt — nicht geprüft" });
@@ -67,6 +80,7 @@ export function formularFehler(f = {}, { plausi = null, ersetzen = false } = {})
   if (!f.datei) fehler.push({ feld: "datei", text: "Datei (Foto oder PDF) ist Pflicht" });
   if (!f.maId) fehler.push({ feld: "maId", text: "Mitarbeiter ist Pflicht" });
   if (!f.transaktionId) fehler.push({ feld: "transaktionId", text: "Transaktion ist Pflicht" });
+  if (betragZahl(f.belegBetrag) == null) fehler.push({ feld: "belegBetrag", text: BETRAG_PFLICHT_TEXT });
   if (!EINGANG_LABEL[f.eingang]) fehler.push({ feld: "eingang", text: "„Eingang über“ ist Pflicht" });
   if (String(f.begruendung || "").trim().length < BEGRUENDUNG_MIN) fehler.push({ feld: "begruendung", text: `Begründung ist Pflicht (mindestens ${BEGRUENDUNG_MIN} Zeichen)` });
   if (f.eingangAm && (!tag(f.eingangAm) || f.eingangAm > new Date().toISOString().slice(0, 10))) fehler.push({ feld: "eingangAm", text: "Eingangsdatum liegt in der Zukunft" });
@@ -121,6 +135,9 @@ const dateiBytes = (data) => { const i = String(data || "").indexOf(";base64,");
 export async function belegStellvertretend({ repo, aktion = "hochladen", file = null, transaktion, maId,
   eingang, begruendung, eingangAm = null, belegDatum = null, belegBetrag = null, liter = null, abweichungGrund = null, akteurName = "" }) {
   if (!belegStellvertretendAn()) throw new Error("Stellvertretendes Hochladen ist nicht eingeschaltet");
+  // AVANT toute écriture (fichier, protocole, state:fuelreq) : sans montant > 0, pas de dépôt — sinon fausse dette.
+  const betrag = aktion === "entfernen" ? null : betragZahl(belegBetrag);
+  if (aktion !== "entfernen" && betrag == null) throw new Error(BETRAG_PFLICHT_TEXT);
   if (!repo) repo = (await import("./repository.js")).kraftstoffRepository;
   const transaktionId = transaktion && transaktion.id;
   let dateiId = null, datei = null, sha256 = null, groesse = null;
@@ -135,14 +152,14 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   const prot = await protokollieren({
     p_aktion: aktion, p_transaktion_id: transaktionId, p_datei_id: dateiId, p_datei_name: datei ? datei.name : null,
     p_datei_groesse: groesse, p_sha256: sha256, p_eingang: eingang, p_begruendung: begruendung, p_eingang_am: eingangAm || null,
-    p_beleg_datum: belegDatum || null, p_beleg_betrag: belegBetrag === "" ? null : belegBetrag, p_liter: liter === "" ? null : liter,
+    p_beleg_datum: belegDatum || null, p_beleg_betrag: betrag, p_liter: liter === "" ? null : liter,
     p_abweichung_grund: abweichungGrund || null,
   });
   const marke = { protokollId: prot.id, am: prot.am, rolle: prot.rolle || null, eingang, begruendung: String(begruendung).trim(),
     eingangAm: eingangAm || null, abweichung: !!prot.abweichung, abweichungGrund: prot.abweichung ? String(abweichungGrund || "").trim() : null,
     akteur: akteurName || null };
   if (aktion === "hochladen") {
-    await repo.belegEinreichen({ maId: prot.mitarbeiterId || maId, transaktionId, dateiId, belegBetrag: belegBetrag === "" || belegBetrag == null ? 0 : +belegBetrag,
+    await repo.belegEinreichen({ maId: prot.mitarbeiterId || maId, transaktionId, dateiId, belegBetrag: betrag,
       clientRequestId: "ksv:" + prot.id, nurEigene: false, stellvertretend: marke });
   } else {
     await sSeriell("state:fuelreq", async () => {

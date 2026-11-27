@@ -8,20 +8,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 const karte = {};
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));
 
-const { formularFehler, plausibilitaet, markeText, kontrolleFiltern, BELEG_STELLVERTRETEND_SCHALTER } = await import("../belegStellvertretend.js");
+const { formularFehler, plausibilitaet, markeText, kontrolleFiltern, BELEG_STELLVERTRETEND_SCHALTER, betragZahl, belegStellvertretend } = await import("../belegStellvertretend.js");
 const { BelegStellvertretendDialog, StellvertretendZeile, StellvertretendMarke, StellvertretendKontrolle } = await import("../components/BelegStellvertretend.jsx");
 const { default: LeitstandBelege } = await import("../components/LeitstandBelege.jsx");
 
 const tx = { id: "tx-a", anfrageId: "an-a", maId: "ma-a", betrag: 40, createdAt: "2026-11-20T08:00:00.000Z", gesendetAm: "2026-11-20T08:00:00.000Z" };
 const a = { id: "an-a", maId: "ma-a", name: "Probe Fahrer", status: "ausgezahlt", betragFreigegeben: 40, createdAt: "2026-11-20T07:00:00.000Z", transaktion: tx, beleg: { id: "b-a", transaktionId: "tx-a", status: "fehlt" } };
-const voll = { datei: { name: "x.pdf" }, maId: "ma-a", transaktionId: "tx-a", eingang: "whatsapp", begruendung: "Foto per WhatsApp erhalten" };
+const voll = { datei: { name: "x.pdf" }, maId: "ma-a", transaktionId: "tx-a", eingang: "whatsapp", begruendung: "Foto per WhatsApp erhalten", belegBetrag: "40,00" };
 
 beforeEach(() => { for (const k of Object.keys(karte)) delete karte[k]; });
 
 describe("Dialog — champs obligatoires", () => {
-  it("vide : datei, Transaktion, Eingang über, Begründung sont exigés", () => {
+  it("vide : datei, Transaktion, Betrag, Eingang über, Begründung sont exigés", () => {
     const f = formularFehler({});
-    expect(f.map((x) => x.feld)).toEqual(["datei", "maId", "transaktionId", "eingang", "begruendung"]);
+    expect(f.map((x) => x.feld)).toEqual(["datei", "maId", "transaktionId", "belegBetrag", "eingang", "begruendung"]);
   });
   it("Begründung < 10 caractères refusée ; Eingang hors liste refusé", () => {
     expect(formularFehler({ ...voll, begruendung: "kurz" }).map((x) => x.feld)).toEqual(["begruendung"]);
@@ -54,6 +54,45 @@ describe("Dialog — champs obligatoires", () => {
     // la transaction et le Mitarbeiter viennent préremplis de la carte
     expect(html).toMatch(/<option value="ma-a" selected="">Probe Fahrer<\/option>/);
     expect(html).toMatch(/<option value="tx-a" selected="">/);
+  });
+});
+
+describe("Betrag laut Beleg — OBLIGATOIRE (sinon toute l'avance devenait une fausse dette)", () => {
+  it("absent, vide, 0, négatif, NaN, texte : faute « Betrag laut Beleg ist Pflicht » — hochladen ET ersetzen", () => {
+    for (const belegBetrag of [undefined, null, "", "  ", "0", "0,00", 0, -5, "-5", NaN, "abc", "Infinity", Infinity]) {
+      for (const ersetzen of [false, true]) {
+        const f = formularFehler({ ...voll, belegBetrag, ersetzenBestaetigt: true }, { ersetzen });
+        expect(f, String(belegBetrag)).toEqual([{ feld: "belegBetrag", text: "Betrag laut Beleg ist Pflicht" }]);
+      }
+    }
+  });
+  it("un montant > 0 passe, virgule ou point décimal ; les litres restent facultatifs", () => {
+    expect(formularFehler({ ...voll, belegBetrag: "40,00" })).toEqual([]);
+    expect(formularFehler({ ...voll, belegBetrag: "39.5", liter: "" })).toEqual([]);
+    expect(betragZahl("40,50")).toBe(40.5);
+    expect(betragZahl(12)).toBe(12);
+    for (const x of [0, "0", "", null, undefined, -1, NaN, "1.234,56"]) expect(betragZahl(x), String(x)).toBeNull();
+  });
+  it("dialogue : sans Betrag, le bouton est fermé et la faute est affichée ; le champ porte « * »", () => {
+    const html = renderToStaticMarkup(<BelegStellvertretendDialog a={a} />);
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*data-knopf="bestaetigen"/);
+    expect(html).toContain('data-fehler="belegBetrag"');
+    expect(html).toContain("Betrag laut Beleg ist Pflicht");
+    expect(html).toMatch(/Betrag € \*<input[^>]*data-feld="belegBetrag"[^>]*required/);
+    const ersetzen = renderToStaticMarkup(<BelegStellvertretendDialog a={{ ...a, beleg: { ...a.beleg, status: "eingereicht" } }} ersetzen />);
+    expect(ersetzen).toMatch(/<button[^>]*disabled=""[^>]*data-knopf="bestaetigen"/);
+    expect(ersetzen).toContain("Betrag laut Beleg ist Pflicht");
+  });
+  it("la logique refuse AVANT toute écriture (ni fichier, ni protocole, ni belegEinreichen) — hochladen et ersetzen", async () => {
+    karte[BELEG_STELLVERTRETEND_SCHALTER] = "an";
+    const repo = { belegEinreichen: vi.fn() };
+    for (const aktion of ["hochladen", "ersetzen"]) {
+      for (const belegBetrag of [undefined, null, "", 0, "0", -3, NaN, "abc"]) {
+        await expect(belegStellvertretend({ repo, aktion, file: null, transaktion: tx, maId: "ma-a", eingang: "whatsapp",
+          begruendung: "Foto per WhatsApp erhalten", belegBetrag })).rejects.toThrow("Betrag laut Beleg ist Pflicht");
+      }
+    }
+    expect(repo.belegEinreichen).not.toHaveBeenCalled();
   });
 });
 

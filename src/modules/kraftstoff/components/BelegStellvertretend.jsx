@@ -41,6 +41,9 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
     belegDatum: f.belegDatum, belegBetrag: f.belegBetrag, liter: f.liter }), [gewaehlt, f.maId, f.belegDatum, f.belegBetrag, f.liter]);
   const fehler = formularFehler(f, { plausi, ersetzen });
   const fehlerVon = (feld) => gezeigt ? (fehler.find((x) => x.feld === feld) || null) : null;
+  // 27.11.2026 (fausse dette) : sans montant > 0 laut Beleg, le bouton reste fermé et la faute se lit tout de suite —
+  // un dépôt sans Betrag inscrivait toute l'avance comme tankbeleg_differenz du Mitarbeiter.
+  const betragFehler = fehler.find((x) => x.feld === "belegBetrag") || null;
   const mitarbeiter = [...new Map(karten.map((k) => [k.maId || (k.transaktion && k.transaktion.maId), k.name || k.maName || k.maId])).entries()].filter(([id]) => id);
 
   async function bestaetigen() {
@@ -90,9 +93,10 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Erhalten am")}<input className="inp" type="date" value={f.eingangAm} onChange={set("eingangAm")} data-feld="eingangAm" /></label>
           <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Belegdatum")}<input className="inp" type="date" value={f.belegDatum} onChange={set("belegDatum")} data-feld="belegDatum" /></label>
-          <label className="lbl" style={{ flex: "1 1 100px" }}>{tt("Betrag €")}<input className="inp" inputMode="decimal" value={f.belegBetrag} onChange={set("belegBetrag")} data-feld="belegBetrag" /></label>
+          <label className="lbl" style={{ flex: "1 1 100px" }}>{tt("Betrag €")} *<input className="inp" inputMode="decimal" value={f.belegBetrag} onChange={set("belegBetrag")} data-feld="belegBetrag" required aria-required="true" /></label>
           <label className="lbl" style={{ flex: "1 1 80px" }}>{tt("Liter")}<input className="inp" inputMode="decimal" value={f.liter} onChange={set("liter")} data-feld="liter" /></label>
         </div>
+        <FeldFehler x={betragFehler} />
         <FeldFehler x={fehlerVon("eingangAm")} />
         <ul className="hint" data-anker="kraftstoff.beleg-stellvertretend-plausi" style={{ paddingLeft: 18 }}>
           {plausi.pruefungen.map((p) => <li key={p.regel} data-plausi={p.regel} data-ok={String(p.ok)}>{p.ok === true ? "✓" : p.ok === false ? "✗" : "–"} {tt(p.text)}</li>)}
@@ -109,7 +113,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
         </>}
         <div className="btn-row" style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 12 }}>
           <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
-          <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy} data-knopf="bestaetigen">
+          <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy || !!betragFehler} data-knopf="bestaetigen">
             {busy ? tt("Wird gespeichert …") : tt(ersetzen ? "Ersetzen und protokollieren" : "Hochladen und protokollieren")}</button>
         </div>
         </div>

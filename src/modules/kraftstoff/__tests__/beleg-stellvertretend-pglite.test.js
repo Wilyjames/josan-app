@@ -12,6 +12,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 
 const MIG = "20261127140000_kraftstoff_beleg_stellvertretend.sql";
+const MIG_BETRAG = "20261127150000_kraftstoff_beleg_stellvertretend_betrag.sql";   // 27.11 : Betrag laut Beleg obligatoire (fausse dette)
 const SCHALTER = "kraftstoff:beleg_stellvertretend";
 const KM = "00000000-0000-4000-8000-00000000c501";   // Kraftstoff-Manager (drole kraftstoff), lui-même Mitarbeiter « ma-km »
 const MA = "00000000-0000-4000-8000-00000000c502";   // Mitarbeiter « ma-a »
@@ -93,6 +94,8 @@ afterAll(async () => { if (db) await db.close(); });
 describe("Kraftstoff · Beleg stellvertretend — la migration est dans la chaîne", () => {
   it("la migration est jouée par migrationsListe() (aucune liste « ohne » à compléter)", () => {
     expect(migrationsListe()).toContain(MIG);
+    expect(migrationsListe()).toContain(MIG_BETRAG);
+    expect(migrationsListe().indexOf(MIG_BETRAG)).toBeGreaterThan(migrationsListe().indexOf(MIG));
   });
 });
 
@@ -242,6 +245,60 @@ describe("Le protocole est EN AJOUT SEUL — pour tout le monde", () => {
     expect(await als(VW, () => q("select 1 from public.kraftstoff_beleg_stellvertretend"))).toHaveLength(0);
     const gf = await als(GF, () => q("select distinct mitarbeiter_id from public.kraftstoff_beleg_stellvertretend order by 1"));
     expect(gf.map((r) => r.mitarbeiter_id)).toEqual(["ma-a", "ma-km"]);
+  });
+});
+
+describe("20261127150000 — Betrag laut Beleg OBLIGATOIRE (sinon toute l'avance devenait une fausse dette)", () => {
+  const def = async () => (await q("select pg_get_functiondef('public.kraftstoff_beleg_stellvertretend_protokollieren(text, text, text, text, bigint, text, text, text, date, date, numeric, numeric, text)'::regprocedure) d"))[0].d;
+  it("hochladen : montant NULL, 0, négatif ou NaN → refus 22023, aucune ligne de protocole", async () => {
+    await schalter("an"); await stand(W());
+    const vor = (await protokoll()).length;
+    for (const betrag of [null, 0, -1, "NaN"]) {
+      const r = await rpc(KM, { betrag });
+      expect(r.fehler, String(betrag)).toBe("22023");
+      expect(r.text).toBe("Betrag laut Beleg ist Pflicht");
+    }
+    expect(await protokoll()).toHaveLength(vor);
+  });
+  it("ersetzen : montant NULL ou 0 → refus 22023 ; avec un montant > 0 → passe", async () => {
+    await stand(W([beleg()]));
+    const vor = (await protokoll()).length;
+    for (const betrag of [null, 0]) {
+      const r = await rpc(KM, { aktion: "ersetzen", datei: "d-2", sha: SHA2, groesse: BYTES2.length, betrag });
+      expect(r.fehler, String(betrag)).toBe("22023");
+      expect(r.text).toBe("Betrag laut Beleg ist Pflicht");
+    }
+    expect(await protokoll()).toHaveLength(vor);
+    const ok = await rpc(KM, { aktion: "ersetzen", datei: "d-2", sha: SHA2, groesse: BYTES2.length, betrag: 39.9 });
+    expect(ok.fehler).toBeUndefined();
+    expect(await protokoll()).toHaveLength(vor + 1);
+  });
+  it("entfernen ne porte pas de montant : inchangé", async () => {
+    const pid = (await q("select id::text from public.kraftstoff_beleg_stellvertretend where transaktion_id = 'tx-a' order by am desc, id limit 1"))[0].id;
+    await stand(W([beleg({ stellvertretend: { protokollId: pid } })]));
+    const r = await rpc(KM, { aktion: "entfernen", datei: null, sha: null, groesse: null, betrag: null, grund: "Falsche Datei, vom Mitarbeiter gemeldet" });
+    expect(r.fehler).toBeUndefined();
+  });
+  it("mêmes signature, droits et options que 20261127140000 (seul ajout : le contrôle du montant)", async () => {
+    const acl = (await q(`select has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('authenticated', p.oid, 'execute') auth, p.prosecdef, p.proconfig
+      from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'kraftstoff_beleg_stellvertretend_protokollieren'`));
+    expect(acl).toHaveLength(1);
+    expect(acl[0]).toMatchObject({ anon: false, auth: true, prosecdef: true });
+    expect(acl[0].proconfig.join()).toMatch(/search_path=public, pg_temp/);
+    expect(await def()).toContain("Betrag laut Beleg ist Pflicht");
+  });
+  it("inverse exact : rend le corps de 20261127140000 à l'identique ; la migration se rejoue ensuite", async () => {
+    const mit = await def();
+    await db.exec(fs.readFileSync("supabase/rollback/" + MIG_BETRAG.replace(".sql", "_inverse.sql"), "utf8"));
+    const ohne = await def();
+    expect(ohne).not.toContain("Betrag laut Beleg ist Pflicht");
+    await spielen(db, MIG);   // le corps d'origine
+    expect(await def()).toBe(ohne);
+    await spielen(db, MIG_BETRAG);
+    await spielen(db, MIG_BETRAG);   // rejouable
+    expect(await def()).toBe(mit);
+    await stand(W());
+    expect((await rpc(KM, { betrag: null })).fehler).toBe("22023");
   });
 });
 
