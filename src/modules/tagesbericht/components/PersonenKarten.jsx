@@ -31,10 +31,11 @@ export function monogramm(name) {
  *           letzterTagText:string, funktionen:string[] }[],
  *           monatLabel?: string, onPersonOeffnen?: (profil_id:string)=>void }} props
  */
-export default function PersonenKarten({ personen = [], monatLabel = "", onPersonOeffnen }) {
+export default function PersonenKarten({ personen = [], monatLabel = "", onPersonOeffnen, variante = null }) {
   // Une carte ouvre un profil : une entrée sans `profil_id` n'en est pas une (ni clé, ni cible) ; la liste
   // qui n'en garde aucune montre l'état vide de la maison.
   const liste = (Array.isArray(personen) ? personen : []).filter((p) => p && p.profil_id != null && p.profil_id !== "");
+  if (variante === "design") return <KartenDesign liste={liste} onPersonOeffnen={onPersonOeffnen} />;
   if (!liste.length) return <p className="tb-hinweis">{tt("Keine Personen im Zeitraum.")}</p>;
   return (
     <div className="tb-personen">
@@ -58,6 +59,42 @@ export default function PersonenKarten({ personen = [], monatLabel = "", onPerso
             <span className="tb-hinweis">{tt("Zuletzt erfasst")}: {p.letzterTagText == null || p.letzterTagText === "" ? tt("noch nie") : p.letzterTagText}</span>
             <span className="tb-hinweis">
               {p.funktionen && p.funktionen.length ? p.funktionen.join(" · ") : tt("Keine Funktion")}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** M8 design3c (clé tagesbericht:design, posée par TeamCockpit) : une grille régulière (3 au plus par rangée), sans
+ *  trait de couleur ; le nom sur UNE ligne (ellipse + title) ; la quote en chiffre et fine barre NEUTRE (n° 10) ; le mois
+ *  dans l'en-tête de section, plus dans chaque carte ; 0 % et « noch nie » en pastille warn ; avatar en teinte douce. */
+function KartenDesign({ liste, onPersonOeffnen }) {
+  if (!liste.length) return <p className="tb-cp-leer">{tt("Keine Personen im Zeitraum.")}</p>;
+  return (
+    <div className="tb-personen tb-cp-personen">
+      {liste.map((p) => {
+        const farbe = farbeFuer(p.profil_id, p.farbe);
+        const name = p.name == null || p.name === "" ? tt("Person") : p.name;
+        const q = typeof p.quote === "number" && Number.isFinite(p.quote) ? p.quote : null;
+        const quote = p.quoteText == null || p.quoteText === "" ? "—" : p.quoteText;
+        const funk = p.funktionen && p.funktionen.length ? p.funktionen.join(" · ") : tt("Keine Funktion");
+        return (
+          <button key={p.profil_id} type="button" className={"tb-person-karte tb-cp-person tb-farbe-" + farbe} data-person={p.profil_id}
+            aria-label={tt("Tagesbericht öffnen") + ": " + name} onClick={() => { if (onPersonOeffnen) onPersonOeffnen(p.profil_id); }}>
+            <span className={"tb-monogramm tb-cp-mono tb-farbe-" + farbe} aria-hidden="true">{monogramm(p.name)}</span>
+            <span className="tb-cp-person-text">
+              <span className="tb-person-name">{name}</span>
+              <span className="tb-cp-funktionen">{funk}</span>
+            </span>
+            <span className="tb-cp-person-quote">
+              {q === 0 ? <span className="tb-d3-pastille" data-ton="warn">{quote}</span> : <span className="tb-person-quote">{quote}</span>}
+            </span>
+            <span className="tb-cp-balken" aria-hidden="true"><span style={{ width: (q === null ? 0 : Math.round(q * 1000) / 10) + "%" }} /></span>
+            <span className="tb-cp-zuletzt">
+              {p.nie ? <span className="tb-d3-pastille" data-ton="warn">{tt("Noch nie erfasst")}</span>
+                : <>{tt("Zuletzt erfasst")} <span className="tb-cp-datum">{p.letzterTagText == null || p.letzterTagText === "" ? tt("noch nie") : p.letzterTagText}</span></>}
             </span>
           </button>
         );

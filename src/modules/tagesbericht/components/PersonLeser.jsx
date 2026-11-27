@@ -60,6 +60,63 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
   const liste = (Array.isArray(personen) ? personen : []).filter((p) => p && p.profil_id != null && p.profil_id !== "");
   const gewaehlt = aktiv ? liste.find((p) => p && p.profil_id === aktiv) || { profil_id: aktiv } : null;
 
+  // M8 design3c (clé tagesbericht:design ; AUS : les deux rendus d'hier, au même octet) : DEUX PANNEAUX — la liste des
+  //  personnes à gauche (la personne active nette, aria-current), le rapport à droite en typographie de lecture ; sans
+  //  personne choisie, un état vide calme à droite. Au téléphone : la liste, puis le rapport seul avec « ‹ Andere Person ».
+  if (designAn()) {
+    const name = gewaehlt ? personAnzeige(gewaehlt, namen) : "";
+    const vueKey = `${aktiv}|${datum || ""}|${ansicht || ""}`;
+    return (
+      <section className="tb-lz" data-gewaehlt={gewaehlt ? "ja" : undefined}
+        aria-label={gewaehlt ? tt("Tagesbericht lesen") : tt("Person wählen")} data-anker={gewaehlt ? "tagesbericht.leser" : "tagesbericht.leser.wahl"}>
+        <nav className="tb-lz-liste" aria-label={tt("Person wählen")}>
+          <p className="tb-lz-frage">{laden ? tt("Personen werden geladen …") : liste.length ? tt(wahlFrage()) : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
+          {liste.length ? (
+            <ul className="tb-lz-personen">
+              {liste.map((p) => {
+                const n = personAnzeige(p, namen);
+                const an = !!gewaehlt && p.profil_id === aktiv;
+                const nf = Array.isArray(p.funktionen) ? p.funktionen.length : 0;
+                return (
+                  <li key={p.profil_id}>
+                    <button type="button" className={`tb-person-karte tb-lz-person ${farbKlasse(p)}`.trim()} data-profil={p.profil_id}
+                      aria-current={an ? "true" : undefined} onClick={() => waehlen(p.profil_id)}>
+                      <span className={`tb-monogramm tb-lz-mono ${farbKlasse(p)}`.trim()} aria-hidden="true">{monogramm(n)}</span>
+                      <span className="tb-lz-person-text">
+                        <span className="tb-person-name">{n}</span>
+                        {nf ? <span className="tb-lz-person-unter">{nf} {nf === 1 ? tt("Funktion") : tt("Funktionen")}</span> : null}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </nav>
+        <div className="tb-lz-bericht">
+          {gewaehlt ? (
+            <>
+              <div className="tb-werkzeug tb-lz-zurueck">
+                <button type="button" className="tb-knopf tb-knopf--leise" data-anker="tagesbericht.leser.andere" onClick={() => waehlen(null)}>{tt("‹ Andere Person")}</button>
+              </div>
+              {tagesberichtDatenschutzAn() ? (
+                <LeserMitSchwaerzen key={vueKey} profil={aktiv} nurLesen nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />
+              ) : (
+                <MeinTagesbericht key={vueKey} profil={aktiv} nurLesen nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />
+              )}
+            </>
+          ) : (
+            <div className="tb-lz-leer">
+              <span className="tb-lz-leer-zeichen" aria-hidden="true">¶</span>
+              <p className="tb-lz-leer-titel">{tt(wahlFrage())}</p>
+              <p className="tb-lz-leer-text">{tt("Links eine Person wählen — ihr Bericht erscheint hier, nur zum Lesen.")}</p>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
   if (gewaehlt) {
     const name = personAnzeige(gewaehlt, namen);
     return (

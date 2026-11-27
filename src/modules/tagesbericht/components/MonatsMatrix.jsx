@@ -55,7 +55,8 @@ const SPALTEN = {
  *           summe: { proMonat:object[], gesamt:object },
  *           onMonatOeffnen?: (profil_id:string, jahr:number, monat:number)=>void }} props
  */
-export default function MonatsMatrix({ titel = "", art = "tage", monate = [], zeilen = [], summe, onMonatOeffnen }) {
+export default function MonatsMatrix({ titel = "", art = "tage", monate = [], zeilen = [], summe, onMonatOeffnen, variante = null, periode = null }) {
+  if (variante === "design") return <MatrixDesign titel={titel} art={art} monate={monate} zeilen={zeilen} summe={summe} onMonatOeffnen={onMonatOeffnen} periode={periode} />;
   const stunden = art === "stunden";
   const spalten = SPALTEN[stunden ? "stunden" : "tage"];
   const wert = (k) => (stunden ? Number(k && k.stunden) || 0 : Number(k && k.erfasst) || 0);
@@ -120,6 +121,138 @@ export default function MonatsMatrix({ titel = "", art = "tage", monate = [], ze
           </tr>
         </tbody>
       </table>
+    </div>
+  );
+}
+
+// ---- M8 design3c (clé tagesbericht:design, posée par TeamCockpit seulement) ----------------------------------------
+const breite = (q) => ({ width: Math.round(q * 1000) / 10 + "%" });
+function MiniBalken({ q, klasse = "tb-cp-mini-balken" }) {
+  return <span className={klasse} aria-hidden="true"><span style={breite(q)} /></span>;
+}
+
+/**
+ * Le tableau propre de la gérante (capture prod 4.png) : UN tableau ; la dernière colonne de mois n'est plus répétée
+ * quand elle couvre exactement la période (vue Monat : la colonne NOV = « Erfasst », même calcul teamKennzahlen sur les
+ * mêmes bornes — cockpitDaten borne le dernier mois à la période ; voir le RENDU) ; ce mois-là regroupé sous un en-tête
+ * discret ; les mois passés compacts, « 16 /22 », mini-barre NEUTRE (n° 10 : jamais d'or, ni pour la quote, ni pour les
+ * heures) ; gras sur la seule Quote ; Offen > 0 en warn ; aucune infobulle native (l'info est EN CLAIR, et aria-label).
+ * Au téléphone : une liste (le nom dans chaque ligne) — position sticky interdite par la maison (styles.test ②).
+ */
+/** design3c : à partir de combien de jours ouverts « Offen » se lit en warn (un écart réel, pas un jour isolé). */
+const OFFEN_WARN = 5;
+
+function MatrixDesign({ titel, art, monate, zeilen, summe, onMonatOeffnen, periode }) {
+  const stunden = art === "stunden";
+  const spalten = SPALTEN[stunden ? "stunden" : "tage"];
+  const letzter = monate.length ? monate[monate.length - 1] : null;
+  const doppelt = !!(periode && letzter && letzter.von === periode.von && letzter.bis === periode.bis);
+  const vor = doppelt ? monate.slice(0, -1) : monate;
+  const gruppe = doppelt ? letzter.label : tt("Zeitraum");
+  const fuss = summe || { proMonat: [], gesamt: {} };
+  const oeffnen = (id, m) => { if (onMonatOeffnen && id) onMonatOeffnen(id, m.jahr, m.monat); };
+  const ansage = (name, m, k) => (stunden
+    ? name + " · " + m.label + ": " + zahlText(k.stunden) + " " + tt("Std.")
+    : name + " · " + m.label + ": " + zahlText(k.erfasst) + " " + tt("von") + " " + zahlText(k.soll) + " " + tt("Tagen erfasst"));
+
+  // design3c (retour GF : « les chiffres mal placés ») : plus de mini-barre dans les cellules ; « 3 / 22 » en chiffres
+  // tabulaires, le dénominateur en muted ; les heures en chiffre seul
+  const monatInhalt = (k) => (stunden
+    ? <span className="tb-cp-zahl">{zahlText(k.stunden)}</span>
+    : <><span className="tb-cp-zahl">{zahlText(k.erfasst)}</span><span className="tb-cp-von">{" / " + zahlText(k.soll)}</span></>);
+
+  const summeZelle = (s, k, knopf) => {
+    if (s.key === "quote") return <span className="tb-cp-quote-zahl">{quoteText(k.quote)}</span>;
+    // Offen : un chiffre simple ; seul un écart réel (5 jours ou plus) prend la couleur warn, en texte, sans pastille
+    if (s.key === "offen") return <span className="tb-cp-offen" data-warn={(Number(k.offen) || 0) >= OFFEN_WARN ? "ja" : undefined}>{s.text(k)}</span>;
+    if (knopf) return knopf;
+    return s.text(k);
+  };
+
+  const zeile = (z, k0, proMonat, istSumme) => {
+    const k = k0 || {};
+    return (
+      <tr key={z.id} className={istSumme ? "tb-matrix-zeile tb-matrix-summe tb-cp-summe" : "tb-matrix-zeile"} data-person={z.id}>
+        <th scope="row"><span className="tb-cp-name">{z.name}</span></th>
+        {vor.map((m, i) => {
+          const km = (proMonat && proMonat[i]) || {};
+          return (
+            <td key={m.jahr + "-" + m.monat} className="tb-cp-monat">
+              {istSumme ? <span className="tb-cp-zelle">{monatInhalt(km)}</span> : (
+                <button type="button" className="tb-matrix-zelle tb-cp-zelle" data-monat={m.jahr + "-" + m.monat}
+                  aria-label={ansage(z.name, m, km) + " — " + tt("Monat öffnen")} onClick={() => oeffnen(z.id, m)}>{monatInhalt(km)}</button>
+              )}
+            </td>
+          );
+        })}
+        {spalten.map((s, j) => {
+          const knopf = doppelt && j === 0 && !istSumme ? (
+            <button type="button" className="tb-matrix-zelle tb-cp-zelle" data-monat={letzter.jahr + "-" + letzter.monat}
+              aria-label={ansage(z.name, letzter, (proMonat && proMonat[monate.length - 1]) || {}) + " — " + tt("Monat öffnen")}
+              onClick={() => oeffnen(z.id, letzter)}><span className="tb-cp-zahl">{s.text(k)}</span></button>
+          ) : null;
+          return <td key={s.key} className="tb-cp-summen" data-spalte={s.key} data-gruppe={j === 0 ? "start" : undefined}>{summeZelle(s, k, knopf)}</td>;
+        })}
+      </tr>
+    );
+  };
+
+  const listenWerte = (k) => (stunden
+    ? zahlText(k.stunden) + " " + tt("Std.") + " · Ø " + zahlText(k.schnitt) + " · " + zahlText(k.einsatz) + " " + tt("Einsatztage")
+    : zahlText(k.erfasst) + " " + tt("von") + " " + zahlText(k.soll) + " " + tt("erfasst"));
+  const listenMonate = (proMonat) => vor.map((m, i) => {
+    const k = (proMonat && proMonat[i]) || {};
+    return m.label.slice(0, 3) + " " + (stunden ? zahlText(k.stunden) : zahlText(k.erfasst));
+  }).join(" · ");
+
+  return (
+    <div className="tb-cp-matrix" data-matrix-design={art}>
+      <div className="tb-matrix tb-cp-tabelle" data-matrix={art} role="region" aria-label={titel} tabIndex={0}>
+        <table>
+          <thead className="tb-matrix-kopf">
+            <tr className="tb-cp-gruppen">
+              <th scope="col" rowSpan={2}>{tt("Person")}</th>
+              {vor.length ? <td colSpan={vor.length} className="tb-cp-gruppe-leer" /> : null}
+              <th scope="colgroup" colSpan={spalten.length} className="tb-cp-gruppe">{gruppe}</th>
+            </tr>
+            <tr>
+              {vor.map((m) => <th key={m.jahr + "-" + m.monat} scope="col" className="tb-cp-monat">{m.label}</th>)}
+              {spalten.map((s, j) => <th key={s.key} scope="col" className="tb-cp-summen" data-gruppe={j === 0 ? "start" : undefined}>{tt(s.label)}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {zeilen.map((z) => zeile({ id: z.profil_id, name: z.name }, z.gesamt, z.proMonat, false))}
+            {zeile({ id: "TEAM", name: tt("TEAM GESAMT") }, fuss.gesamt, fuss.proMonat, true)}
+          </tbody>
+        </table>
+      </div>
+      <ul className="tb-cp-liste" aria-label={titel}>
+        {zeilen.map((z) => {
+          const k = z.gesamt || {};
+          return (
+            <li key={z.profil_id} className="tb-cp-listenzeile" data-person-liste={z.profil_id}>
+              <button type="button" className="tb-cp-listenknopf" disabled={!letzter || !onMonatOeffnen}
+                aria-label={z.name + " · " + listenWerte(k) + (letzter ? " — " + tt("Monat öffnen") : "")} onClick={() => letzter && oeffnen(z.profil_id, letzter)}>
+                <span className="tb-cp-listenkopf">
+                  <span className="tb-cp-name">{z.name}</span>
+                  {stunden ? <span className="tb-cp-zahl">{zahlText(k.stunden)} <span className="tb-cp-einheit">{tt("Std.")}</span></span>
+                    : <span className="tb-cp-quote-zahl">{quoteText(k.quote)}</span>}
+                </span>
+                {stunden ? null : <MiniBalken q={k.quote === null || k.quote === undefined ? 0 : Math.min(1, Number(k.quote) || 0)} klasse="tb-cp-balken" />}
+                <span className="tb-cp-listenwerte">{listenWerte(k)}{!stunden && (Number(k.offen) || 0) > 0
+                  ? <> · <span className="tb-cp-offen" data-warn="ja">{zahlText(k.offen)} {tt("offen")}</span></> : null}</span>
+                {vor.length ? <span className="tb-cp-listenmonate">{listenMonate(z.proMonat)}</span> : null}
+              </button>
+            </li>
+          );
+        })}
+        <li className="tb-cp-listenzeile tb-cp-summe" data-person-liste="TEAM">
+          <span className="tb-cp-listenkopf"><span className="tb-cp-name">{tt("TEAM GESAMT")}</span>
+            {stunden ? <span className="tb-cp-zahl">{zahlText((fuss.gesamt || {}).stunden)} <span className="tb-cp-einheit">{tt("Std.")}</span></span>
+              : <span className="tb-cp-quote-zahl">{quoteText((fuss.gesamt || {}).quote)}</span>}</span>
+          <span className="tb-cp-listenwerte">{listenWerte(fuss.gesamt || {})}</span>
+        </li>
+      </ul>
     </div>
   );
 }

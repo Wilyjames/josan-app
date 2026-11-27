@@ -69,7 +69,9 @@ describe("Design · Cockpit Team, les mois de l'année (m37e)", () => {
     karte({ ...MODUL, "tagesbericht:design": "an" });
     const h = cockpit();
     expect(H.aufrufe.every(([v, b]) => v === "2026-01-01" && b === NOV.bis)).toBe(true);
-    for (const art of ["tage", "stunden"]) expect(matrixKopf(h, art).filter((x) => /^(Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)/.test(x))).toEqual(["Aug", "Sep", "Okt", "Nov"]);
+    // M8 design3c : NOV n'est plus répété — c'est l'en-tête de groupe (1re rangée) d'Erfasst / Soll / Offen / Quote
+    //  (resp. Gesamt / Ø / Einsatztage), même calcul sur les mêmes bornes ; AUG–OKT restent des colonnes
+    for (const art of ["tage", "stunden"]) expect(matrixKopf(h, art).filter((x) => /^(Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)/.test(x))).toEqual(["Nov", "Aug", "Sep", "Okt"]);
     expect(h).toContain("01.11.2026 – 30.11.2026");
     // Lena (partie fin septembre) n'est pas dans le mois : ni carte ni ligne
     expect(h).not.toContain("lena@example.test");
@@ -91,11 +93,18 @@ describe("Design · Cockpit Team, les mois de l'année (m37e)", () => {
       karte({ ...MODUL, "tagesbericht:design": "an" });
       const jetzt = cockpit(p);
       expect(H.aufrufe.every(([v, b]) => v === p.von && b === p.bis)).toBe(true);
-      // design 7 (n° 9) : sous la clé, le seul écart est le libellé « Aufgabeneinträge » (« Aufgabe », pas « Thema »)
+      // design 7 (n° 9) : sous la clé, le libellé « Aufgabeneinträge » (« Aufgabe », pas « Thema »)
       expect(jetzt).toContain("Aufgabeneinträge");
-      // Konzept-Rest B (design n° 10) : sous la clé, les cases « jours » d'une PERSONNE (boutons de la grille « tage »)
-      // perdent leur chaleur ; la ligne TEAM GESAMT et la grille « stunden » restent celles d'hier
-      expect(jetzt).toBe(ohneQuoteWaerme(hier.replaceAll("Themeneinträge", "Aufgabeneinträge")));
+      // M8 design3c : sous la clé, la mise en page neuve (aucune chaleur, ni par personne ni TEAM GESAMT, n° 10) ;
+      // les colonnes de somme de chaque ligne gardent les chiffres d'hier, au caractère près
+      expect(jetzt).toContain('class="tb-cp"');
+      expect(jetzt).not.toMatch(/tb-heat-\d/);
+      for (const [art, n] of [["tage", 4], ["stunden", 3]]) {
+        const za = matrixZeilen(hier, art), zn = matrixZeilen(jetzt, art);
+        expect(Object.keys(zn).sort()).toEqual(Object.keys(za).sort());
+        for (const id of Object.keys(za)) expect([art, id, zn[id].slice(-n)]).toEqual([art, id, za[id].slice(-n)]);
+      }
+      expect(ohneQuoteWaerme(hier)).toContain("tb-matrix-zelle");
     }
   });
 });
@@ -130,7 +139,8 @@ const EMPREINTES_AUS = [
 const JUN = { von: "2026-06-01", bis: "2026-06-30", heute: "2026-06-25" };
 const DEZ = { von: "2026-12-01", bis: "2026-12-31", heute: "2026-12-18" };
 const ansicht = (p) => { H.aufrufe = []; return renderToStaticMarkup(<TeamCockpit von={p.von} bis={p.bis} heute={p.heute} />); };
-const zahl = (x) => { const t = String(x).replace(/<[^>]+>/g, "").trim(); return t === "—" ? 0 : Number(t.replace(/\./g, "").replace(",", ".")); };
+// M8 design3c : une case de mois dit « 14/18 » (erfasst / Soll) sous la clé — le chiffre compté est le premier
+const zahl = (x) => { const t = String(x).replace(/<[^>]+>/g, "").split("/")[0].trim(); return t === "—" ? 0 : Number(t.replace(/\./g, "").replace(",", ".")); };
 /** Les lignes d'une matrice : { person → [textes des cases] }. */
 const matrixZeilen = (h, art) => {
   const a = h.indexOf(`data-matrix="${art}"`);
@@ -155,7 +165,7 @@ describe("Design · Cockpit Team, R3 et NIT-A du k97p M3 (lot 5)", () => {
     for (const art of ["tage", "stunden"]) {
       const z = matrixZeilen(h, art);
       expect(Object.keys(z).sort()).toEqual(["TEAM", "p-ben", "p-clara", "p-dora"]);
-      const spalten = matrixKopf(h, art).length - 1;
+      const spalten = z.TEAM.length;   // M8 design3c : la tête a deux rangées (groupe du mois), on compte les cases
       expect(spalten).toBeGreaterThan(4);
       // Quote et Ø Std./Tag ne s'additionnent pas : toutes les autres colonnes, oui
       const ohne = art === "tage" ? [spalten - 1] : [spalten - 2];
@@ -173,12 +183,22 @@ describe("Design · Cockpit Team, R3 et NIT-A du k97p M3 (lot 5)", () => {
     const aus = ansicht(JUN);
     karte({ ...MODUL, "tagesbericht:design": "an" });
     const an = ansicht(JUN);
-    for (const art of ["tage", "stunden"]) {
+    // M8 design3c : la colonne JUN (= la période) n'est plus répétée ; ses chiffres sont ceux des colonnes de somme,
+    //  identiques à la clé AUS ; la colonne JUN d'hier = « Erfasst » (resp. « Gesamt ») d'aujourd'hui
+    for (const [art, n] of [["tage", 4], ["stunden", 3]]) {
       const za = matrixZeilen(aus, art), zn = matrixZeilen(an, art);
-      for (const id of Object.keys(za)) expect(zn[id].slice(-za[id].length)).toEqual(za[id]);
+      for (const id of Object.keys(za)) {
+        expect(zn[id].slice(-n)).toEqual(za[id].slice(-n));
+        expect(zahl(za[id][za[id].length - n - 1])).toBe(zahl(zn[id][zn[id].length - n]));
+      }
     }
-    const kacheln = (h) => h.slice(h.indexOf('data-block="kacheln"'), h.indexOf('data-block="personen"'));
-    expect(kacheln(an)).toBe(kacheln(aus));
+    // les tuiles : les mêmes valeurs (l'unité « Std. » / « % » à part sous la clé)
+    const kacheln = (h) => Object.fromEntries([...h.matchAll(/data-kachel="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(([, k, inner]) => {
+      const w = /class="tb-kachel-wert">([\s\S]*?)<\/span>/.exec(inner) || /class="tb-cp-wert">([\s\S]*?<\/span>)<\/span>/.exec(inner);
+      return [k, w[1].replace(/<[^>]+>/g, "").replace(/\s+/g, "")];
+    }));
+    expect(Object.keys(kacheln(an)).length).toBe(10);
+    expect(kacheln(an)).toEqual(kacheln(aus));
   });
 
   it("⑤ clé AN, trou entre deux fonctions : la liste « offene Tage » compte comme la tuile", () => {

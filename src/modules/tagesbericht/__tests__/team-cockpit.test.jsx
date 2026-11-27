@@ -412,7 +412,9 @@ describe("hygiène du lot : lecture seule, classes du contrat, pas de couleur, p
   const vertrag = readFileSync(fileURLToPath(new URL("../../../../docs/tagesbericht/VERTRAG-STUFE-A.md", import.meta.url)), "utf8");
   const bloc = vertrag.slice(vertrag.indexOf("## 4."), vertrag.indexOf("## 5."));
   const ERLAUBT = new Set([...bloc.matchAll(/\btb-[a-z0-9-]+/g)].map((m) => m[0]).filter((k) => !k.endsWith("-")));
-  const PRAEFIXE = ["tb-farbe-", "tb-status-", "tb-heat-"];
+  // M8 design3c (clé tagesbericht:design) : les classes du lot portent le préfixe tb-cp- (Cockpit) et réemploient la
+  //  pastille tb-d3- de la couche commune ; chacune est déclarée dans la feuille (styles.test ①, « EN CLAIR … existe »).
+  const PRAEFIXE = ["tb-farbe-", "tb-status-", "tb-heat-", "tb-cp-", "tb-d3-"];
   for (const s of STATUS) ERLAUBT.add("tb-status-" + s.key);              // tb-status-<STATUS_KEYS>
   for (const f of REGISTERFARBEN) ERLAUBT.add("tb-farbe-" + f.key);       // tb-farbe-<REGISTERFARBEN.key>
   const ohneKommentare = (q) => q.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
@@ -429,7 +431,7 @@ describe("hygiène du lot : lecture seule, classes du contrat, pas de couleur, p
       for (const m of quelle(f).matchAll(/\btb-[a-z0-9-]*[a-z0-9-]/g)) {
         const k = m[0];
         if (ERLAUBT.has(k)) continue;
-        if (PRAEFIXE.includes(k)) continue;
+        if (PRAEFIXE.includes(k) || k === "tb-cp" || PRAEFIXE.some((p) => p.endsWith("-") && /^tb-(cp|d3)-/.test(p) && k.startsWith(p))) continue;
         fremd.push(f + ": " + k);
       }
     }

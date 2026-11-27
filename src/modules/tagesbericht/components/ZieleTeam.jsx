@@ -20,6 +20,7 @@ import {
   ERGEBNIS_WERTE, HINDERNIS_ARTEN, hindernisLabel, KLEIN_TEXT, MESSARTEN, quartalPlus, quartalVon, RICHTUNGEN, standLabel, ZWECK_SATZ,
 } from "../ziele.js";
 import { useStamm, useZiele, useZieleJauge, useZieleSchreiben } from "../hooks.js";
+import { tagesberichtDesignAn } from "../schalter.js";
 import { istFehler } from "../repository.js";
 import ZielKarte, { datumKurz, MesspunktForm } from "./ZielKarte.jsx";
 
@@ -310,6 +311,69 @@ export default function ZieleTeam({ heute: heuteProp, namen = {} }) {
   const entwicklung = liste.filter((z) => z.art === "person");
   const jaugeVon = (id) => ((jauge && jauge.ziele) || []).find((x) => x.ziel_id === id) || null;
   const fName = (id) => (funktionen.find((f) => f.id === id) || {}).name || id;
+
+  let design;
+  try { design = tagesberichtDesignAn() === true; } catch { design = false; }
+  // M8 design3c (clé tagesbericht:design ; AUS : l'écran d'hier, au même octet) : grandes cartes calmes, jauges fines,
+  //  beaucoup d'air. Les Funktionsziele en grille (3 au plus), puis la Hindernis-Tafel en carte à côté d'une carte d'appel
+  //  « Neues Ziel » (le formulaire d'hier, replié), puis les Entwicklungsziele en carte. MÊMES lectures, MÊMES gestes.
+  if (design) {
+    return (
+      <div className="tb-ziele tb-zt" data-anker="tagesbericht.ziele.team">
+        <nav className="tb-navi" aria-label={tt("Quartal")}>
+          <button type="button" className="tb-navi-pfeil" aria-label={tt("Zurück")} onClick={() => setAnker(quartalPlus(anker, -1))}>‹</button>
+          <strong aria-live="polite">{q.label}</strong>
+          <button type="button" className="tb-navi-pfeil" aria-label={tt("Weiter")} onClick={() => setAnker(quartalPlus(anker, 1))}>›</button>
+          <button type="button" className="tb-navi-heute" onClick={() => setAnker(heute)}>{tt("Heute")}</button>
+        </nav>
+        {fehler ? <p className="tb-fehler" role="alert">{fehler.fehler}</p> : null}
+        {laedt ? <p className="tb-hinweis" role="status">{tt("Ziele werden geladen …")}</p> : null}
+        <section className="tb-zt-sektion" aria-labelledby="tbzt-funktion">
+          <header className="tb-zt-skopf">
+            <h3 className="tb-zt-stitel" id="tbzt-funktion">{tt("Funktionsziele")}</h3>
+            <p className="tb-zt-meta">{q.label} · {funktionsziele.length} {funktionsziele.length === 1 ? tt("Ziel") : tt("Ziele")}</p>
+          </header>
+          <p className="tb-ziel-zweck">{tt(ZWECK_SATZ)}</p>
+          {!laedt && !funktionsziele.length ? <p className="tb-zt-leer">{tt("Für dieses Quartal sind keine Funktionsziele hinterlegt.")}</p> : null}
+          <div className="tb-ziel-karten tb-zt-karten">
+            {funktionsziele.map((z) => (
+              <ZielKarte key={z.id} variante="design" ziel={z} heute={heute} funktionName={fName(z.funktion_id)} jauge={jaugeVon(z.id)}>
+                {z.status === "aktiv" ? <Gesten ziel={z} heute={heute} schreiben={schreiben} messpunkt={messpunkt} /> : null}
+              </ZielKarte>
+            ))}
+          </div>
+        </section>
+        <div className="tb-zt-reihe">
+          <HindernisTafel jauge={jauge} funktionen={funktionen} q={q} auszuege={auszuege} />
+          <section className="tb-zt-neu" aria-labelledby="tbzt-neu">
+            <p className="tb-zt-ueber">{tt("Neues Ziel")}</p>
+            <h3 className="tb-zt-neu-titel" id="tbzt-neu">{tt("Funktionsziel für")} {q.label}</h3>
+            <p className="tb-zt-neu-text">{tt("Ein Ziel je Funktion, mit Messgröße. Mitarbeitende können ihre Arbeit im Bericht darauf beziehen.")}</p>
+            <FunktionszielForm funktionen={funktionen} q={q} schreiben={schreiben} />
+          </section>
+        </div>
+        <section className="tb-zt-sektion tb-zt-entwicklung" aria-labelledby="tbzt-entwicklung">
+          <header className="tb-zt-skopf">
+            <h3 className="tb-zt-stitel" id="tbzt-entwicklung">{tt("Entwicklungsziele")}</h3>
+            <p className="tb-zt-meta">{tt("Mit der Person vereinbart; den Stand führt sie selbst. Kein Ergebnis, keine Bewertung, kein Vergleich.")}</p>
+          </header>
+          {!entwicklung.length ? <p className="tb-zt-leer">{tt("Keine Entwicklungsziele in diesem Zeitraum.")}</p> : (
+            <ul className="tb-zt-liste">
+              {entwicklung.map((z) => (
+                <li key={z.id} data-ziel={z.id} className="tb-zt-zeile">
+                  <span className="tb-zt-zeile-name">{namen[z.profil_id] || tt("Person")}</span>
+                  <span className="tb-zt-zeile-titel">{z.titel}</span>
+                  <span className="tb-zt-zeile-datum">{datumKurz(z.von)}–{datumKurz(z.bis)}</span>
+                  <span className="tb-d3-pastille">{tt("Stand")}: {tt(standLabel(z.stand))}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <EntwicklungszielForm personen={personen} heute={heute} schreiben={schreiben} />
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="tb-ziele" data-anker="tagesbericht.ziele.team">

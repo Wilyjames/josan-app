@@ -132,6 +132,7 @@ export default function TeamKalender({ team = null, von, bis, heute, namen = {},
   }), [team, namen, tage, gitter, von, bis, heute]);
 
   if (fehler) return <p className="tb-fehler" role="alert">{String(fehler)}</p>;
+  if (designAn()) return <KalenderDesign zeilen={zeilen} tage={tage} laden={laden} onTagOeffnen={onTagOeffnen} />;
 
   return (
     <section className="tb-teamkal" aria-label={tt("Teamkalender")} data-anker="tagesbericht.teamkalender">
@@ -173,6 +174,103 @@ export default function TeamKalender({ team = null, von, bis, heute, namen = {},
           <li key={s.key}><span className={`tb-legende-punkt tb-status-${s.key}`} aria-hidden="true" />{tt(s.label)}</li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+// ---- M8 design3c (clé tagesbericht:design ; AUS : le calendrier d'hier, au même octet) ------------------------------
+/** Les seuls statuts qui ont leur pastille (absences, Feiertag ; « Feiertag » est déjà un état de la légende) : un jour
+ *  de travail saisi (Büro, Einsatz, …) n'est qu'un point « erfasst » — aucun aplat de couleur par statut de travail. */
+const ABWESEND = ["urlaub", "krank", "frei"];
+/** L'étiquette d'une case (lecteur d'écran) : nom · date · état. Aucune infobulle native. */
+const zellLabel = (name, z) => [name, datumText(z.datum), z.tag && z.tag.status ? tt(statusLabel(z.tag.status)) : z.erfasst ? tt("Erfasst") : z.offen ? tt("Offen") : ""].filter(Boolean).join(" · ");
+
+/**
+ * Bureau : la grille personnes × jours, aérée (cases de 42 px), aujourd'hui en colonne à peine teintée, week-ends en
+ * muted, états en pastilles douces ; les NOMS vivent dans une colonne À CÔTÉ du cadre qui défile (pas de position
+ * collante, interdite par la maison : styles.test ②) — chaque rangée garde son nom pour le lecteur d'écran (tb-tk-sr).
+ * Téléphone : une vraie vue, une carte par personne avec ses chiffres et son mois en sept colonnes.
+ */
+function KalenderDesign({ zeilen, tage, laden, onTagOeffnen }) {
+  const wt = (d) => tt(DAYS_S[wochentag(d)] || "");
+  const versatz = tage.length ? Math.max(0, wochentag(tage[0])) : 0;
+  return (
+    <section className="tb-teamkal tb-tk" aria-label={tt("Teamkalender")} data-anker="tagesbericht.teamkalender">
+      {laden ? <p className="tb-tk-leer">{tt("Tagesberichte werden geladen …")}</p> : null}
+      {!laden && !zeilen.length ? <p className="tb-tk-leer">{tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p> : null}
+      {zeilen.length > 0 ? (
+        <>
+          <div className="tb-tk-karte">
+            <div className="tb-tk-namen" aria-hidden="true">
+              <span className="tb-tk-namenkopf">{tt("Person")}</span>
+              {zeilen.map(({ p, name }) => (
+                <span key={p.profil_id} className="tb-tk-name" data-profil-name={p.profil_id}>
+                  <span className={`tb-monogramm tb-tk-mono ${farbKlasse(p)}`.trim()}>{monogramm(name)}</span>
+                  <span className="tb-person-name">{name}</span>
+                </span>
+              ))}
+            </div>
+            <div className="tb-tk-scroll" role="region" aria-label={tt("Teamkalender")} tabIndex={0}>
+              <div className="tb-teamkal-zeile tb-monat-kopf tb-tk-kopf" role="row">
+                <span className="tb-tk-sr" role="columnheader">{tt("Person")}</span>
+                {tage.map((d) => {
+                  const z = (zeilen[0].zellen.find((x) => x.datum === d)) || {};
+                  return (
+                    <span key={d} className={"tb-teamkal-zelle tb-monat-kopf tb-tk-tag" + (z.wochenende ? " tb-monat-tag--we" : "") + (z.heute ? " tb-monat-tag--heute" : "")}
+                      role="columnheader" data-datum={d} aria-label={datumText(d)}>
+                      <span className="tb-tk-wt" aria-hidden="true">{wt(d)}</span><span className="tb-tk-nr" aria-hidden="true">{Number(d.slice(8, 10))}</span>
+                    </span>
+                  );
+                })}
+              </div>
+              {zeilen.map(({ p, name, zellen }) => (
+                <div key={p.profil_id} className="tb-teamkal-zeile tb-tk-zeile" role="row" data-profil={p.profil_id}>
+                  <span className="tb-tk-sr" role="rowheader">{name}</span>
+                  {zellen.map((z) => (
+                    <button key={z.datum} type="button" className={zellKlassen(z) + " tb-tk-zelle"} data-datum={z.datum}
+                      aria-label={zellLabel(name, z)} onClick={() => onTagOeffnen(p.profil_id, z.datum)}>
+                      {z.tag && z.tag.nachgetragen ? <span className="tb-nachgetragen" aria-hidden="true">·</span> : null}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <ul className="tb-tk-liste" aria-label={tt("Teamkalender")}>
+            {zeilen.map(({ p, name, zellen }) => {
+              const n = (f) => zellen.filter(f).length;
+              const erfasst = n((z) => z.erfasst), offen = n((z) => z.offen && !z.erfasst);
+              return (
+                <li key={p.profil_id} className="tb-tk-person" data-profil-liste={p.profil_id}>
+                  <div className="tb-tk-person-kopf">
+                    <span className={`tb-monogramm tb-tk-mono ${farbKlasse(p)}`.trim()} aria-hidden="true">{monogramm(name)}</span>
+                    <span className="tb-person-name">{name}</span>
+                    <span className="tb-tk-zahlen">{erfasst} {tt("erfasst")}{offen ? <> · <span className="tb-tk-offen">{offen} {tt("offen")}</span></> : null}</span>
+                  </div>
+                  <div className="tb-tk-mini" role="group" aria-label={name}>
+                    {DAYS_S.map((w) => <span key={w} className="tb-tk-mini-wt" aria-hidden="true">{tt(w)}</span>)}
+                    {Array.from({ length: versatz }, (_, i) => <span key={"v" + i} className="tb-tk-mini-leer" aria-hidden="true" />)}
+                    {zellen.map((z) => (
+                      <button key={z.datum} type="button" className={zellKlassen(z) + " tb-tk-minitag"} data-datum={z.datum}
+                        aria-label={zellLabel(name, z)} onClick={() => onTagOeffnen(p.profil_id, z.datum)}>
+                        <span aria-hidden="true">{Number(z.datum.slice(8, 10))}</span>
+                      </button>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <ul className="tb-legende tb-tk-legende" aria-label={tt("Legende")}>
+            {LEGENDE_ZUSTAND.map(([k, l]) => (
+              <li key={k}><span className={`tb-legende-punkt ${k}`} aria-hidden="true" />{tt(l)}</li>
+            ))}
+            {STATUS.filter((s) => ABWESEND.includes(s.key)).map((s) => (
+              <li key={s.key}><span className={`tb-legende-punkt tb-status-${s.key}`} aria-hidden="true" />{tt(s.label)}</li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   );
 }

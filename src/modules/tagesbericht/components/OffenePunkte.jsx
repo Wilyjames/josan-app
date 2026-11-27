@@ -13,6 +13,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { usePunkteOffen, useDialogAktion } from "../hooks.js";
 import { offenePunkteSortiert } from "../logic.js";
+import { tagesberichtDesignAn } from "../schalter.js";
 
 const tagText = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : String(iso || ""); };
 const fehlerAus = (r) => (r && typeof r === "object" && typeof r.fehler === "string" ? r.fehler : null);
@@ -25,6 +26,56 @@ export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
   const punkte = offenePunkteSortiert(offen && offen.punkte);
   const dringend = punkte.filter((p) => p.dringend).length;
   const listeId = "dialog-offene-punkte";
+  let design;
+  try { design = tagesberichtDesignAn() === true; } catch { design = false; }
+
+  // M8 design3c (clé tagesbericht:design ; AUS : la section d'hier, au même octet). Capture prod 3.png : vide = UNE
+  //  ligne discrète ; avec des points = une vraie carte (en-tête, compte, liste à filets fins, actions à droite).
+  if (design) {
+    const erledigen = async (id) => setAktFehler(fehlerAus(await ausfuehren("punktErledigen", { id, ohneAntwort: true })));
+    if (!fehler && !laedt && !punkte.length) {
+      return (
+        <section className="tb-dialog-punkte tb-cp-punkte" data-anker="tagesbericht.dialog.offen" data-leer="ja" aria-label={tt("Offene Punkte")}>
+          <p className="tb-cp-ruhig"><span className="tb-cp-ruhig-zeichen" aria-hidden="true">✓</span>
+            <strong>{tt("Offene Punkte")}</strong><span>{tt("Keine offenen Punkte.")}</span></p>
+        </section>
+      );
+    }
+    return (
+      <section className="tb-dialog-punkte tb-cp-punkte" data-anker="tagesbericht.dialog.offen" aria-labelledby="tbcp-punkte">
+        <header className="tb-cp-punkte-kopf">
+          <div className="tb-cp-punkte-titel">
+            <h3 className="tb-cp-titel" id="tbcp-punkte">{tt("Offene Punkte")}</h3>
+            <span className="tb-d3-pastille" data-kachel="braucht_gf">{tt("Braucht GF")} · {laedt ? "…" : punkte.length}</span>
+            {dringend ? <span className="tb-d3-pastille" data-ton="gefahr">{dringend} {tt("dringend")}</span> : null}
+          </div>
+          <button type="button" className="tb-knopf tb-knopf--leise" aria-expanded={liste} aria-controls={listeId} onClick={() => setListe((x) => !x)}>
+            {liste ? tt("Ausblenden") : tt("Anzeigen")}
+          </button>
+        </header>
+        {fehler ? <p className="tb-fehler" role="alert">{fehler.fehler}</p> : null}
+        {liste ? (
+          <ul className="tb-dialog-liste tb-cp-punkte-liste" id={listeId}>
+            {punkte.map((p) => (
+              <li key={p.id} className={"tb-dialog-punkt tb-cp-punkt" + (p.dringend ? " tb-dialog-punkt--dringend" : "")} data-punkt={p.id}>
+                <div className="tb-cp-punkt-text">
+                  <p className="tb-dialog-meta"><strong>{namen[p.profil_id] || p.name}</strong>{" · "}{tagText(p.datum)}{" · "}{p.titel || tt("ganzer Tag")}
+                    {p.dringend ? <>{" "}<span className="tb-d3-pastille" data-ton="gefahr">{tt("dringend")}</span></> : null}</p>
+                  {p.anliegen ? <p className="tb-dialog-text">{p.anliegen}</p> : null}
+                </div>
+                <div className="tb-dialog-aktionen">
+                  {/* design3c (retour coordinatrice) : trois « Öffnen » or à la suite = trop d'or ; Öffnen en secondaire (contour), Erledigt en fantôme */}
+                  {onTagOeffnen ? <button type="button" className="tb-knopf tb-cp-oeffnen" onClick={() => onTagOeffnen(p.profil_id, p.datum)}>{tt("Öffnen")}</button> : null}
+                  {offen && offen.darf_schliessen ? <button type="button" className="tb-knopf tb-knopf--leise" onClick={() => erledigen(p.id)}>{tt("Erledigt")}</button> : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {aktFehler ? <p className="tb-fehler" role="alert">{aktFehler}</p> : null}
+      </section>
+    );
+  }
 
   return (
     <section className="tb-dialog-punkte" data-anker="tagesbericht.dialog.offen" aria-label={tt("Offene Punkte")}>

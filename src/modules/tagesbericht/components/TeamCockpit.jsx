@@ -271,8 +271,88 @@ function Kopf({ titel, unter }) {
   );
 }
 
+// ---- M8 design3c (clé tagesbericht:design seulement ; AUS : TeamCockpitAnsicht d'hier, au même octet) -------------
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
+/** Les quatre chiffres clés (demande de la gérante, capture prod 3.png) ; le reste va dans la bande secondaire. */
+export const HAUPT_KACHELN = Object.freeze(["quote", "offen", "stunden", "schnitt"]);
+export const NEBEN_KACHELN = Object.freeze(["mitarbeiter", "erfasst", "soll", "einsatz", "ohneZeit", "nachgetragen"]);
+/** « 1316 Std. » → { zahl:"1316", einheit:"Std." } ; « 85 % » → { zahl:"85", einheit:"%" } : l'unité plus petite, en muted. */
+export function wertTeile(wert) {
+  const t = String(wert == null ? "" : wert);
+  const m = /^(.*?)\s*(Std\.|%)$/.exec(t);
+  return m && m[1] ? { zahl: m[1], einheit: m[2] } : { zahl: t, einheit: "" };
+}
+const anteil = (q) => (q === null || q === undefined || !Number.isFinite(Number(q)) ? null : Math.max(0, Math.min(1, Number(q))));
+/** La sous-ligne d'un chiffre clé : seulement des valeurs déjà calculées (aucune donnée neuve). */
+const HAUPT_UNTER = {
+  quote: (d) => zahlText(d.gesamt.erfasst) + " " + tt("von") + " " + zahlText(d.gesamt.soll) + " " + tt("Soll-Tagen"),
+  offen: () => tt("fehlende Einträge bis heute"),
+  stunden: (d) => tt("an") + " " + zahlText(d.gesamt.tageMitZeit) + " " + tt("Tagen mit Zeit"),
+  schnitt: () => tt("je Tag mit Zeit"),
+};
+
+function SektionKopf({ titel, meta, id }) {
+  return (
+    <header className="tb-cp-kopf">
+      <h3 className="tb-cp-titel" id={id}>{titel}</h3>
+      {meta ? <p className="tb-cp-meta">{meta}</p> : null}
+    </header>
+  );
+}
+
+/** Le Cockpit sous la clé design : en-tête de section, 4 chiffres clés, bande secondaire, Schnellzugriff, deux
+ *  tableaux propres, Status-Spiegel, légende. MÊMES chiffres (cockpitDaten), mêmes filtres, mêmes ouvertures. */
+function TeamCockpitDesign({ daten: d, filter, onFilter, onPersonOeffnen, onMonatOeffnen }) {
+  const kachel = (key) => {
+    const k = KACHELN.find((x) => x.key === key);
+    const t = wertTeile(k.team(d));
+    return { key, label: tt(k.label), wert: k.team(d), zahl: t.zahl, einheit: t.einheit,
+      hinweis: k.hinweis ? k.hinweis(d) : (HAUPT_UNTER[key] && HAUPT_KACHELN.includes(key) ? HAUPT_UNTER[key](d) : ""),
+      balken: key === "quote" ? anteil(d.gesamt.quote) : null };
+  };
+  const bezug = d.monate[d.bezugIdx];
+  const karten = d.personen.map((p) => {
+    const q = (p.proMonat[d.bezugIdx] || {}).quote;
+    return { profil_id: p.profil_id, name: p.name, farbe: p.farbe, funktionen: p.funktionen,
+      quoteText: quoteText(q), quote: anteil(q),
+      letzterTagText: p.letzterTag ? datumText(p.letzterTag) : tt("noch nie"), nie: !p.letzterTag };
+  });
+  const zeilen = d.personen.map((p) => ({ profil_id: p.profil_id, name: p.name, proMonat: p.proMonat, gesamt: p.k }));
+  const summe = { proMonat: d.gesamtProMonat, gesamt: d.gesamt };
+  const zeitraum = datumText(d.von) + " – " + datumText(d.bis);
+  const periode = { von: d.von, bis: d.bis };
+  return (
+    <div data-tb="cockpit" className="tb-cp">
+      <section data-block="kacheln" className="tb-cp-sektion" aria-labelledby="tbcp-kennzahlen">
+        <SektionKopf id="tbcp-kennzahlen" titel={tt("Team-Cockpit")} meta={zeitraum + " · " + tt("Stand") + " " + datumText(d.heute)} />
+        <KachelReihe variante="haupt" kacheln={HAUPT_KACHELN.map(kachel)} aktiv={filter} onWahl={onFilter} />
+        <KachelReihe variante="neben" kacheln={NEBEN_KACHELN.map(kachel)} aktiv={filter} onWahl={onFilter} />
+        <FilterListe daten={d} filter={filter} onFilter={onFilter} onPersonOeffnen={onPersonOeffnen} />
+      </section>
+      <section data-block="personen" className="tb-cp-sektion" aria-labelledby="tbcp-personen">
+        <SektionKopf id="tbcp-personen" titel={tt("Schnellzugriff")} meta={tt("Quote im Monat") + (bezug ? " " + bezug.label : "")} />
+        <PersonenKarten variante="design" personen={karten} monatLabel={bezug ? bezug.label : ""} onPersonOeffnen={onPersonOeffnen} />
+      </section>
+      <section data-block="matrix-tage" className="tb-cp-sektion tb-cp-tafel" aria-labelledby="tbcp-tage">
+        <SektionKopf id="tbcp-tage" titel={tt("Erfasste Tage je Monat")} meta={tt("Erfasst von Soll, je Person")} />
+        <MonatsMatrix variante="design" periode={periode} titel={tt("Erfasste Tage je Monat")} art="tage" monate={d.monate} zeilen={zeilen} summe={summe} onMonatOeffnen={onMonatOeffnen} />
+      </section>
+      <section data-block="matrix-stunden" className="tb-cp-sektion tb-cp-tafel" aria-labelledby="tbcp-stunden">
+        <SektionKopf id="tbcp-stunden" titel={tt("Arbeitsstunden je Monat")} meta={tt("Stunden je Person, ohne Bewertung")} />
+        <MonatsMatrix variante="design" periode={periode} titel={tt("Arbeitsstunden je Monat")} art="stunden" monate={d.monate} zeilen={zeilen} summe={summe} onMonatOeffnen={onMonatOeffnen} />
+      </section>
+      <section data-block="spiegel" className="tb-cp-sektion tb-cp-tafel" aria-labelledby="tbcp-spiegel">
+        <SektionKopf id="tbcp-spiegel" titel={tt("Status-Spiegel")} meta={tt("Tage je Status und Einträge im Zeitraum")} />
+        <StatusSpiegel zeilen={d.personen.map((p) => ({ profil_id: p.profil_id, name: p.name, k: p.k }))} summe={d.gesamt} />
+        <Legende />
+      </section>
+    </div>
+  );
+}
+
 /** L'écran, sans aucun hook : TeamCockpit lui passe les chiffres et le filtre. */
 export function TeamCockpitAnsicht({ daten, filter = null, onFilter, onPersonOeffnen, onMonatOeffnen }) {
+  if (designAn()) return <TeamCockpitDesign daten={daten} filter={filter} onFilter={onFilter} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />;
   const d = daten;
   const kacheln = KACHELN.map((k) => ({ key: k.key, label: tt(k.label), wert: k.team(d), hinweis: k.hinweis ? k.hinweis(d) : "" }));
   const bezug = d.monate[d.bezugIdx];
