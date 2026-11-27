@@ -2877,5 +2877,53 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel{padding:var(--tbd-s3) var(--tbd-s2)}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-bottom:0;border-right:1px solid var(--tbd-line-weich)}
 }
+/* H9 · Stamm › Zuordnungen (≥ 1280) : chaque ligne sur une grille fixe — le nom au-dessus de sa ligne de texte à gauche,
+   « endet ab » et « Beenden ab Datum », puis « Rang » et « Rang setzen » dans des colonnes de même largeur d'une ligne à
+   l'autre : les champs tombent sur les mêmes verticales, qu'une ligne ait un Rang ou non (avant : en drapeau, décalés) */
+@media(min-width:1280px){
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]{display:grid;grid-template-columns:minmax(0,1fr) 10rem 10rem 7rem 7rem;grid-template-rows:auto auto;column-gap:var(--tbd-s4);row-gap:var(--tbd-s1);align-items:center;padding-block:var(--tbd-s3)}
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>.tb-person-name{grid-column:1;grid-row:1;align-self:end}
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>label.tb-feld:not(.tb-stamm-rang){grid-column:2;grid-row:1/3}
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>button[data-aktion^=zbeenden]{grid-column:3;grid-row:1/3;align-self:end;justify-self:start}
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>label.tb-stamm-rang{grid-column:4;grid-row:1/3}
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>button[data-aktion^=zrang]{grid-column:5;grid-row:1/3;align-self:end;justify-self:start}
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>label.tb-feld{width:100%;min-width:0}
+  /* la ligne de texte (un nœud texte, sans élément) se place seule : la 1re rangée est tenue à droite par une case vide, le
+     texte tombe donc sous le nom, en colonne 1 */
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]::after{content:"";grid-column:2/-1;grid-row:1}
+}
+/* H10 · Team › Stand : le titre en titre de section (20 / 600, pastille d'icône teintée ok), la phrase en muted à côté ;
+   au téléphone, les trois périodes en contrôle de trois colonnes égales (« Letzte 30 Tage » ne tombe plus seul dessous) */
+.tb-modul[data-design] [data-anker="tagesbericht.stand.titel"]{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s3);margin:0}
+.tb-modul[data-design] [data-anker="tagesbericht.stand.titel"]>strong{display:inline-flex;align-items:center;gap:var(--tbd-s3);font-size:var(--fs-xl);font-weight:600;letter-spacing:-.01em;color:var(--tbd-ink)}
+.tb-modul[data-design] [data-anker="tagesbericht.stand.titel"]>strong::before{content:"✓";display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s6);height:var(--tbd-s6);border-radius:var(--tbd-r-s);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:700}
+.tb-modul[data-design] [data-anker="tagesbericht.stand.titel"]>.tb-leitsatz{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-stand-filter[role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tb-modul[data-design] .tb-stand-filter[role=group]>.tb-knopf{min-width:0;padding-inline:var(--tbd-s2);white-space:normal;text-align:center;justify-content:center}
+}
+/* H11 · la semaine (Mein › KW, Lesen › KW) entre 901 et 1279 avec le menu (≈ 660 px de contenu) : sept colonnes égales qui
+   tiennent sans défilement (la grille débordait de 9 px, le samedi et le dimanche coupés), date en 18, pastille d'état sur
+   une ligne (ellipsis plutôt qu'un débord) ; sous 561 px de section, la liste de H12 */
+@media(min-width:901px) and (max-width:1279.98px){@container tbkw (min-width:561px){
+  :root:has(aside.side) .tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--tbd-s2);overflow-x:visible}
+  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag{min-width:0;padding:var(--tbd-s3) var(--tbd-s2)}
+  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(1){font-size:var(--tbd-t-lg)}
+  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag>.tb-kw-stunden{max-width:100%;box-sizing:border-box;white-space:nowrap}
+}}
+/* H12 · la semaine dans une colonne étroite (≤ 560 px : téléphone, Lesen › KW à côté de la liste des personnes) : sept
+   lignes fines (jour · date · état · heures · marque) au lieu de cartes de 60 px où la date et l'état sont coupés, ou d'une
+   grille 2 × 4 avec un dimanche orphelin. La section se mesure elle-même (requête de conteneur) : sa largeur ne dépend pas
+   de son contenu (élément de bloc étiré). */
+.tb-modul[data-design] .tb-kw{container-type:inline-size;container-name:tbkw;align-self:stretch;width:100%;box-sizing:border-box}
+@container tbkw (max-width:560px){
+  .tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:minmax(0,1fr);gap:var(--tbd-s2);overflow-x:visible}
+  .tb-modul[data-design] .tb-kw button.tb-kw-tag{grid-template-columns:2.5rem auto minmax(0,1fr) auto 1rem;grid-template-areas:"tag datum status std mark";grid-template-rows:auto;align-items:center;min-height:var(--tap);min-width:0;padding:var(--tbd-s2) var(--tbd-s4);column-gap:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(1){font-size:var(--tbd-t-md)}
+  .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){justify-self:start;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-modul[data-design] .tb-kw button.tb-kw-tag>.tb-kw-stunden{align-self:center;white-space:nowrap}
+  .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(2){justify-self:end}
+}
 /* ====== fin M3 · train8 ====== */
 `;
