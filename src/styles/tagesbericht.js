@@ -2637,8 +2637,8 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design]>[role=tabpanel][data-panel=lesen]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--tbd-s4);row-gap:var(--tbd-s4)}
 .tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>*{grid-column:1/-1;min-width:0}
 .tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>.tb-nur-lesen-zeile{grid-column:1;grid-row:1;justify-self:start;margin:0}
-.tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>.tb-schriftwahl{grid-column:2;grid-row:1;justify-self:end;margin:0}
-@media(max-width:640px){.tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>.tb-schriftwahl{grid-column:1/-1;grid-row:auto;justify-self:stretch}}
+.tb-modul[data-design] > [role=tabpanel][data-panel=lesen] > .tb-schriftwahl{grid-column:2;grid-row:1;justify-self:end;margin:0}
+@media(max-width:640px){.tb-modul[data-design] > [role=tabpanel][data-panel=lesen] > .tb-schriftwahl{grid-column:1/-1;grid-row:auto;justify-self:stretch}}
 /* E2 · les onglets Jahr · Monat · KW · Tag du rapport lu : le même contrôle segmenté plat que la barre de période */
 .tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]{display:inline-flex;align-self:flex-start;flex-wrap:nowrap;gap:0;max-width:100%;margin:0;padding:var(--tbd-s1);box-sizing:border-box;border:0;border-radius:var(--tbd-r);background:var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:calc(var(--tap) * 2);min-height:calc(var(--tap) - var(--tbd-s2));margin:0;padding:0 var(--tbd-s3);border:0;border-radius:var(--tbd-r-s);background:transparent;box-shadow:none;color:var(--tbd-muted);font-size:var(--tbd-t-sm);font-weight:500}
