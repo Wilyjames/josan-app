@@ -2881,7 +2881,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
    « endet ab » et « Beenden ab Datum », puis « Rang » et « Rang setzen » dans des colonnes de même largeur d'une ligne à
    l'autre : les champs tombent sur les mêmes verticales, qu'une ligne ait un Rang ou non (avant : en drapeau, décalés) */
 @media(min-width:1280px){
-  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]{display:grid;grid-template-columns:minmax(0,1fr) 10rem 10rem 7rem 7rem;grid-template-rows:auto auto;column-gap:var(--tbd-s4);row-gap:var(--tbd-s1);align-items:center;padding-block:var(--tbd-s3)}
+  .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--tbd-s6) * 5) calc(var(--tbd-s6) * 5) calc(var(--tbd-s4) * 7) calc(var(--tbd-s4) * 7);grid-template-rows:auto auto;column-gap:var(--tbd-s4);row-gap:var(--tbd-s1);align-items:center;padding-block:var(--tbd-s3)}
   .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>.tb-person-name{grid-column:1;grid-row:1;align-self:end}
   .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>label.tb-feld:not(.tb-stamm-rang){grid-column:2;grid-row:1/3}
   .tb-modul[data-design] li.tb-stamm-zeile[data-zuordnung]>button[data-aktion^=zbeenden]{grid-column:3;grid-row:1/3;align-self:end;justify-self:start}
@@ -2902,29 +2902,34 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] .tb-stand-filter[role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .tb-modul[data-design] .tb-stand-filter[role=group]>.tb-knopf{min-width:0;padding-inline:var(--tbd-s2);white-space:normal;text-align:center;justify-content:center}
 }
-/* H11 · la semaine (Mein › KW, Lesen › KW) entre 901 et 1279 avec le menu (≈ 660 px de contenu) : sept colonnes égales qui
-   tiennent sans défilement (la grille débordait de 9 px, le samedi et le dimanche coupés), date en 18, pastille d'état sur
-   une ligne (ellipsis plutôt qu'un débord) ; sous 561 px de section, la liste de H12 */
-@media(min-width:901px) and (max-width:1279.98px){@container tbkw (min-width:561px){
-  :root:has(aside.side) .tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--tbd-s2);overflow-x:visible}
-  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag{min-width:0;padding:var(--tbd-s3) var(--tbd-s2)}
-  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(1){font-size:var(--tbd-t-lg)}
-  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  :root:has(aside.side) .tb-modul[data-design] button.tb-kw-tag>.tb-kw-stunden{max-width:100%;box-sizing:border-box;white-space:nowrap}
+/* H11 · la semaine (Mein › KW) entre 901 et 1279 (≈ 660 px de contenu avec le menu) : sept colonnes égales qui tiennent sans
+   défilement (la grille débordait de 9 px, le samedi et le dimanche coupés), date en 18, pastille d'état resserrée */
+@media(min-width:901px){@media(max-width:1279.98px){
+  .tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--tbd-s2);overflow-x:visible}
+  .tb-modul[data-design] button.tb-kw-tag{min-width:0;padding:var(--tbd-s3) var(--tbd-s1)}
+  .tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(1){font-size:var(--tbd-t-lg)}
+  .tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){max-width:100%;box-sizing:border-box;padding-inline:var(--tbd-s1)}
+  .tb-modul[data-design] button.tb-kw-tag>.tb-kw-stunden{max-width:100%;box-sizing:border-box;white-space:nowrap}
 }}
-/* H12 · la semaine dans une colonne étroite (≤ 560 px : téléphone, Lesen › KW à côté de la liste des personnes) : sept
-   lignes fines (jour · date · état · heures · marque) au lieu de cartes de 60 px où la date et l'état sont coupés, ou d'une
-   grille 2 × 4 avec un dimanche orphelin. La section se mesure elle-même (requête de conteneur) : sa largeur ne dépend pas
-   de son contenu (élément de bloc étiré). */
-.tb-modul[data-design] .tb-kw{container-type:inline-size;container-name:tbkw;align-self:stretch;width:100%;box-sizing:border-box}
-@container tbkw (max-width:560px){
+/* H12 · la semaine dans une colonne étroite (téléphone et tablette ≤ 900 ; Lesen › KW à côté de la liste des personnes
+   jusqu'à 1279) : sept lignes fines (jour · date · état · heures · marque) au lieu de cartes de 60 px où la date et l'état
+   sont coupés, ou d'une grille 2 × 4 avec un dimanche orphelin. Posée APRÈS H11 : à spécificité égale ou plus forte, elle
+   l'emporte dans Lesen. */
+@media(max-width:900px){
   .tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:minmax(0,1fr);gap:var(--tbd-s2);overflow-x:visible}
-  .tb-modul[data-design] .tb-kw button.tb-kw-tag{grid-template-columns:2.5rem auto minmax(0,1fr) auto 1rem;grid-template-areas:"tag datum status std mark";grid-template-rows:auto;align-items:center;min-height:var(--tap);min-width:0;padding:var(--tbd-s2) var(--tbd-s4);column-gap:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-kw button.tb-kw-tag{grid-template-columns:calc(var(--tbd-s5) + var(--tbd-s4)) auto minmax(0,1fr) auto var(--tbd-s4);grid-template-areas:"tag datum status std mark";grid-template-rows:auto;align-items:center;min-height:var(--tap);min-width:0;padding:var(--tbd-s2) var(--tbd-s4);column-gap:var(--tbd-s3)}
   .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(1){font-size:var(--tbd-t-md)}
-  .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){justify-self:start;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){justify-self:start;max-width:100%;box-sizing:border-box}
   .tb-modul[data-design] .tb-kw button.tb-kw-tag>.tb-kw-stunden{align-self:center;white-space:nowrap}
   .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(2){justify-self:end}
 }
+@media(min-width:901px){@media(max-width:1279.98px){
+  .tb-modul[data-design] .tb-lz .tb-kw>[role=toolbar]{grid-template-columns:minmax(0,1fr);gap:var(--tbd-s2);overflow-x:visible}
+  .tb-modul[data-design] .tb-lz .tb-kw button.tb-kw-tag{grid-template-columns:calc(var(--tbd-s5) + var(--tbd-s4)) auto minmax(0,1fr) auto var(--tbd-s4);grid-template-areas:"tag datum status std mark";grid-template-rows:auto;align-items:center;min-height:var(--tap);min-width:0;padding:var(--tbd-s2) var(--tbd-s4);column-gap:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-lz .tb-kw button.tb-kw-tag>span:nth-of-type(1){font-size:var(--tbd-t-md)}
+  .tb-modul[data-design] .tb-lz .tb-kw button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){justify-self:start}
+  .tb-modul[data-design] .tb-lz .tb-kw button.tb-kw-tag>span:nth-of-type(2){justify-self:end}
+}}
 /* H13 · Team › Aufträge (≥ 1280) : le formulaire occupe la carte (il tenait dans 425 px, la moitié droite vide) — Funktion
    et Titel sur une ligne (4 + 8), la Beschreibung pleine largeur, Frist (Tag, Uhrzeit) à gauche et « Auftrag senden » à
    droite sur la même ligne (visé par son data-anker : ses classes restent à leur section) */
