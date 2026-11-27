@@ -92,6 +92,9 @@ const FAELLE = {
 // M3 hotfix « Diese Woche » (décision de la propriétaire, 27.11.2026, clé design) : sous les deux cartes « saisie an… »,
 // « mein tag / gestern / band » re-mesurés (KOMPAKT_EMPREINTE_AUFNEHMEN) — le statut du jour remplace le mot « erfasst » dans
 // l'unique colonne d'état (plus de pastille près de la date) ; aucune autre carte ne bouge, clé AUS au bit près.
+// M3 hotfix Monat au téléphone (capture de la propriétaire, 27.11.2026, clé design) : sous les deux cartes « saisie an… »,
+// « mein monat » seul re-mesuré (KOMPAKT_EMPREINTE_AUFNEHMEN) — l'unité des heures dans un <span data-einheit> (case et
+// colonne KW), « x / n » en <span data-luft> ; textContent identique ; aucune autre carte ne bouge, clé AUS au bit près.
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -183,7 +186,7 @@ const EMPREINTE = {
   "saisie an": {
     "mein tag": "aaa60e117d1a6f515baddd03aa1ac75eb77b4c484d7d58331931ab45f9d987ca",
     "mein kw": "55c2d1d5d6c2e93630b2d70c248f48b2ceaa6edf94c105b1397e57ccc2141eec",
-    "mein monat": "405350e7b00c497d81d300442004a09c074d1c63c5cedd672accedff775d245f",
+    "mein monat": "1787027855f68c6520da1f766f1f0b6dd9b1c24c7ac75a7bb265314c4e78d715",
     "mein gestern": "50271775705e4268ab3a05e34f50ec83fd9b6dd22381ab379a7f43ac70801786",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
     "mein band": "35a8fc6663a0b65ea7a1dd6a33418e8ef226347b786e40b69657bf7ffc858d78",
@@ -209,7 +212,7 @@ const EMPREINTE = {
   "saisie an, kompakt aus": {
     "mein tag": "aaa60e117d1a6f515baddd03aa1ac75eb77b4c484d7d58331931ab45f9d987ca",
     "mein kw": "55c2d1d5d6c2e93630b2d70c248f48b2ceaa6edf94c105b1397e57ccc2141eec",
-    "mein monat": "405350e7b00c497d81d300442004a09c074d1c63c5cedd672accedff775d245f",
+    "mein monat": "1787027855f68c6520da1f766f1f0b6dd9b1c24c7ac75a7bb265314c4e78d715",
     "mein gestern": "50271775705e4268ab3a05e34f50ec83fd9b6dd22381ab379a7f43ac70801786",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
     "mein band": "35a8fc6663a0b65ea7a1dd6a33418e8ef226347b786e40b69657bf7ffc858d78",

@@ -81,6 +81,19 @@ function monatBezug(jahr, monat, heute) {
 
 const SCHRITT = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 
+// M3 · hotfix Monat au téléphone (27.11.2026 ; clé design seule) : l'unité dans son propre <span data-einheit>, pour que la
+//  feuille la taise à l'œil quand la grille est étroite (« 8,5 » dans la case, « 42,5 h » et « 5/5 » dans la colonne KW).
+//  Le texte reste le même mot pour mot (textContent identique) ; l'étiquette lue et le title gardent « 8,5 Std. ».
+//  Clé AUS : ces fonctions ne sont pas appelées, mêmes octets.
+function stundenGeteilt(n) {
+  const text = stundenText(n);
+  const i = text.lastIndexOf(" Std.");
+  return i > 0 ? <>{text.slice(0, i)}<span data-einheit="">{text.slice(i)}</span></> : text;
+}
+function fortschrittGeteilt(erfasst, arbeitstage) {
+  return <>{erfasst}<span data-luft=""> </span>/<span data-luft=""> </span>{arbeitstage}<span data-einheit="">{" " + tt("Tage")}</span></>;
+}
+
 /** Un jour cliquable, partagé par le calendrier (variante « monat ») et la bande de semaine (« kw »).
  *  Classes : `basis` + tb-monat-tag--<état> (+ --heute) + tb-status-<statut>. */
 export function TagKnopf({ variante = "monat", bericht, info, heute, aktiv, onOeffnen, onFokus, onTaste }) {
@@ -111,7 +124,7 @@ export function TagKnopf({ variante = "monat", bericht, info, heute, aktiv, onOe
       </> : <>
         <span>{t}</span>
         {marke}
-        {z.stunden != null ? <small aria-hidden="true">{stundenText(z.stunden)}</small> : null}
+        {z.stunden != null ? <small aria-hidden="true">{design ? stundenGeteilt(z.stunden) : stundenText(z.stunden)}</small> : null}
       </>}
     </button>
   );
@@ -130,8 +143,8 @@ export function KwFortschritt({ bericht, woche, heute, onOeffnen }) {
   if (onOeffnen) return (
     <button type="button" className="tb-knopf" aria-label={`${kw}: ${satz} — ${tt("Woche öffnen")}`} onClick={() => onOeffnen(w.montag)}>
       <span aria-hidden="true">{kw}</span>
-      <span className="tb-kw-fortschritt" aria-hidden="true">{fortschritt}</span>
-      <span className="tb-kw-stunden" aria-hidden="true">{stundenText(w.stunden)}</span>
+      <span className="tb-kw-fortschritt" aria-hidden="true">{design ? fortschrittGeteilt(w.erfasst, w.arbeitstage) : fortschritt}</span>
+      <span className="tb-kw-stunden" aria-hidden="true">{design ? stundenGeteilt(w.stunden) : stundenText(w.stunden)}</span>
     </button>
   );
   return (
