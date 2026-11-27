@@ -133,6 +133,11 @@ function bandTraegt() {
   try { return enteteVueAn(BAND_VIEW) === true; } catch { return false; }
 }
 
+/** M8 heute : sa saisie sous la clé design, sans vue imposée par l'appelant → le jour d'aujourd'hui (illisible : non). */
+function heuteDirekt(nurLesen, profil, vorgabe) {
+  if (nurLesen || profil || ANSICHTEN.includes(vorgabe)) return false;
+  try { return tagesberichtDesignAn() === true; } catch { return false; }
+}
 function ansichtLesen(key, vorgabe) {
   if (ANSICHTEN.includes(vorgabe)) return vorgabe;
   try {
@@ -232,7 +237,10 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   ansicht: startAnsicht, heute: heuteProp, onSchwaerzen, vorratWelt = null, drole = "", planMontag = null }) {
   const heute = heuteProp || heuteIso();
   const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
-  const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
+  // M8 heute (HOTFIX 27.11, demande de la propriétaire) : sous tagesbericht:design, SA saisie (ni lecture, ni profil
+  //  d'un autre) s'ouvre TOUJOURS sur le jour d'aujourd'hui, vue Tag — la vue gardée (Monat, KW, Jahr) ne coûte plus un
+  //  clic à l'entrée ; elle reste gardée pour le reste. Clé AUS : la vue gardée, comme hier.
+  const [ansicht, setAnsichtRoh] = useState(() => (heuteDirekt(nurLesen, profil, startAnsicht) ? "tag" : ansichtLesen(speicherKey, startAnsicht)));
   const [datum, setDatum] = useState(() => (istTag(startDatum) ? startDatum : heute));
   const [infoOffen, setInfoOffen] = useState(false);
   // Design n° 15 / 16 : les nœuds des cases de contexte, posés par React (ref) dans la charpente design ; AUS : jamais lus

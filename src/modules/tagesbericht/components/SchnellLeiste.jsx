@@ -21,9 +21,11 @@ import { tagesberichtDesignAn } from "../schalter.js";
 const standMuster = () => { try { return tagesberichtDesignAn() === true ? "{x} von {n} Aufgaben" : "{x} von {n} Themen"; } catch { return "{x} von {n} Themen"; } };
 
 export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster,
-  nie = false }) {
+  nie = false, auto = false }) {
   // FIX9 (nit TB.2) : un jour jamais enregistré ne dit pas « ✓ Gespeichert »
-  const teile = [stand === "gespeichert" ? (nie ? tt("Noch nichts gespeichert") : "✓ " + standText) : standText];
+  // M8 heute (`auto`, posé par TagEditor sous la clé design, sa saisie, vue Tag) : l'enregistrement AUTOMATIQUE se dit
+  //  (« ✓ Automatisch gespeichert ») ; absent : le texte d'hier
+  const teile = [stand === "gespeichert" ? (nie ? tt("Noch nichts gespeichert") : "✓ " + (auto ? tt("Automatisch gespeichert") : standText)) : standText];
   if (stand === "gespeichert" && um) teile.push(um);
   if (n > 0) teile.push(tt(standMuster()).replace("{x}", String(x)).replace("{n}", String(n)));
   return (

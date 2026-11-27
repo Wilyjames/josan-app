@@ -50,7 +50,7 @@ function LeserMitSchwaerzen({ profil, ...rest }) {
  *           namen?: Object<string,string>, onWahl?: (profil_id: string|null) => void,
  *           datum?: string|null, ansicht?: string|null, laden?: boolean }} props
  */
-export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false }) {
+export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false, weiter = null }) {
   const [eigen, setEigen] = useState(null);
   const gesteuert = profil !== undefined;
   const aktiv = gesteuert ? profil : eigen;
@@ -98,6 +98,15 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
             <>
               <div className="tb-werkzeug tb-lz-zurueck">
                 <button type="button" className="tb-knopf tb-knopf--leise" data-anker="tagesbericht.leser.andere" onClick={() => waehlen(null)}>{tt("‹ Andere Person")}</button>
+                {/* M8 heute (clé design, posé par TagesberichteTeam pour le Bericht du jour) : « Weiter » ouvre le Bericht du
+                    jour suivant sans revenir au choix ; au bout, une ligne. Absent : la barre d'hier. */}
+                {weiter && weiter.onWeiter ? (
+                  <button type="button" className="tb-knopf tb-knopf-prim tb-heute-weiter" data-anker="tagesbericht.leser.weiter" onClick={weiter.onWeiter}>
+                    {tt("Weiter")}: {weiter.name} <span aria-hidden="true">›</span>
+                  </button>
+                ) : weiter && weiter.ende ? (
+                  <span className="tb-heute-ende" data-anker="tagesbericht.leser.weiter-ende">{tt("Alle Berichte von heute durchgesehen")}</span>
+                ) : null}
               </div>
               {tagesberichtDatenschutzAn() ? (
                 <LeserMitSchwaerzen key={vueKey} profil={aktiv} nurLesen nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />

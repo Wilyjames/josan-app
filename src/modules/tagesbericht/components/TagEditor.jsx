@@ -438,6 +438,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // Design n° 16 (clé design, sa saisie, vue Tag) : UN seul bloc « Seit deinem letzten Bericht » en tête du contexte —
   //  le Geplant du dernier jour (GeplantBlock) puis, sous la clé vorschlag, « Aus dem Cockpit » sans sa section doublon
   const seitKontext = !!fach && !nurLesen;
+  // M8 heute (HOTFIX 27.11, demande de la propriétaire, clé tagesbericht:design : sa saisie, vue Tag — fach.navi) : le
+  //  jour d'AUJOURD'HUI s'ouvre le curseur dans « Erledigt » de la première Aufgabe encore vide (sinon la première),
+  //  dépliée. Une fois par jour monté ; jamais si la personne a déjà posé le focus ailleurs, jamais en lecture, pour un
+  //  jour futur, ni avec une saisie proposée (40001 / brouillon plus vieux). C'est un état d'écran : aucune donnée ne
+  //  change, rien ne part. Clé AUS : fach est null, aucun effet (l'éditeur d'hier).
+  const heuteFokus = !!(fach && fach.navi) && !nurLesen && !imVoraus && !zukunft && datum === heute;
+  const heuteFokusGetan = useRef("");
+  const [heuteZiel, setHeuteZiel] = useState(null);
   // Design n° 13 (clé design, sans schnell qui le fait déjà) : après un 40001, la relecture part d'elle-même et la
   //  saisie qui diffère se montre en DEUX colonnes « Auf dem Server » | « Deine Eingabe (dieses Gerät) » — la personne
   //  choisit ; rien ne s'applique seul, rien de tapé ne se perd. Sans saisie qui diffère : le bandeau « Neu laden ».
@@ -904,6 +912,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const zeigeWieImmer = schnell && !zukunft && vorschlag && vorschlag.von && vorschlag.bis && !entwurf.von && !entwurf.bis
     && !STATUS_OHNE_ZEIT.includes(entwurf.status);
   const zuletzt = schnell ? sicher(() => zuletztStatus(bericht, datum), "") : "";
+  // M8 heute : l'habitude du statut (celui du dernier rapport, s'il a une heure), proposée avec l'heure dans « Wie immer »
+  const wieImmerStatus = !!(fach && fach.navi) && zeigeWieImmer && !entwurf.status && zuletzt && !STATUS_OHNE_ZEIT.includes(zuletzt) ? zuletzt : "";
   const themaStand = schnell ? themenStand(entwurf, imVoraus ? [] : themaIds) : { x: 0, n: 0 };
   // F1 · règle 5 : repliée au téléphone, sauf la tâche qui a le focus, une erreur 22023 ou une saisie proposée
   // M8 design3, 2e passe (audit n° 8) : sous l'en-tête du jour de la clé design (sa saisie, vue Tag), les Aufgaben se
@@ -919,6 +929,27 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (themaId === themaIds[0]) setErsteZu(!!zu);
     setOffenThemen((alt) => { const n = new Set(alt); if (zu) n.delete(themaId); else n.add(themaId); return n; });
   };
+  // M8 heute : la cible du curseur (voir heuteFokus) — choisie une fois, puis posée quand son champ est rendu
+  useEffect(() => {
+    if (!heuteFokus || heuteFokusGetan.current === datum || rest || !themaIds.length) return;
+    heuteFokusGetan.current = datum;
+    const e = (entwurf && entwurf.eintraege) || {};
+    const ziel = themaIds.find((id) => istLeer(String((e[id] && e[id].erledigt) || ""))) || themaIds[0];
+    setOffenThemen((alt) => (alt.has(ziel) ? alt : new Set([...alt, ziel])));
+    setHeuteZiel(ziel);
+  }, [heuteFokus, datum, themaIds, rest]);   // eslint-disable-line react-hooks/exhaustive-deps -- le brouillon lu au choix seulement
+  useEffect(() => {
+    if (!heuteZiel) return;
+    try {
+      const doc = globalThis.document;
+      const el = doc && doc.getElementById(basis + "-" + heuteZiel + "-erledigt");
+      if (!el) return;   // pas encore rendu (dépliage en cours) : au prochain rendu
+      setHeuteZiel(null);
+      const aktiv = doc.activeElement;
+      if (aktiv && aktiv !== doc.body && aktiv !== doc.documentElement) return;   // la personne a déjà choisi
+      if (typeof el.focus === "function") el.focus();
+    } catch { setHeuteZiel(null); }
+  });
   const fokusSetzen = (themaId, dedans) => {
     if (dedans) { setFokusThema(themaId); setOffenThemen((alt) => (alt.has(themaId) ? alt : new Set([...alt, themaId]))); }
     else setFokusThema((alt) => (alt === themaId ? null : alt));
@@ -960,7 +991,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             </button>
           </span>
         ) : null}
-        {zeigeWieImmer ? (
+        {zeigeWieImmer && wieImmerStatus ? (
+          // M8 heute (clé design, sa saisie, vue Tag) : statut vide et habitude connue (le statut du dernier rapport, avec
+          //  heure) — UN geste pose le statut ET l'heure ; proposé, jamais écrit sans ce tap
+          <button type="button" className="tb-knopf tb-zeit-wieimmer" data-anker="tagesbericht.wieimmer" data-heute="ja"
+            onClick={() => aendern((alt) => ({ ...alt, status: alt.status || wieImmerStatus, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
+            {tt("Wie immer")} · {tt(statusLabel(wieImmerStatus))} · {vorschlag.von}–{vorschlag.bis}
+          </button>
+        ) : zeigeWieImmer ? (
           <button type="button" className="tb-knopf tb-zeit-wieimmer" data-anker="tagesbericht.wieimmer"
             onClick={() => aendern((alt) => ({ ...alt, von: vorschlag.von, bis: vorschlag.bis }), "zeit")}>
             {tt("Wie immer")} · {vorschlag.von}–{vorschlag.bis}
@@ -1205,6 +1243,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
 
       {schnell ? (
         <SchnellLeiste stand={stand} standText={standText} um={gespeichertUm} x={themaStand.x} n={themaStand.n} nie={!serverTag && !gespeichertUm}
+          {...(fach && fach.navi ? { auto: true } : {})}
           konflikt={stand === "konflikt"} onNeuLaden={neuLaden}
           onFertig={() => { box.current.fertig = true; speichern(); }}
           naechster={naechster && naechster.fuer === datum ? naechster.ziel : null}

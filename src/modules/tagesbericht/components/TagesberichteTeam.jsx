@@ -75,6 +75,8 @@ import { AdminLeseQuelle, NurLesenMarke } from "./NurLesen.jsx";
 const NUR_LESEN_REITER = Object.freeze(["cockpit", "lesen"]);
 // M9 point 6 : sous tagesbericht:design, profiles.name (RPC tagesbericht_konten_namen, leitung) avant le nom tiré de l'adresse.
 import { kontenNamenLesen, namenMitProfil } from "../kontenNamen.js";
+// M8 heute (HOTFIX 27.11) : la carte « Heute » en tête du Cockpit et « Weiter » dans Lesen, sous tagesbericht:design SEULEMENT.
+import HeuteKarte, { heuteListe, ersterUngelesen, naechsterNach } from "./HeuteKarte.jsx";
 /** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
  *  rendu) ; sinon la liste REÇUE, le même objet. */
 const MIT_NUR_LESEN = new WeakMap();
@@ -304,10 +306,38 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   }, [namen, konten]);
 
   const lesen = (profil, datum, ansicht) => { setLeser({ profil: profil || null, datum: datum || null, ansicht: ansicht || null }); setReiter("lesen"); };
+  // M8 heute (HOTFIX 27.11, clé tagesbericht:design SEULEMENT) : le jour d'aujourd'hui, par la lecture d'équipe qui existe
+  //  (useTeam → tagesbericht_team) sur le seul jour ; clé AUS : la requête ne part pas (von/bis vides), rien n'est rendu.
+  //  « gesehen » : les Berichte du jour ouverts dans CETTE session (état d'écran ; l'app n'a pas de trace serveur de lecture).
+  const heuteAn = designAn();
+  const heuteR = teamAus(useTeam(heuteAn ? heute : null, heuteAn ? heute : null));
+  const heuteDaten = useMemo(() => (heuteAn ? heuteListe(heuteR.team, heute, namen) : []), [heuteAn, heuteR.team, heute, namen]);
+  const [gesehen, setGesehen] = useState(() => new Set());
+  const heuteOeffnen = (profil_id) => {
+    setGesehen((alt) => (alt.has(profil_id) ? alt : new Set([...alt, profil_id])));
+    lesen(profil_id, heute, "tag");
+  };
+  const heuteLiest = heuteAn && reiter === "lesen" && !!leser.profil && leser.datum === heute && leser.ansicht === "tag";
+  const weiterId = heuteLiest ? naechsterNach(heuteDaten, leser.profil) : null;
+  const weiterName = weiterId ? (heuteDaten.find((x) => x.profil_id === weiterId) || {}).name || "" : "";
+  const weiter = heuteLiest && heuteDaten.some((x) => x.abgegeben)
+    ? (weiterId ? { name: weiterName, onWeiter: () => heuteOeffnen(weiterId) } : { ende: true }) : null;
+  const heuteKarte = heuteAn
+    ? <HeuteKarte heute={heute} liste={heuteDaten} laedt={heuteR.laden} fehler={heuteR.fehler} gesehen={gesehen} onOeffnen={heuteOeffnen} />
+    : null;
   const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);
   const onMonatOeffnen = (profil_id, jahr, monat) => lesen(profil_id, `${jahr}-${zwei(monat)}-01`, "monat");
   const onTagOeffnen = (profil_id, datum) => lesen(profil_id, datum, "tag");
-  const waehlen = (x) => { if (reiterListe.some((r) => r.key === x)) setReiter(x); };
+  const waehlen = (x) => {
+    if (!reiterListe.some((r) => r.key === x)) return;
+    // M8 heute (clé design) : l'onglet Lesen, ouvert d'un autre onglet sans personne choisie, se pose sur AUJOURD'HUI et sur
+    //  le premier Bericht du jour pas encore ouvert ; personne n'a rempli le jour : le choix d'hier
+    if (heuteAn && x === "lesen" && reiter !== "lesen" && !leser.profil) {
+      const z = ersterUngelesen(heuteDaten, gesehen);
+      if (z) { heuteOeffnen(z); return; }
+    }
+    setReiter(x);
+  };
 
   // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
   let bandAn;
@@ -355,9 +385,14 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       )}
 
       <div role="tabpanel" data-panel={reiter}>
-        {reiter === "cockpit" && dialogAn() && (nurLesenHier("cockpit")
+        {/* M8 heute : sous la clé design, la carte « Heute » vit en TÊTE de ce même emplacement d'enfant (avant les points
+            ouverts et les Kennzahlen) ; clé AUS : l'expression d'hier, mot pour mot */}
+        {reiter === "cockpit" && (heuteAn ? <>{heuteKarte}{dialogAn() ? (nurLesenHier("cockpit")
           ? <><p className="tb-nur-lesen-zeile"><NurLesenMarke /></p><OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} /></>
-          : <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />)}
+          : <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />) : null}</>
+          : dialogAn() && (nurLesenHier("cockpit")
+          ? <><p className="tb-nur-lesen-zeile"><NurLesenMarke /></p><OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} /></>
+          : <OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} />))}
         {/* D5 : « Fristen der Woche » dans le MÊME emplacement d'enfant que le Cockpit (fragment sous la clé seulement) :
             clé AUS, l'arbre et les useId d'hier, à l'octet */}
         {/* C1-d et D1 : sous l'une de leurs clés seulement, un fragment dans le MÊME emplacement ; AUS : l'expression d'hier */}
@@ -377,7 +412,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
             n° 12 (M9) : sous design + dialog et pour l'Administration seule, la ligne « Nur lesen » en tête du fragment. */}
         {reiter === "lesen" && (designAn()
           ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<SchriftWahl /><PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
-            datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} /></>
+            datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })}
+            {...(weiter ? { weiter } : {})} /></>
           : <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />)}
         {reiter === "stamm" && <StammEditor konten={stammKonten} />}

@@ -111,7 +111,9 @@ describe("① AUS : les octets de la base", () => {
     // M8 design3b (planches TB.2, clé design) : sous la clé design, le Stamm gagne SON en-tête « Stammdaten Tagesbericht »
     //  (header.tb-stamm-kopf, verrouillé par design3b-stamm : AN = le rendu d'hier + cet en-tête seul). Ce banc juge les
     //  Signale : l'en-tête est retiré avant l'empreinte, le reste doit rester aux octets de la base.
-    const ohneKopf = (x) => x.replace(/<header class="tb-stamm-kopf"[^>]*>[\s\S]*?<\/header>/, "");
+    // M8 heute (HOTFIX 27.11, clé design) : de même, la carte « Heute » (en tête du Cockpit, clé design seulement) est retirée
+    //  avant l'empreinte — elle a son banc (heute-*.test) ; le reste reste aux octets de la base.
+    const ohneKopf = (x) => x.replace(/<header class="tb-stamm-kopf"[^>]*>[\s\S]*?<\/header>/, "").replace(/<section class="tb-heute"[^>]*>[\s\S]*?<\/section>/, "");
     const ist = Object.fromEntries(Object.entries(h).map(([f, x]) => [f, sha(ohneKopf(x))]));
     if (process.env.SIGNALE_EMPREINTEN_SCHREIBEN) { fs.appendFileSync(process.env.SIGNALE_EMPREINTEN_SCHREIBEN, JSON.stringify({ [k]: ist }) + "\n"); return; }
     expect(ist).toEqual(BASIS[k]);

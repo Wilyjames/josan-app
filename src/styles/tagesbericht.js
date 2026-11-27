@@ -2409,4 +2409,44 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-right:0;border-bottom:1px solid var(--tbd-line-weich)}
   .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:has(>label+label){grid-template-columns:minmax(0,1fr)}
 }
+/* — M8 heute (HOTFIX 27.11, clé tagesbericht:design ; demande de la propriétaire : « le Tagesbericht du jour doit être
+   rapidement disponible ») — bloc NEUF, aucune règle existante touchée. La carte « Heute » en tête du Cockpit (filet d'or
+   de 2 px : la charte), « Weiter » dans Lesen, « Wie immer » avec le statut. Jetons seulement, tailles sur --fs-*. — */
+.tb-modul[data-design] .tb-heute{display:flex;flex-direction:column;gap:var(--tbd-s4);min-width:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-top:2px solid var(--tbd-or);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten);box-sizing:border-box}
+.tb-modul[data-design] .tb-heute-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s1) var(--tbd-s3);min-width:0;margin:0}
+.tb-modul[data-design] .tb-heute-titel{margin:0;font-size:var(--fs-2xl);font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-heute-datum{font-size:var(--fs-md);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-heute-zahl{margin-inline-start:auto;padding:var(--tbd-s1) var(--tbd-s3);border-radius:999px;background:var(--tbd-ok-fl);color:var(--tbd-ink);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-modul[data-design] .tb-heute-zahl>strong{color:var(--tbd-ok);font-weight:700}
+.tb-modul[data-design] .tb-heute-spalten{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--tbd-s4) var(--tbd-grille-gap);min-width:0}
+.tb-modul[data-design] .tb-heute-gruppe{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
+.tb-modul[data-design] .tb-heute-ueber{margin:0;font-size:var(--fs-sm);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-heute-gruppe[data-gruppe=abgegeben]>.tb-heute-ueber{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-heute-gruppe[data-gruppe=offen]>.tb-heute-ueber{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-heute-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:var(--tbd-s2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-modul[data-design] .tb-heute-liste>li{min-width:0}
+.tb-modul[data-design] .tb-heute-person{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:var(--tbd-s3);width:100%;min-width:0;min-height:44px;margin:0;padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);font:inherit;text-align:left;box-sizing:border-box}
+.tb-modul[data-design] button.tb-heute-person{cursor:pointer;transition:border-color var(--tbd-tr,.15s),background-color var(--tbd-tr,.15s)}
+.tb-modul[data-design] button.tb-heute-person:hover{border-color:var(--tbd-ok);background:var(--tbd-ok-fl)}
+.tb-modul[data-design] button.tb-heute-person:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
+.tb-modul[data-design] .tb-heute-person--offen{grid-template-columns:auto minmax(0,1fr);background:transparent;border-style:dashed}
+.tb-modul[data-design] .tb-heute-mono{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tb-farbe-fl,var(--tbd-line-weich));color:var(--tb-farbe,var(--tbd-ink));font-size:var(--fs-sm);font-weight:600;flex:none}
+.tb-modul[data-design] .tb-heute-text{display:flex;flex-direction:column;min-width:0}
+.tb-modul[data-design] .tb-heute-name{font-size:var(--fs-md);font-weight:600;line-height:1.3;overflow-wrap:break-word}
+.tb-modul[data-design] .tb-heute-unter{font-size:var(--fs-sm);line-height:1.3;color:var(--tbd-muted);overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-heute-marke{padding:2px var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-ink);font-size:var(--fs-xs);white-space:nowrap}
+.tb-modul[data-design] .tb-heute-pfeil{color:var(--tbd-muted);font-size:var(--fs-lg);line-height:1}
+.tb-modul[data-design] .tb-heute-leer{margin:0;font-size:var(--fs-sm);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-lz-zurueck:has(.tb-heute-weiter,.tb-heute-ende){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-heute-weiter{max-width:100%;overflow-wrap:break-word}
+.tb-modul[data-design] .tb-heute-ende{font-size:var(--fs-sm);color:var(--tbd-ok)}
+.tb-modul[data-design] [data-anker="tagesbericht.wieimmer"][data-heute]{border-color:var(--tbd-ok);background:var(--tbd-ok-fl);color:var(--tbd-ink);font-weight:600}
+@media(max-width:767.98px){
+  .tb-modul[data-design] .tb-heute-spalten{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-heute{padding:var(--tbd-s4);gap:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-heute-zahl{margin-inline-start:0}
+  .tb-modul[data-design] .tb-heute-liste{grid-template-columns:minmax(0,1fr)}
+}
 `;

@@ -130,7 +130,9 @@ describe("② clé tagesbericht:signale AUS : rien de monté, les octets de la p
     const mitWelt = alle(propsDerCoque({ menueWelt: demoVorratWelt(HEUTE), drole: DEMO_VORRAT_PROFIL }));
     // Train5 (design3b) : comme signale-ansicht ①, l'en-tête « Stammdaten Tagesbericht » (clé design) est retiré avant
     //  l'empreinte — ce banc juge les Signale et la coque ; le reste reste aux octets de la base.
-    const ohneKopf = (x) => x.replace(/<header class="tb-stamm-kopf"[^>]*>[\s\S]*?<\/header>/, "");
+    // M8 heute (HOTFIX 27.11, clé design) : de même, la carte « Heute » (en tête du Cockpit, clé design seulement) est retirée
+    //  avant l'empreinte — elle a son banc (heute-*.test) ; le reste reste aux octets de la base.
+    const ohneKopf = (x) => x.replace(/<header class="tb-stamm-kopf"[^>]*>[\s\S]*?<\/header>/, "").replace(/<section class="tb-heute"[^>]*>[\s\S]*?<\/section>/, "");
     expect(Object.fromEntries(Object.entries(mitWelt).map(([f, x]) => [f, sha(ohneKopf(x))]))).toEqual(BASIS[k]);
     expect(alle(propsDerCoque({ menueWelt: piege(), drole: DEMO_VORRAT_PROFIL }))).toEqual(mitWelt);
     expect(alle()).toEqual(mitWelt);   // = la ligne d'hier, <TagesberichteTeam/>

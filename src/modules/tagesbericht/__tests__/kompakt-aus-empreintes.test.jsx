@@ -164,14 +164,17 @@ const EMPREINTE = {
   // changent à dessein (écrans design3c ; 2e passe : grille de 12, tableaux sans barres, Spiegel en familles) — ces trois empreintes
   // REMESURÉES par ce banc dans les deux cartes, les Mein/éditeur inchangées ;
   // la clé design AUS reste au bit près (design3c-aus-empreintes).
+  // M8 heute (HOTFIX 27.11, demande de la propriétaire, clé design) : « Wie immer » porte le statut de l'habitude (mein tag,
+  //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
+  //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an": {
-    "mein tag": "6a86115342ad5b87f9a8169c28f0a4e293682217d8b3efa868a31047ceee1662",
+    "mein tag": "fbf345cdb6d9a36e6c24f97964c0b3049abb032222bdede03fafb6da556ad4b3",
     "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
     "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
-    "mein gestern": "05803cbc3b49ed00fa2ebcf9b6ae452a12a18abcd357bcd7fb42d3ca14d9d6e6",
+    "mein gestern": "c35244d43ead6e2cb63287767925a70c2748dd824f841aa23550a0942acb650d",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "ce89fb45ca79858fd8302d46c8b5cfadf32bcc57d16f2c03f42ac2270a6519d7",
-    "team cockpit": "cfeb3f24f8f7a4f7885091fa014379b473f139f2270cbeba650be5c2e6ceeb98",
+    "mein band": "8dc3ea633e11c30256316f3caa13308f4b2f294aec85a5c15d3f05fe002a6f0f",
+    "team cockpit": "0c0130cb64d3360cc6c5205d81e8daec150b09de902ac8abf80163ca23011042",
     "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
@@ -187,14 +190,17 @@ const EMPREINTE = {
   // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   // M9 schrift2 (26.11, demande de la GF) : cette carte allume tagesbericht:design ; « Schrift » et « Größe » quittent le dessus du jour pour la barre d'outils de chaque Kasten — écrans remesurés, la tête d'avant rendue par ce banc redonne celles d'avant.
   // M8 design3, 2e passe (clé design) : l'en-tête du jour (n° 2), la colonne de droite de la KW (n° 4) les Aufgaben repliées au bureau (audit n° 8) le lien « Datenschutz & meine Daten » retiré (n° 7, il menait à 42501) et data-tagkopf (n° 8, la barre de période sans :has) changent à dessein ; les écrans « mein … » REMESURÉS par ce banc, ceux de Team inchangés.
+  // M8 heute (HOTFIX 27.11, demande de la propriétaire, clé design) : « Wie immer » porte le statut de l'habitude (mein tag,
+  //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
+  //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an, kompakt aus": {
-    "mein tag": "6a86115342ad5b87f9a8169c28f0a4e293682217d8b3efa868a31047ceee1662",
+    "mein tag": "fbf345cdb6d9a36e6c24f97964c0b3049abb032222bdede03fafb6da556ad4b3",
     "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
     "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
-    "mein gestern": "05803cbc3b49ed00fa2ebcf9b6ae452a12a18abcd357bcd7fb42d3ca14d9d6e6",
+    "mein gestern": "c35244d43ead6e2cb63287767925a70c2748dd824f841aa23550a0942acb650d",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "ce89fb45ca79858fd8302d46c8b5cfadf32bcc57d16f2c03f42ac2270a6519d7",
-    "team cockpit": "cfeb3f24f8f7a4f7885091fa014379b473f139f2270cbeba650be5c2e6ceeb98",
+    "mein band": "8dc3ea633e11c30256316f3caa13308f4b2f294aec85a5c15d3f05fe002a6f0f",
+    "team cockpit": "0c0130cb64d3360cc6c5205d81e8daec150b09de902ac8abf80163ca23011042",
     "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
