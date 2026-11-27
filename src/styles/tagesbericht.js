@@ -3056,4 +3056,13 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
 .tb-modul[data-design] .tb-miniwoche-datum>.tb-miniwoche-status{padding:0 var(--tbd-s2);font-size:var(--fs-xs);font-weight:650;line-height:1.5;white-space:nowrap}
 .tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=frei]>.tb-miniwoche-zustand{color:var(--tbd-muted)}
 /* ====== fin M3 · train11 ====== */
+/* ====== M3 · hotfix Wochenvorrat (27.11, capture de la propriétaire : 15 fonctions sur une seule rangée, libellés coupés
+   lettre à lettre). Le Wochenvorrat ne force plus une rangée unique : une grille à cases de largeur lisible (≥ 9rem, 2 colonnes au téléphone), qui passe
+   à la ligne ; les filets verticaux de séparation laissent place à un filet fin sous chaque case. Ungedeckte Funktionen (2 cases)
+   garde sa rangée. Clé design seule. ====== */
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));column-gap:var(--tbd-s4);row-gap:0}
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel{min-width:0;padding-block:var(--tbd-s3);border-bottom:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel+.tb-kachel::before{display:none}
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-label{hyphens:manual;overflow-wrap:normal;word-break:normal}
+/* ====== fin M3 · hotfix Wochenvorrat ====== */
 `;
