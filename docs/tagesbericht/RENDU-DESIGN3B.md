@@ -9,6 +9,51 @@ traits colorés, aux aplats beige et aux boîtes dans les boîtes).
 Tout passe derrière `tagesbericht:design`. Clé AUS : rendu d'hier à l'octet (bancs d'empreintes ci-dessous). Les portes des
 autres clés (vertretung, auftrag, ablauf, zielgespraech, ziele, lernen, erinnerung…) sont inchangées.
 
+## 3e passe (27.11.2026) — la charte du Cockpit validé, sur tout le périmètre
+
+La propriétaire a validé le Cockpit de référence (m3/tb-design3c) : « tous les écrans doivent suivre cette logique »
+(charte : `bus/travail/M8/design/CHARTE-COCKPIT-VALIDEE.md`). Périmètre : Stamm, Signale, Stand, Lernen, Aufträge,
+Abläufe, Vertretung, Zielgespräche. Bestätigungen : hors périmètre (M9).
+
+**Fusion.** `m3/tb-design3` @266d2698a6 (sa tête, qui contient la couche montée 23755ec9a8) fusionnée dans design3b. Le
+repli `--tbd-*` de design3b est retiré : un seul jeu de jetons, celui de design3 (`:root .tb-modul[data-design]`,
+`--tbd-sektion` 64, `--tbd-grille-gap` 24, `--tbd-zeile` 56, `--tbd-zelle-x` 20 ; téléphone 40/16/12). Seules variables
+locales : `--tb3b-feld` et `--tb3b-titel` (= `--fs-2xl` + 1 px = 20 px, aucune taille brute). Le bloc design3b reste le
+dernier de la feuille. Hérité de design3 et corrigé à la fusion (banc schrift-einheitlich, vert sur design3b, rouge sur
+design3) : 11 tailles brutes passées sur `--fs-*` (11/13/15/22/26 à l'identique, 14 → 13, 28 → 30 — `design3-browser`
+attend désormais 30 px pour le titre Team) et `var(--tbd-font)` → `var(--jf)`.
+
+| Écran | Fait |
+|---|---|
+| Socle (tous) | Titres de section 20/600 ; champs (et DatumFeld) de 44 ; libellés 13/600 au-dessus ; 24 px entre les champs d'une rangée. |
+| Stamm + Signale | 64 px entre Stamm, Signale et Angaben (le panneau porte l'écart, plus de marge basse) ; nom de fonction en 18 px dans un champ de 44 ; une seule action or par bloc (Übergabe vorbereiten / Alle Vorschläge übernehmen / Speichern). |
+| Stand | Période en contrôle segmenté plat (piste line-weich, actif blanc à ombre douce ; plus d'or) ; cartes de groupe à 24 px ; plus de retrait de 14 px (la vue, module à clé dans le module, reprenait la marge de page). |
+| Lernen | Trois cartes par rangée sur la grille (largeur = (100 % − 2 × 24) / 3), même hauteur, orphelines centrées ; 2 au-dessous de 1024, 1 au téléphone ; « Ablehnen » sur la ligne de l'action. |
+| Vertretung | La section est LA carte (filet doux, ombre seule) ; les trois chiffres en cellules séparées par un filet (plus de carte dans la carte) ; tableaux `table-layout:fixed`, 1re colonne 18 %, 10 colonnes de jours égales, en-têtes centrés sur leurs chiffres, aucun défilement à 1440 ni 1280 ; zéros de la Last en muted (`data-null`, posé sous la clé seulement) ; formulaire Person / Von / Bis sur 3 × 4 colonnes. Téléphone : le tableau défile dans sa région (plus de coupure lettre à lettre). |
+| Aufträge | Formulaire sur 8 colonnes de 12, Frist Tag / Uhrzeit côte à côte, « Aufträge der letzten 60 Tage » sous un filet. |
+| Abläufe | 24 px entre les deux cartes ; titres 20/600. |
+| Zielgespräche | Titre 20/600, cartes à 24 px ; état vide en une ligne muted. |
+
+**Mesures Playwright** (`cap3.mjs`, démo `?demo=dispo`, Administrator ; panneau du Team = 320 → 1400 à 1440, 320 → 1240 à 1280) :
+
+| Écran | Bords G/D des rangées (1440 · 1280) | Écarts entre sections | Tableaux | scrollWidth − clientWidth |
+|---|---|---|---|---|
+| Stamm (6 onglets) | 320/1400 · 320/1240, identiques pour les 3 sections | 64, 64 | — | 0 |
+| Stand | 320/1400 · 320/1240 (avant : 334/1386) | — (cartes à 24) | — | 0 |
+| Lernen | 320/1400 · 320/1240 | — | — | 0 |
+| Vertretung | 320/1400 · 320/1240 | — | 2 × fixed ; jours 83 px (1440) / 70 px (1280), tous égaux ; centre en-tête − centre chiffre ≤ 0,5 px ; table et région 0 (avant : région +74 et +51 px à 1440) | 0 |
+| Aufträge, Abläufe | 320/1400 · 320/1240 | — | — | 0 |
+| Ziele + Zielgespräche | 320/1400 · 320/1240 | 64 | (ZieleTeam, design3c) fixed, 0 | 0 |
+
+À 390 : 0 px de débordement de page sur chaque écran.
+
+**Captures** : `docs/tagesbericht/captures-design3b/p3/<écran>__avant_<1440|1280|390>.png` (7bff61e890, avant cette passe)
+et `…__apres_…` (cette passe), souris hors de l'écran. La vue autonome « Stand » du menu n'existe plus après design3
+(banc design3-stand-menue) : seule sa capture « avant » est gardée.
+
+**Reste** : Signale garde sa ligne en flex (colonnes alignées par largeurs fixes, pas sur la grille de 12) ; HinweisAngaben
+(sous le Stamm, hors périmètre) garde son titre de 13 px ; Zielgespräche et Abläufe sans données en démo (états vides seuls).
+
 ## Par planche
 
 | Planche | État | Ce qui est fait / pourquoi |
@@ -53,7 +98,7 @@ passe 2 = HEAD. La hausse vient des écrans ajoutés (Signale, Stand en groupes,
 | `var(--tbd-…)` | 0 | 190 | 277 |
 | traits colorés à gauche | 0 | 4 | **0** (banc) |
 
-- La couche `--tbd-*` est un **repli identique** au bloc « M8 design3 » de `origin/m3/tb-design3` @3c2d297cb2 (variables
+- (2e passe ; **retiré à la 3e passe**, voir plus haut) La couche `--tbd-*` était un **repli identique** au bloc « M8 design3 » de `origin/m3/tb-design3` @3c2d297cb2 (variables
   seulement, pas la mise en page du cadre). `${C.x}` n'est pas utilisable : la feuille construite ne peut porter aucun hex
   (styles.test ②, banc non relâché) ; les --tbd-* passent donc par les jetons de la maison bâtis sur C et suivent le sombre.
 - Couleurs écrites `--tbd-or*` (le mot « gold » dans une valeur est lu comme couleur nommée, banc ②).

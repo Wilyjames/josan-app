@@ -1836,6 +1836,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel{min-width:0;padding:var(--tbd-s5);border:0;border-radius:0;background:transparent;box-shadow:none}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-right:1px solid var(--tbd-line-weich)}
+/* zéros en muted (data-null, posé sous la clé) ; la couleur reste au vrai écart (Last haute) */
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix td[data-null]{color:var(--tbd-muted);font-weight:400}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] form>*{grid-column:1/-1;min-width:0}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] form>label.tb-feld{grid-column:span 4}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] form>label.tb-feld>.jw{display:block;width:100%}
@@ -1844,6 +1846,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--tbd-s5) var(--tbd-grille-gap)}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>*{grid-column:1/span 8;min-width:0;max-width:none}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:has(>label+label){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-grille-gap)}
+/* Abläufe : 24 px entre les deux cartes (Vorlagen, Laufende), comme partout */
+.tb-modul[data-design] div.tb-stamm[data-anker="tagesbericht.ablauf"]{gap:var(--tbd-karten)}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>header~header{margin-top:var(--tbd-s5);padding-top:var(--tbd-s6);border-top:1px solid var(--tbd-line-weich)}
 @media(max-width:1023.98px){
   .tb-modul[data-design] .tb-lernen-liste>*{flex-basis:calc((100% - var(--tbd-grille-gap)) / 2)}
