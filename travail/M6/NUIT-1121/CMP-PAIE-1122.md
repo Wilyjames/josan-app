@@ -325,3 +325,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Relance de woche-ersetzen-tabellen : v3, 37 Schichten, 0 retirée.
   - cmp AVANT et APRÈS : IDENTIQUE (40 l., 847cba1b…). 0 cloche. Plan NON envoyé.
   - Retour : --wiederherstellen=2026-11-26T23-49-31-014Z. (M8)
+- 2026-11-27T01:07Z et 01:09:33Z · production · TRAIN5 de nuit (ordre de la propriétaire : tout en prod à son réveil) : m3/tb-train5 @8e72f6ad8e.
+  - Contenu : app2 + schrift2 f4e1f05809 + design3 a3ae199840 + design3b 196338c7f3 + design3c f5f2fc7f89 ; échelle --fs-* ; retrait de « Zielbezug & Hindernisse » (ordre de la propriétaire).
+  - Avant : k97p M9 OUI (réserve levée, 110e821a64). Staging posé à 23:59Z (250000) et déployé à 00:58Z, cmp IDENTIQUE. GO indépendant « sous réserve » (migration avant le client ; Bestätigen change d'aspect dans toute l'app sous la clé design).
+  - cmp AVANT 01:04Z : IDENTIQUE. Migration 20261126250000 posée à 01:06:58Z, rc=0.
+  - Deploy 01:09:33Z → 01:10:25Z, Version 4c15df64, bundle index-a-efwa97.js. Carte INCHANGÉE (1206/e0d6a4a8ac3c).
+  - cmp 1b24→8e72 et fc5a→8e72 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
+  - Retour : redeploy de fc5a00fd16, puis supabase/rollback/20261126250000_…_inverse.sql. Repli rapide : tagesbericht:design → aus. (M8)
