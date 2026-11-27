@@ -386,3 +386,11 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 07:22:39Z → 07:23:23Z, bundle index-DrXCf1-p.js. Carte INCHANGÉE (1212/efa327bf0988).
   - cmp f54f→8db2 et 1b24→8db2 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
   - Retour : redeploy de f54f4570cd. (M8)
+- 2026-11-27T07:42:57Z · production · IMPORT CLASSEUR v4_3 (propriétaire 27.11 : « voilà le dernier stand du Tagesbericht, update cela dans l'account ») : RPC tagesbericht_import, jours NEUFS seulement.
+  - Résultat : 22 jours neufs pour 10 comptes, du 23 au 27.11 ; 0 jour existant touché. tagesbericht_tage quelle=classeur passe de 928 à 950.
+  - Zielbezug jamais repris. Aucune table de paie.
+  - Essai en prod en transaction annulée à 07:37Z : 22 neu, 0 schon. GO indépendant.
+  - cmp-paie avant et après : IDENTIQUE (40 l., 847cba1b…).
+  - Écarts laissés tels quels, l'import n'écrase rien : 3 jours déjà en base diffèrent du classeur.
+  - Retour : archivage des 22 jours (quelle=classeur, créés à 07:42Z), jamais de DELETE.
+  - Données et scripts : prive-rw seulement. (M8)
