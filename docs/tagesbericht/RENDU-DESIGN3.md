@@ -219,3 +219,52 @@ Aucune page n'a de défilement horizontal : scrollWidth = clientWidth à 390, 10
 **Empreintes** :
 - clé AUS : inchangées (`design3-aus-empreintes`, `design3-feuille` : 706 règles, même empreinte) ;
 - cartes « saisie an » de `kompakt-aus-empreintes` (clé design AN) : écrans « mein … » remesurés à dessein, Team inchangé.
+
+## Charte validée (« la logique du Cockpit », 27.11) — état FINAL montré à la GF
+
+Appliquée à tout mon périmètre : le cadre Team et tout Mein. Clé AUS : rien ne bouge (`design3-feuille` : 706 règles, même empreinte ; `design3-aus-empreintes` vert).
+
+**Cadre** :
+- **Hub Team compact** : une bande de nuit avec le titre, puis UNE ligne de dix tuiles basses (icône et titre seul). La description reste lue, hors écran, et apparaît en infobulle (`title` du bouton). Hauteur : **336 → 192 px** à 1440 et à 1280 ; 184 px au téléphone, où les onglets défilent sur une ligne. Banc ① réécrit (≤ 200 px, une ligne, description lisible). Mutant M15 (cinq colonnes) tué.
+- **Barre de période Team** : un contrôle segmenté plat (piste line-weich dessinée par le débord de 4 px des segments, segment actif blanc avec une ombre douce, ≈ 330 px), puis « ‹ Nov 2026 › Heute » à droite. Au téléphone, c'est la grille de la maison (banc-390) : même piste, segment blanc, plus d'or.
+- **Mein** : « ‹ période › Heute » compact, la période en 20 px 600, des flèches de 40 px (44 au téléphone).
+
+**Mein** :
+- **Saisie** :
+  - champs de 44 px, rayon 10 ;
+  - labels 13 px **650 → 600** au-dessus ;
+  - **16 → 24 px** entre les champs ;
+  - éditeur fin (2e passe) ;
+  - **UNE action or : « Tag fertig »** — les « Speichern » de la colonne de contexte passent en contour (3 → 1 bouton or).
+- **Titres de section** : 18 → 20 px, 600 (fonctions, Wochenvorrat).
+- **Calendriers** :
+  - Heute est un filet or de 2 px en haut, sans aplat (KW, Monat, Jahr) ;
+  - week-ends à peine teintés (voile translucide) ;
+  - légende en 13 px, 24 px entre les items ;
+  - Monat est UNE grille blanche à filets fins (plus de cartes de jour dans la carte) ;
+  - Jahr n'a plus de chaleur or, ni de légende de chaleur.
+- **Colonne de contexte** : plus de carte dans la carte. Übergabe et Vertretung sont en cellules à filet ; la Vertretung passe sur fond carte, avec le titre bleu. Meine Ziele fermée tient en une ligne compacte.
+
+**Mesures** (Playwright, démo de la maison) — avant (`charte-vorher`) → après (`charte-nachher`) :
+
+| | 1440 | 1280 | 390 |
+|---|---|---|---|
+| hauteur du hub Team | 336 → **192** | 336 → **192** | 180 → 184 |
+| bande Mein | 116 | 116 | 160 |
+| bord gauche bande = contenu | 134 = 134 | 54 = 54 | 16 = 16 |
+| labels de saisie | 13/650 → **13/600** | idem | idem |
+| espace entre champs | 16 → **24** | 16 → **24** | — |
+| boutons or, vue Tag | 3 → **1** | 3 → **1** | 3 → **1** |
+| titre de section | 18 → **20** | 18 → **20** | 18 → **20** |
+| scrollWidth − clientWidth (Tag, KW, Monat, Team) | 0 | 0 | 0 |
+
+**Captures** (`docs/tagesbericht/captures-design3/`) :
+- avant : `charte-vorher-{mein-tag,mein-kw,mein-monat,mein-jahr,team-rahmen}-{1440,1280,390}.png` ;
+- après : `charte-nachher-…`, même liste.
+- Prises la souris hors de l'écran : aucun geste de souris, donc aucune infobulle ni survol.
+
+**Reste et risques** :
+- Le corps du Cockpit, sur ma branche, est l'ancienne version de design3c (boutons « Öffnen » en or, chaleur 170 / 178,5). Leur branche le corrige ; la fusion l'apporte.
+- design3c a, dans son arbre local, son propre segmenté pour `nav.tb-navi.tb-navi-team` (sélecteur avec `nav.`, donc plus spécifique). À la fusion, leurs règles priment, sans doublon de sélecteur.
+- Les sous-blocs de la Vertretung et de l'Übergabe (périmètre fonctionnel de design3b) sont aplatis par la feuille seulement, dans la colonne de Mein.
+- Les trois tests pglite qui dépendent de la date échouent aussi sur la base (voir plus haut).
