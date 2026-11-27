@@ -100,7 +100,7 @@ describe("design3 · n° 1 — la bande de nuit du module", () => {
     }
     const m = await szene("k=" + KONTEXT.join(",") + "&team=cockpit", 1440, band, "section.zentrale .zentrale-glied");
     expect(m.radius).toBe("20px");
-    expect(m.titel).toBe("28px");
+    expect(m.titel).toBe("30px");
     expect(m.unterSichtbar).toBe(false);
     for (const h of m.hoehe) expect(h).toBeGreaterThanOrEqual(44);
     expect(m.anBg).not.toBe(m.ausBg);

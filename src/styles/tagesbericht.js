@@ -1099,7 +1099,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* 2e passe (audit n° 8) : la tâche repliée au bureau, comme la planche Main — le titre, l'aperçu en gris (jamais coupé), « Aufklappen » en bouton fantôme or à droite ; une ligne de 56 px, un filet doux au-dessus. */
 .tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px var(--tbd-s4);min-height:var(--tbd-zeile);padding:var(--tbd-s2) 0;text-align:start;font-size:var(--tbd-t-md);font-weight:650;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter>.tb-thema-vorschau{grid-column:1;font-weight:400;color:var(--tbd-muted)}
-.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter>.tb-thema-auf{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--tbd-s3);border-radius:var(--tbd-r);color:var(--tbd-or-tief);font-family:var(--tbd-font);font-size:var(--tbd-t-sm);font-weight:650}
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter>.tb-thema-auf{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--tbd-s3);border-radius:var(--tbd-r);color:var(--tbd-or-tief);font-family:var(--jf);font-size:var(--tbd-t-sm);font-weight:650}
 .tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter:hover>.tb-thema-auf{background:var(--tbd-or-blass)}
 .tb-modul[data-design] .tb-status-puecke>button[aria-checked=true]{border-color:var(--tbd-or);background:var(--tbd-or-blass);color:var(--tbd-ink);font-weight:650}
 /* Barre basse collante (la seule permise) : carte claire, ombre portée vers le haut, pas de cadre lourd. */
@@ -1190,7 +1190,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] nav.tb-navi.tb-navi-team>.tb-navi-pfeil{position:relative;display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;min-width:0;min-height:0;padding:0;box-sizing:border-box;border:1px solid var(--tbd-line);border-radius:var(--tbd-r-s);background:var(--tbd-card);box-shadow:none;color:var(--tbd-ink);font-size:var(--tbd-t-lg);line-height:1}
 .tb-modul[data-design] nav.tb-navi.tb-navi-team>.tb-navi-pfeil[data-schritt="-1"]{margin-inline-start:auto}
 .tb-modul[data-design] nav.tb-navi.tb-navi-team>.tb-navi-pfeil:hover{border-color:var(--tbd-muted);background:var(--tbd-card)}
-.tb-modul[data-design] nav.tb-navi.tb-navi-team>strong{flex:0 0 auto;min-width:9rem;padding:0 var(--tbd-s3);font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.005em;text-align:center;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] nav.tb-navi.tb-navi-team>strong{flex:0 0 auto;min-width:9rem;padding:0 var(--tbd-s3);font-size:var(--fs-lg);font-weight:600;line-height:1.3;letter-spacing:-.005em;text-align:center;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
 .tb-modul[data-design] nav.tb-navi.tb-navi-team>.tb-navi-heute{display:inline-flex;align-items:center;min-height:36px;height:36px;margin-inline-start:var(--tbd-s2);padding:0 var(--tbd-s3);border:0;border-radius:var(--tbd-r-s);background:transparent;box-shadow:none;color:var(--tbd-muted);font-size:var(--tbd-t-sm);font-weight:500}
 .tb-modul[data-design] nav.tb-navi.tb-navi-team>.tb-navi-heute:hover{background:var(--tbd-line-weich);color:var(--tbd-ink)}
 /* au téléphone (banc 390 de la maison) : trois segments qui se partagent la piste, puis « ‹ période › Heute » sur la 2e ligne */
@@ -1208,7 +1208,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-cp{display:flex;flex-direction:column;gap:var(--tbd-sektion);min-width:0;container-type:inline-size;container-name:tbcp}
 .tb-modul[data-design] .tb-cp-sektion{display:flex;flex-direction:column;gap:var(--tbd-grille-gap);min-width:0}
 .tb-modul[data-design] .tb-cp-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--tbd-s1) var(--tbd-s4);min-width:0;margin:0;padding:0}
-.tb-modul[data-design] .tb-cp-titel{margin:0;font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-cp-titel{margin:0;font-size:var(--fs-2xl);font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-cp-meta{margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted);font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-cp-leer{margin:0;font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
 /* les chiffres clés : quatre, grands, alignés à gauche ; surtitre en petites capitales, unité plus petite en muted */
@@ -1218,7 +1218,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-cp button.tb-kachel.tb-cp-kachel[aria-pressed=true]{border-color:var(--tbd-or);box-shadow:inset 0 0 0 1px var(--tbd-or),var(--tb3c-schatten)}
 .tb-modul[data-design] .tb-cp .tb-cp-ueber{display:block;margin:0;font-size:var(--tbd-t-xs);font-weight:600;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-cp .tb-cp-wert{display:inline-flex;align-items:baseline;gap:6px;min-width:0;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
-.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-zahl{font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-zahl{font-size:42px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-cp .tb-cp-einheit{font-size:var(--tbd-t-md);font-weight:500;letter-spacing:0;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-cp .tb-cp-unter{display:block;font-size:var(--tbd-t-sm);font-weight:450;line-height:1.45;color:var(--tbd-muted);font-variant-numeric:tabular-nums}
 /* la fine barre de quote : NEUTRE (décision n° 10), bleu nuit sur filet doux */
@@ -1248,7 +1248,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 @container tbcp (max-width:520px){
   .tb-modul[data-design] .tb-cp .tb-kachel-reihe.tb-cp-haupt{gap:var(--tbd-s3)}
   .tb-modul[data-design] .tb-cp button.tb-kachel.tb-cp-kachel{padding:var(--tbd-s4)}
-  .tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-zahl{font-size:28px}
+  .tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-zahl{font-size:var(--fs-5xl)}
   .tb-modul[data-design] .tb-cp .tb-kachel-reihe.tb-cp-neben{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--tbd-s3)}
   .tb-modul[data-design] .tb-cp button.tb-cp-mini{padding:var(--tbd-s3) var(--tbd-s2) var(--tbd-s3) var(--tbd-s4)}
   .tb-modul[data-design] .tb-cp button.tb-cp-mini+button.tb-cp-mini::before{display:block;left:calc(var(--tbd-s3) / -2)}
@@ -1474,7 +1474,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-lz-bericht .tb-thema-kopf>h4{margin:0;font-weight:650;letter-spacing:-.008em;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-lz-bericht .tb-thema>.tb-feld{display:flex;flex-direction:column;gap:var(--tbd-label);min-width:0;margin:0;padding:0 0 0 calc(1.6em + var(--tbd-s3));border:0;background:transparent}
 .tb-modul[data-design] .tb-lz-bericht .tb-thema>.tb-feld>.tb-feld-label{font-size:var(--tbd-t-sm);font-weight:600;letter-spacing:0;line-height:1.4;text-transform:none;color:var(--tbd-muted)}
-.tb-modul[data-design] .tb-lz-bericht .tb-schreib-anzeige{max-width:72ch;font-size:16px;line-height:1.7;color:var(--tbd-body)}
+.tb-modul[data-design] .tb-lz-bericht .tb-schreib-anzeige{max-width:72ch;font-size:var(--fs-lg);line-height:1.7;color:var(--tbd-body)}
 .tb-modul[data-design] .tb-lz-bericht .tb-schreib-anzeige--leer{color:var(--tbd-muted)}
 /* la Rückmeldung (clé dialog) : un fil sous la tâche, un trait fin à gauche, sans boîte ; le bouton devient discret */
 .tb-modul[data-design] .tb-lz-bericht .tb-thema>section.tb-dialog{display:flex;flex-direction:column;gap:var(--tbd-s2);margin:var(--tbd-s1) 0 0;padding:0 0 0 calc(1.6em + var(--tbd-s3));border:0;background:transparent;box-shadow:none}
@@ -1527,7 +1527,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-ziele.tb-zt{display:flex;flex-direction:column;gap:var(--tbd-sektion);min-width:0;container-type:inline-size;container-name:tbzt}
 .tb-modul[data-design] .tb-zt-sektion{display:flex;flex-direction:column;gap:var(--tbd-grille-gap);min-width:0}
 .tb-modul[data-design] .tb-zt-skopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--tbd-s1) var(--tbd-s4);min-width:0}
-.tb-modul[data-design] .tb-zt-stitel{margin:0;font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-zt-stitel{margin:0;font-size:var(--fs-2xl);font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-zt-meta{margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-zt .tb-ziel-zweck{max-width:72ch;font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-zt-leer{margin:0;padding:var(--tbd-s5);border:1px dashed var(--tbd-line);border-radius:var(--tbd-r-l);font-size:var(--tbd-t-sm);color:var(--tbd-muted);text-align:center}
@@ -1541,7 +1541,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-zt-titel{margin:0;font-size:var(--tbd-t-lg);font-weight:650;line-height:1.3;letter-spacing:-.012em;color:var(--tbd-ink);overflow-wrap:break-word}
 .tb-modul[data-design] .tb-zt-text{margin:0;font-size:var(--tbd-t-sm);line-height:1.6;color:var(--tbd-body)}
 .tb-modul[data-design] .tb-zt-stand{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s1) var(--tbd-s3);margin-top:var(--tbd-s2);min-width:0}
-.tb-modul[data-design] .tb-zt-gross{font-size:36px;font-weight:650;line-height:1.05;letter-spacing:-.025em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-zt-gross{font-size:38px;font-weight:650;line-height:1.05;letter-spacing:-.025em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-zt-gross--leer{font-size:var(--tbd-t-md);font-weight:550;letter-spacing:0;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-zt-einheit{margin-inline-start:2px;font-size:var(--tbd-t-md);font-weight:550;letter-spacing:0;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-zt-mess{min-width:0;font-size:var(--tbd-t-sm);color:var(--tbd-body);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
@@ -1619,13 +1619,13 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-tk-name{display:flex;align-items:center;gap:var(--tbd-s3);height:52px;min-width:0;box-sizing:border-box;border-bottom:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-tk-name:last-child{border-bottom:0}
 .tb-modul[data-design] .tb-tk-name>.tb-person-name{min-width:0;font-size:var(--tbd-t-sm);font-weight:600;line-height:1.25;color:var(--tbd-ink);overflow-wrap:break-word}
-.tb-modul[data-design] .tb-tk .tb-monogramm.tb-tk-mono{flex:0 0 auto;width:30px;height:30px;background:var(--tb-farbe-fl);color:var(--tb-farbe);font-size:11px;font-weight:650}
+.tb-modul[data-design] .tb-tk .tb-monogramm.tb-tk-mono{flex:0 0 auto;width:30px;height:30px;background:var(--tb-farbe-fl);color:var(--tb-farbe);font-size:var(--fs-xs);font-weight:650}
 .tb-modul[data-design] .tb-tk-scroll{min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:0 0 0 var(--tbd-s2);scrollbar-width:thin;scrollbar-color:var(--tbd-line) transparent}
 .tb-modul[data-design] .tb-tk .tb-teamkal-zeile.tb-tk-zeile,.tb-modul[data-design] .tb-tk .tb-teamkal-zeile.tb-tk-kopf{position:relative;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(20px,1fr);gap:0;width:100%;min-width:0;padding:0;border:0;border-bottom:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-tk .tb-teamkal-zeile.tb-tk-kopf{border-bottom-color:var(--tbd-line)}
 .tb-modul[data-design] .tb-tk .tb-teamkal-zeile.tb-tk-zeile:last-child{border-bottom:0}
 .tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-tag{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;width:auto;height:52px;min-height:0;padding:0 0 var(--tbd-s2);box-sizing:border-box;border:0;border-radius:0;background:transparent;color:var(--tbd-body);font-variant-numeric:tabular-nums}
-.tb-modul[data-design] .tb-tk-wt{font-size:11px;font-weight:600;letter-spacing:.04em;line-height:1;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-tk-wt{font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;line-height:1;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-tk-nr{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:var(--tbd-t-sm);font-weight:600;line-height:1;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-tk .tb-tk-tag.tb-monat-tag--we .tb-tk-nr{color:var(--tbd-muted);font-weight:500}
 .tb-modul[data-design] .tb-tk .tb-tk-tag.tb-monat-tag--heute .tb-tk-nr{background:transparent;color:var(--tbd-ink);font-weight:700}
@@ -1667,7 +1667,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-tk-offen{color:var(--tbd-warn);font-weight:600}
 .tb-modul[data-design] .tb-tk-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
 .tb-modul[data-design] .tb-tk-mini-leer{min-height:var(--tap)}
-.tb-modul[data-design] .tb-tk-mini-wt{padding-bottom:2px;font-size:11px;font-weight:600;letter-spacing:.04em;text-align:center;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-tk-mini-wt{padding-bottom:2px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;text-align:center;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto;min-width:0;height:var(--tap);min-height:var(--tap);margin:0;padding:0;box-sizing:border-box;border:0;border-radius:var(--tbd-r-s);background:transparent;color:var(--tbd-ink);font-size:var(--tbd-t-sm);font-weight:550;font-variant-numeric:tabular-nums;cursor:pointer}
 .tb-modul[data-design] .tb-tk .tb-tk-minitag::after{content:"";display:block;width:8px;height:8px;box-sizing:border-box;border-radius:50%;background:transparent}
 .tb-modul[data-design] .tb-tk .tb-tk-minitag.tb-monat-tag--erfasst::after{background:var(--tbd-ok)}
@@ -1721,7 +1721,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
    ATTENTION (banc styles.test ②, « couleur nommée ») : le mot « gold » dans la VALEUR d'une propriété de couleur est lu
    comme la couleur nommée gold — var(--tbd-gold) y échoue. Les règles écrivent donc les alias --tbd-or, --tbd-or-tief,
    --tbd-or-blass (mêmes valeurs) ; --tbd-gold* restent définies (les noms fixés) pour les propriétés non colorées. — */
-:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-nacht-text:var(--tbd-card);--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:64px;--tbd-grille-gap:24px;--tbd-zelle-x:20px;--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:56px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--tbd-font);font-size:var(--tbd-t-md);line-height:1.6}
+:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-nacht-text:var(--tbd-card);--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:64px;--tbd-grille-gap:24px;--tbd-zelle-x:20px;--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:56px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--jf);font-size:var(--tbd-t-md);line-height:1.6}
 [data-theme=dark] .tb-modul[data-design]{--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-nacht-text:var(--tinte);--tbd-schatten:var(--sh-1)}
 @media(max-width:640px){:root .tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;--tbd-sektion:40px;--tbd-grille-gap:16px;--tbd-zelle-x:12px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
 @media(prefers-reduced-motion:reduce){:root .tb-modul[data-design]{--tbd-tr:0ms}}
@@ -1827,7 +1827,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 /* Les blocs de fonction : une carte blanche au filet doux, SANS barre colorée à gauche (2e passe), titre 18 px ; les tâches ne sont plus des
    boîtes dans la boîte : séparées par l'espace et un filet doux. */
 .tb-modul[data-design] .tb-funktion{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
-.tb-modul[data-design] .tb-funktion-kopf{gap:var(--tbd-s1) var(--tbd-s3);font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.tb-modul[data-design] .tb-funktion-kopf{gap:var(--tbd-s1) var(--tbd-s3);font-size:var(--fs-2xl);font-weight:600;line-height:1.2;letter-spacing:-.015em}
 .tb-modul[data-design] .tb-funktion-kopf>h3{margin:0;font:inherit;letter-spacing:inherit}
 .tb-modul[data-design] .tb-funktion-kopf>:not(:first-child){font-size:var(--tbd-t-sm);font-weight:500;letter-spacing:0;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-thema{gap:var(--tbd-s5);padding:0;border:0;border-radius:0;background:transparent}
@@ -1886,7 +1886,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 /* La barre de période (KW, Monat, Jahr) : ‹ › en carrés doux de 44 px, le libellé en titre de page, « Heute » discret. */
 /* charte validée : « ‹ Mois › Heute » sur une ligne, compact — flèches carrées de 40, la période en 20 px 600 entre elles */
 .tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team){justify-content:flex-start;gap:var(--tbd-s2);padding:0}
-.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>strong{flex:0 1 auto;min-width:9rem;padding:0 var(--tbd-s2);text-align:center;font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--tbd-ink)}
+.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>strong{flex:0 1 auto;min-width:9rem;padding:0 var(--tbd-s2);text-align:center;font-size:var(--fs-2xl);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--tbd-ink)}
 .tb-modul[data-design] .tb-navi-pfeil{width:var(--tap);height:var(--tap);border:1px solid var(--tbd-line);border-radius:10px;background:var(--tbd-card);color:var(--tbd-ink);transition:border-color var(--tbd-tr),background-color var(--tbd-tr)}
 .tb-modul[data-design] .tb-navi-pfeil:hover{border-color:var(--tbd-muted);background:var(--tbd-card)}
 .tb-modul[data-design] .tb-navi-pfeil>span{font-size:var(--tbd-t-xl);line-height:1}
@@ -1925,7 +1925,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 @media(max-width:900px){.tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}}
 /* Wochenvorrat sous la KW : une carte, des groupes séparés par l'espace et un filet, pas de boîtes dans la boîte. */
 .tb-modul[data-design] .tb-vorrat{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-inline-start-width:1px;border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
-.tb-modul[data-design] .tb-vorrat-kopf>h3{font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.tb-modul[data-design] .tb-vorrat-kopf>h3{font-size:var(--fs-2xl);font-weight:600;line-height:1.2;letter-spacing:-.015em}
 .tb-modul[data-design] .tb-vorrat-unter{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-vorrat-funktion{gap:var(--tbd-s4);padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-vorrat-funktion>h4{font-size:var(--tbd-t-md);font-weight:650;letter-spacing:-.01em}
@@ -1984,7 +1984,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-kw-seite>.tb-knopf{border-color:transparent;border-radius:var(--tbd-r);background:transparent;box-shadow:none}
 .tb-modul[data-design] .tb-kw-seite>.tb-knopf:hover{background:var(--tbd-or-blass)}
 .tb-modul[data-design] .tb-kw-seite>.tb-knopf>:first-child{font-size:var(--tbd-t-xs);color:var(--tbd-or-tief)}
-.tb-modul[data-design] .tb-kw-seite :is(.tb-kw-fortschritt,.tb-kw-stunden){font-size:11px;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-kw-seite :is(.tb-kw-fortschritt,.tb-kw-stunden){font-size:var(--fs-xs);color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-legende{gap:var(--tbd-s2) var(--tbd-s5);font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
 /* Jahr : douze cartes de mois aérées ; le mois en surtitre, les heures en grand, la quote en dessous ; plus de « chaleur »
    (charte validée : l'or n'est que l'action principale et le filet de Heute) — la quote se lit en chiffres. */
@@ -2037,15 +2037,15 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::before,:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::after{content:none;display:none}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:1 1 320px;height:auto;min-width:0;margin:0;padding:0;border:0;gap:16px}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-text{display:flex;flex-direction:column;gap:4px;min-width:0}
-:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ueber{display:block;margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--tb3-or)}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ueber{display:block;margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--tb3-or)}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ueber::before{content:none;display:none}
-:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{margin:0;font-size:26px;font-weight:650;letter-spacing:-.01em;line-height:1.15;color:var(--rf-creme);white-space:normal;overflow-wrap:break-word}
-:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-satz{display:block;margin:0;font-size:14px;line-height:1.45;color:var(--rf-nacht-text);overflow-wrap:break-word}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{margin:0;font-size:var(--fs-4xl);font-weight:650;letter-spacing:-.01em;line-height:1.15;color:var(--rf-creme);white-space:normal;overflow-wrap:break-word}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-satz{display:block;margin:0;font-size:var(--fs-md);line-height:1.45;color:var(--rf-nacht-text);overflow-wrap:break-word}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;min-width:0;margin:0 0 0 auto;padding:0;overflow:visible}
-:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:44px;height:auto;padding:0 18px;border:1px solid color-mix(in srgb,var(--rf-creme) 22%,var(--rf-nacht));border-radius:999px;background:transparent;color:var(--rf-creme);font-size:14px;font-weight:600;white-space:nowrap}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:44px;height:auto;padding:0 18px;border:1px solid color-mix(in srgb,var(--rf-creme) 22%,var(--rf-nacht));border-radius:999px;background:transparent;color:var(--rf-creme);font-size:var(--fs-md);font-weight:600;white-space:nowrap}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{display:inline-flex;flex:none;width:auto;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic svg{width:16px;height:16px}
-:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:14px;font-weight:inherit;color:inherit}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:var(--fs-md);font-weight:inherit;color:inherit}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied:hover{border-color:var(--rf-creme);background:var(--rf-nacht-hoch);color:var(--rf-weiss)}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied:focus-visible{outline:2px solid var(--rf-creme);outline-offset:2px}
 :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an{border-color:var(--tb3-or);background:var(--tb3-or);color:var(--rf-nacht);font-weight:700}
@@ -2056,13 +2056,13 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:none;align-items:center}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;box-sizing:border-box;border-radius:12px;background:var(--rf-nacht-hoch);color:var(--tb3-or)}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic svg{width:22px;height:22px}
-:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:28px;font-weight:700}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:var(--fs-5xl);font-weight:700}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 6px;border-radius:12px;border-color:var(--rf-nacht-linie);background:color-mix(in srgb,var(--rf-nacht-hoch) 70%,var(--rf-nacht));white-space:normal;text-align:left}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{padding-top:0;color:var(--tb3-or)}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an .zentrale-glied-ic{color:var(--rf-nacht)}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-text{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:100%}
-:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:14px;font-weight:650;line-height:1.25;white-space:normal;text-align:center}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:var(--fs-md);font-weight:650;line-height:1.25;white-space:normal;text-align:center}
 /* charte validée (27.11) : le hub compact — une ligne de tuiles basses, le titre seul ; la description reste lue (texte
    hors écran) et en infobulle (title du bouton) */
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-u{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
@@ -2076,14 +2076,14 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 @media(max-width:640px){
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-direction:column;align-items:stretch;gap:12px;padding:18px 16px;border-radius:16px;margin-inline:6px}
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:none}
-  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:22px}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:var(--fs-3xl)}
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex-wrap:nowrap;justify-content:flex-start;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic{display:none}
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{padding:0 14px}
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{display:none}
   :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex-wrap:nowrap;overflow-x:auto}
   :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{padding:18px 16px}
-  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:22px}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:var(--fs-3xl)}
   :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{flex:0 0 auto;align-items:center;padding:0 14px;border-radius:999px;white-space:nowrap}
   :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-u{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 }
