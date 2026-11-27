@@ -236,7 +236,9 @@ describe("③ « Gelesen und übernommen »", () => {
   });
   it("NON-FUITE : le remplaçant ne reçoit ni la fenêtre, ni la titulaire, ni un statut", async () => {
     const t = JSON.stringify(await quittungen("carl"));
-    expect(t).not.toMatch(new RegExp(`${K.bea.sub}|${FENSTER}|2026-11-23|2026-11-27|selbst|urlaub|krank`));
+    // correctif de banc (bus yjr3, 27.11) : les dates de la FENÊTRE sont des jours nus ; un horodatage du serveur (now(),
+    // « …T… ») peut porter le même jour selon l'horloge réelle — il n'est pas la fenêtre.
+    expect(t).not.toMatch(new RegExp(`${K.bea.sub}|${FENSTER}|2026-11-23(?!T)|2026-11-27(?!T)|selbst|urlaub|krank`));
   });
   it("une note changée après lecture se relit : « gelesen am » revient à null, un nouvel accusé pour la version 2", async () => {
     await notizSchreiben("bea", { id: NOTIZ, text: "Belege liegen im Fach. Bank anrufen." }, 1);
@@ -339,7 +341,7 @@ describe("⑤ Auskunft (Art. 15)", () => {
     expect(Object.keys(c.uebergabe_quittungen[0]).sort()).toEqual(["funktion", "funktion_id", "notiz_version", "quittiert_am", "uebergabe_id"]);
     expect(c.rueckgaben.map((x) => [x.text, x.archiviert])).toEqual([["Alles erledigt. Bank hat angerufen.", true], [null, true], ["Dritte Notiz", false]]);
     expect(Object.keys(c.rueckgaben[0]).sort()).toEqual(["archiviert", "erstellt_am", "funktion", "funktion_id", "geaendert_am", "id", "korrekturen", "text", "version"]);
-    expect(JSON.stringify(c.rueckgaben) + JSON.stringify(c.uebergabe_quittungen)).not.toMatch(new RegExp(`${K.bea.sub}|${FENSTER}|2026-11-27`));
+    expect(JSON.stringify(c.rueckgaben) + JSON.stringify(c.uebergabe_quittungen)).not.toMatch(new RegExp(`${K.bea.sub}|${FENSTER}|2026-11-27(?!T)`));   // jour nu seul (correctif de banc yjr3)
     const rest = { ...c };
     delete rest.uebergabe_quittungen;
     delete rest.rueckgaben;

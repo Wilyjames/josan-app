@@ -410,6 +410,9 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
       { typ: "kraftstoff_offen", funktion_id: "tank", thema_id: null, standard: false }]);
     expect(JSON.stringify(r)).not.toContain("abwesenheit_offen");
     await stammSchreiben("gf", [{ art: "funktion", id: "tank", name: "Tank", position: 1, archiviert: true }]);
+    // correctif de banc (bus yjr3, 27.11) : le serveur date l'archivage par now() (horloge réelle), le banc vit le HEUTE
+    // figé (tb.heute) — l'archivage est remis au jour du banc, sinon le cas « archivée aujourd'hui » change à minuit Berlin.
+    await q("update public.tagesbericht_funktionen set archiviert_am = $1::timestamptz where id = 'tank'", [`${HEUTE}T10:00:00+01:00`]);
     // D1 : une fonction archivée reste en vigueur jusqu'au jour (Berlin) de son archivage inclus — après, plus rien ;
     // ses signaux ne sortent plus (fonction archivée)
     const arch = await vorratLesen("bea");
