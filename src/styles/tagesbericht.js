@@ -2591,4 +2591,22 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-zt .tb-ziel-tafel-bereich{--tb3r-sek:var(--tbd-warn);--tb3r-sek-fl:var(--tbd-warn-fl);--tb3r-sek-zeichen:"!"}
 .tb-modul[data-design] .tb-zg{--tb3r-sek:var(--tbd-ok);--tb3r-sek-fl:var(--tbd-ok-fl);--tb3r-sek-zeichen:"◎"}
 /* ====== fin M3 · révision 2, tout le module ====== */
+/* ====== M3 · révision 2 · aucun orphelin en tête d'onglet (captures de la propriétaire, ~1500 px : « c'est quoi ces vides ? »). ====== */
+/* E1 · Lesen : UNE barre d'outils compacte sur la grille du contenu — « Nur lesen » à gauche, Schrift et Größe à droite —
+   puis 16 px jusqu'à la liste et au rapport (avant : la pastille seule, ~70 px de vide, les deux menus seuls, ~50 px de vide). */
+.tb-modul[data-design]>[role=tabpanel][data-panel=lesen]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--tbd-s4);row-gap:var(--tbd-s4)}
+.tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>*{grid-column:1/-1;min-width:0}
+.tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>.tb-nur-lesen-zeile{grid-column:1;grid-row:1;justify-self:start;margin:0}
+.tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>.tb-schriftwahl{grid-column:2;grid-row:1;justify-self:end;margin:0}
+@media(max-width:640px){.tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>.tb-schriftwahl{grid-column:1/-1;grid-row:auto;justify-self:stretch}}
+/* E2 · les onglets Jahr · Monat · KW · Tag du rapport lu : le même contrôle segmenté plat que la barre de période */
+.tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]{display:inline-flex;align-self:flex-start;flex-wrap:nowrap;gap:0;max-width:100%;margin:0;padding:var(--tbd-s1);box-sizing:border-box;border:0;border-radius:var(--tbd-r);background:var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:calc(var(--tap) * 2);min-height:calc(var(--tap) - var(--tbd-s2));margin:0;padding:0 var(--tbd-s3);border:0;border-radius:var(--tbd-r-s);background:transparent;box-shadow:none;color:var(--tbd-muted);font-size:var(--tbd-t-sm);font-weight:500}
+.tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter:hover{color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter[aria-selected=true]{border:0;background:var(--tbd-card);color:var(--tbd-ink);font-weight:600;box-shadow:0 1px 2px color-mix(in oklab,var(--tbd-ink) 14%,transparent),0 0 0 1px color-mix(in oklab,var(--tbd-ink) 5%,transparent)}
+@media(max-width:1024px){.tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter{min-height:var(--tap)}}
+/* E3 · Cockpit : après « Nur lesen » (posé sur la ligne de la barre, C2), 24 px au plus jusqu'aux Offene Punkte */
+@media(min-width:641px){.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-nur-lesen-zeile+*{margin-top:calc(var(--tbd-s4) - var(--tbd-sektion))}}
+@media(max-width:640px){.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-nur-lesen-zeile+*{margin-top:calc(var(--tbd-s3) - var(--tbd-sektion))}}
+/* ====== fin M3 · aucun orphelin en tête d'onglet ====== */
 `;
