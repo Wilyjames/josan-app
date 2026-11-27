@@ -418,3 +418,5 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - diktat_online reste éteinte (essai sur un vrai appareil + Art. 13 à valider par la propriétaire). (M8)
 - 27.11 · Clé tagesbericht:diktat_online = an (accord de la propriétaire, ordre « tout allumer ») : staging 10:32Z, prod ~10:35Z ; carte 1214 = cible (b193f0d579c5) ; cmp-paie IDENTIQUE ; +5 : 0 erreur, 0 cloche.
   - Restent AUS par ordre permanent : tagesbericht:datenschutz, tagesbericht:aufbewahrung_loeschen. (M8)
+- 27.11 · TRAIN14 @6df70ab5b4 (diktat : accord donné par l'équipe, plus de dialogue ni de barres quand diktat_online est allumée) · staging 10:53Z, GO indépendant : GO, prod 11:01Z→~11:04Z
+  - carte INCHANGÉE (1214, b193f0d579c5) ; cmp-paie IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 erreur. (M8)
