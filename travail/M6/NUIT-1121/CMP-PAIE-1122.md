@@ -406,3 +406,6 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - 27.11 · DONNÉES 09:12Z · noms des 2 comptes neufs posés dans profiles.name (à la demande de la propriétaire)
   - UPDATE ciblé par id, where name is null ; essai rollback d'abord (rôle inchangé, aucun lien Mitarbeiter, seuls rolle_folgt + audit déclenchés).
   - Retour : remettre name à null. Aucune donnée paie. (M8)
+- 27.11 · STAMM 09:19Z · Geschäftsführung hors Tagesbericht (ordre de la propriétaire) : 2 Zuordnungen « vertretung » (buchhaltung, einsatzleitung, ab 26.11) archivées
+  - via tagesbericht_stamm_schreiben archiviert:true, essai rollback d'abord ; Stand ne la liste plus (1 → 0). Jamais de DELETE.
+  - Règle durable (rolle geschaeftsfuehrung exclue des rédacteurs attendus) : migration en préparation, train13. Aucune donnée paie. (M8)
