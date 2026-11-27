@@ -17,6 +17,7 @@
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import {
   useUebergabe, uebergabePruefen, uebergabeText, zeichen, tageText, fensterText,
@@ -99,6 +100,7 @@ function RueckgabeEintrag({ eintrag, schreiben, laeuft }) {
           <textarea id={feldId} className="tb-feld-text" rows={4} maxLength={UEBERGABE_MAX} value={wert}
             placeholder={tt("Was ist erledigt? Was ist noch offen?")} aria-describedby={zaehlerId}
             data-anker="tagesbericht.rueckgabe.text" onChange={(e) => setEntwurf(String((e && e.target && e.target.value) || ""))} />
+          <DiktatFuer feldId={feldId} feldLabel={tt("Rückgabe-Notiz")} />
           <span className="tb-uebergabe-zaehler" id={zaehlerId} aria-live="polite">{zeichen(wert)} / {UEBERGABE_MAX}</span>
           <div className="tb-uebergabe-aktion">
             <button type="button" className="tb-knopf tb-knopf-prim" data-anker="tagesbericht.rueckgabe.speichern"
@@ -184,6 +186,7 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft, gelesenNach }) {
           <textarea id={feldId} className="tb-feld-text" rows={4} maxLength={UEBERGABE_MAX} value={wert}
             placeholder={tt("Was ist offen? Wo liegt was? Was ist bis wann zu tun?")} aria-describedby={zaehlerId}
             data-anker="tagesbericht.uebergabe.text" onChange={(e) => setEntwurf(String((e && e.target && e.target.value) || ""))} />
+          <DiktatFuer feldId={feldId} feldLabel={tt("Übergabe-Notiz")} />
           <span className="tb-uebergabe-zaehler" id={zaehlerId} aria-live="polite">{zeichen(wert)} / {UEBERGABE_MAX}</span>
           <div className="tb-uebergabe-aktion">
             <button type="button" className="tb-knopf tb-knopf-prim" data-anker="tagesbericht.uebergabe.speichern"

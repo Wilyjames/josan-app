@@ -183,6 +183,15 @@ export function tagesberichtDiktatAn() {
   try { return tagesberichtAn() && schalterAn(DIKTAT_SCHALTER) === true; } catch { return false; }
 }
 
+/** F4b : la dictée EN LIGNE du navigateur, en repli quand la reconnaissance locale n'est pas prête (décision de la GF du
+ *  27.11.2026 ; fiche docs/schalter/tagesbericht-diktat-online.md). Clé CLIENT seule, éteinte par défaut. */
+export const DIKTAT_ONLINE_SCHALTER = "tagesbericht:diktat_online";
+
+/** F4b : il faut les TROIS clés (`tagesbericht:modul`, `tagesbericht:diktat`, `tagesbericht:diktat_online`). */
+export function tagesberichtDiktatOnlineAn() {
+  try { return tagesberichtDiktatAn() && schalterAn(DIKTAT_ONLINE_SCHALTER) === true; } catch { return false; }
+}
+
 /** D4 : la clé propre de l'Übergabe (fiche docs/schalter/tagesbericht-uebergabe.md, migration 20261125320000). */
 export const UEBERGABE_SCHALTER = "tagesbericht:uebergabe";
 

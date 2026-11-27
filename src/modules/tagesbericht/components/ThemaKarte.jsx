@@ -39,6 +39,7 @@
 //  lecture : la leitung ne voit pas la marque). Absent : le rendu d'hier.
 //  F4 (clé tagesbericht:diktat, passée par TagEditor) : `feldZusatz(feldKey, wert)` facultatif, en écriture
 //  seulement, pose ce qu'il rend juste sous le champ (le micro de la dictée sur l'appareil). Absent : le rendu d'hier.
+//  F4b (clé tagesbericht:diktat_online) : `feldZusatz` reçoit en 3e argument l'id du champ (le texte dicté va au curseur).
 //  Kompakt (clé tagesbericht:kompakt, passée par TagEditor) : `felder` (liste de clés de FELDER) facultatif — seuls ces
 //  champs sont montrés, dans l'ordre de FELDER (« erledigt », et un Geplant / Zielbezug déjà écrit). Absent : les trois.
 //  D5 (clé tagesbericht:fristen, passée par TagEditor) : `frist` (un nœud : « Frist: Mo 10.12. » et « Erledigt »), posé
@@ -212,7 +213,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
               onChange={(text) => { if (typeof onAendern === "function") onAendern(f.key, text); }}
               {...(design && feldNr === 0 ? { werkzeugEnde: <SchriftWahl kompakt /> } : {})}
             />
-            {typeof feldZusatz === "function" ? feldZusatz(f.key, wert) : null}
+            {typeof feldZusatz === "function" ? feldZusatz(f.key, wert, feldId) : null}
             {meldung ? <span id={fehlerId} className="tb-fehler" role="alert">{meldung}</span> : null}
             {rest && rest[f.key] != null ? (
               <EingabeRest ziel={themaId + ":" + f.key} wert={rest[f.key]} formatiert

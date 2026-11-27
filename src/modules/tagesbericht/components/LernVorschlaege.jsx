@@ -12,6 +12,7 @@
 /* eslint-disable react-refresh/only-export-components -- les textes et le geste `entscheiden` sont exportés pour le banc lernen-vorschlaege */
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer, diktatOnlineSichtbar } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { heuteIso } from "../../../lib/dates.js";
 import { useLernen, useStamm } from "../hooks.js";
 import { tagesberichtDesignAn } from "../schalter.js";
@@ -52,6 +53,7 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
   // TB-3 (décision TB.2 n° 3) : au doigt, un `title` ne se voit pas — le motif d'un bouton fermé s'écrit aussi en
   // ligne visible sous les boutons (même texte), et le bouton fermé la nomme (aria-describedby), comme JosanAbendKarte.
   const grundId = "tb-lernen-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "") + "-grund";
+  const diktatHier = diktatOnlineSichtbar();   // F4b : l'id du champ n'est posé que sous la clé (éteinte : mêmes octets)
   const titelMotiv = !laeuft && !titelOk ? tt("Bitte einen Titel angeben: 1 bis 120 Zeichen") : undefined;
   const grundMotiv = !laeuft && !grundGut ? tt("Bitte einen Grund angeben: 3 bis 300 Zeichen") : undefined;
   return (
@@ -86,8 +88,10 @@ function Vorschlag({ v, darf, offen, setOffen, onSenden, laeuft, meldung }) {
           <label className="tb-feld">
             <span className="tb-feld-label">{tt("Grund (Pflicht)")}</span>
             <textarea className="tb-feld-text" name="lernen.grund" rows={3} maxLength={GRUND_MAX} required aria-required="true"
+              {...(diktatHier ? { id: grundId + "-text" } : {})}
               value={offen.grund} onChange={(e) => setOffen({ ...offen, grund: e.target.value })} />
           </label>
+          {diktatHier ? <DiktatFuer feldId={grundId + "-text"} feldLabel={tt("Grund")} /> : null}
           <div className="tb-lernen-aktion">
             <button type="button" className="tb-knopf tb-knopf-prim" data-geste="ablehnen-ok" disabled={laeuft || !grundGut} title={grundMotiv}
               aria-describedby={grundMotiv ? grundId : undefined} onClick={() => onSenden("ablehnen", v)}>{tt("Ablehnen")}</button>

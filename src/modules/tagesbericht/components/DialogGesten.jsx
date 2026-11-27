@@ -12,6 +12,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { DIALOG_NOTIZ_MAX, WEITERGABE_STATUS } from "../konstanten.js";
 import { weitergabeZustand } from "../logic.js";
@@ -56,6 +57,7 @@ export function BrauchtGf({ datum, thema = null, punkt = null, aktion, idPraefix
     <div className="tb-dialog-form" data-anker="tagesbericht.dialog.gf">
       <label className="tb-feld-label" htmlFor={id}>{tt("Worum geht's? (freiwillig)")}</label>
       <textarea id={id} className="tb-feld-text" value={text} maxLength={DIALOG_NOTIZ_MAX} onChange={(e) => setText(e.target.value)} />
+      <DiktatFuer feldId={id} feldLabel={tt("Worum geht's? (freiwillig)")} />
       <label className="tb-dialog-check">
         <input type="checkbox" checked={dringend} onChange={(e) => setDringend(e.target.checked)} />
         <span>{tt("Dringend")}</span>
@@ -113,6 +115,7 @@ export function Weitergeben({ datum, thema, kollegen = [], gegeben = [], heute, 
           </JosanWahl>
           <label className="tb-feld-label" htmlFor={wahlId + "-notiz"}>{tt("Notiz (freiwillig)")}</label>
           <textarea id={wahlId + "-notiz"} className="tb-feld-text" value={notiz} maxLength={DIALOG_NOTIZ_MAX} onChange={(e) => setNotiz(e.target.value)} />
+          <DiktatFuer feldId={wahlId + "-notiz"} feldLabel={tt("Notiz (freiwillig)")} />
           <p className="tb-hinweis">{tt("Die Person sieht nur die Aufgabe, den Tag und deine Notiz — nie deinen Bericht.")}</p>
           <div className="tb-dialog-aktionen">
             <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !an}

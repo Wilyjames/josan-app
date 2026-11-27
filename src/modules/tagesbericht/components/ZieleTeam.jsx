@@ -14,6 +14,7 @@
 import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { heuteIso } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import {
@@ -77,6 +78,7 @@ function Gesten({ ziel, heute, schreiben, messpunkt }) {
           <div className="tb-feld">
             <label className="tb-feld-label" htmlFor={basis + "-w"}>{tt("Warum — woran lag es? (bei „teilweise“ oder „nicht erreicht“)")}</label>
             <textarea id={basis + "-w"} className="tb-ziel-eingabe" rows={3} maxLength={2000} value={warum} onChange={(e) => setWarum(e.target.value)} />
+            <DiktatFuer feldId={basis + "-w"} feldLabel={tt("Warum")} />
           </div>
           <button type="button" className="tb-knopf tb-knopf-prim"
             onClick={() => los([{ art: "abschluss", ziel_id: ziel.id, ergebnis, warum, version: ziel.version }])}>{tt("Ergebnis festhalten")}</button>
@@ -118,6 +120,7 @@ function FunktionszielForm({ funktionen, q, schreiben }) {
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-b"}>{tt("Beschreibung")}</label>
         <textarea id={basis + "-b"} className="tb-ziel-eingabe" rows={2} maxLength={2000} value={f.beschreibung} onChange={setz("beschreibung")} />
+        <DiktatFuer feldId={basis + "-b"} feldLabel={tt("Beschreibung")} />
       </div>
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-m"}>{tt("Messart")}</label>
@@ -151,6 +154,7 @@ function FunktionszielForm({ funktionen, q, schreiben }) {
         <div className="tb-feld">
           <label className="tb-feld-label" htmlFor={basis + "-ms"}>{tt("Meilensteine (einer je Zeile, höchstens 12)")}</label>
           <textarea id={basis + "-ms"} className="tb-ziel-eingabe" rows={3} value={f.schritte} onChange={setz("schritte")} />
+          <DiktatFuer feldId={basis + "-ms"} feldLabel={tt("Meilensteine")} />
         </div>
       ) : null}
       <button type="button" className="tb-knopf tb-knopf-prim" onClick={anlegen}>{tt("Ziel anlegen")}</button>
@@ -190,6 +194,7 @@ function EntwicklungszielForm({ personen, heute, schreiben }) {
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-b"}>{tt("Beschreibung")}</label>
         <textarea id={basis + "-b"} className="tb-ziel-eingabe" rows={2} maxLength={2000} value={f.beschreibung} onChange={setz("beschreibung")} />
+        <DiktatFuer feldId={basis + "-b"} feldLabel={tt("Beschreibung")} />
       </div>
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-m"}>{tt("Messart")}</label>
@@ -205,6 +210,7 @@ function EntwicklungszielForm({ personen, heute, schreiben }) {
         <div className="tb-feld">
           <label className="tb-feld-label" htmlFor={basis + "-ms"}>{tt("Meilensteine (einer je Zeile, höchstens 12)")}</label>
           <textarea id={basis + "-ms"} className="tb-ziel-eingabe" rows={3} value={f.schritte} onChange={setz("schritte")} />
+          <DiktatFuer feldId={basis + "-ms"} feldLabel={tt("Meilensteine")} />
         </div>
       ) : null}
       <button type="button" className="tb-knopf tb-knopf-prim" onClick={anlegen}>{tt("Festhalten")}</button>

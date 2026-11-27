@@ -71,6 +71,7 @@ export const ERLAUBTE_PREFIXE = [
   "diag:",       // journal d'erreurs de l'écran Diagnose
   "v2:",         // drapeaux et brouillons du palier v2
   "tagesbericht:entwurf:", // 25.11.2026 · Tagesbericht (relevé A10e, posé par A-ersatz) : brouillons locaux du TagEditor, « tagesbericht:entwurf:<profil>:<datum> » (modules/tagesbericht/entwurfAblage.js ENTWURF_PRAEFIX), 14 jours au plus, CET appareil — la clé s'ajoute à la liste, jamais l'inverse
+  "tagesbericht:diktat_online", // 27.11.2026 · Tagesbericht F4b (clé tagesbericht:diktat_online, décision GF) : l'ACCORD au diktat EN LIGNE du navigateur (« ja », modules/tagesbericht/diktatOnline.js), CET appareil, retirable — aucun son, aucun texte ; la clé s'ajoute à la liste, jamais l'inverse
   "tagesbericht:diktat", // 25.11.2026 · Tagesbericht F4 (clé tagesbericht:diktat) : l'ACCORD de la personne à la dictée SUR L'APPAREIL (« ja », modules/tagesbericht/diktat.js DIKTAT_ZUSTIMMUNG_KEY), CET appareil, retirable — aucun son, aucun texte ; la clé s'ajoute à la liste, jamais l'inverse
   "sb-",         // session Supabase — écrite par la librairie, pas par nous
   LOGIN_SPRACHE_KEY,      // langue choisie sur l'écran de connexion

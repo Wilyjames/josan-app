@@ -85,6 +85,9 @@
 //  F4 (clé tagesbericht:diktat) : en écriture, un micro sous chaque champ SEULEMENT si la reconnaissance tourne sur
 //  l'appareil (diktat.lokalBereit, toujours en de-DE) ; le texte dicté final s'ajoute au champ comme une frappe ; un SEUL
 //  « Zustimmung zurückziehen » pour tout l'écran (DiktatZustimmungLeiste). Clés AUS : le rendu d'hier.
+//  F4b (clé tagesbericht:diktat_online, décision GF 27.11.2026) : sous la clé, le micro se montre dès que le navigateur a une
+//  classe de reconnaissance (lecture, aucune sonde) ; au clic, le chemin local reste préféré, sinon la reconnaissance en
+//  ligne du navigateur avec son accord distinct (DiktatOnlineZustimmungLeiste pour le retirer) ; le texte va au curseur.
 //  KOMPAKT (clé tagesbericht:kompakt, 26.11.2026 — demande de la propriétaire) : `kompakt = tagesberichtKompaktAn()`, en
 //  écriture seulement, jamais pour une absence à l'avance. AN :
 //   · chaque Aufgabe n'a plus que « Erledigt » ; un Geplant ou un Zielbezug DÉJÀ écrit (serveur, brouillon ou saisie
@@ -123,7 +126,8 @@ import { tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
 import { istAbend, msBisAbend, vorschlagAnhaengen, JOSAN_FELDER } from "../josan.js";
 import { lokalBereitEinmal } from "../diktat.js";
 import JosanAbendKarte from "./JosanAbendKarte.jsx";
-import DiktatKnopf, { DiktatZustimmungLeiste } from "./DiktatKnopf.jsx";
+import DiktatKnopf, { DiktatZustimmungLeiste, DiktatOnlineZustimmungLeiste, diktatOnlineSichtbar } from "./DiktatKnopf.jsx";
+import { textEinsetzen } from "../diktatOnline.js";
 import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant übernehmen » (clé tagesbericht:vorrat)
 // E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
 import { tagesberichtZieleAn } from "../schalter.js";
@@ -830,16 +834,18 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (neu !== alt) textAendern(themaId, feld, neu);
   };
   /** F4 : un texte dicté (final) s'ajoute à la fin du champ, comme une frappe de la personne. */
-  const diktatNehmen = (themaId, feld, text) => {
+  const diktatNehmen = (themaId, feld, text, stelle) => {
     const alt = String(((box.current.entwurf.eintraege || {})[themaId] || {})[feld] || "");
     const t = String(text || "").trim();
     if (!t) return;
+    if (Array.isArray(stelle)) { textAendern(themaId, feld, textEinsetzen(alt, t, stelle)); return; }   // F4b : au curseur
     textAendern(themaId, feld, alt.trim() ? alt.replace(/\s+$/, "") + " " + t : t);
   };
 
   /** Kompakt : un texte dicté s'ajoute au Geplant du jour, comme une frappe. */
-  const tagDiktatNehmen = (text) => {
+  const tagDiktatNehmen = (text, stelle) => {
     const neu = String(text || "").trim();
+    if (neu && Array.isArray(stelle)) { tagGeplantSetzen((alt) => textEinsetzen(alt, neu, stelle)); return; }   // F4b : au curseur
     if (neu) tagGeplantSetzen((alt) => (alt.trim() ? alt.replace(/\s+$/, "") + " " + neu : neu));
   };
 
@@ -932,7 +938,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
   const statusFehler = fehler && fehler.ziel === "status" ? fehler.text : "";
   const josanAn = josanSoll && !STATUS_OHNE_BERICHT.includes(entwurf.status) && istAbend(new Date());
-  const diktatBereit = diktatSchalter && diktatLokal === true;
+  const diktatOnline = diktatSchalter && diktatOnlineSichtbar();
+  const diktatBereit = diktatSchalter && (diktatLokal === true || diktatOnline);
   const restFuer = (themaId) => {
     if (!rest) return null;
     const r = {};
@@ -1216,8 +1223,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                   rest={nurLesen ? null : restFuer(t.id)} onRest={(feld, n) => restNehmen(t.id + ":" + feld, n)}
                   onAendern={(feld, wert) => (vorschlagAn ? tippen(t.id, feld, wert) : textAendern(t.id, feld, wert))}
                   {...(vorschlagAn ? { herkunft: { erledigt: markeVon(t.id, "erledigt"), geplant: markeVon(t.id, "geplant"), zielbezug: markeVon(t.id, "zielbezug") } } : {})}
-                  {...(diktatBereit ? { feldZusatz: (feld) => <DiktatKnopf feldLabel={tt((FELDER.find((x) => x.key === feld) || {}).label || "")}
-                    onText={(text) => diktatNehmen(t.id, feld, text)} /> } : {})}
+                  {...(diktatBereit ? { feldZusatz: (feld, _wert, feldId) => <DiktatKnopf feldLabel={tt((FELDER.find((x) => x.key === feld) || {}).label || "")}
+                    {...(diktatOnline ? { online: true, feldId } : {})}
+                    onText={(text, stelle) => diktatNehmen(t.id, feld, text, stelle)} /> } : {})}
                   {...(schwaerzenAn ? { onSchwaerzen: (feld) => schwaerzenFragen(t.id, feld), geschwaerzt: geschwaerztFuer(t.id) } : {})}
                   {...(schnell || designKonflikt ? { zweiSpalten: true } : {})}
                   {...(schnell || diktatSchalter ? { onFokus: (dedans) => { if (dedans) diktatSondieren(); if (schnell) fokusSetzen(t.id, dedans); } } : {})}
@@ -1256,7 +1264,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
                 aria-invalid={tagGeplantFehler ? "true" : undefined}
                 aria-describedby={[tagGeplantId + "-hinweis", tagGeplantId + "-zaehler", tagGeplantFehler ? tagGeplantId + "-fehler" : ""].filter(Boolean).join(" ")}
                 onChange={(text) => aendern((alt) => ({ ...alt, geplant: text }), "geplant")} />
-              {diktatBereit ? <DiktatKnopf feldLabel={tt(TAG_GEPLANT.label)} onText={tagDiktatNehmen} /> : null}
+              {diktatBereit ? <DiktatKnopf feldLabel={tt(TAG_GEPLANT.label)} onText={tagDiktatNehmen} {...(diktatOnline ? { online: true, feldId: tagGeplantId } : {})} /> : null}
               {tagGeplantFehler ? <span id={tagGeplantId + "-fehler"} className="tb-fehler" role="alert">{tagGeplantFehler}</span> : null}
               {rest && rest.geplant != null ? (
                 <EingabeRest ziel="geplant" wert={rest.geplant} formatiert {...(schnell ? { server: tagGeplantWert } : {})}
@@ -1270,8 +1278,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       {/* D5 : les échéances des tâches sans carte ce jour-là — dans le MÊME emplacement d'enfant que la Leiste de la dictée
           (clé AUS : l'arbre d'hier, à l'octet) */}
       {fristenAn
-        ? <><FristenListe ausser={themaIds} heute={heute} />{diktatBereit ? <DiktatZustimmungLeiste /> : null}</>
-        : diktatBereit ? <DiktatZustimmungLeiste /> : null}
+        ? <><FristenListe ausser={themaIds} heute={heute} />{diktatBereit ? <DiktatZustimmungLeiste /> : null}{diktatOnline ? <DiktatOnlineZustimmungLeiste /> : null}</>
+        : diktatBereit ? (diktatOnline ? <><DiktatZustimmungLeiste /><DiktatOnlineZustimmungLeiste /></> : <DiktatZustimmungLeiste />) : null}
 
       {/* Design n° 15 : sous la clé, la carte du soir va dans la colonne de contexte (case tb-zwei-josan, au téléphone
           sous le jour) — même composant, mêmes props, mêmes gestes ; AUS : ici, comme hier */}

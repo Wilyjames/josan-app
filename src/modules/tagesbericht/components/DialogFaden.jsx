@@ -15,6 +15,7 @@
 // ============================================================
 import { useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { DIALOG_ARTEN, DIALOG_TEXT_MAX } from "../konstanten.js";
 import { korrigierbar } from "../logic.js";
 import TextAnzeige from "./TextAnzeige.jsx";
@@ -55,6 +56,7 @@ function Nachricht({ n, jetzt, onKorrigieren, onZuruecknehmen, idPraefix }) {
           <div className="tb-dialog-form">
             <label className="tb-feld-label" htmlFor={feldId}>{tt("Korrigieren")}</label>
             <textarea id={feldId} className="tb-feld-text" value={text} maxLength={DIALOG_TEXT_MAX} onChange={(e) => setText(e.target.value)} />
+            <DiktatFuer feldId={feldId} feldLabel={tt("Korrigieren")} />
             <div className="tb-dialog-aktionen">
               <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft || !text.trim()}
                 title={!laeuft && !text.trim() ? tt("Bitte zuerst einen Text schreiben.") : undefined}
@@ -132,6 +134,7 @@ export default function DialogFaden({ nachrichten = [], rolle = "selbst", darfSc
         <div className="tb-dialog-form">
           <label className="tb-feld-label" htmlFor={textId}>{leitung ? tt("Rückmeldung") : tt("Deine Antwort")}</label>
           <textarea id={textId} className="tb-feld-text" value={text} maxLength={DIALOG_TEXT_MAX} onChange={(e) => setText(e.target.value)} />
+          <DiktatFuer feldId={textId} feldLabel={leitung ? tt("Rückmeldung") : tt("Deine Antwort")} />
           {!leitung ? (
             <div className="tb-dialog-aktionen" role="group" aria-label={tt("Art")}>
               {["antwort", "stellungnahme"].map((a) => (

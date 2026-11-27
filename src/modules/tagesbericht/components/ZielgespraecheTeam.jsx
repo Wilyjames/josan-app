@@ -12,6 +12,7 @@
 import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { quartalVon } from "../ziele.js";
 import { useZiele } from "../hooks.js";
@@ -148,11 +149,13 @@ function ProtokollEditor({ g, heute, ziele, schreiben }) {
             <div className="tb-feld">
               <label className="tb-feld-label" htmlFor={`${basis}-ed${i}`}>{tt("Beschreibung")}</label>
               <textarea id={`${basis}-ed${i}`} className="tb-ziel-eingabe" rows={2} maxLength={2000} value={e.beschreibung || ""} onChange={setze(setEz, i, "beschreibung")} />
+              <DiktatFuer feldId={`${basis}-ed${i}`} feldLabel={tt("Beschreibung")} />
             </div>
             {e.messart === "meilensteine" ? (
               <div className="tb-feld">
                 <label className="tb-feld-label" htmlFor={`${basis}-es${i}`}>{tt("Meilensteine (einer je Zeile)")}</label>
                 <textarea id={`${basis}-es${i}`} className="tb-ziel-eingabe" rows={3} value={e.schritte || ""} onChange={setze(setEz, i, "schritte")} />
+                <DiktatFuer feldId={`${basis}-es${i}`} feldLabel={tt("Meilensteine")} />
               </div>
             ) : null}
             <button type="button" className="tb-knopf" onClick={weg(setEz, i)}>{tt("Entfernen")}</button>
@@ -163,6 +166,7 @@ function ProtokollEditor({ g, heute, ziele, schreiben }) {
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-v"}>{tt("Vereinbarungen")}</label>
         <textarea id={basis + "-v"} className="tb-ziel-eingabe" rows={3} maxLength={2000} value={vb} onChange={(e) => setVb(e.target.value)} />
+        <DiktatFuer feldId={basis + "-v"} feldLabel={tt("Vereinbarungen")} />
       </div>
       <div className="tb-zg-aktionen">
         <button type="button" className="tb-knopf" onClick={async () => setM(meldungAus(await speichern()))}>{tt("Entwurf speichern")}</button>
