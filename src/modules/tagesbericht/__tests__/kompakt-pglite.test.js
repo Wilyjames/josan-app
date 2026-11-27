@@ -72,7 +72,7 @@ const block = (sql, name, sig) => {
 };
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG, "20261126110000_tagesbericht_vorrat_ruhe.sql", "20261126120000_tagesbericht_fristen.sql", "20261126200000_tagesbericht_konten_namen.sql", "20261126210000_tagesbericht_hinweis_textfassung3.sql", "20261126230000_tagesbericht_uebergabe_quittung.sql", "20261126240000_tagesbericht_hinweis_textfassung4.sql", "20261126250000_tagesbericht_vorrat_standard_reell.sql", "20261127100000_tagesbericht_schulung_erfasst.sql"] });   // intégration M9 : le monde d’AVANT 100000 dans l’ordre de pose (110000, 120000, 200000, 210000 et 230000 viennent après)
+  db = await weltAufbauen({ ohne: [MIG, "20261126110000_tagesbericht_vorrat_ruhe.sql", "20261126120000_tagesbericht_fristen.sql", "20261126200000_tagesbericht_konten_namen.sql", "20261126210000_tagesbericht_hinweis_textfassung3.sql", "20261126230000_tagesbericht_uebergabe_quittung.sql", "20261126240000_tagesbericht_hinweis_textfassung4.sql", "20261126250000_tagesbericht_vorrat_standard_reell.sql", "20261127100000_tagesbericht_schulung_erfasst.sql", "20261127110000_tagesbericht_ohne_gf.sql"] });   // intégration M9 : le monde d’AVANT 100000 dans l’ordre de pose (110000, 120000, 200000, 210000 et 230000 viennent après)
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, $2, $3, $4, $5, true)",

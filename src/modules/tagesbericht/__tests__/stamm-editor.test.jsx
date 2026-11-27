@@ -414,3 +414,18 @@ describe("design 7 · n° 6 : Rang (1 = zuerst) et « Funktion wird geteilt » a
     expect(ops[0]).not.toHaveProperty("rang");
   });
 });
+
+describe("StammEditor · la Geschäftsführung n'est jamais proposée (20261127110000, propriétaire 27.11)", () => {
+  it("un compte « schreibt: false » n'est pas dans la liste des personnes (la même liste que les choix Person/von/an) ; les autres, si", () => {
+    const m = montieren({ konten: KONTEN.map((k) => (k.profil_id === C ? { ...k, schreibt: false } : k)) });
+    m.reiter("personen");
+    const h = m.html();
+    expect(h).not.toContain('data-person="' + C + '"');
+    expect(h).not.toContain("Cem Cakir");
+    expect(h).toContain('data-person="' + B + '"');
+    // témoin : sans la marque, le même compte est proposé
+    const t = montieren({ konten: KONTEN });
+    t.reiter("personen");
+    expect(t.html()).toContain('data-person="' + C + '"');
+  });
+});

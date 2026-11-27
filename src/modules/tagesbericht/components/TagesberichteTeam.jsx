@@ -300,9 +300,13 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   // FIX10 : le Stamm lit `konten` [{ profil_id, name, aktiv }] — la même source de noms que Kalender et Lesen.
   // FIX10 r2 (verdict k97p F1) : dispo_team_konten() rend aussi les comptes désactivés (aktiv false) ; ils portent
   // `aktiv: false` et StammEditor ne les propose plus, sauf s'ils sont déjà connus du Stamm.
+  // 20261127110000 (propriétaire, 27.11) : le profil Geschäftsführung (drole « chefin ») porte `schreibt: false` — le Stamm
+  //  ne le propose plus ; le serveur (tagesbericht_schreibt, rôles complets) refuse de toute façon son affectation.
   const stammKonten = useMemo(() => {
     const inaktiv = new Set((Array.isArray(konten) ? konten : []).filter((k) => k && k.id && k.aktiv === false).map((k) => k.id));
-    return Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name, aktiv: !inaktiv.has(profil_id) }));
+    const gf = new Set((Array.isArray(konten) ? konten : []).filter((k) => k && k.id && k.drole === "chefin").map((k) => k.id));
+    return Object.entries(namen).map(([profil_id, name]) => ({ profil_id, name, aktiv: !inaktiv.has(profil_id),
+      ...(gf.has(profil_id) ? { schreibt: false } : {}) }));
   }, [namen, konten]);
 
   const lesen = (profil, datum, ansicht) => { setLeser({ profil: profil || null, datum: datum || null, ansicht: ansicht || null }); setReiter("lesen"); };

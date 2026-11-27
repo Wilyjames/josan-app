@@ -1,7 +1,7 @@
 // ============================================================
 //  TAGESBERICHT — LE RÉFÉRENTIEL DE LA GESCHÄFTSFÜHRUNG (lot A8, 24.11.2026, SUIVI 1065n).
 //
-//  <StammEditor konten={[{profil_id, name, email}]} /> : Funktionen, Aufgaben par fonction,
+//  <StammEditor konten={[{profil_id, name, email, schreibt?}]} /> (schreibt false = Geschäftsführung : jamais proposée) : Funktionen, Aufgaben par fonction,
 //  Zuordnungen, « Funktion übergeben », Personen (Standardzeit, couleur de registre) et
 //  Einstellungen (Standardzeit du bureau).
 //
@@ -109,6 +109,12 @@ export function StammEditor({ konten = [] } = {}) {
     for (const x of (stamm && stamm.personen) || []) if (!m.has(x.profil_id)) m.set(x.profil_id, { profil_id: x.profil_id, name: "", email: "" });
     return [...m.values()];
   }, [konten, stamm]);
+  // 20261127110000 (propriétaire, 27.11) : la Geschäftsführung n'écrit pas de Tagesbericht — jamais proposée (Zuordnung,
+  //  Übergabe, Personen) ; le serveur refuse de toute façon une affectation neuve. Les noms restent lisibles (name()).
+  const kandidaten = useMemo(() => {
+    const ohne = new Set((konten || []).filter((k) => k && k.profil_id && k.schreibt === false).map((k) => k.profil_id));
+    return ohne.size ? personen.filter((p) => !ohne.has(p.profil_id)) : personen;
+  }, [konten, personen]);
   const name = (id) => {
     const p = personen.find((x) => x.profil_id === id);
     return (p && (p.name || nameAusEmail(p.email) || p.email)) || `${tt("Konto")} ${String(id || "").slice(0, 8)}`;
@@ -204,7 +210,7 @@ export function StammEditor({ konten = [] } = {}) {
     </label>
   );
   const personOptionen = (leer) => [...(leer ? [{ value: "", label: leer }] : []),
-    ...personen.map((p) => ({ value: p.profil_id, label: name(p.profil_id) }))];
+    ...kandidaten.map((p) => ({ value: p.profil_id, label: name(p.profil_id) }))];
   const funktionOptionen = (leer) => [...(leer ? [{ value: "", label: leer }] : []),
     ...aktiveFunktionen.map((f) => ({ value: f.id, label: f.name }))];
   const zeitOptionen = (leer) => [...(leer ? [{ value: "", label: leer }] : []), ...ZEITEN.map((z) => ({ value: z, label: z }))];
@@ -363,7 +369,7 @@ export function StammEditor({ konten = [] } = {}) {
             profil_id: wert("nz.profil"), funktion_id: wert("nz.funktion"), rolle: wert("nz.rolle", "haupt"),
             gueltig_ab: wert("nz.ab", heute), gueltig_bis: wert("nz.bis") })]), { aktion: "zanlegen" })}
         </div>
-        {!personen.length && <p className="tb-hinweis">{tt("Keine Büro-Konten bekannt.")}</p>}
+        {!kandidaten.length && <p className="tb-hinweis">{tt("Keine Büro-Konten bekannt.")}</p>}
       </div>
     );
   }
@@ -400,7 +406,7 @@ export function StammEditor({ konten = [] } = {}) {
     return (
       <div className="tb-stamm-form">
         <ul className="tb-stamm-liste">
-          {personen.map((p) => {
+          {kandidaten.map((p) => {
             const alt = eintrag(p.profil_id);
             const farbe = wert(`p.farbe.${p.profil_id}`, alt.farbe || "");
             const anzeige = name(p.profil_id);
@@ -419,7 +425,7 @@ export function StammEditor({ konten = [] } = {}) {
             );
           })}
         </ul>
-        {!personen.length && <p className="tb-hinweis">{tt("Keine Büro-Konten bekannt.")}</p>}
+        {!kandidaten.length && <p className="tb-hinweis">{tt("Keine Büro-Konten bekannt.")}</p>}
       </div>
     );
   }
