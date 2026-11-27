@@ -380,7 +380,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // en lecture ni pour une absence à l'avance
   const kompaktKarte = sicher(() => tagesberichtKompaktAn(), false) === true;
   const kompakt = !nurLesen && !imVoraus && kompaktKarte;
-  const kompaktZiel = kompaktKarte && !nurLesen && sicher(() => tagesberichtDesignAn() === true, false) === true;   // DESIGN3 (audit 1.4)
+  // ORDRE DE LA PROPRIÉTAIRE (27.11.2026) : « il n'y a plus de Zielbezug et Hindernisse ». L'audit 1.4 de design3, qui les
+  //  remettait sous la clé design, est retiré : kompakt garde « Erledigt » seul (un Zielbezug DÉJÀ écrit reste montré, rien effacé).
+  const kompaktZiel = false;
   // D5 : SES échéances (le serveur ne rend que celles des jours où elle porte la fonction) ; jamais en lecture.
   //  Clé AUS : aucun composant D5 monté (donc aucun hook, aucune requête), aucune prop neuve, la carte d'hier.
   const fristenAn = !nurLesen && sicher(() => tagesberichtFristenAn(), false) === true;

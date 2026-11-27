@@ -239,10 +239,10 @@ describe("design3 · n° 3 et audit 1.4 — l'en-tête du jour, kompakt", () => 
     expect(m.danach).not.toBe(m.titel);
     expect(m.scroll).toBe(0);
   }, 180000);
-  it("⑪ clé design + kompakt : « Zielbezug & Hindernisse » sous chaque Aufgabe ; design AUS + kompakt : rien (hier)", async () => {
+  it("⑪ (ordre GF 27.11 : plus de Zielbezug ni Hindernisse) clé design + kompakt : aucun « Zielbezug » ; design AUS + kompakt : rien (hier)", async () => {
     const an = await szene("k=" + KONTEXT.join(",") + ",kompakt", 1440, kopf, "section.tb-tag");
     expect(an.erledigt).toBeGreaterThan(0);
-    expect(an.zielbezug).toBe(an.erledigt);
+    expect(an.zielbezug).toBe(0);
     const aus = await szene("k=" + KONTEXT.filter((k) => k !== "design").join(",") + ",kompakt&aus=design", 1440, kopf, "section.tb-tag");
     expect(aus.d3).toBe(false);
     expect(aus.zielbezug).toBe(0);
