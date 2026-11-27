@@ -668,8 +668,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // l'écran reste celui de l'état « pas encore connu » : aucun micro.
   const diktatLebt = useRef(true);
   const diktatGesondet = useRef(false);
+  // M8 27.11 : le focus posé PAR L'ÉCRAN (ouverture sur aujourd'hui) n'est pas un geste de la personne : il ne sonde
+  //  jamais (la sonde fait tomber l'onglet dans chrome-headless, cf. r3). La sonde attend un vrai focus de la personne.
+  const autoFokus = useRef(false);
   useEffect(() => { diktatLebt.current = true; return () => { diktatLebt.current = false; }; }, []);
   const diktatSondieren = () => {
+    if (autoFokus.current) return;
     if (!diktatSchalter || diktatGesondet.current) return;
     diktatGesondet.current = true;
     Promise.resolve().then(() => lokalBereitEinmal()).then((ok) => { if (diktatLebt.current) setDiktatLokal(ok === true); }, () => {});
@@ -947,8 +951,11 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       setHeuteZiel(null);
       const aktiv = doc.activeElement;
       if (aktiv && aktiv !== doc.body && aktiv !== doc.documentElement) return;   // la personne a déjà choisi
-      if (typeof el.focus === "function") el.focus();
-    } catch { setHeuteZiel(null); }
+      if (typeof el.focus === "function") {
+        autoFokus.current = true;
+        try { el.focus(); } finally { autoFokus.current = false; }
+      }
+    } catch { autoFokus.current = false; setHeuteZiel(null); }
   });
   const fokusSetzen = (themaId, dedans) => {
     if (dedans) { setFokusThema(themaId); setOffenThemen((alt) => (alt.has(themaId) ? alt : new Set([...alt, themaId]))); }
