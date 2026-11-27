@@ -22,7 +22,10 @@ import { berlinTagPlus } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { tagKurz, nameVon } from "../erinnerung.js";
 import { useVertretungsplan, useFensterSchreiben, vertretungNeuLaden } from "../hooks.js";
-import { tagesberichtVertretungAn } from "../schalter.js";
+import { tagesberichtVertretungAn, tagesberichtDesignAn } from "../schalter.js";
+// Design3b 3e passe (charte du Cockpit) : sous la clé tagesbericht:design SEULEMENT, la case « 0 » de la Last porte
+// data-null, pour que la feuille mette les zéros en muted ; clé AUS : aucun attribut, le balisage d'hier.
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 import { planProjizieren } from "../vertretungQuelle.js";
 import { zeitraumText, MeldungZeile, meldungAus, rueckwirkendBestaetigt } from "./MeineVertretung.jsx";
 
@@ -112,7 +115,7 @@ export function VertretungsplanAnsicht({ daten, laedt = false, fehler = null, na
             {daten.last.map((p) => (
               <tr key={p.profil_id} className="tb-matrix-zeile">
                 <th scope="row">{name(p)}</th>
-                {daten.tage.map((d) => { const n = p.je_tag[d] || 0; return <td key={d} data-datum={d} className={"tb-matrix-zelle tb-vertr-last" + (n >= LAST_HOCH ? " tb-vertr-last--hoch" : "")}>{n}</td>; })}
+                {daten.tage.map((d) => { const n = p.je_tag[d] || 0; return <td key={d} data-datum={d} data-null={n === 0 && designAn() ? "" : undefined} className={"tb-matrix-zelle tb-vertr-last" + (n >= LAST_HOCH ? " tb-vertr-last--hoch" : "")}>{n}</td>; })}
               </tr>
             ))}
           </tbody>

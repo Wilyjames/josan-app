@@ -48,6 +48,10 @@ const designAn = () => { try { return tagesberichtDesignAn() === true; } catch {
 //  de D (sans elle, le serveur ignore rang et geteilt). AUS : le formulaire d'hier aux mêmes octets.
 const rangAn = () => { try { return designAn() && tagesberichtVertretungAn() === true; } catch { return false; } };
 
+// M8 design3b : l'en-tête du Stamm des planches TB.2 (clé tagesbericht:design seulement)
+export const STAMM_TITEL = "Stammdaten Tagesbericht";
+export const STAMM_SATZ = "Funktionen, Aufgaben und Zuordnungen. Nichts wird gelöscht: Änderungen gelten ab einem Datum, die Vergangenheit bleibt.";
+
 const REITER = [
   { key: "funktionen", label: "Funktionen" },
   { key: "aufgaben", label: "Aufgaben" },
@@ -443,7 +447,15 @@ export function StammEditor({ konten = [] } = {}) {
     <section className="tb-modul tb-stamm" aria-label={tt("Stammdaten Tagesbericht")}>
       {/* FIX8 : plus de tb-kopf propre — la bande du Ressort porte le titre (règle de la maison) */}
 
-      {lage.laedt && <p className="tb-hinweis">{tt("Stammdaten werden geladen …")}</p>}
+      {/* M8 design3b (planches TB.2 « Team · Stamm ») : sous tagesbericht:design SEULEMENT, l'en-tête « Stammdaten
+          Tagesbericht » et sa phrase, dans le MÊME emplacement d'enfant que « wird geladen » (fragment sous la clé) :
+          clé AUS, l'expression d'hier, à l'octet */}
+      {designAn()
+        ? <><header className="tb-stamm-kopf" data-anker="tagesbericht.stamm.kopf">
+          <h2 className="tb-stamm-titel">{tt(STAMM_TITEL)}</h2>
+          <p className="tb-stamm-satz">{tt(STAMM_SATZ)}</p>
+        </header>{lage.laedt && <p className="tb-hinweis">{tt("Stammdaten werden geladen …")}</p>}</>
+        : lage.laedt && <p className="tb-hinweis">{tt("Stammdaten werden geladen …")}</p>}
       {lage.fehler && <p className="tb-fehler" role="alert">{lage.fehler}</p>}
 
       {meldung && meldung.art === "fehler" && (

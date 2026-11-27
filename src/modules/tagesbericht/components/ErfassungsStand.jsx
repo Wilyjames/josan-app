@@ -31,7 +31,10 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { useStand, useErinnern } from "../hooks.js";
 import { istFehler, TEAM_NICHT } from "../repository.js";
-import { STAND_ANSICHT } from "../schalter.js";
+import { STAND_ANSICHT, tagesberichtDesignAn } from "../schalter.js";
+// M8 design3b (planche « Tagesbericht · Stand ») : la vue autonome porte data-design sous tagesbericht:design SEULEMENT
+//  (AUS : l'attribut absent, les octets d'hier) — les règles .tb-modul[data-design] la touchent comme l'onglet du Team.
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 import { STAND_ZEITRAEUME, erinnerungText, offenText, standListe, tagKurz, zeitraumFuer } from "../erinnerung.js";
 
 export const STAND_LEITSATZ = "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?";
@@ -155,7 +158,7 @@ export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand 
   const leer = !laedt && !fehler && stand && !verzug.length && !aktuell.length;
   const zeilenProps = { ich, vorschau, onVorschau, onSenden, onAbbrechen, onNachtragen, laeuft, meldung };
   return (
-    <div className="tb-modul tb-stand" data-anker="tagesbericht.stand">
+    <div className="tb-modul tb-stand" data-anker="tagesbericht.stand" data-design={designAn() ? "ja" : undefined}>
       {!bandAn && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.stand.titel">
           <strong>{tt("Tagesbericht · Stand")}</strong> · <span className="tb-leitsatz">{tt(STAND_LEITSATZ)}</span>
