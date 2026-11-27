@@ -3219,4 +3219,12 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
 .tb-modul[data-design] .tb-miniwoche-tag>.tb-miniwoche-zustand>span{font-size:var(--fs-xs)}
 }
 /* ====== fin M3 · hotfix « Diese Woche » ====== */
+/* ====== M3 · hotfix 27.11 « Aufgaben bearbeiten » (clé tagesbericht:design) ====== */
+.tb-modul[data-design] .tb-lz-zurueck:has(.tb-lz-aufgaben){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-lz-aufgaben{max-width:100%;overflow-wrap:break-word}
+.tb-modul[data-design] .tb-stamm-fokus{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0;padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-info-fl)}
+.tb-modul[data-design] .tb-stamm-fokus-titel{margin:0;font-size:var(--tbd-t-md);line-height:1.4;color:var(--tbd-ink);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-stamm-fokus-unter{max-width:72ch;margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-stamm-fokus>.tb-werkzeug{display:flex;flex-wrap:wrap;gap:var(--tbd-s2);margin:0;padding:0;border:0}
+/* ====== fin M3 · hotfix « Aufgaben bearbeiten » ====== */
 `;

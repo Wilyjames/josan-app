@@ -99,6 +99,18 @@ export function gilt(zeile, datum) {
   return !!zeile && !zeile.archiviert && zeile.gueltig_ab <= datum && (!zeile.gueltig_bis || zeile.gueltig_bis >= datum);
 }
 
+/** HOTFIX 27.11 (Lesen › « Aufgaben bearbeiten ») : les Funktionen d'une personne, aujourd'hui (`heute`) ou plus tard,
+ *  d'après les Zuordnungen non archivées du Stamm : [{ funktion_id, art }], une ligne par fonction (haupt l'emporte). */
+export function fokusFunktionen(stamm, profil_id, heute) {
+  const m = new Map();
+  for (const z of (stamm && stamm.zuordnungen) || []) {
+    if (!z || z.profil_id !== profil_id || z.archiviert || (z.gueltig_bis && z.gueltig_bis < heute)) continue;
+    const alt = m.get(z.funktion_id);
+    if (!alt || (alt.art !== "haupt" && z.art === "haupt")) m.set(z.funktion_id, { funktion_id: z.funktion_id, art: z.art });
+  }
+  return [...m.values()];
+}
+
 // --- les constructeurs d'ops (contrat §2) ------------------------------------
 
 export function funktionOp({ id, name, position = 0, archiviert = false }) {

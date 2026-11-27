@@ -28,7 +28,7 @@ import { useStamm } from "../hooks.js";
 import { tagesberichtRepository, rangOp, geteiltOp } from "../repository.js";
 import { REGISTERFARBEN, STANDARDZEIT } from "../konstanten.js";
 import {
-  aenderungenText, datumText, einstellungOp, funktionenReihenfolge, funktionOp, funktionUebergeben, gilt,
+  aenderungenText, datumText, einstellungOp, fokusFunktionen, funktionenReihenfolge, funktionOp, funktionUebergeben, gilt,
   neueFunktionOp, opsPruefen, personOp, themaBeenden, themaOp, themaUmbenennen, themenReihenfolge,
   verschieben, zeitListe, zuordnungBeenden, zuordnungOp,
 } from "../stammOps.js";
@@ -77,16 +77,24 @@ function stammLage(st) {
   };
 }
 
+// HOTFIX 27.11 (propriétaire : « la GF doit pouvoir modifier à sa guise les Aufgaben de tout le monde ») : sous la clé
+//  tagesbericht:design SEULEMENT, TagesberichteTeam ouvre le Stamm depuis Lesen sur UNE personne (`fokus` = { profil_id,
+//  name }) : l'onglet « Aufgaben », limité aux Funktionen que la personne porte aujourd'hui ou plus tard (haupt ou
+//  vertretung), avec une ligne qui le dit, « ‹ Zurück zum Bericht » et « Alle Funktionen ». Les gestes et la RPC sont ceux
+//  d'hier (tagesbericht_stamm_schreiben, leitung) : rien de neuf côté serveur. Sans `fokus` : l'écran d'hier, à l'octet.
+export const FOKUS_SATZ = "Aufgaben gehören zur Funktion und gelten für alle, die sie tragen. Neue Aufgaben und Umbenennungen gelten ab dem gewählten Datum (Vorgabe: heute) und erscheinen ab dann im Tagesbericht; frühere Tage behalten ihren Wortlaut.";
+
 const nachPosition = (a, b) => (a.position - b.position) || String(a.id).localeCompare(String(b.id));
 const zeitraum = (ab, bis) => (bis ? `${datumText(ab)} – ${datumText(bis)}` : `${tt("ab")} ${datumText(ab)}`);
 
-export function StammEditor({ konten = [] } = {}) {
+export function StammEditor({ konten = [], fokus = null, onZurueck = null } = {}) {
   const lage = stammLage(useStamm());
   const { stamm } = lage;
   const heute = berlinTag(new Date());
   const fristenAn = fristenAnSicher();
 
-  const [reiter, setReiter] = useState("funktionen");
+  const [reiter, setReiter] = useState(fokus && fokus.profil_id ? "aufgaben" : "funktionen");
+  const [fokusAn, setFokusAn] = useState(!!(fokus && fokus.profil_id));
   const [form, setForm] = useState({});
   const [vorschau, setVorschau] = useState(null);     // { titel, ops, zeilen }
   const [meldung, setMeldung] = useState(null);       // { art: "fehler"|"ok", text, code }
@@ -211,8 +219,13 @@ export function StammEditor({ konten = [] } = {}) {
   );
   const personOptionen = (leer) => [...(leer ? [{ value: "", label: leer }] : []),
     ...kandidaten.map((p) => ({ value: p.profil_id, label: name(p.profil_id) }))];
-  const funktionOptionen = (leer) => [...(leer ? [{ value: "", label: leer }] : []),
-    ...aktiveFunktionen.map((f) => ({ value: f.id, label: f.name }))];
+  const funktionOptionen = (leer, liste = aktiveFunktionen) => [...(leer ? [{ value: "", label: leer }] : []),
+    ...liste.map((f) => ({ value: f.id, label: f.name }))];
+  // HOTFIX 27.11 : la personne en focus (Lesen › « Aufgaben bearbeiten ») — ses Funktionen actives, sinon aucune limite
+  const fokusAktiv = fokusAn && !!(fokus && fokus.profil_id);
+  const fokusListe = fokusAktiv ? fokusFunktionen(stamm, fokus.profil_id, heute) : [];
+  const fokusIds = new Set(fokusListe.map((x) => x.funktion_id));
+  const aufgabenFunktionen = fokusAktiv ? aktiveFunktionen.filter((f) => fokusIds.has(f.id)) : aktiveFunktionen;
   const zeitOptionen = (leer) => [...(leer ? [{ value: "", label: leer }] : []), ...ZEITEN.map((z) => ({ value: z, label: z }))];
 
   // --- Funktionen ---------------------------------------------------------------
@@ -250,16 +263,38 @@ export function StammEditor({ konten = [] } = {}) {
     );
   }
 
+  // --- HOTFIX 27.11 : la ligne de la personne en focus ---------------------------
+  function fokusZeile(fid) {
+    const fp = (id) => (funktionen.find((f) => f.id === id) || { position: 999 }).position;
+    const teile = [...fokusListe].sort((a, b) => fp(a.funktion_id) - fp(b.funktion_id))
+      .map((x) => `${fName(x.funktion_id)} (${tt(ROLLE_LABEL[x.art] || x.art)})`);
+    return (
+      <div className="tb-stamm-fokus" data-anker="tagesbericht.stamm.fokus" data-profil={fokus.profil_id}>
+        <p className="tb-stamm-fokus-titel">{tt("Aufgaben von")} <strong>{fokus.name || name(fokus.profil_id)}</strong></p>
+        <p className="tb-stamm-fokus-unter">{teile.length ? `${tt("Funktionen")}: ${teile.join(" · ")}` : tt("Keine Funktion zugeordnet — unter „Zuordnungen“ eine Funktion zuweisen.")}</p>
+        <p className="tb-stamm-fokus-unter">{tt(FOKUS_SATZ)}</p>
+        <div className="tb-werkzeug">
+          {onZurueck ? knopf(tt("‹ Zurück zum Bericht"), onZurueck, { aktion: "fokus-zurueck", aus: sendet }) : null}
+          {knopf(tt("Alle Funktionen"), () => { setFokusAn(false); if (fid) setze("aufgabenFunktion", fid); }, { aktion: "fokus-aus", aus: sendet })}
+        </div>
+      </div>
+    );
+  }
+
   // --- Aufgaben -----------------------------------------------------------------
   function aufgabenTeil() {
-    const fid = wert("aufgabenFunktion", (aktiveFunktionen[0] || {}).id || "");
+    const fid0 = wert("aufgabenFunktion", (aufgabenFunktionen[0] || {}).id || "");
+    const fid = fokusAktiv && !fokusIds.has(fid0) ? (aufgabenFunktionen[0] || {}).id || "" : fid0;
     const alle = ((stamm && stamm.themen) || []).filter((t) => t.funktion_id === fid);
     const aktuelle = alle.filter((t) => !t.archiviert && (!t.gueltig_bis || t.gueltig_bis >= heute)).sort(nachPosition);
     const fruehere = alle.filter((t) => !aktuelle.includes(t)).sort((a, b) => String(b.gueltig_ab).localeCompare(String(a.gueltig_ab)));
     const naechste = Math.min(999, alle.reduce((m, t) => Math.max(m, t.position + 1), 0));
     return (
       <div className="tb-stamm-form">
-        {auswahl(tt("Funktion"), "aufgabenFunktion", fid, funktionOptionen(aktiveFunktionen.length ? null : tt("— keine Funktion —")))}
+        {fokusAktiv ? fokusZeile(fid) : null}
+        {fokusAktiv
+          ? auswahl(tt("Funktion"), "aufgabenFunktion", fid, funktionOptionen(aufgabenFunktionen.length ? null : tt("— keine Funktion —"), aufgabenFunktionen))
+          : auswahl(tt("Funktion"), "aufgabenFunktion", fid, funktionOptionen(aktiveFunktionen.length ? null : tt("— keine Funktion —")))}
         <ul className="tb-stamm-liste">
           {aktuelle.map((t, i) => (
             <li key={t.id} className="tb-stamm-zeile" data-thema={t.id}>

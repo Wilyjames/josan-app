@@ -270,6 +270,9 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const [anker, setAnker] = useState(heute);
   const [leser, setLeser] = useState({ profil: null, datum: null, ansicht: null });
   const [konten, setKonten] = useState(null);
+  // HOTFIX 27.11 (clé tagesbericht:design SEULEMENT) : Lesen › « Aufgaben bearbeiten » ouvre le Stamm sur la personne lue
+  //  (StammEditor fokus) ; tout autre choix d'onglet lève le focus. Clé AUS : jamais posé, l'écran d'hier.
+  const [stammFokus, setStammFokus] = useState(null);
   const schrift = useSchrift(designAn());   // lot Schrift : toujours appelé (règle des hooks) ; clé AUS, rien n'est lu (R1 du k97p)
   const [adminLiest, setAdminLiest] = useState(false);   // n° 12 : vrai seulement si le serveur le dit (AdminLeseQuelle)
   const nurLesenDa = designAn() && dialogAn() && adminLiest;
@@ -329,11 +332,20 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const heuteKarte = heuteAn
     ? <HeuteKarte heute={heute} liste={heuteDaten} laedt={heuteR.laden} fehler={heuteR.fehler} gesehen={gesehen} onOeffnen={heuteOeffnen} />
     : null;
+  // HOTFIX 27.11 : « Aufgaben bearbeiten » (Lesen, clé design) — le Stamm, onglet Aufgaben, sur les Funktionen de la personne.
+  //  La vue Team n'est montée que pour la leitung (sonder.vollzugriff : GF et Administrator) ; le serveur (tagesbericht_stamm_
+  //  schreiben, tagesbericht_konto() = 'leitung') juge de toute façon chaque écriture.
+  const aufgabenOeffnen = (profil_id) => {
+    if (!profil_id || !reiterListe.some((r) => r.key === "stamm")) return;
+    setStammFokus({ profil_id, name: namen[profil_id] || "" });
+    setReiter("stamm");
+  };
   const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);
   const onMonatOeffnen = (profil_id, jahr, monat) => lesen(profil_id, `${jahr}-${zwei(monat)}-01`, "monat");
   const onTagOeffnen = (profil_id, datum) => lesen(profil_id, datum, "tag");
   const waehlen = (x) => {
     if (!reiterListe.some((r) => r.key === x)) return;
+    if (stammFokus) setStammFokus(null);
     // M8 heute (clé design) : l'onglet Lesen, ouvert d'un autre onglet sans personne choisie, se pose sur AUJOURD'HUI et sur
     //  le premier Bericht du jour pas encore ouvert ; personne n'a rempli le jour : le choix d'hier
     if (heuteAn && x === "lesen" && reiter !== "lesen" && !leser.profil) {
@@ -418,10 +430,12 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "lesen" && (designAn()
           ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<SchriftWahl /><PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })}
-            {...(weiter ? { weiter } : {})} /></>
+            {...(weiter ? { weiter } : {})} onAufgaben={aufgabenOeffnen} /></>
           : <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />)}
-        {reiter === "stamm" && <StammEditor konten={stammKonten} />}
+        {reiter === "stamm" && (designAn() && stammFokus
+          ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
+          : <StammEditor konten={stammKonten} />)}
         {reiter === "stamm" && (signaleAn() ? <><SignaleReferenz heute={heute} /><HinweisAngaben heute={heute} /></> : <HinweisAngaben heute={heute} />)}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}
