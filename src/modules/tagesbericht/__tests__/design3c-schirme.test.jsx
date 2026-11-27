@@ -122,6 +122,28 @@ describe("design3c · Cockpit (clé design AN)", () => {
     expect(tabelle(h, "tage")).toMatch(/tb-cp-quote-zahl/);
   });
 
+  it("⑥ retour GF (« chiffres mal placés », Spiegel coupé) : chiffres seuls, Offen en warn à partir de 5, Spiegel en familles sans doublon", () => {
+    karte(AN);
+    const h = ansicht("2026-11-01", "2026-11-30", "2026-01-01");
+    for (const art of ["tage", "stunden"]) {
+      const t = tabelle(h, art);
+      expect(t).not.toMatch(/tb-cp-mini-balken|tb-cp-balken/);
+    }
+    const t = tabelle(h, "tage");
+    expect(t).toMatch(/<span class="tb-cp-zahl">\d+<\/span><span class="tb-cp-von"> \/ \d+<\/span>/);
+    for (const m of t.matchAll(/<span class="tb-cp-offen"( data-warn="ja")?>(\d+)<\/span>/g)) expect(!!m[1]).toBe(Number(m[2]) >= 5);
+    expect(t).toMatch(/<span class="tb-cp-offen">[1-4]<\/span>/);
+    const sp = h.slice(h.indexOf('class="tb-spiegel"'));
+    expect(sp).toMatch(/class="tb-cp-sp-gruppe">Präsenz<\/th>[\s\S]*>Abwesenheit<\/th>[\s\S]*>Einträge<\/th>/);
+    expect(sp).not.toMatch(/data-wert="(erfasst|offen)"/);
+    expect(sp).toContain('aria-label="Aufgabeneinträge"');
+    expect(sp).toMatch(/data-null="ja">0</);
+    const css = TAGESBERICHT_CSS.replace(/\s+/g, " ");
+    expect(css).toContain(".tb-modul[data-design] nav.tb-navi.tb-navi-team::before{content:\"\";position:absolute;top:0;left:0;width:calc(3 * 104px + 8px);height:40px;border-radius:10px;background:var(--tbd-line-weich)}");
+    expect(css).toContain(".tb-modul[data-design] .tb-cp .tb-personen.tb-cp-personen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))");
+    expect(css).toContain(".tb-modul[data-design] .tb-cp .tb-spiegel>table{width:100%;table-layout:fixed;");
+  });
+
   it("⑤ au téléphone : une liste où chaque ligne porte le nom (aucune colonne collante)", () => {
     karte(AN);
     const h = ansicht("2026-11-01", "2026-11-30", "2026-01-01");
@@ -204,9 +226,10 @@ describe("design3c · Ziele (clé design AN)", () => {
 describe("design3c · Kalender (clé design AN)", () => {
   const TK = { personen: [{ profil_id: "p-ida", email: "ida@example.test", person: null, funktionen: [funk("2026-11-01")],
     tage: [tag("2026-11-02"), { ...tag("2026-11-03"), status: "urlaub", n_erledigt: 0 }] }] };
-  it("retour coordinatrice : des points de 10 px (anneau plein pour « offen »), un fond très doux pour « erfasst », le week-end muted", () => {
+  it("retour coordinatrice puis GF : des points pleins de 8 px (anneau plein pour « offen »), un fond très doux pour « erfasst », le week-end muted, Heute en filet or", () => {
     const css = TAGESBERICHT_CSS.replace(/\s+/g, " ");
-    expect(css).toContain(".tb-tk .tb-teamkal-zelle.tb-tk-zelle::after{content:\"\";display:block;width:10px;height:10px;");
+    expect(css).toContain(".tb-tk .tb-teamkal-zelle.tb-tk-zelle::after{content:\"\";display:block;width:8px;height:8px;");
+    expect(css).toContain(".tb-tk .tb-tk-tag.tb-monat-tag--heute{background:transparent;box-shadow:inset 0 2px 0 var(--tbd-or-tief)}");
     expect(css).toContain(".tb-tk .tb-tk-zelle.tb-monat-tag--erfasst{background:color-mix(in oklab,var(--tbd-ok-fl) 55%,var(--tbd-card))}");
     expect(css).toContain(".tb-tk .tb-tk-zelle.tb-monat-tag--offen::after{border:2px solid var(--tbd-warn)");
     expect(css).not.toMatch(/tb-tk[^{}]*::after\{[^}]*dashed/);

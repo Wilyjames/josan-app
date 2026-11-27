@@ -185,6 +185,123 @@ Fichiers : `TeamKalender.jsx` (KalenderDesign sous la clé), `styles/tagesberich
   - La clé design AUS reste au même octet (`design3c-aus-empreintes`).
 - **Banc ⑧ de parcours-complet** (aucun sélecteur dans deux sections) : mon repli `.tb-modul[data-design]{--tbd-*}` doublait le sélecteur nu de la Stufe A. Il s'écrit maintenant `.tb-modul[data-design]:where(*)` : même poids, autre écriture. Le banc n'est pas relâché.
 
+## 2e passe Cockpit (GF : « bâclé », « écran des années 80 ») — FAIT, puis la même grille sur Kalender, Lesen et Ziele
+
+**Couche de design3.** `m3/tb-design3` @23755ec9a8 est fusionné. Ses jetons sont repris : `--tbd-sektion` 64, `--tbd-grille-gap` 24, `--tbd-zeile` 56 et `--tbd-zelle-x` 20. Mon repli de jetons et d'utilitaires est **supprimé**, il n'y a donc plus de doublon.
+
+**Défauts corrigés :**
+1. **Barre de période** (Cockpit, Kalender, Lesen ; elle vit dans le cadre, sous `.tb-modul[data-design]`, et je l'ai refaite en CSS seul, sans balise neuve) :
+   - à gauche, un contrôle segmenté plat de 320 px : piste `--tbd-line-weich`, 40 px de haut, rayon 10, marge 4 ;
+   - le segment actif en carte, encre, graisse 600, sans or ni dégradé ;
+   - à droite, un seul groupe « ‹ Nov 2026 › » (boutons de 36 px, titre de 16 px en 600) suivi d'un « Heute » discret ;
+   - le tout sur une ligne, sur les verticales de la grille.
+2. **Grille unique de 12 colonnes au pas de 24, 1200 px au plus, centrée.**
+   - Kennzahlen : 4 cartes de 3 colonnes.
+   - Bande secondaire : 6 cellules de 2 colonnes. Le filet tombe au milieu de la gouttière et chaque chiffre commence sur une colonne, à +32 px. Sous 1060 px de contenu, la bande passe à 3 × 4 colonnes.
+   - Schnellzugriff : **4 cartes de 3 colonnes**, pile sous les Kennzahlen, à 1440 comme à 1280. Au-delà de 4 personnes, des rangées complètes.
+   - 64 px entre les sections, 24 px entre un titre et son contenu comme entre deux cartes ; les cartes d'une rangée ont la même hauteur.
+3. **Tableaux « Erfasste Tage » et « Arbeitsstunden »** : une carte par tableau, titre et sous-titre dedans, padding de 32.
+   - `table-layout:fixed`, Person sur 28 %, colonnes numériques de même largeur.
+   - En-tête et cellules ont la même marge droite (20 px), et le dernier bord est à 32 px, comme le titre.
+   - Plus aucune mini-barre : « 3 / 22 » en chiffres tabulaires, le dénominateur en muted ; « 79 % » seul.
+   - « Nov » centré sur son groupe, sans teinte.
+   - **Offen** en chiffre simple. Seul un écart réel (5 jours ou plus) prend `--tbd-warn`, en texte, sans pastille.
+   - TEAM GESAMT sous un filet plus marqué (`--linie-stark`), sans aplat.
+   - En vue Jahr (12 mois et 4 totaux), la table prend la largeur de ses chiffres et défile dans sa carte. Le banc « aucune largeur > 360 px » n'est pas relâché.
+4. **Status-Spiegel** : il tient dans sa carte à 1440 et 1280, sans défilement.
+   - Person sur 18 %, Verteilung sur 10 %, et les 12 colonnes numériques à parts égales.
+   - Les colonnes sont groupées en familles, Präsenz, Abwesenheit et Einträge, avec un filet entre les familles.
+   - Les en-têtes passent sur deux lignes aux bonnes césures (traits d'union conditionnels, en allemand seulement ; le nom accessible reste le libellé entier). Sous « Einträge », les libellés courts sont « Aufgaben » et « geplant ».
+   - Les chiffres sont centrés, et les zéros en muted.
+   - « erfasste Tage » et « offene Tage » quittent le Spiegel sous la clé. Le tableau « Erfasste Tage » juste au-dessus les montre déjà (Erfasst, Offen). Hors clé, rien ne change.
+   - Au téléphone, le tableau défile dans sa carte.
+5. **Offene Punkte** : 24 px par ligne ; une colonne d'actions de 11,5 rem, alignée, avec « Öffnen » en contour et « Erledigt » en texte.
+6. **Blocs du bas** (Ungedeckte Funktionen, Fristen, Wochenvorrat) : mêmes cartes (padding de 32, 24 px sous le titre), 64 px entre eux, tuiles chiffrées sur 4 colonnes au pas de 24.
+7. **Ziele** : 3 cartes de 4 colonnes. La Hindernis-Tafel et l'appel « Neues Ziel » sont pleine largeur : l'appel devient une bannière, texte à gauche et bouton à droite, et la Hindernis-Tafel est en `table-layout:fixed`.
+   **Lesen** : la liste sur 3 colonnes (la largeur d'une Kennzahl) et le rapport sur 9.
+   **Kalender** : 24 px entre la carte et la légende.
+
+**Mesures Playwright** (démo de la maison, Chromium, deviceScaleFactor 1) :
+
+| | 1440 | 1280 |
+|---|---|---|
+| Kennzahlen x | 320–572 · 596–848 · 872–1124 · 1148–1400 | 320–532 · 556–768 · 792–1004 · 1028–1240 |
+| Schnellzugriff x | 320–572 · 596–848 · 872–1124 · 1148–1400 (identique) | 320–532 · 556–768 · 792–1004 · 1028–1240 (identique) |
+| Hauteurs (Kennzahlen, Schnellzugriff) | 184 ×4, 185 ×4 | 184 ×4, 224 ×4 |
+| Écarts entre sections | 64 ×8 | 64 ×8 |
+| En-tête / cellule, bord droit (Erfasste Tage) | 732/732 · 862/862 · 991/991 · 1120/1120 · 1250/1250 · 1367/1367 | 668/668 · 778/778 · 889/889 · 999/999 · 1109/1109 · 1207/1207 |
+| En-tête / cellule, bord droit (Arbeitsstunden) | 758/758 · 913/913 · 1069/1069 · 1224/1224 · 1367/1367 | 690/690 · 822/822 · 955/955 · 1087/1087 · 1207/1207 |
+| Largeurs des colonnes numériques | 129 ×6 ; 155 ×5 | 110 ×6 ; 132 ×5 |
+| Status-Spiegel scrollWidth / clientWidth | 1078 / 1078 | 918 / 918 |
+
+**Bancs :** `design3c-schirme` ⑥ (chiffres seuls, Offen ≥ 5 en warn, familles du Spiegel sans doublon, zéros muted, piste du segmenté, 4 colonnes de Schnellzugriff, Spiegel fixe).
+**Mutants tués :**
+- seuil d'Offen à 1 ;
+- Spiegel avec « erfasste Tage » et « offene Tage » remis.
+
+**Empreintes design AN remesurées** (Cockpit) : `kompakt-aus-empreintes` et `fixtures/signale-aus-empreintes.json`. La clé AUS reste au même octet.
+
+**Captures :**
+- `cockpit-avant2-{1440,1280}.png` : le rendu jugé « bâclé » ;
+- `cockpit-rendu-{1440,1280,390}.png` ;
+- `{kalender,lesen,lesen-tag,ziele}-rendu-{1440,1280,390}.png`.
+
+## 3e passe : « encore plus premium », puis la charte validée (CHARTE-COCKPIT-VALIDEE.md) sur tous mes écrans — FAIT
+
+**Cockpit :**
+- **Titres de section** en 20 px et 600, le sous-titre en muted 13 px sur la même ligne de base.
+- **Kennzahlen :**
+  - le chiffre en 40 px et 600, tabulaire, à -0,02 em ; l'unité en 15 px muted ;
+  - le surtitre en 12 px, 600, 0,06 em ;
+  - la jauge de 4 px en `--tbd-ink`, sur une piste line-weich.
+- **Cartes :** padding de 28 au bureau (`--tbd-pad` local aux quatre panneaux), filet line-weich, rayon 16. Une seule ombre très douce, posée par un jeton local `--tb3c-schatten` : 0 1 2 et 0 8 24, sur `--schleier` à faible part.
+- **Tableaux :** en-têtes en 12 px, 600, 0,06 em, en capitales (césure possible sur deux lignes). Ligne TEAM GESAMT en 600, sur un fond line-weich très léger, sous un filet supérieur.
+- **Aucune carte dans une carte :** les tuiles de « Ungedeckte Funktionen » et de « Wochenvorrat » deviennent des cellules à filets. Elles tombent sur les verticales des Kennzahlen : la rangée court d'un bord de la carte à l'autre, sur 4 colonnes au pas de 24, chaque cellule à +28.
+- **« Fristen der Woche » vide :** une ligne (titre et semaine, texte muted, flèches à droite), 102 px au lieu d'une carte haute.
+- **Infobulle noire :** c'est le toast de la maison, « Aus dem Wochenplan abgeleitet… », qui s'affiche quelques secondes au chargement, sans survol. Les captures attendent maintenant qu'il disparaisse, souris hors de l'écran. Le toast lui-même n'est pas de mon ressort.
+
+**Kalender :**
+- Les colonnes de jours sont en `minmax(20px,1fr)` : le mois entier tient à 1440 (862/862) et à 1280 (702/702), comme la KW.
+- Grille blanche, week-ends à peine teintés. « Heute » est marqué d'un filet `--tbd-or-tief` de 2 px en haut de la colonne, sans aplat ni rond.
+- Points pleins de 8 px ; légende en 13 px, 24 px entre les items.
+- Plus de grand vide : panneau sans marge basse, 65 px de la légende à la citation.
+
+**Josan denkt mit et la citation :**
+- 64 px au-dessus de chacune.
+- La carte Josan prend le même style (filet line-weich, rayon 16, ombre douce) et la même verticale que le contenu.
+- Un seul filet or de 2 px, celui de la maison (`::before`). Le mien faisait double filet et a été retiré.
+- Je règle ce style depuis `tagesbericht.js`, gardé par `:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"])`. Ailleurs, rien ne change.
+
+**Lesen :**
+- Lecture en 16 px, interligne 1,7, au plus 72 ch.
+- Le mois lu forme une seule carte blanche, les jours en cellules à filets : week-end teinté, « Heute » en filet or de 2 px, KW à plat.
+- Flèches de 36 px.
+
+**Banc 390 de la maison (non relâché) :** au téléphone, la barre de période garde trois segments qui se partagent la piste, puis « ‹ période › Heute ».
+
+**Mesures finales (Playwright, souris hors écran) :**
+
+| | 1440 | 1280 |
+|---|---|---|
+| Kennzahlen = Schnellzugriff (x) | 320–572 · 596–848 · 872–1124 · 1148–1400 | 320–532 · 556–768 · 792–1004 · 1028–1240 |
+| Surtitre des Kennzahlen = valeur des tuiles du bas (x du texte) | 349 · 625 · 901 / 349 · 625 · 900 | 349 · 585 · 821 / 349 · 585 · 820 |
+| Écarts entre sections (Cockpit) | 64 ×8 | 64 ×8 |
+| En-tête / cellule, Erfasste Tage | égaux au pixel (732 … 1371) | égaux (668 … 1211) |
+| En-tête / cellule, Arbeitsstunden | égaux (758 … 1371) | égaux (690 … 1211) |
+| Status-Spiegel sw / cw | 1078 / 1078 | 918 / 918 |
+| Kalender Monat et KW sw / cw | 862 / 862 | 702 / 702 |
+| Lesen (Tag, KW, Monat, Jahr) sw / cw | 804 / 804 (Monat 786 / 786) | 684 / 684 (Monat 666 / 666) |
+| Ziele, Hindernis-Tafel sw / cw | 1022 / 1022 | 862 / 862 |
+| Écarts entre sections (Lesen, Ziele) | 64 | 64 |
+
+**Ce qui reste :**
+- **Kalender Jahr :** 365 colonnes de jours, qui défilent dans la carte (7310 / 862). Faire tenir l'année demanderait une autre vue (12 mois agrégés) : PAS FAIT.
+- **Bouton flottant « J » (`.jd-knopf`, maison, fixé à 16 px du coin) :** il recouvre le bord droit des cartes pendant le défilement, et ne recouvre plus rien en fin de page. L'éviter partout demanderait une marge droite réservée sur tout le module.
+- **Tailles brutes de 16, 20 et 40 px** (la charte les demande ; l'échelle `--tbd-t-*` n'a pas ces valeurs) : aucun banc tagesbericht ne les refuse.
+- **design-matrix-browser ①** (MonatsMatrix classique sous la clé, en-tête « collé à droite » à 0,01 px près) échoue déjà sur `m3/tb-design3` @23755ec9a8 seul. C'est la base des tableaux de design3, pas mon bloc : je n'y ai pas touché.
+
+**Captures** (`docs/tagesbericht/captures-design3c/`), prises souris hors écran : `{cockpit,kalender,kalender-kw,kalender-jahr,lesen,lesen-tag,lesen-kw,lesen-monat,lesen-jahr,ziele}-rendu-{1440,1280,390}.png`. L'état d'avant cette passe est dans `cockpit-avant2-{1440,1280}.png`.
+
 ## Écart 15 (« Nur lesen » de l'Admin sans dialog) — PAS FAIT, sans objet en prod
 
 - `AdminLeseQuelle` (NurLesen.jsx) lit `usePunkteOffen`, c'est-à-dire le RPC du dialog. Elle n'est montée que sous `designAn() && dialogAn()` (TagesberichteTeam.jsx).

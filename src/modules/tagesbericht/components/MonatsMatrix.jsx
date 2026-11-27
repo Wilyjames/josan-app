@@ -126,7 +126,6 @@ export default function MonatsMatrix({ titel = "", art = "tage", monate = [], ze
 }
 
 // ---- M8 design3c (clé tagesbericht:design, posée par TeamCockpit seulement) ----------------------------------------
-const anteil = (a, b) => (Number(b) > 0 ? Math.max(0, Math.min(1, (Number(a) || 0) / Number(b))) : 0);
 const breite = (q) => ({ width: Math.round(q * 1000) / 10 + "%" });
 function MiniBalken({ q, klasse = "tb-cp-mini-balken" }) {
   return <span className={klasse} aria-hidden="true"><span style={breite(q)} /></span>;
@@ -140,6 +139,9 @@ function MiniBalken({ q, klasse = "tb-cp-mini-balken" }) {
  * heures) ; gras sur la seule Quote ; Offen > 0 en warn ; aucune infobulle native (l'info est EN CLAIR, et aria-label).
  * Au téléphone : une liste (le nom dans chaque ligne) — position sticky interdite par la maison (styles.test ②).
  */
+/** design3c : à partir de combien de jours ouverts « Offen » se lit en warn (un écart réel, pas un jour isolé). */
+const OFFEN_WARN = 5;
+
 function MatrixDesign({ titel, art, monate, zeilen, summe, onMonatOeffnen, periode }) {
   const stunden = art === "stunden";
   const spalten = SPALTEN[stunden ? "stunden" : "tage"];
@@ -148,30 +150,27 @@ function MatrixDesign({ titel, art, monate, zeilen, summe, onMonatOeffnen, perio
   const vor = doppelt ? monate.slice(0, -1) : monate;
   const gruppe = doppelt ? letzter.label : tt("Zeitraum");
   const fuss = summe || { proMonat: [], gesamt: {} };
-  const maxStd = Math.max(0, ...zeilen.flatMap((z) => vor.map((m, i) => Number(((z.proMonat || [])[i] || {}).stunden) || 0)));
-  const maxStdSumme = Math.max(0, ...vor.map((m, i) => Number(((fuss.proMonat || [])[i] || {}).stunden) || 0));
   const oeffnen = (id, m) => { if (onMonatOeffnen && id) onMonatOeffnen(id, m.jahr, m.monat); };
   const ansage = (name, m, k) => (stunden
     ? name + " · " + m.label + ": " + zahlText(k.stunden) + " " + tt("Std.")
     : name + " · " + m.label + ": " + zahlText(k.erfasst) + " " + tt("von") + " " + zahlText(k.soll) + " " + tt("Tagen erfasst"));
 
-  const monatInhalt = (k, max) => (stunden
-    ? <><span className="tb-cp-zahl">{zahlText(k.stunden)}</span><MiniBalken q={anteil(k.stunden, max)} /></>
-    : <><span className="tb-cp-zahl">{zahlText(k.erfasst)}</span><span className="tb-cp-von">/{zahlText(k.soll)}</span><MiniBalken q={anteil(k.erfasst, k.soll)} /></>);
+  // design3c (retour GF : « les chiffres mal placés ») : plus de mini-barre dans les cellules ; « 3 / 22 » en chiffres
+  // tabulaires, le dénominateur en muted ; les heures en chiffre seul
+  const monatInhalt = (k) => (stunden
+    ? <span className="tb-cp-zahl">{zahlText(k.stunden)}</span>
+    : <><span className="tb-cp-zahl">{zahlText(k.erfasst)}</span><span className="tb-cp-von">{" / " + zahlText(k.soll)}</span></>);
 
   const summeZelle = (s, k, knopf) => {
-    if (s.key === "quote") {
-      const q = k.quote === null || k.quote === undefined || !Number.isFinite(Number(k.quote)) ? null : Math.min(1, Number(k.quote));
-      return <span className="tb-cp-quote"><span className="tb-cp-quote-zahl">{quoteText(k.quote)}</span>{q === null ? null : <MiniBalken q={q} klasse="tb-cp-balken" />}</span>;
-    }
-    if (s.key === "offen") return (Number(k.offen) || 0) > 0 ? <span className="tb-cp-offen" data-warn="ja">{s.text(k)}</span> : <span className="tb-cp-offen">{s.text(k)}</span>;
+    if (s.key === "quote") return <span className="tb-cp-quote-zahl">{quoteText(k.quote)}</span>;
+    // Offen : un chiffre simple ; seul un écart réel (5 jours ou plus) prend la couleur warn, en texte, sans pastille
+    if (s.key === "offen") return <span className="tb-cp-offen" data-warn={(Number(k.offen) || 0) >= OFFEN_WARN ? "ja" : undefined}>{s.text(k)}</span>;
     if (knopf) return knopf;
     return s.text(k);
   };
 
   const zeile = (z, k0, proMonat, istSumme) => {
     const k = k0 || {};
-    const max = istSumme ? maxStdSumme : maxStd;
     return (
       <tr key={z.id} className={istSumme ? "tb-matrix-zeile tb-matrix-summe tb-cp-summe" : "tb-matrix-zeile"} data-person={z.id}>
         <th scope="row"><span className="tb-cp-name">{z.name}</span></th>
@@ -179,9 +178,9 @@ function MatrixDesign({ titel, art, monate, zeilen, summe, onMonatOeffnen, perio
           const km = (proMonat && proMonat[i]) || {};
           return (
             <td key={m.jahr + "-" + m.monat} className="tb-cp-monat">
-              {istSumme ? <span className="tb-cp-zelle">{monatInhalt(km, max)}</span> : (
+              {istSumme ? <span className="tb-cp-zelle">{monatInhalt(km)}</span> : (
                 <button type="button" className="tb-matrix-zelle tb-cp-zelle" data-monat={m.jahr + "-" + m.monat}
-                  aria-label={ansage(z.name, m, km) + " — " + tt("Monat öffnen")} onClick={() => oeffnen(z.id, m)}>{monatInhalt(km, max)}</button>
+                  aria-label={ansage(z.name, m, km) + " — " + tt("Monat öffnen")} onClick={() => oeffnen(z.id, m)}>{monatInhalt(km)}</button>
               )}
             </td>
           );

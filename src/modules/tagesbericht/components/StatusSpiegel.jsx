@@ -27,7 +27,10 @@ const EXTRA_OHNE_ZIEL = EXTRA.filter((e) => e.key !== "ziel");
 // Design TB.2 n° 9 (clé tagesbericht:design) : « Aufgabe » plutôt que « Thema » dans le libellé visible (la clé `themen`
 //  des données ne change pas). AUS : EXTRA / EXTRA_OHNE_ZIEL d'hier, les mêmes objets.
 const DESIGN_LABEL = Object.freeze({ themen: "Aufgabeneinträge" });
-const mitDesign = (liste) => Object.freeze(liste.map((e) => (DESIGN_LABEL[e.key] ? Object.freeze({ ...e, label: DESIGN_LABEL[e.key] }) : e)));
+// design3c (retour GF : « 12 colonnes serrées ») : sous la clé, « erfasste Tage » et « offene Tage » quittent le Spiegel — le tableau
+// « Erfasste Tage je Monat » juste au-dessus les montre déjà (Erfasst, Offen) ; le Spiegel tient alors dans sa carte, sans défilement.
+const DOPPELT = new Set(["erfasst", "offen"]);
+const mitDesign = (liste) => Object.freeze(liste.filter((e) => !DOPPELT.has(e.key)).map((e) => (DESIGN_LABEL[e.key] ? Object.freeze({ ...e, label: DESIGN_LABEL[e.key] }) : e)));
 const EXTRA_D = mitDesign(EXTRA), EXTRA_OHNE_ZIEL_D = mitDesign(EXTRA_OHNE_ZIEL);
 const extraSpalten = () => {
   const d = tagesberichtDesignAn() === true;
@@ -55,14 +58,16 @@ function Balken({ status }) {
   );
 }
 
-function Zeile({ id, name, k, summe, extra = EXTRA }) {
+function Zeile({ id, name, k, summe, extra = EXTRA, design = false }) {
   const kz = k || {};
   const st = kz.status || {};
+  // design3c : un zéro se lit en muted, les vraies valeurs ressortent (attribut absent hors clé : AUS au même octet)
+  const null0 = (n) => (design && !(Number(n) || 0) ? "ja" : undefined);
   return (
     <tr className={summe ? "tb-matrix-zeile tb-matrix-summe" : "tb-matrix-zeile"} data-person={id}>
       <th scope="row">{name}</th>
-      {STATUS.map((s) => <td key={s.key} className="tb-matrix-zelle" data-status={s.key}>{z(st[s.key])}</td>)}
-      {extra.map((e) => <td key={e.key} className="tb-matrix-summe" data-wert={e.key}>{z(kz[e.key])}</td>)}
+      {STATUS.map((s) => <td key={s.key} className="tb-matrix-zelle" data-status={s.key} data-null={null0(st[s.key])}>{z(st[s.key])}</td>)}
+      {extra.map((e) => <td key={e.key} className="tb-matrix-summe" data-wert={e.key} data-null={null0(kz[e.key])}>{z(kz[e.key])}</td>)}
       <td><Balken status={st} /></td>
     </tr>
   );
@@ -71,8 +76,45 @@ function Zeile({ id, name, k, summe, extra = EXTRA }) {
 /**
  * @param {{ zeilen: { profil_id:string, name:string, k:object }[], summe?: object }} props
  */
+/** design3c : les trois familles de colonnes en surtitre (Präsenz, Abwesenheit, Einträge) ; Person et Verteilung sur deux rangées. */
+const PRAESENZ = 6;
+/** design3c : en-têtes sur deux lignes aux bonnes césures (traits d'union conditionnels), en allemand seulement ; sous le surtitre
+ *  « Einträge », « Aufgaben » et « geplant » suffisent. Le libellé entier reste le nom accessible de la colonne (aria-label). */
+const TRENNUNG = Object.freeze({ aussendienst: "Außen\u00addienst", bereitschaft: "Bereit\u00adschaft", schulung: "Schu\u00adlung",
+  homeoffice: "Home\u00adoffice", feiertag: "Feier\u00adtag", themen: "Auf\u00adgaben", geplant: "geplant", ziel: "Ziel\u00adbezüge",
+  verteilung: "Ver\u00adteilung" });
+function Kopf({ k, label, className }) {
+  const text = tt(label);
+  const getrennt = text === label && TRENNUNG[k] ? TRENNUNG[k] : null;
+  return <th scope="col" rowSpan={k === "verteilung" ? 2 : undefined} className={className} aria-label={getrennt ? text : undefined}>{getrennt ? <span aria-hidden="true">{getrennt}</span> : text}</th>;
+}
+
 export default function StatusSpiegel({ zeilen = [], summe }) {
   const extra = extraSpalten();
+  const design = tagesberichtDesignAn() === true;
+  if (design) return (
+    <div className="tb-spiegel" role="region" aria-label={tt("Status-Spiegel")} tabIndex={0}>
+      <table>
+        <thead className="tb-matrix-kopf">
+          <tr className="tb-cp-sp-gruppen">
+            <th scope="col" rowSpan={2}>{tt("Person")}</th>
+            <th scope="colgroup" colSpan={PRAESENZ} className="tb-cp-sp-gruppe">{tt("Präsenz")}</th>
+            <th scope="colgroup" colSpan={STATUS.length - PRAESENZ} className="tb-cp-sp-gruppe">{tt("Abwesenheit")}</th>
+            {extra.length ? <th scope="colgroup" colSpan={extra.length} className="tb-cp-sp-gruppe">{tt("Einträge")}</th> : null}
+            <Kopf k="verteilung" label="Verteilung" />
+          </tr>
+          <tr>
+            {STATUS.map((s) => <Kopf key={s.key} k={s.key} label={s.label} />)}
+            {extra.map((e) => <Kopf key={e.key} k={e.key} label={e.label} className="tb-matrix-summe" />)}
+          </tr>
+        </thead>
+        <tbody>
+          {zeilen.map((r) => <Zeile key={r.profil_id} id={r.profil_id} name={r.name} k={r.k} extra={extra} design />)}
+          {summe ? <Zeile id="TEAM" name={tt("TEAM GESAMT")} k={summe} summe extra={extra} design /> : null}
+        </tbody>
+      </table>
+    </div>
+  );
   return (
     // le défilement dans le cadre (téléphone) vient de la feuille : .tb-spiegel{overflow-x:auto;max-width:100%}
     <div className="tb-spiegel" role="region" aria-label={tt("Status-Spiegel")} tabIndex={0}>
