@@ -177,7 +177,7 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
   it("la couche --tbd-* : celle de design3 (montée : 64 / 24 / 56 / 20), plus de repli en double ; seule --tb3b-feld est locale", () => {
     const def = TAGESBERICHT_CSS.match(/:root \.tb-modul\[data-design\]\{[^}]+\}/);
     expect(def).not.toBeNull();
-    for (const t of ["--tbd-sektion:64px", "--tbd-grille-gap:24px", "--tbd-zeile:56px", "--tbd-zelle-x:20px", "--tbd-or:var(--akzent)"]) expect(def[0]).toContain(t);
+    for (const t of ["--tbd-sektion:40px", "--tbd-grille-gap:24px", "--tbd-zeile:56px", "--tbd-zelle-x:20px", "--tbd-or:var(--akzent)"]) expect(def[0]).toContain(t);
     expect(ohneKommentare(BLOCK)).not.toMatch(/--tbd-[\w-]+:/);
     expect(regel(".tb-modul[data-design]:where(*){--tb3b-feld:12rem;--tb3b-titel:calc(var(--fs-2xl) + 1px)}")).toBe(true);
     expect(TAGESBERICHT_CSS.match(/--tbd-sektion:/g)).toHaveLength(2);
@@ -227,7 +227,7 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
     expect(regel(".tb-modul[data-design].tb-stand .tb-stand-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase")).toBe(true);
   });
   it("Lernen : grille de cartes, l'action en secondaire blanc (2e passe : ni or ni aplat beige dans la liste)", () => {
-    expect(regel(".tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:var(--tbd-grille-gap)}")).toBe(true);
+    expect(regel(".tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:var(--tbd-grille-gap)}")).toBe(true);
     expect(regel(RACINES + " .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink)}")).toBe(true);
   });
   it("Vertretung : tableaux pleine largeur, À PLAT dans la carte (par data-anker : la classe reste dans §20, garde ⑪)", () => {

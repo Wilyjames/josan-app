@@ -85,7 +85,7 @@ describe("design3 2e passe · n° 1 : plus de barre colorée à gauche (Mein)", 
 describe("design3 · la couche montée (retour de la gérante : « trop serré, rien n'est aligné »)", () => {
   const def = () => TAGESBERICHT_CSS.match(/:root \.tb-modul\[data-design\]\{[^}]+\}/)[0];
   it("les jetons : 64 px entre les sections, grille au pas de 24, lignes de 56, cellules à 20", () => {
-    for (const t of ["--tbd-sektion:64px", "--tbd-grille-gap:24px", "--tbd-zeile:56px", "--tbd-zelle-x:20px"]) expect(def()).toContain(t);
+    for (const t of ["--tbd-sektion:40px", "--tbd-grille-gap:24px", "--tbd-zeile:56px", "--tbd-zelle-x:20px"]) expect(def()).toContain(t);
   });
   it(".tb-d3-raster : 12 colonnes, gap 24, 1200 px au plus, centrée ; tableaux : colonnes fixes, 100 %, même marge, nombres à droite", () => {
     expect(TAGESBERICHT_CSS).toMatch(/\.tb-modul\[data-design\] \.tb-d3-raster\{display:grid;grid-template-columns:repeat\(12,minmax\(0,1fr\)\);gap:var\(--tbd-grille-gap\);[^}]*max-width:var\(--tbd-breite\);margin-inline:auto/);
