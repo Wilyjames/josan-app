@@ -88,7 +88,7 @@ function AaMenue() {
   );
 }
 
-export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false, weiter = null }) {
+export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false, weiter = null, onAufgaben = null }) {
   const [eigen, setEigen] = useState(null);
   const telefon = useTelefon(designAn());
   const gesteuert = profil !== undefined;
@@ -145,6 +145,13 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
                   </button>
                 ) : weiter && weiter.ende ? (
                   <span className="tb-heute-ende" data-anker="tagesbericht.leser.weiter-ende">{tt("Alle Berichte von heute durchgesehen")}</span>
+                ) : null}
+                {/* HOTFIX 27.11 (clé design ; posé par TagesberichteTeam, leitung) : « Aufgaben bearbeiten » ouvre le Stamm sur les
+                    Funktionen de la personne lue. Absent : la barre d'hier. */}
+                {onAufgaben ? (
+                  <button type="button" className="tb-knopf tb-lz-aufgaben" data-anker="tagesbericht.leser.aufgaben" onClick={() => onAufgaben(aktiv)}>
+                    {tt("Aufgaben bearbeiten")}
+                  </button>
                 ) : null}
                 {telefon ? <AaMenue /> : null}
               </div>
