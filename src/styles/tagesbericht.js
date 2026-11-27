@@ -2941,5 +2941,10 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:nth-of-type(1){grid-column:1/span 6}
   .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:nth-of-type(2){grid-column:7/span 6;justify-content:flex-end}
 }
+/* H14 · Stamm › Einstellungen (≥ 1280) : « Übernehmen » sur la ligne de « von » et « bis » (il tombait seul sous un filet,
+   une rangée de 70 px pour un bouton) */
+@media(min-width:1280px){
+  .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>.tb-werkzeug:has(>[data-aktion=einstellung]){grid-column:3/-1;grid-row:2;align-self:end;padding-top:0;border-top:0}
+}
 /* ====== fin M3 · train8 ====== */
 `;
