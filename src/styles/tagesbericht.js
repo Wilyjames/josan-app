@@ -1703,9 +1703,9 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr.tb-matrix-summe[data-person]>*{border-top:0;background:transparent}
   .tb-modul[data-design] .tb-cp .tb-spiegel>table>tbody>tr.tb-matrix-summe[data-person]>th:first-child{border-bottom:1px solid var(--tbd-line-weich)}
 }
-/* R4 · les tableaux du Cockpit (Erfasste Tage, Arbeitsstunden) en tablette : les en-têtes ne se coupent plus (« ER-FASST »,
+/* R4 · les tableaux du Cockpit (Erfasste Tage, Arbeitsstunden) en tablette et à 1280 avec le menu : les en-têtes ne se coupent plus (« ER-FASST »,
    « EIN-SATZ-TAGE ») — largeurs au contenu, en-têtes d'une pièce ; s'il le faut, le tableau défile dans SA carte. */
-@container tbcp (max-width:860px){
+@container tbcp (max-width:1060px){
   .tb-modul[data-design] .tb-cp .tb-matrix.tb-cp-tabelle[data-matrix]>table{table-layout:auto;min-width:100%;width:max-content}
   .tb-modul[data-design] .tb-cp .tb-matrix.tb-cp-tabelle[data-matrix]>table>thead :is(th,td){white-space:nowrap;hyphens:manual;letter-spacing:.03em}
   .tb-modul[data-design] .tb-cp .tb-matrix.tb-cp-tabelle[data-matrix]>table :is(th,td){padding-inline:var(--tbd-s3)}
@@ -1715,6 +1715,11 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
    avec le menu, elles reviennent à 1160, quand le travail retrouve ses 480 px. */
 @media(min-width:1024px) and (max-width:1159.98px){
   :root:has(aside.side) .tb-modul[data-design] .tb-zwei[data-tag="ja"]{display:flex;flex-direction:column;align-items:stretch;gap:var(--tbd-grille-gap)}
+}
+/* R8b · Mein › Woche avec le menu entre 1024 et 1439 : la colonne de droite passe sous la semaine (capture de la propriétaire :
+   coupée à 1157) ; les deux colonnes reviennent à 1440. */
+@media(min-width:1024px) and (max-width:1439.98px){
+  :root:has(aside.side) .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:flex;flex-direction:column;align-items:stretch;gap:var(--tbd-grille-gap)}
 }
 /* ====== fin M3 responsive · partie A ====== */
 
@@ -2493,7 +2498,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
    1024 · 1280 · 1440 · 1920 · 2560 (audit Playwright, docs/tagesbericht/RENDU-RESPONSIVE.md). Tout sous .tb-modul[data-design]
    (clé AUS : aucune règle ne prend) ; jetons seulement, aucune taille brute, aucun hex, aucune position collante. Les tranches
    de largeur s'écrivent en @media imbriquées. ====== */
-.tb-modul[data-design].tb-modul{--tb3r-namenspalte:8.5rem}
+.tb-modul[data-design].tb-modul{--tb3r-namenspalte:8.5rem;--tb3r-quartal:7rem;--tb3r-zeitfeld:9rem;--tb3r-kwtag:6.5rem}
 /* R1 · tablettes et téléphones (≤ 1024) : cibles tactiles de 44 px — la barre de période (segments, flèches, Heute), les
    flèches de Lesen et du Vertretungsplan, le filtre du Stand. La piste segmentée suit (44 + 2 × 4). */
 @media(max-width:1024px){
@@ -2536,6 +2541,8 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] .tb-lz-bericht nav.tb-navi>.tb-navi-pfeil{width:var(--tap);height:var(--tap)}
 }
 .tb-modul[data-design] .tb-zt .tb-ziel-tafel :is(th,td){hyphens:manual}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix :is(th,td){hyphens:manual}
+@media(max-width:1024px){.tb-modul[data-design] .tb-zt .tb-ziel-tafel th{overflow-wrap:normal;letter-spacing:0}}
 .tb-modul[data-design] .tb-zt .tb-ziel-tafel :is(th,td):first-child{width:max(14%,var(--tb3r-namenspalte))}
 @media(max-width:640px){
   .tb-modul[data-design] .tb-tk-person{padding-inline:var(--tbd-s3)}
@@ -2570,7 +2577,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-cp [data-kachel=offen]{--tb3r-kpi:var(--tbd-warn);--tb3r-kpi-fl:var(--tbd-warn-fl);--tb3r-kpi-zeichen:"!"}
 .tb-modul[data-design] .tb-cp [data-kachel=stunden]{--tb3r-kpi:var(--tbd-info);--tb3r-kpi-fl:var(--tbd-info-fl);--tb3r-kpi-zeichen:"◷"}
 .tb-modul[data-design] .tb-cp [data-kachel=schnitt]{--tb3r-kpi:var(--tbd-nacht);--tb3r-kpi-fl:color-mix(in oklab,var(--tbd-nacht) 12%,var(--tbd-card));--tb3r-kpi-zeichen:"Ø"}
-.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-ueber{display:flex;align-items:center;gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-ueber{display:flex;align-items:center;gap:var(--tbd-s2);letter-spacing:.03em;hyphens:manual}
 .tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-ueber::before{content:var(--tb3r-kpi-zeichen,"•");display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s5);height:var(--tbd-s5);border-radius:999px;background:var(--tb3r-kpi-fl);color:var(--tb3r-kpi);font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:0}
 .tb-modul[data-design] .tb-cp .tb-cp-kachel .tb-cp-zahl{font-size:calc(var(--tbd-t-lg) * 2)}
 .tb-modul[data-design] .tb-cp button.tb-cp-mini .tb-cp-zahl{color:var(--tbd-ink)}
@@ -2637,8 +2644,8 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design]>[role=tabpanel][data-panel=lesen]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--tbd-s4);row-gap:var(--tbd-s4)}
 .tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>*{grid-column:1/-1;min-width:0}
 .tb-modul[data-design]>[role=tabpanel][data-panel=lesen]>.tb-nur-lesen-zeile{grid-column:1;grid-row:1;justify-self:start;margin:0}
-.tb-modul[data-design] > [role=tabpanel][data-panel=lesen] > .tb-schriftwahl{grid-column:2;grid-row:1;justify-self:end;margin:0}
-@media(max-width:640px){.tb-modul[data-design] > [role=tabpanel][data-panel=lesen] > .tb-schriftwahl{grid-column:1/-1;grid-row:auto;justify-self:stretch}}
+.tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl{grid-column:2;grid-row:1;justify-self:end;margin:0}
+@media(max-width:640px){.tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl{grid-column:1/-1;grid-row:auto;justify-self:stretch}}
 /* E2 · les onglets Jahr · Monat · KW · Tag du rapport lu : le même contrôle segmenté plat que la barre de période */
 .tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]{display:inline-flex;align-self:flex-start;flex-wrap:nowrap;gap:0;max-width:100%;margin:0;padding:var(--tbd-s1);box-sizing:border-box;border:0;border-radius:var(--tbd-r);background:var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-lz-bericht .tb-werkzeug[role=tablist]>button.tb-reiter{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:calc(var(--tap) * 2);min-height:calc(var(--tap) - var(--tbd-s2));margin:0;padding:0 var(--tbd-s3);border:0;border-radius:var(--tbd-r-s);background:transparent;box-shadow:none;color:var(--tbd-muted);font-size:var(--tbd-t-sm);font-weight:500}
@@ -2649,4 +2656,61 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 @media(min-width:641px){.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-nur-lesen-zeile+*{margin-top:calc(var(--tbd-s4) - var(--tbd-sektion))}}
 @media(max-width:640px){.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-nur-lesen-zeile+*{margin-top:calc(var(--tbd-s3) - var(--tbd-sektion))}}
 /* ====== fin M3 · aucun orphelin en tête d'onglet ====== */
+/* ====== M3 · lot 2 de M8 (captures de la propriétaire, ~1500 px) : Ziele sans Hindernisse, Mein Tag et Mein Woche en couleur.
+   CSS seul sous la clé design (le JSX de TagEditor n'est pas touché). ====== */
+/* F1 · Team › Ziele : « plus de Hindernisse » — la Hindernis-Tafel ne s'affiche plus ; Funktionsziele vide en ligne fine
+   muted ; la phrase d'intro en 13 muted ; ‹ Q4 2026 › Heute en contrôle plat groupé à gauche (et non deux boutons aux bords) */
+.tb-modul[data-design] .tb-zt .tb-ziel-tafel-bereich{display:none}
+.tb-modul[data-design] .tb-zt-leer{padding:var(--tbd-s2) 0;border:0;border-top:1px solid var(--tbd-line-weich);border-radius:0;background:transparent;text-align:left}
+.tb-modul[data-design] .tb-zt .tb-ziel-zweck{margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-zt>nav.tb-navi{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:var(--tbd-s2);width:auto;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.tb-modul[data-design] .tb-zt>nav.tb-navi>.tb-navi-pfeil{display:inline-grid;place-items:center;flex:0 0 auto;width:calc(var(--tap) - var(--tbd-s1));height:calc(var(--tap) - var(--tbd-s1));min-width:0;min-height:0;margin:0;padding:0;border:1px solid var(--tbd-line);border-radius:var(--tbd-r-s);background:var(--tbd-card);box-shadow:none;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-zt>nav.tb-navi>strong{min-width:var(--tb3r-quartal);padding:0 var(--tbd-s2);font-size:var(--fs-lg);font-weight:600;text-align:center;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-zt>nav.tb-navi>.tb-navi-heute{min-height:calc(var(--tap) - var(--tbd-s1));margin:0;padding:0 var(--tbd-s3);border:0;border-radius:var(--tbd-r-s);background:transparent;box-shadow:none;color:var(--tbd-muted);font-weight:500}
+@media(max-width:1024px){.tb-modul[data-design] .tb-zt>nav.tb-navi>:is(.tb-navi-pfeil,.tb-navi-heute){width:auto;min-width:var(--tap);height:var(--tap);min-height:var(--tap)}}
+/* F2 · Mein › Tag : le statut en contrôle segmenté teinté (chaque statut sa pastille douce, l'actif plein et teinté) */
+@media(min-width:640px){.tb-modul[data-design] [role=radiogroup]:has(>button[role=radio][data-status]){display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1);max-width:100%;padding:0 var(--tbd-s1);box-sizing:border-box;border-radius:var(--tbd-r);background:var(--tbd-line-weich)}}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status]{--tb3r-st:var(--tbd-info);--tb3r-st-fl:var(--tbd-info-fl);display:inline-flex;align-items:center;gap:var(--tbd-s2);min-height:var(--tap);margin:0;padding:0 var(--tbd-s3);border:0;border-radius:var(--tbd-r-s);background:transparent;box-shadow:none;color:var(--tbd-body);font-weight:500}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status]::before{content:"";flex:0 0 auto;width:var(--tbd-s2);height:var(--tbd-s2);border-radius:999px;background:var(--tb3r-st)}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status]:hover{background:var(--tbd-card);color:var(--tbd-ink)}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status][aria-checked=true]{background:var(--tb3r-st-fl);color:var(--tb3r-st);font-weight:650;box-shadow:inset 0 0 0 1px var(--tb3r-st)}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status]:is([data-status=homeoffice],[data-status=schulung]){--tb3r-st:var(--tbd-ok);--tb3r-st-fl:var(--tbd-ok-fl)}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status]:is([data-status=aussendienst],[data-status=bereitschaft],[data-status=einsatz]){--tb3r-st:var(--tbd-warn);--tb3r-st-fl:var(--tbd-warn-fl)}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status]:is([data-status=urlaub],[data-status=frei],[data-status=feiertag]){--tb3r-st:var(--tbd-nacht);--tb3r-st-fl:color-mix(in oklab,var(--tbd-nacht) 12%,var(--tbd-card))}
+.tb-modul[data-design] [role=radiogroup]>button[role=radio][data-status][data-status=krank]{--tb3r-st:var(--tbd-gefahr);--tb3r-st-fl:var(--tbd-gefahr-fl)}
+/* F3 · Arbeitszeit : Von, Bis, la durée (chip info) et « Wie immer » sur UNE ligne compacte */
+.tb-modul[data-design] .tb-d3-zeit{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-d3-zeit>:is(.tb-d3-ueber,.tb-hinweis,p){flex:1 0 100%}
+.tb-modul[data-design] .tb-d3-zeit>.tb-d3-zeit-felder{flex:0 1 auto;flex-wrap:nowrap}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-zeit{flex:0 1 var(--tb3r-zeitfeld)}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden{min-height:calc(var(--tap) - var(--tbd-s1));border:0;border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-weight:650}
+/* F4 · la date : flèches de 36 près du titre ; « Noch nichts gespeichert » en pastille warn ; la barre basse neutre (jamais
+   verte avant un premier enregistrement) */
+.tb-modul[data-design] .tb-d3-datum{gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-d3-datum>.tb-navi-pfeil{width:calc(var(--tap) - var(--tbd-s2));height:calc(var(--tap) - var(--tbd-s2));min-width:0;min-height:0}
+@media(max-width:1024px){.tb-modul[data-design] .tb-d3-datum>.tb-navi-pfeil{width:var(--tap);height:var(--tap)}}
+.tb-modul[data-design] .tb-d3-gespeichert:not([data-ton]){background:var(--tbd-warn-fl);color:var(--tbd-warn)}
+.tb-modul[data-design] [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand]{background:var(--tbd-line-weich);color:var(--tbd-ink)}
+.tb-modul[data-design] [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand=fehler]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
+/* F5 · colonne de contexte : « Diese Woche » en lignes de 40,
+   erfasst ok-fl et offen warn-fl en pastilles, sans pointillés */
+.tb-modul[data-design] button.tb-miniwoche-tag{min-height:calc(var(--tap) - var(--tbd-s1))}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border:0}
+.tb-modul[data-design] :is([data-zustand=erfasst],[data-zustand=offen])>.tb-miniwoche-zustand{justify-self:start;padding:0 var(--tbd-s2);border-radius:999px}
+.tb-modul[data-design] [data-zustand=erfasst]>.tb-miniwoche-zustand{background:var(--tbd-ok-fl)}
+.tb-modul[data-design] [data-zustand=offen]>.tb-miniwoche-zustand{background:var(--tbd-warn-fl)}
+@media(max-width:1024px){.tb-modul[data-design] button.tb-miniwoche-tag{min-height:var(--tap)}}
+/* F6 · Mein › Woche : cartes jour de ~104 px (190 avant), statut en couleur (erfasst liseré et pastille ok, offen warn doux,
+   heute or, week-end muted), heures en chip teinté, « 3 / 5 Tage · Std. » en KPI teinté, Wochenvorrat vide en ligne fine */
+.tb-modul[data-design] button.tb-kw-tag{min-height:var(--tb3r-kwtag);grid-template-rows:auto auto auto auto;row-gap:var(--tbd-s1)}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--erfasst{box-shadow:inset 0 3px 0 var(--tbd-ok),var(--tbd-schatten)}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--offen{border:1px solid color-mix(in oklab,var(--tbd-warn) 30%,var(--tbd-card));background:color-mix(in oklab,var(--tbd-warn-fl) 60%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--heute{border-color:var(--tbd-or);box-shadow:inset 0 0 0 1px var(--tbd-or)}
+.tb-modul[data-design] button.tb-kw-tag>.tb-kw-stunden{padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-size:var(--tbd-t-sm)}
+.tb-modul[data-design] .tb-kw>p[role=status]>.tb-kw-fortschritt{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-kw>p[role=status]>.tb-kw-stunden{background:var(--tbd-info-fl);color:var(--tbd-info)}
+.tb-modul[data-design] section.tb-vorrat[data-zustand=leer]{gap:var(--tbd-s1);padding:var(--tbd-s3) 0;border:0;border-top:1px solid var(--tbd-line-weich);border-radius:0;background:transparent;box-shadow:none}
+.tb-modul[data-design] section.tb-vorrat[data-zustand=leer] .tb-vorrat-meldung{margin:0;font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-kw-rechts>*{min-width:0}
+/* ====== fin M3 · lot 2 de M8 ====== */
 `;
