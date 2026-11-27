@@ -151,7 +151,7 @@ describe("③ Mein / Lesen (Monat, KW) et « Diese Woche » — les mêmes marqu
   it("« Diese Woche » : le marqueur devant le mot de l'état (Urlaub = U, Krank = K, Schulung = S, offen = !)", () => {
     karte({ [M]: "an", [DS]: "an" });
     const html = renderToStaticMarkup(<MiniWoche bericht={bericht} datum={KW48[2]} heute={HEUTE} onTagOeffnen={() => {}} />);
-    const marken = [...html.matchAll(/data-datum="([^"]+)"[\s\S]*?tb-miniwoche-zustand"(?: data-marken="ja")?>(?:<span class="tb-marke tb-marke--([a-z]+)")?/g)].map((x) => [x[1], x[2] || null]);
+    const marken = [...html.matchAll(/data-datum="([^"]+)"[\s\S]*?tb-miniwoche-zustand"(?: data-marken="ja" data-art="[a-z]+")?>(?:<span class="tb-marke tb-marke--([a-z]+)")?/g)].map((x) => [x[1], x[2] || null]);
     expect(marken).toEqual(KW48.map((d, i) => [d, ERWARTET_A[i]]));
   });
 });

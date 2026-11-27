@@ -126,16 +126,19 @@ describe("② les états et les heures (la règle de la KW-Leiste)", () => {
     expect(KW48.map(zustand)).toEqual(["erfasst", "offen", "offen", "kommt", "erfasst", "frei", "frei"]);
     expect(zeile(h, "2026-11-23")).toContain("erfasst");
     expect(zeile(h, "2026-11-23")).toContain("8,5 Std.");
-    expect(zeile(h, "2026-11-23")).toMatch(/class="tb-miniwoche-status tb-status-buero"[^>]*>Büro</);
+    // M3 · hotfix « Diese Woche » (décision de la propriétaire, 27.11.2026) : le statut REMPLACE le mot « erfasst », dans la
+    //  colonne d'état, avec le marqueur de la légende (✓ pour un statut de travail, F pour Frei) ; plus de pastille près de la date
+    expect(zeile(h, "2026-11-23")).toMatch(/class="tb-miniwoche-zustand" data-marken="ja" data-art="erfasst"><span class="tb-marke tb-marke--erfasst"[^>]*>✓<\/span>Büro</);
+    expect(zeile(h, "2026-11-23")).not.toContain("tb-miniwoche-status");
     expect(zeile(h, "2026-11-24")).toContain("offen");
     expect(zeile(h, "2026-11-25")).toContain("heute");
     expect(zeile(h, "2026-11-26")).toContain("kommt noch");
-    expect(zeile(h, "2026-11-27")).toMatch(/class="tb-miniwoche-status tb-status-frei"[^>]*>Frei</);
+    expect(zeile(h, "2026-11-27")).toMatch(/class="tb-miniwoche-zustand" data-marken="ja" data-art="frei"><span class="tb-marke tb-marke--frei"[^>]*>F<\/span>Frei</);
     expect(zeile(h, "2026-11-28")).toContain("frei");
     for (const d of KW48.slice(1)) expect(zeile(h, d), d).not.toContain("Std.");
     // jamais la couleur seule : chaque état a son mot (et sa marque, cachée au lecteur d'écran)
     //  M3 · légende (27.11.2026) : la marque est le marqueur unique de l'état (✓, !, U, K, S, F, FT ; caché au lecteur d'écran)
-    for (const d of KW48) expect(zeile(h, d), d).toMatch(/class="tb-miniwoche-zustand"[^>]*>(<span (class="tb-marke [^"]*" data-marke="[a-z]+" )?aria-hidden="true">[^<]*<\/span>)?[a-z ]+</);
+    for (const d of KW48) expect(zeile(h, d), d).toMatch(/class="tb-miniwoche-zustand"[^>]*>(<span (class="tb-marke [^"]*" data-marke="[a-z]+" )?aria-hidden="true">[^<]*<\/span>)?[\p{L} ]+</u);
     // la ligne de la semaine compte EXACTEMENT ce que la liste montre (train11 : wocheAnsicht) — 2 lignes « erfasst »
     expect(miniTeil(h)).toContain("2 von 5 Arbeitstagen erfasst · 8,5 Std.");
   });

@@ -181,7 +181,8 @@ describe("A2 · « Diese Woche » : le vrai statut, et une somme qui compte la l
   it("le rendu (clé AN) : la pastille teintée Urlaub, « erfasst », la ligne « 2 von 5 Arbeitstagen erfasst »", () => {
     karte(AN);
     const h = mein(bericht("urlaub"));
-    expect(zeile(h, HEUTE)).toMatch(/<span class="tb-miniwoche-status tb-status-urlaub" data-status="urlaub">Urlaub<\/span>/);
+    // M3 · hotfix « Diese Woche » (27.11.2026) : le statut dans la colonne d'état, avec son marqueur U (plus de pastille)
+    expect(zeile(h, HEUTE)).toMatch(/<span class="tb-miniwoche-zustand" data-marken="ja" data-art="urlaub"><span class="tb-marke tb-marke--urlaub"[^>]*>U<\/span>Urlaub<\/span>/);
     expect(zeile(h, HEUTE)).toContain("erfasst");
     expect(zeile(h, HEUTE)).not.toContain("frei");
     expect(miniTeil(h)).toContain("2 von 5 Arbeitstagen erfasst · 8,5 Std.");
@@ -199,7 +200,7 @@ describe("A2 · « Diese Woche » : le vrai statut, et une somme qui compte la l
     // le rendu : MiniWoche lit `lokal`
     const h = renderToStaticMarkup(<MiniWoche bericht={b} datum={HEUTE} heute={HEUTE} onTagOeffnen={() => {}}
       lokal={{ datum: HEUTE, status: "urlaub", von: null, bis: null, erfasst: true }} />);
-    expect(h).toContain('data-status="urlaub">Urlaub</span>');
+    expect(h).toContain('data-art="urlaub"><span class="tb-marke tb-marke--urlaub" data-marke="urlaub" aria-hidden="true">U</span>Urlaub</span>');
   });
   it("vue KW (clé AN) : la progression compte la semaine montrée — un jour posé Feiertag sort des Arbeitstage, le week-end saisi se dit à part ; AUS : la règle d'hier", () => {
     const b = { ...bericht("buero"), tage: [
