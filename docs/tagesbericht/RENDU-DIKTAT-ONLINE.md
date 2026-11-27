@@ -40,8 +40,10 @@ n'importe quel champ.
 ## Bancs
 
 `src/modules/tagesbericht/__tests__/diktat-online.test.jsx` (neuf) : en ligne sans accord, avec accord, local
-disponible, API absente, clé éteinte, erreur réseau, insertion au curseur. Commande demandée : voir le rapport
-(résultat du run complet).
+disponible, API absente, clé éteinte, erreur réseau, insertion au curseur. Commande demandée
+(`timeout 1500 npx vitest run src/modules/tagesbericht src/__tests__/design.schrift-einheitlich.test.js src/__tests__/styles`)
+sur 6964dd7c0c : **136 fichiers verts, 2827 tests verts, 1 sauté, 0 échec** (dont josan-diktat, *-aus-empreintes,
+design3-feuille, styles).
 
 ## Captures
 
