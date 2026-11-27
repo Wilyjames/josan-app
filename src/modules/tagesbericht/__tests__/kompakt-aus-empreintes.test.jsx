@@ -79,6 +79,8 @@ const FAELLE = {
 // la case « Wer liest meinen Bericht? » descend en bas de la colonne de contexte (n° 13) ; aucune autre carte ne bouge.
 // M8 design3 r2 : mêmes cartes re-mesurées — l'en-tête du jour (n° 3), kompakt garde « Zielbezug & Hindernisse » (audit 1.4)
 // et le lien « Datenschutz & meine Daten » au pied de la colonne (datenschutz AUS) ; aucune autre carte ne bouge.
+// M3 train10 (clé design) : sous les deux cartes « saisie an… », « team cockpit » seul re-mesuré — la colonne « Verteilung »
+// du Status-Spiegel dit la part dominante en texte, sans mini-barre ; aucune autre case, aucune autre carte ne bouge.
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -174,7 +176,7 @@ const EMPREINTE = {
     "mein gestern": "c35244d43ead6e2cb63287767925a70c2748dd824f841aa23550a0942acb650d",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
     "mein band": "8dc3ea633e11c30256316f3caa13308f4b2f294aec85a5c15d3f05fe002a6f0f",
-    "team cockpit": "0c0130cb64d3360cc6c5205d81e8daec150b09de902ac8abf80163ca23011042",
+    "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
@@ -200,7 +202,7 @@ const EMPREINTE = {
     "mein gestern": "c35244d43ead6e2cb63287767925a70c2748dd824f841aa23550a0942acb650d",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
     "mein band": "8dc3ea633e11c30256316f3caa13308f4b2f294aec85a5c15d3f05fe002a6f0f",
-    "team cockpit": "0c0130cb64d3360cc6c5205d81e8daec150b09de902ac8abf80163ca23011042",
+    "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",

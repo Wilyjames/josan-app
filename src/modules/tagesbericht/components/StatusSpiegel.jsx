@@ -58,6 +58,26 @@ function Balken({ status }) {
   );
 }
 
+/** train10 (clé design seule) : la charte écarte les mini-barres — la colonne « Verteilung » dit la part DOMINANTE en
+ *  texte (« 78 % Büro »), le reste de la répartition pour le lecteur d'écran seulement ; aucun statut : un tiret muted. */
+export function dominanz(status) {
+  const teile = balkenTeile(status);
+  if (!teile.length) return null;
+  const d = teile.reduce((a, t) => (t.n > a.n ? t : a), teile[0]);
+  const pz = (t) => Math.round(t.anteil * 100) + " %";
+  return { key: d.key, text: pz(d) + " " + tt(d.label), rest: teile.filter((t) => t !== d).map((t) => tt(t.label) + " " + pz(t)).join(", ") };
+}
+
+function Anteil({ status }) {
+  const d = dominanz(status);
+  if (!d) return <span className="tb-cp-sp-anteil" data-leer="ja">—<span className="tb-cp-sp-sr">{tt("Kein Status erfasst")}</span></span>;
+  return (
+    <span className="tb-cp-sp-anteil" data-status={d.key}>
+      {d.text}{d.rest ? <span className="tb-cp-sp-sr">{", " + d.rest}</span> : null}
+    </span>
+  );
+}
+
 function Zeile({ id, name, k, summe, extra = EXTRA, design = false }) {
   const kz = k || {};
   const st = kz.status || {};
@@ -68,7 +88,7 @@ function Zeile({ id, name, k, summe, extra = EXTRA, design = false }) {
       <th scope="row">{name}</th>
       {STATUS.map((s) => <td key={s.key} className="tb-matrix-zelle" data-status={s.key} data-null={null0(st[s.key])}>{z(st[s.key])}</td>)}
       {extra.map((e) => <td key={e.key} className="tb-matrix-summe" data-wert={e.key} data-null={null0(kz[e.key])}>{z(kz[e.key])}</td>)}
-      <td><Balken status={st} /></td>
+      <td>{design ? <Anteil status={st} /> : <Balken status={st} />}</td>
     </tr>
   );
 }

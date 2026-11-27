@@ -16,9 +16,10 @@
 //  (useSchwaerzen, le profil lu) — la leitung schwärzt un texte d'autrui ; le serveur juge le droit (42501 sinon).
 //  Aucun droit neuf : ce lecteur n'est monté que pour la leitung (TagesberichteTeam). Clé AUS : le rendu d'hier.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import MeinTagesbericht from "./MeinTagesbericht.jsx";
+import SchriftWahl from "./SchriftWahl.jsx";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { REGISTERFARBEN } from "../konstanten.js";
 import { farbeFuer } from "../farben.js";
@@ -50,8 +51,46 @@ function LeserMitSchwaerzen({ profil, ...rest }) {
  *           namen?: Object<string,string>, onWahl?: (profil_id: string|null) => void,
  *           datum?: string|null, ansicht?: string|null, laden?: boolean }} props
  */
+// ---- M3 train10 (clé design seule) : au téléphone, « Schrift » et « Größe » dans un menu compact « Aa » --------------
+/** La barre Schrift / Größe faisait une rangée seule au-dessus du rapport (≤ 640). Au téléphone, et sous la clé design
+ *  seulement, un bouton « Aa » se pose sur la ligne de « ‹ Andere Person » et ouvre la même paire (SchriftWahl) juste
+ *  dessous ; la barre du panneau se tait au téléphone (feuille). Sans matchMedia (rendu serveur, bancs) : faux, rien ne
+ *  change. Clé AUS : jamais lu, jamais abonné. */
+const TELEFON = "(max-width: 640px)";
+const telefonJetzt = () => { try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && !!window.matchMedia(TELEFON).matches; } catch { return false; } };
+function useTelefon(an) {
+  const [t, setT] = useState(() => (an ? telefonJetzt() : false));
+  useEffect(() => {
+    if (!an) return undefined;
+    let mq = null;
+    try { mq = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia(TELEFON) : null; } catch { mq = null; }
+    if (!mq) return undefined;
+    const neu = () => setT(!!mq.matches);
+    neu();
+    if (typeof mq.addEventListener === "function") { mq.addEventListener("change", neu); return () => mq.removeEventListener("change", neu); }
+    return undefined;
+  }, [an]);
+  return an && t;
+}
+
+/** Le bouton « Aa » et son volet (rendu seulement ouvert) : deux enfants de la ligne « ‹ Andere Person ». */
+function AaMenue() {
+  const [offen, setOffen] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <button type="button" className="tb-knopf tb-knopf--leise tb-lz-aa" data-anker="tagesbericht.leser.aa" aria-expanded={offen} aria-controls={id}
+        aria-label={tt("Schrift und Größe")} onClick={() => setOffen((o) => !o)} onKeyDown={(e) => { if (e.key === "Escape") setOffen(false); }}>
+        <span aria-hidden="true">Aa</span>
+      </button>
+      {offen ? <div className="tb-lz-aa-feld" id={id}><SchriftWahl /></div> : null}
+    </>
+  );
+}
+
 export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false, weiter = null }) {
   const [eigen, setEigen] = useState(null);
+  const telefon = useTelefon(designAn());
   const gesteuert = profil !== undefined;
   const aktiv = gesteuert ? profil : eigen;
   const waehlen = (id) => { if (!gesteuert) setEigen(id); if (onWahl) onWahl(id); };
@@ -107,6 +146,7 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
                 ) : weiter && weiter.ende ? (
                   <span className="tb-heute-ende" data-anker="tagesbericht.leser.weiter-ende">{tt("Alle Berichte von heute durchgesehen")}</span>
                 ) : null}
+                {telefon ? <AaMenue /> : null}
               </div>
               {tagesberichtDatenschutzAn() ? (
                 <LeserMitSchwaerzen key={vueKey} profil={aktiv} nurLesen nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />

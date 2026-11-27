@@ -405,7 +405,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           ? <><TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} /><FristenWoche heute={heute} /></>
           : <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />)}
         {reiter === "kalender" && (
-          <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen} />
+          <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen}
+            onMonatWaehlen={(j, m) => { setArt("monat"); setAnker(`${j}-${zwei(m)}-01`); }} />
         )}
         {/* Lot « Schrift » : sous tagesbericht:design, « Schrift » et « Größe » du lecteur en tête de Lesen — dans le MÊME
             emplacement d'enfant (fragment sous la clé seulement) : clé AUS, l'arbre et les useId d'hier, à l'octet.

@@ -15,7 +15,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { DAYS_S, berlinTagPlus } from "../../../lib/dates.js";
+import { DAYS_S, MONATE, berlinTagPlus } from "../../../lib/dates.js";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { STATUS, STATUS_KEYS, REGISTERFARBEN, statusLabel } from "../konstanten.js";
 import { tagErfasst, sollTage, monatsGitter } from "../logic.js";
@@ -111,7 +111,7 @@ const LEGENDE_ZUSTAND = [
  * @param {{ team: object|null, von: string, bis: string, heute: string, namen?: Object<string,string>,
  *           onTagOeffnen?: (profil_id: string, datum: string) => void, laden?: boolean, fehler?: string|null }} props
  */
-export default function TeamKalender({ team = null, von, bis, heute, namen = {}, onTagOeffnen = () => {}, laden = false, fehler = null }) {
+export default function TeamKalender({ team = null, von, bis, heute, namen = {}, onTagOeffnen = () => {}, onMonatWaehlen = () => {}, laden = false, fehler = null }) {
   const tage = useMemo(() => tageListe(von, bis), [von, bis]);
   const gitter = useMemo(() => gitterTage(tage), [tage]);
   const zeilen = useMemo(() => ((team && Array.isArray(team.personen)) ? team.personen : []).map((p) => {
@@ -126,13 +126,13 @@ export default function TeamKalender({ team = null, von, bis, heute, namen = {},
       const g = gitter.get(datum) || {};
       const wochenende = g.wochenende != null ? !!g.wochenende : wochentag(datum) >= 5;
       const erfasst = !!tag && !!tagErfasst(tag);
-      return { datum, tag, erfasst, offen: sollSet.has(datum) && !erfasst, wochenende, feiertag: !!g.feiertag, heute: datum === heute };
+      return { datum, tag, erfasst, offen: sollSet.has(datum) && !erfasst, soll: sollSet.has(datum), wochenende, feiertag: !!g.feiertag, heute: datum === heute };
     });
     return { p, name, zellen };
   }), [team, namen, tage, gitter, von, bis, heute]);
 
   if (fehler) return <p className="tb-fehler" role="alert">{String(fehler)}</p>;
-  if (designAn()) return <KalenderDesign zeilen={zeilen} tage={tage} laden={laden} onTagOeffnen={onTagOeffnen} />;
+  if (designAn()) return <KalenderDesign zeilen={zeilen} tage={tage} laden={laden} onTagOeffnen={onTagOeffnen} onMonatWaehlen={onMonatWaehlen} />;
 
   return (
     <section className="tb-teamkal" aria-label={tt("Teamkalender")} data-anker="tagesbericht.teamkalender">
@@ -191,9 +191,10 @@ const zellLabel = (name, z) => [name, datumText(z.datum), z.tag && z.tag.status 
  * collante, interdite par la maison : styles.test ②) — chaque rangée garde son nom pour le lecteur d'écran (tb-tk-sr).
  * Téléphone : une vraie vue, une carte par personne avec ses chiffres et son mois en sept colonnes.
  */
-function KalenderDesign({ zeilen, tage, laden, onTagOeffnen }) {
+function KalenderDesign({ zeilen, tage, laden, onTagOeffnen, onMonatWaehlen }) {
   const wt = (d) => tt(DAYS_S[wochentag(d)] || "");
   const versatz = tage.length ? Math.max(0, wochentag(tage[0])) : 0;
+  const jahr = jahrMonate(zeilen, tage);
   return (
     <section className="tb-teamkal tb-tk" aria-label={tt("Teamkalender")} data-anker="tagesbericht.teamkalender">
       {laden ? <p className="tb-tk-leer">{tt("Tagesberichte werden geladen …")}</p> : null}
@@ -236,7 +237,7 @@ function KalenderDesign({ zeilen, tage, laden, onTagOeffnen }) {
               ))}
             </div>
           </div>
-          <ul className="tb-tk-liste" aria-label={tt("Teamkalender")}>
+          {jahr ? <JahrMonate monate={jahr} onMonatWaehlen={onMonatWaehlen} /> : <ul className="tb-tk-liste" aria-label={tt("Teamkalender")}>
             {zeilen.map(({ p, name, zellen }) => {
               const n = (f) => zellen.filter(f).length;
               const erfasst = n((z) => z.erfasst), offen = n((z) => z.offen && !z.erfasst);
@@ -260,7 +261,7 @@ function KalenderDesign({ zeilen, tage, laden, onTagOeffnen }) {
                 </li>
               );
             })}
-          </ul>
+          </ul>}
           <ul className="tb-legende tb-tk-legende" aria-label={tt("Legende")}>
             {LEGENDE_ZUSTAND.map(([k, l]) => (
               <li key={k}><span className={`tb-legende-punkt ${k}`} aria-hidden="true" />{tt(l)}</li>
@@ -272,5 +273,55 @@ function KalenderDesign({ zeilen, tage, laden, onTagOeffnen }) {
         </>
       ) : null}
     </section>
+  );
+}
+
+// ---- M3 train10 (clé design seule) : Kalender › Jahr en vue resserrée sous 1025 px ------------------------------------
+/** Une année (plus de deux mois) : les 365 jours de chaque personne faisaient des milliers de px au téléphone. Sous 1025 px
+ *  (là où la liste de cartes remplace la grille), l'année se lit en douze mini-cartes de mois pour toute l'équipe : le nom
+ *  du mois, la quote teintée (≥ 90 vert, 70 à 89 ambre, < 70 rouge doux), une jauge fine (par pas de 5 %, posée par la
+ *  feuille : aucun style en ligne) et « n erfasst · m offen ». Un
+ *  tap ouvre le mois (période Monat). Les chiffres viennent des cases déjà calculées (sollTage, tagErfasst) : rien de neuf. */
+function jahrMonate(zeilen, tage) {
+  const keys = [...new Set(tage.map((d) => d.slice(0, 7)))];
+  if (keys.length <= 2) return null;
+  return keys.map((mk) => {
+    let soll = 0, erfasst = 0, offen = 0, heute = false;
+    for (const { zellen } of zeilen) for (const z of zellen) {
+      if (z.datum.slice(0, 7) !== mk) continue;
+      if (z.soll) soll += 1;
+      if (z.soll && z.erfasst) erfasst += 1;
+      if (z.offen) offen += 1;
+      if (z.heute) heute = true;
+    }
+    const quote = soll ? erfasst / soll : null;
+    const stufe = quote === null ? "leer" : quote >= 0.9 ? "ok" : quote >= 0.7 ? "warn" : "gefahr";
+    return { mk, jahr: +mk.slice(0, 4), monat: +mk.slice(5, 7), soll, erfasst, offen, quote, stufe, heute };
+  });
+}
+
+const prozent = (q) => (q === null ? "—" : Math.round(Math.min(1, q) * 100) + " %");
+
+function JahrMonate({ monate, onMonatWaehlen }) {
+  return (
+    <ul className="tb-tk-jahr" aria-label={tt("Monate")}>
+      {monate.map((m) => {
+        const name = tt(MONATE[m.monat - 1] || "");
+        const zahlen = m.soll ? `${m.erfasst} ${tt("erfasst")}` + (m.offen ? ` · ${m.offen} ${tt("offen")}` : "") : tt("kein Soll");
+        return (
+          <li key={m.mk}>
+            <button type="button" className="tb-tk-monat" data-monat={m.mk} data-stufe={m.stufe} data-heute={m.heute ? "ja" : undefined}
+              aria-label={[name + " " + m.jahr, prozent(m.quote), zahlen].join(" · ")} onClick={() => onMonatWaehlen(m.jahr, m.monat)}>
+              <span className="tb-tk-monat-kopf" aria-hidden="true">
+                <span className="tb-tk-monat-name">{name}</span>
+                <span className="tb-tk-monat-quote">{prozent(m.quote)}</span>
+              </span>
+              <span className="tb-tk-monat-jauge" aria-hidden="true"><span data-fuell={m.quote === null ? 0 : Math.round(Math.min(1, m.quote) * 20) * 5} /></span>
+              <span className="tb-tk-monat-zahlen" aria-hidden="true">{zahlen}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

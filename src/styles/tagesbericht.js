@@ -2993,4 +2993,51 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] [role=tabpanel][data-panel=lesen]:has(>.tb-schriftwahl:first-child){row-gap:var(--tbd-s2)}
 }
 /* ====== fin M3 · train9 ====== */
+/* ====== M3 · train10 (clé design seule ; JSX sous la clé) : Jahr resserré, « Aa » au téléphone, Verteilung en texte ====== */
+/* T1 · Kalender › Jahr sous 1025 px : douze mini-cartes de mois (2 colonnes au téléphone, 4 de 641 à 1024) au lieu des
+   365 jours de chaque personne ; un tap ouvre le mois. La légende des jours se tait (elle ne parle pas aux mois). */
+.tb-modul[data-design] .tb-tk-jahr{display:none}
+@media(max-width:1024px){
+  .tb-modul[data-design] .tb-tk-jahr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tbd-s3);margin:0;padding:0;list-style:none}
+  .tb-modul[data-design] .tb-tk-jahr~.tb-tk-legende{display:none}
+}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-tk-jahr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.tb-modul[data-design] .tb-tk-jahr>li{display:flex;min-width:0;margin:0;padding:0}
+.tb-modul[data-design] .tb-tk-jahr .tb-tk-monat{display:flex;flex-direction:column;align-items:stretch;gap:var(--tbd-s2);width:100%;min-width:0;min-height:var(--tap);margin:0;padding:var(--tbd-s3) var(--tbd-s4);box-sizing:border-box;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-card);box-shadow:var(--tbd-schatten);color:var(--tbd-ink);font-family:var(--jf);font-size:var(--fs-sm);text-align:left;cursor:pointer}
+.tb-modul[data-design] .tb-tk-jahr .tb-tk-monat:hover{border-color:var(--tbd-line)}
+.tb-modul[data-design] .tb-tk-jahr .tb-tk-monat:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:1px}
+.tb-modul[data-design] .tb-tk-jahr .tb-tk-monat[data-heute]{box-shadow:inset 0 2px 0 var(--tbd-or-tief),var(--tbd-schatten)}
+.tb-modul[data-design] .tb-tk-monat-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:var(--tbd-s2);min-width:0}
+.tb-modul[data-design] .tb-tk-monat-name{min-width:0;font-size:var(--fs-sm);font-weight:600;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-tk-monat-quote{font-size:var(--fs-md);font-weight:600;font-variant-numeric:tabular-nums;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-tk-monat[data-stufe=ok] .tb-tk-monat-quote{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-tk-monat[data-stufe=warn] .tb-tk-monat-quote{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-tk-monat[data-stufe=gefahr] .tb-tk-monat-quote{color:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-tk-monat-jauge{display:block;height:var(--tbd-s1);overflow:hidden;border-radius:999px;background:var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-tk-monat-jauge>span{display:block;width:0;height:100%;border-radius:999px;background:var(--tbd-line)}
+${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jauge>span[data-fuell=\"" + (i + 1) * 5 + "\"]{width:" + (i + 1) * 5 + "%}").join("\n")}
+.tb-modul[data-design] .tb-tk-monat[data-stufe=ok] .tb-tk-monat-jauge>span{background:var(--tbd-ok)}
+.tb-modul[data-design] .tb-tk-monat[data-stufe=warn] .tb-tk-monat-jauge>span{background:var(--tbd-warn)}
+.tb-modul[data-design] .tb-tk-monat[data-stufe=gefahr] .tb-tk-monat-jauge>span{background:color-mix(in oklab,var(--tbd-gefahr) 70%,var(--tbd-card))}
+.tb-modul[data-design] .tb-tk-monat-zahlen{font-size:var(--fs-xs);font-variant-numeric:tabular-nums;color:var(--tbd-muted)}
+/* T2 · Lesen au téléphone : la barre Schrift / Größe du panneau se tait ; « Aa » se pose sur la ligne de « ‹ Andere
+   Person » (à droite) et ouvre la même paire juste dessous, sur la largeur du rapport. */
+@media(max-width:640px){
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl{display:none}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]:has(>.tb-schriftwahl:first-child){row-gap:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-lz-zurueck:has(>.tb-lz-aa){flex-wrap:wrap;align-items:center}
+  .tb-modul[data-design] .tb-lz-zurueck:has(>.tb-lz-aa)>.tb-knopf:not(.tb-lz-aa){flex:0 1 auto;width:auto;justify-content:flex-start}
+  .tb-modul[data-design] .tb-lz-zurueck>.tb-lz-aa{flex:0 0 auto;min-width:var(--tap);min-height:var(--tap);margin-inline-start:auto;font-family:var(--jf);font-size:var(--fs-md);font-weight:600}
+  .tb-modul[data-design] .tb-lz-zurueck>.tb-lz-aa[aria-expanded=true]{border-color:var(--tbd-line);background:var(--tbd-line-weich)}
+  .tb-modul[data-design] .tb-lz-zurueck>.tb-lz-aa-feld{flex:1 0 100%;min-width:0}
+  .tb-modul[data-design] .tb-lz-aa-feld>.tb-schriftwahl{justify-content:flex-start}
+}
+/* T3 · Status-Spiegel, colonne « Verteilung » : la part dominante en texte (« 78 % Büro »), sans mini-barre ; le reste de
+   la répartition pour le lecteur d'écran seulement ; aucun statut : un tiret muted. */
+.tb-modul[data-design] .tb-cp-sp-anteil{display:inline-block;max-width:100%;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;line-height:1.3;color:var(--tbd-body);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-cp-sp-anteil[data-leer]{color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-cp-sp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* ====== fin M3 · train10 ====== */
 `;
