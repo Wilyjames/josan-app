@@ -314,7 +314,7 @@ const EMPREINTE_AN = {
   "team vertretung": "49d4ca2a43b131d4fa48d5df622959001bda7d9181954869b4edefd24b76dbda",
   "team auftraege": "1d4579b2cebd249425da5322701c85e95df1ce0763849621e1363bf22272c2c7",
   "team ablauf": "e369cf2142cb740deb6e7cfc19b5c53a37dc39af614787602c7b5a33c7d94809",
-  "team ziele": "929899027040e7ad744ed95ee72b75374f86450e6d8c97d5a4f365f7ec146fde",
+  "team ziele": "f051eb604942b2c1d76ddcb2b5b755f842c9770f9001c8302d245dfe54ff3461",
   "stand autonome": "efaff8d85e79faad3598fdca073cbc5d7ba3a334e520304df2adb9327daf989d",
   "stand autonome sous la bande": "ba35a55ec6c54685a178cc412861d7a27d4864afc1d652b955febe9f29793ec9"
 };
