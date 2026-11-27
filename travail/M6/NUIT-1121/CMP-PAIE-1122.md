@@ -332,3 +332,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 01:09:33Z → 01:10:25Z, Version 4c15df64, bundle index-a-efwa97.js. Carte INCHANGÉE (1206/e0d6a4a8ac3c).
   - cmp 1b24→8e72 et fc5a→8e72 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
   - Retour : redeploy de fc5a00fd16, puis supabase/rollback/20261126250000_…_inverse.sql. Repli rapide : tagesbericht:design → aus. (M8)
+- 2026-11-27T01:20:19Z · production · CLÉS ×6 entscheidungen en UN UPDATE || (ordre de la propriétaire : « tout allumé ») : anforderung_ueberfaellig, bestand_niedrig, fahrzeug_bedarf, lv_alarm, rechnung_fehlt, tausch_offen.
+  - Avant : staging posé à 01:03Z (cmp IDENTIQUE). GO indépendant sous réserve : tausch_offen monte sonstigeAntraege.uebersicht(), donc schichtenAbgleichen, un chemin déjà existant.
+  - Carte prod 1206/e0d6a4a8ac3c → 1212/efa327bf0988 = cible.
+  - cmp AVANT (--apres-an) et APRÈS : IDENTIQUE (40 l., 847cba1b…). +5 : 0 cloche ; err24 0.
+  - Retour : un UPDATE || des 6 clés à "aus". (M8)
