@@ -1682,8 +1682,8 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
    (bande, menu latéral), posées avant la couche design3b ; la partie B est en fin de feuille. ====== */
 /* R2 · la bande « Josan denkt mit » (bas de page, Team ET Mein) sur les bords du contenu, à toutes les largeurs : au bureau
    (1920, 2560) elle ne s'étire plus sur la page entière (1540 / 2164 px) mais tient les 1172 px du hub et des cartes. */
-:root:has(.tb-modul[data-design][data-anker]) .jd-band-ende{margin-inline:max(14px,calc((100% - 1172px) / 2))}
-@media(max-width:640px){:root:has(.tb-modul[data-design][data-anker]) .jd-band-ende{margin-inline:6px}}
+:root:has(.tb-modul[data-design][data-anker],.tb-modul[data-design][data-band]) .jd-band-ende{margin-inline:max(14px,calc((100% - 1172px) / 2))}
+@media(max-width:640px){:root:has(.tb-modul[data-design][data-anker],.tb-modul[data-design][data-band]) .jd-band-ende{margin-inline:6px}}
 /* R3 · Status-Spiegel en CARTES sous ~860 px de contenu (tablette, téléphone) : 13 colonnes ne tiennent pas sans couper
    « Außen-dienst » lettre à lettre ni défiler. Une carte par personne (le nom en tête, puis chaque chiffre sous son libellé,
    libellés écrits par la feuille depuis STATUS : aucun attribut neuf, empreintes AN et AUS inchangées), la barre de Verteilung sur toute la largeur ; TEAM GESAMT en dernier. */
@@ -2365,7 +2365,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-lernen-gruppe{gap:var(--tbd-s5);margin-top:var(--tbd-s6)}
 .tb-modul[data-design] .tb-lernen-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-lernen{max-width:var(--tbd-breite)}
-.tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:var(--tbd-grille-gap)}
+.tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:var(--tbd-grille-gap)}
 .tb-modul[data-design] .tb-lernen-liste>*{flex:0 0 calc((100% - 2 * var(--tbd-grille-gap)) / 3);min-width:0;box-sizing:border-box}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink)}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf:not(.tb-knopf-prim){border-color:transparent;background:transparent;color:var(--tbd-muted)}
@@ -2556,4 +2556,37 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] .tb-cp [data-block=spiegel]{--tb3r-sek:var(--tbd-warn);--tb3r-sek-fl:var(--tbd-warn-fl);--tb3r-sek-zeichen:"◫"}
 .tb-modul[data-design] .tb-cp-punkte{--tb3r-sek:var(--tbd-warn);--tb3r-sek-fl:var(--tbd-warn-fl);--tb3r-sek-zeichen:"!"}
 /* ====== fin M3 · révision 2 ====== */
+/* ====== M3 · RÉVISION 2, tout le module (« fais cela dans tout le module ») — Lernen, titres teintés de chaque écran, cartes
+   orphelines à GAUCHE (jamais centrées), pastilles de statut douces. ====== */
+/* D1 · Lernen (capture de la propriétaire, ~1536 px) : la grille de 12 en 3 colonnes à partir de 1280, 2 dès 641, 1 au
+   téléphone ; une carte seule part de la gauche ; chaque carte à la hauteur de son contenu (align-items:start) ; 12 px entre
+   le titre d'un groupe et ses cartes, 32 px entre les groupes ; cartes à 20 / 24, proposition en 15 / 600, « Wiederholt
+   sich… » en 13 muted ; actions sur une ligne, « Als Aufgabe übernehmen » en bouton secondaire compact, « Ablehnen » en texte. */
+.tb-modul[data-design] .tb-lernen{gap:var(--tbd-s6)}
+.tb-modul[data-design] .tb-lernen-gruppe{gap:var(--tbd-s3);margin-top:0}
+.tb-modul[data-design] .tb-lernen-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:stretch;justify-content:start;gap:var(--tbd-karten)}
+.tb-modul[data-design] .tb-lernen-liste>*{flex:none;width:auto}
+@media(max-width:1279.98px){.tb-modul[data-design] .tb-lernen-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tb-modul[data-design] .tb-lernen-liste{grid-template-columns:minmax(0,1fr)}}
+.tb-modul[data-design] .tb-lernen-liste>.tb-lernen-vorschlag{gap:var(--tbd-s3);padding:calc(var(--tbd-s4) + var(--tbd-s1)) var(--tbd-s5)}
+.tb-modul[data-design] .tb-lernen-text{font-size:var(--tbd-t-md);font-weight:600;line-height:1.45}
+.tb-modul[data-design] .tb-lernen-vorschlag>.tb-lernen-meta{font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-lernen-vorschlag>.tb-lernen-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s3)}
+@media(min-width:1025px){.tb-modul[data-design] .tb-lernen-vorschlag>.tb-lernen-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:calc(var(--tap) - var(--tbd-s1))}}
+.tb-modul[data-design] .tb-lernen-gruppe-titel{display:flex;align-items:center;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-lernen-gruppe-titel::before{content:"";flex:0 0 auto;width:var(--tbd-s3);height:var(--tbd-s3);border-radius:999px;background:var(--tb3r-fn,var(--tbd-info));box-shadow:0 0 0 3px var(--tb3r-fn-fl,var(--tbd-info-fl))}
+.tb-modul[data-design] .tb-lernen-gruppe:nth-of-type(5n+1){--tb3r-fn:var(--tbd-info);--tb3r-fn-fl:var(--tbd-info-fl)}
+.tb-modul[data-design] .tb-lernen-gruppe:nth-of-type(5n+2){--tb3r-fn:var(--tbd-ok);--tb3r-fn-fl:var(--tbd-ok-fl)}
+.tb-modul[data-design] .tb-lernen-gruppe:nth-of-type(5n+3){--tb3r-fn:var(--tbd-warn);--tb3r-fn-fl:var(--tbd-warn-fl)}
+.tb-modul[data-design] .tb-lernen-gruppe:nth-of-type(5n+4){--tb3r-fn:var(--tbd-nacht);--tb3r-fn-fl:color-mix(in oklab,var(--tbd-nacht) 12%,var(--tbd-card))}
+.tb-modul[data-design] .tb-lernen-gruppe:nth-of-type(5n){--tb3r-fn:var(--tbd-gefahr);--tb3r-fn-fl:var(--tbd-gefahr-fl)}
+/* D2 · le titre de chaque écran du Team et de Mein porte sa pastille d'icône teintée (comme le Cockpit) */
+.tb-modul[data-design] :is(.tb-stamm-titel,[data-anker="tagesbericht.signale"]>.tb-funktion-kopf>h3,[data-anker="tagesbericht.vertretungsplan"]>h3,.tb-lernen-kopf>h3,[data-anker="tagesbericht.team.auftraege"]>header>h3,[data-anker="tagesbericht.ablauf"]>section h3,.tb-zg>h3,.tb-funktion>.tb-funktion-kopf>h3){display:flex;align-items:center;gap:var(--tbd-s3)}
+.tb-modul[data-design] :is(.tb-stamm-titel,[data-anker="tagesbericht.signale"]>.tb-funktion-kopf>h3,[data-anker="tagesbericht.vertretungsplan"]>h3,.tb-lernen-kopf>h3,[data-anker="tagesbericht.team.auftraege"]>header>h3,[data-anker="tagesbericht.ablauf"]>section h3,.tb-zg>h3,.tb-funktion>.tb-funktion-kopf>h3)::before{content:var(--tb3r-sek-zeichen,"•");display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s6);height:var(--tbd-s6);border-radius:var(--tbd-r-s);background:var(--tb3r-sek-fl,var(--tbd-info-fl));color:var(--tb3r-sek,var(--tbd-info));font-size:var(--tbd-t-sm);font-weight:700;letter-spacing:0;text-transform:none}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]{--tb3r-sek:var(--tbd-info);--tb3r-sek-fl:var(--tbd-info-fl);--tb3r-sek-zeichen:"⇄"}
+.tb-modul[data-design] :is([data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"]){--tb3r-sek:var(--tbd-nacht);--tb3r-sek-fl:color-mix(in oklab,var(--tbd-nacht) 12%,var(--tbd-card));--tb3r-sek-zeichen:"≡"}
+.tb-modul[data-design] .tb-lernen{--tb3r-sek:var(--tbd-ok);--tb3r-sek-fl:var(--tbd-ok-fl);--tb3r-sek-zeichen:"✦"}
+.tb-modul[data-design] :is(.tb-modul.tb-stamm,[data-anker="tagesbericht.signale"]){--tb3r-sek:var(--tbd-warn);--tb3r-sek-fl:var(--tbd-warn-fl);--tb3r-sek-zeichen:"⚙"}
+.tb-modul[data-design] .tb-zg{--tb3r-sek:var(--tbd-ok);--tb3r-sek-fl:var(--tbd-ok-fl);--tb3r-sek-zeichen:"◎"}
+/* ====== fin M3 · révision 2, tout le module ====== */
 `;
