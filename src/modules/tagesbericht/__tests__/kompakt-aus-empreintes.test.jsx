@@ -74,7 +74,11 @@ const FAELLE = {
   "editor lesen": () => <TagEditor bericht={D.speicher.lesen({ von: "2026-11-10", bis: HEUTE })} datum={GESTERN} nurLesen />,
 };
 
-// Les empreintes de 08e40a60a5 (avant le lot), par carte et par cas.
+// Les empreintes de 08e40a60a5 (avant le lot), par carte et par cas. M8 design3 (m3/tb-design3, clé tagesbericht:design
+// seulement) : sous les deux cartes « saisie an… » (design allumée), « mein tag / kw / monat / gestern / band » re-mesurés —
+// la case « Wer liest meinen Bericht? » descend en bas de la colonne de contexte (n° 13) ; aucune autre carte ne bouge.
+// M8 design3 r2 : mêmes cartes re-mesurées — l'en-tête du jour (n° 3), kompakt garde « Zielbezug & Hindernisse » (audit 1.4)
+// et le lien « Datenschutz & meine Daten » au pied de la colonne (datenschutz AUS) ; aucune autre carte ne bouge.
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -154,13 +158,14 @@ const EMPREINTE = {
   // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet ; Art. 13 v4 (20261126240000) : remesurées de même (texte v4, « Fassung x.4 ») ; le texte v3 et la Fassung 3 remis redonnent celles de la v3.
   // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   // M9 schrift2 (26.11, demande de la GF) : cette carte allume tagesbericht:design ; « Schrift » et « Größe » quittent le dessus du jour pour la barre d'outils de chaque Kasten — écrans remesurés, la tête d'avant rendue par ce banc redonne celles d'avant.
+  // M8 design3, 2e passe (clé design) : l'en-tête du jour (n° 2), la colonne de droite de la KW (n° 4) les Aufgaben repliées au bureau (audit n° 8) le lien « Datenschutz & meine Daten » retiré (n° 7, il menait à 42501) et data-tagkopf (n° 8, la barre de période sans :has) changent à dessein ; les écrans « mein … » REMESURÉS par ce banc, ceux de Team inchangés.
   "saisie an": {
-    "mein tag": "2b9d4af8126d890285b46518e94ea73481870323d586deb0ee21af925521c349",
-    "mein kw": "48642dfe62a03d85c3d36f4c20e600b32265bb8740ee1ef92a423aefbfbd271d",
-    "mein monat": "371f5189f27b81f9cd4f4cc8c2e164c470c32168e97643e01a4a924a478876ac",
-    "mein gestern": "7a125fe52e4dbc396ac3de8c53dca8e6474346e18c8bbdd3fe00214398e0d68d",
+    "mein tag": "6a86115342ad5b87f9a8169c28f0a4e293682217d8b3efa868a31047ceee1662",
+    "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
+    "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
+    "mein gestern": "05803cbc3b49ed00fa2ebcf9b6ae452a12a18abcd357bcd7fb42d3ca14d9d6e6",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "8e6584563ecb702ed4b8c1e4d4740cd3ba696332844f2993834e504d5c6c1c7a",
+    "mein band": "ce89fb45ca79858fd8302d46c8b5cfadf32bcc57d16f2c03f42ac2270a6519d7",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",
@@ -176,13 +181,14 @@ const EMPREINTE = {
   // Art. 13 v3 (M9, 20261126210000) : cette carte allume tagesbericht:datenschutz, la carte du Hinweis montre le texte v3 (sans clé) ; empreintes remesurées, le texte v2 remis les redonne à l'octet ; Art. 13 v4 (20261126240000) : remesurées de même (texte v4, « Fassung x.4 ») ; le texte v3 et la Fassung 3 remis redonnent celles de la v3.
   // Fusion konzept-b × m9 (k97p R3) : les deux changements à dessein se cumulent ; empreintes REMESURÉES par ce banc sur l'arbre fusionné.
   // M9 schrift2 (26.11, demande de la GF) : cette carte allume tagesbericht:design ; « Schrift » et « Größe » quittent le dessus du jour pour la barre d'outils de chaque Kasten — écrans remesurés, la tête d'avant rendue par ce banc redonne celles d'avant.
+  // M8 design3, 2e passe (clé design) : l'en-tête du jour (n° 2), la colonne de droite de la KW (n° 4) les Aufgaben repliées au bureau (audit n° 8) le lien « Datenschutz & meine Daten » retiré (n° 7, il menait à 42501) et data-tagkopf (n° 8, la barre de période sans :has) changent à dessein ; les écrans « mein … » REMESURÉS par ce banc, ceux de Team inchangés.
   "saisie an, kompakt aus": {
-    "mein tag": "2b9d4af8126d890285b46518e94ea73481870323d586deb0ee21af925521c349",
-    "mein kw": "48642dfe62a03d85c3d36f4c20e600b32265bb8740ee1ef92a423aefbfbd271d",
-    "mein monat": "371f5189f27b81f9cd4f4cc8c2e164c470c32168e97643e01a4a924a478876ac",
-    "mein gestern": "7a125fe52e4dbc396ac3de8c53dca8e6474346e18c8bbdd3fe00214398e0d68d",
+    "mein tag": "6a86115342ad5b87f9a8169c28f0a4e293682217d8b3efa868a31047ceee1662",
+    "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
+    "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
+    "mein gestern": "05803cbc3b49ed00fa2ebcf9b6ae452a12a18abcd357bcd7fb42d3ca14d9d6e6",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "8e6584563ecb702ed4b8c1e4d4740cd3ba696332844f2993834e504d5c6c1c7a",
+    "mein band": "ce89fb45ca79858fd8302d46c8b5cfadf32bcc57d16f2c03f42ac2270a6519d7",
     "team cockpit": "0da2a8c70cb4a949e8618be55e892a7064be09e674074c65f6cd4c8e66dd0ab4",
     "team kalender": "00c41aec4c4886fef800dc99a60ac09231e25edc212ab5b9546dfaa212b5c71c",
     "team lesen": "bbc973659fc5150d287e8acf618eb7478a4f0754613c6f6f5730965a1d77e727",

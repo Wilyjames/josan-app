@@ -268,7 +268,13 @@ export function tagesberichtNav(nav, allow, icon) {
   const eintraege = [];
   if (allow.includes(TAGESBERICHT_ANSICHT) && !hatEintrag(nav, TAGESBERICHT_ANSICHT)) eintraege.push([TAGESBERICHT_ANSICHT, MENUE_EINTRAG, icon]);
   if (allow.includes(TEAM_ANSICHT) && !hatEintrag(nav, TEAM_ANSICHT)) eintraege.push([TEAM_ANSICHT, MENUE_EINTRAG_TEAM, icon]);
-  if (allow.includes(STAND_ANSICHT) && tagesberichtErinnerungAn() && !hatEintrag(nav, STAND_ANSICHT)) eintraege.push([STAND_ANSICHT, MENUE_EINTRAG_STAND, icon]);
+  // M8 design3 (demande de la gérante, clé tagesbericht:design SEULEMENT) : « Stand » est déjà un onglet de la rangée de
+  //  Tagesberichte Team (même condition : tagesbericht:erinnerung) — un compte qui a AUSSI la vue Team n'a plus l'entrée
+  //  latérale en double. Stand sans Team : l'entrée reste (son seul accès). La vue reste permise (allow, tagesberichtMenue
+  //  inchangés) : l'onglet Team et un lien direct y mènent. Clé AUS : l'expression d'hier.
+  let standDoppelt = false;
+  try { standDoppelt = allow.includes(TEAM_ANSICHT) && tagesberichtDesignAn() === true; } catch { standDoppelt = false; }
+  if (!standDoppelt && allow.includes(STAND_ANSICHT) && tagesberichtErinnerungAn() && !hatEintrag(nav, STAND_ANSICHT)) eintraege.push([STAND_ANSICHT, MENUE_EINTRAG_STAND, icon]);
   if (!eintraege.length) return nav;
   const gruppe = [MENUE_GRUPPE, eintraege];
   const k = nav.findIndex(hatKonto);

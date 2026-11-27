@@ -494,23 +494,14 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 /* — Design TB.2 lot 7 (clé tagesbericht:design) · n° 17 : la Vertretung est BLEUE (--st-info) — trait, bord et aplat
    d'information, et la mention « Vertretung » en bleu sur blanc (≥ 4,5:1 en clair et en sombre), plus seulement 4 % —
    la couleur n'est jamais seule : le mot « Vertretung » reste. AUS : le bloc d'hier (CSS:272). */
-.tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-inline-start-color:var(--st-info);background:var(--st-info-fl)}
-/* — lot 7 · n° 18 : la palette Atelier (STYLE.md) — le bouton principal en or (clair → plein) (texte d'encre --akzent-tinte,
-   jamais de l'or sur du pâle), rayon 13 ; le secondaire bordé 1,5 px, rayon 13 ; les cartes à 20 (Vertretung : §20,
-   Übergabe : §28), les cartes internes à 14. AUS : les boutons en pastille et les cartes d'hier. — */
-.tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim){border-radius:13px}
-.tb-modul[data-design] .tb-knopf{border-width:1.5px}
-/* le « dégradé » de la charte sans linear-gradient (la garde ② de styles.test l'interdit dans la feuille du module) :
-   un aplat d'or éclairci, et l'or plein qui monte du bas par une ombre interne — le même passage clair → or */
-.tb-modul[data-design] .tb-knopf-prim{border-color:transparent;background:color-mix(in oklab,var(--akzent) 70%,var(--flaeche));color:var(--akzent-tinte);font-weight:800;box-shadow:inset 0 -1.6em 1.4em -0.6em var(--akzent),inset 0 1px 0 color-mix(in srgb,var(--flaeche) 35%,transparent),0 6px 18px color-mix(in srgb,var(--akzent) 35%,transparent)}
-[data-theme=dark] .tb-modul[data-design] .tb-knopf-prim{background:color-mix(in oklab,var(--akzent) 78%,var(--tinte))}
-.tb-modul[data-design] .tb-knopf-prim:hover{border-color:transparent;background:var(--akzent)}
-.tb-modul[data-design] .tb-funktion{border-radius:var(--r-l)}
-.tb-modul[data-design] .tb-thema{border-radius:var(--r-m)}
+.tb-modul[data-design] .tb-funktion--vertretung{border-color:color-mix(in oklab,var(--st-info) 45%,var(--tbd-card));background:var(--st-info-fl)}
+/* — lot 7 · n° 18 : la palette Atelier (STYLE.md). M8 design3 (nettoyage) : les boutons, les cartes de fonction et les
+   tâches viennent désormais de la couche commune --tbd-* (§A et §B du bloc « M8 design3 ») ; leurs anciennes règles d'ici
+   (rayon 13, bord 1,5 px, faux dégradé d'or) y étaient toutes écrasées et sont retirées. — */
 
 /* — lot 7 · n° 6 (Stamm › Zuordnungen : le Rang, la case « geteilt ») ; le n° 7 (« Übergabe-Notizen ») vit en §28 — */
 .tb-modul[data-design] .tb-stamm-rang{flex:0 1 11rem;min-width:8rem}
-.tb-modul[data-design] .tb-stamm-form label.tb-stamm-geteilt{flex-direction:row;align-items:center;align-self:end;min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte)}
+.tb-modul[data-design] .tb-stamm-form label.tb-stamm-geteilt{flex-direction:row;align-items:center;align-self:end;min-height:var(--tap);font-size:var(--tbd-t-xs);color:var(--tinte)}
 /* la liste du Stamm prend toute la ligne de sa grille (hier : une colonne de 13rem, le reste vide au bureau) */
 .tb-modul[data-design] .tb-stamm-form>.tb-stamm-liste{grid-column:1/-1}
 /* — lot 7 · n° 1 : au bureau (≥ 1024 px), les champs du jour gardent une largeur de lecture de 72 caractères environ (le
@@ -520,11 +511,11 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 .tb-modul[data-design] .tb-tasten{display:none}
 @media(min-width:1024px){
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit .tb-feld{max-width:min(100%,calc(72ch * 16 / 13))}
-  .tb-modul[data-design] .tb-zwei[data-tag="ja"] .tb-tasten{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-4);margin:var(--sp-4) 0 0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"] .tb-tasten{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s4);margin:var(--tbd-s4) 0 0;font-size:var(--tbd-t-xs);line-height:1.5;color:var(--tx-muted)}
   .tb-modul[data-design] .tb-tasten-titel{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-  .tb-modul[data-design] .tb-tasten kbd{display:inline-block;min-width:1.5em;padding:0 4px;border:1px solid var(--linie-stark);border-radius:6px;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;text-align:center}
+  .tb-modul[data-design] .tb-tasten kbd{display:inline-block;min-width:1.5em;padding:0 4px;border:1px solid var(--linie-stark);border-radius:var(--tbd-r-s);background:var(--tbd-card);color:var(--tinte);font:inherit;font-weight:650;text-align:center}
 }
-.tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px solid color-mix(in oklab,var(--st-info) 45%,var(--flaeche));border-radius:999px;background:var(--flaeche);color:var(--st-info);font-weight:700}
+.tb-modul[data-design] .tb-funktion--vertretung>.tb-funktion-kopf>.tb-hinweis{display:inline-flex;align-items:center;padding:2px var(--tbd-s2);border:1px solid color-mix(in oklab,var(--st-info) 45%,var(--tbd-card));border-radius:999px;background:var(--tbd-card);color:var(--st-info);font-weight:700}
 
 /* — Design TB.2 lot 8 (clé tagesbericht:design) · la semaine en miniature (décision n° 1). Une case .tb-zwei-woche toujours
    là (vide hors vue Tag : rien) ; au bureau (≥ 1024 px) elle prend la colonne de contexte entre « oben » (Hinweis,
@@ -537,24 +528,24 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]{grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten";grid-template-rows:auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-woche{grid-area:woche}
 }
-.tb-modul[data-design] .tb-miniwoche{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1);overflow-wrap:break-word}
-.tb-modul[data-design] .tb-miniwoche-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:0}
-.tb-modul[data-design] .tb-miniwoche-kw{min-height:var(--tap);font-size:var(--fs-xs)}
-.tb-modul[data-design] .tb-miniwoche-titel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:var(--tx-muted)}
-.tb-modul[data-design] .tb-miniwoche-liste{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0;list-style:none}
+.tb-modul[data-design] .tb-miniwoche{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0;max-width:100%;padding:var(--tbd-s4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--tbd-r-l);background:var(--tbd-card);color:var(--tinte);box-shadow:var(--sh-1);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-miniwoche-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2);min-width:0}
+.tb-modul[data-design] .tb-miniwoche-kw{min-height:var(--tap);font-size:var(--tbd-t-xs)}
+.tb-modul[data-design] .tb-miniwoche-titel{margin:0;font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:var(--tx-muted)}
+.tb-modul[data-design] .tb-miniwoche-liste{display:flex;flex-direction:column;gap:var(--tbd-s1);min-width:0;margin:0;padding:0;list-style:none}
 .tb-modul[data-design] .tb-miniwoche-liste>li{min-width:0;margin:0;padding:0}
-.tb-modul[data-design] button.tb-miniwoche-tag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(4.5em,auto);align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap);padding:var(--sp-1) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie-weich);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3;text-align:left;cursor:pointer;transition:border-color var(--tr-fix),background-color var(--tr-fix)}
-.tb-modul[data-design] button.tb-miniwoche-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
-.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 6%,var(--flaeche))}
-.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border-style:dashed;border-color:color-mix(in oklab,var(--st-warn) 60%,var(--flaeche))}
-.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--akzent);font-weight:700}
+.tb-modul[data-design] button.tb-miniwoche-tag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(4.5em,auto);align-items:center;gap:var(--tbd-s2);width:100%;min-height:var(--tap);padding:var(--tbd-s1) var(--tbd-s3);box-sizing:border-box;border:1px solid transparent;border-radius:var(--tbd-r);background:transparent;color:var(--tinte);font:inherit;font-size:var(--tbd-t-xs);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3;text-align:left;cursor:pointer;transition:border-color var(--tr-fix),background-color var(--tr-fix)}
+.tb-modul[data-design] button.tb-miniwoche-tag:hover{border-color:transparent;background:var(--tbd-line-weich)}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=erfasst]{border-color:transparent;background:transparent}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=offen]{border:1px dashed color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:2px solid var(--tbd-or);background:var(--tbd-card);font-weight:700}
 .tb-modul[data-design] .tb-miniwoche-datum{min-width:0}
 .tb-modul[data-design] .tb-miniwoche-heute{font-weight:650;color:var(--akzent-tx)}
 .tb-modul[data-design] .tb-miniwoche-zustand{white-space:nowrap;font-weight:650;color:var(--tx-muted)}
 .tb-modul[data-design] [data-zustand=erfasst]>.tb-miniwoche-zustand{color:var(--st-ok)}
 .tb-modul[data-design] [data-zustand=offen]>.tb-miniwoche-zustand{color:var(--st-warn)}
-.tb-modul[data-design] .tb-miniwoche-stunden{justify-self:end;white-space:nowrap;color:var(--tx-body)}
-.tb-modul[data-design] .tb-miniwoche-summe{margin:0;font-size:var(--fs-xs);line-height:1.5;color:var(--tx-muted)}
+.tb-modul[data-design] .tb-miniwoche-stunden{justify-self:end;white-space:nowrap;color:var(--tbd-body)}
+.tb-modul[data-design] .tb-miniwoche-summe{margin:0;font-size:var(--tbd-t-xs);line-height:1.5;color:var(--tx-muted)}
 
 /* — 31 · La Schrift du lecteur (lot « Schrift », 26.11.2026, clé tagesbericht:design seulement) — police et taille
    choisies par la personne (schrift.js : data-schrift / data-schriftgroesse du conteneur .tb-modul[data-design] → --tb-schrift,
@@ -564,7 +555,7 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
    Le texte repris d'Excel garde ses octets : espaces multiples et retraits tapés se replient au rendu (pre-line). */
 ${schriftVariablenCss()}
 .tb-modul[data-design] :is(.tb-schreib-text,.tb-schreib-anzeige){font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);line-height:1.5;letter-spacing:normal}
-.tb-modul[data-design] .tb-schreib .tb-schreib-text{min-height:calc(8 * 1.5em + 2 * var(--sp-3) + 2px)}
+.tb-modul[data-design] .tb-schreib .tb-schreib-text{min-height:6rem}
 /* la garde iOS de la maison (styles.js, :not(#ios-zoom), --fs-xl = 17 px) figeait le champ à 17 px quelle que soit la taille :
    ici, la taille choisie, jamais sous 16 px (pas de zoom iOS) — Klein reste 16 px au champ du téléphone */
 @media(max-width:1024px),(pointer:coarse){.tb-modul[data-design] .tb-schreib .tb-schreib-text:not(#ios-zoom){font-size:max(1rem,var(--tb-schriftgroesse))}}
@@ -583,14 +574,14 @@ ${schriftVariablenCss()}
 .tb-modul[data-design] .tb-schreib-anzeige .tb-schreib-haken{width:1.5em;margin-inline-end:.25em;text-align:end;text-indent:0}
 .tb-modul[data-design] .tb-schreib-anzeige :is(.tb-schreib-liste,.tb-schreib-check)>li+li{margin-top:.25em}
 .tb-modul[data-design] .tb-schreib-anzeige mark{padding:.04em .2em;border-radius:.25em}
-.tb-modul[data-design] .tb-thema-kopf{font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);font-weight:650;line-height:1.35}
-.tb-modul[data-design] .tb-thema-kopf>.tb-thema-nr{font-family:inherit;font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .75))}
-.tb-modul[data-design] .tb-thema .tb-feld-label{font-family:var(--tb-schrift);font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
-.tb-modul[data-design] .tb-thema .tb-feld-label{font-weight:650;letter-spacing:.01em;color:var(--tx-body)}
-.tb-modul[data-design] .tb-schriftwahl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-1) var(--sp-2);min-width:0;max-width:100%;font-size:var(--fs-xs);line-height:1.3;color:var(--tx-body)}
+.tb-modul[data-design] .tb-thema-kopf{font-family:var(--tb-schrift);font-size:var(--tb-schriftgroesse);font-weight:650;line-height:1.35;letter-spacing:-.01em;align-items:center;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-thema-kopf>.tb-thema-nr{min-width:28px;height:28px;border-radius:var(--tbd-r-s);background:var(--tbd-line-weich);color:var(--tbd-body);font-family:inherit;font-size:max(var(--tbd-t-xs),calc(var(--tb-schriftgroesse) * .75));font-weight:650}
+.tb-modul[data-design] .tb-thema .tb-feld-label{font-family:var(--tb-schrift);font-size:max(var(--tbd-t-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
+.tb-modul[data-design] .tb-thema .tb-feld-label{font-weight:650;letter-spacing:.01em;color:var(--tbd-body)}
+.tb-modul[data-design] .tb-schriftwahl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--tbd-s1) var(--tbd-s2);min-width:0;max-width:100%;font-size:var(--tbd-t-xs);line-height:1.3;color:var(--tbd-body)}
 .tb-modul[data-design] .tb-schriftwahl-label{font-weight:650}
 .tb-modul[data-design] .tb-schriftwahl>.jw{flex:0 1 auto;width:auto;min-width:0;max-width:100%}
-.tb-modul[data-design] .tb-schriftwahl .jw-knopf{min-width:0;min-height:var(--tap);font-size:var(--fs-sm)}
+.tb-modul[data-design] .tb-schriftwahl .jw-knopf{min-width:0;min-height:var(--tap);font-size:var(--tbd-t-xs)}
 /* — M9 schrift2 (demande de la GF, clé tagesbericht:design) · « Schrift » et « Größe » dans CHAQUE Kasten : une rangée
    qui porte la barre d'outils (inchangée, role=toolbar) et, à DROITE, la paire compacte (hors de la barre : ses flèches
    ne volent pas le clavier des choix). Au téléphone la rangée passe à la ligne proprement : la paire descend sous la
@@ -598,19 +589,22 @@ ${schriftVariablenCss()}
    visibles) : rien de coupé ; cibles ≥ 44 px (--tap). Au bureau, le champ garde sa mesure de lecture (≈ 576 px) : la
    barre (≈ 540 px) et la paire (≈ 210 px) n'y tiennent pas côte à côte, la paire se range sous la barre, à droite.
    La phrase « Gilt für alle … » est lue, pas vue. — */
-.tb-modul[data-design] .tb-werkzeug-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0;max-width:100%}
+/* design3 (fusion) : la barre fantôme, sans bandeau ni cadre — le cadre est celui du champ (§B du bloc M8 design3) ;
+   elle passe à la ligne à toute largeur (à 1024 px, « Groß schreiben » était coupé par le défilement) */
+.tb-modul[data-design] .tb-werkzeugleiste{flex-wrap:wrap;gap:2px;padding:0;border:0;border-radius:0;background:transparent;overflow-x:visible}
+.tb-modul[data-design] .tb-werkzeug-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s2);min-width:0;max-width:100%}
 .tb-modul[data-design] .tb-werkzeug-zeile>.tb-werkzeugleiste{flex:1 1 auto}
-.tb-modul[data-design] .tb-werkzeug-zeile>.tb-schriftwahl--kompakt{flex:0 1 auto;margin-inline-start:auto;flex-wrap:nowrap;gap:var(--sp-1)}
+.tb-modul[data-design] .tb-werkzeug-zeile>.tb-schriftwahl--kompakt{flex:0 1 auto;margin-inline-start:auto;flex-wrap:nowrap;gap:var(--tbd-s1)}
 .tb-modul[data-design] .tb-schriftwahl--kompakt .tb-schriftwahl-label{font-weight:600;color:var(--tx-muted)}
-.tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf{min-height:var(--tap);padding-inline:var(--sp-2);font-size:var(--fs-xs)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf{min-height:var(--tap);padding-inline:var(--tbd-s2);border-color:transparent;background:transparent;color:var(--tbd-body);font-size:var(--tbd-t-xs)}
 .tb-modul[data-design] .tb-schriftwahl-alle{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* — M9 schrift2 · Signale (capture GF, clés design ET signale) : l'avertissement d'une ligne passe SOUS le libellé et
    la proposition, sur sa propre ligne, jamais par-dessus (hier : la boîte .tb-fehler en ligne débordait) ; le code du
    signal se coupe s'il est trop long. La proposition sans fonction au Stamm : une note grise, pas une erreur. — */
-.tb-modul[data-design] .tb-stamm-zeile[data-signal]>:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-stamm-zeile[data-signal]>:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s1) var(--tbd-s2);overflow-wrap:break-word}
 .tb-modul[data-design] .tb-stamm-zeile[data-signal] code{overflow-wrap:break-word}
 .tb-modul[data-design] .tb-stamm-zeile[data-signal] :is(.tb-signal-warnung,.tb-signal-notiz){flex:1 0 100%;box-sizing:border-box;max-width:100%;width:fit-content;font-weight:400;overflow-wrap:break-word}
-.tb-modul[data-design] .tb-stamm-zeile[data-signal] .tb-signal-warnung{padding:var(--sp-1) var(--sp-2)}
+.tb-modul[data-design] .tb-stamm-zeile[data-signal] .tb-signal-warnung{padding:var(--tbd-s1) var(--tbd-s2)}
 .tb-modul[data-design] .tb-stamm-zeile[data-signal] .tb-signal-notiz{color:var(--tx-muted)}
 @media(max-width:640px){
   .tb-modul[data-design] .tb-werkzeugleiste{flex-wrap:wrap;overflow-x:visible}
@@ -663,7 +657,7 @@ ${schriftVariablenCss()}
    « ungedeckt » en alerte (--st-gefahr) ; la charge haute en ambre (--st-warn). Numéro neuf (18 et 19 sont pris par
    A+2 et F1), posée après 15 et AVANT 18, 19 et 17, qui reste la dernière (bancs ⑦, ⑧, ⑨, ⑩). — */
 .tb-vertr,.tb-vertr-plan{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
-.tb-modul[data-design] :is(.tb-vertr,.tb-vertr-plan){border-radius:var(--r-l)}   /* lot 7 · n° 18 : la carte à 20 */
+.tb-modul[data-design] :is(.tb-vertr,.tb-vertr-plan){border-radius:var(--tbd-r-l)}   /* lot 7 · n° 18 : la carte à 20 */
 .tb-vertr-titel{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.35;color:var(--tinte)}
 .tb-vertr-untertitel{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 .tb-vertr-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -701,6 +695,10 @@ ${schriftVariablenCss()}
   .tb-vertr-block,.tb-vertr-form{padding:var(--sp-3)}
 }
 
+/* — M8 design3 (clé tagesbericht:design), DANS la §20 (le banc de styles.test veut tb-vertr* ici seulement) : n° 9,
+   « Meine Vertretung » dans la colonne de contexte est une carte BLEUE (--st-info), titre bleu. — */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr{border-color:color-mix(in oklab,var(--tbd-info) 25%,var(--tbd-card));background:var(--tbd-info-fl)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel{color:var(--tbd-info)}
 /* — 16 bis · E · Ziele (étape E1–E3, 25.11.2026, clé tagesbericht:ziele) : « Bezug zu Ziel » et « Hindernis » sous une tâche,
    « Meine Ziele », l'onglet « Ziele » (Zielkarten, Hindernis-Tafel) ; aucune couleur par personne, aucun classement — */
 .tb-ziel-bezug{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding-top:var(--sp-2);border-top:1px dashed var(--linie)}
@@ -714,6 +712,7 @@ ${schriftVariablenCss()}
 .tb-ziel-zweck{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-body)}
 .tb-ziel-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
 .tb-ziel-karte--zu{border-inline-start-color:var(--linie-stark)}
+.tb-modul[data-design] .tb-zwei .tb-ziel-karte{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-ziel-kopf{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tb-ziel-kopf>h4{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
 .tb-ziel-zeile{display:grid;grid-template-columns:minmax(3rem,auto) minmax(0,1fr);align-items:center;gap:var(--sp-1) var(--sp-3);min-width:0}
@@ -859,6 +858,7 @@ textarea.tb-ziel-eingabe{resize:vertical;line-height:1.5}
 [data-theme=dark] .tb-ablauf-schritt--erledigt{border-inline-start-color:var(--st-ok)}
 [data-theme=dark] .tb-ablauf-schritt--offen{border-inline-start-color:var(--akzent)}
 [data-theme=dark] .tb-ablauf-schritt--wartet{border-inline-start-color:var(--st-warn)}
+.tb-modul[data-design] .tb-zwei .tb-ablauf-schritt{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-ablauf-name{min-width:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
 .tb-ablauf-titel{min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-ablauf-stand{font-size:var(--fs-xs);font-weight:650;line-height:1.45;color:var(--tx-body)}
@@ -925,6 +925,14 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-josan-aktion,.tb-josan-aktion>.tb-knopf{flex:1 1 auto}
 }
 
+/* — M8 design3 (clé tagesbericht:design), DANS la §24 (le banc de styles.test veut tb-josan* ici seulement) : n° 11,
+   « Josan · Dein Tag » dans la colonne de contexte est une carte de NUIT (maquette Main), texte clair ≥ 4,5:1, boutons
+   au trait clair ; l'or seulement sur l'action principale. — */
+.tb-modul[data-design] .tb-zwei-josan>.tb-josan{gap:var(--tbd-s4);padding:var(--tbd-s5);border:0;border-radius:var(--tbd-r-l);background:var(--tbd-nacht);color:var(--tbd-nacht-text);box-shadow:var(--tbd-schatten-hoch)}
+.tb-modul[data-design] .tb-zwei-josan>.tb-josan :is(h3,p,li,span,strong,small,.tb-josan-meta,.tb-josan-text,.tb-josan-zeile-text){color:inherit}
+.tb-modul[data-design] .tb-zwei-josan>.tb-josan .tb-josan-meta{color:color-mix(in oklab,var(--tbd-nacht-text) 75%,var(--tbd-nacht))}
+.tb-modul[data-design] .tb-zwei-josan>.tb-josan .tb-knopf:not(.tb-knopf-prim){border-color:color-mix(in oklab,var(--tbd-nacht-text) 35%,var(--tbd-nacht));background:transparent;color:var(--tbd-nacht-text)}
+.tb-modul[data-design] .tb-zwei-josan>.tb-josan .tb-knopf:not(.tb-knopf-prim):hover{background:color-mix(in oklab,var(--tbd-nacht-text) 10%,var(--tbd-nacht))}
 /* — 21 · Lernen (G3, clé tagesbericht:lernen) : les propositions de tâches fixes, par fonction, pour la GF (posée AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-lernen{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%}
 .tb-lernen-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
@@ -934,6 +942,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-lernen-gruppe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body);overflow-wrap:break-word}
 .tb-lernen-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
 .tb-lernen-vorschlag{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.tb-modul[data-design] .tb-zwei .tb-lernen-vorschlag{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-lernen-text{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.45;color:var(--tinte);overflow-wrap:break-word}
 .tb-lernen-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .tb-lernen-form .tb-feld-text{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
@@ -951,6 +960,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-zg-inhalt,.tb-zg-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin:0;padding:0;list-style:none}
 .tb-zg-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
 .tb-zg-karte--zu{border-inline-start-color:var(--linie-stark)}
+.tb-modul[data-design] .tb-zwei .tb-zg-karte{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-zg-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-zg-kopf>h4{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
 .tb-zg-status{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche-tief);color:var(--tinte);font-size:var(--fs-xs);font-weight:600}
@@ -971,8 +981,8 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* — 28 · Übergabe (D4, clé tagesbericht:uebergabe) : la note de passation — « Für dich », « Meine Übergaben », « Übergaben (Leitung) » (table TB.2 : §19 F1, §20 D3, §21 G3, §22 B, §23 E4, §24 F3/F4, §25 G2, §26 G1, §27 F2, §28 D4 ; posée après 21, AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-uebergabe{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;margin-top:var(--sp-4);padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 /* lot 7 · n° 7 (clé tagesbericht:design) : Team › Vertretung, « Übergabe-Notizen » — la même carte, sous le plan */
-.tb-modul[data-design] .tb-leitung-notizen{margin-top:var(--sp-4)}
-.tb-modul[data-design] .tb-uebergabe{border-radius:var(--r-l)}   /* lot 7 · n° 18 : la carte à 20 */
+.tb-modul[data-design] .tb-leitung-notizen{margin-top:var(--tbd-s4)}
+.tb-modul[data-design] .tb-uebergabe{border-radius:var(--tbd-r-l)}   /* lot 7 · n° 18 : la carte à 20 */
 .tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-uebergabe-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -995,6 +1005,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 
 /* — 29 · Les Angaben du Datenschutzhinweis (A+2b, Art. 13) : l'éditeur de la GF au Stamm — l'état, six champs, l'aperçu, « Neu laden » (posée AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-angaben{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-zwei .tb-angaben{border:1px solid var(--tbd-line-weich)}   /* design3 2e passe n° 1 : sans barre colorée à gauche dans Mein */
 .tb-angaben-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .tb-angaben-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-angaben-meta{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-body);overflow-wrap:break-word}
@@ -1030,7 +1041,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-geplant-text>strong{font-weight:650}
 /* lot « Schrift » (§31, clé tagesbericht:design) : la ligne « Geplant » dans la police du lecteur, retraits tapés repliés */
 .tb-modul[data-design] .tb-geplant-text{font-family:var(--tb-schrift);white-space:pre-line}
-.tb-modul[data-design] .tb-thema .tb-thema-vorschau{font-family:var(--tb-schrift);font-size:max(var(--fs-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
+.tb-modul[data-design] .tb-thema .tb-thema-vorschau{font-family:var(--tb-schrift);font-size:max(var(--tbd-t-xs),calc(var(--tb-schriftgroesse) * .8125));line-height:1.4}
 .tb-geplant-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .tb-geplant-aktion>.tb-knopf{min-height:var(--tap);min-width:var(--tap)}
 .tb-thema--zu{gap:0;padding-block:var(--sp-1)}
@@ -1070,6 +1081,25 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-schnell-leiste{padding-inline-end:calc(56px + var(--sp-4) + var(--sp-2))}
 }
 
+/* — M8 design3 (clé tagesbericht:design), DANS la §19 et non dans le bloc « M8 design3 » de la fin : le banc ⑨ de
+   styles.test veut les classes de F1 (puces, barre basse) déclarées ici seulement. Composants de base « choix » et
+   « barre basse collante » de la couche --tbd-*. — */
+/* Choix (puces de statut, sélecteur de la maison) : pastilles de 44 px, l'actif en or pâle bordé d'or, texte d'encre. */
+.tb-modul[data-design] .tb-status-puecke>button{min-height:var(--tap);padding:0 var(--tbd-s4);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--tbd-t-sm);font-weight:550;transition:background-color var(--tbd-tr),border-color var(--tbd-tr)}
+.tb-modul[data-design] .tb-status-puecke>button:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line))}
+.tb-modul[data-design] .tb-entwuerfe,.tb-modul[data-design] .tb-konflikt-zwei{border-inline-start-width:1px;border-inline-start-color:color-mix(in oklab,var(--st-warn) 35%,var(--flaeche))}
+/* 2e passe : dans l'en-tête du jour, les quatre puces tiennent sur une ligne (« Mehr … » à côté, ou dessous s'il manque
+   la place) ; au téléphone, une grille 2 × 2 juste, « Mehr … » sur toute la largeur. */
+.tb-modul[data-design] .tb-tag-kopf[data-d3] .tb-status-puecke{flex-wrap:nowrap}
+@media(max-width:639.98px){.tb-modul[data-design] .tb-tag-kopf[data-d3] .tb-status-puecke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}}
+/* 2e passe (audit n° 8) : la tâche repliée au bureau, comme la planche Main — le titre, l'aperçu en gris (jamais coupé), « Aufklappen » en bouton fantôme or à droite ; une ligne de 56 px, un filet doux au-dessus. */
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px var(--tbd-s4);min-height:var(--tbd-zeile);padding:var(--tbd-s2) 0;text-align:start;font-size:var(--tbd-t-md);font-weight:650;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter>.tb-thema-vorschau{grid-column:1;font-weight:400;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter>.tb-thema-auf{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--tbd-s3);border-radius:var(--tbd-r);color:var(--tbd-or-tief);font-family:var(--jf);font-size:var(--tbd-t-sm);font-weight:650}
+.tb-modul[data-design] .tb-thema--zu .tb-thema-umschalter:hover>.tb-thema-auf{background:var(--tbd-or-blass)}
+.tb-modul[data-design] .tb-status-puecke>button[aria-checked=true]{border-color:var(--tbd-or);background:var(--tbd-or-blass);color:var(--tbd-ink);font-weight:650}
+/* Barre basse collante (la seule permise) : carte claire, ombre portée vers le haut, pas de cadre lourd. */
+.tb-modul[data-design] .tb-schnell-leiste{padding:var(--tbd-s2) var(--tbd-s2) var(--tbd-s2) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:color-mix(in srgb,var(--tbd-card) 96%,transparent);box-shadow:0 -1px 0 var(--tbd-line-weich),0 8px 28px color-mix(in srgb,var(--tinte) 12%,transparent)}
 /* — 27 · Wochenvorrat (C1-c, clé tagesbericht:vorrat) : la réserve de la KW sous la KwLeiste ; ni cloche ni pastille (posée AVANT 17, qui reste la dernière) — */
 .tb-vorrat{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%;padding:var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--st-info);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);overflow-wrap:break-word}
 .tb-vorrat-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
@@ -1133,7 +1163,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    .tb-zwei-josan toujours là (vide : rien) ; au bureau (≥ 1024 px) elle prend la colonne de contexte sous la semaine et
    au-dessus des Ziele (décision n° 1) — la rangée n'existe que si la case est remplie (:has), sans trou ; en une colonne
    elle suit le jour (ordre du DOM). — */
-.tb-modul[data-design] .tb-zwei-josan{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-modul[data-design] .tb-zwei-josan{display:flex;flex-direction:column;gap:var(--tbd-s4);min-width:0}
 .tb-modul[data-design] .tb-zwei-josan:empty{display:none}
 @media(min-width:1024px){
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten";grid-template-rows:auto auto auto 1fr}
@@ -1142,7 +1172,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* — M9 · Design TB.2 n° 16 · « Seit deinem letzten Bericht » : UN bloc (le Geplant du dernier jour, puis « Aus dem
    Cockpit » sous sa clé) dans la case .tb-zwei-seit — au bureau en TÊTE de la colonne de contexte (rangée posée par :has
    seulement si remplie), en une colonne juste avant le jour (ordre du DOM) ; vide : display none. — */
-.tb-modul[data-design] .tb-zwei-seit{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-modul[data-design] .tb-zwei-seit{display:flex;flex-direction:column;gap:var(--tbd-s4);min-width:0}
 .tb-modul[data-design] .tb-zwei-seit:empty{display:none}
 @media(min-width:1024px){
   .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit unten";grid-template-rows:auto auto auto 1fr}
@@ -1152,32 +1182,442 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* — M9 · Design TB.2 n° 12 · « Nur lesen » (l'Administration, par onglet, quand le serveur dit qu'elle n'écrit rien là) :
    une petite pastille à côté du titre de l'onglet, et une ligne en tête du panneau — encre sur blanc (≥ 4,5:1 en clair
    et en sombre), le mot dit tout, jamais la couleur seule. — */
-.tb-modul[data-design] .tb-nur-lesen{display:inline-flex;align-items:center;padding:1px var(--sp-2);border:1px solid var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:650;line-height:1.4;white-space:nowrap;vertical-align:middle}
-.tb-modul[data-design] .tb-nur-lesen-zeile{margin:0 0 var(--sp-3)}
+.tb-modul[data-design] .tb-nur-lesen{display:inline-flex;align-items:center;padding:1px var(--tbd-s2);border:1px solid var(--linie-stark);border-radius:999px;background:var(--tbd-card);color:var(--tinte);font-size:var(--tbd-t-xs);font-weight:650;line-height:1.4;white-space:nowrap;vertical-align:middle}
+.tb-modul[data-design] .tb-nur-lesen-zeile{margin:0 0 var(--tbd-s3)}
 /* — M9 · Design TB.2 n° 17 · une tâche reçue (Weitergabe, clé dialog) : la bordure entière en pointillé (hier : le trait de
    tête restait plein) et la mention « Angeboten von {Funktion} · angenommen » en pastille, encre sur blanc. — */
 .tb-modul[data-design] .tb-funktion--weitergabe{border-style:dashed;border-inline-start-style:dashed}
-.tb-modul[data-design] .tb-funktion--weitergabe>.tb-funktion-kopf>.tb-weitergabe-marke{display:inline-flex;align-items:center;padding:2px var(--sp-2);border:1px dashed var(--linie-stark);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-weight:650;overflow-wrap:break-word}
+.tb-modul[data-design] .tb-funktion--weitergabe>.tb-funktion-kopf>.tb-weitergabe-marke{display:inline-flex;align-items:center;padding:2px var(--tbd-s2);border:1px dashed var(--linie-stark);border-radius:999px;background:var(--tbd-card);color:var(--tinte);font-weight:650;overflow-wrap:break-word}
+
+/* ====== M8 design3 (m3/tb-design3, « le design TB.2 en prod ») — TOUT sous la clé tagesbericht:design : chaque sélecteur
+   passe par .tb-modul[data-design] (posé par le module sous la clé seulement) ; clé AUS, aucune règle ne prend. ====== */
+/* — design3 · §A · LA COUCHE COMMUNE (--tbd-*), noms fixés avec m3/tb-design3b. Chaque variable passe par un jeton de la
+   maison bâti sur C (src/styles/tokens.js) : --grund = C.paper, --flaeche = C.card, --linie = C.line, --linie-weich =
+   C.lineSoft, --tinte = C.ink, --tx-body = C.body, --tx-muted = C.muted, --akzent = C.prim, --akzent-weich = C.primPale,
+   --akzent-tx (le texte or AA de STYLE.md, plus sombre que C.primDeep), --st-* = C.green/amber/red/blue et leurs -Soft.
+   Pas d’interpolation de C ici : la feuille construite ne porte AUCUN hex (styles.test ②, banc non relâché), et les jetons de
+   la maison s'inversent déjà en sombre (dunkel.js) : les mêmes variables suivent le thème sans une ligne de plus, sauf
+   --tbd-nacht (aucun jeton global de C.shell : un mélange encre/bleu en clair, une surface de nuit en sombre).
+   ATTENTION (banc styles.test ②, « couleur nommée ») : le mot « gold » dans la VALEUR d'une propriété de couleur est lu
+   comme la couleur nommée gold — var(--tbd-gold) y échoue. Les règles écrivent donc les alias --tbd-or, --tbd-or-tief,
+   --tbd-or-blass (mêmes valeurs) ; --tbd-gold* restent définies (les noms fixés) pour les propriétés non colorées. — */
+:root .tb-modul[data-design]{--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-nacht-text:var(--tbd-card);--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:64px;--tbd-grille-gap:24px;--tbd-zelle-x:20px;--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:56px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;padding-inline:max(0px,calc(var(--tbd-seite) - 26px));gap:var(--tbd-karten);font-family:var(--jf);font-size:var(--tbd-t-md);line-height:1.6}
+[data-theme=dark] .tb-modul[data-design]{--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-nacht-text:var(--tinte);--tbd-schatten:var(--sh-1)}
+@media(max-width:640px){:root .tb-modul[data-design]{--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px;--tbd-sektion:40px;--tbd-grille-gap:16px;--tbd-zelle-x:12px;padding-inline:max(0px,calc(var(--tbd-seite) - 14px))}}
+@media(prefers-reduced-motion:reduce){:root .tb-modul[data-design]{--tbd-tr:0ms}}
+/* Couche commune, montée (retour de la gérante sur le Cockpit : « tout est trop serré, rien n'est aligné ») :
+   64 px entre les sections (--tbd-sektion), une grille de 12 colonnes au pas de 24 px (.tb-d3-raster, 1200 px au plus,
+   centrée), des lignes de 56 px (--tbd-zeile) et des cellules à 20 px de marge (--tbd-zelle-x). Toutes les vues en
+   héritent ; au téléphone 40 / 16 / 12 px. */
+.tb-modul[data-design] .tb-d3-raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--tbd-grille-gap);box-sizing:border-box;width:100%;max-width:var(--tbd-breite);margin-inline:auto;min-width:0}
+.tb-modul[data-design] .tb-d3-raster>*{grid-column:1/-1;min-width:0}
+/* Base des tableaux (hors grilles de calendrier, role=grid) : colonnes fixes, toute la largeur, la même marge dans
+   l'en-tête et les cellules, les nombres à droite et tabulaires, des filets très légers, aucun aplat. Spécificité basse
+   (:where) : c'est un socle, chaque vue l'affine ; la MonatsMatrix (.tb-matrix>table), grille de chiffres à
+   colonnes serrées, en est exclue : son banc R2 mesure ses en-têtes et ses chiffres au pixel). */
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)){table-layout:fixed;width:100%;border-collapse:collapse;border-spacing:0;background:transparent;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(th,td){height:var(--tbd-zeile);padding:0 var(--tbd-zelle-x);border:0;border-bottom:1px solid var(--tbd-line-weich);background:transparent;vertical-align:middle}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(th){font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(tr:last-child>td){border-bottom:0}
+.tb-modul[data-design] :where(table:not([role=grid]):not(.tb-matrix>table)) :where(th,td):is([data-zahl],.tb-zahl,.tb-num){text-align:end;font-variant-numeric:tabular-nums}
+/* — §A · composants de base. Carte : blanche, filet doux, ombre très douce, rayon 16, padding constant (24 / 16). — */
+.tb-modul[data-design] :is(.tb-d3-karte,.tb-kachel,.tb-miniwoche){padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+/* En-tête de section : titre 18 px 650, tracking négatif, de l'air au-dessus, pas de filet ; la méta à droite en muted. */
+.tb-modul[data-design] .tb-kopf:not([data-repli]){align-items:baseline;gap:var(--tbd-s1) var(--tbd-s4);margin:calc(var(--tbd-s6) - var(--tbd-karten)) 0 calc(var(--tbd-s4) - var(--tbd-karten));padding:0;border-bottom:0}
+.tb-modul[data-design] .tb-kopf:not([data-repli])>.tb-kopf-titel{font-size:var(--tbd-t-lg);font-weight:650;line-height:1.2;letter-spacing:-.015em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-kopf:not([data-repli])>.tb-kopf-unter{font-size:var(--tbd-t-sm);color:var(--tbd-muted);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-d3-ueber{margin:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
+/* Boutons : secondaire (blanc, filet), primaire (or plein, encre — l'or est rare), discret (texte or, sans cadre). Rayon 12. */
+.tb-modul[data-design] :is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);padding:0 var(--tbd-s4);border-radius:var(--tbd-r);font-size:var(--tbd-t-sm);font-weight:600;letter-spacing:-.005em;transition:background-color var(--tbd-tr),border-color var(--tbd-tr),color var(--tbd-tr),box-shadow var(--tbd-tr)}
+.tb-modul[data-design] .tb-knopf{border:1px solid var(--linie-stark);background:var(--tbd-card);color:var(--tbd-ink);box-shadow:none}
+.tb-modul[data-design] .tb-knopf:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));background:color-mix(in oklab,var(--tbd-or) 5%,var(--tbd-card))}
+.tb-modul[data-design] .tb-knopf:active{background:color-mix(in oklab,var(--tbd-or) 10%,var(--tbd-card))}
+.tb-modul[data-design] .tb-knopf-prim{border:1px solid var(--tbd-or);background:var(--tbd-or);color:var(--akzent-tinte);font-weight:650;box-shadow:0 1px 2px color-mix(in srgb,var(--tbd-or-tief) 25%,transparent)}
+.tb-modul[data-design] .tb-knopf-prim:hover{border-color:color-mix(in oklab,var(--tbd-or) 88%,var(--tbd-or-tief));background:color-mix(in oklab,var(--tbd-or) 88%,var(--tbd-or-tief))}
+[data-theme=dark] .tb-modul[data-design] .tb-knopf-prim{background:var(--tbd-or)}
+.tb-modul[data-design] :is(.tb-knopf--leise,.tb-navi-heute){border-color:transparent;background:transparent;color:var(--tbd-or-tief);box-shadow:none}
+.tb-modul[data-design] :is(.tb-knopf--leise,.tb-navi-heute):hover{border-color:transparent;background:var(--tbd-or-blass)}
+/* Focus : un anneau or de 2 px, 2 px d'écart, partout dans le module. */
+.tb-modul[data-design] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
+/* Champ : filet, rayon 12, placeholder muted, anneau au focus. */
+.tb-modul[data-design] :is(.tb-feld-text,.tb-schreib .tb-schreib-text){border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
+.tb-modul[data-design] :is(.tb-feld-text,.tb-schreib .tb-schreib-text):hover{border-color:color-mix(in oklab,var(--tbd-muted) 40%,var(--tbd-line))}
+.tb-modul[data-design] :is(.tb-feld-text,.tb-schreib .tb-schreib-text):focus{border-color:var(--tbd-or-tief);box-shadow:0 0 0 3px color-mix(in srgb,var(--tbd-or) 22%,transparent)}
+.tb-modul[data-design] :is(.tb-feld-text,.tb-schreib-text)::placeholder{color:var(--tbd-muted);opacity:1}
+.tb-modul[data-design] :is(input,textarea,.tb-feld-text,.tb-kachel-wert,.tb-tag-stunden,.tb-navi>strong,time){font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .jw-knopf{border-radius:var(--tbd-r)}
+/* Pastille : rayon 999, 12 px, 650 ; variantes de statut en teinte douce (-fl) et encre AA. */
+.tb-modul[data-design] .tb-d3-pastille{display:inline-flex;align-items:center;gap:var(--tbd-s1);padding:2px var(--tbd-s2);border-radius:999px;background:var(--tbd-line-weich);color:var(--tbd-body);font-size:var(--tbd-t-xs);font-weight:650;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-d3-pastille[data-ton=ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-d3-pastille[data-ton=warn]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-d3-pastille[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-d3-pastille[data-ton=info]{background:var(--tbd-info-fl);color:var(--tbd-info)}
+/* Onglets de l'écran (repli sans bande) : soulignés d'or 2 px, 13 px, l'actif en encre. Les couleurs gardent les jetons
+   de la maison (--tinte, --akzent, --tx-muted) : banc-390-design les lit à la lettre ; le bouton secondaire garde
+   --linie-stark (même banc : summary.tb-knopf des Ziele). */
+.tb-modul[data-design] .tb-werkzeug[role=tablist]{gap:0 var(--tbd-s1);border-bottom:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] button.tb-reiter{min-height:var(--tap);padding:0 var(--tbd-s3);border-bottom:2px solid transparent;color:var(--tx-muted);font-size:var(--tbd-t-sm);font-weight:600;transition:color var(--tbd-tr),border-color var(--tbd-tr)}
+.tb-modul[data-design] button.tb-reiter:hover{color:var(--tinte)}
+.tb-modul[data-design] :is(button.tb-reiter.tb-reiter-aktiv,button.tb-reiter[aria-selected=true]){border-bottom-color:var(--akzent);color:var(--tinte)}
+/* État vide : une ligne discrète, centrée sur sa carte, jamais un cadre de plus. */
+.tb-modul[data-design] .tb-d3-leer{margin:0;padding:var(--tbd-s2) 0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-muted)}
+/* — design3 · §B · MEIN · LA SAISIE DU JOUR (planche Main). Tout est calme : une carte par bloc, de l'air, des filets
+   doux, l'or réservé à l'action et à l'actif. — */
+.tb-modul[data-design] .tb-tag{gap:var(--tbd-sektion)}
+/* n° 3 · l'en-tête du jour : la grande date entre ‹ ›, « Gespeichert » à droite (la barre de période se tait alors :
+   data-tagkopf posé par MeinTagesbericht selon la vue, 2e passe n° 8, sans :has) ; puis Status sur toute la largeur, sur une
+   ligne (2e passe : plus de puces repliées en trois lignes), puis Arbeitszeit sous un filet doux */
+.tb-modul[data-design][data-tagkopf]>nav.tb-navi{display:none}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s5) var(--tbd-s6);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>*{min-width:0}
+.tb-modul[data-design] .tb-d3-datum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-d3-datum-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tb-modul[data-design] .tb-d3-datum .tb-kopf-titel{margin:0;font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-d3-datum .tb-kopf-unter{font-size:var(--tbd-t-sm);color:var(--tbd-muted);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-d3-datum>.tb-navi-pfeil{width:var(--tap);height:var(--tap);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--tbd-t-lg);line-height:1;transition:border-color var(--tbd-tr),background-color var(--tbd-tr)}
+.tb-modul[data-design] .tb-d3-datum>.tb-navi-pfeil:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));background:var(--tbd-or-blass)}
+.tb-modul[data-design] .tb-d3-gespeichert{margin-inline-start:auto;padding:var(--tbd-s1) var(--tbd-s3);font-size:var(--tbd-t-sm)}
+.tb-modul[data-design] .tb-d3-gespeichert:not([data-ton]){background:transparent;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>:not([role=radiogroup],.jw){flex-basis:100%}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.tb-feld-label{margin-bottom:var(--tbd-s1)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.jw{flex:0 1 auto;min-width:7rem}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-d3-zeit{padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.tb-feld-label,.tb-modul[data-design] .tb-d3-zeit>.tb-d3-ueber{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-d3-zeit{display:flex;flex-direction:column;gap:var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-d3-zeit-felder{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-zeit{flex:1 1 7.5rem;flex-direction:column;align-items:stretch;gap:var(--tbd-label);min-width:0}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-zeit>.tb-feld-label{font-size:var(--tbd-t-sm);font-weight:500;color:var(--tbd-body)}
+.tb-modul[data-design] .tb-d3-zeit-felder .tb-feld-text{flex:none;width:100%;height:var(--tap);min-height:var(--tap);padding:0 var(--tbd-s4);font-size:var(--tbd-t-lg);font-weight:500}
+/* la case Std. : neutre (2e passe), la somme à l'encre ; vide, un « — » en muted */
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden{flex:0 0 auto;justify-content:center;min-width:5.5rem;min-height:var(--tap);padding:0 var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-line-weich) 45%,var(--tbd-card));color:var(--tbd-ink);font-size:var(--tbd-t-lg);font-weight:650;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden[data-leer]{color:var(--tbd-muted);font-weight:500}
+.tb-modul[data-design] .tb-d3-zeit>:is(.tb-hinweis,button){align-self:flex-start}
+.tb-modul[data-design] .tb-d3-lohn{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-d3-datum .tb-kopf-titel{font-size:var(--tbd-t-xl)}
+  .tb-modul[data-design] .tb-d3-datum-text{flex:1 1 0}
+  .tb-modul[data-design] .tb-d3-gespeichert{flex-basis:100%;margin-inline-start:0;width:fit-content}
+  .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.jw{flex-basis:100%}
+  .tb-modul[data-design] .tb-tag-kopf[data-d3]>.tb-tag-status>.jw>.jw-knopf{width:100%}
+  .tb-modul[data-design] .tb-d3-zeit-felder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+  .tb-modul[data-design] .tb-d3-zeit-felder>.tb-tag-stunden{min-width:4.5rem}
+  .tb-modul[data-design] .tb-d3-zeit-felder>:not(.tb-tag-zeit,.tb-tag-stunden){grid-column:1/-1}
+}
+/* Les blocs de fonction : une carte blanche au filet doux, SANS barre colorée à gauche (2e passe), titre 18 px ; les tâches ne sont plus des
+   boîtes dans la boîte : séparées par l'espace et un filet doux. */
+.tb-modul[data-design] .tb-funktion{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-funktion-kopf{gap:var(--tbd-s1) var(--tbd-s3);font-size:var(--tbd-t-lg);font-weight:650;line-height:1.2;letter-spacing:-.015em}
+.tb-modul[data-design] .tb-funktion-kopf>h3{margin:0;font:inherit;letter-spacing:inherit}
+.tb-modul[data-design] .tb-funktion-kopf>:not(:first-child){font-size:var(--tbd-t-sm);font-weight:500;letter-spacing:0;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-thema{gap:var(--tbd-s4);padding:0;border:0;border-radius:0;background:transparent}
+.tb-modul[data-design] .tb-thema+.tb-thema{padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-feld{gap:var(--tbd-label)}
+.tb-modul[data-design] .tb-feld>.tb-feld-label{font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-feld>.tb-hinweis{margin-top:-2px;font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+/* Le champ d'écriture : UN cadre qui porte la barre d'outils (fantôme, sans bandeau) et la zone de texte ; l'anneau
+   doux au focus sur tout le cadre. La paire Schrift/Größe (M9) garde sa place et son comportement, plus discrète. */
+.tb-modul[data-design] .tb-feld>.tb-schreib{gap:0;margin-top:var(--tbd-s1);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
+.tb-modul[data-design] .tb-feld>.tb-schreib:focus-within{border-color:var(--tbd-or-tief);box-shadow:0 0 0 3px color-mix(in srgb,var(--tbd-or) 22%,transparent)}
+/* 2e passe : une SEULE ligne fine de boutons fantômes (44 px de cible, sans bandeau) ; la paire Schrift/Größe à droite
+   de la même ligne si elle tient, sinon dessous, à droite, en petit. */
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-werkzeug-zeile{gap:0 var(--tbd-s2);padding:0 var(--tbd-s1);border-bottom:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-feld>.tb-schreib .tb-werkzeugleiste{gap:0}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:is([data-knopf=marker],[data-knopf=vorschau],[data-knopf=gross]){padding:0 6px;font-size:var(--tbd-t-xs)}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-werkzeug-zeile>.tb-werkzeugleiste{flex:0 1 auto}
+@media(max-width:1279.98px){.tb-modul[data-design] .tb-funktion{padding:var(--tbd-s5)}}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf[data-knopf=marker]>mark{padding:0;background:transparent;color:inherit}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf[data-knopf=marker][aria-expanded=true]>mark{padding:0 2px;background:var(--tb-mk);color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-feld>.tb-schreib .tb-schriftwahl--kompakt .tb-schriftwahl-label{font-size:var(--tbd-t-xs);font-weight:550}
+.tb-modul[data-design] .tb-feld>.tb-schreib .tb-schriftwahl--kompakt .jw-knopf{padding-inline:var(--tbd-s1) var(--tbd-s2)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf{padding:0 var(--tbd-s2);border:0;border-radius:var(--tbd-r-s);color:var(--tbd-body);font-size:var(--tbd-t-sm);font-weight:550;transition:background-color var(--tbd-tr),color var(--tbd-tr)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:hover{background:var(--tbd-line-weich);color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf:is([aria-pressed=true],[aria-expanded=true]){background:var(--tbd-or-blass);color:var(--tbd-or-tief)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner{position:relative;margin-inline-start:var(--tbd-s2)}
+.tb-modul[data-design] .tb-werkzeugleiste .tb-schreib-knopf--trenner::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--tbd-s1) - 1px);top:12px;bottom:12px;width:1px;background:var(--tbd-line)}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text{border:0;border-radius:0 0 var(--tbd-r) var(--tbd-r);background:transparent;padding:var(--tbd-s4) var(--tbd-s5);box-shadow:none}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text:focus{box-shadow:none}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-text:focus-visible{outline:0}
+.tb-modul[data-design] .tb-feld>.tb-schreib>:is(.tb-schreib-zaehler,.tb-hinweis){padding:0 var(--tbd-s4) var(--tbd-s2);font-size:var(--tbd-t-xs);color:color-mix(in oklab,var(--tbd-muted) 75%,var(--tbd-card))}
+.tb-modul[data-design] .tb-feld>.tb-schreib>.tb-schreib-zaehler--nah{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt{color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-schriftwahl--kompakt .jw-knopf:hover{background:var(--tbd-line-weich)}
+/* La colonne de contexte : des cartes pleines (plus de pointillés), 24 px dedans, 24 px entre elles. */
+.tb-modul[data-design] .tb-zwei{row-gap:var(--tbd-karten)}
+.tb-modul[data-design] .tb-zwei>:is(.tb-zwei-oben,.tb-zwei-seit,.tb-zwei-unten){display:flex;flex-direction:column;gap:var(--tbd-karten);min-width:0}
+.tb-modul[data-design] .tb-zwei>:is(.tb-zwei-oben,.tb-zwei-seit)>section,.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]>section{margin:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]>section{border-inline-start-width:1px}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-woche>.tb-miniwoche{padding:var(--tbd-s5);gap:var(--tbd-s4)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section>.tb-knopf{width:100%;justify-content:flex-start}
+.tb-modul[data-design] .tb-tasten{margin-top:var(--tbd-s4)}
+.tb-modul[data-design] .tb-leitsatz-fuss{padding-top:var(--tbd-sektion);font-size:var(--tbd-t-sm);font-style:italic;color:var(--tbd-muted)}
+/* n° 10 (partiel) · « Meine Ziele » dans la colonne : une carte au titre en surtitre ; dépliée, les objectifs et leurs
+   jauges (ZielKarte) s'y rangent. L'ouvrir d'office montrait tous les objectifs ET leurs formulaires : trop lourd. */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele{display:flex;flex-direction:column;gap:var(--tbd-s3);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf{min-height:var(--tap);padding:0;border:0;background:transparent;box-shadow:none;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+/* 2e passe : le titre replié se lit comme une ligne qu'on ouvre — toute la largeur, un chevron à droite (dessiné) */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded]{justify-content:space-between;width:100%;gap:var(--tbd-s3)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded]::after{content:"";flex:none;width:7px;height:7px;margin-inline-end:var(--tbd-s1);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--tbd-tr)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>section.tb-ziele>.tb-knopf[aria-expanded=true]::after{transform:rotate(45deg)}
+/* — design3 · §C · MEIN · LES CALENDRIERS (planche Woche ; Monat, Jahr). Des cases blanches et généreuses, des chiffres
+   tabulaires, l'état en petite pastille de couleur (jamais un aplat), aujourd'hui en anneau d'or fin, le week-end en muted. — */
+/* La barre de période (KW, Monat, Jahr) : ‹ › en carrés doux de 44 px, le libellé en titre de page, « Heute » discret. */
+.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team){gap:var(--tbd-s3);padding:0 0 var(--tbd-s1)}
+.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>strong{order:-1;flex:1 1 auto;text-align:left;font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-navi-pfeil{width:var(--tap);height:var(--tap);border:1px solid var(--tbd-line);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);transition:border-color var(--tbd-tr),background-color var(--tbd-tr)}
+.tb-modul[data-design] .tb-navi-pfeil:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));background:var(--tbd-or-blass)}
+.tb-modul[data-design] .tb-navi-pfeil>span{font-size:var(--tbd-t-xl);line-height:1}
+.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>.tb-navi-pfeil>span{font-size:0}
+.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>.tb-navi-pfeil>span::after{font-size:var(--tbd-t-xl);font-weight:500}
+.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>.tb-navi-pfeil:first-child>span::after{content:"‹"}
+.tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>.tb-navi-pfeil:not(:first-child)>span::after{content:"›"}
+.tb-modul[data-design] .tb-navi-heute{min-height:var(--tap);padding:0 var(--tbd-s4);border-radius:var(--tbd-r);font-size:var(--tbd-t-sm);font-weight:600}
+.tb-modul[data-design] .tb-navi-heute[aria-current]{color:var(--tbd-muted)}
+/* hors vue Tag, la case de contexte vide ne laisse plus de trou */
+.tb-modul[data-design] .tb-zwei:not([data-tag])>.tb-zwei-oben:not(:has(>:not([hidden]):not(:empty))){display:none}
+.tb-modul[data-design] .tb-zwei:not([data-tag])>.tb-zwei-seit:empty{display:none}
+.tb-modul[data-design] .tb-zwei-arbeit{display:flex;flex-direction:column;gap:var(--tbd-sektion)}
+/* KW (planche Woche, n° 4) : sept cartes de jour ; jour en surtitre, date en grand, l'état en pastille douce, les heures en bas. */
+.tb-modul[data-design] .tb-kw{gap:var(--tbd-s4)}
+.tb-modul[data-design] .tb-kw>p[role=status]{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s2);margin:0;font-size:var(--tbd-t-md);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-kw>p[role=status]>.tb-kw-fortschritt{font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-kw>p[role=status]>.tb-kw-stunden{padding:2px var(--tbd-s3);border-radius:999px;background:var(--tbd-or-blass);color:var(--tbd-or-tief);font-weight:650;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-kw>[role=toolbar]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.7fr));gap:var(--tbd-s3)}
+.tb-modul[data-design] button.tb-kw-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tag mark" "datum datum" "status status" "std std";grid-template-rows:auto auto 1fr auto;align-items:start;justify-items:start;gap:var(--tbd-s1) var(--tbd-s2);min-height:9.5rem;padding:var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);color:var(--tbd-ink);box-shadow:var(--tbd-schatten);text-align:left;transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
+.tb-modul[data-design] button.tb-kw-tag:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));box-shadow:var(--tbd-schatten-hoch)}
+.tb-modul[data-design] button.tb-kw-tag>strong{grid-area:tag;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(1){grid-area:datum;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(2){grid-area:mark;font-size:var(--tbd-t-xs);color:var(--tb-st,var(--tbd-muted))}
+.tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){grid-area:status;padding:2px var(--tbd-s2);border-radius:999px;background:var(--tb-st-fl,var(--tbd-line-weich));color:var(--tb-st,var(--tbd-body));font-size:var(--tbd-t-xs);font-weight:650}
+.tb-modul[data-design] button.tb-kw-tag>.tb-kw-stunden{grid-area:std;align-self:end;font-size:var(--tbd-t-md);font-weight:650;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--offen{border:1px dashed color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card));box-shadow:none}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--leer{border:1px dashed var(--tbd-line);background:transparent;box-shadow:none}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we{border-color:transparent;background:transparent;box-shadow:none}   /* 2e passe : le week-end en simple muted, sans aplat */
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>:is(strong,span){color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>span:nth-of-type(1){font-size:var(--tbd-t-lg)}
+.tb-modul[data-design] button.tb-kw-tag>span:nth-of-type(3):not(.tb-kw-stunden){hyphens:manual}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we>span:nth-of-type(1){color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--heute,.tb-modul[data-design] button.tb-kw-tag[aria-current]{border:2px solid var(--tbd-or);box-shadow:var(--tbd-schatten)}
+@media(max-width:900px){.tb-modul[data-design] .tb-kw>[role=toolbar]{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}}
+/* Wochenvorrat sous la KW : une carte, des groupes séparés par l'espace et un filet, pas de boîtes dans la boîte. */
+.tb-modul[data-design] .tb-vorrat{gap:var(--tbd-s5);padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-inline-start-width:1px;border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-vorrat-kopf>h3{font-size:var(--tbd-t-lg);font-weight:650;line-height:1.2;letter-spacing:-.015em}
+.tb-modul[data-design] .tb-vorrat-unter{font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-vorrat-funktion{gap:var(--tbd-s4);padding-top:var(--tbd-s5);border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-vorrat-funktion>h4{font-size:var(--tbd-t-md);font-weight:650;letter-spacing:-.01em}
+.tb-modul[data-design] .tb-vorrat-thema{gap:var(--tbd-s3);padding:0;border:0;background:transparent}
+.tb-modul[data-design] .tb-vorrat-thema-titel{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-vorrat-liste{gap:var(--tbd-s4)}
+/* 2e passe : chaque proposition est UNE ligne compacte — le texte et la Frist à gauche, à droite le choix du jour et
+   deux boutons fantômes ; la gravité en petit point devant le texte (plus de barre) ; un filet entre deux lignes. */
+.tb-modul[data-design] .tb-vorrat-liste{gap:0}
+.tb-modul[data-design] .tb-vorrat-fall{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--tbd-s4);min-height:var(--tbd-zeile);padding:var(--tbd-s3) 0;padding-inline-start:0;border-inline-start:0;font-size:var(--tbd-t-md);line-height:1.5}
+.tb-modul[data-design] .tb-vorrat-fall+.tb-vorrat-fall{border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-vorrat-fall>*{grid-column:1}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion{grid-column:2;grid-row:1/span 4;flex-wrap:nowrap;justify-content:flex-end;gap:var(--tbd-s1)}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-meldung{grid-column:1/-1}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-text{font-size:var(--tbd-t-md);font-weight:550;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-text::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:var(--tbd-s2);border-radius:50%;background:var(--tbd-info);vertical-align:1px}
+.tb-modul[data-design] .tb-vorrat-fall--rot>.tb-vorrat-text::before{background:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-vorrat-fall--orange>.tb-vorrat-text::before{background:var(--tbd-warn)}
+.tb-modul[data-design] .tb-vorrat-fall>:is(.tb-vorrat-meta,.tb-vorrat-aufgabe){padding-inline-start:var(--tbd-s4);font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-vorrat-aktion>.jw{flex:none;width:auto}
+.tb-modul[data-design] .tb-vorrat-aktion>.jw>.jw-knopf{min-height:var(--tap);padding-inline:var(--tbd-s3) var(--tbd-s2);border-color:var(--tbd-line-weich);background:transparent;font-size:var(--tbd-t-sm)}
+.tb-modul[data-design] .tb-vorrat-aktion>.tb-knopf{padding-inline:var(--tbd-s3);border-color:transparent;background:transparent;box-shadow:none;color:var(--tbd-or-tief);font-size:var(--tbd-t-sm);font-weight:600}
+.tb-modul[data-design] .tb-vorrat-aktion>.tb-knopf:hover{background:var(--tbd-or-blass)}
+/* 2e passe (audit n° 4) : la colonne de droite de la KW (KwSeite.jsx) — des cartes de contexte calmes, le surtitre en
+   petites capitales, le jour ouvert en grand, un seul bouton or ; les trois phrases du Vorrat numérotées. */
+.tb-modul[data-design] .tb-kw-rechts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));align-items:stretch;gap:var(--tbd-karten);min-width:0}
+.tb-modul[data-design] .tb-kw-karte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--tbd-s2);min-width:0;margin:0;padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-kw-karte-titel{margin:0 0 var(--tbd-s1);font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-kw-offen-tag{margin:0;font-size:var(--tbd-t-lg);font-weight:650;line-height:1.3;letter-spacing:-.01em;color:var(--tbd-ink);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-kw-karte-text{margin:0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-kw-karte>.tb-knopf{margin-top:var(--tbd-s2);max-width:100%;white-space:normal;text-align:start}
+.tb-modul[data-design] .tb-kw-schritte{display:flex;flex-direction:column;gap:var(--tbd-s3);margin:0;padding-inline-start:var(--tbd-s5);font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-kw-schritte>li::marker{font-weight:650;color:var(--tbd-or-tief);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-kw-schritte strong{font-weight:650;color:var(--tbd-ink)}
+@media(max-width:1279.98px){
+  .tb-modul[data-design] .tb-vorrat-fall{grid-template-columns:minmax(0,1fr)}
+  .tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion{grid-column:1;grid-row:auto;flex-wrap:wrap;justify-content:flex-start;margin-top:var(--tbd-s2)}
+  .tb-modul[data-design] .tb-vorrat-fall>.tb-vorrat-aktion>.tb-knopf{flex:0 0 auto}
+}
+/* Monat : des cases blanches arrondies, le numéro net, l'état en point coloré, les heures en petit ; la colonne KW discrète. */
+.tb-modul[data-design] .tb-monat table{border-collapse:separate;border-spacing:var(--tbd-s1)}
+.tb-modul[data-design] .tb-monat-kopf :is(th,td){padding-bottom:var(--tbd-s2);font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-monat-tag{min-height:4.25rem;padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);font-variant-numeric:tabular-nums;transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
+.tb-modul[data-design] button.tb-monat-tag:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] button.tb-monat-tag>span:first-child{font-size:var(--tbd-t-md);font-weight:650}
+.tb-modul[data-design] button.tb-monat-tag>span:nth-child(2){font-size:var(--tbd-t-xs);color:var(--tb-st,var(--tbd-ok))}
+.tb-modul[data-design] button.tb-monat-tag>small{font-size:var(--tbd-t-xs);font-weight:500;color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--offen{border-style:dashed;border-color:color-mix(in oklab,var(--tbd-warn) 45%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--offen>span:nth-child(2){color:var(--tbd-warn)}
+.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--we{border-color:transparent;background:transparent;color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--leer{border-color:transparent;background:transparent;color:color-mix(in oklab,var(--tbd-muted) 70%,var(--tbd-bg))}
+.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--heute{border:2px solid var(--tbd-or);box-shadow:none}
+.tb-modul[data-design] .tb-kw-seite>.tb-knopf{border-color:transparent;border-radius:var(--tbd-r);background:transparent;box-shadow:none}
+.tb-modul[data-design] .tb-kw-seite>.tb-knopf:hover{background:var(--tbd-or-blass)}
+.tb-modul[data-design] .tb-kw-seite>.tb-knopf>:first-child{font-size:var(--tbd-t-xs);color:var(--tbd-or-tief)}
+.tb-modul[data-design] .tb-kw-seite :is(.tb-kw-fortschritt,.tb-kw-stunden){font-size:var(--fs-xs);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-legende{gap:var(--tbd-s2) var(--tbd-s5);font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+/* Jahr : douze cartes de mois aérées ; le mois en surtitre, les heures en grand, la quote en dessous ; la « chaleur » n'est
+   plus un aplat d'or mais un fin trait sous la carte (l'or reste rare). */
+.tb-modul[data-design] .tb-jahr-monat{grid-template-columns:repeat(auto-fill,minmax(min(100%,11rem),1fr));gap:var(--tbd-s4)}
+.tb-modul[data-design] button.tb-jahr-zelle{gap:var(--tbd-s1);min-height:7rem;padding:var(--tbd-s4) var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);color:var(--tbd-ink);box-shadow:var(--tbd-schatten);font-variant-numeric:tabular-nums;transition:border-color var(--tbd-tr),box-shadow var(--tbd-tr)}
+.tb-modul[data-design] button.tb-jahr-zelle:hover{border-color:color-mix(in oklab,var(--tbd-or) 45%,var(--tbd-line));box-shadow:var(--tbd-schatten-hoch)}
+.tb-modul[data-design] button.tb-jahr-zelle>strong{font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-jahr-zelle>span:nth-of-type(1){font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em}
+.tb-modul[data-design] button.tb-jahr-zelle>span:last-child{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body)}
+.tb-modul[data-design] button.tb-jahr-zelle.tb-heat-1{box-shadow:var(--tbd-schatten),inset 0 -3px 0 color-mix(in oklab,var(--tbd-or) 25%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-jahr-zelle.tb-heat-2{box-shadow:var(--tbd-schatten),inset 0 -3px 0 color-mix(in oklab,var(--tbd-or) 50%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-jahr-zelle.tb-heat-3{box-shadow:var(--tbd-schatten),inset 0 -3px 0 color-mix(in oklab,var(--tbd-or) 75%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-jahr-zelle.tb-heat-4{box-shadow:var(--tbd-schatten),inset 0 -3px 0 var(--tbd-or)}
+.tb-modul[data-design] button.tb-jahr-zelle.tb-heat-0{background:color-mix(in oklab,var(--tbd-line-weich) 50%,var(--tbd-bg));color:var(--tbd-muted);box-shadow:none}
+.tb-modul[data-design] button.tb-jahr-zelle[aria-current]{border:2px solid var(--tbd-or)}
+@media(max-width:640px){
+  /* 2e passe : au téléphone la barre reste la grille de la maison (‹ titre › Heute, banc-390) ; le titre reprend SA case
+     du milieu (order:-1 le jetait dans la case de 44 px de ‹, où il se cassait chiffre par chiffre) */
+  .tb-modul[data-design]>nav.tb-navi:not(.tb-navi-team)>strong{order:0;font-size:var(--tbd-t-lg);text-align:center;overflow-wrap:normal}
+  .tb-modul[data-design] button.tb-kw-tag{min-height:7rem;padding:var(--tbd-s3)}
+  .tb-modul[data-design] .tb-jahr-monat{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s3)}
+  .tb-modul[data-design] button.tb-jahr-zelle{min-height:5.5rem;padding:var(--tbd-s3) var(--tbd-s4)}
+  .tb-modul[data-design] button.tb-monat-tag{min-height:var(--tap);padding:var(--tbd-s1)}
+}
+/* — design3 · §D · DIALOG (clé dialog, maintenant AN en prod) sous la tâche, comme la planche Main : une rangée d'actions
+   discrètes (Rückmeldungen, Braucht GF, Anbieten / Weitergeben) en boutons fantômes au texte or, le fil sur fond ivoire
+   sans cadre ni liseré (« Rückmeldung » en surtitre), les messages séparés par l'air. — */
+.tb-modul[data-design] .tb-thema .tb-dialog{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s3);padding:var(--tbd-s4) 0 0;border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-thema .tb-dialog>:is(.tb-dialog-faden,.tb-dialog-form){flex:1 1 100%;order:1}
+.tb-modul[data-design] .tb-dialog :is(.tb-dialog-kopf,.tb-dialog-aktionen)>.tb-knopf{min-height:var(--tap);padding:0 var(--tbd-s3);border-color:transparent;background:transparent;color:var(--tbd-or-tief);font-weight:650}
+.tb-modul[data-design] .tb-dialog :is(.tb-dialog-kopf,.tb-dialog-aktionen)>.tb-knopf:hover{background:var(--tbd-or-blass)}
+.tb-modul[data-design] .tb-dialog-faden{gap:var(--tbd-s3);padding:var(--tbd-s4) var(--tbd-s5);border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-bg) 70%,var(--tbd-card))}
+.tb-modul[data-design] .tb-dialog-liste{gap:var(--tbd-s3)}
+.tb-modul[data-design] :is(.tb-dialog-nachricht,.tb-dialog-punkt){gap:var(--tbd-s1);padding:0;border:0;background:transparent}
+.tb-modul[data-design] .tb-dialog-nachricht+.tb-dialog-nachricht{padding-top:var(--tbd-s3);border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-dialog-meta{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-dialog-text{font-size:var(--tbd-t-md);line-height:1.6}
+.tb-modul[data-design] .tb-dialog-marke{padding:2px var(--tbd-s2);border:0;font-weight:650}
+.tb-modul[data-design] .tb-dialog-marke--offen{background:var(--tbd-warn-fl);color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-dialog-marke--dringend{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-dialog--tag{padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+/* — design3 · n° 1 · LA BANDE DE NUIT DU MODULE. La bande commune de la maison (ZentraleBand, Ressort-Leiste de 56 px,
+   refonte/szene.js) devient, POUR LE MODULE TAGESBERICHT SEUL (data-anker zentrale.tagesbericht, et seulement quand
+   l'écran ouvert porte .tb-modul[data-design]), la bande de nuit des maquettes : carte au rayon 20, surtitre or en
+   petites capitales, titre 26 px, phrase, onglets de 44 px avec leur icône, l'actif en or. Les jetons --rf-* sont ceux
+   de la bande de la maison (szene.js), l'or local --tb3-or = l'accent de la maison éclairci : la même nuit en clair et en sombre. Aucune autre bande n'est touchée.
+   « Mein » (planche Main) : les pastilles à droite du titre. « Team » (export PNG de la gérante, variante « bande ») :
+   la pastille du sigle, puis une carte par onglet (libellé + sous-titre) sur une grille. — */
+/* la couche montée : la bande s'aligne sur les verticales du contenu (1200 px = --tbd-breite, 14 px = --tbd-seite − 26 px
+   de .content) — une marge, jamais une largeur fixe */
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;min-height:0;margin:0 calc(max(0px,(100% - 1200px) / 2) + 14px) 24px;padding:22px 28px;border:0;--tb3-or:color-mix(in srgb,var(--akzent) 80%,var(--rf-zahl-an));border-radius:20px;background:var(--rf-nacht);box-shadow:var(--sh-2);overflow:visible}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::before,:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]::after{content:none;display:none}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:1 1 320px;height:auto;min-width:0;margin:0;padding:0;border:0;gap:16px}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ueber{display:block;margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--tb3-or)}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ueber::before{content:none;display:none}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{margin:0;font-size:var(--fs-4xl);font-weight:650;letter-spacing:-.01em;line-height:1.15;color:var(--rf-creme);white-space:normal;overflow-wrap:break-word}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-satz{display:block;margin:0;font-size:var(--fs-md);line-height:1.45;color:var(--rf-nacht-text);overflow-wrap:break-word}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;min-width:0;margin:0 0 0 auto;padding:0;overflow:visible}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:44px;height:auto;padding:0 18px;border:1px solid color-mix(in srgb,var(--rf-creme) 22%,var(--rf-nacht));border-radius:999px;background:transparent;color:var(--rf-creme);font-size:var(--fs-md);font-weight:600;white-space:nowrap}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{display:inline-flex;flex:none;width:auto;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic svg{width:16px;height:16px}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:var(--fs-md);font-weight:inherit;color:inherit}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied:hover{border-color:var(--rf-creme);background:var(--rf-nacht-hoch);color:var(--rf-weiss)}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied:focus-visible{outline:2px solid var(--rf-creme);outline-offset:2px}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an{border-color:var(--tb3-or);background:var(--tb3-or);color:var(--rf-nacht);font-weight:700}
+:root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
+/* Team (PNG « Team-Cockpit », variante bande) : la tête en ligne (pastille du sigle, surtitre, titre, phrase), puis la
+   grille des onglets : une carte par onglet, libellé + sous-titre, icône or ; l'actif en or plein. */
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;padding:28px}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:none;align-items:center}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;box-sizing:border-box;border-radius:12px;background:var(--rf-nacht-hoch);color:var(--tb3-or)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic svg{width:22px;height:22px}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:var(--fs-5xl);font-weight:700}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin:0}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:12px 14px;border-radius:12px;border-color:var(--rf-nacht-linie);background:color-mix(in srgb,var(--rf-nacht-hoch) 70%,var(--rf-nacht));white-space:normal;text-align:left}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{padding-top:2px;color:var(--tb3-or)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an .zentrale-glied-ic{color:var(--rf-nacht)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-t{font-size:var(--fs-lg);font-weight:700;line-height:1.25;white-space:normal}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-u{position:relative;display:block;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:var(--fs-md);font-weight:400;line-height:1.35;color:var(--rf-nacht-text)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an .zentrale-glied-u{color:var(--rf-nacht)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied.an{border-color:var(--tb3-or);background:var(--tb3-or);color:var(--rf-nacht)}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{overflow:visible;height:auto;max-height:none}
+:root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-auto-rows:auto;align-content:start;align-items:stretch;height:auto}
+@media(max-width:640px){
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-direction:column;align-items:stretch;gap:12px;padding:18px 16px;border-radius:16px;margin-inline:6px}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]>.zentrale-kopf{flex:none}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:var(--fs-3xl)}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex-wrap:nowrap;justify-content:flex-start;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-ic{display:none}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{padding:0 14px}
+  :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-ic{display:none}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{display:flex;flex-wrap:nowrap;overflow-x:auto}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{padding:18px 16px}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-titel{font-size:var(--fs-3xl)}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{flex:0 0 auto;align-items:center;padding:0 14px;border-radius:999px;white-space:nowrap}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied-u{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+/* — design3 · cadre Team (PNG) : la barre de période garde ses pastilles Jahr · Monat · KW à leur largeur (plus de tiers
+   étirés au bureau), le mois au centre. — */
+@media(min-width:641px){
+  .tb-modul[data-design] .tb-navi.tb-navi-team>button[data-periode]{flex:0 0 auto;min-width:4.5rem;padding:0 18px;border-radius:999px}
+}
+/* — design3 · n° 2 / n° 13 · la colonne de contexte : l'Übergabe n'y vit que dans la vue Tag (hors Tag : hidden) ;
+   « Wer liest meinen Bericht? » EN BAS (case [data-zwei=fuss]), un lien-carte discret. — */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe][hidden]{display:none}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>[data-zwei=uebergabe]{display:flex;flex-direction:column;gap:var(--tbd-s4);min-width:0}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]:empty{display:none}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]>button.tb-hinweis{align-self:stretch;gap:var(--tbd-s2);padding:0 var(--tbd-s4);border:1px solid var(--linie);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-body);font-size:var(--tbd-t-xs);text-decoration:none}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]>button.tb-hinweis:hover{border-color:var(--linie-stark);color:var(--tinte)}
+.tb-modul[data-design] .tb-zwei>[data-zwei=fuss]>p.tb-hinweis{padding:var(--tbd-s3) var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-card)}
+/* — design3 · ZOOM (125–150 %) : deux colonnes dès 900 px CSS (hier 1024). 1366 ou 1440 px à 125 % (1093 / 1152 px
+   CSS) et même 1366 à 150 % (910 px) gardent le travail à gauche et le contexte à droite ; sous 1280 px la colonne de
+   contexte passe de 360 à 300 px, pour laisser au travail sa largeur. La grille reprend les cases de M9 (seit, oben,
+   woche, josan, unten) et y ajoute « fuss » (n° 13) ; même spécificité que les règles M9, posée après : elle les remplace. — */
+@media(min-width:900px){
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:calc(2 * var(--tbd-s4));row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]:has(>.tb-zwei-seit:not(:empty)):has(>.tb-zwei-josan:not(:empty)){grid-template-areas:"arbeit seit" "arbeit oben" "arbeit woche" "arbeit josan" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit{grid-area:arbeit}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-seit{grid-area:seit}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-oben{grid-area:oben}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-woche{grid-area:woche}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-josan{grid-area:josan}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-unten{grid-area:unten}
+  .tb-modul[data-design] .tb-zwei[data-tag="ja"]>[data-zwei=fuss]{grid-area:fuss}
+}
+@media(min-width:1280px){
+  /* la couche montée : travail sur 8 colonnes du raster, contexte sur 4, au pas de 24 px — les mêmes verticales que
+     .tb-d3-raster (et que les vues Team qui s'y alignent) */
+  .tb-modul[data-design] .tb-zwei:is([data-tag="ja"],[data-kw="ja"]){grid-template-columns:minmax(0,calc((100% - 11 * var(--tbd-grille-gap)) * 8 / 12 + 7 * var(--tbd-grille-gap))) minmax(0,1fr);column-gap:var(--tbd-grille-gap)}
+  /* 2e passe (audit n° 4) : la KW prend la même charpente — la semaine et le Wochenvorrat à gauche ; à droite « Noch
+     offen », « So wirkt der Vorrat » (case woche) puis Meine Ziele (case unten) ; data-kw posé par le JSX selon la vue. Dès 1280 px seulement : plus étroit, les sept tuiles n'ont plus
+     la place de leur date et de leur statut — la colonne passe alors sous la semaine. */
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit oben" "arbeit woche" "arbeit unten" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-arbeit{grid-area:arbeit}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-oben{grid-area:oben}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-woche{grid-area:woche}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-unten{grid-area:unten}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>[data-zwei=fuss]{grid-area:fuss}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>:is(.tb-zwei-seit,.tb-zwei-josan){display:none}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-woche>.tb-kw-rechts{grid-template-columns:minmax(0,1fr)}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"] .tb-kw>[role=toolbar]{grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.8fr));gap:var(--tbd-s2)}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"] button.tb-kw-tag{padding:var(--tbd-s3)}
+}
+/* ====== fin M8 design3 ====== */
+
 /* ====== M8 design3b (m3/tb-design3b, 26.11.2026) · les planches TB.2 « Team · Stamm », « Tagesbericht · Stand »,
    « Vorschläge für feste Aufgaben », « Tagesberichte Team – Vertretung / Aufträge / Abläufe / Zielgespräche ». Palette
-   Atelier, « ultra premium, aéré » (demande de la GF) : TOUT sous .tb-modul[data-design] (clé tagesbericht:design ;
+   Atelier, « ultra premium, aéré » (demande de la GF) : TOUT sous .tb-modul[clé design] (clé tagesbericht:design ;
    AUS : rien ne change), AUCUNE valeur en dur hors de la couche de variables --tbd-* ci-dessous. ====== */
-/* 0 · La couche commune --tbd-* : REPLI, copie à l'identique des variables du bloc « M8 design3 » de m3/tb-design3
-   @3c2d297cb2 (§A ; noms fixés) — la coordinatrice retire ce doublon à la fusion. Chaque --tbd-* passe par un jeton de la
-   maison bâti sur C de tokens.js (--grund = C.paper, --flaeche = C.card, --linie = C.line, --tinte = C.ink, --akzent =
-   C.prim, --st-* = C.green/amber/red/blue …), redéfini en sombre : la feuille ne porte AUCUN hex (styles.test ②). Les
-   règles écrivent --tbd-or* (le mot « gold » dans une valeur de couleur est lu comme la couleur nommée, banc ②). Seule
-   variable locale : --tb3b-feld, la base de largeur d'un champ dans une rangée (12rem). Sélecteur de la couche :
-   « .tb-modul[data-design]:where(*) » — même élément, même spécificité que « .tb-modul[data-design] », mais une autre écriture :
-   la §31 (Schrift) pose déjà « .tb-modul[data-design]{…} », et le banc ⑧ de parcours-complet refuse qu'un même sélecteur
-   vive dans deux étapes. */
-.tb-modul[data-design]:where(*){--tbd-bg:var(--grund);--tbd-card:var(--flaeche);--tbd-line:var(--linie);--tbd-line-weich:var(--linie-weich);--tbd-ink:var(--tinte);--tbd-body:var(--tx-body);--tbd-muted:var(--tx-muted);--tbd-gold:var(--akzent);--tbd-gold-tief:var(--akzent-tx);--tbd-gold-blass:var(--akzent-weich);--tbd-or:var(--akzent);--tbd-or-tief:var(--akzent-tx);--tbd-or-blass:var(--akzent-weich);--tbd-nacht:color-mix(in oklab,var(--tinte) 90%,var(--st-info));--tbd-ok:var(--st-ok);--tbd-ok-fl:var(--st-ok-fl);--tbd-warn:var(--st-warn);--tbd-warn-fl:var(--st-warn-fl);--tbd-gefahr:var(--st-gefahr);--tbd-gefahr-fl:var(--st-gefahr-fl);--tbd-info:var(--st-info);--tbd-info-fl:var(--st-info-fl);--tbd-s1:4px;--tbd-s2:8px;--tbd-s3:12px;--tbd-s4:16px;--tbd-s5:24px;--tbd-s6:32px;--tbd-s7:48px;--tbd-r-s:8px;--tbd-r:12px;--tbd-r-l:16px;--tbd-r-xl:20px;--tbd-schatten:0 1px 2px color-mix(in srgb,var(--tinte) 5%,transparent),0 4px 16px color-mix(in srgb,var(--tinte) 5%,transparent);--tbd-schatten-hoch:var(--sh-2);--tbd-t-xs:12px;--tbd-t-sm:13px;--tbd-t-md:15px;--tbd-t-lg:18px;--tbd-t-xl:22px;--tbd-t-xxl:26px;--tbd-font:var(--jf);--tbd-pad:var(--tbd-s6);--tbd-pad-telefon:20px;--tbd-sektion:var(--tbd-s7);--tbd-karten:var(--tbd-s5);--tbd-innen:var(--tbd-s4);--tbd-label:6px;--tbd-zeile:52px;--tbd-seite:40px;--tbd-breite:1200px;--tbd-ring:var(--tbd-or-tief);--tbd-tr:140ms cubic-bezier(.2,.7,.3,1)}
-[data-theme=dark] .tb-modul[data-design]:where(*){--tbd-nacht:color-mix(in oklab,var(--grund) 80%,var(--st-info));--tbd-schatten:var(--sh-1)}
-@media(max-width:640px){.tb-modul[data-design]:where(*){--tbd-pad:var(--tbd-pad-telefon);--tbd-seite:20px}}
-@media(prefers-reduced-motion:reduce){.tb-modul[data-design]:where(*){--tbd-tr:0ms}}
+/* 0 · La couche commune --tbd-* est celle de design3 (§A, « :root .tb-modul[clé design] », montée : 64 / 24 / 56 / 20) ;
+   le repli de design3b est retiré à la fusion. Seule variable locale : --tb3b-feld, la base de largeur d'un champ dans une
+   rangée (12rem), écrite « .tb-modul[clé design]:where(*) » (la §31 pose déjà le sélecteur nu : banc ⑧ de parcours-complet). */
 .tb-modul[data-design]:where(*){--tb3b-feld:12rem}
 /* 1 · Le socle commun de MES écrans (racines : Stamm, Lernen, Vertretung, Aufträge, Abläufe, Zielgespräche, et le Stand,
-   qui porte lui-même data-design) : texte 15/1.6, libellés 13 px à 8 px du champ, champs et boutons de 44 px au rayon
+   qui porte lui-même l'attribut de la clé design) : texte 15/1.6, libellés 13 px à 8 px du champ, champs et boutons de 44 px au rayon
    12, focus en anneau d'or profond de 2 px avec écart, transitions de 140 ms coupées sous reduced-motion. */
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand){font-size:var(--tbd-t-md);line-height:1.6;color:var(--tbd-body)}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) :is(h2,h3,h4){letter-spacing:-.01em;line-height:1.2;color:var(--tbd-ink)}
@@ -1204,7 +1644,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* 2 · Stamm (StammEditor = section.tb-modul.tb-stamm ; AblaufVerwaltung porte aussi .tb-stamm sans .tb-modul : hors de
    ces règles). 2e passe (coordinatrice, 26.11 soir) : UNE colonne — en-tête et onglets sur toute la largeur, puis « Was
    sich ändert », puis la carte de l'onglet, sur toute la largeur (1200 au plus). La règle du lot 4 (une colonne sous
-   data-design) suffit : la grille 3fr · 2fr de la planche est abandonnée (une liste étroite flottait à droite d'un vide). */
+   l'attribut de la clé design) suffit : la grille 3fr · 2fr de la planche est abandonnée (une liste étroite flottait à droite d'un vide). */
 .tb-modul[data-design] .tb-modul.tb-stamm{gap:var(--tbd-s5);max-width:var(--tbd-breite);padding-block:var(--tbd-s2) var(--tbd-sektion)}
 .tb-modul[data-design] .tb-stamm-kopf{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0;margin:0;padding:0}
 .tb-modul[data-design] .tb-stamm-titel{margin:0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.015em;line-height:1.2;color:var(--tbd-ink)}
@@ -1302,7 +1742,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] [data-anker="tagesbericht.signale"] .tb-stamm-zeile[data-signal]>button.tb-knopf:not(:disabled):hover{border-color:var(--tbd-muted);background:var(--tbd-card)}
 .tb-modul[data-design] [data-anker="tagesbericht.signale"] .tb-stamm-zeile[data-signal]>button.tb-knopf:disabled{color:var(--tbd-muted)}
 .tb-modul[data-design] [data-anker="tagesbericht.signale"] :is(button,input):focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
-/* 3 · Stand (vue autonome et onglet : la racine porte data-design). 2e passe : UNE carte par groupe (« Nicht auf dem
+/* 3 · Stand (vue autonome et onglet : la racine porte l'attribut de la clé design). 2e passe : UNE carte par groupe (« Nicht auf dem
    Laufenden », « Auf dem Laufenden »), le titre en petites capitales dedans, les personnes en lignes séparées par un filet
    fin — plus de carte par personne, plus de trait coloré à gauche. Le statut en pastille (warn « n Tage offen », ok « Auf
    dem Laufenden », mot + teinte douce) ; les jours en petites pastilles neutres ; « Erinnern » secondaire, à droite. */
