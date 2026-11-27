@@ -128,7 +128,10 @@ describe("② clé tagesbericht:signale AUS : rien de monté, les octets de la p
   it.each(Object.keys(KARTEN))("%s : avec les props de la coque = les empreintes de la prod, le monde jamais lu", (k) => {
     karte(KARTEN[k]);
     const mitWelt = alle(propsDerCoque({ menueWelt: demoVorratWelt(HEUTE), drole: DEMO_VORRAT_PROFIL }));
-    expect(Object.fromEntries(Object.entries(mitWelt).map(([f, x]) => [f, sha(x)]))).toEqual(BASIS[k]);
+    // Train5 (design3b) : comme signale-ansicht ①, l'en-tête « Stammdaten Tagesbericht » (clé design) est retiré avant
+    //  l'empreinte — ce banc juge les Signale et la coque ; le reste reste aux octets de la base.
+    const ohneKopf = (x) => x.replace(/<header class="tb-stamm-kopf"[^>]*>[\s\S]*?<\/header>/, "");
+    expect(Object.fromEntries(Object.entries(mitWelt).map(([f, x]) => [f, sha(ohneKopf(x))]))).toEqual(BASIS[k]);
     expect(alle(propsDerCoque({ menueWelt: piege(), drole: DEMO_VORRAT_PROFIL }))).toEqual(mitWelt);
     expect(alle()).toEqual(mitWelt);   // = la ligne d'hier, <TagesberichteTeam/>
   });

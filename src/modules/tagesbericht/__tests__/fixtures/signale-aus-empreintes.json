@@ -22,7 +22,7 @@
  },
  "Modul + Design": {
   "team cockpit": "6cd19e0cb8211944f9eca3eeedb70ca151cd76b36f5994e59407a72771edb8c0",
-  "team stamm": "d5495b32c3a31bd5bca77d3fabcf2a63115149ad28130b3864a09170d51c0d19",
+  "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
   "team vertretung": "6cd19e0cb8211944f9eca3eeedb70ca151cd76b36f5994e59407a72771edb8c0"
  },
  "Modul + Vertretung + Fristen, Design aus": {
@@ -32,7 +32,7 @@
  },
  "Modul + Design + Fristen, Vertretung aus": {
   "team cockpit": "c1e430b820886b8a25af79849a43f0bf96f2e30e454e5fc38ba18ffcddf4de7b",
-  "team stamm": "d5495b32c3a31bd5bca77d3fabcf2a63115149ad28130b3864a09170d51c0d19",
+  "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
   "team vertretung": "c1e430b820886b8a25af79849a43f0bf96f2e30e454e5fc38ba18ffcddf4de7b"
  },
  "Modul + Signale aus, Vertretung, Design true": {
@@ -47,12 +47,12 @@
  },
  "Modul + Vertretung + Design, ungedeckt absente": {
   "team cockpit": "cb9a874c3a68a6eed4a171cc8affd1a4830b7cd900bde7a77ba09a47bb51a92a",
-  "team stamm": "2f4ca1c3456ab6e59a4e31f2177cf49a7adf6b5e457b4fdb4f15f5762829694a",
+  "team stamm": "b73c1917357f361d12975140435fa7ac1c19d618dbe01c8398581df1bc763360",
   "team vertretung": "7ae3cac3361d2e074fa25940b87e1cbbc60c8333766ee7923483436b94fff7de"
  },
  "Modul + Vertretung + Design + Fristen, ungedeckt « aus »": {
   "team cockpit": "3a2ce012b5ec195848fc44c2b3a6a54134013929c9af51d707319d4f8ee68943",
-  "team stamm": "2f4ca1c3456ab6e59a4e31f2177cf49a7adf6b5e457b4fdb4f15f5762829694a",
+  "team stamm": "b73c1917357f361d12975140435fa7ac1c19d618dbe01c8398581df1bc763360",
   "team vertretung": "7ae3cac3361d2e074fa25940b87e1cbbc60c8333766ee7923483436b94fff7de"
  },
  "Modul + Vertretung + ungedeckt, Design absent": {
@@ -62,7 +62,7 @@
  },
  "Modul + Design + ungedeckt, Vertretung aus": {
   "team cockpit": "6cd19e0cb8211944f9eca3eeedb70ca151cd76b36f5994e59407a72771edb8c0",
-  "team stamm": "d5495b32c3a31bd5bca77d3fabcf2a63115149ad28130b3864a09170d51c0d19",
+  "team stamm": "678a88462d689b3ef5f68542819f332c9eb5662e8a9c56417a13af0e8503b5c7",
   "team vertretung": "6cd19e0cb8211944f9eca3eeedb70ca151cd76b36f5994e59407a72771edb8c0"
  },
  "ungedeckt + Vertretung + Design sans module": {
