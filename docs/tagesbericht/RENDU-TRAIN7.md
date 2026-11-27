@@ -19,6 +19,11 @@ Tout est sous la clé `tagesbericht:design`, en CSS seul. Aucun JSX n'est modifi
 5. **Team › Ziele.** La règle F1 du lot 2 était battue par `.tb-navi>:not(...){flex:1 1 10rem}` : le libellé s'étirait, et les flèches et Heute partaient aux bords. Le libellé est maintenant à `flex:0 0 auto`, et ‹ Q4 2026 › Heute tiennent sur une ligne, à gauche. L'intro était déjà en 13 px muted (mesuré).
 6. **Kalender à 360.** Les cases du mois par personne passent à 44,6 × 44 (41 avant) : à ≤ 400 px, padding latéral de la carte à 4 et gouttières de 1 px. Pas de défilement horizontal (scrollWidth 360).
 
+7. **Plus de cartes en pointillés (sous la clé).**
+   - L'attente de Lesen (« Wessen Bericht lesen? ») passe en filet plein, à la hauteur de son contenu (et non plus une carte de 22rem).
+   - L'état vide du Kalender (`tb-tk-leer`) devient une ligne fine.
+   - Passent aussi en filet plein : la Funktion en Weitergabe et sa marque, les jours KW `--leer` et la carte Heute d'une personne `--offen`.
+
 ## Reste
 - 7. La revue des 27 écrans n'est pas faite en entier. J'ai seulement revu Tag, KW, Monat, Jahr, Ziele, Cockpit et Lesen (390 et 1440) et Kalender (360).
 - Au téléphone, la colonne de contexte de Mein › Tag (Vertretung, Übergabe) passe AVANT le jour. Ça va contre « le Tagesbericht du jour doit être rapidement disponible ». C'est à arbitrer avec le lot heute.
@@ -28,6 +33,6 @@ Tout est sous la clé `tagesbericht:design`, en CSS seul. Aucun JSX n'est modifi
 `avant-*` vient de l'état du lot 2 (captures-responsive), `apres-*` de cette branche. Écrans : mein-tag, mein-kw, mein-monat, mein-jahr, ziele, cockpit et lesen à 390 et 1440, plus kalender-monat à 360.
 
 ## Bancs
-`timeout 1500 npx vitest run src/modules/tagesbericht src/__tests__/design.schrift-einheitlich.test.js src/__tests__/styles` : voir le message de commit et le rapport.
+`timeout 1500 npx vitest run src/modules/tagesbericht src/__tests__/design.schrift-einheitlich.test.js src/__tests__/styles` : 133 fichiers et 2780 tests verts, 1 ignoré. Les 3 rouges datés connus (pglite) sont passés verts aussi. Aucun banc n'a été modifié, aucune empreinte remesurée.
 
 droits : document de travail ; données de démo seulement

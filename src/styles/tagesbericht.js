@@ -2786,5 +2786,13 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 /* G6 · colonne de contexte : « Mein Zielgespräch » à 20 de « Meine Ziele » comme les autres cartes (il gardait les 40 d'une
    section : un vide anormal) */
 .tb-modul[data-design] .tb-zwei>.tb-zwei-unten>.tb-zg{margin-top:0}
+/* G8 · plus aucune carte en pointillés : filet plein doux ; l'attente de Lesen (« Wessen Bericht lesen? ») à la hauteur de son
+   contenu, en haut de la liste, et non plus une carte de 22rem */
+.tb-modul[data-design] .tb-lz-leer{align-self:stretch;flex:0 0 auto;width:100%;min-height:0;padding:var(--tbd-s6) var(--tbd-pad);border:1px solid var(--tbd-line-weich);background:var(--tbd-card)}
+.tb-modul[data-design] .tb-tk-leer{padding:var(--tbd-s2) 0;border:0;border-top:1px solid var(--tbd-line-weich);border-radius:0;text-align:left}
+.tb-modul[data-design] .tb-funktion--weitergabe{border-style:solid;border-inline-start-style:solid}
+.tb-modul[data-design] .tb-funktion--weitergabe>.tb-funktion-kopf>.tb-weitergabe-marke{border-style:solid;border-color:var(--tbd-line-weich)}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--leer{border-style:solid;border-color:var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-heute-person--offen{border-style:solid}
 /* ====== fin M3 · train7 ====== */
 `;
