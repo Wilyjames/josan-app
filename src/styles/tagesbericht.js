@@ -2795,4 +2795,87 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--leer{border-style:solid;border-color:var(--tbd-line-weich)}
 .tb-modul[data-design] .tb-heute-person--offen{border-style:solid}
 /* ====== fin M3 · train7 ====== */
+/* ====== M3 · train8 (clé design seule) : la revue complète des écrans, 390 · 1024 · 1440 · 1920 ====== */
+/* H1 · Mein › Tag en une colonne (téléphone, tablette, et 1024–1159 avec le menu) : le jour d'abord (date, statut, saisie),
+   puis « Seit deinem letzten Bericht », puis le contexte (Vertretung, Übergabe), puis la carte du soir, la semaine, les Ziele
+   et le pied. En deux colonnes, ces trois cases portent leur grid-area : l'ordre n'y change rien (aucune requête : chaque
+   mise en une colonne, zoom compris, en profite). L'ordre de lecture et de tabulation reste celui du DOM. */
+.tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-arbeit{order:-3}
+.tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-seit{order:-2}
+.tb-modul[data-design] .tb-zwei[data-tag="ja"]>.tb-zwei-oben{order:-1}
+/* H2 · Lesen › Tag : « Rückmeldungen », « Erledigt ohne Antwort », « Zurücknehmen » au bord gauche du texte lu, et non
+   centrés au milieu de la carte (align-items:center d'une règle de Mein ; au téléphone, boutons étirés à toute la largeur) */
+.tb-modul[data-design] .tb-lz-bericht .tb-thema>section.tb-dialog{align-items:stretch}
+.tb-modul[data-design] .tb-lz-bericht section.tb-dialog :is(.tb-dialog-kopf,.tb-dialog-aktionen){justify-content:flex-start}
+.tb-modul[data-design] .tb-lz-bericht section.tb-dialog :is(.tb-dialog-kopf,.tb-dialog-aktionen)>.tb-knopf{flex:0 0 auto}
+/* H3 · Lesen › Monat et Jahr : la passe couleur de Mein (train7 G3 et G4), sur le rapport lu */
+.tb-modul[data-design] .tb-lz button.tb-monat-tag.tb-monat-tag--erfasst{background:color-mix(in oklab,var(--tbd-ok-fl) 55%,var(--tbd-card));box-shadow:inset 0 3px 0 var(--tbd-ok)}
+.tb-modul[data-design] .tb-lz button.tb-monat-tag.tb-monat-tag--erfasst>span[aria-hidden]{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-lz button.tb-monat-tag.tb-monat-tag--offen{background:color-mix(in oklab,var(--tbd-warn-fl) 60%,var(--tbd-card))}
+.tb-modul[data-design] .tb-lz button.tb-monat-tag.tb-monat-tag--offen>span[aria-hidden]{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-lz button.tb-monat-tag.tb-monat-tag--we{background:color-mix(in oklab,var(--tbd-bg) 45%,var(--tbd-card));color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-lz button.tb-monat-tag.tb-monat-tag--heute{box-shadow:inset 0 3px 0 var(--tbd-or),inset 0 0 0 1px var(--tbd-or)}
+.tb-modul[data-design] .tb-lz button.tb-monat-tag>small{justify-self:start;align-self:start;padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-weight:600;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-lz .tb-monat .tb-knopf>.tb-kw-fortschritt{color:var(--tbd-ok);font-weight:600}
+.tb-modul[data-design] .tb-lz .tb-monat .tb-knopf>.tb-kw-stunden{padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info)}
+.tb-modul[data-design] .tb-lz .tb-legende-punkt.tb-monat-tag--erfasst{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-lz .tb-legende-punkt.tb-monat-tag--offen{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-lz .tb-legende-punkt.tb-monat-tag--heute{color:var(--tbd-or-tief)}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle{--tb7-j:var(--tbd-muted);--tb7-j-fl:var(--tbd-line-weich);gap:var(--tbd-s1);border:1px solid var(--tbd-line-weich);background:color-mix(in oklab,var(--tb7-j-fl) 55%,var(--tbd-card));color:var(--tbd-ink);box-shadow:inset 0 3px 0 var(--tb7-j)}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle.tb-heat-4{--tb7-j:var(--tbd-ok);--tb7-j-fl:var(--tbd-ok-fl)}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle.tb-heat-3{--tb7-j:var(--tbd-ok);--tb7-j-fl:color-mix(in oklab,var(--tbd-ok-fl) 60%,var(--tbd-card))}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle.tb-heat-2{--tb7-j:var(--tbd-warn);--tb7-j-fl:var(--tbd-warn-fl)}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle.tb-heat-1{--tb7-j:var(--tbd-gefahr);--tb7-j-fl:color-mix(in oklab,var(--tbd-gefahr-fl) 45%,var(--tbd-card))}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle>span:nth-of-type(1){padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-size:var(--tbd-t-xs);font-weight:600}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle>span:last-child{color:var(--tb7-j);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle.tb-heat-0>span:last-child{color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-lz button.tb-jahr-zelle[aria-current]{border-color:var(--tbd-or);box-shadow:inset 0 3px 0 var(--tbd-or),inset 0 0 0 1px var(--tbd-or)}
+.tb-modul[data-design] .tb-lz .tb-jahr .tb-legende-punkt.tb-heat-0{background:var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-lz .tb-jahr .tb-legende-punkt.tb-heat-1{background:var(--tbd-gefahr-fl);box-shadow:inset 0 0 0 1px var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-lz .tb-jahr .tb-legende-punkt.tb-heat-2{background:var(--tbd-warn-fl);box-shadow:inset 0 0 0 1px var(--tbd-warn)}
+.tb-modul[data-design] .tb-lz .tb-jahr .tb-legende-punkt.tb-heat-3{background:color-mix(in oklab,var(--tbd-ok-fl) 60%,var(--tbd-card));box-shadow:inset 0 0 0 1px var(--tbd-ok)}
+.tb-modul[data-design] .tb-lz .tb-jahr .tb-legende-punkt.tb-heat-4{background:var(--tbd-ok-fl);box-shadow:inset 0 0 0 1px var(--tbd-ok)}
+/* H4 · Team › Ziele : « Zielgespräche » à 40 des Ziele (la marge de section s'ajoutait au gap du panneau : 80), et en carte
+   comme les autres sections de l'onglet */
+.tb-modul[data-design] [role=tabpanel]>[data-anker="tagesbericht.zielgespraeche-team"]{margin-top:0;padding:var(--tbd-pad);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+/* H5 · Cockpit › Heute : quand une colonne est vide (« Noch niemand. »), elle tient en une ligne au-dessus et l'autre prend
+   toute la largeur (les personnes en 4 colonnes au bureau) : plus de demi-carte vide */
+.tb-modul[data-design] .tb-heute-spalten:has(>.tb-heute-gruppe>.tb-heute-leer){grid-template-columns:minmax(0,1fr)}
+.tb-modul[data-design] .tb-heute-spalten>.tb-heute-gruppe:has(>.tb-heute-leer){flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--tbd-s1) var(--tbd-s3)}
+.tb-modul[data-design] .tb-heute-spalten>.tb-heute-gruppe>.tb-heute-leer{margin:0;color:var(--tbd-muted)}
+/* H6 · Cockpit › Offene Punkte : lignes resserrées (16 au lieu de 24 de part et d'autre) ; au téléphone, « Ausblenden » reste
+   sur la ligne du titre (les pastilles passent à la ligne dans la colonne du titre) */
+.tb-modul[data-design] .tb-cp-punkte-liste>li.tb-cp-punkt{padding-block:var(--tbd-s4)}
+.tb-modul[data-design] .tb-cp-punkte-kopf{flex-wrap:nowrap}
+@media(max-width:640px){.tb-modul[data-design] .tb-cp-punkte-kopf{align-items:flex-start}}
+.tb-modul[data-design] .tb-cp-punkte-kopf>.tb-cp-punkte-titel{flex:1 1 0;min-width:0;flex-wrap:wrap}
+.tb-modul[data-design] .tb-cp-punkte-kopf>.tb-knopf{flex:0 0 auto}
+/* H7 · Cockpit › Ungedeckte Funktionen et Wochenvorrat : les chiffres remplissent la rangée (plus de moitié vide), le bouton
+   monte sur la ligne du titre (plus de bouton isolé sous la carte), les chiffres en couleur : ungedeckt 0 en ok, > 0 en
+   gefahr (classe d’alarme posée par le composant, lue par [class$=-alarm] : la §20 garde ses classes) ; le vorrat en info, non mesuré en muted */
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion:is([data-anker="tagesbericht.ungedeckt.kachel"],[data-anker="tagesbericht.signale.kachel"]) .tb-kachel-reihe{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media(min-width:641px){
+  .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion:is([data-anker="tagesbericht.ungedeckt.kachel"],[data-anker="tagesbericht.signale.kachel"]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--tbd-s4)}
+  .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion:is([data-anker="tagesbericht.ungedeckt.kachel"],[data-anker="tagesbericht.signale.kachel"])>*{grid-column:1/-1}
+  .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion:is([data-anker="tagesbericht.ungedeckt.kachel"],[data-anker="tagesbericht.signale.kachel"])>.tb-funktion-kopf{grid-column:1;grid-row:1;align-self:center}
+  .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion:is([data-anker="tagesbericht.ungedeckt.kachel"],[data-anker="tagesbericht.signale.kachel"])>.tb-werkzeug{grid-column:2;grid-row:1;align-self:center;margin:0}
+}
+@media(max-width:640px){.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion:is([data-anker="tagesbericht.ungedeckt.kachel"],[data-anker="tagesbericht.signale.kachel"]) .tb-kachel-reihe>.tb-kachel+.tb-kachel::before{display:none}}
+.tb-modul[data-design] [data-anker="tagesbericht.ungedeckt.kachel"] .tb-kachel:not([class$="-alarm"])>.tb-kachel-wert{color:var(--tbd-ok)}
+.tb-modul[data-design] [data-anker="tagesbericht.ungedeckt.kachel"] .tb-kachel[class$="-alarm"]>.tb-kachel-wert{color:var(--tbd-gefahr)}
+.tb-modul[data-design] [data-anker="tagesbericht.signale.kachel"] .tb-kachel[data-gemessen=ja]>.tb-kachel-wert{color:var(--tbd-info)}
+.tb-modul[data-design] [data-anker="tagesbericht.signale.kachel"] .tb-kachel[data-gemessen=nein]>.tb-kachel-wert{color:var(--tbd-muted)}
+/* H8 · Vertretung : les trois chiffres teintés (ungedeckt ok ou gefahr, Vertretung info, ohne Ende nacht) avec un liseré
+   supérieur de la même teinte ; au téléphone, trois colonnes compactes au lieu de trois rangées hautes */
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel{--tb8-k:var(--tbd-ok);box-shadow:inset 0 2px 0 var(--tb8-k)}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel[class$="-alarm"]{--tb8-k:var(--tbd-gefahr)}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:nth-child(2){--tb8-k:var(--tbd-info)}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:nth-child(3){--tb8-k:var(--tbd-nacht)}
+.tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel>.tb-kachel-wert{color:var(--tb8-k)}
+@media(max-width:640px){
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel{padding:var(--tbd-s3) var(--tbd-s2)}
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-bottom:0;border-right:1px solid var(--tbd-line-weich)}
+}
+/* ====== fin M3 · train8 ====== */
 `;

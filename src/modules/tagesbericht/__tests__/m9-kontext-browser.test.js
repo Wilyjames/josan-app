@@ -9,7 +9,7 @@
 //   n° 16 ① clé design + vorschlag AN, 1500 px : UN bloc .tb-zwei-seit en TÊTE de la colonne de contexte (au-dessus du
 //          Hinweis), qui réunit le Geplant du dernier jour et « Aus dem Cockpit » ; panneau ouvert, « Seit deinem
 //          letzten Bericht » ne se lit qu'UNE fois ; rien de tout cela dans le jour ; un geste « Erledigt » écrit au jour ;
-//        ② 390 px : le bloc juste AVANT le jour, débord 0 ;
+//        ② 390 px : le jour d'abord, le bloc juste APRÈS lui, puis le contexte (train8), débord 0 ;
 //        ③ clé design AUS (vorschlag seule) : le panneau d'hier dans le jour, avec sa propre section « Seit … ».
 //   n° 12 ① design + dialog, l'Administration (le serveur rend darf_schliessen false) : « Nur lesen » à côté des titres
 //          Cockpit et Lesen, et en tête de leur panneau ; jamais sur Kalender ni Stamm ; contraste ≥ 4,5 clair et sombre ;
@@ -135,11 +135,13 @@ describe("M9 · Design n° 16 — un seul bloc « Seit deinem letzten Bericht »
     expect(globalThis.__m9Text.length).toBeGreaterThan(3);
     expect(m).toContain(globalThis.__m9Text.slice(0, 20));
   }, 180000);
-  it("② clé AN, 390 px : le bloc juste avant le jour ; aucun débord", async () => {
+  // train8 (ordre de la propriétaire, révision 2 : « le Tagesbericht du jour doit être rapidement disponible ») : en une
+  // colonne, le jour vient D'ABORD ; le bloc suit le jour, et le contexte (Vertretung, Übergabe) suit le bloc.
+  it("② clé AN, 390 px : le jour d'abord, le bloc juste après lui, puis le contexte ; aucun débord", async () => {
     const m = await szene(["design", "vorschlag"], 390, seitMessen);
     expect(m.geplantImFach && m.cockpitImFach).toBe(true);
-    expect(m.seit.bottom).toBeLessThanOrEqual(m.arbeit.top);
-    expect(m.seit.top).toBeGreaterThanOrEqual(m.oben.bottom);
+    expect(m.seit.top).toBeGreaterThanOrEqual(m.arbeit.bottom);
+    if (m.oben.height) expect(m.oben.top).toBeGreaterThanOrEqual(m.seit.bottom);   // une case de contexte vide n'a pas de boîte
     expect(m.scroll).toBe(0);
   }, 180000);
   it("③ clé design AUS (vorschlag seule) : le panneau d'hier dans le jour, sa section « Seit … » à lui, aucune case", async () => {
