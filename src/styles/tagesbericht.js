@@ -3040,4 +3040,20 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
 .tb-modul[data-design] .tb-cp-sp-anteil[data-leer]{color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-cp-sp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 /* ====== fin M3 · train10 ====== */
+/* ====== M3 · train11 (demande de la propriétaire, 27.11.2026) ======
+   A1 · Mein › Tag, un jour Urlaub, Krank, Schulung ou Feiertag : les zones de saisie se replient ; une ligne claire à la
+   couleur du statut (tb-status-* pose --tb-st, --tb-st-fl, --tb-st-rand) et un lien discret qui les rouvre.
+   A2 · « Diese Woche » : la pastille du vrai statut à côté de la date ; « frei » reste muted. */
+.tb-modul[data-design] .tb-tag>.tb-ruhe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s3);margin:0;padding:var(--tbd-s3) var(--tbd-s4);box-sizing:border-box;border:1px solid var(--tb-st-rand);border-radius:var(--tbd-r);background:var(--tb-st-fl);color:var(--tbd-ink);font-family:var(--jf)}
+.tb-modul[data-design] .tb-ruhe-text{flex:1 1 auto;min-width:0;margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.4;color:var(--tb-st);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-ruhe-hinweis{flex:1 0 100%;order:3;margin:0;font-size:var(--fs-xs);line-height:1.4;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-tag>.tb-ruhe>button.tb-ruhe-auf{flex:0 0 auto;min-height:var(--tap);margin:0;padding:0 var(--tbd-s2);border:0;border-radius:var(--tbd-r-s);background:transparent;box-shadow:none;color:var(--tbd-body);font-family:var(--jf);font-size:var(--fs-sm);font-weight:500;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.tb-modul[data-design] .tb-tag>.tb-ruhe>button.tb-ruhe-auf:hover{color:var(--tbd-ink);background:transparent}
+.tb-modul[data-design] .tb-tag>.tb-ruhe[data-offen]{padding-block:var(--tbd-s2)}
+.tb-modul[data-design] .tb-tag>.tb-ruhe[data-offen]>.tb-ruhe-text{font-size:var(--fs-sm);font-weight:600}
+.tb-modul[data-design] .tb-miniwoche-datum{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s2);min-width:0}
+.tb-modul[data-design] .tb-miniwoche-tagname{white-space:nowrap}
+.tb-modul[data-design] .tb-miniwoche-datum>.tb-miniwoche-status{padding:0 var(--tbd-s2);font-size:var(--fs-xs);font-weight:650;line-height:1.5;white-space:nowrap}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-zustand=frei]>.tb-miniwoche-zustand{color:var(--tbd-muted)}
+/* ====== fin M3 · train11 ====== */
 `;

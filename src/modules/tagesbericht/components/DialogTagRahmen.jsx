@@ -118,7 +118,7 @@ function Angebote({ dialog, datum, heute, aktion }) {
   );
 }
 
-export default function DialogTagRahmen({ profil = null, bericht, datum, nurLesen = false, onNeuLaden, onGespeichert, heute: heuteProp, onSchwaerzen, onTagOeffnen, lesebereich, geplantZusatz, onZusatzUebernommen }) {
+export default function DialogTagRahmen({ profil = null, bericht, datum, nurLesen = false, onNeuLaden, onGespeichert, heute: heuteProp, onSchwaerzen, onTagOeffnen, lesebereich, geplantZusatz, onZusatzUebernommen, onLokal }) {
   const heute = heuteProp || heuteIso();
   const { dialog, fehler } = useDialog(profil, datum, datum, { an: true });
   const { ausfuehren } = useDialogAktion();
@@ -159,7 +159,8 @@ export default function DialogTagRahmen({ profil = null, bericht, datum, nurLese
         zusatzBloecke={zusatz && zusatz.length ? zusatz : null} themaZusatz={themaZusatz}
         {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
         {...(typeof onTagOeffnen === "function" ? { onTagOeffnen, lesebereich } : {})}
-        {...(geplantZusatz ? { geplantZusatz, onZusatzUebernommen } : {})} />
+        {...(geplantZusatz ? { geplantZusatz, onZusatzUebernommen } : {})}
+        {...(typeof onLokal === "function" ? { onLokal } : {})} />
       {fehler ? <p className="tb-fehler" role="alert">{fehler.fehler}</p> : null}
       {dialog ? (
         <section className="tb-dialog tb-dialog--tag" data-anker="tagesbericht.dialog.tag" aria-label={tt("Rückmeldungen zum Tag")}>

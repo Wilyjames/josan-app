@@ -7,14 +7,20 @@
 //  KW-Leiste (kalenderZustand.js : wocheVon, tagZustand, wochenZahlen) : mêmes états, mêmes heures, mêmes chiffres.
 //  Les quatre états montrés : erfasst · offen (passé dans le Soll, ou aujourd'hui) · frei (week-end, férié,
 //  statut sans rapport, hors Soll : le motif ne se dit pas ici) · kommt noch (un jour ouvré à venir).
+//  train11 (demande de la propriétaire, 27.11.2026) : chaque jour montre son VRAI statut (pastille teintée tb-status-*,
+//  Urlaub, Krank, Schulung, Büro …) et l'état de son Bericht (erfasst · offen · kommt noch) ; « frei » ne reste que pour
+//  un jour sans travail prévu et non saisi (week-end, férié). La somme compte ce que la liste montre (wocheAnsicht) :
+//  « 3 von 5 Arbeitstagen erfasst · + 1 am Wochenende · 30 Std. ». `lokal` : le jour ouvert, tel qu'il est saisi dans
+//  le TagEditor (statut, heures, saisi) — la carte suit un changement de statut tout de suite, sans relecture.
 //  Accessibilité : ol > li > button (Entrée et Espace = clic), le jour affiché porte aria-current, chaque état a
 //  son mot (la marque est cachée au lecteur d'écran), 44 px par ligne.
 // ============================================================
 import { useId } from "react";
 import { tt } from "../../../i18n.js";
 import { DAYS_S } from "../../../lib/dates.js";
+import { statusLabel } from "../konstanten.js";
 import { kwLabel, stundenText } from "../logic.js";
-import { miniZustand, tagZustand, wochenZahlen, wocheVon } from "../kalenderZustand.js";
+import { wocheAnsicht } from "../kalenderZustand.js";
 
 const ZUSTAND = Object.freeze({
   erfasst: { text: "erfasst", marke: "●" },
@@ -23,15 +29,21 @@ const ZUSTAND = Object.freeze({
   kommt: { text: "kommt noch", marke: "·" },
 });
 
+/** « 3 von 5 Arbeitstagen erfasst · + 1 am Wochenende · 30 Std. » — exactement ce que la liste montre. */
+function wochenSatz(summe) {
+  const teile = [`${summe.erfasst} ${tt("von")} ${summe.arbeitstage} ${tt("Arbeitstagen erfasst")}`];
+  if (summe.zusaetzlich > 0) teile.push(`+ ${summe.zusaetzlich} ${tt("am Wochenende oder Feiertag")}`);
+  teile.push(stundenText(summe.stunden));
+  return teile.join(" · ");
+}
+
 /**
  * @param {{ bericht:object|null, datum:string, heute:string, onTagOeffnen:(datum:string)=>void,
- *           onKwOeffnen?:()=>void }} props
+ *           onKwOeffnen?:()=>void, lokal?:{datum:string,status:string,von:string|null,bis:string|null,erfasst:boolean}|null }} props
  */
-export default function MiniWoche({ bericht, datum, heute, onTagOeffnen, onKwOeffnen }) {
+export default function MiniWoche({ bericht, datum, heute, onTagOeffnen, onKwOeffnen, lokal = null }) {
   const titelId = useId();
-  const woche = wocheVon(datum);
-  const zahlen = wochenZahlen(bericht, woche, heute);
-  const satz = `${zahlen.erfasst} ${tt("von")} ${zahlen.arbeitstage} ${tt("Arbeitstagen erfasst")} · ${stundenText(zahlen.stunden)}`;
+  const { tage, summe } = wocheAnsicht(bericht, datum, heute, lokal);
   return (
     <section className="tb-miniwoche" aria-labelledby={titelId} data-anker="tagesbericht.miniwoche">
       <header className="tb-miniwoche-kopf">
@@ -42,28 +54,29 @@ export default function MiniWoche({ bericht, datum, heute, onTagOeffnen, onKwOef
           </button>
         ) : null}
       </header>
-      <ol className="tb-miniwoche-liste" aria-label={kwLabel(woche[0].datum)}>
-        {woche.map((info) => {
-          const z = tagZustand(bericht, { ...info, imMonat: true }, heute);
-          const zustand = miniZustand(z.klasse, info, heute);
-          const [, m, t] = info.datum.split("-").map(Number);
-          const wt = (new Date(Date.UTC(Number(info.datum.slice(0, 4)), m - 1, t)).getUTCDay() + 6) % 7;
+      <ol className="tb-miniwoche-liste" aria-label={kwLabel(tage[0].datum)}>
+        {tage.map((t) => {
+          const [, m, d] = t.datum.split("-").map(Number);
           return (
-            <li key={info.datum}>
-              <button type="button" className="tb-miniwoche-tag" data-datum={info.datum} data-zustand={zustand}
-                aria-current={info.datum === datum ? "true" : undefined} onClick={() => onTagOeffnen?.(info.datum)}>
+            <li key={t.datum}>
+              <button type="button" className="tb-miniwoche-tag" data-datum={t.datum} data-zustand={t.zustand}
+                data-wochenende={t.wochenende ? "ja" : undefined}
+                aria-current={t.datum === datum ? "true" : undefined} onClick={() => onTagOeffnen?.(t.datum)}>
                 <span className="tb-miniwoche-datum">
-                  <strong>{tt(DAYS_S[wt])}</strong>{` ${String(t).padStart(2, "0")}.${String(m).padStart(2, "0")}.`}
-                  {info.datum === heute ? <span className="tb-miniwoche-heute">{` ${tt("heute")}`}</span> : null}
+                  <span className="tb-miniwoche-tagname">
+                    <strong>{tt(DAYS_S[t.wt])}</strong>{` ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`}
+                    {t.datum === heute ? <span className="tb-miniwoche-heute">{` ${tt("heute")}`}</span> : null}
+                  </span>
+                  {t.status ? <span className={"tb-miniwoche-status tb-status-" + t.status} data-status={t.status}>{tt(statusLabel(t.status))}</span> : null}
                 </span>
-                <span className="tb-miniwoche-zustand"><span aria-hidden="true">{ZUSTAND[zustand].marke}</span>{` ${tt(ZUSTAND[zustand].text)}`}</span>
-                <span className="tb-miniwoche-stunden">{z.stunden != null ? stundenText(z.stunden) : ""}</span>
+                <span className="tb-miniwoche-zustand"><span aria-hidden="true">{ZUSTAND[t.zustand].marke}</span>{` ${tt(ZUSTAND[t.zustand].text)}`}</span>
+                <span className="tb-miniwoche-stunden">{t.stunden != null ? stundenText(t.stunden) : ""}</span>
               </button>
             </li>
           );
         })}
       </ol>
-      <p className="tb-miniwoche-summe">{satz}</p>
+      <p className="tb-miniwoche-summe" aria-live="polite">{wochenSatz(summe)}</p>
     </section>
   );
 }

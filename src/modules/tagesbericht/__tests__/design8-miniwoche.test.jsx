@@ -120,20 +120,23 @@ describe("② les états et les heures (la règle de la KW-Leiste)", () => {
     karte(AN);
     const h = mein({}, { bericht: BERICHT });
     const zustand = (d) => (zeile(h, d).match(/data-zustand="([a-z]+)"/) || [])[1];
-    expect(KW48.map(zustand)).toEqual(["erfasst", "offen", "offen", "kommt", "frei", "frei", "frei"]);
+    // train11 (demande de la propriétaire, 27.11.2026) : le vendredi posé « Frei » d'avance est SAISI (le statut suffit) —
+    //  la ligne dit « erfasst » avec la pastille du vrai statut (hier : « – frei », sans motif) ; seuls le samedi et le
+    //  dimanche non saisis restent « frei »
+    expect(KW48.map(zustand)).toEqual(["erfasst", "offen", "offen", "kommt", "erfasst", "frei", "frei"]);
     expect(zeile(h, "2026-11-23")).toContain("erfasst");
     expect(zeile(h, "2026-11-23")).toContain("8,5 Std.");
+    expect(zeile(h, "2026-11-23")).toMatch(/class="tb-miniwoche-status tb-status-buero"[^>]*>Büro</);
     expect(zeile(h, "2026-11-24")).toContain("offen");
     expect(zeile(h, "2026-11-25")).toContain("heute");
     expect(zeile(h, "2026-11-26")).toContain("kommt noch");
-    expect(zeile(h, "2026-11-27")).toContain("frei");
+    expect(zeile(h, "2026-11-27")).toMatch(/class="tb-miniwoche-status tb-status-frei"[^>]*>Frei</);
+    expect(zeile(h, "2026-11-28")).toContain("frei");
     for (const d of KW48.slice(1)) expect(zeile(h, d), d).not.toContain("Std.");
     // jamais la couleur seule : chaque état a son mot (et sa marque, cachée au lecteur d'écran)
     for (const d of KW48) expect(zeile(h, d), d).toMatch(/class="tb-miniwoche-zustand"[^>]*>(<span aria-hidden="true">[^<]*<\/span>)?[a-z ]+</);
-    // la ligne de la semaine : les chiffres de la KW-Leiste (KwFortschritt)
-    expect(miniTeil(h)).toContain("1 von 5 Arbeitstagen erfasst · 8,5 Std.");
-    // le motif d'un jour libre ne se dit pas ici (« frei », jamais « Urlaub » ou « Krank »)
-    expect(miniTeil(h)).not.toMatch(/Urlaub|Krank/);
+    // la ligne de la semaine compte EXACTEMENT ce que la liste montre (train11 : wocheAnsicht) — 2 lignes « erfasst »
+    expect(miniTeil(h)).toContain("2 von 5 Arbeitstagen erfasst · 8,5 Std.");
   });
 });
 

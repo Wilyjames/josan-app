@@ -51,12 +51,13 @@ describe("tagErfasst", () => {
     expect(tagErfasst(tag("2026-11-02", { eintraege: [text("t-d1", null, null, "Ziel Q4")] }))).toBe(true);
   });
   it("un statut seul ne suffit pas", () => {
-    for (const s of ["buero", "einsatz", "homeoffice", "schulung", "feiertag"]) {
+    // train11 (demande de la propriétaire, 27.11.2026) : « Schulung » est sortie de cette liste — le statut suffit
+    for (const s of ["buero", "einsatz", "homeoffice", "feiertag"]) {
       expect(tagErfasst(tag("2026-11-02", { status: s, von: "09:00", bis: "17:30" }))).toBe(false);
     }
   });
-  it("urlaub / krank / frei = saisi sans texte", () => {
-    for (const s of ["urlaub", "krank", "frei"]) expect(tagErfasst(tag("2026-11-02", { status: s }))).toBe(true);
+  it("urlaub / krank / frei (train11 : + schulung) = saisi sans texte", () => {
+    for (const s of ["urlaub", "krank", "frei", "schulung"]) expect(tagErfasst(tag("2026-11-02", { status: s }))).toBe(true);
   });
   it("textes vides ou blancs, jour absent = pas saisi", () => {
     expect(tagErfasst(tag("2026-11-02", { eintraege: [text("t-d1", "   ", "", null)] }))).toBe(false);

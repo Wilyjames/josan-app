@@ -81,6 +81,10 @@ const FAELLE = {
 // et le lien « Datenschutz & meine Daten » au pied de la colonne (datenschutz AUS) ; aucune autre carte ne bouge.
 // M3 train10 (clé design) : sous les deux cartes « saisie an… », « team cockpit » seul re-mesuré — la colonne « Verteilung »
 // du Status-Spiegel dit la part dominante en texte, sans mini-barre ; aucune autre case, aucune autre carte ne bouge.
+// M3 train11 (clé design) : sous les deux cartes « saisie an… », « mein tag / gestern / band / monat » re-mesurés — « Diese Woche »
+// montre le vrai statut de chaque jour (pastille tb-status-*) et une somme qui compte la liste (wocheAnsicht) ;
+// la colonne KW du Monat compte la semaine montrée (un jour posé Feiertag sort des Arbeitstage) ; clé AUS,
+// aucune autre carte ne bouge (la ligne « kein Arbeitstag » prend la case du hinweis : mêmes useId).
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -170,12 +174,12 @@ const EMPREINTE = {
   //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
   //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an": {
-    "mein tag": "fbf345cdb6d9a36e6c24f97964c0b3049abb032222bdede03fafb6da556ad4b3",
+    "mein tag": "c380340c0eb1880a3c2e1947e751257cff9a41ee8475759b130e97b8461f15b1",
     "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
-    "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
-    "mein gestern": "c35244d43ead6e2cb63287767925a70c2748dd824f841aa23550a0942acb650d",
+    "mein monat": "73bdb0d7dcbc9b938889ff023ae84e400ad59c2a1a4a5bdaef8785809efe056a",
+    "mein gestern": "c00b8805c0ac2991b086e79c12e09147dfe2a854fe6ee941475751dcd7ee2761",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "8dc3ea633e11c30256316f3caa13308f4b2f294aec85a5c15d3f05fe002a6f0f",
+    "mein band": "57bc426089a4155864e3a42f5fe96276ce6e2ca6d4c8b824bf750dd2fc22ccfe",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
@@ -196,12 +200,12 @@ const EMPREINTE = {
   //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
   //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an, kompakt aus": {
-    "mein tag": "fbf345cdb6d9a36e6c24f97964c0b3049abb032222bdede03fafb6da556ad4b3",
+    "mein tag": "c380340c0eb1880a3c2e1947e751257cff9a41ee8475759b130e97b8461f15b1",
     "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
-    "mein monat": "c9ddbca274feba27dbed306f689aeeeb19a6e297e82ae1b8f50093c3fb7e5b7c",
-    "mein gestern": "c35244d43ead6e2cb63287767925a70c2748dd824f841aa23550a0942acb650d",
+    "mein monat": "73bdb0d7dcbc9b938889ff023ae84e400ad59c2a1a4a5bdaef8785809efe056a",
+    "mein gestern": "c00b8805c0ac2991b086e79c12e09147dfe2a854fe6ee941475751dcd7ee2761",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "8dc3ea633e11c30256316f3caa13308f4b2f294aec85a5c15d3f05fe002a6f0f",
+    "mein band": "57bc426089a4155864e3a42f5fe96276ce6e2ca6d4c8b824bf750dd2fc22ccfe",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",

@@ -246,6 +246,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   // Design n° 15 / 16 : les nœuds des cases de contexte, posés par React (ref) dans la charpente design ; AUS : jamais lus
   const [josanFach, setJosanFach] = useState(null);
   const [seitFach, setSeitFach] = useState(null);
+  // train11 (clé design, vue Tag) : le jour ouvert tel qu'il est saisi (TagEditor → onLokal), pour « Diese Woche »
+  const [lokal, setLokal] = useState(null);
   const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
   // lot Schrift : le crochet est toujours appelé (règle des hooks), mais le navigateur n'est lu que sous la clé, pour sa
@@ -305,6 +307,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   //  passent dans la colonne de contexte (décision n° 1 : la Vertretung et l'Übergabe, les Aufträge). AUS : rien ne change.
   let designFrueh = false;
   try { designFrueh = !nurLesen && !profil && ansicht === "tag" && tagesberichtDesignAn() === true; } catch { designFrueh = false; }
+  // train11 : sous la clé seulement, le TagEditor dit le jour saisi à la carte de la semaine (AUS : aucune prop neuve)
+  const lokalProp = designFrueh ? { onLokal: setLokal } : {};
   const kontext = { vertretung: null, auftraege: null };
   let inhalt;
   if (fehler) inhalt = <p className="tb-fehler" role="alert">{fehlerText(fehler)}</p>;
@@ -328,12 +332,12 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       inhalt = <DialogTagRahmen profil={profil} bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
         onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} heute={heute}
         {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} />;
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} {...lokalProp} />;
     else
       inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
         onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
         {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} />;
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} {...lokalProp} />;
     // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
     if (!nurLesen && vertretungAn()) {
       const mv = <MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />;
@@ -463,7 +467,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
               une colonne, après le jour (la décision n° 3 ne la place pas). Vide : display none. */}
           <div className="tb-zwei-woche">
             {designFrueh && !fehler && !laedt && bericht
-              ? <MiniWoche bericht={bericht} datum={datum} heute={heute} onTagOeffnen={tagOeffnen} onKwOeffnen={() => setAnsicht("kw")} />
+              ? <MiniWoche bericht={bericht} datum={datum} heute={heute} onTagOeffnen={tagOeffnen} onKwOeffnen={() => setAnsicht("kw")}
+                lokal={lokal && lokal.datum === datum ? lokal : null} />
               // M8 design3, 2e passe (audit n° 4) : vue KW, la colonne de droite de la planche « Woche » — « Noch offen » et
               // « So wirkt der Vorrat », avec le rapport DÉJÀ lu (aucune lecture de plus) ; « Meine Ziele » vient dessous
               : ansicht === "kw" && !fehler && !laedt && bericht

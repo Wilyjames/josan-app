@@ -17,7 +17,12 @@ import { DAYS, DAYS_S, berlinTagPlus, formatFuer, heuteIso } from "../../../lib/
 import { statusLabel } from "../konstanten.js";
 import { kwLabel, kwVon, monatsGitter, stundenText } from "../logic.js";
 // Design lot 8 : l'état d'un jour et les chiffres d'une semaine vivent dans kalenderZustand.js (partagés avec MiniWoche)
-import { tagZustand, wochenZahlen } from "../kalenderZustand.js";
+import { tagZustand, wochenZahlen, wocheAnsicht } from "../kalenderZustand.js";
+// train11 (demande de la propriétaire, 27.11.2026) : sous tagesbericht:design, la progression d'une semaine compte ce que
+//  la semaine montre (wocheAnsicht, comme « Diese Woche ») — un jour posé Feiertag sort des Arbeitstage, un week-end
+//  saisi se dit « + 1 am Wochenende ». Clé AUS : wochenZahlen d'hier, mêmes octets.
+import { tagesberichtDesignAn } from "../schalter.js";
+const designAnSicher = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 
 const ZUSTAND_TEXT = {
   erfasst: "erfasst", offen: "offen", heute: "", we: "Wochenende", feiertag: "Feiertag",
@@ -104,10 +109,13 @@ export function TagKnopf({ variante = "monat", bericht, info, heute, aktiv, onOe
 /** La progression d'une semaine (x / n Tage) et ses heures. Avec `onOeffnen` : un bouton
  *  (colonne KW du calendrier) ; sans : une ligne d'état (en-tête de la bande de semaine). */
 export function KwFortschritt({ bericht, woche, heute, onOeffnen }) {
-  const w = wochenZahlen(bericht, woche, heute);
+  let w = wochenZahlen(bericht, woche, heute);
+  const design = designAnSicher();
+  if (design) { const s = wocheAnsicht(bericht, woche[0].datum, heute).summe; w = { ...w, erfasst: s.erfasst, arbeitstage: s.arbeitstage, stunden: s.stunden, zusaetzlich: s.zusaetzlich }; }
   const kw = kwKurz(w.montag);
   const fortschritt = `${w.erfasst} / ${w.arbeitstage} ${tt("Tage")}`;
-  const satz = `${w.erfasst} ${tt("von")} ${w.arbeitstage} ${tt("Arbeitstagen erfasst")} · ${stundenText(w.stunden)}`;
+  const plus = design && w.zusaetzlich > 0 ? `+ ${w.zusaetzlich} ${tt("am Wochenende oder Feiertag")}` : "";
+  const satz = `${w.erfasst} ${tt("von")} ${w.arbeitstage} ${tt("Arbeitstagen erfasst")}${plus ? " · " + plus : ""} · ${stundenText(w.stunden)}`;
   if (onOeffnen) return (
     <button type="button" className="tb-knopf" aria-label={`${kw}: ${satz} — ${tt("Woche öffnen")}`} onClick={() => onOeffnen(w.montag)}>
       <span aria-hidden="true">{kw}</span>
@@ -118,6 +126,7 @@ export function KwFortschritt({ bericht, woche, heute, onOeffnen }) {
   return (
     <p role="status" aria-label={`${kw}: ${satz}`}>
       <span className="tb-kw-fortschritt" aria-hidden="true">{fortschritt}</span>
+      {plus ? <span aria-hidden="true">{plus}</span> : null}
       <span aria-hidden="true">{" · "}</span>
       <span className="tb-kw-stunden" aria-hidden="true">{stundenText(w.stunden)}</span>
     </p>

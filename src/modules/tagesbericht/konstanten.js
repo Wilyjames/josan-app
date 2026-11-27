@@ -27,6 +27,13 @@ export const statusLabel = (key) => (STATUS.find((s) => s.key === key) || { labe
 
 /** Un jour à ces statuts compte comme saisi même sans texte (« rien à raconter »). */
 export const STATUS_OHNE_BERICHT = Object.freeze(["urlaub", "krank", "frei"]);
+/** train11 (demande de la propriétaire, 27.11.2026) : « Schulung » compte aussi comme SAISI sans texte — le statut
+ *  suffit, aucune tâche n'est exigée. Règle de tous (clé design ou non) : logic.js tagErfasst la lit. Pas d'effet sur
+ *  l'heure (une Schulung a ses heures : STATUS_OHNE_BERICHT reste la liste « sans heure »). */
+export const STATUS_ERFASST_OHNE_TEXT = Object.freeze([...STATUS_OHNE_BERICHT, "schulung"]);
+/** train11 : un jour à ces statuts n'est pas un jour de bureau — sous la clé design, Mein › Tag replie les zones de
+ *  saisie (rien n'est effacé, un lien les rouvre). « Frei » n'y est pas (ordre : Urlaub, Krank, Schulung + Feiertag). */
+export const STATUS_KEIN_ARBEITSTAG = Object.freeze(["urlaub", "krank", "schulung", "feiertag"]);
 /** Un remplaçant ne voit JAMAIS ces statuts d'un collègue : il voit « abwesend ». */
 export const STATUS_PRIVAT = Object.freeze(["krank"]);
 

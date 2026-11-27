@@ -102,8 +102,8 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt, activeLocale } from "../../../i18n.js";
 import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
-import { STATUS, FELDER, statusLabel, STATUS_OHNE_BERICHT } from "../konstanten.js";
-import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
+import { STATUS, FELDER, statusLabel, STATUS_OHNE_BERICHT, STATUS_KEIN_ARBEITSTAG } from "../konstanten.js";
+import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText, tagErfasst } from "../logic.js";
 import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
 import { tagesberichtVorschlagAn, tagesberichtDesignAn } from "../schalter.js";
 import VorschlagPanel, { HerkunftQuelle } from "./VorschlagPanel.jsx";
@@ -369,7 +369,16 @@ function mitZusatz(bloecke, zusatz) {
   return neu.length ? [...bloecke, ...neu] : bloecke;
 }
 
-export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, zusatzBloecke = null, themaZusatz = null, geplantZusatz, onZusatzUebernommen }) {
+/** train11 : le jour tel qu'il est saisi (le brouillon), à la forme d'un Tag du serveur — pour « Diese Woche ». */
+const lokalAus = (datum, e) => {
+  const tag = { datum, status: e.status || null, von: e.von || null, bis: e.bis || null, geplant: e.geplant,
+    eintraege: Object.entries(e.eintraege || {}).map(([thema_id, x]) => ({ thema_id, ...(x || {}) })) };
+  return { datum, status: tag.status, von: tag.von, bis: tag.bis, erfasst: sicher(() => tagErfasst(tag), false) === true };
+};
+/** train11 : la ligne d'un jour sans travail (clé design) — « Urlaub — kein Arbeitstag, kein Bericht nötig ». */
+const RUHE_TEXT = Object.freeze({ schulung: "Schulung — kein Bürotag, kein Bericht nötig" });
+
+export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, zusatzBloecke = null, themaZusatz = null, geplantZusatz, onZusatzUebernommen, onLokal }) {
   const heute = heuteIso();
   const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heute;
   const imVoraus = zukunft && !nurLesenProp && String(datum) <= berlinTagPlus(heute, VORAUS_TAGE);   // absence à l'avance
@@ -406,6 +415,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [start] = useState(() => startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt, offenMerken));
   const [entwurf, setEntwurf] = useState(start.entwurf);
   const [rest, setRest] = useState(start.rest);        // la saisie non enregistrée, proposée sous ses champs
+  // train11 (demande de la propriétaire, clé design : sa saisie, vue Tag — fach.navi) : un jour Urlaub, Krank, Schulung
+  //  ou Feiertag REPLIE les zones de saisie des Aufgaben et du Geplant ; une ligne claire à la couleur du statut le dit,
+  //  un lien les rouvre (« datum|statut » rouvert). C'est un état d'écran : le brouillon garde chaque texte, rien n'est
+  //  effacé ni envoyé de plus. Un statut de travail (Büro …) les rouvre. Clé AUS : fach est null, ruhe toujours faux.
+  const [ruheAuf, setRuheAuf] = useState("");
+  const ruheStatus = !!(fach && fach.navi) && !nurLesen && !imVoraus && STATUS_KEIN_ARBEITSTAG.includes(entwurf.status) ? entwurf.status : "";
+  //  Une saisie proposée (40001, brouillon plus vieux) garde les zones ouvertes : rien ne se cache à trancher.
+  const ruhe = !!ruheStatus && ruheAuf !== datum + "|" + ruheStatus && !rest;
   const [stand, setStand] = useState(start.dirty ? "ungespeichert" : "gespeichert");   // + speichert · konflikt · offline
   const [fehler, setFehler] = useState(null);          // { ziel, text }
   const [nachgetragen, setNachgetragen] = useState(!!(serverTag && serverTag.nachgetragen));
@@ -443,7 +460,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   //  dépliée. Une fois par jour monté ; jamais si la personne a déjà posé le focus ailleurs, jamais en lecture, pour un
   //  jour futur, ni avec une saisie proposée (40001 / brouillon plus vieux). C'est un état d'écran : aucune donnée ne
   //  change, rien ne part. Clé AUS : fach est null, aucun effet (l'éditeur d'hier).
-  const heuteFokus = !!(fach && fach.navi) && !nurLesen && !imVoraus && !zukunft && datum === heute;
+  const heuteFokus = !!(fach && fach.navi) && !nurLesen && !imVoraus && !zukunft && datum === heute && !ruhe;
   const heuteFokusGetan = useRef("");
   const [heuteZiel, setHeuteZiel] = useState(null);
   // Design n° 13 (clé design, sans schnell qui le fait déjà) : après un 40001, la relecture part d'elle-même et la
@@ -619,6 +636,17 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     setGespeichertUm(uhrzeit(serverTag && serverTag.geaendert_am));
     if (neu.dirty && z.planen) z.planen();
   }, [datum, serverVersion]);   // eslint-disable-line react-hooks/exhaustive-deps
+
+  // train11 (clé design, « Diese Woche ») : le jour tel qu'il est saisi part vers la carte de la semaine dès que son
+  //  statut, ses heures ou son état « saisi » changent — sans attendre l'enregistrement ni la relecture. Lu dans le
+  //  brouillon de box (déjà passé au jour neuf par l'effet d'au-dessus). Sans onLokal (clé AUS) : rien.
+  const lokalSchluessel = typeof onLokal === "function" ? (() => { const l = lokalAus(datum, entwurf); return [l.datum, l.status, l.von, l.bis, l.erfasst].join("|"); })() : "";
+  useEffect(() => {
+    if (typeof onLokal !== "function") return;
+    const z = box.current;
+    if (z.datum !== datum) return;
+    onLokal(lokalAus(datum, z.entwurf));
+  }, [lokalSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // Quitter la vue (démontage, onglet caché, page fermée) : la frappe en attente part TOUT DE SUITE,
   // même appel, même version. Le retour du réseau renvoie ce qui attend. Un brouillon repris au
@@ -969,7 +997,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const tagGeplantZeigen = !imVoraus && (kompakt || !istLeer(tagGeplantWert) || tagGeplantWeg);
   const tagGeplantFehler = fehler && fehler.ziel === "geplant" ? fehler.text : "";
   const tagGeplantId = basis + "-tag-geplant";
-  const vorschlagZeigen = vorschlagAn && !imVoraus && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status);
+  const vorschlagZeigen = vorschlagAn && !imVoraus && !ruhe && bloecke.length > 0 && !["urlaub", "krank", "frei"].includes(entwurf.status);
   const vorschlagPanel = vorschlagZeigen
     ? <VorschlagPanel datum={datum} bericht={bericht} bloecke={bloecke} entwurf={entwurf} onUebernehmen={uebernehmen} ohneLetzten={schnell || seitKontext}
       {...(kompakt ? { kompakt: true } : {})} />
@@ -1129,9 +1157,22 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       {imVoraus ? <p className="tb-hinweis tb-hinweis--zukunft" data-anker="tagesbericht.voraus">{tt("Abwesenheit im Voraus eintragen — Aufgaben erst am Tag selbst")}</p> : null}
       {zukunft && !imVoraus ? <p className="tb-hinweis tb-hinweis--zukunft" data-anker="tagesbericht.zukunft">{tt("Zukünftiger Tag — Planung bitte unter „Geplant“ am heutigen Tag")}</p> : null}
 
-      {!imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
+      {/* train11 : la ligne du jour sans travail prend la case du hinweis « keine Aufgaben » (aucune case d'enfant de plus :
+          clé AUS, les mêmes useId et les mêmes octets), à la couleur du statut (tb-status-*), avec le lien qui rouvre */}
+      {ruheStatus ? (
+        <div className={"tb-ruhe tb-status-" + ruheStatus} data-status={ruheStatus} data-offen={ruhe ? undefined : "ja"} data-anker="tagesbericht.ruhe">
+          <p className="tb-ruhe-text">{tt(RUHE_TEXT[ruheStatus] || (statusLabel(ruheStatus) + " — kein Arbeitstag, kein Bericht nötig"))}</p>
+          {ruhe && (hatText(entwurf) || !istLeer(String(entwurf.geplant || ""))) ? <p className="tb-ruhe-hinweis">{tt("Bereits Geschriebenes bleibt gespeichert.")}</p> : null}
+          <button type="button" className="tb-ruhe-auf" aria-expanded={ruhe ? "false" : "true"}
+            onClick={() => setRuheAuf(ruhe ? datum + "|" + ruheStatus : "")}>
+            {ruhe ? tt("Trotzdem Bericht schreiben") : tt("Felder wieder einklappen")}
+          </button>
+          {!ruhe && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
+        </div>
+      ) : !imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
 
       {(() => {
+        if (ruhe) return null;   // train11 : le jour sans travail n'a ni Geplant d'hier ni Cockpit à reprendre
         const geplant = (schnell || seitKontext) && !zukunft ? (
           <GeplantBlock key={datum} bericht={bericht} datum={datum} bloecke={bloecke} entwurf={entwurf} idPraefix={basis}
             onUebernehmen={punktUebernehmen} />
@@ -1142,7 +1183,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         return geplant || cockpit ? imFach(fach.seit, <>{geplant}{cockpit}</>) : null;
       })()}
 
-      {schnell && schmal && !imVoraus && themaIds.length ? (
+      {schnell && schmal && !imVoraus && !ruhe && themaIds.length ? (
         <div className="tb-werkzeug" data-anker="tagesbericht.aufklappen">
           {irgendZu
             ? <button type="button" className="tb-knopf" onClick={() => setOffenThemen(new Set(themaIds))}>{tt("Alle aufklappen")}</button>
@@ -1153,7 +1194,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       {vorschlagAn ? <HerkunftQuelle datum={datum} onStand={setHerkunftQ} /> : null}
       {vorschlagZeigen && !seitKontext ? vorschlagPanel : null}
 
-      {(imVoraus ? [] : bloecke).map((b, bi) => {
+      {(imVoraus || ruhe ? [] : bloecke).map((b, bi) => {
         const f = (b && b.funktion) || {};
         const kopfId = basis + "-f-" + String(f.id || bi);
         return (
@@ -1193,7 +1234,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         );
       })}
 
-      {tagGeplantZeigen ? (
+      {tagGeplantZeigen && !ruhe ? (
         <section className="tb-funktion" aria-labelledby={tagGeplantId + "-label"} data-anker="tagesbericht.tag-geplant"
           onFocus={diktatSchalter ? () => diktatSondieren() : undefined}>
           <div className="tb-feld">

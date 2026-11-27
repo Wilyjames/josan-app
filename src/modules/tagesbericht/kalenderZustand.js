@@ -83,3 +83,45 @@ export function miniZustand(klasse, info, heute) {
   if (klasse === "leer" && heute && info.datum > heute && !info.wochenende && !info.feiertag) return "kommt";
   return "frei";
 }
+
+/** train11 (demande de la propriétaire, 27.11.2026 ; « Diese Woche » de Mein › Tag, clé design) : les sept jours de la KW
+ *  de `datum`, chacun avec son VRAI statut (pastille) et l'état de son Bericht, et une somme qui compte EXACTEMENT ce
+ *  que la liste montre (hier : un jour Urlaub disait « – frei » mais comptait dans « 3 von 5 »).
+ *  `lokal` (facultatif) : { datum, status, von, bis, erfasst } — le jour ouvert dans le TagEditor tel qu'il est saisi,
+ *  avant même l'enregistrement ; il remplace ce jour-là lu du serveur (la carte suit le statut tout de suite).
+ *  Jour : { datum, wt (0 = lundi), status (clé, ou "feiertag" pour un férié RP sans statut, ou ""), zustand, stunden,
+ *  wochenende, feiertag }. zustand : « erfasst » (tagErfasst : un texte, ou Urlaub / Krank / Frei / Schulung) ;
+ *  « offen » (jour dû non saisi : passé dans une affectation, ou aujourd'hui) ; « kommt » (jour ouvré à venir) ;
+ *  « frei » (week-end, férié ou hors affectation, non saisi). Le week-end n'est JAMAIS « offen » ni dans le Soll, mais
+ *  il se saisit : saisi, il dit « erfasst » avec ses heures.
+ *  summe : { arbeitstage (lundi–vendredi sans férié RP ni statut Feiertag), erfasst (de ceux-là, saisis),
+ *  zusaetzlich (saisis hors de ceux-là : week-end, férié), stunden (les heures des sept jours) }. */
+export function wocheAnsicht(bericht, datum, heute, lokal = null) {
+  const woche = wocheVon(datum);
+  const zuordnungen = bericht?.zuordnungen || null;
+  const summe = { arbeitstage: 0, erfasst: 0, zusaetzlich: 0, stunden: 0 };
+  const tage = woche.map((info, wt) => {
+    const istLokal = !!(lokal && lokal.datum === info.datum);
+    const server = tagVon(bericht, info.datum);
+    const tag = istLokal
+      ? { ...(server || {}), datum: info.datum, status: lokal.status || null, von: lokal.von || null, bis: lokal.bis || null }
+      : server;
+    const erfasst = istLokal ? lokal.erfasst === true : !!(tag && tagErfasst(tag));
+    const status = (tag && tag.status) || (info.feiertag ? "feiertag" : "");
+    const feiertag = !!info.feiertag || status === "feiertag";
+    const wochenende = !!info.wochenende;
+    let zustand;
+    if (erfasst) zustand = "erfasst";
+    else if (wochenende || feiertag) zustand = "frei";
+    else if (heute && info.datum > heute) zustand = "kommt";
+    else if (heute && info.datum === heute) zustand = "offen";
+    else zustand = heute && (!Array.isArray(zuordnungen) || L.inZuordnung(info.datum, zuordnungen)) ? "offen" : "frei";
+    const stunden = tag ? tagStunden(tag) : null;
+    if (!wochenende && !feiertag) { summe.arbeitstage += 1; if (erfasst) summe.erfasst += 1; }
+    else if (erfasst) summe.zusaetzlich += 1;
+    if (stunden != null) summe.stunden += stunden;
+    return { datum: info.datum, wt, status, zustand, stunden, wochenende, feiertag };
+  });
+  summe.stunden = Math.round(summe.stunden * 100) / 100;
+  return { tage, summe };
+}

@@ -14,7 +14,7 @@
 //      `vertretung_aktiv` ; + toute tâche qui a une entrée ce jour (le passé reste visible).
 //      Tri : position de la fonction, puis position de la tâche.
 //  · tagErfasst(tag) → bool : un texte (erledigt/geplant/zielbezug) OU un statut de
-//      STATUS_OHNE_BERICHT. Lit aussi la forme Team (n_erledigt / n_geplant / n_ziel). Kompakt (20261126100000) :
+//      STATUS_ERFASST_OHNE_TEXT (urlaub, krank, frei ; train11 : + schulung). Lit aussi la forme Team (n_erledigt / n_geplant / n_ziel). Kompakt (20261126100000) :
 //      le Geplant du jour (`tag.geplant`, absent hier) compte comme un texte ; forme Team : il est dans n_geplant.
 //  · tagStunden(tag) → nombre|null : bis − von en heures décimales (8.5) ; null sans heure.
 //  · zeitVorschlag(bericht) → {von,bis} : person.std_* › standard › STANDARDZEIT.
@@ -68,7 +68,7 @@ import { feiertageLand } from "../../lib/feiertageLand.js";
 import { istLeer } from "./textFormat.js";
 import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../lib/dates.js";
 import {
-  FEIERTAG_LAND, STANDARDZEIT, STATUS_KEYS, STATUS_OHNE_BERICHT,
+  FEIERTAG_LAND, STANDARDZEIT, STATUS_KEYS, STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT,
   ZEIT_VON_MIN, ZEIT_BIS_MAX, ZEIT_RASTER_MIN,
 } from "./konstanten.js";
 
@@ -124,10 +124,11 @@ const istFeiertag = (iso) => feiertageRP(Number(iso.slice(0, 4))).has(iso);
  *  préfixes de liste (textFormat.istLeer, A11) ne comptent pas. */
 const hatText = (v) => typeof v === "string" && !istLeer(v);
 
-/** Saisi : un texte, ou un statut « sans rapport » (urlaub/krank/frei). Un statut seul ne suffit pas. */
+/** Saisi : un texte, ou un statut « sans rapport » (urlaub/krank/frei ; train11 : schulung). Un statut de travail
+ *  seul (Büro, Homeoffice …) ne suffit pas. */
 export function tagErfasst(tag) {
   if (!tag) return false;
-  if (STATUS_OHNE_BERICHT.includes(tag.status)) return true;
+  if (STATUS_ERFASST_OHNE_TEXT.includes(tag.status)) return true;
   if (Array.isArray(tag.eintraege)) {
     return tag.eintraege.some((e) => e && TEXT_FELDER.some((f) => hatText(e[f]))) || hatText(tag.geplant);
   }
