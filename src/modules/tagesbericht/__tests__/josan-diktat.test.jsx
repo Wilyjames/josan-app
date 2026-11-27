@@ -31,7 +31,7 @@ vi.mock("../../../lib/ki/pseudonym.js", () => new Proxy({}, { get: (_, k) => (k 
 
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
-import { JOSAN_SCHALTER, DIKTAT_SCHALTER, tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
+import { JOSAN_SCHALTER, DIKTAT_SCHALTER, DIKTAT_ONLINE_SCHALTER, tagesberichtJosanAn, tagesberichtDiktatAn } from "../schalter.js";
 import { josanVorschlaege, vorschlagAnhaengen, istAbend, msBisAbend, nenntLohn, JOSAN_FELDER, MAX_ZEILEN } from "../josan.js";
 import { lokalBereit, lokalDiktieren, zustimmungLesen, DIKTAT_ZUSTIMMUNG_KEY, DIKTAT_SPRACHE } from "../diktat.js";
 import { AUFTRAEGE_KEY } from "../../../lib/assistent/auftraege.js";
@@ -795,6 +795,52 @@ describe("④ comportement (miniHooks)", async () => {
     meldung.props.ref(f);
     expect(f.focus).toHaveBeenCalledTimes(1);
     expect(knoepfe(b, "Zustimmung zurückziehen")).toEqual([]);
+  });
+
+  it("Zustimmung im Team (Geschäftsleitung, 27.11.2026) · clé diktat_online AN : « Diktieren » démarre directement (local), aucun accord, aucune Leiste ; AUS : le dialogue d'hier", async () => {
+    const { Rek, instanzen } = moteur();
+    const { ls } = umgebung({ rek: Rek }); k2({ ...DIKTAT, [DIKTAT_ONLINE_SCHALTER]: "an" });
+    const e = el();
+    await geste(e);
+    let b = await rendern(e, R, 2);
+    const ohneZustimmung = (x) => {
+      expect(text(x)).not.toContain("Die Spracherkennung läuft nur auf diesem Gerät.");
+      expect(knoepfe(x, "Zustimmen und diktieren")).toEqual([]);
+      expect(knoepfe(x, "Einverstanden")).toEqual([]);
+      expect(knoepfe(x, "Zustimmung zurückziehen")).toEqual([]);
+      expect(knoepfe(x, "widerrufen")).toEqual([]);
+      expect(finden(x, "data-anker", "tagesbericht.diktat.zustimmung")).toEqual([]);
+      expect(finden(x, "data-anker", "tagesbericht.diktat.online.zustimmung")).toEqual([]);
+    };
+    ohneZustimmung(b);
+    ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");                       // même avec un accord d'appareil ancien : aucune Leiste
+    window.dispatchEvent(Object.assign(new Event("storage"), { key: DIKTAT_ZUSTIMMUNG_KEY }));
+    b = await rendern(e, R, 2);
+    ohneZustimmung(b);
+    ls.removeItem(DIKTAT_ZUSTIMMUNG_KEY);
+    const mikro = alle(b, (n) => n.type === "button" && String(n.props["aria-label"] || "").startsWith("Diktieren: Geplante"))[0];
+    mikro.props.onClick(); await ruhe();
+    b = await rendern(e, R, 1);
+    ohneZustimmung(b);
+    expect(instanzen).toHaveLength(1);
+    expect(instanzen[0].gestartet).toBe(true);
+    expect(instanzen[0].lokalBeimStart).toBe(true);
+    expect(instanzen[0].lang).toBe("de-DE");
+    expect(ls.getItem(DIKTAT_ZUSTIMMUNG_KEY)).toBeNull();
+    instanzen[0].sagen("Touren für morgen planen", true); instanzen[0].stop();
+    b = await rendern(e, R, 1);
+    expect(alle(b, (n) => n.type === "textarea" && /-geplant$/.test(String(n.props.id))).map((n) => n.props.value)).toContain("Touren für morgen planen");
+    ohneZustimmung(b);
+    // clé AUS : le dialogue d'hier revient, rien ne démarre
+    zuruecksetzen(); const m2 = moteur(); umgebung({ rek: m2.Rek }); k2(DIKTAT);
+    const e2 = el();
+    await geste(e2);
+    b = await rendern(e2, R, 2);
+    knoepfe(b, "Diktieren")[0].props.onClick();
+    b = await rendern(e2, R, 1);
+    expect(text(b)).toContain("Die Spracherkennung läuft nur auf diesem Gerät. Es wird kein Ton gespeichert oder gesendet.");
+    expect(knoepfe(b, "Zustimmen und diktieren")).toHaveLength(1);
+    expect(m2.instanzen).toHaveLength(0);
   });
 
   it("N10 · la dictée parle toujours allemand (de-DE), quelle que soit la langue de l'écran", async () => {

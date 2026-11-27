@@ -19,6 +19,7 @@
 //  l'objet de reconnaissance n'est créé que par `onlineDiktieren()`, appelé au clic sur le micro.
 // ============================================================
 import { erkennerKlasse, lokalBereitEinmal, DIKTAT_SPRACHE } from "./diktat.js";
+import { tagesberichtDiktatOnlineAn } from "./schalter.js";
 
 /** La clé de l'accord au mode en ligne sur cet appareil (même nom que la clé de read_from, comme N9 pour la dictée locale). */
 export const DIKTAT_ONLINE_ZUSTIMMUNG_KEY = "tagesbericht:diktat_online";
@@ -26,6 +27,13 @@ export const DIKTAT_ONLINE_ZUSTIMMUNG_KEY = "tagesbericht:diktat_online";
 export const DIKTAT_ONLINE_ZUSTIMMUNG_TEXT = "Diktat über den Browser: Ihre Sprache wird zur Erkennung an den Anbieter Ihres Browsers (z. B. Google bei Chrome, Microsoft bei Edge) übertragen. Josan speichert keine Aufnahme — nur den Text, den Sie übernehmen. Sie können das jederzeit hier widerrufen.";
 
 const fenster = () => (typeof window === "undefined" ? null : window);
+
+/** ZUSTIMMUNG IM TEAM (décision de la Geschäftsleitung du 27.11.2026) : sous la clé `tagesbericht:diktat_online`,
+ *  l'accord est donné pour toute l'équipe — aucun dialogue par personne (ni en ligne, ni local), aucune Leiste de
+ *  retrait. Clé éteinte : faux, l'accord par appareil d'hier s'applique tel quel. */
+export function teamZustimmung() {
+  try { return tagesberichtDiktatOnlineAn() === true; } catch { return false; }
+}
 
 /** Le navigateur a-t-il une classe de reconnaissance ? Lecture d'une propriété, AUCUN appel (pas de sonde). */
 export function onlineMoeglich(w = fenster()) {
@@ -65,16 +73,16 @@ export function onlineZustimmungSetzen(speicher, ja) {
 /**
  *  UNE DICTÉE EN LIGNE (reconnaissance du navigateur). Même contrat que diktat.lokalDiktieren : `{ stop, verwerfen }`,
  *  `onText(text, endgueltig)`, `onEnde(grund)` — « ende », « nicht_verfuegbar », « nicht_erlaubt » (pas d'accord en
- *  ligne : RIEN n'est créé), « verworfen », « fehler:<code> » (network, not-allowed, no-speech, …).
+ *  ligne et pas de `team` — teamZustimmung() — : RIEN n'est créé), « verworfen », « fehler:<code> » (network, not-allowed, no-speech, …).
  *  processLocally n'est JAMAIS posé ici ; lang de-DE ; interimResults pour l'aperçu ; continuous false (arrêt après
  *  un silence, ou au clic).
  */
-export function onlineDiktieren({ w = fenster(), speicher = null, onText, onEnde } = {}) {
+export function onlineDiktieren({ w = fenster(), speicher = null, onText, onEnde, team = false } = {}) {
   const nichts = { stop: () => {}, verwerfen: () => {} };
   const sag = (g) => { if (typeof onEnde === "function") { try { onEnde(g); } catch { /* l'écran ne casse pas la dictée */ } } };
   const Rek = erkennerKlasse(w);
   if (typeof Rek !== "function") { sag("nicht_verfuegbar"); return nichts; }
-  if (onlineZustimmungLesen(speicher) !== true) { sag("nicht_erlaubt"); return nichts; }
+  if (team !== true && onlineZustimmungLesen(speicher) !== true) { sag("nicht_erlaubt"); return nichts; }
   let erkenner;
   try { erkenner = new Rek(); } catch { sag("fehler:start"); return nichts; }
   erkenner.lang = DIKTAT_SPRACHE;

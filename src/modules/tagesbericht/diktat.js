@@ -95,14 +95,14 @@ export function geraetSpeicher() {
  *  arrive encore) ; `verwerfen` JETTE — `abort()`, rien de ce qui suit n'est livré, gestionnaires libérés tout de suite.
  *  `onText(text, endgueltig)` reçoit le texte reconnu (provisoire, puis final) ; `onEnde(grund)` la fin :
  *  « ende », « nicht_verfuegbar », « nicht_lokal » (l'instance refuse processLocally : rien n'est démarré),
- *  « nicht_erlaubt » (pas d'accord), « verworfen » (jetée), « fehler:<code> ». Jamais de repli vers le service en ligne.
+ *  « nicht_erlaubt » (pas d'accord, ni `team` — l'accord donné pour l'équipe sous la clé diktat_online), « verworfen » (jetée), « fehler:<code> ». Jamais de repli vers le service en ligne.
  */
-export function lokalDiktieren({ w = fenster(), speicher = null, onText, onEnde } = {}) {
+export function lokalDiktieren({ w = fenster(), speicher = null, onText, onEnde, team = false } = {}) {
   const nichts = { stop: () => {}, verwerfen: () => {} };
   const sag = (g) => { if (typeof onEnde === "function") { try { onEnde(g); } catch { /* l'écran ne casse pas la dictée */ } } };
   const Rek = erkennerKlasse(w);
   if (!kannLokal(Rek)) { sag("nicht_verfuegbar"); return nichts; }
-  if (zustimmungLesen(speicher) !== true) { sag("nicht_erlaubt"); return nichts; }
+  if (team !== true && zustimmungLesen(speicher) !== true) { sag("nicht_erlaubt"); return nichts; }   // team : Zustimmung im Team (diktatOnline.teamZustimmung)
   let r;
   try { r = new Rek(); } catch { sag("fehler:start"); return nichts; }
   // processLocally AVANT start, et vérifié : une instance qui ne le garde pas ne démarre jamais.

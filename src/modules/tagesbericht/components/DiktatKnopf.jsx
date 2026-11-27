@@ -28,12 +28,15 @@
 //  d'état (data-art="fehler"). `feldId` : le texte final va AU CURSEUR du champ (onText(text, [début, fin]) ; sans
 //  onText, inséré dans le champ du DOM comme une frappe — DiktatFuer, pour les champs hors du TagEditor).
 //  Sans `online` : le micro d'hier, mêmes octets, même comportement.
+//  ZUSTIMMUNG IM TEAM (décision de la Geschäftsleitung du 27.11.2026) : sous la clé diktat_online, teamZustimmung() est
+//  vrai — le clic sur le micro démarre directement (en ligne comme local), sans dialogue par personne ; TagEditor ne
+//  monte alors aucune Leiste de retrait. Clé éteinte : l'accord par appareil d'hier, inchangé.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { lokalDiktieren, zustimmungLesen, zustimmungSetzen, zustimmungAbonnieren, geraetSpeicher, DIKTAT_ZUSTIMMUNG_TEXT, DIKTAT_ZUSTIMMUNG_KEY } from "../diktat.js";
 // F4b (clé tagesbericht:diktat_online) : le repli EN LIGNE du navigateur, son accord distinct (diktatOnline.js).
-import { onlineDiktieren, onlineZustimmungLesen, onlineZustimmungSetzen, onlineZustimmungAbonnieren, onlineMoeglich, diktatWeg, textEinsetzen,
+import { onlineDiktieren, onlineZustimmungLesen, onlineZustimmungSetzen, onlineZustimmungAbonnieren, onlineMoeglich, diktatWeg, textEinsetzen, teamZustimmung,
   DIKTAT_ONLINE_ZUSTIMMUNG_TEXT, DIKTAT_ONLINE_ZUSTIMMUNG_KEY } from "../diktatOnline.js";
 import { tagesberichtDiktatOnlineAn } from "../schalter.js";
 // TB-3 (décision TB.2 n° 5) : au téléphone, « Diktieren » devient un bouton-icône compact (le micro de la maison, celui des
@@ -190,6 +193,7 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
   const [zustimmung, setZustimmung] = useDiktatZustimmung(speicher, w);
   const [onlineZustimmung, setOnlineZustimmung] = useOnlineZustimmung(speicher, w);   // F4b : lu seulement sous `online`
   const [modus, setModus] = useState("lokal");          // F4b : lokal · online (le chemin choisi au clic)
+  const team = teamZustimmung();                       // Zustimmung im Team (clé diktat_online) : aucun dialogue
   const [fehlerZeile, setFehlerZeile] = useState(false); // F4b : la ligne d'état dit une erreur
   const waehlt = useRef(false);
   const lebt = useRef(true);
@@ -210,9 +214,9 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
   // Quitter l'écran : la dictée est JETÉE (abort), rien de ce qui suit n'entre dans le champ.
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; const l = lauf.current; lauf.current = null; if (l) l.verwerfen(); }; }, []);
   // L'accord retiré ailleurs pendant que ce micro demandait ou écoutait : il revient au repos.
-  useEffect(() => { if (!zustimmung && stand === "hoert" && modus === "lokal") { const l = lauf.current; if (l) l.stop(); } }, [zustimmung, stand, modus]);
+  useEffect(() => { if (!team && !zustimmung && stand === "hoert" && modus === "lokal") { const l = lauf.current; if (l) l.stop(); } }, [team, zustimmung, stand, modus]);
   // F4b : idem pour l'accord en ligne (retiré pendant l'écoute : la dictée s'arrête).
-  useEffect(() => { if (online && !onlineZustimmung && stand === "hoert" && modus === "online") { const l = lauf.current; if (l) l.stop(); } }, [online, onlineZustimmung, stand, modus]);
+  useEffect(() => { if (online && !team && !onlineZustimmung && stand === "hoert" && modus === "online") { const l = lauf.current; if (l) l.stop(); } }, [online, team, onlineZustimmung, stand, modus]);
 
   const fragen = (grund, m = "lokal") => {
     if (m === "online") setOnlineZustimmung(false); else setZustimmung(false);
@@ -236,7 +240,7 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
     let vorbei = false;
     const diktieren = m === "online" ? onlineDiktieren : lokalDiktieren;
     const l = diktieren({
-      ...(w ? { w } : {}), speicher,
+      ...(w ? { w } : {}), speicher, ...(team ? { team: true } : {}),
       onText: (text, endgueltig) => {
         if (!endgueltig) { setVorlaeufig(text); return; }
         setVorlaeufig("");
@@ -285,8 +289,8 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
     let weg = null;
     try { weg = await diktatWeg(w ? { w } : {}); } catch { weg = null; } finally { waehlt.current = false; }
     if (!lebt.current) return;
-    if (weg === "lokal") { setModus("lokal"); if (zustimmungLesen(speicher) === true) starten("lokal"); else fragen("", "lokal"); return; }
-    if (weg === "online") { setModus("online"); if (onlineZustimmungLesen(speicher) === true) starten("online"); else fragen("", "online"); return; }
+    if (weg === "lokal") { setModus("lokal"); if (team || zustimmungLesen(speicher) === true) starten("lokal"); else fragen("", "lokal"); return; }
+    if (weg === "online") { setModus("online"); if (team || onlineZustimmungLesen(speicher) === true) starten("online"); else fragen("", "online"); return; }
     setFehlerZeile(true);
     setMeldung(tt(GRUND_ONLINE.nicht_verfuegbar));
   };
@@ -325,7 +329,7 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
           ) : (
             <button type="button" className="tb-knopf tb-diktat-knopf tb-diktat-knopf--mikro" ref={fokusRef("diktieren")}
               aria-label={tt("Diktieren") + name} title={tt("Diktieren")}
-              onClick={online ? klickOnline : () => (zustimmung ? starten() : fragen(""))}>
+              onClick={online ? klickOnline : () => (zustimmung || team ? starten() : fragen(""))}>
               <span className="tb-diktat-ic" aria-hidden="true"><AudioIcon name="mikro" /></span>
               <span className="tb-diktat-wort">{tt("Diktieren")}</span>
             </button>

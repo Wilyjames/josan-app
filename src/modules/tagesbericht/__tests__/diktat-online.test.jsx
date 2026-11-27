@@ -7,8 +7,10 @@
 //  ② sources : aucune sonde ni objet de reconnaissance au montage ; aucune requête, aucun enregistrement ; l'accord en
 //     ligne est la seule écriture neuve.
 //  ③ rendu réel (react-dom/server) : clé diktat_online éteinte = MÊMES OCTETS qu'hier ; DiktatFuer muet hors clé.
-//  ④ comportement (miniHooks, TagEditor) : en ligne sans accord → dialogue, rien ne démarre ; avec accord → démarrage
-//     SANS processLocally, texte au curseur ; local prêt → chemin local ; API absente → aucun micro ; clé éteinte → rien.
+//  ④ comportement (miniHooks, TagEditor) : ZUSTIMMUNG IM TEAM (Geschäftsleitung, 27.11.2026) — sous la clé, le clic
+//     démarre directement (aucun dialogue « Einverstanden » / « Abbrechen », aucune Leiste de retrait), SANS
+//     processLocally, texte au curseur ; local prêt → chemin local, sans dialogue non plus ; API absente → aucun micro ;
+//     clé éteinte → rien. Le dialogue en ligne reste testé sur le composant hors clé (moteur avec accord par appareil).
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -29,7 +31,8 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
 import { DIKTAT_SCHALTER, DIKTAT_ONLINE_SCHALTER, tagesberichtDiktatOnlineAn } from "../schalter.js";
 import { DIKTAT_ZUSTIMMUNG_KEY } from "../diktat.js";
-import { textEinsetzen, diktatWeg, onlineDiktieren, onlineMoeglich, DIKTAT_ONLINE_ZUSTIMMUNG_KEY, DIKTAT_ONLINE_ZUSTIMMUNG_TEXT } from "../diktatOnline.js";
+import { textEinsetzen, diktatWeg, onlineDiktieren, onlineMoeglich, teamZustimmung, DIKTAT_ONLINE_ZUSTIMMUNG_KEY, DIKTAT_ONLINE_ZUSTIMMUNG_TEXT } from "../diktatOnline.js";
+import { lokalDiktieren } from "../diktat.js";
 
 const karte = (k) => schalterLeserSetzen(k == null ? null : () => k);
 const MODUL = { [TAGESBERICHT_SCHALTER]: "an" };
@@ -102,8 +105,33 @@ describe("① pur", () => {
   it("la clé : effective seulement avec modul ET diktat ET diktat_online = an", () => {
     for (const k of [null, MODUL, DIKTAT, { ...MODUL, [DIKTAT_ONLINE_SCHALTER]: "an" }, { ...DIKTAT, [DIKTAT_ONLINE_SCHALTER]: "ein" }]) {
       karte(k); expect(tagesberichtDiktatOnlineAn(), JSON.stringify(k)).toBe(false);
+      expect(teamZustimmung(), JSON.stringify(k)).toBe(false);
     }
     karte(ONLINE); expect(tagesberichtDiktatOnlineAn()).toBe(true);
+    expect(teamZustimmung()).toBe(true);
+  });
+  it("Zustimmung im Team : `team` ouvre le moteur sans accord par appareil (en ligne ET local), rien n'est écrit au stockage", () => {
+    const { Rek, instanzen } = moteur();
+    const ls = speicherNeu();
+    const ende = vi.fn();
+    onlineDiktieren({ w: { SpeechRecognition: Rek }, speicher: ls, onEnde: ende, team: true });
+    expect(ende).not.toHaveBeenCalled();
+    expect(instanzen).toHaveLength(1);
+    expect(instanzen[0].gestartet).toBe(true);
+    expect("processLocally" in instanzen[0]).toBe(false);
+    expect(instanzen[0].lang).toBe("de-DE");
+    const m = moteur({ lokal: true });
+    lokalDiktieren({ w: { SpeechRecognition: m.Rek }, speicher: ls, onEnde: ende, team: true });
+    expect(m.instanzen).toHaveLength(1);
+    expect(m.instanzen[0].lokalBeimStart).toBe(true);
+    expect(ls.length).toBe(0);
+    // sans `team` (clé éteinte) : le refus d'hier
+    onlineDiktieren({ w: { SpeechRecognition: Rek }, speicher: ls, onEnde: ende });
+    expect(ende).toHaveBeenLastCalledWith("nicht_erlaubt");
+    lokalDiktieren({ w: { SpeechRecognition: m.Rek }, speicher: ls, onEnde: ende });
+    expect(ende).toHaveBeenLastCalledWith("nicht_erlaubt");
+    expect(instanzen).toHaveLength(1);
+    expect(m.instanzen).toHaveLength(1);
   });
 });
 
@@ -224,13 +252,65 @@ describe("④ comportement (miniHooks)", async () => {
     expect(m2.instanzen).toHaveLength(0);
   });
 
-  it("en ligne SANS accord : le clic montre l'accord en ligne, rien ne démarre ; « Abbrechen » ne garde rien", async () => {
+  const keineZustimmungUi = (b) => {
+    expect(text(b)).not.toContain(DIKTAT_ONLINE_ZUSTIMMUNG_TEXT);
+    expect(text(b)).not.toContain("Die Spracherkennung läuft nur auf diesem Gerät.");
+    expect(knoepfe(b, "Einverstanden")).toEqual([]);
+    expect(knoepfe(b, "Abbrechen")).toEqual([]);
+    expect(knoepfe(b, "Zustimmen und diktieren")).toEqual([]);
+    expect(knoepfe(b, "widerrufen")).toEqual([]);
+    expect(knoepfe(b, "Zustimmung zurückziehen")).toEqual([]);
+    expect(finden(b, "data-anker", "tagesbericht.diktat.zustimmung")).toEqual([]);
+    expect(finden(b, "data-anker", "tagesbericht.diktat.online.zustimmung")).toEqual([]);
+    expect(finden(b, "data-anker", "tagesbericht.diktat.online.frage")).toEqual([]);
+  };
+
+  it("Zustimmung im Team : le PREMIER clic démarre directement, sans dialogue ; rouge (hoert), texte au champ ; aucune Leiste, rien écrit", async () => {
     const { Rek, instanzen } = moteur();
-    const { ls } = umgebung({ rek: Rek, webkit: true }); k2(ONLINE);
+    const { ls, medien, w } = umgebung({ rek: Rek, webkit: true }); k2(ONLINE);
     const e = el();
     let b = await rendern(e, R); await ruhe(); b = await rendern(e, R, 2);
-    // même avec l'accord LOCAL donné : l'accord en ligne est distinct
-    ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");
+    keineZustimmungUi(b);
+    const mikro = mikros(b).find((k) => String(k.props["aria-label"]).startsWith("Diktieren: Geplante"));
+    mikro.props.onClick(); await ruhe();
+    b = await rendern(e, R, 1);
+    keineZustimmungUi(b);
+    expect(ls.getItem(DIKTAT_ONLINE_ZUSTIMMUNG_KEY)).toBeNull();     // aucun accord par personne écrit
+    expect(ls.getItem(DIKTAT_ZUSTIMMUNG_KEY)).toBeNull();
+    expect(instanzen).toHaveLength(1);
+    const r = instanzen[0];
+    expect(r.gestartet).toBe(true);
+    expect(r.lokalBeimStart).toBeUndefined();
+    expect("processLocally" in r).toBe(false);
+    expect(r.lang).toBe("de-DE");
+    expect(r.interimResults).toBe(true);
+    const hoert = alle(b, (n) => n.type === "button" && String(n.props.className || "").split(" ").includes("tb-diktat-knopf--hoert"));
+    expect(hoert).toHaveLength(1);
+    expect(String(hoert[0].props["aria-label"])).toMatch(/^Diktat beenden: /);
+    expect(text(b)).toContain("Ich höre zu … (Erkennung über den Browser)");
+    r.sagen("Touren für", false);
+    b = await rendern(e, R, 1);
+    expect(text(b)).toContain("Touren für");
+    expect(instanzen[0].gestartet).toBe(true);                        // l'écoute n'est pas coupée faute d'accord stocké
+    r.sagen("Touren für morgen planen", true);
+    r.stop();
+    b = await rendern(e, R, 1);
+    const geplant = alle(b, (n) => n.type === "textarea" && String(n.props.id).endsWith("-" + T_TOUREN + "-geplant"));
+    expect(geplant.map((n) => n.props.value)).toContain("Touren für morgen planen");
+    keineZustimmungUi(b);
+    expect(mikros(b).length).toBeGreaterThan(0);
+    // aucun envoi automatique, aucun son gardé
+    expect(medien.getUserMedia).not.toHaveBeenCalled();
+    expect(w.MediaRecorder).not.toHaveBeenCalled();
+    expect(fetchSpion).not.toHaveBeenCalled();
+  });
+
+  it("clé éteinte (diktat_online AUS) : le composant en ligne garde l'accord d'hier — « Einverstanden » / « Abbrechen », rien ne démarre sans", async () => {
+    const { Rek, instanzen } = moteur();
+    const { ls, w } = umgebung({ rek: Rek, webkit: true }); k2(DIKTAT);
+    const e = <DiktatKnopf online feldLabel="Notiz" speicher={ls} w={w} onText={() => {}} />;
+    let b = await rendern(e, R);
+    ls.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja");                          // l'accord local ne vaut pas pour le mode en ligne
     mikros(b)[0].props.onClick(); await ruhe();
     b = await rendern(e, R, 1);
     expect(text(b)).toContain(DIKTAT_ONLINE_ZUSTIMMUNG_TEXT);
@@ -240,47 +320,14 @@ describe("④ comportement (miniHooks)", async () => {
     b = await rendern(e, R, 1);
     expect(instanzen).toHaveLength(0);
     expect(ls.getItem(DIKTAT_ONLINE_ZUSTIMMUNG_KEY)).toBeNull();
-    expect(fetchSpion).not.toHaveBeenCalled();
-  });
-
-  it("AVEC accord : démarrage sans processLocally, micro rouge (hoert), le texte final s'insère dans le champ ; retrait possible", async () => {
-    const { Rek, instanzen } = moteur();
-    const { ls, medien, w } = umgebung({ rek: Rek, webkit: true }); k2(ONLINE);
-    const e = el();
-    let b = await rendern(e, R); await ruhe(); b = await rendern(e, R, 2);
-    const mikro = mikros(b).find((k) => String(k.props["aria-label"]).startsWith("Diktieren: Geplante"));
-    mikro.props.onClick(); await ruhe();
+    mikros(b)[0].props.onClick(); await ruhe();
     b = await rendern(e, R, 1);
     knoepfe(b, "Einverstanden")[0].props.onClick();
-    b = await rendern(e, R, 1);
+    await rendern(e, R, 1);
     expect(ls.getItem(DIKTAT_ONLINE_ZUSTIMMUNG_KEY)).toBe("ja");
     expect(instanzen).toHaveLength(1);
-    const r = instanzen[0];
-    expect(r.gestartet).toBe(true);
-    expect(r.lokalBeimStart).toBeUndefined();
-    expect(r.lang).toBe("de-DE");
-    expect(r.interimResults).toBe(true);
-    const hoert = alle(b, (n) => n.type === "button" && String(n.props.className || "").split(" ").includes("tb-diktat-knopf--hoert"));
-    expect(hoert).toHaveLength(1);
-    expect(String(hoert[0].props["aria-label"])).toMatch(/^Diktat beenden: /);
-    r.sagen("Touren für", false);
-    b = await rendern(e, R, 1);
-    expect(text(b)).toContain("Touren für");
-    r.sagen("Touren für morgen planen", true);
-    r.stop();
-    b = await rendern(e, R, 1);
-    const geplant = alle(b, (n) => n.type === "textarea" && String(n.props.id).endsWith("-" + T_TOUREN + "-geplant"));
-    expect(geplant.map((n) => n.props.value)).toContain("Touren für morgen planen");
-    // aucun envoi automatique : seul l'enregistrement de la saisie, comme une frappe ; aucun son
-    expect(medien.getUserMedia).not.toHaveBeenCalled();
-    expect(w.MediaRecorder).not.toHaveBeenCalled();
+    expect("processLocally" in instanzen[0]).toBe(false);
     expect(fetchSpion).not.toHaveBeenCalled();
-    // retrait de l'accord en ligne (une fois pour l'écran)
-    const weg = knoepfe(b, "Zustimmung zum Diktat über den Browser widerrufen");
-    expect(weg).toHaveLength(1);
-    weg[0].props.onClick();
-    await rendern(e, R, 1);
-    expect(ls.getItem(DIKTAT_ONLINE_ZUSTIMMUNG_KEY)).toBeNull();
   });
 
   it("erreur (pas de réseau) : une ligne claire, data-art=fehler, le micro revient", async () => {
@@ -317,21 +364,21 @@ describe("④ comportement (miniHooks)", async () => {
     expect(feld.ereignisse).toEqual(["input"]);
   });
 
-  it("local prêt : le chemin local (processLocally avant start, accord local), jamais le dialogue en ligne", async () => {
+  it("local prêt : le chemin local (processLocally avant start), démarré DIRECTEMENT — Zustimmung im Team, aucun dialogue", async () => {
     const { Rek, instanzen } = moteur({ lokal: true });
     const { ls } = umgebung({ rek: Rek }); k2(ONLINE);
     const e = el();
     let b = await rendern(e, R); await ruhe(); b = await rendern(e, R, 2);
+    keineZustimmungUi(b);
     mikros(b)[0].props.onClick(); await ruhe();
     b = await rendern(e, R, 1);
     expect(Rek.available).toHaveBeenCalledWith({ langs: ["de-DE"], processLocally: true });
-    expect(text(b)).toContain("Die Spracherkennung läuft nur auf diesem Gerät.");
-    expect(text(b)).not.toContain(DIKTAT_ONLINE_ZUSTIMMUNG_TEXT);
-    knoepfe(b, "Zustimmen und diktieren")[0].props.onClick();
-    await rendern(e, R, 1);
+    keineZustimmungUi(b);
     expect(instanzen).toHaveLength(1);
+    expect(instanzen[0].gestartet).toBe(true);
     expect(instanzen[0].lokalBeimStart).toBe(true);
-    expect(ls.getItem(DIKTAT_ZUSTIMMUNG_KEY)).toBe("ja");
+    expect(text(b)).toContain("Ich höre zu … (nur auf diesem Gerät)");
+    expect(ls.getItem(DIKTAT_ZUSTIMMUNG_KEY)).toBeNull();
     expect(ls.getItem(DIKTAT_ONLINE_ZUSTIMMUNG_KEY)).toBeNull();
   });
 });

@@ -88,6 +88,7 @@
 //  F4b (clé tagesbericht:diktat_online, décision GF 27.11.2026) : sous la clé, le micro se montre dès que le navigateur a une
 //  classe de reconnaissance (lecture, aucune sonde) ; au clic, le chemin local reste préféré, sinon la reconnaissance en
 //  ligne du navigateur avec son accord distinct (DiktatOnlineZustimmungLeiste pour le retirer) ; le texte va au curseur.
+//  ZUSTIMMUNG IM TEAM (Geschäftsleitung, 27.11.2026) : sous cette clé, teamZustimmung() — aucune Leiste de retrait.
 //  KOMPAKT (clé tagesbericht:kompakt, 26.11.2026 — demande de la propriétaire) : `kompakt = tagesberichtKompaktAn()`, en
 //  écriture seulement, jamais pour une absence à l'avance. AN :
 //   · chaque Aufgabe n'a plus que « Erledigt » ; un Geplant ou un Zielbezug DÉJÀ écrit (serveur, brouillon ou saisie
@@ -127,7 +128,7 @@ import { istAbend, msBisAbend, vorschlagAnhaengen, JOSAN_FELDER } from "../josan
 import { lokalBereitEinmal } from "../diktat.js";
 import JosanAbendKarte from "./JosanAbendKarte.jsx";
 import DiktatKnopf, { DiktatZustimmungLeiste, DiktatOnlineZustimmungLeiste, diktatOnlineSichtbar } from "./DiktatKnopf.jsx";
-import { textEinsetzen } from "../diktatOnline.js";
+import { textEinsetzen, teamZustimmung } from "../diktatOnline.js";
 import { geplantMitZeile } from "../vorrat.js";   // C1 : « In Geplant übernehmen » (clé tagesbericht:vorrat)
 // E2 (25.11.2026) : « Bezug zu Ziel » et « Hindernis » sous chaque tâche, SEULEMENT sous la clé tagesbericht:ziele.
 import { tagesberichtZieleAn } from "../schalter.js";
@@ -946,6 +947,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const josanAn = josanSoll && !STATUS_OHNE_BERICHT.includes(entwurf.status) && istAbend(new Date());
   const diktatOnline = diktatSchalter && diktatOnlineSichtbar();
   const diktatBereit = diktatSchalter && (diktatLokal === true || diktatOnline);
+  const diktatLeiste = diktatBereit && !teamZustimmung();   // Zustimmung im Team : aucune Leiste (clé AUS : comme hier)
   const restFuer = (themaId) => {
     if (!rest) return null;
     const r = {};
@@ -1284,8 +1286,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       {/* D5 : les échéances des tâches sans carte ce jour-là — dans le MÊME emplacement d'enfant que la Leiste de la dictée
           (clé AUS : l'arbre d'hier, à l'octet) */}
       {fristenAn
-        ? <><FristenListe ausser={themaIds} heute={heute} />{diktatBereit ? <DiktatZustimmungLeiste /> : null}{diktatOnline ? <DiktatOnlineZustimmungLeiste /> : null}</>
-        : diktatBereit ? (diktatOnline ? <><DiktatZustimmungLeiste /><DiktatOnlineZustimmungLeiste /></> : <DiktatZustimmungLeiste />) : null}
+        ? <><FristenListe ausser={themaIds} heute={heute} />{diktatLeiste ? <DiktatZustimmungLeiste /> : null}{diktatLeiste && diktatOnline ? <DiktatOnlineZustimmungLeiste /> : null}</>
+        : diktatLeiste ? (diktatOnline ? <><DiktatZustimmungLeiste /><DiktatOnlineZustimmungLeiste /></> : <DiktatZustimmungLeiste />) : null}
 
       {/* Design n° 15 : sous la clé, la carte du soir va dans la colonne de contexte (case tb-zwei-josan, au téléphone
           sous le jour) — même composant, mêmes props, mêmes gestes ; AUS : ici, comme hier */}
