@@ -394,3 +394,12 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Écarts laissés tels quels, l'import n'écrase rien : 3 jours déjà en base diffèrent du classeur.
   - Retour : archivage des 22 jours (quelle=classeur, créés à 07:42Z), jamais de DELETE.
   - Données et scripts : prive-rw seulement. (M8)
+
+- 27.11 · TRAIN12 @dae517dd14 (statuts qui replient la saisie, Diese Woche, week-end, hotfix Wochenvorrat) · prod 08:48:37Z→08:49:55Z
+  - carte INCHANGÉE (1212 clés, efa327bf0988) ; cmp-paie IDENTIQUE (40 l., 847cba1b…). (M8)
+- 27.11 · DONNÉES 09:03:13Z · 3 jours Tagesbericht de la propriétaire saisis à sa demande (23–25.11, ses propres textes)
+  - via tagesbericht_tag_schreiben sous sa propre identité ; essai rollback d'abord ; aucune table paie touchée.
+  - Retour : correction par l'app (versions tracées dans korrekturen), jamais de DELETE. (M8)
+- 27.11 · STAMM 09:04:15Z · 2 comptes neufs : fonctions projekt_altlasten_steuer (6 Aufgaben) et ausschreibung_qm (5 Aufgaben), Zuordnung haupt ab 27.11
+  - via tagesbericht_stamm_schreiben (15 ops), essai rollback d'abord ; carte et paie non concernées.
+  - Retour : archiviert:true par le même RPC, jamais de DELETE. Ids : prive-rw seulement. (M8, écrit 09:04Z)
