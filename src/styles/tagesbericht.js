@@ -2925,5 +2925,16 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] .tb-kw button.tb-kw-tag>.tb-kw-stunden{align-self:center;white-space:nowrap}
   .tb-modul[data-design] .tb-kw button.tb-kw-tag>span:nth-of-type(2){justify-self:end}
 }
+/* H13 · Team › Aufträge (≥ 1280) : le formulaire occupe la carte (il tenait dans 425 px, la moitié droite vide) — Funktion
+   et Titel sur une ligne (4 + 8), la Beschreibung pleine largeur, Frist (Tag, Uhrzeit) à gauche et « Auftrag senden » à
+   droite sur la même ligne (visé par son data-anker : ses classes restent à leur section) */
+@media(min-width:1280px){
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type{max-width:none;align-items:end}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>label.tb-feld:nth-child(1){grid-column:1/span 4}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>label.tb-feld:nth-child(2){grid-column:5/span 8}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>label.tb-feld:nth-child(3){grid-column:1/-1}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:nth-of-type(1){grid-column:1/span 6}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:nth-of-type(2){grid-column:7/span 6;justify-content:flex-end}
+}
 /* ====== fin M3 · train8 ====== */
 `;
