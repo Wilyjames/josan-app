@@ -1779,7 +1779,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-lernen-gruppe{gap:var(--tbd-s5);margin-top:var(--tbd-s6)}
 .tb-modul[data-design] .tb-lernen-gruppe-titel{font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-lernen{max-width:var(--tbd-breite)}
-.tb-modul[data-design] .tb-lernen-liste{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--tbd-grille-gap)}
+.tb-modul[data-design] .tb-lernen-liste{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:var(--tbd-grille-gap)}
 .tb-modul[data-design] .tb-lernen-liste>*{flex:0 0 calc((100% - 2 * var(--tbd-grille-gap)) / 3);min-width:0;box-sizing:border-box}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf-prim{border-color:var(--tbd-line);background:var(--tbd-card);color:var(--tbd-ink)}
 :is(.tb-modul[data-design] :is(.tb-modul.tb-stamm,.tb-lernen,[data-anker="tagesbericht.vertretungsplan"],[data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"],.tb-zg),.tb-modul[data-design].tb-stand) .tb-lernen-vorschlag .tb-knopf:not(.tb-knopf-prim){border-color:transparent;background:transparent;color:var(--tbd-muted)}
@@ -1824,6 +1824,14 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
    fixes à colonnes de jours égales, sans défilement à 1440 et 1280 ; formulaires sur la grille de 12 au pas de 24. */
 .tb-modul[data-design] [role=tabpanel]:is([data-panel=stamm],[data-panel=vertretung]){display:flex;flex-direction:column;gap:var(--tbd-sektion);min-width:0}
 .tb-modul[data-design] :is(.tb-stamm-titel,[data-anker="tagesbericht.signale"]>.tb-funktion-kopf>h3,[data-anker="tagesbericht.vertretungsplan"]>h3,.tb-lernen-kopf>h3,[data-anker="tagesbericht.team.auftraege"]>header>h3,[data-anker="tagesbericht.ablauf"]>section h3,.tb-zg>h3){margin:0;font-size:var(--tb3b-titel);font-weight:600;line-height:1.2;letter-spacing:-.015em;text-transform:none;color:var(--tbd-ink)}
+/* Stand : la vue est elle-même un .tb-modul à clé, posée DANS le module du Team : elle ne reprend pas la marge de page
+   du cadre (sinon ses cartes rentrent de 14 px par rapport aux autres onglets) */
+.tb-modul[data-design] .tb-modul[data-design].tb-stand{padding-inline:0}
+/* Funktionen : le nom en 18 px garde un champ de 44 (pas 47) */
+.tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-zeile[data-funktion] input.tb-feld-text:not([type=checkbox]):not([type=radio]):not([type=date]){height:var(--tap);padding-block:0;line-height:1.2}
+/* Lernen : l'action et « Ablehnen » sur une ligne dans une carte d'un tiers */
+.tb-modul[data-design] .tb-lernen-liste>.tb-lernen-vorschlag{padding:var(--tbd-s5)}
+.tb-modul[data-design] .tb-lernen-vorschlag .tb-knopf:not(.tb-knopf-prim){padding-inline:var(--tbd-s3)}
 /* Vertretung : les trois chiffres sont des cellules de la carte (séparées par un filet), plus des cartes dans la carte */
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel{min-width:0;padding:var(--tbd-s5);border:0;border-radius:0;background:transparent;box-shadow:none}
@@ -1834,7 +1842,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix thead th{letter-spacing:0}
 /* Aufträge : le formulaire sur 8 colonnes de 12, Frist Tag et Uhrzeit côte à côte ; la liste sous un filet */
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--tbd-s5) var(--tbd-grille-gap)}
-.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>*{grid-column:1/span 8;min-width:0}
+.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>*{grid-column:1/span 8;min-width:0;max-width:none}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:has(>label+label){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-grille-gap)}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>header~header{margin-top:var(--tbd-s5);padding-top:var(--tbd-s6);border-top:1px solid var(--tbd-line-weich)}
 @media(max-width:1023.98px){
@@ -1844,6 +1852,9 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 @media(max-width:640px){
   .tb-modul[data-design] .tb-lernen-liste>*{flex-basis:100%}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] form>label.tb-feld{grid-column:1/-1}
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix{overflow-x:auto}
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix>table{table-layout:auto;width:max-content;min-width:100%}
+  .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix :is(th,td){padding-inline:var(--tbd-s2);white-space:nowrap}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe{grid-template-columns:minmax(0,1fr)}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-right:0;border-bottom:1px solid var(--tbd-line-weich)}
   .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:has(>label+label){grid-template-columns:minmax(0,1fr)}
