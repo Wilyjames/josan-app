@@ -18,6 +18,9 @@ import { kurzDatum } from "../schnell.js";
 import { tagesberichtDesignAn } from "../schalter.js";
 
 /** Design TB.2 n° 9 (vocabulaire) : « Aufgabe » partout, pas « Thema » — sous la clé design seulement ; AUS : le texte d'hier. */
+/** Train7 : la pastille d'état dit « rien d'enregistré » (warn doux) ou « enregistré » (ok) — data-nie / data-ok posés
+ *  UNIQUEMENT sous la clé design ; clé éteinte : aucun attribut neuf, le DOM d'hier. */
+const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 const standMuster = () => { try { return tagesberichtDesignAn() === true ? "{x} von {n} Aufgaben" : "{x} von {n} Themen"; } catch { return "{x} von {n} Themen"; } };
 
 export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster,
@@ -36,7 +39,8 @@ export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 
           <button type="button" className="tb-knopf" onClick={onNeuLaden}>{tt("Neu laden")}</button>
         </div>
       ) : null}
-      <span className="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{teile.join(" · ")}</span>
+      <span className="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite" data-stand={stand}
+        {...(designAn() && stand === "gespeichert" ? (nie ? { "data-nie": "" } : { "data-ok": "" }) : {})}>{teile.join(" · ")}</span>
       {konflikt ? null : (
         // FIX9 (M3-4 n°7) : pendant le 40001, « Neu laden » est le seul geste — aucun « Tag fertig » désactivé n'alourdit la barre
         <div className="tb-schnell-aktion">

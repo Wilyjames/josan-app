@@ -702,6 +702,15 @@ ${schriftVariablenCss()}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr :is(.tb-vertr-nichtdran,.tb-vertr-fenster){padding-top:var(--tbd-s2);border:0;border-top:1px solid var(--tbd-line-weich);border-radius:0;background:transparent}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr .tb-vertr-nichtdran>:is(summary,.tb-hinweis){padding-inline:0}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel{color:var(--tbd-info)}
+/* train7 · « Meine Vertretung » en carte compacte : titre à pastille d'icône teintée (info), « Ich bin abwesend » en bouton
+   secondaire compact SUR la ligne du titre (il passe dessous si la colonne est trop étroite), 20 / 24 de padding */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--tbd-s3);padding:calc(var(--tbd-s4) + var(--tbd-s1)) var(--tbd-s5)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>*{flex:1 1 100%;min-width:0}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel{display:flex;align-items:center;gap:var(--tbd-s2);flex:1 1 0%;width:auto;min-width:max-content;font-size:var(--tbd-t-md);font-weight:600}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel::before{content:"⇄";display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s5);height:var(--tbd-s5);border-radius:var(--tbd-r-s);background:var(--tbd-info-fl);color:var(--tbd-info);font-size:var(--tbd-t-sm);font-weight:600}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel+.tb-werkzeug{flex:0 0 auto;margin:0;padding:0;border:0}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel+.tb-werkzeug>.tb-knopf{min-height:calc(var(--tap) - var(--tbd-s2));padding:0 var(--tbd-s3);font-size:var(--tbd-t-sm)}
+@media(max-width:1024px){.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel+.tb-werkzeug>.tb-knopf{min-height:var(--tap)}}
 /* — 16 bis · E · Ziele (étape E1–E3, 25.11.2026, clé tagesbericht:ziele) : « Bezug zu Ziel » et « Hindernis » sous une tâche,
    « Meine Ziele », l'onglet « Ziele » (Zielkarten, Hindernis-Tafel) ; aucune couleur par personne, aucun classement — */
 .tb-ziel-bezug{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-2) var(--sp-3);min-width:0;padding-top:var(--sp-2);border-top:1px dashed var(--linie)}
@@ -936,6 +945,15 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-zwei-josan>.tb-josan .tb-josan-meta{color:color-mix(in oklab,var(--tbd-nacht-text) 75%,var(--tbd-nacht))}
 .tb-modul[data-design] .tb-zwei-josan>.tb-josan .tb-knopf:not(.tb-knopf-prim){border-color:color-mix(in oklab,var(--tbd-nacht-text) 35%,var(--tbd-nacht));background:transparent;color:var(--tbd-nacht-text)}
 .tb-modul[data-design] .tb-zwei-josan>.tb-josan .tb-knopf:not(.tb-knopf-prim):hover{background:color-mix(in oklab,var(--tbd-nacht-text) 10%,var(--tbd-nacht))}
+/* train7 (DANS la §30, que le banc de styles réserve à tb-vorschlag*) · « Aus dem Cockpit » : carte compacte (filet plein, plus de pointillés), titre à pastille d'icône teintée, le bouton
+   secondaire compact sur la ligne du titre, « Vorschlag – nicht gespeichert » en ligne fine muted dessous (plus de pastille) */
+.tb-modul[data-design] section.tb-vorschlag{gap:var(--tbd-s3);padding:calc(var(--tbd-s4) + var(--tbd-s1)) var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] .tb-vorschlag-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s3)}
+.tb-modul[data-design] .tb-vorschlag-kopf>h3{display:flex;align-items:center;gap:var(--tbd-s2);flex:1 1 0%;width:auto;min-width:max-content;font-size:var(--tbd-t-md);font-weight:600;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-vorschlag-kopf>h3::before{content:"▦";display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s5);height:var(--tbd-s5);border-radius:var(--tbd-r-s);background:color-mix(in oklab,var(--tbd-nacht) 12%,var(--tbd-card));color:var(--tbd-nacht);font-size:var(--tbd-t-sm)}
+.tb-modul[data-design] .tb-vorschlag-kopf>.tb-knopf{flex:0 0 auto;min-height:calc(var(--tap) - var(--tbd-s2));padding:0 var(--tbd-s3);font-size:var(--tbd-t-sm)}
+.tb-modul[data-design] .tb-vorschlag-kopf>.tb-vorschlag-marke{order:3;flex:1 1 100%;padding:0;border:0;border-radius:0;background:transparent;color:var(--tbd-muted);font-size:var(--tbd-t-xs);font-weight:500}
+@media(max-width:1024px){.tb-modul[data-design] .tb-vorschlag-kopf>.tb-knopf{min-height:var(--tap)}}
 /* — 21 · Lernen (G3, clé tagesbericht:lernen) : les propositions de tâches fixes, par fonction, pour la GF (posée AVANT 19 et 17 ; 17 reste la dernière) — */
 .tb-lernen{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%}
 .tb-lernen-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
@@ -2713,4 +2731,50 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] section.tb-vorrat[data-zustand=leer] .tb-vorrat-meldung{margin:0;font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-kw-rechts>*{min-width:0}
 /* ====== fin M3 · lot 2 de M8 ====== */
+/* ====== M3 · train7 (clé design seule) ====== */
+/* G1 · barre basse « Tag fertig » : rien d'enregistré = pastille warn douce (texte foncé) ; enregistré = ok (data-nie /
+   data-ok posés par SchnellLeiste sous la clé design seulement) */
+.tb-modul[data-design] [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand][data-nie]{background:var(--tbd-warn-fl);color:var(--tbd-ink)}
+.tb-modul[data-design] [data-anker="tagesbericht.schnell.leiste"]>[role=status][data-stand][data-ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}
+/* G3 · Mein › Monat : la passe couleur de Woche — erfasst ok doux, offen warn-fl doux, heute or (filet), week-end muted,
+   heures en chip info ; la colonne KW en KPI teinté (x / n Tage en ok, heures en chip info) */
+.tb-modul[data-design] .tb-zwei button.tb-monat-tag.tb-monat-tag--erfasst{background:color-mix(in oklab,var(--tbd-ok-fl) 55%,var(--tbd-card));box-shadow:inset 0 3px 0 var(--tbd-ok)}
+.tb-modul[data-design] .tb-zwei button.tb-monat-tag.tb-monat-tag--erfasst>span[aria-hidden]{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-zwei button.tb-monat-tag.tb-monat-tag--offen{background:color-mix(in oklab,var(--tbd-warn-fl) 60%,var(--tbd-card))}
+.tb-modul[data-design] .tb-zwei button.tb-monat-tag.tb-monat-tag--offen>span[aria-hidden]{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-zwei button.tb-monat-tag.tb-monat-tag--we{background:color-mix(in oklab,var(--tbd-bg) 45%,var(--tbd-card));color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-zwei button.tb-monat-tag.tb-monat-tag--heute{box-shadow:inset 0 3px 0 var(--tbd-or),inset 0 0 0 1px var(--tbd-or)}
+.tb-modul[data-design] .tb-zwei button.tb-monat-tag>small{justify-self:start;align-self:start;padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-weight:600;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-zwei .tb-monat .tb-knopf>.tb-kw-fortschritt{color:var(--tbd-ok);font-weight:600}
+.tb-modul[data-design] .tb-zwei .tb-monat .tb-knopf>.tb-kw-stunden{padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info)}
+.tb-modul[data-design] .tb-zwei .tb-legende-punkt.tb-monat-tag--erfasst{color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-zwei .tb-legende-punkt.tb-monat-tag--offen{color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-zwei .tb-legende-punkt.tb-monat-tag--heute{color:var(--tbd-or-tief)}
+/* G4 · Mein › Jahr : chaque mois teinté selon sa quote (100 % ok · 80–99 ok doux · 50–79 warn doux · < 50 rouge doux · sans
+   Soll muted), un liseré de la même teinte, les heures en chip info, la quote en KPI teinté ; le mois courant en or */
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle{--tb7-j:var(--tbd-muted);--tb7-j-fl:var(--tbd-line-weich);gap:var(--tbd-s1);border:1px solid var(--tbd-line-weich);background:color-mix(in oklab,var(--tb7-j-fl) 55%,var(--tbd-card));color:var(--tbd-ink);box-shadow:inset 0 3px 0 var(--tb7-j)}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-4{--tb7-j:var(--tbd-ok);--tb7-j-fl:var(--tbd-ok-fl)}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-3{--tb7-j:var(--tbd-ok);--tb7-j-fl:color-mix(in oklab,var(--tbd-ok-fl) 60%,var(--tbd-card))}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-2{--tb7-j:var(--tbd-warn);--tb7-j-fl:var(--tbd-warn-fl)}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-1{--tb7-j:var(--tbd-gefahr);--tb7-j-fl:var(--tbd-gefahr-fl)}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle>span:nth-of-type(1){padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-size:var(--tbd-t-xs);font-weight:600}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle>span:last-child{color:var(--tb7-j);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle.tb-heat-0>span:last-child{color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-zwei button.tb-jahr-zelle[aria-current]{border-color:var(--tbd-or);box-shadow:inset 0 3px 0 var(--tbd-or),inset 0 0 0 1px var(--tbd-or)}
+.tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-0{background:var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-1{background:var(--tbd-gefahr-fl);box-shadow:inset 0 0 0 1px var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-2{background:var(--tbd-warn-fl);box-shadow:inset 0 0 0 1px var(--tbd-warn)}
+.tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-3{background:color-mix(in oklab,var(--tbd-ok-fl) 60%,var(--tbd-card));box-shadow:inset 0 0 0 1px var(--tbd-ok)}
+.tb-modul[data-design] .tb-zwei .tb-jahr .tb-legende-punkt.tb-heat-4{background:var(--tbd-ok-fl);box-shadow:inset 0 0 0 1px var(--tbd-ok)}
+/* G5 · Kalender au téléphone étroit (≤ 400) : les cases du mois par personne passent à ≥ 44 px de large (padding latéral de
+   la carte réduit, gouttières de 1 px ; l'en-tête garde son retrait) */
+@media(max-width:400px){
+  .tb-modul[data-design] .tb-tk-person{padding-inline:var(--tbd-s1)}
+  .tb-modul[data-design] .tb-tk-person>:not(.tb-tk-mini){padding-inline:var(--tbd-s2)}
+  .tb-modul[data-design] .tb-tk-mini{gap:1px}
+}
+/* G6 · colonne de contexte : « Mein Zielgespräch » à 20 de « Meine Ziele » comme les autres cartes (il gardait les 40 d'une
+   section : un vide anormal) */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-unten>.tb-zg{margin-top:0}
+/* ====== fin M3 · train7 ====== */
 `;
