@@ -419,7 +419,7 @@ describe("design3 · la couche montée — Mein", () => {
     const m = await szene("k=" + KONTEXT.join(","), 1440, raster, "section.tb-tag");
     expect(Math.abs(m.bandL - m.zweiL)).toBeLessThanOrEqual(1);
     expect(Math.abs(m.bandR - m.zweiR)).toBeLessThanOrEqual(1);
-    expect(m.sektion).toBe(64);
+    expect(m.sektion).toBe(40);
     expect(m.spalt).toBe(24);
     expect(Math.abs(m.kontext - m.soll)).toBeLessThanOrEqual(1);
   }, 180000);
