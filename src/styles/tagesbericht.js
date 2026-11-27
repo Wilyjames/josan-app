@@ -3060,9 +3060,57 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
    lettre à lettre). Le Wochenvorrat ne force plus une rangée unique : une grille à cases de largeur lisible (≥ 9rem, 2 colonnes au téléphone), qui passe
    à la ligne ; les filets verticaux de séparation laissent place à un filet fin sous chaque case. Ungedeckte Funktionen (2 cases)
    garde sa rangée. Clé design seule. ====== */
-.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));column-gap:var(--tbd-s4);row-gap:0}
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe{--tbv-zelle:9rem;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tbv-zelle)),1fr));column-gap:var(--tbd-s4);row-gap:0}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel{min-width:0;padding-block:var(--tbd-s3);border-bottom:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel+.tb-kachel::before{display:none}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-label{hyphens:manual;overflow-wrap:normal;word-break:normal}
 /* ====== fin M3 · hotfix Wochenvorrat ====== */
+/* ====== M3 · Anhänge (27.11, demande de la propriétaire : « dans le Tagesbericht on doit pouvoir uploader une pièce jointe » ;
+   clé tagesbericht:anhang). section.tb-anhaenge > header.tb-anhaenge-kopf (h3.tb-anhaenge-titel + span.tb-anhaenge-zahl +
+   button.tb-anhaenge-knopf) + p.tb-anhaenge-hinweis + p.tb-anhaenge-leer + ul.tb-anhaenge-liste > li.tb-anhang[data-art]
+   (span.tb-anhang-icon + span.tb-anhang-text (name, meta | fehler, progress) + span.tb-anhang-aktion). Une carte compacte
+   en bas du jour ; les pièces sont des cellules à filet fin (aucune carte dans la carte) ; la teinte de l'icône dit le
+   type (PDF rouge doux, image ambre, Word bleu, Excel vert) ; « Datei anhängen » en contour (l'or reste à « Speichern »). ====== */
+.tb-modul[data-design] .tb-anhaenge{display:grid;gap:var(--tbd-s2);margin:var(--tbd-s4) 0 0;padding:var(--tbd-s4) var(--tbd-s5);box-sizing:border-box;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);box-shadow:var(--tbd-schatten);font-family:var(--jf);min-width:0}
+.tb-modul[data-design] .tb-anhaenge-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-anhaenge-titel{display:inline-flex;align-items:center;gap:var(--tbd-s2);margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.3;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-anhaenge-titel::before{content:"▤";display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbd-s5);height:var(--tbd-s5);border-radius:var(--tbd-r-s);background:var(--tbd-info-fl);color:var(--tbd-info);font-size:var(--fs-xs);font-weight:600}
+.tb-modul[data-design] .tb-anhaenge-zahl{padding:0 var(--tbd-s2);border-radius:999px;background:var(--tbd-info-fl);color:var(--tbd-info);font-size:var(--fs-xs);font-weight:650;line-height:1.6;font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-anhaenge-kopf>button.tb-anhaenge-knopf{display:inline-flex;align-items:center;gap:var(--tbd-s2);min-height:var(--tap);margin-inline-start:auto;padding:0 var(--tbd-s4);border:1px solid var(--linie-stark);border-radius:var(--tbd-r);background:var(--tbd-card);color:var(--tbd-ink);font-family:var(--jf);font-size:var(--fs-sm);font-weight:600;cursor:pointer;transition:border-color var(--tbd-tr),background var(--tbd-tr)}
+.tb-modul[data-design] .tb-anhaenge-kopf>button.tb-anhaenge-knopf:hover:not(:disabled){border-color:var(--tbd-or);background:var(--tbd-or-blass)}
+.tb-modul[data-design] .tb-anhaenge-kopf>button.tb-anhaenge-knopf:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
+.tb-modul[data-design] .tb-anhaenge-kopf>button.tb-anhaenge-knopf:disabled{color:var(--tbd-muted);cursor:not-allowed}
+.tb-modul[data-design] .tb-anhaenge-plus{display:inline-grid;place-items:center;width:var(--tbd-s4);height:var(--tbd-s4);border-radius:50%;background:var(--tbd-or-blass);color:var(--tbd-or-tief);font-size:var(--fs-sm);font-weight:700;line-height:1}
+.tb-modul[data-design] .tb-anhaenge-hinweis,.tb-modul[data-design] .tb-anhaenge-leer{margin:0;font-size:var(--fs-xs);line-height:1.5;color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-anhaenge-leer{padding:var(--tbd-s2) 0 0;border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-anhaenge-liste{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-anhang{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);min-height:var(--tbd-zeile);padding:var(--tbd-s2) 0;border-bottom:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-anhang:last-child{border-bottom:0}
+.tb-modul[data-design] .tb-anhang-icon{display:inline-grid;place-items:center;width:calc(var(--tbd-s6) + var(--tbd-s2));height:calc(var(--tbd-s6) + var(--tbd-s2));border-radius:var(--tbd-r);background:color-mix(in oklab,var(--tbd-muted) 12%,var(--tbd-card));color:var(--tbd-body);font-size:var(--fs-3xs);font-weight:700;letter-spacing:.04em}
+.tb-modul[data-design] .tb-anhang-icon[data-art=pdf]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-anhang-icon[data-art=bild]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}
+.tb-modul[data-design] .tb-anhang-icon[data-art=word]{background:var(--tbd-info-fl);color:var(--tbd-info)}
+.tb-modul[data-design] .tb-anhang-icon[data-art=excel]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}
+.tb-modul[data-design] .tb-anhang-text{display:grid;gap:2px;min-width:0}
+.tb-modul[data-design] .tb-anhang-name{font-size:var(--fs-sm);font-weight:600;line-height:1.4;color:var(--tbd-ink);overflow-wrap:break-word}
+.tb-modul[data-design] .tb-anhang-meta{font-size:var(--fs-xs);line-height:1.4;color:var(--tbd-muted);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-anhang-fehler{font-size:var(--fs-xs);font-weight:600;line-height:1.4;color:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-anhang--fehler>.tb-anhang-icon{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-anhang-fortschritt{display:block;width:100%;height:var(--tbd-s1);margin:var(--tbd-s1) 0 0;border:0;border-radius:999px;accent-color:var(--tbd-info);background:var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-anhang-aktion{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--tbd-s2)}
+.tb-modul[data-design] .tb-anhang-aktion>button.tb-knopf{min-height:var(--tap);padding:0 var(--tbd-s3);border-radius:var(--tbd-r-s);font-family:var(--jf);font-size:var(--fs-xs);font-weight:600}
+.tb-modul[data-design] .tb-anhaenge-kopf>input.tb-anhaenge-eingabe{display:none}
+.tb-modul[data-design] .tb-anhang--laeuft>.tb-anhang-text>.tb-anhang-name{color:var(--tbd-body)}
+.tb-modul[data-design] .tb-anhang-aktion>button.tb-anhang-oeffnen{border-color:var(--linie-stark)}
+.tb-modul[data-design] .tb-anhang-aktion>button.tb-anhang-schliessen{border-color:var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-anhang-aktion>button.tb-anhang-entfernen{border-color:transparent;background:transparent;color:var(--tbd-muted);text-decoration:underline;text-underline-offset:2px}
+.tb-modul[data-design] .tb-anhang-aktion>button.tb-anhang-entfernen:hover{color:var(--tbd-gefahr)}
+.tb-modul[data-design] .tb-anhang-aktion>button.tb-knopf:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-anhaenge{padding:var(--tbd-s3) var(--tbd-s4)}
+  .tb-modul[data-design] .tb-anhaenge-kopf>button.tb-anhaenge-knopf{flex:1 0 100%;justify-content:center;margin-inline-start:0}
+  .tb-modul[data-design] .tb-anhang{grid-template-columns:auto minmax(0,1fr)}
+  .tb-modul[data-design] .tb-anhang-aktion{grid-column:2;justify-content:flex-start}
+}
+/* ====== fin M3 · Anhänge ====== */
 `;

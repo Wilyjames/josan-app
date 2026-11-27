@@ -454,3 +454,19 @@ export function tagesberichtUngedecktKachelAn() {
     return tagesberichtVertretungAn() === true && tagesberichtDesignAn() === true && schalterAn(UNGEDECKT_SCHALTER) === true;
   } catch { return false; }
 }
+
+// ============================================================
+//  ANHÄNGE (27.11.2026, demande de la propriétaire : « dans le Tagesbericht on doit pouvoir uploader une pièce jointe »)
+//  — clé PROPRE `tagesbericht:anhang`, client ET serveur (migration 20261127100000 : bucket privé tagesbericht-anhang,
+//  table tagesbericht_anhaenge, RPC tagesbericht_anhang_*). Effective seulement avec `tagesbericht:modul`. AUS (absente,
+//  "aus", autre valeur, carte illisible) : TagEditor d'hier aux mêmes octets, aucun composant monté, aucune requête ; le
+//  serveur refuse de toute façon (42501) et le bucket reste fermé. AN : la zone « Anhänge » en bas du jour (Mein › Tag :
+//  joindre, ouvrir, retirer ; Team › Lesen › Tag : ouvrir). Aucun droit neuf, aucune vue, aucun menu.
+//  Fiche : docs/schalter/tagesbericht-anhang.md.
+// ============================================================
+export const ANHANG_SCHALTER = "tagesbericht:anhang";
+
+/** Anhänge : allumés (module ET clé propre) ? Sans carte : éteint. */
+export function tagesberichtAnhangAn() {
+  try { return tagesberichtAn() && schalterAn(ANHANG_SCHALTER) === true; } catch { return false; }
+}

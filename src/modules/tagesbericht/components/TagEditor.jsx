@@ -140,6 +140,8 @@ const TAG_GEPLANT = FELDER.find((f) => f.key === "geplant");
 const ALT_FELDER = Object.freeze(["geplant", "zielbezug"]);
 // D5 (Fristen, 20261126120000) : « Frist: Mo 10.12. » sur la carte de SA tâche, SEULEMENT sous la clé tagesbericht:fristen.
 import { tagesberichtFristenAn } from "../schalter.js";
+import { tagesberichtAnhangAn } from "../schalter.js";   // Anhänge (27.11, clé tagesbericht:anhang)
+import AnhaengeBlock from "./AnhaengeBlock.jsx";
 import { FristMarke, FristenListe } from "./Fristen.jsx";
 // Design TB.2 n° 15 / n° 16 (clé tagesbericht:design) : les cases de la colonne de contexte (null hors clé : rien ne bouge).
 import { useKontextFach } from "../kontextFach.js";
@@ -395,6 +397,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   // D5 : SES échéances (le serveur ne rend que celles des jours où elle porte la fonction) ; jamais en lecture.
   //  Clé AUS : aucun composant D5 monté (donc aucun hook, aucune requête), aucune prop neuve, la carte d'hier.
   const fristenAn = !nurLesen && sicher(() => tagesberichtFristenAn(), false) === true;
+  // Anhänge (27.11.2026, demande de la propriétaire ; clé tagesbericht:anhang, migration 20261127100000) : la zone
+  //  « Anhänge » en bas du jour — SON jour (pas futur, pas une absence à l'avance) : joindre, ouvrir, retirer ; en lecture
+  //  (Team › Lesen, la leitung) : ouvrir. Clé AUS : rien n'est monté, la dernière case de l'éditeur est celle d'hier.
+  const anhangAn = !imVoraus && !zukunft && sicher(() => tagesberichtAnhangAn(), false) === true;
   const eigen = useId();
   const fach = useKontextFach();   // Design n° 15 / 16 : { seit, josan } sous la clé (vue Tag, sa saisie) ; sinon null
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
@@ -1289,7 +1295,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         </div>
       ) : null}
 
-      {schnell ? (
+      {(() => {
+        const leiste = schnell ? (
         <SchnellLeiste stand={stand} standText={standText} um={gespeichertUm} x={themaStand.x} n={themaStand.n} nie={!serverTag && !gespeichertUm}
           {...(fach && fach.navi ? { auto: true } : {})}
           konflikt={stand === "konflikt"} onNeuLaden={neuLaden}
@@ -1305,7 +1312,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           </button>{" "}
           <span className="tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{standText}</span>
         </div>
-      )}
+      );
+        // Anhänge : clé AN, la zone se pose AVANT la barre d'enregistrement, dans la même case ; AUS : la barre d'hier.
+        if (!anhangAn) return leiste;
+        const zone = nurLesenProp
+          ? <AnhaengeBlock key={"l|" + datum} datum={datum} profilId={(bericht && bericht.profil_id) || null} nurLesen />
+          : nurLesen ? null : <AnhaengeBlock key={"s|" + datum} datum={datum} gespeichert={serverVersion != null || !!gespeichertUm} />;
+        return zone ? <>{zone}{leiste}</> : leiste;
+      })()}
     </section>
   );
 }

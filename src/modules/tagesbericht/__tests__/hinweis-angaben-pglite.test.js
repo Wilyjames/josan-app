@@ -136,7 +136,7 @@ beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG_TEXT2);
   expect(migrationsListe()).toContain(MIG_TEXT3);
   expect(migrationsListe()).toContain(MIG_TEXT4);
-  db = await weltAufbauen({ ohne: [MIG, MIG_TEXT2, MIG_TEXT3, MIG_TEXT4, "20261126250000_tagesbericht_vorrat_standard_reell.sql"] });
+  db = await weltAufbauen({ ohne: [MIG, MIG_TEXT2, MIG_TEXT3, MIG_TEXT4, "20261126250000_tagesbericht_vorrat_standard_reell.sql", "20261127100000_tagesbericht_anhang.sql"] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
