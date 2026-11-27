@@ -357,3 +357,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 03:09:58Z → 03:10:52Z, bundle index-juXz19CI.js. Carte INCHANGÉE (1212/efa327bf0988).
   - cmp 06db→7d70 et 1b24→7d70 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
   - Retour : redeploy de 06dbecab31. (M8)
+- 2026-11-27T03:41:39Z · production · TRAIN7 (propriétaire : « fade », « bâclé », vides) : m3/tb-train7 @4ed4232282 (base 7d70fab38e).
+  - Contenu : CSS seulement, sous la clé design (+82 lignes). Tag fertig en warn ; cartes compactes Aus dem Cockpit et Vertretung ; Mein Monat et Jahr en couleur ; barre Q de Ziele plate ; Kalender à 360 ; plus de pointillés.
+  - Bancs : 2780 verts.
+  - Staging déployé à 03:37Z, cmp IDENTIQUE (14 l., 988ef557…). GO indépendant.
+  - Deploy 03:41:39Z → 03:42:29Z, bundle index-B3w8o99M.js. Carte INCHANGÉE (1212/efa327bf0988).
+  - cmp 7d70→4ed4 et 1b24→4ed4 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
+  - Retour : redeploy de 7d70fab38e. (M8)
