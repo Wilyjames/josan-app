@@ -2947,4 +2947,50 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] .tb-modul.tb-stamm .tb-stamm-form>.tb-werkzeug:has(>[data-aktion=einstellung]){grid-column:3/-1;grid-row:2;align-self:end;padding-top:0;border-top:0}
 }
 /* ====== fin M3 · train8 ====== */
+/* ====== M3 · train9 (clé design seule, CSS seul) : les derniers détails ====== */
+/* I1 · Lernen : aucune carte seule sur sa ligne dans un groupe. Sur deux colonnes (641–1279), la dernière carte d'un groupe
+   impair prend toute la ligne ; sur trois (≥ 1280), c'est la dernière carte d'un groupe de 3n+1. */
+@media(min-width:641px){
+  .tb-modul[data-design] .tb-lernen-liste>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:1280px){
+  .tb-modul[data-design] .tb-lernen-liste>:last-child:nth-child(odd){grid-column:auto}
+  .tb-modul[data-design] .tb-lernen-liste>:last-child:nth-child(3n+1){grid-column:1/-1}
+}
+/* I2 · Mein › Tag au téléphone, « Rückmeldungen zum Tag » : « Annehmen » et « Ablehnen » en boutons compacts côte à côte
+   (44 de haut), et non plus étirés sur la ligne (règle de Mein §D) */
+@media(max-width:640px){
+  .tb-modul[data-design] .tb-dialog--tag .tb-dialog-wg .tb-dialog-aktionen>:is(.tb-knopf,.tb-knopf-prim){flex:0 0 auto;min-height:var(--tap)}
+}
+/* I3 · Lesen sans « Nur lesen » : la barre Schrift / Größe ne fait plus une rangée seule. Dès 641, elle partage la rangée de
+   grille du rapport et se pose à droite sur sa première ligne : la ligne du nom au bureau (≥ 901), la ligne de
+   « Andere Person » de 641 à 900, ou celle de « Weiter » quand le Bericht du jour la montre. Cette ligne lui réserve sa
+   place ; la barre a une largeur fixe (une valeur longue passe à la ligne dans son bouton, sans ellipse) ; peinte après le
+   rapport (order et position relative, sans plan forcé), elle reste au-dessus et cliquable. Au téléphone la rangée reste
+   (la place manque), mais 8 px seulement la séparent du rapport. */
+@media(min-width:641px){
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child:has(+.tb-lz[data-gewaehlt]){grid-row:1;order:1;align-self:start;position:relative;flex-wrap:nowrap;width:calc(var(--tap) * 7);max-width:100%;box-sizing:border-box}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child:has(+.tb-lz[data-gewaehlt]) .jw-wert{min-width:0;white-space:normal;overflow-wrap:break-word;text-align:start}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]{grid-row:1}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt] .tb-lz-zurueck{align-items:center;min-height:var(--tap);padding-inline-end:calc(var(--tap) * 7 + var(--tbd-s4))}
+}
+/* 901–1279 : le rapport est étroit (≈ 440) — un espaceur réserve la place de la barre sur la SEULE ligne du nom, la méta
+   passe dessous sur toute la largeur */
+@media(min-width:901px){
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf{align-items:center;row-gap:var(--tbd-s1)}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf>.tb-kopf-titel{order:0;flex:1 1 0;min-width:0}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf::after{content:"";order:1;flex:0 0 calc(var(--tap) * 7);height:var(--tap)}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf>.tb-kopf-unter{order:2;flex:1 0 100%}
+}
+/* ≥ 1280 : la place suffit — le nom et sa méta sur une ligne, la barre à droite (l'en-tête lui réserve sa largeur) */
+@media(min-width:1280px){
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf{min-height:var(--tap);padding-inline-end:calc(var(--tap) * 7 + var(--tbd-s4))}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf>.tb-kopf-titel{flex:0 1 auto}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf::after{content:none}
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]>.tb-schriftwahl:first-child+.tb-lz[data-gewaehlt]:not(:has(.tb-heute-weiter,.tb-heute-ende))>.tb-lz-bericht>.tb-modul>.tb-kopf>.tb-kopf-unter{flex:0 0 auto;max-width:100%}
+}
+@media(max-width:640px){
+  .tb-modul[data-design] [role=tabpanel][data-panel=lesen]:has(>.tb-schriftwahl:first-child){row-gap:var(--tbd-s2)}
+}
+/* ====== fin M3 · train9 ====== */
 `;
