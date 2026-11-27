@@ -938,13 +938,12 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 }
 
 /* — F4b (clé tagesbericht:diktat_online, décision de la GF du 27.11.2026), DANS la §24 : pendant l'écoute, le micro reste un
-   micro, ROUGE et pulsé (un halo en box-shadow : ni transform ni filtre) ; une erreur se lit sur la ligne d'état. Mouvement
+   micro, ROUGE (halo fixe en box-shadow) et son pictogramme pulse (tb-auf, aller-retour : ni transform, ni filtre, ni keyframes neuves) ; une erreur se lit sur la ligne d'état. Mouvement
    réduit : aucune pulsation. Sans la clé, ni la classe ni l'attribut n'existent : rien ne change. — */
-.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert{border-color:var(--st-gefahr);background:var(--st-gefahr);color:var(--flaeche);animation:tb-diktat-puls 1.4s ease-out infinite}
-.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert>.tb-diktat-ic{display:inline-flex}
+.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert{border-color:var(--st-gefahr);background:var(--st-gefahr);color:var(--flaeche);box-shadow:0 0 0 var(--sp-1) color-mix(in oklab,var(--st-gefahr) 30%,transparent)}
+.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert>span:first-child{display:inline-flex;animation:tb-auf .8s ease-in-out infinite alternate}
 .tb-modul[data-design] .tb-diktat-text[data-art="fehler"]{color:var(--st-gefahr);font-weight:600}
-@keyframes tb-diktat-puls{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--st-gefahr) 55%,transparent)}100%{box-shadow:0 0 0 var(--sp-3) color-mix(in oklab,var(--st-gefahr) 0%,transparent)}}
-@media(prefers-reduced-motion:reduce){.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert{animation:none}}
+@media(prefers-reduced-motion:reduce){.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert>span:first-child{animation:none}}
 
 /* — M8 design3 (clé tagesbericht:design), DANS la §24 (le banc de styles.test veut tb-josan* ici seulement) : n° 11,
    « Josan · Dein Tag » dans la colonne de contexte est une carte de NUIT (maquette Main), texte clair ≥ 4,5:1, boutons
