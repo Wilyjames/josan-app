@@ -23,7 +23,11 @@ import { kwLabel, stundenText } from "../logic.js";
 import { wocheAnsicht } from "../kalenderZustand.js";
 // M3 · légende (27.11.2026 ; ce composant ne vit que sous la clé design) : le marqueur unique de l'état (✓, !, U, K, S, F, FT)
 //  devant le mot ; « kommt noch » et un week-end libre gardent leur signe discret.
-import { markeVon } from "../legende.js";
+// M3 · hotfix « Diese Woche » (décision de la propriétaire, 27.11.2026 ; clé design seule) : UNE seule colonne d'état.
+//  Un jour à statut propre (Urlaub, Krank, Schulung, Frei, Feiertag) : son marqueur + le libellé du statut ; un jour de
+//  travail saisi (Büro, Homeoffice, Einsatz …) : ✓ + le libellé du statut ; sinon ✓ erfasst · ! offen · – frei · kommt
+//  noch. La colonne de la date ne porte plus que le jour, la date (et « heute ») : plus de pastille à côté ni dessous.
+import { MARKEN, MARKE_STATUS, markeVon } from "../legende.js";
 import { TagMarke } from "./TagMarke.jsx";
 
 const ZUSTAND = Object.freeze({
@@ -71,13 +75,14 @@ export default function MiniWoche({ bericht, datum, heute, onTagOeffnen, onKwOef
                     <strong>{tt(DAYS_S[t.wt])}</strong>{` ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`}
                     {t.datum === heute ? <span className="tb-miniwoche-heute">{` ${tt("heute")}`}</span> : null}
                   </span>
-                  {t.status ? <span className={"tb-miniwoche-status tb-status-" + t.status} data-status={t.status}>{tt(statusLabel(t.status))}</span> : null}
                 </span>
                 {(() => {
                   const art = markeVon({ status: t.status, erfasst: t.zustand === "erfasst", offen: t.zustand === "offen", feiertag: t.feiertag });
+                  const wort = MARKE_STATUS.includes(art) ? (t.status ? statusLabel(t.status) : MARKEN[art].label)
+                    : art === "erfasst" && t.status ? statusLabel(t.status) : ZUSTAND[t.zustand].text;
                   return art
-                    ? <span className="tb-miniwoche-zustand" data-marken="ja"><TagMarke art={art} />{tt(ZUSTAND[t.zustand].text)}</span>
-                    : <span className="tb-miniwoche-zustand"><span aria-hidden="true">{ZUSTAND[t.zustand].marke}</span>{` ${tt(ZUSTAND[t.zustand].text)}`}</span>;
+                    ? <span className="tb-miniwoche-zustand" data-marken="ja" data-art={art}><TagMarke art={art} />{tt(wort)}</span>
+                    : <span className="tb-miniwoche-zustand"><span aria-hidden="true">{ZUSTAND[t.zustand].marke}</span>{` ${tt(wort)}`}</span>;
                 })()}
                 <span className="tb-miniwoche-stunden">{t.stunden != null ? stundenText(t.stunden) : ""}</span>
               </button>

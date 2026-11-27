@@ -3117,4 +3117,50 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
 .tb-modul[data-design] :is([data-zustand=erfasst],[data-zustand=offen])>.tb-miniwoche-zustand{padding:0;background:transparent}
 .tb-modul[data-design] .tb-miniwoche-zustand[data-marken]{display:inline-flex;align-items:center;gap:var(--tbd-s2)}
 /* ====== fin M3 · légende ====== */
+/* ====== M3 · hotfix « Diese Woche » (27.11, capture de la propriétaire : « très mauvais » ; décision du même jour) ======
+   Une grille de colonnes FIXE, partagée par les sept lignes (subgrid) : jour + date (+ « heute ») · UNE colonne d'état
+   (le marqueur de la légende + le libellé : U Urlaub, K Krank, S Schulung, F Frei, FT Feiertag, ✓ Büro / Homeoffice …,
+   ✓ erfasst, ! offen ; « – frei » et « · kommt noch » gardent leur signe discret, à la largeur du marqueur) · heures, à
+   droite, la colonne gardée même vide. Lignes de même hauteur, un filet fin entre elles, sans cadre ni aplat.
+   « heute » : le filet d'accent de la légende (à gauche) et une teinte ; le jour affiché (aria-current : le jour ouvert
+   dans l'éditeur) ne prend qu'une teinte neutre et sa date en gras — il ne concurrence plus « heute ». */
+.tb-modul[data-design] .tb-miniwoche{container:tbmw/inline-size}
+.tb-modul[data-design] .tb-miniwoche-liste{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;column-gap:var(--tbd-s4);row-gap:0}
+.tb-modul[data-design] .tb-miniwoche-liste>li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;border-top:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] .tb-miniwoche-liste>li:last-child{border-bottom:1px solid var(--tbd-line-weich)}
+.tb-modul[data-design] button.tb-miniwoche-tag{grid-column:1/-1;grid-template-columns:subgrid;column-gap:inherit;align-items:center;padding:0 var(--tbd-s2) 0 var(--tbd-s3);border:0;border-radius:0;background:transparent;box-shadow:none;font-weight:500}
+.tb-modul[data-design] button.tb-miniwoche-tag:is([data-zustand],[data-wochenende]){border:0;background:transparent}
+.tb-modul[data-design] .tb-miniwoche-datum{display:contents}
+.tb-modul[data-design] .tb-miniwoche-tag>.tb-miniwoche-datum>.tb-miniwoche-tagname{grid-column:1;grid-row:1;min-width:0;white-space:nowrap;font-weight:500;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-miniwoche-tagname>strong{display:inline-block;min-width:calc(var(--tbd-s4) + var(--tbd-s1));font-weight:inherit}
+.tb-modul[data-design] .tb-miniwoche-tagname>.tb-miniwoche-heute{font-weight:650;color:var(--akzent-tx)}
+.tb-modul[data-design] .tb-miniwoche-tag>.tb-miniwoche-zustand{grid-column:2;grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:var(--tbd-s2);padding:0;background:transparent;white-space:nowrap}
+.tb-modul[data-design] .tb-miniwoche-zustand:not([data-marken])>span[aria-hidden]{display:inline-grid;place-items:center;width:var(--tbm-g);min-width:var(--tbm-g)}
+.tb-modul[data-design] .tb-miniwoche-tag>.tb-miniwoche-stunden{grid-column:3;grid-row:1;justify-self:end;text-align:end}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art]{color:color-mix(in oklab,var(--tbmw-c) 80%,var(--tbd-ink))}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art=erfasst]{--tbmw-c:var(--st-ok);color:var(--st-ok)}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art=offen]{--tbmw-c:var(--st-warn);color:var(--st-warn)}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art=urlaub]{--tbmw-c:var(--tbm-urlaub)}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art=krank]{--tbmw-c:var(--tbm-krank)}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art=schulung]{--tbmw-c:var(--tbm-schulung)}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art=frei]{--tbmw-c:var(--tbm-frei)}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-art=feiertag]{--tbmw-c:var(--tbm-feiertag)}
+.tb-modul[data-design] button.tb-miniwoche-tag[data-wochenende]>.tb-miniwoche-datum>.tb-miniwoche-tagname{color:var(--tbd-muted)}
+.tb-modul[data-design] button.tb-miniwoche-tag:hover{background:color-mix(in oklab,var(--tinte) 4%,var(--tbd-card))}
+.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]{border:0;background:color-mix(in oklab,var(--tinte) 7%,var(--tbd-card));font-weight:500}
+.tb-modul[data-design] button.tb-miniwoche-tag[aria-current]>.tb-miniwoche-datum>.tb-miniwoche-tagname{font-weight:700;color:var(--tbd-ink)}
+.tb-modul[data-design] button.tb-miniwoche-tag:has(.tb-miniwoche-heute){background:color-mix(in oklab,var(--tbd-or) 12%,var(--tbd-card));box-shadow:inset var(--tbd-s1) 0 0 var(--tbd-or)}
+/* la carte étroite (colonne de contexte au bureau, 1025–1920 px) : les trois colonnes tiennent sans couper ni passer à la
+   ligne — d'abord le mot « heute » se tait à l'œil (le filet et la teinte le disent ; il reste lu), puis, plus étroit
+   encore, le libellé de l'état (le marqueur de la légende reste ; le libellé reste lu). */
+@container tbmw (width < 300px){
+.tb-modul[data-design] .tb-miniwoche-liste{column-gap:var(--tbd-s2)}
+.tb-modul[data-design] button.tb-miniwoche-tag{padding:0 var(--tbd-s1) 0 var(--tbd-s3)}
+.tb-modul[data-design] .tb-miniwoche-tagname>.tb-miniwoche-heute{font-size:0}
+}
+@container tbmw (width < 240px){
+.tb-modul[data-design] .tb-miniwoche-tag>.tb-miniwoche-zustand{gap:0;font-size:0}
+.tb-modul[data-design] .tb-miniwoche-tag>.tb-miniwoche-zustand>span{font-size:var(--fs-xs)}
+}
+/* ====== fin M3 · hotfix « Diese Woche » ====== */
 `;
