@@ -697,7 +697,10 @@ ${schriftVariablenCss()}
 
 /* — M8 design3 (clé tagesbericht:design), DANS la §20 (le banc de styles.test veut tb-vertr* ici seulement) : n° 9,
    « Meine Vertretung » dans la colonne de contexte est une carte BLEUE (--st-info), titre bleu. — */
-.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr{border-color:color-mix(in oklab,var(--tbd-info) 25%,var(--tbd-card));background:var(--tbd-info-fl)}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr{border-color:var(--tbd-line-weich);background:var(--tbd-card)}   /* charte validée : fond carte, le bleu reste au titre */
+/* charte : aucune carte dans une carte — les sous-blocs de la Vertretung deviennent des cellules à filet fin */
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr :is(.tb-vertr-nichtdran,.tb-vertr-fenster){padding-top:var(--tbd-s2);border:0;border-top:1px solid var(--tbd-line-weich);border-radius:0;background:transparent}
+.tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr .tb-vertr-nichtdran>:is(summary,.tb-hinweis){padding-inline:0}
 .tb-modul[data-design] .tb-zwei>.tb-zwei-oben>section.tb-vertr>.tb-vertr-titel{color:var(--tbd-info)}
 /* — 16 bis · E · Ziele (étape E1–E3, 25.11.2026, clé tagesbericht:ziele) : « Bezug zu Ziel » et « Hindernis » sous une tâche,
    « Meine Ziele », l'onglet « Ziele » (Zielkarten, Hindernis-Tafel) ; aucune couleur par personne, aucun classement — */
@@ -983,6 +986,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 /* lot 7 · n° 7 (clé tagesbericht:design) : Team › Vertretung, « Übergabe-Notizen » — la même carte, sous le plan */
 .tb-modul[data-design] .tb-leitung-notizen{margin-top:var(--tbd-s4)}
 .tb-modul[data-design] .tb-uebergabe{border-radius:var(--tbd-r-l)}   /* lot 7 · n° 18 : la carte à 20 */
+.tb-modul[data-design] .tb-zwei .tb-uebergabe-notiz{padding:var(--tbd-s3) 0 0;border:0;border-top:1px solid var(--tbd-line-weich);border-radius:0;background:transparent}   /* charte : cellules à filet, pas de carte dans la carte */
 .tb-uebergabe-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);min-width:0}
 .tb-uebergabe-kopf>h3{margin:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--tinte);overflow-wrap:break-word}
 .tb-uebergabe-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -1991,6 +1995,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] button.tb-jahr-zelle>span:nth-of-type(1){font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em}
 .tb-modul[data-design] button.tb-jahr-zelle>span:last-child{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body)}
 .tb-modul[data-design] button.tb-jahr-zelle.tb-heat-0{background:color-mix(in oklab,var(--tbd-line-weich) 50%,var(--tbd-bg));color:var(--tbd-muted);box-shadow:none}
+.tb-modul[data-design] .tb-jahr>.tb-legende{display:none}   /* charte : plus de chaleur or, donc plus de légende de chaleur (la quote est écrite dans chaque carte) */
 .tb-modul[data-design] button.tb-jahr-zelle[aria-current]{box-shadow:inset 0 2px 0 var(--tbd-or),var(--tbd-schatten)}
 @media(max-width:640px){
   /* 2e passe : au téléphone la barre reste la grille de la maison (‹ titre › Heute, banc-390) ; le titre reprend SA case
@@ -2000,6 +2005,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] .tb-jahr-monat{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s3)}
   .tb-modul[data-design] button.tb-jahr-zelle{min-height:5.5rem;padding:var(--tbd-s3) var(--tbd-s4)}
   .tb-modul[data-design] button.tb-monat-tag{min-height:var(--tap);padding:var(--tbd-s1)}
+  .tb-modul[data-design] .tb-monat{padding:var(--tbd-s2)}
 }
 /* — design3 · §D · DIALOG (clé dialog, maintenant AN en prod) sous la tâche, comme la planche Main : une rangée d'actions
    discrètes (Rückmeldungen, Braucht GF, Anbieten / Weitergeben) en boutons fantômes au texte or, le fil sur fond ivoire
@@ -2093,6 +2099,10 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] .tb-navi.tb-navi-team>.tb-navi-heute{margin-inline-start:var(--tbd-s2)}
   .tb-modul[data-design] .tb-navi.tb-navi-team>strong{flex:0 0 auto;min-width:9rem;text-align:center;font-size:var(--tbd-t-md);font-weight:600;color:var(--tbd-ink)}
   .tb-modul[data-design] .tb-navi.tb-navi-team>.tb-navi-heute{min-height:40px;border:0;background:transparent;box-shadow:none;color:var(--tbd-muted);font-size:var(--tbd-t-sm);font-weight:600}
+}@media(max-width:640px){
+  /* au téléphone, la grille de la maison (banc-390) garde ses cases ; la piste et le segment actif suivent la charte (pas d'or) */
+  .tb-modul[data-design] .tb-navi.tb-navi-team>button[data-periode]{border:0;border-radius:10px;background:var(--tbd-line-weich);box-shadow:none;color:var(--tbd-muted);font-weight:600}
+  .tb-modul[data-design] .tb-navi.tb-navi-team>button[data-periode].tb-knopf-prim{background:var(--tbd-card);color:var(--tbd-ink);box-shadow:inset 0 0 0 1px var(--tbd-line),0 1px 3px color-mix(in oklab,var(--tbd-ink) 14%,transparent)}
 }
 /* — design3 · n° 2 / n° 13 · la colonne de contexte : l'Übergabe n'y vit que dans la vue Tag (hors Tag : hidden) ;
    « Wer liest meinen Bericht? » EN BAS (case [data-zwei=fuss]), un lien-carte discret. — */
@@ -2131,7 +2141,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   /* 2e passe (audit n° 4) : la KW prend la même charpente — la semaine et le Wochenvorrat à gauche ; à droite « Noch
      offen », « So wirkt der Vorrat » (case woche) puis Meine Ziele (case unten) ; data-kw posé par le JSX selon la vue. Dès 1280 px seulement : plus étroit, les sept tuiles n'ont plus
      la place de leur date et de leur statut — la colonne passe alors sous la semaine. */
-  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit woche" "arbeit unten" "arbeit oben" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit woche" "arbeit unten" "arbeit fuss" "arbeit oben" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-arbeit{grid-area:arbeit}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-oben{grid-area:oben}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-woche{grid-area:woche}
