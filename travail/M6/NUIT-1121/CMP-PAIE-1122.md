@@ -337,3 +337,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Carte prod 1206/e0d6a4a8ac3c → 1212/efa327bf0988 = cible.
   - cmp AVANT (--apres-an) et APRÈS : IDENTIQUE (40 l., 847cba1b…). +5 : 0 cloche ; err24 0.
   - Retour : un UPDATE || des 6 clés à "aus". (M8)
+- 2026-11-27T02:06:49Z · production · HOTFIX ESPACE (propriétaire : « trop d'espace, pas harmonieux », Lernen centré) : m3/tb-hotfix-espace @6a492b45dd (base 8e72f6ad8e).
+  - Contenu : CSS seulement, sous la clé design. --tbd-sektion 64 → 40 (24 au téléphone) ; Lernen à gauche ; 3 bancs.
+  - Staging déployé à 02:00Z, cmp IDENTIQUE. GO indépendant.
+  - Deploy 02:06:49Z → 02:07:47Z, bundle index-B4npB3Aa.js. Carte INCHANGÉE (1212/efa327bf0988).
+  - cmp 1b24→6a49 et 8e72→6a49 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
+  - Retour : redeploy de 8e72f6ad8e. (M8)
