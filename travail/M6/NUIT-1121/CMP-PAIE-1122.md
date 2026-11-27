@@ -372,3 +372,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 04:59:50Z → 05:00:37Z, bundle index-BMCNNqUm.js. Carte INCHANGÉE (1212/efa327bf0988).
   - cmp 4ed4→f403 et 1b24→f403 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
   - Retour : redeploy de 4ed4232282. (M8)
+- 2026-11-27T05:36:59Z · production · TRAIN9 (derniers détails) : m3/tb-train9 @f54f4570cd (base f4030ae5aa).
+  - Contenu : CSS seulement, sous la clé design (+46). Lernen sans carte seule ; Annehmen/Ablehnen compacts au téléphone ; la barre Schrift de Lesen sur la ligne du nom.
+  - Bancs : 2780 verts.
+  - Staging déployé à 05:32Z, cmp IDENTIQUE (14 l., 988ef557…). GO indépendant.
+  - Deploy 05:36:59Z → 05:37:44Z, bundle index-BPAJoRZv.js. Carte INCHANGÉE (1212/efa327bf0988).
+  - cmp f403→f54f et 1b24→f54f : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
+  - Retour : redeploy de f4030ae5aa. (M8)
