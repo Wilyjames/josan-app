@@ -422,3 +422,6 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - carte INCHANGÉE (1214, b193f0d579c5) ; cmp-paie IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 erreur. (M8)
 - 27.11 · TRAIN15 @da929fd830 (bouton « Aufgaben bearbeiten » dans Team › personne ; hotfix Monat au téléphone) · staging 11:55Z, GO indépendant : GO, prod 12:05:27Z→12:06:12Z
   - carte INCHANGÉE (1214, b193f0d579c5) ; cmp-paie IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 erreur, 1 cloche tankbeleg_fehlt (métier ordinaire). (M8)
+- 27.11 · TRAIN16 @0b031c96f8 (Kraftstoff « Beleg stellvertretend », clé kraftstoff:beleg_stellvertretend AUS) · migration 20261127140000 staging 12:54Z, prod 13:01:14Z→13:01:19Z ; front staging 12:56Z, GO indépendant : GO, prod 13:03:50Z→13:04:40Z
+  - carte INCHANGÉE (1214, b193f0d579c5) ; cmp-paie IDENTIQUE (40 l., 847cba1b…) ; +5 : 0 erreur, 0 cloche.
+  - clé kraftstoff:beleg_stellvertretend reste AUS (correctif Betrag obligatoire à poser d'abord). (M8)
