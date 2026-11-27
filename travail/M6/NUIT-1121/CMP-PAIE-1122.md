@@ -379,3 +379,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 05:36:59Z → 05:37:44Z, bundle index-BPAJoRZv.js. Carte INCHANGÉE (1212/efa327bf0988).
   - cmp f403→f54f et 1b24→f54f : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
   - Retour : redeploy de f4030ae5aa. (M8)
+- 2026-11-27T07:22:39Z · production · TRAIN10 (propriétaire, 27.11 au matin : « 1 - oui », les trois retouches JSX) : m3/tb-train10 @8db2be9d19 (base f54f4570cd).
+  - Contenu : Kalender Jahr en 12 mini-cartes jusqu'à 1024 ; bouton « Aa » de Lesen au téléphone ; Status-Spiegel avec la part dominante en texte. JSX sous designAn(), clé AUS identique.
+  - Empreintes AN team cockpit remesurées. Banc neuf : train10. Bancs : 2789 verts.
+  - Staging déployé à 07:17Z, cmp IDENTIQUE (14 l., 988ef557…). GO indépendant.
+  - Deploy 07:22:39Z → 07:23:23Z, bundle index-DrXCf1-p.js. Carte INCHANGÉE (1212/efa327bf0988).
+  - cmp f54f→8db2 et 1b24→8db2 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
+  - Retour : redeploy de f54f4570cd. (M8)
