@@ -349,3 +349,11 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 02:47:22Z → 02:48:17Z, bundle index-BmUD2g_v.js. Carte INCHANGÉE (1212/efa327bf0988).
   - cmp 6a49→06db et 1b24→06db : IDENTIQUE (40 l., 847cba1b…).
   - Retour : redeploy de 6a492b45dd. (M8)
+- 2026-11-27T03:09:58Z · production · TRAIN6 (propriétaire : Bericht du jour rapide ; « plus de Hindernisse » ; Mein Tag et Woche « quelle horreur ») : m3/tb-train6 @7d70fab38e (base 06dbecab31).
+  - Contenu : m3/tb-heute 806a9ca6a3, dont le correctif M3 (l'autofocus ne lance pas la sonde diktat) ; m3/tb-responsive aada0ec91d (Hindernis-Tafel masquée, Mein Tag et Woche en couleur) ; m9/tb-schrift2 ed1f05f564 (bancs).
+  - Sous la clé design ; aucune migration, aucune RPC.
+  - Bancs : 2780 verts.
+  - Staging déployé à 03:03Z, cmp IDENTIQUE (14 l., 988ef557…). GO indépendant.
+  - Deploy 03:09:58Z → 03:10:52Z, bundle index-juXz19CI.js. Carte INCHANGÉE (1212/efa327bf0988).
+  - cmp 06db→7d70 et 1b24→7d70 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
+  - Retour : redeploy de 06dbecab31. (M8)
