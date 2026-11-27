@@ -87,11 +87,21 @@ describe("design3 · n° 1 — la bande de nuit du module", () => {
     expect(m.anBg).not.toMatch(/rgba\(0, 0, 0, 0\)/);
     expect(m.scroll).toBe(0);
   }, 180000);
-  it("① clé AN, Team : une carte par onglet, sous-titre visible, l'actif en or", async () => {
+  it("① clé AN, Team (charte validée) : le hub compact — ≤ 200 px à 1440 et 1280, dix tuiles sur UNE ligne, le titre seul (description lue et en infobulle), l'actif en or", async () => {
+    for (const breite of [1440, 1280]) {
+      const h = await szene("k=" + KONTEXT.join(",") + "&team=cockpit", breite, () => {
+        const z = document.querySelector("section.zentrale"); const g = [...z.querySelectorAll(".zentrale-glied")];
+        return { h: Math.round(z.getBoundingClientRect().height), zeilen: new Set(g.map((x) => Math.round(x.getBoundingClientRect().top))).size,
+          titel: g.every((x) => !!x.getAttribute("title")), lesbar: g.every((x) => (x.querySelector(".zentrale-glied-u")?.textContent || "").length > 5) };
+      }, "section.zentrale .zentrale-glied");
+      expect(h.h, breite).toBeLessThanOrEqual(200);
+      expect(h.zeilen, breite).toBe(1);
+      expect(h.titel && h.lesbar).toBe(true);
+    }
     const m = await szene("k=" + KONTEXT.join(",") + "&team=cockpit", 1440, band, "section.zentrale .zentrale-glied");
     expect(m.radius).toBe("20px");
     expect(m.titel).toBe("28px");
-    expect(m.unterSichtbar).toBe(true);
+    expect(m.unterSichtbar).toBe(false);
     for (const h of m.hoehe) expect(h).toBeGreaterThanOrEqual(44);
     expect(m.anBg).not.toBe(m.ausBg);
   }, 180000);
@@ -335,7 +345,7 @@ const vorrat = () => {
   return { zeilen, we, scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth };
 };
 describe("design3 · 2e passe — KW", () => {
-  it("⑭ 1440 px : le Wochenvorrat en lignes compactes, boutons fantômes, sans barre ; le week-end sans aplat", async () => {
+  it("⑭ 1440 px : le Wochenvorrat en lignes compactes, boutons fantômes, sans barre ; le week-end à peine teinté (voile translucide)", async () => {
     const m = await szene("k=" + KONTEXT.join(",") + ",vorrat&ansicht=kw", 1440, vorrat, ".tb-vorrat-fall");
     expect(m.zeilen.length).toBeGreaterThan(2);
     for (const z of m.zeilen) {
@@ -345,7 +355,8 @@ describe("design3 · 2e passe — KW", () => {
       expect(z.knopfBg).toBe("rgba(0, 0, 0, 0)");
     }
     expect(m.we.length).toBe(2);
-    for (const bg of m.we) expect(bg).toBe("rgba(0, 0, 0, 0)");
+    // charte validée : week-ends « à peine teintés » — un voile translucide, jamais l'aplat beige opaque d'avant
+    for (const bg of m.we) expect(bg).toMatch(/\/ 0?\.[0-4]\d*\)$/);
     expect(m.scroll).toBe(0);
   }, 180000);
   it("⑭ 390 px : la ligne se replie proprement (actions dessous), rien ne déborde", async () => {
