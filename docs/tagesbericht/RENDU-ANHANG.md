@@ -43,7 +43,7 @@ Toutes : `SECURITY DEFINER`, `search_path ''`, aucun EXECUTE pour anon. Aucune f
 - `anhang-pglite.test.js` (6) : clé AUS ; droits (soi oui, autre compte bureau / remplaçant non, leitung lit RPC et objet, Mitarbeiter et anon non) ; limites ; archivage sans DELETE ; texte et droits ; aller / retour / re-aller.
 - `anhang-ansicht.test.jsx` (10) : clé AUS = mêmes octets sur tous les écrans ; clé AN : zone, bouton, accept ; gestes (envoi par `hochladen`, refus sans envoi, entfernen, öffnen, lecture) ; porte (RPC en littéral, p_*, bucket).
 - Listes « migrations après la nôtre » des bancs PGlite du module complétées par `20261127120000` (et la plage de `vorrat-ruhe-pglite` étendue au 27.11).
-- Corrigé au passage (rouge déjà sur `b06fb79635`) : `design3b-ecrans` ③ refusait le `9rem` du hotfix Wochenvorrat ; la valeur passe par une variable locale, rendu identique (train13 : unifiée avec la légende sous `--tbv-fall:9rem`).
+- Corrigé au passage (rouge déjà sur `b06fb79635`) : `design3b-ecrans` ③ refusait le `9rem` du hotfix Wochenvorrat ; la valeur passe par une variable locale, rendu identique (train13 : remplacée par la forme de train12, `calc(var(--tbd-s6) * 4.5)`, jeton seul).
 
 ## Captures — `docs/tagesbericht/captures-anhang/` (démo de la maison, 1440 et 390)
 

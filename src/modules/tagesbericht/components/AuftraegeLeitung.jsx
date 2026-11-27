@@ -10,8 +10,9 @@
 //  Prüfen, Unzureichend, Zurückziehen : dans Meine Aufgaben / Koordination (le cycle existant du todo).
 // ============================================================
 import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer, diktatOnlineSichtbar } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native
 import { berlinTagPlus, heuteIso } from "../../../lib/dates.js";
 import { useStamm } from "../hooks.js";
@@ -52,6 +53,8 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
   const [ladeFehler, setLadeFehler] = useState(null);
   const [runde, setRunde] = useState(0);
   const [form, setForm] = useState({ ...LEER, datum: berlinTagPlus(heute, 1) });
+  const beschreibungId = "tb-auftrag-" + String(useId()).replace(/[^a-zA-Z0-9_-]/g, "") + "-beschreibung";
+  const diktatHier = diktatOnlineSichtbar();   // F4b : l'id du champ n'est posé que sous la clé (éteinte : mêmes octets)
   const [id, setId] = useState(() => neueAuftragId());
   const [rolleWahl, setRolleWahl] = useState("");
   const [laeuft, setLaeuft] = useState(false);
@@ -167,8 +170,10 @@ export default function AuftraegeLeitung({ heute: heuteVorgabe } = {}) {
         <label className="tb-feld">
           <span className="tb-feld-label">{tt("Beschreibung (optional)")}</span>
           <textarea className="tb-feld-text" name="beschreibung" rows={3} maxLength={2000} value={form.beschreibung}
+            {...(diktatHier ? { id: beschreibungId } : {})}
             onChange={(e) => setze("beschreibung", e.target.value)} />
         </label>
+        {diktatHier ? <DiktatFuer feldId={beschreibungId} feldLabel={tt("Beschreibung")} /> : null}
         <div className="tb-auftrag-frist">
           <label className="tb-feld">
             <span className="tb-feld-label">{tt("Frist · Tag")}</span>

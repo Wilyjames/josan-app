@@ -10,6 +10,7 @@
 // ============================================================
 import { useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { quartalVon } from "../ziele.js";
 import { useZiele } from "../hooks.js";
 import { istFehler } from "../repository.js";
@@ -47,6 +48,7 @@ function Vorbereitung({ g, ziele, schreiben }) {
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-p"}>{tt("Meine Punkte (Unterstützung, Wünsche, Weiterbildung)")}</label>
         <textarea id={basis + "-p"} className="tb-ziel-eingabe" rows={4} maxLength={2000} value={punkte} onChange={(e) => setPunkte(e.target.value)} />
+        <DiktatFuer feldId={basis + "-p"} feldLabel={tt("Meine Punkte")} />
       </div>
       <div className="tb-zg-aktionen">
         <button type="button" className="tb-knopf" onClick={async () => setM(meldungAus(await speichern()))}>{tt("Speichern")}</button>
@@ -81,6 +83,7 @@ function Antwort({ g, schreiben }) {
       <div className="tb-feld">
         <label className="tb-feld-label" htmlFor={basis + "-s"}>{tt("Stellungnahme (statt Bestätigung)")}</label>
         <textarea id={basis + "-s"} className="tb-ziel-eingabe" rows={3} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} />
+        <DiktatFuer feldId={basis + "-s"} feldLabel={tt("Stellungnahme")} />
       </div>
       <div className="tb-zg-aktionen">
         <button type="button" className="tb-knopf" disabled={!text.trim()} title={motiv} aria-describedby={motiv ? basis + "-grund" : undefined}

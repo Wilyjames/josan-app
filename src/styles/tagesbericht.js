@@ -937,6 +937,14 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   .tb-josan-aktion,.tb-josan-aktion>.tb-knopf{flex:1 1 auto}
 }
 
+/* — F4b (clé tagesbericht:diktat_online, décision de la GF du 27.11.2026), DANS la §24 : pendant l'écoute, le micro reste un
+   micro, ROUGE (halo fixe en box-shadow) et son pictogramme pulse (tb-auf, aller-retour : ni transform, ni filtre, ni keyframes neuves) ; une erreur se lit sur la ligne d'état. Mouvement
+   réduit : aucune pulsation. Sans la clé, ni la classe ni l'attribut n'existent : rien ne change. — */
+.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert{border-color:var(--st-gefahr);background:var(--st-gefahr);color:var(--flaeche);box-shadow:0 0 0 var(--sp-1) color-mix(in oklab,var(--st-gefahr) 30%,transparent)}
+.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert>span:first-child{display:inline-flex;animation:tb-auf .8s ease-in-out infinite alternate}
+.tb-modul[data-design] .tb-diktat-text[data-art="fehler"]{color:var(--st-gefahr);font-weight:600}
+@media(prefers-reduced-motion:reduce){.tb-modul[data-design] .tb-diktat .tb-werkzeug>.tb-diktat-knopf--hoert>span:first-child{animation:none}}
+
 /* — M8 design3 (clé tagesbericht:design), DANS la §24 (le banc de styles.test veut tb-josan* ici seulement) : n° 11,
    « Josan · Dein Tag » dans la colonne de contexte est une carte de NUIT (maquette Main), texte clair ≥ 4,5:1, boutons
    au trait clair ; l'or seulement sur l'action principale. — */
@@ -3060,7 +3068,7 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
    lettre à lettre). Le Wochenvorrat ne force plus une rangée unique : une grille à cases de largeur lisible (≥ 9rem, 2 colonnes au téléphone), qui passe
    à la ligne ; les filets verticaux de séparation laissent place à un filet fin sous chaque case. Ungedeckte Funktionen (2 cases)
    garde sa rangée. Clé design seule. ====== */
-.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe{--tbv-fall:9rem;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tbv-fall)),1fr));column-gap:var(--tbd-s4);row-gap:0}
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--tbd-s6) * 4.5)),1fr));column-gap:var(--tbd-s4);row-gap:0}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel{min-width:0;padding-block:var(--tbd-s3);border-bottom:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel+.tb-kachel::before{display:none}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-label{hyphens:manual;overflow-wrap:normal;word-break:normal}
