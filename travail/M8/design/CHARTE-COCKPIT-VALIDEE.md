@@ -49,3 +49,20 @@ TOUS les écrans du module Tagesbericht suivent ces règles, Mein et Team, saisi
 - Règles de banc : aucun hex, `--tbd-or*` et jamais « gold », pas de `position:sticky` (sauf `.tb-schnell-leiste`). Clé `tagesbericht:design` AUS = l'octet d'hier.
 
 droits : document de règles ; aucune donnée personnelle
+
+## RÉVISION 2 (27.11, ~01:35Z) : retour de la propriétaire sur la prod
+Verbatim : « il y a trop d'espace, ce n'est plus harmonieux… c'est aussi trop fade, il faut des couleurs… le Tagesbericht du jour doit être rapidement disponible ; le Mitarbeiter ne doit pas souffrir pour écrire son Tagesbericht du jour ; la GF ne doit pas souffrir pour lire le Bericht du jour. Arrange les espaces, rends plus premium, ajoute des couleurs. »
+
+Elle REMPLACE les valeurs ci-dessus :
+- Rythme : 40 px entre les sections (et non plus 64) ; 16 px entre un titre de section et sa carte ; 16 à 20 px entre les cartes. Téléphone : 24 / 12 / 12.
+- Cartes : padding de 20 à 24 ; hauteur au contenu, sans vide en bas ; KPI compacts (chiffre en 36, et non 42).
+- Aucun élément orphelin flottant : « Nur lesen » se pose sur la ligne de la barre de période ; un état vide (Offene Punkte vide) tient en une ligne fine sur toute la largeur, et non dans une pastille isolée suivie d'un grand vide.
+- Cartes répétées (Schnellzugriff) : structure interne en grille fixe, pour que les barres, les % et « Zuletzt erfasst » tombent sur les MÊMES lignes d'une carte à l'autre, même quand un nom passe sur deux lignes (nom sur une ligne avec ellipsis + title, ou zone nom de hauteur fixe).
+- COULEURS, avec goût, par les jetons de la maison seulement (--st-*, --tbd-ok, warn, gefahr, info et leurs -fl, palette Atelier ; aucun hex) :
+  - chaque KPI porte une petite pastille d'icône teintée (Quote = ok/vert, Offene Tage = warn/ambre, Stunden = info/bleu, Ø = nacht/ardoise) et un fin liseré supérieur de la même teinte ;
+  - la jauge de quota est colorée selon le niveau (≥ 90 vert, 70 à 89 ambre, < 70 rouge doux) ;
+  - les avatars sont teintés par personne (palette douce stable, dérivée de l'id, jamais de la performance) ;
+  - les pastilles de statut sont en couleurs douces (fond -fl, texte foncé) ;
+  - titres de section : une icône teintée à gauche ;
+  - l'or reste l'action principale et l'actif.
+- Le « Bericht du jour » passe en premier : voir le lot m3/tb-heute.
