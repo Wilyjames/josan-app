@@ -1479,6 +1479,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] button.tb-jahr-zelle>span:nth-of-type(1){font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em}
 .tb-modul[data-design] button.tb-jahr-zelle>span:last-child{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body)}
 .tb-modul[data-design] button.tb-jahr-zelle.tb-heat-0{background:color-mix(in oklab,var(--tbd-line-weich) 50%,var(--tbd-bg));color:var(--tbd-muted);box-shadow:none}
+.tb-modul[data-design] .tb-jahr>.tb-legende{display:none}   /* charte : plus de chaleur or, donc plus de légende de chaleur (la quote est écrite dans chaque carte) */
 .tb-modul[data-design] button.tb-jahr-zelle[aria-current]{box-shadow:inset 0 2px 0 var(--tbd-or),var(--tbd-schatten)}
 @media(max-width:640px){
   /* 2e passe : au téléphone la barre reste la grille de la maison (‹ titre › Heute, banc-390) ; le titre reprend SA case
@@ -1624,7 +1625,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
   /* 2e passe (audit n° 4) : la KW prend la même charpente — la semaine et le Wochenvorrat à gauche ; à droite « Noch
      offen », « So wirkt der Vorrat » (case woche) puis Meine Ziele (case unten) ; data-kw posé par le JSX selon la vue. Dès 1280 px seulement : plus étroit, les sept tuiles n'ont plus
      la place de leur date et de leur statut — la colonne passe alors sous la semaine. */
-  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit woche" "arbeit unten" "arbeit oben" "arbeit fuss" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
+  .tb-modul[data-design] .tb-zwei[data-kw="ja"]{display:grid;row-gap:var(--tbd-karten);align-items:start;grid-template-areas:"arbeit woche" "arbeit unten" "arbeit fuss" "arbeit oben" "arbeit .";grid-template-rows:auto auto auto auto 1fr}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-arbeit{grid-area:arbeit}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-oben{grid-area:oben}
   .tb-modul[data-design] .tb-zwei[data-kw="ja"]>.tb-zwei-woche{grid-area:woche}
