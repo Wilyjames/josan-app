@@ -45,4 +45,8 @@ disponible, API absente, clé éteinte, erreur réseau, insertion au curseur. Co
 
 ## Captures
 
-Non faites dans le délai (10:00Z) : à faire à 1440 et 390 avec un mock de SpeechRecognition injecté par addInitScript.
+`docs/tagesbericht/captures-diktat/` (démo de la maison, clés de la prod + `diktat_online`, SpeechRecognition MOCKÉ par
+addInitScript — aucun son, aucun réseau ; script `cap.mjs`, vite 5327 arrêté) : `diktat-mikro-{1440,390}` (le micro,
+89 × 44 au PC avec le mot, 44 × 44 au téléphone), `diktat-zustimmung-{1440,390}` (le dialogue d'accord en ligne),
+`diktat-hoert-{1440,390}` (micro rouge pendant l'écoute, aperçu provisoire, « Ich höre zu … (Erkennung über den Browser) »).
+Champ capturé : la Übergabe-Notiz (le premier micro de « Mein Tagesbericht » en démo) ; 4 micros sur l'écran de démo.
