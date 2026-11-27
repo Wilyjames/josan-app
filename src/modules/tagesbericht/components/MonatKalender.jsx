@@ -23,6 +23,10 @@ import { tagZustand, wochenZahlen, wocheAnsicht } from "../kalenderZustand.js";
 //  saisi se dit « + 1 am Wochenende ». Clé AUS : wochenZahlen d'hier, mêmes octets.
 import { tagesberichtDesignAn } from "../schalter.js";
 const designAnSicher = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
+// M3 · légende (hotfix de la propriétaire, 27.11.2026 ; clé design seule) : le marqueur unique de l'état du jour à la place
+//  de ● / ○ / ▶ (Heute garde son filet), le libellé au survol (title), la même légende partout. Clé AUS : mêmes octets.
+import { markeVon } from "../legende.js";
+import { TagMarke, MarkenLegende } from "./TagMarke.jsx";
 
 const ZUSTAND_TEXT = {
   erfasst: "erfasst", offen: "offen", heute: "", we: "Wochenende", feiertag: "Feiertag",
@@ -83,10 +87,17 @@ export function TagKnopf({ variante = "monat", bericht, info, heute, aktiv, onOe
   const z = tagZustand(bericht, variante === "kw" ? { ...info, imMonat: true } : info, heute);
   const [, m, t] = info.datum.split("-").map(Number);
   const wt = (new Date(Date.UTC(Number(info.datum.slice(0, 4)), m - 1, t)).getUTCDay() + 6) % 7;
+  const design = designAnSicher();
+  const art = design && !(z.klasse === "leer" && !z.erfasst)
+    ? markeVon({ status: z.tag?.status || "", erfasst: z.erfasst, offen: z.offen, feiertag: z.klasse === "feiertag" || !!info.feiertag })
+    : null;
+  const marke = design ? <span aria-hidden="true" data-marken="ja"><TagMarke art={art} /></span> : <span aria-hidden="true">{marken(z, info.datum, heute)}</span>;
   return (
     <button type="button" className={tagKlassen(variante === "kw" ? "tb-kw-tag" : "tb-monat-tag", z, info.datum, heute)}
       data-datum={info.datum} tabIndex={aktiv ? 0 : -1}
       aria-label={tagAriaLabel(info.datum, z, heute)}
+      title={design ? tagAriaLabel(info.datum, z, heute) : undefined}
+      data-marke={art || undefined}
       aria-current={info.datum === heute ? "date" : undefined}
       onClick={() => onOeffnen?.(info.datum)}
       onFocus={() => onFokus?.(info.datum)}
@@ -94,12 +105,12 @@ export function TagKnopf({ variante = "monat", bericht, info, heute, aktiv, onOe
       {variante === "kw" ? <>
         <strong aria-hidden="true" title={tt(DAYS[wt])}>{tt(DAYS_S[wt])}</strong>
         <span aria-hidden="true">{`${String(t).padStart(2, "0")}.${String(m).padStart(2, "0")}.`}</span>
-        <span aria-hidden="true">{marken(z, info.datum, heute)}</span>
+        {marke}
         {z.tag?.status ? <span aria-hidden="true">{tt(statusLabel(z.tag.status))}</span> : null}
         {z.stunden != null ? <span className="tb-kw-stunden" aria-hidden="true">{stundenText(z.stunden)}</span> : null}
       </> : <>
         <span>{t}</span>
-        <span aria-hidden="true">{marken(z, info.datum, heute)}</span>
+        {marke}
         {z.stunden != null ? <small aria-hidden="true">{stundenText(z.stunden)}</small> : null}
       </>}
     </button>
@@ -199,7 +210,7 @@ export default function MonatKalender({ bericht, jahr: jahrProp, monat: monatPro
           ))}
         </tbody>
       </table>
-      <ul className="tb-legende" aria-label={tt("Legende")}>
+      {designAnSicher() ? <MarkenLegende /> : <ul className="tb-legende" aria-label={tt("Legende")}>
         <li><span className="tb-legende-punkt tb-monat-tag--erfasst" aria-hidden="true">●</span> {tt("erfasst")}</li>
         <li><span className="tb-legende-punkt tb-monat-tag--offen" aria-hidden="true">○</span> {tt("offen")}</li>
         <li><span className="tb-legende-punkt tb-monat-tag--heute" aria-hidden="true">▶</span> {tt("heute")}</li>
@@ -208,7 +219,7 @@ export default function MonatKalender({ bericht, jahr: jahrProp, monat: monatPro
         <li><span className="tb-legende-punkt tb-monat-tag--urlaub" aria-hidden="true" /> {tt("Urlaub")}</li>
         <li><span className="tb-legende-punkt tb-monat-tag--krank" aria-hidden="true" /> {tt("Krank")}</li>
         <li><span className="tb-legende-punkt tb-monat-tag--frei" aria-hidden="true" /> {tt("Frei")}</li>
-      </ul>
+      </ul>}
     </div>
   );
 }

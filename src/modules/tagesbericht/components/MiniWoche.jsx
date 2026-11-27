@@ -21,6 +21,10 @@ import { DAYS_S } from "../../../lib/dates.js";
 import { statusLabel } from "../konstanten.js";
 import { kwLabel, stundenText } from "../logic.js";
 import { wocheAnsicht } from "../kalenderZustand.js";
+// M3 · légende (27.11.2026 ; ce composant ne vit que sous la clé design) : le marqueur unique de l'état (✓, !, U, K, S, F, FT)
+//  devant le mot ; « kommt noch » et un week-end libre gardent leur signe discret.
+import { markeVon } from "../legende.js";
+import { TagMarke } from "./TagMarke.jsx";
 
 const ZUSTAND = Object.freeze({
   erfasst: { text: "erfasst", marke: "●" },
@@ -69,7 +73,12 @@ export default function MiniWoche({ bericht, datum, heute, onTagOeffnen, onKwOef
                   </span>
                   {t.status ? <span className={"tb-miniwoche-status tb-status-" + t.status} data-status={t.status}>{tt(statusLabel(t.status))}</span> : null}
                 </span>
-                <span className="tb-miniwoche-zustand"><span aria-hidden="true">{ZUSTAND[t.zustand].marke}</span>{` ${tt(ZUSTAND[t.zustand].text)}`}</span>
+                {(() => {
+                  const art = markeVon({ status: t.status, erfasst: t.zustand === "erfasst", offen: t.zustand === "offen", feiertag: t.feiertag });
+                  return art
+                    ? <span className="tb-miniwoche-zustand" data-marken="ja"><TagMarke art={art} />{tt(ZUSTAND[t.zustand].text)}</span>
+                    : <span className="tb-miniwoche-zustand"><span aria-hidden="true">{ZUSTAND[t.zustand].marke}</span>{` ${tt(ZUSTAND[t.zustand].text)}`}</span>;
+                })()}
                 <span className="tb-miniwoche-stunden">{t.stunden != null ? stundenText(t.stunden) : ""}</span>
               </button>
             </li>

@@ -236,14 +236,17 @@ describe("design3c · Kalender (clé design AN)", () => {
     // le week-end vient APRÈS « erfasst » (même poids) : il garde son fond muted
     expect(css.indexOf(".tb-tk .tb-tk-zelle.tb-monat-tag--we{")).toBeGreaterThan(css.indexOf(".tb-tk .tb-tk-zelle.tb-monat-tag--erfasst{"));
   });
-  it("la grille : noms à part, rangées nommées, aucune infobulle, aujourd'hui marqué ; la carte du téléphone", () => {
+  // M3 · légende (27.11.2026, demande de la propriétaire) : le libellé de l'état se lit AU SURVOL — chaque case porte un
+  //  title, le même texte que son aria-label (avant : « aucune infobulle ») ; la case porte son marqueur (data-marke).
+  it("la grille : noms à part, rangées nommées, infobulle = aria-label (légende 27.11), aujourd'hui marqué ; la carte du téléphone", () => {
     karte(AN);
     const h = renderToStaticMarkup(<TeamKalender team={TK} von="2026-11-01" bis="2026-11-30" heute="2026-11-25" namen={NAMEN} />);
     expect(h).toMatch(/class="tb-tk-namen" aria-hidden="true">[\s\S]*data-profil-name="p-ida"[\s\S]*Ida Imker/);
     expect(h).toMatch(/data-profil="p-ida"><span class="tb-tk-sr" role="rowheader">Ida Imker<\/span>/);
-    expect(h).not.toMatch(/ title="/);
+    for (const [, t, a] of h.matchAll(/<button[^>]* aria-label="([^"]*)" title="([^"]*)"/g)) expect(a).toBe(t);
+    expect(h).toMatch(/ title="Ida Imker · 03\.11\.2026 · Urlaub"/);
     expect(h).toMatch(/tb-tk-tag tb-monat-tag--heute" role="columnheader" data-datum="2026-11-25"/);
-    expect(h).toMatch(/data-datum="2026-11-03" aria-label="Ida Imker · 03\.11\.2026 · Urlaub"/);
+    expect(h).toMatch(/data-datum="2026-11-03" data-marke="urlaub" aria-label="Ida Imker · 03\.11\.2026 · Urlaub"/);
     const liste = h.slice(h.indexOf('class="tb-tk-liste"'));
     expect(liste).toMatch(/data-profil-liste="p-ida"/);
     expect((liste.match(/class="tb-tk-mini-leer"/g) || []).length).toBe(6);   // le 01.11.2026 est un dimanche

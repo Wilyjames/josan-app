@@ -3060,9 +3060,61 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
    lettre à lettre). Le Wochenvorrat ne force plus une rangée unique : une grille à cases de largeur lisible (≥ 9rem, 2 colonnes au téléphone), qui passe
    à la ligne ; les filets verticaux de séparation laissent place à un filet fin sous chaque case. Ungedeckte Funktionen (2 cases)
    garde sa rangée. Clé design seule. ====== */
-.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));column-gap:var(--tbd-s4);row-gap:0}
+.tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe{--tbv-fall:9rem;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tbv-fall)),1fr));column-gap:var(--tbd-s4);row-gap:0}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel{min-width:0;padding-block:var(--tbd-s3);border-bottom:1px solid var(--tbd-line-weich)}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-reihe>.tb-kachel+.tb-kachel::before{display:none}
 .tb-modul[data-design]>[role=tabpanel][data-panel=cockpit]>.tb-funktion[data-anker="tagesbericht.signale.kachel"] .tb-kachel-label{hyphens:manual;overflow-wrap:normal;word-break:normal}
 /* ====== fin M3 · hotfix Wochenvorrat ====== */
+/* ====== M3 · légende (hotfix de la propriétaire, 27.11.2026 : « les légendes ne sont pas facilement différenciables »).
+   Un marqueur UNIQUE par état, forme + couleur + signe, lisible même en noir et blanc (TagMarke.jsx, legende.js) :
+   ✓ rond plein vert (erfasst) · ! anneau ambre vide (offen) · carrés arrondis pleins U turquoise (Urlaub), K rouge (Krank),
+   S violet (Schulung), F ardoise (Frei), FT brun-or (Feiertag). Le signe est à la couleur de la carte (--tbd-card) sur
+   l'aplat saturé : ≥ 4,5:1 en clair comme en sombre (mesuré, banc legende-marken). Le week-end : colonne teintée (voile gris
+   translucide : la feuille n'admet aucun dégradé, donc pas de hachures), sans marqueur ; Heute : le filet or d'avant. Les cases saisies perdent leur fond vert pâle (et les cases offen leur fond
+   ambre) : le marqueur suffit. La légende reprend les MÊMES marqueurs en 22 px. Clé design seule. ====== */
+.tb-modul[data-design]:where(.tb-modul){--tbm-ok:var(--tbd-ok);--tbm-warn:var(--tbd-warn);--tbm-urlaub:color-mix(in oklch,var(--tbd-info) 50%,var(--tbd-ok));--tbm-krank:var(--tbd-gefahr);--tbm-schulung:color-mix(in oklch,var(--tbd-info) 62%,var(--tbd-gefahr));--tbm-frei:color-mix(in oklab,var(--st-neutral) 70%,var(--tinte));--tbm-feiertag:var(--tbd-or-tief);--tbm-we:color-mix(in oklab,var(--tbd-muted) 15%,transparent);--tbm-g:20px;--tbm-gross:22px;--tbm-mini:16px;--tbm-r:5px;--tbm-r-mini:4px;--tbm-strich:1.5px}
+[data-theme=dark] .tb-modul[data-design]:where(.tb-modul){--tbm-frei:var(--st-neutral)}
+.tb-modul[data-design] span.tb-marke{--tbm-c:var(--tbd-muted);display:inline-grid;place-items:center;flex:0 0 auto;width:var(--tbm-g);height:var(--tbm-g);min-width:var(--tbm-g);margin:0;padding:0;box-sizing:border-box;border:2px solid var(--tbm-c);border-radius:var(--tbm-r);background:var(--tbm-c);color:var(--tbd-card);font-family:var(--jf);font-size:var(--fs-xs);font-style:normal;font-weight:800;line-height:1;letter-spacing:0;text-align:center;text-transform:none;white-space:nowrap;font-variant-numeric:normal;box-shadow:none}
+.tb-modul[data-design] span.tb-marke--erfasst{--tbm-c:var(--tbm-ok);border-radius:50%}
+.tb-modul[data-design] span.tb-marke--offen{--tbm-c:var(--tbm-warn);border-radius:50%;background:var(--tbd-card);color:var(--tbm-warn)}
+.tb-modul[data-design] span.tb-marke--urlaub{--tbm-c:var(--tbm-urlaub)}
+.tb-modul[data-design] span.tb-marke--krank{--tbm-c:var(--tbm-krank)}
+.tb-modul[data-design] span.tb-marke--schulung{--tbm-c:var(--tbm-schulung)}
+.tb-modul[data-design] span.tb-marke--frei{--tbm-c:var(--tbm-frei)}
+.tb-modul[data-design] span.tb-marke--feiertag{--tbm-c:var(--tbm-feiertag);font-size:var(--fs-xxs);letter-spacing:-.04em}
+.tb-modul[data-design] span.tb-marke--gross{width:var(--tbm-gross);height:var(--tbm-gross);min-width:var(--tbm-gross);font-size:var(--fs-sm)}
+.tb-modul[data-design] span.tb-marke--gross.tb-marke--feiertag{font-size:var(--fs-xxs)}
+/* la même teinte pour la pastille du statut Urlaub (hier : le vert de « erfasst ») */
+.tb-modul[data-design] :is(.tb-status-urlaub,.tb-monat-tag--urlaub){--tb-st:var(--tbm-urlaub)}
+/* la légende : mêmes marqueurs, en grand, le libellé à côté */
+.tb-modul[data-design] .tb-legende.tb-marken-legende{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2) var(--tbd-s5);margin:0;padding:0;list-style:none;font-family:var(--jf);font-size:var(--fs-sm);color:var(--tbd-body)}
+.tb-modul[data-design] .tb-legende.tb-marken-legende>li{display:inline-flex;align-items:center;gap:var(--tbd-s2);min-width:0;font-weight:600;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-marken-legende .tb-marke-flaeche{display:inline-block;flex:0 0 auto;width:var(--tbm-gross);height:var(--tbm-gross);box-sizing:border-box;border:1px solid var(--tbd-line);border-radius:var(--tbm-r);background:var(--tbd-card)}
+.tb-modul[data-design] .tb-marken-legende .tb-marke-flaeche--we{background-color:var(--tbm-we)}
+.tb-modul[data-design] .tb-marken-legende .tb-marke-flaeche--heute{border:0;border-radius:0;background:transparent;box-shadow:inset 0 3px 0 var(--tbd-or)}
+.tb-modul[data-design] .tb-tk .tb-tk-legende.tb-marken-legende{padding:var(--tbd-s4) 0 0}
+/* Kalender Team : la case ne porte plus que le marqueur (ni point ::after, ni fond vert pâle, ni aplat de statut) */
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-zelle::after,.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag::after{content:none}
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-zelle.tb-monat-tag--erfasst{background:transparent}
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag{flex-direction:row;gap:2px;background:transparent;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag>span.tb-marke{width:var(--tbm-mini);height:var(--tbm-mini);min-width:var(--tbm-mini);border-width:var(--tbm-strich);border-radius:var(--tbm-r-mini);font-size:var(--fs-3xs)}
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag>span.tb-marke:is(.tb-marke--erfasst,.tb-marke--offen){border-radius:50%}
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag>span.tb-marke--feiertag{font-size:var(--fs-3xs);letter-spacing:-.06em}
+@media(max-width:400px){.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag{flex-direction:column;gap:1px}}
+/* le week-end : la colonne teintée d'un voile gris translucide (en-tête et cases), sans marqueur ; aucun dégradé (styles.test) */
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-monat-tag--we,.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag.tb-monat-tag--we,.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--we,.tb-modul[data-design] :is(.tb-zwei,.tb-lz,.tb-lz-bericht) button.tb-monat-tag.tb-monat-tag--we,.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--we,.tb-modul[data-design] button.tb-miniwoche-tag[data-wochenende]{background-color:var(--tbm-we)}
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag.tb-monat-tag--we{color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-tk .tb-teamkal-zelle.tb-tk-minitag.tb-monat-tag--heute{box-shadow:inset 0 3px 0 var(--tbd-or)}
+/* Mein / Lesen › Monat : le marqueur sous le numéro du jour, sans fond vert ni ambre */
+.tb-modul[data-design] :is(.tb-zwei,.tb-lz,.tb-lz-bericht) button.tb-monat-tag:is(.tb-monat-tag--erfasst,.tb-monat-tag--offen),.tb-modul[data-design] button.tb-monat-tag:is(.tb-monat-tag--erfasst,.tb-monat-tag--offen){background:transparent;box-shadow:none}
+.tb-modul[data-design] :is(.tb-zwei,.tb-lz,.tb-lz-bericht) button.tb-monat-tag.tb-monat-tag--heute,.tb-modul[data-design] button.tb-monat-tag.tb-monat-tag--heute{box-shadow:inset 0 3px 0 var(--tbd-or)}
+.tb-modul[data-design] button.tb-monat-tag>span[data-marken]{display:flex;align-items:center;justify-content:center;min-height:var(--tbm-g);line-height:1}
+/* Mein / Lesen › KW : le marqueur en haut à droite de la carte, sans filet vert ni fond ambre */
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--erfasst:not(.tb-monat-tag--heute){box-shadow:var(--tbd-schatten)}
+.tb-modul[data-design] button.tb-kw-tag.tb-monat-tag--offen:not(.tb-monat-tag--heute){border:1px solid var(--tbd-line-weich);background:var(--tbd-card)}
+.tb-modul[data-design] button.tb-kw-tag>span[data-marken]{display:flex;align-items:center;justify-content:flex-end;line-height:1}
+/* « Diese Woche » : le marqueur devant le mot de l'état, sans pastille de fond */
+.tb-modul[data-design] :is([data-zustand=erfasst],[data-zustand=offen])>.tb-miniwoche-zustand{padding:0;background:transparent}
+.tb-modul[data-design] .tb-miniwoche-zustand[data-marken]{display:inline-flex;align-items:center;gap:var(--tbd-s2)}
+/* ====== fin M3 · légende ====== */
 `;

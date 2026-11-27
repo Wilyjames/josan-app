@@ -85,6 +85,10 @@ const FAELLE = {
 // montre le vrai statut de chaque jour (pastille tb-status-*) et une somme qui compte la liste (wocheAnsicht) ;
 // la colonne KW du Monat compte la semaine montrée (un jour posé Feiertag sort des Arbeitstage) ; clé AUS,
 // aucune autre carte ne bouge (la ligne « kein Arbeitstag » prend la case du hinweis : mêmes useId).
+// M3 légende (hotfix de la propriétaire, 27.11.2026, clé design) : sous les deux cartes « saisie an… », « mein tag / gestern /
+// band » (« Diese Woche » : le marqueur unique de l'état), « mein kw » (marqueurs + légende de la KW), « mein monat » (marqueurs,
+// title, légende à marqueurs) et « team kalender » (marqueur, title et légende à marqueurs) re-mesurés
+// (KOMPAKT_EMPREINTE_AUFNEHMEN) ; aucune autre carte ne bouge, clé AUS au bit près.
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -174,14 +178,14 @@ const EMPREINTE = {
   //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
   //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an": {
-    "mein tag": "c380340c0eb1880a3c2e1947e751257cff9a41ee8475759b130e97b8461f15b1",
-    "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
-    "mein monat": "73bdb0d7dcbc9b938889ff023ae84e400ad59c2a1a4a5bdaef8785809efe056a",
-    "mein gestern": "c00b8805c0ac2991b086e79c12e09147dfe2a854fe6ee941475751dcd7ee2761",
+    "mein tag": "100c26c0c918348e4857ceecde0a686a0c8cf94fd38b0ab861da71fe39622c8b",
+    "mein kw": "55c2d1d5d6c2e93630b2d70c248f48b2ceaa6edf94c105b1397e57ccc2141eec",
+    "mein monat": "405350e7b00c497d81d300442004a09c074d1c63c5cedd672accedff775d245f",
+    "mein gestern": "52eeb5cb743486afbc2866371ae42f586742a01fad0e961336d86b8f7568129a",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "57bc426089a4155864e3a42f5fe96276ce6e2ca6d4c8b824bf750dd2fc22ccfe",
+    "mein band": "a8c30fddd169d427caf6a791dcae5caec8bb0ce35c9b024bac549055c1b8aaef",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
-    "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
+    "team kalender": "2c3d184c0ef4b0eef0752b1effb410e62e879fca82c03e94b36a7c2cb31c164d",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
     "editor gestern": "d9b4242465c4012688b3b91afe02b8030c026ff5be60128690d8d5c45e58e6a1",
@@ -200,14 +204,14 @@ const EMPREINTE = {
   //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
   //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an, kompakt aus": {
-    "mein tag": "c380340c0eb1880a3c2e1947e751257cff9a41ee8475759b130e97b8461f15b1",
-    "mein kw": "bdac84ab6e8920843c275660dcf990ffe2aa416ea5c7a819a3fd44b24508704c",
-    "mein monat": "73bdb0d7dcbc9b938889ff023ae84e400ad59c2a1a4a5bdaef8785809efe056a",
-    "mein gestern": "c00b8805c0ac2991b086e79c12e09147dfe2a854fe6ee941475751dcd7ee2761",
+    "mein tag": "100c26c0c918348e4857ceecde0a686a0c8cf94fd38b0ab861da71fe39622c8b",
+    "mein kw": "55c2d1d5d6c2e93630b2d70c248f48b2ceaa6edf94c105b1397e57ccc2141eec",
+    "mein monat": "405350e7b00c497d81d300442004a09c074d1c63c5cedd672accedff775d245f",
+    "mein gestern": "52eeb5cb743486afbc2866371ae42f586742a01fad0e961336d86b8f7568129a",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "57bc426089a4155864e3a42f5fe96276ce6e2ca6d4c8b824bf750dd2fc22ccfe",
+    "mein band": "a8c30fddd169d427caf6a791dcae5caec8bb0ce35c9b024bac549055c1b8aaef",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
-    "team kalender": "15d242046ba1d34c067021f090215604a8feaf8c6410550298f019f1ff67d7b7",
+    "team kalender": "2c3d184c0ef4b0eef0752b1effb410e62e879fca82c03e94b36a7c2cb31c164d",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
     "editor gestern": "d9b4242465c4012688b3b91afe02b8030c026ff5be60128690d8d5c45e58e6a1",

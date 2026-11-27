@@ -28,7 +28,7 @@ const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesber
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
   "20261125100000_tagesbericht_datenschutz.sql", "20261125110000_tagesbericht_aufbewahrung.sql",
   "20261125120000_tagesbericht_kein_40001.sql"];
-const TB = migrationsListe().filter((f) => /^2026112[456]\d{6}_tagesbericht_/.test(f));   // intégration M9 : les migrations du 26.11 (100000, 120000, 200000, 210000) exigent celles des 24–25.11, hors du monde comme elles
+const TB = migrationsListe().filter((f) => /^2026112[4567]\d{6}_tagesbericht_/.test(f));   // M3 légende : 20261127100000 (schulung erfasst) exige Kompakt, hors du monde aussi ; intégration M9 : les migrations du 26.11 (100000, 120000, 200000, 210000) exigent celles des 24–25.11, hors du monde comme elles
 const FUNK = ["tagesbericht_vorrat_ruhe()", "tagesbericht_vorrat_ruhe_an()", "tagesbericht_vorrat_ruhe_familien()"];
 
 const uid = (i) => `00000000-0000-4000-8000-0000112611${String(i).padStart(2, "0")}`;

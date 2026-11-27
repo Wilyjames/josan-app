@@ -18,7 +18,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso, MONATE } from "../../../lib/dates.js";
-import { STATUS_OHNE_BERICHT, STATUS } from "../konstanten.js";
+import { STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT, STATUS } from "../konstanten.js";
 import { teamKennzahlen, sollTage, stundenText } from "../logic.js";
 import { useTeam } from "../hooks.js";
 import { tagesberichtDesignAn } from "../schalter.js";
@@ -107,11 +107,14 @@ export function gesamtVon(erg, einzel) {
   return s;
 }
 
-/** La règle « saisi » (§3) lue sur la forme Team : un texte (compté) ou un statut sans rapport. */
+/** La règle « saisi » (§3) lue sur la forme Team : un texte (compté) ou un statut saisi sans texte.
+ *  M3 légende (27.11.2026, coordinatrice) : la MÊME liste que logic.tagErfasst et le serveur (20261127100000) —
+ *  STATUS_ERFASST_OHNE_TEXT : Urlaub, Krank, Frei ET Schulung (Feiertag n'y est pas, ni côté client ni côté serveur).
+ *  Cockpit et carte « Heute » (« Abgegeben ») la lisent. */
 export function teamTagErfasst(t) {
   if (!t) return false;
   const n = (Number(t.n_erledigt) || 0) + (Number(t.n_geplant) || 0) + (Number(t.n_ziel) || 0);
-  return n > 0 || STATUS_OHNE_BERICHT.includes(t.status);
+  return n > 0 || STATUS_ERFASST_OHNE_TEXT.includes(t.status);
 }
 
 const datumText = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : "—"; };

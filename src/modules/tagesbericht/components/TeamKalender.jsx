@@ -21,6 +21,9 @@ import { STATUS, STATUS_KEYS, REGISTERFARBEN, statusLabel } from "../konstanten.
 import { tagErfasst, sollTage, monatsGitter } from "../logic.js";
 import { tagesberichtDesignAn } from "../schalter.js";
 import { farbeFuer } from "../farben.js";
+// M3 · légende (hotfix de la propriétaire, 27.11.2026 ; clé design seule) : un marqueur unique par état, la même légende
+import { MARKE_STATUS, markeVon } from "../legende.js";
+import { TagMarke, MarkenLegende } from "./TagMarke.jsx";
 
 const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 const FARBEN = new Set(REGISTERFARBEN.map((f) => f.key));
@@ -179,11 +182,24 @@ export default function TeamKalender({ team = null, von, bis, heute, namen = {},
 }
 
 // ---- M8 design3c (clé tagesbericht:design ; AUS : le calendrier d'hier, au même octet) ------------------------------
-/** Les seuls statuts qui ont leur pastille (absences, Feiertag ; « Feiertag » est déjà un état de la légende) : un jour
- *  de travail saisi (Büro, Einsatz, …) n'est qu'un point « erfasst » — aucun aplat de couleur par statut de travail. */
-const ABWESEND = ["urlaub", "krank", "frei"];
-/** L'étiquette d'une case (lecteur d'écran) : nom · date · état. Aucune infobulle native. */
-const zellLabel = (name, z) => [name, datumText(z.datum), z.tag && z.tag.status ? tt(statusLabel(z.tag.status)) : z.erfasst ? tt("Erfasst") : z.offen ? tt("Offen") : ""].filter(Boolean).join(" · ");
+/** M3 · légende (27.11) : les statuts qui ont leur propre marqueur (legende.js : Urlaub, Krank, Schulung, Frei, Feiertag) ;
+ *  un jour de travail saisi (Büro, Einsatz, …) n'est qu'un ✓ « erfasst » — aucun aplat de couleur par statut de travail. */
+/** M3 · légende : le marqueur d'une case (legende.js) — Urlaub, Krank, Schulung, Frei, Feiertag ont le leur ; sinon ✓ / !. */
+const zellMarke = (z) => markeVon({ status: (z.tag && z.tag.status) || "", erfasst: z.erfasst, offen: z.offen, feiertag: z.feiertag });
+/** M3 · légende : le libellé au survol (title) et au lecteur d'écran dit aussi l'état du Bericht d'un jour de travail
+ *  (« Büro · erfasst »), un férié et le week-end. */
+function zellText(name, z) {
+  const status = z.tag && z.tag.status ? z.tag.status : "";
+  const teile = [name, datumText(z.datum)];
+  if (status) teile.push(tt(statusLabel(status)));
+  if (!MARKE_STATUS.includes(status)) {
+    if (z.erfasst) teile.push(tt(status ? "erfasst" : "Erfasst"));
+    else if (z.offen) teile.push(tt(status ? "offen" : "Offen"));
+  }
+  if (!status && z.feiertag) teile.push(tt("Feiertag"));
+  if (z.wochenende && !status && !z.erfasst) teile.push(tt("Wochenende"));
+  return teile.filter(Boolean).join(" · ");
+}
 
 /**
  * Bureau : la grille personnes × jours, aérée (cases de 42 px), aujourd'hui en colonne à peine teintée, week-ends en
@@ -229,7 +245,9 @@ function KalenderDesign({ zeilen, tage, laden, onTagOeffnen, onMonatWaehlen }) {
                   <span className="tb-tk-sr" role="rowheader">{name}</span>
                   {zellen.map((z) => (
                     <button key={z.datum} type="button" className={zellKlassen(z) + " tb-tk-zelle"} data-datum={z.datum}
-                      aria-label={zellLabel(name, z)} onClick={() => onTagOeffnen(p.profil_id, z.datum)}>
+                      data-marke={zellMarke(z) || undefined} aria-label={zellText(name, z)} title={zellText(name, z)}
+                      onClick={() => onTagOeffnen(p.profil_id, z.datum)}>
+                      <TagMarke art={zellMarke(z)} />
                       {z.tag && z.tag.nachgetragen ? <span className="tb-nachgetragen" aria-hidden="true">·</span> : null}
                     </button>
                   ))}
@@ -253,8 +271,10 @@ function KalenderDesign({ zeilen, tage, laden, onTagOeffnen, onMonatWaehlen }) {
                     {Array.from({ length: versatz }, (_, i) => <span key={"v" + i} className="tb-tk-mini-leer" aria-hidden="true" />)}
                     {zellen.map((z) => (
                       <button key={z.datum} type="button" className={zellKlassen(z) + " tb-tk-minitag"} data-datum={z.datum}
-                        aria-label={zellLabel(name, z)} onClick={() => onTagOeffnen(p.profil_id, z.datum)}>
+                        data-marke={zellMarke(z) || undefined} aria-label={zellText(name, z)} title={zellText(name, z)}
+                        onClick={() => onTagOeffnen(p.profil_id, z.datum)}>
                         <span aria-hidden="true">{Number(z.datum.slice(8, 10))}</span>
+                        <TagMarke art={zellMarke(z)} />
                       </button>
                     ))}
                   </div>
@@ -262,14 +282,7 @@ function KalenderDesign({ zeilen, tage, laden, onTagOeffnen, onMonatWaehlen }) {
               );
             })}
           </ul>}
-          <ul className="tb-legende tb-tk-legende" aria-label={tt("Legende")}>
-            {LEGENDE_ZUSTAND.map(([k, l]) => (
-              <li key={k}><span className={`tb-legende-punkt ${k}`} aria-hidden="true" />{tt(l)}</li>
-            ))}
-            {STATUS.filter((s) => ABWESEND.includes(s.key)).map((s) => (
-              <li key={s.key}><span className={`tb-legende-punkt tb-status-${s.key}`} aria-hidden="true" />{tt(s.label)}</li>
-            ))}
-          </ul>
+          <MarkenLegende className="tb-tk-legende" />
         </>
       ) : null}
     </section>

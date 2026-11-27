@@ -10,6 +10,10 @@ import { tt } from "../../../i18n.js";
 import { kwLabel } from "../logic.js";
 import { wocheVon } from "../kalenderZustand.js";   // Design lot 8 : partagé avec MiniWoche
 import { KwFortschritt, TagKnopf } from "./MonatKalender.jsx";
+// M3 · légende (27.11.2026, clé design seule) : la KW a ses marqueurs, donc sa légende (la même partout)
+import { MarkenLegende } from "./TagMarke.jsx";
+import { tagesberichtDesignAn } from "../schalter.js";
+const designAnSicher = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 
 /**
  * @param {{ bericht:object|null, datum:string, heute:string, fokusDatum?:string,
@@ -54,6 +58,7 @@ export default function KwLeiste({ bericht, datum, heute, fokusDatum, onTagOeffn
             onFokus={(d) => { if (d !== aktiv) setFokus(d); }} />
         ))}
       </div>
+      {designAnSicher() ? <MarkenLegende /> : null}
     </section>
   );
 }
