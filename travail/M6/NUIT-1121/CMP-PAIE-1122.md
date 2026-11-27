@@ -364,3 +364,11 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 03:41:39Z → 03:42:29Z, bundle index-B3w8o99M.js. Carte INCHANGÉE (1212/efa327bf0988).
   - cmp 7d70→4ed4 et 1b24→4ed4 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
   - Retour : redeploy de 7d70fab38e. (M8)
+- 2026-11-27T04:59:50Z · production · TRAIN8 (revue complète de tous les écrans) : m3/tb-train8 @f4030ae5aa (base 4ed4232282).
+  - Contenu : CSS seulement, sous la clé design (+152). Au téléphone, le jour d'abord dans Mein Tag ; Cockpit Heute, Offene Punkte, Ungedeckt et Vorrat ; Vertretung ; Ziele ; Lesen ; Mein KW ; Stand ; Aufträge ; Stamm.
+  - Banc m9-kontext-browser n° 16 ② : l'ordre attendu passe au jour d'abord.
+  - Bancs : 2780 verts.
+  - Staging déployé à 04:55Z, cmp IDENTIQUE (14 l., 988ef557…). GO indépendant.
+  - Deploy 04:59:50Z → 05:00:37Z, bundle index-BMCNNqUm.js. Carte INCHANGÉE (1212/efa327bf0988).
+  - cmp 4ed4→f403 et 1b24→f403 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
+  - Retour : redeploy de 4ed4232282. (M8)
