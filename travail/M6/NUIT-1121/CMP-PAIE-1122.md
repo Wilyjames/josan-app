@@ -343,3 +343,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Deploy 02:06:49Z → 02:07:47Z, bundle index-B4npB3Aa.js. Carte INCHANGÉE (1212/efa327bf0988).
   - cmp 1b24→6a49 et 8e72→6a49 : IDENTIQUE (40 l., 847cba1b…). +5 : 0 notification, err24 0.
   - Retour : redeploy de 8e72f6ad8e. (M8)
+- 2026-11-27T02:47:22Z · production · RESP1 (propriétaire : « où sont les couleurs », vides de Lesen et du Cockpit) : m3/tb-responsive @06dbecab31 (base 6a492b45dd).
+  - Contenu : CSS seulement, sous la clé design. Révision 2 (rythme 40/16/20, KPI teintés, jauges selon le niveau) ; Lesen et Cockpit sans orphelins ; 3 bancs. 110 captures.
+  - Staging déployé à 02:35Z, cmp IDENTIQUE (14 l., 988ef557…). GO indépendant.
+  - Deploy 02:47:22Z → 02:48:17Z, bundle index-BmUD2g_v.js. Carte INCHANGÉE (1212/efa327bf0988).
+  - cmp 6a49→06db et 1b24→06db : IDENTIQUE (40 l., 847cba1b…).
+  - Retour : redeploy de 6a492b45dd. (M8)
