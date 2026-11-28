@@ -185,6 +185,10 @@ const SERVEUR_SQL = new Map([
   // (lus par lib/backup.js et diagnose/wiederherstellungRueckfrage.js).
   ["monate_geoeffnet",   ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],
   ["freigaben_entfernt", ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],   // C.rel-cets m1 : la ligne de team_fuer_dich_lesen (l.421), pas celle de team_anforderungen_lesen (l.400)
+  // 28.11.2026 · M3 audit KV : `ersetzt_datei_ids` est une COLONNE de kraftstoff_beleg_stellvertretend (text[] NOT NULL,
+  // posée par kraftstoff_beleg_stellvertretend_protokollieren), lue par select("*") (belegStellvertretend.js#protokollLesen)
+  // et repliée sur [] dans BelegStellvertretend.jsx (lignes injectées : banc, démo). La preuve est la DÉFINITION de colonne.
+  ["ersetzt_datei_ids", ["supabase/migrations/20261127140000_kraftstoff_beleg_stellvertretend.sql", 73, "spalte"]],
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);
@@ -192,6 +196,7 @@ function preuveServeur(champ) {
   const chemin = join(RACINE, p[0]);
   if (!existsSync(chemin)) return false;
   const ligne = readFileSync(chemin, "utf8").split("\n")[p[1] - 1] || "";
+  if (p[2] === "spalte") return new RegExp("^\\s*" + champ + "\\s+[a-z]").test(ligne);   // colonne d'une table : « nom type … »
   return new RegExp("'" + champ + "'\\s*,").test(ligne);
 }
 
