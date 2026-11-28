@@ -24,13 +24,44 @@ import { verdrahten, reaktion, draehteMitEntscheidung, KALENDER, QUELLE, STUFE }
 const text = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
-export const LAUF_VERSION = "netz-vorschlaege 2026-11-28.2";
+export const LAUF_VERSION = "netz-vorschlaege 2026-11-28.3";
 /**
  * Les groupes D2 (décision de M3, 28.11) : la fonction edge appelle tagesbericht_netz_ereignisse_<groupe>() pour
  * chacun ; une fonction absente (groupe pas encore posé) ou éteinte est ignorée. Ordre = ordre de M3.
  */
 export const NETZ_EREIGNIS_GRUPPEN = Object.freeze(["fuhrpark", "rechnung", "verwaltung", "antrag", "projektierung", "plan"]);
 const EREIGNIS_TYP_RE = /^[a-z][a-z0-9_]{0,30}:[a-z][a-z0-9_]{0,40}$/;
+
+// ------------------------------------------------------------
+//  R4 (M3 n1cs, 28.11) — CHAQUE LIGNE RENDUE PASSE LE CONTRÔLE DE tagesbericht_netz_vorschlaege_schreiben.
+//  Le staging rejetait 6 lignes sur 28 : l'id d'objet d'une Glocke (quelle_id) porte des signes hors du motif
+//  d'Anlass. Le noyau assainit l'id (tout signe hors [A-Za-z0-9_:./-] devient « _ », 120 signes au plus) puis
+//  contrôle chaque ligne avec les MÊMES motifs que la base ; une ligne refusée est comptée par motif, jamais envoyée.
+// ------------------------------------------------------------
+export const ZEILE_MUSTER = Object.freeze({
+  tun: ["starten", "melden", "beenden"],
+  ablauf_id: /^[a-z0-9_]{2,40}$/,
+  anlass: /^[A-Za-z0-9_:#./-]{1,200}$/,
+  quelle: /^[a-z]+:[A-Za-z0-9_:#./-]{1,120}$/,
+  draht_id: /^[A-Z][0-9]{2,3}$/,
+});
+/** L'id d'objet d'une Glocke, assaini pour la clé d'Anlass (stable : le même id donne la même clé). */
+export function objektSauber(roh) {
+  const t = text(roh).replace(/[^A-Za-z0-9_:./-]/g, "_").slice(0, 120);
+  return /[A-Za-z0-9]/.test(t) ? t : null;
+}
+/** Le motif refusé d'une ligne (« tun », « ablauf_id », « nr », « anlass », « quelle », « draht_id », « stufe »), ou null. */
+export function zeileFehler(z) {
+  if (!z || typeof z !== "object") return "form";
+  if (!ZEILE_MUSTER.tun.includes(z.tun)) return "tun";
+  if (!ZEILE_MUSTER.ablauf_id.test(text(z.ablauf_id))) return "ablauf_id";
+  if (!(z.nr == null || (Number.isInteger(z.nr) && z.nr >= 1 && z.nr <= 8))) return "nr";
+  if (!ZEILE_MUSTER.anlass.test(text(z.anlass))) return "anlass";
+  if (!ZEILE_MUSTER.quelle.test(text(z.quelle))) return "quelle";
+  if (!(z.draht_id == null || ZEILE_MUSTER.draht_id.test(text(z.draht_id)))) return "draht_id";
+  if (!(z.stufe === 0 || z.stufe === 1)) return "stufe";
+  return null;
+}
 const OBJEKT_RE = /^[A-Za-z0-9_.-]{1,80}$/;
 
 /**
@@ -140,8 +171,8 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
   const glocken = [];
   const gesehen = new Set();
   for (const g of liste(l.glocken)) {
-    const typ = text(g.typ); const objekt = text(g.objekt) || null;
-    if (!/^[a-z][a-z0-9_]*$/.test(typ)) continue;
+    const typ = text(g.typ); const objekt = objektSauber(g.objekt);
+    if (!/^[a-z][a-z0-9_]{0,60}$/.test(typ)) continue;
     const k = `${typ}|${objekt}`;
     if (gesehen.has(k)) continue;
     gesehen.add(k); glocken.push({ quelle: QUELLE.GLOCKE, typ, objekt });
@@ -166,7 +197,7 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
     return laufend.some((x) => x.ablauf === ablauf
       && ((voll.length < KENNUNG_MAX && x.anlass === voll) || (!!ob && (x.anlass === ob || (ob.length < KENNUNG_MAX && x.anlass.endsWith(`_${ob}`))))));
   };
-  const zeilen = []; const doppelt = new Set();
+  const zeilen = []; const doppelt = new Set(); const abgewiesen = {};
   for (const f of fakten) {
     const r = reaktion(v, f, { einstellungen: ent.einstellungen, laufend: [] });
     for (const p of r.vorschlaege) {
@@ -177,6 +208,8 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
       if (!(stufe >= STUFE.VORSCHLAGEN)) continue;
       const z = { tun: p.tun, ablauf_id: p.ablauf, nr: Number.isInteger(p.nr) ? p.nr : null, anlass: p.anlass,
         quelle: r.fakt, draht_id: p.draht || null, stufe: Math.min(stufe, STUFE.VORSCHLAGEN) };
+      const fehler = zeileFehler(z);
+      if (fehler) { abgewiesen[fehler] = (abgewiesen[fehler] || 0) + 1; continue; }
       const k = `${z.tun}|${z.ablauf_id}|${z.nr}|${z.anlass}`;
       if (doppelt.has(k)) continue;
       doppelt.add(k); zeilen.push(Object.freeze(z));
@@ -185,5 +218,8 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
   const gekappt = zeilen.length > MAX_ZEILEN;
   return { version: LAUF_VERSION, zeilen: zeilen.slice(0, MAX_ZEILEN),
     zaehler: { fakten: fakten.length, glocken: glocken.length, kalender: kalender.length, dossiers: dossierF.length, ereignisse: ereignisF.length,
-      laufend: laufend.length, zeilen: Math.min(zeilen.length, MAX_ZEILEN), gekappt, links: ent.geltend.length } };
+      laufend: laufend.length, zeilen: Math.min(zeilen.length, MAX_ZEILEN), gekappt, links: ent.geltend.length,
+      // R4 : les lignes refusées par le noyau, par motif — des nombres seulement (clés ^[a-z_]{1,30}$ pour p_zaehler)
+      abgewiesen: Object.values(abgewiesen).reduce((a, b) => a + b, 0),
+      ...Object.fromEntries(Object.entries(abgewiesen).map(([m, n]) => [`abgewiesen_${m}`, n])) } };
 }
