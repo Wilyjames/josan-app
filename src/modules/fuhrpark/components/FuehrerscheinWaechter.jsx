@@ -14,7 +14,7 @@ export default function FuehrerscheinWaechter({ fp = {} }) {
   const gesendet = useRef(new Set());
   const [tor] = useState(() => waechterTor());
   useEffect(() => {
-    if (!fz02An() || !fp || !fp.geladen || !fp.fuehrerscheine) return;
+    if (!fz02An() || !fp || !fp.geladen || fp.lesefehler || !fp.fuehrerscheine) return;   // M3 audit (28.11.2026) : lecture tombée = miroir, rien à retirer dessus
     const alle = fuehrerscheinMeldungen(fp.fuehrerscheine, namenAusFuhrpark(fp));
     const soll = alle.map((n) => n.id);
     const lot = alle.filter((n) => !gesendet.current.has(n.id));

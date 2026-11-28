@@ -47,7 +47,8 @@ export function useFuhrpark() {
       // gescheitert ist, liefert dieser Hook das Ersatzobjekt mit
       // `fahrzeuge: []` — wer daraus Schlüsse zieht (der TÜV-Wächter räumt
       // Glocken ab), fragt zuerst hier.
-      geladen: !!q.isSuccess, fehler: (!!q.isError && q.data === undefined) || (!!lf && !(daten.fahrzeuge || []).length), erneut: () => Promise.all([quelleNeuLaden(FUHRPARK_KEY), q.refetch()]).then(() => {}, () => {}), // W1-j (09-M3): gescheitert ohne Stand ≠ leer ; `sGet` wirft nie → Lesefehler-Stand (lib/leseFehler.js)
+      geladen: !!q.isSuccess, lesefehler: !!lf,   // M3 audit (28.11.2026) : `sGet` ne jette pas — lecture tombée = miroir/repli servi comme succès ; les sentinelles ne retirent rien dessus
+      fehler: (!!q.isError && q.data === undefined) || (!!lf && !(daten.fahrzeuge || []).length), erneut: () => Promise.all([quelleNeuLaden(FUHRPARK_KEY), q.refetch()]).then(() => {}, () => {}), // W1-j (09-M3): gescheitert ohne Stand ≠ leer ; `sGet` wirft nie → Lesefehler-Stand (lib/leseFehler.js)
       fahrzeuge: daten.fahrzeuge,
       zuordnungen: daten.zuordnungen,
       einstellungen: daten.einstellungen,

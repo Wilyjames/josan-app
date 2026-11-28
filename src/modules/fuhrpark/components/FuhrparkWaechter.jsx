@@ -35,7 +35,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     // Laden und nach einem Lesefehler `fahrzeuge: []` ; der Garde darunter
     // griff also nie, und `raeumeAuf` mit leerem Soll zog JEDE TÜV-Glocke
     // zurück (bei jedem Start, nach einem Lesefehler endgültig).
-    if (!fp.geladen) return;
+    if (!fp.geladen || fp.lesefehler) return;   // M3 audit (28.11.2026) : une lecture TOMBÉE rend le miroir comme un succès (`sGet` ne jette pas) — son soll retirait des cloches encore vraies (prod 27.11, TÜV au 30.11 ; sans résurrection, 1064)
     if (!fp.fahrzeuge) return;
     // On rassemble d'abord, on envoie ensuite EN UN LOT : avec vingt véhicules
     // à deux destinataires, la boucle relisait quarante fois la même liste.
