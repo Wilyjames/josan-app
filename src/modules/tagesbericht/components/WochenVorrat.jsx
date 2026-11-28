@@ -28,6 +28,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamai
 import { useVorrat } from "../hooks.js";
 import { demoAktiv } from "../repository.js";
 import { wochenvorrat, geplantZeile, uebernahmeTage } from "../vorrat.js";
+import { themenAmTag } from "../logic.js";
 import { demoVorratWelt, DEMO_VORRAT_PROFIL } from "../vorratDemo.js";
 
 const WOCHENTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -37,8 +38,13 @@ const SCHWERE = { rot: "rot", orange: "orange", info: "info" };
 const sicher = (f, ersatz) => { try { const v = f(); return v == null ? ersatz : v; } catch { return ersatz; } };
 
 /** Une ligne de la réserve (un fait). */
-function Fall({ fall, funktion, thema, kw, heute, uebernommen, busy, angelegt, meldung, onInGeplant, onAufgabe }) {
-  const tage = uebernahmeTage(funktion, heute);
+/** Audit lot B (28.11) : la tâche est-elle une tâche de CE jour (la règle du TagEditor, themenAmTag) ? Sinon la ligne
+ *  n'y entrerait pas : le TagEditor l'ignore (themaIds) — une tâche close, renommée ou pas encore ouverte ce jour-là. */
+const themaAmTag = (bericht, datum, themaId) => sicher(() => themenAmTag(bericht, datum)
+  .some((b) => ((b && b.themen) || []).some((t) => t && t.id === themaId)), false);
+
+function Fall({ fall, funktion, thema, kw, heute, bericht, uebernommen, busy, angelegt, meldung, onInGeplant, onAufgabe }) {
+  const tage = uebernahmeTage(funktion, heute).filter((d) => !thema || themaAmTag(bericht, d, thema));
   const [tag, setTag] = useState(() => (tage.includes(heute) ? heute : tage.at(-1) || ""));
   const zeile = geplantZeile(fall, kw);
   const meta = [
@@ -143,7 +149,7 @@ export default function WochenVorrat({ bericht = null, heute: heuteProp, datum: 
               <p className="tb-vorrat-thema-titel">{t.titel || tt("Ohne feste Aufgabe")}</p>
               <ul className="tb-vorrat-liste">
                 {t.faelle.map((x) => (
-                  <Fall key={x.id} fall={x} funktion={f} thema={t.thema_id} kw={r.kw} heute={heute}
+                  <Fall key={x.id} fall={x} funktion={f} thema={t.thema_id} kw={r.kw} heute={heute} bericht={bericht}
                     uebernommen={uebernommen.get(x.id)} busy={busy} angelegt={angelegt.has(x.id)} meldung={meldungen.get(x.id)}
                     onInGeplant={inGeplant} onAufgabe={aufgabe} />
                 ))}
