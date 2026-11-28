@@ -23,10 +23,16 @@ export const KONTEN = Object.freeze({
   cem:   { sub: uid(7), email: "cem.cakir@t2k.test",   role: "mitarbeiter", maId: "cem-c",  name: "Cem Cakir",  aktiv: false },
 });
 
+// NETZ (M9, 28.11) : les migrations du réseau (20261128900100…, « _netz_ ») exigent l'Ablauf (20261125270000) et
+// le refusent tout haut s'il manque (garde P0001). Un monde qui laisse l'Ablauf dehors les laisse donc dehors aussi,
+// sans que chaque banc ait à les énumérer.
+const ABLAUF_MIGRATION = "20261125270000_tagesbericht_ablauf.sql";
+const NETZ_MIGRATION = /^20261128(9\d{5})_netz_/;
 export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!ohne.includes(f)) await spielen(db, f);
+  const ohneNetz = ohne.includes(ABLAUF_MIGRATION);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneNetz && NETZ_MIGRATION.test(f))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const k of Object.values(KONTEN)) {

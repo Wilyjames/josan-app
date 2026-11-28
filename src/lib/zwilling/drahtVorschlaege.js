@@ -40,7 +40,7 @@ const START = [
   s("S10", "glocke:antrag_neu", "mitarbeitergespraech", { wenn: "Antragsart Gespräch oder Sonstiges", schutz: ["person"] }),
   s("S11", "ereignis:antrag:auslagen", "auslagen", { schutz: ["geld"], frage: "Es gibt im Code KEINE Antragsart Auslagen: anlegen?" }),
   s("S12", "kette:aufnahme", "neueinstellung", { schutz: ["person"] }),
-  s("S13", "ereignis:verwaltung:austritt", "austritt", { schutz: ["person"], frage: "Austritt sendet heute keine Glocke" }),
+  s("S13", "ereignis:verwaltung:austritt", "austritt", { wenn: "Austritt-Geste der letzten 30 Tage (Kaskaden-Journal ; D2, M3 28.11 ; Schalter tagesbericht:netz_austritt)", schutz: ["person"], frage: "Austritt sendet heute keine Glocke" }),
   s("S14", "regel:nachweis_laeuft_ab", "nachweis_ablauf"),
   s("S15", "regel:pflicht_vor_einsatz", "nachweis_ablauf"),
   s("S16", "regel:ma_nicht_planbar", "nachweis_ablauf"),
@@ -58,14 +58,14 @@ const START = [
   s("S28", "glocke:nichtkonformitaet_qm_neu", "nichtkonformitaet", { wenn: "Abweichung von einem MA gemeldet" }),
   s("S29", "kette:audit_probe", "audit_probe"),
   s("S30", "kette:baustellenende", "baustellenende"),
-  s("S31", "ereignis:plan:baustelle_abgeschlossen", "baustellenende", { frage: "Heute startet die Kette nur von Hand aus der Akte" }),
+  s("S31", "ereignis:plan:baustelle_abgeschlossen", "baustellenende", { wenn: "Baustelle auf « abgeschlossen » gesetzt, in den letzten 30 Tagen (D2, M3 28.11 ; Schalter tagesbericht:netz_baustelle_abgeschlossen)", frage: "Heute startet die Kette nur von Hand aus der Akte" }),
   s("S32", "kalender:jaehrlich", "audit_probe", { frage: "Jährliche Audit-Probe ohne Anlass?" }),
   // — LN, Rechnung, Projekt —
   s("S40", "regel:ln_fehlt", "ln_anforderung"),
   s("S41", "glocke:ln_akzeptiert", "einsatz_zur_rechnung", { wenn: "LN akzeptiert (auch ohne Anforderung eingegangen)" }),
   s("S42", "regel:lv_alarm", "nachtrag"),
-  s("S43", "ereignis:rechnung:ausgang_ueberfaellig", "rechnung_verfolgung", { frage: "Signal fehlt: Zahlungsziel überschritten (rechnung_bezahlt gibt es nur in der Demo)" }),
-  s("S44", "ereignis:rechnung:storno", "storno_ausgangsrechnung", { schutz: ["kunde"], frage: "Storno hat heute keinen Geste/Signal" }),
+  s("S43", "ereignis:rechnung:ausgang_ueberfaellig", "rechnung_verfolgung", { wenn: "Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert (D2, M3 28.11 ; Schalter tagesbericht:netz_rechnung_ueberfaellig)", frage: "Signal fehlt: Zahlungsziel überschritten (rechnung_bezahlt gibt es nur in der Demo)" }),
+  s("S44", "ereignis:rechnung:storno", "storno_ausgangsrechnung", { wenn: "Rechnung im Register storniert, Rechnungsdatum der letzten 60 Tage (D2, M3 28.11 ; Schalter tagesbericht:netz_rechnung_storno)", schutz: ["kunde"], frage: "Storno hat heute keinen Geste/Signal" }),
   s("S45", "ereignis:rechnung:eingang", "eingangsrechnung", { wenn: "Rechnung ohne eigenes Ablauf (nicht Material, Miete, Unterkunft, Werkstatt)", frage: "Signal fehlt: Eingangsrechnung eingegangen" }),
   s("S46", "kalender:monatlich", "projekt_controlling", { wenn: "am 1. Werktag des Monats (D4, M3 28.11)" }),
   s("S47", "kalender:monatlich", "monatsabschluss_lohn", { schutz: ["paie"] }),
@@ -102,7 +102,7 @@ const START = [
   s("S85", "kette:erneuerung_material", "materialbestellung", { frage: "Erneuerung Material = Bestellung?" }),
   s("S86", "glocke:material_mitgenommen", "material_qr", { wenn: "per QR genommen" }),
   s("S87", "glocke:material_rueckgabe_pruefung", "material_qr", { wenn: "per QR zurückgegeben" }),
-  s("S88", "ereignis:projektierung:geprueft", "mietmaterial", { wenn: "Mietmaterial im geprüften Plan", frage: "Projektierung geprüft meldet heute nichts an Material" }),
+  s("S88", "ereignis:projektierung:geprueft", "mietmaterial", { wenn: "Mietmaterial im geprüften Plan — Plan geprüft in den letzten 30 Tagen (D2, M3 28.11 ; Schalter tagesbericht:netz_projektierung_geprueft)", frage: "Projektierung geprüft meldet heute nichts an Material" }),
   // — Unterkunft —
   s("S90", "regel:unterkunft_fehlt", "unterkunft"),
   s("S91", "glocke:unterkunft_vertrag_ablauf", "unterkunft_auszug", { wenn: "60 Tage vor Vertragsende (Server)" }),
@@ -209,7 +209,7 @@ const ENDE = [
   b("B05", "glocke:antrag_entfallen", "urlaub_antrag", { schutz: ["paie"] }),
   b("B06", "glocke:fahrgemeinschaft_storno", "fahrgemeinschaft_ausfall"),
   b("B07", "glocke:kraftstoff_anfrage_abgelehnt", "tankbeleg"),
-  b("B08", "glocke:rechnung_bezahlt", "rechnung_verfolgung", { frage: "Signal nur in der Demo: Zahlungseingang fehlt" }),
+  b("B08", "ereignis:rechnung:bezahlt", "rechnung_verfolgung", { wenn: "Rechnung im Register bezahlt, nur wenn die Verfolgung dieser Rechnung läuft (D2, M3 28.11 ; Schalter tagesbericht:netz_rechnung_bezahlt)", frage: "Signal nur in der Demo: Zahlungseingang fehlt" }),
 ];
 
 export const DRAHT_VORSCHLAEGE = Object.freeze([...START, ...UNTER, ...FOLGE, ...MELDET, ...ENDE]);
@@ -221,14 +221,14 @@ export const DRAHT_VORSCHLAEGE = Object.freeze([...START, ...UNTER, ...FOLGE, ..
  */
 export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:antrag:auslagen", fehlt: "Antragsart Auslagen im MA-Antrag" },
-  { von: "ereignis:verwaltung:austritt", fehlt: "Glocke beim Austritt (Geste existiert, ohne Glocke)" },
-  { von: "ereignis:plan:baustelle_abgeschlossen", fehlt: "Signal Baustelle abgeschlossen (Kette startet nur von Hand)" },
-  { von: "ereignis:rechnung:ausgang_ueberfaellig", fehlt: "Zahlungsziel überschritten / Zahlungseingang" },
-  { von: "ereignis:rechnung:storno", fehlt: "Geste und Signal Storno Ausgangsrechnung" },
+  { von: "ereignis:verwaltung:austritt", fehlt: "Glocke beim Austritt (Geste existiert, ohne Glocke)", geliefert: { migration: "20261128900600", schalter: "tagesbericht:netz_austritt" } },
+  { von: "ereignis:plan:baustelle_abgeschlossen", fehlt: "Signal Baustelle abgeschlossen (Kette startet nur von Hand)", geliefert: { migration: "20261128900800", schalter: "tagesbericht:netz_baustelle_abgeschlossen" } },
+  { von: "ereignis:rechnung:ausgang_ueberfaellig", fehlt: "Zahlungsziel überschritten / Zahlungseingang", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_ueberfaellig" } },
+  { von: "ereignis:rechnung:storno", fehlt: "Geste und Signal Storno Ausgangsrechnung", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_storno" } },
   { von: "ereignis:rechnung:eingang", fehlt: "Signal Eingangsrechnung eingegangen" },
   { von: "ereignis:fuhrpark:wartung_faellig", fehlt: "Frist Wartung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_wartung" } },
   { von: "ereignis:fuhrpark:versicherung_faellig", fehlt: "Frist Versicherung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_versicherung" } },
   { von: "ereignis:fuhrpark:bussgeld", fehlt: "Glocke beim Bußgeld (Geste existiert, ohne Glocke)", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_bussgeld" } },
-  { von: "glocke:rechnung_bezahlt", fehlt: "nur in der Demo gesendet" },
-  { von: "ereignis:projektierung:geprueft", fehlt: "Signal Projektierung geprüft → Material- und Besetzungsbedarf" },
+  { von: "ereignis:rechnung:bezahlt", fehlt: "nur in der Demo gesendet (glocke:rechnung_bezahlt) ; jetzt aus dem Register", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_bezahlt" } },
+  { von: "ereignis:projektierung:geprueft", fehlt: "Signal Projektierung geprüft → Material- und Besetzungsbedarf", geliefert: { migration: "20261128900700", schalter: "tagesbericht:netz_projektierung_geprueft" } },
 ]);

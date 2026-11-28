@@ -156,14 +156,23 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
   }
   const fakten = [...glocken, ...kalender, ...dossierF, ...ereignisF];
 
-  // Un Ablauf par objet : les dossiers rangent leur Anlass sous la CLÉ (anlassKennung) ; on compare sous la clé.
-  const laeuft = (ablauf, anlass, objekt) => laufend.some((x) => x.ablauf === ablauf
-    && (x.anlass === anlassKennung(anlass) || (!!objekt && !!anlassKennung(objekt) && x.anlass.endsWith(anlassKennung(objekt)))));
+  // Un Ablauf par objet : les dossiers rangent leur Anlass sous la CLÉ (anlassKennung, 40 signes au plus) ; on
+  // compare sous la clé. CONVENTION (D2) : un dossier ouvert depuis une proposition prend pour Anlass l'id d'OBJET
+  // (clé courte, unique) ; la clé de l'Anlass complet ne compte que si elle n'a pas été COUPÉE — coupée, deux objets
+  // voisins (« …re_2026_101 » et « …re_2026_102 ») auraient la même clé et l'un passerait pour l'autre.
+  const KENNUNG_MAX = 40;
+  const laeuft = (ablauf, anlass, objekt) => {
+    const voll = anlassKennung(anlass); const ob = objekt ? anlassKennung(objekt) : "";
+    return laufend.some((x) => x.ablauf === ablauf
+      && ((voll.length < KENNUNG_MAX && x.anlass === voll) || (!!ob && (x.anlass === ob || (ob.length < KENNUNG_MAX && x.anlass.endsWith(`_${ob}`))))));
+  };
   const zeilen = []; const doppelt = new Set();
   for (const f of fakten) {
     const r = reaktion(v, f, { einstellungen: ent.einstellungen, laufend: [] });
     for (const p of r.vorschlaege) {
       if (p.tun === "starten" && laeuft(p.ablauf, p.anlass, f.objekt)) continue;
+      // D2 (B08) : clore un Ablauf qui ne tourne pas pour cet objet n'a pas de sens — pas de proposition
+      if (p.tun === "beenden" && !laeuft(p.ablauf, p.anlass, f.objekt)) continue;
       const stufe = p.tun === "melden" ? STUFE.VORSCHLAGEN : p.stufe;
       if (!(stufe >= STUFE.VORSCHLAGEN)) continue;
       const z = { tun: p.tun, ablauf_id: p.ablauf, nr: Number.isInteger(p.nr) ? p.nr : null, anlass: p.anlass,

@@ -1309,6 +1309,22 @@
     "20261128900400": [
       "funktion:tagesbericht_netz_ereignisse_fuhrpark()",
       "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
+    ],
+    "20261128900500": [
+      "funktion:tagesbericht_netz_ereignisse_rechnung()",
+      "koerper:tagesbericht_netz_ereignisse_rechnung()"
+    ],
+    "20261128900600": [
+      "funktion:tagesbericht_netz_ereignisse_verwaltung()",
+      "koerper:tagesbericht_netz_ereignisse_verwaltung()"
+    ],
+    "20261128900700": [
+      "funktion:tagesbericht_netz_ereignisse_projektierung()",
+      "koerper:tagesbericht_netz_ereignisse_projektierung()"
+    ],
+    "20261128900800": [
+      "funktion:tagesbericht_netz_ereignisse_plan()",
+      "koerper:tagesbericht_netz_ereignisse_plan()"
     ]
   },
   "jamais": {
