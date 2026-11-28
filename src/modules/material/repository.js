@@ -2691,7 +2691,7 @@ const kv = {
     const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, ...(meldungId ? { meldungId } : {}), artikelId,
       artikel: artikel.name, baustelle: eintrag.baustelle, menge: m, wer: eintrag.wer, grund: eintrag.grund, ts,
       vorher: { bestand: bestandVorher }, nachher: { bestand: bestandNachher }, daten: { ...eintrag } };
-    const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null;
+    const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null; if (tuer && tuer.gesendet && clean(tuer.id)) eintrag.id = clean(tuer.id);   // APP-AUDIT MAT 28.11 : la porte écrit SON id ('vn-…') — le Verlauf (ref) et verlustMaEntscheiden({ verlustId }) le reprennent
     if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
       inventar: S.inventar.map((x) => (x.id === artikelId ? { ...x, bestand: bestandNachher } : x)),
       verlusteNachtraeglich: [...(S.verlusteNachtraeglich || []), eintrag], audit: [...S.audit, auditZeile] });
@@ -3689,7 +3689,7 @@ const verlustMaKv = {
     await logEreignis({ domaene: "material", aktion: "material_verlust_ma_" + entscheid, akteur: e.wer || "Material", grund: e.grund,
       vorher: "offen", nachher: entscheid, ref: meldungId, details: { artikel: m.artikel, menge: m.menge, baustelle: m.baustelle,
         gemeldetVon: m.gemeldetVon, verlustId: e.verlustId } });
-    const glocke = verlustEntscheidGlockeAn() ? verlustMaEntschiedenNotif(m, e) : null; if (glocke) materialMelden(glocke); return e;   // M8 nuit 1121 (décision M6) : le résultat revient au MA ; jamais attendu (hors ligne, le bureau garde la main) ; sans maId, pas de cloche
+    const glocke = verlustEntscheidGlockeAn() ? verlustMaEntschiedenNotif(m, e) : null; if (glocke) materialMelden(glocke); if (verlustEntscheidGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-verlust-ma:" + meldungId)).catch(() => {}); return e;   // APP-AUDIT MAT 28.11 : la tâche du bureau (mat-verlust-ma:<id>, verlustMaMelden) tombe avec la décision, comme rgPruefungGlockeWeg ; même clé que la cloche de retour (AUS = rien n'est retiré)   // M8 nuit 1121 (décision M6) : le résultat revient au MA ; jamais attendu (hors ligne, le bureau garde la main) ; sans maId, pas de cloche
   },
 };
 

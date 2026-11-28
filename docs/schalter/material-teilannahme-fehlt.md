@@ -29,3 +29,11 @@ Grenze: die Geste heißt am Schirm noch « Reparatur / Verschrotten ». Eigene W
 - Zurück: Wert entfernen — neue Teilannahmen wieder wie heute. Schon gesperrt gebuchte Reste bleiben gesperrt, bis das Lager entscheidet (kein gespeicherter Wert wird umgeschrieben).
 
 Bank: `src/modules/material/__tests__/ba05-teilannahme-fehlt-schalter.test.js` (Anzeige, AUS, AN Grund, AN Kästchen, AN echte Rückgabe, Entscheidung Lager, Korrektur).
+
+## Nachtrag 28.11.2026 (APP-AUDIT MAT) — die schmale Tür
+Mit `material:uebergabe_tuer` = `"an"` geht die Antwort des Mitarbeiters über `material_uebergabe_beantworten`. Deren
+Liste der erlaubten Felder ließ `empfangRestFehlt` (Übergabe) und `fehltLautMa` (Rest) fallen : die Marke
+« fehlt laut MA · gesperrt » verschwand, und `annahmeKorrigieren` machte den fehlenden Rest wieder verfügbar.
+Migration `20261128280000_material_teilannahme_fehlt_tuer.sql` : der Server setzt beide Marken selbst, nur bei
+Teilannahme einer Ausgabe aus dem Lager (kein Transfer), mit einem Rest `teilannahme`, und nur bei diesem Schalter `"an"`.
+Banc : `src/__tests__/app-audit-mat/teilannahme-fehlt-tuer-pglite.test.js`.
