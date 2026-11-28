@@ -1,5 +1,5 @@
 // ============================================================
-//  NETZ 1b (28.11.2026) — 20261128210000_netz_draht_entscheidungen : LES DÉCISIONS DE LA PROPRIÉTAIRE SUR LES LIENS.
+//  NETZ 1b (28.11.2026) — 20261128900200_netz_draht_entscheidungen : LES DÉCISIONS DE LA PROPRIÉTAIRE SUR LES LIENS.
 //  Monde de la matrice RLS (droits de PRODUCTION, toutes les migrations).
 //   ① la Leitung décide (ja / nein / offen, niveau 0–1) ; version optimiste ; rejeu identique sans effet ;
 //   ② le plafond EN BASE : niveau 2 ou 3 refusé (RPC et CHECK de la table) ; kennung, décision invalides refusées ;
@@ -14,8 +14,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { DRAHT_VORSCHLAEGE } from "../drahtVorschlaege.js";
 
-const MIG = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261128210000_netz_draht_entscheidungen.sql"), "utf8");
-const INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261128210000_netz_draht_entscheidungen_inverse.sql"), "utf8");
+const MIG = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261128900200_netz_draht_entscheidungen.sql"), "utf8");
+const INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261128900200_netz_draht_entscheidungen_inverse.sql"), "utf8");
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -40,7 +40,7 @@ beforeAll(async () => {
 }, 900_000);
 afterAll(async () => { await db?.close(); });
 
-describe("NETZ 1b · 20261128210000 — décisions sur les liens", () => {
+describe("NETZ 1b · 20261128900200 — décisions sur les liens", () => {
   it("① la Leitung décide ; version optimiste ; rejeu identique sans effet ; les ids sont ceux du code", async () => {
     const id = DRAHT_VORSCHLAEGE.find((d) => d.id === "S07").id;
     expect(await entscheiden("chefin", id, "ja", 1, null)).toMatchObject({ draht_id: "S07", entscheidung: "ja", stufe: 1, version: 1 });

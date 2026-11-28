@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261128210000 · NETZ 1b — LES DÉCISIONS DE LA PROPRIÉTAIRE SUR LES LIENS DU RÉSEAU (concept Josan-Netz ;
+-- 20261128900200 · NETZ 1b — LES DÉCISIONS DE LA PROPRIÉTAIRE SUR LES LIENS DU RÉSEAU (concept Josan-Netz ;
 -- m9/zwilling-ablauf). BROUILLON M9 — À POSER PAR M3 SEULEMENT, après son GO écrit sur le bus (règle de la
 -- propriétaire du 28.11 : M9 écrit en base SOUS LE CONTRÔLE de M3 ; staging d'abord, prod sur un GO séparé).
 --
@@ -20,7 +20,7 @@
 --    (42501 sinon) ; version optimiste (PT409) ; un rejeu identique rend la ligne telle quelle.
 --  Portes : tagesbericht_ablauf_konto() (module ET read_from["tagesbericht:ablauf"] = "an", sinon 42501).
 -- PAIE : aucun lien (aucune table ni fonction de Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel).
--- Inverse : supabase/rollback/20261128210000_netz_draht_entscheidungen_inverse.sql (les fonctions tombent ; la table
+-- Inverse : supabase/rollback/20261128900200_netz_draht_entscheidungen_inverse.sql (les fonctions tombent ; la table
 -- RESTE avec ses décisions et se relit au re-aller).
 -- Banc : src/lib/zwilling/__tests__/netz-1b-draht-entscheidungen-pglite.test.js
 -- =============================================================================
@@ -28,7 +28,7 @@
 do $n1b$
 begin
   if to_regprocedure('public.tagesbericht_ablauf_konto()') is null then
-    raise exception '20261125270000 (Ablauf) doit être posée avant 20261128210000 : tagesbericht_ablauf_konto() manque'
+    raise exception '20261125270000 (Ablauf) doit être posée avant 20261128900200 : tagesbericht_ablauf_konto() manque'
       using errcode = 'P0001';
   end if;
 end

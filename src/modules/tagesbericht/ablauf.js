@@ -30,7 +30,7 @@ export const folgeBedingung = (nr) => `folge_${Number(nr)}_fertig`;
 export const ABLAUF_MAX_SCHRITTE = 8;
 export const FRIST_WERKTAGE_MAX = 30;
 /** Les seules clés d'une étape de modèle (forme fermée, la même que le serveur). */
-// NETZ 1a (28.11, 20261128200000) : `aufgabe_id`, FACULTATIF — l'Aufgabe (tagesbericht_themen) que l'étape exécute.
+// NETZ 1a (28.11, 20261128900100) : `aufgabe_id`, FACULTATIF — l'Aufgabe (tagesbericht_themen) que l'étape exécute.
 export const SCHRITT_FELDER = Object.freeze(["nr", "funktion_id", "titel", "frist_werktage", "aufgabe_id"]);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** Les seules clés d'un modèle envoyé au serveur. */
