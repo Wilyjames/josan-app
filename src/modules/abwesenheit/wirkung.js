@@ -29,6 +29,7 @@ import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../
 import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
+import { urlaubFeiertageEinstellungenAn, urlaubFeiertageStand, URLAUB_FEIERTAGE_UNGELESEN_TEXT, hausFeiertageLesen, hausFeiertageErsatz } from "./urlaubFeiertageQuelle.js";   // 28.11 (lohn:urlaub_feiertage_einstellungen_1128, AUS) : réglages non lus → le DIRE
 
 const stumm = () => {};
 const tag = (x) => String(x || "").slice(0, 10);
@@ -47,7 +48,7 @@ export function feiertageZeitraum(sd, von, bis) {
   const v = tag(von), b = tag(bis || von);
   const j0 = +v.slice(0, 4), j1 = +b.slice(0, 4);
   if (!j0 || !j1 || j1 < j0) return [];
-  const eigene = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const eigene = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || hausFeiertageErsatz(sd) || [];   // 28.11 (lohn:urlaub_feiertage_einstellungen_1128, AUS = null) : sans state:lohnsaetze, la liste des réglages lue par urlaub_hausfeiertage_lesen
   const out = new Set();
   for (let j = j0; j <= j1 && j - j0 < 5; j++)
     for (const f of feiertageFuerJahr(eigene, j, sd)) {
@@ -67,6 +68,7 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
   const m = maVonAntrag(a, sd);
   if (!m) { sage(tt("Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht"), "err"); return { ok: false }; }
   const bis = a.bis || a.von;
+  const ersatz = urlaubFeiertageEinstellungenAn() && urlaubFeiertageStand(sd) === "ungelesen" ? await hausFeiertageLesen() : undefined;   // 28.11 (AUS : pas d appel) : qui accorde sans state:lohnsaetze lit la liste des réglages AVANT de décompter
   let r;
   try {
     // 27.10.2026 : la nature part avec la demande (« Unbezahlt frei » ne se
@@ -99,7 +101,9 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
       ziel: { view: "abwesenheiten" } }).catch(() => {});
     sage(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`, "warn");
   }
-  return { ok: true, tage: r.tage, schonGedeckt: !!r.schonGedeckt, schichten: betroffen.length };
+  const ungelesen = urlaubFeiertageEinstellungenAn() && urlaubFeiertageStand(sd) === "ungelesen" && ersatz === null && !r.schonGebucht && !r.nichtAngerechnet;   // 28.11 (AUS = rien) : la lecture des réglages a ÉCHOUÉ, le décompte a pris le calendrier codé — on le dit
+  if (ungelesen) sage(`⚠ ${tt(URLAUB_FEIERTAGE_UNGELESEN_TEXT)}`, "warn");
+  return { ok: true, tage: r.tage, schonGedeckt: !!r.schonGedeckt, schichten: betroffen.length, ...(ungelesen ? { feiertageUngelesen: true } : {}) };
 }
 
 /** n°111 — un Krank confirmé PAR-DESSUS un congé accordé : Verwaltung et

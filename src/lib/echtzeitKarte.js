@@ -320,6 +320,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:sammelruecknahme",
   "lohn:segment_merken",
   "lohn:uez_editor_sperre_1118",
+  "lohn:urlaub_feiertage_einstellungen_1128",
   "lohn:urlaub_kuerzung_ausblenden",
   "lohn:vws_zeile_eingabe_1121",
   "lohn:wochenstunden_vertrag_am",
