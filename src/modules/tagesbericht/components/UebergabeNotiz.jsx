@@ -336,8 +336,10 @@ function UebergabeKern({ an = true, notizAn = true, qu = null, rg = null }) {
         <div className="tb-uebergabe-gruppe" data-teil="rueckgabe" data-anker="tagesbericht.rueckgabe">
           <h4 className="tb-uebergabe-gruppe-titel">{tt("Rückgabe schreiben")}</h4>
           <p className="tb-uebergabe-hinweis">{tt(UEBERGABE_HINWEIS)}</p>
-          {zuSchreiben.map((x) => (
-            <RueckgabeEintrag key={`${x.funktion_id}:${liste(x.tage)[0] || ""}`} eintrag={x} schreiben={rg.schreiben} laeuft={rg.laeuft} />
+          {zuSchreiben.map((x, i) => (
+            // audit lot C (28.11) : deux cartes de la MÊME fonction et des mêmes jours (fonction « geteilt », deux titulaires
+            //  absents) — la position les distingue, sinon une clé en double mêle leurs saisies
+            <RueckgabeEintrag key={`${x.funktion_id}:${liste(x.tage)[0] || ""}:${i}`} eintrag={x} schreiben={rg.schreiben} laeuft={rg.laeuft} />
           ))}
         </div>
       ) : null}

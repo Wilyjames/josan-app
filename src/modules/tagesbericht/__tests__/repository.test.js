@@ -986,7 +986,9 @@ describe("⑦ D2 · Vertretung : la porte (contrat D1) et la démo", () => {
     expect(vertretungsplanSchluessel(HEUTE, HEUTE, false)).toEqual(["tagesbericht", "vertretungsplan", "aus"]);
     const client = { invalidateQueries: vi.fn(async () => {}) };
     await vertretungNeuLaden(client);
-    expect(client.invalidateQueries.mock.calls.map((c) => c[0].queryKey)).toEqual([["tagesbericht", "vertretung"], ["tagesbericht", "vertretungsplan"], ["tagesbericht", "bericht"]]);
+    // audit lot C (28.11) : une fenêtre ou un « Kann nicht » relit aussi l'Übergabe, « Gelesen » et la Rückgabe du même écran
+    expect(client.invalidateQueries.mock.calls.map((c) => c[0].queryKey)).toEqual([["tagesbericht", "vertretung"], ["tagesbericht", "vertretungsplan"], ["tagesbericht", "bericht"],
+      ["tagesbericht", "uebergabe"], ["tagesbericht", "uebergabe_quittung"], ["tagesbericht", "rueckgabe"]]);
   });
 
   it("clé AUS : les lectures d'hier au bit près ; clé AN (D1) : team, stand, auskunft inchangés, lesen et stammLesen enrichis", () => {
