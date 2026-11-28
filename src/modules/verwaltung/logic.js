@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { datumFehlt, SCHULUNG_DATUM_TEXT } from "./schulungDatumPflicht.js";   /* T44 VW-06 : la date exigee des qu un champ autre que « paye » change, sous cle AUS. Pose DANS la ligne, pas a sa fin : elle se termine par un // qui avalerait l import en silence. Ce fichier est cite par numero de ligne (1473) */ import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js"; import { jahresUebergangRechnen, uebertragVerfallWirkt } from "./jahreswechsel.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   /* P1 P37 (couloir LU) : le passage d'année 18-H1/H4 + U2 sous urlaub:jahreswechsel_18h */ // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js"; import { urlaubFeiertagFesteTage } from "./urlaubMonatZu.js";   /* 28.11 : lohn:urlaub_mois_clos_fige_1128 (AUS) */   // fix congés ② (11.11)
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js"; import { urlaubFeiertagFesteTage, ohneMonatZuFest } from "./urlaubMonatZu.js";   /* 28.11 : lohn:urlaub_mois_clos_fige_1128 (AUS) */   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -1306,7 +1306,7 @@ export function jahreVonTagen(tage) {
  *  signifie « rien à reprendre », et `konto` est alors l'objet reçu, inchangé.
  *  L'`uebertrag` n'est pas touché ici : sa mort au 01.04 est une autre règle
  *  (`uebertragGueltig`), et le recalculer ici inventerait des jours. */
-export function jahresUebergang(konto, jahr, opts = {}) { if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return jahresUebergangRechnen(konto, jahr, opts || {}, urlaubRest);   // P1 P37 (AN) : 18-H1/H4 — passage même sans poche, report = reste de l'an passé au 31.12 (jahreswechsel.js) ; AUS = la règle ci-dessous, inchangée
+export function jahresUebergang(konto, jahr, opts = {}) { if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return ohneMonatZuFest(() => jahresUebergangRechnen(konto, jahr, opts || {}, urlaubRest));   /* 28.11 : le report ÉCRIT ignore lohn:urlaub_mois_clos_fige_1128 (affichage seul) */   // P1 P37 (AN) : 18-H1/H4 — passage même sans poche, report = reste de l'an passé au 31.12 (jahreswechsel.js) ; AUS = la règle ci-dessous, inchangée
   const k = konto || {};
   const ziel = +jahr || +k.jahr || new Date().getFullYear();
   const vonJahr = +k.jahr || null;

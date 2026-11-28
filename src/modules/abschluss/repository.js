@@ -488,5 +488,5 @@ abschlussRepository.sperrStand = sperrStandVon;
 /** 28.11.2026 (lohn:urlaub_mois_clos_fige_1128, AUS : le registre n'est pas posé) — chaque lecture de la carte du verrou
  *  pose aussi les mois clos du congé (verwaltung/urlaubMonatZu.js). La lecture rendue ne change pas. */
 const _abschlussListeLesen = abschlussRepository.list;
-abschlussRepository.list = async (...a) => { const r = await _abschlussListeLesen(...a); try { urlaubMonateZuMerken(r); } catch { /* registre seul */ } return r; };
-import { urlaubMonateZuMerken } from "../verwaltung/urlaubMonatZu.js";
+abschlussRepository.list = async (...a) => { const r = await _abschlussListeLesen(...a); try { urlaubMonateZuMerken(r, sperrSicher(ABSCHLUSS_KEY)); } catch { /* registre seul */ } return r; };   // une lecture tombée (repli {}) ne pose rien
+import { urlaubMonateZuMerken } from "../verwaltung/urlaubMonatZu.js"; import { sperrSicher } from "../../lib/sperrLesung.js";

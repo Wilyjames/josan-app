@@ -11,10 +11,13 @@
 //  « Mois clos » = le verrou de mois du Lohn, `state:monatsabschluss`,
 //  `status === "geschlossen"` — la règle de `abschluss/logic.js#geschlosseneMonate`
 //  (recopiée en une ligne : ce module est une FEUILLE, sans import du Lohn).
-//  Le registre se remplit à chaque `abschlussRepository.list()` (crochet en fin
-//  de abschluss/repository.js) et, sous AN, par UNE lecture de fond la première
-//  fois qu'on le consulte vide. Verrou pas (encore) lu : le mois est traité
-//  comme aujourd'hui (non figé) — l'affichage d'hier, jamais un gel deviné.
+//  Le registre se remplit à chaque `abschlussRepository.list()` SÛRE (crochet en
+//  fin de abschluss/repository.js) et, sous AN, par une lecture de fond quand il
+//  est inconnu — au plus une par minute. Trois états : clos, ouvert, inconnu ;
+//  inconnu = l'affichage d'aujourd'hui (jamais un gel deviné, jamais « tout
+//  ouvert » figé pour la session sur un repli {}).
+//  AFFICHAGE SEULEMENT : le passage d'année (report écrit) passe par
+//  `ohneMonatZuFest` et se calcule comme aujourd'hui.
 //
 //  Retirer un férié après coup ne bougeait déjà rien (le jour n'est pas dans
 //  `tageListe`) ; seul l'AJOUT faisait baisser l'affichage — c'est lui qui se fige.
@@ -36,43 +39,61 @@ export function urlaubMonatZuFestAn() {
 /** Banc seulement : true/false force, null rend la main à la carte. */
 export function urlaubMonatZuFestSetzen(an) { ZWANG = an == null ? undefined : !!an; }
 
-let ZU = null;   // Set des mois « AAAA-MM » clos, lu ; null = pas lu
-/** Pose le registre depuis la carte entière du verrou (mois → enregistrement). Sous AUS : rien. */
-export function urlaubMonateZuMerken(alle) {
+let ZU = null;   // Set des mois « AAAA-MM » clos, lu SÛREMENT ; null = inconnu (jamais lu, ou lecture pas sûre)
+/** Pose le registre depuis la carte entière du verrou (mois → enregistrement). Sous AUS : rien.
+ *  `sicher === false` (lecture tombée : `sGet` a rendu le repli `{}`) : rien n'est posé — le doute n'ouvre pas tout. */
+export function urlaubMonateZuMerken(alle, sicher = true) {
   if (!urlaubMonatZuFestAn()) return;
-  if (!alle || typeof alle !== "object") return;
+  if (!sicher || !alle || typeof alle !== "object") return;
   ZU = new Set(Object.keys(alle).filter((m) => alle[m] && alle[m].status === "geschlossen"));   // = abschluss/logic.js#geschlosseneMonate
 }
 /** Bancs : oublier le registre. */
-export function _urlaubMonateZuVergessen() { ZU = null; LAEDT = false; }
+export function _urlaubMonateZuVergessen() { ZU = null; LAEDT = false; LETZTER = -Infinity; }
 
-let LADER = null, LAEDT = false;
-/** Bancs : la lecture du verrou (sinon abschlussRepository.list, chargé à la demande). */
+/** Une nouvelle lecture d'un verrou inconnu : au plus une par minute. */
+export const URLAUB_MONAT_ZU_NEUVERSUCH_MS = 60000;
+let LADER = null, LAEDT = false, LETZTER = -Infinity;
+/** Bancs : la lecture du verrou — rend la carte, ou null quand elle n'est pas sûre. */
 export function _urlaubMonateZuLaderSetzen(fn) { LADER = typeof fn === "function" ? fn : null; }
+async function verrouLesen() {
+  if (LADER) return LADER();
+  const [{ sperrLesen }, { ABSCHLUSS_KEY }] = await Promise.all([import("../../lib/sperrLesung.js"), import("../abschluss/repository.js")]);
+  const { wert, sicher } = await sperrLesen(ABSCHLUSS_KEY, {});
+  return sicher ? (wert || {}) : null;
+}
 function nachladen() {
-  if (LAEDT) return;
-  LAEDT = true;
+  const jetzt = Date.now();
+  if (LAEDT || jetzt - LETZTER < URLAUB_MONAT_ZU_NEUVERSUCH_MS) return;
+  LAEDT = true; LETZTER = jetzt;
   Promise.resolve()
-    .then(async () => (LADER ? LADER() : (await import("../abschluss/repository.js")).abschlussRepository.list()))
+    .then(verrouLesen)
     .then(async (alle) => {
+      if (alle == null) return;   // pas sûr : reste inconnu, nouvel essai dans une minute
       urlaubMonateZuMerken(alle);
       try { (await import("../../data/queryClient.js")).queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     })
-    .catch(() => { LAEDT = false; });
+    .catch(() => { /* inconnu : nouvel essai dans une minute */ })
+    .finally(() => { LAEDT = false; });
 }
 
-/** true = clos (lu) ; false = ouvert ou pas encore lu. Sous AN, un registre vide déclenche une lecture de fond. */
+/** true = clos (lu sûrement) ; false = ouvert, ou inconnu (l'affichage d'aujourd'hui). Sous AN, un registre
+ *  inconnu déclenche une lecture de fond, au plus une fois par minute. */
 export function urlaubMonatZu(monat) {
   if (!urlaubMonatZuFestAn()) return false;
   if (!ZU) { nachladen(); return false; }
   return ZU.has(String(monat || "").slice(0, 7));
 }
 
+let SCHREIBEN = 0;
+/** Le chemin d'ÉCRITURE (passage d'année : le report STOCKÉ) se calcule comme aujourd'hui, clé AN comme AUS :
+ *  pendant `fn` (synchrone), aucun jour n'est figé. La clé ne touche que l'AFFICHAGE. */
+export function ohneMonatZuFest(fn) { SCHREIBEN++; try { return fn(); } finally { SCHREIBEN--; } }
+
 /** Les jours réservés d'un mois CLOS qu'un férié ajouté APRÈS la réservation ne reprend plus : ceux des réservations
  *  qui excluaient déjà les fériés (R3.2, à partir du 27.10.2026). AUS : null (verdraengteUrlaubstage d'hier).
  *  `wirksame` = verwaltung/logic.js#wirksameUrlaubstage (passée par l'appelant : pas de cycle). */
 export function urlaubFeiertagFesteTage(konto, wirksame) {
-  if (!urlaubMonatZuFestAn()) return null;
+  if (!urlaubMonatZuFestAn() || SCHREIBEN > 0) return null;
   const out = new Set();
   for (const e of Object.values((konto && konto.gebuchteAntraege) || {})) {
     if (!e || String(e.am || "").slice(0, 10) < URLAUB_FEIERTAG_AUSGESCHLOSSEN_AB) continue;

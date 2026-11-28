@@ -8,10 +8,12 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo, sSet } from "../../lib/storage.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { belegteTageAusFakten, urlaubGenommenEffektiv } from "../../modules/verwaltung/logic.js";
+import { belegteTageAusFakten, urlaubGenommenEffektiv, urlaubRest, jahresUebergang } from "../../modules/verwaltung/logic.js";
+import { luSchalterSetzen, LU_SCHALTER } from "../../modules/abwesenheit/luSchalter.js";
+import { vi } from "vitest";
 import { abschlussRepository, ABSCHLUSS_KEY } from "../../modules/abschluss/repository.js";
 import { URLAUB_MONAT_ZU_FEST_SCHALTER, urlaubMonatZuFestAn, urlaubMonatZuFestSetzen, urlaubMonateZuMerken, urlaubMonatZu,
-  _urlaubMonateZuVergessen, _urlaubMonateZuLaderSetzen } from "../../modules/verwaltung/urlaubMonatZu.js";
+  _urlaubMonateZuVergessen, _urlaubMonateZuLaderSetzen, URLAUB_MONAT_ZU_NEUVERSUCH_MS } from "../../modules/verwaltung/urlaubMonatZu.js";
 
 const MA = { id: "ma-1", name: "Ma Eins", vertrag: "vollzeit_168" };
 const TAGE = ["2027-11-01", "2027-11-02", "2027-11-03", "2027-11-04", "2027-11-05"];
@@ -23,7 +25,7 @@ const ZU_NOV = { "2027-11": { monat: "2027-11", status: "geschlossen" } };
 const ZU_OKT = { "2027-10": { monat: "2027-10", status: "geschlossen" }, "2027-11": { monat: "2027-11", status: "offen" } };
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setGlobalDemo(false); });
-afterEach(() => { urlaubMonatZuFestSetzen(null); schalterLeserSetzen(null); _urlaubMonateZuVergessen(); _urlaubMonateZuLaderSetzen(null); });
+afterEach(() => { vi.restoreAllMocks(); luSchalterSetzen(LU_SCHALTER.JAHRESWECHSEL, null); urlaubMonatZuFestSetzen(null); schalterLeserSetzen(null); _urlaubMonateZuVergessen(); _urlaubMonateZuLaderSetzen(null); });
 
 describe("① l'interrupteur", () => {
   it("absent, « ein », illisible : AUS ; « an » : AN", () => {
@@ -100,5 +102,65 @@ describe("⑥ réservation d'avant R3.2 (27.10.2026) : elle portait son férié 
     urlaubMonatZuFestSetzen(true); urlaubMonateZuMerken({ "2026-05": { status: "geschlossen" } });
     expect(urlaubGenommenEffektiv(k, b).effektiv).toBe(aus);
     expect(aus).toBe(1);
+  });
+});
+
+const flush = async () => { for (let i = 0; i < 4; i++) await new Promise((r) => setTimeout(r, 0)); };
+
+describe("⑦ réserve 1 — le report ÉCRIT au passage d'année ne change pas (clé AN comme AUS, registre chargé ou non)", () => {
+  const b = () => belegt(["2027-11-01"]);   // férié ajouté après coup dans un mois clos
+  const uebergang = () => { const u = jahresUebergang(konto(), 2028, { standard: 30, belegtDurch: b() }); return { uebertrag: u.konto.uebertrag, restVorjahr: u.restVorjahr, konto: u.konto }; };
+  it("urlaub:jahreswechsel_18h AN : même report sous AUS, AN sans registre, AN registre chargé", async () => {
+    luSchalterSetzen(LU_SCHALTER.JAHRESWECHSEL, true);
+    _urlaubMonateZuLaderSetzen(async () => null);   // pas de lecture de fond qui aboutisse pendant le banc
+    const aus = uebergang();
+    urlaubMonatZuFestSetzen(true);
+    const anOhne = uebergang();
+    urlaubMonateZuMerken(ZU_NOV);
+    const anMit = uebergang();
+    expect(aus.restVorjahr).toBe(26);   // 30 − (5 − 1 férié) : la règle d'aujourd'hui
+    expect(anOhne).toEqual(aus);
+    expect(anMit).toEqual(aus);
+  });
+  it("le même compte À L'ÉCRAN : AN registre chargé → figé (25), AUS → 26 — la clé ne touche que l'affichage", () => {
+    expect(urlaubRest(konto(), new Date("2027-12-01T12:00:00"), 30, b())).toBe(26);
+    urlaubMonatZuFestSetzen(true); urlaubMonateZuMerken(ZU_NOV);
+    expect(urlaubRest(konto(), new Date("2027-12-01T12:00:00"), 30, b())).toBe(25);
+  });
+});
+
+describe("⑧ réserve 2 — verrou illisible : inconnu = l'affichage d'aujourd'hui, nouvel essai au plus une fois par minute", () => {
+  it("lecture pas sûre (null) : rien de figé ; pas de second essai avant une minute ; puis l'essai aboutit", async () => {
+    urlaubMonatZuFestSetzen(true);
+    let t = 1_000_000; vi.spyOn(Date, "now").mockImplementation(() => t);
+    const antworten = [null, ZU_NOV]; let n = 0;
+    _urlaubMonateZuLaderSetzen(async () => antworten[n++]);
+    expect(effektiv(konto(), ["2027-11-01"])).toBe(4); await flush();
+    expect(n).toBe(1);
+    expect(effektiv(konto(), ["2027-11-01"])).toBe(4); await flush();
+    t += URLAUB_MONAT_ZU_NEUVERSUCH_MS - 1;
+    expect(effektiv(konto(), ["2027-11-01"])).toBe(4); await flush();
+    expect(n).toBe(1);
+    t += 1;
+    expect(effektiv(konto(), ["2027-11-01"])).toBe(4); await flush();
+    expect(n).toBe(2);
+    expect(effektiv(konto(), ["2027-11-01"])).toBe(5);
+  });
+  it("lecture qui lève : inconnu aussi, nouvel essai une minute plus tard", async () => {
+    urlaubMonatZuFestSetzen(true);
+    let t = 5_000_000; vi.spyOn(Date, "now").mockImplementation(() => t);
+    let n = 0; _urlaubMonateZuLaderSetzen(async () => { n++; throw new Error("401"); });
+    urlaubMonatZu("2027-11"); await flush(); urlaubMonatZu("2027-11"); await flush();
+    expect(n).toBe(1);
+    t += URLAUB_MONAT_ZU_NEUVERSUCH_MS; urlaubMonatZu("2027-11"); await flush();
+    expect(n).toBe(2);
+  });
+  it("une carte lue PAS sûrement (le repli {}) ne fige pas « tout ouvert »", async () => {
+    urlaubMonatZuFestSetzen(true);
+    urlaubMonateZuMerken({}, false);
+    let n = 0; _urlaubMonateZuLaderSetzen(async () => { n++; return ZU_NOV; });
+    expect(urlaubMonatZu("2027-11")).toBe(false); await flush();
+    expect(n).toBe(1);
+    expect(urlaubMonatZu("2027-11")).toBe(true);
   });
 });
