@@ -38,7 +38,7 @@ import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlin
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
 import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
-import { zuweisungAvise } from "./planStille.js"; import { entferntWiederAn, wiederNachEntzug, entferntGlockenLesen, entferntGlockenZurueckziehen } from "./entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS)
+import { zuweisungAvise } from "./planStille.js"; import { aviseNurOffenLeser } from "./aviseNurOffen.js"; import { entferntWiederAn, wiederNachEntzug, entferntGlockenLesen, entferntGlockenZurueckziehen } from "./entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS)
 import { notificationsRepository } from "../notifications/repository.js";
 import { sGet, sSet, frischGelesen } from "../../lib/storage.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { waOhneKarteUmhaengen } from "../../lib/bugs947/umbenennen.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js"; import { nachVersandStrengAn } from "./nachVersandStreng.js"; import { kopieNurEigeneAn, tagNurEigeneKopie } from "./kopieNurEigene.js";   //  12.11 : read_from["schicht:nach_versand_streng"] (20261111430000) — P25 et D5 (P18) se suivent sur cette ligne
 
@@ -928,7 +928,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  la Mitteilung (`add`). Avant, en « nurNeue », elle sonnait chez chaque
   //  homme planifié — celui qui avait déjà son plan était redérangé.
   const empfangen = new Set(add.map((a) => a.maId)); const idNachName = new Map(add.map((a) => [namensSchluessel(a.name), a.maId]));   //  11.11 (audit F1) : la case SANS identifiant (import Excel, semaine ancienne) retombe sur le nom, comme la Mitteilung — sa cloche se taisait
-  const avise = zuweisungAvise(einsaetze.filter((e) => e && (e.maId ? empfangen.has(e.maId) : idNachName.has(namensSchluessel(e.name)))).map((e) => (e.maId ? e : { ...e, maId: idNachName.get(namensSchluessel(e.name)) })), { wi });
+  const nochZuBestaetigen = await aviseNurOffenLeser({ week, statusMap }); const avise = zuweisungAvise(einsaetze.filter((e) => e && (e.maId ? empfangen.has(e.maId) : idNachName.has(namensSchluessel(e.name))) && nochZuBestaetigen(e)).map((e) => (e.maId ? e : { ...e, maId: idNachName.get(namensSchluessel(e.name)) })), { wi });   //  audit BEST 28.11 (einsatzsteuerung:avis_nur_offen_1128, AUS : toujours vrai, rien lu) : une Schicht déjà « bestätigt » ne repart pas dans la cloche « bitte bestätigen » (aviseNurOffen.js)
   //  06.11.2026 · notif-bout-en-bout A3 (Audit C.aud-notif) : une cloche qui
   //  n'a pas pu partir ne se tait plus dans la console — l'écran le dit, avec
   //  les noms. La Mitteilung reste envoyée (elle est posée) ; seule la cloche
