@@ -1,0 +1,50 @@
+// Edge Function "netz-vorschlaege" — NETZ 1c (concept Josan-Netz ; option A retenue par M3 le 28.11, conditions a–g).
+// Un passage : lit la LAGE (tagesbericht_netz_lage), calcule les PROPOSITIONS avec le noyau pur src/lib/zwilling
+// (importé tel quel, SANS COPIE : netzLauf.js → verdrahtungKern.js → netzBasis.js ; drahtVorschlaege.js ;
+// l'instantané généré netzKern.gen.json), puis les écrit (tagesbericht_netz_vorschlaege_schreiben). Rien ne démarre
+// seul : stufe ≤ 1, la GF accepte par le départ existant.
+//  · bancs : src/lib/zwilling/__tests__/netz-lauf.test.js (le noyau), netz-1c-vorschlaege-pglite.test.js (la base),
+//    netz-1c-deno.test.js (ce fichier et le noyau se résolvent et tournent dans Deno, sans React ni Vite).
+//
+// LIVRÉE PRÊTE, NI DÉPLOYÉE NI PLANIFIÉE. Déploiement et planification : gestes de M3, staging d'abord :
+//
+//   npx supabase functions deploy netz-vorschlaege --project-ref <ref du monde> --use-api
+//   update public.tagesbericht_netz_uhr set edge_url = 'https://<ref du monde>.supabase.co/functions/v1/netz-vorschlaege' where id = 1;
+//   -- secret au Vault (nom netz_vorschlaege_schluessel) = la valeur de SUPABASE_SERVICE_ROLE_KEY de la plateforme (sb_secret_…)
+//   select cron.schedule('netz-vorschlaege', '*/15 * * * *', $$select public.tagesbericht_netz_ticken()$$);
+//   -- allumer (absente = AUS) : read_from["tagesbericht:netz"] = "an"
+//
+// PORTE (modèle tagesbericht-anhang-loeschen) : seul un appel portant la clé injectée par la plateforme
+// (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>, clé « secret » sb_secret_…) est servi ; sinon 401. Pas de CORS :
+// aucun appel du navigateur. Env injectés par la plateforme : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. Aucun secret
+// dans le dépôt. Journal : des nombres seulement — jamais un type d'objet, un id, un nom.
+// PAIE : aucun lien (la LAGE ne contient aucune table de paie ; un lien de paie a stufe 0 et ne produit rien).
+
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { netzLauf, LAUF_VERSION } from "../../../src/lib/zwilling/netzLauf.js";
+import { DRAHT_VORSCHLAEGE } from "../../../src/lib/zwilling/drahtVorschlaege.js";
+import KERN from "../../../src/lib/zwilling/netzKern.gen.json" with { type: "json" };
+
+Deno.serve(async (req: Request) => {
+  if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  const url = Deno.env.get("SUPABASE_URL") || "";
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  if (!url || !key) return Response.json({ fehler: "env fehlt" }, { status: 500 });
+  if ((req.headers.get("authorization") || "") !== `Bearer ${key}`) return new Response("Unauthorized", { status: 401 });
+  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const bis = new Date().toISOString();
+  try {
+    const { data: lage, error: e1 } = await sb.rpc("tagesbericht_netz_lage", { p_bis: bis });
+    if (e1) throw e1;
+    if (lage && (lage as { aus?: boolean }).aus) return Response.json({ version: LAUF_VERSION, aus: true });
+    const r = netzLauf({ lage, register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
+    const { data: geschrieben, error: e2 } = await sb.rpc("tagesbericht_netz_vorschlaege_schreiben",
+      { p_zeilen: r.zeilen, p_bis: bis, p_zaehler: r.zaehler });
+    if (e2) throw e2;
+    console.log(JSON.stringify({ fn: "netz-vorschlaege", ...r.zaehler, ...(geschrieben || {}) }));
+    return Response.json({ version: LAUF_VERSION, ...r.zaehler, ...(geschrieben || {}) });
+  } catch {
+    console.log(JSON.stringify({ fn: "netz-vorschlaege", ereignis: "abbruch" }));
+    return Response.json({ version: LAUF_VERSION, fehler: "Abbruch" }, { status: 500 });
+  }
+});
