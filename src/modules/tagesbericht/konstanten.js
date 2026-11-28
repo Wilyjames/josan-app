@@ -108,8 +108,11 @@ export const HINWEIS_FASSUNG = 1;
  *  AUS, donc aucune bascule par clé. Textfassung 4 (20261126240000, validée par la propriétaire le 26.11) : un
  *  paragraphe neuf « Übergabe und Rückgabe » après « Wer sieht was » (Übergabe-Notiz, « Gelesen und übernommen »,
  *  Rückgabe-Notiz : 20261126230000), et la Vertretung voit aussi la Übergabe-Notiz — « je nach Einstellung » par
- *  « Sobald diese Funktionen eingeschaltet sind » : aucune bascule par clé. */
-export const HINWEIS_TEXT_FASSUNG = 4;
+ *  « Sobald diese Funktionen eingeschaltet sind » : aucune bascule par clé. Textfassung 5 (20261128301000, décision de
+ *  la propriétaire du 28.11) : un paragraphe neuf « Anhänge » après « Übergabe und Rückgabe » (quoi, pourquoi, qui lit,
+ *  conservation comme le Bericht, « Entfernen » = effacement immédiat et définitif, Art. 17 : 20261128300000) — « Sobald
+ *  diese Funktion eingeschaltet ist » : aucune bascule par clé. */
+export const HINWEIS_TEXT_FASSUNG = 5;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
 /** Le texte (Art. 13 DSGVO), en TEXTE NU — jamais de HTML : un paragraphe par bloc séparé d'une ligne vide, chacun
@@ -140,6 +143,15 @@ export const HINWEIS_TEXT = [
     + "verfassenden Person. Nenne in diesen Notizen keinen Grund der Abwesenheit; sie stehen in „Meine Daten“ der "
     + "verfassenden Person und werden bis zum Ende des dritten Kalenderjahres nach dem letzten Tag der Abwesenheit "
     + "aufbewahrt; Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
+  "Anhänge: Sobald diese Funktion eingeschaltet ist, kannst du an deinen Bericht eines Tages Dateien anhängen (PDF, "
+    + "Foto, Word oder Excel; höchstens 10 MB je Datei und 10 je Tag). Gespeichert werden die Datei, ihr Name, Typ und "
+    + "Größe und wann sie angehängt wurde. Sie dienen wie dein Bericht der Dokumentation deiner Büroarbeit und der "
+    + "Abstimmung im Büro. Lesen können sie du, die Geschäftsführung und die Administration; wer dich vertritt, sieht "
+    + "sie nie. Sie stehen in „Meine Daten“. Aufbewahrung: wie dein Bericht, bis zum Ende des dritten Kalenderjahres "
+    + "nach dem Berichtstag; danach werden Datei und Angaben gelöscht. Mit „Entfernen“ kannst du einen Anhang jederzeit "
+    + "zurückziehen: Datei und Angaben werden sofort und endgültig gelöscht (Art. 17 DSGVO); es bleibt nur ein Vermerk "
+    + "ohne Inhalt — wer wann einen Anhang welcher Größe gelöscht hat, nie der Dateiname. Rechtsgrundlage: wie oben, "
+    + "Art. 6 Abs. 1 lit. b DSGVO.",
   "Wie lange: Berichte (Texte, Status, Uhrzeiten, Änderungsvermerke) und Erinnerungen bis zum Ende des dritten "
     + "Kalenderjahres nach dem Berichtstag, danach werden sie gelöscht. Entwürfe auf deinem Gerät höchstens 14 Tage; "
     + "beim Abmelden werden sie sofort gelöscht. Vorschläge, die du nicht übernimmst, 90 Tage. Wenn du einen Text "

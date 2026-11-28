@@ -87,7 +87,7 @@ export default function AnhaengeBlock({ datum, profilId = null, nurLesen = false
   async function entfernen(a) {
     setAktionFehler(null);
     const ja = await frage({ titel: tt("Anhang „{name}“ entfernen?").replace("{name}", a.name),
-      text: tt("Die Datei wird aus dem Tagesbericht entfernt und archiviert."), okLabel: tt("Entfernen"), abbrechenLabel: tt("Abbrechen"), gefahr: false });
+      text: tt("Die Datei wird sofort und endgültig gelöscht."), okLabel: tt("Entfernen"), abbrechenLabel: tt("Abbrechen"), gefahr: false });
     if (!ja) return;
     const r = await anhangRepository.archivieren({ id: a.id });
     if (!lebt.current) return;

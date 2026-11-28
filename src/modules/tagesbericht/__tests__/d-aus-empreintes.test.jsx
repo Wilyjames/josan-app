@@ -221,14 +221,15 @@ const EMPREINTE = {
 // Art. 13 v3 (M9, 20261126210000) : la carte du Hinweis montre le texte v3 (sans clé) ; remesuré, le texte v2 remis redonne
 // les empreintes d’avant à l’octet. Art. 13 v4 (M9, 20261126240000) : de même avec le texte v4 (paragraphe « Übergabe und
 // Rückgabe », phrase de la Vertretung) ; le texte v3 et la Fassung 3 remis (la carte
-// affiche « Fassung x.<texte> ») redonnent les empreintes v3 à l’octet.
+// affiche « Fassung x.<texte> ») redonnent les empreintes v3 à l’octet. Art. 13 v5 (20261128301000) : de même avec le texte
+// v5 (paragraphe « Anhänge ») ; le texte v4 et la Fassung 4 remis redonnent les empreintes v4 à l’octet (vérifié).
 const MEIN_DATENSCHUTZ_AN = Object.freeze({
-  "mein tag": "ad9c2bdf8764c044839bbbdcd0a0d0c06da37d4e4f7dd0e5d359f6af4602bfea",
-  "mein kw": "15211fd7cfe141c6d6a31398bce4aa8e72420d45a5bf4d8201acb876b1dfa1c7",
-  "mein monat": "d18a82f8251e524fe74dd493a8d4b5bb3649e7c021e83e7ccf5471fcd7dbd99c",
-  "mein jahr": "65875c93badfd0404ee3d886e74bcfce318887f3bd1f4ea778da1f0358a9c8f5",
-  "mein gestern": "e004c146bccdcba42e9db476e51680471be23ba221c6a98205e6aa3dce3e3c68",
-  "mein band": "bf2fe5d66abb1bb04c9ebdc9a759624e7737cb0377ad6a495f6011f8a93e34cf",
+  "mein tag": "b42e3eb4a39a9c71c807a13a052ba942d024dd8db3eacc7b5d251a1f908815fa",
+  "mein kw": "55cef731cb26354558695943159ad5695d194c20a75fd199ca6f79a24c1e8052",
+  "mein monat": "46e377d3a7e89d488b11105f130755b083ed7f179d269d783fc4175f691a338a",
+  "mein jahr": "be884f856daa17eb1061c0b6c45f8fe311ac22a935ddaae924bd42c37b4b4c6c",
+  "mein gestern": "86a04351b233ef4374c86b4805e6033d6a3956551b4037652e992c5b290a537f",
+  "mein band": "27213857b4d4c72538f2f7d9a0c6cfdb368e7464da98a50209765353d2021d04",
 });
 const ECARTS = Object.freeze({
   "andere an": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },

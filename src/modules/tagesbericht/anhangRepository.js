@@ -11,7 +11,8 @@
 //    ③ « bestaetigen » : tagesbericht_anhang_bestaetigen(id) — le serveur relit l'objet et sa taille.
 //  Un pas tombé rend `{ fehler, code }` : rien n'est montré comme joint tant que ③ n'a pas répondu.
 //  OUVRIR : une URL signée COURTE (ANHANG_URL_S, 2 min), demandée au moment du clic (la policy SELECT juge : soi, ou
-//  la leitung). RETIRER : tagesbericht_anhang_archivieren(id) — le fichier reste au bucket, plus rien ne le rend.
+//  la leitung). RETIRER : tagesbericht_anhang_archivieren(id) — depuis 20261128300000 (Art. 17) un EFFACEMENT : la ligne
+//  part, le chemin du fichier va dans la file que vide supabase/functions/tagesbericht-anhang-loeschen.
 //
 //  DÉMO (mode démo de la maison) : un petit magasin en mémoire, aux mêmes formes et aux mêmes refus de limite ; le
 //  fichier reste dans l'onglet (URL d'objet du navigateur), rien ne part.
@@ -87,8 +88,9 @@ const demoPorte = {
   archivieren({ id }) {
     const a = DEMO.liste.find((x) => x.id === id && x.profil === "ich");
     if (!a) return { fehler: "Keine Berechtigung — nur die eigenen Anhänge", code: "42501" };
-    a.archiviert = true;
-    return { id, archiviert: true };
+    DEMO.liste.splice(DEMO.liste.indexOf(a), 1);   // Art. 17 (20261128300000) : effacé, plus seulement archivé
+    try { if (a._url && typeof URL !== "undefined" && URL.revokeObjectURL) URL.revokeObjectURL(a._url); } catch { /* rien à libérer */ }
+    return { id, archiviert: true, geloescht: true };
   },
 };
 
@@ -132,7 +134,7 @@ export const anhangRepository = Object.freeze({
     const url = r && (r.signedUrl || r.signedURL);
     return url ? { url } : { fehler: OFFEN_NICHT, code: null };
   },
-  /** Retirer SA pièce jointe (archiviert_am ; le fichier reste). → { id, archiviert } | { fehler, code } */
+  /** Retirer SA pièce jointe = l'effacer (Art. 17, 20261128300000). → { id, archiviert, geloescht } | { fehler, code } */
   archivieren({ id } = {}) {
     if (demoAktiv()) return demo(() => demoPorte.archivieren({ id }), { schreibt: true });
     return aufruf(ENTFERNT_NICHT, (s) => s.rpc("tagesbericht_anhang_archivieren", { p_id: id }));

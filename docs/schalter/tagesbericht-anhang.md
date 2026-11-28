@@ -31,17 +31,18 @@ Wunsch der Inhaberin vom 27.11.2026: „dans le Tagesbericht on doit pouvoir upl
 - **Team › Lesen › Tag (Leitung):** dieselbe Liste, nur „Öffnen“ (signierte URL, 2 Minuten gültig).
 - **Rechte = die des Tagestextes:** die Person liest und schreibt an IHREN Tagen; die Leitung (`sonder.vollzugriff`) liest; eine Vertretung schreibt an ihren EIGENEN Tag und sieht nie die Anhänge der Inhaberin / des Inhabers; Mitarbeiter-Konto, inaktives Konto, anon: nichts.
 - **Grenzen (Server und Bucket):** 10 MB je Datei; 10 je Tag (eine angekündigte, nie angekommene Datei zählt 30 Minuten); Typen pdf, jpg/jpeg, png, heic/heif, docx, xlsx — Endung UND MIME-Typ müssen passen.
-- **Entfernen = archivieren** (`archiviert_am`, `archiviert_von`): Zeile und Datei bleiben, nichts gibt sie mehr heraus. **Kein DELETE**: keine Löschrechte an der Tabelle, keine DELETE- und keine UPDATE-Policy im Bucket (eine abgelegte Datei wird nie überschrieben).
+- **Entfernen = löschen (Art. 17, ab `20261128300000_tagesbericht_anhang_loeschen.sql`, Entscheidung der Inhaberin vom 28.11.2026):** nur die Person selbst (wie bisher). In einer Transaktion: der Pfad der Datei kommt in `tagesbericht_anhang_loeschauftraege`, die Zeile wird gelöscht, in `tagesbericht_loeschprotokoll` bleibt ein Vermerk ohne Inhalt (`zahlen.art = 'anhang_entfernt'`: anhang_id, von, groesse, hochgeladen — nie Name, Typ, Pfad oder Berichtstag). Wiederholung = dieselbe Antwort. Die Datei entfernt der Prozess `supabase/functions/tagesbericht-anhang-loeschen` über die Storage-API (siehe dort, Kopf von `index.ts`: Deploy-Befehl). Weiterhin keine Löschrechte an der Tabelle für Clients, keine DELETE- und keine UPDATE-Policy im Bucket. Vor `20261128300000`: Entfernen = archivieren (`archiviert_am`), Zeile und Datei bleiben.
 - **Lohn: kein Bezug.** Keine Tabelle, keine Funktion von Lohn, Urlaub, Abwesenheit, Zeitbefund oder Stundenzettel. **Kein neues Recht.**
 
 ## Offen (eigener Lot)
 
-- **Aufbewahrung:** `tagesbericht_aufbewahrung_purgen` kennt die Anhänge nicht. Die Fremdschlüssel `tag_id → tagesbericht_tage` hält eine echte Löschung eines Tages mit Anhang an (`23503`, alles zurückgerollt) — besser als eine verwaiste Datei. Vor der ersten echten Löschung (`tagesbericht:aufbewahrung_loeschen`, heute nicht gesetzt) die Löschung erweitern (Zeilen + Objekte über die Storage-API).
-- **Auskunft (Art. 15/20):** die Liste der eigenen Anhänge ist noch nicht Teil von `tagesbericht_auskunft`.
+- **Aufbewahrung und Auskunft:** erledigt durch `20261128150000` (Anhänge in Purge und Auskunft). Die Datei-Löschung über die Storage-API: `supabase/functions/tagesbericht-anhang-loeschen` (geliefert, weder deployt noch geplant).
+- **Art. 13:** Textfassung 5 (`20261128301000`) nennt die Anhänge.
 
 ## Beweise
 
 - `src/modules/tagesbericht/__tests__/anhang-pglite.test.js` — ① AUS / 42501, Bucket zu; ② selbst ankündigen, ablegen, bestätigen, lesen; andere Büro-Person (Vertretung) nein; Leitung liest (RPC und Objekt), entfernt nicht; Mitarbeiter, anon nein; ③ 10 MB, Typen, 10 je Tag, Zukunft, ungespeicherter Tag, Datei nicht angekommen; ④ archivieren, Datei bleibt, kein DELETE / UPDATE für niemanden; ⑤ SECURITY DEFINER, `search_path ''`, Rechte, Bucket privat 10 MB / 7 Typen, nur SELECT- und INSERT-Policy; ⑥ Hin / Rück / Wieder-hin.
+- `src/modules/tagesbericht/__tests__/anhang-loeschen-pglite.test.js` — Entfernen = löschen (Art. 17): Rechte wie bisher, Zeile weg, Pfad in der Warteschlange, Vermerk ohne Inhalt, Auskunft ohne sie; der Prozess der Warteschlange (begrenzt, idempotent, Zeile erst nach dem Entfernen, Protokoll ohne Namen); Hin / Rück / Wieder-hin.
 - `src/modules/tagesbericht/__tests__/anhang-ansicht.test.jsx` — AUS = dieselben Bytes; AN: Zone, Knopf, `accept`; Zukunft nichts; Lesen ohne Knopf; Gesten (Senden über `hochladen(datum, datei)`, Absagen ohne Versand, Entfernen, Öffnen); Porte (RPC-Namen, `p_*`, Bucket).
 
 ## Vor dem Einschalten
@@ -63,4 +64,4 @@ update public.app_config set value = value || '{"tagesbericht:anhang":"an"}'::js
 update public.app_config set value = value || '{"tagesbericht:anhang":"aus"}'::jsonb where key = 'read_from';
 ```
 
-Anhänge und Dateien bleiben (nie gelöscht). Beim Wiedereinschalten gilt alles wieder.
+Anhänge und Dateien bleiben (außer den von ihrer Person entfernten: gelöscht, Datei in der Warteschlange). Beim Wiedereinschalten gilt alles wieder.
