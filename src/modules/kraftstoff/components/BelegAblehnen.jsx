@@ -110,7 +110,7 @@ export function AblehnungVerlauf({ beleg }) {
   if (!l.length) return null;
   return l.map((x) => (
     <div key={x.protokollId} className="hint" data-anker="kraftstoff.beleg-ablehnung-verlauf">
-      ✕ {tt("Beleg abgelehnt")}: {tt(x.grund)}{x.belegBetrag != null ? ` · ${euro(x.belegBetrag)}` : ""}
+      ✕ {tt(x.teilannahme ? "Teilweise angenommen — ein Teil abgelehnt" : "Beleg abgelehnt")}: {tt(x.grund)}{x.belegBetrag != null ? ` · ${euro(x.belegBetrag)}` : ""}{x.teilannahme && x.betragAngenommen != null ? ` → ${euro(x.betragAngenommen)}` : ""}
       {" — "}{x.kommentar}{x.von ? " · " + x.von : ""}{x.kontoKorrektur ? ` · ${tt("Konto")} +${euro(x.kontoKorrektur)}` : ""}
       {" "}<span className="fns">{tsLabel(x.am)}</span>
     </div>));

@@ -8,6 +8,7 @@ import { euro, tsLabel } from "../../lib/format.js";
 import { belegDifferenz, belegBasis } from "../kraftstoff/logic.js";
 import { belegDateien } from "./belegDateien.js";
 import { letzteAblehnung } from "../kraftstoff/belegAblehnen.js";   // M3 28.11 : le Beleg REFUSÉ (kraftstoff:beleg_ablehnen) — rien sans refus
+import OffenOhneBeleg from "../kraftstoff/components/OffenOhneBeleg.jsx";   // M3 28.11 : le reste sans Tankbeleg (kraftstoff:beleg_teilannahme_1128, AUS : rien)
 
 /** « Tankbeleg abgelehnt: <Grund> » avec le commentaire du Kraftstoff-Manager, sur la case redevenue « fehlt ». */
 function AblehnungBlock({ beleg: b }) {
@@ -28,7 +29,7 @@ export default function TankBelegAkte({ anfrage: a, toast }) {
   const ansicht = useDateiAnsicht({ toast });
   const b = a && a.beleg;
   if (!b) return null;
-  if (b.status === "fehlt") return <AblehnungBlock beleg={b} />;   // sans refus : null, comme avant
+  if (b.status === "fehlt") return <><AblehnungBlock beleg={b} /><OffenOhneBeleg anfrage={a} className="mx-sd-warn sm" /></>;   // sans refus : null, comme avant · M3 28.11 : AUS, OffenOhneBeleg = null
   const dateien = belegDateien(b);
   const diff = belegDifferenz(b.belegBetrag, belegBasis(b));
   return (
@@ -38,6 +39,7 @@ export default function TankBelegAkte({ anfrage: a, toast }) {
         <b>{b.belegBetrag != null ? euro(b.belegBetrag) : "eingereicht"}</b>
         {diff < 0 && <span>{"Differenz " + euro(diff)}</span>}
       </div>
+      <OffenOhneBeleg anfrage={a} />
       {dateien.length > 0 && <div data-akte="dateien">
         {dateien.map((id, i) => (
           <button key={id} type="button" className="mx-btn line" data-a="tkDatei" disabled={ansicht.laedt === String(id)}

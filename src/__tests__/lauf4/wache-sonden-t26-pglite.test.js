@@ -149,7 +149,23 @@ describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () =>
     expect(a.map((r) => r.tgname)).toEqual(ZWEI);
     const heuteFn = await gardeFn(prodHeute);
     expect(await gardeFn(prodMit)).toEqual(heuteFn);
-    expect(await gardeFn(numerisch)).toEqual(heuteFn);
+    // RECALAGE NOMMÉ (M3 KV2, 28.11.2026, à valider par le coordinateur) : 20261128400200 (clé kraftstoff:beleg_teilannahme_1128, AUS)
+    // GREFFE la garde L-D3 (pg_get_functiondef + replace, marque) — la Gutschrift du MA reste le rebooking exact d'un Nachreichen, admise
+    // aussi sur le reste ouvert d'une Teilannahme. Tant qu'elle n'est PAS au registre de la prod, le numérique la porte et la prod non :
+    // le numérique, CETTE greffe nommée défaite mot pour mot (exactement une fois), = la prod d'aujourd'hui ; toute autre différence tombe.
+    const AUSSTEHEND = PROD_VERSIONEN.has("20261128400200") ? [] : [["lohndroits_kraftstoff_konto_garde",
+      "if ob is null or nb is null or (coalesce(ob ->> 'status', '') <> 'eingereicht' and not public.kraftstoff_beleg_teil_nachreichen(ob, nb)) then /* 400200 teilannahme */",
+      "if ob is null or nb is null or coalesce(ob ->> 'status', '') <> 'eingereicht' then"]];
+    const heuteT = await gardeText(prodHeute);
+    for (const r of await gardeText(numerisch)) {
+      let d = r.d;
+      for (const [fn, neu, alt] of AUSSTEHEND) {
+        if (!d.includes("FUNCTION public." + fn + "(")) continue;
+        expect(d.split(neu).length - 1, fn + " : greffe en attente présente une fois").toBe(1);
+        d = d.replace(neu, alt);
+      }
+      expect(d, "numérique = prod d'aujourd'hui : " + r.tgname).toBe(heuteT.find((x) => x.tgname === r.tgname).d);
+    }
     const vorText = await gardeText(prodOhne);
     const heute = await gardeText(prodMit);
     expect(heute.map((r) => r.tgname)).toEqual(ZWEI);

@@ -1,12 +1,14 @@
 // FIX-TANK 08.11 (n°8) : les règles de la feuille palette du Beleg (TankBlattBeleg.jsx), sans composant (fast refresh).
 import { tt } from "../../i18n.js";
 import { belegEinreichbar } from "../kraftstoff/logic.js";
+import { belegTeilannahmeAn, teilOffen } from "../kraftstoff/belegTeilannahme.js";   // M3 28.11 (AUS : rien)
 
 /** Quelle porte la feuille ouvre-t-elle ? « einreichen » (Beleg manquant), « nachreichen » (n°249), sinon null. */
 export function belegModus(a) {
   if (!a || !a.transaktion) return null;
   if (belegEinreichbar(a)) return "einreichen";   // HOTFIX 11.11 : aussi avant la Schicht (plein la veille), voir belegEinreichbar
   if (a.beleg && a.beleg.status === "eingereicht") return "nachreichen";
+  if (a.beleg && belegTeilannahmeAn() && teilOffen(a.beleg)) return "nachreichen";   // M3 28.11 : le reste ouvert d'une Teilannahme (kraftstoff:beleg_teilannahme_1128)
   return null;
 }
 

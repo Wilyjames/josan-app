@@ -18,6 +18,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { AblehnungHinweis } from "./BelegAblehnen.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen
+import OffenOhneBeleg from "./OffenOhneBeleg.jsx"; import { belegTeilannahmeAn, teilOffen } from "../belegTeilannahme.js";   // M3 28.11 : le reste sans Tankbeleg (kraftstoff:beleg_teilannahme_1128, AUS : rien)
 import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../tagAbsage.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
 import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
@@ -521,7 +522,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             </div>
             {tagAbsageAn() && fahrtenAbgesagtDer(a).length > 0 && <div className="kf-abl" data-testid="kf-tag-absage">✕ {tt("Abgesagt")}: {absageText(fahrtenAbgesagtDer(a))}</div>}{a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
-            <AblehnungHinweis beleg={a.beleg} />{/* M3 28.11 : « abgelehnt: <Grund> — Kommentar » (rien sans refus, kraftstoff:beleg_ablehnen) */}
+            <AblehnungHinweis beleg={a.beleg} />{/* M3 28.11 : « abgelehnt: <Grund> — Kommentar » (rien sans refus, kraftstoff:beleg_ablehnen) */}<OffenOhneBeleg anfrage={a} />{/* M3 28.11 : « Noch ohne Tankbeleg: … » (AUS : rien) */}
             {tuer && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}
             {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
@@ -564,8 +565,8 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   </div>))}
                 {/* n°249 : la porte du ticket retrouvé plus tard — ouverte tant
                      que le gestionnaire n'a pas tranché, fermée ensuite. */}
-                {a.beleg.status === "eingereicht" && !nurLesen &&
-                  <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}
+                {(a.beleg.status === "eingereicht" || (belegTeilannahmeAn() && teilOffen(a.beleg))) && !nurLesen &&
+                  <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}{/* M3 28.11 : + le reste ouvert d'une Teilannahme (AUS : comme avant) */}
               </div>
             )}
           </div>
