@@ -357,6 +357,14 @@ export function tagesberichtAblaufAn() {
   try { return tagesberichtAn() && schalterAn(ABLAUF_SCHALTER) === true; } catch { return false; }
 }
 
+/** NETZ (GO de M3, 29.11) : « Vorschläge des Netzes » — la clé propre `tagesbericht:netz`, effective seulement avec
+ *  le module ET `tagesbericht:ablauf` (une proposition ouvre un Ablauf). Absente : les écrans d'hier, rien de monté.
+ *  Le serveur juge de toute façon (tagesbericht_netz_an : 42501). */
+export const NETZ_SCHALTER = "tagesbericht:netz";
+export function tagesberichtNetzAn() {
+  try { return tagesberichtAblaufAn() && schalterAn(NETZ_SCHALTER) === true; } catch { return false; }
+}
+
 // ============================================================
 //  SECTION E4 · ZIELGESPRÄCH (25.11.2026) — clé PROPRE `tagesbericht:zielgespraech`, effective seulement avec
 //  `tagesbericht:modul` ET `tagesbericht:ziele`. Absente (ou autre valeur que "an") : Mein Tagesbericht et l'onglet

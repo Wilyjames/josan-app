@@ -60,12 +60,13 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
-import { tagesberichtAblaufAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAblaufAn, tagesberichtNetzAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import { tagesberichtRueckgabeAn } from "../schalter.js";
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
 import WochenVorrat from "./WochenVorrat.jsx";
 import AuftraegeBlock from "./AuftraegeBlock.jsx";
 import MeineAblaufSchritte from "./MeineAblaufSchritte.jsx";
+import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : le Büro lit les propositions, sans geste
 import UebergabeNotiz from "./UebergabeNotiz.jsx";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
@@ -259,7 +260,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
   const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
-  const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
+  const ablaufAn = !nurLesen && tagesberichtAblaufAn();
+  const netzAn = ablaufAn && tagesberichtNetzAn();   // NETZ : clé AUS → rien de monté (l'écran d'hier)   // G2 : sans la clé (ou en lecture), l'écran d'hier
   const uebergabeNotiz = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
   // Konzept-Rest B : la Rückgabe-Notiz (clé tagesbericht:rueckgabe) vit dans la même case que l'Übergabe ; les deux clés
   //  AUS : `uebergabe` est celui d'hier, mêmes octets
@@ -436,7 +438,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
             {/* DESIGN3 (M3, audit n° 13) : en tête, seulement les brouillons (F1) et les Ablauf-Schritte ; « Wer liest meinen
                 Bericht? » descend EN BAS de la colonne (case [data-zwei=fuss], hors contrat §4 : un attribut, pas une classe) */}
-            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} /></> : entwuerfeBand}
+            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} />{netzAn ? <NetzVorschlaege /> : null}</> : entwuerfeBand}
             {kontext.vertretung}
             {/* DESIGN3 (audit n° 2) : l'Übergabe/Rückgabe vit dans la vue Tag seulement. Hors Tag elle reste MONTÉE mais
                 cachée (hidden) : une note en cours de saisie survit au passage par KW, Monat ou Jahr (R1 du k97p). */}
@@ -500,7 +502,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
           aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
       {/* G2 : « Meine Ablauf-Schritte » partage la MÊME case (clé AUS : la case d'hier, mêmes useId, mêmes octets) */}
-      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
+      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} />{netzAn ? <NetzVorschlaege /> : null}</> : hinweisFach}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}

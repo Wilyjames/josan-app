@@ -18,6 +18,8 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucun
 import { tagesberichtRepository, istFehler } from "../repository.js";
 import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_TEXT } from "../ablaufRepository.js";
 import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
+import { tagesberichtNetzAn } from "../schalter.js";
+import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : les propositions du réseau
 
 const STAND_TEXT = Object.freeze({
   erledigt: "Erledigt", offen: "Offen", wartet: "Wartet auf Weitergabe", spaeter: "Später", storniert: "Storniert",
@@ -35,8 +37,9 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
 
 /** @param {{ repo?: object, gesten?: object, stamm?: object, ich?: object,
  *           start?: { modelle?, funktionen?, laufend? } }} props — `start` : l'état d'ouverture (bancs, rendu serveur). */
-export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null } = {}) {
+export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null, netz = null } = {}) {
   const [ich] = useState(() => ichVon(ichProp));
+  const [netzAn] = useState(() => (netz === null ? tagesberichtNetzAn() : netz === true));   // clé AUS : rien de monté
   const [modelle, setModelle] = useState(() => (start && Array.isArray(start.modelle) ? start.modelle : null));
   const [funktionen, setFunktionen] = useState(() => (start && Array.isArray(start.funktionen) ? start.funktionen : []));
   const [laufend, setLaufend] = useState(() => (start && Array.isArray(start.laufend) ? start.laufend : []));
@@ -124,6 +127,8 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   return (
     <div className="tb-stamm" data-anker="tagesbericht.ablauf">
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+      {netzAn ? <NetzVorschlaege darfEntscheiden modelle={modelle || []} funktionen={funktionen} ich={ich} gesten={gesten}
+        onGestartet={laden} start={start && Array.isArray(start.vorschlaege) ? start.vorschlaege : null} /> : null}
 
       <section className="tb-ablauf" aria-label={tt("Ablaufvorlagen")}>
         <div className="tb-ablauf-kopf">

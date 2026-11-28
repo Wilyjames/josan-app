@@ -94,7 +94,9 @@ describe("① clé AUS = l'écran d'hier ; clé AN : l'onglet et le bloc", () =>
     const quelle = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/MeinTagesbericht.jsx"), "utf8");
     expect(quelle).toMatch(/const ablaufAn = !nurLesen && tagesberichtAblaufAn\(\);/);
     // la case du Hinweis partagée (F1) : clé AUS = la case d'hier, mêmes useId (banc schnell-ansicht, empreintes)
-    expect(quelle).toMatch(/\{ablaufAn \? <>\{hinweisFach\}<MeineAblaufSchritte heute=\{heute\} \/><\/> : hinweisFach\}/);
+    // NETZ (M9 29.11) : « Vorschläge des Netzes » s'ajoute en DERNIER enfant du fragment, sous sa clé (AUS : null) —
+    //  les enfants d'avant gardent leur place, donc leurs useId
+    expect(quelle).toMatch(/\{ablaufAn \? <>\{hinweisFach\}<MeineAblaufSchritte heute=\{heute\} \/>\{netzAn \? <NetzVorschlaege \/> : null\}<\/> : hinweisFach\}/);
   });
 });
 

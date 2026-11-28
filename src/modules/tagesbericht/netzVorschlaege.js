@@ -1,0 +1,126 @@
+// ============================================================
+//  TAGESBERICHT · NETZ — LES PROPOSITIONS DU RÉSEAU, CÔTÉ CLIENT (GO de M3, bus n24s, 29.11 ; clé tagesbericht:netz).
+//  Serveur : 20261128900300_netz_vorschlaege.sql (lesen : Leitung et Büro ; entscheiden : Leitung seule).
+//
+//  RIEN NE DÉMARRE SEUL (condition e de M3) : une proposition reste une proposition jusqu'au clic de la GF.
+//   · « Annehmen » d'un DÉPART : le départ EXISTANT de l'Ablauf (ablaufGesten.starten — la copie figée du modèle,
+//     l'étape 1, sa tâche), PUIS la décision « angenommen ». Départ refusé ⇒ la proposition reste ouverte.
+//   · « Annehmen » d'un « melden » / « beenden » : la décision seule ; le dossier n'est PAS touché — l'étape se
+//     fait dans « Laufende Abläufe » ou par la fonction elle-même (l'écran le dit).
+//   · « Verwerfen » : la décision « verworfen ».
+//  L'Anlass donné au départ : la clé de l'Anlass de la proposition quand elle tient en 40 signes, sinon l'id d'OBJET
+//  seul — le moteur reconnaît ainsi le dossier ouvert (convention D2, src/lib/zwilling/netzLauf.js `laeuft`).
+//  P5 : aucun lien, aucune vue ouverte d'ici ; la paie n'apparaît jamais (un lien de paie a stufe 0 et ne produit
+//  aucune proposition). Aucun nom de personne.
+// ============================================================
+import { DEMO } from "../../lib/storage.js";
+import { fehlerAus, istFehler } from "./repository.js";
+import { kennungAus } from "./ablauf.js";
+import { DRAHT_VORSCHLAEGE } from "../../lib/zwilling/drahtVorschlaege.js";
+
+export const NETZ_SCHALTER = "tagesbericht:netz";
+export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";
+const ENTSCHIEDEN_NICHT = "Entscheidung nicht gespeichert — bitte erneut versuchen.";
+export const NETZ_DEMO_TEXT = "Vorschläge des Netzes sind in der Demo nicht verfügbar.";
+const KENNUNG_MAX = 40;
+const txt = (v) => (v == null ? "" : String(v).trim());
+
+let bancClient = null;
+/** Bancs : poser un client simulé (sinon le client de la maison). */
+export function _bancNetzClientSetzen(c) { bancClient = c || null; }
+function demoAn() { try { return !!DEMO && !bancClient; } catch { return false; } }
+async function aufruf(generisch, rufen) {
+  if (demoAn()) return { fehler: NETZ_DEMO_TEXT, code: null };
+  let res;
+  try {
+    const supabase = bancClient || (await import("../../supabase.js")).supabase;
+    res = await rufen(supabase);
+  } catch (e) { return fehlerAus(e, generisch); }
+  const { data, error } = res || {};
+  if (error) return fehlerAus(error, generisch);
+  return data;
+}
+
+export const netzRepository = Object.freeze({
+  /** Les propositions ouvertes (Leitung et Büro). → [Vorschlag] | { fehler, code } */
+  lesen() { return aufruf(NETZ_GELESEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlaege_lesen", {})); },
+  /** La décision de la GF (Leitung seule ; « angenommen » ne démarre rien par lui-même). → { id, stand } */
+  entscheiden({ id, stand } = {}) {
+    return aufruf(ENTSCHIEDEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlag_entscheiden", { p_id: id || null, p_stand: stand || null }));
+  },
+});
+
+// ------------------------------------------------------------
+//  Lecture pure d'une proposition
+// ------------------------------------------------------------
+const QUELLE_TEXT = Object.freeze({
+  glocke: "Meldung", kalender: "Kalender", ereignis: "Ereignis", schritt: "Schritt eines Ablaufs",
+  ende: "Ende eines Ablaufs", regel: "Regel", frist: "Frist", kette: "Kette",
+});
+const KALENDER_TEXT = Object.freeze({ woechentlich: "Woche", monatlich: "Monat", quartal: "Quartal", halbjaehrlich: "Halbjahr", jaehrlich: "Jahr" });
+const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
+
+/** Le type du fait (« arbeitsunfall », « rechnung:storno », « neue_baustelle#2 »…) : la source sans sa sorte. */
+function faktTyp(v) { const q = txt(v && v.quelle); const i = q.indexOf(":"); return i < 0 ? "" : q.slice(i + 1); }
+/** L'id d'objet de la proposition (l'Anlass sans le type du fait), ou l'Anlass entier s'il n'en a pas. */
+export function objektVon(v) {
+  const a = txt(v && v.anlass); const t = faktTyp(v);
+  return t && a.startsWith(`${t}:`) && a.length > t.length + 1 ? a.slice(t.length + 1) : a;
+}
+/** L'Anlass donné au départ existant (voir l'en-tête) : la clé reste reconnaissable par le moteur. */
+export function startAnlass(v) {
+  const a = txt(v && v.anlass);
+  return kennungAus(a).length < KENNUNG_MAX ? a : objektVon(v);
+}
+
+/** Ce que l'écran dit d'une proposition : { titel, anlass, quelle, wenn, art } — des textes, jamais un lien. */
+export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
+  const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === txt(v && v.ablauf_id)) || null;
+  const name = (m && txt(m.name)) || txt(v && v.ablauf_id);
+  const tun = txt(v && v.tun);
+  let titel;
+  if (tun === "starten") titel = `Ablauf starten: ${name}`;
+  else if (tun === "melden") {
+    const s = m && Array.isArray(m.schritte) ? m.schritte.find((x) => x && Number(x.nr) === Number(v.nr)) : null;
+    const fn = s ? ((Array.isArray(funktionen) ? funktionen : []).find((f) => f && f.id === s.funktion_id) || {}).name || s.funktion_id : "";
+    titel = `Schritt ${Number(v.nr) || "?"} erledigt melden: ${name}${s && txt(s.titel) ? ` — ${txt(s.titel)}` : ""}${fn ? ` (${fn})` : ""}`;
+  } else if (tun === "beenden") titel = `Ablauf beenden: ${name}`;
+  else titel = name;
+  const q = txt(v && v.quelle); const sorte = q.split(":")[0];
+  const typ = faktTyp(v);
+  const quelle = sorte === "kalender" ? `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}` : `${QUELLE_TEXT[sorte] || sorte} · ${typ}`;
+  const d = DRAHT.get(txt(v && v.draht_id));
+  return Object.freeze({ titel, anlass: objektVon(v), quelle, wenn: (d && txt(d.wenn)) || "", art: tun,
+    vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
+}
+
+const refus = (code, text) => ({ refus: { code, text } });
+
+/**
+ * La GF accepte. → { angenommen: true, gestartet?: kette } | { refus } | { fehler }
+ * Départ : le geste existant d'abord ; refusé ou en erreur, la proposition reste « offen » (rien n'est décidé).
+ */
+export async function annehmen({ vorschlag, modelle = [], funktionen = [], ich = {}, gesten, repo = netzRepository } = {}) {
+  const v = vorschlag || {};
+  if (!txt(v.id)) return refus("unbekannt", "Vorschlag unbekannt.");
+  let gestartet = null;
+  if (v.tun === "starten") {
+    const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === txt(v.ablauf_id)) || null;
+    if (!m || m.archiviert || m.archiviert_am) return refus("vorlage_fehlt", "Die Vorlage dieses Ablaufs fehlt oder ist archiviert — der Vorschlag bleibt offen.");
+    if (!gesten || typeof gesten.starten !== "function") return { fehler: "Ablauf nicht gestartet." };
+    const r = await gesten.starten({ modell: m, funktionen, anlass: startAnlass(v), ich });
+    if (!r || r.refus || istFehler(r)) return r || { fehler: "Ablauf nicht gestartet." };
+    gestartet = r.kette || r;
+  }
+  const e = await repo.entscheiden({ id: v.id, stand: "angenommen" });
+  if (istFehler(e)) return gestartet ? { ...e, gestartet } : e;
+  return { angenommen: true, ...(gestartet ? { gestartet } : {}) };
+}
+
+/** La GF écarte. → { verworfen: true } | { fehler } */
+export async function verwerfen({ vorschlag, repo = netzRepository } = {}) {
+  const v = vorschlag || {};
+  if (!txt(v.id)) return refus("unbekannt", "Vorschlag unbekannt.");
+  const e = await repo.entscheiden({ id: v.id, stand: "verworfen" });
+  return istFehler(e) ? e : { verworfen: true };
+}

@@ -1,0 +1,103 @@
+// ============================================================
+//  TAGESBERICHT · NETZ — « VORSCHLÄGE DES NETZES » (GO de M3, bus n24s, 29.11 ; clé tagesbericht:netz).
+//  La liste des propositions ouvertes du réseau (tagesbericht_netz_vorschlaege_lesen : Leitung et Büro).
+//   · Leitung (`darfEntscheiden`) : « Annehmen » (un départ : le départ EXISTANT de l'Ablauf, puis la décision ;
+//     « melden » / « beenden » : la décision seule, le dossier n'est pas touché) et « Verwerfen ».
+//   · Büro (`darfEntscheiden` faux) : la même liste, en lecture ; aucun bouton.
+//  RIEN NE DÉMARRE SEUL : aucun départ sans le clic de la GF ; aucun geste en lot. Textes en allemand, texte brut,
+//  aucun lien (P5), aucune liste native, aucun nom de personne. Sans proposition : la Leitung lit « Keine offenen
+//  Vorschläge. » ; le Büro ne voit rien. Les classes : celles des cartes Abläufe (la feuille du module est gelée). Lecture refusée (42501 : clé éteinte, compte sans droit) : rien n'est rendu.
+// ============================================================
+import { useCallback, useEffect, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { istFehler } from "../repository.js";
+import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, NETZ_GELESEN_NICHT } from "../netzVorschlaege.js";
+
+const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
+const datumDe = (iso) => { const s = String(iso || ""); return /^\d{4}-\d{2}-\d{2}/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
+const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.fehler ? String(r.fehler) : "");
+
+/** @param {{ darfEntscheiden?: boolean, modelle?: object[], funktionen?: object[], ich?: object, repo?: object,
+ *           gesten?: object, start?: object[] | null, onGestartet?: Function }} props
+ *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage. */
+export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
+  start = null, onGestartet = null } = {}) {
+  const [liste, setListe] = useState(() => (Array.isArray(start) ? start : null));
+  const [still, setStill] = useState(false);       // 42501 : rien à montrer à ce compte (ou clé éteinte)
+  const [lesefehler, setLesefehler] = useState(false);
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+
+  const laden = useCallback(async () => {
+    let r;
+    try { r = await repo.lesen(); } catch { r = { fehler: NETZ_GELESEN_NICHT, code: null }; }
+    if (istFehler(r)) {
+      if (r.code === "42501") { setStill(true); return; }
+      setLesefehler(true); return;
+    }
+    setStill(false); setLesefehler(false);
+    setListe(Array.isArray(r) ? r : []);
+  }, [repo]);
+  useEffect(() => {
+    if (Array.isArray(start)) return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => (lebt ? laden() : null));
+    return () => { lebt = false; };
+  }, [laden, start]);
+
+  const geste = async (fn, ok) => {
+    setLaeuft(true); setMeldung(null);
+    let r;
+    try { r = await fn(); } catch (e) { r = { fehler: (e && e.message) || "Nicht gespeichert — bitte erneut versuchen." }; } finally { setLaeuft(false); }
+    const t = refusText(r);
+    setMeldung(t ? { fehler: true, text: tt(t) } : { fehler: false, text: tt(ok) });
+    if (r && r.gestartet && typeof onGestartet === "function") { try { await onGestartet(); } catch { /* la liste des Abläufe se relit à part */ } }
+    await laden();
+    return r;
+  };
+
+  if (still) return null;
+  if (!darfEntscheiden && (!Array.isArray(liste) || !liste.length) && !lesefehler) return null;
+
+  return (
+    <section className="tb-ablauf" aria-label={tt("Vorschläge des Netzes")} data-anker="tagesbericht.netz">
+      <div className="tb-ablauf-kopf"><h3>{tt("Vorschläge des Netzes")}</h3></div>
+      <p className="tb-hinweis">{tt(darfEntscheiden
+        ? "Das Netz schlägt nur vor. Nichts startet von allein: ein Ablauf beginnt erst mit Ihrem „Annehmen“."
+        : "Das Netz schlägt nur vor. Über die Vorschläge entscheidet die Geschäftsführung.")}</p>
+      {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+      {lesefehler ? (
+        <p className="tb-fehler" role="alert">{tt(NETZ_GELESEN_NICHT)}{" "}
+          <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => geste(async () => ({}), "Neu geladen.")}>{tt("Erneut laden")}</button>
+        </p>
+      ) : null}
+      {Array.isArray(liste) && !liste.length && !lesefehler ? <p className="tb-hinweis">{tt("Keine offenen Vorschläge.")}</p> : null}
+      {liste === null && !lesefehler ? <p className="tb-hinweis">{tt("Vorschläge werden geladen …")}</p> : null}
+      {Array.isArray(liste) && liste.length ? (
+        <ul className="tb-ablauf-schritte">
+          {liste.map((v) => {
+            const t = vorschlagText(v, { modelle, funktionen });
+            return (
+              <li key={v.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-netz-art={t.art}>
+                <div className="tb-ablauf-titel"><span className="tb-ablauf-stand">{tt(ART_TEXT[t.art] || t.art)}</span>{" · "}{t.titel}</div>
+                <div className="tb-ablauf-name">{tt("Anlass")}: {t.anlass}{" · "}{tt("Quelle")}: {t.quelle}{datumDe(v.erstellt_am) ? ` · ${tt("seit")} ${datumDe(v.erstellt_am)}` : ""}</div>
+                {t.wenn ? <div className="tb-ablauf-name">{tt("Bedingung")}: {t.wenn}</div> : null}
+                {t.art !== "starten" ? <div className="tb-hinweis">{tt("„Annehmen“ vermerkt nur die Entscheidung; den Schritt erledigt der laufende Ablauf.")}</div> : null}
+                {t.vorlageFehlt ? <div className="tb-fehler">{tt("Die Vorlage dieses Ablaufs fehlt oder ist archiviert.")}</div> : null}
+                {darfEntscheiden ? (
+                  <div className="tb-ablauf-aktion">
+                    <button type="button" className="tb-knopf" data-geste="annehmen" disabled={laeuft || t.vorlageFehlt}
+                      onClick={() => geste(() => annehmen({ vorschlag: v, modelle, funktionen, ich, gesten, repo }),
+                        t.art === "starten" ? "Ablauf gestartet, Vorschlag angenommen." : "Vorschlag angenommen.")}>{tt("Annehmen")}</button>{" "}
+                    <button type="button" className="tb-knopf" data-geste="verwerfen" disabled={laeuft}
+                      onClick={() => geste(() => verwerfen({ vorschlag: v, repo }), "Vorschlag verworfen.")}>{tt("Verwerfen")}</button>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </section>
+  );
+}
