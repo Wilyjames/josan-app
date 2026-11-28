@@ -475,3 +475,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Migrations 900100 et 900200 : staging 20:25:08Z, prod 21:58:22Z, rc=0 ×2.
   - Front staging (bundle index-kTRNDU8f.js), prod 22:01:03Z. Carte INCHANGÉE ; cmp af0c→b962 IDENTIQUE avant et après (40 l., dc4408c1…) ; +5 : 0 cloche, 0 erreur.
   - DONNÉES prod 21:58:58Z : les 160 décisions de liens (sha256 ef0c2506…) écrites par tagesbericht_draht_entscheiden au compte Leitung, après un essai rollback identique. Résultat : 160 ja, 11 liens de paie à stufe 0, stufe max 1. Rien ne démarre seul (P5). (M3)
+- 28.11 · NETZ 1c STAGING (m9/netz-train22@8d4f866f82) : sha256 des 3 fichiers conformes ; bancs src/lib/zwilling + supabase/functions 125/125 (2 sautés, Deno absent) ; netz-kern-generieren --pruefen OK.
+  - Migration 900300 posée en staging à 22:10:12Z, rc=0.
+  - Edge netz-vorschlaege déployée en staging à 22:10:22Z ; 6 fichiers embarqués exactement (index.ts + 5 fichiers du noyau).
+  - edge_url posée ; secret Vault netz_vorschlaege_schluessel (clé secret) créé ; cron netz-vorschlaege */15 actif.
+  - Clé tagesbericht:netz an en STAGING seulement à 22:12:06Z : carte EGAL 1235, cmp-paie IDENTIQUE avant et après (988ef557…).
+  - Essai ticken : aufgerufen, réponse 200, 22 propositions neuves (8 starten, 14 melden, toutes stufe 1), 6 ungueltig ; le passage suivant donne nichts, sans appel.
+  - PROD : rien. (M3)
