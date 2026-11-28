@@ -23,6 +23,7 @@ const monogramm = (name) => { const w = String(name || "").trim().split(/[\s.-]+
 
 /** « Freitag, 27.11.2026 » (jour de Berlin donné, seule la date compte). */
 export function heuteText(heute) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(heute || ""))) return "";   // jour absent ou illisible : rien plutôt qu'« Invalid Date »
   try {
     return new Date(`${heute}T12:00:00Z`).toLocaleDateString("de-DE",
       { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
