@@ -1,0 +1,141 @@
+// ============================================================
+//  ZWILLING · UN PASSAGE DU MOTEUR (NETZ 1c, option A retenue par M3 le 28.11, conditions a–g).
+//
+//  La fonction edge `netz-vorschlaege` lit la LAGE en base (tagesbericht_netz_lage), appelle `netzLauf`, puis écrit
+//  les lignes rendues par tagesbericht_netz_vorschlaege_schreiben. Ce fichier ne lit ni n'écrit rien : il calcule.
+//  Il n'importe QUE le noyau pur (verdrahtungKern.js → netzBasis.js) : il se charge tel quel dans Deno.
+//
+//  CE QUE LE SERVEUR VOIT (et donc ce que ce passage traite) :
+//   · glocke    les Glocken neuves : TYPE et id d'objet seulement (jamais le contenu, jamais le destinataire) ;
+//   · kalender  les cadences : un créneau (semaine, mois, trimestre, semestre, année) est dû dès son 1er jour
+//               ouvré ; il est reproposé à chaque passage, l'index unique en base empêche le doublon ;
+//   · ende      un dossier `funktion_folge` dont toutes les étapes sont faites ;
+//   · schritt   l'étape courante d'un dossier en cours (pour les sous-Abläufe).
+//  Les règles de la FILE des décisions (`regel:`) se calculent dans l'app, pas ici : leurs liens restent proposés
+//  par l'app quand la file tourne. Ce passage ne les invente pas.
+//
+//  RIEN NE DÉMARRE SEUL (condition e) : une ligne est une PROPOSITION (stufe ≤ 1) ; la GF accepte par le départ
+//  existant. Aucun nom, aucune paie : un lien de paie a stufe 0 et ne produit aucune ligne.
+// ============================================================
+import { verdrahten, reaktion, draehteMitEntscheidung, KALENDER, QUELLE, STUFE } from "./verdrahtungKern.js";
+
+const text = (v) => (v == null ? "" : String(v).trim());
+const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
+const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
+export const LAUF_VERSION = "netz-vorschlaege 2026-11-28.1";
+/** Garde-fou de volume : au plus tant de lignes par passage (le reste attend le passage suivant). */
+export const MAX_ZEILEN = 500;
+
+/** La clé d'un Anlass, comme tagesbericht/ablauf.js `kennungAus` (banc de concordance : netz-lauf.test.js). */
+export function anlassKennung(roh) {
+  const s = text(roh).toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40).replace(/_+$/g, "");
+  return s.length >= 2 ? s : "";
+}
+
+// ------------------------------------------------------------
+//  Le calendrier (jours ouvrés : lundi–vendredi hors `feiertage`, passés par la base — réglage de l'app)
+// ------------------------------------------------------------
+const utc = (tag) => { const [y, m, d] = tag.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const iso = (dt) => dt.toISOString().slice(0, 10);
+const plusTage = (tag, n) => { const dt = utc(tag); dt.setUTCDate(dt.getUTCDate() + n); return iso(dt); };
+const istWerktag = (tag, frei) => { const w = utc(tag).getUTCDay(); return w !== 0 && w !== 6 && !frei.has(tag); };
+const ersterWerktagAb = (tag, frei) => { let t = tag; for (let i = 0; i < 15 && !istWerktag(t, frei); i += 1) t = plusTage(t, 1); return t; };
+function isoWoche(tag) {
+  const dt = utc(tag); const w = (dt.getUTCDay() + 6) % 7;   // lundi = 0
+  const donnerstag = new Date(dt); donnerstag.setUTCDate(dt.getUTCDate() - w + 3);
+  const jahr = donnerstag.getUTCFullYear();
+  const erster = new Date(Date.UTC(jahr, 0, 4));
+  const nr = 1 + Math.round(((donnerstag - erster) / 86400000 - 3 + ((erster.getUTCDay() + 6) % 7)) / 7);
+  return { jahr, nr, montag: iso(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate() - w))) };
+}
+
+/**
+ * Les créneaux de calendrier DUS le jour `heute` : un créneau est dû dès son premier jour ouvré, jusqu'à sa fin.
+ * Rend [{ kadenz, objekt }] — objekt : « 2026-W49 », « 2026-12 », « 2026-Q4 », « 2026-H2 », « 2026 ».
+ */
+export function kalenderFaellig(heute, feiertage = []) {
+  if (!TAG_RE.test(text(heute))) return [];
+  const frei = new Set(liste(feiertage).map((t) => text(t).slice(0, 10)));
+  const [y, m] = heute.split("-").map(Number);
+  const out = [];
+  const w = isoWoche(heute);
+  if (heute >= ersterWerktagAb(w.montag, frei)) out.push({ kadenz: "woechentlich", objekt: `${w.jahr}-W${String(w.nr).padStart(2, "0")}` });
+  const monatsAnfang = `${y}-${String(m).padStart(2, "0")}-01`;
+  if (heute >= ersterWerktagAb(monatsAnfang, frei)) out.push({ kadenz: "monatlich", objekt: `${y}-${String(m).padStart(2, "0")}` });
+  const q = Math.floor((m - 1) / 3);
+  if (heute >= ersterWerktagAb(`${y}-${String(q * 3 + 1).padStart(2, "0")}-01`, frei)) out.push({ kadenz: "quartal", objekt: `${y}-Q${q + 1}` });
+  const h = m <= 6 ? 0 : 1;
+  if (heute >= ersterWerktagAb(`${y}-${h ? "07" : "01"}-01`, frei)) out.push({ kadenz: "halbjaehrlich", objekt: `${y}-H${h + 1}` });
+  if (heute >= ersterWerktagAb(`${y}-01-01`, frei)) out.push({ kadenz: "jaehrlich", objekt: `${y}` });
+  return out.filter((k) => KALENDER.includes(k.kadenz));
+}
+
+// ------------------------------------------------------------
+//  Les dossiers en cours (state:ketten, `funktion_folge`) : seulement ids, clé d'Anlass, étapes et leurs états
+// ------------------------------------------------------------
+const ZU = ["erledigt"];
+/** dossiers : [{ id, modell, anlass (clé), abgebrochen, schritte: [{ nr, stand }] }] → { laufend, fakten } */
+export function dossierFakten(dossiers) {
+  const laufend = []; const fakten = [];
+  for (const d of liste(dossiers)) {
+    const modell = text(d.modell); const anlass = anlassKennung(d.anlass);
+    if (!modell || !anlass || d.abgebrochen) continue;
+    const st = liste(d.schritte).map((s) => ({ nr: Number(s.nr), stand: text(s.stand) })).filter((s) => Number.isInteger(s.nr)).sort((a, b) => a.nr - b.nr);
+    if (!st.length) continue;
+    const offen = st.find((s) => !ZU.includes(s.stand));
+    if (!offen) { fakten.push({ quelle: QUELLE.ENDE, typ: modell, objekt: anlass }); continue; }
+    laufend.push({ ablauf: modell, anlass });
+    fakten.push({ quelle: QUELLE.SCHRITT, typ: `${modell}#${offen.nr}`, objekt: anlass });
+  }
+  return { laufend, fakten };
+}
+
+/**
+ * UN PASSAGE. `lage` : ce que tagesbericht_netz_lage rend ; `register` : l'instantané du registre des signaux
+ * (netzKern.gen.json) ; `vorschlaege` : DRAHT_VORSCHLAEGE (le code). Rend les lignes à écrire et des nombres.
+ */
+export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
+  const l = lage && typeof lage === "object" ? lage : {};
+  const heute = TAG_RE.test(text(l.heute)) ? text(l.heute) : null;
+  const ent = draehteMitEntscheidung(vorschlaege, Array.isArray(l.entscheidungen) ? l.entscheidungen : null);
+  if (!heute || !ent.gelesen) return { version: LAUF_VERSION, zeilen: [], zaehler: { grund: !heute ? "ohne_tag" : "entscheidungen_ungelesen" } };
+  const v = verdrahten({ funktionen: l.funktionen, aufgaben: l.aufgaben, ablaeufe: l.ablaeufe, draehte: ent.geltend,
+    stichtag: heute, register });
+  const { laufend, fakten: dossierF } = dossierFakten(l.dossiers);
+  const glocken = [];
+  const gesehen = new Set();
+  for (const g of liste(l.glocken)) {
+    const typ = text(g.typ); const objekt = text(g.objekt) || null;
+    if (!/^[a-z][a-z0-9_]*$/.test(typ)) continue;
+    const k = `${typ}|${objekt}`;
+    if (gesehen.has(k)) continue;
+    gesehen.add(k); glocken.push({ quelle: QUELLE.GLOCKE, typ, objekt });
+  }
+  const kalender = kalenderFaellig(heute, l.feiertage).map((k) => ({ quelle: QUELLE.KALENDER, typ: k.kadenz, objekt: k.objekt }));
+  const fakten = [...glocken, ...kalender, ...dossierF];
+
+  // Un Ablauf par objet : les dossiers rangent leur Anlass sous la CLÉ (anlassKennung) ; on compare sous la clé.
+  const laeuft = (ablauf, anlass, objekt) => laufend.some((x) => x.ablauf === ablauf
+    && (x.anlass === anlassKennung(anlass) || (!!objekt && !!anlassKennung(objekt) && x.anlass.endsWith(anlassKennung(objekt)))));
+  const zeilen = []; const doppelt = new Set();
+  for (const f of fakten) {
+    const r = reaktion(v, f, { einstellungen: ent.einstellungen, laufend: [] });
+    for (const p of r.vorschlaege) {
+      if (p.tun === "starten" && laeuft(p.ablauf, p.anlass, f.objekt)) continue;
+      const stufe = p.tun === "melden" ? STUFE.VORSCHLAGEN : p.stufe;
+      if (!(stufe >= STUFE.VORSCHLAGEN)) continue;
+      const z = { tun: p.tun, ablauf_id: p.ablauf, nr: Number.isInteger(p.nr) ? p.nr : null, anlass: p.anlass,
+        quelle: r.fakt, draht_id: p.draht || null, stufe: Math.min(stufe, STUFE.VORSCHLAGEN) };
+      const k = `${z.tun}|${z.ablauf_id}|${z.nr}|${z.anlass}`;
+      if (doppelt.has(k)) continue;
+      doppelt.add(k); zeilen.push(Object.freeze(z));
+    }
+  }
+  const gekappt = zeilen.length > MAX_ZEILEN;
+  return { version: LAUF_VERSION, zeilen: zeilen.slice(0, MAX_ZEILEN),
+    zaehler: { fakten: fakten.length, glocken: glocken.length, kalender: kalender.length, dossiers: dossierF.length,
+      laufend: laufend.length, zeilen: Math.min(zeilen.length, MAX_ZEILEN), gekappt, links: ent.geltend.length } };
+}

@@ -1,0 +1,327 @@
+{
+  "_quelle": "GÉNÉRÉ par scripts/netz-kern-generieren.mjs depuis signalRegister() — ne pas éditer à la main",
+  "register": [
+    {
+      "typ": "schicht_problem",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": "Baustelle verfolgen"
+    },
+    {
+      "typ": "ln_fehlt",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN-Anforderungen senden und anmahnen"
+    },
+    {
+      "typ": "ln_abgelehnt",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN pflegen"
+    },
+    {
+      "typ": "schicht_unbestaetigt",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": "Wochenplan senden und Bestätigungen nachhalten"
+    },
+    {
+      "typ": "kraftstoff_offen",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "tank_ln",
+      "aufgabe": "Tankanfragen bearbeiten und freigeben"
+    },
+    {
+      "typ": "beleg_fehlt",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "tank_ln",
+      "aufgabe": "Fehlende Belege anmahnen und Belegverlust erfassen"
+    },
+    {
+      "typ": "ma_nicht_planbar",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "verwaltung",
+      "aufgabe": "Ablauf von Nachweisen überwachen und Dokumente anfordern"
+    },
+    {
+      "typ": "aufgabe_ueberfaellig",
+      "familie": "file",
+      "stand": "ohne_funktion",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "einweisung_fehlt",
+      "familie": "file",
+      "stand": "ohne_aufgabe",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": null
+    },
+    {
+      "typ": "kontrolle_offen",
+      "familie": "file",
+      "stand": "ohne_aufgabe",
+      "funktion_id": "verwaltung",
+      "aufgabe": null
+    },
+    {
+      "typ": "abwesenheit_offen",
+      "familie": "file",
+      "stand": "paie",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "material_nicht_bereit",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "material_logistik",
+      "aufgabe": "Nicht erhalten, Verlust und Defekt bearbeiten"
+    },
+    {
+      "typ": "unterkunft_fehlt",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "rechnung_unterkunft",
+      "aufgabe": "Unterkünfte suchen und buchen"
+    },
+    {
+      "typ": "lohn_ist_abweichung",
+      "familie": "file",
+      "stand": "paie",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "fahrt_nach_planaenderung",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen"
+    },
+    {
+      "typ": "bericht_kritisch",
+      "familie": "file",
+      "stand": "ohne_funktion",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "aufgabe_blockiert",
+      "familie": "file",
+      "stand": "ohne_funktion",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "lohn_abrechnung_ungesehen",
+      "familie": "file",
+      "stand": "paie",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "ln_scan_ohne_zuordnung",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN pflegen"
+    },
+    {
+      "typ": "ln_freigabe_ohne_empfaenger",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN pflegen"
+    },
+    {
+      "typ": "ln_unterschrift_fehlt",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN pflegen"
+    },
+    {
+      "typ": "ln_ruecklauf_zu_pruefen",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN pflegen"
+    },
+    {
+      "typ": "ln_zuordnung_abweichung",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN pflegen"
+    },
+    {
+      "typ": "pflicht_vor_einsatz",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "verwaltung",
+      "aufgabe": "Ablauf von Nachweisen überwachen und Dokumente anfordern"
+    },
+    {
+      "typ": "ln_korrektur_angefordert",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN pflegen"
+    },
+    {
+      "typ": "nachweis_laeuft_ab",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "verwaltung",
+      "aufgabe": "Ablauf von Nachweisen überwachen und Dokumente anfordern"
+    },
+    {
+      "typ": "fahrzeug_tuev_laeuft_ab",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "lager_fuhrpark",
+      "aufgabe": "Fuhrpark — Anmeldung, TÜV, Wartung"
+    },
+    {
+      "typ": "fuehrerschein_laeuft_ab",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "fuhrpark_uebergabe",
+      "aufgabe": "Führerscheine der Fahrer kontrollieren"
+    },
+    {
+      "typ": "material_rueckgabe_ueberfaellig",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "material_logistik",
+      "aufgabe": "Ausgabe & Rücknahme Baustellen"
+    },
+    {
+      "typ": "monat_nicht_abschliessbar",
+      "familie": "file",
+      "stand": "paie",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "nk_wirksamkeit_offen",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "qm",
+      "aufgabe": "Nichtkonformitäten bewerten und Maßnahmen verfolgen"
+    },
+    {
+      "typ": "nk_frist_ueberschritten",
+      "familie": "file",
+      "stand": "zugeordnet",
+      "funktion_id": "qm",
+      "aufgabe": "Nichtkonformitäten bewerten und Maßnahmen verfolgen"
+    },
+    {
+      "typ": "dokument_auffaelligkeit",
+      "familie": "file",
+      "stand": "ohne_aufgabe",
+      "funktion_id": "verwaltung",
+      "aufgabe": null
+    },
+    {
+      "typ": "kette_schritt_wartet",
+      "familie": "schalter",
+      "stand": "ohne_funktion",
+      "funktion_id": null,
+      "aufgabe": null
+    },
+    {
+      "typ": "nk_bewertung_offen",
+      "familie": "schalter",
+      "stand": "zugeordnet",
+      "funktion_id": "qm",
+      "aufgabe": "Nichtkonformitäten bewerten und Maßnahmen verfolgen"
+    },
+    {
+      "typ": "anforderung_ueberfaellig_bestaetigung",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": "Wochenplan senden und Bestätigungen nachhalten"
+    },
+    {
+      "typ": "anforderung_ueberfaellig_ln",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "LN-Anforderungen senden und anmahnen"
+    },
+    {
+      "typ": "anforderung_ueberfaellig_kraftstoff",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "tank_ln",
+      "aufgabe": "Fehlende Belege anmahnen und Belegverlust erfassen"
+    },
+    {
+      "typ": "anforderung_ueberfaellig_verfuegbarkeit",
+      "familie": "c2",
+      "stand": "ohne_aufgabe",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": null
+    },
+    {
+      "typ": "anforderung_ueberfaellig_anschlaege",
+      "familie": "c2",
+      "stand": "ohne_aufgabe",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": null
+    },
+    {
+      "typ": "anforderung_ueberfaellig_checkliste",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "sicherung",
+      "aufgabe": "Baustellencheck"
+    },
+    {
+      "typ": "tausch_offen",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "einsatzleitung",
+      "aufgabe": "Abwesenheiten und Ersatz einplanen"
+    },
+    {
+      "typ": "lv_alarm",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "rechnungswesen",
+      "aufgabe": "Nachträge erfassen, prüfen und beim Kunden einreichen"
+    },
+    {
+      "typ": "bestand_niedrig",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "material_logistik",
+      "aufgabe": "Lagerbestand verfolgen"
+    },
+    {
+      "typ": "fahrzeug_bedarf",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "fuhrpark_uebergabe",
+      "aufgabe": "Fahrzeugbedarf aus dem Wochenplan decken"
+    },
+    {
+      "typ": "rechnung_fehlt",
+      "familie": "c2",
+      "stand": "zugeordnet",
+      "funktion_id": "ln_ausgang",
+      "aufgabe": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)"
+    }
+  ]
+}
