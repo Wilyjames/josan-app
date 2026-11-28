@@ -487,3 +487,11 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - 9 clés D2 an en STAGING à 22:57:35Z : carte EGAL 1244, cmp-paie IDENTIQUE avant et après (988ef557…). Premier essai CMP-E2 : disque plein ; 7 worktrees périmés retirés, puis rejoué OK.
   - Essai : curseur rembobiné en staging, 96 Glocken, 28 lignes, ungueltig 0, abgewiesen 0 (R4 corrigé).
   - Train25 poussé ; GO indépendant demandé. PROD : rien. (M3)
+- 29.11 (UTC 28.11 23:xx) · TRAIN25 m3/train25 @fde5e432f3 (base prod b962026ffc) = m9/netz-train24 : NETZ 1c, R1–R4, D2 groupes 1–5.
+  - GO indépendant : GO, 0 point bloquant ; 216 tests, eslint propre, build OK.
+  - Migrations : 900300–900800 posées en prod à 23:03:54Z, rc=0 ×6.
+  - Front : le premier deploy prod (23:07Z) est REFUSÉ par deploy-guard, car le staging servait un autre build (front staging oublié). Correction :
+    - staging à 23:09:04Z (index-n7ZyJDG4.js), cmp IDENTIQUE ;
+    - prod à 23:13:38Z, même bundle ; carte INCHANGÉE 1225, cmp b962→fde5 IDENTIQUE (dc4408c1…) ; +5 : 0 cloche, 0 erreur.
+  - Edge netz-vorschlaege en prod à 23:19:38Z (6 fichiers) : edge_url, secret Vault netz_vorschlaege_schluessel (clé secret) et cron */15 en place. Clé tagesbericht:netz ABSENTE en prod : ticken donne aus, l'edge répond 200 aus=true.
+  - db-manifest vergleich --live : 0 écart (R3 confirmé). (M3)
