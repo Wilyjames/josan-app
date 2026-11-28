@@ -51,7 +51,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
 import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, ausnahmeZeugen, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen } from "./rueckzahlungAusnahme.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change)
+import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
 import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
@@ -3509,6 +3509,37 @@ export async function tankbelegMonatsTor(belegId) {
   const tx = (S.transaktionen || []).find((t) => t && t.id === b.transaktionId);
   const a = tx ? (S.anfragen || []).find((x) => x && x.id === tx.anfrageId) : null;
   return monatsTor(a ? monatDerAnfrage(a) : monatAus((tx && tx.createdAt) || b.createdAt));
+}
+
+// ============================================================
+//  M3 · 28.11.2026 — « ERSETZEN » AU MONTANT DU NON-COUVERT (décision de la propriétaire 28.11,
+//  clé read_from["kraftstoff:beleg_teilannahme_1128"], AUS = belegStellvertretend.js ne les appelle pas).
+//  ① avant toute écriture : la même garde de paie que le refus (lohnSperre) et le même verrou de mois ;
+//  ② l'écriture (belegTeilannahme.js `ersetzenAnwenden`) et, si le compte bouge, la cloche au Mitarbeiter.
+// ============================================================
+export async function ersetzenVorpruefen(transaktionId) {
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  const alt = S.belege.find((b) => b && b.transaktionId === transaktionId);
+  if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");
+  const tx = S.transaktionen.find((t) => t && t.id === transaktionId) || null;
+  const a = tx ? S.anfragen.find((x) => x && x.id === tx.anfrageId) || null : null;
+  const sperre = lohnSperre(S, alt, (tx && tx.maId) || (a && a.maId) || null);
+  if (sperre) throw new Error(sperre.text);
+  await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx && tx.createdAt));
+}
+export async function ersetzenMitBetrag({ transaktionId, dateiId, sha256, marke, archivEintrag, betrag }) {
+  const r = await sSeriell(FUELREQ_KEY, async () => {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const tx = S.transaktionen.find((t) => t && t.id === transaktionId) || null;
+    const out = ersetzenAnwenden(S, { transaktionId, dateiId, sha256, marke, archivEintrag, betrag,
+      gesperrt: !!vorschussAbgeschlossen(S, tx), bewegungId: uid(), jetzt: new Date().toISOString() });
+    await sSet(FUELREQ_KEY, out.S);
+    return out;
+  });
+  if (r.delta !== 0 && r.maId)
+    await melde({ an: "ma:" + r.maId, typ: "tankbeleg_korrektur", prioritaet: "info", titel: "Tankbeleg-Konto angepasst",
+      text: `Tankbeleg im Auftrag ersetzt: ${euro(r.beleg.belegBetrag)} — Konto um ${euro(r.delta)} angepasst.`, ziel: { tab: "antr" } });
+  return r;
 }
 
 function zuordnungAendern(belegId, fn) {

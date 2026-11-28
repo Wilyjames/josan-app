@@ -18,6 +18,7 @@ import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { belegTeilannahmeAn } from "./belegTeilannahme.js";   // M3 28.11 : « ersetzen » au montant du non-couvert (clé kraftstoff:beleg_teilannahme_1128, AUS = rien ne change)
 
 export const BELEG_STELLVERTRETEND_SCHALTER = "kraftstoff:beleg_stellvertretend";
 export function belegStellvertretendAn() { try { return schalterAn(BELEG_STELLVERTRETEND_SCHALTER) === true; } catch { return false; } }
@@ -141,6 +142,9 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   if (aktion !== "entfernen" && betrag == null) throw new Error(BETRAG_PFLICHT_TEXT);
   if (!repo) repo = (await import("./repository.js")).kraftstoffRepository;
   const transaktionId = transaktion && transaktion.id;
+  // M3 28.11 (kraftstoff:beleg_teilannahme_1128) : le compte bougera — garde de paie et mois clos AVANT toute écriture
+  const teilannahme = aktion === "ersetzen" && belegTeilannahmeAn();
+  if (teilannahme) await (await import("./repository.js")).ersetzenVorpruefen(transaktionId);
   let dateiId = null, datei = null, sha256 = null, groesse = null;
   if (aktion !== "entfernen") {
     datei = await prepFile(file, 1600, { erlaubt: ERLAUBT });   // mêmes types et même borne que le dépôt du Mitarbeiter
@@ -162,6 +166,9 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   if (aktion === "hochladen") {
     await repo.belegEinreichen({ maId: prot.mitarbeiterId || maId, transaktionId, dateiId, belegBetrag: betrag,
       clientRequestId: "ksv:" + prot.id, nurEigene: false, stellvertretend: marke });
+  } else if (teilannahme) {   // le montant saisi devient celui du Beleg ; l'écart se calcule sur le non-couvert (belegTeilannahme.js)
+    await (await import("./repository.js")).ersetzenMitBetrag({ transaktionId, dateiId, sha256, marke, betrag,
+      archivEintrag: { am: prot.am, grund: String(begruendung).trim(), protokollId: prot.id, aktion } });
   } else {
     await sSeriell("state:fuelreq", async () => {
       const S = (await sGet("state:fuelreq", null)) || {};
