@@ -17,6 +17,9 @@
 //      répondre avant l'envoi ; le serveur juge de toute façon)
 //  · planGrenzen(heute) → { min, max } ; ezBisGrenzen(heute) → { min, max }
 //  · plusTage(datum, n) → "YYYY-MM-DD" ; datumDe(iso) → "TT.MM.JJJJ"
+//  · zieleDerPerson(ziele, zuordnungen, profilId) → les objectifs que le protocole de CETTE personne peut citer
+//      (= tagesbericht_zielgespraech_ziel_sichtbar du serveur : son Entwicklungsziel, ou un Funktionsziel d'une
+//      fonction qu'elle tient ou remplace — affectation non archivée — pendant la période de l'objectif)
 // ============================================================
 
 export const ZIELGESPRAECH_SCHALTER = "tagesbericht:zielgespraech";
@@ -106,4 +109,18 @@ export function protokollFehler(p, heute) {
   }
   if (p.vereinbarungen != null && (typeof p.vereinbarungen !== "string" || p.vereinbarungen.length > 2000)) return "Vereinbarungen: höchstens 2000 Zeichen";
   return null;
+}
+
+/** Les objectifs que le protocole de `profilId` peut citer — la règle du serveur (tagesbericht_zielgespraech_ziel_sichtbar,
+ *  20261125300000) : SON Entwicklungsziel, ou le Funktionsziel d'une fonction qu'elle tient ou remplace (affectation non
+ *  archivée de `zuordnungen`, la liste du Stamm) pendant la période de l'objectif. Audit 28.11 (lot D) : le Rückblick
+ *  de la GF proposait TOUS les Funktionsziele du trimestre, et le serveur refusait tout le brouillon (« Rückblick: ein
+ *  Ziel dieser Person »). Sans liste d'affectations : seulement ses Entwicklungsziele. */
+export function zieleDerPerson(ziele, zuordnungen, profilId) {
+  const zu = (Array.isArray(zuordnungen) ? zuordnungen : []).filter((a) => a && a.profil_id === profilId && !a.archiviert);
+  return (Array.isArray(ziele) ? ziele : []).filter((z) => z && (
+    (z.art === "person" && profilId != null && z.profil_id === profilId)
+    || (z.art === "funktion" && zu.some((a) => a.funktion_id === z.funktion_id
+      && istTag(a.gueltig_ab) && istTag(z.bis) && a.gueltig_ab <= z.bis
+      && (!a.gueltig_bis || (istTag(z.von) && a.gueltig_bis >= z.von))))));
 }
