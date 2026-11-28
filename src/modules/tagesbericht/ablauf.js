@@ -30,7 +30,9 @@ export const folgeBedingung = (nr) => `folge_${Number(nr)}_fertig`;
 export const ABLAUF_MAX_SCHRITTE = 8;
 export const FRIST_WERKTAGE_MAX = 30;
 /** Les seules clés d'une étape de modèle (forme fermée, la même que le serveur). */
-export const SCHRITT_FELDER = Object.freeze(["nr", "funktion_id", "titel", "frist_werktage"]);
+// NETZ 1a (28.11, 20261128200000) : `aufgabe_id`, FACULTATIF — l'Aufgabe (tagesbericht_themen) que l'étape exécute.
+export const SCHRITT_FELDER = Object.freeze(["nr", "funktion_id", "titel", "frist_werktage", "aufgabe_id"]);
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** Les seules clés d'un modèle envoyé au serveur. */
 export const ABLAUF_FELDER = Object.freeze(["id", "name", "version", "schritte", "archiviert"]);
 /** Les champs d'une tâche de chaîne (liste FERMÉE : aucun lien, aucune vue, aucune cible — P5). */
@@ -53,6 +55,7 @@ export const ABLAUF_REFUS = Object.freeze({
   funktion_archiviert: "Diese Funktion ist archiviert.",
   titel: "Jeder Schritt braucht einen Titel.",
   frist: "Die Frist ist eine ganze Zahl von Werktagen, höchstens dreißig.",
+  aufgabe: "Die Aufgabe dieses Schritts ist ungültig.",
   archiviert: "Dieser Ablauf ist archiviert.",
   ohne_anlass: "Ohne Anlass wird keine Kette gestartet.",
   rekursion: "Eine Aufgabe aus einer Kette startet keine weitere Kette.",
@@ -102,6 +105,7 @@ export function ablaufPruefen(modell, { funktionen = null } = {}) {
     } else if (!txt(s.funktion_id)) return ablaufRefus("funktion_unbekannt", { nr });
     if (typeof s.titel !== "string" || txt(s.titel).length < 1 || txt(s.titel).length > 120) return ablaufRefus("titel", { nr });
     if (!ganz(s.frist_werktage) || s.frist_werktage < 0 || s.frist_werktage > FRIST_WERKTAGE_MAX) return ablaufRefus("frist", { nr });
+    if (s.aufgabe_id != null && !UUID_RE.test(txt(s.aufgabe_id))) return ablaufRefus("aufgabe", { nr });
   }
   return { ok: true };
 }
@@ -115,6 +119,8 @@ export function ablaufNutzlast(modell) {
     schritte: liste(m.schritte).map((s, i) => ({
       nr: i + 1, funktion_id: txt(s && s.funktion_id), titel: txt(s && s.titel),
       frist_werktage: Number.isFinite(Number(s && s.frist_werktage)) ? Number(s.frist_werktage) : 0,
+      // l'ancre n'est envoyée que si l'étape en porte une : un modèle sans ancre part exactement comme avant
+      ...(s && txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
     })),
   };
 }
@@ -140,6 +146,7 @@ export function ablaufKopie(modell, funktionen = null) {
     schritte: Object.freeze(liste(m.schritte).map((s, i) => Object.freeze({
       nr: i + 1, funktion_id: txt(s.funktion_id), funktion_name: namen.get(txt(s.funktion_id)) || txt(s.funktion_id),
       titel: txt(s.titel), frist_werktage: Number(s.frist_werktage) || 0,
+      ...(txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
     }))),
   });
 }
