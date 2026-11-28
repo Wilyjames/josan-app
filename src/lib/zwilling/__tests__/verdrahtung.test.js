@@ -13,7 +13,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  verdrahten, verdrahtungDiff, reaktion, stufeVon, schrittAnker, titelNaehe,
+  verdrahten, verdrahtungDiff, reaktion, stufeVon, schrittAnker, titelNaehe, draehteMitEntscheidung,
   STUFE, STUFE_FREIGEGEBEN, SCHUTZ, ANKER, QUELLE, KALENDER, WIRKUNG,
 } from "../verdrahtung.js";
 import { DRAHT_VORSCHLAEGE, FEHLENDE_SIGNALE } from "../drahtVorschlaege.js";
@@ -259,6 +259,24 @@ describe("⑦ les liens proposés", () => {
       if (d.von.startsWith("regel:") && paie.has(d.von.slice(6))) expect(d.schutz || [], d.id).toContain("paie");
       if ((d.schutz || []).includes("paie")) expect(stufeVon(d, { [d.id]: 3 }).stufe, d.id).toBe(STUFE.AUS);
     }
+  });
+});
+
+describe("⑦b les décisions de la propriétaire", () => {
+  const V = [{ id: "S01" }, { id: "S02" }, { id: "S03" }];
+  it("vaut ce qui est proposé ET « ja », au niveau décidé ; « nein » et sans décision ne valent pas", () => {
+    const r = draehteMitEntscheidung(V, [{ draht_id: "S01", entscheidung: "ja", stufe: 0 }, { draht_id: "S02", entscheidung: "nein", stufe: 1 }]);
+    expect(r).toMatchObject({ gelesen: true, abgelehnt: ["S02"], offen: ["S03"], verwaist: [] });
+    expect(r.geltend.map((d) => d.id)).toEqual(["S01"]);
+    expect(r.einstellungen).toEqual({ S01: 0 });
+  });
+  it("une décision sur un id que le code ne propose plus : dite, jamais appliquée ; non lu : rien ne vaut", () => {
+    expect(draehteMitEntscheidung(V, [{ draht_id: "S77", entscheidung: "ja", stufe: 1 }])).toMatchObject({ verwaist: ["S77"], geltend: [] });
+    expect(draehteMitEntscheidung(V, null)).toMatchObject({ gelesen: false, geltend: [], offen: ["S01", "S02", "S03"] });
+  });
+  it("un niveau décidé reste plafonné par stufeVon", () => {
+    const r = draehteMitEntscheidung([{ id: "P1", schutz: ["paie"] }], [{ draht_id: "P1", entscheidung: "ja", stufe: 1 }]);
+    expect(stufeVon(r.geltend[0], r.einstellungen).stufe).toBe(STUFE.AUS);
   });
 });
 

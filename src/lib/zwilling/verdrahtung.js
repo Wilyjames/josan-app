@@ -375,3 +375,35 @@ export function reaktion(verdrahtung, fakt, { einstellungen = {}, laufend = null
   }
   return Object.freeze({ fakt: schluessel, anlass, vorschlaege: Object.freeze(out), schreibt: false });
 }
+
+// ------------------------------------------------------------
+//  Les décisions de la propriétaire (table tagesbericht_draht_entscheidungen, migration 20261128210000)
+// ------------------------------------------------------------
+/**
+ * Fusionne les liens PROPOSÉS (le code, seule source) et les DÉCISIONS (la base : { draht_id, entscheidung, stufe }).
+ * Un lien vaut (`geltend`) s'il est proposé ET décidé « ja » ; son réglage est le niveau décidé. Une décision
+ * sur un id que le code ne propose plus est dite (`verwaist`), jamais appliquée. `entscheidungen` null = non lu :
+ * rien ne vaut, et `gelesen` le dit — jamais « aucun lien » deviné.
+ */
+export function draehteMitEntscheidung(vorschlaege, entscheidungen) {
+  const gelesen = Array.isArray(entscheidungen);
+  const nachId = new Map((gelesen ? entscheidungen : []).filter((e) => e && text(e.draht_id)).map((e) => [text(e.draht_id), e]));
+  const ids = new Set();
+  const geltend = []; const abgelehnt = []; const offen = []; const einstellungen = {};
+  for (const d of liste(vorschlaege)) {
+    if (!d || !text(d.id)) continue;
+    ids.add(text(d.id));
+    const e = nachId.get(text(d.id));
+    const wahl = e ? text(e.entscheidung) : "offen";
+    if (wahl === "ja") {
+      geltend.push(d);
+      const st = Number(e.stufe);
+      einstellungen[d.id] = Number.isInteger(st) ? st : STUFE_STANDARD;
+    } else if (wahl === "nein") abgelehnt.push(d.id);
+    else offen.push(d.id);
+  }
+  const verwaist = [...nachId.keys()].filter((id) => !ids.has(id)).sort();
+  return Object.freeze({ gelesen, geltend: Object.freeze(gelesen ? geltend : []), einstellungen: Object.freeze(gelesen ? einstellungen : {}),
+    abgelehnt: Object.freeze(abgelehnt), offen: Object.freeze(gelesen ? offen : liste(vorschlaege).map((d) => d && d.id).filter(Boolean)),
+    verwaist: Object.freeze(verwaist) });
+}
