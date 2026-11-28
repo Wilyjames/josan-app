@@ -53,6 +53,17 @@ describe("SRV · app:stammdaten · austritte des autres sans taux ni données de
     expect(w.mitarbeiter.map((m) => m.id)).toEqual([KONTEN.ma.maId, "carl-c"]);
   });
 
+  it("le Profil « Speichern » (sa part relue, son tel changé, renvoyée) ne touche pas le registre en base", async () => {
+    const w = await als(db, "ma", portes.teil);
+    w.mitarbeiter.find((m) => m.id === KONTEN.ma.maId).tel = "491700000099";
+    const [{ v }] = await q("select version v from public.app_state where key = $1", [KEY]);
+    await als(db, "ma", () => q("select public.app_state_eigen_schreiben($1, $2, $3)", [KEY, JSON.stringify(w), v]));
+    const [{ value }] = await q("select value from public.app_state where key = $1", [KEY]);
+    const neu = JSON.parse(value);
+    expect(neu.mitarbeiter.find((m) => m.id === KONTEN.ma.maId).tel).toBe("491700000099");
+    expect(neu.austritte).toEqual(WERT.austritte);
+  });
+
   it("témoin : la Geschäftsführung lit le registre entier", async () => {
     const z = await als(db, "chefin", () => q("select value from public.app_state where key = $1", [KEY]));
     expect(JSON.parse(z[0].value).austritte["dora-d"].satz).toBe(17.5);
