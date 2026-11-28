@@ -29,6 +29,7 @@ import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../
 import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
+import { urlaubFeiertageEinstellungenAn, urlaubFeiertageStand, URLAUB_FEIERTAGE_UNGELESEN_TEXT } from "./urlaubFeiertageQuelle.js";   // 28.11 (lohn:urlaub_feiertage_einstellungen_1128, AUS) : réglages non lus → le DIRE
 
 const stumm = () => {};
 const tag = (x) => String(x || "").slice(0, 10);
@@ -99,7 +100,9 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
       ziel: { view: "abwesenheiten" } }).catch(() => {});
     sage(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`, "warn");
   }
-  return { ok: true, tage: r.tage, schonGedeckt: !!r.schonGedeckt, schichten: betroffen.length };
+  const ungelesen = urlaubFeiertageEinstellungenAn() && urlaubFeiertageStand(sd) === "ungelesen" && !r.schonGebucht && !r.nichtAngerechnet;   // 28.11 (AUS = rien) : le décompte a pris le calendrier codé faute de réglages lus — on le dit, il ne change pas
+  if (ungelesen) sage(`⚠ ${tt(URLAUB_FEIERTAGE_UNGELESEN_TEXT)}`, "warn");
+  return { ok: true, tage: r.tage, schonGedeckt: !!r.schonGedeckt, schichten: betroffen.length, ...(ungelesen ? { feiertageUngelesen: true } : {}) };
 }
 
 /** n°111 — un Krank confirmé PAR-DESSUS un congé accordé : Verwaltung et
