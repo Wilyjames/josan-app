@@ -90,8 +90,9 @@ describe("NETZ 1c · 20261128900300 — le moteur de propositions", () => {
     expect((await q("select count(*)::int n from public.tagesbericht_netz_vorschlaege"))[0].n).toBe(0);
   });
 
-  it("③ la LAGE : type et id d'objet ; ni contenu, ni destinataire, ni texte d'Anlass", async () => {
+  it("③ la LAGE : type et id d'objet ; ni contenu, ni destinataire, ni texte d'Anlass, ni titre d'Aufgabe (G5)", async () => {
     await schalter(true);
+    await q("insert into public.tagesbericht_themen (id, funktion_id, titel, position, gueltig_ab) values ('99999999-9999-4999-8999-999999999999', 'verwaltung', $1, 1, '2026-08-01') on conflict do nothing", [GEHEIM]);
     const l = await lage();
     expect(l).toMatchObject({ heute: "2026-12-01" });
     expect(l.glocken).toEqual([{ typ: "arbeitsunfall", objekt: "u1" }, { typ: "lohn_abrechnung", objekt: "l1" }]);
@@ -102,6 +103,8 @@ describe("NETZ 1c · 20261128900300 — le moteur de propositions", () => {
     expect(roh).not.toContain(KONTEN.chefin.sub);
     expect(roh).not.toContain(KONTEN.lnb.sub);
     expect(l.entscheidungen).toHaveLength(DRAHT_VORSCHLAEGE.length);
+    expect(l.aufgaben).toContainEqual(expect.objectContaining({ id: "99999999-9999-4999-8999-999999999999", funktion_id: "verwaltung" }));
+    for (const a of l.aufgaben) expect(a).not.toHaveProperty("titel");   // G5 (20261129900100)
   });
 
   it("④ écrire : valide inséré, doublon et invalide comptés, curseur avancé, nombres filtrés", async () => {
@@ -168,6 +171,15 @@ describe("NETZ 1c · 20261128900300 — le moteur de propositions", () => {
       where s.nspname = 'public' and p.proname like 'tagesbericht_netz_%' and p.proname not like 'tagesbericht_netz_ereignisse_%'`);
     expect(defs).toHaveLength(6);
     for (const x of defs) expect(x, x.n).toMatchObject({ d: true, c: ["search_path=\"\""] });
+    const G5 = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261129900100_netz_lage_ohne_titel.sql"), "utf8");
+    const G5INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261129900100_netz_lage_ohne_titel_inverse.sql"), "utf8");
+    const ohneTitel = async () => (await q("select public.tagesbericht_netz_lage('2999-01-01'::timestamptz) r"))[0].r.aufgaben.every((a) => !("titel" in a));
+    await db.exec(G5INV);
+    expect(await ohneTitel()).toBe(false);   // l'inverse rend le corps de 900300
+    await db.exec(G5); await db.exec(G5);
+    expect(await ohneTitel()).toBe(true);
+    const g5code = G5.replace(/^--.*$/gm, "");
+    expect(g5code).not.toMatch(/\bdelete\s+from\b|\bdrop\s+|cron\.schedule/i);
     await db.exec(MIG);
     await db.exec(INV);
     expect((await q("select to_regprocedure('public.tagesbericht_netz_lage(timestamptz)') f"))[0].f).toBeNull();

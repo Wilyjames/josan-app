@@ -74,3 +74,15 @@ describe.skipIf(!DENO)("NETZ 1c · Deno", () => {
     expect(JSON.parse(r.stdout)).toEqual(node);
   }, 150_000);
 });
+
+// G3 (M3 t25p) — hors Deno : un contrôle de la source, toujours joué
+describe("NETZ 1c · porte de la fonction", () => {
+  it("G3 : la porte avant tout (même avant « env fehlt ») et en temps constant", () => {
+    const src = fs.readFileSync(path.join(RACINE, "supabase/functions/netz-vorschlaege/index.ts"), "utf8");
+    const porte = src.indexOf("return new Response(\"Unauthorized\", { status: 401 })");
+    expect(porte).toBeGreaterThan(0);
+    expect(porte).toBeLessThan(src.indexOf("env fehlt"));
+    expect(src).toMatch(/!key \|\| !gleich\(req\.headers\.get\("authorization"\) \|\| "", `Bearer \$\{key\}`\)/);
+    expect(src).not.toMatch(/!==\s*`Bearer/);
+  });
+});

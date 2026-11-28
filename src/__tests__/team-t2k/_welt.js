@@ -27,7 +27,7 @@ export const KONTEN = Object.freeze({
 // le refusent tout haut s'il manque (garde P0001). Un monde qui laisse l'Ablauf dehors les laisse donc dehors aussi,
 // sans que chaque banc ait à les énumérer.
 const ABLAUF_MIGRATION = "20261125270000_tagesbericht_ablauf.sql";
-const NETZ_MIGRATION = /^20261128(9\d{5})_netz_/;
+const NETZ_MIGRATION = /^2026112[89]9\d{5}_netz_/;
 export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);

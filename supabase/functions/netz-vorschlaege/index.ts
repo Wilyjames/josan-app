@@ -27,12 +27,21 @@ import { netzLauf, ereignisseSammeln, LAUF_VERSION, NETZ_EREIGNIS_GRUPPEN } from
 import { DRAHT_VORSCHLAEGE } from "../../../src/lib/zwilling/drahtVorschlaege.js";
 import KERN from "../../../src/lib/zwilling/netzKern.gen.json" with { type: "json" };
 
+/** G3 (M3 t25p) : comparaison en temps constant (toute la longueur est parcourue, quelle que soit la 1re différence). */
+function gleich(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a); const y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return d === 0;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
-  const url = Deno.env.get("SUPABASE_URL") || "";
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  if (!url || !key) return Response.json({ fehler: "env fehlt" }, { status: 500 });
-  if ((req.headers.get("authorization") || "") !== `Bearer ${key}`) return new Response("Unauthorized", { status: 401 });
+  // G3 : la porte AVANT tout le reste — sans clé de plateforme, personne n'entre (jamais un 500 qui renseigne)
+  if (!key || !gleich(req.headers.get("authorization") || "", `Bearer ${key}`)) return new Response("Unauthorized", { status: 401 });
+  const url = Deno.env.get("SUPABASE_URL") || "";
+  if (!url) return Response.json({ fehler: "env fehlt" }, { status: 500 });
   const sb = createClient(url, key, { auth: { persistSession: false } });
   const bis = new Date().toISOString();
   try {

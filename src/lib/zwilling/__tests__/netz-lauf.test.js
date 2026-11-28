@@ -156,3 +156,32 @@ describe("⑦ les faits des groupes D2", () => {
     }
   });
 });
+
+describe("⑧ G1 (M3 t25p) : une condition que le serveur ne peut pas juger ne propose rien", () => {
+  const MIT = ABL(["mitarbeitergespraech", "urlaub_antrag", "fahrzeug_schaden"]);
+  it("une antrag_neu (Urlaub compris) ne propose ni Gespräch ni Urlaub ; un Rückgabe-Protokoll ne propose pas de Schaden", () => {
+    const r = lauf({ ablaeufe: MIT, glocken: [{ typ: "antrag_neu", objekt: "urlaub-ma-7-2026-12" }, { typ: "fz_protokoll", objekt: "p1" }] });
+    expect(r.zeilen.filter((z) => !z.quelle.startsWith("kalender:"))).toEqual([]);   // seules les cadences du jour restent
+    expect(r.zeilen.some((z) => ["S08", "S10", "S62"].includes(z.draht_id))).toBe(false);
+  });
+  it("témoin : sans la marque, la même Glocke proposerait l'entretien (la marque fait bien le travail)", () => {
+    const ohneMarke = DRAHT_VORSCHLAEGE.map((d) => (d.id === "S10" ? { ...d, serverPruefbar: undefined } : d));
+    const r = netzLauf({ lage: LAGE({ ablaeufe: MIT, glocken: [{ typ: "antrag_neu", objekt: "urlaub-ma-7-2026-12" }] }), register: KERN.register, vorschlaege: ohneMarke });
+    expect(r.zeilen.some((z) => z.draht_id === "S10")).toBe(true);
+  });
+  it("seuls S08, S10 et S62 portent la marque ; G2 : aucun groupe « antrag »", () => {
+    expect(DRAHT_VORSCHLAEGE.filter((d) => d.serverPruefbar === false).map((d) => d.id)).toEqual(["S08", "S10", "S62"]);
+    expect(NETZ_EREIGNIS_GRUPPEN).not.toContain("antrag");
+  });
+});
+
+describe("⑨ G5 (M3 t25p) : le titre des Aufgaben ne sert pas au passage serveur", () => {
+  it("mêmes lignes avec titres, sans titres, et sans Aufgaben du tout", () => {
+    const aufgaben = [{ id: "a1", funktion_id: "f", titel: "arbeitsunfall 1" }, { id: "a2", funktion_id: "f", titel: "ust_bwa 2" }];
+    const over = { glocken: [{ typ: "arbeitsunfall", objekt: "u1" }], dossiers: [{ id: "b", modell: "neue_baustelle", anlass: "b1", schritte: [{ nr: 1, stand: "erledigt" }, { nr: 2, stand: "offen" }] }] };
+    const mit = lauf({ ...over, aufgaben }).zeilen;
+    expect(mit.length).toBeGreaterThan(3);
+    expect(lauf({ ...over, aufgaben: aufgaben.map((a) => ({ id: a.id, funktion_id: a.funktion_id })) }).zeilen).toEqual(mit);
+    expect(lauf({ ...over, aufgaben: [] }).zeilen).toEqual(mit);
+  });
+});

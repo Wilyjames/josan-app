@@ -17,7 +17,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { tagesberichtRepository, istFehler } from "../repository.js";
 import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_TEXT } from "../ablaufRepository.js";
-import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
+import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ankerLoesen, ankerFehlerText, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
 import { tagesberichtNetzAn } from "../schalter.js";
 import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : les propositions du réseau
 
@@ -43,7 +43,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [modelle, setModelle] = useState(() => (start && Array.isArray(start.modelle) ? start.modelle : null));
   const [funktionen, setFunktionen] = useState(() => (start && Array.isArray(start.funktionen) ? start.funktionen : []));
   const [laufend, setLaufend] = useState(() => (start && Array.isArray(start.laufend) ? start.laufend : []));
-  const [form, setForm] = useState(null);
+  const [form, setForm] = useState(() => (start && start.form && typeof start.form === "object" ? start.form : null));   // G4 : bancs, rendu serveur
   const [anlass, setAnlass] = useState({});
   const [grund, setGrund] = useState({});
   const [meldung, setMeldung] = useState(null);
@@ -120,6 +120,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     if (p.refus) { setMeldung({ fehler: true, text: p.refus.text + (p.refus.nr ? ` (${tt("Schritt")} ${p.refus.nr})` : "") }); return; }
     const r = await nach(() => repo.schreiben(modell), tt("Ablauf gespeichert."));
     if (!istFehler(r)) setForm(null);
+    else if (ankerFehlerText(r.fehler) !== String(r.fehler || "").trim()) setMeldung({ fehler: true, text: tt(ankerFehlerText(r.fehler)) });   // G4 : dire quoi faire
   };
   const archivieren = (m, an) => nach(() => repo.schreiben({ ...m, archiviert: an }), an ? tt("Ablauf archiviert.") : tt("Ablauf wieder aktiv."));
   const starten = (m) => nach(() => gesten.starten({ modell: m, funktionen, anlass: anlass[m.id] || "", ich }), tt("Ablauf gestartet."));
@@ -187,6 +188,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
                 <span className="tb-feld-label">{tt("Frist (Werktage)")}</span>
                 <input className="tb-feld-text" type="number" min={0} max={FRIST_WERKTAGE_MAX} name={`frist-${i + 1}`} value={s.frist_werktage} onChange={(e) => setzeSchritt(i, "frist_werktage", e.target.value)} />
               </label>
+              {s.aufgabe_id ? (   // G4 (M3 t25p) : une ancre se retire ici (Aufgabe archivée : sinon le modèle ne s'enregistre plus)
+                <p className="tb-hinweis">{tt("Mit einer Aufgabe verknüpft.")}{" "}
+                  <button type="button" className="tb-knopf" data-geste="anker-loesen"
+                    onClick={() => setForm((f) => ({ ...f, schritte: f.schritte.map((x, j) => (j === i ? ankerLoesen(x) : x)) }))}>{tt("Verknüpfung lösen")}</button>
+                </p>
+              ) : null}
               {form.schritte.length > 1 ? (
                 <button type="button" className="tb-knopf" onClick={() => setForm((f) => ({ ...f, schritte: f.schritte.filter((_, j) => j !== i) }))}>{tt("Schritt entfernen")}</button>
               ) : null}

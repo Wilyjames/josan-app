@@ -24,12 +24,13 @@ import { verdrahten, reaktion, draehteMitEntscheidung, KALENDER, QUELLE, STUFE }
 const text = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
-export const LAUF_VERSION = "netz-vorschlaege 2026-11-28.3";
+export const LAUF_VERSION = "netz-vorschlaege 2026-11-29.1";
 /**
  * Les groupes D2 (décision de M3, 28.11) : la fonction edge appelle tagesbericht_netz_ereignisse_<groupe>() pour
  * chacun ; une fonction absente (groupe pas encore posé) ou éteinte est ignorée. Ordre = ordre de M3.
  */
-export const NETZ_EREIGNIS_GRUPPEN = Object.freeze(["fuhrpark", "rechnung", "verwaltung", "antrag", "projektierung", "plan"]);
+// G2 (M3 t25p) : pas de groupe « antrag » — une fonction qui lirait les demandes toucherait Urlaub / Abwesenheit (paie).
+export const NETZ_EREIGNIS_GRUPPEN = Object.freeze(["fuhrpark", "rechnung", "verwaltung", "projektierung", "plan"]);
 const EREIGNIS_TYP_RE = /^[a-z][a-z0-9_]{0,30}:[a-z][a-z0-9_]{0,40}$/;
 
 // ------------------------------------------------------------
@@ -163,7 +164,9 @@ export function dossierFakten(dossiers) {
 export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
   const l = lage && typeof lage === "object" ? lage : {};
   const heute = TAG_RE.test(text(l.heute)) ? text(l.heute) : null;
-  const ent = draehteMitEntscheidung(vorschlaege, Array.isArray(l.entscheidungen) ? l.entscheidungen : null);
+  // G1 (M3 t25p) : un lien dont la condition n'est pas jugeable au serveur ne vaut jamais dans ce passage
+  const serverDraehte = liste(vorschlaege).filter((d) => d && d.serverPruefbar !== false);
+  const ent = draehteMitEntscheidung(serverDraehte, Array.isArray(l.entscheidungen) ? l.entscheidungen : null);
   if (!heute || !ent.gelesen) return { version: LAUF_VERSION, zeilen: [], zaehler: { grund: !heute ? "ohne_tag" : "entscheidungen_ungelesen" } };
   const v = verdrahten({ funktionen: l.funktionen, aufgaben: l.aufgaben, ablaeufe: l.ablaeufe, draehte: ent.geltend,
     stichtag: heute, register });

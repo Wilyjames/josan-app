@@ -148,6 +148,19 @@ export function schrittFeldSetzen(schritt, feld, wert) {
   return neu;
 }
 
+/** G4 (M3 t25p) : « Verknüpfung lösen » — l'étape sans son ancre (le reste intact). */
+export function ankerLoesen(schritt) {
+  const s = istObjekt(schritt) ? { ...schritt } : {};
+  delete s.aufgabe_id;
+  return s;
+}
+/** G4 : le refus du serveur pour une ancre (Aufgabe archivée, inconnue ou d'une autre fonction) dit quoi faire. */
+export const ANKER_HINWEIS = "Die verknüpfte Aufgabe ist archiviert oder gehört zu einer anderen Funktion: bei diesem Schritt „Verknüpfung lösen“ wählen und erneut speichern.";
+export function ankerFehlerText(fehler) {
+  const t = txt(fehler);
+  return /Aufgabe (unbekannt|\(Kennung\))/.test(t) ? `${t} — ${ANKER_HINWEIS}` : t;
+}
+
 /** Une kennung lisible tirée d'un nom (« Monatsabschluss Büro » → « monatsabschluss_buero »). */
 export function kennungAus(name) {
   const s = txt(name).toLowerCase()

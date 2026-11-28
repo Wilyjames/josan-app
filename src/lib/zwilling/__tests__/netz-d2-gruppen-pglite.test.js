@@ -130,7 +130,7 @@ describe("NETZ D2 · groupes 2 à 5", () => {
       try { antworten.push({ gruppe: g, data: await fakten(g) }); } catch { antworten.push({ gruppe: g, data: null, error: true }); }
     }
     const gesammelt = ereignisseSammeln(antworten);
-    expect(gesammelt.zaehler).toMatchObject({ gruppen: 5, fehlt: 1, verworfen: 0 });   // fuhrpark posée (clés AUS → []), antrag absente
+    expect(gesammelt.zaehler).toMatchObject({ gruppen: 5, fehlt: 0, verworfen: 0 });   // « antrag » n'est plus un groupe (G2) : ignoré, pas compté   // fuhrpark posée (clés AUS → []), antrag absente
     const lage = (dossiers) => ({ heute: "2026-12-01", feiertage: [], funktionen: [{ id: "f", name: "f" }], aufgaben: [],
       ablaeufe: ["rechnung_verfolgung", "storno_ausgangsrechnung", "austritt", "mietmaterial", "baustellenende"]
         .map((id) => ({ id, name: id, schritte: [{ nr: 1, funktion_id: "f", titel: `${id} 1`, frist_werktage: 1 }] })),
