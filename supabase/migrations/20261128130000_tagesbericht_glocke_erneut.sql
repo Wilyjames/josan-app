@@ -27,6 +27,9 @@
 --  ne pose RIEN (aucune fonction ne naît avant B).
 --  Aucune table, aucune colonne, aucune donnée existante touchée, aucun DELETE, aucun droit neuf ou retiré.
 --  Paie : aucun lien (ni Lohn, ni Urlaub, ni Abwesenheit, ni Zeitbefund, ni Stundenzettel).
+-- CORPS D'AVANT (lu le 28.11.2026, lecture seule, staging ET production = rejeu des migrations) :
+--   select md5(prosrc) from pg_proc where oid = to_regprocedure('public.tagesbericht_dialog_glocke(uuid, text, text, text, text, jsonb, text, boolean)');
+--   attendu 23e45c1b442e190050793ea0d8dae703 (autre valeur : NE PAS poser, relire). Corps d'après : 5c50a43a14efed193a8bfb530c3379b2.
 -- Inverse : supabase/rollback/20261128130000_tagesbericht_glocke_erneut_inverse.sql (le corps de 20261125220000).
 -- Banc : src/modules/tagesbericht/__tests__/glocke-erneut-pglite.test.js
 -- =============================================================================
