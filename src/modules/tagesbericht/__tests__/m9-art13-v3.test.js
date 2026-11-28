@@ -24,6 +24,7 @@ const PAARE = [
 const SHA_TEXTFASSUNG_2 = "f95a9ebb0ad2b483411c1eee6fc705d7df0c663735eb02cd720c3ff15176a5cd";   // HINWEIS_TEXT de 6b10f739f6..37c92de777
 /** La Textfassung 4 défaite (le paragraphe neuf retiré, la phrase de la Vertretung remise) : le texte v3. */
 const V4_ZURUECK = (t) => t
+  .replace(/\n\nAnhänge: [^\n]*/, "")   // la Textfassung 5 défaite d'abord (20261128301000, m9-art13-v5.test.js)
   .replace(/\n\nÜbergabe und Rückgabe: [^\n]*/, "")
   .replace("Wer deine Funktion vertritt, sieht, an welchen Tagen sie zu vertreten ist, und deine Übergabe-Notiz — nie den Grund.",
     "Wer deine Funktion vertritt, sieht nur, an welchen Tagen sie zu vertreten ist — nie den Grund.");
