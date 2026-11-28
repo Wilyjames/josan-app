@@ -10,7 +10,9 @@
 //   · kalender  les cadences : un créneau (semaine, mois, trimestre, semestre, année) est dû dès son 1er jour
 //               ouvré ; il est reproposé à chaque passage, l'index unique en base empêche le doublon ;
 //   · ende      un dossier `funktion_folge` dont toutes les étapes sont faites ;
-//   · schritt   l'étape courante d'un dossier en cours (pour les sous-Abläufe).
+//   · schritt   l'étape courante d'un dossier en cours (pour les sous-Abläufe) ;
+//   · ereignis  les FAITS des groupes D2 (une fonction de lecture par groupe, tagesbericht_netz_ereignisse_<groupe>,
+//               chacune derrière ses clés read_from AUS) : type technique et id d'objet seulement.
 //  Les règles de la FILE des décisions (`regel:`) se calculent dans l'app, pas ici : leurs liens restent proposés
 //  par l'app quand la file tourne. Ce passage ne les invente pas.
 //
@@ -22,7 +24,37 @@ import { verdrahten, reaktion, draehteMitEntscheidung, KALENDER, QUELLE, STUFE }
 const text = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
-export const LAUF_VERSION = "netz-vorschlaege 2026-11-28.1";
+export const LAUF_VERSION = "netz-vorschlaege 2026-11-28.2";
+/**
+ * Les groupes D2 (décision de M3, 28.11) : la fonction edge appelle tagesbericht_netz_ereignisse_<groupe>() pour
+ * chacun ; une fonction absente (groupe pas encore posé) ou éteinte est ignorée. Ordre = ordre de M3.
+ */
+export const NETZ_EREIGNIS_GRUPPEN = Object.freeze(["fuhrpark", "rechnung", "verwaltung", "antrag", "projektierung", "plan"]);
+const EREIGNIS_TYP_RE = /^[a-z][a-z0-9_]{0,30}:[a-z][a-z0-9_]{0,40}$/;
+const OBJEKT_RE = /^[A-Za-z0-9_.-]{1,80}$/;
+
+/**
+ * Réunit les réponses des fonctions de groupe ({ gruppe, data, error }) en une liste de faits { typ, objekt }.
+ * Une réponse en erreur, éteinte ({ aus }) ou mal formée ne compte pas ; un fait illisible est écarté ;
+ * un type doit appartenir à son groupe (« fuhrpark:… » pour le groupe fuhrpark).
+ */
+export function ereignisseSammeln(antworten) {
+  const ereignisse = []; const gesehen = new Set(); const zaehler = { gruppen: 0, aus: 0, fehlt: 0, verworfen: 0 };
+  for (const a of liste(antworten)) {
+    const g = text(a.gruppe);
+    if (!NETZ_EREIGNIS_GRUPPEN.includes(g)) continue;
+    if (a.error || !Array.isArray(a.data)) { if (a.data && a.data.aus) zaehler.aus += 1; else zaehler.fehlt += 1; continue; }
+    zaehler.gruppen += 1;
+    for (const e of a.data) {
+      const typ = text(e && e.typ); const objekt = text(e && e.objekt);
+      if (!EREIGNIS_TYP_RE.test(typ) || !typ.startsWith(`${g}:`) || !OBJEKT_RE.test(objekt)) { zaehler.verworfen += 1; continue; }
+      const k = `${typ}|${objekt}`;
+      if (gesehen.has(k)) continue;
+      gesehen.add(k); ereignisse.push({ typ, objekt });
+    }
+  }
+  return { ereignisse, zaehler };
+}
 /** Garde-fou de volume : au plus tant de lignes par passage (le reste attend le passage suivant). */
 export const MAX_ZEILEN = 500;
 
@@ -115,7 +147,14 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
     gesehen.add(k); glocken.push({ quelle: QUELLE.GLOCKE, typ, objekt });
   }
   const kalender = kalenderFaellig(heute, l.feiertage).map((k) => ({ quelle: QUELLE.KALENDER, typ: k.kadenz, objekt: k.objekt }));
-  const fakten = [...glocken, ...kalender, ...dossierF];
+  // les faits des groupes D2 (la fonction edge les a réunis par ereignisseSammeln) : relus ici, par prudence
+  const ereignisF = []; const gesehenE = new Set();
+  for (const e of liste(l.ereignisse)) {
+    const typ = text(e && e.typ); const objekt = text(e && e.objekt);
+    if (!EREIGNIS_TYP_RE.test(typ) || !OBJEKT_RE.test(objekt) || gesehenE.has(`${typ}|${objekt}`)) continue;
+    gesehenE.add(`${typ}|${objekt}`); ereignisF.push({ quelle: QUELLE.EREIGNIS, typ, objekt });
+  }
+  const fakten = [...glocken, ...kalender, ...dossierF, ...ereignisF];
 
   // Un Ablauf par objet : les dossiers rangent leur Anlass sous la CLÉ (anlassKennung) ; on compare sous la clé.
   const laeuft = (ablauf, anlass, objekt) => laufend.some((x) => x.ablauf === ablauf
@@ -136,6 +175,6 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
   }
   const gekappt = zeilen.length > MAX_ZEILEN;
   return { version: LAUF_VERSION, zeilen: zeilen.slice(0, MAX_ZEILEN),
-    zaehler: { fakten: fakten.length, glocken: glocken.length, kalender: kalender.length, dossiers: dossierF.length,
+    zaehler: { fakten: fakten.length, glocken: glocken.length, kalender: kalender.length, dossiers: dossierF.length, ereignisse: ereignisF.length,
       laufend: laufend.length, zeilen: Math.min(zeilen.length, MAX_ZEILEN), gekappt, links: ent.geltend.length } };
 }

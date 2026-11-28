@@ -5,13 +5,14 @@
 //   ③ les dossiers en cours : étape courante, fin, abgebrochen ignoré ;
 //   ④ un passage : Glocke → proposition ; paie → rien ; un Ablauf par objet ; décisions non lues → rien ; dédoublonné ;
 //   ⑤ l'instantané du registre = ce que le code donne (sinon : node scripts/netz-kern-generieren.mjs) ;
-//   ⑥ le noyau se charge seul : imports fermés, aucune horloge, aucun réseau, aucun magasin, aucune paie.
+//   ⑥ le noyau se charge seul : imports fermés, aucune horloge, aucun réseau, aucun magasin, aucune paie ;
+//   ⑦ les faits des groupes D2 : réunis, filtrés, rangés par groupe ; chaque fait à créer sert un lien.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { netzLauf, kalenderFaellig, dossierFakten, anlassKennung, MAX_ZEILEN } from "../netzLauf.js";
-import { DRAHT_VORSCHLAEGE } from "../drahtVorschlaege.js";
+import { netzLauf, kalenderFaellig, dossierFakten, anlassKennung, ereignisseSammeln, NETZ_EREIGNIS_GRUPPEN, MAX_ZEILEN } from "../netzLauf.js";
+import { DRAHT_VORSCHLAEGE, FEHLENDE_SIGNALE } from "../drahtVorschlaege.js";
 import KERN from "../netzKern.gen.json";
 import ENTSCHEIDUNGEN from "../draht-entscheidungen-20261128.json";
 import { kennungAus } from "../../../modules/tagesbericht/ablauf.js";
@@ -119,6 +120,39 @@ describe("⑥ le noyau se charge seul", () => {
       const code = src.replace(/\/\/.*$/gm, "");
       expect(code, f).not.toMatch(/Date\.now|new Date\(\)|fetch\(|supabase\.|localStorage|useState|Deno\./);
       expect(code, f).not.toMatch(/modules\/(lohn|urlaub|abwesenheit|zeitbefund)/);
+    }
+  });
+});
+
+describe("⑦ les faits des groupes D2", () => {
+  it("réunis : groupe absent, éteint ou en erreur ignoré ; type hors de son groupe ou illisible écarté ; doublon une fois", () => {
+    const r = ereignisseSammeln([
+      { gruppe: "fuhrpark", data: [{ typ: "fuhrpark:wartung_faellig", objekt: "w1" }, { typ: "fuhrpark:wartung_faellig", objekt: "w1" },
+        { typ: "rechnung:eingang", objekt: "x" }, { typ: "fuhrpark:bussgeld", objekt: "böse id" }, { typ: "Fuhrpark:X", objekt: "a" }] },
+      { gruppe: "rechnung", data: null, error: true },
+      { gruppe: "verwaltung", data: { aus: true } },
+      { gruppe: "unbekannt", data: [{ typ: "unbekannt:x", objekt: "a" }] },
+    ]);
+    expect(r.ereignisse).toEqual([{ typ: "fuhrpark:wartung_faellig", objekt: "w1" }]);
+    expect(r.zaehler).toEqual({ gruppen: 1, aus: 1, fehlt: 1, verworfen: 3 });
+  });
+  it("un passage : un fait d'Ereignis propose son lien ; un Ereignis inconnu ne propose rien", () => {
+    const r = lauf({ ereignisse: [{ typ: "fuhrpark:wartung_faellig", objekt: "w1" }, { typ: "fuhrpark:nichts", objekt: "a" }],
+      ablaeufe: ABL(["fahrzeug"]) });
+    expect(r.zeilen).toEqual([expect.objectContaining({ tun: "starten", ablauf_id: "fahrzeug", anlass: "fuhrpark:wartung_faellig:w1",
+      quelle: "ereignis:fuhrpark:wartung_faellig", draht_id: "S52", stufe: 1 })]);
+    expect(r.zaehler.ereignisse).toBe(2);
+  });
+  it("chaque fait livré appartient à un groupe connu et sert un lien", () => {
+    const vons = new Set(DRAHT_VORSCHLAEGE.map((d) => d.von));
+    for (const f of FEHLENDE_SIGNALE.filter((x) => x.geliefert)) {
+      expect(vons.has(f.von), f.von).toBe(true);
+      expect(NETZ_EREIGNIS_GRUPPEN, f.von).toContain(f.von.split(":")[1]);
+      expect(f.geliefert.schalter, f.von).toMatch(/^tagesbericht:netz_[a-z_]+$/);
+      const mig = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", fs.readdirSync(path.join(process.cwd(), "supabase/migrations"))
+        .find((n) => n.startsWith(f.geliefert.migration))), "utf8");
+      expect(mig, f.von).toContain(`'${f.von.slice("ereignis:".length)}'`);
+      expect(mig, f.von).toContain(f.geliefert.schalter);
     }
   });
 });

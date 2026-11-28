@@ -18,10 +18,12 @@
 // (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>, clé « secret » sb_secret_…) est servi ; sinon 401. Pas de CORS :
 // aucun appel du navigateur. Env injectés par la plateforme : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. Aucun secret
 // dans le dépôt. Journal : des nombres seulement — jamais un type d'objet, un id, un nom.
+// GROUPES D2 : tagesbericht_netz_ereignisse_<groupe>() pour chaque groupe de NETZ_EREIGNIS_GRUPPEN (netzLauf.js) ;
+// une fonction absente (groupe pas encore posé) ou éteinte (clé AUS) est ignorée.
 // PAIE : aucun lien (la LAGE ne contient aucune table de paie ; un lien de paie a stufe 0 et ne produit rien).
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { netzLauf, LAUF_VERSION } from "../../../src/lib/zwilling/netzLauf.js";
+import { netzLauf, ereignisseSammeln, LAUF_VERSION, NETZ_EREIGNIS_GRUPPEN } from "../../../src/lib/zwilling/netzLauf.js";
 import { DRAHT_VORSCHLAEGE } from "../../../src/lib/zwilling/drahtVorschlaege.js";
 import KERN from "../../../src/lib/zwilling/netzKern.gen.json" with { type: "json" };
 
@@ -37,11 +39,18 @@ Deno.serve(async (req: Request) => {
     const { data: lage, error: e1 } = await sb.rpc("tagesbericht_netz_lage", { p_bis: bis });
     if (e1) throw e1;
     if (lage && (lage as { aus?: boolean }).aus) return Response.json({ version: LAUF_VERSION, aus: true });
-    const r = netzLauf({ lage, register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
+    // groupes D2 : une fonction de lecture par groupe ; absente (pas encore posée) ou éteinte = ignorée
+    const antworten = [];
+    for (const gruppe of NETZ_EREIGNIS_GRUPPEN) {
+      const { data, error } = await sb.rpc(`tagesbericht_netz_ereignisse_${gruppe}`);
+      antworten.push({ gruppe, data, error: error ? true : false });
+    }
+    const gesammelt = ereignisseSammeln(antworten);
+    const r = netzLauf({ lage: { ...lage, ereignisse: gesammelt.ereignisse }, register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
     const { data: geschrieben, error: e2 } = await sb.rpc("tagesbericht_netz_vorschlaege_schreiben",
       { p_zeilen: r.zeilen, p_bis: bis, p_zaehler: r.zaehler });
     if (e2) throw e2;
-    console.log(JSON.stringify({ fn: "netz-vorschlaege", ...r.zaehler, ...(geschrieben || {}) }));
+    console.log(JSON.stringify({ fn: "netz-vorschlaege", ...r.zaehler, ...gesammelt.zaehler, ...(geschrieben || {}) }));
     return Response.json({ version: LAUF_VERSION, ...r.zaehler, ...(geschrieben || {}) });
   } catch {
     console.log(JSON.stringify({ fn: "netz-vorschlaege", ereignis: "abbruch" }));

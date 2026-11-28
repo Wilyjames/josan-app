@@ -74,8 +74,8 @@ const START = [
   // — Fuhrpark, Kraftstoff —
   s("S50", "regel:fahrzeug_tuev_laeuft_ab", "fahrzeug"),
   s("S51", "kette:erneuerung_tuev", "fahrzeug"),
-  s("S52", "ereignis:fuhrpark:wartung_faellig", "fahrzeug", { frage: "Signal fehlt: Wartung (keine Frist im Code)" }),
-  s("S53", "ereignis:fuhrpark:versicherung_faellig", "fahrzeug", { frage: "Signal fehlt: Versicherung" }),
+  s("S52", "ereignis:fuhrpark:wartung_faellig", "fahrzeug", { wenn: "geplante Wartung in den nächsten 30 Tagen (D2, M3 28.11 ; Schalter tagesbericht:netz_wartung)", frage: "Signal fehlt: Wartung (keine Frist im Code)" }),
+  s("S53", "ereignis:fuhrpark:versicherung_faellig", "fahrzeug", { wenn: "aktive Police endet in 60 Tagen, ohne Folgepolice (D2, M3 28.11 ; Schalter tagesbericht:netz_versicherung)", frage: "Signal fehlt: Versicherung" }),
   s("S54", "regel:fuehrerschein_laeuft_ab", "fuehrerschein_kontrolle"),
   s("S55", "kette:erneuerung_fuehrerschein", "fuehrerschein_kontrolle"),
   s("S56", "kalender:halbjaehrlich", "fuehrerschein_kontrolle", { wenn: "im Januar und Juli, am 1. Werktag (D4, M3 28.11)" }),
@@ -85,7 +85,7 @@ const START = [
   s("S60", "glocke:fz_panne", "fahrzeug_schaden", { wenn: "Panne, Schaden oder Unfall" }),
   s("S61", "glocke:fahrgemeinschaft_fahrzeug_problem", "fahrzeug_schaden"),
   s("S62", "glocke:fz_protokoll", "fahrzeug_schaden", { wenn: "Rückgabe-Protokoll mit Mangel", frage: "Heute nicht verdrahtet" }),
-  s("S63", "ereignis:fuhrpark:bussgeld", "strafzettel", { frage: "Bußgeld sendet heute keine Glocke" }),
+  s("S63", "ereignis:fuhrpark:bussgeld", "strafzettel", { wenn: "Bußgeld-Ereignis der letzten 30 Tage (D2, M3 28.11 ; Schalter tagesbericht:netz_bussgeld)", frage: "Bußgeld sendet heute keine Glocke" }),
   s("S64", "regel:kraftstoff_offen", "tankbeleg"),
   s("S65", "regel:beleg_fehlt", "tank_beleg_fehlt"),
   s("S66", "glocke:tankbeleg_verloren_gemeldet", "tank_beleg_fehlt"),
@@ -217,6 +217,7 @@ export const DRAHT_VORSCHLAEGE = Object.freeze([...START, ...UNTER, ...FOLGE, ..
 /**
  * Les faits qu'il faut CRÉER pour que le réseau tourne seul (aucune Glocke, aucune règle aujourd'hui).
  * Chaque entrée : la clé utilisée ci-dessus et ce qui manque. C'est la liste « à faire » des poses (M3).
+ * `geliefert` : la migration D2 qui fournit le fait (fonction tagesbericht_netz_ereignisse_<groupe>) et sa clé AUS.
  */
 export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:antrag:auslagen", fehlt: "Antragsart Auslagen im MA-Antrag" },
@@ -225,9 +226,9 @@ export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:rechnung:ausgang_ueberfaellig", fehlt: "Zahlungsziel überschritten / Zahlungseingang" },
   { von: "ereignis:rechnung:storno", fehlt: "Geste und Signal Storno Ausgangsrechnung" },
   { von: "ereignis:rechnung:eingang", fehlt: "Signal Eingangsrechnung eingegangen" },
-  { von: "ereignis:fuhrpark:wartung_faellig", fehlt: "Frist Wartung" },
-  { von: "ereignis:fuhrpark:versicherung_faellig", fehlt: "Frist Versicherung" },
-  { von: "ereignis:fuhrpark:bussgeld", fehlt: "Glocke beim Bußgeld (Geste existiert, ohne Glocke)" },
+  { von: "ereignis:fuhrpark:wartung_faellig", fehlt: "Frist Wartung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_wartung" } },
+  { von: "ereignis:fuhrpark:versicherung_faellig", fehlt: "Frist Versicherung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_versicherung" } },
+  { von: "ereignis:fuhrpark:bussgeld", fehlt: "Glocke beim Bußgeld (Geste existiert, ohne Glocke)", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_bussgeld" } },
   { von: "glocke:rechnung_bezahlt", fehlt: "nur in der Demo gesendet" },
   { von: "ereignis:projektierung:geprueft", fehlt: "Signal Projektierung geprüft → Material- und Besetzungsbedarf" },
 ]);
