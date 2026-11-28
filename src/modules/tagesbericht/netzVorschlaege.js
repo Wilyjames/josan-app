@@ -59,6 +59,16 @@ const QUELLE_TEXT = Object.freeze({
 });
 const KALENDER_TEXT = Object.freeze({ woechentlich: "Woche", monatlich: "Monat", quartal: "Quartal", halbjaehrlich: "Halbjahr", jaehrlich: "Jahr" });
 const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
+/** Les faits D2 en mots (les autres types : le nom technique, « _ » en espace). */
+const EREIGNIS_TEXT = Object.freeze({
+  "fuhrpark:wartung_faellig": "Wartung fällig", "fuhrpark:versicherung_faellig": "Versicherung läuft ab", "fuhrpark:bussgeld": "Bußgeld",
+  "rechnung:ausgang_ueberfaellig": "Rechnung überfällig", "rechnung:storno": "Rechnung storniert", "rechnung:bezahlt": "Rechnung bezahlt",
+  "verwaltung:austritt": "Austritt", "projektierung:geprueft": "Plan geprüft", "plan:baustelle_abgeschlossen": "Baustelle abgeschlossen",
+});
+/** La condition écrite pour la GF, sans les notes internes du lien (« (D2, M3 28.11 ; Schalter …) »). */
+export function wennText(roh) {
+  return txt(roh).replace(/\s*\((?=[^)]*(?:\bM3\b|Schalter|\bD\d\b))[^)]*\)/g, "").trim();
+}
 
 /** Le type du fait (« arbeitsunfall », « rechnung:storno », « neue_baustelle#2 »…) : la source sans sa sorte. */
 function faktTyp(v) { const q = txt(v && v.quelle); const i = q.indexOf(":"); return i < 0 ? "" : q.slice(i + 1); }
@@ -88,9 +98,10 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else titel = name;
   const q = txt(v && v.quelle); const sorte = q.split(":")[0];
   const typ = faktTyp(v);
-  const quelle = sorte === "kalender" ? `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}` : `${QUELLE_TEXT[sorte] || sorte} · ${typ}`;
+  const quelle = sorte === "kalender" ? `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}`
+    : `${QUELLE_TEXT[sorte] || sorte} · ${EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
   const d = DRAHT.get(txt(v && v.draht_id));
-  return Object.freeze({ titel, anlass: objektVon(v), quelle, wenn: (d && txt(d.wenn)) || "", art: tun,
+  return Object.freeze({ titel, anlass: objektVon(v), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
 

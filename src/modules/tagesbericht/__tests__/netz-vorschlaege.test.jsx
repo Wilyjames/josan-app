@@ -58,8 +58,9 @@ describe("NETZ · Vorschläge des Netzes", () => {
     expect(t).toContain("Start · Ablauf starten: Arbeitsunfall");
     expect(t).toContain("Schritt 2 erledigt melden: Arbeitsunfall — BG melden (Verwaltung)");
     expect(t).toContain("Anlass: u1 · Quelle: Meldung · arbeitsunfall · seit 01.12.2026");
-    expect(t).toContain("Anlass: RE-2026-101 · Quelle: Ereignis · rechnung:ausgang_ueberfaellig");
-    expect(t).toContain("Bedingung: Zahlungsziel seit 1 bis 60 Tagen überschritten");
+    expect(t).toContain("Anlass: RE-2026-101 · Quelle: Ereignis · Rechnung überfällig");
+    expect(t).toContain("Bedingung: Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert Annehmen");
+    expect(t).not.toMatch(/Schalter|M3|D2|tagesbericht:netz/);
     expect(t).toContain("Nichts startet von allein");
     expect((h.match(/data-geste="annehmen"/g) || []).length).toBe(3);
     expect((h.match(/data-geste="verwerfen"/g) || []).length).toBe(3);
@@ -143,5 +144,17 @@ describe("NETZ · Vorschläge des Netzes", () => {
     html({ darfEntscheiden: true, modelle: M, funktionen: F, start: V, repo, gesten });
     expect(gesten.starten).not.toHaveBeenCalled();
     expect(repo.entscheiden).not.toHaveBeenCalled();
+  });
+});
+
+describe("NETZ · la condition se lit sans notes internes", () => {
+  it("chaque condition de lien, telle que l'écran la montre : ni M3, ni Schalter, ni D2/D4", async () => {
+    const { DRAHT_VORSCHLAEGE } = await import("../../../lib/zwilling/drahtVorschlaege.js");
+    const { wennText } = await import("../netzVorschlaege.js");
+    for (const d of DRAHT_VORSCHLAEGE.filter((x) => x.wenn)) {
+      const w = wennText(d.wenn);
+      expect(w, d.id).not.toMatch(/\bM3\b|Schalter|\bD\d\b|tagesbericht:/);
+      expect(w.length, d.id).toBeGreaterThan(3);
+    }
   });
 });
