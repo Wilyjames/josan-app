@@ -78,6 +78,7 @@ const befund = (code, ref = {}) => Object.freeze({ code, schwere: BEFUND[code].s
 function normFunktion(f) {
   if (!istObjekt(f) || !text(f.id)) return null;
   return { id: text(f.id), name: text(f.name) || text(f.id), abteilung: text(f.abteilung_id || f.abteilung) || null,
+    position: Number.isFinite(Number(f.position)) ? Number(f.position) : null,
     archiviert: !!(f.archiviert || f.archiviert_am) };
 }
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;

@@ -17,6 +17,7 @@ import {
   STUFE, STUFE_FREIGEGEBEN, SCHUTZ, ANKER, QUELLE, KALENDER, WIRKUNG,
 } from "../verdrahtung.js";
 import { DRAHT_VORSCHLAEGE, FEHLENDE_SIGNALE } from "../drahtVorschlaege.js";
+import ENTSCHEIDUNGEN from "../draht-entscheidungen-20261128.json";
 import { signalRegister } from "../signalRegister.js";
 
 // Un petit monde, ids neutres. Les titres d'Aufgabe des signaux sont ceux de la table du Tagesbericht.
@@ -128,10 +129,24 @@ describe("③ le recâblage", () => {
 });
 
 describe("④ les constats", () => {
-  it("une même Aufgabe chez deux fonctions est un doublon ; un fourre-tout porté partout ne l'est pas", () => {
-    const d = codes(welt(), "aufgabe_doppelt");
+  it("D3 : une même Aufgabe chez deux fonctions est « geteilt » (ordre du Stamm) ; un fourre-tout porté partout ne l'est pas", () => {
+    const d = codes(welt(), "aufgabe_geteilt");
     expect(d).toHaveLength(1);
-    expect(d[0]).toMatchObject({ aufgabe: "lagerbestand verfolgen", funktionen: ["lager_fuhrpark", "material_logistik"] });
+    expect(d[0]).toMatchObject({ schwere: "hinweis", aufgabe: "lagerbestand verfolgen", funktionen: ["lager_fuhrpark", "material_logistik"] });
+    expect(codes(welt(), "aufgabe_doppelt")).toEqual([]);
+  });
+  it("D3 : le porteur est celui de la table des signaux ; sinon la première fonction du Stamm ; les deux voient la proposition", () => {
+    const v = welt();
+    const s = v.signale.find((x) => x.typ === "bestand_niedrig");
+    expect(s).toMatchObject({ funktion_id: "material_logistik", geteilt: ["lager_fuhrpark", "material_logistik"] });   // table : material_logistik
+    const abl = [...ABL, { id: "lager", name: "Lager", schritte: [{ nr: 1, funktion_id: "lager_fuhrpark", titel: "Lagerbestand verfolgen", frist_werktage: 1 }] }];
+    const r = reaktion(welt({ ablaeufe: abl }), { quelle: "regel", typ: "bestand_niedrig", objekt: "b1" }).vorschlaege;
+    expect(r).toContainEqual(expect.objectContaining({ tun: "melden", ablauf: "lager", nr: 1, sichtbarFuer: ["lager_fuhrpark", "material_logistik"] }));
+    // la table ne tranche pas (sa fonction ne porte pas l'Aufgabe) : la première du Stamm (position)
+    const fn = FN.map((f) => ({ ...f, position: f.id === "material_logistik" ? 1 : 5 }));
+    const auf = AUF.filter((a) => a.id !== "a-lag2").concat([{ id: "a-lag3", funktion_id: "qm", titel: "Lagerbestand verfolgen" }]);
+    const fnQ = fn.map((f) => (f.id === "qm" ? { ...f, position: 0 } : f));
+    expect(welt({ funktionen: fnQ, aufgaben: auf }).signale.find((x) => x.typ === "bestand_niedrig")).toMatchObject({ funktion_id: "qm", geteilt: ["qm", "lager_fuhrpark"] });
   });
   it("un Ablauf que rien ne démarre est nommé ; un sous-Ablauf compte comme départ", () => {
     const v = welt({ draehte: DRAHT.filter((d) => d.id !== "T1") });
@@ -192,6 +207,11 @@ describe("⑥ la réaction à un fait", () => {
   it("sous-Ablauf : l'étape s'ouvre → il démarre ; il finit → l'étape est renseignée « erledigt »", () => {
     expect(reaktion(v, { quelle: "schritt", typ: "unfall#2", objekt: "u1" }).vorschlaege).toContainEqual(expect.objectContaining({ tun: "starten", ablauf: "nk" }));
     expect(reaktion(v, { quelle: "ende", typ: "nk", objekt: "u1" }).vorschlaege).toContainEqual(expect.objectContaining({ tun: "melden", ablauf: "unfall", nr: 2, stand: "erledigt" }));
+  });
+  it("un Ablauf par objet : un autre fait sur le même objet n'ouvre pas un second dossier", () => {
+    const v2 = welt({ draehte: [...DRAHT, { id: "T6", von: "glocke:ma_notfall", nach: "unfall", wirkung: "startet" }] });
+    expect(reaktion(v2, { quelle: "glocke", typ: "ma_notfall", objekt: "u1" }, { laufend: [{ ablauf: "unfall", anlass: "arbeitsunfall:u1" }] }).vorschlaege).toEqual([]);
+    expect(reaktion(v2, { quelle: "glocke", typ: "ma_notfall", objekt: "u9" }, { laufend: [{ ablauf: "unfall", anlass: "arbeitsunfall:u1" }] }).vorschlaege).toHaveLength(1);
   });
   it("un lien « meldet » renseigne l'étape nommée", () => {
     expect(reaktion(v, { quelle: "glocke", typ: "nichtkonformitaet", objekt: "n1" }).vorschlaege).toEqual([expect.objectContaining({ tun: "melden", ablauf: "nk", nr: 2 })]);
@@ -277,6 +297,27 @@ describe("⑦b les décisions de la propriétaire", () => {
   it("un niveau décidé reste plafonné par stufeVon", () => {
     const r = draehteMitEntscheidung([{ id: "P1", schutz: ["paie"] }], [{ draht_id: "P1", entscheidung: "ja", stufe: 1 }]);
     expect(stufeVon(r.geltend[0], r.einstellungen).stufe).toBe(STUFE.AUS);
+  });
+});
+
+describe("⑦c le fichier de décisions D1 (M3 28.11 nach Vorschlag)", () => {
+  const E = ENTSCHEIDUNGEN.entscheidungen;
+  it("chaque lien proposé a sa décision, et rien d'autre ; tout est « ja »", () => {
+    expect(Object.keys(E).sort()).toEqual(DRAHT_VORSCHLAEGE.map((d) => d.id).sort());
+    for (const [id, e] of Object.entries(E)) expect(Object.keys(e).sort(), id).toEqual(["entscheidung", "stufe"]);
+    expect(Object.values(E).every((e) => e.entscheidung === "ja")).toBe(true);
+  });
+  it("stufe 1 partout, 0 pour la paie ; jamais au-dessus de 1 ; fusion → les 160 liens valent", () => {
+    for (const d of DRAHT_VORSCHLAEGE) expect(E[d.id].stufe, d.id).toBe((d.schutz || []).includes("paie") ? 0 : 1);
+    const r = draehteMitEntscheidung(DRAHT_VORSCHLAEGE, Object.entries(E).map(([draht_id, e]) => ({ draht_id, ...e })));
+    expect(r).toMatchObject({ gelesen: true, abgelehnt: [], offen: [], verwaist: [] });
+    expect(r.geltend).toHaveLength(DRAHT_VORSCHLAEGE.length);
+    for (const d of r.geltend) expect(stufeVon(d, r.einstellungen).stufe, d.id).toBeLessThanOrEqual(STUFE_FREIGEGEBEN);
+  });
+  it("chaque question a sa réponse et sa source ; aucune réponse sans question", () => {
+    const fragen = DRAHT_VORSCHLAEGE.filter((d) => d.frage).map((d) => d.id).sort();
+    expect(Object.keys(ENTSCHEIDUNGEN.fragen).sort()).toEqual(fragen);
+    for (const f of Object.values(ENTSCHEIDUNGEN.fragen)) expect(f).toMatchObject({ quelle: "M3 28.11 nach Vorschlag", antwort: expect.stringMatching(/^ja/) });
   });
 });
 

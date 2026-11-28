@@ -70,7 +70,9 @@ export const WIRKUNG = Object.freeze({ STARTET: "startet", MELDET: "meldet", BEE
 export const DRAHT_BEFUND = Object.freeze({
   signal_aufgabe_weg: { schwere: "fehler", text: "Signal: seine Aufgabe existiert nicht (mehr) oder ist archiviert" },
   signal_umgezogen: { schwere: "hinweis", text: "Signal: seine Aufgabe gehört jetzt einer anderen Funktion" },
-  aufgabe_doppelt: { schwere: "luecke", text: "Dieselbe Aufgabe bei mehreren Funktionen: wer trägt sie?" },
+  // D3 (M3, 28.11, nach Vorschlag) : aucune donnée ne change ; le porteur est celui de la table des signaux
+  // (mapping-signale.json = VORRAT_STANDARD), sinon la première fonction dans l'ordre du Stamm ; les autres voient.
+  aufgabe_geteilt: { schwere: "hinweis", text: "Dieselbe Aufgabe bei mehreren Funktionen (geteilt): Träger laut Signal-Tabelle, sonst Stamm-Reihenfolge; alle sehen den Vorschlag" },
   schritt_ohne_aufgabe: { schwere: "luecke", text: "Schritt ohne verankerte Aufgabe" },
   schritt_anker_vorschlag: { schwere: "hinweis", text: "Schritt: Aufgabe nur vorgeschlagen (Titel ähnlich)" },
   schritt_aufgabe_weg: { schwere: "fehler", text: "Schritt: seine Aufgabe ist archiviert oder abgelaufen" },
@@ -166,7 +168,13 @@ export function verdrahten({ funktionen = null, aufgaben = null, ablaeufe = null
   }
   // Une Aufgabe « fourre-tout » que (presque) chaque fonction porte (ex. « Sonstiges ») n'est pas un doublon.
   const nFn = new Set(alleAufgaben.filter((a) => !a.archiviert).map((a) => a.funktion_id)).size;
-  for (const [k, fn] of proTitel) if (fn.size > 1 && fn.size < Math.max(3, nFn / 2)) out.push(befund("aufgabe_doppelt", { aufgabe: k, funktionen: [...fn].sort() }));
+  const pos = new Map(liste(netz.funktionen).map((f, i) => [f.id, f.position == null ? 1000 + i : f.position]));
+  const stammOrdnung = (ids) => [...ids].sort((x, y) => (pos.has(x) ? pos.get(x) : 9999) - (pos.has(y) ? pos.get(y) : 9999) || x.localeCompare(y));
+  const geteilt = new Map();
+  for (const [k, fn] of proTitel) if (fn.size > 1 && fn.size < Math.max(3, nFn / 2)) {
+    geteilt.set(k, stammOrdnung(fn));
+    out.push(befund("aufgabe_geteilt", { aufgabe: k, funktionen: geteilt.get(k) }));
+  }
 
   // 1. Les signaux suivent leur Aufgabe.
   const signale = [];
@@ -176,13 +184,16 @@ export function verdrahten({ funktionen = null, aufgaben = null, ablaeufe = null
     let a = null;
     if (s.aufgabe && netz.aufgaben) {
       const gleiche = alleAufgaben.filter((x) => !x.archiviert && norm(x.titel) === norm(s.aufgabe));
-      a = gleiche.find((x) => x.funktion_id === s.funktion_id) || gleiche[0] || null;
+      const reihe = stammOrdnung(gleiche.map((x) => x.funktion_id));
+      a = gleiche.find((x) => x.funktion_id === s.funktion_id) || gleiche.find((x) => x.funktion_id === reihe[0]) || null;
       if (!a) out.push(befund("signal_aufgabe_weg", { signal: s.typ, aufgabe: s.aufgabe }));
     }
     const funktion_id = a ? a.funktion_id : s.funktion_id;
     if (a && a.funktion_id !== s.funktion_id) out.push(befund("signal_umgezogen", { signal: s.typ, von: s.funktion_id, nach: a.funktion_id }));
+    const mit = a ? geteilt.get(norm(a.titel)) || null : null;
     signale.push(Object.freeze({ typ: s.typ, stand: s.stand, funktion_id, tabelleFunktion: s.funktion_id,
-      aufgabe_id: a ? a.id : null, aufgabe: s.aufgabe, umgezogen: !!a && a.funktion_id !== s.funktion_id }));
+      aufgabe_id: a ? a.id : null, aufgabe: s.aufgabe, umgezogen: !!a && a.funktion_id !== s.funktion_id,
+      geteilt: mit ? Object.freeze(mit) : null }));
   }
 
   // 2. Les étapes s'ancrent à leur Aufgabe.
@@ -207,14 +218,22 @@ export function verdrahten({ funktionen = null, aufgaben = null, ablaeufe = null
   }
 
   // 3. Signal → étape : même Aufgabe. Dérivé, jamais écrit.
+  // Une Aufgabe « geteilt » (D3) est UNE tâche portée par plusieurs lignes : elle se reconnaît par son titre.
+  const aufgabeVon = new Map(alleAufgaben.map((a) => [a.id, a]));
+  const schluessel = (id) => {
+    const a = aufgabeVon.get(id);
+    return a && geteilt.has(norm(a.titel)) ? `geteilt:${norm(a.titel)}` : id;
+  };
   const meldet = [];
   const nachAufgabe = new Map();
   for (const z of schritte) if (z.aufgabe_id && !z.aufgabeArchiviert) {
-    if (!nachAufgabe.has(z.aufgabe_id)) nachAufgabe.set(z.aufgabe_id, []);
-    nachAufgabe.get(z.aufgabe_id).push(z);
+    const k = schluessel(z.aufgabe_id);
+    if (!nachAufgabe.has(k)) nachAufgabe.set(k, []);
+    nachAufgabe.get(k).push(z);
   }
-  for (const s of signale) for (const z of nachAufgabe.get(s.aufgabe_id) || []) {
-    meldet.push(Object.freeze({ signal: s.typ, ablauf: z.ablauf, nr: z.nr, funktion_id: z.funktion_id, aufgabe_id: z.aufgabe_id, sicherheit: z.sicherheit }));
+  for (const s of signale) for (const z of (s.aufgabe_id && nachAufgabe.get(schluessel(s.aufgabe_id))) || []) {
+    meldet.push(Object.freeze({ signal: s.typ, ablauf: z.ablauf, nr: z.nr, funktion_id: z.funktion_id, aufgabe_id: z.aufgabe_id, sicherheit: z.sicherheit,
+      sichtbarFuer: Object.freeze(s.geteilt || [z.funktion_id]) }));
   }
 
   // 4. Les liens proposés (démarrage, fin, suite).
@@ -354,7 +373,8 @@ export function reaktion(verdrahtung, fakt, { einstellungen = {}, laufend = null
   const anlass = objekt ? `${typ}:${objekt}` : typ;
   const out = [];
   if (quelle === QUELLE.REGEL) {
-    for (const m of v.meldet) if (m.signal === typ) out.push({ tun: "melden", ablauf: m.ablauf, nr: m.nr, funktion_id: m.funktion_id, aufgabe_id: m.aufgabe_id, anlass });
+    for (const m of v.meldet) if (m.signal === typ) out.push({ tun: "melden", ablauf: m.ablauf, nr: m.nr, funktion_id: m.funktion_id, aufgabe_id: m.aufgabe_id, anlass,
+      sichtbarFuer: m.sichtbarFuer || [m.funktion_id] });
   }
   const offen = Array.isArray(laufend) ? laufend : null;
   if (quelle === QUELLE.ENDE) {
@@ -368,7 +388,10 @@ export function reaktion(verdrahtung, fakt, { einstellungen = {}, laufend = null
     const st = stufeVon(d, einstellungen);
     if (st.stufe === STUFE.AUS) continue;
     if (d.wirkung === WIRKUNG.MELDET) { out.push({ tun: "melden", ablauf: d.nach, nr: d.nr, draht: d.id, wenn: d.wenn, anlass }); continue; }
-    const laeuft = offen ? offen.some((l) => text(l.ablauf) === d.nach && text(l.anlass) === anlass) : null;
+    // Un Ablauf par OBJET (S23, M3 28.11) : deux faits sur la même Schicht n'ouvrent pas deux dossiers.
+    const objektVon = (k) => { const t = text(k); const i = t.indexOf(":"); return i < 0 ? null : t.slice(i + 1) || null; };
+    const laeuft = offen ? offen.some((l) => text(l.ablauf) === d.nach
+      && (text(l.anlass) === anlass || (!!objekt && objektVon(l.anlass) === objekt))) : null;
     if (d.wirkung === WIRKUNG.STARTET && laeuft === true) continue;   // déjà ouvert pour cet objet
     out.push({ tun: d.wirkung === WIRKUNG.STARTET ? "starten" : "beenden", ablauf: d.nach, draht: d.id, wenn: d.wenn,
       anlass, stufe: st.stufe, gewollt: st.gewollt, gruende: st.gruende, laufendGelesen: !!offen });
