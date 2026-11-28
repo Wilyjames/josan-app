@@ -102,7 +102,8 @@ function normAufgabe(a, stichtag) {
 function normAblauf(a) {
   if (!istObjekt(a) || !text(a.id)) return null;
   const schritte = liste(a.schritte).map((s, i) => ({ nr: Number(s.nr) || i + 1, funktion_id: text(s.funktion_id),
-    titel: text(s.titel), frist_werktage: Math.max(0, Math.floor(Number(s.frist_werktage) || 0)) }));
+    titel: text(s.titel), frist_werktage: Math.max(0, Math.floor(Number(s.frist_werktage) || 0)),
+    aufgabe_id: text(s.aufgabe_id) || null }));   // l'ancre de l'étape (verdrahtung.js) ; absente aujourd'hui en prod
   return { id: text(a.id), name: text(a.name) || text(a.id), version: Number(a.version) || 1, schritte,
     archiviert: !!(a.archiviert || a.archiviert_am) };
 }

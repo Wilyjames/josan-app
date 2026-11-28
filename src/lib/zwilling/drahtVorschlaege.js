@@ -1,0 +1,233 @@
+// ============================================================
+//  ZWILLING · LES LIENS PROPOSÉS (concept Josan-Netz §12 ; recherche approfondie du 28.11).
+//
+//  CE SONT DES PROPOSITIONS, PAS DES FAITS (condition 3 du coordinateur) : chaque ligne est une question pour
+//  la propriétaire (oui / non / correction). Rien ne les applique : `verdrahten({ draehte })` les lit pour
+//  contrôler et simuler, `reaktion` en tire des propositions au niveau 1. Une ligne validée garde son `id`.
+//
+//  Sources de la recherche (inventaires du 28.11, hors dépôt) : 322 types de Glocke côté app, 53 côté
+//  serveur, 24 tâches planifiées, 406 gestes d'utilisateurs, 213 cycles de vie, 11 Ketten, 48 Abläufe de prod.
+//
+//  Règles de câblage retenues :
+//   1. un fait = UN déclencheur : quand une Glocke double une règle de la file, on câble la règle ;
+//   2. un ÉVÉNEMENT démarre, pas la fin d'un autre Ablauf, quand l'événement existe (ex. LN acceptée →
+//      facturation, au lieu de « fin de LN-Anforderung ») : un LN qui arrive sans relance compte aussi ;
+//   3. une étape qui EST un autre Ablauf (ex. « Sicherungspläne erstellen » dans Neuer Auftrag) l'ouvre
+//      comme sous-Ablauf (`schritt:`) ; sa fin renseigne l'étape ; aucun doublon de travail ;
+//   4. une Kette du code démarre l'Ablauf qui la complète (« Ergänzung zur Kette ») ;
+//   5. la paie reste un NOM : un lien qui touche la paie porte `schutz: ["paie"]` → niveau 0, toujours ;
+//   6. `wenn` = la condition, écrite pour la propriétaire ; le moteur ne la juge pas, il la montre.
+//
+//  Ids d'Ablauf : ceux de la prod (export du 28.11, 48 modèles). Aucun nom de personne.
+// ============================================================
+
+const s = (id, von, nach, extra = {}) => Object.freeze({ id, von, nach, wirkung: "startet", ...extra });
+const m = (id, von, nach, extra = {}) => Object.freeze({ id, von, nach, wirkung: "meldet", ...extra });
+const b = (id, von, nach, extra = {}) => Object.freeze({ id, von, nach, wirkung: "beendet", ...extra });
+
+/** A. Un fait démarre un Ablauf. */
+const START = [
+  // — Personal, Planung —
+  s("S01", "kalender:woechentlich", "wochenplan_bestaetigung", { wenn: "jede KW, sobald der Plan gesendet wird" }),
+  s("S02", "regel:tausch_offen", "schicht_tausch"),
+  s("S03", "glocke:ma_absage", "abwesenheit_ersatz"),
+  s("S04", "kette:abwesenheit", "abwesenheit_ersatz", { frage: "Ergänzung zur Kette: mit der Kette starten?" }),
+  s("S05", "glocke:antrag_krank", "abwesenheit_ersatz", { schutz: ["paie"], frage: "Krankmeldung ist ein Abwesenheits-Signal: nur als Name" }),
+  s("S06", "glocke:krank_aus_durchfuehrung", "abwesenheit_ersatz", { schutz: ["paie"] }),
+  s("S07", "glocke:arbeitsunfall", "arbeitsunfall", { schutz: ["person"] }),
+  s("S08", "glocke:antrag_neu", "urlaub_antrag", { wenn: "Antragsart Urlaub", schutz: ["paie"] }),
+  s("S09", "glocke:vorschuss", "vorschuss", { schutz: ["paie", "geld"] }),
+  s("S10", "glocke:antrag_neu", "mitarbeitergespraech", { wenn: "Antragsart Gespräch oder Sonstiges", schutz: ["person"] }),
+  s("S11", "ereignis:antrag:auslagen", "auslagen", { schutz: ["geld"], frage: "Es gibt im Code KEINE Antragsart Auslagen: anlegen?" }),
+  s("S12", "kette:aufnahme", "neueinstellung", { schutz: ["person"] }),
+  s("S13", "ereignis:verwaltung:austritt", "austritt", { schutz: ["person"], frage: "Austritt sendet heute keine Glocke" }),
+  s("S14", "regel:nachweis_laeuft_ab", "nachweis_ablauf"),
+  s("S15", "regel:pflicht_vor_einsatz", "nachweis_ablauf"),
+  s("S16", "regel:ma_nicht_planbar", "nachweis_ablauf"),
+  s("S17", "kette:erneuerung_nachweis", "nachweis_ablauf"),
+  s("S18", "glocke:unterweisung_faellig", "unterweisung_schulung", { wenn: "14 / 3 / 0 Tage vor Ablauf (Server)" }),
+  // — Baustelle, Qualität —
+  s("S20", "glocke:machbarkeit_angenommen", "neue_baustelle"),
+  s("S21", "kette:neuer_auftrag", "neue_baustelle"),
+  s("S22", "regel:schicht_problem", "problem_baustelle"),
+  s("S23", "glocke:ma_problem", "problem_baustelle", { frage: "Gleicher Fakt wie schicht_problem? Dann nur einer" }),
+  s("S24", "glocke:ma_notfall", "problem_baustelle", { wenn: "sofort (kritisch)" }),
+  s("S25", "glocke:bautagebuch_behinderung", "problem_baustelle"),
+  s("S26", "regel:kontrolle_offen", "qualitaet_baustelle"),
+  s("S27", "regel:nk_bewertung_offen", "nichtkonformitaet"),
+  s("S28", "glocke:nichtkonformitaet_qm_neu", "nichtkonformitaet", { wenn: "Abweichung von einem MA gemeldet" }),
+  s("S29", "kette:audit_probe", "audit_probe"),
+  s("S30", "kette:baustellenende", "baustellenende"),
+  s("S31", "ereignis:plan:baustelle_abgeschlossen", "baustellenende", { frage: "Heute startet die Kette nur von Hand aus der Akte" }),
+  s("S32", "kalender:jaehrlich", "audit_probe", { frage: "Jährliche Audit-Probe ohne Anlass?" }),
+  // — LN, Rechnung, Projekt —
+  s("S40", "regel:ln_fehlt", "ln_anforderung"),
+  s("S41", "glocke:ln_akzeptiert", "einsatz_zur_rechnung", { wenn: "LN akzeptiert (auch ohne Anforderung eingegangen)" }),
+  s("S42", "regel:lv_alarm", "nachtrag"),
+  s("S43", "ereignis:rechnung:ausgang_ueberfaellig", "rechnung_verfolgung", { frage: "Signal fehlt: Zahlungsziel überschritten (rechnung_bezahlt gibt es nur in der Demo)" }),
+  s("S44", "ereignis:rechnung:storno", "storno_ausgangsrechnung", { schutz: ["kunde"], frage: "Storno hat heute keinen Geste/Signal" }),
+  s("S45", "ereignis:rechnung:eingang", "eingangsrechnung", { wenn: "Rechnung ohne eigenes Ablauf (nicht Material, Miete, Unterkunft, Werkstatt)", frage: "Signal fehlt: Eingangsrechnung eingegangen" }),
+  s("S46", "kalender:monatlich", "projekt_controlling", { frage: "Rhythmus? monatlich vorgeschlagen" }),
+  s("S47", "kalender:monatlich", "monatsabschluss_lohn", { schutz: ["paie"] }),
+  s("S48", "kalender:monatlich", "ust_bwa"),
+  s("S49", "kalender:jaehrlich", "jahresabschluss"),
+  // — Fuhrpark, Kraftstoff —
+  s("S50", "regel:fahrzeug_tuev_laeuft_ab", "fahrzeug"),
+  s("S51", "kette:erneuerung_tuev", "fahrzeug"),
+  s("S52", "ereignis:fuhrpark:wartung_faellig", "fahrzeug", { frage: "Signal fehlt: Wartung (keine Frist im Code)" }),
+  s("S53", "ereignis:fuhrpark:versicherung_faellig", "fahrzeug", { frage: "Signal fehlt: Versicherung" }),
+  s("S54", "regel:fuehrerschein_laeuft_ab", "fuehrerschein_kontrolle"),
+  s("S55", "kette:erneuerung_fuehrerschein", "fuehrerschein_kontrolle"),
+  s("S56", "kalender:halbjaehrlich", "fuehrerschein_kontrolle", { frage: "Regelmäßige Führerscheinkontrolle aller Fahrer?" }),
+  s("S57", "regel:fahrzeug_bedarf", "fahrzeug_nehmen"),
+  s("S58", "glocke:fz_anfrage", "fahrzeug_nehmen"),
+  s("S59", "glocke:fahrzeug_entzogen", "fahrzeug_rueckgabe"),
+  s("S60", "glocke:fz_panne", "fahrzeug_schaden", { wenn: "Panne, Schaden oder Unfall" }),
+  s("S61", "glocke:fahrgemeinschaft_fahrzeug_problem", "fahrzeug_schaden"),
+  s("S62", "glocke:fz_protokoll", "fahrzeug_schaden", { wenn: "Rückgabe-Protokoll mit Mangel", frage: "Heute nicht verdrahtet" }),
+  s("S63", "ereignis:fuhrpark:bussgeld", "strafzettel", { frage: "Bußgeld sendet heute keine Glocke" }),
+  s("S64", "regel:kraftstoff_offen", "tankbeleg"),
+  s("S65", "regel:beleg_fehlt", "tank_beleg_fehlt"),
+  s("S66", "glocke:tankbeleg_verloren_gemeldet", "tank_beleg_fehlt"),
+  s("S67", "kalender:monatlich", "tank_kontrolle"),
+  s("S68", "glocke:fahrgemeinschaft_fahrer_ausgefallen", "fahrgemeinschaft_ausfall"),
+  s("S69", "glocke:fahrgemeinschaft_fahrer_fehlt", "fahrgemeinschaft_ausfall"),
+  s("S70", "regel:fahrt_nach_planaenderung", "fahrgemeinschaft_ausfall", { wenn: "Fahrer betroffen", frage: "Passt nur teilweise" }),
+  // — Material —
+  s("S80", "regel:material_nicht_bereit", "material_verlust"),
+  s("S81", "glocke:material_verlust_ma", "material_verlust"),
+  s("S82", "glocke:verlust_nachtraeglich", "material_verlust"),
+  s("S83", "glocke:material_uebergabe_fehlgeschlagen", "material_verlust"),
+  s("S84", "regel:bestand_niedrig", "materialbestellung"),
+  s("S85", "kette:erneuerung_material", "materialbestellung", { frage: "Erneuerung Material = Bestellung?" }),
+  s("S86", "glocke:material_mitgenommen", "material_qr", { wenn: "per QR genommen" }),
+  s("S87", "glocke:material_rueckgabe_pruefung", "material_qr", { wenn: "per QR zurückgegeben" }),
+  s("S88", "ereignis:projektierung:geprueft", "mietmaterial", { wenn: "Mietmaterial im geprüften Plan", frage: "Projektierung geprüft meldet heute nichts an Material" }),
+  // — Unterkunft —
+  s("S90", "regel:unterkunft_fehlt", "unterkunft"),
+  s("S91", "glocke:unterkunft_vertrag_ablauf", "unterkunft_auszug", { wenn: "60 Tage vor Vertragsende (Server)" }),
+  s("S92", "glocke:unterkunft_leerstand_warnung", "unterkunft_auszug"),
+  s("S93", "glocke:unterkunft_problem", "unterkunft_problem"),
+  // — Verbesserung —
+  s("S95", "glocke:qm_nachfass", "prozess_verbesserung", { frage: "Nachfassen ohne Wirkung → Prozess verbessern?" }),
+];
+
+/** B. Une étape EST un sous-Ablauf : son ouverture le démarre, sa fin la renseigne « erledigt ». */
+const UNTER = [
+  s("U01", "schritt:neue_baustelle#2", "sicherungsplan"),
+  s("U02", "schritt:neue_baustelle#3", "fahrzeug_nehmen"),
+  s("U03", "schritt:neue_baustelle#4", "unterkunft", { wenn: "Unterkunft nötig" }),
+  s("U04", "schritt:neue_baustelle#5", "qualitaet_baustelle"),
+  s("U05", "schritt:arbeitsunfall#4", "nichtkonformitaet"),
+  s("U06", "schritt:austritt#3", "fahrzeug_rueckgabe", { wenn: "Fahrzeug zugeordnet" }),
+  s("U07", "schritt:austritt#5", "unterkunft_auszug", { wenn: "Unterkunft belegt" }),
+  s("U08", "schritt:baustellenende#2", "fahrzeug_rueckgabe"),
+  s("U09", "schritt:material_verlust#5", "materialbestellung", { wenn: "Ersatz nötig" }),
+  s("U10", "schritt:neueinstellung#3", "materialbestellung", { wenn: "PSA nicht auf Lager" }),
+  s("U11", "schritt:neueinstellung#5", "unterkunft_einzug", { wenn: "Unterkunft nötig" }),
+  s("U12", "schritt:wochenplan_bestaetigung#3", "unterkunft_einzug", { wenn: "neuer Bewohner" }),
+  s("U13", "schritt:wochenplan_bestaetigung#2", "fahrzeug_nehmen", { wenn: "Fahrzeug fehlt" }),
+  s("U14", "schritt:nachtrag#5", "rechnung_verfolgung", { wenn: "abgerechnet und nicht bezahlt bei Fälligkeit" }),
+  s("U15", "schritt:qualitaet_baustelle#4", "unterweisung_schulung", { wenn: "Schulungsnachweis fehlt" }),
+  s("U16", "schritt:projekt_controlling#4", "nachtrag", { wenn: "Mehrleistung erkannt" }),
+  s("U17", "schritt:unterkunft#2", "tank_kontrolle", { wenn: "Fahrtkosten statt Unterkunft", frage: "Abwägung Tankgeld/Unterkunft: eigener Ablauf?" }),
+];
+
+/** C. La fin d'un Ablauf démarre le suivant (seulement quand aucun événement ne porte déjà le fait). */
+const FOLGE = [
+  s("F01", "ende:arbeitsunfall", "abwesenheit_ersatz", { wenn: "arbeitsunfähig", schutz: ["paie"] }),
+  s("F02", "ende:urlaub_antrag", "abwesenheit_ersatz", { wenn: "genehmigt und Schichten geplant", schutz: ["paie"] }),
+  s("F03", "ende:abwesenheit_ersatz", "fahrgemeinschaft_ausfall", { wenn: "Ausfall ist Fahrer" }),
+  s("F04", "ende:abwesenheit_ersatz", "unterkunft_einzug", { wenn: "Ersatz braucht ein Bett" }),
+  s("F05", "ende:neueinstellung", "unterweisung_schulung"),
+  s("F06", "ende:baustellenende", "unterkunft_auszug", { wenn: "Unterkunft belegt" }),
+  s("F07", "ende:baustellenende", "prozess_verbesserung", { wenn: "Lektion festgehalten (Kette: Lehren)" }),
+  s("F08", "ende:einsatz_zur_rechnung", "rechnung_verfolgung", { wenn: "bei Fälligkeit nicht bezahlt" }),
+  s("F09", "ende:storno_ausgangsrechnung", "einsatz_zur_rechnung", { wenn: "neue Rechnung nötig", schutz: ["kunde"] }),
+  s("F10", "ende:qualitaet_baustelle", "nichtkonformitaet", { wenn: "Mangel festgestellt" }),
+  s("F11", "ende:problem_baustelle", "nichtkonformitaet", { wenn: "Abweichung festgestellt" }),
+  s("F12", "ende:unterkunft_problem", "nichtkonformitaet", { wenn: "Abweichung festgestellt" }),
+  s("F13", "ende:nichtkonformitaet", "unterweisung_schulung", { wenn: "Maßnahme Schulung" }),
+  s("F14", "ende:nichtkonformitaet", "prozess_verbesserung", { wenn: "Maßnahme Prozess" }),
+  s("F15", "ende:nichtkonformitaet", "audit_probe", { wenn: "wesentlich: Meldung an den Auftraggeber", schutz: ["kunde"] }),
+  s("F16", "ende:schicht_tausch", "wochenplan_bestaetigung", { wenn: "Plan geändert: neu senden" }),
+  s("F17", "ende:fuehrerschein_kontrolle", "fahrzeug_rueckgabe", { wenn: "Führerschein ungültig" }),
+  s("F18", "ende:fahrzeug_schaden", "strafzettel", { wenn: "Bußgeld zum Unfall" }),
+  s("F19", "ende:monatsabschluss_lohn", "ust_bwa", { schutz: ["paie"] }),
+  s("F20", "ende:tank_kontrolle", "fahrzeug", { wenn: "Verbrauch auffällig: Werkstatt" }),
+  s("F21", "ende:neue_baustelle", "mietmaterial", { wenn: "Mietmaterial nötig" }),
+];
+
+/** D. Un fait renseigne une étape déjà ouverte (au-delà des règles, dérivées par l'Aufgabe). */
+const MELDET = [
+  m("R01", "glocke:ln_angefordert", "ln_anforderung#1"),
+  m("R02", "glocke:ln_unterschrift_angefordert", "ln_anforderung#2"),
+  m("R03", "glocke:ln_eingereicht", "ln_anforderung#3"),
+  m("R04", "glocke:ln_abgelehnt", "ln_anforderung#4", { wenn: "Abweichung zu klären" }),
+  m("R05", "glocke:ln_klaerung", "ln_anforderung#4"),
+  m("R06", "regel:rechnung_fehlt", "einsatz_zur_rechnung#4"),
+  m("R07", "glocke:rechnung_zuordnung_vorschlag", "einsatz_zur_rechnung#7"),
+  m("R08", "glocke:rechnung_zugeordnet", "einsatz_zur_rechnung#7"),
+  m("R09", "glocke:nachtrag_eingereicht", "nachtrag#4"),
+  m("R10", "glocke:nachtrag_entschieden", "nachtrag#5"),
+  m("R11", "glocke:nachtrag_abrechenbar", "nachtrag#6"),
+  m("R12", "glocke:tankbeleg_eingereicht", "tankbeleg#2"),
+  m("R13", "glocke:tankbeleg_doppelt", "tankbeleg#2", { wenn: "Doppelbeleg: blockiert" }),
+  m("R14", "glocke:tankbeleg_mahnung", "tank_beleg_fehlt#1", { wenn: "3 / 7 / 14 Tage (Server)" }),
+  m("R15", "glocke:kraftstoff_rueckzahlung", "tank_beleg_fehlt#3"),
+  m("R16", "glocke:kraftstoff_ueber_schaetzung", "tank_kontrolle#1"),
+  m("R17", "glocke:fz_protokoll", "fahrzeug_nehmen#2", { wenn: "Übernahme" }),
+  m("R18", "glocke:fz_protokoll", "fahrzeug_rueckgabe#1", { wenn: "Rückgabe" }),
+  m("R19", "glocke:fz_ohne_uebergabe", "fahrzeug_nehmen#2", { wenn: "blockiert: kein Protokoll" }),
+  m("R20", "glocke:unterkunft_kuendigungsfrist", "unterkunft_auszug#3", { wenn: "letzter Kündigungstag" }),
+  m("R21", "glocke:unterkunft_zugewiesen", "unterkunft#5"),
+  m("R22", "glocke:unterkunft_zahlung_ueberfaellig", "unterkunft#8", { wenn: "Miete überfällig" }),
+  m("R23", "glocke:unterkunft_kaution", "unterkunft_auszug#3"),
+  m("R24", "glocke:unterkunft_problem_status", "unterkunft_problem#1"),
+  m("R25", "glocke:material_ausgegeben", "material_qr#1"),
+  m("R26", "glocke:material_rueckgabe_faellig", "material_qr#2"),
+  m("R27", "glocke:nichtkonformitaet", "nichtkonformitaet#2"),
+  m("R28", "glocke:qm_freigabe", "qualitaet_baustelle#5"),
+  m("R29", "glocke:projektierung_erinnerung", "sicherungsplan#2", { wenn: "Vier-Augen-Prüfung offen" }),
+  m("R30", "glocke:dokument_angefordert", "nachweis_ablauf#1"),
+  m("R31", "glocke:dokument_freigegeben", "nachweis_ablauf#3"),
+  m("R32", "glocke:schulung_angekuendigt", "unterweisung_schulung#2"),
+  m("R33", "glocke:bestaetigung_offen", "wochenplan_bestaetigung#1", { wenn: "J+1 / J+3 (Server)" }),
+  m("R34", "glocke:tausch_kollege", "schicht_tausch#1"),
+  m("R35", "glocke:schicht_nicht_durchgefuehrt", "einsatz_zur_rechnung#1", { wenn: "blockiert: Präsenz rot" }),
+  m("R36", "glocke:fahrgemeinschaft_empfang", "fahrgemeinschaft_ausfall#1"),
+  m("R37", "glocke:au_eingegangen", "abwesenheit_ersatz#1", { schutz: ["paie"] }),
+  m("R38", "glocke:einsatz_freigabe_angefordert", "urlaub_antrag#2", { schutz: ["paie"] }),
+];
+
+/** E. Le fait a disparu : l'Ablauf ouvert pour le même objet se clôt (proposé). */
+const ENDE = [
+  b("B01", "glocke:tausch_zurueckgezogen", "schicht_tausch"),
+  b("B02", "glocke:tausch_umgesetzt", "schicht_tausch"),
+  b("B03", "glocke:unterkunft_problem_erledigt", "unterkunft_problem"),
+  b("B04", "glocke:material_nicht_erhalten_zurueckgezogen", "material_verlust"),
+  b("B05", "glocke:antrag_entfallen", "urlaub_antrag", { schutz: ["paie"] }),
+  b("B06", "glocke:fahrgemeinschaft_storno", "fahrgemeinschaft_ausfall"),
+  b("B07", "glocke:kraftstoff_anfrage_abgelehnt", "tankbeleg"),
+  b("B08", "glocke:rechnung_bezahlt", "rechnung_verfolgung", { frage: "Signal nur in der Demo: Zahlungseingang fehlt" }),
+];
+
+export const DRAHT_VORSCHLAEGE = Object.freeze([...START, ...UNTER, ...FOLGE, ...MELDET, ...ENDE]);
+
+/**
+ * Les faits qu'il faut CRÉER pour que le réseau tourne seul (aucune Glocke, aucune règle aujourd'hui).
+ * Chaque entrée : la clé utilisée ci-dessus et ce qui manque. C'est la liste « à faire » des poses (M3).
+ */
+export const FEHLENDE_SIGNALE = Object.freeze([
+  { von: "ereignis:antrag:auslagen", fehlt: "Antragsart Auslagen im MA-Antrag" },
+  { von: "ereignis:verwaltung:austritt", fehlt: "Glocke beim Austritt (Geste existiert, ohne Glocke)" },
+  { von: "ereignis:plan:baustelle_abgeschlossen", fehlt: "Signal Baustelle abgeschlossen (Kette startet nur von Hand)" },
+  { von: "ereignis:rechnung:ausgang_ueberfaellig", fehlt: "Zahlungsziel überschritten / Zahlungseingang" },
+  { von: "ereignis:rechnung:storno", fehlt: "Geste und Signal Storno Ausgangsrechnung" },
+  { von: "ereignis:rechnung:eingang", fehlt: "Signal Eingangsrechnung eingegangen" },
+  { von: "ereignis:fuhrpark:wartung_faellig", fehlt: "Frist Wartung" },
+  { von: "ereignis:fuhrpark:versicherung_faellig", fehlt: "Frist Versicherung" },
+  { von: "ereignis:fuhrpark:bussgeld", fehlt: "Glocke beim Bußgeld (Geste existiert, ohne Glocke)" },
+  { von: "glocke:rechnung_bezahlt", fehlt: "nur in der Demo gesendet" },
+  { von: "ereignis:projektierung:geprueft", fehlt: "Signal Projektierung geprüft → Material- und Besetzungsbedarf" },
+]);
