@@ -104,17 +104,20 @@ describe("① rendu réel (react-dom/server)", async () => {
     expect(an).not.toMatch(/<textarea[^>]*>[^<]+<\/textarea>/);
   });
 
-  it("jour ANCIEN : ses Geplant / Zielbezug par Aufgabe restent (écriture et lecture), le champ du jour s'ajoute en écriture", () => {
+  it("jour ANCIEN : son Geplant par Aufgabe reste (écriture et lecture), le champ retiré ne se montre plus (DSGVO2), le champ du jour s'ajoute en écriture", () => {
     karte(AN);
     const schreiben = editor(bericht(), FR);
     expect(schreiben).toContain("Touren KW 48 prüfen");
-    expect(schreiben).toContain("Ziel: weniger Fehlbuchungen");
-    // T1 montre Geplant et Zielbezug, T3 (sans) seulement Erledigt ; + le champ du jour
+    // DSGVO2 (28.11, ordre permanent de la propriétaire) : le texte déjà écrit du champ retiré n'est plus montré sous
+    //  Kompakt — ni libellé, ni texte ; il reste en base et dans l'Auskunft (meine-daten.test.jsx)
+    expect(schreiben).not.toContain("Ziel: weniger Fehlbuchungen");
+    expect(schreiben).not.toMatch(/zielbezug|hindernis/i);
+    // T1 montre Geplant, T3 (sans) seulement Erledigt ; + le champ du jour
     expect(zahl(schreiben, "Geplante Tätigkeiten</label>")).toBe(2);
-    expect(zahl(schreiben, "Zielbezug &amp; Hindernisse</label>")).toBe(1);
     const lesen = editor(bericht(), FR, true);
     expect(lesen).toContain("Touren KW 48 prüfen");
-    expect(lesen).toContain("Ziel: weniger Fehlbuchungen");
+    expect(lesen).not.toContain("Ziel: weniger Fehlbuchungen");
+    expect(lesen).not.toMatch(/zielbezug|hindernis/i);
     expect(lesen).not.toContain("tagesbericht.tag-geplant");   // pas de Geplant du jour ce jour-là
     expect(zahl(lesen, ">Geplante Tätigkeiten</span>")).toBe(1);   // celui de T1 seulement (les vides ne sont plus montrés)
     // clé AUS : la lecture d'hier (trois champs par Aufgabe, vides compris)

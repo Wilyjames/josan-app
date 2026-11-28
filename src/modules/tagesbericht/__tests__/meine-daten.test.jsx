@@ -154,11 +154,11 @@ describe("② comportement (miniHooks)", async () => {
   const anker = (b, a) => finden(b, "data-anker", a);
   beforeEach(() => { zuruecksetzen(); });
 
-  async function aufklappen(e) {
+  async function aufklappen(e, jahrDaten = JAHR) {
     let b = await rendern(e, R);
     expect(anker(b, "tagesbericht.meine-daten.anzeigen")[0].props["aria-expanded"]).toBe(false);
     anker(b, "tagesbericht.meine-daten.anzeigen")[0].props.onClick();
-    D.jahr = lesen(JAHR);
+    D.jahr = lesen(jahrDaten);
     b = await rendern(e, R);
     return b;
   }
@@ -226,6 +226,20 @@ describe("② comportement (miniHooks)", async () => {
     b = await rendern(e, R);
     const tag = finden(b, "data-datum", "2026-11-02")[0];
     expect(text(finden(tag, "role", "alert")[0])).toBe("Ein anderes Gerät war schneller — bitte neu laden");
+  });
+
+  it("DSGVO2 · le texte du champ retiré de l'éditeur reste rendu dans l'Auskunft (Art. 15) et dans le fichier (Art. 20)", async () => {
+    const mit = JSON.parse(JSON.stringify(JAHR));
+    mit.tage[0].eintraege[0].zielbezug = "Alter Text im Feld 51";
+    D.holen = vi.fn(async () => JSON.parse(JSON.stringify(mit)));
+    const datei = vi.fn();
+    const e = <MeineDaten herunterladen={datei} />;
+    const b = await aufklappen(e, mit);
+    const tag = finden(b, "className", "tb-meine-daten-tag")[0];
+    expect(text(tag)).toContain("Zielbezug & Hindernisse");
+    expect(text(tag)).toContain("Alter Text im Feld 51");
+    anker(b, "tagesbericht.meine-daten.datei")[0].props.onClick(); await ruhe();
+    expect(JSON.parse(datei.mock.calls[0][1]).tage[0].eintraege[0].zielbezug).toBe("Alter Text im Feld 51");
   });
 
   it("téléchargement = le JSON reçu, sans ajout", async () => {
