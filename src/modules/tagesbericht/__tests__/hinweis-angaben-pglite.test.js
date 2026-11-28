@@ -143,7 +143,7 @@ beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG_TEXT3);
   expect(migrationsListe()).toContain(MIG_TEXT4);
   expect(migrationsListe()).toContain(MIG_TEXT5);
-  db = await weltAufbauen({ ohne: [MIG, MIG_TEXT2, MIG_TEXT3, MIG_TEXT4, MIG_TEXT5, "20261128300000_tagesbericht_anhang_loeschen.sql", "20261126250000_tagesbericht_vorrat_standard_reell.sql", "20261127100000_tagesbericht_schulung_erfasst.sql", "20261127110000_tagesbericht_ohne_gf.sql", "20261127120000_tagesbericht_anhang.sql", "20261128150000_tagesbericht_anhang_dsgvo.sql"] });
+  db = await weltAufbauen({ ohne: [MIG, MIG_TEXT2, MIG_TEXT3, MIG_TEXT4, MIG_TEXT5, "20261128300000_tagesbericht_anhang_loeschen.sql", "20261128410000_tagesbericht_loeschauftraege_versuche.sql", "20261128411000_tagesbericht_loeschprotokoll_ohne_person.sql", "20261128413000_tagesbericht_hinweis_textfassung5_korrektur.sql", "20261126250000_tagesbericht_vorrat_standard_reell.sql", "20261127100000_tagesbericht_schulung_erfasst.sql", "20261127110000_tagesbericht_ohne_gf.sql", "20261127120000_tagesbericht_anhang.sql", "20261128150000_tagesbericht_anhang_dsgvo.sql"] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",

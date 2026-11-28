@@ -246,6 +246,8 @@ describe("③ design3b · la feuille : un bloc « M8 design3b », tout sous .tb-
 });
 
 // Les empreintes de df25e5eebc, par carte AUS et par cas ; et le rendu design AN d'hier des onglets du Team.
+// DSGVO2 (28.11, ordre permanent de la propriétaire) : la Hindernis-Tafel et « Hindernisse & Unterstützung » retirés de
+//  l'affichage — seuls les écrans « ziele » / « team ziele » REMESURÉS ; les composants de 1fbe2bc068 remis redonnent les anciennes.
 const EMPREINTE_AUS = {
   "ohne Karte": {
     "team stand": "87108e499fba2b429aa755c524edc4c31e97ecab6205034e7ea64e11bf4ace66",
@@ -273,7 +275,7 @@ const EMPREINTE_AUS = {
     "team vertretung": "576c49545d3950d286956b655535e53e4e7e25b88ea1bbe63a0e96a4c2e10569",
     "team auftraege": "368283a05d5502387be639821ed53d8505a8ec4432b25af987d918e27e9733c0",
     "team ablauf": "f87c6736de96de2e0b2abd785933cb130e51860ed6c4fbba53a448ab2b2ccce5",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "stand autonome": "efaff8d85e79faad3598fdca073cbc5d7ba3a334e520304df2adb9327daf989d",
     "stand autonome sous la bande": "ba35a55ec6c54685a178cc412861d7a27d4864afc1d652b955febe9f29793ec9"
   },
@@ -283,7 +285,7 @@ const EMPREINTE_AUS = {
     "team vertretung": "576c49545d3950d286956b655535e53e4e7e25b88ea1bbe63a0e96a4c2e10569",
     "team auftraege": "368283a05d5502387be639821ed53d8505a8ec4432b25af987d918e27e9733c0",
     "team ablauf": "f87c6736de96de2e0b2abd785933cb130e51860ed6c4fbba53a448ab2b2ccce5",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "stand autonome": "efaff8d85e79faad3598fdca073cbc5d7ba3a334e520304df2adb9327daf989d",
     "stand autonome sous la bande": "ba35a55ec6c54685a178cc412861d7a27d4864afc1d652b955febe9f29793ec9"
   },
@@ -293,7 +295,7 @@ const EMPREINTE_AUS = {
     "team vertretung": "576c49545d3950d286956b655535e53e4e7e25b88ea1bbe63a0e96a4c2e10569",
     "team auftraege": "368283a05d5502387be639821ed53d8505a8ec4432b25af987d918e27e9733c0",
     "team ablauf": "f87c6736de96de2e0b2abd785933cb130e51860ed6c4fbba53a448ab2b2ccce5",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "stand autonome": "efaff8d85e79faad3598fdca073cbc5d7ba3a334e520304df2adb9327daf989d",
     "stand autonome sous la bande": "ba35a55ec6c54685a178cc412861d7a27d4864afc1d652b955febe9f29793ec9"
   },
@@ -314,7 +316,7 @@ const EMPREINTE_AN = {
   "team vertretung": "49d4ca2a43b131d4fa48d5df622959001bda7d9181954869b4edefd24b76dbda",
   "team auftraege": "1d4579b2cebd249425da5322701c85e95df1ce0763849621e1363bf22272c2c7",
   "team ablauf": "e369cf2142cb740deb6e7cfc19b5c53a37dc39af614787602c7b5a33c7d94809",
-  "team ziele": "f051eb604942b2c1d76ddcb2b5b755f842c9770f9001c8302d245dfe54ff3461",
+  "team ziele": "df52210ed764e262c9031ba60a4a9289ba11fb6b2efae1e10bbea9e1668d2eab",
   "stand autonome": "efaff8d85e79faad3598fdca073cbc5d7ba3a334e520304df2adb9327daf989d",
   "stand autonome sous la bande": "ba35a55ec6c54685a178cc412861d7a27d4864afc1d652b955febe9f29793ec9"
 };

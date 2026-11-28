@@ -126,7 +126,7 @@ const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; }
 const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
 // E3 : l'onglet « Ziele » s'ajoute EN DERNIER, sous sa clé ; AUS = rien d'ajouté (mêmes objets qu'hier).
 const ZIELE_REITER = Object.freeze({ key: "ziele", label: "Ziele" });
-const ZIELE_BEREICH = Object.freeze({ id: "ziele", icon: "chart", titel: "Ziele", unter: "Funktionsziele, Hindernisse je Funktion, Entwicklungsziele.", segs: ["ziele"] });
+const ZIELE_BEREICH = Object.freeze({ id: "ziele", icon: "chart", titel: "Ziele", unter: "Funktionsziele, Entwicklungsziele.", segs: ["ziele"] });
 const REITER_MIT_ZIELE = Object.freeze([...REITER, ZIELE_REITER]);
 const REITER_MIT_STAND_ZIELE = Object.freeze([...REITER_MIT_STAND, ZIELE_REITER]);
 const TB_BEREICHE_MIT_ZIELE = Object.freeze([...TB_BEREICHE, ZIELE_BEREICH]);

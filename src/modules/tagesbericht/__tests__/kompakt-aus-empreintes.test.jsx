@@ -98,6 +98,9 @@ const FAELLE = {
 // Audit TB lot A (28.11.2026, clé design) : sous les deux cartes « saisie an… », « team kalender » seul re-mesuré
 // (KOMPAKT_EMPREINTE_AUFNEHMEN) — le Kalender ne compte plus « offen » un jour posé Feiertag ni un jour hors affectation
 // (sollTage reçoit zuordnungen et tage, comme le serveur et le Cockpit) ; aucune autre case, aucune autre carte ne bouge.
+// DSGVO2 (20261128413000, 28.11) : le texte Art. 13 v5 corrigé (sans les deux champs retirés, Vermerk sans personne) —
+//  les écrans « mein … » des cartes qui allument tagesbericht:datenschutz REMESURÉS par ce banc, les autres inchangés ;
+//  konstanten.js de a4bd41e9d2 remis rend les anciennes empreintes à l'octet (vérifié) : la cause est le texte seul.
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -187,12 +190,12 @@ const EMPREINTE = {
   //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
   //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an": {
-    "mein tag": "0735f89592fa4a51b56e6732df994704490e0c5954143c5bddf928acc8d99227",
-    "mein kw": "a3a3b2c8bcdac6c125331d5fc170dd41b7c6304b0aa22484b4bd5a0d78741918",
-    "mein monat": "95cb30e582ae13c97ae22f4c8a3bb5b9d1bea3d3923863a63ffa91b235a3817a",
-    "mein gestern": "53e5255af110d7335a416780860edc2be482280df4230696f8635c5d0b375e34",
+    "mein tag": "29f8e77a65d26a405c3774fb7e0c1d9d79938c184e9525e8703f04fb689bf6b0",
+    "mein kw": "f5356189a6805a65f01bbb966133b57c9ad12eb8ee4f7e544ec84509b40c4f46",
+    "mein monat": "8bc5d05b5058a593a606d8761ee29147b46d4b315e4537f7f1afb105a0029d0c",
+    "mein gestern": "af571144af45d62076ebb95f0b28375eecdcafcf04bd91547ce078a3ecc6bc51",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "306a7dafbc804113554373499a50a78d1baf31008745685350bc190bd0edb7f3",
+    "mein band": "c7f5578faf29284c5c5c0b0202745715dec708c83789d9272a2150794e8847e4",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "2e452fea2d5a2cd3796c4f5c0e27b2a4af8c2bd4d854b6a51ced16beaf7edabb",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
@@ -213,12 +216,12 @@ const EMPREINTE = {
   //  mein gestern, mein band), la barre dit « Automatisch gespeichert », et la carte « Heute » ouvre le Cockpit (team cockpit) —
   //  ces quatre écrans REMESURÉS par ce banc (KOMPAKT_EMPREINTE_AUFNEHMEN) ; clé design AUS : heute-aus-empreintes.
   "saisie an, kompakt aus": {
-    "mein tag": "0735f89592fa4a51b56e6732df994704490e0c5954143c5bddf928acc8d99227",
-    "mein kw": "a3a3b2c8bcdac6c125331d5fc170dd41b7c6304b0aa22484b4bd5a0d78741918",
-    "mein monat": "95cb30e582ae13c97ae22f4c8a3bb5b9d1bea3d3923863a63ffa91b235a3817a",
-    "mein gestern": "53e5255af110d7335a416780860edc2be482280df4230696f8635c5d0b375e34",
+    "mein tag": "29f8e77a65d26a405c3774fb7e0c1d9d79938c184e9525e8703f04fb689bf6b0",
+    "mein kw": "f5356189a6805a65f01bbb966133b57c9ad12eb8ee4f7e544ec84509b40c4f46",
+    "mein monat": "8bc5d05b5058a593a606d8761ee29147b46d4b315e4537f7f1afb105a0029d0c",
+    "mein gestern": "af571144af45d62076ebb95f0b28375eecdcafcf04bd91547ce078a3ecc6bc51",
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
-    "mein band": "306a7dafbc804113554373499a50a78d1baf31008745685350bc190bd0edb7f3",
+    "mein band": "c7f5578faf29284c5c5c0b0202745715dec708c83789d9272a2150794e8847e4",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "2e452fea2d5a2cd3796c4f5c0e27b2a4af8c2bd4d854b6a51ced16beaf7edabb",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",

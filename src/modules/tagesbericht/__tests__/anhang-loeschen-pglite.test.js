@@ -95,7 +95,7 @@ function anschluss(log) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261128410000_tagesbericht_loeschauftraege_versuche.sql", "20261128411000_tagesbericht_loeschprotokoll_ohne_person.sql", "20261128413000_tagesbericht_hinweis_textfassung5_korrektur.sql"] });   // DSGVO2 (410000, 411000, 413000) : hors du monde, leur banc dsgvo2-pglite
   await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$;`);
   await q("select set_config('tb.heute', $1, false)", [HEUTE]);

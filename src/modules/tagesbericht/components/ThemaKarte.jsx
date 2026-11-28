@@ -57,6 +57,12 @@ import TextAnzeige from "./TextAnzeige.jsx";
 /** F1 : l'aperçu d'une tâche repliée — la 1re ligne de son Erledigt, en texte nu, sans préfixe de liste.
  *  FIX9 (M3-4 n°2) : sans Erledigt, « Geplant: … » puis « Zielbezug: … » — la barre compte la tâche dès l'un des trois. */
 const VORSCHAU_MAX = 60;
+// DSGVO2 (28.11.2026, ordre permanent de la propriétaire : le champ a été retiré) : sous Kompakt (`felder` passé — la
+//  carte de la prod, clé tagesbericht:kompakt AN), le 3e champ de FELDER n'est plus montré — ni libellé, ni texte déjà
+//  écrit, ni aperçu de la carte repliée. Affichage seulement : la valeur reste dans `eintrag`, l'éditeur la renvoie
+//  telle quelle, la colonne et ses textes restent en base, l'Auskunft (MeineDaten, fichier Art. 20) les rend.
+//  Kompakt AUS (sans `felder`) : le rendu d'hier, à l'octet.
+const OHNE_ALT = Object.freeze(FELDER.filter((f) => f.key !== "zielbezug"));
 function vorschauVon(text) {
   const t = text == null ? "" : String(text);
   if (istLeer(t)) return "";
@@ -123,7 +129,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
     : {};
 
   if (zugeklappt) {
-    const geplant = vorschauVon(werte.geplant), ziel = vorschauVon(werte.zielbezug);
+    const geplant = vorschauVon(werte.geplant), ziel = Array.isArray(felder) ? "" : vorschauVon(werte.zielbezug);
     const vorschau = vorschauVon(werte.erledigt) || (geplant ? tt("Geplant:") + " " + geplant : "") || (ziel ? tt("Zielbezug:") + " " + ziel : "");
     return (
       <article className="tb-thema tb-thema--zu" aria-labelledby={titelId} {...fokus}>
@@ -145,8 +151,9 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
   // Design TB.2 · ETAT (a), Lesen (clé tagesbericht:design) : en lecture, une Aufgabe dont les trois champs sont vides
   //  (et rien de noirci, aucun fil sous elle) se replie en une ligne « {nr} · {titre} · „noch leer“ » — rien à déplier,
   //  aucun libellé vide. AUS : les trois champs d'hier, chacun « — ».
-  if (design && nurLesen && zusatz == null && FELDER.every((f) => istLeer(werte[f.key] == null ? "" : String(werte[f.key])))
-    && !(geschwaerzt && FELDER.some((f) => geschwaerzt[f.key]))) {
+  const sichtbar = Array.isArray(felder) ? OHNE_ALT : FELDER;
+  if (design && nurLesen && zusatz == null && sichtbar.every((f) => istLeer(werte[f.key] == null ? "" : String(werte[f.key])))
+    && !(geschwaerzt && sichtbar.some((f) => geschwaerzt[f.key]))) {
     return (
       <article className="tb-thema tb-thema--zu" aria-labelledby={titelId} data-leer="ja">
         <header className="tb-thema-kopf">
@@ -168,7 +175,7 @@ export default function ThemaKarte({ thema, nr, eintrag = null, onAendern, nurLe
         ) : <h4 id={titelId}>{thema && thema.titel}</h4>}
         {frist != null ? frist : null}
       </header>
-      {(Array.isArray(felder) ? FELDER.filter((f) => felder.includes(f.key)) : FELDER).map((f, feldNr) => {
+      {(Array.isArray(felder) ? OHNE_ALT.filter((f) => felder.includes(f.key)) : FELDER).map((f, feldNr) => {
         const feldId = basis + "-" + f.key;
         const hinweisId = feldId + "-hinweis";
         const zaehlerId = feldId + "-zaehler";

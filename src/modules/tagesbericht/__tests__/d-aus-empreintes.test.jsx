@@ -223,13 +223,15 @@ const EMPREINTE = {
 // Rückgabe », phrase de la Vertretung) ; le texte v3 et la Fassung 3 remis (la carte
 // affiche « Fassung x.<texte> ») redonnent les empreintes v3 à l’octet. Art. 13 v5 (20261128301000) : de même avec le texte
 // v5 (paragraphe « Anhänge ») ; le texte v4 et la Fassung 4 remis redonnent les empreintes v4 à l’octet (vérifié).
+// DSGVO2 (20261128413000, 28.11) : le texte Art. 13 v5 corrigé (sans les deux champs retirés, Vermerk sans personne) —
+//  ces six empreintes REMESURÉES par ce banc ; konstanten.js de a4bd41e9d2 remis redonne les précédentes à l'octet (vérifié).
 const MEIN_DATENSCHUTZ_AN = Object.freeze({
-  "mein tag": "b42e3eb4a39a9c71c807a13a052ba942d024dd8db3eacc7b5d251a1f908815fa",
-  "mein kw": "55cef731cb26354558695943159ad5695d194c20a75fd199ca6f79a24c1e8052",
-  "mein monat": "46e377d3a7e89d488b11105f130755b083ed7f179d269d783fc4175f691a338a",
-  "mein jahr": "be884f856daa17eb1061c0b6c45f8fe311ac22a935ddaae924bd42c37b4b4c6c",
-  "mein gestern": "86a04351b233ef4374c86b4805e6033d6a3956551b4037652e992c5b290a537f",
-  "mein band": "27213857b4d4c72538f2f7d9a0c6cfdb368e7464da98a50209765353d2021d04",
+  "mein tag": "c5d9a83937b06193500f0402ebbbdf77ddeb5f553e4c4973d1dfe11e8772487c",
+  "mein kw": "7b6b2483ad708a0d14b3442b9a07456f58ecd2e2575ba97827c8e7a5c39ad427",
+  "mein monat": "a402ee922cdf653cb61c47f7c1f9151179aaa9c3e5d0003d685d788d02e9eda9",
+  "mein jahr": "f1752a768e4dc0866c76d0bdcee57b18a7bc70dde2608a70c09359aab37c0501",
+  "mein gestern": "7bd259c0ea7088c534d6ce9ca048c9b560edab5f9a8ab55be7305e2f375a841a",
+  "mein band": "f9cb628759106d6214fa5b76583f5ce7a38c11f6cabb2662c65aebb43ddc04a3",
 });
 const ECARTS = Object.freeze({
   "andere an": { grund: "A+2b r4 : datenschutz an", faelle: MEIN_DATENSCHUTZ_AN },

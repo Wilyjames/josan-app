@@ -46,7 +46,7 @@ const FAELLE = ["ziele", "vertretung", "cockpit"];
 
 // mesurées sur 2ba55f6e91 (code servi en prod au 26.11), même fichier, même démo, même jour
 const EMPREINTE = {
-  ziele: "30387337615f3640ff73e1f1d8244fe6146e95e003fadc4e4b60846c07aa30fb",
+  ziele: "6c7730bf4116f42c2a1c4fb23dff7fd28da1e87a79a913e1ba7ea6a471b1d7fc",   // DSGVO2 (28.11) : Hindernis-Tafel retirée de l'affichage (ordre de la propriétaire) — remesurée
   vertretung: "6b6fad162345e47a6590b504b9fd7c93296bcd407f0cd4a5366673efb5472663",
   cockpit: "567605dd5564d99f9a52801be00929934c0afb10a26d219828aee31dececc1ae",
 };

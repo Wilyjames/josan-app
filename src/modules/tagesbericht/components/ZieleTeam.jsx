@@ -18,7 +18,7 @@ import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (cl
 import { heuteIso } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import {
-  ERGEBNIS_WERTE, HINDERNIS_ARTEN, hindernisLabel, KLEIN_TEXT, MESSARTEN, quartalPlus, quartalVon, RICHTUNGEN, standLabel, ZWECK_SATZ,
+  ERGEBNIS_WERTE, MESSARTEN, quartalPlus, quartalVon, RICHTUNGEN, standLabel, ZWECK_SATZ,
 } from "../ziele.js";
 import { useStamm, useZiele, useZieleJauge, useZieleSchreiben } from "../hooks.js";
 import { tagesberichtDesignAn } from "../schalter.js";
@@ -219,79 +219,8 @@ function EntwicklungszielForm({ personen, heute, schreiben }) {
   );
 }
 
-function HindernisTafel({ jauge, funktionen, q, auszuege }) {
-  const [wahl, setWahl] = useState(null);   // { funktion, art, laedt, daten, fehler }
-  const zellen = (jauge && Array.isArray(jauge.tafel)) ? jauge.tafel : [];
-  const zeilen = funktionen.filter((f) => zellen.some((c) => c.funktion_id === f.id));
-  const oeffnen = async (funktion, art) => {
-    setWahl({ funktion, art, laedt: true });
-    const r = await auszuege({ funktion, art, von: q.von, bis: q.bis });
-    setWahl(istFehler(r) ? { funktion, art, fehler: r.fehler } : { funktion, art, daten: r });
-  };
-  const team = (jauge && jauge.team && jauge.team.hindernis_tage) || {};
-  return (
-    <section className="tb-ziel-tafel-bereich" aria-label={tt("Hindernis-Tafel")}>
-      <h3 className="tb-kopf-titel">{tt("Hindernis-Tafel")}</h3>
-      <p className="tb-hinweis">{tt("Tage mit diesem Hindernis je Funktion — um es zu beheben, nicht um zu fragen, wer es gemeldet hat.")}</p>
-      {!zeilen.length ? <p className="tb-hinweis">{tt("Keine Hindernisse in diesem Quartal.")}</p> : (
-        <div className="tb-ziel-tafel" role="region" aria-label={tt("Hindernis-Tafel")} tabIndex={0}>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{tt("Funktion")}</th>
-                {HINDERNIS_ARTEN.map((a) => <th key={a.key} scope="col">{tt(a.label)}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {zeilen.map((f) => {
-                const klein = zellen.some((c) => c.funktion_id === f.id && c.klein);
-                return (
-                  <tr key={f.id} data-funktion={f.id}>
-                    <th scope="row">{f.name}</th>
-                    {klein ? <td colSpan={HINDERNIS_ARTEN.length} className="tb-hinweis">{tt(KLEIN_TEXT)}</td>
-                      : HINDERNIS_ARTEN.map((a) => {
-                        const c = zellen.find((x) => x.funktion_id === f.id && x.art === a.key);
-                        if (!c) return <td key={a.key} className="tb-ziel-zelle">—</td>;
-                        return (
-                          <td key={a.key} className="tb-ziel-zelle">
-                            <button type="button" className="tb-knopf" data-zelle={f.id + ":" + a.key}
-                              aria-label={`${f.name} · ${tt(a.label)}: ${c.n_tage} ${tt("Tage")}${c.wiederkehrend ? " · " + tt("wiederkehrend") : ""}`}
-                              onClick={() => oeffnen(f.id, a.key)}>
-                              {c.n_tage}
-                            </button>
-                            {c.wiederkehrend ? <span className="tb-ziel-wiederkehrend">{tt("wiederkehrend")}</span> : null}
-                          </td>
-                        );
-                      })}
-                  </tr>
-                );
-              })}
-              <tr className="tb-matrix-summe">
-                <th scope="row">{tt("Team gesamt")}</th>
-                {HINDERNIS_ARTEN.map((a) => <td key={a.key} className="tb-ziel-zelle">{team[a.key] ? String(team[a.key]) : "—"}</td>)}
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      )}
-      {wahl ? (
-        <div className="tb-ziel-auszuege" role="region" aria-live="polite" aria-label={tt("Auszüge")}>
-          <p className="tb-feld-label">{(funktionen.find((f) => f.id === wahl.funktion) || {}).name} · {tt(hindernisLabel(wahl.art))}</p>
-          {wahl.laedt ? <p className="tb-hinweis">{tt("Wird geladen …")}</p> : null}
-          {wahl.fehler ? <p className="tb-fehler" role="alert">{wahl.fehler}</p> : null}
-          {wahl.daten && wahl.daten.klein ? <p className="tb-hinweis">{tt(KLEIN_TEXT)}</p> : null}
-          {wahl.daten && !wahl.daten.klein ? (
-            <ul className="tb-ziel-auszug-liste">
-              {wahl.daten.auszuege.map((x, i) => (
-                <li key={x.datum + x.thema_id + i}><strong>{datumKurz(x.datum)}</strong> · {x.thema} — {x.text}</li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-      ) : null}
-    </section>
-  );
-}
+// DSGVO2 (28.11.2026, ordre permanent de la propriétaire : jamais réintroduire « Hindernisse ») : la Hindernis-Tafel
+//  n'est plus montrée — retrait de l'affichage seulement ; aucune donnée, aucun SQL, aucune lecture touchés.
 
 /**
  * @param {{ heute:string, namen?:Record<string,string> }} props — namen : profil_id → nom (liste des comptes, lecture seule).
@@ -303,7 +232,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {} }) {
   const { ziele: daten, laedt, fehler } = useZiele(q.von, q.bis);
   const { jauge } = useZieleJauge(q.von, q.bis);
   const { stamm } = useStamm();
-  const { schreiben, messpunkt, auszuege } = useZieleSchreiben();
+  const { schreiben, messpunkt } = useZieleSchreiben();
   const funktionen = useMemo(() => ((stamm && stamm.funktionen) || []).filter((f) => !f.archiviert)
     .sort((a, b) => (a.position || 0) - (b.position || 0) || String(a.id).localeCompare(String(b.id))), [stamm]);
   const personen = useMemo(() => {
@@ -350,7 +279,6 @@ export default function ZieleTeam({ heute: heuteProp, namen = {} }) {
           </div>
         </section>
         <div className="tb-zt-reihe">
-          <HindernisTafel jauge={jauge} funktionen={funktionen} q={q} auszuege={auszuege} />
           <section className="tb-zt-neu" aria-labelledby="tbzt-neu">
             <p className="tb-zt-ueber">{tt("Neues Ziel")}</p>
             <h3 className="tb-zt-neu-titel" id="tbzt-neu">{tt("Funktionsziel für")} {q.label}</h3>
@@ -404,8 +332,6 @@ export default function ZieleTeam({ heute: heuteProp, namen = {} }) {
           ))}
         </div>
       </section>
-
-      <HindernisTafel jauge={jauge} funktionen={funktionen} q={q} auszuege={auszuege} />
 
       <section aria-label={tt("Entwicklungsziele")}>
         <h3 className="tb-kopf-titel">{tt("Entwicklungsziele")}</h3>

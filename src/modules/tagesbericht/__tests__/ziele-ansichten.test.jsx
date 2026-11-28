@@ -274,7 +274,7 @@ describe("⑤ clé AN", () => {
     expect(Z.meldungen.at(-1)[1].bereiche.map((x) => x.id)).toEqual(["cockpit", "kalender", "lesen", "stamm", "ziele"]);
     expect(html(createElement(TagesberichteTeam, { heute: HEUTE, start: "ziele" }))).toContain('data-panel="ziele"');
   });
-  it("onglet « Ziele » : Zielkarten, finalité, « kleine Gruppe », Hindernis-Tafel SANS aucun nom, wiederkehrend ; aucun rang", () => {
+  it("onglet « Ziele » : Zielkarten, finalité, « kleine Gruppe » ; JAMAIS la Hindernis-Tafel (DSGVO2) ; aucun rang", () => {
     Z.karte = AN;
     const { tb, z } = neuerSpeicher();
     queryClient.setQueryData(zieleSchluessel(Q.von, Q.bis), z.zieleLesen({ von: Q.von, bis: Q.bis }));
@@ -287,20 +287,18 @@ describe("⑤ clé AN", () => {
     expect(m).toContain(ZWECK_SATZ);
     expect(m).toContain("Stand der Arbeit, nicht der Person.");
     expect(m).toContain(KLEIN_TEXT);
-    const tafel = m.slice(m.indexOf("tb-ziel-tafel-bereich"), m.indexOf("Entwicklungsziele</h3>"));
-    // correctif E : les cases d'une seule auteure sont tues — aucun compte, aucun bouton d'extraits, ni « wiederkehrend »
-    expect(tafel).not.toContain("data-zelle=");
-    expect(tafel).not.toContain("wiederkehrend");
-    for (const k of DEMO_KONTEN) { expect(tafel).not.toContain(k.name); expect(tafel).not.toContain(k.profil_id); }
-    // une case de deux auteurs (jauge du serveur) : son compte, « wiederkehrend », toujours sans nom
+    // DSGVO2 (28.11, ordre permanent de la propriétaire : jamais « Hindernisse ») : la Hindernis-Tafel n'est plus montrée,
+    //  ni sans la clé design, ni avec, même quand la jauge du serveur porte des cases (avant : leurs comptes, leurs extraits)
     const jx = z.zieleJauge({ von: Q.von, bis: Q.bis });
     queryClient.setQueryData(jaugeSchluessel(Q.von, Q.bis), { ...jx, tafel: [...jx.tafel,
       { funktion_id: "disposition", art: "rueckmeldung", klein: false, n_tage: 4, wiederkehrend: true }] });
-    const m2 = html(createElement(ZieleTeam, { heute: HEUTE, namen }));
-    const tafel2 = m2.slice(m2.indexOf("tb-ziel-tafel-bereich"), m2.indexOf("Entwicklungsziele</h3>"));
-    expect(tafel2).toContain('data-zelle="disposition:rueckmeldung"');
-    expect(tafel2).toContain("wiederkehrend");
-    for (const k of DEMO_KONTEN) expect(tafel2).not.toContain(k.name);
+    for (const karte of [AN, { ...AN, "tagesbericht:design": "an" }]) {
+      Z.karte = karte;
+      const m2 = html(createElement(ZieleTeam, { heute: HEUTE, namen }));
+      expect(m2).toContain("Rückfragen der Baustellen schneller schließen");
+      expect(m2).not.toMatch(/hindernis|tb-ziel-tafel|data-zelle=/i);
+    }
+    Z.karte = AN;
     // les Entwicklungsziele : listés avec leur personne, sans compte ni taux
     expect(m).toContain("Vertretung Abrechnung sicher übernehmen");
     expect(m).not.toMatch(/Rang|Platz \d|Top|Flop|Note|Punkte|Bewertungsskala|Quote/);

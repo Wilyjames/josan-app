@@ -77,12 +77,14 @@ const FAELLE = {
 };
 
 // Les empreintes de df25e5eebc (origin/m9/tb-schrift2), AVANT ce lot, par CE banc (D3C_EMPREINTE_AUFNEHMEN).
+// DSGVO2 (28.11, ordre permanent de la propriétaire) : la Hindernis-Tafel et « Hindernisse & Unterstützung » retirés de
+//  l'affichage — seuls les écrans « ziele » / « team ziele » REMESURÉS ; les composants de 1fbe2bc068 remis redonnent les anciennes.
 const EMPREINTE = {
   "prod, design aus": {
     "team cockpit": "fc443e9398b7791c6dc977254e0c7f4df1370512ca4350a7987ed2eb4e4b3076",
     "team kalender": "4ee3ca96ddee792a4a205f30ed2dbce3c9753e2bac7ce61c6312f912b4f97239",
     "team lesen": "d888cb7921c6955936d811fd1811afb169b876ebafd4b2e5f8d51d0396af4cdc",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team band cockpit": "527e2c0437a60b5f8f31eb02ea30edf15a380d14872ce7567241dd0e878d4ada",
     "cockpit kw": "9c0f1a3b0d011db734812beb9eb85219073cd2a7426151ae7f53c2a17ee9517b",
     "cockpit kw zwei monate": "a31f911dc53a7cbf7b9fbc73f809bbf52009fb29032cf12f75c624208a92af6a",
@@ -94,14 +96,14 @@ const EMPREINTE = {
     "lesen kw": "785f22df9d292bf8d012b1579090ea22722bf8fd209f88685849818479da3dbb",
     "lesen monat": "0d7faafb4f00515fd0a997e1176a3dfdcd6dc831dd674ed4ffb93220d7abe6b9",
     "lesen jahr": "a357d374bc804d3e40c3a9450b84204aa06c1571b13d26f3db5b9412d4b4620b",
-    "ziele": "de58ed49d7c78672fdc8b981998bea60ea79be97ec6ff929b8dd3b9d91ce5abf",
+    "ziele": "41bf3b2adfc4df4aef88175f95c26a117f3c6daaa0bf575467f262c47acb1876",
     "kalender": "0e7a22f75f37bf79d163646f56ee8214c73179dd1c1f5befab79d710558d5b11"
   },
   "prod, design absent": {
     "team cockpit": "fc443e9398b7791c6dc977254e0c7f4df1370512ca4350a7987ed2eb4e4b3076",
     "team kalender": "4ee3ca96ddee792a4a205f30ed2dbce3c9753e2bac7ce61c6312f912b4f97239",
     "team lesen": "d888cb7921c6955936d811fd1811afb169b876ebafd4b2e5f8d51d0396af4cdc",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team band cockpit": "527e2c0437a60b5f8f31eb02ea30edf15a380d14872ce7567241dd0e878d4ada",
     "cockpit kw": "9c0f1a3b0d011db734812beb9eb85219073cd2a7426151ae7f53c2a17ee9517b",
     "cockpit kw zwei monate": "a31f911dc53a7cbf7b9fbc73f809bbf52009fb29032cf12f75c624208a92af6a",
@@ -113,14 +115,14 @@ const EMPREINTE = {
     "lesen kw": "785f22df9d292bf8d012b1579090ea22722bf8fd209f88685849818479da3dbb",
     "lesen monat": "0d7faafb4f00515fd0a997e1176a3dfdcd6dc831dd674ed4ffb93220d7abe6b9",
     "lesen jahr": "a357d374bc804d3e40c3a9450b84204aa06c1571b13d26f3db5b9412d4b4620b",
-    "ziele": "de58ed49d7c78672fdc8b981998bea60ea79be97ec6ff929b8dd3b9d91ce5abf",
+    "ziele": "41bf3b2adfc4df4aef88175f95c26a117f3c6daaa0bf575467f262c47acb1876",
     "kalender": "0e7a22f75f37bf79d163646f56ee8214c73179dd1c1f5befab79d710558d5b11"
   },
   "prod + dialog, design aus": {
     "team cockpit": "e9b9ae2dce6a1c67a2ac2b886621362141d23525d9db7b3f2763de7ef8ea3924",
     "team kalender": "4ee3ca96ddee792a4a205f30ed2dbce3c9753e2bac7ce61c6312f912b4f97239",
     "team lesen": "d888cb7921c6955936d811fd1811afb169b876ebafd4b2e5f8d51d0396af4cdc",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team band cockpit": "d4aebcce3fcdc102511e053cd9f921289de2a5e9bd9ab94ca3ce5b9665f5362b",
     "cockpit kw": "9c0f1a3b0d011db734812beb9eb85219073cd2a7426151ae7f53c2a17ee9517b",
     "cockpit kw zwei monate": "a31f911dc53a7cbf7b9fbc73f809bbf52009fb29032cf12f75c624208a92af6a",
@@ -132,14 +134,14 @@ const EMPREINTE = {
     "lesen kw": "785f22df9d292bf8d012b1579090ea22722bf8fd209f88685849818479da3dbb",
     "lesen monat": "0d7faafb4f00515fd0a997e1176a3dfdcd6dc831dd674ed4ffb93220d7abe6b9",
     "lesen jahr": "a357d374bc804d3e40c3a9450b84204aa06c1571b13d26f3db5b9412d4b4620b",
-    "ziele": "de58ed49d7c78672fdc8b981998bea60ea79be97ec6ff929b8dd3b9d91ce5abf",
+    "ziele": "41bf3b2adfc4df4aef88175f95c26a117f3c6daaa0bf575467f262c47acb1876",
     "kalender": "0e7a22f75f37bf79d163646f56ee8214c73179dd1c1f5befab79d710558d5b11"
   },
   "prod + datenschutz, design aus": {
     "team cockpit": "fc443e9398b7791c6dc977254e0c7f4df1370512ca4350a7987ed2eb4e4b3076",
     "team kalender": "4ee3ca96ddee792a4a205f30ed2dbce3c9753e2bac7ce61c6312f912b4f97239",
     "team lesen": "d888cb7921c6955936d811fd1811afb169b876ebafd4b2e5f8d51d0396af4cdc",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team band cockpit": "527e2c0437a60b5f8f31eb02ea30edf15a380d14872ce7567241dd0e878d4ada",
     "cockpit kw": "9c0f1a3b0d011db734812beb9eb85219073cd2a7426151ae7f53c2a17ee9517b",
     "cockpit kw zwei monate": "a31f911dc53a7cbf7b9fbc73f809bbf52009fb29032cf12f75c624208a92af6a",
@@ -151,7 +153,7 @@ const EMPREINTE = {
     "lesen kw": "785f22df9d292bf8d012b1579090ea22722bf8fd209f88685849818479da3dbb",
     "lesen monat": "0d7faafb4f00515fd0a997e1176a3dfdcd6dc831dd674ed4ffb93220d7abe6b9",
     "lesen jahr": "a357d374bc804d3e40c3a9450b84204aa06c1571b13d26f3db5b9412d4b4620b",
-    "ziele": "de58ed49d7c78672fdc8b981998bea60ea79be97ec6ff929b8dd3b9d91ce5abf",
+    "ziele": "41bf3b2adfc4df4aef88175f95c26a117f3c6daaa0bf575467f262c47acb1876",
     "kalender": "0e7a22f75f37bf79d163646f56ee8214c73179dd1c1f5befab79d710558d5b11"
   },
   "design an ohne Modul": {
@@ -170,7 +172,7 @@ const EMPREINTE = {
     "lesen kw": "785f22df9d292bf8d012b1579090ea22722bf8fd209f88685849818479da3dbb",
     "lesen monat": "0d7faafb4f00515fd0a997e1176a3dfdcd6dc831dd674ed4ffb93220d7abe6b9",
     "lesen jahr": "a357d374bc804d3e40c3a9450b84204aa06c1571b13d26f3db5b9412d4b4620b",
-    "ziele": "de58ed49d7c78672fdc8b981998bea60ea79be97ec6ff929b8dd3b9d91ce5abf",
+    "ziele": "41bf3b2adfc4df4aef88175f95c26a117f3c6daaa0bf575467f262c47acb1876",
     "kalender": "0e7a22f75f37bf79d163646f56ee8214c73179dd1c1f5befab79d710558d5b11"
   }
 };
