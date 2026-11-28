@@ -1247,34 +1247,6 @@
       "tabelle:tagesbericht_rueckgaben",
       "tabelle:tagesbericht_uebergabe_quittungen"
     ],
-    "20261128900100": [
-      "koerper:tagesbericht_ablauf_schreiben(p_ablauf jsonb)"
-    ],
-    "20261128900200": [
-      "constraint:tagesbericht_draht_entscheidungen.tagesbericht_draht_entscheidungen_draht_id_check",
-      "constraint:tagesbericht_draht_entscheidungen.tagesbericht_draht_entscheidungen_entscheidung_check",
-      "constraint:tagesbericht_draht_entscheidungen.tagesbericht_draht_entscheidungen_pkey",
-      "constraint:tagesbericht_draht_entscheidungen.tagesbericht_draht_entscheidungen_stufe_check",
-      "constraint:tagesbericht_draht_entscheidungen.tagesbericht_draht_entscheidungen_version_check",
-      "funktion:tagesbericht_draehte_lesen()",
-      "funktion:tagesbericht_draht_entscheiden(p_draht_id text, p_entscheidung text, p_stufe integer, p_version integer)",
-      "funktion:tagesbericht_draht_json(p_id text)",
-      "index:tagesbericht_draht_entscheidungen_pkey",
-      "koerper:tagesbericht_draehte_lesen()",
-      "koerper:tagesbericht_draht_entscheiden(p_draht_id text, p_entscheidung text, p_stufe integer, p_version integer)",
-      "koerper:tagesbericht_draht_json(p_id text)",
-      "recht:tagesbericht_draht_entscheidungen anon",
-      "recht:tagesbericht_draht_entscheidungen authenticated",
-      "recht:tagesbericht_draht_entscheidungen service_role",
-      "spalte:tagesbericht_draht_entscheidungen.draht_id",
-      "spalte:tagesbericht_draht_entscheidungen.entscheidung",
-      "spalte:tagesbericht_draht_entscheidungen.erstellt_am",
-      "spalte:tagesbericht_draht_entscheidungen.geaendert_am",
-      "spalte:tagesbericht_draht_entscheidungen.geaendert_von",
-      "spalte:tagesbericht_draht_entscheidungen.stufe",
-      "spalte:tagesbericht_draht_entscheidungen.version",
-      "tabelle:tagesbericht_draht_entscheidungen"
-    ],
     "20261128900300": [
       "constraint:tagesbericht_netz_uhr.tagesbericht_netz_uhr_edge_url_check",
       "constraint:tagesbericht_netz_uhr.tagesbericht_netz_uhr_id_check",
