@@ -23,7 +23,7 @@ export function ProtokollAnsicht({ protokoll, titel = new Map() }) {
         </div>
       ) : null}
       {us.length ? (
-        <div className="tb-zg-teil"><h5>{tt("Hindernisse & Unterstützung")}</h5>
+        <div className="tb-zg-teil"><h5>{tt("Unterstützung")}</h5>
           <ul className="tb-zg-punkte">{us.map((e, i) => (
             <li key={i}>{e.text} · {tt("wer")}: {tt(werLabel(e.wer))}{e.bis ? " · " + tt("bis") + " " + datumDe(e.bis) : ""}</li>
           ))}</ul>

@@ -77,6 +77,8 @@ const FAELLE = {
 // DSGVO2 (20261128413000, 28.11) : le texte Art. 13 v5 corrigé (sans les deux champs retirés, Vermerk sans personne) —
 //  les écrans « mein … » des cartes qui allument tagesbericht:datenschutz REMESURÉS par ce banc, les autres inchangés ;
 //  konstanten.js de a4bd41e9d2 remis rend les anciennes empreintes à l'octet (vérifié) : la cause est le texte seul.
+// DSGVO2 (28.11, ordre permanent de la propriétaire) : la Hindernis-Tafel et « Hindernisse & Unterstützung » retirés de
+//  l'affichage — seuls les écrans « ziele » / « team ziele » REMESURÉS ; les composants de 1fbe2bc068 remis redonnent les anciennes.
 const EMPREINTE = {
   "prod, design aus": {
     "mein tag": "1620204b53f33a86df55d7c9b12e8c6f12e315f1d342cc6789d434b6b63c4e90",
@@ -93,7 +95,7 @@ const EMPREINTE = {
     "team vertretung": "576c49545d3950d286956b655535e53e4e7e25b88ea1bbe63a0e96a4c2e10569",
     "team auftraege": "368283a05d5502387be639821ed53d8505a8ec4432b25af987d918e27e9733c0",
     "team ablauf": "f87c6736de96de2e0b2abd785933cb130e51860ed6c4fbba53a448ab2b2ccce5",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team stand": "ef84395fea3ee5716b58531c35b8946a4d17f64be0f5f4f5147708f6a82ec5e4",
     "team vorschlaege": "10512d745cf7429ece02a58f406f42736772723fa88fb200b0ccae8b139015da",
     "team stamm": "a91293e9cb00b9d027f37162b9338946a894cf610cd0df683945f546ea0c8f10",
@@ -117,7 +119,7 @@ const EMPREINTE = {
     "team vertretung": "576c49545d3950d286956b655535e53e4e7e25b88ea1bbe63a0e96a4c2e10569",
     "team auftraege": "368283a05d5502387be639821ed53d8505a8ec4432b25af987d918e27e9733c0",
     "team ablauf": "f87c6736de96de2e0b2abd785933cb130e51860ed6c4fbba53a448ab2b2ccce5",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team stand": "ef84395fea3ee5716b58531c35b8946a4d17f64be0f5f4f5147708f6a82ec5e4",
     "team vorschlaege": "10512d745cf7429ece02a58f406f42736772723fa88fb200b0ccae8b139015da",
     "team stamm": "a91293e9cb00b9d027f37162b9338946a894cf610cd0df683945f546ea0c8f10",
@@ -141,7 +143,7 @@ const EMPREINTE = {
     "team vertretung": "576c49545d3950d286956b655535e53e4e7e25b88ea1bbe63a0e96a4c2e10569",
     "team auftraege": "368283a05d5502387be639821ed53d8505a8ec4432b25af987d918e27e9733c0",
     "team ablauf": "f87c6736de96de2e0b2abd785933cb130e51860ed6c4fbba53a448ab2b2ccce5",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team stand": "ef84395fea3ee5716b58531c35b8946a4d17f64be0f5f4f5147708f6a82ec5e4",
     "team vorschlaege": "10512d745cf7429ece02a58f406f42736772723fa88fb200b0ccae8b139015da",
     "team stamm": "a91293e9cb00b9d027f37162b9338946a894cf610cd0df683945f546ea0c8f10",
@@ -165,7 +167,7 @@ const EMPREINTE = {
     "team vertretung": "576c49545d3950d286956b655535e53e4e7e25b88ea1bbe63a0e96a4c2e10569",
     "team auftraege": "368283a05d5502387be639821ed53d8505a8ec4432b25af987d918e27e9733c0",
     "team ablauf": "f87c6736de96de2e0b2abd785933cb130e51860ed6c4fbba53a448ab2b2ccce5",
-    "team ziele": "569900bd5086a27bd85e7886bbf80953fda75e721bafd6b0892ea5d9b90c42e9",
+    "team ziele": "bbf252a0aa781f615786f1c8b108bfe3b01e75f3d961a52d59a30d36b6760bd1",
     "team stand": "ef84395fea3ee5716b58531c35b8946a4d17f64be0f5f4f5147708f6a82ec5e4",
     "team vorschlaege": "10512d745cf7429ece02a58f406f42736772723fa88fb200b0ccae8b139015da",
     "team stamm": "a91293e9cb00b9d027f37162b9338946a894cf610cd0df683945f546ea0c8f10",

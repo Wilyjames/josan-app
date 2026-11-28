@@ -106,7 +106,7 @@ function ProtokollEditor({ g, heute, ziele, schreiben }) {
         {rb.length < 20 ? <button type="button" className="tb-knopf" onClick={() => setRb((a) => [...a, { ziel_id: "", text: "" }])}>{tt("Rückblick hinzufügen")}</button> : null}
       </fieldset>
       <fieldset className="tb-zg-teil">
-        <legend className="tb-feld-label">{tt("Hindernisse & Unterstützung")}</legend>
+        <legend className="tb-feld-label">{tt("Unterstützung")}</legend>
         {us.map((e, i) => (
           <div key={i} className="tb-ziel-form">
             <div className="tb-feld">
