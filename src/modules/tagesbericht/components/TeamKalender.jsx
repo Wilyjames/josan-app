@@ -121,7 +121,11 @@ export default function TeamKalender({ team = null, von, bis, heute, namen = {},
     const name = personAnzeige(p, namen);
     const ab = ersteZuordnung(p);
     let soll;
-    try { soll = sollTage(von, bis, { heute, ab }) || []; } catch { soll = []; }
+    // audit A (28.11, clé design — celle de la prod ; AUS : le calcul d'hier, empreintes à l'octet) : comme le serveur
+    //  (tagesbericht_soll_tage) et le Cockpit (teamKennzahlen) — dû seulement dans une affectation, jamais un jour au statut
+    //  Feiertag (sans ces deux arguments : « ! offen » après la fin d'une affectation, ou un jour « Feiertag » compté offen)
+    const sollArgs = designAn() ? { heute, ab, zuordnungen: Array.isArray(p && p.funktionen) ? p.funktionen : [], tage: (p && p.tage) || [] } : { heute, ab };
+    try { soll = sollTage(von, bis, sollArgs) || []; } catch { soll = []; }
     const sollSet = new Set(soll);
     const proTag = new Map(((p && p.tage) || []).filter((t) => t && t.datum).map((t) => [t.datum, t]));
     const zellen = tage.map((datum) => {

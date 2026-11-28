@@ -95,6 +95,9 @@ const FAELLE = {
 // M3 hotfix Monat au téléphone (capture de la propriétaire, 27.11.2026, clé design) : sous les deux cartes « saisie an… »,
 // « mein monat » seul re-mesuré (KOMPAKT_EMPREINTE_AUFNEHMEN) — l'unité des heures dans un <span data-einheit> (case et
 // colonne KW), « x / n » en <span data-luft> ; textContent identique ; aucune autre carte ne bouge, clé AUS au bit près.
+// Audit TB lot A (28.11.2026, clé design) : sous les deux cartes « saisie an… », « team kalender » seul re-mesuré
+// (KOMPAKT_EMPREINTE_AUFNEHMEN) — le Kalender ne compte plus « offen » un jour posé Feiertag ni un jour hors affectation
+// (sollTage reçoit zuordnungen et tage, comme le serveur et le Cockpit) ; aucune autre case, aucune autre carte ne bouge.
 const EMPREINTE = {
   "ohne Karte": {
     "mein tag": "a6daa7b25ed174695ba536e108c12a7904f9025111150f62e2705daf88a1c0d0",
@@ -191,7 +194,7 @@ const EMPREINTE = {
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
     "mein band": "35a8fc6663a0b65ea7a1dd6a33418e8ef226347b786e40b69657bf7ffc858d78",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
-    "team kalender": "2c3d184c0ef4b0eef0752b1effb410e62e879fca82c03e94b36a7c2cb31c164d",
+    "team kalender": "2e452fea2d5a2cd3796c4f5c0e27b2a4af8c2bd4d854b6a51ced16beaf7edabb",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
     "editor gestern": "d9b4242465c4012688b3b91afe02b8030c026ff5be60128690d8d5c45e58e6a1",
@@ -217,7 +220,7 @@ const EMPREINTE = {
     "mein lesen": "e18697a2cdf55e9450f35e433c45d442437ac8356f93cd62096f27250cdd4f0a",
     "mein band": "35a8fc6663a0b65ea7a1dd6a33418e8ef226347b786e40b69657bf7ffc858d78",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
-    "team kalender": "2c3d184c0ef4b0eef0752b1effb410e62e879fca82c03e94b36a7c2cb31c164d",
+    "team kalender": "2e452fea2d5a2cd3796c4f5c0e27b2a4af8c2bd4d854b6a51ced16beaf7edabb",
     "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
     "editor gestern": "d9b4242465c4012688b3b91afe02b8030c026ff5be60128690d8d5c45e58e6a1",
