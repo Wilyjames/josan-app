@@ -1,0 +1,651 @@
+{
+ "quelle": "production 28.11.2026, lecture seule (begin transaction read only … rollback) — aucun contenu de cloche, aucun destinataire, aucun nom, aucune commande de cron (seulement nom, horaire, actif)",
+ "glocken_typen_30_tage": [
+  {
+   "typ": "zuweisung_status",
+   "n": 1929,
+   "n7": 282
+  },
+  {
+   "typ": "ist_abweichung",
+   "n": 1830,
+   "n7": 102
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "n": 638,
+   "n7": 72
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "n": 514,
+   "n7": 150
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "n": 343,
+   "n7": 40
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "n": 288,
+   "n7": 96
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "n": 277,
+   "n7": 60
+  },
+  {
+   "typ": "dokument_ablauf",
+   "n": 274,
+   "n7": 108
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "n": 206,
+   "n7": 86
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "n": 170,
+   "n7": 0
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "n": 156,
+   "n7": 42
+  },
+  {
+   "typ": "antrag_neu",
+   "n": 147,
+   "n7": 45
+  },
+  {
+   "typ": "push_fehlt",
+   "n": 144,
+   "n7": 45
+  },
+  {
+   "typ": "dispo_nachricht",
+   "n": 100,
+   "n7": 1
+  },
+  {
+   "typ": "material_geplant",
+   "n": 99,
+   "n7": 6
+  },
+  {
+   "typ": "fz_bedarf",
+   "n": 99,
+   "n7": 0
+  },
+  {
+   "typ": "team_nachricht",
+   "n": 96,
+   "n7": 95
+  },
+  {
+   "typ": "fz_protokoll",
+   "n": 79,
+   "n7": 25
+  },
+  {
+   "typ": "dokument_unterschrieben",
+   "n": 72,
+   "n7": 0
+  },
+  {
+   "typ": "dokument_unterschrieben_zurueck",
+   "n": 72,
+   "n7": 0
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "n": 71,
+   "n7": 28
+  },
+  {
+   "typ": "material_rueckgabe_faellig",
+   "n": 69,
+   "n7": 0
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "n": 64,
+   "n7": 6
+  },
+  {
+   "typ": "schicht_entfernt",
+   "n": 64,
+   "n7": 16
+  },
+  {
+   "typ": "nicht_planbar",
+   "n": 60,
+   "n7": 0
+  },
+  {
+   "typ": "kraftstoff_anfrage_angenommen",
+   "n": 57,
+   "n7": 18
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "n": 55,
+   "n7": 8
+  },
+  {
+   "typ": "schicht_aenderung",
+   "n": 54,
+   "n7": 0
+  },
+  {
+   "typ": "chat_nachricht",
+   "n": 53,
+   "n7": 0
+  },
+  {
+   "typ": "fz_tuev",
+   "n": 49,
+   "n7": 10
+  },
+  {
+   "typ": "baustelle_storniert",
+   "n": 42,
+   "n7": 6
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "n": 42,
+   "n7": 12
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "n": 38,
+   "n7": 0
+  },
+  {
+   "typ": "schicht_erfasst",
+   "n": 37,
+   "n7": 30
+  },
+  {
+   "typ": "tankbeleg_geprueft",
+   "n": 37,
+   "n7": 19
+  },
+  {
+   "typ": "baustelle_geloescht",
+   "n": 29,
+   "n7": 0
+  },
+  {
+   "typ": "ma_absage",
+   "n": 26,
+   "n7": 0
+  },
+  {
+   "typ": "ln_unterwegs_reexamen",
+   "n": 24,
+   "n7": 0
+  },
+  {
+   "typ": "bestaetigung_erinnerung",
+   "n": 24,
+   "n7": 5
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "n": 21,
+   "n7": 11
+  },
+  {
+   "typ": "tankbeleg_fehlt",
+   "n": 16,
+   "n7": 13
+  },
+  {
+   "typ": "ln_eingereicht",
+   "n": 16,
+   "n7": 0
+  },
+  {
+   "typ": "ma_notfall",
+   "n": 14,
+   "n7": 0
+  },
+  {
+   "typ": "ziel_zugewiesen",
+   "n": 14,
+   "n7": 0
+  },
+  {
+   "typ": "material_ausgegeben",
+   "n": 14,
+   "n7": 1
+  },
+  {
+   "typ": "material_rueckgabe_akzeptiert",
+   "n": 13,
+   "n7": 0
+  },
+  {
+   "typ": "tankbeleg_korrektur",
+   "n": 11,
+   "n7": 6
+  },
+  {
+   "typ": "fahrzeug_zugeordnet",
+   "n": 10,
+   "n7": 1
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "n": 10,
+   "n7": 10
+  },
+  {
+   "typ": "antrag_entschieden",
+   "n": 9,
+   "n7": 0
+  },
+  {
+   "typ": "push_probe",
+   "n": 9,
+   "n7": 1
+  },
+  {
+   "typ": "ln_aktualisieren",
+   "n": 8,
+   "n7": 0
+  },
+  {
+   "typ": "tankbeleg_differenz",
+   "n": 8,
+   "n7": 3
+  },
+  {
+   "typ": "zeitbefund_gemeldet",
+   "n": 7,
+   "n7": 0
+  },
+  {
+   "typ": "statistik_lohn_vorlaeufig",
+   "n": 7,
+   "n7": 0
+  },
+  {
+   "typ": "material_rueckgabe_pruefung",
+   "n": 7,
+   "n7": 0
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "n": 7,
+   "n7": 0
+  },
+  {
+   "typ": "mitteilung",
+   "n": 6,
+   "n7": 0
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "n": 5,
+   "n7": 0
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "n": 5,
+   "n7": 5
+  },
+  {
+   "typ": "aufgabe_zugewiesen",
+   "n": 5,
+   "n7": 0
+  },
+  {
+   "typ": "fahrzeug_entzogen",
+   "n": 5,
+   "n7": 2
+  },
+  {
+   "typ": "ziel_rueckmeldung",
+   "n": 5,
+   "n7": 0
+  },
+  {
+   "typ": "ln_akzeptiert",
+   "n": 5,
+   "n7": 0
+  },
+  {
+   "typ": "nachweis_erzeugt",
+   "n": 4,
+   "n7": 0
+  },
+  {
+   "typ": "tagesbericht_braucht_gf",
+   "n": 3,
+   "n7": 3
+  },
+  {
+   "typ": "kraftstoff_anfrage_abgelehnt",
+   "n": 2,
+   "n7": 0
+  },
+  {
+   "typ": "kraftstoff_freigabe_korrigiert",
+   "n": 1,
+   "n7": 0
+  },
+  {
+   "typ": "kraftstoff_aufrechnung",
+   "n": 1,
+   "n7": 1
+  },
+  {
+   "typ": "ln_abgelehnt",
+   "n": 1,
+   "n7": 1
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "n": 1,
+   "n7": 1
+  }
+ ],
+ "cron_jobs": [
+  {
+   "jobname": "aufbewahrung-inventar",
+   "schedule": "17 4 3 * *",
+   "active": true
+  },
+  {
+   "jobname": "bestaetigung-ep-erinnern",
+   "schedule": "41 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "dokumente-blob-nachzug",
+   "schedule": "* * * * *",
+   "active": true
+  },
+  {
+   "jobname": "g6-event-log-pflege",
+   "schedule": "37 4 * * *",
+   "active": true
+  },
+  {
+   "jobname": "kv-spiegel-fehler-alarm",
+   "schedule": "17 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "ma-fristen-glocken",
+   "schedule": "23 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "notify-auto-taeglich",
+   "schedule": "41 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "papierkorb-frist",
+   "schedule": "41 2 * * *",
+   "active": true
+  },
+  {
+   "jobname": "push-abo-erinnerung",
+   "schedule": "37 7 * * *",
+   "active": true
+  },
+  {
+   "jobname": "push-uhr",
+   "schedule": "* * * * *",
+   "active": true
+  },
+  {
+   "jobname": "push-uhr-kehraus",
+   "schedule": "17 3 * * *",
+   "active": true
+  },
+  {
+   "jobname": "s2-aufbewahrung",
+   "schedule": "23 3 2 * *",
+   "active": true
+  },
+  {
+   "jobname": "s2-profil-austritt",
+   "schedule": "7 1 * * *",
+   "active": true
+  },
+  {
+   "jobname": "sicherung-taeglich",
+   "schedule": "17 1 * * *",
+   "active": false
+  },
+  {
+   "jobname": "smart-dauerauftraege",
+   "schedule": "*/15 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "tagesbericht-anhang-loeschen",
+   "schedule": "*/10 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "tagesbericht-auto-erinnerung-morgen",
+   "schedule": "30 6,7 * * 1-5",
+   "active": true
+  },
+  {
+   "jobname": "tagesbericht-auto-erinnerung-nachmittag",
+   "schedule": "0 14,15 * * 1-5",
+   "active": true
+  },
+  {
+   "jobname": "team-anforderung-auto-erinnern",
+   "schedule": "*/15 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "unterkunft-fristen-glocken",
+   "schedule": "47 5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "verlauf-archiv-tage",
+   "schedule": "23 4 * * *",
+   "active": true
+  },
+  {
+   "jobname": "waechter-uhr",
+   "schedule": "*/5 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "waisen-berechnen-stuendlich",
+   "schedule": "23 * * * *",
+   "active": true
+  }
+ ],
+ "read_from_ueberwachung": [
+  {
+   "k": "abwesenheit:waechter_nicht_beim_lesen_1121",
+   "v": "an"
+  },
+  {
+   "k": "ketten:spaete_lesung_verworfen_1121",
+   "v": "an"
+  },
+  {
+   "k": "material:fehlschlag_wache_nur_schreiber",
+   "v": "an"
+  },
+  {
+   "k": "notify:auto_taeglich",
+   "v": "an"
+  },
+  {
+   "k": "notify:id_stabil",
+   "v": "ein"
+  },
+  {
+   "k": "start_wache_netz_tot",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:ablauf",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:anhang",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:auftrag",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:auto_erinnerung_1128",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:datenschutz",
+   "v": "aus"
+  },
+  {
+   "k": "tagesbericht:datenschutz_angaben",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:design",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:dialog",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:diktat",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:diktat_online",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:erinnerung",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:fristen",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:josan",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:kompakt",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:lernen",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:modul",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:rueckgabe",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:schnell",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:signale",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:status_allein_1128",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:uebergabe",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:uebergabe_quittung",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:ungedeckt",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:vertretung",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:vorrat",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:vorrat_ruhe",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:vorschlag",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:ziele",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:zielgespraech",
+   "v": "an"
+  },
+  {
+   "k": "tagesbericht:zielgespraech_termin",
+   "v": "an"
+  },
+  {
+   "k": "todo:fremde_abteilung_sperre",
+   "v": "an"
+  },
+  {
+   "k": "todo:frist_erinnerung",
+   "v": "aus"
+  },
+  {
+   "k": "todo:team_person_allein",
+   "v": "an"
+  },
+  {
+   "k": "urlaub:uebertrag_verfall_waechter",
+   "v": "an"
+  },
+  {
+   "k": "waechter:glocke_nur_mit_recht",
+   "v": "an"
+  },
+  {
+   "k": "waechter:glocken_recht",
+   "v": "an"
+  }
+ ],
+ "tagesbericht_signale": {
+  "spalten": "typ, funktion_id, thema_id, aktiv, geaendert_am, geaendert_von",
+  "zeilen": 38
+ }
+}
