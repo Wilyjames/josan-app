@@ -13,7 +13,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { describe, it, expect } from "vitest";
-import { HINWEIS_TEXT, HINWEIS_TEXT_FASSUNG } from "../konstanten.js";
+import { HINWEIS_TEXT as TEXT_HEUTE, HINWEIS_TEXT_FASSUNG } from "../konstanten.js";
+import { V5R2_ZURUECK } from "./_art13-v5r2.js";
+
+// DSGVO2 (20261128413000, m9-art13-v5r2.test.js) corrige la v5 avant toute confirmation : défaite d'abord.
+const HINWEIS_TEXT = V5R2_ZURUECK(TEXT_HEUTE);
 
 const ABSATZ = "Anhänge: Sobald diese Funktion eingeschaltet ist, kannst du an deinen Bericht eines Tages Dateien anhängen "
   + "(PDF, Foto, Word oder Excel; höchstens 10 MB je Datei und 10 je Tag). Gespeichert werden die Datei, ihr Name, Typ "

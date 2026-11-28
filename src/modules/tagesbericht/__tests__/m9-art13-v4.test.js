@@ -15,6 +15,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { describe, it, expect } from "vitest";
 import { HINWEIS_TEXT, HINWEIS_TEXT_FASSUNG } from "../konstanten.js";
+import { V5R2_ZURUECK } from "./_art13-v5r2.js";
 
 const ABSATZ = "Übergabe und Rückgabe: Sobald diese Funktionen eingeschaltet sind, kannst du für deine Vertretung eine "
   + "Übergabe-Notiz schreiben, die sie, die Geschäftsführung und die Administration lesen; wer dich vertritt, bestätigt "
@@ -30,7 +31,7 @@ const SHA_TEXTFASSUNG_3 = "7573edd66a82325effc5dbc3ef7c831d12bcd7af106571e93147a
 const sha = (x) => createHash("sha256").update(x).digest("hex");
 /** La Textfassung 5 défaite (le paragraphe « Anhänge » retiré) : le texte v4. */
 const V5_ZURUECK = (t) => t.replace(/\n\nAnhänge: [^\n]*/, "");
-const V4 = V5_ZURUECK(HINWEIS_TEXT);
+const V4 = V5_ZURUECK(V5R2_ZURUECK(HINWEIS_TEXT));   // DSGVO2 (20261128413000) défaite d'abord
 const absaetze = () => V4.split(/\n\s*\n/);
 
 describe("M9 · Art. 13 Textfassung 4", () => {

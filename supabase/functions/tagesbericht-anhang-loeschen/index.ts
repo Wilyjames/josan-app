@@ -14,9 +14,17 @@
 //   curl -sS -X POST "https://<ref du monde>.supabase.co/functions/v1/tagesbericht-anhang-loeschen" \
 //     -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H "Content-Type: application/json" -d '{"menge":25}'
 //
-// Réponse : { version, menge, geholt, entfernt, schon_weg, ausgetragen, fehler, ungueltig, mehr, ok } — des nombres
-// seulement. `mehr: true` = la file avait au moins `menge` lignes : relancer. AUCUNE HORLOGE ici (pas de pg_cron, pas
-// de HMAC) : une planification éventuelle est une décision à part (forme de push_uhr_ticken / push_dispatch_tor).
+// Réponse : { version, menge, geholt, entfernt, schon_weg, ausgetragen, fehler, ungueltig, beiseite_neu, offen,
+// beiseite, mehr, ok } — des nombres seulement. `mehr: true` = au moins `menge` lignes servies : relancer.
+// DSGVO2 (20261128410000) : la file ne se bloque plus — `holen` passe par tagesbericht_anhang_loeschauftraege_holen
+// (jamais essayées d'abord, puis essayées le plus anciennement ; jamais une ligne mise de côté), chaque échec est
+// compté par tagesbericht_anhang_loeschauftrag_fehlschlag (après 10 : mise de côté, jamais effacée), `stand` donne
+// offen / beiseite au journal. Remettre une ligne mise de côté en jeu (acte de la coordination, en SQL) :
+//   update public.tagesbericht_anhang_loeschauftraege set versuche = 0, letzter_versuch = null, beiseite_am = null
+//    where beiseite_am is not null;
+// PLANIFICATION (acte de la coordination, jamais par le lot) : pg_cron + pg_net, la clé service lue au Vault à chaque
+// appel (comme push_uhr_ticken lit push_dispatch_secret) — aucun secret dans un fichier. Le texte exact du job est
+// dans le rapport du lot DSGVO2 ; il n'appelle la fonction que si une ligne est servable.
 //
 // PORTE : seul un appel portant la clé service (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>, injectée par la
 // plateforme) est servi ; sinon 401. Aucun appel du navigateur (pas de bloc CORS : la fonction n'est pas dans la
@@ -43,10 +51,19 @@ Deno.serve(async (req: Request) => {
     const r = await loeschLauf({
       menge,
       holen: async (n: number) => {
-        const { data, error } = await sb.from(FILE).select("bucket, pfad")
-          .order("eingereiht_am", { ascending: true }).order("pfad", { ascending: true }).limit(n);
+        const { data, error } = await sb.rpc("tagesbericht_anhang_loeschauftraege_holen", { p_menge: n });
         if (error) throw error;
         return data || [];
+      },
+      fehlschlag: async (bucket: string, pfad: string) => {
+        const { data, error } = await sb.rpc("tagesbericht_anhang_loeschauftrag_fehlschlag", { p_bucket: bucket, p_pfad: pfad });
+        if (error) throw error;
+        return data;
+      },
+      stand: async () => {
+        const { data, error } = await sb.rpc("tagesbericht_anhang_loeschauftraege_stand");
+        if (error) throw error;
+        return data;
       },
       entfernen: async (bucket: string, pfad: string) => {
         const { data, error } = await sb.storage.from(bucket).remove([pfad]);

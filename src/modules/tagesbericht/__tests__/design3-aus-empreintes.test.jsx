@@ -74,6 +74,9 @@ const FAELLE = {
 };
 
 // Les empreintes de df25e5eebc (origin/m9/tb-schrift2), AVANT ce lot, par CE banc (D3_EMPREINTE_AUFNEHMEN).
+// DSGVO2 (20261128413000, 28.11) : le texte Art. 13 v5 corrigé (sans les deux champs retirés, Vermerk sans personne) —
+//  les écrans « mein … » des cartes qui allument tagesbericht:datenschutz REMESURÉS par ce banc, les autres inchangés ;
+//  konstanten.js de a4bd41e9d2 remis rend les anciennes empreintes à l'octet (vérifié) : la cause est le texte seul.
 const EMPREINTE = {
   "prod, design aus": {
     "mein tag": "1620204b53f33a86df55d7c9b12e8c6f12e315f1d342cc6789d434b6b63c4e90",
@@ -148,14 +151,14 @@ const EMPREINTE = {
     "editor lesen": "f16b0e0bab3c7f48def4f9cea877d67cb8f45cb64c1f5b963c090bd704d0fb14"
   },
   "prod + datenschutz, design aus": {
-    "mein tag": "a0ef95061fbd24a98c01574340800bb3e2f29160a33e71f50e55ed5588ac3e07",
-    "mein kw": "8507b2fe87279ee4d5183a482db9f62b0ae07de3dc71b79c55729b22128bd2e3",
-    "mein monat": "af75c577d8a35940dbc26fa9dbb32ebfdcda2f509d7447f4dd8879aaebdfa6ab",
-    "mein jahr": "50b133815b4af8ddd81ac595df2afc2aec47c87551eaf22837bba11a53e20e71",
-    "mein gestern": "a211847b31172033779a964d4d73fae4c3ea782b1ebbec3b5b5d4266e2a1995e",
+    "mein tag": "4d9e9a7a0ba8064cb3fac614915b92a1bfb0fed65eb3ab37992d5a1b92cafdfc",
+    "mein kw": "41e63f34749c43c0355bfdfddcbfe32772224a6f07775a0e84fbf8f03abf5ecd",
+    "mein monat": "ce8a0634ac7aab7153f8c24e6c320c4ac9bfcc78f100cac811a4d0a5f33eab21",
+    "mein jahr": "db5f707c0358a485b2008a98567a6db20c6a93fef995e8a854757ffa8b8e8ba5",
+    "mein gestern": "09a1c9becc61d8e8eb85ca5ad4465609289058f46068a7a4b765886e828cbed6",
     "mein lesen": "4facb7d815e6d285724bbac9fab6338a2a30e9cf8d91a747b27768c8378f92a4",
-    "mein band": "d059ad5cccc08b25ab00a88f802d6f3704fffb72b1c95f71e960727faf71b93d",
-    "mein band kw": "4ac2fd00877fb0baa806e218d0c7107a6cc3bf41161dff05f4bf9de87ce4fe77",
+    "mein band": "4e43d27c4c530b0308aef1a41c2e7e61bb241ce0bd132544c5f46eb9c26df5f6",
+    "mein band kw": "bbe7e5e6cb6bc65d1ee1d472754f4584af1c9019c9a3f3597110f32bb0ca76ee",
     "team cockpit": "fc443e9398b7791c6dc977254e0c7f4df1370512ca4350a7987ed2eb4e4b3076",
     "team kalender": "4ee3ca96ddee792a4a205f30ed2dbce3c9753e2bac7ce61c6312f912b4f97239",
     "team lesen": "d888cb7921c6955936d811fd1811afb169b876ebafd4b2e5f8d51d0396af4cdc",

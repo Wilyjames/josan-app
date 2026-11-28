@@ -111,7 +111,12 @@ export const HINWEIS_FASSUNG = 1;
  *  « Sobald diese Funktionen eingeschaltet sind » : aucune bascule par clé. Textfassung 5 (20261128301000, décision de
  *  la propriétaire du 28.11) : un paragraphe neuf « Anhänge » après « Übergabe und Rückgabe » (quoi, pourquoi, qui lit,
  *  conservation comme le Bericht, « Entfernen » = effacement immédiat et définitif, Art. 17 : 20261128300000) — « Sobald
- *  diese Funktion eingeschaltet ist » : aucune bascule par clé. */
+ *  diese Funktion eingeschaltet ist » : aucune bascule par clé. Textfassung 5, correction DSGVO2 (20261128413000, ordres de
+ *  la propriétaire et du coordinateur du 28.11, AVANT toute confirmation : la clé tagesbericht:datenschutz est AUS,
+ *  personne n'a vu ni confirmé la v5, et une confirmation ne stocke que les deux numéros) : le texte ne nomme plus
+ *  ces champs retirés (Wozu, Ziele, Zielgespräch : ordre de la propriétaire, ne jamais les réintroduire) ; le Vermerk
+ *  d'un Anhang entfernt dit « ohne Person — wann, wie viele Bytes, welche Art ; nie wer » (20261128411000). La
+ *  Textfassung RESTE 5 (m9-art13-v5r2.test.js). */
 export const HINWEIS_TEXT_FASSUNG = 5;
 /** Le titre de la carte. */
 export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
@@ -124,7 +129,7 @@ export const HINWEIS_TITEL = "Datenschutzhinweis zum Tagesbericht";
 export const HINWEIS_TEXT = [
   "Verantwortlich: [Unternehmen, Anschrift, Kontakt — von der Geschäftsführung einzutragen].",
   "Wozu: Der Tagesbericht dokumentiert deine Büroarbeit je Funktion und Aufgabe (Erledigt; je nach Einstellung auch "
-    + "Geplant, Zielbezug & Hindernisse je Aufgabe), was du für den Tag geplant hast („Geplant“ für den ganzen Tag), "
+    + "Geplant je Aufgabe), was du für den Tag geplant hast („Geplant“ für den ganzen Tag), "
     + "deinen Tagesstatus und deine Uhrzeiten. Er dient der Abstimmung im Büro, der Planung und der Vertretung. "
     + "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Arbeitsverhältnisses); für den Status „Krank“ "
     + "Art. 9 Abs. 2 lit. b DSGVO [Rechtsgrundlagen von der Geschäftsführung prüfen lassen]. "
@@ -150,7 +155,8 @@ export const HINWEIS_TEXT = [
     + "sie nie. Sie stehen in „Meine Daten“. Aufbewahrung: wie dein Bericht, bis zum Ende des dritten Kalenderjahres "
     + "nach dem Berichtstag; danach werden Datei und Angaben gelöscht. Mit „Entfernen“ kannst du einen Anhang jederzeit "
     + "zurückziehen: Datei und Angaben werden sofort und endgültig gelöscht (Art. 17 DSGVO); es bleibt nur ein Vermerk "
-    + "ohne Inhalt — wer wann einen Anhang welcher Größe gelöscht hat, nie der Dateiname. Rechtsgrundlage: wie oben, "
+    + "ohne Inhalt und ohne Person — wann, wie viele Bytes und welche Art von Löschung, nie wer und nie der Dateiname. "
+    + "Rechtsgrundlage: wie oben, "
     + "Art. 6 Abs. 1 lit. b DSGVO.",
   "Wie lange: Berichte (Texte, Status, Uhrzeiten, Änderungsvermerke) und Erinnerungen bis zum Ende des dritten "
     + "Kalenderjahres nach dem Berichtstag, danach werden sie gelöscht. Entwürfe auf deinem Gerät höchstens 14 Tage; "
@@ -176,20 +182,18 @@ export const HINWEIS_TEXT = [
     + "Kalenderquartal ein Funktionsziel; Messpunkte tragen sie oder wer die Funktion innehat ein. Ein Entwicklungsziel "
     + "wird mit dir vereinbart und von der Geschäftsführung oder der Administration festgehalten; es hat kein Ergebnis "
     + "und keine Kennzahl, seinen Stand führst nur du, und lesen können es nur du, die Geschäftsführung und die "
-    + "Administration. Je nach Einstellung kannst du zu einer Aufgabe deines Tages einen Bezug zu einem Ziel und ein "
-    + "Hindernis mit einer Art aus einer festen Liste angeben; schon gemachte Angaben bleiben sichtbar und gehören zu "
-    + "deinem Bericht, auch wenn sie nicht mehr angeboten werden. Die Geschäftsführung und die Administration "
+    + "Administration. Die Geschäftsführung und die Administration "
     + "sehen Zählungen nur je Funktion und je ganzem Quartal, nie je Person; schreiben in einer Funktion weniger als "
-    + "zwei Personen, erscheint keine eigene Zahl, und Auszüge aus Hindernissen werden ohne Namen gezeigt. Es gibt keine "
+    + "zwei Personen, erscheint keine eigene Zahl. Es gibt keine "
     + "Skala, keine Note, keine Rangfolge, keinen Vergleich zwischen Personen und keinen Bezug zur Vergütung. "
-    + "Aufbewahrung: Bezug und Hindernis wie dein Bericht; Ziele mit Meilensteinen und Messpunkten bis zum Ende des "
+    + "Aufbewahrung: Ziele mit Meilensteinen und Messpunkten bis zum Ende des "
     + "dritten Kalenderjahres nach dem Ende ihres Zeitraums — ein Ziel, auf das ein noch aufbewahrter Bericht, ein noch "
     + "aufbewahrtes Ziel oder ein noch aufbewahrtes Zielgespräch verweist, bleibt so lange wie dieses. "
     + "Rechtsgrundlage: wie oben, Art. 6 Abs. 1 lit. b DSGVO.",
   "Zielgespräch: Sobald diese Funktion eingeschaltet ist, kann die Geschäftsführung mit dir ein Zielgespräch planen — "
     + "zur Unterstützung und gemeinsamen Planung, nicht zur Leistungsbeurteilung. Deine Vorbereitung (eigene Ziele, "
     + "„Meine Punkte“) bleibt privat, bis du sie für das Gespräch freigibst. Das Protokoll schreibt die "
-    + "Geschäftsführung in fester Form (Rückblick, Hindernisse und Unterstützung, Entwicklungsziele, Vereinbarungen) — "
+    + "Geschäftsführung in fester Form (Rückblick, Unterstützung, Entwicklungsziele, Vereinbarungen) — "
     + "ohne Zahl, Note, Skala, Rangfolge oder Bezug zu einer Prämie. Du siehst es nach dem Abschluss und kannst es "
     + "innerhalb von 14 Tagen bestätigen — erst dann entstehen die vereinbarten Entwicklungsziele — oder eine "
     + "Stellungnahme schreiben, die unverändert angehängt bleibt. Ohne Antwort gilt es als „nicht bestätigt“, ohne "

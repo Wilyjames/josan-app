@@ -153,7 +153,11 @@ beforeAll(async () => {
     "20261128270000_fahrgemeinschaft_homonym_kein_namensrueckfall.sql",
     "20261128280000_material_teilannahme_fehlt_tuer.sql",
     "20261128300000_tagesbericht_anhang_loeschen.sql",
-    "20261128301000_tagesbericht_hinweis_textfassung5.sql"];   // train18 (audit 28.11)   // M9 point 6 (lecture des noms) : hors du monde, rien pour D
+    "20261128301000_tagesbericht_hinweis_textfassung5.sql",
+    "20261128410000_tagesbericht_loeschauftraege_versuche.sql",
+    "20261128411000_tagesbericht_loeschprotokoll_ohne_person.sql",
+    "20261128412000_ln_ma_eingang_glocke_intern.sql",
+    "20261128413000_tagesbericht_hinweis_textfassung5_korrektur.sql"];   // train18 (audit 28.11)   // M9 point 6 (lecture des noms) : hors du monde, rien pour D
   const liste = migrationsListe();
   expect(liste.slice(liste.indexOf(MIG) + 1), "après D1 : C, B, G3, E, A+3").toEqual(NACH);   // G1 (260000, 340000) : hors du monde (intégration TB.2)   // G2 (270000) : hors du monde (intégration TB.2)   // F2 (280000) : hors du monde (intégration TB.2)   // E4 (300000) : hors du monde (intégration TB.2)   // D4 (320000) : hors du monde (intégration TB.2)   // A+2b (330000) : hors du monde (intégration TB.2)
   // le module joué APRÈS les droits de table de Supabase, comme en prod (ses revoke tiennent alors)
