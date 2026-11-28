@@ -23,6 +23,7 @@ import RevisionKnopf from "./RevisionKnopf.jsx";
 import TransaktionsChat from "./TransaktionsChat.jsx";
 import { StellvertretendZeile, StellvertretendKontrolle } from "./BelegStellvertretend.jsx"; import { belegStellvertretendAn } from "../belegStellvertretend.js"; import { istAdmin } from "../../../lib/roles.js";   // M3 27.11 : kraftstoff:beleg_stellvertretend (AUS)
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
+import { BelegAblehnenKnopf, AblehnungHinweis, AblehnungVerlauf } from "./BelegAblehnen.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen (AUS : aucun bouton ; la trace n'existe qu'après un refus)
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
@@ -71,7 +72,7 @@ export function DoppelbelegChip({ doppelSig }) {
 }
 
 // ---------- Prüfung : saisie MA vs OCR côte à côte ----------
-function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen }) {
+function BelegPruefung({ a, belegPruefen, belegAblehnen = null, toast, drole, schreibRechte, anfragen }) {
   // BUGS-947 S147-1 : les boutons de Prüfung ne regardaient que `busy`. Un
   // homme a qui la surcharge des Stammdaten venait de retirer le droit
   // « Kraftstoff » pouvait encore corriger des montants et porter des dettes
@@ -215,6 +216,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
               pruefe({ betragFinal: v }, tt("Manuell korrigiert"));
             }}>✓ {euro(parseFloat(String(korrektur).replace(",", ".")) || 0)}</button>
         </>}
+        <BelegAblehnenKnopf a={a} drole={drole} schreibRechte={schreibRechte || null} gesperrt={busy || !dateiGeprueft} belegAblehnen={belegAblehnen} toast={toast} />
       </div>
       <div className="hint">{tt("Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem gesendeten, wird die Differenz dem Mitarbeiter-Konto belastet (bereits Verbuchtes wird korrigiert).")}</div>
     </div>
@@ -376,8 +378,10 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       </div>}
       {phase === "beleg_erhalten" && a.beleg &&
         <RevisionsVerlauf beleg={a.beleg} />}
+      {phase === "freigegeben" && a.beleg && <AblehnungHinweis beleg={a.beleg} />}
+      {phase === "beleg_erhalten" && a.beleg && <AblehnungVerlauf beleg={a.beleg} />}
       {phase === "beleg_erhalten" && a.beleg &&
-        <BelegPruefung a={a} belegPruefen={lt.belegPruefen} toast={toast}
+        <BelegPruefung a={a} belegPruefen={lt.belegPruefen} belegAblehnen={lt.belegAblehnen || null} toast={toast}
           drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">

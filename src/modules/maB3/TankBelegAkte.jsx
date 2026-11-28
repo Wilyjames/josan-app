@@ -7,11 +7,28 @@ import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { euro, tsLabel } from "../../lib/format.js";
 import { belegDifferenz, belegBasis } from "../kraftstoff/logic.js";
 import { belegDateien } from "./belegDateien.js";
+import { letzteAblehnung } from "../kraftstoff/belegAblehnen.js";   // M3 28.11 : le Beleg REFUSÉ (kraftstoff:beleg_ablehnen) — rien sans refus
+
+/** « Tankbeleg abgelehnt: <Grund> » avec le commentaire du Kraftstoff-Manager, sur la case redevenue « fehlt ». */
+function AblehnungBlock({ beleg: b }) {
+  const l = letzteAblehnung(b);
+  if (!l) return null;
+  return (
+    <div className="mx-sd-warn sm" role="note" data-anker="tank-beleg-abgelehnt" data-grund={l.grund}>
+      <span>
+        <b>{"Tankbeleg abgelehnt: " + l.grund}</b>
+        {l.kommentar ? " — „" + l.kommentar + "“" : ""}
+        {l.am ? " · " + tsLabel(l.am) : ""}
+        {". Bitte neuen Beleg hochladen."}
+      </span>
+    </div>);
+}
 
 export default function TankBelegAkte({ anfrage: a, toast }) {
   const ansicht = useDateiAnsicht({ toast });
   const b = a && a.beleg;
-  if (!b || b.status === "fehlt") return null;
+  if (!b) return null;
+  if (b.status === "fehlt") return <AblehnungBlock beleg={b} />;   // sans refus : null, comme avant
   const dateien = belegDateien(b);
   const diff = belegDifferenz(b.belegBetrag, belegBasis(b));
   return (
