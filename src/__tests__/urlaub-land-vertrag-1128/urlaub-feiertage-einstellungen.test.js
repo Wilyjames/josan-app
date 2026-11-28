@@ -16,7 +16,8 @@ import { urlaubGenehmigtWirkung, feiertageZeitraum } from "../../modules/abwesen
 import { deutscheFeiertage, feiertageFuerJahr, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { mitBaustellenBundesland } from "../../lib/feiertageLand.js";
 import { URLAUB_FEIERTAGE_EINSTELLUNGEN_SCHALTER, URLAUB_FEIERTAGE_UNGELESEN_TEXT, urlaubFeiertageEinstellungenAn,
-  urlaubFeiertageEinstellungenSetzen, urlaubFeiertageStand } from "../../modules/abwesenheit/urlaubFeiertageQuelle.js";
+  urlaubFeiertageEinstellungenSetzen, urlaubFeiertageStand, _bancHausFeiertageClientSetzen, _hausFeiertageVergessen,
+  HAUS_FEIERTAGE_RPC } from "../../modules/abwesenheit/urlaubFeiertageQuelle.js";
 
 beforeAll(() => { vi.useFakeTimers({ now: new Date("2027-10-15T10:00:00.000Z"), toFake: ["Date"] }); });
 afterAll(() => { vi.useRealTimers(); });
@@ -34,7 +35,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false); setVerlaufAkteur(null); setSchreibRechteAktuell(null);
 });
-afterEach(() => { urlaubFeiertageEinstellungenSetzen(null); schalterLeserSetzen(null); });
+afterEach(() => { urlaubFeiertageEinstellungenSetzen(null); schalterLeserSetzen(null); _bancHausFeiertageClientSetzen(null); _hausFeiertageVergessen(); });
 
 const konto = async () => ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[MA.id] || {};
 const urlaub = (von, bis, id) => ({ id, typ: "urlaub", name: MA.name, maId: MA.id, status: "genehmigt", von, bis });
@@ -86,7 +87,7 @@ describe("② réglages lus : le décompte suit Lohn › Konditionen — même s
   });
 });
 
-describe("③ réglages NON lus (Teamleiter, Verwaltung) : trois états, jamais Hessen en silence", () => {
+describe("③ réglages NON lus et la fonction SQL ÉCHOUE (démo, refus, panne) : jamais Hessen en silence", () => {
   it("AUS (aujourd'hui) : calendrier codé, 5 jours, AUCUN mot sur les fériés — résultat à l'octet", async () => {
     urlaubFeiertageEinstellungenSetzen(false);
     const { r, k, msgs } = await genehmigen(OHNE_LOHN, "2027-11-01", "2027-11-05");
@@ -126,5 +127,57 @@ describe("⑤ AN, réglages non lus : l'avertissement ne sonne qu'au décompte r
     const { r, msgs } = await genehmigen(OHNE_LOHN, "2027-11-01", "2027-11-05");
     expect(r).not.toHaveProperty("feiertageUngelesen");
     expect(msgs.map((m) => m[0]).join("|")).not.toContain(URLAUB_FEIERTAGE_UNGELESEN_TEXT);
+  });
+});
+
+/** Un client simulé : rend `liste` (ou une erreur), et compte les appels. */
+const client = (antwort) => { const rufe = []; return { rufe, rpc: async (name, args) => { rufe.push([name, args]); return antwort; } }; };
+
+describe("⑥ Teamleiter / Verwaltung sans state:lohnsaetze : la liste des réglages par urlaub_hausfeiertage_lesen", () => {
+  it("AN : le réglage ajoute le 01.11 → l'exemple RP compte 4 jours, sans avertissement", async () => {
+    urlaubFeiertageEinstellungenSetzen(true);
+    const c = client({ data: [...KAL27, "2027-11-01"], error: null }); _bancHausFeiertageClientSetzen(c);
+    const { r, k, msgs } = await genehmigen(OHNE_LOHN, "2027-11-01", "2027-11-05");
+    expect(k.genommen).toBe(4);
+    expect(k.gebuchteAntraege["U-1"].tageListe).toEqual(["2027-11-02", "2027-11-03", "2027-11-04", "2027-11-05"]);
+    expect(c.rufe).toEqual([[HAUS_FEIERTAGE_RPC, {}]]);
+    expect(r).not.toHaveProperty("feiertageUngelesen");
+    expect(msgs.map((m) => m[0]).join("|")).not.toContain(URLAUB_FEIERTAGE_UNGELESEN_TEXT);
+  });
+  it("AN : le réglage retire Ostermontag → 29.03–02.04 compte 5 jours", async () => {
+    urlaubFeiertageEinstellungenSetzen(true);
+    _bancHausFeiertageClientSetzen(client({ data: KAL27.filter((d) => d !== "2027-03-29"), error: null }));
+    expect((await genehmigen(OHNE_LOHN, "2027-03-29", "2027-04-02")).k.genommen).toBe(5);
+  });
+  it("AN : la fonction refuse (42501) → calendrier codé, 5 jours, DIT ; une lecture réussie d'avant ne sert pas", async () => {
+    urlaubFeiertageEinstellungenSetzen(true);
+    _bancHausFeiertageClientSetzen(client({ data: [...KAL27, "2027-11-01"], error: null }));
+    expect(await genehmigen(OHNE_LOHN, "2027-03-01", "2027-03-01", "U-0")).toBeTruthy();   // une lecture réussie
+    _bancHausFeiertageClientSetzen(client({ data: null, error: { code: "42501" } }));
+    const { r, k, msgs } = await genehmigen(OHNE_LOHN, "2027-11-01", "2027-11-05");
+    expect(k.gebuchteAntraege["U-1"].tage).toBe(5);
+    expect(r.feiertageUngelesen).toBe(true);
+    expect(msgs).toContainEqual([`⚠ ${URLAUB_FEIERTAGE_UNGELESEN_TEXT}`, "warn"]);
+  });
+  it("AUS : aucun appel, 5 jours, comme aujourd'hui", async () => {
+    urlaubFeiertageEinstellungenSetzen(false);
+    const c = client({ data: [...KAL27, "2027-11-01"], error: null }); _bancHausFeiertageClientSetzen(c);
+    expect((await genehmigen(OHNE_LOHN, "2027-11-01", "2027-11-05")).k.genommen).toBe(5);
+    expect(c.rufe).toEqual([]);
+    expect(feiertageZeitraum(OHNE_LOHN, "2027-11-01", "2027-11-05")).toEqual([]);
+  });
+  it("réglages lus (Lohn) : aucun appel — state:lohnsaetze fait foi", async () => {
+    urlaubFeiertageEinstellungenSetzen(true);
+    const c = client({ data: [], error: null }); _bancHausFeiertageClientSetzen(c);
+    expect((await genehmigen(PLUS_ALLERHEILIGEN, "2027-11-01", "2027-11-05")).k.genommen).toBe(4);
+    expect(c.rufe).toEqual([]);
+  });
+  it("après une lecture réussie, les écrans (feiertageZeitraum) voient la même liste sous AN, le calendrier sous AUS", async () => {
+    urlaubFeiertageEinstellungenSetzen(true);
+    _bancHausFeiertageClientSetzen(client({ data: [...KAL27, "2027-11-01"], error: null }));
+    await genehmigen(OHNE_LOHN, "2027-11-01", "2027-11-05");
+    expect(feiertageZeitraum(OHNE_LOHN, "2027-11-01", "2027-11-05")).toEqual(["2027-11-01"]);
+    urlaubFeiertageEinstellungenSetzen(false);
+    expect(feiertageZeitraum(OHNE_LOHN, "2027-11-01", "2027-11-05")).toEqual([]);
   });
 });
