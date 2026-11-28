@@ -322,6 +322,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:uez_editor_sperre_1118",
   "lohn:urlaub_feiertage_einstellungen_1128",
   "lohn:urlaub_kuerzung_ausblenden",
+  "lohn:urlaub_mois_clos_fige_1128",
   "lohn:vws_zeile_eingabe_1121",
   "lohn:wochenstunden_vertrag_am",
   "plan:nicht_gesendet_hinweis",

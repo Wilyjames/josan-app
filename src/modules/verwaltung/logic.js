@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { datumFehlt, SCHULUNG_DATUM_TEXT } from "./schulungDatumPflicht.js";   /* T44 VW-06 : la date exigee des qu un champ autre que « paye » change, sous cle AUS. Pose DANS la ligne, pas a sa fin : elle se termine par un // qui avalerait l import en silence. Ce fichier est cite par numero de ligne (1473) */ import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js"; import { jahresUebergangRechnen, uebertragVerfallWirkt } from "./jahreswechsel.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   /* P1 P37 (couloir LU) : le passage d'année 18-H1/H4 + U2 sous urlaub:jahreswechsel_18h */ // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js";   // fix congés ② (11.11)
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js"; import { urlaubFeiertagFesteTage } from "./urlaubMonatZu.js";   /* 28.11 : lohn:urlaub_mois_clos_fige_1128 (AUS) */   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -1207,10 +1207,10 @@ export function gebuchteUrlaubstage(konto) {
  *  Rend [{ tag, statt }] trié — vide quand rien n'a cédé. */
 export function verdraengteUrlaubstage(konto, belegtDurch) {
   const b = belegtDurch || {}; const halbe = halbeUrlaubstage(konto, wirksameUrlaubstage);   // fix congés ② : vide sans entrée « halb » (la prod n'en porte aucune)
-  const out = [];
+  const out = []; const fest = urlaubFeiertagFesteTage(konto, wirksameUrlaubstage);   /* 28.11 (lohn:urlaub_mois_clos_fige_1128, AUS = null) : mois CLOS — un férié ajouté après coup ne reprend plus un jour réservé (urlaubMonatZu.js) */
   for (const tag of gebuchteUrlaubstage(konto).filter((t) => t.slice(0, 4) === String(+(konto && konto.jahr) || new Date().getFullYear()))) {   // r33 (V1) : seuls les jours de l ANNÉE DU COMPTE se rendent à ce compte — un Krank de 2026 ne rend rien au droit de 2027
     const kat = b[tag];
-    if (kat && kat !== "Urlaub" && !(halbe.has(tag) && kat === "Büro")) out.push(halbe.has(tag) ? { tag, statt: kat, anteil: 0.5 } : { tag, statt: kat });   // fix congés ② : la moitié travaillée au bureau EST l'autre moitié du jour ; un fait plus fort ne rend que 0,5
+    if (kat && kat !== "Urlaub" && !(halbe.has(tag) && kat === "Büro") && !(fest && kat === "Feiertag" && fest.has(tag))) out.push(halbe.has(tag) ? { tag, statt: kat, anteil: 0.5 } : { tag, statt: kat });   // fix congés ② : la moitié travaillée au bureau EST l'autre moitié du jour ; un fait plus fort ne rend que 0,5
   }
   return out;
 }

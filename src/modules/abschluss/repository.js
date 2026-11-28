@@ -485,3 +485,8 @@ async function sperrStandVon(monat, { streng = false } = {}) {
 }
 /** Le stand du verrou, pour qui veut DIRE le doute (écran) au lieu de le taire. */
 abschlussRepository.sperrStand = sperrStandVon;
+/** 28.11.2026 (lohn:urlaub_mois_clos_fige_1128, AUS : le registre n'est pas posé) — chaque lecture de la carte du verrou
+ *  pose aussi les mois clos du congé (verwaltung/urlaubMonatZu.js). La lecture rendue ne change pas. */
+const _abschlussListeLesen = abschlussRepository.list;
+abschlussRepository.list = async (...a) => { const r = await _abschlussListeLesen(...a); try { urlaubMonateZuMerken(r); } catch { /* registre seul */ } return r; };
+import { urlaubMonateZuMerken } from "../verwaltung/urlaubMonatZu.js";
