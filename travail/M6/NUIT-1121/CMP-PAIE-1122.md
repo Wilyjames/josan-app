@@ -438,3 +438,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - 28.11 · CLÉS ln:papier_haken_ln_1128, ln:ma_eingang_glocke_1128, einsatzsteuerung:avis_nur_offen_1128, lohn:umbenennen_empreinte_1128 = an (accord propriétaire 28.11 « 5. oui »).
   - Staging 13:09:39Z : carte 1224 → 1228 EGAL ; cmp AVANT (--apres-an) et APRÈS (--avant-aus) IDENTIQUE (14 l., 988ef557…).
   - Prod 13:13:37Z : carte 1215 aa252a30419a → 1219 0d730adc2aca = cible ; cmp AVANT (--apres-an) IDENTIQUE (40 l., ce809750…). +5 13:18:37Z : 0 cloche, 1 ligne d'erreur (info). (M3)
+- 28.11 · CLÉ todo:frist_erinnerung an → aus (rappels de tâche en double ; accord propriétaire « 4. selon ton Vorschlag » : on garde l'émetteur serveur notify_auto_taeglich, autonome ; le rappel client dépendait d'une session Dispo ouverte).
+  - Staging 13:23:08Z : carte 1228, seule cette clé change ; cmp IDENTIQUE (14 l., 988ef557…).
+  - Prod 13:24:23Z : carte 1219 0d730adc2aca → 07c953730549, seule cette clé change ; cmp a4bd→a4bd IDENTIQUE (40 l., ce809750…). (M3)
+- 28.11 · Outils dg-m8.sh / sg-m8.sh : la référence fixe 1b24a72e31 est remplacée par ${REF:-769a921836} (voir l'analyse ci-dessus). (M3)
+- 28.11 13:22Z · Réactivation de la fiche 667d56de (planifiée en KW48 et KW49, accord propriétaire « 3. oui ») : l'essai stammdaten_fiche_schreiben en rollback est propre (seuls aktiv, fiche_version, updated_at et getragene_felder changent). Le COMMIT a été refusé par le garde-fou de permission : non contourné, signalé à la propriétaire. Le compte 9b6a2910 reste inactif ; la voie métier est admin-accounts setActive. (M3)

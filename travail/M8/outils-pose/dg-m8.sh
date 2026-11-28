@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dg-m8.sh <staging|production> <tag> <branche> <sha10> <base10> [<carte-avant.json>]
 # Deploy d'une pile SANS migration neuve. Garde-fous : tête distante = sha ; aucune migration neuve base..sha ; arbre propre ;
-# production : carte avant relue = carte-avant (sinon STOP), deploy, carte INCHANGÉE (sinon STOP), cmp 1b24→sha + base→sha, +5.
+# production : carte avant relue = carte-avant (sinon STOP), deploy, carte INCHANGÉE (sinon STOP), cmp REF→sha (REF défaut 769a921836 ; 1b24 retirée 28.11 : antérieure au lecteur A22 d4e8b4b3c1) + base→sha, +5.
 # staging : deploy, cmp-paie staging base→sha. Aucune écriture en base hors du deploy.
 set -u
 monde=$1; tag=$2; br=$3; sha=$4; base=$5; AV=${6:-}
@@ -36,7 +36,7 @@ log "bundle : $(grep -oE 'index-[A-Za-z0-9_-]+\.js' $S/deploy-$monde-$tag.log | 
 if [ $monde = production ]; then
   (cd $B && REPO=$R node outils/m4/carte-md5.mjs production $C/carte-prod-$tag-$sha-plus5.json) | tee -a $O
   cmp -s $C/carte-prod-$tag-$sha-plus5.json $S/carte-avant-dg-$tag.json && log "carte INCHANGÉE" || { log "STOP carte changée"; exit 4; }
-  log "cmp prod 1b24→$sha : $(cd $R && timeout 500 node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 $sha --monde production --monat 2026-11 2>&1 | grep -E '^après|VERDICT' | tr '\n' ' ')"
+  log "cmp prod ${REF:-769a921836}→$sha : $(cd $R && timeout 500 node scripts/daten/cmp-paie-nov.mjs ${REF:-769a921836} $sha --monde production --monat 2026-11 2>&1 | grep -E '^après|VERDICT' | tr '\n' ' ')"
   log "cmp prod $base→$sha : $(cd $R && timeout 500 node scripts/daten/cmp-paie-nov.mjs $base $sha --monde production --monat 2026-11 2>&1 | grep -E '^après|VERDICT' | tr '\n' ' ')"
   w=$(( $(date -u -d "$T +5 min" +%s) - $(date -u +%s) )); [ $w -gt 0 ] && sleep $w
   log "+5 $(date -u +%T)Z notifications 6 min par typ : $(cd $R && node scripts/v10/balayage/sql-mondes.mjs production "begin transaction read only; select coalesce(typ::text,'?') t, count(*) n from public.notifications where created_at > now()-interval '6 minutes' group by 1; rollback;" | tr -d '\n ')"

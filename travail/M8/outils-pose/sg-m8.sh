@@ -2,7 +2,7 @@
 # sg-m8.sh <monde staging|production> <tag> <cles "k1,k2,..."> [<carte-avant-attendue.json> <carte-cible.json>]
 # UN geste = UN groupe = UN SEUL UPDATE `value || '<json>'::jsonb` sur app_config.read_from. Jamais de DELETE, jamais de retrait.
 # staging : carte avant relue, cmp-paie AVANT, UPDATE, carte après = avant + clés (clé par clé), cmp-paie APRÈS.
-# production : carte avant relue = carte-avant-attendue (sinon STOP), UPDATE, carte après = cible (sinon STOP), cmp prod 1b24→007d, +5.
+# production : carte avant relue = carte-avant-attendue (sinon STOP), UPDATE, carte après = cible (sinon STOP), cmp prod REF→sha (REF défaut 769a921836 ; 1b24 retirée 28.11 : antérieure au lecteur A22 d4e8b4b3c1), +5.
 set -u
 monde=$1; tag=$2; CLES=$3; AV=${4:-}; CI=${5:-}
 S=${POSE_DIR:-$HOME/pose}; mkdir -p $S; B=/home/user/bus; W=${WT:-/home/user/wt-pile1900}; C=$B/travail/M4/controle
@@ -41,7 +41,7 @@ if [ $monde = production ]; then
   R2=$(node -e 'const fs=require("fs");const a=JSON.parse(fs.readFileSync(process.argv[1])),b=JSON.parse(fs.readFileSync(process.argv[2]));const d=[];for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if(a[k]!==b[k])d.push(k);console.log(d.length?"DIFF "+d.join(","):"EGAL "+Object.keys(a).length)' $AP $CI)
   log "carte après = cible $(basename $CI) : $R2"
   [[ "$R2" == EGAL* ]] || { log "STOP carte ≠ cible"; exit 4; }
-  log "cmp prod 1b24→$PROD_SHA : $(cd $W && timeout 500 node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 $PROD_SHA --monde production --monat 2026-11 2>&1 | grep -E '^après|VERDICT' | tr '\n' ' ')"
+  log "cmp prod ${REF:-769a921836}→$PROD_SHA : $(cd $W && timeout 500 node scripts/daten/cmp-paie-nov.mjs ${REF:-769a921836} $PROD_SHA --monde production --monat 2026-11 2>&1 | grep -E '^après|VERDICT' | tr '\n' ' ')"
   w=$(( $(date -u -d "$T +5 min" +%s) - $(date -u +%s) )); [ $w -gt 0 ] && sleep $w
   log "+5 $(date -u +%T)Z cloches : $(cd $W && node scripts/v10/balayage/sql-mondes.mjs production "begin transaction read only; select count(*) filter (where created_at > now()-interval '6 minutes') c6 from public.notifications; rollback;" | tr -d '\n ')"
   (cd $B && REPO=$W node outils/m4/err24.mjs production 0.1 2>&1) | tee -a $O
