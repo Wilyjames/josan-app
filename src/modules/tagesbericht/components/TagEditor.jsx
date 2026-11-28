@@ -151,6 +151,8 @@ import { FristMarke, FristenListe } from "./Fristen.jsx";
 // Design TB.2 n° 15 / n° 16 (clé tagesbericht:design) : les cases de la colonne de contexte (null hors clé : rien ne bouge).
 import { useKontextFach } from "../kontextFach.js";
 import { tagesberichtDialogAn } from "../schalter.js";   // Design n° 17 : la Weitergabe (clé dialog) sous la clé design
+import { tagesberichtStatusAlleinAn } from "../schalter.js";   // HOTFIX TB-28 (clé tagesbericht:status_allein_1128)
+import { STATUS_ERFASST_OHNE_TEXT } from "../konstanten.js";
 
 /** Design n° 15 / 16 : `inhalt` dans la case de contexte `fach` (un portail), sinon à sa place d'hier. */
 const imFach = (fach, inhalt) => (fach && inhalt ? createPortal(inhalt, fach) : inhalt);
@@ -942,6 +944,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const mitZielen = !nurLesen && !imVoraus && sicher(() => tagesberichtZieleAn() === true, false);   // E2 : clé AUS → rien de neuf
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
   const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
+  // HOTFIX TB-28 : SON jour (ni lecture, ni futur), un statut de travail (hors STATUS_ERFASST_OHNE_TEXT et Feiertag), aucune
+  //  case remplie (ni texte d'Aufgabe, ni Geplant du jour) — la même règle que logic.tagErfasst / tagesbericht_tag_erfasst.
+  const statusAllein = !nurLesen && !zukunft && !!entwurf.status && !STATUS_ERFASST_OHNE_TEXT.includes(entwurf.status)
+    && entwurf.status !== "feiertag" && !hatText(entwurf) && sicher(() => tagesberichtStatusAlleinAn(), false) === true;
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
   const statusFehler = fehler && fehler.ziel === "status" ? fehler.text : "";
   const josanAn = josanSoll && !STATUS_OHNE_BERICHT.includes(entwurf.status) && istAbend(new Date());
@@ -1294,6 +1300,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       {josanAn ? imFach(fach && fach.josan, <JosanAbendKarte heute={heute} onNehmen={josanNehmen}
         themen={bloecke.flatMap((b) => ((b && b.themen) || []).filter((t) => t && t.id).map((t) => ({ id: t.id, titel: t.titel })))} />) : null}
 
+      {/* HOTFIX TB-28 (clé tagesbericht:status_allein_1128, ordre de la propriétaire 28.11) : un statut de TRAVAIL sans
+          aucune case remplie n'est pas « abgegeben » — l'écran le demande ; le statut est enregistré quand même. AUS : rien. */}
+      {statusAllein ? <p className="tb-hinweis" role="alert" data-anker="tagesbericht.status-allein">
+        {tt("Bitte füll deinen Tagesbericht aus — ein Status allein gilt nicht als abgegeben.")}</p> : null}
       {fehler && !fehler.ziel ? <p className="tb-fehler" role="alert">{fehler.text}</p> : null}
       {schwaerzenAn && schwaerzFehler && schwaerzFehler.datum === datum
         ? <p className="tb-fehler" role="alert" data-anker="tagesbericht.schwaerzen.fehler">{schwaerzFehler.text}</p> : null}

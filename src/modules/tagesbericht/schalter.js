@@ -479,3 +479,18 @@ export const ANHANG_SCHALTER = "tagesbericht:anhang";
 export function tagesberichtAnhangAn() {
   try { return tagesberichtAn() && schalterAn(ANHANG_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  HOTFIX TB-28 (28.11.2026, ordre de la propriétaire : « un tagesbericht est considéré comme envoyé lorsqu'il y a au
+//  moins une case remplie ») — clé propre `tagesbericht:status_allein_1128`, client seul, EN PLUS du module. AUS
+//  (absente, "aus", autre valeur, carte illisible) : TagEditor d'hier aux mêmes octets. AN : sur SON jour (ni lecture,
+//  ni jour futur), un statut de TRAVAIL (ni Urlaub/Krank/Frei/Schulung, ni Feiertag) sans aucune case remplie montre
+//  « Bitte füll deinen Tagesbericht aus — ein Status allein gilt nicht als abgegeben. » ; le statut part quand même.
+//  Le calcul « saisi » ne change pas (logic.tagErfasst, serveur tagesbericht_tag_erfasst : un statut seul ne compte pas).
+// ============================================================
+export const STATUS_ALLEIN_SCHALTER = "tagesbericht:status_allein_1128";
+
+/** HOTFIX TB-28 : la demande « Bitte füll deinen Tagesbericht aus » est-elle allumée ? (module ET clé propre) */
+export function tagesberichtStatusAlleinAn() {
+  try { return tagesberichtAn() && schalterAn(STATUS_ALLEIN_SCHALTER) === true; } catch { return false; }
+}
