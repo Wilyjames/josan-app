@@ -59,6 +59,9 @@ export const ABLAUF_REFUS = Object.freeze({
   nicht_besetzt: "Die Funktion ist an diesem Tag nicht besetzt.",
   mehrdeutig: "Die Funktion hat an diesem Tag mehr als einen Träger: die Geschäftsführung klärt die Zuordnung.",
   empfaenger_ungelesen: "Wer die Funktion heute trägt, konnte nicht gelesen werden.",
+  // E1 (28.11) : le serveur refuse (42501) la lecture du porteur suivant à qui ne porte pas SON étape ce jour (DSGVO R3) —
+  // ce n'est pas une panne de lecture : on dit quoi faire.
+  nicht_traeger_heute: "Weitergeben kann nur, wer diesen Schritt heute trägt. Bitte „Erledigt melden“ – die Geschäftsführung gibt weiter.",
   kette_unbekannt: "Diese Kette ist nicht bekannt.",
   kette_abgebrochen: "Diese Kette ist abgebrochen.",
   nicht_dein_schritt: "Dieser Schritt ist nicht deine Aufgabe.",
@@ -211,6 +214,7 @@ export const aufgabeFertig = (t) => !!t && FERTIG.includes(t.status);
  * du client (aucun choix au hasard si un serveur fautif en rendait deux).
  */
 export function empfaengerAus(antwort) {
+  if (istObjekt(antwort) && typeof antwort.fehler === "string" && String(antwort.code) === "42501") return ablaufRefus("nicht_traeger_heute");
   if (!istObjekt(antwort) || typeof antwort.fehler === "string") return ablaufRefus("empfaenger_ungelesen");
   const ids = liste(antwort.empfaenger).map(txt).filter(Boolean);
   if (!ids.length) return ablaufRefus("nicht_besetzt");

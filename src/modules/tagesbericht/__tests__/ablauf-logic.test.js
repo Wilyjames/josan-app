@@ -103,7 +103,9 @@ describe("④ le porteur du jour : jamais un choix au hasard", () => {
     expect(empfaengerAus({ besetzt: true, empfaenger: ["u1"] })).toEqual({ id: "u1" });
     expect(code(empfaengerAus({ besetzt: false, empfaenger: [] }))).toBe("nicht_besetzt");
     expect(code(empfaengerAus({ besetzt: true, empfaenger: ["u1", "u2"] }))).toBe("mehrdeutig");
-    expect(code(empfaengerAus({ fehler: "Keine Berechtigung", code: "42501" }))).toBe("empfaenger_ungelesen");
+    // E1 (28.11) : le refus du serveur (42501, pas le porteur de SON étape ce jour) n'est pas une panne de lecture
+    expect(code(empfaengerAus({ fehler: "Keine Berechtigung", code: "42501" }))).toBe("nicht_traeger_heute");
+    expect(code(empfaengerAus({ fehler: "Netz weg", code: null }))).toBe("empfaenger_ungelesen");
     expect(code(empfaengerAus(null))).toBe("empfaenger_ungelesen");
   });
 });

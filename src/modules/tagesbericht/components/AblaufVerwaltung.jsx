@@ -98,8 +98,20 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
 
   // ---- ① Vorlagen ----
   const setzeSchritt = (i, k, v) => setForm((f) => ({ ...f, schritte: f.schritte.map((s, j) => (j === i ? { ...s, [k]: v } : s)) }));
+  // E1 (28.11) : la kennung d'un NOUVEAU modèle tirée de son nom peut être celle d'un modèle existant (« Vorschuss » →
+  // « vorschuss ») : le serveur répondait « Ein anderes Gerät war schneller — bitte neu laden » (PT409), sans issue.
+  // Une kennung libre : le nom, puis « _2 », « _3 » … (40 signes au plus).
+  const freieKennung = (basis) => {
+    const belegt = new Set((modelle || []).map((m) => m && m.id));
+    if (!basis || !belegt.has(basis)) return basis;
+    for (let n = 2; n < 1000; n += 1) {
+      const k = `${basis.slice(0, 40 - String(n).length - 1).replace(/_+$/, "")}_${n}`;
+      if (!belegt.has(k)) return k;
+    }
+    return basis;
+  };
   const speichern = async () => {
-    const modell = { ...form, id: form.neu ? (form.id || kennungAus(form.name)) : form.id,
+    const modell = { ...form, id: form.neu ? freieKennung(form.id || kennungAus(form.name)) : form.id,
       schritte: form.schritte.map((s, i) => ({ nr: i + 1, funktion_id: s.funktion_id, titel: String(s.titel || "").trim(),
         frist_werktage: Number(s.frist_werktage) })) };
     const p = ablaufPruefen(modell, { funktionen });
@@ -198,9 +210,11 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
           {laufend.map(({ kette, lage }) => {
             const modell = (kette.kontext && kette.kontext.folge && kette.kontext.folge.modell) || {};
             const nachziehen = lage.some((z) => z.nachziehen);
+            // E1 (28.11) : toutes les tâches faites = la chaîne est CLOSE — dite « abgeschlossen », plus rien à interrompre
+            const fertig = !kette.abgebrochen && lage.length > 0 && lage.every((z) => z.stand === "erledigt");
             return (
               <li key={kette.id} className="tb-ablauf-schritt" data-kette={kette.id}>
-                <strong className="tb-ablauf-titel">{modell.name} · {(kette.kontext && kette.kontext.anlass) || ""}{kette.abgebrochen ? ` · ${tt("abgebrochen")}` : ""}</strong>
+                <strong className="tb-ablauf-titel">{modell.name} · {(kette.kontext && kette.kontext.anlass) || ""}{kette.abgebrochen ? ` · ${tt("abgebrochen")}` : ""}{fertig ? ` · ${tt("abgeschlossen")}` : ""}</strong>
                 <ol className="tb-ablauf-schritte">
                   {lage.map((z) => (
                     <li key={z.nr} className={`tb-ablauf-schritt tb-ablauf-schritt--${z.stand}`} data-nr={z.nr} data-stand={z.stand}>
@@ -216,18 +230,20 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
                     </li>
                   ))}
                 </ol>
-                {!kette.abgebrochen ? (
+                {!kette.abgebrochen && (nachziehen || !fertig) ? (
                   <div className="tb-ablauf-aktion">
                     {nachziehen ? (
                       <button type="button" className="tb-knopf" disabled={laeuft} data-geste="nachziehen"
                         onClick={() => nach(() => gesten.nachziehen({ ketteId: kette.id }), tt("Weitergaben eingetragen."))}>{tt("Weitergaben eintragen")}</button>
                     ) : null}
+                    {fertig ? null : <>
                     <label className="tb-feld">
                       <span className="tb-feld-label">{tt("Grund")}</span>
                       <input className="tb-feld-text" type="text" value={grund[kette.id] || ""} onChange={(e) => setGrund((g) => ({ ...g, [kette.id]: e.target.value }))} />
                     </label>
                     <button type="button" className="tb-knopf" disabled={laeuft || !String(grund[kette.id] || "").trim()} data-geste="abbrechen"
                       onClick={() => nach(() => gesten.abbrechen({ ketteId: kette.id, grund: grund[kette.id], ich }), tt("Ablauf abgebrochen."))}>{tt("Ablauf abbrechen")}</button>
+                    </>}
                   </div>
                 ) : null}
               </li>
