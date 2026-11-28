@@ -15,10 +15,10 @@ import { tt } from "../../../i18n.js";
 import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { quartalVon } from "../ziele.js";
-import { useZiele } from "../hooks.js";
+import { useStamm, useZiele } from "../hooks.js";
 import { istFehler } from "../repository.js";
 import { useZielgespraeche, useZielgespraechSchreiben, useZielgespraechUebersicht } from "../zielgespraechHooks.js";
-import { datumDe, EZ_MESSARTEN, ezBisGrenzen, planGrenzen, protokollFehler, statusAnzeige, WER_WERTE, ZG_ZWECK_SATZ } from "../zielgespraech.js";
+import { datumDe, EZ_MESSARTEN, ezBisGrenzen, planGrenzen, protokollFehler, statusAnzeige, WER_WERTE, ZG_ZWECK_SATZ, zieleDerPerson } from "../zielgespraech.js";
 import { ProtokollAnsicht } from "./ZielgespraechTeile.jsx";
 import ZielgespraechTermin from "./ZielgespraechTermin.jsx";   // Termin du Zielgespräch (26.11, clé tagesbericht:zielgespraech_termin)
 import { tagesberichtZielgespraechTerminAn } from "../schalter.js";
@@ -222,7 +222,9 @@ export function GespraechKarte({ g, heute, ziele, titel, schreiben }) {
 
 function PersonGespraeche({ profil, heute, ziele, schreiben }) {
   const { daten, laedt, fehler } = useZielgespraeche(profil);
-  const eigene = useMemo(() => ziele.filter((z) => z.art === "funktion" || z.profil_id === profil), [ziele, profil]);
+  const { stamm } = useStamm();
+  // audit 28.11 (lot D) : seulement ce que le serveur accepte pour CETTE personne (ziel_sichtbar), jamais tous les Funktionsziele
+  const eigene = useMemo(() => zieleDerPerson(ziele, stamm && stamm.zuordnungen, profil), [ziele, stamm, profil]);
   const titel = useMemo(() => new Map(ziele.map((z) => [z.id, z.titel])), [ziele]);
   const liste = daten && Array.isArray(daten.gespraeche) ? daten.gespraeche : [];
   const geplant = liste.some((g) => g.status === "geplant");
