@@ -125,6 +125,29 @@ export function ablaufNutzlast(modell) {
   };
 }
 
+/**
+ * R1 (M3 t24p, 28.11) — LE ROUND-TRIP DE L'ÉCRAN GARDE L'ANCRE. Les étapes du formulaire repartent avec leur
+ * `aufgabe_id` : modifier un modèle ancré à l'écran n'efface plus ses ancres sans le dire.
+ */
+export function schritteAusFormular(schritte) {
+  return liste(schritte).map((s, i) => ({
+    nr: i + 1, funktion_id: s && s.funktion_id, titel: String((s && s.titel) || "").trim(),
+    frist_werktage: Number(s && s.frist_werktage),
+    ...(s && txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
+  }));
+}
+
+/**
+ * Un champ d'étape changé au formulaire. L'ancre appartient à la fonction de l'étape (le serveur refuse une
+ * Aufgabe d'une autre fonction) : changer la FONCTION retire l'ancre ; tout autre champ la garde.
+ */
+export function schrittFeldSetzen(schritt, feld, wert) {
+  const s = istObjekt(schritt) ? schritt : {};
+  const neu = { ...s, [feld]: wert };
+  if (feld === "funktion_id" && txt(wert) !== txt(s.funktion_id)) delete neu.aufgabe_id;
+  return neu;
+}
+
 /** Une kennung lisible tirée d'un nom (« Monatsabschluss Büro » → « monatsabschluss_buero »). */
 export function kennungAus(name) {
   const s = txt(name).toLowerCase()

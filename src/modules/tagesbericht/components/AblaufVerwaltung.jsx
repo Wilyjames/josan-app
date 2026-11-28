@@ -17,7 +17,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { tagesberichtRepository, istFehler } from "../repository.js";
 import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_TEXT } from "../ablaufRepository.js";
-import { ablaufPruefen, kennungAus, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
+import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
 
 const STAND_TEXT = Object.freeze({
   erledigt: "Erledigt", offen: "Offen", wartet: "Wartet auf Weitergabe", spaeter: "Später", storniert: "Storniert",
@@ -97,7 +97,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   };
 
   // ---- ① Vorlagen ----
-  const setzeSchritt = (i, k, v) => setForm((f) => ({ ...f, schritte: f.schritte.map((s, j) => (j === i ? { ...s, [k]: v } : s)) }));
+  const setzeSchritt = (i, k, v) => setForm((f) => ({ ...f, schritte: f.schritte.map((s, j) => (j === i ? schrittFeldSetzen(s, k, v) : s)) }));   // R1 : changer la fonction retire l'ancre
   // E1 (28.11) : la kennung d'un NOUVEAU modèle tirée de son nom peut être celle d'un modèle existant (« Vorschuss » →
   // « vorschuss ») : le serveur répondait « Ein anderes Gerät war schneller — bitte neu laden » (PT409), sans issue.
   // Une kennung libre : le nom, puis « _2 », « _3 » … (40 signes au plus).
@@ -112,8 +112,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   };
   const speichern = async () => {
     const modell = { ...form, id: form.neu ? freieKennung(form.id || kennungAus(form.name)) : form.id,
-      schritte: form.schritte.map((s, i) => ({ nr: i + 1, funktion_id: s.funktion_id, titel: String(s.titel || "").trim(),
-        frist_werktage: Number(s.frist_werktage) })) };
+      schritte: schritteAusFormular(form.schritte) };   // R1 (M3 t24p) : l'ancre aufgabe_id fait le round-trip
     const p = ablaufPruefen(modell, { funktionen });
     if (p.refus) { setMeldung({ fehler: true, text: p.refus.text + (p.refus.nr ? ` (${tt("Schritt")} ${p.refus.nr})` : "") }); return; }
     const r = await nach(() => repo.schreiben(modell), tt("Ablauf gespeichert."));

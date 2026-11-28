@@ -3,6 +3,18 @@
 -- Remet À L'OCTET le corps de 20261128140000 pour tagesbericht_ablauf_schreiben (mêmes droits). Aucune donnée
 -- touchée : une étape déjà écrite avec `aufgabe_id` le garde dans le jsonb ; l'ancien corps refusera seulement de
 -- RÉÉCRIRE ce modèle tant que le champ y est (22023 « kennt kein Feld »), ce qui est le comportement d'avant.
+--
+-- R2 (réserve du relecteur, M3 t24p, 28.11) — CE QUE L'INVERSE CHANGE POUR UN MODÈLE ANCRÉ, en clair :
+--  · après l'inverse, TOUTE réécriture d'un modèle dont une étape porte `aufgabe_id` est refusée (22023) :
+--    « Bearbeiten » puis « Speichern », et aussi « Archivieren » / « Wieder aktiv » (même RPC). Le client garde l'ancre
+--    au round-trip (R1, ablauf.js schritteAusFormular) : il l'enverrait, et le serveur d'avant la refuse ;
+--  · le DÉPART d'un Ablauf ancré et ses dossiers en cours ne sont PAS touchés (lecture et copie figée seulement) ;
+--  · les modèles concernés, à lire AVANT de jouer l'inverse (lecture seule) :
+--      select a.id, a.version from public.tagesbericht_ablaeufe a
+--       where exists (select 1 from jsonb_array_elements(a.schritte) s where s ? 'aufgabe_id');
+--  · s'il y en a : soit on ne joue pas l'inverse, soit on retire d'abord les ancres de ces modèles par la RPC de
+--    900100 (encore en place), étape par étape, sans `aufgabe_id` — un geste d'écriture, donc une décision de M3.
+--    Rien ici ne retire une ancre d'office.
 -- =============================================================================
 create or replace function public.tagesbericht_ablauf_schreiben(p_ablauf jsonb)
 returns jsonb

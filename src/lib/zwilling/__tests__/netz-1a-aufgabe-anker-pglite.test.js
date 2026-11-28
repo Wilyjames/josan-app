@@ -89,6 +89,21 @@ describe("NETZ 1a · 20261128900100 — l'ancre d'une étape", () => {
     expect(JSON.stringify((await modell("eingangsrechnung")).schritte)).toBe(avant);
   });
 
+  it("⑤ R2 : après l'inverse, la requête documentée trouve le modèle ancré ; sa réécriture et son archivage sont refusés ; son départ (lecture) reste", async () => {
+    const leser = INV.match(/--\s+(select a\.id, a\.version from public\.tagesbericht_ablaeufe a)\s*\n--\s+(where exists[^\n]*;)/);
+    expect(leser, "la requête de R2 dans l'inverse").not.toBeNull();
+    const sql = `${leser[1]} ${leser[2]}`;
+    expect((await q(sql)).map((x) => x.id)).toEqual(["ust_bwa"]);
+    const vorher = (await modell("ust_bwa")).schritte[0].aufgabe_id;
+    expect(vorher).toMatch(/^[0-9a-f-]{36}$/);
+    await db.exec(INV);
+    const m = await modell("ust_bwa");
+    expect(await schreiben({ ...m, archiviert: false })).toMatch(/^22023 .*kennt kein Feld/);
+    expect(await schreiben({ ...m, archiviert: true })).toMatch(/^22023 .*kennt kein Feld/);
+    expect((await modell("ust_bwa")).schritte[0].aufgabe_id).toBe(vorher);   // aucune donnée touchée
+    await db.exec(MIG);
+  });
+
   it("④ droits inchangés ; rejouable ; aucun DELETE, aucune table", async () => {
     await db.exec(MIG);
     const sig = "tagesbericht_ablauf_schreiben(jsonb)";
