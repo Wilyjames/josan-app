@@ -928,11 +928,11 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     // n°453 — `tage` CHOISIT l'étage, donc l'identifiant ; il n'entre PLUS
     // dans le message. Le fait, lui, a UN jour, et ce jour ne bouge jamais.
     const seit = belegFehltSeit(a, jetzt);
-    const seitWort = seit ? berlinDatum(seit) : null;
+    const seitWort = seit ? berlinDatum(seit) : null; const abl = beleg && Array.isArray(beleg.ablehnungen) && beleg.ablehnungen.length ? beleg.ablehnungen[beleg.ablehnungen.length - 1] : null; const ablFeld = abl ? { abgelehntAm: abl.am || null } : {};   // 28.11.2026 · M3 audit KV : après un refus (kraftstoff:beleg_ablehnen), la relance du MÊME Beleg porte la date du refus — sinon glocke_senden la jugeait identique à celle retirée au dépôt (glocke:keine_auferstehung_1064) et personne n'était relancé ; sans refus : {} (rien ne change)
     if (a.maId) {
       soll.push(key);
       meldungen.push(mitVollHinweis(beleg, {   // KS-08 · 10-K4 : la Freigabe entièrement compensée se dit
-        id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
+        id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung", ...ablFeld,
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
         text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
@@ -943,7 +943,7 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     if (stufe.tage >= 14) {
       soll.push(key + ":kf");
       meldungen.push({
-        id: key + ":kf", an: "dispo:kraftstoff", typ: "tankbeleg_mahnung",
+        id: key + ":kf", an: "dispo:kraftstoff", typ: "tankbeleg_mahnung", ...ablFeld,
         prioritaet: "wichtig",
         titel: "Tankbeleg seit zwei Wochen offen",
         text: seitWort

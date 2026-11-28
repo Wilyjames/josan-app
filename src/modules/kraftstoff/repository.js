@@ -261,7 +261,7 @@ function revisionRechtFehler(rolle, schreibRechte) {
 //  rôle — machine, rejeu d'outbox, banc ancien, semis — passe comme avant.
 //  Ce qui est refusé, c'est un rôle NOMMÉ à qui la maison a retiré le domaine.
 // ============================================================
-function entscheidungsRechtFehler(rolle, schreibRechte) {
+export const PRUEFUNG_BETRAG_VERDECKT_TEXT = "Beträge sind in dieser Sitzung verdeckt — eine Korrektur des Betrags macht der Kraftstoff-Manager"; function entscheidungsRechtFehler(rolle, schreibRechte) {   // PRUEFUNG_BETRAG_VERDECKT_TEXT : 28.11.2026 · M3 audit KV (belegPruefen)
   if (rolle == null || String(rolle).trim() === "") return null;
   return darfSchreiben("kraftstoff", rolle, schreibRechte) ? null
     : "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen";
@@ -813,7 +813,7 @@ const kv = {
         titel: `Tankbeleg-Differenz: ${euro(diff)}`,
         text: `Beleg ${euro(rund2(belegBetrag))} < gesendet ${euro(tx.betrag)} — die Differenz wird deinem Konto belastet.`,
         ziel: { tab: "antr" } });
-    await melde({ ...glockeIdWennAn("tankbeleg-eingereicht:" + beleg.id), an: "dispo:kraftstoff", typ: "tankbeleg_eingereicht", prioritaet: "info",   // n°1061-a : sous AN, un id qui nomme le Beleg (retiré par belegPruefen)
+    await melde({ ...glockeIdWennAn("tankbeleg-eingereicht:" + beleg.id), ...(Array.isArray(beleg.ablehnungen) && beleg.ablehnungen.length ? { eingereichtAm: beleg.createdAt } : {}), an: "dispo:kraftstoff", typ: "tankbeleg_eingereicht", prioritaet: "info",   // n°1061-a : sous AN, un id qui nomme le Beleg (retiré par belegPruefen) · 28.11 M3 audit KV : après un refus (même id, retiré par belegAblehnen), le NOUVEAU dépôt porte sa date — sinon, même montant (« unleserlich » : même ticket), glocke_senden le jugeait identique au retiré (glocke:keine_auferstehung_1064) et le manager n'apprenait rien
       titel: "Tankbeleg eingereicht — bitte prüfen",
       text: `Beleg ${euro(rund2(belegBetrag))} (gesendet ${euro(tx.betrag)})`
         + (ocrBetrag != null ? ` — OCR-Vorschlag ${euro(rund2(ocrBetrag))}` : "") + ".",
@@ -1841,7 +1841,7 @@ const kv = {
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
     if (b.status !== "eingereicht") throw new Error("Tankbeleg nicht prüfbar (Status " + b.status + ")");
-    if (ocrUebernommen && b.ocrBetrag == null) throw new Error("Kein OCR-Betrag vorhanden — Übernahme nicht möglich");
+    if (ocrUebernommen && b.ocrBetrag == null) throw new Error("Kein OCR-Betrag vorhanden — Übernahme nicht möglich"); if (betragFinal != null && betragFinal !== "" && b.belegBetrag === undefined && b.betragGesendet === undefined && b.betragAusgezahlt === undefined) throw new Error(PRUEFUNG_BETRAG_VERDECKT_TEXT);   // 28.11.2026 · M3 audit KV : sous kraftstoff:geld_einsatzleitung_maske = "an" (prod), la part de l'Einsatzleitung n'a aucun montant et le serveur les REMET à l'écriture (20261111422100) — un « Betrag korrigieren » devenait une Prüfung au montant du Mitarbeiter, Anfrage close, « Geprüfter Betrag: <saisie> » annoncé (banc kraftstoff-pruefung-maske-pglite) ; refusé à la porte, la Prüfung sans correction reste permise
     const tx = S.transaktionen.find((t) => t.id === b.transaktionId);
     const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
     if (!a) throw new Error("Anfrage zum Tankbeleg nicht gefunden");
@@ -2520,7 +2520,7 @@ const kv = {
     const glocke = { an: "ma:" + a.maId, typ: "tankbeleg_fehlt", prioritaet: "wichtig",
       id: "beleg-fehlt:" + belegId,
       titel: "Tankbeleg fehlt — bitte einreichen",
-      text: `Für die Zahlung von ${euro(b.betragGesendet)} fehlt noch der Beleg. Bitte Foto + Betrag einreichen.`,
+      text: `Für die Zahlung von ${euro(b.betragGesendet)} fehlt noch der Beleg. Bitte Foto + Betrag einreichen.`, stufe: b.erinnerungsStufe || 1,   // 28.11.2026 · M3 audit KV : le cran voyage dans la cloche (daten) — sans lui, glocke_senden jugeait la 2e, 3e relance « identique » et ne la redonnait pas (prod : Beleg au cran 4, une seule cloche, du 26.11) ; le rejeu garde le cran posé, donc reste identique
       ziel: { tab: "antr" } };
     // Le rejeu renvoie la cloche (id fixe : une réémission identique ne touche
     // rien) — si l'envoi d'origine a posé le cran mais perdu la cloche (melde
@@ -2533,7 +2533,7 @@ const kv = {
       belege: S.belege.map((x) => x.id === belegId
         ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt, erinnerungRufId: ruf, erinnerungRufIds: rufIds } : x),
     });
-    await melde(glocke);
+    await melde({ ...glocke, stufe });
     // 03.09.2026 — n°158 (banc SPUR). La relance MONTE d'un cran sur le Beleg
     // et l'écrit dans le magasin : c'est un état durable, pas une cloche de
     // passage. Sans cette ligne, une troisième relance ne se distinguait plus
