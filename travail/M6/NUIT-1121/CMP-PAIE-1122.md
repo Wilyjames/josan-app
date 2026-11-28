@@ -482,3 +482,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Clé tagesbericht:netz an en STAGING seulement à 22:12:06Z : carte EGAL 1235, cmp-paie IDENTIQUE avant et après (988ef557…).
   - Essai ticken : aufgerufen, réponse 200, 22 propositions neuves (8 starten, 14 melden, toutes stufe 1), 6 ungueltig ; le passage suivant donne nichts, sans appel.
   - PROD : rien. (M3)
+- 28.11 · NETZ 1c + R1–R4 + D2 groupes 1–5 STAGING (m9/netz-train24@fde5e432f3 = m3/train25) : sha256 conformes ; bancs 178 fichiers / 3158 tests verts.
+  - Migrations 900300 (rejeu) et 900400–900800 posées en staging à 22:53:30Z, rc=0 ×6. Edge redéployée à 22:53:59Z (6 fichiers).
+  - 9 clés D2 an en STAGING à 22:57:35Z : carte EGAL 1244, cmp-paie IDENTIQUE avant et après (988ef557…). Premier essai CMP-E2 : disque plein ; 7 worktrees périmés retirés, puis rejoué OK.
+  - Essai : curseur rembobiné en staging, 96 Glocken, 28 lignes, ungueltig 0, abgewiesen 0 (R4 corrigé).
+  - Train25 poussé ; GO indépendant demandé. PROD : rien. (M3)
