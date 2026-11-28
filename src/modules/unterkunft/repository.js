@@ -929,13 +929,13 @@ const _roh = {
     if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture
     if (!offen.length) { await ukAustrittGesperrtMelden(maId, gesperrt); return { belegungen: 0, haeuser: 0, gesperrt: gesperrt.length }; }   // UK-11 : tout est gardé — aucune écriture, mais la cloche part
     const betroffeneHaeuser = new Set(offen.map((x) => x.u.id));
-    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
+    const neuL = alt.map((u) => (betroffeneHaeuser.has(u.id)   // M3 audit UK 28.11 : la liste écrite est gardée — le retrait des avis de doublon la relit (l.954)
       ? { ...u, belegungen: (u.belegungen || []).filter((b) => !(b && offen.some((o) => o.b === b) && kuenftig(b))).map((b) => ((b && offen.some((o) => o.b === b))
         ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
             beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
             beendetAm: new Date().toISOString() }
         : b)) }
-      : u)) });
+      : u)); await sSet(UNTERKUNFT_KEY, { unterkuenfte: neuL });
     for (const { u, b } of offen)
       await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
         ref: u.id, grund: "Mitarbeiter entfernt",
@@ -951,7 +951,7 @@ const _roh = {
         + (kuenftig(b) ? ` künftiger Aufenthalt ${datumDe(tagVon(b))}→${b.bis ? datumDe(b.bis) : "offen"} gestrichen` : ` frei ab ${datumDe(bisFuer(b))}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
-    await ukAustrittGesperrtMelden(maId, gesperrt);   // UK-11 : et la cloche des lits gardés, à côté
+    await ukAustrittGesperrtMelden(maId, gesperrt); for (const { u, b } of offen) { const uNeu = neuL.find((x) => x && x.id === u.id) || null; await raeumeHausDoppelt(neuL, u.id, b.id, hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id })); imHintergrund(() => raeumeBettDoppelt(u, uNeu, b.id), "[unterkunft] Bett-doppelt zurückziehen"); }   // UK-11 : et la cloche des lits gardés, à côté · M3 audit UK 28.11 (après les cloches du départ, même file) : l'Austritt borne ou retire le séjour comme `freigeben` — l'avis « Bett doppelt » / « zweimal Miete » meurt avec son conflit (n°315), des deux côtés
     return { belegungen: offen.length, haeuser: betroffeneHaeuser.size, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) };   // UK-11 : `gesperrt` n'apparaît QUE s'il y en a — les épingles d'avant (K14, porte ⑯) lisent la même forme
   },
 };
