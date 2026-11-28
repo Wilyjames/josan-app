@@ -1,0 +1,728 @@
+{
+  "_quelle": "M3 28.11 nach Vorschlag (bus 20261128T202721Z-M3-M9-ents, D1) — Ordre de la propriétaire : trancher selon le Vorschlag",
+  "_regel": "ja pour tous ; stufe 1 (Vorschlagen) ; liens de paie stufe 0 ; aucun lien au-dessus de 1",
+  "entscheidungen": {
+    "S01": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S02": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S03": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S04": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S05": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "S06": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "S07": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S08": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "S09": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "S10": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S11": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S12": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S13": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S14": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S15": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S16": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S17": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S18": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S20": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S21": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S22": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S23": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S24": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S25": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S26": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S27": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S28": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S29": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S30": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S31": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S32": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S40": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S41": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S42": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S43": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S44": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S45": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S46": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S47": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "S48": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S49": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S50": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S51": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S52": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S53": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S54": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S55": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S56": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S57": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S58": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S59": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S60": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S61": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S62": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S63": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S64": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S65": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S66": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S67": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S68": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S69": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S70": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S80": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S81": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S82": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S83": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S84": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S85": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S86": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S87": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S88": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S90": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S91": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S92": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S93": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "S95": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U01": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U02": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U03": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U04": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U05": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U06": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U07": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U08": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U09": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U10": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U11": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U12": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U13": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U14": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U15": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U16": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "U17": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F01": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "F02": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "F03": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F04": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F05": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F06": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F07": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F08": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F09": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F10": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F11": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F12": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F13": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F14": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F15": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F16": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F17": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F18": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F19": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "F20": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "F21": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R01": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R02": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R03": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R04": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R05": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R06": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R07": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R08": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R09": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R10": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R11": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R12": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R13": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R14": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R15": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R16": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R17": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R18": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R19": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R20": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R21": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R22": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R23": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R24": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R25": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R26": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R27": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R28": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R29": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R30": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R31": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R32": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R33": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R34": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R35": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R36": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "R37": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "R38": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "B01": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "B02": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "B03": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "B04": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "B05": {
+      "entscheidung": "ja",
+      "stufe": 0
+    },
+    "B06": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "B07": {
+      "entscheidung": "ja",
+      "stufe": 1
+    },
+    "B08": {
+      "entscheidung": "ja",
+      "stufe": 1
+    }
+  },
+  "fragen": {
+    "S04": {
+      "antwort": "ja, wie vorgeschlagen",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S05": {
+      "antwort": "ja, wie vorgeschlagen — nur als Name: Stufe 0 (Lohn-Schutz)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S11": {
+      "antwort": "ja, wie vorgeschlagen — Antragsart Auslagen wird angelegt (D2): nur die Tatsache, nie der Betrag",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S13": {
+      "antwort": "ja, wie vorgeschlagen — Glocke Austritt wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S23": {
+      "antwort": "ja, wie vorgeschlagen — ein Ablauf je Objekt: startet nicht, wenn für dieselbe Schicht schon einer läuft",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S31": {
+      "antwort": "ja, wie vorgeschlagen — Signal Baustelle abgeschlossen wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S32": {
+      "antwort": "ja, wie vorgeschlagen",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S43": {
+      "antwort": "ja, wie vorgeschlagen — Signal Zahlungsziel/Zahlungseingang wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S44": {
+      "antwort": "ja, wie vorgeschlagen — Geste und Signal Storno werden angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S45": {
+      "antwort": "ja, wie vorgeschlagen — Signal Eingangsrechnung wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S52": {
+      "antwort": "ja, wie vorgeschlagen — Frist Wartung wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S53": {
+      "antwort": "ja, wie vorgeschlagen — Frist Versicherung wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S62": {
+      "antwort": "ja, wie vorgeschlagen",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S63": {
+      "antwort": "ja, wie vorgeschlagen — Glocke Bußgeld wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S70": {
+      "antwort": "ja, wie vorgeschlagen",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S85": {
+      "antwort": "ja, wie vorgeschlagen",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S88": {
+      "antwort": "ja, wie vorgeschlagen — Signal Projektierung geprüft wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "S95": {
+      "antwort": "ja, wie vorgeschlagen",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "U17": {
+      "antwort": "ja, wie vorgeschlagen",
+      "quelle": "M3 28.11 nach Vorschlag"
+    },
+    "B08": {
+      "antwort": "ja, wie vorgeschlagen — Zahlungseingang wird angelegt (D2)",
+      "quelle": "M3 28.11 nach Vorschlag"
+    }
+  }
+}
