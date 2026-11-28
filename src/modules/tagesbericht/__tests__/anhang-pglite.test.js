@@ -75,7 +75,7 @@ const funktionen = async () => (await q(`select p.oid::regprocedure::text sig fr
 const policies = async () => (await q("select policyname, cmd from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname like 'tagesbericht_anhang%' order by 1"));
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261128150000_tagesbericht_anhang_dsgvo.sql"] });
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, true)",
