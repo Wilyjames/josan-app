@@ -1333,6 +1333,10 @@
       "spalte:tagesbericht_netz_vorschlaege.tun",
       "tabelle:tagesbericht_netz_uhr",
       "tabelle:tagesbericht_netz_vorschlaege"
+    ],
+    "20261128900400": [
+      "funktion:tagesbericht_netz_ereignisse_fuhrpark()",
+      "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
     ]
   },
   "jamais": {

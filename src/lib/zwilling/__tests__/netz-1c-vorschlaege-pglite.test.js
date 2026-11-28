@@ -165,7 +165,7 @@ describe("NETZ 1c · 20261128900300 — le moteur de propositions", () => {
       expect(await f(sig, "anon"), sig).toBe(false);
     }
     const defs = await q(`select p.proname n, p.prosecdef d, p.proconfig c from pg_proc p join pg_namespace s on s.oid = p.pronamespace
-      where s.nspname = 'public' and p.proname like 'tagesbericht_netz_%'`);
+      where s.nspname = 'public' and p.proname like 'tagesbericht_netz_%' and p.proname not like 'tagesbericht_netz_ereignisse_%'`);
     expect(defs).toHaveLength(6);
     for (const x of defs) expect(x, x.n).toMatchObject({ d: true, c: ["search_path=\"\""] });
     await db.exec(MIG);
