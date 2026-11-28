@@ -48,7 +48,10 @@ export default function AuftraegeBlock({ datum, heute }) {
   }, []);
 
   if (fehler) return <p className="tb-fehler" role="alert">{fehler}</p>;
-  const liste = offeneFuerMich(daten && daten.auftraege);
+  // audit G (28.11, 20261128160000) : seulement les Aufträge que CE compte voit selon la règle ⑥ (`als` posé). Un compte
+  //  bureau les reçoit tous ainsi ; une Leitung qui porte une fonction (Administrator) reçoit tous les Aufträge, `als`
+  //  posé seulement sur les siens — jamais ceux des autres fonctions avec un « Übernehmen » qui refuse.
+  const liste = offeneFuerMich(((daten && daten.auftraege) || []).filter((a) => a && a.als));
   if (!liste.length) return null;
   const heuteOffen = datum === heute;
 
