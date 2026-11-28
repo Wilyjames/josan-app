@@ -198,6 +198,35 @@ describe("④ la simulation : un signal arrive — que se passe-t-il dans la mai
   });
 });
 
+describe("⑥ une fin programmée n'est pas une archive (coordinateur zwab, 28.11 : 6 Aufgaben de la prod)", () => {
+  // Une Aufgabe ouverte avec un gueltig_bis FUTUR (fin programmée au 30.11), et une qui n'a pas encore commencé.
+  const aufgaben = [...AUFGABEN,
+    { id: "fin", funktion_id: "ln_ausgang", titel: "LN pflegen", gueltig_ab: "2026-01-01", gueltig_bis: "2026-11-30" },
+    { id: "neu", funktion_id: "qm", titel: "Neue Pflicht", gueltig_ab: "2026-12-07", gueltig_bis: null }];
+  const am = (stichtag) => netzBauen(welt({ aufgaben }), { stichtag });
+  const fehlt = (n) => netzPruefen(n).filter((b) => b.code === "signal_aufgabe_fehlt").map((b) => b.signal);
+  it("avant et le jour même de la fin : active ; le lendemain : inactive", () => {
+    const vor = am("2026-11-28");
+    expect(vor.stichtag).toBe("2026-11-28");
+    expect(vor.aufgaben.find((a) => a.id === "fin")).toMatchObject({ archiviert: false, gueltig_bis: "2026-11-30", gueltigkeit_beurteilt: true });
+    expect(fehlt(vor)).toEqual([]);
+    expect(am("2026-11-30").aufgaben.find((a) => a.id === "fin").archiviert).toBe(false);
+    const nach = am("2026-12-01");
+    expect(nach.aufgaben.find((a) => a.id === "fin").archiviert).toBe(true);
+    expect(fehlt(nach)).toEqual(["ln_fehlt"]);
+  });
+  it("une Aufgabe qui n'a pas encore commencé est inactive jusqu'à son gueltig_ab", () => {
+    expect(am("2026-12-06").aufgaben.find((a) => a.id === "neu").archiviert).toBe(true);
+    expect(am("2026-12-07").aufgaben.find((a) => a.id === "neu").archiviert).toBe(false);
+  });
+  it("sans jour de référence : les bornes ne sont pas jugées (aucune horloge), seule l'archive compte", () => {
+    const n = netzBauen(welt({ aufgaben }));
+    expect(n.stichtag).toBeNull();
+    expect(n.aufgaben.find((a) => a.id === "fin")).toMatchObject({ archiviert: false, gueltigkeit_beurteilt: false });
+    expect(netzBauen(welt({ aufgaben: [{ ...aufgaben[0], archiviert_am: "2026-11-01T00:00:00Z" }] })).aufgaben[0].archiviert).toBe(true);
+  });
+});
+
 describe("⑤ la pureté", () => {
   it("aucune horloge, aucun réseau, aucun magasin dans le fichier ; entrées gelées acceptées telles quelles", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/lib/zwilling/ablaufNetz.js"), "utf8").replace(/\/\/.*$/gm, "");

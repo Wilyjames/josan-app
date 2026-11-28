@@ -80,10 +80,24 @@ function normFunktion(f) {
   return { id: text(f.id), name: text(f.name) || text(f.id), abteilung: text(f.abteilung_id || f.abteilung) || null,
     archiviert: !!(f.archiviert || f.archiviert_am) };
 }
-function normAufgabe(a) {
+const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
+/**
+ * Une Aufgabe est INACTIVE au jour `stichtag` si elle est archivée, si son `gueltig_bis` est PASSÉ (strictement
+ * avant le jour : elle vaut encore le jour même, comme le filtre du serveur « gueltig_bis null ou ≥ aujourd'hui »)
+ * ou si son `gueltig_ab` n'est pas encore atteint. Sans `stichtag`, les bornes de validité ne sont PAS jugées
+ * (aucune horloge ici) : seule l'archive compte, et `gueltigkeit_beurteilt` le dit.
+ * (Coordinateur zwab, 28.11 : 6 Aufgaben de la prod ont un `gueltig_bis` futur — des fins programmées, pas des archives.)
+ */
+function normAufgabe(a, stichtag) {
   if (!istObjekt(a) || !text(a.funktion_id) || !text(a.titel)) return null;
+  const bis = text(a.gueltig_bis).slice(0, 10);
+  const ab = text(a.gueltig_ab).slice(0, 10);
+  const tag = TAG_RE.test(text(stichtag)) ? text(stichtag) : null;
+  const vorbei = !!tag && TAG_RE.test(bis) && bis < tag;
+  const nochNicht = !!tag && TAG_RE.test(ab) && ab > tag;
   return { id: text(a.id) || `${text(a.funktion_id)}|${text(a.titel)}`, funktion_id: text(a.funktion_id), titel: text(a.titel),
-    archiviert: !!(a.archiviert || a.archiviert_am || a.gueltig_bis) };
+    gueltig_ab: ab || null, gueltig_bis: bis || null, gueltigkeit_beurteilt: !!tag,
+    archiviert: !!(a.archiviert || a.archiviert_am) || vorbei || nochNicht };
 }
 function normAblauf(a) {
   if (!istObjekt(a) || !text(a.id)) return null;
@@ -110,12 +124,14 @@ const lesen = (q, name, norm) => (Array.isArray(q && q[name]) ? q[name].map(norm
 /**
  * Le réseau à partir des sources. Rien n'est inventé : une source absente reste `null` et entre dans
  * `nichtGelesen`. Les objets archivés sont gardés (marqués) : on doit pouvoir dire « étape d'une fonction
- * archivée » au lieu de la taire.
+ * archivée » au lieu de la taire. `stichtag` (AAAA-MM-JJ, Berlin) est le jour auquel on juge la validité des
+ * Aufgaben ; il est toujours PASSÉ par l'appelant, jamais lu ici.
  */
-export function netzBauen(quellen = {}) {
+export function netzBauen(quellen = {}, { stichtag = null } = {}) {
   const q = istObjekt(quellen) ? quellen : {};
+  const tag = TAG_RE.test(text(stichtag)) ? text(stichtag) : null;
   const funktionen = lesen(q, "funktionen", normFunktion);
-  const aufgaben = lesen(q, "aufgaben", normAufgabe);
+  const aufgaben = Array.isArray(q.aufgaben) ? q.aufgaben.map((a) => normAufgabe(a, tag)).filter(Boolean) : null;
   const ablaeufe = lesen(q, "ablaeufe", normAblauf);
   const signalRegeln = lesen(q, "signalRegeln", normRegel);
   const ketten = lesen(q, "ketten", normKette);
@@ -128,7 +144,7 @@ export function netzBauen(quellen = {}) {
   for (const a of ablaeufe || []) for (const s of a.schritte) kanten.push({ art: KANTE.SCHRITT, von: a.id, nach: s.funktion_id, nr: s.nr });
   for (const v of verknuepfungen || []) kanten.push({ ...v });
 
-  return Object.freeze({ funktionen, aufgaben, ablaeufe, signalRegeln, ketten, verknuepfungen, kanten, nichtGelesen });
+  return Object.freeze({ funktionen, aufgaben, ablaeufe, signalRegeln, ketten, verknuepfungen, kanten, nichtGelesen, stichtag: tag });
 }
 
 const nachId = (xs) => new Map((xs || []).map((x) => [x.id, x]));
