@@ -413,7 +413,7 @@ export function aufgabenErinnerungen(todos, now = new Date()) {
       art: "dispo",
       an: erinnerungsAdresse(t),
       typ: "aufgabe_erinnerung",
-      prioritaet: spaet ? "warn" : "info",
+      prioritaet: spaet ? "warn" : "info", titel: spaet ? "Aufgabe überfällig" : "Aufgabe heute fällig",   // audit REST 28.11 : sans titre le serveur posait « Benachrichtigung » ; même titre que le rappel serveur (T44)
       // Le TEXTE porte le jour : c'est lui qui change quand le jour change,
       // et c'est ce qui fait qu'un rappel de la veille ne repart pas muet.
       text: spaet
