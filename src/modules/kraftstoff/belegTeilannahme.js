@@ -17,13 +17,19 @@
 //   ③ le Mitarbeiter voit le reste non couvert tant qu'il peut encore le couvrir (Beleg « fehlt » ou
 //     « eingereicht » : nouveau Beleg ou Nachreichen).
 //  « Tout refuser » = le refus existant (belegAblehnen.js : le Beleg entier, toutes ses pièces).
-//  « Accepter une partie » d'un même Beleg n'est PAS codé : sans montant par pièce, le modèle ne dit pas
-//  quelle part est acceptée (question posée à la propriétaire).
-//  Fichier PUR.
+//   ④ « Accepter une partie » (décision du coordinateur Q1, 28.11) : sur un Beleg à plusieurs pièces, le manager
+//     (droits du refus) coche les pièces acceptées et saisit le montant accepté (> 0, ≤ montant du Beleg) ; les
+//     autres sont refusées avec un des 5 motifs (protocole serveur 20261128400200, entrée dans `ablehnungen[]`).
+//     Le Beleg est « geprueft » au montant accepté — l'écart suit la règle de la Prüfung, inchangée ; le reste
+//     non couvert reste OUVERT : le Mitarbeiter le voit et peut le couvrir par Nachreichen même après la Prüfung
+//     (le Beleg repart « eingereicht » pour une nouvelle Prüfung).
+//   ⑤ Ersetzen (Q3) : l'OCR de l'ancienne pièce passe dans l'historique de la pièce remplacée (`ersetzteDateien`) ;
+//     le Beleg courant ne porte plus que celui de la nouvelle pièce (aucun : le dépôt stellvertretend ne lit pas).
+//  Fichier PUR, sauf `teilannahmeProtokollieren` (l'appel RPC).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { rund2, belegBasis, belegDifferenz } from "./logic.js";
-import { verbuchtVon } from "./belegAblehnen.js";
+import { verbuchtVon, ablehnbar, ablehnungFehler } from "./belegAblehnen.js";
 
 export const BELEG_TEILANNAHME_SCHALTER = "kraftstoff:beleg_teilannahme_1128";
 export function belegTeilannahmeAn() { try { return schalterAn(BELEG_TEILANNAHME_SCHALTER) === true; } catch { return false; } }
@@ -71,9 +77,18 @@ export function ersetzenAnwenden(S, { transaktionId, dateiId, sha256, marke, arc
   const verbucht = rund2(verbuchtVon(alt));
   const neuDiff = gesperrt ? verbucht : Math.min(belegDifferenz(betrag, referenz), 0);
   const delta = rund2(neuDiff - verbucht);
-  const archiv = (alt.dateien && alt.dateien.length ? alt.dateien : [alt.dateiId]).filter(Boolean).map((d) => ({ dateiId: d, ...archivEintrag }));   // comme l'ersetzen AUS (belegStellvertretend.js)
+  // ⑤ l'OCR décrivait les pièces remplacées (ses tickets nomment des noms de fichier, pas des ids) : il part, entier,
+  //   avec la première d'entre elles — rien n'est effacé ; le Beleg courant n'en porte plus.
+  const ocrAlt = {};
+  if (alt.ocrBetrag != null) ocrAlt.ocrBetrag = alt.ocrBetrag;
+  if (alt.ocrStatus != null) ocrAlt.ocrStatus = alt.ocrStatus;
+  if (Array.isArray(alt.ocrTickets) && alt.ocrTickets.length) ocrAlt.ocrTickets = alt.ocrTickets;
+  if (Array.isArray(alt.ocrNichtGelesen) && alt.ocrNichtGelesen.length) ocrAlt.ocrNichtGelesen = alt.ocrNichtGelesen;
+  const archiv = (alt.dateien && alt.dateien.length ? alt.dateien : [alt.dateiId]).filter(Boolean)
+    .map((d, i) => ({ dateiId: d, ...archivEintrag, ...(i === 0 ? ocrAlt : {}) }));   // comme l'ersetzen AUS (belegStellvertretend.js), plus l'OCR d'avant
   const beleg = { ...alt, dateiId, dateien: [dateiId], dateienSha256: [sha256], stellvertretend: marke,
-    ersetzteDateien: [...(alt.ersetzteDateien || []), ...archiv], belegBetrag: rund2(betrag), verbuchtDifferenz: neuDiff };
+    ersetzteDateien: [...(alt.ersetzteDateien || []), ...archiv], belegBetrag: rund2(betrag), verbuchtDifferenz: neuDiff,
+    ocrBetrag: null, ocrStatus: null, ocrTickets: [], ocrNichtGelesen: [] };
   const S2 = { ...S, belege: belege.map((b) => (b === alt ? beleg : b)),
     bewegungen: delta !== 0 && maId
       ? [...((S && S.bewegungen) || []), { id: bewegungId, maId, betrag: delta, grund: "korrektur", refId: alt.id,
@@ -90,7 +105,90 @@ export function offenOhneBeleg(a) {
   if (!b || !a.transaktion || b.geloescht || b.direkt) return null;
   const basis = freigabeBasis(a, a.transaktion, b);
   if (b.status === "fehlt") return basis > 0 ? basis : null;
-  if (b.status !== "eingereicht") return null;
+  if (b.status !== "eingereicht" && !teilOffen(b)) return null;   // ④ geprüft par Teilannahme : le reste reste ouvert
   const rest = rund2(basis - (zahl(b.belegBetrag) || 0));
   return rest > 0 ? rest : null;
+}
+
+// ============================================================
+//  ④ TEILANNAHME (Q1) — pur, sauf l'appel RPC.
+// ============================================================
+export const TEILANNAHME_MIN_DATEIEN = 2;
+export const dateienVon = (b) => (b ? (b.dateien && b.dateien.length ? b.dateien : [b.dateiId]) : []).filter(Boolean);
+
+/** Le Beleg se prête-t-il à une Teilannahme ? (comme le refus, et au moins deux pièces) */
+export function teilannehmbar(b) { return ablehnbar(b) && dateienVon(b).length >= TEILANNAHME_MIN_DATEIEN; }
+
+/** La dernière entrée de refus, si c'est une Teilannahme. */
+export function letzteTeilannahme(b) {
+  const l = b && Array.isArray(b.ablehnungen) && b.ablehnungen.length ? b.ablehnungen[b.ablehnungen.length - 1] : null;
+  return l && l.teilannahme ? l : null;
+}
+
+/** Le reste d'une Teilannahme est-il encore ouvert (Beleg « geprueft » plus bas que sa base) ? Même règle que la
+ *  garde serveur kraftstoff_beleg_teil_nachreichen. */
+export function teilOffen(b) {
+  if (!b || b.status !== "geprueft" || !letzteTeilannahme(b)) return false;
+  return (zahl(b.belegBetrag) || 0) < belegBasis(b) - 0.005;
+}
+
+/** Les fautes du dialogue (vide = on peut confirmer). Pure. */
+export function teilannahmeFehler({ beleg = null, angenommen = [], betrag = null, grund = "", kommentar = "" } = {}) {
+  const fehler = ablehnungFehler({ grund, kommentar });
+  const alle = dateienVon(beleg);
+  const ang = [...new Set((angenommen || []).filter(Boolean))];
+  if (!ang.length || ang.length >= alle.length || ang.some((d) => !alle.includes(d)))
+    fehler.push({ feld: "angenommen", text: "Mindestens eine Datei annehmen — und nicht alle (sonst prüfen oder ablehnen)" });
+  const v = typeof betrag === "number" ? betrag : +String(betrag == null ? "" : betrag).trim().replace(",", ".");
+  const max = zahl(beleg && beleg.belegBetrag);
+  if (!(Number.isFinite(v) && v > 0) || max == null || v > max + 0.005)
+    fehler.push({ feld: "betrag", text: "Angenommener Betrag ist Pflicht (größer als 0, höchstens der Betrag des Belegs)" });
+  return fehler;
+}
+
+/** L'ÉTAT APRÈS LA TEILANNAHME. `prot` = la réponse de la porte serveur. Le Beleg garde son id, ses seules pièces
+ *  acceptées, le montant accepté, et passe « geprueft » ; l'écart suit la règle de la Prüfung (belegPruefen) ; le delta
+ *  avec ce qui est au compte part en UNE « korrektur ». Les pièces refusées, le montant d'avant et le motif partent dans
+ *  `ablehnungen[]` (entrée `teilannahme: true`, jamais effacée — garde trg_13). L'OCR reste sur le Beleg (ses tickets
+ *  nomment des fichiers, pas des pièces). L'Anfrage est close comme par la Prüfung. Pure. */
+export function teilannahmeAnwenden(S, { belegId, angenommen, betrag, grund, kommentar, prot, bearbeiter = null, gesperrt = false,
+  dateienSha256 = [], bewegungId, jetzt = new Date().toISOString() }) {
+  const b = ((S && S.belege) || []).find((x) => x && x.id === belegId);
+  if (!b) throw new Error("Tankbeleg nicht gefunden");
+  const tx = ((S && S.transaktionen) || []).find((t) => t && t.id === b.transaktionId) || null;
+  const a = tx ? ((S && S.anfragen) || []).find((x) => x && x.id === tx.anfrageId) || null : null;
+  const maId = (tx && tx.maId) || (a && a.maId) || (prot && prot.mitarbeiterId) || null;
+  const alle = dateienVon(b);
+  const ang = alle.filter((d) => (angenommen || []).includes(d));
+  const weg = alle.filter((d) => !ang.includes(d));
+  const final = rund2(+String(betrag).replace(",", "."));
+  const verbucht = rund2(verbuchtVon(b));
+  const neu = gesperrt ? verbucht : Math.min(rund2(final - belegBasis(b)), 0);
+  const delta = rund2(neu - verbucht);
+  const eintrag = { protokollId: prot.id, grund, kommentar: String(kommentar).trim(), am: prot.am || jetzt, von: bearbeiter || null,
+    rolle: prot.rolle || null, eingereichtAm: b.createdAt || null, teilannahme: true, angenommen: ang, dateiId: weg[0] || null, dateien: weg,
+    belegBetrag: b.belegBetrag == null ? null : b.belegBetrag, betragAngenommen: final, verbuchtDifferenz: verbucht, kontoKorrektur: delta };
+  const beleg = { ...b, dateiId: ang[0] || null, dateien: ang, dateienSha256: Array.isArray(dateienSha256) ? dateienSha256 : [],
+    belegBetrag: final, status: "geprueft", geprueftVon: bearbeiter || null, geprueftAm: jetzt, verbuchtDifferenz: neu,
+    ablehnungen: [...(Array.isArray(b.ablehnungen) ? b.ablehnungen : []), eintrag] };
+  const S2 = { ...S,
+    belege: (S.belege || []).map((x) => (x === b ? beleg : x)),
+    anfragen: (S.anfragen || []).map((x) => (a && x && x.id === a.id ? { ...x, status: "abgeschlossen" } : x)),
+    bewegungen: delta !== 0 && maId
+      ? [...(S.bewegungen || []), { id: bewegungId, maId, betrag: delta, grund: "korrektur", refId: b.id,
+          notiz: `Teilannahme (${grund}): Differenz neu berechnet`, createdAt: jetzt }]
+      : (S.bewegungen || []) };
+  return { S: S2, beleg, eintrag, anfrage: a, maId, korrektur: delta, rest: Math.max(rund2(belegBasis(b) - final), 0) };
+}
+
+/** Le texte de la cloche au Mitarbeiter (le motif, jamais le commentaire libre). */
+export function teilMeldungText(grund) { return `Dein Tankbeleg wurde teilweise angenommen — ein Teil abgelehnt: ${grund}. Den Rest bitte nachreichen.`; }
+
+/** La porte serveur. Rend { id, am, mitarbeiterId, rolle, grund, verbuchtDifferenz, teilannahme, schon }. */
+export async function teilannahmeProtokollieren({ belegId, angenommen, betrag, grund, kommentar }) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc("kraftstoff_beleg_teilannahme_protokollieren",
+    { p_beleg_id: belegId, p_angenommen: angenommen, p_betrag: +String(betrag).replace(",", "."), p_grund: grund, p_kommentar: String(kommentar || "").trim() });
+  if (error) throw new Error(error.message || "Teilannahme abgelehnt");
+  return data;
 }

@@ -18,7 +18,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { AblehnungHinweis } from "./BelegAblehnen.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen
-import OffenOhneBeleg from "./OffenOhneBeleg.jsx";   // M3 28.11 : le reste sans Tankbeleg (kraftstoff:beleg_teilannahme_1128, AUS : rien)
+import OffenOhneBeleg from "./OffenOhneBeleg.jsx"; import { belegTeilannahmeAn, teilOffen } from "../belegTeilannahme.js";   // M3 28.11 : le reste sans Tankbeleg (kraftstoff:beleg_teilannahme_1128, AUS : rien)
 import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../tagAbsage.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
 import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
@@ -565,8 +565,8 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   </div>))}
                 {/* n°249 : la porte du ticket retrouvé plus tard — ouverte tant
                      que le gestionnaire n'a pas tranché, fermée ensuite. */}
-                {a.beleg.status === "eingereicht" && !nurLesen &&
-                  <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}
+                {(a.beleg.status === "eingereicht" || (belegTeilannahmeAn() && teilOffen(a.beleg))) && !nurLesen &&
+                  <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}{/* M3 28.11 : + le reste ouvert d'une Teilannahme (AUS : comme avant) */}
               </div>
             )}
           </div>

@@ -3,15 +3,17 @@
 // Clé read_from["kraftstoff:beleg_teilannahme_1128"] ; AUS : rien (null) — l'écran d'aujourd'hui.
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { belegTeilannahmeAn, offenOhneBeleg } from "../belegTeilannahme.js";
+import { belegTeilannahmeAn, offenOhneBeleg, letzteTeilannahme, teilOffen } from "../belegTeilannahme.js";
 
 export default function OffenOhneBeleg({ anfrage: a, className = "hint" }) {
   if (!belegTeilannahmeAn()) return null;
   const rest = offenOhneBeleg(a);
   if (rest == null) return null;
-  const nachreichen = a.beleg.status === "eingereicht";
+  const nachreichen = a.beleg.status === "eingereicht" || teilOffen(a.beleg);
+  const teil = teilOffen(a.beleg) ? letzteTeilannahme(a.beleg) : null;
   return (
     <div className={className} role="note" data-anker="kraftstoff.offen-ohne-beleg" data-offen={rest}>
+      {teil && <div data-anker="kraftstoff.teilannahme" data-grund={teil.grund}>✕ {tt("Teilweise angenommen — ein Teil abgelehnt")}: <b>{tt(teil.grund)}</b>{teil.kommentar ? <> — „{teil.kommentar}“</> : null}</div>}
       🧾 {tt("Noch ohne Tankbeleg")}: <b>{euro(rest)}</b> — {tt(nachreichen ? "bitte weiteren Beleg nachreichen" : "bitte Beleg hochladen")}
     </div>);
 }
