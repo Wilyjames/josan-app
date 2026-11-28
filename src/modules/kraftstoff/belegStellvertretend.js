@@ -97,6 +97,7 @@ export function markeText(stv) {
   if (!stv || typeof stv !== "object") return null;
   const rolle = ROLLE_LABEL[stv.rolle] || stv.rolle || "Büro";
   const am = stv.am ? new Date(stv.am).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—";
+  if (stv.abgelehnt) return `Früherer Beleg im Auftrag hochgeladen (${rolle}, über ${EINGANG_LABEL[stv.eingang] || "—"}, am ${am}) — abgelehnt`;   // M3 28.11 : la marque d'un Beleg REFUSÉ (kraftstoff:beleg_ablehnen) — n'existe qu'après un refus
   return `Hochgeladen durch ${rolle} im Auftrag, über ${EINGANG_LABEL[stv.eingang] || "—"}, am ${am}`;
 }
 

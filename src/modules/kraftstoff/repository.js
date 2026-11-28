@@ -51,6 +51,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
 import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, ausnahmeZeugen, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen } from "./rueckzahlungAusnahme.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change)
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
 import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
@@ -757,7 +758,7 @@ const kv = {
       //  prime si elle existe, sinon la première station lue par l'OCR — le
       //  même rang que `ocrBetrag`, qui n'est qu'un Vorschlag.
       // ------------------------------------------------------------
-      tankstelle: clean(tankstelle) || erstStation(ocrTickets), ...(stellvertretend && typeof stellvertretend === "object" ? { stellvertretend } : {}),   // M3 27.11 : marque « im Auftrag » (protocole serveur 20261127140000)
+      tankstelle: clean(tankstelle) || erstStation(ocrTickets), ...ablehnungErbe(alt, stellvertretend), ...(stellvertretend && typeof stellvertretend === "object" ? { stellvertretend } : {}),   // M3 28.11 : sur la case d'un Beleg REFUSÉ, la trace des refus (et la marque d'avant) reste — jamais son montant ; hors refus {}   // M3 27.11 : marque « im Auftrag » (protocole serveur 20261127140000)
     };
     const bewegungen = diff < 0
       ? [...S.bewegungen, { id: uid(), maId, betrag: diff, grund: "tankbeleg_differenz",
@@ -2274,6 +2275,45 @@ const kv = {
     return { belegId, beleg: neuBeleg, anfrageId: a ? a.id : null, zuordnungAufgehoben };
   },
 
+  /** M3 · 28.11.2026 — « BELEG ABLEHNEN » (clé kraftstoff:beleg_ablehnen, AUS = la porte refuse).
+   *  Le Beleg déposé et pas encore geprüft est REFUSÉ : motif (liste fermée), commentaire ≥ 10
+   *  caractères. Jamais supprimé : il redevient « fehlt » et garde tout dans `ablehnungen[]`
+   *  (belegAblehnen.js `ablehnungAnwenden`). La différence déjà portée au compte est reprise par
+   *  une contre-écriture « korrektur » ; si elle a pu entrer dans une retenue sur salaire ou une
+   *  Aufrechnung, le refus est refusé (décision de la propriétaire, non codée). Droit : celui de
+   *  la Prüfung ET kraftstoff.bearbeiten (`darfAblehnen`) ; le serveur juge aussi (20261128180000) et écrit le protocole. */
+  async belegAblehnen({ belegId, grund, kommentar, bearbeiter, rolle = null, schreibRechte = null }) {
+    if (!belegAblehnenAn()) throw new Error("Beleg ablehnen ist nicht eingeschaltet");
+    if (!darfAblehnen(rolle, schreibRechte)) throw new Error("Keine Berechtigung — nur der Kraftstoff-Manager (oder die Leitung) lehnt Tankbelege ab");
+    const fehler = ablehnungFehler({ grund, kommentar });
+    if (fehler.length) throw new Error(fehler[0].text);
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const b = S.belege.find((x) => x.id === belegId);
+    if (!b) throw new Error("Tankbeleg nicht gefunden");
+    if (!ablehnbar(b)) throw new Error("Nur ein eingereichter, noch nicht geprüfter Tankbeleg kann abgelehnt werden (Status " + (b.status || "fehlt") + ")");
+    const tx = S.transaktionen.find((t) => t.id === b.transaktionId) || null;
+    const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
+    const maId = (tx && tx.maId) || (a && a.maId) || null;
+    const sperre = lohnSperre(S, b, maId);
+    if (sperre) throw new Error(sperre.text);
+    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx && tx.createdAt));   // le compte peut bouger : même verrou que la Prüfung
+    const prot = await ablehnungProtokollieren({ belegId, grund, kommentar });
+    const jetzt = new Date().toISOString();
+    const r = ablehnungAnwenden(S, { belegId, grund, kommentar, prot, bearbeiter, jetzt, bewegungId: uid() });
+    await sSet(FUELREQ_KEY, r.S);
+    if (glockeErledigtRaeumtAn()) { try { await notificationsRepository.zurueckziehenAlle(["tankbeleg-eingereicht:" + belegId, "tankbeleg-ergaenzt:" + belegId]); } catch (e) { console.warn("[kraftstoff] Prüf-Glocken zurückziehen", e); } }
+    const an = r.maId || prot.mitarbeiterId;
+    if (an)   // UNE cloche (id du refus : un rejeu ne l'empile pas), le motif seulement — le commentaire se lit sur l'écran du MA
+      await melde({ id: "tankbeleg-abgelehnt:" + prot.id, an: "ma:" + an, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
+        titel: "Tankbeleg abgelehnt", text: ablehnungMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
+    await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_abgelehnt", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null,
+      ref: belegId, vorher: "eingereicht", nachher: "fehlt", grund: grund + " — " + String(kommentar).trim(),
+      dateien: r.eintrag.dateien.length ? r.eintrag.dateien : undefined,
+      details: { protokoll: prot.id, mitarbeiter: (a && (a.name || a.maId)) || an || null, transaktion: b.transaktionId,
+        betrag: b.belegBetrag == null ? null : euro(b.belegBetrag), kontoKorrektur: r.korrektur ? euro(r.korrektur) : null } });
+    return { belegId, beleg: r.beleg, protokoll: prot, korrektur: r.korrektur, anfrageId: a ? a.id : null };
+  },
+
   /** REPRENDRE UNE ÉCRITURE DE DETTE POSÉE PAR ERREUR (`vorschussFehlend`,
    *  Bloc 17 : « si elle n'est pas remboursée → argent manquant »). La somme
    *  devenait une dette au compte carburant, qui remonte ensuite en coupure
@@ -3053,6 +3093,7 @@ const _kraftstoffRepositoryRoh = {
   // 04.09.2026 (ronde 7) — les QUATRE portes de retour suivantes. Même
   // régime : sidecar KV, file sérialisée, miroir RPC à venir au P3.
   async pruefungWiederOeffnen(args) { return kv.pruefungWiederOeffnen(args); },
+  /** M3 28.11 : « Beleg ablehnen » (clé kraftstoff:beleg_ablehnen, AUS) — sidecar KV + protocole serveur, file sérialisée. */ async belegAblehnen(args) { return kv.belegAblehnen(args); },
   async bewegungStornieren(args) { return kv.bewegungStornieren(args); },
   async belegverlustZuruecknehmen(args) { return kv.belegverlustZuruecknehmen(args); },
   async rueckzahlungWiederOeffnen(args) { return kv.rueckzahlungWiederOeffnen(args); },

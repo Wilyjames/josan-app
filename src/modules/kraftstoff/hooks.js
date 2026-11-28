@@ -234,6 +234,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       //  · rueckzahlungErledigen en donne quittance.
       // Trois decisions d argent : trois portes qui doivent pouvoir refuser.
       belegPruefen: entscheidung((a) => kraftstoffRepository.belegPruefen(a)),
+      belegAblehnen: entscheidung((a) => kraftstoffRepository.belegAblehnen(a)),   // M3 28.11 : « Beleg ablehnen » (clé kraftstoff:beleg_ablehnen, AUS) — le droit de la Prüfung voyage jusqu'à la porte
       // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
       // posée à la main, de la perte reconnue et de la quittance. Elles
       // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :
