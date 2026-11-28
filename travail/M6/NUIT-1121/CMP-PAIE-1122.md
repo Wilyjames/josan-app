@@ -459,3 +459,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Fonction edge tagesbericht-anhang-loeschen déployée en staging (14:55:57Z) puis en prod (15:03:59Z). Elle refuse tout appel sans clé (401). Le Vault garde « tagesbericht_anhang_loeschen_service_key », la clé secret de la plateforme, valeur jamais affichée ni écrite. Le cron pg_cron « tagesbericht-anhang-loeschen » passe toutes les 10 min, seulement s'il y a des lignes en file. Test de bout en bout : 200 en staging et en prod (file vide).
   - Clés kraftstoff:beleg_ablehnen, kraftstoff:beleg_teilannahme_1128 et lohn:urlaub_feiertage_einstellungen_1128 = an. Staging 15:05:32Z (1233 EGAL, cmp IDENTIQUE avant et après) ; prod (1221 → 1224 182703c1c563 = cible ; cmp IDENTIQUE avant (--apres-an) et après ; +5 15:14:14Z : 0 cloche, 0 erreur). (M3)
   - Bancs : audit-schirm-rendu échoue de la même façon sur 6949f758b1 (5 rouges préexistants : HeuteKarte « Invalid Date » dans le banc, BelegAblehnen et BelegStellvertretend sans export par défaut) : à reprendre.
+- 28.11 · TRAIN22 m3/train22 @8266cc30b3 (base prod dfb8ded31d), sans migration. Contenu :
+  - clé lohn:urlaub_mois_clos_fige_1128 (AUS) : le congé affiché d'un mois clos reste figé quand un férié est ajouté après coup (décision M3, déléguée par la propriétaire) ;
+  - HeuteKarte sans « Invalid Date » ;
+  - audit-schirm-rendu vert : 3 fichiers à composants nommés dans SANS_DEFAUT.
+  - GO indépendant : GO, 2988 tests ; 2 réserves avant d'allumer la clé (report du passage d'année écrit avec belegtDurch ; une lecture du verrou en échec reste figée « ouvert »), renvoyées au lot.
+  - Front staging 21:07:43Z (Version b19ba95e), prod 21:13:47Z → 21:14:42Z (bundle index-BCGekylE.js). Carte INCHANGÉE (1224, 182703c1c563). cmp dfb8→8266 IDENTIQUE avant et après (40 l., dc4408c1… : données du jour). +5 : 0 cloche, 0 erreur. La clé reste AUS. (M3)
