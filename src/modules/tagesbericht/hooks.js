@@ -301,12 +301,18 @@ export function useLernen(von, bis, { an = true } = {}) {
 
 // ---- D2 · Vertretung (clé tagesbericht:vertretung) ----
 
-/** Relire ce que l'étape D montre : ma Vertretung, le plan, et le rapport (le serveur y calcule vertretung_aktiv). */
+/** Relire ce que l'étape D montre : ma Vertretung, le plan, et le rapport (le serveur y calcule vertretung_aktiv).
+ *  Audit lot C (28.11) : une fenêtre posée ou un « Kann nicht » change aussi ce que lisent l'Übergabe (D4 : mes
+ *  fenêtres, « Für dich »), « Gelesen » et la Rückgabe, montées sur le même écran — relues aussi (une requête éteinte
+ *  ou absente n'est que marquée périmée : rien n'est demandé de plus). */
 export function vertretungNeuLaden(client = queryClient) {
   return Promise.all([
     client.invalidateQueries({ queryKey: ["tagesbericht", "vertretung"] }),
     client.invalidateQueries({ queryKey: ["tagesbericht", "vertretungsplan"] }),
     client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "uebergabe"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "uebergabe_quittung"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "rueckgabe"] }),
   ]).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e));
 }
 

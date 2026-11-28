@@ -98,6 +98,15 @@ function fehlerVon(e) {
 }
 const nochmal = (n, e) => !!(e && e.ohneNetz) && n < 2;
 
+/** Relire après une écriture de note : la note, et « Gelesen » (clé de uebergabeQuittung.js, en littéral : pas d'import
+ *  circulaire) — une note changée a une version neuve, son « gelesen am » d'avant ne vaut plus (audit lot C, 28.11). */
+export function uebergabeNeuLaden(client = queryClient) {
+  return Promise.all([
+    client.invalidateQueries({ queryKey: uebergabeSchluessel() }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "uebergabe_quittung"] }),
+  ]).then(() => {}, () => {});
+}
+
 /** { daten, laedt, fehler, schreiben(notiz, version) → Notiz | { fehler, code }, laeuft }. Après un accepté ET après
  *  une version dépassée (PT409), la lecture est relue ; un 22023 / 42501 ne relit rien. */
 export function useUebergabe({ an = true } = {}) {
@@ -107,7 +116,7 @@ export function useUebergabe({ an = true } = {}) {
     enabled: !!an,
     retry: nochmal,
   }, queryClient);
-  const neu = () => queryClient.invalidateQueries({ queryKey: uebergabeSchluessel() }).then(() => {}, () => {});
+  const neu = () => uebergabeNeuLaden();
   const m = useMutation({
     mutationFn: async (a) => { const r = await uebergabeRepository.schreiben(a); if (istFehler(r)) throw alsFehler(r); return r; },
     onSuccess: neu,
