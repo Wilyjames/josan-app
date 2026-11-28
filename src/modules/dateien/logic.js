@@ -23,7 +23,7 @@ import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
-import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";
+import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js"; import { readFromKarte } from "../../data/backendFlag.js";   // 28.11 · ln:papier_haken_ln_1128
 import { dayDate } from "../../lib/dates.js";
 import { sichtBeobachten } from "../../lib/sichtBeobachten.js";   // REV 14
 import { lnRecMitInhalt, lnRecAkzeptiert } from "../ln/logic.js";
@@ -519,8 +519,26 @@ export async function dateiLaden(laden, fileId, online = true) {
 //  LN se lit de toute façon depuis state:ln (`postfachLn`). Aucun droit ne
 //  change : qui ne pouvait pas écrire le plan ne l'écrit toujours pas.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  28.11.2026 · AUDIT APP LOT LN — LA CROIX LN DU PAPIER, POSÉE PAR QUI JUGE LE LN.
+//  Le dépôt papier du LN-Management au Postfach (« erhalten » = accepté) ne posait pas la
+//  croix LN du plan : le profil lnb n'a pas `plan`. Or l'écran 07 la pose pour ce même profil
+//  (useLnManagement.akzeptieren / lnSelbstHochladen, colonne ln_nr permise au serveur), et le
+//  serveur R9 (read_from["db:pflichten"] = "ein") refuse ensuite toute RE d'un jour sans croix :
+//  « Rechnung zuordnen » de la box retombe en « der Plan wurde nicht gespeichert ».
+//  Mesuré en prod (lecture seule, 28.11) : 4 LN « whatsapp » du Postfach, sans croix.
+//  Clé NEUVE, ÉTEINTE : `ln:papier_haken_ln_1128`. AUS (absente, autre valeur, carte
+//  illisible) = la garde d'hier, octet pour octet. AN = la croix LN passe aussi pour qui écrit
+//  le domaine `ln` (jamais pour le Teamleiter : ni `plan` ni `ln`). Fiche :
+//  docs/schalter/ln-papier-haken-ln-1128.md. Banc : src/__tests__/app-audit-ln/.
+// ------------------------------------------------------------
+export const LN_PAPIER_HAKEN_SCHALTER = "ln:papier_haken_ln_1128";
+function lnMarkeDurchLnRecht() {
+  try { if (readFromKarte()[LN_PAPIER_HAKEN_SCHALTER] !== "an") return false; } catch { return false; }
+  return !schreibWacheFehler("ln", "lnMarke");
+}
 export function lnPlanMarkeSetzen(updateWeek, z) {
-  if (typeof updateWeek !== "function" || !z || schreibWacheFehler("plan", "lnMarke")) return false;
+  if (typeof updateWeek !== "function" || !z || (schreibWacheFehler("plan", "lnMarke") && !lnMarkeDurchLnRecht())) return false;
   updateWeek(z.wi, (ww) => {
     const b = ww && ww.blocks && ww.blocks[z.bi]; if (!b) return;
     (z.tage || []).forEach((d) => { if (b.days && b.days[d]) b.days[d].ln = "X"; });
