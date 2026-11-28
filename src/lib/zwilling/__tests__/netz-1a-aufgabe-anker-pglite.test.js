@@ -1,5 +1,5 @@
 // ============================================================
-//  NETZ 1a (28.11.2026) — 20261128200000_netz_ablauf_aufgabe_anker : L'ANCRE D'UNE ÉTAPE, SON AUFGABE.
+//  NETZ 1a (28.11.2026) — 20261128900100_netz_ablauf_aufgabe_anker : L'ANCRE D'UNE ÉTAPE, SON AUFGABE.
 //  Monde de la matrice RLS (droits de PRODUCTION, toutes les migrations). AVANT (corps de 20261128140000, rejoué par
 //  l'inverse) puis APRÈS (la migration rejouée) :
 //   ① avant : une étape avec `aufgabe_id` est refusée (22023 « kennt kein Feld ») ;
@@ -15,8 +15,8 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 
-const MIG = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261128200000_netz_ablauf_aufgabe_anker.sql"), "utf8");
-const INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261128200000_netz_ablauf_aufgabe_anker_inverse.sql"), "utf8");
+const MIG = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261128900100_netz_ablauf_aufgabe_anker.sql"), "utf8");
+const INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261128900100_netz_ablauf_aufgabe_anker_inverse.sql"), "utf8");
 const FIX = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/e1-ablaufvorlagen-staging.json"), "utf8"));
 const A_TANK = "11111111-1111-4111-8111-111111111111";
 const A_ALT = "22222222-2222-4222-8222-222222222222";
@@ -51,7 +51,7 @@ beforeAll(async () => {
 }, 900_000);
 afterAll(async () => { await db?.close(); });
 
-describe("NETZ 1a · 20261128200000 — l'ancre d'une étape", () => {
+describe("NETZ 1a · 20261128900100 — l'ancre d'une étape", () => {
   it("① AVANT (corps de 20261128140000) : une étape avec aufgabe_id est refusée", async () => {
     await db.exec(INV);
     const m = await modell("ust_bwa");

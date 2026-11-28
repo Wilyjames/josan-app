@@ -1,32 +1,10 @@
 -- =============================================================================
--- 20261128200000 · NETZ 1a — L'ANCRE D'UNE ÉTAPE D'ABLAUF : SON AUFGABE (concept Josan-Netz ; m9/zwilling-ablauf).
--- BROUILLON M9 — À POSER PAR M3 SEULEMENT, après son GO écrit sur le bus (règle de la propriétaire du 28.11 :
--- M9 écrit en base SOUS LE CONTRÔLE de M3 ; staging d'abord, prod sur un GO séparé).
---
--- POURQUOI : une étape ne porte qu'un titre libre ; seules 81 étapes sur 227 (prod, 28.11) retrouvent leur Aufgabe
--- à coup sûr. Avec l'ancre, un signal renseigne l'étape qui porte SON Aufgabe, et quand une Aufgabe change (fonction,
--- archive, fin programmée) le câblage se recalcule seul (src/lib/zwilling/verdrahtung.js).
---
--- CE QUE CE FICHIER CHANGE : tagesbericht_ablauf_schreiben accepte, par étape, le champ FACULTATIF `aufgabe_id`
--- (uuid d'une ligne de tagesbericht_themen de la MÊME fonction, non archivée — archivée admis pour archiver le
--- modèle, comme la règle E1 de la fonction). Absent ou null : l'étape est écrite EXACTEMENT comme avant (les 48
--- modèles posés et leurs rejeux identiques ne changent pas). Le corps est celui de 20261128140000 (E1), à
--- l'identique sauf ces lignes. La forme reste FERMÉE (P5) : ni lien, ni retour, ni Ablauf dans l'Ablauf.
--- RIEN D'AUTRE : même signature, même réponse, mêmes refus, SECURITY DEFINER, search_path '', mêmes droits
--- (EXECUTE à authenticated et service_role ; jamais anon). Aucune table, aucune donnée, aucun DELETE, aucun droit neuf.
--- Rejouable (create or replace). Sans la table des modèles ou des Aufgaben : rien n'est posé.
--- PAIE : aucun lien (aucune table ni fonction de Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel).
--- Inverse : supabase/rollback/20261128200000_netz_ablauf_aufgabe_anker_inverse.sql (le corps de 20261128140000).
--- Banc : src/lib/zwilling/__tests__/netz-1a-aufgabe-anker-pglite.test.js
+-- INVERSE de 20261128900100_netz_ablauf_aufgabe_anker.sql — jamais joué d'office.
+-- Remet À L'OCTET le corps de 20261128140000 pour tagesbericht_ablauf_schreiben (mêmes droits). Aucune donnée
+-- touchée : une étape déjà écrite avec `aufgabe_id` le garde dans le jsonb ; l'ancien corps refusera seulement de
+-- RÉÉCRIRE ce modèle tant que le champ y est (22023 « kennt kein Feld »), ce qui est le comportement d'avant.
 -- =============================================================================
-do $n1$
-begin
-  if to_regclass('public.tagesbericht_ablaeufe') is null or to_regclass('public.tagesbericht_themen') is null
-     or to_regprocedure('public.tagesbericht_ablauf_schreiben(jsonb)') is null then
-    raise notice '20261128200000 : Ablauf ou Aufgaben absents ici — rien n''est posé';
-    return;
-  end if;
-  execute $n1fn$create or replace function public.tagesbericht_ablauf_schreiben(p_ablauf jsonb)
+create or replace function public.tagesbericht_ablauf_schreiben(p_ablauf jsonb)
 returns jsonb
 language plpgsql
 volatile
@@ -44,7 +22,6 @@ declare
   v_i int := 0;
   v_titel text;
   v_frist int;
-  v_aufgabe uuid;
   v_alt public.tagesbericht_ablaeufe;
   k text;
 begin
@@ -88,7 +65,7 @@ begin
     end if;
     -- forme FERMÉE : ni retour, ni suivant, ni lien, ni ablauf (liste sans retour, sans récursion, P5)
     for k in select jsonb_object_keys(v_s) loop
-      if k not in ('nr', 'funktion_id', 'titel', 'frist_werktage', 'aufgabe_id') then
+      if k not in ('nr', 'funktion_id', 'titel', 'frist_werktage') then
         raise exception 'Ablauf ungültig: Schritt % kennt kein Feld „%“ (kein Rücksprung, kein Ablauf im Ablauf, kein Link)', v_i, k
           using errcode = '22023';
       end if;
@@ -112,27 +89,8 @@ begin
       raise exception 'Ablauf ungültig: Schritt % — Frist in Werktagen (0–30)', v_i using errcode = '22023';
     end if;
     v_frist := (v_s ->> 'frist_werktage')::numeric::int;
-    -- NETZ 1a (28.11) : l'ANCRE de l'étape — l'Aufgabe (tagesbericht_themen) qu'elle exécute. Facultative ; absente,
-    -- l'étape garde exactement sa forme d'avant (un modèle posé ne change pas d'un octet). Présente : une Aufgabe
-    -- EXISTANTE de la MÊME fonction, non archivée (pour archiver le modèle, archivée suffit, comme la fonction).
-    v_aufgabe := null;
-    if v_s ? 'aufgabe_id' and jsonb_typeof(v_s -> 'aufgabe_id') <> 'null' then
-      if jsonb_typeof(v_s -> 'aufgabe_id') <> 'string'
-         or (v_s ->> 'aufgabe_id') !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
-        raise exception 'Ablauf ungültig: Schritt % — Aufgabe (Kennung)', v_i using errcode = '22023';
-      end if;
-      v_aufgabe := (v_s ->> 'aufgabe_id')::uuid;
-      if not exists (select 1 from public.tagesbericht_themen t
-                      where t.id = v_aufgabe and t.funktion_id = (v_s ->> 'funktion_id')
-                        and (t.archiviert_am is null or v_archiv)) then
-        raise exception 'Ablauf ungültig: Schritt % — Aufgabe unbekannt, archiviert oder einer anderen Funktion', v_i
-          using errcode = '22023';
-      end if;
-    end if;
     v_schritte := v_schritte || jsonb_build_array(jsonb_build_object('nr', v_i, 'funktion_id', v_s ->> 'funktion_id',
-                                                                      'titel', v_titel, 'frist_werktage', v_frist)
-                                                  || case when v_aufgabe is null then '{}'::jsonb
-                                                          else jsonb_build_object('aufgabe_id', v_aufgabe::text) end);
+                                                                      'titel', v_titel, 'frist_werktage', v_frist));
   end loop;
 
   select * into v_alt from public.tagesbericht_ablaeufe a where a.id = v_id for update;
@@ -162,8 +120,6 @@ begin
    where a.id = v_id;
   return public.tagesbericht_ablauf_json(v_id);
 end;
-$$;$n1fn$;
-  execute $n1g$revoke execute on function public.tagesbericht_ablauf_schreiben(jsonb) from public, anon$n1g$;
-  execute $n1g$grant execute on function public.tagesbericht_ablauf_schreiben(jsonb) to authenticated, service_role$n1g$;
-end
-$n1$;
+$$;
+revoke execute on function public.tagesbericht_ablauf_schreiben(jsonb) from public, anon;
+grant execute on function public.tagesbericht_ablauf_schreiben(jsonb) to authenticated, service_role;

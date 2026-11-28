@@ -377,7 +377,7 @@ export function reaktion(verdrahtung, fakt, { einstellungen = {}, laufend = null
 }
 
 // ------------------------------------------------------------
-//  Les décisions de la propriétaire (table tagesbericht_draht_entscheidungen, migration 20261128210000)
+//  Les décisions de la propriétaire (table tagesbericht_draht_entscheidungen, migration 20261128900200)
 // ------------------------------------------------------------
 /**
  * Fusionne les liens PROPOSÉS (le code, seule source) et les DÉCISIONS (la base : { draht_id, entscheidung, stufe }).
