@@ -110,7 +110,7 @@ export function ablehnungAnwenden(S, { belegId, grund, kommentar, prot, bearbeit
     anfragen: (S.anfragen || []).map((x) => (a && x && x.id === a.id && x.status === "beleg_erhalten" ? { ...x, status: "angenommen", updatedAt: jetzt } : x)),
     bewegungen: delta > 0 && maId
       ? [...(S.bewegungen || []), { id: bewegungId, maId, betrag: delta, grund: "korrektur", refId: b.id,
-          notiz: `Tankbeleg abgelehnt (${grund}): Differenz ${verbucht.toFixed(2).replace(".", ",")} € zurückgebucht`, createdAt: jetzt }]
+          notiz: `Tankbeleg abgelehnt (${grund}): Differenz zurückgebucht`, createdAt: jetzt }]   // R1 28.11 : aucun montant dans la note — `betrag` est masqué à l'Einsatzleitung (einsatzleitung_ohne), `notiz` ne l'est pas
       : (S.bewegungen || []) };
   return { S: S2, beleg: neu, eintrag, anfrage: a, maId, korrektur: delta };
 }
