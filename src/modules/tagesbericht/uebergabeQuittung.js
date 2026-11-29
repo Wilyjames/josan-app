@@ -16,7 +16,7 @@ import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { demoAktiv, fehlerAus, istFehler } from "./repository.js";
-import { uebergabeText, KONFLIKT_CODES, UEBERGABE_MAX } from "./uebergabe.js";
+import { uebergabeText, KONFLIKT_CODES, UEBERGABE_MAX } from "./uebergabe.js"; import { heuteIso } from "../../lib/dates.js";
 
 export const QUITTUNG_NICHT_GELESEN = "„Gelesen“ konnte nicht geladen werden.";
 export const QUITTUNG_NICHT_GESPEICHERT = "Nicht gespeichert — bitte erneut versuchen.";
@@ -162,7 +162,7 @@ let demo = null;
 export function _demoQuittungZuruecksetzen() { demo = null; }
 function demoLaden() {
   if (!demo) demo = { quittiert: null, rueckgabe: null, n: 0 };
-  const heute = () => new Date().toISOString().slice(0, 10);
+  const heute = heuteIso;   // M3 c3ox (29.11) : le JOUR DE BERLIN (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
   const rjson = (r) => (r ? { id: r.id, funktion_id: r.funktion_id, text: r.text, version: r.version, archiviert: !!r.archiviert, geaendert_am: r.geaendert_am } : null);
   return {
     quittungen() {

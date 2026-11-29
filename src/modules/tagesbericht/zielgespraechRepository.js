@@ -15,7 +15,7 @@ import { demoAktiv, fehlerAus as fehlerAusBasis, demoStoerungAntwort, KONFLIKT_C
 import { demoStoerung } from "./demo.js";
 import { FRIST_TAGE, PROTOKOLL_SCHLUESSEL, plusTage, protokollFehler, protokollLeer } from "./zielgespraech.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { tagesberichtZielgespraechAn } from "./schalter.js";
+import { tagesberichtZielgespraechAn } from "./schalter.js"; import { heuteIso } from "../../lib/dates.js";
 
 const NICHT = "Zielgespräche konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";
@@ -46,7 +46,7 @@ async function aufruf(generisch, rufen) {
 // ---- démo en mémoire (inventée) ------------------------------------------------------------------------------
 const DEMO_ICH = "demo-person";
 let demoWelt = null;
-const heuteDemo = () => new Date().toISOString().slice(0, 10);
+const heuteDemo = heuteIso;   // M3 c3ox (29.11) : le JOUR DE BERLIN (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
 function welt() {
   if (!demoWelt) demoWelt = { gespraeche: [] };
   return demoWelt;

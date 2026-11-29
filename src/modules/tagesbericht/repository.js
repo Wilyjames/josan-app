@@ -109,7 +109,7 @@ import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
 import { demoAuftrag } from "./auftragDemo.js";
-import { HINWEIS_TEXT_FASSUNG } from "./konstanten.js";
+import { HINWEIS_TEXT_FASSUNG } from "./konstanten.js"; import { heuteIso } from "../../lib/dates.js";
 
 export const KONFLIKT_CODE = "40001";
 export const OHNE_NETZ_TEXT = "Keine Verbindung — bitte später erneut versuchen.";
@@ -435,7 +435,7 @@ export const lernenRepository = Object.freeze({
         const themen = (stamm.themen || []).filter((x) => x.funktion_id === args.p_funktion_id && !x.archiviert);
         const position = Math.min(999, themen.reduce((m, x) => Math.max(m, Number(x.position) || 0), 0) + 1);
         const thema_id = globalThis.crypto.randomUUID();
-        const ab = args.p_gueltig_ab || new Date().toISOString().slice(0, 10);
+        const ab = args.p_gueltig_ab || heuteIso();   // M3 c3ox (29.11) : le JOUR DE BERLIN (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
         const w = demoTagesbericht().stammSchreiben([{ art: "thema", id: thema_id, funktion_id: args.p_funktion_id, titel: t, position, gueltig_ab: ab }]);
         if (istFehler(w)) return w;
         demoEntscheide.push({ funktion_id: args.p_funktion_id, schluessel: args.p_schluessel, art: "angenommen", grund: null, thema_id, am: new Date().toISOString(), rolle: "leitung" });
