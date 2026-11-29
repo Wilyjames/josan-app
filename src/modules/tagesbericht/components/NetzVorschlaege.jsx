@@ -10,16 +10,16 @@
 //  Péremption, temps 1 (M3 tnpa, 29.11) : AUCUN verworfen automatique. Les propositions ouvertes depuis 14 jours ou plus
 //  vont dans un groupe REPLIÉ « Älter als 14 Tage (n) » (un bouton tb-knopf, aria-expanded), sous la liste, triées par
 //  date (la plus ancienne d'abord) ; ouvert, chaque proposition s'y décide comme les autres. `jetzt` (ms) : l'horloge
-//  (bancs) ; sans lui, Date.now() au montage. `startAltOffen` (bancs) : le groupe s'ouvre déplié.
+//  (bancs, prioritaire) ; sans lui, l'horloge VIVANTE (M9 : relue à chaque lecture + une minuterie au minuit de Berlin où une proposition vieillit). « seit » : jour de Berlin. `startAltOffen` (bancs) : déplié.
 // ============================================================
 import { useCallback, useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
-  nachAlter } from "../netzVorschlaege.js";
+  nachAlter, erstelltTag, naechsterAltWechsel } from "../netzVorschlaege.js";
 
 const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
-const datumDe = (iso) => { const s = String(iso || ""); return /^\d{4}-\d{2}-\d{2}/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
+const datumDe = (iso) => { const s = /^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? erstelltTag(iso) : ""; return s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };   // le jour de BERLIN (00:30 à Berlin = 23:30Z la veille)
 const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.fehler ? String(r.fehler) : "");
 
 /** @param {{ darfEntscheiden?: boolean, modelle?: object[], funktionen?: object[], ich?: object, repo?: object,
@@ -30,7 +30,7 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
 export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
   start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false } = {}) {
   const altId = useId();
-  const [uhr] = useState(() => (jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : Date.now()));
+  const [uhr, setUhr] = useState(() => Date.now());   // l'horloge vivante (voir plus bas) ; `jetzt` (bancs) prime
   const [altOffen, setAltOffen] = useState(() => startAltOffen === true);
   const [liste, setListe] = useState(() => (Array.isArray(start) ? start : null));
   // Netz-Stand (20261129900700) : Leitung seule ; une lecture refusée ou en erreur ne montre RIEN (le bloc est un plus)
@@ -48,7 +48,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
       setLesefehler(true); return false;
     }
     setStill(false); setLesefehler(false);
-    setListe(Array.isArray(r) ? r : []);
+    setListe(Array.isArray(r) ? r : []); setUhr(Date.now());   // une lecture relit l'horloge
     return true;
   }, [repo]);
   useEffect(() => {
@@ -57,6 +57,17 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
   }, [laden, start]);
+  // Horloge vivante (M9, modèle DialogFaden) : écran ouvert, une SEULE minuterie, posée au prochain minuit de Berlin où
+  // une proposition « frisch » passe dans « Älter als 14 Tage » ; elle repeint et la suivante se pose. Plafond d'un jour
+  // (setTimeout ne tient pas au-delà de 24,8 jours ; `uhr` relance la pose). `jetzt` (bancs) prime : aucune minuterie.
+  const fest = jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : null;
+  const jetztWert = fest === null ? uhr : fest;   // rendu pur (react-hooks/purity) : l'heure n'entre que par setUhr
+  const wechsel = fest === null ? naechsterAltWechsel(liste, jetztWert) : null;
+  useEffect(() => {
+    if (wechsel == null) return undefined;
+    const t = setTimeout(() => setUhr(Date.now()), Math.min(Math.max(0, wechsel - Date.now()) + 1000, 86_400_000));
+    return () => clearTimeout(t);
+  }, [wechsel, uhr]);
   const standLaden = useCallback(async () => {
     if (!darfEntscheiden || !repo || typeof repo.stand !== "function") return;
     const r = await Promise.resolve().then(() => repo.stand()).catch(() => null);
@@ -111,7 +122,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
 
   if (still) return null;
   if (!darfEntscheiden && (!Array.isArray(liste) || !liste.length) && !lesefehler) return null;
-  const { frisch, alt } = nachAlter(liste, uhr);   // NETZ_ALT_TAGE = 14 (le texte du bouton le dit)
+  const { frisch, alt } = nachAlter(liste, jetztWert);   // NETZ_ALT_TAGE = 14 (le texte du bouton le dit)
 
   return (
     <section className="tb-ablauf" aria-label={tt("Vorschläge des Netzes")} data-anker="tagesbericht.netz">
