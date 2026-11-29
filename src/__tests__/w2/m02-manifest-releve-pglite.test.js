@@ -1,0 +1,102 @@
+// ============================================================
+//  M02 · scripts/betrieb/m02-manifest-releve.sql (M3, bus t34p, 29.11) — les 225 écarts anciens du banc M02, en NOMBRES.
+//   ① base rebâtie du dépôt, les 20 versions au registre : chaque version « posée telle quelle » (gleich = objekte),
+//      225 objets en tout, aucun détail ; la colonne paie marque exactement les migrations de paie ;
+//   ② une version absente du registre se lit registriert = false ;
+//   ③ un objet réellement changé (une policy) se lit verschieden = 1, et son détail nomme sa section et l'objet ;
+//      un objet supprimé se lit fehlt = 1 ;
+//   ④ READ ONLY ; la requête de catalogue est EXACTEMENT celle de scripts/db-manifest.mjs ; aucun corps ne sort.
+//  Base : la procédure de scripts/db-manifest.mjs (décor Supabase + toutes les migrations). DONNÉES INVENTÉES : aucune.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { MANIFEST_SQL } from "../../../scripts/db-manifest.mjs";
+import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "../../../scripts/lib/migrations-bootstrap.mjs";
+
+const RACINE = process.cwd();
+const SQL = fs.readFileSync(path.join(RACINE, "scripts/betrieb/m02-manifest-releve.sql"), "utf8");
+const MIG = path.join(RACINE, "supabase/migrations");
+const VERSIONEN = [...new Set([...SQL.matchAll(/^ {4}\('[^']+', '(\d{14})', '[0-9a-f]{32}', (?:true|false)\)/gm)].map((m) => m[1]))].sort();
+const PAIE = ["20261128210000", "20261128250000", "20261128260000", "20261128400200", "20261128412000", "20261128420000"];
+
+let db;
+const spiel = async () => (await db.exec(SQL)).filter((r) => Array.isArray(r.fields) && r.fields.length);
+const nach = (rows) => Object.fromEntries(rows.map((r) => [r.version, r]));
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(SUPABASE_DEKOR);
+  await db.exec(SUPABASE_STANDARDRECHTE);
+  for (const f of await migrationsReihenfolge(MIG)) await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8")));
+  for (const v of VERSIONEN) await db.query("insert into supabase_migrations.schema_migrations (version) values ($1)", [v]);
+}, 900_000);
+afterAll(async () => { await db?.close(); });
+
+describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-releve.sql)", () => {
+  it("① dépôt rebâti, tout au registre : chaque version est posée telle quelle ; paie marquée", async () => {
+    expect(VERSIONEN.length).toBe(20);
+    const [summe, detail] = await spiel();
+    expect(summe.fields.map((f) => f.name)).toEqual(["version", "registriert", "objekte", "gleich", "fehlt", "verschieden", "paie"]);
+    expect(summe.rows.map((r) => r.version)).toEqual(VERSIONEN);
+    for (const r of summe.rows) expect(r, r.version).toMatchObject({ registriert: true, gleich: r.objekte, fehlt: 0, verschieden: 0 });
+    expect(summe.rows.reduce((s, r) => s + r.objekte, 0)).toBe(225);
+    expect(summe.rows.filter((r) => r.paie).map((r) => r.version)).toEqual(PAIE);
+    expect(detail.rows).toEqual([]);
+  });
+
+  it("② une version absente du registre : registriert = false", async () => {
+    await db.query("delete from supabase_migrations.schema_migrations where version = '20261127120000'");
+    try {
+      const z = nach((await spiel())[0].rows);
+      expect(z["20261127120000"]).toMatchObject({ registriert: false, objekte: 48, gleich: 48 });
+      expect(z["20261127140000"].registriert).toBe(true);
+    } finally { await db.query("insert into supabase_migrations.schema_migrations (version) values ('20261127120000')"); }
+  });
+
+  it("③ un objet changé : verschieden = 1 et son détail ; un objet supprimé : fehlt = 1", async () => {
+    await db.exec("begin");
+    try {
+      await db.exec("alter policy kbs_select on public.kraftstoff_beleg_stellvertretend using (false)");
+      await db.exec("drop index public.kba_am_idx");
+      const [summe, detail] = await spiel();
+      const z = nach(summe.rows);
+      expect(z["20261127140000"]).toMatchObject({ verschieden: 1, fehlt: 0, gleich: z["20261127140000"].objekte - 1 });
+      expect(z["20261128180000"]).toMatchObject({ fehlt: 1, verschieden: 0 });
+      expect(detail.rows).toEqual([{ version: "20261127140000", sektion: "policy", objekt: "kraftstoff_beleg_stellvertretend.kbs_select" }]);
+    } finally { await db.exec("rollback"); }
+    expect((await spiel())[1].rows).toEqual([]);
+  });
+
+  it("④ READ ONLY ; la requête du manifeste à l'identique ; aucun corps ne sort", async () => {
+    // hors commentaires et hors chaînes (les noms de privilèges 'INSERT', 'DELETE'… de la requête de catalogue)
+    const code = SQL.replace(/--.*$/gm, "").replace(/'(?:[^']|'')*'/g, "''");
+    expect(code).toMatch(/^\s*begin transaction read only;/m);
+    expect(code).toMatch(/^rollback;\s*$/m);
+    expect(code).not.toMatch(/\b(insert|update|delete|drop|alter|create|grant|revoke|commit|truncate)\b/i);
+    expect(SQL.split(MANIFEST_SQL.trim()).length - 1).toBe(2);
+    const roh = JSON.stringify(await spiel());
+    expect(roh).not.toMatch(/CHECK|CREATE|begin|select /i);
+    await db.exec("begin transaction read only");
+    await expect(db.exec("update supabase_migrations.schema_migrations set name = 'x'")).rejects.toThrow(/read-only/i);
+    await db.exec("rollback");
+  });
+
+  it("⑤ la preuve (docs/m02/ecarts-anciens.json) et le relevé disent la même chose ; rien n'était différent au 25.11", () => {
+    const preuve = JSON.parse(fs.readFileSync(path.join(RACINE, "docs/m02/ecarts-anciens.json"), "utf8"));
+    const lignes = [...SQL.matchAll(/^ {4}\('([^']+)', '(\d{14})', '([0-9a-f]{32})', (true|false)\)/gm)].map((m) => m.slice(1).join("|"));
+    const halb = lignes.slice(0, lignes.length / 2);
+    expect(lignes.slice(lignes.length / 2)).toEqual(halb);   // les deux requêtes portent la même liste
+    expect(preuve.anzahl).toBe(225);
+    expect(halb).toEqual(preuve.objekte.map((o) => [o.id.replace(/'/g, "''"), o.version, o.depot_md5, String(o.paie)].join("|")));
+    for (const o of preuve.objekte) {
+      expect(o.vor_27_11_gleich_produktion, o.id).toBe(true);
+      expect(o.migrationen.length, o.id).toBeGreaterThan(0);
+      expect(o.version >= "20261127000000", o.id).toBe(true);
+    }
+    expect(JSON.stringify(preuve)).not.toMatch(/CHECK \(|CREATE |begin|select /i);
+  });
+});
