@@ -611,3 +611,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Fin : les 12 clés tagesbericht:netz* sont AN.
     - Après rueckgabe_mangel : ereignisse 6 (contre 1 avant), 5 propositions neuves.
     - Netz-Stand Leitung : gelaufen, offen 22. (M3)
+- 29.11 · TRAIN36 m3/train36 @815bbc8fa5 (base d0eb5afe66) = m9/vorschlag-profil : vorschlagFuerProfil, plus d'appel tagesbericht_herkunft_lesen pour la Leitung (front seul).
+  - GO indépendant : GO, règle client = règle serveur. Bancs : 193 fichiers / 3777 tests.
+  - Front staging à 09:18:29Z (index-CGp8ZHzz.js), cmp IDENTIQUE.
+  - Front prod à 09:22:21Z, même bundle : carte INCHANGÉE 1237, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur. (M3)
