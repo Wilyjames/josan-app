@@ -5,7 +5,7 @@
 //  Logique pure et porte : ../belegStellvertretend.js. Protocole serveur : 20261127140000.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";   import "./belegKommentar.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
 import { euro } from "../../../lib/format.js";
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen } from "../belegStellvertretend.js";
@@ -87,7 +87,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
               <input type="radio" name="ksv-eingang" value={v} checked={f.eingang === v} onChange={set("eingang")} /> {tt(l)}</label>))}
         </fieldset>
         <FeldFehler x={fehlerVon("eingang")} />
-        <label className="lbl">{tt("Begründung")} * <span className="hint">({tt("mind.")} {BEGRUENDUNG_MIN} {tt("Zeichen")})</span>
+        <label className="lbl">{tt("Begründung")} * <span className="hint kf-lbl-zusatz">({tt("mind.")} {BEGRUENDUNG_MIN} {tt("Zeichen")})</span>
           <textarea className="inp" rows={2} value={f.begruendung} onChange={set("begruendung")} data-feld="begruendung" /></label>
         <FeldFehler x={fehlerVon("begruendung")} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

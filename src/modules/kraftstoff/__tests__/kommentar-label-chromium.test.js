@@ -1,6 +1,6 @@
 // ============================================================
 //  M3 t42p/lv59 (29.11.2026) — LE LIBELLÉ « Kommentar * (mind. 10 Zeichen …) » DES DIALOGUES « Beleg ablehnen » ET
-//  « Teilannahme » NE SE COUPE PLUS, dans Chromium (vrais composants, feuille de la maison + feuilles du module).
+//  « Teilannahme », et « Begründung * (mind. 10 Zeichen) » du dépôt stellvertretend, NE SE COUPE PLUS, dans Chromium (vrais composants, feuille de la maison + feuilles du module).
 //  Hier, le complément était une `.hint` (boîte de paragraphe avec fond et padding) posée en ligne dans le <label> :
 //  à 320 px, il se coupait en deux morceaux de pastille. Le banc ROUGIT si, au pouce (320×800, 390×844, 844×390,
 //  dans .shell), au bureau (1280) ou hors .shell (320, 390 : le libellé en majuscules, là où il se coupait) :
@@ -39,12 +39,18 @@ import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { BelegAblehnenDialog } from "src/modules/kraftstoff/components/BelegAblehnen.jsx";
 import { BelegTeilannahmeDialog } from "src/modules/kraftstoff/components/BelegTeilannahme.jsx";
+import { BelegStellvertretendDialog } from "src/modules/kraftstoff/components/BelegStellvertretend.jsx";
 window.__zeigen = (welcher) => {
   const w = document.getElementById("wurzel");
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(w);
   const a = { name: "Probe" };
   const beleg = { id: "b", status: "eingereicht", belegBetrag: 30, dateien: ["d1", "d2", "d3"] };
+  if (welcher === "stellvertretend") {
+    const tx = { id: "tx-a", anfrageId: "an-a", maId: "ma-a", betrag: 40, createdAt: "2026-11-20T08:00:00.000Z" };
+    window.__root.render(createElement(BelegStellvertretendDialog, { a: { id: "an-a", maId: "ma-a", name: "Probe Fahrer", status: "ausgezahlt", betragFreigegeben: 40, createdAt: "2026-11-20T07:00:00.000Z", transaktion: tx, beleg: { id: "b-a", transaktionId: "tx-a", status: "fehlt" } } }));
+    return;
+  }
   window.__root.render(createElement(welcher === "ablehnen" ? BelegAblehnenDialog : BelegTeilannahmeDialog, { a, beleg }));
 };
 `;
@@ -93,11 +99,12 @@ async function seite(k) {
 async function messen(welcher, k) {
   const page = await seite(k);
   await page.evaluate((x) => window.__zeigen(x), welcher);
-  const sel = welcher === "ablehnen" ? "#kba-kommentar" : "#kbt-kommentar";
+  const sel = welcher === "ablehnen" ? "#kba-kommentar" : welcher === "teilannahme" ? "#kbt-kommentar" : '[data-feld="begruendung"]';
   await page.locator(sel).waitFor();
   if (welcher === "ablehnen") await page.locator(sel).fill("x".repeat(150));
   const m = await page.evaluate((s) => {
-    const lab = document.querySelector(`label[for="${s.slice(1)}"]`);
+    const feld = document.querySelector(s);
+    const lab = feld.id ? document.querySelector(`label[for="${feld.id}"]`) : feld.closest("label");   // Stellvertretend : le champ est DANS son libellé
     const sp = lab.querySelector(":scope > span");
     const r = (b) => ({ l: b.left, r: b.right, t: b.top, b: b.bottom });
     const cs = getComputedStyle(sp), cl = getComputedStyle(lab);
@@ -112,7 +119,7 @@ async function messen(welcher, k) {
   }, sel);
   if (BILDER) {   // l'écran, défilé jusqu'au libellé (la boîte .modal dépasse la hauteur de l'écran)
     fs.mkdirSync(BILDER, { recursive: true });
-    await page.locator(`label[for="${sel.slice(1)}"]`).scrollIntoViewIfNeeded();
+    await page.locator(sel).scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(BILDER, `${welcher}-${k.name}-${k.breite}x${k.hoehe}.png`) });
   }
   const fehler = page.fehler.slice();
@@ -121,7 +128,7 @@ async function messen(welcher, k) {
 }
 
 describe("①②③ le complément du libellé Kommentar ne se coupe plus", () => {
-  for (const welcher of ["ablehnen", "teilannahme"]) {
+  for (const welcher of ["ablehnen", "teilannahme", "stellvertretend"]) {
     for (const k of KONTEXTE) {
       it(`${welcher}, ${k.name} ${k.breite}×${k.hoehe}`, async (ctx) => {
         if (!c.browser) return ctx.skip(c.grund);
@@ -156,10 +163,11 @@ describe("④ garde statique", () => {
     expect(sel).toEqual(["label.lbl > span.hint.kf-lbl-zusatz"]);   // 0,3,2 > 0,1,0 (.hint) et 0,2,0 ([data-theme=dark] .hint)
     expect(css).toContain("[data-theme=dark] .hint{");
     expect(lies("src/styles.js")).not.toMatch(/kf-lbl-zusatz/);
-    for (const rel of ["src/modules/kraftstoff/components/BelegAblehnen.jsx", "src/modules/kraftstoff/components/BelegTeilannahme.jsx"]) {
+    for (const [rel, wort] of [["src/modules/kraftstoff/components/BelegAblehnen.jsx", "Kommentar"], ["src/modules/kraftstoff/components/BelegTeilannahme.jsx", "Kommentar"], ["src/modules/kraftstoff/components/BelegStellvertretend.jsx", "Begründung"]]) {
       const src = lies(rel);
       expect(src, rel).toContain('import "./belegKommentar.css";');
-      expect(src.match(/\{tt\("Kommentar"\)\} \* <span className="hint kf-lbl-zusatz">/g) || [], rel).toHaveLength(1);
+      expect(src.match(new RegExp(`\\{tt\\("${wort}"\\)\\} \\* <span className="hint kf-lbl-zusatz">`, "g")) || [], rel).toHaveLength(1);
+      expect(src, `${rel} : plus aucune .hint nue dans un libellé`).not.toMatch(/<span className="hint">/);
     }
   });
 });
