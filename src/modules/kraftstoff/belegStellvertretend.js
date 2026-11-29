@@ -120,8 +120,8 @@ export function markeText(stv) {
 export function kontrolleFiltern(zeilen = [], { akteur = "", von = "", bis = "", mitarbeiter = "", abweichung = "" } = {}) {
   return (zeilen || []).filter((z) => (!akteur || z.akteur === akteur)
     && (!mitarbeiter || z.mitarbeiter_id === mitarbeiter)
-    && (!von || String(z.am).slice(0, 10) >= von)
-    && (!bis || String(z.am).slice(0, 10) <= bis)
+    && (!von || (instantTag(z.am) || "") >= von)   // M3 t42p (29.11) : le JOUR DE BERLIN de `am` (hier : le jour UTC, la veille entre minuit et 1 h/2 h)
+    && (!bis || (instantTag(z.am) || "~") <= bis)   // un `am` illisible ne passe ni « von » ni « bis » (hier : « null » passait « von »)
     && (abweichung === "" || String(!!z.abweichung) === abweichung));
 }
 
