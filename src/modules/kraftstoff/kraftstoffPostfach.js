@@ -12,7 +12,7 @@
 //  Zuordnung « offen » / « auto », Rückzahlungs-Fälle + Rückzahlungen offen.
 //  PUR.
 // ============================================================
-import { anfrageZeitpunkt } from "./logic.js";
+import { anfrageZeitpunkt } from "./logic.js"; import { berlinTag } from "../../lib/dates.js";   // M3 c3ox (29.11) : le jour de Berlin du helper `tag` (l.25)
 
 export const POSTFACH_QUELLEN = Object.freeze([
   { id: "anfragen", label: "Tankanfragen", herkunft: "Kraftstoff · Anfragen" },
@@ -22,7 +22,7 @@ export const POSTFACH_QUELLEN = Object.freeze([
 ]);
 const HERKUNFT = Object.fromEntries(POSTFACH_QUELLEN.map((q) => [q.id, q.herkunft]));
 
-const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x || "")) ? String(x).slice(0, 10) : null);
+const tag = (x) => { const s = String(x || "").trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return null; const b = berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z"); return /^\d{4}-\d{2}-\d{2}$/.test(b) ? b : null; };   // M3 c3ox (29.11) : le JOUR DE BERLIN d'un instant, comme `instantTag` (belegStellvertretend.js l.42) : un jour seul reste tel quel, un instant sans fuseau se lit en UTC, illisible : null (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00 — tri, KW et « 📅 » faux)
 
 /** Semaine ISO 8601 d'un jour « YYYY-MM-DD » → « KW n/année ». */
 export function isoKw(iso) {
