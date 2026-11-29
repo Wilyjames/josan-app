@@ -587,7 +587,7 @@ const _nkRoh = {
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
     // les décisions du Postfach). Le rang dans le registre tranche.
     const n = {
-      ...nkNeueKennung(`NK-${kennungsTag(am)}-${String(alt.length + 1).padStart(4, "0")}`),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non   // M3 c3ox (29.11) : le JOUR DE BERLIN pour une NK neuve (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) (lib/audit/kennungsTag.js)   // M9 nk-rang (29.11) : le rang compte ce que la session LIT ; lue « à part » (Mitarbeiter, sicht), c'est SA part, et deux sessions tirent le même rang : l'id prend alors `~<8 de la sid>` (convention LOT C, nkNeueKennung en fin de fichier) ; la Dispo garde NK-AAAAMMJJ-NNNN (hier : « le rang est global : aucune collision », FAUX pour une part — 42501 au serveur, écrasement sous scharf=false)
+      ...nkNeueKennung(`NK-${kennungsTag(am)}-${String(alt.length + 1).padStart(4, "0")}`, rolle),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non   // M3 c3ox (29.11) : le JOUR DE BERLIN pour une NK neuve (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) (lib/audit/kennungsTag.js)   // M9 nk-rang (29.11) : le rang compte ce que la session LIT ; lue « à part » (Mitarbeiter, sicht), c'est SA part, et deux sessions tirent le même rang : l'id prend alors `~<8 de la sid>` (convention LOT C, nkNeueKennung en fin de fichier) ; la Dispo garde NK-AAAAMMJJ-NNNN (hier : « le rang est global : aucune collision », FAUX pour une part — 42501 au serveur, écrasement sous scharf=false)
       erfasstAm: am, erfasstVon: person, erfasstRolle: rolle, ...nkErfasstMaId(h),   // n°154 : sous audit:nk_abschluss_ma, le maId du signaleur d'une Meldung
       herkunft: { art: h, ref: txt(herkunftRef) || null },
       ziel: { art: zArt, id: zId, bezeichnung: txt(ziel.bezeichnung) || null },
@@ -1250,8 +1250,12 @@ function nkTeilGelesen() {
   try { const s = typeof window !== "undefined" && window.storage; return !!(s && typeof s.alsTeilGelesen === "function" && s.alsTeilGelesen(NK_KEY) === true); }
   catch { return false; }
 }
-function nkNeueKennung(rangId) {
+// A1 ∨ A2 (décision M3, 29.11, réponse à dj27) : le suffixe vient aussi quand la SESSION est un Mitarbeiter
+// (App.jsx:1349 pose drole:"mitarbeiter"), même si la porte n'a encore rien lu « à part » : démarrage à froid
+// hors ligne. A2 n'est PAS « !istProfil(rolle) » au pied de la lettre : un compte de bureau peut porter
+// drole "" (App.jsx:1351) ou "kein_profil", aucun des deux n'est un profil, et la Dispo doit rester sans suffixe.
+function nkNeueKennung(rangId, rolle = null) {
   const sid = neueElementSid();
-  if (!nkTeilGelesen()) return { id: rangId, sid };
+  if (!nkTeilGelesen() && rolle !== "mitarbeiter") return { id: rangId, sid };
   return { id: `${rangId}~${sid.slice(ELEMENT_SID_PRAEFIX.length).replace(/-/g, "").slice(0, 8)}`, sid };
 }

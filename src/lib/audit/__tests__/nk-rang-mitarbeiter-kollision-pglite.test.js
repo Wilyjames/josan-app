@@ -422,3 +422,60 @@ describe("⑤ ATTENDU", () => {
     for (const id of nach) expect(id.split("~").length, id).toBeLessThanOrEqual(2);
   });
 });
+
+// ------------------------------------------------------------
+//  A1 ∨ A2 (décision M3, 29.11, réponse à dj27). Le suffixe vient aussi quand la SESSION est un Mitarbeiter
+//  (App.jsx:1349, drole "mitarbeiter"), même si la porte n'a encore rien lu « à part » : le démarrage à froid
+//  hors ligne. Garde-fou : un compte de bureau qui lit la ligne entière reste sans suffixe, y compris avec
+//  drole "" (App.jsx:1351) ou "kein_profil".
+// ------------------------------------------------------------
+describe("⑤ A1 ∨ A2 : le démarrage à froid hors ligne d'un Mitarbeiter ; le garde-fou du bureau", () => {
+  /** Mitarbeiter, démarrage à froid HORS LIGNE : aucune lecture réseau (la porte ne sait rien : alsTeilGelesen faux),
+   *  le cache est vide, l'envoi échoue ; la fiche reste dans la file de l'appareil. */
+  const kaltOffline = (wer) => {
+    sitzung(wer);
+    S.lesen = async () => null;
+    S.schreiben = async (v) => { S.gesendet.push({ wer, wert: structuredClone(v) }); throw Object.assign(new Error("Failed to fetch"), { code: "offline" }); };
+  };
+
+  it("ATTENDU — Mitarbeiter à froid hors ligne : la fiche naît suffixée ; rejouée en ligne contre le dossier caché de la Dispo au même rang, elle est ACCEPTÉE (pas de 42501)", async () => {
+    const d = await melden("dispo", "Absperrung fehlt", NACHT);
+    expect(d.nichtkonformitaet.id).toBe("NK-20261129-0001");
+    kaltOffline("anna");   // sans melden() : il rouvrirait une session en ligne (sitzung)
+    let offline;
+    try { offline = await REG.erfassen({ herkunft: "meldung", ziel: { art: "baustelle", id: "BS-1" }, titel: "Zaun offen", beschreibung: "Zaun offen", jetzt: MORGEN }); } catch (e) { offline = { wurf: String(e.message || e) }; }
+    expect(offline, "erfassen rend la main (refus réseau ou fiche gardée)").not.toBeNull();
+    expect(globalThis.window.storage.alsTeilGelesen(NK_KEY), "la porte n'a rien lu à part").toBe(false);
+    expect((await register()).map((n) => n.id), "rien n'a atteint le serveur").toEqual(["NK-20261129-0001"]);
+    const fiche = S.gesendet.filter((x) => x.wer === "anna").at(-1).wert.find((n) => n.titel === "Zaun offen");
+    expect(fiche, "la fiche est calculée et gardée par la file").toBeTruthy();
+    expect(fiche.id, "porte fermée (alsTeilGelesen faux), session Mitarbeiter : suffixe quand même").toMatch(SUFFIXIERT);
+    expect(rang(fiche.id)).toBe("NK-20261129-0001");
+    expect(fiche.id).toBe(`NK-20261129-0001~${fiche.sid.slice(ELEMENT_SID_PRAEFIX.length).replace(/-/g, "").slice(0, 8)}`);
+    // le retour du réseau : la file relit la part (storage.js, teilVorlesen) et rejoue
+    sitzung("anna");
+    const basis = (await S.lesen()) || [];
+    let r = null, wurf = null;
+    try { r = await S.schreiben([...basis, fiche]); } catch (e) { wurf = { code: e.code, message: String(e.message || e) }; }
+    expect(wurf, JSON.stringify(wurf)).toBeNull();
+    expect(r && r.ok !== false, JSON.stringify(r)).toBe(true);
+    const reg = await register();
+    expect(reg.map((n) => n.id)).toEqual(["NK-20261129-0001", fiche.id]);
+    expect(reg[0].titel, "le dossier de la Dispo est intact").toBe("Absperrung fehlt");
+  });
+
+  for (const drole of ["einsatzleiter", "qm", "master", "chefin", "", "kein_profil"]) {
+    it(`GARDE-FOU — compte de bureau en lecture entière (drole ${JSON.stringify(drole)}) : PAS de suffixe, même à froid`, async () => {
+      sitzung("dispo");
+      setVerlaufAkteur({ name: NAME.dispo, drole });
+      const d1 = await melden("dispo", "Absperrung fehlt", NACHT);
+      expect(d1.wurf, JSON.stringify(d1)).toBeUndefined();
+      expect(d1.nichtkonformitaet.id).toBe("NK-20261129-0001");
+      sitzung("dispo");
+      setVerlaufAkteur({ name: NAME.dispo, drole });
+      const d2 = await melden("dispo", "Schild fehlt", MORGEN);
+      expect(d2.nichtkonformitaet.id).toBe("NK-20261129-0002");
+      for (const id of [d1.nichtkonformitaet.id, d2.nichtkonformitaet.id]) { expect(id).toMatch(DISPO_FORM); expect(id).not.toContain("~"); }
+    });
+  }
+});
