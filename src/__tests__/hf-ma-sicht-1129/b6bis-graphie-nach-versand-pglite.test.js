@@ -371,7 +371,7 @@ describe("M9 B6bis · les bords de la clé « <tag>#<maId> »", () => {
     const s = await senden(woche(KW46, [...zeilen(KW46, EINS, ALT, 0), ...zeilen(KW46, ZWEI, ZWEI.name, 1)]), [{ name: ALT, maId: EINS.maId }, { name: ZWEI.name, maId: ZWEI.maId }], ENVOI);
     await db.exec("delete from public.wochenplan_versand; delete from public.kv_spiegel_fehler where domaene = 'wa'");
     const r = (await db.query("select public.kvs_wa(null, $1, 999999, 'state:wa') r", [JSON.stringify(s.wa)])).rows[0].r;
-    expect(r).toMatchObject({ geschrieben: 2, fehler: 2 });
+    expect(r).toMatchObject({ geschrieben: 2, fehler: 0 });   // M9 B6bis-2 (30.11) : 20261129960200, la clé « # » ne fait ni ligne ni erreur (hier : fehler 2, point ouvert)
     const zeilenT = (await db.query("select woche_tag || '_' || name_schluessel k from public.wochenplan_versand order by 1")).rows.map((x) => x.k);
     expect(zeilenT).toEqual(Object.keys(ohneRauten(s.wa)).sort());
     expect((await db.query("select count(*)::int n from public.wochenplan_versand where woche_tag like '%#%' or name_schluessel like '%#%'")).rows[0].n).toBe(0);
