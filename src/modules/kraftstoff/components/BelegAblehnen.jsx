@@ -5,7 +5,7 @@
 //  Protocole serveur : 20261128180000.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";   import "./belegWahl.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
+import { tt } from "../../../i18n.js";   import "./belegWahl.css";   import "./belegKommentar.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro, tsLabel } from "../../../lib/format.js";
 import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, darfAblehnen, ablehnbar, ablehnungFehler, belegAblehnenAn, letzteAblehnung, verbuchtVon } from "../belegAblehnen.js";
 
@@ -56,7 +56,7 @@ export function BelegAblehnenDialog({ a, beleg, onBestaetigen = async () => {}, 
                   onChange={() => setF((x) => ({ ...x, grund: g }))} /> {tt(g)}</label>))}
           </fieldset>
           <FeldFehler x={fehlerVon("grund")} />
-          <label className="lbl" htmlFor="kba-kommentar">{tt("Kommentar")} * <span className="hint">({tt("mind.")} {KOMMENTAR_MIN} {tt("Zeichen")} · {zeichen})</span></label>
+          <label className="lbl" htmlFor="kba-kommentar">{tt("Kommentar")} * <span className="hint kf-lbl-zusatz">({tt("mind.")} {KOMMENTAR_MIN} {tt("Zeichen")} · {zeichen})</span></label>
           <textarea id="kba-kommentar" className="inp ta" rows={3} value={f.kommentar} data-feld="kommentar" aria-required="true"
             placeholder={tt("z. B. Betrag auf dem Foto nicht lesbar — bitte neu fotografieren")}
             onChange={(e) => setF((x) => ({ ...x, kommentar: e.target.value }))} style={{ width: "100%", boxSizing: "border-box" }} />

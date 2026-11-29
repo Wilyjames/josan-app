@@ -32,6 +32,8 @@ describe("① von/bis au jour de Berlin", () => {
       expect(ids(z, { von: f.berlin }), "von = le jour de Berlin : la ligne passe").toEqual([1]);
       expect(ids(z, { bis: f.berlin }), "bis = le jour de Berlin : la ligne passe").toEqual([1]);
       expect(ids(z, { von: f.berlin, bis: f.berlin }), "von = bis = le jour de Berlin").toEqual([1]);
+      const morgen = new Date(Date.parse(f.berlin + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);   // M3 t44p
+      expect(ids(z, { von: morgen }), "von = le lendemain (Berlin) : la ligne n'y est pas").toEqual([]);
       if (f.utc !== f.berlin) {
         expect(ids(z, { von: f.utc, bis: f.utc }), "le jour UTC seul ne la prend plus").toEqual([]);
         expect(ids(z, { bis: f.utc }), "bis = la veille : la ligne n'y est pas").toEqual([]);
