@@ -16,7 +16,7 @@
 //      n'a pas la couleur, le fond, les quatre bordures (barre gauche 3px, border-top sans pointillé) et la graisse
 //      d'une `.hint.rot` HORS racine, dans le même document ; ce témoin porte les valeurs de styles.js:5321-5322 ;
 //   ② une `.hint` de note voisine (même .sec-b) n'a plus le rendu de note de la refonte (fond, couleur, cadre) ;
-//   ③ garde statique : les lignes citées portent toujours ce balisage ; la feuille est branchée EN FIN de REFONTE_CSS,
+//   ③ garde statique : les lignes citées portent toujours ce balisage ; la feuille est branchée en fin de REFONTE_CSS (avant le seul bloc tactile),
 //      reprend les déclarations de styles.js, et chaque sélecteur bat STRICTEMENT la règle qui écrase (clair et sombre).
 //  BANC_BILDER=<dossier> : une capture du conteneur par contexte. BANC_MESS=<fichier> : les mesures, une ligne par contexte.
 //  DONNÉES INVENTÉES.
@@ -274,7 +274,8 @@ describe("③ garde statique", () => {
       expect(stelle(s), `${s} dans REFONTE_CSS`).toBeGreaterThan(-1);
       for (const x of R) for (const t of x.sel) expect(stelle(t), `${t} après ${s}`).toBeGreaterThan(stelle(s));
     }
-    expect(lies("src/styles/refonte/index.js")).toMatch(/REFONTE_TELEFON_ZIEL_CSS \+ REFONTE_HINT_FEHLER_VERWALTUNG_CSS\)\);/);
+    // en fin de REFONTE_CSS, juste avant le bloc tactile, qui reste le dernier (css-mobile-b-tap, m2-403-tablet-ziel)
+    expect(lies("src/styles/refonte/index.js")).toMatch(/REFONTE_TELEFON_KLEBEND_CSS \+ REFONTE_HINT_FEHLER_VERWALTUNG_CSS \+ REFONTE_TELEFON_ZIEL_CSS\)\);/);
     expect(lies("src/styles.js"), "styles.js ne connaît pas hintFehlerVerwaltung").not.toMatch(/hintFehlerVerwaltung|HINT_FEHLER_VERWALTUNG/);
   });
 

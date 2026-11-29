@@ -1,5 +1,5 @@
 // M9 (29.11.2026) — LE MESSAGE D'ERREUR (.hint.rot) RESTE UN MESSAGE D'ERREUR DANS TROIS CARTES DE LA REFONTE (Verwaltung, Personal).
-// Feuille sœur de hintFehler.js (racines Material/Kraftstoff), branchée EN FIN de REFONTE_CSS (index.js:57). Même règle :
+// Feuille sœur de hintFehler.js (racines Material/Kraftstoff), branchée EN FIN de REFONTE_CSS (index.js:57, juste avant le bloc tactile REFONTE_TELEFON_ZIEL_CSS, qui doit rester le dernier). Même règle :
 // les déclarations d'erreur de la maison, styles.js:5321-5322, EXACTEMENT (clair et sombre), sous chaque racine qui les
 // écrasait, avec une spécificité STRICTEMENT supérieure à la règle fautive :
 //   ① System-Health   verwaltung.js:162  `fieldset.diagnose .sec-b .hint:not(.orange)` (0,4,1), note pointillée :
