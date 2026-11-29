@@ -1247,22 +1247,6 @@
       "tabelle:tagesbericht_rueckgaben",
       "tabelle:tagesbericht_uebergabe_quittungen"
     ],
-    "20261129900700": [
-      "funktion:tagesbericht_netz_stand()",
-      "koerper:tagesbericht_netz_stand()"
-    ],
-    "20261129900800": [
-      "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
-    ],
-    "20261129900900": [
-      "koerper:tagesbericht_netz_ereignisse_rechnung()"
-    ],
-    "20261129901000": [
-      "koerper:tagesbericht_netz_ereignisse_verwaltung()"
-    ],
-    "20261129901100": [
-      "koerper:tagesbericht_netz_ereignisse_projektierung()"
-    ],
     "20261129901200": [
       "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
     ]
