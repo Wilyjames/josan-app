@@ -621,3 +621,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Décision M3 : fenêtre de 30 jours gardée, ce sont de vrais défauts cochés et récents. Aucun lot ; la Leitung décide.
 - 29.11 · Carte echtzeit : M9 s'est ARRÊTÉ, car le générateur ajoutait le lecteur ["fin"] à chat:bilanz (import backendFlag dans dateien/logic.js, e26a6f9d68).
   - Décision M3 : option b, NICHT_GELESEN fin:["chat:bilanz"] avec sa raison dans le générateur, puis régénération. (M3)
+- 29.11 · TRAIN37 m3/train37 @fecb7a53f0 (base 815bbc8fa5) = m9/echtzeit-karte : carte echtzeit régénérée (option b ; ln:papier_haken_ln_1128 ajoutée, lohn:urlaub_mois_clos_fige_1128 déplacée vers KARTE, chat:bilanz sans ["fin"]).
+  - GO indépendant : GO (--check : carte = générateur).
+  - Bancs : 909 fichiers, 3 rouges.
+    - Rouges déjà sur la prod 815bbc8fa5 : n91-euro-in-den-texten, wache1-jede-tabelle-sagt-ihre-klasse.
+    - tutorial-moteur : vert seul (30/30), donc dû à la charge.
+  - Front staging à 10:39:42Z (index-DeP-MGjh.js), cmp IDENTIQUE.
+  - Front prod à 10:43:23Z, même bundle : carte INCHANGÉE 1237, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur. (M3)
