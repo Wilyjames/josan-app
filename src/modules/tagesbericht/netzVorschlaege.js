@@ -13,7 +13,7 @@
 //  P5 : aucun lien, aucune vue ouverte d'ici ; la paie n'apparaît jamais (un lien de paie a stufe 0 et ne produit
 //  aucune proposition). Aucun nom de personne.
 // ============================================================
-import { DEMO } from "../../lib/storage.js";
+import { DEMO } from "../../lib/storage.js"; import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
 import { fehlerAus, istFehler } from "./repository.js";
 import { kennungAus } from "./ablauf.js";
 import { DRAHT_VORSCHLAEGE } from "../../lib/zwilling/drahtVorschlaege.js";
@@ -182,18 +182,37 @@ export async function verwerfen({ vorschlag, repo = netzRepository } = {}) {
 }
 
 /** Péremption, temps 1 (M3 tnpa, 29.11) : AUCUN verworfen automatique — l'écran range seulement à part les propositions
- *  ouvertes depuis NETZ_ALT_TAGE jours ou plus (même borne que le relevé : erstellt_am <= jetzt − 14 j). Une date
- *  illisible reste dans « frisch » (rien ne disparaît). « alt » est trié par date, la plus ancienne d'abord (puis par id) ;
+ *  ouvertes depuis NETZ_ALT_TAGE jours CALENDAIRES DE BERLIN ou plus (M9, 29.11 : jour de Berlin de erstellt_am <=
+ *  berlinTagPlus(heute, −14) ; les tranches de 14 × 24 h se trompaient de jour entre minuit et 01:00/02:00 et d'une heure
+ *  aux nuits de bascule). Une date illisible reste dans « frisch » (rien ne disparaît) ; une horloge illisible ne
+ *  vieillit rien. « alt » est trié par date, la plus ancienne d'abord (puis par id) ;
  *  « frisch » garde l'ordre reçu du serveur. → { frisch: object[], alt: object[] } */
 export const NETZ_ALT_TAGE = 14;
+/** Le jour de Berlin (« AAAA-MM-JJ ») d'un horodatage du serveur, "" s'il est illisible — aussi le jour écrit après
+ *  « seit ». `berlinTag` reçoit une Date : un nombre lui donnerait "". */
+export function erstelltTag(iso) {
+  const t = Date.parse(txt(iso));
+  return Number.isFinite(t) ? berlinTag(new Date(t)) : "";
+}
 export function nachAlter(liste, jetzt = Date.now()) {
-  const grenze = Number(jetzt) - NETZ_ALT_TAGE * 86_400_000;
+  const grenze = berlinTagPlus(berlinTag(new Date(Number(jetzt))), -NETZ_ALT_TAGE);   // "" : horloge illisible
   const frisch = []; const alt = [];
   for (const v of Array.isArray(liste) ? liste : []) {
-    const t = Date.parse(txt(v && v.erstellt_am));
-    (Number.isFinite(t) && Number.isFinite(grenze) && t <= grenze ? alt : frisch).push(v);
+    const tag = erstelltTag(v && v.erstellt_am);
+    (grenze && tag && tag <= grenze ? alt : frisch).push(v);
   }
   const zeit = (v) => Date.parse(txt(v.erstellt_am));
   alt.sort((a, b) => zeit(a) - zeit(b) || (txt(a.id) < txt(b.id) ? -1 : txt(a.id) > txt(b.id) ? 1 : 0));
   return { frisch, alt };
+}
+/** L'instant (ms) où la prochaine proposition « frisch » passe dans « alt » : minuit de Berlin du jour erstellt
+ *  + NETZ_ALT_TAGE (jamais « + 14 × 24 h »). `null` : rien ne vieillira (aucune date lisible). */
+export function naechsterAltWechsel(liste, jetzt = Date.now()) {
+  let naechst = null;
+  for (const v of nachAlter(liste, jetzt).frisch) {
+    const [j, m, t] = berlinTagPlus(erstelltTag(v && v.erstellt_am), NETZ_ALT_TAGE).split("-").map(Number);
+    const d = j ? berlinInstant(j, m, t) : null;
+    if (d && (naechst === null || d.getTime() < naechst)) naechst = d.getTime();
+  }
+  return naechst;
 }

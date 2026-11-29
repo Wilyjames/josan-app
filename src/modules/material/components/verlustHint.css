@@ -1,0 +1,22 @@
+/* ============================================================
+   M9 (29.11.2026) — LE COMPLÉMENT DU LIBELLÉ « Baustelle * (auch abgeschlossene und vergangene) » DE LA FEUILLE
+   « Material als verloren melden » (VerlustMelden.jsx, VerlustBlatt).
+   PORTÉE : la seule <span class="hint mat-lbl-zusatz"> posée DANS le <label class="lbl"> de la Baustelle de cette
+   feuille. Aucune autre `.hint` ne bouge (ni les boîtes « weg », « erfolg », « fehler », « liste » de la feuille),
+   et styles.js n'est pas touché.
+   POURQUOI : `.hint` (styles.js l.160) est une BOÎTE de paragraphe, avec un fond, un padding de 10px 12px et un
+   margin-top de 8px. Placée en ligne dans le libellé, elle faisait une pastille grise qui se coupait en morceaux
+   sur téléphone. Comme `label.lbl > span.hint.kf-lbl-zusatz` de Kraftstoff (belegKommentar.css), le complément perd
+   ici la pastille et se lit comme la suite du libellé, à sa taille, sans se couper.
+   ÉCART VOULU AVEC KRAFTSTOFF (display:inline + white-space:nowrap) : ce complément-ci est long (34 signes). Hors
+   .shell, le libellé est en MAJUSCULES et, à 320 px, le complément insécable est PLUS LARGE que le libellé : il
+   débordait et la feuille le rognait (« … VERGANGEN »). En `inline-block` de largeur au plus 100 %, il reste sur la
+   ligne de « Baustelle * » quand il y tient (tout .shell, de 320 au bureau), part ENTIER à la ligne suivante sinon,
+   et ne se replie au mot, dans le libellé, que s'il est plus large que le libellé lui-même.
+   En prod, la feuille est montée dans `.shell .mat-mod` (MaterialLage) ou `.shell .mat-verf` (MaterialVerfolgung), où
+   la refonte (styles/refonte/material.js, `alle(".hint", …)`) pose en plus une BORDURE pointillée de 1px, un rayon de
+   12px, un padding de 12px 14px et 12.5px : la règle remet donc aussi `border:0`.
+   SPÉCIFICITÉ : 0,3,2. Elle bat `.hint` (0,1,0), `[data-theme=dark] .hint` (0,2,0) et la refonte
+   `.shell .mat-mod .hint` / `.shell .mat-verf .hint` (0,3,0).
+   ============================================================ */
+label.lbl > span.hint.mat-lbl-zusatz{display:inline-block;max-width:100%;vertical-align:baseline;background:transparent;border:0;padding:0;margin:0;border-radius:0;box-shadow:none;white-space:normal;font-size:inherit;line-height:inherit}
