@@ -509,3 +509,16 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - ALLUMAGE prod à 00:37:22Z de tagesbericht:netz, netz_wartung et netz_versicherung : cmp AVANT IDENTIQUE, carte EGAL cible 1228 (md5 203f60611214), cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
   - Premier passage prod à 00:42:38Z : 200, 13 propositions (melden, starten ; stufe max 1), ungueltig 0, abgewiesen 0.
   - Les 7 autres clés D2 restent AUS en prod. (M3)
+- 29.11 · TRAIN27 m3/train27 @86b7f63793 (base prod cb832c9c06) = m9/netz-tuev : D2 HU/TÜV (20261129900200), lien S96, 3 remarques t26p.
+  - GO indépendant : GO. Bancs : 183 fichiers / 3727 tests.
+  - Staging :
+    - 900200 posée à 01:02:19Z (clé AUS : faits identiques) ; edge .2 à 01:02:35Z ;
+    - S96 ja/1 (rollback puis commit, 161 décisions) ; netz_tuev an : carte EGAL 1245, paie IDENTIQUE ;
+    - résultat : 2 faits TÜV, 2 propositions ;
+    - front à 01:10:35Z (index-hT2eTelp.js).
+  - Prod :
+    - 900200 à 01:12:20Z rc=0 ;
+    - front à 01:12Z, même bundle ; carte INCHANGÉE, cmp IDENTIQUE, +5 propre ;
+    - edge .2 à 01:20:47Z ; S96 ja/1 (rollback puis commit) : 161 décisions, stufe max 1 ;
+    - netz_tuev an à 01:20:58Z : carte EGAL cible 1229 (md5 938f22235d48), cmp IDENTIQUE, +5 : 0 cloche, 0 erreur ;
+    - passage : 1 fait TÜV, neu 1, 14 propositions ouvertes, ungueltig 0. (M3)
