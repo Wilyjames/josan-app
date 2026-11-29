@@ -48,7 +48,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // le même mot aux trois portes) ; ici on la POSE sur la porte. Aucun cycle
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
-import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js"; import { stellvertretendAnwenden } from "./stellvertretendAnwenden.js";   // B4 (29.11) : le calcul de l'ersetzen/entfernen stellvertretend (porte kraftstoffStellvertretend, fin de fichier)
 import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, ausnahmeZeugen, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen } from "./rueckzahlungAusnahme.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
@@ -3970,3 +3970,10 @@ async function notfallBelegNachAnnahme(args, r) {
     return { ...r, notfallBelegUebernommen: true };
   } catch (e) { console.warn("[kraftstoff] Notfall-Beleg nicht übernommen — der Beleg bleibt angefordert", e); return r; }
 }
+/** B4 (M3 t39p/t40p, 29.11.2026) — « ERSETZEN » (sans Teilannahme) ET « ENTFERNEN » DU TANKBELEG STELLVERTRETEND, à la fin du
+ *  fichier pour ne décaler aucune ligne citée, dans la MÊME file que state:fuelreq et sous la MÊME garde que le « hochladen »
+ *  stellvertretend (belegEinreichen : torWache « kraftstoff »). Hier, belegStellvertretend.js écrivait le magasin lui-même,
+ *  hors de toute porte déclarée. Le calcul : stellvertretendAnwenden.js (pur), octet pour octet celui d'hier. */
+export const kraftstoffStellvertretend = seriellesRepository(FUELREQ_KEY, {
+  async belegStellvertretendAnwenden(args) { const S = (await sGet(FUELREQ_KEY, null)) || {}; const neu = stellvertretendAnwenden(S, args); await sSet(FUELREQ_KEY, neu); return neu; },
+}, { versuche: 2, wache: torWache("kraftstoff") });

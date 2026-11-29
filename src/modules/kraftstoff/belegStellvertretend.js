@@ -14,7 +14,6 @@
 //  serveur refuse une marque sans ligne de protocole, et une marque qui s'efface.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -184,20 +183,9 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   } else if (teilannahme) {   // le montant saisi devient celui du Beleg ; l'écart se calcule sur le non-couvert (belegTeilannahme.js)
     await (await import("./repository.js")).ersetzenMitBetrag({ transaktionId, dateiId, sha256, marke, betrag,
       archivEintrag: { am: prot.am, grund: String(begruendung).trim(), protokollId: prot.id, aktion } });
-  } else {
-    await sSeriell("state:fuelreq", async () => {
-      const S = (await sGet("state:fuelreq", null)) || {};
-      const belege = Array.isArray(S.belege) ? S.belege : [];
-      const alt = belege.find((b) => b && b.transaktionId === transaktionId);
-      if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");
-      const altDateien = (alt.dateien && alt.dateien.length ? alt.dateien : [alt.dateiId]).filter(Boolean);
-      const archiv = altDateien.map((d) => ({ dateiId: d, am: prot.am, grund: String(begruendung).trim(), protokollId: prot.id, aktion }));
-      const neu = aktion === "ersetzen"
-        ? { ...alt, dateiId, dateien: [dateiId], dateienSha256: [sha256], stellvertretend: marke, ersetzteDateien: [...(alt.ersetzteDateien || []), ...archiv] }
-        : { ...alt, dateiId: null, dateien: [], status: "fehlt", stellvertretend: { ...marke, entfernt: true }, ersetzteDateien: [...(alt.ersetzteDateien || []), ...archiv] };
-      await sSet("state:fuelreq", { ...S, belege: belege.map((b) => (b === alt ? neu : b)),
-        anfragen: aktion === "entfernen" && Array.isArray(S.anfragen) ? S.anfragen.map((a) => (a && a.id === transaktion.anfrageId && a.status === "beleg_erhalten" ? { ...a, status: "ausgezahlt" } : a)) : S.anfragen });
-    });
+  } else {   // B4 (29.11) : par la porte kraftstoffStellvertretend du magasin (torWache « kraftstoff », comme le « hochladen ») — calcul : stellvertretendAnwenden.js
+    await (await import("./repository.js")).kraftstoffStellvertretend.belegStellvertretendAnwenden({ aktion, transaktionId, anfrageId: transaktion && transaktion.anfrageId, dateiId, sha256, marke,
+      protokoll: { id: prot.id, am: prot.am, grund: String(begruendung).trim() } });
   }
   try {
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_stellvertretend_" + aktion, ref: transaktionId,
