@@ -83,6 +83,14 @@ export function startAnlass(v) {
   return kennungAus(a).length < KENNUNG_MAX ? a : objektVon(v);
 }
 
+/** HU/TÜV (20261129900200, M3 t27p) : l'objet « <id du véhicule>.<AAAAMMJJ> » se lit « Fahrzeug <id> » et
+ *  « HU/TÜV fällig am TT.MM.JJJJ » — le véhicule par son id d'app SEULEMENT (ni plaque, ni nom), le jour tiré de l'objet.
+ *  Un objet d'une autre forme (ou un jour illisible) : le texte général. → { anlass, ereignis } | null */
+export function tuevText(objekt) {
+  const m = /^([A-Za-z0-9_.-]{1,71})\.(\d{4})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.exec(txt(objekt));
+  return m ? Object.freeze({ anlass: `Fahrzeug ${m[1]}`, ereignis: `HU/TÜV fällig am ${m[4]}.${m[3]}.${m[2]}` }) : null;
+}
+
 /** Ce que l'écran dit d'une proposition : { titel, anlass, quelle, wenn, art } — des textes, jamais un lien. */
 export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === txt(v && v.ablauf_id)) || null;
@@ -98,10 +106,11 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else titel = name;
   const q = txt(v && v.quelle); const sorte = q.split(":")[0];
   const typ = faktTyp(v);
+  const tuev = sorte === "ereignis" && typ === "fuhrpark:tuev_faellig" ? tuevText(objektVon(v)) : null;
   const quelle = sorte === "kalender" ? `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}`
-    : `${QUELLE_TEXT[sorte] || sorte} · ${EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
+    : `${QUELLE_TEXT[sorte] || sorte} · ${tuev ? tuev.ereignis : EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
   const d = DRAHT.get(txt(v && v.draht_id));
-  return Object.freeze({ titel, anlass: objektVon(v), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
+  return Object.freeze({ titel, anlass: tuev ? tuev.anlass : objektVon(v), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
 

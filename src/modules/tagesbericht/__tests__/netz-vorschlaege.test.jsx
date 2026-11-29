@@ -203,4 +203,22 @@ describe("NETZ · HU/TÜV (20261129900200)", () => {
     expect(objektVon(v)).toBe("3f2a9c1e-7b4d-4e8f-9a01-23456789abcd.20261220");
     expect(kennungAus(startAnlass(v))).toBe(anlassKennung(objektVon(v)));
   });
+
+  it("M3 t27p : « HU/TÜV fällig am TT.MM.JJJJ » (jour tiré de l'objet), le véhicule par son id d'app seulement", async () => {
+    const { tuevText } = await import("../netzVorschlaege.js");
+    const v = { id: "t2", tun: "starten", ablauf_id: "arbeitsunfall", draht_id: "S96", stufe: 1, stand: "offen", erstellt_am: "2026-11-29T01:20:58Z",
+      anlass: "fuhrpark:tuev_faellig:fz1.20261215", quelle: "ereignis:fuhrpark:tuev_faellig" };
+    const t = vorschlagText(v, { modelle: M, funktionen: F });
+    expect(t.quelle).toBe("Ereignis · HU/TÜV fällig am 15.12.2026");
+    expect(t.anlass).toBe("Fahrzeug fz1");
+    const seite = html({ darfEntscheiden: true, modelle: M, funktionen: F, start: [v], repo: repoMit(), gesten: {} });
+    expect(seite).toContain("HU/TÜV fällig am 15.12.2026");
+    expect(seite).toContain("Anlass: Fahrzeug fz1");
+    expect(seite).not.toContain("20261215");
+    // un objet d'une autre forme, ou un jour illisible (G7) : le texte général, rien d'inventé
+    for (const o of ["fz1", "fz1.20261200", "fz1.20261315", "fz1.2026121"]) expect(tuevText(o), o).toBeNull();
+    expect(vorschlagText({ ...v, anlass: "fuhrpark:tuev_faellig:fz1" }).quelle).toBe("Ereignis · HU/TÜV fällig");
+    // l'Anlass donné au départ reste l'objet complet (la clé du moteur), pas le texte de l'écran
+    expect(startAnlass(v)).toBe("fuhrpark:tuev_faellig:fz1.20261215");
+  });
 });

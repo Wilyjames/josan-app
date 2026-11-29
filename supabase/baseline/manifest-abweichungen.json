@@ -1247,8 +1247,17 @@
       "tabelle:tagesbericht_rueckgaben",
       "tabelle:tagesbericht_uebergabe_quittungen"
     ],
-    "20261129900200": [
+    "20261129900300": [
       "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
+    ],
+    "20261129900400": [
+      "koerper:tagesbericht_netz_ereignisse_rechnung()"
+    ],
+    "20261129900500": [
+      "koerper:tagesbericht_netz_ereignisse_verwaltung()"
+    ],
+    "20261129900600": [
+      "koerper:tagesbericht_netz_ereignisse_projektierung()"
     ]
   },
   "jamais": {
