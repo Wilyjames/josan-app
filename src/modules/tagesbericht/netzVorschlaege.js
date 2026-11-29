@@ -48,7 +48,38 @@ export const netzRepository = Object.freeze({
   entscheiden({ id, stand } = {}) {
     return aufruf(ENTSCHIEDEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlag_entscheiden", { p_id: id || null, p_stand: stand || null }));
   },
+  /** « Netz-Stand » (20261129900700, Leitung seule) : dernier passage, motif, compteurs (nombres). → Stand | { fehler, code } */
+  stand() { return aufruf(STAND_NICHT, (s) => s.rpc("tagesbericht_netz_stand", {})); },
 });
+
+// ------------------------------------------------------------
+//  « Netz-Stand » (M3 axma / t28p) : d'un coup d'œil, le moteur tourne-t-il ? Des nombres et un motif, rien d'autre.
+// ------------------------------------------------------------
+const STAND_NICHT = "Stand des Netzes nicht lesbar.";
+const GRUND_TEXT = Object.freeze({
+  gelaufen: "Lauf geschrieben", aufgerufen: "Funktion aufgerufen, Antwort ausstehend", nichts: "nichts Neues seit dem letzten Lauf",
+  url_fehlt: "Adresse der Funktion fehlt", pg_net_fehlt: "Netzwerk-Erweiterung fehlt", schluessel_fehlt: "Schlüssel fehlt",
+  geheimnis_fehlt: "Schlüssel fehlt",
+});
+const ZAEHLER_TEXT = Object.freeze([["neu", "neu"], ["schon_da", "schon da"], ["ungueltig", "ungültig"], ["abgewiesen", "abgewiesen"],
+  ["fakten", "Fakten"], ["links", "Verknüpfungen"]]);
+const zeitDe = (iso) => {
+  const d = new Date(txt(iso));
+  if (!txt(iso) || Number.isNaN(d.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(d);
+  } catch { return ""; }
+};
+/** Le bloc « Netz-Stand », en allemand : { lauf, grund, zahlen } | null (rien de lisible : rien n'est montré). */
+export function standText(st) {
+  if (!st || typeof st !== "object" || Array.isArray(st) || st.fehler) return null;
+  const z = st.zaehler && typeof st.zaehler === "object" ? st.zaehler : {};
+  const zahl = (n) => (typeof n === "number" && Number.isFinite(n) ? n : null);
+  const zahlen = [["offen", "offen"], ...ZAEHLER_TEXT].map(([k, t]) => [t, zahl(k === "offen" ? st.offen : z[k])])
+    .filter(([, n]) => n !== null).map(([t, n]) => `${t} ${n}`).join(" · ");
+  const g = /^[a-z_]{1,40}$/.test(txt(st.letzter_grund)) ? txt(st.letzter_grund) : "";
+  return Object.freeze({ lauf: zeitDe(st.letzter_lauf) || "noch keiner", grund: g ? GRUND_TEXT[g] || g.replace(/_/g, " ") : "", zahlen });
+}
 
 // ------------------------------------------------------------
 //  Lecture pure d'une proposition

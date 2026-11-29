@@ -168,7 +168,7 @@ describe("NETZ · remarques t26p", () => {
   it("① « Erneut laden » : le succès n'est dit que si la relecture réussit", async () => {
     const src = await lire("NetzVorschlaege.jsx");
     expect(src).not.toMatch(/geste\(async \(\) => \(\{\}\), "Neu geladen\."\)/);
-    expect(src).toMatch(/const ok = await laden\(\)\.finally\(\(\) => setLaeuft\(false\)\);/);
+    expect(src).toMatch(/const ok = await Promise\.all\(\[laden\(\), standLaden\(\)\]\)\.then\(\(\[a\]\) => a\)\.finally\(\(\) => setLaeuft\(false\)\);/);
     expect(src).toMatch(/if \(ok\) setMeldung\(\{ fehler: false, text: tt\("Neu geladen\."\) \}\)/);
     expect(src).toMatch(/onClick=\{neuLaden\}/);
   });

@@ -11,18 +11,21 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
-import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, NETZ_GELESEN_NICHT } from "../netzVorschlaege.js";
+import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT } from "../netzVorschlaege.js";
 
 const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
 const datumDe = (iso) => { const s = String(iso || ""); return /^\d{4}-\d{2}-\d{2}/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
 const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.fehler ? String(r.fehler) : "");
 
 /** @param {{ darfEntscheiden?: boolean, modelle?: object[], funktionen?: object[], ich?: object, repo?: object,
- *           gesten?: object, start?: object[] | null, onGestartet?: Function }} props
- *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage. */
+ *           gesten?: object, start?: object[] | null, startStand?: object | null, onGestartet?: Function }} props
+ *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage.
+ *  `startStand` : le « Netz-Stand » d'ouverture (bancs) ; sans lui, la Leitung le lit au montage (le Büro jamais). */
 export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
-  start = null, onGestartet = null } = {}) {
+  start = null, startStand = null, onGestartet = null } = {}) {
   const [liste, setListe] = useState(() => (Array.isArray(start) ? start : null));
+  // Netz-Stand (20261129900700) : Leitung seule ; une lecture refusée ou en erreur ne montre RIEN (le bloc est un plus)
+  const [stand, setStand] = useState(() => (darfEntscheiden ? standText(startStand) : null));
   const [still, setStill] = useState(false);       // 42501 : rien à montrer à ce compte (ou clé éteinte)
   const [lesefehler, setLesefehler] = useState(false);
   const [meldung, setMeldung] = useState(null);
@@ -45,6 +48,17 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
   }, [laden, start]);
+  const standLaden = useCallback(async () => {
+    if (!darfEntscheiden || !repo || typeof repo.stand !== "function") return;
+    const r = await Promise.resolve().then(() => repo.stand()).catch(() => null);
+    setStand(istFehler(r) ? null : standText(r));
+  }, [darfEntscheiden, repo]);
+  useEffect(() => {
+    if (startStand || !darfEntscheiden) return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => (lebt ? standLaden() : null));
+    return () => { lebt = false; };
+  }, [standLaden, startStand, darfEntscheiden]);
 
   const geste = async (fn, ok) => {
     setLaeuft(true); setMeldung(null);
@@ -60,7 +74,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
   // Remarque 1 (M3 t26p) : « Neu geladen. » seulement si la relecture a réussi ; sinon le refus de lecture reste affiché
   const neuLaden = async () => {
     setLaeuft(true); setMeldung(null);
-    const ok = await laden().finally(() => setLaeuft(false));
+    const ok = await Promise.all([laden(), standLaden()]).then(([a]) => a).finally(() => setLaeuft(false));
     if (ok) setMeldung({ fehler: false, text: tt("Neu geladen.") });
   };
 
@@ -73,6 +87,10 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
       <p className="tb-hinweis">{tt(darfEntscheiden
         ? "Das Netz schlägt nur vor. Nichts startet von allein: ein Ablauf beginnt erst mit Ihrem „Annehmen“."
         : "Das Netz schlägt nur vor. Über die Vorschläge entscheidet die Geschäftsführung.")}</p>
+      {darfEntscheiden && stand ? (
+        <p className="tb-hinweis" data-anker="tagesbericht.netz.stand">{tt("Netz-Stand")}: {tt("letzter Lauf")} {tt(stand.lauf)}
+          {stand.grund ? ` · ${tt(stand.grund)}` : ""}{stand.zahlen ? ` · ${stand.zahlen}` : ""}</p>
+      ) : null}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {lesefehler ? (
         <p className="tb-fehler" role="alert">{tt(NETZ_GELESEN_NICHT)}{" "}
