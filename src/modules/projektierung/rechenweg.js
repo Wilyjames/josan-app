@@ -24,7 +24,7 @@
 import { annaeherungsstrecke, kmZahl, sicherheitsfrist, warngeberAnzahl, warngeberNachAnnaeherung, STANDARD } from "./regeln.js";
 import { PARAMETER } from "./regelwerk.js";
 import { ausLaTabelle, ausTabelle, fristZeile } from "./annaeherungTabellen.js";
-import { festeAbsperrung } from "./festeAbsperrung.js";
+import { festeAbsperrung } from "./festeAbsperrung.js"; import { berlinDatum } from "../../lib/dates.js";
 
 const Q_FRIST = "DGUV Regel 101-024, 4.5.7";
 const Q_LESEREGEL = "DGUV Regel 101-024, 4.5.9";
@@ -177,7 +177,7 @@ function beginnSchritt(seite, minus) {
 /** « eingegeben von … am … » : une valeur de feuille saisie à la main (dossier.js, blattWertSetzen). */
 export function eingegebenText(e) {
   const wer = e && e.von && e.von.name ? e.von.name : "unbekannt";
-  const wann = e && e.zeit ? String(e.zeit).slice(0, 10).split("-").reverse().join(".") : "unbekannt";
+  const wann = (e && e.zeit ? [berlinDatum(c3oxUtc(e.zeit))] : []).find((d) => d && d !== "—") || "unbekannt";   // M3 c3ox (29.11) : le JOUR DE BERLIN de la saisie, « JJ.MM.AAAA » ; illisible : « unbekannt » (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
   return `eingegeben von ${wer} am ${wann}`;
 }
 
@@ -362,3 +362,6 @@ export function rechenweg(modell, plan, eigene, mehr = {}) {
   }
   return { wege, hinweise };
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }

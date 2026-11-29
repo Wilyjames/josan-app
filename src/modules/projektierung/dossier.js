@@ -44,7 +44,7 @@ import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { prueflisteAuswerten } from "./pruefliste.js";
 import { BEDARF_HINWEIS_ART } from "./hinweisTextBedarf.js";
-import { STATUS_VOLLSTAENDIG } from "./ausgabeStatus.js";
+import { STATUS_VOLLSTAENDIG } from "./ausgabeStatus.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", EXPORTIERT: "exportiert" });
 
@@ -408,7 +408,7 @@ function zeileMitUnterschrift(basis, eintrag) {
 
 /** Ce que la feuille imprime dans le cadre des signatures : Planer et Planprüfer d'après le déroulement
  *  du dossier, et par-dessus ce qui a été saisi et signé dans l'app (`unterschriftSetzen`). */
-export function blattOptionen(dossier, { firma = "", datum = (zeit) => String(zeit || "").slice(0, 10), haus, status } = {}) {
+export function blattOptionen(dossier, { firma = "", datum = (zeit) => (zeit ? berlinTag(c3oxUtc(zeit)) : ""), haus, status } = {}) {   // M3 c3ox (29.11) : le JOUR DE BERLIN de l'acte, « AAAA-MM-JJ » (dossier.test.js l.173-177 fige ce format ; le PDF principal passe berlinDatum) (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
   const zeile = (p, zeit) => (p ? { firma, name: p.name, datum: datum(zeit) } : null);
   const planZeit = [...(dossier.spur || [])].reverse().find((s) => s.aktion === "zur_pruefung");
   const stand = status || ausgabeStatus(dossier, { haus });
@@ -980,3 +980,6 @@ export function kopfAngaben(dossier) {
     ...(Array.isArray(kopf.bezugPlaene) && kopf.bezugPlaene.length ? { bezugPlaene: kopf.bezugPlaene.map(String) } : {}),
   };
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }

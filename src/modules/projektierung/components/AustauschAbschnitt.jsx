@@ -15,7 +15,7 @@ import { csvMitBom } from "../../../lib/export/brand.js";
 import { zipBauen } from "../../dokumentation/zip.js";
 import { dossierImport } from "../austausch.js";
 import { austauschDateien } from "../austauschCsv.js";
-import { austauschText } from "../hinweisTextAustausch.js";
+import { austauschText } from "../hinweisTextAustausch.js"; import { berlinTag } from "../../../lib/dates.js";
 
 const CSV_WORT = { "tabelle-3-1": "Tabelle 3.1", blaetter: "Blätter", stueckliste: "Stückliste", hinweise: "Hinweise und Quittungen", schichten: "Schichten" };
 const idNeu = () => ((typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : `pj-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
@@ -102,7 +102,7 @@ export function AustauschAbschnitt({ dossier, plan, haus, schichten, toast, onIm
                 <tbody>
                   <tr><th>{tt("Datei")}</th><td>{gelesen.name}</td></tr>
                   <tr><th>{tt("Sicherungsplan")}</th><td>{v.nummer}</td></tr>
-                  <tr><th>{tt("Herkunft")}</th><td>{[v.herkunft.zustand, `v${v.herkunft.version}`, v.herkunft.erzeugt ? String(v.herkunft.erzeugt).slice(0, 10) : null, v.herkunft.anonym ? tt("ohne Namen") : null].filter(Boolean).join(" · ")}</td></tr>
+                  <tr><th>{tt("Herkunft")}</th><td>{[v.herkunft.zustand, `v${v.herkunft.version}`, v.herkunft.erzeugt ? berlinTag(c3oxUtc(v.herkunft.erzeugt)) || null : null /* M3 c3ox (29.11) : le JOUR DE BERLIN de l'export, « AAAA-MM-JJ » (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */, v.herkunft.anonym ? tt("ohne Namen") : null].filter(Boolean).join(" · ")}</td></tr>
                   <tr><th>{tt("Gleise")}</th><td className="tnum">{v.gleise}</td></tr>
                   <tr><th>{tt("Eingetragene Werte")}</th><td className="tnum">{v.korrekturen}</td></tr>
                   <tr><th>{tt("Einstellungen")}</th><td>{v.optionen.length ? v.optionen.join(", ") : "—"}</td></tr>
@@ -126,3 +126,6 @@ export function AustauschAbschnitt({ dossier, plan, haus, schichten, toast, onIm
 }
 
 export default AustauschAbschnitt;
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }
