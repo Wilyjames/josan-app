@@ -35,11 +35,11 @@ const mitZeit = (zeit) => ({ ...neu(), angelegt: zeit, geaendert: zeit });
 describe("① blattOptionen : la date par défaut de la case Planer", () => {
   for (const [fall, zeit, tag] of FAELLE) {
     it(`${fall} → ${tag}`, () => {
-      expect(blattOptionen(mitZeit(zeit)).planer).toEqual({ firma: "", name: "A. Planer", datum: tag });
+      expect(blattOptionen(mitZeit(zeit)).planer).toEqual({ firma: "", name: "A. Planer", datum: de(tag) });   // #14 : format allemand (défaut M3)
     });
   }
   it("jour seul : inchangé", () => {
-    expect(blattOptionen(mitZeit("2026-11-20")).planer.datum).toBe("2026-11-20");
+    expect(blattOptionen(mitZeit("2026-11-20")).planer.datum).toBe("20.11.2026");   // #14 : le même jour, au format allemand
   });
   it("illisible : une case vide, pas un bout de texte", () => {
     expect(blattOptionen(mitZeit("kaputt")).planer.datum).toBe("");
