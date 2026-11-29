@@ -12198,7 +12198,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     </>),
   };
 
-  return(<div className="dispo-plan" data-anker="plan">{planLeseFehler.length>0&&<div className="hint warn" role="alert" data-anker="plan.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {planLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("die Anzeige ist unvollständig.")}</div>}{/* T44 P38 (verdict M6 muhv ; ordre d'ASM 18:06Z) : le signal du haut, DERRIERE la cle — AUS = rien de monte, l ecran d aujourd hui. Il vient APRES le bandeau des lectures tombees : ce bandeau doit rester COLLE a l'ouverture du div (banc u-app3-e lesefehler-statt-leere-liste « PlanEdit montre le bandeau »), et une lecture tombee se dit avant tout le reste. */}{nichtGesendetHinweisAn()&&<PlanNichtGesendetHinweis data={data} week={week} waState={waState} drole={drole} {...(mae?{ausser:planAusser}:{})}/>}
+  return(<div className="dispo-plan" data-anker="plan">{planLeseFehler.length>0&&<div className="hint orange" role="alert" data-anker="plan.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {planLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("die Anzeige ist unvollständig.")}</div>}{/* T44 P38 (verdict M6 muhv ; ordre d'ASM 18:06Z) : le signal du haut, DERRIERE la cle — AUS = rien de monte, l ecran d aujourd hui. Il vient APRES le bandeau des lectures tombees : ce bandeau doit rester COLLE a l'ouverture du div (banc u-app3-e lesefehler-statt-leere-liste « PlanEdit montre le bandeau »), et une lecture tombee se dit avant tout le reste. */}{nichtGesendetHinweisAn()&&<PlanNichtGesendetHinweis data={data} week={week} waState={waState} drole={drole} {...(mae?{ausser:planAusser}:{})}/>}
     {/* ============================================================
         UPDATE 2 · 29.09.2026 — LE PANNEAU PLEIN D'UNE CELLULE.
         Il vit hors du tableau, en modale : sous 430 px il prend toute la
@@ -15036,7 +15036,7 @@ function KraftstoffFuelView(props){
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
   };
-  const kfLeseFehler=[["Fahrgemeinschaften",fgKfQ],["Tankbeleg-Zuordnung",tbZuordnungQ]].filter(([,q])=>q&&q.isError).map(([n])=>n);return(<div data-anker="fuel" className="rf-kraft">{kfLeseFehler.length>0&&<div className="hint warn" role="alert" data-anker="fuel.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {kfLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("Konflikte und Zuordnungen sind unvollständig.")}</div>}
+  const kfLeseFehler=[["Fahrgemeinschaften",fgKfQ],["Tankbeleg-Zuordnung",tbZuordnungQ]].filter(([,q])=>q&&q.isError).map(([n])=>n);return(<div data-anker="fuel" className="rf-kraft">{kfLeseFehler.length>0&&<div className="hint orange" role="alert" data-anker="fuel.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {kfLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("Konflikte und Zuordnungen sind unvollständig.")}</div>}
     {/* `ks-ansicht` ne peint rien : elle NOMME cette barre. Le Leitstand en
         rend une seconde `.seg2.wide` juste en dessous, et ses cinq volets
         commencent eux aussi par « ⛽ » : sans ce nom, lire « l'onglet actif »
