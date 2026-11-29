@@ -35,7 +35,7 @@ export default function Verbandbuch({ toast = null }) {
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Vertraulich — Gesundheitsdaten. Nur Verwaltung und Lohn sehen diese Liste.")}</div>
-        {fehler ? <div className="hint err" role="alert">{tt(fehler)}</div>
+        {fehler ? <div className="hint rot" role="alert">{tt(fehler)}</div>   // M9 (29.11) : `hint rot`, l'erreur de la maison (hier : `hint err`, sans règle nulle part : l'erreur s'affichait en note neutre)
           : liste === null ? <div className="hint">{tt("Wird geladen …")}</div>
             : !zeilen.length ? <div className="hint">{tt("Noch keine Arbeitsunfälle gemeldet.")}</div>
               : <div className="tbl-wrap"><table className="tbl">
