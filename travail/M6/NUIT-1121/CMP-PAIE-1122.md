@@ -586,3 +586,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Tailles prod : 21 véhicules, 15 protocoles, 33 polices, 0 Ereignis, 63 Ko de state:fuhrpark, 215 Baustellen, 207 Glocken par 24 h.
   - Charge : à ×1, tout passe sous 125 ms ; à ×10, fuhrpark prend 2,0 s. Acceptable pour un appel toutes les 15 min : aucune action.
   - Décision péremption : pas de verworfen automatique ; un groupe « älter als 14 Tage » à l'écran ; « abgelaufen » seulement quand la raison disparaît, plus tard. (M3)
+- 29.11 · TRAIN34 m3/train34 @1d0bb4960d (base prod ecc0f5a357) = m9/netz-alt : groupe repliable « Älter als 14 Tage » (front seul).
+  - GO indépendant : GO (HTML identique à l'octet sans proposition ancienne). Bancs : 192 fichiers / 3770 tests.
+  - Front staging à 06:41:11Z (index-DLdMCTG7.js), cmp IDENTIQUE.
+  - Front prod à 06:42:56Z, même bundle : carte INCHANGÉE 1230, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur. (M3)
