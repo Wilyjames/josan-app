@@ -385,7 +385,7 @@ describe("③ garde statique : le recensement, les lignes citées, les règles",
     for (const [z, fn] of Object.entries(RACINES.find((r) => r.appMontages).appMontages)) expect(appFn(+z), `App.jsx:${z}`).toBe(fn);
     expect(zeile(APP, 6122)).toContain("{view===\"todos\"&&<AufgabeSchirm");
     expect(zeile(APP, 6126)).toContain("{view===\"todos\"&&<TodoEcke");   // le .kf-lt qui suit .aufg
-  });
+  }, 120000);   // parcourt tout src hors PAIE : 17 s seul, davantage sous charge (20 s par défaut, vite.config.js:179)
 
   it("aucune entrée du recensement ne touche la PAIE (ni lue ni parcourue)", () => {
     for (const r of RACINES) {
