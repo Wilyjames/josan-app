@@ -5,7 +5,7 @@
 //  Protocole serveur : 20261128180000.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";   import "./belegWahl.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro, tsLabel } from "../../../lib/format.js";
 import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, darfAblehnen, ablehnbar, ablehnungFehler, belegAblehnenAn, letzteAblehnung, verbuchtVon } from "../belegAblehnen.js";
 
@@ -48,10 +48,10 @@ export function BelegAblehnenDialog({ a, beleg, onBestaetigen = async () => {}, 
           <p className="hint">{tt("Der Beleg wird nicht gelöscht — Datei und Protokoll bleiben erhalten. Die Transaktion steht danach wieder auf „Beleg fehlt“; der Mitarbeiter wird benachrichtigt und lädt einen neuen Beleg hoch.")}</p>
           {verbucht < 0 && <p className="hint" data-anker="kraftstoff.beleg-ablehnen-konto">
             {tt("Die beim Einreichen gebuchte Differenz wird zurückgebucht")}: <b>{euro(-verbucht)}</b></p>}
-          <fieldset className="lbl" data-feld="grund" style={{ border: 0, padding: 0, margin: "8px 0" }}>
+          <fieldset className="lbl kf-wahl-liste" data-feld="grund" style={{ border: 0, padding: 0, margin: "8px 0" }}>
             <legend style={{ fontWeight: 600 }}>{tt("Grund")} *</legend>
             {ABLEHNUNG_GRUENDE.map((g, i) => (
-              <label key={g} className="dup-tag-wahl">
+              <label key={g} className="dup-tag-wahl kf-wahl">
                 <input ref={i === 0 ? erstes : undefined} type="radio" name="kba-grund" value={g} checked={f.grund === g}
                   onChange={() => setF((x) => ({ ...x, grund: g }))} /> {tt(g)}</label>))}
           </fieldset>

@@ -5,7 +5,7 @@
 //  (AUS : aucun bouton). Logique et porte : ../belegTeilannahme.js · protocole serveur 20261128400200.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";   import "./belegWahl.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro } from "../../../lib/format.js";
 import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, darfAblehnen } from "../belegAblehnen.js";
 import { belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, dateienVon } from "../belegTeilannahme.js";
@@ -41,10 +41,10 @@ export function BelegTeilannahmeDialog({ a, beleg, onBestaetigen = async () => {
             {" · "}{dateien.length} {tt("Dateien")}
           </p>
           <p className="hint">{tt("Die nicht angenommenen Dateien werden mit Grund abgelehnt und nie gelöscht. Der Rest bis zum freigegebenen Betrag bleibt beim Mitarbeiter offen: er wird benachrichtigt und kann ihn nachreichen.")}</p>
-          <fieldset className="lbl" data-feld="angenommen" style={{ border: 0, padding: 0, margin: "8px 0" }}>
+          <fieldset className="lbl kf-wahl-liste" data-feld="angenommen" style={{ border: 0, padding: 0, margin: "8px 0" }}>
             <legend style={{ fontWeight: 600 }}>{tt("Angenommene Dateien")} *</legend>
             {dateien.map((d, i) => (
-              <label key={d} className="dup-tag-wahl">
+              <label key={d} className="dup-tag-wahl kf-wahl">
                 <input type="checkbox" value={d} checked={f.angenommen.includes(d)} onChange={() => umschalten(d)} /> {tt("Datei")} {i + 1}</label>))}
           </fieldset>
           <FeldFehler x={fehlerVon("angenommen")} />
@@ -52,10 +52,10 @@ export function BelegTeilannahmeDialog({ a, beleg, onBestaetigen = async () => {
           <input id="kbt-betrag" className="inp" inputMode="decimal" value={f.betrag} data-feld="betrag" aria-required="true"
             onChange={(e) => setF((x) => ({ ...x, betrag: e.target.value }))} />
           <FeldFehler x={fehlerVon("betrag")} />
-          <fieldset className="lbl" data-feld="grund" style={{ border: 0, padding: 0, margin: "8px 0" }}>
+          <fieldset className="lbl kf-wahl-liste" data-feld="grund" style={{ border: 0, padding: 0, margin: "8px 0" }}>
             <legend style={{ fontWeight: 600 }}>{tt("Grund für den abgelehnten Teil")} *</legend>
             {ABLEHNUNG_GRUENDE.map((g) => (
-              <label key={g} className="dup-tag-wahl">
+              <label key={g} className="dup-tag-wahl kf-wahl">
                 <input type="radio" name="kbt-grund" value={g} checked={f.grund === g} onChange={() => setF((x) => ({ ...x, grund: g }))} /> {tt(g)}</label>))}
           </fieldset>
           <FeldFehler x={fehlerVon("grund")} />

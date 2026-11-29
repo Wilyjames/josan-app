@@ -1,0 +1,14 @@
+/* ============================================================
+   B1+B5 (M3 b15n, 29.11.2026) — LES LIGNES DE CHOIX DES DIALOGUES « Beleg ablehnen » ET « Teilannahme ».
+   PORTÉE : `.kf-wahl-liste` (le <fieldset> des choix de ces deux dialogues) et ses `.kf-wahl` (une <label> par choix).
+   AUCUNE règle d'ici ne sort de `.kf-wahl-liste`, donc aucun autre écran ne bouge, et styles.js n'est pas touché.
+   POURQUOI : sous 820 px (ou au pouce en paysage), la règle de la maison
+   `label:has(> input[type=radio|checkbox]){display:inline-flex}` (styles.js, 0,1,2) gagnait sur `.dup-tag-wahl` (0,1,0).
+   Les choix se posaient alors côte à côte. `.kf-wahl-liste > .kf-wahl` (0,2,0) la bat partout, de 320 à 1600 px :
+   ① UN choix par ligne (grille en bloc, pleine largeur) ;
+   ② le texte à côté de son rond ou de sa case, et il passe à la ligne DANS sa colonne (minmax(0,1fr)) ;
+   ③ 44 px de haut au moins, la loi du pouce.
+   L'input garde sa taille : 20 px par `.dup-tag-wahl>input` (gardée sur la <label>), 24 px sous 620 px par la règle de la maison.
+   ============================================================ */
+.kf-wahl-liste > .kf-wahl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;min-height:44px;margin:0;width:100%;box-sizing:border-box;cursor:pointer}
+.kf-wahl-liste > .kf-wahl > input{margin:0}
