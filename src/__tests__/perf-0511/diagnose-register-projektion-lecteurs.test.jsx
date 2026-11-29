@@ -1579,6 +1579,12 @@ const REQUIRE_NUTZUNG = {
 const LAUFZEIT = {};
 /** Les chaînes et gabarits qui nomment diagnose/ ou un .json, hors des sources d'import : chacun avec sa raison. */
 const PFADE = {
+  // 29.11.2026 (M9, relevé des rouges préexistants du train38) — DEUX NOMS DE TÉLÉCHARGEMENT DE PLUS, même famille
+  //  que storage.js et backup.js : le fichier « Meine Daten » du Tagesbericht que le navigateur enregistre.
+  "src/modules/tagesbericht/components/MeineDaten.jsx : \"tagesbericht-meine-daten-ueberblick.json\"":
+    "le nom du fichier « Überblick » de Meine Daten que le navigateur télécharge (MeineDaten.jsx, ueberblickDatei) : un nom de fichier, jamais un chemin de module ni un registre",
+  "src/modules/tagesbericht/components/MeineDaten.jsx : `tagesbericht-meine-daten-${…}.json`":
+    "le nom du fichier par année de Meine Daten que le navigateur télécharge (MeineDaten.jsx, datei(j)) : un nom de fichier, jamais un chemin de module ni un registre",
   // 14.11.2026 — DEUX NOMS DE TÉLÉCHARGEMENT DE PLUS, même famille que les deux
   //  premiers : ce sont les noms que le navigateur donne au fichier qu'il
   //  enregistre, assemblés à l'exécution. Aucun n'est un chemin de module, et
