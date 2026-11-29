@@ -35,6 +35,9 @@ function ohne1058c(rel, s) {
   if (rel.endsWith("Lage.jsx")) {
     s = s.replace(/import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*\n/, "");
     s = s.replace('{enteteVueAn("lage") ? null : <><header ', "<header ").replace("</header></>}", "</header>");
+    // M3 c3ox (29.11) : le jour de Berlin de « seit » (l.139) et son helper en fin de fichier ne sont pas de 1058-c : retirés aussi.
+    s = s.replace(/anzeigeTag\(c3oxUtc\(e\.seit\)\) \/\* M3 c3ox \(29\.11\)[^\n]*?\*\//, "anzeigeTag(String(e.seit).slice(0, 10))");
+    s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");
   }
   if (rel.endsWith("ProjektierungBereich.jsx")) {
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");
