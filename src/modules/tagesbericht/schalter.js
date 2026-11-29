@@ -365,6 +365,12 @@ export function tagesberichtNetzAn() {
   try { return tagesberichtAblaufAn() && schalterAn(NETZ_SCHALTER) === true; } catch { return false; }
 }
 
+/** Remarque 2 (M3 t26p) : « Mein Tagesbericht » ne monte les propositions que pour un profil du bureau (Büro, ou la
+ *  Leitung qui lit son propre rapport). Un compte sans profil (le serveur le refuse : 42501) ne lit rien pour rien. */
+export function netzFuerProfil(drole) {
+  try { return istProfil(drole) === true && tagesberichtNetzAn(); } catch { return false; }
+}
+
 // ============================================================
 //  SECTION E4 · ZIELGESPRÄCH (25.11.2026) — clé PROPRE `tagesbericht:zielgespraech`, effective seulement avec
 //  `tagesbericht:modul` ET `tagesbericht:ziele`. Absente (ou autre valeur que "an") : Mein Tagesbericht et l'onglet

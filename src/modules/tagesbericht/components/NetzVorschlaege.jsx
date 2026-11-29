@@ -32,11 +32,12 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     let r;
     try { r = await repo.lesen(); } catch { r = { fehler: NETZ_GELESEN_NICHT, code: null }; }
     if (istFehler(r)) {
-      if (r.code === "42501") { setStill(true); return; }
-      setLesefehler(true); return;
+      if (r.code === "42501") { setStill(true); return false; }
+      setLesefehler(true); return false;
     }
     setStill(false); setLesefehler(false);
     setListe(Array.isArray(r) ? r : []);
+    return true;
   }, [repo]);
   useEffect(() => {
     if (Array.isArray(start)) return undefined;
@@ -56,6 +57,13 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     return r;
   };
 
+  // Remarque 1 (M3 t26p) : « Neu geladen. » seulement si la relecture a réussi ; sinon le refus de lecture reste affiché
+  const neuLaden = async () => {
+    setLaeuft(true); setMeldung(null);
+    const ok = await laden().finally(() => setLaeuft(false));
+    if (ok) setMeldung({ fehler: false, text: tt("Neu geladen.") });
+  };
+
   if (still) return null;
   if (!darfEntscheiden && (!Array.isArray(liste) || !liste.length) && !lesefehler) return null;
 
@@ -68,7 +76,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {lesefehler ? (
         <p className="tb-fehler" role="alert">{tt(NETZ_GELESEN_NICHT)}{" "}
-          <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => geste(async () => ({}), "Neu geladen.")}>{tt("Erneut laden")}</button>
+          <button type="button" className="tb-knopf" disabled={laeuft} onClick={neuLaden}>{tt("Erneut laden")}</button>
         </p>
       ) : null}
       {Array.isArray(liste) && !liste.length && !lesefehler ? <p className="tb-hinweis">{tt("Keine offenen Vorschläge.")}</p> : null}

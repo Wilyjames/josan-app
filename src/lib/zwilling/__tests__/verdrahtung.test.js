@@ -16,7 +16,7 @@ import {
   verdrahten, verdrahtungDiff, reaktion, stufeVon, schrittAnker, titelNaehe, draehteMitEntscheidung,
   STUFE, STUFE_FREIGEGEBEN, SCHUTZ, ANKER, QUELLE, KALENDER, WIRKUNG,
 } from "../verdrahtung.js";
-import { DRAHT_VORSCHLAEGE, FEHLENDE_SIGNALE } from "../drahtVorschlaege.js";
+import { DRAHT_VORSCHLAEGE, FEHLENDE_SIGNALE, NACH_D1 } from "../drahtVorschlaege.js";
 import ENTSCHEIDUNGEN from "../draht-entscheidungen-20261128.json";
 import { signalRegister } from "../signalRegister.js";
 
@@ -302,17 +302,30 @@ describe("⑦b les décisions de la propriétaire", () => {
 
 describe("⑦c le fichier de décisions D1 (M3 28.11 nach Vorschlag)", () => {
   const E = ENTSCHEIDUNGEN.entscheidungen;
+  const D1 = DRAHT_VORSCHLAEGE.filter((d) => !NACH_D1.includes(d.id));   // les liens connus le 28.11
   it("chaque lien proposé a sa décision, et rien d'autre ; tout est « ja »", () => {
-    expect(Object.keys(E).sort()).toEqual(DRAHT_VORSCHLAEGE.map((d) => d.id).sort());
+    expect(Object.keys(E).sort()).toEqual(D1.map((d) => d.id).sort());
     for (const [id, e] of Object.entries(E)) expect(Object.keys(e).sort(), id).toEqual(["entscheidung", "stufe"]);
     expect(Object.values(E).every((e) => e.entscheidung === "ja")).toBe(true);
   });
   it("stufe 1 partout, 0 pour la paie ; jamais au-dessus de 1 ; fusion → les 160 liens valent", () => {
-    for (const d of DRAHT_VORSCHLAEGE) expect(E[d.id].stufe, d.id).toBe((d.schutz || []).includes("paie") ? 0 : 1);
-    const r = draehteMitEntscheidung(DRAHT_VORSCHLAEGE, Object.entries(E).map(([draht_id, e]) => ({ draht_id, ...e })));
+    for (const d of D1) expect(E[d.id].stufe, d.id).toBe((d.schutz || []).includes("paie") ? 0 : 1);
+    expect(D1).toHaveLength(160);
+    const r = draehteMitEntscheidung(D1, Object.entries(E).map(([draht_id, e]) => ({ draht_id, ...e })));
     expect(r).toMatchObject({ gelesen: true, abgelehnt: [], offen: [], verwaist: [] });
-    expect(r.geltend).toHaveLength(DRAHT_VORSCHLAEGE.length);
+    expect(r.geltend).toHaveLength(D1.length);
     for (const d of r.geltend) expect(stufeVon(d, r.einstellungen).stufe, d.id).toBeLessThanOrEqual(STUFE_FREIGEGEBEN);
+  });
+  it("un lien posé après D1 (NACH_D1) reste « offen » sans la décision de M3 ; il ne vaut qu'avec elle", () => {
+    expect(NACH_D1.length).toBeGreaterThan(0);
+    for (const id of NACH_D1) { expect(E[id], id).toBeUndefined(); expect(DRAHT_VORSCHLAEGE.find((d) => d.id === id), id).toBeTruthy(); }
+    const ohne = draehteMitEntscheidung(DRAHT_VORSCHLAEGE, Object.entries(E).map(([draht_id, e]) => ({ draht_id, ...e })));
+    expect(ohne.offen.map((d) => d.id || d).sort()).toEqual([...NACH_D1].sort());
+    expect(ohne.geltend.some((d) => NACH_D1.includes(d.id))).toBe(false);
+    const mit = draehteMitEntscheidung(DRAHT_VORSCHLAEGE, [...Object.entries(E).map(([draht_id, e]) => ({ draht_id, ...e })),
+      ...NACH_D1.map((draht_id) => ({ draht_id, entscheidung: "ja", stufe: 1 }))]);
+    expect(mit.offen).toEqual([]);
+    expect(mit.geltend).toHaveLength(DRAHT_VORSCHLAEGE.length);
   });
   it("chaque question a sa réponse et sa source ; aucune réponse sans question", () => {
     const fragen = DRAHT_VORSCHLAEGE.filter((d) => d.frage).map((d) => d.id).sort();

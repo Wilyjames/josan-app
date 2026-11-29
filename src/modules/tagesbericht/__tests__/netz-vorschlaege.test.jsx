@@ -158,3 +158,49 @@ describe("NETZ · la condition se lit sans notes internes", () => {
     }
   });
 });
+
+// Remarques de M3 (t26p) : ① « Neu geladen. » seulement sur une relecture réussie ; ② Mein Tagesbericht ne monte
+//  les propositions que pour un profil du bureau ; ③ le commentaire G2 sur sa ligne.
+describe("NETZ · remarques t26p", () => {
+  const fs = () => import("node:fs").then((m) => m.default);
+  const lire = async (f) => (await fs()).readFileSync(`${process.cwd()}/src/modules/tagesbericht/components/${f}`, "utf8");
+
+  it("① « Erneut laden » : le succès n'est dit que si la relecture réussit", async () => {
+    const src = await lire("NetzVorschlaege.jsx");
+    expect(src).not.toMatch(/geste\(async \(\) => \(\{\}\), "Neu geladen\."\)/);
+    expect(src).toMatch(/const ok = await laden\(\)\.finally\(\(\) => setLaeuft\(false\)\);/);
+    expect(src).toMatch(/if \(ok\) setMeldung\(\{ fehler: false, text: tt\("Neu geladen\."\) \}\)/);
+    expect(src).toMatch(/onClick=\{neuLaden\}/);
+  });
+
+  it("② sans profil du bureau, rien n'est monté (clé allumée) ; avec un profil, la clé décide", async () => {
+    const { schalterLeserSetzen } = await import("../../../lib/schalterKarte.js");
+    const { netzFuerProfil } = await import("../schalter.js");
+    const karte = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an" };
+    try {
+      schalterLeserSetzen(() => karte);
+      expect(netzFuerProfil("chefin")).toBe(true);
+      for (const d of ["", null, undefined, "kein_profil", "mitarbeiter"]) expect(netzFuerProfil(d), String(d)).toBe(false);
+      schalterLeserSetzen(() => ({ ...karte, "tagesbericht:netz": "aus" }));
+      expect(netzFuerProfil("chefin")).toBe(false);
+    } finally { schalterLeserSetzen(null); }
+    const src = await lire("MeinTagesbericht.jsx");
+    expect(src).toMatch(/const netzAn = ablaufAn && netzFuerProfil\(drole\);/);
+  });
+
+  it("③ le commentaire G2 est sur la ligne de ablaufAn", async () => {
+    const src = await lire("MeinTagesbericht.jsx");
+    expect(src).toMatch(/const ablaufAn = !nurLesen && tagesberichtAblaufAn\(\); {3}\/\/ G2 : /);
+    expect(src).not.toMatch(/const netzAn = [^\n]*G2/);
+  });
+});
+
+describe("NETZ · HU/TÜV (20261129900200)", () => {
+  it("la source se lit en allemand : « HU/TÜV fällig » ; l'Anlass d'un UUID reste reconnaissable", () => {
+    const v = { id: "t1", tun: "starten", ablauf_id: "arbeitsunfall", draht_id: "S96", stufe: 1, stand: "offen",
+      anlass: "fuhrpark:tuev_faellig:3f2a9c1e-7b4d-4e8f-9a01-23456789abcd.20261220", quelle: "ereignis:fuhrpark:tuev_faellig" };
+    expect(vorschlagText(v, { modelle: M, funktionen: F }).quelle).toContain("HU/TÜV fällig");
+    expect(objektVon(v)).toBe("3f2a9c1e-7b4d-4e8f-9a01-23456789abcd.20261220");
+    expect(kennungAus(startAnlass(v))).toBe(anlassKennung(objektVon(v)));
+  });
+});

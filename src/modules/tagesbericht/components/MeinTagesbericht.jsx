@@ -60,7 +60,7 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
-import { tagesberichtAblaufAn, tagesberichtNetzAn, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAblaufAn, netzFuerProfil, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import { tagesberichtRueckgabeAn } from "../schalter.js";
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
 import WochenVorrat from "./WochenVorrat.jsx";
@@ -260,8 +260,8 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const schnell = !nurLesen && tagesberichtSchnellAn();   // F1 : sans la clé, l'écran d'hier
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
   const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
-  const ablaufAn = !nurLesen && tagesberichtAblaufAn();
-  const netzAn = ablaufAn && tagesberichtNetzAn();   // NETZ : clé AUS → rien de monté (l'écran d'hier)   // G2 : sans la clé (ou en lecture), l'écran d'hier
+  const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
+  const netzAn = ablaufAn && netzFuerProfil(drole);   // NETZ : clé AUS, ou compte sans profil du bureau → rien de monté (l'écran d'hier)
   const uebergabeNotiz = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
   // Konzept-Rest B : la Rückgabe-Notiz (clé tagesbericht:rueckgabe) vit dans la même case que l'Übergabe ; les deux clés
   //  AUS : `uebergabe` est celui d'hier, mêmes octets

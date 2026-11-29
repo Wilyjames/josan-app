@@ -1247,8 +1247,8 @@
       "tabelle:tagesbericht_rueckgaben",
       "tabelle:tagesbericht_uebergabe_quittungen"
     ],
-    "20261129900100": [
-      "koerper:tagesbericht_netz_lage(p_bis timestamp with time zone)"
+    "20261129900200": [
+      "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
     ]
   },
   "jamais": {

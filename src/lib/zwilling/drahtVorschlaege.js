@@ -76,6 +76,7 @@ const START = [
   s("S51", "kette:erneuerung_tuev", "fahrzeug"),
   s("S52", "ereignis:fuhrpark:wartung_faellig", "fahrzeug", { wenn: "geplante Wartung in den nächsten 30 Tagen (D2, M3 28.11 ; Schalter tagesbericht:netz_wartung)", frage: "Signal fehlt: Wartung (keine Frist im Code)" }),
   s("S53", "ereignis:fuhrpark:versicherung_faellig", "fahrzeug", { wenn: "aktive Police endet in 60 Tagen, ohne Folgepolice (D2, M3 28.11 ; Schalter tagesbericht:netz_versicherung)", frage: "Signal fehlt: Versicherung" }),
+  s("S96", "ereignis:fuhrpark:tuev_faellig", "fahrzeug", { wenn: "HU/TÜV des Fahrzeugs fällig in den nächsten 30 Tagen (oder seit höchstens 30 Tagen abgelaufen), Fahrzeug nicht stillgelegt (D2, M3 29.11 ; Schalter tagesbericht:netz_tuev)" }),
   s("S54", "regel:fuehrerschein_laeuft_ab", "fuehrerschein_kontrolle"),
   s("S55", "kette:erneuerung_fuehrerschein", "fuehrerschein_kontrolle"),
   s("S56", "kalender:halbjaehrlich", "fuehrerschein_kontrolle", { wenn: "im Januar und Juli, am 1. Werktag (D4, M3 28.11)" }),
@@ -215,6 +216,13 @@ const ENDE = [
 export const DRAHT_VORSCHLAEGE = Object.freeze([...START, ...UNTER, ...FOLGE, ...MELDET, ...ENDE]);
 
 /**
+ * Les liens posés APRÈS le fichier de décisions D1 (draht-entscheidungen-20261128.json, 160 liens). Aucune décision
+ * n'existe pour eux : ils restent « offen » et ne produisent RIEN tant que M3 n'a pas écrit la sienne
+ * (tagesbericht_draht_entscheiden : ja, stufe 1). Le fichier D1 n'est pas réécrit : il garde la trace du 28.11.
+ */
+export const NACH_D1 = Object.freeze(["S96"]);
+
+/**
  * Les faits qu'il faut CRÉER pour que le réseau tourne seul (aucune Glocke, aucune règle aujourd'hui).
  * Chaque entrée : la clé utilisée ci-dessus et ce qui manque. C'est la liste « à faire » des poses (M3).
  * `geliefert` : la migration D2 qui fournit le fait (fonction tagesbericht_netz_ereignisse_<groupe>) et sa clé AUS.
@@ -228,6 +236,7 @@ export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:rechnung:eingang", fehlt: "Signal Eingangsrechnung eingegangen" },
   { von: "ereignis:fuhrpark:wartung_faellig", fehlt: "Frist Wartung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_wartung" } },
   { von: "ereignis:fuhrpark:versicherung_faellig", fehlt: "Frist Versicherung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_versicherung" } },
+  { von: "ereignis:fuhrpark:tuev_faellig", fehlt: "Frist HU/TÜV als Fakt für den Server (die Regel S50 prüft nur die App)", geliefert: { migration: "20261129900200", schalter: "tagesbericht:netz_tuev" } },
   { von: "ereignis:fuhrpark:bussgeld", fehlt: "Glocke beim Bußgeld (Geste existiert, ohne Glocke)", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_bussgeld" } },
   { von: "ereignis:rechnung:bezahlt", fehlt: "nur in der Demo gesendet (glocke:rechnung_bezahlt) ; jetzt aus dem Register", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_bezahlt" } },
   { von: "ereignis:projektierung:geprueft", fehlt: "Signal Projektierung geprüft → Material- und Besetzungsbedarf", geliefert: { migration: "20261128900700", schalter: "tagesbericht:netz_projektierung_geprueft" } },

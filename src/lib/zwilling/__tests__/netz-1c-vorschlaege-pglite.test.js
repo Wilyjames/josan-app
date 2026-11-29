@@ -18,7 +18,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { netzLauf } from "../netzLauf.js";
-import { DRAHT_VORSCHLAEGE } from "../drahtVorschlaege.js";
+import { DRAHT_VORSCHLAEGE, NACH_D1 } from "../drahtVorschlaege.js";
 import KERN from "../netzKern.gen.json";
 import ENTSCHEIDUNGEN from "../draht-entscheidungen-20261128.json";
 
@@ -102,7 +102,7 @@ describe("NETZ 1c · 20261128900300 — le moteur de propositions", () => {
     expect(roh).not.toContain(GEHEIM);
     expect(roh).not.toContain(KONTEN.chefin.sub);
     expect(roh).not.toContain(KONTEN.lnb.sub);
-    expect(l.entscheidungen).toHaveLength(DRAHT_VORSCHLAEGE.length);
+    expect(l.entscheidungen).toHaveLength(DRAHT_VORSCHLAEGE.length - NACH_D1.length);   // S96 & co : aucune décision avant celle de M3
     expect(l.aufgaben).toContainEqual(expect.objectContaining({ id: "99999999-9999-4999-8999-999999999999", funktion_id: "verwaltung" }));
     for (const a of l.aufgaben) expect(a).not.toHaveProperty("titel");   // G5 (20261129900100)
   });
