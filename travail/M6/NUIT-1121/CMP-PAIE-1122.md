@@ -590,3 +590,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - GO indépendant : GO (HTML identique à l'octet sans proposition ancienne). Bancs : 192 fichiers / 3770 tests.
   - Front staging à 06:41:11Z (index-DLdMCTG7.js), cmp IDENTIQUE.
   - Front prod à 06:42:56Z, même bundle : carte INCHANGÉE 1230, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur. (M3)
+- 29.11 · M02 manifeste (m9/m02-rapport@68d8eb134e).
+  - Relevé m02-manifest-releve.sql (sha 1fef54ed…, lecture seule, catalogue seul) joué à 07:21Z en staging et en prod, les lignes paie retirées de la sortie détaillée.
+  - Résultat dans les deux mondes : 20 versions, toutes enregistrées ; 225 objets, 225 identiques, 0 manquant, 0 différent.
+  - Cause : manifeste non reporté depuis 820b10c2ea (27.11).
+  - Décision M3 : les 209 objets hors paie vont dans manifest-produktion.json ; les 16 objets de paie sont déclarés acceptés dans manifest-abweichungen.json (raison « paie, hors périmètre »). Aucun objet de paie n'est touché. (M3)
