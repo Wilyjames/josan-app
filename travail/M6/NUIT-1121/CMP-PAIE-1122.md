@@ -615,3 +615,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - GO indépendant : GO, règle client = règle serveur. Bancs : 193 fichiers / 3777 tests.
   - Front staging à 09:18:29Z (index-CGp8ZHzz.js), cmp IDENTIQUE.
   - Front prod à 09:22:21Z, même bundle : carte INCHANGÉE 1237, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur. (M3)
+- 29.11 · Relevé netz-mangel-releve.sql (f8b53de6, lecture seule) joué en prod à 09:47Z : 5 faits = 5 propositions ouvertes, toutes du formulaire Josan (cases), aucune en texte libre.
+  - Âge du protocole : 2 de 1 à 7 jours, 3 de 8 à 14 jours, aucune au-delà.
+  - 3 sont le premier protocole du véhicule, 2 suivent une Übernahme.
+  - Décision M3 : fenêtre de 30 jours gardée, ce sont de vrais défauts cochés et récents. Aucun lot ; la Leitung décide.
+- 29.11 · Carte echtzeit : M9 s'est ARRÊTÉ, car le générateur ajoutait le lecteur ["fin"] à chat:bilanz (import backendFlag dans dateien/logic.js, e26a6f9d68).
+  - Décision M3 : option b, NICHT_GELESEN fin:["chat:bilanz"] avec sa raison dans le générateur, puis régénération. (M3)
