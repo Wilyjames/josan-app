@@ -31,7 +31,7 @@ import { weekEinsaetze, schnappschuss, normFeld } from "../../lib/woche.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { sKey, alleSchichtenVon } from "./logic.js";
 import { tt } from "../../i18n.js";
-import { sGetStand } from "../../lib/storage.js";
+import { sGetStand, sGet } from "../../lib/storage.js";
 import { planTorAn } from "./planTorSchalter.js";
 
 export const PLAN_GEAENDERT_TEXT = "Der Plan wurde geändert — bitte neu ansehen";
@@ -83,6 +83,32 @@ export async function planWocheLesen(tag) {
   } catch { return undefined; } finally { if (uhr) clearTimeout(uhr); }
 }
 
+// HF 29.11 — LE RÉGIME DE LA COPIE. La Dispo change une Schicht après l'envoi sans
+// renvoyer : le Mitarbeiter voit CE QU'IL A REÇU (weltFuerMa, « kopie ») et la case
+// reste confirmable (zelleBestaetigbar). La semaine BRUTE ne porte plus l'empreinte
+// reçue : « fehlt », refus — et il retombait sur la même copie à chaque essai. Quand la
+// semaine brute ne retrouve pas le geste d'un Mitarbeiter, on le cherche dans SA vue
+// (state:wa, comme l'app) ; retenu seulement à une position où il est dans la semaine
+// brute (jamais la rangée « verlassen » reconstituée en fin de Kasten). Rien d'autre ne
+// change : l'ambiguïté refuse toujours, la procuration juge le brut, illisible = refus d'hier.
+async function maSichtWoche(week, name) {
+  try {
+    const { weltFuerMa } = await import("../einsatzsteuerung/planSenden.js");
+    const wa = await sGet("state:wa", {});
+    const w = weltFuerMa({ weeks: [week] }, name, wa && typeof wa === "object" ? wa : {});
+    return (w && w.weeks && w.weeks[0]) || null;
+  } catch { return null; }
+}
+export async function inDerMaSicht(week, g, r) {
+  if (!r || r.refus !== "fehlt" || !week || !g || !g.name) return r;
+  const sicht = await maSichtWoche(week, g.name);
+  if (!sicht || sicht === week) return r;
+  const r2 = einsatzAmPlan(sicht, g);
+  if (!r2 || r2.refus) return r;
+  const roh = weekEinsaetze(week).find((e) => sKey(e) === r2.key && selbePerson(e, g.name, g.maId || null));
+  return roh ? { key: r2.key, einsatz: roh, ausKopie: true } : r;
+}
+
 // La procuration (Einsatzleitung, Tausch) écrit parfois AVANT le plan : une
 // Schicht introuvable ne la refuse pas — elle passe comme hier. L'ambiguïté,
 // elle, refuse pour tous.
@@ -93,7 +119,8 @@ const refusGilt = (r, stellvertretend) => !!(r && r.refus) && !(stellvertretend 
 export async function planTor(args) {
   if (!planTorAn() || !args || !args.tag || !args.schichtKey || !args.snap) return args;   // AUS : l'app d'hier
   const week = await planWocheLesen(args.tag);
-  const r = einsatzAmPlan(week, args);
+  let r = einsatzAmPlan(week, args);
+  if (!args.stellvertretend) r = await inDerMaSicht(week, args, r);   // HF 29.11 : la copie reçue
   if (!r) return args;
   if (refusGilt(r, args.stellvertretend)) throw new Error(tt(PLAN_GEAENDERT_TEXT));
   if (r.refus || r.key === args.schichtKey) return args;
@@ -109,8 +136,14 @@ export async function planTorWoche(args) {
   if (!planTorAn() || !args || !args.tag || !faellige.some((f) => f && f.snap)) return args;
   const week = await planWocheLesen(args.tag);
   let bewegt = false;
-  const neu = faellige.map((f) => {
-    const r = f && f.snap ? einsatzAmPlan(week, { name: args.name, maId: f.maId || args.maId || null, schichtKey: f.schichtKey, snap: f.snap }) : null;
+  const urteile = await Promise.all(faellige.map(async (f) => {
+    if (!f || !f.snap) return null;
+    const g = { name: args.name, maId: f.maId || args.maId || null, schichtKey: f.schichtKey, snap: f.snap };
+    const r = einsatzAmPlan(week, g);
+    return args.stellvertretend ? r : inDerMaSicht(week, g, r);   // HF 29.11 : la copie reçue
+  }));
+  const neu = faellige.map((f, i) => {
+    const r = urteile[i];
     if (!r) return f;
     if (refusGilt(r, args.stellvertretend)) throw new Error(tt(PLAN_GEAENDERT_TEXT));
     if (r.refus || r.key === f.schichtKey) return f;
