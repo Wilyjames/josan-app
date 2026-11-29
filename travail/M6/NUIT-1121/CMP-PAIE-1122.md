@@ -540,3 +540,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
     - 5 migrations à 02:35:52Z rc=0 ×5 ; faits identiques (fuhrpark 1 b8eddb8662) ; Netz-Stand Leitung ok (offen 16), Büro 42501 ;
     - front à 02:36Z, même bundle ; carte INCHANGÉE 1229, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
   - Aucun redéploiement edge. (M3)
+- 29.11 · ALLUMAGE D2 avancé (proposition de M9, dite « à la demande de l'utilisateur », décision M3).
+  - Contrôle avant : moteur prod sain (13 appels en 3 h, 0 échec).
+  - tagesbericht:netz_bussgeld an en prod à 02:45:31Z : carte EGAL cible 1230, cmp IDENTIQUE (dc4408c1…), +5 : 0 cloche, 0 erreur.
+    - Remarque : le cmp a tourné sur le worktree a4bd41e9d2, pas sur le sha de prod 0cc6c22ee8. Même md5, résultat valable ; à corriger pour les suivants.
+  - La tâche planifiée « une clé par heure » est REFUSÉE par le garde-fou de permission : non contourné, rien n'est allumé hors de ma présence.
+  - Restent AUS : rechnung ×3, projektierung, baustelle, austritt, jusqu'à une demande directe de la propriétaire ou un allumage fait en séance. (M3)
