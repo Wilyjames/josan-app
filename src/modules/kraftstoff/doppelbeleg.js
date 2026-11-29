@@ -177,7 +177,7 @@ const tagDesTickets = (befund) => {
   if (t && gelesen(t, "datum")) return clean(t.datum).slice(0, 10);
   const o = (befund && befund.andere) || {};
   for (const x of tickets(o)) if (gelesen(x, "datum")) return clean(x.datum).slice(0, 10);
-  return clean(o.createdAt).slice(0, 10);
+  { const s = clean(o.createdAt); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s) ? (berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z") || "") : s.slice(0, 10); }   // M3 c3ox (29.11) : le JOUR DE BERLIN du dépôt (sans fuseau : UTC), comme datumDe l.304 (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00 — « Doppel: 28.11 » pour un dépôt du 29.11 à 00:30)
 };
 
 const tagKurz = (iso) => {

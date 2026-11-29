@@ -193,3 +193,4 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   } catch { /* le protocole serveur fait foi */ }
   return { protokoll: prot, dateiId, marke };
 }
+export { instantTag };   // M3 c3ox (29.11) : le jour de Berlin réutilisé par BelegStellvertretend.jsx (l.81) et KraftstoffDossier.jsx (l.46)

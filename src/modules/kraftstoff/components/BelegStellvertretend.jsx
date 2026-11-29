@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "./belegDatei.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
 import { euro } from "../../../lib/format.js";
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
-  belegStellvertretendAn, belegStellvertretend, protokollLesen } from "../belegStellvertretend.js";
+  belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
 
 /** La marque visible partout où le Beleg apparaît (Leitstand, et le Mitarbeiter sur SA transaction). */
 export function StellvertretendMarke({ beleg }) {
@@ -78,7 +78,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
           <select className="inp" value={f.transaktionId} onChange={set("transaktionId")} data-feld="transaktionId" disabled={ersetzen}>
             <option value="">—</option>
             {karten.filter((k) => k.transaktion && (!f.maId || (k.maId || k.transaktion.maId) === f.maId)).map((k) => (
-              <option key={k.transaktion.id} value={k.transaktion.id}>{(k.nummer ? k.nummer + " · " : "") + String(k.transaktion.gesendetAm || k.transaktion.createdAt || "").slice(0, 10) + " · " + euro(k.transaktion.betrag)}</option>))}
+              <option key={k.transaktion.id} value={k.transaktion.id}>{(k.nummer ? k.nummer + " · " : "") + (instantTag(k.transaktion.gesendetAm || k.transaktion.createdAt) || "") + " · " + euro(k.transaktion.betrag)}</option>))}   {/* M3 c3ox (29.11) : le JOUR DE BERLIN, celui que comparent la porte 901700 et plausibilitaet (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}
           </select></label>
         <FeldFehler x={fehlerVon("transaktionId")} />
         <fieldset className="lbl" data-feld="eingang"><legend>{tt("Eingang über")} *</legend>

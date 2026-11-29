@@ -28,7 +28,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { kraftstoffRepository } from "../repository.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import { FAHRT_MOTIVE, wochenTage } from "../verbrauchSchaetzung.js";
-import { kwLabel } from "../meineWoche.js";
+import { kwLabel } from "../meineWoche.js"; import { instantTag } from "../belegStellvertretend.js";   // M3 c3ox (29.11) : le jour de Berlin de eingefrorenAm (l.46)
 import {
   wochenArchivAn, dossierDesMitarbeiters, dossierPersonen, zuArchivieren,
   ARCHIV_STAND, ARCHIV_STAND_WORT, WOCHEN_ARCHIV_QK,
@@ -43,7 +43,7 @@ const sortiert = (weeks) => [...(weeks || [])].filter((w) => w && wochenTage(w).
 function StandZelle({ r }) {
   const z = r.zeile;
   if (r.stand === ARCHIV_STAND.ARCHIVIERT) {
-    const am = z.eingefrorenAm ? String(z.eingefrorenAm).slice(0, 10).split("-").reverse().join(".") : "";
+    const am = z.eingefrorenAm ? (instantTag(z.eingefrorenAm) || "").split("-").reverse().join(".") : "";   // M3 c3ox (29.11) : le JOUR DE BERLIN de l'archivage (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00 — archivée lundi 00:30, « dimanche »)
     return <span data-anker="kraftstoff.dossier-stand" data-stand={r.stand}>
       🔒 {tt(ARCHIV_STAND_WORT.archiviert)}{am ? ` · ${am}` : ""}{z.eingefrorenVon ? ` · ${z.eingefrorenVon}` : ""}</span>;
   }
