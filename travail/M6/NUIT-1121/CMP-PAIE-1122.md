@@ -581,3 +581,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Staging : 901500 posée à 05:05:10Z, faits identiques.
   - Prod : 901500 à 05:11:30Z rc=0, faits identiques.
   - Seuls des tests changent dans src : pas de front, pas d'edge. Dernière retouche Mangel sans cas réel. (M3)
+- 29.11 · NETZ tenue de route (m9/netz-tenue@a7982a491a, sans migration).
+  - Relevé netz-tenue-releve.sql joué en PROD en lecture seule à 05:53Z : 16 propositions ouvertes, toutes de moins d'un jour (ereignis 1, glocke 8, kalender 7).
+  - Tailles prod : 21 véhicules, 15 protocoles, 33 polices, 0 Ereignis, 63 Ko de state:fuhrpark, 215 Baustellen, 207 Glocken par 24 h.
+  - Charge : à ×1, tout passe sous 125 ms ; à ×10, fuhrpark prend 2,0 s. Acceptable pour un appel toutes les 15 min : aucune action.
+  - Décision péremption : pas de verworfen automatique ; un groupe « älter als 14 Tage » à l'écran ; « abgelaufen » seulement quand la raison disparaît, plus tard. (M3)
