@@ -6601,7 +6601,7 @@
    "kraftstoff_beleg_ablehnung_pruefen()": "87ef0b67c24d6a4344b1e4fe04758b80",
    "kraftstoff_beleg_geldfelder_fest_an()": "56fe3bc6002aad373c3483aed461f6ea",
    "kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)": "d5e2aba88faa4fc18c07b83978036f50",
-   "kraftstoff_beleg_stellvertretend_protokollieren(p_aktion text, p_transaktion_id text, p_datei_id text, p_datei_name text, p_datei_groesse bigint, p_sha256 text, p_eingang text, p_begruendung text, p_eingang_am date, p_beleg_datum date, p_beleg_betrag numeric, p_liter numeric, p_abweichung_grund text)": "de08b1cde9de1abaa498773058f81117",
+   "kraftstoff_beleg_stellvertretend_protokollieren(p_aktion text, p_transaktion_id text, p_datei_id text, p_datei_name text, p_datei_groesse bigint, p_sha256 text, p_eingang text, p_begruendung text, p_eingang_am date, p_beleg_datum date, p_beleg_betrag numeric, p_liter numeric, p_abweichung_grund text)": "8a84257f29ba8c3bbd6946096d359841",
    "kraftstoff_beleg_stellvertretend_pruefen()": "07e0ef34d3de634c145cb065d12185ac",
    "kraftstoff_beleg_stv_datei_halten()": "150a2e560d7aab1185d4075679761378",
    "kraftstoff_beleg_stv_eigene_ids()": "3a92526d7542805f6481e7b0f5c4578f",
