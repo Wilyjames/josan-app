@@ -15,7 +15,7 @@
 import { useCallback } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { demoAktiv, fehlerAus, istFehler } from "./repository.js";
+import { demoAktiv, fehlerAus, istFehler } from "./repository.js"; import { heuteIso } from "../../lib/dates.js";
 
 export const UEBERGABE_MAX = 500;
 export const UEBERGABE_HINWEIS = "Bitte keinen Grund der Abwesenheit angeben.";
@@ -146,7 +146,7 @@ function demoUebergabe() {
     lesen() {
       const notiz = (f) => { const n = [...demo.notizen.values()].find((x) => x.funktion_id === f && !x.archiviert); return n ? json(n) : null; };
       return {
-        heute: new Date().toISOString().slice(0, 10),
+        heute: heuteIso(),   // M3 c3ox (29.11) : le JOUR DE BERLIN (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
         eigene: [{ fenster_id: DEMO_FENSTER, von: "2026-12-14", bis: "2026-12-18",
           funktionen: [{ funktion_id: "disposition", name: "Disposition", notiz: notiz("disposition") }] }],
         fuer_mich: demo.fuerMich.map((x) => ({ ...x, tage: [...x.tage] })),
