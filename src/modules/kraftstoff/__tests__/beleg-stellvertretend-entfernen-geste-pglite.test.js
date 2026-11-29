@@ -36,7 +36,7 @@ vi.mock("../../../lib/files.js", async (orig) => ({ ...(await orig()),
 const { MEM, setDemo } = await import("../../../lib/storage.js");
 const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
 const { kraftstoffRepository, FUELREQ_KEY } = await import("../repository.js");
-const { belegStellvertretend } = await import("../belegStellvertretend.js");
+const { belegStellvertretend, begruendungZuKurz } = await import("../belegStellvertretend.js");
 
 const BYTES = Buffer.from("%PDF-1.4 banc entfernen " + "x".repeat(64));
 const DATEN = "data:application/pdf;base64," + BYTES.toString("base64");
@@ -205,59 +205,86 @@ describe("① le chemin heureux, par le geste, pour chaque profil admis", () => 
 });
 
 describe("② pas d'écriture partielle", () => {
-  it("un profil refusé par le serveur (fahrgemeinschaft) : refus 42501, AUCUNE ligne de protocole, state:fuelreq intact", async () => {
+  it("un profil refusé (fahrgemeinschaft) : refusé par le CLIENT (garde torWache de la porte), sans aucun appel ; le serveur le refuse aussi (appel direct, 42501), AUCUNE ligne, state:fuelreq intact", async () => {
     const { p, S, tx } = await weltMitBelegen();
     sitzung("fahrgemeinschaft");
-    expect(await fehlerVon(entfernen(tx("a")))).toBe("Keine Berechtigung — nur Kraftstoff-Manager oder Leitung");
-    expect(rpcAufrufe).toHaveLength(1);                                   // le refus vient du serveur, au premier appel
+    // M9 c2 ① : la garde de la porte du magasin est jugée AVANT le protocole (hier : le serveur refusait au premier appel)
+    expect(await fehlerVon(entfernen(tx("a")))).toBe("Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Kraftstoff“ nicht schreiben");
+    expect(rpcAufrufe).toHaveLength(0);
+    // la porte serveur, contournant le geste : elle refuse toujours ce profil, sans trace
+    expect(await rpcDirekt("entfernen", `${p}-tx-a`)).toEqual({ data: null, error: { message: "Keine Berechtigung — nur Kraftstoff-Manager oder Leitung", code: "42501" } });
     expect((await protokoll(`${p}-tx-a`)).map((z) => z.aktion)).toEqual(["hochladen"]);   // mesuré : aucune trace au protocole
     expect(MEM[FUELREQ_KEY]).toEqual(S);
   }, 120_000);
 
-  it("Beleg absent pour la transaction (des deux côtés) : le SERVEUR refuse le premier, sans ligne ; le refus du client n'est jamais atteint", async () => {
+  it("Beleg absent pour la transaction (des deux côtés) : le CLIENT refuse le premier, sans appel ; le serveur le refuse aussi (appel direct), sans ligne", async () => {
     const { p, S, tx } = await weltMitBelegen({ ohneB: true });
-    // mesuré : l'ordre réel est ① porte serveur (refus 22023) — ② la porte du magasin n'est pas appelée
-    expect(await fehlerVon(entfernen(tx("b")))).toBe("Nur ein stellvertretend hochgeladener Tankbeleg kann entfernt werden");
-    expect(rpcAufrufe).toHaveLength(1);
+    // M9 c2 ① : hier, l'ordre réel était porte serveur (refus 22023) puis rien ; aujourd'hui la vue du client juge d'abord
+    expect(await fehlerVon(entfernen(tx("b")))).toBe("Kein Tankbeleg zu dieser Transaktion");
+    expect(rpcAufrufe).toHaveLength(0);
+    expect(await rpcDirekt("entfernen", `${p}-tx-b`)).toMatchObject({ data: null, error: { message: "Nur ein stellvertretend hochgeladener Tankbeleg kann entfernt werden", code: "22023" } });
     expect(await protokoll(`${p}-tx-b`)).toEqual([]);
     expect(MEM[FUELREQ_KEY]).toEqual(S);
   }, 120_000);
 
-  it("CONSTAT — protocole SANS écriture : le serveur voit le Beleg, la vue du client non (état en retard) → une ligne « entfernen » reste, state:fuelreq ne bouge pas", async () => {
+  it("① FAIT — le serveur voit le Beleg, la vue du client non (état en retard) : refus du CLIENT sans appel, AUCUNE ligne orpheline, state:fuelreq ne bouge pas", async () => {
     const { p, S, tx } = await weltMitBelegen();
     const vueClient = { ...S, belege: S.belege.filter((b) => b.transaktionId !== `${p}-tx-a`) };   // simulé : la copie du client n'a pas (encore) le Beleg
     MEM[FUELREQ_KEY] = structuredClone(vueClient);
-    // l'ordre du geste : protokollieren() D'ABORD (belegStellvertretend.js, appel de la porte serveur), la porte du magasin ENSUITE —
-    // stellvertretendAnwenden lève alors « Kein Tankbeleg » APRÈS que la ligne est écrite. Rien ne la compense.
+    // hier (base eeba17c1bc, mesuré) : protokollieren() D'ABORD, la porte du magasin ENSUITE — stellvertretendAnwenden levait
+    // « Kein Tankbeleg » APRÈS que la ligne « entfernen » était écrite. Aujourd'hui : le même refus, AVANT tout appel.
     expect(await fehlerVon(entfernen(tx("a")))).toBe("Kein Tankbeleg zu dieser Transaktion");
-    expect((await protokoll(`${p}-tx-a`)).map((z) => z.aktion)).toEqual(["hochladen", "entfernen"]);   // la ligne orpheline
-    expect(MEM[FUELREQ_KEY]).toEqual(vueClient);                                                    // aucune écriture
+    expect((await protokoll(`${p}-tx-a`)).map((z) => z.aktion)).toEqual(["hochladen"]);   // plus de ligne orpheline
+    expect(rpcAufrufe).toHaveLength(0);
+    expect(MEM[FUELREQ_KEY]).toEqual(vueClient);                                            // aucune écriture
   }, 120_000);
 
-  it("une Begründung trop courte : refusée, sans ligne ni écriture — MAIS par le serveur (le geste appelle la porte)", async () => {
+  it("② FAIT — une Begründung trop courte : refusée par le CLIENT, sans aucun appel (ni rpc, ni fichier) ; le serveur la refuse aussi (appel direct), sans ligne", async () => {
     const { p, S, tx } = await weltMitBelegen();
     expect(await fehlerVon(entfernen(tx("a"), { begruendung: "zu kurz" }))).toBe("Begründung ist Pflicht (mindestens 10 Zeichen)");
-    // CONSTAT (figé) : le geste n'a pas de contrôle propre de la Begründung (formularFehler n'est appelé que par le dialogue,
-    // qui n'offre pas « entfernen ») — un appel serveur part, et c'est lui qui refuse.
-    expect(rpcAufrufe).toHaveLength(1);
+    // hier (base, mesuré) : le geste n'avait pas de contrôle propre — un appel serveur partait, et c'est lui qui refusait
+    expect(rpcAufrufe).toHaveLength(0);
+    expect(gespeichert).toHaveLength(0);
+    // la porte serveur, contournant le geste : même refus, même texte
+    expect(await rpcDirekt("entfernen", `${p}-tx-a`, { p_begruendung: "zu kurz" })).toEqual({ data: null, error: { message: "Begründung ist Pflicht (mindestens 10 Zeichen)", code: "22023" } });
     expect(await protokoll(`${p}-tx-a`)).toHaveLength(1);
     expect(MEM[FUELREQ_KEY]).toEqual(S);
   }, 120_000);
 
-  it.fails("ATTENDU (non tenu aujourd'hui) — une Begründung trop courte est refusée AVANT tout appel", async () => {
+  it("ATTENDU (tenu, M9 c2) — une Begründung trop courte est refusée AVANT tout appel", async () => {
     const { tx } = await weltMitBelegen();
     await fehlerVon(entfernen(tx("a"), { begruendung: "zu kurz" }));
     expect(rpcAufrufe).toHaveLength(0);
   }, 120_000);
 
-  it("CONSTAT — même geste en « ersetzen », Begründung trop courte : le FICHIER est déposé avant le refus du serveur (fichier sans protocole)", async () => {
+  it("② les MÊMES bornes que 901700 l.87 (btrim des seuls espaces, char_length en caractères) : le client et le serveur rendent le même verdict, chaîne par chaîne", async () => {
+    const proben = [null, "", "zu kurz", "123456789", "1234567890", "   123456789   ", " 1234567890 ", "\t12345678\t", "\n123456789",
+      " 123456789", "äöüßÄÖÜéèê", "😀😀😀😀😀", "😀".repeat(10), "          ", "a        b"];
+    const urteil = [];
+    for (const x of proben) {
+      const r = await rpcDirekt("entfernen", "banc-keine-transaktion", { p_begruendung: x });   // la Begründung est jugée avant la transaction
+      const server = r.error && r.error.message === "Begründung ist Pflicht (mindestens 10 Zeichen)";
+      urteil.push([x, server, begruendungZuKurz(x)]);
+    }
+    expect(urteil.map(([x, s, c]) => [x, c])).toEqual(urteil.map(([x, s]) => [x, s]));
+    // témoins : la borne n'est ni plus large ni plus étroite que le serveur
+    expect(urteil.map(([, s]) => s)).toEqual([true, true, true, true, false, true, false, false, false, false, false, true, false, true, false]);
+  }, 120_000);
+
+  it("③ CONSTAT (aucun correctif) — « ersetzen » refusé par un motif que SEUL le serveur prononce (Beleg déjà contrôlé) : le FICHIER est déposé avant le refus (fichier sans protocole)", async () => {
     const { p, S, tx } = await weltMitBelegen();
+    const S2 = structuredClone(S); S2.belege[0].status = "angenommen";   // des deux côtés : la vue du client a le Beleg, elle ne juge pas son statut
+    await stand(S2);
     expect(await fehlerVon(belegStellvertretend({ repo: kraftstoffRepository, aktion: "ersetzen", file: {}, transaktion: tx("a"), maId: `${p}-ma-a`,
-      eingang: "email", begruendung: "zu kurz", belegDatum: "2026-11-20", belegBetrag: "40,00", akteurName: "Banc Büro" }))).toBe("Begründung ist Pflicht (mindestens 10 Zeichen)");
-    expect(gespeichert).toHaveLength(1);                                   // saveFile a eu lieu, avant protokollieren
-    expect((await q("select count(*)::int n from public.app_state where key = $1", ["file:" + gespeichert[0]]))[0].n).toBe(1);
+      eingang: "email", begruendung: "Lesbare Kopie per E-Mail erhalten", belegDatum: "2026-11-20", belegBetrag: "40,00", akteurName: "Banc Büro" })))
+      .toBe("Tankbeleg bereits geprüft — erst die Prüfung wieder öffnen");
+    expect(rpcAufrufe).toHaveLength(1);                                    // le refus vient du serveur
+    // CONSTAT (état actuel, inhérent) : saveFile a eu lieu AVANT protokollieren — la porte 901700 relit le fichier stocké
+    // (taille, SHA-256 recalculés, l.162-181), le fichier doit donc être là avant elle ; « hochladen » a le même ordre.
+    expect(gespeichert).toHaveLength(1);
+    expect((await q("select count(*)::int n from public.app_state where key = $1", ["file:" + gespeichert[0]]))[0].n).toBe(1);   // le fichier orphelin
     expect(await protokoll(`${p}-tx-a`)).toHaveLength(1);                   // aucune ligne « ersetzen »
-    expect(MEM[FUELREQ_KEY]).toEqual(S);
+    expect(MEM[FUELREQ_KEY]).toEqual(S2);
   }, 120_000);
 });
 
@@ -313,6 +340,79 @@ describe("④ témoin : le même geste en « ersetzen » sans Teilannahme", () =
     expect(MEM[FUELREQ_KEY].anfragen).toEqual(S.anfragen);
     expect(MEM[FUELREQ_KEY].belege[1]).toEqual(S.belege[1]);
     expect(MEM[FUELREQ_KEY].unbekanntesFeld).toEqual(S.unbekanntesFeld);
+    expect(await nachspielen()).toEqual({ ok: 1 });
+  }, 120_000);
+});
+
+// ============================================================
+//  M9 c2 (29.11.2026) — ① LE PROTOCOLE SERVEUR NE PART PLUS QUAND L'ÉCRITURE DU MAGASIN QUI LE SUIT ÉCHOUERAIT
+//  DE FAÇON PRÉVISIBLE, en « ersetzen » ET en « hochladen ». Sur la base (eeba17c1bc), chacun de ces cas laissait une
+//  ligne de protocole SANS écriture (et un fichier déposé) ; ici : refus du client, aucun appel, aucune ligne, aucun fichier.
+// ============================================================
+const ersetzen = (tx, maId) => belegStellvertretend({ repo: kraftstoffRepository, aktion: "ersetzen", file: {}, transaktion: tx, maId,
+  eingang: "email", begruendung: "Lesbare Kopie per E-Mail erhalten", eingangAm: null, belegDatum: "2026-11-20", belegBetrag: "40,00", liter: "",
+  abweichungGrund: null, akteurName: "Banc Büro" });
+const hochladen = (tx, maId) => belegStellvertretend({ repo: kraftstoffRepository, aktion: "hochladen", file: {}, transaktion: tx, maId,
+  eingang: "whatsapp", begruendung: "Foto per WhatsApp erhalten", eingangAm: null, belegDatum: "2026-11-20", belegBetrag: "30,00", liter: "",
+  abweichungGrund: null, akteurName: "Banc Büro" });
+/** La porte serveur appelée DIRECTEMENT (le geste contourné), sous la session courante. */
+const rpcDirekt = (aktion, transaktionId, extra = {}) => rpcPglite(RPC, { p_aktion: aktion, p_transaktion_id: transaktionId, p_datei_id: null,
+  p_datei_name: null, p_datei_groesse: null, p_sha256: null, p_eingang: "papier", p_begruendung: GRUND, p_eingang_am: null, p_beleg_datum: null,
+  p_beleg_betrag: null, p_liter: null, p_abweichung_grund: null, ...extra });
+const ohneAufruf = () => { expect(rpcAufrufe).toHaveLength(0); expect(gespeichert).toHaveLength(0); };
+
+describe("⑤ ① aucune ligne de protocole sans écriture du magasin (prévisible) — « ersetzen » et « hochladen »", () => {
+  it("ersetzen : le serveur voit le Beleg, la vue du client non → refus du client « Kein Tankbeleg zu dieser Transaktion », aucune ligne", async () => {
+    const { p, S, tx } = await weltMitBelegen();
+    const vueClient = { ...S, belege: S.belege.filter((b) => b.transaktionId !== `${p}-tx-a`) };
+    MEM[FUELREQ_KEY] = structuredClone(vueClient);
+    expect(await fehlerVon(ersetzen(tx("a"), `${p}-ma-a`))).toBe("Kein Tankbeleg zu dieser Transaktion");
+    expect((await protokoll(`${p}-tx-a`)).map((z) => z.aktion)).toEqual(["hochladen"]);   // base : ["hochladen", "ersetzen"]
+    ohneAufruf();
+    expect(MEM[FUELREQ_KEY]).toEqual(vueClient);
+  }, 120_000);
+
+  it("hochladen : le serveur n'a pas de Beleg, la vue du client en a un « eingereicht » → refus du client « Tankbeleg bereits eingereicht », aucune ligne", async () => {
+    const { p, S, tx } = await weltMitBelegen({ ohneB: true });
+    const vueClient = { ...S, belege: [...S.belege, { id: `${p}-b-b`, transaktionId: `${p}-tx-b`, dateiId: `${p}-d-x`, dateien: [`${p}-d-x`], status: "eingereicht", belegBetrag: 30 }] };
+    MEM[FUELREQ_KEY] = structuredClone(vueClient);
+    expect(await fehlerVon(hochladen(tx("b"), `${p}-ma-b`))).toBe("Tankbeleg bereits eingereicht");
+    expect(await protokoll(`${p}-tx-b`)).toEqual([]);                                     // base : une ligne « hochladen » orpheline
+    ohneAufruf();
+    expect(MEM[FUELREQ_KEY]).toEqual(vueClient);
+  }, 120_000);
+
+  it("hochladen : la transaction absente de la vue du client → refus du client « Transaktion nicht gefunden », aucune ligne", async () => {
+    const { p, S, tx } = await weltMitBelegen({ ohneB: true });
+    const vueClient = { ...S, transaktionen: S.transaktionen.filter((t) => t.id !== `${p}-tx-b`) };
+    MEM[FUELREQ_KEY] = structuredClone(vueClient);
+    expect(await fehlerVon(hochladen(tx("b"), `${p}-ma-b`))).toBe("Transaktion nicht gefunden");
+    expect(await protokoll(`${p}-tx-b`)).toEqual([]);
+    ohneAufruf();
+    expect(MEM[FUELREQ_KEY]).toEqual(vueClient);
+  }, 120_000);
+
+  for (const aktion of ["hochladen", "ersetzen"]) {
+    it(`${aktion} : la garde torWache « kraftstoff » de la porte refuserait (session serveur Kraftstoff, profil client Fahrgemeinschaft — simulé : profil changé) → refus du client, aucune ligne`, async () => {
+      const { p, S, tx } = await weltMitBelegen({ ohneB: aktion === "hochladen" });
+      wer = "kraftstoff"; setVerlaufAkteur({ name: "Banc", drole: KONTEN.fahrgemeinschaft.drole });   // le serveur accepterait ce compte
+      const x = aktion === "hochladen" ? "b" : "a";
+      expect(await fehlerVon(aktion === "hochladen" ? hochladen(tx(x), `${p}-ma-${x}`) : ersetzen(tx(x), `${p}-ma-${x}`)))
+        .toBe("Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Kraftstoff“ nicht schreiben");
+      expect((await protokoll(`${p}-tx-${x}`)).map((z) => z.aktion)).toEqual(aktion === "hochladen" ? [] : ["hochladen"]);   // base : + une ligne orpheline
+      ohneAufruf();
+      expect(MEM[FUELREQ_KEY]).toEqual(S);
+    }, 120_000);
+  }
+
+  it("témoin — hochladen sans écart de vue : une ligne « hochladen », le Beleg posé avec sa marque ; la garde serveur accepte l'écriture", async () => {
+    const { p, tx } = await weltMitBelegen({ ohneB: true });
+    const r = await hochladen(tx("b"), `${p}-ma-b`);
+    expect(rpcAufrufe).toHaveLength(1);
+    expect(gespeichert).toEqual([r.dateiId]);
+    expect((await protokoll(`${p}-tx-b`)).map((z) => [z.aktion, z.datei_id, z.sha256])).toEqual([["hochladen", r.dateiId, SHA2]]);
+    const b = MEM[FUELREQ_KEY].belege.find((x) => x.transaktionId === `${p}-tx-b`);
+    expect(b).toMatchObject({ status: "eingereicht", dateiId: r.dateiId, belegBetrag: 30, stellvertretend: { protokollId: r.protokoll.id, eingang: "whatsapp" } });
     expect(await nachspielen()).toEqual({ ok: 1 });
   }, 120_000);
 });
