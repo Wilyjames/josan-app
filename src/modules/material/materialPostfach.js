@@ -12,7 +12,7 @@
 // ============================================================
 import { mieteHinweiseVoll } from "./mieteEnde.js";
 import { istArchiviert } from "./miete.js";
-import { kautionOffenListe, kautionStand } from "./mieteKaution.js";
+import { kautionOffenListe, kautionStand } from "./mieteKaution.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const MATERIAL_POSTFACH_QUELLEN = Object.freeze([
   { id: "rueckgaben", label: "Rückgaben zu prüfen", herkunft: "Material · Ausgabe · Rückgabe", geste: "ar" },
@@ -34,7 +34,7 @@ export function materialPostfach({ mat = {}, heute = "", engpass = null, leser =
       if (!r || r.status !== "pruefung") continue;
       neu("rueckgabe_pruefen", "rueckgaben", { id: `rg:${r.id}`, titel: "Rückgabe prüfen", wer: r.maName || "—",
         was: [r.name, r.menge != null ? `${zahl(r.menge)}${r.einheit ? " " + r.einheit : ""}` : ""].filter(Boolean).join(" · "),
-        datum: tag(r.createdAt), stand: "wartet auf Prüfung" });
+        datum: instantTag(r.createdAt), stand: "wartet auf Prüfung" });   // M3 c3ox (29.11) : le JOUR DE BERLIN du dépôt (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
     }
   if (Array.isArray(m.inventar))
     for (const a of m.inventar) {
@@ -71,4 +71,14 @@ export function materialPostfach({ mat = {}, heute = "", engpass = null, leser =
   const quellen = MATERIAL_POSTFACH_QUELLEN.filter((q) => !q.geld || geld)
     .map((q) => ({ ...q, n: geladen[q.id] ? e.filter((x) => x.quelle === q.id).length : null }));
   return { eintraege: e, quellen };
+}
+
+/** M3 c3ox (29.11) — le JOUR DE BERLIN d'un instant (modèle : kraftstoff/belegStellvertretend.js `instantTag`).
+ *  Un jour seul (« 2026-11-20 ») reste ce jour ; un instant sans fuseau se lit en UTC ; illisible : null. */
+function instantTag(x) {
+  const s = String(x || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return null;
+  const b = berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z");
+  return /^\d{4}-\d{2}-\d{2}$/.test(b) ? b : null;
 }
