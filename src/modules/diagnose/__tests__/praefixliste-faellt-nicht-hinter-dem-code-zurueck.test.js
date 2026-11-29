@@ -306,6 +306,11 @@ const DYNAMISCHE_STELLEN = [
   //  l'écran Diagnose comptait un brouillon présent parmi les « Schlüssel außerhalb des Schemas ».
   //  Ajouté le 25.11.2026 (A-ersatz, AX) ; cas nommé plus bas (« les brouillons du Tagesbericht »).
   "modules/tagesbericht/entwurfAblage.js  k",
+  // 29.11.2026 (M9, relevé des rouges préexistants du train38) : la Schrift du lecteur (schrift.js, 26.11).
+  //  `lesen(key)` est l'aide de lecture du fichier ; ses SEULS appelants sont SCHRIFT_KEY (« tagesbericht:schrift »)
+  //  et GROESSE_KEY (« tagesbericht:schriftgroesse ») du même fichier, dans schriftLesen() — lu, sain.
+  //  Les deux noms eux-mêmes sont jugés par le cas « chaque clé que l'app écrit », pas ici.
+  "modules/tagesbericht/schrift.js  key",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {
