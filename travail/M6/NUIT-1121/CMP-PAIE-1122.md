@@ -600,3 +600,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Acceptés : 297 → 313, soit exactement les 16 objets de paie, nommés ; ausstehend 885 → 885.
   - docs/m02 sans e-mail, sans montant, sans terme de paie.
   - Rien de déployé : front et base inchangés. Le code prod reste au bundle de train34. (M3)
+- 29.11 · ORDRES DIRECTS de la propriétaire (08:10Z) : « Allume les signaux D2, active le compte du mitarbeiter, les factures entrantes sont enregistrées hors de l'app ».
+  - Compte KW49 (profil 9b6a2910) : aktiv=true en prod à 08:11:12Z, après un essai rollback identique ; trace verlauf_anhaengen « zugang_aktiviert » au compte Leitung. La garde de départ ne le redésactive pas.
+  - S45 Eingangsrechnung : CLOS, car les factures entrantes sont tenues hors de l'app. Aucune source, aucun lot.
+  - D2 : allumage des 7 clés restantes une par une, en cours (scratchpad/d2-allumage.sh). (M3)
