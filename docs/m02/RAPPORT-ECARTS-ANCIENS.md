@@ -114,3 +114,14 @@ Le critère : le nom contient lohn, urlaub, abwesen, zeitbefund, stundenzettel, 
 ## 5. Pour la suite (proposition, rien n'est fait)
 
 Le banc M02 est rouge depuis le 27.11 sans que personne ne l'ait vu. Il pourrait entrer dans la porte du train, avec la règle « une migration neuve = sa ligne `ausstehend` dans le même lot ».
+
+## 6. Fait le 29.11, sur la décision de M3 (bus m02e)
+
+- **Relevé** : M3 a joué `m02-manifest-releve.sql` à 07:21Z, en staging et en prod, en lecture seule.
+  - Les 20 versions sont toutes enregistrées.
+  - Les 225 objets sont identiques au dépôt, avec 0 manquant et 0 différent.
+- **209 objets hors paie** : ils sont reportés dans `manifest-produktion.json` à la valeur du dépôt, celle que la prod a montrée identique. Il n'y avait aucune ligne `ausstehend` à retirer.
+- **16 objets de paie** : ils sont déclarés un par un dans `akzeptiert` de `manifest-abweichungen.json`, avec la raison « paie, hors périmètre M3/M9, état constaté identique le 29.11 ». Ils ne sont ni reportés ni modifiés : leur ligne de référence est intacte.
+- **Résultat** : `node scripts/db-manifest.mjs vergleich` donne 0 écart, et le banc M02 est vert.
+- **Le banc ⑥** de `m02-manifest-releve-pglite.test.js` garde cette correction.
+- **Fichiers figés** : la preuve `docs/m02/ecarts-anciens.json` et le relevé restent à l'état d'avant la correction. Sans écart, `m02-ecarts-zuordnen.mjs` n'écrit plus rien.

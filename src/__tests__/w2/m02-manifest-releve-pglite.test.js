@@ -99,4 +99,24 @@ describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-r
     }
     expect(JSON.stringify(preuve)).not.toMatch(/CHECK \(|CREATE |begin|select /i);
   });
+
+  it("⑥ correction (M3 m02e) : 209 reportés à la valeur constatée ; les 16 de paie « akzeptiert » nommément, leur référence intacte", async () => {
+    const { createHash } = await import("node:crypto");
+    const md5 = (x) => createHash("md5").update(x, "utf8").digest("hex");
+    const preuve = JSON.parse(fs.readFileSync(path.join(RACINE, "docs/m02/ecarts-anciens.json"), "utf8")).objekte;
+    const prod = JSON.parse(fs.readFileSync(path.join(RACINE, "supabase/baseline/manifest-produktion.json"), "utf8")).schema;
+    const abw = JSON.parse(fs.readFileSync(path.join(RACINE, "supabase/baseline/manifest-abweichungen.json"), "utf8"));
+    const wert = (id) => { const i = id.indexOf(":"); return (prod[id.slice(0, i)] || {})[id.slice(i + 1)] ?? null; };
+    const paie = preuve.filter((o) => o.paie); const sonst = preuve.filter((o) => !o.paie);
+    expect([paie.length, sonst.length]).toEqual([16, 209]);
+    for (const o of sonst) {
+      expect(md5(wert(o.id) ?? ""), o.id).toBe(o.depot_md5);
+      expect(abw.akzeptiert[o.id], o.id).toBeUndefined();
+    }
+    for (const o of paie) {
+      expect(abw.akzeptiert[o.id], o.id).toMatch(/^paie, hors périmètre M3\/M9, état constaté identique le 29\.11/);
+      expect(wert(o.id) === null ? null : md5(wert(o.id)), o.id).toBe(o.produktion_md5);   // ni reporté ni modifié
+    }
+    for (const ids of Object.values(abw.ausstehend)) if (Array.isArray(ids)) for (const o of preuve) expect(ids).not.toContain(o.id);
+  });
 });

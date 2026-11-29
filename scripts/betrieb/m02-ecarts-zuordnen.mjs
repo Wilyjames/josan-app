@@ -10,6 +10,9 @@
 //   4) écrit docs/m02/ecarts-anciens.json (la preuve, objet par objet : sections, versions, md5, jamais un corps) et
 //      scripts/betrieb/m02-manifest-releve.sql (le relevé READ ONLY que M3 joue en prod).
 // Usage : node scripts/betrieb/m02-ecarts-zuordnen.mjs [--pruefen]   (--pruefen : n'écrit rien, sort 1 si les fichiers ont vieilli)
+// 29.11 (M3 m02e) : la correction est faite (209 objets reportés, 16 de paie « akzeptiert »). Il ne reste plus d'écart :
+//   la preuve docs/m02/ecarts-anciens.json et le relevé sont FIGÉS à l'état d'avant la correction ; sans écart, l'outil
+//   le dit et n'écrit rien (il ne sert de nouveau que si le banc M02 rougit).
 // =============================================================================
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -118,6 +121,10 @@ rollback;
 async function main() {
   const pruefen = process.argv.includes("--pruefen");
   const { objekte, soll } = await zuordnen();
+  if (!objekte.length) {
+    console.log("écarts M02 : aucun écart non accepté — la preuve du 29.11 reste figée, rien n'est écrit");
+    return;
+  }
   const json = JSON.stringify({
     _zweck: "Banc M02 : les écarts anciens, objet par objet (M3, bus t34p). Généré par scripts/betrieb/m02-ecarts-zuordnen.mjs. md5 de la ligne du manifeste, jamais un corps.",
     referenz_gelesen_am: soll.gelesen_am, referenz_letzte_migration: soll.migrationen[soll.migrationen.length - 1],
