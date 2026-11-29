@@ -11,7 +11,7 @@
 // (.hint seule, .hint.orange de material.js:132, .hint.kf-lbl-zusatz …) ne sont pas visées : elles gardent leur rendu.
 import { C } from "../tokens.js";
 
-const RACINES = [".shell .mat-mod", ".shell .mat-verf", ".shell .rf-kraft"];   // les racines de material.js:20, à l'identique
+const RACINES = [".shell .mat-mod", ".shell .mat-verf", ".shell .rf-kraft"];   // les racines de material.js:19, à l'identique (M9 29.11 : hier « :20 », relecture bq9q)
 
 export const REFONTE_HINT_FEHLER_CSS = `
 /* ---- REFONTE · .hint.rot sous les racines Material / Kraftstoff : l'erreur de styles.js:5321-5322, pas la note ---- */
