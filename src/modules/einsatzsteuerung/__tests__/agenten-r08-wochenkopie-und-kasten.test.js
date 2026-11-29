@@ -250,7 +250,9 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
     const LOGIC = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
     // CONF2-2 n°138 (21.11) : la lecture passe par zellEintrag(conf2, tag, NOM de la cellule, maId) — AUS = conf2[wKey(tag, cellule)], octet pour octet.
     // HF 19.11 (homonym-lesen, recalé n°452) : sous A22 (ma:homonym_kein_namensrueckfall), wochenEintrag d'abord — toujours la PERSONNE, son nom ou sa maId.
-    expect(LOGIC).toContain("const wk = conf2 && (a22 ? wochenEintrag(conf2, week.tag, e.name, e.maId, a22) : zellEintrag(conf2, week.tag, e.name, e.maId))");
+    // n°1059-F (0ca311966d, 23.11) : sous A22, l'entrée par maId se FUSIONNE avec l'entrée par nom (wochenEintragFusion), puis
+    //  mitFicheEintrag — toujours la PERSONNE (nom de la cellule et maId), jamais une position. Relevé du 29.11 (M9, rouges du train38).
+    expect(LOGIC).toContain("const wk = conf2 && (a22 ? mitFicheEintrag(wochenEintragFusion(conf2, week.tag, e.name, e.maId, a22), conf2, week.tag, e.name, e.maId) : zellEintrag(conf2, week.tag, e.name, e.maId));");
     const ZF = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "zellnameFiche.js"), "utf8");
     expect(ZF).toContain("const k = `${tag}_${namensSchluessel(zellName)}`;");   // la clé = jour + NOM, comme wKey
     expect(ZF).not.toMatch(/sKey\(|\.block\b|\bbi\b/);                       // aucun index de position

@@ -19,3 +19,16 @@ export function dispoNurEntwurf(patch) {
     .replace("setTxt((jetzt) => brouillonNachSenden(t, jetzt));", 'setTxt("");')).sort();
   return JSON.stringify(weg) === JSON.stringify(neu);
 }
+
+// 29.11.2026 (M9, relevé des rouges préexistants du train38, M3 t38p) : la même règle pour AudioBlase.jsx — seule passe la
+// lecture de la pièce AFFICHÉE au montage (lot vitesse 18.11, perf:datei_ansicht_merken, AUS = getFile tel quel) :
+// l'import de dateiFuerAnsicht (lib/dateiGemerkt.js) au lieu de getFile (lib/files.js), et le défaut de `ladeDatei`.
+// Toute autre ligne changée dans AudioBlase.jsx rougit, comme avant.
+export function audioBlaseNurAnsicht(patch) {
+  const zeilen = String(patch || "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
+  const weg = zeilen.filter((z) => z[0] === "-").map((z) => z.slice(1).trim()).sort();
+  const neu = zeilen.filter((z) => z[0] === "+").map((z) => z.slice(1).trim()
+    .replace(/^import \{ dateiFuerAnsicht \} from "\.\.\/\.\.\/\.\.\/lib\/dateiGemerkt\.js";.*$/, 'import { getFile } from "../../../lib/files.js";')
+    .replace("ladeDatei = dateiFuerAnsicht }", "ladeDatei = getFile }")).sort();
+  return JSON.stringify(weg) === JSON.stringify(neu);   // un retour à l'état de base (patch vide) passe aussi
+}
