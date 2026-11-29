@@ -36,7 +36,7 @@ export function BelegAblehnenDialog({ a, beleg, onBestaetigen = async () => {}, 
   return (
     <div className="modal-bg" role="dialog" aria-modal="true" aria-labelledby="kba-titel" data-anker="kraftstoff.beleg-ablehnen-dialog"
       onKeyDown={(e) => { if (e.key === "Escape" && !busy) onClose(); }}>
-      <div className="modal" style={{ maxWidth: 520, width: "100%", boxSizing: "border-box" }}>
+      <div className="modal">
         <div className="modal-h"><h3 id="kba-titel" style={{ margin: 0 }}>{tt("Beleg ablehnen")}</h3></div>
         <div className="modal-b">
           <p className="fns" style={{ marginTop: 0 }}>
@@ -51,7 +51,7 @@ export function BelegAblehnenDialog({ a, beleg, onBestaetigen = async () => {}, 
           <fieldset className="lbl" data-feld="grund" style={{ border: 0, padding: 0, margin: "8px 0" }}>
             <legend style={{ fontWeight: 600 }}>{tt("Grund")} *</legend>
             {ABLEHNUNG_GRUENDE.map((g, i) => (
-              <label key={g} style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 36 }}>
+              <label key={g} className="dup-tag-wahl">
                 <input ref={i === 0 ? erstes : undefined} type="radio" name="kba-grund" value={g} checked={f.grund === g}
                   onChange={() => setF((x) => ({ ...x, grund: g }))} /> {tt(g)}</label>))}
           </fieldset>

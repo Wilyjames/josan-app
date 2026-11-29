@@ -32,7 +32,7 @@ export function BelegTeilannahmeDialog({ a, beleg, onBestaetigen = async () => {
   return (
     <div className="modal-bg" role="dialog" aria-modal="true" aria-labelledby="kbt-titel" data-anker="kraftstoff.beleg-teilannahme-dialog"
       onKeyDown={(e) => { if (e.key === "Escape" && !busy) onClose(); }}>
-      <div className="modal" style={{ maxWidth: 520, width: "100%", boxSizing: "border-box" }}>
+      <div className="modal">
         <div className="modal-h"><h3 id="kbt-titel" style={{ margin: 0 }}>{tt("Teilweise annehmen")}</h3></div>
         <div className="modal-b">
           <p className="fns" style={{ marginTop: 0 }}>
@@ -44,7 +44,7 @@ export function BelegTeilannahmeDialog({ a, beleg, onBestaetigen = async () => {
           <fieldset className="lbl" data-feld="angenommen" style={{ border: 0, padding: 0, margin: "8px 0" }}>
             <legend style={{ fontWeight: 600 }}>{tt("Angenommene Dateien")} *</legend>
             {dateien.map((d, i) => (
-              <label key={d} style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 36 }}>
+              <label key={d} className="dup-tag-wahl">
                 <input type="checkbox" value={d} checked={f.angenommen.includes(d)} onChange={() => umschalten(d)} /> {tt("Datei")} {i + 1}</label>))}
           </fieldset>
           <FeldFehler x={fehlerVon("angenommen")} />
@@ -55,7 +55,7 @@ export function BelegTeilannahmeDialog({ a, beleg, onBestaetigen = async () => {
           <fieldset className="lbl" data-feld="grund" style={{ border: 0, padding: 0, margin: "8px 0" }}>
             <legend style={{ fontWeight: 600 }}>{tt("Grund für den abgelehnten Teil")} *</legend>
             {ABLEHNUNG_GRUENDE.map((g) => (
-              <label key={g} style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 36 }}>
+              <label key={g} className="dup-tag-wahl">
                 <input type="radio" name="kbt-grund" value={g} checked={f.grund === g} onChange={() => setF((x) => ({ ...x, grund: g }))} /> {tt(g)}</label>))}
           </fieldset>
           <FeldFehler x={fehlerVon("grund")} />

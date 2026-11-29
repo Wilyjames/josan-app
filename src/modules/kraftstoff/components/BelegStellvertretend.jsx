@@ -61,7 +61,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
 
   return (
     <div className="modal-bg" role="dialog" aria-modal="true" aria-labelledby="ksv-titel" data-anker="kraftstoff.beleg-stellvertretend-dialog">
-      <div className="modal" style={{ maxWidth: 560, width: "100%", boxSizing: "border-box" }}>
+      <div className="modal">
         <div className="modal-h"><h3 id="ksv-titel" style={{ margin: 0 }}>{tt(ersetzen ? "Beleg für Mitarbeiter ersetzen" : "Beleg für Mitarbeiter hochladen")}</h3></div>
         <div className="modal-b">
         <p className="hint">{tt("Wird vollständig protokolliert (wer, wann, Kanal, Grund, SHA-256). Eigene Transaktionen sind ausgeschlossen.")}</p>
@@ -166,7 +166,7 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
         {fehler && <div className="hint rot">{fehler}</div>}
         <div className="kf-liste">{liste.map((z) => (
           <div key={z.id} className="kf-item" data-zeile={z.id} style={{ overflowWrap: "anywhere" }}>
-            <div className="kf-item-k"><b>{tt({ hochladen: "Hochgeladen", ersetzen: "Ersetzt", entfernen: "Entfernt" }[z.aktion] || z.aktion)}</b>
+            <div className="kf-item-h"><b>{tt({ hochladen: "Hochgeladen", ersetzen: "Ersetzt", entfernen: "Entfernt" }[z.aktion] || z.aktion)}</b>
               {" · "}{new Date(z.am).toLocaleString("de-DE")}{" · "}{n(z.akteur)}{z.akteur_rolle ? " (" + z.akteur_rolle + ")" : ""}
               {z.abweichung && <span className="kf-chip rot" style={{ marginLeft: 6 }}>{tt("Abweichung")}</span>}</div>
             <div className="kf-item-z"><span style={{ marginRight: 10 }}>{tt("Mitarbeiter")}: <b>{n(z.mitarbeiter_id)}</b></span><span style={{ marginRight: 10 }}>{tt("Transaktion")}: {z.transaktion_id}</span>
