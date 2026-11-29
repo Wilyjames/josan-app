@@ -131,7 +131,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
                     <button className="btn-ghost sm" style={{ marginTop: 6 }} onClick={() => { stopKamera(); setKamera(false); }}>{tt("Kamera stoppen")}</button>
                   </div>}
               {kameraFehler ? (
-                <p className="hint" role="alert" data-anker="material.kamera-fehler" style={{ marginTop: 8 }}>
+                <p className="hint rot" role="alert" data-anker="material.kamera-fehler" style={{ marginTop: 8 }}>{/* M9 (29.11) : l'échec de la caméra (role="alert") est une ERREUR — .hint.rot, comme dans la maison (hier : .hint, note pointillée) */}
                   {kameraFehler.text}
                   {kameraFehler.code ? <span data-anker="material.kamera-code"> ({kameraFehler.code})</span> : null}
                 </p>
