@@ -60,7 +60,7 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
-import { tagesberichtAblaufAn, netzFuerProfil, vorschlagFuerProfil, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAblaufAn, netzFuerProfil, vorschlagFuerKonto, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import { tagesberichtRueckgabeAn } from "../schalter.js";
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
 import WochenVorrat from "./WochenVorrat.jsx";
@@ -227,7 +227,7 @@ function funktionenText(bericht, datum) {
 
 /**
  * @param {{ profil:string|null, nurLesen?:boolean, nameAnzeige?:string, bandMelden?:boolean,
- *           datum?:string, ansicht?:"jahr"|"monat"|"kw"|"tag", heute?:string }} props
+ *           datum?:string, ansicht?:"jahr"|"monat"|"kw"|"tag", heute?:string, account?:object|null }} props
  *   profil null = soi ; nameAnzeige : le texte du titre (sinon « Mein Tagesbericht ») ;
  *   bandMelden : false = rien n'est annoncé à la bande (défaut : oui, sauf en nurLesen) ;
  *   datum / ansicht : le jour et la vue d'ouverture (PersonLeser, A7 : l'appelant change la `key`
@@ -235,7 +235,7 @@ function funktionenText(bericht, datum) {
  *   heute : le jour de Berlin (par défaut aujourd'hui ; sert aux bancs).
  */
 export default function MeinTagesbericht({ profil = null, nurLesen = false, nameAnzeige, bandMelden, datum: startDatum,
-  ansicht: startAnsicht, heute: heuteProp, onSchwaerzen, vorratWelt = null, drole = "", planMontag = null }) {
+  ansicht: startAnsicht, heute: heuteProp, onSchwaerzen, vorratWelt = null, drole = "", planMontag = null, account = null }) {
   const heute = heuteProp || heuteIso();
   const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
   // M8 heute (HOTFIX 27.11, demande de la propriétaire) : sous tagesbericht:design, SA saisie (ni lecture, ni profil
@@ -265,7 +265,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   // M3 h403 : le Vorschlag (HerkunftQuelle, le panneau) au Büro seul — un profil DONNÉ qui n'y a pas droit (la Leitung,
   //  ce qui n'est pas un profil du bureau ; le serveur les refuse : 42501) ne monte rien ; le Büro : aucune prop de plus
   //  (l'éditeur d'hier, à l'octet). Sans profil donné (l'app le donne toujours ; les bancs d'empreintes non) : l'éditeur d'hier.
-  const vorschlagProp = drole && !vorschlagFuerProfil(drole) ? { vorschlagErlaubt: false } : {};
+  const vorschlagProp = drole && !vorschlagFuerKonto(drole, account) ? { vorschlagErlaubt: false } : {};   // M9 : et aucun profil du compte n'est la Leitung (l'UNION du serveur)
   const uebergabeNotiz = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
   // Konzept-Rest B : la Rückgabe-Notiz (clé tagesbericht:rueckgabe) vit dans la même case que l'Übergabe ; les deux clés
   //  AUS : `uebergabe` est celui d'hier, mêmes octets

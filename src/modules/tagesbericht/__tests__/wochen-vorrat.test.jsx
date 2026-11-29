@@ -347,8 +347,8 @@ describe("⑤ le câblage : docs/tagesbericht/C-APP-PATCH.md (une ligne remplac�
     // m3/tb-app2 (jeton M8) : SIGNALE-APP-PATCH se pose DANS la même ligne, sur l'« après » de C ; défait, c'est l'« après » de C
     const sig = patchStand().SIGNALE;
     expect(sig.map((b) => b.n)).toEqual([6127]);
-    expect(sig[0].vorher).toBe(B[0].nachher);
-    expect(app.split("\n")[6126]).toBe(sig[0].nachher);
+    expect(sig[0].vorher).toBe(B[0].nachher); const her = patchStand().HERKUNFT; expect(her.map((b) => b.n)).toEqual([6127]); expect(her[0].vorher).toBe(sig[0].nachher);   // M9 : HERKUNFT sur l'« après » de SIGNALE
+    expect(app.split("\n")[6126]).toBe(her[0].nachher);
     expect(sig[0].nachher.replace(sig[0].extrait.nach, sig[0].extrait.vor)).toBe(B[0].nachher);
     expect(awkNR(app)).toBe(22520);
   });

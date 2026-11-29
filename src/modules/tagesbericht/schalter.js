@@ -516,3 +516,23 @@ export const STATUS_ALLEIN_SCHALTER = "tagesbericht:status_allein_1128";
 export function tagesberichtStatusAlleinAn() {
   try { return tagesberichtAn() && schalterAn(STATUS_ALLEIN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  M9 herkunft-mehrprofil (29.11.2026) — le 403 de tagesbericht_herkunft_lesen pour un compte À PLUSIEURS PROFILS.
+//  Le serveur (tagesbericht_konto, 20261124210000) juge sonder.vollzugriff par hat_recht_fuer sur l'UNION de rollen_von
+//  (profiles.rolle + drole + droles, l'interrupteur rechte_nur_aktives_profil étant absent) : un compte Büro dont UN
+//  profil, même secondaire, est la Leitung reçoit 'leitung', puis 42501 de tagesbericht_vorschlag_konto. Le front ne
+//  jugeait que le profil ACTIF : il montait HerkunftQuelle / useVorschlag pour rien. Ici, la même règle que
+//  vorschlagFuerProfil, ET aucun profil du compte n'est la Leitung (istAdmin, le même droit sonder.vollzugriff).
+//  Les profils : account.drole PLUS droleListe(account) (qui ignore drole quand droles est rempli). Sans compte : la
+//  porte d'hier (vorschlagFuerProfil). Erreur : faux. Aucun droit neuf, aucune migration.
+// ============================================================
+/** Le Vorschlag pour ce profil actif ET ce compte : faux dès qu'un profil du compte a sonder.vollzugriff. */
+export function vorschlagFuerKonto(drole, account) {
+  try {
+    if (vorschlagFuerProfil(drole) !== true) return false;
+    if (account == null) return true;
+    const profile = [account.drole, ...droleListe(account)];
+    return !profile.some((d) => istProfil(d) === true && istAdmin(d) === true);
+  } catch { return false; }
+}

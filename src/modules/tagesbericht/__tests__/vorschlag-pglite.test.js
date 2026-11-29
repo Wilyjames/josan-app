@@ -26,7 +26,7 @@
 //     role_permissions intact ; texte de la migration : aucun DELETE, aucun droit, aucune écriture event_log /
 //     app_state, aucun nom de table ou fonction de la paie, des congés, des absences, des constats ou feuilles
 //     d'heures (commentaires compris), aucun appel de modèle de langue
-//   ⑩ aller → retour (fonctions parties, colonnes et valeurs gardées, la base marche) → re-aller
+//   ⑩ aller → retour (fonctions parties, colonnes et valeurs gardées, la base marche) → re-aller ;   ⑪ (M9) un compte à plusieurs profils : l'UNION de rollen_von → 42501 (constat serveur figé)
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -568,5 +568,61 @@ describe("Tagesbericht · F2 · Vorschlag", () => {
     expect(await herkunftLesen("bea", HEUTE)).toEqual(herkunft);
     expect((await lesen("carl", HEUTE)).abgewaehlt).toBe(true);
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
+  });
+});
+
+// ============================================================
+//  ⑪ M9 herkunft-mehrprofil (29.11) — LE CONSTAT SERVEUR, figé (aucune migration ne change) : un compte Büro à PLUSIEURS
+//   profils (role disposition, drole verwaltung, droles {verwaltung, chefin}) est jugé sur l'UNION de rollen_von
+//   (rolle + drole + droles) : hat_recht_fuer(sonder.vollzugriff) le dit 'leitung' → 42501 sur les 4 RPC, alors que
+//   son profil ACTIF est du bureau. Le même compte sans chefin : le Büro, lu ('ok'). Sous rechte_nur_aktives_profil
+//   (absent en prod, posé ici le temps d'une mesure, puis retiré) : seul le profil actif compte → 'ok'. Le front
+//   (vorschlagFuerKonto, vorschlag-profil.test.jsx ④) ne monte donc rien pour un tel compte. DONNÉES INVENTÉES.
+// ============================================================
+describe("Tagesbericht · F2 · Vorschlag · ⑪ compte à plusieurs profils (M9)", () => {
+  const MEHR = { sub: uid(41), email: "mehrprofil.konto@tbvs.test" };
+  const alsMehr = async (fn) => {
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: MEHR.sub, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+  };
+  const mehr = (sql, p) => alsMehr(() => q(sql, p)).then((r) => r[0].r);
+  const droles = (liste) => q("update public.profiles set droles = $2::text[] where id = $1", [MEHR.sub, liste]);
+  const vier = async () => [
+    await code(mehr("select public.tagesbericht_vorschlag_lesen($1) r", [HEUTE])),
+    await code(mehr("select public.tagesbericht_herkunft_lesen($1) r", ["2026-11-18"])),
+    await code(mehr("select public.tagesbericht_herkunft_setzen($1, $2, $3, $4) r", ["2026-11-18", T.tank, "erledigt", "vorschlag"])),
+    await code(mehr("select public.tagesbericht_vorschlag_abwahl($1) r", [false])),
+  ];
+
+  it("profil actif verwaltung, chefin en profil secondaire : 'leitung' par l'UNION → 42501 ; sans chefin : le Büro", async () => {
+    await schalter(AN);
+    expect(await q("select key from public.app_config where key = 'rechte_nur_aktives_profil'"), "l'interrupteur est absent, comme en prod").toEqual([]);
+    await db.query("insert into auth.users (id, email) values ($1, $2)", [MEHR.sub, MEHR.email]);
+    await db.query("insert into public.profiles (id, email, role, drole, droles, name, aktiv) values ($1, $2, 'disposition', 'verwaltung', $3::text[], 'Konto Mehrprofil', true)",
+      [MEHR.sub, MEHR.email, ["verwaltung", "chefin"]]);
+    expect((await eins("select public.hat_recht_fuer($1, 'sonder.vollzugriff') v", [MEHR.sub])).v, "l'UNION porte la Leitung").toBe(true);
+    const vorher = await stand();
+    // tagesbericht_herkunft_lesen (le 403 du relevé) et les trois autres : 42501
+    expect(await vier()).toEqual(["42501", "42501", "42501", "42501"]);
+    expect(await stand(), "rien écrit").toEqual(vorher);
+    // le même compte, profil Büro seul : le serveur le lit (la provenance d'un jour sans ligne : vide)
+    await droles(["verwaltung"]);
+    expect((await eins("select public.hat_recht_fuer($1, 'sonder.vollzugriff') v", [MEHR.sub])).v).toBe(false);
+    expect(await mehr("select public.tagesbericht_herkunft_lesen($1) r", ["2026-11-18"])).toEqual({ datum: "2026-11-18", herkunft: {} });
+    await droles(["verwaltung", "chefin"]);
+    expect(await code(mehr("select public.tagesbericht_herkunft_lesen($1) r", ["2026-11-18"]))).toBe("42501");
+  });
+
+  it("le jour où rechte_nur_aktives_profil sera allumé : seul le profil actif compte → le serveur lit ; retiré : 42501 de nouveau", async () => {
+    await schalter(AN);
+    await q("insert into public.app_config (key, value) values ('rechte_nur_aktives_profil', '\"an\"'::jsonb)");
+    try {
+      expect((await eins("select public.hat_recht_fuer($1, 'sonder.vollzugriff') v", [MEHR.sub])).v).toBe(false);
+      expect(await mehr("select public.tagesbericht_herkunft_lesen($1) r", ["2026-11-18"])).toEqual({ datum: "2026-11-18", herkunft: {} });
+    } finally {
+      await q("delete from public.app_config where key = 'rechte_nur_aktives_profil'");
+    }
+    expect(await code(mehr("select public.tagesbericht_herkunft_lesen($1) r", ["2026-11-18"]))).toBe("42501");
   });
 });
