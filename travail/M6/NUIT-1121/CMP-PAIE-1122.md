@@ -522,3 +522,11 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
     - edge .2 à 01:20:47Z ; S96 ja/1 (rollback puis commit) : 161 décisions, stufe max 1 ;
     - netz_tuev an à 01:20:58Z : carte EGAL cible 1229 (md5 938f22235d48), cmp IDENTIQUE, +5 : 0 cloche, 0 erreur ;
     - passage : 1 fait TÜV, neu 1, 14 propositions ouvertes, ungueltig 0. (M3)
+- 29.11 · TRAIN28 m3/train28 @1523296a27 (base prod 86b7f63793) = m9/netz-g6 : G6, 4 fonctions D2 sans cast de date (20261129900300–900600) ; G7, G8, affichage TÜV.
+  - GO indépendant : GO. Bancs : 184 fichiers / 3732 tests.
+  - Staging : 4 migrations posées à 01:43:07Z ; faits des 4 RPC identiques avant et après (md5).
+  - ÉCART D'ORDRE : le premier deploy du front staging (01:50Z) s'est arrêté sur CMP-E2 (disque plein, 706 Mo). Ma commande enchaînée a quand même posé les 4 migrations en PROD à 01:50:28Z (rc=0 ×4), avant le front staging.
+    - Sans conséquence : migrations déjà posées et vérifiées en staging, GO donné ; faits prod identiques avant et après (fuhrpark 1 b8eddb8662, les autres 0).
+    - Correction : 10 worktrees périmés retirés (28 Go libres). Désormais : chaque étape de pose en commande séparée, jamais enchaînée sans &&.
+  - Front : staging à 01:53:38Z (index-D5JiC-Pe.js), cmp IDENTIQUE ; prod à 01:55Z, même bundle, carte INCHANGÉE 1229, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
+  - Passage netz prod : 200, ungueltig 0. Pas de redéploiement edge (G8). (M3)
