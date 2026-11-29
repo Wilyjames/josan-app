@@ -32,7 +32,7 @@ import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 import { packWeek, unpackWeek, weekEinsaetze } from "../../lib/woche.js";
 import { kopieStempeln } from "../../lib/planKopie.js";
 import { berlinTag } from "../../lib/dates.js";
-import { weltFuerMa, planAnAlleSenden, planSendenLage, nichtGesendeteSchichten, letzterVersand, waPersonGesendet, schichtFreigegeben } from "../../modules/einsatzsteuerung/planSenden.js";
+import { weltFuerMa, planAnAlleSenden, planSendenLage, nichtGesendeteSchichten, letzterVersand, waPersonGesendet, schichtFreigegeben, waGesendet } from "../../modules/einsatzsteuerung/planSenden.js";
 import { offeneEmpfaenger } from "../../modules/einsatzsteuerung/planStille.js";
 
 // ---- la plage : lundi = minuit de BERLIN -------------------------------------------------------------
@@ -376,6 +376,22 @@ describe("M9 B6bis · les bords de la clé « <tag>#<maId> »", () => {
     expect(zeilenT).toEqual(Object.keys(ohneRauten(s.wa)).sort());
     expect((await db.query("select count(*)::int n from public.wochenplan_versand where woche_tag like '%#%' or name_schluessel like '%#%'")).rows[0].n).toBe(0);
     await db.exec("delete from public.wochenplan_versand; delete from public.kv_spiegel_fehler where domaene = 'wa'");
+  });
+
+  it("⑯ le lien wa.me (waGesendet, App.jsx 13024 sous mae:client) écrit AUSSI la clé « # », réécrite → ses 3 cases ; ses clés par nom comme avant", async () => {
+    uhr(JETZT);
+    const w0 = woche(KW46, zeilen(KW46, EINS, ALT));
+    const st = { mitarbeiter: [{ id: EINS.maId, name: ALT }] };
+    let wa = {}, ohne = {};
+    vi.setSystemTime(new Date(ENVOI));
+    const ok = await waGesendet({ week: w0, eins: weekEinsaetze(w0), name: ALT, stammdaten: st, waState: {},
+      setWaState: (f) => { wa = f(wa); return true; }, setWaOhne: async (f) => { ohne = f(ohne); return true; } });
+    uhr(JETZT);
+    expect(ok).toBe(true);
+    expect(wa).toEqual({ [`${KW46.tag}_${nk(ALT)}`]: ENVOI, [`${KW46.tag}#${EINS.maId}`]: { am: ENVOI, s: KW46.tage.map((d) => `s46-0-${d}`) } });
+    await lage({ w: umschreiben(w0, { vonMaId: EINS.maId, name: EINS.name }, REECRIT), wa });
+    expect(zellen(await plan(EINS, KW46), EINS.maId), "serveur").toEqual(erwartet(KW46));
+    expect(await bildschirm(EINS, KW46), "écran").toEqual(KW46.tage);
   });
 });
 

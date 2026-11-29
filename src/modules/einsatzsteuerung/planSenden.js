@@ -784,8 +784,8 @@ export async function waGesendet({ week, eins, name, stammdaten, waState, setWaS
     return Object.keys(o).length ? { ...b, ...o } : b;
   });
   if (!ok) return false;
-  if (!Object.keys(e).length) return true;
-  return setWaState((p) => ({ ...(p || {}), ...e, ...waMaIdEintraege(week, eins, [{ name, maId: (ficheFuer(stammdaten, name, eins) || {}).id }], Object.keys(e), t) }));   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
+  if (!Object.keys(e).length) return true; Object.assign(e, waMaIdEintraege(week, eins, [{ name, maId: (ficheFuer(stammdaten, name, eins) || {}).id }], Object.keys(e), t));   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
+  return setWaState((p) => ({ ...(p || {}), ...e }));
 }
 /** Ce que la ligne de la personne doit dire en plus : « ohneAkte » (nicht zustellbar),
  *  « inApp » (le wa.me ne peut pas solder une clé partagée — limite m1), ou null. */
