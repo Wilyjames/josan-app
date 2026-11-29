@@ -35,7 +35,7 @@ const V = [
   { id: "33333333-3333-4333-8333-333333333333", tun: "starten", ablauf_id: "rechnung_verfolgung", nr: null, anlass: "rechnung:ausgang_ueberfaellig:RE-2026-101",
     quelle: "ereignis:rechnung:ausgang_ueberfaellig", draht_id: "S43", stufe: 1, erstellt_am: "2026-12-01T08:15:00Z" },
 ];
-const html = (p) => renderToStaticMarkup(createElement(NetzVorschlaege, p));
+const JETZT = Date.parse("2026-12-02T10:00:00Z"); const html = (p) => renderToStaticMarkup(createElement(NetzVorschlaege, { jetzt: JETZT, ...p }));   // M9 : horloge fixe (sinon rouge le 13.12 / le 15.12, les propositions passant « Älter als 14 Tage »)
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const repoMit = (antwort = (x) => x) => ({ lesen: vi.fn(async () => V), entscheiden: vi.fn(async ({ id, stand }) => antwort({ id, stand })) });
 
