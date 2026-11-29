@@ -136,7 +136,7 @@ function EntwuerfeWartend({ liste, onGehZu = null }) {
           <span className="sx-tun-ic sx-ton-info"><i className="sx-dot" aria-hidden="true" /></span>
           <span className="sx-tun-text">
             <b className="sx-tun-verb">{tt("Wartet auf dein Ja")}</b>
-            <span className="sx-tun-sub"><span>{e.titel}{e.seit ? ` · ${tt("seit")} ${anzeigeTag(String(e.seit).slice(0, 10))}` : ""}</span></span>
+            <span className="sx-tun-sub"><span>{e.titel}{e.seit ? ` · ${tt("seit")} ${anzeigeTag(c3oxUtc(e.seit)) /* M3 c3ox (29.11) : le JOUR DE BERLIN, anzeigeTag lit l'instant (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}` : ""}</span></span>
           </span>
           <StartIcon name="rechts" className="sx-chevron" groesse={18} />
         </>);
@@ -574,3 +574,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
   if (!an) return true;
   try { return ansichtenVon(drole).includes("projekte"); } catch { return false; }
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }
