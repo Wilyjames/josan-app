@@ -576,3 +576,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Prod : 901400 à 04:32:15Z rc=0 ; faits identiques (fuhrpark 1 b8eddb8662) ; passage 200, ungueltig 0.
   - Aucun fichier src hors tests : pas de deploy front, pas de redéploiement edge.
   - 8 worktrees périmés retirés (31 Go libres). (M3)
+- 29.11 · TRAIN33 m3/train33 @ecc0f5a357 (base prod 06ec53f750) = m9/netz-mangel-g11 : G11 Mangel, ✓/👍 seuls = vide, espaces Unicode et BOM (20261129901500, clé AUS).
+  - GO indépendant : GO. Bancs : 191 fichiers / 3764 tests.
+  - Staging : 901500 posée à 05:05:10Z, faits identiques.
+  - Prod : 901500 à 05:11:30Z rc=0, faits identiques.
+  - Seuls des tests changent dans src : pas de front, pas d'edge. Dernière retouche Mangel sans cas réel. (M3)
