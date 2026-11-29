@@ -7,22 +7,31 @@
 //  RIEN NE DÉMARRE SEUL : aucun départ sans le clic de la GF ; aucun geste en lot. Textes en allemand, texte brut,
 //  aucun lien (P5), aucune liste native, aucun nom de personne. Sans proposition : la Leitung lit « Keine offenen
 //  Vorschläge. » ; le Büro ne voit rien. Les classes : celles des cartes Abläufe (la feuille du module est gelée). Lecture refusée (42501 : clé éteinte, compte sans droit) : rien n'est rendu.
+//  Péremption, temps 1 (M3 tnpa, 29.11) : AUCUN verworfen automatique. Les propositions ouvertes depuis 14 jours ou plus
+//  vont dans un groupe REPLIÉ « Älter als 14 Tage (n) » (un bouton tb-knopf, aria-expanded), sous la liste, triées par
+//  date (la plus ancienne d'abord) ; ouvert, chaque proposition s'y décide comme les autres. `jetzt` (ms) : l'horloge
+//  (bancs) ; sans lui, Date.now() au montage. `startAltOffen` (bancs) : le groupe s'ouvre déplié.
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
-import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT } from "../netzVorschlaege.js";
+import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
+  nachAlter } from "../netzVorschlaege.js";
 
 const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
 const datumDe = (iso) => { const s = String(iso || ""); return /^\d{4}-\d{2}-\d{2}/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
 const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.fehler ? String(r.fehler) : "");
 
 /** @param {{ darfEntscheiden?: boolean, modelle?: object[], funktionen?: object[], ich?: object, repo?: object,
- *           gesten?: object, start?: object[] | null, startStand?: object | null, onGestartet?: Function }} props
+ *           gesten?: object, start?: object[] | null, startStand?: object | null, onGestartet?: Function,
+ *           jetzt?: number | null, startAltOffen?: boolean }} props
  *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage.
  *  `startStand` : le « Netz-Stand » d'ouverture (bancs) ; sans lui, la Leitung le lit au montage (le Büro jamais). */
 export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
-  start = null, startStand = null, onGestartet = null } = {}) {
+  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false } = {}) {
+  const altId = useId();
+  const [uhr] = useState(() => (jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : Date.now()));
+  const [altOffen, setAltOffen] = useState(() => startAltOffen === true);
   const [liste, setListe] = useState(() => (Array.isArray(start) ? start : null));
   // Netz-Stand (20261129900700) : Leitung seule ; une lecture refusée ou en erreur ne montre RIEN (le bloc est un plus)
   const [stand, setStand] = useState(() => (darfEntscheiden ? standText(startStand) : null));
@@ -78,8 +87,31 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     if (ok) setMeldung({ fehler: false, text: tt("Neu geladen.") });
   };
 
+  const eintrag = (v) => {
+    const t = vorschlagText(v, { modelle, funktionen });
+    return (
+      <li key={v.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-netz-art={t.art}>
+        <div className="tb-ablauf-titel"><span className="tb-ablauf-stand">{tt(ART_TEXT[t.art] || t.art)}</span>{" · "}{t.titel}</div>
+        <div className="tb-ablauf-name">{tt("Anlass")}: {t.anlass}{" · "}{tt("Quelle")}: {t.quelle}{datumDe(v.erstellt_am) ? ` · ${tt("seit")} ${datumDe(v.erstellt_am)}` : ""}</div>
+        {t.wenn ? <div className="tb-ablauf-name">{tt("Bedingung")}: {t.wenn}</div> : null}
+        {t.art !== "starten" ? <div className="tb-hinweis">{tt("„Annehmen“ vermerkt nur die Entscheidung; den Schritt erledigt der laufende Ablauf.")}</div> : null}
+        {t.vorlageFehlt ? <div className="tb-fehler">{tt("Die Vorlage dieses Ablaufs fehlt oder ist archiviert.")}</div> : null}
+        {darfEntscheiden ? (
+          <div className="tb-ablauf-aktion">
+            <button type="button" className="tb-knopf" data-geste="annehmen" disabled={laeuft || t.vorlageFehlt}
+              onClick={() => geste(() => annehmen({ vorschlag: v, modelle, funktionen, ich, gesten, repo }),
+                t.art === "starten" ? "Ablauf gestartet, Vorschlag angenommen." : "Vorschlag angenommen.")}>{tt("Annehmen")}</button>{" "}
+            <button type="button" className="tb-knopf" data-geste="verwerfen" disabled={laeuft}
+              onClick={() => geste(() => verwerfen({ vorschlag: v, repo }), "Vorschlag verworfen.")}>{tt("Verwerfen")}</button>
+          </div>
+        ) : null}
+      </li>
+    );
+  };
+
   if (still) return null;
   if (!darfEntscheiden && (!Array.isArray(liste) || !liste.length) && !lesefehler) return null;
+  const { frisch, alt } = nachAlter(liste, uhr);   // NETZ_ALT_TAGE = 14 (le texte du bouton le dit)
 
   return (
     <section className="tb-ablauf" aria-label={tt("Vorschläge des Netzes")} data-anker="tagesbericht.netz">
@@ -99,31 +131,14 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
       ) : null}
       {Array.isArray(liste) && !liste.length && !lesefehler ? <p className="tb-hinweis">{tt("Keine offenen Vorschläge.")}</p> : null}
       {liste === null && !lesefehler ? <p className="tb-hinweis">{tt("Vorschläge werden geladen …")}</p> : null}
-      {Array.isArray(liste) && liste.length ? (
-        <ul className="tb-ablauf-schritte">
-          {liste.map((v) => {
-            const t = vorschlagText(v, { modelle, funktionen });
-            return (
-              <li key={v.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-netz-art={t.art}>
-                <div className="tb-ablauf-titel"><span className="tb-ablauf-stand">{tt(ART_TEXT[t.art] || t.art)}</span>{" · "}{t.titel}</div>
-                <div className="tb-ablauf-name">{tt("Anlass")}: {t.anlass}{" · "}{tt("Quelle")}: {t.quelle}{datumDe(v.erstellt_am) ? ` · ${tt("seit")} ${datumDe(v.erstellt_am)}` : ""}</div>
-                {t.wenn ? <div className="tb-ablauf-name">{tt("Bedingung")}: {t.wenn}</div> : null}
-                {t.art !== "starten" ? <div className="tb-hinweis">{tt("„Annehmen“ vermerkt nur die Entscheidung; den Schritt erledigt der laufende Ablauf.")}</div> : null}
-                {t.vorlageFehlt ? <div className="tb-fehler">{tt("Die Vorlage dieses Ablaufs fehlt oder ist archiviert.")}</div> : null}
-                {darfEntscheiden ? (
-                  <div className="tb-ablauf-aktion">
-                    <button type="button" className="tb-knopf" data-geste="annehmen" disabled={laeuft || t.vorlageFehlt}
-                      onClick={() => geste(() => annehmen({ vorschlag: v, modelle, funktionen, ich, gesten, repo }),
-                        t.art === "starten" ? "Ablauf gestartet, Vorschlag angenommen." : "Vorschlag angenommen.")}>{tt("Annehmen")}</button>{" "}
-                    <button type="button" className="tb-knopf" data-geste="verwerfen" disabled={laeuft}
-                      onClick={() => geste(() => verwerfen({ vorschlag: v, repo }), "Vorschlag verworfen.")}>{tt("Verwerfen")}</button>
-                  </div>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
+      {frisch.length ? <ul className="tb-ablauf-schritte">{frisch.map(eintrag)}</ul> : null}
+      {alt.length ? (
+        <div className="tb-ablauf-aktion" data-anker="tagesbericht.netz.alt">
+          <button type="button" className="tb-knopf" aria-expanded={altOffen} aria-controls={altId}
+            onClick={() => setAltOffen((o) => !o)}>{tt("Älter als 14 Tage")} ({alt.length})</button>
+        </div>
       ) : null}
+      {alt.length && altOffen ? <ul className="tb-ablauf-schritte" id={altId}>{alt.map(eintrag)}</ul> : null}
     </section>
   );
 }

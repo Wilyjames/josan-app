@@ -175,3 +175,20 @@ export async function verwerfen({ vorschlag, repo = netzRepository } = {}) {
   const e = await repo.entscheiden({ id: v.id, stand: "verworfen" });
   return istFehler(e) ? e : { verworfen: true };
 }
+
+/** Péremption, temps 1 (M3 tnpa, 29.11) : AUCUN verworfen automatique — l'écran range seulement à part les propositions
+ *  ouvertes depuis NETZ_ALT_TAGE jours ou plus (même borne que le relevé : erstellt_am <= jetzt − 14 j). Une date
+ *  illisible reste dans « frisch » (rien ne disparaît). « alt » est trié par date, la plus ancienne d'abord (puis par id) ;
+ *  « frisch » garde l'ordre reçu du serveur. → { frisch: object[], alt: object[] } */
+export const NETZ_ALT_TAGE = 14;
+export function nachAlter(liste, jetzt = Date.now()) {
+  const grenze = Number(jetzt) - NETZ_ALT_TAGE * 86_400_000;
+  const frisch = []; const alt = [];
+  for (const v of Array.isArray(liste) ? liste : []) {
+    const t = Date.parse(txt(v && v.erstellt_am));
+    (Number.isFinite(t) && Number.isFinite(grenze) && t <= grenze ? alt : frisch).push(v);
+  }
+  const zeit = (v) => Date.parse(txt(v.erstellt_am));
+  alt.sort((a, b) => zeit(a) - zeit(b) || (txt(a.id) < txt(b.id) ? -1 : txt(a.id) > txt(b.id) ? 1 : 0));
+  return { frisch, alt };
+}
