@@ -569,3 +569,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
     - 901300 à 03:52:56Z rc=0, faits identiques (fuhrpark 1 b8eddb8662) ;
     - front à 03:53Z, même bundle ; carte INCHANGÉE 1230, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
   - Pas de redéploiement edge (.3). Clé netz_rueckgabe_mangel AUS. (M3)
+- 29.11 · TRAIN32 m3/train32 @06ec53f750 (base prod 44ba67ec35) = m9/netz-mangel-g10 : G10 Mangel (20261129901400, clé AUS).
+  - Contenu : non latin = Mangel ; signature Josan avec md5 des Bemerkungen ; vides en plus.
+  - GO indépendant : GO. Bancs : 190 fichiers / 3760 tests.
+  - Staging : 901400 posée à 04:24:06Z ; faits et relevé D2 identiques.
+  - Prod : 901400 à 04:32:15Z rc=0 ; faits identiques (fuhrpark 1 b8eddb8662) ; passage 200, ungueltig 0.
+  - Aucun fichier src hors tests : pas de deploy front, pas de redéploiement edge.
+  - 8 worktrees périmés retirés (31 Go libres). (M3)
