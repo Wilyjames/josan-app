@@ -560,3 +560,12 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
     - S97 ja/1 : 162 décisions, stufe max 1.
   - Passage : 200, ungueltig 0 ; Netz-Stand Leitung OK.
   - Clé netz_rueckgabe_mangel AUS en prod. (M3)
+- 29.11 · TRAIN31 m3/train31 @44ba67ec35 (base prod 96ed508766) = m9/netz-mangel-g9 : G9, Mangel sans faux positifs (20261129901300, clé AUS).
+  - GO indépendant : GO. Bancs : 189 fichiers / 3755 tests.
+  - Staging (étapes séparées) :
+    - 901300 posée à 03:42:02Z ; faits et relevé D2 identiques avant et après (TÜV 2 ; Mangel 0) ;
+    - front à 03:50:49Z (index-xzgsb4WK.js), cmp IDENTIQUE.
+  - Prod :
+    - 901300 à 03:52:56Z rc=0, faits identiques (fuhrpark 1 b8eddb8662) ;
+    - front à 03:53Z, même bundle ; carte INCHANGÉE 1230, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
+  - Pas de redéploiement edge (.3). Clé netz_rueckgabe_mangel AUS. (M3)
