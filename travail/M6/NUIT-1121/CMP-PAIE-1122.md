@@ -546,3 +546,17 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
     - Remarque : le cmp a tourné sur le worktree a4bd41e9d2, pas sur le sha de prod 0cc6c22ee8. Même md5, résultat valable ; à corriger pour les suivants.
   - La tâche planifiée « une clé par heure » est REFUSÉE par le garde-fou de permission : non contourné, rien n'est allumé hors de ma présence.
   - Restent AUS : rechnung ×3, projektierung, baustelle, austritt, jusqu'à une demande directe de la propriétaire ou un allumage fait en séance. (M3)
+- 29.11 · TRAIN30 m3/train30 @96ed508766 (base prod 0cc6c22ee8) = m9/netz-mangel : S97 Rückgabe mit Mangel (20261129901200, clé AUS), relevé D2, report du manifeste train29.
+  - GO indépendant : GO. Bancs : 188 fichiers / 3750 tests.
+  - Staging (étapes séparées) :
+    - 901200 posée à 02:58:57Z, faits identiques ;
+    - edge .3 à 02:59:16Z ;
+    - S97 ja/1 (rollback puis commit, 162 décisions) ;
+    - front à 03:07:12Z (index-BJZZXd19.js), cmp IDENTIQUE.
+  - Prod :
+    - 901200 à 03:09:13Z rc=0, faits identiques (fuhrpark 1 b8eddb8662) ;
+    - front à 03:09Z, même bundle ; carte INCHANGÉE 1230, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur ;
+    - edge .3 à 03:17:54Z ;
+    - S97 ja/1 : 162 décisions, stufe max 1.
+  - Passage : 200, ungueltig 0 ; Netz-Stand Leitung OK.
+  - Clé netz_rueckgabe_mangel AUS en prod. (M3)
