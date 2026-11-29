@@ -60,7 +60,7 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
-import { tagesberichtAblaufAn, netzFuerProfil, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAblaufAn, netzFuerProfil, vorschlagFuerProfil, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import { tagesberichtRueckgabeAn } from "../schalter.js";
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
 import WochenVorrat from "./WochenVorrat.jsx";
@@ -262,6 +262,10 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
   const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
   const netzAn = ablaufAn && netzFuerProfil(drole);   // NETZ : clé AUS, ou compte sans profil du bureau → rien de monté (l'écran d'hier)
+  // M3 h403 : le Vorschlag (HerkunftQuelle, le panneau) au Büro seul — un profil DONNÉ qui n'y a pas droit (la Leitung,
+  //  ce qui n'est pas un profil du bureau ; le serveur les refuse : 42501) ne monte rien ; le Büro : aucune prop de plus
+  //  (l'éditeur d'hier, à l'octet). Sans profil donné (l'app le donne toujours ; les bancs d'empreintes non) : l'éditeur d'hier.
+  const vorschlagProp = drole && !vorschlagFuerProfil(drole) ? { vorschlagErlaubt: false } : {};
   const uebergabeNotiz = !nurLesen && !profil && tagesberichtUebergabeAn();   // D4 : sans la clé, l'écran d'hier
   // Konzept-Rest B : la Rückgabe-Notiz (clé tagesbericht:rueckgabe) vit dans la même case que l'Übergabe ; les deux clés
   //  AUS : `uebergabe` est celui d'hier, mêmes octets
@@ -334,12 +338,12 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       inhalt = <DialogTagRahmen profil={profil} bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
         onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} heute={heute}
         {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} {...lokalProp} />;
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} {...lokalProp} {...vorschlagProp} />;
     else
       inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
         onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }}
         {...(nurLesen && typeof onSchwaerzen === "function" ? { onSchwaerzen } : {})}
-        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} {...lokalProp} />;
+        {...(schnell ? { onTagOeffnen: tagOeffnen, lesebereich: { von: leseVon, bis } } : {})} {...vorratZusatz} {...lokalProp} {...vorschlagProp} />;
     // D3 : le bloc « Meine Vertretung » au-dessus du jour — jamais en lecture (la GF lit le rapport d'un autre)
     if (!nurLesen && vertretungAn()) {
       const mv = <MeineVertretung datum={datum} heute={heute} themen={bericht.themen || []} bericht={bericht} />;

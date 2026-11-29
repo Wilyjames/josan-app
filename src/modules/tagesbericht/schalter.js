@@ -166,6 +166,14 @@ export function tagesberichtVorschlagAn() {
   try { return tagesberichtAn() && schalterAn(VORSCHLAG_SCHALTER) === true; } catch { return false; }
 }
 
+/** 403 de tagesbericht_herkunft_lesen (M3 h403, 29.11) : le Vorschlag est au BÜRO seul — le serveur
+ *  (tagesbericht_vorschlag_konto) refuse la Leitung (sonder.vollzugriff, le même droit qu'ici) et tout compte sans
+ *  profil (42501). « Mein Tagesbericht » ne monte donc le Vorschlag (HerkunftQuelle, le panneau) que pour un profil du
+ *  bureau qui n'est pas la Leitung : les autres n'appellent rien pour rien. Clé AUS : faux, comme hier. */
+export function vorschlagFuerProfil(drole) {
+  try { return istProfil(drole) === true && istAdmin(drole) !== true && tagesberichtVorschlagAn() === true; } catch { return false; }
+}
+
 /** F3 (concept v7 §4 F2+, Q7) : la carte du soir de Josan dans « Mein Tagesbericht » (fiche docs/schalter/tagesbericht-josan.md).
  *  Clé CLIENT seule (aucune migration). Josan PROPOSE, la personne valide : aucune porte d'écriture. */
 export const JOSAN_SCHALTER = "tagesbericht:josan";

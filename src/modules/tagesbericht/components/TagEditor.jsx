@@ -387,7 +387,7 @@ const lokalAus = (datum, e) => {
 /** train11 : la ligne d'un jour sans travail (clé design) — « Urlaub — kein Arbeitstag, kein Bericht nötig ». */
 const RUHE_TEXT = Object.freeze({ schulung: "Schulung — kein Bürotag, kein Bericht nötig" });
 
-export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, zusatzBloecke = null, themaZusatz = null, geplantZusatz, onZusatzUebernommen, onLokal }) {
+export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden, onSchwaerzen, onTagOeffnen, lesebereich = null, zusatzBloecke = null, themaZusatz = null, geplantZusatz, onZusatzUebernommen, onLokal, vorschlagErlaubt = true }) {
   const heute = heuteIso();
   const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heute;
   const imVoraus = zukunft && !nurLesenProp && String(datum) <= berlinTagPlus(heute, VORAUS_TAGE);   // absence à l'avance
@@ -454,7 +454,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const [naechster, setNaechster] = useState(null);
   // F2 : le Vorschlag, pour SON jour de J−7 à aujourd'hui seulement ; la marque « aus Vorschlag » (posée à l'instant,
   // en attente d'envoi : { "thema:feld": wert }) par-dessus celle que le serveur a rendue.
-  const vorschlagAn = !nurLesen && !zukunft && /^\d{4}-\d{2}-\d{2}$/.test(String(datum || ""))
+  // M3 h403 : `vorschlagErlaubt` faux (MeinTagesbericht : vorschlagFuerProfil(drole) — la Leitung, un compte sans profil du
+  //  bureau) → ni HerkunftQuelle ni panneau, AUCUN appel ; absent : vrai, l'éditeur d'hier.
+  const vorschlagAn = vorschlagErlaubt !== false && !nurLesen && !zukunft && /^\d{4}-\d{2}-\d{2}$/.test(String(datum || ""))
     && String(datum) >= berlinTagPlus(heute, -7) && sicher(() => tagesberichtVorschlagAn(), false) === true;
   // la provenance lue au serveur et la porte d'écriture de la marque : tenues par <HerkunftQuelle> (montée seulement
   // clé AN : aucun hook ni requête de plus quand la clé est AUS — l'éditeur d'hier)
