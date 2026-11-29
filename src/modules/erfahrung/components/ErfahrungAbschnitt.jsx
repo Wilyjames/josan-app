@@ -44,7 +44,7 @@
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useId, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./erfahrungWahl.css";   // M9 (29.11) : « Gilt für » et « Quelle », une option par ligne aussi au téléphone
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { telHref } from "../../../lib/kontakt.js"; import { berlinTag } from "../../../lib/dates.js";   // mod-erfahrung 2 : der Tag der Firma (Berlin), nicht der UTC-Tag
@@ -253,7 +253,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       <span className="lbl">{tt("Gilt für")}</span>
       {dims.length
         ? dims.map((f) => (
-          <label key={f} className="kp-a-kopf">
+          <label key={f} className="kp-a-kopf erf-wahl">{/* M9 (29.11) : une option par ligne, le texte à côté de sa case (hier : au téléphone, inline-flex de la maison, côte à côte) */}
             <input type="checkbox" checked={!!geltung[f]} data-anker="erfahrung.festhalten-geltung"
               onChange={(e) => setGeltung((g) => ({ ...g, [f]: e.target.checked }))} />
             <span>{tt(GELTUNG_TEXT[f])}: {kontext[f]}</span>
@@ -268,7 +268,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       <span className="lbl">{tt("Quelle")}</span>
       {kandidaten.length
         ? kandidaten.map((q, i) => (
-          <label key={quelleSchluessel(q, i) + "#" + i} className="kp-a-kopf">
+          <label key={quelleSchluessel(q, i) + "#" + i} className="kp-a-kopf erf-wahl">{/* M9 (29.11) : idem, une source par ligne (hier : côte à côte au téléphone) */}
             <input type="checkbox" checked={!abgewaehlt[quelleSchluessel(q, i)]} data-anker="erfahrung.festhalten-quelle" data-quelle={quelleSchluessel(q, i)}
               onChange={(e) => setAbgewaehlt((g) => ({ ...g, [quelleSchluessel(q, i)]: !e.target.checked }))} />
             <span className="sm-sub">

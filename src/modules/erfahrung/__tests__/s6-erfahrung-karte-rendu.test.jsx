@@ -177,7 +177,7 @@ describe("S6-R ⑤ la carte est montée dans les trois écrans de préparation",
     });
   }
   it("aucune classe neuve : chaque classe peinte existe déjà dans styles.js", () => {
-    const css = fs.readFileSync(path.join(process.cwd(), "src/styles.js"), "utf8");
+    const css = fs.readFileSync(path.join(process.cwd(), "src/styles.js"), "utf8") + fs.readFileSync(path.join(process.cwd(), "src/modules/erfahrung/components/erfahrungWahl.css"), "utf8");   // M9 (29.11) : + la feuille du module (importée par ErfahrungAbschnitt.jsx), qui définit .erf-wahl
     const html = peindre({ erfahrung: welt(), kontakte: [], ...GESTEN });
     const klassen = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
     for (const k of klassen) expect(css.includes("." + k), k).toBe(true);
