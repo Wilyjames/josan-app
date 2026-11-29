@@ -90,12 +90,17 @@ const QUELLE_TEXT = Object.freeze({
 });
 const KALENDER_TEXT = Object.freeze({ woechentlich: "Woche", monatlich: "Monat", quartal: "Quartal", halbjaehrlich: "Halbjahr", jaehrlich: "Jahr" });
 const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
-/** Les faits D2 en mots (les autres types : le nom technique, « _ » en espace). */
-const EREIGNIS_TEXT = Object.freeze({
-  "fuhrpark:wartung_faellig": "Wartung fällig", "fuhrpark:versicherung_faellig": "Versicherung läuft ab", "fuhrpark:bussgeld": "Bußgeld", "fuhrpark:tuev_faellig": "HU/TÜV fällig", "fuhrpark:rueckgabe_mangel": "Rückgabe mit Mangel",
-  "rechnung:ausgang_ueberfaellig": "Rechnung überfällig", "rechnung:storno": "Rechnung storniert", "rechnung:bezahlt": "Rechnung bezahlt",
-  "verwaltung:austritt": "Austritt", "projektierung:geprueft": "Plan geprüft", "plan:baustelle_abgeschlossen": "Baustelle abgeschlossen",
-});
+/** Les faits D2 en mots (les autres types : le nom technique, « _ » en espace), PAR GROUPE de fonction D2 : le type est
+ *  « <groupe>:<fait> ». Écrit par groupe et non en chaînes « plan:… » : le relevé scripts/echtzeit-karte.mjs prend toute
+ *  chaîne « plan:… », « state:… » d'un fichier lecteur pour une clé app_state (w2-datenschicht) — le groupe « plan »
+ *  des faits D2 n'en est pas une. */
+const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
+  fuhrpark: { wartung_faellig: "Wartung fällig", versicherung_faellig: "Versicherung läuft ab", bussgeld: "Bußgeld", tuev_faellig: "HU/TÜV fällig", rueckgabe_mangel: "Rückgabe mit Mangel" },
+  rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt" },
+  verwaltung: { austritt: "Austritt" },
+  projektierung: { geprueft: "Plan geprüft" },
+  plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen" },
+}).flatMap(([gruppe, faelle]) => Object.entries(faelle).map(([fall, text]) => [`${gruppe}:${fall}`, text]))));
 /** La condition écrite pour la GF, sans les notes internes du lien (« (D2, M3 28.11 ; Schalter …) »). */
 export function wennText(roh) {
   return txt(roh).replace(/\s*\((?=[^)]*(?:\bM3\b|Schalter|\bD\d\b))[^)]*\)/g, "").trim();
