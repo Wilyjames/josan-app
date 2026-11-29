@@ -56,18 +56,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     let lebt = true;
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
-  }, [laden, start]);
-  // Horloge vivante (M9, modèle DialogFaden) : écran ouvert, une SEULE minuterie, posée au prochain minuit de Berlin où
-  // une proposition « frisch » passe dans « Älter als 14 Tage » ; elle repeint et la suivante se pose. Plafond d'un jour
-  // (setTimeout ne tient pas au-delà de 24,8 jours ; `uhr` relance la pose). `jetzt` (bancs) prime : aucune minuterie.
-  const fest = jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : null;
-  const jetztWert = fest === null ? uhr : fest;   // rendu pur (react-hooks/purity) : l'heure n'entre que par setUhr
-  const wechsel = fest === null ? naechsterAltWechsel(liste, jetztWert) : null;
-  useEffect(() => {
-    if (wechsel == null) return undefined;
-    const t = setTimeout(() => setUhr(Date.now()), Math.min(Math.max(0, wechsel - Date.now()) + 1000, 86_400_000));
-    return () => clearTimeout(t);
-  }, [wechsel, uhr]);
+  }, [laden, start]);   const jetztWert = useNetzUhr(jetzt, liste, uhr, setUhr);   // l'horloge vivante (M9) : le hook en fin de fichier
   const standLaden = useCallback(async () => {
     if (!darfEntscheiden || !repo || typeof repo.stand !== "function") return;
     const r = await Promise.resolve().then(() => repo.stand()).catch(() => null);
@@ -152,4 +141,20 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
       {alt.length && altOffen ? <ul className="tb-ablauf-schritte" id={altId}>{alt.map(eintrag)}</ul> : null}
     </section>
   );
+}
+
+// Horloge vivante (M9, modèle DialogFaden) : écran ouvert, une SEULE minuterie, posée au prochain minuit de Berlin où
+// une proposition « frisch » passe dans « Älter als 14 Tage » ; elle repeint et la suivante se pose. Plafond d'un jour
+// (setTimeout ne tient pas au-delà de 24,8 jours ; `uhr` relance la pose). `jetzt` (bancs) prime : aucune minuterie.
+// En fin de fichier (convention de la maison : les numéros de ligne cités ne bougent pas). → l'heure du rendu (ms).
+function useNetzUhr(jetzt, liste, uhr, setUhr) {
+  const fest = jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : null;
+  const jetztWert = fest === null ? uhr : fest;   // rendu pur (react-hooks/purity) : l'heure n'entre que par setUhr
+  const wechsel = fest === null ? naechsterAltWechsel(liste, jetztWert) : null;
+  useEffect(() => {
+    if (wechsel == null) return undefined;
+    const t = setTimeout(() => setUhr(Date.now()), Math.min(Math.max(0, wechsel - Date.now()) + 1000, 86_400_000));
+    return () => clearTimeout(t);
+  }, [wechsel, uhr, setUhr]);
+  return jetztWert;
 }
