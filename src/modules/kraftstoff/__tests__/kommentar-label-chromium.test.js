@@ -4,7 +4,8 @@
 //  Hier, le complément était une `.hint` (boîte de paragraphe avec fond et padding) posée en ligne dans le <label> :
 //  à 320 px, il se coupait en deux morceaux de pastille. Le banc ROUGIT si, au pouce (320×800, 390×844, 844×390,
 //  dans .shell), au bureau (1280) ou hors .shell (320, 390 : le libellé en majuscules, là où il se coupait) :
-//   ① le complément se coupe : tous ses morceaux (getClientRects, un par nœud de texte) doivent être sur UNE ligne ;
+//   ① le complément se coupe : tous ses morceaux (getClientRects, un par nœud de texte) doivent être sur UNE ligne,
+//      ATTACHÉE à son libellé (la ligne où finit « Kommentar * », juste après lui) ;
 //   ② il porte encore la pastille (fond, padding), ou n'a pas la taille de son libellé ;
 //   ③ il sort du libellé, ou la page défile en largeur.
 //  Le compteur de signes d'Ablehnen est aussi poussé à trois chiffres (150 signes tapés).
@@ -102,6 +103,9 @@ async function messen(welcher, k) {
     const cs = getComputedStyle(sp), cl = getComputedStyle(lab);
     return {
       doc: [document.documentElement.scrollWidth, window.innerWidth],
+      kopf: (() => { const rg = document.createRange(); const out = [];   // le texte du libellé AVANT le complément (« Kommentar * »)
+        for (const n of [...lab.childNodes]) { if (n === sp) break; if (n.nodeType === 3 && n.textContent.trim()) { rg.selectNodeContents(n); for (const x of rg.getClientRects()) if (x.width > 0) out.push(r(x)); } }
+        return out; })(),
       text: sp.textContent, stuecke: [...sp.getClientRects()].filter((x) => x.width > 0).map(r), lab: r(lab.getBoundingClientRect()),
       hintergrund: cs.backgroundColor, polster: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft], groesse: [cs.fontSize, cl.fontSize],
     };
@@ -127,6 +131,11 @@ describe("①②③ le complément du libellé Kommentar ne se coupe plus", () =
         if (welcher === "ablehnen") expect(m.text, "le compteur à trois chiffres").toContain("150");
         const zeilen = new Set(m.stuecke.map((x) => Math.round((x.t + x.b) / 2)));   // un rectangle par nœud de texte : on compte les LIGNES
         expect(zeilen.size, `${wo} : le complément est coupé sur ${zeilen.size} lignes`).toBe(1);
+        // attaché à son libellé : il est sur la ligne où finit « Kommentar * », juste après lui
+        expect(m.kopf.length, `${wo} : le texte du libellé`).toBeGreaterThan(0);
+        const letzte = m.kopf[m.kopf.length - 1];
+        expect(Math.abs((letzte.t + letzte.b) / 2 - [...zeilen][0]), `${wo} : le complément s'est détaché de « Kommentar * » (autre ligne)`).toBeLessThanOrEqual(2);
+        expect(m.stuecke[0].l - letzte.r, `${wo} : le complément est loin de son libellé`).toBeLessThanOrEqual(12);
         expect(m.hintergrund, `${wo} : la pastille`).toBe("rgba(0, 0, 0, 0)");
         expect(m.polster, `${wo} : le padding de la pastille`).toEqual(["0px", "0px", "0px", "0px"]);
         expect(m.groesse[0], `${wo} : la taille du libellé`).toBe(m.groesse[1]);
