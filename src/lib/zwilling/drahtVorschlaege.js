@@ -86,6 +86,7 @@ const START = [
   s("S60", "glocke:fz_panne", "fahrzeug_schaden", { wenn: "Panne, Schaden oder Unfall" }),
   s("S61", "glocke:fahrgemeinschaft_fahrzeug_problem", "fahrzeug_schaden"),
   s("S62", "glocke:fz_protokoll", "fahrzeug_schaden", { serverPruefbar: false, wenn: "Rückgabe-Protokoll mit Mangel", frage: "Heute nicht verdrahtet" }),
+  s("S97", "ereignis:fuhrpark:rueckgabe_mangel", "fahrzeug_schaden", { wenn: "Rückgabe-Protokoll mit eingetragenem Mangel, in den letzten 30 Tagen, nicht widerrufen (D2, M3 29.11 ; Schalter tagesbericht:netz_rueckgabe_mangel)" }),
   s("S63", "ereignis:fuhrpark:bussgeld", "strafzettel", { wenn: "Bußgeld-Ereignis der letzten 30 Tage (D2, M3 28.11 ; Schalter tagesbericht:netz_bussgeld)", frage: "Bußgeld sendet heute keine Glocke" }),
   s("S64", "regel:kraftstoff_offen", "tankbeleg"),
   s("S65", "regel:beleg_fehlt", "tank_beleg_fehlt"),
@@ -220,7 +221,7 @@ export const DRAHT_VORSCHLAEGE = Object.freeze([...START, ...UNTER, ...FOLGE, ..
  * n'existe pour eux : ils restent « offen » et ne produisent RIEN tant que M3 n'a pas écrit la sienne
  * (tagesbericht_draht_entscheiden : ja, stufe 1). Le fichier D1 n'est pas réécrit : il garde la trace du 28.11.
  */
-export const NACH_D1 = Object.freeze(["S96"]);
+export const NACH_D1 = Object.freeze(["S96", "S97"]);
 
 /**
  * Les faits qu'il faut CRÉER pour que le réseau tourne seul (aucune Glocke, aucune règle aujourd'hui).
@@ -237,6 +238,7 @@ export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:fuhrpark:wartung_faellig", fehlt: "Frist Wartung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_wartung" } },
   { von: "ereignis:fuhrpark:versicherung_faellig", fehlt: "Frist Versicherung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_versicherung" } },
   { von: "ereignis:fuhrpark:tuev_faellig", fehlt: "Frist HU/TÜV als Fakt für den Server (die Regel S50 prüft nur die App)", geliefert: { migration: "20261129900200", schalter: "tagesbericht:netz_tuev" } },
+  { von: "ereignis:fuhrpark:rueckgabe_mangel", fehlt: "Rückgabe-Protokoll mit Mangel als Fakt für den Server (die Glocke fz_protokoll sagt nicht, ob es einen Mangel gibt : S62)", geliefert: { migration: "20261129901200", schalter: "tagesbericht:netz_rueckgabe_mangel" } },
   { von: "ereignis:fuhrpark:bussgeld", fehlt: "Glocke beim Bußgeld (Geste existiert, ohne Glocke)", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_bussgeld" } },
   { von: "ereignis:rechnung:bezahlt", fehlt: "nur in der Demo gesendet (glocke:rechnung_bezahlt) ; jetzt aus dem Register", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_bezahlt" } },
   { von: "ereignis:projektierung:geprueft", fehlt: "Signal Projektierung geprüft → Material- und Besetzungsbedarf", geliefert: { migration: "20261128900700", schalter: "tagesbericht:netz_projektierung_geprueft" } },

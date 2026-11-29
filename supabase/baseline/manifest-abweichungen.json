@@ -1262,6 +1262,9 @@
     ],
     "20261129901100": [
       "koerper:tagesbericht_netz_ereignisse_projektierung()"
+    ],
+    "20261129901200": [
+      "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
     ]
   },
   "jamais": {

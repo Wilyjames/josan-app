@@ -222,3 +222,14 @@ describe("NETZ · HU/TÜV (20261129900200)", () => {
     expect(startAnlass(v)).toBe("fuhrpark:tuev_faellig:fz1.20261215");
   });
 });
+
+describe("NETZ · Rückgabe mit Mangel (20261129901200)", () => {
+  it("la source se lit « Ereignis · Rückgabe mit Mangel » ; l'Anlass est l'id du protocole, rien d'autre", () => {
+    const v = { id: "m1", tun: "starten", ablauf_id: "arbeitsunfall", draht_id: "S97", stufe: 1, stand: "offen",
+      anlass: "fuhrpark:rueckgabe_mangel:p1", quelle: "ereignis:fuhrpark:rueckgabe_mangel" };
+    const t = vorschlagText(v, { modelle: M, funktionen: F });
+    expect(t.quelle).toBe("Ereignis · Rückgabe mit Mangel");
+    expect(t.anlass).toBe("p1");
+    expect(t.wenn).toBe("Rückgabe-Protokoll mit eingetragenem Mangel, in den letzten 30 Tagen, nicht widerrufen");
+  });
+});

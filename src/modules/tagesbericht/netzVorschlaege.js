@@ -92,7 +92,7 @@ const KALENDER_TEXT = Object.freeze({ woechentlich: "Woche", monatlich: "Monat",
 const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
 /** Les faits D2 en mots (les autres types : le nom technique, « _ » en espace). */
 const EREIGNIS_TEXT = Object.freeze({
-  "fuhrpark:wartung_faellig": "Wartung fällig", "fuhrpark:versicherung_faellig": "Versicherung läuft ab", "fuhrpark:bussgeld": "Bußgeld", "fuhrpark:tuev_faellig": "HU/TÜV fällig",
+  "fuhrpark:wartung_faellig": "Wartung fällig", "fuhrpark:versicherung_faellig": "Versicherung läuft ab", "fuhrpark:bussgeld": "Bußgeld", "fuhrpark:tuev_faellig": "HU/TÜV fällig", "fuhrpark:rueckgabe_mangel": "Rückgabe mit Mangel",
   "rechnung:ausgang_ueberfaellig": "Rechnung überfällig", "rechnung:storno": "Rechnung storniert", "rechnung:bezahlt": "Rechnung bezahlt",
   "verwaltung:austritt": "Austritt", "projektierung:geprueft": "Plan geprüft", "plan:baustelle_abgeschlossen": "Baustelle abgeschlossen",
 });
