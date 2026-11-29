@@ -19,6 +19,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { euro } from "../../lib/format.js";   // n91 (M3 ek9d, 29.11) : aucun euro composé à la main
+import { berlinTag, heuteIso } from "../../lib/dates.js";   // B3 (M3 t39p/b3cl, 29.11) : les jours se comptent à Berlin, comme la porte 901700
 import { belegTeilannahmeAn } from "./belegTeilannahme.js";   // M3 28.11 : « ersetzen » au montant du non-couvert (clé kraftstoff:beleg_teilannahme_1128, AUS = rien ne change)
 
 export const BELEG_STELLVERTRETEND_SCHALTER = "kraftstoff:beleg_stellvertretend";
@@ -35,6 +36,17 @@ export const ERLAUBT = ["image/", "application/pdf"];
 const ROLLE_LABEL = { kraftstoff: "Kraftstoff-Manager", master: "Administrator", chefin: "Geschäftsführung", administrator: "Administrator", geschaeftsfuehrung: "Geschäftsführung" };
 
 const tag = (x) => { const s = String(x || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null; };
+/** B3 (29.11) — le JOUR DE BERLIN d'un instant (createdAt), comme la porte serveur 901700 :
+ *  `(x::timestamptz at time zone 'Europe/Berlin')::date`. Un jour seul (« 2026-11-20 ») reste ce jour ; un instant
+ *  sans fuseau se lit en UTC, comme la session du serveur ; illisible : null. Hier : les 10 premiers caractères
+ *  (le jour UTC), la veille entre 00:00 et 01:00 à Berlin (02:00 l'été). */
+const instantTag = (x) => {
+  const s = String(x || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return null;
+  const b = berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z");
+  return /^\d{4}-\d{2}-\d{2}$/.test(b) ? b : null;
+};
 const tageZwischen = (a, b) => Math.round(Math.abs(Date.parse(a + "T00:00:00Z") - Date.parse(b + "T00:00:00Z")) / 86400000);
 const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
 
@@ -52,12 +64,14 @@ export function betragZahl(x) {
 }
 
 /** La plausibilité montrée AVANT de confirmer — mêmes règles que la porte serveur
- *  (même Mitarbeiter, date ±3 jours, montant ±max(1 €, 10 %), litres ±max(1 l, 5 %)). Pure. */
+ *  (même Mitarbeiter, date ±3 jours, montant ±max(1 €, 10 %), litres ±max(1 l, 5 %)). Pure.
+ *  Le jour de la transaction est le même que celui du serveur (901700) : Anfrage.datum tel quel, sinon le jour de
+ *  BERLIN de transaktion.createdAt, puis de anfrage.createdAt — l'écran demande le motif exactement quand la porte l'exige. */
 export function plausibilitaet({ anfrage = null, transaktion = null, maId = null, belegDatum = null, belegBetrag = null, liter = null } = {}) {
   const pruefungen = [];
   const eigner = (transaktion && transaktion.maId) || (anfrage && anfrage.maId) || null;
   pruefungen.push({ regel: "mitarbeiter", ok: !maId || !eigner || maId === eigner, text: "Gleicher Mitarbeiter wie die Transaktion" });
-  const txTag = tag(anfrage && anfrage.datum) || tag(transaktion && transaktion.createdAt) || tag(anfrage && anfrage.createdAt);
+  const txTag = tag(anfrage && anfrage.datum) || instantTag(transaktion && transaktion.createdAt) || instantTag(anfrage && anfrage.createdAt);
   const bTag = tag(belegDatum);
   if (bTag && txTag) {
     const d = tageZwischen(bTag, txTag);
@@ -85,7 +99,7 @@ export function formularFehler(f = {}, { plausi = null, ersetzen = false } = {})
   if (betragZahl(f.belegBetrag) == null) fehler.push({ feld: "belegBetrag", text: BETRAG_PFLICHT_TEXT });
   if (!EINGANG_LABEL[f.eingang]) fehler.push({ feld: "eingang", text: "„Eingang über“ ist Pflicht" });
   if (String(f.begruendung || "").trim().length < BEGRUENDUNG_MIN) fehler.push({ feld: "begruendung", text: `Begründung ist Pflicht (mindestens ${BEGRUENDUNG_MIN} Zeichen)` });
-  if (f.eingangAm && (!tag(f.eingangAm) || f.eingangAm > new Date().toISOString().slice(0, 10))) fehler.push({ feld: "eingangAm", text: "Eingangsdatum liegt in der Zukunft" });
+  if (f.eingangAm && (!tag(f.eingangAm) || f.eingangAm > heuteIso())) fehler.push({ feld: "eingangAm", text: "Eingangsdatum liegt in der Zukunft" });
   if (plausi && plausi.abweichung) {
     if (!f.abweichungBestaetigt) fehler.push({ feld: "abweichungBestaetigt", text: "„Abweichung bestätigt“ ankreuzen" });
     if (String(f.abweichungGrund || "").trim().length < BEGRUENDUNG_MIN) fehler.push({ feld: "abweichungGrund", text: `Grund der Abweichung ist Pflicht (mindestens ${BEGRUENDUNG_MIN} Zeichen)` });

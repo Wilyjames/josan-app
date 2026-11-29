@@ -8,7 +8,12 @@
 //   ③ l'écart ±3 jours compte le jour de la transaction en Berlin, l'interrupteur n'y change rien (K14) ;
 //   ④ l'inverse rend la définition 150000 À L'IDENTIQUE (et son défaut : le jour UTC) ; re-aller ; rejouable ;
 //   ⑤ le corps de 901700 est celui de 150000 aux TROIS endroits de date près ; l'inverse est 150000 ;
-//   ⑥ mêmes droits, même SECURITY DEFINER, même search_path qu'avant.
+//   ⑥ mêmes droits, même SECURITY DEFINER, même search_path qu'avant ;
+//   ⑦ PARITÉ CLIENT/SERVEUR (M3 b3cl) : au même instant figé (23:30Z hiver, 22:30Z été, nuit du 25.10), l'aperçu du
+//      client (plausibilitaet) et la porte rendent le même jour de transaction et la même décision d'écart — l'écran
+//      n'envoie le motif que s'il voit l'écart (BelegStellvertretend.jsx), et la porte l'accepte alors chaque fois ;
+//      trois formes de données : transaktion.createdAt, anfrage.createdAt seul, anfrage.datum ; l'Eingangsdatum
+//      « aujourd'hui à Berlin » passe des deux côtés.
 //  DONNÉES INVENTÉES (aucune personne réelle).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -19,6 +24,8 @@ import { createHash } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
+import { plausibilitaet, formularFehler } from "../belegStellvertretend.js";
+import { berlinTag, berlinTagPlus, heuteIso } from "../../../lib/dates.js";
 
 const lies = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 const ALT = lies("supabase/migrations/20261127150000_kraftstoff_beleg_stellvertretend_betrag.sql");
@@ -203,4 +210,61 @@ describe("⑥ mêmes droits qu'avant", () => {
     expect(acl).toContain("authenticated");
     expect(acl).not.toContain("");   // pas de PUBLIC (« =X/… »)
   });
+});
+
+// ⑦ — les instants de M3 b3cl : 00:30 à Berlin, la veille en UTC
+const PARITAET = [
+  ["hiver, 23:30Z (00:30 à Berlin)", "2026-11-20T23:30:00.000Z"],
+  ["été, 22:30Z (00:30 à Berlin)", "2027-06-14T22:30:00.000Z"],
+  ["nuit du 25.10 (retour à l'heure d'hiver), 22:30Z", "2026-10-24T22:30:00.000Z"],
+];
+/** Trois formes : la transaction porte l'instant ; seule l'Anfrage le porte ; l'Anfrage porte un « datum ». */
+const FORMEN = {
+  "transaktion.createdAt": (t) => ({ an: { createdAt: null }, tx: { createdAt: t } }),
+  "anfrage.createdAt seul": (t) => ({ an: { createdAt: t }, tx: {} }),
+  "anfrage.datum": (t) => ({ an: { datum: "2026-11-18", createdAt: t }, tx: { createdAt: t } }),
+};
+const welt = (form) => {
+  const an = { id: "an-a", maId: "ma-a", status: "ausgezahlt", betragFreigegeben: 40, ...form.an };
+  const tx = { id: "tx-a", anfrageId: "an-a", maId: "ma-a", betrag: 40, ...form.tx };
+  for (const o of [an, tx]) for (const k of Object.keys(o)) if (o[k] == null) delete o[k];
+  return { w: { ...W(), anfragen: [an], transaktionen: [tx] }, an, tx };
+};
+
+describe("⑦ parité client/serveur — même jour, même décision d'écart, même Eingangsdatum", () => {
+  for (const [nom, instant] of PARITAET) {
+    for (const [formName, form] of Object.entries(FORMEN)) {
+      it(`${nom} — ${formName}`, async () => {
+        vi.useFakeTimers({ now: new Date(instant), toFake: ["Date"] });
+        try {
+          await berlinerTag(true);
+          const berlin = berlinTag(instant);
+          expect(instant.slice(0, 10)).not.toBe(berlin);                       // le cas compte : UTC est encore la veille
+          const { w, an, tx } = welt(form(instant));
+          await stand(w);
+          const txTagSoll = an.datum || berlin;
+          for (const d of [-4, -3, 3, 4]) {
+            const belegDatum = berlinTagPlus(txTagSoll, d);
+            const client = plausibilitaet({ anfrage: an, transaktion: tx, maId: "ma-a", belegDatum, belegBetrag: 40 });
+            const datum = client.pruefungen.find((x) => x.regel === "datum");
+            expect(datum.ok, `${belegDatum}`).toBe(Math.abs(d) <= 3);
+            expect(datum.text).toBe(`Datum ±3 Tage (Abstand ${Math.abs(d)} Tag${Math.abs(d) === 1 ? "" : "e"})`);
+            // l'écran : le motif part SEULEMENT si l'aperçu voit l'écart (BelegStellvertretend.jsx, abweichungGrund)
+            const r = await rpc({ belegDatum, eingangAm: heuteIso(), abwGrund: client.abweichung ? "Beleg mit abweichendem Datum" : null });
+            expect(r.fehler, `${belegDatum} : ${r.text}`).toBeUndefined();
+            expect(r.ok.abweichung, belegDatum).toBe(client.abweichung);
+            const p = (await q("select plausi from public.kraftstoff_beleg_stellvertretend where id = $1", [r.ok.id]))[0].plausi;
+            expect(p.transaktionTag, belegDatum).toBe(txTagSoll);
+          }
+          // l'Eingangsdatum « aujourd'hui à Berlin » : sans faute à l'écran, accepté par la porte ; demain : refusé des deux côtés
+          const heute = heuteIso();
+          expect(heute).toBe(berlin);
+          const formular = { datei: {}, maId: "ma-a", transaktionId: "tx-a", belegBetrag: "40", eingang: "papier", begruendung: "Papierbeleg im Büro abgegeben" };
+          expect(formularFehler({ ...formular, eingangAm: heute })).toEqual([]);
+          expect(formularFehler({ ...formular, eingangAm: berlinTagPlus(heute, 1) }).map((x) => x.feld)).toEqual(["eingangAm"]);
+          expect(await rpc({ eingangAm: berlinTagPlus(heute, 1), belegDatum: txTagSoll })).toMatchObject({ fehler: "22023", text: "Eingangsdatum ist nicht plausibel" });
+        } finally { await berlinerTag(false); await stand(W()); vi.useRealTimers(); }
+      }, 120_000);
+    }
+  }
 });
