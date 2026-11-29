@@ -1,0 +1,15 @@
+/* ============================================================
+   M9 (29.11.2026) — LE CHAMP « Datei (Foto oder PDF) » DU DÉPÔT STELLVERTRETEND NE DÉBORDE PLUS DE LA .modal.
+   PORTÉE : le seul <input type="file" class="kf-datei-wahl"> du dialogue BelegStellvertretend (data-feld="datei"),
+   à l'intérieur d'une .modal. Aucun autre champ ne bouge, et styles.js n'est pas touché.
+   POURQUOI : aucune règle d'auteur ne pose la largeur de ce champ. Il prend sa largeur INTRINSÈQUE de navigateur
+   (width:auto : le bouton « Choose File » + le texte « No file chosen »), en Inter (`html,body{font-family:var(--jf)}`,
+   index.html:43) à 14 px (`:where(.shell .content) :where(button,input,select,textarea)`) : 301 px. Le libellé .lbl
+   qui le porte n'offre que 268 px à 320 px de large (248 px à 300) : le bord droit du champ tombait à 327 px, le corps
+   .modal-b défilait en largeur (scrollWidth 319 pour un clientWidth de 304, ou 284 à 300 px).
+   Le champ est donc borné à la boîte de contenu de son libellé : le navigateur abrège alors le nom de fichier.
+   SPÉCIFICITÉ : 0,3,1. Aucune règle d'auteur ne pose `max-width` ni `width` sur ce champ (règles relevées dans Chromium) :
+   la règle bat la largeur intrinsèque (`max-width:none` de la feuille du navigateur). Elle ne touche PAS au `min-width`
+   de cible tactile (`.shell:not(#tel-tablet) .main :is(…input…)`, min-width:var(--tap), 1,3,1), qui reste à 44 px.
+   ============================================================ */
+.modal input[type=file].kf-datei-wahl{max-width:100%;box-sizing:border-box}

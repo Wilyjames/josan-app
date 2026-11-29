@@ -5,7 +5,7 @@
 //  l'assembleur vide) sont posées comme Vite les pose.
 //  TROIS CONTEXTES, car le pouce est le cas principal de ces écrans :
 //   · « bureau » : le dialogue seul, souris, de 320 à 1600 px ;
-//   · « shell » : le dialogue dans `.shell .main .content`, comme dans l'app, souris, de 320 à 1600 px ;
+//   · « shell » : le dialogue dans `.shell .main .content .rf-kraft`, le vrai conteneur du module, souris, de 320 à 1600 px ;
 //   · « pouce » : le même, hasTouch + isMobile (pointer:coarse), à 320, 390 et 844×390 (paysage). Un TÉMOIN vérifie
 //     d'abord que la règle tactile hostile `.shell label:has(>input[type=radio])` (bueroEcrans.js:57) est bien vivante.
 //  Dans chaque contexte, deux mesures : avec les libellés tels quels, puis avec un LIBELLÉ LONG injecté dans le dernier
@@ -91,7 +91,8 @@ async function seite(k) {
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e && e.message)));
   const koerper = k.shell
-    ? `<div class="shell"><div class="main"><div class="content"><div id="wurzel"></div><label id="zeuge"><input type="radio" name="zeuge"> Zeuge</label></div></div></div>`
+    // le VRAI conteneur du module (M3, 29.11) : Kraftstoff est rendu dans .shell … .rf-kraft (legacy/App.jsx:15039)
+    ? `<div class="shell"><div class="main"><div class="content"><div class="rf-kraft"><div id="wurzel"></div></div><label id="zeuge"><input type="radio" name="zeuge"> Zeuge</label></div></div></div>`
     : `<div id="wurzel"></div>`;
   await page.setContent(`<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${FEUILLE}</style></head><body>${koerper}</body></html>`);
   await page.addScriptTag({ content: skript });
