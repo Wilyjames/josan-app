@@ -13,7 +13,7 @@
 // ============================================================
 import { zahlungStatus, zahlungDifferenz } from "./logic.js";
 import { euro } from "../../lib/format.js";
-import { POSTFACH_STAND, quelleOk, quelleStumm } from "../gemeinsam/postfachLogik.js";
+import { POSTFACH_STAND, quelleOk, quelleStumm } from "../gemeinsam/postfachLogik.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const UK_POSTFACH_SCHALTER = "postfach:unterkunft";
 export const ukPostfachAn = (karte) => !!karte && typeof karte === "object" && karte[UK_POSTFACH_SCHALTER] === "an";
@@ -79,6 +79,16 @@ export function buchungenQuelle(entscheidungen, { heuteIso = "", fehler = null }
         titel: `Buchung offen · ${e.mitarbeiterName || "—"} · ${e.baustelle || "—"}${tag(e.von) ? " · ab " + tag(e.von) : ""}`,
         objekt: e.mitarbeiterName || null, zeitraum: (tag(e.von) || "").slice(0, 7) || null, frist: tag(e.von),
         stand: e.gebucht === false ? POSTFACH_STAND.IN_ARBEIT : POSTFACH_STAND.NEU,
-        herkunft: HERKUNFT.buchungen, geste: { seg: "entscheidung" }, datum: tag(e.entschiedenAm) || tag(e.ts) }));
+        herkunft: HERKUNFT.buchungen, geste: { seg: "entscheidung" }, datum: instantTag(e.entschiedenAm) || instantTag(e.ts) }));   // M3 c3ox (29.11) : le JOUR DE BERLIN de la décision (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00, le mois d'avant le 1er)
   });
+}
+
+/** M3 c3ox (29.11) — le JOUR DE BERLIN d'un instant (modèle : kraftstoff/belegStellvertretend.js `instantTag`).
+ *  Un jour seul (« 2026-11-20 ») reste ce jour ; un instant sans fuseau se lit en UTC ; illisible : null. */
+function instantTag(x) {
+  const s = String(x || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return null;
+  const b = berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z");
+  return /^\d{4}-\d{2}-\d{2}$/.test(b) ? b : null;
 }
