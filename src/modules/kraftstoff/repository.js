@@ -3969,7 +3969,7 @@ async function notfallBelegNachAnnahme(args, r) {
       belegBetrag: n.betrag, tankstelle: clean(n.tankstelle) || "", clientRequestId: "ks-notfall-beleg:" + a.id, nurEigene: false });
     return { ...r, notfallBelegUebernommen: true };
   } catch (e) { console.warn("[kraftstoff] Notfall-Beleg nicht übernommen — der Beleg bleibt angefordert", e); return r; }
-}
+} export async function fuelreqSicht() { return norm(await sGet(FUELREQ_KEY, null)); }   // M3 c2 (29.11) : la vue du client de state:fuelreq, en LECTURE SEULE, normalisée comme la lit belegEinreichen — le geste stellvertretend (belegStellvertretend.js, schreibVorpruefen) y juge, AVANT le fichier et le protocole serveur, ce qui ferait échouer l'écriture du magasin (même ligne : la fin du fichier est épinglée par le banc b4)
 /** B4 (M3 t39p/t40p, 29.11.2026) — « ERSETZEN » (sans Teilannahme) ET « ENTFERNEN » DU TANKBELEG STELLVERTRETEND, à la fin du
  *  fichier pour ne décaler aucune ligne citée, dans la MÊME file que state:fuelreq et sous la MÊME garde que le « hochladen »
  *  stellvertretend (belegEinreichen : torWache « kraftstoff »). Hier, belegStellvertretend.js écrivait le magasin lui-même,

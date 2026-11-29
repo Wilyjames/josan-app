@@ -153,12 +153,12 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   if (!belegStellvertretendAn()) throw new Error("Stellvertretendes Hochladen ist nicht eingeschaltet");
   // AVANT toute écriture (fichier, protocole, state:fuelreq) : sans montant > 0, pas de dépôt — sinon fausse dette.
   const betrag = aktion === "entfernen" ? null : betragZahl(belegBetrag);
-  if (aktion !== "entfernen" && betrag == null) throw new Error(BETRAG_PFLICHT_TEXT);
+  if (aktion !== "entfernen" && betrag == null) throw new Error(BETRAG_PFLICHT_TEXT); if (begruendungZuKurz(begruendung)) throw new Error(BEGRUENDUNG_PFLICHT_TEXT);   // M3 c2 (29.11) ② : la Begründung jugée AVANT tout appel (repo, saveFile, protokollieren), borne de 901700 l.87 (hier : seul le serveur la jugeait, après le dépôt du fichier)
   if (!repo) repo = (await import("./repository.js")).kraftstoffRepository;
   const transaktionId = transaktion && transaktion.id;
   // M3 28.11 (kraftstoff:beleg_teilannahme_1128) : le compte bougera — garde de paie et mois clos AVANT toute écriture
   const teilannahme = aktion === "ersetzen" && belegTeilannahmeAn();
-  if (teilannahme) await (await import("./repository.js")).ersetzenVorpruefen(transaktionId);
+  if (teilannahme) await (await import("./repository.js")).ersetzenVorpruefen(transaktionId); else await schreibVorpruefen({ aktion, transaktionId });   // M3 c2 (29.11) ① : ce qui ferait échouer l'écriture du magasin, jugé AVANT le fichier et le protocole (hier : la ligne de protocole restait sans écriture)
   let dateiId = null, datei = null, sha256 = null, groesse = null;
   if (aktion !== "entfernen") {
     datei = await prepFile(file, 1600, { erlaubt: ERLAUBT });   // mêmes types et même borne que le dépôt du Mitarbeiter
@@ -194,3 +194,30 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   return { protokoll: prot, dateiId, marke };
 }
 export { instantTag };   // M3 c3ox (29.11) : le jour de Berlin réutilisé par BelegStellvertretend.jsx (l.81) et KraftstoffDossier.jsx (l.46)
+
+// ============================================================
+//  M3 c2 (29.11.2026) — LE GESTE JUGE AVANT D'APPELER. En fin de fichier pour ne décaler aucune ligne citée.
+//  ② La Begründung : exactement la borne de la porte 901700 (l.87-89) — `char_length(btrim(coalesce(p, ''))) < 10`.
+//     `btrim` sans second argument n'ôte que les ESPACES (pas les tabulations ni les retours) et `char_length` compte
+//     les caractères (points de code), pas les unités UTF-16 : le client ne refuse rien que le serveur accepte.
+//  ① L'écriture du magasin qui SUIT le protocole serveur échoue de façon prévisible dans ces cas — on les juge avant
+//     le fichier et le protocole, avec le texte que la porte du magasin aurait levé :
+//     · la garde torWache « kraftstoff » de la porte (belegEinreichen / belegStellvertretendAnwenden) refuse le profil ;
+//     · « hochladen » (belegEinreichen) : la transaction absente de la vue du client ; un Beleg déjà là, statut ≠ « fehlt » ;
+//     · « ersetzen » / « entfernen » (stellvertretendAnwenden) : aucun Beleg pour la transaction dans la vue du client.
+//     « ersetzen » au montant du non-couvert (Teilannahme) a déjà son ersetzenVorpruefen ; sa porte n'a pas de torWache.
+//     Ce qui reste imprévisible (collision concurrente, échec de l'écriture elle-même) : constat séparé, aucun correctif ici.
+// ============================================================
+export const BEGRUENDUNG_PFLICHT_TEXT = `Begründung ist Pflicht (mindestens ${BEGRUENDUNG_MIN} Zeichen)`;
+export function begruendungZuKurz(x) { return [...String(x == null ? "" : x).replace(/^ +| +$/g, "")].length < BEGRUENDUNG_MIN; }
+async function schreibVorpruefen({ aktion, transaktionId }) {
+  const fehler = torWache("kraftstoff")(aktion === "hochladen" ? "belegEinreichen" : "belegStellvertretendAnwenden");
+  if (fehler) throw new Error(fehler);
+  const S = await (await import("./repository.js")).fuelreqSicht();   // la vue du client, en lecture seule (le geste n'importe aucune écriture KV)
+  const alt = S.belege.find((b) => b && b.transaktionId === transaktionId);
+  if (aktion === "hochladen") {
+    if (!S.transaktionen.some((t) => t && t.id === transaktionId)) throw new Error("Transaktion nicht gefunden");
+    if (alt && alt.status !== "fehlt") throw new Error("Tankbeleg bereits eingereicht");
+  } else if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");
+}
+import { torWache } from "../../lib/torwache.js";   // M3 c2 (29.11) ① : la même garde que la porte du magasin
