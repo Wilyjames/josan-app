@@ -6,7 +6,9 @@
 //  dans .shell), au bureau (1280) ou hors .shell (320, 390 : le libellé en majuscules, là où il se coupait) :
 //   ① le complément se coupe : tous ses morceaux (getClientRects, un par nœud de texte) doivent être sur UNE ligne,
 //      ATTACHÉE à son libellé (la ligne où finit « Kommentar * », juste après lui) ;
-//   ② il porte encore la pastille (fond, padding), ou n'a pas la taille de son libellé ;
+//   ② il porte encore la pastille (fond, padding) ou le cadre pointillé de la refonte .rf-kraft, ou n'a pas la taille de
+//      son libellé. Les contextes .shell montent le dialogue dans le VRAI conteneur du module, .shell … .rf-kraft, en
+//      clair et en sombre ; un témoin vérifie que la refonte y pose bien son cadre ;
 //   ③ il sort du libellé, ou la page défile en largeur.
 //  Le compteur de signes d'Ablehnen est aussi poussé à trois chiffres (150 signes tapés).
 //  ④ garde statique : la règle est bornée au complément du libellé et bat `.hint` et `[data-theme=dark] .hint`.
@@ -29,6 +31,8 @@ const KONTEXTE = [
   { name: "pouce", breite: 390, hoehe: 844, shell: true, pouce: true },
   { name: "pouce", breite: 844, hoehe: 390, shell: true, pouce: true },
   { name: "bureau", breite: 1280, hoehe: 1000, shell: true, pouce: false },
+  { name: "pouce-sombre", breite: 320, hoehe: 800, shell: true, pouce: true, dunkel: true },
+  { name: "bureau-sombre", breite: 1280, hoehe: 1000, shell: true, pouce: false, dunkel: true },
   // hors .shell, le libellé .lbl est en MAJUSCULES (plus large) : c'est là qu'il se coupait (capture de M3, 320 px)
   { name: "seul", breite: 320, hoehe: 800, shell: false, pouce: false },
   { name: "seul", breite: 390, hoehe: 844, shell: false, pouce: false },
@@ -88,9 +92,11 @@ async function seite(k) {
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e && e.message)));
   const koerper = k.shell
-    ? `<div class="shell"><div class="main"><div class="content"><div id="wurzel"></div><label id="zeuge"><input type="radio" name="zeuge"> Zeuge</label></div></div></div>`
+    // le VRAI conteneur du module (M3, NO-GO 3c74cc3414) : en prod, Kraftstoff est rendu dans .shell … .rf-kraft (legacy/App.jsx:15039),
+    // où la refonte pose `.shell .rf-kraft .hint{border:1px dashed …}` (styles/refonte/material.js:131)
+    ? `<div class="shell"><div class="main"><div class="content"><div class="rf-kraft"><div id="wurzel"></div><span class="hint" id="zeuge-hint">Zeuge</span></div><label id="zeuge"><input type="radio" name="zeuge"> Zeuge</label></div></div></div>`
     : `<div id="wurzel"></div>`;
-  await page.setContent(`<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${FEUILLEN}</style></head><body>${koerper}</body></html>`);
+  await page.setContent(`<!doctype html><html data-theme="${k.dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${FEUILLEN}</style></head><body>${koerper}</body></html>`);
   await page.addScriptTag({ content: skript });
   page.fehler = fehler;
   return page;
@@ -114,6 +120,8 @@ async function messen(welcher, k) {
         for (const n of [...lab.childNodes]) { if (n === sp) break; if (n.nodeType === 3 && n.textContent.trim()) { rg.selectNodeContents(n); for (const x of rg.getClientRects()) if (x.width > 0) out.push(r(x)); } }
         return out; })(),
       text: sp.textContent, stuecke: [...sp.getClientRects()].filter((x) => x.width > 0).map(r), lab: r(lab.getBoundingClientRect()),
+      rand: [cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth, cs.borderLeftWidth, cs.borderTopStyle],
+      zeugeRand: (() => { const z = document.getElementById("zeuge-hint"); return z ? [getComputedStyle(z).borderTopWidth, getComputedStyle(z).borderTopStyle] : null; })(),
       hintergrund: cs.backgroundColor, polster: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft], groesse: [cs.fontSize, cl.fontSize],
     };
   }, sel);
@@ -144,6 +152,9 @@ describe("①②③ le complément du libellé Kommentar ne se coupe plus", () =
         expect(Math.abs((letzte.t + letzte.b) / 2 - [...zeilen][0]), `${wo} : le complément s'est détaché de « Kommentar * » (autre ligne)`).toBeLessThanOrEqual(2);
         expect(m.stuecke[0].l - letzte.r, `${wo} : le complément est loin de son libellé`).toBeLessThanOrEqual(12);
         expect(m.hintergrund, `${wo} : la pastille`).toBe("rgba(0, 0, 0, 0)");
+        // le cadre pointillé de la refonte .rf-kraft : le témoin (une .hint nue dans .rf-kraft) le porte, le complément non
+        if (k.shell) expect(m.zeugeRand, "témoin : la refonte .shell .rf-kraft .hint pose bien un cadre pointillé").toEqual(["1px", "dashed"]);
+        expect(m.rand, `${wo} : le cadre pointillé de .rf-kraft`).toEqual(["0px", "0px", "0px", "0px", "none"]);
         expect(m.polster, `${wo} : le padding de la pastille`).toEqual(["0px", "0px", "0px", "0px"]);
         expect(m.groesse[0], `${wo} : la taille du libellé`).toBe(m.groesse[1]);
         for (const x of m.stuecke) {
