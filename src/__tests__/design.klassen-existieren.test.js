@@ -69,7 +69,7 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   + lesen("src/modules/projektierung/projektierung.css")
   // HF 20.11 (planung:vertrag_kontingent_durchgehend_1120) : la feuille de l'écran « Planung nach Vertrag » et du panneau de la pastille,
   // posée en <style> par stilEinsetzen() (modules/stammdaten/planungNachVertragStil.js, appelée par PlanungNachVertrag.jsx) — absente de `css`.
-  + lesen("src/modules/stammdaten/planungNachVertragStil.js") + lesen("src/modules/kraftstoff/components/belegWahl.css");   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme
+  + lesen("src/modules/stammdaten/planungNachVertragStil.js") + lesen("src/modules/kraftstoff/components/belegWahl.css") + lesen("src/modules/kraftstoff/components/belegKommentar.css");   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme
 
 
 function jsx(dir) {
