@@ -9,7 +9,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";   import "./verlustHint.css";   // le complément « auch abgeschlossene und vergangene » du libellé Baustelle, sans pastille (comme Kraftstoff, kf-lbl-zusatz)
 import { clean } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { anhangOderOhneNetz } from "../../../lib/files.js";
@@ -91,7 +91,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
       <div className="modal mat-aktion-sheet" data-anker="material-verlust-blatt" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>⚠ {tt(VERLUST_TEXTE.titel)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
-          <label className="lbl">{tt("Baustelle")} * <span className="hint">{tt("auch abgeschlossene und vergangene")}</span>
+          <label className="lbl">{tt("Baustelle")} * <span className="hint mat-lbl-zusatz">{tt("auch abgeschlossene und vergangene")}</span>
             <input className="inp" list="material-verlust-bs" value={bs} onChange={(e) => { setBs(e.target.value); setEmpf(null); }} placeholder={tt("Baustelle suchen …")} data-anker="material-verlust-baustelle" />
             <datalist id="material-verlust-bs">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
           <label className="lbl">{tt("Artikel")} *
