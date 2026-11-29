@@ -602,7 +602,7 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     const app = S.dateien.app, em = S.dateien.entete;
     for (const n of [717, 4037, 6127]) {
       expect(app.basisZeilen[n - 1], `${n} : l'« avant » d'A10 sur la base d'hier`).toBe(A10["A" + n].vorher);
-      expect(app.liveZeilen[n - 1], `${n} : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? (n === 6127 ? S.SIGNALE[0].nachher : A12["A" + n].nachher) : A10["A" + n].vorher);   // 6127 posé : C (C-APP-PATCH) sur l'« après » d'A12, puis SIGNALE (SIGNALE-APP-PATCH, m3/tb-app2) sur l'« après » de C
+      expect(app.liveZeilen[n - 1], `${n} : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? (n === 6127 ? S.HERKUNFT[0].nachher : A12["A" + n].nachher) : A10["A" + n].vorher);   // 6127 posé : C (C-APP-PATCH) sur l'« après » d'A12, puis SIGNALE (SIGNALE-APP-PATCH, m3/tb-app2) sur l'« après » de C, puis HERKUNFT (HERKUNFT-APP-PATCH, M9) sur celui de SIGNALE
     }
     expect(em.basisZeilen[24]).toBe(A10.E25.vorher);
     expect(em.liveZeilen[24], `enteteModell.js:25 : ${S.zustand}`).toBe(S.zustand === "gesetzt" ? A12.E25.nachher : A10.E25.vorher);
@@ -614,12 +614,12 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
     if (S.zustand === "gesetzt") {
       const hin = (zeilen, plan) => zeilen.map((z, i) => { for (const b of plan) if (b.n === i + 1 && z === b.vorher) z = b.nachher; return z; });
       expect(S.C[0].vorher).toBe(A12.A6127.nachher);
-      expect(S.SIGNALE[0].vorher).toBe(S.C[0].nachher);
-      expect(hin(hin(hin(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz), app.c), app.c2), app.signale).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE").toBe(true);
+      expect(S.SIGNALE[0].vorher).toBe(S.C[0].nachher); expect(S.HERKUNFT[0].vorher).toBe(S.SIGNALE[0].nachher);
+      expect(hin(hin(hin(hin(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz), app.c), app.c2), app.signale), app.herkunft).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT").toBe(true);
       expect(em.aersatz).toEqual([]);
       expect(em.c).toEqual([]);
       expect(em.c2).toEqual([]);
-      expect(em.signale).toEqual([]);
+      expect(em.signale).toEqual([]); expect(em.herkunft).toEqual([]);
       expect(hin(hin(em.basisZeilen, em.a10), em.a12).join("\n") === em.live, "enteteModell.js = base + A10 + A12").toBe(true);
     }
   });
