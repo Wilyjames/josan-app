@@ -45,7 +45,7 @@
 //  MONDE INVENTÉ (le décor de src/__tests__/w4/_ma-schreiben.js) : « Anna
 //  Arndt », « Bert Brandt », une Einsatzleitung sans nom. Aucune donnée réelle.
 // ============================================================
-import { describe, it, expect, beforeAll, beforeEach, afterAll, vi } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach, vi } from "vitest";
 
 const S = vi.hoisted(() => ({ wer: null, lesen: null, schreiben: null, gesendet: [], teil: false, spur: [] }));
 vi.mock("../../storage.js", async (orig) => {
@@ -464,15 +464,14 @@ describe("⑤ A1 ∨ A2 : le démarrage à froid hors ligne d'un Mitarbeiter ; l
     expect(reg[0].titel, "le dossier de la Dispo est intact").toBe("Absperrung fehlt");
   });
 
+  afterEach(() => { ROLLE.dispo = "einsatzleiter"; });
   for (const drole of ["einsatzleiter", "qm", "master", "chefin", "", "kein_profil"]) {
     it(`GARDE-FOU — compte de bureau en lecture entière (drole ${JSON.stringify(drole)}) : PAS de suffixe, même à froid`, async () => {
-      sitzung("dispo");
-      setVerlaufAkteur({ name: NAME.dispo, drole });
+      ROLLE.dispo = drole;   // melden() rappelle sitzung(), qui pose ROLLE[wer] : le drole testé passe par là (relecture M3)
       const d1 = await melden("dispo", "Absperrung fehlt", NACHT);
       expect(d1.wurf, JSON.stringify(d1)).toBeUndefined();
       expect(d1.nichtkonformitaet.id).toBe("NK-20261129-0001");
-      sitzung("dispo");
-      setVerlaufAkteur({ name: NAME.dispo, drole });
+      expect(d1.nichtkonformitaet.erfasstRolle ?? "", "témoin : le drole testé est bien celui de la session").toBe(drole);
       const d2 = await melden("dispo", "Schild fehlt", MORGEN);
       expect(d2.nichtkonformitaet.id).toBe("NK-20261129-0002");
       for (const id of [d1.nichtkonformitaet.id, d2.nichtkonformitaet.id]) { expect(id).toMatch(DISPO_FORM); expect(id).not.toContain("~"); }
