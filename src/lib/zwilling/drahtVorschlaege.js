@@ -86,7 +86,7 @@ const START = [
   s("S60", "glocke:fz_panne", "fahrzeug_schaden", { wenn: "Panne, Schaden oder Unfall" }),
   s("S61", "glocke:fahrgemeinschaft_fahrzeug_problem", "fahrzeug_schaden"),
   s("S62", "glocke:fz_protokoll", "fahrzeug_schaden", { serverPruefbar: false, wenn: "Rückgabe-Protokoll mit Mangel", frage: "Heute nicht verdrahtet" }),
-  s("S97", "ereignis:fuhrpark:rueckgabe_mangel", "fahrzeug_schaden", { wenn: "Rückgabe-Protokoll mit eingetragenem Mangel, in den letzten 30 Tagen, nicht widerrufen (D2, M3 29.11 ; Schalter tagesbericht:netz_rueckgabe_mangel)" }),
+  s("S97", "ereignis:fuhrpark:rueckgabe_mangel", "fahrzeug_schaden", { wenn: "Rückgabe-Protokoll mit neuem Mangel (nicht aus dem letzten Protokoll übernommen), in den letzten 30 Tagen, nicht widerrufen (D2, M3 29.11 ; Schalter tagesbericht:netz_rueckgabe_mangel)" }),
   s("S63", "ereignis:fuhrpark:bussgeld", "strafzettel", { wenn: "Bußgeld-Ereignis der letzten 30 Tage (D2, M3 28.11 ; Schalter tagesbericht:netz_bussgeld)", frage: "Bußgeld sendet heute keine Glocke" }),
   s("S64", "regel:kraftstoff_offen", "tankbeleg"),
   s("S65", "regel:beleg_fehlt", "tank_beleg_fehlt"),

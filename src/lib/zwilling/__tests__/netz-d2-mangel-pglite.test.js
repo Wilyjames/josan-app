@@ -65,6 +65,7 @@ beforeAll(async () => {
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
   await q("select set_config('tb.heute', '2026-12-01', false)");
   await q(`insert into public.app_state (key, value) values ('state:fuhrpark', $1) on conflict (key) do update set value = excluded.value`, [JSON.stringify(FP)]);
+  await db.exec(MIG);   // ce banc juge le corps de 901200 ; celui de G9 (901300, qui le remplace) a le sien : netz-g9-mangel-pglite
 }, 900_000);
 afterAll(async () => { await db?.close(); });
 
