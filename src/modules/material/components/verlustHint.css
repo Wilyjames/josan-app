@@ -6,7 +6,7 @@
    et styles.js n'est pas touché.
    POURQUOI : `.hint` (styles.js l.160) est une BOÎTE de paragraphe, avec un fond, un padding de 10px 12px et un
    margin-top de 8px. Placée en ligne dans le libellé, elle faisait une pastille grise qui se coupait en morceaux
-   sur téléphone. Même principe que le complément des libellés Kommentar de Kraftstoff (venu au train45, absent de la base de cette branche ; ce module n'en dépend pas) : le complément perd
+   sur téléphone. Même principe que `label.lbl > span.hint.kf-lbl-zusatz` de Kraftstoff (belegKommentar.css, venue au train45, APRÈS la base a032591f67 de ce correctif ; ce module n'en dépend pas) : le complément perd
    ici la pastille et se lit comme la suite du libellé, à sa taille, sans se couper.
    ÉCART VOULU AVEC KRAFTSTOFF (display:inline + white-space:nowrap) : ce complément-ci est long (34 signes). Hors
    .shell, le libellé est en MAJUSCULES et, à 320 px, le complément insécable est PLUS LARGE que le libellé : il
