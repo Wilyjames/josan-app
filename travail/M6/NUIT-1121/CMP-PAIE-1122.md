@@ -495,3 +495,17 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
     - prod à 23:13:38Z, même bundle ; carte INCHANGÉE 1225, cmp b962→fde5 IDENTIQUE (dc4408c1…) ; +5 : 0 cloche, 0 erreur.
   - Edge netz-vorschlaege en prod à 23:19:38Z (6 fichiers) : edge_url, secret Vault netz_vorschlaege_schluessel (clé secret) et cron */15 en place. Clé tagesbericht:netz ABSENTE en prod : ticken donne aus, l'edge répond 200 aus=true.
   - db-manifest vergleich --live : 0 écart (R3 confirmé). (M3)
+- 29.11 · TRAIN26 m3/train26 @cb832c9c06 (base prod fde5e432f3) = m9/netz-ui@10417b3dd3 (écran des propositions, G1–G5, 20261129900100) + 1 ligne M3 (audit-schirm-rendu ⑨).
+  - GO indépendant : NO-GO (banc ⑨ rouge), corrigé, puis GO.
+  - Bancs : 181 fichiers / 3182 tests ; audit-schirm-rendu 534/534.
+  - Staging :
+    - 900100 posée à 00:16:02Z ; edge à 00:16:07Z (essai 200, 157 liens, 0 ungueltig ; 401 sans clé) ;
+    - front à 00:23:47Z (index-CxDSdOAQ.js), cmp IDENTIQUE ;
+    - lecture Leitung : 28 propositions, stufe max 1.
+  - Prod :
+    - 900100 à 00:26:07Z rc=0 ;
+    - front à 00:26Z, même bundle ; carte INCHANGÉE, cmp IDENTIQUE, +5 propre ;
+    - edge à 00:34:22Z (aus=true ; 401 avec une fausse clé).
+  - ALLUMAGE prod à 00:37:22Z de tagesbericht:netz, netz_wartung et netz_versicherung : cmp AVANT IDENTIQUE, carte EGAL cible 1228 (md5 203f60611214), cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
+  - Premier passage prod à 00:42:38Z : 200, 13 propositions (melden, starten ; stufe max 1), ungueltig 0, abgewiesen 0.
+  - Les 7 autres clés D2 restent AUS en prod. (M3)
