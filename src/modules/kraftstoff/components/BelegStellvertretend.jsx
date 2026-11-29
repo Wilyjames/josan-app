@@ -5,7 +5,7 @@
 //  Logique pure et porte : ../belegStellvertretend.js. Protocole serveur : 20261127140000.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";   import "./belegKommentar.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
+import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "./belegDatei.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
 import { euro } from "../../../lib/format.js";
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen } from "../belegStellvertretend.js";
@@ -66,7 +66,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
         <div className="modal-b">
         <p className="hint">{tt("Wird vollständig protokolliert (wer, wann, Kanal, Grund, SHA-256). Eigene Transaktionen sind ausgeschlossen.")}</p>
         <label className="lbl">{tt("Datei (Foto oder PDF)")} *
-          <input type="file" accept="image/*,application/pdf" onChange={set("datei")} data-feld="datei" /></label>
+          <input type="file" className="kf-datei-wahl" accept="image/*,application/pdf" onChange={set("datei")} data-feld="datei" /></label>
         <FeldFehler x={fehlerVon("datei")} />
         <label className="lbl">{tt("Mitarbeiter")} *
           <select className="inp" value={f.maId} onChange={set("maId")} data-feld="maId">
