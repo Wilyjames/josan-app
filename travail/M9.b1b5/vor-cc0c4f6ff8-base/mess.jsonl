@@ -1,0 +1,10 @@
+{"welcher":"ablehnen","breite":320,"zeilen":[{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[24]}]}
+{"welcher":"ablehnen","breite":390,"zeilen":[{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[24]}]}
+{"welcher":"ablehnen","breite":768,"zeilen":[{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[13]}]}
+{"welcher":"ablehnen","breite":1280,"zeilen":[{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[13]}]}
+{"welcher":"ablehnen","breite":1600,"zeilen":[{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[13]}]}
+{"welcher":"teilannahme","breite":320,"zeilen":[{"feld":"angenommen","geteilt":0,"n":3,"anzeige":["flex"],"h":36,"inp":[24]},{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[24]}]}
+{"welcher":"teilannahme","breite":390,"zeilen":[{"feld":"angenommen","geteilt":0,"n":3,"anzeige":["flex"],"h":36,"inp":[24]},{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[24]}]}
+{"welcher":"teilannahme","breite":768,"zeilen":[{"feld":"angenommen","geteilt":0,"n":3,"anzeige":["flex"],"h":36,"inp":[13]},{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[13]}]}
+{"welcher":"teilannahme","breite":1280,"zeilen":[{"feld":"angenommen","geteilt":0,"n":3,"anzeige":["flex"],"h":36,"inp":[13]},{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[13]}]}
+{"welcher":"teilannahme","breite":1600,"zeilen":[{"feld":"angenommen","geteilt":0,"n":3,"anzeige":["flex"],"h":36,"inp":[13]},{"feld":"grund","geteilt":0,"n":5,"anzeige":["flex"],"h":36,"inp":[13]}]}
