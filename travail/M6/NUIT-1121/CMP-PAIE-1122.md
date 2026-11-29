@@ -595,3 +595,8 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Résultat dans les deux mondes : 20 versions, toutes enregistrées ; 225 objets, 225 identiques, 0 manquant, 0 différent.
   - Cause : manifeste non reporté depuis 820b10c2ea (27.11).
   - Décision M3 : les 209 objets hors paie vont dans manifest-produktion.json ; les 16 objets de paie sont déclarés acceptés dans manifest-abweichungen.json (raison « paie, hors périmètre »). Aucun objet de paie n'est touché. (M3)
+- 29.11 · TRAIN35 m3/train35 @d0eb5afe66 (base 1d0bb4960d) = m9/m02-manifest : manifestes + docs/m02 + scripts de relevé ; aucune migration, aucun src applicatif.
+  - Vérif M3 : m02-manifest-rekonstruktion VERT (2/2) ; vergleich 0 écart.
+  - Acceptés : 297 → 313, soit exactement les 16 objets de paie, nommés ; ausstehend 885 → 885.
+  - docs/m02 sans e-mail, sans montant, sans terme de paie.
+  - Rien de déployé : front et base inchangés. Le code prod reste au bundle de train34. (M3)
