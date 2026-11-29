@@ -266,7 +266,7 @@ describe("② pas d'écriture partielle", () => {
       const server = r.error && r.error.message === "Begründung ist Pflicht (mindestens 10 Zeichen)";
       urteil.push([x, server, begruendungZuKurz(x)]);
     }
-    expect(urteil.map(([x, s, c]) => [x, c])).toEqual(urteil.map(([x, s]) => [x, s]));
+    expect(urteil.map(([x, , c]) => [x, c])).toEqual(urteil.map(([x, s]) => [x, s]));
     // témoins : la borne n'est ni plus large ni plus étroite que le serveur
     expect(urteil.map(([, s]) => s)).toEqual([true, true, true, true, false, true, false, false, false, false, false, true, false, true, false]);
   }, 120_000);
