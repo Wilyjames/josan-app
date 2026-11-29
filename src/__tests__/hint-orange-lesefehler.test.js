@@ -127,7 +127,8 @@ describe("HINTORANGE · le rendu (Chromium, montage commun, Inter)", () => {
       expect(r.fam).toMatch(/^"?Inter/);
       expect(r.kraft.live, `.rf-kraft (${kf})`).toEqual(r.kraft.zeuge);
       expect(r.plan.live, `.dispo-plan (${pl})`).toEqual(r.plan.zeuge);
-      expect(r.kraft.zeuge.bs).toBe("solid");   // le témoin n'est pas la note pointillée  ;  expect([r.kraft.live.color, r.kraft.live.bg], ".rf-kraft : l'orange de la refonte (material.js:132, 0,4,0, bat la note de la l.131, 0,3,0)").toEqual(theme === "dark" ? ["rgb(227, 199, 122)", "rgb(58, 47, 20)"] : ["rgb(122, 90, 18)", "rgb(248, 239, 216)"]);   // M9 (29.11) : réponse bq9q — .shell .rf-kraft .hint n'écrase pas .hint.orange
+      expect(r.kraft.zeuge.bs).toBe("solid");   // le témoin n'est pas la note pointillée
+      expect([r.kraft.live.color, r.kraft.live.bg], ".rf-kraft : l'orange de la refonte (material.js:132, 0,4,0, bat la note de la l.131, 0,3,0)").toEqual(theme === "dark" ? ["rgb(227, 199, 122)", "rgb(58, 47, 20)"] : ["rgb(122, 90, 18)", "rgb(248, 239, 216)"]);   // M9 (29.11) : réponse bq9q — .shell .rf-kraft .hint n'écrase pas .hint.orange
     }, 60000);
   }
 });
