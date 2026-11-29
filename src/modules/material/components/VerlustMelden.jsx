@@ -9,7 +9,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";   import "./verlustHint.css";   // le complément « auch abgeschlossene und vergangene » du libellé Baustelle, sans pastille (comme Kraftstoff, kf-lbl-zusatz)
+import { tt } from "../../../i18n.js";   import "./verlustHint.css";   // le complément « auch abgeschlossene und vergangene » du libellé Baustelle, sans pastille (règle propre à Material, mat-lbl-zusatz)
 import { clean } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { anhangOderOhneNetz } from "../../../lib/files.js";
