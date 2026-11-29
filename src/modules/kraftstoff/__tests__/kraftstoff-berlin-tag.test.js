@@ -106,7 +106,7 @@ describe("③ Beleg stellvertretend — libellé de l'option au jour de Berlin (
     expect(option(undefined, "2026-11-28T23:30:00.000Z")).toMatch(/^T-7 · 2026-11-29 · /);
   });
   it("illisible : pas de faux jour", () => {
-    expect(option("2026-11-29T99:99:00Z")).toMatch(/^T-7 ·  · 40,00/);
+    expect(option("2026-11-29T99:99:00Z")).toMatch(/^T-7 · {2}· 40,00/);
   });
 });
 
