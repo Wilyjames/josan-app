@@ -219,3 +219,7 @@ describe("Material : les erreurs de MaterialMiete et MaterialScan sont rendues e
     }
   }
 });
+// M9 (29.11, relecture 64aa) — PORTÉE HORS RACINE, notée : MaterialScan est aussi monté par src/modules/maB3/MaterialMa.jsx:420,
+// hors de .mat-mod / .mat-verf. Là, l'échec de la caméra (MaterialScan.jsx:134) passe lui aussi de `.hint` (note grise de la
+// maison, styles.js:160) à `.hint.rot` : il y prend le rendu d'erreur de la maison (styles.js:5321-5322), sans règle de la refonte.
+// Changement voulu (c'est une erreur, role=alert), même texte ; aucun autre écran de maB3 n'est touché.
