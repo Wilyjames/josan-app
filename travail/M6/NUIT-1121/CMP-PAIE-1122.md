@@ -530,3 +530,13 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
     - Correction : 10 worktrees périmés retirés (28 Go libres). Désormais : chaque étape de pose en commande séparée, jamais enchaînée sans &&.
   - Front : staging à 01:53:38Z (index-D5JiC-Pe.js), cmp IDENTIQUE ; prod à 01:55Z, même bundle, carte INCHANGÉE 1229, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
   - Passage netz prod : 200, ungueltig 0. Pas de redéploiement edge (G8). (M3)
+- 29.11 · TRAIN29 m3/train29 @0cc6c22ee8 (base prod 1523296a27) = m9/netz-stand : Netz-Stand (20261129900700, RPC Leitung seule), [0-9] au lieu de \d (900800–901100), banc des bornes.
+  - GO indépendant : GO. Bancs : 186 fichiers / 3742 tests.
+  - Staging (étapes séparées) :
+    - 5 migrations à 02:26:10Z ; faits identiques avant et après ;
+    - Netz-Stand : Leitung ok (nombres seulement), Büro 42501 ;
+    - front à 02:33:58Z (index-lJKaahM5.js), cmp IDENTIQUE.
+  - Prod :
+    - 5 migrations à 02:35:52Z rc=0 ×5 ; faits identiques (fuhrpark 1 b8eddb8662) ; Netz-Stand Leitung ok (offen 16), Büro 42501 ;
+    - front à 02:36Z, même bundle ; carte INCHANGÉE 1229, cmp IDENTIQUE, +5 : 0 cloche, 0 erreur.
+  - Aucun redéploiement edge. (M3)
