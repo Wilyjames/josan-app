@@ -53,7 +53,11 @@ const NICHT_GELESEN = {
   ],
   // K4-GPT-PERF-D2 (30.10.2026) : ln/hooks.js lit ses documents par `dokumenteListeAbfrage()` (listenLeser.js) ; la fenêtre
   // de la requête voisine ["fin","raw"] (sGet("state:finanzen")) l'attrapait. ["fin"] ne lit jamais state:dokumente.
-  fin: ["state:dokumente"],
+  fin: ["state:dokumente",
+    // 29.11.2026 (M3 qthd, option b) : dateien/logic.js (lu par la racine ["fin"] au travers de BaustellenPostfach.jsx)
+    // n'importe data/backendFlag.js QUE pour readFromKarte (la carte des clés, ln:papier_haken_ln_1128, e26a6f9d68),
+    // jamais pour lire chat:bilanz, que backendFlag.js nomme pour son propre usage : ["fin"] ne lit pas chat:bilanz.
+    "chat:bilanz"],
 };
 const nichtGelesen = (wurzel, k) => (NICHT_GELESEN[wurzel] || []).includes(k);
 
