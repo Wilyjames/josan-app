@@ -55,6 +55,43 @@ import { migrationsBild } from "./_katalog-aus-den-migrationen.mjs";
 const bild = migrationsBild();
 const KLASSEN_ERLAUBT = ["referenz", "betrieb", "gemischt", "system"];
 
+/** 29.11.2026 (M3, bus ek9d) — LES TABLES DONT LA CLASSE VIENT D UNE MIGRATION ULTÉRIEURE, NOMMÉES UNE À UNE, avec le
+ *  fichier qui la pose. La règle reste « dans la migration qui la crée » ; une table ne vient ici que si sa migration de
+ *  création était déjà POSÉE quand le trou s est vu (une migration posée ne se modifie pas). Aucune exception générale :
+ *  une classe tardive d une table absente de cette liste rougit, une ligne de cette liste qui ne correspond plus aussi.
+ *  · historiques (déjà classées ainsi avant ce jour, relevé du dépôt du 29.11) : */
+const SPAETER_KLASSIERT = Object.freeze({
+  divergenz_marken: "20260912340000_k4c_die_zwei_neuen_tische_bekommen_ihre_klasse.sql",
+  sicherung_tabellen: "20260912340000_k4c_die_zwei_neuen_tische_bekommen_ihre_klasse.sql",
+  app_state_eigen_spec: "20261029180600_r35_ma_nur_eigene_zeilen.sql",
+  monatsabschluss_kv_eintraege: "20261031091100_ext_f1_monatsabschluss_klasse_betrieb.sql",
+  app_state_c15_schalter: "20261101566000_r3638_dokumente_ma_lesen.sql",
+  kv_zeilen_domaenen: "20261031536360_r3636e_kv_zeilen_klassen.sql",
+  kv_zeilen: "20261031536360_r3636e_kv_zeilen_klassen.sql",
+  kv_zeilen_fremd: "20261031537100_r3637r_kv_zeilen_fremd_klasse.sql",
+  kv_zeilen_waechter: "20261102170000_hotfix_kv_zeilen_waechter_klasse.sql",
+  datencenter_zurueckstellungen: "20261107130000_datencenter_zurueckstellungen_klasse.sql",
+  dispo_gruppe_nachrichten: "20261107140000_dispoteam_gruppe_klassen.sql",
+  dispo_gruppe_vermerke: "20261107140000_dispoteam_gruppe_klassen.sql",
+  dispo_gruppe_reaktionen: "20261107140000_dispoteam_gruppe_klassen.sql",
+  dispo_gruppe_stumm: "20261107140000_dispoteam_gruppe_klassen.sql",
+  team_einreichen_ziel: "20261108221000_wache1_team_klassen.sql",
+  team_bauleitung_rollen: "20261108221000_wache1_team_klassen.sql",
+  team_eingaenge: "20261108221000_wache1_team_klassen.sql",
+  team_alle_nachrichten: "20261108221000_wache1_team_klassen.sql",
+  team_alle_gelesen: "20261108221000_wache1_team_klassen.sql",
+  team_anforderung: "20261108221000_wache1_team_klassen.sql",
+  team_anforderung_empfaenger: "20261108221000_wache1_team_klassen.sql",
+  team_anforderung_verlauf: "20261108221000_wache1_team_klassen.sql",
+  dispo_gruppe_profil: "20261109100100_komm12_dispo_gruppe_klassen.sql",
+  dispo_gruppe_profil_verlauf: "20261109100100_komm12_dispo_gruppe_klassen.sql",
+  audit_kette: "20261113432340_t38r16_klassen_system_und_reprise.sql",
+  pruefer_zugang: "20261113432340_t38r16_klassen_system_und_reprise.sql",
+  // · 29.11 (M3 ek9d) : créées par 20261127140000 et 20261128180000, posées ; classées par une migration NEUVE
+  kraftstoff_beleg_stellvertretend: "20261129901600_kraftstoff_beleg_klassen.sql",
+  kraftstoff_beleg_ablehnung: "20261129901600_kraftstoff_beleg_klassen.sql",
+});
+
 /** Les tables nées après la photographie de masse : celles dont la classe ne
  *  peut venir que d une décision écrite, jamais d un ramassage automatique. */
 const nachDerPhoto = () => [...bild.tabellen]
@@ -85,6 +122,17 @@ describe("garde ① · toute table neuve porte sa classe", () => {
       + "La sortie d usine les nommera dans son refus, et elle aura raison : on ne devine pas si une table se vide "
       + "ou se garde. Ajoute leur ligne dans la migration QUI LES CRÉE, avec le motif, et jamais dans une migration "
       + `d après. Fautives : ${JSON.stringify(ohne)}`).toEqual([]);
+  });
+
+  it("une classe posée APRÈS la migration qui crée la table est nommée dans SPAETER_KLASSIERT, avec son fichier", () => {
+    const spaet = nachDerPhoto().filter(({ tabelle, datei }) => bild.klassen.has(tabelle) && bild.klassen.get(tabelle).datei !== datei)
+      .map(({ tabelle }) => ({ tabelle, klasse_in: bild.klassen.get(tabelle).datei }));
+    const ungenannt = spaet.filter(({ tabelle, klasse_in }) => SPAETER_KLASSIERT[tabelle] !== klasse_in);
+    expect(ungenannt, "La classe de ces tables vient d une migration d après leur création, et elles ne sont pas nommées "
+      + "dans SPAETER_KLASSIERT (ou pas avec ce fichier). Pose la ligne dans la migration QUI CRÉE la table ; si celle-ci "
+      + `est déjà posée, nomme la table ici avec la migration neuve qui la classe. ${JSON.stringify(ungenannt)}`).toEqual([]);
+    const veraltet = Object.keys(SPAETER_KLASSIERT).filter((t) => !spaet.some((x) => x.tabelle === t));
+    expect(veraltet, `Ces lignes de SPAETER_KLASSIERT ne correspondent plus au dépôt : ${JSON.stringify(veraltet)}`).toEqual([]);
   });
 
   it("chaque classe posée nomme une table que les migrations créent vraiment", () => {

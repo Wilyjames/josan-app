@@ -18,6 +18,7 @@ import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { euro } from "../../lib/format.js";   // n91 (M3 ek9d, 29.11) : aucun euro composé à la main
 import { belegTeilannahmeAn } from "./belegTeilannahme.js";   // M3 28.11 : « ersetzen » au montant du non-couvert (clé kraftstoff:beleg_teilannahme_1128, AUS = rien ne change)
 
 export const BELEG_STELLVERTRETEND_SCHALTER = "kraftstoff:beleg_stellvertretend";
@@ -65,7 +66,7 @@ export function plausibilitaet({ anfrage = null, transaktion = null, maId = null
   const txBetrag = zahl(anfrage && anfrage.betragFreigegeben) ?? zahl(transaktion && transaktion.betrag);
   const bBetrag = betragZahl(belegBetrag);
   if (bBetrag != null && txBetrag != null && txBetrag > 0)
-    pruefungen.push({ regel: "betrag", ok: Math.abs(bBetrag - txBetrag) <= Math.max(1, txBetrag * 0.1), text: `Betrag passt zur Transaktion (${txBetrag.toFixed(2)} €)` });
+    pruefungen.push({ regel: "betrag", ok: Math.abs(bBetrag - txBetrag) <= Math.max(1, txBetrag * 0.1), text: `Betrag passt zur Transaktion (${euro(txBetrag)})` });
   else pruefungen.push({ regel: "betrag", ok: null, text: "Betrag nicht bekannt — nicht geprüft" });
   const aLiter = zahl(anfrage && (anfrage.liter ?? (anfrage.nachtraeglich && anfrage.nachtraeglich.liter)));
   const bLiter = zahl(liter);
