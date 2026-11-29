@@ -50,7 +50,7 @@
 //  n'atterrit chez personne, sans un mot d'erreur (mesuré par la fenêtre 5 le
 //  01.10). Le jour où Proprietaire crée le profil, il entre dans cette liste.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement } from "../elementSid.js";   // LOT C (11.11.2026)
+import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement, ELEMENT_SID_PRAEFIX } from "../elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean, gleicherName } from "../format.js";
@@ -587,7 +587,7 @@ const _nkRoh = {
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
     // les décisions du Postfach). Le rang dans le registre tranche.
     const n = {
-      id: `NK-${kennungsTag(am)}-${String(alt.length + 1).padStart(4, "0")}`, sid: neueElementSid(),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non   // M3 c3ox (29.11) : le JOUR DE BERLIN pour une NK neuve (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) ; le rang est global, pas par jour : aucune collision (lib/audit/kennungsTag.js)
+      ...nkNeueKennung(`NK-${kennungsTag(am)}-${String(alt.length + 1).padStart(4, "0")}`),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non   // M3 c3ox (29.11) : le JOUR DE BERLIN pour une NK neuve (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) (lib/audit/kennungsTag.js)   // M9 nk-rang (29.11) : le rang compte ce que la session LIT ; lue « à part » (Mitarbeiter, sicht), c'est SA part, et deux sessions tirent le même rang : l'id prend alors `~<8 de la sid>` (convention LOT C, nkNeueKennung en fin de fichier) ; la Dispo garde NK-AAAAMMJJ-NNNN (hier : « le rang est global : aucune collision », FAUX pour une part — 42501 au serveur, écrasement sous scharf=false)
       erfasstAm: am, erfasstVon: person, erfasstRolle: rolle, ...nkErfasstMaId(h),   // n°154 : sous audit:nk_abschluss_ma, le maId du signaleur d'une Meldung
       herkunft: { art: h, ref: txt(herkunftRef) || null },
       ziel: { art: zArt, id: zId, bezeichnung: txt(ziel.bezeichnung) || null },
@@ -1229,4 +1229,29 @@ export function nkWirksamkeitWort(n) {
 /** Les mesures que l'écran montre : une mesure retirée n'en est plus une. */
 export function nkSichtbareMassnahmen(n) {
   return (n && Array.isArray(n.massnahmen) ? n.massnahmen : []).filter((m) => m && !m.zurueckgezogenAm);
+}
+
+// ============================================================
+//  M9 · 29.11.2026 — L'ID D'UNE NK NEUVE (erfassen, l.590).
+//  Le rang `alt.length + 1` compte ce que la session LIT. La Dispo lit la ligne
+//  entière : son rang est celui du registre, l'id reste `NK-AAAAMMJJ-NNNN`.
+//  Une session qui lit la clé « à part » (Mitarbeiter, sicht : la porte du
+//  magasin le sait, `window.storage.alsTeilGelesen`, supabase.js:224) ne voit
+//  que SA part : deux sessions tirent le même rang, le serveur refuse la
+//  seconde (trg_15, 42501) ou, sous scharf=false, l'écrit À LA PLACE du dossier
+//  caché (app_state_ma_einblenden). Pour elle, l'id prend le suffixe de la
+//  convention LOT C (`idsEntkollidieren`, lib/elementSid.js:165) : `~` puis les
+//  8 premiers caractères de la sid née ici, tirets ôtés.
+//  Exemple : `NK-20261129-0001~1a2b3c4d`. Les ids existants ne sont jamais
+//  réécrits. Sans porte (démo, local, hôte ancien) : l'ancien format.
+//  Banc : lib/audit/__tests__/nk-rang-mitarbeiter-kollision-pglite.test.js.
+// ============================================================
+function nkTeilGelesen() {
+  try { const s = typeof window !== "undefined" && window.storage; return !!(s && typeof s.alsTeilGelesen === "function" && s.alsTeilGelesen(NK_KEY) === true); }
+  catch { return false; }
+}
+function nkNeueKennung(rangId) {
+  const sid = neueElementSid();
+  if (!nkTeilGelesen()) return { id: rangId, sid };
+  return { id: `${rangId}~${sid.slice(ELEMENT_SID_PRAEFIX.length).replace(/-/g, "").slice(0, 8)}`, sid };
 }
