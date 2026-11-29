@@ -1262,6 +1262,9 @@
       "spalte:tagesbericht_uebergabe_quittungen.uebergabe_id",
       "tabelle:tagesbericht_rueckgaben",
       "tabelle:tagesbericht_uebergabe_quittungen"
+    ],
+    "20261129901700": [
+      "koerper:kraftstoff_beleg_stellvertretend_protokollieren(p_aktion text, p_transaktion_id text, p_datei_id text, p_datei_name text, p_datei_groesse bigint, p_sha256 text, p_eingang text, p_begruendung text, p_eingang_am date, p_beleg_datum date, p_beleg_betrag numeric, p_liter numeric, p_abweichung_grund text)"
     ]
   },
   "jamais": {

@@ -48,7 +48,14 @@ const HISTORISCH = Object.freeze({
   // sur la branche date-heure sans décalage ; remplacée par 20261108270900, et la
   // DERNIÈRE définition est tenue propre plus bas (garde ①b).
   "20261108250800_waechter_uk_bedarf.sql": 1,
+  // 29.11.2026 (M9, M3 t39p B3) : kraftstoff_beleg_stellvertretend_protokollieren portait deux fois
+  // « createdAt::timestamptz::date » (jour de la transaction pour l'écart ±3 jours), dans 140000 puis dans
+  // sa redéfinition 150000 — posées, non réécrites. Remplacées par 20261129901700 ; la DERNIÈRE définition
+  // est tenue propre plus bas (garde ①c).
+  "20261127140000_kraftstoff_beleg_stellvertretend.sql": 2,
+  "20261127150000_kraftstoff_beleg_stellvertretend_betrag.sql": 2,
 });
+const KS_STV_BERLIN = "20261129901700_kraftstoff_beleg_stellvertretend_berliner_tag.sql";
 const UK_BERLIN_TAG_ERSATZ = "20261108270900_w532_uk_berlin_tag_ohne_timestamp_date.sql";
 
 /** Le corps d'une fonction tel qu'un fichier le définit (de « create or replace
@@ -86,6 +93,17 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
     const k = koerper(UK_BERLIN_TAG_ERSATZ, "_uk_js_berlin_tag");
     expect(k).not.toBeNull();
     expect(wirkt(k.join("\n")).match(FAUTE)).toBeNull();
+  });
+
+  it("①c la DERNIÈRE définition de kraftstoff_beleg_stellvertretend_protokollieren est celle de 901700, et ne tire aucun jour sans fuseau", () => {
+    expect(letzteDefinition("kraftstoff_beleg_stellvertretend_protokollieren")).toBe(KS_STV_BERLIN);
+    const t = lies(KS_STV_BERLIN);
+    const k = t.slice(t.indexOf("create or replace function public.kraftstoff_beleg_stellvertretend_protokollieren("));
+    expect(k.length).toBeGreaterThan(1000);
+    expect(wirkt(k).match(FAUTE)).toBeNull();
+    expect(wirkt(k).match(/::\s*timestamptz\s+at\s+time\s+zone\s+''\)::date/g)).toHaveLength(2);   // les deux jours de transaction, en Berlin
+    expect(t).toMatch(/\(nullif\(tx ->> 'createdAt', ''\)::timestamptz at time zone 'Europe\/Berlin'\)::date/);
+    expect(t).toMatch(/\(nullif\(an ->> 'createdAt', ''\)::timestamptz at time zone 'Europe\/Berlin'\)::date/);
   });
 });
 

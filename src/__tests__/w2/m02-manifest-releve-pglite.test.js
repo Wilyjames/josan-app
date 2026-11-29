@@ -22,6 +22,15 @@ const SQL = fs.readFileSync(path.join(RACINE, "scripts/betrieb/m02-manifest-rele
 const MIG = path.join(RACINE, "supabase/migrations");
 const VERSIONEN = [...new Set([...SQL.matchAll(/^ {4}\('[^']+', '(\d{14})', '[0-9a-f]{32}', (?:true|false)\)/gm)].map((m) => m[1]))].sort();
 const PAIE = ["20261128210000", "20261128250000", "20261128260000", "20261128400200", "20261128412000", "20261128420000"];
+// 29.11.2026 (M9, M3 t39p B3) — LES OBJETS DU RELEVÉ QU'UNE MIGRATION D'APRÈS REDÉFINIT, nommés un à un avec leur fichier.
+//  Le relevé est la photo du dépôt au 29.11 : un objet redéfini plus tard se lit « verschieden » sur sa version d'origine,
+//  et c'est juste. Il doit être nommé ici (sinon ① rougit) ; une ligne dont le fichier ne le redéfinit plus rougit aussi (⑦).
+const SPAETER_GEAENDERT = Object.freeze({
+  "koerper:kraftstoff_beleg_stellvertretend_protokollieren(p_aktion text, p_transaktion_id text, p_datei_id text, p_datei_name text, p_datei_groesse bigint, p_sha256 text, p_eingang text, p_begruendung text, p_eingang_am date, p_beleg_datum date, p_beleg_betrag numeric, p_liter numeric, p_abweichung_grund text)":
+    { version: "20261127150000", datei: "20261129901700_kraftstoff_beleg_stellvertretend_berliner_tag.sql", name: "kraftstoff_beleg_stellvertretend_protokollieren" },
+});
+const SPAETER_DETAIL = Object.entries(SPAETER_GEAENDERT).map(([id, x]) => ({ version: x.version, sektion: id.slice(0, id.indexOf(":")), objekt: id.slice(id.indexOf(":") + 1) }));
+const spaeterIn = (v) => SPAETER_DETAIL.filter((d) => d.version === v).length;
 
 let db;
 const spiel = async () => (await db.exec(SQL)).filter((r) => Array.isArray(r.fields) && r.fields.length);
@@ -42,10 +51,10 @@ describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-r
     const [summe, detail] = await spiel();
     expect(summe.fields.map((f) => f.name)).toEqual(["version", "registriert", "objekte", "gleich", "fehlt", "verschieden", "paie"]);
     expect(summe.rows.map((r) => r.version)).toEqual(VERSIONEN);
-    for (const r of summe.rows) expect(r, r.version).toMatchObject({ registriert: true, gleich: r.objekte, fehlt: 0, verschieden: 0 });
+    for (const r of summe.rows) expect(r, r.version).toMatchObject({ registriert: true, gleich: r.objekte - spaeterIn(r.version), fehlt: 0, verschieden: spaeterIn(r.version) });
     expect(summe.rows.reduce((s, r) => s + r.objekte, 0)).toBe(225);
     expect(summe.rows.filter((r) => r.paie).map((r) => r.version)).toEqual(PAIE);
-    expect(detail.rows).toEqual([]);
+    expect(detail.rows).toEqual(SPAETER_DETAIL);
   });
 
   it("② une version absente du registre : registriert = false", async () => {
@@ -66,9 +75,9 @@ describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-r
       const z = nach(summe.rows);
       expect(z["20261127140000"]).toMatchObject({ verschieden: 1, fehlt: 0, gleich: z["20261127140000"].objekte - 1 });
       expect(z["20261128180000"]).toMatchObject({ fehlt: 1, verschieden: 0 });
-      expect(detail.rows).toEqual([{ version: "20261127140000", sektion: "policy", objekt: "kraftstoff_beleg_stellvertretend.kbs_select" }]);
+      expect(detail.rows).toEqual([{ version: "20261127140000", sektion: "policy", objekt: "kraftstoff_beleg_stellvertretend.kbs_select" }, ...SPAETER_DETAIL]);
     } finally { await db.exec("rollback"); }
-    expect((await spiel())[1].rows).toEqual([]);
+    expect((await spiel())[1].rows).toEqual(SPAETER_DETAIL);
   });
 
   it("④ READ ONLY ; la requête du manifeste à l'identique ; aucun corps ne sort", async () => {
@@ -110,6 +119,7 @@ describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-r
     const paie = preuve.filter((o) => o.paie); const sonst = preuve.filter((o) => !o.paie);
     expect([paie.length, sonst.length]).toEqual([16, 209]);
     for (const o of sonst) {
+      if (SPAETER_GEAENDERT[o.id]) continue;   // redéfini plus tard : sa valeur de prod suit la migration d'après (⑦)
       expect(md5(wert(o.id) ?? ""), o.id).toBe(o.depot_md5);
       expect(abw.akzeptiert[o.id], o.id).toBeUndefined();
     }
@@ -117,6 +127,19 @@ describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-r
       expect(abw.akzeptiert[o.id], o.id).toMatch(/^paie, hors périmètre M3\/M9, état constaté identique le 29\.11/);
       expect(wert(o.id) === null ? null : md5(wert(o.id)), o.id).toBe(o.produktion_md5);   // ni reporté ni modifié
     }
-    for (const ids of Object.values(abw.ausstehend)) if (Array.isArray(ids)) for (const o of preuve) expect(ids).not.toContain(o.id);
+    const spaeterVersion = (id) => SPAETER_GEAENDERT[id] && SPAETER_GEAENDERT[id].datei.slice(0, 14);
+    for (const [v, ids] of Object.entries(abw.ausstehend)) if (Array.isArray(ids)) for (const o of preuve) if (spaeterVersion(o.id) !== v) expect(ids, v).not.toContain(o.id);
+  });
+
+  it("⑦ chaque objet redéfini plus tard est nommé avec un fichier qui le redéfinit vraiment, après sa version, et il est au relevé", () => {
+    const preuve = JSON.parse(fs.readFileSync(path.join(RACINE, "docs/m02/ecarts-anciens.json"), "utf8")).objekte;
+    for (const [id, x] of Object.entries(SPAETER_GEAENDERT)) {
+      const o = preuve.find((p) => p.id === id);
+      expect(o, id).toBeTruthy();
+      expect(o.version, id).toBe(x.version);
+      expect(x.datei.slice(0, 14) > x.version, x.datei).toBe(true);
+      const t = fs.readFileSync(path.join(MIG, x.datei), "utf8").replace(/--.*$/gm, "");
+      expect(t, x.datei).toMatch(new RegExp(`create\\s+or\\s+replace\\s+function\\s+public\\.${x.name}\\s*\\(`, "i"));
+    }
   });
 });

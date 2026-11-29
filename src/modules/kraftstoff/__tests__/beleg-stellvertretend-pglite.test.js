@@ -296,6 +296,10 @@ describe("20261127150000 — Betrag laut Beleg OBLIGATOIRE (sinon toute l'avance
     expect(await def()).toBe(ohne);
     await spielen(db, MIG_BETRAG);
     await spielen(db, MIG_BETRAG);   // rejouable
+    expect(await def()).not.toBe(ohne);
+    // 29.11.2026 (M9, M3 t39p B3) : 901700 redéfinit la fonction au jour de Berlin (trois endroits de date) ;
+    //  la dernière définition de la chaîne est la sienne — banc propre : beleg-stellvertretend-berliner-tag-pglite.test.js
+    await spielen(db, "20261129901700_kraftstoff_beleg_stellvertretend_berliner_tag.sql");
     expect(await def()).toBe(mit);
     await stand(W());
     expect((await rpc(KM, { betrag: null })).fehler).toBe("22023");
