@@ -94,7 +94,7 @@ describe("④ l'envoi", () => {
     const r = await terminVorschlagen({ personId: P.anna, datum: "2026-12-02", zeit: "09:30", ort: "  Büro   Mainz ", id: "zg-test-1" }, JETZT);
     expect(r).toEqual({ ok: true, id: "zg-test-1" });
     expect(aufrufe).toEqual([["dispo_chat_termin_anlegen", { p_faden: `dispo:dm:${P.anna}:${P.gf}`, p_id: "zg-test-1", p_titel: "Gespräch",
-      p_beginn: new Date("2026-12-02T09:30:00").toISOString(), p_ort: "Büro Mainz" }]]);
+      p_beginn: "2026-12-02T08:30:00.000Z", p_ort: "Büro Mainz" }]]);   // M3 (29.11) : 09:30 à BERLIN (hiver, UTC+1), quel que soit le fuseau du poste — hier `new Date("…T09:30:00")` lisait l'heure LOCALE (rouge sous TZ=UTC et New York)
     expect(TERMIN_TITEL).toBe("Gespräch");
     expect(JSON.stringify(aufrufe)).not.toMatch(/Zielgespr/);
   });
