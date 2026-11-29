@@ -604,3 +604,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - Compte KW49 (profil 9b6a2910) : aktiv=true en prod à 08:11:12Z, après un essai rollback identique ; trace verlauf_anhaengen « zugang_aktiviert » au compte Leitung. La garde de départ ne le redésactive pas.
   - S45 Eingangsrechnung : CLOS, car les factures entrantes sont tenues hors de l'app. Aucune source, aucun lot.
   - D2 : allumage des 7 clés restantes une par une, en cours (scratchpad/d2-allumage.sh). (M3)
+- 29.11 · ALLUMAGE D2 sur ordre direct de la propriétaire (08:10Z) : 7 clés allumées une par une en prod, de 08:11Z à 09:00Z (scratchpad/d2-allumage.sh, puis -2.sh).
+  - Ordre : rechnung_ueberfaellig, rechnung_storno, rechnung_bezahlt, projektierung_geprueft, baustelle_abgeschlossen, austritt, rueckgabe_mangel.
+  - À chaque clé : cmp AVANT IDENTIQUE ; carte EGAL cible (1231 → 1237) ; cmp IDENTIQUE (dc4408c1…) ; +5 : 0 cloche ; passage netz 200, ungueltig 0, abgewiesen 0.
+  - Arrêt après rechnung_bezahlt : 2 lignes « info | Hook ran successfully | api », faux positif du filtre d'erreurs (journal auth). La reprise a ignoré seulement ces lignes info.
+  - Fin : les 12 clés tagesbericht:netz* sont AN.
+    - Après rueckgabe_mangel : ereignisse 6 (contre 1 avant), 5 propositions neuves.
+    - Netz-Stand Leitung : gelaufen, offen 22. (M3)
