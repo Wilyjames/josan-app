@@ -1,0 +1,42 @@
+apres — Instant : 2026-11-29T23:30:00.000Z (Mo 30.11, 00:30 Berlin)
+
+📥
+Kraftstoff-Postfach
+Alles, was im Kraftstoff auf eine Entscheidung wartet — jede Zeile öffnet die Stelle, an der sie erledigt wird.
+Zu bearbeiten
+Nach Woche
+Abdeckung
+Rückzahlung offen
+Probe Fahrer · 📅 30.11.26
+offen
+12,50 €
+Herkunft: Kraftstoff · Rückzahlungen
+→ Öffnen
+Doppelbeleg-Signal : Doppel: 30.11, 62,40 €
+WOCHE	STAND	SCHÄTZUNG	AUSGEZAHLT (SCHICHT)	AUSGEZAHLT (OHNE AUTO)	SCHÄTZUNG − AUSGEZAHLT	REST	ABWEICHUNG	MATERIALABHOLUNG	WERKSTATT	FAHRT FÜR DAS BÜRO	SONSTIGES
+2026-11-23 2026-11-23	🔒 archiviert · 30.11.2026 · Probe Leitung	keine Fahrt im Plan	0,00 €		—	—	—				
+Beleg für Mitarbeiter hochladen
+
+Wird vollständig protokolliert (wer, wann, Kanal, Grund, SHA-256). Eigene Transaktionen sind ausgeschlossen.
+
+Datei (Foto oder PDF) *
+Mitarbeiter *
+—
+Probe Fahrer
+Transaktion *
+—
+T-7 · 2026-11-30 · 40,00 €
+Eingang über *
+ WhatsApp E-Mail Papier Sonstiges
+Begründung * (mind. 10 Zeichen)
+Erhalten am
+Belegdatum
+Betrag € *
+Liter
+Betrag laut Beleg ist Pflicht
+✓ Gleicher Mitarbeiter wie die Transaktion
+– Datum nicht bekannt — nicht geprüft
+– Betrag nicht bekannt — nicht geprüft
+– Liter nicht bekannt — nicht geprüft
+Abbrechen
+Hochladen und protokollieren
