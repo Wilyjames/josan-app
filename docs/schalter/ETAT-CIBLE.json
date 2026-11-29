@@ -2002,6 +2002,46 @@
    "fiche": "docs/schalter/tagesbericht-anhang.md",
    "migration": "20261127120000_tagesbericht_anhang.sql",
    "bemerkung": "27.11 (Tagesbericht Anhänge, demande de la propriétaire « dans le Tagesbericht on doit pouvoir uploader une pièce jointe » ; M3) : clé PROPRE, effective seulement avec tagesbericht:modul, lue par tagesbericht_anhang_konto (tagesbericht_anhang_anmelden, _bestaetigen, _archivieren, tagesbericht_anhaenge_lesen) et par les juges des policies du bucket privé tagesbericht-anhang (tagesbericht_anhang_lesbar, _ablegbar) ; client : schalter.js tagesberichtAnhangAn (AnhaengeBlock dans TagEditor : Mein › Tag, Team › Lesen › Tag). Absente (null), \"aus\" ou toute autre valeur = AUS : 42501, bucket fermé, TagEditor d hier aux mêmes octets. Aucun droit neuf. RESTE AUS À LA POSE (null). Allumage \"an\" après la migration sur staging puis prod et un essai d envoi réel sur staging. Retour : valeur \"aus\" par UPDATE ; les pièces jointes restent (archivées, jamais supprimées)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:ma_eingang_glocke_1128",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-ma-eingang-glocke-1128.md",
+   "migration": "20261128210000_ln_ma_eingang_glocke.sql",
+   "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128210000 et 20261128412000 (la cloche d'entrée LN du Mitarbeiter)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material_teilannahme_fehlt",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-teilannahme-fehlt.md",
+   "migration": "20261128280000_material_teilannahme_fehlt_tuer.sql",
+   "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128280000 (porte de la Teilannahme Material)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:auto_erinnerung_1128",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261128430000_tagesbericht_auto_erinnerung.sql",
+   "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128430000 (rappel automatique du Tagesbericht) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:netz",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261128900300_netz_vorschlaege.sql",
+   "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
   }
  ]
 }
