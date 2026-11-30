@@ -12,9 +12,11 @@
 
 Sans effet si `antraege:gespraech_termin_2_1201` ou `antraege:gespraech_termin_ma_1130` est AUS (la garde des portes, inchangée, refuse avant).
 
-**À décider par la propriétaire.**
-- **La valeur du plafond** : M9 propose **5** (constante `v_max` dans `gespraech_termin_3_grenze`, une ligne à changer par une migration neuve). Après le plafond, le décideur peut encore annuler ; un nouveau Termin pour le MÊME Gespräch n'est pas possible (`antrag_id` unique, règle de 20261130170300) — il faudrait une nouvelle demande.
-- **Qui reçoit la cloche** : M9 propose le décideur qui a posé le Termin (`von`), seul. Un second décideur qui l'a déplacé ne la reçoit pas (aucune colonne ne garde qui a déplacé).
+**Décisions de la propriétaire (30.11, bus inbox/M3/20261130T211331Z-M3alt-M3-dec4.md §A.4) — RETENUES, plus aucune question ouverte.**
+- **Le plafond** : **5 déplacements** par Termin (constante `v_max` dans `gespraech_termin_3_grenze`, posée telle quelle par 20261201000200 ; la changer = une migration neuve). Après le plafond, le décideur peut encore annuler ; un nouveau Termin pour le MÊME Gespräch n'est pas possible (`antrag_id` unique, règle de 20261130170300) — il faudrait une nouvelle demande.
+- **Qui reçoit la cloche** : le décideur qui a posé le Termin (`von`), seul. Un second décideur qui l'a déplacé ne la reçoit pas.
+
+(Les commentaires de la migration 20261201000200 disent encore « proposition de M9 » : la migration est posée, elle n'est pas réécrite ; cette fiche fait foi.)
 
 **Allumer.** `update public.app_config set value = value || '{"antraege:gespraech_termin_3_1201":"an"}'::jsonb where key = 'read_from';`
 **Zurück.** `update public.app_config set value = value - 'antraege:gespraech_termin_3_1201' where key = 'read_from';`
