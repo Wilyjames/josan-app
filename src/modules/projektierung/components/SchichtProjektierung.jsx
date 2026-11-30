@@ -34,7 +34,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/waechterTor.js";
 import { abgleichMeldenAn, kastenSiplaAn, projektierungDarf, projektierungModulAn, prueferPersonAn } from "../schalter.js";   // prueferPersonAn : F3 C19 (30.11)
 import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbindungLaden } from "../verbindung.js";
-import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
+import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen, aktiveKontenAus, pruefPersonGebraucht } from "../meldungen.js"; import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";   // G2 (C19, réserve 2) : le compte nommé encore actif ?
 import { abgleichGesamt, abgleichKandidaten, besetzungMeldungen } from "../besetzungAbgleich.js";
 import { abgleichStandSetzen } from "../abgleichStand.js";
 import { useAbgleichDossiers } from "../abgleichAbfrage.js";
@@ -232,7 +232,9 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
     if (!empfaenger.length) return undefined;
     let lebt = true;
     (async () => {
-      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger, pruefPerson: prueferPersonAn() });   // F3 C19 : « pruefung » au compte nommé (clé AUS = les profils)
+      const person = prueferPersonAn(); const aktiveKonten = person && pruefPersonGebraucht(q.data.eintraege) ? aktiveKontenAus(await dispoKontenLesen()) : null;   // G2 (C19, réserve 2) : lu seulement quand un compte est nommé
+      if (!lebt) return;
+      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger, pruefPerson: person, aktiveKonten });   // F3 C19 : « pruefung » au compte nommé (clé AUS = les profils)
       const besetzung = melden && abgleich.liste.length ? besetzungMeldungen({ abgleiche: abgleich.liste, empfaenger, heute }) : { meldungen: [], soll: [] };
       if (!lebt) return;
       const meldungen = [...erinnerungen.meldungen, ...besetzung.meldungen];

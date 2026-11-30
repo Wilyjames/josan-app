@@ -93,6 +93,18 @@ export function pruefPersonAdresse(eintrag) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(k) ? `konto:${k}` : null;
 }
 
+/** VAGUE 4 · G2 (C19, réserve 2) : les comptes ACTIFS lus dans `dispo_team_konten` (dispoteam/kontenLeser.js), en Set
+ *  d'ids minuscules — ou null quand rien de sûr n'est lu (démo, échec, liste vide) : on ne juge alors personne. */
+export function aktiveKontenAus(lesung) {
+  const k = lesung && Array.isArray(lesung.konten) ? lesung.konten : null;
+  if (!k || !k.length) return null;
+  return new Set(k.filter((x) => x && x.aktiv === true && typeof x.id === "string").map((x) => x.id.trim().toLowerCase()));
+}
+/** G2 (C19) : une ligne d'index « zur_pruefung » nomme-t-elle un compte ? (sinon, rien à lire) */
+export function pruefPersonGebraucht(eintraege) {
+  return (Array.isArray(eintraege) ? eintraege : []).some((e) => e && e.zustand === "zur_pruefung" && !!pruefPersonAdresse(e));
+}
+
 const nachTag = (a, b) => String(a.datum).localeCompare(String(b.datum)) || a.wi - b.wi || a.bi - b.bi || a.tag - b.tag;
 const plural = (n) => (n === 1 ? "1 Schicht" : `${n} Schichten`);
 const ort = (s) => (s && s.baustelle ? ` (${s.baustelle})` : "");
@@ -117,9 +129,10 @@ function kopfVon(eintrag) {
  * @param {number} [p.vorlaufTage]     une Schicht approche : dans au plus N jours
  * @param {number} [p.ablaufTage]      un plan expire bientôt : dans au plus N jours
  * @param {boolean} [p.pruefPerson]   C19 (clé projektierung:pruefer_person_glocke_1130) : « pruefung » au compte nommé seul
+ * @param {Set<string>|null} [p.aktiveKonten]  G2 (C19, réserve 2) : les comptes actifs ; le compte nommé n'y est plus → les profils, comme avant (null : on ne juge pas)
  * @returns {{meldungen: Array, soll: string[], hinweise: Array<{code: string, nummer?: string}>}}
  */
-export function projektierungMeldungen({ weeks, eintraege, heute, empfaenger, vorlaufTage = VORLAUF_TAGE, ablaufTage = ABLAUF_TAGE, pruefPerson = false } = {}) {
+export function projektierungMeldungen({ weeks, eintraege, heute, empfaenger, vorlaufTage = VORLAUF_TAGE, ablaufTage = ABLAUF_TAGE, pruefPerson = false, aktiveKonten = null } = {}) {
   const meldungen = [];
   const soll = [];
   const hinweise = [];
@@ -177,7 +190,8 @@ export function projektierungMeldungen({ weeks, eintraege, heute, empfaenger, vo
     if (eintrag.zustand === "zur_pruefung") {
       const seit = tagDe(berlinTag(eintrag.geaendert));
       const planer = eintrag.planer && eintrag.planer.name ? ` von ${eintrag.planer.name}` : "";
-      const person = pruefPerson ? pruefPersonAdresse(eintrag) : null;   // C19 : nommé → lui seul ; sinon les profils
+      const genannt = pruefPerson ? pruefPersonAdresse(eintrag) : null;   // C19 : nommé → lui seul ; sinon les profils
+      const person = genannt && aktiveKonten instanceof Set && !aktiveKonten.has(genannt.slice(6)) ? null : genannt;   // G2 (réserve 2) : compte désactivé ou disparu → les profils, comme avant
       leg(MELDUNG_ART.PRUEFUNG, eintrag.id, {
         nummer, dossierId: eintrag.id, schicht: kommende[0] || null, ...(person ? { adressen: [person] } : {}),
         titel: `Projektierung wartet auf die Planprüfung: Sicherungsplan ${nummer}`,

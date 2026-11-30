@@ -57,8 +57,10 @@ describe("NETZ · Vorschläge des Netzes", () => {
     expect(t).toContain("Vorschläge des Netzes");
     expect(t).toContain("Start · Ablauf starten: Arbeitsunfall");
     expect(t).toContain("Schritt 2 erledigt melden: Arbeitsunfall — BG melden (Verwaltung)");
-    expect(t).toContain("Anlass: u1 · Quelle: Meldung · arbeitsunfall · seit 01.12.2026");
-    expect(t).toContain("Anlass: RE-2026-101 · Quelle: Ereignis · Rechnung überfällig");
+    expect(t).toContain("Anlass: Arbeitsunfall · Quelle: Meldung · Arbeitsunfall gemeldet · seit 01.12.2026");   // G2 (vague 4) : en mots ; l'id brut en attribut
+    expect(t).toContain("Anlass: Rechnung · Quelle: Ereignis · Rechnung überfällig");
+    expect(t).not.toMatch(/\bu1\b|\bu2\b|RE-2026-101|arbeitsunfall:|_/);
+    expect(h).toContain('data-anlass="arbeitsunfall:u1"'); expect(h).toContain('data-anlass="rechnung:ausgang_ueberfaellig:RE-2026-101"');
     expect(t).toContain("Bedingung: Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert Annehmen");
     expect(t).not.toMatch(/Schalter|M3|D2|tagesbericht:netz/);
     expect(t).toContain("Nichts startet von allein");
@@ -197,25 +199,31 @@ describe("NETZ · remarques t26p", () => {
 });
 
 describe("NETZ · HU/TÜV (20261129900200)", () => {
-  it("la source se lit en allemand : « HU/TÜV fällig » ; l'Anlass d'un UUID reste reconnaissable", () => {
+  it("la source se lit en allemand : « HU/TÜV fällig » ; l'Anlass d'un UUID reste reconnaissable (moteur ; G2 : au survol, jamais en clair)", () => {
     const v = { id: "t1", tun: "starten", ablauf_id: "arbeitsunfall", draht_id: "S96", stufe: 1, stand: "offen",
       anlass: "fuhrpark:tuev_faellig:3f2a9c1e-7b4d-4e8f-9a01-23456789abcd.20261220", quelle: "ereignis:fuhrpark:tuev_faellig" };
     expect(vorschlagText(v, { modelle: M, funktionen: F }).quelle).toContain("HU/TÜV fällig");
     expect(objektVon(v)).toBe("3f2a9c1e-7b4d-4e8f-9a01-23456789abcd.20261220");
     expect(kennungAus(startAnlass(v))).toBe(anlassKennung(objektVon(v)));
+    // G2 (vague 4) : reconnaissable par le MOTEUR (la clé ci-dessus) et par la GF au survol (title, data-anlass) — jamais en clair à l'écran
+    const seite = renderToStaticMarkup(createElement(NetzVorschlaege, { jetzt: JETZT, darfEntscheiden: true, modelle: M, funktionen: F, start: [v], repo: repoMit(), gesten: {} }));
+    expect(text(seite)).not.toContain("3f2a9c1e");
+    expect(text(seite)).toContain("Anlass: Fahrzeug · Quelle: Ereignis · HU/TÜV fällig am 20.12.2026");
+    expect(seite).toContain(`title="${v.anlass}"`); expect(seite).toContain(`data-anlass="${v.anlass}"`);
   });
 
-  it("M3 t27p : « HU/TÜV fällig am TT.MM.JJJJ » (jour tiré de l'objet), le véhicule par son id d'app seulement", async () => {
+  it("M3 t27p : « HU/TÜV fällig am TT.MM.JJJJ » (jour tiré de l'objet), le véhicule ni par plaque ni par nom (G2 : son id d'app en attribut seulement)", async () => {
     const { tuevText } = await import("../netzVorschlaege.js");
     const v = { id: "t2", tun: "starten", ablauf_id: "arbeitsunfall", draht_id: "S96", stufe: 1, stand: "offen", erstellt_am: "2026-11-29T01:20:58Z",
       anlass: "fuhrpark:tuev_faellig:fz1.20261215", quelle: "ereignis:fuhrpark:tuev_faellig" };
     const t = vorschlagText(v, { modelle: M, funktionen: F });
     expect(t.quelle).toBe("Ereignis · HU/TÜV fällig am 15.12.2026");
-    expect(t.anlass).toBe("Fahrzeug fz1");
+    expect(t.anlass).toBe("Fahrzeug");   // G2 (vague 4) : l'id d'app du véhicule ne se montre plus en clair (attribut seulement)
+    expect(t.anlassRoh).toBe("fuhrpark:tuev_faellig:fz1.20261215");
     const seite = html({ darfEntscheiden: true, modelle: M, funktionen: F, start: [v], repo: repoMit(), gesten: {} });
     expect(seite).toContain("HU/TÜV fällig am 15.12.2026");
-    expect(seite).toContain("Anlass: Fahrzeug fz1");
-    expect(seite).not.toContain("20261215");
+    expect(text(seite)).toContain("Anlass: Fahrzeug · Quelle");
+    expect(text(seite)).not.toMatch(/20261215|fz1/);
     // un objet d'une autre forme, ou un jour illisible (G7) : le texte général, rien d'inventé
     for (const o of ["fz1", "fz1.20261200", "fz1.20261315", "fz1.2026121"]) expect(tuevText(o), o).toBeNull();
     expect(vorschlagText({ ...v, anlass: "fuhrpark:tuev_faellig:fz1" }).quelle).toBe("Ereignis · HU/TÜV fällig");
@@ -225,12 +233,13 @@ describe("NETZ · HU/TÜV (20261129900200)", () => {
 });
 
 describe("NETZ · Rückgabe mit Mangel (20261129901200)", () => {
-  it("la source se lit « Ereignis · Rückgabe mit Mangel » ; l'Anlass est l'id du protocole, rien d'autre", () => {
+  it("la source se lit « Ereignis · Rückgabe mit Mangel » ; l'Anlass dit « Rückgabe-Protokoll » (G2 : l'id du protocole en attribut seulement)", () => {
     const v = { id: "m1", tun: "starten", ablauf_id: "fahrzeug_schaden", draht_id: "S97", stufe: 1, stand: "offen",
       anlass: "fuhrpark:rueckgabe_mangel:p1", quelle: "ereignis:fuhrpark:rueckgabe_mangel" };
     const t = vorschlagText(v, { modelle: M, funktionen: F });
     expect(t.quelle).toBe("Ereignis · Rückgabe mit Mangel");
-    expect(t.anlass).toBe("p1");
+    expect(t.anlass).toBe("Rückgabe-Protokoll");   // G2 (vague 4) : la nature en mots ; l'id du protocole en attribut seulement
+    expect(t.anlassRoh).toBe("fuhrpark:rueckgabe_mangel:p1");
     expect(t.wenn).toBe("Rückgabe-Protokoll mit neuem Mangel (nicht aus dem letzten Protokoll übernommen), in den letzten 30 Tagen, nicht widerrufen");
   });
 });

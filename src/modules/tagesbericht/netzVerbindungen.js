@@ -41,6 +41,7 @@ export const VERBINDUNG_TEXT = Object.freeze({
   kein_recht: "Nur die Geschäftsführung entscheidet über Verbindungen.",
   konflikt: "Ein anderes Gerät war schneller — die Verbindungen wurden neu geladen.",
   ungueltig: "Angabe ungültig — bitte neu laden.",
+  unbekannt: "Diese Entscheidung gibt es so nicht mehr — die Verbindungen wurden neu geladen.",   // G2 (vague 4) : 22023 « Verbindung unbekannt » (une version sans ligne)
   nicht_gespeichert: "Entscheidung nicht gespeichert — bitte erneut versuchen.",
   ja: "Vorschlagen erlaubt.",
   nein: "ausgeschaltet.",
@@ -164,12 +165,15 @@ export function verbindungArgs(eintrag, aktion) {
 
 /**
  * Un refus du serveur en allemand, et quoi faire. PT409 (le client de la maison le rend en KONFLIKT_CODE) : relire ;
- * 42501 : la page se ferme aux gestes. → { text, neuLaden, gesperrt }
+ * 22023 « Verbindung unbekannt » (G2) : relire aussi ; 42501 : la page se ferme aux gestes. → { text, neuLaden, gesperrt }
  */
 export function verbindungFehler(r) {
   const code = r && r.code != null ? String(r.code) : null;
   if (code === "PT409" || code === KONFLIKT_CODE) return Object.freeze({ text: VERBINDUNG_TEXT.konflikt, neuLaden: true, gesperrt: false });
   if (code === "42501") return Object.freeze({ text: VERBINDUNG_TEXT.kein_recht, neuLaden: false, gesperrt: true });
+  // G2 (vague 4) : 22023 « Verbindung unbekannt — bitte neu laden » = la version lue n'a plus de ligne au serveur
+  // (20261128900200 : p_version donnée, aucune ligne) → relire, comme pour PT409 ; les autres 22023 (argument hors forme) : inchangés
+  if (code === "22023" && /Verbindung unbekannt/i.test(String(r && r.fehler || ""))) return Object.freeze({ text: VERBINDUNG_TEXT.unbekannt, neuLaden: true, gesperrt: false });
   if (code === "22023") return Object.freeze({ text: VERBINDUNG_TEXT.ungueltig, neuLaden: false, gesperrt: false });
   if (r && r.ohneNetz) return Object.freeze({ text: OHNE_NETZ_TEXT, neuLaden: false, gesperrt: false });
   return Object.freeze({ text: VERBINDUNG_TEXT.nicht_gespeichert, neuLaden: false, gesperrt: false });

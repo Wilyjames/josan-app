@@ -29,7 +29,7 @@ const ALT = [vor("a20", 20), vor("a40", 40), vor("a14", 14)];   // a14 : exactem
 const repoMit = () => ({ lesen: vi.fn(async () => []), entscheiden: vi.fn(async () => ({})), stand: vi.fn(async () => null) });
 const html = (p) => renderToStaticMarkup(createElement(NetzVorschlaege, { modelle: M, funktionen: F, jetzt: JETZT, repo: repoMit(), ...p }));
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const anlaesse = (h) => [...text(h).matchAll(/Anlass: (\w+)/g)].map((m) => m[1]);
+const anlaesse = (h) => [...h.matchAll(/data-anlass="arbeitsunfall:(\w+)"/g)].map((m) => m[1]);   // G2 (vague 4) : l'Anlass brut vit en attribut (data-anlass), plus en clair
 
 describe("NETZ · Älter als 14 Tage", () => {
   it("① nachAlter : borne, ordre, date illisible", () => {
@@ -147,9 +147,12 @@ describe("NETZ · Älter als 14 Tage — jours de Berlin (M9)", () => {
   it("⑧ « seit » : le jour de BERLIN — 00:30 à Berlin, l'hiver (23:30Z) et l'été (22:30Z)", () => {
     const L = [am("w", "2026-11-30T23:30:00Z"), am("s", "2026-06-30T22:30:00Z"), am("t", "2026-12-01T22:59:00Z")];
     const t = text(html({ darfEntscheiden: true, start: L, startAltOffen: true, jetzt: Date.parse("2026-12-02T10:00:00Z") }));
-    expect(t).toContain("Anlass: w · Quelle: Meldung · arbeitsunfall · seit 01.12.2026");
-    expect(t).toContain("Anlass: s · Quelle: Meldung · arbeitsunfall · seit 01.07.2026");
-    expect(t).toContain("Anlass: t · Quelle: Meldung · arbeitsunfall · seit 01.12.2026");   // 23:59 à Berlin : pas le lendemain
+    // G2 (vague 4) : l'Anlass se lit en mots ; l'id brut (w, s, t) en attribut — chaque carte se retrouve par son data-anlass
+    const h8 = html({ darfEntscheiden: true, start: L, startAltOffen: true, jetzt: Date.parse("2026-12-02T10:00:00Z") });
+    const karte = (id) => text(h8.split("<li").find((x) => x.includes(`data-anlass="arbeitsunfall:${id}"`)) || "");
+    expect(karte("w")).toContain("Anlass: Arbeitsunfall · Quelle: Meldung · Arbeitsunfall gemeldet · seit 01.12.2026");
+    expect(karte("s")).toContain("Anlass: Arbeitsunfall · Quelle: Meldung · Arbeitsunfall gemeldet · seit 01.07.2026");
+    expect(karte("t")).toContain("seit 01.12.2026");   // 23:59 à Berlin : pas le lendemain
     expect(t).not.toMatch(/seit 30\.11\.2026|seit 30\.06\.2026|seit 02\.12\.2026/);
   });
 });

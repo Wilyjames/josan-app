@@ -127,26 +127,115 @@ export function tuevText(objekt) {
   return m ? Object.freeze({ anlass: `Fahrzeug ${m[1]}`, ereignis: `HU/TÜV fällig am ${m[4]}.${m[3]}.${m[2]}` }) : null;
 }
 
-/** Ce que l'écran dit d'une proposition : { titel, anlass, quelle, wenn, art } — des textes, jamais un lien. */
+// ------------------------------------------------------------
+//  VAGUE 4 · G2 ③ (30.11.2026) — LA CARTE SE LIT EN ALLEMAND, SANS ID BRUT.
+//  Capture de la propriétaire (vue Leitung) : des Anlass bruts (« tankbeleg-eingereicht:<uuid> »,
+//  « bestaetigung-ep:<semaine>:<plan>:<n> ») et des noms techniques (type de Glocke, id d'Ablauf). Désormais :
+//   · « Anlass » dit la NATURE de l'objet (Tankbeleg, Wochenplan, Fahrzeug, Rechnung…), avec ce qui se tire sans
+//     risque de l'objet (une semaine du plan, une période du calendrier) ; l'Anlass brut reste dans `anlassRoh`
+//     (l'écran le met en `title` et `data-anlass`, jamais en clair) ;
+//   · « Quelle » nomme le fait en mots : les faits D2 (EREIGNIS_TEXT), le calendrier (KALENDER_TEXT), les Meldungen
+//     du réseau (GLOCKE_TEXT ci-dessous : chaque type « glocke:* » du catalogue DRAHT_VORSCHLAEGE), le pas ou la fin
+//     d'un Ablauf (le nom du modèle) ;
+//   · l'Ablauf se nomme par son modèle (la table des Abläufe) ; sans modèle lu, par son id rendu lisible.
+//  `startAnlass` / `objektVon` (la clé que le moteur reconnaît) ne changent pas. Aucun nom de personne, aucune paie.
+// ------------------------------------------------------------
+const g = (objekt, faelle) => Object.entries(faelle).map(([typ, ereignis]) => [typ, Object.freeze({ ereignis, objekt })]);
+/** Les types de Glocke que le réseau lit (catalogue DRAHT_VORSCHLAEGE, sources « glocke:* ») : { ereignis, objekt }. */
+export const GLOCKE_TEXT = Object.freeze(Object.fromEntries([
+  ...g("Antrag", { antrag_neu: "Neuer Antrag", urlaub_storniert: "Urlaub storniert" }),
+  ...g("Arbeitsunfall", { arbeitsunfall: "Arbeitsunfall gemeldet" }),
+  ...g("Krankmeldung", { au_eingegangen: "AU-Bescheinigung eingegangen", krank_aus_durchfuehrung: "Krank aus der Durchführung gemeldet" }),
+  ...g("Baustelle", { bautagebuch_behinderung: "Behinderung im Bautagebuch", machbarkeit_angenommen: "Machbarkeit angenommen" }),
+  ...g("Wochenplan", { bestaetigung_offen: "Bestätigung offen" }),
+  ...g("Dokument", { dokument_angefordert: "Dokument angefordert", dokument_freigegeben: "Dokument freigegeben" }),
+  ...g("Einsatz", { einsatz_freigabe_angefordert: "Einsatz-Freigabe angefordert" }),
+  ...g("Fahrgemeinschaft", { fahrgemeinschaft_empfang: "Fahrgemeinschaft: Empfang bestätigt", fahrgemeinschaft_fahrer_ausgefallen: "Fahrgemeinschaft: Fahrer ausgefallen",
+    fahrgemeinschaft_fahrer_fehlt: "Fahrgemeinschaft: Fahrer fehlt", fahrgemeinschaft_fahrzeug_problem: "Fahrgemeinschaft: Problem mit dem Fahrzeug",
+    fahrgemeinschaft_storno: "Fahrgemeinschaft storniert" }),
+  ...g("Fahrzeug", { fahrzeug_entzogen: "Fahrzeug entzogen", fz_anfrage: "Fahrzeug angefragt", fz_ohne_uebergabe: "Fahrzeug ohne Übergabe",
+    fz_panne: "Panne, Schaden oder Unfall", fz_protokoll: "Übergabe-Protokoll" }),
+  ...g("Kraftstoff", { kraftstoff_anfrage_abgelehnt: "Kraftstoff-Anfrage abgelehnt", kraftstoff_rueckzahlung: "Kraftstoff-Rückzahlung",
+    kraftstoff_ueber_schaetzung: "Kraftstoff über der Schätzung" }),
+  ...g("Leistungsnachweis", { ln_abgelehnt: "Leistungsnachweis abgelehnt", ln_akzeptiert: "Leistungsnachweis akzeptiert", ln_angefordert: "Leistungsnachweis angefordert",
+    ln_eingereicht: "Leistungsnachweis eingereicht", ln_klaerung: "Leistungsnachweis in Klärung", ln_unterschrift_angefordert: "Unterschrift zum Leistungsnachweis angefordert" }),
+  ...g("Schicht", { ma_absage: "Absage zu einer Schicht", ma_notfall: "Notfall gemeldet", ma_problem: "Problem gemeldet", schicht_nicht_durchgefuehrt: "Schicht nicht durchgeführt" }),
+  ...g("Material", { material_ausgegeben: "Material ausgegeben", material_mitgenommen: "Material mitgenommen",
+    material_nicht_erhalten_zurueckgezogen: "„Material nicht erhalten“ zurückgezogen", material_rueckgabe_faellig: "Material-Rückgabe fällig",
+    material_rueckgabe_pruefung: "Material-Rückgabe zu prüfen", material_uebergabe_fehlgeschlagen: "Material-Übergabe fehlgeschlagen",
+    material_verlust_ma: "Materialverlust gemeldet", verlust_nachtraeglich: "Verlust nachträglich gemeldet" }),
+  ...g("Nachtrag", { nachtrag_abrechenbar: "Nachtrag abrechenbar", nachtrag_eingereicht: "Nachtrag eingereicht", nachtrag_entschieden: "Nachtrag entschieden" }),
+  ...g("Nichtkonformität", { nichtkonformitaet: "Nichtkonformität", nichtkonformitaet_qm_neu: "Neue Nichtkonformität (QM)" }),
+  ...g("Projektierung", { projektierung_erinnerung: "Erinnerung zur Projektierung" }),
+  ...g("Qualität", { qm_freigabe: "QM-Freigabe", qm_nachfass: "QM-Nachfassung" }),
+  ...g("Rechnung", { rechnung_zugeordnet: "Rechnung zugeordnet", rechnung_zuordnung_vorschlag: "Vorschlag zur Rechnungszuordnung" }),
+  ...g("Schulung", { schulung_angekuendigt: "Schulung angekündigt", unterweisung_faellig: "Unterweisung fällig" }),
+  ...g("Tankbeleg", { tankbeleg_doppelt: "Tankbeleg doppelt", tankbeleg_eingereicht: "Tankbeleg eingereicht", tankbeleg_mahnung: "Tankbeleg-Mahnung",
+    tankbeleg_verloren_gemeldet: "Tankbeleg als verloren gemeldet" }),
+  ...g("Schichttausch", { tausch_kollege: "Schichttausch angefragt", tausch_umgesetzt: "Schichttausch umgesetzt", tausch_zurueckgezogen: "Schichttausch zurückgezogen" }),
+  ...g("Unterkunft", { unterkunft_kaution: "Unterkunft: Kaution", unterkunft_kuendigungsfrist: "Unterkunft: Kündigungsfrist", unterkunft_leerstand_warnung: "Unterkunft: Leerstand",
+    unterkunft_problem: "Unterkunft: Problem gemeldet", unterkunft_problem_erledigt: "Unterkunft: Problem erledigt", unterkunft_problem_status: "Unterkunft: Stand des Problems",
+    unterkunft_vertrag_ablauf: "Unterkunft: Vertrag läuft ab", unterkunft_zahlung_ueberfaellig: "Unterkunft: Zahlung überfällig", unterkunft_zugewiesen: "Unterkunft zugewiesen" }),
+]));
+/** La nature de l'objet d'un fait D2, par groupe (« <groupe>:<fait> »). */
+const EREIGNIS_OBJEKT = Object.freeze({ fuhrpark: "Fahrzeug", rechnung: "Rechnung", verwaltung: "Austritt", projektierung: "Projektierung", plan: "Baustelle", antrag: "Antrag" });
+const EREIGNIS_OBJEKT_FALL = Object.freeze({ "fuhrpark:rueckgabe_mangel": "Rückgabe-Protokoll" });
+const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+/** Une période du calendrier (netzLauf.js `kalenderFaellig` : « 2026-W49 », « 2026-12 », « 2026-Q4 », « 2026-H2 », « 2026 ») en mots. */
+export function kalenderZeitraum(objekt) {
+  const o = txt(objekt); let m;
+  if ((m = /^(\d{4})-W(\d{2})$/.exec(o))) return `KW ${Number(m[2])}/${m[1]}`;
+  if ((m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(o))) return `${MONAT[Number(m[2]) - 1]} ${m[1]}`;
+  if ((m = /^(\d{4})-Q([1-4])$/.exec(o))) return `${m[2]}. Quartal ${m[1]}`;
+  if ((m = /^(\d{4})-H([12])$/.exec(o))) return `${m[2]}. Halbjahr ${m[1]}`;
+  if (/^\d{4}$/.test(o)) return `Jahr ${o}`;
+  return "";
+}
+/** Une semaine du Wochenplan (« 30.11-06.12.26 ») tirée de l'objet, en mots ; "" sinon. */
+function wochenText(objekt) {
+  const m = /(?:^|[:_])(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})(?=$|[:_])/.exec(txt(objekt));
+  return m ? `Woche ${m[1]}.${m[2]}.–${m[3]}.${m[4]}.20${m[5]}` : "";
+}
+/** Un id technique rendu lisible (dernier recours : modèle non lu, type inconnu) : « _ » en espace, initiale majuscule. */
+const lesbar = (id) => { const t = txt(id).replace(/[_#]+/g, " ").replace(/\s+/g, " ").trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; };
+/** Le nom d'un Ablauf : celui du modèle (la table des Abläufe), sinon son id rendu lisible. */
+function ablaufName(id, modelle) {
+  const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === txt(id)) || null;
+  return (m && txt(m.name)) || lesbar(id);
+}
+
+/** Ce que l'écran dit d'une proposition : { titel, anlass, anlassRoh, quelle, wenn, art } — des textes, jamais un lien ;
+ *  `anlassRoh` (l'Anlass brut) ne se montre jamais en clair (attribut seulement). */
 export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === txt(v && v.ablauf_id)) || null;
-  const name = (m && txt(m.name)) || txt(v && v.ablauf_id);
+  const name = ablaufName(v && v.ablauf_id, modelle);
   const tun = txt(v && v.tun);
   let titel;
   if (tun === "starten") titel = `Ablauf starten: ${name}`;
   else if (tun === "melden") {
     const s = m && Array.isArray(m.schritte) ? m.schritte.find((x) => x && Number(x.nr) === Number(v.nr)) : null;
-    const fn = s ? ((Array.isArray(funktionen) ? funktionen : []).find((f) => f && f.id === s.funktion_id) || {}).name || s.funktion_id : "";
+    const fn = s ? ((Array.isArray(funktionen) ? funktionen : []).find((f) => f && f.id === s.funktion_id) || {}).name || lesbar(s.funktion_id) : "";
     titel = `Schritt ${Number(v.nr) || "?"} erledigt melden: ${name}${s && txt(s.titel) ? ` — ${txt(s.titel)}` : ""}${fn ? ` (${fn})` : ""}`;
   } else if (tun === "beenden") titel = `Ablauf beenden: ${name}`;
   else titel = name;
   const q = txt(v && v.quelle); const sorte = q.split(":")[0];
   const typ = faktTyp(v);
-  const tuev = sorte === "ereignis" && typ === "fuhrpark:tuev_faellig" ? tuevText(objektVon(v)) : null;
-  const quelle = sorte === "kalender" ? `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}`
-    : `${QUELLE_TEXT[sorte] || sorte} · ${tuev ? tuev.ereignis : EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
+  const objekt = objektVon(v);
+  const tuev = sorte === "ereignis" && typ === "fuhrpark:tuev_faellig" ? tuevText(objekt) : null;
+  const gl = sorte === "glocke" ? GLOCKE_TEXT[typ] || null : null;
+  let ereignis; let art;
+  if (sorte === "kalender") { ereignis = KALENDER_TEXT[typ] || lesbar(typ); art = kalenderZeitraum(objekt) || "Zeitraum"; }
+  else if (sorte === "ereignis") {
+    ereignis = tuev ? tuev.ereignis : EREIGNIS_TEXT[typ] || lesbar(typ.split(":").pop());
+    art = EREIGNIS_OBJEKT_FALL[typ] || EREIGNIS_OBJEKT[typ.split(":")[0]] || "Vorgang";
+  } else if (sorte === "glocke") { ereignis = gl ? gl.ereignis : lesbar(typ); art = gl ? gl.objekt : "Meldung"; }
+  else if (sorte === "schritt") { const [a, nr] = typ.split("#"); ereignis = `Schritt ${Number(nr) || "?"} von ${ablaufName(a, modelle)}`; art = "laufender Vorgang"; }
+  else if (sorte === "ende") { ereignis = ablaufName(typ, modelle); art = "abgeschlossener Vorgang"; }
+  else { ereignis = lesbar(typ); art = "Vorgang"; }
+  const woche = sorte === "glocke" ? wochenText(objekt) : "";
+  const quelle = `${QUELLE_TEXT[sorte] || lesbar(sorte) || "Quelle"}${ereignis ? ` · ${ereignis}` : ""}`;
   const d = DRAHT.get(txt(v && v.draht_id));
-  return Object.freeze({ titel, anlass: tuev ? tuev.anlass : objektVon(v), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
+  return Object.freeze({ titel, anlass: woche ? `${art}, ${woche}` : art, anlassRoh: txt(v && v.anlass), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
 

@@ -311,14 +311,18 @@ export function pruefPersonSetzen(dossier, konto) {
 }
 
 /**
- * Les comptes qu'on peut nommer : actifs, d'un profil qui écrit le Wochenplan (`darf`), jamais le sien.
+ * Les comptes qu'on peut nommer : actifs, d'un profil qui écrit le Wochenplan (`darf`), jamais le sien, ni (G2, réserve 1)
+ * un compte qui a planifié ce dossier dans le cycle en cours (`planKonten` de l'enveloppe, tenu par le serveur) : le
+ * serveur le refuserait comme Prüfer (règle des quatre yeux, 20261130120000 ②).
  * @param {Array<{id,email,drole,aktiv}>} konten  `dispo_team_konten` (20261106140100)
+ * @param {string[]} [planKonten]  les comptes qui planifient (ids), à écarter
  * @returns {Array<{konto:string, drole:string, email:string}>}
  */
-export function pruefKandidaten(konten, darf, ichId) {
+export function pruefKandidaten(konten, darf, ichId, planKonten = []) {
   const ich = String(ichId || "").toLowerCase();
+  const planer = new Set((Array.isArray(planKonten) ? planKonten : []).map((k) => String(k == null ? "" : k).trim().toLowerCase()).filter(Boolean));
   return (Array.isArray(konten) ? konten : [])
-    .filter((k) => k && k.aktiv === true && KONTO_ID.test(String(k.id || "")) && String(k.id).toLowerCase() !== ich && typeof darf === "function" && darf(k.drole) === true)
+    .filter((k) => k && k.aktiv === true && KONTO_ID.test(String(k.id || "")) && String(k.id).toLowerCase() !== ich && !planer.has(String(k.id).toLowerCase()) && typeof darf === "function" && darf(k.drole) === true)
     .map((k) => ({ konto: String(k.id).toLowerCase(), drole: String(k.drole || ""), email: String(k.email || "") }))
     .sort((a, b) => a.drole.localeCompare(b.drole) || a.email.localeCompare(b.email));
 }
