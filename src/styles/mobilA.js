@@ -61,17 +61,21 @@ export const MOBIL_A_CSS = `
 /* ===== MOBIL-A · P3 — défauts de l'app du Mitarbeiter au téléphone ===== */
 @media (max-width:620px){
  /* Heute : « Weitere Schichten in deiner Mappe » dépassait de 3 px à 320 (h3 en nowrap, flex:none, ma-app.js) :
-    le titre peut maintenant rétrécir et passer à la ligne ; quand il tient, il ne bouge pas (pas de croissance). */
- .maapp .mx-sec-h h3{white-space:normal;flex:0 1 auto;min-width:0;overflow-wrap:break-word}
+    le titre garde sa largeur (le petit texte voisin se raccourcit d'abord, comme avant) mais ne dépasse plus la
+    rangée : plus long qu'elle, il passe à la ligne. Quand il tient, rien ne bouge. */
+ .maapp .mx-sec-h h3{white-space:normal;max-width:100%;overflow-wrap:break-word}
  /* Plan › Nach der Schicht : l'Ist-Zeit se coupait au milieu des chiffres (« 07:0 / 5 – 19:0 / 2 ») ; l'heure tient
     sur sa ligne, la pastille et le bouton passent dessous s'il le faut (la rangée passe déjà à la ligne, stil.js). */
  .maapp [data-testid="mc-ln-ist"]>.mx-sd-r>span:not(.mx-pc):not(.mx-av){flex:1 1 auto;min-width:max-content}
  .maapp [data-testid="mc-ln-ist"]>.mx-sd-r>span:not(.mx-pc):not(.mx-av)>b{white-space:nowrap}
- /* Tank : le solde (« −12,40 € ») tronqué dans sa tuile à 320 : le chiffre suit la largeur de l'écran sous 387 px. */
- .maapp .mx-hero.mx-tkh .mx-hst b{font-size:clamp(12px,4.4vw,var(--mx-fs-xl))}
  /* Team : le bouton flottant (.mx-team-fab, 59 px, à 16 px du bord) recouvrait « Einschalten » et la croix du bandeau :
     le bandeau lui laisse sa place à droite. */
  .maapp .mx-team .mx-team-push{margin-right:calc(var(--sp-4) + var(--sp-6) + var(--sp-5) + var(--sp-1)*.75 + var(--sp-2))}
+}
+/* Tank : le solde (« −12,40 € ») tronqué dans sa tuile à 320, 360 et 375 px : sous 400 px le chiffre suit la largeur
+   de l'écran (au-delà, il tenait : rien ne change). */
+@media (max-width:399.98px){
+ .maapp .mx-hero.mx-tkh .mx-hst b{font-size:clamp(12px,4.4vw,var(--mx-fs-xl))}
 }
 /* Heute › la semaine : « frei » coupé en haut et en bas (hauteur 13 px, ligne 17,4 px, ma-app.js) : la case prend
    15 px et la ligne aussi — le mot (12 px) y tient entier ; toutes les cases gardent la même hauteur (vides comprises). */
