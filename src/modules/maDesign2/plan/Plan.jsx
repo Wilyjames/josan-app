@@ -164,7 +164,7 @@ export function Plan({ k }) {
   const abwesend = (e) => !!(abs && isAbsent(abs, name, dayDate(week.monday, e.tag)));
   const sm = (e) => schichtModell(e, { week, eins: all, name, sd: data.stammdaten, wi, hinweise, wochen: data.weeks });
   const ics = () => {
-    downloadText(`Josan_Schichten_${slug(name)}.ics`, buildICSWecker(name, data, hinweise), "text/calendar");
+    downloadText(`Josan_Schichten_${slug(name)}.ics`, buildICSWecker(name, data, hinweise, { maId: me && me.id }), "text/calendar");   // AUDIT A1 : la personne par son maId, pas l'homonyme
     toast(tt("Kalender geladen"));
   };
 

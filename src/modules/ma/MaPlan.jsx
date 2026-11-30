@@ -433,7 +433,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         « Erinnerungen & Anfahrt » (maPlanSchirm.jsx MaErinnerungen) — drei schlichte Zeilen mit Strich-Icons,
         alles bleibt antippbar, dieselben Klassen und Wortlaute ; « Freie Tage » als dezente Zeile (MaFreieTage). */}
     <MaErinnerungen notif={notif} onNotif={askNotif} nurLesen={nurLesen} sperrwort={MA_ANSICHT_SPERRWORT}
-      onIcs={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICSWecker(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}
+      onIcs={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICSWecker(name,data,hinweise,{maId:me&&me.id}),"text/calendar");toast(tt("Kalender geladen"));}}
       fahrzeugStart={me?.start&&eins.some(e=>e.auto)?me.start:null}/>
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));
