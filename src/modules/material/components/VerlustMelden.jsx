@@ -23,6 +23,7 @@ import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import DatumFeld from
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaengerVorschlag, verlustNachtraeglichFehler,
   verlustText, VERLUST_TEXTE, verlustMaAn, offeneVerlustMaMeldungen, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
+import { verlustVerschuldetAn, verlustVerschuldetMelden } from "../verlustVerschuldet.js"; import { notificationsRepository } from "../../notifications/repository.js";   // M3 L2 vague 2 (C14) : la perte « verschuldet » → Verwaltung, sous material:verlust_verschuldet_1130 (AUS : ni case ni cloche)
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "vl-" + Date.now().toString(36);
 
@@ -47,6 +48,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
   const [feststellung, setFeststellung] = useState(clean(vg.feststellungsDatum) || heute), [vermutet, setVermutet] = useState("");
   const [grund, setGrund] = useState(clean(vg.grund)), [empf, setEmpf] = useState(null), [foto, setFoto] = useState(null);
   const [fehler, setFehler] = useState(""), [busy, setBusy] = useState(false), [erfolg, setErfolg] = useState("");
+  const [verschuldet, setVerschuldet] = useState(false); const verschuldetFrage = verlustVerschuldetAn();   // C14 (vague 2)
   const baustellen = useMemo(() => verlustBaustellen({ bewegungen, weeks, verluste }), [bewegungen, weeks, verluste]);
   const artikel = inventar.find((a) => a.id === artikelId) || null;
   const lage = verlustLage(artikel, bewegungen, bs, { verbrauch: d.verbrauch || null });
@@ -70,10 +72,12 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,
         fotoId, fotoName: foto ? foto.name : null, meldungId: vg.id || null }); if (onGebucht) await onGebucht(r);   // MA-04 : la clef de la reprise
       queryClient.invalidateQueries({ queryKey: ["material"] });
+      const verwaltung = await verlustVerschuldetMelden({ an: verschuldetFrage, verschuldet, ref: (r && r.eintrag && r.eintrag.id) || neueId(),   // C14 (vague 2) : après la perte écrite, best-effort
+        artikel, menge, baustelle: bs, traeger: clean(empfName), grund, gemeldetVon: akteur.name || "", glocke: notificationsRepository });
       const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
-        + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
+        + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "") + (verwaltung ? " · " + tt("Verwaltung informiert") : "");
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
-      else { setErfolg(wort); setGrund(""); setFoto(null); }   // Lage n'a pas de toast : la feuille le dit elle-même
+      else { setErfolg(wort); setGrund(""); setFoto(null); setVerschuldet(false); }   // Lage n'a pas de toast : la feuille le dit elle-même
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
   };
@@ -106,6 +110,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
           <label className="lbl">{tt("Vermutetes Verlustdatum (optional)")}<DatumFeld className="inp" max={heute} value={vermutet} onChange={(e) => setVermutet(e.target.value)} /></label>
           <label className="lbl">{tt("Grund des Verlusts (Pflicht)")}<textarea className="inp ta" rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-anker="material-verlust-grund" /></label>
           <label className="lbl">{tt("Empfänger (optional)")}<input className="inp" value={empfName} onChange={(e) => setEmpf(e.target.value)} placeholder={vorschlag ? vorschlag.name : ""} /></label>
+          {verschuldetFrage && clean(empfName) && <label className="lbl" data-anker="material-verlust-verschuldet"><input type="checkbox" checked={verschuldet} onChange={(e) => setVerschuldet(e.target.checked)} /> {tt("Verschuldet — an die Verwaltung zur Entscheidung (mit Wert, kein automatischer Lohnabzug)")}</label>}
           <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} />
           {erfolg && <div className="hint" role="status" data-anker="material-verlust-erfolg">{erfolg}</div>}
           {fehler && <div className="hint rot" role="alert" data-anker="material-verlust-fehler">{fehler}</div>}
