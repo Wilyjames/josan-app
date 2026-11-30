@@ -27,6 +27,7 @@
 import { werktagePlus, istWerktag, folgeLage } from "../../modules/tagesbericht/ablauf.js";
 
 import { NETZ_QUELLEN, KNOTEN, KANTE, VERKNUEPFUNG_ARTEN, netzBauen } from "./netzBasis.js";
+import { katalogKette } from "./katalog.js";   // M9 (01.12) : étape 3, la chaîne exécutante d'un Ablauf (lecture seule)
 
 export { NETZ_QUELLEN, KNOTEN, KANTE, VERKNUEPFUNG_ARTEN, netzBauen };
 
@@ -266,3 +267,17 @@ export function ausfallWirkung(netz, funktionId) {
 }
 
 export { istWerktag };
+
+// M9 (01.12) : étape 3 (catalogue unifié, Q-F) — pour un Ablauf, la chaîne du code qui l'EXÉCUTE. Lecture seule.
+// Un lien « ergaenzt » déclaré dans le réseau l'emporte ; sinon le catalogue (katalog.js) répond. Quand le réseau a lu
+// ses chaînes, `bekannt` dit lesquelles il connaît ; sans lecture, `bekannt` vaut null (« nicht gelesen »), jamais [].
+export function ausfuehrendeKette(netz, ablaufId) {
+  const id = text(ablaufId);
+  const deklariert = liste(netz && netz.verknuepfungen).filter((v) => v.art === KANTE.ERGAENZT && v.von === id).map((v) => v.nach);
+  const kat = katalogKette(id);
+  const ketten = deklariert.length ? deklariert : kat.ketten;
+  const quelle = deklariert.length ? "verknuepfung" : kat.ketten ? "katalog" : null;
+  const codes = netz && Array.isArray(netz.ketten) ? new Set(netz.ketten.map((k) => k.code)) : null;
+  return { ablauf: id, ketten, quelle, motiv: ketten ? null : kat.motiv,
+    bekannt: codes && ketten ? ketten.filter((k) => codes.has(k)) : null };
+}
