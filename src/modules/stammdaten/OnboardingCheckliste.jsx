@@ -13,10 +13,10 @@ import { onboardingChecklisteAn, onboardingListe, ONBOARDING_FENSTER_TAGE } from
 const ZEICHEN = { true: "✓", false: "✗", null: "?" };
 const TITEL = { true: "erledigt", false: "offen", null: "nicht gelesen" };
 
-export default function OnboardingCheckliste({ sd, maFunktionen = null, laedt = false, heute = "", kontoStand = null }) {
+export default function OnboardingCheckliste({ sd, maFunktionen = null, laedt = false, heute = "", kontoStand = null, maDokumente = null, qualis = null }) {   // G2 ⑤ : maDokumente (state:verwaltung, null = pas lu), qualis (state:qualis)
   const an = onboardingChecklisteAn();
-  const liste = useMemo(() => (an ? onboardingListe(sd, { heute, kontoStand, maFunktionen, funktionenGelesen: !laedt }) : []),
-    [an, sd, heute, kontoStand, maFunktionen, laedt]);
+  const liste = useMemo(() => (an ? onboardingListe(sd, { heute, kontoStand, maFunktionen, funktionenGelesen: !laedt, maDokumente, qualis }) : []),
+    [an, sd, heute, kontoStand, maFunktionen, laedt, maDokumente, qualis]);
   if (!an || !liste.length) return null;
   return (
     <details className="hint onboarding-checkliste" data-anker="stammdaten.onboarding-checkliste" style={{ margin: "0 0 10px" }}>
@@ -25,7 +25,7 @@ export default function OnboardingCheckliste({ sd, maFunktionen = null, laedt = 
         <span className="muted"> ({tt("Eintritt in den letzten")} {ONBOARDING_FENSTER_TAGE} {tt("Tagen oder geplant")})</span>
       </summary>
       <div className="fns" style={{ margin: "6px 0" }}>
-        {tt("Fiche → Konto → Profil → Rechte → Qualifikationen → Konditionen")}
+        {tt("Fiche → Konto → Profil → Rechte → Qualifikationen → Konditionen → Nachweise")}
       </div>
       <ul className="onboarding-liste" style={{ margin: 0, paddingLeft: 18 }}>
         {liste.map((e) => (
