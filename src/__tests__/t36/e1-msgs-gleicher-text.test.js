@@ -12,6 +12,7 @@ const MODUL = "src/modules/mitteilungen/MsgsView.jsx";
 const FIX = new URL("./fixtures/msgs-e1.json", import.meta.url);
 // CORRECTIFS DÉCLARÉS après le déplacement (chacun sous son interrupteur AUS, chacun nommé ici mot pour mot) : E1 les
 // défait avant l'empreinte. Tout le reste du corps doit rester octet pour octet celui de la base.
+//   · G4.8 (komm:quittung_einmal_1130) : la quittance automatique passe par quittungAuto, qui, AUS, appelle setMsgs tel quel.
 //   · A3-app-T5-03 (komm:nur_eigene_nachrichten) : `frisch` exige en plus eigeneNachricht({from:m.from,von:m.von},drole) — AUS : toujours vrai.
 const RUECKBAU = [
   ['const frisch=mine&&eigeneNachricht({from:m.from,von:m.von},drole)&&(new Date()-new Date(m.ts))<30*60000;   /* A3-app-T5-03 : sous komm:nur_eigene_nachrichten="an", seul l\'auteur ; AUS = comme avant */',
@@ -19,6 +20,10 @@ const RUECKBAU = [
   // ST-24 (train 41, C2b) : l'ancre de banc `statistiker-mitteilungen` sur l'écran « aucun sujet » (attributs seuls, aucun comportement).
   ['      ? <div className="sec" data-anker="statistiker-mitteilungen" data-wert={drole}><div className="sec-b"><div className="hint">',
    '      ? <div className="sec"><div className="sec-b"><div className="hint">', null],
+  // G4.8 (M3 vague 4, 30.11) : la quittance automatique passe par quittungAuto (komm:quittung_einmal_1130) — AUS : setMsgs appelé tel quel.
+  ['    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m))){const gelesen=m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m;   /* G4.8 : sous komm:quittung_einmal_1130, une quittance refusée (hors ligne) ne se rejoue pas en boucle ; AUS = comme avant */\n      quittungAuto(quittRef,"msgs:"+sel,msgs,msgs.map(gelesen),()=>setMsgs(p=>(p||[]).map(gelesen)));}',
+   '    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))\n      setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));', "quittungAuto"],
+  ['  const quittRef=useRef(null);useEffect(()=>{if(!sel)return;', '  useEffect(()=>{if(!sel)return;', null],
 ];
 const roh = analyse("MsgsView", MODUL);
 const a = (() => {
