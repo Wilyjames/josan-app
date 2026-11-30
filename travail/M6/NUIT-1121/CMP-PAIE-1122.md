@@ -660,3 +660,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   Avant : aufgabe_eskalation_soll = 0 ligne ; L2 ne pose que 07:00–19:59 Berlin ; notify-auto-taeglich à 06:41Z.
   staging 04:29:19Z (1246/cac2586d9b30 → 1252/2fbb47d301e3, cmp 988ef557 IDENTIQUE avant/après) ; tick waechter staging 04:30 succès 1.48 s.
   prod 04:33:37Z (1238/5c29c4d71d43 → 1244/0fd347faab53 = cible), cmp dc4408c1 IDENTIQUE, +5 : 0 cloche, 0 erreur.
+- Contrôle TÜV A2 (05:08Z, lecture seule) : job fuhrpark-glocken (0 4,5 * * *) succès à 04:00Z et 05:00Z ; fz_tuev ouvertes = 10, toutes au segment 0 = attendu. Aucun tick manuel nécessaire.
