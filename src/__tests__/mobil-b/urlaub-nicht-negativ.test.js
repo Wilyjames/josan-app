@@ -7,7 +7,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { zahlEingabeLesen } from "../../lib/zahlEingabe.js";
+import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";   // M9 (01.12) f1 : + zahlAnzeige (hier : sans)
 import { urlaubMinNull, urlaubNichtNegativAn, URLAUB_NICHT_NEGATIV_SCHALTER } from "../../modules/verwaltung/urlaubNichtNegativ.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
@@ -41,9 +41,25 @@ describe("Urlaub · Anspruch et Genommen ≥ 0 (nouvelles saisies)", () => {
     expect(zahlEingabeLesen("12,5", opt(urlaubMinNull("12"))).wert).toBe(12.5);
   });
 
-  it("AN : une valeur STOCKÉE négative n'est ni relue ni réécrite — pas de borne sur ce champ-là", () => {
+  it("AN : une valeur STOCKÉE négative n'est ni relue ni réécrite — sa case est bornée à elle-même (M9 01.12 f1, hier : aucune borne)", () => {
     an();
-    for (const b of ["-3", "-0.5", "−2", "-1,5", -4]) expect(urlaubMinNull(b), String(b)).toBeUndefined();
+    const faelle = [["-3", "-3"], ["-0.5", "-0.5"], ["−2", "-2"], ["-1,5", "-1.5"], [-4, "-4"], ["-0.1234567", "-0.123457"]];
+    for (const [b, min] of faelle) expect(urlaubMinNull(b), String(b)).toBe(min);
+    // la valeur stockée elle-même passe sa borne (telle que la case l'affiche et la relit) : rien n'est réécrit au blur
+    for (const [b] of faelle) {
+      const n = Number(String(b).replace(",", ".").replace("−", "-"));
+      const affiche = zahlAnzeige(n, { nachkomma: 6, punktIstDezimal: true });
+      expect(zahlEingabeLesen(affiche, opt(urlaubMinNull(b))).fehler, String(b)).toBe("");
+    }
+    // plus bas que la valeur stockée : refusé ; entre elle et 0, ou au-dessus : accepté
+    expect(zahlEingabeLesen("-9", opt(urlaubMinNull("-3"))).wert).toBeNull();
+    expect(zahlEingabeLesen("-3,5", opt(urlaubMinNull("-3"))).wert).toBeNull();
+    expect(zahlEingabeLesen("-3", opt(urlaubMinNull("-3"))).wert).toBe(-3);
+    expect(zahlEingabeLesen("-1", opt(urlaubMinNull("-3"))).wert).toBe(-1);
+    expect(zahlEingabeLesen("5", opt(urlaubMinNull("-3"))).wert).toBe(5);
+    // AUS : undefined, comme hier
+    schalterLeserSetzen(null);
+    for (const [b] of faelle) expect(urlaubMinNull(b), String(b)).toBeUndefined();
   });
 
   it("l'écran : la borne sur Anspruch et Genommen, jamais sur Übertrag ; la valeur affichée ne change pas", () => {
