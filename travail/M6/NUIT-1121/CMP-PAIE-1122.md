@@ -797,3 +797,20 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - prod c0b1b1377d → 17c523e171 et 9686091ea6 → 17c523e171 : IDENTIQUE avant et après.
 
 **Contrôle à +5 min** : 0 cloche, 1 ligne de log (info).
+
+## t55b : 6 interrupteurs du train55 passés à AN (M3, « Allume tt »)
+
+**Clés passées à AN :**
+- abwesenheit:au_fehlt_server_1130 (cron 170100 posé, sortie F1 191000 posée)
+- plan:krank_offen_hinweis_1130 (couche du bundle index-sQFhgtUn)
+- antraege:gespraech_termin_ma_1130 (170300 posée, bundle G corrigé)
+- bestaetigung:planungsfaelle_alle_1130
+- anschlaege:anforderung_aus_aushang_1130
+- projektierung:pruefer_person_glocke_1130
+
+**Staging :** la carte compte 1298 clés, soit l'ancienne plus les 6 ; cmp IDENTIQUE ; fin à 11:58:15Z.
+
+**Prod, pose à 12:00:20Z :**
+- carte passée de 1284 clés (d50c95f429c3) à 1290 (b54aed31f736), égale à avant + clés et égale à la cible ;
+- cmp avant et après IDENTIQUE ;
+- à +5 min : 0 cloche, 0 ligne d'erreur ; fin à 12:05:22Z.
