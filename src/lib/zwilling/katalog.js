@@ -72,6 +72,8 @@ const liste = (v) => (Array.isArray(v) ? v : []);
 //  Une ligne sans chaîne garde `kette: null`, son motif, et le fichier du code qui porte le flux aujourd'hui.
 // ------------------------------------------------------------
 const OHNE_KETTE = "flux du module, sans code de chaîne dans KETTEN_DEFINITIONEN";
+// M9 (01.12, réserve M3) : chaînes PARTAGÉES par plusieurs lignes (décrites une seule fois, KATALOG_GEMEINSAM).
+const GEMEINSAME_KETTEN = new Set(["ersatz_schichten"]);
 const FUSION = {
   abwesenheit_ersatz: { ketten: ["abwesenheit"], zu: { "abwesenheit.dokumente_pruefen": 2, "abwesenheit.kundeninformation": 3 } },
   neue_baustelle: { ketten: ["neuer_auftrag"], zu: { "neuer_auftrag.machbarkeit_entscheiden": 1, "neuer_auftrag.unterkunft_pruefen": 4 } },
@@ -84,7 +86,7 @@ const FUSION = {
     zu: { "erneuerung_fuehrerschein.fuehrerschein_erneuern": 1, "erneuerung_fuehrerschein.fuehrerschein_einsaetze_sichern": 3 } },
   fahrzeug: { ketten: ["erneuerung_tuev", "ersatz_schichten"],
     zu: { "erneuerung_tuev.tuev_erneuern": 1, "erneuerung_tuev.tuev_einsaetze_sichern": 3 } },
-  material_qr: { ketten: ["erneuerung_material", "ersatz_schichten"], zu: { "erneuerung_material.materialrueckgabe_erneuern": 2 } },
+  material_qr: { ketten: null, motiv: OHNE_KETTE + " (§5 : Material M2 à M10, sans chaîne ; la chaîne erneuerung_material n'est rattachée à aucun modèle tant que la propriétaire ne l'a pas décidé — réserve M3 du 01.12)", fluss: "src/modules/material/repository.js" },   // M9 (01.12) : réserve M3 (hier : ketten erneuerung_material + ersatz_schichten, zu materialrueckgabe_erneuern → #2)
   wochenplan_bestaetigung: { ketten: null, motiv: OHNE_KETTE, fluss: "src/modules/bestaetigung/wochenplanBestaetigen.js" },
   schicht_tausch: { ketten: null, motiv: OHNE_KETTE, fluss: "src/modules/antraege/repository.js" },
   urlaub_antrag: { ketten: null, motiv: OHNE_KETTE, fluss: "src/modules/verwaltung/repository.js" },
@@ -184,6 +186,9 @@ const SCHUTZ_KETTE = {
 // ------------------------------------------------------------
 //  4. LA FONCTION D'UNE ÉTAPE DE CHAÎNE qu'aucun modèle ne décrit : son porteur (`traeger`, sinon `bereich`).
 //  Quand le porteur est une Abteilung de l'export, la fonction choisie appartient à cette Abteilung (banc).
+//  M9 (01.12, réserve M3) : table DESCRIPTIVE seulement — elle dit à quelle fonction le catalogue RATTACHE une étape
+//  de chaîne pour la lire (charge, simulation) ; elle ne route rien, n'adresse aucune cloche et ne décide d'aucun
+//  porteur (le porteur réel reste celui de la chaîne : rôle, `tagesbericht_traeger_am` côté serveur).
 // ------------------------------------------------------------
 export const ROLLE_FUNKTION = Object.freeze({
   einsatzleiter: "einsatzleitung", teamleiter: "einsatzleitung", plan: "einsatzleitung", meldungen: "einsatzleitung",
@@ -233,6 +238,7 @@ function bauen() {
     });
     const kettenSchritte = [];
     for (const kc of ketten || []) {
+      if (GEMEINSAME_KETTEN.has(kc)) continue;   // M9 (01.12, réserve M3) : une chaîne partagée n'est décrite qu'une fois (KATALOG_GEMEINSAM) (hier : copiée dans chaque ligne)
       const kdef = KATALOG_KETTEN[kc];
       const ks = liste(kdef && kdef.schritte);
       ks.forEach((x, i) => {
@@ -240,7 +246,7 @@ function bauen() {
         const ms = nrZu != null ? schritte.find((s) => s.nr === nrZu) : null;
         const rolle = text(x.traeger) || text(x.bereich);
         const schutz = vereinigt(ms && ms.schutz, SCHUTZ_KETTE[`${kc}.${x.code}`],
-          x.umkehrbar === false || x.zielTor === "ohne Tür" ? ["unumkehrbar"] : []);
+          x.umkehrbar === false || x.zielTor === "ohne Tür" || text(x.zielUnumkehrbar) ? ["unumkehrbar"] : []);   // M9 (01.12) : + zielUnumkehrbar (réserve M3 ; hier : ignoré)
         const ende = x.bedingungCode ? `bedingung:${kc}.${x.bedingungCode}` : null;
         kettenSchritte.push(Object.freeze({
           seite: "kette", ablauf: m.id, nr: Number(x.nr) || i + 1,
@@ -264,6 +270,24 @@ function bauen() {
 
 /** Le catalogue : une ligne par Abläuf modèle (48), dans l'ordre des ids. */
 export const KATALOG = bauen();
+// M9 (01.12, réserve M3 : « ersatz_schichten compté 4 fois ») : les étapes d'une chaîne PARTAGÉE par plusieurs lignes
+//  ne sont plus recopiées dans chacune ; elles sont décrites UNE fois ici, avec la liste des lignes qui l'utilisent.
+export const KATALOG_GEMEINSAM = Object.freeze([...GEMEINSAME_KETTEN].map((kc) => {
+  const kdef = KATALOG_KETTEN[kc];
+  const von = KATALOG.filter((z) => liste(z.kette).includes(kc)).map((z) => z.id);
+  return Object.freeze({
+    kette: kc, geteiltVon: Object.freeze(von),
+    schritte: Object.freeze(liste(kdef && kdef.schritte).map((x, i) => {
+      const rolle = text(x.traeger) || text(x.bereich);
+      const schutz = vereinigt(SCHUTZ_KETTE[`${kc}.${x.code}`],
+        x.umkehrbar === false || x.zielTor === "ohne Tür" || text(x.zielUnumkehrbar) ? ["unumkehrbar"] : []);
+      const ende = x.bedingungCode ? `bedingung:${kc}.${x.bedingungCode}` : null;
+      return Object.freeze({ seite: "kette", ablauf: null, nr: Number(x.nr) || i + 1, funktion: ROLLE_FUNKTION[rolle] || null, frist: null,
+        ende, aktion: aktionVon({ schutz, ende, startet: false }), endSignal: null, schutz: Object.freeze(schutz),
+        kette: kc, ketteSchritt: x.code, bedingung: x.bedingungCode || null, zu: null, rolle, geteilt: true });
+    })),
+  });
+}));
 const NACH_ID = new Map(KATALOG.map((z) => [z.id, z]));
 
 // ------------------------------------------------------------
@@ -331,5 +355,13 @@ export function katalogPruefen({ katalog = KATALOG, modelle = MODELLE_GEN.modell
       if (s.ende !== null && !/^(glocke|regel|ereignis|bedingung):[a-z0-9_.]+$/.test(text(s.ende))) fehler.push({ code: "ende_kein_schluessel", ref });
     }
   }
+  // M9 (01.12) : les étapes partagées sont jugées une fois ; une chaîne rattachée à aucune ligne se dit (hinweis)
+  for (const g of liste(katalog === KATALOG ? KATALOG_GEMEINSAM : [])) for (const s of liste(g.schritte)) {
+    const ref = `gemeinsam:${g.kette}.${s.ketteSchritt}`;
+    if (!funktionIds.has(s.funktion)) fehler.push({ code: "funktion_unbekannt", ref });
+    if (!Object.prototype.hasOwnProperty.call(AKTION, s.aktion)) fehler.push({ code: "aktion_unbekannt", ref });
+  }
+  const benutzt = new Set(liste(katalog).flatMap((z) => liste(z.kette)));
+  for (const k of Object.keys(ketten || {})) if (!benutzt.has(k)) hinweise.push({ code: "kette_ohne_zeile", ref: k });
   return { ok: fehler.length === 0, fehler, hinweise };
 }
