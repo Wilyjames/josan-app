@@ -15,21 +15,46 @@ Für jede Aufgabe, deren `uebergabeAm` NEU oder GEÄNDERT und nicht null ist :
 2. höchstens `now() + 5 min` ;
 3. bei einer schon vorhandenen Aufgabe : ist der Wert neuer als der alte (oder gab es keinen), muss sich der Träger ändern
    (`besitzerRolle`, sonst `besitzerId`).
-Unverändert, entfernt, null oder älter : geht immer durch. Sonst 42501 `uebergabe_am_verweigert`, nichts wird geschrieben.
+Unverändert, entfernt, null oder älter : geht immer durch. ~~Sonst 42501 `uebergabe_am_verweigert`, nichts wird geschrieben.~~
+**G4-fix (Migration `20261130198700_g4fix_uebergabe_am_neutralisieren.sql`)** : sonst wird NEUTRALISIERT, nicht mehr
+abgelehnt — das `uebergabeAm` DIESER Aufgabe bekommt in NEW seinen alten Wert zurück (aus der Zeile in der Datenbank ;
+entfernt, wenn die Aufgabe keins hatte oder neu ist), der Rest des Schreibens geht durch. Für alle drei Regeln.
 Der Server selbst (ohne Sitzung) wird nicht geprüft. Bank : die ECHTE `todoSpeichern` erzeugt die Werte — alle gehen durch.
 
-## Vor dem Einschalten (offen)
-Ein offline gespeicherter, später nachgespielter Trägerwechsel, dessen Aufgabe inzwischen schon beim selben Träger steht,
-trägt ein neueres `uebergabeAm` ohne Trägerwechsel gegenüber der Zeile in der Datenbank : er würde abgelehnt. Prod
-30.11 : 8 Aufgaben, 0 mit `uebergabeAm` ; Browser-Uhren (event_log, 30 Tage) : 0 mehr als 1 min vor.
+## Vor dem Einschalten — erledigt (G4-fix, 198700)
+Der Fall der Relecture : ein Dritter hängt A → B um 10:00 um ; ein Offline-Gerät macht dieselbe Umhängung um 10:30 und
+spielt sie nach ; die Drei-Wege-Zusammenführung (`dreiWegeZusammenfuehren`) ergibt B / 10:30, die Datenbank trägt
+B / 10:00 → Regel ③ lehnte ab, und das GANZE nachgespielte Schreiben (`state:koordination` ist EIN Dokument : andere
+Aufgaben, Ziele, Berichte) ging verloren. Jetzt : `uebergabeAm` bleibt 10:00, der Rest wird geschrieben.
+
+Entscheidung für ① (Form toISOString) und ② (> jetzt + 5 min) : ebenfalls NEUTRALISIEREN, nicht ablehnen.
+- « Nie ein legitimes Schreiben verlieren » : eine Ablehnung verliert das ganze Dokument, die Neutralisierung nur das
+  Datum. ② kann ein LEGITIMES Schreiben treffen (todoSpeichern auf einem Gerät, dessen Uhr mehr als 5 min vorgeht : die
+  Umhängung, der Titel, die anderen Aufgaben wären weg) ; ① trifft nur Werte, die die App nicht schreibt, aber in einem
+  ganzen Dokument (wiederhergestellte Aufgabe, Zusammenführung) nähme die Ablehnung das Legitime daneben mit.
+- Das Gefälschte bleibt wirkungslos : die Datenbank behält den alten Wert, die Eskalation startet weder später noch
+  früher als ohne das Schreiben. Kein Bildschirm liest den 42501 (`uebergabe_am_verweigert` kommt im Client nicht vor).
+- Preis : bei einer Umhängung von einem Gerät mit vorgehender Uhr gilt das alte Datum (Eskalation eher früher, nie
+  später). Prod : Browser-Uhren (event_log, 30 Tage) 0 mehr als 1 min vor.
+- Nach einer Neutralisierung schreibt die Funktion NEW.value neu (jsonb → Text, wie 20261027035900) ; die folgenden
+  Trigger sehen den neutralisierten Wert. Das schreibende Gerät hält bis zum nächsten Lesen seinen eigenen Wert (nur
+  die Anzeige ; die Eskalation am Server liest die Datenbank).
+- Bank : `src/__tests__/v4-g4-fix/uebergabe-am-neutralisieren-pglite.test.js` — die ECHTE `todoSpeichern` und die ECHTE
+  `dreiWegeZusammenfuehren` bauen den Nachspiel-Fall : ohne 198700 abgelehnt (rot), mit 198700 geschrieben, `uebergabeAm`
+  neutralisiert ; jeder gefälschte Wert : Schreiben geht durch, die Datenbank behält den alten Wert ; AUS : nichts geprüft.
 
 ## Einschalten
+Erst wenn 198700 in Prod liegt (md5 `app_state_gf03_zuweisen` = `e845d491cba522d360897647dbf3cd33`).
 ```sql
 update public.app_config set value = value || '{"koordination:uebergabe_am_garde_1130": "an"}'::jsonb where key = 'read_from';
 ```
 
 ## Rücksprung
-`value - 'koordination:uebergabe_am_garde_1130'` (nie DELETE). Vollständig : die Inverse (Prod-Körper 4344a038).
+`value - 'koordination:uebergabe_am_garde_1130'` (nie DELETE). Vollständig : ERST die Inverse von 198700
+(`supabase/rollback/20261130198700_g4fix_uebergabe_am_neutralisieren_inverse.sql` → Körper 198300, die Garde, die
+ablehnt), DANN die von 198300 (Prod-Körper 4344a038). Nie die Inverse von 198300 allein : eine spätere Inverse von 198700
+brächte sonst die ablehnende Garde zurück.
 
 ## Bank
 `src/__tests__/v4-g4/uebergabe-am-garde-pglite.test.js`.
+G4-fix (198700) : `src/__tests__/v4-g4-fix/uebergabe-am-neutralisieren-pglite.test.js` (ohne die Migration 4 rot, mit ihr 8/8).
