@@ -16,7 +16,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { ANSCHLAEGE_KEY } from "../repository.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { NUR_BESETZTE_ROLLEN_SCHALTER } from "../logic.js";   // AUDIT2-1113 A2-gestes-10 ; T28 (12.11) : la panne n'est pas « rien »
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { ANSCHLAEGE_KEY } from "../repository.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { NUR_BESETZTE_ROLLEN_SCHALTER } from "../logic.js"; import { aushangAnforderungAn, aushangAnforderungBezug } from "../anforderungAusAushang.js";   // F3 C48 (30.11) : l'Anforderung part d'un Aushang · AUDIT2-1113 A2-gestes-10 ; T28 (12.11) : la panne n'est pas « rien »
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -29,7 +29,8 @@ function revDatum(iso) {
 }
 
 export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesamtMitarbeiter = 0, toast,
-  empfaengerQuellen: empfaengerQuellenRoh = null }) { const empfaengerQuellen = empfaengerQuellenRoh && (() => { try { return schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER); } catch { return false; } })() ? { ...empfaengerQuellenRoh, nurBesetzteRollen: true } : empfaengerQuellenRoh;   // AUDIT2-1113 A2-gestes-10 (AUS = l'objet reçu, tel quel)
+  empfaengerQuellen: empfaengerQuellenRoh = null, onAnforderung = null }) { const anfAusAushang = darfVerwalten && typeof onAnforderung === "function" && aushangAnforderungAn();   // F3 C48 : KommTeam passe onAnforderung (hors lecture seule) ; clé anschlaege:anforderung_aus_aushang_1130, AUS = aucun bouton
+  const empfaengerQuellen = empfaengerQuellenRoh && (() => { try { return schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER); } catch { return false; } })() ? { ...empfaengerQuellenRoh, nurBesetzteRollen: true } : empfaengerQuellenRoh;   // AUDIT2-1113 A2-gestes-10 (AUS = l'objet reçu, tel quel)
   // n°52 : l'écran qui publie fournit QUI existe (Mitarbeiter, profils de
   // bureau) — la règle du « qui est visé » reste, elle, dans la logique pure.
   const an = useAnschlaege(leser, { verwalten: darfVerwalten, empfaengerQuellen });
@@ -380,6 +381,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <span className="wchip" title={tt("Zielgruppe")}>{zielgruppeLabel(a.zielgruppe)}</span>
                       {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(gueltigBisTag(a.gueltigBis) || a.gueltigBis)}</span>}
                       <span className="grow" />
+                      {anfAusAushang && aushangAnforderungBezug(a.id) && <button data-anker="pm-aushang-anforderung" className="btn-ghost sm no-print"
+                        title={tt("Anforderung an Mitarbeiter")} onClick={() => onAnforderung(aushangAnforderungBezug(a.id))}>{tt("Anforderung an Mitarbeiter")}</button>}
                       {darfVerwalten && <button data-anker="pm-aushang-suivi" className="btn-ghost sm" title={tt("Bearbeiten")}
                         onClick={() => bearbeitenStarten(a)}>✎</button>}
                       {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
