@@ -2312,6 +2312,16 @@
    "fiche": "docs/schalter/glocke-meneurs-keine-auferstehung-1130.md",
    "migration": "20261130198000_g4_meneurs_garde_1064.sql",
    "bemerkung": "30.11 (M3 vague 4 G4, point 1) : garde neuve, AUS (clé absente). AN avec glocke:keine_auferstehung_1064 = e6_glocke_setzen, uk_fristen_glocken et ks_schaetz_glocken_fuehren ne raniment plus une cloche retirée au contenu identique (modèle 197000). Avant l'allumage : trancher le renvoi d'une semaine (Erinnerung d'étage 1, fiche)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "koordination:eskalation_episode_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/koordination-eskalation-episode-1130.md",
+   "migration": "20261130198200_g4_eskalation_episode.sql",
+   "bemerkung": "30.11 (M3 vague 4 G4, point 4a, C43) : garde neuve, AUS (clé absente). AN = l'id d'une escalade porte l'épisode (uebergabeAm, forme toISOString) : une tâche rendue au porteur d'avant (A → B → A) est de nouveau escaladée — serveur (aufgabe_eskalation_soll) et navigateur (ereignisse.js aufgabeEskalationId), parité. Après koordination:eskalation_ab_uebergabe_1130."
   }
  ]
 }
