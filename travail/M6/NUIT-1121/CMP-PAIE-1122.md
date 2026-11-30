@@ -848,3 +848,8 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - cmp IDENTIQUE avant et après, en staging comme en prod.
   - À +5 min : 0 cloche, 0 erreur.
 - client_fehler_zaehler du jour, après les gardes de fichiers de 12:33Z : aucun refus (ln, quali, antr, 42501).
+
+## 13:12Z — clics de la propriétaire dans Verbindungen (vérifiés, lecture seule)
+- Passés à ja / stufe 1 / version 2 entre 13:07:43Z et 13:10:09Z : S05, S08, S09, F01, F02, R37, B05, S47, R38.
+- Inchangés à ja / 0 / v1 : S06 et F19, protégés par le schutz paie.
+- Planungsfälle : les 2 Fälle d'octobre et de novembre sont encore « offen ». La propriétaire demande d'envoyer la cloche à l'Einsatzleiter jusqu'à ce qu'il corrige. Lot G3 lancé : rappel serveur quotidien sous `bestaetigung:planungsfall_erinnerung_1130`, retiré dès que le Fall est fermé.
