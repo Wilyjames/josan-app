@@ -37,7 +37,7 @@ Tu es **M3**, la coordinatrice et poseuse de **josan-app**. Tu reprends le trava
 
 ## 2. Ensuite, dans l'ordre (détails au §2 d'UEBERGABE-1130.md)
 1. **hf-unten** : demande à la propriétaire le retour de l'utilisateur du Samsung A55 après rechargement.
-2. **G4-fix** (`m3/v4-g4-fix` @c3a41caa4b) :
+2. **G4-fix** : poser **`m3/v4-g4-fix2` @4d75be7f77** (relecture finale GO, voir §12 d'UEBERGABE-1130.md'), et non c3a41caa4b :
    - Reprends la relecture là où l'état laissé dans `uebergabe/relecture-g4-fix.md` s'est arrêté. Sinon, refais-la avec le brief du §6.
    - Si le verdict est GO, pose 198600 puis 198700, d'abord en staging puis en prod, avec `pose-sure.sh`.
 3. **mobil-b** (`m3/mobil-b` @a4f7209741) et `m3/train59-pre` : même chose, à partir de `uebergabe/relecture-mobil-b.md` ou de `origin/m3/train59-pre`.

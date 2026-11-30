@@ -177,3 +177,21 @@ Refs Supabase : staging `sbiwnyrmfroabvnbjslj`, prod `uvtruhrykxkvjutbzkup`.
     - Essai à blanc avec rollback, puis écriture.
   - **Résultat** : 13 entrées, 0 notification. Elle peut corriger dans l'app.
   - **Le contenu n'est NULLE PART dans le bus** : n'en mets jamais rien.
+
+## 12. Mise à jour 19:47Z : relecture G4-fix TERMINÉE (GO avec réserves)
+- **Décision de M3 : poser `m3/v4-g4-fix2` @4d75be7f77, et PAS c3a41caa4b.**
+  - Les deux branches ont le même 198600.
+  - Dans c3a41, le 198700 réécrivait sous AN tout le document `state:koordination`, avec l'ordre de jsonb et des espaces. fix2 garde le texte à l'octet.
+  - Les deux clés sont absentes, donc aucun effet à la pose.
+- **Contrôle avant pose de 198700** : md5 attendu après pose `11c70efdfab251c72c5fa1b9743c3596`.
+- **198600** : le md5 d'e6 et ceux des meneurs après pose sont dans l'en-tête de la migration. L'inverse redonne les corps de 198000.
+- **Bancs** :
+  - fix2 : 197/197 sur 26 fichiers ;
+  - grand banc c3a41 : 4 rouges, tous déjà rouges sur train58 ;
+  - build : 140 fichiers.
+- **Suite pour le nouveau M3** :
+  1. Poser 198600 puis 198700 depuis fix2 avec `pose-sure.sh`, en staging puis en prod.
+  2. train59 = `m3/train59-pre` (260153974e) + hf-unten (e1c14f407c) + v4-g4-fix2 (4d75be7f77).
+  3. Bancs, build à 140 fichiers au plus, staging puis prod avec dg-m8.
+  4. Allumer avec sg-m8, chaque fois avec un tag unique : eskalation_episode (si 0 escalade active), quittung_einmal, meneurs_keine_auferstehung, uebergabe_am_garde.
+- Le détail est dans `uebergabe/relecture-g4-fix.md`, version finale.

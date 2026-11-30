@@ -36,21 +36,11 @@ Aucun commit, aucun push, aucune pose, aucune écriture en prod. Aucun correctif
 - fix2, 26 fichiers (v4-g4*, w4-reihenfolge, t12-etat-cible, vertretung, gf03, eskalation, koordination pglite) : 26/26, 197/197.
 - Grand banc c3a41 (581 fichiers, `g4r/banc.txt`) en cours ; échecs vus jusqu'ici, tous PRÉEXISTANTS sur train58 d1b7a5e9be (rejoués dans `/home/user/wt-g4fr-t58`) : hotfix28-auto-erinnerung ⑤ (texte « Noch offen » daté), audit-e3 / audit-e6 « script trocken » (×1 chacun).
 
-## Reste à faire
-- Bancs (en cours, en arrière-plan) : sortie `g4r/banc.txt` ; liste `g4r/liste.txt` (581 fichiers : v4-g4, v4-g4-fix, vertretung, t12-etat-cible, w4-reihenfolge, b6bis, paie-unveraendert, tout bestaetigung/erinnerung/e6/glocke, koordination). Premier échec vu : `src/modules/tagesbericht/__tests__/hotfix28-auto-erinnerung-pglite.test.js` ⑤ → à comparer avec la même exécution sur origin/m3/train58 (worktree `/home/user/wt-dg-t58` ou un worktree détaché neuf) pour savoir si préexistant.
-- Build (≤ 140 assets).
-- Décider si un correctif « texte préservé » de 198700 est livré sur m3/v4-g4-fix2 (idée : reconstruire via json_each/json_array_elements avec ordinality, ne réécrire que les uebergabeAm visés, et contrôler `v_txt::jsonb = jsonb_set(...)` sinon repli jsonb).
-- Retirer le worktree à la fin : `git -C /home/user/josan-app worktree remove --force /home/user/wt-g4fr`.
+## Clôture (19:46 UTC)
+- Grand banc c3a41 : 581 fichiers, 575 verts, 2 sautés, 4 rouges, tous PRÉEXISTANTS sur train58 d1b7a5e9be (rejoués à l'identique) : hotfix28-auto-erinnerung ⑤ (date), audit-e3 et audit-e6 « trocken » (docs/BUSINESS-AUDIT-* absents du checkout sparse), m2-s-komm/lot2-glocke (230300 : team_tausch_lesen_seite absente du monde du banc). Tests : 3 rouges, 4746 verts.
+- Worktrees /home/user/wt-g4fr, /home/user/wt-g4fr2 et /home/user/wt-g4fr-t58 retirés. Branche m3/v4-g4-fix2 @ 4d75be7f77 sur origin.
+- Rien ne reste à faire pour cette relecture.
 
-## Commandes pour reprendre
-```
-cd /home/user/wt-g4fr   # HEAD détaché c3a41caa4b
-S=/tmp/claude-0/-home-user-josan-app/9ca9b0bc-a9bd-5e71-a51c-1b02f8e529bd/scratchpad/g4r
-TZ=Europe/Berlin npx vitest run --maxWorkers=2 $(cat $S/liste.txt) > $S/banc.txt 2>&1
-npm run build 2>&1 | tail -30 ; find dist -type f | wc -l
-node /tmp/claude-0/-home-user-josan-app/9ca9b0bc-a9bd-5e71-a51c-1b02f8e529bd/scratchpad/sonde.mjs production $S/p3.sql   # sondes p1 (md5/attributs), p2 (déclencheurs), p3 (agrégats)
-node $S/pg/t.mjs   # démonstration de la re-sérialisation 198700 sous AN
-```
-
-## Verdict provisoire
-GO avec réserves (sous condition des bancs et du build) : 198600 identique à l'octet sous AUS, md5 de départ conformes, inverses exacts ; 198700 sans effet sous AUS, inverse exact. Réserve : sous AN, 198700 re-sérialise tout le document (ordre des clés / format), à corriger avant d'allumer `koordination:uebergabe_am_garde_1130`, pas avant la pose.
+## Verdict final
+GO avec réserves pour c3a41caa4b. 198600 est identique à l'octet sous AUS ; les md5 de départ sont conformes à la prod ; les inverses ramènent exactement à 198000 et 198300 ; la fusion train58 est propre ; le build sort 140 assets.
+Réserve : sous AN, le 198700 de c3a41 réécrit tout le document dans l'ordre jsonb. Le correctif est sur m3/v4-g4-fix2 (md5 après = 11c70efd…). Recommandé : poser fix2 à la place de c3a41 (même 198600, même inverse). Sinon, intégrer fix2 avant d'allumer koordination:uebergabe_am_garde_1130.
