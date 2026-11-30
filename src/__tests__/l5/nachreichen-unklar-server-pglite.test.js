@@ -23,6 +23,8 @@
 //       qui réécrit sa part sans toucher ce fileId), la Verwaltung qui lit les fichiers de tous, la file hors
 //       ligne (la liste avant le binaire).
 //  (g) le même circuit sur state:antraege (demande neuve citant le fichier d'autrui) : fermé par la même garde.
+//  (g') 20261130195000 : sur state:antraege, réécrire « name » d'une demande qui cite une pièce d'autrui n'est plus
+//       une « citation inchangée ».
 //  Données INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -435,5 +437,24 @@ describe("ma:nachreichen_unklar_1130 · l'écriture de la MA passe les gardes se
     expect(v.find((x) => x.id === "a-a2").fileId).toBe("f-au-off");
     expect(v.filter((x) => x.maId === "bert-b")).toEqual(vor.filter((x) => x.maId === "bert-b"));
     expect(await lies("anna", "f-au-1")).toBe("au.pdf");
+  }, 300000);
+
+  // (g') 20261130195000 (relecture de 190000, point 2) : l'exemption « citation inchangée » (même id, même maId, même
+  // fileId) exige aussi, sur state:antraege, le même « name » — app_state_ma_datei ouvre la pièce d'une demande par le nom.
+  // Défense en profondeur : trg_15v (app_state_antraege_ma_garde) refusait déjà ce changement (« nur durch ») ; désormais
+  // trg_15 le refuse d'abord (« fremde Datei »), quel que soit l'état de trg_15v.
+  it("(g') state:antraege : la MA réécrit « name » (autre graphie de son nom) d'une demande qui cite une pièce d'autrui — refusé dès trg_15 ; sans rien toucher, passe", async () => {
+    await schalter(true);
+    const alt = (await lesen(G.db, A_KEY)).value;
+    await setzen(G.db, A_KEY, [...alt, { id: "a-v9", maId: "anna-a", name: "Anna Arndt", typ: "krank", status: "eingereicht", von: "2026-12-03", bis: "2026-12-03", fileId: "f-b1", auVorhanden: true }]);
+    const vor = (await lesen(G.db, A_KEY)).value;
+    const mit = (f) => vor.filter((x) => x.maId === "anna-a").map((x) => (x.id === "a-v9" ? f(x) : x));
+    const r = await schreiben(G.db, "anna", A_KEY, mit((x) => ({ ...x, name: "Anna  Arndt" })));
+    expect(r.ok, "la ligne a passé : " + JSON.stringify(r)).toBe(false);
+    expect(r.message, r.message).toMatch(/state:antraege: fremde Datei/);
+    expect((await lesen(G.db, A_KEY)).value).toEqual(vor);
+    // la même demande réécrite sans rien toucher : passe
+    const r2 = await schreiben(G.db, "anna", A_KEY, mit((x) => x));
+    expect(r2.ok, r2.message).toBe(true);
   }, 300000);
 });
