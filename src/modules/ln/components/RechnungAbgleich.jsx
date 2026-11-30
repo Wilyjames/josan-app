@@ -7,7 +7,7 @@
 //  Rétrocompatibilité : confirmer écrit rechnr + haken RE exactement comme
 //  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
 // ============================================================
-import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ZahlungseingangFeld from "./ZahlungseingangFeld.jsx";   // L3 v2 (C12)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
@@ -489,7 +489,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {/* Audit 10.11.2026 (baustelle-ln M5) : le geste que le sous-titre promet (« Hier nachsetzen »). */}
             {darfSchreiben && !e.reGesetzt && rechnungReNachsetzen &&
               <button className="btn-mini green no-print" data-a="reNachsetzen" onClick={() => rechnungReNachsetzen(e)}>✓ {tt("RE setzen")}</button>}
-            {darfSchreiben && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>}
+            <ZahlungseingangFeld e={e} toast={toast} darfSchreiben={darfSchreiben} />{/* L3 v2 (C12) : rechnung:bezahlt_1130 */}{darfSchreiben && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>}
           </div>
         )) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}
       </Sec>
