@@ -144,6 +144,12 @@ describe("C24 · le Gesprächstermin d'un MA — la porte serveur", () => {
   });
 
   it("⑦ l'inverse rend le catalogue d'avant la migration, octet pour octet (et rejoué, rien ne casse)", async () => {
+    // M9 (30.11) : avec des Termine posés, l'inverse refuse et ne touche à rien (hier : il partait avec les lignes)
+    await db.exec("insert into public.gespraech_termine (id, antrag_id, ma_profil, von, beginn) select 'gs-banc-inv', 'banc-inv', p.id, p.id, now() from public.profiles p limit 1 on conflict do nothing");
+    expect(await q("select count(*)::int > 0 n from public.gespraech_termine")).toEqual([{ n: true }]);
+    await expect(db.exec(fs.readFileSync(INV, "utf8"))).rejects.toThrow(/inverse refusé/);
+    expect(await q("select count(*)::int n from public.tabellen_klassen where tabelle = 'gespraech_termine'")).toEqual([{ n: 1 }]);
+    await db.exec("delete from public.gespraech_termine");   // décor du banc : la coordination a tranché, table vide
     await db.exec(fs.readFileSync(INV, "utf8"));
     await db.exec(fs.readFileSync(INV, "utf8"));
     const nachher = await abdruck();
