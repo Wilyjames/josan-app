@@ -91,7 +91,9 @@ export default defineConfig({
     // vendor/vendor-start, scripts/lib/chunk-plan.mjs : 140 fichiers, comme avant). Le CSS garde l'ancienne cible : sa
     // sortie reste octet pour octet celle d'hier. Les regex à lookbehind ne se compilent pas : elles sont réécrites dans
     // src (banc src/__tests__/hf-ios/). pdf.worker (copie de pdfjs-dist) reste hors de cette cible.
-    target: ['safari14', 'ios14', 'chrome111', 'edge111', 'firefox114'],
+    // HF-1130-FIX (30.11, « toute l'app sur iPhone ET Android ») : plancher Android = Chrome / WebView 87 et Samsung Internet 14
+    // (Chromium 87). Seul effet mesuré : le chaînage optionnel `?.` est abaissé (V8 < 91, table oxc) ; même 140 fichiers, +0,1 %.
+    target: ['safari14', 'ios14', 'chrome87', 'edge88', 'firefox114', 'samsung14'],
     cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     rolldownOptions: {
       output: {
