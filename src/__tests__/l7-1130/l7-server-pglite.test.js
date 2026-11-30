@@ -93,7 +93,7 @@ describe("② C43 · l'escalade d'une Aufgabe sans réponse part du serveur", ()
     const g = await glocken("aufgabe-eskal:%");
     expect(g).toEqual([expect.objectContaining({ empfaenger_id: KONTEN.tom.sub, an: "dispo:teamleiter", quelle_id: "aufgabe-eskal:e1:teamleiter",
       typ: "aufgabe_eskaliert", p: "kritisch", ziel: { view: "ueberwachung" }, lebt: true })]);
-    expect(g[0].text).toBe("Abrechnung prüfen — lohn hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt. Frist: 2026-12-12.");
+    expect(g[0].text).toBe("Abrechnung prüfen — lohn hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt. Frist: 12.12.2026.");
     expect(await lauf()).toMatchObject({ geschrieben: 0, unveraendert: 1 });
     await kv("state:koordination", { todos: TODOS.map((t) => (t.id === "e1" ? { ...t, status: "in_arbeit" } : t)), ziele: [], berichte: [] });
     expect(await lauf()).toMatchObject({ zurueckgezogen: 1 });
