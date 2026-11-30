@@ -2042,6 +2042,16 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "projektierung:vier_augen_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/projektierung-vier-augen-server-1130.md",
+   "migration": "20261130120000_projektierung_vier_augen_server.sql",
+   "bemerkung": "30.11 (nuit, lot L3, C19-PRJG) : les quatre yeux de la Projektierung au serveur (déclencheur trg_18p_projektierung_vier_augen sur projektierung:dossier:*). AUS à la pose ; allumage \"an\" après la pose sur staging puis prod (recommandé : le module projektierung:modul est AN en prod)."
   }
  ]
 }
