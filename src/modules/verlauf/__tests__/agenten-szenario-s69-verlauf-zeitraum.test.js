@@ -192,8 +192,12 @@ describe("④ l'écran dit ces unités, et le contrat de la barre ne bouge pas",
   });
 
   it("chaque champ de période porte un nom lisible pour qui n'a pas d'yeux", () => {
-    for (const t of ["week", "month", "number"])
+    for (const t of ["month", "number"])
       expect(BARRE, `type ${t}`).toContain(`type="${t}"`);
-    expect((BARRE.match(/aria-label=\{tt\(/g) || []).length).toBe(4);
+    // MOBIL-B (30.11.2026) · P2-8 : la KW n'est plus un `type="week"` (inconnu d'iOS Safari) mais KwWahl
+    // (année + numéro), qui porte ses deux noms lui-même (« Jahr der KW », « Woche (KW) ») — banc mobil-b/kw-wahl.
+    expect(BARRE).not.toContain('type="week"');
+    expect(BARRE).toContain("<KwWahl value={fWoche}");
+    expect((BARRE.match(/aria-label=\{tt\(/g) || []).length).toBe(3);
   });
 });
