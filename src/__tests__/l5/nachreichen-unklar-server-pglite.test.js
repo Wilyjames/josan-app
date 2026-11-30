@@ -17,7 +17,12 @@
 //  La porte que le client prend : state:qualis est cachée à la MA (droits-fuites B1), il écrit SA part par
 //  rpc/app_state_eigen_schreiben (CAS sur la version lue), que trg_15 (règle « liste », eigen id:maId) juge ;
 //  le fichier part avant, en file:<id> (règle « datei », datei:eigene_mit_rolle = an).
-//  (c') DÉFAUT OBSERVÉ hors du chemin de M9 (it.fails, voir le cas) : citer le fileId d'autrui ouvre sa lecture.
+//  (c') DÉFAUT OBSERVÉ hors du chemin de M9 : citer le fileId d'autrui ouvrait sa lecture. FERMÉ par
+//       20261130190000 (trg_15 : un fileId cité à neuf est un dépôt de CE compte, ou pas encore arrivé).
+//  (d)–(f) les chemins légitimes que cette garde laisse : pièce déposée par la Verwaltung pour la MA (et la MA
+//       qui réécrit sa part sans toucher ce fileId), la Verwaltung qui lit les fichiers de tous, la file hors
+//       ligne (la liste avant le binaire).
+//  (g) le même circuit sur state:antraege (demande neuve citant le fichier d'autrui) : fermé par la même garde.
 //  Données INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -76,10 +81,13 @@ async function schalter(an) {
   await admin("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(karte)]);
 }
 
+// la Verwaltung (compte bureau : role disposition, drole verwaltung — comme w4/r34), pour (d)–(e)
+const VERW = "00000000-0000-4000-8000-0000000a4a09";
+const KONTO = { ...U, verw: VERW };
 const lsMaps = new Map();
 async function geraet(wer) {
   vi.resetModules();
-  G.anmelden(U[wer]);
+  G.anmelden(KONTO[wer]);
   if (!lsMaps.has(wer)) lsMaps.set(wer, new Map());
   const ls = lsMaps.get(wer);
   vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)),
@@ -92,11 +100,12 @@ async function geraet(wer) {
   const S = await import("../../lib/storage.js");
   S.setDemo(false);
   (await import("../../data/backendFlag.js"))._readFromFuerBank(karte);
-  (await import("../../lib/verlauf.js")).setVerlaufAkteur({ name: wer === "anna" ? "Anna Arndt" : "Bert Brandt", drole: "mitarbeiter" });
+  (await import("../../lib/verlauf.js")).setVerlaufAkteur(wer === "verw" ? { name: "Verwaltung", drole: "verwaltung" }
+    : { name: wer === "anna" ? "Anna Arndt" : "Bert Brandt", drole: "mitarbeiter" });
   const F = await import("../../lib/files.js");
   const N = await import("../../modules/ma-profil/nachweisStand.js");
   const B = await import("../../lib/befaehigungen.js");
-  return { S, F, N, B, maId: wer === "anna" ? "anna-a" : "bert-b" };
+  return { S, F, N, B, maId: wer === "anna" ? "anna-a" : wer === "bert" ? "bert-b" : null };
 }
 
 /** Le geste de ProfilMaquette `dateiNachreichen`, pas à pas, avec le client réel. `maId` = me.id (falsifiable en (c)). */
@@ -119,6 +128,8 @@ beforeAll(async () => {
   await G.db.exec("delete from public.role_permissions");
   await G.db.query("insert into public.role_permissions (rolle, permission) select (r ->> 0)::public.rolle, r ->> 1 from jsonb_array_elements($1::jsonb) r on conflict do nothing", [JSON.stringify(ROLLEN.zeilen)]);
   await G.db.exec("set session_replication_role = origin");
+  await admin("insert into auth.users (id, email) values ($1, 'verw@test')", [VERW]);
+  await admin("insert into public.profiles (id, email, role, drole) values ($1, 'verw@test', 'disposition', 'verwaltung')", [VERW]);
   await admin("update public.app_state_ma_schalter set scharf = true, unbekannt_sperren = true, teil_scharf = true, feld_scharf = true, lesen_scharf = true");
   await admin("update public.app_state_c15_schalter set scharf = true where tuer in ('e16','e18','e20','e42_40','e19','e21','e22_14','e16_01','e22_12','e42_43','e42_42','e18_01','e23','e19_01','e21_02')");
   await admin("update public.app_state_matrix_schalter set scharf = true, schreiben_scharf = true");
@@ -179,6 +190,20 @@ describe("ma:nachreichen_unklar_1130 · l'écriture de la MA passe les gardes se
     expect(fehler(n0), JSON.stringify(fehler(n0))).toEqual([]);
     expect(tuer(n0, 200).length, "la porte de la part (app_state_eigen_schreiben, CAS sur la version lue)").toBe(1);
     expect((await server()).find((x) => x.id === "q-add-1")).toEqual(neu);
+  }, 300000);
+
+  it("(a) AN : addQuali avec fichier neuf — passe (la garde fileId de 20261130190000 le laisse : dépôt de ce compte)", async () => {
+    await schalter(true);
+    const D = await geraet("anna");
+    const n0 = G.protokoll.length;
+    expect((await D.F.anhangOderOhneNetz("f-add-an", DATEI("an-neu.pdf"))).gespeichert).toBe(true);
+    const roh = await D.S.sGet(Q, null);
+    const { qualisMit } = await import("../../lib/qualisStand.js");
+    const neu = { id: "q-add-an", maId: "anna-a", name: "Kran2", ablauf: "2028-03-31", fileId: "f-add-an", fname: "an-neu.pdf" };
+    await D.S.sSet(Q, D.B.qualisZumSchreiben(qualisMit(D.B.nachweisSicht(roh, verwFuer("anna-a")), neu), roh)); await ruhe();
+    expect(fehler(n0), JSON.stringify(fehler(n0))).toEqual([]);
+    expect(tuer(n0, 200).length).toBe(1);
+    expect((await server()).find((x) => x.id === "q-add-an")).toEqual(neu);
   }, 300000);
 
   it("(a) AN : la pièce reprise « unklar » (dok-a3, ersetzt q-a3) — le fichier part en pièce NOUVELLE et passe", async () => {
@@ -282,20 +307,133 @@ describe("ma:nachreichen_unklar_1130 · l'écriture de la MA passe les gardes se
   }, 300000);
 
   // DÉFAUT OBSERVÉ, HORS DU CHEMIN DE M9 (nachreichenZiel prend toujours un fileId neuf, uid()) : une entrée À SON NOM
-  // qui cite le fileId d'un fichier d'autrui passe trg_15 (la règle « id:maId » ne regarde pas fileId), puis la lecture
-  // MA de file:* (app_state_ma_datei, « kommt_vor_wert » sur state:qualis) l'ouvre. Il faut connaître l'id (uid).
-  // `it.fails` : vert tant que le défaut existe ; ROUGE le jour où le serveur le ferme — retirer alors `.fails`.
-  it.fails("(c') une entrée de la MA qui cite le fichier de Bert ne doit pas lui ouvrir ce fichier (défaut serveur observé)", async () => {
+  // qui cite le fileId d'un fichier d'autrui passait trg_15 (la règle « id:maId » ne regarde pas fileId), puis la lecture
+  // MA de file:* (app_state_ma_datei, « kommt_vor_wert » sur state:qualis) l'ouvrait. Il faut connaître l'id (uid).
+  // FERMÉ par 20261130190000 : trg_15 refuse un fileId cité à neuf qui n'est pas un dépôt de ce compte.
+  const lies = async (wer, fid) => { const A = await geraet(wer); try { const l = await A.S.sGet("file:" + fid, null); return l && l.name ? l.name : null; } catch { return null; } };
+  it("(c') une entrée de la MA qui cite le fichier de Bert ne lui ouvre pas ce fichier — refusée par le serveur", async () => {
     await schalter(true);
     const B = await geraet("bert");
     expect((await B.F.anhangOderOhneNetz("f-b9", DATEI("bert-b9.pdf"))).gespeichert).toBe(true);
     await B.S.sSet(Q, [...await B.S.sGet(Q, null), { id: "q-b9", maId: "bert-b", name: "Gerüst2", ablauf: "", fileId: "f-b9", fname: "bert-b9.pdf" }]); await ruhe();
-    const lies = async () => { const A = await geraet("anna"); try { const l = await A.S.sGet("file:f-b9", null); return l && l.name ? l.name : null; } catch { return null; } };
-    expect(await lies(), "avant : illisible pour Anna").toBeNull();   // vrai aujourd'hui
+    expect((await server()).find((x) => x.id === "q-b9").fileId).toBe("f-b9");
+    expect(await lies("anna", "f-b9"), "avant : illisible pour Anna").toBeNull();
+    const vor = await server();
     const D = await geraet("anna");
+    const n0 = G.protokoll.length;
     const r = await nachreichen(D, "q-a3", { neuId: "fb-1", name: "x.pdf",
       liste: (l) => l.map((x) => (x.id === "fb-1" ? { ...x, fileId: "f-b9", fname: "bert-b9.pdf" } : x)) });
-    const offen = r.ok ? await lies() : null;
-    expect(offen, "après : le fichier de Bert reste illisible pour Anna").toBeNull();   // aujourd'hui : « bert-b9.pdf »
+    expect(r.ok).toBe(false);
+    expect(tuer(n0, 403)[0].fehler).toMatch(/state:qualis: fremde Datei/);   // le SERVEUR refuse
+    expect(await server()).toEqual(vor);
+    expect(await lies("anna", "f-b9"), "après : le fichier de Bert reste illisible pour Anna").toBeNull();
+    // ni réécrit : sans citation, la règle « datei » refuse le fichier d'autrui
+    const A = await geraet("anna");
+    await expect(A.S.sSet("file:f-b9", DATEI("boese.pdf"))).rejects.toBeTruthy(); await ruhe();
+    expect((await lesen(G.db, "file:f-b9")).value.name).toBe("bert-b9.pdf");
+  }, 300000);
+
+  it("(c') le fileId de SA pièce existante changé pour celui de Bert — refusé", async () => {
+    await schalter(true);
+    const vor = await server();
+    const anna = vor.filter((x) => x.maId === "anna-a").map((x) => (x.id === "q-a1" ? { ...x, fileId: "f-b9" } : x));
+    const r = await schreiben(G.db, "anna", Q, anna);
+    expect(r.ok).toBe(false);
+    expect(r.message).toMatch(/fremde Datei/);
+    expect(await server()).toEqual(vor);
+  }, 300000);
+
+  it("(c') une pièce de la MA qui cite un fichier déposé pour Bert hors session (f-b1, sans auteur noté) — refusée", async () => {
+    await schalter(true);
+    const vor = await server();
+    const anna = vor.filter((x) => x.maId === "anna-a");
+    const r = await schreiben(G.db, "anna", Q, [...anna, { id: "fb-2", maId: "anna-a", name: "Gerüst", ablauf: "", fileId: "f-b1", fname: "bert.pdf" }]);
+    expect(r.ok).toBe(false);
+    expect(r.message).toMatch(/fremde Datei/);
+    expect(await server()).toEqual(vor);
+    expect(await lies("anna", "f-b1")).toBeNull();
+  }, 300000);
+
+  it("(d) la Verwaltung dépose une pièce pour la MA : la MA la lit, et réécrit sa part sans toucher ce fileId — passe", async () => {
+    await schalter(true);
+    const V = await geraet("verw");
+    expect((await V.F.anhangOderOhneNetz("f-v1", DATEI("verw-fuer-anna.pdf"))).gespeichert).toBe(true);
+    const n0 = G.protokoll.length;
+    await V.S.sSet(Q, [...await V.S.sGet(Q, null), { id: "q-v1", maId: "anna-a", name: "Unterweisung", ablauf: "2027-12-31", fileId: "f-v1", fname: "verw-fuer-anna.pdf" }]); await ruhe();
+    expect(fehler(n0), JSON.stringify(fehler(n0))).toEqual([]);
+    expect((await server()).find((x) => x.id === "q-v1").fileId).toBe("f-v1");
+    const autor = await admin("select profil::text p from public.app_state_ma_dateiautor where key = 'file:f-v1'");
+    expect(autor[0].p, "le dépôt de la Verwaltung est noté à son compte (trg_16_d4_datei_autor)").toBe(VERW);
+    expect(await lies("anna", "f-v1"), "la MA lit la pièce que la Verwaltung lui a déposée").toBe("verw-fuer-anna.pdf");
+    // la MA ajoute une pièce (addQuali, fichier neuf) : sa part entière repart, q-v1 inchangée
+    const D = await geraet("anna");
+    expect((await D.F.anhangOderOhneNetz("f-add-2", DATEI("neu2.pdf"))).gespeichert).toBe(true);
+    const roh = await D.S.sGet(Q, null);
+    const { qualisMit } = await import("../../lib/qualisStand.js");
+    const neu = { id: "q-add-2", maId: "anna-a", name: "Höhe", ablauf: "2028-02-29", fileId: "f-add-2", fname: "neu2.pdf" };
+    const n1 = G.protokoll.length;
+    await D.S.sSet(Q, D.B.qualisZumSchreiben(qualisMit(D.B.nachweisSicht(roh, verwFuer("anna-a")), neu), roh)); await ruhe();
+    expect(fehler(n1), JSON.stringify(fehler(n1))).toEqual([]);
+    expect(tuer(n1, 200).length).toBe(1);
+    // la MA change le libellé de la pièce de la Verwaltung (même fileId) : passe
+    const vor = await server();
+    const anna = vor.filter((x) => x.maId === "anna-a").map((x) => (x.id === "q-v1" ? { ...x, ablauf: "2028-01-31" } : x));
+    const r = await schreiben(G.db, "anna", Q, anna);
+    expect(r.ok, r.message).toBe(true);
+    const v = await server();
+    expect(v.find((x) => x.id === "q-add-2")).toEqual(neu);
+    expect(v.find((x) => x.id === "q-v1")).toEqual({ id: "q-v1", maId: "anna-a", name: "Unterweisung", ablauf: "2028-01-31", fileId: "f-v1", fname: "verw-fuer-anna.pdf" });
+    expect(await lies("anna", "f-v1")).toBe("verw-fuer-anna.pdf");
+    expect(await lies("bert", "f-v1"), "Bert ne lit pas la pièce d'Anna").toBeNull();
+  }, 300000);
+
+  it("(e) la Verwaltung lit les fichiers de tous", async () => {
+    await schalter(true);
+    for (const [fid, name] of [["f-b9", "bert-b9.pdf"], ["f-b1", "bert.pdf"], ["f-a1", "f-a1.pdf"], ["f-add-2", "neu2.pdf"], ["f-v1", "verw-fuer-anna.pdf"]]) {
+      expect(await lies("verw", fid), fid).toBe(name);
+    }
+  }, 300000);
+
+  it("(f) file hors ligne : la liste cite un fichier pas encore arrivé, puis le binaire arrive — passe, la MA le lit", async () => {
+    await schalter(true);
+    const vor = await server();
+    const anna = vor.filter((x) => x.maId === "anna-a");
+    const neu = { id: "q-off-1", maId: "anna-a", name: "Stapler", ablauf: "", fileId: "f-off-1", fname: "off.pdf" };
+    const r = await schreiben(G.db, "anna", Q, [...anna, neu]);
+    expect(r.ok, r.message).toBe(true);
+    const D = await geraet("anna");
+    expect((await D.F.anhangOderOhneNetz("f-off-1", DATEI("off.pdf"))).gespeichert).toBe(true);   // la file des binaires rejoue
+    const autor = await admin("select profil::text p from public.app_state_ma_dateiautor where key = 'file:f-off-1'");
+    expect(autor[0].p).toBe(U.anna);
+    expect(await lies("anna", "f-off-1")).toBe("off.pdf");
+    expect((await server()).find((x) => x.id === "q-off-1")).toEqual(neu);
+  }, 300000);
+
+  // (g) le MÊME circuit sur state:antraege (demande neuve à son nom, lue par app_state_ma_lese_datei / _datei_gesundheit)
+  const A_KEY = "state:antraege";
+  const antrag = (id, fileId) => ({ id, maId: "anna-a", name: "Anna  Arndt", typ: "krank", status: "eingereicht", von: "2026-12-01", bis: "2026-12-02", fileId, auVorhanden: true });
+  it("(g) state:antraege : une demande neuve de la MA qui cite le fichier de Bert — refusée, le fichier reste fermé", async () => {
+    await schalter(true);
+    if (!await lesen(G.db, A_KEY)) await setzen(G.db, A_KEY, [{ id: "a-b1", maId: "bert-b", name: "Bert Brandt", typ: "urlaub", status: "eingereicht" }]);
+    const vor = (await lesen(G.db, A_KEY)).value;
+    const r = await schreiben(G.db, "anna", A_KEY, [...vor.filter((x) => x.maId === "anna-a"), antrag("a-a9", "f-b9")]);
+    expect(r.ok).toBe(false);
+    expect(r.message).toMatch(/state:antraege: fremde Datei/);
+    expect((await lesen(G.db, A_KEY)).value).toEqual(vor);
+    expect(await lies("anna", "f-b9")).toBeNull();
+  }, 300000);
+
+  it("(g) state:antraege : la demande avec SA pièce (déposée d'abord) et celle dont la pièce attend hors ligne — passent", async () => {
+    await schalter(true);
+    const D = await geraet("anna");
+    expect((await D.F.anhangOderOhneNetz("f-au-1", DATEI("au.pdf"))).gespeichert).toBe(true);
+    const vor = (await lesen(G.db, A_KEY)).value;
+    const r = await schreiben(G.db, "anna", A_KEY, [...vor.filter((x) => x.maId === "anna-a"), antrag("a-a1", "f-au-1"), antrag("a-a2", "f-au-off")]);
+    expect(r.ok, r.message).toBe(true);
+    const v = (await lesen(G.db, A_KEY)).value;
+    expect(v.find((x) => x.id === "a-a1").fileId).toBe("f-au-1");
+    expect(v.find((x) => x.id === "a-a2").fileId).toBe("f-au-off");
+    expect(v.filter((x) => x.maId === "bert-b")).toEqual(vor.filter((x) => x.maId === "bert-b"));
+    expect(await lies("anna", "f-au-1")).toBe("au.pdf");
   }, 300000);
 });
