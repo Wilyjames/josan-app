@@ -112,3 +112,8 @@ Pour chacune : relecture indépendante, puis train57, puis allumage des clés ne
 **Leçons**
 - Cloudflare peut refuser un déploiement (code 971) : attendre environ 2 minutes, puis relancer staging, et la prod seulement si staging est OK.
 - Le déploiement de l'edge demande `--yes` : c'est le consentement de la CLI, et la propriétaire l'a autorisé.
+
+## 13:34Z
+- G3 est FAIT en prod (train57a @c58ec9a298, 197000, clé AN, 12 cloches). La prod en est à : migrations jusqu'à 197000 ; front daad23a518 ; carte 1291 cb109aaff270.
+- À faire : la relecture de G1 et le lot G2 tournent encore ; ensuite train57 = G1 + G2 sur train57a ; B6bis à 15:07Z.
+- sg-m8 écrase `carte-prod-<tag>-plus5.json` : il faut toujours un tag unique.

@@ -114,3 +114,7 @@ Toutes les heures sont en UTC. Pour chaque geste, la pose s'est faite sur stagin
 **En cours** : vague 4.
 - G1 (serveur) : condition 3 LN, délai d'escalade depuis la réattribution, refus serveur d'un véhicule au TÜV échu, parité C14.
 - G2 (client) : « Problem melden » et « Standort senden », réserves du Prüfer nommé, lisibilité des Vorschläge des Netzes, Verbindungen, Nachweise dans la checklist.
+
+## 13:34Z — cloche envoyée à l'Einsatzleitung pour les 2 Planungsfälle ouverts
+- G3 est relu (GO), posé et allumé, staging puis prod. Le cmp paie reste IDENTIQUE.
+- 12 cloches sont parties à 13:34Z : 2 Fälle × 6 destinataires. Elles reviennent chaque jour (de 07:13 à 20:13 Berlin) tant que le Fall reste ouvert, et disparaissent dès qu'il est fermé.

@@ -853,3 +853,14 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Passés à ja / stufe 1 / version 2 entre 13:07:43Z et 13:10:09Z : S05, S08, S09, F01, F02, R37, B05, S47, R38.
 - Inchangés à ja / 0 / v1 : S06 et F19, protégés par le schutz paie.
 - Planungsfälle : les 2 Fälle d'octobre et de novembre sont encore « offen ». La propriétaire demande d'envoyer la cloche à l'Einsatzleiter jusqu'à ce qu'il corrige. Lot G3 lancé : rappel serveur quotidien sous `bestaetigung:planungsfall_erinnerung_1130`, retiré dès que le Fall est fermé.
+
+## 13:24–13:34Z — G3 : la cloche « Planungsfall offen » (train57a)
+- La relecture indépendante a donné GO, sans correctif. Branche `m3/train57a` = `origin/m3/v4-g3` @c58ec9a298, en avance rapide sur train56 @359a3b112b. Aucun fichier client n'est touché.
+- Migration `20261130197000_planungsfall_offen_erinnerung.sql` (md5 2a6e48a7) : posée en staging à 13:24:35Z et en prod à 13:26:49Z.
+- Clé `bestaetigung:planungsfall_erinnerung_1130` → an :
+  - staging à 13:25:32Z : carte 1299, cmp IDENTIQUE avant et après ;
+  - prod à 13:28:57Z : carte 1290 b54aed31f736 → 1291 cb109aaff270, égale à la cible ; cmp 9686091ea6→daad23a518 IDENTIQUE (40 lignes) ; +5 : 0 erreur.
+- Staging, essai réel : 3 Fälle × 6 destinataires = 18 cloches ; le rejeu en écrit 0.
+- Prod, déclenchée à la main à 13:34Z par ordre de la propriétaire : 2 Fälle offen × 6 destinataires (dispo:einsatzleiter) = **12 cloches actives**. Typ abwesenheit_konflikt, titre « Planungsfall offen ». Job `planungsfall-offen-erinnern` '13 * * * *' actif.
+- Ensuite : une cloche par jour de Berlin entre 07:13 et 20:13, retirée dès que le Fall est fermé (« Als entschieden markieren », board unbest).
+- Carte +5 enregistrée sous `travail/M4/controle/carte-prod-g3-1130-plus5.json`. sg-m8 avait écrasé l'ancienne `carte-prod-g3-plus5.json` du 25.10 : elle est restaurée.
