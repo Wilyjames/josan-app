@@ -814,3 +814,8 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - carte passée de 1284 clés (d50c95f429c3) à 1290 (b54aed31f736), égale à avant + clés et égale à la cible ;
 - cmp avant et après IDENTIQUE ;
 - à +5 min : 0 cloche, 0 ligne d'erreur ; fin à 12:05:22Z.
+
+## Edge netz-vorschlaege 2026-11-30.2 (train55, paie-7 + Verbindungen)
+- **Staging** : déployée à 11:14:18Z ; `functions list` donne la version 6, ACTIVE, mise à jour à 11:14:17Z. Pas de témoin d'exécution : le tick n'appelle l'edge que s'il y a une nouvelle cloche ou si les chaînes changent, et il n'y a eu aucune activité sur staging.
+- **Prod** : déployée à 12:11:40Z (`--yes`). Témoin `net._http_response` au passage de 12:30:00Z : « netz-vorschlaege 2026-11-30.2 », HTTP 200, letzter_grund « gelaufen », neu 0, links 157 (159 avant : S11 et S45 hors app), aucune proposition nouvelle.
+- **Reste à faire** : la propriétaire clique elle-même dans Abläufe → Verbindungen.
