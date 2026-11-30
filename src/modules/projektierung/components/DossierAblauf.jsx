@@ -337,12 +337,13 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
   const { zustand, rolle, plan, optionen } = sicht;
 
   const imEntwurf = zustand === ZUSTAND.ENTWURF;
+  const dossierId = dossier && dossier.id;
   useEffect(() => {
     if (!personAn || !imEntwurf || kandidaten) return undefined;
     let lebt = true;
-    pruefKandidatenLesen().then((k) => { if (lebt) setKandidaten(k); });
+    pruefKandidatenLesen(dossierId).then((k) => { if (lebt) setKandidaten(k); });   // G2 (C19, réserve 1) : sans les comptes de planKonten
     return () => { lebt = false; };
-  }, [personAn, imEntwurf, kandidaten]);
+  }, [personAn, imEntwurf, kandidaten, dossierId]);
   const inPruefung = zustand === ZUSTAND.ZUR_PRUEFUNG;
   const kontrolliert = zustand === ZUSTAND.GEPRUEFT || zustand === ZUSTAND.EXPORTIERT;
   const bearbeitbar = imEntwurf || korrekturOffen;
