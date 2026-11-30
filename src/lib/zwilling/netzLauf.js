@@ -24,7 +24,7 @@ import { verdrahten, reaktion, draehteMitEntscheidung, KALENDER, QUELLE, STUFE }
 const text = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
-export const LAUF_VERSION = "netz-vorschlaege 2026-11-30.1";   // M9 L5b (30.11) : sources S05, S09 et B05 corrigées, filtre `art` du noyau ; les liens de paie restent à 0 — la réponse de l'edge redéployée le dit (hier : 2026-11-29.3)
+export const LAUF_VERSION = "netz-vorschlaege 2026-11-30.2";   // M9 (30.11) : « oui les 7 », témoin du redéploiement (hier : .1) ; M9 L5b (30.11) : sources S05, S09 et B05 corrigées, filtre `art` du noyau ; les liens de paie restent à 0 — la réponse de l'edge redéployée le dit (hier : 2026-11-29.3)
 /**
  * Les groupes D2 (décision de M3, 28.11) : la fonction edge appelle tagesbericht_netz_ereignisse_<groupe>() pour
  * chacun ; une fonction absente (groupe pas encore posé) ou éteinte est ignorée. Ordre = ordre de M3.
