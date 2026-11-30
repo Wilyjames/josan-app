@@ -552,3 +552,11 @@ export const STAND_MONAT_SCHALTER = "tagesbericht:stand_monat_erster_1201";
 export function tagesberichtStandMonatAn() {
   try { return schalterAn(STAND_MONAT_SCHALTER) === true; } catch { return false; }
 }
+
+/** STEUERUNG DES NETZES (M9, 01.12 ; concept §8) — clé CLIENT propre `zwilling:steuerung_1201`, effective seulement avec
+ *  « Vorschläge des Netzes » (tagesbericht:netz). Absente : « Vorschläge des Netzes » d'hier, octet pour octet, aucun appel
+ *  neuf. Le serveur juge de toute façon (netz:steuerung_1201, netz:zwilling_verlauf_1201 : 55000 ; Leitung : 42501). */
+export const NETZ_STEUERUNG_SCHALTER = "zwilling:steuerung_1201";
+export function netzSteuerungAn() {
+  try { return tagesberichtNetzAn() && schalterAn(NETZ_STEUERUNG_SCHALTER) === true; } catch { return false; }
+}

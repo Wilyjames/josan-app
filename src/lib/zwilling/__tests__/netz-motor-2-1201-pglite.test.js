@@ -24,6 +24,9 @@ const lies = (d, f) => fs.readFileSync(path.join(process.cwd(), "supabase", d, f
 const B = lies("migrations", "20261201001000_netz_motor_grund.sql") + lies("migrations", "20261201001100_netz_motor_lauf.sql");
 const N13 = lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql");
 const N14 = lies("migrations", "20261201001400_netz_motor_lauf_reserven.sql");
+// M9 (01.12) lot E : 003200 repose les deux setters (corps de 001300 + une ligne de garde) ; le corps vivant est le sien (hier : 001300)
+const T32 = fs.existsSync(path.join(process.cwd(), "supabase", "migrations", "20261201003200_netz_steuerung_tor.sql"))
+  ? lies("migrations", "20261201003200_netz_steuerung_tor.sql") : null;
 const I13 = lies("rollback", "20261201001300_netz_motor_schutz_stufen_inverse.sql");
 const I14 = lies("rollback", "20261201001400_netz_motor_lauf_reserven_inverse.sql");
 /** le corps (prosrc) d'une fonction tel qu'un fichier le pose */
@@ -34,6 +37,7 @@ const korpus = (text, name) => {
   return text.slice(a, text.indexOf("$$;", a));
 };
 const NAMEN_B = [...B.matchAll(/create or replace function public\.(netz_motor_\w+)\(/g)].map((m) => m[1]);
+const NEU_VIVANT = (name) => (T32 && korpus(T32, name)) ? T32 : NEU[name];   // M9 (01.12) lot E : le dernier fichier qui pose la fonction (hier : NEU seul)
 const NEU = {
   netz_motor_standard: N13, netz_motor_schutz: N13, netz_motor_stufe: N13, netz_motor_stufen_schutz: N13,
   netz_motor_stufe_setzen: N13, netz_motor_einstellungen_setzen: N13, netz_motor_vorgang_oeffnen: N13,
@@ -117,7 +121,7 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
       const jetzt = (await eins("select prosrc s from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1", [name])).s;
       const alt = korpus(B, name);
       if (!NEU[name]) { expect(jetzt, name).toBe(alt); continue; }
-      expect(jetzt, name).toBe(korpus(NEU[name], name));
+      expect(jetzt, name).toBe(korpus(NEU_VIVANT(name), name));   // M9 (01.12) lot E (hier : korpus(NEU[name], name))
       const a = alt.split("\n"); const j = jetzt.split("\n");
       const weg = a.filter((l) => !j.includes(l)); const dazu = j.filter((l) => !a.includes(l));
       liste[name] = [weg.length, dazu.length];
@@ -128,7 +132,7 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
     // les lignes changées, fonction par fonction : [retirées de B, ajoutées]
     expect(liste).toEqual({
       netz_motor_standard: [1, 1], netz_motor_schutz: [1, 3], netz_motor_stufe: [2, 4], netz_motor_stufen_schutz: [2, 2],
-      netz_motor_stufe_setzen: [2, 2], netz_motor_einstellungen_setzen: [1, 1], netz_motor_vorgang_oeffnen: [0, 1],
+      netz_motor_stufe_setzen: [2, 2 + (T32 ? 1 : 0)], netz_motor_einstellungen_setzen: [1, 1 + (T32 ? 1 : 0)], netz_motor_vorgang_oeffnen: [0, 1],   // M9 (01.12) lot E : + la ligne de garde de 003200 (hier : [2, 2] et [1, 1])
       netz_motor_ausfuehren: [1, 5], netz_motor_ticken: [13, 75], netz_motor_entscheiden: [0, 5],
     });
     // mêmes droits que B (rien de neuf pour anon/authenticated)
