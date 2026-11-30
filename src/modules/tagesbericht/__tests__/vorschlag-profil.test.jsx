@@ -113,7 +113,7 @@ describe("③ MeinTagesbericht : la porte sur le profil donné ; le serveur ne c
     const src = quelle("components/MeinTagesbericht.jsx");
     expect(src).toMatch(/const vorschlagProp = drole && !vorschlagFuerKonto\(drole, account\) \? \{ vorschlagErlaubt: false \} : \{\};/);
     expect((src.match(/\{\.\.\.lokalProp\} \{\.\.\.vorschlagProp\} \/>;/g) || []).length).toBe(2);
-    expect(src).toMatch(/const netzAn = ablaufAn && netzFuerProfil\(drole\); {3}\/\/ NETZ : /);
+    expect(src).not.toMatch(/<NetzVorschlaege/);   // HOTFIX (30.11) : « Vorschläge des Netzes » n'est plus monté dans Mein Tagesbericht (Abläufe/Leitung seulement)
     // le Büro : aucune prop de plus → l'objet vide ; la Leitung : la porte fermée
     karte(AN);
     const prop = (drole, account = null) => (drole && !vorschlagFuerKonto(drole, account) ? { vorschlagErlaubt: false } : {});

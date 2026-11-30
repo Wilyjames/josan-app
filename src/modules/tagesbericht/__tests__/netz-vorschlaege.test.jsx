@@ -185,7 +185,8 @@ describe("NETZ · remarques t26p", () => {
       expect(netzFuerProfil("chefin")).toBe(false);
     } finally { schalterLeserSetzen(null); }
     const src = await lire("MeinTagesbericht.jsx");
-    expect(src).toMatch(/const netzAn = ablaufAn && netzFuerProfil\(drole\);/);
+    expect(src).not.toMatch(/<NetzVorschlaege/);   // HOTFIX (30.11) : le Büro ne voit plus la liste dans Mein Tagesbericht ; elle reste dans Abläufe (Leitung)
+    expect(src).not.toMatch(/const netzAn = /);
   });
 
   it("③ le commentaire G2 est sur la ligne de ablaufAn", async () => {

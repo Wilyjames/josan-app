@@ -96,7 +96,8 @@ describe("① clé AUS = l'écran d'hier ; clé AN : l'onglet et le bloc", () =>
     // la case du Hinweis partagée (F1) : clé AUS = la case d'hier, mêmes useId (banc schnell-ansicht, empreintes)
     // NETZ (M9 29.11) : « Vorschläge des Netzes » s'ajoute en DERNIER enfant du fragment, sous sa clé (AUS : null) —
     //  les enfants d'avant gardent leur place, donc leurs useId
-    expect(quelle).toMatch(/\{ablaufAn \? <>\{hinweisFach\}<MeineAblaufSchritte heute=\{heute\} \/>\{netzAn \? <NetzVorschlaege \/> : null\}<\/> : hinweisFach\}/);
+    expect(quelle).toMatch(/\{ablaufAn \? <>\{hinweisFach\}<MeineAblaufSchritte heute=\{heute\} \/><\/> : hinweisFach\}/);   // HOTFIX (30.11) : « Vorschläge des Netzes » retiré de Mein Tagesbericht (dernier enfant : les useId d'avant ne bougent pas)
+    expect(quelle).not.toMatch(/<NetzVorschlaege/);
   });
 });
 

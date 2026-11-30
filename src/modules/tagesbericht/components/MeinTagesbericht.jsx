@@ -60,13 +60,13 @@ import JahrAnsicht from "./JahrAnsicht.jsx";
 import MonatKalender from "./MonatKalender.jsx";
 import KwLeiste from "./KwLeiste.jsx";
 import { DatenschutzTor } from "./DatenschutzHinweis.jsx";
-import { tagesberichtAblaufAn, netzFuerProfil, vorschlagFuerKonto, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
+import { tagesberichtAblaufAn, vorschlagFuerKonto, tagesberichtAuftragAn, tagesberichtDatenschutzAn, tagesberichtSchnellAn, tagesberichtUebergabeAn, tagesberichtVertretungAn, tagesberichtVorratAn } from "../schalter.js";
 import { tagesberichtRueckgabeAn } from "../schalter.js";
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
 import WochenVorrat from "./WochenVorrat.jsx";
 import AuftraegeBlock from "./AuftraegeBlock.jsx";
 import MeineAblaufSchritte from "./MeineAblaufSchritte.jsx";
-import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : le Büro lit les propositions, sans geste
+// HOTFIX (30.11, M3) : « Vorschläge des Netzes » n'est plus monté dans Mein Tagesbericht (le Büro ne décide pas, il ne voyait que des ids techniques) ; la liste reste dans Abläufe (Leitung, AblaufVerwaltung)
 import UebergabeNotiz from "./UebergabeNotiz.jsx";
 import { entwuerfeListe } from "../entwurfAblage.js";
 import { tagMonat } from "../schnell.js";
@@ -261,7 +261,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   const vorratAn = !nurLesen && tagesberichtVorratAn();   // C1 : sans la clé (ou en lecture), l'écran d'hier
   const [geplantZusatz, setGeplantZusatz] = useState(null);   // C1 : le geste « In Geplant übernehmen » en attente
   const ablaufAn = !nurLesen && tagesberichtAblaufAn();   // G2 : sans la clé (ou en lecture), l'écran d'hier
-  const netzAn = ablaufAn && netzFuerProfil(drole);   // NETZ : clé AUS, ou compte sans profil du bureau → rien de monté (l'écran d'hier)
+  // HOTFIX (30.11, M3) : plus de netzAn ici — voir l'import retiré plus haut (l.69)
   // M3 h403 : le Vorschlag (HerkunftQuelle, le panneau) au Büro seul — un profil DONNÉ qui n'y a pas droit (la Leitung,
   //  ce qui n'est pas un profil du bureau ; le serveur les refuse : 42501) ne monte rien ; le Büro : aucune prop de plus
   //  (l'éditeur d'hier, à l'octet). Sans profil donné (l'app le donne toujours ; les bancs d'empreintes non) : l'éditeur d'hier.
@@ -442,7 +442,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
             {/* DESIGN3 (M3, audit n° 13) : en tête, seulement les brouillons (F1) et les Ablauf-Schritte ; « Wer liest meinen
                 Bericht? » descend EN BAS de la colonne (case [data-zwei=fuss], hors contrat §4 : un attribut, pas une classe) */}
-            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} />{netzAn ? <NetzVorschlaege /> : null}</> : entwuerfeBand}
+            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} /></> : entwuerfeBand}
             {kontext.vertretung}
             {/* DESIGN3 (audit n° 2) : l'Übergabe/Rückgabe vit dans la vue Tag seulement. Hors Tag elle reste MONTÉE mais
                 cachée (hidden) : une note en cours de saisie survit au passage par KW, Monat ou Jahr (R1 du k97p). */}
@@ -506,7 +506,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
           aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
       {/* G2 : « Meine Ablauf-Schritte » partage la MÊME case (clé AUS : la case d'hier, mêmes useId, mêmes octets) */}
-      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} />{netzAn ? <NetzVorschlaege /> : null}</> : hinweisFach}
+      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}
