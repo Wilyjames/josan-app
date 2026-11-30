@@ -762,3 +762,38 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - **La cloche en écart** : une seule cloche active `material_rueckgabe_faellig`, vers `ma:`, créée le 29.11, jour d'échéance 27.11 dans son id.
 - **Origine probable** : soit la sentinelle du navigateur ne l'a pas encore retirée (le shell Dispo n'a pas tourné depuis), soit la règle serveur s'écarte de celle du navigateur. On ne peut pas trancher sans lire state:material.
 - **Décision** : la fiche demande de ne pas allumer en cas d'écart ; je n'allume pas. `uebernommen` reste {ks-beleg-mahnung, uk-bedarf}. Le navigateur garde la famille, comme aujourd'hui. À reprendre : refaire la mesure après un passage du shell Dispo ; si l'écart persiste, faire un banc de parité sur cette forme (échéance passée, porteur MA).
+
+## train55 — m3/train55 @17c523e171 (M3, 30.11)
+
+**Contenu**, tout relu GO :
+- m9/krankoffen-couche (6ba1dc36b2), avec la couche App.jsx KRANKOFFEN [404, 10845] (patch md5 c87dd473) ;
+- m9/au-fehlt-cron (3196994f18) ;
+- m9/gespraech-termin-ma (8836f0b523), plus le remède : import statique, sinon 141 assets ;
+- v3-F3 + correctif de l'inverse (5901b305cf) ;
+- m9/verbindungen-leitung (6f6187cff4), qui contient netz-paie-7-bancs (2217e1d31a).
+
+Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 lignes.
+
+**Bancs et build** : 62 fichiers, 617/617 en UTC comme en Europe/Berlin ; build à 140 assets, index-sQFhgtUn.js.
+
+**Migrations** 170100, 170300 et 230300 :
+- staging à 11:13Z ;
+- prod de 11:48:55Z à 11:49:08Z.
+
+230300 est posée juste avant le front, parce que dg-m8 exige les migrations avant le front. La relecture a jugé cet ordre correct : il ne cause qu'un message « Tausch nicht verfügbar » aux onglets anciens.
+
+**Edge netz-vorschlaege 2026-11-30.2** :
+- staging déployée à 11:14:18Z (`--yes`, consentement CLI, redéploiement autorisé par la propriétaire) ;
+- l'edge n'est appelée qu'à l'heure pile ou sur événement ; témoin attendu au passage de 12:00Z ;
+- prod pas encore déployée.
+
+**Front** :
+- staging à 11:15:26Z ;
+- prod de 11:51:10Z à 11:52:00Z ;
+- carte INCHANGÉE.
+
+**cmp** :
+- staging 988ef557 : IDENTIQUE avant et après ;
+- prod c0b1b1377d → 17c523e171 et 9686091ea6 → 17c523e171 : IDENTIQUE avant et après.
+
+**Contrôle à +5 min** : 0 cloche, 1 ligne de log (info).
