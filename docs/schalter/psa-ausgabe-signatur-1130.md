@@ -59,7 +59,7 @@ Lokal, dann Staging, dann Produktion. Staging : eine Ausgabe an ein Test-Konto e
 
 ## Zurück
 Sofort : `update public.app_config set value = value - 'psa:ausgabe_signatur_1130' where key = 'read_from';` — Türen zu, Tick inert, Bildschirme leer ; die Zeilen bleiben.
-Vollständig (JAMAIS JOUÉ D'OFFICE) : `supabase/rollback/20261130170210_psa_ausgabe_cron_inverse.sql`, dann `supabase/rollback/20261130170200_psa_ausgabe_signatur_inverse.sql` — nimmt NUR die neuen Objekte heraus (Tabelle mit Policy und Trigger, drei Funktionen, Job). ⚠ Das DROP TABLE nimmt die erfassten Ausgaben mit : vorher exportieren (Befehl im Kopf der Datei). Gesetzte Glocken bleiben.
+Vollständig (JAMAIS JOUÉ D'OFFICE) : `supabase/rollback/20261130170210_psa_ausgabe_cron_inverse.sql`, dann `supabase/rollback/20261130170200_psa_ausgabe_signatur_inverse.sql` — nimmt NUR die neuen Objekte heraus (Tabelle mit Policy und Trigger, drei Funktionen, Job). ⚠ Die Umkehrung VERWEIGERT (55000), solange `psa_ausgaben` eine Zeile trägt : keine Ausgabe, keine Unterschrift wird von Amts wegen verworfen. Erst entscheidet die Koordination über die Zeilen (Export : Befehl im Kopf der Datei), dann läuft die Umkehrung auf einer leeren Tabelle (M9 30.11, 9a96b08124). Gesetzte Glocken bleiben.
 
 ## Nicht enthalten (Vorschlag)
 - Ausgabe zurücknehmen / stornieren (Fehlerfassung) : heute keine Tür ; eine falsche Ausgabe erinnert einmal.

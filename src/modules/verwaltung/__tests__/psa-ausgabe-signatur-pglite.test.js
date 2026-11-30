@@ -24,7 +24,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG as MIG_DIR, migrationsListe, spielen, supabaseTischrechte } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 import { ausgabeFehler, ausgabeInstant, ausgabeZeile, meineOffenenAusgaben, ausgabeFehlerText, PSA_AUSGABE_SCHALTER } from "../psaAusgabe.js";
 import PsaAusgabeUnterschreiben from "../../ma/PsaAusgabeUnterschreiben.jsx";
-import PsaAusgabeErfassen from "../components/PsaAusgabeErfassen.jsx";
+import PsaAusgabeErfassen from "../components/PsaAusgabeErfassen.jsx"; import { psaAusgabeSchreibrecht } from "../psaAusgabe.js";   // M9 (30.11) : + psaAusgabeSchreibrecht (hier : le composant seul)
 
 const MIG = "20261130170200_psa_ausgabe_signatur.sql";
 const MIG_CRON = "20261130170210_psa_ausgabe_cron.sql";
@@ -355,8 +355,18 @@ describe("C41 · le client", () => {
     expect(html).toContain('data-anker="ma-profil.psa-ausgabe.unterschreiben"');
     expect(html.match(/ma-profil\.psa-ausgabe\.zeile/g)).toHaveLength(1);
     expect(renderToStaticMarkup(createElement(PsaAusgabeUnterschreiben, { person: { maId: "m-1" }, an: true, start: [Z({ unterschrieben_am: "2026-11-21T08:00:00Z" })] }))).toBe("");
-    const buero = renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: [{ id: "m-1", name: "Testa Muster" }], an: true,
-      start: [Z(), Z({ id: "a3", unterschrieben_am: "2026-11-21T08:00:00Z" })] }));
+    const buero = renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: [{ id: "m-1", name: "Testa Muster" }], an: true, darfSchreiben: true,
+      start: [Z(), Z({ id: "a3", unterschrieben_am: "2026-11-21T08:00:00Z" })] }));   // M9 (30.11) : darfSchreiben (hier : sans)
+    expect(buero).toContain('data-anker="verwaltung-psa-ausgabe-anlegen"');
+    // M9 (30.11) : un lecteur (psa.select sans psa.write) voit la liste, pas le bouton « Ausgabe »
+    const leser = renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: [{ id: "m-1", name: "Testa Muster" }], an: true, darfSchreiben: false,
+      start: [Z()] }));
+    expect(leser).toContain("PSA-AUSGABE AN MITARBEITER");
+    expect(leser).toContain("Testa Muster");
+    expect(leser).not.toContain("verwaltung-psa-ausgabe-anlegen");
+    expect(psaAusgabeSchreibrecht("verwaltung")).toBe(true);
+    expect(psaAusgabeSchreibrecht("geschaeftsfuehrung")).toBe(true);
+    for (const r of ["qm", "statistiker", "teamleiter", "materialwirtschaft", "mitarbeiter"]) expect(psaAusgabeSchreibrecht(r)).toBe(false);
     expect(buero).toContain("PSA-AUSGABE AN MITARBEITER");
     expect(buero).toContain("Testa Muster");
     expect(buero.match(/data-offen="ja"/g)).toHaveLength(1);

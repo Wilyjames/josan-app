@@ -118,3 +118,11 @@ export async function ausgabeUnterschreiben(id, sid = null) {
   if (error) throw new Error(error.message || "abgelehnt");
   return data;
 }
+
+
+// M9 (30.11) : le même droit que le serveur (psa_ausgabe_anlegen → authorize('psa.write')) ; standard du code sinon
+//  les rôles de la migration 20260912210000 (verwaltung, administrator, geschaeftsfuehrung).
+import { hatRecht } from "../../lib/rechte.js";   // M9 (30.11) : pour psaAusgabeSchreibrecht (en bas)
+export function psaAusgabeSchreibrecht(drole) {
+  return hatRecht("psa.write", drole === undefined ? undefined : drole, ["verwaltung", "administrator", "geschaeftsfuehrung"]);
+}
