@@ -837,3 +837,14 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - kv_spiegel_fehler à +0 : 0.
 
 **Réserve** (préexistante, non élargie) : par la condition 3, un MA peut citer en LN un fichier qu'il lit déjà par un autre chemin, et en obtenir la réécriture. Durcissement possible plus tard : exiger que l'ancienne valeur cite déjà ce fileId.
+
+## HOTFIX hf-netz-buero — m3/hf-netz-buero @daad23a518 (demande de la propriétaire, capture d'écran de « Mein Tagesbericht »)
+- « Vorschläge des Netzes » n'est plus monté dans Mein Tagesbericht : le Büro n'y décide rien et n'y voyait que des ids techniques. La liste reste dans Abläufe (Leitung). Aucun changement côté serveur. MeinTagesbericht.jsx garde le même nombre de lignes.
+- Bancs : 40 fichiers qui touchent MeinTagesbericht, 1267 verts en UTC comme en Europe/Berlin. audit-schirm-rendu, déjà rouge depuis train54/55, est réparé : PsaAusgabeErfassen et GespraechTerminMaZeile sont vides par dessein hors ligne.
+- Build : 140 assets, index-DjUQdKiV.js.
+- Déploiement :
+  - 1er essai à 12:25Z : refusé par l'API Cloudflare (code 971, limite de débit), rien de publié, ni en staging ni en prod.
+  - Reprise : staging à 12:34:56Z, prod de 12:40:31Z à 12:41:13Z, carte INCHANGÉE.
+  - cmp IDENTIQUE avant et après, en staging comme en prod.
+  - À +5 min : 0 cloche, 0 erreur.
+- client_fehler_zaehler du jour, après les gardes de fichiers de 12:33Z : aucun refus (ln, quali, antr, 42501).
