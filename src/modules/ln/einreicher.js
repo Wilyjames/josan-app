@@ -24,11 +24,16 @@ export const LN_TERRAIN_QUELLEN = Object.freeze(["sakra", "mitarbeiter"]);
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
-/** Le nom de l'émetteur du Nachweis d'une entrée de la liste LN-Management. */
-export function lnEinreicherName(e) {
+/** Le nom de l'émetteur du Nachweis d'une entrée de la liste LN-Management.
+ *  v3 (relecture M3) : `kennt(name)` — vrai quand le nom est résolu dans les
+ *  Stammdaten (hooks.js : `sakraId`). L'auteur nommé par `wer` qui n'y est
+ *  plus (sorti, renommé) ne prend pas la cloche : on retombe sur l'ordre
+ *  d'hier (`e.sakra`…), au lieu de n'envoyer aucune cloche. Sans `kennt`,
+ *  la règle de la vague 1, mot pour mot. */
+export function lnEinreicherName(e, kennt = null) {
   const rec = (e && e.rec) || null;
   const wer = txt(rec && rec.wer);
-  if (wer && LN_TERRAIN_QUELLEN.includes(txt(rec.quelle))) return wer;
+  if (wer && LN_TERRAIN_QUELLEN.includes(txt(rec.quelle)) && (typeof kennt !== "function" || kennt(wer))) return wer;
   const team = (e && Array.isArray(e.team)) ? e.team : [];
   return (e && e.sakra) || (rec && rec.wer) || team[0];
 }

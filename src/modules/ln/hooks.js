@@ -261,9 +261,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // 477-7.2 (M1.ba-09, 11.11) : l'avis d'ACCEPTATION seulement. Le refus sonne par managementRepository.js
     // (clé stable `ln-abgelehnt:<key>`) ; la branche de refus d'ici n'était jamais appelée — retirée.
     const notifySakra = async (e) => {
-      const id = sakraId(lnEinreicherName(e));
+      const id = sakraId(lnEinreicherName(e, sakraId));
       if (!id) return;
-      const L = sakraSprache(lnEinreicherName(e));
+      const L = sakraSprache(lnEinreicherName(e, sakraId));
       await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
         titel: ttFor(L, "Leistungsnachweis akzeptiert"),
         text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
@@ -362,7 +362,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  connaît pas `drole`) : la porte les exige, elle ne les devine pas.
     // ============================================================
     const akzeptanzZurueck = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = lnEinreicherName(e);
+      const ziel = lnEinreicherName(e, sakraId);
       const r = await lnManagementRepository.akzeptanzZuruecknehmen({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
@@ -383,7 +383,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  le Sakra est informé, pas sommé.
     // ============================================================
     const entkoppeln = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = lnEinreicherName(e);
+      const ziel = lnEinreicherName(e, sakraId);
       const r = await lnManagementRepository.entkoppeln({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
@@ -400,7 +400,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Émission centralisée dans le repository (refus + escalade) : un seul
       // endroit émet, sinon un même refus produit deux cloches. La langue et
       // le destinataire sont fournis ici, où on connaît l'équipe.
-      const ziel = lnEinreicherName(e);
+      const ziel = lnEinreicherName(e, sakraId);
       let r;
       try {
         r = await lnManagementRepository.ablehnen({ key: e.gedecktVon || e.key, rec: e.rec, grundId, note,

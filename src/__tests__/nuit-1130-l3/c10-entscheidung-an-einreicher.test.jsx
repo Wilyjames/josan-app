@@ -117,3 +117,43 @@ describe("C10 · le refus revient à celui qui a envoyé", () => {
     expect(an("ln_abgelehnt")).toEqual(["ma:" + w.sakra.id]);
   });
 });
+
+// v3 (relecture M3) : l'auteur nommé par `wer` qui n'est plus dans les
+// Stammdaten ne fait plus perdre la cloche — on retombe sur l'ordre d'hier.
+// Et la reprise (akzeptanzZurueck) et le découplage (entkoppeln) suivent la
+// même règle que le refus.
+const akzeptiert = (wer, quelle) => ({ ...recVon(wer, quelle), st: "geprueft", geprueftVon: "LN Test", geprueftAm: "2026-11-30T09:00:00.000Z" });
+describe("C10 v3 · émetteur sorti des Stammdaten, reprise et découplage", () => {
+  it("émetteur inconnu des Stammdaten : refus → ma:<Sakra> (ordre d'hier), pas de cloche perdue", async () => {
+    const w = welt();
+    const e = mitRec(w, recVon("Nicht Mehr Da", "mitarbeiter"));
+    await hookFuer(w).ablehnen(e, "unleserlich", "");
+    expect(an("ln_abgelehnt")).toEqual(["ma:" + w.sakra.id]);
+  });
+  it("émetteur inconnu : acceptation → ma:<Sakra>", async () => {
+    const w = welt();
+    const e = mitRec(w, recVon("Nicht Mehr Da", "sakra"));
+    await hookFuer(w).akzeptieren(e);
+    expect(an("ln_akzeptiert")).toEqual(["ma:" + w.sakra.id]);
+  });
+  it("reprise de l'acceptation : ln_akzeptanz_zurueck → ma:<émetteur> ; émetteur inconnu → ma:<Sakra>", async () => {
+    const w = welt();
+    let e = mitRec(w, akzeptiert(w.andere.name, "mitarbeiter"));
+    await hookFuer(w).akzeptanzZurueck(e, "falsch akzeptiert", "lnb");
+    expect(an("ln_akzeptanz_zurueck")).toEqual(["ma:" + w.andere.id]);
+    glocken = [];
+    e = mitRec(w, akzeptiert("Nicht Mehr Da", "mitarbeiter"));
+    await hookFuer(w).akzeptanzZurueck(e, "falsch akzeptiert", "lnb");
+    expect(an("ln_akzeptanz_zurueck")).toEqual(["ma:" + w.sakra.id]);
+  });
+  it("découplage : ln_entkoppelt → ma:<émetteur> ; émetteur inconnu → ma:<Sakra>", async () => {
+    const w = welt();
+    let e = mitRec(w, akzeptiert(w.andere.name, "sakra"));
+    await hookFuer(w).entkoppeln(e, "Baustelle entfallen", "lnb");
+    expect(an("ln_entkoppelt")).toEqual(["ma:" + w.andere.id]);
+    glocken = [];
+    e = mitRec(w, akzeptiert("Nicht Mehr Da", "sakra"));
+    await hookFuer(w).entkoppeln(e, "Baustelle entfallen", "lnb");
+    expect(an("ln_entkoppelt")).toEqual(["ma:" + w.sakra.id]);
+  });
+});
