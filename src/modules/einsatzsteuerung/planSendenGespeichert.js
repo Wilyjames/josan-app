@@ -29,7 +29,12 @@ export function sendenNurGespeichertAn() { try { return schalterAn(SENDEN_NUR_GE
 // AUDIT A1 (30.11.2026) : la case et la personne ne suffisaient pas — une heure, une Baustelle ou une fonction
 // changées à l'écran et pas encore au serveur passaient : la Mitteilung partait avec le texte de l'écran, le
 // compte du Mitarbeiter portait la version du serveur. Le contenu de la Schicht entre dans la clé.
-const schluessel = (e) => `${e.id}|${namensSchluessel(e.name)}|${clean(e.uhrzeit)}|${clean(e.baustelle)}|${clean(e.funktion)}`;
+// La forme ne compte pas, seul le contenu : l'heure sans AUCUN espace et avec un seul tiret (« 07:00-15:00 » =
+// « 07:00 - 15:00 » = « 07:00 – 15:00 »), la Baustelle et la fonction sans espaces en trop ni casse — sinon une
+// différence d'écriture entre l'écran et le serveur bloquerait « Plan senden » à tort.
+const uhrNorm = (u) => clean(u).replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, "").toLowerCase();
+const textNorm = (t) => clean(t).toLocaleLowerCase("de-DE");
+const schluessel = (e) => `${e.id}|${namensSchluessel(e.name)}|${uhrNorm(e.uhrzeit)}|${textNorm(e.baustelle)}|${textNorm(e.funktion)}`;
 
 /** Les Schichten (case + personne + heure, Baustelle, fonction) que `ecran` porte et que `server` n'a pas : `[{ name, tag }]`. */
 export function nichtGespeicherteSchichten(ecran, server) {
@@ -60,6 +65,6 @@ export async function planNichtGespeichert(week, { basis = planBasis, warten = p
     if (!offen.length) { try { const frisch = await lesen(week.tag); if (frisch) offen = nichtGespeicherteSchichten(week, frisch); } catch { /* la base a décidé */ } }
     if (!offen.length) return "";
     const liste = offen.slice(0, 6).map((o) => `${o.name} (${tt(DAYS_S[o.tag])})`).join(", ");
-    return `${tt("Der Plan ist noch nicht gespeichert — es wurde nichts gesendet.")} ${offen.length} ${tt(offen.length === 1 ? "Schicht fehlt auf dem Server" : "Schichten fehlen auf dem Server")}: ${liste}${offen.length > 6 ? " …" : ""}. ${tt("Bitte die Seite neu laden und die Planung prüfen.")}`;
+    return `${tt("Der Plan ist noch nicht gespeichert — es wurde nichts gesendet.")} ${offen.length} ${tt(offen.length === 1 ? "Schicht ist auf dem Server noch nicht gespeichert" : "Schichten sind auf dem Server noch nicht gespeichert")}: ${liste}${offen.length > 6 ? " …" : ""}. ${tt("Bitte die Seite neu laden und die Planung prüfen.")}`;
   } catch { return ""; }
 }

@@ -23,6 +23,15 @@ describe("AUDIT A1 · senden nur gespeichert : le contenu de la Schicht", () => 
     expect(nichtGespeicherteSchichten(woche({ funktion: "200 SIPO" }), woche())).toHaveLength(1);
   });
 
+  it("la forme seule ne bloque rien : espaces et tirets de l'heure, espaces et casse de la Baustelle et de la fonction", () => {
+    const server = woche({ uhrzeit: "07:00-15:00", baustelle: "Baustelle Süd", funktion: "100 SI" });
+    for (const uhrzeit of ["07:00-15:00", "07:00 - 15:00", "07:00 – 15:00", "07:00—15:00", " 07:00 -15:00 "])
+      expect(nichtGespeicherteSchichten(woche({ uhrzeit, baustelle: "Baustelle Süd" }), server), uhrzeit).toEqual([]);
+    expect(nichtGespeicherteSchichten(woche({ baustelle: "  baustelle   SÜD " }), server)).toEqual([]);
+    expect(nichtGespeicherteSchichten(woche({ baustelle: "Baustelle Süd", funktion: "100 si" }), server)).toEqual([]);
+    expect(nichtGespeicherteSchichten(woche({ uhrzeit: "07:00 - 16:00", baustelle: "Baustelle Süd" }), server)).toHaveLength(1);   // le contenu, lui, compte
+  });
+
   it("la semaine gardée par la base (packWeek → unpackWeek) est égale à l'écran : rien n'est retenu", () => {
     for (const w of [woche(), woche({ uhrzeit: "22:00-06:00 P45", baustelle: "Baustelle Süd", funktion: "200 SIPO" })])
       expect(nichtGespeicherteSchichten(w, unpackWeek(packWeek(w)))).toEqual([]);
@@ -46,6 +55,8 @@ describe("AUDIT A1 · senden nur gespeichert : le contenu de la Schicht", () => 
       warten: async () => {}, lesen: async () => woche() });
     expect(regards).toBe(8);
     expect(r).toMatch(/nicht gespeichert/);
+    expect(r).toContain("1 Schicht ist auf dem Server noch nicht gespeichert");
+    expect(r).not.toContain("fehlt auf dem Server");
     expect(r).toContain("Erik Erfunden");
   });
 });
