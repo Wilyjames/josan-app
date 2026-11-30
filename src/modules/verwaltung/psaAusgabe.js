@@ -74,7 +74,7 @@ export function ausgabeZeile(z = {}) {
 export function meineOffenenAusgaben(zeilen, maId) {
   const ich = maKennung(maId);
   if (!ich || !Array.isArray(zeilen)) return [];
-  return zeilen.filter((z) => z && !z.unterschrieben_am && maKennung(z.mitarbeiter_id) === ich)
+  return zeilen.filter((z) => z && !z.unterschrieben_am && !z.storniert_am && maKennung(z.mitarbeiter_id) === ich)   // M9 (30.11) : une remise stornée ne se signe plus (hier : toute remise non signée)
     .sort((a, b) => String(a.ausgegeben_am).localeCompare(String(b.ausgegeben_am)) || String(a.id).localeCompare(String(b.id)))
     .map(ausgabeZeile);
 }
@@ -83,7 +83,7 @@ export function meineOffenenAusgaben(zeilen, maId) {
 export function ausgabeFehlerText(e) {
   const m = String((e && e.message) || e || "");
   if (/ausgeschaltet/.test(m)) return "PSA-Ausgabe ist ausgeschaltet.";
-  if (/schon unterschrieben/.test(m)) return "Schon unterschrieben.";
+  if (/schon unterschrieben/.test(m)) return "Schon unterschrieben."; if (/storniert/.test(m)) return "Diese Ausgabe wurde vom Büro storniert — nichts zu unterschreiben.";   // M9 (30.11) : le verrou trg_10_storniert_sperre (hier : « Nicht gespeichert: … »)
   if (/nicht deine/.test(m)) return "Diese Ausgabe gehört nicht zu dir.";
   if (/keine Berechtigung/.test(m)) return "Keine Berechtigung für die PSA-Ausgabe.";
   return m ? "Nicht gespeichert: " + m.replace(/^PSA-Ausgabe:\s*/, "") : "Nicht gespeichert.";
@@ -125,4 +125,14 @@ export async function ausgabeUnterschreiben(id, sid = null) {
 import { hatRecht } from "../../lib/rechte.js";   // M9 (30.11) : pour psaAusgabeSchreibrecht (en bas)
 export function psaAusgabeSchreibrecht(drole) {
   return hatRecht("psa.write", drole === undefined ? undefined : drole, ["verwaltung", "administrator", "geschaeftsfuehrung"]);
+}
+
+// M9 (30.11, psa:ausgabe_storno_bestand_1201) : la ligne du bureau AVEC son storno. Une remise stornée n'est plus
+//  « offen » (elle ne compte plus « ohne Unterschrift ») et dit son motif. Sans storno : ausgabeZeile + artikelRef
+//  (l'article du magasin, pour rendre le stock) — rien de ce qui s'affiche ne change.
+export function ausgabeZeileMitStorno(z = {}) {
+  const basis = { ...ausgabeZeile(z), artikelRef: clean(z && z.artikel_ref) || null };
+  if (!z || !z.storniert_am) return basis;
+  return { ...basis, offen: false, storniert: true, stornoGrund: clean(z.storno_grund),
+    storniertText: tagText(instantTag(z.storniert_am)) };
 }

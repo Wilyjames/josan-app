@@ -2245,6 +2245,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "antraege:gespraech_termin_2_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/antraege-gespraech-termin-2-1201.md",
+   "migration": "20261130235100_gespraech_termin_2.sql",
+   "bemerkung": "30.11 (M9, C24-2) : garde neuve, AUS (null = clé absente) ; lue en premier par les portes gespraech_termin_verschieben, _absagen, _bestaetigen, _ma_anlegen_gewaehlt, _ma_konten et gespraech_termine_lesen_2 (refus 55000 sans « an ») ET par le client (gespraechTermin.js : Verschieben/Absagen du décideur, Bestätigen et carte Heute du MA, choix du MA sans maId). Agit seulement avec antraege:gespraech_termin_ma_1130 = an."
+  },
+  {
+   "quelle": "read_from",
    "cle": "antraege:gespraech_termin_ma_1130",
    "prod": null,
    "staging": null,
@@ -2272,6 +2282,16 @@
    "fiche": "docs/schalter/psa-ausgabe-signatur-1130.md",
    "migration": "20261130170200_psa_ausgabe_signatur.sql",
    "bemerkung": "30.11 (M9, C41) : garde neuve, AUS (null = clé absente) ; seule la valeur an ouvre les portes psa_ausgabe_anlegen / psa_ausgabe_unterschreiben et le tick J+7 (job psa-ausgabe-erinnern, 20261130170210 : inerte sous AUS). Lue aussi par l'écran (Verwaltung PSA, Meine Unterschriften)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "psa:ausgabe_storno_bestand_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/psa-ausgabe-storno-bestand-1201.md",
+   "migration": "20261130235200_psa_ausgabe_storno.sql",
+   "bemerkung": "30.11 (M9, C41 suite) : garde neuve, AUS (null = clé absente) ; seule la valeur an ouvre la porte psa_ausgabe_stornieren (bureau, psa.write, motif Pflicht ; refusée si signée). Le tick J+7 ignore les remises stornées (inerte sous AUS : aucune). Lue aussi par l'écran : bouton Stornieren et sortie de stock à la remise (KV state:verwaltung, écrite par le client, une fois par remise)."
   },
   {
    "quelle": "read_from",

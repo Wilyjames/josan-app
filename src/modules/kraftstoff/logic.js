@@ -659,7 +659,7 @@ export function belegDifferenz(belegBetrag, betragGesendet) {
 //  La forme neuve : rien ne colle a gauche, les groupes de milliers sont
 //  reconnus comme tels, et leurs points tombent avant la lecture.
 // ============================================================
-const BETRAG_RE = /(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;
+const BETRAG_RE = /(?:^|[^\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;   // HF-IOS 30.11 : sans lookbehind (SyntaxError sur iOS < 16.4) — mêmes groupes 1 et 2 (banc hf-ios)
 const KEYWORD_RE = /(summe|gesamt|total|betrag|zu zahlen|brutto|zahlen|eur|€)/i;
 const ZAHLUNG_RE = /\b(bar|gegeben|r(?:ü|ue)ckgeld|wechselgeld|zur(?:ü|ue)ck)\b/i;   // BA-05 / K-07
 

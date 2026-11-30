@@ -8,12 +8,21 @@ import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
 export function readDataUrl(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});}
+// HF-IOS 30.11.2026 (iPhone, Tank- und Material-Fotos) : ① un format que Safari ne décode pas (HEIC sur un iOS ancien) rejetait
+// avec un Event — le toast disait « undefined » ; il dit maintenant quoi faire. ② Safari plafonne la mémoire TOTALE des canvas de
+// la page : getContext("2d") rend alors null (TypeError « null is not an object ») ou toDataURL rend « data:, » (une photo VIDE
+// partait au magasin). Le canvas est libéré après usage (largeur 0), et sans canvas utilisable la photo part telle quelle
+// (prepFile contrôle toujours la taille). Banc : src/__tests__/hf-ios/foto-canvas.test.js
+export const BILD_UNLESBAR="Foto konnte nicht gelesen werden — bitte als JPG/PNG (Kamera: „Maximale Kompatibilität“) oder als PDF senden";
 export async function compressImage(file,max=1600,q=0.82){const url=await readDataUrl(file);
-  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(BILD_UNLESBAR));i.src=url;});
   const sc=Math.min(1,max/Math.max(img.width,img.height));
   const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
-  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  return c.toDataURL("image/jpeg",q);}
+  try{const ctx=c.getContext("2d");if(!ctx)return url;
+    ctx.drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL("image/jpeg",q);
+    return typeof d==="string"&&d.startsWith("data:image/")&&d.length>"data:image/jpeg;base64,".length?d:url;}
+  finally{try{c.width=0;c.height=0;}catch{/* rien à libérer */}}}
 export { DATEI_DATA_URL_MAX }; export const DATEI_GROESSE_4MB_SCHALTER="datei:groesse_4mb"; /** HF20 (17.11.2026, propriétaire) : la borne de prepFile — ~4 Mo de fichier sous la clé "an", sinon celle d'hier. docs/schalter/datei-groesse-4mb.md */ export function dateiDataUrlMax(){try{return schalterAn(DATEI_GROESSE_4MB_SCHALTER)===true?DATEI_DATA_URL_MAX_4MB:DATEI_DATA_URL_MAX;}catch{return DATEI_DATA_URL_MAX;}} export function dateiZuGrossText(){return dateiDataUrlMax()===DATEI_DATA_URL_MAX_4MB?"Datei zu groß (max. ~4 MB)":"Datei zu groß (max. ~2,5 MB)";}   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
 // l-revue-b (11.11.2026) · P098-2 : `erlaubt` (facultatif) — la liste des types admis (« application/pdf », ou un préfixe « image/ »). Un type hors liste est refusé AVANT toute lecture ; sans `erlaubt`, rien ne change pour les autres appelants.
 export const DATEI_TYP_TEXT="Nur PDF oder Foto";

@@ -31,11 +31,11 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { useStand, useErinnern } from "../hooks.js";
 import { istFehler, TEAM_NICHT } from "../repository.js";
-import { STAND_ANSICHT, tagesberichtDesignAn } from "../schalter.js";
+import { STAND_ANSICHT, tagesberichtDesignAn, tagesberichtStandSiebenAn } from "../schalter.js";   // M9 (30.11) : + tagesberichtStandSiebenAn (hier : sans)
 // M8 design3b (planche « Tagesbericht · Stand ») : la vue autonome porte data-design sous tagesbericht:design SEULEMENT
 //  (AUS : l'attribut absent, les octets d'hier) — les règles .tb-modul[data-design] la touchent comme l'onglet du Team.
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
-import { STAND_ZEITRAEUME, erinnerungText, offenText, standListe, tagKurz, zeitraumFuer } from "../erinnerung.js";
+import { STAND_ZEITRAEUME, erinnerungText, offenText, standListe, tagKurz, zeitraumFuer, standZeitraumLabel } from "../erinnerung.js";   // M9 (30.11) : + standZeitraumLabel (hier : sans)
 
 export const STAND_LEITSATZ = "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?";
 export const GRUND_HEUTE = "Heute schon erinnert";
@@ -168,7 +168,7 @@ export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand 
         {STAND_ZEITRAEUME.map((z) => (
           <button key={z.key} type="button" aria-pressed={art === z.key} data-zeitraum={z.key}
             className={art === z.key ? "tb-knopf tb-knopf-prim" : "tb-knopf"} onClick={() => onArt(z.key)}>
-            {tt(z.label)}
+            {tt(standZeitraumLabel(z, tagesberichtStandSiebenAn()))}{/* M9 (30.11) : « Letzte 7 Tage » sous la clé (hier : tt(z.label)) */}
           </button>
         ))}
       </div>
@@ -200,7 +200,7 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
     return () => { lebt = false; };
   }, []);
 
-  const p = zeitraumFuer(art, heute) || { von: heute, bis: heute };
+  const p = zeitraumFuer(art, heute, tagesberichtStandSiebenAn()) || { von: heute, bis: heute };   // M9 (30.11) : 7 jours glissants sous la clé (hier : zeitraumFuer(art, heute))
   const { stand, laedt, fehler } = useStand(p.von, p.bis);
   const { erinnern, vermerken, laeuft } = useErinnern();
   const namen = useMemo(() => namenAusKonten(konten), [konten]);

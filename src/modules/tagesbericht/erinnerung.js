@@ -49,12 +49,12 @@ export const STAND_ZEITRAEUME = Object.freeze([
 ]);
 
 /** La période d'un filtre, bornée à aujourd'hui (le serveur s'arrête de toute façon à hier). */
-export function zeitraumFuer(art, heute) {
+export function zeitraumFuer(art, heute, sieben = false) {   // M9 (30.11) : `sieben` = « Letzte 7 Tage » glissant (hier : la semaine depuis lundi seule)
   const h = String(heute || "").slice(0, 10);
   if (!istIso(h)) return null;
   if (art === "monat") return { von: `${h.slice(0, 8)}01`, bis: h };
   if (art === "dreissig") return { von: berlinTagPlus(h, -30), bis: h };
-  return { von: berlinTagPlus(h, -wochentag(h)), bis: h };
+  return { von: berlinTagPlus(h, sieben ? -7 : -wochentag(h)), bis: h };   // M9 (30.11) : sous la clé, 7 jours glissants (hier : depuis lundi — un lundi, rien n'était dû)
 }
 
 /** "1 Tag offen", "3 Tage offen". */
@@ -87,3 +87,6 @@ export function standListe(stand, namen = {}) {
     aktuell: zeilen.filter((z) => z.offen.length === 0).sort(nachName),
   };
 }
+
+// M9 (30.11) : le libellé d'un filtre — « woche » devient « Letzte 7 Tage » sous tagesbericht:stand_letzte_7_tage_1201.
+export const standZeitraumLabel = (z, sieben = false) => (sieben && z && z.key === "woche" ? "Letzte 7 Tage" : (z && z.label) || "");

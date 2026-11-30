@@ -458,7 +458,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
   const verlustVon = new Map((lt.belegverluste || []).map((v) => [v.transaktionId, v]));
 
   return (<>
-    {belegStellvertretendAn() && istAdmin(drole) && <StellvertretendKontrolle namen={Object.fromEntries((mitarbeiter || []).map((m) => [m.id, m.name]))} />}
+    {belegStellvertretendAn() && istAdmin(drole) && <StellvertretendKontrolle namen={Object.fromEntries((mitarbeiter || []).map((m) => [m.id, m.name]))} karten={lt.anfragen || []} />}
     {PHASEN_UI.map(([phase, ic, titel]) => {
       const liste = phasen[phase] || [];
       if (phase === "eingereicht")
