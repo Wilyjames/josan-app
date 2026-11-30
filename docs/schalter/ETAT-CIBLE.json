@@ -2422,6 +2422,16 @@
    "fiche": "docs/schalter/netz-testmodus-1201.md",
    "migration": "20261201001000_netz_motor_grund.sql",
    "bemerkung": "01.12 (M9) : AN = mode test FORCÉ du moteur (tout calculé et journalisé « simuliert », rien exécuté : aucune cloche, aucun démarrage, aucune fermeture) quel que soit le réglage testmodus. AUS (clé absente) = le réglage décide (vrai par défaut)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:leitstand_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-leitstand-1201.md",
+   "migration": "20261201002000_netz_leitstand.sql",
+   "bemerkung": "01.12 (M9, lot C, concept Josan-Netz §9 + Q-V) : garde neuve, AUS (clé absente) = public.netz_leitstand refuse 55000 avant toute lecture. AN = le poste de pilotage (réseau vivant, blocages à 5 niveaux, 4 motifs, mesures), filtré côté serveur : GF (sonder.vollzugriff) tout, Einsatzleitung la partie planning, chaque Abteilung ses fonctions, sinon 42501. Lecture seule, ids et nombres. Clé client jumelle zwilling:leitstand_1201 (hors de ce fichier)."
   }
  ]
 }
