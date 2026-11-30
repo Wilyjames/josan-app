@@ -544,3 +544,11 @@ export const STAND_SIEBEN_SCHALTER = "tagesbericht:stand_letzte_7_tage_1201";
 export function tagesberichtStandSiebenAn() {
   try { return schalterAn(STAND_SIEBEN_SCHALTER) === true; } catch { return false; }
 }
+
+// M9 (01.12) : le 1er du mois, « Dieser Monat » ne comptait AUCUN jour dû (le serveur s'arrête à hier = le mois
+//  précédent) : tout le monde paraissait « Auf dem Laufenden ». Sous cette clé (AUS = comme hier), le filtre prend le
+//  mois d'hier (le 1er : « Letzter Monat », le mois précédent entier). docs/schalter/tagesbericht-stand-monat-erster-1201.md
+export const STAND_MONAT_SCHALTER = "tagesbericht:stand_monat_erster_1201";
+export function tagesberichtStandMonatAn() {
+  try { return schalterAn(STAND_MONAT_SCHALTER) === true; } catch { return false; }
+}

@@ -31,11 +31,11 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { useStand, useErinnern } from "../hooks.js";
 import { istFehler, TEAM_NICHT } from "../repository.js";
-import { STAND_ANSICHT, tagesberichtDesignAn, tagesberichtStandSiebenAn } from "../schalter.js";   // M9 (30.11) : + tagesberichtStandSiebenAn (hier : sans)
+import { STAND_ANSICHT, tagesberichtDesignAn, tagesberichtStandSiebenAn, tagesberichtStandMonatAn } from "../schalter.js";   // M9 (30.11) : + tagesberichtStandSiebenAn (hier : sans) ; M9 (01.12) : + tagesberichtStandMonatAn
 // M8 design3b (planche « Tagesbericht · Stand ») : la vue autonome porte data-design sous tagesbericht:design SEULEMENT
 //  (AUS : l'attribut absent, les octets d'hier) — les règles .tb-modul[data-design] la touchent comme l'onglet du Team.
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
-import { STAND_ZEITRAEUME, erinnerungText, offenText, standListe, tagKurz, zeitraumFuer, standZeitraumLabel } from "../erinnerung.js";   // M9 (30.11) : + standZeitraumLabel (hier : sans)
+import { STAND_ZEITRAEUME, erinnerungText, offenText, standListe, tagKurz, zeitraumFuer, standZeitraumLabel, standVormonat } from "../erinnerung.js";   // M9 (30.11) : + standZeitraumLabel (hier : sans) ; M9 (01.12) : + standVormonat
 
 export const STAND_LEITSATZ = "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?";
 export const GRUND_HEUTE = "Heute schon erinnert";
@@ -153,7 +153,7 @@ function Gruppe({ id, titel, zeilen, ...rest }) {
 
 /** L'écran, sans données ni effet (bancs) : tout arrive par les props. */
 export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand = null, laedt = false, fehler = null, namen = {},
-  ich = null, vorschau = null, onVorschau = () => {}, onSenden = () => {}, onAbbrechen = () => {}, onNachtragen = () => {}, laeuft = false, meldung = null, bandAn = false }) {
+  ich = null, vorschau = null, onVorschau = () => {}, onSenden = () => {}, onAbbrechen = () => {}, onNachtragen = () => {}, laeuft = false, meldung = null, bandAn = false, vormonat = false }) {   // M9 (01.12) : + vormonat (hier : sans)
   const { verzug, aktuell } = standListe(stand, namen);   // pur et bon marché : aucun hook ici (l'écran se rend aussi hors React aux bancs)
   const leer = !laedt && !fehler && stand && !verzug.length && !aktuell.length;
   const zeilenProps = { ich, vorschau, onVorschau, onSenden, onAbbrechen, onNachtragen, laeuft, meldung };
@@ -168,7 +168,7 @@ export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand 
         {STAND_ZEITRAEUME.map((z) => (
           <button key={z.key} type="button" aria-pressed={art === z.key} data-zeitraum={z.key}
             className={art === z.key ? "tb-knopf tb-knopf-prim" : "tb-knopf"} onClick={() => onArt(z.key)}>
-            {tt(standZeitraumLabel(z, tagesberichtStandSiebenAn()))}{/* M9 (30.11) : « Letzte 7 Tage » sous la clé (hier : tt(z.label)) */}
+            {tt(standZeitraumLabel(z, tagesberichtStandSiebenAn(), vormonat))}{/* M9 (30.11) : « Letzte 7 Tage » sous la clé (hier : tt(z.label)) ; M9 (01.12) : « Letzter Monat » le 1er sous la clé */}
           </button>
         ))}
       </div>
@@ -200,7 +200,7 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
     return () => { lebt = false; };
   }, []);
 
-  const p = zeitraumFuer(art, heute, tagesberichtStandSiebenAn()) || { von: heute, bis: heute };   // M9 (30.11) : 7 jours glissants sous la clé (hier : zeitraumFuer(art, heute))
+  const p = zeitraumFuer(art, heute, tagesberichtStandSiebenAn(), tagesberichtStandMonatAn()) || { von: heute, bis: heute };   // M9 (30.11) : 7 jours glissants sous la clé (hier : zeitraumFuer(art, heute)) ; M9 (01.12) : mois d'hier sous la clé
   const { stand, laedt, fehler } = useStand(p.von, p.bis);
   const { erinnern, vermerken, laeuft } = useErinnern();
   const namen = useMemo(() => namenAusKonten(konten), [konten]);
@@ -226,6 +226,6 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
     <ErfassungsStandAnsicht art={art} onArt={(x) => { setArt(x); setVorschau(null); setMeldung(null); }}
       stand={stand} laedt={laedt} fehler={fehler} namen={namen} ich={ich} vorschau={vorschau}
       onVorschau={(id) => { setMeldung(null); setVorschau(id); }} onSenden={senden} onAbbrechen={() => setVorschau(null)}
-      onNachtragen={nachtragen} laeuft={laeuft} meldung={meldung} bandAn={bandAn} />
+      onNachtragen={nachtragen} laeuft={laeuft} meldung={meldung} bandAn={bandAn} vormonat={standVormonat(heute, tagesberichtStandMonatAn())} /* M9 (01.12) : + vormonat (hier : sans) */ />
   );
 }

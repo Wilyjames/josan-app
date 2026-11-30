@@ -49,10 +49,10 @@ export const STAND_ZEITRAEUME = Object.freeze([
 ]);
 
 /** La période d'un filtre, bornée à aujourd'hui (le serveur s'arrête de toute façon à hier). */
-export function zeitraumFuer(art, heute, sieben = false) {   // M9 (30.11) : `sieben` = « Letzte 7 Tage » glissant (hier : la semaine depuis lundi seule)
+export function zeitraumFuer(art, heute, sieben = false, monatGestern = false) {   // M9 (30.11) : `sieben` = « Letzte 7 Tage » glissant (hier : la semaine depuis lundi seule) ; M9 (01.12) : `monatGestern` = le mois d'HIER (hier : sans)
   const h = String(heute || "").slice(0, 10);
   if (!istIso(h)) return null;
-  if (art === "monat") return { von: `${h.slice(0, 8)}01`, bis: h };
+  if (art === "monat") return { von: `${(monatGestern ? berlinTagPlus(h, -1) : h).slice(0, 8)}01`, bis: h };   // M9 (01.12) : sous la clé, le mois d'hier — le 1er, le mois précédent entier (hier : le mois d'aujourd'hui, le 1er rien de dû)
   if (art === "dreissig") return { von: berlinTagPlus(h, -30), bis: h };
   return { von: berlinTagPlus(h, sieben ? -7 : -wochentag(h)), bis: h };   // M9 (30.11) : sous la clé, 7 jours glissants (hier : depuis lundi — un lundi, rien n'était dû)
 }
@@ -89,4 +89,9 @@ export function standListe(stand, namen = {}) {
 }
 
 // M9 (30.11) : le libellé d'un filtre — « woche » devient « Letzte 7 Tage » sous tagesbericht:stand_letzte_7_tage_1201.
-export const standZeitraumLabel = (z, sieben = false) => (sieben && z && z.key === "woche" ? "Letzte 7 Tage" : (z && z.label) || "");
+export const standZeitraumLabel = (z, sieben = false, vormonat = false) => (sieben && z && z.key === "woche" ? "Letzte 7 Tage" : vormonat && z && z.key === "monat" ? "Letzter Monat" : (z && z.label) || "");   // M9 (01.12) : + `vormonat` (hier : sans)
+
+// M9 (01.12) : le 1er du mois, « Dieser Monat » (le 1er → aujourd'hui, le serveur compte jusqu'à hier) ne comptait
+//  AUCUN jour dû. Sous tagesbericht:stand_monat_erster_1201, le filtre prend le mois d'HIER : le 1er, c'est le mois
+//  précédent entier, libellé « Letzter Monat » ; les autres jours, rien ne change. Vrai seulement le 1er avec la clé.
+export const standVormonat = (heute, an = false) => an === true && istIso(String(heute || "").slice(0, 10)) && String(heute).slice(8, 10) === "01";

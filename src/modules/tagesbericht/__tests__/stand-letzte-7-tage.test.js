@@ -46,7 +46,7 @@ describe("Stand · Letzte 7 Tage", () => {
 
   it("l'écran passe la clé au calcul de la période ET au libellé", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/ErfassungsStand.jsx"), "utf8");
-    expect(src).toContain("zeitraumFuer(art, heute, tagesberichtStandSiebenAn())");
-    expect(src).toContain("standZeitraumLabel(z, tagesberichtStandSiebenAn())");
+    expect(src).toContain("zeitraumFuer(art, heute, tagesberichtStandSiebenAn()");   // M9 (01.12) : préfixe, la clé du mois suit (hier : « …SiebenAn()) »)
+    expect(src).toContain("standZeitraumLabel(z, tagesberichtStandSiebenAn()");   // M9 (01.12) : préfixe, `vormonat` suit (hier : « …SiebenAn()) »)
   });
 });
