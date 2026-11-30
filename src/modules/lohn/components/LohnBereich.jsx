@@ -17,7 +17,7 @@
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
 import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
@@ -180,10 +180,10 @@ export const vorMonat = (mk) => {
 const minus = (s) => String(s).replace("-", "−");
 function ladeCsv(name, text) {
   const blob = new Blob([csvMitBom(name, text)], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = name; a.click();
-  URL.revokeObjectURL(url);
+  // MOBIL-B (30.11.2026) : le MÊME Blob, livré par la porte de sortie commune
+  // (lib/dateiAusgabe.js) — au bureau, le lien `download` d'hier, synchrone ;
+  // au téléphone, la fenêtre de partage. Trois lignes de commentaire : aucune ligne ne se décale.
+  dateiAusgeben({ blob, name }).catch(() => {});
 }
 
 // ============================================================
