@@ -2051,7 +2051,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/projektierung-vier-augen-server-1130.md",
    "migration": "20261130120000_projektierung_vier_augen_server.sql",
-   "bemerkung": "30.11 (nuit, lot L3, C19-PRJG) : les quatre yeux de la Projektierung au serveur (déclencheur trg_18p_projektierung_vier_augen sur projektierung:dossier:*). AUS à la pose ; allumage \"an\" après la pose sur staging puis prod (recommandé : le module projektierung:modul est AN en prod)."
+   "bemerkung": "30.11 (nuit, lot L3, C19-PRJG) : les quatre yeux de la Projektierung au serveur (déclencheur trg_18p_projektierung_vier_augen sur projektierung:dossier:*). AUS à la pose ; allumage \"an\" après la pose sur staging puis prod (recommandé : le module projektierung:modul est AN en prod). v3 (relecture M3) : 20261130122000_projektierung_vier_augen_kopie_text.sql à poser AVANT l'allumage (copie démo et restauration par le sceau du serveur, texte gardé, trois trous fermés)."
   },
   {
    "quelle": "read_from",
