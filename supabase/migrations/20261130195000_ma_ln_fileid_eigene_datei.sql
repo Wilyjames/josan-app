@@ -22,7 +22,9 @@
 --     (objet, fileId non vide) dont le couple (fileId, wer) n'est pas celui de la MÊME clé dans p_alt (entrée
 --     neuve, fileId changé, ou wer changé), le fichier doit être :
 --       1. un dépôt de CE compte (app_state_ma_dateiautor) ;
---       2. ou un fichier pas encore arrivé (ni auteur, ni ligne KV, ni objet du bucket : la file hors ligne) ;
+--       2. ou un fichier pas encore arrivé (ni auteur, ni ligne KV, ni objet du bucket : la file hors ligne) — à condition
+--          (relecture, 30.11) qu'aucune entrée de p_alt ne le cite déjà sous un AUTRE nom (ou sans nom) : le fichier en
+--          attente d'autrui, visible dans app_state_ma_ln_sicht, ne se réserve pas avant l'arrivée de son binaire ;
 --       3. ou un fichier DÉJÀ ouvert à ce compte par app_state_ma_lese_datei, jugé AVANT l'écriture (déclencheur
 --          BEFORE : la ligne lue est l'ancienne). C'est le chemin de la reprise par empreinte du dépôt LN
 --          (ln/hooks.js einreichen : saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" }) → lib/files.js
@@ -122,6 +124,8 @@ declare
   v_fid text;
   v_k   text;
   v_da  boolean;
+  v_nm  text;
+  v_nm_gelesen boolean := false;
 begin
   if jsonb_typeof(p_neu) is distinct from 'object' then return null; end if;
   for v_fid in
@@ -140,14 +144,27 @@ begin
     if exists (select 1 from public.app_state_ma_dateiautor d where d.key = v_k and d.profil = auth.uid()) then
       continue;
     end if;
-    -- 2. pas encore arrivé (file hors ligne : la liste peut précéder le binaire)
+    -- 2. pas encore arrivé (file hors ligne : la liste peut précéder le binaire)…
     v_da := exists (select 1 from public.app_state_ma_dateiautor d where d.key = v_k)
          or exists (select 1 from public.app_state s where s.key = v_k);
     if not v_da and to_regclass('storage.objects') is not null then
       execute 'select exists (select 1 from storage.objects o where o.name = $1)' into v_da using v_k;
     end if;
     if not coalesce(v_da, false) then
-      continue;
+      -- relecture (M3, 30.11) : … sauf s'il est DÉJÀ cité (avant l'écriture) par une entrée d'un AUTRE nom (ou sans nom) —
+      -- le fichier en attente d'autrui, que app_state_ma_ln_sicht montre au collègue de la Schicht : le citer à son nom
+      -- avant l'arrivée du binaire lui ouvrirait ce binaire dès qu'il arrive (dépôt hors session, non jugé par trg_15).
+      -- Pas de repli sur 3. : app_state_ma_lese_datei dit « oui » à toute pièce encore absente.
+      if not v_nm_gelesen then
+        select a.ma_name into v_nm from public.app_state_ma_akte() a;
+        v_nm_gelesen := true;
+      end if;
+      if not exists (select 1 from jsonb_each(case when jsonb_typeof(p_alt) = 'object' then p_alt else '{}'::jsonb end) a(k, v)
+                      where jsonb_typeof(a.v) = 'object' and a.v ->> 'fileId' = v_fid
+                        and (v_nm is null or public.app_state_ma_namensschluessel(a.v ->> 'wer') is distinct from v_nm)) then
+        continue;
+      end if;
+      return 'fremde Datei';
     end if;
     -- 3. déjà ouvert à ce compte, avant l'écriture (reprise par empreinte du dépôt LN)
     if coalesce(public.app_state_ma_lese_datei(v_k), false) then
@@ -160,7 +177,7 @@ end
 $fn$;
 revoke all on function public.app_state_ma_ln_zitierte_datei(text, jsonb, jsonb) from public, anon, authenticated;
 comment on function public.app_state_ma_ln_zitierte_datei(text, jsonb, jsonb) is
-  '20261130195000 (M3) : state:ln — un couple (fileId, wer) neuf ou changé par le Mitarbeiter cite son propre dépôt, un fichier pas encore arrivé, ou un fichier que app_state_ma_lese_datei lui ouvre déjà ; sinon ''fremde Datei''. Appelée par app_state_ma_eigene_garde (trg_15).';
+  '20261130195000 (M3) : state:ln — un couple (fileId, wer) neuf ou changé par le Mitarbeiter cite son propre dépôt, un fichier pas encore arrivé que nul autre nom ne cite déjà, ou un fichier que app_state_ma_lese_datei lui ouvre déjà ; sinon ''fremde Datei''. Appelée par app_state_ma_eigene_garde (trg_15).';
 
 CREATE OR REPLACE FUNCTION public.app_state_ma_eigene_garde()
  RETURNS trigger

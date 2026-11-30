@@ -9,6 +9,7 @@
 //   (r1) le fileId d'un collègue (entrée ACCEPTÉE) recopié dans une autre cellule de sa Schicht, à son nom ;
 //   (r2) « wer » réécrit à son nom sur l'entrée non acceptée d'un collègue ;
 //   (r3) un fichier sans auteur noté cité à neuf ;
+//   (r4, relecture) le fichier EN ATTENTE d'autrui (fiche avant binaire), cité à son nom avant l'arrivée du binaire ;
 //   → la ligne passait, puis le fichier s'ouvrait. APRÈS : 42501 « state:ln: fremde Datei », fichier fermé.
 //  CE QUI PASSE TOUJOURS : (p1) le dépôt LN normal (fichier neuf, puis la fiche) ; (p2) la reprise par empreinte
 //  (files.js dateiAblegen, nurIn "state:ln") d'un fichier déjà ouvert au MA (déposé par la Dispo pour lui) ;
@@ -193,6 +194,26 @@ describe(`state:ln · un fileId cité à neuf par le MA ${OHNE ? "(SANS 20261130
     expect(r.ok, "la ligne a passé : " + JSON.stringify(r)).toBe(false);
     expect(r.message).toMatch(/fremde Datei/);
     expect(await server()).toEqual(vor);
+  }, 300000);
+
+  it("(r4) le fichier EN ATTENTE d'autrui (la fiche du bureau avant le binaire, wer = Bert) : Anna le cite à son nom — refusé ; le binaire arrive, Anna ne le lit pas", async () => {
+    const vor = await server();
+    const Bu = await geraet("buero");
+    const n0 = G.protokoll.length;
+    await Bu.S.sSet(K, { ...await Bu.S.sGet(K, {}), [Z(0, 0)]: rec("f-pend", "Bert Brandt", { quelle: "ln_management" }) }); await ruhe();
+    expect(fehler(n0), JSON.stringify(fehler(n0))).toEqual([]);
+    expect((await admin("select count(*)::int n from public.app_state where key = 'file:f-pend'"))[0].n, "le binaire n'est pas encore là").toBe(0);
+    const mitte = await server();
+    const r = await forge("anna", (v) => ({ ...v, [Z(0, 0)]: { ...v[Z(0, 0)], wer: "Anna Arndt" } }));
+    // le binaire arrive (dépôt du bureau, hors du jugement de trg_15)
+    await Bu.F.saveFile("f-pend", DATEI("pend.pdf", "in der Warteschlange"));
+    await ruhe();
+    expect(await liest("anna", "file:f-pend"), "Anna lit le fichier d'autrui").toBeNull();
+    expect(r.ok, "la ligne a passé : " + JSON.stringify(r)).toBe(false);
+    expect(r.message).toMatch(/state:ln: fremde Datei/);
+    expect((await server())[Z(0, 0)]).toEqual(mitte[Z(0, 0)]);
+    expect(await liest("bert", "file:f-pend"), "Bert, nommé dans la fiche, le lit").toBe("pend.pdf");
+    await setzen(G.db, K, vor);   // le monde des cas suivants : la cellule Z(0, 0) libre
   }, 300000);
 
   it("(r2) même par le client réel (sSet de sa vue) : « wer » à son nom sur l'entrée de Bert — refusé par le serveur", async () => {
