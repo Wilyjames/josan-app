@@ -89,3 +89,28 @@ Pendant l'audit L3, un agrégat groupé par adresse de cloche a fait apparaître
   - pas de sauvegarde (job sicherung inactif, worker non déployé) ;
   - tagesbericht:datenschutz et aufbewahrung_loeschen restent AUS ;
   - aucun DELETE en prod.
+
+## 7. Point de 12:50Z (M3) — ce qui est en prod depuis ce matin
+
+Toutes les heures sont en UTC. Pour chaque geste, la pose s'est faite sur staging puis en prod, et le cmp paie est IDENTIQUE. Aucun DELETE n'a été fait, KW49 n'a pas été envoyée et il n'y a eu aucune sauvegarde. Le détail est dans `M6/NUIT-1121/CMP-PAIE-1122.md`.
+
+| Heure | Quoi |
+|---|---|
+| 08:44Z | interrupteur `ma:nachreichen_unklar_1130` AN |
+| 10:48–10:52Z | **train54** : A1 (6 défauts), F1 (sortie du tick AU, garde 1064 des meneurs, porteur de l'escalade, Verfügbarkeit, glockeAuch), remise PSA signée (avec ses droits neufs, sur des objets neufs seulement), F2 (Widerruf resserré, repli Führerschein, avertissement TÜV, Material-Rückgabe serveur sous AUS), F4 (Istzeit, Urlaubsabgeltung, checklist onboarding, cloche UK In-Klärung) |
+| 11:05Z | 5 interrupteurs AN : PSA, TÜV, Urlaubsabgeltung, onboarding, UK In-Klärung |
+| 11:49–11:52Z | **train55** : Krank offen dans le plan, cron AU, Gespräch-Termin MA, F3 (voie Tausch archivée, Anforderung depuis l'Aushang, Prüfer nommé, Planungsfälle des autres semaines), Verbindungen + schutz paie des 7 liens |
+| 12:00Z | 6 interrupteurs AN : au_fehlt serveur, krank_offen, gespraech_termin_ma, planungsfaelle_alle, anforderung_aus_aushang, pruefer_person_glocke |
+| 12:11Z | edge netz-vorschlaege 2026-11-30.2 (témoin vu à 12:30Z) |
+| 12:33Z | **train56** : gardes de confidentialité des fichiers. Un MA ne peut plus ouvrir le fichier d'un collègue par qualis, antraege ou LN. 0 écriture légitime refusée. |
+| 12:41Z | **hotfix** : « Vorschläge des Netzes » retiré de Mein Tagesbericht (à ta demande), la liste reste dans Abläufe |
+
+**À faire par toi** : dans Abläufe → Verbindungen (Stufe), cliquer Ja pour S05, S08, S09, F01, F02, R37, B05, S47 et R38. S06 et F19 n'ont pas de bouton Ja, c'est voulu (paie). Ensuite, trancher les 2 Planungsfälle d'octobre restés ouverts.
+
+**Non allumé, volontairement** : `material:rueckgabe_server_1130`. La parité prod n'est pas atteinte : il y a 1 cloche du navigateur que le serveur ne poserait pas. L'enquête est en cours (vague 4 G1).
+
+**Déjà actif, ce n'était pas un trou** : le rappel serveur C02 vers l'Einsatzplanung tourne chaque jour à 06:41Z.
+
+**En cours** : vague 4.
+- G1 (serveur) : condition 3 LN, délai d'escalade depuis la réattribution, refus serveur d'un véhicule au TÜV échu, parité C14.
+- G2 (client) : « Problem melden » et « Standort senden », réserves du Prüfer nommé, lisibilité des Vorschläge des Netzes, Verbindungen, Nachweise dans la checklist.

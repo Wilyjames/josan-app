@@ -80,3 +80,35 @@ Ce fichier est à lire en premier si la coordination reprend dans une autre sess
 ## Suivi
 - Contrôle B6bis à 11:07Z (scheduled task).
 - Traces : `M6/NUIT-1121/CMP-PAIE-1122.md`, `RAPPORT-MATIN.md`, `ETAT-CIRCUITS.md`, `VAGUE3.md`.
+
+
+## Mise à jour 12:50Z
+**Prod**
+- Front : hotfix hf-netz-buero @daad23a518, bundle index-DjUQdKiV.js.
+- Migrations : jusqu'à train56 (190000 et 195000), branche m3/train56 @359a3b112b.
+- Carte : 1290 clés, md5 b54aed31f736.
+- Edge netz : 2026-11-30.2.
+
+**Worktrees**
+- `/home/user/wt-t54` : branche m3/train56.
+- `/home/user/wt-dg-hfnetz2` : SHA prod daad23a518, pour sg-m8 avec WT=/home/user/wt-dg-hfnetz2 et SHA=daad23a518.
+- `/home/user/wt-dg-t19` : CMP_WT.
+
+**Outils**
+- `scratchpad/t54/pose-sure.sh` (avec WT=...).
+- `scratchpad/nach-union.py` : résout un conflit sur le catalogue NACH.
+- `scratchpad/resolve_ko.py` : résout les conflits de couches App.jsx.
+
+**Vague 4 en cours**
+- G1, branche m3/v4-g1.
+- G2, branche m3/v4-g2.
+
+Pour chacune : relecture indépendante, puis train57, puis allumage des clés neuves (G1 : `koordination:eskalation_ab_uebergabe_1130`, `fuhrpark:tuev_sperre_server_1130`).
+
+**Contrôles et attentes**
+- Contrôle B6bis reprogrammé à 15:07Z.
+- C14 `material:rueckgabe_server_1130` reste AUS : nur_browser vaut 1.
+
+**Leçons**
+- Cloudflare peut refuser un déploiement (code 971) : attendre environ 2 minutes, puis relancer staging, et la prod seulement si staging est OK.
+- Le déploiement de l'edge demande `--yes` : c'est le consentement de la CLI, et la propriétaire l'a autorisé.
