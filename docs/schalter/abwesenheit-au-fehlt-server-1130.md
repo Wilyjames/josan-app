@@ -18,11 +18,12 @@ Weder eine Frist noch ein Wort ist geändert. Die Bank vergleicht Glocke für Gl
 - Auch inaktiv, wenn `waechter_uhr.aktiv = false`.
 - Der Browser-Wächter läuft weiter ; gleiche Ids : keine Doppelung.
 
-## Planung (nicht gespielt)
-Kein bestehender Tick lässt sich ohne Neuschreiben seines Körpers erweitern. Die Koordination setzt den Job nach dem Einschalten :
+## Planung
+Kein bestehender Tick lässt sich ohne Neuschreiben seines Körpers erweitern. Der eigene Job wird von der Migration `supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql` gesetzt (M9, 30.11 ; gestern : von der Koordination von Hand) — idempotent (der eigene Job wird per `cron.unschedule` entfernt, dann neu gesetzt), ohne pg_cron nur eine NOTICE :
 ```sql
 select cron.schedule('au-fehlt-server', '7 4,5 * * *', $job$ select public.au_fehlt_server_ticken(now(), true) $job$);
 ```
+Solange der Schalter AUS ist, tut der Job nichts : die Funktion liest den Schlüssel zuerst und gibt `{"lauf":"aus"}` zurück, ohne etwas zu lesen oder zu schreiben. Bank : `src/__tests__/l5/au-fehlt-cron-pglite.test.js`.
 (04:07 und 05:07 UTC ; die Funktion läuft mit `p_morgens = true` nur um 06:xx Berliner Zeit — eine der beiden, Sommer wie Winter.)
 
 ## Rechte
@@ -32,7 +33,7 @@ SECURITY DEFINER, `search_path = ''` ; `revoke` public, anon, authenticated ; `g
 ```sql
 update public.app_config set value = value || '{"abwesenheit:au_fehlt_server_1130": "an"}'::jsonb where key = 'read_from';
 ```
-Dann den Job oben setzen. Lokal zuerst, dann Staging, dann Produktion.
+Der Job steht schon (170100). Lokal zuerst, dann Staging, dann Produktion.
 
 ## Rücksprung
-Eintrag entfernen : der Tick ist sofort inert. Vollständig : `supabase/rollback/20261130170000_abwesenheit_au_fehlt_server_inverse.sql` (JAMAIS JOUÉ D'OFFICE — nimmt den Job und die zwei neuen Funktionen heraus ; gesetzte Glocken bleiben, der Browser übernimmt wie vorher).
+Eintrag entfernen : der Tick ist sofort inert. Vollständig : `supabase/rollback/20261130170000_abwesenheit_au_fehlt_server_inverse.sql` (JAMAIS JOUÉ D'OFFICE — nimmt den Job und die zwei neuen Funktionen heraus ; gesetzte Glocken bleiben, der Browser übernimmt wie vorher). Nur den Job : `supabase/rollback/20261130170100_abwesenheit_au_fehlt_cron_inverse.sql` (JAMAIS JOUÉ D'OFFICE — `cron.unschedule('au-fehlt-server')`, nichts sonst).
