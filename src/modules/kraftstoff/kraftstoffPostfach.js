@@ -44,9 +44,9 @@ export function kraftstoffPostfach({ anfragen = [], zuordnungListe = null, rueck
     if (!a) continue;
     const datum = tag(anfrageZeitpunkt(a)) || tag(a.createdAt);
     if (a.status === "eingereicht")
-      neu("anfrage", "anfragen", { id: `anf:${a.id}`, wer: name(a), datum, stand: "neu · zu prüfen", titel: a.besonderheit ? "Tankanfrage (Besonderheit)" : "Tankanfrage zur Schicht", betrag: a.betrag ?? null });
+      neu("anfrage", "anfragen", { id: `anf:${a.id}`, wer: name(a), datum, stand: "neu · zu prüfen", titel: a.besonderheit ? "Tankanfrage (Besonderheit)" : "Tankanfrage zur Schicht", betrag: a.betragFreigegeben ?? a.betragVorschlag ?? null });   // audit C2 (30.11) : state:fuelreq ne connaît pas `betrag` (0/67 en prod)
     if (a.beleg && a.beleg.status === "eingereicht")
-      neu("beleg_pruefen", "belege", { id: `bel:${a.id}`, wer: name(a), datum: tag(a.beleg.createdAt) || datum, stand: "eingereicht · zu prüfen", titel: "Tankbeleg prüfen", betrag: a.beleg.betrag ?? null });
+      neu("beleg_pruefen", "belege", { id: `bel:${a.id}`, wer: name(a), datum: tag(a.beleg.createdAt) || datum, stand: "eingereicht · zu prüfen", titel: "Tankbeleg prüfen", betrag: a.beleg.belegBetrag ?? null });   // audit C2 : le champ du Beleg est `belegBetrag` (0/56 `betrag`)
     if (a.beleg && a.beleg.status === "fehlt")
       neu("beleg_fehlt", "belege", { id: `feh:${a.id}`, wer: name(a), datum, stand: "Beleg fehlt", titel: "Tankbeleg fehlt", betrag: a.betragFreigegeben ?? null });
   }
