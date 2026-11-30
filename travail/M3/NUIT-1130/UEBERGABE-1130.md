@@ -195,3 +195,7 @@ Refs Supabase : staging `sbiwnyrmfroabvnbjslj`, prod `uvtruhrykxkvjutbzkup`.
   3. Bancs, build à 140 fichiers au plus, staging puis prod avec dg-m8.
   4. Allumer avec sg-m8, chaque fois avec un tag unique : eskalation_episode (si 0 escalade active), quittung_einmal, meneurs_keine_auferstehung, uebergabe_am_garde.
 - Le détail est dans `uebergabe/relecture-g4-fix.md`, version finale.
+
+## 13. Nouveau compte : reprise (19:53Z, 30.11)
+- **Session M3 (nouveau compte)** : `session_01H8rk3G6wu6YFa8vnnWntXE`. M9 la joint par send_message.
+- La session M9 du nouveau compte est créée par M3 à partir du prompt de `travail/M9/UEBERGABE-M9-1130.md` §6.
