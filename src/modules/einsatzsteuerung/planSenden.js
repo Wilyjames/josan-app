@@ -1088,4 +1088,9 @@ function sitzungsMaId() {
   const a = akteurDerSitzung();
   return a && a.drole === "mitarbeiter" && a.maId ? String(a.maId) : null;
 }
+/** L'envoi individuel (App.jsx:13024, wa.me sous mae:client AUS) : les clés « <tag>#<maId> » qui
+ *  accompagnent la clé par nom `curKey` — la maId du destinataire comme waGesendet (ficheFuer). */
+export function waMaIdEinzeln(week, eins, name, stammdaten, curKey, am) {
+  return waMaIdEintraege(week, eins, [{ name, maId: (ficheFuer(stammdaten, name, eins) || {}).id }], [curKey], am);
+}
 import { verlaufAkteur as akteurDerSitzung } from "../../lib/akteurKarte.js";   // M9 B6bis-2 (30.11) : l'acteur sans le journal (aucun import en retour)
