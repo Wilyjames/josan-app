@@ -211,7 +211,7 @@ describe("⑤ la feuille — bloc « M3 · légende »", () => {
     expect(block).toMatch(/\.tb-marke-flaeche\{[^}]*width:var\(--tbm-gross\);height:var\(--tbm-gross\)/);
     expect(block).toMatch(/\.tb-tk \.tb-teamkal-zelle\.tb-tk-zelle::after,[^{]*\{content:none\}/);
     expect(block).toMatch(/\.tb-tk \.tb-teamkal-zelle\.tb-tk-zelle\.tb-monat-tag--erfasst\{background:transparent\}/);
-    expect(block).toMatch(/--tbm-we:color-mix\(in oklab,var\(--tbd-muted\) \d+%,transparent\)/);
+    expect(block).toMatch(/--tbm-we:color-mix\(in oklab,var\(--tbd-neutral\) \d+%,transparent\)/);   // M9 (01.12) : le voile du week-end se mêle au jeton neutre depuis c420ac22fc (charte4b : un jeton de texte, --tbd-muted → --tx-muted, ne peint jamais un fond) ; même voile translucide, même preuve (hier : var(--tbd-muted))
     expect(block).not.toMatch(/gradient/);
   });
 });
