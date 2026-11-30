@@ -2302,6 +2302,16 @@
    "fiche": "docs/schalter/bestaetigung-planungsfall-erinnerung-1130.md",
    "migration": "20261130197000_planungsfall_offen_erinnerung.sql",
    "bemerkung": "30.11 (vague 4 G3) : garde neuve, AUS (clé absente) ; seule la valeur an fait sonner planungsfall_offen_erinnern (job planungsfall-offen-erinnern, horaire, inerte sous AUS) : une cloche par jour de Berlin et par Planungsfall offen vers dispo:einsatzleiter, retirée quand le Fall est clos."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke:meneurs_keine_auferstehung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/glocke-meneurs-keine-auferstehung-1130.md",
+   "migration": "20261130198000_g4_meneurs_garde_1064.sql",
+   "bemerkung": "30.11 (M3 vague 4 G4, point 1) : garde neuve, AUS (clé absente). AN avec glocke:keine_auferstehung_1064 = e6_glocke_setzen, uk_fristen_glocken et ks_schaetz_glocken_fuehren ne raniment plus une cloche retirée au contenu identique (modèle 197000). Avant l'allumage : trancher le renvoi d'une semaine (Erinnerung d'étage 1, fiche)."
   }
  ]
 }
