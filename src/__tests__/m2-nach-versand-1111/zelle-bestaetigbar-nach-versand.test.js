@@ -113,11 +113,20 @@ describe("le cas exact : Schicht ajoutée après l'envoi, jour passé", () => {
     expect(nachVersandNurLesen(wk, mo)).toBe(false);
     const pruefen = (e, status) => pruefenDef({ einsatz: { ...e, von: "", bis: "" }, week: wk, status, grund: status === "abgelehnt" ? "krank" : null });
     expect(await pruefen(di, "bestaetigt")).toMatch(/nach dem Versand/);
-    expect(await pruefen(mo, "bestaetigt")).toBe(null);
+    expect(await pruefen(mo, "bestaetigt")).toBe(null);   // M9 (01.12) F4 : vrai sous AUS de bestaetigung:schicht_ohne_ende_1201 seulement (cas suivant)
     expect(await pruefen(di, "abgelehnt")).toBe(null);   //  le serveur accepte le refus (③ de 20261111430000)
     schalter(undefined);
     expect(nachVersandNurLesen(wk, di)).toBe(false);
     expect(await pruefen(di, "bestaetigt")).toBe(null);
+  });
+  it("F4 (décision du 30.11) : sous bestaetigung:schicht_ohne_ende_1201, la Schicht passée sans heure (lundi) n'est plus confirmable par le MA — comme le serveur", async () => {
+    _readFromFuerBank({ "schicht:nach_versand_streng": "an", "bestaetigung:schicht_ohne_ende_1201": "an" });
+    try {
+      const wk = weltFuerMa({ weeks: [uebergang()] }, NAME, ws, PASSE).weeks[0];
+      const mo = weekEinsaetze(wk).find((e) => e.id === `${TAG}_0_0_0`);
+      const pruefen = (e, status) => pruefenDef({ einsatz: { ...e, von: "", bis: "" }, week: wk, status, grund: status === "abgelehnt" ? "krank" : null });
+      expect(await pruefen(mo, "bestaetigt")).toMatch(/Die Schicht ist vorbei/);
+    } finally { schalter(undefined); }
   });
 });
 
