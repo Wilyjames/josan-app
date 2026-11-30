@@ -2245,6 +2245,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "antraege:gespraech_termin_2_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/antraege-gespraech-termin-2-1201.md",
+   "migration": "20261130235100_gespraech_termin_2.sql",
+   "bemerkung": "30.11 (M9, C24-2) : garde neuve, AUS (null = clé absente) ; lue en premier par les portes gespraech_termin_verschieben, _absagen, _bestaetigen, _ma_anlegen_gewaehlt, _ma_konten et gespraech_termine_lesen_2 (refus 55000 sans « an ») ET par le client (gespraechTermin.js : Verschieben/Absagen du décideur, Bestätigen et carte Heute du MA, choix du MA sans maId). Agit seulement avec antraege:gespraech_termin_ma_1130 = an."
+  },
+  {
+   "quelle": "read_from",
    "cle": "antraege:gespraech_termin_ma_1130",
    "prod": null,
    "staging": null,

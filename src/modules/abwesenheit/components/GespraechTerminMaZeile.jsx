@@ -23,5 +23,42 @@ function Zeile({ antrag }) {
 }
 
 export default function GespraechTerminMaZeile({ antrag, nurLesen = false }) {
-  return gespraechTerminMaZeigen(antrag, nurLesen) ? <Zeile antrag={antrag} /> : null;
+  return gespraechTerminMaZeigen(antrag, nurLesen) ? (gespraechTermin2An() ? <Zeile2 antrag={antrag} /> : <Zeile antrag={antrag} />) : null;   // M9 C24-2 (hier : sous antraege:gespraech_termin_2_1201, la ligne dit l'état et le MA confirme ; AUS : la ligne d'hier)
+}
+
+// ============================================================
+//  M9 (30.11.2026) · C24-2 — LA LIGNE AVEC SON ÉTAT, et l'accusé du MA (sous antraege:gespraech_termin_2_1201).
+//  Lit gespraech_termine_lesen_2 (les siens seulement) : « 📅 Gesprächstermin: 15.12.2026, 23:30 · Büro · mit Tom
+//  Leiter · verschoben · noch nicht bestätigt » ; bouton « Termin bestätigen » (gespraech_termin_bestaetigen, la
+//  version lue — un Termin déplacé entre-temps : PT409, la ligne se relit). Abgesagt : la ligne le dit, pas de bouton.
+// ============================================================
+import { useCallback } from "react";
+import { gespraechTermin2An, gespraechTermine2Lesen, gespraechTerminZustand, gespraechTerminBestaetigen, gespraechZustandText } from "../gespraechTermin.js";
+
+function Zeile2({ antrag }) {
+  const [t, setT] = useState(null);
+  const [runde, setRunde] = useState(0);
+  const [laeuft, setLaeuft] = useState(false);
+  const [fehler, setFehler] = useState("");
+  useEffect(() => {
+    let lebt = true;
+    gespraechTermine2Lesen().then((l) => { if (lebt) setT((l || []).find((x) => x && x.antrag_id === String(antrag.id).trim()) || null); });
+    return () => { lebt = false; };
+  }, [antrag.id, runde]);
+  const bestaetigen = useCallback(async () => {
+    setLaeuft(true); setFehler("");
+    const r = await gespraechTerminBestaetigen(t);
+    setLaeuft(false);
+    if (!r.ok) setFehler(tt(r.fehler));
+    setRunde((n) => n + 1);
+  }, [t]);
+  const text = gespraechTerminText(t, berlinZeit);
+  if (!text) return null;
+  const z = gespraechTerminZustand(t);
+  return (<div className="hint" data-anker="ma-gespraech-termin" data-zustand={z.abgesagt ? "abgesagt" : z.bestaetigt ? "bestaetigt" : "offen"}>
+    <b>📅 {tt("Gesprächstermin")}:</b> {text} · {gespraechZustandText(t)}
+    {!z.abgesagt && !z.bestaetigt && <> <button type="button" className="btn-ghost sm" data-anker="ma-gespraech-termin-bestaetigen" disabled={laeuft}
+      onClick={bestaetigen}>✓ {tt("Termin bestätigen")}</button></>}
+    {fehler && <span role="alert" data-anker="ma-gespraech-termin-fehler"> {fehler}</span>}
+  </div>);
 }
