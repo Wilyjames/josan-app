@@ -68,7 +68,7 @@ const START = [
   s("S44", "ereignis:rechnung:storno", "storno_ausgangsrechnung", { wenn: "Rechnung im Register storniert, Rechnungsdatum der letzten 60 Tage (D2, M3 28.11 ; Schalter tagesbericht:netz_rechnung_storno)", schutz: ["kunde"], frage: "Storno hat heute keinen Geste/Signal" }),
   s("S45", "ereignis:rechnung:eingang", "eingangsrechnung", { wenn: "Rechnung ohne eigenes Ablauf (nicht Material, Miete, Unterkunft, Werkstatt)", frage: "Signal fehlt: Eingangsrechnung eingegangen" }),
   s("S46", "kalender:monatlich", "projekt_controlling", { wenn: "am 1. Werktag des Monats (D4, M3 28.11)" }),
-  s("S47", "kalender:monatlich", "monatsabschluss_lohn", { schutz: ["paie"] }),
+  s("S47", "kalender:monatlich", "monatsabschluss_lohn"),   // M9 P6 (30.11) : schutz « paie » retiré (Inhaberin 30.11, recadrage coordination : S47 et R38 seuls) — ne lit que le calendrier et les fériés, propose « monatlich:AAAA-MM », jamais un montant ni une personne ; le niveau 1 vient de la décision écrite par la coordination (hier : schutz paie → toujours 0)
   s("S48", "kalender:monatlich", "ust_bwa"),
   s("S49", "kalender:jaehrlich", "jahresabschluss"),
   // — Fuhrpark, Kraftstoff —
@@ -199,7 +199,7 @@ const MELDET = [
   m("R35", "glocke:schicht_nicht_durchgefuehrt", "einsatz_zur_rechnung#1", { wenn: "blockiert: Präsenz rot" }),
   m("R36", "glocke:fahrgemeinschaft_empfang", "fahrgemeinschaft_ausfall#1"),
   m("R37", "glocke:au_eingegangen", "abwesenheit_ersatz#1", { schutz: ["paie"] }),
-  m("R38", "glocke:einsatz_freigabe_angefordert", "urlaub_antrag#2", { schutz: ["paie"] }),
+  m("R38", "glocke:einsatz_freigabe_angefordert", "urlaub_antrag#2"),   // M9 P6 (30.11) : schutz « paie » retiré (Inhaberin 30.11, recadrage coordination : S47 et R38 seuls) — objet « einsatz-freigabe:<id de la demande> », sans nom ni montant ; le niveau 1 vient de la décision écrite par la coordination (hier : schutz paie → toujours 0)
 ];
 
 /** E. Le fait a disparu : l'Ablauf ouvert pour le même objet se clôt (proposé). */

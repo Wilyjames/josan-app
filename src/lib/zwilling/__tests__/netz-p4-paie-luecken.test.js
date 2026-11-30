@@ -25,7 +25,7 @@ const RACINE = process.cwd();
 const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
 const da = (p) => fs.existsSync(path.join(RACINE, p));
 const VORSCHLAG_PFAD = "docs/netz/PAIE-LIENS-VORSCHLAG.json";
-const PAIE_IDS = ["S05", "S06", "S08", "S09", "S47", "F01", "F02", "F19", "R37", "R38", "B05"];
+const PAIE_IDS = ["S05", "S06", "S08", "S09", "S47", "F01", "F02", "F19", "R37", "R38", "B05"]; const AN_P6 = ["S47", "R38"];   // M9 P6 (30.11) : les deux liens de paie dont le schutz est retiré (Inhaberin « alles an », recadrage coordination)
 const sqlCode = (t) => t.split("\n").map((l) => l.replace(/--.*$/, "")).join("\n");
 const jsCode = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => l.replace(/(^|[^:"'])\/\/.*$/, "$1")).join("\n");
 const NETZ_SQL = [
@@ -74,7 +74,7 @@ describe("③ la proposition des liens de paie : ≤ 1, jamais appliquée", () =
   beforeAll(() => { V = JSON.parse(lies(VORSCHLAG_PFAD)); });
   it("exactement les 11 liens `paie` du code, chacun proposé à 0 ou 1, chacun avec sa raison", () => {
     const paie = DRAHT_VORSCHLAEGE.filter((d) => (d.schutz || []).includes("paie")).map((d) => d.id);
-    expect(paie).toEqual(PAIE_IDS);
+    expect(paie).toEqual(PAIE_IDS.filter((id) => !AN_P6.includes(id)));   // M9 P6 (30.11) : S47 et R38 n'ont plus de schutz paie (hier : les 11)
     expect(Object.keys(V.vorschlag)).toEqual(PAIE_IDS);
     expect(Object.keys(V.grund)).toEqual(PAIE_IDS);
     for (const id of PAIE_IDS) expect([STUFE.AUS, STUFE.VORSCHLAGEN], id).toContain(V.vorschlag[id]);
@@ -82,7 +82,7 @@ describe("③ la proposition des liens de paie : ≤ 1, jamais appliquée", () =
   });
   it("non appliquée : D1 garde « ja, stufe 0 » ; le noyau coupe toujours la paie ; aucun code ne lit la proposition", () => {
     for (const id of PAIE_IDS) expect(ENTSCHEIDUNGEN.entscheidungen[id], id).toEqual({ entscheidung: "ja", stufe: 0 });
-    for (const id of PAIE_IDS) expect(stufeVon(DRAHT_VORSCHLAEGE.find((d) => d.id === id), { [id]: V.vorschlag[id] }).stufe, id).toBe(STUFE.AUS);
+    for (const id of PAIE_IDS) expect(stufeVon(DRAHT_VORSCHLAEGE.find((d) => d.id === id), { [id]: V.vorschlag[id] }).stufe, id).toBe(AN_P6.includes(id) ? STUFE.VORSCHLAGEN : STUFE.AUS);   // M9 P6 (30.11) : S47 et R38 suivent la décision (1), les 9 autres restent coupés (hier : tous coupés)
     const leser = [];
     const gehen = (dir) => {
       for (const e of fs.readdirSync(path.join(RACINE, dir), { withFileTypes: true })) {
@@ -148,8 +148,8 @@ describe("⑤ carte égale : sans clé, le noyau produit exactement ce qu'il pro
       const r = netzLauf({ lage: lage(ent), register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
       expect(r.zeilen.length).toBeGreaterThan(0);
       for (const z of r.zeilen) expect(z.stufe <= STUFE.VORSCHLAGEN, z.draht_id).toBe(true);
-      expect(r.zeilen.filter((z) => PAIE_IDS.includes(z.draht_id))).toEqual([]);
-      expect(r.zeilen.some((z) => ["monatsabschluss_lohn", "urlaub_antrag", "vorschuss"].includes(z.ablauf_id))).toBe(false);
+      expect(r.zeilen.filter((z) => PAIE_IDS.includes(z.draht_id) && !AN_P6.includes(z.draht_id))).toEqual([]);   // M9 P6 (30.11) : seuls S47 et R38 peuvent produire (hier : aucun lien de paie)
+      expect(r.zeilen.some((z) => ["monatsabschluss_lohn", "urlaub_antrag", "vorschuss"].includes(z.ablauf_id) && !AN_P6.includes(z.draht_id))).toBe(false);
     }
   });
 });

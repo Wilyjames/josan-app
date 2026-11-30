@@ -107,3 +107,17 @@ jour, pas seulement de celles qu'un lien lit. Pour `krank_aus_durchfuehrung`, ce
 - Aucun signal de paie neuf, aucune migration : c'est la restriction de la coordination du 30.11 (P4, « concept et
   propositions seulement »).
 - Aucune correction d'émetteur (S06, B05).
+
+## 6. Nachtrag P6 (M9, 30.11.2026) : « alles an », recadré par la coordination
+
+- **S47 et R38** : le `schutz: ["paie"]` est retiré dans drahtVorschlaege.js. Source, cible et effet sont inchangés.
+  Leur niveau suit désormais la décision : à 0 (D1 d'aujourd'hui) rien ; à 1, une proposition. Jamais plus de 1
+  (`STUFE_FREIGEGEBEN`).
+- **Les 9 autres** (S05, S06, S08, S09, F01, F02, F19, R37, B05) : inchangés, `schutz: ["paie"]`, niveau 0. Le noyau
+  garde `SCHUTZ.paie = 0`. S05, S06, S09 et B05 (sources fausses ou à nom) passent au lot L5.
+- **F19** reste à 0 : S48 démarre déjà ust_bwa chaque mois, F19 ferait un doublon.
+- **S11 Auslagen** reste ouvert dans FEHLENDE_SIGNALE (aucune Antragsart Auslagen, rien d'inventé).
+- **G2** tient : aucun groupe « antrag ».
+- La décision à écrire est dans `PAIE-LIENS-VORSCHLAG.json` (S47 et R38 à 1). Elle n'est PAS en base : la coordination
+  l'écrit par `tagesbericht_draht_entscheiden`, après le redéploiement de la fonction edge `netz-vorschlaege` (qui
+  embarque drahtVorschlaege.js). Banc : src/lib/zwilling/__tests__/netz-p6-paie-an.test.js.
