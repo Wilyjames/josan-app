@@ -21,7 +21,7 @@ import { uid, clean, euro } from "../../lib/format.js"; import { heuteIso } from
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";   // LOT G 3 (11.11.2026)
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
@@ -679,7 +679,7 @@ const _projekteRepositoryRoh = {
   //  oublie de se nommer ne garde rien.
   async nachtragStatus(id, status, akteur, notiz = "", { istGf = false, rechnungNr = "", mengenGenehmigt = null } = {}) {   // T51 W3 : `mengenGenehmigt` = { [Position]: Menge } au pas « genehmigt » (absent = la Menge demandée, E4)
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
-    let n = null; let gleich = false;
+    let n = null; let gleich = false; const autorStempel = status === "eingereicht" ? await nachtragAutorStempel() : {};   // L3 (C18) : AUS → {}
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
       const i = alle.findIndex((x) => x.id === id);
@@ -690,7 +690,7 @@ const _projekteRepositoryRoh = {
       // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
       // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
       if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
-      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}),
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...autorStempel, ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString(), ...(mgPos ? { mengen: Object.fromEntries(mgPos.map((p) => [p.nr, p.mengeGenehmigt])) } : {}) }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
@@ -717,7 +717,7 @@ const _projekteRepositoryRoh = {
       melde({ an: "dispo:projektmanager", typ: "nachtrag_entschieden",
         prioritaet: status === "genehmigt" ? "wichtig" : "info",
         id: "nt-ent:" + id, titel: `Nachtrag ${n.nr} ${status}`,
-        text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } });
+        text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } }); { const ag = nachtragAutorGlocke(n, status); if (ag) melde(ag); }   // L3 (C18) : AN → aussi au compte qui a soumis
     // Test final 10.08 · S-099 — ET LE CÔTÉ FACTURATION DOIT L'APPRENDRE.
     // Le `genehmigt` ne prévenait que le Projektmanager, celui qui l'a demandé.
     // Or c'est le LN-Management qui rapproche les Rechnungen des Baustellen :
@@ -729,7 +729,7 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
-    if (!schalterAn("projekte:nachtrag_glocken_1121")) { if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {}); } else { const vorher = ((n.verlauf || []).slice(-1)[0] || {}).von, erledigt = [...(vorher === "eingereicht" ? NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => "nt-ein:" + d + ":" + id) : []), ...(status === "abgerechnet" || status === "storniert" ? NACHTRAG_ABRECHENBAR_EMPFAENGER.map((d) => "nt-abr:" + d + ":" + id) : []), ...(status === "storniert" ? ["nt-ent:" + id] : [])]; if (glocken.length) { const senden = () => notificationsRepository.sendeAlle(glocken).catch(() => {}); if (nachtragRetrait) nachtragRetrait.then(senden); else senden(); } if (erledigt.length) { const lauf = Promise.all([nachtragRetrait, mitFrist(notificationsRepository.zurueckziehenAlle(erledigt)).catch(() => {})]).then(() => { if (nachtragRetrait === lauf) nachtragRetrait = null; }); nachtragRetrait = lauf; } }   // NUIT-1121 (§11.1), derrière `projekte:nachtrag_glocken_1121` — AUS : la pose d'avant le lot, mot pour mot, aucun retrait, `nachtragRetrait` jamais lu ; AN : la cloche meurt avec son fait — tranché ou repris : plus de « eingereicht » ; facturé ou storniert : plus de « abrechenbar » ; storniert : plus de « genehmigt ». Le retrait part SANS ATTENDRE (hors ligne, le pas rend la main) ; la pose part aussitôt comme avant, sauf si un retrait est encore en vol : elle passe alors après lui (un « eingereicht » rejoué n'est pas emporté) ; un retrait qui ne répond pas se libère après 15 s
+    if (!schalterAn("projekte:nachtrag_glocken_1121")) { if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {}); } else { const vorher = ((n.verlauf || []).slice(-1)[0] || {}).von, erledigt = [...(vorher === "eingereicht" ? NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => "nt-ein:" + d + ":" + id) : []), ...(status === "abgerechnet" || status === "storniert" ? NACHTRAG_ABRECHENBAR_EMPFAENGER.map((d) => "nt-abr:" + d + ":" + id) : []), ...(status === "storniert" ? ["nt-ent:" + id, "nt-ent-autor:" + id] : [])]; if (glocken.length) { const senden = () => notificationsRepository.sendeAlle(glocken).catch(() => {}); if (nachtragRetrait) nachtragRetrait.then(senden); else senden(); } if (erledigt.length) { const lauf = Promise.all([nachtragRetrait, mitFrist(notificationsRepository.zurueckziehenAlle(erledigt)).catch(() => {})]).then(() => { if (nachtragRetrait === lauf) nachtragRetrait = null; }); nachtragRetrait = lauf; } }   // NUIT-1121 (§11.1), derrière `projekte:nachtrag_glocken_1121` — AUS : la pose d'avant le lot, mot pour mot, aucun retrait, `nachtragRetrait` jamais lu ; AN : la cloche meurt avec son fait — tranché ou repris : plus de « eingereicht » ; facturé ou storniert : plus de « abrechenbar » ; storniert : plus de « genehmigt ». Le retrait part SANS ATTENDRE (hors ligne, le pas rend la main) ; la pose part aussitôt comme avant, sauf si un retrait est encore en vol : elle passe alors après lui (un « eingereicht » rejoué n'est pas emporté) ; un retrait qui ne répond pas se libère après 15 s
     await invalidiere();
     return n;
   },
