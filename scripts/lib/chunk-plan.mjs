@@ -62,7 +62,7 @@ export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"]
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
-const NM = /node_modules/;
+const NM = /node_modules|^\0@oxc-project\+runtime@/;   // HF-IOS 30.11 : les aides de compilation (build.target safari14) comptent comme node_modules — aucun morceau de plus
 const SRC = /\/src\//;
 const norm = (id) => String(id).split("\\").join("/");
 

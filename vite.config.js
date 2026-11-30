@@ -85,6 +85,14 @@ export default defineConfig({
   //  Banc : src/__tests__/r35-chunk-gruppen.test.js
   // ----------------------------------------------------------------
   build: {
+    // HF-IOS 30.11.2026 — « l app doit corriger toutes les version de iphone et de safari ». Sans cible, Vite 8 compile
+    // pour 'baseline-widely-available' = safari16.4 / ios16.4 : les champs et méthodes privés (#x, Safari 15) partaient
+    // tels quels dans vendor-start (chargé au démarrage). Cible JS : iOS/Safari ≥ 14 (les aides de compilation vont dans
+    // vendor/vendor-start, scripts/lib/chunk-plan.mjs : 140 fichiers, comme avant). Le CSS garde l'ancienne cible : sa
+    // sortie reste octet pour octet celle d'hier. Les regex à lookbehind ne se compilent pas : elles sont réécrites dans
+    // src (banc src/__tests__/hf-ios/). pdf.worker (copie de pdfjs-dist) reste hors de cette cible.
+    target: ['safari14', 'ios14', 'chrome111', 'edge111', 'firefox114'],
+    cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     rolldownOptions: {
       output: {
         codeSplitting: {
