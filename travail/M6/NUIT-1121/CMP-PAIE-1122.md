@@ -898,3 +898,19 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Alarme kv-spiegel-fehler-alarm : dernier passage 14:17Z, succeeded.
 - kvs_wa_paritaet : kv 287 = tabelle 287 ; fehlt 0 ; abweichend 0 ; fehler_24h 0.
 - Contrôle reprogrammé au 01.12 à 08:07Z.
+
+## 15:56–16:14Z — Vérification « tout est-il en prod et allumé ? » (question de la propriétaire)
+- Branches récentes m3/* et m9/* depuis le 28.11 : toutes sont des ancêtres de la prod 16041bcb1c, sauf hf-ios, hf-beleg et hf-1130 (en relecture). m9/hf-b6bis-kvs-tabellen : code et migrations identiques à la prod ; seuls des fichiers de test ont évolué depuis.
+- Migrations : 1237 au dépôt, 1233 en prod. Les 4 absentes :
+  - 20261105030100 : jamais posée, voulu ;
+  - 433820 et 433830 : sauvegarde annulée par la propriétaire ;
+  - 20261116100000 : effet présent en prod (schreibmatrix, ergänzung et lesematrix vérifiées), seule la ligne d'inscription manque.
+- ETAT-CIBLE, 225 clés read_from, état de chacune en prod :
+  - 219 sont réglées (166 égales à valeur_ein, 53 sans valeur_ein mais posées) ;
+  - 2 éteintes par ordre : tagesbericht:datenschutz et aufbewahrung_loeschen ;
+  - 1 interrupteur de retour : lohn:zb_team_nur_sakra_1119 ;
+  - 3 attendent la décision de la propriétaire : planung:arbzg_streng (laissée AUS le 14.11), d8:arbzg_zeilen (sans effet sans la précédente), planung:woche_archivieren (Plansperre).
+- **Oubli corrigé** : `lohn:urlaub_kuerzung_entscheidung` → an.
+  - Migration 433310 et garde déjà en prod ; state:urlaubkuerzung absente.
+  - Staging 16:00Z : cmp IDENTIQUE avant et après.
+  - Prod 16:09Z : carte 1294→1295 (a3fd64f1f96d), égale à la cible ; cmp IDENTIQUE (4b191f4a) ; +5 : 0 erreur.
