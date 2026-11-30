@@ -83,7 +83,7 @@ export const css=`
  ${Object.entries(FS_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")};
  ${Object.entries(SEITE_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")}}
 *{box-sizing:border-box}body{margin:0}button{cursor:pointer;font-family:inherit}a{font-family:inherit;text-decoration:none}
-.app-bg{min-height:100vh;background:${C.paper};font-family:var(--jf);color:${C.ink};
+.app-bg{min-height:100vh;min-height:100dvh;background:${C.paper};font-family:var(--jf);color:${C.ink};
  background-image:radial-gradient(1100px 480px at 85% -8%,rgba(194,154,75,.06),transparent 60%),radial-gradient(900px 420px at -8% 2%,rgba(47,115,119,.05),transparent 55%)}
 /* Écran de chargement — premium (Wortlaut 18.07), cohérent avec #boot0. */
 .boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:var(--jf);
@@ -174,7 +174,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 @keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 
 /* ---------- Login ---------- */
-.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
 .lg-brand{background:${C.shell};position:relative;overflow:hidden;display:flex;align-items:center;padding:48px}
 .lg-deco{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(220,187,122,.05) 0 2px,transparent 2px 30px)}
 .lg-brand-in{position:relative;max-width:520px}
@@ -202,7 +202,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .lg-foot{margin-top:18px;color:${C.slate2};font-size:var(--fs-xs)}
 
 /* ---------- Dispo Shell ---------- */
-.shell{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh}
+.shell{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh;min-height:100dvh}
 /* Capture du 11.09.2026 : "le menu doit rester accessible meme en defilant".
    La coquille est deja pensee pour ca -- position:sticky + height:100vh ici,
    .side-nav plus bas garde son propre defilement interne (flex:1;
@@ -786,7 +786,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .param-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 
 /* ---------- MA App ---------- */
-.maapp{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:${C.paper}}
+.maapp{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:${C.paper}}
 .mahead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:${C.shell};position:sticky;top:0;z-index:20}
 .mahead-l{display:flex;gap:12px;align-items:center}
 .av{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,${C.prim},${C.primDeep});color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:var(--fs-lg)}
@@ -21437,4 +21437,5 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 ${CSS_RESPONSIVE_GESAMT}
-`+TABLET_CSS+QUALITAET_CSS;
+`+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS;   // MOBIL-A (30.11.2026) : le téléphone, en tout dernier (styles/mobilA.js)
+import { MOBIL_A_CSS } from "./styles/mobilA.js";
