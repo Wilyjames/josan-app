@@ -5,7 +5,7 @@
 //  ROUGE sur 25a867a6ab (aucun Termin, aucune tâche), VERT sur la pointe. Un rejeu ne double rien. AUS = rien.
 //  Comptes et demandes INVENTÉS (le décor team-t2k).
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
 import { weltAufbauen, als, eins, KONTEN } from "../team-t2k/_welt.js";
 import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -35,21 +35,29 @@ const client = {
 const termine = async (id) => (await eins(db, "select count(*)::int n from public.ma_chat_termine where id = $1", [id])).n;
 const zeile = (id) => eins(db, "select schluessel, titel, von, beginn from public.ma_chat_termine where id = $1", [id]);
 const aufgaben = async (crid) => ((await sGet(KOORD_KEY, null)) || { todos: [] }).todos.filter((t) => t && t.clientRequestId === crid);
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 10)); };
+// la suite part en tâche de fond : on ATTEND la promesse que la porte a lancée, jamais un délai deviné — un import
+// froid (zielgespraechTermin → kommServer) dépassait 400 ms quand le dossier l5 tournait en entier (rouge 5/7 au 30.11).
+const ruhe = async () => { if (gt) await gt._bancGespraechFolgeAbwarten(); for (let i = 0; i < 3; i++) await new Promise((r) => setTimeout(r, 0)); };
 const schreibe = async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; };
 const morgen = () => new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
 const gespraech = (extra = {}) => ({ id: "l5v2-g1", typ: "gespraech", name: "Testa Muster", status: "eingereicht", grund: "Thema privat erfunden", ...extra });
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  if (gt) gt._bancGespraechClientSetzen(client);
 }, 600_000);
-afterAll(async () => { if (gt) gt._bancGespraechClientSetzen(null); await db?.close(); });
+afterAll(async () => { await db?.close(); });
+// chaque cas installe SON état et le rend : le client simulé, l'acteur, la mémoire, la suite en cours
 beforeEach(() => {
+  if (gt) { gt._bancGespraechFolgeVergessen(); gt._bancGespraechClientSetzen(client); }
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
   queryClient.clear();
   setVerlaufAkteur({ name: "Tom Leiter", rolle: "dispo", drole: "chefin" });   // la GF décide le Gespräch (sonder.antrag_sonstige)
+  H.schalter = {};
+});
+afterEach(async () => {
+  if (gt) { await gt._bancGespraechFolgeAbwarten(); gt._bancGespraechFolgeVergessen(); gt._bancGespraechClientSetzen(null); }
+  setVerlaufAkteur(null);
   H.schalter = {};
 });
 
@@ -76,15 +84,15 @@ describe("C24 · un Gespräch accordé reçoit un Termin (porte dispo_chat_termi
 
   it("EIN · un REJEU ne crée pas de doublon (même id : le serveur rend la sienne)", async () => {
     H.schalter["antraege:gespraech_termin_1130"] = "an";
-    const a = gespraech({ profilId: T.eva.sub, von: morgen(), uhrzeit: "10:00" });
-    expect(await termine("gs-l5v2-g1")).toBe(1);
-    expect(await gt.gespraechFolge(a)).toEqual({ art: "termin", id: "gs-l5v2-g1" });
-    expect(await gt.gespraechFolge(a)).toEqual({ art: "termin", id: "gs-l5v2-g1" });
-    await sSet(ABWESENHEIT_KEY, [{ ...a, status: "genehmigt" }]);
-    const r = await abwesenheitTor.entscheiden({ id: "l5v2-g1", status: "genehmigt", schreibe }); await ruhe();
+    const a = gespraech({ id: "l5v2-r1", profilId: T.eva.sub, von: morgen(), uhrzeit: "11:00" });   // sa propre demande : ne dépend d'aucun autre cas
+    await sSet(ABWESENHEIT_KEY, [a]);
+    await abwesenheitTor.entscheiden({ id: "l5v2-r1", status: "genehmigt", schreibe }); await ruhe();
+    expect(await termine("gs-l5v2-r1")).toBe(1);
+    expect(await gt.gespraechFolge(a)).toEqual({ art: "termin", id: "gs-l5v2-r1" });
+    expect(await gt.gespraechFolge(a)).toEqual({ art: "termin", id: "gs-l5v2-r1" });
+    const r = await abwesenheitTor.entscheiden({ id: "l5v2-r1", status: "genehmigt", schreibe }); await ruhe();
     expect(r.unveraendert).toBe(true);
-    expect(await termine("gs-l5v2-g1")).toBe(1);
-    expect((await eins(db, "select count(*)::int n from public.ma_chat_termine where id like 'gs-%'")).n).toBe(1);
+    expect(await termine("gs-l5v2-r1")).toBe(1);
   });
 
   it("EIN · SANS moment : pas de Termin, UNE tâche C43 chez le décideur (sans le Thema) ; rejeu = toujours une", async () => {

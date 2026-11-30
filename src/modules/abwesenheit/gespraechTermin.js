@@ -106,7 +106,13 @@ export async function gespraechFolge(antrag, { client = bancClient, aufgabeSpeic
 /** Pour la porte : rend `ok` tel quel ; Gespräch accordé + clé allumée → la suite, en tâche de fond. */
 export function gespraechTerminNach(ok, antrag, status, { an = gespraechTerminAn(), ...o } = {}) {
   if (!ok || !an || status !== "genehmigt" || !antrag || antrag.typ !== "gespraech" || antrag.status === "genehmigt") return ok;
-  try { Promise.resolve(gespraechFolge(antrag, o)).catch((e) => console.warn("[gespraech] Folge", e)); }
+  try { letzteFolge = Promise.resolve(gespraechFolge(antrag, o)).catch((e) => { console.warn("[gespraech] Folge", e); return null; }); }
   catch (e) { console.warn("[gespraech] Folge", e); }
   return ok;
 }
+
+let letzteFolge = null;
+/** Banc seulement : la dernière suite lancée en tâche de fond (null : aucune). On l'attend au lieu de deviner un délai. */
+export function _bancGespraechFolgeAbwarten() { return letzteFolge || Promise.resolve(null); }
+/** Banc seulement : oublie la dernière suite (chaque cas part de zéro). */
+export function _bancGespraechFolgeVergessen() { letzteFolge = null; }
