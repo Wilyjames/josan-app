@@ -957,3 +957,4 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - Aucune donnée de paie touchée, aucun DELETE, 0 notification.
   - Le contenu est hors bus.
   - Le cmp paie d'après est à la ligne suivante.
+- **cmp paie après l'écriture (19:42:16Z, 9686091ea6→e1c14f407c, novembre)** : VERDICT IDENTIQUE.
