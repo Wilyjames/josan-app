@@ -881,3 +881,13 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - remesure : 0 échu ; 1 véhicule attribué dont le TÜV finit le 30.11, donc nouvelle attribution refusée dès le 01.12, comme au navigateur ;
   - `fuhrpark:tuev_sperre_server_1130` → an : staging 14:37Z, prod 14:42Z (1293→1294, cmp IDENTIQUE, +5 : 0 erreur).
 - Réserve G2 acceptée, pour le lot suivant : hors ligne avec un localStorage plein, l'accusé de lecture d'un fil peut se réécrire en boucle (toasts). Correctif : ne pas relancer l'accusé après un refus.
+
+## 15:01Z — Storno de 2 versements Kraftstoff de test (ordre de la propriétaire : « stornieren ça et enlève »)
+- Bandeau du Leitstand : « 2 Auszahlungen ohne Tankbeleg (Belegverlust erfasst oder Rückforderung offen) — 60,64 € ». Ce sont 2 Anfragen de test du 30.10 (55,64 € et 5,00 €), avec Beleg `fehlt` et un Belegverlust « Test » saisi le 27.11. Aucune Rückzahlung, aucun Lohnabzug ni aucune Bewegung n'y est lié (diagnostic en lecture seule).
+- L'app n'a pas de porte « annuler un versement ». La seule sortie propre est une Rückforderung quittancée. Par l'interface, cela imposait « Zurückgezahlt » (faux) et 2 cloches « kritisch » aux MA.
+- Fait côté serveur, en une transaction en prod, après un essai à blanc en rollback :
+  - 2 entrées `rueckzahlungen` dans `state:fuelreq` (version 292→293), sous garde de version et d'absence préalable. Statut `erledigt`, erledigtArt « Test-Storno — keine Zahlung », wer « Betrieb (M3) im Auftrag der Inhaberin » ;
+  - copie dans `kraftstoff_kv_eintraege` : 2 lignes ;
+  - 4 entrées `event_log` (rueckzahlung_angefordert/erledigt), akteur_name « Betrieb (M3) im Auftrag der Inhaberin », plus `event_idempotenz`. Aucune cloche aux MA, aucun DELETE.
+- Effet : `rueckzahlungStatus` = erledigt, donc `auszahlungOhneBeleg` = faux, donc le bandeau disparaît.
+- Paie : cmp prod 16041bcb1c, novembre IDENTIQUE (40 lignes, md5 4b191f4a, inchangé) et octobre IDENTIQUE (55 lignes).
