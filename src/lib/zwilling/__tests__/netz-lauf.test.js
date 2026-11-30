@@ -170,7 +170,7 @@ describe("⑧ G1 (M3 t25p) : une condition que le serveur ne peut pas juger ne p
     expect(r.zeilen.some((z) => z.draht_id === "S10")).toBe(true);
   });
   it("seuls S08, S10 et S62 portent la marque ; G2 : aucun groupe « antrag »", () => {
-    expect(DRAHT_VORSCHLAEGE.filter((d) => d.serverPruefbar === false).map((d) => d.id)).toEqual(["S08", "S10", "S62"]);
+    expect(DRAHT_VORSCHLAEGE.filter((d) => d.serverPruefbar === false).map((d) => d.id)).toEqual(["S05", "S08", "S09", "S10", "S62"]);   // M9 L5b (30.11) : S05 et S09 écoutent antrag_neu filtré par l'art, que la lage ne porte pas → G1 (hier : S08, S10, S62)
     expect(NETZ_EREIGNIS_GRUPPEN).not.toContain("antrag");
   });
 });

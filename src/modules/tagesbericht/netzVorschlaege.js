@@ -216,3 +216,34 @@ export function naechsterAltWechsel(liste, jetzt = Date.now()) {
   }
   return naechst;
 }
+
+// ------------------------------------------------------------
+//  VERBINDUNGEN (M9, 30.11) — les décisions de la GF sur les liens proposés (20261128900200 ; Netz 1b), DANS cette page.
+//  Le même client que les propositions (`aufruf` : client de la maison, banc, démo). Lecture : Leitung et Büro ; décision :
+//  la Leitung seule — LE SERVEUR est la garde (42501), l'écran ne fait que cacher. Niveau 0 ou 1, jamais plus : la RPC le
+//  refuse (22023) et `verbindungenRepository.entscheiden` refuse avant même d'appeler. La vue pure : ../netzVerbindungen.js.
+// ------------------------------------------------------------
+const VERBINDUNGEN_GELESEN_NICHT = "Verbindungen konnten nicht geladen werden.";
+const VERBINDUNG_NICHT = "Entscheidung nicht gespeichert — bitte erneut versuchen.";
+export const verbindungenRepository = Object.freeze({
+  /** Les décisions enregistrées. → [{ draht_id, entscheidung, stufe, version, geaendert_am }] | { fehler, code } */
+  lesen() { return aufruf(VERBINDUNGEN_GELESEN_NICHT, (s) => s.rpc("tagesbericht_draehte_lesen", {})); },
+  /** La décision de la GF. `args` : ceux de verbindungArgs (../netzVerbindungen.js). → la ligne | { fehler, code } */
+  entscheiden(args = {}) {
+    const a = args || {};
+    if (!/^[A-Z][0-9]{2,3}$/.test(txt(a.p_draht_id)) || !["ja", "nein", "offen"].includes(a.p_entscheidung)
+      || ![0, 1].includes(a.p_stufe) || !(a.p_version === null || (Number.isInteger(a.p_version) && a.p_version >= 1))) {
+      return Promise.resolve({ fehler: "Angabe ungültig — bitte neu laden.", code: "22023" });   // jamais au-dessus de 1
+    }
+    return aufruf(VERBINDUNG_NICHT, (s) => s.rpc("tagesbericht_draht_entscheiden",
+      { p_draht_id: a.p_draht_id, p_entscheidung: a.p_entscheidung, p_stufe: a.p_stufe, p_version: a.p_version }));
+  },
+});
+/** La source d'un lien (« glocke:ma_absage », « kalender:monatlich », « ereignis:rechnung:storno »…) en mots, avec les
+ *  mêmes tables que les propositions. « ende: » et « schritt: » : la vue y met le nom de l'Ablauf. → texte */
+export function drahtQuelleText(von) {
+  const q = txt(von); const i = q.indexOf(":");
+  const sorte = i < 0 ? q : q.slice(0, i); const typ = i < 0 ? "" : q.slice(i + 1);
+  if (sorte === "kalender") return `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}`;
+  return `${QUELLE_TEXT[sorte] || sorte} · ${EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
+}

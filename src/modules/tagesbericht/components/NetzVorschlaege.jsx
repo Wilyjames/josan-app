@@ -17,6 +17,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
   nachAlter, erstelltTag, naechsterAltWechsel } from "../netzVorschlaege.js";
+import NetzVerbindungen from "./NetzVerbindungen.jsx";   // M9 (30.11) : « Verbindungen (Stufe) », la GF décide des liens ici (Leitung seule ; 42501 au serveur)
 
 const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
 const datumDe = (iso) => { const s = /^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? erstelltTag(iso) : ""; return s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };   // le jour de BERLIN (00:30 à Berlin = 23:30Z la veille)
@@ -28,7 +29,7 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
  *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage.
  *  `startStand` : le « Netz-Stand » d'ouverture (bancs) ; sans lui, la Leitung le lit au montage (le Büro jamais). */
 export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
-  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false } = {}) {
+  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false, verbindungenRepo = undefined } = {}) {   // M9 (30.11) : `verbindungenRepo` (bancs) pour le bloc Verbindungen (hier : sans)
   const altId = useId();
   const [uhr, setUhr] = useState(() => Date.now());   // l'horloge vivante (voir plus bas) ; `jetzt` (bancs) prime
   const [altOffen, setAltOffen] = useState(() => startAltOffen === true);
@@ -123,6 +124,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
         <p className="tb-hinweis" data-anker="tagesbericht.netz.stand">{tt("Netz-Stand")}: {tt("letzter Lauf")} {tt(stand.lauf)}
           {stand.grund ? ` · ${tt(stand.grund)}` : ""}{stand.zahlen ? ` · ${stand.zahlen}` : ""}</p>
       ) : null}
+      {darfEntscheiden ? <NetzVerbindungen modelle={modelle} repo={verbindungenRepo} /> : null}{/* M9 (30.11) : le bloc replié « Verbindungen (Stufe) », sous le Netz-Stand ; lu à l'ouverture seulement */}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {lesefehler ? (
         <p className="tb-fehler" role="alert">{tt(NETZ_GELESEN_NICHT)}{" "}

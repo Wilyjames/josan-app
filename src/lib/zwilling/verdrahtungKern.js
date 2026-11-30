@@ -147,7 +147,7 @@ function normDraht(d, i) {
   const [nach, nrRoh] = text(d.nach).split("#");
   const nr = nrRoh ? Number(nrRoh) : null;
   return { id: text(d.id) || `d${i + 1}`, von: text(d.von), nach, nr: Number.isInteger(nr) ? nr : null, wirkung,
-    wenn: text(d.wenn) || null, schutz, frage: text(d.frage) || null };
+    wenn: text(d.wenn) || null, schutz, frage: text(d.frage) || null, ...(text(d.art) ? { art: text(d.art) } : {}) };   // M9 L5b (30.11) : le filtre pur par l'ART de la demande (`art`, ex. « krank », « vorschuss ») — gardé seulement s'il est posé (hier : aucun filtre, une Glocke antrag_neu valait pour toutes les arts)
 }
 
 /**
@@ -387,7 +387,7 @@ export function reaktion(verdrahtung, fakt, { einstellungen = {}, laufend = null
     }
   }
   for (const d of v.startet) {
-    if (d.von !== schluessel) continue;
+    if (d.von !== schluessel || (d.art && text(f.art) !== d.art)) continue;   // M9 L5b (30.11) : un lien à `art` ne vaut que pour un fait de la MÊME art ; un fait sans art (le serveur ne la voit pas) n'y répond jamais (hier : la source seule)
     const st = stufeVon(d, einstellungen);
     if (st.stufe === STUFE.AUS) continue;
     if (d.wirkung === WIRKUNG.MELDET) { out.push({ tun: "melden", ablauf: d.nach, nr: d.nr, draht: d.id, wenn: d.wenn, anlass }); continue; }

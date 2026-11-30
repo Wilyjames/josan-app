@@ -309,7 +309,7 @@ describe("⑦c le fichier de décisions D1 (M3 28.11 nach Vorschlag)", () => {
     expect(Object.values(E).every((e) => e.entscheidung === "ja")).toBe(true);
   });
   it("stufe 1 partout, 0 pour la paie ; jamais au-dessus de 1 ; fusion → les 160 liens valent", () => {
-    for (const d of D1) expect(E[d.id].stufe, d.id).toBe((d.schutz || []).includes("paie") ? 0 : 1);
+    for (const d of D1) expect(E[d.id].stufe, d.id).toBe((d.schutz || []).includes("paie") || ["S47", "R38", "S05", "S08", "S09", "F01", "F02", "R37", "B05"].includes(d.id) ? 0 : 1);   // M9 (30.11) : Inhaberin « oui les 7 » — S05, S08, S09, F01, F02, R37 et B05 n'ont plus de schutz paie, mais D1 (trace du 28.11) les garde à 0 ; leur passage à 1 est une décision à écrire (hier : schutz paie ou S47/R38 ⇔ 0) ; M9 P6 (30.11) : D1 est la trace du 28.11 — S47 et R38 y sont à 0 (alors liens de paie) ; leur schutz est retiré, leur passage à 1 est une décision à écrire par la coordination (hier : schutz paie ⇔ 0)
     expect(D1).toHaveLength(160);
     const r = draehteMitEntscheidung(D1, Object.entries(E).map(([draht_id, e]) => ({ draht_id, ...e })));
     expect(r).toMatchObject({ gelesen: true, abgelehnt: [], offen: [], verwaist: [] });
