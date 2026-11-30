@@ -2042,6 +2042,36 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fs_sperre_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fs-sperre-server-1130.md",
+   "migration": "20261130160000_fuhrpark_protokoll_pflicht_server.sql",
+   "bemerkung": "30.11 (audit L6, C37) : AUS ; AN = le serveur refuse une Übernahme / Zuordnung vers un permis expiré (trg_17_fuhrpark_protokoll_pflicht)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fz02_fristen_glocken",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fz02-fristen-glocken.md",
+   "migration": "20261130160100_fuhrpark_fuehrerschein_server_tick.sql",
+   "bemerkung": "30.11 (audit L6, C37) : clé du navigateur (fz02Schalter.js), lue désormais aussi par fuhrpark_fristen_ticken ; prod = an (relevé 30.11, lecture seule)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "arbeitsunfall:bearbeitung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/arbeitsunfall-bearbeitung-1130.md",
+   "migration": "20261130160200_arbeitsunfall_bearbeitung.sql",
+   "bemerkung": "30.11 (audit L6, C26) : AUS ; AN = verbandbuch_bearbeiten (bearbeitet, BG-Unfallanzeige) et la colonne « Stand » du Verbandbuch."
   }
  ]
 }

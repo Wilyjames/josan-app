@@ -30,3 +30,10 @@ Personne ne perd un droit. EIN ajoute deux refus de saisie (dates impossibles, 0
 
 ## Écran à vérifier (local, clé EIN)
 Fuhrpark › Fahrzeuge (Ampel), Fuhrpark › Kfz-Kosten (0 €), Fuhrpark › Protokoll (Anfragen : Zuordnen & beantworten), cloches (permis à < 7 jours).
+
+## Audit L6 (30.11.2026) — la clé est aussi lue par le SERVEUR
+Migration `20261130160100_fuhrpark_fuehrerschein_server_tick.sql` : `public.fuhrpark_fristen_ticken()` (job pg_cron
+`fuhrpark-fristen`, 06:09 Berlin) pose les cloches `fz_fuehrerschein` des paliers 30 / 7 / abgelaufen — même id,
+même texte que `FuehrerscheinWaechter` — **seulement si cette clé est `"an"`** (et `waechter_uhr.aktiv`). AUS : le
+serveur ne pose rien, comme le navigateur. Le palier 60 reste au navigateur. Idempotent ; jamais une résurrection ;
+aucun retrait (la sortie `raeumeAuf` reste au navigateur).
