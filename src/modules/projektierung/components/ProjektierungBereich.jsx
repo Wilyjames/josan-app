@@ -28,7 +28,7 @@ import UnterschriftenAbschnitt from "./UnterschriftenAbschnitt.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
-import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort } from "../ergebnis.js";
+import { dateiSpeichern, letzteProjektierung, pdfZeigen, personalMaterial, standWort } from "../ergebnis.js";
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
@@ -470,9 +470,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     try {
       const pdfLib = await import("pdf-lib");
       const r = await bedarfPdf(pdfLib, { dossier, plan, modell: m, firma, bedarf });
-      const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(r.bytes, r.dateiname || "Material-und-Personal.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch { if (toast) toast(tt("Die Material- und Personalliste konnte nicht erzeugt werden.")); }
   }
 
