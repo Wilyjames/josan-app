@@ -28,7 +28,7 @@ import UnterschriftenAbschnitt from "./UnterschriftenAbschnitt.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
-import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort } from "../ergebnis.js"; import { pdfZeigen } from "../ergebnis.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 (hier : rien)
+import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort, pdfZeigen } from "../ergebnis.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : pdfZeigen dans l'import existant, réserve M3 (5) ; ui:fuenf_maengel_1201 (hier : import { pdfZeigen } séparé)
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";

@@ -70,6 +70,8 @@ describe("M9 ③ · WirtschaftCockpit pose mausDurch sous la clé", () => {
   const Q = readFileSync(new URL("../../modules/statistik/components/WirtschaftCockpit.jsx", import.meta.url), "utf8");
   it("la puce Status lit ui:fuenf_maengel_1201", () => {
     expect(Q).toMatch(/<Hinweis mausDurch=\{fuenfMaengelAn\(\)\} className=\{"wchip "/);
+    const balise = Q.slice(Q.indexOf("<Hinweis mausDurch="), Q.indexOf(">", Q.indexOf('title={r.status.gruende')) + 1);   // M9 (01.12) : réserve M3 (2), la balise ouvrante entière (hier : seul son début était lu)
+    expect(balise).toMatch(/^<Hinweis mausDurch=\{fuenfMaengelAn\(\)\} className=\{"wchip " \+ \(STATUS_CHIP\[r\.status\.stufe\] \|\| "slate"\)\}\s+title=\{r\.status\.gruende\.join\(" · "\)\}>$/);   // aucun commentaire `//` dans la balise
   });
   it("la clé : seule « an » allume", () => {
     expect(fuenfMaengelAn()).toBe(false);

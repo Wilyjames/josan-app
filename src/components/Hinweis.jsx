@@ -78,9 +78,10 @@ export default function Hinweis({ text, label, as: Tag = "span", children, onCli
       title={rest.title != null ? rest.title : String(text)}
       onPointerDown={(e) => { zeigerArt.current = (e && e.pointerType) || ""; schritt("zeiger"); if (onPointerDown) onPointerDown(e); }}   // M9 (01.12) : retient souris/doigt/stylet (hier : schritt("zeiger") seul)
       onFocus={(e) => { schritt("fokus"); if (onFocus) onFocus(e); }}
-      onBlur={(e) => { schritt("blur"); if (onBlur) onBlur(e); }}
+      onBlur={(e) => { zeigerArt.current = ""; schritt("blur"); if (onBlur) onBlur(e); }}   // M9 (01.12) : un pointerup hors de la puce ne laisse pas « mouse » derrière lui, réserve M3 (3) (hier : schritt("blur") seul)
       onClick={(e) => {
         if (mausDurch && zeigerArt.current === "mouse") { zeigerArt.current = ""; schritt("aussen"); if (onClick) onClick(e); return; }   // M9 (01.12) : au bureau (souris, clé ui:fuenf_maengel_1201) le clic remonte à la ligne comme avant MOBIL-B, la bulle reste au doigt et au clavier (hier : stopPropagation pour tout pointeur)
+        zeigerArt.current = "";   // M9 (01.12) : remis à zéro hors du chemin souris aussi, réserve M3 (3) (hier : seulement dans le chemin souris)
         e.stopPropagation();   // la carte du plan (ou la ligne) sous l'icône ne se choisit pas : le tap est pour l'information
         if (ref.current && e.target && !ref.current.contains(e.target)) return;   // un tap SUR la bulle (portail) a déjà fermé
         schritt("klick"); if (onClick) onClick(e);
