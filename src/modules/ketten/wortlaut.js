@@ -283,6 +283,7 @@ export const VORBEDINGUNG_WORT = Object.freeze({
   plan_basis_frisch: "Wochenplan seit dem Ja unverändert",
   plan_geschrieben: "Ersatz im Wochenplan eingetragen",
   kundenregel_geprueft: "Kundenregel geprüft",
+  ersatz_plan_gesendet: "Plan an den Ersatz gesendet",   // L1 · 30.11 (ketten:bestaetigung_nach_senden_1130)
 });
 
 // ============================================================
