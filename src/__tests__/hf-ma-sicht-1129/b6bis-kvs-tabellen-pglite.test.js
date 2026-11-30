@@ -109,10 +109,11 @@ describe("APRÈS 20261130180000", () => {
     const tag = W[3];
     await schreiben({ ...namen(1), [`${tag}#MA_X7`]: { am: am(3, 8), s: ["s46-3-5"] } });
     await db.query("insert into public.wochenplan_versand (woche_tag, name_schluessel, gesendet_am, daten, kv_version) values ($1, 'X7', now(), '\"2020-01-01T00:00:00.000Z\"'::jsonb, 0), ($2, 'X9', now(), '\"2020-01-01T00:00:00.000Z\"'::jsonb, 0)", [`${tag}#MA`, `${tag}#MA`]);
-    const v = JSON.parse((await lies(DISPO)).value);
-    expect(v[`${tag}#MA_X7`]).toEqual({ am: am(3, 8), s: ["s46-3-5"] });
-    expect(v[`${tag}#MA_X9`], "absente du KV : absente de la vue").toBeUndefined();
-    await db.query("delete from public.wochenplan_versand where woche_tag = $1", [`${tag}#MA`]);
+    try {
+      const v = JSON.parse((await lies(DISPO)).value);
+      expect(v[`${tag}#MA_X7`]).toEqual({ am: am(3, 8), s: ["s46-3-5"] });
+      expect(v[`${tag}#MA_X9`], "absente du KV : absente de la vue").toBeUndefined();
+    } finally { await db.query("delete from public.wochenplan_versand where woche_tag = $1", [`${tag}#MA`]); }
   });
 
   it("(b) les clés par nom sont IDENTIQUES avant et après, sur plusieurs semaines inventées ; sans clé « # », le texte est le même OCTET POUR OCTET", async () => {
