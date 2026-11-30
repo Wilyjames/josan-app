@@ -1,0 +1,31 @@
+{
+  "_quelle": "M9 P4 (30.11.2026) — Inventar der Lohn-Verbindungen, siehe docs/netz/PAIE-LIENS-INVENTAR.md",
+  "_status": "VORSCHLAG — NICHT ANGEWANDT. Kein Code und keine Datenbank liest diese Datei. Entscheidung: Inhaberin, über die Koordination (tagesbericht_draht_entscheiden).",
+  "_regel": "id → vorgeschlagene Stufe (0 = aus, 1 = vorschlagen). Nie über 1. Kein Betrag, kein Name: nur die Tatsache. Eine Stufe 1 wirkt erst, wenn (1) der Schutz « paie » dieser Verbindung im Code aufgehoben wird und (2) die Entscheidung « ja, stufe 1 » eingetragen ist.",
+  "vorschlag": {
+    "S05": 0,
+    "S06": 0,
+    "S08": 0,
+    "S09": 0,
+    "S47": 1,
+    "F01": 0,
+    "F02": 0,
+    "F19": 0,
+    "R37": 0,
+    "R38": 1,
+    "B05": 0
+  },
+  "grund": {
+    "S05": "Quelle tot in der Prod: die Glocke antrag_krank sendet nur die Demo; eine Krankmeldung läutet als antrag_neu. Gesundheitsdatum. S03 startet denselben Ablauf schon.",
+    "S06": "Die Objekt-Id der Glocke krank_aus_durchfuehrung kann den NAMEN tragen (Rückfall « <Name>:<Tag> »), und derselbe Typ meldet auch die Rücknahme (das Gegenteil).",
+    "S08": "Am Server nicht prüfbar (serverPruefbar: false): antrag_neu sagt nicht, welche Antragsart. Nur mit einem neuen Signal « Urlaubsantrag offen seit N Tagen » (Migration) als neue Verbindung.",
+    "S09": "Quelle tot: keine Glocke vom Typ « vorschuss » wird gesendet (ein Vorschuss läutet als antrag_neu). Nur mit einem neuen Signal (Migration) als neue Verbindung; Geld: höchstens 1.",
+    "S47": "Liest nichts: nur der Kalender (1. Werktag des Monats) und die Feiertage. Kein Betrag, keine Person.",
+    "F01": "Die Bedingung « arbeitsunfähig » ist ein Gesundheitsdatum, das der Server nicht prüfen kann; ohne sie würde jeder Arbeitsunfall Ersatz vorschlagen.",
+    "F02": "Die Bedingung « genehmigt und Schichten geplant » ist am Server nicht prüfbar; Schritt 2 von urlaub_antrag plant den Ersatz schon.",
+    "F19": "Datenseitig sicher (Ende eines Dossiers, kein Betrag), aber Doppelstart: S48 startet ust_bwa schon jeden Monat (Regel 1: ein Fakt = ein Auslöser).",
+    "R37": "Datenseitig ohne Betrag und ohne Namen (Objekt « au-eingegangen:<Antrags-Id> »), aber Gesundheitsbezug: Leitung und Büro sähen jede AU als Vorschlag. Erst nach Antwort der Inhaberin.",
+    "R38": "Objekt « einsatz-freigabe:<Antrags-Id> »: kein Betrag, kein Name; die Tatsache (Freigabe angefordert) passt zu urlaub_antrag Schritt 2.",
+    "B05": "Falsche Quelle: antrag_entfallen läutet nur für Vorschuss und Schicht-Tausch, nie für Urlaub. Korrektur nötig, nicht nur eine Stufe."
+  }
+}

@@ -226,7 +226,7 @@ export const NACH_D1 = Object.freeze(["S96", "S97"]);
 /**
  * Les faits qu'il faut CRÉER pour que le réseau tourne seul (aucune Glocke, aucune règle aujourd'hui).
  * Chaque entrée : la clé utilisée ci-dessus et ce qui manque. C'est la liste « à faire » des poses (M3).
- * `geliefert` : la migration D2 qui fournit le fait (fonction tagesbericht_netz_ereignisse_<groupe>) et sa clé AUS.
+ * `geliefert` : la migration D2 qui fournit le fait (fonction tagesbericht_netz_ereignisse_<groupe>) et sa clé AUS. `ausserhalb` (M9 P4, 30.11) : le fait vit HORS de l'app par décision de la propriétaire — aucune migration ne le fournit ; jamais avec `geliefert`.
  */
 export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:antrag:auslagen", fehlt: "Antragsart Auslagen im MA-Antrag" },
@@ -234,7 +234,7 @@ export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:plan:baustelle_abgeschlossen", fehlt: "Signal Baustelle abgeschlossen (Kette startet nur von Hand)", geliefert: { migration: "20261128900800", schalter: "tagesbericht:netz_baustelle_abgeschlossen" } },
   { von: "ereignis:rechnung:ausgang_ueberfaellig", fehlt: "Zahlungsziel überschritten / Zahlungseingang", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_ueberfaellig" } },
   { von: "ereignis:rechnung:storno", fehlt: "Geste und Signal Storno Ausgangsrechnung", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_storno" } },
-  { von: "ereignis:rechnung:eingang", fehlt: "Signal Eingangsrechnung eingegangen" },
+  { von: "ereignis:rechnung:eingang", fehlt: "Signal Eingangsrechnung eingegangen", ausserhalb: "Eingangsrechnungen werden außerhalb der App erfasst (Inhaberin 29.11)" },   // M9 P4 (30.11) : S45 HORS APP, sorti de la liste « à faire » des poses ; le lien S45 reste tel quel et ne propose rien (hier : entrée ouverte, comme si une migration D2 devait venir)
   { von: "ereignis:fuhrpark:wartung_faellig", fehlt: "Frist Wartung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_wartung" } },
   { von: "ereignis:fuhrpark:versicherung_faellig", fehlt: "Frist Versicherung", geliefert: { migration: "20261128900400", schalter: "tagesbericht:netz_versicherung" } },
   { von: "ereignis:fuhrpark:tuev_faellig", fehlt: "Frist HU/TÜV als Fakt für den Server (die Regel S50 prüft nur die App)", geliefert: { migration: "20261129900200", schalter: "tagesbericht:netz_tuev" } },
