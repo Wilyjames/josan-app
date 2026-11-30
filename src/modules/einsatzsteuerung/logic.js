@@ -49,7 +49,7 @@ import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/f
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
 // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
 import { weekEinsaetze } from "../../lib/woche.js";
-import { schalterAn } from "../../lib/schalterKarte.js";   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
+import { schalterAn } from "../../lib/schalterKarte.js"; import { fuehrerscheineSicht } from "../../lib/befaehigungen.js"; import { isX } from "../../lib/format.js";   // audit L6 v2 (30.11) : le permis du Fahrer, couche B   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -814,7 +814,13 @@ export const HINWEIS = {
   // blockiert, aber sie steht im Befund (Banner und Schicht-Schublade),
   // nicht nur als Chip in der Zelle.
   DOPPELT: "doppelt_eingeplant",
+  // AUDIT L6 v2 (30.11.2026) · C37 — le Fahrer de la Schicht (case « auto ») dont le permis est
+  // expiré au jour de la Schicht : un AVERTISSEMENT (couche B), jamais un blocage, rien sur
+  // Plansperre ni sur l'envoi. Interrupteur read_from["planung:fahrer_fuehrerschein_warnung_1130"], AUS.
+  FUEHRERSCHEIN: "fahrer_fuehrerschein",
 };
+export const FAHRER_FS_WARNUNG_SCHALTER = "planung:fahrer_fuehrerschein_warnung_1130";
+const fahrerFsWarnungAn = () => { try { return schalterAn(FAHRER_FS_WARNUNG_SCHALTER) === true; } catch { return false; } };
 
 /** La réparation de chaque constat. Une par code, en un seul endroit —
  *  sinon la même situation recevrait deux conseils différents selon
@@ -838,6 +844,7 @@ export const REPARATUR = {
   // sa réponse — et de ne PAS conclure d'ici là. Pas d'alarme : rien n'est faux.
   [HINWEIS.QUALIS_UNGELESEN]: "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet",
   [HINWEIS.DOPPELT]: "Prüfen, ob beide Einsätze gewollt sind",
+  [HINWEIS.FUEHRERSCHEIN]: "Anderen Fahrer einteilen oder neuen Führerschein eintragen",
 };
 
 /** Der Schluessel der Person einer Zelle fuer die Doppelbuchung: die
@@ -976,6 +983,15 @@ export function befund(kontext, entwurf) {
       for (const z of expiredCerts(k.qualis, wer, e.datum, ma.id || "")) {
         b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
       }
+    }
+    // L6 v2 : le Fahrer au permis expiré (la carte du Fuhrpark, fuehrerscheineSicht : la pièce de la
+    // Verwaltung d'abord). Seulement un permis DATÉ et échu au jour de la Schicht ; « kein Führerschein
+    // erfasst » ne dit rien (le doute n'avertit pas). Personne non résolue : rien.
+    if (iso && ma.id && pers.eindeutig !== false && isX(p.zelle && p.zelle.auto) && fahrerFsWarnungAn()) {
+      const fs = fuehrerscheineSicht(k.fuehrerscheine || null, { maDokumente: k.maDokumente || [] })[ma.id];
+      const bis = fs && typeof fs.gueltigBis === "string" ? fs.gueltigBis : "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(bis) && bis < iso)
+        b.push(item(EBENE.B, HINWEIS.FUEHRERSCHEIN, wer, `Fahrer mit abgelaufenem Führerschein (seit ${bis.slice(8, 10)}.${bis.slice(5, 7)}.${bis.slice(0, 4)})`, { ablaufAm: bis }));
     }
     // Pas de lit : seulement quand la Baustelle en demande un. Signaler
     // « pas d'Unterkunft » sur un chantier de proximité serait du bruit,
