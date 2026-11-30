@@ -656,3 +656,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   staging 04:11:35Z→04:11:55Z, prod 04:17:19Z→04:17:38Z. Corps avant identiques 2 mondes (waechter_uhr_ticken e83a471b, notify_auto_taeglich_soll 39e67a59) → après bf334636 / 37bd4187, aufgabe_eskalation_fuehren 441c0460, _soll 2ba0cb2b. Job l2-fristen-glocken actif. Tick waechter staging 1.20 s.
 - Front : build 140 assets. staging 04:14:43Z→04:15:29Z ; prod 04:21:30Z→04:22:12Z, bundle index-CHAndSaJ.js. Carte 1238 / 5c29c4d71d43 INCHANGÉE. cmp prod dc4408c1… IDENTIQUE, staging 988ef557… IDENTIQUE. +5 : 0 cloche, 0 ligne d'erreur.
 - Interrupteurs : tous AUS à la pose.
+- Allumage train51 (sg-m8, un UPDATE) : material:miete_glocke_server_1130, notation:stellungnahme_erinnerung_1130, koordination:eskalation_server_1130, notify:auto_taeglich_vertagung_1130, notify:auto_taeglich_aushang_1130, team:antwort_im_thema_1130.
+  Avant : aufgabe_eskalation_soll = 0 ligne ; L2 ne pose que 07:00–19:59 Berlin ; notify-auto-taeglich à 06:41Z.
+  staging 04:29:19Z (1246/cac2586d9b30 → 1252/2fbb47d301e3, cmp 988ef557 IDENTIQUE avant/après) ; tick waechter staging 04:30 succès 1.48 s.
+  prod 04:33:37Z (1238/5c29c4d71d43 → 1244/0fd347faab53 = cible), cmp dc4408c1 IDENTIQUE, +5 : 0 cloche, 0 erreur.
