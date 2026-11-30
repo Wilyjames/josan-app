@@ -21,6 +21,7 @@ import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } fr
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js"; import { antwortThema, insAbteilungsFach } from "./antwortThema.js";   // 09.11 KOMM-12 : répondre à un message précis
+import { quittungAuto } from "../../lib/quittungAuto.js";   // G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130)
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
@@ -34,12 +35,12 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   const [topic, setTopic] = useState(t0);
   const [ed, setEd] = useState(null);   // G1 : { id, text } du message en cours de modification
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // 09.11 : la réponse en cours ; la bulle touchée
-  const box = useRef(null); const eingabe = useRef(null);
+  const box = useRef(null); const eingabe = useRef(null); const quitt = useRef(null);
   const [jetzt, setJetzt] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setJetzt(new Date()), 30000); return () => clearInterval(t); }, []);   // la fenêtre de 30 min se ferme d'elle-même
   const spr = activeLocale();
   useEffect(() => {
-    if (setMsgs && quittungFaellig({ quittiert, maId, msgs })) setMsgs((p) => alsGelesen(p, maId, true));
+    if (setMsgs && quittungFaellig({ quittiert, maId, msgs })) quittungAuto(quitt, "dispo:" + maId, msgs, alsGelesen(msgs, maId, true), () => setMsgs((p) => alsGelesen(p, maId, true)));
   }, [msgs, maId, quittiert, setMsgs]);
   // nuit 1121 (M8.ma) : la cloche « Neue Mitteilung » des messages lus se solde avec la quittance — en tâche de fond, sous interrupteur (dispoFaden.js)
   const glockeListe = glocke && glocke.list; const glockeLesen = glocke && glocke.markGelesen; const glockeVersucht = useRef(null);
