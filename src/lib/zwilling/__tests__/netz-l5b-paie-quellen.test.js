@@ -5,11 +5,15 @@
 //   S05 et S09 `antrag_neu` filtrée par l'art (`art`, ajout pur du noyau), B05 `urlaub_storniert`.
 //   ① (a) la vraie cloche de la bonne forme est reconnue comme leur source (ROUGE sur bec7b8b69e) ;
 //   ② (b) une cloche `antrag_neu` d'une autre art (ou sans art) n'est PAS reconnue ; l'ancienne source non plus ;
-//   ③ (c) le niveau reste 0, avec le schutz « paie », quel que soit le réglage ; aucune ligne au serveur ;
+//   ③ (c) M9 (30.11) : Inhaberin « oui les 7 » — le schutz « paie » est retiré : décidé à 1 (ou plus), le lien du
+//      code propose UNE ligne au niveau 1 pour sa vraie cloche, jamais plus ; au serveur, S05 et S09 restent muets (G1,
+//      la lage ne porte pas l'art) et B05 ne clôt qu'un dossier de clé « urlaub_storno_<id> »
+//      (hier : le niveau reste 0, avec le schutz « paie », quel que soit le réglage ; aucune ligne au serveur) ;
 //   ④ (d) aucun nom, aucun montant dans l'objet : les émetteurs ne mettent que l'id de la demande ;
 //   ⑤ le filtre `art` du noyau : un lien sans `art` ne change pas ; un fait sans art ne répond jamais à un lien à `art`.
 //  La reconnaissance (①) se prouve sur une COPIE de banc du lien sans schutz (le noyau saute tout lien à 0) :
-//  la définition (source, filtre, cible) est celle du code ; le code, lui, garde son schutz (③).
+//  la définition (source, filtre, cible) est celle du code ; depuis « oui les 7 » (30.11), le code n'a plus le schutz
+//  « paie » non plus (③ ; S09 garde « geld »).
 //  DONNÉES INVENTÉES. Aucun nom.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -89,19 +93,23 @@ describe("② (b) une autre art, aucune art, ou l'ancienne source : non reconnue
   });
 });
 
-describe("③ (c) le niveau reste 0, avec le schutz « paie », quel que soit le réglage", () => {
-  it("schutz « paie » dans le code ; S09 garde aussi « geld » ; le noyau coupe la paie", () => {
+describe("③ (c) sans schutz « paie » : niveau 1 sur décision, jamais plus ; au serveur, G1 pour S05 et S09", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : « le niveau reste 0, avec le schutz « paie », quel que soit le réglage »)
+  it("schutz « paie » retiré du code ; S09 garde « geld » ; le noyau coupe toujours la paie ; 0 → 0, 1 → 1, 3 → 1", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : « schutz « paie » dans le code »)
     expect(SCHUTZ.paie).toBe(STUFE.AUS);
-    for (const id of IDS) expect(draht(id).schutz, id).toContain("paie");
-    expect(draht("S09").schutz).toEqual(["paie", "geld"]);
+    for (const id of IDS) expect(draht(id).schutz || [], id).not.toContain("paie");   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : toContain("paie"))
+    expect(draht("S09").schutz).toEqual(["geld"]);   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : ["paie", "geld"])
     for (const id of IDS) for (const st of [0, 1, 2, 3]) {
-      expect(stufeVon(draht(id), { [id]: st }).stufe, `${id}@${st}`).toBe(STUFE.AUS);
+      expect(stufeVon(draht(id), { [id]: st }).stufe, `${id}@${st}`).toBe(st === 0 ? STUFE.AUS : STUFE.VORSCHLAGEN);   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : toujours STUFE.AUS)
     }
   });
-  it("le lien du code, décidé à 3, ne propose rien pour sa vraie cloche", () => {
-    for (const id of IDS) expect(antwort([draht(id)], QUELLE_FUER[id], { [id]: 3 }).filter((p) => p.draht === id), id).toEqual([]);
+  it("le lien du code, décidé à 3, propose UNE ligne au niveau 1 pour sa vraie cloche ; décidé à 0, rien", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : « ne propose rien »)
+    for (const id of IDS) {
+      const p = antwort([draht(id)], QUELLE_FUER[id], { [id]: 3 }).filter((x) => x.draht === id);   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : toEqual([]))
+      expect(p.map((x) => [x.tun, x.ablauf, x.stufe]), id).toEqual([[...ZIEL[id], STUFE.VORSCHLAGEN]]);
+      expect(antwort([draht(id)], QUELLE_FUER[id], { [id]: 0 }).filter((x) => x.draht === id), id).toEqual([]);
+    }
   });
-  it("au serveur : toutes les décisions à 1, les vraies cloches et un Urlaubsantrag ouvert → aucune ligne S05, S09, B05", () => {
+  it("au serveur : toutes les décisions à 1, les vraies cloches et un Urlaubsantrag ouvert → S05 et S09 muets (G1), B05 une ligne « beenden » au niveau 1", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) (hier : « aucune ligne S05, S09, B05 »)
     const ent = Object.entries(ENTSCHEIDUNGEN.entscheidungen).map(([draht_id, e]) => ({ draht_id, ...e, stufe: 1 }));
     const glocken = Object.values(QUELLE_FUER).map(({ typ, objekt }) => ({ typ, objekt }));
     const dossiers = [{ id: "funktion_folge:urlaub_antrag:urlaub_storno_a1764572400000", modell: "urlaub_antrag",
@@ -109,7 +117,9 @@ describe("③ (c) le niveau reste 0, avec le schutz « paie », quel que soit le
     const r = netzLauf({ lage: { heute: "2026-12-01", feiertage: [], funktionen: FIX.funktionen, aufgaben: [], ablaeufe: ABLAEUFE,
       entscheidungen: ent, glocken, ereignisse: [], dossiers }, register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
     expect(r.zeilen.length).toBeGreaterThan(0);
-    expect(r.zeilen.filter((z) => IDS.includes(z.draht_id))).toEqual([]);
+    expect(r.zeilen.filter((z) => ["S05", "S09"].includes(z.draht_id))).toEqual([]);   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) : G1, la lage ne porte pas l'art (hier : S05, S09 et B05)
+    expect(r.zeilen.filter((z) => z.draht_id === "B05").map((z) => ({ ...z }))).toEqual([   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S09, B05 sans schutz paie) : B05 ouvert, clôt le dossier de même clé (hier : aucune ligne)
+      { tun: "beenden", ablauf_id: "urlaub_antrag", nr: null, anlass: "urlaub_storniert:urlaub-storno:a1764572400000", quelle: "glocke:urlaub_storniert", draht_id: "B05", stufe: 1 }]);
     for (const z of r.zeilen) expect(z.stufe).toBeLessThanOrEqual(STUFE.VORSCHLAGEN);
   });
   it("S05 et S09 portent la marque G1 (serverPruefbar: false) : la lage ne dit pas l'art", () => {

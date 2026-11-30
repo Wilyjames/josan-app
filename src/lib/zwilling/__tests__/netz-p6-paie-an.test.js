@@ -1,16 +1,19 @@
 // ============================================================
 //  BANC · NETZ P6 (M9, 30.11.2026) — « alles an » (Inhaberin), recadré par la coordination : S47 et R38 SEULS
 //  passent au niveau 1 ; les 9 autres liens de paie restent coupés.
+//  M9 (30.11, 07:45Z) : Inhaberin « oui les 7 », directement en session M9 — S05, S08, S09, F01, F02, R37 et B05 perdent
+//  aussi le schutz « paie » (banc : netz-paie-7.test.js). Il ne reste ICI que S06 et F19 coupés (hier : les 9).
 //   ① S47 et R38 : même source, même cible, même effet qu'avant, SANS schutz ; décidés à 1 → niveau 1 ; jamais
 //      au-dessus de 1 (STUFE_FREIGEGEBEN) ; à 0 → rien ;
-//   ② les 9 autres (S05, S06, S08, S09, F01, F02, F19, R37, B05) : définition À L'OCTET de 767d2c0d01, schutz
-//      « paie », niveau 0 quel que soit le réglage ; le noyau garde SCHUTZ.paie = 0 ;
+//   ② S06 et F19 (hier : les 9 autres) : définition À L'OCTET de 767d2c0d01, schutz « paie », niveau 0 quel que
+//      soit le réglage ; le noyau garde SCHUTZ.paie = 0 ;
 //   ③ G2 tient : aucun groupe « antrag » (noyau, edge, migrations) ; un fait « antrag:… » est écarté ;
-//   ④ la carte : avec les décisions D1 d'aujourd'hui, EXACTEMENT les 115 lignes d'avant (même empreinte que P4) ;
-//      avec S47 et R38 décidés à 1, la différence est EXACTEMENT leurs deux lignes ; toute ligne ≤ 1 ;
+//   ④ la carte : avec les décisions D1 d'aujourd'hui (les 7 et S47/R38 y sont à 0), EXACTEMENT les 115 lignes
+//      d'avant (même empreinte que P4) ; avec S47 et R38 décidés à 1, la différence est EXACTEMENT leurs deux lignes ;
+//      S06 et F19, même décidés à 1, ne produisent rien ; toute ligne ≤ 1 ;
 //   ⑤ aucun montant, aucun nom : les deux lignes ne portent que le créneau (S47) ou l'id de la demande (R38) ;
 //      l'émetteur de R38 ne met que l'id dans l'objet ; témoin : un nom planté se verrait ;
-//   ⑥ la décision à écrire (docs/netz/PAIE-LIENS-VORSCHLAG.json) : S47 et R38 à 1, les 9 autres à 0, F19 à 0
+//   ⑥ la décision à écrire (docs/netz/PAIE-LIENS-VORSCHLAG.json) : S47, R38 et les 7 à 1 ; S06 et F19 à 0, F19
 //      avec sa raison ; non écrite en base (D1 inchangé).
 //  DONNÉES INVENTÉES. Aucun nom.
 // ============================================================
@@ -29,7 +32,7 @@ const RACINE = process.cwd();
 const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
 const sqlCode = (t) => t.split("\n").map((l) => l.replace(/--.*$/, "")).join("\n");
 const AN = ["S47", "R38"];
-const BLEIBEN = ["S05", "S06", "S08", "S09", "F01", "F02", "F19", "R37", "B05"];
+const BLEIBEN = ["S06", "F19"];   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S08, S09, F01, F02, R37, B05 sans schutz paie) : seuls S06 et F19 restent paie (hier : ["S05", "S06", "S08", "S09", "F01", "F02", "F19", "R37", "B05"])
 const draht = (id) => DRAHT_VORSCHLAEGE.find((d) => d.id === id);
 const plain = (d) => JSON.parse(JSON.stringify(d));
 
@@ -67,7 +70,7 @@ describe("① S47 et R38 : sans schutz, niveau 1 sur décision", () => {
   });
 });
 
-describe("② les 9 autres liens de paie : inchangés, coupés", () => {
+describe("② S06 et F19, les liens de paie qui restent : inchangés, coupés", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S08, S09, F01, F02, R37, B05 sans schutz paie) (hier : « les 9 autres liens de paie »)
   it("définition à l'octet de 767d2c0d01, schutz « paie »", () => {
     for (const id of BLEIBEN) {
       expect(plain(draht(id)), id).toEqual(VORHER[id]);
@@ -143,7 +146,7 @@ describe("④ la carte du noyau", () => {
     for (const z of nach.zeilen) expect(z.stufe <= STUFE.VORSCHLAGEN, z.draht_id).toBe(true);
     expect(nach.zeilen.filter((z) => BLEIBEN.includes(z.draht_id))).toEqual([]);
   });
-  it("même décidés à 1 (ou 3), les 9 autres ne produisent rien", () => {
+  it("même décidés à 1 (ou 3), S06 et F19 ne produisent rien", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S08, S09, F01, F02, R37, B05 sans schutz paie) (hier : « les 9 autres »)
     const alle = ENT.map((e) => ([...AN, ...BLEIBEN].includes(e.draht_id) ? { ...e, stufe: 1 } : e));
     const r = lauf(alle);
     expect(r.zeilen.filter((z) => BLEIBEN.includes(z.draht_id))).toEqual([]);
@@ -201,10 +204,10 @@ describe("⑤ aucun montant, aucun nom", () => {
 
 describe("⑥ la décision à écrire (non écrite en base)", () => {
   const V = JSON.parse(lies("docs/netz/PAIE-LIENS-VORSCHLAG.json"));
-  it("S47 et R38 à 1 ; les 9 autres à 0 ; F19 à 0 avec la raison du doublon S48 ; la source de la décision", () => {
-    expect(V.vorschlag).toEqual({ S05: 0, S06: 0, S08: 0, S09: 0, S47: 1, F01: 0, F02: 0, F19: 0, R37: 0, R38: 1, B05: 0 });
+  it("S47, R38 et les 7 à 1 ; S06 et F19 à 0 ; F19 avec la raison du doublon S48 ; la source de la décision", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S08, S09, F01, F02, R37, B05 sans schutz paie) (hier : « les 9 autres à 0 »)
+    expect(V.vorschlag).toEqual({ S05: 1, S06: 0, S08: 1, S09: 1, S47: 1, F01: 1, F02: 1, F19: 0, R37: 1, R38: 1, B05: 1 });   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S08, S09, F01, F02, R37, B05 sans schutz paie) (hier : les 7 à 0)
     expect(V.grund.F19).toMatch(/S48/);
-    expect(V.quelle).toMatch(/Inhaberin 30\.11 « alles an »/);
+    expect(V.quelle).toMatch(/Inhaberin 30\.11, direkt in der Sitzung M9 : « oui les 7 »/);   // M9 (30.11) : Inhaberin « oui les 7 » (S05, S08, S09, F01, F02, R37, B05 sans schutz paie) (hier : /Inhaberin 30\.11 « alles an »/)
     expect(V._status).toMatch(/NICHT IN DER BASIS/);
     for (const id of Object.keys(V.vorschlag)) expect(ENTSCHEIDUNGEN.entscheidungen[id], id).toEqual({ entscheidung: "ja", stufe: 0 });
   });

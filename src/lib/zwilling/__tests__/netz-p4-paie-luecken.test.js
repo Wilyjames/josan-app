@@ -1,10 +1,12 @@
 // ============================================================
 //  BANC · NETZ P4 (M9, 30.11.2026) — les trous de la PAIE et des signaux à créer. Concept et propositions SEULEMENT.
 //   ① FEHLENDE_SIGNALE cohérent : une entrée est ouverte, `geliefert` ou `ausserhalb`, jamais deux ; S45
-//      (Eingangsrechnung) est HORS APP (Inhaberin 29.11) ; il ne reste d'ouvert que S11 (Auslagen) ;
+//      (Eingangsrechnung) est HORS APP (Inhaberin 29.11) ; S11 (Auslagen) aussi (Inhaberin 30.11) : plus AUCUNE
+//      entrée ouverte (hier : S11 seul ouvert) ;
 //   ② un signal `ausserhalb` n'est fourni par AUCUNE migration ni aucun inverse ;
-//   ③ la PROPOSITION des liens de paie (docs/netz/PAIE-LIENS-VORSCHLAG.json) : exactement les 11 liens `paie`,
-//      chacun ≤ 1, jamais appliquée (aucun code ne la lit ; D1 inchangé ; le noyau coupe toujours la paie) ;
+//   ③ la PROPOSITION des liens de paie (docs/netz/PAIE-LIENS-VORSCHLAG.json) : les 11 liens de paie d'origine,
+//      chacun ≤ 1, jamais appliquée (aucun code ne la lit ; D1 inchangé ; le noyau coupe toujours la paie). Depuis
+//      P6 et « oui les 7 » (Inhaberin 30.11), seuls S06 et F19 portent encore `paie` dans le code ;
 //   ④ aucun champ montant n'est lu : garde statique sur le noyau, l'edge et les migrations / inverses netz ;
 //      les documents P4 ne portent aucun montant ;
 //   ⑤ carte égale : le noyau, avec les décisions D1 et sans clé, produit EXACTEMENT les lignes d'avant P4.
@@ -25,7 +27,8 @@ const RACINE = process.cwd();
 const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
 const da = (p) => fs.existsSync(path.join(RACINE, p));
 const VORSCHLAG_PFAD = "docs/netz/PAIE-LIENS-VORSCHLAG.json";
-const PAIE_IDS = ["S05", "S06", "S08", "S09", "S47", "F01", "F02", "F19", "R37", "R38", "B05"]; const AN_P6 = ["S47", "R38"];   // M9 P6 (30.11) : les deux liens de paie dont le schutz est retiré (Inhaberin « alles an », recadrage coordination)
+const PAIE_IDS = ["S05", "S06", "S08", "S09", "S47", "F01", "F02", "F19", "R37", "R38", "B05"]; const AN_P6 = ["S47", "R38"];
+const AN_7 = ["S05", "S08", "S09", "F01", "F02", "R37", "B05"]; const OFFEN = [...AN_P6, ...AN_7];   // M9 (30.11) : Inhaberin « oui les 7 » : les 7 liens dont le schutz paie est retiré ; S06 et F19 restent paie (hier : AN_P6 seuls ouverts)   // M9 P6 (30.11) : les deux liens de paie dont le schutz est retiré (Inhaberin « alles an », recadrage coordination)
 const sqlCode = (t) => t.split("\n").map((l) => l.replace(/--.*$/, "")).join("\n");
 const jsCode = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => l.replace(/(^|[^:"'])\/\/.*$/, "$1")).join("\n");
 const NETZ_SQL = [
@@ -50,9 +53,10 @@ describe("① FEHLENDE_SIGNALE cohérent", () => {
     expect(FEHLENDE_SIGNALE.find((f) => f.von === s45.von)).toEqual({ von: "ereignis:rechnung:eingang", fehlt: "Signal Eingangsrechnung eingegangen",
       ausserhalb: "Eingangsrechnungen werden außerhalb der App erfasst (Inhaberin 29.11)" });
   });
-  it("il ne reste d'OUVERT (à poser) que S11 Auslagen ; S11 n'a pas de migration (concept seulement)", () => {
-    expect(FEHLENDE_SIGNALE.filter((f) => !f.geliefert && !f.ausserhalb).map((f) => f.von)).toEqual(["ereignis:antrag:auslagen"]);
-    expect(FEHLENDE_SIGNALE.filter((f) => f.ausserhalb).map((f) => f.von)).toEqual(["ereignis:rechnung:eingang"]);
+  it("plus AUCUNE entrée ouverte : S11 Auslagen est hors app ; S11 n'a pas de migration (concept seulement)", () => {   // M9 (30.11) : S11 HORS APP, Inhaberin 30.11 (hier : « il ne reste d'OUVERT que S11 »)
+    expect(FEHLENDE_SIGNALE.filter((f) => !f.geliefert && !f.ausserhalb).map((f) => f.von)).toEqual([]);   // M9 (30.11) : S11 HORS APP, Inhaberin 30.11 (hier : ["ereignis:antrag:auslagen"])
+    expect(FEHLENDE_SIGNALE.filter((f) => f.ausserhalb).map((f) => f.von)).toEqual(["ereignis:antrag:auslagen", "ereignis:rechnung:eingang"]);   // M9 (30.11) : S11 HORS APP, Inhaberin 30.11 (hier : ["ereignis:rechnung:eingang"])
+    expect(FEHLENDE_SIGNALE.find((f) => f.von === "ereignis:antrag:auslagen").ausserhalb).toMatch(/außerhalb der App.*Inhaberin 30\.11/);   // M9 (30.11) : S11 HORS APP, Inhaberin 30.11 (hier : ouvert)
     expect(da("docs/netz/S11-AUSLAGEN-KONZEPT.md")).toBe(true);
     for (const p of NETZ_SQL) expect(sqlCode(lies(p)), p).not.toContain("'antrag:auslagen'");
   });
@@ -72,9 +76,10 @@ describe("② un signal hors app n'est fourni par aucune migration", () => {
 describe("③ la proposition des liens de paie : ≤ 1, jamais appliquée", () => {
   let V = null;
   beforeAll(() => { V = JSON.parse(lies(VORSCHLAG_PFAD)); });
-  it("exactement les 11 liens `paie` du code, chacun proposé à 0 ou 1, chacun avec sa raison", () => {
+  it("les 11 liens de paie d'origine proposés à 0 ou 1, chacun avec sa raison ; seuls S06 et F19 gardent `paie`", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (hier : « exactement les 11 liens `paie` du code »)
     const paie = DRAHT_VORSCHLAEGE.filter((d) => (d.schutz || []).includes("paie")).map((d) => d.id);
-    expect(paie).toEqual(PAIE_IDS.filter((id) => !AN_P6.includes(id)));   // M9 P6 (30.11) : S47 et R38 n'ont plus de schutz paie (hier : les 11)
+    expect(paie).toEqual(PAIE_IDS.filter((id) => !OFFEN.includes(id)));   // M9 (30.11) : Inhaberin « oui les 7 » : S47, R38 et les 7 n'ont plus de schutz paie, reste ["S06", "F19"] (hier : PAIE_IDS sans AN_P6 ; avant P6 : les 11)
+    expect(paie).toEqual(["S06", "F19"]);   // M9 (30.11) : Inhaberin « oui les 7 » (hier : les 9)
     expect(Object.keys(V.vorschlag)).toEqual(PAIE_IDS);
     expect(Object.keys(V.grund)).toEqual(PAIE_IDS);
     for (const id of PAIE_IDS) expect([STUFE.AUS, STUFE.VORSCHLAGEN], id).toContain(V.vorschlag[id]);
@@ -82,7 +87,7 @@ describe("③ la proposition des liens de paie : ≤ 1, jamais appliquée", () =
   });
   it("non appliquée : D1 garde « ja, stufe 0 » ; le noyau coupe toujours la paie ; aucun code ne lit la proposition", () => {
     for (const id of PAIE_IDS) expect(ENTSCHEIDUNGEN.entscheidungen[id], id).toEqual({ entscheidung: "ja", stufe: 0 });
-    for (const id of PAIE_IDS) expect(stufeVon(DRAHT_VORSCHLAEGE.find((d) => d.id === id), { [id]: V.vorschlag[id] }).stufe, id).toBe(AN_P6.includes(id) ? STUFE.VORSCHLAGEN : STUFE.AUS);   // M9 P6 (30.11) : S47 et R38 suivent la décision (1), les 9 autres restent coupés (hier : tous coupés)
+    for (const id of PAIE_IDS) expect(stufeVon(DRAHT_VORSCHLAEGE.find((d) => d.id === id), { [id]: V.vorschlag[id] }).stufe, id).toBe(OFFEN.includes(id) ? STUFE.VORSCHLAGEN : STUFE.AUS);   // M9 (30.11) : Inhaberin « oui les 7 » : les 7 suivent aussi la proposition (1) ; S06 et F19 coupés (hier : AN_P6 seuls)   // M9 P6 (30.11) : S47 et R38 suivent la décision (1), les 9 autres restent coupés (hier : tous coupés)
     const leser = [];
     const gehen = (dir) => {
       for (const e of fs.readdirSync(path.join(RACINE, dir), { withFileTypes: true })) {
@@ -142,14 +147,14 @@ describe("⑤ carte égale : sans clé, le noyau produit exactement ce qu'il pro
     const r = netzLauf({ lage: lage(ENT), register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
     expect({ zeilen: r.zeilen.length, karte: karte(r) }).toEqual(VORHER);
   });
-  it("toute ligne reste ≤ 1 ; aucun lien de paie ne produit, même décidé à 1 ; le fait hors app S45 reste sans source", () => {
+  it("toute ligne reste ≤ 1 ; aucun lien encore paie (S06, F19) ne produit, même décidé à 1 ; le fait hors app S45 reste sans source", () => {   // M9 (30.11) : Inhaberin « oui les 7 » (hier : « aucun lien de paie ne produit »)
     const tout1 = ENT.map((e) => (PAIE_IDS.includes(e.draht_id) ? { ...e, stufe: 1 } : e));
     for (const ent of [ENT, tout1]) {
       const r = netzLauf({ lage: lage(ent), register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
       expect(r.zeilen.length).toBeGreaterThan(0);
       for (const z of r.zeilen) expect(z.stufe <= STUFE.VORSCHLAGEN, z.draht_id).toBe(true);
-      expect(r.zeilen.filter((z) => PAIE_IDS.includes(z.draht_id) && !AN_P6.includes(z.draht_id))).toEqual([]);   // M9 P6 (30.11) : seuls S47 et R38 peuvent produire (hier : aucun lien de paie)
-      expect(r.zeilen.some((z) => ["monatsabschluss_lohn", "urlaub_antrag", "vorschuss"].includes(z.ablauf_id) && !AN_P6.includes(z.draht_id))).toBe(false);
+      expect(r.zeilen.filter((z) => PAIE_IDS.includes(z.draht_id) && !OFFEN.includes(z.draht_id))).toEqual([]);   // M9 (30.11) : Inhaberin « oui les 7 » : seuls S06 et F19 restent sans ligne (hier : PAIE_IDS sans AN_P6)   // M9 P6 (30.11) : seuls S47 et R38 peuvent produire (hier : aucun lien de paie)
+      expect(r.zeilen.some((z) => ["monatsabschluss_lohn", "urlaub_antrag", "vorschuss"].includes(z.ablauf_id) && !OFFEN.includes(z.draht_id))).toBe(false);   // M9 (30.11) : Inhaberin « oui les 7 » (hier : !AN_P6)
     }
   });
 });

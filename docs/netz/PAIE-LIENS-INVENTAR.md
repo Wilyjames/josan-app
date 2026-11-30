@@ -162,3 +162,38 @@ La coordination a transmis l'ouverture de TOUS les liens de paie (retrait du `sc
 F01, F02, F19, R37 et B05). Dans cette session, le retrait de ce garde-fou a été REFUSÉ par le contrôle des
 permissions. Une consigne relayée par un agent ne vaut pas accord de l'utilisatrice. Rien n'est donc ouvert : les 9 liens
 gardent `schutz: ["paie"]` et le niveau 0. Le geste attend l'accord explicite de la propriétaire, dans la session.
+
+## 7. Nachtrag 30.11 : « oui les 7 » (Inhaberin, directement en session M9)
+
+Le 30.11 vers 07:45Z, la propriétaire a répondu ELLE-MÊME dans la session M9 : « 1 oui les 7 ». Cet accord lève la
+réserve du point 6c : le geste n'est plus une consigne relayée.
+
+- **Code** (commit `619cd38d36`, `src/lib/zwilling/drahtVorschlaege.js`) : le `schutz: ["paie"]` est retiré de
+  **S05, S08, S09, F01, F02, R37 et B05**. Source, cible, effet, `art`, `wenn` et `serverPruefbar` sont inchangés.
+  S09 garde `schutz: ["geld"]` (plafond 1). Le noyau est inchangé : `SCHUTZ.paie = 0`, `STUFE_FREIGEGEBEN = 1`.
+- **Restent coupés** : **S06** (l'objet peut porter un nom, et le même type dit le retrait) et **F19** (doublon de S48).
+  `schutz: ["paie"]`, niveau 0 quel que soit le réglage.
+- **R37** : la propriétaire a dit « oui » pour que l'AU reçue soit visible par la Leitung et le Büro. La ligne ne porte
+  que le fait : `au_eingegangen:au-eingegangen:<id de la demande>`, sans nom ni diagnostic.
+- **S11 Auslagen** : HORS APP (« oui », Inhaberin 30.11). L'entrée de FEHLENDE_SIGNALE porte `ausserhalb`. Il ne
+  reste plus AUCUNE entrée ouverte dans FEHLENDE_SIGNALE. Le concept `S11-AUSLAGEN-KONZEPT.md` reste pour mémoire.
+
+Ce qui reste vrai et doit être dit :
+
+- **S05, S08 et S09 sont muets au serveur** (G1, `serverPruefbar: false`) : la lage ne transmet d'une Glocke
+  `antrag_neu` que le type et l'id, pas l'art de la demande. Même décidés à 1, la fonction edge n'écrit aucune ligne
+  pour eux. Pour qu'ils vivent au serveur, il faudrait que la lage porte l'art (une migration, non écrite).
+- **B05 ne clôture presque rien** : la fin `urlaub-storno:<id>` n'a pas la même clé que le départ `antrag:<id>`.
+  Elle ne clôt qu'un dossier dont la clé finit par `urlaub_storno_<id>`.
+- **F01 et F02** : leur condition (« arbeitsunfähig », « genehmigt und Schichten geplant ») n'est pas jugée au serveur.
+  Elle n'est montrée qu'à la GF, dans la proposition ; c'est elle qui accepte ou rejette.
+- Rien ne dépasse 1 : chaque ligne est une proposition.
+
+La décision à écrire est dans `PAIE-LIENS-VORSCHLAG.json` : les 7, S47 et R38 à 1 ; S06 et F19 à 0. Elle n'est PAS en
+base : la propriétaire l'écrit en session Leitung par `tagesbericht_draht_entscheiden`, APRÈS le redéploiement de la
+fonction edge `netz-vorschlaege`, qui embarque `drahtVorschlaege.js`. Tant que la décision D1 vaut 0, rien ne change
+(même carte de 115 lignes).
+
+Bancs : `src/lib/zwilling/__tests__/netz-paie-7.test.js` (nouveau), et, mis en accord : netz-p6-paie-an.test.js,
+netz-p4-paie-luecken.test.js, netz-l5b-paie-quellen.test.js, verdrahtung.test.js. Invariance de la paie :
+`src/__tests__/l5b/paie-unveraendert.test.jsx`.
