@@ -65,3 +65,4 @@ Vollständig (JAMAIS JOUÉ D'OFFICE) : `supabase/rollback/20261130170210_psa_aus
 - Ausgabe zurücknehmen / stornieren (Fehlerfassung) : heute keine Tür ; eine falsche Ausgabe erinnert einmal.
 - Bestand abbuchen bei Ausgabe (`psa_artikel.bestand` lebt im KV `state:verwaltung`).
 - Eine Unterschrift als Bild (Signaturfeld) : heute zählt der angemeldete Klick, wie bei `psaq`.
+- M9 (30.11) : Storno und Bestandsabbuchung sind gebaut, unter eigenem Schalter `psa:ausgabe_storno_bestand_1201` (AUS) — Fiche `docs/schalter/psa-ausgabe-storno-bestand-1201.md`, Migration `20261130235200_psa_ausgabe_storno.sql`.
