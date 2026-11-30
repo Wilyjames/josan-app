@@ -25,6 +25,11 @@ update public.app_config set value = value || '{"fuhrpark:tuev_periode_server_11
 
 ## Rücksprung
 `value - 'fuhrpark:tuev_periode_server_1130'` (nie DELETE). Vollständig : die Inverse (Körper von 198100, `_fz_zeitpunkt` weg).
+**Reihenfolge (Regel)** : ERST die Inverse von 198400, DANN die von 198100 — nie die Inverse von 198100 allein. Beide
+schreiben `fuhrpark_protokoll_pflicht` neu : die Inverse von 198400 gibt den Körper von 198100 zurück (und nimmt
+`_fz_zeitpunkt` weg), die von 198100 den Prod-Körper davor (196200, `b93c29ad…`). Allein gespielt überschriebe die
+Inverse von 198100 auch die TÜV-Prüfung von 198400 (still, `_fz_zeitpunkt` bliebe verwaist), und eine spätere Inverse
+von 198400 setzte 198100 wieder ein.
 
 ## Bank
 `src/__tests__/v4-g4/tuev-periode-bearbeiten-pglite.test.js`.
