@@ -26,7 +26,7 @@ import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../b
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
-import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
+import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -550,7 +550,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const lnRec = lnRecMitInhalt(lnState[key]);
   const darfLn = !sak || binSakra;
   const lnZu = dd && lnMonatZu && lnMonatZu[monthKey(dd)] === true;
-  const anw = anwesen[e.id];
+  const anw = anwesenVon(anwesen, e);   // AUDIT A1 : sous zeitbefund:anwesen_folgt_person_1121, pas l'état de l'ancien occupant du poste
   const team = binSakra ? all.filter((x) => x.block === e.block && x.tag === d && !istIchZelle(x, name, me && me.id)) : [];
   const istRec = ist[e.id];
   const antwortBar = !abw && !vorbei && geplant && (!bst.sperre || bst.sperre === "nach_versand") && ["offen", "geaendert", "pendeln"].includes(bst.st); const okSperre = bst.sperre === "nach_versand" && !gesperrt ? tt(NACH_VERSAND_TEXT) : gesperrt;   // 22.11 (n°559) : seul « Bestätigen » est refusé après l'envoi
@@ -681,7 +681,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               <div data-anker="mitarbeiter-sakra-team">
                 <p className="mx-hint2"><Emo z="⭐" /> {tt("Team melden (Sakra):")} {tt("wer war wirklich da?")}</p>
                 {team.map((k2) => {
-                  const a2 = anwesen[k2.id];
+                  const a2 = anwesenVon(anwesen, k2);
                   const st2 = a2 && (typeof a2 === "object" ? a2.st : a2);
                   return (
                     <div key={k2.id} className="mx-sd-r">
