@@ -133,11 +133,13 @@ export const LESER = {
   "supabase/migrations/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid.sql": [5, "filtre", "kvs_wa_paritaet : kv sans « # », fehler_24h sans leur empreinte"],
   "supabase/migrations/20261130040000_client_fehler_zaehler.sql": [1, "nennt", "liste des noms de clé du compteur d'erreurs client (train50) ; ne lit pas la valeur"],
   "supabase/migrations/20261130180000_hf_b6bis_kv_tabellen_lesen_maid.sql": [6, "filtre", "kv_tabellen_lesen (branche tables, domaine wa) : clés par nom des tables, clés ^[^_#]+# du KV telles quelles"],
+  "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql": [5, "nom", "G4-fix : bestaetigung_erinnern et bestaetigung_einsatzplanung_erinnern re-émis (dernière déf.) — lecture de state:wa inchangée (corps de 150200 / 180100, + « gesendet » dans daten)"],
   "supabase/rollback/20261123110000_homonym_conf2_fusion_inverse.sql": [1, "nennt", "inverse (commentaire)"],
   "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
+  "supabase/rollback/20261130198600_g4fix_glocke_neues_senden_inverse.sql": [5, "nom", "inverse G4-fix : les corps de 150200 / 180100 (JAMAIS JOUÉ D'OFFICE)"],
 };
 /** Lecteurs INDIRECTS (ne nomment pas state:wa : la reçoivent par une liste importée ou un paramètre). */
 export const INDIREKT = {
