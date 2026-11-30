@@ -2072,6 +2072,16 @@
    "fiche": "docs/schalter/lohn-urlaub-feiertage-einstellungen-1128.md",
    "migration": "20261128420000_urlaub_hausfeiertage_lesen.sql",
    "bemerkung": "30.11 (triage des bancs rouges) : couverture seule — fichier NON TENU pour prod/staging (null = AUS, la fiche : « Seule la valeur an allume »). Valeur voulue à confirmer par la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung:abgelehnt_ohne_ersatz_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/bestaetigung-abgelehnt-ohne-ersatz-1130.md",
+   "migration": "20261130101000_l1_abgelehnt_ohne_ersatz.sql",
+   "bemerkung": "30.11 (M3 lot L1 vague 2, C02) : issue « offen ohne Ersatz » et escalade J-1, job l1-abgelehnt-ohne-ersatz ; AUS (clé absente) = le tick ne fait rien."
   }
 ]
 }
