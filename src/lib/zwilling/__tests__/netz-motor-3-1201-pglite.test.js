@@ -24,6 +24,7 @@ const lies = (d, f) => {
 };
 const N13 = lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql");
 const N14 = lies("migrations", "20261201001400_netz_motor_lauf_reserven.sql");
+const T32 = lies("migrations", "20261201003200_netz_steuerung_tor.sql");   // M9 (01.12) lot E : la garde de la Steuerung, posée après motor-3 (hier : absent)
 const N15 = lies("migrations", "20261201001500_netz_motor_schutz_einstellungen_3.sql");
 const N16 = lies("migrations", "20261201001600_netz_motor_lauf_reserven_3.sql");
 const I15 = lies("rollback", "20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql");
@@ -280,7 +281,7 @@ describe("NETZ · moteur, réserves M3 sur motor-2 (20261201001500, 001600)", ()
     expect(await setzen({ max_glocken_pro_empfaenger_tag: 3 })).toMatchObject({ werte: { max_glocken_pro_empfaenger_tag: 3 } });
     expect(await setzen({ max_glocken_pro_empfaenger_tag_x: 3 })).toMatch(/^22023 /);
     expect((await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_einstellungen_setzen(jsonb,text,integer)'::regprocedure")).s)
-      .toBe(korpus(N13, "netz_motor_einstellungen_setzen"));
+      .toBe(korpus(T32, "netz_motor_einstellungen_setzen") || korpus(N13, "netz_motor_einstellungen_setzen"));   // M9 (01.12) lot E sur motor-3 : 003200 (s'il est là) pose le corps de 001300 + sa ligne de garde ; motor-3 ne le redéfinit pas (hier : korpus(N13, …) seul)
     const messung = {};
     for (const [nGF, maxLauf, ab] of [[2, 10, 20], [5, 4, 40]]) {   // (des jours à part : les compteurs du jour des autres cas ne s'y mêlent pas)
       await ausgang({ "netz:testmodus_1201": "aus", "netz:stufen_1201": "aus" });
