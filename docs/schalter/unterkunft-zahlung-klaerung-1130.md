@@ -11,6 +11,7 @@ Constat : mettre une échéance de loyer « In Klärung » fait taire la cloche 
 | « geklärt » | statut levé, trace au Verlauf | idem + retrait de cette cloche (retrait logique, pas de DELETE) |
 
 Décideur : la Geschäftsführung (`chefin`), qui décide du logement (C17) ; elle a la vue `unterkunft` et le droit d'écrire « geklärt ».
+L'instant de la mise en Klärung (`daten.seit`, le jour dans le texte) fait de chaque Klärung un avis neuf : sous `glocke:keine_auferstehung_1064` (AN), une seconde Klärung de la même échéance n'est pas avalée comme réémission identique de la cloche retirée.
 Aucun montant écrit, la ligne de paiement garde sa forme. L'id ne tombe pas sous le balayage `uk-zahlung:%` (écran, `uk_fristen_glocken`).
 
 **Allumer** : `update public.app_config set value = value || '{"unterkunft:zahlung_klaerung_1130":"an"}'::jsonb where key = 'read_from';`

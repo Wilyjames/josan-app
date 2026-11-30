@@ -62,6 +62,18 @@ describe("F4 ③ C17 · « In Klärung » a un décideur", () => {
     expect(z.status).toBe("");
     expect(zurueck).toContain("uk-zahlung-klaerung:" + zId);
   });
+  it("une seconde Klärung après « geklärt » est un avis NEUF (daten.seit) : la garde 1064 ne l'avale pas", async () => {
+    const { zahlungKlaerungGlocke } = await import("../../modules/unterkunft/zahlungKlaerung.js");
+    const z = { id: zId, monat: "2026-11" };
+    const a = zahlungKlaerungGlocke({ zahlung: z, grund: "Grund", seit: "2026-11-30T08:00:00.000Z" });
+    const b = zahlungKlaerungGlocke({ zahlung: z, grund: "Grund", seit: "2026-11-30T09:30:00.000Z" });
+    expect(a.id).toBe(b.id);
+    expect(a.daten).not.toEqual(b.daten);
+    expect(a.text).toContain("(seit 30.11.2026)");
+    await unterkunftZahlungRepository.klaerung(zId, true, A, "Grund");
+    await ruhe();
+    expect(klaer()[0].daten.seit).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+  });
   it("le décideur peut agir : vue « unterkunft » au menu et droit d'écrire « geklärt »", () => {
     expect(ansichtenVon("chefin")).toContain("unterkunft");
     expect(darfSchreiben("unterkunft", "chefin", null)).toBe(true);
