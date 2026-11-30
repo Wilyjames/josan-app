@@ -45,7 +45,7 @@ const browser = (todos, zeit, an) => {
 
 const rot = {}, gruen = {};
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261130198200_g4_eskalation_episode.sql"] });   // vague 4 G4 : 198200 repart de ce corps (banc v4-g4) — hors de ce monde
   await db.exec(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing;
     update public.app_config set value = value || '{"koordination:eskalation_server_1130":"an"}'::jsonb where key = 'read_from'`);
   await schalter(true);

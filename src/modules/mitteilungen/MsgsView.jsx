@@ -23,7 +23,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { INVITE_AN_MITARBEITER, themenSatz } from "../schale/mitteilung-themen.js";
 import { sortiereChatListe } from "./chatListe.js";
 import { ChatLeer, MaTon } from "./components/MitteilungenChatTeile.jsx";
-import { eigeneNachricht } from "./eigeneNachricht.js";   // A3-app-T5-03, sous interrupteur AUS
+import { eigeneNachricht } from "./eigeneNachricht.js"; import { quittungAuto } from "../../lib/quittungAuto.js";   // A3-app-T5-03, sous interrupteur AUS · G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130, même ligne : les numéros de ligne restent)
 import { Avatar, Empty, I, SchwarzesBrett } from "../../legacy/App.jsx";
 const {useEffect,useRef,useState}=React;
 
@@ -60,9 +60,9 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
     );   // Inhaber 04.11 : wer Nachrichten hat, steht oben (chatListe.js)
   const thread=msgs.filter(m=>m.maId===sel&&vis(m)).sort((a,b)=>a.ts.localeCompare(b.ts));
   const selMa=mas.find(m=>m.id===sel);
-  useEffect(()=>{if(!sel)return;if(mobV!=="thread"&&typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:820px)").matches)return;/* R33 · Etappe 3 : am Telefon zeigt die Listen-Ansicht keinen Faden — nichts als gelesen markieren, was nicht gezeigt wurde */
-    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
-      setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
+  const quittRef=useRef(null);useEffect(()=>{if(!sel)return;if(mobV!=="thread"&&typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:820px)").matches)return;/* R33 · Etappe 3 : am Telefon zeigt die Listen-Ansicht keinen Faden — nichts als gelesen markieren, was nicht gezeigt wurde */
+    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m))){const gelesen=m=>(m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m);   /* G4.8 : sous komm:quittung_einmal_1130, une quittance refusée (hors ligne) ne se rejoue pas en boucle ; AUS = comme avant */
+      quittungAuto(quittRef,"msgs:"+sel,msgs,msgs.map(gelesen),()=>setMsgs(p=>(p||[]).map(gelesen)));}
   },[sel,msgs,mobV]);
   useEffect(()=>{const b=endRef.current&&endRef.current.parentElement;if(b)b.scrollTop=b.scrollHeight;},[thread.length,sel]);   // Inhaber 04.11 : nur der Faden rollt ans Ende, nicht die ganze Seite (scrollIntoView zog die Seite mit)
   // 04.09.2026 (20 h 05) — PROPRIETAIRE : « les profils ne reçoivent pas de

@@ -83,7 +83,7 @@ async function schreibe(vorher, nachher, weg) {
 async function matrix() { const o = {}; for (const [k, [v, n, w]] of Object.entries(FAELLE)) o[k] = await schreibe(v, n, w); return o; }
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [M, "20261130194000_fuhrpark_widerruf_nur_vorhalter.sql", "20261130196200_fuhrpark_tuev_sperre_server.sql"] });   // vague 3 F2 : 194000 resserre ② (banc v3-f2-widerruf-nur-vorhalter) — ici, 161400 seule
+  db = await basisAufbauen({ ohne: [M, "20261130194000_fuhrpark_widerruf_nur_vorhalter.sql", "20261130196200_fuhrpark_tuev_sperre_server.sql", "20261130198100_g4_widerruf_letztes_protokoll.sql", "20261130198400_g4_tuev_periode_bearbeiten.sql"] });   // vague 4 G4 : 198100 et 198400 redéfinissent la même fonction (bancs v4-g4) — hors de ce monde   // vague 3 F2 : 194000 resserre ② (banc v3-f2-widerruf-nur-vorhalter) — ici, 161400 seule
   await schalter(true);
   rot = await matrix();   // la porte de 160000
   await spielen(db, M); await spielen(db, M);   // rejouable

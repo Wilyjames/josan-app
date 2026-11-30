@@ -82,7 +82,7 @@ const prosrcMd5 = async () => (await db.query("select md5(prosrc) m from pg_proc
 let md5Rot;
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [M, "20261130196200_fuhrpark_tuev_sperre_server.sql"] });   // vague 4 G1 : 196200 (TÜV serveur, banc v4-g1) repart du corps de 194000 — hors de ce monde, comme 194000 dans l6-v2
+  db = await basisAufbauen({ ohne: [M, "20261130196200_fuhrpark_tuev_sperre_server.sql", "20261130198100_g4_widerruf_letztes_protokoll.sql", "20261130198400_g4_tuev_periode_bearbeiten.sql"] });   // vague 4 G4 : 198100/198400 (bancs v4-g4) hors de ce monde   // vague 4 G1 : 196200 (TÜV serveur, banc v4-g1) repart du corps de 194000 — hors de ce monde, comme 194000 dans l6-v2
   md5Rot = await prosrcMd5();
   await schalter(true);
   rot = await matrix();   // la porte de 161400 (production)
