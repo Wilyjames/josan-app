@@ -10,9 +10,9 @@
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
-import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js"; import { useVorratRuhe, useMitRuhe, ruheEmpfaenger } from "../../tagesbericht/vorratRuhe.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
+import { fuhrparkGlockeEmpfaenger } from "../logic.js"; import { useVorratRuhe, useMitRuhe, ruheEmpfaenger } from "../../tagesbericht/vorratRuhe.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js";
-import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js"; import { useBerlinTag } from "../tagesTakt.js"; import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx"; import { useOhneUebergabeGlocke } from "../ohneUebergabeGlocke.js";   // n°1065f ③ : cloche « ohne Übergabe » (AUS fuhrpark:glocke_ohne_uebergabe_1124 : aucun appel)   // BA-05 F-03 : les paliers TÜV se recalculent à minuit (ligne collée : fichier zeilenneutral, k3-fuhrpark-mittel-09) · FZ-02 (09-K6)
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js"; import { tuevGlockeStufen, TUEV_STUFE_HEUTE } from "../tuevGlocke.js"; import { useBerlinTag } from "../tagesTakt.js"; import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx"; import { useOhneUebergabeGlocke } from "../ohneUebergabeGlocke.js";   // n°1065f ③ : cloche « ohne Übergabe » (AUS fuhrpark:glocke_ohne_uebergabe_1124 : aucun appel)   // BA-05 F-03 : les paliers TÜV se recalculent à minuit (ligne collée : fichier zeilenneutral, k3-fuhrpark-mittel-09) · FZ-02 (09-K6)
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
@@ -45,7 +45,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     const sig = []; // ce que la règle dirait, cache compris : la signature du tour
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
-      for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f).slice(-1)) {   // Audit 09-M1 (30.10.2026) : nur die TIEFSTE erreichte Stufe steht im Soll — die höheren räumt `raeumeAuf` ab (vorher bis 6 Glocken je Fahrzeug)
+      for (const { stufe, tage, abgelaufen } of tuevGlockeStufen(f)) {   /* audit A2 (30.11) : le jour J = palier 0, id et texte propres (un retrait à tort ne l'efface plus) */   // Audit 09-M1 (30.10.2026) : nur die TIEFSTE erreichte Stufe steht im Soll — die höheren räumt `raeumeAuf` ab (vorher bis 6 Glocken je Fahrzeug)
         // ============================================================
         //  BUGS-947 S137-2 / S137-1 — LA CLE DISAIT MOINS QUE LA CLOCHE.
         //
@@ -70,7 +70,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
         neueKeys.push(key);
         const text = tage < 0
           ? `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV ist ABGELAUFEN (${berlinDatum(f.tuevBis)}).`
-          : `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV läuft ${STUFE_TEXT[stufe]} ab (${berlinDatum(f.tuevBis)}).`;
+          : `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV läuft ${stufe === TUEV_STUFE_HEUTE ? "HEUTE" : STUFE_TEXT[stufe]} ab (${berlinDatum(f.tuevBis)}).`;
         for (const an of empfaenger) {
           lot.push({
             id: `${key}:${an}`, an, typ: "fz_tuev",
@@ -81,7 +81,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
             // ment sur son propre contenu ne réveille personne : titre, priorité
             // et texte lisent maintenant la MÊME chose (`abgelaufen`/`tage`).
             prioritaet: abgelaufen || stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal",
-            titel: abgelaufen ? "TÜV ist ABGELAUFEN" : stufe <= 7 ? "TÜV läuft JETZT ab" : "TÜV-Termin planen",
+            titel: abgelaufen ? "TÜV ist ABGELAUFEN" : stufe === TUEV_STUFE_HEUTE ? "TÜV läuft HEUTE ab" : stufe <= 7 ? "TÜV läuft JETZT ab" : "TÜV-Termin planen",
             text, ziel: an.startsWith("ma:") ? { tab: "profil" } : { view: "fzwartung" },   // 09-M2 : der Fahrer landet auf « MEIN FAHRZEUG »
           });
         }

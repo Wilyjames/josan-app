@@ -173,7 +173,7 @@ export function fuhrparkBackend() {
 /** Notification best-effort autour d'une Zuordnung Fahrzeug↔MA. */
 async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis, protokollId = null }) {
   const bez = `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " + fahrzeug.name : ""}`;
-  const zeitraum = von ? ` (${String(von).slice(0, 10)}${bis ? " – " + String(bis).slice(0, 10) : ""})` : ""; const seit = new Date().toISOString();   // NUIT 21.11 : l'instant de l'ACTE dans la cloche — sans lui, redonner (ou reprendre) le même véhicule au même homme réémet la même cloche, que `sende` et glocke_senden gardent LUE
+  const zeitraum = von ? ` (${berlinDatum(von)}${bis ? " – " + berlinDatum(bis) : ""})` : "";   /* audit A2 (30.11) : le jour de Berlin, JJ.MM.AAAA (était : le jour UTC, en ISO) */ const seit = new Date().toISOString();   // NUIT 21.11 : l'instant de l'ACTE dans la cloche — sans lui, redonner (ou reprendre) le même véhicule au même homme réémet la même cloche, que `sende` et glocke_senden gardent LUE
   try { fzGegenteilWeg(fahrzeug, mitarbeiterId, alterMaId, bis);   // n°142 (nuit 21.11) : la cloche contraire de la paire, en tâche de fond, sous fuhrpark:glocke_gegenteil_zurueck_1121
     if (mitarbeiterId)
       await notificationsRepository.sende({ an: "ma:" + mitarbeiterId, typ: "fahrzeug_zugeordnet", seit,
