@@ -689,3 +689,6 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - l2-fristen-glocken et l3-klaerung-fristen : réussis.
   - waechter-uhr : 23 passages sur 2 h, tous réussis, 2,59 s au plus.
   - kv_spiegel_fehler sur 1 h : 0. client_fehler_zaehler : 0 ligne.
+
+## Confirmation directe de la propriétaire (08:10Z, fenêtre M3) : « oui, pose et allume ce que M9 t'a transmis, et ouvre les liens draht_entscheiden »
+- Allumage t54a (sg-m8) : lohn:pruef_vorschuss_faellig, antraege:gespraech_termin_1130. staging 08:11:41Z (1281 → 1283 / 34a12c2daa6b, cmp 988ef557 IDENTIQUE) ; prod 08:12:48Z→08:19:52Z (1273/900d690a3ea6 → 1275/e40c09bcaafc = cible), cmp dc4408c1 IDENTIQUE, +5 : 0 cloche, 0 erreur.
