@@ -13,6 +13,9 @@ import { weltAufbauen, als, code, eins, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 
 export const TAUSCH = "20261108200000_ma_tausch_an_kollegen.sql";
+// VAGUE 3 · F3 (C22, 30.11) : 20261130230300 archive la voie (RPC client révoquées). Ce banc garde la voie d'AVANT ;
+// l'archivage a son banc : src/__tests__/v3-f3/c22-team-tausch-archiviert-pglite.test.js.
+export const ARCHIV = "20261130230300_team_tausch_archiviert.sql";
 
 const uid = (i) => `00000000-0000-4000-8000-0000071108${String(i).padStart(2, "0")}`;
 const MEHR = {
@@ -58,7 +61,7 @@ const lesen = () => eins(db, "select public.team_tausch_lesen() as r").then((x) 
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(TAUSCH);
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: [ARCHIV] });
   for (const k of Object.values(MEHR)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, true)",

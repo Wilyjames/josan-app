@@ -32,7 +32,7 @@ import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../../lib/dates
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/waechterTor.js";
-import { abgleichMeldenAn, kastenSiplaAn, projektierungDarf, projektierungModulAn } from "../schalter.js";
+import { abgleichMeldenAn, kastenSiplaAn, projektierungDarf, projektierungModulAn, prueferPersonAn } from "../schalter.js";   // prueferPersonAn : F3 C19 (30.11)
 import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbindungLaden } from "../verbindung.js";
 import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
 import { abgleichGesamt, abgleichKandidaten, besetzungMeldungen } from "../besetzungAbgleich.js";
@@ -232,7 +232,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
     if (!empfaenger.length) return undefined;
     let lebt = true;
     (async () => {
-      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger });
+      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger, pruefPerson: prueferPersonAn() });   // F3 C19 : « pruefung » au compte nommé (clé AUS = les profils)
       const besetzung = melden && abgleich.liste.length ? besetzungMeldungen({ abgleiche: abgleich.liste, empfaenger, heute }) : { meldungen: [], soll: [] };
       if (!lebt) return;
       const meldungen = [...erinnerungen.meldungen, ...besetzung.meldungen];

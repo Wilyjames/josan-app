@@ -43,6 +43,7 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
+import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js";   // F3 C03 (30.11) : les Fälle des autres semaines
 import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
 import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
@@ -71,6 +72,10 @@ const OFFENE_RUFE = new Map();
 
 export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast, antraege = [] }) {
   const ub = useUnbestaetigt(week, { waState });
+  // F3 C03 (clé bestaetigung:planungsfaelle_alle_1130) : les Planungs-Fälle encore ouverts des AUTRES semaines. AUS : rien n'est lu.
+  const alleFaelleAn = planungsfaelleAlleAn();
+  const qAlleFaelle = useQuery({ queryKey: ["planungsfaelle", "alle"], queryFn: () => rueckRepository.offeneFaelleAlle(), enabled: alleFaelleAn });
+  const andereFaelle = alleFaelleAn ? faelleAndererWochen(qAlleFaelle.data, week && week.tag) : [];
   // 04.11.2026 · AUD-D05-G2-008 — une Schicht couverte par une absence ACCORDÉE
   // (AU bestätigt, Urlaub freigegeben) n'attend plus de réponse : on ne relance
   // pas « bitte bestätigen » un homme malade ou en congé (deckung.js).
@@ -885,6 +890,25 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           }}>
           ✓ {tt("Als entschieden markieren")}</button>}
       </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
+      {andereFaelle.length > 0 && <div data-anker="bestaetigung.faelle-andere">
+        <div className="ub-fall-t"><b>{tt("Offen aus anderen Wochen")} ({andereFaelle.length})</b></div>
+        {andereFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall-andere" data-id={f.id}>
+          <div className="ub-fall-t"><b>{f.name}</b> · {tt("Woche")} {f.tag} · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+          <div className="ub-fall-b">{f.beschreibung}</div>
+          {darf && <button className="btn-ghost sm no-print" data-anker="bestaetigung.fall-andere-erledigt" data-id={f.id} disabled={busy}
+            onClick={async () => {
+              if (busy) return;
+              setBusy(true);
+              try {
+                await rueckRepository.fallErledigt(f.id, wer);
+                toast(tt("Fall als entschieden markiert"));
+                await queryClient.invalidateQueries({ queryKey: ["planungsfaelle", "alle"] });
+                ub.refresh();
+              } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
+            }}>
+            ✓ {tt("Als entschieden markieren")}</button>}
+        </div>))}
+      </div>}
       </div>
     </section>
 

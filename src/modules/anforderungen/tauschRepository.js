@@ -83,6 +83,13 @@ export const tauschRepository = Object.freeze({
   zurueckziehen: (id) => rpc("team_tausch_zurueckziehen", { p_id: id }),
   /** Dispo (sonder.antrag_tausch) : valider ou rejeter un Tausch accepté. SANS ÉCRAN (Dispo en pause). */
   entscheiden: (id, genehmigt, grund = null) => rpc("team_tausch_entscheiden", { p_id: id, p_genehmigt: genehmigt === true, p_grund: grund }),
-  /** MA : ses Tausch (von / an, `fuer_dich`) ; Dispo : tous. → { sicht, eintraege } */
-  lesen: () => rpc("team_tausch_lesen", {}),
+  /** MA : ses Tausch (von / an, `fuer_dich`) ; Dispo : tous. → { sicht, eintraege }
+   *  VAGUE 3 · F3 (C22, 30.11) : la voie est ARCHIVÉE (20261130230300 : RPC client révoquées, Tausch ouverts
+   *  → « archiviert » ; prod : 0 ligne). La lecture ne part plus : elle rendait toujours une liste vide, et
+   *  après la révocation elle rendrait 42501 (« Tausch nicht verfügbar » sous team:tausch_403_text_1121).
+   *  Même forme qu'avant ; « Tausch an mich » vit dans les Anträge (tauschAntragRoute.js). */
+  lesen: () => Promise.resolve(tauschArchiviertLesung()),
 });
+
+/** C22 : la lecture d'une voie archivée — vide (un objet neuf à chaque appel). */
+export function tauschArchiviertLesung() { return { sicht: null, eintraege: [], archiviert: true }; }

@@ -38,7 +38,7 @@ function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
 }
 
 function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
-  const [typ, setTyp] = useState(ANFORDERUNG_TYPEN[0].typ);
+  const [typ, setTyp] = useState(() => (bezug && ANFORDERUNG_TYPEN.some((t) => t.typ === bezug.typ) ? bezug.typ : ANFORDERUNG_TYPEN[0].typ));   // F3 C48 (30.11) : posée depuis un Aushang, le type « Aushang mit Lesebestätigung » est déjà choisi
   const [frist, setFristRoh] = useState(""); const setFrist = (v) => setFristRoh((alt) => { const neu = typeof v === "function" ? v(alt) : v; if (typeof neu !== "string" || neu.length < 16 || neu.slice(0, 10) === String(alt || "").slice(0, 10)) return neu; return neu.slice(0, 10) + "T" + fristBeiDatumWechsel(neu.slice(0, 10), neu.slice(11, 16)); });   // FAUTE-A2-partiels-29 (13.11) : la DATE change → l'heure gardée seulement si elle est encore à venir (sinon la prochaine heure de la liste)
   const [suche, setSuche] = useState("");
   const [wahl, setWahl] = useState([]);

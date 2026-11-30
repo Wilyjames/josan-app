@@ -14,6 +14,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { basisAufbauen, als, KONTEN, DROLES } from "../droits-fuites/_basis.js";
 
 const MIG = "20261111423410_s_chantier_komm_lesen_seite.sql";
+const ARCHIV = "20261130230300_team_tausch_archiviert.sql";   // VAGUE 3 · F3 (C22) : la voie Tausch archivée (RPC client révoquées) — ce banc mesure la parité d'AVANT
 const ALLE = [...DROLES, "ma"];
 const GRUPPE = "00000000-0000-4000-8000-00001111a301";
 let alt, neu;
@@ -83,8 +84,8 @@ const JETZT = new Date("2026-10-01T09:30:00Z");
 beforeAll(async () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(JETZT);
-  alt = await basisAufbauen({ ohne: [MIG] }); await decor(alt, N);
-  neu = await basisAufbauen(); await decor(neu, N);
+  alt = await basisAufbauen({ ohne: [MIG, ARCHIV] }); await decor(alt, N);
+  neu = await basisAufbauen({ ohne: [ARCHIV] }); await decor(neu, N);
 }, 300000);
 afterAll(async () => { await alt?.close(); await neu?.close(); vi.useRealTimers(); });
 
@@ -141,7 +142,7 @@ describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
     }
   });
   it("mesure (3 000 entrées, master/ma) : ancienne lecture contre une page de 200 — rapport, sans borne en ms", async () => {
-    const db = await basisAufbauen(); await decor(db, 3000);
+    const db = await basisAufbauen({ ohne: [ARCHIV] }); await decor(db, 3000);
     const zeit = async (w, sql, p) => als(db, w, async () => { await db.query(sql, p); const t = performance.now(); await db.query(sql, p); return performance.now() - t; });
     const mes = {};
     try {
