@@ -1139,3 +1139,21 @@ function heuteBerlinTag(heute) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
   return berlinTag(heute) || "";
 }
+
+// ============================================================
+//  M3 vague 3 · F1 point 5 (30.11.2026) · L5 — LA CIBLE `ma:` D'antragGlockeAuch SE RETIRE AVEC LA DEMANDE.
+//  App.jsx (submit) pose aussi « Neu: Stunden-Reklamation » chez `payload.glockeAuch` (le Sakra qui a saisi l'Ist,
+//  `ma:<id>`) sous l'id `antrag:<id>:p:<maId>` (antragGlockenId(antragId, an.split(":")[1])). Le retrait
+//  (antragGlockenIds) ne couvre que ALLE_PROFILE : cette cloche restait chez le Mitarbeiter après le retrait ou la
+//  décision. Les ids des cibles `ma:` que la demande PORTE, sans l'interrupteur (une cloche posée sous AN se retire
+//  même la clé éteinte) ; `dispo:einsatzleiter` est déjà dans ALLE_PROFILE. Pure. En fin de fichier : les numéros de
+//  ligne de ce fichier sont cités ailleurs.
+// ============================================================
+export function antragGlockeAuchIds(antrag, id = clean(antrag && antrag.id).split(":")[0]) {
+  const l = antrag && Array.isArray(antrag.glockeAuch) ? antrag.glockeAuch : [];
+  if (!clean(id)) return [];
+  return [...new Set(l.map(String).filter((x) => /^ma:[\w-]{1,64}$/.test(x)).map((x) => antragGlockenId(id, x.split(":")[1])))];
+}
+/** Toutes les clés des cloches « Neu: … » d'une demande : chaque profil, et les cibles `ma:` qu'elle porte. */
+export const antragGlockenIdsMitAuch = (antrag, id = clean(antrag && antrag.id).split(":")[0]) =>
+  (id ? [...antragGlockenIds(id), ...antragGlockeAuchIds(antrag, id)] : []);

@@ -21,7 +21,7 @@
 import { schalterAn } from "../../data/backendFlag.js";
 import { clean } from "../../lib/format.js";
 import { berlinDatum } from "../../lib/dates.js";
-import { antragGlockenEmpfaenger, antragGlockenIds, kreisGlockenId } from "../antraege/logic.js";
+import { antragGlockenEmpfaenger, antragGlockenIdsMitAuch, kreisGlockenId } from "../antraege/logic.js";   // F1 (M3 vague 3, 30.11) · L5 : les cibles `ma:` de glockeAuch se retirent aussi
 
 export const RUECKZUG_GLOCKE = "abwesenheit:rueckzug_glocke_1130";
 const WORT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", gespraech: "Gesprächsantrag", sonstige: "Sonstiger Antrag" };
@@ -42,7 +42,7 @@ export function rueckzugGlocken(antrag) {
     prioritaet: "info", id: kreisGlockenId("antrag-entfallen:" + id + ":dispo", drole),
     titel: `${was} zurückgezogen`, text: `${clean(antrag.name) || "Mitarbeiter"}${zeitraum} — vom Mitarbeiter zurückgezogen`,
     ziel: { view: "antr" } }));
-  return { weg: antragGlockenIds(id), neu };
+  return { weg: antragGlockenIdsMitAuch(antrag, id), neu };
 }
 
 /** Les suites d'un retrait réussi, si la clé est allumée. Ne lève jamais ; rend ce qui est parti, ou null. */
@@ -90,7 +90,7 @@ export function entscheidGlockenWeg(antrag, status, heute = berlinTag(new Date()
   if (!id || !ENTSCHEID_STATUS.includes(status)) return [];
   if (antrag.typ === "krank" && status === "genehmigt"
     && String(antrag.bis || antrag.von || "").slice(0, 10) >= String(heute || "")) return [];   // la règle du balai (aufraeumen.js:282)
-  return antragGlockenIds(id.split(":")[0]);   // la clé du balai : le premier segment de l'id
+  return antragGlockenIdsMitAuch(antrag, id.split(":")[0]);   // la clé du balai : le premier segment de l'id (+ F1 : les cibles `ma:` de glockeAuch)
 }
 
 /** Pour la porte : rend `ok` tel quel ; s'il est vrai et la clé allumée, retire les cloches en tâche de fond. */

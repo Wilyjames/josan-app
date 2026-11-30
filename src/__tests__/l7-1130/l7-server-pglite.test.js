@@ -77,7 +77,7 @@ describe("② C43 · l'escalade d'une Aufgabe sans réponse part du serveur", ()
     await kv("state:koordination", { todos: TODOS, ziele: [], berichte: [] });
     const js = aufgabeEskalationNotifikationen(eskalationsFaelligeAufgaben(TODOS, new Date(JETZT)), { poseurVon: aufgabePoseur })
       .map((n) => ({ quelle_id: n.id, an: n.an, titel: n.titel, text: n.text })).sort((a, b) => (a.quelle_id < b.quelle_id ? -1 : a.quelle_id > b.quelle_id ? 1 : 0));   // ordre octet (collate "C")
-    expect(js.map((x) => x.quelle_id)).toEqual(["aufgabe-eskal:e1:chefin", "aufgabe-eskal:e1:teamleiter",
+    expect(js.map((x) => x.quelle_id)).toEqual(["aufgabe-eskal:e1:chefin:lohn", "aufgabe-eskal:e1:teamleiter:lohn",   // F1 (30.11, 193000) : le porteur dans l'id
       "aufgabe-eskal:e6:Kein Profil", "aufgabe-eskal:e6:chefin"]);   // un poseur qui n'est pas un profil : la règle du navigateur, telle quelle
     const srv = await q("select quelle_id, an, titel, text from public.aufgabe_eskalation_soll($1::timestamptz) order by quelle_id collate \"C\"", [JETZT]);
     expect(srv).toEqual(js);
@@ -91,7 +91,7 @@ describe("② C43 · l'escalade d'une Aufgabe sans réponse part du serveur", ()
     const r1 = await lauf();
     expect(r1).toMatchObject({ lauf: "gelaufen", soll: 4, geschrieben: 1 });   // dispo:teamleiter = tom ; ni chefin ni « Kein Profil » n'ont de compte
     const g = await glocken("aufgabe-eskal:%");
-    expect(g).toEqual([expect.objectContaining({ empfaenger_id: KONTEN.tom.sub, an: "dispo:teamleiter", quelle_id: "aufgabe-eskal:e1:teamleiter",
+    expect(g).toEqual([expect.objectContaining({ empfaenger_id: KONTEN.tom.sub, an: "dispo:teamleiter", quelle_id: "aufgabe-eskal:e1:teamleiter:lohn",
       typ: "aufgabe_eskaliert", p: "kritisch", ziel: { view: "ueberwachung" }, lebt: true })]);
     expect(g[0].text).toBe("Abrechnung prüfen — lohn hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt. Frist: 12.12.2026.");
     expect(await lauf()).toMatchObject({ geschrieben: 0, unveraendert: 1 });

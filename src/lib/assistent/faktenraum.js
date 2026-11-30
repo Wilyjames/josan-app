@@ -619,7 +619,7 @@ function frageGeste(person, a, welt = null) {
       refus: { code: "ausserhalb_fenster", text: "Die Verfügbarkeit lässt sich nur für heute und die nächsten drei Wochen eintragen." } };
   }
   return { ...base, refus: null, meldung: {
-    id: `assistent:verfuegbarkeit:${person.maId}:${a.datum}`,
+    id: `assistent:verfuegbarkeit:${person.maId}:${a.datum}:${anfrageMarke(welt)}`,   // F1 (M3 vague 3, 30.11, C25) : l'INSTANT de la demande dans l'id — sous glocke:keine_auferstehung_1064, une 2e demande du même jour à l'id fixe (retirée par la réponse) n'arrivait jamais
     an: "ma:" + person.maId, typ: "verfuegbarkeit_anfrage", prioritaet: "info",
     titel: "Verfügbarkeit angefragt",
     text: "Die Disposition fragt, ob du an diesem Tag arbeiten kannst. Bitte trage deine Verfügbarkeit ein.",
@@ -633,7 +633,7 @@ function frageGeste(person, a, welt = null) {
 /** L1 · 30.11 (C25) : les jours que « MEINE VERFÜGBARKEIT » (Profil du Mitarbeiter, App.jsx) laisse saisir. */
 export const VERFUEGBARKEIT_FENSTER_TAGE = 21;
 export const VERFUEGBARKEIT_FENSTER_SCHALTER = "assistent:verfuegbarkeit_fenster_1130";
-function fensterSchalterAn() { try { return wochentagSchalterAn(VERFUEGBARKEIT_FENSTER_SCHALTER) === true; } catch { return false; } }
+function fensterSchalterAn() { try { return wochentagSchalterAn(VERFUEGBARKEIT_FENSTER_SCHALTER) === true; } catch { return false; } } function anfrageMarke(welt) { const t = welt && welt.jetzt ? new Date(welt.jetzt).getTime() : NaN; return String(Number.isFinite(t) ? t : Date.now()); }   // F1 (C25) : l'instant de la demande (ms), celui de la question posée
 
 function gestenFuerPerson(x, a, welt) {
   const g = [{ id: "warum", art: "anzeigen", label: "Warum ansehen", person: x.name }];

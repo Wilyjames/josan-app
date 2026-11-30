@@ -226,7 +226,7 @@ describe("S74 ③ — 24 h sans la moindre réponse : l'escalade part, et une se
     expect((await chez("teamleiter")).length).toBe(1);
     expect((await chez("chefin")).length).toBe(1);
     expect((await chez("teamleiter"))[0].id)
-      .toBe(aufgabeEskalationId("P-KETTE-S74-auf", "teamleiter"));
+      .toBe(aufgabeEskalationId("P-KETTE-S74-auf", "teamleiter", "projektmanager"));   // F1 (30.11) : le porteur dans l'id
   });
 
   it("la réponse arrive : la tâche quitte le soll — la cloche n'a plus d'objet", () => {
