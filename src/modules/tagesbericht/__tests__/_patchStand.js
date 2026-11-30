@@ -25,7 +25,7 @@
 //   · SIGNALE (docs/tagesbericht/SIGNALE-APP-PATCH.md) : l.6127, posée sur l'« après » de C. Le doc ne donne pas la ligne
 //     entière mais UN remplacement dans la ligne (deux extraits ```js « Avant » / « Après ») : le bloc se BÂTIT ici en
 //     remplaçant, dans l'« après » de C, l'extrait « avant » (présent UNE fois, sinon fehler) par l'extrait « après ».
-//  « gesetzt » = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE (clés entscheidungen:* et tagesbericht:signale AUS : rien) ; M9 (29.11) : HERKUNFT (HERKUNFT-APP-PATCH.md, extrait, l.6127 sur SIGNALE) ; M9 (29.11) : HINTORANGE (HINTORANGE-APP-PATCH.md, extrait, l.12201 et l.15039, une section « ## Ligne N » chacune ; aucune couche ne les touche avant : la ligne d'avant se lit sur le fichier vivant, et la base d'hier épinglée la garde).
+//  « gesetzt » = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE (clés entscheidungen:* et tagesbericht:signale AUS : rien) ; M9 (29.11) : HERKUNFT (HERKUNFT-APP-PATCH.md, extrait, l.6127 sur SIGNALE) ; M9 (29.11) : HINTORANGE (HINTORANGE-APP-PATCH.md, extrait, l.12201 et l.15039, une section « ## Ligne N » chacune ; aucune couche ne les touche avant : la ligne d'avant se lit sur le fichier vivant, et la base d'hier épinglée la garde) ; M9 (30.11) : B6BIS (docs/einsatzsteuerung/B6BIS-APP-PATCH.md, extrait, l.74 et l.13024, même modèle que HINTORANGE ; son doc vit sous docs/einsatzsteuerung : champ `dir`).
 // ============================================================
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -48,7 +48,7 @@ export const SCHICHTEN = Object.freeze([
   { wer: "AERSATZ", doc: "AERSATZ-APP-PATCH.md", de: "d'AERSATZ", feld: "aersatz" },
   { wer: "C", doc: "C-APP-PATCH.md", de: "de C", feld: "c" },
   { wer: "C2", doc: "C2-APP-PATCH.md", de: "de C2", feld: "c2" },
-  { wer: "SIGNALE", doc: "SIGNALE-APP-PATCH.md", de: "de SIGNALE", feld: "signale", extrait: true }, { wer: "HERKUNFT", doc: "HERKUNFT-APP-PATCH.md", de: "de HERKUNFT", feld: "herkunft", extrait: true }, { wer: "HINTORANGE", doc: "HINTORANGE-APP-PATCH.md", de: "de HINTORANGE", feld: "hintorange", extrait: true },
+  { wer: "SIGNALE", doc: "SIGNALE-APP-PATCH.md", de: "de SIGNALE", feld: "signale", extrait: true }, { wer: "HERKUNFT", doc: "HERKUNFT-APP-PATCH.md", de: "de HERKUNFT", feld: "herkunft", extrait: true }, { wer: "HINTORANGE", doc: "HINTORANGE-APP-PATCH.md", de: "de HINTORANGE", feld: "hintorange", extrait: true }, { wer: "B6BIS", doc: "B6BIS-APP-PATCH.md", dir: "einsatzsteuerung", de: "de B6BIS", feld: "b6bis", extrait: true },
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -57,7 +57,7 @@ export const GENANNT = Object.freeze({
   AERSATZ: { app: [6126], entete: [], gate: [] },
   C: { app: [6127], entete: [], gate: [] },
   C2: { app: [200, 4524, 4577], entete: [], gate: [] },
-  SIGNALE: { app: [6127], entete: [], gate: [] }, HERKUNFT: { app: [6127], entete: [], gate: [] }, HINTORANGE: { app: [12201, 15039], entete: [], gate: [] },
+  SIGNALE: { app: [6127], entete: [], gate: [] }, HERKUNFT: { app: [6127], entete: [], gate: [] }, HINTORANGE: { app: [12201, 15039], entete: [], gate: [] }, B6BIS: { app: [74, 13024], entete: [], gate: [] },
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */
@@ -101,7 +101,7 @@ export function patchStand() {
     if (!s.extrait) { B[s.wer] = bloeckeAus(lies("docs", "tagesbericht", s.doc)); continue; }
     const k = SCHICHTEN.indexOf(s);
     const frueher = (n) => { for (const t of SCHICHTEN.slice(0, k).reverse()) { const b = (B[t.wer] || []).find((x) => x.datei === "app" && x.n === n); if (b) return b.nachher; } return null; };
-    const r = extraitBloecke(lies("docs", "tagesbericht", s.doc), frueher, s.doc, lies(...DATEIEN.app.pfad.split("/")).split("\n"));
+    const r = extraitBloecke(lies("docs", s.dir || "tagesbericht", s.doc), frueher, s.doc, lies(...DATEIEN.app.pfad.split("/")).split("\n"));   // M9 B6bis-2 (30.11) : le doc de la couche sous docs/<dir> (hier : docs/tagesbericht seul)
     B[s.wer] = r.bloecke; fehler.push(...r.fehler);
   }
   for (const s of SCHICHTEN) {
@@ -147,7 +147,7 @@ export function patchStand() {
       if (!f.length) { zustand = "gesetzt"; basisZeilen = w; }
       else {
         zustand = "anders";
-        fehler.push(`${d.pfad} : ${((o) => (o.length ? o.join(", ") + " non posée — " : ""))(plan.filter((p) => p.bloecke.length && p.bloecke.every((b) => liveZeilen[b.n - 1] === b.vorher && an(b.n).at(-1).p === p)).map((p) => p.wer))}ni « offen » ni « gesetzt » (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT puis HINTORANGE) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
+        fehler.push(`${d.pfad} : ${((o) => (o.length ? o.join(", ") + " non posée — " : ""))(plan.filter((p) => p.bloecke.length && p.bloecke.every((b) => liveZeilen[b.n - 1] === b.vorher && an(b.n).at(-1).p === p)).map((p) => p.wer))}ni « offen » ni « gesetzt » (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE puis B6BIS) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
       }
     }
     const basis = basisZeilen ? basisZeilen.join("\n") : null;
@@ -157,7 +157,7 @@ export function patchStand() {
       // aller : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE = le fichier vivant, aux octets près ; seules les lignes nommées diffèrent
       let w = basisZeilen;
       for (const p of plan) { const r = ersetzen(w, p.bloecke, "vorher", "nachher", p.de, d.pfad); w = r.zeilen; fehler.push(...r.fehler); }
-      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE n'est pas le fichier vivant aux octets près`);
+      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + B6BIS n'est pas le fichier vivant aux octets près`);
       const diff = basisZeilen.map((z, i) => (z === liveZeilen[i] ? null : i + 1)).filter(Boolean);
       if (basisZeilen.length !== liveZeilen.length || JSON.stringify(diff) !== JSON.stringify(genannt))
         fehler.push(`${d.pfad} : base et fichier vivant diffèrent aux lignes ${JSON.stringify(diff)} au lieu de ${JSON.stringify(genannt)}`);
@@ -166,7 +166,7 @@ export function patchStand() {
       ...Object.fromEntries(plan.map((p) => [p.feld, p.bloecke])) };
   }
   const zustaende = [...new Set(Object.values(dateien).map((x) => x.zustand))];
-  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT puis HINTORANGE) ou pas du tout`);
+  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE puis B6BIS) ou pas du tout`);
   const zustand = zustaende.length === 1 && zustaende[0] !== "anders" ? zustaende[0] : "anders";
-  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, dateien };
+  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, B6BIS: B.B6BIS, dateien };   // M9 B6bis-2 (30.11) : + B6BIS
 }
