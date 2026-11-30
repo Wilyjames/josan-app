@@ -129,3 +129,6 @@ Pour chacune : relecture indépendante, puis train57, puis allumage des clés ne
   - relecture G4 (m3/v4-g4 @7d9b5b0033, 198000 à 198500, clés AUS ; ordre 198100 avant 198400) ;
   - MOBIL-A (m3/mobil-a) et MOBIL-B (m3/mobil-b), base ec1f65c688 : à fusionner sur train58.
 - Décision produit ouverte : C48 (geste « Anforderung zu dieser Nachricht »).
+
+## 19:35Z — PASSATION à un autre compte (ordre de la propriétaire)
+Voir UEBERGABE-1130.md et PROMPT-UEBERGABE-M3.md. Outils copiés dans travail/M3/outils-1130/.
