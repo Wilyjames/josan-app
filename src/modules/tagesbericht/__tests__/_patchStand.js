@@ -28,6 +28,7 @@
 //  « gesetzt » = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE (clés entscheidungen:* et tagesbericht:signale AUS : rien) ; M9 (29.11) : HERKUNFT (HERKUNFT-APP-PATCH.md, extrait, l.6127 sur SIGNALE) ; M9 (29.11) : HINTORANGE (HINTORANGE-APP-PATCH.md, extrait, l.12201 et l.15039, une section « ## Ligne N » chacune ; aucune couche ne les touche avant : la ligne d'avant se lit sur le fichier vivant, et la base d'hier épinglée la garde) ; M9 (30.11) : B6BIS (docs/einsatzsteuerung/B6BIS-APP-PATCH.md, extrait, l.74 et l.13024, même modèle que HINTORANGE ; son doc vit sous docs/einsatzsteuerung : champ `dir`) ; L1 (30.11, nuit) : L1PLAN (L1PLAN-APP-PATCH.md, extrait, l.413, 8882 et 8908, même forme que HINTORANGE ; constat M9 B6bis b) — ordre HINTORANGE → B6BIS → L1PLAN (M9, fusion b6bis-l1-garde, 30.11 : lignes disjointes, les deux couches coexistent) ;
 //  AUDIT A1 (30.11) : AUDITA1 (AUDITA1-APP-PATCH.md, extrait, l.332 et l.20067 — les Schichten de l'AntragModal par le maId, `naechsteSchichtenVon` ;
 //  aucune couche ne les touche avant, même lecture que HINTORANGE).
+// M9 (30.11) : KRANKOFFEN (KRANKOFFEN-APP-PATCH.md, extrait, l.404 et l.10845 : l'import en fin de l'import existant de luSchalter.js, la marque « Krankmeldung offen » dans la cellule du plan, C21) — après F2FLOTTE (lignes disjointes ; 22520 lignes gardées).
 // ============================================================
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -54,6 +55,7 @@ export const SCHICHTEN = Object.freeze([
   { wer: "L1PLAN", doc: "L1PLAN-APP-PATCH.md", de: "de L1PLAN", feld: "l1plan", extrait: true },   // L1 (30.11, nuit) : l.413, 8882, 8908 — l'envoi jugé aussi à la maId (constat M9 B6bis b)
   { wer: "AUDITA1", doc: "AUDITA1-APP-PATCH.md", de: "d'AUDITA1", feld: "audita1", extrait: true },   // AUDIT A1 (30.11) : l.332, 20067 — après L1PLAN (lignes disjointes)
   { wer: "F2FLOTTE", doc: "F2FLOTTE-APP-PATCH.md", de: "de F2FLOTTE", feld: "f2flotte", extrait: true },   // vague 3 F2 (30.11) : l.7746, 7754 — le plan passe la fiche du permis et la flotte à planungsKontext (C37 §5.8, C36)
+  { wer: "KRANKOFFEN", doc: "KRANKOFFEN-APP-PATCH.md", de: "de KRANKOFFEN", feld: "krankoffen", extrait: true },   // M9 (30.11) : l.404 (import), 10845 (cellule du plan) — « Krankmeldung offen » sous plan:krank_offen_hinweis_1130 (C21, L5-v2)
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -66,6 +68,7 @@ export const GENANNT = Object.freeze({
   L1PLAN: { app: [413, 8882, 8908, 21582], entete: [], gate: [] },   // L1 v2 (30.11) : + l.21582 (cycVerf, C25)
   AUDITA1: { app: [332, 20067], entete: [], gate: [] },   // AUDIT A1 (30.11)
   F2FLOTTE: { app: [7746, 7754], entete: [], gate: [] },   // vague 3 F2 (30.11)
+  KRANKOFFEN: { app: [404, 10845], entete: [], gate: [] },   // M9 (30.11) : C21, après L1PLAN
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */
@@ -155,17 +158,17 @@ export function patchStand() {
       if (!f.length) { zustand = "gesetzt"; basisZeilen = w; }
       else {
         zustand = "anders";
-        fehler.push(`${d.pfad} : ${((o) => (o.length ? o.join(", ") + " non posée — " : ""))(plan.filter((p) => p.bloecke.length && p.bloecke.every((b) => liveZeilen[b.n - 1] === b.vorher && an(b.n).at(-1).p === p)).map((p) => p.wer))}ni « offen » ni « gesetzt » (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE, B6BIS, L1PLAN, AUDITA1 puis F2FLOTTE) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
+        fehler.push(`${d.pfad} : ${((o) => (o.length ? o.join(", ") + " non posée — " : ""))(plan.filter((p) => p.bloecke.length && p.bloecke.every((b) => liveZeilen[b.n - 1] === b.vorher && an(b.n).at(-1).p === p)).map((p) => p.wer))}ni « offen » ni « gesetzt » (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE, B6BIS, L1PLAN, AUDITA1, F2FLOTTE puis KRANKOFFEN) — ${genannt.map((k) => `l.${k} = ${wie(liveZeilen[k - 1], k)}`).join(" ; ")}`);
       }
     }
     const basis = basisZeilen ? basisZeilen.join("\n") : null;
     if (basis !== null && sha256(basis) !== d.basisSha256)
       fehler.push(`${d.pfad} : la base d'hier reconstruite a l'empreinte ${sha256(basis)} au lieu de ${d.basisSha256} — une ligne a changé HORS des lignes du patch ; la relire, puis réépingler DATEIEN dans _patchStand.js en disant pourquoi`);
     if (zustand === "gesetzt") {
-      // aller : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + B6BIS + L1PLAN + AUDITA1 + F2FLOTTE = le fichier vivant, aux octets près ; seules les lignes nommées diffèrent
+      // aller : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + B6BIS + L1PLAN + AUDITA1 + F2FLOTTE + KRANKOFFEN = le fichier vivant, aux octets près ; seules les lignes nommées diffèrent
       let w = basisZeilen;
       for (const p of plan) { const r = ersetzen(w, p.bloecke, "vorher", "nachher", p.de, d.pfad); w = r.zeilen; fehler.push(...r.fehler); }
-      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + B6BIS + L1PLAN + AUDITA1 + F2FLOTTE n'est pas le fichier vivant aux octets près`);
+      if (w.join("\n") !== live) fehler.push(`${d.pfad} : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + B6BIS + L1PLAN + AUDITA1 + F2FLOTTE + KRANKOFFEN n'est pas le fichier vivant aux octets près`);
       const diff = basisZeilen.map((z, i) => (z === liveZeilen[i] ? null : i + 1)).filter(Boolean);
       if (basisZeilen.length !== liveZeilen.length || JSON.stringify(diff) !== JSON.stringify(genannt))
         fehler.push(`${d.pfad} : base et fichier vivant diffèrent aux lignes ${JSON.stringify(diff)} au lieu de ${JSON.stringify(genannt)}`);
@@ -174,7 +177,7 @@ export function patchStand() {
       ...Object.fromEntries(plan.map((p) => [p.feld, p.bloecke])) };
   }
   const zustaende = [...new Set(Object.values(dateien).map((x) => x.zustand))];
-  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE, B6BIS, L1PLAN, AUDITA1 puis F2FLOTTE) ou pas du tout`);
+  if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE, B6BIS, L1PLAN, AUDITA1, F2FLOTTE puis KRANKOFFEN) ou pas du tout`);
   const zustand = zustaende.length === 1 && zustaende[0] !== "anders" ? zustaende[0] : "anders";
-  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, B6BIS: B.B6BIS, L1PLAN: B.L1PLAN, AUDITA1: B.AUDITA1, F2FLOTTE: B.F2FLOTTE, dateien };   // vague 3 F2 : + F2FLOTTE après AUDITA1   // M9 B6bis-2 (30.11) : + B6BIS ; L1 (30.11) : + L1PLAN
+  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, B6BIS: B.B6BIS, L1PLAN: B.L1PLAN, AUDITA1: B.AUDITA1, F2FLOTTE: B.F2FLOTTE, KRANKOFFEN: B.KRANKOFFEN, dateien };   // vague 3 F2 : + F2FLOTTE après AUDITA1   // M9 B6bis-2 (30.11) : + B6BIS ; L1 (30.11) : + L1PLAN
 }
