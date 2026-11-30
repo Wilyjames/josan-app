@@ -121,3 +121,44 @@ jour, pas seulement de celles qu'un lien lit. Pour `krank_aus_durchfuehrung`, ce
 - La décision à écrire est dans `PAIE-LIENS-VORSCHLAG.json` (S47 et R38 à 1). Elle n'est PAS en base : la coordination
   l'écrit par `tagesbericht_draht_entscheiden`, après le redéploiement de la fonction edge `netz-vorschlaege` (qui
   embarque drahtVorschlaege.js). Banc : src/lib/zwilling/__tests__/netz-p6-paie-an.test.js.
+
+### 6b. Nachtrag L5b (M9, 30.11.2026) : les SOURCES de S05, S09 et B05 (défauts A)
+
+Seule la SOURCE change. Le `schutz: ["paie"]` et le niveau 0 restent (voir 6c).
+
+| id | avant (bec7b8b69e) | après | pourquoi |
+|---|---|---|---|
+| S05 | `glocke:antrag_krank` | `glocke:antrag_neu`, `art: "krank"`, `serverPruefbar: false`, wenn « Antragsart Krankmeldung » | `antrag_krank` n'est émise que par la démo. Une Krankmeldung sonne `antrag_neu` (App.jsx:19758, en « kritisch » ; abwesenheit/wirkung.js:142) |
+| S09 | `glocke:vorschuss` | `glocke:antrag_neu`, `art: "vorschuss"`, `serverPruefbar: false`, wenn « Antragsart Vorschuss » ; schutz `paie` + `geld` | aucune cloche `vorschuss` n'est émise. Un Vorschuss neuf sonne `antrag_neu` « Neuer Vorschuss-Antrag » (antraege/repository.js:426) |
+| B05 | `glocke:antrag_entfallen` | `glocke:urlaub_storniert` | `antrag_entfallen` ne sonne que pour un Vorschuss ou un Tausch. Un Urlaub storniert sonne `urlaub_storniert`, objet `urlaub-storno:<id de la demande>` (verwaltung/repository.js:2780, :2853) |
+
+- **Le filtre par art est un ajout PUR du noyau** (verdrahtungKern.js). `normDraht` garde `art` seulement s'il est posé.
+  Dans `reaktion`, un lien à `art` ne répond qu'à un fait de la même art. Un fait sans art n'y répond jamais. Un lien
+  sans `art` est inchangé, et l'empreinte du câblage ne lit pas `art`.
+- **Le serveur ne voit pas l'art.** La lage ne transmet d'une Glocke que le type et `quelle_id` (`antrag:<id>…`,
+  sans art). S05 et S09 portent donc la marque G1 (`serverPruefbar: false`), comme S08 et S10. Au serveur, ils ne
+  produiraient rien, même ouverts. Pour qu'ils vivent au serveur, il faudrait que la lage porte l'art de la demande :
+  c'est une MIGRATION, non écrite ici (point B, proposition à la coordination).
+- **B05 et l'objet.** Le « beenden » exige un Urlaubsantrag ouvert pour le même objet (netzLauf.js `laeuft`). Or
+  l'objet de la fin (`urlaub-storno:<id>`) n'a pas la même clé que celui du départ (`antrag:<id>`, S08, côté app).
+  Même ouvert, B05 ne clôt donc qu'un dossier dont la clé finit par `urlaub_storno_<id>`. Rapprocher les deux par l'id
+  de la demande serait une règle neuve du noyau (point B, non faite).
+- **`antrag_entfallen` (retrait par le MA) n'est PAS ajouté comme seconde source.** Le noyau n'accepte qu'une source par
+  lien ; une seconde source serait un lien NEUF (un id, une décision, NACH_D1). Son émetteur Urlaub n'existe que sur
+  m9/lot-l5, sous l'interrupteur `abwesenheit:rueckzug_glocke_1130` AUS. Le même type sert aussi au Vorschuss, au Tausch
+  et à la Krankmeldung : il faudrait `art: "urlaub"`, que le serveur ne voit pas (point B).
+- **`antrag_entschieden` n'est pas une fin** : il ne dit pas si la demande est accordée ou refusée.
+- Les types de Glocke ne figurent pas dans `signalRegister()`, qui ne porte que les règles `regel:` de la file. Pour une
+  source `glocke:`, le noyau contrôle la forme du type (`^[a-z0-9_:]+$`). L'instantané `netzKern.gen.json` est donc
+  inchangé (`node scripts/netz-kern-generieren.mjs --pruefen` : « à jour »).
+- Inchangés : S47 et R38, F19, FEHLENDE_SIGNALE (S11 reste ouvert), G2 (aucun groupe « antrag »),
+  `notifications/ereignisse.js`. Aucune migration.
+- Banc : src/lib/zwilling/__tests__/netz-l5b-paie-quellen.test.js. Invariance de la paie :
+  src/__tests__/l5b/paie-unveraendert.test.jsx.
+
+### 6c. Élargissement demandé (coordination, 30.11 01:25Z) : NON appliqué dans L5b
+
+La coordination a transmis l'ouverture de TOUS les liens de paie (retrait du `schutz: ["paie"]` de S05, S06, S08, S09,
+F01, F02, F19, R37 et B05). Dans cette session, le retrait de ce garde-fou a été REFUSÉ par le contrôle des
+permissions. Une consigne relayée par un agent ne vaut pas accord de l'utilisatrice. Rien n'est donc ouvert : les 9 liens
+gardent `schutz: ["paie"]` et le niveau 0. Le geste attend l'accord explicite de la propriétaire, dans la session.

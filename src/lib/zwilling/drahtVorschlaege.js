@@ -32,11 +32,11 @@ const START = [
   s("S02", "regel:tausch_offen", "schicht_tausch"),
   s("S03", "glocke:ma_absage", "abwesenheit_ersatz"),
   s("S04", "kette:abwesenheit", "abwesenheit_ersatz", { frage: "Ergänzung zur Kette: mit der Kette starten?" }),
-  s("S05", "glocke:antrag_krank", "abwesenheit_ersatz", { schutz: ["paie"], frage: "Krankmeldung ist ein Abwesenheits-Signal: nur als Name" }),
+  s("S05", "glocke:antrag_neu", "abwesenheit_ersatz", { serverPruefbar: false, art: "krank", wenn: "Antragsart Krankmeldung", schutz: ["paie"], frage: "Krankmeldung ist ein Abwesenheits-Signal: nur als Name" }),   // M9 L5b (30.11) : la VRAIE cloche d'une Krankmeldung — antrag_neu (App.jsx:19758, abwesenheit/wirkung.js:142), filtrée par l'art « krank » ; serverPruefbar: false (G1 : la lage ne porte pas l'art) ; schutz « paie » et niveau 0 inchangés (hier : glocke:antrag_krank, émise par la démo seule)
   s("S06", "glocke:krank_aus_durchfuehrung", "abwesenheit_ersatz", { schutz: ["paie"] }),
   s("S07", "glocke:arbeitsunfall", "arbeitsunfall", { schutz: ["person"] }),
   s("S08", "glocke:antrag_neu", "urlaub_antrag", { serverPruefbar: false, wenn: "Antragsart Urlaub", schutz: ["paie"] }),
-  s("S09", "glocke:vorschuss", "vorschuss", { schutz: ["paie", "geld"] }),
+  s("S09", "glocke:antrag_neu", "vorschuss", { serverPruefbar: false, art: "vorschuss", wenn: "Antragsart Vorschuss", schutz: ["paie", "geld"] }),   // M9 L5b (30.11) : la VRAIE cloche d'un Vorschuss neuf — antrag_neu « Neuer Vorschuss-Antrag » (antraege/repository.js:426), filtrée par l'art « vorschuss », objet « antrag:<id> » sans montant ; serverPruefbar: false (G1) ; schutz « paie » et niveau 0 inchangés (hier : glocke:vorschuss, jamais émise)
   s("S10", "glocke:antrag_neu", "mitarbeitergespraech", { serverPruefbar: false, wenn: "Antragsart Gespräch oder Sonstiges", schutz: ["person"] }),
   s("S11", "ereignis:antrag:auslagen", "auslagen", { schutz: ["geld"], frage: "Es gibt im Code KEINE Antragsart Auslagen: anlegen?" }),
   s("S12", "kette:aufnahme", "neueinstellung", { schutz: ["person"] }),
@@ -208,7 +208,7 @@ const ENDE = [
   b("B02", "glocke:tausch_umgesetzt", "schicht_tausch"),
   b("B03", "glocke:unterkunft_problem_erledigt", "unterkunft_problem"),
   b("B04", "glocke:material_nicht_erhalten_zurueckgezogen", "material_verlust"),
-  b("B05", "glocke:antrag_entfallen", "urlaub_antrag", { schutz: ["paie"] }),
+  b("B05", "glocke:urlaub_storniert", "urlaub_antrag", { schutz: ["paie"] }),   // M9 L5b (30.11) : la VRAIE fin d'un Urlaub — urlaub_storniert, objet « urlaub-storno:<id de la demande> » (verwaltung/repository.js:2780, :2853) ; schutz « paie » et niveau 0 inchangés (hier : glocke:antrag_entfallen, qui ne sonne que pour un Vorschuss ou un Tausch)
   b("B06", "glocke:fahrgemeinschaft_storno", "fahrgemeinschaft_ausfall"),
   b("B07", "glocke:kraftstoff_anfrage_abgelehnt", "tankbeleg"),
   b("B08", "ereignis:rechnung:bezahlt", "rechnung_verfolgung", { wenn: "Rechnung im Register bezahlt, nur wenn die Verfolgung dieser Rechnung läuft (D2, M3 28.11 ; Schalter tagesbericht:netz_rechnung_bezahlt)", frage: "Signal nur in der Demo: Zahlungseingang fehlt" }),

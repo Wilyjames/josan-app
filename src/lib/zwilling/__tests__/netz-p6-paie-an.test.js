@@ -35,17 +35,17 @@ const plain = (d) => JSON.parse(JSON.stringify(d));
 
 // Les définitions relevées sur 767d2c0d01 (avant P6), à l'octet.
 const VORHER = {
-  S05: { id: "S05", von: "glocke:antrag_krank", nach: "abwesenheit_ersatz", wirkung: "startet", schutz: ["paie"], frage: "Krankmeldung ist ein Abwesenheits-Signal: nur als Name" },
+  S05: { id: "S05", von: "glocke:antrag_neu", nach: "abwesenheit_ersatz", wirkung: "startet", serverPruefbar: false, art: "krank", wenn: "Antragsart Krankmeldung", schutz: ["paie"], frage: "Krankmeldung ist ein Abwesenheits-Signal: nur als Name" },   // M9 L5b (30.11) : source corrigée, schutz paie gardé (hier : glocke:antrag_krank)
   S06: { id: "S06", von: "glocke:krank_aus_durchfuehrung", nach: "abwesenheit_ersatz", wirkung: "startet", schutz: ["paie"] },
   S08: { id: "S08", von: "glocke:antrag_neu", nach: "urlaub_antrag", wirkung: "startet", serverPruefbar: false, wenn: "Antragsart Urlaub", schutz: ["paie"] },
-  S09: { id: "S09", von: "glocke:vorschuss", nach: "vorschuss", wirkung: "startet", schutz: ["paie", "geld"] },
+  S09: { id: "S09", von: "glocke:antrag_neu", nach: "vorschuss", wirkung: "startet", serverPruefbar: false, art: "vorschuss", wenn: "Antragsart Vorschuss", schutz: ["paie", "geld"] },   // M9 L5b (30.11) : source corrigée, schutz paie gardé (hier : glocke:vorschuss)
   S47: { id: "S47", von: "kalender:monatlich", nach: "monatsabschluss_lohn", wirkung: "startet", schutz: ["paie"] },
   F01: { id: "F01", von: "ende:arbeitsunfall", nach: "abwesenheit_ersatz", wirkung: "startet", wenn: "arbeitsunfähig", schutz: ["paie"] },
   F02: { id: "F02", von: "ende:urlaub_antrag", nach: "abwesenheit_ersatz", wirkung: "startet", wenn: "genehmigt und Schichten geplant", schutz: ["paie"] },
   F19: { id: "F19", von: "ende:monatsabschluss_lohn", nach: "ust_bwa", wirkung: "startet", schutz: ["paie"] },
   R37: { id: "R37", von: "glocke:au_eingegangen", nach: "abwesenheit_ersatz#1", wirkung: "meldet", schutz: ["paie"] },
   R38: { id: "R38", von: "glocke:einsatz_freigabe_angefordert", nach: "urlaub_antrag#2", wirkung: "meldet", schutz: ["paie"] },
-  B05: { id: "B05", von: "glocke:antrag_entfallen", nach: "urlaub_antrag", wirkung: "beendet", schutz: ["paie"] },
+  B05: { id: "B05", von: "glocke:urlaub_storniert", nach: "urlaub_antrag", wirkung: "beendet", schutz: ["paie"] },   // M9 L5b (30.11) : source corrigée, schutz paie gardé (hier : glocke:antrag_entfallen)
 };
 
 describe("① S47 et R38 : sans schutz, niveau 1 sur décision", () => {

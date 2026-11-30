@@ -17,16 +17,16 @@
     "B05": 0
   },
   "grund": {
-    "S05": "Quelle tot in der Prod: die Glocke antrag_krank sendet nur die Demo; eine Krankmeldung läutet als antrag_neu. Gesundheitsdatum. S03 startet denselben Ablauf schon. Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11).",
+    "S05": "Quelle tot in der Prod: die Glocke antrag_krank sendet nur die Demo; eine Krankmeldung läutet als antrag_neu. Gesundheitsdatum. S03 startet denselben Ablauf schon. Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11). L5b (30.11): Quelle korrigiert auf antrag_neu mit Antragsart « krank » (serverPruefbar: false, die Lage kennt die Antragsart nicht); Schutz « paie » und Stufe 0 unverändert.",
     "S06": "Die Objekt-Id der Glocke krank_aus_durchfuehrung kann den NAMEN tragen (Rückfall « <Name>:<Tag> »), und derselbe Typ meldet auch die Rücknahme (das Gegenteil). Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11).",
     "S08": "Am Server nicht prüfbar (serverPruefbar: false): antrag_neu sagt nicht, welche Antragsart. Nur mit einem neuen Signal « Urlaubsantrag offen seit N Tagen » (Migration) als neue Verbindung. Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11).",
-    "S09": "Quelle tot: keine Glocke vom Typ « vorschuss » wird gesendet (ein Vorschuss läutet als antrag_neu). Nur mit einem neuen Signal (Migration) als neue Verbindung; Geld: höchstens 1. Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11).",
+    "S09": "Quelle tot: keine Glocke vom Typ « vorschuss » wird gesendet (ein Vorschuss läutet als antrag_neu). Nur mit einem neuen Signal (Migration) als neue Verbindung; Geld: höchstens 1. Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11). L5b (30.11): Quelle korrigiert auf antrag_neu mit Antragsart « vorschuss » (serverPruefbar: false); Schutz « paie » und Stufe 0 unverändert.",
     "S47": "Liest nichts: nur der Kalender (1. Werktag des Monats) und die Feiertage. Kein Betrag, keine Person.",
     "F01": "Die Bedingung « arbeitsunfähig » ist ein Gesundheitsdatum, das der Server nicht prüfen kann; ohne sie würde jeder Arbeitsunfall Ersatz vorschlagen. Bleibt 0 (Koordination P6, 30.11).",
     "F02": "Die Bedingung « genehmigt und Schichten geplant » ist am Server nicht prüfbar; Schritt 2 von urlaub_antrag plant den Ersatz schon. Bleibt 0 (Koordination P6, 30.11).",
     "F19": "Datenseitig sicher (Ende eines Dossiers, kein Betrag), aber Doppelstart: S48 startet ust_bwa schon jeden Monat (Regel 1: ein Fakt = ein Auslöser). Bleibt 0 (Koordination P6, 30.11): S48 startet ust_bwa schon jeden Monat, F19 wäre ein Doppelstart.",
     "R37": "Datenseitig ohne Betrag und ohne Namen (Objekt « au-eingegangen:<Antrags-Id> »), aber Gesundheitsbezug: Leitung und Büro sähen jede AU als Vorschlag. Erst nach Antwort der Inhaberin. Bleibt 0 (Koordination P6, 30.11).",
     "R38": "Objekt « einsatz-freigabe:<Antrags-Id> »: kein Betrag, kein Name; die Tatsache (Freigabe angefordert) passt zu urlaub_antrag Schritt 2.",
-    "B05": "Falsche Quelle: antrag_entfallen läutet nur für Vorschuss und Schicht-Tausch, nie für Urlaub. Korrektur nötig, nicht nur eine Stufe. Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11)."
+    "B05": "Falsche Quelle: antrag_entfallen läutet nur für Vorschuss und Schicht-Tausch, nie für Urlaub. Korrektur nötig, nicht nur eine Stufe. Bleibt 0: die Korrektur der Quelle macht das Los L5 (Koordination P6, 30.11). L5b (30.11): Quelle korrigiert auf urlaub_storniert (Objekt « urlaub-storno:<Antrags-Id> »); Schutz « paie » und Stufe 0 unverändert."
   }
 }
