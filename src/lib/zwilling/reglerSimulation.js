@@ -1,0 +1,632 @@
+// ============================================================
+//  ZWILLING · EINEN REGLER TESTEN (M9, 01.12.2026 ; concept Josan-Netz §8 « simulé avant d'être appliqué », §10.2,
+//  étape 8). Le jumeau REJOUE les 4 dernières semaines réelles (la RPC netz_motor_verlauf, 20261201003000) avec DEUX
+//  réglages — celui en vigueur et le nouveau — et rend la DIFFÉRENCE.
+//
+//  LES MÊMES RÈGLES QUE LE MOTEUR SERVEUR — le code RÉEL de 20261201001000 / 001100, redéfini par netz-motor-2
+//  (20261201001300 R4/R5, 20261201001400 R2/R3 et mineures) —, passage par passage (un passage toutes les
+//  `takt` minutes, 15 par défaut, comme pg_cron) :
+//   · niveau effectif (netz_motor_stufe) : un 0 quelque part = 0 ; sinon le plus précis (signal > étape > Ablauf ;
+//     aktion précise > alle) ; sinon stufen_standard ; plafonné par stufe_max ; ramené à 1 sans la clé netz:stufen_1201
+//     (option `stufenSchalter`, VRAIE par défaut : le jumeau montre ce que le niveau ferait une fois permis) ; ramené à
+//     1 pour tout GARDE-FOU §7 (catégories rendues par le serveur, + schutz_extra du réglage) — jamais au-dessus ;
+//     une ligne de niveau posée sur un élément garde-fou est elle-même ramenée à 1 (le déclencheur du serveur) ;
+//   · défaut GLOBAL (stufen_standard) plafonné à 1 (R5) ; 2/3 seulement élément par élément ;
+//   · PAIE (dont krank/AU, Überstunden, Vorschuss, Spesen) = niveau 0 : ni proposé, et l'étape n'est pas même suivie ;
+//     « plan » (Wochenplan, Plansperre, KW) et les autres garde-fous : 1 au plus ;
+//   · 0 = rien ; 1 = vorgeschlagen (un humain confirme) ; 2 = wartet (Einspruch possible pendant einspruch_stunden) ;
+//     3 = exécuté au passage ; « nein » d'un humain sur une FERMETURE : l'étape reste ouverte (cible motor-3, ci-dessous) ;
+//   · testmodus (R2) : tout geste naît « simuliert » (même au niveau 1 : il compte comme fait) ; une fermeture simulée
+//     ferme l'étape À BLANC ; le relais est simulé (destinataires calculés, l'étape suivante n'est PAS ouverte : le
+//     dossier l'est, par l'observation) ; l'escalade simulée monte ; aucune exécution, aucune cloche réelle ;
+//   · ⓑ observer les dossiers (une étape n'est suivie que si la précédente est fermée et qu'aucun relais n'attend) ;
+//     ⓒ fermeture observée ; ⓓ proposition dont le fait a disparu ; ⓔ démarrage (niveau ≥ 2 seulement) ;
+//     ⓕ escalade par paliers (jours ouvrés RP après max(échéance, début de l'échelle), un palier par étape et par jour ;
+//     le palier suivant compté sur les rappels FAITS — ausgefuehrt, kein_empfaenger (personne à ce palier : on monte),
+//     simuliert — ; un rappel proposé ou en attente bloque la montée ; un Einspruch ou un refus l'arrête ; pas de
+//     relance quand une fermeture est déjà calculée) ; ⓖ exécution (hors mode test ; deux tours ; plafonds
+//     max_aktionen_pro_lauf gestes / max_glocken_pro_lauf DESTINATAIRES comptés AVANT de sonner : le reste attend) ;
+//   · relais (weitergeben) seulement après un fait observé (erledigt / fakt_da) sur une étape née après le départ ;
+//   · point de départ = début de la fenêtre : une proposition née avant n'est jamais fermée ni démarrée ;
+//   · Einspruch / refus / « ja » d'un humain : ceux de l'historique, appliqués au même geste (même clé logique) s'il
+//     existe dans le rejeu au moment de la décision.
+//
+//  CE QUE L'HISTORIQUE DONNE (et rien d'autre) : quand une étape suivie a vu son fait (la fermeture calculée, même
+//  simulée), quand une proposition a perdu son fait, les dossiers à la date du jour. Une étape ouverte par le rejeu
+//  dont la fin est inconnue mais que le dossier montre faite aujourd'hui = « ende_unbekannt » (ni relancée, ni
+//  comptée dans les délais). Les conditions schritt_ende NOUVELLES ne sont pas rejouées (aucun historique de faits).
+//
+//  CIBLE netz-motor-3 (demandée par M3, en avance sur le code de netz-motor-2 — le jumeau suit déjà la cible) :
+//   (A) un « nein » sur une fermeture ne ferme PAS l'étape : elle reste ouverte et suivie (l'escalade continue), la
+//       fermeture n'est reproposée que sur un fait nouveau ;
+//   (B) une coupure de plus de 2 h ne crée pas de nouvelle échelle : le rejeu n'a qu'une échelle (Einspruch gardé) ;
+//   (C) plafond de cloches PAR DESTINATAIRE ET PAR JOUR (`max_glocken_pro_empfaenger_tag`, 3 par défaut) ; le palier 4
+//       (GF) n'est plus bloqué quand la GF dépasse max_glocken_pro_lauf (il sonne seul dans son passage) ;
+//   le rapport sépare « würde vorgeschlagen » (niveau 1 : un humain clique) des cloches réellement sonnées.
+//   Le reste suit le code de netz-motor-2 (dont le compte n_neu du relais simulé).
+//
+//  PUR : ni React, ni I/O, ni horloge (le `stichtag` est passé ; les jours de Berlin par Intl). Ids, dates, nombres.
+// ============================================================
+
+export const AKTIONEN = Object.freeze(["starten", "schliessen", "weitergeben", "erinnern"]);
+export const PALIER_NAMEN = Object.freeze(["erinnerung", "vertretung", "leitung", "gf"]);
+export const SCHUTZ_FOLGE = Object.freeze(["extra", "paie", "plan", "person", "signatur", "kunde", "geld", "irreversibel"]);
+/** netz_motor_standard() — le réglage par défaut du serveur, à l'identique. */
+export const STANDARD = Object.freeze({
+  testmodus: true, einspruch_stunden: 24, stufe_max: 3,
+  stufen_standard: Object.freeze({ schliessen: 1, erinnern: 1, starten: 1, weitergeben: 1 }),   // défaut niveau 1 partout : ouverture élément par élément
+  paliers: Object.freeze({ erinnerung: 1, vertretung: 2, leitung: 3, gf: 5 }),
+  leitung_funktion: "einsatzleitung", max_aktionen_pro_lauf: 25, max_glocken_pro_lauf: 10,
+  schritt_ende: Object.freeze({}), schutz_extra: Object.freeze([]),
+});
+const ZUSTAENDE = Object.freeze(["vorgeschlagen", "wartet", "ausgefuehrt", "eingespruch", "abgelehnt", "simuliert", "hinfaellig", "kein_empfaenger"]);
+const GLOCKE = new Set(["starten", "weitergeben", "erinnern"]);
+const H = 3_600_000;
+const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+const ms = (x) => { const t = typeof x === "string" || typeof x === "number" ? Date.parse(x) : NaN; return Number.isFinite(t) ? t : null; };
+
+/** netz_motor_werte() : défaut, recouvert (stufen_standard et paliers fusionnés un niveau). */
+export function werteVon(roh) {
+  const w = istObj(roh) ? roh : {};
+  return {
+    ...STANDARD, ...w,
+    stufen_standard: { ...STANDARD.stufen_standard, ...(istObj(w.stufen_standard) ? w.stufen_standard : {}) },
+    paliers: { ...STANDARD.paliers, ...(istObj(w.paliers) ? w.paliers : {}) },
+  };
+}
+
+/** La catégorie de garde-fou d'un geste (ablauf, nr, signal) : celle du serveur (verlauf.schutz) + schutz_extra. */
+export function schutzVon(verlauf, werte, ablauf, nr, signal) {
+  const extra = Array.isArray(werte && werte.schutz_extra) ? werte.schutz_extra : [];
+  if (extra.some((x) => x != null && (x === ablauf || (nr != null && x === `${ablauf}#${nr}`) || x === signal))) return "extra";
+  const s = (verlauf && istObj(verlauf.schutz)) ? verlauf.schutz : {};
+  const teile = [nr != null ? s[`schritt:${ablauf}#${nr}`] ?? s[`ablauf:${ablauf}`] : s[`ablauf:${ablauf}`], signal ? s[`signal:${signal}`] : null];
+  let best = null;
+  for (const k of teile) if (k && (best === null || SCHUTZ_FOLGE.indexOf(k) < SCHUTZ_FOLGE.indexOf(best))) best = k;
+  return best;
+}
+
+/** Le garde-fou d'une LIGNE de niveau (netz_motor_schutz_element). */
+export function elementSchutz(verlauf, werte, art, element) {
+  if (art === "ablauf") return schutzVon(verlauf, werte, element, null, null);
+  if (art === "schritt") { const [a, n] = String(element).split("#"); return schutzVon(verlauf, werte, a, /^[1-8]$/.test(n || "") ? Number(n) : null, null); }
+  if (art === "signal") return schutzVon(verlauf, werte, null, null, element);
+  return null;
+}
+
+/** netz_motor_stufe(aktion, ablauf, nr, signal) pour un réglage { werte, stufen }. → { stufe, gewollt, schutz } */
+export function stufeVon(verlauf, einstellung, { aktion, ablauf, nr = null, signal = null }, { stufenSchalter = true } = {}) {
+  const w = einstellung.werte;
+  const passt = (z) => (z.aktion === aktion || z.aktion === "alle")
+    && ((z.art === "ablauf" && z.element === ablauf) || (z.art === "schritt" && nr != null && z.element === `${ablauf}#${nr}`)
+      || (z.art === "signal" && signal != null && z.element === signal));
+  const zeilen = einstellung.stufen.filter(passt);
+  let st;
+  if (zeilen.some((z) => z.stufe === 0)) st = 0;
+  else if (zeilen.length) {
+    const rang = { signal: 0, schritt: 1, ablauf: 2 };
+    st = [...zeilen].sort((a, b) => rang[a.art] - rang[b.art] || (a.aktion === "alle") - (b.aktion === "alle"))[0].stufe;
+  } else {
+    const d = zahl(w.stufen_standard && w.stufen_standard[aktion]);
+    st = d === null ? 1 : Math.max(0, Math.min(1, Math.round(d)));   // R5 : le défaut global ne dépasse jamais 1
+  }
+  const gewollt = st;
+  const max = zahl(w.stufe_max);
+  st = Math.min(st, max === null ? 1 : Math.max(0, Math.min(3, Math.round(max))));
+  if (!stufenSchalter) st = Math.min(st, 1);
+  const schutz = schutzVon(verlauf, w, ablauf, nr, signal);
+  if (schutz) st = Math.min(st, schutz === "paie" ? 0 : 1);   // paie : niveau 0, ni proposé ; les autres garde-fous ≤ 1
+  return { stufe: st, gewollt, schutz };
+}
+
+/** Un réglage { werte, stufen } propre : werte fusionnés au défaut ; lignes de niveau valides, plafonnées à 1 si garde-fou. */
+export function einstellungVon(verlauf, roh) {
+  const r = istObj(roh) ? roh : {};
+  const werte = werteVon(r.werte);
+  const stufen = (Array.isArray(r.stufen) ? r.stufen : [])
+    .filter((z) => istObj(z) && ["ablauf", "schritt", "signal"].includes(z.art) && typeof z.element === "string"
+      && Number.isInteger(z.stufe) && z.stufe >= 0 && z.stufe <= 3)
+    .map((z) => {
+      const aktion = AKTIONEN.includes(z.aktion) ? z.aktion : "alle";
+      const schutz = elementSchutz(verlauf, werte, z.art, z.element);
+      const max = schutz === "paie" ? 0 : schutz ? 1 : 3;
+      return { art: z.art, element: z.element, aktion, stufe: Math.min(z.stufe, max), gewollt: z.stufe > max ? z.stufe : null, schutz };
+    });
+  return { werte, stufen };
+}
+
+// ------------------------------------------------------------ les jours de Berlin, ouvrés RP
+let fmt = null;
+const stundeTag = new Map();
+function berlinTeile(t) {
+  fmt = fmt || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" });
+  const p = {}; for (const x of fmt.formatToParts(new Date(t))) p[x.type] = x.value;
+  return { tag: `${p.year}-${p.month}-${p.day}`, stunde: Number(p.hour) % 24 };
+}
+/** Le jour de Berlin d'un instant (ms). */
+export function berlinTag(t) {
+  const h = Math.floor(t / H);
+  let d = stundeTag.get(h);
+  if (d === undefined) { d = berlinTeile(h * H).tag; if (stundeTag.size > 100_000) stundeTag.clear(); stundeTag.set(h, d); }
+  return d;
+}
+const utc = (tag) => { const [y, m, d] = tag.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+export const tagPlus = (tag, n) => new Date(utc(tag) + n * 86_400_000).toISOString().slice(0, 10);
+/** Minuit de Berlin du jour `tag` (ms). */
+export function berlinMitternacht(tag) {
+  for (const off of [1, 2, 0]) { const t = utc(tag) - off * H; const p = berlinTeile(t); if (p.tag === tag && p.stunde === 0) return t; }
+  return utc(tag) - H;
+}
+function kalender(feiertage) {
+  const frei = new Set(Array.isArray(feiertage) ? feiertage : []);
+  const werktag = (tag) => { const d = new Date(utc(tag)).getUTCDay(); return d >= 1 && d <= 5 && !frei.has(tag); };
+  const plus = (tag, n) => {   // netz_motor_werktage_plus
+    let d = tag; let i = 0; let k = Math.max(0, n || 0);
+    while (!werktag(d) && i < 30) { d = tagPlus(d, 1); i += 1; }
+    while (k > 0 && i < 400) { d = tagPlus(d, 1); i += 1; if (werktag(d)) k -= 1; }
+    return d;
+  };
+  const cache = new Map();
+  const seit = (von, bis) => {   // netz_motor_werktage_seit : ]von ; bis]
+    if (!von || !bis || bis <= von) return 0;
+    const k = `${von}|${bis}`; if (cache.has(k)) return cache.get(k);
+    let n = 0; let d = von;
+    for (let i = 0; i < 400; i += 1) { d = tagPlus(d, 1); if (d > bis) break; if (werktag(d)) n += 1; }
+    cache.set(k, n); return n;
+  };
+  return { werktag, plus, seit };
+}
+
+// ------------------------------------------------------------ l'historique, mis à plat
+function historie(verlauf) {
+  const v = istObj(verlauf) ? verlauf : {};
+  const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
+  const vorgaenge = liste(v.vorgaenge); const aktionen = liste(v.aktionen); const vorschlaege = liste(v.vorschlaege);
+  const fruehste = (arr, key, pred) => {
+    const m = new Map();
+    for (const a of arr) {
+      if (!pred(a) || a[key] == null) continue;
+      const t = ms(a.erstellt_am); if (t === null) continue;
+      const alt = m.get(a[key]); if (!alt || t < alt.t) m.set(a[key], { t, grund: a.grund || null });
+    }
+    return m;
+  };
+  const schliessenVorgang = fruehste(aktionen, "vorgang_id", (a) => a.aktion === "schliessen");
+  const vorschlagWeg = fruehste(aktionen, "vorschlag_id", (a) => a.aktion === "schliessen");
+  const entscheid = new Map();   // clé logique → { t, ja }
+  for (const a of aktionen) {
+    if (!a.durch_mensch || !a.schluessel) continue;
+    const t = ms(a.erledigt_am); if (t === null) continue;
+    const k = String(a.schluessel).replace(/^sim:/, "").replace(/^(erinnern:[^:]+:\d)(:\d+)$/, "$1");   // R3a : la clé du rappel porte l'échelle ; le rejeu n'en a qu'une
+    const ja = a.zustand === "ausgefuehrt" || a.zustand === "kein_empfaenger" || a.zustand === "hinfaellig";
+    if (["eingespruch", "abgelehnt"].includes(a.zustand) || ja) entscheid.set(k, { t, ja });
+  }
+  const schritte = new Map();
+  for (const a of liste(v.ablaeufe)) {
+    for (const s of Array.isArray(a.schritte) ? a.schritte : []) {
+      if (istObj(s) && Number.isInteger(s.nr)) schritte.set(`${a.id}#${s.nr}`, { funktion: s.funktion_id || null, frist: zahl(s.frist_werktage) ?? 0 });
+    }
+  }
+  const dossier = new Map();
+  for (const d of liste(v.dossiers)) dossier.set(`${d.modell}|${d.anlass}`, d);
+  const funktionen = new Map();
+  for (const f of liste(v.funktionen)) {
+    funktionen.set(f.id, { ohneTraeger: new Set(f.ohne_traeger || []), ohneVertretung: new Set(f.ohne_vertretung || []) });
+  }
+  const gfAnzahl = Number.isInteger(v.gf_anzahl) ? Math.max(0, v.gf_anzahl) : (v.gf_da === false ? 0 : 1);
+  return { vorgaenge, aktionen, vorschlaege, schliessenVorgang, vorschlagWeg, entscheid, schritte, dossier, funktionen, gfAnzahl };
+}
+
+const leer = () => ({ starten: 0, schliessen: 0, weitergeben: 0, erinnern: 0 });
+
+/** Rejoue la fenêtre avec UN réglage. → { summe, aktionen } */
+export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = true, testmodus = "einstellung", takt = 15 } = {}) {
+  const ein = einstellungVon(verlauf, einstellungRoh);
+  const w = ein.werte;
+  const hist = historie(verlauf);
+  const kal = kalender(verlauf && verlauf.feiertage);
+  const von = String((verlauf && verlauf.von) || tagPlus(stichtag, -28));
+  const startMs = berlinMitternacht(von);
+  const endeMs = berlinMitternacht(tagPlus(stichtag, 1));
+  const test = testmodus === "aus" ? false : w.testmodus !== false;
+  const maxA = zahl(w.max_aktionen_pro_lauf) === null ? 25 : Math.max(0, Math.min(500, Math.round(w.max_aktionen_pro_lauf)));
+  const maxG = zahl(w.max_glocken_pro_lauf) === null ? 10 : Math.max(0, Math.min(200, Math.round(w.max_glocken_pro_lauf)));
+  const maxE = zahl(w.max_glocken_pro_empfaenger_tag) === null ? 3 : Math.max(0, Math.min(50, Math.round(w.max_glocken_pro_empfaenger_tag)));   // cible motor-3 (C)
+  const proEmpfaengerTag = new Map();   // « tag|destinataire » → cloches sonnées ce jour
+  const einspruchH = zahl(w.einspruch_stunden) === null ? 24 : Math.max(1, Math.min(168, Math.round(w.einspruch_stunden)));
+  const schritt = (a, n) => hist.schritte.get(`${a}#${n}`) || null;
+  const stufe = (aktion, ablauf, nr, signal) => stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter });
+
+  // ---- l'état du rejeu
+  const steps = new Map();      // clé (ablauf|anlass|nr) → étape
+  const aktionen = [];          // les gestes du rejeu
+  const proKey = new Map();     // clé logique → geste
+  const vorschlagZu = new Set();
+  const nullStufe = new Set();
+  const z = { gekappt: 0, mensch_geschlossen: 0, pro_empfaenger: 0 };
+  const skey = (a, an, n) => `${a}|${an}|${n}`;
+
+  // les étapes de l'historique : observables (dossier) ; l'arriéré (ouvert avant le départ) est suivi dès le départ
+  const histStep = new Map();
+  for (const v of hist.vorgaenge) histStep.set(skey(v.ablauf_id, v.anlass, v.nr), v);
+  const fin = (key, sig, vorschlagId) => {   // l'observation de fin d'une étape : { t, grund } | { unbekannt } | null
+    const h = histStep.get(key);
+    if (h) {
+      const s = hist.schliessenVorgang.get(h.id);
+      if (s) return { t: s.t, grund: s.grund || "erledigt" };
+      if (h.stand === "geschlossen" && ms(h.geschlossen_am) !== null) return { t: ms(h.geschlossen_am), grund: h.durch_motor ? (h.grund || "erledigt") : "mensch" };
+    }
+    if (sig && vorschlagId && hist.vorschlagWeg.has(vorschlagId)) return { t: hist.vorschlagWeg.get(vorschlagId).t, grund: "signal_weg" };
+    const [a, an, n] = key.split("|");
+    const d = hist.dossier.get(`${a}|${an}`);
+    if (d && (d.abgebrochen || (Array.isArray(d.schritte) && d.schritte.some((x) => String(x.nr) === n && x.stand === "erledigt")))) return { unbekannt: true };
+    return null;
+  };
+  const oeffnen = (o) => {
+    const key = skey(o.ablauf, o.anlass, o.nr);
+    if (steps.has(key)) return null;
+    if (schutzVon(verlauf, w, o.ablauf, o.nr, o.signal) === "paie") return null;   // R4 : une étape de paie n'est pas même suivie
+    const h = histStep.get(key);
+    const st = { id: (h && h.id) || `rejeu:${key}`, key, ...o, offen: true, geschlossenAm: null };
+    st.ende = fin(key, o.signal, o.vorschlagId);
+    steps.set(key, st);
+    return st;
+  };
+  for (const v of hist.vorgaenge) {
+    const auf = ms(v.eroeffnet_am); if (auf === null || auf >= startMs) continue;
+    const zu = v.stand === "geschlossen" ? ms(v.geschlossen_am) : null;
+    if (zu !== null && zu < startMs) continue;
+    oeffnen({ ablauf: v.ablauf_id, anlass: v.anlass, nr: v.nr, signal: v.signal || null, funktion: v.funktion_id || null,
+      frist: v.frist || null, eroeffnet: startMs, herkunft: v.herkunft, vorschlagId: v.vorschlag_id || null, vorStart: true });
+  }
+  const beobachtbar = hist.vorgaenge.filter((v) => v.herkunft === "dossier" && ms(v.eroeffnet_am) !== null && ms(v.eroeffnet_am) >= startMs)
+    .sort((a, b) => ms(a.eroeffnet_am) - ms(b.eroeffnet_am) || String(a.id).localeCompare(String(b.id)));
+  const vorschlaege = hist.vorschlaege.filter((p) => ms(p.erstellt_am) !== null && ms(p.erstellt_am) >= startMs)
+    .sort((a, b) => ms(a.erstellt_am) - ms(b.erstellt_am) || String(a.id).localeCompare(String(b.id)));
+
+  const empfaengerDa = (palier, funktion, tag) => {
+    const f = hist.funktionen.get(funktion);
+    if (palier === 1) return !!f && !f.ohneTraeger.has(tag);
+    if (palier === 2) return !!f && !f.ohneVertretung.has(tag);
+    if (palier === 3) { const l = hist.funktionen.get(w.leitung_funktion); return !!l && !l.ohneTraeger.has(tag); }
+    return hist.gfAnzahl > 0;
+  };
+  /** QUI sonne (sans identité de personne : le rôle du jour) — pour le plafond par destinataire et par jour (C) */
+  const empfaengerKey = (a) => {
+    const p = a.aktion === "erinnern" ? a.palier : 1;
+    const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
+    const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
+    if (p === 4) return "gf";
+    if (p === 3) return `traeger:${w.leitung_funktion}`;
+    return `${p === 2 ? "vertretung" : "traeger"}:${f}`;
+  };
+  /** le nombre de destinataires d'un geste qui sonne (netz_motor_empfaenger, compté AVANT de sonner : R3e) */
+  const empfaengerZahl = (a, tag) => {
+    const p = a.aktion === "erinnern" ? a.palier : 1;
+    if (p === 4) return hist.gfAnzahl;
+    const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
+    const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
+    return empfaengerDa(p, f, tag) ? 1 : 0;
+  };
+  const anlegen = (schluessel, aktion, o, T) => {
+    if (proKey.has(schluessel)) return null;
+    const st = stufe(aktion, o.ablauf, o.nr, o.signal);
+    if (st.stufe === 0) { nullStufe.add(`${aktion}:${schluessel}`); return null; }
+    const a = { schluessel, aktion, ...o, stufe: st.stufe, gewollt: st.gewollt !== st.stufe ? st.gewollt : null, schutz: st.schutz,
+      angelegtStufe: st.stufe, erstellt: T, erledigt: null,
+      zustand: test ? "simuliert" : st.stufe === 1 ? "vorgeschlagen" : "wartet",
+      faellig: test || st.stufe === 1 ? null : st.stufe === 2 ? T + einspruchH * H : T, empfaenger: false, gekappt: 0 };
+    aktionen.push(a); proKey.set(schluessel, a);
+    if (test) aBlanc(a, T);
+    return a;
+  };
+  // R2 : en mode test, le geste simulé EST l'état simulé — fermeture à blanc, relais et rappels simulés (destinataires
+  // calculés, aucune cloche) ; un départ ou une proposition fermée restent sans effet (rien n'est exécuté)
+  const aBlanc = (a, T) => {
+    const tag = berlinTag(T);
+    a.erledigt = T;
+    if (a.aktion === "schliessen" && a.vorgangKey) {
+      const st = steps.get(a.vorgangKey);
+      if (!st || !st.offen) return;
+      st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
+      const folge = schritt(st.ablauf, st.nr + 1);
+      if (["erledigt", "fakt_da"].includes(a.grund) && !st.vorStart && st.eroeffnet >= startMs && st.nr < 8 && folge) {
+        const r = anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
+          vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
+        if (r) a.relais = true;
+      }
+    } else if (a.aktion === "weitergeben" || a.aktion === "erinnern") {
+      const n = empfaengerZahl(a, tag);
+      if (n > 0) { a.empfaenger = true; a.empfaengerZahl = n; const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
+        a.glockeFunktion = (st && st.funktion) || (schritt(a.ablauf, a.nr ?? 1) || {}).funktion || "?"; }
+    }
+  };
+  const vorschlagOffen = (p, T) => {
+    if (vorschlagZu.has(p.id)) return false;
+    const e = ms(p.entschieden_am);
+    return !(p.stand !== "offen" && e !== null && e <= T);
+  };
+  const faktWeg = (p, T) => { const x = hist.vorschlagWeg.get(p.id); return !!x && x.t <= T; };
+
+  const ausfuehren = (a, T, wer) => {
+    const tag = berlinTag(T);
+    let erg = "ausgefuehrt"; let funktion = null; let palier = 1;
+    const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
+    if (a.aktion === "schliessen" && a.vorgangKey) {
+      if (!st || !st.offen) erg = "hinfaellig";
+      else {
+        st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
+        if (["erledigt", "fakt_da"].includes(a.grund) && !st.vorStart && st.eroeffnet >= startMs && st.nr < 8) {
+          anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
+            vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
+        }
+      }
+    } else if (a.aktion === "schliessen") {
+      const p = vorschlaege.find((x) => x.id === a.vorschlagId);
+      if (!p || !vorschlagOffen(p, T)) erg = "hinfaellig"; else vorschlagZu.add(p.id);
+    } else if (a.aktion === "starten") {
+      const p = vorschlaege.find((x) => x.id === a.vorschlagId);
+      const s1 = schritt(a.ablauf, 1);
+      if (!p || !vorschlagOffen(p, T) || faktWeg(p, T) || !s1 || steps.has(skey(a.ablauf, a.anlass, 1))) erg = "hinfaellig";
+      else {
+        const neu = oeffnen({ ablauf: a.ablauf, anlass: a.anlass, nr: 1, signal: a.signal, funktion: s1.funktion,
+          frist: kal.plus(tag, s1.frist), eroeffnet: T, herkunft: "motor", vorschlagId: p.id, vorStart: false });
+        if (!neu) erg = "hinfaellig"; else { vorschlagZu.add(p.id); funktion = neu.funktion; }
+      }
+    } else if (a.aktion === "weitergeben") {
+      const s = schritt(a.ablauf, a.nr);
+      const vorher = a.von ? steps.get(a.von) : null;
+      if (!s || steps.has(skey(a.ablauf, a.anlass, a.nr))) erg = "hinfaellig";
+      else {
+        const neu = oeffnen({ ablauf: a.ablauf, anlass: a.anlass, nr: a.nr, signal: a.signal, funktion: s.funktion,
+          frist: kal.plus(tag, s.frist), eroeffnet: T, herkunft: (vorher && vorher.herkunft) || "motor", vorschlagId: a.vorschlagId, vorStart: false });
+        if (!neu) erg = "hinfaellig"; else funktion = neu.funktion;
+      }
+    } else if (a.aktion === "erinnern") {
+      if (!st || !st.offen) erg = "hinfaellig"; else { funktion = st.funktion; palier = a.palier; }
+    }
+    if (erg === "ausgefuehrt" && GLOCKE.has(a.aktion)) {
+      const n = palier === 4 ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag) ? 1 : 0;
+      if (n === 0) erg = "kein_empfaenger";
+      else { a.empfaenger = true; a.empfaengerZahl = n; a.glockeFunktion = (st && st.funktion) || funktion || "?"; }
+    }
+    a.zustand = erg; a.erledigt = T; a.durch = wer;
+    return erg;
+  };
+
+  const entscheidungen = [...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e })).sort((a, b) => a.t - b.t);
+  let ei = 0; let bi = 0;
+  const schrittMs = Math.max(1, takt) * 60_000;
+  for (let T = startMs; T < endeMs; T += schrittMs) {
+    const heute = berlinTag(T);
+    let nNeu = 0; let nExec = 0; let nGl = 0;
+    // les décisions humaines de l'historique, au même geste
+    while (ei < entscheidungen.length && entscheidungen[ei].t <= T) {
+      const e = entscheidungen[ei]; ei += 1;
+      if (test) continue;   // en mode test, aucun humain ne décide (55000 au serveur)
+      const a = proKey.get(e.k);
+      if (!a || !["vorgeschlagen", "wartet"].includes(a.zustand)) continue;
+      if (e.ja) ausfuehren(a, e.t, "mensch");
+      else {
+        a.zustand = a.zustand === "wartet" ? "eingespruch" : "abgelehnt"; a.erledigt = e.t; a.durch = "mensch";
+        // cible motor-3 (A) : la fermeture refusée NE ferme PAS l'étape ; elle reste suivie (hier, motor-2 : fermée « abgelehnt »)
+      }
+    }
+    // les fermetures humaines hors geste
+    for (const st of steps.values()) {
+      if (st.offen && st.ende && st.ende.grund === "mensch" && st.ende.t <= T) { st.offen = false; st.geschlossenAm = st.ende.t; st.geschlossenVon = "mensch"; z.mensch_geschlossen += 1; }
+    }
+    // ⓑ observer les dossiers
+    for (; bi < beobachtbar.length && ms(beobachtbar[bi].eroeffnet_am) <= T; bi += 1) { /* avance le curseur */ }
+    for (let i = 0; i < bi; i += 1) {
+      const v = beobachtbar[i];
+      const key = skey(v.ablauf_id, v.anlass, v.nr);
+      if (steps.has(key)) continue;
+      const e = fin(key, null, null);
+      if (e && e.t != null && e.t <= T) continue;   // la fenêtre où le dossier montrait cette étape est passée
+      const vorher = [...steps.values()].some((s) => s.offen && s.ablauf === v.ablauf_id && s.anlass === v.anlass && s.nr < v.nr);
+      const relais = aktionen.some((a) => a.aktion === "weitergeben" && a.ablauf === v.ablauf_id && a.anlass === v.anlass && a.nr === v.nr
+        && ["wartet", "vorgeschlagen"].includes(a.zustand));
+      if (vorher || relais) continue;
+      const s = schritt(v.ablauf_id, v.nr);
+      oeffnen({ ablauf: v.ablauf_id, anlass: v.anlass, nr: v.nr, signal: null, funktion: (s && s.funktion) || v.funktion_id || null,
+        frist: kal.plus(heute, s ? s.frist : 0), eroeffnet: T, herkunft: "dossier", vorschlagId: null, vorStart: false });
+    }
+    // ⓒ fermeture observée
+    const offen = [...steps.values()].filter((s) => s.offen).sort((a, b) => a.eroeffnet - b.eroeffnet || a.id.localeCompare(b.id));
+    for (const st of offen) {
+      if (!st.ende || st.ende.unbekannt || st.ende.grund === "mensch" || st.ende.t > T) continue;
+      const k = `schliessen:vorgang:${st.id}`;
+      if (proKey.has(k)) continue;
+      if (nNeu >= maxA) { z.gekappt += 1; continue; }
+      const a = anlegen(k, "schliessen", { ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, grund: st.ende.grund, vorgangKey: st.key }, T);
+      if (a) nNeu += a.relais ? 2 : 1;
+    }
+    // ⓓ / ⓔ propositions (nées après le départ)
+    for (const p of vorschlaege) {
+      if (ms(p.erstellt_am) > T || !vorschlagOffen(p, T)) continue;
+      if (faktWeg(p, T)) {
+        const k = `schliessen:vorschlag:${p.id}`;
+        if (proKey.has(k)) continue;
+        if (nNeu >= maxA) { z.gekappt += 1; continue; }
+        if (anlegen(k, "schliessen", { ablauf: p.ablauf_id, nr: p.nr ?? null, anlass: p.anlass, signal: p.quelle, grund: "signal_weg", vorschlagId: p.id }, T)) nNeu += 1;
+      } else if (p.tun === "starten" && stufe("starten", p.ablauf_id, 1, p.quelle).stufe >= 2
+        && !steps.has(skey(p.ablauf_id, p.anlass, 1)) && !proKey.has(`starten:vorschlag:${p.id}`)) {
+        if (nNeu >= maxA) { z.gekappt += 1; continue; }
+        if (anlegen(`starten:vorschlag:${p.id}`, "starten", { ablauf: p.ablauf_id, nr: 1, anlass: p.anlass, signal: p.quelle, vorschlagId: p.id }, T)) nNeu += 1;
+      }
+    }
+    // ⓕ escalade
+    const mitFrist = [...steps.values()].filter((s) => s.offen && s.frist && !(s.ende && s.ende.unbekannt))
+      .sort((a, b) => (a.frist < b.frist ? -1 : a.frist > b.frist ? 1 : a.id.localeCompare(b.id)));
+    for (const st of mitFrist) {
+      if (aktionen.some((a) => a.aktion === "schliessen" && a.vorgangKey === st.key && ["vorgeschlagen", "wartet"].includes(a.zustand))) continue;
+      const er = aktionen.filter((a) => a.aktion === "erinnern" && a.vorgangKey === st.key);
+      if (er.some((a) => ["vorgeschlagen", "wartet", "eingespruch", "abgelehnt"].includes(a.zustand))) continue;   // R3b/R3d : en attente bloque, Einspruch arrête
+      const fait = er.filter((a) => ["ausgefuehrt", "kein_empfaenger", "simuliert"].includes(a.zustand));   // R3b : kein_empfaenger = personne, on monte
+      const palier = fait.reduce((m, a) => Math.max(m, a.palier), 0) + 1;
+      if (palier > 4) continue;
+      const letzt = fait.reduce((m, a) => Math.max(m, a.erledigt ?? a.erstellt), -Infinity);
+      if (letzt > -Infinity && berlinTag(letzt) >= heute) continue;
+      const schwelle = zahl(w.paliers && w.paliers[PALIER_NAMEN[palier - 1]]);
+      if (schwelle === null || schwelle < 1) continue;
+      const ab = st.frist > von ? st.frist : von;
+      if (kal.seit(ab, heute) < schwelle) continue;
+      const k = `erinnern:${st.id}:${palier}`;
+      if (proKey.has(k)) continue;
+      if (nNeu >= maxA) { z.gekappt += 1; continue; }
+      if (anlegen(k, "erinnern", { ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, palier, vorgangKey: st.key }, T)) nNeu += 1;
+    }
+    // ⓖ exécuter ce qui est dû (jamais en mode test) ; deux tours ; plafond des cloches en DESTINATAIRES, comptés avant
+    if (!test) {
+      for (let tour = 0; tour < 2; tour += 1) {
+        const faellig = aktionen.filter((a) => a.zustand === "wartet" && a.faellig <= T).sort((a, b) => a.faellig - b.faellig || a.erstellt - b.erstellt);
+        for (const a of faellig) {
+          if (nExec >= maxA) { z.gekappt += 1; a.gekappt += 1; break; }
+          if (GLOCKE.has(a.aktion)) {
+            const n = empfaengerZahl(a, heute);
+            if (nGl + n > maxG && !(nGl === 0 && n > maxG)) { z.gekappt += 1; a.gekappt += 1; continue; }   // (C) un palier GF trop grand sonne seul
+            const wer = empfaengerKey(a);
+            if (n > 0 && (proEmpfaengerTag.get(`${heute}|${wer}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; a.gekappt += 1; continue; }   // (C)
+          }
+          const r = ausfuehren(a, T, "motor");
+          nExec += 1;
+          if (r === "ausgefuehrt" && GLOCKE.has(a.aktion)) {
+            nGl += a.empfaengerZahl || 0;
+            const k = `${heute}|${empfaengerKey(a)}`; proEmpfaengerTag.set(k, (proEmpfaengerTag.get(k) || 0) + 1);
+          }
+        }
+      }
+    }
+  }
+  return { summe: summieren({ aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs }), aktionen: aktionen.map(aktionAus) };
+}
+
+function aktionAus(a) {
+  return { schluessel: a.schluessel, aktion: a.aktion, ablauf_id: a.ablauf, nr: a.nr ?? null, signal: a.signal ?? null, palier: a.palier ?? null,
+    stufe: a.stufe, gewollt: a.gewollt, schutz: a.schutz || null, zustand: a.zustand, empfaenger: a.empfaenger ? a.empfaengerZahl || 0 : 0,
+    erstellt_am: new Date(a.erstellt).toISOString(), erledigt_am: a.erledigt == null ? null : new Date(a.erledigt).toISOString() };
+}
+
+function summieren({ aktionen, steps, nullStufe, z, kal, stichtag }) {
+  const zustand = Object.fromEntries(ZUSTAENDE.map((k) => [k, 0]));
+  const proAktion = Object.fromEntries(AKTIONEN.map((k) => [k, Object.fromEntries(ZUSTAENDE.map((x) => [x, 0]))]));
+  const angelegt = { 1: 0, 2: 0, 3: 0 };
+  const glocken = { gesamt: 0, empfaenger: 0, simuliert: 0, pro_palier: { 1: 0, 2: 0, 3: 0, 4: 0 }, pro_art: { starten: 0, weitergeben: 0, erinnern: 0 }, pro_funktion: {} };
+  let schutz = 0;
+  for (const a of aktionen) {
+    zustand[a.zustand] += 1; proAktion[a.aktion][a.zustand] += 1;
+    angelegt[a.angelegtStufe] = (angelegt[a.angelegtStufe] || 0) + 1;
+    if (a.schutz && a.gewollt != null && a.gewollt > a.stufe) schutz += 1;
+    if (a.zustand === "simuliert" && a.empfaenger && a.angelegtStufe >= 2) glocken.simuliert += 1;   // au niveau 1, rien ne sonnerait : « würde vorgeschlagen »
+    if (a.zustand === "ausgefuehrt" && a.empfaenger) {
+      glocken.gesamt += 1; glocken.empfaenger += a.empfaengerZahl || 1; glocken.pro_art[a.aktion] += 1;
+      if (a.aktion === "erinnern") glocken.pro_palier[a.palier] += 1;
+      const f = a.glockeFunktion || "?"; glocken.pro_funktion[f] = (glocken.pro_funktion[f] || 0) + 1;
+    }
+  }
+  const nullProAktion = leer();
+  for (const k of nullStufe) nullProAktion[k.split(":")[0]] += 1;
+  const sch = { geoeffnet: 0, auto_geschlossen: 0, mensch_geschlossen: z.mensch_geschlossen, offen_am_ende: 0, ueberfaellig_am_ende: 0, ende_unbekannt: 0 };
+  const dauer = { n: 0, summe: 0, pro_funktion: {} };
+  for (const s of steps.values()) {
+    if (!s.vorStart) sch.geoeffnet += 1;
+    if (s.ende && s.ende.unbekannt && s.offen) { sch.ende_unbekannt += 1; continue; }
+    if (s.offen) { sch.offen_am_ende += 1; if (s.frist && kal.seit(s.frist, stichtag) > 0) sch.ueberfaellig_am_ende += 1; continue; }
+    if (s.geschlossenVon === "motor") sch.auto_geschlossen += 1;   // à blanc en mode test (comptées de même)
+    if (!s.vorStart) {
+      const h = (s.geschlossenAm - s.eroeffnet) / H;
+      dauer.n += 1; dauer.summe += h;
+      const f = s.funktion || "?"; const pf = dauer.pro_funktion[f] || (dauer.pro_funktion[f] = { n: 0, summe: 0 });
+      pf.n += 1; pf.summe += h;
+    }
+  }
+  const rund = (x) => Math.round(x * 10) / 10;
+  return {
+    gesten: aktionen.length,
+    ausgefuehrt: zustand.ausgefuehrt,
+    vorgeschlagen: angelegt[1],
+    wuerde_vorgeschlagen: angelegt[1],   // niveau 1 : un humain clique (aucune cloche du moteur)
+    gelaeutet: glocken.empfaenger,       // cloches réellement sonnées (destinataires)
+    mit_einspruch: angelegt[2],
+    sofort: angelegt[3],
+    simuliert: zustand.simuliert,
+    offen_am_ende: zustand.vorgeschlagen + zustand.wartet,
+    blockiert: { aus: nullStufe.size, schutz, einspruch: zustand.eingespruch + zustand.abgelehnt, kein_empfaenger: zustand.kein_empfaenger,
+      hinfaellig: zustand.hinfaellig, gekappt: z.gekappt, pro_empfaenger: z.pro_empfaenger },
+    aus_pro_aktion: nullProAktion,
+    pro_aktion: proAktion,
+    glocken,
+    schritte: sch,
+    dauer: { geschlossen: dauer.n, mittel_stunden: dauer.n ? rund(dauer.summe / dauer.n) : null,
+      pro_funktion: Object.fromEntries(Object.entries(dauer.pro_funktion).map(([f, x]) => [f, { geschlossen: x.n, mittel_stunden: rund(x.summe / x.n) }])) },
+  };
+}
+
+/** La différence neu − alt, nombre par nombre (les objets imbriqués de même forme ; une clé absente vaut 0). */
+export function differenz(alt, neu) {
+  if (typeof alt === "number" || typeof neu === "number" || alt === null || neu === null) {
+    const a = typeof alt === "number" ? alt : 0; const b = typeof neu === "number" ? neu : 0;
+    return Math.round((b - a) * 10) / 10;
+  }
+  const out = {};
+  for (const k of new Set([...Object.keys(alt || {}), ...Object.keys(neu || {})])) out[k] = differenz(alt ? alt[k] ?? null : null, neu ? neu[k] ?? null : null);
+  return out;
+}
+
+/** Les éléments dont le niveau effectif change entre les deux réglages (par geste) : ceux qui passent au niveau 2/3
+ *  (`hoch`), ceux qui en redescendent (`runter`), ceux qu'un garde-fou retient à 1 malgré la demande (`geschuetzt`). */
+export function stufenWechsel(verlauf, altRoh, neuRoh, { stufenSchalter = true, gesten = [] } = {}) {
+  const alt = einstellungVon(verlauf, altRoh); const neu = einstellungVon(verlauf, neuRoh);
+  const ziele = new Map();
+  const add = (aktion, ablauf, nr, signal, art, element) => { const k = `${aktion}|${art}|${element}`; if (!ziele.has(k)) ziele.set(k, { aktion, ablauf, nr, signal, art, element }); };
+  for (const a of Array.isArray(verlauf && verlauf.ablaeufe) ? verlauf.ablaeufe : []) {
+    for (const s of Array.isArray(a.schritte) ? a.schritte : []) for (const ak of AKTIONEN) add(ak, a.id, s.nr, null, "schritt", `${a.id}#${s.nr}`);
+  }
+  for (const g of gesten) if (g && g.signal) add(g.aktion, g.ablauf_id, g.nr, g.signal, "signal", g.signal);
+  for (const z of [...alt.stufen, ...neu.stufen]) {
+    const aks = z.aktion === "alle" ? AKTIONEN : [z.aktion];
+    for (const ak of aks) {
+      if (z.art === "signal") add(ak, null, null, z.element, "signal", z.element);
+      else if (z.art === "ablauf") add(ak, z.element, null, null, "ablauf", z.element);
+    }
+  }
+  const hoch = []; const runter = []; const geschuetzt = [];
+  for (const z of neu.stufen) if (z.gewollt != null) geschuetzt.push({ art: z.art, element: z.element, aktion: z.aktion, alt: null, neu: z.stufe, schutz: z.schutz, gewollt: z.gewollt });
+  for (const t of ziele.values()) {
+    const a = stufeVon(verlauf, alt, t, { stufenSchalter }); const b = stufeVon(verlauf, neu, t, { stufenSchalter });
+    const zeile = { art: t.art, element: t.element, aktion: t.aktion, alt: a.stufe, neu: b.stufe, schutz: b.schutz || null };
+    if (a.stufe < 2 && b.stufe >= 2) hoch.push(zeile);
+    else if (a.stufe >= 2 && b.stufe < 2) runter.push(zeile);
+    if (b.schutz && b.gewollt >= 2 && (a.gewollt !== b.gewollt || a.stufe !== b.stufe || !a.schutz)) geschuetzt.push({ ...zeile, gewollt: b.gewollt });
+  }
+  const ord = (x, y) => x.art.localeCompare(y.art) || x.element.localeCompare(y.element) || x.aktion.localeCompare(y.aktion);
+  return { hoch: hoch.sort(ord), runter: runter.sort(ord), geschuetzt: geschuetzt.sort(ord) };
+}
+
+/** LE JUMEAU : rejoue la fenêtre de `verlauf` avec le réglage en vigueur et avec le nouveau, et rend la différence.
+ *  `aktuelleEinstellung` / `neueEinstellung` : { werte, stufen } (sans `aktuelleEinstellung` : celui du verlauf).
+ *  Options : stichtag (OBLIGATOIRE, « YYYY-MM-DD »), stufenSchalter (vrai), testmodus ("einstellung" | "aus"), takt (15). */
+export function simuliereEinstellung(verlauf, aktuelleEinstellung, neueEinstellung, { stichtag, stufenSchalter = true, testmodus = "einstellung", takt = 15 } = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(stichtag || ""))) throw new TypeError("simuliereEinstellung: stichtag (JJJJ-MM-TT) fehlt");
+  const v = istObj(verlauf) ? verlauf : {};
+  const basis = aktuelleEinstellung || { werte: v.einstellungen && v.einstellungen.werte, stufen: v.stufen };
+  const opts = { stichtag, stufenSchalter, testmodus, takt };
+  const a = rejoue(v, basis, opts); const n = rejoue(v, neueEinstellung || basis, opts);
+  const geaendert = [];
+  const alt = new Map(a.aktionen.map((x) => [x.schluessel, x]));
+  for (const x of n.aktionen) {
+    const y = alt.get(x.schluessel);
+    if (!y || y.zustand !== x.zustand || y.stufe !== x.stufe) geaendert.push({ schluessel: x.schluessel, aktion: x.aktion, ablauf_id: x.ablauf_id, nr: x.nr, alt: y ? y.zustand : null, neu: x.zustand, stufe_alt: y ? y.stufe : null, stufe_neu: x.stufe });
+    alt.delete(x.schluessel);
+  }
+  for (const y of alt.values()) geaendert.push({ schluessel: y.schluessel, aktion: y.aktion, ablauf_id: y.ablauf_id, nr: y.nr, alt: y.zustand, neu: null, stufe_alt: y.stufe, stufe_neu: null });
+  return {
+    stichtag, von: String(v.von || tagPlus(stichtag, -28)), annahmen: { stufenSchalter, testmodus, takt },
+    alt: a.summe, neu: n.summe, differenz: differenz(a.summe, n.summe),
+    stufen: stufenWechsel(v, basis, neueEinstellung || basis, { stufenSchalter, gesten: [...a.aktionen, ...n.aktionen] }),
+    geaendert: geaendert.sort((x, y) => x.schluessel.localeCompare(y.schluessel)),
+    aktionen: { alt: a.aktionen, neu: n.aktionen },
+  };
+}
