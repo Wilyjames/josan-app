@@ -167,7 +167,7 @@ export function _bancGespraechMaFragenSetzen(f) { bancFragen = typeof f === "fun
 /** Le Termin avec le MA : { art: "termin", id, mit: "ma" } | null (clé AUS, pas de maId, pas de date, refus). Ne lève jamais. */
 export async function gespraechTerminMaVersuch(antrag, { client = bancClient, fragen = bancFragen, an = gespraechTerminMaAn() } = {}) {
   try {
-    if (!an || !antrag || antrag.typ !== "gespraech" || !clean(antrag.id) || !clean(antrag.maId)) return null;
+    if (an && antrag && antrag.typ === "gespraech" && clean(antrag.id) && !clean(antrag.maId) && gespraechTermin2An()) return await gespraechTerminWahlVersuch(antrag, { client });   if (!an || !antrag || antrag.typ !== "gespraech" || !clean(antrag.id) || !clean(antrag.maId)) return null;   // M9 C24-2 (hier : sous antraege:gespraech_termin_2_1201, un Gespräch SANS maId ouvre le choix du MA — jamais le nom ; sans choix : null, la tâche C43 d'hier ; clé AUS : la ligne d'hier, inchangée)
     const frage = fragen || gespraechTerminFragen;
     const args = gespraechMaEingabe(await frage(antrag));
     if (!args) return null;
@@ -194,7 +194,7 @@ export function gespraechTermineLesen({ client = bancClient, jetzt = Date.now() 
   return p;
 }
 /** Oublie la lecture (après une pose, et pour le banc). */
-export function gespraechTermineVergessen() { termineMerk = null; }
+export function gespraechTermineVergessen() { termineMerk = null; termine2Merk = null; }   // M9 C24-2 (hier : la lecture avec état, lesen_2, s'oublie avec)
 
 /** La ligne du MA est-elle à chercher ? (clé, Gespräch accordé, pas une vue empruntée — la porte lit auth.uid()). Pure. */
 export function gespraechTerminMaZeigen(antrag, nurLesen = false, an = gespraechTerminMaAn()) {
@@ -210,3 +210,157 @@ export function gespraechTerminText(t, berlinZeit) {
   const bis = e ? ` – ${String(e.stunde).padStart(2, "0")}:${String(e.minute).padStart(2, "0")}` : "";
   return [von + bis, clean(t.ort), clean(t.mit_name) ? "mit " + clean(t.mit_name) : ""].filter(Boolean).join(" · ");
 }
+
+// ============================================================
+//  M9 (30.11.2026) · C24-2 — LE GESPRÄCHSTERMIN VIT : verschieben, absagen, bestätigen, choix du MA (helpers, fin de fichier).
+//  Sous `antraege:gespraech_termin_2_1201` (AUS) ET `antraege:gespraech_termin_ma_1130` : AUS = rien n'est lu, rien
+//  n'est appelé, le rendu d'hier octet pour octet. Les portes NEUVES (20261130235100) jugent tout : décideur (règle
+//  c15_e21), MA de la ligne (auth.uid()), version (PT409), bornes ; les cloches partent du serveur, jamais le Thema.
+//   · le décideur déplace (gespraech_termin_verschieben) ou annule (gespraech_termin_absagen) — GespraechTerminEntscheiderZeile ;
+//   · le MA confirme (gespraech_termin_bestaetigen), sous sa demande (GespraechTerminMaZeile) et sur Heute (GespraechTerminHeuteKarte) ;
+//   · un Gespräch SANS maId : la boîte du décideur propose les comptes MA actifs (gespraech_termin_ma_konten), sans
+//     présélection — JAMAIS deviné par le nom ; sans choix, la tâche C43 d'hier, mot pour mot.
+//  Fiche : docs/schalter/antraege-gespraech-termin-2-1201.md · Bancs : src/__tests__/l5/gespraech-termin-2-*.test.*
+// ============================================================
+export const GESPRAECH_TERMIN_2 = "antraege:gespraech_termin_2_1201";
+
+/** Le seul lecteur client de la clé C24-2 ; toute erreur de lecture = AUS. Exige aussi C24 (gespraech_termin_ma_1130). */
+export function gespraechTermin2An() {
+  try { return schalterAn(GESPRAECH_TERMIN_2) === true && gespraechTerminMaAn(); } catch { return false; }
+}
+
+/** Un instant → « AAAA-MM-JJTHH:MM » en heure de BERLIN (pour pré-remplir un datetime-local), ou "". Pure. */
+export function gespraechIsoNachLokal(iso) {
+  const z = iso ? berlinTeile(iso) : null;
+  if (!z) return "";
+  const p = (n) => String(n).padStart(2, "0");
+  return `${z.jahr}-${p(z.monat)}-${p(z.tag)}T${p(z.stunde)}:${p(z.minute)}`;
+}
+
+/** L'état d'un Termin lu par gespraech_termine_lesen_2 : { abgesagt, bestaetigt, verschoben }. Pure. */
+export function gespraechTerminZustand(t) {
+  const x = t || {};
+  return { abgesagt: !!x.abgesagt, bestaetigt: !x.abgesagt && !!x.bestaetigt, verschoben: Number(x.version) > 1 };
+}
+
+/** Les mots de l'état (« verschoben · bestätigt », « abgesagt », « noch nicht bestätigt »). Pure. */
+export function gespraechTerminZustandWorte(t) {
+  const z = gespraechTerminZustand(t);
+  if (z.abgesagt) return ["abgesagt"];
+  return [...(z.verschoben ? ["verschoben"] : []), z.bestaetigt ? "bestätigt" : "noch nicht bestätigt"];
+}
+
+/** Les mots de l'état, traduits (des clés littérales : le garde des langues les voit). */
+export function gespraechZustandText(t) {
+  const z = gespraechTerminZustand(t);
+  if (z.abgesagt) return tt("abgesagt");
+  return [z.verschoben ? tt("verschoben") : "", z.bestaetigt ? tt("bestätigt") : tt("noch nicht bestätigt")].filter(Boolean).join(" · ");
+}
+
+/** Le Termin est-il à montrer sur Heute ? MA (pas le décideur), pas abgesagt, pas fini, jour de Berlin dans [aujourd'hui, +7]. Pure. */
+export function gespraechTerminHeuteZeigen(t, jetzt = new Date()) {
+  if (!t || t.eigene || t.abgesagt || !t.beginn) return false;
+  const fin = Date.parse(t.ende || t.beginn);
+  if (!Number.isFinite(fin) || fin <= jetzt.getTime()) return false;
+  const n = berlinTageDiff(jetzt, t.beginn);
+  return n !== null && n >= 0 && n <= 7;
+}
+
+/** Le prochain Termin du MA pour Heute, ou null. Pure. */
+export function gespraechTerminHeute(liste, jetzt = new Date()) {
+  const l = (Array.isArray(liste) ? liste : []).filter((t) => gespraechTerminHeuteZeigen(t, jetzt));
+  l.sort((a, b) => Date.parse(a.beginn) - Date.parse(b.beginn) || String(a.id).localeCompare(String(b.id)));
+  return l[0] || null;
+}
+
+let termine2Merk = null;
+/** Les Gesprächstermine de la session AVEC leur état (lesen_2), lus au plus une fois par minute ; [] si la porte refuse. */
+export function gespraechTermine2Lesen({ client = bancClient, jetzt = Date.now() } = {}) {
+  if (termine2Merk && jetzt - termine2Merk.am < 60000) return termine2Merk.p;
+  const p = (async () => {
+    try {
+      const sb = client || (await import("../../supabase.js")).supabase;
+      const { data, error } = await sb.rpc("gespraech_termine_lesen_2");
+      return !error && Array.isArray(data) ? data : [];
+    } catch { return []; }
+  })();
+  termine2Merk = { am: jetzt, p };
+  return p;
+}
+/** Oublie les deux lectures (après une écriture, et pour le banc). */
+export function gespraechTermine2Vergessen() { gespraechTermineVergessen(); }
+
+/** Le message d'un refus de porte, pour l'écran (jamais le message brut du serveur). Pure. */
+export function gespraechTerminFehlerText(error) {
+  const c = error && error.code;
+  if (c === "PT409") return "Der Termin wurde inzwischen geändert — bitte neu laden.";
+  if (c === "42501") return "Keine Berechtigung.";
+  if (c === "55000") return "Diese Funktion ist ausgeschaltet.";
+  if (c === "22023") return "Termin ungültig (Zeit, Ende, Ort oder abgesagt).";
+  return "Termin konnte nicht gespeichert werden.";
+}
+
+async function gespraechRpc(fn, args, client) {
+  try {
+    const sb = client || bancClient || (await import("../../supabase.js")).supabase;
+    const { data, error } = await sb.rpc(fn, args);
+    if (error) { console.warn("[gespraech] " + fn, error && error.message); return { ok: false, fehler: gespraechTerminFehlerText(error), code: error.code || null }; }
+    gespraechTermine2Vergessen();
+    return { ok: true, data };
+  } catch (e) { console.warn("[gespraech] " + fn, e); return { ok: false, fehler: gespraechTerminFehlerText(null), code: null }; }
+}
+
+/** Le décideur déplace : la saisie de la boîte (lokal, bis, ort) → { ok, data: version } | { ok: false, fehler }. */
+export async function gespraechTerminVerschieben(t, antwort, { client = null } = {}) {
+  const args = gespraechMaEingabe(antwort);
+  if (!t || !clean(t.id) || !args) return { ok: false, fehler: "Bitte Datum und Uhrzeit wählen.", code: null };
+  return gespraechRpc("gespraech_termin_verschieben", { p_id: clean(t.id), p_version: Number(t.version) || 1, ...args }, client);
+}
+/** Le décideur annule (idempotent côté serveur). */
+export function gespraechTerminAbsagen(t, { client = null } = {}) {
+  if (!t || !clean(t.id)) return Promise.resolve({ ok: false, fehler: gespraechTerminFehlerText(null), code: null });
+  return gespraechRpc("gespraech_termin_absagen", { p_id: clean(t.id) }, client);
+}
+/** Le MA confirme la version qu'il voit. */
+export function gespraechTerminBestaetigen(t, { client = null } = {}) {
+  if (!t || !clean(t.id)) return Promise.resolve({ ok: false, fehler: gespraechTerminFehlerText(null), code: null });
+  return gespraechRpc("gespraech_termin_bestaetigen", { p_id: clean(t.id), p_version: Number(t.version) || 1 }, client);
+}
+
+/** Les comptes MA actifs pour le choix du décideur ([] si la porte refuse). */
+export async function gespraechMaKontenLesen({ client = bancClient } = {}) {
+  try {
+    const sb = client || (await import("../../supabase.js")).supabase;
+    const { data, error } = await sb.rpc("gespraech_termin_ma_konten");
+    return !error && Array.isArray(data) ? data.filter((k) => k && UUID.test(String(k.id || ""))) : [];
+  } catch { return []; }
+}
+
+let bancWahlFragen = null;
+/** Banc seulement : la boîte du choix simulée ({ name, konten } → { lokal, bis, ort, ma } | null). */
+export function _bancGespraechWahlFragenSetzen(f) { bancWahlFragen = typeof f === "function" ? f : null; }
+
+/** Gespräch SANS maId : le décideur choisit le compte (aucune présélection) → { art: "termin", id, mit: "ma" } | null. Ne lève jamais. */
+export async function gespraechTerminWahlVersuch(antrag, { client = bancClient, fragen = bancWahlFragen } = {}) {
+  try {
+    if (!gespraechTermin2An() || !antrag || antrag.typ !== "gespraech" || !clean(antrag.id) || clean(antrag.maId)) return null;
+    const konten = await gespraechMaKontenLesen({ client });
+    if (!konten.length) return null;
+    const frage = fragen || ((a, k) => gespraechTermin2Fragen({ modus: "wahl", name: a && a.name, konten: k }));
+    const antwort = await frage(antrag, konten);
+    const ma = clean(antwort && antwort.ma);
+    const args = gespraechMaEingabe(antwort);
+    if (!args || !konten.some((k) => k.id === ma)) return null;
+    const sb = client || (await import("../../supabase.js")).supabase;
+    const { data, error } = await sb.rpc("gespraech_termin_ma_anlegen_gewaehlt", { p_antrag_id: clean(antrag.id), p_ma_profil: ma, ...args });
+    if (error) { console.warn("[gespraech] Termin MA gewählt", error && error.message); return null; }
+    gespraechTermine2Vergessen();
+    return { art: "termin", id: data || gespraechTerminId(antrag.id), mit: "ma" };
+  } catch (e) { console.warn("[gespraech] Termin MA gewählt", e); return null; }
+}
+
+/** La ligne du décideur est-elle à chercher ? (les deux clés, Gespräch accordé, pas une vue empruntée). Pure. */
+export function gespraechTerminEntscheiderZeigen(antrag, nurLesen = false, an = gespraechTermin2An()) {
+  return !!(an && !nurLesen && antrag && antrag.typ === "gespraech" && antrag.status === "genehmigt" && clean(antrag.id));
+}
+import { berlinTageDiff } from "../../lib/dates.js"; import { gespraechTermin2Fragen } from "./gespraechTerminFrage.js"; import { tt } from "../../i18n.js";
