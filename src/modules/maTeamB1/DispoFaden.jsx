@@ -20,7 +20,7 @@ import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
-import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js";   // 09.11 KOMM-12 : répondre à un message précis
+import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js"; import { antwortThema, insAbteilungsFach } from "./antwortThema.js";   // 09.11 KOMM-12 : répondre à un message précis
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
@@ -53,7 +53,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   const senden = async () => {
     if (nurLesen) return toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     // CH-03 : le Thema a son Abteilung → son fil, brouillon prérempli (rien n'est écrit ici)
-    if (abt && onAbteilung) { onAbteilung({ abteilungId: abt, label: TOPICS[topic], text: txt.trim() }); setTxt(""); return; }
+    if (abt && onAbteilung && insAbteilungsFach({ abt, zitat, zitatThema: zitat && zitat.thema, topic })) { onAbteilung({ abteilungId: abt, label: TOPICS[topic], text: txt.trim() }); setTxt(""); return; }   // L7 (C47) : une réponse dans le Thema de son message reste ici (clé AUS)
     const n = dispoNachricht({ me, name, topic, text: txt, zitat });
     if (!n || !setMsgs) return;
     // t-mateam PR-ma-c-02 : le verdict d'abord — sur refus le texte reste, et un seul « NICHT gespeichert »
@@ -62,7 +62,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
       toast(themenSatz(offline() ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4
     } });
   };
-  const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; setZitat(z); setGewaehlt(null); if (!themaAbteilung(msgTopic(m)) && TOPICS[msgTopic(m)]) setTopic(msgTopic(m)); if (eingabe.current) eingabe.current.focus(); };
+  const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; const th = antwortThema(m, { themaAbteilung }); setZitat({ ...z, thema: msgTopic(m) }); setGewaehlt(null); if (th) setTopic(th); if (eingabe.current) eingabe.current.focus(); };   // L7 (C47) : AUS = la règle d'hier (antwortThema)
   // G1 : même règle que l'ancien MaChat — OK enregistre (ou refuse au-delà de 30 min, texte gardé), 🗑 demande d'abord
   const speichern = () => {
     if (nurLesen || !ed || !setMsgs) return;
@@ -125,7 +125,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
         [msgs, maId, ed, gewaehlt, jetzt, nurLesen, setMsgs, name, tt, toast, spr])}
       </div>
       {!nurLesen && faden.some((m) => m.from === "ma") && <div className="mx-sysm" data-anker="ma-team-b1.dispo-frist">{"✎ "}{tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>}
-      {!nurLesen && abt && onAbteilung && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}
+      {!nurLesen && abt && onAbteilung && insAbteilungsFach({ abt, zitat, zitatThema: zitat && zitat.thema, topic }) && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}
       {nurLesen ? <div className="mx-ro">{tt(MA_ANSICHT_SPERRWORT)}</div> : (
         <>{zitat && <div className="mx-antw-band" data-anker="ma-team-b1.dispo-zitat-band"><span className="mx-tx"><b>{tt("Antwort an")} {zitat.name}</b><small>{zitat.text}</small></span>
           <button type="button" className="mx-mini" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>{"✕"}</button></div>}

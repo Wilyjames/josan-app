@@ -312,7 +312,7 @@ describe("modules MA", () => {
     await setzen(db, K, { fahrzeuge: [{ id: "fz1", mitarbeiterId: null }], zuordnungen: [], protokolle: [] });
     // par SA part (app_state_eigen_schreiben), comme pour state:fuelreq
     ok(await eigenAendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "anna-a" }],
-      zuordnungen: [{ id: "z1", fahrzeugId: "fz1", mitarbeiterId: "anna-a" }], protokolle: [{ id: "p1", maId: "anna-a", art: "uebernahme" }] })));
+      zuordnungen: [{ id: "z1", fahrzeugId: "fz1", mitarbeiterId: "anna-a" }], protokolle: [{ id: "p1", maId: "anna-a", art: "uebernahme", unterschriftId: "sig-p1" }] })));   // audit L6 (30.11) : un PV neuf porte sa signature (20261130160000 refuse le PV sans Unterschrift)
     nein(await eigenAendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "bert-b" }] })));
   });
   it("state:material : sa sortie ; l'inventaire non", async () => {

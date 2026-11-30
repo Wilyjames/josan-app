@@ -607,3 +607,13 @@ export function uhrzeitMarkeQuittieren(marke, speicher = lokalerSpeicher()) {
   if (!marke || !speicher) return false;
   try { speicher.setItem(marke.schluessel, "1"); return true; } catch { return false; }
 }
+
+/** L1 · 30.11 (constat M9 B6bis b) — la semaine envoyée à CETTE maId : la clé « <tag>#<maId> » de
+ *  state:wa, de la forme { am, s: [sid…] } que la HF B6bis écrit (m9/hf-b6bis-maid-2, planSenden.js
+ *  `waMaIdWoche`, même lecture). Sans clé, ou d'une autre forme : faux (rien n'est inventé). */
+export function wocheAnMaIdGesendet(waState, tag, maId) {
+  const id = String(maId == null ? "" : maId).trim();
+  if (!tag || !id) return false;
+  const v = (waState || {})[`${tag}#${id}`];
+  return !!(v && typeof v === "object" && Array.isArray(v.s) && v.s.length && typeof v.am === "string" && v.am);
+}

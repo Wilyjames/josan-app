@@ -41,6 +41,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 import { schreibFehlerText, sGet } from "../../../lib/storage.js";
 import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-11 (13.11) : interrupteur, voir la fin du fichier
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
+import { checkinAbgleichAn, checkinKarte, maIdKarte, checkinFuer, checkinWiderspruch, checkinStand, kontrollStatusMitCheckin } from "../checkinAbgleich.js"; import { statusLesenFuer, CHECKIN_STATUS } from "../../antraege/checkinStatus.js";   // M3 L2 vague 2 (C06) : le check-in du MA à côté de la Präsenz du Sakra, sous praesenz:checkin_abgleich_1130 (AUS : rien n'est lu ni peint)
 
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",
@@ -110,6 +111,17 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     abschlussRepository.list().then((a) => { if (ok) setAbschluesse(a || {}); }).catch(() => {});
     return () => { ok = false; };
   }, [wochenTag, nachladen]);
+  // C06 (vague 2) — LE TÉLÉPHONE DU MA, LU À CÔTÉ (jamais fusionné). AUS : aucune requête, rien de peint.
+  const abgleich = checkinAbgleichAn();
+  const [checkins, setCheckins] = useState(null);
+  const wochenMontag = week && week.monday ? isoDay(dayDate(week.monday, 0)) : null;
+  useEffect(() => { if (!abgleich) return undefined; let ok = true;
+    statusLesenFuer(drole, wochenMontag || null).then((l) => { if (ok && Array.isArray(l)) setCheckins(l); }, () => {});
+    return () => { ok = false; };
+  }, [abgleich, drole, wochenMontag, nachladen]);
+  const ckKarte = useMemo(() => checkinKarte(abgleich ? checkins : null), [abgleich, checkins]);
+  const ckMaIds = useMemo(() => maIdKarte(abgleich && week ? wocheEinsaetzeG2(week) : []), [abgleich, week]);
+  const ckZeile = (g, p) => (abgleich && week ? checkinFuer({ weekTag: week.tag, g, p, maIds: ckMaIds, karte: ckKarte }) : null);
 
   const gruppen = useMemo(() => praesenzVergleich(week, { ist, anwesen }), [week, ist, anwesen]);
   // S04, passage de confirmation (05.09.2026) — CE QUE LE FILTRE A ÉCARTÉ.
@@ -396,7 +408,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     {gruppen.map((g) => {
       const kl = klaerungenVon(g.bi, g.tag);
       const e = (elk || {})[kontrollKey(week.tag, g.bi, g.tag)] || null;
-      const st = kontrollStatus(g, { klaerungen: kl, elk: e });
+      const st = abgleich   // C06 (vague 2) : « MA vor Ort / Sakra abwesend » compte comme Abweichung
+        ? kontrollStatusMitCheckin(g, { klaerungen: kl, elk: e }, { widersprueche: g.personen.filter((p) => checkinWiderspruch(p, ckZeile(g, p))).length })
+        : kontrollStatus(g, { klaerungen: kl, elk: e });
       // ============================================================
       //  12.08 · DÉFAUT n°95 — LE CADENAS N'EN ÉTAIT PAS UN.
       //
@@ -676,7 +690,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             <span className="pk-z pk-status" data-l={tt("Status")}>
               <span className="pk-status-in">
                 <span className={"wchip " + (fehlt ? "red" : p.anwesend === "anwesend" ? "green" : "slate")}>{tt(anwLabel)}</span>
-                {anwGrund && <span className="pk-grund fns" title={tt("Grund der Abwesenheit")}>{anwGrund}</span>}
+                {anwGrund && <span className="pk-grund fns" title={tt("Grund der Abwesenheit")}>{anwGrund}</span>}{abgleich && (() => { const z = ckZeile(g, p); const cs = CHECKIN_STATUS.find((x) => x.key === checkinStand(z)); return <>
+                  {cs && <span className="wchip slate" data-checkin={cs.key} title={tt("Unterwegs · Vor Ort · Feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}>📱 {tt(cs.label)}</span>}
+                  {checkinWiderspruch(p, z) && <span className="wchip red" data-checkin-widerspruch="1">⚠ {tt("Abweichung gemeldet")}</span>}</>; })()}
               </span></span>
             {gesteSpalte && (<span className="pk-z pk-geste no-print" data-l={tt("Aktion")}>
               <span className="anw-btns">

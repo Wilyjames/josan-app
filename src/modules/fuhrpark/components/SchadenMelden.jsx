@@ -9,9 +9,9 @@ import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { fuhrparkRepository } from "../repository.js";
-import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT } from "../fotoAnhang.js";
+import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT, fotoWartetZusatz } from "../fotoAnhang.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { schadenJedesFahrzeugAn, schadenHandfahrtAn, genutzteFahrzeuge, schadenFehler, SCHADEN_ARTEN, SCHADEN_ART_WORT, SCHADEN_TEXTE, SCHADEN_MAX_TAGE } from "../schadenMelden.js";
+import { schadenJedesFahrzeugAn, schadenHandfahrtAn, genutzteFahrzeuge, schadenFehler, SCHADEN_ARTEN, SCHADEN_ART_WORT, SCHADEN_TEXTE, SCHADEN_MAX_TAGE, unfallVerletztHinweis } from "../schadenMelden.js"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn } from "../../../data/backendFlag.js";   // audit L6 (30.11) · C35 : le blessé est renvoyé au Verbandbuch (AUS fuhrpark:unfall_verletzt_hinweis_1130 : rien)
 
 const lokal = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 16); };
 
@@ -26,6 +26,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
   const fzId = fz || (liste[0] && liste[0].id) || "";
   const zp = zeit ? new Date(zeit) : new Date(jetzt);
   const alt = jetzt - zp.getTime() > SCHADEN_MAX_TAGE * 86400000;
+  const verletztHinweis = unfallVerletztHinweis(art, { arbeitsunfallAn: (() => { try { return schalterAn(ARBEITSUNFALL_SCHALTER) === true; } catch { return false; } })() });   // C35 : null hors Unfall ou AUS
   if (!offen) return <button type="button" className="mx-btn line" data-anker="fuhrpark-schaden-melden-ma" onClick={() => { const t = Date.now(); setJetzt(t); setZeit(lokal(new Date(t))); setOffen(true); }}>⚠ {tt(SCHADEN_TEXTE.knopf)}</button>;
   const senden = async () => {
     if (busy) return;
@@ -37,7 +38,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
       const r = await fuhrparkRepository.schadenMelden({ fahrzeugId: fzId, maId: me.id, maName: me.name, art, beschreibung: text,
         zeitpunkt: zp.toISOString(), ort, spaetGrund: alt ? spaet : null, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}) });
       queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
-      toast && toast("✓ " + tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : "") + (r && r.monatGeschlossen ? " · " + tt(SCHADEN_TEXTE.monatZu) : ""), (fa.ohneNetz || (r && r.monatGeschlossen)) ? "warn" : undefined);   // NUIT 21.11 (n°179) : sous clé, le mois clos se dit
+      toast && toast("✓ " + tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : "") + (r && r.monatGeschlossen ? " · " + tt(SCHADEN_TEXTE.monatZu) : "") + fotoWartetZusatz(fa, tt) + (verletztHinweis ? " · " + tt(verletztHinweis) : ""), fa.wartend ? "warn" : (fa.ohneNetz || (r && r.monatGeschlossen)) ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit, en warn   // NUIT 21.11 (n°179) : sous clé, le mois clos se dit
       setOffen(false); setText(""); setSpaet(""); setOrt(""); setFoto(null);
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
@@ -53,6 +54,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
         <div className="mx-fg-a" role="radiogroup" aria-label={tt("Art")}>
           {SCHADEN_ARTEN.map((a) => <button key={a} type="button" className={"mx-btn " + (a === art ? "pri" : "line")} aria-pressed={a === art} onClick={() => setArt(a)}>{tt(SCHADEN_ART_WORT[a])}</button>)}
         </div>
+        {verletztHinweis && <p className="mx-hint2" role="note" data-anker="fuhrpark-unfall-verletzt">{tt(verletztHinweis)}</p>}
         <label className="mx-fld">{tt("Wann? (darf in der Vergangenheit liegen)")}
           <input className="mx-inp2" type="datetime-local" max={lokal(new Date(jetzt))} value={zeit} onChange={(e) => setZeit(e.target.value)} /></label>
         {alt && <label className="mx-fld">{tt("Warum erst jetzt? (Pflicht, älter als 7 Tage)")}<input className="mx-inp2" value={spaet} onChange={(e) => setSpaet(e.target.value)} /></label>}

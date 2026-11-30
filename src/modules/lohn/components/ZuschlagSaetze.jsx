@@ -93,7 +93,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
           </label>
           <button className="btn sm" data-testid="zs-uebernehmen" onClick={uebernehmen} disabled={!gewaehlt} title={!gewaehlt ? tt("Zuerst eine Zuschlagsart wählen") : ""} {...(gewaehlt && sperre ? { disabled: true, title: tt(sperre) } : {})}>{tt("Übernehmen")}</button>
         </div>}
-        {fehler.length > 0 && <div className="hint err" role="alert" data-testid="zs-fehler">{fehler.map((f) => tt(f)).join(" · ")}</div>}
+        {fehler.length > 0 && <div className="hint rot" role="alert" data-testid="zs-fehler">{fehler.map((f) => tt(f)).join(" · ")}</div>}{/* M9 (30.11) : hint rot, l'erreur de la maison (hier : hint err, sans règle) */}
         <div className="table-scroll"><table className="tbl tbl-karten">
           <thead><tr><th>{tt("Art")}</th><th className="r">{tt("Heute")}</th><th>{tt("Verlauf (gültig ab)")}</th></tr></thead>
           <tbody>{zeilen.map((z) => (

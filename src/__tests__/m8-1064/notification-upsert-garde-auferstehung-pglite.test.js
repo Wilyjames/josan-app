@@ -52,7 +52,9 @@ const auferstehung = async (wert) => {
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen();
+  // 30.11 (audit A3) : 20261130010000 (HF-GLOCKE-AN-ZENTRAL) reprend notification_upsert après 1064b — hors du monde ici,
+  // ce banc mesure le corps de 1064b ; le corps d'après a son banc (src/__tests__/audit-a3/).
+  db = await weltAufbauen({ ohne: ["20261130010000_hf_glocke_an_zentral.sql"] });
 }, 600000);
 afterAll(async () => { await db?.close(); });
 

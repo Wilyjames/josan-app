@@ -29,7 +29,7 @@ import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
 import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
@@ -552,7 +552,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const lnZu = dd && lnMonatZu && lnMonatZu[monthKey(dd)] === true;
   const anw = anwesen[e.id];
   const team = binSakra ? all.filter((x) => x.block === e.block && x.tag === d && !istIchZelle(x, name, me && me.id)) : [];
-  const istRec = ist[e.id];
+  const istRec = ist[e.id]; const istLage = maIstLage(istRec, { name });   // 30.11 : « vom Lohn korrigiert » + case geprüft en lecture seule (affichage seul)
   const antwortBar = !abw && !vorbei && geplant && (!bst.sperre || bst.sperre === "nach_versand") && ["offen", "geaendert", "pendeln"].includes(bst.st); const okSperre = bst.sperre === "nach_versand" && !gesperrt ? tt(NACH_VERSAND_TEXT) : gesperrt;   // 22.11 (n°559) : seul « Bestätigen » est refusé après l'envoi
   const tageS = dd ? `${tt(WT[dd.getDay()])}, ${p2(dd.getDate())}. ${tt(MON[dd.getMonth()])} ${dd.getFullYear()}` : "";
   const fz = m.fahrzeug || {};
@@ -705,9 +705,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
               {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : tt("wird geprüft")}</span> : null}
-              <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>
-            </div>
-            {istAuf && (
+              {istLage && istLage.geprueft ? <span className="mx-pc o" data-anker="ma-ist-geprueft">{tt(MA_IST_GEPRUEFT_LESEN)}</span> : <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>}
+            </div>{istLage && istLage.korrektur ? <div className="mx-sd-r" data-anker="ma-ist-lohn-korrigiert"><span><small>{tt(istLage.korrektur.label)}</small><b>{tt(istLage.korrektur.text)}</b></span></div> : null}
+            {istAuf && !(istLage && istLage.geprueft) && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id} ref={istRef}>
                 <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
                 <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>

@@ -19,11 +19,11 @@
 //         koordination/repository.js (todoLoeschen).
 // ============================================================
 import { statusWirkung } from "../../lib/lohn.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { anzeigeTag } from "../../lib/dates.js";   // AUDIT A3 (30.11) : la Frist d'une cloche s'écrit à l'allemande (« 05.12.2026 »), le jour reste celui des 10 premiers caractères
 // Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
 // (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
 // le même préfixe : une notification adressée à personne, sans un bruit.
-import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js";   // A7
+import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js"; import { aufgabeGeloeschtZiel } from "./aufgabeGeloeschtZiel.js";   // A7 ; L8 v2 (30.11) : aufgabeGeloeschtZiel
 
 // A1 — statuts « la Baustelle n'a plus lieu » (Wortlaut §3 : storniert +
 // les trois variantes Ausfallschicht). Le Mitarbeiter planifié est prévenu.
@@ -1147,7 +1147,7 @@ export function materialUebergabeAnnahmeNotif({ artikel, menge, mengeAbgelehnt,
 /** Une tâche vient d'être ASSIGNÉE à une Abteilung → notif à ce profil :
  *  organiser + tenir la Frist. Ouvre « Meine Aufgaben » au clic. */
 export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null, aufgabeId = null } = {}) {   /* A7 : avec aufgabeId, id stable (aufgabeZugewiesenId.js) */
-  const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : ""; const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
+  const fristTxt = deadline ? ` Frist: ${anzeigeTag(String(deadline).slice(0, 10))}.` : ""; const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
   return { ...(id ? { id } : {}),
     an: "dispo:" + besitzerRolle,
     typ: "aufgabe_zugewiesen",
@@ -1354,7 +1354,7 @@ export function aufgabeRueckmeldungNotif(gesetztVon, { aufgabeId, titel,
   if (!an || !aid) return null;
   const was = clean(titel) || "Aufgabe";
   const wer = clean(rolle);
-  const frist = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : "";
+  const frist = deadline ? ` Frist: ${anzeigeTag(String(deadline).slice(0, 10))}.` : "";
   const n = clean(notiz);
   return {
     id: `aufgabe:${aid}:rueckmeldung`,
@@ -1521,14 +1521,14 @@ export function organisationZurueckgezogenNotif(besitzerRolle, { titel, grund } 
  *  `wer` reste optionnel : on ne nomme jamais quelqu'un que l'appelant
  *  n'a pas nommé — mieux vaut un avis sans auteur qu'un auteur inventé. */
 export function aufgabeGeloeschtNotif(zugewiesenVon, { titel, besitzerRolle = null, wer = null, deadline = null } = {}) {
-  const fristTxt = deadline ? ` Frist war: ${String(deadline).slice(0, 10)}.` : "";
+  const fristTxt = deadline ? ` Frist war: ${anzeigeTag(String(deadline).slice(0, 10))}.` : "";
   return {
     an: "dispo:" + zugewiesenVon,
     typ: "aufgabe_geloescht",
     prioritaet: "wichtig",
     titel: "Aufgabe gelöscht",
     text: `${besitzerRolle ? besitzerRolle + ": " : ""}${titel || "Aufgabe"} — diese Aufgabe wurde gelöscht${wer ? " von " + wer : ""}. Sie wird nicht mehr bearbeitet.${fristTxt}`,
-    ziel: { view: "ueberwachung" },
+    ziel: aufgabeGeloeschtZiel(zugewiesenVon),   // L8 v2 (30.11, C49) : la cible suit le menu du délégant
   };
 }
 
@@ -1593,7 +1593,7 @@ export function aufgabeEskalationNotifikationen(faellige = [],
       const x = clean(r);
       if (x && !empfaenger.includes(x)) empfaenger.push(x);
     }
-    const fristTxt = t.deadline ? ` Frist: ${String(t.deadline).slice(0, 10)}.` : "";
+    const fristTxt = t.deadline ? ` Frist: ${anzeigeTag(String(t.deadline).slice(0, 10))}.` : "";
     const wer = clean(t.besitzerRolle) || "die zuständige Abteilung";
     for (const an of empfaenger)
       out.push({

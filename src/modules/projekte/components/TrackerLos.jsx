@@ -9,7 +9,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
-import { pct1, mengeDe, tagDe, statusKlasse, lnFeldPatch } from "../trackerDaten.js";
+import { pct1, mengeDe, tagDe, statusKlasse, lnFeldPatch } from "../trackerDaten.js"; import { rechnungBezahltAn } from "../../ln/rechnungBezahlt.js";   // L3 v2 (C12) : AN → « Bezahlt am » se lit dans la Zuordnung
 import "./trackerStil.js";   // tracker.css + trackerLoseVergleich.css, posées dans <head> (MAX_ASSETS, train 37)
 
 const St = ({ s }) => (s ? <span className={`trk-st trk-st-${statusKlasse(s)}`}>{tt(s)}</span> : null);
@@ -97,7 +97,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
                   <td><LnFeld darf={darf} wert={a.bemerkung || ""} label={`${tt("Bemerkung")} ${x.ln}`} testid="trl-bemerkung" onWert={setze(x.index, "bemerkung")} /></td>
                   <td className="tnum">{x.datum ? tagDe(x.datum) : ""}</td><td>{x.rechnungNr}</td>
                   <td className="r tnum">{darf ? <LnFeld darf typ="text" wert={a.rechnungBrutto == null ? "" : String(a.rechnungBrutto).replace(".", ",")} label={`${tt("Rechnung brutto")} ${x.ln}`} testid="trl-brutto" onWert={setze(x.index, "rechnungBrutto")} /> : (x.rechnungBrutto ? euro(x.rechnungBrutto) : "")}</td>
-                  <td><LnFeld darf={darf} typ="date" wert={a.bezahltAm || ""} label={`${tt("Bezahlt am")} ${x.ln}`} testid="trl-bezahlt-am" onWert={setze(x.index, "bezahltAm")} /></td>
+                  <td>{rechnungBezahltAn() ? <span className="fns" data-testid="trl-bezahlt-am-zuordnung" title={tt("Zahlungseingang aus der Rechnungszuordnung (LN-Management)")}>{x.bezahltAm ? tagDe(x.bezahltAm) : "—"}</span> : <LnFeld darf={darf} typ="date" wert={a.bezahltAm || ""} label={`${tt("Bezahlt am")} ${x.ln}`} testid="trl-bezahlt-am" onWert={setze(x.index, "bezahltAm")} />}</td>
                   <td data-testid="trl-ln-status"><span className={`trk-st trk-st-${x.status === "Bezahlt" ? "ok" : x.status === "RE offen" ? "achtung" : "alarm"}`}>{tt(x.status)}</span>
                     {x.status === "RE offen" && x.validiert && <div className="fns" data-testid="trl-validiert-offen">{tt("validiert, nicht bezahlt")}</div>}
                     {x.bezahltZukunft && <div className="fns" data-testid="trl-zahlung-zukunft">{tt("Zahlung erst am")} {tagDe(x.bezahltAm)}</div>}</td>

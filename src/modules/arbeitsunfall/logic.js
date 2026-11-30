@@ -88,3 +88,22 @@ export function verbandbuchZeilen(liste) {
     wannText(r.gemeldet_am),
   ]);
 }
+
+// ============================================================
+//  AUDIT L6 (30.11.2026) · C26 — LA SUITE DU VERBANDBUCH (migration 20261130160200).
+//  read_from["arbeitsunfall:bearbeitung_1130"] = "an" ; absent = AUS : l'écran d'aujourd'hui.
+//  L'état se lit sur la ligne : rien d'inventé pour une déclaration d'hier (« offen »).
+//  La BG-Unfallanzeige (§ 193 SGB VII) se décide quand le Mitarbeiter est arbeitsunfähig :
+//  erstattet (avec sa date) ou nicht nötig (AU de trois jours ou moins).
+// ============================================================
+export const BEARBEITUNG_SCHALTER = "arbeitsunfall:bearbeitung_1130";
+
+/** { key: "offen" | "bg_offen" | "erledigt", text } — l'état d'une déclaration du Verbandbuch. */
+export function unfallStand(r) {
+  const x = r || {};
+  const bgFehlt = x.arbeitsunfaehig === true && !x.bg_anzeige;
+  if (x.bg_anzeige === "erstattet") return { key: x.bearbeitet_am ? "erledigt" : "offen", text: `BG-Unfallanzeige am ${x.bg_anzeige_am ? anzeigeTag(x.bg_anzeige_am) : "—"}` };
+  if (!x.bearbeitet_am) return { key: bgFehlt ? "bg_offen" : "offen", text: bgFehlt ? "Offen · BG-Unfallanzeige prüfen (arbeitsunfähig)" : "Offen" };
+  if (bgFehlt) return { key: "bg_offen", text: "Bearbeitet · BG-Unfallanzeige prüfen (arbeitsunfähig)" };
+  return { key: "erledigt", text: x.bg_anzeige === "nicht_noetig" ? "Bearbeitet · keine BG-Unfallanzeige nötig" : "Bearbeitet" };
+}

@@ -11796,7 +11796,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -11825,7 +11825,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:2433"
+     "quelle": "src/modules/kraftstoff/repository.js:2513"
     }
    },
    "erwartet": {
@@ -11874,7 +11874,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -11917,7 +11917,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2433"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2513"
      },
      {
       "was": "état final",
@@ -11954,7 +11954,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2433"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2513"
      },
      "endzustand": "le drapeau vaut true une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, trouve le même état et ne réécrit rien (une seule cloche, une seule ligne de Verlauf)"
     }
@@ -11975,7 +11975,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -12066,7 +12066,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Tankbeleg nicht prüfbar (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1840"
+      "quelle": "src/modules/kraftstoff/repository.js:1845"
      },
      "gelesen": "une seule Prüfung : une seule bewegung korrektur, une seule ligne tankbeleg_geprueft au Verlauf, une seule Zuordnung proposée ; le second appel lit le statut geprueft"
     },
@@ -12142,7 +12142,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:201 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:203 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -12170,7 +12170,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1862"
+     "quelle": "src/modules/kraftstoff/repository.js:1865"
     }
    },
    "erwartet": {
@@ -12219,7 +12219,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:201 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:203 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -12258,13 +12258,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Tankbeleg nicht prüfbar (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1840",
+    "quelle": "src/modules/kraftstoff/repository.js:1845",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1862"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1865"
      },
      {
       "was": "état final",
@@ -12298,12 +12298,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Tankbeleg nicht prüfbar (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1840",
+     "quelle": "src/modules/kraftstoff/repository.js:1845",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1862"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1865"
      },
      "endzustand": "le montant du premier onglet (250 €) est retenu seul ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut geprueft"
     }
@@ -12324,7 +12324,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:201 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:203 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -12602,7 +12602,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2526"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2606"
      },
      {
       "was": "état final",
@@ -12639,7 +12639,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2526"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2606"
      },
      "endzustand": "le fil porte les deux messages, celui du Kraftstoff puis celui du Mitarbeiter : la seconde écriture, rejouée sur l'état frais après la collision, s'ajoute à chats sans rien perdre"
     }
@@ -12685,7 +12685,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für den zweiten Beleg fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3657"
+    "quelle": "src/modules/kraftstoff/repository.js:3771"
    },
    "lesen": [
     {
@@ -12707,7 +12707,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für den zweiten Beleg fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3657"
+     "quelle": "src/modules/kraftstoff/repository.js:3771"
     }
    ],
    "deckt": [
@@ -12813,7 +12813,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3648"
+      "quelle": "src/modules/kraftstoff/repository.js:3762"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule libération, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_freigegeben"
     },
@@ -12978,7 +12978,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3648",
+    "quelle": "src/modules/kraftstoff/repository.js:3762",
     "werte": [
      {
       "was": "collision du magasin",
@@ -13018,7 +13018,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3648",
+     "quelle": "src/modules/kraftstoff/repository.js:3762",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -13213,7 +13213,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -13290,7 +13290,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -13335,7 +13335,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1974"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1977"
      },
      {
       "was": "état final",
@@ -13374,7 +13374,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1974"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1977"
      },
      "endzustand": "une seule proposition de 50 € est ouverte ; la seconde écriture, rejouée sur l'état frais après la collision, retrouve la proposition du premier onglet"
     }
@@ -13395,7 +13395,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -13497,7 +13497,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückzahlung bereits angefordert",
-      "quelle": "src/modules/kraftstoff/repository.js:2877"
+      "quelle": "src/modules/kraftstoff/repository.js:2957"
      },
      "gelesen": "une seule Rückzahlung offen par Anfrage : une seule cloche kritisch au Mitarbeiter, une seule ligne rueckzahlung_angefordert ; le second appel retrouve la demande ouverte"
     },
@@ -13685,13 +13685,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückzahlung bereits angefordert",
-    "quelle": "src/modules/kraftstoff/repository.js:2877",
+    "quelle": "src/modules/kraftstoff/repository.js:2957",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2892"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2972"
      },
      {
       "was": "état final",
@@ -13725,12 +13725,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückzahlung bereits angefordert",
-     "quelle": "src/modules/kraftstoff/repository.js:2877",
+     "quelle": "src/modules/kraftstoff/repository.js:2957",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2892"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2972"
      },
      "endzustand": "une seule Rückzahlung offen est écrite ; la seconde écriture, rejouée sur l'état frais après la collision, retrouve celle du premier onglet"
     }
@@ -14033,7 +14033,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2935"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:3015"
      },
      {
       "was": "état final",
@@ -14070,7 +14070,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2935"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:3015"
      },
      "endzustand": "la Rückzahlung est erledigt ; la seconde écriture, rejouée sur l'état frais après la collision, remplace erledigtArt par « mit Lohn aufgerechnet » : la dernière manière de solder l'emporte, deux lignes rueckzahlung_erledigt au Verlauf"
     }
@@ -14430,7 +14430,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1612"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1615"
      },
      {
       "was": "état final",
@@ -14467,7 +14467,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1612"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1615"
      },
      "endzustand": "une seule dette est actée avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, retrouve la Bewegung et rend null"
     }
@@ -35311,7 +35311,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle"
@@ -42864,7 +42864,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2377"
+    "quelle": "src/modules/kraftstoff/repository.js:2418"
    },
    "lesen": [
     {
@@ -42886,7 +42886,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2377"
+     "quelle": "src/modules/kraftstoff/repository.js:2418"
     }
    ],
    "deckt": [
@@ -42905,7 +42905,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -42984,7 +42984,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -43025,13 +43025,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Belegverlust ist bereits zurückgenommen",
-    "quelle": "src/modules/kraftstoff/repository.js:2342",
+    "quelle": "src/modules/kraftstoff/repository.js:2422",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2349"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2429"
      },
      {
       "was": "état final",
@@ -43065,12 +43065,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Belegverlust ist bereits zurückgenommen",
-     "quelle": "src/modules/kraftstoff/repository.js:2342",
+     "quelle": "src/modules/kraftstoff/repository.js:2422",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2349"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2429"
      },
      "endzustand": "la perte est reprise une seule fois, avec le stornoGrund du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la marque zurueckgenommenAm"
     }
@@ -43091,7 +43091,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -43130,7 +43130,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2285"
+    "quelle": "src/modules/kraftstoff/repository.js:2365"
    },
    "lesen": [
     {
@@ -43152,7 +43152,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2285"
+     "quelle": "src/modules/kraftstoff/repository.js:2365"
     }
    ],
    "deckt": [
@@ -43171,7 +43171,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:343 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43269,7 +43269,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Buchung ist bereits storniert",
-      "quelle": "src/modules/kraftstoff/repository.js:2297"
+      "quelle": "src/modules/kraftstoff/repository.js:2377"
      },
      "gelesen": "une seule contre-écriture au konto, une seule cloche au Mitarbeiter, une seule ligne bewegung_storniert au Verlauf ; le second appel retrouve la contre-écriture storno_vorschuss_storno"
     },
@@ -43335,7 +43335,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:343 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43417,7 +43417,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:343 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43458,13 +43458,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Buchung ist bereits storniert",
-    "quelle": "src/modules/kraftstoff/repository.js:2297",
+    "quelle": "src/modules/kraftstoff/repository.js:2377",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2307"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2387"
      },
      {
       "was": "état final",
@@ -43498,12 +43498,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Buchung ist bereits storniert",
-     "quelle": "src/modules/kraftstoff/repository.js:2297",
+     "quelle": "src/modules/kraftstoff/repository.js:2377",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2307"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2387"
      },
      "endzustand": "la dette est reprise par une seule contre-écriture ; la seconde écriture, rejouée sur l'état frais après la collision, retrouve la contre-écriture du premier onglet"
     }
@@ -43524,7 +43524,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:343 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43852,7 +43852,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2585"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2665"
      },
      {
       "was": "état final",
@@ -43889,7 +43889,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2585"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2665"
      },
      "endzustand": "le message reste retiré une seule fois : la seconde écriture relit le fil frais (sGet l.2573), trouve la marque et le rend sans écrire"
     }
@@ -43935,7 +43935,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für das Verwerfen fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3686"
+    "quelle": "src/modules/kraftstoff/repository.js:3800"
    },
    "lesen": [
     {
@@ -43957,7 +43957,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für das Verwerfen fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3686"
+     "quelle": "src/modules/kraftstoff/repository.js:3800"
     }
    ],
    "deckt": [
@@ -44064,7 +44064,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3685"
+      "quelle": "src/modules/kraftstoff/repository.js:3799"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_verworfen"
     },
@@ -44255,7 +44255,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3685",
+    "quelle": "src/modules/kraftstoff/repository.js:3799",
     "werte": [
      {
       "was": "collision du magasin",
@@ -44295,7 +44295,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3685",
+     "quelle": "src/modules/kraftstoff/repository.js:3799",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -44548,7 +44548,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -44693,7 +44693,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -44728,7 +44728,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:2236"
+     "quelle": "src/modules/kraftstoff/repository.js:2239"
     }
    },
    "erwartet": {
@@ -44777,7 +44777,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -44824,7 +44824,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2236"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2239"
      },
      {
       "was": "état final",
@@ -44863,7 +44863,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2236"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2239"
      },
      "endzustand": "la Prüfung est rouverte une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut eingereicht"
     }
@@ -44884,7 +44884,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -44984,7 +44984,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:2382"
+      "quelle": "src/modules/kraftstoff/repository.js:2462"
      },
      "gelesen": "une seule réouverture : une seule ligne de revisionen, une seule cloche kritisch au Mitarbeiter, une seule ligne rueckzahlung_wieder_geoeffnet ; le second appel lit le statut offen"
     },
@@ -53427,7 +53427,7 @@
     "anker": [
      "material.material.annahme-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1575 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
    },
    "funktion": [
     "BE|material|material-annahme-korrigieren"
@@ -53593,7 +53593,7 @@
     "anker": [
      "material.material.annahme-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1575 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
    },
    "funktion": [
     "BE|material|material-annahme-korrigieren"
@@ -53681,7 +53681,7 @@
     "anker": [
      "material.material.annahme-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1575 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
    },
    "funktion": [
     "BE|material|material-annahme-korrigieren"
@@ -53785,7 +53785,7 @@
     "anker": [
      "material.material.annahme-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1575 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
    },
    "funktion": [
     "BE|material|material-annahme-korrigieren"
@@ -55955,7 +55955,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -56125,7 +56125,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -56170,7 +56170,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückzahlung bereits angefordert",
-    "quelle": "src/modules/kraftstoff/repository.js:2877"
+    "quelle": "src/modules/kraftstoff/repository.js:2957"
    },
    "lesen": [
     {
@@ -56192,7 +56192,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Rückzahlung bereits angefordert",
-     "quelle": "src/modules/kraftstoff/repository.js:2877",
+     "quelle": "src/modules/kraftstoff/repository.js:2957",
      "erwartung": "R2 ne tient pas : la porte AJOUTE une Rückzahlung ; la reposer est refusée tant que la première est offen, et aucune porte ne la retire (erledigen la solde, wiederOeffnen rouvre une soldée)"
     }
    ],
@@ -58210,7 +58210,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:343 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -58439,7 +58439,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"

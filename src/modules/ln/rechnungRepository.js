@@ -24,7 +24,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
 import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { rechnungLnPflichtPruefen } from "./rechnungLnPflicht.js";   // T38 · R9 (12.11.2026) : derrière read_from["db:pflichten"], AUS
-import { schalterAn } from "../../data/backendFlag.js";   // P3 P40 (T41) : ln:rechnung_rueckweg
+import { schalterAn } from "../../data/backendFlag.js"; import { rechnungBezahltAn, bezahltAnwenden, BEZAHLT_AUS } from "./rechnungBezahlt.js";   // P3 P40 (T41) : ln:rechnung_rueckweg · L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -405,7 +405,7 @@ const _rechnungRepositoryRoh = {
       details: { baustelle, ...(vorher && clean(vorher.nr) ? { nr: clean(vorher.nr) } : {}), ...vermerk(zu, "wiederhergestellt") } });
     invalidate();
     return { zuordnung: neu };
-  },
+  }, /** L3 v2 (C12) — le Zahlungseingang d'une Rechnung (toutes ses lignes confirmées) ; datum "" le retire. AUS : refusé. */ async bezahltSetzen({ nr, datum = "", akteur = "", baustelle = "" } = {}) { if (!rechnungBezahltAn()) throw new Error(BEZAHLT_AUS); const r = bezahltAnwenden(await sGet(RECHNUNG_ZUORDNUNG_KEY, {}), { nr, datum, akteur }); await sSet(RECHNUNG_ZUORDNUNG_KEY, r.zuordnung); await logEreignis({ aktion: r.datum ? "rechnung_bezahlt" : "rechnung_bezahlt_zurueck", akteur, ref: clean(nr), details: { nr: clean(nr), datum: r.datum || null, anzahl: r.anzahl, baustelle } }); invalidate(); return r; },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

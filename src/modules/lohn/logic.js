@@ -498,7 +498,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     mitarbeiter: s.mitarbeiter + 1, azkAuszahlung: rund2(s.azkAuszahlung + (A.azkAuszahlung || 0)), ausgleich: rund2(s.ausgleich + (A.ausgleich || 0)),
   }), { ausgleich: 0, count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0, azkAuszahlung: 0 }); if (!summe.azkAuszahlung) delete summe.azkAuszahlung; if (!summe.ausgleich) delete summe.ausgleich;   // B-13 : vor dem Stichtag keine Spur, nicht einmal ein Feld zu null
   summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; delete summe.mindestMin; } // règle datée : aucune trace avant son Stichtag
-  return { monat: monat || null, rows, summe, rundung: K.rundung, ...(abgelehntIst.length ? { abgelehntMitIst: abgelehntIst.map((e) => ({ id: e.id, name: e.name, maId: e.maId || null, datum: isoDay(new Date(e.date)), stand: e.lohnStand, weekTag: e.weekTag || null, block: e.block != null ? e.block : null, tag: e.tag != null ? e.tag : null })) } : {}) };
+  return { monat: monat || null, rows, summe, rundung: K.rundung, ...(abgelehntIst.length ? { abgelehntMitIst: abgelehntIst.map((e) => ({ id: e.id, name: e.name, maId: e.maId || null, datum: berlinTag(e.date), stand: e.lohnStand, weekTag: e.weekTag || null, block: e.block != null ? e.block : null, tag: e.tag != null ? e.tag : null })) } : {}) };   // M9 L4 (30.11) : le JOUR DE BERLIN de la Schicht abgelehnt (hier : le jour de l'APPAREIL, la veille hors de Berlin) — texte du Prüfassistent seul, aucun montant
 }
 
 // ============================================================
@@ -2080,3 +2080,4 @@ export function mindestIstMinijob(sd, name) {
   const v = String((st && st.ma && st.ma.vertrag) || "");
   return /^geringfuegig/.test(v);
 }
+import { berlinTag } from "../../lib/dates.js";   // M9 L4 (30.11) : en fin de fichier, pour ne décaler aucune ligne citée (abgelehntMitIst, l.501)

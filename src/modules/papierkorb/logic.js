@@ -119,6 +119,8 @@ export const PAPIERKORB_GRUND = {
   // 3.5.5 · Wochenplan (20261030340000)
   woche_fehlt: "Die Woche gibt es nicht mehr — nichts wiederhergestellt.",
   monat_geschlossen: "Der Lohnmonat dieser Woche ist abgeschlossen — nichts wiederhergestellt.",
+  // L8 (30.11.2026, C52) · 20261130140000 : un Zeitbefund d'un mois de paie clos (interrupteur papierkorb:zeitbefund_monat_zu_1130)
+  monat_geschlossen_zeitbefund: "Der Lohnmonat dieses Zeitbefunds ist abgeschlossen — zuerst den Monat wieder öffnen; nichts wiederhergestellt.",
   sid_vorhanden: "Eine Schicht dieses Kastens ist wieder im Plan — nichts überschrieben.",
   schicht_fehlt: "Der Kasten dieser Schicht ist nicht mehr im Plan.",
   tag_belegt: "Der Tag ist inzwischen wieder geplant — nichts überschrieben.",

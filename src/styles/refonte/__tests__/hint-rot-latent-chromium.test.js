@@ -30,6 +30,8 @@
 //  (déclarations de styles.js:5321-5322, spécificité strictement supérieure, branchée avant REFONTE_TELEFON_ZIEL_CSS).
 //  Exclus (PAIE, ni lus ni parcourus) : .rf-komm-abw (AbwesenheitenView), .rf-personal-urlaub (UrlaubTab), tout chemin
 //  ou nom Lohn/Urlaub/Abwesenheit/Zeitbefund/Stundenzettel.
+//  M9 (30.11, avenant PAIE) : ces deux racines de paie sont désormais recensées (④ PAIE, en fin de fichier, parcours avec la
+//  paie) : AUCUNE `.hint.rot` réelle dessous — latentes, gardées comme les autres ; le recensement d'origine reste sans paie.
 //  BANC_BILDER=<dossier> : une capture par contexte. BANC_MESS=<fichier> : les mesures (réelles, et des sondes
 //  HYPOTHÉTIQUES dans les racines latentes, pour information, sans assertion).
 //  DONNÉES INVENTÉES.
@@ -106,17 +108,17 @@ const APP_IMP = (() => {
 })();
 const appFn = (zeileApp) => [...APP_DEF.values()].find((d) => zeileApp >= d.von && zeileApp <= d.bis)?.name;
 /** Tout ce qui est atteignable depuis `starts` ("file:src/…" ou "app:Nom") ; App.jsx n'est jamais parcouru en entier. */
-function erreichbar(starts) {
+function erreichbar(starts, { paie = false } = {}) {   // M9 30.11 : `paie` (avenant PAIE) parcourt aussi les chemins et noms de paie
   const gesehen = new Set(); const q = [...starts]; const dateien = new Set(); const appFns = new Set();
   while (q.length) {
     const k = q.shift(); if (gesehen.has(k)) continue; gesehen.add(k);
     if (k.startsWith("app:")) {
-      const n = k.slice(4); if (PAIE.test(n)) continue;
+      const n = k.slice(4); if (!paie && PAIE.test(n)) continue;
       const d = APP_DEF.get(n);
       if (d) { appFns.add(n); for (const t of APP_L.slice(d.von - 1, d.bis).join("\n").matchAll(/<([A-Z]\w*)[\s/>]/g)) q.push(APP_DEF.has(t[1]) ? "app:" + t[1] : APP_IMP.has(t[1]) ? "file:" + APP_IMP.get(t[1]) : "-"); }
       else if (APP_IMP.has(n)) q.push("file:" + APP_IMP.get(n));
     } else if (k.startsWith("file:")) {
-      const f = k.slice(5); if (PAIE.test(f) || /^src\/styles/.test(f)) continue;
+      const f = k.slice(5); if ((!paie && PAIE.test(f)) || /^src\/styles/.test(f)) continue;
       dateien.add(f);
       for (const { ziel, namen } of importe(f)) { if (ziel === APP) namen.forEach((n) => q.push("app:" + n)); else q.push("file:" + ziel); }
     }
@@ -486,3 +488,53 @@ describe("③ garde statique : le recensement, les lignes citées, les règles",
 const VB_DEF = (() => { const L = quelle(VB).split("\n"); const d = [];
   L.forEach((l, i) => { const m = l.match(/^(?:export\s+)?(?:default\s+)?(?:function\s+([A-Z]\w*)|const\s+([A-Z]\w*)\s*=)/); if (m) d.push({ name: m[1] || m[2], von: i + 1 }); }); return d; })();
 function vbFn(z) { let n = null; for (const d of VB_DEF) if (d.von <= z) n = d.name; return n; }
+
+// ---------------------------------------------------------------- ④ PAIE (M9, 30.11 : avenant PAIE, la paie est lue)
+// Les deux racines de paie qu'on écartait : leurs montages (tout src, paie comprise), puis ce qui est atteignable depuis
+// eux — AbwesenheitenView.jsx en entier ; UrlaubTab FONCTION PAR FONCTION dans VerwaltungBereich.jsx (ses balises : les
+// fonctions du même fichier, ou les fichiers importés, parcourus ensuite avec la paie). Résultat, figé : AUCUNE `.hint.rot`
+// réelle, aucun ZahlFeld. Les règles qui les écraseraient : kommunikation.js:87 (`.rf-komm div.hint:not(.orange)`, 0,3,1 —
+// AbwesenheitenView.jsx:525 porte aussi `rf-komm`) et personal.js:24 (`.rf-personal-root .sec-b>/.kf-liste>.hint:not(.orange)`,
+// 0,4,0 — VerwaltungBereich.jsx:3101 porte aussi `rf-personal-root`). Le jour où l'une apparaît : la mesurer, et la corriger
+// dans la feuille sœur (modèle hintFehlerVerwaltung.js / hintFehlerPaie.js).
+const ALLE_PAIE = (() => { const out = []; const gehen = (d) => { for (const e of fs.readdirSync(path.join(process.cwd(), d), { withFileTypes: true })) {
+  const p = `${d}/${e.name}`; if (e.isDirectory()) { if (!/^(__tests__|__vorschau__|styles)$/.test(e.name)) gehen(p); } else if (/\.jsx?$/.test(e.name)) out.push(p); } };
+  gehen("src"); return out; })();
+const montagesPaie = (t) => ALLE_PAIE.flatMap((f) => klassen(f).filter((k) => jeton(t).test(k.wert)).map((k) => `${f}:${k.zeile}`)).sort();
+/** UrlaubTab fonction par fonction : les lignes `.hint.rot` / `<ZahlFeld` des fonctions de VB atteintes, et les fichiers importés. */
+function vbFnErreichbar(name) {
+  const L = quelle(VB).split("\n"); const imp = new Map(); for (const { ziel, namen } of importe(VB)) for (const x of namen) imp.set(x, ziel);
+  for (const m of quelle(VB).matchAll(/import\s+([A-Z]\w*)\s*(?:,\s*\{[^}]*\}\s*)?from\s*["']([^"']+)["']/g)) { const z = aufloesen(VB, m[2]); if (z) imp.set(m[1], z); }   // les imports par défaut
+  const bis = (d) => { const i = VB_DEF.indexOf(d); return i + 1 < VB_DEF.length ? VB_DEF[i + 1].von - 1 : L.length; };
+  const fns = new Set(); const dateien = new Set(); const q = [name];
+  while (q.length) { const nm = q.shift(); if (fns.has(nm)) continue; const d = VB_DEF.find((x) => x.name === nm); if (!d) continue; fns.add(nm);
+    for (const t of L.slice(d.von - 1, bis(d)).join("\n").matchAll(/<([A-Z]\w*)[\s/>]/g)) { if (VB_DEF.some((x) => x.name === t[1])) q.push(t[1]); else if (imp.has(t[1])) dateien.add("file:" + imp.get(t[1])); } }
+  const rot = hintRotZeilen(VB).filter((z) => fns.has(vbFn(z))).map((z) => `${VB}:${z}`);
+  const zahl = L.flatMap((l, i) => (/<ZahlFeld\b/.test(l) && fns.has(vbFn(i + 1)) ? [`${VB}:${i + 1}`] : []));
+  return { fns, dateien: [...dateien], rot, zahl };
+}
+const ABW = "src/modules/abwesenheit/components/AbwesenheitenView.jsx";
+const RACINES_PAIE = [
+  { name: ".rf-komm-abw (AbwesenheitenView)", regel: "kommunikation.js:87", jeton: "rf-komm-abw", montages: [`${ABW}:525`],
+    befund: () => { const e = erreichbar([`file:${ABW}`], { paie: true }); return { n: e.dateien.size + e.appFns.size, rot: funde(e), zahl: zahlFeldStellen(e), ab: e.dateien.has(ABW) }; } },
+  { name: ".rf-personal-urlaub (UrlaubTab)", regel: "personal.js:24", jeton: "rf-personal-urlaub", montages: [`${VB}:3101`],
+    befund: () => { const v = vbFnErreichbar("UrlaubTab"); const e = erreichbar(v.dateien, { paie: true });
+      return { n: v.fns.size + e.dateien.size, rot: [...v.rot, ...funde(e)].sort(), zahl: [...v.zahl, ...zahlFeldStellen(e)].sort(), ab: v.fns.has("UrlaubTab") }; } },
+];
+describe("④ PAIE (avenant 30.11) : les racines de paie latentes", () => {
+  it("les montages des deux racines de paie (tout src, paie comprise) sont ceux du recensement", () => {
+    for (const r of RACINES_PAIE) expect(montagesPaie(r.jeton), `${r.name} : un nouveau montage → l'ajouter ici`).toEqual(r.montages);
+    expect(zeile(ABW, 525)).toContain('<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">');
+    expect(zeile(VB, 3101)).toContain('<div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab ');
+    expect(vbFn(1741), "VerwaltungBereich.jsx:1741").toBe("UrlaubTab");
+  }, 120000);
+  for (const r of RACINES_PAIE) {
+    it(`④ ${r.name} (${r.regel}) : AUCUNE .hint.rot atteignable (racine latente), aucun ZahlFeld`, () => {
+      const b = r.befund();
+      expect(b.ab, "le point de départ est bien parcouru").toBe(true);
+      expect(b.n, "le parcours atteint bien quelque chose").toBeGreaterThan(5);
+      expect(b.rot, `${r.name} : un .hint.rot est apparu sous une racine de paie LATENTE (${r.regel} l'écrase) — le mesurer, le corriger dans la feuille sœur`).toEqual([]);
+      expect(b.zahl, `${r.name} : un ZahlFeld (span.hint.rot) est apparu — le mesurer`).toEqual([]);
+    });
+  }
+});

@@ -791,7 +791,23 @@ function zielTeilOhneSchicht(n, opts) {
   if (!zielTeilAn(opts)) return false;
   return schichtZiele(n).some((z) => z.block == null || z.tag == null);
 }
+// AUDIT L6 v2 (30.11.2026) · C17 — KAUTION → LOHN : la proposition (unterkunft/kautionSchluessel.js,
+// uk-kaution-lohnabzug:<buchungId>) se tranche DANS la cloche du Lohn : « Vorschlag annehmen » (accusé)
+// ou « Ablehnen » (motif). Aucun Abzug n'est posé : le Lohn reprend la retenue dans son outil ; le
+// serveur (20261130161300) sonne la réponse chez dispo:unterkunft. Interrupteur, AUS par défaut :
+// read_from["unterkunft:kaution_lohn_entscheid_1130"]. AUS : le registre d'hier (« Öffnen »).
+export const KAUTION_LOHN_ENTSCHEID_SCHALTER = "unterkunft:kaution_lohn_entscheid_1130";
+const KAUTION_LOHN_AKTIONEN = Object.freeze([
+  { key: "annehmen", label: "Vorschlag annehmen", kind: "bestaetigen", prim: true },
+  { key: "ab", label: "Ablehnen", kind: "ablehnen" },
+]);
+function kautionLohnEntscheid(n, opts) {
+  if (!n || n.typ !== "unterkunft_kaution" || !String(n.id || "").startsWith("uk-kaution-lohnabzug:")) return false;
+  if (opts && "kautionLohn" in opts) return opts.kautionLohn === true;
+  try { return schalterAn(KAUTION_LOHN_ENTSCHEID_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
 function registerAktionen(n, opts) {
+  if (kautionLohnEntscheid(n, opts)) return KAUTION_LOHN_AKTIONEN.map((a) => ({ ...a }));
   if (FRIST_TYPEN.includes(n.typ) && (ohneZielFuer(n) || zielTeilOhneSchicht(n, opts)))
     return SCHICHT_OHNE_ZIEL.map((a) => ({ ...a, ziel: { ...a.ziel } }));
   return (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));

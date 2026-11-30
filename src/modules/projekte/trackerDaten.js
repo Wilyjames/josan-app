@@ -18,7 +18,7 @@
 import { clean } from "../../lib/format.js";
 import { projektTracker } from "./tracker.js";
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
-import { bestaetigteRechnungsNr } from "./lvLose.js";
+import { bestaetigteRechnungsNr } from "./lvLose.js"; import { rechnungBezahltAn, bezahltNachNr } from "../ln/rechnungBezahlt.js";   // L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
 import { trackerStatus, mengeGenehmigtVon } from "./trackerStatus.js";
 
 const nrKey = (x) => clean(x).replace(/\.+$/, "");
@@ -55,7 +55,7 @@ const rechnungsNetto = (reg = []) => new Map((reg || []).filter((r) => r && clea
 /** Le projet sous la forme de tracker.js. */
 export function trackerProjekt(projekt, { reg = [], zuordnung = {} } = {}, param = trackerParam(projekt)) {
   const re = rechnungsNetto(reg);
-  const validiert = new Set([...bestaetigteRechnungsNr(zuordnung)].map((n) => n.toLowerCase()));
+  const validiert = new Set([...bestaetigteRechnungsNr(zuordnung)].map((n) => n.toLowerCase())); const zahlung = rechnungBezahltAn() ? bezahltNachNr(zuordnung) : null;   // L3 v2 : AN → le paiement se LIT dans la Zuordnung, une seule vérité
   return {
     ...projekt,
     lose: ((projekt && projekt.lose) || []).filter(Boolean).map((l) => ({
@@ -67,7 +67,7 @@ export function trackerProjekt(projekt, { reg = [], zuordnung = {} } = {}, param
         const mengen = Object.fromEntries(Object.entries(a.mengen || {}).map(([k, v]) => [nrKey(k), v]));
         const k = clean(a.rechnungNr).toLowerCase();
         const brutto = gesetzt(a.rechnungBrutto) ? +a.rechnungBrutto : (k && re.has(k) ? Math.round(re.get(k) * (1 + param.mwst) * 100) / 100 : null);
-        return { ...a, mengen, rechnungBrutto: brutto, validiert: !!k && validiert.has(k) };
+        return { ...a, mengen, rechnungBrutto: brutto, validiert: !!k && validiert.has(k), ...(zahlung ? { bezahltAm: (k && zahlung.get(k)) || "" } : {}) };
       }),
     })),
   };

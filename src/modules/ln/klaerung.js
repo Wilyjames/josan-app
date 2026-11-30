@@ -33,7 +33,7 @@ const rid = () =>
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: KLAERUNG_QK }); } catch { /* hors React */ } };
-const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[klaerung]", e); } }; const zieheZurueck = async (ids) => { if (!glockeErledigtRaeumtAn()) return; try { await notificationsRepository.zurueckziehenAlle(ids); } catch (e) { console.warn("[klaerung] zurückziehen", e); } };   /* n°1061-a · glocke:erledigt_raeumt_1123 (AUS : rien) */
+import { klaerungFristAn, plusWerktage, berlinerTag } from "./klaerungFrist.js"; const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[klaerung]", e); } }; const zieheZurueck = async (ids) => { if (!glockeErledigtRaeumtAn()) return; try { await notificationsRepository.zurueckziehenAlle(ids); } catch (e) { console.warn("[klaerung] zurückziehen", e); } };   /* n°1061-a · glocke:erledigt_raeumt_1123 (AUS : rien) */
 
 export const refKey = (ref) => `${ref.weekTag}|${ref.bi}|${ref.tag}`;
 
@@ -74,7 +74,7 @@ const _roh = {
       von: akteur || "LN-Management", status: "offen",
       antwort: null, antwortVon: null, antwortTs: null,
       entscheidung: null, entschiedenVon: null, abschlussTs: null,
-      createdAt: new Date().toISOString() };
+      createdAt: new Date().toISOString() }; if (klaerungFristAn()) k.frist = plusWerktage(berlinerTag(k.createdAt));   // L3 v2 (C11) : AN → 2 jours ouvrés (règle du serveur)
     const alt = await _roh.liste();
     // 17.09.2026 (Gate Sweep ⑦) — la même question, sur la même Schicht, deux
     // fois de suite : le fil n'en ouvre qu'un. Sans cela, l'Einsatzleitung

@@ -15,7 +15,7 @@ import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv 
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
 import { frage } from "../../lib/frage.js"; import { anmahnenFreigegeben } from "./anmahnenBestaetigen.js";   // E2 22.11 : ln:anmahnen_bestaetigen_1122 (AUS) — ligne REMPLACÉE, le compte de lignes ne bouge pas
 import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
-import { maByName } from "../../lib/lohn.js";
+import { maByName } from "../../lib/lohn.js"; import { lnEinreicherName } from "./einreicher.js"; import { lnAbrechenbarMelden, lnAbrechenbarErledigt } from "./abrechenbarGlocke.js";   /* L3 v2 (3) : ln:abrechenbar_glocke_1130 (AUS) */   // NUIT 30.11 · L3 (C10) : la décision revient à l'émetteur du dépôt
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -246,7 +246,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
-    const setRechnung = (e, nr, reOn) => {
+    const setRechnung = (e, nr, reOn) => { if (reOn) lnAbrechenbarErledigt([e.key, e.gedecktVon, ...(e.tage || []).map((d) => `${week.tag}|${e.bi}|${d}`)]);   // L3 v2 (3)
       const { updateWeek: uw, wi: w } = ref.current;
       if (!uw) return;
       uw(w, (ww) => {
@@ -261,9 +261,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // 477-7.2 (M1.ba-09, 11.11) : l'avis d'ACCEPTATION seulement. Le refus sonne par managementRepository.js
     // (clé stable `ln-abgelehnt:<key>`) ; la branche de refus d'ici n'était jamais appelée — retirée.
     const notifySakra = async (e) => {
-      const id = sakraId(e.sakra || e.rec?.wer || e.team[0]);
+      const id = sakraId(lnEinreicherName(e, sakraId));
       if (!id) return;
-      const L = sakraSprache(e.sakra || e.rec?.wer || e.team[0]);
+      const L = sakraSprache(lnEinreicherName(e, sakraId));
       await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
         titel: ttFor(L, "Leistungsnachweis akzeptiert"),
         text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
@@ -347,7 +347,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (tage.length) setHakenTage(bi, tage, []);
       else setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e);
+      await notifySakra(e); await lnAbrechenbarMelden(e, { weekTag: week.tag, datum: e.dd ? dateLabel(e.dd) : "" });   // L3 v2 (3) : AN → « abrechenbar » au lnb
       verlaufQ.refetch();
       toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓") + ohneLohn(r));
     };
@@ -362,13 +362,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  connaît pas `drole`) : la porte les exige, elle ne les devine pas.
     // ============================================================
     const akzeptanzZurueck = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e, sakraId);
       const r = await lnManagementRepository.akzeptanzZuruecknehmen({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
-      hakenZurueck(e, e.rec);
+      hakenZurueck(e, e.rec); lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3) : plus d'acceptation, plus d'« abrechenbar »
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(tt("Entscheidung zurückgenommen") + ohneLohn(r));
@@ -383,7 +383,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  le Sakra est informé, pas sommé.
     // ============================================================
     const entkoppeln = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e, sakraId);
       const r = await lnManagementRepository.entkoppeln({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
@@ -400,7 +400,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Émission centralisée dans le repository (refus + escalade) : un seul
       // endroit émet, sinon un même refus produit deux cloches. La langue et
       // le destinataire sont fournis ici, où on connaît l'équipe.
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e, sakraId);
       let r;
       try {
         r = await lnManagementRepository.ablehnen({ key: e.gedecktVon || e.key, rec: e.rec, grundId, note,
@@ -413,7 +413,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      hakenZurueck(e, e.rec);
+      hakenZurueck(e, e.rec); lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3)
       sync(r.ln);
       // L'escalade Teamleiter au 2ᵉ rejet (Wortlaut §14) part aussi du
       // repository — voir ablehnen(). Rien à émettre ici.
@@ -475,7 +475,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       setHakenTage(box.bi, tage, []);
       sync(r.ln);
-      verlaufQ.refetch();
+      verlaufQ.refetch(); await lnAbrechenbarMelden(box, { weekTag: week.tag });   // L3 v2 (3)
       toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓${ohneLohn(r)}`);
     };
 
@@ -849,7 +849,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e);
+      await notifySakra(e); await lnAbrechenbarMelden(e, { weekTag: week.tag, datum: e.dd ? dateLabel(e.dd) : "" });   // L3 v2 (3)
       verlaufQ.refetch();
       toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓") + ohneLohn(r));
     };
@@ -865,7 +865,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key);
       if (zu) { toast && toast(zu, "err"); return null; }
-      setHaken(e, "re", on);
+      setHaken(e, "re", on); if (on) lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3) : la RE posée éteint « abrechenbar »
       await logEreignis({ aktion: "re_gesetzt", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, on } });
       verlaufQ.refetch();
       toast && toast(on ? tt("RE gesetzt ✓") : tt("RE entfernt"));

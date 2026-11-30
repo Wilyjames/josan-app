@@ -12,7 +12,7 @@
 //  SANS ses photos (elle attend dans la file comme toute saisie) et l'écran le
 //  DIT en allemand ; un refus du serveur (taille, type, droit) lève comme avant.
 // ============================================================
-import { prepFile, anhangOderOhneNetz } from "../../lib/files.js";
+import { prepFile, anhangOderOhneNetz, dateiNachNetzausfallWarten } from "../../lib/files.js";
 import { clean } from "../../lib/format.js";
 
 export const FZ_FOTOS_MAX = 6;
@@ -35,17 +35,22 @@ export async function fotosVorbereiten(files, schon = []) {
   return out;
 }
 
-/** Enregistre les photos préparées. Rend `{ ids, ohneNetz }` : sans réseau,
- *  `ids` ne garde que celles déjà parties et `ohneNetz` vaut true. */
+/** Enregistre les photos préparées. Rend `{ ids, ohneNetz }` (+ `wartend` : combien attendent sur l'appareil).
+ *  AUDIT A2 (30.11.2026) : le réseau qui tombe EN COURS d'envoi ne fait plus perdre la photo — elle entre dans la
+ *  file hors ligne des fichiers (lib/files.js#dateiNachNetzausfallWarten, la même que `saveFile` hors ligne), garde
+ *  son id dans la pièce et part au retour du réseau ; les suivantes y vont directement. Sans cette file (démo, poste
+ *  seul, sans IndexedDB) : comme avant, `ids` ne garde que celles déjà parties et `ohneNetz` vaut true. */
 export async function fotosAblegen(fotos, praefix = "Foto") {
-  const ids = []; let ohneNetz = false;
+  const ids = []; let ohneNetz = false, netzWeg = false, wartend = 0;
   for (const [i, f] of (fotos || []).entries()) {
     if (ohneNetz) break;
-    const id = neueId();
-    const r = await anhangOderOhneNetz(id, { ...f, name: f.name || `${praefix}-${i + 1}.jpg` });
-    if (r.gespeichert) ids.push(id); else ohneNetz = true;
+    const id = neueId(); const datei = { ...f, name: f.name || `${praefix}-${i + 1}.jpg` };
+    const r = netzWeg ? { gespeichert: false, ohneNetz: true } : await anhangOderOhneNetz(id, datei);
+    if (r.gespeichert) { ids.push(id); continue; }
+    netzWeg = true;
+    if (await dateiNachNetzausfallWarten(id, datei)) { ids.push(id); wartend++; } else ohneNetz = true;
   }
-  return { ids, ohneNetz };
+  return wartend ? { ids, ohneNetz, wartend } : { ids, ohneNetz };
 }
 
 /** Ce que la ligne du bureau dit d'un procès-verbal, au-delà des colonnes : Zustand, Mängel, photos. */
@@ -59,8 +64,22 @@ export function protokollBefund(p) {
 // qu'AUD-D10-303 pour le PV, FahrzeugProtokollSheet). Le Fuhrpark n'apprend rien tant qu'elle n'est pas partie.
 export const NICHT_GESENDET_PANNE = "Panne nicht gesendet — sie liegt nur auf diesem Gerät und wird automatisch nachgesendet, sobald die Verbindung steht. Der Fuhrpark weiß noch nichts.";
 /** Le mot rendu au Mitarbeiter après « Panne melden » : { text, art } (art : undefined | "warn"). */
-export function panneQuittung({ wartet = false, fotoOhneNetz = false, mitFoto = false } = {}) {
-  if (wartet) return { text: "⚠ " + NICHT_GESENDET_PANNE + (fotoOhneNetz ? " " + FZ_FOTO_OHNE_NETZ_TEXT : ""), art: "warn" };
+export function panneQuittung({ wartet = false, fotoOhneNetz = false, mitFoto = false, fotoWartet = false } = {}) {   // audit L6 (30.11, relecture A2) : `fotoWartet` = la photo attend le réseau sur l'appareil (fa.wartend)
+  if (wartet) return { text: "⚠ " + NICHT_GESENDET_PANNE + (fotoOhneNetz ? " " + FZ_FOTO_OHNE_NETZ_TEXT : "") + (fotoWartet && !fotoOhneNetz ? " · " + FZ_FOTO_WARTET_TEXT : ""), art: "warn" };
   if (fotoOhneNetz) return { text: "⚠ Panne gemeldet · " + FZ_FOTO_OHNE_NETZ_TEXT, art: "warn" };
+  if (fotoWartet) return { text: "⚠ Panne gemeldet — der Fuhrpark wurde benachrichtigt · " + FZ_FOTO_WARTET_TEXT, art: "warn" };
   return { text: "✓ Panne gemeldet — der Fuhrpark wurde benachrichtigt" + (mitFoto ? " · mit Foto" : ""), art: undefined };
+}
+
+// ============================================================
+//  AUDIT L6 (30.11.2026, relecture d'A2) — LA PHOTO QUI ATTEND LE RÉSEAU SE DIT.
+//  Depuis A2, une photo dont l'envoi tombe en route attend sur l'appareil (`fotosAblegen` rend
+//  `wartend`) : l'écran ne disait que « gemeldet », comme si elle était partie. Le mot s'ajoute,
+//  en avertissement, partout où une photo de PV ou de panne est envoyée.
+//  (Le catalogue `tt` est l'identité depuis le 26.10 : l'allemand EST la clé, rien à ajouter ailleurs.)
+// ============================================================
+export const FZ_FOTO_WARTET_TEXT = "Foto wird gesendet, sobald wieder Netz da ist";
+/** « · Foto wird gesendet, sobald wieder Netz da ist » quand une photo attend sur l'appareil, sinon "". */
+export function fotoWartetZusatz(fa, uebersetzen = (x) => x) {
+  return fa && fa.wartend ? " · " + uebersetzen(FZ_FOTO_WARTET_TEXT) : "";
 }

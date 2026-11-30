@@ -51,6 +51,7 @@ import { kontenAusCache, kontenCacheBinden, kontenMerken } from "../../lib/konte
 import { maPasst } from "../../lib/maSuche.js";
 import { mitarbeiterEntfernen } from "../../lib/stammdaten.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11, C50)
 import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
@@ -502,6 +503,8 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           // elles ne paraîtront jamais au Lohn-Monat.
           unbestaetigt:offeneZusagen.length,
           stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});
+      // L8 v2 (30.11, C50) : sous lohn:austritt_glocke_1130 (AUS), la Lohnbuchhaltung apprend l'Austritt (jour, mois, alerte mois clos) — austrittLohnGlocke.js
+      if(m&&m.id)austrittLohnMelden({maId:m.id,name:m.name||null,datum:stichtag}).catch(e=>console.warn("[stamm] Austritt-Glocke Lohn",e));
       // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,
       // jamais orphelins (l'alarme redescend, le Dokumenttyp redevient supprimable).
       // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (c) de la vague 3) : ON RELIT

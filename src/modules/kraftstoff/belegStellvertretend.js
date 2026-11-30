@@ -166,7 +166,7 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
     if (!sha256) throw new Error("SHA-256 nicht berechenbar — Browser ohne WebCrypto");
     groesse = dateiBytes(datei.data);
     dateiId = "ksv-" + sha256.slice(0, 16) + "-" + Date.now().toString(36);
-    await saveFile(dateiId, datei);
+    if (aktion === "hochladen") await einreichVorpruefen({ repo, transaktionId, maId, dateiId, sha256, belegBetrag: betrag }); await saveFile(dateiId, datei);   // M9 (30.11) : le mois clos (monatsTor) et le doublon (doppelTor) de belegEinreichen jugés AVANT le fichier et le protocole (hier : jugés après, 1 fichier + 1 ligne de protocole orphelins)
   }
   const prot = await protokollieren({
     p_aktion: aktion, p_transaktion_id: transaktionId, p_datei_id: dateiId, p_datei_name: datei ? datei.name : null,
@@ -185,9 +185,9 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
       archivEintrag: { am: prot.am, grund: String(begruendung).trim(), protokollId: prot.id, aktion } });
   } else {   // B4 (29.11) : par la porte kraftstoffStellvertretend du magasin (torWache « kraftstoff », comme le « hochladen ») — calcul : stellvertretendAnwenden.js
     await (await import("./repository.js")).kraftstoffStellvertretend.belegStellvertretendAnwenden({ aktion, transaktionId, anfrageId: transaktion && transaktion.anfrageId, dateiId, sha256, marke,
-      protokoll: { id: prot.id, am: prot.am, grund: String(begruendung).trim() } });
+      protokoll: { id: prot.id, am: prot.am, grund: String(begruendung).trim() }, mitarbeiter: prot.mitarbeiterId || maId });
   }
-  try {
+  if (aktion === "hochladen" || teilannahme) try {   // n°158 (30.11) : « ersetzen » sans Teilannahme et « entfernen » se tracent dans la porte
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_stellvertretend_" + aktion, ref: transaktionId,
       grund: String(begruendung).trim(), details: { protokoll: prot.id, mitarbeiter: prot.mitarbeiterId || maId, eingang, datei: dateiId, sha256, abweichung: !!prot.abweichung } });
   } catch { /* le protocole serveur fait foi */ }
@@ -221,3 +221,79 @@ async function schreibVorpruefen({ aktion, transaktionId }) {
   } else if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");
 }
 import { torWache } from "../../lib/torwache.js";   // M3 c2 (29.11) ① : la même garde que la porte du magasin
+
+// ============================================================
+//  M9 (30.11.2026) — « HOCHLADEN » : CE QUE belegEinreichen REFUSERAIT APRÈS LE PROTOCOLE, JUGÉ AVANT LE FICHIER.
+//  En fin de fichier pour ne décaler aucune ligne citée. Hier, l'ordre était saveFile → protokollieren → belegEinreichen,
+//  et deux portes de belegEinreichen (repository.js l.719-720) ne jugeaient qu'APRÈS : un dépôt sur un mois clos ou d'une
+//  photo déjà envoyée laissait un fichier et une ligne de protocole serveur (ajout seul) sans Beleg.
+//  einreichVorpruefen rejoue, dans le MÊME ordre et avec les MÊMES règles, la partie de belegEinreichen qui précède
+//  l'écriture (sha256 déjà calculé, dateiId déjà frappé, rien d'écrit) :
+//   · la transaction, le Beleg d'avant (l.706, l.708) — les mêmes accès, donc la même levée sur un « null » de liste ;
+//   · monatsTor (l.719) : le mois de paie de l'Anfrage (Schicht, sinon dépôt), au jour de Berlin pour un instant — PAS
+//     « aujourd'hui » ; clos = abschlussRepository.istGeschlossen, la même lecture (P27 fail-closed compris). Le
+//     serveur n'a AUCUNE garde de mois sur state:fuelreq.belege (seulement lohnabzuege, trg_17) : la porte qui refuse
+//     est celle du magasin, et c'est elle qu'on reproduit, ni plus stricte ni plus large ;
+//   · doppelTor (l.720) : einreichDoppel contre les Belege de la vue, puis la libération du Leitstand de CET envoi ;
+//     refusé → la porte elle-même (repo.doppelVersuchVorab) trace le refus comme hier (doppelVersuche, cloche) et rend
+//     SON erreur ; si elle laisse passer (l'état a changé), on passe ;
+//   · les deux parcours de liste qui précèdent l'écriture du magasin (filter des Belege, map des Anfragen), mêmes accès.
+//  monatAus, monatDerAnfrage et belegWer sont la copie EXACTE de repository.js (privés là-bas) ; le banc
+//  stellvertretend-lohn-vorpruefung-pglite compare les textes et les verdicts.
+// ============================================================
+function monatAus(roh) {
+  const s = String(roh || "");
+  if (/^\d{4}-\d{2}-\d{2}[T ]/.test(s)) {
+    const tag = berlinTag(s);
+    if (tag) return tag.slice(0, 7);
+  }
+  if (/^\d{4}-\d{2}/.test(s)) return s.slice(0, 7);
+  const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+  if (!m) return "";
+  const monat = +m[2];
+  if (!(monat >= 1 && monat <= 12)) return "";
+  const jahr = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+  return `${jahr}-${String(monat).padStart(2, "0")}`;
+}
+function monatDerAnfrage(a) {
+  return monatAus(a && a.schichtInfo && a.schichtInfo.datum) || monatAus(anfrageZeitpunkt(a)) || monatAus(a && a.createdAt);
+}
+function belegWer(S, b) {
+  if (!b) return "";
+  if (clean(b.erfasstVon)) return clean(b.erfasstVon);
+  const tx = b.transaktionId ? S.transaktionen.find((t) => t.id === b.transaktionId) : null;
+  const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) : null;
+  return clean(a && a.name);
+}
+/** monatsTor de repository.js (l.349), sans `ausweg` (belegEinreichen n'en passe pas) : même borne, même doute, même texte. */
+async function monatsTorVorab(monat) {
+  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return; // date inconnue : pas un interdit
+  let zu;
+  try { zu = await (await import("../abschluss/repository.js")).abschlussRepository.istGeschlossen(monat); }
+  catch { return; } // magasin illisible : on ne fabrique pas un refus
+  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+}
+export async function einreichVorpruefen({ repo = null, transaktionId, maId = null, dateiId, sha256, belegBetrag = null }) {
+  const S = await (await import("./repository.js")).fuelreqSicht();
+  const tx = S.transaktionen.find((t) => t.id === transaktionId);
+  if (!tx) throw new Error("Transaktion nicht gefunden");
+  const alt = S.belege.find((b) => b.transaktionId === transaktionId);
+  if (alt && alt.status !== "fehlt") throw new Error("Tankbeleg bereits eingereicht");
+  const aBeleg = S.anfragen.find((x) => x.id === tx.anfrageId) || null;
+  await monatsTorVorab(aBeleg ? monatDerAnfrage(aBeleg) : monatAus(tx.createdAt));
+  const dateienSha256 = sha256 ? [String(sha256).toLowerCase()] : [];
+  const kandidat = { id: alt ? alt.id : null, dateiId, dateien: [dateiId], dateienSha256, ocrTickets: [], kmStand: null, belegBetrag, createdAt: new Date().toISOString() };
+  const befund = einreichDoppel(kandidat, S.belege);
+  if (befund) {
+    const gegen = befund.andere;
+    const schluessel = clean(transaktionId) ? "tx:" + clean(transaktionId) : (dateienSha256[0] ? "sha:" + dateienSha256[0] : "datei:" + clean(dateiId));
+    const frei = (Array.isArray(S.doppelFreigaben) ? S.doppelFreigaben : []).find((f) => f && !f.verbrauchtVon && f.schluessel === schluessel && f.gegenBelegId === gegen.id);
+    if (!frei) {
+      const eigner = tx.maId || (aBeleg && aBeleg.maId) || maId || null;   // le Mitarbeiter que la porte serveur rendra (mitarbeiterId) et que belegEinreichen reçoit
+      if (repo && typeof repo.doppelVersuchVorab === "function") { const e = await repo.doppelVersuchVorab({ transaktionId, maId: eigner, kandidat }); if (e) throw e; }
+      else { const e = new Error(doppelSperrText(befund, { wer: belegWer(S, gegen), am: gegen.createdAt })); e.code = "DOPPELBELEG"; e.rang = befund.rang; e.gegenBelegId = gegen.id; throw e; }
+    }
+  }
+  S.belege.filter((b) => b.transaktionId !== transaktionId); S.anfragen.map((a) => a.id === tx.anfrageId);   // les parcours de belegEinreichen avant son écriture : un « null » de liste y lève, ici aussi
+}
+import { clean } from "../../lib/format.js"; import { anfrageZeitpunkt } from "./logic.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js";   // M9 (30.11) : einreichVorpruefen

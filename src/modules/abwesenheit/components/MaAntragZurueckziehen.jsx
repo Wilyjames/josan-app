@@ -21,7 +21,7 @@ import { frage } from "../../../lib/frage.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { abwesenheitTor, zeilenSchreiber, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
-import { abwesenheitUnentschieden } from "../logic.js"; import MaUrlaubAenderung from "./MaUrlaubAenderung.jsx"; import { aenderungAn } from "../aenderung.js";   // T06 (12.11) : un Urlaub GENEHMIGT a son geste à lui
+import { abwesenheitUnentschieden } from "../logic.js"; import MaUrlaubAenderung from "./MaUrlaubAenderung.jsx"; import { aenderungAn } from "../aenderung.js"; import { rueckzugMelden } from "../rueckzugGlocke.js"; import { notificationsRepository } from "../../notifications/repository.js";   /* M9 L5 (30.11) · C20/C21 */   // T06 (12.11) : un Urlaub GENEHMIGT a son geste à lui
 
 export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurLesen = false, maId = null }) {   // M3.w12c : `maId` = la fiche de la session (abwesenheit:zurueckziehen_maid_1122)
   const [weg, setWeg] = useState(false);
@@ -46,7 +46,7 @@ export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurL
       const grund = z && z.ok ? String(z.text || "").trim() : "";
       if (!grund) return;
       const r = await abwesenheitTor.zurueckziehen({ id: antrag.id, wer: name, grund, schreibe: zeilenSchreiber(antrag.id), maId });
-      if (r.ok) { setWeg(true); meld(tt("Antrag zurückgezogen")); return; }
+      if (r.ok) { setWeg(true); meld(tt("Antrag zurückgezogen")); if (!r.unveraendert) rueckzugMelden(r.antrag || antrag, { repo: notificationsRepository }); return; }   // M9 L5 (30.11) · C20/C21 : sous abwesenheit:rueckzug_glocke_1130 (AUS = rien), les cloches « Neu: … » se retirent et chaque décideur reçoit « … zurückgezogen » (antrag_entfallen), comme entfallenFolgen des sonstige Anträge
       if (r.aus) meld(tt("Das Zurückziehen ist nicht freigeschaltet"), "err");
       else if (r.monatZu) meld(r.monatZu, "err");
       else if (r.fehlt) meld(tt("Dieser Antrag existiert nicht mehr"), "err");

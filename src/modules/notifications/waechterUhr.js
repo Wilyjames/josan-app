@@ -18,10 +18,17 @@
 //  EINEN Besitzer, und die Uhr sagt, wer es ist: `waechter_uhr.uebernommen`
 //  (Migration 20261031122000).
 //
-//  HEUTE FÜHRT DER SERVER KEINE FAMILIE. Die Liste ist leer, die Uhr steht
-//  auf `aktiv = false`, und dieses Modul rendet darum überall `false`: die
-//  Wächter im Browser arbeiten Zeile für Zeile wie zuvor. Was dieses Los
-//  liefert, ist die Übergabe — prüfbar, bevor sie stattfindet.
+//  HEUTE FÜHRT DER SERVER KEINE FAMILIE. Die Liste ist leer, und dieses Modul
+//  rendet darum überall `false`: die Wächter im Browser arbeiten Zeile für
+//  Zeile wie zuvor. Was dieses Los liefert, ist die Übergabe — prüfbar, bevor
+//  sie stattfindet.
+//  STAND 30.11.2026 (L8, Prod gelesen, nur Aggregate) : die Uhr LÄUFT —
+//  `aktiv = true` seit 20261120233000 (L3), Cron « waechter-uhr » */5 aktiv,
+//  alle Läufe der letzten drei Tage « succeeded » ; sie führt Dokument-Ablauf
+//  und Erinnerungen, aber `uebernommen` ist LEER. Der Server KANN zwei der
+//  vier Familien führen (ks-beleg-mahnung 20261108250500, uk-bedarf
+//  20261108250800 ; CHECK waechter_uhr_nur_gefuehrte) ; uk-leerstand und
+//  uk-freigabe haben keinen Server-Führer. Die Übergabe bleibt ein Entscheid.
 //
 //  UND ES FRAGT NICHT UMSONST. Nur in der Welt, in der die Glocken in der
 //  TABELLE leben, kann ein Server-Lauf überhaupt etwas hinlegen. Steht die

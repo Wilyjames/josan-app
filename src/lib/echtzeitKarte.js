@@ -110,6 +110,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:nz_ohne_pause_1117": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:ohne_pause_schicht": [["dokumente"],["kraftstoff"]],
   "lohn:pruef_vertrag_volumen": [["lohn"]],
+  "lohn:pruef_vorschuss_faellig": [["lohn"]],
   "lohn:pruefassistent_mineurs": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:rentabilitaet_wie_paie": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["projekte"],["team-gruppen-meine"],["unterkunft"],["verwaltung"]],
   "lohn:sperre_failclosed": [["abschluss"],["durchfuehrung"],["lohn"]],

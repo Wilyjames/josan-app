@@ -2042,6 +2042,206 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "diag:fehler_zaehler",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/diag-fehler-zaehler.md",
+   "migration": "20261130040000_client_fehler_zaehler.sql",
+   "bemerkung": "30.11 (M3, correctif d'observabilité) : compteur anonyme des refus vus par le client. Garde lue par 20261130040000 (client_fehler_zaehlen écrit seulement si \"an\") ET par le client (lib/fehlerZaehler.js, posé par backendFlag.konfigSetzen). AUS livré ; la coordination l'allume."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:umbenennen_empreinte_1128",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261128250000_lohn_umbenennen_mois_clos_empreinte.sql",
+   "bemerkung": "30.11 (triage des bancs rouges) : couverture seule — fichier NON TENU pour prod/staging (null, AUS par défaut selon la migration). Valeur voulue à confirmer par la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:urlaub_feiertage_einstellungen_1128",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-urlaub-feiertage-einstellungen-1128.md",
+   "migration": "20261128420000_urlaub_hausfeiertage_lesen.sql",
+   "bemerkung": "30.11 (triage des bancs rouges) : couverture seule — fichier NON TENU pour prod/staging (null = AUS, la fiche : « Seule la valeur an allume »). Valeur voulue à confirmer par la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:miete_glocke_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/l2-fristen-glocken-server-1130.md",
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2, C15) : NEUE clé AUS. Le tick serveur l2_fristen_glocken_ticken pose les cloches Mietmaterial (retour J-3…J / überfällig ; Kaution offen 14 jours après le retour) chez dispo:material. À allumer sur décision de la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:bitte_zur_karte",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2) : couverture seule — clé client EXISTANTE (notation/repository.js, AUDIT2-1113), relue par 20261130110000 pour donner à la relance serveur le même ziel que la demande. Le fichier est NON TENU pour prod/staging (null ici)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:stellungnahme_erinnerung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/l2-fristen-glocken-server-1130.md",
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2, C39) : NEUE clé AUS. Le tick serveur relance le MA (3 jours) puis la Disposition (7 jours) pour une Stellungnahme sans réponse. À allumer sur décision de la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "koordination:eskalation_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/koordination-eskalation-server-1130.md",
+   "migration": "20261130131000_l7_aufgabe_eskalation_server.sql",
+   "bemerkung": "30.11 (L7, C43) : l'escalade des Aufgaben sans réponse 24 h part de la Wächter-Uhr ; le navigateur (KoordinationWaechter) se tait sous \"an\". AUS par défaut."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notify:auto_taeglich_aushang_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notify-auto-taeglich-aushang-1130.md",
+   "migration": "20261130132000_l7_rappels_vertagung_aushang.sql",
+   "bemerkung": "30.11 (L7, C48) : rappel quotidien « Lesebestätigung fehlt » (jours 1..7) aux Mitarbeiter actifs qui n'ont pas signé un Aushang en vigueur. AUS par défaut."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notify:auto_taeglich_vertagung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notify-auto-taeglich-vertagung-1130.md",
+   "migration": "20261130132000_l7_rappels_vertagung_aushang.sql",
+   "bemerkung": "30.11 (L7, C44) : à la date d'une Vertagung (0..6 jours), cloche « Vertagung abgelaufen » au besitzer tant que la décision n'est pas fermée. AUS par défaut."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fs_sperre_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fs-sperre-server-1130.md",
+   "migration": "20261130160000_fuhrpark_protokoll_pflicht_server.sql",
+   "bemerkung": "30.11 (audit L6, C37) : AUS ; AN = le serveur refuse une Übernahme / Zuordnung vers un permis expiré (trg_17_fuhrpark_protokoll_pflicht)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fz02_fristen_glocken",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fz02-fristen-glocken.md",
+   "migration": "20261130160100_fuhrpark_fuehrerschein_server_tick.sql",
+   "bemerkung": "30.11 (audit L6, C37) : clé du navigateur (fz02Schalter.js), lue désormais aussi par fuhrpark_fristen_ticken ; prod = an (relevé 30.11, lecture seule)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "arbeitsunfall:bearbeitung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/arbeitsunfall-bearbeitung-1130.md",
+   "migration": "20261130160200_arbeitsunfall_bearbeitung.sql",
+   "bemerkung": "30.11 (audit L6, C26) : AUS ; AN = verbandbuch_bearbeiten (bearbeitet, BG-Unfallanzeige) et la colonne « Stand » du Verbandbuch."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:versicherung_frist_glocke_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-versicherung-frist-glocke-1130.md",
+   "migration": "20261130161200_fuhrpark_versicherung_und_leitung_erinnerung.sql",
+   "bemerkung": "30.11 (audit L6 v2, C34) : AUS ; AN = fuhrpark_fristen_ticken sonne J-30 / J-7 / J0 chez dispo:fuhrpark quand la dernière police d'un véhicule actif finit sans police ouverte."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:an_leitung_erinnerung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-an-leitung-erinnerung-1130.md",
+   "migration": "20261130161200_fuhrpark_versicherung_und_leitung_erinnerung.sql",
+   "bemerkung": "30.11 (audit L6 v2, C37) : AUS ; AN = relance chez dispo:chefin d'une facture « an_leitung » sans décision depuis 3 jours ; retrait quand elle est décidée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "unterkunft:kaution_lohn_entscheid_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/unterkunft-kaution-lohn-entscheid-1130.md",
+   "migration": "20261130161300_unterkunft_kaution_lohn_entscheid.sql",
+   "bemerkung": "30.11 (audit L6 v2, C17) : AUS ; AN = le Lohn accepte / refuse la proposition de retenue de Kaution dans sa cloche, la réponse sonne chez dispo:unterkunft. Aucun Abzug."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "projektierung:vier_augen_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/projektierung-vier-augen-server-1130.md",
+   "migration": "20261130120000_projektierung_vier_augen_server.sql",
+   "bemerkung": "30.11 (nuit, lot L3, C19-PRJG) : les quatre yeux de la Projektierung au serveur (déclencheur trg_18p_projektierung_vier_augen sur projektierung:dossier:*). AUS à la pose ; allumage \"an\" après la pose sur staging puis prod (recommandé : le module projektierung:modul est AN en prod). v3 (relecture M3) : 20261130122000_projektierung_vier_augen_kopie_text.sql à poser AVANT l'allumage (copie démo et restauration par le sceau du serveur, texte gardé, trois trous fermés)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:klaerung_frist_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-klaerung-frist-1130.md",
+   "migration": "20261130121000_l3_klaerung_fristen_glocken.sql",
+   "bemerkung": "30.11 (nuit, lot L3 vague 2, C11) : échéance de 2 jours ouvrés des Klärungen LN, puce « überfällig » à l'écran et relance serveur (l3_klaerung_fristen_ticken, job l3-klaerung-fristen, inerte si waechter_uhr.aktiv = false). AUS à la pose ; allumage \"an\" après la pose (staging puis prod)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "papierkorb:zeitbefund_monat_zu_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/papierkorb-zeitbefund-monat-zu-1130.md",
+   "migration": "20261130140000_papierkorb_zeitbefund_monat_zu.sql",
+   "bemerkung": "30.11 (nuit, lot L8, C52-KORB) : la restauration d'un Zeitbefund depuis le Papierkorb refuse un mois de paie clos (lohnmonat_geschlossen), grund monat_geschlossen_zeitbefund. AUS à la pose ; allumage \"an\" recommandé après la pose (la restauration d'une entrée « plan » refuse déjà un mois clos)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "abwesenheit:au_fehlt_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/abwesenheit-au-fehlt-server-1130.md",
+   "migration": "20261130170000_abwesenheit_au_fehlt_server.sql",
+   "bemerkung": "30.11 (M9 L5-v2, H1) : garde neuve, AUS (null = clé absente) ; seule la valeur an allume le tick serveur des relances AU fehlt. Le cron est à poser par la coordination (fiche)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung:abgelehnt_ohne_ersatz_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/bestaetigung-abgelehnt-ohne-ersatz-1130.md",
+   "migration": "20261130101000_l1_abgelehnt_ohne_ersatz.sql",
+   "bemerkung": "30.11 (M3 lot L1 vague 2, C02) : issue « offen ohne Ersatz » et escalade J-1, job l1-abgelehnt-ohne-ersatz ; AUS (clé absente) = le tick ne fait rien."
   }
  ]
 }

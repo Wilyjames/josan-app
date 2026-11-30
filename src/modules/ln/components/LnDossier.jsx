@@ -46,7 +46,7 @@
 //  est un `GeduldigesFeld` — elle ne refuse pas lettre par lettre.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lnInKorrekturGlockeAn, einreicherVon } from "../inKorrekturGlocke.js";   // L3 v2 (C10) : ln:in_korrektur_glocke_1130 (AUS)
 import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -103,7 +103,7 @@ export default function LnDossier({
   const [seiten, setSeiten] = useState(null);      // null = pas encore lu
   const [pdfFehler, setPdfFehler] = useState("");
   const [grund, setGrund] = useState("");
-  const [phaseWahl, setPhaseWahl] = useState("entwurf");
+  const [phaseWahl, setPhaseWahl] = useState("entwurf"); const [frist, setFrist] = useState("");   // L3 v2 : la Korrekturfrist (AN seulement)
   const [vergleich, setVergleich] = useState(false);
 
   // `null` n'est pas `[]` : tant que l'hôte n'a rien passé, la lecture n'a
@@ -183,8 +183,9 @@ export default function LnDossier({
     const ziel = dossier.tage.find((t) => t.pflichtig) || dossier.tage[0];
     if (!ziel) return;
     try {
-      const r = await phaseAufAlleTage(dossier, ziel, (t) => onPhaseSetzen({ key: t.key, phase: phaseWahl, grund: clean(grund) }));   // REV-LN 1111 · D1 : TOUS les jours dus du dossier
-      setGrund("");
+      const kAn = lnInKorrekturGlockeAn() && phaseWahl === "in_korrektur", ein = kAn ? einreicherVon(ziel, stammdaten) : null;   // L3 v2 (C10) : AN → la Frist et l'émetteur (une cloche, sur le jour visé) ; AUS → les arguments d'hier
+      const r = await phaseAufAlleTage(dossier, ziel, (t) => onPhaseSetzen(kAn ? { key: t.key, phase: phaseWahl, grund: clean(grund), frist: clean(frist) || null, ...(t.key === ziel.key ? { einreicher: ein, baustelle: (dossier && dossier.titel) || "" } : {}) } : { key: t.key, phase: phaseWahl, grund: clean(grund) }));   // REV-LN 1111 · D1 : TOUS les jours dus du dossier
+      setGrund(""); setFrist("");
       if (typeof toast === "function") toast(r.gesamt > 1 ? `${tt("Phase gesetzt")} (${r.gesetzt} ${tt("Tage")})` : tt("Phase gesetzt"));
     } catch (e) {
       if (typeof toast === "function") toast(String((e && e.message) || e), "warn");
@@ -516,7 +517,7 @@ export default function LnDossier({
                     ))}
                   </JosanWahl>
                 </label>
-                <label className="lnd-feld lnd-feld-weit">
+                {lnInKorrekturGlockeAn() && phaseWahl === "in_korrektur" && <label className="lnd-feld"><span className="lbl">{tt("Korrekturfrist")}</span><input type="date" className="inp" data-anker="lnd-korrekturfrist" value={frist} onChange={(ev) => setFrist(ev.target.value)} /></label>}<label className="lnd-feld lnd-feld-weit">
                   <span className="lbl">{tt("Grund")}</span>
                   {/* Clause 249 : jugé à la sortie du champ, pas à chaque lettre.
                       L'ancre passe par `ankerName` et NON par un attribut de
