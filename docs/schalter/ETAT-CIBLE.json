@@ -2052,8 +2052,8 @@
    "fiche": "docs/schalter/diag-fehler-zaehler.md",
    "migration": "20261130040000_client_fehler_zaehler.sql",
    "bemerkung": "30.11 (M3, correctif d'observabilité) : compteur anonyme des refus vus par le client. Garde lue par 20261130040000 (client_fehler_zaehlen écrit seulement si \"an\") ET par le client (lib/fehlerZaehler.js, posé par backendFlag.konfigSetzen). AUS livré ; la coordination l'allume."
-   },
-   {
+  },
+  {
    "quelle": "read_from",
    "cle": "lohn:umbenennen_empreinte_1128",
    "prod": null,
@@ -2072,6 +2072,36 @@
    "fiche": "docs/schalter/lohn-urlaub-feiertage-einstellungen-1128.md",
    "migration": "20261128420000_urlaub_hausfeiertage_lesen.sql",
    "bemerkung": "30.11 (triage des bancs rouges) : couverture seule — fichier NON TENU pour prod/staging (null = AUS, la fiche : « Seule la valeur an allume »). Valeur voulue à confirmer par la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:miete_glocke_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/l2-fristen-glocken-server-1130.md",
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2, C15) : NEUE clé AUS. Le tick serveur l2_fristen_glocken_ticken pose les cloches Mietmaterial (retour J-3…J / überfällig ; Kaution offen 14 jours après le retour) chez dispo:material. À allumer sur décision de la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:bitte_zur_karte",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2) : couverture seule — clé client EXISTANTE (notation/repository.js, AUDIT2-1113), relue par 20261130110000 pour donner à la relance serveur le même ziel que la demande. Le fichier est NON TENU pour prod/staging (null ici)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:stellungnahme_erinnerung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/l2-fristen-glocken-server-1130.md",
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2, C39) : NEUE clé AUS. Le tick serveur relance le MA (3 jours) puis la Disposition (7 jours) pour une Stellungnahme sans réponse. À allumer sur décision de la propriétaire."
   }
-]
+ ]
 }
