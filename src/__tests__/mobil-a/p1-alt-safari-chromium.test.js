@@ -150,8 +150,11 @@ describe("MOBIL-A · P1?-a · iOS 15 simulé dans Chromium (app du Mitarbeiter, 
       expect(abweichend(C[t], A[t], bsp), `${t} : écarts de couleur avec repli (sans : ${abweichend(B[t], A[t])}) ${bsp.join(" | ")}`).toBeLessThanOrEqual(Math.floor(abweichend(B[t], A[t]) / 2));
     }
     // MOBIL_A_BERICHT=<fichier> : les chiffres du passage, pour le rapport
-    if (process.env.MOBIL_A_BERICHT) fs.writeFileSync(process.env.MOBIL_A_BERICHT, JSON.stringify(Object.fromEntries(TABS.map((t) => [t, {
-      ecartsSansRepli: abweichend(B[t], A[t]), ecartsAvecRepli: abweichend(C[t], A[t]), invisiblesA: A[t].unsichtbar.length, invisiblesC: C[t].unsichtbar.length, jumelles: C[t].zwillinge }]))), null, 1));
+    if (process.env.MOBIL_A_BERICHT) {
+      const zahlen = Object.fromEntries(TABS.map((t) => [t, { ecartsSansRepli: abweichend(B[t], A[t]), ecartsAvecRepli: abweichend(C[t], A[t]),
+        invisiblesA: A[t].unsichtbar.length, invisiblesC: C[t].unsichtbar.length, jumelles: C[t].zwillinge }]));
+      fs.writeFileSync(process.env.MOBIL_A_BERICHT, JSON.stringify(zahlen, null, 1));
+    }
   }, 900000);
   it("D · « iOS 15.0 – 15.3 » (sans :has non plus) : jumelles posées, rien ne défile en travers", async () => {
     const D = await durchgang([IOS150]);
