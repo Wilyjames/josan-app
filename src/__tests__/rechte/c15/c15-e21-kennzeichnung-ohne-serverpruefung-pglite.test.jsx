@@ -71,7 +71,7 @@ const SCHARF_IN_FIXTURE = Object.freeze([]);
 // Erste Anweisung `if not [public.]c15_tuer_zu('<tür>') then return …; end if;`
 const TUER_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+(?:public\.)?c15_tuer_zu\(\s*'([a-z0-9_]+)'\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
 // ①c Erste Anweisung = die Garde der Form T12 (nur diese genaue Form ; A.mig …w1ht ①)
-const T12_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s*=\s*'an'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*false\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
+const T12_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s*=\s*'an'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*false\s*\)\s+then\s+(?:return\b[^;]*|raise\s+exception\b[^;]*);(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;   // 30.11 (triage, décision M3) : la garde T12 sous forme « raise exception » (plus stricte que return, ex. urlaub_hausfeiertage_lesen 20261128420000 l.39-42) est reconnue
 
 beforeAll(async () => {
   const db = new PGlite({ extensions: { pgcrypto } });

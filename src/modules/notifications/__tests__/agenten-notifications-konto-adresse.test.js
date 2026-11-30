@@ -297,7 +297,7 @@ describe("Renvoi #13 · UNIT — la suppression prévient enfin le `zugewiesenVo
     expect(n.text).toContain("Kegel nachbestellen");
     expect(n.text).toContain("material");
     expect(n.text).toContain("Anna Weber");
-    expect(n.text).toContain("2026-09-10");
+    expect(n.text).toContain("10.09.2026");   // AUDIT A3 (30.11) : la Frist à l'allemande
   });
 
   it("on n'invente ni auteur ni Frist quand l'appelant n'en donne pas", () => {

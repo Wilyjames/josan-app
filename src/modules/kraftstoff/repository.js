@@ -3975,5 +3975,5 @@ async function notfallBelegNachAnnahme(args, r) {
  *  stellvertretend (belegEinreichen : torWache « kraftstoff »). Hier, belegStellvertretend.js écrivait le magasin lui-même,
  *  hors de toute porte déclarée. Le calcul : stellvertretendAnwenden.js (pur), octet pour octet celui d'hier. */
 export const kraftstoffStellvertretend = seriellesRepository(FUELREQ_KEY, {
-  async belegStellvertretendAnwenden(args) { const S = (await sGet(FUELREQ_KEY, null)) || {}; const neu = stellvertretendAnwenden(S, args); await sSet(FUELREQ_KEY, neu); return neu; },
+  async belegStellvertretendAnwenden(args) { const S = (await sGet(FUELREQ_KEY, null)) || {}; const neu = stellvertretendAnwenden(S, args); await sSet(FUELREQ_KEY, neu); const p = args.protokoll || {}, m = args.marke || {}; try { await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_stellvertretend_" + args.aktion, ref: args.transaktionId, grund: p.grund, details: { protokoll: p.id, mitarbeiter: args.mitarbeiter || null, eingang: m.eingang, datei: args.dateiId || null, sha256: args.sha256 || null, abweichung: !!m.abweichung } }); } catch { /* le protocole serveur fait foi */ } return neu; },   // n°158 (30.11) : la trace part de la porte, plus de son seul appelant
 }, { versuche: 2, wache: torWache("kraftstoff") });

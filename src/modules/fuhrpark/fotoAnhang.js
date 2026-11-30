@@ -12,7 +12,7 @@
 //  SANS ses photos (elle attend dans la file comme toute saisie) et l'écran le
 //  DIT en allemand ; un refus du serveur (taille, type, droit) lève comme avant.
 // ============================================================
-import { prepFile, anhangOderOhneNetz } from "../../lib/files.js";
+import { prepFile, anhangOderOhneNetz, dateiNachNetzausfallWarten } from "../../lib/files.js";
 import { clean } from "../../lib/format.js";
 
 export const FZ_FOTOS_MAX = 6;
@@ -35,17 +35,22 @@ export async function fotosVorbereiten(files, schon = []) {
   return out;
 }
 
-/** Enregistre les photos préparées. Rend `{ ids, ohneNetz }` : sans réseau,
- *  `ids` ne garde que celles déjà parties et `ohneNetz` vaut true. */
+/** Enregistre les photos préparées. Rend `{ ids, ohneNetz }` (+ `wartend` : combien attendent sur l'appareil).
+ *  AUDIT A2 (30.11.2026) : le réseau qui tombe EN COURS d'envoi ne fait plus perdre la photo — elle entre dans la
+ *  file hors ligne des fichiers (lib/files.js#dateiNachNetzausfallWarten, la même que `saveFile` hors ligne), garde
+ *  son id dans la pièce et part au retour du réseau ; les suivantes y vont directement. Sans cette file (démo, poste
+ *  seul, sans IndexedDB) : comme avant, `ids` ne garde que celles déjà parties et `ohneNetz` vaut true. */
 export async function fotosAblegen(fotos, praefix = "Foto") {
-  const ids = []; let ohneNetz = false;
+  const ids = []; let ohneNetz = false, netzWeg = false, wartend = 0;
   for (const [i, f] of (fotos || []).entries()) {
     if (ohneNetz) break;
-    const id = neueId();
-    const r = await anhangOderOhneNetz(id, { ...f, name: f.name || `${praefix}-${i + 1}.jpg` });
-    if (r.gespeichert) ids.push(id); else ohneNetz = true;
+    const id = neueId(); const datei = { ...f, name: f.name || `${praefix}-${i + 1}.jpg` };
+    const r = netzWeg ? { gespeichert: false, ohneNetz: true } : await anhangOderOhneNetz(id, datei);
+    if (r.gespeichert) { ids.push(id); continue; }
+    netzWeg = true;
+    if (await dateiNachNetzausfallWarten(id, datei)) { ids.push(id); wartend++; } else ohneNetz = true;
   }
-  return { ids, ohneNetz };
+  return wartend ? { ids, ohneNetz, wartend } : { ids, ohneNetz };
 }
 
 /** Ce que la ligne du bureau dit d'un procès-verbal, au-delà des colonnes : Zustand, Mängel, photos. */

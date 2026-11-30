@@ -22,7 +22,7 @@
 //  Fiche : docs/schalter/fuhrpark-fahrzeug-akte.md
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag, berlinDatum } from "../../lib/dates.js";
 import { protokollWann } from "./protokollZeit.js";
 
 export const FAHRZEUG_AKTE_SCHALTER = "fuhrpark:fahrzeug_akte";
@@ -203,7 +203,7 @@ export function akteChronik({ fahrzeugId, protokolle = [], dokumente = [], ereig
   for (const z of zuordnungen || []) {
     if (!z || z.fahrzeugId !== fahrzeugId) continue;
     out.push({ typ: "zuordnung", wann: z.von || null, id: "z:" + (z.id || z.von), ref: z,
-      titel: "Zuordnung", text: [z.mitarbeiterName || z.maName || null, `${zeitText(s(z.von).slice(0, 10))} → ${z.bis ? zeitText(s(z.bis).slice(0, 10)) : "offen"}`].filter(Boolean).join(" · ") });
+      titel: "Zuordnung", text: [z.mitarbeiterName || z.maName || null, `${berlinDatum(z.von)} → ${z.bis ? berlinDatum(z.bis) : "offen"}`].filter(Boolean).join(" · ") });
   }
   for (const f of fahrten || []) {
     if (!f) continue;
