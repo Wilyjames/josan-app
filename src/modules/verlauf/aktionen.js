@@ -68,6 +68,7 @@ export const AKTION_LABEL = {
   // 04.09.2026 (03 h 55), session — les portes de RETOUR construites a la ronde 6 (audit
   // ENTSCHEIDUNGEN-OHNE-RUECKWEG) emettent six codes neufs : leur libelle, sinon k1676 rougit.
   antrag_genehmigung_zurueckgenommen: "Genehmigung zurückgenommen",
+  antrag_folge_erledigt: "Folgeschritt zum Antrag erledigt",   // M9 (01.12) : abwesenheit/zeitMeldungFolgeTor.js (hier : repli brut, k1676 ②)
   // 31.10.2026 · FEHLER 71 (b) — `abwesenheitTor.zurueckziehen` : le Mitarbeiter
   // reprend sa propre demande ouverte (schalter, Standard AUS). Code PROPRE,
   // pour ne pas renommer les traces `antrag_storniert` de la Disposition.
@@ -802,6 +803,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geaendert: "PSA-Bestellung geändert",
   psa_bestellung_geliefert: "PSA-Bestellung geliefert",
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
+  psa_bestand_ausgabe: "PSA-Ausgabe aus dem Bestand gebucht", psa_bestand_ausgabe_storniert: "PSA-Ausgabe aus dem Bestand storniert",   // M9 (01.12) : verwaltung/psaAusgabeBestand.js l.183 (hier : repli brut, k1676 ②)
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
   rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
@@ -888,6 +890,7 @@ export const AKTION_LABEL = {
   tankbeleg_zugeordnet: "Tankbeleg zugeordnet",
   tankbeleg_zuordnung_freigegeben: "Zuordnung des Tankbelegs freigegeben",
   tankbeleg_zuordnung_verworfen: "Zuordnung des Tankbelegs verworfen",
+  tankbeleg_abgelehnt: "Tankbeleg abgelehnt", tankbeleg_teilannahme: "Tankbeleg teilweise angenommen",   // M9 (01.12) : kraftstoff/repository.js belegAblehnen / belegTeilAnnehmen (hier : repli brut, k1676 ②)
   tausch_umgesetzt: "Tausch umgesetzt",
   transfer: "Material umgelagert",
   urlaub_jahreswechsel: "Urlaub — Jahreswechsel gebucht",
@@ -1460,6 +1463,7 @@ export const AKTION_PRAEFIX = {
   praesenz_: "Präsenz",
   schicht_: "Schicht",
   tausch_kollege_: "Tausch mit Kollege", kaution_: "Kaution", protokoll_: "Unterkunftsprotokoll",   // T10 (13.11) : familles de unterkunft/kautionSchluessel.js, kaution_<art> et protokoll_<art> (k1676 ⑥)
+  tankbeleg_stellvertretend_: "Tankbeleg stellvertretend",   // M9 (01.12) : kraftstoff/belegStellvertretend.js + repository.js, suffixe hochladen/ersetzen/entfernen (hier : repli brut, k1676 ⑥)
 };
 
 /** Le repli d'avant K-1676, gardé mot pour mot : aucun code ne disparaît. */
