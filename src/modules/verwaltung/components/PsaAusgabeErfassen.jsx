@@ -12,13 +12,14 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { psaAusgabeAn, ausgabeFehler, ausgabeZeile, ausgabenLesen, ausgabeAnlegen, ausgabeFehlerText, maKennung } from "../psaAusgabe.js";
+import { psaAusgabeAn, ausgabeFehler, ausgabeZeile, ausgabenLesen, ausgabeAnlegen, ausgabeFehlerText, maKennung } from "../psaAusgabe.js"; import { psaAusgabeSchreibrecht } from "../psaAusgabe.js";   // M9 (30.11) : le bouton « Ausgabe » seulement avec psa.write (hier : pour tout lecteur de l'écran PSA)
 
 const neuerRuf = () => "psa-ausgabe-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
 const LEER = () => ({ mitarbeiterId: "", artikelId: "", artikelName: "", menge: "1", datum: heuteIso() });
 
-export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toast = null, an = null, start = null, lesen = ausgabenLesen, anlegen = ausgabeAnlegen }) {
+export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toast = null, an = null, start = null, lesen = ausgabenLesen, anlegen = ausgabeAnlegen, darfSchreiben = null }) {   // M9 (30.11) : `darfSchreiben` (null = psa.write du profil courant ; hier : sans)
   const offen = an === null ? psaAusgabeAn() : an === true;
+  const schreibt = darfSchreiben === null ? psaAusgabeSchreibrecht() : darfSchreiben === true;   // M9 (30.11) : sans psa.write, ni bouton ni formulaire — le serveur dirait 42501
   const [zeilen, setZeilen] = useState(start);
   const [form, setForm] = useState(null);
   const [fehler, setFehler] = useState("");
@@ -54,13 +55,13 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
       <div className="sec-h">
         <span className="sec-n">✍</span>
         <span className="sec-t">{tt("PSA-AUSGABE AN MITARBEITER")} ({offenZahl} {tt("ohne Unterschrift")})</span>
-        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-ausgabe-anlegen"
+        {schreibt && !form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-ausgabe-anlegen"
           onClick={() => { setFehler(""); setForm(LEER()); }}>＋ {tt("Ausgabe")}</button>}
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Wer PSA erhält, bestätigt den Erhalt mit seiner Unterschrift in der App. Fehlt sie nach 7 Tagen, wird er einmal erinnert.")}</div>
         {fehler && <div className="hint orange" role="status" data-stand="fehler">{fehler}</div>}
-        {form && (
+        {schreibt && form && (   /* M9 (30.11) : formulaire seulement avec psa.write (hier : form seul) */
           <div className="kf-item blau" style={{ margin: "10px 0" }}>
             <div className="fp-form">
               <label className="lbl">{tt("Mitarbeiter")} *
