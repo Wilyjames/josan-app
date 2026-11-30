@@ -278,3 +278,37 @@ describe("⑤ AN : le rendu", () => {
     expect(renderToStaticMarkup(createElement(PsaAusgabeUnterschreiben, { person: { maId: "m-1" }, an: true, start: [ZEILEN[3]] }))).toBe("");
   });
 });
+
+// M3 relecture (30.11) : après « erfasst, aber Bestand NICHT abgebucht », le nouvel essai rejoue la saisie de la remise
+//  DÉJÀ enregistrée — jamais le formulaire modifié entre-temps (la même client_request_id rend l'ancienne remise :
+//  sortir le stock d'un autre article ou d'une autre Menge le décalerait de la remise, et le storno ne le rendrait pas).
+describe("⑥ nouvel essai de la sortie de stock : la saisie de la remise, pas le formulaire modifié", () => {
+  beforeEach(() => { Z.an.add(SCHALTER); });
+
+  it("l'écran garde la saisie enregistrée (erfasstRef) et la remet à zéro au succès et à « Abbrechen »", () => {
+    const src = (async () => (await import("node:fs")).readFileSync(new URL("../components/PsaAusgabeErfassen.jsx", import.meta.url), "utf8"))();
+    return src.then((s) => {
+      expect(s).toContain("const eingabe = erfasstRef.current || {");
+      expect(s).toContain("if (b) { if (!b.ok) { erfasstRef.current = eingabe;");
+      expect(s).toContain("rufRef.current = null; erfasstRef.current = null;\n      setForm(null);");
+      expect(s).toContain("onClick={() => { rufRef.current = null; erfasstRef.current = null; setForm(null); }}");
+    });
+  });
+
+  it("la saisie gardée sort le stock de l'article de la remise, une fois ; l'article choisi après coup ne bouge pas", async () => {
+    const a = await verwaltungRepository.psaArtikelSpeichern({ name: "Helm (erfunden)", bestand: 5 });
+    const b = await verwaltungRepository.psaArtikelSpeichern({ name: "Weste (erfunden)", bestand: 5 });
+    const anlegen = serverAnlegen();
+    const eingabe = { mitarbeiterId: "m-1", artikelName: "Helm", artikelRef: a.id, menge: "2", clientRequestId: "ruf-x" };
+    const r1 = await ausgabeMitBestandAnlegen({ anlegen, buchen, wacheFehler: "Kein Recht (erfunden)", an: true, eingabe });
+    expect(r1.bestand).toMatchObject({ ok: false });
+    expect((await artikel(a.id)).bestand).toBe(5);
+    // l'écran rejoue `eingabe` (gardée), même si le formulaire montre désormais l'autre article et une autre Menge
+    const r2 = await ausgabeMitBestandAnlegen({ anlegen, buchen, an: true, eingabe });
+    expect(r2.r).toEqual({ id: "aus-1", neu: false });
+    expect(r2.bestand.ergebnis).toMatchObject({ stand: "gebucht", abgebucht: 2, bestand: 3 });
+    expect((await artikel(a.id)).bestand).toBe(3);
+    expect((await artikel(b.id)).bestand).toBe(5);
+    expect((await artikel(b.id)).ausgabeBuchungen || {}).toEqual({});
+  });
+});

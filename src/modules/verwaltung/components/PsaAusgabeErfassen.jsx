@@ -25,6 +25,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
   const [form, setForm] = useState(null);
   const [fehler, setFehler] = useState("");
   const rufRef = useRef(null);
+  const erfasstRef = useRef(null);   // M3 relecture (30.11) : la saisie d'une remise DÉJÀ enregistrée dont la sortie de stock a échoué — le nouvel essai la rejoue telle quelle (même article, même Menge), jamais le formulaire modifié entre-temps (hier : le formulaire courant)
   const stornoAktiv = storno === null ? psaStornoAn() : storno === true; const bestandWacheAuto = useSchreibWache("verwaltung", "psaArtikelSpeichern"); const bestandWacheFehler = bestandWache === undefined ? bestandWacheAuto : bestandWache;   // M9 (30.11) : la MÊME garde que l'édition du Bestand (PsaKleidungTab)
   const [laeuft, setLaeuft] = useState(null); const [hinweis, setHinweis] = useState(""); const buchenRuf = buchen || ((a) => verwaltungRepository.psaArtikelAusgabeBuchen(a));   // M9 (30.11) : la remise en cours de storno ; l'avertissement de stock
   useEffect(() => {
@@ -44,9 +45,10 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
     setFehler(""); setHinweis("");   // M9 (30.11) : + l'avertissement de stock (hier : setFehler seul)
     rufRef.current = rufRef.current || neuerRuf();   // la même clé jusqu'au succès : un double clic rend la même remise
     try {
-      const { bestand: b } = await ausgabeMitBestandAnlegen({ anlegen, buchen: buchenRuf, wacheFehler: bestandWacheFehler, an: stornoAktiv, eingabe: { mitarbeiterId: f.mitarbeiterId, artikelName: f.artikelName, artikelRef: art ? art.id : null, menge: f.menge, datum: f.datum, clientRequestId: rufRef.current } });   // M9 (30.11) : anlegen PUIS la sortie de stock (psaAusgabeBestand.js ; AUS : anlegen seul) (hier : await anlegen({…}))
-      if (b) { if (!b.ok) { setFehler(tt("PSA-Ausgabe erfasst, aber Bestand NICHT abgebucht") + ": " + b.text + " — " + tt("„Speichern“ versucht die Abbuchung erneut (keine zweite Ausgabe).")); return; } if (b.hinweis) setHinweis(b.hinweis); }   // M9 (30.11) : la sortie de stock, une fois (la clé reste jusqu'au succès : un nouvel essai rend la MÊME remise, son tampon empêche une seconde sortie)
-      rufRef.current = null;
+      const eingabe = erfasstRef.current || { mitarbeiterId: f.mitarbeiterId, artikelName: f.artikelName, artikelRef: art ? art.id : null, menge: f.menge, datum: f.datum, clientRequestId: rufRef.current };   // M3 relecture (30.11) : erfasstRef d'abord (la remise existe ; anlegen la rend, neu = false)
+      const { bestand: b } = await ausgabeMitBestandAnlegen({ anlegen, buchen: buchenRuf, wacheFehler: bestandWacheFehler, an: stornoAktiv, eingabe });   // M9 (30.11) : anlegen PUIS la sortie de stock (psaAusgabeBestand.js ; AUS : anlegen seul) (hier : await anlegen({…}))
+      if (b) { if (!b.ok) { erfasstRef.current = eingabe; setFehler(tt("PSA-Ausgabe erfasst, aber Bestand NICHT abgebucht") + ": " + b.text + " — " + tt("„Speichern“ versucht die Abbuchung erneut (keine zweite Ausgabe).")); return; } if (b.hinweis) setHinweis(b.hinweis); }   // M9 (30.11) : la sortie de stock, une fois (la clé reste jusqu'au succès : un nouvel essai rend la MÊME remise, son tampon empêche une seconde sortie)
+      rufRef.current = null; erfasstRef.current = null;
       setForm(null);
       if (toast) toast("✓ " + tt("PSA-Ausgabe erfasst — der Mitarbeiter unterschreibt in der App"));
       setZeilen(await lesen());
@@ -114,7 +116,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
             {stornoAktiv && form.artikelId && <BestandVorher bestand={bestandVon(artikelListe, form.artikelId)} menge={form.menge} />}{/* M9 (30.11) : le stock avant l'enregistrement */}
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               <button className="btn-prim fp-einst-btn" data-anker="verwaltung-psa-ausgabe-speichern" onClick={speichern}>{tt("Speichern")}</button>
-              <button className="btn-ghost sm" onClick={() => { rufRef.current = null; setForm(null); }}>{tt("Abbrechen")}</button>
+              <button className="btn-ghost sm" onClick={() => { rufRef.current = null; erfasstRef.current = null; setForm(null); }}>{tt("Abbrechen")}</button>
             </div>
           </div>
         )}
