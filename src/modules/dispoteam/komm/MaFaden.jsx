@@ -16,8 +16,7 @@ import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
 import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
-import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js";   // 09.11 : répondre à un message précis
-import { quittungAuto } from "../../../lib/quittungAuto.js";   // G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130)
+import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js"; import { quittungAuto } from "../../../lib/quittungAuto.js";   // 09.11 : répondre à un message précis · G4.8 : quittance refusée hors ligne sans boucle (komm:quittung_einmal_1130)
 
 export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "Disposition", nurLesen = false, onZurueck = () => {}, onAktionen = null }) {
   const erlaubt = erlaubteThemen(themen);
