@@ -163,9 +163,9 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
           <div className={"mx-comp mx-wa-comp" + (nimmtAuf ? " mx-team-spricht" : "")}>
             {!nimmtAuf && <WaEmoji onWahl={(x) => setTxt((t) => t + x)} />}
             <input ref={kameraRef} type="file" accept="image/*" capture="environment" hidden data-a="w-kamera-datei"
-              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) { setAnhang(f); anhangRef.current = null; schluesselRef.current = null; } }} />
             <input ref={dateiRef} type="file" accept="image/*,application/pdf" hidden
-              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) { setAnhang(f); anhangRef.current = null; schluesselRef.current = null; } }} />
             {!nimmtAuf && <button type="button" className="mx-ib0 mx-wa-klammer" data-a="w-anhang" aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><I d={KLAMMER} /></button>}
             {!nimmtAuf && !txt.trim() && <button type="button" className="mx-ib0 mx-wa-kamera" data-a="w-kamera" aria-label={tt("Kamera")} onClick={() => kameraRef.current && kameraRef.current.click()}><I d={KAMERA} /></button>}
             {!nimmtAuf && <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
