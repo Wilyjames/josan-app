@@ -64,8 +64,22 @@ export function protokollBefund(p) {
 // qu'AUD-D10-303 pour le PV, FahrzeugProtokollSheet). Le Fuhrpark n'apprend rien tant qu'elle n'est pas partie.
 export const NICHT_GESENDET_PANNE = "Panne nicht gesendet — sie liegt nur auf diesem Gerät und wird automatisch nachgesendet, sobald die Verbindung steht. Der Fuhrpark weiß noch nichts.";
 /** Le mot rendu au Mitarbeiter après « Panne melden » : { text, art } (art : undefined | "warn"). */
-export function panneQuittung({ wartet = false, fotoOhneNetz = false, mitFoto = false } = {}) {
-  if (wartet) return { text: "⚠ " + NICHT_GESENDET_PANNE + (fotoOhneNetz ? " " + FZ_FOTO_OHNE_NETZ_TEXT : ""), art: "warn" };
+export function panneQuittung({ wartet = false, fotoOhneNetz = false, mitFoto = false, fotoWartet = false } = {}) {   // audit L6 (30.11, relecture A2) : `fotoWartet` = la photo attend le réseau sur l'appareil (fa.wartend)
+  if (wartet) return { text: "⚠ " + NICHT_GESENDET_PANNE + (fotoOhneNetz ? " " + FZ_FOTO_OHNE_NETZ_TEXT : "") + (fotoWartet && !fotoOhneNetz ? " · " + FZ_FOTO_WARTET_TEXT : ""), art: "warn" };
   if (fotoOhneNetz) return { text: "⚠ Panne gemeldet · " + FZ_FOTO_OHNE_NETZ_TEXT, art: "warn" };
+  if (fotoWartet) return { text: "⚠ Panne gemeldet — der Fuhrpark wurde benachrichtigt · " + FZ_FOTO_WARTET_TEXT, art: "warn" };
   return { text: "✓ Panne gemeldet — der Fuhrpark wurde benachrichtigt" + (mitFoto ? " · mit Foto" : ""), art: undefined };
+}
+
+// ============================================================
+//  AUDIT L6 (30.11.2026, relecture d'A2) — LA PHOTO QUI ATTEND LE RÉSEAU SE DIT.
+//  Depuis A2, une photo dont l'envoi tombe en route attend sur l'appareil (`fotosAblegen` rend
+//  `wartend`) : l'écran ne disait que « gemeldet », comme si elle était partie. Le mot s'ajoute,
+//  en avertissement, partout où une photo de PV ou de panne est envoyée.
+//  (Le catalogue `tt` est l'identité depuis le 26.10 : l'allemand EST la clé, rien à ajouter ailleurs.)
+// ============================================================
+export const FZ_FOTO_WARTET_TEXT = "Foto wird gesendet, sobald wieder Netz da ist";
+/** « · Foto wird gesendet, sobald wieder Netz da ist » quand une photo attend sur l'appareil, sinon "". */
+export function fotoWartetZusatz(fa, uebersetzen = (x) => x) {
+  return fa && fa.wartend ? " · " + uebersetzen(FZ_FOTO_WARTET_TEXT) : "";
 }
