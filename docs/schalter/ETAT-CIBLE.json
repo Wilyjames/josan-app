@@ -2231,7 +2231,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/abwesenheit-au-fehlt-server-1130.md",
    "migration": "20261130170000_abwesenheit_au_fehlt_server.sql",
-   "bemerkung": "30.11 (M9 L5-v2, H1) : garde neuve, AUS (null = clé absente) ; seule la valeur an allume le tick serveur des relances AU fehlt. Le cron est à poser par la coordination (fiche)."
+   "bemerkung": "30.11 (M9 L5-v2, H1) : garde neuve, AUS (null = clé absente) ; seule la valeur an allume le tick serveur des relances AU fehlt. Le job pg_cron au-fehlt-server est posé par 20261130170100_abwesenheit_au_fehlt_cron.sql (inerte sous AUS : la fonction lit la clé en premier)."
   },
   {
    "quelle": "read_from",
