@@ -5,7 +5,7 @@
 //   ① souris + mausDurch (clé ui:fuenf_maengel_1201 AN) → la ligne se déplie, aucune bulle ;
 //   ② tap (écran tactile) + mausDurch → la bulle s'ouvre, la ligne ne se déplie pas ;
 //   ③ souris SANS mausDurch (AUS, hier) → le clic s'arrête à la puce : bulle, pas de dépli ;
-//   ④ pointerdown souris puis pointerup hors de la puce, puis un tap : la bulle s'ouvre (pas de « mouse » resté, réserve (3)).
+//   ④ pointerdown souris, pointerup hors de la puce, puis un click() sans pointeur : la bulle (pas de « mouse » resté, réserve (3)).
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -66,15 +66,15 @@ describe("M9 g-2 · puce Status, vrai pointeur (Chromium)", () => {
     expect(await zustand(page)).toEqual({ dekl: 0, blase: 1 });
     expect(page.fehler).toEqual([]);
   }, 60000);
-  it("④ souris pressée sur la puce, relâchée ailleurs, puis un tap : la bulle (aucun « mouse » resté)", async () => {
-    const page = await buehne(true, true);
+  it("④ souris pressée sur la puce, relâchée ailleurs, puis une activation sans pointeur (lecteur d'écran) : la bulle, pas de dépli", async () => {
+    const page = await buehne(true, false);
     const b = await page.locator("[data-puce]").boundingBox();
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
     await page.mouse.down();
     await page.mouse.move(b.x + b.width / 2, b.y + 150);
     await page.mouse.up();
     expect((await zustand(page)).dekl).toBe(0);
-    await page.tap("[data-puce]");
+    await page.evaluate(() => document.querySelector("[data-hinweis]").click());   // hier : « mouse » restait → le clic traversait
     expect(await zustand(page)).toEqual({ dekl: 0, blase: 1 });
     expect(page.fehler).toEqual([]);
   }, 60000);
