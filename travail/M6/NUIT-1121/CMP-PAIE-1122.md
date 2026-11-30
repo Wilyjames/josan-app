@@ -819,3 +819,21 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - **Staging** : déployée à 11:14:18Z ; `functions list` donne la version 6, ACTIVE, mise à jour à 11:14:17Z. Pas de témoin d'exécution : le tick n'appelle l'edge que s'il y a une nouvelle cloche ou si les chaînes changent, et il n'y a eu aucune activité sur staging.
 - **Prod** : déployée à 12:11:40Z (`--yes`). Témoin `net._http_response` au passage de 12:30:00Z : « netz-vorschlaege 2026-11-30.2 », HTTP 200, letzter_grund « gelaufen », neu 0, links 157 (159 avant : S11 et S45 hors app), aucune proposition nouvelle.
 - **Reste à faire** : la propriétaire clique elle-même dans Abläufe → Verbindungen.
+
+## train56 : gardes fichier (confidentialité), migrations seules — m3/train56 @359a3b112b
+
+**Contenu**
+- 190000 : garde fileId sur state:qualis et state:antraege (relu GO).
+- 195000 : garde fileId et `wer` sur state:ln, plus `name` sur l'exemption antraege. Relu NO-GO seul, puis GO avec le correctif de la relecture f5ea78433a (une pièce en attente déjà citée sous un autre nom n'est pas réservable).
+- Aucune modification du front.
+
+**Mesure prod avant la pose** (relecture) : 23 entrées LN avec fichier ; en rejouant les 13 entrées dont le MA est `wer`, 0 refus ; les 1988 paires avec un autre MA sont toutes refusées. Antraege : 2 entrées avec fichier, aucune touchée.
+
+**md5 de la garde** `app_state_ma_eigene_garde` : 4a76e604 → 0fc631be, identique en staging et en prod. Fonctions d'aide : zitierte_datei 5e8f83ec, ln_zitierte_datei 0988ee27.
+
+**Pose**
+- staging : 12:32:56Z et 12:33:04Z ;
+- prod : 12:33:22Z et 12:33:30Z ;
+- kv_spiegel_fehler à +0 : 0.
+
+**Réserve** (préexistante, non élargie) : par la condition 3, un MA peut citer en LN un fichier qu'il lit déjà par un autre chemin, et en obtenir la réécriture. Durcissement possible plus tard : exiger que l'ancienne valeur cite déjà ce fileId.
