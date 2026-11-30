@@ -21,7 +21,7 @@ const RUECKBAU = [
   ['      ? <div className="sec" data-anker="statistiker-mitteilungen" data-wert={drole}><div className="sec-b"><div className="hint">',
    '      ? <div className="sec"><div className="sec-b"><div className="hint">', null],
   // G4.8 (M3 vague 4, 30.11) : la quittance automatique passe par quittungAuto (komm:quittung_einmal_1130) — AUS : setMsgs appelé tel quel.
-  ['    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m))){const gelesen=m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m;   /* G4.8 : sous komm:quittung_einmal_1130, une quittance refusée (hors ligne) ne se rejoue pas en boucle ; AUS = comme avant */\n      quittungAuto(quittRef,"msgs:"+sel,msgs,msgs.map(gelesen),()=>setMsgs(p=>(p||[]).map(gelesen)));}',
+  ['    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m))){const gelesen=m=>(m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m);   /* G4.8 : sous komm:quittung_einmal_1130, une quittance refusée (hors ligne) ne se rejoue pas en boucle ; AUS = comme avant */\n      quittungAuto(quittRef,"msgs:"+sel,msgs,msgs.map(gelesen),()=>setMsgs(p=>(p||[]).map(gelesen)));}',
    '    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))\n      setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));', "quittungAuto"],
   ['  const quittRef=useRef(null);useEffect(()=>{if(!sel)return;', '  useEffect(()=>{if(!sel)return;', null],
 ];
