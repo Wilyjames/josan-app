@@ -131,7 +131,7 @@ export const REFONTE_KOPF_CSS = `
  .shell .main:has(>.mainbar+.nav-faden)>.content :is(.schirm-kopf,.ze-filter,.wis-kopf){top:var(--rf-kopf-unten)}   /* 14.11 (ST-21, train 42) : .wis-kopf (Wirtschaft) collait a 0 et passait ENTIEREMENT sous la barre — 57 px mesures a 1500, 1440 et 1300, elementFromPoint rendait .mainbar. Meme defaut que ses quatre freres, meme remede. La ligne reste DANS cette @media : sous 1300 px --rf-kopf-unten n existe pas, top:var(...) devient invalide et top retombe a sa valeur initiale (auto) — l en-tete ne colle plus du tout (mesure a 1280 et 1024). */
  .shell .main:has(>.mainbar+.nav-faden)>.content .schirm-kopf{z-index:14}
  .shell .main:has(>.mainbar+.nav-faden)>.content .lnd>:is(.lnd-kopf,.lnd-filter){position:relative;top:auto}
- .shell .main:has(>.mainbar+.nav-faden)>.content .lnd-file{top:var(--rf-kopf-unten);max-height:calc(100vh - 8rem + var(--tap) + var(--sp-3) - var(--rf-kopf-unten))}
+ .shell .main:has(>.mainbar+.nav-faden)>.content .lnd-file{top:var(--rf-kopf-unten);max-height:calc(100vh - 8rem + var(--tap) + var(--sp-3) - var(--rf-kopf-unten));max-height:calc(100dvh - 8rem + var(--tap) + var(--sp-3) - var(--rf-kopf-unten))}
  .shell .main:has(>.mainbar+.nav-faden)>.content .lnp-vorschau{top:calc(var(--rf-kopf-unten) + var(--sp-2))}
  .shell .main:has(>.mainbar+.nav-faden)>.content .modal .lnp-vorschau{top:var(--sp-2)}
  .demoact:has(>.demo-bar){--rf-demo-h:52px}
