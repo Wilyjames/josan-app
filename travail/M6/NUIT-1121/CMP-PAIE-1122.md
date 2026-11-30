@@ -914,3 +914,24 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - Migration 433310 et garde déjà en prod ; state:urlaubkuerzung absente.
   - Staging 16:00Z : cmp IDENTIQUE avant et après.
   - Prod 16:09Z : carte 1294→1295 (a3fd64f1f96d), égale à la cible ; cmp IDENTIQUE (4b191f4a) ; +5 : 0 erreur.
+
+## 17:19–18:10Z — train58 : hf-1130-fix (iPhone/Android + journal Belege) + 3 lots M9 (posé, déployé, allumé)
+- `m3/train58` @d1b7a5e9be. Contenu, sur train57 :
+  - m3/m9-fix-psa-ausgabe-2 (lot M9 + correctif erfasstRef) ;
+  - m9/stand-sieben-tage ;
+  - m3/m9-fix-gespraech-termin-2 (lot + VIDE_PAR_DESSEIN) ;
+  - couche App.jsx GESPRAECH2 (patch M9 md5 c546726e, l.403 et 13540, 22520 lignes) ;
+  - m9/gate-sweep-psa (ff) ;
+  - m3/hf-1130-fix (hf-ios + hf-beleg + tastaturRand + cible chrome87/samsung14).
+  
+  Les relectures indépendantes ont toutes donné GO (avec réserves corrigées).
+- Bancs ciblés (41 fichiers) : 984/985 en UTC et en Berlin. Le seul rouge, c8-kaskade-im-gate-sweep, passe seul (3/3) : c'est la charge.
+- Build : 140 assets, index-DZWM0BoS.js.
+- Migrations 235100 et 235200 : staging 17:19Z, prod 17:39Z.
+- Front :
+  - staging 17:42Z, cmp IDENTIQUE. Chargement réel Chromium iPhone 12 / Pixel 5 : 0 pageerror, 0 débordement ;
+  - prod 17:50Z : carte inchangée 1295 ; cmp 9686091ea6→ et 16041bcb1c→d1b7a5e9be IDENTIQUE (40 lignes, 4b191f4a) ; +5 : 0 erreur.
+- Clés psa:ausgabe_storno_bestand_1201, antraege:gespraech_termin_2_1201 et tagesbericht:stand_letzte_7_tage_1201 → an :
+  - staging 17:58Z (1306), cmp IDENTIQUE ;
+  - prod 18:04Z (1295→1298, égal à la cible), cmp IDENTIQUE, +5 : 0 erreur.
+- Effet attendu de « Letzte 7 Tage » : 9 personnes, affichées à jour un lundi, apparaissent avec un manque. La vue est réservée à la direction.

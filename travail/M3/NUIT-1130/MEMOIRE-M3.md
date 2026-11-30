@@ -122,3 +122,10 @@ Pour chacune : relecture indépendante, puis train57, puis allumage des clés ne
 - Prod = front `m3/train57` @16041bcb1c (index-BHC-ykyj.js). Migrations jusqu'à 197000. Carte 1294 (C14, C43 et TÜV AN ; waechter_uhr reprend material-rueckgabe).
 - En cours : hf-ios et hf-beleg (agents), sur train57. Ensuite : relecture, fusion des deux, puis déploiement front staging → prod (dg-m8, base 16041bcb1c).
 - B6bis à 15:07Z.
+
+## 18:10Z
+- Prod = front `m3/train58` @d1b7a5e9be (index-DZWM0BoS.js). Migrations : schéma jusqu'à 235200. Carte 1298.
+- En cours :
+  - relecture G4 (m3/v4-g4 @7d9b5b0033, 198000 à 198500, clés AUS ; ordre 198100 avant 198400) ;
+  - MOBIL-A (m3/mobil-a) et MOBIL-B (m3/mobil-b), base ec1f65c688 : à fusionner sur train58.
+- Décision produit ouverte : C48 (geste « Anforderung zu dieser Nachricht »).
