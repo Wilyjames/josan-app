@@ -22,6 +22,7 @@
 //
 //  À blanc : MEM, horloge pilotée, aucun réseau, aucune base.
 // ============================================================
+import { berlinZurueck } from "./_berlin.js";   // M9 (01.12) : en premier — le joueur exige Europe/Berlin (spieler.mjs:92) ; sous TZ=UTC les seize rejeux tombaient sur ce refus (hier : aucun fuseau posé)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -282,6 +283,7 @@ beforeAll(() => { vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["D
 afterAll(() => {
   vi.useRealTimers();
   if (SORTIE) writeFileSync(SORTIE, RESULTATS.map((x) => JSON.stringify(x)).join("\n") + "\n");
+  berlinZurueck();   // M9 (01.12) : le fuseau d'avant le banc
 });
 
 describe("M4 · le rendu du rejeu", () => {
