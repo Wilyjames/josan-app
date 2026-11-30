@@ -50,7 +50,7 @@ const szenario = async (praefix) => {
 
 const rot = {}, gruen = {};
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261130196100_eskalation_ab_uebergabe.sql"] });   // vague 4 G1 : 196100 (délai depuis la réattribution, banc v4-g1) repart du corps de 193000 — hors de ce monde
   await db.exec(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing;
     update public.app_config set value = value || '{"koordination:eskalation_server_1130":"an"}'::jsonb where key = 'read_from'`);
   Object.assign(rot, await szenario("r1"));
