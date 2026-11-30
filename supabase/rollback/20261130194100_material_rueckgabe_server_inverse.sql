@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261130192100_material_rueckgabe_server.sql — vague 3 F2, 30.11.2026
+-- INVERSE de 20261130194100_material_rueckgabe_server.sql — vague 3 F2, 30.11.2026
 -- JAMAIS JOUÉ D'OFFICE. ① rend la famille au navigateur ; ② rend le tick de 20261130131000 (md5 prosrc
 -- bf334636a1653cadfde84417d2a5dec6) ; ③ les CHECK d'avant ; ④ retire les fonctions de la famille.
 -- Aucune ligne de notifications n'est touchée (les cloches posées restent ; le navigateur reprend la famille).

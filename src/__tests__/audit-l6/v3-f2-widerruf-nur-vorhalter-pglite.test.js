@@ -1,7 +1,7 @@
 // ============================================================
 //  VAGUE 3 · F2 point 1 (30.11.2026) — C37 : l'exemption Widerruf de 161400 ne vaut plus que pour
-//  l'ANCIEN détenteur (20261130192000). PGlite, toutes les migrations, droits de production.
-//  Un seul monde : SANS 192000 (le rouge : la porte de 161400, corps de production 12f47bd3), puis AVEC.
+//  l'ANCIEN détenteur (20261130194000). PGlite, toutes les migrations, droits de production.
+//  Un seul monde : SANS 194000 (le rouge : la porte de 161400, corps de production 12f47bd3), puis AVEC.
 //  Le point de départ est la matrice du banc l6-v2-pflicht-upsert-widerruf (le Widerruf légitime passe
 //  toujours) ; s'y ajoutent les cas forgés, refusés sous AN. DONNÉES INVENTÉES.
 // ============================================================
@@ -9,7 +9,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als } from "../droits-fuites/_basis.js";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-const M = "20261130192000_fuhrpark_widerruf_nur_vorhalter.sql";
+const M = "20261130194000_fuhrpark_widerruf_nur_vorhalter.sql";
 const K = "state:fuhrpark", KV = "state:verwaltung";
 const SCH = "fuhrpark:fs_sperre_server_1130";
 const P = (o) => ({ fahrzeugId: "F1", kennzeichen: "X-L 6", zustand: "gut", km: 1000, ts: "2026-11-01T08:00:00.000Z", unterschriftId: "sig-1", ...o });
@@ -94,7 +94,7 @@ describe("V3 F2 · C37 — l'exemption Widerruf ne vaut que pour l'ancien déten
   it("le monde SANS porte le corps de production (md5 prosrc 12f47bd3…)", () => {
     expect(md5Rot).toBe("12f47bd39ce56664eb9e6960456f57f3");
   });
-  it("SANS 192000 (rouge) : le Widerruf légitime passe, mais les Widerruf forgés passent aussi", () => {
+  it("SANS 194000 (rouge) : le Widerruf légitime passe, mais les Widerruf forgés passent aussi", () => {
     for (const k of Object.keys(FAELLE).filter((x) => !x.startsWith("FORGÉ"))) expect([k, rot[k]]).toEqual([k, ERWARTET[k]]);
     expect(rot["FORGÉ update · Widerruf d'une Rückgabe, véhicule posé chez un tiers expiré"]).toBe("ok");
     expect(rot["FORGÉ upsert · Widerruf d'une Rückgabe, véhicule posé chez un tiers expiré"]).toBe("ok");
@@ -111,7 +111,7 @@ describe("V3 F2 · C37 — l'exemption Widerruf ne vaut que pour l'ancien déten
   });
   it("le rollback rend le corps de production", async () => {
     const fs = await import("node:fs");
-    await db.exec(fs.readFileSync("supabase/rollback/20261130192000_fuhrpark_widerruf_nur_vorhalter_inverse.sql", "utf8"));
+    await db.exec(fs.readFileSync("supabase/rollback/20261130194000_fuhrpark_widerruf_nur_vorhalter_inverse.sql", "utf8"));
     expect(await prosrcMd5()).toBe("12f47bd39ce56664eb9e6960456f57f3");
     await spielen(db, M);
     expect(await prosrcMd5()).not.toBe("12f47bd39ce56664eb9e6960456f57f3");

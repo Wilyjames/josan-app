@@ -1,7 +1,7 @@
 // ============================================================
 //  VAGUE 3 · F2 point 4 (30.11.2026) — C14 : « Material-Rückgabe fällig » mené par le serveur
-//  (20261130192100, famille material-rueckgabe, interrupteur material:rueckgabe_server_1130 AUS).
-//  PGlite, toutes les migrations, droits de production. Un seul monde : SANS 192100 (le rouge : aucune
+//  (20261130194100, famille material-rueckgabe, interrupteur material:rueckgabe_server_1130 AUS).
+//  PGlite, toutes les migrations, droits de production. Un seul monde : SANS 194100 (le rouge : aucune
 //  règle serveur, le tick ne connaît pas la famille, le CHECK la refuse), puis AVEC. DONNÉES INVENTÉES.
 //   ① PARITÉ : _mat_rg_soll rend, à trois instants, exactement ce que rend la sentinelle d'aujourd'hui
 //      (offeneRueckgaben + traegerVon de MaterialWaechter + rueckgabeFaelligNotifikationen) : ids,
@@ -24,7 +24,7 @@ import { clean } from "../../lib/format.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { materialRueckgabeServerFuehrt, MATERIAL_RUECKGABE_SERVER_SCHALTER } from "../../modules/material/rueckgabeServer.js";
 
-const M = "20261130192100_material_rueckgabe_server.sql";
+const M = "20261130194100_material_rueckgabe_server.sql";
 const SCH = MATERIAL_RUECKGABE_SERVER_SCHALTER;
 const MA = [
   { id: "anna-a", name: "Anna Arndt" },            // le compte « ma » de la base
@@ -135,7 +135,7 @@ afterAll(async () => { await db?.close(); });
 afterEach(() => { _readFromFuerBank({}); });
 
 describe("V3 F2 · C14 ① la règle serveur = la sentinelle", () => {
-  it("SANS 192100 (rouge) : aucune règle serveur, le CHECK refuse la famille", () => {
+  it("SANS 194100 (rouge) : aucune règle serveur, le CHECK refuse la famille", () => {
     expect(rot.fn).toBe(false);
     expect(rot.check).toBe("23514");
   });

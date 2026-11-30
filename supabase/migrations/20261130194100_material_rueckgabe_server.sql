@@ -40,7 +40,7 @@
 -- DROITS : ①②③ SECURITY DEFINER, search_path '', exécutables par PERSONNE (seul le tick les appelle) ;
 --  waechter_uhr_ticken : droits réémis à l'identique. Aucun DELETE. Rejouable (create or replace ; CHECK
 --  recréés à l'identique).
--- ROLLBACK : supabase/rollback/20261130192100_material_rueckgabe_server_inverse.sql
+-- ROLLBACK : supabase/rollback/20261130194100_material_rueckgabe_server_inverse.sql
 -- Fiche : docs/schalter/material-rueckgabe-server-1130.md
 -- Banc : src/__tests__/audit-l6/v3-f2-material-rueckgabe-server-pglite.test.js (parité avec le JS, passation)
 -- =============================================================================

@@ -1,6 +1,6 @@
 # `material:rueckgabe_server_1130` — « Material-Rückgabe fällig » mené par le serveur (C14)
 
-**Lot** vague 3 F2 (30.11.2026) · branche `m3/v3-f2` · migration `20261130192100_material_rueckgabe_server.sql`
+**Lot** vague 3 F2 (30.11.2026) · branche `m3/v3-f2` · migration `20261130194100_material_rueckgabe_server.sql`
 (`_mat_rg_soll`, `_mat_rg_dispo_ruht`, `material_rueckgabe_fuehren`, étape ⑦ de `waechter_uhr_ticken`) ;
 navigateur : `src/modules/material/rueckgabeServer.js`, `MaterialWaechter.jsx`.
 **État livré** ÉTEINT (clé absente) et famille hors de `waechter_uhr.uebernommen` : rien ne change à la pose.
@@ -14,7 +14,7 @@ Même règle (parité vérifiée au banc sur 3 instants, C4 compris) : mêmes id
 `:dispo`, mêmes destinataires, titres, textes, ziel, priorité ; un MA sans compte est dévié vers dispo:verwaltung
 « ohne App-Konto » comme par glocke_senden ; garde 1064 ; retrait par zurueckgezogen_am, jamais de DELETE.
 
-**Avant d'allumer — mesurer la parité en prod (lecture seule, agrégats)**, après la pose de 192100 : comparer les
+**Avant d'allumer — mesurer la parité en prod (lecture seule, agrégats)**, après la pose de 194100 : comparer les
 ids que le serveur poserait aux cloches actives posées par le navigateur. Les deux requêtes, une par fichier :
 
 ```sql

@@ -1,22 +1,8 @@
 -- =============================================================================
--- VAGUE 3 · F2 point 1 (30.11.2026) — C37 : L'EXEMPTION WIDERRUF DE 161400 NE VAUT PLUS QUE POUR
--- L'ANCIEN DÉTENTEUR.
+-- INVERSE de 20261130194000_fuhrpark_widerruf_nur_vorhalter.sql — vague 3 F2, 30.11.2026
+-- JAMAIS JOUÉ D'OFFICE. Rend le corps de 20261130161400 (md5 prosrc 12f47bd39ce56664eb9e6960456f57f3,
+-- celui de la production avant la pose). Aucune donnée touchée.
 -- =============================================================================
--- Corps de départ : celui de PRODUCTION (md5 prosrc 12f47bd39ce56664eb9e6960456f57f3, identique à
--- 20261130161400). Défaut : sous fuhrpark:fs_sperre_server_1130 = an, tout véhicule dont un protocole
--- connu passait « widerrufen » dans l'écriture n'était plus jugé, QUEL QUE SOIT le nouveau détenteur :
--- un Widerruf forgé (ou glissé dans la même écriture qu'une Zuordnung) laissait partir le véhicule chez
--- un tiers au permis expiré. Correctif : l'exemption porte sur le couple (véhicule, main d'avant),
--- la main d'avant étant lue dans l'ANCIEN protocole exactement comme repository.js#protokollWiderrufen
--- la calcule (mitarbeiterIdVorher s'il est écrit, sinon le maId d'une Rückgabe, sinon personne).
--- Le Widerruf légitime passe toujours ; une main réécrite dans la même écriture ne compte pas.
--- Correctif pur d'un défaut : aucun interrupteur nouveau (derrière fs_sperre, déjà AN).
--- Aucun DELETE, aucun droit changé (revoke réémis à l'identique), search_path identique.
--- Rejouable : create or replace.
--- ROLLBACK : supabase/rollback/20261130192000_fuhrpark_widerruf_nur_vorhalter_inverse.sql
--- Banc : src/__tests__/audit-l6/v3-f2-widerruf-nur-vorhalter-pglite.test.js
--- =============================================================================
-
 create or replace function public.fuhrpark_protokoll_pflicht()
 returns trigger
 language plpgsql
@@ -77,22 +63,16 @@ begin
   end if;
 
   -- 161400 ② : un Widerruf rend le véhicule à la main d'avant — une révocation passe toujours.
-  -- 192000 : l'exemption ne vaut QUE pour le couple (véhicule, main d'avant) du protocole révoqué,
-  -- lu dans l'ANCIENNE valeur (comme repository.js#protokollWiderrufen : `mitarbeiterIdVorher` s'il
-  -- est écrit, sinon pour une Rückgabe celui qui l'a rendue, sinon personne). Un Widerruf qui pose
-  -- le véhicule chez un tiers est jugé comme toute Zuordnung.
-  select coalesce(array_agg(distinct (y ->> 'fahrzeugId') || chr(31) || coalesce(
-           case when y ? 'mitarbeiterIdVorher'
-                then case when jsonb_typeof(y -> 'mitarbeiterIdVorher') in ('string', 'number') then nullif(y ->> 'mitarbeiterIdVorher', '') end
-                when y ->> 'art' = 'rueckgabe' then nullif(y ->> 'maId', '')
-           end, '')), '{}') into v_zurueck
+  -- Les véhicules dont un protocole connu passe « widerrufen » dans CETTE écriture ne sont pas rejugés.
+  select coalesce(array_agg(distinct x ->> 'fahrzeugId'), '{}') into v_zurueck
     from jsonb_array_elements(case when jsonb_typeof(v_neu -> 'protokolle') = 'array' then v_neu -> 'protokolle' else '[]'::jsonb end) x
-    join jsonb_array_elements(case when jsonb_typeof(v_alt -> 'protokolle') = 'array' then v_alt -> 'protokolle' else '[]'::jsonb end) y
-      on jsonb_typeof(y) = 'object' and y ->> 'id' = x ->> 'id'
-     and coalesce(y -> 'widerrufen', 'null'::jsonb) in ('null'::jsonb, 'false'::jsonb)
    where jsonb_typeof(x) = 'object'
      and coalesce(x -> 'widerrufen', 'null'::jsonb) not in ('null'::jsonb, 'false'::jsonb)
-     and nullif(y ->> 'fahrzeugId', '') is not null;
+     and nullif(x ->> 'fahrzeugId', '') is not null
+     and exists (select 1
+                   from jsonb_array_elements(case when jsonb_typeof(v_alt -> 'protokolle') = 'array' then v_alt -> 'protokolle' else '[]'::jsonb end) y
+                  where jsonb_typeof(y) = 'object' and y ->> 'id' = x ->> 'id'
+                    and coalesce(y -> 'widerrufen', 'null'::jsonb) in ('null'::jsonb, 'false'::jsonb));
 
   -- un véhicule qui change de main (vers un autre homme, pas vers personne)
   for r in
@@ -100,7 +80,7 @@ begin
       from jsonb_array_elements(case when jsonb_typeof(v_neu -> 'fahrzeuge') = 'array' then v_neu -> 'fahrzeuge' else '[]'::jsonb end) x
      where jsonb_typeof(x) = 'object'
        and nullif(btrim(coalesce(x ->> 'mitarbeiterId', '')), '') is not null
-       and not (((x ->> 'id') || chr(31) || (x ->> 'mitarbeiterId')) = any (v_zurueck))
+       and not ((x ->> 'id') = any (v_zurueck))
        and (x ->> 'mitarbeiterId') is distinct from (
              select y ->> 'mitarbeiterId'
                from jsonb_array_elements(case when jsonb_typeof(v_alt -> 'fahrzeuge') = 'array' then v_alt -> 'fahrzeuge' else '[]'::jsonb end) y
@@ -132,5 +112,5 @@ begin
 end;
 $$;
 comment on function public.fuhrpark_protokoll_pflicht() is
-  'Audit L6 (30.11.2026, corrigé 161400 et 192000) : un PV neuf sans Unterschrift est refusé ; sous read_from["fuhrpark:fs_sperre_server_1130"] = "an", une Übernahme ou une Zuordnung vers un homme au permis expiré aussi. Le chemin upsert relit la ligne en place ; un Widerruf passe toujours quand il rend le véhicule à la main d''avant du protocole révoqué, et seulement alors.';
+  'Audit L6 (30.11.2026, corrigé 161400) : un PV neuf sans Unterschrift est refusé ; sous read_from["fuhrpark:fs_sperre_server_1130"] = "an", une Übernahme ou une Zuordnung vers un homme au permis expiré aussi. Le chemin upsert relit la ligne en place ; un Widerruf passe toujours.';
 revoke all on function public.fuhrpark_protokoll_pflicht() from public, anon, authenticated;
