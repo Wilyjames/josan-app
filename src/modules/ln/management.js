@@ -27,7 +27,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnStatusListe, lnPlanxZuPruefenAn } from "./planxZuPruefen.js";   // L3 v2 (C10) : ln:planx_zu_pruefen_1130 (AUS)
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
@@ -184,7 +184,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // dérivé du plan (507) et rangé dans la Dokumentenablage fait foi :
       // la Schicht N'EST PLUS « ohne LN », elle est « zur Unterschrift » ou
       // « unterschrieben ». Un rec (déposé, refusé, accepté) garde la main.
-      const roh = boxNeuer ? "akzeptiert" : mapStatus(rec, planX);
+      const roh = boxNeuer ? "akzeptiert" : lnStatusListe(rec, planX);
       const dokument = roh === "angefordert" ? abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)) : null;
       const lnStatus = dokument ? dokument.lnStatus : roh;
       const reFlag = isX(D.re);
@@ -423,13 +423,14 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     if (!Number.isFinite(boxTs) || !Number.isFinite(rt)) return true;
     return rt >= boxTs;
   });
-  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || alleGecoched))
+  const nurKreuz = alleGecoched && lnPlanxZuPruefenAn() && !recs.some((r) => r && LN_AKZEPTIERT_ST.includes(r.st));   // L3 v2 : AN → des croix sans pièce acceptée ne valent pas acceptation
+  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || (alleGecoched && !nurKreuz)))
     return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
   const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
   const abg = neuesteZuerst(recs).find((r) => r.st === "abgelehnt");
-  if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
+  if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" }; if (nurKreuz) return { lnStatus: "eingereicht", boxRec, quelle: "" };   // L3 v2 : zu prüfen
   // 516 : la box dont CHAQUE jour qui compte a sa pièce dérivée l'a aussi.
   const tage = zaehlendTage.length ? zaehlendTage : aktiveTage;
   const stuecke = tage.map((d) => abgeleiteterLn(abgeleitete, sidFuer(((b.days && b.days[d]) || {}).sid, week.tag, bi, d)));
@@ -511,7 +512,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
         uhrzeit: D.uhrzeit || "", kunde: D.kunde || "", anr: D.anr || "",
         statusLabel: statusWirkung(D.status).label || D.status || "",
         zaehlt: !!dz, planX: isX(D.ln), reFlag: isX(D.re),
-        lnStatus: mapStatus(rec, isX(D.ln)),
+        lnStatus: lnStatusListe(rec, isX(D.ln)),
         title: (b.titles && b.titles[d]) || fallback,
       };
     });
