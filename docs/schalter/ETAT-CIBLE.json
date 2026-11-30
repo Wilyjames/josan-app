@@ -2072,6 +2072,56 @@
    "fiche": "docs/schalter/arbeitsunfall-bearbeitung-1130.md",
    "migration": "20261130160200_arbeitsunfall_bearbeitung.sql",
    "bemerkung": "30.11 (audit L6, C26) : AUS ; AN = verbandbuch_bearbeiten (bearbeitet, BG-Unfallanzeige) et la colonne « Stand » du Verbandbuch."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:versicherung_frist_glocke_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-versicherung-frist-glocke-1130.md",
+   "migration": "20261130161200_fuhrpark_versicherung_und_leitung_erinnerung.sql",
+   "bemerkung": "30.11 (audit L6 v2, C34) : AUS ; AN = fuhrpark_fristen_ticken sonne J-30 / J-7 / J0 chez dispo:fuhrpark quand la dernière police d'un véhicule actif finit sans police ouverte."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:an_leitung_erinnerung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-an-leitung-erinnerung-1130.md",
+   "migration": "20261130161200_fuhrpark_versicherung_und_leitung_erinnerung.sql",
+   "bemerkung": "30.11 (audit L6 v2, C37) : AUS ; AN = relance chez dispo:chefin d'une facture « an_leitung » sans décision depuis 3 jours ; retrait quand elle est décidée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "unterkunft:kaution_lohn_entscheid_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/unterkunft-kaution-lohn-entscheid-1130.md",
+   "migration": "20261130161300_unterkunft_kaution_lohn_entscheid.sql",
+   "bemerkung": "30.11 (audit L6 v2, C17) : AUS ; AN = le Lohn accepte / refuse la proposition de retenue de Kaution dans sa cloche, la réponse sonne chez dispo:unterkunft. Aucun Abzug."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "arbeitsunfall:nk_auto_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/arbeitsunfall-nk-auto-1130.md",
+   "migration": null,
+   "bemerkung": "30.11 (audit L6 v2, C26) : AUS ; AN = après traitement au Verbandbuch, AU ou BG erstattet ouvre une Nichtkonformität « ereignis » (navigateur seul)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:fahrer_fuehrerschein_warnung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/planung-fahrer-fuehrerschein-warnung-1130.md",
+   "migration": null,
+   "bemerkung": "30.11 (audit L6 v2, C37) : AUS ; AN = avertissement couche B du Befund pour un Fahrer au permis expiré le jour de la Schicht (navigateur seul, aucun blocage)."
   }
  ]
 }
