@@ -88,13 +88,17 @@ describe("③ lecteurs serveur (PGlite, toutes les migrations)", () => {
     expect(fn).toMatch(/v_wa \? \(v_tag \|\| '_' \|\| v_nk\)/);
     expect(fn).toMatch(/nullif\(v_wa ->> \(v_tag \|\| '_' \|\| v_nk\), ''\)::timestamp/);
   });
-  it("kv_tabellen_lesen sous read_from[\"kvs:wa\"] = \"tables\" (valeur de PROD, src/__tests__/hf13-karte-1117/prod-karte-hf1124d.json) : la lecture Dispo recompose state:wa SANS les clés « # » — CASSE (révélé par 960200), signalé à la coordination ; la part du MA passe par app_state_eigen_lesen (quelle « eigen »), hors de ce chemin", async () => {
+  it("kv_tabellen_lesen sous read_from[\"kvs:wa\"] = \"tables\" (valeur de PROD, src/__tests__/hf13-karte-1117/prod-karte-hf1124d.json) : le miroir kvs_wa (dernière déf. 20261027010700) ne place pas la clé « # » sans « _ » et la note dans kv_spiegel_fehler — la lecture Dispo RETOMBE sur le KV (abweichung « spiegel_fehler ») et GARDE les clés « # » ; la recomposition par tables seule les perdrait (filtre du miroir : ① en attente) ; la part du MA passe par app_state_eigen_lesen (quelle « eigen »), hors de ce chemin", async () => {
     await db.query(`insert into public.app_config (key, value) values ('kv_spiegel', '{"wa": "an"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`);
     await db.query(`insert into public.app_config (key, value) values ('read_from', '{"kvs:wa": "tables"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`);
     try {
       await db.exec("delete from public.kv_spiegel_fehler where domaene = 'wa'");
       await setze("state:wa", {});
       await db.query("update public.app_state set value = $1, version = coalesce(version, 0) + 1 where key = 'state:wa'", [JSON.stringify(WA)]);
+      // l'erreur de miroir : la clé « <tag>#pk-1 » (sans « _ ») ne se place pas, elle est notée (empreinte md5, 12 signes)
+      const fehler = (await db.query("select eintrag from public.kv_spiegel_fehler where domaene = 'wa'")).rows.map((x) => x.eintrag);
+      const pk1 = (await db.query("select left(md5($1), 12) e", [`${TAG}#pk-1`])).rows[0].e;
+      expect(fehler, "le miroir note la clé « # » qu'il ne place pas").toContain(pk1);
       const lies = async (konto) => {
         await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: konto.sub, role: "authenticated" })]);
         await db.exec("set role authenticated");
@@ -102,9 +106,12 @@ describe("③ lecteurs serveur (PGlite, toutes les migrations)", () => {
         finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
       };
       const dispo = await lies(KONTEN.einsatzleiter);
-      expect(dispo.quelle).toBe("tabellen");
-      expect(Object.keys(JSON.parse(dispo.value)).sort(), "les clés par nom seules : les clés « # » sont PERDUES à la lecture Dispo").toEqual(Object.keys(NAMEN).sort());
-      // avant 960200, l'erreur de miroir de chaque clé « # » faisait retomber la lecture sur le KV (« spiegel_fehler ») : les clés restaient lues
+      expect(dispo.quelle, "erreur de miroir : la lecture Dispo retombe sur le KV").toBe("kv");
+      expect(dispo.abweichung).toBe("spiegel_fehler");
+      const v = JSON.parse(dispo.value);
+      expect(Object.keys(v).sort(), "les clés « # » sont GARDÉES à la lecture Dispo (la KV entière)").toEqual(Object.keys(WA).sort());
+      for (const k of Object.keys(RAUTEN)) expect(v[k], k).toEqual(RAUTEN[k]);
+      for (const k of Object.keys(NAMEN)) expect(v[k], k).toBe(NAMEN[k]);
     } finally {
       await db.query("update public.app_config set value = value - 'kvs:wa' where key = 'read_from'");
       await db.query("update public.app_config set value = value - 'wa' where key = 'kv_spiegel'");

@@ -39,7 +39,7 @@ function scan() {
 export const LESER = {
   // ---- client : src -------------------------------------------------------------------------------------
   "src/legacy/App.jsx": [31, "nom", "l.1137 waGeladen → schluesselKarteNormalisieren (filtre, format.js:138) ; l.1964 setWaState : diff par clé (!==), les objets « # » gardés par référence ; l.3050 karteUmhaengen (nom) ; l.4351/6389/7237/9085/12874/12973/13083 par la clé par nom ou waPersonGesendet ; l.8882/8908 schichtFreigegeben SANS maId (session Dispo : par le nom, comme hier) ; l.19537 weltFuerMa (objet, zellUrteil δ) ; l.19790/19915/19962/20006 schichtFreigegeben (session MA : objet par sitzungsMaId, ②) ; l.12868 planAnAlleSenden écrit « # » ; l.13024 envoi individuel AUS : clé par nom seule (patch ④, docs/einsatzsteuerung/B6BIS-APP-PATCH.md) ; le reste : props"],
-  "src/data/kvLeseQuellen.js": [1, "casse", "registre de lecture « wa » (eigen, wochenplan_versand) : sous read_from[\"kvs:wa\"] = \"tables\" (prod 24.11) la lecture Dispo recompose state:wa depuis wochenplan_versand, SANS les clés « # » (le miroir ne les pose pas ; avant 960200 son erreur faisait retomber la lecture sur le KV). Serveur : kv_tabellen_lesen / kvl_tabellen_text — migration à décider par la coordination"],
+  "src/data/kvLeseQuellen.js": [1, "casse", "registre de lecture « wa » (eigen, wochenplan_versand) : sous read_from[\"kvs:wa\"] = \"tables\" (prod 24.11) la recomposition par wochenplan_versand n'a pas les clés « # » (le miroir ne les pose pas). Aujourd'hui chaque clé « # » sans « _ » laisse une erreur de miroir et la lecture Dispo retombe sur le KV (spiegel_fehler) : les clés « # » restent lues (b6bis-wa-leser-pglite) ; dès que le miroir les écartera sans erreur (① en attente), elles seront perdues. Serveur : kv_tabellen_lesen / kvl_tabellen_text — migration à décider par la coordination"],
   "src/data/kvSpiegelKv4.js": [1, "nennt", "registre du miroir"],
   "src/lib/backup.js": [3, "ganz", "liste des clés sauvegardées, valeur entière ; défaut {}"],
   "src/lib/baustelleCascade.js": [2, "ganz", "lue (LESE_KEYS), plus écrite (07.11) : rien à recaler"],
@@ -49,6 +49,7 @@ export const LESER = {
   "src/lib/dispo/kw41Loeschplan.js": [3, "nom", "efface par préfixe « <tag>_ » : la clé « <tag>#<maId> » d'une semaine effacée RESTE (orpheline) — limite signalée"],
   "src/lib/dispo/wocheUmschluesseln.js": [2, "nom", "PERSONEN_FAMILIEN : recale « <tag>_… » ; la clé « # » porte des sid (stables) : rien à recaler"],
   "src/lib/echtzeitKarte.js": [1, "nennt", "carte temps réel (fichier fabriqué)"],
+  "src/lib/fehlerZaehler.js": [1, "nennt", "KV_PRAEFIXE : liste des noms de clé du compteur d'erreurs client (train50) ; ne lit pas la valeur"],
   "src/lib/format.js": [1, "filtre", "schluesselKarteNormalisieren l.138 : écarte ^[^_#]+# (M9 B6bis-2) ; hier une maId à « _ » était coupée et minusculée"],
   "src/lib/kollisionsText.js": [1, "nennt", "libellé"],
   "src/lib/kvEigen.js": [1, "nennt", "liste des clés à part MA"],
@@ -90,7 +91,7 @@ export const LESER = {
   // ---- serveur : supabase/migrations (la DERNIÈRE définition fait foi) -------------------------------------------
   "supabase/migrations/20260912210000_verwaltung_personal_notation_prozesstabellen.sql": [5, "nom", "uebernahme_verf_wa_psaq_showroom (reprise unique du 12.09) : « continue when position('_') = 0 » ; une maId à « _ » ferait lever le cast ::timestamptz — non rejouée"],
   "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql": [1, "nennt", "droits"],
-  "supabase/migrations/20261027010700_kvs_wa.sql": [5, "filtre", "kvs_wa / kvs_wa_paritaet : remplacés par 960200 / 960300 (filtre ^[^_#]+#)"],
+  "supabase/migrations/20261027010700_kvs_wa.sql": [5, "nom", "kvs_wa / kvs_wa_paritaet (dernière déf.) : clé coupée au premier « _ » ; une clé « # » sans « _ » lève, se note dans kv_spiegel_fehler (une par clé « # » et par envoi) et compte en fehlt / fehler_24h de la parité ; une maId à « _ » ferait une ligne fausse — le filtre ^[^_#]+# : ① en attente"],
   "supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql": [1, "nennt", "droits"],
   "supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql": [1, "casse", "kv_lese_quellen « wa » : recomposition par wochenplan_versand sous kvs:wa = tables → sans « # » (voir kvLeseQuellen.js)"],
   "supabase/migrations/20261029110100_r33_mitarbeiter_umbenennen.sql": [2, "nom", "r33_umbenennen_karte forme « tag » : dernier « _ »"],
@@ -126,12 +127,10 @@ export const LESER = {
   "supabase/migrations/20261129950000_hf_bestaetigung_vorbei_neue_fassung.sql": [1, "nennt", "commentaire"],
   "supabase/migrations/20261129960000_hf_b6bis_woche_gesendet_per_maid.sql": [3, "objet", "app_state_b6_woche_sichtbar : v_wa -> '<tag>#<maid>'"],
   "supabase/migrations/20261129960100_hf_b6bis_wkarte_maid_schluessel.sql": [2, "objet", "app_state_ma_wkarte_sicht : rend SES clés « # »"],
-  "supabase/migrations/20261129960200_hf_b6bis_kvs_wa_ohne_maid.sql": [1, "filtre", "kvs_wa : continue when ^[^_#]+#"],
-  "supabase/migrations/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid.sql": [5, "filtre", "kvs_wa_paritaet : kv sans « # », fehler_24h sans leur empreinte"],
+  "supabase/migrations/20261130040000_client_fehler_zaehler.sql": [1, "nennt", "liste des noms de clé du compteur d'erreurs client (train50) ; ne lit pas la valeur"],
   "supabase/rollback/20261123110000_homonym_conf2_fusion_inverse.sql": [1, "nennt", "inverse (commentaire)"],
   "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
-  "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
 };
 /** Lecteurs INDIRECTS (ne nomment pas state:wa : la reçoivent par une liste importée ou un paramètre). */
 export const INDIREKT = {
