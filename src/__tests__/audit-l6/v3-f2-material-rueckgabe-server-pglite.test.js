@@ -11,6 +11,9 @@
 //   ③ AN : les cloches arrivent (ma:<id> sur le compte, un ma sans compte dévié « ohne App-Konto »), rejouer
 //      n'écrit rien, aucun doublon ; un fait éteint est retiré (jamais effacé) ; 1064 : pas de résurrection
 //   ④ le CHECK admet material-rueckgabe, refuse toujours une famille sans meneur ; la migration est rejouable
+//   ⑤ VAGUE 4 G1 (20261130196300) : les semaines STOCKÉES (packWeek : « t », « d », la forme de la prod) — le serveur les
+//      lit comme le navigateur après unpackWeek. Rouge sans 196300 : « Einsatz beendet » ne tombait jamais (prod 30.11 :
+//      1 cloche :ma du navigateur, soll serveur 0).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
 import fs from "node:fs";
@@ -21,10 +24,12 @@ import { inventarMitVerbrauch } from "../../modules/material/verbrauchsart.js";
 import { rueckgabeFaelligNotifikationen } from "../../modules/notifications/ereignisse.js";
 import { ruheMeldungen } from "../../modules/tagesbericht/vorratRuhe.js";
 import { clean } from "../../lib/format.js";
+import { packWeek, unpackWeek } from "../../lib/woche.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { materialRueckgabeServerFuehrt, MATERIAL_RUECKGABE_SERVER_SCHALTER } from "../../modules/material/rueckgabeServer.js";
 
 const M = "20261130194100_material_rueckgabe_server.sql";
+const M196 = "20261130196300_material_rueckgabe_gepackte_wochen.sql";
 const SCH = MATERIAL_RUECKGABE_SERVER_SCHALTER;
 const MA = [
   { id: "anna-a", name: "Anna Arndt" },            // le compte « ma » de la base
@@ -90,6 +95,9 @@ const WOCHEN = [
   { monday: "2026-11-30", blocks: [{ titles: ["", "Süd"], days: [null, null, null, null, T(), null, null] }, { titles: ["Mitte"], days: [T(), null, null, null, null, null, null] }] },
 ];
 const INSTANTE = ["2026-11-30T10:00:00.000Z", "2026-11-24T22:59:58.000Z", "2026-12-08T09:00:00.000Z"];
+// ⑤ la forme STOCKÉE (plan:week:* en prod) ; le navigateur la lit dépliée (planung.js → unpackWeek)
+const GEPACKT = WOCHEN.map((w) => packWeek({ tag: w.monday, ...w, blocks: w.blocks.filter(Boolean) }));
+const ENTPACKT = GEPACKT.map(unpackWeek);
 
 // la sentinelle d'aujourd'hui (MaterialWaechter.jsx), mot pour mot
 function sentinelle(m, wochen, mitarbeiter, jetzt, ruhe = []) {
@@ -108,8 +116,8 @@ function sentinelle(m, wochen, mitarbeiter, jetzt, ruhe = []) {
 }
 let db; const rot = {};
 const q = async (sql, p) => (await db.query(sql, p)).rows;
-const soll = async (m, jetzt, ruht = false) => (await q("select * from public._mat_rg_soll($1::jsonb, $2::jsonb, $3::jsonb, $4::timestamptz, $5)",
-  [JSON.stringify(m), JSON.stringify(WOCHEN), JSON.stringify(MA), jetzt, ruht]))
+const soll = async (m, jetzt, ruht = false, wochen = WOCHEN) => (await q("select * from public._mat_rg_soll($1::jsonb, $2::jsonb, $3::jsonb, $4::timestamptz, $5)",
+  [JSON.stringify(m), JSON.stringify(wochen), JSON.stringify(MA), jetzt, ruht]))
   .map((r) => ({ an: r.o_an, quelle: r.o_quelle, prio: r.o_prio, titel: r.o_titel, text: r.o_text, ziel: r.o_ziel }))
   .sort((x, y) => (x.quelle < y.quelle ? -1 : x.quelle > y.quelle ? 1 : 0));
 const schalter = (an) => q(an
@@ -119,7 +127,7 @@ const setze = async (key, v) => q("insert into public.app_state (key, value, ver
 const aktiv = () => q("select quelle_id, an, empfaenger_id, text, daten from public.notifications where typ = 'material_rueckgabe_faellig' and zurueckgezogen_am is null order by quelle_id, empfaenger_id");
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [M] });
+  db = await basisAufbauen({ ohne: [M, M196] });
   await setze("state:material", MAT);
   await setze("plan:index", WOCHEN.map((w) => w.monday));
   for (const w of WOCHEN) await setze("plan:week:" + w.monday, w);
@@ -130,6 +138,10 @@ beforeAll(async () => {
   rot.fn = (await q("select to_regprocedure('public._mat_rg_soll(jsonb, jsonb, jsonb, timestamptz, boolean)') is not null f"))[0].f;
   try { await q("update public.waechter_uhr set uebernommen = uebernommen || array['material-rueckgabe'] where id = 1"); rot.check = "ok"; } catch (e) { rot.check = e.code; }
   for (let i = 0; i < 2; i++) await spielen(db, M);   // rejouable
+  rot.gepackt = [];
+  for (const jetzt of INSTANTE) rot.gepackt.push(await soll(MAT, jetzt, false, GEPACKT));   // ⑤ le rouge : 194100 seule
+  rot.mit196 = fs.existsSync("supabase/migrations/" + M196);
+  if (rot.mit196) for (let i = 0; i < 2; i++) await spielen(db, M196);   // rejouable
 }, 600000);
 afterAll(async () => { await db?.close(); });
 afterEach(() => { _readFromFuerBank({}); });
@@ -167,6 +179,33 @@ describe("V3 F2 · C14 ① la règle serveur = la sentinelle", () => {
     const v2 = { ...MAT, bewegungen: [...MAT.bewegungen, B({ id: "b4", artikelId: "art-bake", typ: "rueckgabe", menge: 1, baustelle: "Baustelle Nord", ts: "2026-11-22T07:00:00.000Z" })] };
     const v3 = { ...MAT, bewegungen: [...MAT.bewegungen, B({ id: "v2", artikelId: "art-verb", typ: "verbrauch", menge: 7, baustelle: "baustelle nord", ts: "2026-11-20T07:00:00.000Z" })] };
     for (const m of [v1, v2, v3]) expect(await soll(m, INSTANTE[0])).toEqual(sentinelle(m, WOCHEN, MA, INSTANTE[0]));
+  });
+});
+
+describe("V4 G1 · C14 ⑤ les semaines STOCKÉES (packWeek), comme en prod", () => {
+  it("le jeu stocké n'a ni « days » ni « titles » ; dépliée, la sentinelle y voit les mêmes cloches que sur la forme dépliée", () => {
+    expect(GEPACKT.every((w) => w.blocks.every((b) => !("days" in b) && !("titles" in b) && Array.isArray(b.d) && Array.isArray(b.t)))).toBe(true);
+    for (const jetzt of INSTANTE) expect(sentinelle(MAT, ENTPACKT, MA, jetzt)).toEqual(sentinelle(MAT, WOCHEN.map((w) => ({ ...w, blocks: w.blocks.filter(Boolean) })), MA, jetzt));
+    expect(sentinelle(MAT, ENTPACKT, MA, INSTANTE[0]).filter((x) => x.an.startsWith("ma:")).length).toBeGreaterThan(0);
+  });
+  it("SANS 196300 (rouge) : sur la forme stockée, le serveur ne voit aucune fin de chantier — pas une cloche « Einsatz beendet »", () => {
+    const js = sentinelle(MAT, ENTPACKT, MA, INSTANTE[0]);
+    expect(rot.gepackt[0]).not.toEqual(js);
+    expect(rot.gepackt[0].some((x) => x.an.startsWith("ma:"))).toBe(false);
+    expect(js.filter((x) => x.an.startsWith("ma:")).every((x) => !rot.gepackt[0].some((y) => y.quelle === x.quelle))).toBe(true);
+  });
+  for (const jetzt of INSTANTE) {
+    it(`AVEC 196300 · PARITÉ à ${jetzt} sur la forme stockée : ids, destinataires, titres, textes, ziel, priorité`, async () => {
+      expect(rot.mit196).toBe(true);
+      expect(await soll(MAT, jetzt, false, GEPACKT)).toEqual(sentinelle(MAT, ENTPACKT, MA, jetzt));
+    });
+  }
+  it("AVEC 196300 · PARITÉ C4 sur la forme stockée (la famille au repos)", async () => {
+    expect(await soll(MAT, INSTANTE[0], true, GEPACKT)).toEqual(sentinelle(MAT, ENTPACKT, MA, INSTANTE[0], ["material_rueckgabe_ueberfaellig"]));
+  });
+  it("AVEC 196300 · la forme dépliée garde la priorité : un bloc qui porte les deux formes se lit par « days » / « titles »", async () => {
+    const beide = WOCHEN.map((w, i) => ({ ...w, blocks: w.blocks.filter(Boolean).map((b, j) => ({ ...GEPACKT[i].blocks[j], ...b })) }));
+    expect(await soll(MAT, INSTANTE[0], false, beide)).toEqual(await soll(MAT, INSTANTE[0]));
   });
 });
 
@@ -244,6 +283,14 @@ describe("V3 F2 · C14 ③ AN : le serveur mène", () => {
     await q(`update public.app_config set value = value - 'glocke:keine_auferstehung_1064' where key = 'read_from'`);
     await q("select public.material_rueckgabe_fuehren($1::timestamptz)", [INSTANTE[0]]);
     expect((await aktiv()).some((x) => x.quelle_id.startsWith("material-rg-faellig:art-kegel:"))).toBe(true);
+  });
+  it("V4 G1 · semaines stockées (packWeek) dans plan:week:*, comme en prod : le meneur pose ce que pose la sentinelle", async () => {
+    for (const w of GEPACKT) await setze("plan:week:" + w.tag, w);
+    try {
+      await q("select public.material_rueckgabe_fuehren($1::timestamptz)", [INSTANTE[0]]);
+      const js = sentinelle(MAT, ENTPACKT, MA, INSTANTE[0]);
+      expect([...new Set((await aktiv()).map((x) => x.quelle_id))].sort()).toEqual(js.map((x) => x.quelle).sort());
+    } finally { for (const w of WOCHEN) await setze("plan:week:" + w.monday, w); }
   });
   it("source vide : ni émission ni retrait (n°266)", async () => {
     const n = (await aktiv()).length;

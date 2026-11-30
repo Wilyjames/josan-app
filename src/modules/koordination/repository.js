@@ -95,7 +95,7 @@ import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { zielGesendetNotif } from "../notifications/zielAdresseNotif.js";   // HOTFIX Nr. 3 : module propre (ereignisse.js reste à 2081 lignes)
-import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
+import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif, aufgabeEskalationTraeger,   // vague 4 G1 (C43) : le porteur, pour dater la réattribution (uebergabeAm)
   aufgabeGeloeschtNotif,
   // 04.09.2026 - R6 : le porteur apprend que l acceptation est reprise.
   organisationZurueckgezogenNotif,
@@ -388,7 +388,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
       && S.todos.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
     const neu = alt
-      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf
+      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), ...(aufgabeEskalationTraeger(alt) !== aufgabeEskalationTraeger({ ...alt, ...felder }) ? { uebergabeAm: jetzt() } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf   // vague 4 G1 (C43, 20261130196100) : le porteur change → uebergabeAm, départ du délai d'escalade sous koordination:eskalation_ab_uebergabe_1130
       : { id: t.id || uid(), ...felder, clientRequestId,
           erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, {

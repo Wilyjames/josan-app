@@ -2275,6 +2275,26 @@
   },
   {
    "quelle": "read_from",
+   "cle": "koordination:eskalation_ab_uebergabe_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/koordination-eskalation-ab-uebergabe-1130.md",
+   "migration": "20261130196100_eskalation_ab_uebergabe.sql",
+   "bemerkung": "30.11 (M3 vague 4 G1, C43) : garde neuve, AUS (null = clé absente). AN = le délai de 24 h de l'escalade d'une Aufgabe court depuis la dernière réattribution (uebergabeAm, posé par todoSpeichern) au lieu de createdAt — serveur (aufgabe_eskalation_soll) et navigateur (koordination/logic.js aufgabeEskalationAb), parité. Allumable après la pose du front qui date la réattribution."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:tuev_sperre_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-tuev-sperre-server-1130.md",
+   "migration": "20261130196200_fuhrpark_tuev_sperre_server.sql",
+   "bemerkung": "30.11 (M3 vague 4 G1, C36) : garde neuve, AUS (null = clé absente). AN = trg_17 (fuhrpark_protokoll_pflicht) refuse une Übernahme, une Zuordnung ou une période neuve vers un véhicule au TÜV échu (règle de fahrzeugNutzungssperre) ; Widerruf et Rückgabe passent toujours. Prod 30.11 : 0 véhicule au TÜV échu."
+  },
+  {
+   "quelle": "read_from",
    "cle": "bestaetigung:planungsfall_erinnerung_1130",
    "prod": null,
    "staging": null,
