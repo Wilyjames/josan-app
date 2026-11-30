@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
-import { sGet } from "../../../lib/storage.js"; import { anzeigeTag } from "../../../lib/dates.js";
+import { sGet } from "../../../lib/storage.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
@@ -761,7 +761,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <div className="uk-fakten" style={{ marginTop: 4 }}>
                   {(e.verlauf || []).map((v, vi) => (
                     <span key={vi} className="fns">{vi > 0 ? "→ " : ""}{tt(v.status)}
-                      {" "}{String(v.ts || "").slice(0, 10)}{v.von ? " · " + v.von : ""}</span>))}
+                      {" "}{c3oxPaieTag(v.ts)}{v.von ? " · " + v.von : ""}</span>))}{/* M9 c3ox-paie (30.11) : le JOUR DE BERLIN de l'étape (`ts`, un instant : entscheidungen.js l.103, 163) (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}
                 </div>}
               {/* 04.09.2026 — LA SORTIE DES TROIS ÉTATS TERMINAUX.
                   `folge` est strictement croissant et cette barre se vidait dès
@@ -972,3 +972,5 @@ export async function wirkungGeste({ e, korrektur = false, rufe = {}, akteur, to
     toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
   } catch (err) { toast && toast(err.message, "err"); }
 }
+// M9 c3ox-paie (30.11) : le JOUR DE BERLIN d'un instant (`v.ts` du Verlauf d'une Entscheidung, l.764), modèle `instantTag` (kraftstoff/belegStellvertretend.js). Une Date → son jour de Berlin ; un jour seul (« 2026-11-20 ») reste ce jour ; un instant SANS fuseau se lit en UTC (on ajoute « Z ») ; un instant que le moteur ne sait pas lire garde ses dix premiers caractères (la lecture d'hier) ; un illisible : "".
+export function c3oxPaieTag(x) { if (x instanceof Date) return Number.isNaN(x.getTime()) ? "" : (berlinTag(x) || ""); const s = String(x == null ? "" : x).trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}.*)$/.exec(s); if (!m) return ""; const iso = m[1] + "T" + m[2]; return berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(iso) ? iso : iso + "Z") || m[1]; }

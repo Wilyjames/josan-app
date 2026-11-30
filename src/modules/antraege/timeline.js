@@ -447,14 +447,14 @@ export function abzugKappung({ rest = 0, verfuegbar = null } = {}) {
  * chercher.
  */
 export function liegengebliebene(antraege = [], { heute = new Date(), abTagen = 3 } = {}) {
-  const h = String(heute instanceof Date ? heute.toISOString() : heute).slice(0, 10);
+  const h = c3oxPaieTag(heute);   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN de `heute` (Date ou instant ; un jour seul reste ce jour) (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
   // n°69 : cette liste aussi vivait en dur, et oubliait les mêmes états. Un
   // Tausch `genehmigt` laissé dix jours ne pouvait PAS dormir — alors que
   // c'est le cas le plus coûteux : la date de la Schicht passe pendant ce
   // temps, et le plan ne l'a jamais su.
   return (antraege || []).filter((a) => a && antragOffen(a.status))
     .map((a) => {
-      const seit = String(a.updatedAt || a.createdAt || "").slice(0, 10);
+      const seit = c3oxPaieTag(a.updatedAt || a.createdAt);   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN du dernier geste, un instant (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
       const tage = seit
         ? Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000) : 0;
       return { ...a, tage, wort: ANTRAG_TIMELINE_WORT[a.status],
@@ -472,3 +472,5 @@ export function liegengebliebene(antraege = [], { heute = new Date(), abTagen = 
     .filter((a) => a.tage >= abTagen)
     .sort((a, b) => b.tage - a.tage);
 }
+// M9 c3ox-paie (30.11) : le JOUR DE BERLIN d'un instant (`heute` l.450 et `updatedAt`/`createdAt` l.457, jugés par le `berlinTag` du module, logic.js l.152), modèle `instantTag` (kraftstoff/belegStellvertretend.js). Une Date → son jour de Berlin ; un jour seul (« 2026-11-20 ») reste ce jour ; un instant SANS fuseau se lit en UTC (on ajoute « Z ») ; un instant que le moteur ne sait pas lire garde ses dix premiers caractères (la lecture d'hier) ; un illisible : "".
+function c3oxPaieTag(x) { if (x instanceof Date) return Number.isNaN(x.getTime()) ? "" : (berlinTag(x) || ""); const s = String(x == null ? "" : x).trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}.*)$/.exec(s); if (!m) return ""; const iso = m[1] + "T" + m[2]; return berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(iso) ? iso : iso + "Z") || m[1]; }
