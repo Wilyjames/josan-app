@@ -460,7 +460,7 @@ const _durchfuehrungRepositoryRoh = {
     //     trente cloches que personne n'a demandées. La cloche suit le geste
     //     NOMMÉ, ligne à ligne — celui de Nina qui clôt sa Kontrolle.
     // ------------------------------------------------------------
-    if (status === "durchgefuehrt" && maId && glockeFuerMaGesendet({ tag, name, waState: await sGet("state:wa", {}) })) {   // hotfix 06.11 c) : pas de cloche vers une Schicht jamais envoyée (le constat, lui, est écrit)
+    if (status === "durchgefuehrt" && maId && glockeFuerMaGesendet({ tag, name, maId, waState: await sGet("state:wa", {}) })) {   // M9 B6bis-2 (30.11) : + la maId de la Schicht (clé « <tag>#<maId> ») (hier : le nom seul)   // hotfix 06.11 c) : pas de cloche vers une Schicht jamais envoyée (le constat, lui, est écrit)
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
       await melde({

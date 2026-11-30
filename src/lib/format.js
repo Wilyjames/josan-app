@@ -135,7 +135,7 @@ export const schluesselKarteNormalisieren=(karte)=>{
   if(!karte||typeof karte!=="object")return karte;
   let geaendert=false;const neu={};
   for(const k of Object.keys(karte)){
-    const i=k.indexOf("_");
+    const i=/^[^_#]+#/.test(k)?-1:k.indexOf("_");   // M9 B6bis-2 (30.11) : une clé « <tag>#<maId> » (planSenden.js waMaIdKey) reste telle quelle — sa maId n'est pas un nom (hier : une maId à « _ » était coupée et minusculée, la clé ne se relisait plus)
     const nk=i<0?k:`${k.slice(0,i)}_${namensSchluessel(k.slice(i+1))}`;
     if(nk!==k)geaendert=true;
     // S064-3 — `String(v)` rend « [object Object] » pour TOUT objet : deux

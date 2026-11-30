@@ -1,0 +1,175 @@
+// ============================================================
+//  HOTFIX 30.11.2026 · B6bis-2 ③ — LA GARDE DES LECTEURS DE state:wa.
+//  Depuis B6bis (β), state:wa porte des clés « <tag>#<maId> » → { am, s: [sid] } à côté des clés
+//  « <tag>_<nom> » → heure. Chaque fichier (src, scripts, supabase ; hors bancs et hors modules/lohn) qui nomme
+//  state:wa ou waState est CLASSÉ ici, avec le nombre de ses lignes qui les nomment. Un fichier nouveau, ou une
+//  ligne de plus ou de moins dans un fichier classé, rougit ce banc : le lecteur se relit, puis se (re)classe.
+//  Classes :
+//    nennt  — nomme la clé ou passe la carte (liste, droit, registre, libellé, commentaire, prop) : ne lit pas la valeur ;
+//    nom    — lit par la clé par nom (« <tag>_<nom> », préfixe « <tag>_ », dernier « _ ») : une clé « # » n'y entre jamais ;
+//    objet  — lit la clé « # » et son objet { am, s } (waMaIdGesendet / waMaIdWoche / SQL 960000, 960100) ;
+//    ganz   — prend la valeur entière, opaque (copie, sauvegarde, remise, JSON) : la clé « # » voyage avec ;
+//    filtre — parcourt toutes les clés et écarte « # » explicitement (^[^_#]+#) ;
+//    casse  — casse : dit comment, et qui le reprend.
+//  Fonctionnel : b6bis-wa-leser-pglite.test.js (lecteurs JS et SQL nourris d'une carte avec clés « # »).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect } from "vitest";
+
+const RE = /state:wa(?![_a-zA-Z0-9])|\bwaState\b/;
+const ROOT = process.cwd();
+function scan() {
+  const out = {};
+  const lauf = (d) => {
+    for (const n of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+      const p = path.posix.join(d, n.name);
+      if (n.isDirectory()) { if (n.name === "node_modules" || n.name === "__tests__" || p === "src/modules/lohn") continue; lauf(p); continue; }
+      if (!/\.(js|jsx|mjs|sql|ts)$/.test(n.name) || /\.test\./.test(n.name)) continue;
+      const z = fs.readFileSync(path.join(ROOT, p), "utf8").split("\n").filter((l) => RE.test(l)).length;
+      if (z) out[p] = z;
+    }
+  };
+  for (const d of ["src", "scripts", "supabase"]) lauf(d);
+  return out;
+}
+
+/** fichier → [lignes qui nomment state:wa/waState, classe, comment] */
+export const LESER = {
+  // ---- client : src -------------------------------------------------------------------------------------
+  "src/legacy/App.jsx": [31, "nom", "l.1137 waGeladen → schluesselKarteNormalisieren (filtre, format.js:138) ; l.1964 setWaState : diff par clé (!==), les objets « # » gardés par référence ; l.3050 karteUmhaengen (nom) ; l.4351/6389/7237/9085/12874/12973/13083 par la clé par nom ou waPersonGesendet ; l.8882/8908 (couche L1PLAN, posée dans l'arbre par L1 v2, 269870688c) : schichtFreigegeben AVEC maId (m2.id / id) puis wocheAnMaIdGesendet — objet (hier : SANS maId, par le nom) ; l.19537 weltFuerMa (objet, zellUrteil δ) ; l.19790/19915/19962/20006 schichtFreigegeben (session MA : objet par sitzungsMaId, ②) ; l.12868 planAnAlleSenden écrit « # » ; l.13024 envoi individuel AUS : clé par nom seule (patch ④, docs/einsatzsteuerung/B6BIS-APP-PATCH.md) ; le reste : props"],
+  "src/data/kvLeseQuellen.js": [1, "nennt", "registre de lecture « wa » (eigen, wochenplan_versand) : sous read_from[\"kvs:wa\"] = \"tables\" (prod 24.11) la porte recompose les clés par nom depuis wochenplan_versand et y FUSIONNE les clés « # » du KV (20261130180000 ; hier « casse » : perdues depuis 960200)"],
+  "src/data/kvSpiegelKv4.js": [1, "nennt", "registre du miroir"],
+  "src/lib/backup.js": [3, "ganz", "liste des clés sauvegardées, valeur entière ; défaut {}"],
+  "src/lib/baustelleCascade.js": [2, "ganz", "lue (LESE_KEYS), plus écrite (07.11) : rien à recaler"],
+  "src/lib/bugs947/umbenennen.js": [3, "nom", "karteUmhaengen : dernier « _ », suffixe = nom ; « <tag>#<maId> » n'a pas de « _ » (une maId à « _ » : suffixe ≠ nom)"],
+  "src/lib/dates.js": [1, "nennt", "commentaire"],
+  "src/lib/demoData.js": [1, "nom", "démo : écrit des clés par nom"],
+  "src/lib/dispo/kw41Loeschplan.js": [4, "nom", "efface par préfixe « <tag>_ » ET, pour la famille « _ », « <tag># » (L1 30.11, l.73 raute + l.261) : la clé « <tag>#<maId> » part avec la semaine, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],
+  "src/lib/dispo/wocheUmschluesseln.js": [2, "nom", "PERSONEN_FAMILIEN : recale « <tag>_… » ; la clé « # » porte des sid (stables) : rien à recaler"],
+  "src/lib/echtzeitKarte.js": [1, "nennt", "carte temps réel (fichier fabriqué)"],
+  "src/lib/fehlerZaehler.js": [1, "nennt", "KV_PRAEFIXE : liste des noms de clé du compteur d'erreurs client (train50) ; ne lit pas la valeur"],
+  "src/lib/format.js": [1, "filtre", "schluesselKarteNormalisieren l.138 : écarte ^[^_#]+# (M9 B6bis-2) ; hier une maId à « _ » était coupée et minusculée"],
+  "src/lib/ketten/repository.js": [2, "objet", "l.1305-1306 ersatzSiehtSchicht (L1 30.11, sous ketten:bestaetigung_nach_senden_1130) : state:wa ENTIÈRE → zelleBestaetigbar (planSenden.js) avec pi : la clé « # » lue par waMaIdGesendet (typeof object, Array.isArray(s), sid du jour) ; sinon la clé par nom (wKey) — M9, fusion b6bis-l1-garde"],
+  "src/lib/kollisionsText.js": [1, "nennt", "libellé"],
+  "src/lib/kvEigen.js": [1, "nennt", "liste des clés à part MA"],
+  "src/lib/ladeplan.js": [1, "nennt", "défaut {}"],
+  "src/lib/storage.js": [1, "nennt", "commentaire (valeurs aux lignes simples) ; lignes par clé : l'objet est une ligne"],
+  "src/lib/umzug/d6Ziele.js": [1, "nennt", "registre D6"],
+  "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx": [4, "nom", "useUnbestaetigt (rueck.js) ; frei(n) = schichtFreigegeben sans maId (session Dispo)"],
+  "src/modules/bestaetigung/hooks.js": [3, "nom", "useUnbestaetigt → rueck.js"],
+  "src/modules/bestaetigung/logic.js": [3, "objet", "l.614-617 wocheAnMaIdGesendet (L1 30.11) : lit « <tag>#<maId> » et son objet { am, s } — typeof object, Array.isArray(s), s non vide, am string (même lecture que waMaIdWoche) ; l.612 commentaire — M9, fusion b6bis-l1-garde"],
+  "src/modules/bestaetigung/namenUmhaengen.js": [1, "nennt", "commentaire"],
+  "src/modules/bestaetigung/planTor.js": [2, "objet", "maSichtWoche : weltFuerMa sur state:wa entière (zellUrteil δ)"],
+  "src/modules/bestaetigung/rueck.js": [3, "nom", "l.92 waState[wKey] puis new Date(…) : la clé par nom seule"],
+  "src/modules/bestaetigung/verdiktSetter.js": [1, "nennt", "commentaire"],
+  "src/modules/bestaetigung/zurueckGlocke.js": [2, "objet", "l.78-79 (L1 30.11) : schichtFreigegeben AVEC la maId de la case (waMaIdWoche, objet) OU wocheAnMaIdGesendet (logic.js, objet) ; hier l.68 par le nom seul, sans maId (« non aligné, signalé ») : L1 l'aligne — M9, fusion b6bis-l1-garde"],
+  "src/modules/demo/global.js": [1, "nennt", "liste démo"],
+  "src/modules/diagnose/components/DiagnoseView.jsx": [1, "nom", "useUnbestaetigt → rueck.js"],
+  "src/modules/durchfuehrung/repository.js": [1, "objet", "l.463 glockeFuerMaGesendet + maId (②)"],
+  "src/modules/einsatzsteuerung/aviseNurOffen.js": [1, "nennt", "commentaire"],
+  "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx": [12, "nom", "planSendenLage / letzterVersand (préfixe « <tag>_ », typeof string) / planAnAlleSenden"],
+  "src/modules/einsatzsteuerung/personen.js": [1, "nennt", "commentaire"],
+  "src/modules/einsatzsteuerung/planSenden.js": [57, "objet", "écrit « # » (waMaIdEintraege) ; lit par waMaIdGesendet / waMaIdWoche (zellUrteil, zelleBestaetigbar, schichtFreigegeben, glockeFuerMaGesendet) ; le reste par la clé par nom ou le préfixe « <tag>_ » (nichtGesendeteSchichten, waZelleGesendet, letzterVersand, waPersonGesendet) ; waSicht copie la carte"],
+  "src/modules/einsatzsteuerung/planStille.js": [3, "nom", "offeneEmpfaenger : ws[wKey]"],
+  "src/modules/koordination/components/GfAbteilungLeiste.jsx": [2, "nennt", "prop → GfCockpit"],
+  "src/modules/koordination/components/GfCockpit.jsx": [5, "nom", "useUnbestaetigt → rueck.js"],
+  "src/modules/koordination/components/TeamleiterBereich.jsx": [1, "nennt", "commentaire"],
+  "src/modules/ma-design/seedPalette.js": [1, "nom", "palette : écrit des clés par nom"],
+  "src/modules/maDesign2/seedPalette.plan.js": [1, "nom", "palette : écrit des clés par nom"],
+  // ---- scripts --------------------------------------------------------------------------------------------
+  "scripts/rechte/zurueck-auf-27-10.mjs": [1, "nennt", "liste"],
+  "scripts/v10/balayage/excel-import-zuruecknehmen.mjs": [3, "nom", "SIDECAR_MAP_KEYS : retire « <tag>_… » ET « <tag>#… » (L1 30.11, l.229) : la clé « # » part avec la semaine retirée, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],
+  "scripts/v10/balayage/reset-september.mjs": [2, "nom", "par le nom (minuscules)"],
+  "scripts/v10/balayage/staging-sol.mjs": [1, "nennt", "liste"],
+  "scripts/v10/balayage/zeugen-wiederherstellen.mjs": [5, "nom", "tranche par clé de NOM (marker) : « # » ignorée"],
+  "scripts/v10/lauf4/banc/pruefer.mjs": [2, "nom", "glockeFuerMaGesendet sans maId : la règle par nom"],
+  "scripts/v10/lauf4/kontrollen.mjs": [1, "nennt", "texte de contrôle"],
+  "scripts/v10/oeil/r08-a6-nettoyage-urgence.mjs": [5, "ganz", "sonde : lit et parse la valeur entière"],
+  "scripts/v10/oeil/r08-a6-repetition-probe.mjs": [2, "ganz", "sonde : lit la valeur entière"],
+  "scripts/v10/oeil/r08-phantomkarte-probe.mjs": [3, "ganz", "sonde : lit la valeur entière"],
+  "scripts/v10/reparatur/20261107-kw45-wa-wiederherstellen.sql": [7, "nom", "réparation unique KW45 : clés par nom (|| patch, ?&)"],
+  // ---- serveur : supabase/migrations (la DERNIÈRE définition fait foi) -------------------------------------------
+  "supabase/migrations/20260912210000_verwaltung_personal_notation_prozesstabellen.sql": [5, "nom", "uebernahme_verf_wa_psaq_showroom (reprise unique du 12.09) : « continue when position('_') = 0 » ; une maId à « _ » ferait lever le cast ::timestamptz — non rejouée"],
+  "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql": [1, "nennt", "droits"],
+  "supabase/migrations/20261027010700_kvs_wa.sql": [5, "filtre", "kvs_wa / kvs_wa_paritaet : remplacés par 960200 / 960300 (filtre ^[^_#]+#)"],
+  "supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql": [1, "nennt", "droits"],
+  "supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql": [1, "nennt", "kv_lese_quellen « wa » : recomposition par wochenplan_versand sous kvs:wa = tables ; les clés « # » y sont fusionnées depuis le KV par 20261130180000 (hier « casse »)"],
+  "supabase/migrations/20261029110100_r33_mitarbeiter_umbenennen.sql": [2, "nom", "r33_umbenennen_karte forme « tag » : dernier « _ »"],
+  "supabase/migrations/20261031160100_c15_e16_ma_lesung_dispo_interna.sql": [1, "nennt", "commentaire"],
+  "supabase/migrations/20261031510000_umzug_d6_zeilen_ziele.sql": [4, "nennt", "registre D6"],
+  "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql": [1, "nennt", "droits"],
+  "supabase/migrations/20261106120000_droits_fuites_b1_ma_eigene_zeilen.sql": [5, "nennt", "projecteur wkarte (dernière définition : 960100, objet)"],
+  "supabase/migrations/20261106120500_droits_fuites_b2_verwaltung_medizin.sql": [1, "nennt", "liste"],
+  "supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql": [7, "nom", "bestaetigung_erinnern : jsonb_typeof objet, puis bestaetigung_offen (p_wa ->> wk, kv_ts)"],
+  "supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql": [4, "nom", "bestaetigung_erinnern (dernière déf.) : filtre « ohne: », bestaetigung_offen_anwesend (p_wa ->> wk)"],
+  "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql": [4, "nom", "schicht_sicht_fuer_ma : v_wa ? '<tag>_<nk>' puis ->>::timestamptz"],
+  "supabase/migrations/20261107138000_hotfix_plansenden_kopie_richter.sql": [2, "nom", "idem (dernière déf. : 433810)"],
+  "supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql": [3, "nom", "bestaetigung_einsatzplanung_erinnern : idem"],
+  "supabase/migrations/20261108100100_kv_droits_schreibregeln.sql": [1, "nennt", "règle d'écriture « norm »"],
+  "supabase/migrations/20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql": [6, "nennt", "droits (paie, lu : ne lit pas la valeur)"],
+  "supabase/migrations/20261111111960_lot_l_stunden_wa_bleibt_dem_ln_manager.sql": [6, "nennt", "droits (paie, lu : ne lit pas la valeur)"],
+  "supabase/migrations/20261111310000_f30_umbenennen_rueckmeldungen_faelle_erinner.sql": [1, "nom", "renommage forme « tag »"],
+  "supabase/migrations/20261111429500_aus06_lesbar_ohne_else.sql": [1, "nennt", "liste"],
+  "supabase/migrations/20261112418520_ba09_umbenennen_warueck_verwaltung.sql": [1, "nom", "renommage forme « tag »"],
+  "supabase/migrations/20261113432940_lauf4_wa_ohne_schluessel.sql": [6, "nennt", "droits de state:wa_ohne"],
+  "supabase/migrations/20261113432950_d5_wa_ohne_umbenennen.sql": [2, "nom", "mitarbeiter_umbenennen (dernière déf.) : r33_umbenennen_karte forme « tag »"],
+  "supabase/migrations/20261113433300_lot_l_stunden_eigene_fiche_wie_mitarbeiter.sql": [4, "nennt", "stunden_fiche_eigen (paie, lu) : droits par clé, ne lit pas la valeur"],
+  "supabase/migrations/20261113433655_b6_schichten_unversendet_projektion.sql": [5, "nom", "B6 d'origine (dernière déf. : 960000, objet)"],
+  "supabase/migrations/20261113433810_p89_schicht_sicht_pro_zelle.sql": [3, "nom", "schicht_sicht_fuer_ma (dernière déf.)"],
+  "supabase/migrations/20261116140100_hf2_wa_ohne_lese_rest.sql": [4, "nennt", "lecture de state:wa_ohne"],
+  "supabase/migrations/20261119141500_hf_conf2_maid_schreiben.sql": [1, "nennt", "commentaire"],
+  "supabase/migrations/20261122100000_sakra_grund_neutral.sql": [1, "nennt", "commentaire"],
+  "supabase/migrations/20261122200000_hf_homonym_server_lesen_recale.sql": [2, "nennt", "commentaire"],
+  "supabase/migrations/20261123110000_homonym_conf2_fusion.sql": [1, "nennt", "commentaire"],
+  "supabase/migrations/20261128090000_hotfix_a22_homonym_nur_aktive.sql": [1, "nennt", "commentaire"],
+  "supabase/migrations/20261128230000_bestaetigung_erinnerung_nur_aktive.sql": [2, "nom", "bestaetigung_offen (dernière déf.) : p_wa ->> wk, kv_ts ; jsonb_each_text filtré « ohne: »"],
+  "supabase/migrations/20261129901800_hf_b6_woche_gesendet_per_zellname.sql": [3, "nom", "B6 par nom de case (dernière déf. : 960000)"],
+  "supabase/migrations/20261129950000_hf_bestaetigung_vorbei_neue_fassung.sql": [1, "nennt", "commentaire"],
+  "supabase/migrations/20261129960000_hf_b6bis_woche_gesendet_per_maid.sql": [3, "objet", "app_state_b6_woche_sichtbar : v_wa -> '<tag>#<maid>'"],
+  "supabase/migrations/20261129960100_hf_b6bis_wkarte_maid_schluessel.sql": [2, "objet", "app_state_ma_wkarte_sicht : rend SES clés « # »"],
+  "supabase/migrations/20261129960200_hf_b6bis_kvs_wa_ohne_maid.sql": [1, "filtre", "kvs_wa : continue when ^[^_#]+#"],
+  "supabase/migrations/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid.sql": [5, "filtre", "kvs_wa_paritaet : kv sans « # », fehler_24h sans leur empreinte"],
+  "supabase/migrations/20261130040000_client_fehler_zaehler.sql": [1, "nennt", "liste des noms de clé du compteur d'erreurs client (train50) ; ne lit pas la valeur"],
+  "supabase/migrations/20261130180000_hf_b6bis_kv_tabellen_lesen_maid.sql": [6, "filtre", "kv_tabellen_lesen (branche tables, domaine wa) : clés par nom des tables, clés ^[^_#]+# du KV telles quelles"],
+  "supabase/rollback/20261123110000_homonym_conf2_fusion_inverse.sql": [1, "nennt", "inverse (commentaire)"],
+  "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
+  "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
+  "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
+  "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
+};
+/** Lecteurs INDIRECTS (ne nomment pas state:wa : la reçoivent par une liste importée ou un paramètre). */
+export const INDIREKT = {
+  "scripts/dispo/woche-leeren.mjs": ["nom", /PERSONEN_FAMILIEN/, "ABHAENGIG : les clés des jours vidés sont DITES (motif ^<tag>_\\d+_(\\d)_), jamais écrites"],
+  "scripts/dispo/woche-ersetzen.mjs": ["ganz", /schluessel/, "remet une clé entière à une version d'avant : la clé « # » suit la valeur"],
+  "src/lib/dispo/wocheLeeren.js": ["nennt", /FAMILIEN|plan:week/, "le plan seulement"],
+};
+const KLASSEN = new Set(["nennt", "nom", "objet", "ganz", "filtre", "casse"]);
+
+describe("③ la garde : tout lecteur de state:wa est classé", () => {
+  it("la liste vivante (src, scripts, supabase ; hors bancs et modules/lohn) est EXACTEMENT la liste classée, ligne pour ligne", () => {
+    const ist = scan();
+    const neu = Object.keys(ist).filter((f) => !LESER[f]);
+    const weg = Object.keys(LESER).filter((f) => !ist[f]);
+    const anders = Object.keys(LESER).filter((f) => ist[f] && ist[f] !== LESER[f][0]).map((f) => `${f} : ${ist[f]} lignes (classé : ${LESER[f][0]})`);
+    expect(neu, "un lecteur NOUVEAU de state:wa : le lire, le classer").toEqual([]);
+    expect(weg, "un lecteur disparu : le retirer de la table").toEqual([]);
+    expect(anders, "un lecteur classé a changé : relire ses lignes, puis reclasser").toEqual([]);
+  });
+  it("chaque entrée a une classe connue et dit comment ; les lecteurs indirects existent et portent encore leur lien", () => {
+    for (const [f, [n, k, wie]] of Object.entries(LESER)) {
+      expect(KLASSEN.has(k), f).toBe(true);
+      expect(n, f).toBeGreaterThan(0);
+      expect(String(wie).length, f).toBeGreaterThan(3);
+    }
+    for (const [f, [k, re]] of Object.entries(INDIREKT)) {
+      expect(KLASSEN.has(k), f).toBe(true);
+      expect(fs.readFileSync(path.join(ROOT, f), "utf8"), f).toMatch(re);
+    }
+  });
+  it("plus aucun lecteur ne CASSE : la lecture par tables de « wa » (kvLeseQuellen.js, 20261027060000) fusionne les clés « # » depuis 20261130180000", () => {   // hier : ces deux fichiers, « casse »
+    expect(Object.entries(LESER).filter(([, [, k]]) => k === "casse").map(([f]) => f).sort())
+      .toEqual([]);
+  });
+});
