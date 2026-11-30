@@ -59,7 +59,7 @@ export const GENANNT = Object.freeze({
   C: { app: [6127], entete: [], gate: [] },
   C2: { app: [200, 4524, 4577], entete: [], gate: [] },
   SIGNALE: { app: [6127], entete: [], gate: [] }, HERKUNFT: { app: [6127], entete: [], gate: [] }, HINTORANGE: { app: [12201, 15039], entete: [], gate: [] },
-  L1PLAN: { app: [413, 8882, 8908], entete: [], gate: [] },
+  L1PLAN: { app: [413, 8882, 8908, 21582], entete: [], gate: [] },   // L1 v2 (30.11) : + l.21582 (cycVerf, C25)
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */

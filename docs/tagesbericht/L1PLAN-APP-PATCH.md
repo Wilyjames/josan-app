@@ -1,4 +1,4 @@
-# L1 « Planifier et confirmer » (nuit du 30.11.2026) — l'envoi se juge aussi à la maId de la case (un remplacement dans chacune des lignes 413, 8882 et 8908)
+# L1 « Planifier et confirmer » (nuit du 30.11.2026) — l'envoi se juge aussi à la maId de la case (un remplacement dans chacune des lignes 413, 8882 et 8908 ; vague 2 : 21582)
 
 **Constat M9 (B6bis, point b), vérifié.** Deux portes de la Disposition décident si une cloche de Schicht
 peut partir vers un Mitarbeiter en demandant `schichtFreigegeben` (`planSenden.js`) — « cette semaine lui
@@ -69,6 +69,27 @@ Après :
 
 ```js
 if(!nm9||(!schichtFreigegeben({tag:week.tag,monday:week.monday,name:nm9,maId:id,waState})&&!wocheAnMaIdGesendet(waState,week.tag,id)))return;
+```
+
+## Ligne 21582
+
+L1 vague 2 (30.11.2026, C25-VERF) — la réponse à « {name} fragen ». `cycVerf` (Profil du Mitarbeiter,
+MEINE VERFÜGBARKEIT) appelle en plus, à la demande (import dynamique : aucune ligne d'import ajoutée),
+`verfuegbarkeitBeantwortet` (`src/lib/assistent/verfuegbarkeitAntwort.js`). Sous
+read_from["assistent:verfuegbarkeit_antwort_glocke_1130"] = "an", la demande `verfuegbarkeit_anfrage` de ce jour
+se retire et, si elle était ouverte, la cloche « Verfügbarkeit beantwortet » part à dispo:einsatzleiter. AUS : le
+module rend `{ lauf: "aus" }` sans rien toucher ; l'écriture de `setVerf` est la même, avant l'appel.
+
+Avant (extrait, mot pour mot) :
+
+```js
+    setVerf({...(verf||{}),[me.id]:my});};
+```
+
+Après :
+
+```js
+    setVerf({...(verf||{}),[me.id]:my});import("../lib/assistent/verfuegbarkeitAntwort.js").then((m)=>m.verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso})).catch((e)=>console.warn("[verf] Antwort-Glocke",e));};
 ```
 
 Contrôle : `npx vitest run --maxWorkers=2 src/__tests__/l1-plan-1130/ src/modules/tagesbericht/__tests__/app-kopplung.test.js src/modules/tagesbericht/__tests__/erfassungs-stand.test.jsx src/modules/tagesbericht/__tests__/wochen-vorrat.test.jsx src/modules/todo/__tests__/tb-ersatz-bericht-tag.test.jsx`.
