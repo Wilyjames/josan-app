@@ -7,7 +7,7 @@
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js"; import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
+import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
@@ -553,11 +553,11 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                   {z.sollVerbrauch != null &&
                     <span className="fns">{tt("laut Fahrzeug")}: {String(z.sollVerbrauch).replace(".", ",")}</span>}
                   {ab && ab.auffaellig &&
-                    <span className="kf-chip rot" title={tt("Bitte prüfen: Leck, Einspritzung, oder Fahrten, die nicht der Firma gehören.")}>
-                      ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</span>}
+                    <Hinweis className="kf-chip rot" title={tt("Bitte prüfen: Leck, Einspritzung, oder Fahrten, die nicht der Firma gehören.")}>
+                      ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</Hinweis>}
                   {z.verworfen > 0 &&
-                    <span className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.")}>
-                      ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</span>}
+                    <Hinweis className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.")}>
+                      ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</Hinweis>}
                   <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
                     {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
                   <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}</span>
