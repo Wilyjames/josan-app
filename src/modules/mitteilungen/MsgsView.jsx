@@ -23,8 +23,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { INVITE_AN_MITARBEITER, themenSatz } from "../schale/mitteilung-themen.js";
 import { sortiereChatListe } from "./chatListe.js";
 import { ChatLeer, MaTon } from "./components/MitteilungenChatTeile.jsx";
-import { eigeneNachricht } from "./eigeneNachricht.js";   // A3-app-T5-03, sous interrupteur AUS
-import { quittungAuto } from "../../lib/quittungAuto.js";   // G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130)
+import { eigeneNachricht } from "./eigeneNachricht.js"; import { quittungAuto } from "../../lib/quittungAuto.js";   // A3-app-T5-03, sous interrupteur AUS · G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130, même ligne : les numéros de ligne restent)
 import { Avatar, Empty, I, SchwarzesBrett } from "../../legacy/App.jsx";
 const {useEffect,useRef,useState}=React;
 
