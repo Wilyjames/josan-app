@@ -195,3 +195,8 @@ Refs Supabase : staging `sbiwnyrmfroabvnbjslj`, prod `uvtruhrykxkvjutbzkup`.
   3. Bancs, build à 140 fichiers au plus, staging puis prod avec dg-m8.
   4. Allumer avec sg-m8, chaque fois avec un tag unique : eskalation_episode (si 0 escalade active), quittung_einmal, meneurs_keine_auferstehung, uebergabe_am_garde.
 - Le détail est dans `uebergabe/relecture-g4-fix.md`, version finale.
+
+## 13. Précision 19:55Z : rouge k1676 (« sechs Sprachen »)
+- **L'app ne parle que l'allemand depuis le 26.10**, sur décision de la propriétaire (`src/i18n.js` : `LANGS = [["de","Deutsch"]]`, et `tt()` rend le texte tel quel). Le nom du banc k1676 date d'avant cette décision.
+- **Le vrai défaut** : quelques codes d'action du journal Verlauf n'ont pas de libellé allemand dans `AKTION_LABEL` (`src/modules/verlauf/aktionen.js`). Ils s'affichent donc en code brut, par exemple « psa bestand ausgabe ». Les codes concernés : antrag_folge_erledigt, psa_bestand_ausgabe*, tankbeleg_*.
+- **Correctif à mettre dans un petit lot** : ajouter ces libellés en allemand. Ne PAS réintroduire d'autres langues.
