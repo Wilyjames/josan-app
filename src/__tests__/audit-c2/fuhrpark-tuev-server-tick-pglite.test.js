@@ -59,7 +59,7 @@ const FLOTTE = {
 };
 const PRIO = { kritisch: "kritisch", hoch: "wichtig", normal: "info" };
 
-let db;
+let db, W;   // W : le vrai FuhrparkWaechter, importé une fois en beforeAll (hors horloge tenue)
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
 const ticken = async (jetzt = J, morgens = false) => (await eins("select public.fuhrpark_glocken_ticken($1::timestamptz, $2) r", [jetzt, morgens])).r;
@@ -88,6 +88,7 @@ beforeAll(async () => {
   await spielen(db, MIG);
   await q("update public.waechter_uhr set aktiv = true where id = 1");
   await fahrzeugeSetzen(FLOTTE);
+  W = (await import("../../modules/fuhrpark/components/FuhrparkWaechter.jsx")).default;
 }, 600_000);
 afterAll(async () => { vi.useRealTimers(); if (db) await db.close(); });
 
@@ -105,7 +106,6 @@ describe("Audit A2 · TÜV — le tick serveur", () => {
     try {
       Z.sendeAlle = vi.fn(async () => {});
       Z.query = { isLoading: false, isSuccess: true, data: { ...FLOTTE, fahrzeuge: FLOTTE.fahrzeuge.map((f) => ({ ...f })) } };
-      const { default: W } = await import("../../modules/fuhrpark/components/FuhrparkWaechter.jsx");
       W();
       for (let i = 0; i < 4; i++) await Promise.resolve();
     } finally { vi.useRealTimers(); }
@@ -124,7 +124,7 @@ describe("Audit A2 · TÜV — le tick serveur", () => {
       "fz-tuev:fz7:2026-12-07:7:dispo:chefin", "fz-tuev:fz7:2026-12-07:7:dispo:fuhrpark"]);
     const heute = server.find((x) => x.quelle === "fz-tuev:fz0:2026-11-30:0:dispo:fuhrpark");
     expect(heute).toMatchObject({ prio: "kritisch", titel: "TÜV läuft HEUTE ab", text: "XX-A 0 · Bus — TÜV läuft HEUTE ab (30.11.2026)." });
-  });
+   }, 120_000);
 
   it("② une cloche à chaque palier, chez chaque profil, avec son adresse ; ③ rejouer ne crée aucun doublon", async () => {
     const r1 = await ticken();
