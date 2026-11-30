@@ -1002,3 +1002,13 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - Migrations 20261201000100, 000200 et 000300 : staging 21:30Z, prod 21:33Z. Les 10 md5 APRÈS sont égaux à ceux des relectures (stornieren 9ade587a, zurueckziehen d2aae444, glocke_uebernehmen 970de610, verschieben 30dcb8b3, absagen 546062e4, bestaetigen 8f20f77d, +4 fonctions gt3).
   - Prod : carte INCHANGÉE (1304), cmp IDENTIQUE (4b191f4a).
   - Ensuite : déploiement du front du train61, puis allumage de ses 3 clés.
+
+## 30.11 21:35–22:28Z — train61 : front en prod, 3 clés allumées
+- Front `m3/train61` @6fd747b3d7 (index-em39vcRn.js).
+  - Staging : cmp IDENTIQUE, smoke iPhone 12 / Pixel 5 sans erreur.
+  - Prod : carte INCHANGÉE (1304) ; cmp 9686091ea6→ et 9b4f195738→6fd747b3d7 IDENTIQUE (4b191f4a) ; +5 : 0 notification, 1 ligne d'err24 au déploiement.
+- Clés allumées (sg-m8, staging puis prod, avec un tag unique ; à chaque geste : cmp IDENTIQUE, +5 : 0 cloche, 0 erreur) :
+  - `psa:storno_glocke_sofort_1201` : prod 1304→1305 ;
+  - `antraege:gespraech_termin_3_1201` : prod 1305→1306 (0 gespraech_termine en prod, donc aucun Termin bloqué à l'allumage) ;
+  - `glocke:uebernehmen_keine_auferstehung_1201` : prod 1306→1307 (22:28Z). Prérequis : la clé 1064 était déjà à an.
+- Carte prod : 1307 clés.
