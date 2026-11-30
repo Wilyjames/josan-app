@@ -958,3 +958,12 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - Le contenu est hors bus.
   - Le cmp paie d'après est à la ligne suivante.
 - **cmp paie après l'écriture (19:42:16Z, 9686091ea6→e1c14f407c, novembre)** : VERDICT IDENTIQUE.
+
+## 30.11 19:54–19:58Z — Nouveau compte : reprise M3, contrôle prod, G4-fix posée
+- **Contrôle de reprise (19:54Z, lecture seule)** : bundle prod index-CCyehr4l.js (hf-unten @e1c14f407c) ; carte 1299 / 7c66d5b7b879 ; cmp 9686091ea6→e1c14f407c novembre IDENTIQUE (40 lignes, 4b191f4a).
+- **198600 et 198700 depuis `m3/v4-g4-fix2` @4d75be7f77** (relecture GO, fix2 retenu plutôt que c3a41) :
+  - md5 AVANT conformes dans les deux mondes (e6 d5ca3aa0, bestaetigung_erinnern a527b175, bestaetigung_ep c0358aca, gf03 e9b98885) ;
+  - staging 19:57:24–19:57:39Z, prod 19:57:51–19:58:06Z, avec pose-sure.sh ;
+  - md5 APRÈS conformes dans les deux mondes (e6 118627f2, be f3154aa4, bep 51af1348, gf03 11c70efd) ;
+  - prod : carte INCHANGÉE (1299 / 7c66d5b7b879) ; cmp novembre IDENTIQUE (4b191f4a) à 19:58:10Z.
+  - Les clés `glocke:meneurs_keine_auferstehung_1130` et `koordination:uebergabe_am_garde_1130` restent AUS jusqu'au train59.
