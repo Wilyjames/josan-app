@@ -2392,6 +2392,36 @@
    "fiche": "docs/schalter/fuhrpark-tuev-periode-server-1130.md",
    "migration": "20261130198400_g4_tuev_periode_bearbeiten.sql",
    "bemerkung": "30.11 (M3 vague 4 G4, point 5, C36) : garde neuve, AUS (clé absente). AN avec fuhrpark:tuev_sperre_server_1130 = fuhrpark_protokoll_pflicht juge au TÜV une période EXISTANTE rouverte, au von avancé ou au bis reculé, comme zuordnungPeriodeBearbeiten (jamais plus strict : clore et raccourcir passent)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:motor_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-motor-1201.md",
+   "migration": "20261201001000_netz_motor_grund.sql",
+   "bemerkung": "01.12 (M9, Netz étape 5, Q-A) : moteur du réseau côté serveur, AUS (clé absente). AN = netz_motor_ticken observe (dossiers, faits), ferme ce dont le fait est là, relaie au porteur du jour, escalade ; TOUJOURS simulé tant que le réglage testmodus (vrai par défaut) n'est pas éteint ; niveaux ramenés à 1 tant que netz:stufen_1201 est AUS. Point de départ stocké : aucun arriéré rattrapé ; plafonds 25 actions / 10 cloches par passage. Lu aussi par tagesbericht_netz_vorschlaege_lesen (20261201001200)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:stufen_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-stufen-1201.md",
+   "migration": "20261201001000_netz_motor_grund.sql",
+   "bemerkung": "01.12 (M9, Q-A) : AUS (clé absente) = tout geste du moteur est au niveau 1 (proposé, un humain confirme). AN = les niveaux 2 (Einspruch, 24 h par défaut) et 3 réglés sont honorés ; répartition proposée schliessen 3, erinnern 3, starten 2, weitergeben 2. Garde-fous §7 plafonnés à 1 côté serveur quoi qu'il arrive. Allumage : décision écrite de la propriétaire + GO M3, après 4 semaines simulées."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:testmodus_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-testmodus-1201.md",
+   "migration": "20261201001000_netz_motor_grund.sql",
+   "bemerkung": "01.12 (M9) : AN = mode test FORCÉ du moteur (tout calculé et journalisé « simuliert », rien exécuté : aucune cloche, aucun démarrage, aucune fermeture) quel que soit le réglage testmodus. AUS (clé absente) = le réglage décide (vrai par défaut)."
   }
  ]
 }
