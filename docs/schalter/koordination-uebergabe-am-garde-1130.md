@@ -44,7 +44,7 @@ Entscheidung für ① (Form toISOString) und ② (> jetzt + 5 min) : ebenfalls N
   neutralisiert ; jeder gefälschte Wert : Schreiben geht durch, die Datenbank behält den alten Wert ; AUS : nichts geprüft.
 
 ## Einschalten
-Erst wenn 198700 in Prod liegt (md5 `app_state_gf03_zuweisen` = `e845d491cba522d360897647dbf3cd33`).
+Erst wenn 198700 in Prod liegt (md5 `app_state_gf03_zuweisen` = `11c70efdfab251c72c5fa1b9743c3596`).
 ```sql
 update public.app_config set value = value || '{"koordination:uebergabe_am_garde_1130": "an"}'::jsonb where key = 'read_from';
 ```
@@ -57,4 +57,4 @@ brächte sonst die ablehnende Garde zurück.
 
 ## Bank
 `src/__tests__/v4-g4/uebergabe-am-garde-pglite.test.js`.
-G4-fix (198700) : `src/__tests__/v4-g4-fix/uebergabe-am-neutralisieren-pglite.test.js` (ohne die Migration 4 rot, mit ihr 8/8).
+G4-fix (198700) : `src/__tests__/v4-g4-fix/uebergabe-am-neutralisieren-pglite.test.js` (ohne die Migration 5 rot, mit ihr 9/9). G4-fix2 : der Text bleibt beim Neutralisieren byte-gleich (Schlüsselreihenfolge, Format), nur das neutralisierte `uebergabeAm` ändert sich ; vorher ordnete die jsonb-Umschreibung das ganze Dokument neu.

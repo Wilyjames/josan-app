@@ -22,15 +22,20 @@
 --  · le prix : sur une réattribution faite par un appareil à l'horloge en avance, la date du changement de porteur est
 --    celle d'avant (l'escalade peut partir plus tôt, jamais plus tard) — mesuré en prod (event_log, 30 j) : 0 horloge en
 --    avance de plus d'une minute.
---  Après neutralisation, NEW.value est réécrit (jsonb → texte, comme 20261027035900) ; les déclencheurs suivants voient
---  la valeur neutralisée. Si l'uebergabeAm était le seul changement, la ligne garde sa valeur (version +1).
+--  Après neutralisation, NEW.value est RECOMPOSÉ SUR LE TEXTE ÉCRIT (json_each / json_array_elements, ordinalité) :
+--  chaque clé, chaque tâche et chaque valeur gardent leur texte et leur ordre (JSON.stringify de l'app : à l'octet),
+--  seuls les uebergabeAm neutralisés changent (relecture G4-fix : la réécriture jsonb → texte réordonnait les clés de
+--  TOUT le document, cf. 20261130122000). Le texte recomposé n'est retenu que s'il vaut exactement la valeur neutralisée
+--  (comparaison jsonb) ; sinon (clé « todos » en double, …) : réécriture jsonb → texte, comme 20261027035900. Les
+--  déclencheurs suivants voient la valeur neutralisée. Si l'uebergabeAm était le seul changement, la ligne garde sa
+--  valeur (version +1).
 -- MESURE PROD (30.11, lecture seule) : 1 ligne state:koordination ; app_state.value est de type text. À LA POSE : rien ne
 --  change (clé absente).
 -- DROITS : re-émis à l'identique (SECURITY DEFINER, search_path public, pg_temp ; revoke all from public, anon,
 --  authenticated) ; trigger trg_18_gf03_koordination_zuweisen non touché ; commentaire complété. Aucun DELETE, aucun DROP.
 --  Rejouable.
 -- CONTRÔLE AVANT POSE (prod, lecture seule) : select md5(prosrc) from pg_proc where proname = 'app_state_gf03_zuweisen';
---  attendu AVANT : e9b988855a386712fc48c35553363dda (198300) ; APRÈS : e845d491cba522d360897647dbf3cd33. Toute autre
+--  attendu AVANT : e9b988855a386712fc48c35553363dda (198300) ; APRÈS : 11c70efdfab251c72c5fa1b9743c3596. Toute autre
 --  valeur avant : NE PAS poser.
 -- INVERSE (JAMAIS JOUÉ D'OFFICE) : supabase/rollback/20261130198700_g4fix_uebergabe_am_neutralisieren_inverse.sql (→ 198300).
 -- FICHE : docs/schalter/koordination-uebergabe-am-garde-1130.md.
@@ -53,6 +58,8 @@ declare
   v_ug    jsonb; v_ualt jsonb; v_un jsonb; v_ua jsonb; v_ut timestamptz; v_uat timestamptz;
   -- G4-fix (20261130198700) : la neutralisation (la valeur d'avant remise dans NEW, le reste passe)
   v_ugq   jsonb; v_ui int; v_uweg boolean; v_uneu boolean := false;
+  -- G4-fix2 : le texte écrit est gardé hors des uebergabeAm neutralisés (ordre des clés, format)
+  v_uidx  int[] := '{}'; v_utxt text;
 begin
   if tg_op = 'UPDATE' and new.value is not distinct from old.value then
     return new;
@@ -112,11 +119,28 @@ begin
           v_ug := case when v_ua is not null and v_ua ? 'uebergabeAm'
                        then jsonb_set(v_ug, array[v_ui::text, 'uebergabeAm'], v_ua -> 'uebergabeAm')
                        else v_ug #- array[v_ui::text, 'uebergabeAm'] end;
-          v_uneu := true;
+          v_uneu := true; v_uidx := v_uidx || v_ui;
         end if;
       end loop;
       if v_uneu then
-        new.value := jsonb_set(new.value::jsonb, '{todos}', v_ug)::text;
+        -- G4-fix2 : NEW.value est recomposé sur le TEXTE écrit (json, pas jsonb) : chaque clé et chaque élément gardent
+        -- leur texte et leur ordre, seuls les uebergabeAm neutralisés changent. Le résultat n'est retenu que s'il vaut
+        -- exactement la valeur neutralisée (jsonb) ; sinon (clé todos en double, texte inattendu) : la réécriture jsonb.
+        v_utxt := null;
+        begin
+          select case when count(*) filter (where d.k = 'todos') = 1 then
+                   '{' || string_agg(to_json(d.k)::text || ':' || case when d.k <> 'todos' then d.v::text else (
+                     select '[' || coalesce(string_agg(case when not ((e.o - 1)::int = any(v_uidx)) then e.v::text else (
+                       select '{' || coalesce(string_agg(to_json(f.k)::text || ':'
+                                || case when f.k = 'uebergabeAm' then (v_ug -> (e.o - 1)::int -> 'uebergabeAm')::text else f.v::text end,
+                              ',' order by f.o) filter (where f.k <> 'uebergabeAm' or (v_ug -> (e.o - 1)::int) ? 'uebergabeAm'), '') || '}'
+                         from json_each(e.v) with ordinality f(k, v, o)) end, ',' order by e.o), '') || ']'
+                       from json_array_elements(d.v) with ordinality e(v, o)) end, ',' order by d.o) || '}' end
+            into v_utxt from json_each(new.value::json) with ordinality d(k, v, o);
+          if v_utxt is null or v_utxt::jsonb is distinct from jsonb_set(new.value::jsonb, '{todos}', v_ug) then v_utxt := null; end if;
+        exception when others then v_utxt := null;
+        end;
+        new.value := coalesce(v_utxt, jsonb_set(new.value::jsonb, '{todos}', v_ug)::text);
       end if;
     end if;
   end if;

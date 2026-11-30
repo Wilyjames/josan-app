@@ -49,7 +49,7 @@ async function schreibe(vor, nach, upsert = false) {
       : q("update public.app_state set value = $2, version = $3 + 1 where key = $1 and version = $3", [KK, JSON.stringify(nach), v])));
     verdikt = "ok";
   } catch (e) { verdikt = e.code === "42501" && /uebergabe_am_verweigert/.test(e.message) ? "refus" : e.code + " " + e.message; }
-  return { v: verdikt, doc: (await lesen(db, KK)).value };
+  return { v: verdikt, doc: (await lesen(db, KK)).value, roh: (await q("select value from public.app_state where key = $1", [KK]))[0].value };
 }
 const schalter = (an) => db.exec(an
   ? `insert into public.app_config (key, value) values ('read_from', '{"${SCH}": "an"}'::jsonb) on conflict (key) do update set value = public.app_config.value || '{"${SCH}": "an"}'::jsonb`
@@ -91,14 +91,24 @@ function faelleBauen(app) {
     "FORGÉ · tâche neuve (restaurée) au format forgé": [S([]), S([todo("t4", { uebergabeAm: "30.11.2026" })]), "refus", undefined],
   };
 }
-async function matrix(upsert = false) {
+async function matrix(upsert = false, texte = null) {
   const o = {};
   for (const [k, [vor, nach]] of Object.entries(FAELLE)) {
     const r = await schreibe(vor, nach, upsert);
     o[k] = { v: r.v, ue: uebergabe(r.doc, nach.todos[0].id) };
+    if (texte) texte[k] = r.roh;
   }
   return o;
 }
+/** G4-fix2 : le texte que la base doit garder — celui écrit (JSON.stringify), seul l'uebergabeAm neutralisé changé. */
+function sollText(nach, soll) {
+  const t = nach.todos[0];
+  if (soll === "plusAncienne" || soll === t.uebergabeAm) return JSON.stringify(nach);
+  const n = { ...t };
+  if (soll === undefined) delete n.uebergabeAm; else n.uebergabeAm = soll;
+  return JSON.stringify({ ...nach, todos: [n, ...nach.todos.slice(1)] });
+}
+const TEXTE = { update: {}, upsert: {} };
 const md5 = async () => (await q("select md5(prosrc) m from pg_proc where proname = 'app_state_gf03_zuweisen'"))[0].m;
 const attr = async () => (await q("select prosecdef, proconfig::text cfg, proacl::text acl from pg_proc where proname = 'app_state_gf03_zuweisen'"))[0];
 let rot = {}, gruen = {}, aus = {}, md5Rot, attrRot, md5Gruen;
@@ -116,7 +126,7 @@ beforeAll(async () => {
   if (process.env.G4FIX_OHNE !== "1") { await spielen(db, FIX); await spielen(db, FIX); }   // rejouable
   md5Gruen = await md5();
   gruen = { rejeu: await schreibe(REJEU.server, REJEU.nach), rejeuUpsert: await schreibe(REJEU.server, REJEU.nach, true),
-    matrix: await matrix(), matrixUpsert: await matrix(true) };
+    matrix: await matrix(false, TEXTE.update), matrixUpsert: await matrix(true, TEXTE.upsert) };
   await schalter(false);
   aus = { rejeu: await schreibe(REJEU.server, REJEU.nach), matrix: await matrix() };
   await schalter(true);
@@ -165,8 +175,17 @@ describe("G4-fix · réserve 2 — uebergabeAm hors garde : neutralisé, l'écri
       }
     });
   }
+  it("G4-fix2 · AVEC, AN : le texte écrit est gardé à l'octet (ordre des clés, format), seul l'uebergabeAm neutralisé change", () => {
+    const t1 = uebergabe(REJEU.server, "t1");
+    const soll = JSON.stringify({ ...REJEU.nach, todos: REJEU.nach.todos.map((t) => (t.id === "t1" ? { ...t, uebergabeAm: t1 } : t)) });
+    for (const r of [gruen.rejeu, gruen.rejeuUpsert]) expect(r.roh).toBe(soll);
+    for (const w of ["update", "upsert"]) {
+      for (const [k, [, nach, , ue]] of Object.entries(FAELLE)) expect(TEXTE[w][k], w + " · " + k).toBe(sollText(nach, ue));
+    }
+  });
   it("AVEC, AUS : rien n'est jugé ni neutralisé — la base porte ce qui est écrit", () => {
     expect(aus.rejeu.v).toBe("ok");
+    expect(aus.rejeu.roh).toBe(JSON.stringify(REJEU.nach));
     expect(uebergabe(aus.rejeu.doc, "t1")).toBe(uebergabe(REJEU.nach, "t1"));
     for (const [k, [, nach]] of Object.entries(FAELLE)) expect(aus.matrix[k], k).toEqual({ v: "ok", ue: uebergabe(nach, nach.todos[0].id) });
   });
