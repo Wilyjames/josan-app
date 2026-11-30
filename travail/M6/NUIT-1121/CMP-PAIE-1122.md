@@ -756,3 +756,9 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - **Restent AUS, volontairement** :
   - material:rueckgabe_server_1130 : à allumer après la mesure de parité en prod, qui demande aussi `uebernommen` ;
   - les clés du train55, qui n'est pas encore posé.
+
+## C14 material:rueckgabe_server_1130 : parité mesurée à 11:11Z, interrupteur NON allumé
+- **Mesure** (lecture seule, agrégats) : n_soll serveur 0, nur_server 0, **nur_browser 1**.
+- **La cloche en écart** : une seule cloche active `material_rueckgabe_faellig`, vers `ma:`, créée le 29.11, jour d'échéance 27.11 dans son id.
+- **Origine probable** : soit la sentinelle du navigateur ne l'a pas encore retirée (le shell Dispo n'a pas tourné depuis), soit la règle serveur s'écarte de celle du navigateur. On ne peut pas trancher sans lire state:material.
+- **Décision** : la fiche demande de ne pas allumer en cas d'écart ; je n'allume pas. `uebernommen` reste {ks-beleg-mahnung, uk-bedarf}. Le navigateur garde la famille, comme aujourd'hui. À reprendre : refaire la mesure après un passage du shell Dispo ; si l'écart persiste, faire un banc de parité sur cette forme (échéance passée, porteur MA).
