@@ -19,18 +19,19 @@ const KARTE = { "verwaltung:onboarding_checkliste_1130": "an" };
 const NEU = { id: "ma-f4-neu", name: "Neu Erfunden", eintritt: "2026-11-16", email: "neu@example.invalid" };
 const FERTIG = { id: "ma-f4-fertig", name: "Fertig Erfunden", eintritt: "2026-10-01", email: "fertig@example.invalid", vertrag: "vollzeit_168", datevPersonalnr: "4711", funktionen: ["100"] };
 const ALT = { id: "ma-f4-alt", name: "Alt Erfunden", eintritt: "2024-01-01", email: "alt@example.invalid" };
+const DOKS = [{ id: "dok-f4-1", mitarbeiterId: "ma-f4-fertig", typId: "t-erfunden", createdAt: "2026-10-02T08:00:00Z", pruefung: { status: "geprueft" } }];   // G2 ⑤ : une pièce contrôlée
 const kontoStand = (m) => (m.id === FERTIG.id ? { st: "aktiv", acc: { role: "mitarbeiter", aktiv: true, confirmed: true } }
   : m.id === NEU.id ? { st: "erneut", acc: { role: "mitarbeiter", aktiv: true, confirmed: false } } : { st: "einladbar" });
 
 describe("F4 ② C50 · onboardingStand, pur", () => {
-  it("les six étapes, dans l'ordre du circuit", async () => {
+  it("les six étapes, dans l'ordre du circuit (+ « Nachweise », vague 4 G2 ⑤)", async () => {
     const { ONBOARDING_SCHRITTE } = await lade();
-    expect(ONBOARDING_SCHRITTE.map((s) => s.id)).toEqual(["fiche", "konto", "profil", "rechte", "qualis", "konditionen"]);
+    expect(ONBOARDING_SCHRITTE.map((s) => s.id)).toEqual(["fiche", "konto", "profil", "rechte", "qualis", "konditionen", "nachweise"]);
   });
   it("invité, pas encore connecté : fiche ✓, compte ✓, profil ✗ — la prochaine étape est le premier accès", async () => {
     const { onboardingStand } = await lade();
     const s = onboardingStand(NEU, { kontoStand, maFunktionen: {} });
-    expect(Object.fromEntries(s.schritte.map((x) => [x.id, x.erledigt]))).toEqual({ fiche: true, konto: true, profil: false, rechte: true, qualis: false, konditionen: false });
+    expect(Object.fromEntries(s.schritte.map((x) => [x.id, x.erledigt]))).toEqual({ fiche: true, konto: true, profil: false, rechte: true, qualis: false, konditionen: false, nachweise: null });   // G2 ⑤ : pièces non passées = non lues
     expect(s.naechster.id).toBe("profil");
     expect(s.fertig).toBe(false);
   });
@@ -47,9 +48,9 @@ describe("F4 ② C50 · onboardingStand, pur", () => {
   });
   it("la liste : seulement les fiches actives entrées depuis 90 jours (ou à venir) et pas finies", async () => {
     const { onboardingListe, onboardingStand } = await lade();
-    expect(onboardingStand(FERTIG, { kontoStand, maFunktionen: {} }).fertig).toBe(true);
+    expect(onboardingStand(FERTIG, { kontoStand, maFunktionen: {}, maDokumente: DOKS, qualis: [] }).fertig).toBe(true);   // G2 ⑤ : avec ses Nachweise contrôlés
     const sd = { mitarbeiter: [ALT, FERTIG, NEU, { ...NEU, id: "ma-f4-weg", aktiv: false }, { ...NEU, id: "ma-f4-bald", eintritt: "2026-12-15" }] };
-    expect(onboardingListe(sd, { heute: HEUTE, kontoStand, maFunktionen: {} }).map((e) => e.id)).toEqual(["ma-f4-bald", "ma-f4-neu"]);
+    expect(onboardingListe(sd, { heute: HEUTE, kontoStand, maFunktionen: {}, maDokumente: DOKS, qualis: [] }).map((e) => e.id)).toEqual(["ma-f4-bald", "ma-f4-neu"]);
   });
   it("aucun taux ni montant n'est lu (seulement Vertragsart et présence de la DATEV-PNr.)", () => {
     const src = readFileSync("src/modules/stammdaten/onboardingCheckliste.js", "utf8").replace(/\/\/[^\n]*/g, "");
@@ -61,7 +62,7 @@ describe("F4 ② C50 · l'écran (Stammdaten, Verwaltung)", () => {
   const rendu = async (karte) => {
     _readFromFuerBank(karte);
     const { default: OnboardingCheckliste } = await import("../../modules/stammdaten/OnboardingCheckliste.jsx");
-    return renderToStaticMarkup(createElement(OnboardingCheckliste, { sd: { mitarbeiter: [ALT, FERTIG, NEU] }, maFunktionen: {}, heute: HEUTE, kontoStand }));
+    return renderToStaticMarkup(createElement(OnboardingCheckliste, { sd: { mitarbeiter: [ALT, FERTIG, NEU] }, maFunktionen: {}, heute: HEUTE, kontoStand, maDokumente: DOKS, qualis: [] }));
   };
   it("AN : la checklist dit l'étape de chacun et la prochaine", async () => {
     const h = await rendu(KARTE);
@@ -71,7 +72,7 @@ describe("F4 ② C50 · l'écran (Stammdaten, Verwaltung)", () => {
     expect(h).not.toContain("Alt Erfunden");
     expect(h).toContain("Als Nächstes");
     expect(h).toContain("Erste Anmeldung des Mitarbeiters");
-    for (const s of ["Fiche", "Konto", "Profil", "Rechte", "Qualifikationen", "Konditionen"]) expect(h).toContain(s);
+    for (const s of ["Fiche", "Konto", "Profil", "Rechte", "Qualifikationen", "Konditionen", "Nachweise"]) expect(h).toContain(s);
   });
   it("AUS (clé absente ou autre valeur) : rien n'est rendu", async () => {
     expect(await rendu(null)).toBe("");
@@ -80,6 +81,6 @@ describe("F4 ② C50 · l'écran (Stammdaten, Verwaltung)", () => {
   it("les Stammdaten la rendent à côté de FicheLueckenHinweis, avec l'état des comptes de l'écran", () => {
     const src = readFileSync("src/modules/stammdaten/StammdatenSchirm.jsx", "utf8");
     expect(src).toContain('import OnboardingCheckliste from "./OnboardingCheckliste.jsx";');
-    expect(src).toMatch(/<OnboardingCheckliste sd=\{sd\}[^>]*kontoStand=\{\(isAdmin\|\|darfEinladen\)\?einladeStand:null\}\/>/);
+    expect(src).toMatch(/<OnboardingCheckliste sd=\{sd\}[^>]*kontoStand=\{\(isAdmin\|\|darfEinladen\)\?einladeStand:null\}[^>]*\/>/);   // G2 ⑤ : puis maDokumente et qualis
   });
 });
