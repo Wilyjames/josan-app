@@ -28,7 +28,7 @@
 // ============================================================
 import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js"; import { dateiAusgeben, mobilGeraet, blobHerunterladen } from "../../../lib/dateiAusgabe.js";   // MOBIL-B : la porte de sortie commune
 import { frage } from "../../../lib/frage.js";
 import { FELDER, REGISTERFARBEN, statusLabel } from "../konstanten.js";
 import { useAuskunft, useSchwaerzen, auskunftHolen } from "../hooks.js";
@@ -80,16 +80,14 @@ function korrekturText(k, themaTitel = () => "") {
 const verlaufDa = (tag) => !!tag && !tag.archiviert && Array.isArray(tag.korrekturen)
   && tag.korrekturen.some((k) => hat(k, "vorher") && k.vorher != null);
 
-/** Le fichier de l'appareil : le texte reçu, tel quel. Lève si le navigateur refuse. */
+/** Le fichier de l'appareil : le texte reçu, tel quel. Lève si le navigateur refuse.
+ *  MOBIL-B (30.11.2026) : par la porte de sortie commune — au téléphone (PWA iOS
+ *  comprise) la fenêtre de partage, « In Dateien sichern » ; au bureau le lien
+ *  `download` d'hier, synchrone (une erreur y lève comme avant). */
 function dateiHerunterladen(name, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  const blob = new Blob([text], { type: "application/json" });
+  if (!mobilGeraet()) { if (!blobHerunterladen(blob, name)) throw new Error("download"); return; }
+  dateiAusgeben({ blob, name }).catch(() => {});
 }
 
 function JahrTage({ daten, laedt, fehler, onVerlauf, meldung, laeuft }) {
