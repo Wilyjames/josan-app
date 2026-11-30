@@ -1,0 +1,7918 @@
+{
+ "_quelle": "lotD sim-qr.mjs — jumeau origin/m3/train59 (ablaufNetz.js), export prod 28.11 (lecture seule). Aucun nom : ids, dates, nombres.",
+ "_annahmen": [
+  "liens = DRAHT_VORSCHLAEGE avec décision D1 « ja » (draht-entscheidungen-20261128.json) ; NACH_D1 (S96, S97) sans décision dans ce fichier : hors simulation",
+  "un lien ende:/schritt: est relayé à la FIN de l'Ablauf source (le jumeau ne relaie qu'en fin) : sous-Abläufe datés au plus tard",
+  "toutes les suites conditionnelles sont comptées comme réalisées (pire cas, comme au §12 du concept)",
+  "chaque signal de départ pèse 1 (aucune fréquence réelle : la prod n'est pas lue)",
+  "chaque étape prend exactement son délai en jours ouvrés RP ; profondeur max = SIM_MAX_TIEFE",
+  "absence bornée : extension du parcours du jumeau (simuliereFenster), contrôlée identique au jumeau sans fenêtre"
+ ],
+ "links": {
+  "geltend": 160,
+  "offen": 2,
+  "offenIds": [
+   "S96",
+   "S97"
+  ],
+  "nachD1": [
+   "S96",
+   "S97"
+  ]
+ },
+ "verschiebungA": [
+  {
+   "schritt": "fahrzeug#3",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "fahrzeug_nehmen#3",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "fahrzeug_rueckgabe#3",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "fahrzeug_schaden#2",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "mietmaterial#1",
+   "nach": "sicherung"
+  },
+  {
+   "schritt": "sicherungsplan#4",
+   "nach": "sicherung"
+  }
+ ],
+ "verschiebungB": [
+  {
+   "schritt": "fahrgemeinschaft_ausfall#1",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "fuehrerschein_kontrolle#3",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "unterkunft_einzug#3",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "strafzettel#3",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "tank_beleg_fehlt#2",
+   "nach": "fuhrpark_uebergabe"
+  },
+  {
+   "schritt": "nachtrag#1",
+   "nach": "sicherung"
+  },
+  {
+   "schritt": "qualitaet_baustelle#3",
+   "nach": "sicherung"
+  },
+  {
+   "schritt": "problem_baustelle#3",
+   "nach": "sicherung"
+  }
+ ],
+ "empfohlenB": [
+  "fahrgemeinschaft_ausfall#1",
+  "fuehrerschein_kontrolle#3",
+  "unterkunft_einzug#3"
+ ],
+ "szenarien": {
+  "ist": {
+   "statisch": {
+    "ablaeufe": 48,
+    "schritte": 227,
+    "einsatzleitung": {
+     "schritte": 38,
+     "ablaeufe": 35,
+     "fristSumme": 48,
+     "ersteSchritte": 11
+    },
+    "sicherung": {
+     "schritte": 7,
+     "ablaeufe": 6,
+     "fristSumme": 18,
+     "ersteSchritte": 1
+    },
+    "fuhrpark_uebergabe": {
+     "schritte": 15,
+     "ablaeufe": 13,
+     "fristSumme": 19,
+     "ersteSchritte": 4
+    },
+    "jeFunktion": {
+     "buchhaltung": {
+      "schritte": 24,
+      "ablaeufe": 22,
+      "fristSumme": 67,
+      "ersteSchritte": 1
+     },
+     "ln_ausgang": {
+      "schritte": 11,
+      "ablaeufe": 9,
+      "fristSumme": 15,
+      "ersteSchritte": 2
+     },
+     "einsatzleitung": {
+      "schritte": 38,
+      "ablaeufe": 35,
+      "fristSumme": 48,
+      "ersteSchritte": 11
+     },
+     "personal_lohn": {
+      "schritte": 17,
+      "ablaeufe": 13,
+      "fristSumme": 61,
+      "ersteSchritte": 3
+     },
+     "verwaltung": {
+      "schritte": 20,
+      "ablaeufe": 14,
+      "fristSumme": 44,
+      "ersteSchritte": 6
+     },
+     "steuer": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 31,
+      "ersteSchritte": 0
+     },
+     "lager_fuhrpark": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 23,
+      "ersteSchritte": 1
+     },
+     "rechnung_unterkunft": {
+      "schritte": 20,
+      "ablaeufe": 13,
+      "fristSumme": 48,
+      "ersteSchritte": 3
+     },
+     "qm": {
+      "schritte": 15,
+      "ablaeufe": 11,
+      "fristSumme": 39,
+      "ersteSchritte": 4
+     },
+     "rechnungswesen": {
+      "schritte": 9,
+      "ablaeufe": 6,
+      "fristSumme": 25,
+      "ersteSchritte": 3
+     },
+     "sicherung": {
+      "schritte": 7,
+      "ablaeufe": 6,
+      "fristSumme": 18,
+      "ersteSchritte": 1
+     },
+     "tank_ln": {
+      "schritte": 16,
+      "ablaeufe": 12,
+      "fristSumme": 32,
+      "ersteSchritte": 4
+     },
+     "bilanz_eingang": {
+      "schritte": 11,
+      "ablaeufe": 11,
+      "fristSumme": 31,
+      "ersteSchritte": 1
+     },
+     "material_logistik": {
+      "schritte": 10,
+      "ablaeufe": 7,
+      "fristSumme": 16,
+      "ersteSchritte": 4
+     },
+     "fuhrpark_uebergabe": {
+      "schritte": 15,
+      "ablaeufe": 13,
+      "fristSumme": 19,
+      "ersteSchritte": 4
+     },
+     "projekt_altlasten_steuer": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     },
+     "ausschreibung_qm": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     }
+    }
+   },
+   "ausfallWirkung": {
+    "einsatzleitung": {
+     "funktion": "einsatzleitung",
+     "ablaeufeBetroffen": 35,
+     "schritteDahinter": 99,
+     "ersteBlockade": [
+      "abwesenheit_ersatz#3",
+      "arbeitsunfall#1",
+      "auslagen#2",
+      "austritt#2",
+      "baustellenende#1",
+      "einsatz_zur_rechnung#1",
+      "fahrgemeinschaft_ausfall#1",
+      "fahrzeug#3",
+      "fahrzeug_nehmen#3",
+      "fahrzeug_rueckgabe#3",
+      "fahrzeug_schaden#2",
+      "fuehrerschein_kontrolle#3",
+      "ln_anforderung#4",
+      "material_verlust#2",
+      "mietmaterial#1",
+      "mitarbeitergespraech#2",
+      "monatsabschluss_lohn#1",
+      "nachtrag#1",
+      "nachweis_ablauf#2",
+      "neue_baustelle#6",
+      "nichtkonformitaet#2",
+      "problem_baustelle#1",
+      "projekt_controlling#2",
+      "qualitaet_baustelle#3",
+      "schicht_tausch#1",
+      "sicherungsplan#2",
+      "strafzettel#3",
+      "tank_beleg_fehlt#2",
+      "tank_kontrolle#4",
+      "unterkunft#1",
+      "unterkunft_einzug#3",
+      "unterkunft_problem#2",
+      "unterweisung_schulung#3",
+      "urlaub_antrag#2",
+      "wochenplan_bestaetigung#1"
+     ],
+     "signaleDerFunktion": 8
+    },
+    "sicherung": {
+     "funktion": "sicherung",
+     "ablaeufeBetroffen": 6,
+     "schritteDahinter": 16,
+     "ersteBlockade": [
+      "arbeitsunfall#2",
+      "neue_baustelle#2",
+      "nichtkonformitaet#3",
+      "problem_baustelle#2",
+      "qualitaet_baustelle#2",
+      "sicherungsplan#1"
+     ],
+     "signaleDerFunktion": 1
+    },
+    "fuhrpark_uebergabe": {
+     "funktion": "fuhrpark_uebergabe",
+     "ablaeufeBetroffen": 13,
+     "schritteDahinter": 38,
+     "ersteBlockade": [
+      "austritt#3",
+      "baustellenende#2",
+      "fahrgemeinschaft_ausfall#2",
+      "fahrzeug#4",
+      "fahrzeug_nehmen#1",
+      "fahrzeug_rueckgabe#1",
+      "fahrzeug_schaden#1",
+      "fuehrerschein_kontrolle#1",
+      "neue_baustelle#3",
+      "schicht_tausch#2",
+      "strafzettel#2",
+      "tank_kontrolle#2",
+      "wochenplan_bestaetigung#2"
+     ],
+     "signaleDerFunktion": 2
+    }
+   },
+   "kaskaden": {
+    "signale": 69,
+    "schritteGeplant": 787,
+    "lastJeFunktion": {
+     "einsatzleitung": 140,
+     "qm": 110,
+     "verwaltung": 83,
+     "buchhaltung": 78,
+     "fuhrpark_uebergabe": 61,
+     "rechnung_unterkunft": 59,
+     "tank_ln": 47,
+     "bilanz_eingang": 35,
+     "personal_lohn": 31,
+     "ln_ausgang": 31,
+     "material_logistik": 28,
+     "lager_fuhrpark": 26,
+     "sicherung": 25,
+     "rechnungswesen": 18,
+     "steuer": 15
+    },
+    "anteilProzentEL": 17.8,
+    "maxAblaeufeJeKaskade": 12,
+    "mittelAblaeufeJeKaskade": 2.58,
+    "maxWerktage": 51,
+    "mittelWerktage": 18.07,
+    "maxTiefe": 3,
+    "blockierteSchritte": 0,
+    "signaleMitBlockade": 0
+   },
+   "ausfallGanzerZeitraum": {
+    "signale": 69,
+    "schritteGeplant": 148,
+    "lastJeFunktion": {
+     "verwaltung": 26,
+     "fuhrpark_uebergabe": 15,
+     "buchhaltung": 14,
+     "rechnung_unterkunft": 14,
+     "material_logistik": 13,
+     "qm": 12,
+     "lager_fuhrpark": 10,
+     "bilanz_eingang": 9,
+     "tank_ln": 9,
+     "steuer": 7,
+     "ln_ausgang": 6,
+     "rechnungswesen": 5,
+     "personal_lohn": 5,
+     "sicherung": 3
+    },
+    "anteilProzentEL": 0,
+    "maxAblaeufeJeKaskade": 4,
+    "mittelAblaeufeJeKaskade": 1.16,
+    "maxWerktage": 45,
+    "mittelWerktage": 4.43,
+    "maxTiefe": 1,
+    "blockierteSchritte": 62,
+    "signaleMitBlockade": 57
+   },
+   "abwesenheit2Wochen": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-12-07",
+    "verzoegerteSchritte": 57,
+    "signaleBetroffen": 53,
+    "summeVerschiebungWerktage": 435,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 4,
+     "arbeitsunfall#1": 1,
+     "auslagen#2": 1,
+     "austritt#2": 1,
+     "baustellenende#1": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "fahrgemeinschaft_ausfall#1": 3,
+     "fahrzeug#3": 4,
+     "fahrzeug_nehmen#3": 2,
+     "fahrzeug_rueckgabe#3": 1,
+     "fahrzeug_schaden#2": 3,
+     "fuehrerschein_kontrolle#3": 3,
+     "ln_anforderung#4": 1,
+     "material_verlust#2": 4,
+     "mietmaterial#1": 1,
+     "mitarbeitergespraech#2": 1,
+     "monatsabschluss_lohn#1": 1,
+     "nachtrag#1": 1,
+     "nachweis_ablauf#2": 4,
+     "nichtkonformitaet#2": 2,
+     "problem_baustelle#1": 4,
+     "projekt_controlling#2": 1,
+     "qualitaet_baustelle#3": 1,
+     "schicht_tausch#1": 1,
+     "strafzettel#3": 1,
+     "tank_beleg_fehlt#2": 2,
+     "tank_kontrolle#4": 1,
+     "unterkunft#1": 1,
+     "unterkunft_problem#2": 1,
+     "unterweisung_schulung#3": 1,
+     "urlaub_antrag#2": 1,
+     "wochenplan_bestaetigung#1": 1
+    },
+    "detail": [
+     {
+      "signal": "ereignis:antrag:auslagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "ereignis:fuhrpark:bussgeld",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-23",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "ereignis:fuhrpark:versicherung_faellig",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-29",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 2
+     },
+     {
+      "signal": "ereignis:fuhrpark:wartung_faellig",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-29",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 2
+     },
+     {
+      "signal": "ereignis:plan:baustelle_abgeschlossen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "ereignis:projektierung:geprueft",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-11",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "ereignis:verwaltung:austritt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-10",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:antrag_neu",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-13",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:arbeitsunfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-12",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:bautagebuch_behinderung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-08",
+      "endeMit": "2026-12-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:fahrgemeinschaft_fahrer_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-08",
+      "endeMit": "2026-12-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:fahrgemeinschaft_fahrzeug_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-15",
+      "endeMit": "2027-01-29",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:fahrzeug_entzogen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-11",
+      "endeMit": "2026-12-22",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "glocke:fz_anfrage",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-10",
+      "endeMit": "2026-12-23",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:fz_panne",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-15",
+      "endeMit": "2027-01-29",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:fz_protokoll",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-15",
+      "endeMit": "2027-01-29",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:krank_aus_durchfuehrung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ln_akzeptiert",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-11",
+      "endeMit": "2027-01-25",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_absage",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ma_notfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_uebergabe_fehlgeschlagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_verlust_ma",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:nichtkonformitaet_qm_neu",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:tankbeleg_verloren_gemeldet",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:unterkunft_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-11",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:unterweisung_faellig",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-06",
+      "verschiebungWerktage": 4
+     },
+     {
+      "signal": "glocke:verlust_nachtraeglich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kalender:halbjaehrlich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-29",
+      "verschiebungWerktage": 5
+     },
+     {
+      "signal": "kalender:monatlich",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2027-02-17",
+      "endeMit": "2027-03-01",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kalender:woechentlich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-16",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:abwesenheit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kette:baustellenende",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:erneuerung_fuehrerschein",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-29",
+      "verschiebungWerktage": 5
+     },
+     {
+      "signal": "kette:erneuerung_nachweis",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kette:erneuerung_tuev",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-29",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 2
+     },
+     {
+      "signal": "regel:beleg_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:fahrt_nach_planaenderung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-08",
+      "endeMit": "2026-12-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:fahrzeug_bedarf",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-10",
+      "endeMit": "2026-12-23",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "regel:fahrzeug_tuev_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-29",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 2
+     },
+     {
+      "signal": "regel:fuehrerschein_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-29",
+      "verschiebungWerktage": 5
+     },
+     {
+      "signal": "regel:kontrolle_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-01",
+      "endeMit": "2027-02-09",
+      "verschiebungWerktage": 6
+     },
+     {
+      "signal": "regel:ln_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "regel:lv_alarm",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-02",
+      "endeMit": "2027-02-16",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:ma_nicht_planbar",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:material_nicht_bereit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:nachweis_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:nk_bewertung_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "regel:pflicht_vor_einsatz",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:schicht_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:tausch_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-22",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:unterkunft_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-03",
+      "endeMit": "2027-02-17",
+      "verschiebungWerktage": 10
+     }
+    ]
+   },
+   "abwesenheit2WochenSignalVorher": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-11-30",
+    "verzoegerteSchritte": 34,
+    "signaleBetroffen": 25,
+    "summeVerschiebungWerktage": 141,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "fahrgemeinschaft_ausfall#1": 4,
+     "fahrzeug#3": 4,
+     "fahrzeug_nehmen#3": 2,
+     "fahrzeug_rueckgabe#3": 2,
+     "fuehrerschein_kontrolle#3": 3,
+     "nachtrag#1": 1,
+     "neue_baustelle#6": 2,
+     "nichtkonformitaet#2": 3,
+     "tank_kontrolle#4": 1,
+     "unterkunft#6": 1,
+     "unterkunft_einzug#3": 7,
+     "unterweisung_schulung#3": 1
+    }
+   },
+   "kontrolleFenster": {
+    "signale": 69,
+    "abweichungen": 0
+   },
+   "netzBefunde": [
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "projekt_altlasten_steuer",
+     "ablauf": null,
+     "ablaeufe": null
+    },
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "ausschreibung_qm",
+     "ablauf": null,
+     "ablaeufe": null
+    }
+   ],
+   "kaskadenDetail": [
+    {
+     "signal": "ereignis:antrag:auslagen",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:bussgeld",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-23",
+     "werktage": 12,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:versicherung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:wartung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:plan:baustelle_abgeschlossen",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:projektierung:geprueft",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:ausgang_ueberfaellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:eingang",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-15",
+     "werktage": 6,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:storno",
+     "ablaeufe": 3,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-25",
+     "werktage": 33,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:verwaltung:austritt",
+     "ablaeufe": 3,
+     "schritteGeplant": 16,
+     "tiefe": 1,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:antrag_neu",
+     "ablaeufe": 6,
+     "schritteGeplant": 30,
+     "tiefe": 2,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritteGeplant": 28,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:bautagebuch_behinderung",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrzeug_problem",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrzeug_entzogen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_anfrage",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_protokoll",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:krank_aus_durchfuehrung",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ln_akzeptiert",
+     "ablaeufe": 2,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2027-01-11",
+     "werktage": 23,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_absage",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_notfall",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_mitgenommen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_rueckgabe_pruefung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_uebergabe_fehlgeschlagen",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_verlust_ma",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:nichtkonformitaet_qm_neu",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:qm_nachfass",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:tankbeleg_verloren_gemeldet",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_leerstand_warnung",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_vertrag_ablauf",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterweisung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:verlust_nachtraeglich",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:halbjaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:jaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2027-02-10",
+     "werktage": 45,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:monatlich",
+     "ablaeufe": 7,
+     "schritteGeplant": 42,
+     "tiefe": 2,
+     "ende": "2027-02-17",
+     "werktage": 50,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:abwesenheit",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:audit_probe",
+     "ablaeufe": 1,
+     "schritteGeplant": 1,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:aufnahme",
+     "ablaeufe": 4,
+     "schritteGeplant": 19,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:baustellenende",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_fuehrerschein",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_material",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_nachweis",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_tuev",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:neuer_auftrag",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:beleg_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:bestand_niedrig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrt_nach_planaenderung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_tuev_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fuehrerschein_laeuft_ab",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kontrolle_offen",
+     "ablaeufe": 5,
+     "schritteGeplant": 23,
+     "tiefe": 2,
+     "ende": "2027-02-01",
+     "werktage": 38,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kraftstoff_offen",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ln_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:lv_alarm",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-02-02",
+     "werktage": 39,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ma_nicht_planbar",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:material_nicht_bereit",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nachweis_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nk_bewertung_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:pflicht_vor_einsatz",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:tausch_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:unterkunft_fehlt",
+     "ablaeufe": 3,
+     "schritteGeplant": 19,
+     "tiefe": 2,
+     "ende": "2027-02-03",
+     "werktage": 40,
+     "kreise": 0
+    }
+   ],
+   "beispiele": [
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritte": 28,
+     "ende": "2027-01-29",
+     "last": {
+      "einsatzleitung": 6,
+      "sicherung": 2,
+      "verwaltung": 5,
+      "qm": 7,
+      "personal_lohn": 2,
+      "fuhrpark_uebergabe": 1,
+      "tank_ln": 1,
+      "rechnung_unterkunft": 2,
+      "ln_ausgang": 1,
+      "buchhaltung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2027-02-12",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritte": 63,
+     "ende": "2027-02-18",
+     "last": {
+      "rechnungswesen": 1,
+      "sicherung": 5,
+      "fuhrpark_uebergabe": 5,
+      "rechnung_unterkunft": 4,
+      "qm": 12,
+      "einsatzleitung": 13,
+      "material_logistik": 2,
+      "tank_ln": 4,
+      "lager_fuhrpark": 2,
+      "verwaltung": 6,
+      "bilanz_eingang": 3,
+      "buchhaltung": 5,
+      "ln_ausgang": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 5,
+      "blockiert": [
+       "neue_baustelle#6"
+      ],
+      "ende": "2026-12-21"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-02-18",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritte": 12,
+     "ende": "2026-12-16",
+     "last": {
+      "einsatzleitung": 3,
+      "fuhrpark_uebergabe": 3,
+      "rechnung_unterkunft": 3,
+      "lager_fuhrpark": 1,
+      "ln_ausgang": 1,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-31",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritte": 4,
+     "ende": "2026-12-10",
+     "last": {
+      "fuhrpark_uebergabe": 2,
+      "einsatzleitung": 1,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 2,
+      "blockiert": [
+       "fahrzeug_nehmen#3"
+      ],
+      "ende": "2026-12-08"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "fahrzeug_nehmen#3"
+      ],
+      "ende": "2026-12-23",
+      "verschiebungWerktage": 9
+     }
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritte": 13,
+     "ende": "2027-01-15",
+     "last": {
+      "fuhrpark_uebergabe": 3,
+      "einsatzleitung": 2,
+      "lager_fuhrpark": 1,
+      "personal_lohn": 2,
+      "bilanz_eingang": 1,
+      "buchhaltung": 2,
+      "verwaltung": 2
+     },
+     "ohneEL": {
+      "schritteGeplant": 1,
+      "blockiert": [
+       "fahrzeug_schaden#2"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "fahrzeug_schaden#2"
+      ],
+      "ende": "2027-01-29",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritte": 16,
+     "ende": "2027-01-18",
+     "last": {
+      "einsatzleitung": 4,
+      "sicherung": 2,
+      "qm": 6,
+      "ln_ausgang": 1,
+      "buchhaltung": 1,
+      "verwaltung": 2
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2027-02-01",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritte": 3,
+     "ende": "2026-12-08",
+     "last": {
+      "einsatzleitung": 1,
+      "fuhrpark_uebergabe": 1,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "fahrgemeinschaft_ausfall#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "fahrgemeinschaft_ausfall#1"
+      ],
+      "ende": "2026-12-22",
+      "verschiebungWerktage": 10
+     }
+    }
+   ]
+  },
+  "vorschlag_a": {
+   "statisch": {
+    "ablaeufe": 48,
+    "schritte": 227,
+    "einsatzleitung": {
+     "schritte": 32,
+     "ablaeufe": 30,
+     "fristSumme": 43,
+     "ersteSchritte": 10
+    },
+    "sicherung": {
+     "schritte": 9,
+     "ablaeufe": 7,
+     "fristSumme": 20,
+     "ersteSchritte": 2
+    },
+    "fuhrpark_uebergabe": {
+     "schritte": 19,
+     "ablaeufe": 13,
+     "fristSumme": 22,
+     "ersteSchritte": 4
+    },
+    "jeFunktion": {
+     "buchhaltung": {
+      "schritte": 24,
+      "ablaeufe": 22,
+      "fristSumme": 67,
+      "ersteSchritte": 1
+     },
+     "ln_ausgang": {
+      "schritte": 11,
+      "ablaeufe": 9,
+      "fristSumme": 15,
+      "ersteSchritte": 2
+     },
+     "einsatzleitung": {
+      "schritte": 32,
+      "ablaeufe": 30,
+      "fristSumme": 43,
+      "ersteSchritte": 10
+     },
+     "personal_lohn": {
+      "schritte": 17,
+      "ablaeufe": 13,
+      "fristSumme": 61,
+      "ersteSchritte": 3
+     },
+     "verwaltung": {
+      "schritte": 20,
+      "ablaeufe": 14,
+      "fristSumme": 44,
+      "ersteSchritte": 6
+     },
+     "steuer": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 31,
+      "ersteSchritte": 0
+     },
+     "lager_fuhrpark": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 23,
+      "ersteSchritte": 1
+     },
+     "rechnung_unterkunft": {
+      "schritte": 20,
+      "ablaeufe": 13,
+      "fristSumme": 48,
+      "ersteSchritte": 3
+     },
+     "qm": {
+      "schritte": 15,
+      "ablaeufe": 11,
+      "fristSumme": 39,
+      "ersteSchritte": 4
+     },
+     "rechnungswesen": {
+      "schritte": 9,
+      "ablaeufe": 6,
+      "fristSumme": 25,
+      "ersteSchritte": 3
+     },
+     "sicherung": {
+      "schritte": 9,
+      "ablaeufe": 7,
+      "fristSumme": 20,
+      "ersteSchritte": 2
+     },
+     "tank_ln": {
+      "schritte": 16,
+      "ablaeufe": 12,
+      "fristSumme": 32,
+      "ersteSchritte": 4
+     },
+     "bilanz_eingang": {
+      "schritte": 11,
+      "ablaeufe": 11,
+      "fristSumme": 31,
+      "ersteSchritte": 1
+     },
+     "material_logistik": {
+      "schritte": 10,
+      "ablaeufe": 7,
+      "fristSumme": 16,
+      "ersteSchritte": 4
+     },
+     "fuhrpark_uebergabe": {
+      "schritte": 19,
+      "ablaeufe": 13,
+      "fristSumme": 22,
+      "ersteSchritte": 4
+     },
+     "projekt_altlasten_steuer": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     },
+     "ausschreibung_qm": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     }
+    }
+   },
+   "ausfallWirkung": {
+    "einsatzleitung": {
+     "funktion": "einsatzleitung",
+     "ablaeufeBetroffen": 30,
+     "schritteDahinter": 85,
+     "ersteBlockade": [
+      "abwesenheit_ersatz#3",
+      "arbeitsunfall#1",
+      "auslagen#2",
+      "austritt#2",
+      "baustellenende#1",
+      "einsatz_zur_rechnung#1",
+      "fahrgemeinschaft_ausfall#1",
+      "fuehrerschein_kontrolle#3",
+      "ln_anforderung#4",
+      "material_verlust#2",
+      "mitarbeitergespraech#2",
+      "monatsabschluss_lohn#1",
+      "nachtrag#1",
+      "nachweis_ablauf#2",
+      "neue_baustelle#6",
+      "nichtkonformitaet#2",
+      "problem_baustelle#1",
+      "projekt_controlling#2",
+      "qualitaet_baustelle#3",
+      "schicht_tausch#1",
+      "sicherungsplan#2",
+      "strafzettel#3",
+      "tank_beleg_fehlt#2",
+      "tank_kontrolle#4",
+      "unterkunft#1",
+      "unterkunft_einzug#3",
+      "unterkunft_problem#2",
+      "unterweisung_schulung#3",
+      "urlaub_antrag#2",
+      "wochenplan_bestaetigung#1"
+     ],
+     "signaleDerFunktion": 8
+    },
+    "sicherung": {
+     "funktion": "sicherung",
+     "ablaeufeBetroffen": 7,
+     "schritteDahinter": 21,
+     "ersteBlockade": [
+      "arbeitsunfall#2",
+      "mietmaterial#1",
+      "neue_baustelle#2",
+      "nichtkonformitaet#3",
+      "problem_baustelle#2",
+      "qualitaet_baustelle#2",
+      "sicherungsplan#1"
+     ],
+     "signaleDerFunktion": 1
+    },
+    "fuhrpark_uebergabe": {
+     "funktion": "fuhrpark_uebergabe",
+     "ablaeufeBetroffen": 13,
+     "schritteDahinter": 39,
+     "ersteBlockade": [
+      "austritt#3",
+      "baustellenende#2",
+      "fahrgemeinschaft_ausfall#2",
+      "fahrzeug#3",
+      "fahrzeug_nehmen#1",
+      "fahrzeug_rueckgabe#1",
+      "fahrzeug_schaden#1",
+      "fuehrerschein_kontrolle#1",
+      "neue_baustelle#3",
+      "schicht_tausch#2",
+      "strafzettel#2",
+      "tank_kontrolle#2",
+      "wochenplan_bestaetigung#2"
+     ],
+     "signaleDerFunktion": 2
+    }
+   },
+   "kaskaden": {
+    "signale": 69,
+    "schritteGeplant": 787,
+    "lastJeFunktion": {
+     "einsatzleitung": 111,
+     "qm": 110,
+     "fuhrpark_uebergabe": 85,
+     "verwaltung": 83,
+     "buchhaltung": 78,
+     "rechnung_unterkunft": 59,
+     "tank_ln": 47,
+     "bilanz_eingang": 35,
+     "personal_lohn": 31,
+     "ln_ausgang": 31,
+     "sicherung": 30,
+     "material_logistik": 28,
+     "lager_fuhrpark": 26,
+     "rechnungswesen": 18,
+     "steuer": 15
+    },
+    "anteilProzentEL": 14.1,
+    "maxAblaeufeJeKaskade": 12,
+    "mittelAblaeufeJeKaskade": 2.58,
+    "maxWerktage": 51,
+    "mittelWerktage": 18.07,
+    "maxTiefe": 3,
+    "blockierteSchritte": 0,
+    "signaleMitBlockade": 0
+   },
+   "ausfallGanzerZeitraum": {
+    "signale": 69,
+    "schritteGeplant": 199,
+    "lastJeFunktion": {
+     "fuhrpark_uebergabe": 35,
+     "verwaltung": 29,
+     "buchhaltung": 22,
+     "bilanz_eingang": 17,
+     "material_logistik": 15,
+     "lager_fuhrpark": 14,
+     "rechnung_unterkunft": 14,
+     "qm": 12,
+     "tank_ln": 11,
+     "personal_lohn": 8,
+     "steuer": 7,
+     "ln_ausgang": 6,
+     "rechnungswesen": 5,
+     "sicherung": 4
+    },
+    "anteilProzentEL": 0,
+    "maxAblaeufeJeKaskade": 4,
+    "mittelAblaeufeJeKaskade": 1.2,
+    "maxWerktage": 45,
+    "mittelWerktage": 5.88,
+    "maxTiefe": 1,
+    "blockierteSchritte": 54,
+    "signaleMitBlockade": 49
+   },
+   "abwesenheit2Wochen": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-12-07",
+    "verzoegerteSchritte": 46,
+    "signaleBetroffen": 42,
+    "summeVerschiebungWerktage": 362,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 4,
+     "arbeitsunfall#1": 1,
+     "auslagen#2": 1,
+     "austritt#2": 1,
+     "baustellenende#1": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "fahrgemeinschaft_ausfall#1": 3,
+     "fuehrerschein_kontrolle#3": 3,
+     "ln_anforderung#4": 1,
+     "material_verlust#2": 4,
+     "mitarbeitergespraech#2": 1,
+     "monatsabschluss_lohn#1": 1,
+     "nachtrag#1": 1,
+     "nachweis_ablauf#2": 4,
+     "nichtkonformitaet#2": 2,
+     "problem_baustelle#1": 4,
+     "projekt_controlling#2": 1,
+     "qualitaet_baustelle#3": 1,
+     "schicht_tausch#1": 1,
+     "strafzettel#3": 1,
+     "tank_beleg_fehlt#2": 2,
+     "tank_kontrolle#4": 1,
+     "unterkunft#1": 1,
+     "unterkunft_problem#2": 1,
+     "unterweisung_schulung#3": 1,
+     "urlaub_antrag#2": 1,
+     "wochenplan_bestaetigung#1": 1
+    },
+    "detail": [
+     {
+      "signal": "ereignis:antrag:auslagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "ereignis:fuhrpark:bussgeld",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-23",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "ereignis:plan:baustelle_abgeschlossen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "ereignis:verwaltung:austritt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-10",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:antrag_neu",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-13",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:arbeitsunfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-12",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:bautagebuch_behinderung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-08",
+      "endeMit": "2026-12-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:fahrgemeinschaft_fahrer_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-08",
+      "endeMit": "2026-12-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:krank_aus_durchfuehrung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ln_akzeptiert",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-11",
+      "endeMit": "2027-01-25",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_absage",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ma_notfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_uebergabe_fehlgeschlagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_verlust_ma",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:nichtkonformitaet_qm_neu",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:tankbeleg_verloren_gemeldet",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:unterkunft_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-11",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:unterweisung_faellig",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-06",
+      "verschiebungWerktage": 4
+     },
+     {
+      "signal": "glocke:verlust_nachtraeglich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kalender:halbjaehrlich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-29",
+      "verschiebungWerktage": 5
+     },
+     {
+      "signal": "kalender:monatlich",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2027-02-17",
+      "endeMit": "2027-03-01",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kalender:woechentlich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-16",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:abwesenheit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kette:baustellenende",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:erneuerung_fuehrerschein",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-29",
+      "verschiebungWerktage": 5
+     },
+     {
+      "signal": "kette:erneuerung_nachweis",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:beleg_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:fahrt_nach_planaenderung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-08",
+      "endeMit": "2026-12-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:fuehrerschein_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-29",
+      "verschiebungWerktage": 5
+     },
+     {
+      "signal": "regel:kontrolle_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-01",
+      "endeMit": "2027-02-09",
+      "verschiebungWerktage": 6
+     },
+     {
+      "signal": "regel:ln_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "regel:lv_alarm",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-02",
+      "endeMit": "2027-02-16",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:ma_nicht_planbar",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:material_nicht_bereit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:nachweis_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:nk_bewertung_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "regel:pflicht_vor_einsatz",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:schicht_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:tausch_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-22",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:unterkunft_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-03",
+      "endeMit": "2027-02-17",
+      "verschiebungWerktage": 10
+     }
+    ]
+   },
+   "abwesenheit2WochenSignalVorher": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-11-30",
+    "verzoegerteSchritte": 26,
+    "signaleBetroffen": 19,
+    "summeVerschiebungWerktage": 111,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "fahrgemeinschaft_ausfall#1": 4,
+     "fuehrerschein_kontrolle#3": 3,
+     "nachtrag#1": 1,
+     "neue_baustelle#6": 2,
+     "nichtkonformitaet#2": 3,
+     "tank_kontrolle#4": 1,
+     "unterkunft#6": 1,
+     "unterkunft_einzug#3": 7,
+     "unterweisung_schulung#3": 1
+    }
+   },
+   "kontrolleFenster": {
+    "signale": 69,
+    "abweichungen": 0
+   },
+   "netzBefunde": [
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "projekt_altlasten_steuer",
+     "ablauf": null,
+     "ablaeufe": null
+    },
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "ausschreibung_qm",
+     "ablauf": null,
+     "ablaeufe": null
+    }
+   ],
+   "kaskadenDetail": [
+    {
+     "signal": "ereignis:antrag:auslagen",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:bussgeld",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-23",
+     "werktage": 12,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:versicherung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:wartung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:plan:baustelle_abgeschlossen",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:projektierung:geprueft",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:ausgang_ueberfaellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:eingang",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-15",
+     "werktage": 6,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:storno",
+     "ablaeufe": 3,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-25",
+     "werktage": 33,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:verwaltung:austritt",
+     "ablaeufe": 3,
+     "schritteGeplant": 16,
+     "tiefe": 1,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:antrag_neu",
+     "ablaeufe": 6,
+     "schritteGeplant": 30,
+     "tiefe": 2,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritteGeplant": 28,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:bautagebuch_behinderung",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrzeug_problem",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrzeug_entzogen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_anfrage",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_protokoll",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:krank_aus_durchfuehrung",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ln_akzeptiert",
+     "ablaeufe": 2,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2027-01-11",
+     "werktage": 23,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_absage",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_notfall",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_mitgenommen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_rueckgabe_pruefung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_uebergabe_fehlgeschlagen",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_verlust_ma",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:nichtkonformitaet_qm_neu",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:qm_nachfass",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:tankbeleg_verloren_gemeldet",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_leerstand_warnung",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_vertrag_ablauf",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterweisung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:verlust_nachtraeglich",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:halbjaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:jaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2027-02-10",
+     "werktage": 45,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:monatlich",
+     "ablaeufe": 7,
+     "schritteGeplant": 42,
+     "tiefe": 2,
+     "ende": "2027-02-17",
+     "werktage": 50,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:abwesenheit",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:audit_probe",
+     "ablaeufe": 1,
+     "schritteGeplant": 1,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:aufnahme",
+     "ablaeufe": 4,
+     "schritteGeplant": 19,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:baustellenende",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_fuehrerschein",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_material",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_nachweis",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_tuev",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:neuer_auftrag",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:beleg_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:bestand_niedrig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrt_nach_planaenderung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_tuev_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fuehrerschein_laeuft_ab",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kontrolle_offen",
+     "ablaeufe": 5,
+     "schritteGeplant": 23,
+     "tiefe": 2,
+     "ende": "2027-02-01",
+     "werktage": 38,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kraftstoff_offen",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ln_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:lv_alarm",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-02-02",
+     "werktage": 39,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ma_nicht_planbar",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:material_nicht_bereit",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nachweis_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nk_bewertung_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:pflicht_vor_einsatz",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:tausch_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:unterkunft_fehlt",
+     "ablaeufe": 3,
+     "schritteGeplant": 19,
+     "tiefe": 2,
+     "ende": "2027-02-03",
+     "werktage": 40,
+     "kreise": 0
+    }
+   ],
+   "beispiele": [
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritte": 28,
+     "ende": "2027-01-29",
+     "last": {
+      "einsatzleitung": 6,
+      "sicherung": 2,
+      "verwaltung": 5,
+      "qm": 7,
+      "personal_lohn": 2,
+      "fuhrpark_uebergabe": 1,
+      "tank_ln": 1,
+      "rechnung_unterkunft": 2,
+      "ln_ausgang": 1,
+      "buchhaltung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2027-02-12",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritte": 63,
+     "ende": "2027-02-18",
+     "last": {
+      "rechnungswesen": 1,
+      "sicherung": 7,
+      "fuhrpark_uebergabe": 7,
+      "rechnung_unterkunft": 4,
+      "qm": 12,
+      "einsatzleitung": 9,
+      "material_logistik": 2,
+      "tank_ln": 4,
+      "lager_fuhrpark": 2,
+      "verwaltung": 6,
+      "bilanz_eingang": 3,
+      "buchhaltung": 5,
+      "ln_ausgang": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 5,
+      "blockiert": [
+       "neue_baustelle#6"
+      ],
+      "ende": "2026-12-21"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-02-18",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritte": 12,
+     "ende": "2026-12-16",
+     "last": {
+      "einsatzleitung": 2,
+      "fuhrpark_uebergabe": 4,
+      "rechnung_unterkunft": 3,
+      "lager_fuhrpark": 1,
+      "ln_ausgang": 1,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-31",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritte": 4,
+     "ende": "2026-12-10",
+     "last": {
+      "fuhrpark_uebergabe": 3,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 4,
+      "blockiert": [],
+      "ende": "2026-12-10"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2026-12-10",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritte": 13,
+     "ende": "2027-01-15",
+     "last": {
+      "fuhrpark_uebergabe": 4,
+      "lager_fuhrpark": 1,
+      "personal_lohn": 2,
+      "bilanz_eingang": 1,
+      "buchhaltung": 2,
+      "verwaltung": 2,
+      "einsatzleitung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 9,
+      "blockiert": [
+       "strafzettel#3"
+      ],
+      "ende": "2027-01-04"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-01-15",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritte": 16,
+     "ende": "2027-01-18",
+     "last": {
+      "einsatzleitung": 4,
+      "sicherung": 2,
+      "qm": 6,
+      "ln_ausgang": 1,
+      "buchhaltung": 1,
+      "verwaltung": 2
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2027-02-01",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritte": 3,
+     "ende": "2026-12-08",
+     "last": {
+      "einsatzleitung": 1,
+      "fuhrpark_uebergabe": 1,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "fahrgemeinschaft_ausfall#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "fahrgemeinschaft_ausfall#1"
+      ],
+      "ende": "2026-12-22",
+      "verschiebungWerktage": 10
+     }
+    }
+   ]
+  },
+  "empfohlen": {
+   "statisch": {
+    "ablaeufe": 48,
+    "schritte": 227,
+    "einsatzleitung": {
+     "schritte": 29,
+     "ablaeufe": 27,
+     "fristSumme": 41,
+     "ersteSchritte": 9
+    },
+    "sicherung": {
+     "schritte": 9,
+     "ablaeufe": 7,
+     "fristSumme": 20,
+     "ersteSchritte": 2
+    },
+    "fuhrpark_uebergabe": {
+     "schritte": 22,
+     "ablaeufe": 14,
+     "fristSumme": 24,
+     "ersteSchritte": 5
+    },
+    "jeFunktion": {
+     "buchhaltung": {
+      "schritte": 24,
+      "ablaeufe": 22,
+      "fristSumme": 67,
+      "ersteSchritte": 1
+     },
+     "ln_ausgang": {
+      "schritte": 11,
+      "ablaeufe": 9,
+      "fristSumme": 15,
+      "ersteSchritte": 2
+     },
+     "einsatzleitung": {
+      "schritte": 29,
+      "ablaeufe": 27,
+      "fristSumme": 41,
+      "ersteSchritte": 9
+     },
+     "personal_lohn": {
+      "schritte": 17,
+      "ablaeufe": 13,
+      "fristSumme": 61,
+      "ersteSchritte": 3
+     },
+     "verwaltung": {
+      "schritte": 20,
+      "ablaeufe": 14,
+      "fristSumme": 44,
+      "ersteSchritte": 6
+     },
+     "steuer": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 31,
+      "ersteSchritte": 0
+     },
+     "lager_fuhrpark": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 23,
+      "ersteSchritte": 1
+     },
+     "rechnung_unterkunft": {
+      "schritte": 20,
+      "ablaeufe": 13,
+      "fristSumme": 48,
+      "ersteSchritte": 3
+     },
+     "qm": {
+      "schritte": 15,
+      "ablaeufe": 11,
+      "fristSumme": 39,
+      "ersteSchritte": 4
+     },
+     "rechnungswesen": {
+      "schritte": 9,
+      "ablaeufe": 6,
+      "fristSumme": 25,
+      "ersteSchritte": 3
+     },
+     "sicherung": {
+      "schritte": 9,
+      "ablaeufe": 7,
+      "fristSumme": 20,
+      "ersteSchritte": 2
+     },
+     "tank_ln": {
+      "schritte": 16,
+      "ablaeufe": 12,
+      "fristSumme": 32,
+      "ersteSchritte": 4
+     },
+     "bilanz_eingang": {
+      "schritte": 11,
+      "ablaeufe": 11,
+      "fristSumme": 31,
+      "ersteSchritte": 1
+     },
+     "material_logistik": {
+      "schritte": 10,
+      "ablaeufe": 7,
+      "fristSumme": 16,
+      "ersteSchritte": 4
+     },
+     "fuhrpark_uebergabe": {
+      "schritte": 22,
+      "ablaeufe": 14,
+      "fristSumme": 24,
+      "ersteSchritte": 5
+     },
+     "projekt_altlasten_steuer": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     },
+     "ausschreibung_qm": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     }
+    }
+   },
+   "ausfallWirkung": {
+    "einsatzleitung": {
+     "funktion": "einsatzleitung",
+     "ablaeufeBetroffen": 27,
+     "schritteDahinter": 83,
+     "ersteBlockade": [
+      "abwesenheit_ersatz#3",
+      "arbeitsunfall#1",
+      "auslagen#2",
+      "austritt#2",
+      "baustellenende#1",
+      "einsatz_zur_rechnung#1",
+      "ln_anforderung#4",
+      "material_verlust#2",
+      "mitarbeitergespraech#2",
+      "monatsabschluss_lohn#1",
+      "nachtrag#1",
+      "nachweis_ablauf#2",
+      "neue_baustelle#6",
+      "nichtkonformitaet#2",
+      "problem_baustelle#1",
+      "projekt_controlling#2",
+      "qualitaet_baustelle#3",
+      "schicht_tausch#1",
+      "sicherungsplan#2",
+      "strafzettel#3",
+      "tank_beleg_fehlt#2",
+      "tank_kontrolle#4",
+      "unterkunft#1",
+      "unterkunft_problem#2",
+      "unterweisung_schulung#3",
+      "urlaub_antrag#2",
+      "wochenplan_bestaetigung#1"
+     ],
+     "signaleDerFunktion": 8
+    },
+    "sicherung": {
+     "funktion": "sicherung",
+     "ablaeufeBetroffen": 7,
+     "schritteDahinter": 21,
+     "ersteBlockade": [
+      "arbeitsunfall#2",
+      "mietmaterial#1",
+      "neue_baustelle#2",
+      "nichtkonformitaet#3",
+      "problem_baustelle#2",
+      "qualitaet_baustelle#2",
+      "sicherungsplan#1"
+     ],
+     "signaleDerFunktion": 1
+    },
+    "fuhrpark_uebergabe": {
+     "funktion": "fuhrpark_uebergabe",
+     "ablaeufeBetroffen": 14,
+     "schritteDahinter": 40,
+     "ersteBlockade": [
+      "austritt#3",
+      "baustellenende#2",
+      "fahrgemeinschaft_ausfall#1",
+      "fahrzeug#3",
+      "fahrzeug_nehmen#1",
+      "fahrzeug_rueckgabe#1",
+      "fahrzeug_schaden#1",
+      "fuehrerschein_kontrolle#1",
+      "neue_baustelle#3",
+      "schicht_tausch#2",
+      "strafzettel#2",
+      "tank_kontrolle#2",
+      "unterkunft_einzug#3",
+      "wochenplan_bestaetigung#2"
+     ],
+     "signaleDerFunktion": 2
+    }
+   },
+   "kaskaden": {
+    "signale": 69,
+    "schritteGeplant": 787,
+    "lastJeFunktion": {
+     "qm": 110,
+     "fuhrpark_uebergabe": 106,
+     "einsatzleitung": 90,
+     "verwaltung": 83,
+     "buchhaltung": 78,
+     "rechnung_unterkunft": 59,
+     "tank_ln": 47,
+     "bilanz_eingang": 35,
+     "personal_lohn": 31,
+     "ln_ausgang": 31,
+     "sicherung": 30,
+     "material_logistik": 28,
+     "lager_fuhrpark": 26,
+     "rechnungswesen": 18,
+     "steuer": 15
+    },
+    "anteilProzentEL": 11.4,
+    "maxAblaeufeJeKaskade": 12,
+    "mittelAblaeufeJeKaskade": 2.58,
+    "maxWerktage": 51,
+    "mittelWerktage": 18.07,
+    "maxTiefe": 3,
+    "blockierteSchritte": 0,
+    "signaleMitBlockade": 0
+   },
+   "ausfallGanzerZeitraum": {
+    "signale": 69,
+    "schritteGeplant": 221,
+    "lastJeFunktion": {
+     "fuhrpark_uebergabe": 51,
+     "verwaltung": 29,
+     "buchhaltung": 22,
+     "bilanz_eingang": 17,
+     "tank_ln": 17,
+     "material_logistik": 15,
+     "lager_fuhrpark": 14,
+     "rechnung_unterkunft": 14,
+     "qm": 12,
+     "personal_lohn": 8,
+     "steuer": 7,
+     "ln_ausgang": 6,
+     "rechnungswesen": 5,
+     "sicherung": 4
+    },
+    "anteilProzentEL": 0,
+    "maxAblaeufeJeKaskade": 4,
+    "mittelAblaeufeJeKaskade": 1.25,
+    "maxWerktage": 45,
+    "mittelWerktage": 6.14,
+    "maxTiefe": 1,
+    "blockierteSchritte": 47,
+    "signaleMitBlockade": 43
+   },
+   "abwesenheit2Wochen": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-12-07",
+    "verzoegerteSchritte": 40,
+    "signaleBetroffen": 36,
+    "summeVerschiebungWerktage": 317,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 4,
+     "arbeitsunfall#1": 1,
+     "auslagen#2": 1,
+     "austritt#2": 1,
+     "baustellenende#1": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "ln_anforderung#4": 1,
+     "material_verlust#2": 4,
+     "mitarbeitergespraech#2": 1,
+     "monatsabschluss_lohn#1": 1,
+     "nachtrag#1": 1,
+     "nachweis_ablauf#2": 4,
+     "nichtkonformitaet#2": 2,
+     "problem_baustelle#1": 4,
+     "projekt_controlling#2": 1,
+     "qualitaet_baustelle#3": 1,
+     "schicht_tausch#1": 1,
+     "strafzettel#3": 1,
+     "tank_beleg_fehlt#2": 2,
+     "tank_kontrolle#4": 1,
+     "unterkunft#1": 1,
+     "unterkunft_problem#2": 1,
+     "unterweisung_schulung#3": 1,
+     "urlaub_antrag#2": 1,
+     "wochenplan_bestaetigung#1": 1
+    },
+    "detail": [
+     {
+      "signal": "ereignis:antrag:auslagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "ereignis:fuhrpark:bussgeld",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-23",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "ereignis:plan:baustelle_abgeschlossen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "ereignis:verwaltung:austritt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-10",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:antrag_neu",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-13",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:arbeitsunfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-12",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:bautagebuch_behinderung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:krank_aus_durchfuehrung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ln_akzeptiert",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-11",
+      "endeMit": "2027-01-25",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_absage",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ma_notfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_uebergabe_fehlgeschlagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_verlust_ma",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:nichtkonformitaet_qm_neu",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:tankbeleg_verloren_gemeldet",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:unterkunft_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-11",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:unterweisung_faellig",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-06",
+      "verschiebungWerktage": 4
+     },
+     {
+      "signal": "glocke:verlust_nachtraeglich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kalender:monatlich",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2027-02-17",
+      "endeMit": "2027-03-01",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kalender:woechentlich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-16",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:abwesenheit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kette:baustellenende",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:erneuerung_nachweis",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:beleg_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:kontrolle_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-01",
+      "endeMit": "2027-02-09",
+      "verschiebungWerktage": 6
+     },
+     {
+      "signal": "regel:ln_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "regel:lv_alarm",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-02",
+      "endeMit": "2027-02-16",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:ma_nicht_planbar",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:material_nicht_bereit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:nachweis_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:nk_bewertung_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "regel:pflicht_vor_einsatz",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:schicht_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:tausch_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-22",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:unterkunft_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-03",
+      "endeMit": "2027-02-17",
+      "verschiebungWerktage": 10
+     }
+    ]
+   },
+   "abwesenheit2WochenSignalVorher": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-11-30",
+    "verzoegerteSchritte": 12,
+    "signaleBetroffen": 10,
+    "summeVerschiebungWerktage": 46,
+    "maxVerschiebungWerktage": 9,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "nachtrag#1": 1,
+     "neue_baustelle#6": 2,
+     "nichtkonformitaet#2": 3,
+     "tank_kontrolle#4": 1,
+     "unterkunft#6": 1,
+     "unterweisung_schulung#3": 1
+    }
+   },
+   "kontrolleFenster": {
+    "signale": 69,
+    "abweichungen": 0
+   },
+   "netzBefunde": [
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "projekt_altlasten_steuer",
+     "ablauf": null,
+     "ablaeufe": null
+    },
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "ausschreibung_qm",
+     "ablauf": null,
+     "ablaeufe": null
+    }
+   ],
+   "kaskadenDetail": [
+    {
+     "signal": "ereignis:antrag:auslagen",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:bussgeld",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-23",
+     "werktage": 12,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:versicherung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:wartung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:plan:baustelle_abgeschlossen",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:projektierung:geprueft",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:ausgang_ueberfaellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:eingang",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-15",
+     "werktage": 6,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:storno",
+     "ablaeufe": 3,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-25",
+     "werktage": 33,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:verwaltung:austritt",
+     "ablaeufe": 3,
+     "schritteGeplant": 16,
+     "tiefe": 1,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:antrag_neu",
+     "ablaeufe": 6,
+     "schritteGeplant": 30,
+     "tiefe": 2,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritteGeplant": 28,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:bautagebuch_behinderung",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrzeug_problem",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrzeug_entzogen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_anfrage",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_protokoll",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:krank_aus_durchfuehrung",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ln_akzeptiert",
+     "ablaeufe": 2,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2027-01-11",
+     "werktage": 23,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_absage",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_notfall",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_mitgenommen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_rueckgabe_pruefung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_uebergabe_fehlgeschlagen",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_verlust_ma",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:nichtkonformitaet_qm_neu",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:qm_nachfass",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:tankbeleg_verloren_gemeldet",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_leerstand_warnung",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_vertrag_ablauf",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterweisung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:verlust_nachtraeglich",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:halbjaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:jaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2027-02-10",
+     "werktage": 45,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:monatlich",
+     "ablaeufe": 7,
+     "schritteGeplant": 42,
+     "tiefe": 2,
+     "ende": "2027-02-17",
+     "werktage": 50,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:abwesenheit",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:audit_probe",
+     "ablaeufe": 1,
+     "schritteGeplant": 1,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:aufnahme",
+     "ablaeufe": 4,
+     "schritteGeplant": 19,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:baustellenende",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_fuehrerschein",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_material",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_nachweis",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_tuev",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:neuer_auftrag",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:beleg_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:bestand_niedrig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrt_nach_planaenderung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_tuev_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fuehrerschein_laeuft_ab",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kontrolle_offen",
+     "ablaeufe": 5,
+     "schritteGeplant": 23,
+     "tiefe": 2,
+     "ende": "2027-02-01",
+     "werktage": 38,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kraftstoff_offen",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ln_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:lv_alarm",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-02-02",
+     "werktage": 39,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ma_nicht_planbar",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:material_nicht_bereit",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nachweis_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nk_bewertung_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:pflicht_vor_einsatz",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:tausch_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:unterkunft_fehlt",
+     "ablaeufe": 3,
+     "schritteGeplant": 19,
+     "tiefe": 2,
+     "ende": "2027-02-03",
+     "werktage": 40,
+     "kreise": 0
+    }
+   ],
+   "beispiele": [
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritte": 28,
+     "ende": "2027-01-29",
+     "last": {
+      "einsatzleitung": 4,
+      "sicherung": 2,
+      "verwaltung": 5,
+      "qm": 7,
+      "personal_lohn": 2,
+      "fuhrpark_uebergabe": 3,
+      "tank_ln": 1,
+      "rechnung_unterkunft": 2,
+      "ln_ausgang": 1,
+      "buchhaltung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2027-02-12",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritte": 63,
+     "ende": "2027-02-18",
+     "last": {
+      "rechnungswesen": 1,
+      "sicherung": 7,
+      "fuhrpark_uebergabe": 7,
+      "rechnung_unterkunft": 4,
+      "qm": 12,
+      "einsatzleitung": 9,
+      "material_logistik": 2,
+      "tank_ln": 4,
+      "lager_fuhrpark": 2,
+      "verwaltung": 6,
+      "bilanz_eingang": 3,
+      "buchhaltung": 5,
+      "ln_ausgang": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 5,
+      "blockiert": [
+       "neue_baustelle#6"
+      ],
+      "ende": "2026-12-21"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-02-18",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritte": 12,
+     "ende": "2026-12-16",
+     "last": {
+      "einsatzleitung": 1,
+      "fuhrpark_uebergabe": 5,
+      "rechnung_unterkunft": 3,
+      "lager_fuhrpark": 1,
+      "ln_ausgang": 1,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-31",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritte": 4,
+     "ende": "2026-12-10",
+     "last": {
+      "fuhrpark_uebergabe": 3,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 4,
+      "blockiert": [],
+      "ende": "2026-12-10"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2026-12-10",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritte": 13,
+     "ende": "2027-01-15",
+     "last": {
+      "fuhrpark_uebergabe": 4,
+      "lager_fuhrpark": 1,
+      "personal_lohn": 2,
+      "bilanz_eingang": 1,
+      "buchhaltung": 2,
+      "verwaltung": 2,
+      "einsatzleitung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 9,
+      "blockiert": [
+       "strafzettel#3"
+      ],
+      "ende": "2027-01-04"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-01-15",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritte": 16,
+     "ende": "2027-01-18",
+     "last": {
+      "einsatzleitung": 4,
+      "sicherung": 2,
+      "qm": 6,
+      "ln_ausgang": 1,
+      "buchhaltung": 1,
+      "verwaltung": 2
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2027-02-01",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritte": 3,
+     "ende": "2026-12-08",
+     "last": {
+      "fuhrpark_uebergabe": 2,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 3,
+      "blockiert": [],
+      "ende": "2026-12-08"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2026-12-08",
+      "verschiebungWerktage": 0
+     }
+    }
+   ]
+  },
+  "vorschlag_ab": {
+   "statisch": {
+    "ablaeufe": 48,
+    "schritte": 227,
+    "einsatzleitung": {
+     "schritte": 24,
+     "ablaeufe": 23,
+     "fristSumme": 32,
+     "ersteSchritte": 8
+    },
+    "sicherung": {
+     "schritte": 12,
+     "ablaeufe": 8,
+     "fristSumme": 26,
+     "ersteSchritte": 3
+    },
+    "fuhrpark_uebergabe": {
+     "schritte": 24,
+     "ablaeufe": 15,
+     "fristSumme": 27,
+     "ersteSchritte": 5
+    },
+    "jeFunktion": {
+     "buchhaltung": {
+      "schritte": 24,
+      "ablaeufe": 22,
+      "fristSumme": 67,
+      "ersteSchritte": 1
+     },
+     "ln_ausgang": {
+      "schritte": 11,
+      "ablaeufe": 9,
+      "fristSumme": 15,
+      "ersteSchritte": 2
+     },
+     "einsatzleitung": {
+      "schritte": 24,
+      "ablaeufe": 23,
+      "fristSumme": 32,
+      "ersteSchritte": 8
+     },
+     "personal_lohn": {
+      "schritte": 17,
+      "ablaeufe": 13,
+      "fristSumme": 61,
+      "ersteSchritte": 3
+     },
+     "verwaltung": {
+      "schritte": 20,
+      "ablaeufe": 14,
+      "fristSumme": 44,
+      "ersteSchritte": 6
+     },
+     "steuer": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 31,
+      "ersteSchritte": 0
+     },
+     "lager_fuhrpark": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 23,
+      "ersteSchritte": 1
+     },
+     "rechnung_unterkunft": {
+      "schritte": 20,
+      "ablaeufe": 13,
+      "fristSumme": 48,
+      "ersteSchritte": 3
+     },
+     "qm": {
+      "schritte": 15,
+      "ablaeufe": 11,
+      "fristSumme": 39,
+      "ersteSchritte": 4
+     },
+     "rechnungswesen": {
+      "schritte": 9,
+      "ablaeufe": 6,
+      "fristSumme": 25,
+      "ersteSchritte": 3
+     },
+     "sicherung": {
+      "schritte": 12,
+      "ablaeufe": 8,
+      "fristSumme": 26,
+      "ersteSchritte": 3
+     },
+     "tank_ln": {
+      "schritte": 16,
+      "ablaeufe": 12,
+      "fristSumme": 32,
+      "ersteSchritte": 4
+     },
+     "bilanz_eingang": {
+      "schritte": 11,
+      "ablaeufe": 11,
+      "fristSumme": 31,
+      "ersteSchritte": 1
+     },
+     "material_logistik": {
+      "schritte": 10,
+      "ablaeufe": 7,
+      "fristSumme": 16,
+      "ersteSchritte": 4
+     },
+     "fuhrpark_uebergabe": {
+      "schritte": 24,
+      "ablaeufe": 15,
+      "fristSumme": 27,
+      "ersteSchritte": 5
+     },
+     "projekt_altlasten_steuer": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     },
+     "ausschreibung_qm": {
+      "schritte": 0,
+      "ablaeufe": 0,
+      "fristSumme": 0,
+      "ersteSchritte": 0
+     }
+    }
+   },
+   "ausfallWirkung": {
+    "einsatzleitung": {
+     "funktion": "einsatzleitung",
+     "ablaeufeBetroffen": 23,
+     "schritteDahinter": 69,
+     "ersteBlockade": [
+      "abwesenheit_ersatz#3",
+      "arbeitsunfall#1",
+      "auslagen#2",
+      "austritt#2",
+      "baustellenende#1",
+      "einsatz_zur_rechnung#1",
+      "ln_anforderung#4",
+      "material_verlust#2",
+      "mitarbeitergespraech#2",
+      "monatsabschluss_lohn#1",
+      "nachweis_ablauf#2",
+      "neue_baustelle#6",
+      "nichtkonformitaet#2",
+      "problem_baustelle#1",
+      "projekt_controlling#2",
+      "schicht_tausch#1",
+      "sicherungsplan#2",
+      "tank_kontrolle#4",
+      "unterkunft#1",
+      "unterkunft_problem#2",
+      "unterweisung_schulung#3",
+      "urlaub_antrag#2",
+      "wochenplan_bestaetigung#1"
+     ],
+     "signaleDerFunktion": 8
+    },
+    "sicherung": {
+     "funktion": "sicherung",
+     "ablaeufeBetroffen": 8,
+     "schritteDahinter": 27,
+     "ersteBlockade": [
+      "arbeitsunfall#2",
+      "mietmaterial#1",
+      "nachtrag#1",
+      "neue_baustelle#2",
+      "nichtkonformitaet#3",
+      "problem_baustelle#2",
+      "qualitaet_baustelle#2",
+      "sicherungsplan#1"
+     ],
+     "signaleDerFunktion": 1
+    },
+    "fuhrpark_uebergabe": {
+     "funktion": "fuhrpark_uebergabe",
+     "ablaeufeBetroffen": 15,
+     "schritteDahinter": 43,
+     "ersteBlockade": [
+      "austritt#3",
+      "baustellenende#2",
+      "fahrgemeinschaft_ausfall#1",
+      "fahrzeug#3",
+      "fahrzeug_nehmen#1",
+      "fahrzeug_rueckgabe#1",
+      "fahrzeug_schaden#1",
+      "fuehrerschein_kontrolle#1",
+      "neue_baustelle#3",
+      "schicht_tausch#2",
+      "strafzettel#2",
+      "tank_beleg_fehlt#2",
+      "tank_kontrolle#2",
+      "unterkunft_einzug#3",
+      "wochenplan_bestaetigung#2"
+     ],
+     "signaleDerFunktion": 2
+    }
+   },
+   "kaskaden": {
+    "signale": 69,
+    "schritteGeplant": 787,
+    "lastJeFunktion": {
+     "fuhrpark_uebergabe": 112,
+     "qm": 110,
+     "verwaltung": 83,
+     "buchhaltung": 78,
+     "einsatzleitung": 75,
+     "rechnung_unterkunft": 59,
+     "tank_ln": 47,
+     "sicherung": 39,
+     "bilanz_eingang": 35,
+     "personal_lohn": 31,
+     "ln_ausgang": 31,
+     "material_logistik": 28,
+     "lager_fuhrpark": 26,
+     "rechnungswesen": 18,
+     "steuer": 15
+    },
+    "anteilProzentEL": 9.5,
+    "maxAblaeufeJeKaskade": 12,
+    "mittelAblaeufeJeKaskade": 2.58,
+    "maxWerktage": 51,
+    "mittelWerktage": 18.07,
+    "maxTiefe": 3,
+    "blockierteSchritte": 0,
+    "signaleMitBlockade": 0
+   },
+   "ausfallGanzerZeitraum": {
+    "signale": 69,
+    "schritteGeplant": 262,
+    "lastJeFunktion": {
+     "fuhrpark_uebergabe": 57,
+     "verwaltung": 35,
+     "buchhaltung": 31,
+     "tank_ln": 19,
+     "bilanz_eingang": 17,
+     "material_logistik": 15,
+     "rechnung_unterkunft": 15,
+     "qm": 15,
+     "personal_lohn": 14,
+     "lager_fuhrpark": 14,
+     "rechnungswesen": 9,
+     "ln_ausgang": 8,
+     "steuer": 7,
+     "sicherung": 6
+    },
+    "anteilProzentEL": 0,
+    "maxAblaeufeJeKaskade": 4,
+    "mittelAblaeufeJeKaskade": 1.29,
+    "maxWerktage": 45,
+    "mittelWerktage": 7.77,
+    "maxTiefe": 1,
+    "blockierteSchritte": 41,
+    "signaleMitBlockade": 36
+   },
+   "abwesenheit2Wochen": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-12-07",
+    "verzoegerteSchritte": 35,
+    "signaleBetroffen": 31,
+    "summeVerschiebungWerktage": 278,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 4,
+     "arbeitsunfall#1": 1,
+     "auslagen#2": 1,
+     "austritt#2": 1,
+     "baustellenende#1": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "ln_anforderung#4": 1,
+     "material_verlust#2": 4,
+     "mitarbeitergespraech#2": 1,
+     "monatsabschluss_lohn#1": 1,
+     "nachweis_ablauf#2": 4,
+     "nichtkonformitaet#2": 2,
+     "problem_baustelle#1": 4,
+     "projekt_controlling#2": 1,
+     "schicht_tausch#1": 1,
+     "tank_kontrolle#4": 1,
+     "unterkunft#1": 1,
+     "unterkunft_problem#2": 1,
+     "unterweisung_schulung#3": 1,
+     "urlaub_antrag#2": 1,
+     "wochenplan_bestaetigung#1": 1
+    },
+    "detail": [
+     {
+      "signal": "ereignis:antrag:auslagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "ereignis:plan:baustelle_abgeschlossen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "ereignis:verwaltung:austritt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-10",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:antrag_neu",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-13",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:arbeitsunfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-12",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:bautagebuch_behinderung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:krank_aus_durchfuehrung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ln_akzeptiert",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-11",
+      "endeMit": "2027-01-25",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_absage",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ma_notfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_uebergabe_fehlgeschlagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_verlust_ma",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:nichtkonformitaet_qm_neu",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:unterkunft_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-11",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:unterweisung_faellig",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-06",
+      "verschiebungWerktage": 4
+     },
+     {
+      "signal": "glocke:verlust_nachtraeglich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kalender:monatlich",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2027-02-17",
+      "endeMit": "2027-03-01",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kalender:woechentlich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-16",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:abwesenheit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kette:baustellenende",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:erneuerung_nachweis",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:ln_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "regel:ma_nicht_planbar",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:material_nicht_bereit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:nachweis_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:nk_bewertung_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "regel:pflicht_vor_einsatz",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:schicht_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:tausch_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-22",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:unterkunft_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-03",
+      "endeMit": "2027-02-17",
+      "verschiebungWerktage": 10
+     }
+    ]
+   },
+   "abwesenheit2WochenSignalVorher": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-11-30",
+    "verzoegerteSchritte": 11,
+    "signaleBetroffen": 10,
+    "summeVerschiebungWerktage": 42,
+    "maxVerschiebungWerktage": 9,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "neue_baustelle#6": 2,
+     "nichtkonformitaet#2": 3,
+     "tank_kontrolle#4": 1,
+     "unterkunft#6": 1,
+     "unterweisung_schulung#3": 1
+    }
+   },
+   "kontrolleFenster": {
+    "signale": 69,
+    "abweichungen": 0
+   },
+   "netzBefunde": [
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "projekt_altlasten_steuer",
+     "ablauf": null,
+     "ablaeufe": null
+    },
+    {
+     "code": "funktion_ungenutzt",
+     "funktion": "ausschreibung_qm",
+     "ablauf": null,
+     "ablaeufe": null
+    }
+   ],
+   "kaskadenDetail": [
+    {
+     "signal": "ereignis:antrag:auslagen",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:bussgeld",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-23",
+     "werktage": 12,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:versicherung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:wartung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:plan:baustelle_abgeschlossen",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:projektierung:geprueft",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:ausgang_ueberfaellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:eingang",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-15",
+     "werktage": 6,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:storno",
+     "ablaeufe": 3,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-25",
+     "werktage": 33,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:verwaltung:austritt",
+     "ablaeufe": 3,
+     "schritteGeplant": 16,
+     "tiefe": 1,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:antrag_neu",
+     "ablaeufe": 6,
+     "schritteGeplant": 30,
+     "tiefe": 2,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritteGeplant": 28,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:bautagebuch_behinderung",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrzeug_problem",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrzeug_entzogen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_anfrage",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_protokoll",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:krank_aus_durchfuehrung",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ln_akzeptiert",
+     "ablaeufe": 2,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2027-01-11",
+     "werktage": 23,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_absage",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_notfall",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_mitgenommen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_rueckgabe_pruefung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_uebergabe_fehlgeschlagen",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_verlust_ma",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:nichtkonformitaet_qm_neu",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:qm_nachfass",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:tankbeleg_verloren_gemeldet",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_leerstand_warnung",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_vertrag_ablauf",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterweisung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:verlust_nachtraeglich",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:halbjaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:jaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2027-02-10",
+     "werktage": 45,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:monatlich",
+     "ablaeufe": 7,
+     "schritteGeplant": 42,
+     "tiefe": 2,
+     "ende": "2027-02-17",
+     "werktage": 50,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:abwesenheit",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:audit_probe",
+     "ablaeufe": 1,
+     "schritteGeplant": 1,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:aufnahme",
+     "ablaeufe": 4,
+     "schritteGeplant": 19,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:baustellenende",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_fuehrerschein",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_material",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_nachweis",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_tuev",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:neuer_auftrag",
+     "ablaeufe": 12,
+     "schritteGeplant": 63,
+     "tiefe": 3,
+     "ende": "2027-02-18",
+     "werktage": 51,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:beleg_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:bestand_niedrig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrt_nach_planaenderung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_tuev_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fuehrerschein_laeuft_ab",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kontrolle_offen",
+     "ablaeufe": 5,
+     "schritteGeplant": 23,
+     "tiefe": 2,
+     "ende": "2027-02-01",
+     "werktage": 38,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kraftstoff_offen",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ln_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:lv_alarm",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-02-02",
+     "werktage": 39,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ma_nicht_planbar",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:material_nicht_bereit",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nachweis_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nk_bewertung_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:pflicht_vor_einsatz",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:tausch_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:unterkunft_fehlt",
+     "ablaeufe": 3,
+     "schritteGeplant": 19,
+     "tiefe": 2,
+     "ende": "2027-02-03",
+     "werktage": 40,
+     "kreise": 0
+    }
+   ],
+   "beispiele": [
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritte": 28,
+     "ende": "2027-01-29",
+     "last": {
+      "einsatzleitung": 4,
+      "sicherung": 2,
+      "verwaltung": 5,
+      "qm": 7,
+      "personal_lohn": 2,
+      "fuhrpark_uebergabe": 3,
+      "tank_ln": 1,
+      "rechnung_unterkunft": 2,
+      "ln_ausgang": 1,
+      "buchhaltung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2027-02-12",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritte": 63,
+     "ende": "2027-02-18",
+     "last": {
+      "rechnungswesen": 1,
+      "sicherung": 8,
+      "fuhrpark_uebergabe": 7,
+      "rechnung_unterkunft": 4,
+      "qm": 12,
+      "einsatzleitung": 8,
+      "material_logistik": 2,
+      "tank_ln": 4,
+      "lager_fuhrpark": 2,
+      "verwaltung": 6,
+      "bilanz_eingang": 3,
+      "buchhaltung": 5,
+      "ln_ausgang": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 5,
+      "blockiert": [
+       "neue_baustelle#6"
+      ],
+      "ende": "2026-12-21"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-02-18",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 3,
+     "schritte": 12,
+     "ende": "2026-12-16",
+     "last": {
+      "einsatzleitung": 1,
+      "fuhrpark_uebergabe": 5,
+      "rechnung_unterkunft": 3,
+      "lager_fuhrpark": 1,
+      "ln_ausgang": 1,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "wochenplan_bestaetigung#1"
+      ],
+      "ende": "2026-12-31",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritte": 4,
+     "ende": "2026-12-10",
+     "last": {
+      "fuhrpark_uebergabe": 3,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 4,
+      "blockiert": [],
+      "ende": "2026-12-10"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2026-12-10",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritte": 13,
+     "ende": "2027-01-15",
+     "last": {
+      "fuhrpark_uebergabe": 5,
+      "lager_fuhrpark": 1,
+      "personal_lohn": 2,
+      "bilanz_eingang": 1,
+      "buchhaltung": 2,
+      "verwaltung": 2
+     },
+     "ohneEL": {
+      "schritteGeplant": 13,
+      "blockiert": [],
+      "ende": "2027-01-15"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-01-15",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritte": 16,
+     "ende": "2027-01-18",
+     "last": {
+      "einsatzleitung": 3,
+      "sicherung": 3,
+      "qm": 6,
+      "ln_ausgang": 1,
+      "buchhaltung": 1,
+      "verwaltung": 2
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2027-02-01",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritte": 3,
+     "ende": "2026-12-08",
+     "last": {
+      "fuhrpark_uebergabe": 2,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 3,
+      "blockiert": [],
+      "ende": "2026-12-08"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2026-12-08",
+      "verschiebungWerktage": 0
+     }
+    }
+   ]
+  },
+  "empfohlen_mit_qe": {
+   "statisch": {
+    "ablaeufe": 53,
+    "schritte": 250,
+    "einsatzleitung": {
+     "schritte": 29,
+     "ablaeufe": 27,
+     "fristSumme": 41,
+     "ersteSchritte": 9
+    },
+    "sicherung": {
+     "schritte": 10,
+     "ablaeufe": 8,
+     "fristSumme": 23,
+     "ersteSchritte": 2
+    },
+    "fuhrpark_uebergabe": {
+     "schritte": 22,
+     "ablaeufe": 14,
+     "fristSumme": 24,
+     "ersteSchritte": 5
+    },
+    "jeFunktion": {
+     "buchhaltung": {
+      "schritte": 26,
+      "ablaeufe": 23,
+      "fristSumme": 72,
+      "ersteSchritte": 1
+     },
+     "ln_ausgang": {
+      "schritte": 11,
+      "ablaeufe": 9,
+      "fristSumme": 15,
+      "ersteSchritte": 2
+     },
+     "einsatzleitung": {
+      "schritte": 29,
+      "ablaeufe": 27,
+      "fristSumme": 41,
+      "ersteSchritte": 9
+     },
+     "personal_lohn": {
+      "schritte": 17,
+      "ablaeufe": 13,
+      "fristSumme": 61,
+      "ersteSchritte": 3
+     },
+     "verwaltung": {
+      "schritte": 20,
+      "ablaeufe": 14,
+      "fristSumme": 44,
+      "ersteSchritte": 6
+     },
+     "steuer": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 31,
+      "ersteSchritte": 0
+     },
+     "lager_fuhrpark": {
+      "schritte": 7,
+      "ablaeufe": 7,
+      "fristSumme": 23,
+      "ersteSchritte": 1
+     },
+     "rechnung_unterkunft": {
+      "schritte": 20,
+      "ablaeufe": 13,
+      "fristSumme": 48,
+      "ersteSchritte": 3
+     },
+     "qm": {
+      "schritte": 17,
+      "ablaeufe": 12,
+      "fristSumme": 47,
+      "ersteSchritte": 4
+     },
+     "rechnungswesen": {
+      "schritte": 12,
+      "ablaeufe": 8,
+      "fristSumme": 33,
+      "ersteSchritte": 3
+     },
+     "sicherung": {
+      "schritte": 10,
+      "ablaeufe": 8,
+      "fristSumme": 23,
+      "ersteSchritte": 2
+     },
+     "tank_ln": {
+      "schritte": 16,
+      "ablaeufe": 12,
+      "fristSumme": 32,
+      "ersteSchritte": 4
+     },
+     "bilanz_eingang": {
+      "schritte": 11,
+      "ablaeufe": 11,
+      "fristSumme": 31,
+      "ersteSchritte": 1
+     },
+     "material_logistik": {
+      "schritte": 10,
+      "ablaeufe": 7,
+      "fristSumme": 16,
+      "ersteSchritte": 4
+     },
+     "fuhrpark_uebergabe": {
+      "schritte": 22,
+      "ablaeufe": 14,
+      "fristSumme": 24,
+      "ersteSchritte": 5
+     },
+     "projekt_altlasten_steuer": {
+      "schritte": 9,
+      "ablaeufe": 4,
+      "fristSumme": 42,
+      "ersteSchritte": 3
+     },
+     "ausschreibung_qm": {
+      "schritte": 6,
+      "ablaeufe": 3,
+      "fristSumme": 25,
+      "ersteSchritte": 2
+     }
+    }
+   },
+   "ausfallWirkung": {
+    "einsatzleitung": {
+     "funktion": "einsatzleitung",
+     "ablaeufeBetroffen": 27,
+     "schritteDahinter": 84,
+     "ersteBlockade": [
+      "abwesenheit_ersatz#3",
+      "arbeitsunfall#1",
+      "auslagen#2",
+      "austritt#2",
+      "baustellenende#1",
+      "einsatz_zur_rechnung#1",
+      "ln_anforderung#4",
+      "material_verlust#2",
+      "mitarbeitergespraech#2",
+      "monatsabschluss_lohn#1",
+      "nachtrag#1",
+      "nachweis_ablauf#2",
+      "neue_baustelle#6",
+      "nichtkonformitaet#2",
+      "problem_baustelle#1",
+      "projekt_controlling#2",
+      "qualitaet_baustelle#3",
+      "schicht_tausch#1",
+      "sicherungsplan#2",
+      "strafzettel#3",
+      "tank_beleg_fehlt#2",
+      "tank_kontrolle#4",
+      "unterkunft#1",
+      "unterkunft_problem#2",
+      "unterweisung_schulung#3",
+      "urlaub_antrag#2",
+      "wochenplan_bestaetigung#1"
+     ],
+     "signaleDerFunktion": 8
+    },
+    "sicherung": {
+     "funktion": "sicherung",
+     "ablaeufeBetroffen": 8,
+     "schritteDahinter": 25,
+     "ersteBlockade": [
+      "arbeitsunfall#2",
+      "mietmaterial#1",
+      "neue_baustelle#2",
+      "nichtkonformitaet#3",
+      "problem_baustelle#2",
+      "qualitaet_baustelle#2",
+      "sicherungsplan#1",
+      "ausschreibung_angebot#3"
+     ],
+     "signaleDerFunktion": 1
+    },
+    "fuhrpark_uebergabe": {
+     "funktion": "fuhrpark_uebergabe",
+     "ablaeufeBetroffen": 14,
+     "schritteDahinter": 41,
+     "ersteBlockade": [
+      "austritt#3",
+      "baustellenende#2",
+      "fahrgemeinschaft_ausfall#1",
+      "fahrzeug#3",
+      "fahrzeug_nehmen#1",
+      "fahrzeug_rueckgabe#1",
+      "fahrzeug_schaden#1",
+      "fuehrerschein_kontrolle#1",
+      "neue_baustelle#3",
+      "schicht_tausch#2",
+      "strafzettel#2",
+      "tank_kontrolle#2",
+      "unterkunft_einzug#3",
+      "wochenplan_bestaetigung#2"
+     ],
+     "signaleDerFunktion": 2
+    },
+    "projekt_altlasten_steuer": {
+     "funktion": "projekt_altlasten_steuer",
+     "ablaeufeBetroffen": 4,
+     "schritteDahinter": 8,
+     "ersteBlockade": [
+      "jahresabschluss#6",
+      "steuer_finanzamt#1",
+      "altfall_klaerung#1",
+      "projekt_wochenstatus#1"
+     ],
+     "signaleDerFunktion": 0
+    },
+    "ausschreibung_qm": {
+     "funktion": "ausschreibung_qm",
+     "ablaeufeBetroffen": 3,
+     "schritteDahinter": 8,
+     "ersteBlockade": [
+      "neue_baustelle#7",
+      "ausschreibung_angebot#1",
+      "qm_jahresbewertung#1"
+     ],
+     "signaleDerFunktion": 0
+    }
+   },
+   "kaskaden": {
+    "signale": 72,
+    "schritteGeplant": 892,
+    "lastJeFunktion": {
+     "qm": 128,
+     "fuhrpark_uebergabe": 113,
+     "einsatzleitung": 100,
+     "buchhaltung": 90,
+     "verwaltung": 89,
+     "rechnung_unterkunft": 64,
+     "tank_ln": 51,
+     "bilanz_eingang": 38,
+     "sicherung": 38,
+     "ln_ausgang": 34,
+     "personal_lohn": 31,
+     "material_logistik": 30,
+     "lager_fuhrpark": 28,
+     "rechnungswesen": 26,
+     "steuer": 15,
+     "projekt_altlasten_steuer": 9,
+     "ausschreibung_qm": 8
+    },
+    "anteilProzentEL": 11.2,
+    "maxAblaeufeJeKaskade": 13,
+    "mittelAblaeufeJeKaskade": 2.76,
+    "maxWerktage": 70,
+    "mittelWerktage": 19.71,
+    "maxTiefe": 4,
+    "blockierteSchritte": 0,
+    "signaleMitBlockade": 0
+   },
+   "ausfallGanzerZeitraum": {
+    "signale": 72,
+    "schritteGeplant": 254,
+    "lastJeFunktion": {
+     "fuhrpark_uebergabe": 52,
+     "verwaltung": 29,
+     "buchhaltung": 26,
+     "qm": 19,
+     "bilanz_eingang": 17,
+     "tank_ln": 17,
+     "material_logistik": 15,
+     "rechnung_unterkunft": 15,
+     "lager_fuhrpark": 14,
+     "rechnungswesen": 9,
+     "projekt_altlasten_steuer": 9,
+     "personal_lohn": 8,
+     "steuer": 7,
+     "sicherung": 6,
+     "ln_ausgang": 6,
+     "ausschreibung_qm": 5
+    },
+    "anteilProzentEL": 0,
+    "maxAblaeufeJeKaskade": 4,
+    "mittelAblaeufeJeKaskade": 1.32,
+    "maxWerktage": 55,
+    "mittelWerktage": 7.06,
+    "maxTiefe": 1,
+    "blockierteSchritte": 49,
+    "signaleMitBlockade": 44
+   },
+   "abwesenheit2Wochen": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-12-07",
+    "verzoegerteSchritte": 41,
+    "signaleBetroffen": 36,
+    "summeVerschiebungWerktage": 312,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 4,
+     "arbeitsunfall#1": 1,
+     "auslagen#2": 1,
+     "austritt#2": 1,
+     "baustellenende#1": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "ln_anforderung#4": 1,
+     "material_verlust#2": 4,
+     "mitarbeitergespraech#2": 1,
+     "monatsabschluss_lohn#1": 1,
+     "nachtrag#1": 2,
+     "nachweis_ablauf#2": 4,
+     "nichtkonformitaet#2": 2,
+     "problem_baustelle#1": 4,
+     "projekt_controlling#2": 1,
+     "qualitaet_baustelle#3": 1,
+     "schicht_tausch#1": 1,
+     "strafzettel#3": 1,
+     "tank_beleg_fehlt#2": 2,
+     "tank_kontrolle#4": 1,
+     "unterkunft#1": 1,
+     "unterkunft_problem#2": 1,
+     "unterweisung_schulung#3": 1,
+     "urlaub_antrag#2": 1,
+     "wochenplan_bestaetigung#1": 1
+    },
+    "detail": [
+     {
+      "signal": "ereignis:antrag:auslagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "ereignis:fuhrpark:bussgeld",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-23",
+      "endeMit": "2027-01-05",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "ereignis:plan:baustelle_abgeschlossen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "ereignis:verwaltung:austritt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-10",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:antrag_neu",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-13",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:arbeitsunfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-12",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:bautagebuch_behinderung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:krank_aus_durchfuehrung",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ln_akzeptiert",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-11",
+      "endeMit": "2027-01-25",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_absage",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:ma_notfall",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:ma_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_uebergabe_fehlgeschlagen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:material_verlust_ma",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "glocke:nichtkonformitaet_qm_neu",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:tankbeleg_verloren_gemeldet",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "glocke:unterkunft_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-29",
+      "endeMit": "2027-02-11",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "glocke:unterweisung_faellig",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-30",
+      "endeMit": "2027-01-06",
+      "verschiebungWerktage": 4
+     },
+     {
+      "signal": "glocke:verlust_nachtraeglich",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kalender:monatlich",
+      "verzoegerteSchritte": 3,
+      "endeOhne": "2027-02-17",
+      "endeMit": "2027-03-01",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kalender:woechentlich",
+      "verzoegerteSchritte": 2,
+      "endeOhne": "2027-02-09",
+      "endeMit": "2027-02-16",
+      "verschiebungWerktage": 5
+     },
+     {
+      "signal": "kette:abwesenheit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-18",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "kette:baustellenende",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-08",
+      "endeMit": "2027-01-22",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "kette:erneuerung_nachweis",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:beleg_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-24",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:kontrolle_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-01",
+      "endeMit": "2027-02-09",
+      "verschiebungWerktage": 6
+     },
+     {
+      "signal": "regel:ln_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-21",
+      "endeMit": "2026-12-31",
+      "verschiebungWerktage": 7
+     },
+     {
+      "signal": "regel:lv_alarm",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-02",
+      "endeMit": "2027-02-16",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:ma_nicht_planbar",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:material_nicht_bereit",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-05",
+      "endeMit": "2027-01-19",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:nachweis_laeuft_ab",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:nk_bewertung_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-13",
+      "endeMit": "2027-01-26",
+      "verschiebungWerktage": 9
+     },
+     {
+      "signal": "regel:pflicht_vor_einsatz",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-17",
+      "endeMit": "2026-12-30",
+      "verschiebungWerktage": 8
+     },
+     {
+      "signal": "regel:schicht_problem",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-01-18",
+      "endeMit": "2027-02-01",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:tausch_offen",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2026-12-22",
+      "endeMit": "2027-01-07",
+      "verschiebungWerktage": 10
+     },
+     {
+      "signal": "regel:unterkunft_fehlt",
+      "verzoegerteSchritte": 1,
+      "endeOhne": "2027-02-03",
+      "endeMit": "2027-02-17",
+      "verschiebungWerktage": 10
+     }
+    ]
+   },
+   "abwesenheit2WochenSignalVorher": {
+    "fenster": {
+     "funktion": "einsatzleitung",
+     "von": "2026-12-07",
+     "bis": "2026-12-18"
+    },
+    "am": "2026-11-30",
+    "verzoegerteSchritte": 13,
+    "signaleBetroffen": 11,
+    "summeVerschiebungWerktage": 56,
+    "maxVerschiebungWerktage": 10,
+    "wartendeSchritte": {
+     "abwesenheit_ersatz#3": 2,
+     "einsatz_zur_rechnung#1": 1,
+     "nachtrag#1": 2,
+     "neue_baustelle#6": 2,
+     "nichtkonformitaet#2": 3,
+     "tank_kontrolle#4": 1,
+     "unterkunft#6": 1,
+     "unterweisung_schulung#3": 1
+    }
+   },
+   "kontrolleFenster": {
+    "signale": 72,
+    "abweichungen": 0
+   },
+   "netzBefunde": [],
+   "kaskadenDetail": [
+    {
+     "signal": "ereignis:antrag:auslagen",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:bussgeld",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-23",
+     "werktage": 12,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:versicherung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:fuhrpark:wartung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:plan:baustelle_abgeschlossen",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:projektierung:geprueft",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:ausgang_ueberfaellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:eingang",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-15",
+     "werktage": 6,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:rechnung:storno",
+     "ablaeufe": 3,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-25",
+     "werktage": 33,
+     "kreise": 0
+    },
+    {
+     "signal": "ereignis:verwaltung:austritt",
+     "ablaeufe": 3,
+     "schritteGeplant": 16,
+     "tiefe": 1,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:antrag_neu",
+     "ablaeufe": 6,
+     "schritteGeplant": 30,
+     "tiefe": 2,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritteGeplant": 28,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:bautagebuch_behinderung",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrzeug_problem",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fahrzeug_entzogen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_anfrage",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:fz_protokoll",
+     "ablaeufe": 2,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-15",
+     "werktage": 27,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:krank_aus_durchfuehrung",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ln_akzeptiert",
+     "ablaeufe": 2,
+     "schritteGeplant": 12,
+     "tiefe": 1,
+     "ende": "2027-01-11",
+     "werktage": 23,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_absage",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_notfall",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:ma_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritteGeplant": 64,
+     "tiefe": 3,
+     "ende": "2027-02-25",
+     "werktage": 56,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_mitgenommen",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_rueckgabe_pruefung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-11",
+     "werktage": 4,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_uebergabe_fehlgeschlagen",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:material_verlust_ma",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:nichtkonformitaet_qm_neu",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:qm_nachfass",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:tankbeleg_verloren_gemeldet",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_leerstand_warnung",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 18,
+     "tiefe": 2,
+     "ende": "2027-01-29",
+     "werktage": 37,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterkunft_vertrag_ablauf",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:unterweisung_faellig",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-30",
+     "werktage": 16,
+     "kreise": 0
+    },
+    {
+     "signal": "glocke:verlust_nachtraeglich",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "hand:altfall",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2027-01-21",
+     "werktage": 31,
+     "kreise": 0
+    },
+    {
+     "signal": "hand:ausschreibung",
+     "ablaeufe": 13,
+     "schritteGeplant": 70,
+     "tiefe": 4,
+     "ende": "2027-03-17",
+     "werktage": 70,
+     "kreise": 0
+    },
+    {
+     "signal": "hand:finanzamt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-28",
+     "werktage": 14,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:halbjaehrlich",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:jaehrlich",
+     "ablaeufe": 4,
+     "schritteGeplant": 14,
+     "tiefe": 1,
+     "ende": "2027-02-24",
+     "werktage": 55,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:monatlich",
+     "ablaeufe": 7,
+     "schritteGeplant": 42,
+     "tiefe": 2,
+     "ende": "2027-02-17",
+     "werktage": 50,
+     "kreise": 0
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 6,
+     "schritteGeplant": 26,
+     "tiefe": 2,
+     "ende": "2027-02-09",
+     "werktage": 44,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:abwesenheit",
+     "ablaeufe": 3,
+     "schritteGeplant": 10,
+     "tiefe": 1,
+     "ende": "2026-12-18",
+     "werktage": 9,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:audit_probe",
+     "ablaeufe": 1,
+     "schritteGeplant": 1,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:aufnahme",
+     "ablaeufe": 4,
+     "schritteGeplant": 19,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:baustellenende",
+     "ablaeufe": 4,
+     "schritteGeplant": 15,
+     "tiefe": 1,
+     "ende": "2027-01-08",
+     "werktage": 22,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_fuehrerschein",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_material",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_nachweis",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:erneuerung_tuev",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "kette:neuer_auftrag",
+     "ablaeufe": 12,
+     "schritteGeplant": 64,
+     "tiefe": 3,
+     "ende": "2027-02-25",
+     "werktage": 56,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:beleg_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-24",
+     "werktage": 13,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:bestand_niedrig",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrt_nach_planaenderung",
+     "ablaeufe": 1,
+     "schritteGeplant": 3,
+     "tiefe": 0,
+     "ende": "2026-12-08",
+     "werktage": 1,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-10",
+     "werktage": 3,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fahrzeug_tuev_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 6,
+     "tiefe": 0,
+     "ende": "2026-12-29",
+     "werktage": 15,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:fuehrerschein_laeuft_ab",
+     "ablaeufe": 2,
+     "schritteGeplant": 6,
+     "tiefe": 1,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kontrolle_offen",
+     "ablaeufe": 5,
+     "schritteGeplant": 23,
+     "tiefe": 2,
+     "ende": "2027-02-01",
+     "werktage": 38,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:kraftstoff_offen",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-16",
+     "werktage": 7,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ln_fehlt",
+     "ablaeufe": 1,
+     "schritteGeplant": 5,
+     "tiefe": 0,
+     "ende": "2026-12-21",
+     "werktage": 10,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:lv_alarm",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-02-02",
+     "werktage": 39,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:ma_nicht_planbar",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:material_nicht_bereit",
+     "ablaeufe": 2,
+     "schritteGeplant": 11,
+     "tiefe": 1,
+     "ende": "2027-01-05",
+     "werktage": 19,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nachweis_laeuft_ab",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:nk_bewertung_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 13,
+     "tiefe": 1,
+     "ende": "2027-01-13",
+     "werktage": 25,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:pflicht_vor_einsatz",
+     "ablaeufe": 1,
+     "schritteGeplant": 4,
+     "tiefe": 0,
+     "ende": "2026-12-17",
+     "werktage": 8,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2027-01-18",
+     "werktage": 28,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:tausch_offen",
+     "ablaeufe": 4,
+     "schritteGeplant": 16,
+     "tiefe": 2,
+     "ende": "2026-12-22",
+     "werktage": 11,
+     "kreise": 0
+    },
+    {
+     "signal": "regel:unterkunft_fehlt",
+     "ablaeufe": 3,
+     "schritteGeplant": 19,
+     "tiefe": 2,
+     "ende": "2027-02-03",
+     "werktage": 40,
+     "kreise": 0
+    }
+   ],
+   "beispiele": [
+    {
+     "signal": "glocke:arbeitsunfall",
+     "ablaeufe": 8,
+     "schritte": 28,
+     "ende": "2027-01-29",
+     "last": {
+      "einsatzleitung": 4,
+      "sicherung": 2,
+      "verwaltung": 5,
+      "qm": 7,
+      "personal_lohn": 2,
+      "fuhrpark_uebergabe": 3,
+      "tank_ln": 1,
+      "rechnung_unterkunft": 2,
+      "ln_ausgang": 1,
+      "buchhaltung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "arbeitsunfall#1"
+      ],
+      "ende": "2027-02-12",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:machbarkeit_angenommen",
+     "ablaeufe": 12,
+     "schritte": 64,
+     "ende": "2027-02-25",
+     "last": {
+      "rechnungswesen": 1,
+      "sicherung": 7,
+      "fuhrpark_uebergabe": 7,
+      "rechnung_unterkunft": 4,
+      "qm": 12,
+      "einsatzleitung": 9,
+      "ausschreibung_qm": 1,
+      "material_logistik": 2,
+      "tank_ln": 4,
+      "lager_fuhrpark": 2,
+      "verwaltung": 6,
+      "bilanz_eingang": 3,
+      "buchhaltung": 5,
+      "ln_ausgang": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 5,
+      "blockiert": [
+       "neue_baustelle#6"
+      ],
+      "ende": "2026-12-21"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-02-25",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "kalender:woechentlich",
+     "ablaeufe": 6,
+     "schritte": 26,
+     "ende": "2027-02-09",
+     "last": {
+      "projekt_altlasten_steuer": 2,
+      "einsatzleitung": 2,
+      "fuhrpark_uebergabe": 5,
+      "rechnungswesen": 5,
+      "rechnung_unterkunft": 4,
+      "lager_fuhrpark": 1,
+      "ln_ausgang": 3,
+      "tank_ln": 1,
+      "buchhaltung": 3
+     },
+     "ohneEL": {
+      "schritteGeplant": 3,
+      "blockiert": [
+       "wochenplan_bestaetigung#1",
+       "nachtrag#1"
+      ],
+      "ende": "2026-12-14"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "wochenplan_bestaetigung#1",
+       "nachtrag#1"
+      ],
+      "ende": "2027-02-16",
+      "verschiebungWerktage": 5
+     }
+    },
+    {
+     "signal": "regel:fahrzeug_bedarf",
+     "ablaeufe": 1,
+     "schritte": 4,
+     "ende": "2026-12-10",
+     "last": {
+      "fuhrpark_uebergabe": 3,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 4,
+      "blockiert": [],
+      "ende": "2026-12-10"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2026-12-10",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "glocke:fz_panne",
+     "ablaeufe": 2,
+     "schritte": 13,
+     "ende": "2027-01-15",
+     "last": {
+      "fuhrpark_uebergabe": 4,
+      "lager_fuhrpark": 1,
+      "personal_lohn": 2,
+      "bilanz_eingang": 1,
+      "buchhaltung": 2,
+      "verwaltung": 2,
+      "einsatzleitung": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 9,
+      "blockiert": [
+       "strafzettel#3"
+      ],
+      "ende": "2027-01-04"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2027-01-15",
+      "verschiebungWerktage": 0
+     }
+    },
+    {
+     "signal": "regel:schicht_problem",
+     "ablaeufe": 5,
+     "schritte": 16,
+     "ende": "2027-01-18",
+     "last": {
+      "einsatzleitung": 4,
+      "sicherung": 2,
+      "qm": 6,
+      "ln_ausgang": 1,
+      "buchhaltung": 1,
+      "verwaltung": 2
+     },
+     "ohneEL": {
+      "schritteGeplant": 0,
+      "blockiert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2026-12-07"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [
+       "problem_baustelle#1"
+      ],
+      "ende": "2027-02-01",
+      "verschiebungWerktage": 10
+     }
+    },
+    {
+     "signal": "glocke:fahrgemeinschaft_fahrer_ausgefallen",
+     "ablaeufe": 1,
+     "schritte": 3,
+     "ende": "2026-12-08",
+     "last": {
+      "fuhrpark_uebergabe": 2,
+      "tank_ln": 1
+     },
+     "ohneEL": {
+      "schritteGeplant": 3,
+      "blockiert": [],
+      "ende": "2026-12-08"
+     },
+     "abwesenheit2Wochen": {
+      "verzoegert": [],
+      "ende": "2026-12-08",
+      "verschiebungWerktage": 0
+     }
+    }
+   ]
+  }
+ },
+ "anker": {
+  "verschiebungA": [
+   {
+    "schritt": "fahrzeug#3",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 5,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 85
+   },
+   {
+    "schritt": "fahrzeug_nehmen#3",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 5,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.65,
+    "umgezogen": false,
+    "titelLaenge": 96
+   },
+   {
+    "schritt": "fahrzeug_rueckgabe#3",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 5,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 89
+   },
+   {
+    "schritt": "fahrzeug_schaden#2",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 5,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.65,
+    "umgezogen": false,
+    "titelLaenge": 109
+   },
+   {
+    "schritt": "mietmaterial#1",
+    "modellFunktion": "sicherung",
+    "ankerFunktion": "sicherung",
+    "aufgabePosition": 1,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.53,
+    "umgezogen": false,
+    "titelLaenge": 78
+   },
+   {
+    "schritt": "sicherungsplan#4",
+    "modellFunktion": "sicherung",
+    "ankerFunktion": "sicherung",
+    "aufgabePosition": 2,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.63,
+    "umgezogen": false,
+    "titelLaenge": 80
+   }
+  ],
+  "verschiebungB": [
+   {
+    "schritt": "fahrgemeinschaft_ausfall#1",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 1,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.67,
+    "umgezogen": false,
+    "titelLaenge": 115
+   },
+   {
+    "schritt": "fuehrerschein_kontrolle#3",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 6,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.65,
+    "umgezogen": false,
+    "titelLaenge": 92
+   },
+   {
+    "schritt": "unterkunft_einzug#3",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 1,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.76,
+    "umgezogen": false,
+    "titelLaenge": 111
+   },
+   {
+    "schritt": "strafzettel#3",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 4,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.75,
+    "umgezogen": false,
+    "titelLaenge": 101
+   },
+   {
+    "schritt": "tank_beleg_fehlt#2",
+    "modellFunktion": "fuhrpark_uebergabe",
+    "ankerFunktion": "fuhrpark_uebergabe",
+    "aufgabePosition": 7,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.61,
+    "umgezogen": false,
+    "titelLaenge": 91
+   },
+   {
+    "schritt": "nachtrag#1",
+    "modellFunktion": "sicherung",
+    "ankerFunktion": "sicherung",
+    "aufgabePosition": 2,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.58,
+    "umgezogen": false,
+    "titelLaenge": 80
+   },
+   {
+    "schritt": "qualitaet_baustelle#3",
+    "modellFunktion": "sicherung",
+    "ankerFunktion": "sicherung",
+    "aufgabePosition": 2,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 62
+   },
+   {
+    "schritt": "problem_baustelle#3",
+    "modellFunktion": "sicherung",
+    "ankerFunktion": "sicherung",
+    "aufgabePosition": 2,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.58,
+    "umgezogen": false,
+    "titelLaenge": 69
+   }
+  ],
+  "qe": [
+   {
+    "schritt": "ausschreibung_angebot#1",
+    "modellFunktion": "ausschreibung_qm",
+    "ankerFunktion": "ausschreibung_qm",
+    "aufgabePosition": 6,
+    "aufgabeNeu": true,
+    "sicherheit": "vorschlag",
+    "naehe": 0.61,
+    "umgezogen": false,
+    "titelLaenge": 112
+   },
+   {
+    "schritt": "ausschreibung_angebot#2",
+    "modellFunktion": "rechnungswesen",
+    "ankerFunktion": "rechnungswesen",
+    "aufgabePosition": 12,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 83
+   },
+   {
+    "schritt": "ausschreibung_angebot#3",
+    "modellFunktion": "sicherung",
+    "ankerFunktion": "sicherung",
+    "aufgabePosition": 1,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 71
+   },
+   {
+    "schritt": "ausschreibung_angebot#4",
+    "modellFunktion": "rechnungswesen",
+    "ankerFunktion": "rechnungswesen",
+    "aufgabePosition": 3,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.58,
+    "umgezogen": false,
+    "titelLaenge": 72
+   },
+   {
+    "schritt": "ausschreibung_angebot#5",
+    "modellFunktion": "ausschreibung_qm",
+    "ankerFunktion": "ausschreibung_qm",
+    "aufgabePosition": 4,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.75,
+    "umgezogen": false,
+    "titelLaenge": 109
+   },
+   {
+    "schritt": "ausschreibung_angebot#6",
+    "modellFunktion": "ausschreibung_qm",
+    "ankerFunktion": "ausschreibung_qm",
+    "aufgabePosition": 8,
+    "aufgabeNeu": true,
+    "sicherheit": "vorschlag",
+    "naehe": 0.76,
+    "umgezogen": false,
+    "titelLaenge": 114
+   },
+   {
+    "schritt": "qm_jahresbewertung#1",
+    "modellFunktion": "ausschreibung_qm",
+    "ankerFunktion": "ausschreibung_qm",
+    "aufgabePosition": 9,
+    "aufgabeNeu": true,
+    "sicherheit": "vorschlag",
+    "naehe": 0.67,
+    "umgezogen": false,
+    "titelLaenge": 106
+   },
+   {
+    "schritt": "qm_jahresbewertung#2",
+    "modellFunktion": "qm",
+    "ankerFunktion": "qm",
+    "aufgabePosition": 7,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.76,
+    "umgezogen": false,
+    "titelLaenge": 98
+   },
+   {
+    "schritt": "qm_jahresbewertung#3",
+    "modellFunktion": "ausschreibung_qm",
+    "ankerFunktion": "ausschreibung_qm",
+    "aufgabePosition": 5,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.58,
+    "umgezogen": false,
+    "titelLaenge": 99
+   },
+   {
+    "schritt": "qm_jahresbewertung#4",
+    "modellFunktion": "qm",
+    "ankerFunktion": "qm",
+    "aufgabePosition": 9,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.58,
+    "umgezogen": false,
+    "titelLaenge": 86
+   },
+   {
+    "schritt": "steuer_finanzamt#1",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 7,
+    "aufgabeNeu": true,
+    "sicherheit": "vorschlag",
+    "naehe": 0.67,
+    "umgezogen": false,
+    "titelLaenge": 107
+   },
+   {
+    "schritt": "steuer_finanzamt#2",
+    "modellFunktion": "buchhaltung",
+    "ankerFunktion": "buchhaltung",
+    "aufgabePosition": 7,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 80
+   },
+   {
+    "schritt": "steuer_finanzamt#3",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 5,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 107
+   },
+   {
+    "schritt": "steuer_finanzamt#4",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 7,
+    "aufgabeNeu": true,
+    "sicherheit": "vorschlag",
+    "naehe": 0.76,
+    "umgezogen": false,
+    "titelLaenge": 103
+   },
+   {
+    "schritt": "steuer_finanzamt#5",
+    "modellFunktion": "buchhaltung",
+    "ankerFunktion": "buchhaltung",
+    "aufgabePosition": 6,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.5,
+    "umgezogen": false,
+    "titelLaenge": 51
+   },
+   {
+    "schritt": "altfall_klaerung#1",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 9,
+    "aufgabeNeu": true,
+    "sicherheit": "vorschlag",
+    "naehe": 0.63,
+    "umgezogen": false,
+    "titelLaenge": 97
+   },
+   {
+    "schritt": "altfall_klaerung#2",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 4,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.71,
+    "umgezogen": false,
+    "titelLaenge": 101
+   },
+   {
+    "schritt": "altfall_klaerung#3",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 4,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.65,
+    "umgezogen": false,
+    "titelLaenge": 102
+   },
+   {
+    "schritt": "projekt_wochenstatus#1",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 2,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.58,
+    "umgezogen": false,
+    "titelLaenge": 104
+   },
+   {
+    "schritt": "projekt_wochenstatus#2",
+    "modellFunktion": "rechnungswesen",
+    "ankerFunktion": "rechnungswesen",
+    "aufgabePosition": 11,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.85,
+    "umgezogen": false,
+    "titelLaenge": 63
+   },
+   {
+    "schritt": "projekt_wochenstatus#3",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 10,
+    "aufgabeNeu": true,
+    "sicherheit": "vorschlag",
+    "naehe": 0.65,
+    "umgezogen": false,
+    "titelLaenge": 86
+   },
+   {
+    "schritt": "neue_baustelle#7",
+    "modellFunktion": "ausschreibung_qm",
+    "ankerFunktion": "ausschreibung_qm",
+    "aufgabePosition": 4,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.85,
+    "umgezogen": false,
+    "titelLaenge": 106
+   },
+   {
+    "schritt": "jahresabschluss#6",
+    "modellFunktion": "projekt_altlasten_steuer",
+    "ankerFunktion": "projekt_altlasten_steuer",
+    "aufgabePosition": 6,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.76,
+    "umgezogen": false,
+    "titelLaenge": 118
+   },
+   {
+    "schritt": "nichtkonformitaet#5",
+    "modellFunktion": "ausschreibung_qm",
+    "ankerFunktion": "ausschreibung_qm",
+    "aufgabePosition": 4,
+    "aufgabeNeu": false,
+    "sicherheit": "vorschlag",
+    "naehe": 0.79,
+    "umgezogen": false,
+    "titelLaenge": 107
+   }
+  ]
+ },
+ "ablaufPruefen": [
+  {
+   "ablauf": "ausschreibung_angebot",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 60,
+   "schritte": 6
+  },
+  {
+   "ablauf": "qm_jahresbewertung",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 60,
+   "schritte": 4
+  },
+  {
+   "ablauf": "steuer_finanzamt",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 62,
+   "schritte": 5
+  },
+  {
+   "ablauf": "altfall_klaerung",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 39,
+   "schritte": 3
+  },
+  {
+   "ablauf": "projekt_wochenstatus",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 38,
+   "schritte": 3
+  },
+  {
+   "ablauf": "neue_baustelle",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 14,
+   "schritte": 7
+  },
+  {
+   "ablauf": "jahresabschluss",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 15,
+   "schritte": 6
+  },
+  {
+   "ablauf": "nichtkonformitaet",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 17,
+   "schritte": 5
+  },
+  {
+   "ablauf": "fahrzeug",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 8,
+   "schritte": 6
+  },
+  {
+   "ablauf": "fahrzeug_nehmen",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 15,
+   "schritte": 4
+  },
+  {
+   "ablauf": "fahrzeug_rueckgabe",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 18,
+   "schritte": 3
+  },
+  {
+   "ablauf": "fahrzeug_schaden",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 16,
+   "schritte": 7
+  },
+  {
+   "ablauf": "mietmaterial",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 12,
+   "schritte": 6
+  },
+  {
+   "ablauf": "sicherungsplan",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 14,
+   "schritte": 5
+  },
+  {
+   "ablauf": "fahrgemeinschaft_ausfall",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 24,
+   "schritte": 3
+  },
+  {
+   "ablauf": "fuehrerschein_kontrolle",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 23,
+   "schritte": 3
+  },
+  {
+   "ablauf": "unterkunft_einzug",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 17,
+   "schritte": 3
+  },
+  {
+   "ablauf": "strafzettel",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 11,
+   "schritte": 6
+  },
+  {
+   "ablauf": "tank_beleg_fehlt",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 16,
+   "schritte": 5
+  },
+  {
+   "ablauf": "nachtrag",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 8,
+   "schritte": 7
+  },
+  {
+   "ablauf": "qualitaet_baustelle",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 19,
+   "schritte": 5
+  },
+  {
+   "ablauf": "problem_baustelle",
+   "ok": true,
+   "fehler": null,
+   "nameLaenge": 17,
+   "schritte": 3
+  }
+ ],
+ "qeBefundeIst": [
+  {
+   "code": "funktion_ungenutzt",
+   "funktion": "projekt_altlasten_steuer",
+   "ablauf": null,
+   "ablaeufe": null
+  },
+  {
+   "code": "funktion_ungenutzt",
+   "funktion": "ausschreibung_qm",
+   "ablauf": null,
+   "ablaeufe": null
+  }
+ ]
+}
