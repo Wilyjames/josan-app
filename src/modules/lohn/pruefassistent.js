@@ -14,7 +14,7 @@ import { zeitKategorie } from "../../lib/funktionen.js";
 // « L'avance à moitie coupée revient ENTIÈRE à l'écran d'avant-clôture »
 // (02.09.2026, agents) : ce qui RESTE d'un Vorschuss est déjà défini au §7 —
 // on le lit là, on ne le recalcule pas ici (une seule autorité par centime).
-import { vorschussRest } from "../antraege/timeline.js";
+import { vorschussRest, vorschussAbzugFehler } from "../antraege/timeline.js"; import { abzugFaelligkeit } from "../antraege/logic.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100; const R2d = (x) => String(R2(x)).replace(".", ",");   // Z3 (c-lohn1, 11.11) : heures affichées à la virgule allemande
@@ -80,7 +80,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     // de la ligne de paie vient de la cellule du plan. La branche par `maId`
     // ne rattrape rien quand l'objet n'en porte pas — et le Prüfassistent est
     // précisément la porte qui doit VOIR avant qu'on clôture le mois.
-    const vor = vorschuesse.filter((v) => gleicherName(v.name, r.name) || (r.maId && v.mitarbeiterId === r.maId));
+    const vor = vorschuesse.filter((v) => gleicherName(v.name, r.name) || (r.maId && v.mitarbeiterId === r.maId)).filter((v) => vorschussImLohnMonat(v, res.monat));   // M9 L4 (30.11) : sous lohn:pruef_vorschuss_faellig, seulement le Vorschuss que la porte laisse couper CE mois (hier : aussi celui qui n'est dû qu'au mois suivant — la règle ⑦ bloquait la clôture d'un mois où l'Abzug est refusé)
     // « La retenue carburant en attente est INVISIBLE au Prüfassistent »
     // (02.09.2026, agents). Les objets qui arrivent ici sont les Lohnabzüge du
     // module Kraftstoff (LohnBereich.jsx → useLohnabzuege().offen), fabriqués
@@ -105,7 +105,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // Lohnbuchhaltung, et la règle « deux fois le même jour » comparait des
       // journées décalées. Trouvé parce que la règle ⓪ ne signalait que la
       // Schicht du mardi et pas celles du lundi.
-      datum: e.date ? isoDay(new Date(e.date)) : "",
+      datum: e.date ? schichtTag(e.date) : "",   // M9 L4 (30.11) : le JOUR DE BERLIN de la Schicht (hier : le jour de l'APPAREIL — hors de Berlin la veille, et la règle ④ ne rapprochait plus l'absence du même jour)
       baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin), von: (e.L && e.L.von) || e.von || "", bis: (e.L && e.L.bis) || e.bis || "",   // R3.3 : la plage, pour distinguer une Schicht coupée d une double saisie (③)
       // ce qui n'est pas SU reste undefined : une absence de constat ne
       // vaut pas un constat négatif (sinon tout le monde serait suspect).
@@ -636,4 +636,36 @@ export function pruefGedaechtnis(monate = null) {
     .map((e) => ({ ...e, satz: (PRUEF_URSACHE[e.typ] || {}).satz || e.typ, gelesen: drei.length }))
     .sort((a, b) => b.monate.length - a.monate.length || a.name.localeCompare(b.name));
   return { gemessen: true, monateGelesen: drei.length, wiederholt };
+}
+
+// ============================================================
+//  M9 · lot L4 (30.11.2026) — LA RÈGLE ⑦ NE RÉCLAME QUE LE VORSCHUSS QUE LA PORTE LAISSE COUPER.
+//  `vorschussAbziehen` (antraege/repository.js) refuse de couper un Vorschuss avant son échéance
+//  (`vorschussAbzugFehler` ③ « fällig erst im Lohn … ») et deux fois dans le même mois (②). La règle ⑦
+//  comptait pourtant TOUT Vorschuss « genehmigt » : un Vorschuss accordé le 20.11 (dû au Lohn 2026-12)
+//  levait en novembre une anomalie « hoch », donc un Lohn-Blocker, donc un mois « nicht bereit », et
+//  menait la Lohnbuchhaltung vers un Abzug que la porte refuse. Sous l'interrupteur (AUS par défaut :
+//  rien ne change), ⑦ et la simulation lisent la MÊME autorité que la porte. Sans mois de paie, ou un
+//  objet qui n'est pas un Vorschuss : comme avant. Aucun montant de paie ne bouge (banc l4-paie-unveraendert).
+//  Fiche : docs/schalter/lohn-pruef-vorschuss-faellig.md
+// ============================================================
+/** M9 L4 (30.11) — le JOUR DE BERLIN d'une Schicht (`e.date` : la Date que `dayDate` construit, ou un texte).
+ *  Un jour seul (« 2026-11-17 ») reste ce jour ; un instant sans fuseau se lit en UTC ; illisible : "".
+ *  Sur un appareil réglé sur Berlin, la Date de `dayDate` rend le même jour qu'hier (`isoDay`) : rien ne change. */
+export function schichtTag(x) {
+  if (x instanceof Date || typeof x === "number") return berlinTag(x instanceof Date ? x : new Date(x)) || "";
+  const s = String(x || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s) && !/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s)) return berlinTag(s + "Z") || "";
+  return berlinTag(s) || "";
+}
+
+export const PRUEF_VORSCHUSS_FAELLIG_SCHALTER = "lohn:pruef_vorschuss_faellig";
+export function vorschussImLohnMonat(v, monat) {
+  if (!paSchalter(PRUEF_VORSCHUSS_FAELLIG_SCHALTER)) return true;
+  const m = String(monat || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m) || !v || v.typ !== "vorschuss") return true;
+  const faellig = v.abzugFaellig || abzugFaelligkeit(v.entschiedenAm || v.updatedAt || v.createdAt);
+  const schon = vorschussAbzuegeVon(v).map((z) => ({ antragId: v.id, monat: z.monat || "", betrag: +z.betrag || 0 }));
+  return vorschussAbzugFehler({ antrag: { ...v, abzugFaellig: faellig }, monat: m, schonAbgezogen: schon }) === null;
 }
