@@ -314,7 +314,7 @@ async function gespraechRpc(fn, args, client) {
 export async function gespraechTerminVerschieben(t, antwort, { client = null } = {}) {
   const args = gespraechMaEingabe(antwort);
   if (!t || !clean(t.id) || !args) return { ok: false, fehler: "Bitte Datum und Uhrzeit wählen.", code: null };
-  return gespraechRpc("gespraech_termin_verschieben", { p_id: clean(t.id), p_version: Number(t.version) || 1, ...args }, client);
+  return gespraechRpc("gespraech_termin_verschieben", { p_id: clean(t.id), p_version: Number(t.version) || 1, ...args }, client).then((r) => (r && r.ok === false && r.code === "54000" ? { ...r, fehler: GESPRAECH_VERSCHIEBEN_GRENZE } : r));   // M9 (01.12) : le plafond de 20261201000200 (54000, sous antraege:gespraech_termin_3_1201 seulement) dit en clair (hier : le texte générique)
 }
 /** Le décideur annule (idempotent côté serveur). */
 export function gespraechTerminAbsagen(t, { client = null } = {}) {
@@ -364,3 +364,6 @@ export function gespraechTerminEntscheiderZeigen(antrag, nurLesen = false, an = 
   return !!(an && !nurLesen && antrag && antrag.typ === "gespraech" && antrag.status === "genehmigt" && clean(antrag.id));
 }
 import { berlinTageDiff } from "../../lib/dates.js"; import { gespraechTermin2Fragen } from "./gespraechTerminFrage.js"; import { tt } from "../../i18n.js";
+
+// M9 (01.12) : le refus du plafond des déplacements (20261201000200, 54000) — sous AUS, le serveur ne le rend jamais.
+export const GESPRAECH_VERSCHIEBEN_GRENZE = "Der Termin wurde schon 5-mal verschoben — bitte absagen und neu vereinbaren.";

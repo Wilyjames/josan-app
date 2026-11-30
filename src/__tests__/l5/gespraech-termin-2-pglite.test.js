@@ -58,7 +58,7 @@ const ANTRAEGE = [
 ];
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261201000200_gespraech_termin_3.sql"] });   // M9 (01.12) : sans la suite C24-3, qui redéfinit trois portes (son banc : gespraech-termin-3-pglite) (hier : ohne: [MIG])
   await q("insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing");
   vorher = await abdruck();
   if (migrationsListe().includes(MIG)) await spielen(db, MIG);
