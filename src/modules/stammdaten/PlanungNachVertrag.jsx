@@ -102,6 +102,10 @@ function Regelung({ drole, karte, lesen, setzen, anfang, toast }) {
 }
 
 // ---------------------------------------------------------------- B. Woche
+// MOBIL-B (30.11.2026) · P2-7 — l'h/Woche (pas de 0,5) se tapait dans un `type="number"` : sur un iPhone
+// allemand « 37,5 » y devenait vide. Le champ passe en TEXTE à clavier décimal ; il garde sa porte
+// (GeduldigesFeld : jugé au blur par `zahlUrteil`, écrit par `zahlWert`), qui lit déjà la virgule ET le
+// point par `deZahl`. Valeur posée inchangée : « 37.5 » et « 37,5 » posent le nombre 37.5, « 40 » pose 40.
 function WochenKontingentFeld({ ma, darf, mutiere, toast }) {
   const setzen = async (v) => {
     if (!darf) return;
@@ -115,7 +119,7 @@ function WochenKontingentFeld({ ma, darf, mutiere, toast }) {
       details: { feld: "planKontingentH", name: ma.name || "" } }).catch(() => {});
   };
   return (
-    <GeduldigesFeld className="inp cell w-menge" disabled={!darf} ankerName="ma-wochenkontingent" type="number" min="0" max={String(KONTINGENT_MAX_H)} step="0.5"
+    <GeduldigesFeld className="inp cell w-menge" disabled={!darf} ankerName="ma-wochenkontingent" type="text" inputMode="decimal" autoComplete="off"
       value={ma.planKontingentH ?? ""} placeholder={tt("h/Woche")} title={tt("Wochenkontingent ohne Vertrag — nur Planung, nie Lohn.")}
       pruefen={(v) => zahlUrteil(v, { min: 0, max: KONTINGENT_MAX_H })} onCommit={setzen} />
   );

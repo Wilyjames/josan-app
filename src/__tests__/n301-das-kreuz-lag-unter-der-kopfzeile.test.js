@@ -446,8 +446,17 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       const kf = readFileSync(join(RACINE, "modules", "tagesbericht", "kontextFach.js"), "utf8");
       expect(kf, "kontextFach.js : la case vient de la grille de Mein Tagesbericht, null hors clé").toContain("Hors de ce contexte (clé AUS, lecture d'un autre, autres vues) : null");
     }
+    //  30.11.2026 · MOBIL-B (P2-5) — `components/Hinweis.jsx` : la bulle d'un `title` au tap et au focus. Elle se pose
+    //  sur le CORPS, en `position: fixed`, pour la même raison que la cloche : une puce vit dans une cellule, une carte,
+    //  une ligne de tableau (`overflow`, en-tête collant) qui la couperait. Un seul appel, monté seulement quand la bulle
+    //  est ouverte ; fermée au tap extérieur, à Échap, au défilement.
+    {
+      const hw = readFileSync(join(RACINE, "components", "Hinweis.jsx"), "utf8");
+      expect((hw.match(/createPortal\(/g) || []).length, "Hinweis.jsx : un seul appel").toBe(1);
+      expect(hw, "Hinweis.jsx : le portail vise le corps").toContain("document.body);");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
-      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
+      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
         "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);

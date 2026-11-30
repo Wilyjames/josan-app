@@ -107,7 +107,7 @@ import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from
 import { bedarfsprognose } from "../lib/bedarfsprognose.js";
 /* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js"; /* eslint-enable no-unused-vars */
-import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
+import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import DateiAusgabeHost from "../components/DateiAusgabeHost.jsx"; import HinweisTippHost from "../components/HinweisTippHost.jsx"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
 import FrageHost from "../components/FrageHost.jsx"; import { arbzgZelle, arbzgAusnahmeOffen, arbzgRefusText } from "../modules/assistent/arbzgZelle.js"; import { kontingentZelle, kontingentFuerName, kontingentFreigabeVormerken, kontingentFreigabeEreignis, kontingentAn, KONTINGENT_TEXT } from "../lib/planung/vertragsKontingent.js"; import KontingentMarke from "../modules/einsatzsteuerung/components/KontingentMarke.jsx"; import WochenkontingentListe from "../modules/stammdaten/WochenkontingentListe.jsx"; import { kontingentDurchgehendMerken, kontingentDurchgehendAn, kontingentLotSperre, kontingentWocheSperre } from "../lib/planung/kontingentDurchgehend.js"; import PlanungNachVertrag from "../modules/stammdaten/PlanungNachVertrag.jsx"; import { PNV_TEXT } from "../modules/stammdaten/planungNachVertragQuellen.js";   /* HOTFIX 19.11 · Planung nach Vertrag (planung:vertrag_kontingent_1119 / _sperre_1119, AUS) */ import { arbzgAusnahmeVormerken } from "../lib/arbzgSchreiben.js";   // JA4 (12.11) : l écran demande à la porte ArbZG de T37 avant le geste (josan.arbzg_tor ET planung:arbzg_streng ; AUS = comme avant)
 import { frage } from "../lib/frage.js"; import { passwortFehlerText, dateiLaden, antragVorlageNehmen } from "../ma/profilHilfen.js"; import { verfSchreiber } from "../lib/entprellen.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js"; import { schutzTor, schichtSchutzAn, eintragDerSchicht, entzugMeldung, schichtOrt, schutzMengeTor, schutzZusatz, zieleImKasten, zieleAusAktionen, zellPerson } from "../lib/planung/bestaetigteSchichtSchutz.js";   /* HF 19.11 planung:bestaetigte_schicht_schutz_1119 */
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
@@ -3151,7 +3151,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     {/* 10.08 : la boîte de la maison, montée UNE fois pour toute l'app.
         Elle remplace les fenêtres système — invisibles en WebView native,
         incapables de dire ce qu'on perd, et validées d'un geste distrait. */}
-    <FrageHost/>
+    <DateiAusgabeHost/><HinweisTippHost/><FrageHost/>
     {/* ============================================================
         PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
 
@@ -15311,7 +15311,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <Kpi l={budget?`Budget ${euro(budget)}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
         </div>:<Empty>{tt("Für")} {monthLabel(selM)} {tt("noch keine Woche berechnet.")}</Empty>;})()}
       {canParam&&<div className="fin-form" style={{marginTop:10}}>
-        <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<input className="inp" type="number" data-anker="kraftstoff-parametres" data-wert="budget" style={{width:110}} value={sd.fuelBudget||""}
+        <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<ZahlFeld className="inp" data-anker="kraftstoff-parametres" data-wert="budget" style={{width:110}} value={sd.fuelBudget||""}
           placeholder={tt("0 = aus")} onChange={e=>setStammdaten({...sd,fuelBudget:e.target.value===""?0:+e.target.value})}/></label>
       </div>}
     </Sec></>}
@@ -15687,7 +15687,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
             <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
-            <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} data-anker="material-woche-position-editer" data-id={bi+":"+mi} onClick={async()=>{
+            <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} aria-label={tt("Position löschen")} data-anker="material-woche-position-editer" data-id={bi+":"+mi} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
                 text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
                 details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
@@ -16998,7 +16998,7 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
     :<span className="ist-form" style={{flexWrap:"wrap"}}>
       <input className="inp cell" style={{width:110}} placeholder={tt("Rechnungs-Nr.")} value={m.nr} onChange={e=>setM({...m,nr:e.target.value})}/>
       {/* 04.09.2026, règle (3) : largeur nommée pour un montant € (w-betrag). */}
-      <input className="inp cell w-betrag" aria-label={tt("Betrag € netto")} type="number" placeholder={tt("Betrag € netto")} value={m.betrag} onChange={e=>setM({...m,betrag:e.target.value})}/>
+      <ZahlFeld className="inp cell w-betrag" aria-label={tt("Betrag € netto")} placeholder={tt("Betrag € netto")} value={m.betrag} onChange={e=>setM({...m,betrag:e.target.value})}/>
       <DatumFeld className="inp cell" value={m.von} onChange={e=>setM({...m,von:e.target.value})} title={tt("Zeitraum von")}/>
       <DatumFeld className="inp cell" value={m.bis} onChange={e=>setM({...m,bis:e.target.value})} title={tt("Zeitraum bis")}/>
       <label className="chk"><input type="checkbox" checked={m.bezahlt} onChange={e=>setM({...m,bezahlt:e.target.checked})}/>{tt("bezahlt")}</label>
@@ -17585,7 +17585,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         <JosanWahl className="inp" value={nk.kat} onChange={e=>setNk({...nk,kat:e.target.value})}>{KM_KAT.map(k=><option key={k}>{k}</option>)}</JosanWahl>
         <JosanWahl className="inp" value={nk.funktion} onChange={e=>setNk({...nk,funktion:e.target.value})}>
           <option value="">{tt("alle Funktionen")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>
-        <input className="inp" type="number" placeholder={tt("Betrag €")} value={nk.betrag} onChange={e=>setNk({...nk,betrag:e.target.value})}/>
+        <ZahlFeld className="inp" placeholder={tt("Betrag €")} value={nk.betrag} onChange={e=>setNk({...nk,betrag:e.target.value})}/>
         <JosanWahl className="inp" value={nk.einheit} onChange={e=>setNk({...nk,einheit:e.target.value})}>
           {Object.entries(KM_EINHEIT).map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl>
         <button className="btn-prim" style={{width:"auto"}} onClick={addK}>{tt("+ Pauschale")}</button></div>
@@ -17623,7 +17623,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           </div>))
         :<Empty>{tt("Noch keine Ausgaben erfasst.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
-        <label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<input className="inp" type="number" style={{width:90}} value={F.margeZiel??20}
+        <label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<ZahlFeld className="inp" style={{width:90}} value={F.margeZiel??20}
           onChange={e=>setFin({...F,margeZiel:e.target.value===""?"":+e.target.value})}/></label>
         <label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal nachkomma={3} min="0" style={{width:120}}
           placeholder={String(sd.preis)} value={scen} onChange={e=>setScen(e.target.value)}/></label>
@@ -22059,7 +22059,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
         <div className="hint" style={{marginTop:8}}>{tt("Geht an deinen Teamleiter. Die Antwort — auch eine Ablehnung mit Begründung — liest du hier unter „Anträge“.")}</div></>}
       {typ==="vorschuss"&&<>
         <label className="lbl">{tt("Betrag (€)")}</label>
-        <div className="antrag-betrag"><input className="inp" type="number" inputMode="decimal" min="0" value={betrag} onChange={e=>setBetrag(e.target.value)} placeholder={tt("z. B. 300")}/><span className="antrag-eur" aria-hidden="true">€</span></div>
+        <div className="antrag-betrag"><ZahlFeld className="inp" min="0" value={betrag} onChange={e=>setBetrag(e.target.value)} placeholder={tt("z. B. 300")}/><span className="antrag-eur" aria-hidden="true">€</span></div>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("Optional …")}/></>}
       {typ==="tausch"&&<>

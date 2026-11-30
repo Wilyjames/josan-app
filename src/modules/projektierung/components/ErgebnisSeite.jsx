@@ -28,7 +28,7 @@ import { WAHL_WORT } from "../hinweisTextDossier.js";
 import PlanungAusSipla from "./PlanungAusSipla.jsx";
 import { BlattVorschau } from "./BlattVorschau.jsx";
 import { blattAngaben } from "./DossierAblauf.jsx";
-import { blattBytes, dateiSpeichern, standWort, verbindungen } from "../ergebnis.js";
+import { blattBytes, dateiSpeichern, pdfZeigen, standWort, verbindungen } from "../ergebnis.js";
 import { ausgabeStatus } from "../dossier.js";
 import { istEntwurf } from "../ausgabeStatus.js";
 import { lageplanAnlage } from "../blattLageplan.js";
@@ -69,9 +69,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
     try {
       const { bytes } = await blattBytes(await import("pdf-lib"), { dossier, plan, datei, angaben: blattAngaben(dossier, firma, planung.haus) });
       if (oeffnen) {
-        const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-        window.open(url, "_blank", "noopener");
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        pdfZeigen(bytes, `Projektierungsblatt-${dossier.nummer || "Sicherungsplan"}${istEntwurf(status) ? "-Entwurf" : ""}.pdf`);   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
       } else dateiSpeichern(bytes, `Projektierungsblatt-${dossier.nummer || "Sicherungsplan"}${istEntwurf(status) ? "-Entwurf" : ""}.pdf`);
     } catch { if (toast) toast(tt("Das Blatt konnte nicht erzeugt werden.")); } finally { setLaeuft(null); }
   }

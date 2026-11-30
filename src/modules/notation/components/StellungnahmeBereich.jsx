@@ -12,7 +12,7 @@
 // ============================================================
 import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js"; import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
+import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
@@ -340,7 +340,7 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort, nurLesen 
         title={antwort ? tt("Stellungnahme beantwortet") : tt("Antwort steht aus")}>
         {antwort ? "💬 " + tt("beantwortet") : "💬 " + tt("Antwort steht aus")}</span>
       {stand.delta != null && <span className="kf-chip rot">{stand.delta}</span>}
-      {stand.widerspruch && <span className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</span>}
+      {stand.widerspruch && <Hinweis label={tt("Entscheidung und Note stimmen nicht überein")} className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</Hinweis>}
       {stand.begruendung && <span className="fns">— {stand.begruendung}</span>}
       {stand.entschiedenVon && <span className="fns">({stand.entschiedenVon}, {tagLbl(stand.entschiedenAm)})</span>}
       <span className="grow" />

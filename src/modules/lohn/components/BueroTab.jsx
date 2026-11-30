@@ -8,7 +8,7 @@
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
 import { Fragment, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -527,15 +527,15 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); const ohneSatz = bueroOhneSatzPruefliste(buero, liste, sd, monat); if (ohneSatz.length) return bueroOhneSatzVerweigern(ohneSatz, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevZeilenOhnePnr(bueroDatevZeilen(buero, sd, monat)), { frage, toast }))) return;   /* LOT K 3 : jede Zeile ohne DATEV-Personalnummer wird vor dem Export genannt (Ausgleich ohne Betrag, ausgeschiedene Person) — die Datei bleibt möglich */   // W1-d (16-H3) : kein MA fehlt still   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
-              const a = document.createElement("a");
-              a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+              // MOBIL-B (30.11.2026) : le MÊME Blob qu'hier (mêmes octets), livré par la porte de sortie commune.
+              const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
               // n°241 : même autorité de nommage que les quatre portes du
               // chantier. Nom INCHANGÉ (il nommait déjà sa portée, et il est
               // prouvé à l'écran sous ce nom au n°238) — cette porte entre
               // dans la table pour qu'elle dise TOUTES les portes.
               const datei = lohnDateiname("DATEV", "buero", monat);
-              a.download = datei;
-              a.click(); URL.revokeObjectURL(a.href);
+              // au bureau : le lien `download` d'hier, synchrone ; au téléphone : la fenêtre de partage.
+              dateiAusgeben({ blob, name: datei }).catch(() => null);
               // S14 : le témoin s'écrit APRÈS la fabrication réussie du
               // fichier — un export qui n'a rien fait sortir (0 ligne, sortie
               // plus haut) n'écrit rien. `ref` porte le module, le mois, le

@@ -1,6 +1,6 @@
 import { tagGeplant } from "./tagMarken.js";
 import * as XLSX from "xlsx";
-import { tt } from "../i18n.js";
+import { tt } from "../i18n.js"; import { dateiAusgeben } from "./dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune
 import { clean, isX, normTel, slug, fmtH } from "./format.js";
 import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso, montagVonWeekTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
@@ -520,7 +520,7 @@ export async function exportBaukastenExcel(data,toast){
     });
     const buf=await wb.xlsx.writeBuffer();
     const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Josan_Einsatzplan_Baukasten_"+heuteIso()+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    dateiAusgeben({blob,name:"Josan_Einsatzplan_Baukasten_"+heuteIso()+".xlsx"}).catch(()=>{});   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob, même nom
     toast&&toast(tt("Excel (Baukasten-Format) erstellt"));
   }catch(err){toast&&toast("Excel-Export fehlgeschlagen: "+(err&&err.message||err),"err");}
 }

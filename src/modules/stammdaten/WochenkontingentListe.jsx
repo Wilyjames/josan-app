@@ -45,7 +45,8 @@ export default function WochenkontingentListe({ sd, drole, mutiere, toast = null
               <tr key={m.id} data-anker="stamm.ma-wochenkontingent">
                 <td data-lbl={tt("Name")}>{m.name || "—"}{h == null && <span className="wchip amber" style={{ marginLeft: 6 }}>⚠ {tt("Kein Vertrag hinterlegt")}</span>}</td>
                 <td data-lbl={tt("Wochenkontingent")}>
-                  <GeduldigesFeld className="inp cell w-menge" disabled={!darf} ankerName="ma-wochenkontingent" type="number" min="0" max={String(KONTINGENT_MAX_H)} step="0.5"
+                  {/* MOBIL-B (30.11.2026) · P2-7 : texte à clavier décimal (la virgule d'un iPhone) ; la porte et la valeur posée (zahlWert) ne changent pas */}
+                  <GeduldigesFeld className="inp cell w-menge" disabled={!darf} ankerName="ma-wochenkontingent" type="text" inputMode="decimal" autoComplete="off"
                     value={m.planKontingentH ?? ""} placeholder={tt("h/Woche")}
                     title={tt(KONTINGENT_TEXT.ohneVertrag) + " — " + tt("nur Planung, nie Lohn.")}
                     pruefen={(v) => zahlUrteil(v, { min: 0, max: KONTINGENT_MAX_H })} onCommit={(v) => setzen(m, v)} />

@@ -8,6 +8,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { einweisungBloecke, einweisungFuerSchicht, einweisungenFuerSchichten } from "../einweisung.js";
 import { einweisungSeiten } from "../einweisungPdf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -33,9 +34,7 @@ export function EinweisungAbschnitt({ dossier, plan, modell, haus, schichten, to
       const pdfLib = await import("pdf-lib");
       const fiches = alle ? einweisungenFuerSchichten(dossier, plan, modell, sortiert, { haus }) : [fiche];
       const { bytes } = await einweisungSeiten(pdfLib, fiches, { firma: typeof firma === "string" ? firma : (firma && firma.name) || "" });
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(bytes, alle ? "Einweisungen.pdf" : "Einweisung.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch { if (toast) toast(tt("Die Einweisung konnte nicht erzeugt werden.")); } finally { setLaeuft(false); }
   }
 

@@ -9,6 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { dateiSpeichern, pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { aufstellplan, aufstellplanCsv } from "../aufstellplan.js";
 import { PROTOKOLL_ARTEN, TITEL, protokolle } from "../protokolle.js";
 import { protokollePdf } from "../protokollePdf.js";
@@ -45,12 +46,8 @@ export function AufbauAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen
 
   function csvLaden(b) {
     try {
-      const url = URL.createObjectURL(new Blob([String.fromCharCode(0xFEFF) + aufstellplanCsv(b, AUFBAU_WORT)], { type: "text/csv;charset=utf-8" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `aufstellplan-blatt-${b.blatt}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      // MOBIL-B : même contenu (BOM + CSV), livré par la porte de sortie commune.
+      dateiSpeichern(String.fromCharCode(0xFEFF) + aufstellplanCsv(b, AUFBAU_WORT), `aufstellplan-blatt-${b.blatt}.csv`, { type: "text/csv;charset=utf-8" });
     } catch { if (toast) toast(tt("Die CSV-Datei konnte nicht erzeugt werden.")); }
   }
 
@@ -59,9 +56,7 @@ export function AufbauAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen
     try {
       const pdfLib = await import("pdf-lib");
       const { bytes } = await protokollePdf(pdfLib, pr.protokolle, { arten, firma: firma && firma.name ? firma.name : undefined });
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(bytes, "Protokolle.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch { if (toast) toast(tt("Die Protokolle konnten nicht erzeugt werden.")); } finally { setLaeuft(false); }
   }
 

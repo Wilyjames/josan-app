@@ -19,7 +19,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt, ttSatz } from "../../i18n.js";
+import { tt, ttSatz } from "../../i18n.js"; import { linkAussenOeffnen } from "../../lib/dateiAusgabe.js";   // MOBIL-B : lien externe mesuré, avec repli
 import { kontoOhneAkteMelden } from "../diagnose/kontoOhneAkte.js";   // T44 · 42 C10 : l'avis Diagnose, ÉTEINT
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
@@ -462,7 +462,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
 
   const soc = (data.stammdaten && data.stammdaten.social) || {};
   const href = (u) => (/^https?:\/\//i.test(u) ? u : "https://" + u);
-  const oeffnen = (u) => { if (typeof window !== "undefined") window.open(href(u), "_blank", "noopener,noreferrer"); };
+  const oeffnen = (u) => { linkAussenOeffnen(href(u)); };   // MOBIL-B (30.11.2026) : sans `noopener` la réponse se mesure ; refusé (PWA iOS), la page suit le lien au lieu de ne rien faire
   const foto = fotos[me.id];
   const t0 = today0();
   const tage = Array.from({ length: 21 }, (_, i) => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i));

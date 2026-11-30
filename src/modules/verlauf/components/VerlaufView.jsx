@@ -17,6 +17,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import KwWahl from "./KwWahl.jsx";   // MOBIL-B · P2-8
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren, lohnsatzMaskeAn } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur, verlaufListeGezielt } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
@@ -469,8 +470,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                   <DatumFeld value={fTag} aria-label={tt("Tag")}
                     onChange={(e) => setFTag(e.target.value)} />}
                 {fPeriode === "woche" &&
-                  <input className="inp" type="week" aria-label={tt("Woche (KW)")}
-                    value={fWoche} onChange={(e) => setFWoche(e.target.value)} />}
+                  <KwWahl value={fWoche} onChange={(e) => setFWoche(e.target.value)} />}{/* MOBIL-B (30.11.2026) · P2-8 : plus de champ semaine natif (inconnu d’iOS Safari) — année + KW, même valeur « AAAA-Www » */}
                 {fPeriode === "monat" &&
                   <input className="inp" type="month" aria-label={tt("Monat")}
                     value={fMonat} onChange={(e) => setFMonat(e.target.value)} />}
