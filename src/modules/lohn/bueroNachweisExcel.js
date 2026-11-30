@@ -20,6 +20,7 @@
 //  `nBuero` und nachweisReihe `bereich: "buero"`). ExcelJS wird erst beim Klick geladen.
 // ============================================================
 import { FUNKTIONS_KATALOG } from "../../lib/funktionen.js";
+import { dateiAusgeben } from "../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 
 export const MONATSNAMEN = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const TAGE = ["SO", "MO", "DI", "MI", "DO", "FR", "SA"];
@@ -153,9 +154,7 @@ export async function bueroNachweisExcelHerunterladen(dokumente, dateiname = "Na
   const wb = bueroNachweisMappe(ExcelJS, (dokumente || []).filter(Boolean));
   const buf = await wb.xlsx.writeBuffer();
   const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a"); a.href = url; a.download = `${dateiname}.xlsx`; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  dateiAusgeben({ blob, name: `${dateiname}.xlsx` }).catch(() => {});   // MOBIL-B : au bureau, le lien `download` d'hier, synchrone
   return `${dateiname}.xlsx`;
 }
 
