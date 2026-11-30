@@ -67,6 +67,8 @@ NACH_32.push("20261127140000", "20261127150000", "20261128180000", "202611284002
 NACH_32.push("20261128090000");   // hotfix A22 (28.11) : redéfinit app_state_a22_name_ok de 433730 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261128250000");   // Lohn (28.11) : greffe mitarbeiter_umbenennen sur le corps de 432950 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261128260000");   // Stammdaten (28.11) : redéfinit app_state_ma_stammdaten_fremd_ohne de lot L 111920 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261130030000");   // PERF 30.11 (M3) : greffe dokumente_ablauf_pruefen, event_log_partitionen_vorbereiten et app_state_datei_waisen_berechnen sous garde md5 du corps posé par 20261113432750 et ses voisins (dans NACH_32) — après, comme en Production
+NACH_32.push("20261130040000");   // COMPTEUR 30.11 (M3) : sa policy est posée en Production après toutes les autres (01:02Z), donc hors de la réécriture « (select authorize()) » de la 3.2 — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });
