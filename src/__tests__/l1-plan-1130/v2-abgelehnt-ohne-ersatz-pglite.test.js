@@ -4,7 +4,7 @@
 //  Rouge sur 0c82b4026e : la fonction n'existe pas, aucun refus n'est rappelé. Vert : la règle ci-dessous.
 //  DONNÉES INVENTÉES.
 // ============================================================
-/* global process */
+// (process : global de node)
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import fs from "node:fs";
