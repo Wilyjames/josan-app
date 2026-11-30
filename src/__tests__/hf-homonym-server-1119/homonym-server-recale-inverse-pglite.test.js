@@ -170,7 +170,7 @@ async function phase(tag) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [DATEI, "20261123110000_homonym_conf2_fusion.sql"] });   // 1059-G : 110000 dépend de 200000
+  db = await weltAufbauen({ ohne: [DATEI, "20261123110000_homonym_conf2_fusion.sql"], bis: DATEI.split("_")[0] });   // 1059-G : 110000 dépend de 200000 — 30.11 (triage) : 20261128230000 et 20261129950000 aussi, le monde s'arrête donc AVANT le fichier
   for (const k of [ANNA2, ERIK]) {
     const mail = `${k.maId}@m2droits.test`;
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, mail]);

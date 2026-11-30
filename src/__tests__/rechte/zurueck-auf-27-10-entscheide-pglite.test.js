@@ -163,7 +163,24 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     // t24 · notation-brett (20261107132500 ③) resserre APRÈS le Stichtag la part MA de state:notation (notenVorschlaege : les siennes) ;
     // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
     const NACH_STICHTAG_ENGER = ["state:notation", "state:fuelreq", ...LOT_L_1111];   // train 33 : + state:fuelreq (20261111422100, S-FLOTTE-03)   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
-    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k) && k !== "state:antraege") expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);   // state:antraege : acte de registre 17.11 ci-dessous
+    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k) && k !== "state:antraege" && k !== "app:stammdaten") expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);   // state:antraege : acte de registre 17.11 ci-dessous ; app:stammdaten : acte de registre 24.11 ci-dessous
+    // ACTE DE REGISTRE (HOTFIX 24.11.2026, ordre direct du propriétaire) — 20261124130000 déplace APRÈS le Stichtag le seul chemin
+    // mitarbeiter[*fremd].vertrag (la Vertragsart, aucun montant) de la règle « lohn.betraege_lesen|personal.select|mitarbeiter.write »
+    // vers une règle à lui, ouverte en plus à plan.anlegen, et ajoute une phrase de notiz. Le Rückweg ne la défait pas.
+    // Remis à sa place (le ROLLBACK de la migration, mot pour mot) et la phrase ôtée, app:stammdaten est le Stichtag à l'identique.
+    { const ist = sch["C1.b"]["app:stammdaten"];
+      const ALT = "lohn.betraege_lesen|personal.select|mitarbeiter.write", NEU = ALT + "|plan.anlegen", VERTRAG = ["mitarbeiter", "*fremd", "vertrag"];
+      const neu = (ist.spec.ohne || []).filter((r) => r && r.recht === NEU);
+      expect(neu).toEqual([{ recht: NEU, pfade: [VERTRAG] }]);
+      const ohne = ist.spec.ohne.filter((r) => !(r && r.recht === NEU)).map((r) => {
+        if (!r || r.recht !== ALT) return r;
+        expect(r.pfade.some((p) => JSON.stringify(p) === JSON.stringify(VERTRAG))).toBe(false);
+        const i = r.pfade.findIndex((p) => JSON.stringify(p) === JSON.stringify(["mitarbeiter", "*fremd", "steuerklasse"]));
+        expect(i).toBeGreaterThanOrEqual(0);
+        return { ...r, pfade: [...r.pfade.slice(0, i + 1), VERTRAG, ...r.pfade.slice(i + 1)] };
+      });
+      const ohne1124 = { ...ist, spec: { ...ist.spec, ohne }, notiz: String(ist.notiz).replace(/ · 24\.11\.2026 HOTFIX : mitarbeiter\[\*fremd\]\.vertrag \(Vertragsart\) lisible aussi par plan\.anlegen \(Einsatzleiter, Planung nach Vertrag\)\.$/, "") };
+      expect(["app:stammdaten", ohneDispo(ohne1124)]).toEqual(["app:stammdaten", W.S27.schalter["C1.b"]["app:stammdaten"]]); }
     // ACTE DE REGISTRE (17.11.2026, décision de M6) — 20261118090000 (le motif d'un Antrag reste à son auteur et à son décideur)
     // resserre APRÈS le Stichtag state:antraege : elle n'ajoute QUE trois règles « ohne » marquées motiv1117 (urlaub, gespraech,
     // sonstige ; jetons antraege.motiv_*, sautées tant que read_from["antraege:motiv_nur_entscheider"] n'est pas « an »).

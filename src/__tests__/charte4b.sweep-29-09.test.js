@@ -570,9 +570,25 @@ describe("UNIT · ce que la charte interdit par ailleurs", () => {
   });
 
   it("un jeton de texte ne sert jamais a peindre autre chose que du texte", () => {
+    // 30.11.2026 · TRIAGE — UN ALIAS N EST PAS UNE PEINTURE, SON USAGE L EST.
+    // La couche --tbd-* du Tagesbericht (design3, cle tagesbericht:design)
+    // nomme ses jetons (--tbd-muted:var(--tx-muted)) : la declaration d un
+    // alias ne peint rien, mais l alias PORTE le jeton de texte partout ou on
+    // l emploie. La regle suit donc les alias, de proche en proche (--tbm-c,
+    // --tb7-j…), et juge chaque PEINTURE : une propriete reelle autre que
+    // color qui lit le jeton, directement ou par un alias, est fautive. Avant,
+    // le banc ne voyait que la declaration de l alias et laissait passer les
+    // 18 bordures, fonds et marques peints au gris de texte par son biais.
+    const porteurs = new Set(["--tx-body", "--tx-muted", "--tx-gold"]);
+    const lit = (v) => [...porteurs].some((a) => v.includes("var(" + a + ")") || v.includes("var(" + a + ","));
+    for (let neu = true; neu;) {
+      neu = false;
+      racine.walkDecls((d) => { if (d.prop.startsWith("--") && !porteurs.has(d.prop) && lit(d.value)) { porteurs.add(d.prop); neu = true; } });
+    }
+    expect(porteurs.size).toBeGreaterThan(3);   // temoin : les alias de la couche --tbd-* sont bien vus
     const fautives = [];
     racine.walkDecls((d) => {
-      if (/var\(--tx-(body|muted|gold)\)/.test(d.value) && d.prop.toLowerCase() !== "color") {
+      if (!d.prop.startsWith("--") && lit(d.value) && d.prop.toLowerCase() !== "color") {
         fautives.push(d.prop + ":" + d.value + " dans " + d.parent.selector.slice(0, 50));
       }
     });
