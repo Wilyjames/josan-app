@@ -39,7 +39,7 @@ function scan() {
 export const LESER = {
   // ---- client : src -------------------------------------------------------------------------------------
   "src/legacy/App.jsx": [31, "nom", "l.1137 waGeladen → schluesselKarteNormalisieren (filtre, format.js:138) ; l.1964 setWaState : diff par clé (!==), les objets « # » gardés par référence ; l.3050 karteUmhaengen (nom) ; l.4351/6389/7237/9085/12874/12973/13083 par la clé par nom ou waPersonGesendet ; l.8882/8908 schichtFreigegeben SANS maId (session Dispo : par le nom, comme hier) ; l.19537 weltFuerMa (objet, zellUrteil δ) ; l.19790/19915/19962/20006 schichtFreigegeben (session MA : objet par sitzungsMaId, ②) ; l.12868 planAnAlleSenden écrit « # » ; l.13024 envoi individuel AUS : clé par nom seule (patch ④, docs/einsatzsteuerung/B6BIS-APP-PATCH.md) ; le reste : props"],
-  "src/data/kvLeseQuellen.js": [1, "casse", "registre de lecture « wa » (eigen, wochenplan_versand) : sous read_from[\"kvs:wa\"] = \"tables\" (prod 24.11) la lecture Dispo recompose state:wa depuis wochenplan_versand, SANS les clés « # » (le miroir ne les pose pas ; avant 960200 son erreur faisait retomber la lecture sur le KV). Serveur : kv_tabellen_lesen / kvl_tabellen_text — migration à décider par la coordination"],
+  "src/data/kvLeseQuellen.js": [1, "nennt", "registre de lecture « wa » (eigen, wochenplan_versand) : sous read_from[\"kvs:wa\"] = \"tables\" (prod 24.11) la porte recompose les clés par nom depuis wochenplan_versand et y FUSIONNE les clés « # » du KV (20261130180000 ; hier « casse » : perdues depuis 960200)"],
   "src/data/kvSpiegelKv4.js": [1, "nennt", "registre du miroir"],
   "src/lib/backup.js": [3, "ganz", "liste des clés sauvegardées, valeur entière ; défaut {}"],
   "src/lib/baustelleCascade.js": [2, "ganz", "lue (LESE_KEYS), plus écrite (07.11) : rien à recaler"],
@@ -92,7 +92,7 @@ export const LESER = {
   "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql": [1, "nennt", "droits"],
   "supabase/migrations/20261027010700_kvs_wa.sql": [5, "filtre", "kvs_wa / kvs_wa_paritaet : remplacés par 960200 / 960300 (filtre ^[^_#]+#)"],
   "supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql": [1, "nennt", "droits"],
-  "supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql": [1, "casse", "kv_lese_quellen « wa » : recomposition par wochenplan_versand sous kvs:wa = tables → sans « # » (voir kvLeseQuellen.js)"],
+  "supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql": [1, "nennt", "kv_lese_quellen « wa » : recomposition par wochenplan_versand sous kvs:wa = tables ; les clés « # » y sont fusionnées depuis le KV par 20261130180000 (hier « casse »)"],
   "supabase/migrations/20261029110100_r33_mitarbeiter_umbenennen.sql": [2, "nom", "r33_umbenennen_karte forme « tag » : dernier « _ »"],
   "supabase/migrations/20261031160100_c15_e16_ma_lesung_dispo_interna.sql": [1, "nennt", "commentaire"],
   "supabase/migrations/20261031510000_umzug_d6_zeilen_ziele.sql": [4, "nennt", "registre D6"],
@@ -128,10 +128,12 @@ export const LESER = {
   "supabase/migrations/20261129960100_hf_b6bis_wkarte_maid_schluessel.sql": [2, "objet", "app_state_ma_wkarte_sicht : rend SES clés « # »"],
   "supabase/migrations/20261129960200_hf_b6bis_kvs_wa_ohne_maid.sql": [1, "filtre", "kvs_wa : continue when ^[^_#]+#"],
   "supabase/migrations/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid.sql": [5, "filtre", "kvs_wa_paritaet : kv sans « # », fehler_24h sans leur empreinte"],
+  "supabase/migrations/20261130180000_hf_b6bis_kv_tabellen_lesen_maid.sql": [6, "filtre", "kv_tabellen_lesen (branche tables, domaine wa) : clés par nom des tables, clés ^[^_#]+# du KV telles quelles"],
   "supabase/rollback/20261123110000_homonym_conf2_fusion_inverse.sql": [1, "nennt", "inverse (commentaire)"],
   "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
+  "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
 };
 /** Lecteurs INDIRECTS (ne nomment pas state:wa : la reçoivent par une liste importée ou un paramètre). */
 export const INDIREKT = {
@@ -162,8 +164,8 @@ describe("③ la garde : tout lecteur de state:wa est classé", () => {
       expect(fs.readFileSync(path.join(ROOT, f), "utf8"), f).toMatch(re);
     }
   });
-  it("les lecteurs qui CASSENT sont nommés (la coordination les reprend) : la lecture par tables de « wa »", () => {
+  it("plus aucun lecteur ne CASSE : la lecture par tables de « wa » (kvLeseQuellen.js, 20261027060000) fusionne les clés « # » depuis 20261130180000", () => {   // hier : ces deux fichiers, « casse »
     expect(Object.entries(LESER).filter(([, [, k]]) => k === "casse").map(([f]) => f).sort())
-      .toEqual(["src/data/kvLeseQuellen.js", "supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql"]);
+      .toEqual([]);
   });
 });
