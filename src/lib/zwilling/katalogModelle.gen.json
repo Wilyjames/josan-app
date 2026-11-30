@@ -1,0 +1,1595 @@
+{
+  "_quelle": "GÉNÉRÉ par scripts/netz-katalog-generieren.mjs depuis l'export prod lecture seule du 28.11 (ablaeufe-prod-20261128.json) — ids, fonctions et délais seulement ; ne pas éditer à la main",
+  "sha256": "10d3afec5d5745ab6e933901321b41aff755e494877c51656a37b7f2198b804c",
+  "modelle": [
+    {
+      "id": "abwesenheit_ersatz",
+      "version": 2,
+      "archiviert": false,
+      "ergaenzung": true,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "arbeitsunfall",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "sicherung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 5
+        }
+      ]
+    },
+    {
+      "id": "audit_probe",
+      "version": 2,
+      "archiviert": false,
+      "ergaenzung": true,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "auslagen",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "austritt",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 6,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 7,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 8,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 5
+        }
+      ]
+    },
+    {
+      "id": "baustellenende",
+      "version": 2,
+      "archiviert": false,
+      "ergaenzung": true,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "eingangsrechnung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "steuer",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "einsatz_zur_rechnung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 6,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 7,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 8,
+          "funktion_id": "steuer",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "fahrgemeinschaft_ausfall",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 3,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 1
+        }
+      ]
+    },
+    {
+      "id": "fahrzeug",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "lager_fuhrpark",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 2,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 6,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "fahrzeug_nehmen",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 1
+        }
+      ]
+    },
+    {
+      "id": "fahrzeug_rueckgabe",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        }
+      ]
+    },
+    {
+      "id": "fahrzeug_schaden",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 3,
+          "funktion_id": "lager_fuhrpark",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 6,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 7,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "fuehrerschein_kontrolle",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        }
+      ]
+    },
+    {
+      "id": "jahresabschluss",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 2,
+          "funktion_id": "lager_fuhrpark",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 3,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 10
+        },
+        {
+          "nr": 4,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 10
+        },
+        {
+          "nr": 5,
+          "funktion_id": "steuer",
+          "frist_werktage": 15
+        }
+      ]
+    },
+    {
+      "id": "ln_anforderung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 5
+        }
+      ]
+    },
+    {
+      "id": "material_qr",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "lager_fuhrpark",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "material_verlust",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "qm",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "materialbestellung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "qm",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "lager_fuhrpark",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "steuer",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 6,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "mietmaterial",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "lager_fuhrpark",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 4,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 5,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 6,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "mitarbeitergespraech",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "monatsabschluss_lohn",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 6,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 7,
+          "funktion_id": "steuer",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "nachtrag",
+      "version": 2,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 10
+        },
+        {
+          "nr": 6,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 10
+        },
+        {
+          "nr": 7,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "nachweis_ablauf",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "neue_baustelle",
+      "version": 2,
+      "archiviert": false,
+      "ergaenzung": true,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "sicherung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 3,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "qm",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 6,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        }
+      ]
+    },
+    {
+      "id": "neueinstellung",
+      "version": 2,
+      "archiviert": false,
+      "ergaenzung": true,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "material_logistik",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 5,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "nichtkonformitaet",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "qm",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 3,
+          "funktion_id": "sicherung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "qm",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "problem_baustelle",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "sicherung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "projekt_controlling",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "prozess_verbesserung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 2,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 3,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "qualitaet_baustelle",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "qm",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "sicherung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "rechnung_verfolgung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 5
+        }
+      ]
+    },
+    {
+      "id": "schicht_tausch",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 1
+        }
+      ]
+    },
+    {
+      "id": "sicherungsplan",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "sicherung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "sicherung",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 4,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 5,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "storno_ausgangsrechnung",
+      "version": 2,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "rechnungswesen",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 6,
+          "funktion_id": "steuer",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "strafzettel",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 6,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "tank_beleg_fehlt",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "tank_kontrolle",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 2,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "tankbeleg",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 0
+        },
+        {
+          "nr": 2,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "unterkunft",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 6,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 7,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 8,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        }
+      ]
+    },
+    {
+      "id": "unterkunft_auszug",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 5
+        },
+        {
+          "nr": 4,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 5,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "unterkunft_einzug",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        }
+      ]
+    },
+    {
+      "id": "unterkunft_problem",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 5
+        }
+      ]
+    },
+    {
+      "id": "unterweisung_schulung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "qm",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 2,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 3,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 4,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 5,
+          "funktion_id": "qm",
+          "frist_werktage": 5
+        }
+      ]
+    },
+    {
+      "id": "urlaub_antrag",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "verwaltung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "ust_bwa",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "tank_ln",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 2,
+          "funktion_id": "bilanz_eingang",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 3,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 3
+        },
+        {
+          "nr": 4,
+          "funktion_id": "steuer",
+          "frist_werktage": 3
+        }
+      ]
+    },
+    {
+      "id": "vorschuss",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "buchhaltung",
+          "frist_werktage": 2
+        },
+        {
+          "nr": 3,
+          "funktion_id": "personal_lohn",
+          "frist_werktage": 10
+        }
+      ]
+    },
+    {
+      "id": "wochenplan_bestaetigung",
+      "version": 1,
+      "archiviert": false,
+      "ergaenzung": false,
+      "schritte": [
+        {
+          "nr": 1,
+          "funktion_id": "einsatzleitung",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 2,
+          "funktion_id": "fuhrpark_uebergabe",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 3,
+          "funktion_id": "rechnung_unterkunft",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 4,
+          "funktion_id": "lager_fuhrpark",
+          "frist_werktage": 1
+        },
+        {
+          "nr": 5,
+          "funktion_id": "ln_ausgang",
+          "frist_werktage": 0
+        }
+      ]
+    }
+  ],
+  "funktionen": [
+    {
+      "id": "buchhaltung",
+      "abteilung": "master"
+    },
+    {
+      "id": "ln_ausgang",
+      "abteilung": "lnb"
+    },
+    {
+      "id": "einsatzleitung",
+      "abteilung": "einsatzleiter"
+    },
+    {
+      "id": "personal_lohn",
+      "abteilung": "lohn"
+    },
+    {
+      "id": "verwaltung",
+      "abteilung": "verwaltung"
+    },
+    {
+      "id": "steuer",
+      "abteilung": "verwaltung"
+    },
+    {
+      "id": "lager_fuhrpark",
+      "abteilung": "material"
+    },
+    {
+      "id": "rechnung_unterkunft",
+      "abteilung": "lnb"
+    },
+    {
+      "id": "qm",
+      "abteilung": "qm"
+    },
+    {
+      "id": "rechnungswesen",
+      "abteilung": "projektmanager"
+    },
+    {
+      "id": "sicherung",
+      "abteilung": "einsatzleiter"
+    },
+    {
+      "id": "tank_ln",
+      "abteilung": "lnb"
+    },
+    {
+      "id": "bilanz_eingang",
+      "abteilung": "verwaltung"
+    },
+    {
+      "id": "material_logistik",
+      "abteilung": "material"
+    },
+    {
+      "id": "fuhrpark_uebergabe",
+      "abteilung": "fuhrpark"
+    },
+    {
+      "id": "projekt_altlasten_steuer",
+      "abteilung": null
+    },
+    {
+      "id": "ausschreibung_qm",
+      "abteilung": null
+    }
+  ]
+}
