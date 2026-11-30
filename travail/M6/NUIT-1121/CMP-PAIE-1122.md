@@ -949,3 +949,11 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - `koordination:eskalation_episode_1130` et `komm:quittung_einmal_1130` : avec le front du train59 (ereignisse.js, quittungAuto) ;
   - `glocke:meneurs_keine_auferstehung_1130` : seulement après G4-fix (stade 1 au renvoi de semaine) ;
   - `koordination:uebergabe_am_garde_1130` : seulement après G4-fix (neutraliser au lieu de refuser, pour le rejeu hors ligne).
+
+## 30.11 19:38–19:43Z — hf-unten +5 et Tagesbericht de la propriétaire (M3)
+- **hf-unten +5 (19:38:05Z)** : 0 notification, 0 ligne d'erreur, carte inchangée (1299 / 7c66d5b7b879), cmp IDENTIQUE (4b191f4a).
+- **19:42:07Z, écriture de données** : 4 jours du Tagesbericht du profil de la propriétaire, sur son ordre direct.
+  - 2 jours créés, 2 jours complétés, 13 entrées.
+  - Aucune donnée de paie touchée, aucun DELETE, 0 notification.
+  - Le contenu est hors bus.
+  - Le cmp paie d'après est à la ligne suivante.

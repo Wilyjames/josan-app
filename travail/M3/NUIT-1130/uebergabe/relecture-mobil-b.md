@@ -26,19 +26,12 @@
 - Urlaub : les valeurs posées sont identiques (vérifié par le banc et par la lecture d'`anspruchZumSpeichern` et de `zahl`). `min="0"` a été retiré, mais il n'était qu'un attribut HTML (flèches et :invalid, sans CSS :invalid) : aucune borne à l'enregistrement, ni avant ni après.
 - Bancs node de la fusion (236 fichiers : mobil-a, mobil-b, hf-ios, hf-1130-fix, couches, audit-schirm-rendu, paie-unveraendert, verlauf, verwaltung, exports de paie) : 3131/3134 sous UTC comme sous Berlin. Les 3 rouges sont identiques sur train58 : k1676 ②⑥, sim5-t6u ⑨ (2703 au lieu de 2700) et vt-lns-lohn-datev (DATENSATZ.json absent du sparse).
 
-## Reste à faire
-- Bancs Chromium un par un (en cours) : hf-1130-fix/tastatur-rand-chromium, mobil-a/p3-reaktion-plus-chromium, mobil-b/hinweis-chromium et mobil-b/hinweis.test.jsx.
-- vt-lns-lohn-datev avec `git sparse-checkout add /docs/AUTOPILOT/VT-LNS/`.
-- Build : `NODE_OPTIONS=--max-old-space-size=3072 npx vite build`, avec 140 assets au plus.
-- Retirer les worktrees `/home/user/wt-t59pre`, `/home/user/wt-mbfix` et `/home/user/wt-mb-base`.
+## Terminé (mise à jour finale)
+- Bancs Chromium, un fichier à la fois, sous UTC et sous Berlin, tous verts : tastatur-rand 10/10, p3-reaktion-plus 2/2, hinweis-chromium 6/6, hinweis.test.jsx 22/22.
+- vt-lns-lohn-datev avec DATENSATZ.json : 15/15 sous les deux fuseaux. Son rouge était un artefact du sparse.
+- Build OK : 140 assets, comme train58 (limite atteinte, marge nulle).
+- cmp-paie sur la pointe finale 260153974e : VERDICT IDENTIQUE.
+- Worktrees retirés : wt-t59pre, wt-mbfix, wt-mb-base. Les branches m3/train59-pre (260153974e) et m3/mobil-b-fix (c1cddb2ce8) sont poussées.
 
-## Reprise
-```
-cd /home/user/wt-t59pre   # branche m3/train59-pre, sparse, node_modules en lien
-for t in src/__tests__/hf-1130-fix/tastatur-rand-chromium.test.js src/__tests__/mobil-a/p3-reaktion-plus-chromium.test.js src/__tests__/mobil-b/hinweis-chromium.test.js src/__tests__/mobil-b/hinweis.test.jsx; do TZ=UTC timeout 400 npx vitest run --maxWorkers=1 $t; done
-NODE_OPTIONS=--max-old-space-size=3072 npx vite build; ls dist/assets | wc -l
-git worktree remove --force /home/user/wt-mb-base; git worktree remove --force /home/user/wt-mbfix; git worktree remove --force /home/user/wt-t59pre
-```
-
-## Verdict provisoire
+## Verdict
 GO avec réserves, À CONDITION d'embarquer mobil-b-fix. Sans le correctif : NO-GO sur le point 2 (portable Windows tactile) et le point 3 (choix de la carte au focus).

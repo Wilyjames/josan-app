@@ -25,6 +25,17 @@ Aucun commit, aucun push, aucune pose, aucune écriture en prod. Aucun correctif
 ### 3. Fusion train58 : OK
 - merge-base(train58, v4-g4) = 16041bcb1c. `git diff origin/m3/train58 HEAD --name-only` : uniquement fichiers G4/G4-fix (migrations 198000–198700 + inverses, bancs v4-g4/v4-g4-fix, fiches schalter, quittungAuto + 3 écrans, ereignisse.js, ajustements de bancs NACH/SPAETER). Seuls fichiers touchés des deux côtés : ETAT-CIBLE.json (ajouts G4 seulement, train58 intact) et vertretung-pglite.test.js (liste NACH : 198000–198700 insérés entre 197000 et 230300, rien de train58 perdu).
 
+## Correctif livré (≈ 20:40 UTC)
+- Branche `m3/v4-g4-fix2` @ 4d75be7f77 (depuis c3a41caa4b), poussée. Worktree `/home/user/wt-g4fr2`.
+- 198700 : `new.value` recomposé sur le TEXTE écrit (json_each / json_array_elements avec ordinalité) ; seuls les uebergabeAm neutralisés changent ; retenu seulement si `v_utxt::jsonb` = `jsonb_set(new.value::jsonb,'{todos}',v_ug)`, sinon repli jsonb (clé todos en double…). md5 APRÈS = 11c70efdfab251c72c5fa1b9743c3596 (en-tête + fiche mis à jour). Inverse inchangé (198300).
+- Banc `v4-g4-fix/uebergabe-am-neutralisieren` : nouveau test « texte gardé à l'octet » (rejeu update/upsert + toute la matrice) + AUS texte = écrit. Avec fix2 : 9/9 ; avec le 198700 de c3a41 : 1 rouge (le nouveau) ; G4FIX_OHNE=1 : 5 rouges.
+- Attention : pendant ~1 min (≈ 20:36 UTC) le fichier 198700 du worktree de banc `/home/user/wt-g4fr` a porté la version fix2 (restaurée ensuite) : un banc lancé dans cette fenêtre a pu jouer fix2.
+
+## Bancs / build (≈ 20:50 UTC)
+- Build (worktree fix2, front identique à c3a41) : OK, dist/assets = 140 (≤ 140, à la limite).
+- fix2, 26 fichiers (v4-g4*, w4-reihenfolge, t12-etat-cible, vertretung, gf03, eskalation, koordination pglite) : 26/26, 197/197.
+- Grand banc c3a41 (581 fichiers, `g4r/banc.txt`) en cours ; échecs vus jusqu'ici, tous PRÉEXISTANTS sur train58 d1b7a5e9be (rejoués dans `/home/user/wt-g4fr-t58`) : hotfix28-auto-erinnerung ⑤ (texte « Noch offen » daté), audit-e3 / audit-e6 « script trocken » (×1 chacun).
+
 ## Reste à faire
 - Bancs (en cours, en arrière-plan) : sortie `g4r/banc.txt` ; liste `g4r/liste.txt` (581 fichiers : v4-g4, v4-g4-fix, vertretung, t12-etat-cible, w4-reihenfolge, b6bis, paie-unveraendert, tout bestaetigung/erinnerung/e6/glocke, koordination). Premier échec vu : `src/modules/tagesbericht/__tests__/hotfix28-auto-erinnerung-pglite.test.js` ⑤ → à comparer avec la même exécution sur origin/m3/train58 (worktree `/home/user/wt-dg-t58` ou un worktree détaché neuf) pour savoir si préexistant.
 - Build (≤ 140 assets).

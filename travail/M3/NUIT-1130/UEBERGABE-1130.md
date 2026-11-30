@@ -155,3 +155,25 @@ Refs Supabase : staging `sbiwnyrmfroabvnbjslj`, prod `uvtruhrykxkvjutbzkup`.
 - **États des relecteurs**, copiés dans `travail/M3/NUIT-1130/uebergabe/` : `relecture-g4-fix.md` et `relecture-mobil-b.md`. `origin/m3/train59-pre` existe (@260153974e) ; voir `relecture-mobil-b.md` pour savoir ce qu'il contient et ce qui reste.
 - **M9** : passation poussée dans `travail/M9/UEBERGABE-M9-1130.md`. Rien n'est en cours chez M9.
 - **Demande en suspens** : la propriétaire a demandé (via M9, puis M3 lui a répondu) que son propre Tagesbericht du 27 au 30.11 soit saisi en prod. M3 a refusé l'écriture directe en base en son nom : l'app n'offre aucun chemin pour cela, et ce serait contourner les gardes, comme pour la règle draht_entscheiden. M3 lui a proposé de coller elle-même les textes dans Mein Tagesbericht et lui a demandé le statut de Sa 28 et So 29. Le contenu (noms, montants) n'est JAMAIS allé sur le bus : ne l'y mets pas.
+
+## 11. Mise à jour 19:45Z (ancien compte, derniers gestes)
+- **hf-unten : contrôle +5 CONFIRMÉ** à 19:38:05Z. Bundle index-CCyehr4l.js, carte INCHANGÉE (1299 / 7c66d5b7b879), cmp IDENTIQUE (4b191f4a), 0 notification et 0 ligne d'erreur. Le §1 du prompt (vérifier la prod) reste une simple relecture.
+- **Relecture mobil-b terminée : GO avec réserves, À CONDITION d'embarquer `m3/mobil-b-fix` @c1cddb2ce8** (poussée). Sans ce correctif, c'est NO-GO : un portable Windows tactile enverrait DATEV, Lohn et Büro vers la boîte de partage, et un tap dans le Wochenplan choisirait encore la carte par le focus.
+  - `m3/train59-pre` @260153974e = train58 + mobil-a + mobil-a-fix + mobil-b + mobil-b-fix. Bancs 3131/3134 sous UTC et Berlin (les 3 rouges sont déjà présents sur train58), Chromium vert, build 140 assets. Il n'y a plus de marge sous 140.
+  - Le détail et les recettes de fusion sont dans `uebergabe/relecture-mobil-b.md` (final).
+  - **Il reste pour train59** : y fusionner hf-unten (e1c14f407c) et v4-g4-fix (après son GO), puis les bancs, le build, staging et prod.
+  - Réserves notées pour un lot ultérieur :
+    - le Vorschuss suit la règle ZahlFeld (« 1.000 » donne 1000) ;
+    - le clic souris sur un `<Hinweis>` arrête la propagation (la puce Status de WirtschaftCockpit) ;
+    - KwWahl n'a plus d'option vide ;
+    - ProjektierungBereich l.474 utilise encore window.open ;
+    - `min={0}` sur Urlaub est à décider par la propriétaire.
+- **Relecture G4-fix** : encore en cours à 19:45Z (en attente de bancs). Son état est dans `uebergabe/relecture-g4-fix.md`. Si aucun verdict final n'y figure, refaire la relecture (brief au §6).
+- **Tagesbericht de la propriétaire : FAIT à 19:42:07Z**, sur son ordre direct dans la fenêtre M3 (« écris toi-même mon Tagesbericht »).
+  - **Jours** : 27.11 (urlaub, déjà présent), 28 et 29.11 (créés en homeoffice, comme ses week-ends précédents), 30.11 (homeoffice, déjà présent).
+  - **Méthode** : même logique que `tagesbericht_tag_schreiben`.
+    - Tâches de sa fonction vérifiées par `tagesbericht_themen_am`.
+    - Version vérifiée et incrémentée sur les jours existants, aucun texte existant remplacé.
+    - Essai à blanc avec rollback, puis écriture.
+  - **Résultat** : 13 entrées, 0 notification. Elle peut corriger dans l'app.
+  - **Le contenu n'est NULLE PART dans le bus** : n'en mets jamais rien.
