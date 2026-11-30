@@ -32,8 +32,9 @@
 --    noms d'arguments, et deux candidates possibles rendent PGRST203).
 --  ⑥ public.gespraech_termin_ma_konten() — la liste du choix : les comptes Mitarbeiter actifs (id, nom affiché,
 --    mitarbeiter_id), pour un décideur seulement.
---  ⑦ public.gespraech_termine_lesen_2() — comme gespraech_termine_lesen (les siens seulement), plus version,
---    bestaetigt, abgesagt_am, bestaetigt_am.
+--  ⑦ public.gespraech_termine_lesen_2() — comme gespraech_termine_lesen, plus version, bestaetigt, abgesagt_am,
+--    bestaetigt_am ; MAIS tout décideur (règle c15_e21, gespraech) lit TOUS les Gesprächstermine (n'importe lequel peut
+--    les déplacer ou les annuler) ; le MA, seulement les siens. gespraech_termine_lesen (170300) reste tel quel.
 -- GARDE : chaque porte lit d'abord read_from["antraege:gespraech_termin_2_1201"] (≠ "an" → 55000), puis
 --  read_from["antraege:gespraech_termin_ma_1130"] (≠ "an" → 55000) : cette suite n'a de sens que sur C24.
 --  Le décideur : la règle de c15_e21_garde (20261031160600), lue comme dans 20261130170300 — session Dispo
@@ -390,15 +391,24 @@ security definer
 set search_path = ''
 as $$
 declare
-  ich uuid := public.gespraech_termin_2_garde(false);
+  ich     uuid := public.gespraech_termin_2_garde(false);
+  v_ent   boolean := false;
 begin
+  -- un DÉCIDEUR (la règle de la décision, c15_e21 pour gespraech) voit tous les Gesprächstermine : n'importe quel
+  -- décideur peut les déplacer ou les annuler. Les autres (le MA) : seulement les leurs.
+  begin
+    perform public.gespraech_termin_2_garde(true);
+    v_ent := true;
+  exception when sqlstate '42501' then v_ent := false;
+  end;
   return query
-    select t.id, t.antrag_id, t.beginn, t.ende, t.ort, t.abgesagt_am is not null, t.von = ich,
-           public.team_anzeige_name(p.name, p.email),
+    select t.id, t.antrag_id, t.beginn, t.ende, t.ort, t.abgesagt_am is not null,
+           t.ma_profil <> ich,                                                   -- eigene : côté décideur
+           public.team_anzeige_name(p.name, p.email),                            -- l'autre personne : le MA pour un décideur, le décideur pour le MA
            t.version, t.bestaetigt_am is not null, t.abgesagt_am, t.bestaetigt_am
       from public.gespraech_termine t
-      left join public.profiles p on p.id = case when t.von = ich then t.ma_profil else t.von end
-     where t.ma_profil = ich or t.von = ich
+      left join public.profiles p on p.id = case when t.ma_profil = ich then t.von else t.ma_profil end
+     where t.ma_profil = ich or t.von = ich or v_ent
      order by t.beginn, t.id;
 end;
 $$;

@@ -23,7 +23,7 @@ Alle : SECURITY DEFINER, `search_path ''` ; `revoke public, anon` ; `grant authe
 - `gespraech_termin_bestaetigen(p_id, p_version)` → `bestaetigt_am`. Nur `ma_profil = auth.uid()` (sonst 42501, auch für Entscheider und Büro) ; abgesagt → 22023 ; andere Version → PT409.
 - `gespraech_termin_ma_anlegen_gewaehlt(p_antrag_id, p_ma_profil, p_beginn, p_ende, p_ort)` → Id. **Neue Funktion** (keine Überladung : PostgREST wählt Überladungen nach Argumentnamen, PGRST203). Abgelehnt (22023), sobald der Antrag eine `maId` trägt ; `p_ma_profil` = aktives Profil mit Rolle `mitarbeiter`, nicht der Aufrufer, sonst P0002. Sonst wie die Anlage von C24 (genehmigt, Grenzen, 20 / 24 h, Wiederholung = Id, Glocke « Gesprächstermin am … »).
 - `gespraech_termin_ma_konten()` → (id, name, ma_id) der aktiven Mitarbeiter-Konten, nur für Entscheider.
-- `gespraech_termine_lesen_2()` → wie `gespraech_termine_lesen` (nur die eigenen), plus `version`, `bestaetigt`, `abgesagt_am`, `bestaetigt_am`.
+- `gespraech_termine_lesen_2()` → wie `gespraech_termine_lesen`, plus `version`, `bestaetigt`, `abgesagt_am`, `bestaetigt_am` ; **jeder Entscheider** (Regel der Entscheidung) liest alle Gesprächstermine — jeder darf verschieben oder absagen ; der Mitarbeiter nur die eigenen. `eigene` = Seite des Entscheiders, `mit_name` = die andere Person. `gespraech_termine_lesen` (170300) bleibt unverändert.
 - Interne Hilfen `gespraech_termin_2_garde`, `gespraech_termin_2_antrag`, `gespraech_termin_2_glocken_zurueck` : niemandem freigegeben.
 - Tabelle : zwei neue Spalten auf `public.gespraech_termine` (`add column if not exists`) : `bestaetigt_am timestamptz`, `version int not null default 1`. Keine Zeile wird umgeschrieben. Bestehende Signaturen (`gespraech_termin_ma_anlegen`, `gespraech_termine_lesen`) unverändert.
 
@@ -33,7 +33,7 @@ update public.app_config set value = value || '{"antraege:gespraech_termin_2_120
 ```
 Prüfen : `select to_regprocedure('public.gespraech_termin_verschieben(text, int, timestamptz, timestamptz, text)') is not null;`
 
-**Entscheider-Ansicht :** die Zeile `GespraechTerminEntscheiderZeile` braucht einen Einbaupunkt in der Antragsliste des Entscheiders, die nur in `src/legacy/App.jsx` steht (kein Modul-Einbaupunkt für ein genehmigtes Gespräch). Der Patch (zwei Zeilen) liegt der Lieferung bei ; ohne ihn bleiben Verschieben/Absagen ohne Knopf, alles andere wirkt.
+**Entscheider-Ansicht :** die Zeile `GespraechTerminEntscheiderZeile` braucht einen Einbaupunkt in der Antragsliste des Entscheiders, die nur in `src/legacy/App.jsx` steht (kein Modul-Einbaupunkt für ein genehmigtes Gespräch). Couche `GESPRAECH2` (`docs/tagesbericht/GESPRAECH2-APP-PATCH.md`, `_patchStand.js`) : je eine Ersetzung in den Zeilen 403 (Import) und 13540 (Zeile des Antrags), **keine neue Zeile** (22520 bleiben). App.jsx ist nicht committet : die Koordination legt den Patch `gespraech2-app.patch`. Ohne ihn bleiben Verschieben/Absagen ohne Knopf (und die Bänke des Jetons melden « GESPRAECH2 non posée ») ; alles andere wirkt.
 
 ## Rücksprung
 Eintrag entfernen : die Türen lehnen sofort ab, der Client zeigt die Zeile von gestern, die Heute-Karte verschwindet ; Termine, Absagen, Zusagen bleiben in der Tabelle. Vollständig : `supabase/rollback/20261130235100_gespraech_termin_2_inverse.sql` (JAMAIS JOUÉ D'OFFICE — **vor** dem Inverse von 170300). Es lehnt ab (55000), solange eine Zeile `bestaetigt_am` trägt, und rührt dann nichts an ; sonst nimmt es die neun Funktionen und die zwei Spalten heraus. Zeilen und Glocken bleiben.
@@ -44,4 +44,4 @@ Eintrag entfernen : die Türen lehnen sofort ab, der Client zeigt die Zeile von 
 
 ## Offen (nicht gebaut)
 - Glocke an den Entscheider, wenn der Mitarbeiter bestätigt (heute : er sieht « bestätigt » in seiner Zeile).
-- Verschieben durch einen anderen Entscheider als den, der angelegt hat : erlaubt (Regel der Entscheidung), `von` bleibt der Anlegende — der zweite Entscheider sieht die Zeile nicht in seiner Liste.
+- Verschieben durch einen anderen Entscheider als den, der angelegt hat : erlaubt (Regel der Entscheidung) und sichtbar (`lesen_2`) ; `von` bleibt der Anlegende, die Glocke trägt den, der verschoben hat (`absender_id`).

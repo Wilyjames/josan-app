@@ -30,6 +30,13 @@ const q = async (sql, p) => (await db.query(sql, p)).rows;
 const abdruck = async () => { const o = {}; for (const { s, k, v } of await q(MANIFEST_SQL)) o[`${s}:${k}`] = v; return o; };
 const setze = (k, an) => q(`update public.app_config set value = ${an ? `value || '{"${k}": "an"}'::jsonb` : `value - '${k}'`} where key = 'read_from'`);
 const S2 = "antraege:gespraech_termin_2_1201", S1 = "antraege:gespraech_termin_ma_1130";
+const ZWEIT = "00000000-0000-4000-8000-0000071107a8";
+/** fn dans la session REST du second décideur (hors KONTEN, gelé). */
+const alsZweit = async (fn) => {
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: ZWEIT, role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+};
 const anlegen = (wer, id, beginn) => als(db, wer, () => eins(db, "select public.gespraech_termin_ma_anlegen($1, $2::timestamptz) as r", [id, beginn]));
 const verschieben = (wer, id, v, beginn, ende = null, ort = null) => als(db, wer, () => eins(db, "select public.gespraech_termin_verschieben($1, $2, $3::timestamptz, $4::timestamptz, $5) as r", [id, v, beginn, ende, ort]));
 const absagen = (wer, id) => als(db, wer, () => eins(db, "select public.gespraech_termin_absagen($1) as r", [id]));
@@ -57,6 +64,9 @@ beforeAll(async () => {
   if (migrationsListe().includes(MIG)) await spielen(db, MIG);
   await q("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify(ANTRAEGE)]);
   await setze(S1, true);
+  // un SECOND décideur (inventé) : teamleiter comme Tom, il n'a rien posé
+  await q("insert into auth.users (id, email) values ($1, $2)", [ZWEIT, "uwe.zweit@t2k.test"]);
+  await q("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, 'disposition', 'teamleiter', null, 'Uwe Zweit', true)", [ZWEIT, "uwe.zweit@t2k.test"]);
 }, 600_000);
 afterAll(async () => { await db?.close(); });
 
@@ -181,6 +191,28 @@ describe("C24-2 · le Gesprächstermin vit — les portes serveur", () => {
     expect((await gewaehlt("tom", "g2-ohne-b", T.anna.sub, b)).r).toBe("gs-g2-ohne-b");   // maId "" = sans maId
     expect((await lesen2("ben")).map((x) => x.id)).toEqual(["gs-g2-ohne"]);
     expect((await bestaetigen("ben", "gs-g2-ohne", 1)).r).toBeTruthy();
+  });
+
+  it("⑥b un SECOND décideur (il n'a rien posé) lit tous les Termine, les déplace et les annule ; le MA ne lit que les siens", async () => {
+    const z = await alsZweit(() => q("select id, eigene, mit_name, version from public.gespraech_termine_lesen_2() order by id"));
+    expect(z.map((x) => x.id)).toEqual(["gs-g2-1", "gs-g2-ohne", "gs-g2-ohne-b", "gs-g2-zeit"]);
+    expect(z.every((x) => x.eigene)).toBe(true);
+    expect(z.find((x) => x.id === "gs-g2-ohne")).toMatchObject({ mit_name: "Ben Bauer" });
+    expect(z.find((x) => x.id === "gs-g2-1")).toMatchObject({ mit_name: "Anna Arndt" });
+    // Tom (décideur) aussi lit tout, y compris ce que d'autres ont posé ; la porte d'hier (170300) reste « les siens »
+    expect((await lesen2("tom")).map((x) => x.id).sort()).toEqual(["gs-g2-1", "gs-g2-ohne", "gs-g2-ohne-b", "gs-g2-zeit"]);
+    expect(await alsZweit(() => q("select id from public.gespraech_termine_lesen()"))).toEqual([]);
+    // le MA : les siens seulement, côté MA (eigene false, mit_name = celui qui a posé)
+    expect((await lesen2("anna")).map((x) => [x.id, x.eigene, x.mit_name]).sort()).toEqual([["gs-g2-1", false, "Tom Leiter"], ["gs-g2-ohne-b", false, "Tom Leiter"], ["gs-g2-zeit", false, "Tom Leiter"]]);
+    expect((await lesen2("ben")).map((x) => x.id)).toEqual(["gs-g2-ohne"]);
+    expect(await lesen2("eva")).toEqual([]);   // Büro non décideur : rien
+    // il déplace (une cloche, absender = lui) et annule
+    const b = new Date(`${tag(18)}T09:00:00Z`).toISOString();
+    expect((await alsZweit(() => eins(db, "select public.gespraech_termin_verschieben('gs-g2-ohne-b', 1, $1::timestamptz) r", [b]))).r).toBe(2);
+    const g = (await glocken("gespraech-termin:gs-g2-ohne-b:v2"))[0];
+    expect(g).toMatchObject({ empfaenger_id: T.anna.sub, absender_id: ZWEIT, titel: `Gesprächstermin verschoben auf ${berlin(b)}` });
+    expect((await alsZweit(() => eins(db, "select public.gespraech_termin_absagen('gs-g2-ohne-b') r"))).r).toBeTruthy();
+    expect(await zeile("gs-g2-ohne-b")).toMatchObject({ von: T.tom.sub, version: 2 });   // celui qui a posé reste
   });
 
   it("⑦ jamais le Thema ; droits : SECURITY DEFINER, search_path vide ; ni public ni anon ; internes fermées", async () => {

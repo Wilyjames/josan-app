@@ -1,14 +1,14 @@
 // ============================================================
 //  M9 (30.11.2026) · C24-2 — LE DÉCIDEUR VOIT ET TIENT SON GESPRÄCHSTERMIN, sous la demande accordée (liste des Anträge).
 //  Sous antraege:gespraech_termin_2_1201 ET antraege:gespraech_termin_ma_1130 seulement (AUS : rien n'est rendu, rien
-//  n'est lu). Lit gespraech_termine_lesen_2 (les siens : il l'a posé) : « 📅 Gesprächstermin: 15.12.2026, 23:30 · Büro ·
+//  n'est lu). Lit gespraech_termine_lesen_2 (tout décideur voit tous les Termine) : « 📅 Gesprächstermin: 15.12.2026, 23:30 · Büro ·
 //  mit Anna Arndt · verschoben · bestätigt ». Deux gestes :
 //   · « Verschieben » : la boîte (modus verschieben, pré-remplie en heure de Berlin) → gespraech_termin_verschieben avec
 //     la version lue (un autre poste plus rapide : PT409, la ligne le dit et se relit) ;
 //   · « Absagen » : en deux temps (« Wirklich absagen? ») → gespraech_termin_absagen (la ligne reste, abgesagt).
 //  Le serveur juge tout (règle de décision c15_e21) ; en vue empruntée (nurLesen) : rien.
 //  MONTAGE : la ligne de la demande dans la liste du décideur est écrite dans src/legacy/App.jsx (aucun point de
-//  montage de module pour un Gespräch accordé) — patch minimal livré à part, App.jsx n'est pas touché ici.
+//  montage de module pour un Gespräch accordé) — couche GESPRAECH2 (docs/tagesbericht/GESPRAECH2-APP-PATCH.md, l.403 et l.13540, aucune ligne neuve), posée par la coordination.
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
