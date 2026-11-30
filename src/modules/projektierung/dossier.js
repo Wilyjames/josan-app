@@ -294,6 +294,35 @@ export function ausgabeStatus(dossier, optionen) {
   catch { return dossier.zustand || ZUSTAND.ENTWURF; }
 }
 
+// ── VAGUE 3 · F3 (C19, 30.11.2026) : le compte nommé pour la Planprüfung (clé projektierung:pruefer_person_glocke_1130) ──
+// `pruefPerson` = { konto: <uuid du compte> } : l'adresse de la cloche, jamais un nom. Le dossier ne le porte que
+// pendant que le Planer l'a nommé à la remise ; une remise sans nom l'efface. Il ne juge rien : la règle des quatre
+// yeux reste celle de `pruefungAbschliessen` et du serveur (planKonten).
+const KONTO_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Le dossier avec le compte nommé (`konto` valide), ou sans (vide, hors forme). Sans changement : le MÊME objet. */
+export function pruefPersonSetzen(dossier, konto) {
+  if (!dossier) return dossier;
+  const k = String(konto == null ? "" : konto).trim().toLowerCase();
+  if (KONTO_ID.test(k)) return dossier.pruefPerson && dossier.pruefPerson.konto === k ? dossier : { ...dossier, pruefPerson: { konto: k } };
+  if (!("pruefPerson" in dossier)) return dossier;
+  const { pruefPerson: _weg, ...ohne } = dossier;   // eslint-disable-line no-unused-vars
+  return ohne;
+}
+
+/**
+ * Les comptes qu'on peut nommer : actifs, d'un profil qui écrit le Wochenplan (`darf`), jamais le sien.
+ * @param {Array<{id,email,drole,aktiv}>} konten  `dispo_team_konten` (20261106140100)
+ * @returns {Array<{konto:string, drole:string, email:string}>}
+ */
+export function pruefKandidaten(konten, darf, ichId) {
+  const ich = String(ichId || "").toLowerCase();
+  return (Array.isArray(konten) ? konten : [])
+    .filter((k) => k && k.aktiv === true && KONTO_ID.test(String(k.id || "")) && String(k.id).toLowerCase() !== ich && typeof darf === "function" && darf(k.drole) === true)
+    .map((k) => ({ konto: String(k.id).toLowerCase(), drole: String(k.drole || ""), email: String(k.email || "") }))
+    .sort((a, b) => a.drole.localeCompare(b.drole) || a.email.localeCompare(b.email));
+}
+
 export function zurPruefungGeben(dossier, { akteur, zeit }, optionen) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (dossier.zustand !== ZUSTAND.ENTWURF) return { fehler: "falscher_zustand" };

@@ -194,6 +194,7 @@ const eintragVon = (h) => {
     revision: h.revision, gespeichert: h.gespeichert,
     ...angaben, geltung: g, inKraft: kopfZeit(kopf.inKraft), ausserKraft: kopfZeit(kopf.ausserKraft),
     ...(istObjekt(d.modell) && d.modell.beispiel === true ? { beispiel: true } : {}),
+    ...(istObjekt(d.pruefPerson) && typeof d.pruefPerson.konto === "string" ? { pruefPerson: { konto: d.pruefPerson.konto } } : {}),   // F3 C19 : l'adresse de la cloche « pruefung » (jamais un nom)
   };
 };
 
