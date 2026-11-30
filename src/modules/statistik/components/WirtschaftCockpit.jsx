@@ -11,7 +11,7 @@ import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -419,9 +419,9 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
-                  <td data-lbl={tt("Status")}><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
+                  <td data-lbl={tt("Status")}><Hinweis className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
                     title={r.status.gruende.join(" · ")}>
-                    {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</span></td>
+                    {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</Hinweis></td>
                   <td className="r tnum" data-lbl={tt("Potenzial")}>{r.potenzial > 0 ? euro(r.potenzial) : "—"}</td>
                   <td data-lbl={tt("Entscheidung")}>{r.entscheidungenOffen
                     ? <span className="wchip blue">{r.entscheidungenOffen} {tt("offen")}</span>
