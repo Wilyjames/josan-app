@@ -3583,8 +3583,8 @@ const _verwaltungRepositoryRoh = {
   },
   async psaBestellungLoeschen(id, opts) { return kv.psaBestellungLoeschen(id, opts); },
   async psaBestellungWiederherstellen(a) { return kv.psaBestellungWiederherstellen(a); },
-  // 04.09.2026, ronde 7 — « geliefert » coché par erreur : les DEUX gestes se défont.
-  async psaLieferungStornieren(args) { return kv.psaLieferungStornieren(args); }, async psaArtikelAusgabeBuchen(a) { return psaArtikelAusgabeBuchenKv(a); },   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : la sortie de stock d'une remise PSA et son retour au storno — même file, même garde torWache("verwaltung") que psaArtikelSpeichern (hier : aucune) ; corps dans psaAusgabeBestand.js
+  async psaArtikelAusgabeBuchen(a) { return psaArtikelAusgabeBuchenKv(a); },   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : la sortie de stock d'une remise PSA et son retour au storno — même file, même garde torWache("verwaltung") que psaArtikelSpeichern (hier : aucune) ; corps dans psaAusgabeBestand.js — M9 (30.11) : sur sa propre ligne pour le registre gate-sweep (hier : à la fin de la l.3587, invisible du registre ; ici : le commentaire « ronde 7 », remonté au bout de la l.3587)
+  async psaLieferungStornieren(args) { return kv.psaLieferungStornieren(args); },   // 04.09.2026, ronde 7 — « geliefert » coché par erreur : les DEUX gestes se défont.
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
