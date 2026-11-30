@@ -9,7 +9,7 @@
 //  liste vient de ce que l'écran tient déjà (meineUnterschriften.js).
 // ============================================================
 import { tt } from "../../i18n.js";
-import { meineUnterschriften, PSA_STRENG_SCHALTER } from "./meineUnterschriften.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-34
+import { meineUnterschriften, PSA_STRENG_SCHALTER } from "./meineUnterschriften.js"; import { schalterAn } from "../../data/backendFlag.js"; import PsaAusgabeUnterschreiben from "./PsaAusgabeUnterschreiben.jsx";   // FAUTE-A2-partiels-34   // M9 C41 (30.11) : la remise PSA à signer (psa:ausgabe_signatur_1130, AUS = rien)
 
 export default function MeineUnterschriften({ dokumente, person, psaq = null, weeks = null, onOeffnen = null }) {
   // Sans mémo : quelques dizaines de documents au plus, et le Profil se rend rarement.
@@ -18,7 +18,7 @@ export default function MeineUnterschriften({ dokumente, person, psaq = null, we
     <section className="sec" data-anker="ma-profil.meine-unterschriften">
       <div className="sec-h"><span className="sec-n">✍</span><span className="sec-t">{tt("MEINE UNTERSCHRIFTEN")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Was du in der App unterschrieben oder bestätigt hast — nur zum Lesen.")}</div>
+        <div className="hint">{tt("Was du in der App unterschrieben oder bestätigt hast — nur zum Lesen.")}</div><PsaAusgabeUnterschreiben person={person} />{/* M9 C41 (30.11) : « PSA erhalten — bitte unterschreiben », sous psa:ausgabe_signatur_1130 (AUS : rien rendu, rien lu) */}
         {!r.gemessen
           ? <div className="hint" data-stand="laedt">{tt("wird geladen …")}</div>
           : !r.liste.length

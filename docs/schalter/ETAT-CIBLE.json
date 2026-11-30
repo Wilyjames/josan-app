@@ -2242,6 +2242,16 @@
    "fiche": "docs/schalter/bestaetigung-abgelehnt-ohne-ersatz-1130.md",
    "migration": "20261130101000_l1_abgelehnt_ohne_ersatz.sql",
    "bemerkung": "30.11 (M3 lot L1 vague 2, C02) : issue « offen ohne Ersatz » et escalade J-1, job l1-abgelehnt-ohne-ersatz ; AUS (clé absente) = le tick ne fait rien."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "psa:ausgabe_signatur_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/psa-ausgabe-signatur-1130.md",
+   "migration": "20261130170200_psa_ausgabe_signatur.sql",
+   "bemerkung": "30.11 (M9, C41) : garde neuve, AUS (null = clé absente) ; seule la valeur an ouvre les portes psa_ausgabe_anlegen / psa_ausgabe_unterschreiben et le tick J+7 (job psa-ausgabe-erinnern, 20261130170210 : inerte sous AUS). Lue aussi par l'écran (Verwaltung PSA, Meine Unterschriften)."
   }
  ]
 }
