@@ -15,7 +15,7 @@ import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv 
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
 import { frage } from "../../lib/frage.js"; import { anmahnenFreigegeben } from "./anmahnenBestaetigen.js";   // E2 22.11 : ln:anmahnen_bestaetigen_1122 (AUS) — ligne REMPLACÉE, le compte de lignes ne bouge pas
 import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
-import { maByName } from "../../lib/lohn.js";
+import { maByName } from "../../lib/lohn.js"; import { lnEinreicherName } from "./einreicher.js";   // NUIT 30.11 · L3 (C10) : la décision revient à l'émetteur du dépôt
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -261,9 +261,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // 477-7.2 (M1.ba-09, 11.11) : l'avis d'ACCEPTATION seulement. Le refus sonne par managementRepository.js
     // (clé stable `ln-abgelehnt:<key>`) ; la branche de refus d'ici n'était jamais appelée — retirée.
     const notifySakra = async (e) => {
-      const id = sakraId(e.sakra || e.rec?.wer || e.team[0]);
+      const id = sakraId(lnEinreicherName(e));
       if (!id) return;
-      const L = sakraSprache(e.sakra || e.rec?.wer || e.team[0]);
+      const L = sakraSprache(lnEinreicherName(e));
       await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
         titel: ttFor(L, "Leistungsnachweis akzeptiert"),
         text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
@@ -362,7 +362,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  connaît pas `drole`) : la porte les exige, elle ne les devine pas.
     // ============================================================
     const akzeptanzZurueck = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e);
       const r = await lnManagementRepository.akzeptanzZuruecknehmen({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
@@ -383,7 +383,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  le Sakra est informé, pas sommé.
     // ============================================================
     const entkoppeln = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e);
       const r = await lnManagementRepository.entkoppeln({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
@@ -400,7 +400,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Émission centralisée dans le repository (refus + escalade) : un seul
       // endroit émet, sinon un même refus produit deux cloches. La langue et
       // le destinataire sont fournis ici, où on connaît l'équipe.
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e);
       let r;
       try {
         r = await lnManagementRepository.ablehnen({ key: e.gedecktVon || e.key, rec: e.rec, grundId, note,
