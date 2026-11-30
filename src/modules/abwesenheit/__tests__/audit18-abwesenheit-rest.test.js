@@ -49,7 +49,9 @@ describe("18-M5 · le champ « Genommen » montre le registre à côté (clé AN
     expect(zeile).toMatch(/" orange"/);
   });
   it("AUS : le champ libre est celui d'aujourd'hui (même input)", () => {
-    expect(zeile).toContain('<input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(');
+    // MOBIL-B (30.11.2026) · P2-7 : le MÊME champ libre, en ZahlFeld (la virgule d'un iPhone ne tombe plus) ; même
+    // gestionnaire, même valeur posée pour une même saisie (banc src/__tests__/mobil-b/zahlfeld-urlaub.test.js).
+    expect(zeile).toContain('<ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(');
   });
 });
 
