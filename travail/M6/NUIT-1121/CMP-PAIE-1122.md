@@ -661,3 +661,12 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   staging 04:29:19Z (1246/cac2586d9b30 → 1252/2fbb47d301e3, cmp 988ef557 IDENTIQUE avant/après) ; tick waechter staging 04:30 succès 1.48 s.
   prod 04:33:37Z (1238/5c29c4d71d43 → 1244/0fd347faab53 = cible), cmp dc4408c1 IDENTIQUE, +5 : 0 cloche, 0 erreur.
 - Contrôle TÜV A2 (05:08Z, lecture seule) : job fuhrpark-glocken (0 4,5 * * *) succès à 04:00Z et 05:00Z ; fz_tuev ouvertes = 10, toutes au segment 0 = attendu. Aucun tick manuel nécessaire.
+
+## TRAIN52 — m3/train52 @d4ac205326 (base train51 8b95825cb5) · M3
+- Contenu : L1-v2 119f6ccb3a (avec L1), L2-v2 bc01c9f1ca, L3-v3 4ba4d44577 (avec L3, v2), L6-v2 68d4181686 (avec L6), L7-v2 8f12c43d14, L8-v2 dd3dc6145e (avec L8), Istzeit dfe3ea6150, fix-ereignisse-zeile b6f4e1aa5a, M9 L4 539b4a519d, M9 L5-v2 274f376870 (avec L5 a5a7c3e890). Correctifs train : porte C09 sous torWache ; banc rls-lesen PV signé ; audit-schirm (3 vides sous AUS) ; ClientFehlerTafel (supabase à l'appel).
+- Migrations (md5 fichier) : 101000 62c6ab01, 120000 70a83521, 121000 1d66914e, 122000 0ae52f81, 133000 cb357714, 140000 9895268d, 160000 f8a28b8b, 160100 f228a629, 160200 19ebb3a5, 161000 46a05d6d, 161100 5e7fea17, 161200 e2ac438a, 161300 a1655426, 161400 07790b70, 170000 0cd892a0.
+  Corps de départ vérifiés en prod à 05:15Z (ks 53972b28/3d2bf46d, uk f3b00f0e, arbeitsunfaelle_eigene 5702911b, eskalation 441c0460, papierkorb e32af206).
+  staging 06:09:52Z→06:12:01Z (502 Supabase sur 122000 au 1er passage : rien posé, reprise) ; prod 06:16:19Z→06:18:11Z (pose-sure.sh, relecture schema_migrations à chaque fichier). md5 prosrc identiques staging = prod.
+  Passation 161100 effective prod 06:17:40Z : uebernommen = {ks-beleg-mahnung, uk-bedarf} ; tick 06:20 succès 2.38 s ; ks ouvertes 19 / retirées 53 inchangées, uk 0, 0 cloche neuve.
+  Jobs neufs : l1-abgelehnt-ohne-ersatz (17 * * * *), l3-klaerung-fristen (47 * * * *), fuhrpark-fristen (9 4,5 * * *). projektierung_siegel_geheim en classe system.
+- Front : build 140. staging 06:14:09Z→06:14:49Z ; prod 06:23:22Z→06:24:02Z, bundle index-CRPm1cyM.js. Carte 1244 / 0fd347faab53 INCHANGÉE. cmp prod dc4408c1 IDENTIQUE (9686→d4ac et 8b95→d4ac), staging 988ef557 IDENTIQUE. +5 : 1 bestaetigung_erinnerung (ordinaire), 0 erreur.
