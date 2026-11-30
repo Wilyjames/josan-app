@@ -15,7 +15,7 @@
 //  Cache mémoire best-effort, rafraîchi toutes les 5 minutes —
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
-import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js"; import { fehlerZaehlerSetzen } from "../lib/fehlerZaehler.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
 import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen } from "../lib/schalterKarte.js"; schalterLeserSetzen(readFromKarte);   /* T40 B : la règle lit la MÊME carte par le lecteur pur */ import { setMenueSchalterLeser } from "../lib/rechteSpeicher.js"; setMenueSchalterLeser((d) => schalterAn(d) === true);   /* A2-droits-04 : rechte:menue_erst_nach_tabelle (AUS) */ import { perfStartLeserSetzen } from "../lib/imLeerlauf.js"; perfStartLeserSetzen((d) => schalterAn(d) === true);   /* H4 + H6 (41, PERF) : UN SEUL lecteur pour tous les interrupteurs perf:* (perf:start_nach_laden, perf:ma_heute_wartet) — fiches docs/schalter/perf-start-nach-laden.md et perf-ma-heute-wartet.md ; AUS tant que la carte ne dit pas « an » */   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
 
@@ -259,7 +259,7 @@ export function dateienModus(key) {
   return w === "dual" || w === "storage" ? w : "kv";
 }
 // 28.10.2026 · EXT-33 A04 — toute nouvelle carte `read_from` passe ici : si elle diffère de la précédente, le cache TanStack est vidé (data/queryClient.js cacheQuelle).
-function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); offlineSensibelSetzen(neu ? neu.offline_sensibel : null); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
+function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); offlineSensibelSetzen(neu ? neu.offline_sensibel : null); fehlerZaehlerSetzen(neu ? neu["diag:fehler_zaehler"] : null); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
 
 /** EXT-32 (28.10.2026, audit P10/P11) — le bilan des fils de chat (boîte des
  *  Abteilungen, badge de non-lus) calculé au SERVEUR (rpc chat_faden_bilanz,
