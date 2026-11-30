@@ -2042,6 +2042,36 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "koordination:eskalation_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/koordination-eskalation-server-1130.md",
+   "migration": "20261130131000_l7_aufgabe_eskalation_server.sql",
+   "bemerkung": "30.11 (L7, C43) : l'escalade des Aufgaben sans réponse 24 h part de la Wächter-Uhr ; le navigateur (KoordinationWaechter) se tait sous \"an\". AUS par défaut."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notify:auto_taeglich_aushang_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notify-auto-taeglich-aushang-1130.md",
+   "migration": "20261130132000_l7_rappels_vertagung_aushang.sql",
+   "bemerkung": "30.11 (L7, C48) : rappel quotidien « Lesebestätigung fehlt » (jours 1..7) aux Mitarbeiter actifs qui n'ont pas signé un Aushang en vigueur. AUS par défaut."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notify:auto_taeglich_vertagung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notify-auto-taeglich-vertagung-1130.md",
+   "migration": "20261130132000_l7_rappels_vertagung_aushang.sql",
+   "bemerkung": "30.11 (L7, C44) : à la date d'une Vertagung (0..6 jours), cloche « Vertagung abgelaufen » au besitzer tant que la décision n'est pas fermée. AUS par défaut."
   }
  ]
 }
