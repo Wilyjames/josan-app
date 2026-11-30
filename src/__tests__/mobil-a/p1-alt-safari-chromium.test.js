@@ -118,6 +118,9 @@ async function durchgang(init, versuch = 0) {
   try {
     for (const f of init) await p.addInitScript(f);
     await maOeffnen(app, p);
+    // relecture : la pastille de bienvenue (.wtoast, fixe, s'efface seule) décale les clés de chemin du DOM tant qu'elle
+    // est là — un passage la mesurait, l'autre non (écarts « div.maapp » faux : banc rouge par intermittence)
+    await p.waitForFunction(() => !document.querySelector(".wtoast"), null, { timeout: 20000 }).catch(() => {});
     const R = {};
     for (const t of TABS) { await maTab(p, t); R[t] = await p.evaluate(MESSEN); }
     return R;
