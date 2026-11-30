@@ -2332,6 +2332,16 @@
    "fiche": "docs/schalter/koordination-uebergabe-am-garde-1130.md",
    "migration": "20261130198300_g4_uebergabe_am_garde.sql",
    "bemerkung": "30.11 (M3 vague 4 G4, point 4b, C43) : garde neuve, AUS (clé absente). AN = trg_18 (app_state_gf03_zuweisen) refuse un uebergabeAm neuf ou plus récent qui n'a pas la forme toISOString, qui dépasse now() + 5 min, ou qui arrive sans changement de porteur ; ce que todoSpeichern écrit passe. Aucun déclencheur neuf."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:tuev_periode_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-tuev-periode-server-1130.md",
+   "migration": "20261130198400_g4_tuev_periode_bearbeiten.sql",
+   "bemerkung": "30.11 (M3 vague 4 G4, point 5, C36) : garde neuve, AUS (clé absente). AN avec fuhrpark:tuev_sperre_server_1130 = fuhrpark_protokoll_pflicht juge au TÜV une période EXISTANTE rouverte, au von avancé ou au bis reculé, comme zuordnungPeriodeBearbeiten (jamais plus strict : clore et raccourcir passent)."
   }
  ]
 }
