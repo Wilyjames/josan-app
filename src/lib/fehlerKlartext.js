@@ -250,8 +250,8 @@ const hintSatz = (e) => { const h = e && typeof e === "object" && typeof e.hint 
 // 11.11. (mod-lib T5) : `\b` sieht einen Akzentbuchstaben nicht als Wortzeichen — « clé non admise », « écriture refusé » kamen französisch heraus.
 const FRANZOESISCH = /(?:^|[^\p{L}\p{N}_])(refus[ée]e?s?|pas de session|interdit|introuvable|impossible|lecture|écriture|sauvegarde|clé|déjà|n'existe pas|non autoris[ée]|manquant)(?![\p{L}\p{N}_])/iu;
 // Französische Funktionswörter : zwei verschiedene, und kein deutsches Wort → französisch (Trigger-Texte wie « … n'est pas à moi »).
-const FRANZ_WORT = /(?<![\p{L}\p{N}_])(?:les?|une?|ne|pas|que|qui|pour|sans|avec|dans|hors|trop|aucune?|encore|doit|peut|ici|ainsi|rien|sur|ce|cette|il|elle|est|sont|par|et|ou|à|où|aux?|vide|absente?s?|illisible|obligatoire|moi|comme|valeur|préfixe|clefs?|jeton|bornes|bouge|conteneur|manquante?|attendue?|[ndlsc]['’](?=\p{L})|qu['’](?=\p{L}))(?![\p{L}\p{N}_])/giu;
-const FRANZ_ABSAGE = /refus|interdit|non autoris|n['’ ]est (?:pas|plus) à|(?<![\p{L}])ne (?:se |s['’ ]|reçoit|change|disparaît)|cesserait|hors des valeurs/iu;
+const FRANZ_WORT = /(?:^|[^\p{L}\p{N}_])((?:les?|une?|ne|pas|que|qui|pour|sans|avec|dans|hors|trop|aucune?|encore|doit|peut|ici|ainsi|rien|sur|ce|cette|il|elle|est|sont|par|et|ou|à|où|aux?|vide|absente?s?|illisible|obligatoire|moi|comme|valeur|préfixe|clefs?|jeton|bornes|bouge|conteneur|manquante?|attendue?|[ndlsc]['’](?=\p{L})|qu['’](?=\p{L}))(?![\p{L}\p{N}_]))/giu;   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4) — le mot est le groupe 1 (matchAll), banc hf-ios
+const FRANZ_ABSAGE = /refus|interdit|non autoris|n['’ ]est (?:pas|plus) à|(?:^|[^\p{L}])ne (?:se |s['’ ]|reçoit|change|disparaît)|cesserait|hors des valeurs/iu;
 const ENGLISCH_WORT = /\b(the|is|not|failed|error|invalid|unable|cannot|could|denied|unexpected|must|should|does|was|found|missing|required|exception|undefined|failure|requested|returned|for|this|that|after|only|can|please|has|have|been|are|with|while|before|occurred|no|rows|or|database|saving)\b/gi;
 const DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
 
@@ -279,7 +279,7 @@ function satzFuer(t) {
   if (/pas de session|session (expir|absente)/i.test(t)) return SITZUNG;
   if (istDeutsch(t)) return null;
   if (FRANZOESISCH.test(t)) return FRANZ_ABSAGE.test(t) ? ABGELEHNT : ALLGEMEIN;
-  const franz = new Set((t.match(FRANZ_WORT) || []).map((w) => w.toLowerCase()));
+  const franz = new Set([...t.matchAll(FRANZ_WORT)].map((m) => m[1].toLowerCase()));
   if (franz.size >= 2) return FRANZ_ABSAGE.test(t) ? ABGELEHNT : ALLGEMEIN;
   const englisch = (t.match(ENGLISCH_WORT) || []).length;
   if (englisch >= 2) return ALLGEMEIN;
@@ -322,14 +322,14 @@ export function fehlerKlartext(e) {
 // Schlüssel wird beim Namen des Hauses genannt (kollisionsText) ; ein
 // unbekannter Schlüssel bleibt stehen — ausser als Klammer am Ende einer Absage.
 // (`DEUTSCH` kennt keine Grossschreibung am Satzanfang : hier wird nicht danach gefragt.)
-const SCHLUESSEL = /(?<![\p{L}\p{N}_/.:])(?:state|app|plan):[a-z0-9_]+(?![\p{L}\p{N}_:/])/giu;
+const SCHLUESSEL = /(^|[^\p{L}\p{N}_/.:])((?:state|app|plan):[a-z0-9_]+(?![\p{L}\p{N}_:/]))/giu;   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4) — le caractère d'avant (groupe 1) est rendu tel quel
 const KLAMMER_ENDE = /\s*\(([a-z][a-z0-9]*(?:[._:][a-z0-9_]+)+)\)\s*$/;
 function ohneSchluessel(s) {
   let t = s;
-  if (t.includes(":")) t = t.replace(SCHLUESSEL, (key) => {
+  if (t.includes(":")) t = t.replace(SCHLUESSEL, (_ganz, vor, key) => {
     let name = "";
     try { name = kollisionsMeldung(key, "", null); } catch { name = ""; }
-    return name || key;
+    return vor + (name || key);
   });
   if (/Keine Berechtigung|\bdarf\b|\bdürfen\b/.test(t)) t = t.replace(KLAMMER_ENDE, "");
   return t;

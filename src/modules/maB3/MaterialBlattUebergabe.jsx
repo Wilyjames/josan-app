@@ -81,7 +81,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
       <div className="mx-sh-b" data-ueb-art={art}>
         {art === "teil" && <>
           <label className="mx-fld">{stk ? tt("Angenommen (Stück)") : `${tt("Angenommen")} (${String(einheit).trim()})`}
-            <input type="number" inputMode={stk ? "numeric" : "decimal"} min={stk ? "1" : "0"} step={stk ? undefined : "any"} max={max} value={erhalten} data-a="teilMenge" autoFocus
+            <input type="text" inputMode={stk ? "numeric" : "decimal"} autoComplete="off" lang="de" min={stk ? "1" : "0"} max={max} value={erhalten} data-a="teilMenge" autoFocus
               onChange={(e) => setErhalten(e.target.value)} placeholder={stk ? "1 – " + max : "< " + max} /></label>
           <div className="hint" data-a="teilRest">{tt("Abgelehnt (geht zurück)")}: <b>{teilRest(erhalten, menge, draussen, einheit)}</b></div>
         </>}

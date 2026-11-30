@@ -597,7 +597,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
  *  (04.09.2026) ou suivi d'un troisième chiffre (1.250, le séparateur de
  *  milliers ALLEMAND, qui est déjà le bon caractère) reste intact : un
  *  formateur d'affichage n'a pas le droit d'abîmer une date. */
-const kommaZahl = (s) => String(s).replace(/(?<![\d.])(\d+)\.(\d{1,2})(?![\d.])/g, "$1,$2");
+const kommaZahl = (s) => String(s).replace(/(^|[^\d.])(\d+)\.(\d{1,2})(?![\d.])/g, "$1$2,$3");   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4) — le caractère d'avant est rendu tel quel (banc hf-ios)
 
 /** Une proposition = UNE ligne de liste : rang à gauche (jeton de largeur
  *  fixe), plaque qui replie, points à droite en tabulaire ; puis les faits
