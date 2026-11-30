@@ -2275,6 +2275,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "psa:ausgabe_storno_bestand_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/psa-ausgabe-storno-bestand-1201.md",
+   "migration": "20261130235200_psa_ausgabe_storno.sql",
+   "bemerkung": "30.11 (M9, C41 suite) : garde neuve, AUS (null = clé absente) ; seule la valeur an ouvre la porte psa_ausgabe_stornieren (bureau, psa.write, motif Pflicht ; refusée si signée). Le tick J+7 ignore les remises stornées (inerte sous AUS : aucune). Lue aussi par l'écran : bouton Stornieren et sortie de stock à la remise (KV state:verwaltung, écrite par le client, une fois par remise)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "koordination:eskalation_ab_uebergabe_1130",
    "prod": null,
    "staging": null,
