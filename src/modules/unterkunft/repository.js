@@ -34,6 +34,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
+import { zahlungKlaerungMelden } from "./zahlungKlaerung.js";   // F4 (vague 3, C17) : Klärung → décideur (AUS)
 import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js"; import { belegungZwilling, zahlungZwilling } from "./zweiKlicks.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
@@ -1881,6 +1882,8 @@ const _zahlungenNeu = {
     await logEreignis({ domaene: "unterkunft", aktion: an ? "zahlung_in_klaerung" : "zahlung_klaerung_aufgehoben",
       akteur, grund: grund || null, ref: id, details: { monat: z.monat } });
     invalidiere();
+    await zahlungKlaerungMelden({ an, zahlung: nz, grund, hausLesen: async () => (await _roh.liste()).find((u) => u && u.id === nz.unterkunftId) || null,   // F4 (vague 3, C17) : la Klärung sonne chez le décideur, « geklärt » la retire — unterkunft:zahlung_klaerung_1130 (AUS), zahlungKlaerung.js
+      senden: (n) => melde(n), zurueckziehen: async (gid) => imHintergrund(() => nachUnterwegs(gid, () => notificationsRepository.zurueckziehen(gid)), "[unterkunft] zurückziehen") });
     return nz;
   },
 
