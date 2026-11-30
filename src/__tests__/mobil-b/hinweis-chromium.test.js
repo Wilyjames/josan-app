@@ -34,14 +34,15 @@ beforeAll(async () => {
       import HinweisTippHost from ${q("src/components/HinweisTippHost.jsx")};
       import DateiAusgabeHost from ${q("src/components/DateiAusgabeHost.jsx")};
       import { dateiAusgeben } from ${q("src/lib/dateiAusgabe.js")};
-      window.__aus = dateiAusgeben; window.__karte = 0;
+      window.__aus = dateiAusgeben; window.__karte = 0; window.__fokus = 0; window.__pill = 0;
       function Seite() {
         return (<div style={{ padding: 40 }}>
-          <div id="karte" className="wm-card" role="button" tabIndex={0} onClick={() => { window.__karte++; }} style={{ padding: 20, border: "1px solid #999" }}>
+          <div id="karte" className="wm-card" role="button" tabIndex={0} onClick={() => { window.__karte++; }} onFocus={() => { window.__fokus++; }} style={{ padding: 20, border: "1px solid #999" }}>
             Kasten
             <Hinweis className="kf-chip rot" text="letzter Stand älter als 7 Tage"><span id="chip">⏰ überfällig</span></Hinweis>
             <span id="warn" className="wm-warn" title="Hinweis: Zertifikat / Arbeitszeit prüfen" style={{ padding: 10 }}>⚠</span>
           </div>
+          <button id="pill" type="button" className="conf-pill wchip amber" title="zum Knopf" onClick={() => { window.__pill++; }}>📨 Plan noch nicht gesendet</button>
           <p id="ailleurs" style={{ marginTop: 200, height: 60 }}>ailleurs</p>
           <DateiAusgabeHost /><HinweisTippHost />
         </div>);
@@ -121,16 +122,24 @@ describe("MOBIL-B · au doigt, dans un vrai Chromium", () => {
 
   it("Wochenplan (HinweisTippHost) : tap sur ⚠ → la bulle, la carte ne se choisit pas ; à la souris, rien ne change", async () => {
     if (!page) return;
-    await page.evaluate(() => { window.__karte = 0; });
+    await page.evaluate(() => { window.__karte = 0; window.__fokus = 0; if (document.activeElement) document.activeElement.blur(); });
     await tippe("#warn");
     expect((await blase()) && (await blase()).text).toBe("Hinweis: Zertifikat / Arbeitszeit prüfen");
     expect(await page.evaluate(() => window.__karte)).toBe(0);
+    // MOBIL-B-FIX : la vraie carte se CHOISIT aussi au focus (onFocus → setGewaehlt) ; le tap ne la choisit pas davantage par là
+    expect(await page.evaluate(() => window.__fokus), "le tap sur ⚠ ne passe pas par onFocus de la carte").toBe(0);
+    await tippe("#ailleurs");
+    // MOBIL-B-FIX : un BOUTON qui porte `.conf-pill[title]` (PlanNichtGesendetHinweis) garde son geste au doigt
+    await tippe("#pill");
+    expect(await page.evaluate(() => window.__pill), "le bouton .conf-pill répond au tap").toBe(1);
+    expect(await blase()).toBeNull();
     await tippe("#ailleurs");
     expect(await blase()).toBeNull();
     await page.mouse.click(...(await page.locator("#warn").boundingBox().then((b) => [b.x + b.width / 2, b.y + b.height / 2])));
     await page.waitForTimeout(100);
     expect(await blase(), "à la souris : le title au survol, comme hier").toBeNull();
     expect(await page.evaluate(() => window.__karte), "à la souris : la carte se choisit, comme hier").toBe(1);
+    expect(await page.evaluate(() => window.__fokus), "à la souris : le focus choisit la carte, comme hier").toBe(1);
   }, 30000);
 
   it("la porte : sans partage de fichiers, un PDF s'ouvre dans le lecteur intégré, avec « Sichern / Teilen »", async () => {

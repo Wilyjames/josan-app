@@ -100,3 +100,33 @@ describe("③ le bureau ne change pas", () => {
     expect(spur.geoeffnet.map((x) => x.ziel)).toEqual(["_blank", "assign"]);
   });
 });
+
+// MOBIL-B-FIX (relecture 30.11) — le portable Windows TACTILE est un poste de bureau. Rouge sur a4f7209741 : le seul
+// `(pointer: coarse)` suffisait, et Chrome/Edge sous Windows savent partager un fichier — DATEV partait à la boîte de
+// partage de Windows (asynchrone, sans « Enregistrer ») au lieu du téléchargement.
+describe("③bis le poste de bureau tactile garde son téléchargement", () => {
+  const poste = (ua, { coarse, fein, touch = 10 }) => {
+    spur = geraet({ mobil: false, teilen: true });
+    globalThis.navigator.userAgent = ua; globalThis.navigator.maxTouchPoints = touch;
+    globalThis.window.matchMedia = (q) => ({ matches: /any-pointer:\s*fine/.test(q) ? fein : /pointer:\s*coarse/.test(q) ? coarse : false });
+  };
+  const WIN = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0";
+  for (const [titel, ua, mm] of [
+    ["portable Windows à écran tactile (pavé tactile présent)", WIN, { coarse: true, fein: true }],
+    ["Surface sans clavier, mode tablette (aucun pointeur fin)", WIN, { coarse: true, fein: false }],
+    ["Chromebook tactile", "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", { coarse: true, fein: false }],
+  ]) {
+    it(titel + " : téléchargement synchrone, aucun partage", async () => {
+      poste(ua, mm);
+      expect(mobilGeraet()).toBe(false);
+      const p = dateiAusgeben({ text: "x", type: "text/csv", name: "DATEV_Lohn_2026-11.csv" });
+      expect(spur.klicks).toEqual([{ href: "blob:banc/1", download: "DATEV_Lohn_2026-11.csv" }]);
+      expect(spur.geteilt).toEqual([]);
+      expect(await p).toBe(AUSGABE.GELADEN);
+    });
+  }
+  it("un téléphone au navigateur inconnu (pointeur grossier, aucun pointeur fin) reste un téléphone", () => {
+    poste("Mozilla/5.0 (Mobile; rv:48.0) Gecko/48.0 Firefox/48.0 KAIOS/2.5", { coarse: true, fein: false, touch: 5 });
+    expect(mobilGeraet()).toBe(true);
+  });
+});

@@ -73,7 +73,15 @@ export function mobilGeraet() {
     const ua = String(navigator.userAgent || "");
     if (/iPhone|iPad|iPod|Android/i.test(ua)) return true;
     if (/Macintosh/i.test(ua) && Number(navigator.maxTouchPoints) > 1) return true;
-    return typeof window.matchMedia === "function" && !!window.matchMedia("(pointer: coarse)").matches;
+    // MOBIL-B-FIX (relecture 30.11) : un poste de bureau reste un poste de bureau, même tactile.
+    // Un portable Windows à écran tactile (ou un Surface sans clavier, mode tablette) rend
+    // `(pointer: coarse)` ; Chrome y sait partager un fichier — la paie (DATEV, Lohn, Büro)
+    // partait alors à la boîte de partage de Windows au lieu du téléchargement. Windows,
+    // ChromeOS et Linux X11 gardent le téléchargement ; ailleurs, le pointeur grossier ne
+    // compte que s'il n'existe AUCUN pointeur fin (souris, pavé tactile).
+    if (/Windows NT|CrOS|X11/i.test(ua)) return false;
+    if (typeof window.matchMedia !== "function") return false;
+    return !!window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
   } catch { return false; }
 }
 

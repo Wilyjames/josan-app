@@ -34,13 +34,33 @@ export default function HinweisTippHost() {
   useEffect(() => {
     if (typeof document === "undefined") return undefined;
     let tippen = false;
+    // MOBIL-B-FIX (relecture 30.11) : l'icône touchée au pointerdown, et quand. Un tap donne
+    // pointerdown → mousedown → FOCUS → click : le focus va à la carte (tabIndex=0) et son
+    // `onFocus` la CHOISIT (setGewaehlt) — bloquer le seul `click` ne suffisait pas (mesuré
+    // dans Chromium, banc mobil-b/hinweis-chromium). Le `focusin` de ce tap ne remonte plus.
+    let ziel = null, zielT = 0;
+    const tippZiel = (t) => {
+      if (!t || typeof t.closest !== "function") return null;
+      const el = t.closest(TIPP_HINWEIS_WAHL);
+      if (!el || !String(el.getAttribute("title") || "").trim()) return null;
+      // un CONTRÔLE (le bouton « Plan noch nicht gesendet » porte `.conf-pill[title]`) garde son geste
+      if (el.closest("button, a[href], input, select, textarea, label, summary")) return null;
+      return el;
+    };
     const runter = (e) => {
       tippen = e.pointerType === "touch" || e.pointerType === "pen";
+      ziel = tippen ? tippZiel(e.target) : null; zielT = Date.now();
       setOffen((o) => (o && o.el && !o.el.contains(e.target) ? null : o));
     };
+    const fokus = (e) => {
+      if (!ziel || Date.now() - zielT > 1500 || !e.target || typeof e.target.contains !== "function") return;
+      if (e.target.contains(ziel)) e.stopPropagation();   // la carte reçoit le focus du navigateur, pas l'écran : aucun choix
+    };
+    const abbruch = () => { ziel = null; };
     const klick = (e) => {
       if (!tippen || !e.target || typeof e.target.closest !== "function") return;
-      const el = e.target.closest(TIPP_HINWEIS_WAHL);
+      const el = tippZiel(e.target);
+      ziel = null;
       const text = el ? String(el.getAttribute("title") || "").trim() : "";
       if (!el || !text) return;
       e.stopPropagation(); e.preventDefault();   // le tap est pour l'information : la carte ne se choisit pas
@@ -51,12 +71,16 @@ export default function HinweisTippHost() {
     const taste = (e) => { if (e.key === "Escape") setOffen(null); };
     const weg = () => setOffen(null);
     document.addEventListener("pointerdown", runter, true);
+    document.addEventListener("pointercancel", abbruch, true);
+    document.addEventListener("focusin", fokus, true);
     document.addEventListener("click", klick, true);
     document.addEventListener("keydown", taste, true);
     window.addEventListener("scroll", weg, true);
     window.addEventListener("resize", weg);
     return () => {
       document.removeEventListener("pointerdown", runter, true);
+      document.removeEventListener("pointercancel", abbruch, true);
+      document.removeEventListener("focusin", fokus, true);
       document.removeEventListener("click", klick, true);
       document.removeEventListener("keydown", taste, true);
       window.removeEventListener("scroll", weg, true);
