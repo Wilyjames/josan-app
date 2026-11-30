@@ -682,3 +682,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   staging 07:25:55Z→07:26:32Z ; prod 07:29:17Z→07:29:57Z. md5 après = attendus (1bc90691, a1d68ca4, 4b35a7de, ac9c4dab, fb91a551) sur les 2 mondes. kvs_wa_paritaet prod : kv 287 = tabelle 287, fehlt 0, fehler_24h 0.
 - Front : build 140. staging 07:27:35Z→07:28:13Z ; prod 07:32:15Z→07:32:55Z, bundle index-BinmZgzj.js. Carte 1273 / 900d690a3ea6 INCHANGÉE. cmp prod dc4408c1 IDENTIQUE, staging 988ef557 IDENTIQUE. +5 : 43 push_fehlt (job quotidien push-abo-erinnerung 07:37, id hebdo 2026-W49 : nouveau lundi, préexistant), 0 erreur.
 - À vérifier après le premier « Plan senden » : 0 kv_spiegel_fehler, alarme de la minute 17 « still », clés « # » dans state:wa, parité fehlt 0. Recommandation : recharger les onglets Dispo.
+- Contrôle des ticks du matin (07:40Z, lecture seule) : tous les jobs réussis. Détail :
+  - l1-abgelehnt-ohne-ersatz 06:17 et 07:17 : 6 schicht_abgelehnt_ohne_ersatz posées à 07:17 (attendu 6), 0 escalade.
+  - tagesbericht-auto-erinnerung-morgen 06:30 et 07:30 : 12 tagesbericht_erinnerung, premier envoi du hotfix glocke-an.
+  - notify-auto-taeglich 06:41 (1,37 s) : 48 aufgabe_erinnerung, comme le 29.11 ; 11 dokument_ablauf, comme d'habitude ; Vertagung et Aushang n'ajoutent rien aujourd'hui.
+  - l2-fristen-glocken et l3-klaerung-fristen : réussis.
+  - waechter-uhr : 23 passages sur 2 h, tous réussis, 2,59 s au plus.
+  - kv_spiegel_fehler sur 1 h : 0. client_fehler_zaehler : 0 ligne.
