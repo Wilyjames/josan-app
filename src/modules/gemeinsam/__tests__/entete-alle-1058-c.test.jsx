@@ -27,6 +27,9 @@ function ohne1058c(rel, s) {
     s = s.replace(', LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', ' } from "../lnBereiche.js";');
     const i = s.indexOf("{lnBandAn ? null : <LnBereiche ");
     if (i >= 0) { const j = s.indexOf("/>}", i); s = s.slice(0, i) + s.slice(i + "{lnBandAn ? null : ".length, j) + "/>" + s.slice(j + 3); }
+    // M9 (01.12) : la puce d'échéance de la Klärung (6a08989c66, L3 v2 C11, ln:klaerung_frist_1130) n'est pas de 1058-c : retirée aussi, comme c3ox dans Lage (hier : md5 cassé par ces deux ajouts).
+    s = s.replace(' import KlaerungFristChip from "./KlaerungFristChip.jsx";   // L3 v2 (C11)', "");
+    s = s.replace("<KlaerungFristChip k={k} />{/* L3 v2 (C11) : ln:klaerung_frist_1130 */}", "");
   }
   if (rel.endsWith("LnZentrale.jsx")) {
     s = s.replace(' && !enteteVueAn("ln") && <ModulKopf', " && <ModulKopf");
