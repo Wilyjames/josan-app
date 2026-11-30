@@ -967,3 +967,15 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - md5 APRÈS conformes dans les deux mondes (e6 118627f2, be f3154aa4, bep 51af1348, gf03 11c70efd) ;
   - prod : carte INCHANGÉE (1299 / 7c66d5b7b879) ; cmp novembre IDENTIQUE (4b191f4a) à 19:58:10Z.
   - Les clés `glocke:meneurs_keine_auferstehung_1130` et `koordination:uebergabe_am_garde_1130` restent AUS jusqu'au train59.
+
+## 30.11 20:00–20:35Z — train59 : déployé en prod, allumages G4
+- `m3/train59` @91d230b643 = `m3/train59-pre` @260153974e (train58 + mobil-a + mobil-a-fix + mobil-b + mobil-b-fix) + hf-unten @e1c14f407c + v4-g4-fix2 @4d75be7f77.
+  - Fusions sans conflit. Chaque fichier changé depuis train59-pre est identique, à l'octet, à sa source. App.jsx : 22520 lignes ; main.jsx : 238 lignes ; NACH dans l'ordre (…197000, 198000–198700, 230300, 235100, 235200).
+- Bancs ciblés (62 fichiers node + 5 Chromium) :
+  - UTC : 626/630, 4 sautés. 1 fichier n'a pas chargé sous charge (wortlaut-249) ; il passe seul, 30/30, sous les deux fuseaux ;
+  - Berlin : 656/660, 4 sautés ; Chromium tout vert sous les deux fuseaux.
+- Build : 140 assets, index-Cv9PFVJM.js.
+- Staging 20:14–20:15Z : cmp IDENTIQUE ; smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 débordement.
+- Prod 20:19:47–20:20:47Z : carte INCHANGÉE (1299 / 7c66d5b7b879) ; cmp 9686091ea6→ et e1c14f407c→91d230b643 IDENTIQUE (4b191f4a) ; +5 à 20:25Z : 0 notification, 0 erreur.
+- Condition d'escalade avant allumage (prod 20:25:40Z) : aucune_eskalation_soll = 0, 8 todos, 0 avec uebergabeAm.
+- `koordination:eskalation_episode_1130` → an : staging 20:27Z (1308), cmp IDENTIQUE ; prod 1299→1300 (a4ad83ae50fc, égale à la cible), cmp IDENTIQUE, +5 à 20:35Z : 0 cloche, 0 erreur.
