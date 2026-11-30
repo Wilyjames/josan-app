@@ -80,7 +80,7 @@ function faelleBauen(app) {
     "app · réattribution A → B": [S([t0]), S(umg), "ok", uebergabe(S(umg), "t1")],
     "app · édition sans changement de porteur (recopiée)": [S(umg), S(app.editiert), "ok", uebergabe(S(umg), "t1")],
     "valeur plus ancienne": [S(umg), S([{ ...umg[0], uebergabeAm: iso(-90 * 3600e3) }]), "ok", "plusAncienne"],
-    "FORGÉ · remise à maintenant sans changer de porteur": [S(umg), S([{ ...umg[0], uebergabeAm: iso(0) }]), "refus", uebergabe(S(umg), "t1")],
+    "FORGÉ · remise à maintenant sans changer de porteur": [S(umg), S([{ ...umg[0], uebergabeAm: iso(1000) }]), "refus", uebergabe(S(umg), "t1")],   // 1 s après la réattribution : jamais la même milliseconde
     "FORGÉ · posée sur une tâche existante sans changement de porteur": [S([t0]), S([{ ...t0, uebergabeAm: iso(0) }]), "refus", undefined],
     "FORGÉ · une date dans dix ans (avec réattribution)": [S([t0]), S([{ ...t0, besitzerRolle: "lohn", uebergabeAm: "2036-11-30T10:00:00.000Z" }]), "refus", undefined],
     "FORGÉ · dix ans, sur une tâche qui en portait une": [S(umg), S([{ ...umg[0], besitzerRolle: "material", uebergabeAm: "2036-11-30T10:00:00.000Z" }]), "refus", uebergabe(S(umg), "t1")],
