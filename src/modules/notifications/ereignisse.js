@@ -19,8 +19,7 @@
 //         koordination/repository.js (todoLoeschen).
 // ============================================================
 import { statusWirkung } from "../../lib/lohn.js";
-import { clean } from "../../lib/format.js";
-import { anzeigeTag } from "../../lib/dates.js";   // AUDIT A3 (30.11) : la Frist d'une cloche s'écrit à l'allemande (« 05.12.2026 »), le jour reste celui des 10 premiers caractères
+import { clean } from "../../lib/format.js"; import { anzeigeTag } from "../../lib/dates.js";   // AUDIT A3 (30.11) : la Frist d'une cloche s'écrit à l'allemande (« 05.12.2026 »), le jour reste celui des 10 premiers caractères
 // Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
 // (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
 // le même préfixe : une notification adressée à personne, sans un bruit.
