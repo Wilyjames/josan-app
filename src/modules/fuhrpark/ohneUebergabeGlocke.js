@@ -23,9 +23,9 @@ export async function ohneUebergabeSenden(plan, repo = notificationsRepository) 
 
 export function useOhneUebergabeGlocke({ fp, data = null, tag } = {}) {
   const [tor] = useState(() => waechterTor());
-  const fahrzeuge = fp && fp.fahrzeuge, protokolle = fp && fp.protokolle, zuordnungen = fp && fp.zuordnungen, geladen = !!(fp && fp.geladen);
-  const plan = useMemo(() => ohneUebergabePlan({ fp: { geladen, fahrzeuge, protokolle, zuordnungen }, data, tag, darf: (r) => hatRecht(r) }),
-    [geladen, fahrzeuge, protokolle, zuordnungen, data, tag]);
+  const fahrzeuge = fp && fp.fahrzeuge, protokolle = fp && fp.protokolle, zuordnungen = fp && fp.zuordnungen, geladen = !!(fp && fp.geladen), lesefehler = !!(fp && fp.lesefehler);   // audit C2 (30.11) : une lecture TOMBÉE n'est pas une flotte vide
+  const plan = useMemo(() => ohneUebergabePlan({ fp: { geladen, lesefehler, fahrzeuge, protokolle, zuordnungen }, data, tag, darf: (r) => hatRecht(r) }),
+    [geladen, lesefehler, fahrzeuge, protokolle, zuordnungen, data, tag]);
   useEffect(() => {
     if (!plan) return;
     tor.lauf(sollSignatur(plan.soll, plan.lot.map((x) => x.text)), () => ohneUebergabeSenden(plan))
