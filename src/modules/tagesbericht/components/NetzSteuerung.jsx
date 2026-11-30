@@ -1,0 +1,249 @@
+// ============================================================
+//  TAGESBERICHT · NETZ — « STEUERUNG DES NETZES » (M9, 01.12 ; concept §8 ; clé client zwilling:steuerung_1201).
+//  Un bloc REPLIÉ de « Vorschläge des Netzes », monté pour la Leitung seule ; le serveur reste la garde (42501 / 55000).
+//   · lu à l'ouverture seulement (netz_zwilling_verlauf + netz_steuerung_versionen) : la page d'hier ne fait aucun appel ;
+//   · réglages global / par signal / par Ablauf et étape / par fonction (toutes ses étapes), dans un brouillon ;
+//   · un MOTIF obligatoire → « Simulieren » (le jumeau rejoue 4 semaines réelles, la différence s'affiche ; la
+//     simulation est annoncée au serveur) → « Übernehmen » SEULEMENT pour ce brouillon simulé, inchangé depuis ;
+//   · l'historique des versions (qui, quand, pourquoi) avec « Zurücksetzen » (motif obligatoire, nouvelle version) ;
+//   · un garde-fou : « max. Stufe 1 (Schutz) », jamais 2/3 offert ; la paie : « Lohn: Stufe 0 (Schutz) ».
+//  Textes en allemand ; JosanWahl, jamais de liste native ; aucun lien ; aucun nom de personne ; classes du module.
+//  Bancs : `start` (verlauf), `startVersionen`, `startOffen` (aucune lecture).
+// ============================================================
+import { useCallback, useEffect, useId, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { istFehler } from "../repository.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
+import { steuerungRepository as SREPO } from "../netzVorschlaege.js";
+import { simuliereEinstellung } from "../../../lib/zwilling/reglerSimulation.js";
+import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
+  versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, STEUERUNG_TEXT,
+  STUFE_TEXT, GRUND_MIN, GRUND_MAX } from "../netzSteuerung.js";
+
+const GRUPPEN = Object.freeze([["global", "Global"], ["signale", "Signale"], ["ablaeufe", "Abläufe und Schritte"], ["funktionen", "Funktionen"]]);
+const zahlText = (x) => (x === null || x === undefined ? "—" : String(x));
+const diffText = (d) => (d === null || d === undefined ? "" : d > 0 ? ` (+${d})` : d < 0 ? ` (${d})` : " (=)");
+
+/** @param {{ modelle?: object[], funktionen?: object[], repo?: object, start?: object | null, startVersionen?: object | null,
+ *           startOffen?: boolean }} props */
+export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SREPO, start = null, startVersionen = null, startOffen = false } = {}) {
+  const basisId = useId();
+  const [offen, setOffen] = useState(() => startOffen === true);
+  const [verlauf, setVerlauf] = useState(() => start || null);
+  const [versionen, setVersionen] = useState(() => startVersionen || null);
+  const [gruppen, setGruppen] = useState(() => new Set());
+  const [entwurf, setEntwurf] = useState(leererEntwurf);
+  const [grund, setGrund] = useState("");
+  const [sim, setSim] = useState(null);                 // { ergebnis, schluessel, id }
+  const [gesperrt, setGesperrt] = useState(false);
+  const [lesefehler, setLesefehler] = useState(false);
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+
+  const laden = useCallback(async () => {
+    let v; let h;
+    try { [v, h] = await Promise.all([repo.verlauf(28), repo.versionen()]); } catch { v = { fehler: STEUERUNG_TEXT.gelesen_nicht, code: null }; }
+    for (const r of [v, h]) {
+      if (istFehler(r)) { const f = steuerungFehler(r); if (f.gesperrt) setGesperrt(true); else setLesefehler(true); setMeldung({ fehler: true, text: tt(f.text) }); return false; }
+    }
+    setLesefehler(false); setVerlauf(v); setVersionen(h);
+    return true;
+  }, [repo]);
+  useEffect(() => {
+    if (!offen || verlauf !== null || start) return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => (lebt ? laden() : null));
+    return () => { lebt = false; };
+  }, [offen, verlauf, start, laden]);
+
+  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const auswertung = verlauf ? entwurfAuswerten(verlauf, entwurf) : null;
+  const schluessel = auswertung ? entwurfSchluessel(auswertung) : "";
+  const simAktuell = !!(sim && sim.id && sim.schluessel === schluessel);
+  const elemente = verlauf ? steuerungElemente({ verlauf, modelle, funktionen }) : null;
+  const version = verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null;
+
+  const fehler = async (r) => {
+    const f = steuerungFehler(r);
+    if (f.gesperrt) setGesperrt(true);
+    if (f.neuLaden) { setSim(null); await laden(); }
+    setMeldung({ fehler: true, text: tt(f.text) });
+  };
+  const simulieren = async () => {
+    if (!auswertung || !auswertung.anzahl || !grundOk) return;
+    setLaeuft(true); setMeldung(null);
+    try {
+      const ergebnis = simuliereEinstellung(verlauf, auswertung.alt, auswertung.neu, { stichtag: verlauf.stichtag });
+      let r;
+      try { r = await repo.simulationMelden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, version, ergebnis: ergebnisKurz(ergebnis) }); }
+      catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
+      if (istFehler(r)) { setSim({ ergebnis, schluessel, id: null }); await fehler(r); return; }
+      setSim({ ergebnis, schluessel, id: r && r.simulation_id ? r.simulation_id : null });
+      setMeldung({ fehler: false, text: tt("Simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Übernehmen“.") });
+    } finally { setLaeuft(false); }
+  };
+  const uebernehmen = async () => {
+    if (!simAktuell || !grundOk) return;
+    setLaeuft(true); setMeldung(null);
+    let r;
+    try { r = await repo.anwenden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, grund: grund.trim(), version, simulation: sim.id }); }
+    catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
+    setLaeuft(false);
+    if (istFehler(r)) { await fehler(r); return; }
+    setEntwurf(leererEntwurf()); setSim(null); setGrund("");
+    await laden();
+    setMeldung({ fehler: false, text: `${tt(STEUERUNG_TEXT.uebernommen)} ${r && r.version}.` });
+  };
+  const zuruecksetzen = async (v) => {
+    if (!grundOk) return;
+    setLaeuft(true); setMeldung(null);
+    let r;
+    try { r = await repo.zurueck({ version: v, grund: grund.trim() }); } catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
+    setLaeuft(false);
+    if (istFehler(r)) { await fehler(r); return; }
+    setEntwurf(leererEntwurf()); setSim(null); setGrund("");
+    await laden();
+    setMeldung({ fehler: false, text: `${tt(STEUERUNG_TEXT.zurueck)} ${r && r.version}${r && Array.isArray(r.nicht_exakt) && r.nicht_exakt.length
+      ? ` · ${tt("später angelegte Stufen auf sicheren Wert gesetzt")}: ${r.nicht_exakt.length}` : ""}.` });
+  };
+  const gruppeUmschalten = (k) => setGruppen((alt) => { const n = new Set(alt); if (n.has(k)) n.delete(k); else n.add(k); return n; });
+  const stufeSetzen = (key, wert) => setEntwurf((e) => {
+    const s = { ...e.stufen };
+    if (wert === "") delete s[key]; else s[key] = Number(wert);
+    return { ...e, stufen: s };
+  });
+  const warten = laeuft ? tt("Bitte warten …") : "";
+
+  const elementZeile = (e) => {
+    const key = `${e.art}|${e.element}|alle`;
+    const wert = key in entwurf.stufen ? String(entwurf.stufen[key]) : e.stufe === null ? "" : String(e.stufe);
+    return (
+      <div key={key} className="tb-ablauf-schritt" data-steuerung-element={`${e.art}:${e.element}`} data-schutz={e.schutz || undefined}>
+        <label className="tb-feld">
+          <span>{tt(e.titel)}{e.grenze.text ? ` · ${tt(e.grenze.text)}` : ""}</span>
+          <JosanWahl className="tb-feld-text" name={`stufe-${e.art}-${e.element}`} aria-label={`${tt("Stufe")}: ${e.titel}`} value={wert}
+            onChange={(ev) => stufeSetzen(key, ev.target.value)}>
+            {stufeOptionen(e.schutz, { hatZeile: e.stufe !== null }).map((o) => <option key={o.wert || "std"} value={o.wert}>{tt(o.text)}</option>)}
+          </JosanWahl>
+        </label>
+        {e.andere.length ? <div className="tb-hinweis">{tt("Weitere Stufen")}: {e.andere.map((x) => `${x.aktion} ${x.stufe}`).join(", ")}</div> : null}
+      </div>
+    );
+  };
+  const globalZeile = (f) => {
+    const w = elemente.werte;
+    const ist = globalWert(w, f.key);
+    const [a, b] = f.key.split(".");
+    const imEntwurf = b ? (entwurf.werte[a] || {})[b] : entwurf.werte[a];
+    const wert = imEntwurf === undefined ? ist : imEntwurf;
+    const setzen = (x) => setEntwurf((e) => globalSetzen(e, w, f.key, x));
+    return (
+      <div key={f.key} className="tb-ablauf-schritt" data-steuerung-global={f.key}>
+        <label className="tb-feld">
+          <span>{tt(f.text)}</span>
+          {f.art === "bool" ? <input type="checkbox" checked={wert === true} onChange={(ev) => setzen(ev.target.checked)} />
+            : f.art === "stufe" || f.art === "stufe01" ? (
+              <JosanWahl className="tb-feld-text" name={`global-${f.key}`} aria-label={tt(f.text)} value={String(wert ?? "")} onChange={(ev) => setzen(Number(ev.target.value))}>
+                {(f.art === "stufe01" ? [0, 1] : [0, 1, 2, 3]).map((s) => <option key={s} value={String(s)}>{tt(STUFE_TEXT[s])}</option>)}
+              </JosanWahl>
+            ) : <input className="tb-feld-text" type="number" min={f.min} max={f.max} value={wert ?? ""}
+              onChange={(ev) => { const n = Number(ev.target.value); if (Number.isFinite(n) && n >= f.min && n <= f.max) setzen(Math.round(n)); }} />}
+        </label>
+      </div>
+    );
+  };
+  const funktionZeile = (f) => {
+    const max = Math.min(3, ...elemente.ablaeufe.flatMap((a) => a.schritte).filter((s) => f.schritte.includes(s.element)).map((s) => s.grenze.max));
+    return (
+      <div key={f.id} className="tb-ablauf-schritt" data-steuerung-funktion={f.id}>
+        <label className="tb-feld">
+          <span>{tt(f.titel)} · {tt("Schritte")}: {f.schritte.length}{f.ohneTraeger !== null ? ` · ${tt("Tage ohne Träger (4 Wochen)")}: ${f.ohneTraeger}` : ""}</span>
+          <JosanWahl className="tb-feld-text" name={`funktion-${f.id}`} aria-label={`${tt("Stufe für alle Schritte")}: ${f.titel}`} value=""
+            onChange={(ev) => { if (ev.target.value !== "") setEntwurf((e) => funktionSetzen(e, f, Number(ev.target.value))); }}>
+            {[{ wert: "", text: "— für alle Schritte setzen —" }, ...[0, 1, 2, 3].filter((s) => s <= max).map((s) => ({ wert: String(s), text: STUFE_TEXT[s] }))]
+              .map((o) => <option key={o.wert || "leer"} value={o.wert}>{tt(o.text)}</option>)}
+          </JosanWahl>
+        </label>
+        {max < 3 ? <div className="tb-hinweis">{tt(max === 0 ? "Lohn: Stufe 0 (Schutz)" : "max. Stufe 1 (Schutz)")}</div> : null}
+      </div>
+    );
+  };
+  const gruppeInhalt = (k) => {
+    if (k === "global") return GLOBAL_FELDER.map(globalZeile);
+    if (k === "signale") return elemente.signale.length ? elemente.signale.map(elementZeile) : <p className="tb-hinweis">{tt("Keine Signale in den letzten vier Wochen.")}</p>;
+    if (k === "ablaeufe") return elemente.ablaeufe.map((a) => <div key={a.element}>{elementZeile(a)}{a.schritte.map(elementZeile)}</div>);
+    return elemente.funktionen.map(funktionZeile);
+  };
+
+  const listeId = `${basisId}-steuerung`;
+  const ergebnis = sim && sim.ergebnis;
+  const wechsel = ergebnis ? wechselZeilen(ergebnis) : null;
+  const vz = versionZeilen(versionen);
+  return (
+    <div data-anker="tagesbericht.netz.steuerung">
+      <div className="tb-ablauf-aktion">
+        <button type="button" className="tb-knopf" aria-expanded={offen} aria-controls={listeId} onClick={() => setOffen((o) => !o)}>{tt("Steuerung des Netzes")}</button>
+      </div>
+      {offen ? (
+        <div id={listeId}>
+          <p className="tb-hinweis">{tt("Jede Änderung braucht einen Grund, wird zuerst mit den letzten vier Wochen simuliert und erst dann übernommen. Jede Version lässt sich zurücksetzen.")}</p>
+          <div aria-live="polite" aria-atomic="true">
+            {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"}>{meldung.text}</p> : null}
+          </div>
+          {lesefehler && !gesperrt ? <button type="button" className="tb-knopf" disabled={laeuft} onClick={() => { setMeldung(null); laden(); }}>{tt("Erneut laden")}</button> : null}
+          {!verlauf && !gesperrt && !lesefehler ? <p className="tb-hinweis">{tt("Steuerung wird geladen …")}</p> : null}
+          {elemente && !gesperrt ? (
+            <>
+              {verlauf.schalter && verlauf.schalter.stufen_an === false
+                ? <p className="tb-hinweis">{tt("Stufen 2 und 3 sind am Server noch nicht freigeschaltet: die Simulation zeigt, was sie täten.")}</p> : null}
+              {GRUPPEN.map(([k, titel]) => (
+                <div key={k} data-steuerung-gruppe={k}>
+                  <div className="tb-ablauf-aktion">
+                    <button type="button" className="tb-knopf" aria-expanded={gruppen.has(k)} aria-controls={`${listeId}-${k}`} onClick={() => gruppeUmschalten(k)}>{tt(titel)}</button>
+                  </div>
+                  {gruppen.has(k) ? <div id={`${listeId}-${k}`}>{gruppeInhalt(k)}</div> : null}
+                </div>
+              ))}
+              <label className="tb-feld">
+                <span>{tt("Grund der Änderung (Pflicht)")}</span>
+                <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-steuerung-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />
+              </label>
+              <p className="tb-hinweis">{tt("Änderungen im Entwurf")}: {auswertung.anzahl}{sim && !simAktuell ? ` · ${tt("Entwurf seit der Simulation geändert — bitte erneut simulieren.")}` : ""}</p>
+              <div className="tb-ablauf-aktion">
+                <button type="button" className="tb-knopf" data-steuerung-geste="simulieren" disabled={laeuft || !auswertung.anzahl || !grundOk}
+                  title={!grundOk ? tt(STEUERUNG_TEXT.grund_fehlt) : warten} onClick={simulieren}>{tt("Simulieren")}</button>{" "}
+                <button type="button" className="tb-knopf" data-steuerung-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
+                  title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>
+              </div>
+              {ergebnis ? (
+                <div data-anker="tagesbericht.netz.steuerung.ergebnis">
+                  <p className="tb-hinweis">{tt("Nachgespielt")}: {ergebnis.von} – {ergebnis.stichtag} · {tt("bisher → neu")}</p>
+                  {ergebnisZeilen(ergebnis).map((z) => (
+                    <div key={z.text} className="tb-ablauf-name" data-steuerung-zeile={z.text}>{tt(z.text)}: {zahlText(z.alt)} → {zahlText(z.neu)}{diffText(z.diff)}</div>
+                  ))}
+                  {wechsel.hoch.length ? <p className="tb-hinweis">{tt("Wechseln auf Stufe 2/3")}: {wechsel.hoch.map((x) => `${x.text} (${x.von}→${x.nach})`).join("; ")}</p> : null}
+                  {wechsel.runter.length ? <p className="tb-hinweis">{tt("Gehen unter Stufe 2")}: {wechsel.runter.map((x) => `${x.text} (${x.von}→${x.nach})`).join("; ")}</p> : null}
+                  {wechsel.geschuetzt.length ? <p className="tb-hinweis">{tt("Durch Schutz begrenzt")}: {wechsel.geschuetzt.map((x) => `${x.text} · ${x.grenze}`).join("; ")}</p> : null}
+                </div>
+              ) : null}
+              <div data-anker="tagesbericht.netz.steuerung.versionen">
+                <h4>{tt("Versionen")}</h4>
+                {!vz.length ? <p className="tb-hinweis">{tt("Noch keine Version über die Steuerung.")}</p> : null}
+                {vz.map((v) => (
+                  <div key={v.version} className="tb-ablauf-schritt" data-steuerung-version={v.version}>
+                    <div className="tb-ablauf-titel">{tt("Version")} {v.version} · {tt(v.art)}{v.zurueckAuf ? ` ${tt("auf")} ${v.zurueckAuf}` : ""}{v.aktuell ? ` · ${tt("gilt")}` : ""}</div>
+                    <div className="tb-ablauf-name">{v.am.slice(0, 16).replace("T", " ")} · {tt("von")} {tt(v.von)}{v.grund ? ` · ${tt("Grund")}: ${v.grund}` : ""}</div>
+                    {v.kannZurueck ? (
+                      <button type="button" className="tb-knopf" data-steuerung-geste="zuruecksetzen" disabled={laeuft || !grundOk}
+                        title={!grundOk ? tt(STEUERUNG_TEXT.grund_fehlt) : warten} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
