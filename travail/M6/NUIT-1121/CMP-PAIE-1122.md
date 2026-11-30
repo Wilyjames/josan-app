@@ -738,3 +738,10 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   - prod : 264be35ca3 → c0b1b1377d, puis 9686091ea6 → c0b1b1377d, IDENTIQUE avant et après (md5 du jour : 4b191f4a).
 - **+5 min** : 12 cloches kraftstoff (le flux habituel) ; 2 lignes de log, d'information seulement.
 - **C02** : `bestaetigung:erinnerung_ep_server` est absente, ce qui équivaut à AN (coalesce 'an'). Le job `bestaetigung-ep-erinnern` (41 6 * * *) a tourné à 06:41Z, statut succeeded ; 18 cloches ouvertes. Ce n'est pas un trou.
+
+## Contrôle B6bis 11:08Z (tâche programmée)
+- state:wa : 287 clés, dont 0 clé « # ». Aucun « Plan senden » depuis la pose de 07:29Z.
+- kv_spiegel_fehler depuis 07:29Z : 0 (wa), 0 (toutes domaines). Aucune cloche kv_spiegel depuis 07:29Z.
+- Alarme kv-spiegel-fehler-alarm : dernier passage 10:17Z, succeeded, « still ».
+- kvs_wa_paritaet : kv 287 = tabelle 287 ; fehlt 0 ; abweichend 0 ; fehler_24h 0.
+- Contrôle reprogrammé à 15:07Z.
