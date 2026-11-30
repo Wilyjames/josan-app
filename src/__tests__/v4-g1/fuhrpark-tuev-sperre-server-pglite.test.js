@@ -93,7 +93,7 @@ async function matrix(weg) { const o = {}; for (const [k, [v, n]] of Object.entr
 const prosrcMd5 = async () => (await db.query("select md5(prosrc) m from pg_proc where proname = 'fuhrpark_protokoll_pflicht'")).rows[0].m;
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [M] });
+  db = await basisAufbauen({ ohne: [M, "20261130198100_g4_widerruf_letztes_protokoll.sql", "20261130198400_g4_tuev_periode_bearbeiten.sql"] });   // vague 4 G4 : 198100/198400 repartent de ce corps (bancs v4-g4) — hors de ce monde
   md5Rot = await prosrcMd5();
   await schalter(SCH, true);
   rot = await matrix();
