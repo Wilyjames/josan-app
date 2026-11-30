@@ -353,6 +353,18 @@ C'est exactement la question « qu'est-ce qui bloque, et à quel niveau » à la
 | Q-E | Les 2 fonctions sans lien (`projekt_altlasten_steuer`, `ausschreibung_qm`) : quelles Aufgaben, quels Abläufe ? | À donner par la GF |
 | Q-R | Répartir la charge de l'Einsatzleitung (35 Abläufe sur 48) ? | Simuler d'abord avec le jumeau quelles étapes peuvent passer à `sicherung` ou `fuhrpark_uebergabe` |
 
+### 13.1 Décisions de la propriétaire — 30.11.2026 (dans la fenêtre M9, ~20:00 Berlin)
+
+| Code | Décision | Mise en œuvre |
+|---|---|---|
+| Q-A | **Oui** : les niveaux 2 (automatique avec Einspruch) et 3 (automatique) sont ouverts. | Capacité livrée sous clés AUS, niveau réglable par Ablauf / étape / signal. Répartition de départ proposée : niveau 3 pour les **rappels** et les **fermetures observées** (l'étape se ferme quand le fait est là) ; niveau 2 pour le **démarrage d'un Ablauf** et le **relais** à l'étape suivante ; tout le reste au niveau 1. Les garde-fous du §7 restent au niveau 1 au maximum (la décision Q-A ne les vise pas ; les ouvrir demanderait une décision écrite distincte). Chaque passage d'un élément au niveau 2/3 est d'abord simulé (jumeau, 4 semaines réelles) puis allumé par le coordinateur. |
+| Q-F | **Oui** : chaque modèle « Ergänzung zur Kette » est fusionné avec sa chaîne du code — le modèle décrit, la chaîne exécute. | Étape 3 (catalogue unifié). |
+| Q-V | La **GF voit tout** ; l'**Einsatzleitung** voit la partie planning ; **chaque Abteilung** voit la partie qui la concerne. | Étape 7 (poste de pilotage), filtrage côté serveur. |
+| Q-E | **Selon la proposition de M9** pour `projekt_altlasten_steuer` et `ausschreibung_qm`. | Proposition écrite (Aufgaben + Abläufe), saisie ensuite dans l'écran Abläufe. |
+| Q-R | **Suivre la recommandation** : simuler d'abord avec le jumeau quelles étapes de l'Einsatzleitung peuvent passer à `sicherung` ou `fuhrpark_uebergabe`. | Rapport de simulation, puis décision de répartition. |
+
+Q-S et Q-L sont déjà réalisées (signaux manquants livrés ; liens validés, dont 9 allumés par la propriétaire le 30.11).
+
 ## 14. Ordre de réalisation
 
 | Étape | Contenu | Qui | Base |
