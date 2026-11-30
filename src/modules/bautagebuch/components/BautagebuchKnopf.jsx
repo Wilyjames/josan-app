@@ -18,29 +18,23 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { BAUTAGEBUCH_SCHALTER, OHNE_NETZ_TEXT } from "../logic.js";
-import { abgelehnt, ausstehend, aufAenderung, ortSchluessel, wacheStarten } from "../repository.js";
+import { aufAenderung, wacheStarten } from "../repository.js";
+import { knopfStand } from "../knopfStand.js";
 import BautagebuchEintrag from "./BautagebuchEintrag.jsx";
-
-/** L'état de l'appareil pour CE jour de cette Schicht : « abgelehnt », « wartet » ou "". */
-export function knopfStand(schicht) {
-  if (!schicht || typeof schicht !== "object") return "";
-  const k = ortSchluessel({ weekTag: schicht.weekTag, block: schicht.block, tag: schicht.tag });
-  if (abgelehnt().some((x) => x && x.schluessel === k)) return "abgelehnt";
-  if (ausstehend().some((x) => ortSchluessel(x) === k)) return "wartet";
-  return "";
-}
 
 export default function BautagebuchKnopf({ schicht, me, nurLesen = false, toast = null, an = null }) {
   const [offen, setOffen] = useState(false);
   const ein = an == null ? schalterAn(BAUTAGEBUCH_SCHALTER) : !!an;
   const sichtbar = !!(ein && !nurLesen && schicht && schicht.binSakra);
-  const [stand, setStand] = useState(() => (sichtbar ? knopfStand(schicht) : ""));
+  // L'état se LIT au rendu (deux petits magasins locaux) ; un changement des magasins fait seulement
+  // re-rendre. Aucun setState dans le corps de l'effet.
+  const [, setRunde] = useState(0);
+  const stand = sichtbar ? knopfStand(schicht) : "";
   useEffect(() => {
     if (!sichtbar) return undefined;
     wacheStarten();
-    setStand(knopfStand(schicht));
-    return aufAenderung(() => setStand(knopfStand(schicht)));
-  }, [sichtbar, schicht]);
+    return aufAenderung(() => setRunde((n) => n + 1));
+  }, [sichtbar]);
   if (!sichtbar) return null;
   return (<>
     <button type="button" className="mc-btn" onClick={() => setOffen(true)} data-stand={stand || undefined}
