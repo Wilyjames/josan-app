@@ -15,7 +15,7 @@ import { Blatt } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
-import { sakraOf, geplanteSchicht, isAbsent, buildICSWecker } from "../../../lib/woche.js"; import { sakraBinIch, istIchZelle } from "../../../lib/sakraMaId.js";   // n°148 (clé AUS)
+import { sakraOf, geplanteSchicht, isAbsent, buildICSWecker } from "../../../lib/woche.js"; import "../../../lib/homonymRestMaId.js";   /* AUDIT A1 : branche la porte maId de l'ICS (schichtenVonQuelleSetzen) */ import { sakraBinIch, istIchZelle } from "../../../lib/sakraMaId.js";   // n°148 (clé AUS)
 import { downloadText } from "../../../lib/files.js";
 import { funktionAnzeige, funktionsName, funktionsCode } from "../../../lib/funktionen.js";
 import { psaFuer, safeFuer } from "../../../lib/psa.js";

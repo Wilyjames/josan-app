@@ -10,7 +10,7 @@
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
 import { clean } from "./format.js";
-import { allEinsaetze, nextShifts } from "./woche.js";
+import { allEinsaetze, nextShifts, schichtenVonQuelleSetzen } from "./woche.js";
 import { istMeineSchicht } from "../modules/einsatzsteuerung/meineSchicht.js";
 import { istSakra, traegtLn } from "../modules/ln/logic.js";
 
@@ -34,6 +34,8 @@ export function naechsteSchichtenVon(data, name, maId, now = new Date(), mitAbge
   }
   return out.sort((a, b) => a.start - b.start);
 }
+
+schichtenVonQuelleSetzen(naechsteSchichtenVon);   // AUDIT A1 (30.11) : l'ICS de woche.js (buildICS, « Wecker laden ») lit par cette porte quand l'appelant donne un maId
 
 /** `istSakra` de LA personne. Clé AUS ou sans maId : `istSakra(data, name)` tel quel. */
 export function istSakraPerson(data, name, maId) {

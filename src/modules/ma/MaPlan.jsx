@@ -29,7 +29,7 @@ import { schreibFehlerText } from "../../lib/storage.js";
 import { treffpunktLinkLabel, treffpunktRoute, treffpunktTeile } from "../../lib/treffpunkt.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
-import { buildICSWecker, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js"; import { sakraBinIch, istIchZelle } from "../../lib/sakraMaId.js";   // n°148 (clé AUS)
+import { buildICSWecker, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js"; import "../../lib/homonymRestMaId.js";   /* AUDIT A1 : la porte maId de l'ICS */ import { sakraBinIch, istIchZelle } from "../../lib/sakraMaId.js";   // n°148 (clé AUS)
 import { abschlussRepository } from "../abschluss/repository.js";
 import GanzeWocheLeiste from "../bestaetigung/components/GanzeWocheLeiste.jsx";
 import SchichtBestaetigung, { SPERRE as BST_SPERRE } from "../bestaetigung/components/SchichtBestaetigung.jsx";
