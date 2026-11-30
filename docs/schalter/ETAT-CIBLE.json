@@ -2245,6 +2245,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "antraege:gespraech_termin_ma_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/antraege-gespraech-termin-ma-1130.md",
+   "migration": "20261130170300_gespraech_termin_ma.sql",
+   "bemerkung": "30.11 (M9, C24) : garde neuve, AUS (null = clé absente) ; lue par la porte gespraech_termin_ma_anlegen (refus 55000 sans « an ») ET par le client (gespraechTermin.js : la boîte du décideur, la ligne du MA). Agit seulement avec antraege:gespraech_termin_1130 = an (la suite L5-v2 qui l'appelle)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "bestaetigung:abgelehnt_ohne_ersatz_1130",
    "prod": null,
    "staging": null,
