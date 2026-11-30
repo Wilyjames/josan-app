@@ -669,7 +669,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                   {/* n°303 : la saisie des Ist-Zeiten est une DÉCLARATION de
                       ses heures (elle part au Lohn). L'entrée est inerte ;
                       l'heure déjà déclarée reste lue juste à gauche. */}
-                  {lage&&lage.geprueft?<span className="fns" data-anker="ma-ist-geprueft">{tt(MA_IST_GEPRUEFT_LESEN)}</span>:<button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>}
+                  {lage&&lage.geprueft?<span className="fns" data-anker="ma-ist-geprueft">{tt(lage.lesen||MA_IST_GEPRUEFT_LESEN)}</span>:<button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>}
                   {istOpen[e.id]&&!(lage&&lage.geprueft)&&(()=>{const tipp=istTipp.current[e.id]||(istTipp.current[e.id]={});let v=tipp.von!=null?tipp.von:((rec&&rec.von)||e.von||"");let b2=tipp.bis!=null?tipp.bis:((rec&&rec.bis)||e.bis||"");
                     return(<span className="ist-form" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
                       {/* 04.09.2026, règle (3) : ni <label> ni en-tête de colonne ici —

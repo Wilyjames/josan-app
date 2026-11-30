@@ -72,7 +72,7 @@ describe("③ Stunden : une case geprüft par le Lohn, pas encore « ok »", () 
     expect(h).not.toContain("Ist-Zeit fehlt");
     expect(h).not.toContain("Zeiten erfassen");
     expect(h).not.toContain("um die Zeiten zu korrigieren");
-    expect(h).toContain("Vom Lohn-Manager geprüft — nur lesend");
+    expect(h).toContain("Von der Lohnbuchhaltung geprüft — nur lesend");   // F4 (vague 3) : le libellé suit le rôle du tampon (ici lohn)
   });
 
   it("une case geprüft et libérée (« ok ») : « Ist », et toujours aucune saisie proposée", () => {
@@ -105,6 +105,8 @@ describe("② « von der Lohnbuchhaltung korrigiert » — Deine Meldung: hh:mm�
     expect(mit("")).toBe("vom Büro korrigiert");
     const z = zeileVon(zelle({ von: "08:00", bis: "14:00", geprueft: { ...STEMPEL.geprueft, rolle: "chefin" } }));
     expect(blatt(z)).toContain("von der Geschäftsführung korrigiert");
+    expect(blatt(z), "F4 (vague 3) : « geprüft — nur lesend » suit aussi le rôle").toContain("Von der Geschäftsführung geprüft — nur lesend");
+    expect(blatt(z)).not.toContain("Lohn-Manager geprüft");
   });
 
   it("Stunden : la ligne et la feuille du jour le disent", () => {
