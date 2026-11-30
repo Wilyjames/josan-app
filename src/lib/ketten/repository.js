@@ -197,7 +197,7 @@ const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || null;
 /** La définition d'une chaîne, ou `null`. */
 export const definitionVon = (code, kontext = null) =>   // PLAN SMART 12.11 · CH10 : + les étapes de leçon du contexte (fin de chantier seulement ; voir mitLektionSchritten en fin de fichier)
   Object.prototype.hasOwnProperty.call(KETTEN_DEFINITIONEN, txt(code))
-    ? mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext) : folgeDefinition(txt(code), kontext);   // G2 (tagesbericht:ablauf) : null hors `funktion_folge` sous la clé
+    ? mitSendePflicht(mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext)) : folgeDefinition(txt(code), kontext);   // G2 (tagesbericht:ablauf) : null hors `funktion_folge` sous la clé ; L1 · 30.11 : mitSendePflicht (fin de fichier, AUS = la définition d'hier)
 
 export const KETTEN_REFUS = Object.freeze({
   unbekannte_kette: "Diese Handlungskette ist nicht definiert.",
@@ -297,6 +297,7 @@ export async function lageLesen(kette, {
   // ④ LE PLAN A-T-IL ÉTÉ ÉCRIT ? C'est l'état de l'étape 1, lu sur le dossier.
   const s1 = schrittStand(k, "plan_ersetzen");
   raus.plan_geschrieben = s1 ? s1.stand === "erledigt" : null;
+  if (sendePflichtAn()) raus.ersatz_plan_gesendet = await ersatzSiehtSchicht(ktx, woche);   // L1 · 30.11 (fin de fichier) ; AUS : la clé n'existe pas
   return raus;
 }
 
@@ -409,6 +410,7 @@ async function fuehreBestaetigung(kette, { person }) {
     ref: { kette: kette.id, sid: txt(ktx.sid) || null, weekTag: txt(ktx.weekTag) || null },
     stuecke: { baustelle: txt(ktx.baustelle) || null, datum: txt(ktx.datum) || null,
       funktion: txt(ktx.funktion) || null },
+    ...ersatzZiel(ktx),   // L1 · 30.11 (C03) : la cloche ouvre la Schicht dans le plan du Mitarbeiter (sans ziel, le clic n'ouvrait rien)
   });
   return { ok: true, ergebnis: { tor: "notificationsRepository.sende",
     meldung: (n && n.id) || id, an: "ma:" + maId, von: person } };
@@ -1251,3 +1253,57 @@ function lektionAusfuehrer() {
 // fonctions). Import EN FIN de fichier (hissé) : les lignes au-dessus ne bougent pas. Clé AUS : chacune de ces
 // fonctions rend null / n'est jamais appelée → les chaînes d'hier au bit près (banc ablauf-kette.test.js).
 import { folgeDefinition, folgeAufgabenKette, folgeAusfuehren, folgeVorgaengerLesen } from "../../modules/tagesbericht/ablaufKette.js";
+
+// ============================================================
+//  L1 · 30.11.2026 (audit des circuits, C03-ERSATZ) — LA DEMANDE DE CONFIRMATION
+//  AU REMPLAÇANT, ET CE QU'IL PEUT EN FAIRE.
+//
+//  ① LA CLOCHE N'AVAIT PAS DE CIBLE. `fuehreBestaetigung` posait « Ersatzschicht —
+//     bitte bestätigen » (typ `schicht_bestaetigung`) sans `ziel` : chez le
+//     Mitarbeiter, le clic n'ouvrait rien. Elle porte désormais la Schicht
+//     (onglet plan, semaine, bloc, jour) — la forme des cloches de Schicht de la
+//     maison (`schichtZuweisungNotif`). Correctif pur, sans interrupteur.
+//  ② LA DEMANDE PARTAIT AVANT QUE LE REMPLAÇANT PUISSE VOIR LA CASE. Sous
+//     `ma:schichten_nur_versendet` (AN en prod), une case posée APRÈS l'envoi de
+//     la semaine est invisible au Mitarbeiter jusqu'au prochain « Plan senden »
+//     (ordre de la propriétaire du 06.11, « aucune exception » ; `zellUrteil`,
+//     planSenden.js). L'étape 1 de la chaîne POSE justement la case : l'étape 2
+//     demandait donc de confirmer une Schicht que l'homme ne voyait pas. Sous
+//     `read_from["ketten:bestaetigung_nach_senden_1130"] = "an"`, l'étape 2 attend
+//     la précondition `ersatz_plan_gesendet` : la case du remplaçant est visible
+//     et confirmable pour lui (`zelleBestaetigbar`, le juge de son écran). AUS (défaut) : la définition d'hier,
+//     au bit près. La logique d'envoi n'est pas touchée : la chaîne la LIT.
+// ============================================================
+export const SENDE_PFLICHT_SCHALTER = "ketten:bestaetigung_nach_senden_1130";
+function sendePflichtAn() { try { return schalterAn(SENDE_PFLICHT_SCHALTER) === true; } catch { return false; } }
+
+/** ① La cible de la cloche du remplaçant : la Schicht, ou rien quand le contexte ne la nomme pas. */
+function ersatzZiel(ktx) {
+  const k = ktx || {};
+  if (!txt(k.weekTag) || k.block == null || k.tag == null) return {};
+  return { ziel: { tab: "plan", weekTag: txt(k.weekTag), block: Number(k.block), tag: Number(k.tag) } };
+}
+
+/** ② La définition, avec `ersatz_plan_gesendet` devant l'étape 2 de l'absence — sous AN seulement. */
+function mitSendePflicht(def) {
+  if (!def || def.code !== KETTE_ABWESENHEIT || !sendePflichtAn()) return def;
+  try {
+    return ketteDefinition({ code: def.code, label: def.label, schritte: def.schritte.map((s) => (s.code === "bestaetigung_anfordern"
+      && !(s.vorbedingungen || []).includes("ersatz_plan_gesendet") ? { ...s, vorbedingungen: [...(s.vorbedingungen || []), "ersatz_plan_gesendet"] } : s)) });
+  } catch { return def; }
+}
+
+/** ② La case du remplaçant est-elle visible ET confirmable POUR LUI (le juge de son écran, `zelleBestaetigbar`) ?
+ *  `null` = non lu (semaine absente) : bloque avec son nom. */
+async function ersatzSiehtSchicht(ktx, woche) {
+  const k = ktx || {};
+  if (!woche || !Array.isArray(woche.blocks) || !txt(k.ersatz)) return null;
+  const block = woche.blocks[Number(k.block)];
+  if (!block) return null;
+  try {
+    const { zelleBestaetigbar } = await import("../../modules/einsatzsteuerung/planSenden.js");
+    const waState = (await sGet("state:wa", null)) || {};
+    return zelleBestaetigbar({ week: woche, block, d: Number(k.tag), zellName: txt(k.ersatz), waState,
+      bi: Number(k.block), pi: k.pi == null ? null : Number(k.pi) }) === true;
+  } catch (e) { console.warn("[kette] Sichtbarkeit des Ersatzes nicht gelesen", e); return null; }
+}
