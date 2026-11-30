@@ -33,6 +33,7 @@
 import { lageplanAnlage } from "../blattLageplan.js";
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import {
   HINWEIS_ART, KORREKTUR_FELDER, ZUSTAND, alsExportiertMarkieren, blattOptionen, hinweiseVon, korrigieren,
@@ -399,9 +400,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
       const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]), zeichnungen: dossier.zeichnungen || null };
       const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma, haus), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(bytes, `Projektierungsblatt-${dossier.nummer || "Sicherungsplan"}.pdf`);   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
       if (ausgabe && !anwenden(alsExportiertMarkieren(dossier, { akteur, zeit: jetzt() }))) return;
       if (ueberlaeufe.length) melden(fehlerSatz(REFUS.UEBERLAUF));
     } catch {
