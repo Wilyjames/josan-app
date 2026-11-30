@@ -347,7 +347,7 @@ function hintFehlerPaieUnveraendert() { const b = git("show", `${BASIS}:src/styl
 const JSX = [ZS, ZRZ, LAT, ABW, UAH];
 const basisDa = git("cat-file", "-e", `${BASIS}^{commit}`) != null;
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
-const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/   \/\/ M9 \(30\.11\) : .*$/, "")
+const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
   .replace('<div className="hint rot" role="alert" data-testid="vorschuss-nicht-lesbar">', '<div className="hint warn" role="alert" data-testid="vorschuss-nicht-lesbar">')
   .replace('className="hint rot"', 'className="hint err"')
   .replace(/className="hint orange( no-print)?"/, 'className="hint warn$1"');
@@ -365,7 +365,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
   });
   it("les fichiers de calcul et de logique de la paie ne changent pas contre la base", (ctx) => {
     if (!basisDa) return ctx.skip(`la base ${BASIS} n'est pas dans ce dépôt`);
-    const geaendert = git("diff", "--name-only", BASIS, "--", "src").trim().split("\n").filter(Boolean);
+    const eigene = git("log", "--no-merges", "--format=%H", `${BASIS}..HEAD`, "--", ...JSX).trim().split("\n").filter(Boolean); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
     const erlaubt = [...JSX, "src/styles/refonte/__tests__/hint-err-warn-paie-chromium.test.js", "src/styles/refonte/__tests__/hint-fehler-paie-chromium.test.js"];
     expect(geaendert.filter((f) => !erlaubt.includes(f)), "rien d'autre dans src").toEqual([]);
   });
@@ -386,8 +386,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     ];
     const dir = path.join(process.cwd(), "src/modules/lohn/components");
     const tmp = { zs: path.join(dir, `.banc-basis-ZuschlagSaetze-${process.pid}.jsx`), zrz: path.join(dir, `.banc-basis-ZuschlagRegelZusatz-${process.pid}.jsx`) };
-    fs.writeFileSync(tmp.zs, git("show", `${BASIS}:${ZS}`)); fs.writeFileSync(tmp.zrz, git("show", `${BASIS}:${ZRZ}`));
-    try {
+    try { fs.writeFileSync(tmp.zs, git("show", `${BASIS}:${ZS}`)); fs.writeFileSync(tmp.zrz, git("show", `${BASIS}:${ZRZ}`));   // M9 (30.11) : relecture M3 — l'écriture dans le try, le finally retire les fichiers même si elle plante (hier : hors du try)
       const basis = { ZS: (await import(/* @vite-ignore */ tmp.zs)).default, ZRZ: await import(/* @vite-ignore */ tmp.zrz) };
       const spitze = { ZS: (await import("../../../modules/lohn/components/ZuschlagSaetze.jsx")).default, ZRZ: await import("../../../modules/lohn/components/ZuschlagRegelZusatz.jsx") };
       const rendern = (M, f) => {
