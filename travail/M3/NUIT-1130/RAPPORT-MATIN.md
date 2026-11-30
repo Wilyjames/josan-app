@@ -1,8 +1,8 @@
 # Rapport du matin — nuit du 30.11.2026 (M3, coordination)
 
-État à 06:40Z. Toutes les heures sont en UTC (Berlin = UTC+1).
+État à 07:40Z. Toutes les heures sont en UTC (Berlin = UTC+1).
 
-**En bref** : trois trains sont posés et allumés en prod cette nuit (train50, train51, train52), plus 4 hotfixs. Le cmp paie est resté IDENTIQUE à chaque geste. Aucun DELETE, KW49 n'est pas envoyée et aucune sauvegarde n'existe.
+**En bref** : quatre trains sont posés en prod cette nuit (train50, train51, train52, train53 = B6bis complet), plus 4 hotfixs. Le cmp paie est resté IDENTIQUE à chaque geste. Aucun DELETE, KW49 n'est pas envoyée et aucune sauvegarde n'existe.
 
 ## 1. Ce qui est en prod (avec preuves)
 
@@ -20,6 +20,7 @@ Chaque pose a suivi le même ordre : staging, puis prod. Le cmp paie est resté 
 | 04:33Z | 6 interrupteurs train51 AN : miete_glocke_server, stellungnahme_erinnerung, eskalation_server, auto_taeglich_vertagung, auto_taeglich_aushang, antwort_im_thema | carte 1244 / 0fd347faab53 ; 0 cloche ni erreur à +5 min |
 | 06:16Z / 06:24Z | **train52** : 15 migrations (101000, 120000-122000, 133000, 140000, 160000-161400, 170000) ; front index-CRPm1cyM.js | md5 identiques staging = prod ; passation ks-beleg-mahnung et uk-bedarf au serveur (19 cloches inchangées, 0 neuve) ; 3 jobs neufs |
 | 06:33Z | 29 interrupteurs train52 AN (liste dans CMP-PAIE-1122.md) | carte 1273 / 900d690a3ea6 ; 0 cloche ni erreur à +5 min |
+| 07:29Z / 07:32Z | **train53 = B6bis complet** (① + lecture tables des clés « # » + garde L1) : 180000 puis 960200, 960300, 960000, 960100 ; front index-BinmZgzj.js | md5 avant/après conformes ; parité wa 287 = 287 ; plus d'alarme miroir attendue ; carte inchangée |
 
 Contenu du train52 : L1 + v2 (Plan / Bestätigung : « offen ohne Ersatz », nächster Ersatz, réponse à la Verfügbarkeit), L2-v2 (suites Nachmeldung/Reklamation, perte verschuldet, check-in), L3 + v2 + v3 (LN, Rechnung, sceau 4 yeux), L6 + v2 (Fuhrpark, Kraftstoff, Unterkunft, Arbeitsunfall), L7-v2, L8 + v2, Istzeit (cloche MA quand le Lohn corrige), M9 L4 et L5 + v2.
 
@@ -56,14 +57,7 @@ Contenu du train51 :
 7. **projektierung:vier_augen_server_1130 et fuhrpark:fs_sperre_server_1130.** Le code est en prod et les correctifs des relectures sont posés, mais je les laisse AUS. Ce sont des refus d'écriture, à allumer de jour, quand quelqu'un peut réagir. Je recommande de les allumer après un essai en staging, avec ton accord.
    - Restent aussi AUS : antraege:gespraech_termin_1130 (ton choix) ; ma:nachreichen_unklar_1130 (essai staging d'abord) ; abwesenheit:au_fehlt_server_1130 (pas de cron) ; plan:krank_offen_hinweis_1130 (le patch App.jsx n'est pas posé).
 
-8. **B6bis (train53, m9/b6bis-l1-garde 6d83ec88a4) : relu GO, mais NON posé cette nuit, par décision de M3.**
-   - Sans ① (le miroir kvs_wa des clés « # »), chaque « Plan senden » écrirait des clés `<tag>#<maId>` que le miroir refuse.
-   - Conséquence : toutes les heures, une cloche `kv_spiegel_fehler` « wichtig » à la Chefin et à l'Administrator (alarme `kv.spiegel_fehler_alarm` = ein).
-   - Il n'y a aucune perte de données : la Dispo retombe sur le KV.
-   - Trois voies :
-     - (a) accepter ce bruit, en prévenant la Chefin ;
-     - (b) poser ① avec la reprise de la lecture tables de « wa » — c'est ma recommandation ;
-     - (c) suspendre l'alarme, ce qui est un interrupteur de prod et ta décision.
+8. **B6bis : posé en train53 à 07:29Z/07:32Z, après relecture GO de la version complète.** Au premier « Plan senden », il faut vérifier : 0 erreur de miroir, l'alarme « still », les clés « # » présentes. **Fais recharger les onglets Dispo** ouverts depuis cette nuit.
 
 ## 4. Note de confidentialité
 
@@ -71,7 +65,7 @@ Pendant l'audit L3, un agrégat groupé par adresse de cloche a fait apparaître
 
 ## 5. En cours / suite
 
-- **M9** prépare m9/b6bis-l1-garde-mit-1 : B6bis avec ① et la lecture tables des clés « # », plus un banc de bout en bout (0 erreur de miroir). Il faudra le relire avant un train53.
+- **Les 43 cloches `push_fehlt` de 07:37Z** viennent du job quotidien push-abo-erinnerung, qui existe depuis le 06.11. Son identifiant est hebdomadaire et on est lundi : rien de nouveau.
 - **Réserves connues, à traiter dans un prochain lot** (aucune ne nuit aujourd'hui) :
   - les meneurs serveur sans garde 1064 (résurrection possible) ;
   - l'exemption Widerruf trop large (L6) ;
