@@ -150,7 +150,7 @@ export const antragWartetAufEntscheidung = (status) => antragOffen(status) && St
  *  même jour, donc, tôt ou tard, deux vérités entre minuit et 02 h. Un seul
  *  juge du temps pour tout le module. */
 export function berlinTag(datumIso) {
-  const d = datumIso instanceof Date ? datumIso : new Date(instantOhneZoneUtc(datumIso));   // M9 L5 (30.11) : le JOUR DE BERLIN d'un instant SANS fuseau, lu en UTC comme la session du serveur (hier : lu à l'heure du navigateur, la veille entre 00:00 et 01:00/02:00 à Berlin)
+  const d = datumIso instanceof Date ? datumIso : new Date(String(datumIso || "").trim());   // M9 L5 (30.11, relecture M3) : un instant SANS fuseau se lit à l'heure LOCALE, comme la base (hier : lu en UTC, l'échéance du 15. et un datetime-local d'arbeitsunfall glissaient)
   if (Number.isNaN(d.getTime())) return null;
   // n°170 — ON N'INVENTE PAS DE JOUR. L'entrée doit déjà en nommer un :
   // `new Date("2026-08")` est un instant valide (le 1er du mois), et le
@@ -169,7 +169,7 @@ export function berlinTag(datumIso) {
  *  l'heure que le Mitarbeiter a vue sur SA montre, jamais celle d'UTC ni
  *  celle du navigateur de qui lit. */
 export function berlinUhr(datumIso) {
-  const d = datumIso instanceof Date ? datumIso : new Date(instantOhneZoneUtc(datumIso));   // M9 L5 (30.11) : même lecture que `berlinTag` l.153, un instant SANS fuseau en UTC (hier : l'heure du navigateur, qui contredisait le jour rendu par berlinTag)
+  const d = datumIso instanceof Date ? datumIso : new Date(String(datumIso || "").trim());   // M9 L5 (30.11, relecture M3) : un instant SANS fuseau se lit à l'heure LOCALE, comme la base (hier : lu en UTC, l'échéance du 15. et un datetime-local d'arbeitsunfall glissaient)
   if (Number.isNaN(d.getTime())) return "";
   return new Intl.DateTimeFormat("de-DE", { timeZone: BERLIN_TZ,
     hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
@@ -1125,7 +1125,7 @@ export function antragGlockeAuch(typ, payload) {
 // ============================================================
 //  M9 L5 (30.11.2026) — reste du lot P2 : LE JOUR DE BERLIN dans `berlinTag` (l.152) et `abzugStand` (l.223).
 //  En fin de fichier à dessein : les numéros de ligne de ce fichier sont cités ailleurs.
-//  · `instantOhneZoneUtc` : un instant écrit SANS fuseau (« 2026-11-15T23:30:00 », « 2026-11-15 23:30:00 ») se lit en
+//  · (relecture M3 : `instantOhneZoneUtc` retiré, l.153/172 reviennent à la base) un instant écrit SANS fuseau (« 2026-11-15T23:30:00 », « 2026-11-15 23:30:00 ») se lit en
 //    UTC, comme la session du serveur (`timestamptz`) et comme `instantTag` (kraftstoff/belegStellvertretend.js:43).
 //    Hier, `new Date()` le lisait à l'heure du NAVIGATEUR : à Berlin, une heure (deux l'été) trop tôt. Un jour seul,
 //    un instant qui nomme son fuseau et un illisible passent tels quels.
@@ -1134,11 +1134,6 @@ export function antragGlockeAuch(typ, payload) {
 //    « en retard » sur une date qu'on ne lit pas, comme hier pour une Date invalide).
 //  Aucune règle du Vorschuss ne bouge : ni seuil, ni montant, ni échéance. Bancs src/__tests__/l5/.
 // ============================================================
-function instantOhneZoneUtc(x) {
-  const s = String(x == null ? "" : x).trim();
-  if (!/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(s)) return s;
-  return /(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z";
-}
 function heuteBerlinTag(heute) {
   const s = heute instanceof Date ? "" : String(heute == null ? "" : heute).trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
