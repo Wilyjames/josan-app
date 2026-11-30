@@ -891,3 +891,10 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - 4 entrées `event_log` (rueckzahlung_angefordert/erledigt), akteur_name « Betrieb (M3) im Auftrag der Inhaberin », plus `event_idempotenz`. Aucune cloche aux MA, aucun DELETE.
 - Effet : `rueckzahlungStatus` = erledigt, donc `auszahlungOhneBeleg` = faux, donc le bandeau disparaît.
 - Paie : cmp prod 16041bcb1c, novembre IDENTIQUE (40 lignes, md5 4b191f4a, inchangé) et octobre IDENTIQUE (55 lignes).
+
+## Contrôle B6bis 15:08Z (tâche programmée)
+- state:wa : 287 clés, dont 0 clé « # ». Aucun « Plan senden » depuis 07:29Z (KW49 n'est pas envoyée, par ordre).
+- kv_spiegel_fehler depuis 07:29Z : 0 (wa), 0 (tous domaines). 0 cloche kv_spiegel.
+- Alarme kv-spiegel-fehler-alarm : dernier passage 14:17Z, succeeded.
+- kvs_wa_paritaet : kv 287 = tabelle 287 ; fehlt 0 ; abweichend 0 ; fehler_24h 0.
+- Contrôle reprogrammé au 01.12 à 08:07Z.
