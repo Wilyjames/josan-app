@@ -21,7 +21,7 @@
 //  seedeDemoBestaetigung() avec les 4 états visibles.
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { offeneFaelleAlleWochen } from "./planungsfaelleAlle.js";   // F3 C03 (30.11)
 import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js"; import { abbildNachEinfuegen, abbildNachLoeschung, positionsSchluessel, rueckPositionenNachziehen, faellePositionenNachziehen } from "./positionen.js";   // revue 11.11 (D3)
 import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
 import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js"; import { monatGeschlossenSperre } from "./monatSperre.js";   // AUDIT2-1113 A2-gestes-03
@@ -640,6 +640,8 @@ function ausstehendWache() {
 }
 const ausstehendVon = (all, id) => ((all || []).some((r) => r.id === id) ? null : (AUSSTEHEND.get(id) || null));
 const _rueckRepositoryRoh = {
+  /** F3 C03 (30.11) : les Planungs-Fälle OUVERTS de toutes les semaines — lecture seule (clé bestaetigung:planungsfaelle_alle_1130, l'écran la lit). */
+  async offeneFaelleAlle() { return offeneFaelleAlleWochen(await sGet(FAELLE_KEY, [])); },
   /** Tout ce que voit le board d'une semaine : retours, fälle, relances. */
   async uebersicht(tag) {
     const [rueck, faelle, erinner] = await Promise.all([
@@ -1064,11 +1066,11 @@ const _rueckRepositoryRoh = {
 // (RUECK_KEY), une réponse in-app simultanée à une validation WhatsApp se
 // perdait (lost update). Une seule file — celle des confirmations — protège
 // les deux magasins ; le débit ne compte pas ici, l'exactitude oui.
-export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRoh, { nurLesen: ["uebersicht"],   // audit 11.11 (M2) : « list » n'existe pas ici — la lecture du board faisait la queue derrière chaque écriture (jusqu'à 8 s derrière abwesenheitAbgleichen)
+export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRoh, { nurLesen: ["uebersicht", "offeneFaelleAlle"],   // audit 11.11 (M2) : « list » n'existe pas ici — la lecture du board faisait la queue derrière chaque écriture (jusqu'à 8 s derrière abwesenheitAbgleichen)
   // 17.09.2026 — meme domaine que les confirmations : c'est le meme magasin
   // et le meme metier (le retour de la Schicht).
   wache: torWache("bestaetigung", {
-    ohneWache: ["uebersicht"],
+    ohneWache: ["uebersicht", "offeneFaelleAlle"],   // F3 C03 : une lecture, comme uebersicht
   }),
 });
 { const inDerFile = rueckRepository.abwesenheitAbgleichen; rueckRepository.abwesenheitAbgleichen = async (...a) => { await nachLadefenster(); return inDerFile(...a); }; }   // revue 11.11 (D5) : la fenêtre de chargement (≤ 8 s) s'attend DEVANT la file de state:conf2 — dedans, elle retenait toute confirmation et le verrou
