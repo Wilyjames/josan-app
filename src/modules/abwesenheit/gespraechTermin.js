@@ -128,7 +128,7 @@ export function _bancGespraechFolgeVergessen() { letzteFolge = null; }
 //  Pas de date saisie, boîte fermée, ou refus de la porte : null → la suite d'hier continue, octet pour octet.
 //  Fiche : docs/schalter/antraege-gespraech-termin-ma-1130.md · Bancs : src/__tests__/l5/gespraech-termin-ma-*.test.js
 // ============================================================
-import { berlinInstant, berlinTeile } from "../../lib/dates.js";
+import { berlinInstant, berlinTeile } from "../../lib/dates.js"; import { gespraechTerminFragen } from "./gespraechTerminFrage.js";
 
 export const GESPRAECH_TERMIN_MA = "antraege:gespraech_termin_ma_1130";
 
@@ -168,7 +168,7 @@ export function _bancGespraechMaFragenSetzen(f) { bancFragen = typeof f === "fun
 export async function gespraechTerminMaVersuch(antrag, { client = bancClient, fragen = bancFragen, an = gespraechTerminMaAn() } = {}) {
   try {
     if (!an || !antrag || antrag.typ !== "gespraech" || !clean(antrag.id) || !clean(antrag.maId)) return null;
-    const frage = fragen || (await import("./gespraechTerminFrage.js")).gespraechTerminFragen;
+    const frage = fragen || gespraechTerminFragen;
     const args = gespraechMaEingabe(await frage(antrag));
     if (!args) return null;
     const sb = client || (await import("../../supabase.js")).supabase;
