@@ -32,6 +32,9 @@ export const DESIGN_STAMM_5_TEXT = [
   // hf-lenteur-2-7 (19.11) : l'annonce de la fiche neuve se fait au seul appel de neueFicheZeigen (même ordre, même effet), pour
   // laisser intacte la ligne de neueFicheZeigen que NOMS-4 ramène.
   { neu: 'stammMaZeileSofort(m.id);neueFicheZeigen(m.id);};', alt: 'neueFicheZeigen(m.id);};', anzahl: 1 },
+  // L8 v2 (30.11.2026, C50) : lohn:austritt_glocke_1130 (AUS) — l'Austritt prévient la paie (stammdaten/austrittLohnGlocke.js) ;
+  // les deux lignes ajoutées après la trace « mitarbeiter_entfernt », et seulement elles, retirées ici.
+  { neu: 'null:null}}).catch(()=>{});\n      // L8 v2 (30.11, C50) : sous lohn:austritt_glocke_1130 (AUS), la Lohnbuchhaltung apprend l\'Austritt (jour, mois, alerte mois clos) — austrittLohnGlocke.js\n      if(m&&m.id)austrittLohnMelden({maId:m.id,name:m.name||null,datum:stichtag}).catch(e=>console.warn("[stamm] Austritt-Glocke Lohn",e));\n', alt: 'null:null}}).catch(()=>{});\n', anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la
