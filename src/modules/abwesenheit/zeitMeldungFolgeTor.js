@@ -7,13 +7,16 @@
 //  « genehmigt »), et laisse sa trace au Verlauf. Rien d'autre : ni heure, ni Ist, ni paie.
 //  Appelée par la sentinelle zeitMeldung/components/FolgeWaechter.jsx, sous zeit:meldung_folge_1130.
 // ============================================================
-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { ABWESENHEIT_KEY } from "./repository.js";
 import { folgeOffen } from "../zeitMeldung/folge.js";
 
-export function zeitMeldungFolgeErledigen({ id, was, akteur = null, jetzt = null } = {}) {
-  return sSeriell(ABWESENHEIT_KEY, async () => {
+//  train52 (M3) : même garde que ses portes sœurs (torWache("abwesenheit"), geste de fond `still` : sans le droit,
+//  sauté sans trace ni erreur) — l'inventaire des écritures (r31 ⑤) la voit jugée comme repository.js:484.
+const folgeKv = {
+  async erledigen({ id, was, akteur = null, jetzt = null } = {}) {
     const roh = await sGet(ABWESENHEIT_KEY, []);
     const frisch = Array.isArray(roh) ? roh : [];
     const a = frisch.find((x) => x && x.id === id) || null;
@@ -26,5 +29,11 @@ export function zeitMeldungFolgeErledigen({ id, was, akteur = null, jetzt = null
       ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von || null, bis: a.bis || null } })
       .catch((e) => console.warn("[abwesenheit] Verlauf", e));
     return { ok: true, antrag: neu };
-  });
+  },
+};
+const folgeTor = seriellesRepository(ABWESENHEIT_KEY, folgeKv, { wache: torWache("abwesenheit"), still: ["erledigen"],
+  verweigert: () => ({ ok: false, verweigert: true }) });
+
+export function zeitMeldungFolgeErledigen(arg = {}) {
+  return folgeTor.erledigen(arg);
 }
