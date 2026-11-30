@@ -73,7 +73,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const alle = migrationsListe();
-  for (const f of alle) if (f !== MIG) await spielen(db, f);
+  for (const f of alle) if (f !== MIG && f !== "20261130198600_g4fix_glocke_neues_senden.sql") await spielen(db, f);   // G4-fix : 198600 repart de ce corps (banc v4-g4-fix) — hors de ce monde
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await q("insert into auth.users (id, email) values ($1, 'g4@g4.test')", [P]);
