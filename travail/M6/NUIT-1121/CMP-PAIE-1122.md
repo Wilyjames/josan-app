@@ -674,3 +674,11 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
   staging 06:29:52Z (1252/2fbb47d301e3 → 1281/22826096324a), cmp 988ef557 IDENTIQUE avant/après.
   prod 06:33:09Z (1244/0fd347faab53 → 1273/900d690a3ea6 = cible), cmp dc4408c1 IDENTIQUE, +5 : 0 cloche, 0 erreur.
   Laissés AUS (décision M3 / propriétaire) : projektierung:vier_augen_server_1130, fuhrpark:fs_sperre_server_1130, rechnung:bezahlt_1130, lohn:pruef_vorschuss_faellig, antraege:gespraech_termin_1130, ma:nachreichen_unklar_1130, abwesenheit:au_fehlt_server_1130 (pas de cron), plan:krank_offen_hinweis_1130 (patch App.jsx non posé).
+
+## TRAIN53 — m3/train53 @264be35ca3 (base train52 d4ac205326) · M3 — B6bis complet
+- Contenu : m9/b6bis-l1-garde-mit-1 555c2e47d2 (B6bis ①②③④ + 180000 kv_tabellen_lesen fusionne les clés « # » + garde L1), couche App.jsx B6BIS (travail/M9.b6bis/app.patch md5 dafa9a1c ; App.jsx 22520 lignes md5 fcfde901), W4 NACH_32 + 180000. Relu GO (rl53, avec ordre de pose).
+- Contrôles avant (2 mondes) : md5 prosrc kv_tabellen_lesen 8bd866f1, kvs_wa 68d02ba9, kvs_wa_paritaet ce03d88d, b6_woche_sichtbar ec8f501c, ma_wkarte_sicht 4b0e29eb ; 0 clé « # » ; 0 kv_spiegel_fehler wa ; 0 version posée.
+- Pose dans l'ORDRE SÛR (180000 d'abord, puis 960200, 960300, 960000, 960100 ; md5 fichiers 60fe9bf1, ad494151, 8f4192e5, b29eb2f8, f3e3f700) :
+  staging 07:25:55Z→07:26:32Z ; prod 07:29:17Z→07:29:57Z. md5 après = attendus (1bc90691, a1d68ca4, 4b35a7de, ac9c4dab, fb91a551) sur les 2 mondes. kvs_wa_paritaet prod : kv 287 = tabelle 287, fehlt 0, fehler_24h 0.
+- Front : build 140. staging 07:27:35Z→07:28:13Z ; prod 07:32:15Z→07:32:55Z, bundle index-BinmZgzj.js. Carte 1273 / 900d690a3ea6 INCHANGÉE. cmp prod dc4408c1 IDENTIQUE, staging 988ef557 IDENTIQUE. +5 : 43 push_fehlt (job quotidien push-abo-erinnerung 07:37, id hebdo 2026-W49 : nouveau lundi, préexistant), 0 erreur.
+- À vérifier après le premier « Plan senden » : 0 kv_spiegel_fehler, alarme de la minute 17 « still », clés « # » dans state:wa, parité fehlt 0. Recommandation : recharger les onglets Dispo.
