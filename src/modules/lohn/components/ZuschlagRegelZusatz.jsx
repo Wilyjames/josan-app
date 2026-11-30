@@ -82,7 +82,7 @@ export function UezHinweis({ sd, regeln, i, drole, setStammdaten, journal = null
         <DatumFeld className="inp cell" value={ab || vorschlag} aria-label={tt("gültig ab")} onChange={(e) => setAb(clean(e.target.value))} />{" "}
         <button type="button" className="btn-ghost sm" data-testid="uez-umwandeln-ok" onClick={umwandeln} disabled={!!sperre} title={sperre ? tt(sperre) : ""}>{tt("Ab diesem Datum umwandeln")}</button>
       </span>}
-      {fehler && <div className="hint err" role="alert">{tt(fehler)}</div>}
+      {fehler && <div className="hint rot" role="alert">{tt(fehler)}</div>}{/* M9 (30.11) : hint rot, l'erreur de la maison (hier : hint err, sans règle) */}
     </div>
   );
 }
