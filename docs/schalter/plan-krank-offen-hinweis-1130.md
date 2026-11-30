@@ -14,7 +14,7 @@ Code : `src/modules/abwesenheit/krankOffenHinweis.js` (`KRANK_OFFEN_HINWEIS`, `k
 - Ist der Tag schon als genehmigte Abwesenheit markiert, keine zweite Marke.
 
 ## App.jsx — NICHT gesetzt, als Patch geliefert
-Die Zelle des Wochenplans lebt in `src/legacy/App.jsx` (PlanEdit, l.10845). Der Patch liegt im Scratchpad der Koordination : `KRANKOFFEN-App.jsx.patch` — eine Zeile in der Zelle (neben `{a&&<span className="wchip red">{a}!</span>}`) und ein Import am Dateiende (l.404 endet mit einem Kommentar). Er ändert die Zeilenzahl (22520 → 22521) : beim Setzen braucht er eine Schicht in `src/modules/tagesbericht/__tests__/_patchStand.js` (wie HINTORANGE) und ein `docs/tagesbericht/KRANKOFFEN-APP-PATCH.md`. Ohne den Patch ist der Schalter wirkungslos.
+Die Zelle des Wochenplans lebt in `src/legacy/App.jsx` (PlanEdit, l.10845). Schicht KRANKOFFEN (`docs/tagesbericht/KRANKOFFEN-APP-PATCH.md`, nach L1PLAN in `src/modules/tagesbericht/__tests__/_patchStand.js`) : je EINE Ersetzung in l.404 (der Import am Ende des bestehenden Imports von `luSchalter.js`, vor dessen Kommentar) und l.10845 (die Marke neben `{a&&<span className="wchip red">{a}!</span>}`), keine Einfügung : App.jsx behält 22520 Zeilen (M9, 30.11 ; gestern : ein Import am Dateiende, 22521 Zeilen). Patch gegen origin/m3/train53 : `krankoffen-train53.patch` (Scratchpad der Koordination). Zellen-Bank : `src/__tests__/l5/krank-offen-app-zelle.test.jsx`. Ohne den Patch ist der Schalter wirkungslos.
 
 ## Warum nicht in ETAT-CIBLE.json
 Nur im Client gelesen (t12 deckt genau die Wächter, die eine Migration liest).

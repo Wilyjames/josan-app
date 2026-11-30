@@ -116,12 +116,12 @@ describe("① le patch se pose", () => {
       expect(d.zustand, d.pfad).toBe(STAND.zustand);
       if (STAND.zustand === "offen") expect(d.live, `${d.pfad} : rien de posé, la base est le fichier vivant`).toBe(d.basis);
       else {
-        // le fichier vivant = base + A10 + A12 + AERSATZ + C (C-APP-PATCH, l.6127) + C2 (l.200, 4524, 4577) + SIGNALE (l.6127) + HERKUNFT (M9, l.6127) + HINTORANGE (M9, l.12201, 15039) + B6BIS (M9, l.74, 13024) + L1PLAN (L1 30.11, l.413, 8882, 8908, 21582),
+        // le fichier vivant = base + A10 + A12 + AERSATZ + C (C-APP-PATCH, l.6127) + C2 (l.200, 4524, 4577) + SIGNALE (l.6127) + HERKUNFT (M9, l.6127) + HINTORANGE (M9, l.12201, 15039) + B6BIS (M9, l.74, 13024) + L1PLAN (L1 30.11, l.413, 8882, 8908, 21582) + KRANKOFFEN (M9 30.11, l.404, 10845),
         // aux octets près, et seules les lignes nommées diffèrent
-        const hin = d.basisZeilen.map((z, i) => { for (const plan of [d.a10, d.a12, d.aersatz, d.c, d.c2, d.signale, d.herkunft, d.hintorange, d.b6bis, d.l1plan]) { const b = plan.find((x) => x.n === i + 1); if (b && z === b.vorher) z = b.nachher; } return z; }).join("\n");   // M9 B6bis-2 (30.11) : + B6BIS (docs/einsatzsteuerung/B6BIS-APP-PATCH.md, l.74 et l.13024) (hier : jusqu'à HINTORANGE) ; L1 (30.11) : + L1PLAN (L1PLAN-APP-PATCH.md, l.413, 8882, 8908, 21582), après B6BIS
-        expect(hin === d.live, `${d.pfad} : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + B6BIS + L1PLAN = fichier vivant`).toBe(true);
+        const hin = d.basisZeilen.map((z, i) => { for (const plan of [d.a10, d.a12, d.aersatz, d.c, d.c2, d.signale, d.herkunft, d.hintorange, d.b6bis, d.l1plan, d.krankoffen]) { const b = plan.find((x) => x.n === i + 1); if (b && z === b.vorher) z = b.nachher; } return z; }).join("\n");   // M9 B6bis-2 (30.11) : + B6BIS (docs/einsatzsteuerung/B6BIS-APP-PATCH.md, l.74 et l.13024) (hier : jusqu'à HINTORANGE) ; L1 (30.11) : + L1PLAN (L1PLAN-APP-PATCH.md, l.413, 8882, 8908, 21582), après B6BIS ; M9 (30.11) : + KRANKOFFEN (KRANKOFFEN-APP-PATCH.md, l.404 et l.10845), après L1PLAN
+        expect(hin === d.live, `${d.pfad} : base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + B6BIS + L1PLAN + KRANKOFFEN = fichier vivant`).toBe(true);
         const diff = d.basisZeilen.map((z, i) => (z === d.liveZeilen[i] ? null : i + 1)).filter(Boolean);
-        expect(diff, d.pfad).toEqual([...new Set([...d.a10, ...d.a12, ...d.aersatz, ...d.c, ...d.c2, ...d.signale, ...d.herkunft, ...d.hintorange, ...d.b6bis, ...d.l1plan].map((b) => b.n))].sort((x, y) => x - y));   // M9 B6bis-2 (30.11) : + B6BIS (docs/einsatzsteuerung/B6BIS-APP-PATCH.md, l.74 et l.13024) (hier : jusqu'à HINTORANGE) ; L1 (30.11) : + L1PLAN (L1PLAN-APP-PATCH.md, l.413, 8882, 8908, 21582), après B6BIS
+        expect(diff, d.pfad).toEqual([...new Set([...d.a10, ...d.a12, ...d.aersatz, ...d.c, ...d.c2, ...d.signale, ...d.herkunft, ...d.hintorange, ...d.b6bis, ...d.l1plan, ...d.krankoffen].map((b) => b.n))].sort((x, y) => x - y));   // M9 B6bis-2 (30.11) : + B6BIS (docs/einsatzsteuerung/B6BIS-APP-PATCH.md, l.74 et l.13024) (hier : jusqu'à HINTORANGE) ; L1 (30.11) : + L1PLAN (L1PLAN-APP-PATCH.md, l.413, 8882, 8908, 21582), après B6BIS ; M9 (30.11) : + KRANKOFFEN (l.404, 10845), après L1PLAN
       }
     }
   });
