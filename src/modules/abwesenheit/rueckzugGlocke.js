@@ -56,3 +56,53 @@ export async function rueckzugMelden(antrag, { repo, an = rueckzugGlockeAn() } =
   catch (e) { console.warn("[abwesenheit] Rückzug: Glocke", e); }
   return g;
 }
+
+// ============================================================
+//  M9 L5-v2 (30.11.2026) · C20 — LA DÉCISION SUR UNE ABSENCE LAISSAIT LES CLOCHES « Neu: … » CHEZ LES BUREAUX.
+//
+//  `abwesenheitTor.entscheiden` (repository.js, l.187) écrit `genehmigt` / `abgelehnt` ; les cloches `antrag:<id>…`
+//  (« Neu: Urlaubsantrag », « Neu: Krankmeldung »…) restaient chez chaque bureau jusqu'au balai MANUEL
+//  (notifications/aufraeumen.js:284, `abwesenheitFakten`). Sous l'interrupteur, la décision réussie les retire
+//  elle-même, par le même chemin que le retrait du MA (`antragGlockenIds`, `zurueckziehenAlle`, ci-dessus).
+//  LA MÊME RÈGLE QUE LE BALAI : une Krankmeldung ACCORDÉE dont la période court encore (bis ≥ aujourd'hui, jour de
+//  Berlin) garde sa cloche — « il faut encore le remplacer » (aufraeumen.js:282). Tout autre `genehmigt`, et tout
+//  `abgelehnt`, la retire. Aucune cloche nouvelle : la décision a déjà sa propre suite.
+//
+//  INTERRUPTEUR `abwesenheit:entscheid_glocke_weg_1130`, AUS (une cloche qui disparaît est visible).
+//   · AUS (défaut, clé absente, autre valeur, erreur de lecture) : rien, octet pour octet ;
+//   · "an" : après une décision RÉUSSIE (pas un second clic sans effet), en tâche de fond, sans jamais lever.
+//  Interrupteur CLIENT : fiche docs/schalter/abwesenheit-entscheid-glocke-weg-1130.md.
+//  Banc src/__tests__/l5/entscheid-glocke-weg.test.js
+// ============================================================
+import { berlinTag } from "../../lib/dates.js";
+
+export const ENTSCHEID_GLOCKE_WEG = "abwesenheit:entscheid_glocke_weg_1130";
+const ENTSCHEID_STATUS = ["genehmigt", "abgelehnt"];
+
+/** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
+export function entscheidGlockeWegAn() {
+  try { return schalterAn(ENTSCHEID_GLOCKE_WEG) === true; } catch { return false; }
+}
+
+/** Les clés des cloches « Neu: … » qu'une décision `status` sur `antrag` retire ([] : aucune). Pure. */
+export function entscheidGlockenWeg(antrag, status, heute = berlinTag(new Date())) {
+  const id = clean(antrag && antrag.id);
+  if (!id || !ENTSCHEID_STATUS.includes(status)) return [];
+  if (antrag.typ === "krank" && status === "genehmigt"
+    && String(antrag.bis || antrag.von || "").slice(0, 10) >= String(heute || "")) return [];   // la règle du balai (aufraeumen.js:282)
+  return antragGlockenIds(id.split(":")[0]);   // la clé du balai : le premier segment de l'id
+}
+
+/** Pour la porte : rend `ok` tel quel ; s'il est vrai et la clé allumée, retire les cloches en tâche de fond. */
+export function entscheidGlockenWegNach(ok, antrag, status, { an = entscheidGlockeWegAn(), heute, laden } = {}) {
+  if (!ok || !an) return ok;
+  try {
+    const ids = entscheidGlockenWeg(antrag, status, heute);
+    if (!ids.length) return ok;
+    const repo = laden ? Promise.resolve(laden())
+      : import("../notifications/repository.js").then((m) => m.notificationsRepository);   // import dynamique : aucune dépendance statique neuve, rien n'est chargé sous AUS
+    repo.then((r) => (r && typeof r.zurueckziehenAlle === "function" ? r.zurueckziehenAlle(ids) : null))
+      .catch((e) => console.warn("[abwesenheit] Entscheid: Glocken zurückziehen", e));
+  } catch (e) { console.warn("[abwesenheit] Entscheid: Glocken zurückziehen", e); }
+  return ok;
+}
