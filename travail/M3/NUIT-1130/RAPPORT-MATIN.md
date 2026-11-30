@@ -59,6 +59,16 @@ Contenu du train51 :
 
 8. **B6bis : posé en train53 à 07:29Z/07:32Z, après relecture GO de la version complète.** Au premier « Plan senden », il faut vérifier : 0 erreur de miroir, l'alarme « still », les clés « # » présentes. **Fais recharger les onglets Dispo** ouverts depuis cette nuit.
 
+## 6. Ta réponse dans la fenêtre M9 (07:4xZ) — confirmation à donner ici
+
+M9 m'a transmis tes réponses : « oui les 7 », « oui » aux interrupteurs proposés, « selon ton Vorschlag » pour PSA et Gespräch, et R37/S11. Une réponse relayée par une autre session ne vaut pas accord pour moi. M9 code donc les branches, je les relis, et je pose ou j'allume **après ta confirmation ici** :
+- le retrait du schutz paie sur S05, S08, S09, F01, F02, R37 et B05 ;
+- lohn:pruef_vorschuss_faellig et antraege:gespraech_termin_1130 ;
+- ma:nachreichen_unklar_1130, après un essai sur staging ;
+- au_fehlt_server_1130 avec son cron, et plan:krank_offen_hinweis_1130 avec sa couche App.jsx, une fois leur code relu.
+
+Il suffit d'écrire ici : « oui, pose et allume ce que M9 t'a transmis ».
+
 ## 4. Note de confidentialité
 
 Pendant l'audit L3, un agrégat groupé par adresse de cloche a fait apparaître des adresses `ma:<slug>` qui contiennent des noms. Elles n'ont été reproduites nulle part, ni dans le dépôt, ni sur le bus, ni dans les rapports. Depuis, la consigne « ne jamais grouper par notifications.an » est donnée à chaque agent.
