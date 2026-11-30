@@ -8,13 +8,13 @@
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
-import { VERBANDBUCH_KOPF, verbandbuchZeilen } from "../logic.js";
+import { VERBANDBUCH_KOPF, verbandbuchZeilen, BEARBEITUNG_SCHALTER, unfallStand } from "../logic.js"; import { schalterAn } from "../../../data/backendFlag.js";   // audit L6 (30.11) · C26 : la suite du registre, AUS = l'écran d'aujourd'hui
 import { verbandbuchPdf } from "../verbandbuchPdf.js";
 
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
   const [fehler, setFehler] = useState(null);
-  const [verboten, setVerboten] = useState(false);
+  const [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const geste = async (r, bg) => { if (busy || !r || !r.id) return; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
   useEffect(() => {
     let lebt = true;
     arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) setListe(l); },
@@ -39,10 +39,30 @@ export default function Verbandbuch({ toast = null }) {
           : liste === null ? <div className="hint">{tt("Wird geladen …")}</div>
             : !zeilen.length ? <div className="hint">{tt("Noch keine Arbeitsunfälle gemeldet.")}</div>
               : <div className="tbl-wrap"><table className="tbl">
-                  <thead><tr>{VERBANDBUCH_KOPF.map((k) => <th key={k}>{tt(k)}</th>)}</tr></thead>
-                  <tbody>{zeilen.map((z, i) => <tr key={(liste[i] && liste[i].id) || i} data-anker="verbandbuch.zeile">{z.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+                  <thead><tr>{VERBANDBUCH_KOPF.map((k) => <th key={k}>{tt(k)}</th>)}{bearbeitungAn && <th>{tt("Stand")}</th>}</tr></thead>
+                  <tbody>{zeilen.map((z, i) => <tr key={(liste[i] && liste[i].id) || i} data-anker="verbandbuch.zeile">{z.map((c, j) => <td key={j}>{c}</td>)}{bearbeitungAn && <StandZelle r={liste[i]} busy={busy} bgAm={bgAm} setBgAm={setBgAm} geste={geste} />}</tr>)}</tbody>
                 </table></div>}
       </div>
     </section>
+  );
+}
+
+/** C26 (audit L6, 30.11.2026) : l'état d'une déclaration et ses gestes — seulement sous arbeitsunfall:bearbeitung_1130. */
+function StandZelle({ r, busy, bgAm, setBgAm, geste }) {
+  const st = unfallStand(r);
+  const id = r && r.id;
+  const zu = !!busy;
+  return (
+    <td data-anker="verbandbuch.stand" data-stand={st.key}>
+      <div className="hint">{st.key === "erledigt" ? tt(st.text) : <b>{tt(st.text)}</b>}</div>
+      <div className="no-print">
+        {!(r && r.bearbeitet_am) && <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bearbeitet" onClick={() => geste(r, null)}>{tt("Als bearbeitet markieren")}</button>}
+        {r && r.arbeitsunfaehig === true && !r.bg_anzeige && <>
+          <label className="hint">{tt("Unfallanzeige am")} <input type="date" value={(bgAm && bgAm[id]) || ""} onChange={(e) => setBgAm((m) => ({ ...m, [id]: e.target.value }))} /></label>
+          <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bg-erstattet" onClick={() => geste(r, "erstattet")}>{tt("BG-Unfallanzeige erstattet")}</button>
+          <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bg-nicht-noetig" onClick={() => geste(r, "nicht_noetig")}>{tt("Keine BG-Anzeige nötig (AU ≤ 3 Tage)")}</button>
+        </>}
+      </div>
+    </td>
   );
 }
