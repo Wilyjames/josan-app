@@ -2072,6 +2072,16 @@
    "fiche": "docs/schalter/lohn-urlaub-feiertage-einstellungen-1128.md",
    "migration": "20261128420000_urlaub_hausfeiertage_lesen.sql",
    "bemerkung": "30.11 (triage des bancs rouges) : couverture seule — fichier NON TENU pour prod/staging (null = AUS, la fiche : « Seule la valeur an allume »). Valeur voulue à confirmer par la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "abwesenheit:au_fehlt_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/abwesenheit-au-fehlt-server-1130.md",
+   "migration": "20261130170000_abwesenheit_au_fehlt_server.sql",
+   "bemerkung": "30.11 (M9 L5-v2, H1) : garde neuve, AUS (null = clé absente) ; seule la valeur an allume le tick serveur des relances AU fehlt. Le cron est à poser par la coordination (fiche)."
   }
 ]
 }
