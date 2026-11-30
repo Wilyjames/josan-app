@@ -48,7 +48,7 @@ async function kvRoh(key, wert) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [DATEI] });
+  db = await weltAufbauen({ ohne: [DATEI], bis: DATEI.split("_")[0] });   // 30.11 (triage) : 20261128230000 appelle a22_wochen_eintrag_fusion — le monde s'arrête AVANT le fichier
   await kvRoh("app:stammdaten", { mitarbeiter: [{ id: "solo-1", name: "Erfunden Solo" }, { id: "gl-a", name: "Erfunden Gleich" }, { id: "gl-b", name: "Erfunden Gleich" }] });
   for (const [name, sk] of [["Erfunden Solo", "solo-1"], ["Erfunden Gleich", "gl-a"], ["Erfunden Gleich", "gl-b"]]) await q("insert into public.mitarbeiter (name, source_key) values ($1, $2)", [name, sk]);
   const bs = (await q("insert into public.baustellen (name) values ('Erfunden Baustelle') returning id"))[0].id;

@@ -26,6 +26,10 @@ const belegDeckung = (beleg) => {
   return s === "geprueft" ? "vorhanden" : "teilweise";
 };
 
+/** Les statuts où l'argent est accordé et où le Tankbeleg décide de la suite (kraftstoff/logic.js#transaktionsPhase :
+ *  freigegeben et beleg_erhalten). `abgeschlossen` et `abgelehnt` restent réglés. */
+const BELEG_PHASE = Object.freeze(["angenommen", "ausgezahlt", "beleg_erhalten"]);
+
 export function kraftstoffEintraege(leitstand) {
   const anfragen = Array.isArray(leitstand && leitstand.anfragen) ? leitstand.anfragen : [];
   const aus = [];
@@ -41,7 +45,7 @@ export function kraftstoffEintraege(leitstand) {
         herkunft: "kraftstoffRepository.leitstand", geste });
       continue;
     }
-    if (status !== "angenommen") {
+    if (!BELEG_PHASE.includes(status)) {   // audit C2 (30.11) : « beleg_erhalten » (Beleg déposé, Prüfung en attente) n'est pas réglé
       aus.push({ id: "ks-anfrage:" + a.id, art: "tankgeld", stand: "erledigt", objekt: wer, datum,
         titel: "Tankgeld-Anfrage " + (status || "abgeschlossen"), herkunft: "kraftstoffRepository.leitstand", geste });
       continue;

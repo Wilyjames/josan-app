@@ -238,7 +238,7 @@ export function ohneUebergabeGlocken({ fahrzeuge = [], protokolle = [], zuordnun
  *  cloches qui, réémises à l'identique, ne reviendraient plus). */
 export function ohneUebergabePlan({ fp, data, tag, darf, jetzt = Date.now() } = {}) {
   if (!ohneUebergabeAn() || !ohneUebergabeSender(darf)) return null;
-  if (!fp || !fp.geladen || !Array.isArray(fp.fahrzeuge) || !Array.isArray(fp.protokolle)) return null;
+  if (!fp || !fp.geladen || fp.lesefehler || !Array.isArray(fp.fahrzeuge) || !Array.isArray(fp.protokolle)) return null;   // audit C2 (30.11) : lecture tombée (`sGet` sert le repli comme un succès) → rien, ni envoi ni retrait
   if (!data || !Array.isArray(data.weeks) || !data.weeks.length) return null;
   const mitarbeiter = (data.stammdaten && data.stammdaten.mitarbeiter) || [];
   return ohneUebergabeGlocken({ fahrzeuge: fp.fahrzeuge, protokolle: fp.protokolle, zuordnungen: fp.zuordnungen || [],

@@ -16,7 +16,7 @@ import { useBerlinTag } from "./tagesTakt.js";   // BA-05 F-03
 export function useFahrzeugBedarfGlocke({ fp, data = null, mitarbeiter = [] } = {}) {
   const [tor] = useState(() => waechterTor());
   const an = bedarfGlockeAn() && bedarfGlockeSender((r) => hatRecht(r));   // 17.11 : sous fuhrpark:bedarf_glocke_nur_voll, seul qui voit tout sonne
-  const geladen = !!(fp && fp.geladen);
+  const geladen = !!(fp && fp.geladen) && !(fp && fp.lesefehler);   // audit C2 (30.11) : une lecture TOMBÉE (repli servi comme succès) ne calcule aucun soll — rien n'est retiré
   const fahrzeuge = fp && fp.fahrzeuge, zuordnungen = fp && fp.zuordnungen, fuehrerscheine = fp && fp.fuehrerscheine;
   // BA-05 F-03 : les semaines du besoin suivent le JOUR (minuit de Berlin), pas seulement les données.
   const tag = useBerlinTag();
