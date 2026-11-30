@@ -699,3 +699,42 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - prod 08:44:55Z : carte 1278/51d51d58976c → 1279/f4c44bbf89b1, EGAL avant+clé et EGAL cible.
 - cmp prod avant (--apres-an) IDENTIQUE ; après IDENTIQUE (md5 de la journée bougent avec les saisies Baustelle du jour, verdict = mêmes lignes aux deux commits).
 - +5 min : 1 cloche, 0 ligne d'erreur. FIN 08:50:21Z.
+
+## train54 — m3/train54 @c0b1b1377d (M3, 30.11)
+- **Contenu** :
+  - A1 (cc7c9859f3) ;
+  - v3-F1 (bcf07c0c5c) ;
+  - PSA (9a96b08124, puis réserve c33429588c) ;
+  - v3-F2 (29398fcef9) ;
+  - v3-F4 (cfd6f2452e).
+  
+  Tous relus GO indépendamment.
+- **Migrations** (pose-sure, fichier par fichier) : 170200 et 170210 (PSA), 191000, 192000 et 193000 (F1), 194000 et 194100 (F2).
+  - staging : 10:41Z–10:42Z ;
+  - prod : 10:48:26Z–10:49:12Z.
+- **md5 prosrc**
+
+  | Fonction | Avant (= relu) | Après (identique staging et prod) |
+  |---|---|---|
+  | au_fehlt_server_ticken | 0b1feae9 | 6ea7f641 |
+  | ks_beleg_mahnungen_fuehren | 0a671ee2 | 81a4659e |
+  | uk_bedarf_fuehren | f3b00f0e | 5168acf2 |
+  | aufgabe_eskalation_soll | 2ba0cb2b | b36b0a3c |
+  | fuhrpark_protokoll_pflicht | 12f47bd3 | 0068dd78 |
+  | waechter_uhr_ticken | bf334636 | 3de264a7 |
+  | material_rueckgabe_fuehren | — | 1ab8a4bc |
+  | psa_ausgabe_anlegen | — | 50897e03 |
+  | psa_ausgabe_unterschreiben | — | 751c0e5c |
+  | notification_upsert | a324b8ab | a324b8ab (inchangé) |
+
+  L'écart sur `fuhrpark_protokoll_pflicht` par rapport au rapport de l'agent F2 vient seulement d'un commentaire dans le corps, modifié par la renumérotation 192000 → 194000.
+- **Front** :
+  - staging : 10:45:38Z ;
+  - prod : 10:51:48Z → 10:52:30Z ;
+  - bundle index-CW0QLuvk.js, 140 assets ;
+  - carte INCHANGÉE.
+- **cmp** :
+  - staging : 988ef557, IDENTIQUE avant et après ;
+  - prod : 264be35ca3 → c0b1b1377d, puis 9686091ea6 → c0b1b1377d, IDENTIQUE avant et après (md5 du jour : 4b191f4a).
+- **+5 min** : 12 cloches kraftstoff (le flux habituel) ; 2 lignes de log, d'information seulement.
+- **C02** : `bestaetigung:erinnerung_ep_server` est absente, ce qui équivaut à AN (coalesce 'an'). Le job `bestaetigung-ep-erinnern` (41 6 * * *) a tourné à 06:41Z, statut succeeded ; 18 cloches ouvertes. Ce n'est pas un trou.
