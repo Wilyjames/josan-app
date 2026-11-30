@@ -149,3 +149,9 @@ Refs Supabase : staging `sbiwnyrmfroabvnbjslj`, prod `uvtruhrykxkvjutbzkup`.
 
   Pour reprendre un agent, relance un agent avec le brief du §6, en lui donnant en plus le fichier d'état : « reprends à partir de cet état, ne refais pas ce qui est prouvé ».
 - **Prompt de reprise de M3** : `travail/M3/NUIT-1130/PROMPT-UEBERGABE-M3.md`.
+
+## 10. Mise à jour 19:38Z (fin de la passation côté ancien compte)
+- **hf-unten EN PROD** : déployé de 19:31:49Z à 19:32:46Z, bundle index-CCyehr4l.js, carte INCHANGÉE (1299 / 7c66d5b7b879), cmp 9686091ea6→e1c14f407c IDENTIQUE (4b191f4a). Le contrôle +5 tournait encore à 19:38Z : à confirmer en lisant `travail/M4/controle/carte-prod-unten-*` et le journal. **Le front de prod est donc hf-unten @e1c14f407c** (train58 + hotfix) ; c'est la base de tout train suivant.
+- **États des relecteurs**, copiés dans `travail/M3/NUIT-1130/uebergabe/` : `relecture-g4-fix.md` et `relecture-mobil-b.md`. `origin/m3/train59-pre` existe (@260153974e) ; voir `relecture-mobil-b.md` pour savoir ce qu'il contient et ce qui reste.
+- **M9** : passation poussée dans `travail/M9/UEBERGABE-M9-1130.md`. Rien n'est en cours chez M9.
+- **Demande en suspens** : la propriétaire a demandé (via M9, puis M3 lui a répondu) que son propre Tagesbericht du 27 au 30.11 soit saisi en prod. M3 a refusé l'écriture directe en base en son nom : l'app n'offre aucun chemin pour cela, et ce serait contourner les gardes, comme pour la règle draht_entscheiden. M3 lui a proposé de coller elle-même les textes dans Mein Tagesbericht et lui a demandé le statut de Sa 28 et So 29. Le contenu (noms, montants) n'est JAMAIS allé sur le bus : ne l'y mets pas.
