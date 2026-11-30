@@ -2272,6 +2272,16 @@
    "fiche": "docs/schalter/psa-ausgabe-signatur-1130.md",
    "migration": "20261130170200_psa_ausgabe_signatur.sql",
    "bemerkung": "30.11 (M9, C41) : garde neuve, AUS (null = clé absente) ; seule la valeur an ouvre les portes psa_ausgabe_anlegen / psa_ausgabe_unterschreiben et le tick J+7 (job psa-ausgabe-erinnern, 20261130170210 : inerte sous AUS). Lue aussi par l'écran (Verwaltung PSA, Meine Unterschriften)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung:planungsfall_erinnerung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/bestaetigung-planungsfall-erinnerung-1130.md",
+   "migration": "20261130197000_planungsfall_offen_erinnerung.sql",
+   "bemerkung": "30.11 (vague 4 G3) : garde neuve, AUS (clé absente) ; seule la valeur an fait sonner planungsfall_offen_erinnern (job planungsfall-offen-erinnern, horaire, inerte sous AUS) : une cloche par jour de Berlin et par Planungsfall offen vers dispo:einsatzleiter, retirée quand le Fall est clos."
   }
  ]
 }
