@@ -3,9 +3,9 @@ import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js
 import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
-import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
+import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js"; import { dateiAusgeben, ausgabeBlob as dateiAusgabeBlob } from "./dateiAusgabe.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
 
-export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});dateiAusgeben({blob:b,name:fn}).catch(()=>{});}   // MOBIL-B (30.11.2026) : la porte de sortie commune (lib/dateiAusgabe.js) — même Blob, même nom ; au bureau le lien `download` d'hier, synchrone ; au téléphone le partage
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
 export function readDataUrl(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});}
 // HF-IOS 30.11.2026 (iPhone, Tank- und Material-Fotos) : ① un format que Safari ne décode pas (HEIC sur un iOS ancien) rejetait
@@ -252,7 +252,7 @@ export async function dateiEmpreinte(id){
   if(stand==="nicht_lesbar")return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};
   return{dateiId,...(await empreinteBeurteilen(datei))};
 }
-export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}
+export function downloadDataUrl(name,dataUrl){if(dateiAusgabeBlob({dataUrl})){dateiAusgeben({dataUrl,name:name||"datei"}).catch(()=>{});return;}const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}   // MOBIL-B : la pièce décodée part par la porte commune ; une data-URL illisible garde le lien d'hier
 
 /** Visuel lisible pour les documents de démonstration (remplace les anciens PNG 1×1). */
 export function demoPreviewDataUrl(titel="Dokument",untertitel="Vorschau",art="dokument"){
