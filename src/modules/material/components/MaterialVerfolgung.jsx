@@ -11,7 +11,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js"; import { uebergabeWort } from "../ausgabeArtWort.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
 // UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
 // Rückgabe appartient au domaine `material`, pas à qui a le menu.
@@ -1036,7 +1036,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           <b className="kf-item-t">📦 {o.name}</b>
                           <span className="grow" />
                           <span className="kf-chip blau">🚧 {o.baustelle}</span>
-                          {o.ueberfaellig && <span className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>⏰ {tt("überfällig")}</span>}
+                          {o.ueberfaellig && <Hinweis className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>⏰ {tt("überfällig")}</Hinweis>}
                           {(o.inPruefung || 0) > 0 && <span className="kf-chip orange">⏳ {o.inPruefung} {tt("in Prüfung")}</span>}
                           {/* 05.09.2026, S33 — « rien ne se rend tout seul ». Le
                               porteur a quitté la maison ; le matériel, lui, est
@@ -1051,8 +1051,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               qui nettoie les deux côtés et refuse de lire une
                               marque annulée depuis (storniert / fehlgeschlagen). */}
                           {empfaengerEntferntAuf(bewegungen, { artikelId: o.artikelId, baustelle: o.baustelle })
-                            && <span className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
-                              🚪 {tt("Empfänger entfernt")}</span>}
+                            && <Hinweis className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
+                              🚪 {tt("Empfänger entfernt")}</Hinweis>}
                           {/* 05.09.2026, S77 — LE CHANTIER A DISPARU, LE MATÉRIEL
                               EST RESTÉ. Même famille que la marque du S33 juste
                               au-dessus : rien n'a été rebooké, la position attend
@@ -1111,8 +1111,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           {traegerMitMa.map((t) => (t.ma && (t.ma.tel || t.ma.email)
                             ? <ContactActions key={t.name} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
                               waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring „" + o.name + "“ von der Baustelle „" + o.baustelle + "“ zurück ins Lager. Danke!"} />
-                            : <span key={t.name} className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
-                                📵 {t.name} — {tt("Keine Kontaktdaten hinterlegt")}</span>))}
+                            : <Hinweis key={t.name} className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
+                                📵 {t.name} — {tt("Keine Kontaktdaten hinterlegt")}</Hinweis>))}
                           {ohneTraeger > 0 && (
                             <span className="kf-chip grau">{ohneTraeger} · {tt("Kein Träger erfasst — Ausgabe ohne Empfänger gebucht")}</span>
                           )}
