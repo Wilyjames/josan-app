@@ -32,6 +32,16 @@ import { glockeOffen } from "../rueckgaengig/wiederMelden.js";
 
 const offenOderLeer = (e) => !e || !e.st || e.st === "offen";
 
+/** L1 · 30.11 (constat M9 B6bis b) — la semaine envoyée à CETTE maId : la clé « <tag>#<maId> » de
+ *  state:wa, de la forme { am, s: [sid…] } que la HF B6bis écrit (m9/hf-b6bis-maid-2, planSenden.js
+ *  `waMaIdWoche`, même lecture). Sans clé, ou d'une autre forme : faux (rien n'est inventé). */
+export function wocheAnMaIdGesendet(waState, tag, maId) {
+  const id = clean(maId);
+  if (!tag || !id) return false;
+  const v = (waState || {})[`${tag}#${id}`];
+  return !!(v && typeof v === "object" && Array.isArray(v.s) && v.s.length && typeof v.am === "string" && v.am);
+}
+
 /** Les Schichten qu'une reprise de retour transcrit a rendues « offen » (pas celles qui
  *  retrouvent une réponse d'avant : un refus rendu reste un refus). */
 export function wiederOffenNachRueck(schichten, wiederhergestellt) {
@@ -65,13 +75,18 @@ export async function bitteBestaetigenWiederSetzen({ tag, name, schichtKeys = []
   try {
     const keys = new Set((schichtKeys || []).filter(Boolean));
     if (!tag || !clean(name) || !keys.size) return 0;
-    if (!schichtFreigegeben({ tag, name, waState: await sGet("state:wa", {}) })) return 0;
     let w = week;
     if (!w) { const { planungRepository } = await import("../../data/repositories/planung.js"); w = await planungRepository.readWeek(tag); }
     const eins = weekEinsaetze(w).filter((e) => gleicherName(e.name, name) && keys.has(sKey(e)));
     if (!eins.length) return 0;
     const maId = clean((eins.find((e) => clean(e.maId)) || {}).maId) || await einzigeFiche(name);
     if (!maId) return 0;
+    //  L1 · 30.11 (constat M9 B6bis b) : l'envoi se juge AUSSI à la maId de la case — « <tag>#<maId> »
+    //  (HF B6bis) — et plus au seul nom : une case réécrite sous une autre graphie après l'envoi gardait
+    //  sa semaine envoyée, et la cloche ne revenait pas. `maId` est passé au juge de la maison (qui le lit
+    //  sous la HF B6bis) ET relu ici, pour que la règle tienne avant comme après la pose de la HF.
+    const waState = await sGet("state:wa", {});
+    if (!schichtFreigegeben({ tag, name, maId, waState }) && !wocheAnMaIdGesendet(waState, tag, maId)) return 0;
     const posee = await repo.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
     if (!Array.isArray(posee)) return 0;   // illisible : on ne repose rien plutôt que doubler une cloche
     const fehlt = eins.filter((e) => !glockeOffen(posee, { maId, weekTag: tag, block: e.block, tag: e.tag, pi: e.pi }));
