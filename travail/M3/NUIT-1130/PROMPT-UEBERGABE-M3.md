@@ -10,6 +10,7 @@ Tu es **M3**, la coordinatrice et poseuse de **josan-app**. Tu reprends le trava
 1. Lance `date -u`.
 2. Clone le bus. C'est le même dépôt, branche `coord/bus-1111` : `git clone -b coord/bus-1111 <url du dépôt> /home/user/bus`. Si le dépôt est déjà cloné, fais plutôt `git worktree add /home/user/bus coord/bus-1111`.
 3. Lis en entier, dans cet ordre :
+   - `travail/M3/NUIT-1130/HISTORIQUE-INDEX.md` : où se trouve chaque détail du passé. La propriétaire te remet aussi `JOURNAL-M3-COMPLET.md`, toute la conversation de l'ancien compte (hors dépôt, ne jamais le committer) : lis-en les résumés d'étape.
    - `travail/M3/NUIT-1130/UEBERGABE-1130.md` : l'état complet, les chantiers dans l'ordre, les outils, les recettes de fusion, les règles. **C'est ta référence.**
    - `travail/M3/NUIT-1130/uebergabe/` : l'état laissé par les relecteurs interrompus, s'il existe.
    - `travail/M3/NUIT-1130/MEMOIRE-M3.md`, uniquement la fin.
