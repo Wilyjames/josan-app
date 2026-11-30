@@ -75,7 +75,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAusWert } from "../../../lib/zahlEingabe.js"; import Hinweis from "../../../components/Hinweis.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
@@ -211,13 +211,13 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-item-h">
         <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
-        {f.adac && <span className={"kf-chip " + (f.adacBis && String(f.adacBis).slice(0, 10) < heuteIso() ? "rot" : "gruen")} title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : "")}>{tt("🛟 ADAC")}</span>}
+        {f.adac && <Hinweis className={"kf-chip " + (f.adacBis && String(f.adacBis).slice(0, 10) < heuteIso() ? "rot" : "gruen")} title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : "")}>{tt("🛟 ADAC")}</Hinweis>}
         {tuev && (
-          <span className={"kf-chip " + tuev.farbe} title={tt(fz02An() ? "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Im Radar „TÜV & Wartung“ gilt das Erinnerungsfenster: orange ≤ 60 · rot ≤ 30." : "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
+          <Hinweis className={"kf-chip " + tuev.farbe} title={tt(fz02An() ? "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Im Radar „TÜV & Wartung“ gilt das Erinnerungsfenster: orange ≤ 60 · rot ≤ 30." : "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
             TÜV {tagLbl(f.tuevBis)}
             {tuev.stufe === "abgelaufen" ? " · " + tt("abgelaufen")
               : tuev.tage <= FUHRPARK_WARN_STUFEN[1] ? ` · ${tt(tageZahl(tuev.tage))}` : ""}   {/* REP.5 : 30 */}
-          </span>
+          </Hinweis>
         )}
       </div>
       <div className="kf-item-z">
@@ -650,13 +650,13 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
       <div className="sec-b"><div className="hint">{tt("Welches Fahrzeug für welchen Einsatz?")}</div></div>
     </section>
   );
-  const liste = (+personen > 0 || +km > 0)
+  const liste = (+personen > 0 || (zahlAusWert(km) || 0) > 0)
     /* Le panneau PROMET, deux lignes plus bas, que les voitures qui n'ont pas
        le droit de rouler ne sont « pas mal classées, absentes ». Sans
        `sperreFn`, aucun TÜV n'était regardé : l'outil pouvait recommander une
        plaque que la Zuordnung refuse ensuite. La serrure n'est pas recopiée
        ici — on lui passe celle de la maison. */
-    ? fahrzeugEmpfehlung(fahrzeuge, { personen: +personen || 0, distanzKm: +km || 0 },
+    ? fahrzeugEmpfehlung(fahrzeuge, { personen: +personen || 0, distanzKm: zahlAusWert(km) || 0 },
       { sperreFn: fahrzeugNutzungssperre, sitzeFn: sitzplaetze })
     : [];
   const best = liste[0] || null;
@@ -676,12 +676,12 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
             <LeseFeld className="inp sm w-menge" type="number" min="1" inputMode="numeric"
               value={personen} onChange={(e) => setPersonen(e.target.value)} /></label>
           <label className="lbl">{tt("Strecke (km)")}
-            <LeseFeld className="inp sm w-menge" type="number" min="0" inputMode="numeric"
+            <LeseFeld className="inp sm w-menge" type="text" inputMode="decimal" autoComplete="off"
               value={km} onChange={(e) => setKm(e.target.value)} /></label>
         </div>
         {!liste.length
           ? <div className="hint">
-            {(+personen > 0 || +km > 0)
+            {(+personen > 0 || (zahlAusWert(km) || 0) > 0)
               ? tt("Kein Fahrzeug passt zu diesem Bedarf.")
               : tt("Personen und/oder Strecke eintragen.")}</div>
           /* `.ganz` : six propositions au plus, chacune décidée en la lisant —
@@ -1334,7 +1334,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
             return (
               <div key={f.id} className={"kf-item" + (sperre ? " rot" : "")}>
                 <div className="kf-item-h"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
-                  {sperre && <span className="kf-chip rot" title={tt(sperre)}>⛔ {tt("TÜV abgelaufen")}</span>}
+                  {sperre && <Hinweis className="kf-chip rot" title={tt(sperre)}>⛔ {tt("TÜV abgelaufen")}</Hinweis>}
                   <span className="grow" />
                   {fahrer ? <span className="kf-chip blau"><LinienIcon name="person" size={16} className="zeile-ic" /> {fahrer.name}</span> : <span className="kf-chip grau">{tt("frei")}</span>}</div>
                 {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
@@ -2182,7 +2182,7 @@ function KfzKostenTab({ fp, toast }) {
                   <td data-l={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   <td data-l={tt("Datum")}>{tagLbl(p.datum)}</td>
                   <td className="r b" data-l={tt("Betrag")}>{euro(p.betrag)}</td>
-                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen" data-testid="fuhrpark-kfzkosten-loeschen" data-id={p.id} onClick={() => loeschen(p)}>🗑</button></td>
+                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" aria-label={tt("Bearbeiten")} title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" aria-label={tt("Löschen")} title={tt("Löschen")} data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen" data-testid="fuhrpark-kfzkosten-loeschen" data-id={p.id} onClick={() => loeschen(p)}>🗑</button></td>
                 </tr>
               ))}
             </tbody>
