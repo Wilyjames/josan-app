@@ -24,7 +24,7 @@ import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
 import { spaeteLesungVerworfenAn } from "../spaeteLesung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
-import { sidVon } from "../../../lib/ketten/planErsatz.js";
+import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
 import { sGet } from "../../../lib/storage.js";
 import { gleicherName } from "../../../lib/format.js";
 import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
@@ -239,7 +239,7 @@ export default function ErsatzKetteHost({
           kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }))) : null} />
       {!ende && zwilling && kette && !beendet && kette.kontext && kette.kontext.ersatz
         && (((kette.schritte || []).find((s) => s && s.code === "plan_ersetzen") || {}).stand !== "erledigt")
-        && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}
+        && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}{!ende && id ? <ErsatzAbgelehnt kette={kette} dossier={dossier} kandidaten={kandidaten} laeuft={laeuft} onWeiter={mitVerrou(async (n) => nachGeste(await ersatzAbgelehntWeiter({ ketteId: id, naechster: n.name, naechsterMaId: n.maId || await ersatzKennung(n.name, maIdVon), woche, von, drole })))} /> : null}
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
