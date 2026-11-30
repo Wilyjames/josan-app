@@ -18,7 +18,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { weekEinsaetze } from "../../lib/woche.js";
-import { namensSchluessel } from "../../lib/format.js";
+import { namensSchluessel, clean } from "../../lib/format.js";
 import { DAYS_S } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
 import { planBasis, planungRepository } from "../../data/repositories/planung.js";
@@ -26,9 +26,12 @@ import { planBasis, planungRepository } from "../../data/repositories/planung.js
 export const SENDEN_NUR_GESPEICHERT_SCHALTER = "planung:senden_nur_gespeichert_1122";
 export function sendenNurGespeichertAn() { try { return schalterAn(SENDEN_NUR_GESPEICHERT_SCHALTER) === true; } catch { return false; } }
 
-const schluessel = (e) => `${e.id}|${namensSchluessel(e.name)}`;
+// AUDIT A1 (30.11.2026) : la case et la personne ne suffisaient pas — une heure, une Baustelle ou une fonction
+// changées à l'écran et pas encore au serveur passaient : la Mitteilung partait avec le texte de l'écran, le
+// compte du Mitarbeiter portait la version du serveur. Le contenu de la Schicht entre dans la clé.
+const schluessel = (e) => `${e.id}|${namensSchluessel(e.name)}|${clean(e.uhrzeit)}|${clean(e.baustelle)}|${clean(e.funktion)}`;
 
-/** Les Schichten (case + personne) que `ecran` porte et que `server` n'a pas : `[{ name, tag }]`. */
+/** Les Schichten (case + personne + heure, Baustelle, fonction) que `ecran` porte et que `server` n'a pas : `[{ name, tag }]`. */
 export function nichtGespeicherteSchichten(ecran, server) {
   const da = new Set(weekEinsaetze(server).filter((e) => e && e.name).map(schluessel));
   return weekEinsaetze(ecran).filter((e) => e && e.name && !da.has(schluessel(e))).map((e) => ({ name: e.name, tag: e.tag }));
