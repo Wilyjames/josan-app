@@ -745,3 +745,14 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - Alarme kv-spiegel-fehler-alarm : dernier passage 10:17Z, succeeded, « still ».
 - kvs_wa_paritaet : kv 287 = tabelle 287 ; fehlt 0 ; abweichend 0 ; fehler_24h 0.
 - Contrôle reprogrammé à 15:07Z.
+
+## t55a : 5 interrupteurs du train54 passés à AN (M3, ordre de la propriétaire « Allume tt »)
+- **Clés allumées** : psa:ausgabe_signatur_1130, planung:fahrzeug_tuev_warnung_1130, lohn:austritt_urlaubsabgeltung_1130, verwaltung:onboarding_checkliste_1130, unterkunft:zahlung_klaerung_1130.
+- **Staging** : carte 1292 = avant + clés ; cmp 988ef557 IDENTIQUE ; fin à 11:02:18Z.
+- **Prod** :
+  - carte 1279/f4c44bbf89b1 → 1284/d50c95f429c3, EGAL à avant + clés et EGAL à la cible ;
+  - cmp avant (--apres-an) IDENTIQUE ; cmp après 9686091ea6→c0b1b1377d IDENTIQUE ;
+  - à +5 min : 0 cloche, 0 ligne d'erreur ; fin à 11:10:57Z.
+- **Restent AUS, volontairement** :
+  - material:rueckgabe_server_1130 : à allumer après la mesure de parité en prod, qui demande aussi `uebernommen` ;
+  - les clés du train55, qui n'est pas encore posé.
