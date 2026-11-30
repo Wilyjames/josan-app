@@ -13,18 +13,24 @@
 --       `JSON.stringify(alt.dossier) === JSON.stringify(dossier)` (repository.js `speichern`, gleicherInhalt)
 --       devenait faux à chaque relecture : un second clic, un rejeu, ouvraient une révision.
 -- LA RÈGLE SÛRE (1) — LE SCEAU DU SERVEUR. Chaque fois que le serveur ACCEPTE un état de dossier (AN, une
---   session), il pose dans l'enveloppe `pruefSiegel` = HMAC-SHA256(clé de base | planKonten | dossier), avec un
+--   session), il pose dans l'enveloppe `pruefSiegel` = HMAC-SHA256(monde | clé de base | planKonten | dossier), avec un
 --   secret que seul le serveur lit (table projektierung_siegel_geheim, aucun droit client). Une écriture dont
 --   l'enveloppe porte un sceau JUSTE pour SA clé de base (demo: retiré), SES planKonten et SON dossier est la
 --   copie d'un état que le serveur a lui-même déjà accepté pour ce dossier : elle n'est pas rejugée, elle passe
 --   telle quelle (texte compris). Sinon : le jugement de 20261130120000, inchangé.
+--   LE MONDE EST SIGNÉ (relecture M3, R1) : « real » pour projektierung:dossier:*, « demo » pour
+--   demo:projektierung:dossier:*. Sur une clé demo:, un sceau réel OU démo est accepté (la copie réel → démo,
+--   demo/global.js) ; sur une clé réelle, SEUL le sceau réel. Un « geprueft » obtenu dans le monde démo ne
+--   passe donc jamais dans le monde réel.
 --   Pourquoi aucun contournement pour le MA ou le Planer :
 --     · le sceau ne se calcule pas sans le secret, et le serveur ne le pose qu'après avoir jugé l'état ;
 --     · il lie la clé (copier le sceau d'un dossier sur un autre : faux), la liste des comptes qui planifient
 --       (vider planKonten : faux) et tout le dossier (changer un octet du plan contrôlé : faux) ;
 --     · une copie remet donc un état réel de CE dossier, avec SA liste de Planer : celui qui a planifié cet
---       état reste écarté du contrôle. Remettre un état plus ancien ne donne aucun pouvoir neuf : le retrait
---       (valeur null) suivi d'une nouvelle écriture le permettait déjà aux mêmes droits d'écrire.
+--       état reste écarté du contrôle.
+--   CE QUE LE SCEAU PERMET, ET QUI EST VOULU (relecture M3, R2) : ramener un état « geprueft » déjà contrôlé
+--   par un autre compte, même d'une version antérieure à l'état courant — c'est la restauration (backup.js).
+--   Sans sceau, la même écriture est refusée en 42501 (« né contrôlé », transition interdite).
 --   Un état accepté pendant que l'interrupteur était AUS n'a pas de sceau : sa copie est jugée comme avant.
 --   La phase INSERT d'un upsert sur une ligne qui existe n'est pas jugée : la phase UPDATE qui suit la juge,
 --   avec l'ancienne ligne (un INSERT simple sur une clé existante échoue de toute façon : 23505).
@@ -46,6 +52,9 @@
 -- BANC : src/__tests__/nuit-1130-l3/v3-c19-kopie-text-pglite.test.js
 -- =============================================================================
 
+-- l'ancienne forme sans monde (jamais posée hors des bancs) : retirée si elle existe
+drop function if exists public._projektierung_siegel(text, jsonb, jsonb);
+
 create table if not exists public.projektierung_siegel_geheim (
   id     smallint primary key check (id = 1),
   geheim text not null
@@ -56,7 +65,15 @@ insert into public.projektierung_siegel_geheim (id, geheim)
   values (1, encode(extensions.gen_random_bytes(32), 'hex'))
   on conflict (id) do nothing;
 
-create or replace function public._projektierung_siegel(p_grund text, p_konten jsonb, p_dossier jsonb)
+-- Klasse in DERSELBEN Migration wie die Tabelle (Wache feld-merge-klassen-104000, wache1-jede-tabelle-sagt-ihre-klasse) :
+-- system = weder gesichert noch wiederhergestellt, wie audit_kette (20261112431110). Surtout pas betrieb : le secret
+-- partirait dans les photos et le reset le viderait (tous les sceaux deviendraient faux).
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('projektierung_siegel_geheim', 'system', 'NUIT 30.11 · L3 v3 (C19-PRJG) : Geheimnis des Prüfsiegels der Projektierung (HMAC, eine Zeile, kein Clientrecht). Technisch ; weder gesichert noch wiederhergestellt, beim Werksreset nicht geleert.', null, 1)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
+  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
+
+create or replace function public._projektierung_siegel(p_welt text, p_grund text, p_konten jsonb, p_dossier jsonb)
 returns text
 language sql
 stable
@@ -64,11 +81,11 @@ security definer
 set search_path = public, pg_temp
 as $$
   select encode(extensions.hmac(
-           coalesce(p_grund, '') || '|' || coalesce(p_konten, '[]'::jsonb)::text || '|' || coalesce(p_dossier, 'null'::jsonb)::text,
+           coalesce(p_welt, '') || '|' || coalesce(p_grund, '') || '|' || coalesce(p_konten, '[]'::jsonb)::text || '|' || coalesce(p_dossier, 'null'::jsonb)::text,
            g.geheim, 'sha256'), 'hex')
     from public.projektierung_siegel_geheim g where g.id = 1;
 $$;
-revoke all on function public._projektierung_siegel(text, jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public._projektierung_siegel(text, text, jsonb, jsonb) from public, anon, authenticated;
 
 create or replace function public.projektierung_vier_augen_trg()
 returns trigger
@@ -80,6 +97,7 @@ declare
   v_claims  text := coalesce(current_setting('request.jwt.claims', true), '');
   v_uid     text;
   v_grund   text;
+  v_welt    text;
   v_alt     jsonb;
   v_neu     jsonb;
   v_ad      jsonb;
@@ -96,6 +114,7 @@ declare
 begin
   v_grund := public.app_state_grundschluessel(new.key);
   if v_grund not like 'projektierung:dossier:%' then return new; end if;
+  v_welt := case when new.key like 'demo:%' then 'demo' else 'real' end;
   if coalesce((select c.value ->> 'projektierung:vier_augen_server_1130' from public.app_config c where c.key = 'read_from'), '') <> 'an' then
     return new;
   end if;
@@ -117,9 +136,12 @@ begin
     return new;
   end if;
 
-  -- (1) la copie d'un état que le serveur a déjà accepté pour ce dossier : elle passe telle quelle
+  -- (1) la copie d'un état que le serveur a déjà accepté pour ce dossier : elle passe telle quelle.
+  --     Clé réelle : seul le sceau réel ; clé demo: : réel (copie réel → démo) ou démo.
   if jsonb_typeof(v_neu -> 'planKonten') = 'array' and jsonb_typeof(v_neu -> 'pruefSiegel') = 'string'
-     and (v_neu ->> 'pruefSiegel') = public._projektierung_siegel(v_grund, v_neu -> 'planKonten', v_neu -> 'dossier') then
+     and ((v_neu ->> 'pruefSiegel') = public._projektierung_siegel('real', v_grund, v_neu -> 'planKonten', v_neu -> 'dossier')
+          or (v_welt = 'demo'
+              and (v_neu ->> 'pruefSiegel') = public._projektierung_siegel('demo', v_grund, v_neu -> 'planKonten', v_neu -> 'dossier'))) then
     return new;
   end if;
 
@@ -188,7 +210,7 @@ begin
   if v_plant and not (v_konten ? v_uid) then v_konten := v_konten || jsonb_build_array(v_uid); end if;
 
   -- l'état accepté reçoit son sceau ; le texte envoyé garde son ordre (2)
-  v_siegel := public._projektierung_siegel(v_grund, v_konten, v_nd);
+  v_siegel := public._projektierung_siegel(v_welt, v_grund, v_konten, v_nd);
   if not (v_neu ? 'planKonten') and not (v_neu ? 'pruefSiegel') then
     v_text := rtrim(new.value, E' \t\r\n');
     if right(v_text, 1) = '}' then

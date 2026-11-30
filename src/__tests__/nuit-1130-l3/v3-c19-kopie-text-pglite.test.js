@@ -184,9 +184,63 @@ describe("C19 v3 · (+) trois trous fermés : nul ne contrôle un plan qu'il a m
       await db.exec(`set role ${rolle}`);
       let f1 = null; let f2 = null;
       try { await db.query("select geheim from public.projektierung_siegel_geheim"); } catch (e) { f1 = e; }
-      try { await db.query("select public._projektierung_siegel('k', '[]'::jsonb, '{}'::jsonb)"); } catch (e) { f2 = e; }
+      try { await db.query("select public._projektierung_siegel('real', 'k', '[]'::jsonb, '{}'::jsonb)"); } catch (e) { f2 = e; }
       await db.exec("reset role");
       expect(f1, rolle).not.toBe(null); expect(f2, rolle).not.toBe(null);
     }
+  });
+});
+
+describe("C19 v3 · R1 (relecture M3) : le monde est signé — un contrôle démo ne passe pas dans le réel", () => {
+  const id = "pj-l3-v3-07";
+  const reel = "projektierung:dossier:" + id;
+  const demo = "demo:" + reel;
+  const d = (z, m = {}) => ({ ...dossier(z, 1, m), id });
+  it("« geprueft » posé sur la clé démo, recopié sur la clé réelle : refusé (42501) ; dans la démo, il se recopie", async () => {
+    expect(await schreiben(db, "einsatzleiter", demo, huelle(1, d("entwurf")))).toMatchObject({ ok: true });
+    expect(await schreiben(db, "einsatzleiter", demo, huelle(2, d("zur_pruefung")))).toMatchObject({ ok: true });
+    expect(await schreiben(db, "chefin", demo, huelle(3, d("geprueft", GEPRUEFT)))).toMatchObject({ ok: true });
+    const D = JSON.parse(await roh(demo));
+    expect(D.pruefSiegel).toMatch(/^[0-9a-f]{64}$/);
+    const r = await schreiben(db, "einsatzleiter", reel, D);
+    expect(r).toMatchObject({ ok: false, code: "42501" });
+    expect(await roh(reel)).toBeUndefined();
+    // le sceau démo reste bon dans le monde démo (retrait puis remise)
+    expect(await schreiben(db, "chefin", demo, null)).toMatchObject({ ok: true });
+    expect(await schreiben(db, "chefin", demo, D)).toMatchObject({ ok: true });
+    expect(JSON.parse(await roh(demo)).dossier.zustand).toBe("geprueft");
+  });
+  it("le sceau réel ne vaut pas sceau démo à l'envers : réel → démo passe (copie), démo → réel jamais", async () => {
+    // le dossier réel contrôlé du début (KEY) se recopie vers demo: (déjà prouvé plus haut), et sa copie démo
+    // RE-JUGÉE (sceau démo) ne revient pas dans le réel
+    const k = "projektierung:dossier:pj-l3-v3-08";
+    const dk = "demo:" + k;
+    await bisGeprueft(k);
+    const R = JSON.parse(await roh(k));
+    expect(await schreiben(db, "chefin", dk, R)).toMatchObject({ ok: true });
+    // un export dans la démo : l'état démo reçoit le sceau du monde démo
+    expect(await schreiben(db, "einsatzleiter", dk, huelle(4, { ...R.dossier, zustand: "exportiert" }))).toMatchObject({ ok: true });
+    const DX = JSON.parse(await roh(dk));
+    expect(DX.pruefSiegel).not.toBe(R.pruefSiegel);
+    expect(await schreiben(db, "chefin", k, null)).toMatchObject({ ok: true });
+    expect(await schreiben(db, "einsatzleiter", k, DX)).toMatchObject({ ok: false, code: "42501" });
+  });
+});
+
+describe("C19 v3 · AUS : le texte stocké est celui envoyé, à l'octet, sans planKonten ni pruefSiegel", () => {
+  it("entwurf, zur_pruefung, geprueft : roh = JSON.stringify(enveloppe)", async () => {
+    await schalter("aus");
+    const id = "pj-l3-v3-09";
+    const k = "projektierung:dossier:" + id;
+    const d = (z, m = {}) => ({ ...dossier(z, 1, m), id });
+    const schritte = [["einsatzleiter", huelle(1, d("entwurf"))], ["einsatzleiter", huelle(2, d("zur_pruefung"))], ["chefin", huelle(3, d("geprueft", GEPRUEFT))]];
+    try {
+      for (const [wer, h] of schritte) {
+        expect(await schreiben(db, wer, k, h), h.dossier.zustand).toMatchObject({ ok: true });
+        const t = await roh(k);
+        expect(t, h.dossier.zustand).toBe(JSON.stringify(h));
+        expect(t).not.toMatch(/planKonten|pruefSiegel/);
+      }
+    } finally { await schalter("an"); }
   });
 });

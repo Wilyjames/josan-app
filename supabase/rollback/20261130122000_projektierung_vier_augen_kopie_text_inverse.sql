@@ -2,7 +2,8 @@
 -- ROLLBACK de 20261130122000_projektierung_vier_augen_kopie_text.sql
 -- Rend à projektierung_vier_augen_trg() le corps de 20261130120000, mot pour mot (recopié ci-dessous), et
 -- retire la fonction du sceau. La table du secret (projektierung_siegel_geheim, une ligne, aucun droit client) reste,
--- inerte : aucune donnée n'est retirée. Les champs `pruefSiegel` déjà écrits dans des enveloppes restent aussi,
+-- inerte, AVEC sa ligne de public.tabellen_klassen (classe system) : la table existe toujours, la garde
+-- wache1-jede-tabelle-sagt-ihre-klasse et werksreset_tabellen exigent sa classe. Aucune donnée n'est retirée. Les champs `pruefSiegel` déjà écrits dans des enveloppes restent aussi,
 -- inertes (ni le client ni la fonction de 120000 ne les lisent). Idempotent.
 -- Plus simple encore, sans ce fichier : retirer la valeur
 --   update public.app_config set value = value - 'projektierung:vier_augen_server_1130' where key = 'read_from';
@@ -110,4 +111,5 @@ create trigger trg_18p_projektierung_vier_augen
   for each row
   when (new.key like 'projektierung:dossier:%' or new.key like 'demo:projektierung:dossier:%')
   execute function public.projektierung_vier_augen_trg();
+drop function if exists public._projektierung_siegel(text, text, jsonb, jsonb);
 drop function if exists public._projektierung_siegel(text, jsonb, jsonb);
