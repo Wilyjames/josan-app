@@ -1568,17 +1568,9 @@ export const AUFGABE_ESKALATION_TYP = "aufgabe_eskaliert";
 /** Le cran au-dessus, appelé EN PLUS du poseur. Nommé ici, une fois. */
 export const AUFGABE_ESKALATION_UEBER = ["chefin"];
 
-/** L'id déterministe d'une escalade : la tâche, son destinataire ET son porteur.
- *  F1 (M3 vague 3, 30.11.2026, C43) : le porteur (`aufgabeEskalationTraeger`) entre dans l'id. Une escalade
- *  retirée ne revit jamais (glocke:keine_auferstehung_1064 ; côté serveur 20261130133000) : sans le porteur, une
- *  tâche RÉATTRIBUÉE à une autre Abteilung ne s'escaladait plus jamais. Un nouveau porteur ouvre donc un nouvel
- *  épisode ; le même porteur garde le sien. Sans porteur : l'id d'avant. Le serveur (aufgabe_eskalation_soll,
- *  20261130193000) calcule le même. */
+/** L'id déterministe d'une escalade : la tâche, son destinataire ET son porteur (F1, M3 vague 3, 30.11.2026, C43 : une escalade retirée ne revit jamais — 1064, et 20261130133000 au serveur ; sans le porteur, une tâche RÉATTRIBUÉE ne s'escaladait plus. Un nouveau porteur ouvre un nouvel épisode, le même garde le sien ; sans porteur, l'id d'avant. Le serveur, aufgabe_eskalation_soll 20261130193000, calcule le même). */ export const aufgabeEskalationTraeger = (t) => (t && (clean(t.besitzerRolle) || clean(t.besitzerId))) || "";   // le porteur : l'Abteilung, sinon la personne (un id, jamais un nom)
 export const aufgabeEskalationId = (todoId, an, traeger = "") =>
   AUFGABE_ESKALATION_PRAEFIX + String(todoId || "") + ":" + String(an || "") + (clean(traeger) ? ":" + clean(traeger) : "");
-/** Le porteur d'une tâche, pour l'id de son escalade : l'Abteilung (`besitzerRolle`), sinon la personne
- *  (`besitzerId`, un id, jamais un nom). */
-export const aufgabeEskalationTraeger = (t) => (t && (clean(t.besitzerRolle) || clean(t.besitzerId))) || "";
 
 /**
  * Les cloches d'escalade d'un lot de tâches SANS RÉPONSE.
