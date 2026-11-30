@@ -35,7 +35,7 @@ describe("L6 v2 · le MA ne voit pas qui a traité sa déclaration", () => {
   it("AVEC : la clé a disparu, le reste est identique ; le Verbandbuch la garde", async () => {
     const gruen = await eigene();
     expect("bearbeitet_von" in gruen[0]).toBe(false);
-    const { bearbeitet_von: _weg, ...rest } = rot[0];
+    const rest = { ...rot[0] }; delete rest.bearbeitet_von;
     expect(gruen).toEqual([rest]);
     expect(gruen[0].bearbeitet_am).toBeTruthy();
     const buch = (await als(db, "alt", () => q("select public.verbandbuch_lesen() r")))[0].r;

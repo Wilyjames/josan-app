@@ -58,7 +58,6 @@ const ERWARTET = {
   "update · Zuordnung vers un permis expiré": "fs",
 };
 let db; let rot;
-const q = async (sql, p) => (await db.query(sql, p)).rows;
 const schalter = (an) => db.exec(an
   ? `insert into public.app_config (key, value) values ('read_from', '{"${SCH}": "an"}'::jsonb) on conflict (key) do update set value = public.app_config.value || '{"${SCH}": "an"}'::jsonb`
   : `update public.app_config set value = value - '${SCH}' where key = 'read_from'`);

@@ -19,7 +19,6 @@ import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 const M = "20261130161200_fuhrpark_versicherung_und_leitung_erinnerung.sql";
 const J = "2026-11-30T05:00:00.000Z";   // 06:00 Berlin
 const tagMs = 86400000;
-const vorJ = (tage) => new Date(Date.parse(J) - tage * tagMs).toISOString();
 const FZ = (id, o = {}) => ({ id, kennzeichen: "X-" + id, status: "verfuegbar", ...o });
 const VS = (id, fahrzeugId, bis, o = {}) => ({ id, fahrzeugId, versicherungsnummer: "V-" + id, von: "2025-01-01", bis, status: "aktiv", ...o });
 const FP = {

@@ -12,7 +12,8 @@
 --    (bestaetigt_am) ou « Ablehnen » avec motif (bestaetigt_am + abgelehnt_am + ablehnung_grund) — les
 --    gestes ordinaires de la cloche, sur SA ligne (RLS du destinataire) ;
 --  · public.unterkunft_kaution_entscheid_melden() + trg_85_kaution_lohn_entscheid (AFTER UPDATE OF
---    bestaetigt_am) : la première décision d'une ligne uk-kaution-lohnabzug:% sonne en retour chez
+--    bestaetigt_am, WHEN : typ unterkunft_kaution, quelle uk-kaution-lohnabzug:%, bestaetigt_am qui passe
+--    de NULL à une date — toute autre réécriture de cloche n'exécute rien) : la première décision d'une ligne uk-kaution-lohnabzug:% sonne en retour chez
 --    dispo:unterkunft (quelle uk-kaution-entscheid:<buchungId>, typ unterkunft_kaution,
 --    ziel {"view":"unterkunft"}), on conflict do nothing (une seule réponse, jamais réécrite).
 --  · INTERRUPTEUR : read_from["unterkunft:kaution_lohn_entscheid_1130"] = "an". AUS (défaut) : inerte.
@@ -35,6 +36,7 @@ as $$
 declare
   v_buchung text;
   v_nein    boolean;
+  v_intern  text := current_setting('josan.intern', true);   -- rendu tel quel en sortie
   e         uuid;
 begin
   if not coalesce((select c.value ->> 'unterkunft:kaution_lohn_entscheid_1130' = 'an' from public.app_config c where c.key = 'read_from'), false) then
@@ -63,7 +65,7 @@ begin
             left('uk-kaution-entscheid:' || v_buchung, 160), null)
     on conflict (empfaenger_id, quelle_id) where quelle_id is not null do nothing;
   end loop;
-  perform set_config('josan.intern', '', true);
+  perform set_config('josan.intern', coalesce(v_intern, ''), true);
   return null;
 end $$;
 comment on function public.unterkunft_kaution_entscheid_melden() is
@@ -73,4 +75,7 @@ revoke all on function public.unterkunft_kaution_entscheid_melden() from public,
 drop trigger if exists trg_85_kaution_lohn_entscheid on public.notifications;
 create trigger trg_85_kaution_lohn_entscheid
   after update of bestaetigt_am on public.notifications
-  for each row execute function public.unterkunft_kaution_entscheid_melden();
+  for each row
+  when (new.typ = 'unterkunft_kaution' and new.quelle_id like 'uk-kaution-lohnabzug:%'
+        and old.bestaetigt_am is null and new.bestaetigt_am is not null)
+  execute function public.unterkunft_kaution_entscheid_melden();

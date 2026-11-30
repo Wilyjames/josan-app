@@ -5,6 +5,9 @@
 //   ① SANS : la cloche du Lohn n'offre que « Öffnen » ; sa décision ne revient jamais à l'Unterkunft
 //   ② AVEC, clé AN : « Vorschlag annehmen » / « Ablehnen » ; la décision (sur SA ligne, RLS du
 //      destinataire) sonne une fois chez dispo:unterkunft (angenommen / abgelehnt + motif)
+//   ②b le déclencheur porte sa clause WHEN : un autre typ, une autre quelle, une cloche déjà décidée, une
+//      réécriture sans décision → la fonction ne tourne pas (pg_stat_xact_user_functions) ; le cas utile
+//      tourne une fois et répond ; josan.intern est rendu à sa valeur d'avant
 //   ③ clé AUS : registre et serveur d'hier ; aucune cloche de retour
 //   ④ AUCUNE donnée de paie : app_state inchangé (aucune clé state:lohn%, aucun Abzug), aucune ligne effacée
 // ============================================================
@@ -78,6 +81,51 @@ describe("L6 v2 · ② AVEC, clé AN", () => {
   });
 });
 
+describe("L6 v2 · ②b le déclencheur ne s'exécute que dans le cas utile (WHEN), et rend josan.intern", () => {
+  // combien de fois la fonction a tourné DANS la transaction (pg_stat_xact_user_functions, track_functions = all)
+  const appels = async () => (await q("select coalesce(sum(calls), 0)::int n from pg_stat_xact_user_functions where funcname = 'unterkunft_kaution_entscheid_melden'"))[0].n;
+  async function inTx(fn) { await db.exec("begin"); try { await db.exec("set local track_functions = 'all'"); return await fn(); } finally { await db.exec("rollback"); } }
+  it("le déclencheur porte sa clause WHEN (typ, quelle, bestaetigt_am NULL → date)", async () => {
+    const d = (await q("select pg_get_triggerdef(oid) d from pg_trigger where tgname = 'trg_85_kaution_lohn_entscheid'"))[0].d;
+    expect(d).toMatch(/AFTER UPDATE OF bestaetigt_am ON public\.notifications/);
+    expect(d).toMatch(/WHEN \(\(\(new\.typ = 'unterkunft_kaution'::text\) AND \(new\.quelle_id ~~ 'uk-kaution-lohnabzug:%'::text\) AND \(old\.bestaetigt_am IS NULL\) AND \(new\.bestaetigt_am IS NOT NULL\)\)\)/);
+  });
+  it("AN : une cloche d'un autre typ, une autre quelle, une cloche déjà décidée → la fonction ne tourne pas", async () => {
+    await schalter(true);
+    try {
+      await q("select set_config('josan.intern', 'on', false)");
+      await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, quelle_id) values
+               ($1, 'dispo:lohn', 'unterkunft_bedarf', 'info', 'Anderer Typ', 'X', 'uk-kaution-lohnabzug:B8'),
+               ($1, 'dispo:lohn', 'unterkunft_kaution', 'info', 'Andere Quelle', 'X', 'uk-kaution-rueckgabe:B8')`, [KONTEN.lohn.sub]);
+      await q("select set_config('josan.intern', '', false)");
+      const n = await inTx(async () => {
+        await q("update public.notifications set bestaetigt_am = now() where empfaenger_id = $1 and quelle_id in ('uk-kaution-lohnabzug:B8', 'uk-kaution-rueckgabe:B8')", [KONTEN.lohn.sub]);
+        await q("update public.notifications set bestaetigt_am = now() where quelle_id = 'uk-kaution-lohnabzug:B2'");   // déjà décidée : old.bestaetigt_am non nul
+        await q("update public.notifications set titel = 'neu' where quelle_id = 'uk-kaution-lohnabzug:B3'");          // réécriture sans bestaetigt_am
+        return appels();
+      });
+      expect(n).toBe(0);
+      expect((await antworten()).some((x) => x.quelle_id === "uk-kaution-entscheid:B8")).toBe(false);
+    } finally { await schalter(false); }
+  });
+  it("AN : le cas utile tourne et répond toujours ; josan.intern est rendu tel qu'il était", async () => {
+    await schalter(true);
+    try {
+      await vorschlag("B5");
+      const r = await inTx(async () => {
+        await q("select set_config('josan.intern', 'vorher', true)");
+        await q("update public.notifications set bestaetigt_am = now() where quelle_id = 'uk-kaution-lohnabzug:B5'");
+        return { n: await appels(), intern: (await q("select current_setting('josan.intern', true) v"))[0].v,
+          antwort: (await q("select count(*)::int n from public.notifications where quelle_id = 'uk-kaution-entscheid:B5'"))[0].n };
+      });
+      expect({ n: r.n, intern: r.intern }).toEqual({ n: 1, intern: "vorher" });
+      expect(r.antwort).toBeGreaterThan(0);
+      await annehmen("B5");   // hors transaction : la réponse reste
+      expect((await antworten()).some((x) => x.quelle_id === "uk-kaution-entscheid:B5" && x.empfaenger_id === KONTEN.unterkunft.sub)).toBe(true);
+    } finally { await schalter(false); }
+  });
+});
+
 describe("L6 v2 · ③ clé AUS", () => {
   it("le serveur se tait", async () => {
     const n = (await antworten()).length;
@@ -89,6 +137,6 @@ describe("L6 v2 · ③ clé AUS", () => {
 describe("L6 v2 · ④ aucune donnée de paie", () => {
   it("app_state inchangé (aucune clé state:lohn%, aucun Abzug) ; les cloches du Lohn restent", async () => {
     expect(await stand()).toEqual(rot.app);
-    expect((await q("select count(*)::int n from public.notifications where quelle_id like 'uk-kaution-lohnabzug:%'"))[0].n).toBe(4);
+    expect((await q("select count(*)::int n from public.notifications where quelle_id like 'uk-kaution-lohnabzug:%'"))[0].n).toBe(6);   // B1–B5 et la cloche d'un autre typ (B8)
   });
 });
