@@ -16,13 +16,17 @@
 //  (p3) la file hors ligne (la fiche avant le binaire) ; (p4) la réécriture inchangée d'entrées déposées par la
 //  Dispo ; (p5) l'acceptation et le refus par le Prüfer (session bureau), puis la correction du MA.
 //  Rouge sans la migration : LNFG_OHNE=1 npx vitest run --maxWorkers=1 src/__tests__/l5/ln-fileid-garde-pglite.test.js
+//  Vague 4 G1 (20261130196000_ma_ln_bedingung3_zitiert.sql) : (r5) un fichier qu'Anna LIT par un autre chemin (sa pièce
+//  de Personalakte), cité à son nom dans state:ln, est refusé — sinon la citation lui en donnait la réécriture. La
+//  reprise par empreinte (p2) passe toujours : l'ancienne valeur cite déjà le fichier.
+//  Rouge sans 196000 : LNFG_OHNE_196=1 npx vitest run --maxWorkers=1 src/__tests__/l5/ln-fileid-garde-pglite.test.js
 //  Données INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { baseAufbauen, setzen, lesen, aendern, U } from "../w4/_ma-schreiben.js";
+import { baseAufbauen, setzen, lesen, aendern, schreiben, U } from "../w4/_ma-schreiben.js";
 
 vi.mock("@supabase/supabase-js", async () => {
   const m = globalThis.__lnfgRest || (globalThis.__lnfgRest = await import("../w4/_pglite-rest.js"));
@@ -31,7 +35,9 @@ vi.mock("@supabase/supabase-js", async () => {
 const { G } = globalThis.__lnfgRest || (globalThis.__lnfgRest = await import("../w4/_pglite-rest.js"));
 
 const MIG = "20261130195000_ma_ln_fileid_eigene_datei.sql";
+const MIG196 = "20261130196000_ma_ln_bedingung3_zitiert.sql";
 const OHNE = process.env.LNFG_OHNE === "1";
+const OHNE196 = OHNE || process.env.LNFG_OHNE_196 === "1";
 const K = "state:ln";
 const PROD = JSON.parse(fs.readFileSync(new URL("./prod-karte-1130.json", import.meta.url), "utf8"));
 const ROLLEN = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
@@ -119,7 +125,7 @@ const START = {
 
 beforeAll(async () => {
   for (const k of ["warn", "log", "info", "error"]) vi.spyOn(console, k).mockImplementation(() => {});
-  G.db = await baseAufbauen({ ohne: OHNE ? [MIG] : [] });
+  G.db = await baseAufbauen({ ohne: OHNE ? [MIG, MIG196] : OHNE196 ? [MIG196] : [] });
   await G.db.exec("set session_replication_role = replica");
   await G.db.exec("delete from public.role_permissions");
   await G.db.query("insert into public.role_permissions (rolle, permission) select (r ->> 0)::public.rolle, r ->> 1 from jsonb_array_elements($1::jsonb) r on conflict do nothing", [JSON.stringify(ROLLEN.zeilen)]);
@@ -134,6 +140,10 @@ beforeAll(async () => {
   await admin("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(PROD)]);
   await setzen(G.db, "plan:week:" + TAG, WOCHE);
   await setzen(G.db, "file:f-ohne", DATEI("ohne.pdf"));
+  // (r5) une pièce de la Personalakte d'Anna (déposée hors session) : Anna la LIT (app_state_ma_lese_datei), sans plus
+  await setzen(G.db, "file:f-akte", DATEI("akte.pdf", "Personalakte"));
+  await setzen(G.db, "state:personalakte", { dokumente: { "d-akte": { dateiId: "f-akte" } } });
+  await setzen(G.db, "state:verwaltung", { dokumentTypen: [{ id: "typ-akte", name: "Vertrag" }], maDokumente: [{ id: "d-akte", typId: "typ-akte", mitarbeiterId: "anna-a" }] });
   await setzen(G.db, K, START);
   // Bert dépose ses trois LN par le client (auteur noté : son compte)
   const B = await geraet("bert");
@@ -144,7 +154,7 @@ beforeAll(async () => {
 }, 900000);
 afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.schliessen) await G.schliessen(); else if (G.db) await G.db.close(); });
 
-describe(`state:ln · un fileId cité à neuf par le MA ${OHNE ? "(SANS 20261130195000 : attendu ROUGE)" : "(20261130195000)"}`, () => {
+describe(`state:ln · un fileId cité à neuf par le MA ${OHNE ? "(SANS 20261130195000 : attendu ROUGE)" : OHNE196 ? "(SANS 20261130196000 : attendu ROUGE en r5)" : "(20261130195000 + 196000)"}`, () => {
   it("le monde : règle « karte/blocktag » armée ; Anna voit les entrées de sa Schicht (fileId de Bert compris), pas celles du bloc 1 ; les fichiers de Bert lui sont fermés", async () => {
     const r = await admin("select regel::text r, scharf from public.app_state_ma_schreibregel where muster = 'state:ln'");
     expect(r[0].scharf).toBe(true);
@@ -214,6 +224,30 @@ describe(`state:ln · un fileId cité à neuf par le MA ${OHNE ? "(SANS 20261130
     expect((await server())[Z(0, 0)]).toEqual(mitte[Z(0, 0)]);
     expect(await liest("bert", "file:f-pend"), "Bert, nommé dans la fiche, le lit").toBe("pend.pdf");
     await setzen(G.db, K, vor);   // le monde des cas suivants : la cellule Z(0, 0) libre
+  }, 300000);
+
+  it(`(r5) un fichier qu'Anna LIT par un autre chemin (sa pièce de Personalakte), cité à son nom dans state:ln — ${OHNE196 ? "passe (défaut, sans 196000)" : "refusé (196000)"} ; la pièce ne devient pas une pièce LN`, async () => {
+    expect(await liest("anna", "file:f-akte"), "Anna lit sa pièce de Personalakte").toBe("akte.pdf");
+    expect(await autor("f-akte")).toBeNull();
+    const vor = await server();
+    expect(JSON.stringify(vor)).not.toContain("f-akte");
+    const r = await forge("anna", (v) => ({ ...v, [Z(0, 3)]: rec("f-akte", "Anna Arndt") }));
+    expect(r.ok, "la ligne a passé : " + JSON.stringify(r)).toBe(false);
+    expect(r.code).toBe("42501");
+    expect(r.message).toMatch(/state:ln: fremde Datei/);
+    expect(await server()).toEqual(vor);
+    // même par le client réel (sa vue relue, une cellule de plus)
+    const D = await geraet("anna");
+    const n0 = G.protokoll.length;
+    let err = null;
+    try { await D.S.sSet(K, { ...await D.S.sGet(K, {}), [Z(0, 3)]: rec("f-akte", "Anna Arndt") }); } catch (e) { err = e; }
+    await ruhe();
+    expect(err || fehler(n0).length ? "refusé" : "passé").toBe("refusé");
+    expect(await server()).toEqual(vor);
+    // la pièce reste en lecture seule pour Anna : sa réécriture est refusée
+    const w = await schreiben(G.db, "anna", "file:f-akte", DATEI("akte.pdf", "überschrieben"));
+    expect(w.ok, "Anna réécrit sa pièce de Personalakte : " + JSON.stringify(w)).toBe(false);
+    expect(await liest("anna", "file:f-akte")).toBe("akte.pdf");
   }, 300000);
 
   it("(r2) même par le client réel (sSet de sa vue) : « wer » à son nom sur l'entrée de Bert — refusé par le serveur", async () => {
