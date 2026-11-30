@@ -72,10 +72,12 @@ describe("C19 · ④ ⑤ l'index et le câblage", () => {
     expect(lies("src/modules/projektierung/repository.js")).toMatch(/pruefPerson: \{ konto: d\.pruefPerson\.konto \}/);
   });
   it("la sentinelle passe la clé ; la remise pose ou efface le compte nommé", () => {
-    expect(lies("src/modules/projektierung/components/SchichtProjektierung.jsx")).toMatch(/projektierungMeldungen\(\{ weeks, eintraege: q\.data\.eintraege, heute, empfaenger, pruefPerson: prueferPersonAn\(\) \}\)/);
+    const sp = lies("src/modules/projektierung/components/SchichtProjektierung.jsx");   // G2 (vague 4) : la clé passe par `person`, avec les comptes actifs (réserve 2)
+    expect(sp).toMatch(/const person = prueferPersonAn\(\);/);
+    expect(sp).toMatch(/projektierungMeldungen\(\{ weeks, eintraege: q\.data\.eintraege, heute, empfaenger, pruefPerson: person, aktiveKonten \}\)/);
     const a = lies("src/modules/projektierung/components/DossierAblauf.jsx");
     expect(a).toMatch(/pruefPersonSetzen\(r\.dossier, personAn \? pruefKonto : ""\)/);
-    expect(a).toMatch(/pruefKandidatenLesen\(\)\.then/);
+    expect(a).toMatch(/pruefKandidatenLesen\(dossierId\)\.then/);   // G2 (vague 4) : le dossier, pour écarter ses planKonten (réserve 1)
     expect(lies("src/modules/projektierung/pruefKonten.js")).toMatch(/supabase\.rpc\("dispo_team_konten"\)/);
   });
 });
