@@ -16,3 +16,7 @@ Le compte serveur (sans claims, service_role) n'est pas jugé.
 **Allumer** : `update public.app_config set value = value || '{"fuhrpark:fs_sperre_server_1130":"an"}'::jsonb where key = 'read_from';`
 **Éteindre** : `update public.app_config set value = value - 'fuhrpark:fs_sperre_server_1130' where key = 'read_from';`
 **Banc** : `src/__tests__/audit-l6/l6-fuhrpark-protokoll-pflicht-pglite.test.js` (③).
+
+**Vague 2 (30.11.2026)** — à poser AVANT d'allumer : `20261130161400_fuhrpark_pflicht_upsert_widerruf.sql`
+(le chemin upsert relit la ligne en place comme OLD ; un Widerruf qui rend le véhicule passe toujours).
+Banc : `src/__tests__/audit-l6/l6-v2-pflicht-upsert-widerruf-pglite.test.js`.
