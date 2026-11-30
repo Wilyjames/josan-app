@@ -44,6 +44,15 @@ Contenu du train51 :
 6. **rechnung:bezahlt_1130.** Il change la saisie dans le Tracker : c'est un choix produit.
 7. **projektierung:vier_augen_server_1130 et fuhrpark:fs_sperre_server_1130.** Ils restent AUS tant que tout le train52 n'est pas validé en prod.
 
+8. **B6bis (train53, m9/b6bis-l1-garde 6d83ec88a4) : relu GO, mais NON posé cette nuit, par décision de M3.**
+   - Sans ① (le miroir kvs_wa des clés « # »), chaque « Plan senden » écrirait des clés `<tag>#<maId>` que le miroir refuse.
+   - Conséquence : toutes les heures, une cloche `kv_spiegel_fehler` « wichtig » à la Chefin et à l'Administrator (alarme `kv.spiegel_fehler_alarm` = ein).
+   - Il n'y a aucune perte de données : la Dispo retombe sur le KV.
+   - Trois voies :
+     - (a) accepter ce bruit, en prévenant la Chefin ;
+     - (b) poser ① avec la reprise de la lecture tables de « wa » — c'est ma recommandation ;
+     - (c) suspendre l'alarme, ce qui est un interrupteur de prod et ta décision.
+
 ## 4. Note de confidentialité
 
 Pendant l'audit L3, un agrégat groupé par adresse de cloche a fait apparaître des adresses `ma:<slug>` qui contiennent des noms. Elles n'ont été reproduites nulle part, ni dans le dépôt, ni sur le bus, ni dans les rapports. Depuis, la consigne « ne jamais grouper par notifications.an » est donnée à chaque agent.
