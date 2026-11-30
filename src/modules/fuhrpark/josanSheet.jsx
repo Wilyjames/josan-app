@@ -23,7 +23,7 @@ import SignaturPad from "../../components/SignaturPad.jsx";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { laufendePeriodeDesFahrers, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll, tuevSperrGrund, protokollFehler, protokollZuordnungMeldung } from "./logic.js";
 import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "./protokollZeit.js";
-import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT } from "./fotoAnhang.js";
+import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT, fotoWartetZusatz } from "./fotoAnhang.js";
 import { zeitText } from "./fahrzeugAkte.js";
 import {
   KOPF, UNTERTITEL, ABSCHNITT_1, ABSCHNITT_2, ABSCHNITT_3, ABSCHNITT_4, ABSCHNITT_5, ABSCHNITT_6, UNTERSCHRIFTEN, FUSS,
@@ -116,7 +116,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
       if (fzFotos.ohneNetz) toast && toast("⚠ " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
       const zm = protokollZuordnungMeldung(r && r.zuordnung);
       const zText = zm ? tt(zm.vorlage).replace(/\{(\w+)\}/g, (_, k) => (k in zm.werte ? zm.werte[k] : "{" + k + "}")) : "";
-      toast && toast("✓ " + tt(uebernahme ? "Fahrzeug übernommen — Protokoll unterschrieben" : "Fahrzeug zurückgegeben — Protokoll unterschrieben") + (zText ? " · " + zText : ""), zm && zm.art === "warn" ? "warn" : undefined);
+      toast && toast("✓ " + tt(uebernahme ? "Fahrzeug übernommen — Protokoll unterschrieben" : "Fahrzeug zurückgegeben — Protokoll unterschrieben") + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit
       onClose && onClose();
     } catch (e) {
       setFehler(klartextBreit(tt(e && e.message ? e.message : "Nicht gespeichert")));

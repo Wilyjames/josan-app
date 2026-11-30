@@ -2132,6 +2132,66 @@
    "fiche": "docs/schalter/notify-auto-taeglich-vertagung-1130.md",
    "migration": "20261130132000_l7_rappels_vertagung_aushang.sql",
    "bemerkung": "30.11 (L7, C44) : à la date d'une Vertagung (0..6 jours), cloche « Vertagung abgelaufen » au besitzer tant que la décision n'est pas fermée. AUS par défaut."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fs_sperre_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fs-sperre-server-1130.md",
+   "migration": "20261130160000_fuhrpark_protokoll_pflicht_server.sql",
+   "bemerkung": "30.11 (audit L6, C37) : AUS ; AN = le serveur refuse une Übernahme / Zuordnung vers un permis expiré (trg_17_fuhrpark_protokoll_pflicht)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fz02_fristen_glocken",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fz02-fristen-glocken.md",
+   "migration": "20261130160100_fuhrpark_fuehrerschein_server_tick.sql",
+   "bemerkung": "30.11 (audit L6, C37) : clé du navigateur (fz02Schalter.js), lue désormais aussi par fuhrpark_fristen_ticken ; prod = an (relevé 30.11, lecture seule)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "arbeitsunfall:bearbeitung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/arbeitsunfall-bearbeitung-1130.md",
+   "migration": "20261130160200_arbeitsunfall_bearbeitung.sql",
+   "bemerkung": "30.11 (audit L6, C26) : AUS ; AN = verbandbuch_bearbeiten (bearbeitet, BG-Unfallanzeige) et la colonne « Stand » du Verbandbuch."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:versicherung_frist_glocke_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-versicherung-frist-glocke-1130.md",
+   "migration": "20261130161200_fuhrpark_versicherung_und_leitung_erinnerung.sql",
+   "bemerkung": "30.11 (audit L6 v2, C34) : AUS ; AN = fuhrpark_fristen_ticken sonne J-30 / J-7 / J0 chez dispo:fuhrpark quand la dernière police d'un véhicule actif finit sans police ouverte."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:an_leitung_erinnerung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-an-leitung-erinnerung-1130.md",
+   "migration": "20261130161200_fuhrpark_versicherung_und_leitung_erinnerung.sql",
+   "bemerkung": "30.11 (audit L6 v2, C37) : AUS ; AN = relance chez dispo:chefin d'une facture « an_leitung » sans décision depuis 3 jours ; retrait quand elle est décidée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "unterkunft:kaution_lohn_entscheid_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/unterkunft-kaution-lohn-entscheid-1130.md",
+   "migration": "20261130161300_unterkunft_kaution_lohn_entscheid.sql",
+   "bemerkung": "30.11 (audit L6 v2, C17) : AUS ; AN = le Lohn accepte / refuse la proposition de retenue de Kaution dans sa cloche, la réponse sonne chez dispo:unterkunft. Aucun Abzug."
   }
  ]
 }

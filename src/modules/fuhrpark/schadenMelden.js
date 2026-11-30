@@ -86,3 +86,24 @@ export async function schadenTuerSenden({ ereignis, client = null } = {}) {
   const f = new Error(error.message || "Meldung abgelehnt"); f.code = error.code; f.status = status;
   throw f;
 }
+
+// ============================================================
+//  AUDIT L6 (30.11.2026) · C35 — UN UNFALL AVEC UN BLESSÉ REJOINT LE VERBANDBUCH (C26).
+//  Le formulaire « Unfall » ne parlait que du véhicule : un conducteur blessé n'était renvoyé nulle
+//  part, et le Verbandbuch (Arbeitsunfall, BG) ne l'apprenait jamais. Sous
+//  read_from["fuhrpark:unfall_verletzt_hinweis_1130"] = "an" (AUS par défaut = l'écran d'hier) :
+//  quand « Unfall » est choisi, le formulaire et la confirmation le disent. Aucune donnée médicale
+//  n'entre dans la Schadenmeldung (elle se lit au Fuhrpark) : la blessure se déclare par la voie du
+//  Verbandbuch (lesen.verbandbuch seulement).
+// ============================================================
+export const UNFALL_VERLETZT_SCHALTER = "fuhrpark:unfall_verletzt_hinweis_1130";
+export function unfallVerletztHinweisAn() { try { return schalterAn(UNFALL_VERLETZT_SCHALTER) === true; } catch { return false; } }
+export const UNFALL_VERLETZT_TEXTE = Object.freeze({
+  mitFormular: "Wurde jemand verletzt? Bitte zusätzlich unter „Problem melden“ → „Arbeitsunfall / Verletzung“ melden — für das Verbandbuch und die Berufsgenossenschaft. Bei einer schweren Verletzung sofort anrufen.",
+  ohneFormular: "Wurde jemand verletzt? Bitte sofort die Verwaltung anrufen — der Unfall gehört ins Verbandbuch.",
+});
+/** Le renvoi vers le Verbandbuch, ou null (pas un Unfall, ou interrupteur AUS). */
+export function unfallVerletztHinweis(art, { arbeitsunfallAn = false } = {}) {
+  if (art !== "unfall" || !unfallVerletztHinweisAn()) return null;
+  return arbeitsunfallAn ? UNFALL_VERLETZT_TEXTE.mitFormular : UNFALL_VERLETZT_TEXTE.ohneFormular;
+}
