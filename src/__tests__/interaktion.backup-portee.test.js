@@ -28,6 +28,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { STATE_KEYS, BACKUP_KEYS, ZUSATZ_BACKUP_KEYS } from "../lib/backup.js";
+import { KV_PRAEFIXE } from "../lib/fehlerZaehler.js";   // M9 (01.12) : le registre de préfixes du compteur de refus (hier : absent)
 
 const RACINE = path.resolve(process.cwd(), "src");
 
@@ -153,6 +154,7 @@ describe("aucun magasin de module n'échappe à la sauvegarde", () => {
     const vues = new Map();
     for (const f of sources) {
       if (f === "lib/backup.js") continue; // c'est la liste elle-même
+      if (f === REGISTRE_DIAG) continue;   // M9 (01.12) : registre de NOMS du compteur de refus (016386a208), il n'écrit rien — gardé ci-dessous (hier : compté comme écrivain, 16 « magasins » sans magasin)
       for (const k of clefsDe(lire(f))) if (!vues.has(k)) vues.set(k, f);
     }
     // 08.10.2026 · chaîne 14, clause 480 : DEUX LITTÉRAUX SONT DES PRÉFIXES
@@ -196,6 +198,12 @@ describe("aucun magasin de module n'échappe à la sauvegarde", () => {
       const nennen = sources.filter((f) => f !== "lib/backup.js" && clefsDe(lire(f)).includes(k)).sort();
       expect(nennen, `${k} : seuls ces registres le nomment, aucun écrivain`).toEqual(nur);
     }
+    // 01.12.2026 (M9) — lib/fehlerZaehler.js (016386a208, diag:fehler_zaehler) NOMME des préfixes de clés
+    // (KV_PRAEFIXE, miroir de client_fehler_ziel_pruefen) pour réduire une cible de refus à un mot du code ;
+    // il n'écrit aucun magasin. On ne l'excuse qu'à ces deux conditions : module SANS import (il ne peut rien
+    // écrire), et chaque clé state: qu'il cite est une entrée de ce registre. Une clé écrite ailleurs reste jugée.
+    expect(lire(REGISTRE_DIAG), "le compteur de refus reste sans import : il ne peut écrire aucun magasin").not.toMatch(/^\s*import\b/m);
+    expect(clefsDe(lire(REGISTRE_DIAG)).filter((k) => !KV_PRAEFIXE.includes(k)), "il ne cite que son registre").toEqual([]);
     const absents = [...vues].filter(([k]) => !BACKUP_KEYS.includes(k) && !FAMILIEN.includes(k) && !(k in HORS_PHOTO))
       .map(([k, f]) => `${k} (${f})`);
     expect(absents,
@@ -236,3 +244,6 @@ describe("les deux portées restent distinctes — c'est la leçon du défaut", 
     expect(new Set(BACKUP_KEYS).size).toBe(BACKUP_KEYS.length);
   });
 });
+
+/** M9 (01.12) : le registre de préfixes du compteur de refus — nomme, n'écrit pas. */
+const REGISTRE_DIAG = "lib/fehlerZaehler.js";
