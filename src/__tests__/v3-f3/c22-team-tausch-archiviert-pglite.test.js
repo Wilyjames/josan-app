@@ -21,6 +21,9 @@ const RPC = ["team_tausch_vorschlagen(text,text,integer,integer,integer,text,tex
 const ZEILEN = [["t-1", "vorgeschlagen"], ["t-2", "angenommen"], ["t-3", "abgelehnt"], ["t-4", "genehmigt"], ["t-5", "hinfaellig"]];
 
 let db;
+let pruefVorher;   // les deux CHECK de statut d'avant la migration (l'état de prod)
+const pruefungen = async () => Object.fromEntries((await db.query(`select conname, pg_get_constraintdef(oid) d from pg_constraint
+  where conname in ('team_tausch_status_check', 'team_tausch_verlauf_aktion_check') order by conname`)).rows.map((r) => [r.conname, r.d]));
 const darf = async (rolle, fn) => (await eins(db, "select has_function_privilege($1, $2, 'execute') as r", [rolle, "public." + fn])).r;
 const stand = async () => Object.fromEntries((await db.query("select id, status from public.team_tausch order by id")).rows.map((r) => [r.id, r.status]));
 const verlauf = async () => (await db.query("select tausch_id, aktion, profil from public.team_tausch_verlauf order by id")).rows;
@@ -34,6 +37,7 @@ beforeAll(async () => {
     await db.query("insert into public.team_tausch_verlauf (tausch_id, profil, aktion) values ($1, $2, 'vorgeschlagen')", [id, KONTEN.anna.sub]);
   }
   await db.query("insert into public.team_tausch_verlauf (tausch_id, profil, aktion) values ('t-2', $1, 'angenommen')", [KONTEN.ben.sub]);
+  pruefVorher = await pruefungen();
 }, 600_000);
 afterAll(async () => { await db?.close(); });
 
@@ -78,6 +82,22 @@ describe("C22 · la voie team_tausch_* archivée", () => {
     await spielen(db, MIG);
     expect((await stand())["t-2"]).toBe("archiviert");
     for (const f of RPC) expect(await darf("authenticated", f), f).toBe(false);
+  });
+
+  it("⑥ sans ligne « archiviert » au Verlauf (la prod : 0 ligne) : l'inverse rend les deux CHECK d'origine, exactement", async () => {
+    // Données inventées, dans une transaction rendue : on retire ici les lignes du banc pour reproduire la prod (0 ligne).
+    await db.exec("begin");
+    try {
+      await db.query("delete from public.team_tausch_verlauf where aktion = 'archiviert'");
+      await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+      expect(await pruefungen()).toEqual(pruefVorher);
+      for (const f of RPC) expect(await darf("authenticated", f), f).toBe(true);
+    } finally { await db.exec("rollback"); }
+    // avec des lignes « archiviert » : la liste du Verlauf les garde (aucune ligne refusée, aucun DELETE)
+    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    expect((await pruefungen()).team_tausch_verlauf_aktion_check).toMatch(/archiviert/);
+    expect((await pruefungen()).team_tausch_status_check).toBe(pruefVorher.team_tausch_status_check);
+    await spielen(db, MIG);
   });
 
   it("le texte : aucun DELETE, aucune fonction redéfinie, aucune classe de table changée", () => {
