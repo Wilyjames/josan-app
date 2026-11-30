@@ -2052,6 +2052,16 @@
    "fiche": "docs/schalter/projektierung-vier-augen-server-1130.md",
    "migration": "20261130120000_projektierung_vier_augen_server.sql",
    "bemerkung": "30.11 (nuit, lot L3, C19-PRJG) : les quatre yeux de la Projektierung au serveur (déclencheur trg_18p_projektierung_vier_augen sur projektierung:dossier:*). AUS à la pose ; allumage \"an\" après la pose sur staging puis prod (recommandé : le module projektierung:modul est AN en prod)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:klaerung_frist_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-klaerung-frist-1130.md",
+   "migration": "20261130121000_l3_klaerung_fristen_glocken.sql",
+   "bemerkung": "30.11 (nuit, lot L3 vague 2, C11) : échéance de 2 jours ouvrés des Klärungen LN, puce « überfällig » à l'écran et relance serveur (l3_klaerung_fristen_ticken, job l3-klaerung-fristen, inerte si waechter_uhr.aktiv = false). AUS à la pose ; allumage \"an\" après la pose (staging puis prod)."
   }
  ]
 }
