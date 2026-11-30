@@ -70,7 +70,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
 import { istSchritteNachholen } from "./istSchritte.js"; import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 import { zf06An, zf06Nachpruefen, spiegelKeyTeile } from "./zf06Spiegel.js";   // T44 P1 P56 (ZF-06) : une case sans ligne miroir se voit — cle zeitbefund:zf06_restrisiken, AUS
-import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js"; import { istAbweichungGlockeAus } from "./istAbweichungGlocke.js"; import { durchfuehrungErwartetFehler } from "./durchfuehrungErwartet.js";   /* n°237 (a) : `erwartet` obligatoire sous clé AUS */   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
+import { maLohnGlockeSenden, korrekturGlocke, abrechnungGlocke } from "./maLohnSicht.js"; import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js"; import { istAbweichungGlockeAus } from "./istAbweichungGlocke.js"; import { durchfuehrungErwartetFehler } from "./durchfuehrungErwartet.js";   /* n°237 (a) : `erwartet` obligatoire sous clé AUS */   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -554,7 +554,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
-    let schritte = null; if (wert && !ma) { try { schritte = await istSchritteNachholen({ ort, wert, kanal, akteur, rolle }); } catch (e) { console.warn("[zeitbefund] istSchritte", e); } } invalidiere(); if (!ma) istAbweichungGlockeAus(notificationsRepository, k, wert);   /* n°140 : l'Ist validé ou effacé par le bureau retire « Abweichung Ist/Soll » (clé AUS, tâche de fond) */   // 17.11 : unter lohn:ist_schritte_schreiben_1117 ; AUS = null
+    maLohnGlockeSenden(notificationsRepository, !ma && stempel ? korrekturGlocke({ k, maId: (wert && wert.maId) || zMaId || clean(person && person.maId), tag, vorher, wert, stempel }) : null);   /* 30.11 : la cloche au Mitarbeiter (Zeit korrigiert), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js) */ let schritte = null; if (wert && !ma) { try { schritte = await istSchritteNachholen({ ort, wert, kanal, akteur, rolle }); } catch (e) { console.warn("[zeitbefund] istSchritte", e); } } invalidiere(); if (!ma) istAbweichungGlockeAus(notificationsRepository, k, wert);   /* n°140 : l'Ist validé ou effacé par le bureau retire « Abweichung Ist/Soll » (clé AUS, tâche de fond) */   // 17.11 : unter lohn:ist_schritte_schreiben_1117 ; AUS = null
     return { id, ist: wert, quelle, ...(schonAbgerechnet ? { nachAbrechnung: true } : {}), ...(schritte ? { schritte } : {}) };
   },
 
@@ -949,7 +949,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
     }
-    invalidiere();
+    maLohnGlockeSenden(notificationsRepository, async () => { const kk = ortSchluessel(ort); const zelle = kk ? ((await sGet("state:ist", {})) || {})[kk] : null; return abrechnungGlocke({ abrechnungId: eintrag.id, tag, rolle, maId: await istMaIdFuer(ort, person, new Map(), zelle && zelle.maId, !!(zelle && zelle.zugeordnet === true)) }); }); invalidiere();   // 30.11 : la cloche au Mitarbeiter (Zeit abgerechnet), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js)
     return eintrag;
   },
 
