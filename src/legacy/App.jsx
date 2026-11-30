@@ -7743,7 +7743,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const qualisPlan=useMemo(()=>qualisMitDokumenten(qualis,vw.maDokumente,vw.dokumentTypen),[qualis,vw.maDokumente,vw.dokumentTypen]); const planKontext=useMemo(()=>planungsKontext({   // 27.10.2026 : qualisPlan = les titres de l'assistant, qualis + documents contrôlés (la même source que la porte) ; AVANT le return anticipé (règle des hooks)
     stammdaten:data.stammdaten,
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,maFunktionen:vw.maFunktionen,
-    antraege,schulungen:vw.schulungen,verfuegbarkeit:verf,
+    antraege,fuehrerscheine:fpk.fuehrerscheine,fahrzeuge:fpk.fahrzeuge,fahrzeugZuordnungen:fpk.zuordnungen,schulungen:vw.schulungen,verfuegbarkeit:verf,
     qualis,arbzg,unterkuenfte,ukRegeln,   // F10d (11.11.2026) : le seuil réglé des Unterkünfte, pour le tiroir
     // U4.3 : la matrice des distances entre comme une VALEUR. Le tiroir la
     // LIT, il ne geocode jamais pendant qu'on planifie. Elle est vide tant
@@ -7751,7 +7751,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // (« Entfernung nicht berechnet ») au lieu d'afficher un 0 km qui se
     // multiplierait par un tarif kilometrique.
     distanzMatrix,
-  }),[data.stammdaten,vw.maDokumente,vw.dokumentTypen,vw.maFunktionen,
+  }),[data.stammdaten,vw.maDokumente,vw.dokumentTypen,fpk.fuehrerscheine,fpk.fahrzeuge,fpk.zuordnungen,vw.maFunktionen,
     antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte,ukRegeln,distanzMatrix]);
   useEffect(()=>{
     if(openBi!=null){setBannerVeraltet(true);return;}   // un Kasten est ouvert : on ne touche a rien

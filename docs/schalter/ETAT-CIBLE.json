@@ -2145,6 +2145,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "material:rueckgabe_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-rueckgabe-server-1130.md",
+   "migration": "20261130194100_material_rueckgabe_server.sql",
+   "bemerkung": "30.11 (vague 3 F2, C14) : AUS ; AN ET 'material-rueckgabe' dans waechter_uhr.uebernommen = le serveur mène « Material-Rückgabe fällig » (material_rueckgabe_fuehren), MaterialWaechter se tait pour cette famille."
+  },
+  {
+   "quelle": "read_from",
    "cle": "fuhrpark:fz02_fristen_glocken",
    "prod": "an",
    "staging": null,
