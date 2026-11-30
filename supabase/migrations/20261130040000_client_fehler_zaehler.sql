@@ -6,13 +6,13 @@
 --  (42501, P0001, 22023, PT409…) et un dépassement de délai (57014) ne laissent
 --  AUCUNE trace côté serveur : kv_spiegel_fehler est vide depuis toujours,
 --  event_log ne porte aucun type d'erreur, schreib_quittungen ne garde que les
---  succès, cron.job_run_details n'est gardé que 3 jours. Le transaction refusée
+--  succès, cron.job_run_details n'est gardé que 3 jours. La transaction refusée
 --  emporte tout ce qu'elle aurait écrit. Seul le client SAIT qu'il a échoué.
 --
 -- LE MODÈLE : kv_kollision_zaehler / kollision_zaehlen (20261031090000/090100) —
 --  un compte par jour, sans valeur, sans auteur, écrit par une seule RPC.
 --
--- CE QUE POSE CETTE MIGRATION (additive : deux tables, quatre fonctions, un job) :
+-- CE QUE POSE CETTE MIGRATION (additive : deux tables, trois fonctions, AUCUN job) :
 --  ① public.client_fehler_zaehler (tag, ziel, sqlstate, n) — tag = jour de
 --     Berlin (posé par le SERVEUR, jamais par l'horloge du client) ; ziel =
 --     « rpc:<nom> » | « tab:<table> » | « kv:<préfixe de la liste blanche> » |
@@ -21,9 +21,11 @@
 --     Une cible Lohn se compte sous son nom de RPC, rien de plus.
 --     RLS : SELECT par qui porte config.write (administrator,
 --     geschaeftsfuehrung en prod) ; un Mitarbeiter, jamais. Aucune écriture
---     client (insert/update/delete révoqués) ; service_role lit.
---  ② public.client_fehler_takt (minute, n) — la borne de débit GLOBALE, sans
---     identité (comme kv_kollision_drossel).
+--     client (insert/update révoqués) ; service_role lit.
+--  ② public.client_fehler_takt (platz, minute, n) — la borne de débit GLOBALE,
+--     sans identité. 1 440 places au plus (platz = minute du jour UTC, 0..1439) :
+--     la place se RECYCLE — un upsert qui trouve une autre minute stockée remet
+--     n à 1. Jamais plus de 1 440 lignes, jamais de nettoyage.
 --  ③ client_fehler_ziel_pruefen(text) : la liste blanche. « rpc:<nom> » n'est
 --     reçu que si la fonction EXISTE dans public, « tab:<nom> » que si la
 --     relation existe dans public, « kv:<p> » que si p est dans la liste fixe
@@ -42,34 +44,23 @@
 --     · upsert n = n + k.
 --  ⑤ client_fehler_uebersicht(p_tage int) : SECURITY DEFINER, config.write
 --     (sinon 42501) ; les agrégats des p_tage derniers jours de Berlin (1..90).
---  ⑥ client_fehler_zaehler_pflege() : la rétention. Supprime les agrégats de
---     plus de 90 jours de client_fehler_zaehler et les minutes de plus d'un jour
---     de client_fehler_takt — CES DEUX TABLES SEULEMENT. Exécutable par
---     personne (cron seul). pg_cron 'client-fehler-zaehler-pflege' chaque jour
---     à 03:41 UTC ; PGlite n'a pas pg_cron : NOTICE.
---     Pourquoi un DELETE et pas un marquage : la règle « jamais de DELETE »
---     protège les données d'exploitation et les traces d'une personne
---     (archiviert_am). Ces lignes ne sont ni l'un ni l'autre : des agrégats
---     anonymes de classe « system », dont la rétention EST la borne de volume
---     (un marquage les garderait toutes). Même ligne que kv_kollision_drossel
---     (delete dans le corps de kollision_zaehlen). La migration elle-même
---     n'exécute AUCUN DELETE. Aucun job de sauvegarde.
+--  PAS DE RÉTENTION (décision de la coordination, 30.11 : la règle de la
+--     propriétaire « jamais de suppression en prod » est absolue, agrégats
+--     compris). Aucune suppression, aucun job cron dans cette migration. Le
+--     volume de client_fehler_zaehler est borné par les 1 000 lignes neuves par
+--     jour (au pire 365 000 lignes par an, quelques dizaines par jour en
+--     pratique) ; celui de client_fehler_takt par ses 1 440 places.
 --
 -- CE QU'ELLE NE FAIT PAS : aucun droit existant touché, role_permissions intact,
 --  aucun trigger, l'interrupteur n'est PAS posé (absent = AUS).
 --
 -- INTERRUPTEUR : docs/schalter/diag-fehler-zaehler.md
 -- BANC : src/__tests__/fehler-zaehler-1130/fehler-zaehler-pglite.test.js
--- ROLLBACK :
+-- ROLLBACK (suffisant, sans perte) : retirer l'interrupteur — la RPC n'écrit plus rien,
+--   le client ne compte plus (carte relue toutes les 5 minutes) :
 --   update public.app_config set value = value - 'diag:fehler_zaehler' where key = 'read_from';
---   select cron.unschedule('client-fehler-zaehler-pflege');
---   drop function if exists public.client_fehler_zaehler_pflege();
---   drop function if exists public.client_fehler_uebersicht(int);
---   drop function if exists public.client_fehler_zaehlen(jsonb);
---   drop function if exists public.client_fehler_ziel_pruefen(text);
---   delete from public.tabellen_klassen where tabelle in ('client_fehler_zaehler', 'client_fehler_takt');
---   drop table if exists public.client_fehler_takt;
---   drop table if exists public.client_fehler_zaehler;
+--   Retrait complet (drop des fonctions et des deux tables, lignes de tabellen_klassen
+--   laissées) : sur décision de la propriétaire seulement — il efface les agrégats.
 -- Rejouable : if not exists / on conflict / create or replace.
 -- =============================================================================
 
@@ -90,7 +81,8 @@ create policy client_fehler_zaehler_buero_lesen on public.client_fehler_zaehler
 
 -- ② ---------------------------------------------------------------------------
 create table if not exists public.client_fehler_takt (
-  minute timestamptz primary key,
+  platz  smallint primary key check (platz between 0 and 1439),
+  minute timestamptz not null,
   n      integer not null default 0 check (n >= 0)
 );
 alter table public.client_fehler_takt enable row level security;
@@ -99,7 +91,7 @@ grant select on table public.client_fehler_takt to service_role;
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
   ('client_fehler_zaehler', 'system', 'Compteur technique anonyme des refus vus par le client (jour, cible codee, sqlstate, n) : mesure, pas de donnee metier.', null),
-  ('client_fehler_takt', 'system', 'Borne de debit du compteur d erreurs client : appels par minute, sans identite.', null)
+  ('client_fehler_takt', 'system', 'Borne de debit du compteur d erreurs client : appels par minute, 1440 places recyclees, sans identite.', null)
 on conflict (tabelle) do update
   set klasse = excluded.klasse, begruendung = excluded.begruendung,
       quelle_key = excluded.quelle_key, geaendert_am = now();
@@ -198,8 +190,12 @@ begin
   end if;
 
   -- Débit global, sans identité
-  insert into public.client_fehler_takt as d (minute, n) values (v_min, 1)
-  on conflict (minute) do update set n = d.n + 1
+  -- la place de cette minute (0..1439) se recycle : une autre minute stockée → n repart de 1 (aucune suppression)
+  insert into public.client_fehler_takt as d (platz, minute, n)
+  values ((extract(epoch from v_min)::bigint / 60 % 1440)::smallint, v_min, 1)
+  on conflict (platz) do update
+    set minute = excluded.minute,
+        n = case when d.minute = excluded.minute then d.n + 1 else 1 end
   returning d.n into v_takt;
   if v_takt > 600 then
     return jsonb_build_object('ok', true, 'zaehler', 'gedrosselt', 'gezaehlt', 0, 'verworfen', jsonb_array_length(p_eintraege));
@@ -269,37 +265,6 @@ end;
 $$;
 revoke all on function public.client_fehler_uebersicht(int) from public, anon, authenticated;
 grant execute on function public.client_fehler_uebersicht(int) to authenticated, service_role;
-
--- ⑥ ---------------------------------------------------------------------------
-create or replace function public.client_fehler_zaehler_pflege()
-returns jsonb
-language plpgsql
-security definer
-set search_path = public, pg_temp
-as $$
-declare
-  v_alt int;
-  v_min int;
-begin
-  delete from public.client_fehler_zaehler
-   where tag < (now() at time zone 'Europe/Berlin')::date - 90;
-  get diagnostics v_alt = row_count;
-  delete from public.client_fehler_takt where minute < now() - interval '1 day';
-  get diagnostics v_min = row_count;
-  return jsonb_build_object('zaehler_entfernt', v_alt, 'takt_entfernt', v_min);
-end;
-$$;
-revoke all on function public.client_fehler_zaehler_pflege() from public, anon, authenticated, service_role;
-
-do $$
-begin
-  if exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
-    perform cron.schedule('client-fehler-zaehler-pflege', '41 3 * * *',
-      $job$ select public.client_fehler_zaehler_pflege() $job$);
-  else
-    raise notice 'pg_cron absent — job "client-fehler-zaehler-pflege" à activer au staging/prod.';
-  end if;
-end $$;
 
 comment on table public.client_fehler_zaehler is
   'Client-Fehler-Zähler (30.11) : Ablehnungen je Berliner Tag, Ziel (rpc:/tab:/kv:-Präfix der Liste, sonstige) und SQLSTATE. Kein Inhalt, kein Konto, kein Name. Schreiben nur über client_fehler_zaehlen, Lesen config.write.';

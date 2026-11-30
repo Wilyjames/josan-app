@@ -10,14 +10,16 @@
 //   ⑤ droits : anon refusé ; tout compte connecté compte ; LIRE (table ou
 //     client_fehler_uebersicht) : master et chefin (config.write) seulement —
 //     jamais un Mitarbeiter ;
-//   ⑥ rétention : > 90 jours supprimés, CETTE table (et sa minute) seulement ;
-//     la pflege n'est exécutable par personne ;
-//   ⑦ la migration : aucun DELETE hors du corps de la pflege, liste KV = miroir
-//     du client, rejouable.
+//   ⑥ la borne par minute se RECYCLE (1 440 places, upsert qui remet n à 1
+//     quand la minute stockée a changé) : aucune suppression ;
+//   ⑦ la migration : aucun DELETE / TRUNCATE nulle part, aucun job cron, pas
+//     de rétention ; liste KV = miroir du client ; rejouable.
+//   Le banc lui-même ne supprime rien : chaque cas tourne dans une transaction
+//   annulée (begin … rollback), les refus attendus dans un savepoint.
 //    env -u CHROME_PATH TZ=Europe/Berlin npx vitest run --maxWorkers=2 src/__tests__/fehler-zaehler-1130/fehler-zaehler-pglite.test.js
 // ============================================================
 import fs from "node:fs";
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from "vitest";
 import { weltAufbauen, als, code } from "../m2-s-droits/_welt.js";
 import { KV_PRAEFIXE } from "../../lib/fehlerZaehler.js";
 
@@ -29,22 +31,23 @@ const schalter = (an) => an
   ? q(`insert into public.app_config (key, value) values ('read_from', '{"diag:fehler_zaehler":"an"}'::jsonb)
       on conflict (key) do update set value = public.app_config.value || excluded.value`)
   : q("update public.app_config set value = value - 'diag:fehler_zaehler' where key = 'read_from'");
-const zaehlen = (wer, e) => als(db, wer, async () => {
-  try { return { ok: (await q("select public.client_fehler_zaehlen($1::jsonb) r", [JSON.stringify(e)]))[0].r }; }
-  catch (x) { return { code: x.code }; }
-});
-const uebersicht = (wer, t = 7) => als(db, wer, async () => {
-  try { return { ok: await q("select * from public.client_fehler_uebersicht($1)", [t]) }; } catch (x) { return { code: x.code }; }
-});
-const tabelleLesen = (wer) => als(db, wer, async () => {
-  try { return { ok: await q("select * from public.client_fehler_zaehler") }; } catch (x) { return { code: x.code }; }
-});
+/** Un appel dans un savepoint : un refus n'abandonne pas la transaction du cas. */
+async function versuch(fn) {
+  await db.exec("savepoint v");
+  try { const r = await fn(); await db.exec("release savepoint v"); return r; }
+  catch (x) { await db.exec("rollback to savepoint v"); throw x; }
+}
+const ergebnis = async (fn) => { try { return { ok: await versuch(fn) }; } catch (x) { return { code: x.code }; } };
+const zaehlen = (wer, e) => als(db, wer, () => ergebnis(async () => (await q("select public.client_fehler_zaehlen($1::jsonb) r", [JSON.stringify(e)]))[0].r));
+const uebersicht = (wer, t = 7) => als(db, wer, () => ergebnis(() => q("select * from public.client_fehler_uebersicht($1)", [t])));
+const tabelleLesen = (wer) => als(db, wer, () => ergebnis(() => q("select * from public.client_fehler_zaehler")));
 const zeilen = () => q("select ziel, sqlstate, n::int from public.client_fehler_zaehler order by ziel, sqlstate");
-const leeren = () => db.exec("delete from public.client_fehler_zaehler; delete from public.client_fehler_takt");
+const PLATZ = "(extract(epoch from date_trunc('minute', now()))::bigint / 60 % 1440)::smallint";
 
 beforeAll(async () => { db = await weltAufbauen(); }, 900000);
 afterAll(async () => { if (db) await db.close(); });
-beforeEach(async () => { await leeren(); await schalter(true); });
+beforeEach(async () => { await db.exec("begin"); await schalter(true); });
+afterEach(async () => { await db.exec("rollback"); await db.exec("reset role"); });
 
 describe("① AUS (défaut)", () => {
   it("la RPC répond « aus » et n'écrit rien, ni compteur ni minute", async () => {
@@ -110,18 +113,19 @@ describe("④ bornes", () => {
     expect(await zeilen()).toEqual([]);
   });
   it("k ≤ 100 par entrée, 1 000 par appel ; k illisible = 1", async () => {
+    await db.exec("savepoint vor_k");
     expect((await zaehlen("ma", [{ ziel: "sonstige", sqlstate: "42501", k: 5000 }, { ziel: "sonstige", sqlstate: "P0001", k: "x" }, { ziel: "sonstige", sqlstate: "P0001", k: -4 }])).ok)
       .toMatchObject({ gezaehlt: 102 });
-    await leeren();
+    await db.exec("rollback to savepoint vor_k; release savepoint vor_k");
     const r = await zaehlen("ma", Array.from({ length: 12 }, () => ({ ziel: "sonstige", sqlstate: "42501", k: 100 })));
     expect(r.ok).toMatchObject({ gezaehlt: 1000, verworfen: 2 });
     expect(await zeilen()).toEqual([{ ziel: "sonstige", sqlstate: "42501", n: 1000 }]);
   });
   it("au plus 600 appels par minute en tout : au-delà « gedrosselt », rien écrit", async () => {
-    await q("insert into public.client_fehler_takt (minute, n) values (date_trunc('minute', now()), 600)");
+    await q(`insert into public.client_fehler_takt (platz, minute, n) values (${PLATZ}, date_trunc('minute', now()), 600)`);
     expect((await zaehlen("ma", [{ ziel: "sonstige", sqlstate: "42501" }])).ok).toMatchObject({ zaehler: "gedrosselt", gezaehlt: 0 });
     expect(await zeilen()).toEqual([]);
-    expect(Object.keys((await q("select * from public.client_fehler_takt"))[0]).sort()).toEqual(["minute", "n"]);
+    expect(Object.keys((await q("select * from public.client_fehler_takt"))[0]).sort()).toEqual(["minute", "n", "platz"]);
   });
   it("au plus 1 000 lignes neuves par jour ; les lignes existantes comptent encore", async () => {
     await q(`insert into public.client_fehler_zaehler (tag, ziel, sqlstate, n)
@@ -152,12 +156,15 @@ describe("⑤ droits", () => {
       expect(t.code === "42501" || (Array.isArray(t.ok) && t.ok.length === 0), w).toBe(true);
     }
   });
-  it("aucune écriture directe sur les tables, pour personne côté client", async () => {
+  it("aucune écriture directe sur les tables, pour personne côté client (insert, update refusés ; delete révoqué)", async () => {
+    const d = (await q(`select has_table_privilege('authenticated', 'public.client_fehler_zaehler', 'delete') a,
+      has_table_privilege('authenticated', 'public.client_fehler_takt', 'delete') b,
+      has_table_privilege('service_role', 'public.client_fehler_zaehler', 'delete') c`))[0];
+    expect(d).toEqual({ a: false, b: false, c: false });
     for (const w of ["ma", "master", "chefin"]) {
-      expect(await als(db, w, () => code(q("insert into public.client_fehler_zaehler values (current_date, 'sonstige', '42501', 1)"))), w).toBe("42501");
-      expect(await als(db, w, () => code(q("update public.client_fehler_zaehler set n = 0"))), w).toBe("42501");
-      expect(await als(db, w, () => code(q("delete from public.client_fehler_zaehler"))), w).toBe("42501");
-      expect(await als(db, w, () => code(q("select * from public.client_fehler_takt"))), w).toBe("42501");
+      expect(await als(db, w, () => code(versuch(() => q("insert into public.client_fehler_zaehler values (current_date, 'sonstige', '42501', 1)")))), w).toBe("42501");
+      expect(await als(db, w, () => code(versuch(() => q("update public.client_fehler_zaehler set n = 0")))), w).toBe("42501");
+      expect(await als(db, w, () => code(versuch(() => q("select * from public.client_fehler_takt")))), w).toBe("42501");
     }
   });
   it("p_tage borné à 1..90", async () => {
@@ -168,39 +175,34 @@ describe("⑤ droits", () => {
   });
 });
 
-describe("⑥ rétention", () => {
-  it("> 90 jours supprimés, dans CETTE table seulement (et ses minutes de plus d'un jour)", async () => {
-    await q(`insert into public.client_fehler_zaehler values (${HEUTE} - 91, 'sonstige', '42501', 1), (${HEUTE} - 90, 'sonstige', 'P0001', 2), (${HEUTE}, 'sonstige', '57014', 3)`);
-    await q("insert into public.client_fehler_takt values (now() - interval '2 days', 4), (date_trunc('minute', now()), 1)");
-    await q(`insert into public.kv_kollision_zaehler (schluessel_gefaltet, tag, n) values ('state:x', ${HEUTE} - 200, 1) on conflict do nothing`);
-    const r = (await q("select public.client_fehler_zaehler_pflege() r"))[0].r;
-    expect(r).toEqual({ zaehler_entfernt: 1, takt_entfernt: 1 });
-    expect((await zeilen()).map((z) => z.sqlstate)).toEqual(["57014", "P0001"]);
-    expect((await q("select count(*)::int c from public.kv_kollision_zaehler where schluessel_gefaltet = 'state:x'"))[0].c).toBe(1);
-  });
-  it("la pflege n'est exécutable par personne côté client ni par service_role", async () => {
-    const f = (await q(`select has_function_privilege('authenticated', 'public.client_fehler_zaehler_pflege()', 'execute') a,
-      has_function_privilege('anon', 'public.client_fehler_zaehler_pflege()', 'execute') n,
-      has_function_privilege('service_role', 'public.client_fehler_zaehler_pflege()', 'execute') s`))[0];
-    expect(f).toEqual({ a: false, n: false, s: false });
+describe("⑥ la borne par minute se recycle, sans suppression", () => {
+  it("même minute : n + 1 ; autre minute stockée à la même place : n repart de 1 ; jamais plus de 1 440 places", async () => {
+    await zaehlen("ma", [{ ziel: "sonstige", sqlstate: "42501" }]);
+    await zaehlen("ma2", [{ ziel: "sonstige", sqlstate: "42501" }]);
+    expect(await q(`select platz = ${PLATZ} hier, n from public.client_fehler_takt`)).toEqual([{ hier: true, n: 2 }]);
+    // la place d'aujourd'hui porte encore la minute d'hier (590 appels) : elle se recycle
+    await q(`update public.client_fehler_takt set minute = minute - interval '1 day', n = 590`);
+    expect((await zaehlen("ma", [{ ziel: "sonstige", sqlstate: "42501" }])).ok).toMatchObject({ zaehler: "an", gezaehlt: 1 });
+    expect(await q("select n, minute = date_trunc('minute', now()) jetzt from public.client_fehler_takt")).toEqual([{ n: 1, jetzt: true }]);
+    expect((await q(`select pg_get_constraintdef(oid) d from pg_constraint where conrelid = 'public.client_fehler_takt'::regclass and contype = 'c' and pg_get_constraintdef(oid) like '%platz%'`))[0].d)
+      .toMatch(/platz >= 0.*platz <= 1439/);
   });
 });
 
 describe("⑦ la migration", () => {
   const text = fs.readFileSync(MIG, "utf8");
   const ohneKommentar = text.replace(/--[^\n]*/g, "");
-  it("aucun DELETE hors du corps de client_fehler_zaehler_pflege, et celui-ci ne vise que ses deux tables", () => {
-    const pflege = /create or replace function public\.client_fehler_zaehler_pflege\(\)[\s\S]*?\n\$\$;/.exec(ohneKommentar)[0];
-    expect(ohneKommentar.replace(pflege, "")).not.toMatch(/\bdelete\s+from\b|\btruncate\b/i);
-    expect([...pflege.matchAll(/delete\s+from\s+([a-z_.]+)/gi)].map((m) => m[1])).toEqual(["public.client_fehler_zaehler", "public.client_fehler_takt"]);
+  it("aucun DELETE ni TRUNCATE nulle part, même en commentaire ; aucune fonction de rétention", () => {
+    expect(text).not.toMatch(/\bdelete\b|\btruncate\b/i);
+    expect(text).not.toMatch(/pflege|retention_|purge/i);
   });
   it("la liste KV du serveur est le miroir exact de KV_PRAEFIXE (client)", () => {
     const roh = /c_kv constant text\[\] := array\[([\s\S]*?)\];/.exec(ohneKommentar)[1];
     expect([...roh.matchAll(/'([^']+)'/g)].map((m) => m[1])).toEqual([...KV_PRAEFIXE]);
     for (const p of KV_PRAEFIXE) expect(p, p).toMatch(/^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)?$/);
   });
-  it("aucun job de sauvegarde ; un seul job, la rétention", () => {
-    expect([...ohneKommentar.matchAll(/cron\.schedule\('([^']+)'/g)].map((m) => m[1])).toEqual(["client-fehler-zaehler-pflege"]);
+  it("aucun job cron (ni rétention, ni sauvegarde)", () => {
+    expect(ohneKommentar).not.toMatch(/\bcron\./i);
   });
   it("rejouable", async () => {
     expect(await code(db.exec(text))).toBe("ok");
