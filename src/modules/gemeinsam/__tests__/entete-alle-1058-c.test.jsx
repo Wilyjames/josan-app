@@ -17,7 +17,7 @@ const BASIS_MD5 = {   // git show de1b1cdadb:<fichier> | md5sum
   "../../ln/components/LnManagementView.jsx": "e7ef29dd76b1adf761fa23ac444d59ca",
   "../../ln/components/LnZentrale.jsx": "82ec49f933bcbd2025b9cacff5f7ac7e",
   "../../smart/components/Lage.jsx": "1d196a3b3866385da5baef5b7355eef6",
-  "../../projektierung/components/ProjektierungBereich.jsx": "838f0681319effa71a000c406dfe4445",
+  "../../projektierung/components/ProjektierungBereich.jsx": "8e386b624b57939f37105e2ad6697253",   // M9 (01.12) : md5 mis à jour, décision de la propriétaire — le PDF Material/Personal sous ui:fuenf_maengel_1201 (hier : 838f0681319effa71a000c406dfe4445, base de1b1cdadb)
   "../../mitteilungen/components/MitteilungenZentrale.jsx": "730ec5c363e8cf220d74acdbc738fc90",
 };
 /** Retire exactement les ajouts de n°1058-c ; ce qui reste doit être la base. */

@@ -857,6 +857,21 @@ export function schreibHuelleVon(wurzel = SRC) {
       const e = exporte.get(exportName);
       const obj = e && e.datei === datei ? e.obj : null;
       for (const x of kantenVon(datei, obj, code)) if (schreibt.has(x)) return x;
+      // M9 (01.12) · `einStufe` : la porte qui DÉLÈGUE nue à une fonction importée d'un fichier relatif dont le corps
+      // ÉCRIT LUI-MÊME (marque directe : sSet, sRemove, …) écrit par elle — UN niveau, jamais plus : seule la marque
+      // directe de la fonction appelée compte, pas ce qu'elle appelle (hier : `importNackt` ne suivait que le
+      // passe-plat d'un magasin exporté ; `psaArtikelAusgabeBuchen` → `psaArtikelAusgabeBuchenKv` restait « nur Lesen »).
+      const k = kontexte.get(datei);
+      if (k && k.importe) {
+        let r;
+        RUF_NACKT.lastIndex = 0;
+        while ((r = RUF_NACKT.exec(code))) {
+          if (k.funktionen.has(r[2])) continue;
+          const im = k.importe.get(r[2]);
+          const ziel = im ? einheiten.get(im.datei + "|" + im.name) : null;
+          if (ziel && ziel.direkt) return im.datei + "|" + im.name;
+        }
+      }
       return null;
     },
   };
@@ -3379,6 +3394,13 @@ export const KRITERIEN = JSON.stringify({
     //    alors qu'elle reprend des Freigaben. Mesure contre c046ac6de7 : portes d'écriture 611 -> 612, cette
     //    seule porte ; la règle NON bornée (toute fonction importée) en reclassait cinq, dont une lecture.
     "importNackt",
+    //  · `einStufe` (M9, 01.12.2026, lot g ⑤) — une porte qui DÉLÈGUE nue à une fonction importée d'un fichier
+    //    relatif dont le corps porte LUI-MÊME une marque d'écriture (sSet, sRemove, …) écrit par elle. UN niveau :
+    //    seule la marque directe de la fonction appelée compte, pas ce qu'elle appelle. Mesure contre
+    //    9b4f195738 (m3/train60) : portes d'écriture 614 -> 615, cette seule porte —
+    //    `verwaltungRepository.psaArtikelAusgabeBuchen` (→ `psaArtikelAusgabeBuchenKv`, psaAusgabeBestand.js) ;
+    //    aucune autre porte ne change de classement.
+    "einStufe",
     //  · `spiegelHelfer` (14.11.2026, train 41 · P1 P25, preuve demandee par
     //    M4 …upei) — UNE PREUVE QUI NE TOURNE PAS N'EST PAS UNE PREUVE. Les
     //    lignes d'une fonction d'appui que la facade n'appelle QUE sous

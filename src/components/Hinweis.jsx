@@ -36,9 +36,9 @@ export function HinweisBlase({ id, text, platz }) {
   return createPortal(<span id={id} role="tooltip" data-anker="hinweis.blase" style={{ ...BLASE, ...platz }}>{text}</span>, document.body);
 }
 
-export default function Hinweis({ text, label, as: Tag = "span", children, onClick, onKeyDown, onFocus, onBlur, onPointerDown, ...rest }) {
+export default function Hinweis({ text, label, as: Tag = "span", children, onClick, onKeyDown, onFocus, onBlur, onPointerDown, mausDurch = false, ...rest }) {   // M9 (01.12) : `mausDurch` (ui:fuenf_maengel_1201, posé par l'appelant) — le clic SOURIS traverse (hier : absent)
   const id = "hw-" + useId().replace(/[^A-Za-z0-9_-]/g, "");
-  const ref = useRef(null);
+  const ref = useRef(null); const zeigerArt = useRef("");   // M9 (01.12) : le pointerType du dernier pointerdown (hier : absent)
   const [z, setZ] = useState({ offen: false, zeiger: false });
   const [platz, setPlatz] = useState(null);
   const schritt = (e) => setZ((alt) => hinweisSchritt(alt, e));
@@ -76,10 +76,11 @@ export default function Hinweis({ text, label, as: Tag = "span", children, onCli
     <Tag {...rest} ref={ref} tabIndex={0} role="button" data-hinweis="" aria-expanded={z.offen}
       aria-label={label || rest["aria-label"]} aria-describedby={z.offen ? id : undefined}
       title={rest.title != null ? rest.title : String(text)}
-      onPointerDown={(e) => { schritt("zeiger"); if (onPointerDown) onPointerDown(e); }}
+      onPointerDown={(e) => { zeigerArt.current = (e && e.pointerType) || ""; schritt("zeiger"); if (onPointerDown) onPointerDown(e); }}   // M9 (01.12) : retient souris/doigt/stylet (hier : schritt("zeiger") seul)
       onFocus={(e) => { schritt("fokus"); if (onFocus) onFocus(e); }}
       onBlur={(e) => { schritt("blur"); if (onBlur) onBlur(e); }}
       onClick={(e) => {
+        if (mausDurch && zeigerArt.current === "mouse") { zeigerArt.current = ""; schritt("aussen"); if (onClick) onClick(e); return; }   // M9 (01.12) : au bureau (souris, clé ui:fuenf_maengel_1201) le clic remonte à la ligne comme avant MOBIL-B, la bulle reste au doigt et au clavier (hier : stopPropagation pour tout pointeur)
         e.stopPropagation();   // la carte du plan (ou la ligne) sous l'icône ne se choisit pas : le tap est pour l'information
         if (ref.current && e.target && !ref.current.contains(e.target)) return;   // un tap SUR la bulle (portail) a déjà fermé
         schritt("klick"); if (onClick) onClick(e);

@@ -4,25 +4,28 @@
 //  iOS Safari ne connaît pas. La valeur rendue est celle d'un champ semaine
 //  (« AAAA-Www ») : l'écran ne change rien d'autre. Règle : ../kwWahl.js.
 // ============================================================
+import { useState } from "react";   // M9 (01.12) : l'année choisie sans KW (hier : absent)
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { kwTeile, kwWert, kwAnzahl, kwJahre, kwJahrWechseln } from "../kwWahl.js";
+import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 (hier : rien)
 
 export default function KwWahl({ value, onChange, heuteJahr = new Date().getFullYear(), ankerName = "verlauf.filter-kw" }) {
   const teile = kwTeile(value);
-  const jahr = teile ? teile.jahr : heuteJahr;
+  const an = fuenfMaengelAn(); const [jahrOhneKw, setJahrOhneKw] = useState(null);   // M9 (01.12) : sous la clé, l'année se garde sans KW (hier : absent)
+  const jahr = teile ? teile.jahr : (an && jahrOhneKw != null ? jahrOhneKw : heuteJahr);   // M9 (01.12) : AN, l'année choisie sans KW (hier : teile ? teile.jahr : heuteJahr)
   const geben = (wert) => { if (onChange) onChange({ target: { value: wert } }); };
   const anzahl = kwAnzahl(jahr);
   const kws = Array.from({ length: anzahl }, (_, i) => i + 1);
   return (
     <span className="vlf-kw" data-anker={ankerName} style={{ display: "inline-flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
       <JosanWahl className="inp" aria-label={tt("Jahr der KW")} data-anker={ankerName + "-jahr"}
-        value={String(jahr)} onChange={(e) => geben(kwJahrWechseln(value, Number(e.target.value)))}>
-        {kwJahre(heuteJahr, teile ? teile.jahr : null).map((j) => <option key={j} value={String(j)}>{j}</option>)}
+        value={String(jahr)} onChange={(e) => (an && !teile ? setJahrOhneKw(Number(e.target.value)) /* M9 (01.12) : AN, sans KW l'année change seule — plus de KW 1 posée (hier : kwJahrWechseln("", j) = KW 1) */ : geben(kwJahrWechseln(value, Number(e.target.value))))}>
+        {kwJahre(heuteJahr, teile ? teile.jahr : (an ? jahr : null)).map((j) => <option key={j} value={String(j)}>{j}</option>)}
       </JosanWahl>
       <JosanWahl className="inp" aria-label={tt("Woche (KW)")} data-anker={ankerName + "-nummer"}
-        value={teile ? String(teile.kw) : ""} onChange={(e) => geben(e.target.value ? kwWert(jahr, Number(e.target.value)) : "")}>
-        {!teile && <option value="">{tt("KW wählen")}</option>}
+        value={teile ? String(teile.kw) : ""} onChange={(e) => { if (an && !e.target.value) setJahrOhneKw(jahr); geben(e.target.value ? kwWert(jahr, Number(e.target.value)) : ""); /* M9 (01.12) : AN, effacer garde l'année (hier : retour à l'année courante) */ }}>
+        {(an || !teile) && <option value="">{tt("KW wählen")}</option> /* M9 (01.12) : AN, l'option vide reste pour effacer la KW (hier : !teile seulement) */}
         {kws.map((k) => <option key={k} value={String(k)}>{tt("KW")} {k}</option>)}
       </JosanWahl>
     </span>
