@@ -28662,7 +28662,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:421"
+      "clefQuelle": "src/modules/unterkunft/repository.js:422"
      },
      {
       "was": "état final",
@@ -28699,7 +28699,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:421"
+      "clefQuelle": "src/modules/unterkunft/repository.js:422"
      },
      "endzustand": "les deux Belegungen sont dans la maison : la seconde, rejouée sur l'état frais, ajoute la sienne à la liste qui porte déjà celle de m05"
     }
@@ -29010,7 +29010,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:535"
+      "clefQuelle": "src/modules/unterkunft/repository.js:536"
      },
      {
       "was": "état final",
@@ -29047,7 +29047,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:535"
+      "clefQuelle": "src/modules/unterkunft/repository.js:536"
      },
      "endzustand": "la seconde écriture relit la Belegung fraîche (lit M10 déjà posé) et y ajoute la fin 2026-12-05 : les deux champs sont là, rien de perdu"
     }
@@ -29352,7 +29352,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:770"
+      "clefQuelle": "src/modules/unterkunft/repository.js:771"
      },
      {
       "was": "état final",
@@ -29389,7 +29389,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:770"
+      "clefQuelle": "src/modules/unterkunft/repository.js:771"
      },
      "endzustand": "la seconde relit la Belegung fraîche et écrase bis par 2026-11-27 : dernier écrit gagne, les deux lignes freigegeben restent au Verlauf avec leur vorher chaîné"
     }
@@ -29703,7 +29703,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:702"
+      "clefQuelle": "src/modules/unterkunft/repository.js:703"
      },
      {
       "was": "état final",
@@ -29740,7 +29740,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:702"
+      "clefQuelle": "src/modules/unterkunft/repository.js:703"
      },
      "endzustand": "les deux Zahlungen sont sur la fiche (350 € et 100 €) : la seconde, rejouée sur l'état frais, ajoute la sienne à la liste qui porte déjà la première"
     }
@@ -51372,7 +51372,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:815"
+      "clefQuelle": "src/modules/unterkunft/repository.js:816"
      },
      {
       "was": "état final",
@@ -51409,7 +51409,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:815"
+      "clefQuelle": "src/modules/unterkunft/repository.js:816"
      },
      "endzustand": "la Belegung est rouverte une seule fois ; la seconde, rejouée sur l'état frais, la voit déjà ouverte et la rend sans rien écrire"
     }
@@ -51997,7 +51997,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1176 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
