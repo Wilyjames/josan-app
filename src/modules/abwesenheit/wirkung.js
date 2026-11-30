@@ -286,6 +286,10 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     if (!out.storno.ok) sage(out.storno.fehler
       ? "Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert" : out.storno.satz, "err");
   }
+  if (a.typ === "nachmeldung" || a.typ === "reklamation") {   // M3 L2 vague 2 (C09) : la tâche de la suite, sous zeit:meldung_folge_1130 (AUS : null, rien n'est posé)
+    const { zeitMeldungFolgeNachEntscheid } = await import("../zeitMeldung/folge.js");
+    out.zeitMeldungFolge = await zeitMeldungFolgeNachEntscheid({ vorher, nachher, glocke: notificationsRepository });
+  }
   if (nachricht && typeof setMsgs === "function") {
     const msg = maNachricht(a, nachher ? nachher.status : "storniert",
       { sd: data && data.stammdaten, von: akteur || "Disposition", herkunft, grund, label, schluessel });
