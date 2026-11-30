@@ -142,7 +142,7 @@ describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
     }
   });
   it("mesure (3 000 entrées, master/ma) : ancienne lecture contre une page de 200 — rapport, sans borne en ms", async () => {
-    const db = await basisAufbauen(); await decor(db, 3000);
+    const db = await basisAufbauen({ ohne: [ARCHIV] }); await decor(db, 3000);
     const zeit = async (w, sql, p) => als(db, w, async () => { await db.query(sql, p); const t = performance.now(); await db.query(sql, p); return performance.now() - t; });
     const mes = {};
     try {
