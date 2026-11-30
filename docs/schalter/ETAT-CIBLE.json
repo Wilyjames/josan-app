@@ -2042,6 +2042,36 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:miete_glocke_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/l2-fristen-glocken-server-1130.md",
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2, C15) : NEUE clé AUS. Le tick serveur l2_fristen_glocken_ticken pose les cloches Mietmaterial (retour J-3…J / überfällig ; Kaution offen 14 jours après le retour) chez dispo:material. À allumer sur décision de la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:bitte_zur_karte",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2) : couverture seule — clé client EXISTANTE (notation/repository.js, AUDIT2-1113), relue par 20261130110000 pour donner à la relance serveur le même ziel que la demande. Le fichier est NON TENU pour prod/staging (null ici)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:stellungnahme_erinnerung_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/l2-fristen-glocken-server-1130.md",
+   "migration": "20261130110000_l2_fristen_glocken_server.sql",
+   "bemerkung": "30.11 (M3 lot L2, C39) : NEUE clé AUS. Le tick serveur relance le MA (3 jours) puis la Disposition (7 jours) pour une Stellungnahme sans réponse. À allumer sur décision de la propriétaire."
   }
  ]
 }
