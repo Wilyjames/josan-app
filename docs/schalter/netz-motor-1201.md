@@ -76,3 +76,46 @@ alles wirkt nur unter `netz:motor_1201` (AUS = wie gestern). B bleibt unverände
   (Regel D1 des Tagesberichts: Profil inaktiv, Abwesenheitsfenster, Tagesstatus urlaub/krank/frei in `tagesbericht_tage`) — ein
   Ja/Nein der Anwesenheit; keine Lohn-/Urlaubs-/Abwesenheits-/Zeitbefund-/Stundenzettel-Tabelle wird gelesen.
 Bank: `src/lib/zwilling/__tests__/netz-motor-2-1201-pglite.test.js` (rot auf B allein, grün mit 001300/001400; UTC und Berlin).
+
+## Nachbesserung 3 (Los „netz-motor-3“, 01.12.2026)
+Migrationen `20261201001500_netz_motor_schutz_einstellungen_3.sql`, `20261201001600_netz_motor_lauf_reserven_3.sql` (nach 001400),
+Inversen `supabase/rollback/…001500…_inverse.sql`, `…001600…_inverse.sql` (NIE automatisch; 55000 solange ein Schlüssel `netz:*` an
+ist; geben die Körper von motor-2 Byte für Byte zurück; zuerst 001600, dann 001500; die Spalten bleiben). **Kein neuer Schlüssel**,
+weiterhin 28 Funktionen `netz_motor_%`. Neu: Spalten `netz_motor_aktionen.glocken_tag` (date) und `.fakt_weg_am` (timestamptz),
+Einstellung `max_glocken_pro_empfaenger_tag` (Standard 3). `netz_motor_stufe_setzen` und `netz_motor_einstellungen_setzen` werden
+**nicht** neu definiert (Los E, 003200, definiert sie danach); die Einstellung geht durch die bestehende RPC, weil der Schlüssel in
+`netz_motor_standard()` steht; `netz_motor_ticken` begrenzt den Wert (Zahl → ganze Zahl 1…50, sonst 3).
+- **A Einspruch auf ein Schließen**: „nein“ auf das Schließen eines Schritts → der Schritt **bleibt offen** und verfolgt
+  (Erinnerungen, Eskalation). Neu vorgeschlagen wird das Schließen nur bei einer **neuen Tatsache**: (1) ein anderer
+  Schließgrund als die bereits abgelehnten, oder (2) derselbe Grund, nachdem er seit dem „nein“ mindestens einmal **beobachtet
+  fehlte** (Dossier-Schritt wieder offen und dann wieder erledigt; Glocke zurück und wieder weg; D2-Fakt / `schritt_ende` weg und
+  wieder da). „Beobachtet fehlt“ = beurteilt, nie bei nicht beurteilbarem Fakt; Spur `fakt_weg_am` an der abgelehnten Aktion.
+  Schlüssel `schliessen:vorgang:<id>`, dann `:<n>`. **Verfolgung beenden** nur ausdrücklich: `netz_motor_entscheiden(id,
+  'nicht_mehr_verfolgen')` (gleiche Signatur, ein Wert mehr; auf jede Aktion eines Schritts, in jedem Zustand): Schritt
+  geschlossen, grund `nicht_verfolgt`, `geschlossen_von` = Leitung; wartende Aktionen → `hinfaellig`; eine Journalzeile
+  (`halt:vorgang:…`, schliessen, `nicht_verfolgt`, ausgefuehrt). Die Beobachtung der Dossiers öffnet einen beendeten Schritt nie
+  wieder; ein Start oder eine Weitergabe öffnet **dieselbe Zeile** wieder (grund `wieder_offen`, neue Episode: Eskalation,
+  Schließen, Weitergabe neu) — kein Konflikt mit der Eindeutigkeit (ablauf_id, anlass, nr).
+- **B Unterbrechung**: mehr als 2 h ohne Lauf setzt **nichts** zurück (an_seit, echt_seit, Leiter, Einsprüche, Weitergaben,
+  Schlüssel und damit `quelle_id` bleiben; keine Wiederauferstehung einer zurückgezogenen Glocke). Nur der allererste Lauf, der
+  echte Start (testmodus → false, R3a) und `netz:stufen_1201` AN (R3c) setzen einen Start. R3a lässt wartende **Weitergaben**
+  stehen; Einspruch/Ablehnung einer Erinnerung gilt für den ganzen Schritt, über jeden Start hinweg; ein Schritt `herkunft motor`
+  (aus Start/Weitergabe, nur im echten Betrieb entstanden) gibt auch weiter, wenn er vor einem wieder aufgenommenen echten Start
+  entstand.
+- **C Glocken pro Empfänger**: höchstens `max_glocken_pro_empfaenger_tag` (3) Motor-Glocken je Person und Berliner Tag
+  (`glocken_tag`); die Aktion wartet an ihrem Platz. Stufe 4 (ganze GF) zählt in `max_glocken_pro_lauf` als **eine** Einheit
+  (wartet nicht mehr endlos, wenn die GF größer ist). **Glättung**: ein Rückstandsschritt (Frist vor Beginn der Leiter) beginnt
+  bei Beginn + floor(Rang / N) Werktagen (Rang nach Frist, dann id): N Schritte starten pro Werktag statt alle zugleich. Die
+  Simulation wendet dieselbe Grenze an. Bank (30 Rückstandsschritte, GF 2 und 5, 6 Tage à 6 Läufe): je Person und Tag max. 3;
+  VW 3/3/3/3/3/3, VT ab Tag 2, EL ab Tag 3, jede GF-Person ab Tag 5 je 3; Stufe 4 läutet auch bei GF 5 > Plafond 4 (motor-2: VW
+  10–30 am ersten Tag, GF 5 nie).
+- **F**: die simulierte Weitergabe zählt nicht mehr in `neu` (im echten Betrieb entsteht sie in der Ausführung).
+- **G**: eine Erinnerung, deren Glocke die Tür nicht gesetzt hat (`kein_empfaenger`/`ohne_glocke`), gilt nicht als erledigt:
+  dieselbe Stufe startet beim nächsten Lauf neu (Schlüssel `:<n>`), sobald die Tür da ist; ohne Tür wird keine Erinnerung angelegt.
+- **H**: in der Simulation blockiert eine simulierte Erinnerung der **Stufe 1** („würde vorgeschlagen“) den Aufstieg wie im echten
+  Betrieb; nur Stufe ≥ 2 („würde läuten“) zählt als erledigt. Neue Zähler im Bericht und `letzte_zaehler`: `vorgeschlagen`
+  (Stufe-1-Aktionen) und `wuerde_laeuten` (Simulation: Empfänger, die geläutet würden); `glocken` bleibt die echt gesetzten.
+- **Für den Leitungs-Bildschirm (anderes Los)**: `netz_motor_lesen` listet nur `vorgeschlagen`/`wartet`; für „nicht mehr
+  verfolgen“ braucht er die offenen Schritte (`netz_motor_vorgaenge` offen) mit abgelehnten Schließungen (`zustand` abgelehnt /
+  eingespruch, `fakt_weg_am`), und die neuen Zähler.
+Bank: `src/lib/zwilling/__tests__/netz-motor-3-1201-pglite.test.js` (rot auf motor-2, grün mit 001500/001600; UTC und Berlin).

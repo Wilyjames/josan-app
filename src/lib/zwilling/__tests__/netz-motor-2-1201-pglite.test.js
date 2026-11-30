@@ -11,7 +11,7 @@
 //   R3a départ réel repris : rien de l'arriéré ne sonne, l'échelle repart de zéro ;
 //   R3b le palier compte les rappels réellement faits ; R3c stufen AN en cours d'échelle → palier 1 ;
 //   R3d Einspruch sur un rappel = l'échelle s'arrête ; R3e plafond en DESTINATAIRES ;
-//   mineures : cloche non posée ≠ ausgefuehrt ; fermeture refusée = étape fermée « abgelehnt » ;
+//   mineures : cloche non posée ≠ ausgefuehrt ; fermeture refusée = étape fermée « abgelehnt » (M9 (01.12) netz-motor-3 A : restée ouverte, hier : fermée) ;
 //   inverses : refus 55000 sous une clé netz:* AN ; ensuite corps de B à l'octet.
 // ============================================================
 import fs from "node:fs";
@@ -26,6 +26,12 @@ const N13 = lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql");
 const N14 = lies("migrations", "20261201001400_netz_motor_lauf_reserven.sql");
 const I13 = lies("rollback", "20261201001300_netz_motor_schutz_stufen_inverse.sql");
 const I14 = lies("rollback", "20261201001400_netz_motor_lauf_reserven_inverse.sql");
+const N15 = lies("migrations", "20261201001500_netz_motor_schutz_einstellungen_3.sql");   // M9 (01.12) netz-motor-3 : les fonctions redéfinies depuis (hier : sans)
+const N16 = lies("migrations", "20261201001600_netz_motor_lauf_reserven_3.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
+const I15 = lies("rollback", "20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
+const I16 = lies("rollback", "20261201001600_netz_motor_lauf_reserven_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
+/** M9 (01.12) netz-motor-3 : le corps en vigueur = celui du dernier fichier qui le pose (hier : NEU[name]) */
+const zuletzt = (name, alt) => korpus(N16, name) ?? korpus(N15, name) ?? alt;
 /** le corps (prosrc) d'une fonction tel qu'un fichier le pose */
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
@@ -114,10 +120,11 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
   it("⓪ diff des corps contre B : seules les fonctions redéfinies changent, chaque changement marqué « M9 (01.12) »", async () => {
     const liste = {};
     for (const name of NAMEN_B) {
-      const jetzt = (await eins("select prosrc s from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1", [name])).s;
+      const inDb = (await eins("select prosrc s from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1", [name])).s;   // M9 (01.12) netz-motor-3 : le corps posé (hier : « jetzt »)
       const alt = korpus(B, name);
-      if (!NEU[name]) { expect(jetzt, name).toBe(alt); continue; }
-      expect(jetzt, name).toBe(korpus(NEU[name], name));
+      if (!NEU[name]) { expect(inDb, name).toBe(zuletzt(name, alt)); continue; }   // M9 (01.12) netz-motor-3 (hier : toBe(alt))
+      expect(inDb, name).toBe(zuletzt(name, korpus(NEU[name], name)));   // M9 (01.12) netz-motor-3 : 001500/001600 redéfinissent après motor-2 (hier : toBe(korpus(NEU[name], name)))
+      const jetzt = korpus(NEU[name], name);   // M9 (01.12) netz-motor-3 : le diff B → motor-2 se lit dans les fichiers (le diff motor-2 → motor-3 : netz-motor-3-1201-pglite) (hier : le corps posé)
       const a = alt.split("\n"); const j = jetzt.split("\n");
       const weg = a.filter((l) => !j.includes(l)); const dazu = j.filter((l) => !a.includes(l));
       liste[name] = [weg.length, dazu.length];
@@ -281,7 +288,7 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
     await q("update public.profiles set drole = 'chefin' where id = $1", [KONTEN.statistiker.sub]);   // une 2e personne de la GF (inventée)
     const nGF = (await eins("select cardinality(public.netz_motor_empfaenger(4, 'verwaltung', $1::date)) n", [berlinHeute()])).n;
     expect(nGF).toBeGreaterThanOrEqual(2);
-    expect(await als("chefin", "select public.netz_motor_einstellungen_setzen($1::jsonb, 'banc', $2) r", [JSON.stringify({ max_glocken_pro_lauf: nGF }), (await eins("select version from public.netz_motor_einstellungen")).version])).toMatchObject({ werte: { max_glocken_pro_lauf: nGF } });
+    expect(await als("chefin", "select public.netz_motor_einstellungen_setzen($1::jsonb, 'banc', $2) r", [JSON.stringify({ max_glocken_pro_lauf: 1 }), (await eins("select version from public.netz_motor_einstellungen")).version])).toMatchObject({ werte: { max_glocken_pro_lauf: 1 } });   // M9 (01.12) netz-motor-3 C : le palier 4 compte UNE unité « GF » ; plafond 1 = un seul des deux gestes passe (hier : max_glocken_pro_lauf = nGF)
     const v = await vorgang("bauabnahme", "b3e");
     for (const [k, p] of [["banc:r3e:4", 4], ["banc:r3e:1", 1]]) {
       await q(`insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, palier, stufe, zustand, faellig_ab, erstellt_am)
@@ -289,14 +296,14 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
     }
     const g0 = await glocken();
     const r = await ticken();
-    expect(await glocken() - g0).toBeLessThanOrEqual(nGF);   // hier : 1 + nGF
+    expect(await glocken() - g0).toBeLessThanOrEqual(nGF);   // hier : 1 + nGF — M9 (01.12) netz-motor-3 C : un geste sur deux, le palier 4 (nGF cloches, une unité) ou le palier 1
     expect(r.glocken).toBe(await glocken() - g0);
     expect(r.gekappt).toBeGreaterThan(0);
     await q("update public.netz_motor_aktionen set zustand = 'hinfaellig', faellig_ab = null, erledigt_am = now() where schluessel like 'banc:r3e:%' and zustand = 'wartet'");
     await zu(v);
   });
 
-  it("mineures · cloche non posée (porte absente) ≠ ausgefuehrt ; fermeture refusée = étape fermée « abgelehnt », tracée", async () => {
+  it("mineures · cloche non posée (porte absente) ≠ ausgefuehrt ; fermeture refusée = étape restée ouverte", async () => {   // M9 (01.12) netz-motor-3 A (hier : « fermeture refusée = étape fermée « abgelehnt », tracée »)
     await ausgang({ "netz:testmodus_1201": "aus", "netz:stufen_1201": "an" });
     expect(await als("chefin", "select public.netz_motor_stufe_setzen('ablauf', 'arbeitsunfall', 'weitergeben', 3, 'banc') r")).toMatchObject({ stufe: 3 });
     const w = (await eins(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, stufe, zustand, faellig_ab)
@@ -318,7 +325,7 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
     expect(a.zustand).toBe("vorgeschlagen");
     expect(await als("chefin", "select public.netz_motor_entscheiden($1, 'nein') r", [a.id])).toEqual({ id: a.id, zustand: "abgelehnt" });
     expect(await eins("select stand, grund, geschlossen_von from public.netz_motor_vorgaenge where id = $1", [a.vorgang_id]))
-      .toEqual({ stand: "geschlossen", grund: "abgelehnt", geschlossen_von: GF });   // hier : offen, à vie
+      .toEqual({ stand: "offen", grund: null, geschlossen_von: null });   // M9 (01.12) netz-motor-3 A : « nein » = l'étape reste ouverte et suivie ; arrêter = nicht_mehr_verfolgen (hier : geschlossen, abgelehnt, GF)
   });
 
   it("R3a · départ réel repris (après le mode test) : l'arriéré ne sonne pas, l'échelle repart de zéro à echt_seit", async () => {
@@ -362,6 +369,7 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
       expect(e?.code).toBe("55000");
     }
     await schalter({ "netz:motor_1201": "aus", "netz:stufen_1201": "aus", "netz:testmodus_1201": "aus" });
+    await db.exec(I16); await db.exec(I15);   // M9 (01.12) netz-motor-3 : les inverses de 001600/001500 d'abord (hier : sans)
     await db.exec(I14); await db.exec(I13);
     for (const name of Object.keys(NEU)) {
       expect((await eins("select prosrc s from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1", [name])).s, name)
