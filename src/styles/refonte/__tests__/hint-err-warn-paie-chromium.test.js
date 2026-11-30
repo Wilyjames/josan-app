@@ -2,7 +2,8 @@
 //  M9 (30.11.2026) — `hint err` ET `hint warn` : DEUX CLASSES SANS AUCUNE RÈGLE (ni styles.js ni la refonte). L'erreur ou
 //  l'avertissement s'affichait donc comme une note neutre (même défaut que Verbandbuch.jsx:38 avant le train48). Correctif :
 //  `hint err` → `hint rot` (l'erreur), `hint warn` → `hint orange` (l'avertissement, comme la couche HINTORANGE), sur la même
-//  ligne, avec un commentaire en fin de ligne ; aucune feuille ne change : chaque racine a déjà sa règle.
+//  ligne, avec un commentaire en fin de ligne ; aucune feuille ne change : chaque racine a déjà sa règle. Décision de la
+//  coordination (30.11) : le bandeau ③ est une ERREUR (liste inconnue, risque au 15) : `hint warn` → `hint rot`.
 //   ① ZuschlagSaetze.jsx:96 (role="alert") — le VRAI composant (rolldown), amené en erreur par un vrai geste (une Art choisie,
 //      un Satz vide, « Übernehmen »), dans KonditionenTab (LohnBereich.jsx:2764 .rf-lohn-auto > :2218 .kf-lt.stk marqué
 //      data-rf-form par le VRAI useWurzelMarke de :1918/:2340) : attendu l'erreur Lohn (lohn.js:69), posée là par
@@ -11,7 +12,7 @@
 //      (« umwandeln » sans le droit), dans App.jsx#LohnMonatView (:16663 .rf-lohn-monat > :16912 fieldset.zs-lesend >
 //      ZuschlagConfig :16018-:16021 > table.zr-regeln > td.zr-name :16032) : attendu l'erreur Lohn (lohn.js:69).
 //   ③ LohnabzuegeTab.jsx:473 (role="alert", « konnte nicht gelesen werden ») — balisage exact (garde ⑤), sous .rf-lohn-auto
-//      (LohnBereich.jsx:2799) : attendu l'avertissement Lohn (lohn.js:70), comme les bandeaux de lecture de HINTORANGE.
+//      (LohnBereich.jsx:2799) : attendu l'erreur Lohn (lohn.js:69), même mesure que ①.
 //   ④ AbwesenheitenView.jsx:180 (role="status") et UrlaubArbeitHinweis.jsx:28 (role="status") — balisage exact, sous
 //      .rf-komm-abw (AbwesenheitenView.jsx:525/:562) et à même .content (App.jsx:5878/:5891) : attendu l'avertissement de la
 //      maison (styles.js:5241-5242), que kommunikation.js:87 laisse passer (`div.hint:not(.orange)`).
@@ -52,7 +53,7 @@ const ABW = "src/modules/abwesenheit/components/AbwesenheitenView.jsx";
 const UAH = "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";
 const FLH = "src/modules/stammdaten/FicheLueckenHinweis.jsx";
 
-// La classe d'un site, lue dans SA ligne (balisage exact : base → `hint warn`, pointe → `hint orange`).
+// La classe d'un site, lue dans SA ligne (balisage exact : base → `hint warn`, pointe → `hint rot` pour ③, `hint orange` pour ④).
 const klasseAus = (rel, n, testid) => {
   const m = zeile(rel, n).match(new RegExp(`<div className="([^"]+)"[^>]*data-testid="${testid}"`));
   if (!m) throw new Error(`${rel}:${n} : div[data-testid=${testid}] introuvable`);
@@ -169,8 +170,8 @@ const SITES = [
     pfad: /^div\.app-bg > div\.shell > main\.main > div\.content > div\.rf-lohn-auto > div\.kf-lt\.stk > section\.sec > div\.sec-b > div\.hint\.(rot|err)$/ },
   { name: "ZuschlagRegelZusatz.jsx:85", sel: '#lohn-monat [data-testid="uez-falsch"] > [role="alert"]', ziel: "lohn-rot", jeton: "mon",
     pfad: /^div\.app-bg > div\.shell > main\.main > div\.content > div\.rf-lohn-monat\.rf-lohn-monat-alt > fieldset\.zs-lesend > div > section\.sec > div\.sec-b > div\.tbl-wrap\.ts-karten\.zr-wrap > table\.tbl\.tbl-karten\.zr-regeln > tbody > tr > td\.zr-name > div\.fns\.zr-uez > div\.hint\.(rot|err)$/ },
-  { name: "LohnabzuegeTab.jsx:473", sel: '#lohn-abzuege [data-testid="vorschuss-nicht-lesbar"]', ziel: "lohn-orange", jeton: "abz",
-    pfad: /^div\.app-bg > div\.shell > main\.main > div\.content > div\.rf-lohn-auto > section\.sec > div\.sec-b > div\.hint\.(orange|warn)$/ },
+  { name: "LohnabzuegeTab.jsx:473", sel: '#lohn-abzuege [data-testid="vorschuss-nicht-lesbar"]', ziel: "lohn-rot", jeton: "abz", note: "#lohn-abzuege [data-m=note]",
+    pfad: /^div\.app-bg > div\.shell > main\.main > div\.content > div\.rf-lohn-auto > section\.sec > div\.sec-b > div\.hint\.(rot|warn)$/ },
   { name: "AbwesenheitenView.jsx:180", sel: '#abw > [data-testid="einsatzfreigaben-nicht-geladen"]', ziel: "maison-orange",
     pfad: /^div\.app-bg > div\.shell > main\.main > div\.content > div\.kf-lt\.stk\.rf-komm\.rf-komm-abw > div\.hint\.(orange|warn)$/ },
   { name: "UrlaubArbeitHinweis.jsx:28 (AbwesenheitenView.jsx:562)", sel: "#uah-abw", ziel: "maison-orange",
@@ -178,7 +179,8 @@ const SITES = [
   { name: "UrlaubArbeitHinweis.jsx:28 (App.jsx:5878/:5891)", sel: "#uah-content", ziel: "maison-orange",
     pfad: /^div\.app-bg > div\.shell > main\.main > div\.content > div\.hint\.(orange|warn)\.no-print$/ },
 ];
-const NOTEN = { "lohn-rot": null, "lohn-orange": "#lohn-abzuege [data-m=note]", "maison-orange": "#abw [data-m=note]" };
+// la note voisine, par cible (ou par site, `note`) : plus aucun site ne vise l'avertissement Lohn (③ est passé à l'erreur, 30.11).
+const NOTEN = { "lohn-rot": null, "maison-orange": "#abw [data-m=note]", ...Object.fromEntries(SITES.filter((s) => s.note).map((s) => [s.name, s.note])) };
 
 async function messen(k) {
   const ctx = await c.browser.newContext({ viewport: { width: k.breite, height: k.hoehe }, hasTouch: k.pouce, isMobile: k.pouce });
@@ -266,7 +268,8 @@ describe("①②③④ l'erreur en rouge, l'avertissement en orange, sous la rac
           expect(x.groesse, `${w} : taille (12.5px de la planche, plancher --fs-sm)`).toBe(j.groesse);
           expect(x.groesse).toBe(k.pouce ? "13px" : "12.5px");
         }
-        const nt = NOTEN[s.ziel] && m.noten[s.ziel];
+        const nk = s.note ? s.name : s.ziel;
+        const nt = NOTEN[nk] && m.noten[nk];
         if (nt) { expect(x.fond, `${w} : pas le fond de la note voisine`).not.toBe(nt.fond); expect(x.farbe, `${w} : pas la couleur de la note voisine`).not.toBe(nt.farbe); }
       }, 90000);
     }
@@ -291,7 +294,7 @@ describe("⑤ garde statique", () => {
     const OR = "M9 \\(30\\.11\\) : hint orange, l'avertissement de la maison, comme la couche HINTORANGE \\(hier : hint warn, sans règle\\)( \\*/\\})?$";
     L(ZS, 96, new RegExp(`^\\{fehler\\.length > 0 && <div className="hint rot" role="alert" data-testid="zs-fehler">.*</div>\\}${ROT}`));
     L(ZRZ, 85, new RegExp(`^\\{fehler && <div className="hint rot" role="alert">\\{tt\\(fehler\\)\\}</div>\\}${ROT}`));
-    L(LAT, 473, new RegExp(`^\\{vq\\.isError && <div className="hint orange" role="alert" data-testid="vorschuss-nicht-lesbar">.*\\{/\\* ${OR}`));
+    L(LAT, 473, new RegExp(`^\\{vq\\.isError && <div className="hint rot" role="alert" data-testid="vorschuss-nicht-lesbar">.*\\{/\\* M9 \\(30\\.11\\) : hint rot, l'erreur de la maison \\(hier : hint warn, sans règle\\) \\*/\\}$`));
     L(ABW, 180, new RegExp(`^if \\(q\\.isError\\) return <div className="hint orange" role="status" data-testid="einsatzfreigaben-nicht-geladen">.*return null;   // ${OR}`));
     L(UAH, 28, new RegExp(`^<div className="hint orange no-print" data-testid="urlaub-arbeit-hinweis" role="status">\\{/\\* ${OR}`));
   });
@@ -344,7 +347,9 @@ function hintFehlerPaieUnveraendert() { const b = git("show", `${BASIS}:src/styl
 const JSX = [ZS, ZRZ, LAT, ABW, UAH];
 const basisDa = git("cat-file", "-e", `${BASIS}^{commit}`) != null;
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
-const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/   \/\/ M9 \(30\.11\) : .*$/, "").replace('className="hint rot"', 'className="hint err"')
+const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/   \/\/ M9 \(30\.11\) : .*$/, "")
+  .replace('<div className="hint rot" role="alert" data-testid="vorschuss-nicht-lesbar">', '<div className="hint warn" role="alert" data-testid="vorschuss-nicht-lesbar">')
+  .replace('className="hint rot"', 'className="hint err"')
   .replace(/className="hint orange( no-print)?"/, 'className="hint warn$1"');
 
 describe("⑥ garde d'invariance de la paie (condition de la coordination)", () => {
