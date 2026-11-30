@@ -101,7 +101,7 @@ describe("le jeton `--auf-akzent`, et où il est déclaré", () => {
         }
       }
     }
-  });
+  }, 60000);   // M9 (01.12) : seize cascades de la feuille entière (avant et après) : 13,6 s seul, plus de 20 s sous charge, la limite de vite.config.js:189 (hier : la limite par défaut, 20 s)
 
   it("LES VINGT-SIX AUTRES RESTENT EN DUR, et c'est assumé", async () => {
     // Je n'ai converti que ce que j'avais déjà touché aujourd'hui, pour que
