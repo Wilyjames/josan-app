@@ -96,16 +96,16 @@ export const planSendenEinsaetze = (week) =>
  *  envoyée (`state:wa`), ou semaine entièrement passée (variante b, lecture
  *  seule). Semaine illisible → non (« aucune exception »). Fonction pure.
  */
-export function glockeFuerMaGesendet({ tag, name, waState, heute }) {
-  if ((waState || {})[wKey(tag, name)]) return true;
+export function glockeFuerMaGesendet({ tag, name, waState, heute, maId = null }) {
+  if ((waState || {})[wKey(tag, name)] || waMaIdWoche(waState, tag, maId)) return true;   // M9 B6bis-2 (30.11) : AUSSI la semaine envoyée à la maId de la Schicht (« <tag>#<maId> », un jour au moins), une seule réponse quand la clé par nom ET la clé « # » existent (hier : la clé par nom seule)
   const mo = montagVonWeekTag(tag);
   if (!mo) return false;
   return berlinTagPlus(isoDay(mo), 6) < (heute || heuteIso());
 }
 
-export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
+export function schichtFreigegeben({ tag, monday, name, waState, heute, maId = null }) {
   void monday; void heute;
-  return !!(waState || {})[wKey(tag, name)];
+  return !!(waState || {})[wKey(tag, name)] || !!waMaIdWoche(waState, tag, maId == null ? sitzungsMaId() : maId);   // M9 B6bis-2 (30.11) : AUSSI la semaine envoyée à la maId (donnée, ou celle de la session Mitarbeiter : sa part de state:wa ne porte que SES clés « # », 960100) (hier : le nom seul — la case réécrite sous une autre graphie restait visible mais « noch nicht freigegeben »)
 }
 
 /**
@@ -229,7 +229,7 @@ export function zelleSichtbar(arg) {
  *  reste en lecture seule (elle est déjà confirmée). */
 export function zelleBestaetigbar(arg) {
   const { week, block, d, zellName, waState, heute, streng = nachVersandStrengAn() } = arg;   //  12.11 · « an » : le juge du serveur SANS l'exception du jour passé (20261111430000)
-  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  const gesendet = (waState || {})[wKey(week && week.tag, zellName)]; if (!gesendet && waMaIdGesendet(waState, week, block, d, arg.pi, zellName)) return zellUrteil(arg) !== "unsichtbar";   // M9 B6bis-2 (30.11) : la case jugée par SA maId (même règle que zellUrteil, δ : ce jour-là — son sid — envoyé à cette maId) est confirmable dès qu'elle est visible ; un jour ajouté après l'envoi (sid absent) ne l'est pas (hier : le nom ACTUEL de la case seul — visible par la maId, jamais confirmable)
   if (!gesendet || zellUrteil(arg) === "unsichtbar") return false;
   if (hatKopieInWoche(week, namensSchluessel(zellName))) return !streng || !!kopieVon(((block && block.days) || [])[d], namensSchluessel(zellName));   //  « an » : SA copie sur CETTE case, jour passé ou non
   const montag = berlinTag(week && week.monday);
@@ -262,7 +262,7 @@ export function weltFuerMa(data, name, waState, heute) {
           if (!zellName) return z;
           const u = zellUrteil({ week: w, block: b, d, zellName, waState: ws, heute: h, bi, pi });
           //  07.11 (train 24) : visible ne veut pas dire confirmable.
-          if (u !== "unsichtbar" && !zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
+          if (u !== "unsichtbar" && !zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h, pi })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);   // M9 B6bis-2 (30.11) : la ligne `pi` voyage, comme pour zellUrteil (hier : sans pi, la case vue par la maId restait en lecture seule)
           if (u === "aktuell") return z;
           pGeaendert = true;
           if (u === "unsichtbar") return {};   //  sa case n'existe pas (encore) pour lui
@@ -1068,3 +1068,24 @@ export function waMaIdGesendet(waState, week, block, d, pi, zellName) {
   if (!v || typeof v !== "object" || !Array.isArray(v.s) || !D || !D.sid || !v.s.includes(D.sid)) return null;
   return typeof v.am === "string" && v.am ? v.am : null;
 }
+
+// ============================================================
+//  M9 B6bis-2 (30.11.2026) — LA CONFIRMATION SUIT LA VISIBILITÉ PAR maId.
+//  zellUrteil (δ) montre la case envoyée à SA maId ; zelleBestaetigbar, schichtFreigegeben
+//  et glockeFuerMaGesendet la jugent désormais de même. Au grain de la SEMAINE (porte du
+//  plan, cloche) : une clé « <tag>#<maId> » qui porte au moins un jour. Au grain de la CASE
+//  (zelleBestaetigbar) : waMaIdGesendet, sid compris.
+// ============================================================
+/** L'heure d'envoi de la semaine `tag` à `maId` (« <tag>#<maId> » → { am, s: [≥ 1 sid] }), ou null. */
+export function waMaIdWoche(waState, tag, maId) {
+  const id = String(maId == null ? "" : maId).trim();
+  if (!tag || !id) return null;
+  const v = (waState || {})[waMaIdKey(tag, id)];
+  return v && typeof v === "object" && Array.isArray(v.s) && v.s.length && typeof v.am === "string" && v.am ? v.am : null;
+}
+/** La maId de la session quand c'est un Mitarbeiter (sa part de state:wa ne porte que SES clés « # ») ; sinon null. */
+function sitzungsMaId() {
+  const a = akteurDerSitzung();
+  return a && a.drole === "mitarbeiter" && a.maId ? String(a.maId) : null;
+}
+import { verlaufAkteur as akteurDerSitzung } from "../../lib/akteurKarte.js";   // M9 B6bis-2 (30.11) : l'acteur sans le journal (aucun import en retour)
