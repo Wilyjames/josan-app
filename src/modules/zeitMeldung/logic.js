@@ -117,6 +117,7 @@ export function meineZeitMeldungen(antraege, name) {
 /** Le statut en clair, pour le Mitarbeiter. */
 export function zeitMeldungStatus(a) {
   const s = String((a && a.status) || "").trim();
+  if ((s === "genehmigt" || s === "angenommen") && a.folge && a.folge.erledigtAm) return { text: "erledigt", c: "g" };   // M3 L2 vague 2 (C09) : la suite faite (folge.js, sous zeit:meldung_folge_1130 — sans elle, la marque n'existe pas)
   if (s === "genehmigt" || s === "angenommen") return { text: a.typ === REKLAMATION ? "angenommen — wird korrigiert" : "angenommen — wird eingeplant", c: "g" };
   if (s === "erledigt") return { text: "erledigt", c: "g" };
   if (s === "abgelehnt") return { text: "abgelehnt", c: "r", grund: (a && (a.entscheidGrund || a.grund)) || "" };
