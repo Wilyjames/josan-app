@@ -19,7 +19,7 @@ async function kv(wert) {
     on conflict (key) do update set value = excluded.value, version = excluded.version`, [JSON.stringify(wert), ver]);
 }
 const lauf = async () => (await eins(db, "select public.aufgabe_eskalation_fuehren($1::timestamptz) r", [JETZT])).r;
-const zeile = () => eins(db, "select zurueckgezogen_am is null lebt, gelesen_am from public.notifications where quelle_id = 'aufgabe-eskal:e1:teamleiter' and empfaenger_id = $1", [KONTEN.tom.sub]);
+const zeile = () => eins(db, "select zurueckgezogen_am is null lebt, gelesen_am from public.notifications where quelle_id = 'aufgabe-eskal:e1:teamleiter:lohn' and empfaenger_id = $1", [KONTEN.tom.sub]);
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
@@ -34,7 +34,7 @@ describe("L7 v2 · C43 · une escalade retirée reste retirée", () => {
     await kv({ todos: [todo("offen")] });
     expect(await lauf()).toMatchObject({ lauf: "gelaufen", geschrieben: 1 });
     await db.exec(`select set_config('josan.intern', 'on', false);
-      update public.notifications set gelesen_am = '2026-12-10T09:30:00Z' where quelle_id = 'aufgabe-eskal:e1:teamleiter';
+      update public.notifications set gelesen_am = '2026-12-10T09:30:00Z' where quelle_id = 'aufgabe-eskal:e1:teamleiter:lohn';
       select set_config('josan.intern', '', false);`);
     await kv({ todos: [todo("in_arbeit")] });
     expect(await lauf()).toMatchObject({ zurueckgezogen: 1 });
