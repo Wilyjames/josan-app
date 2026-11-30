@@ -2322,6 +2322,16 @@
    "fiche": "docs/schalter/koordination-eskalation-episode-1130.md",
    "migration": "20261130198200_g4_eskalation_episode.sql",
    "bemerkung": "30.11 (M3 vague 4 G4, point 4a, C43) : garde neuve, AUS (clé absente). AN = l'id d'une escalade porte l'épisode (uebergabeAm, forme toISOString) : une tâche rendue au porteur d'avant (A → B → A) est de nouveau escaladée — serveur (aufgabe_eskalation_soll) et navigateur (ereignisse.js aufgabeEskalationId), parité. Après koordination:eskalation_ab_uebergabe_1130."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "koordination:uebergabe_am_garde_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/koordination-uebergabe-am-garde-1130.md",
+   "migration": "20261130198300_g4_uebergabe_am_garde.sql",
+   "bemerkung": "30.11 (M3 vague 4 G4, point 4b, C43) : garde neuve, AUS (clé absente). AN = trg_18 (app_state_gf03_zuweisen) refuse un uebergabeAm neuf ou plus récent qui n'a pas la forme toISOString, qui dépasse now() + 5 min, ou qui arrive sans changement de porteur ; ce que todoSpeichern écrit passe. Aucun déclencheur neuf."
   }
  ]
 }
