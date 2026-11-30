@@ -36,6 +36,7 @@ const { G } = globalThis.__lnfgRest || (globalThis.__lnfgRest = await import("..
 
 const MIG = "20261130195000_ma_ln_fileid_eigene_datei.sql";
 const MIG196 = "20261130196000_ma_ln_bedingung3_zitiert.sql";
+const SPAETER = ["20261130198500_g4_ln_dateien_bedingung3.sql"];   // G4 : redéfinit la même fonction sur le corps de 196000 — hors des mondes SANS
 const OHNE = process.env.LNFG_OHNE === "1";
 const OHNE196 = OHNE || process.env.LNFG_OHNE_196 === "1";
 const K = "state:ln";
@@ -125,7 +126,7 @@ const START = {
 
 beforeAll(async () => {
   for (const k of ["warn", "log", "info", "error"]) vi.spyOn(console, k).mockImplementation(() => {});
-  G.db = await baseAufbauen({ ohne: OHNE ? [MIG, MIG196] : OHNE196 ? [MIG196] : [] });
+  G.db = await baseAufbauen({ ohne: OHNE ? [MIG, MIG196, ...SPAETER] : OHNE196 ? [MIG196, ...SPAETER] : [] });
   await G.db.exec("set session_replication_role = replica");
   await G.db.exec("delete from public.role_permissions");
   await G.db.query("insert into public.role_permissions (rolle, permission) select (r ->> 0)::public.rolle, r ->> 1 from jsonb_array_elements($1::jsonb) r on conflict do nothing", [JSON.stringify(ROLLEN.zeilen)]);
