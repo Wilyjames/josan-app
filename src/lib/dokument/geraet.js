@@ -16,6 +16,7 @@
 // ============================================================
 
 import { pdfjsLaden } from "../pdfjsLaden.js";
+import { dateiAusgeben } from "../dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune
 
 /**
  *  La pièce `{ name, type, data }` (data URL) rendue en `Blob`.
@@ -68,17 +69,13 @@ export async function pdfTeilen(datei, { titel = "", text = "" } = {}) {
 }
 
 /** Le téléchargement, par une URL de Blob : une data URL est ignorée par
- *  certains navigateurs mobiles pour l'attribut `download`. */
+ *  certains navigateurs mobiles pour l'attribut `download`.
+ *  MOBIL-B (30.11.2026) : par la porte de sortie commune — au téléphone (PWA
+ *  iOS comprise) la fenêtre de partage, sinon le lecteur intégré ; au bureau
+ *  le même lien `download` qu'hier. La même pièce, octet pour octet. */
 export async function pdfHerunterladen(datei) {
   const blob = await alsBlob(datei);
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = datei.name || "Dokument.pdf";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  await dateiAusgeben({ blob, name: datei.name || "Dokument.pdf" });
   return true;
 }
 
@@ -255,14 +252,8 @@ export async function pdfLeserOeffnen(datei) {
 export function textHerunterladen({ name, text, type = "application/json" } = {}) {
   const inhalt = String(text == null ? "" : text);
   if (!inhalt) throw new Error("Keine Daten zum Herunterladen");
-  const url = URL.createObjectURL(new Blob([inhalt], { type }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name || "Datei.txt";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  // MOBIL-B (30.11.2026) : la porte de sortie commune ; au bureau, le lien `download` d'hier, synchrone.
+  dateiAusgeben({ blob: new Blob([inhalt], { type }), name: name || "Datei.txt" }).catch(() => {});
   return true;
 }
 
