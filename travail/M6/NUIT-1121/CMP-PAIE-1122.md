@@ -935,3 +935,17 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - staging 17:58Z (1306), cmp IDENTIQUE ;
   - prod 18:04Z (1295→1298, égal à la cible), cmp IDENTIQUE, +5 : 0 erreur.
 - Effet attendu de « Letzte 7 Tage » : 9 personnes, affichées à jour un lundi, apparaissent avec un manque. La vue est réservée à la direction.
+
+## 18:29–18:42Z — G4 : migrations posées, une clé allumée
+- Relecture indépendante de m3/v4-g4 @7d9b5b0033 : GO avec réserves, qui portent sur l'allumage, pas sur la pose.
+  - Corps de départ égaux à la prod pour les 7 fonctions ; inverses exacts ; aucun DELETE ; comportement identique sous AUS.
+  - Points sans clé (2) 198100 et (6) 198500 : effet nul re-mesuré.
+  - Retour arrière : inverse de 198400 PUIS inverse de 198100.
+- Migrations 198000 à 198500 : staging 18:29–18:30Z, prod 18:30–18:31Z, dans l'ordre.
+- `fuhrpark:tuev_periode_server_1130` → an :
+  - staging 18:33Z, cmp IDENTIQUE ;
+  - prod 18:36Z : 1298→1299, égal à la cible ; cmp IDENTIQUE (4b191f4a) ; +5 : 0 erreur.
+- Clés G4 encore AUS :
+  - `koordination:eskalation_episode_1130` et `komm:quittung_einmal_1130` : avec le front du train59 (ereignisse.js, quittungAuto) ;
+  - `glocke:meneurs_keine_auferstehung_1130` : seulement après G4-fix (stade 1 au renvoi de semaine) ;
+  - `koordination:uebergabe_am_garde_1130` : seulement après G4-fix (neutraliser au lieu de refuser, pour le rejeu hors ligne).
