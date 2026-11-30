@@ -91,9 +91,9 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
   const eintrag = (v) => {
     const t = vorschlagText(v, { modelle, funktionen });
     return (
-      <li key={v.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-netz-art={t.art}>
+      <li key={v.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-netz-art={t.art} data-ablauf={v.ablauf_id || undefined}>
         <div className="tb-ablauf-titel"><span className="tb-ablauf-stand">{tt(ART_TEXT[t.art] || t.art)}</span>{" · "}{t.titel}</div>
-        <div className="tb-ablauf-name">{tt("Anlass")}: {t.anlass}{" · "}{tt("Quelle")}: {t.quelle}{datumDe(v.erstellt_am) ? ` · ${tt("seit")} ${datumDe(v.erstellt_am)}` : ""}</div>
+        <div className="tb-ablauf-name" title={t.anlassRoh || undefined} data-anlass={t.anlassRoh || undefined}>{tt("Anlass")}: {tt(t.anlass)}{" · "}{tt("Quelle")}: {tt(t.quelle)}{datumDe(v.erstellt_am) ? ` · ${tt("seit")} ${datumDe(v.erstellt_am)}` : ""}</div>{/* G2 (vague 4) : l'Anlass en mots ; l'Anlass brut en attribut seulement (title, data-anlass) */}
         {t.wenn ? <div className="tb-ablauf-name">{tt("Bedingung")}: {t.wenn}</div> : null}
         {t.art !== "starten" ? <div className="tb-hinweis">{tt("„Annehmen“ vermerkt nur die Entscheidung; den Schritt erledigt der laufende Ablauf.")}</div> : null}
         {t.vorlageFehlt ? <div className="tb-fehler">{tt("Die Vorlage dieses Ablaufs fehlt oder ist archiviert.")}</div> : null}
