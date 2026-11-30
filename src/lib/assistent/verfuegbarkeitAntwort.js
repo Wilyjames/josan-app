@@ -60,7 +60,7 @@ export async function verfuegbarkeitBeantwortet({ maId, name = "", datum, repo =
   if (!txt(maId) || !txt(datum)) return { lauf: "ohne_kennung" };
   const basis = verfAnfrageId(txt(maId), txt(datum));
   // F1 (C25) : toutes les demandes ouvertes du jour, quel que soit leur instant (le Mitarbeiter relit SES cloches)
-  let ids = [], entfernt = 0;
+  let ids, entfernt;
   try {
     const r = await repo.raeumeAuf({ praefix: basis, typen: [VERF_ANFRAGE_TYP], sollIds: [] });
     ids = ((r && r.ids) || []).filter((id) => id === basis || String(id).startsWith(basis + ":"));
