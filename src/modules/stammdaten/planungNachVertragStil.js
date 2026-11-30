@@ -24,7 +24,7 @@ export const PLANUNG_NACH_VERTRAG_CSS = [
   ".wchip.kontingent-knopf{cursor:pointer;border:0;font:inherit;font-size:inherit}",
   ".wchip.kontingent-knopf:focus-visible{outline:2px solid var(--st-ok);outline-offset:2px}",
   ".kontingent-anker{position:relative;display:inline-block;max-width:100%}",
-  ".card.kontingent-panel{position:fixed;z-index:1200;max-height:calc(100vh - 2rem);overflow-y:auto;",
+  ".card.kontingent-panel{position:fixed;z-index:1200;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow-y:auto;",
   "background:var(--flaeche-hoch);box-shadow:var(--sh-3);display:grid;gap:var(--sp-2);text-align:left;white-space:normal}",
   ".kontingent-panel dl{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-1) var(--sp-2);margin:0}",
   ".kontingent-panel dt{color:var(--tx-muted);font-size:var(--fs-xs)}",
