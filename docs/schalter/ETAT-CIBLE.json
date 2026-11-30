@@ -2255,6 +2255,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "antraege:gespraech_termin_3_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/antraege-gespraech-termin-3-1201.md",
+   "migration": "20261201000200_gespraech_termin_3.sql",
+   "bemerkung": "01.12 (M9, C24-3) : garde neuve, AUS (null = clé absente) ; seule la valeur an fait sonner (info) le décideur qui a posé le Termin quand le MA confirme, retire cette cloche au déplacement ou à l'annulation, et plafonne les déplacements à 5 par Termin (54000, valeur proposée par M9). Sans effet si antraege:gespraech_termin_2_1201 ou antraege:gespraech_termin_ma_1130 est AUS. L'écran ne lit pas la clé (il traduit seulement le refus 54000)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "antraege:gespraech_termin_ma_1130",
    "prod": null,
    "staging": null,
