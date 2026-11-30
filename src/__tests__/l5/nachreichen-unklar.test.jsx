@@ -71,8 +71,6 @@ const alle = (el, f, out = []) => {
   if (el.props) { if (f(el)) out.push(el); alle(el.props.children, f, out); }
   return out;
 };
-const text = (e) => [].concat(e.props.children).flat(9).filter((x) => typeof x === "string").join("");
-const knopf = (tree, re) => alle(tree, (e) => e.type === "button" && re.test(text(e)));
 const fpLeer = () => ({ laedt: false, fehler: null, fahrzeuge: [], panneMelden: spy.panne, fahrzeugAnfrageStellen: spy.anfrage });
 
 beforeEach(() => {
@@ -86,27 +84,7 @@ const tief = (e) => { if (e == null || typeof e === "boolean") return ""; if (ty
   return e.props ? tief(e.props.children) : ""; };
 const nachweisKarte = (tree) => alle(tree, (e) => e.type === "section" && e.props.id === "pf-nachw")[0];
 
-const netzWeg = () => Object.assign(new TypeError("Failed to fetch"), {});
-const serverNein = () => Object.assign(new Error("Datei zu groß"), { status: 413 });
 const FOTO = { name: "fuehrerschein.jpg", type: "image/jpeg" };
-const nwTasten = (tree) => {
-  const karte = nachweisKarte(tree);
-  return {
-    karte,
-    name: alle(karte, (e) => e.type === "input" && e.props.id === "nwN")[0],
-    datei: alle(karte, (e) => e.type === "input" && e.props.type === "file" && e.props["data-anker"] !== "nachweis-datei-nachreichen")[0],
-    speichern: alle(karte, (e) => e.type === "button" && e.props["data-anker"] === "mitarbeiter-nachweise")[0],
-  };
-};
-async function nachweisMitFoto(p) {
-  let t = nwTasten(Profil(p));
-  t.name.props.onChange({ target: { value: "Führerschein Klasse B" } });
-  t = nwTasten(Profil(p));
-  t.datei.props.onChange({ target: { files: [FOTO], value: "x" } });
-  t = nwTasten(Profil(p));
-  await t.speichern.props.onClick();
-  await ruhe();
-}
 const VERW = (maDokumente) => ({ schulungen: [], dokumentTypen: [], maDokumente });
 async function mitVerwaltung(p, verw, glocken = []) {
   spy.sGet.mockImplementation(async (k, fb) => (k === UNTERWEISUNG_QUELLE ? verw : fb));
