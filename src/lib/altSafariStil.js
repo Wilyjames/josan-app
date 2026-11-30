@@ -418,7 +418,7 @@ export function installieren(win = typeof window !== "undefined" ? window : null
     win.fetch(u.href, { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : "")).catch(() => "").then((text) => {
       if (!text || !el.isConnected || !muster.test(text)) { zwilling.delete(el); return; }
       zwilling.delete(el);
-      anhaengen(el, urlsAbsolut(umbau(text), u.href));
+      try { anhaengen(el, urlsAbsolut(umbau(text), u.href)); } catch { /* l'originale reste allumée */ }
     });
   };
   const sehen = (n) => {
@@ -434,14 +434,16 @@ export function installieren(win = typeof window !== "undefined" ? window : null
   };
   const beob = new win.MutationObserver((liste) => {
     for (const r of liste) {
-      if (r.type === "characterData") { const p = r.target.parentNode; if (p && p.tagName === "STYLE") stil(p); continue; }
-      if (r.target && r.target.tagName === "STYLE") { stil(r.target); continue; }
-      for (const n of r.addedNodes) sehen(n);
-      for (const n of r.removedNodes) weg(n);
+      try {   // une feuille illisible ne coûte que sa jumelle : l'originale reste allumée, les suivantes sont traitées
+        if (r.type === "characterData") { const p = r.target.parentNode; if (p && p.tagName === "STYLE") stil(p); continue; }
+        if (r.target && r.target.tagName === "STYLE") { stil(r.target); continue; }
+        for (const n of r.addedNodes) sehen(n);
+        for (const n of r.removedNodes) weg(n);
+      } catch { /* rien : la feuille d'origine reste telle quelle */ }
     }
   });
   beob.observe(doc.documentElement, { childList: true, subtree: true, characterData: true });
-  sehen(doc.documentElement);
+  try { sehen(doc.documentElement); } catch { /* idem : les feuilles déjà posées gardent leur rendu */ }
   STAND = { m, beob };
   return true;
 }
@@ -449,4 +451,6 @@ export function installieren(win = typeof window !== "undefined" ? window : null
 /** Pour les bancs : l'état posé (null sur un navigateur récent). */
 export const altSafariStand = () => STAND;
 
-installieren();
+// Jamais d'exception au démarrage : ce module est importé en tête de main.jsx (juste après kompat.js) ; une erreur ici
+// empêcherait l'app de démarrer. Sans repli, le navigateur garde ses feuilles telles quelles (l'état d'avant MOBIL-A).
+try { installieren(); } catch { /* repli absent : l'app démarre quand même */ }

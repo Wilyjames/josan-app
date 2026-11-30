@@ -49,6 +49,26 @@ describe("MOBIL-A · ① le repli des feuilles est posé au démarrage", () => {
   });
 });
 
+describe("MOBIL-A · ① aucune exception au démarrage (relecture : le module est en tête de main.jsx)", () => {
+  it("l'appel du module est sous try/catch ; un navigateur hostile (vieux, DOM qui jette) n'empêche pas l'import", async () => {
+    const roh = lies("src/lib/altSafariStil.js");
+    expect(roh).toMatch(/\ntry \{ installieren\(\); \} catch/);
+    expect(/^installieren\(\);/m.test(roh), "appel nu de installieren()").toBe(false);
+    const vorher = globalThis.window;
+    globalThis.window = {
+      CSS: { supports: () => false },
+      document: { get documentElement() { throw new Error("feindlich"); } },
+      MutationObserver: function () { throw new Error("feindlich"); },
+      location: { href: "http://127.0.0.1/", origin: "http://127.0.0.1" },
+    };
+    try {
+      await expect(import(pathToFileURL(MODUL).href + "?feindlich=" + Date.now())).resolves.toBeTruthy();
+    } finally {
+      if (vorher === undefined) delete globalThis.window; else globalThis.window = vorher;
+    }
+  });
+});
+
 describe("MOBIL-A · ① la réécriture, au cas par cas", () => {
   it("color-mix : calculé quand les deux couleurs se lisent ; une var dominante reste ; une var légère part au profit de l'autre", async () => {
     if (!fs.existsSync(MODUL)) throw new Error("altSafariStil.js absent");
