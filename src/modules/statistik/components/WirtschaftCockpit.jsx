@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
+import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -419,7 +420,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
-                  <td data-lbl={tt("Status")}><Hinweis className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
+                  <td data-lbl={tt("Status")}><Hinweis mausDurch={fuenfMaengelAn()} className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}   // M9 (01.12) : mausDurch sous ui:fuenf_maengel_1201 (hier : la puce arrêtait tout clic)
                     title={r.status.gruende.join(" · ")}>
                     {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</Hinweis></td>
                   <td className="r tnum" data-lbl={tt("Potenzial")}>{r.potenzial > 0 ? euro(r.potenzial) : "—"}</td>
