@@ -69,7 +69,7 @@ describe("MOBIL-A · P3 · Team : le bouton flottant ne recouvre plus le bandeau
 });
 
 describe("MOBIL-A · P3 · Tank : le solde se lit en entier", () => {
-  for (const vp of ["se320", "and360", "se375"]) {
+  for (const vp of ["se320", "and360", "se375", "ip14", "and412"]) {
     it(`${vp} : aucun chiffre de la tête Tank n'est tronqué`, async () => {
       await groesse(p, TELEFONE[vp]);
       await maTab(p, "ma-tab-tank");
