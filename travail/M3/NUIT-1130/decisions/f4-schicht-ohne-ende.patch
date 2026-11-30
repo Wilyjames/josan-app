@@ -1,0 +1,80 @@
+diff --git a/src/modules/bestaetigung/logic.js b/src/modules/bestaetigung/logic.js
+index d1da46848d..a1bc7cd1cb 100644
+--- a/src/modules/bestaetigung/logic.js
++++ b/src/modules/bestaetigung/logic.js
+@@ -103,9 +103,21 @@ export function schichtEnde(e, monday) {
+ /** Le MA peut-il encore répondre LUI-MÊME ? (la saisie Dispo/Einsatzleiter
+  *  — retours WhatsApp, board Unbestätigt — n'est jamais limitée ici). */
+ export function selbstAntwortErlaubt(e, monday, now = new Date()) {
+-  const en = schichtEnde(e, monday);
++  const en = schichtEnde(e, monday) || spaetestesEnde(monday ? dayDate(monday, e.tag) : null);   // HF 29.11 : sans heure de fin, le juge du serveur
+   return !en || now <= en;
+ }
++// HF 29.11.2026 — SANS HEURE DE FIN LISIBLE, LE MÊME JUGE QUE LE SERVEUR.
++// `conf2_schicht_ende_plan` (trg_15y_conf2_vorbei) : « sans heure lisible : la Schicht
++// est finie, au plus tard, le lendemain à minuit » (jour + 2, 00:00). Le client disait
++// « jamais finie » : le bouton restait offert des semaines après, et la porte refusait
++// (42501 « Die Schicht ist vorbei ») — un bouton actif que la porte refuse.
++function spaetestesEnde(tag0) {
++  if (!tag0 || isNaN(tag0)) return null;
++  const en = new Date(tag0);
++  en.setHours(0, 0, 0, 0);
++  en.setDate(en.getDate() + 2);
++  return en;
++}
+ 
+ // ------------------------------------------------------------
+ //  02.09.2026 — décision de Proprietaire, les 245 : LE MÊME JUGE À LA PORTE DE LA
+@@ -132,7 +144,7 @@ export function schichtEndeAusSnap(snap) {
+ /** `selbstAntwortErlaubt` pour un snapshot : la porte « Ganze Woche » ne
+  *  reçoit pas les Einsätze, elle reçoit `{ schichtKey, snap }`. */
+ export function selbstAntwortErlaubtAusSnap(snap, now = new Date()) {
+-  const en = schichtEndeAusSnap(snap);
++  const en = schichtEndeAusSnap(snap) || (snap && snap.d ? spaetestesEnde(new Date(`${snap.d}T00:00:00`)) : null);   // HF 29.11 : sans heure de fin, le juge du serveur
+   return !en || now <= en;
+ }
+ /** Les entrées d'une confirmation de semaine que le Mitarbeiter n'a plus le
+diff --git a/src/__tests__/hf-bestaetigung-1129/vorbei-ohne-uhrzeit.test.js b/src/__tests__/hf-bestaetigung-1129/vorbei-ohne-uhrzeit.test.js
+new file mode 100644
+index 0000000000..ce17ae8db8
+--- /dev/null
++++ b/src/__tests__/hf-bestaetigung-1129/vorbei-ohne-uhrzeit.test.js
+@@ -0,0 +1,38 @@
++// ============================================================
++//  HOTFIX 29.11.2026 · BESTÄTIGUNG — UNE SCHICHT SANS HEURE DE FIN N'EST PAS
++//  « JAMAIS FINIE ».
++//  Serveur (trg_15y_conf2_vorbei → conf2_schicht_ende_plan) : sans heure lisible, la
++//  Schicht est finie au plus tard le lendemain à minuit (jour + 2, 00:00, Berlin) — le
++//  Mitarbeiter n'y répond plus lui-même (42501). Client : `schichtEnde` rendait null et
++//  `selbstAntwortErlaubt` disait « oui » pour toujours → bouton offert, refus du serveur.
++//  Cas inventés.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import { selbstAntwortErlaubt, selbstAntwortErlaubtAusSnap, rueckwirkendeFaellige } from "../../modules/bestaetigung/logic.js";
++
++const MONTAG = new Date(2026, 10, 23).toISOString();   // lundi 23.11.2026
++const e = (tag, von = "", bis = "") => ({ tag, von, bis });
++const um = (y, m, d, h = 12) => new Date(y, m - 1, d, h, 0, 0);
++
++describe("HF 29.11 — sans heure de fin, le juge du serveur (jour + 2, 00:00)", () => {
++  it("mercredi sans heure : encore répondable le jeudi, plus le vendredi", () => {
++    expect(selbstAntwortErlaubt(e(2), MONTAG, um(2026, 11, 25))).toBe(true);
++    expect(selbstAntwortErlaubt(e(2), MONTAG, um(2026, 11, 26, 23))).toBe(true);
++    expect(selbstAntwortErlaubt(e(2), MONTAG, um(2026, 11, 27, 0))).toBe(true);    // 00:00 pile : la borne (now <= fin)
++    expect(selbstAntwortErlaubt(e(2), MONTAG, um(2026, 11, 27, 1))).toBe(false);
++    expect(selbstAntwortErlaubt(e(2), MONTAG, um(2026, 12, 20))).toBe(false);      // avant : true, des semaines après
++  });
++  it("« Ganze Woche » (porte par snapshot) : le même juge", () => {
++    const snap = { d: "2026-11-25", u: "" };
++    expect(selbstAntwortErlaubtAusSnap(snap, um(2026, 11, 26))).toBe(true);
++    expect(selbstAntwortErlaubtAusSnap(snap, um(2026, 11, 28))).toBe(false);
++    expect(rueckwirkendeFaellige([{ schichtKey: "b0:t2:p0", snap }], um(2026, 12, 1)).length).toBe(1);
++  });
++  it("témoin : avec une heure de fin, rien ne change", () => {
++    expect(selbstAntwortErlaubt(e(2, "07:00", "15:00"), MONTAG, um(2026, 11, 25, 14))).toBe(true);
++    expect(selbstAntwortErlaubt(e(2, "07:00", "15:00"), MONTAG, um(2026, 11, 25, 16))).toBe(false);
++    expect(selbstAntwortErlaubt(e(2, "22:00", "06:00"), MONTAG, um(2026, 11, 26, 5))).toBe(true);
++    expect(selbstAntwortErlaubtAusSnap({ d: "2026-11-25", u: "07:00-15:00" }, um(2026, 11, 25, 16))).toBe(false);
++    expect(selbstAntwortErlaubtAusSnap(null, um(2026, 11, 25))).toBe(true);   // sans snapshot : aucun verdict, comme avant
++  });
++});
