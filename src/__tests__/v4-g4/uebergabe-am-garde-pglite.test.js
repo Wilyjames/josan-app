@@ -90,7 +90,7 @@ const attr = async () => (await q("select prosecdef, proconfig::text cfg, proacl
 let rot, md5Rot, attrRot, aus;
 
 beforeAll(async () => {
-  db = await r32Base({ ohne: [MIG] });
+  db = await r32Base({ ohne: [MIG, "20261130198700_g4fix_uebergabe_am_neutralisieren.sql"] });   // G4-fix : 198700 repart de ce corps (banc v4-g4-fix) — hors de ce monde
   FAELLE = await faelleBauen();
   md5Rot = await md5(); attrRot = await attr();
   await schalter(true);
