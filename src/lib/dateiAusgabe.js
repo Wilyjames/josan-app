@@ -119,9 +119,10 @@ export function blobHerunterladen(blob, name, { freigabeMs = 30000 } = {}) {
   a.href = url;
   a.download = name || "Datei";
   a.rel = "noopener";
-  (document.body || document.documentElement).appendChild(a);
+  const wirt = document.body || document.documentElement;
+  if (wirt && typeof wirt.appendChild === "function") wirt.appendChild(a);
   a.click();
-  a.remove();
+  if (typeof a.remove === "function") a.remove();
   setTimeout(() => { try { URL.revokeObjectURL(url); } catch { /* déjà rendue */ } }, freigabeMs);
   return true;
 }
