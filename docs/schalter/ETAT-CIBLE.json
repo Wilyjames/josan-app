@@ -2042,6 +2042,16 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "diag:fehler_zaehler",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/diag-fehler-zaehler.md",
+   "migration": "20261130040000_client_fehler_zaehler.sql",
+   "bemerkung": "30.11 (M3, correctif d'observabilité) : compteur anonyme des refus vus par le client. Garde lue par 20261130040000 (client_fehler_zaehlen écrit seulement si \"an\") ET par le client (lib/fehlerZaehler.js, posé par backendFlag.konfigSetzen). AUS livré ; la coordination l'allume."
   }
  ]
 }
