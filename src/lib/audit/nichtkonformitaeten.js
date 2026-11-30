@@ -56,7 +56,7 @@ import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf
 import { clean, gleicherName } from "../format.js";
 import { berlinTag } from "../dates.js"; import { kennungsTag } from "./kennungsTag.js";   // M3 c3ox (29.11)
 import { DROLE_LABEL, darfSchreiben } from "../roles.js"; import { nkErfasstMaId, nkAbschlussMaNach } from "./nkAbschlussMa.js";   // n°154 (M8 nuit 21.11) : audit:nk_abschluss_ma, AUS
-import { notificationsRepository } from "../../modules/notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); };   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
+import { notificationsRepository } from "../../modules/notifications/repository.js"; import { nkMassnahmeMaNach } from "./nkMassnahmeMa.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); };   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
 
 export const NK_KEY = "state:nichtkonformitaeten";
 export const NK_QK = ["nichtkonformitaeten"];
@@ -689,7 +689,7 @@ const _nkRoh = {
   /** ⑤ UNE MESURE, avec son responsable et son délai. Les deux sont exigés :
    *  « des tâches de la file unique » ne se suivent pas sans nom ni date. */
   async massnahmeHinzufuegen({ id, art = "korrektur", text = "", verantwortlich = "", frist = "",
-    aufgabeId = null, von = null, drole = null, jetzt = null, clientRequestId = null } = {}) {
+    aufgabeId = null, von = null, drole = null, jetzt = null, clientRequestId = null, verantwortlichId = null } = {}) {   // L7 v2 (C38) : verantwortlichId, lu seulement sous qm:massnahme_ma_glocke_1130 (nkMassnahmeMa.js)
     const a = txt(art);
     if (!NK_MASSNAHME_ART.includes(a)) return nkRefus("unbekannte_art");
     if (!txt(text)) return nkRefus("ohne_titel");
@@ -699,7 +699,7 @@ const _nkRoh = {
     // (`-M01`, `-M02`) pour UNE decision — et chacune porte son `verantwortlich`
     // et sa `frist`, donc deux echeances a tenir pour une seule promise.
     const ruf = txt(clientRequestId) || null;
-    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+    return nkMassnahmeMaNach(verantwortlichId, aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       const schon = ruf && liste(n.massnahmen).find((x) => x && x.clientRequestId === ruf);
       if (schon) return { unveraendert: true, art: "massnahme" }; if (nkKeineDoppel()) { const gleich = liste(n.massnahmen).find((x) => x && !x.zurueckgezogenAm && txt(x.art) === a && txt(x.text) === txt(text) && txt(x.verantwortlich) === txt(verantwortlich) && txt(x.frist) === txt(frist)); if (gleich) return { unveraendert: true, art: "massnahme", rolleDesAktes: rolle, zusatz: { massnahme: gleich } }; }   // P86 · D1 : LA MÊME MESURE EST UNE SEULE MESURE (mêmes art, texte, responsable, délai ; une mesure retirée ne compte plus) — seulement sous Schalter EIN
       const m = {
@@ -737,7 +737,7 @@ const _nkRoh = {
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
-    });
+    }));
   },
 
   /** ⑤ bis · LE CHEMIN DE RETOUR D'UNE MESURE (balayage, R1).
