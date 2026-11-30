@@ -32,11 +32,11 @@ const START = [
   s("S02", "regel:tausch_offen", "schicht_tausch"),
   s("S03", "glocke:ma_absage", "abwesenheit_ersatz"),
   s("S04", "kette:abwesenheit", "abwesenheit_ersatz", { frage: "Ergänzung zur Kette: mit der Kette starten?" }),
-  s("S05", "glocke:antrag_neu", "abwesenheit_ersatz", { serverPruefbar: false, art: "krank", wenn: "Antragsart Krankmeldung", schutz: ["paie"], frage: "Krankmeldung ist ein Abwesenheits-Signal: nur als Name" }),   // M9 L5b (30.11) : la VRAIE cloche d'une Krankmeldung — antrag_neu (App.jsx:19758, abwesenheit/wirkung.js:142), filtrée par l'art « krank » ; serverPruefbar: false (G1 : la lage ne porte pas l'art) ; schutz « paie » et niveau 0 inchangés (hier : glocke:antrag_krank, émise par la démo seule)
+  s("S05", "glocke:antrag_neu", "abwesenheit_ersatz", { serverPruefbar: false, art: "krank", wenn: "Antragsart Krankmeldung", frage: "Krankmeldung ist ein Abwesenheits-Signal: nur als Name" }),   // M9 (30.11) : schutz « paie » retiré — Inhaberin 30.11 « oui les 7 » (S05, S08, S09, F01, F02, R37, B05) ; niveau ≤ 1, proposer seulement ; M9 L5b (30.11) : la VRAIE cloche d'une Krankmeldung — antrag_neu (App.jsx:19758, abwesenheit/wirkung.js:142), filtrée par l'art « krank » ; serverPruefbar: false (G1 : la lage ne porte pas l'art) ; schutz « paie » et niveau 0 inchangés (hier : glocke:antrag_krank, émise par la démo seule)
   s("S06", "glocke:krank_aus_durchfuehrung", "abwesenheit_ersatz", { schutz: ["paie"] }),
   s("S07", "glocke:arbeitsunfall", "arbeitsunfall", { schutz: ["person"] }),
-  s("S08", "glocke:antrag_neu", "urlaub_antrag", { serverPruefbar: false, wenn: "Antragsart Urlaub", schutz: ["paie"] }),
-  s("S09", "glocke:antrag_neu", "vorschuss", { serverPruefbar: false, art: "vorschuss", wenn: "Antragsart Vorschuss", schutz: ["paie", "geld"] }),   // M9 L5b (30.11) : la VRAIE cloche d'un Vorschuss neuf — antrag_neu « Neuer Vorschuss-Antrag » (antraege/repository.js:426), filtrée par l'art « vorschuss », objet « antrag:<id> » sans montant ; serverPruefbar: false (G1) ; schutz « paie » et niveau 0 inchangés (hier : glocke:vorschuss, jamais émise)
+  s("S08", "glocke:antrag_neu", "urlaub_antrag", { serverPruefbar: false, wenn: "Antragsart Urlaub" }),   // M9 (30.11) : schutz « paie » retiré — Inhaberin 30.11 « oui les 7 » (S05, S08, S09, F01, F02, R37, B05) ; niveau ≤ 1, proposer seulement
+  s("S09", "glocke:antrag_neu", "vorschuss", { serverPruefbar: false, art: "vorschuss", wenn: "Antragsart Vorschuss", schutz: ["geld"] }),   // M9 (30.11) : schutz « paie » retiré — Inhaberin 30.11 « oui les 7 » (S05, S08, S09, F01, F02, R37, B05) ; niveau ≤ 1, proposer seulement ; M9 L5b (30.11) : la VRAIE cloche d'un Vorschuss neuf — antrag_neu « Neuer Vorschuss-Antrag » (antraege/repository.js:426), filtrée par l'art « vorschuss », objet « antrag:<id> » sans montant ; serverPruefbar: false (G1) ; schutz « paie » et niveau 0 inchangés (hier : glocke:vorschuss, jamais émise)
   s("S10", "glocke:antrag_neu", "mitarbeitergespraech", { serverPruefbar: false, wenn: "Antragsart Gespräch oder Sonstiges", schutz: ["person"] }),
   s("S11", "ereignis:antrag:auslagen", "auslagen", { schutz: ["geld"], frage: "Es gibt im Code KEINE Antragsart Auslagen: anlegen?" }),
   s("S12", "kette:aufnahme", "neueinstellung", { schutz: ["person"] }),
@@ -137,8 +137,8 @@ const UNTER = [
 
 /** C. La fin d'un Ablauf démarre le suivant (seulement quand aucun événement ne porte déjà le fait). */
 const FOLGE = [
-  s("F01", "ende:arbeitsunfall", "abwesenheit_ersatz", { wenn: "arbeitsunfähig", schutz: ["paie"] }),
-  s("F02", "ende:urlaub_antrag", "abwesenheit_ersatz", { wenn: "genehmigt und Schichten geplant", schutz: ["paie"] }),
+  s("F01", "ende:arbeitsunfall", "abwesenheit_ersatz", { wenn: "arbeitsunfähig" }),   // M9 (30.11) : schutz « paie » retiré — Inhaberin 30.11 « oui les 7 » (S05, S08, S09, F01, F02, R37, B05) ; niveau ≤ 1, proposer seulement
+  s("F02", "ende:urlaub_antrag", "abwesenheit_ersatz", { wenn: "genehmigt und Schichten geplant" }),   // M9 (30.11) : schutz « paie » retiré — Inhaberin 30.11 « oui les 7 » (S05, S08, S09, F01, F02, R37, B05) ; niveau ≤ 1, proposer seulement
   s("F03", "ende:abwesenheit_ersatz", "fahrgemeinschaft_ausfall", { wenn: "Ausfall ist Fahrer" }),
   s("F04", "ende:abwesenheit_ersatz", "unterkunft_einzug", { wenn: "Ersatz braucht ein Bett" }),
   s("F05", "ende:neueinstellung", "unterweisung_schulung"),
@@ -198,7 +198,7 @@ const MELDET = [
   m("R34", "glocke:tausch_kollege", "schicht_tausch#1"),
   m("R35", "glocke:schicht_nicht_durchgefuehrt", "einsatz_zur_rechnung#1", { wenn: "blockiert: Präsenz rot" }),
   m("R36", "glocke:fahrgemeinschaft_empfang", "fahrgemeinschaft_ausfall#1"),
-  m("R37", "glocke:au_eingegangen", "abwesenheit_ersatz#1", { schutz: ["paie"] }),
+  m("R37", "glocke:au_eingegangen", "abwesenheit_ersatz#1"),   // M9 (30.11) : schutz « paie » retiré — Inhaberin 30.11 « oui les 7 » (S05, S08, S09, F01, F02, R37, B05) ; niveau ≤ 1, proposer seulement
   m("R38", "glocke:einsatz_freigabe_angefordert", "urlaub_antrag#2"),   // M9 P6 (30.11) : schutz « paie » retiré (Inhaberin 30.11, recadrage coordination : S47 et R38 seuls) — objet « einsatz-freigabe:<id de la demande> », sans nom ni montant ; le niveau 1 vient de la décision écrite par la coordination (hier : schutz paie → toujours 0)
 ];
 
@@ -208,7 +208,7 @@ const ENDE = [
   b("B02", "glocke:tausch_umgesetzt", "schicht_tausch"),
   b("B03", "glocke:unterkunft_problem_erledigt", "unterkunft_problem"),
   b("B04", "glocke:material_nicht_erhalten_zurueckgezogen", "material_verlust"),
-  b("B05", "glocke:urlaub_storniert", "urlaub_antrag", { schutz: ["paie"] }),   // M9 L5b (30.11) : la VRAIE fin d'un Urlaub — urlaub_storniert, objet « urlaub-storno:<id de la demande> » (verwaltung/repository.js:2780, :2853) ; schutz « paie » et niveau 0 inchangés (hier : glocke:antrag_entfallen, qui ne sonne que pour un Vorschuss ou un Tausch)
+  b("B05", "glocke:urlaub_storniert", "urlaub_antrag"),   // M9 (30.11) : schutz « paie » retiré — Inhaberin 30.11 « oui les 7 » (S05, S08, S09, F01, F02, R37, B05) ; niveau ≤ 1, proposer seulement ; M9 L5b (30.11) : la VRAIE fin d'un Urlaub — urlaub_storniert, objet « urlaub-storno:<id de la demande> » (verwaltung/repository.js:2780, :2853) ; schutz « paie » et niveau 0 inchangés (hier : glocke:antrag_entfallen, qui ne sonne que pour un Vorschuss ou un Tausch)
   b("B06", "glocke:fahrgemeinschaft_storno", "fahrgemeinschaft_ausfall"),
   b("B07", "glocke:kraftstoff_anfrage_abgelehnt", "tankbeleg"),
   b("B08", "ereignis:rechnung:bezahlt", "rechnung_verfolgung", { wenn: "Rechnung im Register bezahlt, nur wenn die Verfolgung dieser Rechnung läuft (D2, M3 28.11 ; Schalter tagesbericht:netz_rechnung_bezahlt)", frage: "Signal nur in der Demo: Zahlungseingang fehlt" }),
@@ -229,7 +229,7 @@ export const NACH_D1 = Object.freeze(["S96", "S97"]);
  * `geliefert` : la migration D2 qui fournit le fait (fonction tagesbericht_netz_ereignisse_<groupe>) et sa clé AUS. `ausserhalb` (M9 P4, 30.11) : le fait vit HORS de l'app par décision de la propriétaire — aucune migration ne le fournit ; jamais avec `geliefert`.
  */
 export const FEHLENDE_SIGNALE = Object.freeze([
-  { von: "ereignis:antrag:auslagen", fehlt: "Antragsart Auslagen im MA-Antrag" },
+  { von: "ereignis:antrag:auslagen", fehlt: "Antragsart Auslagen im MA-Antrag", ausserhalb: "Auslagen werden außerhalb der App erfasst (Inhaberin 30.11)" },   // M9 (30.11) : S11 HORS APP, décision de la propriétaire du 30.11 (hier : ouvert)
   { von: "ereignis:verwaltung:austritt", fehlt: "Glocke beim Austritt (Geste existiert, ohne Glocke)", geliefert: { migration: "20261128900600", schalter: "tagesbericht:netz_austritt" } },
   { von: "ereignis:plan:baustelle_abgeschlossen", fehlt: "Signal Baustelle abgeschlossen (Kette startet nur von Hand)", geliefert: { migration: "20261128900800", schalter: "tagesbericht:netz_baustelle_abgeschlossen" } },
   { von: "ereignis:rechnung:ausgang_ueberfaellig", fehlt: "Zahlungsziel überschritten / Zahlungseingang", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_ueberfaellig" } },
