@@ -2335,6 +2335,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "glocke:uebernehmen_keine_auferstehung_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/glocke-uebernehmen-keine-auferstehung-1201.md",
+   "migration": "20261201000300_glocke_uebernehmen_1064.sql",
+   "bemerkung": "01.12 (M9, G4 suite) : garde neuve, AUS (null = clé absente) ; avec glocke:keine_auferstehung_1064 = an, l'outil manuel glocke_uebernehmen (reprise KV → table, service_role seul) ne ressuscite plus une cloche retirée au contenu identique ; un contenu changé repart. Serveur seul."
+  },
+  {
+   "quelle": "read_from",
    "cle": "koordination:eskalation_episode_1130",
    "prod": null,
    "staging": null,
