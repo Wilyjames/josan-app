@@ -2042,6 +2042,16 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung:abgelehnt_ohne_ersatz_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/bestaetigung-abgelehnt-ohne-ersatz-1130.md",
+   "migration": "20261130101000_l1_abgelehnt_ohne_ersatz.sql",
+   "bemerkung": "30.11 (M3 lot L1 vague 2, C02) : issue « offen ohne Ersatz » et escalade J-1, job l1-abgelehnt-ohne-ersatz ; AUS (clé absente) = le tick ne fait rien."
   }
  ]
 }
