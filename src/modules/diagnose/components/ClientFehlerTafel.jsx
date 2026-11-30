@@ -50,4 +50,4 @@ function TafelInhalt() {
   );
 }
 
-export default memo(TafelInhalt);
+const TafelMemo = memo(TafelInhalt); export default function ClientFehlerTafel(p) { return <TafelMemo {...p} />; }   // train52 : un défaut-fonction (audit-schirm-rendu lit un composant, pas un objet memo)
