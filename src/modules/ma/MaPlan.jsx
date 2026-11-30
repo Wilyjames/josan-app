@@ -53,7 +53,7 @@ import { maMeldungSenden } from "../notifications/maMeldung.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { SchichtUnterkunft } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { antraegeMaTeil } from "../zeitbefund/adapter.js";
-import { MA_IST_NICHT_ERFASST } from "../zeitbefund/maIstAnzeige.js"; import { maIstLage, VOM_LOHN_KORRIGIERT, MA_IST_GEPRUEFT_LESEN } from "../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
+import { MA_IST_NICHT_ERFASST } from "../zeitbefund/maIstAnzeige.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { maIstHinweise } from "../zeitbefund/maIstHinweis.js";
 import { istGeleistet } from "../zeitbefund/maStundenZeitraum.js";
 import { istRueckfrage } from "../zeitbefund/zeiterfassung.js";
@@ -663,7 +663,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
                   <span className="fns mc-kopf" style={{fontWeight:800}}><MaIcon n="uhr2"/>{ohneEmoji(tt("🕒 Ist:"))}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:kvFarbe(C.green),fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:kvFarbe(C.red)}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
-                    :<span className="fns">{tt(MA_IST_NICHT_ERFASST)}</span>}{lage&&lage.korrektur&&<span className="wchip amber" data-anker="ma-ist-lohn-korrigiert">{tt(VOM_LOHN_KORRIGIERT)} · {tt(lage.korrektur.text)}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
+                    :<span className="fns">{tt(MA_IST_NICHT_ERFASST)}</span>}{lage&&lage.korrektur&&<span className="wchip amber" data-anker="ma-ist-lohn-korrigiert">{tt(lage.korrektur.label)} · {tt(lage.korrektur.text)}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
                   {abwIst&&<span className={"wchip "+(abwIst.art==="gleich"?"green":"amber")}
                     title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{tt("Differenz")} {abwIst.text}</span>}
                   {/* n°303 : la saisie des Ist-Zeiten est une DÉCLARATION de

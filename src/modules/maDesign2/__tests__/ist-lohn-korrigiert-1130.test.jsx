@@ -1,7 +1,7 @@
 // ============================================================
 //  30.11.2026 · ISTZEIT LOHN → MITARBEITER ② et ③ — CE QUE LE MITARBEITER VOIT.
 //
-//  ② « vom Lohn korrigiert » : quand la case porte le tampon du Lohn-Manager
+//  ② « von der Lohnbuchhaltung / Geschäftsführung / vom Büro korrigiert » (selon le rôle du tampon) : quand la case porte le tampon du Lohn-Manager
 //     (`geprueft`) et que son heure n'est plus celle de la Meldung du MA, Stunden
 //     (ligne et feuille du jour), le Plan MQ2 et la carte MaPlan le disent, avec
 //     « Deine Meldung: hh:mm–hh:mm ». Texte seul.
@@ -95,12 +95,23 @@ describe("③ Stunden : une case geprüft par le Lohn, pas encore « ok »", () 
   });
 });
 
-describe("② « vom Lohn korrigiert » — Deine Meldung: hh:mm–hh:mm", () => {
+describe("② « von der Lohnbuchhaltung korrigiert » — Deine Meldung: hh:mm–hh:mm", () => {
+  it("le texte suit le rôle du tampon : lohn / chefin / master ou autre (décision de la coordination, 30.11)", () => {
+    const mit = (rolle) => lohnKorrektur(zelle({ von: "08:00", bis: "14:00", geprueft: { ...STEMPEL.geprueft, rolle } })).label;
+    expect(mit("lohn")).toBe("von der Lohnbuchhaltung korrigiert");
+    expect(mit("chefin")).toBe("von der Geschäftsführung korrigiert");
+    expect(mit("master")).toBe("vom Büro korrigiert");
+    expect(mit("teamleiter")).toBe("vom Büro korrigiert");
+    expect(mit("")).toBe("vom Büro korrigiert");
+    const z = zeileVon(zelle({ von: "08:00", bis: "14:00", geprueft: { ...STEMPEL.geprueft, rolle: "chefin" } }));
+    expect(blatt(z)).toContain("von der Geschäftsführung korrigiert");
+  });
+
   it("Stunden : la ligne et la feuille du jour le disent", () => {
     const z = zeileVon(KORRIGIERT_OFFEN);
     expect(z.lohnKorr && z.lohnKorr.text).toBe("Deine Meldung: 07:00–15:30");
     const h = blatt(z);
-    expect(h).toContain("vom Lohn korrigiert");
+    expect(h).toContain("von der Lohnbuchhaltung korrigiert");
     expect(h).toContain("Deine Meldung: 07:00–15:30");
   });
 
@@ -109,7 +120,7 @@ describe("② « vom Lohn korrigiert » — Deine Meldung: hh:mm–hh:mm", () =>
     expect(lohnKorrektur(zelle({ von: "08:00", bis: "14:00" }))).toBe(null);           // changée SANS tampon (Einsatzleitung)
     expect(lohnKorrektur({ von: "08:00", bis: "14:00", st: "ok", ...STEMPEL })).toBe(null);   // posée par le Lohn, pas de Meldung
     expect(lohnKorrektur(zelle({ von: "7:00", bis: "15:30", ...STEMPEL }))).toBe(null);   // « 7:00 » = « 07:00 »
-    expect(blatt(zeileVon(zelle({ ...STEMPEL })))).not.toContain("vom Lohn korrigiert");
+    expect(blatt(zeileVon(zelle({ ...STEMPEL })))).not.toContain("korrigiert</b>");
   });
 
   it("une Meldung faite par le Sakra pour lui : « Gemeldet », pas « Deine Meldung »", () => {
@@ -119,7 +130,7 @@ describe("② « vom Lohn korrigiert » — Deine Meldung: hh:mm–hh:mm", () =>
 
   it("MaPlan et Plan MQ2 lisent la case brute (`st`) par la même règle", () => {
     const l = maIstLage(KORRIGIERT_OFFEN, { name: PALETTE_ICH });
-    expect(l).toMatchObject({ geprueft: true, offen: true, von: "08:00", bis: "14:00", korrektur: { text: "Deine Meldung: 07:00–15:30" } });
+    expect(l).toMatchObject({ geprueft: true, offen: true, von: "08:00", bis: "14:00", korrektur: { label: "von der Lohnbuchhaltung korrigiert", text: "Deine Meldung: 07:00–15:30" } });
     expect(maIstLage(zelle({}), { name: PALETTE_ICH })).toMatchObject({ geprueft: false, korrektur: null });
   });
 

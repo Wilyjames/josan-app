@@ -37,7 +37,12 @@ export const MA_LOHN_GLOCKE_SCHALTER = "zeitbefund:ma_lohn_glocke_1130";
 /** Seule la valeur "an" allume ; toute erreur de lecture = AUS. */
 export function maLohnGlockeAn() { try { return schalterAn(MA_LOHN_GLOCKE_SCHALTER) === true; } catch { return false; } }
 
-export const VOM_LOHN_KORRIGIERT = "vom Lohn korrigiert";
+/** QUI a corrigé, en allemand, d'après le rôle du tampon ou de l'écrivain (décision de la coordination, 30.11) :
+ *  lohn → « von der Lohnbuchhaltung », chefin → « von der Geschäftsführung », master ou tout autre → « vom Büro ». */
+export function korrekturStelle(rolle) {
+  const r = clean(rolle).toLowerCase();
+  return r === "lohn" ? "von der Lohnbuchhaltung" : r === "chefin" ? "von der Geschäftsführung" : "vom Büro";
+}
 export const MA_IST_GEPRUEFT_LESEN = "Vom Lohn-Manager geprüft — nur lesend";
 
 /** La marque de la case (`st` au magasin, `abgleich` dans la branche du Befund). */
@@ -51,7 +56,7 @@ export function geprueftNichtFrei(roh) {
     && !!clean(roh.von) && !!clean(roh.bis);
 }
 
-/** « vom Lohn korrigiert » : la case porte le tampon du Lohn-Manager ET son heure
+/** « von der Lohnbuchhaltung korrigiert » (selon le rôle du tampon, `korrekturStelle`) : la case porte le tampon du Lohn-Manager ET son heure
  *  n'est plus celle de la Meldung. `null` sinon (pas de tampon, pas de Meldung,
  *  ou même heure). `name` : le Mitarbeiter qui regarde — « Deine Meldung » quand
  *  la Meldung est la sienne (ou sans auteur), « Gemeldet » quand un Sakra l'a
@@ -65,6 +70,7 @@ export function lohnKorrektur(roh, { name = "" } = {}) {
   if (gleicheUhrzeit(mv, v) && gleicheUhrzeit(mb, b)) return null;
   const eigene = !clean(m.wer) || !clean(name) || gleicherName(m.wer, name);
   return { meldung: { von: mv, bis: mb }, ist: v && b ? { von: v, bis: b } : null,
+    label: `${korrekturStelle(roh.geprueft.rolle)} korrigiert`,
     text: `${eigene ? "Deine Meldung" : "Gemeldet"}: ${mv}–${mb}` };
 }
 
@@ -100,18 +106,18 @@ export function korrekturGlocke({ k, maId, tag, vorher = null, wert = null, stem
   const neu = spanne(wert);
   return { an, typ: "ma_ist_lohn_korrigiert", prioritaet: "info", id: "ma-ist-lohn:" + clean(k),
     titel: "Zeit korrigiert",
-    text: `Deine Zeit am ${tagDeutsch(tag)} wurde von der Lohnbuchhaltung korrigiert${neu ? ": " + neu : ""}.`,
+    text: `Deine Zeit am ${tagDeutsch(tag)} wurde ${korrekturStelle(stempel.rolle)} korrigiert${neu ? ": " + neu : ""}.`,
     ziel: { tab: "stunden" } };
 }
 
 /** La cloche « Zeit abgerechnet », ou null. Une par décompte (`abrechnungId`) : un
  *  second décompte sonne à nouveau. Sans montant ni minutes. */
-export function abrechnungGlocke({ abrechnungId, maId, tag } = {}) {
+export function abrechnungGlocke({ abrechnungId, maId, tag, rolle = "" } = {}) {
   const an = maZiel(maId);
   if (!an || !clean(abrechnungId)) return null;
   return { an, typ: "ma_zeit_abgerechnet", prioritaet: "info", id: "ma-zeit-abgerechnet:" + clean(abrechnungId),
     titel: "Zeit abgerechnet",
-    text: `Deine Zeit am ${tagDeutsch(tag)} wurde von der Lohnbuchhaltung abgerechnet.`,
+    text: `Deine Zeit am ${tagDeutsch(tag)} wurde ${korrekturStelle(rolle)} abgerechnet.`,
     ziel: { tab: "stunden" } };
 }
 

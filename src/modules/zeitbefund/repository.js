@@ -949,7 +949,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
     }
-    maLohnGlockeSenden(notificationsRepository, async () => { const kk = ortSchluessel(ort); const zelle = kk ? ((await sGet("state:ist", {})) || {})[kk] : null; return abrechnungGlocke({ abrechnungId: eintrag.id, tag, maId: await istMaIdFuer(ort, person, new Map(), zelle && zelle.maId, !!(zelle && zelle.zugeordnet === true)) }); }); invalidiere();   // 30.11 : la cloche au Mitarbeiter (Zeit abgerechnet), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js)
+    maLohnGlockeSenden(notificationsRepository, async () => { const kk = ortSchluessel(ort); const zelle = kk ? ((await sGet("state:ist", {})) || {})[kk] : null; return abrechnungGlocke({ abrechnungId: eintrag.id, tag, rolle, maId: await istMaIdFuer(ort, person, new Map(), zelle && zelle.maId, !!(zelle && zelle.zugeordnet === true)) }); }); invalidiere();   // 30.11 : la cloche au Mitarbeiter (Zeit abgerechnet), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js)
     return eintrag;
   },
 

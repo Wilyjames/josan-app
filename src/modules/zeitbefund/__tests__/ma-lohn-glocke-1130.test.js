@@ -6,7 +6,7 @@
 //  (`abrechnungSetzen`), les cloches partent vers dispo:einsatzleiter,
 //  dispo:lohn, GF, Teamleiter, Admin — AUCUNE vers `ma:<id>`.
 //  Après : sous read_from["zeitbefund:ma_lohn_glocke_1130"] = "an", une cloche
-//  `info` « Deine Zeit am TT.MM.JJJJ wurde von der Lohnbuchhaltung korrigiert
+//  `info` « Deine Zeit am TT.MM.JJJJ wurde von der Lohnbuchhaltung (chefin : von der Geschäftsführung, sonst : vom Büro) korrigiert
 //  / abgerechnet », sans montant ni minutes, vers ma:<maId>, onglet Stunden ;
 //  AUS (défaut) = aucune cloche de plus. Le Mitarbeiter lui-même, l'Einsatz-
 //  leitung, la même heure reposée, une case sans maId : aucune cloche au MA.
@@ -70,6 +70,17 @@ describe("① Istzeit Lohn → MA : la correction directe du Lohn-Manager sonne 
     expect(zelle.geprueft && zelle.geprueft.rolle).toBe("lohn");
   });
 
+  it("le texte suit le rôle qui corrige : chefin → Geschäftsführung, master → Büro (décision de la coordination, 30.11)", async () => {
+    for (const [rolle, wer] of [["chefin", "von der Geschäftsführung"], ["master", "vom Büro"]]) {
+      await sSet("state:ist", { [K]: { ...GEMELDET } });
+      glocken.length = 0;
+      setVerlaufAkteur({ name: "Büro (erfunden)", drole: rolle });
+      await zeitbefundRepository.istSetzen({ ...FALL, von: "07:00", bis: "14:00", akteur: "Büro (erfunden)", rolle, kanal: "lohn" });
+      await ruhe();
+      expect(anMa().map((g) => g.text), rolle).toEqual([`Deine Zeit am 10.11.2026 wurde ${wer} korrigiert: 07:00–14:00.`]);
+    }
+  });
+
   it("le Lohn ne fait que tamponner la même heure : aucune cloche au MA", async () => {
     await zeitbefundRepository.istSetzen({ ...FALL, von: "07:00", bis: "15:30", abgleich: "offen", ...LOHN });
     await ruhe();
@@ -112,6 +123,16 @@ describe("① Istzeit Lohn → MA : le décompte du Lohn-Manager sonne chez le M
     expect(ma[0].text).toBe("Deine Zeit am 10.11.2026 wurde von der Lohnbuchhaltung abgerechnet.");
     expect(ma[0].text).not.toMatch(/420|450|7:00|€|Cent/);
     expect(glocken.filter((g) => g.typ === "zeitbefund_abgerechnet")).toHaveLength(3);
+  });
+
+  it("le texte suit le rôle qui décompte : chefin → Geschäftsführung, master → Büro", async () => {
+    for (const [rolle, wer] of [["chefin", "von der Geschäftsführung"], ["master", "vom Büro"]]) {
+      glocken.length = 0;
+      setVerlaufAkteur({ name: "Büro (erfunden)", drole: rolle });
+      await zeitbefundRepository.abrechnungSetzen({ ...FALL, ...ABR, akteur: "Büro (erfunden)", rolle });
+      await ruhe();
+      expect(anMa().map((g) => g.text), rolle).toEqual([`Deine Zeit am 10.11.2026 wurde ${wer} abgerechnet.`]);
+    }
   });
 
   it("le maId vient de la case quand la personne n'en porte pas", async () => {
