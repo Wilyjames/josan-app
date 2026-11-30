@@ -31,7 +31,7 @@ import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import { useDurchfuehrung } from "../hooks.js";
 // Cahier §3/§4 (Bloc 4.3) : les questions du LN-Managements atterrissent ICI —
 // l'Einsatzleitung répond, la réponse reste accrochée à la Schicht.
-import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js";
+import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js"; import KlaerungFristChip from "../../ln/components/KlaerungFristChip.jsx";   // L3 v2 (C11) : ln:klaerung_frist_1130
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
@@ -422,7 +422,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             {offeneFragen.map((k) => (
               <div key={k.id} className="ln-panel" style={{ marginBottom: 8 }} data-anker="einsatzleiter-durch-klaerung-ln" data-id={k.id}>
                 <div className="fns"><b>🚧 {k.baustelle || `${k.ref.weekTag} · Kasten ${k.ref.bi + 1}`}</b>
-                  {" · "}{k.von} · {new Date(k.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+                  {" · "}{k.von} · {new Date(k.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })} <KlaerungFristChip k={k} /></div>
                 <div style={{ marginTop: 4 }}>❓ {k.frage}</div>
                 {antwortFuer === k.id
                   ? <div className="rowbtns no-print" style={{ marginTop: "var(--sp-2)" }}>

@@ -44,7 +44,7 @@ import {
   dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt,
 } from "../management.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
-import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js";
+import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js"; import KlaerungFristChip from "./KlaerungFristChip.jsx";   // L3 v2 (C11)
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider, lnArtSetzen } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js"; import { lnAnfrageNochOffen } from "../anfrageErinnern.js";
@@ -802,7 +802,7 @@ export default function LnManagementView(props) {
                 {k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer !== k.id &&
                   <button className="linkbtn no-print" onClick={() => { setKorrKlaer(k.id); setzeEntsch(k.id, k.entscheidung || ""); }}>
                     ↩ {tt("Korrigieren")}</button>}
-                {k.status === "offen" && <span className="wchip amber">{tt("wartet auf die Einsatzleitung")}</span>}
+                {k.status === "offen" && <span className="wchip amber">{tt("wartet auf die Einsatzleitung")}</span>}<KlaerungFristChip k={k} />{/* L3 v2 (C11) : ln:klaerung_frist_1130 */}
               </div>))}
             {klaerZiel === e.key &&
               <div className="rowbtns no-print">

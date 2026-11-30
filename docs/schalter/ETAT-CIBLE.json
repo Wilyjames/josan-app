@@ -2192,6 +2192,26 @@
    "fiche": "docs/schalter/unterkunft-kaution-lohn-entscheid-1130.md",
    "migration": "20261130161300_unterkunft_kaution_lohn_entscheid.sql",
    "bemerkung": "30.11 (audit L6 v2, C17) : AUS ; AN = le Lohn accepte / refuse la proposition de retenue de Kaution dans sa cloche, la réponse sonne chez dispo:unterkunft. Aucun Abzug."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "projektierung:vier_augen_server_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/projektierung-vier-augen-server-1130.md",
+   "migration": "20261130120000_projektierung_vier_augen_server.sql",
+   "bemerkung": "30.11 (nuit, lot L3, C19-PRJG) : les quatre yeux de la Projektierung au serveur (déclencheur trg_18p_projektierung_vier_augen sur projektierung:dossier:*). AUS à la pose ; allumage \"an\" après la pose sur staging puis prod (recommandé : le module projektierung:modul est AN en prod). v3 (relecture M3) : 20261130122000_projektierung_vier_augen_kopie_text.sql à poser AVANT l'allumage (copie démo et restauration par le sceau du serveur, texte gardé, trois trous fermés)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:klaerung_frist_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-klaerung-frist-1130.md",
+   "migration": "20261130121000_l3_klaerung_fristen_glocken.sql",
+   "bemerkung": "30.11 (nuit, lot L3 vague 2, C11) : échéance de 2 jours ouvrés des Klärungen LN, puce « überfällig » à l'écran et relance serveur (l3_klaerung_fristen_ticken, job l3-klaerung-fristen, inerte si waechter_uhr.aktiv = false). AUS à la pose ; allumage \"an\" après la pose (staging puis prod)."
   }
  ]
 }
