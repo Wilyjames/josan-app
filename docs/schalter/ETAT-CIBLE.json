@@ -2362,6 +2362,16 @@
    "fiche": "docs/schalter/fuhrpark-tuev-periode-server-1130.md",
    "migration": "20261130198400_g4_tuev_periode_bearbeiten.sql",
    "bemerkung": "30.11 (M3 vague 4 G4, point 5, C36) : garde neuve, AUS (clé absente). AN avec fuhrpark:tuev_sperre_server_1130 = fuhrpark_protokoll_pflicht juge au TÜV une période EXISTANTE rouverte, au von avancé ou au bis reculé, comme zuordnungPeriodeBearbeiten (jamais plus strict : clore et raccourcir passent)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:leitstand_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-leitstand-1201.md",
+   "migration": "20261201002000_netz_leitstand.sql",
+   "bemerkung": "01.12 (M9, lot C, concept Josan-Netz §9 + Q-V) : garde neuve, AUS (clé absente) = public.netz_leitstand refuse 55000 avant toute lecture. AN = le poste de pilotage (réseau vivant, blocages à 5 niveaux, 4 motifs, mesures), filtré côté serveur : GF (sonder.vollzugriff) tout, Einsatzleitung la partie planning, chaque Abteilung ses fonctions, sinon 42501. Lecture seule, ids et nombres. Clé client jumelle zwilling:leitstand_1201 (hors de ce fichier)."
   }
  ]
 }

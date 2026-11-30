@@ -49,7 +49,7 @@ export const netzRepository = Object.freeze({
     return aufruf(ENTSCHIEDEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlag_entscheiden", { p_id: id || null, p_stand: stand || null }));
   },
   /** « Netz-Stand » (20261129900700, Leitung seule) : dernier passage, motif, compteurs (nombres). → Stand | { fehler, code } */
-  stand() { return aufruf(STAND_NICHT, (s) => s.rpc("tagesbericht_netz_stand", {})); },
+  stand() { return aufruf(STAND_NICHT, (s) => s.rpc("tagesbericht_netz_stand", {})); },   leitstand({ stichtag = null } = {}) { return aufruf("Leitstand des Netzes nicht lesbar.", (s) => s.rpc("netz_leitstand", { p_stichtag: stichtag || null })); },   // M9 (01.12) : le poste de pilotage (20261201002000, clé client zwilling:leitstand_1201 ; hier : sans)
 });
 
 // ------------------------------------------------------------

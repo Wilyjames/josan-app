@@ -552,3 +552,11 @@ export const STAND_MONAT_SCHALTER = "tagesbericht:stand_monat_erster_1201";
 export function tagesberichtStandMonatAn() {
   try { return schalterAn(STAND_MONAT_SCHALTER) === true; } catch { return false; }
 }
+
+// M9 (01.12) : le poste de pilotage du réseau (concept Josan-Netz §9, Q-V) — la section « Leitstand des Netzes » dans
+//  l'onglet Abläufe. Clé CLIENT seule (AUS = l'écran d'hier à l'octet, aucune requête) ; le serveur a sa propre clé
+//  netz:leitstand_1201 (55000 sans elle). docs/schalter/netz-leitstand-1201.md
+export const LEITSTAND_SCHALTER = "zwilling:leitstand_1201";
+export function zwillingLeitstandAn() {
+  try { return schalterAn(LEITSTAND_SCHALTER) === true; } catch { return false; }
+}
