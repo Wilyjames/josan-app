@@ -16,6 +16,7 @@ import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
   hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js"; import { useVorratRuhe, ruheMeldungen } from "../../tagesbericht/vorratRuhe.js";
+import { waechterUhrLesen } from "../../notifications/waechterUhr.js"; import { materialRueckgabeServerSchalterAn, materialRueckgabeServerFuehrt } from "../rueckgabeServer.js";   // vague 3 F2 (30.11, C14) : la passation au serveur
 
 export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
   const mat = useMaterial(); const ruhe = useVorratRuhe();   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
@@ -138,7 +139,10 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // UN SEUL LOT pour les deux familles (n°266 : une lecture, une écriture
       // au plus). Le garde du haut (`inventar` vide ⇒ on sort) vaut aussi pour
       // celle-ci : on ne pose jamais un radar sur un magasin pas encore lu.
-      const lot = [...notifs, ...bestandNotifs];
+      // Vague 3 F2 (C14) : quand le serveur mène « Rückgabe fällig », la sentinelle n'émet ni ne retire CETTE
+      // famille (ni les cloches :ma ni :dispo) ; les trois autres restent ici. Clé AUS : la question n'est pas posée.
+      const server = materialRueckgabeServerSchalterAn() && materialRueckgabeServerFuehrt(await waechterUhrLesen());
+      const lot = [...notifs, ...bestandNotifs].slice(server ? notifs.length : 0);
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Ce que la
       // règle émettrait MAINTENANT est la seule liste légitime : le reste de sa
@@ -146,7 +150,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // chantier re-planifié, et l'ancien id global `…:ma` d'avant le n°265)
       // affirme un fait qui n'est plus vrai. Une seule autorité décide de
       // l'émission ET de la survie.
-      await notificationsRepository.raeumeAuf({ praefix: RUECKGABE_FAELLIG_PRAEFIX,
+      if (!server) await notificationsRepository.raeumeAuf({ praefix: RUECKGABE_FAELLIG_PRAEFIX,
         typen: ["material_rueckgabe_faellig"], sollIds: notifs.map((n) => n.id) });
       // n°268 — LA SORTIE DES AVIS ÉCRITS PAR LE GESTE, pas par une sentinelle.
       // Le n°266 avait donné la sortie aux sentinelles : elles repassent devant
