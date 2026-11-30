@@ -61,7 +61,7 @@ describe("AUDIT A1 · soupçon 5 — « Problem melden » lit le verdict de setM
     k = render(); await k.sendProblem();
     expect(toasts.some((t) => /^Problem gemeldet/.test(t[0]))).toBe(false);   // ROUGE avant correctif
     expect(glocken).toHaveLength(0);                                            // ROUGE avant correctif
-    expect(toasts.at(-1) && toasts.at(-1)[1]).toBe("err");
+    expect(toasts).toEqual([]);   // G2 (vague 4) : le refus (false) est dit UNE fois, par l'écrivain d'App.jsx (spiegelSchreiben, l.1965) — plus de second toast ici (hier : toast « err » de MaPlan en plus)
     k = render(); expect(k.ptxt).toBe("Zugang gesperrt (erfunden)"); expect(k.prob).toBeTruthy();   // la feuille reste ouverte, le texte aussi
   });
 });
