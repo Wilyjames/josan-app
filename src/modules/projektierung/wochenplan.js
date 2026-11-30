@@ -28,7 +28,7 @@ import { istAtws } from "../../lib/atws.js";
 import { ROLLE, bedarfKurz, bedarfVon, personalDerSchicht } from "./besetzung.js";
 
 /** Numéro de Sicherungsplan du SiPla-Workflow : deux lettres et un chiffre, l'année, cinq chiffres (AB1-26-00001) */
-const NUMMER = /(?<![A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;
+const NUMMER = /(?:^|[^A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4), mêmes groupes
 
 /** Tous les numéros de Sicherungsplan cités dans un texte, en majuscules, sans doublon. */
 export function siplaNummern(text) {
