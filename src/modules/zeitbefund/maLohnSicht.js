@@ -124,7 +124,15 @@ export function korrekturGlocke({ k, maId, tag, vorher = null, wert = null, stem
   return { an, typ: "ma_ist_lohn_korrigiert", prioritaet: "info", id: "ma-ist-lohn:" + clean(k),
     titel: "Zeit korrigiert",
     text: `Deine Zeit am ${tagDeutsch(tag)} wurde ${korrekturStelle(stempel.rolle)} korrigiert: ${spanne(marke.ist)}.`,
-    ziel: { tab: "stunden" } };
+    ziel: { tab: "stunden" }, daten: { am: clean(stempel.am) || null } };   // `am` : chaque correction est un avis neuf (garde 1064 : une cloche retirée puis réémise à l'identique resterait retirée)
+}
+
+/** L'id de la cloche « Zeit korrigiert » à RETIRER, ou null : la marque était là avant l'écriture et n'y est plus
+ *  (heure remise à celle de la Meldung, case effacée, tampon ôté). Même règle que la cloche : cloche ⇔ marque. */
+export function korrekturGlockeWeg({ k, vorher = null, wert = null, stempel = null } = {}) {
+  if (!clean(k) || !(vorher && typeof vorher === "object" && lohnKorrektur(vorher))) return null;
+  const n = wert && typeof wert === "object" ? (stempel ? { ...wert, geprueft: stempel } : wert) : null;
+  return n && lohnKorrektur(n) ? null : "ma-ist-lohn:" + clean(k);
 }
 
 /** La cloche « Zeit abgerechnet », ou null. Une par décompte (`abrechnungId`) : un
@@ -136,6 +144,13 @@ export function abrechnungGlocke({ abrechnungId, maId, tag, rolle = "" } = {}) {
     titel: "Zeit abgerechnet",
     text: `Deine Zeit am ${tagDeutsch(tag)} wurde ${korrekturStelle(rolle)} abgerechnet.`,
     ziel: { tab: "stunden" } };
+}
+
+/** Retire sans attendre (retrait logique). Ne lève jamais. Clé éteinte ou id nul : rien n'est appelé. */
+export function maLohnGlockeZurueckziehen(repo, id) {
+  if (!repo || !id || !maLohnGlockeAn() || typeof repo.zurueckziehen !== "function") return;
+  void Promise.resolve().then(() => repo.zurueckziehen(id))
+    .catch((e) => { console.warn("[zeitbefund] Glocke an den Mitarbeiter zurückziehen", e); });
 }
 
 /** Envoie sans attendre. Ne lève jamais. Clé éteinte ou cloche nulle : rien n'est appelé.

@@ -14,11 +14,11 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-const glocken = [];
+const glocken = [], zurueck = [];
 vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
   return { ...echt, notificationsRepository: { ...echt.notificationsRepository,
-    sende: async (n) => { glocken.push(n); return n; }, zurueckziehen: async () => {}, zurueckziehenAlle: async () => {} } };
+    sende: async (n) => { glocken.push(n); return n; }, zurueckziehen: async (id) => { zurueck.push(id); }, zurueckziehenAlle: async () => {} } };
 });
 
 const { MEM, setDemo, setGlobalDemo, sSet, sGet } = await import("../../../lib/storage.js");
@@ -48,7 +48,7 @@ const zelle = async () => (await sGet("state:ist", {}))[K];
 
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
-  glocken.length = 0;
+  glocken.length = 0; zurueck.length = 0;
   setDemo(true); setGlobalDemo(false);
   setVerlaufAkteur({ name: "Lohn (erfunden)", drole: "lohn" });
   setSchreibRechteAktuell(null);
@@ -114,6 +114,38 @@ describe("F4 ① les trois écarts : plus de cloche sans marque", () => {
     await ruhe();
     expect(anMa()).toEqual([]);
     expect(sicht.lohnKorrektur(await zelle())).toBe(null);
+  });
+});
+
+describe("F4 ① cloche ⇔ marque : la marque partie, la cloche part", () => {
+  it("le Lohn remet l'heure de la Meldung : la cloche « korrigiert » d'avant est retirée", async () => {
+    await sSet("state:ist", { [K]: { ...KORRIGIERT } });
+    await zeitbefundRepository.istSetzen({ ...FALL, von: "07:00", bis: "15:30", pause: 30, ...LOHN });
+    await ruhe();
+    expect(zurueck).toEqual(["ma-ist-lohn:" + K]);
+  });
+  it("le Lohn efface une case corrigée : la cloche est retirée", async () => {
+    await sSet("state:ist", { [K]: { ...KORRIGIERT } });
+    await zeitbefundRepository.istSetzen({ ...FALL, von: "", bis: "", ...LOHN });
+    await ruhe();
+    expect(zurueck).toEqual(["ma-ist-lohn:" + K]);
+  });
+  it("une pause seule sur une case corrigée : la marque reste, rien n'est retiré", async () => {
+    await sSet("state:ist", { [K]: { ...KORRIGIERT } });
+    await zeitbefundRepository.istSetzen({ ...FALL, von: "07:00", bis: "14:00", pause: 45, ...LOHN });
+    await ruhe();
+    expect(zurueck).toEqual([]);
+  });
+  it("clé AUS : rien n'est retiré", async () => {
+    _readFromFuerBank(null);
+    await sSet("state:ist", { [K]: { ...KORRIGIERT } });
+    await zeitbefundRepository.istSetzen({ ...FALL, von: "", bis: "", ...LOHN });
+    await ruhe();
+    expect(zurueck).toEqual([]);
+  });
+  it("chaque correction porte son tampon (daten.am) : un avis neuf, que la garde 1064 n'avale pas", () => {
+    const g = sicht.korrekturGlocke({ k: K, maId: MA_ID, tag: "2026-11-10", vorher: GEMELDET, wert: { ...GEMELDET, bis: "14:00" }, stempel: STEMPEL });
+    expect(g.daten).toEqual({ am: STEMPEL.am });
   });
 });
 
