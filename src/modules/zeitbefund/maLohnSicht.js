@@ -43,7 +43,14 @@ export function korrekturStelle(rolle) {
   const r = clean(rolle).toLowerCase();
   return r === "lohn" ? "von der Lohnbuchhaltung" : r === "chefin" ? "von der Geschäftsführung" : "vom Büro";
 }
-export const MA_IST_GEPRUEFT_LESEN = "Vom Lohn-Manager geprüft — nur lesend";
+/** 30.11 (vague 3, F4) : « … geprüft — nur lesend » suit le rôle du tampon, comme « korrigiert » et la cloche
+ *  (korrekturStelle). Avant : toujours « Vom Lohn-Manager », même quand la Geschäftsführung ou le Büro avait tamponné. */
+export function maIstGeprueftLesen(rolle) {
+  const s = korrekturStelle(rolle);
+  return `${s.charAt(0).toUpperCase()}${s.slice(1)} geprüft — nur lesend`;
+}
+/** Le libellé du tampon du Lohn (rôle lohn) ; repli des écrans quand la case ne dit pas son rôle. */
+export const MA_IST_GEPRUEFT_LESEN = maIstGeprueftLesen("lohn");
 
 /** La marque de la case (`st` au magasin, `abgleich` dans la branche du Befund). */
 const marke = (roh) => clean(roh && (roh.st != null ? roh.st : roh.abgleich));
@@ -67,9 +74,10 @@ export function lohnKorrektur(roh, { name = "" } = {}) {
   const mv = clean(m && m.von), mb = clean(m && m.bis);
   if (!mv || !mb) return null;
   const v = clean(roh.von), b = clean(roh.bis);
+  if (!v || !b) return null;   // 30.11 (vague 3, F4) : sans heure complète, ni marque ni cloche (korrekturGemeldet) — une seule règle
   if (gleicheUhrzeit(mv, v) && gleicheUhrzeit(mb, b)) return null;
   const eigene = !clean(m.wer) || !clean(name) || gleicherName(m.wer, name);
-  return { meldung: { von: mv, bis: mb }, ist: v && b ? { von: v, bis: b } : null,
+  return { meldung: { von: mv, bis: mb }, ist: { von: v, bis: b },
     label: `${korrekturStelle(roh.geprueft.rolle)} korrigiert`,
     text: `${eigene ? "Deine Meldung" : "Gemeldet"}: ${mv}–${mb}` };
 }
@@ -79,35 +87,52 @@ export function maIstLage(roh, { name = "" } = {}) {
   if (!roh || typeof roh !== "object") return null;
   const geprueft = istGeprueft(roh);
   return { geprueft, offen: geprueftNichtFrei(roh), von: clean(roh.von), bis: clean(roh.bis),
-    korrektur: lohnKorrektur(roh, { name }) };
+    korrektur: lohnKorrektur(roh, { name }), lesen: geprueft ? maIstGeprueftLesen(roh.geprueft.rolle) : null };
 }
 
 // ------------------------------------------------------------
 //  LES DEUX CLOCHES AU MITARBEITER — `info`, aucune Handlung, aucun montant.
 // ------------------------------------------------------------
 const spanne = (w) => (w && clean(w.von) && clean(w.bis) ? `${clean(w.von)}–${clean(w.bis)}` : "");
-const pauseVon = (w) => (w && w.pause != null ? w.pause : null);
 const maZiel = (maId) => (/^[\w-]{1,64}$/.test(clean(maId)) ? "ma:" + clean(maId) : null);
 
-/** Les heures ont-elles bougé entre `vorher` et `wert` (von, bis, pause) ? */
-export function istZeitGeaendert(vorher, wert) {
-  const a = vorher && typeof vorher === "object" ? vorher : null;
-  const b = wert && typeof wert === "object" ? wert : null;
-  if (!a && !b) return false;
-  if (!a || !b) return !!spanne(a || b);
-  return !gleicheUhrzeit(a.von, b.von) || !gleicheUhrzeit(a.bis, b.bis) || pauseVon(a) !== pauseVon(b);
+/** 30.11 (vague 3, F4) — UNE SEULE RÈGLE POUR LA CLOCHE ET LA MARQUE.
+ *  La cloche « Zeit korrigiert » sonne quand, et seulement quand, la marque « … korrigiert » (lohnKorrektur)
+ *  APPARAÎT sur la case ou y CHANGE d'heure. Avant, la cloche comparait l'heure d'avant et la nouvelle, pause
+ *  comprise, et partait même sans Meldung ; la marque comparait la Meldung du MA à l'heure, sans la pause. D'où
+ *  trois écarts : une pause seule sonnait « korrigiert » sans marque ; un effacement sonnait sans heure ; une saisie
+ *  du Lohn sans Meldung du MA sonnait « korrigiert » sans marque. La Meldung ne garde pas de pause (istSetzen) :
+ *  la règle juge donc von–bis, des deux côtés. Pur ; aucun effet de calcul. `nach` = la case après l'écriture,
+ *  `stempel` = le tampon que la porte vient de poser (la case peut ne pas encore le porter). */
+export function korrekturGemeldet(vorher, nach, stempel = null) {
+  const n = nach && typeof nach === "object" ? (stempel ? { ...nach, geprueft: stempel } : nach) : null;
+  const neu = n ? lohnKorrektur(n) : null;
+  if (!neu) return null;
+  const alt = vorher && typeof vorher === "object" ? lohnKorrektur(vorher) : null;
+  if (alt && gleicheUhrzeit(alt.ist.von, neu.ist.von) && gleicheUhrzeit(alt.ist.bis, neu.ist.bis)) return null;
+  return neu;
 }
 
 /** La cloche « Zeit korrigiert », ou null. `k` : la clé de la case (state:ist) ;
- *  `stempel` : le tampon que la porte vient de poser (null = pas le Lohn-Manager). */
+ *  `stempel` : le tampon que la porte vient de poser (null = pas le Lohn-Manager).
+ *  Sonne selon korrekturGemeldet (la règle de la marque), toujours avec l'heure corrigée. */
 export function korrekturGlocke({ k, maId, tag, vorher = null, wert = null, stempel = null } = {}) {
   const an = maZiel(maId);
-  if (!an || !clean(k) || !stempel || !istZeitGeaendert(vorher, wert)) return null;
-  const neu = spanne(wert);
+  if (!an || !clean(k) || !stempel) return null;
+  const marke = korrekturGemeldet(vorher, wert, stempel);
+  if (!marke) return null;
   return { an, typ: "ma_ist_lohn_korrigiert", prioritaet: "info", id: "ma-ist-lohn:" + clean(k),
     titel: "Zeit korrigiert",
-    text: `Deine Zeit am ${tagDeutsch(tag)} wurde ${korrekturStelle(stempel.rolle)} korrigiert${neu ? ": " + neu : ""}.`,
-    ziel: { tab: "stunden" } };
+    text: `Deine Zeit am ${tagDeutsch(tag)} wurde ${korrekturStelle(stempel.rolle)} korrigiert: ${spanne(marke.ist)}.`,
+    ziel: { tab: "stunden" }, daten: { am: clean(stempel.am) || null } };   // `am` : chaque correction est un avis neuf (garde 1064 : une cloche retirée puis réémise à l'identique resterait retirée)
+}
+
+/** L'id de la cloche « Zeit korrigiert » à RETIRER, ou null : la marque était là avant l'écriture et n'y est plus
+ *  (heure remise à celle de la Meldung, case effacée, tampon ôté). Même règle que la cloche : cloche ⇔ marque. */
+export function korrekturGlockeWeg({ k, vorher = null, wert = null, stempel = null } = {}) {
+  if (!clean(k) || !(vorher && typeof vorher === "object" && lohnKorrektur(vorher))) return null;
+  const n = wert && typeof wert === "object" ? (stempel ? { ...wert, geprueft: stempel } : wert) : null;
+  return n && lohnKorrektur(n) ? null : "ma-ist-lohn:" + clean(k);
 }
 
 /** La cloche « Zeit abgerechnet », ou null. Une par décompte (`abrechnungId`) : un
@@ -119,6 +144,13 @@ export function abrechnungGlocke({ abrechnungId, maId, tag, rolle = "" } = {}) {
     titel: "Zeit abgerechnet",
     text: `Deine Zeit am ${tagDeutsch(tag)} wurde ${korrekturStelle(rolle)} abgerechnet.`,
     ziel: { tab: "stunden" } };
+}
+
+/** Retire sans attendre (retrait logique). Ne lève jamais. Clé éteinte ou id nul : rien n'est appelé. */
+export function maLohnGlockeZurueckziehen(repo, id) {
+  if (!repo || !id || !maLohnGlockeAn() || typeof repo.zurueckziehen !== "function") return;
+  void Promise.resolve().then(() => repo.zurueckziehen(id))
+    .catch((e) => { console.warn("[zeitbefund] Glocke an den Mitarbeiter zurückziehen", e); });
 }
 
 /** Envoie sans attendre. Ne lève jamais. Clé éteinte ou cloche nulle : rien n'est appelé.

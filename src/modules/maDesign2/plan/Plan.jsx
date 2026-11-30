@@ -705,7 +705,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
               {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : tt("wird geprüft")}</span> : null}
-              {istLage && istLage.geprueft ? <span className="mx-pc o" data-anker="ma-ist-geprueft">{tt(MA_IST_GEPRUEFT_LESEN)}</span> : <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>}
+              {istLage && istLage.geprueft ? <span className="mx-pc o" data-anker="ma-ist-geprueft">{tt(istLage.lesen || MA_IST_GEPRUEFT_LESEN)}</span> : <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>}
             </div>{istLage && istLage.korrektur ? <div className="mx-sd-r" data-anker="ma-ist-lohn-korrigiert"><span><small>{tt(istLage.korrektur.label)}</small><b>{tt(istLage.korrektur.text)}</b></span></div> : null}
             {istAuf && !(istLage && istLage.geprueft) && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id} ref={istRef}>

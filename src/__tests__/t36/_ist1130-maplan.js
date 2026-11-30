@@ -10,7 +10,7 @@ export const IST1130_MAPLAN_TEXT = [
     alt: "", anzahl: 1 },
   { neu: "{lage&&lage.korrektur&&<span className=\"wchip amber\" data-anker=\"ma-ist-lohn-korrigiert\">{tt(lage.korrektur.label)} · {tt(lage.korrektur.text)}</span>}",
     alt: "", anzahl: 1 },
-  { neu: "{lage&&lage.geprueft?<span className=\"fns\" data-anker=\"ma-ist-geprueft\">{tt(MA_IST_GEPRUEFT_LESEN)}</span>:<button className=\"linkbtn\"",
+  { neu: "{lage&&lage.geprueft?<span className=\"fns\" data-anker=\"ma-ist-geprueft\">{tt(lage.lesen||MA_IST_GEPRUEFT_LESEN)}</span>:<button className=\"linkbtn\"",
     alt: "<button className=\"linkbtn\"", anzahl: 1 },
   { neu: "{istOpen[e.id]?tt(\"schließen\"):tt(\"Zeiten erfassen\")}</button>}",
     alt: "{istOpen[e.id]?tt(\"schließen\"):tt(\"Zeiten erfassen\")}</button>", anzahl: 1 },

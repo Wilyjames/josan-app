@@ -35,6 +35,9 @@ export const DESIGN_STAMM_5_TEXT = [
   // L8 v2 (30.11.2026, C50) : lohn:austritt_glocke_1130 (AUS) — l'Austritt prévient la paie (stammdaten/austrittLohnGlocke.js) ;
   // les deux lignes ajoutées après la trace « mitarbeiter_entfernt », et seulement elles, retirées ici.
   { neu: 'null:null}}).catch(()=>{});\n      // L8 v2 (30.11, C50) : sous lohn:austritt_glocke_1130 (AUS), la Lohnbuchhaltung apprend l\'Austritt (jour, mois, alerte mois clos) — austrittLohnGlocke.js\n      if(m&&m.id)austrittLohnMelden({maId:m.id,name:m.name||null,datum:stichtag}).catch(e=>console.warn("[stamm] Austritt-Glocke Lohn",e));\n', alt: 'null:null}}).catch(()=>{});\n', anzahl: 1 },
+  // F4 vague 3 (30.11.2026, C50) : verwaltung:onboarding_checkliste_1130 (AUS) — la checklist d'onboarding (stammdaten/OnboardingCheckliste.jsx,
+  // rendue à côté de FicheLueckenHinweis ; AUS : null, même DOM — E2 le juge) ; l'élément ajouté, et seulement lui, retiré ici.
+  { neu: '<OnboardingCheckliste sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()} kontoStand={(isAdmin||darfEinladen)?einladeStand:null}/>{/* F4 vague 3 (30.11, C50) : la checklist d\'onboarding, sous verwaltung:onboarding_checkliste_1130 (AUS : rien) */}', alt: "", anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la
