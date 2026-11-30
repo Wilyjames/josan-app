@@ -226,7 +226,7 @@ export function rueckbauPlan({ index, wochen = {}, stammdaten, sidecars = {}, wa
   for (const [key, wert] of Object.entries(sidecars)) {
     if (wert === null || wert === undefined) { bericht.sidecars[key] = []; continue; }
     if (typeof wert !== "object" || Array.isArray(wert)) { verweigert.push(`${key} n'est pas un objet clé → valeur`); continue; }
-    const weg = Object.keys(wert).filter((k) => leeren.some((tag) => k.startsWith(tag + "_")));
+    const weg = Object.keys(wert).filter((k) => leeren.some((tag) => k.startsWith(tag + "_") || k.startsWith(tag + "#")));   // L1 · 30.11 (constat M9 B6bis a) : « <tag>#<maId> » (state:wa, HF B6bis) part avec la semaine
     bericht.sidecars[key] = weg;
     if (weg.length) schreiben[key] = Object.fromEntries(Object.entries(wert).filter(([k]) => !weg.includes(k)));
   }
