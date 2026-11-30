@@ -22,7 +22,10 @@ Funktion, welche Abteilung, und warum.
   der Frist, Engpässe (Top 5), Vorschläge des Netzes (offen / angenommen / verworfen / automatisch geschlossen =
   entschieden ohne Person ; 0, solange Stufe 3 zu ist).
 - Stichtag : heute oder höchstens 7 Tage zurück (sonst 22023 ; keine Träger-Abfrage in die Ferne).
-- Lohn, Urlaub, Abwesenheit, Zeitbefund, Stundenzettel : keine Tabelle wird gelesen.
+- Lohn, Urlaub, Zeitbefund, Stundenzettel : keine Tabelle wird gelesen. Abwesenheit : nur **mittelbar** — `kein_traeger`
+  ruft `tagesbericht_ablauf_traeger` → `tagesbericht_traeger_am` (Vertretung, 20261125200000) → `tagesbericht_abwesend_am` ;
+  zurück kommt nur ja/nein (Träger da oder nicht), nie Grund, Art oder Dauer der Abwesenheit, und kein Name.
+  <!-- M9 (01.12) : Réserve R1 de M3 (hier : « Abwesenheit : keine Tabelle wird gelesen », faux) -->
 
 ## Wer sieht was (Q-V, keine neue Garde)
 | Profil | Regel |

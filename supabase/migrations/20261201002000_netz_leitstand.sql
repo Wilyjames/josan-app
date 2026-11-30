@@ -61,7 +61,7 @@ begin
      or to_regprocedure('public.aktuelle_rollen()') is null
      or to_regprocedure('public.rolle_aus_drole(text,text)') is null
      or to_regprocedure('public.tagesbericht_feiertage_rp(integer)') is null then
-    raise exception '20261201002000 : Ablauf (20261125270000), Auftrag (20261125260000), Netz 1c (20261128900300) et A03 doivent être posées avant'
+    raise exception '20261201002000 : Ablauf (20261125270000), Netz 1c (20261128900300) et A03 doivent être posées avant' -- M9 (01.12) : Réserve R2 de M3 ; la garde ne vérifie pas Auftrag (hier : « Ablauf (…), Auftrag (20261125260000), Netz 1c … »)
       using errcode = 'P0001';
   end if;
 end
