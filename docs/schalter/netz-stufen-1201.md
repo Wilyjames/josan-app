@@ -1,0 +1,29 @@
+# Schalter `netz:stufen_1201` — Stufen 2 und 3 des Netz-Motors
+
+01.12.2026, M9. Migration `20261201001000_netz_motor_grund.sql` (`netz_motor_stufe`). Standard AUS.
+
+## Warum
+Q-A (30.11): Stufen 2 (automatisch mit Einspruch) und 3 (automatisch) sind geöffnet — aber erst nach vier Wochen Simulation,
+schriftlicher Entscheidung der Eigentümerin und GO des Koordinators M3.
+
+## Was der Schalter tut
+- **AUS**: jede Aktion des Motors wird auf Stufe 1 begrenzt (`vorgeschlagen`; die Leitung bestätigt mit
+  `netz_motor_entscheiden(id,'ja')` oder lehnt ab). Die vorgeschlagene Verteilung (Einstellung `stufen_standard`:
+  schliessen 3, erinnern 3, starten 2, weitergeben 2) bleibt **wirkungslos** — der Testmodus zeigt sie trotzdem (simuliert).
+- **AN**: die eingestellte Stufe gilt: Ablauf / Schritt / Signal (`netz_motor_stufen`; eine 0 irgendwo = AUS; sonst das
+  Genaueste), begrenzt durch `stufe_max`. Stufe 2 = `wartet` bis `faellig_ab` (Standard 24 h, `einspruch_stunden`); die Leitung
+  kann bis dahin `nein` sagen (→ `eingespruch`, nichts geschieht). Stufe 3 = beim Lauf ausgeführt.
+- **Schutz §7 am Server, immer**: Lohn/Urlaub/Abwesenheit/Zeitbefund/Stundenzettel, Entscheidung über eine Person,
+  Unterschrift, Kunde, ausgehendes Geld, Unumkehrbares (+ `schutz_extra`, nur erweiterbar) → höchstens Stufe 1.
+  `netz_motor_stufe_setzen` verweigert mehr (22023); eine direkt geschriebene Zeile wird vom Trigger auf 1 gesetzt
+  (`gewollt` und `schutz` bleiben als Spur).
+
+## Einschalten
+```sql
+update public.app_config set value = value || '{"netz:stufen_1201": "an"}'::jsonb where key = 'read_from';
+```
+## Rücksprung
+`value - 'netz:stufen_1201'`: sofort alles Stufe 1 — auch wartende Aktionen: der Motor beurteilt die Stufe beim Ausführen
+neu und stellt sie auf `vorgeschlagen` zurück. Inverse: siehe `netz-motor-1201.md`.
+## Bank
+`src/lib/zwilling/__tests__/netz-motor-1201-pglite.test.js` ③ ⑥ ⑧.
