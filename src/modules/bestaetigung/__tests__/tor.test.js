@@ -18,7 +18,7 @@ import {
   emptyBlock, weekEinsaetze, computeWeek, setBestaetigungsTor,
   BESTAETIGUNG_PFLICHT_AB, schnappschuss, fingerprint,
 } from "../../../lib/woche.js";
-import { wochenStatus, offeneVon, selbstAntwortErlaubt, schichtEnde, sKey } from "../logic.js";
+import { wochenStatus, offeneVon, selbstAntwortErlaubt, schichtEnde, sKey } from "../logic.js"; import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";   // M9 (01.12) F4
 
 // Deux mondes : une semaine APRÈS le Stichtag (le régime s'applique), une
 // semaine AVANT (le passé payé reste payé — on ne réécrit pas des salaires).
@@ -201,8 +201,18 @@ describe("Après la fin de la Schicht, le MA ne se confirme plus lui-même", () 
     const tagsdrauf = new Date(ende.getTime() - 3600000); // 1 h avant la fin réelle
     expect(selbstAntwortErlaubt(nacht, w.monday, tagsdrauf)).toBe(true);
   });
-  it("sans horaire, on ne bloque personne", () => {
+  it("sans horaire, on ne bloque personne", () => {   // M9 (01.12) F4 : vrai sous AUS seulement (hier : sans condition)
     expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday)).toBe(true);
     expect(schichtEnde({ tag: 0, von: "", bis: "" }, null)).toBeNull();
+  });
+  it("F4 (décision du 30.11) : sous bestaetigung:schicht_ohne_ende_1201, sans horaire = fini le surlendemain à 00:00, comme le serveur", () => {
+    schalterLeserSetzen(() => ({ "bestaetigung:schicht_ohne_ende_1201": "an" }));
+    try {
+      const ende = new Date(new Date(w.monday).getTime()); ende.setHours(0, 0, 0, 0); ende.setDate(ende.getDate() + 2);
+      expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday, new Date(ende.getTime() - 3600000))).toBe(true);
+      expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday, new Date(ende.getTime() + 3600000))).toBe(false);
+      expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday)).toBe(false);   // des mois après : plus répondable
+      expect(schichtEnde({ tag: 0, von: "", bis: "" }, null)).toBeNull();                // schichtEnde lui-même ne change pas
+    } finally { schalterLeserSetzen(null); }
   });
 });

@@ -25,7 +25,7 @@
 import { dayDate } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
-import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
+import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (01.12) F4 : + schalterAn (hier : sans)
 import { wochenEintrag, wochenEintragSchluessel, a22LesenAn, wochenEintragFusion } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : l'entrée d'une semaine se lit maId d'abord sous A22 ; AUS : conf2[wKey(tag, nom)], comme hier
 import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib/planKopie.js"; import { planAm } from "../../lib/schichtStand.js";   // PLAN-MINEURS 07.11 · m1 PS-02
 
@@ -103,7 +103,7 @@ export function schichtEnde(e, monday) {
 /** Le MA peut-il encore répondre LUI-MÊME ? (la saisie Dispo/Einsatzleiter
  *  — retours WhatsApp, board Unbestätigt — n'est jamais limitée ici). */
 export function selbstAntwortErlaubt(e, monday, now = new Date()) {
-  const en = schichtEnde(e, monday);
+  const en = schichtEnde(e, monday) || (f4SchichtOhneEndeAn() && monday ? spaetestesEnde(dayDate(monday, e.tag)) : null);   // M9 (01.12) F4 : sans heure de fin, le juge du serveur sous la clé (hier : schichtEnde seul → « jamais finie »)
   return !en || now <= en;
 }
 
@@ -132,7 +132,7 @@ export function schichtEndeAusSnap(snap) {
 /** `selbstAntwortErlaubt` pour un snapshot : la porte « Ganze Woche » ne
  *  reçoit pas les Einsätze, elle reçoit `{ schichtKey, snap }`. */
 export function selbstAntwortErlaubtAusSnap(snap, now = new Date()) {
-  const en = schichtEndeAusSnap(snap);
+  const en = schichtEndeAusSnap(snap) || (f4SchichtOhneEndeAn() && snap && snap.d ? spaetestesEnde(new Date(`${snap.d}T00:00:00`)) : null);   // M9 (01.12) F4 : le même juge par snapshot (hier : schichtEndeAusSnap seul)
   return !en || now <= en;
 }
 /** Les entrées d'une confirmation de semaine que le Mitarbeiter n'a plus le
@@ -616,4 +616,24 @@ export function wocheAnMaIdGesendet(waState, tag, maId) {
   if (!tag || !id) return false;
   const v = (waState || {})[`${tag}#${id}`];
   return !!(v && typeof v === "object" && Array.isArray(v.s) && v.s.length && typeof v.am === "string" && v.am);
+}
+
+// ------------------------------------------------------------
+//  M9 (01.12.2026) · F4 — décision de la propriétaire (30.11) : UNE SCHICHT SANS HEURE DE FIN N'EST PAS « JAMAIS FINIE ».
+//  Le serveur (trg_15y_conf2_vorbei → conf2_schicht_ende_plan) juge : sans heure lisible, la Schicht est finie au plus
+//  tard le lendemain à minuit (jour + 2, 00:00) et le Mitarbeiter n'y répond plus lui-même (42501). Le client disait
+//  « jamais finie » : bouton offert des semaines après, refus du serveur. Sous la clé client
+//  read_from["bestaetigung:schicht_ohne_ende_1201"] = "an", le client applique le même juge ; AUS = comme hier.
+//  Repris du patch travail/M3/NUIT-1130/decisions/f4-schicht-ohne-ende.patch. Fiche docs/schalter/bestaetigung-schicht-ohne-ende-1201.md
+// ------------------------------------------------------------
+export const F4_SCHALTER = "bestaetigung:schicht_ohne_ende_1201";
+export function f4SchichtOhneEndeAn() {
+  try { return schalterAn(F4_SCHALTER) === true; } catch { return false; }
+}
+function spaetestesEnde(tag0) {
+  if (!tag0 || isNaN(tag0)) return null;
+  const en = new Date(tag0);
+  en.setHours(0, 0, 0, 0);
+  en.setDate(en.getDate() + 2);
+  return en;
 }
