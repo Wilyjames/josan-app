@@ -16409,7 +16409,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -16551,7 +16551,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:357 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -20847,7 +20847,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1659 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -21216,7 +21216,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -21374,7 +21374,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1091 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -21596,7 +21596,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1584 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1586 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -23375,7 +23375,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    }
   },
   {

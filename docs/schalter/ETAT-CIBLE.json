@@ -2042,6 +2042,26 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:umbenennen_empreinte_1128",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261128250000_lohn_umbenennen_mois_clos_empreinte.sql",
+   "bemerkung": "30.11 (triage des bancs rouges) : couverture seule — fichier NON TENU pour prod/staging (null, AUS par défaut selon la migration). Valeur voulue à confirmer par la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:urlaub_feiertage_einstellungen_1128",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-urlaub-feiertage-einstellungen-1128.md",
+   "migration": "20261128420000_urlaub_hausfeiertage_lesen.sql",
+   "bemerkung": "30.11 (triage des bancs rouges) : couverture seule — fichier NON TENU pour prod/staging (null = AUS, la fiche : « Seule la valeur an allume »). Valeur voulue à confirmer par la propriétaire."
   }
- ]
+]
 }

@@ -185,9 +185,9 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
       archivEintrag: { am: prot.am, grund: String(begruendung).trim(), protokollId: prot.id, aktion } });
   } else {   // B4 (29.11) : par la porte kraftstoffStellvertretend du magasin (torWache « kraftstoff », comme le « hochladen ») — calcul : stellvertretendAnwenden.js
     await (await import("./repository.js")).kraftstoffStellvertretend.belegStellvertretendAnwenden({ aktion, transaktionId, anfrageId: transaktion && transaktion.anfrageId, dateiId, sha256, marke,
-      protokoll: { id: prot.id, am: prot.am, grund: String(begruendung).trim() } });
+      protokoll: { id: prot.id, am: prot.am, grund: String(begruendung).trim() }, mitarbeiter: prot.mitarbeiterId || maId });
   }
-  try {
+  if (aktion === "hochladen" || teilannahme) try {   // n°158 (30.11) : « ersetzen » sans Teilannahme et « entfernen » se tracent dans la porte
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_stellvertretend_" + aktion, ref: transaktionId,
       grund: String(begruendung).trim(), details: { protokoll: prot.id, mitarbeiter: prot.mitarbeiterId || maId, eingang, datei: dateiId, sha256, abweichung: !!prot.abweichung } });
   } catch { /* le protocole serveur fait foi */ }

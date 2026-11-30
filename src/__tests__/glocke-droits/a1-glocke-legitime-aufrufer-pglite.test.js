@@ -24,8 +24,21 @@ const R35 = lies("20261029180800_r35_ma_konto_ohne_dispo_marke.sql");
 const LETZTE = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
   .filter((f) => lies(f).includes("create or replace function public.glocke_senden(")).pop();
 const SENDEN = blockEnd(lies(LETZTE), "glocke_senden");
-// …et ses helpers serveur (Sachverhalt), quand la migration en porte.
-const HELFER = (() => { const t = lies(LETZTE); const i = t.indexOf("-- ① HELFER"); return i < 0 ? "" : t.slice(i, t.indexOf("revoke all on function public.glocke_planzelle_person", i)); })();
+// …et ses helpers serveur (Sachverhalt). 30.11 (triage) : la dernière glocke_senden (20261123190000, garde
+// « Auferstehung ») ne les porte plus dans son fichier — elle les APPELLE. On prend donc le bloc HELFER de la
+// dernière migration qui en porte un, puis la DERNIÈRE définition de chaque helper qu'une migration plus récente
+// redéfinit (20261121030000 : glocke_kollegen_sachverhalt) : le monde est celui de la tête, ni plus ni moins.
+const ALLE = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
+const MIT_HELFER = ALLE.filter((f) => lies(f).includes("-- ① HELFER")).pop();
+const HELFER = (() => {
+  const t = lies(MIT_HELFER); const i = t.indexOf("-- ① HELFER");
+  let h = t.slice(i, t.indexOf("revoke all on function public.glocke_planzelle_person", i));
+  for (const name of [...h.matchAll(/create or replace function public\.([a-z_]+)\(/g)].map((m) => m[1])) {
+    const spaeter = ALLE.filter((f) => f > MIT_HELFER && lies(f).includes("create or replace function public." + name + "(")).pop();
+    if (spaeter) h += "\n" + blockEnd(lies(spaeter), name) + "\n";
+  }
+  return h;
+})();
 
 const MA_A = "11111111-1111-4111-8111-111111111111";
 const MA_B = "22222222-2222-4222-8222-222222222222";
@@ -85,6 +98,7 @@ beforeAll(async () => {
     create function public.ma_von_source(p_key text) returns uuid language sql stable as $$
       select m.id from public.mitarbeiter m where m.source_key = p_key $$;
     create table public.app_state (key text primary key, value text, updated_at timestamptz default now());
+    create table public.app_config (key text primary key, value jsonb);   -- lu par glocke_senden (read_from, 20261121130000 et 20261123190000) : absent = AUS
     create function public.kv_json(p_key text) returns jsonb language sql stable as $$
       select case when nullif(btrim(a.value), '') is null then null else a.value::jsonb end from public.app_state a where a.key = p_key $$;
     ${HELFER}
