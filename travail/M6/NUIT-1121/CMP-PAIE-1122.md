@@ -692,3 +692,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 
 ## Confirmation directe de la propriétaire (08:10Z, fenêtre M3) : « oui, pose et allume ce que M9 t'a transmis, et ouvre les liens draht_entscheiden »
 - Allumage t54a (sg-m8) : lohn:pruef_vorschuss_faellig, antraege:gespraech_termin_1130. staging 08:11:41Z (1281 → 1283 / 34a12c2daa6b, cmp 988ef557 IDENTIQUE) ; prod 08:12:48Z→08:19:52Z (1273/900d690a3ea6 → 1275/e40c09bcaafc = cible), cmp dc4408c1 IDENTIQUE, +5 : 0 cloche, 0 erreur.
+- Allumage t54b (propriétaire « J'autorise tout », 08:2xZ) : projektierung:vier_augen_server_1130, fuhrpark:fs_sperre_server_1130, rechnung:bezahlt_1130. staging 08:22:01Z (→ 1286 / 6c1bd1a0202f, cmp IDENTIQUE) ; prod 08:2xZ (1275/e40c09bcaafc → 1278/51d51d58976c = cible), cmp dc4408c1 IDENTIQUE, +5 : 0 cloche, 0 erreur (1 ligne info). Branche A1 poussée (m3/audit-a1-fix @cc7c9859f3), relecture en cours.
