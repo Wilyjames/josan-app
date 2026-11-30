@@ -449,3 +449,23 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
   window.addEventListener("online", () => { dateiWarteschlangeNachholen(); });
   if (typeof navigator !== "undefined" && navigator && navigator.onLine !== false && typeof indexedDB !== "undefined") setTimeout(() => { dateiWarteschlangeNachholen(); }, 0);
 }
+
+// ============================================================
+//  AUDIT A2 (30.11.2026) — LE RÉSEAU QUI TOMBE PENDANT L'ENVOI.
+//  `saveFile` ne met le binaire dans la file IndexedDB (ci-dessus) que si l'appareil se SAIT hors ligne au départ
+//  (`navigator.onLine === false`). Quand le réseau tombe EN COURS d'envoi (navigateur encore « en ligne »), `saveFile`
+//  lève, `anhangOderOhneNetz` rend `ohneNetz`, et la photo du PV ou de la panne était abandonnée.
+//  Ici : le même binaire, sous la MÊME id, entre dans la même file ; la ligne d'index suit (ou est notée pour plus
+//  tard, BA06-T2) ; l'envoi repart au retour du réseau (« online », démarrage en ligne) comme une photo prise hors ligne.
+//  Rend true si la file l'a pris ; false en démo / poste seul / sans IndexedDB (l'appelant garde l'ancien chemin).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+export async function dateiNachNetzausfallWarten(id, f) {
+  if (!id || !f || !f.data) return false;
+  try { if (Speicher.DEMO || typeof Speicher.istTeamModus !== "function" || !Speicher.istTeamModus()) return false; } catch { return false; }
+  const roh = { ...f }; delete roh.sha256;
+  const sha256 = await sha256VonDatenUrl(roh.data);
+  try { await dateiWartet(id, sha256 ? { ...roh, sha256 } : roh); } catch { return false; }
+  try { await dateiIndexieren(id); } catch { indexNachholenMerken([id]); }
+  return true;
+}

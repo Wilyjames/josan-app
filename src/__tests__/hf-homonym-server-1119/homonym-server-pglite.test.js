@@ -165,7 +165,7 @@ async function allesMessen(tag) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [DATEI, "20261123110000_homonym_conf2_fusion.sql"] });   // l'ANCIENNE définition de chaque fonction
+  db = await weltAufbauen({ ohne: [DATEI, "20261123110000_homonym_conf2_fusion.sql"], bis: DATEI.split("_")[0] });   // l'ANCIENNE définition de chaque fonction — 30.11 (triage) : le monde s'arrête AVANT le fichier ; 20261128230000 et 20261129950000 appellent ses fonctions, « toutes sauf lui » n'est plus un monde posable
   const mail = `${ANNA2.maId}@m2droits.test`;
   await db.query("insert into auth.users (id, email) values ($1, $2)", [ANNA2.sub, mail]);
   await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, 'mitarbeiter', null, $3, $4, true)",

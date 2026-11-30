@@ -63,7 +63,7 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
     expect(n.titel).toBe("Aufgabe gelöscht");
     expect(n.text).toContain("Kegel nachbestellen");
     expect(n.text).toContain("material");
-    expect(n.text).toContain("2026-09-10");
+    expect(n.text).toContain("10.09.2026");   // AUDIT A3 (30.11) : la Frist à l'allemande
     // Le clic n'est pas mort : il ramene sur l'ecran de suivi.
     expect(n.ziel).toEqual({ view: "ueberwachung" });
   });
