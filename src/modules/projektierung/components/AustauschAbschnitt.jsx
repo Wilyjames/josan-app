@@ -10,6 +10,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { dateiSpeichern } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { downloadText } from "../../../lib/files.js";
 import { csvMitBom } from "../../../lib/export/brand.js";
 import { zipBauen } from "../../dokumentation/zip.js";
@@ -37,14 +38,8 @@ export function AustauschAbschnitt({ dossier, plan, haus, schichten, toast, onIm
       const enc = new TextEncoder();
       const inhalt = Object.fromEntries(liste.map((d) => [d.name, enc.encode(d.typ.startsWith("text/csv") ? csvMitBom(d.name, d.text) : d.text)]));
       const { daten } = await zipBauen(inhalt);
-      const url = URL.createObjectURL(new Blob([daten], { type: "application/zip" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = (liste[0] ? liste[0].name.replace(/(_anonym)?\.json$/, "") : "projektierung") + ".zip";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 500);
+      // MOBIL-B : les mêmes octets, livrés par la porte de sortie commune.
+      dateiSpeichern(daten, (liste[0] ? liste[0].name.replace(/(_anonym)?\.json$/, "") : "projektierung") + ".zip", { type: "application/zip" });
     } catch { sagen(tt("Das ZIP-Archiv konnte nicht erzeugt werden.")); } finally { setLaeuft(false); }
   }
 
