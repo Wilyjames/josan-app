@@ -81,6 +81,9 @@ describe("C25 v2 ④ · App.jsx, cycVerf", () => {
     const roh = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8"), L = roh.split("\n");
     expect(L.length - (roh.endsWith("\n") ? 1 : 0)).toBe(22520);
     expect(L[21577]).toMatch(/^ {2}const cycVerf=\(iso\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(L[21581]).toContain('setVerf({...(verf||{}),[me.id]:my});import("../lib/assistent/verfuegbarkeitAntwort.js").then((m)=>m.verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso}))');
+    expect(L[21581]).toContain('setVerf({...(verf||{}),[me.id]:my});verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso})');
+    // import STATIQUE (l.413, même ligne que l'import de bestaetigung/logic.js) : un import dynamique ferait un asset de plus (MAX_ASSETS 140)
+    expect(L[412]).toContain('import { verfuegbarkeitBeantwortet } from "../lib/assistent/verfuegbarkeitAntwort.js";');
+    expect(roh).not.toContain('import("../lib/assistent/verfuegbarkeitAntwort.js")');
   });
 });

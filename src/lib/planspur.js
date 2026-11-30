@@ -11,6 +11,7 @@
 // ============================================================
 import { logEreignis } from "./verlauf.js";
 import { isoDay, dayDate } from "./dates.js";
+import { problemAufgehoben, erledigteProblemNotifs } from "../modules/notifications/problemAufgehoben.js";   // L1 : statique (un import dynamique faisait un 141e asset, MAX_ASSETS 140 de public/sw.js)
 
 /** Écrit l'acte « statut changé » — best-effort, ne bloque jamais la saisie.
  *  `week` = semaine dépliée (tag, monday, blocks) ; `bi`/`d` = bloc/jour. */
@@ -45,7 +46,6 @@ export function schichtStatusSpur({ week, bi, d, alt, neu, grund = null, akteur,
 export function problemEskalationZurueckziehen({ week, bi, d, alt, neu }) {
   if (!week || week.tag == null || bi == null || d == null) return null;
   return (async () => {
-    const { problemAufgehoben, erledigteProblemNotifs } = await import("../modules/notifications/problemAufgehoben.js");
     if (!problemAufgehoben(alt, neu)) return { entfernt: 0 };
     const { notificationsRepository } = await import("../modules/notifications/repository.js");
     const liste = await notificationsRepository.list({ art: "dispo", drole: "teamleiter" });

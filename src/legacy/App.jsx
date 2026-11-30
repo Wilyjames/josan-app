@@ -410,7 +410,7 @@ import { useBestaetigung, useUnbestaetigt } from "../modules/bestaetigung/hooks.
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
-import { selbstAntwortErlaubtAusSnap, wocheAnMaIdGesendet } from "../modules/bestaetigung/logic.js"; import { SPERRE as BST_SPERRE } from "../modules/bestaetigung/components/SchichtBestaetigung.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+import { selbstAntwortErlaubtAusSnap, wocheAnMaIdGesendet } from "../modules/bestaetigung/logic.js"; import { verfuegbarkeitBeantwortet } from "../lib/assistent/verfuegbarkeitAntwort.js"; import { SPERRE as BST_SPERRE } from "../modules/bestaetigung/components/SchichtBestaetigung.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 import { rueckRepository } from "../modules/bestaetigung/repository.js"; import { bestaetigungNamenRepository } from "../modules/bestaetigung/namenUmhaengen.js"; import { zeitbefundNamenRepository } from "../modules/zeitbefund/namenUmhaengen.js"; import { sonderfallNamenRepository } from "../modules/lohn/sonderfallNamen.js"; import { umbenennenAmServer } from "../lib/bugs947/umbenennenServer.js"; import { planNachServer } from "../lib/bugs947/umbenennenPlanNachziehen.js";   /* R9 P90 18.11 : stammdaten:umbenennen_plan_nachziehen (AUS) */
 // 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
 // App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
@@ -21579,7 +21579,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
     const my={...((verf||{})[me.id]||{})};
     const cur=my[iso];const nx=cur==="plus"?"nein":cur==="nein"?undefined:"plus";
     if(nx)my[iso]=nx;else delete my[iso];
-    setVerf({...(verf||{}),[me.id]:my});import("../lib/assistent/verfuegbarkeitAntwort.js").then((m)=>m.verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso})).catch((e)=>console.warn("[verf] Antwort-Glocke",e));};
+    setVerf({...(verf||{}),[me.id]:my});verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso}).catch((e)=>console.warn("[verf] Antwort-Glocke",e));};
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");
   const[bump,setBump]=useState(0);
   const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);const[maVorschau,setMaVorschau]=useState(null);/* 23.10 · Wortlaut : « par la dispo ou par le MITARBEITER » — ses deux pieces se regardent ici */const maAnsehen=async(fileId,nom)=>{const r=await dateiLaden(fileId,{lesen:getFile});const f=r.datei;if(r.fehler)return toast(tt(r.fehler),"err");setMaVorschau({...f,name:f.name||nom});};

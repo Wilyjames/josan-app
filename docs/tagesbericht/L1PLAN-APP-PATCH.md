@@ -25,7 +25,9 @@ l'« avant » est la ligne de la base d'hier. Le fichier garde ses 22520 lignes.
 
 ## Ligne 413
 
-L'import du lecteur de la clé par maId, dans l'import existant de `bestaetigung/logic.js`.
+L'import du lecteur de la clé par maId, dans l'import existant de `bestaetigung/logic.js` ; vague 2 : sur la même
+ligne, l'import statique de `verfuegbarkeitBeantwortet` (l.21582) — statique et non dynamique : un import dynamique
+ferait un chunk de plus, et `vite build` refuse au-delà de MAX_ASSETS (140, `public/sw.js`).
 
 Avant (extrait, mot pour mot) :
 
@@ -36,7 +38,7 @@ import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js";
 Après :
 
 ```js
-import { selbstAntwortErlaubtAusSnap, wocheAnMaIdGesendet } from "../modules/bestaetigung/logic.js";
+import { selbstAntwortErlaubtAusSnap, wocheAnMaIdGesendet } from "../modules/bestaetigung/logic.js"; import { verfuegbarkeitBeantwortet } from "../lib/assistent/verfuegbarkeitAntwort.js";
 ```
 
 ## Ligne 8882
@@ -74,7 +76,7 @@ if(!nm9||(!schichtFreigegeben({tag:week.tag,monday:week.monday,name:nm9,maId:id,
 ## Ligne 21582
 
 L1 vague 2 (30.11.2026, C25-VERF) — la réponse à « {name} fragen ». `cycVerf` (Profil du Mitarbeiter,
-MEINE VERFÜGBARKEIT) appelle en plus, à la demande (import dynamique : aucune ligne d'import ajoutée),
+MEINE VERFÜGBARKEIT) appelle en plus (import statique posé l.413, aucune ligne d'import ajoutée),
 `verfuegbarkeitBeantwortet` (`src/lib/assistent/verfuegbarkeitAntwort.js`). Sous
 read_from["assistent:verfuegbarkeit_antwort_glocke_1130"] = "an", la demande `verfuegbarkeit_anfrage` de ce jour
 se retire et, si elle était ouverte, la cloche « Verfügbarkeit beantwortet » part à dispo:einsatzleiter. AUS : le
@@ -89,7 +91,7 @@ Avant (extrait, mot pour mot) :
 Après :
 
 ```js
-    setVerf({...(verf||{}),[me.id]:my});import("../lib/assistent/verfuegbarkeitAntwort.js").then((m)=>m.verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso})).catch((e)=>console.warn("[verf] Antwort-Glocke",e));};
+    setVerf({...(verf||{}),[me.id]:my});verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso}).catch((e)=>console.warn("[verf] Antwort-Glocke",e));};
 ```
 
 Contrôle : `npx vitest run --maxWorkers=2 src/__tests__/l1-plan-1130/ src/modules/tagesbericht/__tests__/app-kopplung.test.js src/modules/tagesbericht/__tests__/erfassungs-stand.test.jsx src/modules/tagesbericht/__tests__/wochen-vorrat.test.jsx src/modules/todo/__tests__/tb-ersatz-bericht-tag.test.jsx`.
