@@ -577,7 +577,7 @@ function werKannAntwort(p, welt) {
     gesten: [
       { id: "warum", art: "anzeigen", label: "Warum ansehen" },
       ...(vorschlag ? [ersatzGeste(vorschlag, anfrage, welt)] : []),
-      ...(zuFragen ? [frageGeste(zuFragen, anfrage)] : []),
+      ...(zuFragen ? [frageGeste(zuFragen, anfrage, welt)] : []),
     ],
   };
 }
@@ -601,11 +601,22 @@ function ersatzGeste(person, a, welt) {
 /** « Demander à <nom> » : une cloche au Mitarbeiter, adressée par son
  *  IDENTIFIANT. Sans identifiant, la geste se refuse en le disant : une cloche
  *  adressée à un nom n'atterrit chez personne. */
-function frageGeste(person, a) {
+function frageGeste(person, a, welt = null) {
   const base = { id: "fragen", art: "meldung", label: "{name} fragen", werte: { name: person.name }, person: person.name };
   if (!person.maId) {
     return { ...base, meldung: null,
       refus: { code: "ohne_kennung", text: "Ohne Personalkennung lässt sich niemand benachrichtigen." } };
+  }
+  //  L1 · 30.11.2026 (audit des circuits, C25-VERF) — LA RÉPONSE DOIT ÊTRE POSSIBLE. Le Mitarbeiter
+  //  répond dans « Profil » (MEINE VERFÜGBARKEIT, App.jsx), qui ne montre QUE les 21 jours à partir
+  //  d'aujourd'hui (heute … heute + 20). Une question sur un jour passé ou plus lointain lui demandait
+  //  un geste que son écran n'offre pas : la geste se refuse en le disant.
+  //  Sous read_from["assistent:verfuegbarkeit_fenster_1130"] = "an" (AUS par défaut : la geste d'hier).
+  const heute = fensterSchalterAn() ? berlinTag((welt && welt.jetzt) || new Date()) : null;
+  const bis = heute ? berlinTagPlus(heute, VERFUEGBARKEIT_FENSTER_TAGE - 1) : null;
+  if (heute && a && a.datum && (String(a.datum) < heute || (bis && String(a.datum) > bis))) {
+    return { ...base, meldung: null,
+      refus: { code: "ausserhalb_fenster", text: "Die Verfügbarkeit lässt sich nur für heute und die nächsten drei Wochen eintragen." } };
   }
   return { ...base, refus: null, meldung: {
     id: `assistent:verfuegbarkeit:${person.maId}:${a.datum}`,
@@ -619,10 +630,15 @@ function frageGeste(person, a) {
   } };
 }
 
+/** L1 · 30.11 (C25) : les jours que « MEINE VERFÜGBARKEIT » (Profil du Mitarbeiter, App.jsx) laisse saisir. */
+export const VERFUEGBARKEIT_FENSTER_TAGE = 21;
+export const VERFUEGBARKEIT_FENSTER_SCHALTER = "assistent:verfuegbarkeit_fenster_1130";
+function fensterSchalterAn() { try { return wochentagSchalterAn(VERFUEGBARKEIT_FENSTER_SCHALTER) === true; } catch { return false; } }
+
 function gestenFuerPerson(x, a, welt) {
   const g = [{ id: "warum", art: "anzeigen", label: "Warum ansehen", person: x.name }];
   if (x.situation === SITUATION.KOMPATIBEL) g.push(ersatzGeste(x, a, welt));
-  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) g.push(frageGeste(x, a));
+  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) g.push(frageGeste(x, a, welt));
   if (x.situation === SITUATION.DOKUMENT) {
     g.push({ id: "dokument_oeffnen", art: "navigation", label: "Nachweislücke öffnen", person: x.name,
       ziel: { view: "dokumente", maId: x.maId || null } });
