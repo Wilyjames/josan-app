@@ -22,7 +22,7 @@
 //  normalise avant de comparer — une virgule corrigée n'est pas un
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
-import { dayDate } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11)
+import { dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (01.12) F4 : + schalterAn (hier : sans)
@@ -103,7 +103,7 @@ export function schichtEnde(e, monday) {
 /** Le MA peut-il encore répondre LUI-MÊME ? (la saisie Dispo/Einsatzleiter
  *  — retours WhatsApp, board Unbestätigt — n'est jamais limitée ici). */
 export function selbstAntwortErlaubt(e, monday, now = new Date()) {
-  const en = schichtEnde(e, monday) || (f4SchichtOhneEndeAn() && monday ? spaetestesEnde(dayDate(monday, e.tag)) : null);   // M9 (01.12) F4 : sans heure de fin, le juge du serveur sous la clé (hier : schichtEnde seul → « jamais finie »)
+  const en = f4SchichtOhneEndeAn() ? (monday && Number.isFinite(Number(e.tag)) ? f4SchichtEndeWieServer(berlinTagPlus(berlinTag(monday), Number(e.tag)), f4UhrzeitText(e)) : null) : schichtEnde(e, monday);   // M9 (01.12) F4 e1+e2 : sous la clé, la fin lue et datée comme conf2_schicht_ende_plan — les deux premiers H:MM n'importe où dans l'Uhrzeit, jour et heure de Berlin, sans heure lisible jour + 2 à 00:00 Berlin (hier : schichtEnde seul → « jamais finie » sans heure ; lot F4 : J+2 à 00:00 LOCAL, et « 7:00 bis 15:00 » non lu)
   return !en || now <= en;
 }
 
@@ -132,7 +132,7 @@ export function schichtEndeAusSnap(snap) {
 /** `selbstAntwortErlaubt` pour un snapshot : la porte « Ganze Woche » ne
  *  reçoit pas les Einsätze, elle reçoit `{ schichtKey, snap }`. */
 export function selbstAntwortErlaubtAusSnap(snap, now = new Date()) {
-  const en = schichtEndeAusSnap(snap) || (f4SchichtOhneEndeAn() && snap && snap.d ? spaetestesEnde(new Date(`${snap.d}T00:00:00`)) : null);   // M9 (01.12) F4 : le même juge par snapshot (hier : schichtEndeAusSnap seul)
+  const en = f4SchichtOhneEndeAn() ? (snap && snap.d ? f4SchichtEndeWieServer(snap.d, snap.u) : null) : schichtEndeAusSnap(snap);   // M9 (01.12) F4 e1+e2 : le même juge par snapshot, jour snap.d de Berlin (hier : schichtEndeAusSnap seul ; lot F4 : J+2 LOCAL et lecture ^HH:MM-HH:MM)
   return !en || now <= en;
 }
 /** Les entrées d'une confirmation de semaine que le Mitarbeiter n'a plus le
@@ -630,10 +630,21 @@ export const F4_SCHALTER = "bestaetigung:schicht_ohne_ende_1201";
 export function f4SchichtOhneEndeAn() {
   try { return schalterAn(F4_SCHALTER) === true; } catch { return false; }
 }
-function spaetestesEnde(tag0) {
-  if (!tag0 || isNaN(tag0)) return null;
-  const en = new Date(tag0);
-  en.setHours(0, 0, 0, 0);
-  en.setDate(en.getDate() + 2);
-  return en;
+// M9 (01.12) · F4 e1+e2 (réserves M3) — LA RÈGLE DU SERVEUR, RECOPIÉE TELLE QUELLE (conf2_schicht_ende_plan,
+//  supabase/migrations/20261107180000_ps01_conf2_inhalt_richter.sql ; conf2_schicht_ende(jsonb) lit pareil) :
+//  regexp_matches(u, '(\d{1,2})[:.](\d{2})', 'g') → les DEUX PREMIERS H:MM n'importe où dans le texte (« 7:00 bis 15:00 »,
+//  « ca. 07:00-15:00 ») ; fin = jour + bis (+ 1 jour si bis <= von : la nuit), heure MURALE de Berlin (`at time zone
+//  'Europe/Berlin'`, heure inexistante/ambiguë comme Postgres : berlinInstant) ; moins de deux H:MM, ou des minutes > 59
+//  (le cast ::interval lève, le bloc exception retombe) : jour + 2 à 00:00 Berlin. `tag` = jour de Berlin « AAAA-MM-JJ ».
+//  splitUhrzeit (format.js, ^HH:MM-HH:MM) n'est PAS touché : il a d'autres appelants. Banc : f4-schicht-ohne-ende/server-gleich.
+export function f4SchichtEndeWieServer(tag, u) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(tag == null ? "" : tag));
+  if (!m) return null;
+  const hm = [...String(u == null ? "" : u).matchAll(/(\d{1,2})[:.](\d{2})/g)].slice(0, 2).map((x) => (+x[2] <= 59 ? +x[1] * 60 + +x[2] : null));
+  if (hm.length === 2 && hm[0] != null && hm[1] != null) return berlinInstant(+m[1], +m[2], +m[3] + (hm[1] <= hm[0] ? 1 : 0), 0, hm[1]);
+  return berlinInstant(+m[1], +m[2], +m[3] + 2);
+}
+/** L'Uhrzeit du plan que le serveur lit (blocks[bi].d[d][0]) ; un Einsatz sans `uhrzeit` (bancs, saisies) : « von-bis ». */
+function f4UhrzeitText(e) {
+  return typeof e.uhrzeit === "string" ? e.uhrzeit : `${e.von || ""}-${e.bis || ""}`;
 }

@@ -8,10 +8,13 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { selbstAntwortErlaubt, selbstAntwortErlaubtAusSnap, rueckwirkendeFaellige, F4_SCHALTER, f4SchichtOhneEndeAn } from "../../modules/bestaetigung/logic.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+import { berlinInstant } from "../../lib/dates.js";
 
-const MONTAG = new Date(2026, 10, 23).toISOString();   // lundi 23.11.2026
+// M9 (01.12) e2 : les instants sont des heures MURALES DE BERLIN, comme le serveur (hier : heure locale du poste —
+//  le banc ne voyait pas le J+2 local, 23 h trop tôt sous UTC pour un lundi enregistré à minuit Berlin).
+const MONTAG = berlinInstant(2026, 11, 23).toISOString();   // lundi 23.11.2026, 00:00 Berlin (ce que le plan enregistre)
 const e = (tag, von = "", bis = "") => ({ tag, von, bis });
-const um = (y, m, d, h = 12) => new Date(y, m - 1, d, h, 0, 0);
+const um = (y, m, d, h = 12) => berlinInstant(y, m, d, h);
 const an = () => schalterLeserSetzen(() => ({ [F4_SCHALTER]: "an" }));
 afterEach(() => schalterLeserSetzen(null));
 
@@ -52,10 +55,12 @@ describe("F4 — sans heure de fin, le juge du serveur (jour + 2, 00:00)", () =>
   it("témoin, clé ou non : avec une heure de fin, rien ne change", () => {
     for (const k of [false, true]) {
       if (k) an();
-      expect(selbstAntwortErlaubt(e(2, "07:00", "15:00"), MONTAG, um(2026, 11, 25, 14))).toBe(true);
-      expect(selbstAntwortErlaubt(e(2, "07:00", "15:00"), MONTAG, um(2026, 11, 25, 16))).toBe(false);
-      expect(selbstAntwortErlaubt(e(2, "22:00", "06:00"), MONTAG, um(2026, 11, 26, 5))).toBe(true);
-      expect(selbstAntwortErlaubtAusSnap({ d: "2026-11-25", u: "07:00-15:00" }, um(2026, 11, 25, 16))).toBe(false);
+      // M9 (01.12) e2 : loin des bornes (AUS lit le snapshot en heure LOCALE, comme hier : hors Berlin il décale de quelques heures ; la borne exacte AN est dans server-gleich.test.js) (hier : 14 h / 16 h)
+      expect(selbstAntwortErlaubt(e(2, "07:00", "15:00"), MONTAG, um(2026, 11, 25, 10))).toBe(true);
+      expect(selbstAntwortErlaubt(e(2, "07:00", "15:00"), MONTAG, um(2026, 11, 25, 23))).toBe(false);
+      expect(selbstAntwortErlaubt(e(2, "22:00", "06:00"), MONTAG, um(2026, 11, 26, 3))).toBe(true);
+      expect(selbstAntwortErlaubtAusSnap({ d: "2026-11-25", u: "07:00-15:00" }, um(2026, 11, 25, 23))).toBe(false);
+      expect(selbstAntwortErlaubtAusSnap({ d: "2026-11-25", u: "07:00-15:00" }, um(2026, 11, 25, 10))).toBe(true);
       expect(selbstAntwortErlaubtAusSnap(null, um(2026, 11, 25))).toBe(true);   // sans snapshot : aucun verdict
     }
   });
