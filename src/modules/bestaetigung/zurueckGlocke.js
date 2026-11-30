@@ -23,7 +23,7 @@ import { sGet } from "../../lib/storage.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { sKey } from "./logic.js";
+import { sKey, wocheAnMaIdGesendet } from "./logic.js";
 import { SCHICHT_ANTWORT_TYPEN } from "../notifications/ereignisse.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { zuweisungAvise } from "../einsatzsteuerung/planStille.js";
@@ -31,16 +31,6 @@ import { schichtFreigegeben } from "../einsatzsteuerung/planSenden.js";
 import { glockeOffen } from "../rueckgaengig/wiederMelden.js";
 
 const offenOderLeer = (e) => !e || !e.st || e.st === "offen";
-
-/** L1 · 30.11 (constat M9 B6bis b) — la semaine envoyée à CETTE maId : la clé « <tag>#<maId> » de
- *  state:wa, de la forme { am, s: [sid…] } que la HF B6bis écrit (m9/hf-b6bis-maid-2, planSenden.js
- *  `waMaIdWoche`, même lecture). Sans clé, ou d'une autre forme : faux (rien n'est inventé). */
-export function wocheAnMaIdGesendet(waState, tag, maId) {
-  const id = clean(maId);
-  if (!tag || !id) return false;
-  const v = (waState || {})[`${tag}#${id}`];
-  return !!(v && typeof v === "object" && Array.isArray(v.s) && v.s.length && typeof v.am === "string" && v.am);
-}
 
 /** Les Schichten qu'une reprise de retour transcrit a rendues « offen » (pas celles qui
  *  retrouvent une réponse d'avant : un refus rendu reste un refus). */

@@ -615,11 +615,11 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
       const hin = (zeilen, plan) => zeilen.map((z, i) => { for (const b of plan) if (b.n === i + 1 && z === b.vorher) z = b.nachher; return z; });
       expect(S.C[0].vorher).toBe(A12.A6127.nachher);
       expect(S.SIGNALE[0].vorher).toBe(S.C[0].nachher); expect(S.HERKUNFT[0].vorher).toBe(S.SIGNALE[0].nachher); expect(S.HINTORANGE.map((b) => b.n)).toEqual([12201, 15039]);   // M9 : HINTORANGE, deux lignes qu'aucune autre couche ne touche
-      expect(hin(hin(hin(hin(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz), app.c), app.c2), app.signale), app.herkunft).map((z, i) => { const b = app.hintorange.find((x) => x.n === i + 1); return b && z === b.vorher ? b.nachher : z; }).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE").toBe(true);
+      expect(hin(hin(hin(hin(hin(hin(hin(app.basisZeilen, app.a10), app.a12), app.aersatz), app.c), app.c2), app.signale), app.herkunft).map((z, i) => { const b = app.hintorange.find((x) => x.n === i + 1); return b && z === b.vorher ? b.nachher : z; }).map((z, i) => { const b = app.l1plan.find((x) => x.n === i + 1); return b && z === b.vorher ? b.nachher : z; }).join("\n") === app.live, "App.jsx = base + A10 + A12 + AERSATZ + C + C2 + SIGNALE + HERKUNFT + HINTORANGE + L1PLAN").toBe(true);
       expect(em.aersatz).toEqual([]);
       expect(em.c).toEqual([]);
       expect(em.c2).toEqual([]);
-      expect(em.signale).toEqual([]); expect(em.herkunft).toEqual([]); expect(em.hintorange).toEqual([]);
+      expect(em.signale).toEqual([]); expect(em.herkunft).toEqual([]); expect(em.hintorange).toEqual([]); expect(em.l1plan).toEqual([]);   // L1 (30.11) : L1PLAN, App.jsx seul
       expect(hin(hin(em.basisZeilen, em.a10), em.a12).join("\n") === em.live, "enteteModell.js = base + A10 + A12").toBe(true);
     }
   });
