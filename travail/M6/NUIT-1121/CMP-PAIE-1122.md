@@ -864,3 +864,20 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Prod, déclenchée à la main à 13:34Z par ordre de la propriétaire : 2 Fälle offen × 6 destinataires (dispo:einsatzleiter) = **12 cloches actives**. Typ abwesenheit_konflikt, titre « Planungsfall offen ». Job `planungsfall-offen-erinnern` '13 * * * *' actif.
 - Ensuite : une cloche par jour de Berlin entre 07:13 et 20:13, retirée dès que le Fall est fermé (« Als entschieden markieren », board unbest).
 - Carte +5 enregistrée sous `travail/M4/controle/carte-prod-g3-1130-plus5.json`. sg-m8 avait écrasé l'ancienne `carte-prod-g3-plus5.json` du 25.10 : elle est restaurée.
+
+## 13:47–14:47Z — train57 (G1 + G2, sur train57a) : posé, déployé, allumé (ordre de la propriétaire « fais le 1, 2, 3, 4 »)
+- Branche `m3/train57` @16041bcb1c = train57a + v4-g1 (relu GO) + v4-g2 (relu GO avec réserves). Conflits ETAT-CIBLE et NACH résolus. hf-netz-buero était déjà un ancêtre.
+- Bancs ciblés (42 fichiers) : 937/937 en UTC et en Europe/Berlin. Build : 140 assets, index-BHC-ykyj.js.
+- ① Migrations 196000 à 196300 : staging 13:47Z, prod 14:02–14:03Z.
+- ② Front :
+  - staging 14:04Z, cmp IDENTIQUE ;
+  - prod 14:09Z : carte inchangée 1291 ; cmp 9686091ea6→ et daad23a518→16041bcb1c IDENTIQUE (40 lignes) ; +5 : 0 erreur.
+- ③ C14 / C43 :
+  - parité C14 après 196300 : n_soll 1, nur_server 0, nur_browser 0 ; uebergabeAm 0 sur 8 tâches ; soll d'escalade 0 ;
+  - `material:rueckgabe_server_1130` + `koordination:eskalation_ab_uebergabe_1130` → an : staging 14:16Z, prod 14:23Z (1291→1293, 46252fa3801a, cmp IDENTIQUE) ;
+  - passation `waechter_uhr.uebernommen` += material-rueckgabe : staging 14:17Z, prod 14:28Z ;
+  - ticks 14:30 et 14:35 succeeded ; parité toujours 0/0.
+- ④ TÜV :
+  - remesure : 0 échu ; 1 véhicule attribué dont le TÜV finit le 30.11, donc nouvelle attribution refusée dès le 01.12, comme au navigateur ;
+  - `fuhrpark:tuev_sperre_server_1130` → an : staging 14:37Z, prod 14:42Z (1293→1294, cmp IDENTIQUE, +5 : 0 erreur).
+- Réserve G2 acceptée, pour le lot suivant : hors ligne avec un localStorage plein, l'accusé de lecture d'un fil peut se réécrire en boucle (toasts). Correctif : ne pas relancer l'accusé après un refus.

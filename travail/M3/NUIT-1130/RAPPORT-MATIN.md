@@ -118,3 +118,10 @@ Toutes les heures sont en UTC. Pour chaque geste, la pose s'est faite sur stagin
 ## 13:34Z — cloche envoyée à l'Einsatzleitung pour les 2 Planungsfälle ouverts
 - G3 est relu (GO), posé et allumé, staging puis prod. Le cmp paie reste IDENTIQUE.
 - 12 cloches sont parties à 13:34Z : 2 Fälle × 6 destinataires. Elles reviennent chaque jour (de 07:13 à 20:13 Berlin) tant que le Fall reste ouvert, et disparaissent dès qu'il est fermé.
+
+## 14:47Z — train57 en prod
+- G1 + G2 posés et déployés. C14 (Material Rückgabe par le serveur), C43 et TÜV allumés. La paie reste IDENTIQUE à chaque geste.
+- Planungsfälle : d'après M9, la propriétaire laisse l'Einsatzleitung les fermer grâce à la cloche G3. La clé reste AN et le point sort de sa liste à faire.
+- Hotfixes en cours :
+  - iPhone/Safari Tank- et Materialanfrage (`m3/hf-ios`) ;
+  - journal « Stellvertretend hochgeladene Belege » illisible : UUID du responsable à la place de son nom, sha, octets (`m3/hf-beleg`).

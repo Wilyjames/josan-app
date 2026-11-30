@@ -117,3 +117,8 @@ Pour chacune : relecture indépendante, puis train57, puis allumage des clés ne
 - G3 est FAIT en prod (train57a @c58ec9a298, 197000, clé AN, 12 cloches). La prod en est à : migrations jusqu'à 197000 ; front daad23a518 ; carte 1291 cb109aaff270.
 - À faire : la relecture de G1 et le lot G2 tournent encore ; ensuite train57 = G1 + G2 sur train57a ; B6bis à 15:07Z.
 - sg-m8 écrase `carte-prod-<tag>-plus5.json` : il faut toujours un tag unique.
+
+## 14:47Z
+- Prod = front `m3/train57` @16041bcb1c (index-BHC-ykyj.js). Migrations jusqu'à 197000. Carte 1294 (C14, C43 et TÜV AN ; waechter_uhr reprend material-rueckgabe).
+- En cours : hf-ios et hf-beleg (agents), sur train57. Ensuite : relecture, fusion des deux, puis déploiement front staging → prod (dg-m8, base 16041bcb1c).
+- B6bis à 15:07Z.
