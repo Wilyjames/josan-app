@@ -81,7 +81,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   const alle = migrationsListe();
   da.mig = alle.includes(MIG); da.cron = alle.includes(MIG_CRON);
-  for (const f of alle) if (f !== MIG && f !== MIG_CRON && f !== "20261130235200_psa_ausgabe_storno.sql") await spielen(db, f);   // M9 (30.11) : sans la suite storno (elle altère psa_ausgaben, posée APRÈS le C41 ; son banc : psa-ausgabe-storno-pglite) (hier : toutes sauf les deux du C41)
+  for (const f of alle) if (f !== MIG && f !== MIG_CRON && f !== "20261130235200_psa_ausgabe_storno.sql" && f !== "20261201000100_psa_storno_glocke_sofort.sql") await spielen(db, f);   // M9 (01.12) : sans la suite 2 non plus (elle redéfinit le storno)   // M9 (30.11) : sans la suite storno (elle altère psa_ausgaben, posée APRÈS le C41 ; son banc : psa-ausgabe-storno-pglite) (hier : toutes sauf les deux du C41)
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const [id, mail, role, drole, ma, name] of [[VW, "vw@c41.test", "disposition", "verwaltung", null, "Vera Waltung"],

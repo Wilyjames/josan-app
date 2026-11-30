@@ -2295,6 +2295,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "psa:storno_glocke_sofort_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/psa-storno-glocke-sofort-1201.md",
+   "migration": "20261201000100_psa_storno_glocke_sofort.sql",
+   "bemerkung": "01.12 (M9, C41 suite 2) : garde neuve, AUS (null = clé absente) ; seule la valeur an fait retirer TOUT DE SUITE, au storno, la cloche ouverte d'une remise PSA stornée (zurueckgezogen_am, jamais un DELETE) au lieu du tick suivant. Serveur seul : l'écran ne lit pas la clé."
+  },
+  {
+   "quelle": "read_from",
    "cle": "koordination:eskalation_ab_uebergabe_1130",
    "prod": null,
    "staging": null,

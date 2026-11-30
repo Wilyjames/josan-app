@@ -75,7 +75,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   const alle = migrationsListe();
   da.mig = alle.includes(MIG);
-  for (const f of alle) if (f !== MIG) await spielen(db, f);   // le C41 et son job compris, dans l'ordre
+  for (const f of alle) if (f !== MIG && f !== "20261201000100_psa_storno_glocke_sofort.sql") await spielen(db, f);   // le C41 et son job compris, dans l'ordre ; M9 (01.12) : sans la suite 2, qui redéfinit le storno (son banc : psa-storno-glocke-sofort-pglite) (hier : toutes sauf MIG)
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const [id, mail, role, drole, ma, name] of [[VW, "vw@s12.test", "disposition", "verwaltung", null, "Vera Waltung"],
