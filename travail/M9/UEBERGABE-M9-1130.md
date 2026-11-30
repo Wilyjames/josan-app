@@ -1,6 +1,22 @@
-# Passation M9 (poste codage) — 30.11.2026, ~19:40Z
+# Passation M9 (poste codage) — 30.11.2026, ~19:40Z (mise à jour §0 et §6 : 21:00Z)
 
 Le passage à un autre compte est un ordre de la propriétaire, relayé par M3. Ce fichier contient l'état complet, les règles et un PROMPT de reprise (en bas).
+
+## 0. MISE À JOUR 30.11, 21:00Z (nouveau compte) — À LIRE AVANT LES §1–§5
+- **Session M9 (nouveau compte)** : `session_01H8rk3HB8SruSZJQzt9eMCr`, créée par M3. **Session M3** : `session_01H8rk3G6wu6YFa8vnnWntXE`.
+- **Prod** : front `m3/train59` @91d230b643 depuis 20:20Z (= hf-unten + mobil-a/-fix + mobil-b/-fix + G4 + G4-fix2). C'est la base de tout lot neuf. Prochain train : train60.
+- **Lots livrés ce soir sur ordre de M3 (b, puis c, puis a), tous partis de train59, tous sous clé AUS, 0 ligne App.jsx, poussés :**
+| Lot | Branche @SHA | Clé | État |
+|---|---|---|---|
+| b · Stand « Dieser Monat » le 1er (prioritaire, 01.12) | `m9/stand-monat-erster` @9b4f195738 | `tagesbericht:stand_monat_erster_1201` (client, pas d'ETAT-CIBLE) | DEMANDE bus 20261130T201606Z-M9-M3-3ofg ; M3 a lancé la relecture ; train60 ou seul avant minuit Berlin |
+| c · PSA : cloche d'une remise stornée retirée au storno | `m9/psa-storno-glocke` @983a17f6e4 | `psa:storno_glocke_sofort_1201` (migration 20261201000100) | poussée ; banc 7/7 UTC+Berlin, rouge 6/7 sans ; **grand banc complet en cours** ; DEMANDE pas encore envoyée |
+| a · Gesprächstermin : cloche info au décideur (von) à la confirmation + plafond 5 déplacements (54000) | `m9/gespraech-termin-3` @f44564092b | `antraege:gespraech_termin_3_1201` (migration 20261201000200) | poussée ; bancs 7/7 + 34/34 UTC+Berlin, voisins 96 + 616 verts, build 140 ; DEMANDE pas encore envoyée |
+- **Reste à faire** : finir le grand banc (c puis a), comparer les rouges à train59 nu, envoyer les DEMANDE c et a (bus + message M3 avec SHA).
+- **Conflit connu à la fusion** : c et a ajoutent chacun une entrée au NACH de vertretung-pglite (après 235200) et à ETAT-CIBLE → `nach-union.py` ; ordre attendu …235200, 20261201000100, 20261201000200.
+- **Décisions pour la propriétaire (lot a, fiche antraege-gespraech-termin-3-1201.md)** : la valeur du plafond (5, proposée) ; la cloche va seulement au décideur qui a posé le Termin.
+- **Rouges déjà présents sur train59 nu** (pas des régressions) : `legende-marken`, `hotfix28-auto-erinnerung-pglite` ⑤ (dépend de la date du jour).
+- **Worktrees locaux** (perdus avec le conteneur, tout est poussé) : `.claude/worktrees/psag`, `gt3`, `base59` (train59 nu, pour comparer).
+- **§3 ouvert restant** : gate-sweep / psaArtikelAusgabeBuchen (« nur Lesen »), lot à part chez M3, non commencé.
 
 ## 1. État : rien en cours
 - **Aucune branche M9 en cours** : tout est poussé et posé en prod.
@@ -74,22 +90,23 @@ Décisions de la propriétaire, déjà exécutées :
 - **Convention de code** : un correctif va sur la ligne même, avec `// M9 … (hier : …)` ; les helpers vont en fin de fichier. Toute nouveauté est sous une clé AUS.
 - **Langue** : on répond à la propriétaire en français.
 
-## 6. PROMPT de reprise (à coller dans la fenêtre M9 du nouveau compte)
+## 6. PROMPT de reprise (à coller dans une nouvelle fenêtre M9) — actualisé 30.11, 21:00Z
 ```
-Tu es M9, le poste codage du projet josan-app (dépôt Wilyjames/josan-app). La coordination est M3 : son id de session est dans le bus, travail/M3/NUIT-1130/PROMPT-UEBERGABE-M3.md. Tu le joins par send_message. Tu réponds à la propriétaire en français.
+Tu es M9, le poste codage du projet josan-app (dépôt Wilyjames/josan-app). La coordination est M3 : session_01H8rk3G6wu6YFa8vnnWntXE (à vérifier dans le bus, travail/M3/NUIT-1130/UEBERGABE-1130.md, dernière section). Tu le joins par send_message. Tu réponds à la propriétaire en français.
 
 Avant toute chose :
-1. Clone le bus : branche coord/bus-1111 dans /home/user/bus.
-2. Lis travail/M9/UEBERGABE-M9-1130.md (ton état, tes outils, tes règles absolues : relis la section 5 en entier) et les UEBERGABE de M3.
+1. Clone le bus : git fetch origin coord/bus-1111 puis git worktree add /home/user/bus coord/bus-1111.
+2. Lis travail/M9/UEBERGABE-M9-1130.md : D'ABORD la §0 (état au 30.11 21:00Z, lots en vol), puis tes règles absolues (§5, en entier), et les UEBERGABE de M3.
 3. Lis tes messages : BUS_DIR=$PWD node outils/bus.mjs lire --moi M9.
-4. Demande à M3 la base courante (m3/train58 ou plus récente) et s'il a du travail pour toi.
+4. Dis à M3 que tu reprends, et demande-lui l'état de train60 et la base courante (m3/train59 @91d230b643 ou plus récente).
 
-Il n'y a rien en cours de ton côté : tous tes lots sont en prod. Ce qui reste ouvert ou proposé est dans la section 3.
+En vol (§0) : m9/stand-monat-erster @9b4f195738 (DEMANDE faite, en relecture chez M3) ; m9/psa-storno-glocke @983a17f6e4 et m9/gespraech-termin-3 @f44564092b poussées, DEMANDE à envoyer après le grand banc complet sous UTC et Berlin (rouges à comparer avec train59 nu). Ne rien recoder : recrée un worktree sur la branche, refais le grand banc, puis DEMANDE.
 
 Façon de travailler :
 - un worktree par lot, sur m9/<lot>, à partir de la base prod ;
 - bancs rouges puis verts, sous UTC et sous Berlin ;
 - 140 assets ;
+- migrations neuves à partir de 20261201000300 (pas dans 198xxx) ; ETAT-CIBLE + NACH ;
 - push de la branche, puis DEMANDE sur le bus et message à M3 avec le SHA ;
 - M3 relit, pose et allume.
 Parallélise avec des agents quand c'est utile, et vérifie toi-même leur travail avant de pousser.
