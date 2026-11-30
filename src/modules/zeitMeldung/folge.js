@@ -104,6 +104,11 @@ export function folgeFuer(a, drole) {
   return !!(a && drole && (FOLGE_ROLLEN[a.typ] || []).includes(drole));
 }
 
+/** Les suites ouvertes que CE profil porte (la sentinelle filtre ICI, AVANT toute lecture du Zeitbefund). */
+export function folgenFuer(antraege, drole) {
+  return (Array.isArray(antraege) ? antraege : []).filter((a) => folgeOffen(a) && folgeFuer(a, drole));
+}
+
 /** Appelé par la suite unique de la décision (abwesenheit/wirkung.js) : l'accord pose la tâche, le retrait
  *  de l'accord la retire. Rend ce qui a été fait ; jamais d'exception (best-effort, la décision est écrite). */
 export async function zeitMeldungFolgeNachEntscheid({ vorher = null, nachher = null, an, glocke } = {}) {

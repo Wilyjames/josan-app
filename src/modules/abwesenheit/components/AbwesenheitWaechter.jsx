@@ -76,7 +76,7 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
     }).catch((e) => console.warn("[abwesenheit] AU-Mahnungen", e));
   }, [aktiv, antraege, mitarbeiter, tor]);   // rev 1111 : `tor` vient d'un useState sans setter — stable, la dépendance ne relance rien
 
-  return <FolgeWaechter antraege={antraege} />;   // rend null, comme ce composant
+  return <FolgeWaechter antraege={antraege} aktiv={aktiv} />;   // rend null, comme ce composant ; C09 : `aktiv` faux, la suite ne lit rien non plus
 }
 
 // 06.11.2026 · K3/fn-retours — le bouton « Antrag zurückziehen » du Mitarbeiter
