@@ -2392,6 +2392,16 @@
    "fiche": "docs/schalter/netz-testmodus-1201.md",
    "migration": "20261201001000_netz_motor_grund.sql",
    "bemerkung": "01.12 (M9) : AN = mode test FORCÉ du moteur (tout calculé et journalisé « simuliert », rien exécuté : aucune cloche, aucun démarrage, aucune fermeture) quel que soit le réglage testmodus. AUS (clé absente) = le réglage décide (vrai par défaut). Depuis 20261201001400 (R2) : l'étape suivie est fermée À BLANC (le geste simuliert est l'état), relais et escalade de l'étape suivante simulés (destinataires calculés, aucune cloche)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:zwilling_verlauf_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-zwilling-verlauf-1201.md",
+   "migration": "20261201003000_netz_zwilling_verlauf.sql",
+   "bemerkung": "01.12 (M9, Netz étape 8, lot F) : AUS (clé absente) = netz_zwilling_verlauf répond 55000, rien d'autre lu. AN = la Leitung (même garde que netz_motor_lesen, netz:motor_1201 requis) lit l'historique des 28 derniers jours (ids, dates, nombres ; aucun nom, aucune table de paie) pour que le jumeau (reglerSimulation.js) rejoue un réglage avant de l'appliquer. Lecture seule."
   }
  ]
 }
