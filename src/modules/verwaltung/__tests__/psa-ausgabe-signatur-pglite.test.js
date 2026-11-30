@@ -288,6 +288,12 @@ describe("C41 · remise PSA en attente de signature — serveur", () => {
 
   it("⑨ les inverses rendent le catalogue d'avant, à l'objet près (et se rejouent)", async () => {
     expect(await katalog()).not.toEqual(katalogVor);
+    // M9 (30.11) : avec des remises posées, l'inverse refuse et ne touche à rien (hier : DROP TABLE emportait les remises)
+    expect(await q("select count(*)::int > 0 n from public.psa_ausgaben")).toEqual([{ n: true }]);
+    const vorRefus = await katalog();
+    await expect(db.exec(fs.readFileSync(INV, "utf8"))).rejects.toThrow(/inverse refusé/);
+    expect(await katalog()).toEqual(vorRefus);
+    await db.exec("delete from public.psa_ausgaben");   // décor du banc : la coordination a tranché, table vide
     for (const f of [INV_CRON, INV, INV_CRON, INV]) await db.exec(fs.readFileSync(f, "utf8"));
     expect(await katalog()).toEqual(katalogVor);
     const inv = fs.readFileSync(INV, "utf8").replace(/--[^\n]*/g, "");
