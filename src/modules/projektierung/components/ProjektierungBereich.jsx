@@ -28,7 +28,7 @@ import UnterschriftenAbschnitt from "./UnterschriftenAbschnitt.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
-import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort } from "../ergebnis.js";
+import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort } from "../ergebnis.js"; import { pdfZeigen } from "../ergebnis.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 (hier : rien)
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
@@ -470,6 +470,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     try {
       const pdfLib = await import("pdf-lib");
       const r = await bedarfPdf(pdfLib, { dossier, plan, modell: m, firma, bedarf });
+      if (fuenfMaengelAn()) { pdfZeigen(r.bytes, r.dateiname || "Material-Personal.pdf"); return; }   // M9 (01.12) : ui:fuenf_maengel_1201 — la porte de sortie de MOBIL-B (bureau : l'onglet, synchrone ; téléphone : partage, sinon lecteur intégré) (hier : window.open après un await, refusé par la PWA iOS)
       const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);
