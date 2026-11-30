@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "./belegDatei.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
-import { euro } from "../../../lib/format.js";
+import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js";   // HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
 
@@ -141,8 +141,62 @@ export function StellvertretendZeile({ a, phase, optionen = [], darf = false, re
   </>);
 }
 
-/** Direction (sonder.vollzugriff) : « Stellvertretend hochgeladene Belege », avec filtres. `zeilen` injectables (banc, démo). */
-export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {} }) {
+// ============================================================
+//  HOTFIX 30.11.2026 — LE JOURNAL « Stellvertretend hochgeladene Belege » LISIBLE (affichage seul : ni données, ni
+//  protocole, ni serveur). Hier, chaque ligne montrait l'UUID du compte qui a agi (un compte Büro n'est pas dans la
+//  table `namen`, qui ne tient que les Mitarbeiter), le code de rôle brut, l'UUID de la transaction, la taille en
+//  octets, l'empreinte entière et les ids archivés, et la carte débordait.
+//   · l'acteur : `namen` d'abord, sinon le nom que la MARQUE du Beleg porte au Leitstand (`stellvertretend.akteur`,
+//     posé au geste, relié à la ligne par `protokollId`) ; introuvable → « unbekanntes Konto », l'UUID dans `title` ;
+//   · le rôle : DROLE_LABEL (lib/roles.js), la table de la maison ;
+//   · la transaction : « Nr · jour de Berlin (TT.MM.JJJJ) · € » comme l'option du dialogue, si la carte est chargée ; sinon
+//     « Transaktion » et 8 signes, l'id dans `title` ;
+//   · taille en KB/MB (de-DE) ; empreinte, ids et nom entier dans « Prüfdetails » (replié).
+// ============================================================
+const kurzId = (id) => String(id || "").slice(0, 8);
+
+/** La taille lisible, à l'allemande : « 820 KB », « 1,4 MB » (vide si inconnue). */
+function groesseLesbar(bytes) {
+  const b = Number(bytes);
+  if (!Number.isFinite(b) || b <= 0) return "";
+  if (b < 1024) return b.toLocaleString("de-DE") + " B";
+  if (b < 1024 * 1024) return Math.max(1, Math.round(b / 1024)).toLocaleString("de-DE") + " KB";
+  return (b / (1024 * 1024)).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " MB";
+}
+
+/** Le libellé allemand d'un rôle (DROLE_LABEL), ou "" si la maison ne le connaît pas. */
+function rolleLesbar(rolle) { return rolle && DROLE_LABEL[rolle] ? tt(DROLE_LABEL[rolle]) : ""; }
+
+/** { kontoId: name } tiré des marques des cartes du Leitstand : la marque porte le nom de celui qui a agi
+ *  (`akteur`) et l'id de la ligne de protocole (`protokollId`) ; la ligne porte l'UUID du compte. */
+function kontoNamenAusKarten(zeilen = [], karten = []) {
+  const proProtokoll = new Map();
+  for (const k of karten || []) {
+    const m = k && k.beleg && k.beleg.stellvertretend;
+    const name = m && typeof m.akteur === "string" ? m.akteur.trim() : "";
+    if (m && m.protokollId != null && name) proProtokoll.set(String(m.protokollId), name);
+  }
+  const out = {};
+  for (const z of zeilen || []) {
+    const name = z && proProtokoll.get(String(z.id));
+    if (name && z.akteur && !out[z.akteur]) out[z.akteur] = name;
+  }
+  return out;
+}
+
+/** Le libellé d'une transaction connue côté client — la même forme que l'option du dialogue (l. 81). */
+function transaktionLesbar(k) {
+  const t = k && k.transaktion;
+  if (!t) return "";
+  return (k.nummer ? k.nummer + " · " : "") + (datumDe(instantTag(t.gesendetAm || t.createdAt)) || "") + " · " + euro(t.betrag);
+}
+
+const ELLIPSE = { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
+const BRECHEN = { overflowWrap: "anywhere", wordBreak: "break-all" };
+
+/** Direction (sonder.vollzugriff) : « Stellvertretend hochgeladene Belege », avec filtres. `zeilen` injectables (banc, démo).
+ *  `karten` = les cartes du Leitstand (lt.anfragen) : noms des comptes qui ont agi, libellé des transactions. */
+export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}, karten = [] }) {
   const [zeilen, setZeilen] = useState(vorgegeben || []);
   const [fehler, setFehler] = useState(null);
   const [fl, setFl] = useState({ akteur: "", von: "", bis: "", mitarbeiter: "", abweichung: "" });
@@ -151,30 +205,61 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
   const liste = kontrolleFiltern(zeilen, fl);
   const akteure = [...new Set(zeilen.map((z) => z.akteur))];
   const mas = [...new Set(zeilen.map((z) => z.mitarbeiter_id))];
-  const n = (id) => namen[id] || id;
+  const kartenNamen = useMemo(() => kontoNamenAusKarten(zeilen, karten), [zeilen, karten]);
+  const txKarte = useMemo(() => new Map((karten || []).filter((k) => k && k.transaktion && k.transaktion.id != null).map((k) => [String(k.transaktion.id), k])), [karten]);
+  const maKarte = useMemo(() => {
+    const m = {};
+    for (const k of karten || []) { const id = k && (k.maId || (k.transaktion && k.transaktion.maId)); const nm = k && (k.name || k.maName); if (id && nm && !m[id]) m[id] = nm; }
+    return m;
+  }, [karten]);
+  const kontoName = (id) => (id && (namen[id] || kartenNamen[id])) || "";
+  const maName = (id) => (id && (namen[id] || maKarte[id])) || "";
   return (
     <section className="sec" data-anker="kraftstoff.beleg-stellvertretend-kontrolle">
       <div className="sec-h"><span className="sec-n">🛈</span><span className="sec-t">{tt("Stellvertretend hochgeladene Belege")} ({liste.length})</span></div>
       <div className="sec-b">
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Manager")}<select className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x}>{n(x)}</option>)}</select></label>
-          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Mitarbeiter")}<select className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x}>{n(x)}</option>)}</select></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("von")}<input className="inp" type="date" value={fl.von} onChange={set("von")} data-filter="von" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("bis")}<input className="inp" type="date" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("Abweichung")}<select className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></select></label>
+          <label className="lbl" style={{ flex: "1 1 150px", minWidth: 0 }}>{tt("Manager")}<select className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</select></label>
+          <label className="lbl" style={{ flex: "1 1 150px", minWidth: 0 }}>{tt("Mitarbeiter")}<select className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</select></label>
+          <label className="lbl" style={{ flex: "1 1 120px", minWidth: 0 }}>{tt("von")}<input className="inp" type="date" value={fl.von} onChange={set("von")} data-filter="von" /></label>
+          <label className="lbl" style={{ flex: "1 1 120px", minWidth: 0 }}>{tt("bis")}<input className="inp" type="date" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
+          <label className="lbl" style={{ flex: "1 1 120px", minWidth: 0 }}>{tt("Abweichung")}<select className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></select></label>
         </div>
         {fehler && <div className="hint rot">{fehler}</div>}
-        <div className="kf-liste">{liste.map((z) => (
-          <div key={z.id} className="kf-item" data-zeile={z.id} style={{ overflowWrap: "anywhere" }}>
-            <div className="kf-item-h"><b>{tt({ hochladen: "Hochgeladen", ersetzen: "Ersetzt", entfernen: "Entfernt" }[z.aktion] || z.aktion)}</b>
-              {" · "}{new Date(z.am).toLocaleString("de-DE")}{" · "}{n(z.akteur)}{z.akteur_rolle ? " (" + z.akteur_rolle + ")" : ""}
-              {z.abweichung && <span className="kf-chip rot" style={{ marginLeft: 6 }}>{tt("Abweichung")}</span>}</div>
-            <div className="kf-item-z"><span style={{ marginRight: 10 }}>{tt("Mitarbeiter")}: <b>{n(z.mitarbeiter_id)}</b></span><span style={{ marginRight: 10 }}>{tt("Transaktion")}: {z.transaktion_id}</span>
-              <span>{tt("Eingang über")}: {tt(EINGANG_LABEL[z.eingang] || z.eingang)}{z.eingang_am ? " · " + z.eingang_am : ""}</span></div>
+        <div className="kf-liste">{liste.map((z) => {
+          const konto = kontoName(z.akteur);
+          const rolle = rolleLesbar(z.akteur_rolle);
+          const k = z.transaktion_id != null ? txKarte.get(String(z.transaktion_id)) : null;
+          const tx = transaktionLesbar(k);
+          const groesse = groesseLesbar(z.datei_groesse);
+          const archiv = z.ersetzt_datei_ids || [];
+          const ma = maName(z.mitarbeiter_id);
+          return (
+          <div key={z.id} className="kf-item" data-zeile={z.id} style={{ overflowWrap: "anywhere", minWidth: 0 }}>
+            <div className="kf-item-h" data-teil="kopf"><b>{tt({ hochladen: "Hochgeladen", ersetzen: "Ersetzt", entfernen: "Entfernt" }[z.aktion] || z.aktion)}</b>
+              <span>· {new Date(z.am).toLocaleString("de-DE")}</span>
+              <span data-teil="akteur" title={z.akteur || undefined}>· {konto || tt("unbekanntes Konto")}{rolle ? " (" + rolle + ")" : ""}</span>
+              {z.abweichung && <span className="kf-chip rot">{tt("Abweichung")}</span>}</div>
+            <div className="kf-item-z" style={{ minWidth: 0 }}><span title={ma ? undefined : z.mitarbeiter_id}>{tt("Mitarbeiter")}: <b>{ma || tt("unbekannt")}</b></span>
+              <span data-teil="transaktion" title={z.transaktion_id || undefined}>{tx ? tt("Transaktion") + ": " + tx : tt("Transaktion") + " " + kurzId(z.transaktion_id)}</span>
+              <span>{tt("Eingang über")}: {tt(EINGANG_LABEL[z.eingang] || z.eingang)}{z.eingang_am ? " · " + datumDe(z.eingang_am) : ""}</span></div>
             <div className="hint" style={{ margin: 0 }}>{tt("Begründung")}: {z.begruendung}{z.abweichung_grund ? " · " + tt("Abweichung") + ": " + z.abweichung_grund : ""}</div>
-            {z.sha256 && <div className="hint fns" style={{ margin: 0 }}>{z.datei_name} · {z.datei_groesse} B · SHA-256 {z.sha256}</div>}
-            {(z.ersetzt_datei_ids || []).length > 0 && <div className="hint" style={{ margin: 0 }}>{tt("Archiviert")}: {z.ersetzt_datei_ids.join(", ")}</div>}
-          </div>))}</div>
+            {(z.datei_name || groesse) && <div className="hint" data-teil="datei" style={{ margin: 0, display: "flex", gap: 6, alignItems: "baseline", minWidth: 0 }}>
+              {z.datei_name && <span title={z.datei_name} style={{ ...ELLIPSE, flex: "0 1 auto" }}>{z.datei_name}</span>}
+              {groesse && <span style={{ flex: "0 0 auto", whiteSpace: "nowrap" }}>{z.datei_name ? "· " : ""}{groesse}</span>}</div>}
+            {archiv.length > 0 && <div className="hint" data-teil="archiv" style={{ margin: 0 }}>{archiv.length === 1 ? tt("Ersetzte Datei archiviert") : archiv.length + " " + tt("frühere Dateien archiviert")}</div>}
+            <details data-teil="pruefdetails" style={{ minWidth: 0, maxWidth: "100%", fontSize: "var(--fs-xs)" }}>
+              <summary>{tt("Prüfdetails")}</summary>
+              <div style={BRECHEN}>
+                {z.datei_name && <div>{tt("Datei")}: {z.datei_name}</div>}
+                {Number(z.datei_groesse) > 0 && <div>{tt("Größe")}: {Number(z.datei_groesse).toLocaleString("de-DE")} {tt("Bytes")}</div>}
+                {z.sha256 && <div>SHA-256: <code data-pruef="sha256" style={BRECHEN}>{z.sha256}</code></div>}
+                {z.transaktion_id && <div>{tt("Transaktions-ID")}: <code style={BRECHEN}>{z.transaktion_id}</code></div>}
+                {archiv.length > 0 && <div>{tt("Archivierte Dateien")}: <code style={BRECHEN}>{archiv.join(", ")}</code></div>}
+                {z.akteur_rolle && !rolle && <div>{tt("Rolle")}: {z.akteur_rolle}</div>}
+              </div>
+            </details>
+          </div>); })}</div>
       </div>
     </section>);
 }
