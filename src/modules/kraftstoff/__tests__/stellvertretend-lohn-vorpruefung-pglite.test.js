@@ -83,7 +83,7 @@ async function nachspielen(S = MEM[FUELREQ_KEY], name = wer) {
 }
 const srvZu = async (m) => (await exklusiv(() => q("select public.lohnmonat_geschlossen($1, '') as z", [m])))[0].z;
 const protokoll = (tx) => exklusiv(() => q("select aktion, datei_id from public.kraftstoff_beleg_stellvertretend where transaktion_id = $1 order by am, id", [tx]));
-const dateienImServer = (ids) => exklusiv(async () => (await q("select count(*)::int n from public.app_state where key = any($1)", [ids.map((i) => "file:" + i)]))[0].n);
+// M9 (30.11) : relecture M3 — l'aide « dateienImServer » est retirée, elle n'était lue nulle part (hier : no-unused-vars)
 const fehlerVon = async (p) => { try { await p; return null; } catch (e) { return String(e && e.message); } };
 const sitzung = (name) => { wer = name; setVerlaufAkteur({ name: "Banc", drole: KONTEN[name].drole }); };
 
