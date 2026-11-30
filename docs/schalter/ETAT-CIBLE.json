@@ -2042,6 +2042,16 @@
    "fiche": null,
    "migration": "20261128900300_netz_vorschlaege.sql",
    "bemerkung": "29.11 (M9, relevé des rouges préexistants du train38, M3 t38p) : couverture seule — le fichier est NON TENU pour prod/staging (null ici, comme les entrées récentes). Garde lue par 20261128900300 (le réseau des Abläufe, propositions) ; pas de fiche docs/schalter à ce jour."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "papierkorb:zeitbefund_monat_zu_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261130140000_papierkorb_zeitbefund_monat_zu.sql",
+   "bemerkung": "30.11 (nuit, lot L8, C52-KORB) : la restauration d'un Zeitbefund depuis le Papierkorb refuse un mois de paie clos (lohnmonat_geschlossen), grund monat_geschlossen_zeitbefund. AUS à la pose ; allumage \"an\" recommandé après la pose (la restauration d'une entrée « plan » refuse déjà un mois clos)."
   }
  ]
 }
