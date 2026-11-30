@@ -71,7 +71,7 @@ export const PAIE_WOERTER = Object.freeze(["netto", "brutto",
  *  la recherche — le reste du titre est toujours lu (« Krankenhausfahrt, danach Krankmeldung » reste écarté). */
 export const PAIE_AUSNAHMEN = Object.freeze(["krankenhaus", "zuschlagstoff"]);
 // \b de JS ne connaît pas « ü » : limites de mot Unicode.
-const VOR = "(?<![\\p{L}\\p{N}])", NACH = "(?![\\p{L}\\p{N}])";
+const VOR = "(?:^|[^\\p{L}\\p{N}])", NACH = "(?![\\p{L}\\p{N}])";   // HF-IOS 30.11 : VOR sans lookbehind (iOS < 16.4) — WORT_RE et AU_RE ne servent qu'à .test, même verdict (banc hf-ios)
 const WURZEL_RE = new RegExp("(?:" + PAIE_WURZELN.join("|") + ")", "iu");
 const WORT_RE = new RegExp(VOR + "(?:" + PAIE_WOERTER.join("|") + ")" + NACH, "iu");
 /** « AU » (Arbeitsunfähigkeit, « AU-Bescheinigung ») : en MAJUSCULES et comme mot — « au » dans « Bauabschnitt »
