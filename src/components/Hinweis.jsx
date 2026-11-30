@@ -14,7 +14,7 @@
 //  déjà. La règle des événements est dans `hinweisLogik.js` (banc sans DOM),
 //  et la bulle est stylée en ligne (aucune feuille de style nouvelle).
 //
-//  Props : `text` (la bulle ; vide = l'élément d'hier, sans rien de plus),
+//  Props : `text` (la bulle ; absent = le `title` ; vide = l'élément d'hier, sans rien de plus),
 //  `label` (le nom pour le lecteur d'écran quand l'élément n'est qu'une
 //  icône), `as` (la balise, « span » par défaut), et celles de l'élément.
 // ============================================================
@@ -42,6 +42,8 @@ export default function Hinweis({ text, label, as: Tag = "span", children, onCli
   const [z, setZ] = useState({ offen: false, zeiger: false });
   const [platz, setPlatz] = useState(null);
   const schritt = (e) => setZ((alt) => hinweisSchritt(alt, e));
+  // Le texte de la bulle : `text`, sinon le `title` de l'élément lui-même — le site garde son `title` mot pour mot.
+  if (text == null) text = rest.title;
   const hat = typeof text === "string" ? text.trim() !== "" : text != null && text !== false;
 
   // La place se mesure à l'ouverture (et après un tour d'écran).
