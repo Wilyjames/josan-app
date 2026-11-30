@@ -979,3 +979,26 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Prod 20:19:47–20:20:47Z : carte INCHANGÉE (1299 / 7c66d5b7b879) ; cmp 9686091ea6→ et e1c14f407c→91d230b643 IDENTIQUE (4b191f4a) ; +5 à 20:25Z : 0 notification, 0 erreur.
 - Condition d'escalade avant allumage (prod 20:25:40Z) : aucune_eskalation_soll = 0, 8 todos, 0 avec uebergabeAm.
 - `koordination:eskalation_episode_1130` → an : staging 20:27Z (1308), cmp IDENTIQUE ; prod 1299→1300 (a4ad83ae50fc, égale à la cible), cmp IDENTIQUE, +5 à 20:35Z : 0 cloche, 0 erreur.
+
+## 30.11 20:36–21:33Z — allumages G4, train60, migrations du train61
+- **Clés G4 → an** (sg-m8 avec un tag unique, staging puis prod, cmp IDENTIQUE à chaque geste, +5 : 0 cloche, 0 erreur) :
+  - `komm:quittung_einmal_1130` : prod 1300→1301 (20:40Z).
+  - `glocke:meneurs_keine_auferstehung_1130` :
+    - 1re tentative en staging à 20:46Z : 502 de l'API de gestion Supabase, la clé n'est pas posée et la chaîne s'arrête ;
+    - 2e tentative à 20:47Z : la clé est écrite, mais la relecture échoue (502 encore) ;
+    - à 20:48Z, la carte relue montre seulement cette clé en plus (1310), cmp staging IDENTIQUE ;
+    - prod 1301→1302 à 20:52Z (tag men3-1130).
+  - `koordination:uebergabe_am_garde_1130` : prod 1302→1303 (21:01Z, tag ueb3-1130).
+- **train60** = `m3/train60` @9b4f195738 = train59 + `m9/stand-monat-erster`, en avance rapide.
+  - Relecture indépendante GO : AUS identique jour par jour de 2023 à 2030, AN juste sous UTC et Berlin, 236 tests verts, build 140.
+  - Staging 21:08Z, cmp IDENTIQUE, smoke 0 erreur.
+  - Prod 21:13Z : index-BUPyRLiV.js, carte INCHANGÉE, cmp IDENTIQUE, +5 : 0 notification, 0 erreur.
+  - `tagesbericht:stand_monat_erster_1201` → an : staging 21:23Z (1312) ; prod 21:27:40Z, 1303→1304 (88b0ce6b1c12, égale à la cible), cmp IDENTIQUE, +5 : 0 cloche. Les 2 lignes vues par err24 sont des journaux de niveau info (hook, requête realtime), pas des erreurs.
+- **Décisions de la propriétaire** (inbox/M3/…-dec4, confirmées par elle dans la fenêtre M3) : PSA, modèle actuel gardé ; F4, Urlaub ≥ 0 et les 5 défauts confiés à M9 ; arbzg et woche_archivieren restent AUS ; Urlaubsabgeltung inchangée. Plus aucune décision ouverte.
+- **train61** = `m3/train61` @6fd747b3d7 = train60 + m9/psa-storno-glocke @983a17f6e4 + m9/glocke-uebernehmen-1064 @acc4974685 + m9/gespraech-termin-3 @f44564092b + la doc netz-entscheidungen (cherry-pick de 7363a80548).
+  - 3 relectures indépendantes : GO avec réserves non bloquantes.
+  - Bancs : 25 fichiers, 248/248 sous UTC et sous Berlin. Build : 140 assets, index-em39vcRn.js.
+  - md5 AVANT conformes dans les deux mondes : psa_ausgabe_stornieren f1c90dc1, glocke_uebernehmen 9bd401ab, verschieben fedb502b, absagen 2683767c, bestaetigen ac1a4cb0. 0 gespraech_termine en prod.
+  - Migrations 20261201000100, 000200 et 000300 : staging 21:30Z, prod 21:33Z. Les 10 md5 APRÈS sont égaux à ceux des relectures (stornieren 9ade587a, zurueckziehen d2aae444, glocke_uebernehmen 970de610, verschieben 30dcb8b3, absagen 546062e4, bestaetigen 8f20f77d, +4 fonctions gt3).
+  - Prod : carte INCHANGÉE (1304), cmp IDENTIQUE (4b191f4a).
+  - Ensuite : déploiement du front du train61, puis allumage de ses 3 clés.
