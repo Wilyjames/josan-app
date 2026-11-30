@@ -92,6 +92,21 @@ export function glockenZiele(original) {
   return [...new Set(boxen)];
 }
 
+/** L8 (nuit 30.11, C49/C53 — cohérence cloche ↔ panneau) : la cible de la cloche
+ *  « Verlauf-Eintrag richtiggestellt » pour la boîte qui la reçoit. La boîte du
+ *  rôle de la ligne corrigée (Lohn, Einsatzleitung, Verwaltung…) n'a en général
+ *  PAS « verlauf » au menu (prod : ansicht.verlauf = Administrator, GF, QM,
+ *  Teamleiter) ; `ziel: { view: "verlauf" }` y était replié par `sicheresZiel`
+ *  sur un écran sans rapport (Monatsübersicht). Qui a le menu y va comme avant ;
+ *  les autres reçoivent la cloche SANS cible : le texte dit tout (avant → après,
+ *  motif, auteur), et « pas de cible » = pas de clic mort (zielErreichbar).
+ *  Le menu est LU (`ansichtenVon`), jamais changé : aucun droit ne bouge. */
+export function richtigstellungZiel(box) {
+  let menue;
+  try { menue = ansichtenVon(String(box || "")) || []; } catch { menue = []; }
+  return menue.includes("verlauf") ? { view: "verlauf" } : null;
+}
+
 /** LE GESTE EN VOL — la moitié manquante de la garde du double clic.
  *
  *  05.09.2026 (KONF2) — MESURÉ, PAS SUPPOSÉ. La garde d'en dessous
@@ -228,7 +243,7 @@ async function eintragen({ o, k, wer, grund, richtig }) {
         titel: "Verlauf-Eintrag richtiggestellt",
         text: [aktionLabel(clean(o.aktion)), vorherWert && !heikel.still ? vorherWert + " → " + (clean(richtig) || "—") : "",
           clean(grund), wer ? "(" + wer + ")" : ""].filter(Boolean).join(" · "),
-        ziel: { view: "verlauf" },
+        ...(richtigstellungZiel(box) ? { ziel: richtigstellungZiel(box) } : {}),   // L8 (30.11) : la cible suit le menu de la boîte
       });
       glocken += 1;
     } catch (e) { console.warn("[verlauf] Glocke nicht zugestellt", e); }

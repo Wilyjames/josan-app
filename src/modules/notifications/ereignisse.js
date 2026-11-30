@@ -23,7 +23,7 @@ import { clean } from "../../lib/format.js"; import { anzeigeTag } from "../../l
 // Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
 // (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
 // le même préfixe : une notification adressée à personne, sans un bruit.
-import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js";   // A7
+import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js"; import { aufgabeGeloeschtZiel } from "./aufgabeGeloeschtZiel.js";   // A7 ; L8 v2 (30.11) : aufgabeGeloeschtZiel
 
 // A1 — statuts « la Baustelle n'a plus lieu » (Wortlaut §3 : storniert +
 // les trois variantes Ausfallschicht). Le Mitarbeiter planifié est prévenu.
@@ -1528,7 +1528,7 @@ export function aufgabeGeloeschtNotif(zugewiesenVon, { titel, besitzerRolle = nu
     prioritaet: "wichtig",
     titel: "Aufgabe gelöscht",
     text: `${besitzerRolle ? besitzerRolle + ": " : ""}${titel || "Aufgabe"} — diese Aufgabe wurde gelöscht${wer ? " von " + wer : ""}. Sie wird nicht mehr bearbeitet.${fristTxt}`,
-    ziel: { view: "ueberwachung" },
+    ziel: aufgabeGeloeschtZiel(zugewiesenVon),   // L8 v2 (30.11, C49) : la cible suit le menu du délégant
   };
 }
 

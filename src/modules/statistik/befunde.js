@@ -83,6 +83,28 @@ async function monatsTor(monat, was, nachAbschlussErlaubt = false) {   // P35 (Q
     + " (zuerst den Monat wieder öffnen)"); return !!zu;   // rend « le mois était clos » à qui l'a permis
 } export const BEFUND_NACH_ABSCHLUSS_SCHALTER = "statistik.befund_nach_abschluss"; function befundNachAbschlussAn() { try { return schalterAn(BEFUND_NACH_ABSCHLUSS_SCHALTER); } catch { return false; } }
 
+// ------------------------------------------------------------
+//  L8 · nuit 30.11.2026 (C54-STAT) — LA CLÔTURE ATTEINT AUSSI LE PORTEUR.
+//  MESURÉ : les trois sorties d'un Befund ne parlaient pas au même monde.
+//  « zurückgenommen » et « wieder offen » sonnent chez `besitzerRolle` ;
+//  « abgeschlossen » ne sonnait que chez STATISTIK_ALARM_EMPFAENGER
+//  (statistiker, chefin). Le porteur — celui qui a reçu le Befund et sa tâche,
+//  et qui ne peut pas écrire state:statistik_befunde (bereich « kosten ») —
+//  n'apprenait jamais que son Befund était clos : aucun état d'arrivée chez lui.
+//  Sous read_from["statistik:befund_abschluss_besitzer_1130"] = "an", la cloche
+//  de clôture va AUSSI à `dispo:<besitzerRolle>` (cible : befundGlockeZiel, son
+//  menu). AUS = mot pour mot la liste d'avant. Aucun droit, aucune donnée.
+// ------------------------------------------------------------
+export const BEFUND_ABSCHLUSS_BESITZER_SCHALTER = "statistik:befund_abschluss_besitzer_1130";
+export function befundAbschlussEmpfaenger(b) {
+  const liste = [...STATISTIK_ALARM_EMPFAENGER];
+  let an;
+  try { an = schalterAn(BEFUND_ABSCHLUSS_BESITZER_SCHALTER); } catch { an = false; }
+  const r = clean(b && b.besitzerRolle);
+  if (an && r && !liste.includes(r)) liste.push(r);
+  return liste;
+}
+
 const monatVon = (b) => clean(b && b.monat) || String(clean(b && b.datum) || "").slice(0, 7); const fristDe = (x) => String(x == null ? "" : x).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1");   // NUIT-1121 : « Frist 30.11.2026 » dans la cloche ; un texte libre reste tel quel
 
 const _befunde = {
@@ -219,7 +241,7 @@ const _befunde = {
       nachher: String(bild.nachher),
       details: { baustelle: b.baustelle, veraenderung: bild.veraenderung } });
     invalidiere(); zieheZurueck(id);   // n°1061-a · glocke:erledigt_raeumt_1123 : abgeschlossen → la cloche du Befund s'éteint
-    for (const an of STATISTIK_ALARM_EMPFAENGER) {
+    for (const an of befundAbschlussEmpfaenger(b)) {
       await melde({ an: "dispo:" + an, typ: "statistik_befund", prioritaet: "info",
         titel: `Befund abgeschlossen: ${b.titel}`,
         text: `${b.baustelle} — ${bild.satz}`,

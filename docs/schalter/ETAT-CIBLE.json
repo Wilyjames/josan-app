@@ -2212,6 +2212,16 @@
    "fiche": "docs/schalter/ln-klaerung-frist-1130.md",
    "migration": "20261130121000_l3_klaerung_fristen_glocken.sql",
    "bemerkung": "30.11 (nuit, lot L3 vague 2, C11) : échéance de 2 jours ouvrés des Klärungen LN, puce « überfällig » à l'écran et relance serveur (l3_klaerung_fristen_ticken, job l3-klaerung-fristen, inerte si waechter_uhr.aktiv = false). AUS à la pose ; allumage \"an\" après la pose (staging puis prod)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "papierkorb:zeitbefund_monat_zu_1130",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/papierkorb-zeitbefund-monat-zu-1130.md",
+   "migration": "20261130140000_papierkorb_zeitbefund_monat_zu.sql",
+   "bemerkung": "30.11 (nuit, lot L8, C52-KORB) : la restauration d'un Zeitbefund depuis le Papierkorb refuse un mois de paie clos (lohnmonat_geschlossen), grund monat_geschlossen_zeitbefund. AUS à la pose ; allumage \"an\" recommandé après la pose (la restauration d'une entrée « plan » refuse déjà un mois clos)."
   }
  ]
 }

@@ -194,7 +194,10 @@ describe("S18 ④ notifications", () => {
     expect(beiNadine[0].titel).toBe("Verlauf-Eintrag richtiggestellt");
     expect(beiNadine[0].id).toBe(RICHTIGSTELLUNG_PRAEFIX + orig.id + ":einsatzleiter");
     expect(beiNadine[0].text).toContain("akteur=Nadine Roth");
-    expect(beiNadine[0].ziel).toEqual({ view: "verlauf" });
+    // L8 (30.11, C49) : « verlauf » n'est pas au menu de l'Einsatzleitung — la cible y était repliée
+    // sur un écran sans rapport ; la cloche part désormais SANS cible chez elle (pas de clic mort),
+    // et l'Administrator garde « verlauf » (src/__tests__/l8-1130/l8-glocken-ziel-und-befund.test.js).
+    expect(beiNadine[0].ziel ?? null).toBeNull();
 
     const beimMaster = (await notificationsRepository.list({ art: "dispo", drole: "master" }))
       .filter((n) => n.typ === "verlauf_richtiggestellt");
