@@ -23,8 +23,7 @@ import { clean } from "../../lib/format.js";
 // Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
 // (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
 // le même préfixe : une notification adressée à personne, sans un bruit.
-import { aufgabeGeloeschtZiel } from "./aufgabeGeloeschtZiel.js";   // L8 v2 (30.11)
-import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js";   // A7
+import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js"; import { aufgabeGeloeschtZiel } from "./aufgabeGeloeschtZiel.js";   // A7 ; L8 v2 (30.11) : aufgabeGeloeschtZiel
 
 // A1 — statuts « la Baustelle n'a plus lieu » (Wortlaut §3 : storniert +
 // les trois variantes Ausfallschicht). Le Mitarbeiter planifié est prévenu.
