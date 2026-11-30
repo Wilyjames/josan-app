@@ -89,7 +89,7 @@ import BerichtLeser from "./BerichtLeser.jsx";
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
-import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js"; import { glockeToast } from "../glockeVerdikt.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -710,9 +710,9 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   const setStatus = async (status, extra = {}) => {
     const pruefung = status === "geprueft" || status === "unzureichend";
     try {
-      await ko.todoStatus({ id: t.id, status, wer: akteur,
+      const r = await ko.todoStatus({ id: t.id, status, wer: akteur,
         ...(pruefung ? { rolle: akteur } : {}), ...extra });
-      toast && toast("✓ " + tt("Aufgabe aktualisiert"));
+      glockeToast(toast, r, "✓ " + tt("Aufgabe aktualisiert"), tt);   // AUDIT A1 : Rückmeldung/Urteil tombés se disent
     }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -995,9 +995,9 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async (t) => {
     try {
-      await ko.todoSpeichern(t && t.id ? t : { ...t, clientRequestId: ruf() });
+      const r = await ko.todoSpeichern(t && t.id ? t : { ...t, clientRequestId: ruf() });
       rufRef.current = null;
-      toast && toast("✓ " + tt("Aufgabe zugewiesen"));
+      glockeToast(toast, r, "✓ " + tt("Aufgabe zugewiesen"), tt);   // AUDIT A1 : la cloche tombée se dit (planSenden.js:944-948)
     }
     catch (e) { toast && toast(tt(e.message), "err"); throw e; }
   };
@@ -1558,8 +1558,8 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
   // repasse la question de confirmation. Il rend son verdict.
   const zurueckziehen = async (id, grund) => {
     try {
-      await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
-      toast && toast("✓ " + tt("Zurücknehmen"));
+      const r = await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
+      glockeToast(toast, r, "✓ " + tt("Zurücknehmen"), tt);
       return true;
     } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };

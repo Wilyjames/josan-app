@@ -6,7 +6,7 @@ import { psaFor, safeFor } from "./psa.js";
 // Les deux règles vivent hors d'ici parce qu'elles sont lues ailleurs (le
 // repository des tables P1, l'import Excel) ; deux copies auraient divergé au
 // premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
-import { neueSid, sidFuer } from "./schichtId.js"; import { schalterAn as schalterKarteAn } from "./schalterKarte.js";   // M8 n°753 (ics:alt_uid_bereinigung_1122)
+import { neueSid, sidFuer } from "./schichtId.js"; import { schalterAn as schalterKarteAn } from "./schalterKarte.js"; var SCHICHTEN_VON_QUELLE; export function schichtenVonQuelleSetzen(f){SCHICHTEN_VON_QUELLE=typeof f==="function"?f:null;}   /* AUDIT A1 : l'ICS lit la personne par son maId — SOURCE injectée par lib/homonymRestMaId.js (`naechsteSchichtenVon`, clé ma:homonym_rest_maid_1121) ; woche.js n'importe ni elle ni backendFlag (graphe inchangé, comme bestaetigtEinRichter) ; sans source ou sans maId : nextShifts par le nom */ const schichtenFuerIcs=(data,name,opt)=>(opt&&opt.maId&&typeof SCHICHTEN_VON_QUELLE==="function"?SCHICHTEN_VON_QUELLE(data,name,opt.maId,new Date(0),true):nextShifts(data,name,new Date(0),true));   // M8 n°753 (ics:alt_uid_bereinigung_1122)
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag, tagMitPersonenSichtbarAn, tagNurMitPersonen } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
@@ -1396,8 +1396,8 @@ export const icsText=(v)=>String(v??"").replace(/\\/g,"\\\\").replace(/;/g,"\\;"
 // par Z. DTSTART/DTEND restent en heure locale flottante — l'Einsatz a lieu à
 // 07:00 sur place, quel que soit le fuseau du téléphone.
 export function icsStampUTC(d){const p=n=>String(n).padStart(2,"0");return`${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;}
-export function buildICS(name,data,hinweise){
-  const items=nextShifts(data,name,new Date(0),true),uidVon=(e)=>{const D=(((data.weeks[e.wi]||{}).blocks||[])[e.block]||{}).days;return sidFuer(D&&D[e.tag]&&D[e.tag].sid,e.weekTag,e.block,e.tag);};   // revue 11.11 (P001-4) : UID = sid de la Schicht (stable), les stornierte y sont, en CANCELLED sous leur UID
+export function buildICS(name,data,hinweise,opt={}){   // AUDIT A1 : `opt.maId` — sous ma:homonym_rest_maid_1121, les Schichten de LA personne (naechsteSchichtenVon), pas celles de l'homonyme ; sans maId ou clé AUS : nextShifts par le nom, à l'identique
+  const items=schichtenFuerIcs(data,name,opt),uidVon=(e)=>{const D=(((data.weeks[e.wi]||{}).blocks||[])[e.block]||{}).days;return sidFuer(D&&D[e.tag]&&D[e.tag].sid,e.weekTag,e.block,e.tag);};   // revue 11.11 (P001-4) : UID = sid de la Schicht (stable), les stornierte y sont, en CANCELLED sous leur UID
   // l-woche 6 (11.11.2026) : le même homme sur deux lignes du même Kasten le même jour = deux événements, deux UID (RFC 5545 : un UID = un événement). La 1re garde l'UID de la sid ; les suivantes prennent « -p<ligne> », stable tant que la ligne reste.
   const uidVu=new Set(),uidEins=new Map();items.forEach((e)=>{let u=uidVon(e);if(uidVu.has(u))u=`${u}-p${e.pi!=null?e.pi:uidVu.size}`;uidVu.add(u);uidEins.set(e,u);});
   let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
@@ -1433,8 +1433,8 @@ export function buildICS(name,data,hinweise){
 // l-woche 2c (11.11.2026, verdict A.chef-train train 31) : le fichier « Wecker laden » porte UN événement par Schicht —
 // n°270 ⑨ et n°320 ⑦ le comptent. Les annulations des UID de POSITION des imports d'avant (josan-<name>-<i>) n'y
 // entrent plus ; elles vivent ici, dans un fichier à part (« Kalender bereinigen »), qu'un écran peut offrir une fois.
-export function buildICSAltBereinigung(name,data){
-  const items=nextShifts(data,name,new Date(0),true);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
+export function buildICSAltBereinigung(name,data,opt={}){
+  const items=schichtenFuerIcs(data,name,opt);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
   items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStampUTC(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});
   return ics+"END:VCALENDAR\r\n";}
 // M8 n°753 (22.11.2026) — LE FICHIER À PART N'ÉTAIT OFFERT PAR AUCUN ÉCRAN. Depuis l-woche 2c, « Wecker laden »
@@ -1447,11 +1447,11 @@ export function buildICSAltBereinigung(name,data){
 // UID = un événement). AUS : buildICSWecker rend buildICS, octet pour octet.
 export const ICS_ALT_UID_BEREINIGUNG_SCHALTER="ics:alt_uid_bereinigung_1122";
 export function icsAltUidBereinigungAn(){try{return schalterKarteAn(ICS_ALT_UID_BEREINIGUNG_SCHALTER)===true;}catch{return false;}}
-export function buildICSWecker(name,data,hinweise){
-  const ics=buildICS(name,data,hinweise);
+export function buildICSWecker(name,data,hinweise,opt={}){
+  const ics=buildICS(name,data,hinweise,opt);
   if(!icsAltUidBereinigungAn())return ics;
   const da=new Set([...ics.matchAll(/\r\nUID:([^\r\n]*)/g)].map((m)=>m[1]));
-  const alt=buildICSAltBereinigung(name,data).split("BEGIN:VEVENT\r\n").slice(1).map((v)=>"BEGIN:VEVENT\r\n"+v.replace(/END:VCALENDAR\r\n$/,""))
+  const alt=buildICSAltBereinigung(name,data,opt).split("BEGIN:VEVENT\r\n").slice(1).map((v)=>"BEGIN:VEVENT\r\n"+v.replace(/END:VCALENDAR\r\n$/,""))
     .filter((v)=>{const u=(/^UID:([^\r\n]*)/m.exec(v)||[])[1];return u&&!da.has(u);});
   const ende="END:VCALENDAR\r\n";
   return ics.slice(0,ics.length-ende.length)+alt.join("")+ende;}

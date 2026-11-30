@@ -29,7 +29,7 @@ import { schreibFehlerText } from "../../lib/storage.js";
 import { treffpunktLinkLabel, treffpunktRoute, treffpunktTeile } from "../../lib/treffpunkt.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
-import { buildICSWecker, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js"; import { sakraBinIch, istIchZelle } from "../../lib/sakraMaId.js";   // n°148 (clé AUS)
+import { buildICSWecker, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js"; import "../../lib/homonymRestMaId.js";   /* AUDIT A1 : la porte maId de l'ICS */ import { sakraBinIch, istIchZelle } from "../../lib/sakraMaId.js";   // n°148 (clé AUS)
 import { abschlussRepository } from "../abschluss/repository.js";
 import GanzeWocheLeiste from "../bestaetigung/components/GanzeWocheLeiste.jsx";
 import SchichtBestaetigung, { SPERRE as BST_SPERRE } from "../bestaetigung/components/SchichtBestaetigung.jsx";
@@ -309,8 +309,8 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   const sendProblem=async()=>{if(nurLesen)return sperrHinweis();
     const t=clean(ptxt);if(!t||!me||!prob||bstLaufend.current.has("problem"))return;bstLaufend.current.add("problem");   // H5 (11.11.2026) : deux taps avant le re-rendu = un seul message
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";const m={id:uid(),maId:me.id,name,from:"ma",topic:"problem",
-      text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);
-    setProb(null);setPtxt("");let ok;try{ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});}finally{bstLaufend.current.delete("problem");}
+      text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};const gespeichert=setMsgs(p=>[...(p||[]),m]);
+    const merkProb=prob;setProb(null);setPtxt("");let ok;try{if(await Promise.resolve(gespeichert).catch(()=>false)===false){setProb(merkProb);setPtxt(ptxt);toast(tt("Problem NICHT gemeldet — die Meldung wurde nicht gespeichert. Bitte erneut versuchen."),"err");return;}ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});}finally{bstLaufend.current.delete("problem");}   // AUDIT A1 (30.11) : le verdict de setMsgs est LU — refusé : ni cloche vers une Meldung absente, ni « gemeldet », la feuille et le texte restent
     ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
   // ============================================================
   //  08.10.2026 · Wortlaut 477 et clause 460 — LE BOUTON « BROWSER-ERINNERUNG »
@@ -433,7 +433,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         « Erinnerungen & Anfahrt » (maPlanSchirm.jsx MaErinnerungen) — drei schlichte Zeilen mit Strich-Icons,
         alles bleibt antippbar, dieselben Klassen und Wortlaute ; « Freie Tage » als dezente Zeile (MaFreieTage). */}
     <MaErinnerungen notif={notif} onNotif={askNotif} nurLesen={nurLesen} sperrwort={MA_ANSICHT_SPERRWORT}
-      onIcs={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICSWecker(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}
+      onIcs={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICSWecker(name,data,hinweise,{maId:me&&me.id}),"text/calendar");toast(tt("Kalender geladen"));}}
       fahrzeugStart={me?.start&&eins.some(e=>e.auto)?me.start:null}/>
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));

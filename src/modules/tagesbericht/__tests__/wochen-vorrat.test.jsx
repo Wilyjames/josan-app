@@ -347,7 +347,7 @@ describe("⑤ le câblage : docs/tagesbericht/C-APP-PATCH.md (une ligne remplac�
     // m3/tb-app2 (jeton M8) : SIGNALE-APP-PATCH se pose DANS la même ligne, sur l'« après » de C ; défait, c'est l'« après » de C
     const sig = patchStand().SIGNALE;
     expect(sig.map((b) => b.n)).toEqual([6127]);
-    expect(sig[0].vorher).toBe(B[0].nachher); const her = patchStand().HERKUNFT; expect(her.map((b) => b.n)).toEqual([6127]); expect(her[0].vorher).toBe(sig[0].nachher); const ho = patchStand().HINTORANGE; expect(ho.map((b) => b.n)).toEqual([12201, 15039]); for (const b of ho) expect(app.split("\n")[b.n - 1], `App.jsx:${b.n} : l'« après » de HINTORANGE`).toBe(b.nachher);   // M9 : HERKUNFT sur l'« après » de SIGNALE ; HINTORANGE (l.12201, 15039) posée
+    expect(sig[0].vorher).toBe(B[0].nachher); const her = patchStand().HERKUNFT; expect(her.map((b) => b.n)).toEqual([6127]); expect(her[0].vorher).toBe(sig[0].nachher); const ho = patchStand().HINTORANGE; expect(ho.map((b) => b.n)).toEqual([12201, 15039]); for (const b of ho) expect(app.split("\n")[b.n - 1], `App.jsx:${b.n} : l'« après » de HINTORANGE`).toBe(b.nachher); const a1 = patchStand().AUDITA1; expect(a1.map((b) => b.n)).toEqual([332, 20067]); for (const b of a1) expect(app.split("\n")[b.n - 1], `App.jsx:${b.n} : l'« après » d'AUDITA1`).toBe(b.nachher);   // M9 : HERKUNFT sur l'« après » de SIGNALE ; HINTORANGE (l.12201, 15039) posée ; AUDITA1 (audit A1, l.332, 20067) posée
     expect(app.split("\n")[6126]).toBe(her[0].nachher);
     expect(sig[0].nachher.replace(sig[0].extrait.nach, sig[0].extrait.vor)).toBe(B[0].nachher);
     expect(awkNR(app)).toBe(22520);

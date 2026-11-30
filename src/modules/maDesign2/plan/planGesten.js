@@ -22,7 +22,7 @@ import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
 import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
 import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js";
-import { dateiEntfernen } from "../../../lib/files.js";
+import { dateiEntfernen } from "../../../lib/files.js"; import { anwesenGehoertZu } from "../../zeitbefund/adapter.js";   // AUDIT A1 : la présence suit la personne (lecture seule)
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { WARTET_TEXT, rueckmeldung } from "../../../lib/ehrlicheRueckmeldung.js";   // nuit 1121 (n°69) : les gestes LN lisent le verdict
@@ -99,9 +99,9 @@ async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, sta
   } catch (err) { r = { ok: false, fehler: err && err.message }; } if (erstServer && !(r && !r.ok && r.fehler === ERST_VOR_ORT)) schreibe();
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn"); }
 
-/** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
+/** AUDIT A1 (30.11.2026) : la présence de CETTE personne sur sa case — sous zeitbefund:anwesen_folgt_person_1121, l'entrée qui nomme l'ancien occupant d'un poste réattribué est tue (même règle que le Zeitbefund, `anwesenGehoertZu`) ; l'écho local d'une Meldung Sakra (`von: "sakra"`, que la relecture du serveur remplace) reste lu. */ export function anwesenVon(anwesen, e) { const roh = anwesen && e ? anwesen[e.id] : undefined; if (roh && typeof roh === "object" && roh.von === "sakra") return roh; return anwesenGehoertZu(roh, e) ? roh : undefined; }   /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
 export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast = null }) { /* AUDIT2-1113 A2-ma-10 : le refus de la Sakra-Meldung (Durchführung) se dit — state:anwesen le disait déjà (App) */ const nichtGespeichert = (err) => { if (err && err.message !== "Demo" && toast) toast(tt("Status nicht gespeichert"), "warn"); };
-  const a2 = anwesen && anwesen[k2.id];
+  const a2 = anwesenVon(anwesen, k2);   // AUDIT A1 : pas le motif ni le « vorher » de l'ancien occupant
   const vorher2 = (a2 && typeof a2 === "object") ? a2 : null;
   mutiereAnwesen(k2.id, { st: s, ts: jetzt(), name, von: "sakra",
     grund: (s === "abwesend" && vorher2 && vorher2.grund) || null },

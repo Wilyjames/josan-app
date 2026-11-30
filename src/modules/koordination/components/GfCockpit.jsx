@@ -102,7 +102,7 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 import BerichtLeser from "./BerichtLeser.jsx"; import { tagesberichtAn, TEAM_ANSICHT } from "../../tagesbericht/schalter.js";   // Tagesbericht A-ersatz (fiche TB.2 FICHE 1) : le renvoi vers « Tagesberichte Team »
 // 01.10.2026 · L3b (concept Postfach v1, §8) — les six sources du
 // Leistungsnachweis-Postfach, par la même composition que son écran.
-import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { useQuelleGefallen } from "../../gemeinsam/quelleGefallen.js"; import { KOORD_KEY } from "../repository.js"; const GF_GELD_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq"];   // T28 (12.11) : la panne n'est pas « rien » ; T28 (13.11, GfCockpit:181) : une source de l'argent tombée (sGet) = « nicht gemessen », sous ui:fehlerzustand (AUS)
+import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { useQuelleGefallen } from "../../gemeinsam/quelleGefallen.js"; import { KOORD_KEY } from "../repository.js"; import { glockeToast } from "../glockeVerdikt.js"; const GF_GELD_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq"];   // T28 (12.11) : la panne n'est pas « rien » ; T28 (13.11, GfCockpit:181) : une source de l'argent tombée (sGet) = « nicht gemessen », sous ui:fehlerzustand (AUS)
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -375,7 +375,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async () => {
     try {
-      await ko.todoSpeichern({
+      const r = await ko.todoSpeichern({
         clientRequestId: ruf(),
         besitzerRolle: f.besitzerRolle, titel: clean(f.titel),
         beschreibung: berichtText(f.beschreibung),
@@ -383,7 +383,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
         quelle: "zugewiesen", zugewiesenVon: akteur,
       });
       rufRef.current = null;
-      toast && toast("✓ " + tt("Aufgabe zugewiesen")); setF(null);
+      glockeToast(toast, r, "✓ " + tt("Aufgabe zugewiesen"), tt); setF(null);   // AUDIT A1 : la cloche tombée se dit (planSenden.js:944-948)
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
