@@ -536,3 +536,11 @@ export function vorschlagFuerKonto(drole, account) {
     return !profile.some((d) => istProfil(d) === true && istAdmin(d) === true);
   } catch { return false; }
 }
+
+// M9 (30.11) : « Diese Woche » un lundi ne comptait AUCUN jour dû (le serveur s'arrête à hier = dimanche) : tout le
+//  monde paraissait « Auf dem Laufenden », le vendredi manquant caché. Sous cette clé (AUS = comme hier), le filtre
+//  devient « Letzte 7 Tage » (glissant). docs/schalter/tagesbericht-stand-letzte-7-tage-1201.md
+export const STAND_SIEBEN_SCHALTER = "tagesbericht:stand_letzte_7_tage_1201";
+export function tagesberichtStandSiebenAn() {
+  try { return schalterAn(STAND_SIEBEN_SCHALTER) === true; } catch { return false; }
+}
