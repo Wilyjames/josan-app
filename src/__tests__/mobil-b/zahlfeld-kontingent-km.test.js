@@ -5,14 +5,15 @@
 //    `type="number" step="0.5"`. Le champ garde SA porte (jugé au blur par `zahlUrteil`, posé par
 //    `zahlWert`) et passe en texte à clavier décimal — `ZahlFeld` n'a pas cette porte au blur. La lecture
 //    lit déjà la virgule : « 37,5 » et « 37.5 » posent le NOMBRE 37.5, comme hier « 37.5 ».
-//  · Fuhrpark › Fahrzeug-Bedarf « Strecke (km) » : `ZahlFeld` (et, en lecture seule, le LeseFeld d'AUDIT
-//    09-H1 lu par la même règle) ; `setKm` reçoit « 12.5 » comme d'un champ numérique.
+//  · Fuhrpark › Fahrzeug-Bedarf « Strecke (km) » : le LeseFeld d'AUDIT 09-H1 (le calcul reste possible en
+//    lecture seule ; le fichier garde ses 2377 lignes citées par numéro) passe en texte décimal, et la
+//    distance se lit par `zahlAusWert` (virgule et point) — un état d'écran, rien n'est enregistré.
 //  ROUGE sur ec1f65c688 : les trois champs étaient `type="number"`.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
-import { zahlEingabeLesen } from "../../lib/zahlEingabe.js";
+import { zahlAusWert } from "../../lib/zahlEingabe.js";
 import { KONTINGENT_MAX_H } from "../../lib/planung/vertragsKontingent.js";
 
 const lies = (p) => readFileSync(p, "utf8");
@@ -39,17 +40,18 @@ describe("Wochenkontingent (h/Woche) : texte décimal, la même valeur posée", 
   });
 });
 
-describe("Fuhrpark · Strecke (km) : ZahlFeld, setKm reçoit la forme d'un champ numérique", () => {
-  it("le champ est LeseZahlFeld (ZahlFeld, LeseFeld en lecture seule), une décimale", () => {
+describe("Fuhrpark · Strecke (km) : texte décimal, la virgule lue", () => {
+  it("le champ reste le LeseFeld d'AUDIT 09-H1 (lignes citées par numéro, 2377 lignes), en texte décimal ; la lecture passe par zahlAusWert", () => {
     const s = lies("src/modules/fuhrpark/components/FuhrparkBereich.jsx");
-    expect(s).toContain('<LeseZahlFeld className="inp sm w-menge" min="0" nachkomma={1}');
-    expect(s).toContain("value={km} onChange={(e) => setKm(e.target.value)} /></label>");
-    expect(s).toContain("function LeseZahlFeld({ onChange, nachkomma = 1, min, ...rest }) {\n  const nurLesen = useContext(NurLesenKontext);\n  if (!nurLesen) return <ZahlFeld ");
+    expect(s.split("\n").length - 1).toBe(2377);
+    expect(s).toContain('<LeseFeld className="inp sm w-menge" type="text" inputMode="decimal" autoComplete="off"\n              value={km} onChange={(e) => setKm(e.target.value)} /></label>');
+    expect(s).toContain("distanzKm: zahlAusWert(km) || 0");
+    expect(s).not.toContain("+km");
   });
-  it("« 12,5 » → « 12.5 » → +km = 12,5 ; « 120 » identique ; vide = 0", () => {
-    const gibt = (t) => { const r = zahlEingabeLesen(t, { nachkomma: 1, min: 0 }); return r.wert === "" ? "" : String(r.wert); };
-    expect(+gibt("12,5")).toBe(12.5);
-    expect(gibt("120")).toBe("120");
-    expect(+gibt("") || 0).toBe(0);
+  it("« 12,5 » (iPhone) et « 12.5 » donnent 12,5 km ; « 120 » identique ; vide = 0", () => {
+    expect(zahlAusWert("12,5") || 0).toBe(12.5);
+    expect(zahlAusWert("12.5") || 0).toBe(12.5);
+    expect(zahlAusWert("120") || 0).toBe(+"120");
+    expect(zahlAusWert("") || 0).toBe(0);
   });
 });
