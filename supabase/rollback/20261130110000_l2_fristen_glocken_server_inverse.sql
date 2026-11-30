@@ -5,7 +5,7 @@
 --   update public.app_config set value = value - 'material:miete_glocke_server_1130'
 --     - 'notation:stellungnahme_erinnerung_1130' where key = 'read_from';
 --   le tick tourne alors à vide (ni pose, ni retrait).
--- Retrait COMPLET : le job puis les trois fonctions. Aucune autre fonction n'est touchée.
+-- Retrait COMPLET : le job puis les cinq fonctions (dont les deux juges de date). Aucune autre fonction n'est touchée.
 -- Les cloches déjà posées restent (jamais de DELETE) ; pour les retirer de la cloche :
 --   update public.notifications set zurueckgezogen_am = now()
 --    where zurueckgezogen_am is null
@@ -23,3 +23,5 @@ end $$;
 drop function if exists public.l2_fristen_glocken_ticken(timestamptz);
 drop function if exists public._l2_stellungnahme_soll(jsonb, timestamptz, boolean);
 drop function if exists public._l2_miete_soll(jsonb, timestamptz);
+drop function if exists public._l2_berliner_tag(text);
+drop function if exists public._l2_tag(text);

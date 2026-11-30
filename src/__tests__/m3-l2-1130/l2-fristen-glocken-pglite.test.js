@@ -13,13 +13,15 @@
 //   ⑦ la nuit (02:00 Berlin) : rien n'est posé, le retrait continue ; source illisible : aucun balayage
 //   ⑧ waechter:glocken_recht = an : la relance Dispo et le retour suivent le droit du domaine
 //   ⑨ personne n'exécute ces fonctions
+//   ⑩ une date impossible (2026-02-30) ou un instant illisible ne fait sauter que SA ligne : le tick et l'autre
+//      famille tournent ; le juge de date est celui de l'écran (mieteTag)
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
-import { mieteHinweise } from "../../modules/material/miete.js";
+import { mieteHinweise, mieteTag } from "../../modules/material/miete.js";
 import { kautionStand } from "../../modules/material/mieteKaution.js";
 import { unbeantwortetVon } from "../../modules/notation/logic.js";
 
@@ -231,8 +233,41 @@ describe("M3 L2 · rappels serveur Mietmaterial et Stellungnahme", () => {
   });
 
   it("⑨ personne n'exécute le tick ni les règles", async () => {
-    for (const f of ["public.l2_fristen_glocken_ticken(timestamptz)", "public._l2_miete_soll(jsonb, timestamptz)", "public._l2_stellungnahme_soll(jsonb, timestamptz, boolean)"])
+    for (const f of ["public.l2_fristen_glocken_ticken(timestamptz)", "public._l2_miete_soll(jsonb, timestamptz)", "public._l2_stellungnahme_soll(jsonb, timestamptz, boolean)", "public._l2_tag(text)", "public._l2_berliner_tag(text)"])
       for (const r of ["anon", "authenticated", "service_role"])
         expect((await eins(`select has_function_privilege('${r}', '${f}', 'execute') d`)).d, `${r} ${f}`).toBe(false);
+  });
+
+  it("⑩ une date impossible ne fait sauter que SA ligne : le tick et l'autre famille tournent", async () => {
+    const tage = ["2026-02-30", "2026-02-28", "2028-02-29", "2027-02-29", "2026-13-01", "2026-00-10", "2026-04-31", "2026-12-31",
+      "0999-01-01", "2026-11-30T00:00", " 2026-11-30", "2026-1-01", "", null];
+    for (const t of tage) {
+      const r = (await eins("select public._l2_tag($1)::text d", [t])).d;
+      expect(r || "", String(t)).toBe(mieteTag(t));
+    }
+    expect((await eins("select public._l2_berliner_tag('2026-11-26T23:30:00.000Z')::text d")).d).toBe("2026-11-27");
+    for (const t of ["2026-02-30T08:00:00.000Z", "2026-11-26T25:00:00Z", "2026-11-26T08:61:00Z", "2026-11-26T08:00:00+99:00", "kein Datum", "2026-11-26"])
+      expect((await eins("select public._l2_berliner_tag($1) d", [t])).d, t).toBe(null);
+    await schalter("material:miete_glocke_server_1130", "an");
+    await schalter("notation:stellungnahme_erinnerung_1130", "an");
+    await setzen("state:material", { inventar: [], bewegungen: [], miete: [
+      MIETE[0],
+      { id: "r-kaputt", bezeichnung: "Kaputt", baustelle: "BS-X", beginn: "2026-11-01", rueckgabeGeplant: "2026-02-30" },
+      { id: "r-kaputt2", bezeichnung: "Kaputt", baustelle: "BS-X", beginn: "2026-10-01", rueckgabeGeplant: "2026-11-01",
+        rueckgabeIst: "2026-11-31", status: "zurueckgegeben", nebenkosten: [{ id: "nk1", art: "kaution", betrag: 10 }] },
+      { id: "r-kaputt3", bezeichnung: "Kaputt", baustelle: "BS-X", beginn: "2026-10-01", rueckgabeGeplant: "2026-11-01",
+        rueckgabeIst: "2026-11-01", status: "zurueckgegeben", nebenkosten: [{ id: "nk1", art: "kaution", betrag: 10 }], kautionErstattet: { am: "2026-11-31" } }] });
+    await setzen("state:notation", { stellungnahmen: [STELL[0],
+      { id: "st-kaputt", status: "offen", betreff: "Kaputt", createdAt: "2026-02-30T08:00:00.000Z", verursacher: ["m-2"], antworten: {} }] });
+    const r = await ticken();
+    expect(r.lauf).toBe("gelaufen");
+    // r-kaputt3 : Kaution « erstattet am 31.11. » n'est pas un jour → offen, comme kautionStand à l'écran
+    expect(kautionStand({ nebenkosten: [{ art: "kaution", betrag: 10 }], kautionErstattet: { am: "2026-11-31" } }).status).toBe("offen");
+    const soll = (await q("select o_quelle from public._l2_miete_soll((select value::jsonb from public.app_state where key = 'state:material'), $1::timestamptz) order by 1", [J])).map((x) => x.o_quelle);
+    expect(soll).toEqual(["material-miete-faellig:r-bald:2026-12-02:bald", "material-miete-kaution:r-kaputt3:2026-11-01"]);
+    expect(r.miete.soll).toBe(2);
+    expect(r.stellungnahme.soll).toBe(1);   // st1 seul ; st-kaputt saute
+    await schalter("material:miete_glocke_server_1130", null);
+    await schalter("notation:stellungnahme_erinnerung_1130", null);
   });
 });

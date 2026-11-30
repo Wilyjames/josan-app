@@ -18,6 +18,8 @@
 --  (pas d'entrée dans waechter_uhr.uebernommen, pas de CHECK à élargir).
 --
 -- CE QUE POSE CETTE MIGRATION (rejouable : create or replace ; cron.schedule remplace le job du même nom) :
+--  ⓪ public._l2_tag(text), public._l2_berliner_tag(text) — les dates SÛRES : un jour impossible
+--    (2026-02-30) ou un instant illisible vaut NULL et ne fait sauter que SA ligne, jamais le tick.
 --  ① public._l2_miete_soll(p_s jsonb, p_jetzt timestamptz) — la RÈGLE, pure. Pour chaque location ni archivée
 --    ni rendue (rueckgabeIst vide et status ≠ zurueckgegeben), avec une date prévue lisible :
 --      · J-3 … J (jour de Berlin) → « bald »         · après J → « ueberfaellig »
@@ -53,7 +55,7 @@
 -- CE QU'ELLE NE FAIT PAS : aucune donnée métier écrite (app_state seulement LU) ; aucun droit nouveau ;
 --  aucune fonction existante modifiée (waechter_uhr_ticken, dokumente_ablauf_pruefen intouchées) ;
 --  aucune clé read_from posée (les deux clés restent ABSENTES = AUS) ; aucun DELETE ; rien de la paie.
--- DROITS : ①②③ SECURITY DEFINER, search_path '' ; exécutables par PERSONNE (revoke public, anon,
+-- DROITS : ①②③ SECURITY DEFINER, ⓪ SQL simple ; tous search_path '' ; exécutables par PERSONNE (revoke public, anon,
 --  authenticated, service_role) ; seul le job les appelle.
 -- ALLUMAGE (après la pose, décision de la propriétaire) :
 --   update public.app_config set value = coalesce(value, '{}'::jsonb)
@@ -62,6 +64,49 @@
 -- ROLLBACK : supabase/rollback/20261130110000_l2_fristen_glocken_server_inverse.sql
 -- Banc : src/__tests__/m3-l2-1130/l2-fristen-glocken-pglite.test.js
 -- =============================================================================
+
+-- ------------------------------------------------------------
+-- ⓪ LES DATES SÛRES : une date au bon format mais impossible (2026-02-30) ne fait pas tomber le tick ;
+--    elle vaut NULL et seule sa ligne saute. Sans exception : CASE évalue ses branches dans l'ordre.
+--    Même juge que l'écran (material/miete.js#mieteTag : AAAA-MM-JJ exact, année ≥ 1000, jour réel).
+-- ------------------------------------------------------------
+create or replace function public._l2_tag(p text)
+returns date
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when x.t is null or x.t !~ '^\d{4}-\d{2}-\d{2}$' then null
+    when substr(x.t, 1, 4)::int < 1000 or substr(x.t, 6, 2)::int not between 1 and 12 then null
+    when substr(x.t, 9, 2)::int < 1
+      or substr(x.t, 9, 2)::int > extract(day from (pg_catalog.make_date(substr(x.t, 1, 4)::int, substr(x.t, 6, 2)::int, 1)
+                                                    + interval '1 month - 1 day'))::int then null
+    else pg_catalog.make_date(substr(x.t, 1, 4)::int, substr(x.t, 6, 2)::int, substr(x.t, 9, 2)::int)
+  end
+  from (select pg_catalog.btrim(p) as t) x   -- mieteTag : String(v).trim()
+$$;
+comment on function public._l2_tag(text) is
+  'M3 L2 (30.11.2026) : « AAAA-MM-JJ » → date, ou NULL si le texte n''est pas un jour réel. Jamais d''exception.';
+revoke execute on function public._l2_tag(text) from public, anon, authenticated, service_role;
+
+-- Un instant ISO (createdAt) → son jour de Berlin, ou NULL. Le cast n'a lieu qu'après la preuve de forme :
+-- jour réel (_l2_tag), heure 00–23, minute et seconde 00–59, décalage ±00:00…±14:59 ou Z.
+create or replace function public._l2_berliner_tag(p text)
+returns date
+language sql
+stable
+set search_path = ''
+as $$
+  select case
+    when p is null or p !~ '^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d{1,6})?)?(Z|[+-](0\d|1[0-4]):?[0-5]\d)?$' then null
+    when public._l2_tag(substr(p, 1, 10)) is null then null
+    else (p::timestamptz at time zone 'Europe/Berlin')::date
+  end
+$$;
+comment on function public._l2_berliner_tag(text) is
+  'M3 L2 (30.11.2026) : instant ISO → jour de Berlin, ou NULL si le texte n''est pas un instant valide. Jamais d''exception.';
+revoke execute on function public._l2_berliner_tag(text) from public, anon, authenticated, service_role;
 
 -- ------------------------------------------------------------
 -- ① MIETE : la règle (pure : le magasin et l'heure entrent, la liste « soll » sort)
@@ -96,10 +141,8 @@ begin
     v_bez := coalesce(nullif(btrim(m ->> 'bezeichnung'), ''), 'Mietmaterial');
     v_bs  := coalesce(nullif(btrim(m ->> 'baustelle'), ''), '—');
     v_was := v_bez || ' · ' || v_bs;
-    v_geplant := case when coalesce(m ->> 'rueckgabeGeplant', '') ~ '^\d{4}-\d{2}-\d{2}$'
-                      then (m ->> 'rueckgabeGeplant')::date end;
-    v_ist := case when coalesce(m ->> 'rueckgabeIst', '') ~ '^\d{4}-\d{2}-\d{2}$'
-                  then (m ->> 'rueckgabeIst')::date end;
+    v_geplant := public._l2_tag(m ->> 'rueckgabeGeplant');   -- date impossible : NULL, cette ligne seule saute
+    v_ist := public._l2_tag(m ->> 'rueckgabeIst');
 
     if v_ist is null and coalesce(m ->> 'status', '') <> 'zurueckgegeben' then
       -- le retour
@@ -125,7 +168,7 @@ begin
       -- la Kaution d'une location rendue
       continue when v_ist is null;
       continue when jsonb_typeof(m -> 'kautionErstattet') = 'object'
-                    and coalesce(m -> 'kautionErstattet' ->> 'am', '') ~ '^\d{4}-\d{2}-\d{2}';
+                    and public._l2_tag(m -> 'kautionErstattet' ->> 'am') is not null;   -- kautionStand : mieteTag(am)
       select coalesce(sum(case when coalesce(n ->> 'betrag', '') ~ '^\s*-?\d+(\.\d+)?\s*$' then (n ->> 'betrag')::numeric else 0 end), 0)
         into v_kaution
         from jsonb_array_elements(case when jsonb_typeof(m -> 'nebenkosten') = 'array' then m -> 'nebenkosten' else '[]'::jsonb end) n
@@ -175,11 +218,7 @@ begin
     v_st := btrim(coalesce(s ->> 'id', ''));
     continue when v_st = '';
     continue when jsonb_typeof(s -> 'verursacher') is distinct from 'array';
-    begin
-      v_ab := ((s ->> 'createdAt')::timestamptz at time zone 'Europe/Berlin')::date;
-    exception when others then
-      v_ab := null;
-    end;
+    v_ab := public._l2_berliner_tag(s ->> 'createdAt');   -- instant illisible : NULL, cette affaire seule saute
     continue when v_ab is null;
     v_tage := v_heute - v_ab;
     continue when v_tage < 3;

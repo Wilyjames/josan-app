@@ -25,6 +25,8 @@ Comme avant : le tick lit l'heure, ne lit aucun magasin, ne pose et ne retire au
 - Pose de 07:00 à 19:59 (Berlin), une fois par fait (`on conflict do nothing` : ni doublon, ni résurrection).
 - Retrait (`zurueckgezogen_am`, jamais de DELETE) dès que le fait cesse : rendu, archivé, date déplacée, Kaution erstattet,
   réponse, clôture, Schuldfrage tranchée, MA retiré. Source illisible : aucun balayage.
+- Une date impossible (2026-02-30) ou un instant illisible ne fait sauter que SA ligne (`_l2_tag`, `_l2_berliner_tag`,
+  même juge que `mieteTag` à l'écran) : le tick et l'autre famille continuent.
 - Sous `waechter:glocken_recht = an` : le retour ne va qu'aux comptes `schreiben.material`, la relance Dispo qu'aux comptes
   `schreiben.notation`. Le MA reçoit toujours SA relance.
 
