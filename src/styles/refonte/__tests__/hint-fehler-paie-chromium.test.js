@@ -358,7 +358,7 @@ function befund(starts) {
   }
   return { fns, rot: [...rot].sort(), zahl: zahl.sort(), marken: [...marken].sort(), klassen: kl };
 }
-const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de départ, ses .hint.rot réelles (figées)
+const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de départ, ses .hint.rot réelles (figées) · M9 (30.11) : + ZuschlagSaetze.jsx:96 et ZuschlagRegelZusatz.jsx:85 (hier `hint err`, sans règle), mesurés dans hint-err-warn-paie-chromium ①② ; + LohnabzuegeTab.jsx:473 sous .rf-lohn-auto (hier `hint warn`, sans règle), mesuré là ③
   { name: ".co-finanzen (App.jsx:17267)", starts: [`${APP}#FinanzenView`], rot: [ZF], zahl: [`${APP}:17628`], fix: "maison" },
   { name: ".co-monat (App.jsx:12582)", starts: [`${APP}#MonatView`], rot: [], zahl: [] },
   { name: ".wis / .wis ~ .sec (Wirtschaft, Erlös je Schicht)", starts: ["src/modules/statistik/components/Wirtschaft.jsx#default", "src/modules/ln/components/ErloesSchirm.jsx#default"], rot: [], zahl: [] },
@@ -366,15 +366,15 @@ const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de d
   { name: "[data-rf-sortl] (StatistikBereich.jsx:973, KundenAuswertung.jsx:21)", starts: [`${SB}#RentabilitaetTab`, "src/modules/statistik/components/KundenAuswertung.jsx#default"], rot: [], zahl: [] },
   { name: "[data-rf-kinv] (KostenInventar.jsx:225, dans statzuord StatistikBereich.jsx:2115)", starts: ["src/modules/statistik/components/KostenInventar.jsx#default", `${SB}#ZuordnungTab`], rot: [], zahl: [] },
   { name: "[data-rf-form] Kostenmodell (StatistikBereich.jsx:1498)", starts: [`${SB}#KostenTab`], rot: [], zahl: [] },
-  { name: "[data-rf-form] Lohn-Konditionen (LohnBereich.jsx:1918)", starts: [`${LB}#KonditionenTab`], rot: [ZF], zahl: [...[2235, 2472, 2534, 2538, 2574, 2577].map((z) => `${LB}:${z}`), ...[72, 83, 88].map((z) => `${ZS}:${z}`)], fix: "lohn" },
+  { name: "[data-rf-form] Lohn-Konditionen (LohnBereich.jsx:1918)", starts: [`${LB}#KonditionenTab`], rot: [ZF, `${ZS}:96`], zahl: [...[2235, 2472, 2534, 2538, 2574, 2577].map((z) => `${LB}:${z}`), ...[72, 83, 88].map((z) => `${ZS}:${z}`)], fix: "lohn" },
 ];
 // Le Lohn (refonte/lohn.js:4-8) : ses quatre racines, et ce qu'on y trouve.
 const LOHN = [
   { name: ".rf-lohn-auto (LohnBereich.jsx:2764)", starts: [`${LB}#default`], marken: ["data-rf-form"],
     rot: [`${LB}:1159`, `${LB}:1196`, `${VBU}:38`, ZF, ...[196, 267].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
       "src/modules/lohn/components/NachweisTab.jsx:554", "src/modules/lohn/components/NachweisTab.jsx:561", "src/modules/lohn/components/KlaerungTab.jsx:243", "src/modules/lohn/components/KlaerungTab.jsx:313",
-      "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:142", "src/modules/lohn/components/AzkEinstellungen.jsx:152"] },
-  { name: ".rf-lohn-monat (LohnBereich.jsx:1041, App.jsx:16663)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:1159`, `${LB}:1196`, ZF] },
+      "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:142", "src/modules/lohn/components/AzkEinstellungen.jsx:152", `${ZS}:96`, "src/modules/lohn/components/LohnabzuegeTab.jsx:473"] },
+  { name: ".rf-lohn-monat (LohnBereich.jsx:1041, App.jsx:16663)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:1159`, `${LB}:1196`, ZF, "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:85"] },
   { name: ".rf-lohnabr (App.jsx:13884)", starts: [`${APP}#LohnView`], marken: [], rot: [] },
   { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, "src/modules/lohn/components/VwsZeileEingabe.jsx:57"] },
 ];

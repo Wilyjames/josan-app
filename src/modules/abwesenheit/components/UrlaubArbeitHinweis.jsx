@@ -25,7 +25,7 @@ export default function UrlaubArbeitHinweis({ antraege = [], data = null }) {
   }, [antraege, data, liste, ist]);
   if (!konflikte.length) return null;
   return (
-    <div className="hint warn no-print" data-testid="urlaub-arbeit-hinweis" role="status">
+    <div className="hint orange no-print" data-testid="urlaub-arbeit-hinweis" role="status">{/* M9 (30.11) : hint orange, l'avertissement de la maison, comme la couche HINTORANGE (hier : hint warn, sans règle) */}
       <b>⚠ {tt("Urlaub an Arbeitstagen — die Arbeit geht vor")} ({konflikte.length})</b>
       <div>{tt("An diesen Tagen hat der Mitarbeiter eine bezahlte Schicht: der Urlaubstag wird weder bezahlt noch vom Urlaubskonto abgezogen. Nichts wurde gelöscht — bitte Plan oder Antrag prüfen.")}</div>
       <ul style={{ margin: "0.3em 0 0", paddingLeft: "1.2em" }}>
