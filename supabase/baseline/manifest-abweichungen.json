@@ -2003,6 +2003,18 @@
     "20261201004100": [
       "koerper:netz_motor_testmodus()",
       "koerper:netz_zwilling_verlauf_roh(p_tage integer, p_salz text)"
+    ],
+    "20261201004200": [
+      "funktion:netz_leitung_entscheid_an()",
+      "funktion:netz_leitung_entscheiden(p_ref text, p_wahl text)",
+      "funktion:netz_leitung_lesen()",
+      "funktion:netz_leitung_person(p_wer text, p_ich uuid)",
+      "funktion:netz_leitung_wer()",
+      "koerper:netz_leitung_entscheid_an()",
+      "koerper:netz_leitung_entscheiden(p_ref text, p_wahl text)",
+      "koerper:netz_leitung_lesen()",
+      "koerper:netz_leitung_person(p_wer text, p_ich uuid)",
+      "koerper:netz_leitung_wer()"
     ]
   },
   "jamais": {

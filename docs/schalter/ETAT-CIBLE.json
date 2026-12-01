@@ -2462,6 +2462,16 @@
    "fiche": "docs/schalter/netz-echtbetrieb-freigabe-1201.md",
    "migration": "20261201003900_netz_steuerung_6.sql, 20261201004100_netz_testmodus_freigabe.sql",
    "bemerkung": "01.12 (M9, lot netz-steuerung-6, réserve M3 (2) : condition 2(d) tenue au serveur) : AUS (clé absente) = netz_motor_einstellungen_setzen refuse { testmodus: false } (55000), donc aussi netz_steuerung_anwenden / netz_steuerung_zurueck qui l'appellent ; testmodus: true reste libre. AN = seulement sur la DÉCISION ÉCRITE de la propriétaire (puis GO M3) : le réglage testmodus=false redevient possible (toujours par la Steuerung, simulé, versionné). Depuis 20261201004100 (netz_motor_testmodus() = true sans la clé, quel que soit le réglage stocké) : remettre la clé AUS renvoie IMMÉDIATEMENT en test ; remettre aussi le réglage testmodus à true par la Steuerung (une descente). Inverse 004100 : remettre d'abord le réglage à true (sinon un testmodus=false stocké redevient effectif dès que netz:testmodus_1201 est AUS). Le service_role reste admin (écriture directe de la table). RESTE AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:leitung_entscheid_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-leitung-entscheid-1201.md",
+   "migration": "20261201004200_netz_leitung_entscheid.sql",
+   "bemerkung": "01.12 (M9, lot netz-leitung-entscheid, demande M3) : AUS (clé absente) = netz_leitung_lesen et netz_leitung_entscheiden répondent 55000 avant toute autre lecture, rien écrit. AN = la Leitung (netz_motor_leitung : rôle Leitung ET netz:motor_1201, sinon 42501) lit les propositions vorgeschlagen / wartet, les étapes ouvertes à fermeture refusée et les compteurs, PSEUDONYMISÉS (aucun uuid : personnes « ich » / rôle, gestes par jeton), et décide UN geste par appel (ja / nein / nicht_mehr_verfolgen) par netz_motor_entscheiden telle quelle (ja refusé en mode test). Aucun réglage, aucun testmodus=false, aucune freigabe. Clé client jumelle netz:leitung_bildschirm_1201 (hors de ce fichier, ETAT-CIBLE.md). RESTE AUS."
   }
  ]
 }

@@ -568,3 +568,12 @@ export const NETZ_STEUERUNG_SCHALTER = "zwilling:steuerung_1201";
 export function netzSteuerungAn() {
   try { return tagesberichtNetzAn() && schalterAn(NETZ_STEUERUNG_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (01.12) netz-leitung-entscheid : ENTSCHEIDUNGEN DES MOTORS — clé CLIENT propre `netz:leitung_bildschirm_1201`, effective
+ *  seulement avec « Vorschläge des Netzes » (tagesbericht:netz) ; Leitung seule (l'appelant). Absente : « Vorschläge des
+ *  Netzes » d'hier, octet pour octet, aucun appel neuf. Le serveur juge de toute façon (netz:leitung_entscheid_1201 : 55000 ;
+ *  Leitung et netz:motor_1201 : 42501). docs/schalter/netz-leitung-entscheid-1201.md (hier : sans) */
+export const NETZ_LEITUNG_SCHALTER = "netz:leitung_bildschirm_1201";
+export function netzLeitungAn() {
+  try { return tagesberichtNetzAn() && schalterAn(NETZ_LEITUNG_SCHALTER) === true; } catch { return false; }
+}

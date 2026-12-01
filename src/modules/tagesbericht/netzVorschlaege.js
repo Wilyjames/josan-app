@@ -365,3 +365,20 @@ export const steuerungRepository = Object.freeze({
       ? { p_version: version ?? null, p_grund: grund || null, p_simulation: simulation } : { p_version: version ?? null, p_grund: grund || null }));
   },
 });
+
+// ------------------------------------------------------------
+//  M9 (01.12) netz-leitung-entscheid : ENTSCHEIDUNGEN DES MOTORS (serveur 20261201004200, clé netz:leitung_entscheid_1201 ;
+//  écran components/NetzLeitung.jsx, clé client netz:leitung_bildschirm_1201) (hier : sans). Deux portes SEULEMENT : la
+//  lecture pseudonymisée et la décision d'UN geste par son jeton. Aucun réglage, aucun passage en réel d'ici.
+// ------------------------------------------------------------
+const LEITUNG_NICHT = "Die Entscheidungen des Motors konnten nicht geladen werden.";
+export const LEITUNG_WAHL = Object.freeze(["ja", "nein", "nicht_mehr_verfolgen"]);
+export const leitungRepository = Object.freeze({
+  /** Propositions ouvertes, étapes à fermeture refusée, compteurs, dernières décisions (aucun uuid). */
+  lesen() { return aufruf(LEITUNG_NICHT, (s) => s.rpc("netz_leitung_lesen", {})); },
+  /** UNE décision de la Leitung, sur UN geste désigné par son jeton. → { ref, zustand, vorgang?, grund? } */
+  entscheiden({ ref, wahl } = {}) {
+    if (!LEITUNG_WAHL.includes(wahl) || !/^pt_[0-9a-f]{12}$/.test(txt(ref))) return Promise.resolve({ fehler: "Entscheidung ungültig", code: "22023" });
+    return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_leitung_entscheiden", { p_ref: ref, p_wahl: wahl }));
+  },
+});
