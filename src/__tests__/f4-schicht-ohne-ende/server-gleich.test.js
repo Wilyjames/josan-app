@@ -82,6 +82,29 @@ describe(`F4 e1+e2 — client = serveur (TZ=${process.env.TZ || "?"})`, () => {
     expect(PLAN.sql).toContain(`regexp_matches(coalesce(v_u, ''), '(\\d{1,2})[:.](\\d{2})', 'g')`);
   });
 
+  // M9 (01.12) ef-5 (réserve M3 sur ef-4) : une Uhrzeit qui n'est PAS une chaîne (objet, tableau, nombre) — le serveur lit le
+  // texte JSON (->>) ; le client lisait « [object Object] » (J+2, bouton actif) là où le serveur trouve les heures et refuse.
+  it("ef-5 · uhrzeit non textuelle (objet, tableau, nombre) : la fin et le verdict du client = ceux du serveur, sur les deux chemins", async () => {
+    an();
+    const WERTE = [{ von: "07:00", bis: "15:00" }, ["22:00", "06:00"], { u: "07:00-15:00", p: "12:00" }, 7, { x: "07:75-15:00" }, { leer: true }];
+    const abw = [];
+    for (const tag of TAGE) for (const u of WERTE) {
+      const { ende, monday, wd } = await serverPlan(tag, u);
+      const e = { tag: wd, von: "", bis: "", uhrzeit: u };
+      const snap = await serverSnap(tag, u);
+      if (snap === "fehler") {   // le snap écrit lève au serveur : jamais répondable (règle de Nachbesserung 2 · R1)
+        if (selbstAntwortErlaubt(e, monday, FRUEH) !== false || selbstAntwortErlaubtAusSnap({ d: tag, u }, FRUEH) !== false) abw.push(`${tag} ${JSON.stringify(u)} : répondable alors que le serveur lève`);
+        continue;
+      }
+      const c = f4SchichtEndeWieServer(tag, u);
+      const ok = c && ende && c.getTime() === ende.getTime() && snap && new Date(snap).getTime() === ende.getTime()
+        && selbstAntwortErlaubt(e, monday, ende) === true && selbstAntwortErlaubt(e, monday, new Date(ende.getTime() + 60000)) === false
+        && selbstAntwortErlaubtAusSnap({ d: tag, u }, ende) === true && selbstAntwortErlaubtAusSnap({ d: tag, u }, new Date(ende.getTime() + 60000)) === false;
+      if (!ok) abw.push(`${tag} ${JSON.stringify(u)} : serveur ${ende && ende.toISOString()} / snap ${snap} · client ${c && c.toISOString()}`);
+    }
+    expect(abw).toEqual([]);
+  });
+
   it("chemin Einsatz (plan) : l'instant de fin et le verdict, à la minute, pour chaque texte et chaque jour", async () => {
     an();
     const abw = [];
