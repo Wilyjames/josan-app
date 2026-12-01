@@ -87,7 +87,7 @@ const rappels = (id, sim = false) => q(`select palier, zustand, empfaenger, stuf
 const version = async () => (await eins("select version from public.netz_motor_einstellungen")).version;
 const setzen = async (werte) => als("chefin", "select public.netz_motor_einstellungen_setzen($1::jsonb, 'banc', $2) r", [JSON.stringify(werte), await version()]);
 async function ausgang(o) {
-  await schalter({ "netz:motor_1201": "an", ...o });
+  await schalter({ "netz:motor_1201": "an", "netz:echtbetrieb_freigabe": "an", ...o });   // M9 (01.12) netz-steuerung-6 (1') : un passage réel exige la décision écrite depuis 004100 (hier : motor seule)
   await q(`update public.netz_motor_vorgaenge set stand = 'geschlossen', geschlossen_am = now(), geschlossen_von = $1, grund = 'banc' where stand = 'offen'`, [GF]);
   await q("update public.netz_motor_aktionen set zustand = 'hinfaellig', faellig_ab = null, erledigt_am = now() where zustand in ('wartet', 'vorgeschlagen')");
   await q("update public.netz_motor_einstellungen set werte = werte - 'max_aktionen_pro_lauf' - 'max_glocken_pro_lauf' - 'max_glocken_pro_empfaenger_tag' where id = 1");
@@ -400,7 +400,7 @@ describe("NETZ · moteur, réserves M3 sur motor-2 (20261201001500, 001600)", ()
       try { await db.exec(inv); } catch (x) { e = x; }
       expect(e?.code).toBe("55000");
     }
-    await schalter({ "netz:motor_1201": "aus", "netz:stufen_1201": "aus", "netz:testmodus_1201": "aus" });
+    await schalter({ "netz:motor_1201": "aus", "netz:stufen_1201": "aus", "netz:testmodus_1201": "aus", "netz:echtbetrieb_freigabe": "aus" });   // M9 (01.12) netz-steuerung-6 (1') : + freigabe (hier : trois clés)
     // M9 (01.12) netz-steuerung-4 (5) : clés éteintes, les inverses refusent ENCORE tant qu'existent des étapes « nein » / arrêtées /
     // rouvertes (ce monde en a : cas A) — motor-2 ne sait pas les lire ; le banc les neutralise ensuite (données inventées) (hier : joués)
     for (const inv of [I16, I15]) {

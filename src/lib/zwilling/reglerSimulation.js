@@ -252,7 +252,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const von = String((verlauf && verlauf.von) || tagPlus(stichtag, -28));
   const startMs = berlinMitternacht(von);
   const endeMs = berlinMitternacht(tagPlus(stichtag, 1));
-  const test = testmodus === "aus" ? false : w.testmodus !== false;
+  const test = testmodus === "aus" ? false : (w.testmodus !== false || echtbetriebVerweigert(verlauf));   // M9 (01.12) netz-steuerung-6 (1') : sans la décision écrite (schalter.echtbetrieb_freigabe), test comme netz_motor_testmodus() de 004100 (hier : le réglage seul)
   const maxA = zahl(w.max_aktionen_pro_lauf) === null ? 25 : Math.max(0, Math.min(500, Math.round(w.max_aktionen_pro_lauf)));
   const maxG = zahl(w.max_glocken_pro_lauf) === null ? 10 : Math.max(0, Math.min(200, Math.round(w.max_glocken_pro_lauf)));
   const maxE = zahl(w.max_glocken_pro_empfaenger_tag) === null ? 3 : Math.max(1, Math.min(50, Math.round(w.max_glocken_pro_empfaenger_tag)));   // M9 (01.12) gleichlauf motor-3 C : greatest(1, least(50, …)) comme netz_motor_ticken (hier : Math.max(0, …))
@@ -755,4 +755,11 @@ function ohneUuid(a, b, ...felder) {
     return x < y ? -1 : 1;
   }
   return 0;
+}
+
+// M9 (01.12) netz-steuerung-6 (1') : la décision écrite (read_from « netz:echtbetrieb_freigabe ») telle que le verlauf la
+// rend (schalter.echtbetrieb_freigabe, 004100 l'émet toujours). FALSE = non posée : le jumeau rejoue en test, comme
+// netz_motor_testmodus(). Absente (verlauf d'avant 004100, jeu de banc) : le réglage décide seul, comme avant.
+function echtbetriebVerweigert(verlauf) {
+  return !!(verlauf && verlauf.schalter && verlauf.schalter.echtbetrieb_freigabe === false);
 }

@@ -27,3 +27,22 @@ voir `netz-steuerung-1201.md`, « Nachbesserung 6 » (refuse 55000 tant qu'une c
 
 ## Bank
 `src/lib/zwilling/__tests__/netz-steuerung-6-1201-pglite.test.js` (2) (UTC und Berlin).
+
+## Défense en profondeur (décision M3, 01.12 · migration 20261201004100)
+
+- `netz_motor_testmodus()` rend **true** tant que `netz:echtbetrieb_freigabe` n'est pas « an », **quel que soit le réglage
+  stocké**. Un `testmodus: false` déjà présent dans `netz_motor_einstellungen` (écrit directement par la clé de service)
+  ne vaut donc rien sans la décision écrite : le moteur reste en test, aucune cloche ne part.
+- Le verlauf rend `schalter.echtbetrieb_freigabe` (booléen) ; le jumeau (`reglerSimulation.js`) rejoue en test tant
+  qu'elle n'est pas posée (absente = non posée), comme le serveur.
+- Banc : `src/lib/zwilling/__tests__/netz-steuerung-6-1201-pglite.test.js` (5) — réglage `testmodus=false` stocké, clé
+  AUS, trois passages : tous « test », aucune action réelle, aucune cloche ; rouge sans 004100.
+- Retour : inverse `supabase/rollback/20261201004100_netz_testmodus_freigabe_inverse.sql` (55000 tant qu'une clé
+  `netz:*` est « an »), à jouer AVANT celui de 003900.
+
+## service_role reste administrateur (accepté par M3, 01.12)
+
+La clé de service (`service_role`) peut écrire directement dans les tables du réseau, hors des portes RPC : c'est la clé
+du serveur, elle n'est **jamais** dans le client (navigateur). Les gardes de ce lot visent les comptes `authenticated`
+(portes) ; contre une écriture directe de la clé de service, la lecture (`netz_motor_testmodus()`, 004100) et la
+pseudonymisation du verlauf (003900) restent en défense.

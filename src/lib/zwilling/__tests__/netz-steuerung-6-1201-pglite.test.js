@@ -33,6 +33,9 @@ const I34 = lies("rollback", "20261201003400_netz_steuerung_4_inverse.sql");
 const I36 = lies("rollback", "20261201003600_netz_motor_lauf_4_inverse.sql");
 const I39 = lies("rollback", "20261201003900_netz_steuerung_6_inverse.sql");
 const I40 = lies("rollback", "20261201004000_netz_motor_lauf_6_inverse.sql");
+const I41 = lies("rollback", "20261201004100_netz_testmodus_freigabe_inverse.sql");   // M9 (01.12) (1') décision M3
+const M10 = lies("migrations", "20261201001000_netz_motor_grund.sql");
+const M39 = lies("migrations", "20261201003900_netz_steuerung_6.sql");
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
   if (i < 0) return null;
@@ -152,6 +155,7 @@ describe("NETZ · netz-steuerung-6 — (3) ⓖ départagé sans uuid, moteur et 
       const mitternacht = async (t) => (await eins("select ($1::date::timestamp at time zone 'Europe/Berlin')::text t", [t])).t;
       const start = await mitternacht(VON);
       await q("update public.netz_motor_einstellungen set werte = werte || '{\"testmodus\": false, \"max_glocken_pro_lauf\": 1}'::jsonb where id = 1");
+      await schalter({ "netz:echtbetrieb_freigabe": "an" });   // M9 (01.12) (1') : un passage RÉEL exige la décision écrite depuis 004100 (dans la transaction, rendue au rollback)
       await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'arbeitsunfall', 'erinnern', 3)
         on conflict (art, element, aktion) do update set stufe = 3`);
       await q("update public.netz_motor_uhr set an_seit = $1, echt_seit = $1, stufen_seit = $1, letzter_lauf = now(), letzter_modus = 'echt' where id = 1", [start]);
@@ -188,6 +192,40 @@ describe("NETZ · netz-steuerung-6 — (3) ⓖ départagé sans uuid, moteur et 
   });
 });
 
+describe("NETZ · netz-steuerung-6 — (5) décision M3 : un testmodus=false STOCKÉ ne vaut rien sans la décision écrite (004100)", () => {
+  it("(5) réglage testmodus=false écrit directement (clé de service), netz:echtbetrieb_freigabe AUS : plusieurs passages, aucune cloche ; le jumeau rejoue en test", async () => {
+    await db.exec("begin");
+    try {
+      const start = (await eins("select ($1::date::timestamp at time zone 'Europe/Berlin')::text t", [VON])).t;
+      await q("update public.netz_motor_einstellungen set werte = werte || '{\"testmodus\": false}'::jsonb where id = 1");   // service_role : écriture directe, hors setter
+      await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'arbeitsunfall', 'erinnern', 3)
+        on conflict (art, element, aktion) do update set stufe = 3`);
+      await q("update public.netz_motor_uhr set an_seit = $1, echt_seit = $1, stufen_seit = $1, letzter_lauf = now(), letzter_modus = 'echt' where id = 1", [start]);
+      for (const x of ["a", "b", "c"]) {
+        await q(`insert into public.netz_motor_vorgaenge (id, ablauf_id, nr, anlass, herkunft, funktion_id, frist, eroeffnet_am)
+          values (gen_random_uuid(), 'arbeitsunfall', 1, $1, 'dossier', 'einsatzleitung', '2026-11-05', $2::timestamptz - interval '5 days')`, [`fall-${x}`, start]);
+      }
+      expect((await eins("select public.netz_motor_testmodus() t")).t).toBe(true);
+      const glockenVor = (await eins("select count(*)::int n from public.notifications")).n;
+      const laeufe = [];
+      for (let i = 0; i < 3; i++) {
+        await q("update public.netz_motor_uhr set letzter_lauf = now() - interval '1 hour' where id = 1");
+        laeufe.push((await eins("select public.netz_motor_ticken() r")).r.lauf);
+      }
+      expect(laeufe).toEqual(["test", "test", "test"]);
+      expect((await eins("select count(*)::int n from public.netz_motor_aktionen where not simuliert")).n).toBe(0);
+      expect((await eins("select count(*)::int n from public.notifications")).n).toBe(glockenVor);   // aucune cloche
+      const verlauf = (await eins("select public.netz_zwilling_verlauf_roh(1, 'banc-salz') r")).r;
+      expect(verlauf.schalter).toMatchObject({ testmodus: true, echtbetrieb_freigabe: false });
+      const z = rejoue(verlauf, { werte: verlauf.einstellungen.werte, stufen: verlauf.stufen }, { stichtag: TAG, takt: 1440, stufenSchalter: true });
+      expect(z.aktionen.length).toBeGreaterThan(0);
+      expect(z.aktionen.every((a) => a.zustand === "simuliert")).toBe(true);   // jumeau = moteur : test
+    } finally {
+      await db.exec("rollback");
+    }
+  });
+});
+
 describe("NETZ · netz-steuerung-6 — (4) objets et inverses", () => {
   it("(4a) objets : definer + search_path, droits de la fonction neuve et des redéfinies ; 28 fonctions netz_motor_%", async () => {
     const f = await q(`select p.oid::regprocedure::text s, p.prosecdef d, p.proconfig c, has_function_privilege('anon', p.oid, 'execute') anon,
@@ -205,7 +243,7 @@ describe("NETZ · netz-steuerung-6 — (4) objets et inverses", () => {
 
   it("(4b) inverses : refus 55000 sous une clé netz:* ; 003600 / 003400 / 003300 attendent 004000 / 003900 ; puis corps d'avant à l'octet", async () => {
     await schalter({ "netz:motor_1201": "an" });
-    for (const inv of [I40, I39]) expect((await ex(inv))?.code).toBe("55000");
+    for (const inv of [I41, I40, I39]) expect((await ex(inv))?.code).toBe("55000");   // M9 (01.12) (1') : + I41
     await netzAus();
     const e36 = await ex(I36);
     expect(e36?.code).toBe("55000");
@@ -218,6 +256,13 @@ describe("NETZ · netz-steuerung-6 — (4) objets et inverses", () => {
     const e34 = await ex(I34);
     expect(e34?.code).toBe("55000");
     expect(e34?.message).toMatch(/003900/);
+    // M9 (01.12) (1') : 003900 attend 004100 ; l'inverse de 004100 rend testmodus (001000) et verlauf_roh (003900) à l'octet
+    const e39 = await ex(I39);
+    expect(e39?.code).toBe("55000");
+    expect(e39?.message).toMatch(/004100/);
+    expect(await ex(I41)).toBeNull();
+    expect(await body("public.netz_motor_testmodus()")).toBe(korpus(M10, "netz_motor_testmodus"));
+    expect(await body("public.netz_zwilling_verlauf_roh(integer,text)")).toBe(korpus(M39, "netz_zwilling_verlauf_roh"));
     expect(await ex(I39)).toBeNull();
     expect(await body("public.netz_zwilling_verlauf_roh(integer,text)")).toBe(korpus(M33, "netz_zwilling_verlauf_roh"));
     expect(await body("public.netz_motor_einstellungen_setzen(jsonb,text,integer)")).toBe(korpus(M34, "netz_motor_einstellungen_setzen"));

@@ -38,6 +38,7 @@ const I36 = lies("rollback", "20261201003600_netz_motor_lauf_4_inverse.sql");
 const I37 = lies("migrations", "20261201003700_netz_steuerung_5.sql") ? lies("rollback", "20261201003700_netz_steuerung_5_inverse.sql") : "";   // M9 (01.12) netz-steuerung-5 : l'inverse de 003400 refuse tant que 003700 est posée
 const I39 = lies("migrations", "20261201003900_netz_steuerung_6.sql") ? lies("rollback", "20261201003900_netz_steuerung_6_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 : les inverses de 003400 / 003300 refusent tant que 003900 est posée
 const I40 = lies("migrations", "20261201004000_netz_motor_lauf_6.sql") ? lies("rollback", "20261201004000_netz_motor_lauf_6_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 : l'inverse de 003600 refuse tant que 004000 est posée
+const I41 = lies("migrations", "20261201004100_netz_testmodus_freigabe.sql") ? lies("rollback", "20261201004100_netz_testmodus_freigabe_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 (1') : l'inverse de 003900 refuse tant que 004100 est posée
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
   if (i < 0) return null;
@@ -221,7 +222,7 @@ describe("NETZ · netz-steuerung-4 — ticken (003600)", () => {
   const A_FRUEH = "00000000-0000-4000-8000-0000000000a2"; const A_SPAET = "00000000-0000-4000-8000-0000000000a1";
   const G_FRUEH = "ffffffff-0000-4000-8000-0000000000f1"; const G_SPAET = "00000000-0000-4000-8000-0000000000f2";
   beforeAll(async () => {
-    await schalter({ "netz:steuerung_1201": "aus", "netz:stufen_1201": "an", "netz:testmodus_1201": "aus" });
+    await schalter({ "netz:steuerung_1201": "aus", "netz:stufen_1201": "an", "netz:testmodus_1201": "aus", "netz:echtbetrieb_freigabe": "an" });   // M9 (01.12) netz-steuerung-6 (1') : un passage réel exige la décision écrite (hier : sans)
     await q("update public.netz_motor_vorgaenge set stand = 'geschlossen', geschlossen_am = now(), geschlossen_von = 'motor', grund = 'banc' where stand = 'offen'");
     await q("update public.netz_motor_aktionen set zustand = 'hinfaellig', faellig_ab = null, erledigt_am = now() where zustand in ('wartet', 'vorgeschlagen')");
     await q("update public.netz_motor_einstellungen set werte = werte || '{\"testmodus\": false, \"max_glocken_pro_lauf\": 1}'::jsonb where id = 1");
@@ -264,7 +265,7 @@ describe("NETZ · netz-steuerung-4 — ticken (003600)", () => {
 
 describe("NETZ · netz-steuerung-4 — inverses", () => {
   it("(5) les inverses de 001500 / 001600 refusent tant qu'une étape « nein » / arrêtée existe (clés éteintes)", async () => {
-    await schalter({ "netz:motor_1201": "aus", "netz:stufen_1201": "aus", "netz:testmodus_1201": "aus", "netz:steuerung_1201": "aus", "netz:zwilling_verlauf_1201": "aus" });
+    await schalter({ "netz:motor_1201": "aus", "netz:stufen_1201": "aus", "netz:testmodus_1201": "aus", "netz:steuerung_1201": "aus", "netz:zwilling_verlauf_1201": "aus", "netz:echtbetrieb_freigabe": "aus" });   // M9 (01.12) netz-steuerung-6 (1') : + freigabe (hier : sans)
     const v = (await eins(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, funktion_id, frist) values ('bauabnahme', 1, 'n1', 'motor', 'verwaltung', '2026-12-10') returning id`)).id;
     await q(`insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, grund, stufe, zustand, erledigt_am, erledigt_von)
       values ('banc:nein:' || $1, 'schliessen', $1::uuid, 'bauabnahme', 1, 'n1', 'erledigt', 1, 'abgelehnt', now(), $2)`, [v, GF]);
@@ -285,11 +286,11 @@ describe("NETZ · netz-steuerung-4 — inverses", () => {
   it("inverses de 003600, 003500, 003400, 003300 : refus sous la clé ; puis corps d'avant à l'octet", async () => {
     await schalter({ "netz:motor_1201": "an", "netz:steuerung_1201": "an", "netz:zwilling_verlauf_1201": "an" });
     for (const inv of [I36, I35, I34, I33]) expect((await ex(inv))?.code).toBe("55000");
-    await schalter({ "netz:motor_1201": "aus", "netz:steuerung_1201": "aus" });
+    await schalter({ "netz:motor_1201": "aus", "netz:steuerung_1201": "aus", "netz:echtbetrieb_freigabe": "aus" });   // M9 (01.12) netz-steuerung-6 (1') : + freigabe (hier : deux clés)
     expect((await ex(I33))?.code).toBe("55000");   // la clé verlauf est an
     await schalter({ "netz:zwilling_verlauf_1201": "aus" });
     expect((await ex(I33))?.message).toMatch(/003400/);   // la Steuerung lit encore l'empreinte
-    for (const inv of [I40, I39]) if (inv) expect(await ex(inv)).toBeNull();   // M9 (01.12) netz-steuerung-6 : 004000 puis 003900 d'abord (hier : sans)
+    for (const inv of [I41, I40, I39]) if (inv) expect(await ex(inv)).toBeNull();   // M9 (01.12) netz-steuerung-6 (1') : 004100 d'abord (hier : [I40, I39])   // M9 (01.12) netz-steuerung-6 : 004000 puis 003900 d'abord (hier : sans)
     if (I37) expect(await ex(I37)).toBeNull();   // M9 (01.12) netz-steuerung-5 : 003700 d'abord (hier : sans)
     for (const inv of [I36, I35, I34, I33]) expect(await ex(inv)).toBeNull();
     const body = async (sig) => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [sig])).s;

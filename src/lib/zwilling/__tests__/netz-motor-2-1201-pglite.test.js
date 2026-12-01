@@ -34,7 +34,7 @@ const N16 = lies("migrations", "20261201001600_netz_motor_lauf_reserven_3.sql");
 const I15 = lies("rollback", "20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
 const I16 = lies("rollback", "20261201001600_netz_motor_lauf_reserven_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
 /** M9 (01.12) netz-motor-3 : le corps en vigueur = celui du dernier fichier qui le pose (hier : NEU[name]) */
-const N34 = (() => { const p = path.join(process.cwd(), "supabase", "migrations"); return ["20261201004000_netz_motor_lauf_6.sql", "20261201003900_netz_steuerung_6.sql", "20261201003600_netz_motor_lauf_4.sql", "20261201003500_netz_motor_schutz_4.sql", "20261201003400_netz_steuerung_4.sql"]
+const N34 = (() => { const p = path.join(process.cwd(), "supabase", "migrations"); return ["20261201004100_netz_testmodus_freigabe.sql", "20261201004000_netz_motor_lauf_6.sql", "20261201003900_netz_steuerung_6.sql", "20261201003600_netz_motor_lauf_4.sql", "20261201003500_netz_motor_schutz_4.sql", "20261201003400_netz_steuerung_4.sql"]
   .filter((f) => fs.existsSync(path.join(p, f))).map((f) => lies("migrations", f)); })();   // M9 (01.12) netz-steuerung-4 : ticken, schutz, les deux setters reposés après (hier : sans)   // M9 (01.12) netz-steuerung-6 : 004000 (ticken) et 003900 (le setter) d'abord (hier : 003600 en tête)
 const zuletzt = (name, alt) => N34.map((t) => korpus(t, name)).find((k) => k != null) ?? (T32 && korpus(T32, name)) ?? korpus(N16, name) ?? korpus(N15, name) ?? alt;   // M9 (01.12) netz-steuerung-4 : 003400/003500/003600 d'abord (hier : T32 ?? N16 ?? N15 ?? alt)   // M9 (01.12) lot E sur motor-3 : 003200 pose en dernier les deux setters (hier : N16 ?? N15 ?? alt)
 /** le corps (prosrc) d'une fonction tel qu'un fichier le pose */
@@ -94,7 +94,7 @@ const gestern = (id) => q(`update public.netz_motor_aktionen set erstellt_am = e
   where vorgang_id = $1 and aktion = 'erinnern'`, [id]);
 /** chaque cas part d'un état connu (un cas rouge ne contamine pas le suivant) : clés posées, étapes ouvertes fermées à la main */
 async function ausgang(o) {
-  await schalter({ "netz:motor_1201": "an", ...o });
+  await schalter({ "netz:motor_1201": "an", "netz:echtbetrieb_freigabe": "an", ...o });   // M9 (01.12) netz-steuerung-6 (1') : un passage réel exige la décision écrite depuis 004100 (hier : motor seule)
   await q(`update public.netz_motor_vorgaenge set stand = 'geschlossen', geschlossen_am = now(), geschlossen_von = $1, grund = 'banc' where stand = 'offen'`, [GF]);
   await q("update public.netz_motor_aktionen set zustand = 'hinfaellig', faellig_ab = null, erledigt_am = now() where zustand in ('wartet', 'vorgeschlagen')");
 }
@@ -373,7 +373,7 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
       try { await db.exec(inv); } catch (x) { e = x; }
       expect(e?.code).toBe("55000");
     }
-    await schalter({ "netz:motor_1201": "aus", "netz:stufen_1201": "aus", "netz:testmodus_1201": "aus" });
+    await schalter({ "netz:motor_1201": "aus", "netz:stufen_1201": "aus", "netz:testmodus_1201": "aus", "netz:echtbetrieb_freigabe": "aus" });   // M9 (01.12) netz-steuerung-6 (1') : + freigabe (hier : trois clés)
     await db.exec(I16); await db.exec(I15);   // M9 (01.12) netz-motor-3 : les inverses de 001600/001500 d'abord (hier : sans)
     await db.exec(I14); await db.exec(I13);
     for (const name of Object.keys(NEU)) {

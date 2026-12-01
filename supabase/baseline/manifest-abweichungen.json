@@ -1999,6 +1999,10 @@
     "20261201003900": [
       "funktion:netz_zwilling_pseudo_werte(p_werte jsonb, p_salz text)",
       "koerper:netz_zwilling_pseudo_werte(p_werte jsonb, p_salz text)"
+    ],
+    "20261201004100": [
+      "koerper:netz_motor_testmodus()",
+      "koerper:netz_zwilling_verlauf_roh(p_tage integer, p_salz text)"
     ]
   },
   "jamais": {

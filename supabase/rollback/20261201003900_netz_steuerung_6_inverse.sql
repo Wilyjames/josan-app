@@ -4,13 +4,18 @@
 -- réglage en clair, et testmodus=false redeviendrait libre). Rend netz_zwilling_verlauf_roh telle que 20261201003300 la
 -- pose et netz_motor_einstellungen_setzen telle que 20261201003400 la pose, À L'OCTET, mêmes droits ; la fonction neuve
 -- netz_zwilling_pseudo_werte tombe. Aucune donnée touchée. Jouer AVANT les inverses de 20261201003700 / 003400 / 003300
--- (celles de 003400 et 003300 refusent tant que 003900 est posée).
+-- (celles de 003400 et 003300 refusent tant que 003900 est posée). M9 (01.12) (1') : REFUSE aussi (55000) tant que
+-- 20261201004100 est posée (son inverse d'abord).
 -- =============================================================================
 do $inv$
 begin
   if exists (select 1 from public.app_config c, jsonb_each_text(case when jsonb_typeof(c.value) = 'object' then c.value else '{}'::jsonb end) k
               where c.key = 'read_from' and k.key like 'netz:%' and k.value = 'an') then
     raise exception 'Inverse 20261201003900 refusé : une clé netz:* est an' using errcode = '55000';
+  end if;
+  if exists (select 1 from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+              where n.nspname = 'public' and p.proname = 'netz_motor_testmodus' and p.prosrc like '%netz:echtbetrieb_freigabe%') then   -- M9 (01.12) netz-steuerung-6 (1') : 004100 d'abord (hier : sans)
+    raise exception 'Inverse 20261201003900 refusé : 20261201004100 steht noch (zuerst dessen Inverse)' using errcode = '55000';
   end if;
 end
 $inv$;

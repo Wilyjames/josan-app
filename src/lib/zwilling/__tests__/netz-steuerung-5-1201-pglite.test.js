@@ -26,6 +26,7 @@ const M34 = lies("migrations", "20261201003400_netz_steuerung_4.sql");
 const I34 = lies("rollback", "20261201003400_netz_steuerung_4_inverse.sql");
 const I37 = lies("rollback", "20261201003700_netz_steuerung_5_inverse.sql");
 const I39 = lies("migrations", "20261201003900_netz_steuerung_6.sql") ? lies("rollback", "20261201003900_netz_steuerung_6_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 : l'inverse de 003400 refuse tant que 003900 est posée
+const I41 = lies("migrations", "20261201004100_netz_testmodus_freigabe.sql") ? lies("rollback", "20261201004100_netz_testmodus_freigabe_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 (1') : l'inverse de 003900 refuse tant que 004100 est posée
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
   if (i < 0) return null;
@@ -161,6 +162,7 @@ describe("NETZ · netz-steuerung-5 — (a) empreinte, nombres et réglage journa
     if (I39) {   // M9 (01.12) netz-steuerung-6 : 003900 d'abord, toutes clés netz:* éteintes (hier : sans)
       expect((await ex(I34))?.message).toMatch(/003900/);
       await q("update public.app_config set value = (select coalesce(jsonb_object_agg(k.key, case when k.key like 'netz:%' then to_jsonb('aus'::text) else k.value end), '{}'::jsonb) from jsonb_each(value) k) where key = 'read_from'");
+      if (I41) expect(await ex(I41)).toBeNull();   // M9 (01.12) netz-steuerung-6 (1') : 004100 d'abord (hier : sans)
       expect(await ex(I39)).toBeNull();
     }
     expect(await ex(I34)).toBeNull();   // l'ordre tenu : 003700, puis 003400

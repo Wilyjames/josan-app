@@ -67,6 +67,7 @@ const INV37 = fs.existsSync(path.join(process.cwd(), "supabase/rollback/20261201
   ? lies("rollback", "20261201003700_netz_steuerung_5_inverse.sql") : "";   // M9 (01.12) netz-steuerung-5
 const INV39 = fs.existsSync(path.join(process.cwd(), "supabase/rollback/20261201003900_netz_steuerung_6_inverse.sql")) && fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261201003900_netz_steuerung_6.sql"))
   ? lies("rollback", "20261201003900_netz_steuerung_6_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 : l'inverse de 003400 refuse tant que 003900 est posée
+const INV41 = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261201004100_netz_testmodus_freigabe.sql")) ? lies("rollback", "20261201004100_netz_testmodus_freigabe_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 (1') : l'inverse de 003900 refuse tant que 004100 est posée
 const anwenden = (k, werte, stufen, grund, version, sim) => als(k, "select public.netz_steuerung_anwenden($1::jsonb, $2::jsonb, $3, $4, $5::uuid) r", [J(werte), J(stufen), grund, version, sim]);
 const version = async () => (await eins("select version from public.netz_motor_einstellungen where id = 1")).version;
 const zaehle = async (t) => (await eins(`select count(*)::int n from public.${t}`)).n;
@@ -247,6 +248,7 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
         try { await db.exec(INV34); } catch (x) { e4 = x; }
         expect(e4?.code).toBe("55000");
         await q("update public.app_config set value = (select coalesce(jsonb_object_agg(k.key, case when k.key like 'netz:%' then to_jsonb('aus'::text) else k.value end), '{}'::jsonb) from jsonb_each(value) k) where key = 'read_from'");
+        if (INV41) await db.exec(INV41);   // M9 (01.12) netz-steuerung-6 (1') : 004100 d'abord (hier : sans)
         await db.exec(INV39);
         await q("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(vor)]);
       }
