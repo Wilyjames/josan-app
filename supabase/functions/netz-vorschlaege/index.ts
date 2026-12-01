@@ -24,7 +24,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { netzLauf, ereignisseSammeln, LAUF_VERSION, NETZ_EREIGNIS_GRUPPEN } from "../../../src/lib/zwilling/netzLauf.js";
-import { DRAHT_VORSCHLAEGE } from "../../../src/lib/zwilling/drahtVorschlaege.js";
+import { drahtKatalog, DRAHT_QE_SCHALTER } from "../../../src/lib/zwilling/drahtVorschlaege.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE)
 import KERN from "../../../src/lib/zwilling/netzKern.gen.json" with { type: "json" };
 
 /** G3 (M3 t25p) : comparaison en temps constant (toute la longueur est parcourue, quelle que soit la 1re différence). */
@@ -55,7 +55,10 @@ Deno.serve(async (req: Request) => {
       antworten.push({ gruppe, data, error: error ? true : false });
     }
     const gesammelt = ereignisseSammeln(antworten);
-    const r = netzLauf({ lage: { ...lage, ereignisse: gesammelt.ereignisse }, register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
+    // M9 (02.12) : la clé netz:draht_qe_1202 lue dans la carte read_from (même contrat que schalterAn : seul « an » allume) ;
+    // illisible ou absente = AUS = le catalogue d'hier (hier : vorschlaege: DRAHT_VORSCHLAEGE)
+    const qeAn = await qeSchalterLesen(sb);
+    const r = netzLauf({ lage: { ...lage, ereignisse: gesammelt.ereignisse }, register: KERN.register, vorschlaege: drahtKatalog(qeAn) });
     const { data: geschrieben, error: e2 } = await sb.rpc("tagesbericht_netz_vorschlaege_schreiben",
       { p_zeilen: r.zeilen, p_bis: bis, p_zaehler: r.zaehler });
     if (e2) throw e2;
@@ -66,3 +69,13 @@ Deno.serve(async (req: Request) => {
     return Response.json({ version: LAUF_VERSION, fehler: "Abbruch" }, { status: 500 });
   }
 });
+
+// M9 (02.12) : la carte read_from lue au moment du passage (comme ks-schaetz-waechter) ; toute erreur = AUS (hier : aucune lecture).
+async function qeSchalterLesen(sb: ReturnType<typeof createClient>): Promise<boolean> {
+  try {
+    const { data, error } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+    if (error || !data) return false;
+    const karte = (data as { value?: Record<string, unknown> }).value;
+    return !!karte && typeof karte === "object" && karte[DRAHT_QE_SCHALTER] === "an";
+  } catch { return false; }
+}

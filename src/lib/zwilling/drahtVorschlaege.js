@@ -243,3 +243,33 @@ export const FEHLENDE_SIGNALE = Object.freeze([
   { von: "ereignis:rechnung:bezahlt", fehlt: "nur in der Demo gesendet (glocke:rechnung_bezahlt) ; jetzt aus dem Register", geliefert: { migration: "20261128900500", schalter: "tagesbericht:netz_rechnung_bezahlt" } },
   { von: "ereignis:projektierung:geprueft", fehlt: "Signal Projektierung geprüft → Material- und Besetzungsbedarf", geliefert: { migration: "20261128900700", schalter: "tagesbericht:netz_projektierung_geprueft" } },
 ]);
+
+// ------------------------------------------------------------
+//  M9 (02.12) · LES LIENS QE (hier : aucun) — Q-E « oui » de la Leitung (PROPOSITION-QE §4, SAISIE-QE-QR §6) : 5 liens
+//  PROPOSÉS vers les nouveaux Abläufe E2 (`qm_jahresbewertung`), E4 (`altfall_klaerung`) et E5 (`projekt_wochenstatus`).
+//  Derrière la clé CLIENT `netz:draht_qe_1202` (absente = AUS) : AUS, `drahtKatalog(false)` rend DRAHT_VORSCHLAEGE
+//  lui-même (le même objet) — catalogue, écran « Verbindungen » et jumeau d'hier, octet pour octet. AN, les 5 lignes
+//  s'ajoutent à la FIN ; chacune reste « offen » tant que la Leitung n'a pas dit « Ja » (tagesbericht_draht_entscheiden).
+//  Ids : la forme du serveur (^[A-Z][0-9]{2,3}$ : « QE1 » y serait refusé) — S98 = QE1, S99 = QE2, F22 = QE4,
+//  F23 = QE5, F24 = QE6. QE3 n'existe pas : S20 (glocke:machbarkeit_angenommen) démarre déjà neue_baustelle.
+//  Stufe : 1 pour les cinq (plafond STUFE_FREIGEGEBEN, aucune marque `schutz`) ; QE1 et QE2 étaient proposés à 2 —
+//  le passage à 2 viendra par la Steuerung après simulation (netz:stufen_1201 reste AUS, non touchée ici).
+//  Un Ablauf absent (pas encore saisi par la Leitung) : `verdrahten` écarte le lien (draht_ziel_unbekannt /
+//  draht_quelle_unbekannt) — il reste INERTE, même après « Ja », jusqu'à ce que le modèle existe sous cet id.
+//  Fiche : docs/schalter/netz-draht-qe-1202.md.
+// ------------------------------------------------------------
+export const DRAHT_QE_SCHALTER = "netz:draht_qe_1202";
+export const DRAHT_QE_1202 = Object.freeze([
+  s("S98", "kalender:jaehrlich", "qm_jahresbewertung", { wenn: "im Januar, am 1. Werktag (QE1 ; Stufe 2 vorgeschlagen, Stufe 1 gesetzt ; Schalter netz:draht_qe_1202)" }),
+  s("S99", "kalender:woechentlich", "projekt_wochenstatus", { wenn: "jede KW am 1. Werktag, solange das Großprojekt läuft; am Projektende ausschalten (QE2 ; Stufe 2 vorgeschlagen, Stufe 1 gesetzt ; Schalter netz:draht_qe_1202)" }),
+  s("F22", "ende:qm_jahresbewertung", "prozess_verbesserung", { wenn: "Maßnahme beschlossen (QE4 ; Schalter netz:draht_qe_1202)" }),
+  s("F23", "ende:projekt_wochenstatus", "nachtrag", { wenn: "Mehrleistung erkannt (QE5 ; Schalter netz:draht_qe_1202)" }),
+  s("F24", "ende:altfall_klaerung", "prozess_verbesserung", { wenn: "Ursache liegt in einem Ablauf (QE6 ; Schalter netz:draht_qe_1202)" }),
+]);
+
+/** M9 (02.12) : le catalogue selon la clé `netz:draht_qe_1202` (lue par l'appelant : `schalterAn` côté app, la carte
+ *  read_from côté edge). Seul `true` ajoute les liens QE ; sinon DRAHT_VORSCHLAEGE, le même objet (hier : DRAHT_VORSCHLAEGE seul). */
+export function drahtKatalog(qeAn = false) {
+  return qeAn === true ? DRAHT_MIT_QE : DRAHT_VORSCHLAEGE;
+}
+const DRAHT_MIT_QE = Object.freeze([...DRAHT_VORSCHLAEGE, ...DRAHT_QE_1202]);
