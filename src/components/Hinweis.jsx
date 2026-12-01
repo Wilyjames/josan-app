@@ -76,11 +76,12 @@ export default function Hinweis({ text, label, as: Tag = "span", children, onCli
     <Tag {...rest} ref={ref} tabIndex={0} role="button" data-hinweis="" aria-expanded={z.offen}
       aria-label={label || rest["aria-label"]} aria-describedby={z.offen ? id : undefined}
       title={rest.title != null ? rest.title : String(text)}
-      onPointerDown={(e) => { zeigerArt.current = (e && e.pointerType) || ""; schritt("zeiger"); if (onPointerDown) onPointerDown(e); }}   // M9 (01.12) : retient souris/doigt/stylet (hier : schritt("zeiger") seul)
+      onPointerDown={(e) => { zeigerArt.current = (e && e.pointerType) || ""; zeigerLoslassen(zeigerArt); schritt("zeiger"); if (onPointerDown) onPointerDown(e); }}   // M9 (01.12) : retient souris/doigt/stylet, oublié après le relâchement où qu'il soit (réserve M3 (3)) (hier : schritt("zeiger") seul)
       onFocus={(e) => { schritt("fokus"); if (onFocus) onFocus(e); }}
       onBlur={(e) => { schritt("blur"); if (onBlur) onBlur(e); }}
       onClick={(e) => {
         if (mausDurch && zeigerArt.current === "mouse") { zeigerArt.current = ""; schritt("aussen"); if (onClick) onClick(e); return; }   // M9 (01.12) : au bureau (souris, clé ui:fuenf_maengel_1201) le clic remonte à la ligne comme avant MOBIL-B, la bulle reste au doigt et au clavier (hier : stopPropagation pour tout pointeur)
+        zeigerArt.current = "";   // M9 (01.12) : remis à zéro hors du chemin souris aussi, réserve M3 (3) (hier : seulement dans le chemin souris)
         e.stopPropagation();   // la carte du plan (ou la ligne) sous l'icône ne se choisit pas : le tap est pour l'information
         if (ref.current && e.target && !ref.current.contains(e.target)) return;   // un tap SUR la bulle (portail) a déjà fermé
         schritt("klick"); if (onClick) onClick(e);
@@ -93,4 +94,16 @@ export default function Hinweis({ text, label, as: Tag = "span", children, onCli
       {children}{blase}
     </Tag>
   );
+}
+
+// M9 (01.12) : réserve M3 (3) — le pointerType ne vaut que pour le clic de CE geste. Après le pointerup (ou pointercancel),
+// où qu'il ait lieu, il est oublié au tour suivant (le click, s'il vient, part dans le même tour) : un clic sans pointeur
+// (lecteur d'écran, click() du code) ne passe plus pour un clic souris. (hier : absent)
+function zeigerLoslassen(zeigerArt) {
+  if (typeof document === "undefined") return;
+  const los = () => {
+    document.removeEventListener("pointerup", los, true); document.removeEventListener("pointercancel", los, true);
+    setTimeout(() => { zeigerArt.current = ""; }, 0);
+  };
+  document.addEventListener("pointerup", los, true); document.addEventListener("pointercancel", los, true);
 }

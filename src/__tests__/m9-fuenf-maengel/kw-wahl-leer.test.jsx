@@ -65,4 +65,18 @@ describe("M9 ④ · KwWahl", () => {
     rendern("2023-W10", g).nummer.props.onChange({ target: { value: "" } });
     expect(rendern("", g).jahrWert).toBe("2023");
   });
+  it("AN : le PARENT remet value à \"\" (filtre réinitialisé) → l'année gardée s'efface, retour à l'année courante (réserve M3 (4))", () => {   // M9 (01.12) : g-2
+    karte(true); const g = [];
+    rendern("", g).jahr.props.onChange({ target: { value: "2024" } });
+    rendern("", g).nummer.props.onChange({ target: { value: "52" } });
+    expect(g).toEqual(["2024-W52"]);
+    expect(rendern("2024-W52", g).jahrWert).toBe("2024");
+    expect(rendern("", g).jahrWert).toBe("2026");   // hier : 2024 — l'année sans KW survivait à la remise à zéro du parent
+  });
+  it("AN : l'effacement venu d'ici n'est pas pris pour une remise à zéro du parent", () => {   // M9 (01.12) : g-2
+    karte(true); const g = [];
+    rendern("2023-W10", g).nummer.props.onChange({ target: { value: "" } });
+    expect(rendern("", g).jahrWert).toBe("2023");
+    expect(rendern("", g).jahrWert).toBe("2023");
+  });
 });
