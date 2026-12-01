@@ -11,7 +11,8 @@
 //      ersetzen (ersetzteTeile) et Ablehnung du Beleg entier (ablehnungen[*].teile) passent.
 //   ④ le miroir kraftstoff_kv_eintraege porte `teile` tel quel (aller-retour) ; l'Einsatzleitung n'en lit aucun montant.
 //   ⑤ la garde canonique T12 ; les inverses refusent (55000) sous la clé ; 005010 rend le corps de 005000.
-//   ⑥ COÛT (revue M3) : 5000 Belege sans Teile, surcoût du trigger < 5 ms clé AUS (005000 : quadratique, mesuré ici aussi).
+//   ⑥ COÛT (revue M3) : 5000 Belege sans Teile, surcoût du trigger < 50 ms, ≤ l'écriture nue, linéaire 500 → 5000 (rapport < 40) ;
+//     les mêmes critères DOIVENT échouer sur 005000 (quadratique, rejoué ici).
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -305,25 +306,40 @@ describe("⑥ coût du trigger trg_13_fuelreq_beleg_teile", () => {
     const mit = await messen("kmb_bank_mit", S);
     return { ohne: Math.round(ohne * 10) / 10, mit: Math.round(mit * 10) / 10, mehr: Math.round((mit - ohne) * 10) / 10 };
   };
-  it("5000 Belege sans Teile : surcoût < 5 ms clé AUS (< 10 ms clé AN) ; 005000 : au-delà de 50 ms (preuve rouge)", async () => {
-    const S = gross(5000);
-    const an = await vergleich(S);
+  // Les seuils (M3, 01.12, robustes sous charge) : jugés sur un JEU de mesures du même passage, par une seule fonction,
+  // appliquée à 005010 (doit passer) ET à 005000 rejoué (doit échouer) — la preuve rouge reste dans le banc.
+  //  · absolu large : surcoût < 50 ms à 5000 Belege (005000 : bien au-delà) ;
+  //  · relatif : surcoût ≤ le coût de l'écriture nue du même état (même passage, même charge) ;
+  //  · linéaire : surcoût(5000) / max(surcoût(500), 1 ms) < 40 (linéaire ≈ 10, quadratique ≈ 100).
+  const urteil = ({ k5, k05 }) => {
+    const f = [];
+    if (!(k5.mehr < 50)) f.push("absolu : " + k5.mehr + " ms ≥ 50");
+    if (!(k5.mehr <= k5.ohne)) f.push("relatif : " + k5.mehr + " ms > écriture nue " + k5.ohne + " ms");
+    const v = Math.round((k5.mehr / Math.max(k05.mehr, 1)) * 10) / 10;
+    if (!(v < 40)) f.push("linéaire : rapport 5000/500 = " + v + " ≥ 40");
+    return f;
+  };
+  it("5000 Belege sans Teile : surcoût borné, relatif à l'écriture nue, linéaire (clé AN et AUS) ; 005000 : rouge sur les mêmes critères", async () => {
+    const S5 = gross(5000), S05 = gross(500);
+    const an = { k5: await vergleich(S5), k05: await vergleich(S05) };
     await readFrom(SCHALTER, null);
     let aus;
-    try { aus = await vergleich(S); } finally { await readFrom(SCHALTER, "an"); }
+    try { aus = { k5: await vergleich(S5), k05: await vergleich(S05) }; } finally { await readFrom(SCHALTER, "an"); }
     let alt;
     await db.exec("begin");
     try {
       await readFrom(SCHALTER, null);
       await db.exec(fs.readFileSync("supabase/rollback/20261201005010_kraftstoff_mehrere_belege_schnell_inverse.sql", "utf8"));
-      alt = await vergleich(S);
+      alt = { k5: await vergleich(S5), k05: await vergleich(S05) };
     } finally { await db.exec("rollback"); }
-    const zeile1 = ["[perf] 5000 sans Teile (ms, minimum de 25) — AN", JSON.stringify(an), "AUS", JSON.stringify(aus), "005000", JSON.stringify(alt)].join(" ");
+    const zeile1 = ["[perf] sans Teile (ms, minimum de 25 ; k5 = 5000, k05 = 500) — AN", JSON.stringify(an), "AUS", JSON.stringify(aus), "005000", JSON.stringify(alt)].join(" ");
     console.log(zeile1); if (process.env.MEHRERE_BELEGE_MESSUNG) fs.appendFileSync(process.env.MEHRERE_BELEGE_MESSUNG, zeile1 + "\n");
-    expect(aus.mehr, "clé AUS (l'état livré) : OLD jamais lu").toBeLessThan(5);
-    expect(an.mehr, "clé AN sans aucun Teil : deux strpos (NEW, OLD)").toBeLessThan(10);
-    expect(alt.mehr, "005000 : la boucle imbriquée").toBeGreaterThan(50);
-  }, 600_000);
+    expect(urteil(aus), "clé AUS (l'état livré) : OLD jamais lu").toEqual([]);
+    expect(urteil(an), "clé AN sans aucun Teil : deux strpos (NEW, OLD)").toEqual([]);
+    // mesuré au 01.12 : 005010 surcoût 3–5 ms (écriture nue 31–35 ms, rapport ≈ 6) ; 005000 ≈ 7800 ms, rapport ≈ 106
+    expect(urteil(alt), "005000 (la boucle imbriquée) échoue sur CHACUN des trois critères").toHaveLength(3);
+    expect(alt.k5.mehr, "005000 : au-delà de 50 ms").toBeGreaterThan(50);
+  }, 900_000);
   it("5000 Belege dont 500 à 2 Teile : surcoût linéaire, mesuré (005000 en regard)", async () => {
     const S = gross(5000, 500);
     const r = await vergleich(S);

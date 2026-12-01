@@ -1,0 +1,84 @@
+// ============================================================
+//  M9 (01.12) lexoffice-tankbeleg — la pastille « Lexoffice » d'un Tankbeleg geprüft (Leitstand · Belege).
+//  Rendue seulement sous la clé client kraftstoff:lexoffice_status_1201 (le parent ne la monte pas sous AUS).
+//  Lit le cache partagé (lexofficeStatus.js), le rafraîchit au montage ; rien pour un Beleg sans ligne de suivi.
+//  UNE pastille par unité Lexoffice : le Beleg entier, ou chaque Teil geprüft (« Teil 1 », « Teil 2 »… — jamais un id).
+//  « Wartet auf Freigabe » : le bouton « An Lexoffice freigeben » (Kraftstoff-Manager, GF, Admin), puis une confirmation
+//  avec deux champs MODIFIABLES (Bezeichnung = le nom de la Tankanfrage par défaut, Betrag = le montant geprüft) et la
+//  date, le nombre de pièces en lecture — jamais un identifiant. En « fehler » sans voucher : « Angaben korrigieren ».
+//  Ces valeurs ne nourrissent QUE le payload Lexoffice. Le serveur juge droit et valeurs (42501 / 22023 / 55000).
+// ============================================================
+import { Fragment, useEffect, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, freigabeText, lexofficeFreigeben,
+  lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
+  betragLesen } from "../lexofficeStatus.js";
+
+//  huelle (revue M3, D2) : monté HORS de la phase « abgeschlossen » (Prüfung en cours, rouverte, refusée) — une ligne
+//  « Lexoffice: … » à part, rendue SEULEMENT s'il existe une ligne de suivi (sinon rien du tout).
+export default function LexofficeStatus({ belegId, name = "", drole = null, schreibRechte = null, toast = null, startFrage = false, huelle = false }) {   // startFrage : la confirmation de la 1re unité déjà ouverte (banc, rendu serveur)
+  const [karte, setKarte] = useState(() => lexofficeKarte());
+  const [frage, setFrage] = useState(startFrage ? 0 : -1);
+  const [felder, setFelder] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let lebt = true;
+    lexofficeZeilenLaden().then((k) => { if (lebt) setKarte(k); }).catch(() => {});
+    return () => { lebt = false; };
+  }, []);
+  const zeilen = (karte && karte.get(belegId)) || [];
+  const mehrere = zeilen.length > 1 || zeilen.some((z) => z.teil_id);
+  const darfRolle = darfFreigeben(drole, schreibRechte);
+  const oeffnen = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
+  const tun = async (z) => {
+    const w = felder || vorgaben(z, name);
+    const fehler = bezeichnungFehler(w.bezeichnung) || betragFehler(w.betrag);
+    if (fehler) { if (toast) toast(tt(fehler)); return; }
+    setBusy(true);
+    try {
+      const aend = aenderungFuer(z, name, w);
+      if (z.status === "wartet_freigabe") await lexofficeFreigeben(belegId, z.teil_id || null, aend);
+      else if (erneutFreigebbar(z)) await lexofficeErneutFreigeben(belegId, z.teil_id || null, aend);
+      else await lexofficeBearbeiten(belegId, z.teil_id || null, aend);
+      setKarte(lexofficeKarte());
+      setFrage(-1); setFelder(null);
+      if (toast) toast("✓ " + tt(z.status === "wartet_freigabe" || erneutFreigebbar(z) ? "An Lexoffice freigegeben" : "Angaben für Lexoffice korrigiert"));
+    } catch (e) {
+      if (toast) toast(tt("Nicht möglich") + " — " + String((e && e.message) || ""));
+    } finally { setBusy(false); }
+  };
+  const teile = zeilen.map((z, i) => {
+    const a = lexofficeAnzeige(z);
+    if (!a) return null;
+    const erneut = erneutFreigebbar(z);
+    const darf = darfRolle && (bearbeitbar(z) || erneut);
+    const freigabe = z.status === "wartet_freigabe" || erneut;
+    const vor = mehrere ? tt("Teil") + " " + (i + 1) + ": " : "";
+    const w = frage === i ? (felder || vorgaben(z, name)) : null;
+    const weicht = w && betragLesen(w.betrag) != null && Number(z.betrag_aktuell) !== betragLesen(w.betrag);
+    return (<Fragment key={i}>
+      {" "}<span className={"kf-chip " + a.farbe} data-anker="kraftstoff.lexoffice-status" data-wert={a.farbe}>{vor}{tt(a.text)}</span>
+      {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{tt(a.geaendert)}</span></>}
+      {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt(a.abweichung)}</span></>}
+      {a.zurueckgezogen && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">{tt(a.zurueckgezogen)}</span></>}
+      {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-freigeben" disabled={busy}
+        onClick={() => oeffnen(i)}>{tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren")}</button></>}
+      {darf && frage === i && <span className="kf-lt-akt no-print" data-anker="kraftstoff.lexoffice-freigabe-frage">
+        <span className="hint" style={{ margin: 0 }}>{tt(erneut ? "Erneut an Lexoffice senden:" : freigabe ? "An Lexoffice senden:" : "Für Lexoffice korrigieren:")} {vor}{freigabeText(z)}</span>
+        <label className="lbl">{tt("Bezeichnung")}
+          <input className="inp" maxLength={80} value={w.bezeichnung} disabled={busy}
+            onChange={(e) => setFelder({ ...w, bezeichnung: e.target.value.replace(/[\r\n]/g, " ") })} /></label>
+        <label className="lbl">{tt("Betrag (€)")}
+          <input className="inp" inputMode="decimal" value={w.betrag} disabled={busy}
+            onChange={(e) => setFelder({ ...w, betrag: e.target.value })} /></label>
+        {weicht && <span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt("weicht vom geprüften Betrag ab")}</span>}
+        <button className="bst-ok" data-anker="kraftstoff.lexoffice-freigeben" data-wert="bestaetigen" disabled={busy} onClick={() => tun(z)}>
+          ✓ {tt(erneut ? "Erneute Freigabe bestätigen" : freigabe ? "Freigabe bestätigen" : "Korrektur speichern")}</button>
+        <button className="btn-ghost sm" disabled={busy} onClick={() => { setFrage(-1); setFelder(null); }}>✕ {tt("Abbrechen")}</button>
+      </span>}
+    </Fragment>);
+  });
+  if (!huelle) return teile;
+  if (!teile.some(Boolean)) return null;
+  return <div className="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:{teile}</div>;
+}

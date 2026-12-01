@@ -1,0 +1,83 @@
+// Edge Function "lexoffice-tankbeleg" — M9 (01.12) : un Tankbeleg geprüft → un voucher Lexware Office (+ ses pièces).
+// La logique entière vit dans kern.js (JS pur, banc src/__tests__/lexoffice-tankbeleg-1201/) ; ici : la colle SQL et la porte.
+// File : public.kraftstoff_lexoffice_belege (20261201005100), réclamée par kraftstoff_lexoffice_holen, comptée par
+// kraftstoff_lexoffice_ergebnis (service_role seul). Clé kraftstoff:lexoffice_1201 AUS → holen ne rend rien.
+//
+// LIVRÉE PRÊTE, NI DÉPLOYÉE NI PLANIFIÉE. Gestes de la coordination, staging d'abord :
+//
+//   npx supabase functions deploy lexoffice-tankbeleg --project-ref <ref du monde> --use-api
+//   update public.kraftstoff_lexoffice_uhr set edge_url = 'https://<ref du monde>.supabase.co/functions/v1/lexoffice-tankbeleg' where id = 1;
+//   -- secret au Vault (nom lexoffice_tankbeleg_schluessel) = la valeur de SUPABASE_SERVICE_ROLE_KEY de la plateforme
+//   -- le job pg_cron « kraftstoff-lexoffice » (*/5) est posé par 20261201005110
+//   -- allumer (absente = AUS) : read_from["kraftstoff:lexoffice_1201"] = "an"
+//
+// SECRETS DE LA FONCTION (Dashboard → Edge Functions → Secrets ; la PROPRIÉTAIRE seule) :
+//   LEXOFFICE_API_KEY     — absente ou vide = mode TROCKEN : aucun appel réseau, la ligne devient « trocken » ;
+//   LEXOFFICE_MODUS       — "trocken" force le mode TROCKEN même avec la clé ;
+//   LEXOFFICE_CATEGORY_ID — non secrète, défaut « Fahrtkosten MA » 3620798f-ae06-4492-b775-1c87eb99247c.
+// PORTE : seul un appel portant la clé de la plateforme (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>) est servi ;
+// sinon 401. Aucun appel du navigateur (pas de CORS). Journal : numéros TB-…, statuts, nombres — jamais un nom, jamais
+// la clé, jamais le payload en clair (en trocken, contactName est remplacé par « <name> »).
+// PAIE : aucun lien.
+
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { lauf, modus } from "./kern.js";
+
+/** Comparaison en temps constant (comme netz-vorschlaege). */
+function gleich(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a); const y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return d === 0;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  if (!key || !gleich(req.headers.get("authorization") || "", `Bearer ${key}`)) return new Response("Unauthorized", { status: 401 });
+  const url = Deno.env.get("SUPABASE_URL") || "";
+  if (!url) return Response.json({ fehler: "env fehlt" }, { status: 500 });
+  let menge: unknown = 10;
+  try { const b = await req.json(); if (b && typeof b === "object") menge = (b as { menge?: unknown }).menge ?? 10; } catch { /* corps vide */ }
+  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const env = {
+    LEXOFFICE_API_KEY: Deno.env.get("LEXOFFICE_API_KEY") || "",
+    LEXOFFICE_MODUS: Deno.env.get("LEXOFFICE_MODUS") || "",
+    LEXOFFICE_CATEGORY_ID: Deno.env.get("LEXOFFICE_CATEGORY_ID") || "",
+  };
+  try {
+    const r = await lauf({
+      menge, env, fetch,
+      holen: async (n: number) => {
+        // p_modus (20261201005140) : en mode TROCKEN, holen ne prend jamais une ligne déjà passée en trocken puis
+        // re-freigegeben (elle attend la clé) et ne pose pas le drapeau « POST tenté ».
+        const { data, error } = await sb.rpc("kraftstoff_lexoffice_holen", { p_menge: n, p_modus: modus(env) });
+        if (error) throw error;
+        return Array.isArray(data) ? data : [];
+      },
+      ergebnis: async (id: number, e: Record<string, unknown>) => {
+        const { error } = await sb.rpc("kraftstoff_lexoffice_ergebnis", {
+          p_id: id, p_ergebnis: e.ergebnis, p_klasse: e.klasse ?? null, p_fehler: e.fehler ?? null,
+          p_voucher_id: e.voucher_id ?? null, p_hochgeladen: e.hochgeladen ?? {},
+        });
+        if (error) throw error;
+      },
+      // la pièce : app_state 'file:<id>' ({ name, type, data }) ; sinon le bucket privé kv-dateien (même nom d'objet)
+      laden: async (id: string) => {
+        const { data } = await sb.from("app_state").select("value").eq("key", "file:" + id).maybeSingle();
+        let o: { data?: string } | null = null;
+        try { o = data && data.value ? JSON.parse(data.value) : null; } catch { o = null; }
+        if (o && typeof o.data === "string") return o;
+        const { data: blob } = await sb.storage.from("kv-dateien").download("file:" + id);
+        if (!blob) return null;
+        try { const s = JSON.parse(await blob.text()); return s && typeof s.data === "string" ? s : null; } catch { return null; }
+      },
+      protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
+    });
+    return Response.json(r);
+  } catch (e) {
+    const status = e && typeof e === "object" && "code" in e ? String((e as { code?: unknown }).code).replace(/[^A-Za-z0-9]/g, "").slice(0, 10) : "";
+    console.log(JSON.stringify({ fn: "lexoffice-tankbeleg", fehler: "lauf", code: status }));
+    return Response.json({ fehler: "lauf", code: status }, { status: 500 });
+  }
+});
