@@ -146,9 +146,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2167)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2170)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2167",
+   "torOrt": "src/modules/unterkunft/repository.js:2170",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": false,
@@ -216,9 +216,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2167)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2170)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2167",
+   "torOrt": "src/modules/unterkunft/repository.js:2170",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": true,
@@ -279,7 +279,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -287,7 +287,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2171",
+     "zeile": "src/modules/unterkunft/repository.js:2174",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -297,7 +297,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2169",
+     "zeile": "src/modules/unterkunft/repository.js:2172",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même retour, le rueckblick garde les mêmes valeurs (le nouveau remplace le précédent) ; une ligne unterkunft_rueckblick_gesetzt de plus",
@@ -307,7 +307,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2182",
+     "zeile": "src/modules/unterkunft/repository.js:2185",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_rueckblick_gesetzt",
@@ -359,9 +359,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2167)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2170)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2167",
+   "torOrt": "src/modules/unterkunft/repository.js:2170",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": true,
@@ -398,7 +398,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -446,9 +446,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2167)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2170)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2167",
+   "torOrt": "src/modules/unterkunft/repository.js:2170",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": false,
@@ -496,7 +496,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2059",
+     "zeile": "src/modules/unterkunft/repository.js:2062",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1434,9 +1434,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2401)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2404)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2401",
+   "torOrt": "src/modules/unterkunft/repository.js:2404",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -1474,7 +1474,7 @@
      "porte": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2482",
+     "zeile": "src/modules/unterkunft/repository.js:2485",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -1519,9 +1519,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2218)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:2221)",
    "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
-   "torOrt": "src/modules/unterkunft/repository.js:2218",
+   "torOrt": "src/modules/unterkunft/repository.js:2221",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -1570,7 +1570,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -1619,9 +1619,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2333)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:2336)",
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/unterkunft/repository.js:2333",
+   "torOrt": "src/modules/unterkunft/repository.js:2336",
    "eingabe": {
     "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
@@ -1656,7 +1656,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -1705,9 +1705,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:2143)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:2146)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-   "torOrt": "src/modules/unterkunft/repository.js:2143",
+   "torOrt": "src/modules/unterkunft/repository.js:2146",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
@@ -1742,7 +1742,7 @@
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -1785,9 +1785,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:2096)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:2099)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-   "torOrt": "src/modules/unterkunft/repository.js:2096",
+   "torOrt": "src/modules/unterkunft/repository.js:2099",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -1829,7 +1829,7 @@
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -1874,9 +1874,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2167)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2170)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2167",
+   "torOrt": "src/modules/unterkunft/repository.js:2170",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": true,
@@ -1913,7 +1913,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -1959,9 +1959,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2194)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2197)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2194",
+   "torOrt": "src/modules/unterkunft/repository.js:2197",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
@@ -1997,7 +1997,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2367",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2043,9 +2043,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1990)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1993)",
    "tor": "unterkunftRegelnRepository.setzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1990",
+   "torOrt": "src/modules/unterkunft/repository.js:1993",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
@@ -2081,7 +2081,7 @@
      "porte": "unterkunftRegelnRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2015",
+     "zeile": "src/modules/unterkunft/repository.js:2018",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2129,9 +2129,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.aendern (src/modules/unterkunft/repository.js:182)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.aendern (src/modules/unterkunft/repository.js:183)",
    "tor": "unterkunftRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:182",
+   "torOrt": "src/modules/unterkunft/repository.js:183",
    "eingabe": {
     "id": "vt2609-uk-03",
     "patch": {
@@ -2168,7 +2168,7 @@
      "porte": "unterkunftRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2219,9 +2219,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:146)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:147)",
    "tor": "unterkunftRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:146",
+   "torOrt": "src/modules/unterkunft/repository.js:147",
    "eingabe": {
     "daten": {
      "name": "VT2609-U05 Kaiserslautern",
@@ -2266,7 +2266,7 @@
      "porte": "unterkunftRepository.anlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2316,9 +2316,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegen (src/modules/unterkunft/repository.js:342)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegen (src/modules/unterkunft/repository.js:343)",
    "tor": "unterkunftRepository.belegen",
-   "torOrt": "src/modules/unterkunft/repository.js:342",
+   "torOrt": "src/modules/unterkunft/repository.js:343",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegung": {
@@ -2359,7 +2359,7 @@
      "porte": "unterkunftRepository.belegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2410,9 +2410,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungAendern (src/modules/unterkunft/repository.js:509)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungAendern (src/modules/unterkunft/repository.js:510)",
    "tor": "unterkunftRepository.belegungAendern",
-   "torOrt": "src/modules/unterkunft/repository.js:509",
+   "torOrt": "src/modules/unterkunft/repository.js:510",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id de la Belegung de m09 dans vt2609-uk-01>",
@@ -2450,7 +2450,7 @@
      "porte": "unterkunftRepository.belegungAendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2499,9 +2499,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungWiederOeffnen (src/modules/unterkunft/repository.js:805)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungWiederOeffnen (src/modules/unterkunft/repository.js:806)",
    "tor": "unterkunftRepository.belegungWiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:805",
+   "torOrt": "src/modules/unterkunft/repository.js:806",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 close par freigeben>",
@@ -2537,7 +2537,7 @@
      "porte": "unterkunftRepository.belegungWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2586,9 +2586,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.freigeben (src/modules/unterkunft/repository.js:739)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.freigeben (src/modules/unterkunft/repository.js:740)",
    "tor": "unterkunftRepository.freigeben",
-   "torOrt": "src/modules/unterkunft/repository.js:739",
+   "torOrt": "src/modules/unterkunft/repository.js:740",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 dans vt2609-uk-02>",
@@ -2624,7 +2624,7 @@
      "porte": "unterkunftRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2672,9 +2672,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.loeschen (src/modules/unterkunft/repository.js:227)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.loeschen (src/modules/unterkunft/repository.js:228)",
    "tor": "unterkunftRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:227",
+   "torOrt": "src/modules/unterkunft/repository.js:228",
    "eingabe": {
     "id": "<id de la fiche VT2609-U05 créée par anlegen>",
     "akteur": "Unterkunft",
@@ -2701,7 +2701,7 @@
      "porte": "unterkunftRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2751,9 +2751,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:862)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:863)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:862",
+   "torOrt": "src/modules/unterkunft/repository.js:863",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -2789,7 +2789,7 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2837,9 +2837,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:596)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:597)",
    "tor": "unterkunftRepository.tagSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:596",
+   "torOrt": "src/modules/unterkunft/repository.js:597",
    "eingabe": {
     "maId": null,
     "name": "Mitarbeiter 10",
@@ -2876,7 +2876,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2918,9 +2918,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:665)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:666)",
    "tor": "unterkunftRepository.zahlungErfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:665",
+   "torOrt": "src/modules/unterkunft/repository.js:666",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlung": {
@@ -2960,7 +2960,7 @@
      "porte": "unterkunftRepository.zahlungErfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3010,9 +3010,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:717)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:718)",
    "tor": "unterkunftRepository.zahlungLoeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:717",
+   "torOrt": "src/modules/unterkunft/repository.js:718",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlungId": "<id de la Zahlung de 350 € posée par zahlungErfassen>",
@@ -3048,7 +3048,7 @@
      "porte": "unterkunftRepository.zahlungLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:961",
+     "zeile": "src/modules/unterkunft/repository.js:962",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3097,9 +3097,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1552)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1553)",
    "tor": "unterkunftVertragRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1552",
+   "torOrt": "src/modules/unterkunft/repository.js:1553",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
@@ -3129,7 +3129,7 @@
      "porte": "unterkunftVertragRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1709",
+     "zeile": "src/modules/unterkunft/repository.js:1710",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3172,9 +3172,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1511)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1512)",
    "tor": "unterkunftVertragRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1511",
+   "torOrt": "src/modules/unterkunft/repository.js:1512",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -3218,7 +3218,7 @@
      "porte": "unterkunftVertragRepository.anlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1709",
+     "zeile": "src/modules/unterkunft/repository.js:1710",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3266,9 +3266,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1620)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1621)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1620",
+   "torOrt": "src/modules/unterkunft/repository.js:1621",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
@@ -3304,7 +3304,7 @@
      "porte": "unterkunftVertragRepository.beenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1709",
+     "zeile": "src/modules/unterkunft/repository.js:1710",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3353,9 +3353,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1683)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.stornieren (src/modules/unterkunft/repository.js:1684)",
    "tor": "unterkunftVertragRepository.stornieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1683",
+   "torOrt": "src/modules/unterkunft/repository.js:1684",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
     "grund": "LAUF 4, essai : Baustelle verschoben, Wohnung nicht bezogen",
@@ -3390,7 +3390,7 @@
      "porte": "unterkunftVertragRepository.stornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1709",
+     "zeile": "src/modules/unterkunft/repository.js:1710",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3435,9 +3435,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1588)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1589)",
    "tor": "unterkunftVertragRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1588",
+   "torOrt": "src/modules/unterkunft/repository.js:1589",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
@@ -3472,7 +3472,7 @@
      "porte": "unterkunftVertragRepository.wiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1709",
+     "zeile": "src/modules/unterkunft/repository.js:1710",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3521,9 +3521,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1808)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1809)",
    "tor": "unterkunftZahlungRepository.erfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:1808",
+   "torOrt": "src/modules/unterkunft/repository.js:1809",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
@@ -3562,7 +3562,7 @@
      "porte": "unterkunftZahlungRepository.erfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1981",
+     "zeile": "src/modules/unterkunft/repository.js:1984",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3612,9 +3612,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1875)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1876)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1875",
+   "torOrt": "src/modules/unterkunft/repository.js:1876",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
@@ -3650,7 +3650,7 @@
      "porte": "unterkunftZahlungRepository.klaerung",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1981",
+     "zeile": "src/modules/unterkunft/repository.js:1984",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3695,9 +3695,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1903)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1906)",
    "tor": "unterkunftZahlungRepository.korrigieren",
-   "torOrt": "src/modules/unterkunft/repository.js:1903",
+   "torOrt": "src/modules/unterkunft/repository.js:1906",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
@@ -3735,7 +3735,7 @@
      "porte": "unterkunftZahlungRepository.korrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1981",
+     "zeile": "src/modules/unterkunft/repository.js:1984",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3783,9 +3783,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1956)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1959)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1956",
+   "torOrt": "src/modules/unterkunft/repository.js:1959",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Unterkunft",
@@ -3820,7 +3820,7 @@
      "porte": "unterkunftZahlungRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1981",
+     "zeile": "src/modules/unterkunft/repository.js:1984",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3868,9 +3868,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planAbgleichen (src/modules/unterkunft/repository.js:1752)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planAbgleichen (src/modules/unterkunft/repository.js:1753)",
    "tor": "unterkunftZahlungRepository.planAbgleichen",
-   "torOrt": "src/modules/unterkunft/repository.js:1752",
+   "torOrt": "src/modules/unterkunft/repository.js:1753",
    "eingabe": {
     "v": {
      "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
@@ -3910,7 +3910,7 @@
      "porte": "unterkunftZahlungRepository.planAbgleichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1981",
+     "zeile": "src/modules/unterkunft/repository.js:1984",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -3956,9 +3956,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1725)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1726)",
    "tor": "unterkunftZahlungRepository.planen",
-   "torOrt": "src/modules/unterkunft/repository.js:1725",
+   "torOrt": "src/modules/unterkunft/repository.js:1726",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -3998,7 +3998,7 @@
      "porte": "unterkunftZahlungRepository.planen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1981",
+     "zeile": "src/modules/unterkunft/repository.js:1984",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -4044,9 +4044,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1777)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1778)",
    "tor": "unterkunftZahlungRepository.planErzeugen",
-   "torOrt": "src/modules/unterkunft/repository.js:1777",
+   "torOrt": "src/modules/unterkunft/repository.js:1778",
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
@@ -4081,7 +4081,7 @@
      "porte": "unterkunftZahlungRepository.planErzeugen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1981",
+     "zeile": "src/modules/unterkunft/repository.js:1984",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -4127,9 +4127,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1342)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1343)",
    "tor": "unterkunftZuordnungRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1342",
+   "torOrt": "src/modules/unterkunft/repository.js:1343",
    "eingabe": {
     "id": "<id de la Zuordnung B02 de vt2609-uk-01>",
     "patch": {
@@ -4166,7 +4166,7 @@
      "porte": "unterkunftZuordnungRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1498",
+     "zeile": "src/modules/unterkunft/repository.js:1499",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -4208,9 +4208,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1288)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1289)",
    "tor": "unterkunftZuordnungRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1288",
+   "torOrt": "src/modules/unterkunft/repository.js:1289",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-02",
@@ -4251,7 +4251,7 @@
      "porte": "unterkunftZuordnungRepository.anlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1498",
+     "zeile": "src/modules/unterkunft/repository.js:1499",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -4299,9 +4299,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1371)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1372)",
    "tor": "unterkunftZuordnungRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1371",
+   "torOrt": "src/modules/unterkunft/repository.js:1372",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
     "bis": "2026-11-28",
@@ -4337,7 +4337,7 @@
      "porte": "unterkunftZuordnungRepository.beenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1498",
+     "zeile": "src/modules/unterkunft/repository.js:1499",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -4385,9 +4385,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1459)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1460)",
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-   "torOrt": "src/modules/unterkunft/repository.js:1459",
+   "torOrt": "src/modules/unterkunft/repository.js:1460",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
@@ -4422,7 +4422,7 @@
      "porte": "unterkunftZuordnungRepository.wiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1498",
+     "zeile": "src/modules/unterkunft/repository.js:1499",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -6367,9 +6367,93 @@
    }
   },
   {
-   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelLoeschen#kontrolle",
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelAusgabeBuchen#kontrolle",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T19:13",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelAusgabeBuchen (src/modules/verwaltung/repository.js:3586)",
+   "tor": "verwaltungRepository.psaArtikelAusgabeBuchen",
+   "torOrt": "src/modules/verwaltung/repository.js:3586",
+   "eingabe": {
+    "ausgabeId": "vt2609-psa-ausg-01",
+    "artikelId": "vt2609-psa-art-weste",
+    "menge": 2,
+    "richtung": "ab",
+    "schalter": true,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-ausgabe-speichern",
+     "ort": "PSA & Kleidung › PSA-Ausgabe › ＋ Ausgabe erfassen › Speichern (la remise, puis sa sortie de stock)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.psaArtikelAusgabeBuchen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "verwaltung",
+     "bereich": "verwaltung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.psaArtikelAusgabeBuchen|LIVE RIGHT REMOVED",
+    "tor:verwaltungRepository.psaArtikelAusgabeBuchen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaArtikelAusgabeBuchen : refus",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-ausgabe-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:118 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelAusgabeBuchen : ansicht « psakleidung », chemin « PSA & Kleidung › PSA-Ausgabe › ＋ Ausgabe erfassen › Speichern (la remise, puis sa sortie de stock) »"
+   },
+   "nach": [
+    "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelLoeschen#kontrolle",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:14",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6454,7 +6538,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:14",
+   "uhr": "2026-12-07T19:15",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6542,7 +6626,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:15",
+   "uhr": "2026-12-07T19:16",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6628,7 +6712,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLiefern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:16",
+   "uhr": "2026-12-07T19:17",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6711,7 +6795,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:17",
+   "uhr": "2026-12-07T19:18",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6796,7 +6880,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:18",
+   "uhr": "2026-12-07T19:19",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6885,7 +6969,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:19",
+   "uhr": "2026-12-07T19:20",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6971,7 +7055,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:20",
+   "uhr": "2026-12-07T19:21",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7057,7 +7141,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:21",
+   "uhr": "2026-12-07T19:22",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7142,7 +7226,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:22",
+   "uhr": "2026-12-07T19:23",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7231,7 +7315,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:23",
+   "uhr": "2026-12-07T19:24",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7317,7 +7401,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:24",
+   "uhr": "2026-12-07T19:25",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7403,7 +7487,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:25",
+   "uhr": "2026-12-07T19:26",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7498,7 +7582,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:26",
+   "uhr": "2026-12-07T19:27",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7584,7 +7668,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVerbuchen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:27",
+   "uhr": "2026-12-07T19:28",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7671,7 +7755,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:28",
+   "uhr": "2026-12-07T19:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7757,7 +7841,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:29",
+   "uhr": "2026-12-07T19:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7842,7 +7926,7 @@
   {
    "id": "2026-12-07|master|rechte-rueckgabe|verwaltung|verwaltung#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:30",
+   "uhr": "2026-12-07T19:31",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -7910,6 +7994,7 @@
     "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenWiederherstellen#kontrolle",
     "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.medizinischOeffnen#kontrolle",
     "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+    "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelAusgabeBuchen#kontrolle",
     "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelLoeschen#kontrolle",
     "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelSpeichern#kontrolle",
     "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
@@ -7932,7 +8017,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|sonstigeAntraegeRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:31",
+   "uhr": "2026-12-07T19:32",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7991,7 +8076,7 @@
   {
    "id": "2026-12-07|fuhrpark|ohne-v1|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:32",
+   "uhr": "2026-12-07T19:33",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -8068,7 +8153,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:33",
+   "uhr": "2026-12-07T19:34",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8145,15 +8230,15 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:34",
+   "uhr": "2026-12-07T19:35",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:909)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:910)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/unterkunft/repository.js:909",
+   "torOrt": "src/modules/unterkunft/repository.js:910",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Verwaltung",
@@ -8230,15 +8315,15 @@
   {
    "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:35",
+   "uhr": "2026-12-07T19:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2167)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2170)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2167",
+   "torOrt": "src/modules/unterkunft/repository.js:2170",
    "eingabe": {
     "id": "<id d'une Entscheidung au schritt beendet dont le von tombe en novembre, posée par entscheidungFesthalten>",
     "wieder": true,
@@ -8267,7 +8352,7 @@
      "porte": "unterkunftEntscheidungRepository.rueckblickSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2178",
+     "zeile": "src/modules/unterkunft/repository.js:2181",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -8300,7 +8385,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:36",
+   "uhr": "2026-12-07T19:37",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8368,7 +8453,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|sonstigeAntraegeRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:37",
+   "uhr": "2026-12-07T19:38",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8423,7 +8508,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:38",
+   "uhr": "2026-12-07T19:39",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8489,7 +8574,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:39",
+   "uhr": "2026-12-07T19:40",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -8561,7 +8646,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:40",
+   "uhr": "2026-12-07T19:41",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8620,7 +8705,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m2|notificationsRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:41",
+   "uhr": "2026-12-07T19:42",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8675,15 +8760,15 @@
   {
    "id": "2026-12-07|verwaltung|monat-zu|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:42",
+   "uhr": "2026-12-07T19:43",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:909)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:910)",
    "tor": "unterkunftRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/unterkunft/repository.js:909",
+   "torOrt": "src/modules/unterkunft/repository.js:910",
    "eingabe": {
     "maId": "m15",
     "akteur": "Verwaltung",
@@ -8710,7 +8795,7 @@
      "porte": "unterkunftRepository.mitarbeiterEntfernt",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:923",
+     "zeile": "src/modules/unterkunft/repository.js:924",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -8743,7 +8828,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|sonstigeAntraegeRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:43",
+   "uhr": "2026-12-07T19:44",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -8800,7 +8885,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-g3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:44",
+   "uhr": "2026-12-07T19:45",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8866,7 +8951,7 @@
   {
    "id": "2026-12-07|gf|veraltet|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:45",
+   "uhr": "2026-12-07T19:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8959,7 +9044,7 @@
   {
    "id": "2026-12-07|fuhrpark|ohne-w0|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:46",
+   "uhr": "2026-12-07T19:47",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -9041,7 +9126,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-grund|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:47",
+   "uhr": "2026-12-07T19:48",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -9116,7 +9201,7 @@
   {
    "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:48",
+   "uhr": "2026-12-07T19:49",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -9203,7 +9288,7 @@
   {
    "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:49",
+   "uhr": "2026-12-07T19:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9300,7 +9385,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-g3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:50",
+   "uhr": "2026-12-07T19:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -9359,7 +9444,7 @@
   {
    "id": "2026-12-07|gf|veraltet|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:51",
+   "uhr": "2026-12-07T19:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9440,7 +9525,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:52",
+   "uhr": "2026-12-07T19:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -9515,7 +9600,7 @@
   {
    "id": "2026-12-07|mitarbeiter|falscher-akteur|notificationsRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:53",
+   "uhr": "2026-12-07T19:54",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -9587,15 +9672,15 @@
   {
    "id": "2026-12-07|gf|veraltet|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:54",
+   "uhr": "2026-12-07T19:55",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:909)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:910)",
    "tor": "unterkunftRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/unterkunft/repository.js:909",
+   "torOrt": "src/modules/unterkunft/repository.js:910",
    "eingabe": {
     "maId": "m15",
     "akteur": "Geschäftsführung",
@@ -9641,7 +9726,7 @@
      "porte": "unterkunftRepository.mitarbeiterEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:932",
+     "zeile": "src/modules/unterkunft/repository.js:939",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -9682,15 +9767,15 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:55",
+   "uhr": "2026-12-07T19:56",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:909)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:910)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/unterkunft/repository.js:909",
+   "torOrt": "src/modules/unterkunft/repository.js:910",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Einsatzleitung",
@@ -9765,15 +9850,15 @@
   {
    "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:56",
+   "uhr": "2026-12-07T19:57",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2167)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:2170)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2167",
+   "torOrt": "src/modules/unterkunft/repository.js:2170",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": true,
