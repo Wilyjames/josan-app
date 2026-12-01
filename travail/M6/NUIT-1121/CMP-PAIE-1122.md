@@ -1059,3 +1059,6 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 
 ## M3 · contrôle B6bis 01.12 08:08Z (lecture seule, prod)
 - wa_hash 0, ksf_wa 0, ksf_all 0, glocken 0, parité kv/tabelle 287/287 (fehlt 0, abweichend 0, unlesbar 0), alarme 07:17Z succeeded. Conforme, rien réécrit.
+
+## M3 · DÉCISION DE LA PROPRIÉTAIRE, 2026-12-01T08:10:19Z, écrite dans la session M3
+« oui, mais après l'écran Leitung et la simulation » : passage réel du moteur Netz AUTORISÉ, mais seulement une fois que l'écran Leitung (netz-leitung-entscheid) est posé ET que la simulation de 4 semaines réelles est faite (verlauf allumé). D'ici là : netz:echtbetrieb_freigabe AUS, testmodus forcé, netz:stufen_1201 AUS.
