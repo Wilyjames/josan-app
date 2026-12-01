@@ -29,7 +29,7 @@ export const MWST_SATZ = 19;
 /** Doc « files » : 5 MB pour les fichiers de vouchers. */
 export const DATEI_MAX_BYTES = 5 * 1024 * 1024;
 export const DATEI_TYPEN = Object.freeze(["application/pdf", "image/jpeg", "image/png"]);
-export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-01.1";
+export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-01.2";
 /** Doc #api-rate-limits : « up to 2 requests per second » → au moins 500 ms entre deux appels. */
 export const PAUSE_MS = 600;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -178,7 +178,9 @@ export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promis
 /**
  * Traite UN auftrag. `auftrag` = une entrée rendue par public.kraftstoff_lexoffice_holen :
  *   { id (la ligne de suivi), beleg_id, teil_id, voucher_nummer, betrag, beleg_datum ('yyyy-MM-dd'), kontakt_name, lexoffice_voucher_id,
- *     datei_ids: [id…], hochgeladen: { <id>: <file id Lexware | true> }, versuche }
+ *     datei_ids: [id…], hochgeladen: { <id>: <file id Lexware | true> }, versuche, suchen }
+ * `suchen` (holen, 20261201005140) : un POST a PU partir avant (drapeau persistant post_versucht) — la recherche par
+ * numéro est alors OBLIGATOIRE avant tout POST, et un voucher trouvé est adopté (jamais un second).
  * `laden(id)` rend la pièce { name, type, data: dataURL } (ou null) ; `env` = { LEXOFFICE_API_KEY, LEXOFFICE_MODUS,
  * LEXOFFICE_CATEGORY_ID } ; `fetch` injecté ; `protokoll(objet)` ne reçoit ni nom ni clé ; `takt` = neuerTakt() du
  * passage (2 req/s).
@@ -216,8 +218,25 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
     return r;
   };
 
-  // ③ réponse perdue au tour précédent ? On cherche par numéro avant tout nouveau POST.
-  if (!voucherId && Number(auftrag.versuche || 0) > 1) {
+  // ② TOUTES les pièces à monter sont lues et jugées AVANT le POST du voucher (revue M3, D3) : une pièce manquante,
+  //    d'un type refusé ou de plus de 5 Mo → aucun POST, aucun voucher sans pièce.
+  if (!ids.length) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:fehlt" });
+  const bereit = [];
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    if (schon[id]) continue;
+    let d = null;
+    try { d = await laden(id); } catch { d = null; }
+    if (!d) return aus({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "datei:nicht_lesbar" });
+    const roh = dataUrlBytes(d.data);
+    const typ = roh && dateiTyp(d, roh.mime);
+    if (!roh || !typ) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:typ" });
+    if (roh.bytes.length > DATEI_MAX_BYTES) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross" });
+    bereit.push({ id, i, roh, typ });
+  }
+
+  // ③ un POST a pu partir (drapeau serveur `suchen`, ou un essai d'avant) : on cherche par numéro avant tout POST.
+  if (!voucherId && (auftrag.suchen === true || Number(auftrag.versuche || 0) > 1)) {
     const q = new URLSearchParams({ voucherType: "purchaseinvoice", voucherStatus: "any", voucherNumber: daten.voucherNumber });
     const res = await rufe(`${LEXWARE_BASIS}/v1/voucherlist?${q.toString()}`, { method: "GET", headers: koepfe(key, false) });
     const k = res ? await koerperLesen(res) : null;
@@ -237,18 +256,8 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
     protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt: "voucher", status: res.status });
   }
 
-  // ⑤ TOUTES les pièces sur le MÊME voucher ; une pièce déjà montée ne repart pas ; chacune a sa garde de 5 Mo.
-  if (!ids.length) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:fehlt" });
-  for (let i = 0; i < ids.length; i++) {
-    const id = ids[i];
-    if (schon[id]) continue;
-    let d = null;
-    try { d = await laden(id); } catch { d = null; }
-    if (!d) return aus({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "datei:nicht_lesbar" });
-    const roh = dataUrlBytes(d.data);
-    const typ = roh && dateiTyp(d, roh.mime);
-    if (!roh || !typ) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:typ" });
-    if (roh.bytes.length > DATEI_MAX_BYTES) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross" });
+  // ⑤ TOUTES les pièces (déjà lues et jugées en ②) sur le MÊME voucher ; une pièce déjà montée ne repart pas.
+  for (const { id, i, roh, typ } of bereit) {
     const fd = new FormData();
     fd.append("file", new Blob([roh.bytes], { type: typ }), `${auftrag.voucher_nummer}-${i + 1}.${ENDUNG[typ]}`);
     // Content-Type multipart posé par fetch lui-même (avec la frontière) : ne pas l'écrire à la main.

@@ -24,7 +24,7 @@ import TransaktionsChat from "./TransaktionsChat.jsx";
 import { StellvertretendZeile, StellvertretendKontrolle } from "./BelegStellvertretend.jsx"; import { belegStellvertretendAn } from "../belegStellvertretend.js"; import { istAdmin } from "../../../lib/roles.js";   // M3 27.11 : kraftstoff:beleg_stellvertretend (AUS)
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
 import { BelegAblehnenKnopf, AblehnungHinweis, AblehnungVerlauf } from "./BelegAblehnen.jsx"; import { BelegTeilannahmeKnopf } from "./BelegTeilannahme.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen (AUS : aucun bouton ; la trace n'existe qu'après un refus)
-import LexofficeStatus from "./LexofficeStatus.jsx"; import { lexofficeStatusAn } from "../lexofficeStatus.js";   // M9 (01.12) lexoffice-tankbeleg : kraftstoff:lexoffice_status_1201 (AUS : rien de monté)
+import LexofficeStatus from "./LexofficeStatus.jsx"; import { lexofficeStatusAn, lexofficeName } from "../lexofficeStatus.js";   // M9 (01.12) lexoffice-tankbeleg : kraftstoff:lexoffice_status_1201 (AUS : rien de monté)
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
@@ -226,7 +226,7 @@ function BelegPruefung({ a, belegPruefen, belegAblehnen = null, belegTeilAnnehme
 }
 
 // ---------- Une transaction dans la file ----------
-function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
+function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeiter = [] }) {   // mitarbeiter : M9 lexoffice-tankbeleg (D7, le nom par défaut)
   const tage = belegFehltSeitTagen(a);
   // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
   // liste recopiée à l'écran : réviser une décision de carburant est un acte
@@ -385,12 +385,13 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       {phase === "beleg_erhalten" && a.beleg && hatTeile(a.beleg) && <TeilbelegePruefung a={a} belegTeilPruefen={lt.belegTeilPruefen || null} belegTeilAblehnen={lt.belegTeilAblehnen || null} belegAbschliessen={lt.belegAbschliessen || null} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung je Teilbeleg ; sans Teile : la Prüfung d'aujourd'hui) */}{phase === "beleg_erhalten" && a.beleg && !hatTeile(a.beleg) &&
         <BelegPruefung a={a} belegPruefen={lt.belegPruefen} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast}
           drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
+      {lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && <LexofficeStatus huelle belegId={a.beleg.id} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg, revue M3 D2 : Teil geprüft avant la clôture, Prüfung rouverte, Beleg refusé — la ligne Lexoffice dès qu'un suivi existe (AUS : rien) */}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
           {a.beleg.ocrStatus === "uebernommen" && " · " + tt("OCR übernommen")}
           {a.beleg.ocrStatus === "korrigiert" && " · " + tt("Eingabe/Korrektur des Prüfers")}
-          {lexofficeStatusAn() && <LexofficeStatus belegId={a.beleg.id} name={a.name || a.maName || ""} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
+          {lexofficeStatusAn() && <LexofficeStatus belegId={a.beleg.id} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
           {/* 04.09.2026 — LA PRÜFUNG SE ROUVRE. « Der Tankbeleg ist bereits
               geprüft » fermait tout : le montant contrôlé fixe ce qui compte,
               et une erreur de lecture restait acquise — `freigabeKorrigieren`
@@ -478,7 +479,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
             {liste.length
               ? <div className="kf-liste">{liste.map((a) => (
                   <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast}
-                    drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} />
+                    drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} mitarbeiter={mitarbeiter} />
                 ))}</div>
               : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
           </div>

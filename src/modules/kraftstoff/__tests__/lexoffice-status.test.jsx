@@ -201,7 +201,12 @@ describe("Lexoffice-Status · ⑥ Bezeichnung et Betrag modifiables (payload Lex
     expect(L.bearbeitbar({ status: "wartet_freigabe" })).toBe(true);
     expect(L.bearbeitbar({ status: "fehler", lexoffice_voucher_id: null })).toBe(true);
     expect(L.bearbeitbar({ status: "fehler", lexoffice_voucher_id: "0a739052-ce80-4ae6-a276-34524eec43b1" })).toBe(false);
-    for (const s of ["wartet", "gesendet", "aufgegeben", "trocken"]) expect(L.bearbeitbar({ status: s }), s).toBe(false);
+    for (const s of ["wartet", "gesendet", "aufgegeben"]) expect(L.bearbeitbar({ status: s }), s).toBe(false);
+    // revue M3 (005140) : trocken et un abandon corrigeable se corrigent (D4) ; jamais pendant le bail (D5)
+    expect(L.bearbeitbar({ status: "trocken" })).toBe(true);
+    expect(L.bearbeitbar({ status: "aufgegeben", letzter_fehler: "voucher:422:inhalt" })).toBe(true);
+    expect(L.bearbeitbar({ status: "aufgegeben", letzter_fehler: "suche:mehrdeutig" })).toBe(false);
+    expect(L.bearbeitbar({ status: "fehler", lease_bis: new Date(Date.now() + 60_000).toISOString() })).toBe(false);
     expect(L.lexofficeAnzeige({ status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "48.50", betrag_manuell: "40.00" }).abweichung)
       .toBe("Betrag weicht vom geprüften Betrag ab — in Lexoffice prüfen");
   });
@@ -242,5 +247,73 @@ describe("Lexoffice-Status · ⑦ acceptation retirée (005130 : Teil redécidé
     expect(h).toContain("an Lexoffice gesendet");
     expect(h).toContain('<span class="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">Nicht mehr angenommen — in Lexoffice prüfen</span>');
     expect(from).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Lexoffice-Status · ⑧ revue M3 (005140) : D1 affichage, D2 montage hors clôture, D4 reprise, D7 nom", async () => {
+  const { default: LexofficeStatus } = await import("../components/LexofficeStatus.jsx");
+  const karteP = (id, phase, x = {}) => ({ ...karteA(id), status: phase === "beleg_erhalten" ? "beleg_erhalten" : "angenommen",
+    beleg: phase === "beleg_erhalten"
+      ? { id, transaktionId: "tx-" + id, status: "eingereicht", belegBetrag: 30, betragGesendet: 50, dateien: ["d-" + id], verbuchtDifferenz: 0, createdAt: "2026-12-01T08:00:00Z" }
+      : { id, transaktionId: "tx-" + id, status: "fehlt", belegBetrag: null, betragGesendet: 50, verbuchtDifferenz: 0, createdAt: "2026-12-01T08:00:00Z",
+          ablehnungen: [{ grund: "unleserlich", am: "2026-12-01T09:00:00Z" }] }, ...x });
+  const LT2 = { ...LT, anfragen: [karteA("b-1"), karteP("p-1", "beleg_erhalten"), karteP("p-2", "freigegeben")] };
+  const html2 = (d = "kraftstoff") => renderToStaticMarkup(<LeitstandBelege lt={LT2} drole={d} wer="KM" toast={() => {}} mitarbeiter={[{ id: "ma-p", name: "Probe Fiche" }]} />);
+  it("D2 · AUS : le rendu d'hier à l'octet, aucune lecture — aussi pour les cartes en Prüfung et refusées", async () => {
+    zeilen = [{ beleg_id: "p-1", teil_id: "t-1", status: "wartet_freigabe", betrag_gesendet: "20.00", betrag_aktuell: "20.00", datei_ids: ["d"] }];
+    const aus = html2();
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "aus";
+    expect(html2()).toBe(aus);
+    expect(aus).not.toMatch(/Lexoffice|lexoffice/);
+    expect(from).not.toHaveBeenCalled();
+    // AN sans aucune ligne : toujours l'octet d'hier (la ligne « Lexoffice: » n'apparaît que s'il y a un suivi)
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [];
+    await L.lexofficeZeilenLaden();
+    expect(html2()).toBe(aus);
+  });
+  it("D2 · un Teil geprüft AVANT la clôture : sa Freigabe est là (carte « Prüfung ») ; le retrait après un refus est visible (carte « freigegeben »)", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [
+      { id: 1, beleg_id: "p-1", teil_id: "t-1", status: "wartet_freigabe", betrag_gesendet: "20.00", betrag_aktuell: "20.00", datei_ids: ["d"] },
+      { id: 2, beleg_id: "p-2", teil_id: null, status: "gesendet", betrag_gesendet: "50.00", betrag_aktuell: "50.00", zurueckgezogen_am: "2026-12-01T09:00:00Z", lexoffice_voucher_id: "x" },
+    ];
+    await L.lexofficeZeilenLaden();
+    const h = html2();
+    expect(h).toContain('<div class="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:');
+    expect(h).toContain("Teil 1: Wartet auf Freigabe");
+    expect(h).toContain(">An Lexoffice freigeben</button>");
+    expect(h).toContain('data-anker="kraftstoff.lexoffice-zurueckgezogen">Nicht mehr angenommen — in Lexoffice prüfen</span>');
+    // une seule ligne par carte, jamais deux montages
+    expect(h.split('data-anker="kraftstoff.lexoffice-zeile"').length - 1).toBe(2);
+  });
+  it("D1 · verworfen après un POST tenté : « in Lexoffice prüfen », jamais « wird nicht gesendet »", () => {
+    expect(L.lexofficeAnzeige({ status: "verworfen", post_versucht: true })).toMatchObject({ text: "Nicht mehr angenommen — in Lexoffice prüfen", farbe: "orange" });
+    expect(L.lexofficeAnzeige({ status: "verworfen", post_versucht: false }).text).toBe("Nicht mehr angenommen — wird nicht gesendet");
+  });
+  it("D4 · trocken et aufgegeben corrigeable : « Erneut an Lexoffice freigeben » (rôles de la Prüfung) ; la porte serveur erneut_freigeben", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [{ id: 3, beleg_id: "b-1", status: "trocken", betrag_gesendet: "48.50", betrag_aktuell: "48.50", datei_ids: ["d"], trocken_am: "2026-12-01T09:00:00Z" }];
+    await L.lexofficeZeilenLaden();
+    expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" />)).toContain(">Erneut an Lexoffice freigeben</button>");
+    expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="lohn" />)).not.toContain("freigeben");
+    expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" startFrage name="Probe" />)).toContain("Erneute Freigabe bestätigen");
+    expect(L.erneutFreigebbar({ status: "aufgegeben", letzter_fehler: "datei:typ" })).toBe(true);
+    expect(L.erneutFreigebbar({ status: "aufgegeben", letzter_fehler: "lauf:abgebrochen" })).toBe(false);
+    expect(L.erneutFreigebbar({ status: "trocken", zurueckgezogen_am: "x" })).toBe(false);
+    expect(L.lexofficeAnzeige({ status: "wartet", trocken_am: "x" }).text).toBe("Freigegeben — wird gesendet, sobald Lexoffice scharf geschaltet ist");
+    const sb = await import("../../../supabase.js");
+    sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", status: "wartet", vorher: "trocken" }, error: null });
+    await L.lexofficeErneutFreigeben("b-1", null, { bezeichnung: null, betrag: 49 });
+    expect(sb.supabase.rpc).toHaveBeenLastCalledWith("kraftstoff_lexoffice_erneut_freigeben", { p_beleg_id: "b-1", p_teil_id: null, p_bezeichnung: null, p_betrag: 49 });
+    expect(L.lexofficeKarte().get("b-1")[0].status).toBe("wartet");
+  });
+  it("D7 · le nom par défaut suit l'ordre du serveur : Anfrage.name → fiche Mitarbeiter → maName", () => {
+    const M = [{ id: "ma-7", name: "Probe Fiche" }];
+    expect(L.lexofficeName({ name: " Probe Anfrage ", maId: "ma-7", maName: "Probe Alt" }, M)).toBe("Probe Anfrage");
+    expect(L.lexofficeName({ name: " ", maId: "ma-7", maName: "Probe Alt" }, M)).toBe("Probe Fiche");
+    expect(L.lexofficeName({ transaktion: { maId: "ma-7" }, maName: "Probe Alt" }, M)).toBe("Probe Fiche");
+    expect(L.lexofficeName({ maId: "ma-9", maName: " Probe Alt " }, M)).toBe("Probe Alt");
+    expect(L.lexofficeName(null, M)).toBe("");
   });
 });

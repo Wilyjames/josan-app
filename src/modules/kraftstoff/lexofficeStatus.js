@@ -17,6 +17,12 @@ export function lexofficeStatusAn() { try { return schalterAn(LEXOFFICE_STATUS_S
 /** Le libellé (allemand) et la couleur d'une ligne de suivi ; null = rien à dire. */
 export function lexofficeAnzeige(z) {
   if (!z || typeof z !== "object") return null;
+  // revue M3 (005140) : un POST a pu partir → jamais « wird nicht gesendet », mais « in Lexoffice prüfen » (D1) ;
+  // un trocken re-freigegeben attend la clé (D4)
+  if (z.status === "verworfen" && z.post_versucht)
+    return { text: "Nicht mehr angenommen — in Lexoffice prüfen", farbe: "orange", abweichung: null, geaendert: null, zurueckgezogen: null };
+  if (z.status === "wartet" && z.trocken_am)
+    return { text: "Freigegeben — wird gesendet, sobald Lexoffice scharf geschaltet ist", farbe: "grau", abweichung: null, geaendert: null, zurueckgezogen: null };
   const geaendert = z.betrag_aktuell != null && z.betrag_gesendet != null && Number(z.betrag_aktuell) !== Number(z.betrag_gesendet);
   const basis = {
     wartet_freigabe: { text: "Wartet auf Freigabe", farbe: "grau" },
@@ -64,7 +70,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
     try {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
-        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am").order("eingereiht_am", { ascending: false }).limit(2000);
+        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis").order("eingereiht_am", { ascending: false }).limit(2000);
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       return stand.karte;
@@ -121,7 +127,29 @@ export function aenderungFuer(z, name, { bezeichnung, betrag }) {
 }
 /** Modifiable : pas encore libérée, ou en erreur AVANT la création du voucher. */
 export function bearbeitbar(z) {
-  return !!z && !z.zurueckgezogen_am && (z.status === "wartet_freigabe" || (z.status === "fehler" && !z.lexoffice_voucher_id));
+  return !!z && !z.zurueckgezogen_am && !imBail(z) && (z.status === "wartet_freigabe" || z.status === "trocken"
+    || (z.status === "fehler" && !z.lexoffice_voucher_id)
+    || (z.status === "aufgegeben" && !z.lexoffice_voucher_id && korrigierbar(z.letzter_fehler)));
+}
+/** Le worker tient la ligne (bail) : ni correction ni reprise (le serveur refuse aussi, 55000 — revue M3, D5). */
+export function imBail(z, jetzt = Date.now()) { return !!(z && z.lease_bis && Date.parse(z.lease_bis) > jetzt); }
+/** La cause d'un abandon se corrige-t-elle par le contenu ? Miroir de kraftstoff_lexoffice_korrigierbar (005140). */
+export function korrigierbar(fehler) {
+  return /^(daten:(name_fehlt|betrag_ungueltig|datum_ungueltig)$|datei:|voucher:(400|406|422):)/.test(String(fehler || ""));
+}
+/** La reprise explicite (D4) : un Testlauf (trocken), ou un abandon dont la cause se corrige. */
+export function erneutFreigebbar(z) {
+  return !!z && !z.zurueckgezogen_am && !imBail(z) && (z.status === "trocken" || (z.status === "aufgegeben" && korrigierbar(z.letzter_fehler)));
+}
+/** Le nom par défaut, dans l'ordre du serveur (kraftstoff_lexoffice_name, D7) : Anfrage.name → fiche Mitarbeiter → maName. */
+export function lexofficeName(a, mitarbeiter = []) {
+  const s = (x) => (typeof x === "string" ? x.trim() : "");
+  if (!a) return "";
+  if (s(a.name)) return s(a.name);
+  const maId = a.maId || (a.transaktion && a.transaktion.maId) || (a.beleg && a.beleg.maId) || null;
+  const m = maId != null ? (mitarbeiter || []).find((x) => x && String(x.id) === String(maId)) : null;
+  if (m && typeof m.name === "string" && m.name) return m.name;
+  return s(a.maName);
 }
 
 /** La Freigabe (avec, facultatives, Bezeichnung et Betrag — une seule porte, atomique), puis le cache prend l'état. */
@@ -134,6 +162,22 @@ export async function lexofficeFreigeben(belegId, teilId = null, { bezeichnung =
     if (alt) {
       const k = new Map(stand.karte);
       k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: data.status } : z)));
+      stand = { ...stand, karte: k };
+    }
+  }
+  return data;
+}
+
+/** La reprise explicite (D4, kraftstoff_lexoffice_erneut_freigeben) : mêmes droits, même clé ; valeurs facultatives. */
+export async function lexofficeErneutFreigeben(belegId, teilId = null, { bezeichnung = null, betrag = null } = {}) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_erneut_freigeben", { p_beleg_id: belegId, p_teil_id: teilId, p_bezeichnung: bezeichnung, p_betrag: betrag });
+  if (error) throw new Error(error.message || "Freigabe abgelehnt");
+  if (stand && data && data.status) {
+    const alt = stand.karte.get(belegId);
+    if (alt) {
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: data.status, letzter_fehler: null } : z)));
       stand = { ...stand, karte: k };
     }
   }

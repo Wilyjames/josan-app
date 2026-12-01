@@ -2123,6 +2123,16 @@
       "koerper:kraftstoff_lexoffice_betrag_folgen(p_beleg text, p_teil text, p_betrag_roh text)",
       "koerper:kraftstoff_lexoffice_zurueckziehen(p_beleg text, p_teil text)",
       "spalte:kraftstoff_lexoffice_belege.zurueckgezogen_am"
+    ],
+    "20261201005140": [
+      "funktion:kraftstoff_lexoffice_erneut_freigeben(p_beleg_id text, p_teil_id text, p_bezeichnung text, p_betrag numeric)",
+      "funktion:kraftstoff_lexoffice_holen(p_menge integer, p_modus text)",
+      "funktion:kraftstoff_lexoffice_korrigierbar(p_fehler text)",
+      "koerper:kraftstoff_lexoffice_erneut_freigeben(p_beleg_id text, p_teil_id text, p_bezeichnung text, p_betrag numeric)",
+      "koerper:kraftstoff_lexoffice_holen(p_menge integer, p_modus text)",
+      "koerper:kraftstoff_lexoffice_korrigierbar(p_fehler text)",
+      "spalte:kraftstoff_lexoffice_belege.post_versucht",
+      "spalte:kraftstoff_lexoffice_belege.trocken_am"
     ]
   },
   "jamais": {

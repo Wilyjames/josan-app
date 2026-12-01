@@ -223,16 +223,16 @@ describe("Plusieurs pièces, une par une, sur le MÊME voucher ; 2 req/s", () =>
     expect(b.rufe.map((x) => x.body.get("file").name)).toEqual(["TB-0a1b2c3d4e-2.pdf", "TB-0a1b2c3d4e-3.png"]);
     expect(b.rufe[1].body.get("file").type).toBe("image/png");
   });
-  it("chaque pièce a sa garde de 5 Mo (la 1re passe, la 2e trop grosse arrête sans appel)", async () => {
+  it("chaque pièce a sa garde de 5 Mo : TOUTES jugées avant le 1er appel — une trop grosse, aucun appel (revue M3, D3)", async () => {
     const gross = { name: "g.pdf", type: "application/pdf",
       data: "data:application/pdf;base64," + Buffer.alloc(DATEI_MAX_BYTES + 1, 65).toString("base64") };
     const genau = { name: "h.pdf", type: "application/pdf",
       data: "data:application/pdf;base64," + Buffer.alloc(DATEI_MAX_BYTES, 65).toString("base64") };
     const ds = [genau, gross];
-    const a = fauxFetch([{ status: 202, body: {} }]);
+    const a = fauxFetch([]);
     const r = await verarbeiten({ auftrag: auftrag({ dateien: ds, lexoffice_voucher_id: VID }), laden: ladenFuer({ dateien: ds }), env: ENV, fetch: a.f, ...ohneWarten });
-    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross", hochgeladen: { d1: true } });
-    expect(a.rufe).toHaveLength(1);
+    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross", hochgeladen: {} });
+    expect(a.rufe).toHaveLength(0);
   });
   it("pièce illisible → voruebergehend (rejouée plus tard), voucher gardé", async () => {
     const a = fauxFetch([]);
@@ -272,12 +272,54 @@ describe("index.ts : la colle mince", () => {
     const src = readFileSync(new URL("../../../supabase/functions/lexoffice-tankbeleg/index.ts", import.meta.url), "utf8");
     await expect(transformWithOxc(src, "index.ts", { lang: "ts" })).resolves.toBeTruthy();
     expect(src.match(/Deno\.serve\(/g)).toHaveLength(1);
-    expect(src).toContain('import { lauf } from "./kern.js";');
+    expect(src).toContain('import { lauf, modus } from "./kern.js";');
+    expect(src).toContain('p_modus: modus(env)');
     expect(src).toContain('Deno.env.get("LEXOFFICE_API_KEY")');
     expect(src).toMatch(/gleich\(req\.headers\.get\("authorization"\) \|\| "", `Bearer \$\{key\}`\)/);
     expect(src).not.toMatch(/Access-Control-Allow-Origin/);
     expect(src).toMatch(/npx supabase functions deploy lexoffice-tankbeleg --project-ref .* --use-api/);
     for (const l of src.split("\n").filter((x) => /console\.log/.test(x))) expect(l).not.toMatch(/LEXOFFICE_API_KEY|env\.|kontakt|name/i);
     expect(src).not.toMatch(/api\.lexoffice\.io/);
+  });
+});
+
+describe("kern · revue M3 — D3 : aucune pièce manquante ou invalide ne laisse partir un voucher", () => {
+  const POSTS = (a) => a.rufe.filter((x) => x.method === "POST" && x.url.endsWith("/v1/vouchers")).length;
+  for (const [fall, ds, laden, fehler, klasse] of [
+    ["2e pièce introuvable", [pdf(), pdf()], async (id) => (id === "d2" ? null : pdf()), "datei:nicht_lesbar", "voruebergehend"],
+    ["2e pièce d'un type refusé", [pdf(), { name: "x.exe", type: "application/x-msdownload", data: "data:application/x-msdownload;base64,TVo=" }], null, "datei:typ", "dauerhaft"],
+    ["2e pièce de plus de 5 Mo", [pdf(), { name: "g.pdf", type: "application/pdf", data: "data:application/pdf;base64," + Buffer.alloc(DATEI_MAX_BYTES + 1, 65).toString("base64") }], null, "datei:zu_gross", "dauerhaft"],
+    ["aucune pièce", [], null, "datei:fehlt", "dauerhaft"],
+  ]) {
+    it(`${fall} → ${fehler}, AUCUN appel (ni recherche ni POST du voucher)`, async () => {
+      const a = fauxFetch([]);
+      const r = await verarbeiten({ auftrag: auftrag({ dateien: ds, versuche: 3, suchen: true }), laden: laden || ladenFuer({ dateien: ds }), env: ENV, fetch: a.f, ...ohneWarten });
+      expect(r).toMatchObject({ ergebnis: "fehler", klasse, fehler, voucher_id: null });
+      expect(a.rufe).toHaveLength(0);
+      expect(POSTS(a)).toBe(0);
+    });
+  }
+});
+
+describe("kern · revue M3 — D1 : un POST a pu partir (suchen) → recherche par numéro OBLIGATOIRE avant tout POST", () => {
+  const liste = (content) => ({ status: 200, body: { content } });
+  it("suchen, 1er essai de la ligne (versuche 1, remis à 0 par une re-Prüfung) : GET voucherlist d'abord ; un voucher trouvé est ADOPTÉ, aucun POST", async () => {
+    const a = fauxFetch([liste([{ id: VID, voucherNumber: "TB-0a1b2c3d4e", voucherType: "purchaseinvoice" }]), { status: 202, body: {} }]);
+    const r = await verarbeiten({ auftrag: auftrag({ versuche: 1, suchen: true }), laden: ladenFuer(), env: ENV, fetch: a.f, ...ohneWarten });
+    expect(r).toMatchObject({ ergebnis: "gesendet", voucher_id: VID });
+    expect(a.rufe.map((x) => x.method + " " + x.url.replace(/\?.*/, ""))).toEqual(["GET https://api.lexware.io/v1/voucherlist", "POST https://api.lexware.io/v1/vouchers/" + VID + "/files"]);
+  });
+  it("suchen, rien trouvé → UN POST ; sans suchen au 1er essai → pas de recherche (le cas d'aujourd'hui)", async () => {
+    const a = fauxFetch([liste([]), { status: 201, body: { id: VID } }, { status: 202, body: {} }]);
+    expect(await verarbeiten({ auftrag: auftrag({ versuche: 1, suchen: true }), laden: ladenFuer(), env: ENV, fetch: a.f, ...ohneWarten })).toMatchObject({ ergebnis: "gesendet" });
+    expect(a.rufe.map((x) => x.method)).toEqual(["GET", "POST", "POST"]);
+    const b = fauxFetch([{ status: 201, body: { id: VID } }, { status: 202, body: {} }]);
+    expect(await verarbeiten({ auftrag: auftrag({ versuche: 1, suchen: false }), laden: ladenFuer(), env: ENV, fetch: b.f, ...ohneWarten })).toMatchObject({ ergebnis: "gesendet" });
+    expect(b.rufe.map((x) => x.method)).toEqual(["POST", "POST"]);
+  });
+  it("suchen, recherche en échec → aucun POST (erreur passagère, on recommence plus tard)", async () => {
+    const a = fauxFetch([{ status: 503, body: {} }]);
+    expect(await verarbeiten({ auftrag: auftrag({ versuche: 1, suchen: true }), laden: ladenFuer(), env: ENV, fetch: a.f, ...ohneWarten })).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend" });
+    expect(a.rufe.map((x) => x.method)).toEqual(["GET"]);
   });
 });

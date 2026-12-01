@@ -4,7 +4,7 @@
 `read_from`).
 
 Migrationen `20261201005100_kraftstoff_lexoffice_tankbeleg.sql` (Objekte), `20261201005110_kraftstoff_lexoffice_cron.sql`
-(pg_cron-Job), `20261201005120_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar) und `20261201005130_kraftstoff_lexoffice_rueckzug.sql` (Annahme zurückgenommen), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
+(pg_cron-Job), `20261201005120_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar) und `20261201005130_kraftstoff_lexoffice_rueckzug.sql` (Annahme zurückgenommen), `20261201005140_kraftstoff_lexoffice_revue.sql` (Nachbesserungen M3), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
 ganze Logik, `index.ts` = dünne Hülle). Anzeige `src/modules/kraftstoff/lexofficeStatus.js` +
 `components/LexofficeStatus.jsx`. Bänke: `src/__tests__/lexoffice-tankbeleg-1201/` und
 `src/modules/kraftstoff/__tests__/lexoffice-status.test.jsx`.
@@ -70,7 +70,7 @@ Die Einheit in Lexoffice ist ein **„Lexoffice-Posten“** = (`beleg_id`, `teil
   abgelehnter Teil erzeugt nichts. **Ein Voucher und eine Freigabe je Teil** (`kraftstoff_lexoffice_freigeben(beleg, teil)`);
   die Anzeige nennt die Posten „Teil 1“, „Teil 2“ … (nie eine ID).
 - Grundlage: der Hotfix `m9/kraftstoff-mehrere-belege` (Migration `20261201005000`, Trigger `trg_13_fuelreq_beleg_teile`).
-  Die Migrationen dieses Loses (`20261201005100` / `005110` / `005120` / `005130`) laufen **nach** 005000 und 005010. Der Prüfstand (5d) schreibt
+  Die Migrationen dieses Loses (`20261201005100` / `005110` / `005120` / `005130` / `005140`) laufen **nach** 005000 und 005010. Der Prüfstand (5d) schreibt
   den echten KV `state:fuelreq` unter der Hotfix-Garde (Schlüssel `an`) mit der gelieferten Teil-Form und zeigt: ein Posten
   je geprüftem Teil, nichts beim Abschluss, nichts bei Ablehnung, und eine von der Garde verweigerte Schreibung (23514)
   lässt die Warteschlange unverändert. Die beiden Schlüssel sind unabhängig: ist `kraftstoff:mehrere_belege_1201` aus,
@@ -96,6 +96,34 @@ ein neuer Teil mit **neuer ID**) und den ganzen Beleg abzulehnen (Teile in `able
   sendende Betrag. Dieser Weg legt **nie** eine Zeile an (nichts von vor dem Einschalten kommt hinein).
 - **Ersetzter Teil**: neue ID → eigener Posten (eigener Voucher `TB-<sha256(neue ID)>`), sobald er geprüft ist.
 - Schlüssel AUS: nichts davon geschieht (der Auslöser ruht; Freigabe ohnehin 55000).
+
+## Nachbesserungen aus der Prüfung durch M3 (Migration `20261201005140`)
+- **Nie ein zweiter Voucher (D1).** `post_versucht`: dauerhafter Merker, von `holen` **vor** jedem POST gesetzt
+  (Abholung im echten Modus, noch keine Voucher-ID) und nie zurückgesetzt — auch nicht durch `verworfen`, die Rückkehr nach
+  `wartet_freigabe` (`versuche = 0`) oder eine erneute Freigabe. `holen` liefert ihn als `suchen` (Wert **vor** der
+  Abholung): die Funktion sucht dann **zwingend** per `voucherlist?voucherNumber=…` und übernimmt einen Treffer, bevor sie
+  irgendetwas anlegt. Anzeige: ein `verworfen` mit möglichem POST heißt „Nicht mehr angenommen — in Lexoffice prüfen“,
+  nie „wird nicht gesendet“. Prüfstand: Antwort verloren → Teil abgelehnt → wieder geprüft → Freigabe → genau **ein**
+  `POST /v1/vouchers` (Lexware-Attrappe zählt mit).
+- **Anzeige in jeder Phase (D2).** Sobald es zu einem Beleg eine Zeile gibt, zeigt die Karte „Lexoffice: …“ — auch in
+  „Beleg erhalten — Prüfung“ (ein geprüfter Teil hat seinen Freigabe-Knopf vor dem Abschluss) und nach einer Ablehnung
+  oder Wiedereröffnung („Nicht mehr angenommen“). Ohne Zeile und unter AUS: der Bildschirm von gestern, Byte für Byte.
+- **Kein Voucher ohne Anhang (D3).** Alle Anhänge werden **vor** dem POST geladen und geprüft (fehlt, Typ, > 5 MB):
+  ist einer nicht in Ordnung, gibt es **keinen** Aufruf.
+- **Erneut freigeben (D4)** — `kraftstoff_lexoffice_erneut_freigeben(beleg, teil, bezeichnung, betrag)`, gleiche Rechte,
+  gleiche Garde, gleicher Schlüssel wie die Freigabe; Knopf „Erneut an Lexoffice freigeben“:
+  - `trocken` → `wartet`; die Zeile behält `trocken_am`, eine Funktion im **Testlauf** holt sie **nie** ab — sie wartet,
+    bis `LEXOFFICE_API_KEY` gesetzt ist und `LEXOFFICE_MODUS` nicht `trocken` ist (Anzeige: „Freigegeben — wird gesendet,
+    sobald Lexoffice scharf geschaltet ist“). Die Funktion meldet ihren Modus bei jedem `holen` (`p_modus`).
+  - `aufgegeben` mit korrigierbarer Ursache (`daten:name_fehlt|betrag_ungueltig|datum_ungueltig`, `datei:*`,
+    `voucher:400|406|422`) → `wartet`, korrigierte Werte in derselben Geste; D1 gilt (Suche erzwungen, wenn ein POST
+    versucht wurde). Andere Ursachen (z. B. `suche:mehrdeutig`): 55000 — von Hand in Lexoffice klären.
+  - Jede erneute Freigabe steht im Journal `aenderungen` (`feld = erneut_freigegeben`).
+- **Bail (D5).** Während die Funktion eine Zeile hält (`lease_bis`), keine Korrektur und keine erneute Freigabe (55000).
+- **Zurück auf Anfang (D6).** `verworfen` → wieder geprüft: `bezeichnung` und `betrag_manuell` werden gelöscht (die
+  Freigabe schlägt den Standardnamen und den **neuen** geprüften Betrag vor), Eintrag im Journal (`grund = neu_geprueft`).
+- **Name (D7).** Der vorgeschlagene Name im Client folgt der Reihenfolge des Servers: Anfrage-Name → Mitarbeiter-Stamm
+  → `maName`.
 
 ## Betrag und Datum
 - Betrag = der **angenommene** Betrag (`belegBetrag`) zum Zeitpunkt der Freigabe, brutto, 19 % MwSt enthalten.
@@ -128,7 +156,8 @@ Warteschlange (sicher, aber ohne Wirkung).
    nichts gesendet.
 Zurück: Schlüssel auf `aus` — sofort: keine neue Zeile, kein Abholen, kein Aufruf. Die Inversen verweigern (55000),
 solange der Schlüssel `an` ist; die Inverse von 005100 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
-des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`. Reihenfolge der Inversen: 005130, 005120, 005110, 005100; die Inverse von 005130 verweigert, solange es
+des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`. Reihenfolge der Inversen: 005140, 005130, 005120, 005110, 005100; die Inverse von 005140 verweigert, solange ein
+versuchter POST ohne Voucher oder eine erneute Freigabe eines Testlaufs offen ist; die Inverse von 005130 verweigert, solange es
 `verworfen`-Zeilen oder zurückgenommene Annahmen gibt (mit der Erlaubnis werden `verworfen`-Zeilen zu `aufgegeben`).
 
 ## Modus TROCKEN (Testlauf)

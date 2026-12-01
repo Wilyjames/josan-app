@@ -21,7 +21,7 @@
 // PAIE : aucun lien.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { lauf } from "./kern.js";
+import { lauf, modus } from "./kern.js";
 
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
@@ -49,7 +49,9 @@ Deno.serve(async (req: Request) => {
     const r = await lauf({
       menge, env, fetch,
       holen: async (n: number) => {
-        const { data, error } = await sb.rpc("kraftstoff_lexoffice_holen", { p_menge: n });
+        // p_modus (20261201005140) : en mode TROCKEN, holen ne prend jamais une ligne déjà passée en trocken puis
+        // re-freigegeben (elle attend la clé) et ne pose pas le drapeau « POST tenté ».
+        const { data, error } = await sb.rpc("kraftstoff_lexoffice_holen", { p_menge: n, p_modus: modus(env) });
         if (error) throw error;
         return Array.isArray(data) ? data : [];
       },
