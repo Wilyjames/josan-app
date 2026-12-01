@@ -1,5 +1,7 @@
 # SAISIE Q-E / Q-R — blocs de saisie pour la Leitung
 
+> **02.12 : la partie Q-R (§5) est ANNULÉE par la propriétaire — tout reste à l'Einsatzleitung. Seule la partie Q-E est à saisir.**
+
 Date : 02.12.2026. Lot D (M9). Document de saisie. **Aucun code, aucune migration, aucun accès prod** : aucune session ne saisit de données en prod.
 
 **Objet.** Traduire en gestes d'écran les décisions de la propriétaire du 02.12 :
@@ -307,6 +309,8 @@ Si une fiche ne montre pas le nombre de Schritte attendu : ne pas enregistrer, e
 ---
 
 ## 5. Abläufe › « Bearbeiten » : les 9 étapes Q-R (`empfohlen`) — ⚑ P4
+
+> **⛔ ANNULÉ — NE PAS SAISIR (02.12).** La propriétaire : « laisse tout à l'Einsatzleitung ». Aucune des 9 étapes n'est déplacée ; le routage `einweisung_fehlt` → `sicherung` est abandonné. Section gardée pour mémoire.
 
 Ces étapes allègent l'Einsatzleitung, mais le vrai levier contre son absence reste le remplaçant (P4). La saisie ne dépend pas de P4.
 
