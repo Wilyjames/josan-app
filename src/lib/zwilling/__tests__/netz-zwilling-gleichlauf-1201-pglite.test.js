@@ -340,13 +340,13 @@ describe("ZWILLING · Gleichlauf mit motor-3 — A (nein / fait nouveau / arrêt
     }
   });
 
-  it("H (réel) · vorgeschlagen : le jumeau compte TOUS les gestes de niveau 1 ; le moteur oublie le relais de niveau 1 né dans ⓖ (défaut moteur signalé)", () => {
+  it("H (réel) · vorgeschlagen : moteur et jumeau comptent TOUS les gestes de niveau 1 créés par un passage, le relais né dans ⓖ compris", () => {   // M9 (01.12) netz-steuerung-4 (8a) (hier : le moteur oubliait le relais, écart de 1 figé)
     const eins = ohneHalt(S.echt).filter((x) => x.stufe === 1).length;
     expect(S.zwilling.summe.vorgeschlagen).toBe(eins);
     expect(S.zwilling.summe.wuerde_vorgeschlagen).toBe(eins);
     const relais = ohneHalt(S.echt).filter((x) => x.aktion === "weitergeben" && x.stufe === 1);
     expect(relais.map((x) => x.ablauf_id)).toEqual(["kette_eins"]);
-    expect(summe(S.zaehler, "vorgeschlagen")).toBe(eins - relais.length);   // netz_motor_ticken : n_vorg ne voit pas le relais créé par netz_motor_ausfuehren
+    expect(summe(S.zaehler, "vorgeschlagen")).toBe(eins);   // M9 (01.12) netz-steuerung-4 (8a) : 20261201003600 compte le relais créé par netz_motor_ausfuehren (hier : eins - relais.length)
     expect(summe(S.zaehler, "wuerde_laeuten")).toBe(0);
     expect(S.zwilling.summe.wuerde_laeuten).toBe(0);
   });
@@ -373,8 +373,9 @@ for (const [nGF, maxLauf] of [[2, 4], [5, 4]]) {
       expect(S.verlauf.gf_anzahl).toBe(nGF);
       // sans l'Ablauf : quand 4 rappels du même palier visent la même personne le même jour, le moteur choisit celui qui attend
       // par l'id du geste (uuid au hasard, ordre faellig_ab, erstellt_am, id) — la cloche (destinataire, jour, palier) est la même
-      const glocke = (l) => l.split("|").filter((_, i) => i !== 1).join("|");
-      expect(S.zwilling.aktionen.map(zwLinie).map(glocke).sort()).toEqual(S.echt.map(echtLinie(S.gfLeute)).map(glocke).sort());
+      // M9 (01.12) netz-steuerung-4 (8c) : à égalité, ⓖ suit l'ordre de ⓕ (échéance, id de l'étape) des deux côtés — la ligne entière,
+      // Ablauf compris (hier : sans l'Ablauf, « le moteur choisit par l'id du geste, uuid au hasard »)
+      expect(S.zwilling.aktionen.map(zwLinie).sort()).toEqual(S.echt.map(echtLinie(S.gfLeute)).sort());
       expect(S.echt.filter((x) => x.zustand === "ausgefuehrt").length).toBeGreaterThan(15);
     });
 
@@ -387,6 +388,12 @@ for (const [nGF, maxLauf] of [[2, 4], [5, 4]]) {
       expect(e).toEqual(["3:2026-11-05>2026-11-06", "4:2026-11-09>2026-11-10"]);
       expect(gewartet(S.zwilling.aktionen, (x) => berlinTag(Date.parse(x.erstellt_am)), (x) => berlinTag(Date.parse(x.erledigt_am)))).toEqual(e);
       expect(S.zwilling.summe.blockiert.gekappt).toBe(summe(S.zaehler, "gekappt"));   // (le moteur ne sépare pas le plafond par destinataire)
+      // M9 (01.12) netz-steuerung-4 (8b) : un geste retenu compte UNE fois par passage (un passage par jour) : Σ gekappt = Σ jours d'attente
+      // des gestes du moteur (hier : deux fois, un par tour de ⓖ)
+      const tage = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+      const gewartetTage = S.echt.filter((x) => !x.simuliert && x.etag && x.zustand === "ausgefuehrt").reduce((n, x) => n + tage(x.tag, x.etag), 0)
+        + S.echt.filter((x) => x.zustand === "wartet").reduce((n, x) => n + tage(x.tag, TAGE.at(-1)) + 1, 0);
+      expect(summe(S.zaehler, "gekappt")).toBe(gewartetTage);
       expect(S.zwilling.summe.blockiert.pro_empfaenger).toBeGreaterThan(0);
     });
 

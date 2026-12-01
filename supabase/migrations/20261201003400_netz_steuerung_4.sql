@@ -429,14 +429,14 @@ begin
   for x in select y from jsonb_array_elements(t.stufen) y loop
     v_schutz := public.netz_motor_schutz_element(x ->> 'art', x ->> 'element');
     v_st := least((x ->> 'stufe')::int, case when v_schutz = 'paie' then 0 when v_schutz is not null then 1 else 3 end);
-    v_ist := (select s.stufe from public.netz_motor_stufen s where s.art = x ->> 'art' and s.element = x ->> 'element' and s.aktion = x ->> 'aktion');
+    v_ist := (select ms.stufe from public.netz_motor_stufen ms where ms.art = x ->> 'art' and ms.element = x ->> 'element' and ms.aktion = x ->> 'aktion');
     if v_ist is distinct from v_st then
       v_plan := v_plan || jsonb_build_object('art', x ->> 'art', 'element', x ->> 'element', 'aktion', x ->> 'aktion', 'stufe', v_st);
       if v_ist is null or v_st > v_ist then v_hoch := true; end if;
     end if;
   end loop;
-  for x in select jsonb_build_object('art', s.art, 'element', s.element, 'aktion', s.aktion, 'stufe', s.stufe) from public.netz_motor_stufen s
-            where not (t.stufen @> jsonb_build_array(jsonb_build_object('art', s.art, 'element', s.element, 'aktion', s.aktion))) loop
+  for x in select jsonb_build_object('art', ms.art, 'element', ms.element, 'aktion', ms.aktion, 'stufe', ms.stufe) from public.netz_motor_stufen ms
+            where not (t.stufen @> jsonb_build_array(jsonb_build_object('art', ms.art, 'element', ms.element, 'aktion', ms.aktion))) loop
     v_schutz := public.netz_motor_schutz_element(x ->> 'art', x ->> 'element');
     v_st := least((x ->> 'stufe')::int, case when v_schutz = 'paie' then 0 else 1 end);   -- jamais remontée (hier : posée à 1 même depuis 0)
     if (x ->> 'stufe')::int is distinct from v_st then
