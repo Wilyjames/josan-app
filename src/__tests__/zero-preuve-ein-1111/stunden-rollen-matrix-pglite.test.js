@@ -104,7 +104,7 @@ const MA_GESTEN = [
 ];
 // Écrans de la Disposition (vue, domaine d'écriture qui les ouvre).
 const DISPO_GESTEN = [
-  { key: "state:wa", was: "WhatsApp « gesendet »", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "setWaState({...waState,[curKey]:new Date().toISOString()})" },
+  { key: "state:wa", was: "WhatsApp « gesendet »", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "return setWaState({...waState,[curKey]:t," },   // M9 (01.12) : B6bis (264be35ca3, train53) pose l'instant dans t et écrit aussi « <tag>#<maId> » — même geste state:wa, App.jsx:13024 (hier : anker « setWaState({...waState,[curKey]:new Date().toISOString()}) »)
   { key: "state:conf", was: "WhatsApp Bestätigung v1", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "setConf(n);best.refresh();" },
   { key: "state:conf2", was: "WhatsApp Tag zurücknehmen", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "await bestaetigungRepository.antwort({tag:week.tag,name:" },   // 14.11.2026 ANCRE RÉÉCRITE ET DÉCLARÉE (ASM-40) : P18 (vague 3 d App.jsx) écrit `name:mae?(…):cur` — l ancre s arrête avant le nom ; unique sur e0744362ca ET sur le candidat 40
   { key: "state:ist", was: "Zeiterfassung Ist", view: "durchfuehrung", bereich: "zeitbefund", datei: "src/modules/zeitbefund/components/Zeiterfassung.jsx", anker: "await zeitbefundRepository.istSetzen({ sid: z.sid" },
