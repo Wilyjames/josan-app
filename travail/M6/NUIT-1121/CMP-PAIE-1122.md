@@ -1012,3 +1012,23 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - `antraege:gespraech_termin_3_1201` : prod 1305→1306 (0 gespraech_termine en prod, donc aucun Termin bloqué à l'allumage) ;
   - `glocke:uebernehmen_keine_auferstehung_1201` : prod 1306→1307 (22:28Z). Prérequis : la clé 1064 était déjà à an.
 - Carte prod : 1307 clés.
+
+## 01.12 00:07–00:09Z — train62 : migrations Netz posées
+- `m3/train62` @69f9b77129 = train61 + m9/netz-katalog (+ katalog-2) + m9/netz-motor @10603f7948 + m9/netz-leitstand (+ leitstand-2) + m9/fuenf-maengel (+ g-2) + m9/ef-2 (F4 + Urlaub ≥ 0, avec leurs corrections) + fiche-gt3.
+  - Correctifs de bancs M3 :
+    - team-t2k _welt.js : NETZ_MIGRATION couvre les migrations du 1201 (16 bancs rouges sinon) ;
+    - lecteur de catalogue wache1/wache2 : il lit l'insert tabellen_klassen gardé par to_regclass ;
+    - registre gate-sweep régénéré.
+- Relectures indépendantes : katalog GO ; motor GO (pose et testmodus seulement) ; leitstand NO-GO sur le banc, corrigé ; fuenf-maengel GO ; e/f GO ; ef-2 GO ; g-2 relu par M3.
+- Bancs :
+  - 183 fichiers team-t2k et des lots (2038 tests) verts sous UTC et Berlin ;
+  - 881 bancs qui lisent toutes les migrations : 17 rouges, rejoués seuls sur train61 et train62 avec des résultats identiques, donc 0 régression (4 rouges de base remis à M9) ;
+  - bancs finaux 247 fichiers : 2 rouges de base (1058-c LnManagementView, sim5 ⑨), aussi rouges sur train61 ;
+  - Chromium vert sous les deux fuseaux.
+- Build : 140 assets.
+- Migrations 20261201001000, 001100, 001200 et 002000 :
+  - md5 AVANT : tagesbericht_netz_vorschlaege_lesen df2982bd dans les deux mondes ;
+  - staging 00:07:43–00:08:13Z, prod 00:08:26–00:08:58Z ;
+  - 30 md5 APRÈS égaux aux relectures, prod = staging ;
+  - carte prod INCHANGÉE (1307) ; cmp IDENTIQUE (4b191f4a).
+- Ensuite : front, puis allumage de fuenf_maengel, schicht_ohne_ende, urlaub_nicht_negativ, leitstand (netz + zwilling), et motor avec testmodus (testmodus = verrou, simulation seule). Restent AUS : `netz:stufen_1201`, et tout passage de testmodus à false.
