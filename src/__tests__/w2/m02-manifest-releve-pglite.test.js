@@ -26,8 +26,13 @@ const PAIE = ["20261128210000", "20261128250000", "20261128260000", "20261128400
 //  Le relevé est la photo du dépôt au 29.11 : un objet redéfini plus tard se lit « verschieden » sur sa version d'origine,
 //  et c'est juste. Il doit être nommé ici (sinon ① rougit) ; une ligne dont le fichier ne le redéfinit plus rougit aussi (⑦).
 const SPAETER_GEAENDERT = Object.freeze({
+  // M9 (01.12) policies-initplan (décision M3) : 003800 passe les appels stables de ces deux policies en sous-select (InitPlan).   Rangées dans l'ordre du relevé (version, section, objet).
+  "policy:kraftstoff_beleg_stellvertretend.kbs_select":
+    { version: "20261127140000", datei: "20261201003800_policies_initplan_1201.sql", name: "kbs_select", art: "policy", tabelle: "kraftstoff_beleg_stellvertretend" },
   "koerper:kraftstoff_beleg_stellvertretend_protokollieren(p_aktion text, p_transaktion_id text, p_datei_id text, p_datei_name text, p_datei_groesse bigint, p_sha256 text, p_eingang text, p_begruendung text, p_eingang_am date, p_beleg_datum date, p_beleg_betrag numeric, p_liter numeric, p_abweichung_grund text)":
     { version: "20261127150000", datei: "20261129901700_kraftstoff_beleg_stellvertretend_berliner_tag.sql", name: "kraftstoff_beleg_stellvertretend_protokollieren" },
+  "policy:kraftstoff_beleg_ablehnung.kba_select":
+    { version: "20261128180000", datei: "20261201003800_policies_initplan_1201.sql", name: "kba_select", art: "policy", tabelle: "kraftstoff_beleg_ablehnung" },
 });
 const SPAETER_DETAIL = Object.entries(SPAETER_GEAENDERT).map(([id, x]) => ({ version: x.version, sektion: id.slice(0, id.indexOf(":")), objekt: id.slice(id.indexOf(":") + 1) }));
 const spaeterIn = (v) => SPAETER_DETAIL.filter((d) => d.version === v).length;
@@ -69,13 +74,15 @@ describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-r
   it("③ un objet changé : verschieden = 1 et son détail ; un objet supprimé : fehlt = 1", async () => {
     await db.exec("begin");
     try {
-      await db.exec("alter policy kbs_select on public.kraftstoff_beleg_stellvertretend using (false)");
+      // M9 (01.12) policies-initplan : l'objet changé est un INDEX — les deux policies du relevé sont redéfinies par 003800
+      // (déjà « verschieden » : les changer ne prouverait rien) (hier : alter policy kbs_select … using (false))
+      await db.exec("drop index public.kbs_am_idx; create index kbs_am_idx on public.kraftstoff_beleg_stellvertretend (am)");
       await db.exec("drop index public.kba_am_idx");
       const [summe, detail] = await spiel();
       const z = nach(summe.rows);
-      expect(z["20261127140000"]).toMatchObject({ verschieden: 1, fehlt: 0, gleich: z["20261127140000"].objekte - 1 });
-      expect(z["20261128180000"]).toMatchObject({ fehlt: 1, verschieden: 0 });
-      expect(detail.rows).toEqual([{ version: "20261127140000", sektion: "policy", objekt: "kraftstoff_beleg_stellvertretend.kbs_select" }, ...SPAETER_DETAIL]);
+      expect(z["20261127140000"]).toMatchObject({ verschieden: 1 + spaeterIn("20261127140000"), fehlt: 0, gleich: z["20261127140000"].objekte - 1 - spaeterIn("20261127140000") });
+      expect(z["20261128180000"]).toMatchObject({ fehlt: 1, verschieden: spaeterIn("20261128180000") });
+      expect(detail.rows).toEqual([{ version: "20261127140000", sektion: "index", objekt: "kbs_am_idx" }, ...SPAETER_DETAIL]);
     } finally { await db.exec("rollback"); }
     expect((await spiel())[1].rows).toEqual(SPAETER_DETAIL);
   });
@@ -139,7 +146,8 @@ describe("M02 · relevé des 225 écarts anciens (scripts/betrieb/m02-manifest-r
       expect(o.version, id).toBe(x.version);
       expect(x.datei.slice(0, 14) > x.version, x.datei).toBe(true);
       const t = fs.readFileSync(path.join(MIG, x.datei), "utf8").replace(/--.*$/gm, "");
-      expect(t, x.datei).toMatch(new RegExp(`create\\s+or\\s+replace\\s+function\\s+public\\.${x.name}\\s*\\(`, "i"));
+      if (x.art === "policy") expect(t, x.datei).toMatch(new RegExp(`alter\\s+policy\\s+${x.name}\\s+on\\s+public\\.${x.tabelle}\\s`, "i"));   // M9 (01.12) policies-initplan : une policy redéfinie par ALTER POLICY (hier : fonctions seules)
+      else expect(t, x.datei).toMatch(new RegExp(`create\\s+or\\s+replace\\s+function\\s+public\\.${x.name}\\s*\\(`, "i"));
     }
   });
 });
