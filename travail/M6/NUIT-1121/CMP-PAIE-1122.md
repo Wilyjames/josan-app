@@ -1062,3 +1062,11 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 
 ## M3 · DÉCISION DE LA PROPRIÉTAIRE, 2026-12-01T08:10:19Z, écrite dans la session M3
 « oui, mais après l'écran Leitung et la simulation » : passage réel du moteur Netz AUTORISÉ, mais seulement une fois que l'écran Leitung (netz-leitung-entscheid) est posé ET que la simulation de 4 semaines réelles est faite (verlauf allumé). D'ici là : netz:echtbetrieb_freigabe AUS, testmodus forcé, netz:stufen_1201 AUS.
+
+## M3 · train64 (01.12, 09:45Z) : en prod
+- Front m3/train64 @18c4b02e84 (bundle index-CjFDkRE7.js), base 4e90be66d6. Lots, tous avec relecture indépendante GO : netz-gleichlauf, netz-steuerung-4 et 5, policies-initplan (avec inverse durci), rouges-base-6, M02.
+- Bancs : 752 fichiers sous UTC et sous Berlin. Les rouges de charge, rejoués seuls, sont tous verts. Build 140.
+- Migrations 003300→003800 : staging 09:28Z, prod 09:32Z. Les 49 fonctions netz* sont identiques en staging et en prod (fc59d882) ; les 3 policies aussi (eb9e532d).
+- Staging : cmp IDENTIQUE ; smoke iPhone 12 / Pixel 5 sans erreur ; cron sans notification.
+- Prod : carte INCHANGÉE (1314 / 5c59e14ddcdf) ; cmp IDENTIQUE (4b191f4a) ; +5 : 0 notification, 2 lignes « info Hook ran successfully » ; cron netz-motor 09:45Z succeeded.
+- Aucune clé touchée.
