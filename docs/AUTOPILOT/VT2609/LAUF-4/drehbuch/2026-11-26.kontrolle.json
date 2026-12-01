@@ -686,7 +686,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -833,7 +833,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -918,7 +918,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -1023,7 +1023,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -1176,7 +1176,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -1254,7 +1254,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -1364,7 +1364,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -8840,7 +8840,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:704 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -8987,7 +8987,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:704 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -9074,7 +9074,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:704 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -9182,7 +9182,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:704 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -18521,7 +18521,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    }
   },
   {
@@ -18662,7 +18662,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|ohne-grund|lnDossierRepository.phaseSetzen#kontrolle"
@@ -18741,7 +18741,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
@@ -18841,7 +18841,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
@@ -30972,7 +30972,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_index",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:413"
+      "clefQuelle": "src/modules/projektierung/repository.js:414"
      },
      {
       "was": "état final",
@@ -31007,7 +31007,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_index",
-      "clefQuelle": "src/modules/projektierung/repository.js:413"
+      "clefQuelle": "src/modules/projektierung/repository.js:414"
      },
      "endzustand": "l'index porte une ligne par dossier rangé, une seule fois ; la porte ne lit aucune version de l'appelant : le second onglet, rejoué sur l'état frais, refait le même index et le trouve déjà en place"
     }
@@ -31388,7 +31388,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_regelwerk",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:445"
+      "clefQuelle": "src/modules/projektierung/repository.js:446"
      },
      {
       "was": "état final",
@@ -31425,7 +31425,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_regelwerk",
-      "clefQuelle": "src/modules/projektierung/repository.js:445"
+      "clefQuelle": "src/modules/projektierung/repository.js:446"
      },
      "endzustand": "la couche rangée reste celle du premier onglet (faUeberstandM 10, version 1) ; le second, qui avait lu la version 0 et apporte d'autres valeurs, est refusé « konflikt » avec la version rangée (gespeichert) : pas d'écrasement silencieux"
     }
@@ -31842,7 +31842,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_index",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:347"
+      "clefQuelle": "src/modules/projektierung/repository.js:348"
      },
      {
       "was": "état final",
@@ -31879,7 +31879,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_index",
-      "clefQuelle": "src/modules/projektierung/repository.js:347"
+      "clefQuelle": "src/modules/projektierung/repository.js:348"
      },
      "endzustand": "le dossier rangé reste celui du premier onglet (revision 1) ; le second, qui n'avait rien lu avant cette écriture (stand absent) et apporte un autre contenu, est refusé « konflikt » avec le stand rangé (gespeichert) ; l'écran dit « Dieses Dossier wurde inzwischen an anderer Stelle geändert. Es wird hier nicht mehr gespeichert, bitte neu öffnen. »"
     }
@@ -33957,7 +33957,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:653"
+      "clefQuelle": "src/modules/unterkunft/repository.js:654"
      },
      {
       "was": "état final",
@@ -33994,7 +33994,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:653"
+      "clefQuelle": "src/modules/unterkunft/repository.js:654"
      },
      "endzustand": "les deux jours sont posés dans vt2609-uk-02 : la seconde, rejouée sur l'état frais, relit la liste des maisons avec la Belegung du premier et y ajoute la sienne"
     }
@@ -40629,7 +40629,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -40713,7 +40713,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -40796,7 +40796,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -42852,7 +42852,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -43002,7 +43002,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -43083,7 +43083,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -43188,7 +43188,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.loeschen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✕ Löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -47906,7 +47906,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1176 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -50704,7 +50704,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:537 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:538 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    }
   },
   {
@@ -50860,7 +50860,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:537 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:538 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle",
@@ -50939,7 +50939,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:537 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:538 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle"
@@ -51038,7 +51038,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:537 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:538 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle"
@@ -52260,7 +52260,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:403"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:408"
      },
      {
       "was": "état final",
@@ -52297,7 +52297,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:403"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:408"
      },
      "endzustand": "les deux clés (B01 et B02) portent leur état d'avant : la seconde écriture, sérialisée, relit la carte fraîche (l.398) avant de reposer sa clé, aucune des deux ne perd l'autre"
     }
@@ -58981,7 +58981,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -59126,7 +59126,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -59207,7 +59207,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -59308,7 +59308,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -61331,7 +61331,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_index",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:386"
+      "clefQuelle": "src/modules/projektierung/repository.js:387"
      },
      {
       "was": "état final",
@@ -61368,7 +61368,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_index",
-      "clefQuelle": "src/modules/projektierung/repository.js:386"
+      "clefQuelle": "src/modules/projektierung/repository.js:387"
      },
      "endzustand": "le dossier est supprimé une seule fois ; le second onglet, rejoué sur l'état frais, ne le trouve plus et est refusé « nicht_gefunden » ; une seule ligne projektierung_dossier_geloescht. Si le dossier avait été MODIFIÉ entre-temps au lieu d'être supprimé, le stand périmé serait refusé « konflikt » (l.381) : on ne supprime pas ce qu'un autre vient de changer"
     }
@@ -61755,7 +61755,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_regelwerk",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:470"
+      "clefQuelle": "src/modules/projektierung/repository.js:471"
      },
      {
       "was": "état final",
@@ -61790,7 +61790,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_regelwerk",
-      "clefQuelle": "src/modules/projektierung/repository.js:470"
+      "clefQuelle": "src/modules/projektierung/repository.js:471"
      },
      "endzustand": "la couche est vidée une seule fois (version 2) ; le second onglet, rejoué sur l'état frais, ne trouve plus rien à reprendre et ne trace rien. Si un autre onglet avait entre-temps posé d'autres valeurs, la version périmée serait refusée « konflikt » (l.468)"
     }
@@ -70643,7 +70643,7 @@
     "anker": [
      "pm-aushang-suivi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.aendern : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › ✎ Ändern »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -70730,7 +70730,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:295 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -72041,7 +72041,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:704 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -72829,7 +72829,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
@@ -74933,7 +74933,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
