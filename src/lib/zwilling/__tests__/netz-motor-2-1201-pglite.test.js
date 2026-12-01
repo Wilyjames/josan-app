@@ -34,7 +34,9 @@ const N16 = lies("migrations", "20261201001600_netz_motor_lauf_reserven_3.sql");
 const I15 = lies("rollback", "20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
 const I16 = lies("rollback", "20261201001600_netz_motor_lauf_reserven_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
 /** M9 (01.12) netz-motor-3 : le corps en vigueur = celui du dernier fichier qui le pose (hier : NEU[name]) */
-const zuletzt = (name, alt) => (T32 && korpus(T32, name)) ?? korpus(N16, name) ?? korpus(N15, name) ?? alt;   // M9 (01.12) lot E sur motor-3 : 003200 pose en dernier les deux setters (hier : N16 ?? N15 ?? alt)
+const N34 = (() => { const p = path.join(process.cwd(), "supabase", "migrations"); return ["20261201003600_netz_motor_lauf_4.sql", "20261201003500_netz_motor_schutz_4.sql", "20261201003400_netz_steuerung_4.sql"]
+  .filter((f) => fs.existsSync(path.join(p, f))).map((f) => lies("migrations", f)); })();   // M9 (01.12) netz-steuerung-4 : ticken, schutz, les deux setters reposés après (hier : sans)
+const zuletzt = (name, alt) => N34.map((t) => korpus(t, name)).find((k) => k != null) ?? (T32 && korpus(T32, name)) ?? korpus(N16, name) ?? korpus(N15, name) ?? alt;   // M9 (01.12) netz-steuerung-4 : 003400/003500/003600 d'abord (hier : T32 ?? N16 ?? N15 ?? alt)   // M9 (01.12) lot E sur motor-3 : 003200 pose en dernier les deux setters (hier : N16 ?? N15 ?? alt)
 /** le corps (prosrc) d'une fonction tel qu'un fichier le pose */
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);

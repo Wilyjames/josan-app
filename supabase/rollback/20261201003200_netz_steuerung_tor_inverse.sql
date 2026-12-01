@@ -8,6 +8,9 @@ begin
   if coalesce((select c.value ->> 'netz:steuerung_1201' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     raise exception 'Inverse 20261201003200 refusé : netz:steuerung_1201 est an' using errcode = '55000';
   end if;
+  if to_regprocedure('public.netz_steuerung_zurueck(integer,text,uuid)') is not null then   -- M9 (01.12) netz-steuerung-4 (6) : sinon la garde par jeton de 003400 tomberait sans 003400 (hier : sans)
+    raise exception 'Inverse 20261201003200 refusé : zuerst das Inverse von 20261201003400 spielen' using errcode = '55000';
+  end if;
 end
 $inv$;
 
