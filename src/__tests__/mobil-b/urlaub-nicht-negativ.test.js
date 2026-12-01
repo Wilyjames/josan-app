@@ -43,13 +43,14 @@ describe("Urlaub · Anspruch et Genommen ≥ 0 (nouvelles saisies)", () => {
 
   it("AN : une valeur STOCKÉE négative n'est ni relue ni réécrite — sa case est bornée à elle-même (M9 01.12 f1, hier : aucune borne)", () => {
     an();
-    const faelle = [["-3", "-3"], ["-0.5", "-0.5"], ["−2", "-2"], ["-1,5", "-1.5"], [-4, "-4"], ["-0.1234567", "-0.123457"]];
+    const faelle = [["-3", "-3"], ["-0.5", "-0.5"], ["−2", "-2"], ["-1,5", "-1.5"], [-4, "-4"], ["-0.1234567", "-0.123457"], ["-0.1234564", "-0.1234564"]];   // M9 (01.12) R2 : + -0.1234564, bornée à ELLE-MÊME (hier : "-0.123456", plus haut que la valeur stockée)
     for (const [b, min] of faelle) expect(urlaubMinNull(b), String(b)).toBe(min);
     // la valeur stockée elle-même passe sa borne (telle que la case l'affiche et la relit) : rien n'est réécrit au blur
     for (const [b] of faelle) {
       const n = Number(String(b).replace(",", ".").replace("−", "-"));
       const affiche = zahlAnzeige(n, { nachkomma: 6, punktIstDezimal: true });
       expect(zahlEingabeLesen(affiche, opt(urlaubMinNull(b))).fehler, String(b)).toBe("");
+      expect(Number(urlaubMinNull(b)) <= n, String(b)).toBe(true);   // M9 (01.12) R2 : la valeur stockée EXACTE est au-dessus de sa borne (hier : -0.1234564 < -0.123456)
     }
     // plus bas que la valeur stockée : refusé ; entre elle et 0, ou au-dessus : accepté
     expect(zahlEingabeLesen("-9", opt(urlaubMinNull("-3"))).wert).toBeNull();
@@ -65,6 +66,10 @@ describe("Urlaub · Anspruch et Genommen ≥ 0 (nouvelles saisies)", () => {
   it("l'écran : la borne sur Anspruch et Genommen, jamais sur Übertrag ; la valeur affichée ne change pas", () => {
     expect(SRC).toContain("min={urlaubMinNull((entwurf.basis || {}).anspruch)} value={entwurf.anspruch}");
     expect(SRC).toContain("min={urlaubMinNull((entwurf.basis || {}).genommen)} value={entwurf.genommen}");
+    // M9 (01.12) R2 : sur les deux cases, un refus rend la valeur stockée EXACTE (vorherExakt, sous la clé) ; nulle part ailleurs
+    expect(SRC.split("vorherExakt={urlaubNichtNegativAn() || undefined}").length - 1).toBe(2);
+    expect(SRC).toMatch(/value=\{entwurf\.anspruch\} vorherExakt=\{urlaubNichtNegativAn\(\) \|\| undefined\}/);
+    expect(SRC).toMatch(/value=\{entwurf\.genommen\} vorherExakt=\{urlaubNichtNegativAn\(\) \|\| undefined\}/);
     expect(SRC).toContain('<ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.uebertrag}');
     expect(SRC).not.toMatch(/min=\{urlaubMinNull\([^)]*uebertrag/);
     // ZahlFeld avec ou sans borne rend la même case pour une même valeur (rien n'est réécrit à l'ouverture)

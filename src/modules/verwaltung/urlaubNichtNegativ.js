@@ -24,8 +24,10 @@ export function urlaubMinNull(basisWert) {
 }
 // M9 (01.12) f1 — la valeur stockée telle que la case l'AFFICHE puis la RELIT (ZahlFeld punktIstDezimal, six décimales) :
 //  « -0.1234567 » s'affiche « -0,123457 » ; une borne à -0.1234567 refuserait la valeur affichée elle-même au blur.
+//  M9 (01.12) R2 : et jamais au-dessus de la valeur stockée exacte. Ce qui part après un refus : la valeur stockée EXACTE
+//  (ZahlFeld vorherExakt, posé par la case sous la clé), jamais l'affichée arrondie.
 function urlaubAngezeigt(n) {
   const opt = { nachkomma: 6, punktIstDezimal: true };
   const w = zahlEingabeLesen(zahlAnzeige(n, opt), opt).wert;
-  return String(typeof w === "number" && Number.isFinite(w) ? Math.min(w, 0) : n);
+  return String(typeof w === "number" && Number.isFinite(w) ? Math.min(w, n, 0) : n);   // M9 (01.12) R2 : la borne laisse passer ET l'affichée relue ET la valeur stockée exacte (hier : min(w, 0) — -0.1234564 s'affiche « -0,123456 », borne -0.123456, la stockée elle-même en dessous)
 }
