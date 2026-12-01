@@ -43,3 +43,8 @@ Der Wechsel echt → Testmodus → echt eröffnet eine **neue Epoche** (`2026120
 wird nachgeholt. Das ist **gewollt**: wer in den Testmodus geht, nimmt den Motor aus dem echten Betrieb; beim Zurückkommen
 läutet nicht die ganze Leiter von gestern auf einmal. Einsprüche und Ablehnungen bleiben für die ganze Episode des Schritts
 gültig (netz-motor-3 B). Eine bloße Unterbrechung (Schlüssel aus/an, Ausfall > 2 h) ist dagegen **kein** Schnitt.
+
+## Nachbesserung 6 (Los „netz-steuerung-6“, 01.12, M9)
+Le réglage `testmodus: false` exige désormais la clé `netz:echtbetrieb_freigabe` = « an » (décision écrite de la
+propriétaire ; sinon 55000, `20261201003900`). Fiche `netz-echtbetrieb-freigabe-1201.md`. Retour arrière du moteur :
+moteur ET testmodus éteints avant les inverses 003500 / 003600 / 004000 (`netz-motor-1201.md`, « Nachbesserung 6 » (5)).

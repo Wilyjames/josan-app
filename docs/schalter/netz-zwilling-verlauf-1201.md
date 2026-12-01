@@ -101,3 +101,10 @@ Kein neuer Schlüssel.
   (le jumeau) ; **un rouge bloque la pose**.
 - **(d) Clés AUS** : `netz:steuerung_1201`, `netz:zwilling_verlauf_1201` et les clés client (`zwilling:steuerung_1201`)
   restent AUS ; le réglage **`testmodus=false` est interdit** jusqu'à une décision écrite de la propriétaire.
+
+## Nachbesserung 6 (Los „netz-steuerung-6“, 01.12, M9)
+
+`20261201003900` : `einstellungen.werte` du verlauf est pseudonymisé comme quelle / signal / anlass (même sel, chaînes et
+clés d'objet ; `netz_zwilling_pseudo_werte`), et `netz_motor_einstellungen_setzen` refuse tout uuid dans les valeurs. `stand`
+inchangé (md5 du verlauf sans pseudonymes). `20261201004000` : l'ordre à égalité de ⓒ ⓓ ⓕ ⓖ ne dépend plus des uuid ; le
+jumeau suit (détails : `netz-motor-1201.md` et `netz-steuerung-1201.md`, « Nachbesserung 6 »). Clé inchangée, RESTE AUS.

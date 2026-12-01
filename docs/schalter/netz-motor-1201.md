@@ -145,3 +145,31 @@ Aucune migration du moteur dans ce lot (la Steuerung seule : `20261201003700`, v
   (le jumeau) ; **un rouge bloque la pose**.
 - **(d) Clés AUS** : `netz:steuerung_1201`, `netz:zwilling_verlauf_1201` et les clés client (`zwilling:steuerung_1201`)
   restent AUS ; le réglage **`testmodus=false` est interdit** jusqu'à une décision écrite de la propriétaire.
+
+## Nachbesserung 6 (Los „netz-steuerung-6“, 01.12, M9) — réserves de la relecture M3
+
+- **(3) `20261201004000_netz_motor_lauf_6.sql` — le dernier départage sans uuid (8c).** `netz_motor_ticken` (corps de 003600,
+  quatre lignes `order by`) : à égalité de temps (lignes nées du même passage : `now()`), ⓒ, ⓓ, ⓕ et ⓖ départagent par
+  Ablauf, étape (`nr`), `anlass` (et `quelle` en ⓓ) **sans leurs uuid** (`regexp_replace` des formes 8-4-4-4-12 / 32 hex
+  et des jetons `pt_…`), puis en ⓖ `aktion` et `palier` — au lieu de l'uuid de l'étape puis du geste (hier : le geste qui
+  passait sous le plafond était choisi par un uuid tiré au hasard). Le jumeau (`reglerSimulation.js`, `ohneKennung` /
+  `ohneUuid`) applique le même ordre : il voit l'anlass pseudonymisé, le serveur en clair, les deux comparent la même chaîne
+  (`collate "C"` = l'ordre de `<` en JavaScript sur ces caractères ASCII). **Ce qui reste un uuid, et pourquoi** : en tout
+  dernier l'id (ⓒ ⓓ ⓕ), ou `vorgang_id` puis l'id du geste (ⓖ), pour un ordre total ; il ne départage plus que deux lignes
+  qui ne diffèrent QUE par un uuid (même Ablauf, même étape, même anlass à un uuid près) — aucune autre donnée ne les
+  distingue, et ces tables n'ont aucune colonne de création ordonnée (séquence, horloge par ligne) ; en ajouter une
+  toucherait des tables posées. Le jumeau y garde l'ordre de création. Weiterhin 28 Funktionen `netz_motor_%`.
+- **(2) Echter Betrieb** : `netz_motor_einstellungen_setzen('{"testmodus": false}', …)` (étape « Einschalten » plus haut)
+  exige désormais `netz:echtbetrieb_freigabe` = « an » (décision écrite de la propriétaire ; sinon 55000). Fiche
+  `netz-echtbetrieb-freigabe-1201.md`.
+- **(5) Retour arrière : éteindre le moteur ET le testmodus AVANT les inverses de 003500 / 003600** (et de 004000) :
+  1. Cron arrêté (`select cron.unschedule('netz-motor')`) puis **toutes** les clés `netz:*` AUS (`netz:motor_1201`,
+     `netz:testmodus_1201`, `netz:stufen_1201`, `netz:echtbetrieb_freigabe`, …) — les inverses 003500 / 003600 / 004000
+     refusent (55000) sinon ;
+  2. le **réglage** `testmodus` remis à `true` (par la Steuerung : une descente, libre, versionnée) — aucun réel en cours
+     quand le corps d'avant revient ; un rallumage ultérieur repart en test ;
+  3. ensuite seulement : inverse 004000 → 003600 → 003500 → (001600 → 001500, voir « Nachbesserung 4 » (5)). L'inverse de
+     003600 refuse tant que 004000 est posée. Après l'inverse 004000, revenir aussi au jumeau d'avant (git) — sinon le banc
+     gleichlauf peut diverger à égalité.
+- Bancs : `src/lib/zwilling/__tests__/netz-steuerung-6-1201-pglite.test.js` (3)(4), `netz-zwilling-gleichlauf-1201-pglite.test.js`
+  (OBLIGATOIRE, vert UTC et Berlin), `netz-motor-1201/3-1201-pglite.test.js`, `netz-steuerung-4-1201-pglite.test.js`.

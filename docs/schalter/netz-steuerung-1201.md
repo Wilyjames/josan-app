@@ -109,3 +109,36 @@ dans `supabase/rollback/`. Aucune clé neuve.
   restent. L'inverse de 003400 refuse désormais tant que 003700 est posée. Ordre : 003700 → 003400 → 003300 → 003200 → 003100.
 - Bancs : `netz-steuerung-5-1201-pglite.test.js` (a), `netz-steuerung.test.jsx` / `netz-steuerung-aus.test.jsx` (b),
   voisins `netz-steuerung-4-1201-pglite.test.js`, `netz-steuerung-1201-pglite.test.js`.
+
+## Nachbesserung 6 (Los „netz-steuerung-6“, 01.12, M9) — réserves de la relecture M3
+
+Migrations `20261201003900_netz_steuerung_6.sql` (Steuerung / verlauf) et `20261201004000_netz_motor_lauf_6.sql` (moteur,
+voir `netz-motor-1201.md`), inverses dans `supabase/rollback/`. **Clé neuve** : `netz:echtbetrieb_freigabe` (AUS ; fiche
+`netz-echtbetrieb-freigabe-1201.md`). Les autres clés ne bougent pas et restent AUS.
+- **(1) Les valeurs du réglage sans uuid en clair — les deux verrous.** À l'écriture, `netz_motor_einstellungen_setzen`
+  refuse (22023 « keine Kennung (uuid) in den Einstellungen ») toute valeur dont le texte porte une forme d'uuid (8-4-4-4-12
+  ou 32 hex) : `schutz_extra`, `schritt_ende` (clé et `quelle`), `leitung_funktion`, toute chaîne — un réglage se fait par
+  Ablauf, étape, type de signal, jamais par personne ni par ligne. À la lecture, `netz_zwilling_verlauf_roh` rend
+  `einstellungen.werte` par `netz_zwilling_pseudo_werte` (neuve) : chaque chaîne et chaque clé d'objet passe par
+  `netz_zwilling_pseudo(…, sel)` — le MÊME sel que quelle / signal / anlass de la même réponse, donc un `schutz_extra`
+  écrit avant ce lot reste égal au jeton du signal (le jumeau juge « extra » à l'identique). Sel null = valeurs inchangées :
+  l'empreinte `stand` = md5(roh(tage, null)) **garde exactement sa définition** (003400 (2) inchangé, jumeau inchangé).
+  Raison des deux : le refus protège ce qui sera écrit ; la pseudonymisation ce qui l'a été avant, et une écriture directe
+  de la clé de service (qui reste admin). `netz_steuerung_versionen()` rend toujours les valeurs telles qu'écrites (lecture
+  de la Leitung, hors verlauf) : depuis 003900 elles ne peuvent plus porter d'uuid.
+- **(2) Condition 2(d) tenue au serveur.** `netz_motor_einstellungen_setzen` refuse `{ "testmodus": false }` (55000
+  « Echtbetrieb nicht freigegeben … ») tant que `netz:echtbetrieb_freigabe` n'est pas « an » — donc aussi
+  `netz_steuerung_anwenden` et `netz_steuerung_zurueck` (qui l'appellent). `testmodus: true` reste libre (descente).
+- **(4) L'empreinte bouge à chaque passage du moteur.** `stand` est le md5 de TOUT l'état d'entrée (journal des gestes,
+  étapes, propositions, réglages, niveaux, dossiers, jour). Sous testmodus, chaque passage de `netz_motor_ticken` (toutes
+  les 15 minutes) qui écrit un geste simulé, ferme une étape à blanc ou en observe une nouvelle change ce journal, donc
+  l'empreinte ; le changement de jour aussi. Une simulation annoncée avant un passage et appliquée après est refusée :
+  **PT409 « Stand des Netzes … geändert »** (à l'annonce comme à l'application). C'est voulu (la simulation porte sur
+  l'état exact) ; conduite : simuler et appliquer dans la même fenêtre de 15 minutes, et sur PT409 recharger, re-simuler.
+- **Inverse 003900** (jamais joué d'office) : refuse 55000 tant qu'une clé `netz:*` est « an » ; rend `netz_zwilling_verlauf_roh`
+  (003300) et `netz_motor_einstellungen_setzen` (003400) à l'octet, `netz_zwilling_pseudo_werte` tombe. Les inverses de
+  003400 et 003300 refusent désormais tant que 003900 est posée. **Ordre complet du retour** : 004000 → 003900 → 003700 →
+  003600 → 003500 → 003400 → 003300 → 003200 → 003100 → 003000 (avant 003500 / 003600 : moteur et testmodus éteints, voir
+  `netz-motor-1201.md`, « Nachbesserung 6 »).
+- Bancs : `src/lib/zwilling/__tests__/netz-steuerung-6-1201-pglite.test.js` (rouge sans 003900 / 004000 et sans le jumeau de
+  ce lot, vert avec) ; voisins `netz-steuerung-4/5-1201-pglite`, `netz-steuerung-1201-pglite`, `netz-zwilling-gleichlauf-1201-pglite`.

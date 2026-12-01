@@ -2452,6 +2452,16 @@
    "fiche": "docs/schalter/netz-steuerung-1201.md",
    "migration": "20261201003100_netz_steuerung.sql",
    "bemerkung": "01.12 (M9, Netz étape 6, lot E) : AUS (clé absente) = les RPC netz_steuerung_* répondent 55000, rien d'autre lu. AN = la Leitung (netz:motor_1201 requis) applique un réglage seulement avec une simulation récente du même réglage (même personne, même état, 30 min, usage unique ; sinon 55000), motif obligatoire, chaque changement = une version (qui, quand, pourquoi), Zurücksetzen = nouvelle version. Sous la clé, netz_motor_einstellungen_setzen et netz_motor_stufe_setzen refusent l'appel direct (55000, 20261201003200 : une ligne de garde sur le corps de 001300). Écran : clé client zwilling:steuerung_1201. Lot netz-steuerung-4 (20261201003400, même clé) : simulation liée à l'état serveur (empreinte du verlauf recalculée à l'annonce et à l'application, PT409 sinon ; netz:zwilling_verlauf_1201 requis) ; Zurücksetzen libre seulement en descente, sinon simulation exigée (zurueck(int, text, uuid)) ; garde des setters par jeton à usage unique (table netz_steuerung_freigaben) au lieu de set_config ; service_role reste admin. Lot netz-steuerung-5 (20261201003700, même clé ; conditions de M3 pour la voie par empreinte) : la version journalise ENSEMBLE l'empreinte (verlauf_stand), les nombres annoncés (ergebnis) et le réglage simulé tel que reçu (simuliert_werte / simuliert_stufen) ; les nombres sont calculés par le jumeau dans le navigateur, pas par le serveur. Banc netz-zwilling-gleichlauf-1201-pglite OBLIGATOIRE pour tout lot touchant netz_motor_ticken ou reglerSimulation.js (rouge = pas de pose). RESTE AUS (ainsi que netz:zwilling_verlauf_1201 et la clé client zwilling:steuerung_1201) ; testmodus=false interdit jusqu'à une décision écrite de la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:echtbetrieb_freigabe",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-echtbetrieb-freigabe-1201.md",
+   "migration": "20261201003900_netz_steuerung_6.sql",
+   "bemerkung": "01.12 (M9, lot netz-steuerung-6, réserve M3 (2) : condition 2(d) tenue au serveur) : AUS (clé absente) = netz_motor_einstellungen_setzen refuse { testmodus: false } (55000), donc aussi netz_steuerung_anwenden / netz_steuerung_zurueck qui l'appellent ; testmodus: true reste libre. AN = seulement sur la DÉCISION ÉCRITE de la propriétaire (puis GO M3) : le réglage testmodus=false redevient possible (toujours par la Steuerung, simulé, versionné). La clé n'éteint rien d'elle-même : la remettre AUS n'arrête pas un réel déjà posé (remettre testmodus à true par la Steuerung, une descente). Le service_role reste admin (écriture directe de la table). RESTE AUS."
   }
  ]
 }
