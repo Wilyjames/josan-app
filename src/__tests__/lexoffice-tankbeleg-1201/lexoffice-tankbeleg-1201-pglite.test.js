@@ -13,6 +13,9 @@
 //       401 → 24 h, 4xx → aufgegeben, voucher gardé (seul l'upload repart), erreur assainie ; un passage complet du
 //       noyau (fetch simulé) n'envoie qu'UNE fois ;
 //   (5b) Teile (miroir inventé) ; (5d) Teile par le VRAI KV sous la garde du hotfix 20261201005000 (clé AN) ;
+//   (5e) acceptation RETIRÉE (005130, re-décisions du hotfix) : Teil abgelehnt avant la Freigabe → verworfen (55000,
+//        jamais réclamé) ; redécidé geprüft → la même ligne repart ; après l'envoi : marque, jamais un 2e voucher ;
+//        montant corrigé suivi ; bail en cours respecté ; ersetzen (id neuf = ligne neuve) ; Beleg ablehnen ; AUS inerte ;
 //   (6) RLS : Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung lisent ; MA, Büro, Einsatzleitung, anon non ; aucune
 //       écriture client ; anon n'exécute rien ; definer + search_path '' ;
 //   (7) inverse : 55000 sous la clé, 55000 si la table n'est pas vide, puis passe avec l'accord explicite.
@@ -33,6 +36,7 @@ const lies = (d, f) => {
 const I43 = lies("rollback", "20261201005100_kraftstoff_lexoffice_tankbeleg_inverse.sql");
 const I431 = lies("rollback", "20261201005110_kraftstoff_lexoffice_cron_inverse.sql");
 const I4320 = lies("rollback", "20261201005120_kraftstoff_lexoffice_bearbeiten_inverse.sql");
+const I4330 = lies("rollback", "20261201005130_kraftstoff_lexoffice_rueckzug_inverse.sql");
 const CLE = "kraftstoff:lexoffice_1201";
 const Q = "state:fuelreq";
 const nr = (id, n = 10) => "TB-" + crypto.createHash("sha256").update(id, "utf8").digest("hex").slice(0, n);
@@ -129,8 +133,13 @@ describe("lexoffice · (2) clé AN : une ligne par VRAIE acceptation, jamais d'h
     await pruefen("b1", { belegBetrag: 60.1, geprueftAm: "2026-12-02T08:00:00Z" });
     expect(await anzahl()).toBe(1);
     expect(await zeile("b1")).toMatchObject({ status: "gesendet", betrag_gesendet: "58.40", betrag_aktuell: "60.10", voucher_nummer: nr("b1") });
-    await pruefen("b1", { belegBetrag: 99.99, geprueftAm: "2026-12-02T08:00:00Z" });   // rejeu du miroir, daten changées
+    await pruefen("b1", { belegBetrag: 60.1, notiz: "rejeu", geprueftAm: "2026-12-02T08:00:00Z" });   // rejeu du miroir, daten changées, même montant
     expect(await zeile("b1")).toMatchObject({ status: "gesendet", betrag_aktuell: "60.10" });
+    // 005130 : un montant corrigé SANS transition (geprueft → geprueft) est suivi — jamais un envoi, seulement la pastille
+    await pruefen("b1", { belegBetrag: 99.99, geprueftAm: "2026-12-02T08:00:00Z" });
+    expect(await zeile("b1")).toMatchObject({ status: "gesendet", betrag_gesendet: "58.40", betrag_aktuell: "99.99" });
+    expect(await anzahl()).toBe(1);
+    await pruefen("b1", { belegBetrag: 60.1, geprueftAm: "2026-12-02T08:00:00Z" });
     await q("update public.kraftstoff_lexoffice_belege set status = 'wartet_freigabe', lexoffice_voucher_id = null where beleg_id = 'b1'");
   });
 
@@ -453,9 +462,14 @@ describe("lexoffice · (5d) chemin RÉEL à Teile : KV state:fuelreq sous la gar
     transaktionen: [{ id: "tx-kvt", anfrageId: "an-kvt", maId: "ma-kvt", betrag: 60 }],
     belege: [{ id: "kvt", transaktionId: "tx-kvt", dateiId: "f-kt1", dateien: teile.flatMap((t) => t.dateien), dateienSha256: [], betragGesendet: 60, betragAusgezahlt: 60,
       status: "eingereicht", verbuchtDifferenz: 0, createdAt: "2026-11-30T09:00:00Z",
-      belegBetrag: Math.round(teile.filter((t) => t.status === "geprueft").reduce((s, t) => s + t.betragGeprueft, 0) * 100) / 100, teile, ...beleg }],
+      // l'invariant de 20261201005010 : Σ de ce qui compte (geprueft : betragGeprueft ; abgelehnt : 0 ; sinon la saisie)
+      belegBetrag: Math.round(teile.reduce((s, t) => s + (t.status === "geprueft" ? t.betragGeprueft : t.status === "abgelehnt" ? 0 : t.betrag), 0) * 100) / 100,
+      teile, ...beleg }],
     bewegungen: [], konten: {}, lohnabzuege: [], rueckzahlungen: [] });
-  const schreiben = (v) => q("update public.app_state set value = $2 where key = $1", [Q, v]);
+  const schreiben = async (v) => {   // l'écriture réelle du KV (un upsert : la ligne existe ou non selon l'ordre des blocs)
+    const n = await q("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value returning key", [Q, v]);
+    expect(n).toHaveLength(1);
+  };
   const reihen = () => q("select teil_id, status, voucher_nummer, betrag_gesendet, datei_ids, beleg_datum::text d from public.kraftstoff_lexoffice_belege where beleg_id = 'kvt' order by id");
   beforeAll(async () => {
     await schalter({ "kraftstoff:mehrere_belege_1201": "an" });
@@ -478,12 +492,140 @@ describe("lexoffice · (5d) chemin RÉEL à Teile : KV state:fuelreq sous la gar
     expect(await reihen()).toHaveLength(1);
     expect(await zeile("kvt")).toBeUndefined();   // jamais d'unité « Beleg entier » pour un Beleg à Teile
   });
+  it("re-décision par le VRAI KV (entscheidungen[]) : abgelehnt avant la Freigabe → verworfen ; geprüft de nouveau → la même ligne ; ersetzen (ersetzteTeile) → id neuf = ligne neuve", async () => {
+    const t2ab = { ...TK("kt2", { ocrTickets: [] }), status: "abgelehnt" };
+    const g1 = G(TK("kt1"), 27.35, "2026-12-01T09:00:00Z");
+    await schreiben(S([g1, t2ab]));   // « Prüfung wieder öffnen » : le Beleg redevient eingereicht
+    const ab1 = { ...TK("kt1"), status: "abgelehnt", ablehnung: { grund: "unleserlich" },
+      entscheidungen: [{ status: "geprueft", betragGeprueft: 27.35, geprueftAm: "2026-12-01T09:00:00Z", geprueftVon: "Probe KM", geaendertAm: "2026-12-01T10:00:00Z" }] };
+    await schreiben(S([ab1, t2ab]));
+    expect((await zeile("kvt", "kt1")).status).toBe("verworfen");
+    expect(await freigeben("kraftstoff", "kvt", "kt1")).toMatch(/^55000/);
+    const g1b = { ...G(TK("kt1"), 26, "2026-12-01T11:00:00Z"), entscheidungen: [...ab1.entscheidungen, { status: "abgelehnt", geaendertAm: "2026-12-01T11:00:00Z" }] };
+    await schreiben(S([g1b, t2ab]));
+    expect(await zeile("kvt", "kt1")).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "26.00", voucher_nummer: nr("kt1"), zurueckgezogen_am: null });
+    // ersetzen stellvertretend : les deux Teile archivés, UN Teil neuf geprüft (id neuf)
+    const neu = G(TK("kt9", { betrag: 40 }), 40, "2026-12-01T12:00:00Z");
+    await schreiben(S([neu], { ersetzteTeile: [g1b, t2ab], dateiId: "f-kt9" }));
+    expect((await zeile("kvt", "kt1")).status).toBe("verworfen");
+    expect(await zeile("kvt", "kt9")).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "40.00", voucher_nummer: nr("kt9") });
+    expect((await reihen()).map((r) => r.teil_id)).toEqual(["kt1", "kt9"]);
+  });
   it("la garde du hotfix refuse (23514) une écriture incohérente : la file ne bouge pas", async () => {
     const vor = await reihen();
     const g2 = G(TK("kt2"), 10, "2026-12-01T13:00:00Z");
-    const r = await q("update public.app_state set value = $2 where key = $1", [Q, S([G(TK("kt1"), 27.35, "2026-12-01T09:00:00Z"), g2], { belegBetrag: 99 })]).catch((e) => e.code);
+    const r = await q("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [Q, S([G(TK("kt1"), 27.35, "2026-12-01T09:00:00Z"), g2], { belegBetrag: 99 })]).catch((e) => e.code);
     expect(r).toBe("23514");
     expect(await reihen()).toEqual(vor);
+  });
+});
+
+describe("lexoffice · (5e) acceptation RETIRÉE (20261201005130) : re-décisions, ersetzen, Beleg ablehnen", () => {
+  const holen = (n = 50) => als("service", `select public.kraftstoff_lexoffice_holen(${n}) r`);
+  const T = (id, x = {}) => ({ id, dateien: ["f-" + id], betrag: 30, status: "eingereicht", ocrTickets: [{ datum: "2026-11-29" }], ...x });
+  const G = (id, b, x = {}) => T(id, { status: "geprueft", betragGeprueft: b, geprueftAm: "2026-12-01T09:00:00Z", ...x });
+  const A = (id, x = {}) => T(id, { status: "abgelehnt", ablehnung: { grund: "unleserlich" }, ...x });
+  const setze = (beleg, teile, x = {}) => spiegel("belege", beleg, BASIS(beleg, { status: "eingereicht", teile, ...x }));
+  const z = (beleg, teil) => eins(`select status, betrag_gesendet, betrag_aktuell, voucher_nummer, zurueckgezogen_am is not null zurueck,
+    freigegeben_am is not null frei from public.kraftstoff_lexoffice_belege where beleg_id = $1 and teil_id is not distinct from $2`, [beleg, teil]);
+  const nZeilen = async (beleg) => Number((await eins("select count(*)::int n from public.kraftstoff_lexoffice_belege where beleg_id = $1", [beleg])).n);
+  const meine = async (beleg) => ((await holen()) || []).filter((a) => a.beleg_id === beleg);
+  const senden = async (beleg, teil) => {
+    const id = Number((await eins("select id from public.kraftstoff_lexoffice_belege where beleg_id = $1 and teil_id is not distinct from $2", [beleg, teil])).id);
+    return als("service", "select public.kraftstoff_lexoffice_ergebnis($1, 'gesendet', null, null, $2, $3::jsonb) r",
+      [id, "0a739052-ce80-4ae6-a276-34524eec43b1", JSON.stringify({ ["f-" + teil]: true })]);
+  };
+  beforeAll(async () => {
+    await schalter({ [CLE]: "an" });
+    await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where status in ('wartet_freigabe', 'wartet', 'fehler')");
+    for (const id of ["rz1", "rz2", "rz3", "rz4", "rz5", "rz7"]) await belegAnlegen(id, { teile: [] });
+  });
+
+  it("Teil geprüft puis abgelehnt AVANT la Freigabe → « verworfen » : Freigabe et correction 55000, 5 passages du worker sans rien", async () => {
+    await setze("rz1", [G("ra", 20)]);
+    expect(await z("rz1", "ra")).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "20.00", zurueck: false });
+    await setze("rz1", [A("ra", { entscheidungen: [{ status: "geprueft", betragGeprueft: 20 }] })]);
+    expect(await z("rz1", "ra")).toMatchObject({ status: "verworfen", zurueck: true });
+    expect(await freigeben("kraftstoff", "rz1", "ra")).toMatch(/^55000/);
+    expect(await als("chefin", "select public.kraftstoff_lexoffice_bearbeiten('rz1', 'ra', 'X', 1) r")).toMatch(/^55000/);
+    for (let i = 0; i < 5; i += 1) expect(await meine("rz1")).toEqual([]);
+    expect(await z("rz1", "ra")).toMatchObject({ status: "verworfen" });
+  });
+  it("redécidé geprüft → la MÊME ligne repart en « wartet_freigabe » (valeurs actuelles, nouvelle Freigabe) ; puis UN envoi", async () => {
+    await setze("rz1", [G("ra", 22.5, { entscheidungen: [{ status: "geprueft", betragGeprueft: 20 }, { status: "abgelehnt" }] })]);
+    expect(await z("rz1", "ra")).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "22.50", betrag_aktuell: "22.50", zurueck: false, frei: false, voucher_nummer: nr("ra") });
+    expect(await nZeilen("rz1")).toBe(1);
+    expect(await freigeben("kraftstoff", "rz1", "ra")).toMatchObject({ status: "wartet", schon: false });
+    const a = await meine("rz1");
+    expect(a).toHaveLength(1);
+    expect(a[0]).toMatchObject({ teil_id: "ra", betrag: 22.5, voucher_nummer: nr("ra") });
+    expect(await senden("rz1", "ra")).toBe("gesendet");
+  });
+  it("APRÈS l'envoi : abgelehnt → le statut reste « gesendet », marqué ; re-geprüft à un autre montant → la même ligne, « Betrag geändert », jamais un 2e voucher", async () => {
+    await setze("rz1", [A("ra")]);
+    expect(await z("rz1", "ra")).toMatchObject({ status: "gesendet", zurueck: true });
+    await setze("rz1", [G("ra", 25)]);
+    expect(await z("rz1", "ra")).toMatchObject({ status: "gesendet", betrag_gesendet: "22.50", betrag_aktuell: "25.00", zurueck: false });
+    expect(await nZeilen("rz1")).toBe(1);
+    expect(await meine("rz1")).toEqual([]);
+  });
+  it("montant geprüft corrigé (geprueft → geprueft) : avant la Freigabe le montant à envoyer suit ; après l'envoi, betrag_aktuell seul", async () => {
+    await setze("rz2", [G("rb", 10)]);
+    await setze("rz2", [G("rb", 12)]);
+    expect(await z("rz2", "rb")).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "12.00", betrag_aktuell: "12.00" });
+    await freigeben("kraftstoff", "rz2", "rb");
+    expect((await meine("rz2"))[0]).toMatchObject({ betrag: 12 });
+    expect(await senden("rz2", "rb")).toBe("gesendet");
+    await setze("rz2", [G("rb", 14)]);
+    expect(await z("rz2", "rb")).toMatchObject({ status: "gesendet", betrag_gesendet: "12.00", betrag_aktuell: "14.00" });
+    expect(await nZeilen("rz2")).toBe(1);
+  });
+  it("libérée puis retirée : sans bail → « verworfen » ; pendant le bail du worker → il finit, un échec SANS voucher la ferme, jamais reprise", async () => {
+    await setze("rz3", [G("rc", 5), G("rd", 6)]);
+    await freigeben("kraftstoff", "rz3", "rc");
+    const a = await meine("rz3");   // rc réclamée : bail de 10 min
+    expect(a.map((x) => x.teil_id)).toEqual(["rc"]);
+    await freigeben("kraftstoff", "rz3", "rd");   // rd libérée, pas réclamée
+    await setze("rz3", [A("rc"), A("rd")]);
+    expect(await z("rz3", "rd")).toMatchObject({ status: "verworfen", zurueck: true });
+    expect(await z("rz3", "rc")).toMatchObject({ status: "wartet", zurueck: true });   // jamais basculée sous le worker
+    expect(await als("service", "select public.kraftstoff_lexoffice_ergebnis($1, 'fehler', 'voruebergehend', 'http:503') r", [a[0].id])).toBe("verworfen");
+    await q("update public.kraftstoff_lexoffice_belege set naechster_versuch = now() - interval '1 hour' where beleg_id = 'rz3'");
+    expect(await meine("rz3")).toEqual([]);
+  });
+  it("ersetzen stellvertretend : les Teile d'avant passent dans ersetzteTeile → non envoyés « verworfen » ; la pièce neuve (id neuf) geprüft = SA ligne", async () => {
+    await setze("rz4", [G("re", 15), T("rf")]);
+    expect(await nZeilen("rz4")).toBe(1);
+    await setze("rz4", [G("rg", 40)], { ersetzteTeile: [G("re", 15), T("rf")] });
+    expect(await z("rz4", "re")).toMatchObject({ status: "verworfen" });
+    expect(await z("rz4", "rg")).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "40.00", voucher_nummer: nr("rg") });
+    expect(await nZeilen("rz4")).toBe(2);
+  });
+  it("Beleg ablehnen en entier : ses Teile partent dans ablehnungen[*].teile → la ligne non envoyée « verworfen »", async () => {
+    await setze("rz5", [G("rh", 9)]);
+    await spiegel("belege", "rz5", BASIS("rz5", { status: "fehlt", ablehnungen: [{ grund: "unleserlich", teile: [G("rh", 9)] }] }));
+    expect(await z("rz5", "rh")).toMatchObject({ status: "verworfen", zurueck: true });
+  });
+  it("Beleg SANS Teile : Prüfung rouverte avant la Freigabe → « verworfen » ; geprüft de nouveau → « wartet_freigabe », montant actuel", async () => {
+    await belegAnlegen("rz6");
+    await pruefen("rz6", { belegBetrag: 33 });
+    expect(await z("rz6", null)).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "33.00" });
+    await spiegel("belege", "rz6", BASIS("rz6", { status: "eingereicht", belegBetrag: 33 }));
+    expect(await z("rz6", null)).toMatchObject({ status: "verworfen", zurueck: true });
+    expect(await freigeben("chefin", "rz6")).toMatch(/^55000/);
+    await pruefen("rz6", { belegBetrag: 34 });
+    expect(await z("rz6", null)).toMatchObject({ status: "wartet_freigabe", betrag_gesendet: "34.00", zurueck: false });
+    expect(await nZeilen("rz6")).toBe(1);
+  });
+  it("clé AUS : un retrait ne touche à rien (et la Freigabe reste fermée, 55000)", async () => {
+    await setze("rz7", [G("ri", 5)]);
+    await schalter({ [CLE]: "aus" });
+    try {
+      await setze("rz7", [A("ri")]);
+      expect(await z("rz7", "ri")).toMatchObject({ status: "wartet_freigabe", zurueck: false });
+      expect(await freigeben("kraftstoff", "rz7", "ri")).toMatch(/^55000/);
+    } finally { await schalter({ [CLE]: "an" }); }
+    await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where status in ('wartet_freigabe', 'wartet', 'fehler')");
   });
 });
 
@@ -591,11 +733,11 @@ describe("lexoffice · (6) droits", () => {
       has_function_privilege('service_role', p.oid, 'execute') srv
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'kraftstoff\\_lexoffice\\_%' order by 1`);
     expect(fns.map((x) => x.sig)).toEqual([
-      "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
+      "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)", "kraftstoff_lexoffice_betrag_folgen(text,text,text)", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
       "kraftstoff_lexoffice_eintragen(text,text,text,text,text,text[])",
       "kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb)", "kraftstoff_lexoffice_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_holen(integer)",
       "kraftstoff_lexoffice_name(text)", "kraftstoff_lexoffice_nummer(text,integer)", "kraftstoff_lexoffice_ticken()",
-      "kraftstoff_lexoffice_tor(text,text)", "kraftstoff_lexoffice_werte_setzen(bigint,text,numeric,uuid)"]);
+      "kraftstoff_lexoffice_tor(text,text)", "kraftstoff_lexoffice_werte_setzen(bigint,text,numeric,uuid)", "kraftstoff_lexoffice_zurueckziehen(text,text)"]);
     for (const x of fns) {
       expect(x.anon, x.sig).toBe(false);
       expect(x.auth, x.sig).toBe(["kraftstoff_lexoffice_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)"].includes(x.sig));
@@ -616,10 +758,21 @@ describe("lexoffice · (7) inverse", () => {
     expect(await ex(I43)).toBe("55000");
     await schalter({ [CLE]: "aus" });
     expect(await ex(I4320)).toBe("55000");
+    expect(await ex(I4330)).toBe("55000");
+    await schalter({ [CLE]: "aus" });
     expect(await ex(I431)).toBe(null);
+    expect(await ex(I4330)).toBe("55000");   // des retraits existent (banc 5e)
+    // 005130 seule, dans une transaction : rend le déclencheur et les fonctions d'avant, sans « verworfen » ni la marque
+    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4330)).toBe(null);
+    expect((await eins(`select to_regprocedure('public.kraftstoff_lexoffice_zurueckziehen(text,text)') is null a,
+      to_regprocedure('public.kraftstoff_lexoffice_betrag_folgen(text,text,text)') is null b,
+      not exists (select 1 from information_schema.columns where table_name = 'kraftstoff_lexoffice_belege' and column_name = 'zurueckgezogen_am') c,
+      not exists (select 1 from public.kraftstoff_lexoffice_belege where status = 'verworfen') d,
+      position('belegBetrag' in (select pg_get_triggerdef(oid) from pg_trigger where tgname = 'trg_96_kraftstoff_lexoffice')) = 0 e`))).toEqual({ a: true, b: true, c: true, d: true, e: true });
+    await ex("rollback");
     expect(await ex(I4320)).toBe("55000");   // des valeurs modifiées existent
     expect(await ex(I43)).toBe("55000");   // la table porte la mémoire de ce qui est parti
-    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4320 + " " + I43 + " commit;")).toBe(null);
+    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4330 + " " + I4320 + " " + I43 + " commit;")).toBe(null);
     expect((await eins("select to_regclass('public.kraftstoff_lexoffice_belege') r")).r).toBe(null);
     expect(await q("select tgname from pg_trigger where tgname = 'trg_96_kraftstoff_lexoffice'")).toEqual([]);
     await pruefen("nach-inverse");   // le miroir vit sans le déclencheur

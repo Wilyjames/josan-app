@@ -4,7 +4,7 @@
 `read_from`).
 
 Migrationen `20261201005100_kraftstoff_lexoffice_tankbeleg.sql` (Objekte), `20261201005110_kraftstoff_lexoffice_cron.sql`
-(pg_cron-Job) und `20261201005120_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
+(pg_cron-Job), `20261201005120_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar) und `20261201005130_kraftstoff_lexoffice_rueckzug.sql` (Annahme zurückgenommen), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
 ganze Logik, `index.ts` = dünne Hülle). Anzeige `src/modules/kraftstoff/lexofficeStatus.js` +
 `components/LexofficeStatus.jsx`. Bänke: `src/__tests__/lexoffice-tankbeleg-1201/` und
 `src/modules/kraftstoff/__tests__/lexoffice-status.test.jsx`.
@@ -70,11 +70,32 @@ Die Einheit in Lexoffice ist ein **„Lexoffice-Posten“** = (`beleg_id`, `teil
   abgelehnter Teil erzeugt nichts. **Ein Voucher und eine Freigabe je Teil** (`kraftstoff_lexoffice_freigeben(beleg, teil)`);
   die Anzeige nennt die Posten „Teil 1“, „Teil 2“ … (nie eine ID).
 - Grundlage: der Hotfix `m9/kraftstoff-mehrere-belege` (Migration `20261201005000`, Trigger `trg_13_fuelreq_beleg_teile`).
-  Die Migrationen dieses Loses (`20261201005100` / `005110` / `005120`) laufen **nach** 005000. Der Prüfstand (5d) schreibt
+  Die Migrationen dieses Loses (`20261201005100` / `005110` / `005120` / `005130`) laufen **nach** 005000 und 005010. Der Prüfstand (5d) schreibt
   den echten KV `state:fuelreq` unter der Hotfix-Garde (Schlüssel `an`) mit der gelieferten Teil-Form und zeigt: ein Posten
   je geprüftem Teil, nichts beim Abschluss, nichts bei Ablehnung, und eine von der Garde verweigerte Schreibung (23514)
   lässt die Warteschlange unverändert. Die beiden Schlüssel sind unabhängig: ist `kraftstoff:mehrere_belege_1201` aus,
   gibt es keine Teile, und es gilt die Regel „ein Beleg = ein Posten“.
+
+## Annahme zurückgenommen, neu entschieden (Migration `20261201005130`)
+Der Hotfix erlaubt, einen entschiedenen Teil **neu zu entscheiden** (geprüft → abgelehnt → geprüft, `betragGeprueft`
+geändert; Verlauf in `teile[j].entscheidungen[]`), Teile **stellvertretend zu ersetzen** (alte Teile in `ersetzteTeile`,
+ein neuer Teil mit **neuer ID**) und den ganzen Beleg abzulehnen (Teile in `ablehnungen[*].teile`). Regeln je Posten:
+- **Nicht mehr angenommen** (Teil abgelehnt, wieder eingereicht oder aus `teile[]` entfernt; Beleg ohne Teile verlässt
+  `geprueft`): die Zeile bekommt `zurueckgezogen_am`. Ist noch nichts gesendet (`wartet_freigabe`, oder `wartet`/`fehler`
+  ohne Voucher und ohne laufende Abholung), wird sie **`verworfen`**: keine Freigabe (55000), keine Korrektur (55000),
+  kein Abholen, kein Senden. Anzeige: „Nicht mehr angenommen — wird nicht gesendet“.
+- **Schon gesendet** (Voucher vorhanden): der Status bleibt; Anzeige zusätzlich „Nicht mehr angenommen — in Lexoffice
+  prüfen“. In Lexoffice wird **nichts** storniert (keine Storno-Regel codiert — bitte dort von Hand prüfen).
+- **Wird gerade gesendet** (Abholung läuft): die Zeile wird dem Worker nicht unter den Füßen umgestellt; scheitert der
+  Versand ohne Voucher, endet sie in `verworfen`; sie wird nie wieder abgeholt (außer um die Anhänge eines schon
+  angelegten Vouchers fertig hochzuladen).
+- **Wieder geprüft**: **dieselbe** Zeile (nie ein zweiter Voucher). Aus `verworfen` → wieder `wartet_freigabe` mit den
+  aktuellen Werten und einer **neuen** Freigabe. Schon gesendet → nur der aktuelle Betrag wird notiert („Betrag geändert —
+  in Lexoffice prüfen“).
+- **Betrag korrigiert ohne Statuswechsel** (geprüft → geprüft): der aktuelle Betrag folgt; vor der Freigabe auch der zu
+  sendende Betrag. Dieser Weg legt **nie** eine Zeile an (nichts von vor dem Einschalten kommt hinein).
+- **Ersetzter Teil**: neue ID → eigener Posten (eigener Voucher `TB-<sha256(neue ID)>`), sobald er geprüft ist.
+- Schlüssel AUS: nichts davon geschieht (der Auslöser ruht; Freigabe ohnehin 55000).
 
 ## Betrag und Datum
 - Betrag = der **angenommene** Betrag (`belegBetrag`) zum Zeitpunkt der Freigabe, brutto, 19 % MwSt enthalten.
@@ -87,7 +108,7 @@ zu `maId`, sonst `maName`. Er wird beim Senden gelesen und **nie gespeichert** (
 oder Protokollen).
 
 ## Anzeige (Client-Schlüssel `kraftstoff:lexoffice_status_1201`, AUS)
-Im Leitstand → Belege, bei einem abgeschlossenen (geprüften) Tankbeleg: „Wartet auf Freigabe“ (+ Knopf „An Lexoffice
+Im Leitstand → Belege, bei einem abgeschlossenen (geprüften) Tankbeleg: „Nicht mehr angenommen — wird nicht gesendet“ · „Nicht mehr angenommen — in Lexoffice prüfen“ · „Wartet auf Freigabe“ (+ Knopf „An Lexoffice
 freigeben“ für Kraftstoff-Manager, GF, Admin) · „an Lexoffice gesendet“ · „Fehler, wird
 wiederholt“ · „Fehler — bitte prüfen“ · „Testlauf (nicht gesendet)“ · „Lexoffice: wird gesendet“ · „Betrag geändert — in
 Lexoffice prüfen“. Lesen dürfen (RLS): Kraftstoff-Manager, Geschäftsführung, Administrator, Lohnbuchhaltung. AUS = der
@@ -107,7 +128,8 @@ Warteschlange (sicher, aber ohne Wirkung).
    nichts gesendet.
 Zurück: Schlüssel auf `aus` — sofort: keine neue Zeile, kein Abholen, kein Aufruf. Die Inversen verweigern (55000),
 solange der Schlüssel `an` ist; die Inverse von 005100 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
-des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`.
+des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`. Reihenfolge der Inversen: 005130, 005120, 005110, 005100; die Inverse von 005130 verweigert, solange es
+`verworfen`-Zeilen oder zurückgenommene Annahmen gibt (mit der Erlaubnis werden `verworfen`-Zeilen zu `aufgegeben`).
 
 ## Modus TROCKEN (Testlauf)
 - Ohne Secret `LEXOFFICE_API_KEY` (fehlt oder leer) **oder** mit `LEXOFFICE_MODUS=trocken`: **kein einziger Netzaufruf**.

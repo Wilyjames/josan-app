@@ -25,13 +25,16 @@ export function lexofficeAnzeige(z) {
     fehler: { text: "Fehler, wird wiederholt", farbe: "orange" },
     aufgegeben: { text: "Fehler — bitte prüfen", farbe: "rot" },
     trocken: { text: "Testlauf (nicht gesendet)", farbe: "blau" },
+    verworfen: { text: "Nicht mehr angenommen — wird nicht gesendet", farbe: "grau" },   // 005130 : Teil abgelehnt / ersetzt avant l'envoi
   }[z.status];
   if (!basis) return null;
   const abweichend = z.betrag_manuell != null && Number(z.betrag_manuell) !== Number(z.status === "wartet_freigabe" ? z.betrag_aktuell : z.betrag_gesendet);
   return { ...basis, abweichung: abweichend
     ? (z.status === "wartet_freigabe" ? "Betrag weicht vom geprüften Betrag ab" : "Betrag weicht vom geprüften Betrag ab — in Lexoffice prüfen") : null,
     geaendert: geaendert && (z.status === "gesendet" || z.status === "aufgegeben" || z.status === "fehler" || z.status === "wartet")
-    ? "Betrag geändert — in Lexoffice prüfen" : null };
+    ? "Betrag geändert — in Lexoffice prüfen" : null,
+    // 005130 : l'acceptation a été retirée APRÈS le départ (ou pendant) — rien n'est annulé chez Lexware
+    zurueckgezogen: z.zurueckgezogen_am && z.status !== "verworfen" ? "Nicht mehr angenommen — in Lexoffice prüfen" : null };
 }
 
 const FRISCH_MS = 60_000;
@@ -61,7 +64,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
     try {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
-        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id").order("eingereiht_am", { ascending: false }).limit(2000);
+        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am").order("eingereiht_am", { ascending: false }).limit(2000);
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       return stand.karte;
@@ -118,7 +121,7 @@ export function aenderungFuer(z, name, { bezeichnung, betrag }) {
 }
 /** Modifiable : pas encore libérée, ou en erreur AVANT la création du voucher. */
 export function bearbeitbar(z) {
-  return !!z && (z.status === "wartet_freigabe" || (z.status === "fehler" && !z.lexoffice_voucher_id));
+  return !!z && !z.zurueckgezogen_am && (z.status === "wartet_freigabe" || (z.status === "fehler" && !z.lexoffice_voucher_id));
 }
 
 /** La Freigabe (avec, facultatives, Bezeichnung et Betrag — une seule porte, atomique), puis le cache prend l'état. */

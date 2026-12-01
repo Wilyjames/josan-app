@@ -2027,8 +2027,6 @@
     "20261201005010": [
       "koerper:kraftstoff_beleg_teile_pruefen()"
     ],
-    "20261201004300": [
-    ],
     "20261201005100": [
       "constraint:kraftstoff_lexoffice_belege.kraftstoff_lexoffice_belege_beleg_id_check",
       "constraint:kraftstoff_lexoffice_belege.kraftstoff_lexoffice_belege_hochgeladen_check",
@@ -2118,6 +2116,13 @@
       "spalte:kraftstoff_lexoffice_belege.aenderungen",
       "spalte:kraftstoff_lexoffice_belege.betrag_manuell",
       "spalte:kraftstoff_lexoffice_belege.bezeichnung"
+    ],
+    "20261201005130": [
+      "funktion:kraftstoff_lexoffice_betrag_folgen(p_beleg text, p_teil text, p_betrag_roh text)",
+      "funktion:kraftstoff_lexoffice_zurueckziehen(p_beleg text, p_teil text)",
+      "koerper:kraftstoff_lexoffice_betrag_folgen(p_beleg text, p_teil text, p_betrag_roh text)",
+      "koerper:kraftstoff_lexoffice_zurueckziehen(p_beleg text, p_teil text)",
+      "spalte:kraftstoff_lexoffice_belege.zurueckgezogen_am"
     ]
   },
   "jamais": {

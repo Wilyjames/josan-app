@@ -73,7 +73,7 @@ describe("Lexoffice-Status · ② AN", () => {
   });
   it("Betrag geändert après l'envoi (ou après la Freigabe) ; trocken ; wartet ; wartet_freigabe ; statut inconnu : rien", () => {
     expect(L.lexofficeAnzeige({ status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "52.00" }))
-      .toEqual({ text: "an Lexoffice gesendet", farbe: "gruen", abweichung: null, geaendert: "Betrag geändert — in Lexoffice prüfen" });
+      .toEqual({ text: "an Lexoffice gesendet", farbe: "gruen", abweichung: null, geaendert: "Betrag geändert — in Lexoffice prüfen", zurueckgezogen: null });
     expect(L.lexofficeAnzeige({ status: "trocken", betrag_gesendet: "1.00", betrag_aktuell: "1.00" })).toMatchObject({ text: "Testlauf (nicht gesendet)", geaendert: null });
     // libéré puis re-Prüfung avant le passage : le voucher partira avec le montant libéré → l'avertissement
     expect(L.lexofficeAnzeige({ status: "wartet", betrag_gesendet: "1.00", betrag_aktuell: "2.00" })).toMatchObject({ text: "Lexoffice: wird gesendet", geaendert: "Betrag geändert — in Lexoffice prüfen" });
@@ -216,5 +216,31 @@ describe("Lexoffice-Status · ⑥ Bezeichnung et Betrag modifiables (payload Lex
     await L.lexofficeBearbeiten("b-9", null, { bezeichnung: "Firma Y", betrag: 46 });
     expect(sb.supabase.rpc).toHaveBeenLastCalledWith("kraftstoff_lexoffice_bearbeiten", { p_beleg_id: "b-9", p_teil_id: null, p_bezeichnung: "Firma Y", p_betrag: 46 });
     expect(L.lexofficeKarte().get("b-9")[0]).toMatchObject({ bezeichnung: "Firma Y", betrag_manuell: 46 });
+  });
+});
+
+describe("Lexoffice-Status · ⑦ acceptation retirée (005130 : Teil redécidé, ersetzt, Beleg abgelehnt)", async () => {
+  const { default: LexofficeStatus } = await import("../components/LexofficeStatus.jsx");
+  it("« verworfen » : grise, sans bouton, sans champs — ni Freigabe ni correction", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    const z = { beleg_id: "b-1", teil_id: "t-a", status: "verworfen", betrag_gesendet: "20.00", betrag_aktuell: "20.00", zurueckgezogen_am: "2026-12-01T12:00:00Z" };
+    expect(L.lexofficeAnzeige(z)).toEqual({ text: "Nicht mehr angenommen — wird nicht gesendet", farbe: "grau", abweichung: null, geaendert: null, zurueckgezogen: null });
+    expect(L.bearbeitbar(z)).toBe(false);
+    expect(L.bearbeitbar({ ...z, status: "wartet_freigabe" })).toBe(false);   // la marque seule suffit à fermer
+    zeilen = [z];
+    await L.lexofficeZeilenLaden();
+    const h = renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" />);
+    expect(h).toContain('data-wert="grau">Teil 1: Nicht mehr angenommen — wird nicht gesendet</span>');
+    expect(h).not.toContain("freigeben");
+    expect(h).not.toContain("<input");
+  });
+  it("retirée APRÈS l'envoi : le statut reste, la pastille « Nicht mehr angenommen — in Lexoffice prüfen » s'ajoute", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [{ beleg_id: "b-2", status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "48.50", zurueckgezogen_am: "2026-12-01T12:00:00Z", lexoffice_voucher_id: "x" }];
+    await L.lexofficeZeilenLaden();
+    const h = html();
+    expect(h).toContain("an Lexoffice gesendet");
+    expect(h).toContain('<span class="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">Nicht mehr angenommen — in Lexoffice prüfen</span>');
+    expect(from).toHaveBeenCalledTimes(1);
   });
 });
