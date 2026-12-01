@@ -35,7 +35,7 @@ describe("NETZ · Steuerung — clé client zwilling:steuerung_1201", () => {
     const aus = html(KARTE, { steuerungRepo: r });
     expect(html({ ...KARTE, "zwilling:steuerung_1201": "aus" }, { steuerungRepo: r })).toBe(aus);
     expect(html(KARTE)).toBe(aus);
-    expect(aus).not.toMatch(/Steuerung des Netzes|tagesbericht\.netz\.steuerung/);
+    expect(aus).not.toMatch(/Steuerung des Netzes|tagesbericht\.netz\.steuerung|Zwilling im Browser/);   // M9 (01.12) netz-steuerung-5 (b) : sous AUS, aucune phrase de plus (hier : sans « Zwilling im Browser »)
     const an = html({ ...KARTE, "zwilling:steuerung_1201": "an" }, { steuerungRepo: r });
     expect(an).toMatch(BLOCK);
     expect(an.replace(BLOCK, "")).toBe(aus);

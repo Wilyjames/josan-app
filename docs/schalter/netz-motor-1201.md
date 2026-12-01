@@ -136,3 +136,12 @@ Kein neuer Schlüssel; 001500 / 001600 bleiben unverändert. Weiterhin 28 Funkti
   abwesend gesehen wurde (`fakt_weg_am`) oder ein Schritt wieder geöffnet wurde (`wieder_offen`): motor-2 kann sie nicht
   lesen. Dann vorwärts korrigieren, nicht zurück. Inverse von 003600/003500 vorher spielen (Körper von 001600/001500 Byte für
   Byte; verweigern unter einem Schlüssel netz:*).
+
+## Nachbesserung 5 (Los „netz-steuerung-5“, 01.12, M9) — conditions de M3
+
+Aucune migration du moteur dans ce lot (la Steuerung seule : `20261201003700`, voir `netz-steuerung-1201.md`).
+- **(c) Banc obligatoire** : `src/lib/zwilling/__tests__/netz-zwilling-gleichlauf-1201-pglite.test.js` est OBLIGATOIRE
+  (UTC et Europe/Berlin) pour tout lot qui touche `netz_motor_ticken` (migration) ou `src/lib/zwilling/reglerSimulation.js`
+  (le jumeau) ; **un rouge bloque la pose**.
+- **(d) Clés AUS** : `netz:steuerung_1201`, `netz:zwilling_verlauf_1201` et les clés client (`zwilling:steuerung_1201`)
+  restent AUS ; le réglage **`testmodus=false` est interdit** jusqu'à une décision écrite de la propriétaire.

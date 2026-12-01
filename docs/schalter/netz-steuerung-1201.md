@@ -83,3 +83,29 @@ anhebt (sonst 55000).
   von 003100/003200 Byte für Byte zurück; Tabelle `netz_steuerung_freigaben` und Spalten `verlauf_stand`/`verlauf_tage`
   bleiben.
 - Bänke: `netz-steuerung-4-1201-pglite.test.js` (2)(3)(4)(6), `netz-steuerung-1201-pglite.test.js`, `netz-steuerung.test.jsx`.
+
+## Nachbesserung 5 (Los „netz-steuerung-5“, 01.12, M9) — conditions de M3 pour la voie par empreinte
+
+M3 a accepté la voie par empreinte (le serveur vérifie le md5 de l'état d'entrée ; les nombres viennent du jumeau JS du
+navigateur) à quatre conditions. Migration `20261201003700_netz_steuerung_5.sql` (003100 / 003400 inchangées), inverse
+dans `supabase/rollback/`. Aucune clé neuve.
+- **(a) Journalisés ENSEMBLE, tels que reçus, dans la ligne de version** : déjà gardés avant — dans la simulation : le
+  résultat annoncé complet (`ergebnis`), l'empreinte vérifiée (`verlauf_stand`, `verlauf_tage`), le md5 du réglage ;
+  dans la version : `simulation_id` et `ergebnis` (où l'écran met aussi l'empreinte), `werte`/`stufen` = l'état EFFECTIF
+  après coup. Manquait : le réglage simulé tel qu'envoyé (seul son md5) et l'empreinte vérifiée dans la version elle-même.
+  Ajouté (`add column if not exists`, rien effacé) : `netz_steuerung_simulationen.simuliert_werte/simuliert_stufen`
+  (écrits par `netz_steuerung_simulation_melden`) ; `netz_steuerung_versionen.verlauf_stand/verlauf_tage/simuliert_werte/
+  simuliert_stufen`, copiés de la simulation CONSOMMÉE par `netz_steuerung_anwenden` et par un `netz_steuerung_zurueck`
+  simulé (une descente sans simulation : null). `netz_steuerung_versionen()` les rend, avec `zahlen_von: "zwilling_browser"` ;
+  aucun uuid de personne de plus (« ich » / rôle comme avant). Mêmes signatures, mêmes droits ; 17 fonctions `netz_steuerung_%`.
+- **(b)** **Les nombres de la simulation sont calculés par le jumeau dans le navigateur, pas par le serveur** : le serveur vérifie seulement l'empreinte de l'état d'entrée (`verlauf_stand`) ; il ne recalcule pas les nombres annoncés. L'écran le dit sous la clé client `zwilling:steuerung_1201` : « Berechnet vom Zwilling im Browser, nicht vom Server ».
+- **(c) Banc obligatoire** : `src/lib/zwilling/__tests__/netz-zwilling-gleichlauf-1201-pglite.test.js` est OBLIGATOIRE
+  (UTC et Europe/Berlin) pour tout lot qui touche `netz_motor_ticken` (migration) ou `src/lib/zwilling/reglerSimulation.js`
+  (le jumeau) ; **un rouge bloque la pose**.
+- **(d) Clés AUS** : `netz:steuerung_1201`, `netz:zwilling_verlauf_1201` et les clés client (`zwilling:steuerung_1201`)
+  restent AUS ; le réglage **`testmodus=false` est interdit** jusqu'à une décision écrite de la propriétaire.
+- **Inverse 003700** (jamais joué d'office) : refuse 55000 sous `netz:steuerung_1201` ; rend les corps de 003400
+  (melden, anwenden, zurueck(int, text, uuid)) et de 003100 (`netz_steuerung_versionen()`) à l'octet ; colonnes et données
+  restent. L'inverse de 003400 refuse désormais tant que 003700 est posée. Ordre : 003700 → 003400 → 003300 → 003200 → 003100.
+- Bancs : `netz-steuerung-5-1201-pglite.test.js` (a), `netz-steuerung.test.jsx` / `netz-steuerung-aus.test.jsx` (b),
+  voisins `netz-steuerung-4-1201-pglite.test.js`, `netz-steuerung-1201-pglite.test.js`.
