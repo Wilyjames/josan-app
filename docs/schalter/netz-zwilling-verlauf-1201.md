@@ -15,7 +15,12 @@ Wochen mit der alten und mit der neuen Einstellung nach und zeigt den Unterschie
   Funktion, Frist — ohne Titel), Schutz-Kategorie je Ablauf/Schritt/Signal (vom Server), Feiertage RP, je Funktion die
   Tage ohne Träger und ohne Vertretung, Anzahl der GF-Empfänger, Vorschläge, verfolgte Schritte, Aktionen (Ids, Daten,
   Zahlen, Zustände; Träger und Entscheider nur ja/nein), Dossiers (Modell, Schlüssel, Schritte). **Keine Namen, keine
-  Personen-Ids, keine Anlass-Texte, keine Lohntabelle.** Nur Lesen (`stable`).
+  Anlass-Texte, keine Lohntabelle.** Seit `20261201003300` (Nachbesserung 4): `quelle`, `signal`, `anlass` (auch die
+  Schlüssel `signal:…` von `schutz`, Signal-Elemente der Stufen, `anlass` der Dossiers) **pseudonymisiert** — jede uuid wird
+  ein Token `pt_<12 hex>`, gleich innerhalb EINER Antwort, neu bei jedem Lesen; Zeilen der Kategorie **paie** nur als
+  **Anzahl** (`paie: { vorschlaege, vorgaenge, aktionen }`), nie mit Id. Zeilen-Ids (Schritt, Vorschlag, Aktion) bleiben.
+  Nur Lesen (seit 003300 `volatile`: das Salz wird je Aufruf gezogen; nichts wird geschrieben).
+  *(hier, 003000: „keine Personen-Ids“ stand im Text, aber quelle/signal/anlass trugen uuids unverändert.)*
 - Der Zwilling: `src/lib/zwilling/reglerSimulation.js` → `simuliereEinstellung(verlauf, aktuell, neu, { stichtag })`.
 
 ## Einschalten (M3)
@@ -61,5 +66,28 @@ Leitung, GF); ein wieder geöffneter Schritt (`wieder_offen`) und eine Stufe ohn
 Bei vier gleichen Erinnerungen an dieselbe Person am selben Tag wählt der Motor die wartende nach der Gesten-Id (Zufall):
 der Banc vergleicht dort die Glocke (Empfänger, Tag, Stufe), nicht den Ablauf.
 
-Gefundener Motor-Befund (nicht korrigiert): `netz_motor_ticken` ⓖ zählt eine Weitergabe der Stufe 1, die
-`netz_motor_ausfuehren` beim Schließen anlegt, nicht in `vorgeschlagen` (n_vorg) — der Zwilling zählt sie.
+Gefundener Motor-Befund — **korrigiert in Nachbesserung 4** (`20261201003600`): `netz_motor_ticken` ⓖ zählt die
+Weitergabe der Stufe 1, die `netz_motor_ausfuehren` beim Schließen anlegt, jetzt in `vorgeschlagen`; `gekappt` zählt eine
+zurückgehaltene Geste einmal je Lauf (vorher zweimal, je Runde); bei Gleichstand folgt ⓖ der Reihenfolge von ⓕ (Frist, Id
+des Schritts) statt der zufälligen Gesten-Id — der Banc vergleicht jetzt wieder die ganze Zeile, Ablauf eingeschlossen.
+
+## Nachbesserung 4 (Los „netz-steuerung-4“, 01.12, M9)
+
+Migration `20261201003300_netz_zwilling_verlauf_2.sql` (003000 bleibt unverändert), Inverse in `supabase/rollback/`.
+Kein neuer Schlüssel.
+- **(1) Keine Personen-uuid**: siehe oben (Token je Lesen; Lohn nur gezählt). Der Zwilling arbeitet nur mit Gleichheit von
+  Zeichenketten und rechnet unverändert; der Bericht zeigt `lohn_nur_gezaehlt`. Die Steuerung bietet pseudonymisierte
+  Signale nicht zur Einstellung an.
+- **(2) `stand`**: md5 des Verlaufs OHNE Pseudonyme — der Fingerabdruck des Eingangszustands (Verlauf, Einstellungen,
+  Stufen, Dossiers). Die Steuerung rechnet ihn beim Melden der Simulation und beim Übernehmen am Server NEU
+  (`netz-steuerung-1201.md`, Nachbesserung 4). Ein Lauf des Motors, der etwas schreibt, ändert den Stand: dann neu laden und
+  neu simulieren.
+- Interne Funktionen (ohne Garde, nur service_role): `netz_zwilling_verlauf_roh(int, text)`, `netz_zwilling_pseudo(text, text)`.
+- Inverse (nie automatisch): verweigert 55000, solange der Schlüssel an ist oder 003400 den Stand liest; gibt den Körper von
+  003000 Byte für Byte zurück. Das Inverse von 003000 verweigert seinerseits, solange 003300 steht.
+- Zwilling (`reglerSimulation.js`): `vorgeschlagen` = Stufe-1-Gesten, die ein Lauf anlegt (eine Weitergabe nach einem „ja“
+  eines Menschen zählt nicht, wie beim Motor); `gekappt` einmal je Lauf; ⓖ bei Gleichstand nach Frist/Id des Schritts;
+  neu `glocken.gf` (Tage, an denen die GF während eines Rückstands läutet, Glocken pro Tag höchstens, Tage an der
+  Obergrenze je Empfänger) — im Bildschirm « GF: Glocken pro Tag während des Rückstands ».
+- Bänke: `netz-steuerung-4-1201-pglite.test.js` (1), `netz-zwilling-verlauf-1201-pglite.test.js`,
+  `netz-zwilling-gleichlauf-1201-pglite.test.js` (8a/8b/8c exakt auf beiden Seiten), `netz-regler-simulation.test.js` (9).

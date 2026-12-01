@@ -48,3 +48,38 @@ zurück), dann 003100 (verweigert 55000, solange der Schlüssel an ist oder Vers
 ## Bänke
 `src/lib/zwilling/__tests__/netz-steuerung-1201-pglite.test.js`, `src/modules/tagesbericht/__tests__/netz-steuerung.test.jsx`,
 `netz-steuerung-aus.test.jsx` (UTC und Berlin).
+
+## Nachbesserung 4 (Los „netz-steuerung-4“, 01.12, M9)
+
+Migration `20261201003400_netz_steuerung_4.sql` (003100 / 003200 bleiben unverändert), Inverse in `supabase/rollback/`.
+Kein neuer Schlüssel; **`netz:zwilling_verlauf_1201` ist jetzt Pflicht** für Melden, Übernehmen und ein Zurücksetzen, das
+anhebt (sonst 55000).
+- **(2) Simulation am Server — gewählter Weg: Fingerabdruck des Eingangszustands** (schwächer als eine Neuberechnung):
+  `netz_steuerung_simulation_melden` verlangt `p_ergebnis.verlauf_stand` (+ `verlauf_tage`), den `stand` aus
+  `netz_zwilling_verlauf`, und rechnet ihn am Server neu (anders: PT409); `netz_steuerung_anwenden` rechnet ihn **noch
+  einmal** neu (anders: PT409 „Stand des Netzes … geändert“), dazu wie bisher: gleiche Person, gleiche Änderung, gleiche
+  Version und Stufen, 30 Minuten, einmal. Bewiesen ist: simuliert wurde auf dem exakten Stand des Servers, und der hat sich
+  bis zum Übernehmen nicht bewegt. **Nicht** bewiesen: dass die gemeldeten Zahlen die des Zwillings sind (der Server spielt
+  nicht nach; der Simulator ist JavaScript, ~700 Zeilen, Lauf für Lauf — ein plpgsql-Doppel wäre schwer und liefe
+  auseinander). Entscheidung bei M3.
+- **(3) Zurücksetzen**: `netz_steuerung_zurueck(version, grund)` → `netz_steuerung_zurueck(version, grund, simulation)` (neu).
+  Ein **Abstieg** (keine Stufe über ihrem jetzigen Wert, Einstellungen nicht weniger sicher: `netz_steuerung_hoeher`) bleibt
+  ein Klick. Alles, was **anhebt** (Stufe höher, testmodus aus, stufe_max/Plafonds/stufen_standard höher,
+  einspruch_stunden/paliers niedriger, andere Werte geändert), verlangt eine Simulation der Zielversion (Hash über deren
+  `werte`/`stufen`, gleiche Regel wie Übernehmen), sonst 55000 „Zurücksetzen hebt …“. Eine Zeile, die NACH der Zielversion
+  entstand, wird nie angehoben (`least(jetzt, sicher)`; vorher: auf 1 gesetzt, auch von 0). Bildschirm: nach der Ablehnung
+  erscheint « Zurücksetzen simulieren », danach « Zurücksetzen » mit der Simulation.
+- **(6) Garde mit Einmal-Freigabe statt `set_config`**: Tabelle `netz_steuerung_freigaben` (RLS ohne Policy, nichts für
+  public/anon/authenticated/service_role). Übernehmen/Zurücksetzen legen je Setter-Aufruf eine Freigabe in IHRER Transaktion
+  an (`netz_steuerung_freigabe_geben`), der Setter verbraucht sie (`netz_steuerung_freigabe_nehmen`, `verbraucht_am`, nie
+  gelöscht). `set_config('josan.netz_steuerung', …)` in rohem SQL öffnet nichts mehr. Die beiden Setter sind aus ihrem
+  Körper von 003200 neu gesetzt, nur die Garde-Zeile ist anders; weiterhin 28 Funktionen `netz_motor_%`.
+  **service_role bleibt Admin**: der Dienstschlüssel schreibt die Motortabellen direkt (Tabellenrechte), außerhalb jeder
+  RPC — die Garde gilt den Konten der App (authenticated), nie dem Dienstschlüssel.
+- **(4) Inverse**: das Inverse von 003100 verweigert jetzt (geprüft in `pg_proc`), solange ein Setter `netz_steuerung_an()`
+  aufruft (Garde von 003200/003400) oder 003400 steht; das Inverse von 003200 verweigert, solange 003400 steht.
+  Reihenfolge des Rücksprungs: Inverse 003400 → 003300 → 003200 → 003100 → 003000.
+- Inverse 003400 (nie automatisch): verweigert 55000 unter dem Schlüssel oder bei unverbrauchter Freigabe; gibt die Körper
+  von 003100/003200 Byte für Byte zurück; Tabelle `netz_steuerung_freigaben` und Spalten `verlauf_stand`/`verlauf_tage`
+  bleiben.
+- Bänke: `netz-steuerung-4-1201-pglite.test.js` (2)(3)(4)(6), `netz-steuerung-1201-pglite.test.js`, `netz-steuerung.test.jsx`.

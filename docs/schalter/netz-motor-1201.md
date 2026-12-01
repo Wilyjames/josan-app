@@ -119,3 +119,20 @@ Einstellung `max_glocken_pro_empfaenger_tag` (Standard 3). `netz_motor_stufe_set
   verfolgen“ braucht er die offenen Schritte (`netz_motor_vorgaenge` offen) mit abgelehnten Schließungen (`zustand` abgelehnt /
   eingespruch, `fakt_weg_am`), und die neuen Zähler.
 Bank: `src/lib/zwilling/__tests__/netz-motor-3-1201-pglite.test.js` (rot auf motor-2, grün mit 001500/001600; UTC und Berlin).
+
+## Nachbesserung 4 (Los „netz-steuerung-4“, 01.12, M9)
+
+Kein neuer Schlüssel; 001500 / 001600 bleiben unverändert. Weiterhin 28 Funktionen `netz_motor_%`.
+- **(7) `20261201003500_netz_motor_schutz_4.sql`**: `netz_motor_schutz` (aus 001500, eine Zeile): « HU-AU », « HU+AU »,
+  « HU - AU », « HU + AU » sind wie « HU/AU » TÜV des Fuhrparks, kein Lohn; « AU » allein, AU-Bescheinigung,
+  Arbeitsunfähig… bleiben Lohn. Bank: Tabelle der Bezeichnungen in `netz-steuerung-4-1201-pglite.test.js`.
+- **(8) `20261201003600_netz_motor_lauf_4.sql`**: `netz_motor_ticken` (aus 001600): (a) die Weitergabe der Stufe 1, die
+  `netz_motor_ausfuehren` in ⓖ beim Schließen anlegt, zählt in `vorgeschlagen`; (b) `gekappt` zählt eine zurückgehaltene
+  Geste einmal je Lauf (vorher je Runde, also doppelt); (c) bei Gleichstand (gleicher Lauf) folgt ⓖ der Reihenfolge von ⓕ:
+  Frist des Schritts, dann seine Id, dann die Gesten-Id (vorher: Gesten-Id, Zufall). Der Zwilling folgt (siehe
+  `netz-zwilling-verlauf-1201.md`).
+- **(5) Inverse von 001500 und 001600** verweigern jetzt (55000) zusätzlich, solange ein Schritt nach „nein“ auf sein
+  Schließen offen ist, ein Stopp `nicht_mehr_verfolgen` existiert (grund `nicht_verfolgt`, Zeile `halt:…`), ein Fakt als
+  abwesend gesehen wurde (`fakt_weg_am`) oder ein Schritt wieder geöffnet wurde (`wieder_offen`): motor-2 kann sie nicht
+  lesen. Dann vorwärts korrigieren, nicht zurück. Inverse von 003600/003500 vorher spielen (Körper von 001600/001500 Byte für
+  Byte; verweigern unter einem Schlüssel netz:*).
