@@ -71,11 +71,14 @@ describe("Lexoffice-Status · ② AN", () => {
     expect(h).not.toContain("Betrag geändert");
     expect(h.indexOf("an Lexoffice gesendet")).toBeLessThan(h.indexOf("Fehler, wird wiederholt"));
   });
-  it("Betrag geändert après l'envoi ; trocken ; wartet ; statut inconnu : rien", () => {
+  it("Betrag geändert après l'envoi (ou après la Freigabe) ; trocken ; wartet ; wartet_freigabe ; statut inconnu : rien", () => {
     expect(L.lexofficeAnzeige({ status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "52.00" }))
       .toEqual({ text: "an Lexoffice gesendet", farbe: "gruen", geaendert: "Betrag geändert — in Lexoffice prüfen" });
     expect(L.lexofficeAnzeige({ status: "trocken", betrag_gesendet: "1.00", betrag_aktuell: "1.00" })).toMatchObject({ text: "Testlauf (nicht gesendet)", geaendert: null });
-    expect(L.lexofficeAnzeige({ status: "wartet", betrag_gesendet: "1.00", betrag_aktuell: "2.00" })).toMatchObject({ text: "Lexoffice: wird gesendet", geaendert: null });
+    // libéré puis re-Prüfung avant le passage : le voucher partira avec le montant libéré → l'avertissement
+    expect(L.lexofficeAnzeige({ status: "wartet", betrag_gesendet: "1.00", betrag_aktuell: "2.00" })).toMatchObject({ text: "Lexoffice: wird gesendet", geaendert: "Betrag geändert — in Lexoffice prüfen" });
+    // pas encore libéré : la Freigabe prendra le montant actuel → rien à signaler
+    expect(L.lexofficeAnzeige({ status: "wartet_freigabe", betrag_gesendet: "1.00", betrag_aktuell: "2.00" })).toMatchObject({ text: "Wartet auf Freigabe", geaendert: null });
     expect(L.lexofficeAnzeige({ status: "x" })).toBe(null);
     expect(L.lexofficeAnzeige(null)).toBe(null);
   });
@@ -97,5 +100,47 @@ describe("Lexoffice-Status · ③ clés", () => {
     expect(e).toHaveLength(1);
     expect(e[0]).toMatchObject({ quelle: "read_from", prod: null, staging: null, valeur_ein: "an", fiche: "docs/schalter/lexoffice-tankbeleg-1201.md" });
     expect(fs.existsSync(path.join(process.cwd(), e[0].fiche))).toBe(true);
+  });
+});
+
+describe("Lexoffice-Status · ④ Freigabe (décision de la propriétaire : rien ne part sans un clic)", async () => {
+  const { default: LexofficeStatus } = await import("../components/LexofficeStatus.jsx");
+  const FG = { beleg_id: "b-1", status: "wartet_freigabe", betrag_gesendet: "48.50", betrag_aktuell: "48.50", beleg_datum: "2026-11-28", datei_ids: ["d-1", "d-2"] };
+  it("« Wartet auf Freigabe » + bouton pour Kraftstoff-Manager, GF, Admin ; jamais pour Lohnbuchhaltung, Einsatzleitung, MA", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [FG];
+    await L.lexofficeZeilenLaden();
+    const knopf = '<button class="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-freigeben">An Lexoffice freigeben</button>';
+    for (const d of ["kraftstoff", "chefin", "master"]) {
+      const h = renderToStaticMarkup(<LeitstandBelege lt={LT} drole={d} wer="KM" toast={() => {}} />);
+      expect(h, d).toContain('<span class="kf-chip grau" data-anker="kraftstoff.lexoffice-status" data-wert="grau">Wartet auf Freigabe</span>');
+      expect(h, d).toContain(knopf);
+    }
+    for (const d of ["lohn", "einsatzleiter", "verwaltung", "statistiker"])
+      expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole={d} />), d).not.toContain("freigeben");
+    expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="lohn" />)).toContain("Wartet auf Freigabe");
+  });
+  it("la confirmation montre montant, date, nombre de pièces — jamais un identifiant", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [{ ...FG, beleg_id: "0a739052-ce80-4ae6-a276-34524eec43b1" }];
+    await L.lexofficeZeilenLaden();
+    const h = renderToStaticMarkup(<LexofficeStatus belegId="0a739052-ce80-4ae6-a276-34524eec43b1" drole="kraftstoff" startFrage />);
+    expect(h).toContain("An Lexoffice senden: 48,50 € · Belegdatum 28.11.2026 · 2 Anhänge");
+    expect(h).toContain("Freigabe bestätigen");
+    expect(h).toContain("Abbrechen");
+    expect(h).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}/);
+    expect(L.freigabeText({ betrag_aktuell: "7.5", beleg_datum: "2026-01-02", datei_ids: ["x"] })).toBe("7,50 € · Belegdatum 02.01.2026 · 1 Anhang");
+  });
+  it("lexofficeFreigeben : la porte serveur, puis la ligne du cache prend l'état rendu ; erreur serveur remontée", async () => {
+    const sb = await import("../../../supabase.js");
+    zeilen = [FG];
+    await L.lexofficeZeilenLaden();
+    sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", status: "wartet", schon: false }, error: null });
+    expect(await L.lexofficeFreigeben("b-1")).toEqual({ beleg_id: "b-1", status: "wartet", schon: false });
+    expect(sb.supabase.rpc).toHaveBeenCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1" });
+    expect(L.lexofficeKarte().get("b-1").status).toBe("wartet");
+    expect(L.lexofficeAnzeige(L.lexofficeKarte().get("b-1")).text).toBe("Lexoffice: wird gesendet");
+    sb.supabase.rpc.mockResolvedValueOnce({ data: null, error: { message: "Keine Berechtigung" } });
+    await expect(L.lexofficeFreigeben("b-1")).rejects.toThrow("Keine Berechtigung");
   });
 });

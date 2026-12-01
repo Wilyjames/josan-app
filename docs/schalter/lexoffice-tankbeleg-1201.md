@@ -20,21 +20,30 @@ Der Server sieht das im Spiegel `public.kraftstoff_kv_eintraege` (`quelle='state
 1. Ein Tankbeleg geht **wirklich** auf `geprueft` (vorher ≠ `geprueft`) — und nur dann (nichts bei Ablehnung, offen,
    Korrektur). Auslöser `trg_96_kraftstoff_lexoffice`: AFTER **UPDATE** auf dem Spiegel.
 2. Nur wenn `kraftstoff:lexoffice_1201` in diesem Moment **AN** ist, entsteht **eine** Zeile in
-   `public.kraftstoff_lexoffice_belege` (Primärschlüssel = Beleg-ID). **Kein Nachholen**: was vor dem Einschalten geprüft
-   wurde, wird nie gesendet; ein Neuaufbau des Spiegels (delete + insert) und ein Wiederholen (`geprueft` → `geprueft`)
-   senden nichts.
-3. **Erneute Prüfung** (wieder geöffnet → geprüft, Nachreichen): dieselbe Zeile; der erste Beleg in Lexware bleibt
-   unverändert, nur `betrag_aktuell` wird notiert → Anzeige „Betrag geändert — in Lexoffice prüfen“.
-4. Alle 5 Minuten (pg_cron `kraftstoff-lexoffice`) ruft `kraftstoff_lexoffice_ticken()` die Edge Function — nur wenn
-   etwas fällig ist. Sie legt in Lexware Office einen Beleg (Ausgabe, `purchaseinvoice`) an und lädt **alle** Fotos/PDFs
+   `public.kraftstoff_lexoffice_belege` (Primärschlüssel = Beleg-ID) im Status **`wartet_freigabe`**. **Kein Nachholen**:
+   was vor dem Einschalten geprüft wurde, wird nie gesendet; ein Neuaufbau des Spiegels (delete + insert) und ein
+   Wiederholen (`geprueft` → `geprueft`) senden nichts.
+3. **Freigabe durch einen Menschen (Entscheidung der Inhaberin):** aus `wartet_freigabe` wird **nie** etwas gesendet.
+   Im Leitstand → Belege zeigt der geprüfte Tankbeleg „Wartet auf Freigabe“ und — für Kraftstoff-Manager,
+   Geschäftsführung, Administrator — den Knopf **„An Lexoffice freigeben“**; eine Bestätigung zeigt Betrag, Belegdatum und
+   Zahl der Anhänge (nie eine ID). RPC `kraftstoff_lexoffice_freigeben(beleg)`: Recht am **Server** geprüft
+   (`kraftstoff.bearbeiten` oder `sonder.vollzugriff`, wie Ablehnen/Teilannahme; sonst 42501 — Lohnbuchhaltung,
+   Einsatzleitung, Büro, Mitarbeiter dürfen nicht), Schlüssel AUS → 55000; setzt `wartet` (sofort fällig), notiert
+   `freigegeben_von` (Profil-ID, nie ein Name) und `freigegeben_am`. Zweite Freigabe = keine Wirkung (Zustand zurück), nie
+   ein zweites Senden.
+4. **Erneute Prüfung** (wieder geöffnet → geprüft, Nachreichen): dieselbe Zeile. **Vor** der Freigabe übernimmt die Zeile
+   den aktuellen Betrag, das Datum und die Anhänge — die Freigabe sendet den **aktuellen** Stand. **Nach** der Freigabe
+   bleibt der Beleg in Lexware unverändert, nur `betrag_aktuell` wird notiert → „Betrag geändert — in Lexoffice prüfen“.
+5. Alle 5 Minuten (pg_cron `kraftstoff-lexoffice`) ruft `kraftstoff_lexoffice_ticken()` die Edge Function — nur wenn
+   etwas **freigegeben und** fällig ist (`wartet`/`fehler`; nie `wartet_freigabe`). Sie legt in Lexware Office einen Beleg (Ausgabe, `purchaseinvoice`) an und lädt **alle** Fotos/PDFs
    des Tankbelegs an **denselben** Beleg (je Datei 5-MB-Grenze; eine schon hochgeladene Datei nie zweimal; ≥ 500 ms
    zwischen zwei Aufrufen).
-5. Wiederholung mit wachsendem Abstand: 1, 5, 15, 60, 240 Minuten; höchstens **8 Versuche**, dann `aufgegeben`
+6. Wiederholung mit wachsendem Abstand: 1, 5, 15, 60, 240 Minuten; höchstens **8 Versuche**, dann `aufgegeben`
    („Fehler — bitte prüfen“). 401/403: nächster Versuch nach 24 h (Schlüssel prüfen). 406/409/415/sonstige 4xx: sofort
    `aufgegeben`. Beleg angelegt, Upload gescheitert → beim nächsten Mal **nur** der Upload.
 
 ## Betrag und Datum
-- Betrag = der **angenommene** Betrag der ersten Prüfung (`belegBetrag`), brutto, 19 % MwSt enthalten.
+- Betrag = der **angenommene** Betrag (`belegBetrag`) zum Zeitpunkt der Freigabe, brutto, 19 % MwSt enthalten.
 - Datum = OCR-Datum des **ersten** Tickets (`ocrTickets[0].datum`), wenn gültig, **nicht nach** dem Prüfungstag und
   **höchstens 60 Tage davor**; sonst der Prüfungstag (`geprueftAm` als Berliner Datum). Genau 60 Tage → OCR; 61 → Prüfungstag.
 
@@ -44,7 +53,8 @@ zu `maId`, sonst `maName`. Er wird beim Senden gelesen und **nie gespeichert** (
 oder Protokollen).
 
 ## Anzeige (Client-Schlüssel `kraftstoff:lexoffice_status_1201`, AUS)
-Im Leitstand → Belege, bei einem abgeschlossenen (geprüften) Tankbeleg: „an Lexoffice gesendet“ · „Fehler, wird
+Im Leitstand → Belege, bei einem abgeschlossenen (geprüften) Tankbeleg: „Wartet auf Freigabe“ (+ Knopf „An Lexoffice
+freigeben“ für Kraftstoff-Manager, GF, Admin) · „an Lexoffice gesendet“ · „Fehler, wird
 wiederholt“ · „Fehler — bitte prüfen“ · „Testlauf (nicht gesendet)“ · „Lexoffice: wird gesendet“ · „Betrag geändert — in
 Lexoffice prüfen“. Lesen dürfen (RLS): Kraftstoff-Manager, Geschäftsführung, Administrator, Lohnbuchhaltung. AUS = der
 Bildschirm von gestern, Byte für Byte, keine Abfrage.
@@ -58,8 +68,9 @@ Warteschlange (sicher, aber ohne Wirkung).
 1. Funktion deployen (Befehl unten), `update public.kraftstoff_lexoffice_uhr set edge_url = 'https://<ref>.supabase.co/functions/v1/lexoffice-tankbeleg' where id = 1;`
 2. Vault-Secret `lexoffice_tankbeleg_schluessel` = Wert von `SUPABASE_SERVICE_ROLE_KEY` des Projekts.
 3. Staging: **ohne** `LEXOFFICE_API_KEY` (Testlauf) — Zeilen werden `trocken`.
-4. Prod: die Inhaberin setzt `LEXOFFICE_API_KEY`; dann `read_from["kraftstoff:lexoffice_1201"] = "an"`; optional
-   `read_from["kraftstoff:lexoffice_status_1201"] = "an"` für die Anzeige.
+4. Prod: die Inhaberin setzt `LEXOFFICE_API_KEY`; dann `read_from["kraftstoff:lexoffice_1201"] = "an"` und
+   `read_from["kraftstoff:lexoffice_status_1201"] = "an"` — ohne die Anzeige gibt es keinen Freigabe-Knopf, also wird
+   nichts gesendet.
 Zurück: Schlüssel auf `aus` — sofort: keine neue Zeile, kein Abholen, kein Aufruf. Die Inversen verweigern (55000),
 solange der Schlüssel `an` ist; die Inverse von 004300 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
 des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`.

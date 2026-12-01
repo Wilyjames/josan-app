@@ -13,7 +13,7 @@
 -- CE QUE POSE CE FICHIER (objets NEUFS seulement ; aucun objet existant redéfini, aucun droit sur un objet existant) :
 --   ① public.kraftstoff_lexoffice_belege — UNE ligne par Tankbeleg (beleg_id = id du KV, clé primaire) : la file ET le
 --      suivi. voucher_nummer « TB- » + 10 hex de sha256(beleg_id) (index UNIQUE ; collision → 16 hex). status
---      wartet / gesendet / fehler / trocken / aufgegeben. betrag_gesendet = le montant de la PREMIÈRE acceptation (celui
+--      wartet_freigabe (rien ne part) / wartet / gesendet / fehler / trocken / aufgegeben. betrag_gesendet = le montant de la PREMIÈRE acceptation (celui
 --      du voucher, jamais changé) ; betrag_aktuell = celui de la dernière Prüfung (re-Prüfung, Nachreichen) — l'écart
 --      se lit « Betrag geändert — in Lexoffice prüfen », le voucher n'est jamais mis à jour. hochgeladen = les pièces
 --      déjà montées (id → id Lexware), jamais remontées. letzter_fehler ASSAINI (« schritt:statut:code »).
@@ -22,8 +22,9 @@
 --   ② public.kraftstoff_lexoffice_uhr (une ligne) : l'adresse de la fonction de bord, le dernier appel.
 --   ③ le déclencheur trg_96_kraftstoff_lexoffice : AFTER UPDATE sur kraftstoff_kv_eintraege, WHEN quelle =
 --      'state:fuelreq', teil = 'belege', VRAIE transition OLD.status ≠ 'geprueft' → NEW.status = 'geprueft'. Clé AUS →
---      rien. Clé AN → INSERT … ON CONFLICT (beleg_id) : une ligne neuve ; une ligne existante (re-Prüfung) ne prend que
---      betrag_aktuell — JAMAIS un second envoi. Pas de déclencheur INSERT : une reconstruction du miroir (delete +
+--      rien. Clé AN → INSERT … ON CONFLICT (beleg_id) : une ligne neuve en « wartet_freigabe » (RIEN n'est envoyé avant
+--      la Freigabe ⑥) ; une ligne existante (re-Prüfung) prend betrag_aktuell (et, pas encore freigegeben, montant,
+--      date et pièces à envoyer) — JAMAIS un second envoi. Pas de déclencheur INSERT : une reconstruction du miroir (delete +
 --      insert, 20261103176500) n'envoie jamais l'historique ; un rejeu geprueft → geprueft n'est pas une transition.
 --      Aucun rattrapage : seules les Prüfungen faites PENDANT que la clé est AN entrent. Une erreur interne n'arrête
 --      jamais l'écriture du KV (WARNING, rien en file).
@@ -32,6 +33,9 @@
 --      « aufgegeben » ; 401/403 : 24 h ; 4xx : aufgegeben tout de suite). service_role seul. Clé AUS → holen ne rend rien.
 --   ⑤ kraftstoff_lexoffice_ticken() : le tic (pg_net, secret au Vault « lexoffice_tankbeleg_schluessel » = la clé
 --      service), propriétaire seul. Le job pg_cron est dans 20261201004310.
+--   ⑥ kraftstoff_lexoffice_freigeben(beleg) : la FREIGABE humaine (décision de la propriétaire) — wartet_freigabe →
+--      wartet, montant ACTUEL, freigegeben_von (profil) / freigegeben_am. Kraftstoff-Manager, GF, Admin (42501 sinon),
+--      clé AUS → 55000, idempotente. La réclamation ne prend JAMAIS une ligne wartet_freigabe.
 -- DATE DU BELEG (décision 3) : la date OCR du premier ticket (ocrTickets[0].datum, « yyyy-MM-dd ») si elle est valide,
 --  pas après le jour de la Prüfung (Berlin) et pas plus de 60 jours avant ; sinon le jour de Berlin de geprueftAm.
 -- CE QUE CE FICHIER NE TOUCHE PAS : le KV, le miroir et ses fonctions, aucune RPC Kraftstoff, aucune table ni fonction
@@ -45,8 +49,8 @@
 create table if not exists public.kraftstoff_lexoffice_belege (
   beleg_id             text primary key check (char_length(beleg_id) between 1 and 200),
   voucher_nummer       text not null check (voucher_nummer ~ '^TB-[0-9a-f]{10,16}$'),
-  status               text not null default 'wartet'
-                         check (status in ('wartet', 'gesendet', 'fehler', 'trocken', 'aufgegeben')),
+  status               text not null default 'wartet_freigabe'
+                         check (status in ('wartet_freigabe', 'wartet', 'gesendet', 'fehler', 'trocken', 'aufgegeben')),
   betrag_gesendet      numeric(12,2),
   betrag_aktuell       numeric(12,2),
   beleg_datum          date not null,
@@ -58,6 +62,8 @@ create table if not exists public.kraftstoff_lexoffice_belege (
   naechster_versuch    timestamptz not null default now(),
   lease_bis            timestamptz,
   letzter_fehler       text check (letzter_fehler is null or letzter_fehler ~ '^[A-Za-z0-9_.:-]{1,80}$'),
+  freigegeben_von      uuid,
+  freigegeben_am       timestamptz,
   eingereiht_am        timestamptz not null default now(),
   gesendet_am          timestamptz,
   aktualisiert_am      timestamptz not null default now()
@@ -178,8 +184,15 @@ begin
     values (new.eintrag_id, v_nr, v_betrag, v_betrag,
             public.kraftstoff_lexoffice_datum(d -> 'ocrTickets' -> 0 ->> 'datum', v_am), v_dateien)
     on conflict (beleg_id) do update
-      set betrag_aktuell = excluded.betrag_aktuell, aktualisiert_am = now()
-      where b.betrag_aktuell is distinct from excluded.betrag_aktuell;
+      set betrag_aktuell  = excluded.betrag_aktuell,
+          -- pas encore freigegeben : la Freigabe enverra l'ÉTAT ACTUEL (montant, date, pièces) ; après : rien que le montant noté
+          betrag_gesendet = case when b.status = 'wartet_freigabe' then excluded.betrag_gesendet else b.betrag_gesendet end,
+          beleg_datum     = case when b.status = 'wartet_freigabe' then excluded.beleg_datum else b.beleg_datum end,
+          datei_ids       = case when b.status = 'wartet_freigabe' then excluded.datei_ids else b.datei_ids end,
+          aktualisiert_am = now()
+      where b.betrag_aktuell is distinct from excluded.betrag_aktuell
+         or (b.status = 'wartet_freigabe' and (b.beleg_datum is distinct from excluded.beleg_datum
+                                               or b.datei_ids is distinct from excluded.datei_ids));
   exception when others then
     raise warning 'kraftstoff_lexoffice_einreihen: %', sqlstate;   -- jamais l'écriture du KV arrêtée
   end;
@@ -290,6 +303,9 @@ begin
   if not found then
     return 'unbekannt';
   end if;
+  if r.status not in ('wartet', 'fehler') then   -- jamais pour une ligne pas encore freigegeben, ni déjà close
+    return r.status;
+  end if;
   v_hoch := r.hochgeladen || case when jsonb_typeof(p_hochgeladen) = 'object' then p_hochgeladen else '{}'::jsonb end;
   v_vid := coalesce(r.lexoffice_voucher_id,                -- un voucher posé ne se remplace jamais
                     case when p_voucher_id ~ '^[0-9a-fA-F-]{36}$' then p_voucher_id end);
@@ -325,6 +341,47 @@ end;
 $$;
 revoke all on function public.kraftstoff_lexoffice_ergebnis(text, text, text, text, text, jsonb) from public, anon, authenticated;
 grant execute on function public.kraftstoff_lexoffice_ergebnis(text, text, text, text, text, jsonb) to service_role;
+
+-- ⑥ LA FREIGABE (décision de la propriétaire, 01.12) : rien ne part sans un clic humain. wartet_freigabe → wartet (échue
+--    tout de suite), avec le montant ACTUEL ; qui (profil, jamais un nom) et quand. Mêmes droits que les portes Beleg
+--    (ablehnen / teilannahme) : kraftstoff.bearbeiten ou sonder.vollzugriff = Kraftstoff-Manager, GF, Admin — jugés au
+--    SERVEUR (42501 sinon). Clé AUS → 55000. Idempotente : une ligne déjà libérée rend son état, jamais un second envoi.
+create or replace function public.kraftstoff_lexoffice_freigeben(p_beleg_id text)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+  r public.kraftstoff_lexoffice_belege;
+begin
+  if not public.kraftstoff_lexoffice_an() then
+    raise exception using errcode = '55000', message = 'Lexoffice-Versand ist nicht eingeschaltet';
+  end if;
+  if v_uid is null then
+    raise exception using errcode = '42501', message = 'Nicht angemeldet';
+  end if;
+  if not (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff')) then
+    raise exception using errcode = '42501', message = 'Keine Berechtigung — nur der Kraftstoff-Manager (oder die Leitung) gibt an Lexoffice frei';
+  end if;
+  select * into r from public.kraftstoff_lexoffice_belege b where b.beleg_id = p_beleg_id for update;
+  if not found then
+    raise exception using errcode = '22023', message = 'Kein Lexoffice-Eintrag zu diesem Tankbeleg';
+  end if;
+  if r.status <> 'wartet_freigabe' then
+    return jsonb_build_object('beleg_id', r.beleg_id, 'status', r.status, 'schon', true);
+  end if;
+  update public.kraftstoff_lexoffice_belege
+     set status = 'wartet', betrag_gesendet = betrag_aktuell, freigegeben_von = v_uid, freigegeben_am = now(),
+         naechster_versuch = now(), aktualisiert_am = now()
+   where beleg_id = p_beleg_id;
+  return jsonb_build_object('beleg_id', r.beleg_id, 'status', 'wartet', 'schon', false);
+end;
+$$;
+revoke all on function public.kraftstoff_lexoffice_freigeben(text) from public, anon, service_role;
+grant execute on function public.kraftstoff_lexoffice_freigeben(text) to authenticated;
 
 -- ⑤ ---------------------------------------------------------------------------------
 create or replace function public.kraftstoff_lexoffice_ticken()
