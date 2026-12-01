@@ -24,6 +24,9 @@ const lies = (d, f) => fs.readFileSync(path.join(process.cwd(), "supabase", d, f
 const B = lies("migrations", "20261201001000_netz_motor_grund.sql") + lies("migrations", "20261201001100_netz_motor_lauf.sql");
 const N13 = lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql");
 const N14 = lies("migrations", "20261201001400_netz_motor_lauf_reserven.sql");
+// M9 (01.12) lot E : 003200 repose les deux setters (corps de 001300 + une ligne de garde) ; le corps vivant est le sien (hier : 001300)
+const T32 = fs.existsSync(path.join(process.cwd(), "supabase", "migrations", "20261201003200_netz_steuerung_tor.sql"))
+  ? lies("migrations", "20261201003200_netz_steuerung_tor.sql") : null;
 const I13 = lies("rollback", "20261201001300_netz_motor_schutz_stufen_inverse.sql");
 const I14 = lies("rollback", "20261201001400_netz_motor_lauf_reserven_inverse.sql");
 const N15 = lies("migrations", "20261201001500_netz_motor_schutz_einstellungen_3.sql");   // M9 (01.12) netz-motor-3 : les fonctions redéfinies depuis (hier : sans)
@@ -31,7 +34,7 @@ const N16 = lies("migrations", "20261201001600_netz_motor_lauf_reserven_3.sql");
 const I15 = lies("rollback", "20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
 const I16 = lies("rollback", "20261201001600_netz_motor_lauf_reserven_3_inverse.sql");   // M9 (01.12) netz-motor-3 (hier : sans)
 /** M9 (01.12) netz-motor-3 : le corps en vigueur = celui du dernier fichier qui le pose (hier : NEU[name]) */
-const zuletzt = (name, alt) => korpus(N16, name) ?? korpus(N15, name) ?? alt;
+const zuletzt = (name, alt) => (T32 && korpus(T32, name)) ?? korpus(N16, name) ?? korpus(N15, name) ?? alt;   // M9 (01.12) lot E sur motor-3 : 003200 pose en dernier les deux setters (hier : N16 ?? N15 ?? alt)
 /** le corps (prosrc) d'une fonction tel qu'un fichier le pose */
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
@@ -135,7 +138,7 @@ describe("NETZ · moteur, réserves M3 (20261201001300, 001400)", () => {
     // les lignes changées, fonction par fonction : [retirées de B, ajoutées]
     expect(liste).toEqual({
       netz_motor_standard: [1, 1], netz_motor_schutz: [1, 3], netz_motor_stufe: [2, 4], netz_motor_stufen_schutz: [2, 2],
-      netz_motor_stufe_setzen: [2, 2], netz_motor_einstellungen_setzen: [1, 1], netz_motor_vorgang_oeffnen: [0, 1],
+      netz_motor_stufe_setzen: [2, 2], netz_motor_einstellungen_setzen: [1, 1], netz_motor_vorgang_oeffnen: [0, 1],   // M9 (01.12) lot E sur motor-3 : le diff se lit dans les fichiers B → motor-2 ; la ligne de garde de 003200 est prouvée par le corps posé (zuletzt) et par netz-steuerung-1201-pglite
       netz_motor_ausfuehren: [1, 5], netz_motor_ticken: [13, 75], netz_motor_entscheiden: [0, 5],
     });
     // mêmes droits que B (rien de neuf pour anon/authenticated)

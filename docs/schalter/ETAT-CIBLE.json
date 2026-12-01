@@ -2432,6 +2432,26 @@
    "fiche": "docs/schalter/netz-leitstand-1201.md",
    "migration": "20261201002000_netz_leitstand.sql",
    "bemerkung": "01.12 (M9, lot C, concept Josan-Netz §9 + Q-V) : garde neuve, AUS (clé absente) = public.netz_leitstand refuse 55000 avant toute lecture. AN = le poste de pilotage (réseau vivant, blocages à 5 niveaux, 4 motifs, mesures), filtré côté serveur : GF (sonder.vollzugriff) tout, Einsatzleitung la partie planning, chaque Abteilung ses fonctions, sinon 42501. Lecture seule, ids et nombres. Clé client jumelle zwilling:leitstand_1201 (hors de ce fichier)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:zwilling_verlauf_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-zwilling-verlauf-1201.md",
+   "migration": "20261201003000_netz_zwilling_verlauf.sql",
+   "bemerkung": "01.12 (M9, Netz étape 8, lot F) : AUS (clé absente) = netz_zwilling_verlauf répond 55000, rien d'autre lu. AN = la Leitung (même garde que netz_motor_lesen, netz:motor_1201 requis) lit l'historique des 28 derniers jours (ids, dates, nombres ; aucun nom, aucune table de paie) pour que le jumeau (reglerSimulation.js) rejoue un réglage avant de l'appliquer. Lecture seule."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:steuerung_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-steuerung-1201.md",
+   "migration": "20261201003100_netz_steuerung.sql",
+   "bemerkung": "01.12 (M9, Netz étape 6, lot E) : AUS (clé absente) = les RPC netz_steuerung_* répondent 55000, rien d'autre lu. AN = la Leitung (netz:motor_1201 requis) applique un réglage seulement avec une simulation récente du même réglage (même personne, même état, 30 min, usage unique ; sinon 55000), motif obligatoire, chaque changement = une version (qui, quand, pourquoi), Zurücksetzen = nouvelle version. Sous la clé, netz_motor_einstellungen_setzen et netz_motor_stufe_setzen refusent l'appel direct (55000, 20261201003200 : une ligne de garde sur le corps de 001300). Écran : clé client zwilling:steuerung_1201."
   }
  ]
 }

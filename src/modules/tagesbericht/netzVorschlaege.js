@@ -336,3 +336,31 @@ export function drahtQuelleText(von) {
   if (sorte === "kalender") return `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}`;
   return `${QUELLE_TEXT[sorte] || sorte} · ${EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
 }
+
+// ------------------------------------------------------------
+//  STEUERUNG (M9, 01.12 ; concept §8 ; serveur 20261201003000 / 20261201003100) — la centrale de réglages, DANS cette page,
+//  Leitung seule, clé client zwilling:steuerung_1201. Le même client (`aufruf`). Le serveur est la garde (42501 / 55000).
+// ------------------------------------------------------------
+const STEUERUNG_NICHT = "Die Steuerung konnte nicht geladen werden.";
+const STEUERUNG_GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";
+export const steuerungRepository = Object.freeze({
+  /** Le verlauf des `tage` derniers jours (ids, dates, nombres), pour le jumeau. */
+  verlauf(tage = 28) { return aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_zwilling_verlauf", { p_tage: tage })); },
+  /** L'historique des versions. → { version, liste } */
+  versionen() { return aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_steuerung_versionen", {})); },
+  /** Annonce une simulation faite (le résumé chiffré). → { simulation_id, gueltig_bis } */
+  simulationMelden({ werte, stufen, version, ergebnis } = {}) {
+    return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_steuerung_simulation_melden",
+      { p_werte: werte || {}, p_stufen: stufen || [], p_version: version ?? null, p_ergebnis: ergebnis || {} }));
+  },
+  /** Übernehmen : seulement avec la simulation annoncée du même brouillon (le serveur revérifie : 55000). */
+  anwenden({ werte, stufen, grund, version, simulation } = {}) {
+    if (!simulation) return Promise.resolve({ fehler: "Ohne aktuelle Simulation keine Übernahme", code: "55000" });
+    return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_steuerung_anwenden",
+      { p_werte: werte || {}, p_stufen: stufen || [], p_grund: grund || null, p_version: version ?? null, p_simulation: simulation }));
+  },
+  /** Zurücksetzen auf eine frühere Version (als NEUE Version ; Grund Pflicht). */
+  zurueck({ version, grund } = {}) {
+    return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_steuerung_zurueck", { p_version: version ?? null, p_grund: grund || null }));
+  },
+});
