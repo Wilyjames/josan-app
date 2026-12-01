@@ -1085,3 +1085,6 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Bancs zwilling + tagesbericht 225 fichiers / 3548 tests verts UTC et Berlin ; build 140.
 - Staging cmp IDENTIQUE, smoke sans erreur. Prod : carte INCHANGÉE (1319 / 6b33bef892a8), cmp IDENTIQUE (4b191f4a), +5 : 12 tankbeleg_eingereicht (activité humaine), 0 geste moteur.
 - Décision propriétaire 13:00Z : « ce que j'ai refusé n'allume pas ». Restent AUS : planung:arbzg_streng, d8:arbzg_zeilen, planung:woche_archivieren, tagesbericht:datenschutz, tagesbericht:aufbewahrung_loeschen, netz:stufen_1201, netz:echtbetrieb_freigabe.
+
+## M3 · ORDRE DE LA PROPRIÉTAIRE, 2026-12-01T17:27:08Z (session M3)
+« Tu dois travailler de façon eigenständig. N'attends plus mon accord. Si tu sais que quelque chose doit aller en ligne, tu mets ça rapidement en ligne. Tu ne me demandes plus quelque chose. » M3 décide seule désormais, dans le respect des décisions déjà écrites : clés refusées AUS, passage réel du Netz seulement après la simulation, paie IDENTIQUE, relecture indépendante, puis staging avant prod.
