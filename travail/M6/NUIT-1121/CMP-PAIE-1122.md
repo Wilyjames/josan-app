@@ -1070,3 +1070,12 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Staging : cmp IDENTIQUE ; smoke iPhone 12 / Pixel 5 sans erreur ; cron sans notification.
 - Prod : carte INCHANGÉE (1314 / 5c59e14ddcdf) ; cmp IDENTIQUE (4b191f4a) ; +5 : 0 notification, 2 lignes « info Hook ran successfully » ; cron netz-motor 09:45Z succeeded.
 - Aucune clé touchée.
+
+## M3 · train65 (01.12, 12:31Z) en prod, et clés Netz de simulation allumées
+- Front m3/train65 @6ab358dfa9 (bundle index-C-Z4a-8F.js), base 18c4b02e84. Lots relus GO : netz-steuerung-6, netz-leitung-entscheid, t12-imbrique, ef-4, ef-5, ef-6.
+- Bancs : 758 fichiers sous UTC et Berlin. Rouges de charge et de disque (cmp-paie, faute de place pour un worktree) : tous verts une fois rejoués seuls, après nettoyage des vieux worktrees. Build 140.
+- Migrations 003900→004200 : staging 12:10Z, prod 12:16Z. Les 55 fonctions netz* sont identiques en staging et en prod (844dd8df). netz_motor_testmodus() = true dans les deux.
+- Staging : cmp IDENTIQUE ; smoke sans erreur ; cron 12:15Z sans notification.
+- Prod : carte INCHANGÉE ; cmp IDENTIQUE (4b191f4a) ; +5 : 0 notification.
+- Clés allumées (tag netz-sim-1201, staging puis prod) : netz:zwilling_verlauf_1201, netz:steuerung_1201, zwilling:steuerung_1201, netz:leitung_entscheid_1201, netz:leitung_bildschirm_1201. read_from prod passe de 1314 à 1319 (6b33bef892a8), carte = cible, cmp IDENTIQUE. +5 : 0 erreur. Les 24 cloches des 30 dernières minutes sont toutes de type kraftstoff/tankbeleg (activité humaine) ; aucun geste réel du moteur (testmodus = true).
+- Restent AUS : netz:echtbetrieb_freigabe et netz:stufen_1201. Décision de la propriétaire : le réel attend l'écran Leitung (posé) ET la simulation de 4 semaines (rapport au train66).
