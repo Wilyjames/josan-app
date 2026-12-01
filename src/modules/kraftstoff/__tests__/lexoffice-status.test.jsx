@@ -1,0 +1,101 @@
+// ============================================================
+//  M9 (01.12) lexoffice-tankbeleg — la pastille « Lexoffice » du Leitstand (Belege), clé client
+//  kraftstoff:lexoffice_status_1201 (AUS). Rendu serveur de LeitstandBelege :
+//   ① AUS (absente, "aus") : le rendu d'hier À L'OCTET (= le rendu AN privé des seules pastilles), aucune lecture ;
+//   ② AN : les libellés par statut (gesendet / fehler / aufgegeben / trocken / wartet), « Betrag geändert — in
+//      Lexoffice prüfen » quand la Prüfung a changé le montant après l'envoi ; un Beleg sans ligne : rien ;
+//   ③ clés : client dans ETAT-CIBLE.md (aucune ligne JSON) ; serveur kraftstoff:lexoffice_1201 dans ETAT-CIBLE.json, AUS.
+//  DONNÉES INVENTÉES.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+
+const karte = {};
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));
+let zeilen = [];
+const from = vi.fn(() => ({ select: () => ({ order: () => ({ limit: async () => ({ data: zeilen, error: null }) }) }) }));
+vi.mock("../../../supabase.js", () => ({ supabase: { from: (...x) => from(...x), rpc: vi.fn() } }));
+
+const { default: LeitstandBelege } = await import("../components/LeitstandBelege.jsx");
+const L = await import("../lexofficeStatus.js");
+
+const karteA = (id, x = {}) => ({ id: "an-" + id, maId: "ma-p", name: "Probe Fahrerin", status: "abgeschlossen", createdAt: "2026-11-28T08:00:00Z",
+  betragVorschlag: 50, betragFreigegeben: 50, transaktion: { id: "tx-" + id, anfrageId: "an-" + id, betrag: 50, gesendetAm: "2026-11-28T09:00:00Z" },
+  beleg: { id, transaktionId: "tx-" + id, status: "geprueft", belegBetrag: 48.5, betragGesendet: 50, geprueftAm: "2026-12-01T10:00:00Z",
+    ocrStatus: null, dateien: ["d-" + id], verbuchtDifferenz: -1.5 }, ...x });
+const LT = { anfragen: [karteA("b-1"), karteA("b-2"), karteA("b-3")], bewegungen: [], konten: {}, chats: [], belegverluste: [],
+  belegPruefen: () => {}, belegAblehnen: () => {}, pruefungWiederOeffnen: () => {} };
+const html = () => renderToStaticMarkup(<LeitstandBelege lt={LT} drole="kraftstoff" wer="KM" toast={() => {}} />);
+const PASTILLE = / <span class="kf-chip [a-z]+" data-anker="kraftstoff\.lexoffice-(status|betrag-geaendert)"[^>]*>[^<]*<\/span>/g;
+
+beforeEach(() => { for (const k of Object.keys(karte)) delete karte[k]; zeilen = []; from.mockClear(); L.lexofficeCacheLeeren(); });
+
+describe("Lexoffice-Status · ① AUS", () => {
+  it("rendu d'hier à l'octet, aucune lecture", async () => {
+    zeilen = [{ beleg_id: "b-1", status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "48.50" }];
+    const aus = html();
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "aus";
+    expect(html()).toBe(aus);
+    expect(aus).not.toMatch(/Lexoffice|lexoffice/);
+    expect(from).not.toHaveBeenCalled();
+    // AN : les pastilles retirées, il reste exactement le rendu AUS
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    await L.lexofficeZeilenLaden();
+    const an = html();
+    expect(an).toMatch(PASTILLE);
+    expect(an.replace(PASTILLE, "")).toBe(aus);
+    // AN, mais aucune ligne de suivi (compte sans droit de lecture : la RLS rend 0 ligne) : rien
+    L.lexofficeCacheLeeren(); zeilen = [];
+    await L.lexofficeZeilenLaden();
+    expect(html()).toBe(aus);
+  });
+});
+
+describe("Lexoffice-Status · ② AN", () => {
+  it("libellés par statut, sur la carte du bon Beleg", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [
+      { beleg_id: "b-1", status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "48.50" },
+      { beleg_id: "b-2", status: "fehler", betrag_gesendet: "48.50", betrag_aktuell: "48.50" },
+      { beleg_id: "b-3", status: "aufgegeben", betrag_gesendet: "48.50", betrag_aktuell: "48.50" },
+    ];
+    await L.lexofficeZeilenLaden();
+    const h = html();
+    expect(from).toHaveBeenCalledWith("kraftstoff_lexoffice_belege");
+    expect(h).toContain('<span class="kf-chip gruen" data-anker="kraftstoff.lexoffice-status" data-wert="gruen">an Lexoffice gesendet</span>');
+    expect(h).toContain('<span class="kf-chip orange" data-anker="kraftstoff.lexoffice-status" data-wert="orange">Fehler, wird wiederholt</span>');
+    expect(h).toContain('<span class="kf-chip rot" data-anker="kraftstoff.lexoffice-status" data-wert="rot">Fehler — bitte prüfen</span>');
+    expect(h).not.toContain("Betrag geändert");
+    expect(h.indexOf("an Lexoffice gesendet")).toBeLessThan(h.indexOf("Fehler, wird wiederholt"));
+  });
+  it("Betrag geändert après l'envoi ; trocken ; wartet ; statut inconnu : rien", () => {
+    expect(L.lexofficeAnzeige({ status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "52.00" }))
+      .toEqual({ text: "an Lexoffice gesendet", farbe: "gruen", geaendert: "Betrag geändert — in Lexoffice prüfen" });
+    expect(L.lexofficeAnzeige({ status: "trocken", betrag_gesendet: "1.00", betrag_aktuell: "1.00" })).toMatchObject({ text: "Testlauf (nicht gesendet)", geaendert: null });
+    expect(L.lexofficeAnzeige({ status: "wartet", betrag_gesendet: "1.00", betrag_aktuell: "2.00" })).toMatchObject({ text: "Lexoffice: wird gesendet", geaendert: null });
+    expect(L.lexofficeAnzeige({ status: "x" })).toBe(null);
+    expect(L.lexofficeAnzeige(null)).toBe(null);
+  });
+  it("la pastille « Betrag geändert » dans l'écran", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [{ beleg_id: "b-2", status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "50.10" }];
+    await L.lexofficeZeilenLaden();
+    expect(html()).toContain('<span class="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">Betrag geändert — in Lexoffice prüfen</span>');
+  });
+});
+
+describe("Lexoffice-Status · ③ clés", () => {
+  it("client dans ETAT-CIBLE.md seul ; serveur dans ETAT-CIBLE.json, AUS, avec sa fiche", () => {
+    const d = path.join(process.cwd(), "docs", "schalter");
+    const ziel = JSON.parse(fs.readFileSync(path.join(d, "ETAT-CIBLE.json"), "utf8"));
+    expect(ziel.eintraege.filter((x) => x.cle === L.LEXOFFICE_STATUS_SCHALTER)).toEqual([]);
+    expect(fs.readFileSync(path.join(d, "ETAT-CIBLE.md"), "utf8")).toContain("`kraftstoff:lexoffice_status_1201`");
+    const e = ziel.eintraege.filter((x) => x.cle === "kraftstoff:lexoffice_1201");
+    expect(e).toHaveLength(1);
+    expect(e[0]).toMatchObject({ quelle: "read_from", prod: null, staging: null, valeur_ein: "an", fiche: "docs/schalter/lexoffice-tankbeleg-1201.md" });
+    expect(fs.existsSync(path.join(process.cwd(), e[0].fiche))).toBe(true);
+  });
+});

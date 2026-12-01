@@ -2482,6 +2482,16 @@
    "fiche": "docs/schalter/kraftstoff-mehrere-belege-1201.md",
    "migration": "20261201005000_kraftstoff_mehrere_belege.sql",
    "bemerkung": "01.12 (M9, HOTFIX kraftstoff-mehrere-belege ; trigger redéfini par 20261201005010 après la revue M3) : AUS (clé absente) = le trigger trg_13_fuelreq_beleg_teile refuse (55000) tout Teil NEUF ; le client ne pose aucun Teilbeleg (l'app d'aujourd'hui) ; les Teile déjà posés restent décidables. Sans \"teile\" dans l'état, le trigger sort sans rien parser. AN = plusieurs Tankbelege (Teilbelege) sur un même Beleg : le Mitarbeiter ajoute (session MA : Teile « eingereicht » seulement, ni Teil changé ni statut — 42501), le Kraftstoff-Manager prüft / lehnt / corrige chaque Teil ; belegBetrag = Σ de ce qui compte (invariant serveur check_violation) et l'écart est rebooké à chaque geste comme pour un Beleg unique (W-04 / L-D3 inchangées). Clé client jumelle : la même (schalterAn, mehrereBelege.js). RESTE AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:lexoffice_1201",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lexoffice-tankbeleg-1201.md",
+   "migration": "20261201004300_kraftstoff_lexoffice_tankbeleg.sql, 20261201004310_kraftstoff_lexoffice_cron.sql",
+   "bemerkung": "01.12 (M9, lot lexoffice-tankbeleg, décisions de la propriétaire via M3) : AUS (clé absente) = le déclencheur trg_96 sur kraftstoff_kv_eintraege n'enfile rien (une Prüfung reste ce qu'elle était), kraftstoff_lexoffice_holen rend [] et le tic pg_cron rend « aus » sans rien lire. AN = chaque VRAIE transition d'un Tankbeleg du miroir state:fuelreq vers « geprueft » enfile UNE ligne (jamais l'historique, jamais deux envois ; re-Prüfung = betrag_aktuell seul) ; la fonction de bord lexoffice-tankbeleg crée le voucher Lexware et monte les pièces — en mode TROCKEN (aucun appel réseau) tant que le secret LEXOFFICE_API_KEY manque. PRÉALABLE : le miroir kv_spiegel.fuelreq doit être « an » (sinon rien n'entre). Clé client jumelle kraftstoff:lexoffice_status_1201 (hors de ce fichier, ETAT-CIBLE.md). RESTE AUS."
   }
  ]
 }

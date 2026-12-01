@@ -162,41 +162,56 @@ async function koerperLesen(res) {
   try { return await res.json(); } catch { return null; }
 }
 
+/** Le métronome d'un passage (doc #api-rate-limits : 2 requêtes/s) : deux appels sont toujours espacés d'au moins
+ *  PAUSE_MS, à travers TOUS les auftraege d'un même passage. `jetzt` et `warte` sont injectables (banc). */
+export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  let naechst = -Infinity;
+  return {
+    async vor() {
+      const w = naechst - jetzt();
+      if (w > 0) await warte(w);
+      naechst = jetzt() + PAUSE_MS;
+    },
+  };
+}
+
 /**
- * Traite UN auftrag. `auftrag` = ce que la réclamation SQL rend :
- *   { voucher_nummer, betrag, beleg_datum ('yyyy-MM-dd'), kontakt_name, lexoffice_voucher_id, datei_hochgeladen,
- *     versuche, dateien: [{ name, type, data }] }
- * `env` = { LEXOFFICE_API_KEY, LEXOFFICE_MODUS, LEXOFFICE_CATEGORY_ID } ; `fetch` injecté ; `protokoll(objet)` reçoit
- * des objets sans nom ni clé ; `warte(ms)` espace les appels (2 req/s).
- * Rend { ergebnis: 'gesendet'|'trocken'|'fehler', klasse?, fehler?, voucher_id?, datei_hochgeladen }.
+ * Traite UN auftrag. `auftrag` = une entrée rendue par public.kraftstoff_lexoffice_holen :
+ *   { beleg_id, voucher_nummer, betrag, beleg_datum ('yyyy-MM-dd'), kontakt_name, lexoffice_voucher_id,
+ *     datei_ids: [id…], hochgeladen: { <id>: <file id Lexware | true> }, versuche }
+ * `laden(id)` rend la pièce { name, type, data: dataURL } (ou null) ; `env` = { LEXOFFICE_API_KEY, LEXOFFICE_MODUS,
+ * LEXOFFICE_CATEGORY_ID } ; `fetch` injecté ; `protokoll(objet)` ne reçoit ni nom ni clé ; `takt` = neuerTakt() du
+ * passage (2 req/s).
+ * Rend { ergebnis: 'gesendet'|'trocken'|'fehler', klasse?, fehler?, voucher_id, hochgeladen: {<id>: …} (les NOUVELLES) }.
  */
-export async function verarbeiten({ auftrag, env, fetch: f, protokoll = () => {}, warte = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => null, protokoll = () => {}, takt = neuerTakt() }) {
   const key = String((env && env.LEXOFFICE_API_KEY) || "").trim();
   const md = modus(env);
+  const ids = [...new Set((Array.isArray(auftrag.datei_ids) ? auftrag.datei_ids : []).map(String).filter(Boolean))];
+  const schon = auftrag.hochgeladen && typeof auftrag.hochgeladen === "object" ? auftrag.hochgeladen : {};
+  const neu = {};
+  let voucherId = auftrag.lexoffice_voucher_id || null;
+  const aus = (x) => ({ voucher_id: voucherId, hochgeladen: neu, ...x });
   let daten;
   try {
     daten = voucherDaten({ voucherNummer: auftrag.voucher_nummer, datum: auftrag.beleg_datum, betrag: auftrag.betrag,
       kontaktName: auftrag.kontakt_name, kategorieId: kategorie(env) });
   } catch (e) {
-    return { ergebnis: "fehler", klasse: "dauerhaft", fehler: "daten:" + String(e && e.message).replace(/[^a-z_]/g, ""),
-      voucher_id: auftrag.lexoffice_voucher_id || null, datei_hochgeladen: !!auftrag.datei_hochgeladen };
+    return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "daten:" + String(e && e.message).replace(/[^a-z_]/g, "") });
   }
   if (md === "trocken") {
     protokoll({ fn: "lexoffice-tankbeleg", modus: "trocken", nummer: auftrag.voucher_nummer,
-      payload: voucherFuerProtokoll(daten), dateien: (auftrag.dateien || []).length });
-    return { ergebnis: "trocken", voucher_id: null, datei_hochgeladen: false };
+      payload: voucherFuerProtokoll(daten), dateien: ids.length });
+    return aus({ ergebnis: "trocken" });
   }
 
-  let voucherId = auftrag.lexoffice_voucher_id || null;
-  let anfragen = 0;
   const rufe = async (url, init) => {
-    if (anfragen++ > 0) await warte(PAUSE_MS);
+    await takt.vor();
     try { return await f(url, init); } catch { return null; }   // réseau/délai : la réponse a pu se perdre
   };
   const scheitern = (res, koerper, schritt) => {
     const status = res ? res.status : null;
-    const r = { ergebnis: "fehler", klasse: fehlerKlasse(status), fehler: schritt + ":" + fehlerText(status, koerper, key),
-      voucher_id: voucherId, datei_hochgeladen: false };
+    const r = aus({ ergebnis: "fehler", klasse: fehlerKlasse(status), fehler: schritt + ":" + fehlerText(status, koerper, key) });
     protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt, status, klasse: r.klasse });
     return r;
   };
@@ -209,7 +224,7 @@ export async function verarbeiten({ auftrag, env, fetch: f, protokoll = () => {}
     if (!res || !res.ok) return scheitern(res, k, "suche");
     const treffer = (k && Array.isArray(k.content) ? k.content : [])
       .filter((v) => v && v.voucherNumber === daten.voucherNumber && v.voucherType === "purchaseinvoice");
-    if (treffer.length > 1) return { ...scheitern({ status: 409 }, null, "suche"), klasse: "dauerhaft", fehler: "suche:mehrdeutig" };
+    if (treffer.length > 1) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "suche:mehrdeutig" });
     if (treffer.length === 1) voucherId = treffer[0].id;
   }
 
@@ -222,24 +237,40 @@ export async function verarbeiten({ auftrag, env, fetch: f, protokoll = () => {}
     protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt: "voucher", status: res.status });
   }
 
-  // ⑤ les pièces (rejouées seules si le voucher existe déjà).
-  if (!auftrag.datei_hochgeladen) {
-    const dateien = Array.isArray(auftrag.dateien) ? auftrag.dateien : [];
-    if (!dateien.length) return { ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:fehlt", voucher_id: voucherId, datei_hochgeladen: false };
-    for (let i = 0; i < dateien.length; i++) {
-      const d = dateien[i];
-      const roh = dataUrlBytes(d && d.data);
-      const typ = roh && dateiTyp(d, roh.mime);
-      if (!roh || !typ) return { ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:typ", voucher_id: voucherId, datei_hochgeladen: false };
-      if (roh.bytes.length > DATEI_MAX_BYTES) return { ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross", voucher_id: voucherId, datei_hochgeladen: false };
-      const fd = new FormData();
-      fd.append("file", new Blob([roh.bytes], { type: typ }), `${auftrag.voucher_nummer}-${i + 1}.${ENDUNG[typ]}`);
-      // Content-Type multipart posé par fetch lui-même (avec la frontière) : ne pas l'écrire à la main.
-      const res = await rufe(`${LEXWARE_BASIS}/v1/vouchers/${encodeURIComponent(voucherId)}/files`,
-        { method: "POST", headers: koepfe(key, false), body: fd });
-      const k = res ? await koerperLesen(res) : null;
-      if (!res || !(res.status === 200 || res.status === 201 || res.status === 202)) return scheitern(res, k, "datei");
-    }
+  // ⑤ TOUTES les pièces sur le MÊME voucher ; une pièce déjà montée ne repart pas ; chacune a sa garde de 5 Mo.
+  if (!ids.length) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:fehlt" });
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    if (schon[id]) continue;
+    let d = null;
+    try { d = await laden(id); } catch { d = null; }
+    if (!d) return aus({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "datei:nicht_lesbar" });
+    const roh = dataUrlBytes(d.data);
+    const typ = roh && dateiTyp(d, roh.mime);
+    if (!roh || !typ) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:typ" });
+    if (roh.bytes.length > DATEI_MAX_BYTES) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross" });
+    const fd = new FormData();
+    fd.append("file", new Blob([roh.bytes], { type: typ }), `${auftrag.voucher_nummer}-${i + 1}.${ENDUNG[typ]}`);
+    // Content-Type multipart posé par fetch lui-même (avec la frontière) : ne pas l'écrire à la main.
+    const res = await rufe(`${LEXWARE_BASIS}/v1/vouchers/${encodeURIComponent(voucherId)}/files`,
+      { method: "POST", headers: koepfe(key, false), body: fd });
+    const k = res ? await koerperLesen(res) : null;
+    if (!res || !(res.status === 200 || res.status === 201 || res.status === 202)) return scheitern(res, k, "datei");
+    neu[id] = k && typeof k.id === "string" && /^[0-9a-f-]{36}$/i.test(k.id) ? k.id : true;
   }
-  return { ergebnis: "gesendet", voucher_id: voucherId, datei_hochgeladen: true };
+  return aus({ ergebnis: "gesendet" });
+}
+
+/** UN PASSAGE : réclame, traite, rend compte. `holen(n)` / `ergebnis(beleg_id, r)` / `laden(id)` sont la colle SQL
+ *  (index.ts). Rend des NOMBRES seulement. */
+export async function lauf({ menge = 10, holen, ergebnis, laden, env, fetch: f, protokoll = () => {}, takt = neuerTakt() }) {
+  const n = Math.min(Math.max(Math.trunc(Number(menge)) || 10, 1), 50);
+  const auftraege = (await holen(n)) || [];
+  const zaehler = { geholt: auftraege.length, gesendet: 0, trocken: 0, fehler: 0, modus: modus(env), version: FUNKTION_VERSION };
+  for (const a of auftraege) {
+    const r = await verarbeiten({ auftrag: a, env, fetch: f, laden, protokoll, takt });
+    await ergebnis(a.beleg_id, r);
+    zaehler[r.ergebnis] = (zaehler[r.ergebnis] || 0) + 1;
+  }
+  return zaehler;
 }

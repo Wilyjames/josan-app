@@ -3,16 +3,66 @@
 01.12.2026, M9, Los „lexoffice-tankbeleg“ (Wunsch der Inhaberin über M3). **Beide Schlüssel Standard AUS** (fehlen in
 `read_from`).
 
-> **STAND 01.12 (Phase 1): nur der Kern der Edge Function und sein Banc sind geliefert.** Der Auslöser („Tankbeleg
-> angenommen“), die Warteschlange, der Takt (pg_cron + pg_net) und die Anzeige folgen erst nach der Entscheidung der
-> Koordination, WELCHES Ereignis „vom Lohnmanager angenommen“ ist (siehe „Offene Entscheidung“ unten).
+Migrationen `20261201004300_kraftstoff_lexoffice_tankbeleg.sql` (Objekte) und `20261201004310_kraftstoff_lexoffice_cron.sql`
+(pg_cron-Job), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
+ganze Logik, `index.ts` = dünne Hülle). Anzeige `src/modules/kraftstoff/lexofficeStatus.js` +
+`components/LexofficeStatus.jsx`. Bänke: `src/__tests__/lexoffice-tankbeleg-1201/` und
+`src/modules/kraftstoff/__tests__/lexoffice-status.test.jsx`.
 
-## Was geschieht (Ziel)
-1. Ein Tankbeleg wird **angenommen** (nur dann; nichts bei Ablehnung, offen, Korrektur).
-2. Nur wenn `kraftstoff:lexoffice_1201` in diesem Moment **AN** ist, entsteht **eine** Zeile in der Warteschlange
-   (eindeutig je Tankbeleg). Kein Nachholen: was vor dem Einschalten angenommen wurde, wird nie gesendet.
-3. Die Edge Function `lexoffice-tankbeleg` legt in Lexware Office einen Beleg (Ausgabe, `purchaseinvoice`) an und lädt
-   Foto/PDF des Tankbelegs hoch.
+## Was „angenommen“ ist (Entscheidung der Inhaberin über M3, 01.12)
+Die Wahrheit eines Tankbelegs ist der KV `state:fuelreq` (`belege[]`), nicht die P3-Tabellen `kraftstoff_anfragen` /
+`tankbelege` (nur bei Doppelschreiben befüllt). „Angenommen“ = die **Prüfung** (`belegPruefen`) oder die
+**Teilannahme** im Leitstand: der Beleg geht auf `geprueft`, `belegBetrag` = angenommener Betrag, `dateien` = angenommene
+Belege, `geprueftAm`. Entscheiden dürfen Kraftstoff-Manager, Geschäftsführung, Administrator (`schreiben.kraftstoff`).
+Der Server sieht das im Spiegel `public.kraftstoff_kv_eintraege` (`quelle='state:fuelreq'`, `teil='belege'`).
+
+## Was geschieht
+1. Ein Tankbeleg geht **wirklich** auf `geprueft` (vorher ≠ `geprueft`) — und nur dann (nichts bei Ablehnung, offen,
+   Korrektur). Auslöser `trg_96_kraftstoff_lexoffice`: AFTER **UPDATE** auf dem Spiegel.
+2. Nur wenn `kraftstoff:lexoffice_1201` in diesem Moment **AN** ist, entsteht **eine** Zeile in
+   `public.kraftstoff_lexoffice_belege` (Primärschlüssel = Beleg-ID). **Kein Nachholen**: was vor dem Einschalten geprüft
+   wurde, wird nie gesendet; ein Neuaufbau des Spiegels (delete + insert) und ein Wiederholen (`geprueft` → `geprueft`)
+   senden nichts.
+3. **Erneute Prüfung** (wieder geöffnet → geprüft, Nachreichen): dieselbe Zeile; der erste Beleg in Lexware bleibt
+   unverändert, nur `betrag_aktuell` wird notiert → Anzeige „Betrag geändert — in Lexoffice prüfen“.
+4. Alle 5 Minuten (pg_cron `kraftstoff-lexoffice`) ruft `kraftstoff_lexoffice_ticken()` die Edge Function — nur wenn
+   etwas fällig ist. Sie legt in Lexware Office einen Beleg (Ausgabe, `purchaseinvoice`) an und lädt **alle** Fotos/PDFs
+   des Tankbelegs an **denselben** Beleg (je Datei 5-MB-Grenze; eine schon hochgeladene Datei nie zweimal; ≥ 500 ms
+   zwischen zwei Aufrufen).
+5. Wiederholung mit wachsendem Abstand: 1, 5, 15, 60, 240 Minuten; höchstens **8 Versuche**, dann `aufgegeben`
+   („Fehler — bitte prüfen“). 401/403: nächster Versuch nach 24 h (Schlüssel prüfen). 406/409/415/sonstige 4xx: sofort
+   `aufgegeben`. Beleg angelegt, Upload gescheitert → beim nächsten Mal **nur** der Upload.
+
+## Betrag und Datum
+- Betrag = der **angenommene** Betrag der ersten Prüfung (`belegBetrag`), brutto, 19 % MwSt enthalten.
+- Datum = OCR-Datum des **ersten** Tickets (`ocrTickets[0].datum`), wenn gültig, **nicht nach** dem Prüfungstag und
+  **höchstens 60 Tage davor**; sonst der Prüfungstag (`geprueftAm` als Berliner Datum). Genau 60 Tage → OCR; 61 → Prüfungstag.
+
+## Name
+`contactName` = Name der Person, die die Tankanfrage gestellt hat: `anfragen[].name`, sonst `public.mitarbeiter.name`
+zu `maId`, sonst `maName`. Er wird beim Senden gelesen und **nie gespeichert** (weder in der Tabelle noch in Fehlern
+oder Protokollen).
+
+## Anzeige (Client-Schlüssel `kraftstoff:lexoffice_status_1201`, AUS)
+Im Leitstand → Belege, bei einem abgeschlossenen (geprüften) Tankbeleg: „an Lexoffice gesendet“ · „Fehler, wird
+wiederholt“ · „Fehler — bitte prüfen“ · „Testlauf (nicht gesendet)“ · „Lexoffice: wird gesendet“ · „Betrag geändert — in
+Lexoffice prüfen“. Lesen dürfen (RLS): Kraftstoff-Manager, Geschäftsführung, Administrator, Lohnbuchhaltung. AUS = der
+Bildschirm von gestern, Byte für Byte, keine Abfrage.
+
+## Voraussetzung (bitte vor dem Einschalten prüfen)
+Der Spiegel `fuelreq` muss laufen: `select value->>'fuelreq' from public.app_config where key = 'kv_spiegel';` → `an`,
+und `select public.kvs_fuelreq_paritaet();` → keine Abweichung. Ist der Spiegel aus, kommt **nichts** in die
+Warteschlange (sicher, aber ohne Wirkung).
+
+## Einschalten (Reihenfolge, Koordination)
+1. Funktion deployen (Befehl unten), `update public.kraftstoff_lexoffice_uhr set edge_url = 'https://<ref>.supabase.co/functions/v1/lexoffice-tankbeleg' where id = 1;`
+2. Vault-Secret `lexoffice_tankbeleg_schluessel` = Wert von `SUPABASE_SERVICE_ROLE_KEY` des Projekts.
+3. Staging: **ohne** `LEXOFFICE_API_KEY` (Testlauf) — Zeilen werden `trocken`.
+4. Prod: die Inhaberin setzt `LEXOFFICE_API_KEY`; dann `read_from["kraftstoff:lexoffice_1201"] = "an"`; optional
+   `read_from["kraftstoff:lexoffice_status_1201"] = "an"` für die Anzeige.
+Zurück: Schlüssel auf `aus` — sofort: keine neue Zeile, kein Abholen, kein Aufruf. Die Inversen verweigern (55000),
+solange der Schlüssel `an` ist; die Inverse von 004300 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
+des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`.
 
 ## Modus TROCKEN (Testlauf)
 - Ohne Secret `LEXOFFICE_API_KEY` (fehlt oder leer) **oder** mit `LEXOFFICE_MODUS=trocken`: **kein einziger Netzaufruf**.
@@ -62,7 +112,7 @@ wurde `contactName` mit Sammelkontakt, weil es das einzige dokumentierte Feld is
 trägt, ohne Kontakte in Lexware anzulegen („Name of the recipient or invoicing party if the collective contact is used“).
 
 ### Belegnummer und Idempotenz
-`voucherNumber = "TB-" + Kurzzeichen` (kein UUID einer Person, kein Name). Die Doku beschreibt **keine Idempotenz** für
+`voucherNumber = "TB-" + die ersten 10 Hex-Zeichen von sha256(Beleg-ID)` (kein UUID einer Person, kein Name), in der Tabelle mit eindeutigem Index; bei einer (sehr unwahrscheinlichen) Kollision 16 Hex-Zeichen. Die Doku beschreibt **keine Idempotenz** für
 `POST /v1/vouchers`. Unsere Idempotenz: eine Zeile je Tankbeleg; ist eine Lexware-ID gespeichert, wird nie wieder ein
 Beleg angelegt (nur der Upload wird wiederholt; Lexware dedupliziert gleiche Dateien per Prüfsumme). War der Ausgang
 eines POST unbekannt (Zeitüberschreitung/5xx), sucht der nächste Lauf zuerst per `voucherNumber` in der Voucherlist und
@@ -73,7 +123,8 @@ eines POST unbekannt (Zeitüberschreitung/5xx), sucht der nächste Lauf zuerst p
 406/409/415/sonstige 4xx → dauerhaft (für diesen Inhalt keine Wiederholung). Gespeichert wird nur `Schritt:Status:Code`
 (z. B. `voucher:406:missing_entity`) — nie der Schlüssel, nie ein Name, nie der Inhalt.
 
-## Offene Entscheidung (Koordination)
-Siehe Bericht von M9 (01.12): Im Code nimmt **nicht die Lohnbuchhaltung**, sondern der Kraftstoff-Manager / die
-Geschäftsführung / der Administrator einen Tankbeleg an (Prüfung, Status `geprueft`, Wahrheit = KV `state:fuelreq`).
-Bis zur Antwort: kein Auslöser, keine Warteschlange, keine Migration.
+## Restrisiken
+- Lexware dokumentiert **keine Idempotenz** für `POST /v1/vouchers`; die Suche per `voucherNumber` vor jedem unsicheren
+  Wiederholen schließt Doppelbelege aus, solange Lexware den gerade angelegten Beleg in der Voucherlist schon zeigt.
+- Kategorie „Fahrtkosten MA“ ist von der Inhaberin bestätigt; Lexware nennt seine Liste „nicht vollständig“.
+- Belege, die schon als `trocken` markiert sind, werden nicht nachträglich gesendet (Testlauf bleibt Testlauf).

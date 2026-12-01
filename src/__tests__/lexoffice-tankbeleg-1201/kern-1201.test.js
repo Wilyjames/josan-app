@@ -6,7 +6,7 @@
 import { describe, it, expect } from "vitest";
 import {
   LEXWARE_BASIS, STANDARD_KATEGORIE, DATEI_MAX_BYTES, modus, kategorie, inCent, steuerCent, voucherDaten, voucherJson,
-  fehlerText, fehlerKlasse, verarbeiten, voucherFuerProtokoll,
+  fehlerText, fehlerKlasse, verarbeiten, voucherFuerProtokoll, neuerTakt, lauf, PAUSE_MS,
 } from "../../../supabase/functions/lexoffice-tankbeleg/kern.js";
 
 const KEY = "test-schluessel-ABC123xyz";
@@ -14,8 +14,16 @@ const ENV = { LEXOFFICE_API_KEY: KEY };
 const VID = "0a739052-ce80-4ae6-a276-34524eec43b1";
 const pdf = (n = 12) => ({ name: "x.pdf", type: "application/pdf",
   data: "data:application/pdf;base64," + Buffer.from("%PDF-" + "a".repeat(n)).toString("base64") });
-const auftrag = (x = {}) => ({ voucher_nummer: "TB-0a1b2c3d4e", betrag: "50.00", beleg_datum: "2026-11-30",
-  kontakt_name: "Erika Beispiel", lexoffice_voucher_id: null, datei_hochgeladen: false, versuche: 1, dateien: [pdf()], ...x });
+// `dateien` (banc seulement) : les pièces que le faux chargeur rend, par id ; `datei_ids` en est déduit.
+const auftrag = (x = {}) => {
+  const dateien = x.dateien || [pdf()];
+  const a = { beleg_id: "kfb-test-1", voucher_nummer: "TB-0a1b2c3d4e", betrag: "50.00", beleg_datum: "2026-11-30",
+    kontakt_name: "Erika Beispiel", lexoffice_voucher_id: null, hochgeladen: {}, versuche: 1,
+    datei_ids: dateien.map((_, i) => "d" + (i + 1)), ...x };
+  delete a.dateien;
+  return a;
+};
+const ladenFuer = (x = {}) => { const ds = x.dateien || [pdf()]; return async (id) => ds[Number(String(id).slice(1)) - 1] || null; };
 
 function fauxFetch(antworten) {
   const rufe = [];
@@ -28,7 +36,9 @@ function fauxFetch(antworten) {
   };
   return { f, rufe };
 }
-const ohneWarten = { warte: async () => {} };
+// une horloge factice : `warte` avance l'horloge, rien n'attend vraiment
+function uhr() { let t = 1_000_000; return { jetzt: () => t, warte: async (ms) => { t += ms; }, lies: () => t }; }
+const ohneWarten = { takt: neuerTakt(uhr()) };
 
 describe("Beträge : brut, TVA 19 % incluse, 2 décimales", () => {
   it("arrondis", () => {
@@ -59,7 +69,7 @@ describe("Mode TROCKEN : zéro appel réseau", () => {
   it("sans clé", async () => {
     const { f, rufe } = fauxFetch([]);
     const log = [];
-    const r = await verarbeiten({ auftrag: auftrag(), env: {}, fetch: f, protokoll: (x) => log.push(JSON.stringify(x)), ...ohneWarten });
+    const r = await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: {}, fetch: f, protokoll: (x) => log.push(JSON.stringify(x)), ...ohneWarten });
     expect(r.ergebnis).toBe("trocken");
     expect(rufe).toHaveLength(0);
     expect(log.join("\n")).not.toContain("Erika");
@@ -67,13 +77,13 @@ describe("Mode TROCKEN : zéro appel réseau", () => {
   });
   it("clé vide / blanche", async () => {
     const { f, rufe } = fauxFetch([]);
-    expect((await verarbeiten({ auftrag: auftrag(), env: { LEXOFFICE_API_KEY: "  " }, fetch: f, ...ohneWarten })).ergebnis).toBe("trocken");
+    expect((await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: { LEXOFFICE_API_KEY: "  " }, fetch: f, ...ohneWarten })).ergebnis).toBe("trocken");
     expect(rufe).toHaveLength(0);
   });
   it("LEXOFFICE_MODUS=trocken AVEC clé", async () => {
     const { f, rufe } = fauxFetch([]);
     const log = [];
-    const r = await verarbeiten({ auftrag: auftrag(), env: { LEXOFFICE_API_KEY: KEY, LEXOFFICE_MODUS: "trocken" }, fetch: f,
+    const r = await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: { LEXOFFICE_API_KEY: KEY, LEXOFFICE_MODUS: "trocken" }, fetch: f,
       protokoll: (x) => log.push(JSON.stringify(x)), ...ohneWarten });
     expect(r.ergebnis).toBe("trocken");
     expect(rufe).toHaveLength(0);
@@ -85,8 +95,8 @@ describe("Mode TROCKEN : zéro appel réseau", () => {
 describe("Mode ECHT : forme exacte des requêtes", () => {
   it("POST /v1/vouchers puis POST /v1/vouchers/{id}/files", async () => {
     const { f, rufe } = fauxFetch([{ status: 201, body: { id: VID, resourceUri: "x", version: 1 } }, { status: 202, body: { id: "f1" } }]);
-    const r = await verarbeiten({ auftrag: auftrag(), env: ENV, fetch: f, ...ohneWarten });
-    expect(r).toEqual({ ergebnis: "gesendet", voucher_id: VID, datei_hochgeladen: true });
+    const r = await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: ENV, fetch: f, ...ohneWarten });
+    expect(r).toEqual({ ergebnis: "gesendet", voucher_id: VID, hochgeladen: { d1: true } });
     expect(rufe).toHaveLength(2);
     expect(rufe[0].url).toBe("https://api.lexware.io/v1/vouchers");
     expect(LEXWARE_BASIS).toBe("https://api.lexware.io");
@@ -113,18 +123,18 @@ describe("Mode ECHT : forme exacte des requêtes", () => {
   it("jpg/png : type juste ; 5 Mo : garde, voucher gardé, rien envoyé de plus", async () => {
     const jpg = { name: "a.jpg", type: "image/jpeg", data: "data:image/jpeg;base64," + Buffer.from([0xff, 0xd8, 0xff]).toString("base64") };
     const { f, rufe } = fauxFetch([{ status: 202, body: {} }]);
-    const r = await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: VID, dateien: [jpg] }), env: ENV, fetch: f, ...ohneWarten });
+    const r = await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: VID, dateien: [jpg] }), laden: ladenFuer({ lexoffice_voucher_id: VID, dateien: [jpg] }), env: ENV, fetch: f, ...ohneWarten });
     expect(r.ergebnis).toBe("gesendet");
     expect(rufe[0].body.get("file").type).toBe("image/jpeg");
     const gross = { name: "g.pdf", type: "application/pdf",
       data: "data:application/pdf;base64," + Buffer.alloc(DATEI_MAX_BYTES + 1, 65).toString("base64") };
     const z = fauxFetch([]);
-    const r2 = await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: VID, dateien: [gross] }), env: ENV, fetch: z.f, ...ohneWarten });
+    const r2 = await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: VID, dateien: [gross] }), laden: ladenFuer({ lexoffice_voucher_id: VID, dateien: [gross] }), env: ENV, fetch: z.f, ...ohneWarten });
     expect(r2).toMatchObject({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross", voucher_id: VID });
     expect(z.rufe).toHaveLength(0);
     const gif = { name: "g.gif", type: "image/gif", data: "data:image/gif;base64,R0lG" };
     const y = fauxFetch([]);
-    expect((await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: VID, dateien: [gif] }), env: ENV, fetch: y.f, ...ohneWarten })).fehler).toBe("datei:typ");
+    expect((await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: VID, dateien: [gif] }), laden: ladenFuer({ lexoffice_voucher_id: VID, dateien: [gif] }), env: ENV, fetch: y.f, ...ohneWarten })).fehler).toBe("datei:typ");
   });
   it("catégorie réglable par LEXOFFICE_CATEGORY_ID (uuid seulement)", () => {
     expect(kategorie({})).toBe(STANDARD_KATEGORIE);
@@ -139,50 +149,50 @@ describe("Erreurs", () => {
     expect(fehlerKlasse(401)).toBe("schluessel");
     expect(fehlerKlasse(403)).toBe("schluessel");
     const { f } = fauxFetch([{ status: 401, body: { message: "Unauthorized" } }]);
-    const r = await verarbeiten({ auftrag: auftrag(), env: ENV, fetch: f, ...ohneWarten });
+    const r = await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: ENV, fetch: f, ...ohneWarten });
     expect(r).toMatchObject({ ergebnis: "fehler", klasse: "schluessel", fehler: "voucher:401:", voucher_id: null });
   });
   it("429 et 5xx et réseau → voruebergehend", async () => {
     for (const s of [429, 500, 503, 504]) {
       const { f } = fauxFetch([{ status: s, body: {} }]);
-      expect((await verarbeiten({ auftrag: auftrag(), env: ENV, fetch: f, ...ohneWarten })).klasse, String(s)).toBe("voruebergehend");
+      expect((await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: ENV, fetch: f, ...ohneWarten })).klasse, String(s)).toBe("voruebergehend");
     }
     const { f } = fauxFetch(["netz"]);
-    expect(await verarbeiten({ auftrag: auftrag(), env: ENV, fetch: f, ...ohneWarten })).toMatchObject({ klasse: "voruebergehend", fehler: "voucher:netz:" });
+    expect(await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: ENV, fetch: f, ...ohneWarten })).toMatchObject({ klasse: "voruebergehend", fehler: "voucher:netz:" });
   });
   it("406 → dauerhaft, erreur assainie (clé i18n, pas de nom)", async () => {
     const { f } = fauxFetch([{ status: 406, body: issue("missing_entity") }]);
-    const r = await verarbeiten({ auftrag: auftrag(), env: ENV, fetch: f, ...ohneWarten });
+    const r = await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: ENV, fetch: f, ...ohneWarten });
     expect(r).toMatchObject({ klasse: "dauerhaft", fehler: "voucher:406:missing_entity" });
     for (const s of [400, 404, 409, 415]) expect(fehlerKlasse(s)).toBe("dauerhaft");
   });
   it("voucher créé, upload raté → le tour suivant n'envoie QUE le fichier", async () => {
     const a = fauxFetch([{ status: 201, body: { id: VID } }, { status: 503, body: {} }]);
-    const r1 = await verarbeiten({ auftrag: auftrag(), env: ENV, fetch: a.f, ...ohneWarten });
-    expect(r1).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", voucher_id: VID, datei_hochgeladen: false });
+    const r1 = await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: ENV, fetch: a.f, ...ohneWarten });
+    expect(r1).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", voucher_id: VID, hochgeladen: {} });
     const b = fauxFetch([{ status: 202, body: {} }]);
-    const r2 = await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: r1.voucher_id, versuche: 2 }), env: ENV, fetch: b.f, ...ohneWarten });
+    const r2 = await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: r1.voucher_id, versuche: 2 }), laden: ladenFuer({ lexoffice_voucher_id: r1.voucher_id, versuche: 2 }), env: ENV, fetch: b.f, ...ohneWarten });
     expect(r2.ergebnis).toBe("gesendet");
     expect(b.rufe.map((x) => x.url)).toEqual([`https://api.lexware.io/v1/vouchers/${VID}/files`]);
   });
   it("réponse perdue → le tour suivant cherche par voucherNumber AVANT tout POST", async () => {
     const a = fauxFetch([{ status: 200, body: { content: [{ id: VID, voucherType: "purchaseinvoice", voucherNumber: "TB-0a1b2c3d4e" }] } }, { status: 202, body: {} }]);
-    const r = await verarbeiten({ auftrag: auftrag({ versuche: 2 }), env: ENV, fetch: a.f, ...ohneWarten });
+    const r = await verarbeiten({ auftrag: auftrag({ versuche: 2 }), laden: ladenFuer({ versuche: 2 }), env: ENV, fetch: a.f, ...ohneWarten });
     expect(r).toMatchObject({ ergebnis: "gesendet", voucher_id: VID });
     expect(a.rufe[0].method).toBe("GET");
     expect(a.rufe[0].url).toBe("https://api.lexware.io/v1/voucherlist?voucherType=purchaseinvoice&voucherStatus=any&voucherNumber=TB-0a1b2c3d4e");
     expect(a.rufe.some((x) => x.url.endsWith("/v1/vouchers") && x.method === "POST")).toBe(false);
     const b = fauxFetch([{ status: 200, body: { content: [] } }, { status: 201, body: { id: VID } }, { status: 202, body: {} }]);
-    expect((await verarbeiten({ auftrag: auftrag({ versuche: 3 }), env: ENV, fetch: b.f, ...ohneWarten })).ergebnis).toBe("gesendet");
+    expect((await verarbeiten({ auftrag: auftrag({ versuche: 3 }), laden: ladenFuer({ versuche: 3 }), env: ENV, fetch: b.f, ...ohneWarten })).ergebnis).toBe("gesendet");
     expect(b.rufe.map((x) => x.method)).toEqual(["GET", "POST", "POST"]);
     const c = fauxFetch([{ status: 503, body: {} }]);
-    expect(await verarbeiten({ auftrag: auftrag({ versuche: 2 }), env: ENV, fetch: c.f, ...ohneWarten })).toMatchObject({ klasse: "voruebergehend" });
+    expect(await verarbeiten({ auftrag: auftrag({ versuche: 2 }), laden: ladenFuer({ versuche: 2 }), env: ENV, fetch: c.f, ...ohneWarten })).toMatchObject({ klasse: "voruebergehend" });
     expect(c.rufe).toHaveLength(1);
   });
   it("la clé n'apparaît jamais dans une erreur ni une ligne de journal", async () => {
     const log = [];
     const { f } = fauxFetch([{ status: 406, body: { IssueList: [{ i18nKey: KEY }] } }]);
-    const r = await verarbeiten({ auftrag: auftrag(), env: ENV, fetch: f, protokoll: (x) => log.push(JSON.stringify(x)), ...ohneWarten });
+    const r = await verarbeiten({ auftrag: auftrag(), laden: ladenFuer(), env: ENV, fetch: f, protokoll: (x) => log.push(JSON.stringify(x)), ...ohneWarten });
     expect(JSON.stringify(r)).not.toContain(KEY);
     expect(log.join("\n")).not.toContain(KEY);
     expect(log.join("\n")).not.toContain("Erika");
@@ -191,9 +201,83 @@ describe("Erreurs", () => {
   });
   it("données invalides → dauerhaft sans appel", async () => {
     const { f, rufe } = fauxFetch([]);
-    expect((await verarbeiten({ auftrag: auftrag({ betrag: "0" }), env: ENV, fetch: f, ...ohneWarten })).klasse).toBe("dauerhaft");
-    expect((await verarbeiten({ auftrag: auftrag({ beleg_datum: "30.11.2026" }), env: ENV, fetch: f, ...ohneWarten })).klasse).toBe("dauerhaft");
+    expect((await verarbeiten({ auftrag: auftrag({ betrag: "0" }), laden: ladenFuer({ betrag: "0" }), env: ENV, fetch: f, ...ohneWarten })).klasse).toBe("dauerhaft");
+    expect((await verarbeiten({ auftrag: auftrag({ beleg_datum: "30.11.2026" }), laden: ladenFuer({ beleg_datum: "30.11.2026" }), env: ENV, fetch: f, ...ohneWarten })).klasse).toBe("dauerhaft");
     expect(rufe).toHaveLength(0);
     expect(voucherJson(voucherDaten({ voucherNummer: "TB-abcd", datum: "2026-01-02", betrag: "0.01", kontaktName: "x", kategorieId: STANDARD_KATEGORIE }))).toContain('"totalTaxAmount":0.00');
+  });
+});
+
+describe("Plusieurs pièces, une par une, sur le MÊME voucher ; 2 req/s", () => {
+  it("toutes les pièces sur le même voucher, chacune une fois ; une pièce déjà montée ne repart pas", async () => {
+    const ds = [pdf(1), pdf(2), { name: "c.png", type: "image/png", data: "data:image/png;base64," + Buffer.from([137, 80]).toString("base64") }];
+    const a = fauxFetch([{ status: 201, body: { id: VID } }, { status: 202, body: { id: "11111111-1111-4111-8111-111111111111" } }, "netz"]);
+    const r1 = await verarbeiten({ auftrag: auftrag({ dateien: ds }), laden: ladenFuer({ dateien: ds }), env: ENV, fetch: a.f, ...ohneWarten });
+    expect(r1).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", voucher_id: VID, hochgeladen: { d1: "11111111-1111-4111-8111-111111111111" } });
+    // le tour suivant : la ligne porte le voucher et d1 ; seules d2 et d3 partent, sur CE voucher
+    const b = fauxFetch([{ status: 202, body: {} }, { status: 202, body: {} }]);
+    const r2 = await verarbeiten({ auftrag: auftrag({ dateien: ds, lexoffice_voucher_id: VID, hochgeladen: r1.hochgeladen, versuche: 2 }),
+      laden: ladenFuer({ dateien: ds }), env: ENV, fetch: b.f, ...ohneWarten });
+    expect(r2).toEqual({ ergebnis: "gesendet", voucher_id: VID, hochgeladen: { d2: true, d3: true } });
+    expect(b.rufe.map((x) => x.url)).toEqual([2, 3].map(() => `https://api.lexware.io/v1/vouchers/${VID}/files`));
+    expect(b.rufe.map((x) => x.body.get("file").name)).toEqual(["TB-0a1b2c3d4e-2.pdf", "TB-0a1b2c3d4e-3.png"]);
+    expect(b.rufe[1].body.get("file").type).toBe("image/png");
+  });
+  it("chaque pièce a sa garde de 5 Mo (la 1re passe, la 2e trop grosse arrête sans appel)", async () => {
+    const gross = { name: "g.pdf", type: "application/pdf",
+      data: "data:application/pdf;base64," + Buffer.alloc(DATEI_MAX_BYTES + 1, 65).toString("base64") };
+    const genau = { name: "h.pdf", type: "application/pdf",
+      data: "data:application/pdf;base64," + Buffer.alloc(DATEI_MAX_BYTES, 65).toString("base64") };
+    const ds = [genau, gross];
+    const a = fauxFetch([{ status: 202, body: {} }]);
+    const r = await verarbeiten({ auftrag: auftrag({ dateien: ds, lexoffice_voucher_id: VID }), laden: ladenFuer({ dateien: ds }), env: ENV, fetch: a.f, ...ohneWarten });
+    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:zu_gross", hochgeladen: { d1: true } });
+    expect(a.rufe).toHaveLength(1);
+  });
+  it("pièce illisible → voruebergehend (rejouée plus tard), voucher gardé", async () => {
+    const a = fauxFetch([]);
+    const r = await verarbeiten({ auftrag: auftrag({ lexoffice_voucher_id: VID }), laden: async () => null, env: ENV, fetch: a.f, ...ohneWarten });
+    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "datei:nicht_lesbar", voucher_id: VID });
+  });
+  it("horloge injectée : deux appels toujours espacés d'au moins 500 ms, à travers tout un passage", async () => {
+    const u = uhr();
+    const takt = neuerTakt(u);
+    const zeiten = [];
+    const f = async (url, init) => { zeiten.push(u.lies()); return new Response(JSON.stringify(init.method === "POST" && url.endsWith("/v1/vouchers") ? { id: VID } : {}), { status: url.endsWith("/v1/vouchers") ? 201 : 202 }); };
+    const ds = [pdf(1), pdf(2), pdf(3)];
+    const ergebnisse = [];
+    const z = await lauf({ menge: 5, env: ENV, fetch: f, takt, laden: ladenFuer({ dateien: ds }),
+      holen: async () => [auftrag({ dateien: ds }), { ...auftrag({ dateien: ds }), beleg_id: "kfb-test-2", voucher_nummer: "TB-ffffffffff" }],
+      ergebnis: async (id, r) => { ergebnisse.push([id, r.ergebnis]); } });
+    expect(z).toMatchObject({ geholt: 2, gesendet: 2, modus: "echt" });
+    expect(ergebnisse).toEqual([["kfb-test-1", "gesendet"], ["kfb-test-2", "gesendet"]]);
+    expect(zeiten).toHaveLength(8);
+    for (let i = 1; i < zeiten.length; i++) expect(zeiten[i] - zeiten[i - 1], "Abstand " + i).toBeGreaterThanOrEqual(500);
+    expect(PAUSE_MS).toBeGreaterThanOrEqual(500);
+  });
+  it("lauf en trocken : zéro appel, chaque auftrag rendu « trocken »", async () => {
+    const { f, rufe } = fauxFetch([]);
+    const erg = [];
+    const z = await lauf({ env: {}, fetch: f, holen: async () => [auftrag()], ergebnis: async (id, r) => erg.push(r.ergebnis), laden: ladenFuer() });
+    expect(z).toMatchObject({ geholt: 1, trocken: 1, gesendet: 0, modus: "trocken" });
+    expect(erg).toEqual(["trocken"]);
+    expect(rufe).toHaveLength(0);
+  });
+});
+
+describe("index.ts : la colle mince", () => {
+  it("se transpile ; une seule porte Deno.serve ; clé service exigée ; pas de CORS ; la clé Lexware lue de l'env, jamais journalisée", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { transformWithOxc } = await import("vite");
+    const src = readFileSync(new URL("../../../supabase/functions/lexoffice-tankbeleg/index.ts", import.meta.url), "utf8");
+    await expect(transformWithOxc(src, "index.ts", { lang: "ts" })).resolves.toBeTruthy();
+    expect(src.match(/Deno\.serve\(/g)).toHaveLength(1);
+    expect(src).toContain('import { lauf } from "./kern.js";');
+    expect(src).toContain('Deno.env.get("LEXOFFICE_API_KEY")');
+    expect(src).toMatch(/gleich\(req\.headers\.get\("authorization"\) \|\| "", `Bearer \$\{key\}`\)/);
+    expect(src).not.toMatch(/Access-Control-Allow-Origin/);
+    expect(src).toMatch(/npx supabase functions deploy lexoffice-tankbeleg --project-ref .* --use-api/);
+    for (const l of src.split("\n").filter((x) => /console\.log/.test(x))) expect(l).not.toMatch(/LEXOFFICE_API_KEY|env\.|kontakt|name/i);
+    expect(src).not.toMatch(/api\.lexoffice\.io/);
   });
 });
