@@ -355,5 +355,5 @@ describe("⑥ coût du trigger trg_13_fuelreq_beleg_teile", () => {
     console.log(zeile2); if (process.env.MEHRERE_BELEGE_MESSUNG) fs.appendFileSync(process.env.MEHRERE_BELEGE_MESSUNG, zeile2 + "\n");
     expect(r.mehr).toBeLessThan(alt.mehr);
     expect(r.mehr).toBeLessThan(500);
-  }, 600_000);
+  }, 900_000);   // M9 (02.12) : 005000 rejoué ≈ 9 s par écriture ; sous charge (3 workers, Berlin) 600 s ne suffisaient plus — aucun seuil touché
 });
