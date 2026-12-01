@@ -53,7 +53,13 @@ async function als(k, sql, p) {
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [JSON.stringify(o)]);
 const J = (x) => JSON.stringify(x);
-const melden = (k, werte, stufen, version) => als(k, "select public.netz_steuerung_simulation_melden($1::jsonb, $2::jsonb, $3, '{\"hoch\": 1}'::jsonb) r", [J(werte), J(stufen), version]);
+const melden = async (k, werte, stufen, version) => als(k, "select public.netz_steuerung_simulation_melden($1::jsonb, $2::jsonb, $3, $4::jsonb) r", [J(werte), J(stufen), version,
+  J({ hoch: 1, ...(await stand()) })]);   // M9 (01.12) netz-steuerung-4 (2) : + l'empreinte du verlauf, celle que netz_zwilling_verlauf rendrait (hier : { hoch: 1 } seul)
+/** M9 (01.12) netz-steuerung-4 (2) : l'empreinte de l'état d'entrée (20261201003300), si elle existe dans ce monde */
+const stand = async () => ((await eins("select to_regprocedure('public.netz_zwilling_verlauf_roh(integer,text)') is not null d")).d
+  ? { verlauf_stand: (await eins("select md5(public.netz_zwilling_verlauf_roh(28, null)::text) s")).s, verlauf_tage: 28 } : {});
+const T34 = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261201003400_netz_steuerung_4.sql")) ? lies("migrations", "20261201003400_netz_steuerung_4.sql") : "";   // M9 (01.12) netz-steuerung-4
+const INV34 = fs.existsSync(path.join(process.cwd(), "supabase/rollback/20261201003400_netz_steuerung_4_inverse.sql")) ? lies("rollback", "20261201003400_netz_steuerung_4_inverse.sql") : "";
 const anwenden = (k, werte, stufen, grund, version, sim) => als(k, "select public.netz_steuerung_anwenden($1::jsonb, $2::jsonb, $3, $4, $5::uuid) r", [J(werte), J(stufen), grund, version, sim]);
 const version = async () => (await eins("select version from public.netz_motor_einstellungen where id = 1")).version;
 const zaehle = async (t) => (await eins(`select count(*)::int n from public.${t}`)).n;
@@ -63,7 +69,7 @@ beforeAll(async () => {
   await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
   await q("select set_config('tb.heute', '2026-12-01', false)");
-  await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an" });
+  await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an", "netz:zwilling_verlauf_1201": "an" });   // M9 (01.12) netz-steuerung-4 (2) : la simulation exige le verlauf (hier : sans)
   await q("insert into public.tagesbericht_funktionen (id, name, position) values ('verwaltung', 'Verwaltung', 1), ('einsatzleitung', 'Einsatzleitung', 2) on conflict do nothing");
   await q(`insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab, rang) values
     (gen_random_uuid(), $1, 'einsatzleitung', 'haupt', '2026-01-01', null), (gen_random_uuid(), $2, 'verwaltung', 'haupt', '2026-01-01', null)`, [EL, VW]);
@@ -85,9 +91,9 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
     const fns = await q(`select p.oid::regprocedure::text s, p.prosecdef d, p.proconfig c, has_function_privilege('anon', p.oid, 'execute') anon,
         has_function_privilege('authenticated', p.oid, 'execute') auth from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname like 'netz\\_steuerung\\_%'`);
-    expect(fns.length).toBe(12);
+    expect(fns.length).toBe(T34 ? 17 : 12);   // M9 (01.12) netz-steuerung-4 : + zurueck(int, text, uuid), hoeher, simulation_pruefen, freigabe_geben, freigabe_nehmen (hier : 12)
     const rpc = ["netz_steuerung_simulation_melden(jsonb,jsonb,integer,jsonb)", "netz_steuerung_anwenden(jsonb,jsonb,text,integer,uuid)",
-      "netz_steuerung_zurueck(integer,text)", "netz_steuerung_versionen()"];
+      "netz_steuerung_zurueck(integer,text)", "netz_steuerung_zurueck(integer,text,uuid)", "netz_steuerung_versionen()"];
     for (const f of fns) { expect(f, f.s).toMatchObject({ d: true, c: ['search_path=""'], anon: false }); expect(f.auth, f.s).toBe(rpc.includes(f.s)); }
     expect(MIG.replace(/--[^\n]*/g, "")).not.toMatch(/create or replace function public\.netz_motor_|\bdelete\s+from\b|\btruncate\b|\bdrop\s/i);
     for (const [n, src] of [["netz_motor_stufe", N13], ["netz_motor_leitung", B]]) {
@@ -97,7 +103,9 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
     for (const n of ["netz_motor_einstellungen_setzen", "netz_motor_stufe_setzen"]) {
       const jetzt = (await eins(`select prosrc s from pg_proc where proname = $1`, [n])).s.split("\n");
       const alt = koerper(N13, n).split("\n");
-      expect(jetzt.filter((l) => !alt.includes(l)), n).toEqual([expect.stringMatching(/^ {2}if public\.netz_steuerung_an\(\) and current_setting\('josan\.netz_steuerung', true\) is distinct from 'an' then raise exception .* errcode = '55000'; end if; {3}-- M9 \(01\.12\) lot E/)]);
+      expect(jetzt.filter((l) => !alt.includes(l)), n).toEqual([T34   // M9 (01.12) netz-steuerung-4 (6) : la ligne de garde de 003400 (jeton) remplace celle de 003200 (hier : set_config seul)
+        ? expect.stringMatching(/^ {2}if \(case when public\.netz_steuerung_an\(\) then not public\.netz_steuerung_freigabe_nehmen\('(stufe|einstellungen)'\) else false end\) then raise exception .* errcode = '55000'; end if; {3}-- M9 \(01\.12\) netz-steuerung-4 \(6\)/)
+        : expect.stringMatching(/^ {2}if public\.netz_steuerung_an\(\) and current_setting\('josan\.netz_steuerung', true\) is distinct from 'an' then raise exception .* errcode = '55000'; end if; {3}-- M9 \(01\.12\) lot E/)]);
       expect(alt.filter((l) => !jetzt.includes(l)), n).toEqual([]);
       expect(jetzt.length, n).toBe(alt.length + 1);
       const acl = (await eins(`select proacl::text a from pg_proc where proname = $1`, [n])).a;
@@ -161,7 +169,7 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
     expect(await eins("select stufe, grund from public.netz_motor_stufen where element = 'arbeitsunfall#1'")).toEqual({ stufe: 3, grund: "Q-A: Schritt 1 schließt selbst" });
     const v = await q("select version, art, grund, geaendert_von, simulation_id, ergebnis from public.netz_steuerung_versionen order by version");
     expect(v.map((x) => [x.version, x.art])).toEqual([[V, "ausgangslage"], [V + 1, "anwenden"]]);
-    expect(v[1]).toMatchObject({ grund: "Q-A: Schritt 1 schließt selbst", geaendert_von: GF, simulation_id: s, ergebnis: { hoch: 1 } });
+    expect(v[1]).toMatchObject({ grund: "Q-A: Schritt 1 schließt selbst", geaendert_von: GF, simulation_id: s, ergebnis: { hoch: 1 } });   // (toMatchObject : 003400 y ajoute l'empreinte)
     expect(v[0].grund).toBe("direkt");   // l'état d'avant, tel que le moteur l'avait (réglé en direct au ②)
     expect(await eins("select verwendet_version from public.netz_steuerung_simulationen where id = $1", [s])).toEqual({ verwendet_version: V + 1 });
     expect(await anwenden("chefin", W, S, "noch einmal", V + 1, s)).toMatch(/^55000 /);   // à usage unique
@@ -216,6 +224,12 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
     try { await db.exec(INV_TOR); } catch (x) { e = x; }
     expect(e?.code).toBe("55000");
     await schalter({ "netz:steuerung_1201": "aus" });
+    if (INV34) {   // M9 (01.12) netz-steuerung-4 : l'inverse de 003200 refuse tant que 003400 est posée ; 003400 d'abord (hier : sans)
+      let e2 = null;
+      try { await db.exec(INV_TOR); } catch (x) { e2 = x; }
+      expect(e2?.code).toBe("55000");
+      await db.exec(INV34);
+    }
     await db.exec(INV_TOR);
     for (const n of ["netz_motor_einstellungen_setzen", "netz_motor_stufe_setzen"]) {
       expect((await eins(`select prosrc s from pg_proc where proname = $1`, [n])).s, n).toBe(koerper(N13, n));
