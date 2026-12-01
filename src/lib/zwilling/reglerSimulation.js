@@ -4,7 +4,7 @@
 //  réglages — celui en vigueur et le nouveau — et rend la DIFFÉRENCE.
 //
 //  LES MÊMES RÈGLES QUE LE MOTEUR SERVEUR — le code RÉEL de 20261201001000 / 001100, redéfini par netz-motor-2
-//  (20261201001300 R4/R5, 20261201001400 R2/R3 et mineures) —, passage par passage (un passage toutes les
+//  (20261201001300 R4/R5, 20261201001400 R2/R3 et mineures) puis par netz-motor-3 (001500 / 001600, ci-dessous) —, passage par passage (un passage toutes les
 //  `takt` minutes, 15 par défaut, comme pg_cron) :
 //   · niveau effectif (netz_motor_stufe) : un 0 quelque part = 0 ; sinon le plus précis (signal > étape > Ablauf ;
 //     aktion précise > alle) ; sinon stufen_standard ; plafonné par stufe_max ; ramené à 1 sans la clé netz:stufen_1201
@@ -15,7 +15,7 @@
 //   · PAIE (dont krank/AU, Überstunden, Vorschuss, Spesen) = niveau 0 : ni proposé, et l'étape n'est pas même suivie ;
 //     « plan » (Wochenplan, Plansperre, KW) et les autres garde-fous : 1 au plus ;
 //   · 0 = rien ; 1 = vorgeschlagen (un humain confirme) ; 2 = wartet (Einspruch possible pendant einspruch_stunden) ;
-//     3 = exécuté au passage ; « nein » d'un humain sur une FERMETURE : l'étape reste ouverte (cible motor-3, ci-dessous) ;
+//     3 = exécuté au passage ; « nein » d'un humain sur une FERMETURE : l'étape reste ouverte (motor-3, ci-dessous) ;
 //   · testmodus (R2) : tout geste naît « simuliert » (même au niveau 1 : il compte comme fait) ; une fermeture simulée
 //     ferme l'étape À BLANC ; le relais est simulé (destinataires calculés, l'étape suivante n'est PAS ouverte : le
 //     dossier l'est, par l'observation) ; l'escalade simulée monte ; aucune exécution, aucune cloche réelle ;
@@ -23,9 +23,10 @@
 //     ⓒ fermeture observée ; ⓓ proposition dont le fait a disparu ; ⓔ démarrage (niveau ≥ 2 seulement) ;
 //     ⓕ escalade par paliers (jours ouvrés RP après max(échéance, début de l'échelle), un palier par étape et par jour ;
 //     le palier suivant compté sur les rappels FAITS — ausgefuehrt, kein_empfaenger (personne à ce palier : on monte),
-//     simuliert — ; un rappel proposé ou en attente bloque la montée ; un Einspruch ou un refus l'arrête ; pas de
+//     simuliert de niveau ≥ 2 — ; un rappel proposé ou en attente bloque la montée ; un Einspruch ou un refus l'arrête ; pas de
 //     relance quand une fermeture est déjà calculée) ; ⓖ exécution (hors mode test ; deux tours ; plafonds
-//     max_aktionen_pro_lauf gestes / max_glocken_pro_lauf DESTINATAIRES comptés AVANT de sonner : le reste attend) ;
+//     max_aktionen_pro_lauf gestes / max_glocken_pro_lauf DESTINATAIRES — palier 4 = une unité — comptés AVANT de sonner,
+//     max_glocken_pro_empfaenger_tag par destinataire : le reste attend) ;
 //   · relais (weitergeben) seulement après un fait observé (erledigt / fakt_da) sur une étape née après le départ ;
 //   · point de départ = début de la fenêtre : une proposition née avant n'est jamais fermée ni démarrée ;
 //   · Einspruch / refus / « ja » d'un humain : ceux de l'historique, appliqués au même geste (même clé logique) s'il
@@ -36,15 +37,22 @@
 //  dont la fin est inconnue mais que le dossier montre faite aujourd'hui = « ende_unbekannt » (ni relancée, ni
 //  comptée dans les délais). Les conditions schritt_ende NOUVELLES ne sont pas rejouées (aucun historique de faits).
 //
-//  CIBLE netz-motor-3 (demandée par M3, en avance sur le code de netz-motor-2 — le jumeau suit déjà la cible) :
-//   (A) un « nein » sur une fermeture ne ferme PAS l'étape : elle reste ouverte et suivie (l'escalade continue), la
-//       fermeture n'est reproposée que sur un fait nouveau ;
-//   (B) une coupure de plus de 2 h ne crée pas de nouvelle échelle : le rejeu n'a qu'une échelle (Einspruch gardé) ;
-//   (C) plafond de cloches PAR DESTINATAIRE ET PAR JOUR (`max_glocken_pro_empfaenger_tag`, 3 par défaut) ; le palier 4
-//       (GF) n'est plus bloqué quand la GF dépasse max_glocken_pro_lauf (il sonne seul dans son passage) ;
-//   le rapport sépare « würde vorgeschlagen » (niveau 1 : un humain clique) des cloches réellement sonnées.
-//   Le reste suit le code de netz-motor-2 (dont le compte n_neu du relais simulé).
-//
+//  GLEICHLAUF MIT motor-3 (M9, 01.12 — le code RÉEL de 20261201001500 / 001600 fait foi ; banc
+//  netz-zwilling-gleichlauf-1201-pglite, même scénario joué par le moteur PGlite et par le jumeau) :
+//   (A) un « nein » sur une fermeture ne ferme PAS l'étape (escalade continue) ; la fermeture n'est reproposée que sur un
+//       FAIT NOUVEAU — dans l'historique : la fermeture suivante calculée par le moteur après le refus (clé :<n>) ;
+//       nicht_mehr_verfolgen (ligne halt:…) ferme l'étape au nom de la Leitung et fait tomber ses gestes réels en attente ;
+//   (B) une coupure ne remet rien à zéro : une seule échelle ; le relais d'une étape herkunft « motor » part même née avant ;
+//   (C) plafond PAR DESTINATAIRE ET PAR JOUR (`max_glocken_pro_empfaenger_tag`, 1…50, 3 par défaut ; tenu à l'exécution,
+//       moteur ou « ja » humain ; en mode test sur les rappels qui sonneraient) ; le palier 4 (toute la GF) = UNE unité de
+//       max_glocken_pro_lauf ; l'arriéré (échéance avant le début) est LISSÉ : début + floor(rang / N) jours ouvrés ;
+//   (F) le relais simulé ne compte pas dans le plafond des créations ;
+//   (H) en mode test un rappel simulé de niveau 1 (« würde vorgeschlagen ») bloque la montée ; seul un niveau ≥ 2 est fait ;
+//       le niveau ne lit pas la clé stufen (p_simulation) ; compteurs vorgeschlagen (gestes de niveau 1 créés),
+//       wuerde_laeuten (destinataires qui sonneraient) et gelaeutet (cloches réelles).
+//   Limites : le jumeau ne voit pas les personnes (plafond par destinataire = par rôle du jour : porteur, remplaçant,
+//   Leitung, GF) ; une étape rouverte (wieder_offen, 001500) n'est pas rejouée ; un palier sans porte (G) non plus.
+
 //  PUR : ni React, ni I/O, ni horloge (le `stichtag` est passé ; les jours de Berlin par Intl). Ids, dates, nombres.
 // ============================================================
 
@@ -192,11 +200,13 @@ function historie(verlauf) {
     }
     return m;
   };
-  const schliessenVorgang = fruehste(aktionen, "vorgang_id", (a) => a.aktion === "schliessen");
+  const halt = (a) => String(a.schluessel || "").startsWith("halt:");   // M9 (01.12) gleichlauf motor-3 A : la ligne de journal de nicht_mehr_verfolgen n'est pas une fermeture observée (hier : comptée comme la première fermeture)
   const vorschlagWeg = fruehste(aktionen, "vorschlag_id", (a) => a.aktion === "schliessen");
+  const schliessenListe = beobachtungen(aktionen, (a) => a.aktion === "schliessen" && !halt(a));   // M9 (01.12) gleichlauf motor-3 A : chaque fermeture calculée = une observation du fait (la reproposition sur fait nouveau), sans la ligne d'arrêt (hier : schliessenVorgang = fruehste(…), la première fermeture, arrêt compris)
+  const halts = aktionen.filter((a) => halt(a) && a.vorgang_id && ms(a.erledigt_am) !== null).map((a) => ({ vorgang: a.vorgang_id, t: ms(a.erledigt_am) }));   // M9 (01.12) gleichlauf motor-3 A (hier : sans)
   const entscheid = new Map();   // clé logique → { t, ja }
   for (const a of aktionen) {
-    if (!a.durch_mensch || !a.schluessel) continue;
+    if (!a.durch_mensch || !a.schluessel || halt(a)) continue;   // M9 (01.12) gleichlauf motor-3 A : l'arrêt est rejoué à part (halts) (hier : « ja » sur une clé inconnue)
     const t = ms(a.erledigt_am); if (t === null) continue;
     const k = String(a.schluessel).replace(/^sim:/, "").replace(/^(erinnern:[^:]+:\d)(:\d+)$/, "$1");   // R3a : la clé du rappel porte l'échelle ; le rejeu n'en a qu'une
     const ja = a.zustand === "ausgefuehrt" || a.zustand === "kein_empfaenger" || a.zustand === "hinfaellig";
@@ -215,7 +225,7 @@ function historie(verlauf) {
     funktionen.set(f.id, { ohneTraeger: new Set(f.ohne_traeger || []), ohneVertretung: new Set(f.ohne_vertretung || []) });
   }
   const gfAnzahl = Number.isInteger(v.gf_anzahl) ? Math.max(0, v.gf_anzahl) : (v.gf_da === false ? 0 : 1);
-  return { vorgaenge, aktionen, vorschlaege, schliessenVorgang, vorschlagWeg, entscheid, schritte, dossier, funktionen, gfAnzahl };
+  return { vorgaenge, aktionen, vorschlaege, schliessenListe, halts, vorschlagWeg, entscheid, schritte, dossier, funktionen, gfAnzahl };   // M9 (01.12) gleichlauf motor-3 A (hier : schliessenVorgang, sans halts)
 }
 
 const leer = () => ({ starten: 0, schliessen: 0, weitergeben: 0, erinnern: 0 });
@@ -232,11 +242,12 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const test = testmodus === "aus" ? false : w.testmodus !== false;
   const maxA = zahl(w.max_aktionen_pro_lauf) === null ? 25 : Math.max(0, Math.min(500, Math.round(w.max_aktionen_pro_lauf)));
   const maxG = zahl(w.max_glocken_pro_lauf) === null ? 10 : Math.max(0, Math.min(200, Math.round(w.max_glocken_pro_lauf)));
-  const maxE = zahl(w.max_glocken_pro_empfaenger_tag) === null ? 3 : Math.max(0, Math.min(50, Math.round(w.max_glocken_pro_empfaenger_tag)));   // cible motor-3 (C)
+  const maxE = zahl(w.max_glocken_pro_empfaenger_tag) === null ? 3 : Math.max(1, Math.min(50, Math.round(w.max_glocken_pro_empfaenger_tag)));   // M9 (01.12) gleichlauf motor-3 C : greatest(1, least(50, …)) comme netz_motor_ticken (hier : Math.max(0, …))
   const proEmpfaengerTag = new Map();   // « tag|destinataire » → cloches sonnées ce jour
+  const proEmpfaengerTagSim = new Map();   // M9 (01.12) gleichlauf motor-3 C/H : « tag|destinataire » → cloches qui SONNERAIENT (mode test, niveau ≥ 2) (hier : sans)
   const einspruchH = zahl(w.einspruch_stunden) === null ? 24 : Math.max(1, Math.min(168, Math.round(w.einspruch_stunden)));
   const schritt = (a, n) => hist.schritte.get(`${a}#${n}`) || null;
-  const stufe = (aktion, ablauf, nr, signal) => stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter });
+  const stufe = (aktion, ablauf, nr, signal) => stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter: stufenSchalter || test });   // M9 (01.12) gleichlauf motor-3 H : en mode test le niveau ne lit pas la clé stufen (netz_motor_stufe p_simulation) (hier : { stufenSchalter })
 
   // ---- l'état du rejeu
   const steps = new Map();      // clé (ablauf|anlass|nr) → étape
@@ -253,8 +264,8 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const fin = (key, sig, vorschlagId) => {   // l'observation de fin d'une étape : { t, grund } | { unbekannt } | null
     const h = histStep.get(key);
     if (h) {
-      const s = hist.schliessenVorgang.get(h.id);
-      if (s) return { t: s.t, grund: s.grund || "erledigt" };
+      const s = hist.schliessenListe.has(h.id) ? { ...hist.schliessenListe.get(h.id)[0], weitere: hist.schliessenListe.get(h.id).slice(1) } : null;   // M9 (01.12) gleichlauf motor-3 A : la première observation, et les suivantes (hier : hist.schliessenVorgang.get(h.id))
+      if (s) return { t: s.t, grund: s.grund || "erledigt", weitere: s.weitere };   // M9 (01.12) gleichlauf motor-3 A (hier : sans weitere)
       if (h.stand === "geschlossen" && ms(h.geschlossen_am) !== null) return { t: ms(h.geschlossen_am), grund: h.durch_motor ? (h.grund || "erledigt") : "mensch" };
     }
     if (sig && vorschlagId && hist.vorschlagWeg.has(vorschlagId)) return { t: hist.vorschlagWeg.get(vorschlagId).t, grund: "signal_weg" };
@@ -297,9 +308,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     const p = a.aktion === "erinnern" ? a.palier : 1;
     const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
-    if (p === 4) return "gf";
-    if (p === 3) return `traeger:${w.leitung_funktion}`;
-    return `${p === 2 ? "vertretung" : "traeger"}:${f}`;
+    return rolleVon(p, f);   // M9 (01.12) gleichlauf motor-3 C : la même clé que le plafond simulé (hier : la règle écrite ici)
   };
   /** le nombre de destinataires d'un geste qui sonne (netz_motor_empfaenger, compté AVANT de sonner : R3e) */
   const empfaengerZahl = (a, tag) => {
@@ -309,6 +318,8 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
     return empfaengerDa(p, f, tag) ? 1 : 0;
   };
+  /** le rôle qui sonne pour un palier (sans identité de personne) — la clé du plafond par destinataire et par jour */
+  const rolleVon = (p, f) => (p === 4 ? "gf" : p === 3 ? `traeger:${w.leitung_funktion}` : `${p === 2 ? "vertretung" : "traeger"}:${f}`);   // M9 (01.12) gleichlauf motor-3 C (hier : dans empfaengerKey)
   const anlegen = (schluessel, aktion, o, T) => {
     if (proKey.has(schluessel)) return null;
     const st = stufe(aktion, o.ablauf, o.nr, o.signal);
@@ -331,7 +342,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       if (!st || !st.offen) return;
       st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
       const folge = schritt(st.ablauf, st.nr + 1);
-      if (["erledigt", "fakt_da"].includes(a.grund) && !st.vorStart && st.eroeffnet >= startMs && st.nr < 8 && folge) {
+      if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < 8 && folge) {   // M9 (01.12) gleichlauf motor-3 B : « or r.herkunft = 'motor' » comme 001600 ⓒ (hier : née après le départ seulement)
         const r = anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
           vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
         if (r) a.relais = true;
@@ -339,7 +350,11 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     } else if (a.aktion === "weitergeben" || a.aktion === "erinnern") {
       const n = empfaengerZahl(a, tag);
       if (n > 0) { a.empfaenger = true; a.empfaengerZahl = n; const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
-        a.glockeFunktion = (st && st.funktion) || (schritt(a.ablauf, a.nr ?? 1) || {}).funktion || "?"; }
+        a.glockeFunktion = (st && st.funktion) || (schritt(a.ablauf, a.nr ?? 1) || {}).funktion || "?"; a.rolle = empfaengerKey(a); }
+      if (a.stufe >= 2) {   // M9 (01.12) gleichlauf motor-3 C/H : « würde läuten » (n_wuerde += cardinality(v_vorab)) ; glocken_tag simulé posé si niveau ≥ 2 et destinataires (hier : sans)
+        a.wuerde = n;
+        if (n > 0) { const k = `${tag}|${empfaengerKey(a)}`; proEmpfaengerTagSim.set(k, (proEmpfaengerTagSim.get(k) || 0) + 1); }
+      }
     }
   };
   const vorschlagOffen = (p, T) => {
@@ -357,7 +372,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       if (!st || !st.offen) erg = "hinfaellig";
       else {
         st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
-        if (["erledigt", "fakt_da"].includes(a.grund) && !st.vorStart && st.eroeffnet >= startMs && st.nr < 8) {
+        if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < 8) {   // M9 (01.12) gleichlauf motor-3 B : « or v.herkunft = 'motor' » comme 001600 ausfuehren (hier : née après le départ seulement)
           anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
             vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
         }
@@ -389,13 +404,17 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     if (erg === "ausgefuehrt" && GLOCKE.has(a.aktion)) {
       const n = palier === 4 ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag) ? 1 : 0;
       if (n === 0) erg = "kein_empfaenger";
-      else { a.empfaenger = true; a.empfaengerZahl = n; a.glockeFunktion = (st && st.funktion) || funktion || "?"; }
+      else {
+        a.empfaenger = true; a.empfaengerZahl = n; a.glockeFunktion = (st && st.funktion) || funktion || "?"; a.rolle = empfaengerKey(a);
+        const k = `${tag}|${a.rolle}`; proEmpfaengerTag.set(k, (proEmpfaengerTag.get(k) || 0) + 1);   // M9 (01.12) gleichlauf motor-3 C : glocken_tag est posé par ausfuehren, pour le moteur COMME pour un « ja » humain (hier : compté dans ⓖ seulement)
+      }
     }
     a.zustand = erg; a.erledigt = T; a.durch = wer;
     return erg;
   };
 
-  const entscheidungen = [...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e })).sort((a, b) => a.t - b.t);
+  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
+    .sort((a, b) => a.t - b.t || a.vor - b.vor);   // M9 (01.12) gleichlauf motor-3 A : l'arrêt (nicht_mehr_verfolgen) d'abord, ses gestes tombés ensuite (hier : les décisions seules)
   let ei = 0; let bi = 0;
   const schrittMs = Math.max(1, takt) * 60_000;
   for (let T = startMs; T < endeMs; T += schrittMs) {
@@ -404,6 +423,14 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     // les décisions humaines de l'historique, au même geste
     while (ei < entscheidungen.length && entscheidungen[ei].t <= T) {
       const e = entscheidungen[ei]; ei += 1;
+      if (e.halt) {   // M9 (01.12) gleichlauf motor-3 A : netz_motor_entscheiden(…, 'nicht_mehr_verfolgen') — permis même en mode test : étape fermée, gestes réels en attente → hinfaellig (hier : non rejoué)
+        const st = [...steps.values()].find((x) => x.id === e.halt);
+        if (st && st.offen) {
+          st.offen = false; st.geschlossenAm = e.t; st.geschlossenVon = "mensch"; st.halt = true; z.mensch_geschlossen += 1;
+          if (!test) for (const a of aktionen) if (a.vorgangKey === st.key && ["vorgeschlagen", "wartet"].includes(a.zustand)) { a.zustand = "hinfaellig"; a.erledigt = e.t; a.durch = "mensch"; }
+        }
+        continue;
+      }
       if (test) continue;   // en mode test, aucun humain ne décide (55000 au serveur)
       const a = proKey.get(e.k);
       if (!a || !["vorgeschlagen", "wartet"].includes(a.zustand)) continue;
@@ -436,12 +463,19 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     // ⓒ fermeture observée
     const offen = [...steps.values()].filter((s) => s.offen).sort((a, b) => a.eroeffnet - b.eroeffnet || a.id.localeCompare(b.id));
     for (const st of offen) {
-      if (!st.ende || st.ende.unbekannt || st.ende.grund === "mensch" || st.ende.t > T) continue;
-      const k = `schliessen:vorgang:${st.id}`;
+      if (!st.ende || st.ende.unbekannt || st.ende.grund === "mensch") continue;
+      // M9 (01.12) gleichlauf motor-3 A : une fermeture refusée laisse l'étape ouverte ; elle n'est reproposée que sur un FAIT NOUVEAU —
+      // dans l'historique, la fermeture suivante calculée par le moteur après le refus ; clé :<n> (hier : une fermeture par étape)
+      const schl = aktionen.filter((a) => a.aktion === "schliessen" && a.vorgangKey === st.key);
+      if (schl.some((a) => !["eingespruch", "abgelehnt"].includes(a.zustand))) continue;   // déjà calculée
+      const seit = schl.reduce((m, a) => Math.max(m, a.erledigt ?? a.erstellt), -Infinity);
+      const obs = schl.length ? [st.ende, ...(st.ende.weitere || [])].find((x) => x.t > seit) : st.ende;
+      if (!obs || obs.t > T) continue;
+      const k = `schliessen:vorgang:${st.id}${schl.length ? `:${schl.length}` : ""}`;
       if (proKey.has(k)) continue;
       if (nNeu >= maxA) { z.gekappt += 1; continue; }
-      const a = anlegen(k, "schliessen", { ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, grund: st.ende.grund, vorgangKey: st.key }, T);
-      if (a) nNeu += a.relais ? 2 : 1;
+      const a = anlegen(k, "schliessen", { ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, grund: obs.grund, vorgangKey: st.key }, T);
+      if (a) nNeu += 1;   // M9 (01.12) gleichlauf motor-3 F : le relais simulé hors de n_neu (hier : a.relais ? 2 : 1)
     }
     // ⓓ / ⓔ propositions (nées après le départ)
     for (const p of vorschlaege) {
@@ -458,21 +492,28 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       }
     }
     // ⓕ escalade
-    const mitFrist = [...steps.values()].filter((s) => s.offen && s.frist && !(s.ende && s.ende.unbekannt))
+    const mitFrist = [...steps.values()].filter((s) => s.offen && s.frist)   // M9 (01.12) gleichlauf motor-3 C : le rang de l'arriéré se compte sur TOUTES les étapes ouvertes (hier : sans les « ende_unbekannt »)
       .sort((a, b) => (a.frist < b.frist ? -1 : a.frist > b.frist ? 1 : a.id.localeCompare(b.id)));
+    let rang = 0;   // M9 (01.12) gleichlauf motor-3 C : v_rang (hier : sans)
     for (const st of mitFrist) {
+      // M9 (01.12) gleichlauf motor-3 C : LISSAGE — une étape de l'arriéré (échéance avant le début de l'échelle) part de
+      // début + floor(rang / max_glocken_pro_empfaenger_tag) jours ouvrés (hier : greatest(échéance, début) pour toutes)
+      let ab = st.frist > von ? st.frist : von;
+      if (st.frist < von) { const n = Math.floor(rang / maxE); if (n > 0) ab = kal.plus(von, n); rang += 1; }
+      if (st.ende && st.ende.unbekannt) continue;
       if (aktionen.some((a) => a.aktion === "schliessen" && a.vorgangKey === st.key && ["vorgeschlagen", "wartet"].includes(a.zustand))) continue;
       const er = aktionen.filter((a) => a.aktion === "erinnern" && a.vorgangKey === st.key);
-      if (er.some((a) => ["vorgeschlagen", "wartet", "eingespruch", "abgelehnt"].includes(a.zustand))) continue;   // R3b/R3d : en attente bloque, Einspruch arrête
-      const fait = er.filter((a) => ["ausgefuehrt", "kein_empfaenger", "simuliert"].includes(a.zustand));   // R3b : kein_empfaenger = personne, on monte
+      if (er.some((a) => ["vorgeschlagen", "wartet", "eingespruch", "abgelehnt"].includes(a.zustand) || (a.zustand === "simuliert" && a.stufe < 2))) continue;   // R3b/R3d : en attente bloque, Einspruch arrête ; M9 (01.12) gleichlauf motor-3 H : un « würde vorgeschlagen » simulé (niveau 1) bloque (hier : sans)
+      const fait = er.filter((a) => ["ausgefuehrt", "kein_empfaenger"].includes(a.zustand) || (a.zustand === "simuliert" && a.stufe >= 2));   // R3b : kein_empfaenger = personne, on monte ; M9 (01.12) gleichlauf motor-3 H : seul un simulé de niveau ≥ 2 est fait (hier : tout simulé)
       const palier = fait.reduce((m, a) => Math.max(m, a.palier), 0) + 1;
       if (palier > 4) continue;
       const letzt = fait.reduce((m, a) => Math.max(m, a.erledigt ?? a.erstellt), -Infinity);
       if (letzt > -Infinity && berlinTag(letzt) >= heute) continue;
       const schwelle = zahl(w.paliers && w.paliers[PALIER_NAMEN[palier - 1]]);
       if (schwelle === null || schwelle < 1) continue;
-      const ab = st.frist > von ? st.frist : von;
       if (kal.seit(ab, heute) < schwelle) continue;
+      if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute)
+        && (proEmpfaengerTagSim.get(`${heute}|${rolleVon(palier, st.funktion)}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; continue; }   // M9 (01.12) gleichlauf motor-3 C : la simulation applique le plafond par destinataire et par jour (hier : sans)
       const k = `erinnern:${st.id}:${palier}`;
       if (proKey.has(k)) continue;
       if (nNeu >= maxA) { z.gekappt += 1; continue; }
@@ -484,18 +525,17 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
         const faellig = aktionen.filter((a) => a.zustand === "wartet" && a.faellig <= T).sort((a, b) => a.faellig - b.faellig || a.erstellt - b.erstellt);
         for (const a of faellig) {
           if (nExec >= maxA) { z.gekappt += 1; a.gekappt += 1; break; }
+          let einheit = 0;
           if (GLOCKE.has(a.aktion)) {
             const n = empfaengerZahl(a, heute);
-            if (nGl + n > maxG && !(nGl === 0 && n > maxG)) { z.gekappt += 1; a.gekappt += 1; continue; }   // (C) un palier GF trop grand sonne seul
+            einheit = a.aktion === "erinnern" && a.palier === 4 ? Math.min(1, n) : n;   // M9 (01.12) gleichlauf motor-3 C : le palier 4 (toute la GF) = UNE unité (hier : n, et « un palier GF trop grand sonne seul »)
+            if (nGl + einheit > maxG) { z.gekappt += 1; a.gekappt += 1; continue; }
             const wer = empfaengerKey(a);
             if (n > 0 && (proEmpfaengerTag.get(`${heute}|${wer}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; a.gekappt += 1; continue; }   // (C)
           }
           const r = ausfuehren(a, T, "motor");
           nExec += 1;
-          if (r === "ausgefuehrt" && GLOCKE.has(a.aktion)) {
-            nGl += a.empfaengerZahl || 0;
-            const k = `${heute}|${empfaengerKey(a)}`; proEmpfaengerTag.set(k, (proEmpfaengerTag.get(k) || 0) + 1);
-          }
+          if (r === "ausgefuehrt" && GLOCKE.has(a.aktion)) nGl += einheit;   // M9 (01.12) gleichlauf motor-3 C : n_einheiten ; le compte par destinataire est tenu par ausfuehren (hier : nGl += destinataires, compte ici)
         }
       }
     }
@@ -506,6 +546,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
 function aktionAus(a) {
   return { schluessel: a.schluessel, aktion: a.aktion, ablauf_id: a.ablauf, nr: a.nr ?? null, signal: a.signal ?? null, palier: a.palier ?? null,
     stufe: a.stufe, gewollt: a.gewollt, schutz: a.schutz || null, zustand: a.zustand, empfaenger: a.empfaenger ? a.empfaengerZahl || 0 : 0,
+    rolle: a.empfaenger ? a.rolle || null : null,   // M9 (01.12) gleichlauf motor-3 C : QUI sonne (rôle du jour, sans personne) (hier : sans)
     erstellt_am: new Date(a.erstellt).toISOString(), erledigt_am: a.erledigt == null ? null : new Date(a.erledigt).toISOString() };
 }
 
@@ -515,7 +556,9 @@ function summieren({ aktionen, steps, nullStufe, z, kal, stichtag }) {
   const angelegt = { 1: 0, 2: 0, 3: 0 };
   const glocken = { gesamt: 0, empfaenger: 0, simuliert: 0, pro_palier: { 1: 0, 2: 0, 3: 0, 4: 0 }, pro_art: { starten: 0, weitergeben: 0, erinnern: 0 }, pro_funktion: {} };
   let schutz = 0;
+  let wuerdeLaeuten = 0;   // M9 (01.12) gleichlauf motor-3 H (hier : sans)
   for (const a of aktionen) {
+    wuerdeLaeuten += a.wuerde || 0;   // M9 (01.12) gleichlauf motor-3 H : n_wuerde — destinataires qui SERAIENT sonnés (mode test, niveau ≥ 2)
     zustand[a.zustand] += 1; proAktion[a.aktion][a.zustand] += 1;
     angelegt[a.angelegtStufe] = (angelegt[a.angelegtStufe] || 0) + 1;
     if (a.schutz && a.gewollt != null && a.gewollt > a.stufe) schutz += 1;
@@ -549,6 +592,7 @@ function summieren({ aktionen, steps, nullStufe, z, kal, stichtag }) {
     vorgeschlagen: angelegt[1],
     wuerde_vorgeschlagen: angelegt[1],   // niveau 1 : un humain clique (aucune cloche du moteur)
     gelaeutet: glocken.empfaenger,       // cloches réellement sonnées (destinataires)
+    wuerde_laeuten: wuerdeLaeuten,       // M9 (01.12) gleichlauf motor-3 H : le compteur wuerde_laeuten de netz_motor_ticken (hier : sans)
     mit_einspruch: angelegt[2],
     sofort: angelegt[3],
     simuliert: zustand.simuliert,
@@ -629,4 +673,18 @@ export function simuliereEinstellung(verlauf, aktuelleEinstellung, neueEinstellu
     geaendert: geaendert.sort((x, y) => x.schluessel.localeCompare(y.schluessel)),
     aktionen: { alt: a.aktionen, neu: n.aktionen },
   };
+}
+
+/** M9 (01.12) gleichlauf motor-3 A : par clé (vorgang_id), les observations { t, grund } triées — chaque fermeture calculée par
+ *  le moteur est une observation du fait. */
+function beobachtungen(aktionen, pred) {
+  const m = new Map();
+  for (const a of aktionen) {
+    if (!pred(a) || a.vorgang_id == null) continue;
+    const t = ms(a.erstellt_am); if (t === null) continue;
+    if (!m.has(a.vorgang_id)) m.set(a.vorgang_id, []);
+    m.get(a.vorgang_id).push({ t, grund: a.grund || "erledigt" });
+  }
+  for (const l of m.values()) l.sort((x, y) => x.t - y.t);
+  return m;
 }

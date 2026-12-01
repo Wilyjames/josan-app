@@ -4,7 +4,8 @@
 //   ② niveaux : défaut global plafonné à 1 (R5) ; 2/3 par élément ; fermeture au niveau 3 = fermée seule, relais, « hoch » ;
 //   ③ garde-fous : paie = 0 (ni proposé, ni suivie), « plan » et autres ≤ 1 (« geschuetzt »), schutz_extra ;
 //   ④ escalade : un palier par jour ouvré, compté sur les rappels faits ; sans remplaçant (kein_empfaenger) = on monte ;
-//      Einspruch = arrêt ; « nein » sur une fermeture = l'étape RESTE ouverte (cible motor-3 A) ;
+//      Einspruch = arrêt ; « nein » sur une fermeture = l'étape RESTE ouverte, reproposée sur fait nouveau, arrêtée par
+//      nicht_mehr_verfolgen (motor-3 A) ; motor-3 H : en mode test un rappel de niveau 1 bloque, « würde läuten » compté ;
 //      cible motor-3 C : plafond par destinataire et par jour ; palier GF plus grand que le plafond du passage = sonne seul ;
 //      le rapport sépare « würde vorgeschlagen » (niveau 1) des cloches sonnées ;
 //   ⑤ plafonds par passage (destinataires ; GF = plusieurs) ; ⑥ niveau 2 : Einspruch et délai ;
@@ -157,7 +158,7 @@ describe("ZWILLING · escalade et plafonds", () => {
     const vl = basis({ vorgaenge: ueberfaellig(12) });
     const r = rejoue(vl, E({ max_glocken_pro_lauf: 3 }, S("arbeitsunfall", { erinnern: 3 })), { stichtag: STICHTAG });
     const proPassage = new Map();
-    for (const a of r.aktionen) if (a.zustand === "ausgefuehrt") proPassage.set(a.erledigt_am, (proPassage.get(a.erledigt_am) || 0) + (a.palier === 4 ? 2 : 1));
+    for (const a of r.aktionen) if (a.zustand === "ausgefuehrt") proPassage.set(a.erledigt_am, (proPassage.get(a.erledigt_am) || 0) + 1);   // M9 (01.12) gleichlauf motor-3 C : le palier 4 (toute la GF) = UNE unité, comme netz_motor_ticken ⓖ (hier : 2, les deux comptes de la GF)
     expect(Math.max(...proPassage.values())).toBeLessThanOrEqual(3);
     expect(r.summe.blockiert.gekappt).toBeGreaterThan(0);
     expect(r.summe.glocken.pro_palier[1]).toBe(12);   // tous finissent par sonner
@@ -180,8 +181,11 @@ describe("ZWILLING · escalade et plafonds", () => {
     expect(r.alt).toMatchObject({ wuerde_vorgeschlagen: 1, gelaeutet: 0 });
     expect(r.neu).toMatchObject({ wuerde_vorgeschlagen: 0, gelaeutet: 5 });
     const t = rejoue(vl, E({ testmodus: true }), { stichtag: STICHTAG });   // mode test, niveau 1 : « würde vorgeschlagen », aucune cloche simulée
-    expect(t.summe).toMatchObject({ wuerde_vorgeschlagen: 4, gelaeutet: 0 });
+    expect(t.summe).toMatchObject({ wuerde_vorgeschlagen: 1, gelaeutet: 0, wuerde_laeuten: 0 });   // M9 (01.12) gleichlauf motor-3 H : le rappel simulé de niveau 1 bloque la montée (hier : 4, l'échelle montait sans humain)
     expect(t.summe.glocken.simuliert).toBe(0);
+    const t3 = rejoue(vl, E({ testmodus: true }, S("arbeitsunfall", { erinnern: 3 })), { stichtag: STICHTAG });   // niveau 3 en mode test : « würde läuten » = destinataires (palier 4 : la GF de 2)
+    expect(t3.summe).toMatchObject({ wuerde_vorgeschlagen: 0, gelaeutet: 0, wuerde_laeuten: 5 });
+    expect(rejoue(vl, E({ testmodus: true }, S("arbeitsunfall", { erinnern: 3 })), { stichtag: STICHTAG, stufenSchalter: false }).summe.wuerde_laeuten).toBe(5);   // la simulation ne lit pas la clé stufen
   });
 });
 
@@ -194,6 +198,20 @@ describe("ZWILLING · niveau 2, démarrage, mode test, fuseau", () => {
     expect(r.aktionen.filter((x) => x.aktion === "schliessen").map((x) => x.zustand)).toEqual(["abgelehnt"]);   // pas reproposée sans fait nouveau
     expect(r.aktionen.filter((x) => x.aktion === "erinnern").map((x) => x.palier)).toEqual([1, 2, 3, 4]);
     expect(r.summe.schritte).toMatchObject({ mensch_geschlossen: 0, offen_am_ende: 1 });
+  });
+
+  it("⑥ ter (motor-3 A) fermeture reproposée sur le fait nouveau (:1) ; nicht_mehr_verfolgen ferme l'étape et fait tomber ses gestes", () => {
+    const { v } = dossierSchritt(1, "arbeitsunfall", 1, "2026-11-03T08:00:00Z", null);
+    const z = (o) => ({ vorgang_id: v.id, ablauf_id: "arbeitsunfall", nr: 1, aktion: "schliessen", stufe: 1, simuliert: false, durch_motor: false, ...o });
+    const hist = [z({ id: uid(910), schluessel: `schliessen:vorgang:${v.id}`, grund: "erledigt", zustand: "abgelehnt", erstellt_am: "2026-11-04T08:00:00Z", erledigt_am: "2026-11-04T10:00:00Z", durch_mensch: true }),
+      z({ id: uid(911), schluessel: `schliessen:vorgang:${v.id}:1`, grund: "erledigt", zustand: "hinfaellig", erstellt_am: "2026-11-10T08:00:00Z", erledigt_am: "2026-11-10T10:00:00Z", durch_mensch: true }),
+      z({ id: uid(912), schluessel: `halt:vorgang:${v.id}:1`, grund: "nicht_verfolgt", zustand: "ausgefuehrt", erstellt_am: "2026-11-10T10:00:00Z", erledigt_am: "2026-11-10T10:00:00Z", durch_mensch: true })];
+    const r = rejoue(basis({ vorgaenge: [{ ...v, stand: "geschlossen", geschlossen_am: "2026-11-10T10:00:00Z", grund: "nicht_verfolgt" }], aktionen: hist }),
+      E({}, S("arbeitsunfall", { erinnern: 1 })), { stichtag: STICHTAG });
+    expect(r.aktionen.filter((x) => x.aktion === "schliessen").map((x) => [x.schluessel.replace(v.id, "<id>"), x.zustand]))
+      .toEqual([["schliessen:vorgang:<id>", "abgelehnt"], ["schliessen:vorgang:<id>:1", "hinfaellig"]]);
+    expect(r.aktionen.filter((x) => x.aktion === "erinnern").map((x) => x.zustand)).toEqual(["hinfaellig"]);   // le rappel proposé tombe à l'arrêt
+    expect(r.summe.schritte).toMatchObject({ mensch_geschlossen: 1, offen_am_ende: 0 });
   });
 
   it("⑥ relais au niveau 2 : exécuté après 24 h ; un Einspruch de l'historique au même geste l'arrête", () => {
