@@ -213,3 +213,14 @@ describe("NETZ · Steuerung des Netzes — l'écran", () => {
     expect(anker(r2, "tagesbericht.netz.steuerung.versionen")).not.toMatch(BROWSER);
   });
 });
+
+// M9 (01.12) netz-steuerung-5 : le PT409 « Stand des Netzes … geändert » (empreinte, 003400) a son propre texte ;
+// il était testé APRÈS le PT409 générique et jamais atteint (hier : toujours STEUERUNG_TEXT.konflikt).
+import { steuerungFehler, STEUERUNG_TEXT } from "../netzSteuerung.js";
+describe("NETZ · Steuerung — erreurs du serveur", () => {
+  it("PT409 « Stand des Netzes » → stand_neu (recharger) ; PT409 générique → konflikt", () => {
+    expect(steuerungFehler({ code: "PT409", fehler: "Stand des Netzes hat sich geändert" })).toMatchObject({ text: STEUERUNG_TEXT.stand_neu, neuLaden: true });
+    expect(steuerungFehler({ code: "PT409", fehler: "Version veraltet" })).toMatchObject({ text: STEUERUNG_TEXT.konflikt, neuLaden: true });
+    expect(STEUERUNG_TEXT.stand_neu).not.toBe(STEUERUNG_TEXT.konflikt);
+  });
+});
