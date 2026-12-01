@@ -2460,8 +2460,8 @@
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/netz-echtbetrieb-freigabe-1201.md",
-   "migration": "20261201003900_netz_steuerung_6.sql",
-   "bemerkung": "01.12 (M9, lot netz-steuerung-6, réserve M3 (2) : condition 2(d) tenue au serveur) : AUS (clé absente) = netz_motor_einstellungen_setzen refuse { testmodus: false } (55000), donc aussi netz_steuerung_anwenden / netz_steuerung_zurueck qui l'appellent ; testmodus: true reste libre. AN = seulement sur la DÉCISION ÉCRITE de la propriétaire (puis GO M3) : le réglage testmodus=false redevient possible (toujours par la Steuerung, simulé, versionné). La clé n'éteint rien d'elle-même : la remettre AUS n'arrête pas un réel déjà posé (remettre testmodus à true par la Steuerung, une descente). Le service_role reste admin (écriture directe de la table). RESTE AUS."
+   "migration": "20261201003900_netz_steuerung_6.sql, 20261201004100_netz_testmodus_freigabe.sql",
+   "bemerkung": "01.12 (M9, lot netz-steuerung-6, réserve M3 (2) : condition 2(d) tenue au serveur) : AUS (clé absente) = netz_motor_einstellungen_setzen refuse { testmodus: false } (55000), donc aussi netz_steuerung_anwenden / netz_steuerung_zurueck qui l'appellent ; testmodus: true reste libre. AN = seulement sur la DÉCISION ÉCRITE de la propriétaire (puis GO M3) : le réglage testmodus=false redevient possible (toujours par la Steuerung, simulé, versionné). Depuis 20261201004100 (netz_motor_testmodus() = true sans la clé, quel que soit le réglage stocké) : remettre la clé AUS renvoie IMMÉDIATEMENT en test ; remettre aussi le réglage testmodus à true par la Steuerung (une descente). Inverse 004100 : remettre d'abord le réglage à true (sinon un testmodus=false stocké redevient effectif dès que netz:testmodus_1201 est AUS). Le service_role reste admin (écriture directe de la table). RESTE AUS."
   }
  ]
 }

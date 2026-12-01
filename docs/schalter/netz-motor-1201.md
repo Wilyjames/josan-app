@@ -168,7 +168,9 @@ Aucune migration du moteur dans ce lot (la Steuerung seule : `20261201003700`, v
      refusent (55000) sinon ;
   2. le **réglage** `testmodus` remis à `true` (par la Steuerung : une descente, libre, versionnée) — aucun réel en cours
      quand le corps d'avant revient ; un rallumage ultérieur repart en test ;
-  3. ensuite seulement : inverse 004000 → 003600 → 003500 → (001600 → 001500, voir « Nachbesserung 4 » (5)). L'inverse de
+  2 bis. **inverse 004100 en premier** — il rend la sémantique de 001000 : un `testmodus=false` stocké redevient effectif
+     dès que `netz:testmodus_1201` est AUS. D'où l'étape 2 AVANT lui (vérifier `werte -> 'testmodus'` = `true`) ;
+  3. ensuite seulement : inverse 004100 → 004000 → 003900 → 003600 → 003500 → (001600 → 001500, voir « Nachbesserung 4 » (5)). L'inverse de
      003600 refuse tant que 004000 est posée. Après l'inverse 004000, revenir aussi au jumeau d'avant (git) — sinon le banc
      gleichlauf peut diverger à égalité.
 - Bancs : `src/lib/zwilling/__tests__/netz-steuerung-6-1201-pglite.test.js` (3)(4), `netz-zwilling-gleichlauf-1201-pglite.test.js`

@@ -11,8 +11,10 @@ sur la **décision écrite de la propriétaire**, puis GO de M3.
 - **AN** : le réglage `testmodus=false` redevient possible — toujours par les voies habituelles (sous
   `netz:steuerung_1201` : simulé, motivé, versionné).
 - Garde (serveur) : `coalesce((select value->>'netz:echtbetrieb_freigabe' from public.app_config where key='read_from'),'') = 'an'`.
-- La clé n'éteint rien d'elle-même : la remettre AUS n'arrête pas un réel déjà posé ; pour revenir au test, remettre le
-  réglage `testmodus` à `true` (Steuerung, une descente) ou allumer `netz:testmodus_1201` (test forcé).
+- **Depuis 20261201004100, remettre la clé AUS renvoie IMMÉDIATEMENT en test** : `netz_motor_testmodus()` rend `true`
+  dès que la clé n'est plus « an », quel que soit le réglage stocké — le passage suivant du moteur est un passage de test,
+  aucun geste réel ni aucune cloche ne part. (Avant 004100, la clé n'éteignait rien d'elle-même ; cette phrase ne vaut
+  plus.) Pour que le RÉGLAGE dise aussi « test », remettre `testmodus` à `true` par la Steuerung (une descente, libre).
 - `service_role` reste admin (écriture directe de `netz_motor_einstellungen`, hors RPC) : la garde vise les comptes de
   l'application.
 
@@ -46,3 +48,12 @@ La clé de service (`service_role`) peut écrire directement dans les tables du 
 du serveur, elle n'est **jamais** dans le client (navigateur). Les gardes de ce lot visent les comptes `authenticated`
 (portes) ; contre une écriture directe de la clé de service, la lecture (`netz_motor_testmodus()`, 004100) et la
 pseudonymisation du verlauf (003900) restent en défense.
+
+## Retour arrière de 004100 (relecture M3, 01.12)
+
+L'inverse de 004100 rend `netz_motor_testmodus()` telle que 20261201001000 la pose : le test ne dépend plus que de
+`netz:testmodus_1201` et du **réglage**. Un `testmodus=false` stocké redeviendrait donc effectif dès que
+`netz:testmodus_1201` est AUS. **Avant cet inverse : remettre d'abord le réglage `testmodus` à `true`** (Steuerung, une
+descente) et vérifier `select werte -> 'testmodus' from public.netz_motor_einstellungen where id = 1` = `true` ; toutes
+les clés `netz:*` AUS (l'inverse refuse sinon, 55000) ; puis inverse 004100, puis 004000, 003900… (voir la fiche
+netz-motor-1201.md, « Nachbesserung 6 » (5)).
