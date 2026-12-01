@@ -1949,6 +1949,52 @@
       "policy:client_fehler_zaehler.client_fehler_zaehler_buero_lesen",
       "policy:kraftstoff_beleg_ablehnung.kba_select",
       "policy:kraftstoff_beleg_stellvertretend.kbs_select"
+    ],
+    "20261201003300": [
+      "funktion:netz_zwilling_pseudo(p_text text, p_salz text)",
+      "funktion:netz_zwilling_verlauf_roh(p_tage integer, p_salz text)",
+      "koerper:netz_zwilling_pseudo(p_text text, p_salz text)",
+      "koerper:netz_zwilling_verlauf_roh(p_tage integer, p_salz text)"
+    ],
+    "20261201003400": [
+      "constraint:netz_steuerung_freigaben.netz_steuerung_freigaben_fuer_check",
+      "constraint:netz_steuerung_freigaben.netz_steuerung_freigaben_pkey",
+      "funktion:netz_steuerung_freigabe_geben(p_fuer text)",
+      "funktion:netz_steuerung_freigabe_nehmen(p_fuer text)",
+      "funktion:netz_steuerung_hoeher(p_alt jsonb, p_neu jsonb)",
+      "funktion:netz_steuerung_simulation_pruefen(p_simulation uuid, p_wer uuid, p_version integer, p_hash text)",
+      "funktion:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)",
+      "index:netz_steuerung_freigaben_offen",
+      "index:netz_steuerung_freigaben_pkey",
+      "koerper:netz_steuerung_freigabe_geben(p_fuer text)",
+      "koerper:netz_steuerung_freigabe_nehmen(p_fuer text)",
+      "koerper:netz_steuerung_hoeher(p_alt jsonb, p_neu jsonb)",
+      "koerper:netz_steuerung_simulation_pruefen(p_simulation uuid, p_wer uuid, p_version integer, p_hash text)",
+      "recht:netz_steuerung_freigaben anon",
+      "recht:netz_steuerung_freigaben authenticated",
+      "recht:netz_steuerung_freigaben service_role",
+      "spalte:netz_steuerung_freigaben.erstellt_am",
+      "spalte:netz_steuerung_freigaben.fuer",
+      "spalte:netz_steuerung_freigaben.id",
+      "spalte:netz_steuerung_freigaben.verbraucht_am",
+      "spalte:netz_steuerung_freigaben.xid",
+      "spalte:netz_steuerung_simulationen.verlauf_stand",
+      "spalte:netz_steuerung_simulationen.verlauf_tage",
+      "tabelle:netz_steuerung_freigaben"
+    ],
+    "20261201003700": [
+      "constraint:netz_steuerung_simulationen.netz_steuerung_simulationen_simuliert_stufen_check",
+      "constraint:netz_steuerung_simulationen.netz_steuerung_simulationen_simuliert_werte_check",
+      "constraint:netz_steuerung_versionen.netz_steuerung_versionen_simuliert_stufen_check",
+      "constraint:netz_steuerung_versionen.netz_steuerung_versionen_simuliert_werte_check",
+      "constraint:netz_steuerung_versionen.netz_steuerung_versionen_verlauf_stand_check",
+      "koerper:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)",
+      "spalte:netz_steuerung_simulationen.simuliert_stufen",
+      "spalte:netz_steuerung_simulationen.simuliert_werte",
+      "spalte:netz_steuerung_versionen.simuliert_stufen",
+      "spalte:netz_steuerung_versionen.simuliert_werte",
+      "spalte:netz_steuerung_versionen.verlauf_stand",
+      "spalte:netz_steuerung_versionen.verlauf_tage"
     ]
   },
   "jamais": {
