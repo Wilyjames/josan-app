@@ -181,8 +181,8 @@ describe("la clé et la garde : le balisage reproduit est celui de l'onglet Urla
     const L = (z, s) => expect(zeile(VB, z), `${VB}:${z}`).toContain(s);
     L(3101, '<div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab ');
     L(1909, '<section className="sec">'); L(1912, '<div className="sec-b">'); L(2041, '<table className="tbl tbl-karten vw-tbl">');
-    for (const [z, lbl, k] of [[2096, "Anspruch", "anspruch"], [2097, "Genommen", "genommen"], [2098, "Übertrag", "uebertrag"]])
-      L(z, `<td className="r" data-lbl={tt("${lbl}")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.${k}}`);
+    for (const [z, lbl, k, min] of [[2096, "Anspruch", "anspruch", true], [2097, "Genommen", "genommen", true], [2098, "Übertrag", "uebertrag", false]])   // M9 (01.12) : sur train62, ef-2 (urlaub:nicht_negativ_1201) pose min= sur Anspruch et Genommen (hier : sans min)
+      L(z, `<td className="r" data-lbl={tt("${lbl}")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} ${min ? `min={urlaubMinNull((entwurf.basis || {}).${k})} ` : ""}value={entwurf.${k}}`);   // M9 (01.12) : idem (hier : … nachkomma={6} value=…)
     expect(lies(VB).match(/style=\{urlaubZahlZelle\(\)\}/g)).toHaveLength(3);
     expect(lies(VB)).toContain('import { urlaubZahlZelle } from "../urlaubZahlZelle.js";');
     expect(zeile("src/components/ZahlFeld.jsx", 101)).toBe('{fehler && <span className="hint rot zahl-feld-fehler" role="alert">{tt(fehler)}</span>}');
