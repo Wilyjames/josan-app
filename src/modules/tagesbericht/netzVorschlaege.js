@@ -360,7 +360,8 @@ export const steuerungRepository = Object.freeze({
       { p_werte: werte || {}, p_stufen: stufen || [], p_grund: grund || null, p_version: version ?? null, p_simulation: simulation }));
   },
   /** Zurücksetzen auf eine frühere Version (als NEUE Version ; Grund Pflicht). */
-  zurueck({ version, grund } = {}) {
-    return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_steuerung_zurueck", { p_version: version ?? null, p_grund: grund || null }));
+  zurueck({ version, grund, simulation } = {}) {
+    return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_steuerung_zurueck", simulation   // M9 (01.12) netz-steuerung-4 (3) : un retour qui remonte, avec sa simulation (hier : version, grund seuls)
+      ? { p_version: version ?? null, p_grund: grund || null, p_simulation: simulation } : { p_version: version ?? null, p_grund: grund || null }));
   },
 });

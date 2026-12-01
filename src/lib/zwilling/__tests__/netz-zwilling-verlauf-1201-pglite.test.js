@@ -71,7 +71,7 @@ describe("NETZ · lot F · netz_zwilling_verlauf (20261201003000)", () => {
   it("① objet neuf : definer, search_path '', stable ; anon non, authenticated oui", async () => {
     const f = await eins(`select p.prosecdef d, p.proconfig c, p.provolatile v, has_function_privilege('anon', p.oid, 'execute') anon,
       has_function_privilege('authenticated', p.oid, 'execute') auth from pg_proc p where p.oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure`);
-    expect(f).toEqual({ d: true, c: ['search_path=""'], v: "s", anon: false, auth: true });
+    expect(f).toEqual({ d: true, c: ['search_path=""'], v: "v", anon: false, auth: true });   // M9 (01.12) netz-steuerung-4 (1) : volatile, un sel par lecture (20261201003300) (hier : "s")
   });
 
   it("② garde : moteur AUS 42501 ; clé AUS 55000 (Leitung) ; autre compte 42501 ; p_tage 22023", async () => {
@@ -88,7 +88,8 @@ describe("NETZ · lot F · netz_zwilling_verlauf (20261201003000)", () => {
     const n0 = await zaehlen();
     const r = await als("chefin", "select public.netz_zwilling_verlauf(28) r");
     expect(await zaehlen()).toBe(n0);
-    expect(r).toMatchObject({ format: 1, stichtag: HEUTE, von: "2026-11-03", tage: 28, schalter: { stufen_an: false, testmodus: true } });
+    expect(r.stand).toMatch(/^[0-9a-f]{32}$/);   // M9 (01.12) netz-steuerung-4 (2) : l'empreinte de l'état d'entrée
+    expect(r).toMatchObject({ format: 2, stichtag: HEUTE, von: "2026-11-03", tage: 28, schalter: { stufen_an: false, testmodus: true } });
     expect(r.einstellungen).toMatchObject({ version: 1 });
     expect(r.einstellungen.werte).toHaveProperty("paliers");
     const txt = JSON.stringify(r);

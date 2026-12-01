@@ -39,6 +39,8 @@ export const STEUERUNG_TEXT = Object.freeze({
   grund_fehlt: "Bitte einen Grund angeben (3–300 Zeichen).",
   uebernommen: "Übernommen — neue Version",
   zurueck: "Zurückgesetzt — neue Version",
+  zurueck_simulieren: "Diese Version hebt Stufen oder Einstellungen an: zuerst „Zurücksetzen simulieren“.",   // M9 (01.12) netz-steuerung-4 (3)
+  stand_neu: "Der Stand des Netzes hat sich seit der Simulation geändert — neu geladen. Bitte erneut simulieren.",   // M9 (01.12) netz-steuerung-4 (2)
 });
 
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots ; { text, gesperrt, neuLaden }. */
@@ -46,6 +48,8 @@ export function steuerungFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
   if (code === "42501") return { text: STEUERUNG_TEXT.kein_recht, gesperrt: true, neuLaden: false };
   if (code === "PT409") return { text: STEUERUNG_TEXT.konflikt, gesperrt: false, neuLaden: true };
+  if (code === "55000" && /hebt/.test(f)) return { text: STEUERUNG_TEXT.zurueck_simulieren, gesperrt: false, neuLaden: false, zurueckSimulieren: true };   // M9 (01.12) netz-steuerung-4 (3) (hier : sans)
+  if (code === "PT409" && /Stand des Netzes/.test(f)) return { text: STEUERUNG_TEXT.stand_neu, gesperrt: false, neuLaden: true };   // M9 (01.12) netz-steuerung-4 (2) (hier : sans)
   if (code === "55000" && /Simulation/.test(f)) return { text: STEUERUNG_TEXT.ohne_simulation, gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: STEUERUNG_TEXT.aus, gesperrt: true, neuLaden: false };
   if (code === "22023" && /Schutz/.test(f)) return { text: STEUERUNG_TEXT.schutz, gesperrt: false, neuLaden: false };
@@ -82,7 +86,7 @@ export function steuerungElemente({ verlauf = {}, modelle = [], funktionen = [] 
     const schutz = elementSchutz(verlauf, werte, art, element);
     return { art, element, titel, schutz, grenze: stufenGrenze(schutz), stufe: z ? z.stufe : null, andere: andere(art, element) };
   };
-  const signale = Object.keys(istObj(verlauf.schutz) ? verlauf.schutz : {}).filter((k) => k.startsWith("signal:"))
+  const signale = Object.keys(istObj(verlauf.schutz) ? verlauf.schutz : {}).filter((k) => k.startsWith("signal:") && !PSEUDONYM.test(k))   // M9 (01.12) netz-steuerung-4 (1) : un signal pseudonymisé (jeton de lecture) ne se règle pas (hier : tous)
     .map((k) => k.slice(7)).sort().map((s) => el("signal", s, s));
   const aktiv = (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am);
   const ablaeufe = aktiv.map((m) => ({ ...el("ablauf", m.id, txt(m.name) || m.id),
@@ -144,7 +148,7 @@ export function ergebnisKurz(sim) {
   const k = (s) => ({ ausgefuehrt: s.ausgefuehrt, vorgeschlagen: s.vorgeschlagen, mit_einspruch: s.mit_einspruch, sofort: s.sofort,
     simuliert: s.simuliert, glocken: s.glocken.gesamt, wuerde_vorgeschlagen: s.wuerde_vorgeschlagen, gelaeutet: s.gelaeutet, wuerde_laeuten: s.wuerde_laeuten ?? 0, auto_geschlossen: s.schritte.auto_geschlossen, aus: s.blockiert.aus,   // M9 (01.12) gleichlauf motor-3 H : + wuerde_laeuten (hier : sans)
     mittel_stunden: s.dauer.mittel_stunden });
-  return { von: sim.von, stichtag: sim.stichtag, alt: k(sim.alt), neu: k(sim.neu), hoch: sim.stufen.hoch.length, runter: sim.stufen.runter.length,
+  return { von: sim.von, stichtag: sim.stichtag, alt: { ...k(sim.alt), gf: gfKurz(sim.alt) }, neu: { ...k(sim.neu), gf: gfKurz(sim.neu) }, hoch: sim.stufen.hoch.length, runter: sim.stufen.runter.length,   // M9 (01.12) netz-steuerung-4 (9) : + gf (hier : sans)
     geschuetzt: sim.stufen.geschuetzt.length, geaendert: sim.geaendert.length };
 }
 
@@ -168,6 +172,9 @@ export function ergebnisZeilen(sim) {
     z("Zurückgestellt (Obergrenze pro Lauf)", (s) => s.blockiert.gekappt),
     z("davon: Obergrenze je Empfänger und Tag", (s) => s.blockiert.pro_empfaenger),
     z("Glocken gesamt", (s) => s.glocken.gesamt),
+    z("GF: Glocken pro Tag während des Rückstands (höchstens)", (s) => gfVon(s).max_pro_tag),   // M9 (01.12) netz-steuerung-4 (9) (hier : sans)
+    z("GF: Tage mit Glocken während des Rückstands", (s) => gfVon(s).tage),
+    z("davon Tage an der Obergrenze je Empfänger und Tag", (s) => gfVon(s).tage_am_limit),
     ...[1, 2, 3, 4].map((p) => z(`Glocken · ${PALIER_TEXT[PALIER_NAMEN[p - 1]]}`, (s) => s.glocken.pro_palier[p])),
     z("Schritte automatisch geschlossen", (s) => s.schritte.auto_geschlossen),
     z("Schritte offen am Stichtag", (s) => s.schritte.offen_am_ende),
@@ -231,4 +238,40 @@ export function globalSetzen(entwurf, werte, key, wert) {
   if (b) w[a] = { ...(istObj(w[a]) ? w[a] : werte[a] || {}), [b]: wert };
   else w[a] = wert;
   return { ...entwurf, werte: w };
+}
+
+/** M9 (01.12) netz-steuerung-4 (1) : un jeton de lecture du verlauf (uuid pseudonymisé, 20261201003300). */
+export const PSEUDONYM = /pt_[0-9a-f]{12}/;
+
+/** M9 (01.12) netz-steuerung-4 (9) : le régime de la GF pendant un arriéré (summe.glocken.gf du jumeau). */
+function gfVon(s) {
+  const g = s && s.glocken && istObj(s.glocken.gf) ? s.glocken.gf : {};
+  return { tage: g.tage ?? 0, max_pro_tag: g.max_pro_tag ?? 0, tage_am_limit: g.tage_am_limit ?? 0, limit: g.limit ?? null };
+}
+const gfKurz = (s) => { const g = gfVon(s); return { tage: g.tage, max_pro_tag: g.max_pro_tag, tage_am_limit: g.tage_am_limit }; };
+
+/** M9 (01.12) netz-steuerung-4 (9) : la phrase pour la propriétaire — la GF pendant un arriéré, ou null s'il n'y sonne rien. */
+export function gfSatz(sim) {
+  const n = gfVon(sim && sim.neu);
+  if (!n.tage) return null;
+  return `GF: Glocken pro Tag während des Rückstands — bis zu ${n.max_pro_tag} pro Tag, an ${n.tage} ${n.tage === 1 ? "Tag" : "Tagen"}`
+    + (n.tage_am_limit ? ` (${n.tage_am_limit} davon an der Obergrenze von ${n.limit} je Empfänger und Tag)` : "") + ".";
+}
+
+/** M9 (01.12) netz-steuerung-4 (3) : le réglage visé par « Zurücksetzen » sur la version `eintrag` (netz_steuerung_versionen),
+ *  pour le jumeau et pour l'annonce au serveur : p_werte / p_stufen = l'instantané de la version, tel quel (le serveur le
+ *  hache tel quel) ; neu = ce que le serveur posera (valeurs de la version, schutz_extra réunis ; ses niveaux ; une ligne
+ *  née après ramenée au niveau sûr si elle est au-dessus). */
+export function zurueckZiel(verlauf, eintrag) {
+  const v = istObj(verlauf) ? verlauf : {};
+  const e = istObj(eintrag) ? eintrag : {};
+  const altWerte = werteVon(v.einstellungen && v.einstellungen.werte);
+  const zielWerte = werteVon(istObj(e.werte) ? e.werte : {});
+  const extra = [...new Set([...(Array.isArray(zielWerte.schutz_extra) ? zielWerte.schutz_extra : []), ...(Array.isArray(altWerte.schutz_extra) ? altWerte.schutz_extra : [])])];
+  const zielStufen = Array.isArray(e.stufen) ? e.stufen : [];
+  const imZiel = new Set(zielStufen.map((z) => zKey(z.art, z.element, z.aktion)));
+  const spaeter = (Array.isArray(v.stufen) ? v.stufen : []).filter((z) => !imZiel.has(zKey(z.art, z.element, z.aktion)))
+    .map((z) => ({ ...z, stufe: Math.min(z.stufe, z.schutz === "paie" ? 0 : 1) }));
+  return { neu: { werte: { ...zielWerte, schutz_extra: extra }, stufen: [...zielStufen.map((z) => ({ ...z })), ...spaeter] },
+    p_werte: istObj(e.werte) ? e.werte : {}, p_stufen: zielStufen };
 }
