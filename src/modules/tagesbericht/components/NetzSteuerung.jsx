@@ -18,7 +18,7 @@ import { steuerungRepository as SREPO } from "../netzVorschlaege.js";
 import { simuliereEinstellung } from "../../../lib/zwilling/reglerSimulation.js";
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, STEUERUNG_TEXT,
-  STUFE_TEXT, GRUND_MIN, GRUND_MAX } from "../netzSteuerung.js";
+  STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel (hier : sans)
 
 const GRUPPEN = Object.freeze([["global", "Global"], ["signale", "Signale"], ["ablaeufe", "Abläufe und Schritte"], ["funktionen", "Funktionen"]]);
 const zahlText = (x) => (x === null || x === undefined ? "—" : String(x));
@@ -34,7 +34,8 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
   const [gruppen, setGruppen] = useState(() => new Set());
   const [entwurf, setEntwurf] = useState(leererEntwurf);
   const [grund, setGrund] = useState("");
-  const [sim, setSim] = useState(null);                 // { ergebnis, schluessel, id }
+  const [sim, setSim] = useState(null);                 // { ergebnis, schluessel, id, zurueck? }
+  const [zurueckNoetig, setZurueckNoetig] = useState(null);   // M9 (01.12) netz-steuerung-4 (3) : la version dont le retour remonte (simulation exigée)
   const [gesperrt, setGesperrt] = useState(false);
   const [lesefehler, setLesefehler] = useState(false);
   const [meldung, setMeldung] = useState(null);
@@ -59,7 +60,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
   const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
   const auswertung = verlauf ? entwurfAuswerten(verlauf, entwurf) : null;
   const schluessel = auswertung ? entwurfSchluessel(auswertung) : "";
-  const simAktuell = !!(sim && sim.id && sim.schluessel === schluessel);
+  const simAktuell = !!(sim && sim.id && !sim.zurueck && sim.schluessel === schluessel);   // M9 (01.12) netz-steuerung-4 (3) : une simulation de retour ne vaut pas pour le brouillon (hier : sans)
   const elemente = verlauf ? steuerungElemente({ verlauf, modelle, funktionen }) : null;
   const version = verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null;
 
@@ -75,7 +76,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     try {
       const ergebnis = simuliereEinstellung(verlauf, auswertung.alt, auswertung.neu, { stichtag: verlauf.stichtag });
       let r;
-      try { r = await repo.simulationMelden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, version, ergebnis: ergebnisKurz(ergebnis) }); }
+      try { r = await repo.simulationMelden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, version, ergebnis: mitStand(ergebnisKurz(ergebnis), verlauf) }); }   // M9 (01.12) netz-steuerung-4 (2) : + l'empreinte du verlauf simulé (hier : le résumé seul)
       catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
       if (istFehler(r)) { setSim({ ergebnis, schluessel, id: null }); await fehler(r); return; }
       setSim({ ergebnis, schluessel, id: r && r.simulation_id ? r.simulation_id : null });
@@ -98,13 +99,34 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     if (!grundOk) return;
     setLaeuft(true); setMeldung(null);
     let r;
-    try { r = await repo.zurueck({ version: v, grund: grund.trim() }); } catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
+    const mitSim = sim && sim.zurueck === v && sim.id ? sim.id : null;   // M9 (01.12) netz-steuerung-4 (3) : la simulation de CE retour, s'il remonte
+    try { r = await repo.zurueck(mitSim ? { version: v, grund: grund.trim(), simulation: mitSim } : { version: v, grund: grund.trim() }); } catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
     setLaeuft(false);
-    if (istFehler(r)) { await fehler(r); return; }
-    setEntwurf(leererEntwurf()); setSim(null); setGrund("");
+    if (istFehler(r)) {
+      if (steuerungFehler(r).zurueckSimulieren) setZurueckNoetig(v);   // M9 (01.12) netz-steuerung-4 (3) (hier : sans)
+      await fehler(r); return;
+    }
+    setEntwurf(leererEntwurf()); setSim(null); setGrund(""); setZurueckNoetig(null);
     await laden();
     setMeldung({ fehler: false, text: `${tt(STEUERUNG_TEXT.zurueck)} ${r && r.version}${r && Array.isArray(r.nicht_exakt) && r.nicht_exakt.length
       ? ` · ${tt("später angelegte Stufen auf sicheren Wert gesetzt")}: ${r.nicht_exakt.length}` : ""}.` });
+  };
+  /** M9 (01.12) netz-steuerung-4 (3) : un retour qui REMONTE se simule d'abord — le jumeau rejoue la version visée, la simulation
+   *  est annoncée (l'instantané de la version, l'empreinte du verlauf) ; « Zurücksetzen » l'emporte ensuite. */
+  const zurueckSimulieren = async (v) => {
+    const eintrag = versionen && Array.isArray(versionen.liste) ? versionen.liste.find((x) => x.version === v) : null;
+    if (!eintrag || !verlauf || !grundOk) return;
+    setLaeuft(true); setMeldung(null);
+    try {
+      const ziel = zurueckZiel(verlauf, eintrag);
+      const ergebnis = simuliereEinstellung(verlauf, auswertung.alt, ziel.neu, { stichtag: verlauf.stichtag });
+      let r;
+      try { r = await repo.simulationMelden({ werte: ziel.p_werte, stufen: ziel.p_stufen, version, ergebnis: mitStand(ergebnisKurz(ergebnis), verlauf) }); }
+      catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
+      if (istFehler(r)) { setSim({ ergebnis, schluessel: null, id: null, zurueck: v }); await fehler(r); return; }
+      setSim({ ergebnis, schluessel: null, id: r && r.simulation_id ? r.simulation_id : null, zurueck: v });
+      setMeldung({ fehler: false, text: tt("Zurücksetzen simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Zurücksetzen“.") });
+    } finally { setLaeuft(false); }
   };
   const gruppeUmschalten = (k) => setGruppen((alt) => { const n = new Set(alt); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const stufeSetzen = (key, wert) => setEntwurf((e) => {
@@ -224,6 +246,9 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                   {wechsel.hoch.length ? <p className="tb-hinweis">{tt("Wechseln auf Stufe 2/3")}: {wechsel.hoch.map((x) => `${x.text} (${x.von}→${x.nach})`).join("; ")}</p> : null}
                   {wechsel.runter.length ? <p className="tb-hinweis">{tt("Gehen unter Stufe 2")}: {wechsel.runter.map((x) => `${x.text} (${x.von}→${x.nach})`).join("; ")}</p> : null}
                   {wechsel.geschuetzt.length ? <p className="tb-hinweis">{tt("Durch Schutz begrenzt")}: {wechsel.geschuetzt.map((x) => `${x.text} · ${x.grenze}`).join("; ")}</p> : null}
+                  {gfSatz(ergebnis) ? <p className="tb-hinweis" data-steuerung-gf="rueckstand">{tt(gfSatz(ergebnis))}</p> : null}
+                  {ergebnis.neu && ergebnis.neu.lohn_nur_gezaehlt ? <p className="tb-hinweis">{tt("Lohn-Einträge nur gezählt, nicht nachgespielt")}: {ergebnis.neu.lohn_nur_gezaehlt}</p> : null}
+                  {sim && sim.zurueck ? <p className="tb-hinweis">{tt("Simuliert: Zurücksetzen auf Version")} {sim.zurueck}</p> : null}
                 </div>
               ) : null}
               <div data-anker="tagesbericht.netz.steuerung.versionen">
@@ -234,8 +259,12 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                     <div className="tb-ablauf-titel">{tt("Version")} {v.version} · {tt(v.art)}{v.zurueckAuf ? ` ${tt("auf")} ${v.zurueckAuf}` : ""}{v.aktuell ? ` · ${tt("gilt")}` : ""}</div>
                     <div className="tb-ablauf-name">{v.am.slice(0, 16).replace("T", " ")} · {tt("von")} {tt(v.von)}{v.grund ? ` · ${tt("Grund")}: ${v.grund}` : ""}</div>
                     {v.kannZurueck ? (
-                      <button type="button" className="tb-knopf" data-steuerung-geste="zuruecksetzen" disabled={laeuft || !grundOk}
+                      <button type="button" className="tb-knopf" data-steuerung-geste="zuruecksetzen" disabled={laeuft || !grundOk || (zurueckNoetig === v.version && !(sim && sim.zurueck === v.version && sim.id))}
                         title={!grundOk ? tt(STEUERUNG_TEXT.grund_fehlt) : warten} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button>
+                    ) : null}
+                    {v.kannZurueck && zurueckNoetig === v.version ? (
+                      <button type="button" className="tb-knopf" data-steuerung-geste="zurueck-simulieren" disabled={laeuft || !grundOk}
+                        title={!grundOk ? tt(STEUERUNG_TEXT.grund_fehlt) : warten} onClick={() => zurueckSimulieren(v.version)}>{tt("Zurücksetzen simulieren")}</button>
                     ) : null}
                   </div>
                 ))}
@@ -246,4 +275,9 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       ) : null}
     </div>
   );
+}
+
+/** M9 (01.12) netz-steuerung-4 (2) : le résumé annoncé porte l'empreinte du verlauf simulé (le serveur la recalcule). */
+function mitStand(kurz, verlauf) {
+  return verlauf && typeof verlauf.stand === "string" ? { ...kurz, verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : kurz;
 }

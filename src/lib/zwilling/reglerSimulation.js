@@ -53,6 +53,13 @@
 //   Limites : le jumeau ne voit pas les personnes (plafond par destinataire = par rôle du jour : porteur, remplaçant,
 //   Leitung, GF) ; une étape rouverte (wieder_offen, 001500) n'est pas rejouée ; un palier sans porte (G) non plus.
 
+//  NETZ-STEUERUNG-4 (M9, 01.12 — 20261201003300 / 003600) : (1) le verlauf (format 2) rend quelle / signal / anlass
+//   pseudonymisés (jeton « pt_… » stable dans UNE lecture : le rejeu n'y voit que des égalités) et la paie en COMPTE seulement
+//   (summe.lohn_nur_gezaehlt) ; (8a) `vorgeschlagen` = gestes de niveau 1 créés par un passage (un relais né d'un « ja »
+//   humain n'y entre plus, comme letzte_zaehler) ; (8b) `gekappt` compte un geste retenu une fois par passage ; (8c) ⓖ à
+//   égalité suit l'ordre de ⓕ (échéance, id de l'étape) ; (9) summe.glocken.gf : jours où la GF sonne pendant un arriéré,
+//   cloches par jour (au plus), jours à la limite par destinataire.
+
 //  PUR : ni React, ni I/O, ni horloge (le `stichtag` est passé ; les jours de Berlin par Intl). Ids, dates, nombres.
 // ============================================================
 
@@ -373,8 +380,9 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       else {
         st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
         if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < 8) {   // M9 (01.12) gleichlauf motor-3 B : « or v.herkunft = 'motor' » comme 001600 ausfuehren (hier : née après le départ seulement)
-          anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
+          const r = anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
             vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
+          if (r && wer !== "motor") r.vonMensch = true;   // M9 (01.12) netz-steuerung-4 (8a) : né d'un « ja » humain, hors passage — aucun passage du moteur ne le compte dans vorgeschlagen (hier : compté)
         }
       }
     } else if (a.aktion === "schliessen") {
@@ -521,17 +529,19 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     }
     // ⓖ exécuter ce qui est dû (jamais en mode test) ; deux tours ; plafond des cloches en DESTINATAIRES, comptés avant
     if (!test) {
+      const gekapptHier = new Set();   // M9 (01.12) netz-steuerung-4 (8b) : un geste retenu compte UNE fois par passage (hier : une fois par tour, deux tours)
+      const kappen = (a, proEmpf) => { if (gekapptHier.has(a)) return; gekapptHier.add(a); z.gekappt += 1; if (proEmpf) z.pro_empfaenger += 1; a.gekappt += 1; };
       for (let tour = 0; tour < 2; tour += 1) {
-        const faellig = aktionen.filter((a) => a.zustand === "wartet" && a.faellig <= T).sort((a, b) => a.faellig - b.faellig || a.erstellt - b.erstellt);
+        const faellig = aktionen.filter((a) => a.zustand === "wartet" && a.faellig <= T).sort((a, b) => a.faellig - b.faellig || a.erstellt - b.erstellt || reihe(steps, a, b));   // M9 (01.12) netz-steuerung-4 (8c) : à égalité, l'ordre de ⓕ — échéance de l'étape, puis son id —, comme netz_motor_ticken 003600 (hier : l'ordre de création seul)
         for (const a of faellig) {
-          if (nExec >= maxA) { z.gekappt += 1; a.gekappt += 1; break; }
+          if (nExec >= maxA) { kappen(a, false); break; }   // M9 (01.12) netz-steuerung-4 (8b) (hier : z.gekappt += 1 à chaque tour)
           let einheit = 0;
           if (GLOCKE.has(a.aktion)) {
             const n = empfaengerZahl(a, heute);
             einheit = a.aktion === "erinnern" && a.palier === 4 ? Math.min(1, n) : n;   // M9 (01.12) gleichlauf motor-3 C : le palier 4 (toute la GF) = UNE unité (hier : n, et « un palier GF trop grand sonne seul »)
-            if (nGl + einheit > maxG) { z.gekappt += 1; a.gekappt += 1; continue; }
+            if (nGl + einheit > maxG) { kappen(a, false); continue; }   // M9 (01.12) netz-steuerung-4 (8b) (hier : z.gekappt += 1 à chaque tour)
             const wer = empfaengerKey(a);
-            if (n > 0 && (proEmpfaengerTag.get(`${heute}|${wer}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; a.gekappt += 1; continue; }   // (C)
+            if (n > 0 && (proEmpfaengerTag.get(`${heute}|${wer}`) || 0) >= maxE) { kappen(a, true); continue; }   // (C) ; M9 (01.12) netz-steuerung-4 (8b) (hier : compté à chaque tour)
           }
           const r = ausfuehren(a, T, "motor");
           nExec += 1;
@@ -540,7 +550,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       }
     }
   }
-  return { summe: summieren({ aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs }), aktionen: aktionen.map(aktionAus) };
+  return { summe: summieren({ aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs, maxE, lohn: lohnGezaehlt(verlauf) }), aktionen: aktionen.map(aktionAus) };   // M9 (01.12) netz-steuerung-4 (9)/(1) : + maxE, lohn (hier : sans)
 }
 
 function aktionAus(a) {
@@ -550,14 +560,21 @@ function aktionAus(a) {
     erstellt_am: new Date(a.erstellt).toISOString(), erledigt_am: a.erledigt == null ? null : new Date(a.erledigt).toISOString() };
 }
 
-function summieren({ aktionen, steps, nullStufe, z, kal, stichtag }) {
+function summieren({ aktionen, steps, nullStufe, z, kal, stichtag, maxE = 3, lohn = 0 }) {   // M9 (01.12) netz-steuerung-4 (9)/(1) (hier : sans maxE, lohn)
   const zustand = Object.fromEntries(ZUSTAENDE.map((k) => [k, 0]));
   const proAktion = Object.fromEntries(AKTIONEN.map((k) => [k, Object.fromEntries(ZUSTAENDE.map((x) => [x, 0]))]));
   const angelegt = { 1: 0, 2: 0, 3: 0 };
   const glocken = { gesamt: 0, empfaenger: 0, simuliert: 0, pro_palier: { 1: 0, 2: 0, 3: 0, 4: 0 }, pro_art: { starten: 0, weitergeben: 0, erinnern: 0 }, pro_funktion: {} };
   let schutz = 0;
   let wuerdeLaeuten = 0;   // M9 (01.12) gleichlauf motor-3 H (hier : sans)
+  let vorgeschlagenLauf = 0;   // M9 (01.12) netz-steuerung-4 (8a) : niveau 1 créé par un passage (hier : angelegt[1], « ja » humain compris)
+  const gfTag = new Map();   // M9 (01.12) netz-steuerung-4 (9) : jour de Berlin → cloches de la GF (palier 4) ce jour, réelles ou qui sonneraient
   for (const a of aktionen) {
+    if (a.angelegtStufe === 1 && !a.vonMensch) vorgeschlagenLauf += 1;
+    if (a.aktion === "erinnern" && a.palier === 4) {
+      const t = a.zustand === "ausgefuehrt" && a.empfaenger ? a.erledigt : a.zustand === "simuliert" && a.angelegtStufe >= 2 && (a.wuerde || 0) > 0 ? a.erstellt : null;
+      if (t != null) { const d = berlinTag(t); gfTag.set(d, (gfTag.get(d) || 0) + 1); }
+    }
     wuerdeLaeuten += a.wuerde || 0;   // M9 (01.12) gleichlauf motor-3 H : n_wuerde — destinataires qui SERAIENT sonnés (mode test, niveau ≥ 2)
     zustand[a.zustand] += 1; proAktion[a.aktion][a.zustand] += 1;
     angelegt[a.angelegtStufe] = (angelegt[a.angelegtStufe] || 0) + 1;
@@ -589,7 +606,7 @@ function summieren({ aktionen, steps, nullStufe, z, kal, stichtag }) {
   return {
     gesten: aktionen.length,
     ausgefuehrt: zustand.ausgefuehrt,
-    vorgeschlagen: angelegt[1],
+    vorgeschlagen: vorgeschlagenLauf,   // M9 (01.12) netz-steuerung-4 (8a) : comme letzte_zaehler.vorgeschlagen — créés par un passage (hier : angelegt[1])
     wuerde_vorgeschlagen: angelegt[1],   // niveau 1 : un humain clique (aucune cloche du moteur)
     gelaeutet: glocken.empfaenger,       // cloches réellement sonnées (destinataires)
     wuerde_laeuten: wuerdeLaeuten,       // M9 (01.12) gleichlauf motor-3 H : le compteur wuerde_laeuten de netz_motor_ticken (hier : sans)
@@ -601,7 +618,9 @@ function summieren({ aktionen, steps, nullStufe, z, kal, stichtag }) {
       hinfaellig: zustand.hinfaellig, gekappt: z.gekappt, pro_empfaenger: z.pro_empfaenger },
     aus_pro_aktion: nullProAktion,
     pro_aktion: proAktion,
-    glocken,
+    glocken: { ...glocken, gf: { tage: gfTag.size, max_pro_tag: gfTag.size ? Math.max(...gfTag.values()) : 0,
+      tage_am_limit: [...gfTag.values()].filter((n) => n >= maxE).length, limit: maxE } },   // M9 (01.12) netz-steuerung-4 (9) : le régime de la GF pendant un arriéré (hier : sans)
+    lohn_nur_gezaehlt: lohn,   // M9 (01.12) netz-steuerung-4 (1) : lignes de paie que le verlauf ne rend qu'en compte (jamais rejouées)
     schritte: sch,
     dauer: { geschlossen: dauer.n, mittel_stunden: dauer.n ? rund(dauer.summe / dauer.n) : null,
       pro_funktion: Object.fromEntries(Object.entries(dauer.pro_funktion).map(([f, x]) => [f, { geschlossen: x.n, mittel_stunden: rund(x.summe / x.n) }])) },
@@ -687,4 +706,21 @@ function beobachtungen(aktionen, pred) {
   }
   for (const l of m.values()) l.sort((x, y) => x.t - y.t);
   return m;
+}
+
+/** M9 (01.12) netz-steuerung-4 (1) : le nombre de lignes de paie que le verlauf ne rend qu'en compte (format 2). */
+function lohnGezaehlt(verlauf) {
+  const p = verlauf && istObj(verlauf.paie) ? verlauf.paie : {};
+  return ["vorschlaege", "vorgaenge", "aktionen"].reduce((n, k) => n + (Number.isInteger(p[k]) ? p[k] : 0), 0);
+}
+
+/** M9 (01.12) netz-steuerung-4 (8c) : l'ordre de ⓖ à égalité (netz_motor_ticken, 20261201003600) — l'étape du geste (celle qu'il
+ *  ferme, rappelle, ou dont il relaie : vorgang_id), par échéance puis id, une étape absente en dernier ; sinon 0 (ordre de création). */
+function reihe(steps, a, b) {
+  const st = (x) => { const k = x.vorgangKey || (x.aktion === "weitergeben" ? x.von : null); return k ? steps.get(k) || null : null; };
+  const sa = st(a); const sb = st(b);
+  if (!sa || !sb) return (sa ? -1 : 0) + (sb ? 1 : 0);
+  const fa = sa.frist || null; const fb = sb.frist || null;
+  if (fa !== fb) return fa === null ? 1 : fb === null ? -1 : fa < fb ? -1 : 1;
+  return sa.id === sb.id ? 0 : String(sa.id) < String(sb.id) ? -1 : 1;
 }

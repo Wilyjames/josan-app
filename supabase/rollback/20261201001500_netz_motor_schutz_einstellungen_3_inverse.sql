@@ -4,12 +4,24 @@
 -- Rend netz_motor_standard, _schutz, _vorgang_oeffnen aux corps de motor-2 (20261201001300) À
 -- L'OCTET, mêmes droits. Aucune donnée touchée (un réglage max_glocken_pro_empfaenger_tag déjà écrit reste dans la ligne,
 -- inerte : motor-2 ne le lit pas). Jouer APRÈS l'inverse de 20261201001600.
+-- M9 (01.12) netz-steuerung-4 (5) : REFUSE aussi (55000) tant qu'existe une étape restée ouverte après un « nein » sur sa
+-- fermeture, un arrêt nicht_mehr_verfolgen (grund nicht_verfolgt, ligne halt:…), un fait vu absent (fakt_weg_am) ou une
+-- étape rouverte (wieder_offen) : motor-2 ne sait pas les lire. Dans ce cas : aller de l'avant, pas d'inverse.
 -- =============================================================================
 do $inv$
 begin
   if exists (select 1 from public.app_config c, jsonb_each_text(case when jsonb_typeof(c.value) = 'object' then c.value else '{}'::jsonb end) k
               where c.key = 'read_from' and k.key like 'netz:%' and k.value = 'an') then
     raise exception 'Inverse 20261201001500 refusé : une clé netz:* est an' using errcode = '55000';
+  end if;
+  -- M9 (01.12) netz-steuerung-4 (5) : motor-2 ne connaît ni l'étape restée ouverte après un « nein » sur sa fermeture, ni
+  -- l'arrêt explicite (nicht_mehr_verfolgen : grund nicht_verfolgt, ligne halt:…), ni le fait vu absent (fakt_weg_am), ni
+  -- la réouverture (wieder_offen) : tant qu'il en existe, le retour en arrière changerait leur sens (hier : refus sur la clé seule)
+  if exists (select 1 from public.netz_motor_aktionen a join public.netz_motor_vorgaenge v on v.id = a.vorgang_id
+              where a.aktion = 'schliessen' and a.zustand in ('eingespruch', 'abgelehnt') and v.stand = 'offen')
+     or exists (select 1 from public.netz_motor_aktionen a where a.schluessel like 'halt:%' or a.fakt_weg_am is not null)
+     or exists (select 1 from public.netz_motor_vorgaenge v where v.grund in ('nicht_verfolgt', 'wieder_offen')) then
+    raise exception 'Inverse 20261201001500 refusé : Schritte mit „nein“ auf das Schließen, angehalten (nicht_mehr_verfolgen) oder wieder geöffnet (motor-3) existieren' using errcode = '55000';
   end if;
 end
 $inv$;

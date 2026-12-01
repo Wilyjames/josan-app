@@ -11,6 +11,9 @@ begin
   if to_regprocedure('public.netz_steuerung_anwenden(jsonb,jsonb,text,integer,uuid)') is not null then
     raise exception 'Inverse 20261201003000 refusé : zuerst das Inverse von 20261201003100 spielen' using errcode = '55000';
   end if;
+  if to_regprocedure('public.netz_zwilling_verlauf_roh(integer,text)') is not null then   -- M9 (01.12) netz-steuerung-4 (hier : sans)
+    raise exception 'Inverse 20261201003000 refusé : zuerst das Inverse von 20261201003300 spielen' using errcode = '55000';
+  end if;
 end
 $inv$;
 drop function if exists public.netz_zwilling_verlauf(int);
