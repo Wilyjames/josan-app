@@ -16,7 +16,7 @@
 import { DEMO } from "../../lib/storage.js"; import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
 import { fehlerAus, istFehler } from "./repository.js";
 import { kennungAus } from "./ablauf.js";
-import { DRAHT_VORSCHLAEGE } from "../../lib/zwilling/drahtVorschlaege.js";
+import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
 export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";
@@ -234,7 +234,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else { ereignis = lesbar(typ); art = "Vorgang"; }
   const woche = sorte === "glocke" ? wochenText(objekt) : "";
   const quelle = `${QUELLE_TEXT[sorte] || lesbar(sorte) || "Quelle"}${ereignis ? ` · ${ereignis}` : ""}`;
-  const d = DRAHT.get(txt(v && v.draht_id));
+  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined);   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul)
   return Object.freeze({ titel, anlass: woche ? `${art}, ${woche}` : art, anlassRoh: txt(v && v.anlass), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
@@ -382,3 +382,13 @@ export const leitungRepository = Object.freeze({
     return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_leitung_entscheiden", { p_ref: ref, p_wahl: wahl }));
   },
 });
+
+// ------------------------------------------------------------
+//  M9 (02.12) · LIENS QE (hier : aucun) — la clé CLIENT `netz:draht_qe_1202` (absente = AUS), lue par `schalterAn`.
+//  AUS : catalogue, écran « Verbindungen » et textes des propositions d'hier, octet pour octet. Fiche : docs/schalter/netz-draht-qe-1202.md.
+// ------------------------------------------------------------
+const DRAHT_QE = new Map(DRAHT_QE_1202.map((d) => [d.id, d]));
+/** Vrai seulement si la carte dit « an » pour `netz:draht_qe_1202` ; toute erreur = AUS. */
+export function netzDrahtQeAn() {
+  try { return schalterAn(DRAHT_QE_SCHALTER) === true; } catch { return false; }
+}

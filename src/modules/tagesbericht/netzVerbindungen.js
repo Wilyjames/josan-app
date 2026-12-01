@@ -16,11 +16,11 @@
 //
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Aucun nom de personne.
 // ============================================================
-import { DRAHT_VORSCHLAEGE, NACH_D1, FEHLENDE_SIGNALE } from "../../lib/zwilling/drahtVorschlaege.js";
+import { NACH_D1, FEHLENDE_SIGNALE, DRAHT_QE_1202, drahtKatalog } from "../../lib/zwilling/drahtVorschlaege.js";   // M9 (02.12) : drahtKatalog selon netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE)
 import { SCHUTZ, STUFE, STUFE_FREIGEGEBEN } from "../../lib/zwilling/verdrahtungKern.js";
 import { istLohnRegel } from "./vorrat.js";
 import { KONFLIKT_CODE, OHNE_NETZ_TEXT } from "./repository.js";
-import { drahtQuelleText, wennText } from "./netzVorschlaege.js";
+import { drahtQuelleText, wennText, netzDrahtQeAn } from "./netzVorschlaege.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 
@@ -115,7 +115,7 @@ export function verbindungEintrag(draht, zeile = null, { modelle = [] } = {}) {
   const entschieden = !!z && entscheidung !== "offen";
   return Object.freeze({
     id: txt(d.id), gruppe: txt(d.id).charAt(0), von: txt(d.von), nach: txt(d.nach), wirkung: txt(d.wirkung) || "startet",
-    titel: verbindungTitel(d, { modelle }), wenn: wennText(d.wenn), neu: NACH_D1.includes(txt(d.id)),
+    titel: verbindungTitel(d, { modelle }), wenn: wennText(d.wenn), neu: NACH_D1.includes(txt(d.id)) || QE_IDS.has(txt(d.id)),
     entscheidung, stufe, stand, standText, version: z ? version(z.version) : null, geaendertAm: z ? txt(z.geaendert_am) || null : null,
     maxStufe: grenze.max, grenzeText: grenze.grenzeText, gruende: grenze.gruende,
     kannJa: grenze.max >= STUFE.VORSCHLAGEN && !istErlaubt,
@@ -128,7 +128,7 @@ export function verbindungEintrag(draht, zeile = null, { modelle = [] } = {}) {
  * Le catalogue fusionné avec les lignes du serveur. `zeilen` : le rendu de tagesbericht_draehte_lesen (un tableau).
  * → { gruppen: [{ key, titel, eintraege, zahlen: { alle, an, offen, aus } }], eintraege, verwaist: string[] }
  */
-export function verbindungenSicht(zeilen, { modelle = [], katalog = DRAHT_VORSCHLAEGE } = {}) {
+export function verbindungenSicht(zeilen, { modelle = [], katalog = drahtKatalog(netzDrahtQeAn()) } = {}) {   // M9 (02.12) : + liens QE clé AN (hier : katalog = DRAHT_VORSCHLAEGE)
   const nachId = new Map((Array.isArray(zeilen) ? zeilen : []).filter(zeileGueltig).map((z) => [txt(z.draht_id), z]));
   const eintraege = (Array.isArray(katalog) ? katalog : []).filter((d) => d && txt(d.id))
     .map((d) => verbindungEintrag(d, nachId.get(txt(d.id)) || null, { modelle }));
@@ -183,3 +183,6 @@ export function verbindungFehler(r) {
 export function verbindungErfolg(id, aktion) {
   return `${txt(id)}: ${VERBINDUNG_TEXT[aktion] || VERBINDUNG_TEXT.nein}`;
 }
+
+// M9 (02.12) : les ids des liens QE (netz:draht_qe_1202), « neu » comme NACH_D1 — posés après D1, aucune décision d'avance (hier : aucun).
+const QE_IDS = new Set(DRAHT_QE_1202.map((d) => d.id));
