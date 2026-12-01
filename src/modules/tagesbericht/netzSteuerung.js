@@ -308,6 +308,17 @@ export const BERICHT_ECHT_TEXT = Object.freeze({
   keine: "Annahme: kein Vorschlag wird angenommen. Vorschläge (Stufe 1) bleiben offen und läuten nicht; die Erinnerung steigt dort nicht weiter.",
   alle: "Annahme: jeder Vorschlag wird angenommen, kurz nach dem Lauf. Ein „Ja“ läutet sofort (ohne Lauf-Grenze, wie am Server) und zählt für die Grenze je Empfänger und Tag.",
   offen: "Am Ende unbeantwortete Vorschläge",
+  // M9 (01.12) netz-simulationsbericht-2 (1) : les limites, À L'ÉCRAN et à l'impression, en allemand simple (hier : seulement dans la demande bus)
+  grenzen_titel: "Grenzen dieser Simulation",
+  grenzen: Object.freeze([
+    "„Wenn jeder Vorschlag angenommen wird“ ist eine obere Grenze: angenommen wird ein „Ja“ eine Minute nach jedem Lauf. In Wirklichkeit läutet es eher weniger.",
+    "Gesten, die noch warten, werden nicht im Voraus angenommen.",
+    "Angenommen wird: der Stufen-Schalter ist an.",
+    "Nicht nachgespielt: wieder geöffnete Schritte, Stufen ohne Tür, neue Bedingungen für das Ende eines Schritts.",
+    "Kommen mehrere „Ja“ gleichzeitig, kann die Reihenfolge am Server anders sein.",
+  ]),
+  takt: "Angenommen wird: der Server läuft genau alle 15 Minuten. Läuft er unregelmäßig, kann jede Ansicht um eine Glocke zu hoch liegen.",
+  fehler: "Der Echtbetrieb konnte nicht simuliert werden. Gezeigt wird nur der Testmodus — bitte nicht auf dieser Grundlage über den Echtbetrieb entscheiden.",
 });
 
 /** M9 (01.12) netz-simulationsbericht (echt) : [{ id, titel, satz?, offen?, tabelle }] — la vue « test » (le rapport de la

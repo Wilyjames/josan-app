@@ -252,7 +252,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                   {gfSatz(ergebnis) ? <p className="tb-hinweis" data-steuerung-gf="rueckstand">{tt(gfSatz(ergebnis))}</p> : null}
                   {ergebnis.neu && ergebnis.neu.lohn_nur_gezaehlt ? <p className="tb-hinweis">{tt("Lohn-Einträge nur gezählt, nicht nachgespielt")}: {ergebnis.neu.lohn_nur_gezaehlt}</p> : null}
                   {sim && sim.zurueck ? <p className="tb-hinweis">{tt("Simuliert: Zurücksetzen auf Version")} {sim.zurueck}</p> : null}
-                  <SimulationsBericht ansichten={berichtAnsichten(ergebnis, sim.echt, funktionen)} />{/* M9 (01.12) netz-simulationsbericht : jours × rôles, proposé et en vigueur ; M9 (01.12) netz-simulationsbericht (echt) : trois vues — Testmodus, Echtbetrieb keiner / jeder angenommen (hier : tabelle={berichtTabelle(ergebnis, funktionen)}, une vue) */}
+                  <SimulationsBericht ansichten={berichtAnsichten(ergebnis, sim.echt, funktionen)} echtFehler={istEchtFehler(sim.echt)} />{/* M9 (01.12) netz-simulationsbericht : jours × rôles, proposé et en vigueur ; M9 (01.12) netz-simulationsbericht (echt) : trois vues — Testmodus, Echtbetrieb keiner / jeder angenommen (hier : tabelle={berichtTabelle(ergebnis, funktionen)}, une vue) */}
                 </div>
               ) : null}
               <div data-anker="tagesbericht.netz.steuerung.versionen">
@@ -291,24 +291,66 @@ function mitStand(kurz, verlauf) {
 const ZELLE = Object.freeze({ border: "1px solid #ccc", padding: "2px 6px", textAlign: "right", whiteSpace: "nowrap" });
 const KOPF = Object.freeze({ ...ZELLE, textAlign: "left", fontWeight: 600 });
 const zelleText = (alt, neu) => (alt === neu ? String(neu) : `${neu} (${tt("bisher")} ${alt})`);
-const drucken = () => { if (typeof window !== "undefined" && typeof window.print === "function") window.print(); };
+// M9 (01.12) netz-simulationsbericht-2 (3) : « Drucken » n'imprime QUE le rapport — une feuille <style> posée le temps de
+// l'impression (retirée à « afterprint » ou au prochain « Drucken »), portée par html[data-netz-druck] : tout le reste est masqué,
+// le défilement horizontal est levé, A4 paysage (hier : window.print() de toute la page, table coupée par overflowX).
+export const DRUCK_STIL_ID = "netz-bericht-druckstil";
+export const DRUCK_STIL = `@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  html[data-netz-druck] body * { visibility: hidden !important; }
+  html[data-netz-druck] [data-netz-druck-bereich], html[data-netz-druck] [data-netz-druck-bereich] * { visibility: visible !important; }
+  html[data-netz-druck] [data-netz-druck-bereich] { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; }
+  html[data-netz-druck] [data-netz-druck-aus] { display: none !important; }
+  html[data-netz-druck] [data-netz-druck-scroll] { overflow: visible !important; max-width: none !important; }
+  html[data-netz-druck] [data-netz-druck-bereich] table { font-size: 8pt !important; width: 100% !important; }
+  html[data-netz-druck] [data-netz-druck-bereich] th, html[data-netz-druck] [data-netz-druck-bereich] td { white-space: normal !important; padding: 1px 3px !important; }
+  html[data-netz-druck] [data-netz-druck-bereich] tr { break-inside: avoid; }
+  html[data-netz-druck] [data-netz-druck-bereich] thead { display: table-header-group; }
+}`;
+export function druckEnde() {
+  if (typeof document === "undefined") return;
+  document.documentElement.removeAttribute("data-netz-druck");
+  const alt = document.getElementById(DRUCK_STIL_ID);
+  if (alt) alt.remove();
+}
+const drucken = () => {
+  if (typeof window === "undefined" || typeof window.print !== "function") return;
+  if (typeof document !== "undefined" && document.head && document.documentElement) {
+    druckEnde();
+    const stil = document.createElement("style");
+    stil.id = DRUCK_STIL_ID;
+    stil.textContent = DRUCK_STIL;
+    document.head.appendChild(stil);
+    document.documentElement.setAttribute("data-netz-druck", "bericht");
+    if (typeof window.addEventListener === "function") window.addEventListener("afterprint", druckEnde, { once: true });
+  }
+  window.print();
+};
 
 /** M9 (01.12) netz-simulationsbericht : « Simulationsbericht (4 Wochen) » — les cloches qui sonneraient, par jour et par rôle,
  *  avec le réglage proposé et, en regard, le réglage en vigueur ; totaux ; un bouton « Drucken ».
  *  M9 (01.12) netz-simulationsbericht (echt) : trois vues (onglets) — « Testmodus (würde läuten) », « Echtbetrieb (simuliert) — wenn
  *  keiner angenommen wird », « … — wenn jeder Vorschlag angenommen wird » ; « Drucken » imprime la vue choisie (hier : une table). */
-function SimulationsBericht({ ansichten }) {
+export function SimulationsBericht({ ansichten, echtFehler = false }) {   // M9 (01.12) netz-simulationsbericht-2 : exportée (banc Chromium) ; + echtFehler (hier : interne, ansichten seul)
   const [wahl, setWahl] = useState("test");
   if (!Array.isArray(ansichten) || !ansichten.length) return null;
   const aktiv = ansichten.find((a) => a.id === wahl) || ansichten[0];
   const t = aktiv.tabelle;
   return (
-    <div data-anker="tagesbericht.netz.steuerung.bericht">
+    <div data-anker="tagesbericht.netz.steuerung.bericht" data-netz-druck-bereich="">
       <h4>{tt("Simulationsbericht (4 Wochen)")}</h4>
       <p className="tb-hinweis" data-steuerung-herkunft="bericht">{tt(STEUERUNG_TEXT.zahlen_browser)}</p>
       {ansichten.length > 1 ? <p className="tb-hinweis" data-steuerung-bericht="simulation">{tt(BERICHT_ECHT_TEXT.simulation)}</p> : null}
+      {echtFehler ? <p className="tb-hinweis" role="alert" data-steuerung-bericht="echt-fehler">{tt(BERICHT_ECHT_TEXT.fehler)}</p> : null}{/* M9 (01.12) netz-simulationsbericht-2 (4) : l'échec se dit (hier : la vue disparaissait sans un mot) */}
+      <div data-steuerung-bericht="grenzen">{/* M9 (01.12) netz-simulationsbericht-2 (1) : les limites à l'écran (hier : absentes) */}
+        <p className="tb-hinweis"><strong>{tt(BERICHT_ECHT_TEXT.grenzen_titel)}</strong></p>
+        <ul className="tb-hinweis">
+          <li data-steuerung-grenze="takt">{tt(BERICHT_ECHT_TEXT.takt)}</li>
+          {ansichten.length > 1 || echtFehler ? BERICHT_ECHT_TEXT.grenzen.map((g, i) => <li key={i} data-steuerung-grenze={`echt-${i}`}>{tt(g)}</li>) : null}
+        </ul>
+      </div>
       {ansichten.length > 1 ? (
-        <div className="tb-ablauf-aktion" role="tablist" aria-label={tt("Ansicht des Berichts")}>
+        <div className="tb-ablauf-aktion" role="tablist" data-netz-druck-aus="" aria-label={tt("Ansicht des Berichts")}>
           {ansichten.map((a) => (
             <button key={a.id} type="button" role="tab" className="tb-knopf" aria-selected={a.id === aktiv.id} data-steuerung-ansicht={a.id}
               style={a.id === aktiv.id ? { fontWeight: 700, textDecoration: "underline" } : undefined} onClick={() => setWahl(a.id)}>{tt(a.titel)}</button>
@@ -323,7 +365,7 @@ function SimulationsBericht({ ansichten }) {
         <p className="tb-hinweis" data-steuerung-bericht="gesamt">{tt("Glocken gesamt")}: {zelleText(t.gesamt.alt, t.gesamt.neu)}</p>
         {aktiv.offen ? <p className="tb-hinweis" data-steuerung-bericht="offen">{tt(BERICHT_ECHT_TEXT.offen)}: {zelleText(aktiv.offen.alt, aktiv.offen.neu)}</p> : null}
         {t.spalten.length ? (
-          <div style={{ overflowX: "auto", maxWidth: "100%" }}>
+          <div style={{ overflowX: "auto", maxWidth: "100%" }} data-netz-druck-scroll="">
             <table style={{ borderCollapse: "collapse", fontSize: "0.85em" }}>
               <thead>
                 <tr>
@@ -350,14 +392,16 @@ function SimulationsBericht({ ansichten }) {
           </div>
         ) : <p className="tb-hinweis">{tt("In den vier Wochen hätte keine Glocke geläutet — weder mit der geltenden noch mit der vorgeschlagenen Einstellung.")}</p>}
       </div>
-      <div className="tb-ablauf-aktion">
+      <div className="tb-ablauf-aktion" data-netz-druck-aus="">
         <button type="button" className="tb-knopf" data-steuerung-geste="drucken" onClick={drucken}>{tt("Drucken")}</button>
       </div>
     </div>
   );
 }
 
-/** M9 (01.12) netz-simulationsbericht (echt) : simuliereEchtbetrieb sans jamais casser « Simulieren » (une erreur = pas de vue réelle). */
+/** M9 (01.12) netz-simulationsbericht (echt) : simuliereEchtbetrieb sans jamais casser « Simulieren ».
+ *  M9 (01.12) netz-simulationsbericht-2 (4) : une erreur = { fehler: true }, que l'écran DIT (hier : null, la vue disparaissait). */
 function echtbetrieb(verlauf, alt, neu) {
-  try { return simuliereEchtbetrieb(verlauf, alt, neu, { stichtag: verlauf.stichtag }); } catch { return null; }
+  try { return simuliereEchtbetrieb(verlauf, alt, neu, { stichtag: verlauf.stichtag }); } catch { return { fehler: true }; }
 }
+const istEchtFehler = (echt) => !!(echt && typeof echt === "object" && echt.fehler === true);
