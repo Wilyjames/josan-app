@@ -25,8 +25,10 @@ const SAISIES = ["25", "30", "0", "24", "12.5", "12.50", "0.5", "1.5", "1.500", 
 
 describe("Urlaub · Anspruch / Genommen / Übertrag : ZahlFeld, valeur posée strictement identique", () => {
   it("les trois champs sont des ZahlFeld (punktIstDezimal, six décimales), plus aucun type=number", () => {
-    for (const k of ["anspruch", "genommen", "uebertrag"])
+    for (const k of ["uebertrag"])   // M9 (01.12) : anspruch et genommen portent la borne min de urlaub:nicht_negativ_1201 (hier : les trois)
       expect(SRC, k).toContain(`<ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.${k}}`);
+    for (const k of ["anspruch", "genommen"])
+      expect(SRC, k).toContain(`<ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).${k})} value={entwurf.${k}}`);
     for (const k of ["anspruch", "genommen", "uebertrag"])
       expect(SRC, k).not.toContain(`type="number" min="0" value={entwurf.${k}}`);
     // les gestionnaires sont ceux d'hier
