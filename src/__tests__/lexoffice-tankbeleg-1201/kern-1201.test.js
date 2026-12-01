@@ -6,7 +6,7 @@
 import { describe, it, expect } from "vitest";
 import {
   LEXWARE_BASIS, STANDARD_KATEGORIE, DATEI_MAX_BYTES, modus, kategorie, inCent, steuerCent, voucherDaten, voucherJson,
-  fehlerText, fehlerKlasse, verarbeiten, voucherFuerProtokoll, neuerTakt, lauf, PAUSE_MS,
+  fehlerText, fehlerKlasse, verarbeiten, voucherFuerProtokoll, neuerTakt, lauf, PAUSE_MS, ZEITLIMIT_MS, LAUF_BUDGET_MS,
 } from "../../../supabase/functions/lexoffice-tankbeleg/kern.js";
 
 const KEY = "test-schluessel-ABC123xyz";
@@ -274,6 +274,8 @@ describe("index.ts : la colle mince", () => {
     expect(src.match(/Deno\.serve\(/g)).toHaveLength(1);
     expect(src).toContain('import { lauf, modus } from "./kern.js";');
     expect(src).toContain('p_modus: modus(env)');
+    expect(src).toContain("p_adoption: e.adoption ?? null");
+    expect(src).toContain("functions deploy lexoffice-tankbeleg --project-ref <ref du monde> --no-verify-jwt --use-api");
     expect(src).toContain('Deno.env.get("LEXOFFICE_API_KEY")');
     expect(src).toMatch(/gleich\(req\.headers\.get\("authorization"\) \|\| "", `Bearer \$\{key\}`\)/);
     expect(src).not.toMatch(/Access-Control-Allow-Origin/);
@@ -321,5 +323,58 @@ describe("kern · revue M3 — D1 : un POST a pu partir (suchen) → recherche p
     const a = fauxFetch([{ status: 503, body: {} }]);
     expect(await verarbeiten({ auftrag: auftrag({ versuche: 1, suchen: true }), laden: ladenFuer(), env: ENV, fetch: a.f, ...ohneWarten })).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend" });
     expect(a.rufe.map((x) => x.method)).toEqual(["GET"]);
+  });
+});
+
+describe("kern · seconde revue M3 — N1 : un voucher TROUVÉ est comparé et toujours signalé", () => {
+  const liste = (v) => ({ status: 200, body: { content: [{ id: VID, voucherNumber: "TB-0a1b2c3d4e", voucherType: "purchaseinvoice", ...v }] } });
+  const lauf1 = async (v) => {
+    const a = fauxFetch([liste(v), { status: 202, body: {} }]);
+    return verarbeiten({ auftrag: auftrag({ betrag: "45.00", suchen: true }), laden: ladenFuer(), env: ENV, fetch: a.f, ...ohneWarten });
+  };
+  it("montant différent (Lexware porte 50 €, on enverrait 45 €)", async () => {
+    expect((await lauf1({ totalAmount: 50, contactName: "Erika Beispiel" })).adoption).toEqual({ betrag: "50.00", name_abweichend: false, grund: "uebernommen_betrag" });
+  });
+  it("nom différent (jamais le nom lui-même dans le résultat)", async () => {
+    const r = await lauf1({ totalAmount: 45, contactName: "Andere Person" });
+    expect(r.adoption).toEqual({ betrag: "45.00", name_abweichend: true, grund: "uebernommen_name" });
+    expect(JSON.stringify(r)).not.toContain("Andere Person");
+    expect(JSON.stringify(r)).not.toContain("Erika");
+  });
+  it("adoption identique : signalée quand même (grund uebernommen) ; champs absents → montant inconnu, nom abweichend", async () => {
+    expect((await lauf1({ totalAmount: 45, contactName: " Erika Beispiel " })).adoption).toEqual({ betrag: "45.00", name_abweichend: false, grund: "uebernommen" });
+    expect((await lauf1({})).adoption).toEqual({ betrag: null, name_abweichend: true, grund: "uebernommen_betrag_unbekannt_name" });
+  });
+  it("un voucher CRÉÉ par ce passage n'est pas une adoption", async () => {
+    const a = fauxFetch([{ status: 201, body: { id: VID } }, { status: 202, body: {} }]);
+    const r = await verarbeiten({ auftrag: auftrag({ versuche: 1 }), laden: ladenFuer(), env: ENV, fetch: a.f, ...ohneWarten });
+    expect(r.ergebnis).toBe("gesendet");
+    expect(r.adoption).toBeUndefined();
+  });
+});
+
+describe("kern · seconde revue M3 — N7 : un appel bloqué est coupé ; un passage ne lance plus d'appel au-delà de son budget", () => {
+  it("fetch qui ne répond jamais : coupé après zeitlimitMs (AbortController), erreur passagère, rien d'autre", async () => {
+    let signal = null;
+    const f = (url, init) => new Promise((_, rej) => { signal = init.signal; init.signal.addEventListener("abort", () => rej(new Error("abgebrochen"))); });
+    const t0 = Date.now();
+    const r = await verarbeiten({ auftrag: auftrag({ versuche: 1 }), laden: ladenFuer(), env: ENV, fetch: f, zeitlimitMs: 50, ...ohneWarten });
+    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", voucher_id: null });
+    expect(r.fehler).toMatch(/^voucher:netz:/);
+    expect(signal.aborted).toBe(true);
+    expect(Date.now() - t0).toBeLessThan(5000);
+  });
+  it("budget épuisé : aucun appel lancé (ni recherche ni POST) — fehler voucher:zeit, passager", async () => {
+    let t = 0;
+    const takt = neuerTakt({ jetzt: () => t, warte: async (ms) => { t += ms; }, budgetMs: 1000 });
+    t = 990;   // il reste 10 ms, un appel en demande 20 s
+    const a = fauxFetch([]);
+    const r = await verarbeiten({ auftrag: auftrag({ versuche: 1 }), laden: ladenFuer(), env: ENV, fetch: a.f, takt });
+    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "voucher:zeit" });
+    expect(a.rufe).toHaveLength(0);
+  });
+  it("les bornes : budget + un appel < bail de holen (10 min) avec marge", () => {
+    expect(LAUF_BUDGET_MS + ZEITLIMIT_MS).toBeLessThanOrEqual(150_000);
+    expect(LAUF_BUDGET_MS + ZEITLIMIT_MS).toBeLessThan(10 * 60_000 / 3);
   });
 });

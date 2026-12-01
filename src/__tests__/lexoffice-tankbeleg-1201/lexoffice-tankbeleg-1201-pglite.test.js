@@ -40,6 +40,7 @@ const I431 = lies("rollback", "20261201005110_kraftstoff_lexoffice_cron_inverse.
 const I4320 = lies("rollback", "20261201005120_kraftstoff_lexoffice_bearbeiten_inverse.sql");
 const I4330 = lies("rollback", "20261201005130_kraftstoff_lexoffice_rueckzug_inverse.sql");
 const I4340 = lies("rollback", "20261201005140_kraftstoff_lexoffice_revue_inverse.sql");
+const I4350 = lies("rollback", "20261201005150_kraftstoff_lexoffice_uebernahme_inverse.sql");
 const CLE = "kraftstoff:lexoffice_1201";
 const Q = "state:fuelreq";
 const nr = (id, n = 10) => "TB-" + crypto.createHash("sha256").update(id, "utf8").digest("hex").slice(0, n);
@@ -651,7 +652,8 @@ describe("lexoffice · (5f) revue M3 (20261201005140) : jamais un second voucher
       if (init.method === "POST" && url.endsWith("/v1/vouchers")) {
         if (postStatus !== 201) return new Response(JSON.stringify({ IssueList: [{ i18nKey: "inhalt" }] }), { status: postStatus });
         const id = "00000000-0000-4000-8000-" + String(vouchers.length + 1).padStart(12, "0");
-        vouchers.push({ id, voucherNumber: JSON.parse(init.body).voucherNumber, voucherType: "purchaseinvoice" });
+        const b = JSON.parse(init.body);   // ce que Lexware GARDE : la voucherlist le rend (totalAmount, contactName)
+        vouchers.push({ id, voucherNumber: b.voucherNumber, voucherType: "purchaseinvoice", totalAmount: Number(b.totalGrossAmount), contactName: b.contactName });
         if (verlieren > 0) { verlieren -= 1; throw new TypeError("fetch failed"); }   // créé chez Lexware, réponse perdue
         return new Response(JSON.stringify({ id }), { status: 201 });
       }
@@ -664,14 +666,14 @@ describe("lexoffice · (5f) revue M3 (20261201005140) : jamais un second voucher
   const lauf1 = (lx, env = { LEXOFFICE_API_KEY: "test-k" }, modusArg = "") => lauf({ menge: 50, env, fetch: lx.f,
     takt: neuerTakt({ jetzt: () => uhrT, warte: async (ms) => { uhrT += ms; } }),
     holen: async (n) => als("service", `select public.kraftstoff_lexoffice_holen(${n}${modusArg}) r`),
-    ergebnis: async (id, r) => als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2, $3, $4, $5, $6::jsonb) r",
-      [id, r.ergebnis, r.klasse || null, r.fehler || null, r.voucher_id || null, JSON.stringify(r.hochgeladen || {})]),
+    ergebnis: async (id, r) => als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2, $3, $4, $5, $6::jsonb, $7::jsonb) r",
+      [id, r.ergebnis, r.klasse || null, r.fehler || null, r.voucher_id || null, JSON.stringify(r.hochgeladen || {}), r.adoption ? JSON.stringify(r.adoption) : null]),
     laden: async () => ({ name: "x", type: "application/pdf", data: "data:application/pdf;base64,JVBERi0x" }) });
   const faellig = (beleg) => q("update public.kraftstoff_lexoffice_belege set naechster_versuch = now() - interval '1 minute', lease_bis = null where beleg_id = $1", [beleg]);
   beforeAll(async () => {
     await schalter({ [CLE]: "an" });
     await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where status in ('wartet_freigabe', 'wartet', 'fehler')");
-    for (const id of ["lv1", "lt1", "lt2", "lt3", "lt4"]) await belegAnlegen(id, { teile: [] });
+    for (const id of ["lv1", "lt1", "lt2", "lt3", "lt4", "na1", "na2", "na3", "na4", "nd1"]) await belegAnlegen(id, { teile: [] });
   });
 
   it("D1 : réponse perdue → Teil abgelehnt (verworfen) → re-geprüft → Freigabe → TOUJOURS un seul voucher (le 2e passage le retrouve et l'adopte)", async () => {
@@ -692,6 +694,72 @@ describe("lexoffice · (5f) revue M3 (20261201005140) : jamais un second voucher
     expect(lx.vouchers).toHaveLength(1);
     expect(lx.rufe.slice(1, 2)).toEqual(["GET /v1/voucherlist"]);   // recherche AVANT tout POST
     expect(await z("lv1", "la")).toMatchObject({ status: "gesendet", lexoffice_voucher_id: lx.vouchers[0].id });
+    // N1 (005150) : adopté, donc signalé — Lexware porte 11 €, on aurait envoyé 12 €
+    expect(await z("lv1", "la")).toMatchObject({ betrag_lexoffice: "11.00", name_abweichend: false, pruefen_grund: "uebernommen_betrag", betrag_gesendet: "12.00" });
+    expect((await z("lv1", "la")).adoptiert_am).not.toBe(null);
+  });
+  it("N1 · 50 € / nom A partis, réponse perdue, Teil retiré, re-geprüft à 45 €, Freigabe → adopté, montant de Lexware noté, jamais « gesendet » sans marque", async () => {
+    const lx = lexware();
+    await setze("na1", [G("nb", 50)]);
+    await freigeben("kraftstoff", "na1", "nb");
+    lx.verliere(1);
+    await lauf1(lx);
+    await setze("na1", [A("nb")]);
+    await setze("na1", [G("nb", 45)]);
+    await freigeben("kraftstoff", "na1", "nb");
+    await lauf1(lx);
+    expect(lx.posts()).toBe(1);
+    const r = await z("na1", "nb");
+    expect(r).toMatchObject({ status: "gesendet", betrag_gesendet: "45.00", betrag_lexoffice: "50.00", name_abweichend: false, pruefen_grund: "uebernommen_betrag" });
+    expect(r.adoptiert_am).not.toBe(null);
+    expect(JSON.stringify(r)).not.toContain("Testperson");   // le nom n'est jamais stocké
+  });
+  it("N1 · nom différent (Bezeichnung corrigée après la réponse perdue) → name_abweichend ; adoption identique → signalée quand même", async () => {
+    const lx = lexware();
+    await setze("na2", [G("nc", 20)]);
+    await freigeben("kraftstoff", "na2", "nc");
+    lx.verliere(1);
+    await lauf1(lx);
+    expect(await als("kraftstoff", "select public.kraftstoff_lexoffice_bearbeiten('na2', 'nc', 'Probe Firma', null) r")).toMatchObject({ status: "fehler" });
+    await faellig("na2");
+    await lauf1(lx);
+    expect(await z("na2", "nc")).toMatchObject({ status: "gesendet", betrag_lexoffice: "20.00", name_abweichend: true, pruefen_grund: "uebernommen_name" });
+    await setze("na3", [G("nd", 30)]);
+    await freigeben("kraftstoff", "na3", "nd");
+    lx.verliere(1);
+    await lauf1(lx);
+    await faellig("na3");
+    await lauf1(lx);
+    expect(await z("na3", "nd")).toMatchObject({ status: "gesendet", betrag_lexoffice: "30.00", name_abweichend: false, pruefen_grund: "uebernommen" });
+    expect(lx.posts()).toBe(2);   // un par unité, jamais deux
+  });
+  it("N1 + N3 · voie erneut_freigeben : abandon après échecs PASSAGERS (5xx) → reprise permise, recherche forcée, adoption signalée", async () => {
+    const lx = lexware();
+    await setze("na4", [G("ne", 9)]);
+    await freigeben("kraftstoff", "na4", "ne");
+    lx.verliere(1);
+    await lauf1(lx);
+    await q("update public.kraftstoff_lexoffice_belege set status = 'aufgegeben', letzter_fehler = 'voucher:503:', versuche = 8 where beleg_id = 'na4'");
+    expect(await als("kraftstoff", "select public.kraftstoff_lexoffice_bearbeiten('na4', 'ne', 'X', 1) r")).toMatch(/^55000/);   // cause passagère : pas de valeurs
+    expect(await erneut("kraftstoff", "na4", "ne")).toMatchObject({ status: "wartet", vorher: "aufgegeben" });
+    await lauf1(lx);
+    expect(lx.posts()).toBe(1);
+    expect(await z("na4", "ne")).toMatchObject({ status: "gesendet", pruefen_grund: "uebernommen" });
+    for (const f of ["voucher:netz:", "suche:500:", "lauf:abgebrochen", "voucher:401:", "voucher:zeit"])
+      expect((await eins("select public.kraftstoff_lexoffice_erneut_moeglich($1) r", [f])).r, f).toBe(true);
+    expect((await eins("select public.kraftstoff_lexoffice_erneut_moeglich('suche:mehrdeutig') r")).r).toBe(false);
+  });
+  it("N3 · datei:typ / zu_gross : la re-Freigabe reprend les pièces ACTUELLES du Teil ; datum_ungueltig n'est plus repris (55000)", async () => {
+    await setze("nd1", [G("nf", 6)]);
+    await q("update public.kraftstoff_lexoffice_belege set status = 'aufgegeben', letzter_fehler = 'datei:typ' where beleg_id = 'nd1'");
+    await setze("nd1", [G("nf", 6, { dateien: ["f-nf-neu"] })]);   // le Mitarbeiter a remplacé la pièce
+    expect((await z("nd1", "nf")).datei_ids).toEqual(["f-nf"]);
+    expect(await erneut("kraftstoff", "nd1", "nf")).toMatchObject({ status: "wartet" });
+    expect((await z("nd1", "nf")).datei_ids).toEqual(["f-nf-neu"]);
+    await q("update public.kraftstoff_lexoffice_belege set status = 'aufgegeben', letzter_fehler = 'daten:datum_ungueltig' where beleg_id = 'nd1'");
+    expect(await erneut("kraftstoff", "nd1", "nf")).toMatch(/^55000/);
+    expect((await eins("select public.kraftstoff_lexoffice_korrigierbar('daten:datum_ungueltig') r")).r).toBe(false);
+    await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where beleg_id = 'nd1'");
   });
   it("D4 trocken : re-Freigabe explicite (droits, clé) ; un passage encore TROCKEN ne la reprend pas ; le passage réel l'envoie, une fois", async () => {
     const lx = lexware();
@@ -711,6 +779,7 @@ describe("lexoffice · (5f) revue M3 (20261201005140) : jamais un second voucher
     await lauf1(lx, { LEXOFFICE_API_KEY: "test-k" }, ", 'echt'");
     expect(lx.posts()).toBe(1);
     expect((await z("lt1", "lb")).status).toBe("gesendet");
+    expect((await z("lt1", "lb")).trocken_am, "N5 : réclamée en mode réel, plus de « sobald scharf geschaltet »").toBe(null);
     expect(await erneut("kraftstoff", "lt1", "lb")).toMatch(/^55000/);   // envoyé : rien à reprendre
     expect((await z("lt1", "lb")).aenderungen.map((e) => e.feld)).toEqual(["erneut_freigegeben"]);
   });
@@ -859,7 +928,7 @@ describe("lexoffice · (6) droits", () => {
     expect(fns.map((x) => x.sig)).toEqual([
       "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)", "kraftstoff_lexoffice_betrag_folgen(text,text,text)", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
       "kraftstoff_lexoffice_eintragen(text,text,text,text,text,text[])",
-      "kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb)", "kraftstoff_lexoffice_erneut_freigeben(text,text,text,numeric)",
+      "kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb,jsonb)", "kraftstoff_lexoffice_erneut_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_erneut_moeglich(text)",
       "kraftstoff_lexoffice_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_holen(integer,text)", "kraftstoff_lexoffice_korrigierbar(text)",
       "kraftstoff_lexoffice_name(text)", "kraftstoff_lexoffice_nummer(text,integer)", "kraftstoff_lexoffice_ticken()",
       "kraftstoff_lexoffice_tor(text,text)", "kraftstoff_lexoffice_werte_setzen(bigint,text,numeric,uuid)", "kraftstoff_lexoffice_zurueckziehen(text,text)"]);
@@ -870,7 +939,7 @@ describe("lexoffice · (6) droits", () => {
       expect(x.prosecdef, x.sig).toBe(true);
       expect(x.proconfig, x.sig).toEqual(['search_path=""']);
     }
-    expect(fns.filter((x) => x.srv).map((x) => x.sig)).toEqual(["kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb)", "kraftstoff_lexoffice_holen(integer,text)"]);
+    expect(fns.filter((x) => x.srv).map((x) => x.sig)).toEqual(["kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb,jsonb)", "kraftstoff_lexoffice_holen(integer,text)"]);
     expect(await als("anon", "select public.kraftstoff_lexoffice_holen(1) r")).toMatch(/^42501/);
     expect(await als("chefin", "select public.kraftstoff_lexoffice_holen(1) r")).toMatch(/^42501/);
   });
@@ -886,12 +955,14 @@ describe("lexoffice · (7) inverse", () => {
     expect(await ex(I4320)).toBe("55000");
     expect(await ex(I4330)).toBe("55000");
     expect(await ex(I4340)).toBe("55000");
+    expect(await ex(I4350)).toBe("55000");
     await schalter({ [CLE]: "aus" });
+    expect(await ex(I4350)).toBe("55000");   // des adoptions restent à vérifier (banc 5f)
     expect(await ex(I4340)).toBe("55000");   // des envois tentés sans voucher / des re-Freigaben existent (banc 5f)
     expect(await ex(I431)).toBe(null);
     expect(await ex(I4330)).toBe("55000");   // des retraits existent (banc 5e)
     // 005130 seule, dans une transaction : rend le déclencheur et les fonctions d'avant, sans « verworfen » ni la marque
-    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4340 + " " + I4330)).toBe(null);
+    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4350 + " " + I4340 + " " + I4330)).toBe(null);
     expect((await eins(`select to_regprocedure('public.kraftstoff_lexoffice_zurueckziehen(text,text)') is null a,
       to_regprocedure('public.kraftstoff_lexoffice_betrag_folgen(text,text,text)') is null b,
       not exists (select 1 from information_schema.columns where table_name = 'kraftstoff_lexoffice_belege' and column_name = 'zurueckgezogen_am') c,
@@ -900,7 +971,7 @@ describe("lexoffice · (7) inverse", () => {
     await ex("rollback");
     expect(await ex(I4320)).toBe("55000");   // des valeurs modifiées existent
     expect(await ex(I43)).toBe("55000");   // la table porte la mémoire de ce qui est parti
-    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4340 + " " + I4330 + " " + I4320 + " " + I43 + " commit;")).toBe(null);
+    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4350 + " " + I4340 + " " + I4330 + " " + I4320 + " " + I43 + " commit;")).toBe(null);
     expect((await eins("select to_regclass('public.kraftstoff_lexoffice_belege') r")).r).toBe(null);
     expect(await q("select tgname from pg_trigger where tgname = 'trg_96_kraftstoff_lexoffice'")).toEqual([]);
     await pruefen("nach-inverse");   // le miroir vit sans le déclencheur

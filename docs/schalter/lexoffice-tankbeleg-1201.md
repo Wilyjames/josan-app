@@ -4,7 +4,7 @@
 `read_from`).
 
 Migrationen `20261201005100_kraftstoff_lexoffice_tankbeleg.sql` (Objekte), `20261201005110_kraftstoff_lexoffice_cron.sql`
-(pg_cron-Job), `20261201005120_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar) und `20261201005130_kraftstoff_lexoffice_rueckzug.sql` (Annahme zurückgenommen), `20261201005140_kraftstoff_lexoffice_revue.sql` (Nachbesserungen M3), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
+(pg_cron-Job), `20261201005120_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar) und `20261201005130_kraftstoff_lexoffice_rueckzug.sql` (Annahme zurückgenommen), `20261201005140_kraftstoff_lexoffice_revue.sql` (Nachbesserungen M3), `20261201005150_kraftstoff_lexoffice_uebernahme.sql` (zweite Prüfung M3), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
 ganze Logik, `index.ts` = dünne Hülle). Anzeige `src/modules/kraftstoff/lexofficeStatus.js` +
 `components/LexofficeStatus.jsx`. Bänke: `src/__tests__/lexoffice-tankbeleg-1201/` und
 `src/modules/kraftstoff/__tests__/lexoffice-status.test.jsx`.
@@ -70,7 +70,7 @@ Die Einheit in Lexoffice ist ein **„Lexoffice-Posten“** = (`beleg_id`, `teil
   abgelehnter Teil erzeugt nichts. **Ein Voucher und eine Freigabe je Teil** (`kraftstoff_lexoffice_freigeben(beleg, teil)`);
   die Anzeige nennt die Posten „Teil 1“, „Teil 2“ … (nie eine ID).
 - Grundlage: der Hotfix `m9/kraftstoff-mehrere-belege` (Migration `20261201005000`, Trigger `trg_13_fuelreq_beleg_teile`).
-  Die Migrationen dieses Loses (`20261201005100` / `005110` / `005120` / `005130` / `005140`) laufen **nach** 005000 und 005010. Der Prüfstand (5d) schreibt
+  Die Migrationen dieses Loses (`20261201005100` / `005110` / `005120` / `005130` / `005140` / `005150`) laufen **nach** 005000 und 005010. Der Prüfstand (5d) schreibt
   den echten KV `state:fuelreq` unter der Hotfix-Garde (Schlüssel `an`) mit der gelieferten Teil-Form und zeigt: ein Posten
   je geprüftem Teil, nichts beim Abschluss, nichts bei Ablehnung, und eine von der Garde verweigerte Schreibung (23514)
   lässt die Warteschlange unverändert. Die beiden Schlüssel sind unabhängig: ist `kraftstoff:mehrere_belege_1201` aus,
@@ -115,7 +115,7 @@ ein neuer Teil mit **neuer ID**) und den ganzen Beleg abzulehnen (Teile in `able
   - `trocken` → `wartet`; die Zeile behält `trocken_am`, eine Funktion im **Testlauf** holt sie **nie** ab — sie wartet,
     bis `LEXOFFICE_API_KEY` gesetzt ist und `LEXOFFICE_MODUS` nicht `trocken` ist (Anzeige: „Freigegeben — wird gesendet,
     sobald Lexoffice scharf geschaltet ist“). Die Funktion meldet ihren Modus bei jedem `holen` (`p_modus`).
-  - `aufgegeben` mit korrigierbarer Ursache (`daten:name_fehlt|betrag_ungueltig|datum_ungueltig`, `datei:*`,
+  - `aufgegeben` mit korrigierbarer Ursache (`daten:name_fehlt|betrag_ungueltig` — seit 005150 ohne `datum_ungueltig`, `datei:*`,
     `voucher:400|406|422`) → `wartet`, korrigierte Werte in derselben Geste; D1 gilt (Suche erzwungen, wenn ein POST
     versucht wurde). Andere Ursachen (z. B. `suche:mehrdeutig`): 55000 — von Hand in Lexoffice klären.
   - Jede erneute Freigabe steht im Journal `aenderungen` (`feld = erneut_freigegeben`).
@@ -124,6 +124,19 @@ ein neuer Teil mit **neuer ID**) und den ganzen Beleg abzulehnen (Teile in `able
   Freigabe schlägt den Standardnamen und den **neuen** geprüften Betrag vor), Eintrag im Journal (`grund = neu_geprueft`).
 - **Name (D7).** Der vorgeschlagene Name im Client folgt der Reihenfolge des Servers: Anfrage-Name → Mitarbeiter-Stamm
   → `maName`.
+
+## Zweite Prüfung durch M3 (Migration `20261201005150`)
+- **N1** — siehe Restrisiken: übernommene Voucher werden verglichen und immer zur Prüfung markiert (`adoptiert_am`,
+  `betrag_lexoffice`, `name_abweichend`, `pruefen_grund`), auch über „Erneut freigeben“.
+- **N3** — „Erneut freigeben“ nimmt die **aktuellen** Anhänge des Belegs / Teils aus dem Spiegel (eine ersetzte Datei
+  geht neu hinaus, nicht die alte). `daten:datum_ungueltig` ist **keine** korrigierbare Ursache mehr: das Belegdatum
+  ist am Bildschirm nicht änderbar und wird vom Server immer gültig berechnet (OCR 0–60 Tage, sonst Prüfungstag) —
+  Entscheidung: entfernen statt ein Datumsfeld anbieten. Abbrüche nach 8 vorübergehenden Fehlern (5xx, Netz, Zeit,
+  401/403, 429, `suche:…`, `lauf:abgebrochen`, `ergebnis:unvollstaendig`) lassen sich ebenfalls erneut freigeben (ohne
+  Änderung der Werte); die Suche bleibt erzwungen, wenn ein POST versucht wurde. `suche:mehrdeutig`: nein.
+- **N4** — Hat die Zeile schon einen Voucher (z. B. `datei:*` nach dem Anlegen), zeigt die Bestätigung **keine** Felder
+  Bezeichnung/Betrag (sie wären ohnehin abgelehnt).
+- **N5** — Eine im echten Modus abgeholte Zeile verliert `trocken_am`; „sobald scharf geschaltet“ verschwindet.
 
 ## Betrag und Datum
 - Betrag = der **angenommene** Betrag (`belegBetrag`) zum Zeitpunkt der Freigabe, brutto, 19 % MwSt enthalten.
@@ -154,9 +167,17 @@ Warteschlange (sicher, aber ohne Wirkung).
 4. Prod: die Inhaberin setzt `LEXOFFICE_API_KEY`; dann `read_from["kraftstoff:lexoffice_1201"] = "an"` und
    `read_from["kraftstoff:lexoffice_status_1201"] = "an"` — ohne die Anzeige gibt es keinen Freigabe-Knopf, also wird
    nichts gesendet.
+5. **Betriebsreihenfolge (seconde revue M3, N6):**
+   - Der Client-Schlüssel `kraftstoff:lexoffice_status_1201` erst, **nachdem** `20261201005140` **und** `20261201005150`
+     eingespielt sind **und** die Funktion in der passenden Fassung läuft (die Anzeige liest deren Spalten).
+   - Funktion und Migrationen gehören zusammen: Migrationen bis 005150 ⇔ Funktion ab 2026-12-01.3 (sendet `p_modus` und
+     `p_adoption`). Wird die **Inverse von 005150** gespielt ⇒ die Funktion von `149d1cd358` neu deployen (Fassung .2) ;
+     wird die **Inverse von 005140** gespielt ⇒ die Funktion v1 neu deployen (`kern.js` von `240c3c9065`), denn die
+     neuere ruft `holen(p_menge, p_modus)`.
 Zurück: Schlüssel auf `aus` — sofort: keine neue Zeile, kein Abholen, kein Aufruf. Die Inversen verweigern (55000),
 solange der Schlüssel `an` ist; die Inverse von 005100 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
-des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`. Reihenfolge der Inversen: 005140, 005130, 005120, 005110, 005100; die Inverse von 005140 verweigert, solange ein
+des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`. Reihenfolge der Inversen: 005150, 005140, 005130, 005120, 005110, 005100; die Inverse von 005150 verweigert, solange
+eine übernommene (vorgefundene) Zeile zu prüfen ist; die Inverse von 005140 verweigert, solange ein
 versuchter POST ohne Voucher oder eine erneute Freigabe eines Testlaufs offen ist; die Inverse von 005130 verweigert, solange es
 `verworfen`-Zeilen oder zurückgenommene Annahmen gibt (mit der Erlaubnis werden `verworfen`-Zeilen zu `aufgegeben`).
 
@@ -173,7 +194,12 @@ versuchter POST ohne Voucher oder eine erneute Freigabe eines Testlaufs offen is
 - `LEXOFFICE_MODUS=trocken` (optional): erzwingt den Testlauf auch mit Schlüssel.
 
 ## Deploy (nur der Befehl — vom Los NICHT ausgeführt)
-    npx supabase functions deploy lexoffice-tankbeleg --project-ref <ref> --use-api
+    npx supabase functions deploy lexoffice-tankbeleg --project-ref <ref> --no-verify-jwt --use-api
+
+`--no-verify-jwt` ist **Pflicht**: der Aufruf kommt aus `pg_net` (Tick), ohne Nutzer-Token. Die Funktion schützt sich
+selbst: nur `Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>`, in konstanter Zeit verglichen, sonst 401 — die
+Konvention des Projekts (`docs/BETRIEB-STAGING-MESSREGELN.md` §3, `push-dispatch`). Dieselbe Zeile steht im Kopf von
+`supabase/functions/lexoffice-tankbeleg/index.ts`.
 
 ## Lexware-API: genau diese Endpunkte und Felder
 Doku: https://developers.lexware.io/docs/ (developers.lexoffice.io leitet dorthin um).
@@ -220,7 +246,18 @@ eines POST unbekannt (Zeitüberschreitung/5xx), sucht der nächste Lauf zuerst p
 (z. B. `voucher:406:missing_entity`) — nie der Schlüssel, nie ein Name, nie der Inhalt.
 
 ## Restrisiken
+- **Voucherlist noch nicht nachgezogen / POST noch unterwegs (N7).** Die Suche per Nummer findet einen gerade angelegten
+  Voucher nur, wenn Lexware ihn schon listet. Gegenmaßnahmen: jeder Aufruf wird nach 20 s abgebrochen
+  (`AbortController`), ein Lauf startet nach 120 s keinen Aufruf mehr — ein Lauf dauert also höchstens ≈ 140 s, weit
+  unter dem Bail von `holen` (10 min): kein POST ist mehr unterwegs, wenn die Zeile wieder abgeholt werden kann. Der
+  erste Wiederholungsversuch kommt frühestens nach 1 min (Backoff), eine Wiederholung nach Rücknahme erst nach einer
+  menschlichen Freigabe. Bleibt ein Rest-Risiko, wenn Lexware länger als das braucht: dann zeigt Lexoffice zwei Belege
+  mit derselben Nummer, und die nächste Suche meldet `suche:mehrdeutig` (aufgegeben, von Hand in Lexoffice klären).
+- **Übernommener Voucher (N1).** Wird ein Voucher per Nummer **vorgefunden** (Antwort verloren), vergleicht die Funktion
+  `totalAmount` und `contactName` mit dem, was sie gesendet hätte; die Zeile zeigt **immer** „In Lexoffice vorgefunden —
+  bitte dort prüfen“ (nie grün „gesendet“), mit dem Betrag, den Lexware hält (`betrag_lexoffice`), und nur einem Merker
+  für den Namen (`name_abweichend`; der Name selbst wird nie gespeichert). Lexware wird nicht korrigiert.
 - Lexware dokumentiert **keine Idempotenz** für `POST /v1/vouchers`; die Suche per `voucherNumber` vor jedem unsicheren
   Wiederholen schließt Doppelbelege aus, solange Lexware den gerade angelegten Beleg in der Voucherlist schon zeigt.
 - Kategorie „Fahrtkosten MA“ ist von der Inhaberin bestätigt; Lexware nennt seine Liste „nicht vollständig“.
-- Belege, die schon als `trocken` markiert sind, werden nicht nachträglich gesendet (Testlauf bleibt Testlauf).
+- Belege, die als `trocken` markiert sind, gehen nur über „Erneut an Lexoffice freigeben“ hinaus (005140), und erst, wenn die Funktion im echten Modus läuft.

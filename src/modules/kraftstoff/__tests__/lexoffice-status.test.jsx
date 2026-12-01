@@ -299,7 +299,8 @@ describe("Lexoffice-Status · ⑧ revue M3 (005140) : D1 affichage, D2 montage h
     expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="lohn" />)).not.toContain("freigeben");
     expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" startFrage name="Probe" />)).toContain("Erneute Freigabe bestätigen");
     expect(L.erneutFreigebbar({ status: "aufgegeben", letzter_fehler: "datei:typ" })).toBe(true);
-    expect(L.erneutFreigebbar({ status: "aufgegeben", letzter_fehler: "lauf:abgebrochen" })).toBe(false);
+    expect(L.erneutFreigebbar({ status: "aufgegeben", letzter_fehler: "lauf:abgebrochen" })).toBe(true);   // N3 (005150) : abandon passager
+    expect(L.erneutFreigebbar({ status: "aufgegeben", letzter_fehler: "suche:mehrdeutig" })).toBe(false);
     expect(L.erneutFreigebbar({ status: "trocken", zurueckgezogen_am: "x" })).toBe(false);
     expect(L.lexofficeAnzeige({ status: "wartet", trocken_am: "x" }).text).toBe("Freigegeben — wird gesendet, sobald Lexoffice scharf geschaltet ist");
     const sb = await import("../../../supabase.js");
@@ -315,5 +316,46 @@ describe("Lexoffice-Status · ⑧ revue M3 (005140) : D1 affichage, D2 montage h
     expect(L.lexofficeName({ transaktion: { maId: "ma-7" }, maName: "Probe Alt" }, M)).toBe("Probe Fiche");
     expect(L.lexofficeName({ maId: "ma-9", maName: " Probe Alt " }, M)).toBe("Probe Alt");
     expect(L.lexofficeName(null, M)).toBe("");
+  });
+});
+
+describe("Lexoffice-Status · ⑨ seconde revue M3 (005150) : N1 adoption jamais verte, N3 causes, N4 champs", async () => {
+  const { default: LexofficeStatus } = await import("../components/LexofficeStatus.jsx");
+  const GES = { beleg_id: "b-1", status: "gesendet", betrag_gesendet: "45.00", betrag_aktuell: "45.00", datei_ids: ["d"], lexoffice_voucher_id: "x", adoptiert_am: "2026-12-01T10:00:00Z" };
+  it("N1 : montant différent, nom différent, adoption identique — toujours orange « bitte dort prüfen », jamais « an Lexoffice gesendet »", async () => {
+    for (const [z, text] of [
+      [{ ...GES, betrag_lexoffice: "50.00", name_abweichend: false }, "In Lexoffice vorgefunden (Betrag dort 50,00 €) — bitte dort prüfen"],
+      [{ ...GES, betrag_lexoffice: "45.00", name_abweichend: true }, "In Lexoffice vorgefunden (Name dort abweichend) — bitte dort prüfen"],
+      [{ ...GES, betrag_lexoffice: "45.00", name_abweichend: false }, "In Lexoffice vorgefunden — bitte dort prüfen"],
+      [{ ...GES, betrag_lexoffice: null, name_abweichend: true }, "In Lexoffice vorgefunden (Betrag dort unbekannt, Name dort abweichend) — bitte dort prüfen"],
+    ]) {
+      expect(L.lexofficeAnzeige(z)).toMatchObject({ text, farbe: "orange" });
+      karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+      L.lexofficeCacheLeeren(); zeilen = [z];
+      await L.lexofficeZeilenLaden();
+      const h = renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" />);
+      expect(h).not.toContain("an Lexoffice gesendet");
+      expect(h).not.toContain("gruen");
+    }
+  });
+  it("N3 : datum_ungueltig n'est plus corrigeable ; les abandons passagers se reprennent, sans champs", () => {
+    expect(L.korrigierbar("daten:datum_ungueltig")).toBe(false);
+    for (const f of ["voucher:503:x", "voucher:netz:", "voucher:zeit", "suche:500:", "voucher:429:", "voucher:401:", "lauf:abgebrochen"])
+      expect([f, L.erneutMoeglich(f), L.korrigierbar(f)], f).toEqual([f, true, false]);
+    expect(L.erneutMoeglich("suche:mehrdeutig")).toBe(false);
+  });
+  it("N4 : aufgegeben datei:* AVEC voucher — reprise possible, mais ni Bezeichnung ni Betrag (le serveur les refuserait)", async () => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [{ beleg_id: "b-1", status: "aufgegeben", letzter_fehler: "datei:typ", lexoffice_voucher_id: "0a739052-ce80-4ae6-a276-34524eec43b1",
+      betrag_gesendet: "45.00", betrag_aktuell: "45.00", datei_ids: ["d"] }];
+    await L.lexofficeZeilenLaden();
+    const h = renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" startFrage name="Probe" />);
+    expect(h).toContain("Erneute Freigabe bestätigen");
+    expect(h).not.toContain("<input");
+    expect(h).not.toContain("Bezeichnung");
+    // sans voucher, cause de contenu : les champs restent
+    L.lexofficeCacheLeeren(); zeilen = [{ ...zeilen[0], lexoffice_voucher_id: null }];
+    await L.lexofficeZeilenLaden();
+    expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" startFrage name="Probe" />)).toContain("<input");
   });
 });

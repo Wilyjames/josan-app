@@ -2133,6 +2133,17 @@
       "koerper:kraftstoff_lexoffice_korrigierbar(p_fehler text)",
       "spalte:kraftstoff_lexoffice_belege.post_versucht",
       "spalte:kraftstoff_lexoffice_belege.trocken_am"
+    ],
+    "20261201005150": [
+      "constraint:kraftstoff_lexoffice_belege.kraftstoff_lexoffice_belege_pruefen_grund_form",
+      "funktion:kraftstoff_lexoffice_ergebnis(p_id bigint, p_ergebnis text, p_klasse text, p_fehler text, p_voucher_id text, p_hochgeladen jsonb, p_adoption jsonb)",
+      "funktion:kraftstoff_lexoffice_erneut_moeglich(p_fehler text)",
+      "koerper:kraftstoff_lexoffice_ergebnis(p_id bigint, p_ergebnis text, p_klasse text, p_fehler text, p_voucher_id text, p_hochgeladen jsonb, p_adoption jsonb)",
+      "koerper:kraftstoff_lexoffice_erneut_moeglich(p_fehler text)",
+      "spalte:kraftstoff_lexoffice_belege.adoptiert_am",
+      "spalte:kraftstoff_lexoffice_belege.betrag_lexoffice",
+      "spalte:kraftstoff_lexoffice_belege.name_abweichend",
+      "spalte:kraftstoff_lexoffice_belege.pruefen_grund"
     ]
   },
   "jamais": {
