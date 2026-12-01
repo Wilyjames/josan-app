@@ -2023,6 +2023,9 @@
       "koerper:kraftstoff_mehrere_belege_an()",
       "trigger:app_state.trg_13_fuelreq_beleg_teile",
       "trigger:dokumente_wache_probe.probe_trg_13_fuelreq_beleg_teile"
+    ],
+    "20261201005010": [
+      "koerper:kraftstoff_beleg_teile_pruefen()"
     ]
   },
   "jamais": {
