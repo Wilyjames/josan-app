@@ -199,6 +199,10 @@ describe("C · 20261128430000 — le rappel automatique", () => {
     await job("morgen");                                                          // le matin : sans aujourd'hui
     const txt = (s) => ({ thema_id: T.tank, erledigt: s });
     const v = async (d) => (await eins("select version from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.ma.sub, d]))?.version ?? null;
+    // M9 (01.12) : le vrai aujourd'hui est rempli AVANT le premier constat — le déclencheur (l.271 de la migration) le compte dès 16:00 Berlin un jour ouvré, le banc était rouge chaque après-midi (hier : rempli après ce constat, « Noch offen: …, 30.11. » le 30.11 à 23 h)
+    const heute = (await eins("select public.tagesbericht_heute()::text d")).d;
+    await schreiben("ma", heute, { status: "buero", eintraege: [txt("Heute")] }, await v(heute));
+    expect((await glocken("ma"))[0].zurueckgezogen_am).toBe(null);
     await schreiben("ma", W[1], { status: "buero", eintraege: [txt("Nachgetragen")] }, await v(W[1]));
     let g = (await glocken("ma"))[0];
     expect(g.zurueckgezogen_am).toBe(null);
@@ -206,10 +210,7 @@ describe("C · 20261128430000 — le rappel automatique", () => {
     expect(g.text).toBe(`Noch offen: ${[W[6], W[7], W[8], W[9], H].map(ddmm).join(", ")} — bitte in „Mein Tagesbericht“ ausfüllen. Ein Status allein gilt nicht als abgegeben.`);
     for (const d of [W[6], W[7], W[8], H]) await schreiben("ma", d, { status: "buero", eintraege: [txt("Erledigt")] }, await v(d));
     expect((await glocken("ma"))[0].zurueckgezogen_am).toBe(null);
-    // le vrai aujourd'hui (s'il est ouvré et après 16:00, le déclencheur le compterait) : rempli aussi, le banc ne dépend pas de l'heure
-    const heute = (await eins("select public.tagesbericht_heute()::text d")).d;
-    await schreiben("ma", heute, { status: "buero", eintraege: [txt("Heute")] }, await v(heute));
-    expect((await glocken("ma"))[0].zurueckgezogen_am).toBe(null);
+    // le vrai aujourd'hui (s'il est ouvré et après 16:00, le déclencheur le compterait) : rempli plus haut, le banc ne dépend pas de l'heure   // M9 (01.12) : écriture déplacée avant le premier constat (hier : ici)
     await schreiben("ma", W[9], { status: "urlaub", eintraege: [] }, await v(W[9]));   // le dernier jour : Urlaub compte sans texte
     g = (await glocken("ma"))[0];
     expect(g.zurueckgezogen_am).not.toBe(null);                                   // plus rien d'ouvert : retirée tout de suite

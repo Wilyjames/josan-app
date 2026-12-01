@@ -62,7 +62,7 @@ const DOKS = [
   D("frei-carl-eh", "carl-c", "t-eh", { ablaufAm: P(56) }),
   // dora : G25 sans échéance, saisie après le Stichtag, jamais contrôlée ; pièce sans catégorie : instant UTC (Berlin : J+56)
   D("med-dora-g25", "dora-d", "t-g25", { createdAt: NEU }),
-  D("med-dora-ohne", "dora-d", "t-ohne", { ablaufAm: `${P(55)}T23:30:00Z` }),
+  D("med-dora-ohne", "dora-d", "t-ohne", { ablaufAm: lokalUmUtc(56, 0, 30) }),   // M9 (01.12) : l'instant UTC de 00:30 locale à J+56 — sous Berlin (hiver) le même texte qu'hier, sous UTC le client ne lit plus J+55 là où le serveur (Berlin) lit J+56 (hier : `${P(55)}T23:30:00Z`)
   // emil : G25 supprimée (périmée) + G25 contrôlée ; Psy à une heure locale sans fuseau
   D("med-emil-g25a", "emil-e", "t-g25", { ablaufAm: "2025-01-01", deletedAt: "2026-02-01" }),
   D("med-emil-g25b", "emil-e", "t-g25", { ablaufAm: "2028-01-01", createdAt: NEU, pruefung: { status: "geprueft" } }),
@@ -391,8 +391,8 @@ describe("B2 tour 2 · ③a la table type → fonctions est calculée AU SERVEUR
 
 describe("B2 tour 2 · ③b les dates sont bornées à l'horizon utile", () => {
   it("dans l'horizon : réponse ; hors horizon (passé lointain, futur lointain) : 22023, l'appel entier", async () => {
-    expect(await als(db, "lohn", () => code(q("select public.planbar_medizinisch($1::jsonb) r", [JSON.stringify([{ maId: "anna-a", datum: P(-44) }, { maId: "anna-a", datum: P(61) }])])))).toBe("ok");
-    for (const d of [P(-70), P(63), "2030-01-01", "2025-01-01"]) {
+    expect(await als(db, "lohn", () => code(q("select public.planbar_medizinisch($1::jsonb) r", [JSON.stringify([{ maId: "anna-a", datum: PB(-44) }, { maId: "anna-a", datum: PB(61) }])])))).toBe("ok");   // M9 (01.12) : bornes en jour de BERLIN, celui du serveur (hier : P, jour local — sous UTC entre 23 h et minuit, P(63) tombait sur la borne du serveur)
+    for (const d of [PB(-70), PB(63), "2030-01-01", "2025-01-01"]) {   // M9 (01.12) : idem (hier : P(-70), P(63))
       expect(await als(db, "lohn", () => code(q("select public.planbar_medizinisch($1::jsonb) r", [JSON.stringify([{ maId: "anna-a", datum: P(0) }, { maId: "anna-a", datum: d }])]))), d).toBe("22023");
     }
   });
@@ -563,3 +563,16 @@ describe("B2 tour 2 · ⑦ juger APRÈS les réponses : la proposition et l'assi
     expect(await medizinVorab(() => tuer(projiziert))).toEqual(soll);
   });
 });
+
+/** M9 (01.12) : l'instant UTC (« AAAA-MM-JJTHH:MM:00Z ») d'une heure murale locale à J+n — le jour local de P(n). */
+function lokalUmUtc(n, h, m) {
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); d.setHours(h, m, 0, 0);
+  return `${d.toISOString().slice(0, 16)}:00Z`;
+}
+
+/** M9 (01.12) : le jour de Berlin (celui du serveur) à J+n, « AAAA-MM-JJ » — sous TZ=Europe/Berlin, le même que P(n). */
+function PB(n) {
+  const heute = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const d = new Date(`${heute}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
