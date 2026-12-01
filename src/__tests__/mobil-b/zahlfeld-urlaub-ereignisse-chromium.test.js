@@ -15,20 +15,20 @@ const EINGANG = `
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import ZahlFeld from "src/components/ZahlFeld.jsx";
-import { urlaubMinNull, URLAUB_NICHT_NEGATIV_SCHALTER } from "src/modules/verwaltung/urlaubNichtNegativ.js";
+import { urlaubMinNull, urlaubNichtNegativAn, URLAUB_NICHT_NEGATIV_SCHALTER } from "src/modules/verwaltung/urlaubNichtNegativ.js";   // M9 (01.12) R2 : + urlaubNichtNegativAn (hier : sans)
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
-function Feld({ basis }) {
+function Feld({ basis, ohneExakt }) {   // M9 (01.12) R2 : ohneExakt = un AUTRE appelant de ZahlFeld (sans vorherExakt) (hier : basis seul)
   const [wert, setWert] = useState(basis);
   return (<div>
-    <ZahlFeld id="feld" className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull(basis)} value={wert}
+    <ZahlFeld id="feld" className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull(basis)} value={wert} vorherExakt={ohneExakt ? undefined : urlaubNichtNegativAn() || undefined}
       onChange={(e) => { window.__journal.push(e.target.value); setWert(e.target.value); }} />
     <span id="entwurf">{String(wert)}</span><button id="ailleurs" type="button">ailleurs</button>
   </div>);
 }
-window.__start = (an, basis) => {
+window.__start = (an, basis, ohneExakt) => {   // M9 (01.12) R2 : + ohneExakt (hier : (an, basis))
   schalterLeserSetzen(() => (an ? { [URLAUB_NICHT_NEGATIV_SCHALTER]: "an" } : {}));
   window.__journal = []; window.__min = String(urlaubMinNull(basis));
-  createRoot(document.getElementById("wurzel")).render(<Feld basis={basis} />);
+  createRoot(document.getElementById("wurzel")).render(<Feld basis={basis} ohneExakt={!!ohneExakt} />);
 };
 `;
 
@@ -47,9 +47,9 @@ async function bild(page) {
     return { sieht: f.value, ungueltig: f.getAttribute("aria-invalid") || "", meldung: a ? a.textContent : "", journal: [...window.__journal], entwurf: document.getElementById("entwurf").textContent };
   });
 }
-async function oeffnen(an, basis) {
+async function oeffnen(an, basis, ohneExakt = false) {   // M9 (01.12) R2 : + ohneExakt (hier : (an, basis))
   const page = await c.seite(skript, { breite: 390, hoehe: 400 });
-  await page.evaluate(([a, b]) => window.__start(a, b), [an, basis]);
+  await page.evaluate(([a, b, o]) => window.__start(a, b, o), [an, basis, ohneExakt]);
   await page.click("#feld");
   await page.keyboard.press("Control+A");
   return page;
@@ -135,5 +135,28 @@ describe("ZahlFeld · case Urlaub (Anspruch/Genommen) — les événements, AUS 
     expect(r.an.neun).toEqual({ sieht: "-9", ungueltig: "true", meldung: "Mindestens -3", journal: ["-3"], entwurf: "-3" });
     expect(r.an.neunBlur).toEqual({ sieht: "-3", ungueltig: "true", meldung: "Mindestens -3 — Wert unverändert", journal: ["-3"], entwurf: "-3" });
     for (const k of ["aus", "an"]) expect(r[k].eins, k).toEqual({ sieht: "-1", ungueltig: "", meldung: "", journal: ["-1"], entwurf: "-1" });
+  }, 90000);
+
+  // M9 (01.12) Nachbesserung 2 · R2 (réserve M3) : un refus ne réémet JAMAIS une valeur arrondie. Stockée -0.1234567 (la case
+  //  montre « -0,123457 », six décimales) ; frappe « -9 » puis blur : ce qui part dans onChange est la valeur stockée EXACTE.
+  //  Hier (ef-2) : ["-0.123457"] — l'affichée relue, qui partait au brouillon puis à l'enregistrement.
+  it("R2 — stockée -0.1234567, frappe « -9 » puis blur : le journal onChange ne contient que -0.1234567 exact (AN) ; un autre appelant de ZahlFeld ne change pas", async () => {
+    if (!c) return;
+    const r = {};
+    for (const [k, an, ohne] of [["aus", false, false], ["an", true, false], ["anderer", true, true]]) {
+      const page = await oeffnen(an, "-0.1234567", ohne);
+      await page.keyboard.type("-9"); const neun = await bild(page);
+      await blur(page); const neunBlur = await bild(page);
+      r[k] = { neun, neunBlur, fehler: page.fehler };
+      await page.context().close();
+    }
+    // AN (la case Urlaub) : refus, et seule la valeur stockée exacte part ; la case la reprend au blur
+    expect(r.an.neun).toEqual({ sieht: "-9", ungueltig: "true", meldung: "Mindestens -0,123457", journal: ["-0.1234567"], entwurf: "-0.1234567" });
+    expect(r.an.neunBlur).toEqual({ sieht: "-0,123457", ungueltig: "true", meldung: "Mindestens -0,123457 — Wert unverändert", journal: ["-0.1234567"], entwurf: "-0.1234567" });
+    // AUS (hier) : aucune borne, « -9 » part
+    expect(r.aus.neunBlur).toEqual({ sieht: "-9", ungueltig: "", meldung: "", journal: ["-9"], entwurf: "-9" });
+    // un AUTRE appelant (même borne, sans vorherExakt) : le comportement d'hier, à l'identique (la valeur affichée relue)
+    expect(r.anderer.neunBlur.journal).toEqual(["-0.123457"]);
+    expect([...r.aus.fehler, ...r.an.fehler, ...r.anderer.fehler]).toEqual([]);
   }, 90000);
 });

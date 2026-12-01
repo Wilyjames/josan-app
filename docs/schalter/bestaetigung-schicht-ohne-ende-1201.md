@@ -26,6 +26,17 @@ Repris du patch `travail/M3/NUIT-1130/decisions/f4-schicht-ohne-ende.patch` (éc
 
 **Ce qui change par rapport au tableau ci-dessus.** Sous `"an"`, `selbstAntwortErlaubt` et `selbstAntwortErlaubtAusSnap` prennent la fin du serveur pour TOUTE Schicht (avec ou sans heure) : jour de Berlin du lundi + tag (Einsatz : l'`uhrzeit` du plan, sinon « von-bis ») ou `snap.d` (porte « Ganze Woche »). À Berlin, une heure lisible au format `HH:MM-HH:MM` donne le même instant qu'hier ; hors Berlin, la porte par snapshot ne décale plus de l'écart de fuseau. AUS : `schichtEnde` / `schichtEndeAusSnap` seuls, octet pour octet comme hier. `schichtEnde` lui-même (paie, board, rueck) n'est pas touché.
 
-**Écart connu, non comblé.** Minutes > 59 dans un snapshot (« 07:75-15:00 ») : `conf2_schicht_ende(jsonb)` LÈVE (cast `::interval`), l'écriture est refusée ; le client prend J+2 (la règle de `conf2_schicht_ende_plan`, qui rattrape l'exception).
+**Minutes > 59 (règle depuis la Nachbesserung 2, voir plus bas ; hier : « écart connu, non comblé », le client prenait J+2).** Sous `"an"`, des minutes > 59 dans l'un des deux premiers `H:MM` (« 07:75-15:00 », « 7:00-15:75 ») : jamais répondable par le MA, sur les deux chemins.
 
 **Bancs (Nachbesserung).** `src/__tests__/f4-schicht-ohne-ende/server-gleich.test.js` (les vraies fonctions du serveur relues des migrations, jouées dans PGlite ; 25 textes × 5 jours dont les deux nuits de bascule ; chemin plan et chemin snapshot ; à la minute) — sous TZ=UTC, Europe/Berlin, America/New_York ; `vorbei-ohne-uhrzeit.test.js` et `tor.test.js` (cas AN) exprimés en heures de Berlin.
+
+## Nachbesserung 2 (01.12, réserve M3 R1 — minutes > 59 : jamais répondable)
+
+**L'écart d'hier.** Minutes > 59 dans l'un des deux premiers `H:MM` (« 07:75-15:00 ») : `conf2_schicht_ende(jsonb)` LÈVE (cast `::interval`) sur le snapshot écrit, donc l'écriture du Mitarbeiter est refusée ; le client prenait J+2 00:00 (la retombée de `conf2_schicht_ende_plan`) et offrait le bouton jusque-là. Le chemin Einsatz était touché aussi : le snap écrit reprend l'Uhrzeit du plan.
+
+**La règle (décision M3, client seul, aucune migration serveur).** Sous `"an"`, `f4SchichtEndeWieServer` (fin de `src/modules/bestaetigung/logic.js`) rend pour ces textes le plus petit instant d'une Date (`f4NieAntwortbar`) : `selbstAntwortErlaubt` (Einsatz) et `selbstAntwortErlaubtAusSnap` (porte « Ganze Woche ») disent NON pour tout `now`, même avant la Schicht — comme le serveur, qui refuse l'écriture. La main passe à l'Einsatzleitung (RUECKWIRKEND_TEXT). Comme le serveur, seuls les DEUX PREMIERS `H:MM` comptent : un seul `H:MM` (« ab 9:75 ») → J+2 ; un troisième fautif (« 07:00-15:00 (08:99) ») → ignoré.
+
+**Sous AUS, rien ne change** (`schichtEnde` / `schichtEndeAusSnap`, octet pour octet).
+
+**Bancs (Nachbesserung 2).** `server-gleich.test.js` : textes « 7:00-15:75 », « 07:60-15:00 », « ab 9:75 », « 07:00-15:00 (08:99) » ajoutés ; chaque texte où le serveur lève est « jamais répondable » sur les deux chemins (l'épingle d'hier — client J+2 — est remplacée) ; cas en clair « 07:75-15:00 » AN = [false, false, false, false] la veille et des semaines après, AUS = hier. Sous TZ=UTC, Europe/Berlin, America/New_York.
+

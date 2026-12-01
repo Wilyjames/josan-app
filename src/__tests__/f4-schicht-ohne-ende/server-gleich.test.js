@@ -35,12 +35,14 @@ const SNAP = definition("create or replace function public.conf2_schicht_ende(p_
 // Les textes du coordinateur, puis ce que la règle du serveur traite (nuit, point, troisième heure, minutes > 59…).
 const TEXTE = ["7:00 bis 15:00", "ca. 07:00-15:00", "22:00-06:00", "06:00 – 14:30", "frei", "", "7-15", "07:00",
   "07:00-15:00", "07.00-15.00", "7:00-7:00", "07:00-24:00", "20:00-26:00", "Mo 07:00 15:00 Uhr", "07:00-15:00 P45 (12:00)",
-  "123:45-15:00", "07:75-15:00", "ab 9:30", "von 6.30 bis 14.45 Uhr", "0:00-0:00"];
+  "123:45-15:00", "07:75-15:00", "ab 9:30", "von 6.30 bis 14.45 Uhr", "0:00-0:00",
+  "7:00-15:75", "07:60-15:00", "ab 9:75", "07:00-15:00 (08:99)"];   // M9 (01.12) Nachbesserung 2 · R1 : + minutes > 59 dans le 2e H:MM, à 60, seul, au 3e (hier : 07:75 seul)
 // Un mercredi ordinaire, les deux nuits de bascule (heure inexistante / ambiguë) et les J+2 qui les traversent.
 const TAGE = ["2026-11-25", "2026-03-29", "2026-10-25", "2026-03-27", "2026-10-23"];
 const BASCULE = ["00:00-02:30", "01:00-03:00", "22:00-02:30"];
 
 const montagVon = (iso) => { const [y, m, d] = iso.split("-").map(Number); const wd = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; return { mon: new Date(Date.UTC(y, m - 1, d - wd)).toISOString().slice(0, 10), wd }; };
+const FRUEH = new Date(Date.UTC(2000, 0, 1));   // M9 (01.12) R1 : bien avant tout jour du banc
 const an = () => schalterLeserSetzen(() => ({ [F4_SCHALTER]: "an" }));
 afterEach(() => schalterLeserSetzen(null));
 
@@ -88,6 +90,10 @@ describe(`F4 e1+e2 — client = serveur (TZ=${process.env.TZ || "?"})`, () => {
       const [von, bis] = splitUhrzeit(u);
       const e = { tag: wd, von: von || "", bis: bis || "", uhrzeit: u };
       const c = f4SchichtEndeWieServer(tag, u);
+      if (await serverSnap(tag, u) === "fehler") {   // M9 (01.12) Nachbesserung 2 · R1 : le snap écrit reprend cette Uhrzeit, le serveur LÈVE → le client : jamais répondable, même avant la Schicht (hier : J+2 comme conf2_schicht_ende_plan)
+        if (selbstAntwortErlaubt(e, monday, FRUEH) !== false || selbstAntwortErlaubt(e, monday, ende) !== false) abw.push(`${tag} « ${u} » : répondable alors que le serveur lève`);
+        continue;
+      }
       const ok = c && ende && c.getTime() === ende.getTime()
         && selbstAntwortErlaubt(e, monday, ende) === true && selbstAntwortErlaubt(e, monday, new Date(ende.getTime() + 60000)) === false;
       if (!ok) abw.push(`${tag} « ${u} » : serveur ${ende && ende.toISOString()} · client ${c && c.toISOString()}`);
@@ -95,18 +101,18 @@ describe(`F4 e1+e2 — client = serveur (TZ=${process.env.TZ || "?"})`, () => {
     expect(abw).toEqual([]);
   });
 
-  it("chemin snapshot (porte « Ganze Woche ») : idem ; minutes > 59 : le serveur LÈVE (écriture refusée), le client prend J+2", async () => {
+  it("chemin snapshot (porte « Ganze Woche ») : idem ; minutes > 59 dans un des deux premiers H:MM : le serveur LÈVE (écriture refusée), le client dit « jamais répondable » (M9 01.12 R1, hier : le client prenait J+2)", async () => {
     an();
     const abw = [], faellt = [];
     for (const tag of TAGE) for (const u of [...TEXTE, ...BASCULE]) {
       const ende = await serverSnap(tag, u);
-      if (ende === "fehler") { faellt.push(u); continue; }
+      if (ende === "fehler") { faellt.push(u); if (selbstAntwortErlaubtAusSnap({ d: tag, u }, FRUEH) !== false) abw.push(`${tag} « ${u} » : répondable alors que le serveur lève`); continue; }   // M9 (01.12) R1 : jamais répondable (hier : le faux ne se vérifiait pas, le client prenait J+2)
       const snap = { d: tag, u };
       const ok = selbstAntwortErlaubtAusSnap(snap, ende) === true && selbstAntwortErlaubtAusSnap(snap, new Date(ende.getTime() + 60000)) === false;
       if (!ok) abw.push(`${tag} « ${u} » : serveur ${ende.toISOString()}`);
     }
     expect(abw).toEqual([]);
-    expect([...new Set(faellt)]).toEqual(["07:75-15:00"]);
+    expect([...new Set(faellt)]).toEqual(["07:75-15:00", "7:00-15:75", "07:60-15:00"]);   // M9 (01.12) R1 : « ab 9:75 » (un seul H:MM) et le 3e H:MM ne lèvent pas (hier : ["07:75-15:00"])
   });
 
   it("les cas du coordinateur, en clair (mercredi 25.11.2026, heures de Berlin)", () => {
@@ -118,6 +124,20 @@ describe(`F4 e1+e2 — client = serveur (TZ=${process.env.TZ || "?"})`, () => {
     expect(T("06:00 – 14:30")).toBe(B(25, 14, 30));
     for (const u of ["frei", "", "7-15", "07:00", null, undefined]) expect(T(u), String(u)).toBe(B(27, 0));
     expect(f4SchichtEndeWieServer("", "07:00-15:00")).toBeNull();
+    // M9 (01.12) Nachbesserung 2 · R1 : minutes > 59 dans un des deux premiers H:MM → un instant d'avant tout « now » (jamais répondable) ; un seul H:MM ou le 3e : comme avant (hier : J+2 pour tous)
+    for (const u of ["07:75-15:00", "7:00-15:75", "07:60-15:00"]) expect(f4SchichtEndeWieServer("2026-11-25", u).getTime(), u).toBeLessThan(FRUEH.getTime());
+    expect(T("ab 9:75")).toBe(B(27, 0));
+    expect(T("07:00-15:00 (08:99)")).toBe(B(25, 15));
+  });
+
+  it("R1 (M9 01.12) : « 07:75-15:00 » sous AN — ni l'Einsatz ni la porte « Ganze Woche » n'offrent la réponse, même la veille ; sous AUS, rien ne change", () => {
+    const monday = berlinInstant(2026, 11, 23).toISOString(), veille = berlinInstant(2026, 11, 24, 12), tard = berlinInstant(2026, 12, 20);
+    const e = { tag: 2, von: "07:75", bis: "15:00", uhrzeit: "07:75-15:00" }, snap = { d: "2026-11-25", u: "07:75-15:00" };
+    const aus = [selbstAntwortErlaubt(e, monday, veille), selbstAntwortErlaubtAusSnap(snap, veille), selbstAntwortErlaubt(e, monday, tard), selbstAntwortErlaubtAusSnap(snap, tard)];
+    an();
+    expect([selbstAntwortErlaubt(e, monday, veille), selbstAntwortErlaubtAusSnap(snap, veille), selbstAntwortErlaubt(e, monday, tard), selbstAntwortErlaubtAusSnap(snap, tard)]).toEqual([false, false, false, false]);   // hier (lot ef-2) : [true, true, false, false] (J+2)
+    schalterLeserSetzen(null);
+    expect([selbstAntwortErlaubt(e, monday, veille), selbstAntwortErlaubtAusSnap(snap, veille), selbstAntwortErlaubt(e, monday, tard), selbstAntwortErlaubtAusSnap(snap, tard)]).toEqual(aus);
   });
 
   it("e2 : sans heure, J+2 00:00 BERLIN quel que soit le fuseau du poste (lundi enregistré à minuit Berlin)", () => {

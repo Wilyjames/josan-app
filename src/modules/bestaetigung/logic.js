@@ -634,17 +634,24 @@ export function f4SchichtOhneEndeAn() {
 //  supabase/migrations/20261107180000_ps01_conf2_inhalt_richter.sql ; conf2_schicht_ende(jsonb) lit pareil) :
 //  regexp_matches(u, '(\d{1,2})[:.](\d{2})', 'g') → les DEUX PREMIERS H:MM n'importe où dans le texte (« 7:00 bis 15:00 »,
 //  « ca. 07:00-15:00 ») ; fin = jour + bis (+ 1 jour si bis <= von : la nuit), heure MURALE de Berlin (`at time zone
-//  'Europe/Berlin'`, heure inexistante/ambiguë comme Postgres : berlinInstant) ; moins de deux H:MM, ou des minutes > 59
-//  (le cast ::interval lève, le bloc exception retombe) : jour + 2 à 00:00 Berlin. `tag` = jour de Berlin « AAAA-MM-JJ ».
+//  'Europe/Berlin'`, heure inexistante/ambiguë comme Postgres : berlinInstant) ; moins de deux H:MM : jour + 2 à 00:00 Berlin ;
+//  des minutes > 59 dans un des deux premiers : jamais répondable (M9 01.12 R1 : conf2_schicht_ende(jsonb) lève sur le snap
+//  écrit ; hier : J+2, la retombée de conf2_schicht_ende_plan). `tag` = jour de Berlin « AAAA-MM-JJ ».
 //  splitUhrzeit (format.js, ^HH:MM-HH:MM) n'est PAS touché : il a d'autres appelants. Banc : f4-schicht-ohne-ende/server-gleich.
 export function f4SchichtEndeWieServer(tag, u) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(tag == null ? "" : tag));
   if (!m) return null;
   const hm = [...String(u == null ? "" : u).matchAll(/(\d{1,2})[:.](\d{2})/g)].slice(0, 2).map((x) => (+x[2] <= 59 ? +x[1] * 60 + +x[2] : null));
   if (hm.length === 2 && hm[0] != null && hm[1] != null) return berlinInstant(+m[1], +m[2], +m[3] + (hm[1] <= hm[0] ? 1 : 0), 0, hm[1]);
+  if (hm.length === 2) return f4NieAntwortbar();   // M9 (01.12) Nachbesserung 2 · R1 (décision M3) : minutes > 59 dans un des deux premiers H:MM — le snap écrit reprend ce texte et conf2_schicht_ende(jsonb) LÈVE (cast ::interval) : l'écriture du MA est refusée, donc « jamais répondable » sur les deux chemins (Einsatz et snapshot) ; un seul H:MM ou le 3e : inchangé (hier : J+2 00:00 Berlin, la règle de conf2_schicht_ende_plan)
   return berlinInstant(+m[1], +m[2], +m[3] + 2);
 }
 /** L'Uhrzeit du plan que le serveur lit (blocks[bi].d[d][0]) ; un Einsatz sans `uhrzeit` (bancs, saisies) : « von-bis ». */
 function f4UhrzeitText(e) {
   return typeof e.uhrzeit === "string" ? e.uhrzeit : `${e.von || ""}-${e.bis || ""}`;
+}
+// M9 (01.12) Nachbesserung 2 · R1 — « jamais répondable » : le plus petit instant d'une Date, neuf à chaque appel (rien de
+//  partagé à muter). selbstAntwortErlaubt / …AusSnap font `!en || now <= en` : faux pour tout `now`. Fiche bestaetigung-schicht-ohne-ende-1201.
+function f4NieAntwortbar() {
+  return new Date(-8.64e15);
 }

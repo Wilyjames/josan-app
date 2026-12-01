@@ -22,3 +22,16 @@
 **f2 — ce que voit l'utilisateur (le texte d'avant disait à tort « Speichern grisé »).** ZahlFeld ne grise un bouton que par `onGueltig`, et UrlaubTab (VerwaltungBereich.jsx, cases Anspruch/Genommen) ne le passe pas. Pendant la frappe hors borne : la case garde le texte tapé en rouge avec « Mindestens 0 » (ou « Mindestens -3 »), et le brouillon reçoit la valeur d'avant la saisie (ZahlFeld.jsx, branche « HORS BORNES » de onChange) ; « - » seul est une frappe en cours (rien n'est dit ni émis). Au blur : la case reprend la valeur d'avant, message « … — Wert unverändert ». Speichern reste actif et enregistre la valeur d'avant.
 
 **f3 — banc des événements, vrai Chromium.** `src/__tests__/mobil-b/zahlfeld-urlaub-ereignisse-chromium.test.js` (outil mod-gemeinsam-1111/_chromium.js) : frappe « - » puis « -3 », collage « -2,5 », signe moins U+2212, blur, case stockée « -3 » (« -9 » refusé, « -1 » accepté, ouvrir/fermer sans émission) — texte vu, aria-invalid, message et journal onChange, AUS contre AN.
+
+## Nachbesserung 2 (01.12, réserve M3 R2 — un refus ne réémet jamais une valeur arrondie)
+
+**Le défaut.** Au focus, ZahlFeld retenait comme « valeur d'avant » le texte AFFICHÉ relu (`punkt(lokal).p`, six décimales). Sur une case stockée `-0.1234567` (affichée « -0,123457 »), une frappe refusée (« -9 ») renvoyait `-0.123457` au brouillon par onChange (branche HORS BORNES) — et Speichern l'aurait enregistrée : une valeur stockée réécrite, arrondie. Même chose au blur d'une frappe illisible sous `zahlfeld:illisible_zurueck`.
+
+**Le correctif (sous la clé).**
+- `src/components/ZahlFeld.jsx` : prop neuve `vorherExakt` (défaut `false`). Avec elle, sur un champ contrôlé dont le texte est celui du magasin, la valeur d'avant est la valeur contrôlée EXACTE (`zahlAusWert(value)`), pas l'affichée relue. Sans elle : ligne d'hier, à l'identique. Aucun autre appelant ne la passe (épinglé).
+- `VerwaltungBereich.jsx`, cases Anspruch et Genommen : `vorherExakt={urlaubNichtNegativAn() || undefined}` — `undefined` sous AUS (hier).
+- `urlaubNichtNegativ.js` (`urlaubAngezeigt`) : la borne est min(affichée relue, stockée exacte, 0) — la valeur stockée elle-même est toujours au-dessus de sa borne (hier : min(affichée, 0) ; `-0.1234564` s'affiche « -0,123456 », borne `-0.123456`, la stockée en dessous). Pour `-0.1234567` la borne reste `-0.123457`.
+
+**Ce qui part dans onChange après un refus (AN) :** la valeur stockée exacte (`-0.1234567`), ou rien. AUS : inchangé.
+
+**Bancs (Nachbesserung 2).** `zahlfeld-urlaub-ereignisse-chromium.test.js` (cas « stockée -0.1234567, frappe -9 puis blur » : journal `["-0.1234567"]` ; un autre appelant sans la prop : `["-0.123457"]` comme hier) ; `urlaub-nicht-negativ.test.js` (borne de `-0.1234564`, prop sur les deux cases) ; `src/components/__tests__/m9-zahlfeld-vorher-exakt.test.jsx` (ZahlFeld avec/sans `vorherExakt`, hors bornes et blur HF4 ; aucun autre appelant) ; `audit18-abwesenheit-rest.test.js` (épinglage de la ligne). Les 49 bancs qui importent ZahlFeld : verts, sauf 6 cas des deux bancs `src/styles/refonte/__tests__/hint-*-chromium` déjà rouges sur la base train62 (numéros de ligne d'App.jsx).
