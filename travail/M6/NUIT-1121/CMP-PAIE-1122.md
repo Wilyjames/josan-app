@@ -1032,3 +1032,19 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - 30 md5 APRÈS égaux aux relectures, prod = staging ;
   - carte prod INCHANGÉE (1307) ; cmp IDENTIQUE (4b191f4a).
 - Ensuite : front, puis allumage de fuenf_maengel, schicht_ohne_ende, urlaub_nicht_negativ, leitstand (netz + zwilling), et motor avec testmodus (testmodus = verrou, simulation seule). Restent AUS : `netz:stufen_1201`, et tout passage de testmodus à false.
+
+## 01.12 00:12–01:17Z — train62 : front en prod, clés allumées, job cron du moteur
+- Front `m3/train62` @69f9b77129 (index-Cb2GN5l2.js) :
+  - staging 00:14Z : cmp IDENTIQUE, smoke iPhone 12 / Pixel 5 sans erreur ;
+  - prod 00:20Z : carte INCHANGÉE (1307), cmp 9686091ea6→ et 6fd747b3d7→69f9b77129 IDENTIQUE (4b191f4a).
+- Clés allumées (sg-m8, staging puis prod, avec un tag unique ; à chaque geste : cmp IDENTIQUE, +5 : 0 cloche, 0 erreur) :
+  - `ui:fuenf_maengel_1201` : 1307→1308 ;
+  - `bestaetigung:schicht_ohne_ende_1201` : 1308→1309 ;
+  - `urlaub:nicht_negativ_1201` : 1309→1310 ;
+  - `netz:leitstand_1201` et `zwilling:leitstand_1201`, ensemble : 1310→1312 ;
+  - `netz:testmodus_1201` et `netz:motor_1201`, ensemble : 1312→1314 (01:09Z). Le testmodus sert de verrou : la Leitung ne peut pas en sortir depuis l'app.
+- Job pg_cron `netz-motor` (*/15), posé selon la fiche netz-motor-1201 :
+  - staging 01:16:12Z (jobid 39), un passage à la main : lauf test, 0 cloche, 0 exécution, 1 dossier observé ; notifications 14304→14304 ;
+  - prod 01:16:34Z (jobid 33), un passage à la main : lauf test, 0 cloche, 0 exécution ; notifications 12104→12104 ;
+  - carte INCHANGÉE (1314 / 5c59e14ddcdf), cmp IDENTIQUE.
+- Restent AUS : `netz:stufen_1201`. testmodus=false reste exclu (relectures motor-2 et motor-3 : 4 semaines simulées, une décision écrite de la propriétaire, et motor-4 et steuerung-4 d'abord).
