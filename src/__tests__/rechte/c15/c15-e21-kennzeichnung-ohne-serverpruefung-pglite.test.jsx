@@ -33,6 +33,12 @@
 //    read_from[<clé>] = "an" ist (Saat: AUS). Wie eine C15-Tür, aber ohne Editor-Leser :
 //    ein solches Recht steht NICHT in SERVER_GEPRUEFT ; mit dem Schalter AN wird es gemessen.
 //    Eine Garde weiter unten (nach dem hat_recht) zählt NICHT : dann ist das Recht geprüft.
+//    M9 (01.12), DOCTRINE (décision M3 01.12) : DEUX formes admises, aucune migration posée n'est réécrite —
+//    (a) `if not coalesce((select c.value ->> '<clé>' = 'an' …), false) then …` et
+//    (b) `if coalesce((select c.value ->> '<clé>' …), '') <> 'an' then raise|return …` (T12_LEER_ZUERST) ;
+//    chacune a son test de mutants. FORME CANONIQUE pour toute migration NEUVE :
+//    `coalesce((select value->>'<clé>' from public.app_config where key='read_from'),'') = 'an'`
+//    (hier : seule la forme (a) était décrite)
 //  ② der Editor zeigt das Zeichen bei jedem anderen Sonderrecht, und nur dort ;
 //  ③ nichts anderes ändert sich: dieselben Haken, dieselbe Zahl.
 // ============================================================================
@@ -72,6 +78,13 @@ const SCHARF_IN_FIXTURE = Object.freeze([]);
 const TUER_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+(?:public\.)?c15_tuer_zu\(\s*'([a-z0-9_]+)'\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
 // ①c Erste Anweisung = die Garde der Form T12 (nur diese genaue Form ; A.mig …w1ht ①)
 const T12_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s*=\s*'an'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*false\s*\)\s+then\s+(?:return\b[^;]*|raise\s+exception\b[^;]*);(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;   // 30.11 (triage, décision M3) : la garde T12 sous forme « raise exception » (plus stricte que return, ex. urlaub_hausfeiertage_lesen 20261128420000 l.39-42) est reconnue
+// M9 (01.12) : la MÊME garde écrite « if coalesce((select c.value ->> '<clé>' from public.app_config c where c.key = 'read_from'), '') <> 'an' then raise|return » (NULL → '' ≠ 'an' : AUS, exactement comme T12) est reconnue — gespraech_termin_ma_anlegen (20261130170300, c828bf7a3c) et gespraech_termin_2_garde (20261130235100, 410b388165) appellent c15_e21_typ_recht derrière elle (hier : non reconnue, leurs droits antrag_krank/_urlaub/_sonstige comptés « prüft OHNE Tür ni clé »)
+const T12_LEER_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*''\s*\)\s*<>\s*'an'\s+then\s+(?:return\b[^;]*|raise\s+exception\b[^;]*);(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
+// M9 (01.12) : la FORME CANONIQUE des migrations neuves (doctrine M3 01.12), sans alias :
+// « coalesce((select value->>'<clé>' from public.app_config where key='read_from'),'') = 'an' », en garde
+// « if not (…) = 'an' then raise|return » ou « if (…) <> 'an' then raise|return » ; première instruction seulement (hier : non reconnue)
+const SEL_KANON = String.raw`coalesce\(\s*\(\s*select\s+(?:c\.)?value\s*->>\s*'([^']+)'\s+from\s+public\.app_config(?:\s+c)?\s+where\s+(?:c\.)?key\s*=\s*'read_from'\s*\)\s*,\s*''\s*\)`;
+const T12_KANON_ZUERST = new RegExp(String.raw`^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+(?:not\s+\(?\s*${SEL_KANON}\s*=\s*'an'\s*\)?|${SEL_KANON.replace("([^']+)", "([^']+)")}\s*<>\s*'an')\s+then\s+(?:return\b[^;]*|raise\s+exception\b[^;]*);(?:\s*--[^\n]*)?\s*end\s+if\s*;`, "i");
 
 beforeAll(async () => {
   const db = new PGlite({ extensions: { pgcrypto } });
@@ -100,7 +113,8 @@ beforeAll(async () => {
         (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')) offen,
         exists (select 1 from pg_trigger t where t.tgfoid = p.oid) trig
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows
-    .map((f) => ({ ...f, tuer: (f.prosrc.match(TUER_ZUERST) || [])[1] || null, rf: (f.prosrc.match(T12_ZUERST) || [])[1] || null,
+    .map((f) => ({ ...f, tuer: (f.prosrc.match(TUER_ZUERST) || [])[1] || null, rf: (f.prosrc.match(T12_ZUERST) || f.prosrc.match(T12_LEER_ZUERST) || ((m) => m && [m[0], m[1] || m[2]])(f.prosrc.match(T12_KANON_ZUERST)) || [])[1] || null,   // M9 (01.12) : + T12_LEER_ZUERST (hier : T12_ZUERST seul)
+     
       einstieg: f.offen || f.trig || ruf(f.proname).test(pols) }));
   rfSchluessel = [...new Set(funcs.map((f) => f.rf).filter(Boolean))].sort();
   const rfLesen = async () => new Map(await Promise.all(rfSchluessel.map(async (k) => [k,
@@ -220,6 +234,29 @@ describe("C15 · E21 · ①c read_from-Schalter der Form T12 (E7 432980, OUI M4,
     expect(KOPF + PRUEF + GARDE + "end", "Garde NACH dem hat_recht").not.toMatch(T12_ZUERST);
     expect(KOPF + GARDE.replace("= 'an'", "= 'ein'") + PRUEF + "end", "andere Form").not.toMatch(T12_ZUERST);
     expect(KOPF + GARDE.replace("c.key = 'read_from'", "c.key = 'andere'") + PRUEF + "end", "anderer Schlüssel").not.toMatch(T12_ZUERST);
+  });
+  // M9 (01.12) : la forme « coalesce(…, '') <> 'an' » (gespraech_termin_*, 20261130170300/235100), mêmes mutants
+  it("dieselbe Garde in der Form coalesce(…, '') <> 'an' : nur als ERSTE Anweisung, nur mit 'an' und read_from", () => {
+    const LEER = "if coalesce((select c.value ->> 'x:y' from public.app_config c where c.key = 'read_from'), '') <> 'an' then\n    raise exception 'aus' using errcode = '55000';\n  end if;\n";
+    expect((KOPF + LEER + PRUEF + "end").match(T12_LEER_ZUERST)?.[1]).toBe("x:y");
+    expect((KOPF + LEER.replace("raise exception 'aus' using errcode = '55000'", "return new") + PRUEF + "end").match(T12_LEER_ZUERST)?.[1]).toBe("x:y");
+    expect(KOPF + PRUEF + LEER + "end", "Garde NACH dem hat_recht").not.toMatch(T12_LEER_ZUERST);
+    expect(KOPF + LEER.replace("<> 'an'", "<> 'ein'") + PRUEF + "end", "andere Form").not.toMatch(T12_LEER_ZUERST);
+    expect(KOPF + LEER.replace("<> 'an'", "= 'an'") + PRUEF + "end", "umgekehrte Garde").not.toMatch(T12_LEER_ZUERST);
+    expect(KOPF + LEER.replace("c.key = 'read_from'", "c.key = 'andere'") + PRUEF + "end", "anderer Schlüssel").not.toMatch(T12_LEER_ZUERST);
+  });
+  // M9 (01.12) : la forme CANONIQUE des migrations neuves (doctrine M3), mêmes mutants
+  it("die kanonische Form coalesce((select value->>'…' from public.app_config where key='read_from'),'') : = 'an' (if not) oder <> 'an', nur als ERSTE Anweisung", () => {
+    const SEL = "coalesce((select value->>'x:y' from public.app_config where key='read_from'),'')";
+    const NICHT = `if not ${SEL} = 'an' then\n    raise exception 'aus' using errcode = '55000';\n  end if;\n`;
+    const UNGL = `if ${SEL} <> 'an' then\n    return null;\n  end if;\n`;
+    const treffer = (t) => { const m = t.match(T12_KANON_ZUERST); return m && (m[1] || m[2]); };
+    expect(treffer(KOPF + NICHT + PRUEF + "end")).toBe("x:y");
+    expect(treffer(KOPF + UNGL + PRUEF + "end")).toBe("x:y");
+    expect(KOPF + PRUEF + NICHT + "end", "Garde NACH dem hat_recht").not.toMatch(T12_KANON_ZUERST);
+    expect(KOPF + NICHT.replace("= 'an'", "= 'ein'") + PRUEF + "end", "andere Form").not.toMatch(T12_KANON_ZUERST);
+    expect(KOPF + NICHT.replace("if not ", "if ") + PRUEF + "end", "umgekehrte Garde").not.toMatch(T12_KANON_ZUERST);
+    expect(KOPF + NICHT.replace("key='read_from'", "key='andere'") + PRUEF + "end", "anderer Schlüssel").not.toMatch(T12_KANON_ZUERST);
   });
   it("432980 : sonder.note_korrigieren steht hinter read_from[notation:note_korrigieren_server], Saat AUS — NICHT in SERVER_GEPRUEFT", () => {
     expect(hinterRf.get("sonder.note_korrigieren")).toEqual(["notation:note_korrigieren_server"]);
