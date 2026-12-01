@@ -18,7 +18,7 @@ import { steuerungRepository as SREPO } from "../netzVorschlaege.js";
 import { simuliereEinstellung } from "../../../lib/zwilling/reglerSimulation.js";
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, STEUERUNG_TEXT,
-  STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel (hier : sans)
+  STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtTabelle } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle (hier : sans)
 
 const GRUPPEN = Object.freeze([["global", "Global"], ["signale", "Signale"], ["ablaeufe", "Abläufe und Schritte"], ["funktionen", "Funktionen"]]);
 const zahlText = (x) => (x === null || x === undefined ? "—" : String(x));
@@ -250,6 +250,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                   {gfSatz(ergebnis) ? <p className="tb-hinweis" data-steuerung-gf="rueckstand">{tt(gfSatz(ergebnis))}</p> : null}
                   {ergebnis.neu && ergebnis.neu.lohn_nur_gezaehlt ? <p className="tb-hinweis">{tt("Lohn-Einträge nur gezählt, nicht nachgespielt")}: {ergebnis.neu.lohn_nur_gezaehlt}</p> : null}
                   {sim && sim.zurueck ? <p className="tb-hinweis">{tt("Simuliert: Zurücksetzen auf Version")} {sim.zurueck}</p> : null}
+                  <SimulationsBericht tabelle={berichtTabelle(ergebnis, funktionen)} />{/* M9 (01.12) netz-simulationsbericht : jours × rôles, proposé et en vigueur (hier : sans) */}
                 </div>
               ) : null}
               <div data-anker="tagesbericht.netz.steuerung.versionen">
@@ -282,4 +283,56 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
 /** M9 (01.12) netz-steuerung-4 (2) : le résumé annoncé porte l'empreinte du verlauf simulé (le serveur la recalcule). */
 function mitStand(kurz, verlauf) {
   return verlauf && typeof verlauf.stand === "string" ? { ...kurz, verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : kurz;
+}
+
+// M9 (01.12) netz-simulationsbericht : styles INLINE (aucun CSS partagé) — une table simple, lisible à l'écran et à l'impression.
+const ZELLE = Object.freeze({ border: "1px solid #ccc", padding: "2px 6px", textAlign: "right", whiteSpace: "nowrap" });
+const KOPF = Object.freeze({ ...ZELLE, textAlign: "left", fontWeight: 600 });
+const zelleText = (alt, neu) => (alt === neu ? String(neu) : `${neu} (${tt("bisher")} ${alt})`);
+const drucken = () => { if (typeof window !== "undefined" && typeof window.print === "function") window.print(); };
+
+/** M9 (01.12) netz-simulationsbericht : « Simulationsbericht (4 Wochen) » — les cloches qui sonneraient, par jour et par rôle,
+ *  avec le réglage proposé et, en regard, le réglage en vigueur ; totaux ; un bouton « Drucken ». */
+function SimulationsBericht({ tabelle }) {
+  if (!tabelle) return null;
+  const t = tabelle;
+  return (
+    <div data-anker="tagesbericht.netz.steuerung.bericht">
+      <h4>{tt("Simulationsbericht (4 Wochen)")}</h4>
+      <p className="tb-hinweis">{tt("Nachgespielt")}: {t.von} – {t.bis} · {tt(t.satz)}</p>
+      <p className="tb-hinweis" data-steuerung-herkunft="bericht">{tt(STEUERUNG_TEXT.zahlen_browser)}</p>
+      <p className="tb-hinweis">{tt("Zahl = vorgeschlagene Einstellung; in Klammern die geltende Einstellung, wenn sie abweicht.")}</p>
+      <p className="tb-hinweis" data-steuerung-bericht="gesamt">{tt("Glocken gesamt")}: {zelleText(t.gesamt.alt, t.gesamt.neu)}</p>
+      {t.spalten.length ? (
+        <div style={{ overflowX: "auto", maxWidth: "100%" }}>
+          <table style={{ borderCollapse: "collapse", fontSize: "0.85em" }}>
+            <thead>
+              <tr>
+                <th style={KOPF}>{tt("Tag")}</th>
+                {t.spalten.map((s) => <th key={s.rolle} style={KOPF}>{tt(s.text)}</th>)}
+                <th style={KOPF}>{tt("Summe")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.zeilen.map((z) => (
+                <tr key={z.tag} data-steuerung-bericht-tag={z.tag} style={z.werktag ? undefined : { color: "#777" }}>
+                  <th style={KOPF}>{z.text}</th>
+                  {z.zellen.map((c, i) => <td key={t.spalten[i].rolle} style={ZELLE}>{zelleText(c.alt, c.neu)}</td>)}
+                  <td style={{ ...ZELLE, fontWeight: 600 }}>{zelleText(z.summe.alt, z.summe.neu)}</td>
+                </tr>
+              ))}
+              <tr data-steuerung-bericht-tag="summe">
+                <th style={KOPF}>{tt("Summe")}</th>
+                {t.spalten.map((s) => <td key={s.rolle} style={{ ...ZELLE, fontWeight: 600 }}>{zelleText(s.alt, s.neu)}</td>)}
+                <td style={{ ...ZELLE, fontWeight: 600 }}>{zelleText(t.gesamt.alt, t.gesamt.neu)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      ) : <p className="tb-hinweis">{tt("In den vier Wochen hätte keine Glocke geläutet — weder mit der geltenden noch mit der vorgeschlagenen Einstellung.")}</p>}
+      <div className="tb-ablauf-aktion">
+        <button type="button" className="tb-knopf" data-steuerung-geste="drucken" onClick={drucken}>{tt("Drucken")}</button>
+      </div>
+    </div>
+  );
 }

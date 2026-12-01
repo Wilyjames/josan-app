@@ -277,3 +277,26 @@ export function zurueckZiel(verlauf, eintrag) {
   return { neu: { werte: { ...zielWerte, schutz_extra: extra }, stufen: [...zielStufen.map((z) => ({ ...z })), ...spaeter] },
     p_werte: istObj(e.werte) ? e.werte : {}, p_stufen: zielStufen };
 }
+
+// M9 (01.12) netz-simulationsbericht : le rapport « jours × rôles » du jumeau (simuliereEinstellung(…).bericht), en mots.
+const WOCHENTAG = Object.freeze(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]);
+const UUID_TEXT = /[0-9A-Fa-f]{8}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{12}/g;
+const tagText = (tag) => { const [y, m, d] = String(tag).split("-").map(Number); return `${WOCHENTAG[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`; };
+const modusSatz = (k) => (k && k.modus === "test" ? "Testmodus: gezählt wird, was läuten würde (Stufe 2 und 3)" : "gezählt werden Glocken, die geläutet hätten");
+
+/** M9 (01.12) netz-simulationsbericht : la table de l'écran — colonnes = rôles (jamais une personne), lignes = jours de la
+ *  fenêtre ; chaque case { alt, neu } ; null sans rapport. `funktionen` : [{ id, name }] pour un libellé lisible. */
+export function berichtTabelle(sim, funktionen = []) {
+  const b = sim && istObj(sim.bericht) ? sim.bericht : null;
+  if (!b || !Array.isArray(b.empfaenger) || !Array.isArray(b.glockenProTag)) return null;
+  const namen = new Map((Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id).map((f) => [f.id, txt(f.name)]));
+  const fName = (f) => namen.get(f) || (f == null ? "?" : String(f).replace(UUID_TEXT, "?"));
+  const rolleText = (e) => (e.art === "gf" ? "Geschäftsführung" : e.art === "leitung" ? "Leitung"
+    : `${e.art === "vertretung" ? "Vertretung" : "Träger"} · ${fName(e.funktion)}`);
+  const spalten = b.empfaenger.map((e) => ({ rolle: e.rolle, text: rolleText(e), alt: e.alt, neu: e.neu, diff: e.diff }));
+  const zeilen = b.glockenProTag.map((t) => ({ tag: t.tag, text: tagText(t.tag), werktag: t.werktag !== false,
+    zellen: spalten.map((s) => ({ alt: (t.alt || {})[s.rolle] || 0, neu: (t.neu || {})[s.rolle] || 0 })), summe: t.summe }));
+  const satz = `Glocken je Tag und Empfänger-Rolle (keine Personen; die Geschäftsführung zählt als eine Glocke). Neu: ${modusSatz(b.neu)}`
+    + (b.alt && b.neu && b.alt.modus !== b.neu.modus ? `; bisher: ${modusSatz(b.alt)}` : "") + ".";
+  return { von: b.von, bis: b.bis, spalten, zeilen, gesamt: b.gesamt, satz };
+}

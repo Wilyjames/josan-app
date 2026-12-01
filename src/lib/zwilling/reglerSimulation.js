@@ -66,6 +66,16 @@
 //   (nr), anlass (et quelle en ⓓ) sans ses uuid ni ses jetons pt_… (`ohneKennung`), puis en ⓖ aktion et palier ; l'id ne
 //   départage plus que deux lignes qui ne diffèrent QUE par un uuid (le jumeau y garde l'ordre de création).
 
+//  NETZ-SIMULATIONSBERICHT (M9, 01.12 — rapport client, aucune décision changée) : `rejoue(…).bericht` = les cloches par jour
+//   de Berlin (« YYYY-MM-DD », chaque jour calendaire de la fenêtre von…stichtag, `werktag` marqué) et par destinataire-RÔLE
+//   (traeger:<funktion>, vertretung:<funktion>, traeger:<leitung_funktion> = Leitung, gf) — jamais une personne, jamais un
+//   uuid (un uuid égaré devient « ? » ; les jetons pt_… restent tels quels). La carte lue suit le mode du rejeu lui-même :
+//   mode TEST (le réglage, ou la décision écrite absente) → proEmpfaengerTagSim = « würde läuten » (relais et rappels de
+//   niveau ≥ 2 avec destinataire, plafond par destinataire et par jour appliqué aux rappels — le compteur wuerde_laeuten du
+//   moteur, par rôle) ; mode RÉEL → proEmpfaengerTag = cloches sonnées par ⓖ ou par un « ja » humain (plafonds tenus).
+//   Unité : UNE cloche par geste et par rôle (la GF entière = une, comme le plafond C) ; d'où gesamt ≠ wuerde_laeuten
+//   (destinataires) quand gf_anzahl > 1. `simuliereEinstellung(…).bericht` : en vigueur (alt) et proposé (neu) côte à côte.
+
 //  PUR : ni React, ni I/O, ni horloge (le `stichtag` est passé ; les jours de Berlin par Intl). Ids, dates, nombres.
 // ============================================================
 
@@ -556,7 +566,8 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       }
     }
   }
-  return { summe: summieren({ aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs, maxE, lohn: lohnGezaehlt(verlauf) }), aktionen: aktionen.map(aktionAus) };   // M9 (01.12) netz-steuerung-4 (9)/(1) : + maxE, lohn (hier : sans)
+  return { summe: summieren({ aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs, maxE, lohn: lohnGezaehlt(verlauf) }), aktionen: aktionen.map(aktionAus),   // M9 (01.12) netz-steuerung-4 (9)/(1) : + maxE, lohn (hier : sans)
+    bericht: glockenBericht(test ? proEmpfaengerTagSim : proEmpfaengerTag, { test, von, stichtag, kal, maxE, leitung: w.leitung_funktion }) };   // M9 (01.12) netz-simulationsbericht : les cloches par jour × rôle, lues APRÈS le rejeu (hier : sans bericht)
 }
 
 function aktionAus(a) {
@@ -697,6 +708,7 @@ export function simuliereEinstellung(verlauf, aktuelleEinstellung, neueEinstellu
     stufen: stufenWechsel(v, basis, neueEinstellung || basis, { stufenSchalter, gesten: [...a.aktionen, ...n.aktionen] }),
     geaendert: geaendert.sort((x, y) => x.schluessel.localeCompare(y.schluessel)),
     aktionen: { alt: a.aktionen, neu: n.aktionen },
+    bericht: berichtVergleich(a.bericht, n.bericht),   // M9 (01.12) netz-simulationsbericht : en vigueur et proposé, côte à côte (hier : sans)
   };
 }
 
@@ -762,4 +774,69 @@ function ohneUuid(a, b, ...felder) {
 // netz_motor_testmodus(). Absente (verlauf d'avant 004100, jeu de banc) : le réglage décide seul, comme avant.
 function echtbetriebVerweigert(verlauf) {
   return !!(verlauf && verlauf.schalter && verlauf.schalter.echtbetrieb_freigabe === false);
+}
+
+// M9 (01.12) netz-simulationsbericht : un uuid (forme de netz_zwilling_pseudo) n'entre jamais dans le rapport ; pt_… gardé.
+const UUID_IM_TEXT = /[0-9A-Fa-f]{8}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{12}/g;
+const RANG_ART = Object.freeze({ traeger: 0, vertretung: 1, leitung: 2, gf: 3 });
+
+/** M9 (01.12) netz-simulationsbericht : la carte « tag|rôle » → cloches d'UN rejeu, en rapport lisible (jours × rôles). */
+function glockenBericht(karte, { test, von, stichtag, kal, maxE, leitung }) {
+  const proTag = new Map();
+  for (let d = von, i = 0; d <= stichtag && i < 400; d = tagPlus(d, 1), i += 1) proTag.set(d, {});
+  const emp = new Map();
+  let gesamt = 0;
+  for (const [k, n] of karte) {
+    const i = k.indexOf("|"); const tag = k.slice(0, i);
+    const rolle = k.slice(i + 1).replace(UUID_IM_TEXT, "?");
+    if (!proTag.has(tag)) proTag.set(tag, {});
+    const t = proTag.get(tag); t[rolle] = (t[rolle] || 0) + n;
+    if (!emp.has(rolle)) emp.set(rolle, { ...rolleTeile(rolle, leitung), summe: 0, max_pro_tag: 0, tage_am_limit: 0 });
+    gesamt += n;
+  }
+  const tage = [...proTag.keys()].sort().map((tag) => {
+    const pro = proTag.get(tag);
+    let summe = 0;
+    for (const [rolle, n] of Object.entries(pro)) {
+      const e = emp.get(rolle); e.summe += n; e.max_pro_tag = Math.max(e.max_pro_tag, n); if (n >= maxE) e.tage_am_limit += 1;
+      summe += n;
+    }
+    return { tag, werktag: kal.werktag(tag), pro_empfaenger: pro, summe };
+  });
+  const empfaenger = [...emp.values()].sort(rolleOrd);
+  for (const t of tage) t.pro_empfaenger = Object.fromEntries(empfaenger.filter((e) => e.rolle in t.pro_empfaenger).map((e) => [e.rolle, t.pro_empfaenger[e.rolle]]));   // ordre stable : celui des rôles
+  return { modus: test ? "test" : "echt", zaehlt: test ? "wuerde_laeuten" : "gelaeutet", einheit: "glocke_je_rolle", limit: maxE,
+    von, bis: stichtag, empfaenger, glockenProTag: tage, gesamt };
+}
+
+/** M9 (01.12) netz-simulationsbericht : rôle → { rolle, art (traeger | vertretung | leitung | gf), funktion }. */
+function rolleTeile(rolle, leitung) {
+  if (rolle === "gf") return { rolle, art: "gf", funktion: null };
+  const l = String(leitung ?? "").replace(UUID_IM_TEXT, "?");
+  if (rolle === `traeger:${l}`) return { rolle, art: "leitung", funktion: l };
+  const i = rolle.indexOf(":");
+  return { rolle, art: rolle.slice(0, i), funktion: rolle.slice(i + 1) };
+}
+function rolleOrd(a, b) {
+  return (RANG_ART[a.art] ?? 9) - (RANG_ART[b.art] ?? 9) || (a.funktion || "").localeCompare(b.funktion || "") || a.rolle.localeCompare(b.rolle);
+}
+
+/** M9 (01.12) netz-simulationsbericht : le réglage en vigueur (alt) et le proposé (neu), jour par jour et rôle par rôle. */
+function berichtVergleich(alt, neu) {
+  const rollen = new Map();
+  for (const e of [...alt.empfaenger, ...neu.empfaenger]) if (!rollen.has(e.rolle)) rollen.set(e.rolle, { rolle: e.rolle, art: e.art, funktion: e.funktion });
+  const summeVon = (b, rolle) => { const e = b.empfaenger.find((x) => x.rolle === rolle); return e ? e.summe : 0; };
+  const empfaenger = [...rollen.values()].sort(rolleOrd).map((r) => {
+    const a = summeVon(alt, r.rolle); const n = summeVon(neu, r.rolle);
+    return { ...r, alt: a, neu: n, diff: n - a };
+  });
+  const aTag = new Map(alt.glockenProTag.map((t) => [t.tag, t])); const nTag = new Map(neu.glockenProTag.map((t) => [t.tag, t]));
+  const glockenProTag = [...new Set([...aTag.keys(), ...nTag.keys()])].sort().map((tag) => {
+    const a = aTag.get(tag); const n = nTag.get(tag);
+    const sa = a ? a.summe : 0; const sn = n ? n.summe : 0;
+    return { tag, werktag: (n || a).werktag, alt: a ? a.pro_empfaenger : {}, neu: n ? n.pro_empfaenger : {}, summe: { alt: sa, neu: sn, diff: sn - sa } };
+  });
+  const kopf = (b) => ({ modus: b.modus, zaehlt: b.zaehlt, limit: b.limit, gesamt: b.gesamt });
+  return { von: neu.von, bis: neu.bis, einheit: neu.einheit, alt: kopf(alt), neu: kopf(neu), empfaenger, glockenProTag,
+    gesamt: { alt: alt.gesamt, neu: neu.gesamt, diff: neu.gesamt - alt.gesamt } };
 }

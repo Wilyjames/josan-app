@@ -206,7 +206,7 @@ describe("NETZ · Steuerung des Netzes — l'écran", () => {
     await geste(r, "simulieren")[0].props.onClick();
     r = zeichnen(el);
     expect(anker(r, "tagesbericht.netz.steuerung.ergebnis")).toMatch(BROWSER);   // près du résultat de simulation
-    expect(r.finde((k) => k.props["data-steuerung-herkunft"]).map((k) => k.props["data-steuerung-herkunft"])).toEqual(["ergebnis", "versionen"]);
+    expect(r.finde((k) => k.props["data-steuerung-herkunft"]).map((k) => k.props["data-steuerung-herkunft"])).toEqual(["ergebnis", "bericht", "versionen"]);   // M9 (01.12) netz-simulationsbericht : le rapport jours × rôles porte sa propre phrase, imprimable (hier : ["ergebnis", "versionen"])
     // historique vide : pas de phrase
     zuruecksetzen();
     const { r: r2 } = await offen(repoMit({ versionen: async () => ({ version: 1, mit_momentaufnahme: false, liste: [] }) }));
