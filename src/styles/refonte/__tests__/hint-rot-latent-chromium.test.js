@@ -533,8 +533,22 @@ describe("④ PAIE (avenant 30.11) : les racines de paie latentes", () => {
       const b = r.befund();
       expect(b.ab, "le point de départ est bien parcouru").toBe(true);
       expect(b.n, "le parcours atteint bien quelque chose").toBeGreaterThan(5);
-      expect(b.rot, `${r.name} : un .hint.rot est apparu sous une racine de paie LATENTE (${r.regel} l'écrase) — le mesurer, le corriger dans la feuille sœur`).toEqual([]);
-      expect(b.zahl, `${r.name} : un ZahlFeld (span.hint.rot) est apparu — le mesurer`).toEqual([]);
+      const aus = AUSNAHME_PAIE[r.name] || { rot: [], zahl: [] };   // M9 (01.12) : l'unique exception nommée, décision M3 (hier : [] pour les deux racines)
+      expect(b.rot, `${r.name} : un .hint.rot est apparu sous une racine de paie LATENTE (${r.regel} l'écrase) — le mesurer, le corriger dans la feuille sœur`).toEqual(aus.rot);   // M9 (01.12) : toute AUTRE .hint.rot reste rouge (hier : toEqual([]))
+      expect(b.zahl, `${r.name} : un ZahlFeld (span.hint.rot) est apparu — le mesurer`).toEqual(aus.zahl);   // M9 (01.12) : seuls les trois appels nommés (hier : toEqual([]))
     });
   }
 });
+
+// M3 01.12 : erreur de saisie, visible par décision, avenant PAIE inchangé.
+// L'UNIQUE exception de ④ PAIE : le span.hint.rot de ZahlFeld (src/components/ZahlFeld.jsx:101, `hint rot zahl-feld-fehler`)
+// sous .rf-personal-urlaub, aux trois cases Anspruch / Genommen / Übertrag de UrlaubTab (8a42010c30, MOBIL-B P2-7). Un message
+// d'erreur de SAISIE dans une case de congés doit rester visible : le cacher nuit à la justesse de la paie. Mesuré dans
+// hint-rot-urlaub-zahlfeld-chromium (non écrasé par personal.js:24 ; coupé par le nowrap de td.r, repli sous
+// ui:fuenf_maengel_1201). Toute autre .hint.rot, ou tout autre ZahlFeld, sous une racine de paie reste ROUGE.
+const AUSNAHME_PAIE = {
+  ".rf-personal-urlaub (UrlaubTab)": {
+    rot: [ZF],
+    zahl: [`${VB}:2096`, `${VB}:2097`, `${VB}:2098`],   // Anspruch, Genommen, Übertrag
+  },
+};
