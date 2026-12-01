@@ -1079,3 +1079,9 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Prod : carte INCHANGÉE ; cmp IDENTIQUE (4b191f4a) ; +5 : 0 notification.
 - Clés allumées (tag netz-sim-1201, staging puis prod) : netz:zwilling_verlauf_1201, netz:steuerung_1201, zwilling:steuerung_1201, netz:leitung_entscheid_1201, netz:leitung_bildschirm_1201. read_from prod passe de 1314 à 1319 (6b33bef892a8), carte = cible, cmp IDENTIQUE. +5 : 0 erreur. Les 24 cloches des 30 dernières minutes sont toutes de type kraftstoff/tankbeleg (activité humaine) ; aucun geste réel du moteur (testmodus = true).
 - Restent AUS : netz:echtbetrieb_freigabe et netz:stufen_1201. Décision de la propriétaire : le réel attend l'écran Leitung (posé) ET la simulation de 4 semaines (rapport au train66).
+
+## M3 · train66 (01.12, 13:13Z) en prod
+- Front m3/train66 @b52af8f817 (bundle index-DM7KfRa0.js), base 6ab358dfa9 : netz-simulationsbericht + Echtbetrieb (simuliert) + simulationsbericht-2 (limites à l'écran, impression), tout relu GO. Pas de migration.
+- Bancs zwilling + tagesbericht 225 fichiers / 3548 tests verts UTC et Berlin ; build 140.
+- Staging cmp IDENTIQUE, smoke sans erreur. Prod : carte INCHANGÉE (1319 / 6b33bef892a8), cmp IDENTIQUE (4b191f4a), +5 : 12 tankbeleg_eingereicht (activité humaine), 0 geste moteur.
+- Décision propriétaire 13:00Z : « ce que j'ai refusé n'allume pas ». Restent AUS : planung:arbzg_streng, d8:arbzg_zeilen, planung:woche_archivieren, tagesbericht:datenschutz, tagesbericht:aufbewahrung_loeschen, netz:stufen_1201, netz:echtbetrieb_freigabe.
