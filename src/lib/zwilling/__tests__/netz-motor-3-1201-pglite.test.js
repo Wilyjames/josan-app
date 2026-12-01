@@ -28,8 +28,10 @@ const T32 = lies("migrations", "20261201003200_netz_steuerung_tor.sql");
 const T34 = lies("migrations", "20261201003400_netz_steuerung_4.sql");   // M9 (01.12) netz-steuerung-4 : les setters, garde par jeton (hier : absent)
 const N35 = lies("migrations", "20261201003500_netz_motor_schutz_4.sql");   // M9 (01.12) netz-steuerung-4 (7) : schutz HU-AU / HU+AU (hier : absent)
 const N36 = lies("migrations", "20261201003600_netz_motor_lauf_4.sql");   // M9 (01.12) netz-steuerung-4 (8) : ticken (hier : absent)
+const N40 = lies("migrations", "20261201004000_netz_motor_lauf_6.sql");   // M9 (01.12) netz-steuerung-6 (3) : ticken, départage sans uuid (hier : absent)
+const T39 = lies("migrations", "20261201003900_netz_steuerung_6.sql");   // M9 (01.12) netz-steuerung-6 (1)/(2) : le setter, refus uuid et testmodus=false (hier : absent)
 /** M9 (01.12) netz-steuerung-4 : le corps en vigueur d'une fonction que motor-3 a posée, redéfinie depuis par 003500 / 003600 */
-const posiert = (name, neu) => korpus(N36, name) ?? korpus(N35, name) ?? korpus(neu, name);   // M9 (01.12) lot E : la garde de la Steuerung, posée après motor-3 (hier : absent)
+const posiert = (name, neu) => korpus(N40, name) ?? korpus(N36, name) ?? korpus(N35, name) ?? korpus(neu, name);   // M9 (01.12) netz-steuerung-6 : 004000 redéfinit ticken après 003600 (hier : sans N40)   // M9 (01.12) lot E : la garde de la Steuerung, posée après motor-3 (hier : absent)
 const N15 = lies("migrations", "20261201001500_netz_motor_schutz_einstellungen_3.sql");
 const N16 = lies("migrations", "20261201001600_netz_motor_lauf_reserven_3.sql");
 const I15 = lies("rollback", "20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql");
@@ -286,7 +288,7 @@ describe("NETZ · moteur, réserves M3 sur motor-2 (20261201001500, 001600)", ()
     expect(await setzen({ max_glocken_pro_empfaenger_tag: 3 })).toMatchObject({ werte: { max_glocken_pro_empfaenger_tag: 3 } });
     expect(await setzen({ max_glocken_pro_empfaenger_tag_x: 3 })).toMatch(/^22023 /);
     expect((await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_einstellungen_setzen(jsonb,text,integer)'::regprocedure")).s)
-      .toBe(korpus(T34, "netz_motor_einstellungen_setzen") || korpus(T32, "netz_motor_einstellungen_setzen") || korpus(N13, "netz_motor_einstellungen_setzen"));   // M9 (01.12) netz-steuerung-4 : 003400 repose le setter, garde par jeton (hier : T32 || N13)   // M9 (01.12) lot E sur motor-3 : 003200 (s'il est là) pose le corps de 001300 + sa ligne de garde ; motor-3 ne le redéfinit pas (hier : korpus(N13, …) seul)
+      .toBe(korpus(T39, "netz_motor_einstellungen_setzen") || korpus(T34, "netz_motor_einstellungen_setzen") || korpus(T32, "netz_motor_einstellungen_setzen") || korpus(N13, "netz_motor_einstellungen_setzen"));   // M9 (01.12) netz-steuerung-4 : 003400 repose le setter, garde par jeton (hier : T32 || N13)   // M9 (01.12) lot E sur motor-3 : 003200 (s'il est là) pose le corps de 001300 + sa ligne de garde ; motor-3 ne le redéfinit pas (hier : korpus(N13, …) seul)
     const messung = {};
     for (const [nGF, maxLauf, ab] of [[2, 10, 20], [5, 4, 40]]) {   // (des jours à part : les compteurs du jour des autres cas ne s'y mêlent pas)
       await ausgang({ "netz:testmodus_1201": "aus", "netz:stufen_1201": "aus" });
@@ -410,7 +412,7 @@ describe("NETZ · moteur, réserves M3 sur motor-2 (20261201001500, 001600)", ()
     await q(`update public.netz_motor_aktionen set fakt_weg_am = null, schluessel = case when schluessel like 'halt:%' then 'banc-' || schluessel else schluessel end,
       zustand = case when aktion = 'schliessen' and zustand in ('eingespruch', 'abgelehnt') then 'hinfaellig' else zustand end`);
     await q("update public.netz_motor_vorgaenge set grund = 'banc' where grund in ('nicht_verfolgt', 'wieder_offen')");
-    for (const inv of [lies("rollback", "20261201003600_netz_motor_lauf_4_inverse.sql"), lies("rollback", "20261201003500_netz_motor_schutz_4_inverse.sql")]) if (inv) await db.exec(inv);   // M9 (01.12) netz-steuerung-4 : leurs inverses d'abord
+    for (const inv of [lies("migrations", "20261201004000_netz_motor_lauf_6.sql") && lies("rollback", "20261201004000_netz_motor_lauf_6_inverse.sql"), lies("rollback", "20261201003600_netz_motor_lauf_4_inverse.sql"), lies("rollback", "20261201003500_netz_motor_schutz_4_inverse.sql")]) if (inv) await db.exec(inv);   // M9 (01.12) netz-steuerung-4 : leurs inverses d'abord
     await db.exec(I16); await db.exec(I15);
     for (const [name, [alt]] of Object.entries(NEU)) {
       expect((await eins("select prosrc s from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1", [name])).s, name)

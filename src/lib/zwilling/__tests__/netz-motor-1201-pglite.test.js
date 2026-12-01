@@ -182,6 +182,7 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     expect((await als("chefin", "select public.tagesbericht_netz_vorschlaege_lesen() r")).map((v) => v.id)).toContain(id);
     expect(await ticken()).toMatchObject({ lauf: "test", neu: 0 });   // rejeu : rien de neuf
     // la clé force le mode test même si le réglage l'éteint
+    await schalter({ "netz:echtbetrieb_freigabe": "an" });   // M9 (01.12) netz-steuerung-6 (2) : testmodus=false exige la décision écrite (hier : sans)
     expect(await als("chefin", "select public.netz_motor_einstellungen_setzen('{\"testmodus\": false}'::jsonb, 'essai', 1) r")).toMatchObject({ version: 2 });
     await schalter({ "netz:testmodus_1201": "an" });
     expect((await eins("select public.netz_motor_testmodus() t")).t).toBe(true);

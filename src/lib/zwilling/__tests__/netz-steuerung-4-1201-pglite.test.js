@@ -36,6 +36,8 @@ const I34 = lies("rollback", "20261201003400_netz_steuerung_4_inverse.sql");
 const I35 = lies("rollback", "20261201003500_netz_motor_schutz_4_inverse.sql");
 const I36 = lies("rollback", "20261201003600_netz_motor_lauf_4_inverse.sql");
 const I37 = lies("migrations", "20261201003700_netz_steuerung_5.sql") ? lies("rollback", "20261201003700_netz_steuerung_5_inverse.sql") : "";   // M9 (01.12) netz-steuerung-5 : l'inverse de 003400 refuse tant que 003700 est posée
+const I39 = lies("migrations", "20261201003900_netz_steuerung_6.sql") ? lies("rollback", "20261201003900_netz_steuerung_6_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 : les inverses de 003400 / 003300 refusent tant que 003900 est posée
+const I40 = lies("migrations", "20261201004000_netz_motor_lauf_6.sql") ? lies("rollback", "20261201004000_netz_motor_lauf_6_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 : l'inverse de 003600 refuse tant que 004000 est posée
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
   if (i < 0) return null;
@@ -287,6 +289,7 @@ describe("NETZ · netz-steuerung-4 — inverses", () => {
     expect((await ex(I33))?.code).toBe("55000");   // la clé verlauf est an
     await schalter({ "netz:zwilling_verlauf_1201": "aus" });
     expect((await ex(I33))?.message).toMatch(/003400/);   // la Steuerung lit encore l'empreinte
+    for (const inv of [I40, I39]) if (inv) expect(await ex(inv)).toBeNull();   // M9 (01.12) netz-steuerung-6 : 004000 puis 003900 d'abord (hier : sans)
     if (I37) expect(await ex(I37)).toBeNull();   // M9 (01.12) netz-steuerung-5 : 003700 d'abord (hier : sans)
     for (const inv of [I36, I35, I34, I33]) expect(await ex(inv)).toBeNull();
     const body = async (sig) => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [sig])).s;

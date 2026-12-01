@@ -25,6 +25,7 @@ const M31 = lies("migrations", "20261201003100_netz_steuerung.sql");
 const M34 = lies("migrations", "20261201003400_netz_steuerung_4.sql");
 const I34 = lies("rollback", "20261201003400_netz_steuerung_4_inverse.sql");
 const I37 = lies("rollback", "20261201003700_netz_steuerung_5_inverse.sql");
+const I39 = lies("migrations", "20261201003900_netz_steuerung_6.sql") ? lies("rollback", "20261201003900_netz_steuerung_6_inverse.sql") : "";   // M9 (01.12) netz-steuerung-6 : l'inverse de 003400 refuse tant que 003900 est posée
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
   if (i < 0) return null;
@@ -157,6 +158,11 @@ describe("NETZ · netz-steuerung-5 — (a) empreinte, nombres et réglage journa
     expect(await body("public.netz_steuerung_zurueck(integer,text,uuid)")).toBe(korpus(M34, "netz_steuerung_zurueck"));
     expect(await body("public.netz_steuerung_versionen()")).toBe(korpus(M31, "netz_steuerung_versionen"));
     expect((await eins("select count(*)::int n from public.netz_steuerung_versionen where simuliert_werte is not null")).n).toBe(3);   // anwenden ×2 + retour simulé : rien effacé
+    if (I39) {   // M9 (01.12) netz-steuerung-6 : 003900 d'abord, toutes clés netz:* éteintes (hier : sans)
+      expect((await ex(I34))?.message).toMatch(/003900/);
+      await q("update public.app_config set value = (select coalesce(jsonb_object_agg(k.key, case when k.key like 'netz:%' then to_jsonb('aus'::text) else k.value end), '{}'::jsonb) from jsonb_each(value) k) where key = 'read_from'");
+      expect(await ex(I39)).toBeNull();
+    }
     expect(await ex(I34)).toBeNull();   // l'ordre tenu : 003700, puis 003400
   });
 });

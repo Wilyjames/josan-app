@@ -60,6 +60,12 @@
 //   égalité suit l'ordre de ⓕ (échéance, id de l'étape) ; (9) summe.glocken.gf : jours où la GF sonne pendant un arriéré,
 //   cloches par jour (au plus), jours à la limite par destinataire.
 
+//  NETZ-STEUERUNG-6 (M9, 01.12 — 20261201003900 / 004000) : (1) `einstellungen.werte` du verlauf est pseudonymisé par le
+//   même sel (un schutz_extra portant un uuid devient le jeton du signal : schutzVon juge à l'identique) ; (3) 8c — à
+//   égalité de temps, ⓒ ⓓ ⓕ ⓖ départagent par un critère SANS uuid, le même que netz_motor_ticken 004000 : Ablauf, étape
+//   (nr), anlass (et quelle en ⓓ) sans ses uuid ni ses jetons pt_… (`ohneKennung`), puis en ⓖ aktion et palier ; l'id ne
+//   départage plus que deux lignes qui ne diffèrent QUE par un uuid (le jumeau y garde l'ordre de création).
+
 //  PUR : ni React, ni I/O, ni horloge (le `stichtag` est passé ; les jours de Berlin par Intl). Ids, dates, nombres.
 // ============================================================
 
@@ -301,7 +307,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const beobachtbar = hist.vorgaenge.filter((v) => v.herkunft === "dossier" && ms(v.eroeffnet_am) !== null && ms(v.eroeffnet_am) >= startMs)
     .sort((a, b) => ms(a.eroeffnet_am) - ms(b.eroeffnet_am) || String(a.id).localeCompare(String(b.id)));
   const vorschlaege = hist.vorschlaege.filter((p) => ms(p.erstellt_am) !== null && ms(p.erstellt_am) >= startMs)
-    .sort((a, b) => ms(a.erstellt_am) - ms(b.erstellt_am) || String(a.id).localeCompare(String(b.id)));
+    .sort((a, b) => ms(a.erstellt_am) - ms(b.erstellt_am) || ohneUuid(a, b, "ablauf_id", "nr", "anlass", "quelle") || String(a.id).localeCompare(String(b.id)));   // M9 (01.12) netz-steuerung-6 (3) : comme ⓓ de netz_motor_ticken 004000 (hier : l'id seul à égalité)
 
   const empfaengerDa = (palier, funktion, tag) => {
     const f = hist.funktionen.get(funktion);
@@ -469,7 +475,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
         frist: kal.plus(heute, s ? s.frist : 0), eroeffnet: T, herkunft: "dossier", vorschlagId: null, vorStart: false });
     }
     // ⓒ fermeture observée
-    const offen = [...steps.values()].filter((s) => s.offen).sort((a, b) => a.eroeffnet - b.eroeffnet || a.id.localeCompare(b.id));
+    const offen = [...steps.values()].filter((s) => s.offen).sort((a, b) => a.eroeffnet - b.eroeffnet || ohneUuid(a, b, "ablauf", "nr", "anlass") || a.id.localeCompare(b.id));   // M9 (01.12) netz-steuerung-6 (3) : comme ⓒ de netz_motor_ticken 004000 (hier : l'id seul à égalité)
     for (const st of offen) {
       if (!st.ende || st.ende.unbekannt || st.ende.grund === "mensch") continue;
       // M9 (01.12) gleichlauf motor-3 A : une fermeture refusée laisse l'étape ouverte ; elle n'est reproposée que sur un FAIT NOUVEAU —
@@ -501,7 +507,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     }
     // ⓕ escalade
     const mitFrist = [...steps.values()].filter((s) => s.offen && s.frist)   // M9 (01.12) gleichlauf motor-3 C : le rang de l'arriéré se compte sur TOUTES les étapes ouvertes (hier : sans les « ende_unbekannt »)
-      .sort((a, b) => (a.frist < b.frist ? -1 : a.frist > b.frist ? 1 : a.id.localeCompare(b.id)));
+      .sort((a, b) => (a.frist < b.frist ? -1 : a.frist > b.frist ? 1 : ohneUuid(a, b, "ablauf", "nr", "anlass") || a.id.localeCompare(b.id)));   // M9 (01.12) netz-steuerung-6 (3) : comme ⓕ de netz_motor_ticken 004000 — le rang du lissage C en dépend (hier : l'id seul à égalité)
     let rang = 0;   // M9 (01.12) gleichlauf motor-3 C : v_rang (hier : sans)
     for (const st of mitFrist) {
       // M9 (01.12) gleichlauf motor-3 C : LISSAGE — une étape de l'arriéré (échéance avant le début de l'échelle) part de
@@ -715,12 +721,38 @@ function lohnGezaehlt(verlauf) {
 }
 
 /** M9 (01.12) netz-steuerung-4 (8c) : l'ordre de ⓖ à égalité (netz_motor_ticken, 20261201003600) — l'étape du geste (celle qu'il
- *  ferme, rappelle, ou dont il relaie : vorgang_id), par échéance puis id, une étape absente en dernier ; sinon 0 (ordre de création). */
+ *  ferme, rappelle, ou dont il relaie : vorgang_id), par échéance (absente ou sans échéance : en dernier) ; puis
+ *  M9 (01.12) netz-steuerung-6 (3) : un critère SANS uuid, comme 20261201004000 — Ablauf, étape (nr), anlass sans ses uuid, aktion,
+ *  palier — ; l'étape (id) ne départage plus que deux gestes qui ne diffèrent QUE par un uuid ; sinon 0 (ordre de création)
+ *  (hier : échéance puis id de l'étape, une étape absente en dernier). */
 function reihe(steps, a, b) {
   const st = (x) => { const k = x.vorgangKey || (x.aktion === "weitergeben" ? x.von : null); return k ? steps.get(k) || null : null; };
   const sa = st(a); const sb = st(b);
-  if (!sa || !sb) return (sa ? -1 : 0) + (sb ? 1 : 0);
-  const fa = sa.frist || null; const fb = sb.frist || null;
+  const fa = (sa && sa.frist) || null; const fb = (sb && sb.frist) || null;   // M9 (01.12) netz-steuerung-6 (3) : « frist nulls last » comme le serveur (hier : une étape absente avant tout le reste)
   if (fa !== fb) return fa === null ? 1 : fb === null ? -1 : fa < fb ? -1 : 1;
-  return sa.id === sb.id ? 0 : String(sa.id) < String(sb.id) ? -1 : 1;
+  const r = ohneUuid(a, b, "ablauf", "nr", "anlass", "aktion", "palier");   // M9 (01.12) netz-steuerung-6 (3) (hier : l'id de l'étape)
+  if (r) return r;
+  const ia = sa ? String(sa.id) : null; const ib = sb ? String(sb.id) : null;
+  if (ia === ib) return 0;
+  return ia === null ? 1 : ib === null ? -1 : ia < ib ? -1 : 1;
+}
+
+/** M9 (01.12) netz-steuerung-6 (3) : un texte SANS ses uuid (8-4-4-4-12 ou 32 hex, la forme de netz_zwilling_pseudo) ni ses jetons
+ *  pt_<12 hex> — le serveur voit l'anlass en clair, le jumeau pseudonymisé : les deux comparent la même chaîne. */
+export function ohneKennung(s) {
+  return s == null ? null : String(s).replace(/[0-9A-Fa-f]{8}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{12}|pt_[0-9a-f]{12}/g, "");
+}
+
+/** M9 (01.12) netz-steuerung-6 (3) : compare champ par champ comme un « order by … » de Postgres (collate "C" = `<` sur ces
+ *  caractères ASCII ; nombres ; null en dernier) ; les textes sans leurs uuid. */
+function ohneUuid(a, b, ...felder) {
+  for (const f of felder) {
+    let x = a[f] ?? null; let y = b[f] ?? null;
+    if (typeof x === "string" || typeof y === "string") { x = ohneKennung(x); y = ohneKennung(y); }
+    if (x === y) continue;
+    if (x === null) return 1;
+    if (y === null) return -1;
+    return x < y ? -1 : 1;
+  }
+  return 0;
 }

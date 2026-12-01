@@ -1995,6 +1995,10 @@
       "spalte:netz_steuerung_versionen.simuliert_werte",
       "spalte:netz_steuerung_versionen.verlauf_stand",
       "spalte:netz_steuerung_versionen.verlauf_tage"
+    ],
+    "20261201003900": [
+      "funktion:netz_zwilling_pseudo_werte(p_werte jsonb, p_salz text)",
+      "koerper:netz_zwilling_pseudo_werte(p_werte jsonb, p_salz text)"
     ]
   },
   "jamais": {

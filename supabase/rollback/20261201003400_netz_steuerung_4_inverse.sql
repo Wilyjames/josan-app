@@ -8,6 +8,7 @@
 -- freigabe_nehmen). La table netz_steuerung_freigaben et les colonnes verlauf_stand / verlauf_tage RESTENT (aucune donnée
 -- effacée ; inertes). Jouer AVANT les inverses de 20261201003300, 003200, 003100.
 -- M9 (01.12) netz-steuerung-5 : REFUSE aussi (55000) tant que 20261201003700 est posée (son inverse d'abord).
+-- M9 (01.12) netz-steuerung-6 : REFUSE aussi (55000) tant que 20261201003900 est posée (son inverse d'abord).
 -- =============================================================================
 do $inv$
 begin
@@ -20,6 +21,10 @@ begin
   if exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
               where n.nspname = 'public' and p.proname = 'netz_steuerung_anwenden' and p.prosrc like '%simuliert_werte%') then   -- M9 (01.12) netz-steuerung-5 : 003700 d'abord (hier : sans)
     raise exception 'Inverse 20261201003400 refusé : 20261201003700 steht noch (zuerst dessen Inverse)' using errcode = '55000';
+  end if;
+  if exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+              where n.nspname = 'public' and p.proname = 'netz_motor_einstellungen_setzen' and p.prosrc like '%netz:echtbetrieb_freigabe%') then   -- M9 (01.12) netz-steuerung-6 : 003900 d'abord (hier : sans)
+    raise exception 'Inverse 20261201003400 refusé : 20261201003900 steht noch (zuerst dessen Inverse)' using errcode = '55000';
   end if;
 end
 $inv$;

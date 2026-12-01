@@ -3,6 +3,7 @@
 -- REFUSE (55000) tant que read_from["netz:zwilling_verlauf_1201"] = "an", OU que la Steuerung lit l'empreinte du verlauf
 -- (20261201003400 posée : jouer d'abord son inverse). Rend netz_zwilling_verlauf telle que 20261201003000 la pose, à
 -- l'octet (stable, mêmes droits) ; les deux fonctions neuves tombent. Aucune donnée n'existe ni n'est touchée.
+-- M9 (01.12) netz-steuerung-6 : REFUSE aussi (55000) tant que 20261201003900 est posée (son inverse d'abord).
 -- =============================================================================
 do $inv$
 begin
@@ -12,6 +13,9 @@ begin
   if exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
               where n.nspname = 'public' and p.proname like 'netz\_steuerung\_%' and p.prosrc like '%netz_zwilling_verlauf_roh%') then
     raise exception 'Inverse 20261201003300 refusé : zuerst das Inverse von 20261201003400 spielen' using errcode = '55000';
+  end if;
+  if to_regprocedure('public.netz_zwilling_pseudo_werte(jsonb, text)') is not null then   -- M9 (01.12) netz-steuerung-6 : 003900 d'abord (hier : sans)
+    raise exception 'Inverse 20261201003300 refusé : 20261201003900 steht noch (zuerst dessen Inverse)' using errcode = '55000';
   end if;
 end
 $inv$;

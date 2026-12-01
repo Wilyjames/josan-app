@@ -3,12 +3,17 @@
 -- REFUSE (55000) tant qu'une clé netz:* de read_from est "an" : éteindre D'ABORD. Rend netz_motor_ticken telle que
 -- 20261201001600 la pose, À L'OCTET, mêmes droits (relais de niveau 1 hors de « vorgeschlagen », « gekappt » compté par
 -- tour, ordre de ⓖ par l'id du geste). Aucune donnée touchée. Jouer AVANT les inverses de 20261201001600 / 001500.
+-- M9 (01.12) netz-steuerung-6 : REFUSE aussi (55000) tant que 20261201004000 est posée (son inverse d'abord).
 -- =============================================================================
 do $inv$
 begin
   if exists (select 1 from public.app_config c, jsonb_each_text(case when jsonb_typeof(c.value) = 'object' then c.value else '{}'::jsonb end) k
               where c.key = 'read_from' and k.key like 'netz:%' and k.value = 'an') then
     raise exception 'Inverse 20261201003600 refusé : une clé netz:* est an' using errcode = '55000';
+  end if;
+  if exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+              where n.nspname = 'public' and p.proname = 'netz_motor_ticken' and p.prosrc like '%netz-steuerung-6 (3)%') then   -- M9 (01.12) netz-steuerung-6 : 004000 d'abord (hier : sans)
+    raise exception 'Inverse 20261201003600 refusé : 20261201004000 steht noch (zuerst dessen Inverse)' using errcode = '55000';
   end if;
 end
 $inv$;
