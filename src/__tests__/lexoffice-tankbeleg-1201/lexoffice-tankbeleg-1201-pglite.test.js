@@ -67,8 +67,9 @@ async function belegAnlegen(id, x = {}, anfrage = {}) {
   await spiegel("belege", id, BASIS(id, x));
 }
 const pruefen = (id, x = {}) => spiegel("belege", id, BASIS(id, { status: "geprueft", geprueftAm: "2026-12-01T10:00:00Z", ...x }));
-const zeile = (id) => eins("select * from public.kraftstoff_lexoffice_belege where beleg_id = $1", [id]);
-const freigeben = (k, id) => als(k, "select public.kraftstoff_lexoffice_freigeben($1) r", [id]);
+const zeile = (id, teil = null) => eins("select * from public.kraftstoff_lexoffice_belege where beleg_id = $1 and teil_id is not distinct from $2", [id, teil]);
+const zeileId = async (beleg, teil = null) => { const z = await zeile(beleg, teil); return z ? Number(z.id) : -1; };
+const freigeben = (k, id, teil = null) => als(k, "select public.kraftstoff_lexoffice_freigeben($1, $2) r", [id, teil]);
 const anzahl = async () => Number((await eins("select count(*)::int n from public.kraftstoff_lexoffice_belege")).n);
 
 beforeAll(async () => {
@@ -208,7 +209,7 @@ describe("lexoffice · (4) numéro", () => {
 
 describe("lexoffice · (5a) la Freigabe humaine", () => {
   const holen = (n = 50) => als("service", `select public.kraftstoff_lexoffice_holen(${n}) r`);
-  const erg = (id, e) => als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2) r", [id, e]);
+  const erg = async (beleg, e) => als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2) r", [await zeileId(beleg), e]);
   let rufe, t;
   const f = async (url, init) => { rufe.push([init.method, url]); return new Response(JSON.stringify(url.endsWith("/v1/vouchers") ? { id: "0a739052-ce80-4ae6-a276-34524eec43ff" } : {}), { status: url.endsWith("/v1/vouchers") ? 201 : 202 }); };
   const lauf1 = () => lauf({ menge: 50, env: { LEXOFFICE_API_KEY: "test-k" }, fetch: f, takt: neuerTakt({ jetzt: () => t, warte: async (ms) => { t += ms; } }),
@@ -258,16 +259,16 @@ describe("lexoffice · (5a) la Freigabe humaine", () => {
 
   it("Freigabe (Kraftstoff-Manager) → exactement UN envoi ; double Freigabe → rien de plus", async () => {
     const r = await freigeben("kraftstoff", "fg1");
-    expect(r).toEqual({ beleg_id: "fg1", status: "wartet", schon: false });
+    expect(r).toEqual({ beleg_id: "fg1", teil_id: null, status: "wartet", schon: false });
     expect(JSON.stringify(r)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);
     const z = await zeile("fg1");
     expect(z).toMatchObject({ status: "wartet", freigegeben_von: KONTEN.kraftstoff.sub, betrag_gesendet: "24.90" });
     expect(z.freigegeben_am).toBeTruthy();
-    expect(await freigeben("chefin", "fg1")).toEqual({ beleg_id: "fg1", status: "wartet", schon: true });
+    expect(await freigeben("chefin", "fg1")).toEqual({ beleg_id: "fg1", teil_id: null, status: "wartet", schon: true });
     expect(await lauf1()).toMatchObject({ geholt: 1, gesendet: 1 });
     expect(rufe.map((x) => x[0] + " " + x[1].replace("https://api.lexware.io", ""))).toEqual(["POST /v1/vouchers",
       "POST /v1/vouchers/0a739052-ce80-4ae6-a276-34524eec43ff/files", "POST /v1/vouchers/0a739052-ce80-4ae6-a276-34524eec43ff/files"]);
-    expect(await freigeben("master", "fg1")).toEqual({ beleg_id: "fg1", status: "gesendet", schon: true });
+    expect(await freigeben("master", "fg1")).toEqual({ beleg_id: "fg1", teil_id: null, status: "gesendet", schon: true });
     for (let i = 0; i < 3; i++) expect(await lauf1()).toMatchObject({ geholt: 0 });
     expect(rufe).toHaveLength(3);
     expect((await zeile("fg1")).freigegeben_von).toBe(KONTEN.kraftstoff.sub);
@@ -276,8 +277,8 @@ describe("lexoffice · (5a) la Freigabe humaine", () => {
 
 describe("lexoffice · (5) holen / ergebnis / un seul envoi", () => {
   const holen = (n = 50) => als("service", `select public.kraftstoff_lexoffice_holen(${n}) r`);
-  const erg = (id, e, k = null, f = null, v = null, h = {}) =>
-    als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2, $3, $4, $5, $6::jsonb) r", [id, e, k, f, v, JSON.stringify(h)]);
+  const erg = async (beleg, e, k = null, f = null, v = null, h = {}) =>
+    als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2, $3, $4, $5, $6::jsonb) r", [await zeileId(beleg), e, k, f, v, JSON.stringify(h)]);
 
   it("échues seulement ; bail ; versuche + 1 ; nom de l'Anfrage (jamais stocké)", async () => {
     await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where beleg_id not in ('b1')");
@@ -344,7 +345,7 @@ describe("lexoffice · (5) holen / ergebnis / un seul envoi", () => {
     let t = 0;
     const lauf1 = () => lauf({ menge: 10, env: { LEXOFFICE_API_KEY: "test-k" }, fetch: f, takt: neuerTakt({ jetzt: () => t, warte: async (ms) => { t += ms; } }),
       holen: async (n) => holen(n),
-      ergebnis: async (id, r) => erg(id, r.ergebnis, r.klasse || null, r.fehler || null, r.voucher_id || null, r.hochgeladen || {}),
+      ergebnis: async (id, r) => als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2, $3, $4, $5, $6::jsonb) r", [id, r.ergebnis, r.klasse || null, r.fehler || null, r.voucher_id || null, JSON.stringify(r.hochgeladen || {})]),
       laden: async (id) => { const z = await eins("select value from public.app_state where key = $1", ["file:" + id]); return z ? JSON.parse(z.value) : null; } });
     expect(await lauf1()).toMatchObject({ geholt: 1, gesendet: 1 });
     expect(rufe.map((x) => x[0] + " " + x[1].replace("https://api.lexware.io", ""))).toEqual([
@@ -385,6 +386,60 @@ describe("lexoffice · (5) holen / ergebnis / un seul envoi", () => {
   });
 });
 
+describe("lexoffice · (5b) Beleg à plusieurs Teile (beleg.teile[], hotfix kraftstoff:mehrere_belege_1201) : un voucher PAR Teil", () => {
+  const holen = (n = 50) => als("service", `select public.kraftstoff_lexoffice_holen(${n}) r`);
+  const T = (id, x = {}) => ({ id, dateien: ["f-" + id], betrag: 30, status: "eingereicht", ocrTickets: [{ datum: "2026-11-29" }], ...x });
+  let teile;
+  const setze = (beleg = {}) => spiegel("belege", "tl1", BASIS("tl1", { status: "eingereicht", teile, ...beleg }));
+  beforeAll(async () => {
+    await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where status in ('wartet_freigabe', 'wartet', 'fehler')");
+    teile = [T("teil-a"), T("teil-b"), T("teil-c")];
+    await belegAnlegen("tl1", { teile });
+  });
+  const teilZeilen = () => q("select teil_id, status, voucher_nummer, betrag_gesendet, datei_ids, beleg_datum::text d from public.kraftstoff_lexoffice_belege where beleg_id = 'tl1' order by id");
+
+  it("deux Teile geprüft l'un après l'autre → 2 lignes wartet_freigabe (montant betragGeprueft, pièces et date du Teil) ; le Beleg reste ouvert", async () => {
+    teile = [T("teil-a", { status: "geprueft", betragGeprueft: 28.4, geprueftAm: "2026-12-01T09:00:00Z" }), T("teil-b"), T("teil-c")];
+    await setze();
+    expect(await teilZeilen()).toEqual([{ teil_id: "teil-a", status: "wartet_freigabe", voucher_nummer: nr("teil-a"), betrag_gesendet: "28.40", datei_ids: ["f-teil-a"], d: "2026-11-29" }]);
+    teile = [teile[0], T("teil-b", { status: "geprueft", betragGeprueft: 12, geprueftAm: "2026-11-30T23:30:00Z", ocrTickets: [] }), T("teil-c")];
+    await setze();
+    const z = await teilZeilen();
+    expect(z).toHaveLength(2);
+    expect(z[1]).toEqual({ teil_id: "teil-b", status: "wartet_freigabe", voucher_nummer: nr("teil-b"), betrag_gesendet: "12.00", datei_ids: ["f-teil-b"], d: "2026-12-01" });   // sans OCR : jour de Berlin de geprueftAm
+  });
+  it("Teil abgelehnt → rien pour lui ; rejeu (daten changées, mêmes Teile) → rien ; clôture du Beleg → AUCUNE ligne de plus (ni pour le Beleg)", async () => {
+    teile = [teile[0], teile[1], T("teil-c", { status: "abgelehnt" })];
+    await setze();
+    await setze({ notiz: "rejeu" });
+    expect(await teilZeilen()).toHaveLength(2);
+    await setze({ status: "geprueft", geprueftAm: "2026-12-01T12:00:00Z", belegBetrag: 40.4 });
+    expect(await teilZeilen()).toHaveLength(2);
+    expect(await zeile("tl1")).toBeUndefined();   // pas d'unité « Beleg entier »
+  });
+  it("re-Prüfung d'un Teil (geprüft → eingereicht → geprüft) : la MÊME ligne, montant actuel avant la Freigabe", async () => {
+    teile = [T("teil-a", { status: "eingereicht" }), teile[1], teile[2]];
+    await setze({ status: "geprueft" });
+    teile = [T("teil-a", { status: "geprueft", betragGeprueft: 29, geprueftAm: "2026-12-01T13:00:00Z" }), teile[1], teile[2]];
+    await setze({ status: "geprueft" });
+    const z = await teilZeilen();
+    expect(z).toHaveLength(2);
+    expect(z[0]).toMatchObject({ teil_id: "teil-a", betrag_gesendet: "29.00", status: "wartet_freigabe" });
+  });
+  it("Freigabe PAR Teil : seul le Teil libéré est réclamé, avec son numéro et le nom de la personne", async () => {
+    expect(await holen()).toEqual([]);
+    expect(await freigeben("chefin", "tl1")).toMatch(/^22023/);   // pas d'unité « Beleg entier »
+    expect(await freigeben("kraftstoff", "tl1", "teil-b")).toEqual({ beleg_id: "tl1", teil_id: "teil-b", status: "wartet", schon: false });
+    const a = await holen();
+    expect(a).toHaveLength(1);
+    expect(a[0]).toMatchObject({ beleg_id: "tl1", teil_id: "teil-b", voucher_nummer: nr("teil-b"), betrag: 12, kontakt_name: "Testperson TL1", datei_ids: ["f-teil-b"] });
+    expect((await zeile("tl1", "teil-a")).status).toBe("wartet_freigabe");
+    const dup = await q("insert into public.kraftstoff_lexoffice_belege (beleg_id, teil_id, voucher_nummer, beleg_datum) values ('tl1', 'teil-a', 'TB-0000000001', '2026-12-01')").catch((e) => e.code);
+    expect(dup).toBe("23505");   // index unique (beleg_id, coalesce(teil_id, ''))
+    await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet', lease_bis = null where beleg_id = 'tl1'");
+  });
+});
+
 describe("lexoffice · (6) droits", () => {
   it("lecture : Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung ; pas MA, Büro, Einsatzleitung, Teamleiter, anon", async () => {
     const n = await anzahl();
@@ -407,16 +462,17 @@ describe("lexoffice · (6) droits", () => {
       has_function_privilege('service_role', p.oid, 'execute') srv
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'kraftstoff\\_lexoffice\\_%' order by 1`);
     expect(fns.map((x) => x.sig)).toEqual([
-      "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
-      "kraftstoff_lexoffice_ergebnis(text,text,text,text,text,jsonb)", "kraftstoff_lexoffice_freigeben(text)", "kraftstoff_lexoffice_holen(integer)",
+      "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
+      "kraftstoff_lexoffice_eintragen(text,text,text,text,text,text[])",
+      "kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb)", "kraftstoff_lexoffice_freigeben(text,text)", "kraftstoff_lexoffice_holen(integer)",
       "kraftstoff_lexoffice_name(text)", "kraftstoff_lexoffice_nummer(text,integer)", "kraftstoff_lexoffice_ticken()"]);
     for (const x of fns) {
       expect(x.anon, x.sig).toBe(false);
-      expect(x.auth, x.sig).toBe(x.sig === "kraftstoff_lexoffice_freigeben(text)");
+      expect(x.auth, x.sig).toBe(x.sig === "kraftstoff_lexoffice_freigeben(text,text)");
       expect(x.prosecdef, x.sig).toBe(true);
       expect(x.proconfig, x.sig).toEqual(['search_path=""']);
     }
-    expect(fns.filter((x) => x.srv).map((x) => x.sig)).toEqual(["kraftstoff_lexoffice_ergebnis(text,text,text,text,text,jsonb)", "kraftstoff_lexoffice_holen(integer)"]);
+    expect(fns.filter((x) => x.srv).map((x) => x.sig)).toEqual(["kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb)", "kraftstoff_lexoffice_holen(integer)"]);
     expect(await als("anon", "select public.kraftstoff_lexoffice_holen(1) r")).toMatch(/^42501/);
     expect(await als("chefin", "select public.kraftstoff_lexoffice_holen(1) r")).toMatch(/^42501/);
   });

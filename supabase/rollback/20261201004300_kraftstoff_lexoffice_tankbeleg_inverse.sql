@@ -25,12 +25,14 @@ end
 $inv$;
 
 drop trigger if exists trg_96_kraftstoff_lexoffice on public.kraftstoff_kv_eintraege;
-drop function if exists public.kraftstoff_lexoffice_freigeben(text);
+drop function if exists public.kraftstoff_lexoffice_freigeben(text, text);
 drop function if exists public.kraftstoff_lexoffice_ticken();
-drop function if exists public.kraftstoff_lexoffice_ergebnis(text, text, text, text, text, jsonb);
+drop function if exists public.kraftstoff_lexoffice_ergebnis(bigint, text, text, text, text, jsonb);
 drop function if exists public.kraftstoff_lexoffice_holen(int);
 drop function if exists public.kraftstoff_lexoffice_name(text);
 drop function if exists public.kraftstoff_lexoffice_einreihen();
+drop function if exists public.kraftstoff_lexoffice_eintragen(text, text, text, text, text, text[]);
+drop function if exists public.kraftstoff_lexoffice_dateien(jsonb);
 drop function if exists public.kraftstoff_lexoffice_datum(text, timestamptz);
 drop function if exists public.kraftstoff_lexoffice_nummer(text, int);
 drop function if exists public.kraftstoff_lexoffice_an();

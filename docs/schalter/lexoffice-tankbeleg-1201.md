@@ -42,6 +42,18 @@ Der Server sieht das im Spiegel `public.kraftstoff_kv_eintraege` (`quelle='state
    („Fehler — bitte prüfen“). 401/403: nächster Versuch nach 24 h (Schlüssel prüfen). 406/409/415/sonstige 4xx: sofort
    `aufgegeben`. Beleg angelegt, Upload gescheitert → beim nächsten Mal **nur** der Upload.
 
+## Mehrere Teilbelege (`beleg.teile[]`, Schlüssel `kraftstoff:mehrere_belege_1201` des parallelen Hotfix)
+Die Einheit in Lexoffice ist ein **„Lexoffice-Posten“** = (`beleg_id`, `teil_id`), eindeutiger Index
+`(beleg_id, coalesce(teil_id, ''))`:
+- Tankbeleg **ohne** Teile → wie oben (Übergang des Belegs auf `geprueft`, Betrag `belegBetrag`, Anhänge des Belegs,
+  `voucherNumber = TB-<10 Hex sha256(Beleg-ID)>`).
+- Tankbeleg **mit** Teilen → bei jedem Spiegel-UPDATE wird jeder Teil, dessen Status von „nicht geprüft“ auf `geprueft`
+  wechselt (Vergleich OLD/NEW über die Teil-ID), ein eigener Posten: Betrag `betragGeprueft`, Anhänge des Teils, Datum =
+  `ocrTickets[0].datum` des Teils (60-Tage-/Zukunfts-Regel), sonst `geprueftAm` des Teils (Berlin);
+  `voucherNumber = TB-<10 Hex sha256(Teil-ID)>`. Der Abschluss des Belegs selbst erzeugt **keinen** weiteren Posten; ein
+  abgelehnter Teil erzeugt nichts. **Ein Voucher und eine Freigabe je Teil** (`kraftstoff_lexoffice_freigeben(beleg, teil)`);
+  die Anzeige nennt die Posten „Teil 1“, „Teil 2“ … (nie eine ID).
+
 ## Betrag und Datum
 - Betrag = der **angenommene** Betrag (`belegBetrag`) zum Zeitpunkt der Freigabe, brutto, 19 % MwSt enthalten.
 - Datum = OCR-Datum des **ersten** Tickets (`ocrTickets[0].datum`), wenn gültig, **nicht nach** dem Prüfungstag und

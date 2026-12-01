@@ -35,7 +35,19 @@ const FRISCH_MS = 60_000;
 let stand = null;   // { am, karte: Map<belegId, zeile> }
 let laufend = null;
 
-/** La carte belegId → ligne, depuis le cache (synchrone) ; null tant que rien n'a été lu. */
+/** belegId → [unités] : un Beleg sans Teile a UNE ligne (teil_id null) ; un Beleg à Teile en a une par Teil geprüft,
+ *  dans l'ordre de leur entrée (id). */
+function karteBauen(zeilen) {
+  const k = new Map();
+  for (const z of [...(zeilen || [])].sort((a, b) => Number(a.id || 0) - Number(b.id || 0))) {
+    if (!z || !z.beleg_id) continue;
+    if (!k.has(z.beleg_id)) k.set(z.beleg_id, []);
+    k.get(z.beleg_id).push(z);
+  }
+  return k;
+}
+
+/** La carte belegId → [lignes], depuis le cache (synchrone) ; null tant que rien n'a été lu. */
 export function lexofficeKarte() { return stand ? stand.karte : null; }
 
 /** Lit les lignes (au plus 2000, les plus récentes) ; une lecture par minute au plus, partagée par toutes les cartes. */
@@ -46,9 +58,9 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
     try {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
-        .select("beleg_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids").order("eingereiht_am", { ascending: false }).limit(2000);
+        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids").order("eingereiht_am", { ascending: false }).limit(2000);
       if (error) return stand ? stand.karte : new Map();
-      stand = { am: jetzt, karte: new Map((data || []).map((z) => [z.beleg_id, z])) };
+      stand = { am: jetzt, karte: karteBauen(data) };
       return stand.karte;
     } catch { return stand ? stand.karte : new Map(); }
     finally { laufend = null; }
@@ -72,13 +84,17 @@ export function freigabeText(z) {
 }
 
 /** La Freigabe : la porte serveur, puis la ligne du cache prend l'état rendu. */
-export async function lexofficeFreigeben(belegId) {
+export async function lexofficeFreigeben(belegId, teilId = null) {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_freigeben", { p_beleg_id: belegId });
+  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_freigeben", { p_beleg_id: belegId, p_teil_id: teilId });
   if (error) throw new Error(error.message || "Freigabe abgelehnt");
   if (stand && data && data.status) {
     const alt = stand.karte.get(belegId);
-    if (alt) { const k = new Map(stand.karte); k.set(belegId, { ...alt, status: data.status }); stand = { ...stand, karte: k }; }
+    if (alt) {
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: data.status } : z)));
+      stand = { ...stand, karte: k };
+    }
   }
   return data;
 }

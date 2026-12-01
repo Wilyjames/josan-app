@@ -177,7 +177,7 @@ export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promis
 
 /**
  * Traite UN auftrag. `auftrag` = une entrée rendue par public.kraftstoff_lexoffice_holen :
- *   { beleg_id, voucher_nummer, betrag, beleg_datum ('yyyy-MM-dd'), kontakt_name, lexoffice_voucher_id,
+ *   { id (la ligne de suivi), beleg_id, teil_id, voucher_nummer, betrag, beleg_datum ('yyyy-MM-dd'), kontakt_name, lexoffice_voucher_id,
  *     datei_ids: [id…], hochgeladen: { <id>: <file id Lexware | true> }, versuche }
  * `laden(id)` rend la pièce { name, type, data: dataURL } (ou null) ; `env` = { LEXOFFICE_API_KEY, LEXOFFICE_MODUS,
  * LEXOFFICE_CATEGORY_ID } ; `fetch` injecté ; `protokoll(objet)` ne reçoit ni nom ni clé ; `takt` = neuerTakt() du
@@ -261,7 +261,7 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
   return aus({ ergebnis: "gesendet" });
 }
 
-/** UN PASSAGE : réclame, traite, rend compte. `holen(n)` / `ergebnis(beleg_id, r)` / `laden(id)` sont la colle SQL
+/** UN PASSAGE : réclame, traite, rend compte. `holen(n)` / `ergebnis(id, r)` / `laden(id)` sont la colle SQL
  *  (index.ts). Rend des NOMBRES seulement. */
 export async function lauf({ menge = 10, holen, ergebnis, laden, env, fetch: f, protokoll = () => {}, takt = neuerTakt() }) {
   const n = Math.min(Math.max(Math.trunc(Number(menge)) || 10, 1), 50);
@@ -269,7 +269,7 @@ export async function lauf({ menge = 10, holen, ergebnis, laden, env, fetch: f, 
   const zaehler = { geholt: auftraege.length, gesendet: 0, trocken: 0, fehler: 0, modus: modus(env), version: FUNKTION_VERSION };
   for (const a of auftraege) {
     const r = await verarbeiten({ auftrag: a, env, fetch: f, laden, protokoll, takt });
-    await ergebnis(a.beleg_id, r);
+    await ergebnis(a.id != null ? a.id : a.beleg_id, r);   // l'unité Lexoffice (Beleg ou Teil) : la clé de la ligne de suivi
     zaehler[r.ergebnis] = (zaehler[r.ergebnis] || 0) + 1;
   }
   return zaehler;

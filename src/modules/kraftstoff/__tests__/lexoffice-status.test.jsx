@@ -29,7 +29,7 @@ const karteA = (id, x = {}) => ({ id: "an-" + id, maId: "ma-p", name: "Probe Fah
 const LT = { anfragen: [karteA("b-1"), karteA("b-2"), karteA("b-3")], bewegungen: [], konten: {}, chats: [], belegverluste: [],
   belegPruefen: () => {}, belegAblehnen: () => {}, pruefungWiederOeffnen: () => {} };
 const html = () => renderToStaticMarkup(<LeitstandBelege lt={LT} drole="kraftstoff" wer="KM" toast={() => {}} />);
-const PASTILLE = / <span class="kf-chip [a-z]+" data-anker="kraftstoff\.lexoffice-(status|betrag-geaendert)"[^>]*>[^<]*<\/span>/g;
+const PASTILLE = / <span class="kf-chip [a-z]+" data-anker="kraftstoff\.lexoffice-(status|betrag-geaendert)"[^>]*>[^<]*(<!-- -->[^<]*)*<\/span>/g;
 
 beforeEach(() => { for (const k of Object.keys(karte)) delete karte[k]; zeilen = []; from.mockClear(); L.lexofficeCacheLeeren(); });
 
@@ -137,10 +137,32 @@ describe("Lexoffice-Status · ④ Freigabe (décision de la propriétaire : rien
     await L.lexofficeZeilenLaden();
     sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", status: "wartet", schon: false }, error: null });
     expect(await L.lexofficeFreigeben("b-1")).toEqual({ beleg_id: "b-1", status: "wartet", schon: false });
-    expect(sb.supabase.rpc).toHaveBeenCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1" });
-    expect(L.lexofficeKarte().get("b-1").status).toBe("wartet");
-    expect(L.lexofficeAnzeige(L.lexofficeKarte().get("b-1")).text).toBe("Lexoffice: wird gesendet");
+    expect(sb.supabase.rpc).toHaveBeenCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1", p_teil_id: null });
+    expect(L.lexofficeKarte().get("b-1")[0].status).toBe("wartet");
+    expect(L.lexofficeAnzeige(L.lexofficeKarte().get("b-1")[0]).text).toBe("Lexoffice: wird gesendet");
     sb.supabase.rpc.mockResolvedValueOnce({ data: null, error: { message: "Keine Berechtigung" } });
     await expect(L.lexofficeFreigeben("b-1")).rejects.toThrow("Keine Berechtigung");
+  });
+});
+
+describe("Lexoffice-Status · ⑤ Beleg à plusieurs Teile : une pastille et une Freigabe PAR Teil", () => {
+  it("« Teil 1 », « Teil 2 » dans l'ordre d'entrée ; bouton pour le seul Teil en attente ; Freigabe ciblée sur ce Teil", async () => {
+    const { default: LexofficeStatus } = await import("../components/LexofficeStatus.jsx");
+    const sb = await import("../../../supabase.js");
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [
+      { id: 12, beleg_id: "b-1", teil_id: "teil-z", status: "wartet_freigabe", betrag_gesendet: "12.00", betrag_aktuell: "12.00", beleg_datum: "2026-11-30", datei_ids: ["d"] },
+      { id: 7, beleg_id: "b-1", teil_id: "teil-y", status: "gesendet", betrag_gesendet: "28.40", betrag_aktuell: "28.40", beleg_datum: "2026-11-29", datei_ids: ["d"] },
+    ];
+    await L.lexofficeZeilenLaden();
+    const h = renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" />);
+    expect(h.indexOf("Teil 1: an Lexoffice gesendet")).toBeGreaterThan(-1);
+    expect(h.indexOf("Teil 2: Wartet auf Freigabe")).toBeGreaterThan(h.indexOf("Teil 1:"));
+    expect((h.match(/An Lexoffice freigeben/g) || []).length).toBe(1);
+    expect(h).not.toMatch(/teil-[yz]/);
+    sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", teil_id: "teil-z", status: "wartet", schon: false }, error: null });
+    await L.lexofficeFreigeben("b-1", "teil-z");
+    expect(sb.supabase.rpc).toHaveBeenLastCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1", p_teil_id: "teil-z" });
+    expect(L.lexofficeKarte().get("b-1").map((z) => z.status)).toEqual(["gesendet", "wartet"]);
   });
 });

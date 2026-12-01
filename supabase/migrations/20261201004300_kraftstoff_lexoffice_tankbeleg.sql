@@ -11,8 +11,10 @@
 --  Beleg passe status « geprueft », belegBetrag = montant accepté, dateien = pièces acceptées, geprueftAm.
 --
 -- CE QUE POSE CE FICHIER (objets NEUFS seulement ; aucun objet existant redéfini, aucun droit sur un objet existant) :
---   ① public.kraftstoff_lexoffice_belege — UNE ligne par Tankbeleg (beleg_id = id du KV, clé primaire) : la file ET le
---      suivi. voucher_nummer « TB- » + 10 hex de sha256(beleg_id) (index UNIQUE ; collision → 16 hex). status
+--   ① public.kraftstoff_lexoffice_belege — UNE ligne par UNITÉ Lexoffice : un Tankbeleg sans Teile (teil_id null) ou un
+--      Teil d'un Beleg (beleg.teile[], clé kraftstoff:mehrere_belege_1201 du hotfix parallèle) — index UNIQUE
+--      (beleg_id, coalesce(teil_id, '')) ; la file ET le suivi. voucher_nummer « TB- » + 10 hex de sha256(teil_id, sinon
+--      beleg_id) (index UNIQUE ; collision → 16 hex). status
 --      wartet_freigabe (rien ne part) / wartet / gesendet / fehler / trocken / aufgegeben. betrag_gesendet = le montant de la PREMIÈRE acceptation (celui
 --      du voucher, jamais changé) ; betrag_aktuell = celui de la dernière Prüfung (re-Prüfung, Nachreichen) — l'écart
 --      se lit « Betrag geändert — in Lexoffice prüfen », le voucher n'est jamais mis à jour. hochgeladen = les pièces
@@ -22,7 +24,8 @@
 --   ② public.kraftstoff_lexoffice_uhr (une ligne) : l'adresse de la fonction de bord, le dernier appel.
 --   ③ le déclencheur trg_96_kraftstoff_lexoffice : AFTER UPDATE sur kraftstoff_kv_eintraege, WHEN quelle =
 --      'state:fuelreq', teil = 'belege', VRAIE transition OLD.status ≠ 'geprueft' → NEW.status = 'geprueft'. Clé AUS →
---      rien. Clé AN → INSERT … ON CONFLICT (beleg_id) : une ligne neuve en « wartet_freigabe » (RIEN n'est envoyé avant
+--      rien. Beleg AVEC Teile : chaque Teil qui passe à « geprueft » (comparé par id à OLD) est UNE unité (betragGeprueft,
+--      ses pièces, sa date) et la clôture du Beleg n'enfile rien ; Teil abgelehnt : rien. Clé AN → INSERT … ON CONFLICT : une ligne neuve en « wartet_freigabe » (RIEN n'est envoyé avant
 --      la Freigabe ⑥) ; une ligne existante (re-Prüfung) prend betrag_aktuell (et, pas encore freigegeben, montant,
 --      date et pièces à envoyer) — JAMAIS un second envoi. Pas de déclencheur INSERT : une reconstruction du miroir (delete +
 --      insert, 20261103176500) n'envoie jamais l'historique ; un rejeu geprueft → geprueft n'est pas une transition.
@@ -47,7 +50,9 @@
 
 -- ① ---------------------------------------------------------------------------------
 create table if not exists public.kraftstoff_lexoffice_belege (
-  beleg_id             text primary key check (char_length(beleg_id) between 1 and 200),
+  id                   bigint generated always as identity primary key,
+  beleg_id             text not null check (char_length(beleg_id) between 1 and 200),
+  teil_id              text check (teil_id is null or char_length(teil_id) between 1 and 200),
   voucher_nummer       text not null check (voucher_nummer ~ '^TB-[0-9a-f]{10,16}$'),
   status               text not null default 'wartet_freigabe'
                          check (status in ('wartet_freigabe', 'wartet', 'gesendet', 'fehler', 'trocken', 'aufgegeben')),
@@ -69,6 +74,8 @@ create table if not exists public.kraftstoff_lexoffice_belege (
   aktualisiert_am      timestamptz not null default now()
 );
 create unique index if not exists kraftstoff_lexoffice_belege_nummer on public.kraftstoff_lexoffice_belege (voucher_nummer);
+-- l'UNITÉ « Lexoffice » : un Beleg sans Teile, ou un Teil d'un Beleg (kraftstoff:mehrere_belege_1201) — jamais deux lignes
+create unique index if not exists kraftstoff_lexoffice_belege_einheit on public.kraftstoff_lexoffice_belege (beleg_id, (coalesce(teil_id, '')));
 create index if not exists kraftstoff_lexoffice_belege_faellig on public.kraftstoff_lexoffice_belege (status, naechster_versuch);
 comment on table public.kraftstoff_lexoffice_belege is
   '20261201004300 (M9) : un Tankbeleg geprüft → un voucher Lexware Office. File + suivi, une ligne par Beleg (jamais deux envois). Clé kraftstoff:lexoffice_1201.';
@@ -148,6 +155,67 @@ end;
 $$;
 revoke all on function public.kraftstoff_lexoffice_datum(text, timestamptz) from public, anon, authenticated, service_role;
 
+-- Les pièces d'un objet KV (Beleg ou Teil) : dateien[] + dateiId, sans doublon ni vide.
+create or replace function public.kraftstoff_lexoffice_dateien(p jsonb)
+returns text[]
+language sql
+immutable
+security definer
+set search_path = ''
+as $$
+  select coalesce(array_agg(distinct x) filter (where x is not null and btrim(x) <> ''), '{}')
+    from (select jsonb_array_elements_text(case when jsonb_typeof(p -> 'dateien') = 'array' then p -> 'dateien' else '[]'::jsonb end) x
+          union all select p ->> 'dateiId') q
+$$;
+revoke all on function public.kraftstoff_lexoffice_dateien(jsonb) from public, anon, authenticated, service_role;
+
+-- UNE unité en file (Beleg : p_teil null ; Teil : son id). Ligne existante (re-Prüfung) : betrag_aktuell ; tant que pas
+-- freigegeben, aussi montant, date et pièces à envoyer. JAMAIS une seconde ligne, jamais un second envoi.
+create or replace function public.kraftstoff_lexoffice_eintragen(p_beleg text, p_teil text, p_betrag_roh text,
+  p_am_roh text, p_ocr text, p_dateien text[])
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_schluessel text := coalesce(p_teil, p_beleg);
+  v_nr     text;
+  v_betrag numeric;
+  v_am     timestamptz;
+begin
+  begin
+    v_betrag := round(p_betrag_roh::numeric, 2);
+  exception when others then v_betrag := null; end;
+  begin
+    v_am := p_am_roh::timestamptz;
+  exception when others then v_am := null; end;
+  v_nr := public.kraftstoff_lexoffice_nummer(v_schluessel, 10);
+  if exists (select 1 from public.kraftstoff_lexoffice_belege b where b.voucher_nummer = v_nr
+              and (b.beleg_id, coalesce(b.teil_id, '')) is distinct from (p_beleg, coalesce(p_teil, ''))) then
+    v_nr := public.kraftstoff_lexoffice_nummer(v_schluessel, 16);   -- collision exclue par l'index unique : on allonge
+  end if;
+  insert into public.kraftstoff_lexoffice_belege as b
+    (beleg_id, teil_id, voucher_nummer, betrag_gesendet, betrag_aktuell, beleg_datum, datei_ids)
+  values (p_beleg, p_teil, v_nr, v_betrag, v_betrag, public.kraftstoff_lexoffice_datum(p_ocr, v_am), coalesce(p_dateien, '{}'))
+  on conflict (beleg_id, (coalesce(teil_id, ''))) do update
+    set betrag_aktuell  = excluded.betrag_aktuell,
+        -- pas encore freigegeben : la Freigabe enverra l'ÉTAT ACTUEL (montant, date, pièces) ; après : rien que le montant noté
+        betrag_gesendet = case when b.status = 'wartet_freigabe' then excluded.betrag_gesendet else b.betrag_gesendet end,
+        beleg_datum     = case when b.status = 'wartet_freigabe' then excluded.beleg_datum else b.beleg_datum end,
+        datei_ids       = case when b.status = 'wartet_freigabe' then excluded.datei_ids else b.datei_ids end,
+        aktualisiert_am = now()
+    where b.betrag_aktuell is distinct from excluded.betrag_aktuell
+       or (b.status = 'wartet_freigabe' and (b.beleg_datum is distinct from excluded.beleg_datum
+                                             or b.datei_ids is distinct from excluded.datei_ids));
+end;
+$$;
+revoke all on function public.kraftstoff_lexoffice_eintragen(text, text, text, text, text, text[]) from public, anon, authenticated, service_role;
+
+-- Le déclencheur. Beleg SANS Teile : sa vraie transition → « geprueft » (montant belegBetrag, ses pièces). Beleg AVEC
+-- Teile (daten.teile[], clé kraftstoff:mehrere_belege_1201) : chaque Teil dont le statut passe de « pas geprueft » à
+-- « geprueft » (comparé par id à OLD) — montant betragGeprueft, pièces du Teil, date OCR du Teil sinon son geprueftAm ;
+-- la clôture du Beleg lui-même n'enfile alors RIEN. Un Teil abgelehnt n'enfile rien.
 create or replace function public.kraftstoff_lexoffice_einreihen()
 returns trigger
 language plpgsql
@@ -155,44 +223,28 @@ security definer
 set search_path = ''
 as $$
 declare
-  d         jsonb := new.daten;
-  v_nr      text;
-  v_betrag  numeric;
-  v_am      timestamptz;
-  v_dateien text[];
+  d       jsonb := new.daten;
+  v_neu   jsonb := case when jsonb_typeof(new.daten -> 'teile') = 'array' then new.daten -> 'teile' else '[]'::jsonb end;
+  v_alt   jsonb := case when jsonb_typeof(old.daten -> 'teile') = 'array' then old.daten -> 'teile' else '[]'::jsonb end;
+  t       jsonb;
 begin
   if not public.kraftstoff_lexoffice_an() then
     return null;
   end if;
   begin
-    begin
-      v_betrag := round((d ->> 'belegBetrag')::numeric, 2);
-    exception when others then v_betrag := null; end;
-    begin
-      v_am := (d ->> 'geprueftAm')::timestamptz;
-    exception when others then v_am := null; end;
-    select coalesce(array_agg(distinct x) filter (where x is not null and btrim(x) <> ''), '{}')
-      into v_dateien
-      from (select jsonb_array_elements_text(case when jsonb_typeof(d -> 'dateien') = 'array' then d -> 'dateien' else '[]'::jsonb end) x
-            union all select d ->> 'dateiId') q;
-    v_nr := public.kraftstoff_lexoffice_nummer(new.eintrag_id, 10);
-    if exists (select 1 from public.kraftstoff_lexoffice_belege b where b.voucher_nummer = v_nr and b.beleg_id <> new.eintrag_id) then
-      v_nr := public.kraftstoff_lexoffice_nummer(new.eintrag_id, 16);   -- collision exclue par l'index unique : on allonge
+    if jsonb_array_length(v_neu) > 0 then
+      for t in select x from jsonb_array_elements(v_neu) x
+                where jsonb_typeof(x) = 'object' and coalesce(x ->> 'id', '') <> '' and x ->> 'status' = 'geprueft'
+                  and not exists (select 1 from jsonb_array_elements(v_alt) o
+                                   where jsonb_typeof(o) = 'object' and o ->> 'id' = x ->> 'id' and o ->> 'status' = 'geprueft')
+      loop
+        perform public.kraftstoff_lexoffice_eintragen(new.eintrag_id, t ->> 'id', t ->> 'betragGeprueft', t ->> 'geprueftAm',
+          t -> 'ocrTickets' -> 0 ->> 'datum', public.kraftstoff_lexoffice_dateien(t));
+      end loop;
+    elsif new.status = 'geprueft' and old.status is distinct from 'geprueft' then
+      perform public.kraftstoff_lexoffice_eintragen(new.eintrag_id, null, d ->> 'belegBetrag', d ->> 'geprueftAm',
+        d -> 'ocrTickets' -> 0 ->> 'datum', public.kraftstoff_lexoffice_dateien(d));
     end if;
-    insert into public.kraftstoff_lexoffice_belege as b
-      (beleg_id, voucher_nummer, betrag_gesendet, betrag_aktuell, beleg_datum, datei_ids)
-    values (new.eintrag_id, v_nr, v_betrag, v_betrag,
-            public.kraftstoff_lexoffice_datum(d -> 'ocrTickets' -> 0 ->> 'datum', v_am), v_dateien)
-    on conflict (beleg_id) do update
-      set betrag_aktuell  = excluded.betrag_aktuell,
-          -- pas encore freigegeben : la Freigabe enverra l'ÉTAT ACTUEL (montant, date, pièces) ; après : rien que le montant noté
-          betrag_gesendet = case when b.status = 'wartet_freigabe' then excluded.betrag_gesendet else b.betrag_gesendet end,
-          beleg_datum     = case when b.status = 'wartet_freigabe' then excluded.beleg_datum else b.beleg_datum end,
-          datei_ids       = case when b.status = 'wartet_freigabe' then excluded.datei_ids else b.datei_ids end,
-          aktualisiert_am = now()
-      where b.betrag_aktuell is distinct from excluded.betrag_aktuell
-         or (b.status = 'wartet_freigabe' and (b.beleg_datum is distinct from excluded.beleg_datum
-                                               or b.datei_ids is distinct from excluded.datei_ids));
   exception when others then
     raise warning 'kraftstoff_lexoffice_einreihen: %', sqlstate;   -- jamais l'écriture du KV arrêtée
   end;
@@ -205,8 +257,9 @@ drop trigger if exists trg_96_kraftstoff_lexoffice on public.kraftstoff_kv_eintr
 create trigger trg_96_kraftstoff_lexoffice
   after update on public.kraftstoff_kv_eintraege
   for each row
-  when (new.quelle = 'state:fuelreq' and new.teil = 'belege' and new.status = 'geprueft'
-        and old.status is distinct from 'geprueft')
+  when (new.quelle = 'state:fuelreq' and new.teil = 'belege'
+        and ((new.status = 'geprueft' and old.status is distinct from 'geprueft')
+             or (new.daten -> 'teile') is distinct from (old.daten -> 'teile')))
   execute function public.kraftstoff_lexoffice_einreihen();
 
 -- ④ ---------------------------------------------------------------------------------
@@ -253,22 +306,22 @@ begin
          letzter_fehler = coalesce(b.letzter_fehler, 'lauf:abgebrochen')
    where b.status in ('wartet', 'fehler') and b.versuche >= 8 and (b.lease_bis is null or b.lease_bis <= now());
   with faellig as (
-    select b.beleg_id from public.kraftstoff_lexoffice_belege b
+    select b.id from public.kraftstoff_lexoffice_belege b
      where b.status in ('wartet', 'fehler') and b.naechster_versuch <= now()
        and (b.lease_bis is null or b.lease_bis <= now())
-     order by b.naechster_versuch, b.beleg_id
+     order by b.naechster_versuch, b.id
      limit v_n
      for update skip locked),
   u as (
     update public.kraftstoff_lexoffice_belege b
        set versuche = b.versuche + 1, lease_bis = now() + interval '10 minutes', aktualisiert_am = now()
-      from faellig f where b.beleg_id = f.beleg_id
+      from faellig f where b.id = f.id
     returning b.*)
   select coalesce(jsonb_agg(jsonb_build_object(
-           'beleg_id', u.beleg_id, 'voucher_nummer', u.voucher_nummer, 'betrag', u.betrag_gesendet,
+           'id', u.id, 'beleg_id', u.beleg_id, 'teil_id', u.teil_id, 'voucher_nummer', u.voucher_nummer, 'betrag', u.betrag_gesendet,
            'beleg_datum', to_char(u.beleg_datum, 'YYYY-MM-DD'), 'kontakt_name', public.kraftstoff_lexoffice_name(u.beleg_id),
            'lexoffice_voucher_id', u.lexoffice_voucher_id, 'datei_ids', to_jsonb(u.datei_ids),
-           'hochgeladen', u.hochgeladen, 'versuche', u.versuche) order by u.naechster_versuch, u.beleg_id), '[]'::jsonb)
+           'hochgeladen', u.hochgeladen, 'versuche', u.versuche) order by u.naechster_versuch, u.id), '[]'::jsonb)
     into v from u;
   return v;
 end;
@@ -277,7 +330,7 @@ revoke all on function public.kraftstoff_lexoffice_holen(int) from public, anon,
 grant execute on function public.kraftstoff_lexoffice_holen(int) to service_role;
 
 create or replace function public.kraftstoff_lexoffice_ergebnis(
-  p_beleg_id    text,
+  p_id          bigint,
   p_ergebnis    text,
   p_klasse      text default null,
   p_fehler      text default null,
@@ -299,7 +352,7 @@ declare
   v_status text;
   v_naechst timestamptz;
 begin
-  select * into r from public.kraftstoff_lexoffice_belege b where b.beleg_id = p_beleg_id for update;
+  select * into r from public.kraftstoff_lexoffice_belege b where b.id = p_id for update;
   if not found then
     return 'unbekannt';
   end if;
@@ -313,12 +366,12 @@ begin
   if p_ergebnis = 'gesendet' and v_vid is not null and v_alle then
     update public.kraftstoff_lexoffice_belege set status = 'gesendet', lexoffice_voucher_id = v_vid, hochgeladen = v_hoch,
       datei_hochgeladen = true, gesendet_am = coalesce(gesendet_am, now()), letzter_fehler = null, lease_bis = null,
-      aktualisiert_am = now() where beleg_id = p_beleg_id;
+      aktualisiert_am = now() where id = p_id;
     return 'gesendet';
   end if;
   if p_ergebnis = 'trocken' then
     update public.kraftstoff_lexoffice_belege set status = 'trocken', lease_bis = null, aktualisiert_am = now()
-     where beleg_id = p_beleg_id;
+     where id = p_id;
     return 'trocken';
   end if;
   -- fehler (ou un « gesendet » incomplet, traité comme une erreur passagère)
@@ -335,18 +388,18 @@ begin
   end if;
   update public.kraftstoff_lexoffice_belege set status = v_status, lexoffice_voucher_id = v_vid, hochgeladen = v_hoch,
     datei_hochgeladen = v_alle, letzter_fehler = v_fehler, naechster_versuch = v_naechst, lease_bis = null,
-    aktualisiert_am = now() where beleg_id = p_beleg_id;
+    aktualisiert_am = now() where id = p_id;
   return v_status;
 end;
 $$;
-revoke all on function public.kraftstoff_lexoffice_ergebnis(text, text, text, text, text, jsonb) from public, anon, authenticated;
-grant execute on function public.kraftstoff_lexoffice_ergebnis(text, text, text, text, text, jsonb) to service_role;
+revoke all on function public.kraftstoff_lexoffice_ergebnis(bigint, text, text, text, text, jsonb) from public, anon, authenticated;
+grant execute on function public.kraftstoff_lexoffice_ergebnis(bigint, text, text, text, text, jsonb) to service_role;
 
 -- ⑥ LA FREIGABE (décision de la propriétaire, 01.12) : rien ne part sans un clic humain. wartet_freigabe → wartet (échue
 --    tout de suite), avec le montant ACTUEL ; qui (profil, jamais un nom) et quand. Mêmes droits que les portes Beleg
 --    (ablehnen / teilannahme) : kraftstoff.bearbeiten ou sonder.vollzugriff = Kraftstoff-Manager, GF, Admin — jugés au
 --    SERVEUR (42501 sinon). Clé AUS → 55000. Idempotente : une ligne déjà libérée rend son état, jamais un second envoi.
-create or replace function public.kraftstoff_lexoffice_freigeben(p_beleg_id text)
+create or replace function public.kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text default null)
 returns jsonb
 language plpgsql
 volatile
@@ -366,22 +419,23 @@ begin
   if not (public.authorize('kraftstoff.bearbeiten') or public.authorize('sonder.vollzugriff')) then
     raise exception using errcode = '42501', message = 'Keine Berechtigung — nur der Kraftstoff-Manager (oder die Leitung) gibt an Lexoffice frei';
   end if;
-  select * into r from public.kraftstoff_lexoffice_belege b where b.beleg_id = p_beleg_id for update;
+  select * into r from public.kraftstoff_lexoffice_belege b
+   where b.beleg_id = p_beleg_id and coalesce(b.teil_id, '') = coalesce(p_teil_id, '') for update;
   if not found then
     raise exception using errcode = '22023', message = 'Kein Lexoffice-Eintrag zu diesem Tankbeleg';
   end if;
   if r.status <> 'wartet_freigabe' then
-    return jsonb_build_object('beleg_id', r.beleg_id, 'status', r.status, 'schon', true);
+    return jsonb_build_object('beleg_id', r.beleg_id, 'teil_id', r.teil_id, 'status', r.status, 'schon', true);
   end if;
   update public.kraftstoff_lexoffice_belege
      set status = 'wartet', betrag_gesendet = betrag_aktuell, freigegeben_von = v_uid, freigegeben_am = now(),
          naechster_versuch = now(), aktualisiert_am = now()
-   where beleg_id = p_beleg_id;
-  return jsonb_build_object('beleg_id', r.beleg_id, 'status', 'wartet', 'schon', false);
+   where id = r.id;
+  return jsonb_build_object('beleg_id', r.beleg_id, 'teil_id', r.teil_id, 'status', 'wartet', 'schon', false);
 end;
 $$;
-revoke all on function public.kraftstoff_lexoffice_freigeben(text) from public, anon, service_role;
-grant execute on function public.kraftstoff_lexoffice_freigeben(text) to authenticated;
+revoke all on function public.kraftstoff_lexoffice_freigeben(text, text) from public, anon, service_role;
+grant execute on function public.kraftstoff_lexoffice_freigeben(text, text) to authenticated;
 
 -- ⑤ ---------------------------------------------------------------------------------
 create or replace function public.kraftstoff_lexoffice_ticken()

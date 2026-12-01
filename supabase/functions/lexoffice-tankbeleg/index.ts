@@ -53,9 +53,9 @@ Deno.serve(async (req: Request) => {
         if (error) throw error;
         return Array.isArray(data) ? data : [];
       },
-      ergebnis: async (belegId: string, e: Record<string, unknown>) => {
+      ergebnis: async (id: number, e: Record<string, unknown>) => {
         const { error } = await sb.rpc("kraftstoff_lexoffice_ergebnis", {
-          p_beleg_id: belegId, p_ergebnis: e.ergebnis, p_klasse: e.klasse ?? null, p_fehler: e.fehler ?? null,
+          p_id: id, p_ergebnis: e.ergebnis, p_klasse: e.klasse ?? null, p_fehler: e.fehler ?? null,
           p_voucher_id: e.voucher_id ?? null, p_hochgeladen: e.hochgeladen ?? {},
         });
         if (error) throw error;
