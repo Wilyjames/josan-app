@@ -646,9 +646,10 @@ export function f4SchichtEndeWieServer(tag, u) {
   if (hm.length === 2) return f4NieAntwortbar();   // M9 (01.12) Nachbesserung 2 · R1 (décision M3) : minutes > 59 dans un des deux premiers H:MM — le snap écrit reprend ce texte et conf2_schicht_ende(jsonb) LÈVE (cast ::interval) : l'écriture du MA est refusée, donc « jamais répondable » sur les deux chemins (Einsatz et snapshot) ; un seul H:MM ou le 3e : inchangé (hier : J+2 00:00 Berlin, la règle de conf2_schicht_ende_plan)
   return berlinInstant(+m[1], +m[2], +m[3] + 2);
 }
-/** L'Uhrzeit du plan que le serveur lit (blocks[bi].d[d][0]) ; un Einsatz sans `uhrzeit` (bancs, saisies) : « von-bis ». */
+/** L'Uhrzeit du plan que le serveur lit (blocks[bi].d[d][0]) — la MÊME règle que le snapshot écrit (woche.js : `u: e.uhrzeit || ""`) :
+ *  un Einsatz sans `uhrzeit` donne "" (fin J+2), comme le chemin par snapshot. */
 function f4UhrzeitText(e) {
-  return typeof e.uhrzeit === "string" ? e.uhrzeit : `${e.von || ""}-${e.bis || ""}`;
+  return e.uhrzeit || "";   // M9 (01.12) ef-4 (réserve M3 sur ef-3) : les deux chemins (Einsatz, snapshot) jugent le même texte (hier : « von-bis » si uhrzeit n'était pas une chaîne, alors que le snap écrit u:"")
 }
 // M9 (01.12) Nachbesserung 2 · R1 — « jamais répondable » : le plus petit instant d'une Date, neuf à chaque appel (rien de
 //  partagé à muter). selbstAntwortErlaubt / …AusSnap font `!en || now <= en` : faux pour tout `now`. Fiche bestaetigung-schicht-ohne-ende-1201.
