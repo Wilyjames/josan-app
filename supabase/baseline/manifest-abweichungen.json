@@ -2015,6 +2015,14 @@
       "koerper:netz_leitung_lesen()",
       "koerper:netz_leitung_person(p_wer text, p_ich uuid)",
       "koerper:netz_leitung_wer()"
+    ],
+    "20261201005000": [
+      "funktion:kraftstoff_beleg_teile_pruefen()",
+      "funktion:kraftstoff_mehrere_belege_an()",
+      "koerper:kraftstoff_beleg_teile_pruefen()",
+      "koerper:kraftstoff_mehrere_belege_an()",
+      "trigger:app_state.trg_13_fuelreq_beleg_teile",
+      "trigger:dokumente_wache_probe.probe_trg_13_fuelreq_beleg_teile"
     ]
   },
   "jamais": {

@@ -1,0 +1,158 @@
+{
+ "state": {
+  "anfragen": [
+   {
+    "id": "an-1",
+    "maId": "ma-probe-1",
+    "name": "Probe Fahrer",
+    "status": "abgeschlossen",
+    "betragVorschlag": 50,
+    "createdAt": "<ts>",
+    "betragFreigegeben": 50,
+    "bearbeitungNotiz": "ok",
+    "bearbeiter": "Probe KM",
+    "freigegebenFuer": null
+   },
+   {
+    "id": "an-2",
+    "maId": "ma-probe-1",
+    "name": "Probe Fahrer",
+    "status": "abgeschlossen",
+    "betragVorschlag": 60,
+    "createdAt": "<ts>",
+    "betragFreigegeben": 60,
+    "bearbeitungNotiz": "ok",
+    "bearbeiter": "Probe KM",
+    "freigegebenFuer": null
+   }
+  ],
+  "transaktionen": [
+   {
+    "id": "id-0",
+    "anfrageId": "an-1",
+    "betrag": 50,
+    "gesendetAm": "<ts>",
+    "gesendetVon": "Probe KM"
+   },
+   {
+    "id": "id-1",
+    "anfrageId": "an-2",
+    "betrag": 60,
+    "gesendetAm": "<ts>",
+    "gesendetVon": "Probe KM"
+   }
+  ],
+  "belege": [
+   {
+    "id": "id-2",
+    "transaktionId": "id-0",
+    "dateiId": "d-1",
+    "dateien": [
+     "d-1",
+     "d-2"
+    ],
+    "belegBetrag": 50,
+    "betragGesendet": 50,
+    "betragAusgezahlt": 50,
+    "ocrBetrag": 29.9,
+    "ocrStatus": "korrigiert",
+    "ocrTickets": [
+     {
+      "datei": "t1.jpg",
+      "betrag": 29.9
+     }
+    ],
+    "ocrNichtGelesen": [],
+    "status": "geprueft",
+    "createdAt": "<ts>",
+    "dateienSha256": [],
+    "clientRequestId": "k-d-1",
+    "doppelFreigabeId": null,
+    "verbuchtDifferenz": 0,
+    "baustellen": [],
+    "trajektReal": "",
+    "kmStand": null,
+    "tankstelle": "",
+    "ergaenzungIds": [
+     "n-1"
+    ],
+    "geprueftVon": "Probe KM",
+    "geprueftAm": "<ts>"
+   },
+   {
+    "id": "id-3",
+    "transaktionId": "id-1",
+    "dateiId": "d-3",
+    "dateien": [
+     "d-3"
+    ],
+    "belegBetrag": 45,
+    "betragGesendet": 60,
+    "betragAusgezahlt": 60,
+    "ocrBetrag": null,
+    "ocrStatus": null,
+    "ocrTickets": [],
+    "ocrNichtGelesen": [],
+    "status": "geprueft",
+    "createdAt": "<ts>",
+    "dateienSha256": [],
+    "clientRequestId": "k-d-3",
+    "doppelFreigabeId": null,
+    "verbuchtDifferenz": -15,
+    "baustellen": [],
+    "trajektReal": "",
+    "kmStand": null,
+    "tankstelle": "",
+    "geprueftVon": "Probe KM",
+    "geprueftAm": "<ts>"
+   }
+  ],
+  "bewegungen": [
+   {
+    "id": "id-4",
+    "maId": "ma-probe-1",
+    "betrag": -20,
+    "grund": "tankbeleg_differenz",
+    "refId": "id-2",
+    "notiz": null,
+    "createdAt": "<ts>"
+   },
+   {
+    "id": "id-5",
+    "maId": "ma-probe-1",
+    "betrag": 20,
+    "grund": "korrektur",
+    "refId": "id-2",
+    "notiz": "Beleg nachgereicht: 50,00 €",
+    "createdAt": "<ts>"
+   },
+   {
+    "id": "id-6",
+    "maId": "ma-probe-1",
+    "betrag": -10,
+    "grund": "tankbeleg_differenz",
+    "refId": "id-3",
+    "notiz": null,
+    "createdAt": "<ts>"
+   },
+   {
+    "id": "id-7",
+    "maId": "ma-probe-1",
+    "betrag": -5,
+    "grund": "korrektur",
+    "refId": "id-3",
+    "notiz": "Prüfung: Beleg 45,00 €",
+    "createdAt": "<ts>"
+   }
+  ],
+  "konten": {},
+  "chats": [],
+  "rueckzahlungen": [],
+  "lohnabzuege": [],
+  "belegverluste": []
+ },
+ "saldo": -15,
+ "leitstandVor": "<div class=\"hint\">⏳ 0 Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.</div><section class=\"sec\" data-anker=\"kraftstoff.belege-phase\"><div class=\"sec-h\"><span class=\"sec-n\">🧾</span><span class=\"sec-t\">FREIGEGEBEN — BELEG NOCH NICHT DA (0)</span></div><div class=\"sec-b\"><div class=\"hint\">Nichts in dieser Stufe.</div></div></section><section class=\"sec\" data-anker=\"kraftstoff.belege-phase\"><div class=\"sec-h\"><span class=\"sec-n\">🔍</span><span class=\"sec-t\">BELEG ERHALTEN — PRÜFUNG (2)</span></div><div class=\"sec-b\"><div class=\"kf-liste\"><div class=\"kf-item blau\" data-anker=\"kraftstoff.beleg\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">Probe Fahrer</b><span class=\"kf-item-g\" style=\"margin:0\" data-beleg-schicht=\"ohne_schicht\">🚫 ohne Schicht · Grund: nicht angegeben</span><span class=\"kf-item-d\">10:00</span></div><div class=\"kf-item-z\"><span>Vorschlag: <b>50,00 €</b></span><span class=\"kf-frei\">Freigegeben: <b>50,00 €</b></span><span>Gesendet: <b>50,00 €</b></span><span>🧾 Beleg: <b>50,00 €</b></span></div><div class=\"kf-pruef\" data-anker=\"kraftstoff.beleg-pruefung\" data-beleg=\"id-0\"><div class=\"kf-pruef-h\">🔍 <b>Prüfung</b> — du entscheidest, welcher Betrag gilt</div><div class=\"kf-pruef-vs weicht\"><div class=\"kf-pruef-box\"><span class=\"kf-k\">Eingabe Mitarbeiter</span><b>50,00 €</b></div><span class=\"kf-pruef-mitte\">≠</span><div class=\"kf-pruef-box ocr\"><span class=\"kf-k\">OCR gelesen</span><b>29,90 €</b></div><span class=\"kf-pruef-abw\">⚠ Abweichung -20,10 €</span></div><div class=\"kf-item-z\"><span>Gesendet: <b>50,00 €</b></span><span class=\"kf-datei\"><button class=\"linkbtn\">📎 Beleg 1 ▾</button></span><span class=\"kf-datei\"><button class=\"linkbtn\">📎 Beleg 2 ▾</button></span></div><div class=\"fns\" style=\"margin-top:4px\"><div>🎫 t1.jpg — 29,90 €</div></div><div class=\"kf-lt-akt no-print\"><span class=\"hint\" style=\"margin:0\">Vor der Entscheidung den Beleg öffnen</span><button class=\"bst-ok\" data-anker=\"kraftstoff.beleg-uebernehmen\" disabled=\"\" title=\"\">✓ Eingabe behalten (50,00 €)</button><button class=\"btn-ghost sm\" data-anker=\"kraftstoff-tankbeleg-pruefen\" data-wert=\"ocr\" data-id=\"id-0\" disabled=\"\" title=\"\">🔍 OCR übernehmen (29,90 €)</button><button class=\"btn-ghost sm\" data-anker=\"kraftstoff-tankbeleg-pruefen\" data-wert=\"korrigieren\" data-id=\"id-0\" disabled=\"\" title=\"\">✎ Korrigieren</button></div><div class=\"hint\">Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem gesendeten, wird die Differenz dem Mitarbeiter-Konto belastet (bereits Verbuchtes wird korrigiert).</div></div><div class=\"kf-txchat no-print\"><button class=\"linkbtn\">💬 Chat zur Transaktion (0) ▾</button></div></div><div class=\"kf-item blau\" data-anker=\"kraftstoff.beleg\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">Probe Fahrer</b><span class=\"kf-item-g\" style=\"margin:0\" data-beleg-schicht=\"ohne_schicht\">🚫 ohne Schicht · Grund: nicht angegeben</span><span class=\"kf-item-d\">10:00</span></div><div class=\"kf-item-z\"><span>Vorschlag: <b>60,00 €</b></span><span class=\"kf-frei\">Freigegeben: <b>60,00 €</b></span><span>Gesendet: <b>60,00 €</b></span><span>🧾 Beleg: <b>50,00 €</b></span></div><div class=\"kf-pruef\" data-anker=\"kraftstoff.beleg-pruefung\" data-beleg=\"id-1\"><div class=\"kf-pruef-h\">🔍 <b>Prüfung</b> — du entscheidest, welcher Betrag gilt</div><div class=\"kf-pruef-vs\"><div class=\"kf-pruef-box\"><span class=\"kf-k\">Eingabe Mitarbeiter</span><b>50,00 €</b></div><span class=\"kf-pruef-mitte\">=</span><div class=\"kf-pruef-box ocr\"><span class=\"kf-k\">OCR gelesen</span><b>—</b></div></div><div class=\"kf-item-z\"><span>Gesendet: <b>60,00 €</b></span><span class=\"kf-datei\"><button class=\"linkbtn\">📎 Beleg 1 ▾</button></span></div><div class=\"kf-lt-akt no-print\"><span class=\"hint\" style=\"margin:0\">Vor der Entscheidung den Beleg öffnen</span><button class=\"bst-ok\" data-anker=\"kraftstoff.beleg-uebernehmen\" disabled=\"\" title=\"\">✓ Eingabe behalten (50,00 €)</button><button class=\"btn-ghost sm\" data-anker=\"kraftstoff-tankbeleg-pruefen\" data-wert=\"korrigieren\" data-id=\"id-1\" disabled=\"\" title=\"\">✎ Korrigieren</button></div><div class=\"hint\">Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem gesendeten, wird die Differenz dem Mitarbeiter-Konto belastet (bereits Verbuchtes wird korrigiert).</div></div><div class=\"kf-txchat no-print\"><button class=\"linkbtn\">💬 Chat zur Transaktion (0) ▾</button></div></div></div></div></section><section class=\"sec\" data-anker=\"kraftstoff.belege-phase\"><div class=\"sec-h\"><span class=\"sec-n\">✓</span><span class=\"sec-t\">ABGESCHLOSSEN (0)</span></div><div class=\"sec-b\"><div class=\"hint\">Nichts in dieser Stufe.</div></div></section><section class=\"sec\" data-anker=\"kraftstoff.salden\"><div class=\"sec-h\"><span class=\"sec-n\">€</span><span class=\"sec-t\">MITARBEITER-KONTEN — SALDEN &amp; AUFRECHNUNG (1)</span></div><div class=\"sec-b\"><div class=\"kf-saldozeile\" data-anker=\"kraftstoff.saldo\"><b class=\"kf-saldozeile-n\">Probe Fahrer</b><b class=\"kf-bew-b neg\">-10,00 €</b><button class=\"linkbtn\">Verlauf (3) ▾</button><label class=\"kf-frei-tgl no-print\"><input type=\"checkbox\" data-anker=\"kraftstoff-aufrechnung\" data-id=\"ma-probe-1\"/>Aufrechnung</label><button class=\"btn-ghost sm\" data-anker=\"kraftstoff-lohnabzug-vorschlagen\" data-id=\"ma-probe-1\" title=\"\">💶 Vom Lohn abziehen</button></div><div class=\"hint\">Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.</div></div></section>",
+ "leitstandNach": "<div class=\"hint\">⏳ 0 Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.</div><section class=\"sec\" data-anker=\"kraftstoff.belege-phase\"><div class=\"sec-h\"><span class=\"sec-n\">🧾</span><span class=\"sec-t\">FREIGEGEBEN — BELEG NOCH NICHT DA (0)</span></div><div class=\"sec-b\"><div class=\"hint\">Nichts in dieser Stufe.</div></div></section><section class=\"sec\" data-anker=\"kraftstoff.belege-phase\"><div class=\"sec-h\"><span class=\"sec-n\">🔍</span><span class=\"sec-t\">BELEG ERHALTEN — PRÜFUNG (0)</span></div><div class=\"sec-b\"><div class=\"hint\">Nichts in dieser Stufe.</div></div></section><section class=\"sec\" data-anker=\"kraftstoff.belege-phase\"><div class=\"sec-h\"><span class=\"sec-n\">✓</span><span class=\"sec-t\">ABGESCHLOSSEN (2)</span></div><div class=\"sec-b\"><div class=\"kf-liste\"><div class=\"kf-item grau\" data-anker=\"kraftstoff.beleg\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">Probe Fahrer</b><span class=\"kf-item-g\" style=\"margin:0\" data-beleg-schicht=\"ohne_schicht\">🚫 ohne Schicht · Grund: nicht angegeben</span><span class=\"kf-item-d\">10:00</span></div><div class=\"kf-item-z\"><span>Vorschlag: <b>50,00 €</b></span><span class=\"kf-frei\">Freigegeben: <b>50,00 €</b></span><span>Gesendet: <b>50,00 €</b></span><span>🧾 Beleg: <b>50,00 €</b></span></div><div class=\"kf-belegok\">✓ geprüft · 10:00 · Eingabe/Korrektur des Prüfers<div class=\"kf-lt-akt no-print\"><button class=\"btn-ghost sm\" data-anker=\"kraftstoff-pruefung-wieder-oeffnen\" data-id=\"id-0\" title=\"Der geprüfte Betrag wird erneut entschieden — der Mitarbeiter wird benachrichtigt.\">↩ Prüfung wieder öffnen</button></div></div><div class=\"kf-txchat no-print\"><button class=\"linkbtn\">💬 Chat zur Transaktion (0) ▾</button></div></div><div class=\"kf-item grau\" data-anker=\"kraftstoff.beleg\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">Probe Fahrer</b><span class=\"kf-item-g\" style=\"margin:0\" data-beleg-schicht=\"ohne_schicht\">🚫 ohne Schicht · Grund: nicht angegeben</span><span class=\"kf-item-d\">10:00</span></div><div class=\"kf-item-z\"><span>Vorschlag: <b>60,00 €</b></span><span class=\"kf-frei\">Freigegeben: <b>60,00 €</b></span><span>Gesendet: <b>60,00 €</b></span><span>🧾 Beleg: <b>45,00 €</b></span></div><div class=\"kf-belegok\">✓ geprüft · 10:00<div class=\"kf-lt-akt no-print\"><button class=\"btn-ghost sm\" data-anker=\"kraftstoff-pruefung-wieder-oeffnen\" data-id=\"id-1\" title=\"Der geprüfte Betrag wird erneut entschieden — der Mitarbeiter wird benachrichtigt.\">↩ Prüfung wieder öffnen</button></div></div><div class=\"kf-txchat no-print\"><button class=\"linkbtn\">💬 Chat zur Transaktion (0) ▾</button></div></div></div></div></section><section class=\"sec\" data-anker=\"kraftstoff.salden\"><div class=\"sec-h\"><span class=\"sec-n\">€</span><span class=\"sec-t\">MITARBEITER-KONTEN — SALDEN &amp; AUFRECHNUNG (1)</span></div><div class=\"sec-b\"><div class=\"kf-saldozeile\" data-anker=\"kraftstoff.saldo\"><b class=\"kf-saldozeile-n\">Probe Fahrer</b><b class=\"kf-bew-b neg\">-15,00 €</b><button class=\"linkbtn\">Verlauf (4) ▾</button><label class=\"kf-frei-tgl no-print\"><input type=\"checkbox\" data-anker=\"kraftstoff-aufrechnung\" data-id=\"ma-probe-1\"/>Aufrechnung</label><button class=\"btn-ghost sm\" data-anker=\"kraftstoff-lohnabzug-vorschlagen\" data-id=\"ma-probe-1\" title=\"\">💶 Vom Lohn abziehen</button></div><div class=\"hint\">Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.</div></div></section>",
+ "ma": "<div class=\"kf-beleg no-print\"><div class=\"kf-beleg-h\">🧾 <b>Tankbeleg fehlt</b> — bitte Foto + Betrag einreichen</div><div class=\"kf-beleg-row\"><button class=\"btn-ghost sm\">📷 Beleg oder PDF hinzufügen</button><input type=\"file\" accept=\"image/*,application/pdf\" multiple=\"\" style=\"display:none\"/></div><div class=\"kf-beleg-row\"><label class=\"lbl\">km-Stand<input class=\"inp w-menge\" placeholder=\"km-Stand (Tacho)\" type=\"text\" inputMode=\"decimal\" autoComplete=\"off\" lang=\"de\" value=\"\"/></label></div><div class=\"kf-beleg-row\"><input class=\"inp kf-betrag\" placeholder=\"Betrag €\" type=\"text\" inputMode=\"decimal\" autoComplete=\"off\" lang=\"de\" value=\"\"/><button class=\"btn-prim kf-beleg-send\" disabled=\"\" title=\"Zuerst den Beleg anhängen\">Beleg senden</button></div><div class=\"hint\">Deine Eingabe zählt — der erkannte Betrag ist nur ein Vorschlag für die Prüfung.</div></div><button class=\"linkbtn no-print\" style=\"margin-left:6px\">➕ Beleg nachreichen</button>"
+}

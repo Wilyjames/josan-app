@@ -381,7 +381,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         <RevisionsVerlauf beleg={a.beleg} />}
       {phase === "freigegeben" && a.beleg && <AblehnungHinweis beleg={a.beleg} />}
       {phase === "beleg_erhalten" && a.beleg && <AblehnungVerlauf beleg={a.beleg} />}
-      {phase === "beleg_erhalten" && a.beleg &&
+      {phase === "beleg_erhalten" && a.beleg && hatTeile(a.beleg) && <TeilbelegePruefung a={a} belegTeilPruefen={lt.belegTeilPruefen || null} belegTeilAblehnen={lt.belegTeilAblehnen || null} belegAbschliessen={lt.belegAbschliessen || null} toast={toast} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung je Teilbeleg ; sans Teile : la Prüfung d'aujourd'hui) */}{phase === "beleg_erhalten" && a.beleg && !hatTeile(a.beleg) &&
         <BelegPruefung a={a} belegPruefen={lt.belegPruefen} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast}
           drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
       {phase === "abgeschlossen" && a.beleg && (
@@ -394,7 +394,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
               et une erreur de lecture restait acquise — `freigabeKorrigieren`
               refusait à son tour. Rouvrir ne déplace pas un euro ; c'est la
               nouvelle Prüfung qui rebooke la différence. */}
-          <RevisionsVerlauf beleg={a.beleg} />
+          <RevisionsVerlauf beleg={a.beleg} />{hatTeile(a.beleg) && <TeilbelegeMa anfrage={a} nurLesen />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : les tickets restent lisibles après la clôture) */}
           <div className="kf-lt-akt no-print">
             <RevisionKnopf darf={darfRevidieren} toast={toast} anker="kraftstoff-pruefung-wieder-oeffnen" datenId={a.beleg.id}
               label="Prüfung wieder öffnen"
@@ -642,3 +642,4 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
     </section>
   </>);
 }
+import { TeilbelegePruefung, TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)

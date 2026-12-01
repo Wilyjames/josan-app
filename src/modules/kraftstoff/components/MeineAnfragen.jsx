@@ -411,7 +411,7 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  Verlauf restent lus ; déposer ou compléter un justificatif au nom du
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
-  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
+  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, belegTeilHinzufuegen, chatSenden } = useKraftstoff(me);   // M9 (01.12) kraftstoff-mehrere-belege (hier : belegTeilHinzufuegen)
   //  23.10.2026 · Wortlaut de Proprietaire — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
@@ -533,7 +533,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                 titel={tt("Nachrichten zum Tankbeleg")}
                 offenStandard={(chats || []).some((c) => c.transaktionId === a.transaktion.id && c.von !== "ma")} />
             )}
-            {a.beleg && a.beleg.status !== "fehlt" && (
+            {a.beleg && a.beleg.status !== "fehlt" && hatTeile(a.beleg) && <TeilbelegeMa anfrage={a} onTeilHinzufuegen={belegTeilHinzufuegen} toast={toast} nurLesen={nurLesen} oeffnen={ansicht.oeffnen} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : les tickets d'un Beleg à Teilbelegen ; sans Teile : rien, l'écran d'aujourd'hui) */}{a.beleg && a.beleg.status !== "fehlt" && !hatTeile(a.beleg) && (
               <div className="kf-belegok">
                 🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b>
                 {/* Bloc 16 : « consulter les pièces jointes après l'envoi » —
@@ -580,3 +580,4 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
     </div>
   );
 }
+import { TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)

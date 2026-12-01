@@ -218,7 +218,7 @@ async function schreibVorpruefen({ aktion, transaktionId }) {
   if (aktion === "hochladen") {
     if (!S.transaktionen.some((t) => t && t.id === transaktionId)) throw new Error("Transaktion nicht gefunden");
     if (alt && alt.status !== "fehlt") throw new Error("Tankbeleg bereits eingereicht");
-  } else if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");
+  } else if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion"); else if (hatTeile(alt)) throw new Error(TEILE_SPERRE_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : « ersetzen » / « entfernen » refusés sur un Beleg à Teilbelegen, AVANT fichier et protocole)
 }
 import { torWache } from "../../lib/torwache.js";   // M3 c2 (29.11) ① : la même garde que la porte du magasin
 
@@ -297,3 +297,4 @@ export async function einreichVorpruefen({ repo = null, transaktionId, maId = nu
   S.belege.filter((b) => b.transaktionId !== transaktionId); S.anfragen.map((a) => a.id === tx.anfrageId);   // les parcours de belegEinreichen avant son écriture : un « null » de liste y lève, ici aussi
 }
 import { clean } from "../../lib/format.js"; import { anfrageZeitpunkt } from "./logic.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js";   // M9 (30.11) : einreichVorpruefen
+import { hatTeile, TEILE_SPERRE_TEXT } from "./mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : la garde de schreibVorpruefen)
