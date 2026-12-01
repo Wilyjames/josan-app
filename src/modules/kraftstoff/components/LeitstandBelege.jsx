@@ -390,7 +390,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
           {a.beleg.ocrStatus === "uebernommen" && " · " + tt("OCR übernommen")}
           {a.beleg.ocrStatus === "korrigiert" && " · " + tt("Eingabe/Korrektur des Prüfers")}
-          {lexofficeStatusAn() && <LexofficeStatus belegId={a.beleg.id} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
+          {lexofficeStatusAn() && <LexofficeStatus belegId={a.beleg.id} name={a.name || a.maName || ""} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
           {/* 04.09.2026 — LA PRÜFUNG SE ROUVRE. « Der Tankbeleg ist bereits
               geprüft » fermait tout : le montant contrôlé fixe ce qui compte,
               et une erreur de lecture restait acquise — `freigabeKorrigieren`

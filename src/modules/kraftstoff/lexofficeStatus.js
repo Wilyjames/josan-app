@@ -27,7 +27,10 @@ export function lexofficeAnzeige(z) {
     trocken: { text: "Testlauf (nicht gesendet)", farbe: "blau" },
   }[z.status];
   if (!basis) return null;
-  return { ...basis, geaendert: geaendert && (z.status === "gesendet" || z.status === "aufgegeben" || z.status === "fehler" || z.status === "wartet")
+  const abweichend = z.betrag_manuell != null && Number(z.betrag_manuell) !== Number(z.status === "wartet_freigabe" ? z.betrag_aktuell : z.betrag_gesendet);
+  return { ...basis, abweichung: abweichend
+    ? (z.status === "wartet_freigabe" ? "Betrag weicht vom geprüften Betrag ab" : "Betrag weicht vom geprüften Betrag ab — in Lexoffice prüfen") : null,
+    geaendert: geaendert && (z.status === "gesendet" || z.status === "aufgegeben" || z.status === "fehler" || z.status === "wartet")
     ? "Betrag geändert — in Lexoffice prüfen" : null };
 }
 
@@ -58,7 +61,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
     try {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
-        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids").order("eingereiht_am", { ascending: false }).limit(2000);
+        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id").order("eingereiht_am", { ascending: false }).limit(2000);
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       return stand.karte;
@@ -83,16 +86,67 @@ export function freigabeText(z) {
   return `${betrag} · Belegdatum ${datum} · ${n} ${n === 1 ? "Anhang" : "Anhänge"}`;
 }
 
-/** La Freigabe : la porte serveur, puis la ligne du cache prend l'état rendu. */
-export async function lexofficeFreigeben(belegId, teilId = null) {
+/** Les champs modifiables (décision de la propriétaire) : ce qui n'alimente QUE le payload Lexoffice. Mêmes règles que
+ *  le serveur (22023) : Bezeichnung 1–80 caractères, une ligne ; Betrag > 0, ≤ 5000, 2 décimales. */
+export function betragLesen(text) {
+  const t = String(text == null ? "" : text).trim().replace(/\s/g, "").replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(t)) return null;
+  const n = Number(t);
+  return n > 0 && n <= 5000 ? n : null;
+}
+export function bezeichnungFehler(text) {
+  const t = String(text == null ? "" : text);
+  if (/[\r\n]/.test(t) || t.trim().length < 1 || t.trim().length > 80) return "Bezeichnung: 1 bis 80 Zeichen, eine Zeile";
+  return null;
+}
+export function betragFehler(text) {
+  return betragLesen(text) == null ? "Betrag: größer als 0, höchstens 5000, höchstens 2 Nachkommastellen" : null;
+}
+/** Les valeurs par défaut d'une unité : la Bezeichnung posée, sinon le nom de la Tankanfrage (lu côté client) ; le
+ *  Betrag posé, sinon le montant geprüft. */
+export function vorgaben(z, name = "") {
+  const betrag = z && z.betrag_manuell != null ? z.betrag_manuell : z && z.betrag_aktuell;
+  return { bezeichnung: (z && z.bezeichnung) || String(name || ""),
+    betrag: betrag == null ? "" : Number(betrag).toFixed(2).replace(".", ",") };
+}
+/** Ce qui part au serveur : seulement ce qui diffère des défauts (null = inchangé). */
+export function aenderungFuer(z, name, { bezeichnung, betrag }) {
+  const v = vorgaben(z, name);
+  const b = betragLesen(betrag);
+  return { bezeichnung: String(bezeichnung).trim() !== v.bezeichnung.trim() ? String(bezeichnung).trim() : null,
+    betrag: b != null && b !== betragLesen(v.betrag) ? b : null };
+}
+/** Modifiable : pas encore libérée, ou en erreur AVANT la création du voucher. */
+export function bearbeitbar(z) {
+  return !!z && (z.status === "wartet_freigabe" || (z.status === "fehler" && !z.lexoffice_voucher_id));
+}
+
+/** La Freigabe (avec, facultatives, Bezeichnung et Betrag — une seule porte, atomique), puis le cache prend l'état. */
+export async function lexofficeFreigeben(belegId, teilId = null, { bezeichnung = null, betrag = null } = {}) {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_freigeben", { p_beleg_id: belegId, p_teil_id: teilId });
+  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_freigeben", { p_beleg_id: belegId, p_teil_id: teilId, p_bezeichnung: bezeichnung, p_betrag: betrag });
   if (error) throw new Error(error.message || "Freigabe abgelehnt");
   if (stand && data && data.status) {
     const alt = stand.karte.get(belegId);
     if (alt) {
       const k = new Map(stand.karte);
       k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: data.status } : z)));
+      stand = { ...stand, karte: k };
+    }
+  }
+  return data;
+}
+
+/** Corriger Bezeichnung / Betrag d'une unité en erreur (pas encore de voucher) ; le cache prend les valeurs. */
+export async function lexofficeBearbeiten(belegId, teilId = null, { bezeichnung = null, betrag = null } = {}) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_bearbeiten", { p_beleg_id: belegId, p_teil_id: teilId, p_bezeichnung: bezeichnung, p_betrag: betrag });
+  if (error) throw new Error(error.message || "Änderung abgelehnt");
+  if (stand && data) {
+    const alt = stand.karte.get(belegId);
+    if (alt) {
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, bezeichnung: data.bezeichnung, betrag_manuell: data.betrag_manuell } : z)));
       stand = { ...stand, karte: k };
     }
   }

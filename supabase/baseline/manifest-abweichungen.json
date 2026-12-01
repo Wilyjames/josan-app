@@ -2046,7 +2046,6 @@
       "funktion:kraftstoff_lexoffice_einreihen()",
       "funktion:kraftstoff_lexoffice_eintragen(p_beleg text, p_teil text, p_betrag_roh text, p_am_roh text, p_ocr text, p_dateien text[])",
       "funktion:kraftstoff_lexoffice_ergebnis(p_id bigint, p_ergebnis text, p_klasse text, p_fehler text, p_voucher_id text, p_hochgeladen jsonb)",
-      "funktion:kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text)",
       "funktion:kraftstoff_lexoffice_holen(p_menge integer)",
       "funktion:kraftstoff_lexoffice_name(p_beleg_id text)",
       "funktion:kraftstoff_lexoffice_nummer(p_beleg_id text, p_lang integer)",
@@ -2062,7 +2061,6 @@
       "koerper:kraftstoff_lexoffice_einreihen()",
       "koerper:kraftstoff_lexoffice_eintragen(p_beleg text, p_teil text, p_betrag_roh text, p_am_roh text, p_ocr text, p_dateien text[])",
       "koerper:kraftstoff_lexoffice_ergebnis(p_id bigint, p_ergebnis text, p_klasse text, p_fehler text, p_voucher_id text, p_hochgeladen jsonb)",
-      "koerper:kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text)",
       "koerper:kraftstoff_lexoffice_holen(p_menge integer)",
       "koerper:kraftstoff_lexoffice_name(p_beleg_id text)",
       "koerper:kraftstoff_lexoffice_nummer(p_beleg_id text, p_lang integer)",
@@ -2102,6 +2100,22 @@
       "tabelle:kraftstoff_lexoffice_belege",
       "tabelle:kraftstoff_lexoffice_uhr",
       "trigger:kraftstoff_kv_eintraege.trg_96_kraftstoff_lexoffice"
+    ],
+    "20261201004320": [
+      "constraint:kraftstoff_lexoffice_belege.kraftstoff_lexoffice_belege_aenderungen_form",
+      "constraint:kraftstoff_lexoffice_belege.kraftstoff_lexoffice_belege_betrag_manuell_form",
+      "constraint:kraftstoff_lexoffice_belege.kraftstoff_lexoffice_belege_bezeichnung_form",
+      "funktion:kraftstoff_lexoffice_bearbeiten(p_beleg_id text, p_teil_id text, p_bezeichnung text, p_betrag numeric)",
+      "funktion:kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text, p_bezeichnung text, p_betrag numeric)",
+      "funktion:kraftstoff_lexoffice_tor(p_beleg_id text, p_teil_id text)",
+      "funktion:kraftstoff_lexoffice_werte_setzen(p_id bigint, p_bezeichnung text, p_betrag numeric, p_von uuid)",
+      "koerper:kraftstoff_lexoffice_bearbeiten(p_beleg_id text, p_teil_id text, p_bezeichnung text, p_betrag numeric)",
+      "koerper:kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text, p_bezeichnung text, p_betrag numeric)",
+      "koerper:kraftstoff_lexoffice_tor(p_beleg_id text, p_teil_id text)",
+      "koerper:kraftstoff_lexoffice_werte_setzen(p_id bigint, p_bezeichnung text, p_betrag numeric, p_von uuid)",
+      "spalte:kraftstoff_lexoffice_belege.aenderungen",
+      "spalte:kraftstoff_lexoffice_belege.betrag_manuell",
+      "spalte:kraftstoff_lexoffice_belege.bezeichnung"
     ]
   },
   "jamais": {

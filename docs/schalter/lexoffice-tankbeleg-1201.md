@@ -3,8 +3,8 @@
 01.12.2026, M9, Los „lexoffice-tankbeleg“ (Wunsch der Inhaberin über M3). **Beide Schlüssel Standard AUS** (fehlen in
 `read_from`).
 
-Migrationen `20261201004300_kraftstoff_lexoffice_tankbeleg.sql` (Objekte) und `20261201004310_kraftstoff_lexoffice_cron.sql`
-(pg_cron-Job), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
+Migrationen `20261201004300_kraftstoff_lexoffice_tankbeleg.sql` (Objekte), `20261201004310_kraftstoff_lexoffice_cron.sql`
+(pg_cron-Job) und `20261201004320_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
 ganze Logik, `index.ts` = dünne Hülle). Anzeige `src/modules/kraftstoff/lexofficeStatus.js` +
 `components/LexofficeStatus.jsx`. Bänke: `src/__tests__/lexoffice-tankbeleg-1201/` und
 `src/modules/kraftstoff/__tests__/lexoffice-status.test.jsx`.
@@ -41,6 +41,22 @@ Der Server sieht das im Spiegel `public.kraftstoff_kv_eintraege` (`quelle='state
 6. Wiederholung mit wachsendem Abstand: 1, 5, 15, 60, 240 Minuten; höchstens **8 Versuche**, dann `aufgegeben`
    („Fehler — bitte prüfen“). 401/403: nächster Versuch nach 24 h (Schlüssel prüfen). 406/409/415/sonstige 4xx: sofort
    `aufgegeben`. Beleg angelegt, Upload gescheitert → beim nächsten Mal **nur** der Upload.
+
+## Bezeichnung und Betrag änderbar (Entscheidung der Inhaberin, Migration `20261201004320`)
+- In der Freigabe-Bestätigung zwei **änderbare** Felder, vorbelegt: **Bezeichnung** (= `contactName`; Vorgabe: Name der
+  Person der Tankanfrage, im Browser gelesen) und **Betrag** (Vorgabe: geprüfter Betrag). Datum nur lesend.
+- Änderbar, solange der Posten `wartet_freigabe` ist, oder `fehler` **ohne** angelegten Lexware-Beleg („Angaben
+  korrigieren“). Danach: **55000** „Nicht mehr änderbar — bereits an Lexoffice gesendet (dort prüfen)“.
+- Prüfung am Server (**22023**): Bezeichnung getrimmt, 1–80 Zeichen, ohne Zeilenumbruch; Betrag > 0, höchstens 2
+  Nachkommastellen, ≤ 5000. Recht wie die Freigabe (**42501**), Schlüssel AUS → **55000**.
+- `kraftstoff_lexoffice_freigeben(beleg, teil, bezeichnung, betrag)` nimmt beide Werte **atomar** mit (ein ungültiger Wert =
+  keine Freigabe); `kraftstoff_lexoffice_bearbeiten(beleg, teil, bezeichnung, betrag)` für die Korrektur im Fehlerfall.
+- Journal auf der Zeile: `aenderungen` = `[{feld, vorher, nachher, von (Profil-ID), am}]`, nur Anhängen.
+- Diese Werte speisen **nur** den Lexoffice-Beleg: `belegBetrag`, Konto, Lohnabzüge und `state:fuelreq` bleiben
+  unberührt (Bank: alle Tabellen außer der Lexoffice-Zeile vor/nach einer Änderung identisch). Weicht der Betrag vom
+  geprüften ab: „weicht vom geprüften Betrag ab“ (nach dem Senden: „… — in Lexoffice prüfen“).
+- Die geänderte Bezeichnung (meist ein Name) steht auf der Zeile, lesbar für Kraftstoff-Manager, GF, Admin,
+  Lohnbuchhaltung — nie in Fehlern oder Protokollen der Funktion.
 
 ## Mehrere Teilbelege (`beleg.teile[]`, Schlüssel `kraftstoff:mehrere_belege_1201` des parallelen Hotfix)
 Die Einheit in Lexoffice ist ein **„Lexoffice-Posten“** = (`beleg_id`, `teil_id`), eindeutiger Index

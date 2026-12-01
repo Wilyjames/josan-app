@@ -31,6 +31,7 @@ const lies = (d, f) => {
 };
 const I43 = lies("rollback", "20261201004300_kraftstoff_lexoffice_tankbeleg_inverse.sql");
 const I431 = lies("rollback", "20261201004310_kraftstoff_lexoffice_cron_inverse.sql");
+const I4320 = lies("rollback", "20261201004320_kraftstoff_lexoffice_bearbeiten_inverse.sql");
 const CLE = "kraftstoff:lexoffice_1201";
 const Q = "state:fuelreq";
 const nr = (id, n = 10) => "TB-" + crypto.createHash("sha256").update(id, "utf8").digest("hex").slice(0, n);
@@ -440,6 +441,88 @@ describe("lexoffice · (5b) Beleg à plusieurs Teile (beleg.teile[], hotfix kraf
   });
 });
 
+describe("lexoffice · (5c) Bezeichnung et Betrag modifiables (payload Lexoffice SEULEMENT)", () => {
+  const holen = (n = 50) => als("service", `select public.kraftstoff_lexoffice_holen(${n}) r`);
+  const bearb = (k, id, bez, betrag, teil = null) => als(k, "select public.kraftstoff_lexoffice_bearbeiten($1, $2, $3, $4) r", [id, teil, bez, betrag]);
+  const frei4 = (k, id, bez, betrag) => als(k, "select public.kraftstoff_lexoffice_freigeben($1, null, $2, $3) r", [id, bez, betrag]);
+  // l'ÉTAT de tout le reste : chaque table publique hors la ligne de suivi, empreinte de son contenu
+  const zustand = async () => {
+    const t = await q(`select c.relname n from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p')
+      and c.relname <> 'kraftstoff_lexoffice_belege' order by 1`);
+    const out = {};
+    for (const { n } of t) out[n] = (await eins(`select md5(coalesce(string_agg(x::text, '|' order by x::text), '')) h from public.${'"' + n + '"'} x`)).h;
+    out.fuelreq = (await eins("select md5(coalesce(value, '')) h from public.app_state where key = 'state:fuelreq'"))?.h || null;
+    return out;
+  };
+  let rufe;
+  const f = async (url, init) => { rufe.push([init.method, url, typeof init.body === "string" ? JSON.parse(init.body) : "form"]); return new Response(JSON.stringify(url.endsWith("/v1/vouchers") ? { id: "0a739052-ce80-4ae6-a276-34524eec43aa" } : {}), { status: url.endsWith("/v1/vouchers") ? 201 : 202 }); };
+  let t = 0;
+  const lauf1 = () => lauf({ menge: 50, env: { LEXOFFICE_API_KEY: "test-k" }, fetch: f, takt: neuerTakt({ jetzt: () => t, warte: async (ms) => { t += ms; } }),
+    holen: async (n) => holen(n), ergebnis: async (id, r) => als("service", "select public.kraftstoff_lexoffice_ergebnis($1, $2, $3, $4, $5, $6::jsonb) r",
+      [id, r.ergebnis, r.klasse || null, r.fehler || null, r.voucher_id || null, JSON.stringify(r.hochgeladen || {})]),
+    laden: async () => ({ name: "x", type: "application/pdf", data: "data:application/pdf;base64,JVBERi0x" }) });
+  beforeAll(async () => {
+    rufe = [];
+    await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where status in ('wartet_freigabe', 'wartet', 'fehler')");
+    await belegAnlegen("bw1"); await pruefen("bw1", { belegBetrag: 45.67 });
+    await belegAnlegen("bw2"); await pruefen("bw2", { belegBetrag: 10 });
+  });
+
+  it("droits : MA, Büro, Lohnbuchhaltung, Einsatzleitung → 42501 ; anon sans exécution ; AUS → 55000 ; rien écrit", async () => {
+    for (const k of ["ma", "verwaltung", "lohn", "einsatzleiter", "teamleiter", "ohne"]) expect(await bearb(k, "bw1", "X", 1), k).toMatch(/^42501/);
+    expect(await bearb("anon", "bw1", "X", 1)).toMatch(/^42501 permission denied/);
+    await schalter({ [CLE]: "aus" });
+    expect(await bearb("chefin", "bw1", "X", 1)).toMatch(/^55000 Lexoffice-Versand ist nicht eingeschaltet/);
+    await schalter({ [CLE]: "an" });
+    expect(await zeile("bw1")).toMatchObject({ bezeichnung: null, betrag_manuell: null, aenderungen: [] });
+  });
+
+  it("validation (22023) : Bezeichnung 1–80, une ligne ; Betrag > 0, ≤ 5000, 2 décimales ; rien écrit", async () => {
+    for (const b of ["", "   ", "x".repeat(81), "a\nb", "a\rb"]) expect(await bearb("chefin", "bw1", b, null), JSON.stringify(b)).toMatch(/^22023 Bezeichnung/);
+    for (const b of [0, -1, 5000.01, 1.234]) expect(await bearb("chefin", "bw1", null, b), String(b)).toMatch(/^22023 Betrag/);
+    expect(await frei4("chefin", "bw1", "ok", 0)).toMatch(/^22023/);   // ATOMIQUE : une valeur refusée = pas de Freigabe
+    expect(await zeile("bw1")).toMatchObject({ status: "wartet_freigabe", bezeichnung: null, betrag_manuell: null, aenderungen: [] });
+    expect(await bearb("chefin", "bw1", "x".repeat(80), 5000)).toMatchObject({ betrag_manuell: 5000 });   // les bornes passent
+  });
+
+  it("journal en ajout (feld, vorher, nachher, von = profil, am) ; même valeur = aucune ligne ; le reste de la base IDENTIQUE", async () => {
+    const vor = await zustand();
+    expect(await bearb("kraftstoff", "bw1", "  Musterfirma Beispiel  ", 44)).toMatchObject({ bezeichnung: "Musterfirma Beispiel", betrag_manuell: 44, status: "wartet_freigabe" });
+    expect(await bearb("kraftstoff", "bw1", "Musterfirma Beispiel", 44)).toMatchObject({ betrag_manuell: 44 });
+    const z = await zeile("bw1");
+    expect(z.aenderungen.map((x) => [x.feld, x.vorher, x.nachher, x.von])).toEqual([
+      ["bezeichnung", null, "x".repeat(80), KONTEN.chefin.sub], ["betrag", null, 5000, KONTEN.chefin.sub],
+      ["bezeichnung", "x".repeat(80), "Musterfirma Beispiel", KONTEN.kraftstoff.sub], ["betrag", 5000, 44, KONTEN.kraftstoff.sub]]);
+    expect(z.aenderungen.every((x) => x.am)).toBe(true);
+    expect(z.betrag_aktuell).toBe("45.67");   // le montant geprüft ne bouge pas
+    expect(await zustand()).toEqual(vor);   // state:fuelreq, miroir, comptes, Lohnabzüge, … : rien
+  });
+
+  it("Freigabe ATOMIQUE avec valeurs → le worker envoie les valeurs modifiées ; sans valeurs → les défauts", async () => {
+    const vor = await zustand();
+    expect(await frei4("kraftstoff", "bw1", "Neue Bezeichnung", 43.5)).toMatchObject({ status: "wartet", schon: false });
+    expect(await frei4("chefin", "bw2", null, null)).toMatchObject({ status: "wartet", schon: false });
+    expect(await zustand()).toEqual(vor);
+    expect((await zeile("bw1")).aenderungen).toHaveLength(6);
+    expect(await lauf1()).toMatchObject({ gesendet: 2 });
+    const posts = rufe.filter((x) => x[1].endsWith("/v1/vouchers")).map((x) => x[2]);
+    expect(posts.find((p) => p.voucherNumber === nr("bw1"))).toMatchObject({ contactName: "Neue Bezeichnung", totalGrossAmount: 43.5, totalTaxAmount: 6.95 });
+    expect(posts.find((p) => p.voucherNumber === nr("bw2"))).toMatchObject({ contactName: "Testperson BW2", totalGrossAmount: 10 });
+    expect(await zeile("bw1")).toMatchObject({ status: "gesendet", betrag_gesendet: "45.67", betrag_manuell: "43.50" });
+  });
+
+  it("une fois parti : plus de modification (55000), la Freigabe rend l'état ; en « fehler » sans voucher : modifiable, avec voucher : non", async () => {
+    expect(await bearb("chefin", "bw1", "Später", 1)).toMatch(/^55000 Nicht mehr änderbar/);
+    expect(await frei4("chefin", "bw1", "Später", 1)).toMatchObject({ status: "gesendet", schon: true });
+    expect((await zeile("bw1")).bezeichnung).toBe("Neue Bezeichnung");
+    await q("update public.kraftstoff_lexoffice_belege set status = 'fehler', lexoffice_voucher_id = null where beleg_id = 'bw2'");
+    expect(await bearb("chefin", "bw2", "Korrigiert", 9.99)).toMatchObject({ status: "fehler", bezeichnung: "Korrigiert" });
+    await q("update public.kraftstoff_lexoffice_belege set lexoffice_voucher_id = '0a739052-ce80-4ae6-a276-34524eec43ab' where beleg_id = 'bw2'");
+    expect(await bearb("chefin", "bw2", "Nochmal", null)).toMatch(/^55000/);
+    await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet' where beleg_id = 'bw2'");
+  });
+});
+
 describe("lexoffice · (6) droits", () => {
   it("lecture : Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung ; pas MA, Büro, Einsatzleitung, Teamleiter, anon", async () => {
     const n = await anzahl();
@@ -462,13 +545,14 @@ describe("lexoffice · (6) droits", () => {
       has_function_privilege('service_role', p.oid, 'execute') srv
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'kraftstoff\\_lexoffice\\_%' order by 1`);
     expect(fns.map((x) => x.sig)).toEqual([
-      "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
+      "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
       "kraftstoff_lexoffice_eintragen(text,text,text,text,text,text[])",
-      "kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb)", "kraftstoff_lexoffice_freigeben(text,text)", "kraftstoff_lexoffice_holen(integer)",
-      "kraftstoff_lexoffice_name(text)", "kraftstoff_lexoffice_nummer(text,integer)", "kraftstoff_lexoffice_ticken()"]);
+      "kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb)", "kraftstoff_lexoffice_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_holen(integer)",
+      "kraftstoff_lexoffice_name(text)", "kraftstoff_lexoffice_nummer(text,integer)", "kraftstoff_lexoffice_ticken()",
+      "kraftstoff_lexoffice_tor(text,text)", "kraftstoff_lexoffice_werte_setzen(bigint,text,numeric,uuid)"]);
     for (const x of fns) {
       expect(x.anon, x.sig).toBe(false);
-      expect(x.auth, x.sig).toBe(x.sig === "kraftstoff_lexoffice_freigeben(text,text)");
+      expect(x.auth, x.sig).toBe(["kraftstoff_lexoffice_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)"].includes(x.sig));
       expect(x.prosecdef, x.sig).toBe(true);
       expect(x.proconfig, x.sig).toEqual(['search_path=""']);
     }
@@ -485,9 +569,11 @@ describe("lexoffice · (7) inverse", () => {
     expect(await ex(I431)).toBe("55000");
     expect(await ex(I43)).toBe("55000");
     await schalter({ [CLE]: "aus" });
+    expect(await ex(I4320)).toBe("55000");
     expect(await ex(I431)).toBe(null);
+    expect(await ex(I4320)).toBe("55000");   // des valeurs modifiées existent
     expect(await ex(I43)).toBe("55000");   // la table porte la mémoire de ce qui est parti
-    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I43 + " commit;")).toBe(null);
+    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4320 + " " + I43 + " commit;")).toBe(null);
     expect((await eins("select to_regclass('public.kraftstoff_lexoffice_belege') r")).r).toBe(null);
     expect(await q("select tgname from pg_trigger where tgname = 'trg_96_kraftstoff_lexoffice'")).toEqual([]);
     await pruefen("nach-inverse");   // le miroir vit sans le déclencheur

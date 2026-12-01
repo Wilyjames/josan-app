@@ -25,6 +25,10 @@ end
 $inv$;
 
 drop trigger if exists trg_96_kraftstoff_lexoffice on public.kraftstoff_kv_eintraege;
+drop function if exists public.kraftstoff_lexoffice_freigeben(text, text, text, numeric);   -- 004320 (si son inverse n'a pas été joué)
+drop function if exists public.kraftstoff_lexoffice_bearbeiten(text, text, text, numeric);
+drop function if exists public.kraftstoff_lexoffice_tor(text, text);
+drop function if exists public.kraftstoff_lexoffice_werte_setzen(bigint, text, numeric, uuid);
 drop function if exists public.kraftstoff_lexoffice_freigeben(text, text);
 drop function if exists public.kraftstoff_lexoffice_ticken();
 drop function if exists public.kraftstoff_lexoffice_ergebnis(bigint, text, text, text, text, jsonb);

@@ -73,7 +73,7 @@ describe("Lexoffice-Status · ② AN", () => {
   });
   it("Betrag geändert après l'envoi (ou après la Freigabe) ; trocken ; wartet ; wartet_freigabe ; statut inconnu : rien", () => {
     expect(L.lexofficeAnzeige({ status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "52.00" }))
-      .toEqual({ text: "an Lexoffice gesendet", farbe: "gruen", geaendert: "Betrag geändert — in Lexoffice prüfen" });
+      .toEqual({ text: "an Lexoffice gesendet", farbe: "gruen", abweichung: null, geaendert: "Betrag geändert — in Lexoffice prüfen" });
     expect(L.lexofficeAnzeige({ status: "trocken", betrag_gesendet: "1.00", betrag_aktuell: "1.00" })).toMatchObject({ text: "Testlauf (nicht gesendet)", geaendert: null });
     // libéré puis re-Prüfung avant le passage : le voucher partira avec le montant libéré → l'avertissement
     expect(L.lexofficeAnzeige({ status: "wartet", betrag_gesendet: "1.00", betrag_aktuell: "2.00" })).toMatchObject({ text: "Lexoffice: wird gesendet", geaendert: "Betrag geändert — in Lexoffice prüfen" });
@@ -137,7 +137,7 @@ describe("Lexoffice-Status · ④ Freigabe (décision de la propriétaire : rien
     await L.lexofficeZeilenLaden();
     sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", status: "wartet", schon: false }, error: null });
     expect(await L.lexofficeFreigeben("b-1")).toEqual({ beleg_id: "b-1", status: "wartet", schon: false });
-    expect(sb.supabase.rpc).toHaveBeenCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1", p_teil_id: null });
+    expect(sb.supabase.rpc).toHaveBeenCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1", p_teil_id: null, p_bezeichnung: null, p_betrag: null });
     expect(L.lexofficeKarte().get("b-1")[0].status).toBe("wartet");
     expect(L.lexofficeAnzeige(L.lexofficeKarte().get("b-1")[0]).text).toBe("Lexoffice: wird gesendet");
     sb.supabase.rpc.mockResolvedValueOnce({ data: null, error: { message: "Keine Berechtigung" } });
@@ -162,7 +162,59 @@ describe("Lexoffice-Status · ⑤ Beleg à plusieurs Teile : une pastille et une
     expect(h).not.toMatch(/teil-[yz]/);
     sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", teil_id: "teil-z", status: "wartet", schon: false }, error: null });
     await L.lexofficeFreigeben("b-1", "teil-z");
-    expect(sb.supabase.rpc).toHaveBeenLastCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1", p_teil_id: "teil-z" });
+    expect(sb.supabase.rpc).toHaveBeenLastCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-1", p_teil_id: "teil-z", p_bezeichnung: null, p_betrag: null });
     expect(L.lexofficeKarte().get("b-1").map((z) => z.status)).toEqual(["gesendet", "wartet"]);
+  });
+});
+
+describe("Lexoffice-Status · ⑥ Bezeichnung et Betrag modifiables (payload Lexoffice seulement)", () => {
+  it("la confirmation montre les DEUX champs pré-remplis (nom de la Tankanfrage, montant geprüft), la date en lecture", async () => {
+    const { default: LexofficeStatus } = await import("../components/LexofficeStatus.jsx");
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    zeilen = [{ id: 1, beleg_id: "b-9", teil_id: null, status: "wartet_freigabe", betrag_gesendet: "48.50", betrag_aktuell: "48.50", beleg_datum: "2026-11-28", datei_ids: ["d"], bezeichnung: null, betrag_manuell: null, lexoffice_voucher_id: null }];
+    await L.lexofficeZeilenLaden();
+    const h = renderToStaticMarkup(<LexofficeStatus belegId="b-9" name="Probe Fahrerin" drole="kraftstoff" startFrage />);
+    expect(h).toContain('<label class="lbl">Bezeichnung<input class="inp" maxLength="80" value="Probe Fahrerin"/></label>');
+    expect(h).toContain('<label class="lbl">Betrag (€)<input class="inp" inputMode="decimal" value="48,50"/></label>');
+    expect(h).toContain("Belegdatum 28.11.2026");
+    expect(h).not.toContain("weicht vom geprüften Betrag ab");
+    // une Bezeichnung / un Betrag déjà posés pré-remplissent ; l'écart au montant geprüft est dit
+    L.lexofficeCacheLeeren();
+    zeilen = [{ ...zeilen[0], bezeichnung: "Musterfirma", betrag_manuell: "40.00" }];
+    await L.lexofficeZeilenLaden();
+    const h2 = renderToStaticMarkup(<LexofficeStatus belegId="b-9" name="Probe Fahrerin" drole="kraftstoff" startFrage />);
+    expect(h2).toContain('value="Musterfirma"');
+    expect(h2).toContain('value="40,00"');
+    expect(h2).toContain("weicht vom geprüften Betrag ab");
+  });
+  it("règles des champs (comme le serveur) et ce qui part : seulement ce qui diffère des défauts", () => {
+    expect(L.betragLesen("48,50")).toBe(48.5);
+    for (const b of ["0", "-1", "5000,01", "1,234", "abc", ""]) expect(L.betragLesen(b), b).toBe(null);
+    expect(L.betragLesen("5000")).toBe(5000);
+    expect(L.bezeichnungFehler("  ")).toMatch(/1 bis 80/);
+    expect(L.bezeichnungFehler("x".repeat(81))).toMatch(/1 bis 80/);
+    expect(L.bezeichnungFehler("a\nb")).toMatch(/eine Zeile/);
+    expect(L.bezeichnungFehler("x".repeat(80))).toBe(null);
+    const z = { betrag_aktuell: "48.50", bezeichnung: null, betrag_manuell: null };
+    expect(L.aenderungFuer(z, "Probe Fahrerin", { bezeichnung: "Probe Fahrerin", betrag: "48,50" })).toEqual({ bezeichnung: null, betrag: null });
+    expect(L.aenderungFuer(z, "Probe Fahrerin", { bezeichnung: " Firma X ", betrag: "47" })).toEqual({ bezeichnung: "Firma X", betrag: 47 });
+    expect(L.bearbeitbar({ status: "wartet_freigabe" })).toBe(true);
+    expect(L.bearbeitbar({ status: "fehler", lexoffice_voucher_id: null })).toBe(true);
+    expect(L.bearbeitbar({ status: "fehler", lexoffice_voucher_id: "0a739052-ce80-4ae6-a276-34524eec43b1" })).toBe(false);
+    for (const s of ["wartet", "gesendet", "aufgegeben", "trocken"]) expect(L.bearbeitbar({ status: s }), s).toBe(false);
+    expect(L.lexofficeAnzeige({ status: "gesendet", betrag_gesendet: "48.50", betrag_aktuell: "48.50", betrag_manuell: "40.00" }).abweichung)
+      .toBe("Betrag weicht vom geprüften Betrag ab — in Lexoffice prüfen");
+  });
+  it("Freigabe avec valeurs : UNE porte (atomique) ; correction en erreur : la porte bearbeiten", async () => {
+    const sb = await import("../../../supabase.js");
+    zeilen = [{ id: 1, beleg_id: "b-9", teil_id: null, status: "fehler", betrag_aktuell: "48.50", betrag_gesendet: "48.50", lexoffice_voucher_id: null }];
+    await L.lexofficeZeilenLaden();
+    sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-9", status: "wartet", schon: false }, error: null });
+    await L.lexofficeFreigeben("b-9", null, { bezeichnung: "Firma X", betrag: 47 });
+    expect(sb.supabase.rpc).toHaveBeenLastCalledWith("kraftstoff_lexoffice_freigeben", { p_beleg_id: "b-9", p_teil_id: null, p_bezeichnung: "Firma X", p_betrag: 47 });
+    sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-9", status: "fehler", bezeichnung: "Firma Y", betrag_manuell: 46 }, error: null });
+    await L.lexofficeBearbeiten("b-9", null, { bezeichnung: "Firma Y", betrag: 46 });
+    expect(sb.supabase.rpc).toHaveBeenLastCalledWith("kraftstoff_lexoffice_bearbeiten", { p_beleg_id: "b-9", p_teil_id: null, p_bezeichnung: "Firma Y", p_betrag: 46 });
+    expect(L.lexofficeKarte().get("b-9")[0]).toMatchObject({ bezeichnung: "Firma Y", betrag_manuell: 46 });
   });
 });
