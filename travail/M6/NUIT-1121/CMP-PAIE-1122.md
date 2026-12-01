@@ -1056,3 +1056,6 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Staging 05:35Z : cmp IDENTIQUE, smoke iPhone 12 / Pixel 5 sans erreur. Prod 05:45Z : carte INCHANGÉE (1314 / 5c59e14ddcdf) ; cmp 9686091ea6→ et 69f9b77129→4e90be66d6 IDENTIQUE (4b191f4a) ; +5 : 0 notification, 0 erreur ; cron netz-motor 05:45Z succeeded.
 - Aucune clé allumée (aucune clé neuve). Restent AUS : netz:stufen_1201, netz:steuerung_1201, netz:zwilling_verlauf_1201, zwilling:steuerung_1201, planung:arbzg_streng, d8:arbzg_zeilen, planung:woche_archivieren, tagesbericht:datenschutz, tagesbericht:aufbewahrung_loeschen. testmodus reste forcé.
 - train64 en attente de relecture : netz-gleichlauf, netz-steuerung-4/5, policies-initplan (3 policies initplan), rouges-base-6 (r33).
+
+## M3 · contrôle B6bis 01.12 08:08Z (lecture seule, prod)
+- wa_hash 0, ksf_wa 0, ksf_all 0, glocken 0, parité kv/tabelle 287/287 (fehlt 0, abweichend 0, unlesbar 0), alarme 07:17Z succeeded. Conforme, rien réécrit.
