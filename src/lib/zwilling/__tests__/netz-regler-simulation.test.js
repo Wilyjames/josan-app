@@ -187,6 +187,18 @@ describe("ZWILLING · escalade et plafonds", () => {
     expect(t3.summe).toMatchObject({ wuerde_vorgeschlagen: 0, gelaeutet: 0, wuerde_laeuten: 5 });
     expect(rejoue(vl, E({ testmodus: true }, S("arbeitsunfall", { erinnern: 3 })), { stichtag: STICHTAG, stufenSchalter: false }).summe.wuerde_laeuten).toBe(5);   // la simulation ne lit pas la clé stufen
   });
+  it("⑤ quater (netz-steuerung-4 (9)) : le rapport MONTRE le régime de la GF pendant un arriéré — cloches par jour, jours, jours à la limite", () => {
+    const vl = basis({ vorgaenge: ueberfaellig(6) });
+    const r = rejoue(vl, E({ max_glocken_pro_lauf: 25 }, S("arbeitsunfall", { erinnern: 3 })), { stichtag: STICHTAG });
+    const p4 = r.aktionen.filter((a) => a.palier === 4 && a.zustand === "ausgefuehrt").map((a) => berlinTag(Date.parse(a.erledigt_am)));
+    const proTag = new Map(); for (const t of p4) proTag.set(t, (proTag.get(t) || 0) + 1);
+    expect(p4).toHaveLength(6);
+    expect(r.summe.glocken.gf).toEqual({ tage: proTag.size, max_pro_tag: 3, tage_am_limit: [...proTag.values()].filter((n) => n >= 3).length, limit: 3 });
+    expect(r.summe.glocken.gf.tage_am_limit).toBeGreaterThan(0);   // 3 cloches par jour à la GF, en continu
+    const t = rejoue(vl, E({ testmodus: true, max_glocken_pro_lauf: 25 }, S("arbeitsunfall", { erinnern: 3 })), { stichtag: STICHTAG });   // mode test : « würde läuten »
+    expect(t.summe.glocken.gf.max_pro_tag).toBe(3);
+    expect(rejoue(basis({ paie: { vorschlaege: 2, vorgaenge: 1, aktionen: 0 } }), E(), { stichtag: STICHTAG }).summe.lohn_nur_gezaehlt).toBe(3);   // (1) : la paie en compte
+  });
 });
 
 describe("ZWILLING · niveau 2, démarrage, mode test, fuseau", () => {

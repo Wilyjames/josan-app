@@ -32,7 +32,9 @@ const VERLAUF = {
   einstellungen: { version: 4, werte: { ...STANDARD, testmodus: false } }, stufen: [],
   ablaeufe: M.map((m) => ({ id: m.id, schritte: m.schritte.map((s) => ({ nr: s.nr, funktion_id: s.funktion_id, frist_werktage: 0 })) })),
   schutz: { "ablauf:arbeitsunfall": null, "schritt:arbeitsunfall#1": null, "schritt:arbeitsunfall#2": null, "ablauf:lohn_monat": "paie",
-    "schritt:lohn_monat#1": "paie", "ablauf:rechnung_folge": "kunde", "schritt:rechnung_folge#1": "kunde", "signal:glocke:arbeitsunfall": null },
+    "schritt:lohn_monat#1": "paie", "ablauf:rechnung_folge": "kunde", "schritt:rechnung_folge#1": "kunde", "signal:glocke:arbeitsunfall": null,
+    "signal:ereignis:arbeitsunfall:pt_0123456789ab": null },   // M9 (01.12) netz-steuerung-4 (1) : un signal pseudonymisé (jeton de lecture)
+  stand: "0123456789abcdef0123456789abcdef",   // M9 (01.12) netz-steuerung-4 (2) : l'empreinte de l'état d'entrée
   feiertage: [], funktionen: [{ id: "einsatzleitung", ohne_traeger: [], ohne_vertretung: [] }, { id: "verwaltung", ohne_traeger: ["2026-11-04"], ohne_vertretung: [] }],
   gf_anzahl: 1, vorschlaege: [], aktionen: [], dossiers: [],
   vorgaenge: [{ id: "00000000-0000-4000-8000-000000000101", ablauf_id: "arbeitsunfall", nr: 1, anlass: "d1", herkunft: "dossier", funktion_id: "einsatzleitung",
@@ -153,5 +155,40 @@ describe("NETZ · Steuerung des Netzes — l'écran", () => {
     const { r: r7 } = await offen(repoMit({ verlauf: async () => ({ fehler: "Keine Berechtigung", code: "42501" }) }));
     expect(live(r7)).toMatch(/Nur die Geschäftsführung steuert das Netz\./);
     expect(r7.finde((k) => k.props["data-steuerung-gruppe"])).toEqual([]);
+  });
+
+  it("netz-steuerung-4 : (2) l'annonce porte l'empreinte ; (9) ligne GF ; (1) signal pseudonymisé non réglable ; (3) retour qui remonte → simulé d'abord", async () => {
+    const zurueck = vi.fn(async (o) => (o.simulation ? { version: 6, zurueck_auf: 3, nicht_exakt: [] }
+      : { fehler: "Zurücksetzen hebt Stufen oder Einstellungen an: nur mit Simulation", code: "55000" }));
+    const repo = repoMit({ zurueck, melden: async () => ({ simulation_id: "sim-z", version: 4 }) });
+    const { el, r: r0 } = await offen(repo);
+    let r = await aufklappen(el, r0, "Signale");
+    expect(r.allesText()).toMatch(/glocke:arbeitsunfall/);
+    expect(r.allesText()).not.toMatch(/pt_0123456789ab/);
+    r = await aufklappen(el, r, "Abläufe und Schritte");
+    wahl(r, "stufe-schritt-arbeitsunfall#1").props.onChange({ target: { value: "3" } });
+    r = zeichnen(el);
+    r.finde((k) => k.props["data-steuerung-feld"] === "grund")[0].props.onChange({ target: { value: "Q-A Schritt 1" } });
+    r = zeichnen(el);
+    await geste(r, "simulieren")[0].props.onClick();
+    r = zeichnen(el);
+    expect(repo.simulationMelden.mock.calls[0][0].ergebnis).toMatchObject({ verlauf_stand: VERLAUF.stand, verlauf_tage: 28 });
+    expect(r.allesText()).toMatch(/GF: Glocken pro Tag während des Rückstands \(höchstens\): \d+ → \d+/);
+    expect(r.allesText()).toMatch(/GF: Tage mit Glocken während des Rückstands: \d+ → \d+/);
+    // Zurücksetzen : le serveur refuse (remontée) → « Zurücksetzen simulieren » → annonce de l'instantané → Zurücksetzen avec la simulation
+    await geste(r, "zuruecksetzen")[0].props.onClick();
+    r = zeichnen(el);
+    expect(live(r)).toMatch(/zuerst „Zurücksetzen simulieren“/);
+    expect(geste(r, "zuruecksetzen")[0].props.disabled).toBe(true);
+    await geste(r, "zurueck-simulieren")[0].props.onClick();
+    r = zeichnen(el);
+    expect(repo.simulationMelden).toHaveBeenCalledTimes(2);
+    expect(repo.simulationMelden.mock.calls[1][0]).toMatchObject({ werte: {}, stufen: [], version: 4, ergebnis: { verlauf_stand: VERLAUF.stand } });
+    expect(r.allesText()).toMatch(/Simuliert: Zurücksetzen auf Version 3/);
+    expect(geste(r, "uebernehmen")[0].props.disabled).toBe(true);   // la simulation d'un retour ne vaut pas pour le brouillon
+    await geste(r, "zuruecksetzen")[0].props.onClick();
+    r = zeichnen(el);
+    expect(zurueck).toHaveBeenLastCalledWith({ version: 3, grund: "Q-A Schritt 1", simulation: "sim-z" });
+    expect(live(r)).toMatch(/Zurückgesetzt — neue Version 6/);
   });
 });
