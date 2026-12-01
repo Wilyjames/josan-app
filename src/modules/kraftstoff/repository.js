@@ -718,7 +718,7 @@ const kv = {
     const aBeleg = S.anfragen.find((x) => x.id === tx.anfrageId) || null;
     await monatsTor(aBeleg ? monatDerAnfrage(aBeleg) : monatAus(tx.createdAt));
     const jetzt = new Date().toISOString(); const dateienSha256 = await belegShasLesen([dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])]); const doppel = await doppelTor(S, { id: alt ? alt.id : null, dateiId, dateien: [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])], dateienSha256, ocrTickets, kmStand, belegBetrag, createdAt: jetzt }, { transaktionId, maId, weg: "app" });   // 27.10.2026 (R3.2) : un même Tankbeleg ne s'envoie pas deux fois
-    const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const gesperrt = vorschussAbgeschlossen(S, tx); const mbAn = mehrereBelegeAn(); const diff = gesperrt || mbAn ? 0 : belegDifferenz(belegBetrag, basis);   // 06.11.2026 (AUDIT-KOSTEN K02/K03, décision A) : avance déjà tranchée → le Beleg est GARDÉ, aucune différence n'est posée   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ   // M9 (01.12) kraftstoff-mehrere-belege (hier : sous la clé AN, le dépôt ne pose aucune différence — l'argent suit les seuls Teile geprüft, à la clôture)
+    const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const gesperrt = vorschussAbgeschlossen(S, tx); const mbAn = mehrereAktiv(); const diff = gesperrt ? 0 : belegDifferenz(belegBetrag, basis);   // 06.11.2026 (AUDIT-KOSTEN K02/K03, décision A) : avance déjà tranchée → le Beleg est GARDÉ, aucune différence n'est posée   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé AN hors mode tables — `mbAn` ; le premier dépôt pose l'écart EXACTEMENT comme aujourd'hui)
     const beleg = {
       id: alt ? alt.id : uid(), transaktionId,
       dateiId: dateiId || null,
@@ -759,7 +759,7 @@ const kv = {
       //  même rang que `ocrBetrag`, qui n'est qu'un Vorschlag.
       // ------------------------------------------------------------
       tankstelle: clean(tankstelle) || erstStation(ocrTickets), ...ablehnungErbe(alt, stellvertretend), ...(stellvertretend && typeof stellvertretend === "object" ? { stellvertretend } : {}),   // M3 28.11 : sur la case d'un Beleg REFUSÉ, la trace des refus (et la marque d'avant) reste — jamais son montant ; hors refus {}   // M3 27.11 : marque « im Auftrag » (protocole serveur 20261127140000)
-    }; if (mbAn) Object.assign(beleg, belegAusTeilen(beleg, [teilNeu({ id: uid(), dateien: beleg.dateien, dateienSha256, betrag: belegBetrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId: beleg.clientRequestId, kmStand, tankstelle: beleg.tankstelle, stellvertretend, basis, vorher: 0, jetzt })]), { ocrNichtGelesen: beleg.ocrNichtGelesen });   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé AN — le Beleg naît avec son PREMIER Teilbeleg, belegBetrag = Σ geprüft = 0)
+    }; if (mbAn) Object.assign(beleg, belegAusTeilen(beleg, [teilNeu({ id: uid(), dateien: beleg.dateien, dateienSha256, betrag: belegBetrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId: beleg.clientRequestId, kmStand, tankstelle: beleg.tankstelle, stellvertretend, basis, vorher: 0, jetzt })]), { ocrNichtGelesen: beleg.ocrNichtGelesen });   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé AN — le Beleg naît avec son PREMIER Teilbeleg, belegBetrag = sa saisie, comme aujourd'hui)
     const bewegungen = diff < 0
       ? [...S.bewegungen, { id: uid(), maId, betrag: diff, grund: "tankbeleg_differenz",
           refId: beleg.id, notiz: null, createdAt: jetzt }]
@@ -1438,7 +1438,7 @@ const kv = {
     const neueDateien = [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].filter(Boolean);
     if (!neueDateien.length) throw new Error("Datei fehlt");
     const S = norm(await sGet(FUELREQ_KEY, null));
-    const alt = S.belege.find((b) => b.transaktionId === transaktionId); if (mehrereBelegeAn() && hatTeile(alt)) return teilStattNachreichen({ transaktionId, dateiId, dateiIds, belegBetrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId }, akteur);   // M9 (01.12) kraftstoff-mehrere-belege (hier : sous AN, « Beleg nachreichen » sur un Beleg à Teile = un Teilbeleg de plus)
+    const alt = S.belege.find((b) => b.transaktionId === transaktionId); if (hatTeile(alt)) return teilStattNachreichen({ transaktionId, dateiId, dateiIds, belegBetrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId }, akteur);   // M9 (01.12) kraftstoff-mehrere-belege (hier : « Beleg nachreichen » sur un Beleg à Teile = un Teilbeleg de plus ; clé AUS ou mode tables : refus net)
     if (!alt) throw new Error("Kein Beleg zu dieser Transaktion"); if ((clientRequestId && (alt.ergaenzungIds || []).includes(clientRequestId)) || neueDateien.every((d) => (alt.dateien || [alt.dateiId]).includes(d))) return { beleg: alt, korrektur: 0 }; // 27.10.2026 (défaut 2) : le rejeu (même clef d'envoi, ou fichiers déjà portés) rend le Beleg tel quel — avant les gardes de phase, une réponse perdue n'est pas un refus
     // ③ — chaque refus dit POURQUOI, et ce qu'il faut faire à la place.
     if (alt.status === "fehlt")
@@ -1609,7 +1609,7 @@ const kv = {
     // (`bewegungStornieren`) demande déjà ce verrou ; l'aller le devait aussi.
     // Après le droit et après l'idempotence (K035) : une porte qui juge le
     // magasin avant le droit a déjà ouvert.
-    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx.createdAt)); const rest = rund2(-rueckforderungBetrag(a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   if (teileOffen(S, transaktionId)) throw new Error(TEILE_SPERRE_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : tant que le Beleg à Teile n'est pas abgeschlossen, son montant n'est pas fixé — « fehlendes Geld » après la clôture seulement)   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
+    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx.createdAt)); const rest = rund2(-rueckforderungBetrag(a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
     const bewegung = { id: uid(), maId, betrag: rest, grund: "storno_vorschuss",
       refId: transaktionId, notiz: clean(grund), createdAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
@@ -1839,10 +1839,10 @@ const kv = {
       throw new Error("Betrag ist keine Zahl");
     if (betragFinal != null && betragFinal !== "" && +betragFinal < 0)   // 11.11.2026 (M4) : la garde de `annehmen`, ici aussi
       throw new Error("Betrag ist negativ");
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm((arguments[0] && arguments[0][TEILE_S]) || await sGet(FUELREQ_KEY, null));   // M9 (01.12) kraftstoff-mehrere-belege (hier : la clôture d'un Beleg à Teile reçoit l'état déjà calculé — UNE écriture)
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
-    if (b.status !== "eingereicht") throw new Error("Tankbeleg nicht prüfbar (Status " + b.status + ")");   if (hatTeile(b) && !(arguments[0] && arguments[0][TEILE_ABSCHLUSS])) throw new Error(TEILE_SPERRE_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Beleg à Teile ne se prüft QUE par « Beleg abschließen » — jamais deux écritures)
+    if (b.status !== "eingereicht") throw new Error("Tankbeleg nicht prüfbar (Status " + b.status + ")");   if (hatTeile(b) && !(arguments[0] && arguments[0][TEILE_ABSCHLUSS])) throw new Error(TEILE_SPERRE_TEXT); if (hatTeile(b) && (teilWartet(b) || !abschliessbar(b))) throw new Error(ABSCHLUSS_OFFEN_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Beleg à Teile ne se prüft QUE par « Beleg abschließen » — jamais deux écritures)
     if (ocrUebernommen && b.ocrBetrag == null) throw new Error("Kein OCR-Betrag vorhanden — Übernahme nicht möglich"); if (betragFinal != null && betragFinal !== "" && b.belegBetrag === undefined && b.betragGesendet === undefined && b.betragAusgezahlt === undefined) throw new Error(PRUEFUNG_BETRAG_VERDECKT_TEXT);   // 28.11.2026 · M3 audit KV : sous kraftstoff:geld_einsatzleitung_maske = "an" (prod), la part de l'Einsatzleitung n'a aucun montant et le serveur les REMET à l'écriture (20261111422100) — un « Betrag korrigieren » devenait une Prüfung au montant du Mitarbeiter, Anfrage close, « Geprüfter Betrag: <saisie> » annoncé (banc kraftstoff-pruefung-maske-pglite) ; refusé à la porte, la Prüfung sans correction reste permise
     const tx = S.transaktionen.find((t) => t.id === b.transaktionId);
     const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
@@ -2292,7 +2292,7 @@ const kv = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
-    if (!ablehnbar(b)) throw new Error("Nur ein eingereichter, noch nicht geprüfter Tankbeleg kann abgelehnt werden (Status " + (b.status || "fehlt") + ")");   if (hatTeile(b)) throw new Error(TEILE_SPERRE_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : le refus se fait Teil par Teil)
+    if (!ablehnbar(b)) throw new Error("Nur ein eingereichter, noch nicht geprüfter Tankbeleg kann abgelehnt werden (Status " + (b.status || "fehlt") + ")");   // M9 (01.12) kraftstoff-mehrere-belege : un Beleg à Teile se refuse aussi EN ENTIER — ses Teile partent dans l'entrée du refus (teileInAblehnung)
     const tx = S.transaktionen.find((t) => t.id === b.transaktionId) || null;
     const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
     const maId = (tx && tx.maId) || (a && a.maId) || null;
@@ -2301,7 +2301,7 @@ const kv = {
     await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx && tx.createdAt));   // le compte peut bouger : même verrou que la Prüfung
     const prot = await ablehnungProtokollieren({ belegId, grund, kommentar });
     const jetzt = new Date().toISOString();
-    const r = ablehnungAnwenden(S, { belegId, grund, kommentar, prot, bearbeiter, jetzt, bewegungId: uid() });
+    const r = teileInAblehnung(ablehnungAnwenden(S, { belegId, grund, kommentar, prot, bearbeiter, jetzt, bewegungId: uid() }), b);
     await sSet(FUELREQ_KEY, r.S);
     if (glockeErledigtRaeumtAn()) { try { await notificationsRepository.zurueckziehenAlle(["tankbeleg-eingereicht:" + belegId, "tankbeleg-ergaenzt:" + belegId]); } catch (e) { console.warn("[kraftstoff] Prüf-Glocken zurückziehen", e); } }
     const an = r.maId || prot.mitarbeiterId;
@@ -2325,7 +2325,7 @@ const kv = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
-    if (!teilannehmbar(b)) throw new Error("Teilannahme nur für einen eingereichten, noch nicht geprüften Beleg mit mehreren Dateien");   if (hatTeile(b)) throw new Error(TEILE_SPERRE_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : Teilannahme et Teilbelege ne se combinent pas sur un même Beleg — refus net, aucune écriture)
+    if (!teilannehmbar(b)) throw new Error("Teilannahme nur für einen eingereichten, noch nicht geprüften Beleg mit mehreren Dateien");   // M9 (01.12) kraftstoff-mehrere-belege : sur un Beleg à Teile, la Teilannahme décide Teil par Teil (teilannahmeMitTeilen, après les mêmes gardes)
     const fehler = teilannahmeFehler({ beleg: b, angenommen, betrag, grund, kommentar });
     if (fehler.length) throw new Error(fehler[0].text);
     const tx = S.transaktionen.find((t) => t.id === b.transaktionId) || null;
@@ -2333,7 +2333,7 @@ const kv = {
     const maId = (tx && tx.maId) || (a && a.maId) || null;
     const sperre = lohnSperre(S, b, maId);
     if (sperre) throw new Error(sperre.text);
-    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx && tx.createdAt));
+    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx && tx.createdAt)); if (hatTeile(b)) return teilannahmeMitTeilen(S, b, { angenommen, betrag, grund, kommentar, bearbeiter, rolle, schreibRechte, tx, a, maId });   // M9 (01.12) kraftstoff-mehrere-belege
     const ang = (b.dateien && b.dateien.length ? b.dateien : [b.dateiId]).filter((d) => d && angenommen.includes(d));
     const prot = await teilannahmeProtokollieren({ belegId, angenommen: ang, betrag, grund, kommentar });
     const jetzt = new Date().toISOString();
@@ -3560,7 +3560,7 @@ export async function tankbelegMonatsTor(belegId) {
 export async function ersetzenVorpruefen(transaktionId) {
   const S = norm(await sGet(FUELREQ_KEY, null));
   const alt = S.belege.find((b) => b && b.transaktionId === transaktionId);
-  if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");   if (hatTeile(alt)) throw new Error(TEILE_SPERRE_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : « ersetzen » au non-couvert refusé sur un Beleg à Teile)
+  if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");   // M9 (01.12) kraftstoff-mehrere-belege : « ersetzen » d'un Beleg à Teile possible — ses Teile partent dans `ersetzteTeile` (teileNachErsetzen)
   const tx = S.transaktionen.find((t) => t && t.id === transaktionId) || null;
   const a = tx ? S.anfragen.find((x) => x && x.id === tx.anfrageId) || null : null;
   const sperre = lohnSperre(S, alt, (tx && tx.maId) || (a && a.maId) || null);
@@ -3570,9 +3570,10 @@ export async function ersetzenVorpruefen(transaktionId) {
 export async function ersetzenMitBetrag({ transaktionId, dateiId, sha256, marke, archivEintrag, betrag }) {
   const r = await sSeriell(FUELREQ_KEY, async () => {
     const S = norm(await sGet(FUELREQ_KEY, null));
-    const tx = S.transaktionen.find((t) => t && t.id === transaktionId) || null; if (hatTeile(S.belege.find((b) => b && b.transaktionId === transaktionId))) throw new Error(TEILE_SPERRE_TEXT);   // M9 (01.12) kraftstoff-mehrere-belege (hier : idem, dans la file)
+    const tx = S.transaktionen.find((t) => t && t.id === transaktionId) || null;   // M9 (01.12) kraftstoff-mehrere-belege (hier : la pièce neuve devient l'unique Teil, ci-dessous)
     const out = ersetzenAnwenden(S, { transaktionId, dateiId, sha256, marke, archivEintrag, betrag,
       gesperrt: !!vorschussAbgeschlossen(S, tx), bewegungId: uid(), jetzt: new Date().toISOString() });
+    out.S = teileNachErsetzen(S, out.S, transaktionId, { dateiId, sha256, marke }); out.beleg = out.S.belege.find((b) => b && b.transaktionId === transaktionId) || out.beleg;   // M9 (01.12) kraftstoff-mehrere-belege
     await sSet(FUELREQ_KEY, out.S);
     return out;
   });
@@ -3947,25 +3948,39 @@ async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGru
 export const kraftstoffAusnahme = seriellesRepository(FUELREQ_KEY, { rueckzahlungAusnahmeGewaehren: rueckzahlungAusnahmeGewaehrenRoh }, { versuche: 2, wache: torWache("kraftstoff") });
 // ============================================================
 //  M9 (01.12.2026) — HOTFIX « kraftstoff-mehrere-belege » : LES TEILBELEGE (clé read_from["kraftstoff:mehrere_belege_1201"],
-//  AUS = aucune de ces portes n'écrit ; le serveur refuse aussi, migration 20261201005000). En fin de fichier pour ne
-//  décaler aucune ligne citée ; les quatre portes sont posées sur `kv` ici et exposées par la façade (l. « Beleg ablehnen »).
-//  Modèle et règles : mehrereBelege.js. Rien ne bouge au compte avant la clôture, qui est la Prüfung EXISTANTE
-//  (kv.belegPruefen, betragFinal = Σ geprüft) appelée une fois — mêmes formules, mêmes écritures, même paie.
+//  AUS = aucun Teil NEUF ; le serveur refuse aussi, migrations 20261201005000 / 005010). En fin de fichier (avant la porte
+//  stellvertretend, qui doit rester la dernière) pour ne décaler aucune ligne citée ; les portes sont posées sur `kv` ici et
+//  exposées par la façade (l. « Beleg ablehnen »). Modèle et règles : mehrereBelege.js.
+//  SUITE REVUE M3 (01.12) : l'argent suit le Beleg unique d'aujourd'hui À CHAQUE GESTE — belegBetrag = Σ de ce qui compte,
+//  l'écart min(Σ − libéré, 0) rebooké à chaque dépôt / Prüfung / Ablehnung (helper `teileBuchen`) ; un Teil décidé se
+//  corrige tant que le Beleg est « eingereicht » (après « Prüfung wieder öffnen » comme aujourd'hui) ; Ablehnung du Beleg
+//  entier, Teilannahme 1128 et ersetzen / entfernen stellvertretend restent possibles ; clé remise AUS : les Teile déjà là
+//  restent décidables, aucun Teil neuf ; mode tables (v2:write_to) : aucune porte des Teile n'écrit ; UNE écriture par geste.
 // ============================================================
-import { mehrereBelegeAn, hatTeile, teilNeu, belegAusTeilen, summeGeprueft, summeGezaehlt, freigegebenVon, teilWartet, automatischAbschliessbar, abschliessbar, TEILE_SPERRE_TEXT, ABSCHLUSS_OFFEN_TEXT, ANFRAGE_ZU_TEXT, UEBERZOGEN_TEXT } from "./mehrereBelege.js";
+import { mehrereBelegeAn, hatTeile, teilNeu, belegAusTeilen, summeGeprueft, summeGezaehlt, freigegebenVon, teilWartet, automatischAbschliessbar, abschliessbar, teileUmbuchung, teilEntscheidbar, ABSCHLUSS_OFFEN_TEXT, ANFRAGE_ZU_TEXT, UEBERZOGEN_TEXT, TEILE_SPERRE_TEXT } from "./mehrereBelege.js";
 const TEILE_ABSCHLUSS = Symbol("teileAbschluss");   // M9 (01.12) kraftstoff-mehrere-belege (hier : la seule entrée de belegPruefen sur un Beleg à Teile)
+const TEILE_S = Symbol("teileZustand");   // M9 (01.12) kraftstoff-mehrere-belege (hier : l'état déjà calculé, pour UNE seule écriture)
 const MEHRERE_AUS_TEXT = "Mehrere Tankbelege je Anfrage sind nicht eingeschaltet";
+const TABELLEN_TEXT = "Teilbelege sind im Tabellen-Modus (v2:write_to = tables) nicht verfügbar";
 
-/** Un Beleg à Teile de cette transaction, pas encore abgeschlossen ? */
-function teileOffen(S, transaktionId) {
-  const b = (S.belege || []).find((x) => x && x.transaktionId === transaktionId && !x.geloescht);
-  return hatTeile(b) && b.status !== "geprueft";
+/** La clé AN et pas le mode tables (le miroir des tables ne connaît pas les Teile : rien ne s'y écrit). */
+function mehrereAktiv() { return mehrereBelegeAn() && !dualSchreiben(); }
+function teileTor() { if (dualSchreiben()) throw new Error(TABELLEN_TEXT); }
+
+/** L'écart porté au compte suit le nouveau Beleg (même règle qu'un Beleg unique : dépôt, Nachreichen, Prüfung). */
+function teileBuchen(S, alt, neu, { tx, maId, jetzt, notiz }) {
+  const { verbuchtDifferenz, delta } = teileUmbuchung(alt, neu, { gesperrt: !!vorschussAbgeschlossen(S, tx) });
+  const beleg = { ...neu, verbuchtDifferenz };
+  const bewegungen = delta !== 0 && maId
+    ? [...S.bewegungen, { id: uid(), maId, betrag: delta, grund: "korrektur", refId: alt.id, notiz, createdAt: jetzt }]
+    : S.bewegungen;
+  return { beleg, bewegungen, delta };
 }
 
-/** « Beleg nachreichen » sur un Beleg à Teile (clé AN) : un Teilbeleg de plus, même contrat de réponse. */
+/** « Beleg nachreichen » sur un Beleg à Teile : un Teilbeleg de plus (clé AN), sinon un refus clair. */
 async function teilStattNachreichen({ transaktionId, dateiId, dateiIds, belegBetrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId }, akteur) {
-  const r = await kv.belegTeilHinzufuegen({ transaktionId, dateiId, dateiIds, betrag: belegBetrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId, akteur });
-  return { ...r, korrektur: 0 };
+  if (!mehrereBelegeAn()) throw new Error(MEHRERE_AUS_TEXT + " — kein weiterer Tankbeleg");
+  return kv.belegTeilHinzufuegen({ transaktionId, dateiId, dateiIds, betrag: belegBetrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId, akteur });
 }
 
 function teilKontext(S, belegId, teilId) {
@@ -3978,16 +3993,105 @@ function teilKontext(S, belegId, teilId) {
   const tx = S.transaktionen.find((x) => x.id === b.transaktionId) || null;
   const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
   if (!a) throw new Error("Anfrage zum Tankbeleg nicht gefunden");
-  return { b, t, tx, a };
+  return { b, t, tx, a, maId: (tx && tx.maId) || a.maId || null };
+}
+
+/** Un Teil déjà décidé qu'on redécide garde la trace de la décision d'avant. */
+function teilNeuEntschieden(t, patch, { jetzt, bearbeiter }) {
+  const vorher = t.status === "eingereicht" ? null : { status: t.status, betragGeprueft: t.betragGeprueft == null ? null : t.betragGeprueft,
+    geprueftAm: t.geprueftAm || null, geprueftVon: t.geprueftVon || null, ...(t.ablehnung ? { ablehnung: t.ablehnung } : {}), geaendertAm: jetzt, geaendertVon: bearbeiter || null };
+  const n = { ...t, ...patch, ...(vorher ? { entscheidungen: [...(Array.isArray(t.entscheidungen) ? t.entscheidungen : []), vorher] } : {}) };
+  if (patch.status !== "abgelehnt") delete n.ablehnung;
+  return n;
+}
+
+/** Écrit le Beleg à Teile neu (et son compte) en UNE écriture ; s'il est couvert et que plus rien n'attend, la clôture
+ *  (la Prüfung existante, sur l'état déjà calculé) part dans la MÊME écriture. */
+async function teileSchreiben(S, b, teile, ctx, { bearbeiter, rolle, schreibRechte, notiz }) {
+  const roh = belegAusTeilen(b, teile);
+  const g = teileBuchen(S, b, roh, { tx: ctx.tx, maId: ctx.maId, jetzt: ctx.jetzt, notiz });
+  const S1 = { ...S, belege: S.belege.map((x) => (x.id === b.id ? g.beleg : x)), bewegungen: g.bewegungen };
+  if (automatischAbschliessbar(g.beleg)) {
+    const abschluss = await kv.belegPruefen({ belegId: b.id, betragFinal: summeGeprueft(g.beleg), bearbeiter, rolle, schreibRechte, [TEILE_ABSCHLUSS]: true, [TEILE_S]: S1 });
+    return { beleg: g.beleg, delta: g.delta, abschluss: { ...abschluss, automatisch: true } };
+  }
+  await sSet(FUELREQ_KEY, S1);
+  return { beleg: g.beleg, delta: g.delta, abschluss: null };
+}
+
+async function kontoGlocke(maId, delta, summe) {
+  if (delta !== 0 && maId)
+    await melde({ an: "ma:" + maId, typ: "tankbeleg_korrektur", prioritaet: "info", titel: "Tankbeleg-Konto angepasst",
+      text: `Tankbelege jetzt ${euro(summe)} — Konto um ${euro(delta)} angepasst.`, ziel: { tab: "antr" } });
+}
+
+/** Le Beleg à Teile refusé EN ENTIER (« Beleg ablehnen ») : ses Teile partent avec le reste dans l'entrée du refus. */
+function teileInAblehnung(r, b) {
+  if (!hatTeile(b)) return r;
+  r.eintrag.teile = b.teile;   // l'entrée est déjà dans r.beleg.ablehnungen (même objet)
+  const beleg = { ...r.beleg };
+  delete beleg.teile;
+  return { ...r, beleg, S: { ...r.S, belege: r.S.belege.map((x) => (x === r.beleg ? beleg : x)) } };
+}
+
+/** « ersetzen » / « entfernen » stellvertretend d'un Beleg à Teile : les Teile d'avant partent dans `ersetzteTeile` ;
+ *  « ersetzen » laisse UN Teil (la pièce neuve, au montant du Beleg remplacé), « entfernen » aucun. */
+function teileNachErsetzen(Salt, Sneu, transaktionId, { dateiId = null, sha256 = null, marke = null } = {}) {
+  const alt = ((Salt && Salt.belege) || []).find((b) => b && b.transaktionId === transaktionId);
+  if (!hatTeile(alt)) return Sneu;
+  const jetzt = new Date().toISOString();
+  return { ...Sneu, belege: (Sneu.belege || []).map((nb) => {
+    if (!nb || nb.transaktionId !== transaktionId) return nb;
+    const archiv = { ...nb, ersetzteTeile: [...(Array.isArray(alt.ersetzteTeile) ? alt.ersetzteTeile : []), ...alt.teile] };
+    if (nb.status === "fehlt" || !dateiId) { delete archiv.teile; return archiv; }
+    const teil = teilNeu({ id: uid(), dateien: [dateiId], dateienSha256: [sha256].filter(Boolean), betrag: +nb.belegBetrag || 0, stellvertretend: marke, basis: belegBasis(nb), vorher: 0, jetzt });
+    const neu = belegAusTeilen(archiv, [nb.status === "geprueft" ? { ...teil, status: "geprueft", betragGeprueft: teil.betrag, geprueftAm: jetzt } : teil]);
+    return { ...neu, ocrBetrag: nb.ocrBetrag == null ? null : nb.ocrBetrag, ocrStatus: nb.ocrStatus == null ? null : nb.ocrStatus, ocrTickets: Array.isArray(nb.ocrTickets) ? nb.ocrTickets : [] };
+  }) };
+}
+
+/** Teilannahme 1128 sur un Beleg à Teile : par Teil. Les Teile dont TOUTES les pièces sont acceptées sont geprüft (un seul :
+ *  au montant accepté ; plusieurs : à leur saisie, dont la somme doit être le montant accepté), ceux dont aucune pièce ne
+ *  l'est sont abgelehnt avec le motif ; le reste non couvert reste OUVERT (le Mitarbeiter dépose un Teil de plus), le
+ *  Beleg se clôt de lui-même s'il est couvert. Une écriture, aucune ligne au protocole serveur (Teile : KV seul). */
+async function teilannahmeMitTeilen(S, b, { angenommen, betrag, grund, kommentar, bearbeiter, rolle, schreibRechte, tx, a, maId }) {
+  teileTor();
+  const ang = new Set(angenommen || []);
+  const an = [], ab = [];
+  for (const t of b.teile) {
+    const d = t.dateien || [];
+    const n = d.filter((x) => ang.has(x)).length;
+    if (n === d.length && n > 0) an.push(t); else if (n === 0) ab.push(t);
+    else throw new Error("Teilannahme bei Teilbelegen: die Dateien eines Teilbelegs nur zusammen annehmen oder ablehnen");
+  }
+  if (!an.length || !ab.length) throw new Error("Angenommene Dateien: mindestens eine, nicht alle, nur Dateien dieses Belegs");
+  const sumAn = rund2(an.reduce((s, t) => s + (+t.betrag || 0), 0));
+  if (an.length > 1 && Math.abs(sumAn - rund2(+String(betrag).replace(",", "."))) > 0.005)
+    throw new Error("Bei mehreren angenommenen Teilbelegen den Betrag je Teilbeleg prüfen");
+  const jetzt = new Date().toISOString();
+  const anIds = new Set(an.map((t) => t.id));
+  const teile = b.teile.map((t) => (anIds.has(t.id)
+    ? teilNeuEntschieden(t, { status: "geprueft", betragGeprueft: an.length === 1 ? rund2(+String(betrag).replace(",", ".")) : rund2(+t.betrag || 0), geprueftAm: jetzt, geprueftVon: bearbeiter || null }, { jetzt, bearbeiter })
+    : teilNeuEntschieden(t, { status: "abgelehnt", betragGeprueft: null, ablehnung: { grund, kommentar: String(kommentar).trim(), am: jetzt, von: bearbeiter || null, teilannahme: true } }, { jetzt, bearbeiter })));
+  const r = await teileSchreiben(S, b, teile, { tx, maId, jetzt }, { bearbeiter, rolle, schreibRechte, notiz: `Teilannahme (${grund})` });
+  if (glockeErledigtRaeumtAn()) { try { await notificationsRepository.zurueckziehenAlle(["tankbeleg-eingereicht:" + b.id, "tankbeleg-ergaenzt:" + b.id]); } catch (e) { console.warn("[kraftstoff] Prüf-Glocken zurückziehen", e); } }
+  if (maId) await melde({ id: "tankbeleg-teilannahme:" + b.id + ":" + jetzt, an: "ma:" + maId, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
+    titel: "Tankbeleg teilweise angenommen", text: teilMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
+  await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teilannahme", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: b.id,
+    vorher: "eingereicht", nachher: r.abschluss ? "geprueft" : "eingereicht", grund: grund + " — " + String(kommentar).trim(),
+    details: { teilbelege: true, angenommen: an.length, abgelehnt: ab.length, betrag: euro(r.beleg.belegBetrag), kontoKorrektur: r.delta ? euro(r.delta) : null, mitarbeiter: (a && (a.name || a.maId)) || null } });
+  return { belegId: b.id, beleg: r.beleg, korrektur: r.delta, rest: Math.max(rund2(freigegebenVon(r.beleg) - summeGezaehlt(r.beleg)), 0), anfrageId: a ? a.id : null, abschluss: r.abschluss };
 }
 
 Object.assign(kv, {
   /** Le Mitarbeiter (ou le manager stellvertretend) dépose UN ticket de plus sur le Beleg de SA transaction, tant que
    *  l'Anfrage n'est pas abgeschlossen. Jamais refusé pour un dépassement : `ueberzogen` + l'avertissement. Mêmes gardes
-   *  que belegEinreichen (fichier obligatoire, nurEigene, monatsTor, doppelTor, rejeu par clientRequestId). Aucun euro ne bouge. */
+   *  que belegEinreichen (fichier obligatoire, nurEigene, monatsTor, doppelTor, rejeu par clientRequestId). L'argent suit
+   *  comme un Nachreichen d'aujourd'hui (belegBetrag += saisie, l'écart rebooké). */
   async belegTeilHinzufuegen({ maId = null, transaktionId, dateiId, dateiIds = [], betrag, ocrBetrag = null, ocrTickets = [], ocrNichtGelesen = [],
     kmStand = null, tankstelle = "", clientRequestId = null, nurEigene = null, stellvertretend = null, akteur = null }) {
     if (!mehrereBelegeAn()) throw new Error(MEHRERE_AUS_TEXT);
+    teileTor();
     const dateien = [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].filter((x) => clean(x));
     if (!dateien.length) throw new Error(BELEG_OHNE_DATEI_TEXT);
     if (betrag == null || betrag === "" || !Number.isFinite(+betrag)) throw new Error("Betrag angeben");
@@ -4002,7 +4106,7 @@ Object.assign(kv, {
     const alt = S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht);
     if (!alt || alt.status === "fehlt") throw new Error("Noch kein Tankbeleg eingereicht — bitte zuerst den Beleg senden");
     const schon = clean(clientRequestId) ? (alt.teile || []).find((t) => t && t.clientRequestId === clean(clientRequestId)) : null;
-    if (schon) return { beleg: alt, teil: schon, ueberzogen: !!schon.ueberzogen, schon: true };   // le même envoi rejoué (double clic, file hors ligne)
+    if (schon) return { beleg: alt, teil: schon, ueberzogen: !!schon.ueberzogen, schon: true, korrektur: 0 };   // le même envoi rejoué (double clic, file hors ligne)
     if (!hatTeile(alt)) throw new Error("Dieser Tankbeleg wurde ohne Teilbelege eingereicht — bitte „Beleg nachreichen“");
     if (alt.status !== "eingereicht" || (a && a.status === "abgeschlossen")) throw new Error(ANFRAGE_ZU_TEXT);
     await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx.createdAt));
@@ -4012,74 +4116,77 @@ Object.assign(kv, {
       { transaktionId, maId, akteur: akteur || "", weg: "teilbeleg" });
     const teil = teilNeu({ id: uid(), dateien, dateienSha256, betrag, ocrBetrag, ocrTickets, ocrNichtGelesen, clientRequestId: clean(clientRequestId) || null,
       kmStand, tankstelle: clean(tankstelle) || erstStation(ocrTickets), stellvertretend, basis: freigegebenVon(alt), vorher: summeGezaehlt(alt), jetzt });
-    const beleg = belegAusTeilen(alt, [...alt.teile, teil]);
-    beleg.ocrNichtGelesen = [...(Array.isArray(alt.ocrNichtGelesen) ? alt.ocrNichtGelesen : []), ...teil.ocrNichtGelesen];
-    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)),
+    const roh = belegAusTeilen(alt, [...alt.teile, teil]);
+    roh.ocrNichtGelesen = [...(Array.isArray(alt.ocrNichtGelesen) ? alt.ocrNichtGelesen : []), ...teil.ocrNichtGelesen];
+    const g = teileBuchen(S, alt, roh, { tx, maId, jetzt, notiz: `Beleg nachgereicht: ${euro(roh.belegBetrag)}` });   // la Gutschrift d'un Nachreichen (garde L-D3)
+    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.map((b) => (b.id === alt.id ? g.beleg : b)), bewegungen: g.bewegungen,
       ...(doppel.freigabe ? { doppelFreigaben: freigabeVerbrauchen(S, doppel, alt.id, jetzt) } : {}) });
     await melde({ ...glockeIdWennAn("tankbeleg-teil:" + teil.id), an: "dispo:kraftstoff", typ: "tankbeleg_eingereicht", prioritaet: teil.ueberzogen ? "wichtig" : "info",
       titel: "Weiterer Tankbeleg eingereicht — bitte prüfen",
       text: `Teilbeleg ${euro(teil.betrag)} (freigegeben ${euro(freigegebenVon(alt))})` + (teil.ueberzogen ? ` — ${UEBERZOGEN_TEXT}` : "") + ".",
       ziel: { view: "fuel" } });
+    await kontoGlocke(maId, g.delta, g.beleg.belegBetrag);
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_eingereicht", akteur: akteur || "Mitarbeiter", ref: alt.id,
-      dateien: teil.dateien, details: { mitarbeiter: maId || null, teil: beleg.teile.length, betrag: euro(teil.betrag),
-        ocrVorschlag: teil.ocrBetrag == null ? null : euro(teil.ocrBetrag), ueberzogen: teil.ueberzogen || null } });
-    return { beleg, teil, ueberzogen: teil.ueberzogen };
+      dateien: teil.dateien, details: { mitarbeiter: maId || null, teil: g.beleg.teile.length, betrag: euro(teil.betrag),
+        ocrVorschlag: teil.ocrBetrag == null ? null : euro(teil.ocrBetrag), ueberzogen: teil.ueberzogen || null, kontoKorrektur: g.delta ? euro(g.delta) : null } });
+    return { beleg: g.beleg, teil, ueberzogen: teil.ueberzogen, korrektur: g.delta };
   },
 
-  /** Le manager prüft UN Teil (droit de la Prüfung) : il fixe son montant — AUCUN euro ne bouge. Couvert (Σ geprüft ≥
-   *  libéré) et plus rien en attente : la clôture suit d'elle-même. */
+  /** Le manager prüft (ou corrige) UN Teil (droit de la Prüfung) : son montant devient celui qui compte, l'écart du Beleg
+   *  est rebooké comme une Prüfung d'aujourd'hui. Couvert et plus rien en attente : la clôture suit, dans la même écriture.
+   *  Sans clé : un Teil déjà posé reste décidable (le Beleg n'est jamais gelé). */
   async belegTeilPruefen({ belegId, teilId, betragFinal = null, ocrUebernommen = false, bearbeiter = null, rolle = null, schreibRechte = null }) {
-    if (!mehrereBelegeAn()) throw new Error(MEHRERE_AUS_TEXT);
+    teileTor();
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     if (betragFinal != null && betragFinal !== "" && !Number.isFinite(+betragFinal)) throw new Error("Betrag ist keine Zahl");
     if (betragFinal != null && betragFinal !== "" && +betragFinal < 0) throw new Error("Betrag ist negativ");
     const S = norm(await sGet(FUELREQ_KEY, null));
-    const { b, t, a } = teilKontext(S, belegId, teilId);
-    if (t.status !== "eingereicht") throw new Error("Teilbeleg bereits entschieden (Status " + t.status + ")");
+    const { b, t, tx, a, maId } = teilKontext(S, belegId, teilId);
+    if (!teilEntscheidbar(b, t)) throw new Error("Teilbeleg nicht entscheidbar");
     if (t.betrag === undefined) throw new Error(PRUEFUNG_BETRAG_VERDECKT_TEXT);
     if (ocrUebernommen && t.ocrBetrag == null) throw new Error("Kein OCR-Betrag vorhanden — Übernahme nicht möglich");
     await monatsTor(monatDerAnfrage(a));
     const final = ocrUebernommen ? rund2(t.ocrBetrag) : (betragFinal != null && betragFinal !== "" ? rund2(+betragFinal) : rund2(+t.betrag || 0));
     const jetzt = new Date().toISOString();
-    const beleg = belegAusTeilen(b, b.teile.map((x) => (x.id === teilId ? { ...x, status: "geprueft", betragGeprueft: final, geprueftAm: jetzt, geprueftVon: bearbeiter || null,
-      ocrStatus: x.ocrBetrag == null ? null : (ocrUebernommen ? "uebernommen" : "korrigiert") } : x)));
-    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.map((x) => (x.id === belegId ? beleg : x)) });
+    const teile = b.teile.map((x) => (x.id === teilId ? teilNeuEntschieden(x, { status: "geprueft", betragGeprueft: final, geprueftAm: jetzt, geprueftVon: bearbeiter || null,
+      ocrStatus: x.ocrBetrag == null ? null : (ocrUebernommen ? "uebernommen" : "korrigiert") }, { jetzt, bearbeiter }) : x));
+    const r = await teileSchreiben(S, b, teile, { tx, maId, jetzt }, { bearbeiter, rolle, schreibRechte, notiz: `Teilbeleg geprüft: Belege ${euro(summeGezaehlt({ ...b, teile }))}` });
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_geprueft", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
-      vorher: "eingereicht", nachher: "geprueft", details: { teil: teilId, betrag: euro(final), eingabe: euro(t.betrag), ocrUebernommen: !!ocrUebernommen } });
-    const abschluss = automatischAbschliessbar(beleg) ? await kv.belegAbschliessen({ belegId, bearbeiter, rolle, schreibRechte, automatisch: true }) : null;
-    return { belegId, teilId, betragGeprueft: final, summeGeprueft: summeGeprueft(beleg), abschluss };
+      vorher: t.status, nachher: "geprueft", details: { teil: teilId, betrag: euro(final), eingabe: euro(t.betrag), ocrUebernommen: !!ocrUebernommen, kontoKorrektur: r.delta ? euro(r.delta) : null } });
+    if (!r.abschluss) await kontoGlocke(maId, r.delta, r.beleg.belegBetrag);
+    return { belegId, teilId, betragGeprueft: final, summeGeprueft: summeGeprueft(r.beleg), korrektur: r.delta, abschluss: r.abschluss };
   },
 
-  /** Le manager refuse UN Teil (motif de la liste fermée, commentaire ≥ 10) : il ne compte plus, ses fichiers restent,
-   *  les autres Teile ne bougent pas. Aucun euro ne bouge. */
+  /** Le manager refuse (ou re-refuse) UN Teil : motif de la liste fermée, commentaire ≥ 10. Il ne compte plus (l'écart est
+   *  rebooké) ; ses fichiers restent sur le Teil ; les autres Teile ne bougent pas. */
   async belegTeilAblehnen({ belegId, teilId, grund, kommentar, bearbeiter = null, rolle = null, schreibRechte = null }) {
-    if (!mehrereBelegeAn()) throw new Error(MEHRERE_AUS_TEXT);
+    teileTor();
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const fehler = ablehnungFehler({ grund, kommentar });
     if (fehler.length) throw new Error(fehler[0].text);
     const S = norm(await sGet(FUELREQ_KEY, null));
-    const { b, t, a } = teilKontext(S, belegId, teilId);
-    if (t.status !== "eingereicht") throw new Error("Teilbeleg bereits entschieden (Status " + t.status + ")");
+    const { b, t, tx, a, maId } = teilKontext(S, belegId, teilId);
+    if (!teilEntscheidbar(b, t)) throw new Error("Teilbeleg nicht entscheidbar");
     await monatsTor(monatDerAnfrage(a));
     const jetzt = new Date().toISOString();
-    const beleg = belegAusTeilen(b, b.teile.map((x) => (x.id === teilId ? { ...x, status: "abgelehnt",
-      ablehnung: { grund, kommentar: String(kommentar).trim(), am: jetzt, von: bearbeiter || null } } : x)));
-    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.map((x) => (x.id === belegId ? beleg : x)) });
-    if (a.maId)
-      await melde({ id: "tankbeleg-teil-abgelehnt:" + teilId, an: "ma:" + a.maId, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
+    const teile = b.teile.map((x) => (x.id === teilId ? teilNeuEntschieden(x, { status: "abgelehnt", betragGeprueft: null,
+      ablehnung: { grund, kommentar: String(kommentar).trim(), am: jetzt, von: bearbeiter || null } }, { jetzt, bearbeiter }) : x));
+    const r = await teileSchreiben(S, b, teile, { tx, maId, jetzt }, { bearbeiter, rolle, schreibRechte, notiz: `Teilbeleg abgelehnt (${grund})` });
+    if (maId)
+      await melde({ id: "tankbeleg-teil-abgelehnt:" + teilId, an: "ma:" + maId, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
         titel: "Teilbeleg abgelehnt", text: ablehnungMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_abgelehnt", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
-      vorher: "eingereicht", nachher: "abgelehnt", grund: grund + " — " + String(kommentar).trim(), dateien: t.dateien, details: { teil: teilId, betrag: euro(t.betrag) } });
-    const abschluss = automatischAbschliessbar(beleg) ? await kv.belegAbschliessen({ belegId, bearbeiter, rolle, schreibRechte, automatisch: true }) : null;
-    return { belegId, teilId, abschluss };
+      vorher: t.status, nachher: "abgelehnt", grund: grund + " — " + String(kommentar).trim(), dateien: t.dateien, details: { teil: teilId, betrag: euro(t.betrag), kontoKorrektur: r.delta ? euro(r.delta) : null } });
+    if (!r.abschluss) await kontoGlocke(maId, r.delta, r.beleg.belegBetrag);
+    return { belegId, teilId, korrektur: r.delta, abschluss: r.abschluss };
   },
 
-  /** « Beleg abschließen » : aucun Teil en attente ; la Prüfung EXISTANTE, une fois, au montant Σ geprüft. C'est elle qui
-   *  rebooke l'écart au compte (même formule qu'un Beleg unique), ferme l'Anfrage, sonne et range le Beleg. Pas de garde
-   *  de clé : un Beleg à Teiles se clôt encore si la clé est remise AUS. */
-  async belegAbschliessen({ belegId, bearbeiter = null, rolle = null, schreibRechte = null, automatisch = false }) {
+  /** « Beleg abschließen » : aucun Teil en attente ; la Prüfung EXISTANTE, une fois, au montant Σ geprüft (l'écart est déjà
+   *  au compte : elle ne rebooke rien). Elle ferme l'Anfrage, sonne et range le Beleg. Pas de garde de clé. */
+  async belegAbschliessen({ belegId, bearbeiter = null, rolle = null, schreibRechte = null }) {
+    teileTor();
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const S = norm(await sGet(FUELREQ_KEY, null));
@@ -4088,8 +4195,8 @@ Object.assign(kv, {
     if (!hatTeile(b)) throw new Error("Dieser Tankbeleg hat keine Teilbelege");
     if (b.status !== "eingereicht") throw new Error("Tankbeleg nicht prüfbar (Status " + b.status + ")");
     if (teilWartet(b) || !abschliessbar(b)) throw new Error(ABSCHLUSS_OFFEN_TEXT);
-    const r = await kv.belegPruefen({ belegId, betragFinal: summeGeprueft(b), bearbeiter, rolle, schreibRechte, [TEILE_ABSCHLUSS]: true });
-    return { ...r, automatisch: !!automatisch };
+    const r = await kv.belegPruefen({ belegId, betragFinal: summeGeprueft(b), bearbeiter, rolle, schreibRechte, [TEILE_ABSCHLUSS]: true, [TEILE_S]: S });
+    return { ...r, automatisch: false };
   },
 });
 
@@ -4123,5 +4230,5 @@ async function notfallBelegNachAnnahme(args, r) {
  *  stellvertretend (belegEinreichen : torWache « kraftstoff »). Hier, belegStellvertretend.js écrivait le magasin lui-même,
  *  hors de toute porte déclarée. Le calcul : stellvertretendAnwenden.js (pur), octet pour octet celui d'hier. */
 export const kraftstoffStellvertretend = seriellesRepository(FUELREQ_KEY, {
-  async belegStellvertretendAnwenden(args) { const S = (await sGet(FUELREQ_KEY, null)) || {}; if (args && args.aktion !== "hochladen" && hatTeile((Array.isArray(S.belege) ? S.belege : []).find((b) => b && b.transaktionId === args.transaktionId))) throw new Error(TEILE_SPERRE_TEXT); const neu = stellvertretendAnwenden(S, args); await sSet(FUELREQ_KEY, neu); const p = args.protokoll || {}, m = args.marke || {}; try { await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_stellvertretend_" + args.aktion, ref: args.transaktionId, grund: p.grund, details: { protokoll: p.id, mitarbeiter: args.mitarbeiter || null, eingang: m.eingang, datei: args.dateiId || null, sha256: args.sha256 || null, abweichung: !!m.abweichung } }); } catch { /* le protocole serveur fait foi */ } return neu; },   // n°158 (30.11) : la trace part de la porte, plus de son seul appelant
+  async belegStellvertretendAnwenden(args) { const S = (await sGet(FUELREQ_KEY, null)) || {}; const neu = args && args.aktion !== "hochladen" ? teileNachErsetzen(S, stellvertretendAnwenden(S, args), args.transaktionId, { dateiId: args.aktion === "ersetzen" ? args.dateiId : null, sha256: args.sha256, marke: args.marke }) : stellvertretendAnwenden(S, args); await sSet(FUELREQ_KEY, neu); const p = args.protokoll || {}, m = args.marke || {}; try { await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_stellvertretend_" + args.aktion, ref: args.transaktionId, grund: p.grund, details: { protokoll: p.id, mitarbeiter: args.mitarbeiter || null, eingang: m.eingang, datei: args.dateiId || null, sha256: args.sha256 || null, abweichung: !!m.abweichung } }); } catch { /* le protocole serveur fait foi */ } return neu; },   // n°158 (30.11) : la trace part de la porte, plus de son seul appelant
 }, { versuche: 2, wache: torWache("kraftstoff") });

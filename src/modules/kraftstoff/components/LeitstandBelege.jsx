@@ -381,7 +381,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         <RevisionsVerlauf beleg={a.beleg} />}
       {phase === "freigegeben" && a.beleg && <AblehnungHinweis beleg={a.beleg} />}
       {phase === "beleg_erhalten" && a.beleg && <AblehnungVerlauf beleg={a.beleg} />}
-      {phase === "beleg_erhalten" && a.beleg && hatTeile(a.beleg) && <TeilbelegePruefung a={a} belegTeilPruefen={lt.belegTeilPruefen || null} belegTeilAblehnen={lt.belegTeilAblehnen || null} belegAbschliessen={lt.belegAbschliessen || null} toast={toast} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung je Teilbeleg ; sans Teile : la Prüfung d'aujourd'hui) */}{phase === "beleg_erhalten" && a.beleg && !hatTeile(a.beleg) &&
+      {phase === "beleg_erhalten" && a.beleg && hatTeile(a.beleg) && <TeilbelegePruefung a={a} belegTeilPruefen={lt.belegTeilPruefen || null} belegTeilAblehnen={lt.belegTeilAblehnen || null} belegAbschliessen={lt.belegAbschliessen || null} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung je Teilbeleg ; sans Teile : la Prüfung d'aujourd'hui) */}{phase === "beleg_erhalten" && a.beleg && !hatTeile(a.beleg) &&
         <BelegPruefung a={a} belegPruefen={lt.belegPruefen} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast}
           drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
       {phase === "abgeschlossen" && a.beleg && (

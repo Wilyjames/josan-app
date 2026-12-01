@@ -21,6 +21,8 @@ import DateiLink from "./DateiLink.jsx";
 import { tankFehlerMeldung } from "../tankFehlerText.js";
 import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, ablehnungFehler } from "../belegAblehnen.js";
 import { hatTeile, offenBetrag, freigegebenVon, summeGeprueft, teilWartet, abschliessbar, mehrereBelegeAn, UEBERZOGEN_TEXT } from "../mehrereBelege.js";
+import { BelegAblehnenKnopf } from "./BelegAblehnen.jsx";
+import { BelegTeilannahmeKnopf } from "./BelegTeilannahme.jsx";
 
 const STATUS_TEXT = { eingereicht: "wird geprüft", geprueft: "geprüft", abgelehnt: "abgelehnt" };
 const STATUS_FARBE = { eingereicht: "orange", geprueft: "gruen", abgelehnt: "rot" };
@@ -165,15 +167,15 @@ function TeilAblehnenForm({ onBestaetigen, onClose }) {
     </div>);
 }
 
-/** Les boutons d'UN Teil eingereicht chez le manager : Prüfen (Eingabe / OCR / Korrektur) et Ablehnen. */
-function TeilEntscheidung({ b, t, darf, an, belegTeilPruefen, belegTeilAblehnen, toast, recht }) {
+/** Les boutons d'UN Teil chez le manager (un Teil déjà décidé se corrige tant que le Beleg est eingereicht) : Prüfen (Eingabe / OCR / Korrektur) et Ablehnen. */
+function TeilEntscheidung({ b, t, darf, belegTeilPruefen, belegTeilAblehnen, toast, recht }) {
   const [busy, setBusy] = useState(false);
   const [korrOffen, setKorrOffen] = useState(false);
   const [korr, setKorr] = useState("");
   const [ablOffen, setAblOffen] = useState(false);
   const [geoeffnet, setGeoeffnet] = useState(() => new Set());
   const offenAlle = (t.dateien || []).every((id) => geoeffnet.has(id));
-  const gesperrt = busy || !darf || !an || !offenAlle;
+  const gesperrt = busy || !darf || !offenAlle;
   const titel = !darf ? tt("Keine Berechtigung") : !offenAlle ? tt("Vor der Entscheidung den Beleg öffnen") : "";
   const pruefe = async (args, meldung) => {
     setBusy(true);
@@ -204,12 +206,12 @@ function TeilEntscheidung({ b, t, darf, an, belegTeilPruefen, belegTeilAblehnen,
 }
 
 /** Côté Kraftstoff-Manager : la Prüfung Teil par Teil, puis « Beleg abschließen » (la Prüfung d'aujourd'hui, une fois). */
-export function TeilbelegePruefung({ a, belegTeilPruefen = null, belegTeilAblehnen = null, belegAbschliessen = null, toast, drole, schreibRechte }) {
+export function TeilbelegePruefung({ a, belegTeilPruefen = null, belegTeilAblehnen = null, belegAbschliessen = null, belegAblehnen = null, belegTeilAnnehmen = null, toast, drole, schreibRechte }) {
   const b = a && a.beleg;
   const [busy, setBusy] = useState(false);
+  const [aendern, setAendern] = useState(() => new Set());
   if (!hatTeile(b)) return null;
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte || null);
-  const an = mehrereBelegeAn();
   const recht = { rolle: drole, schreibRechte: schreibRechte || null };
   const kannAbschliessen = darf && abschliessbar(b) && typeof belegAbschliessen === "function";
   const abschliessen = async () => {
@@ -230,14 +232,18 @@ export function TeilbelegePruefung({ a, belegTeilPruefen = null, belegTeilAblehn
       </div>
       {b.teile.map((t, i) => (
         <TeilZeile key={t.id} t={t} i={i}>
-          {t.status === "eingereicht" && typeof belegTeilPruefen === "function" &&
-            <TeilEntscheidung b={b} t={t} darf={darf} an={an} belegTeilPruefen={belegTeilPruefen} belegTeilAblehnen={belegTeilAblehnen} toast={toast} recht={recht} />}
+          {t.status !== "eingereicht" && darf && typeof belegTeilPruefen === "function" && !aendern.has(t.id) &&
+            <button className="btn-ghost sm" data-anker="kraftstoff.teilbeleg-aendern" onClick={() => setAendern((m) => new Set([...m, t.id]))}>✎ {tt("Entscheidung ändern")}</button>}
+          {(t.status === "eingereicht" || aendern.has(t.id)) && typeof belegTeilPruefen === "function" &&
+            <TeilEntscheidung b={b} t={t} darf={darf} belegTeilPruefen={belegTeilPruefen} belegTeilAblehnen={belegTeilAblehnen} toast={toast} recht={recht} />}
         </TeilZeile>))}
       <div className="kf-lt-akt no-print">
         <button className="bst-ok" data-anker="kraftstoff.beleg-abschliessen" disabled={busy || !kannAbschliessen}
           title={!darf ? tt("Keine Berechtigung") : teilWartet(b) ? tt("Erst alle Tankbelege prüfen oder ablehnen") : ""} onClick={abschliessen}>
           ✓ {tt("Beleg abschließen")} ({euro(summeGeprueft(b))})</button>
+        <BelegAblehnenKnopf a={a} drole={drole} schreibRechte={schreibRechte || null} gesperrt={busy} belegAblehnen={belegAblehnen} toast={toast} />
+        <BelegTeilannahmeKnopf a={a} drole={drole} schreibRechte={schreibRechte || null} gesperrt={busy} belegTeilAnnehmen={belegTeilAnnehmen} toast={toast} />
       </div>
-      <div className="hint">{tt("Jeder Tankbeleg wird einzeln geprüft; erst „Beleg abschließen“ bucht die Differenz zum freigegebenen Betrag auf das Mitarbeiter-Konto. Sind alle geprüften Belege zusammen mindestens so hoch wie der freigegebene Betrag, schließt der Beleg von selbst.")}</div>
+      <div className="hint">{tt("Jeder Tankbeleg wird einzeln geprüft; die Differenz zum freigegebenen Betrag steht nach jedem Schritt auf dem Mitarbeiter-Konto, wie bei einem einzigen Beleg. Sind alle geprüften Belege zusammen mindestens so hoch wie der freigegebene Betrag, schließt der Beleg von selbst.")}</div>
     </div>);
 }

@@ -11,9 +11,11 @@
 //  MODÈLE (sous AN) : beleg.teile = [{ id, dateien[], dateienSha256[], betrag, ocrBetrag, ocrTickets[],
 //  ocrNichtGelesen[], status "eingereicht"|"geprueft"|"abgelehnt", betragGeprueft, geprueftAm, geprueftVon,
 //  ablehnung {grund, kommentar, am, von}, createdAt, clientRequestId, ueberzogen, kmStand, tankstelle }].
-//  ARGENT : `belegBetrag` du Beleg = Σ betragGeprueft des Teile geprüft — le SEUL nombre lu par le compte et les
-//  Lohnabzüge. Le dépôt d'un Teil et sa Prüfung ne bougent AUCUN euro (verbuchtDifferenz reste 0) ; la clôture
-//  appelle la Prüfung EXISTANTE (repository.belegPruefen) une fois, betragFinal = Σ geprüft : mêmes formules.
+//  ARGENT (M9 01.12, suite revue M3) : `belegBetrag` du Beleg = Σ de ce qui COMPTE (Teil eingereicht : la saisie du MA ;
+//  geprüft : betragGeprueft ; abgelehnt : 0) — exactement le Beleg unique d'aujourd'hui « déposé pour ce total ». À
+//  CHAQUE geste (dépôt, Teil de plus, Prüfung, Ablehnung, réouverture) l'écart min(Σ − libéré, 0) est rebooké comme
+//  aujourd'hui (dépôt : tankbeleg_differenz ; ensuite : korrektur du seul delta) : compte, Rückforderung et Lohnabzug
+//  égaux à tout instant. La clôture appelle la Prüfung EXISTANTE (betragFinal = Σ geprüft) : elle ne rebooke plus rien.
 //  Fichier PUR (sauf la lecture de la carte des interrupteurs).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
@@ -41,7 +43,7 @@ export function teilZaehlt(t) {
   return zahl(t.betrag) || 0;
 }
 
-/** Σ des montants geprüft (le futur `belegBetrag`, le seul lu par le compte). */
+/** Σ des montants geprüft (le montant de la clôture). */
 export function summeGeprueft(b) {
   return rund2(((b && b.teile) || []).filter((t) => t && t.status === "geprueft").reduce((s, t) => s + (zahl(t.betragGeprueft) || 0), 0));
 }
@@ -91,18 +93,31 @@ export function teilNeu({ id, dateien, dateienSha256 = [], betrag, ocrBetrag = n
   };
 }
 
-/** Les champs du Beleg DÉRIVÉS de ses Teile (pour que tout l'aval lise un Beleg cohérent) :
- *  dateien / dateienSha256 / ocrTickets = l'union de TOUS les Teile (refusés compris : un fichier déjà déposé ne
- *  se redépose pas, doppelTor) ; ocrBetrag = Σ OCR des Teile non refusés (Vorschlag) ; belegBetrag = Σ geprüft. */
+/** Les champs du Beleg DÉRIVÉS de ses Teile (pour que tout l'aval lise un Beleg cohérent, comme un Beleg unique) :
+ *  dateien / dateienSha256 / ocrTickets = ceux des Teile NON refusés (un Teil refusé sort du Beleg, comme les pièces
+ *  d'un refus d'aujourd'hui) ; ocrBetrag = Σ OCR des mêmes (Vorschlag) ; belegBetrag = Σ de ce qui compte. */
 export function belegAusTeilen(b, teile) {
   const alle = teile || [];
-  const dateien = [...new Set(alle.flatMap((t) => t.dateien || []))];
-  const shas = [...new Set(alle.flatMap((t) => t.dateienSha256 || []))];
-  const ocr = alle.filter((t) => t.status !== "abgelehnt" && t.ocrBetrag != null);
+  const gilt = alle.filter((t) => t && t.status !== "abgelehnt");
+  const dateien = [...new Set(gilt.flatMap((t) => t.dateien || []))];
+  const shas = [...new Set(gilt.flatMap((t) => t.dateienSha256 || []))];
+  const ocr = gilt.filter((t) => t.ocrBetrag != null);
   const neu = { ...b, teile: alle, dateiId: dateien[0] || null, dateien, dateienSha256: shas,
-    ocrTickets: alle.flatMap((t) => (Array.isArray(t.ocrTickets) ? t.ocrTickets : [])),
+    ocrTickets: gilt.flatMap((t) => (Array.isArray(t.ocrTickets) ? t.ocrTickets : [])),
     ocrBetrag: ocr.length ? rund2(ocr.reduce((s, t) => s + (+t.ocrBetrag || 0), 0)) : null };
   neu.ocrStatus = neu.ocrBetrag == null ? (b.ocrStatus || null) : (b.ocrStatus || "vorschlag");
-  neu.belegBetrag = summeGeprueft(neu);
+  neu.belegBetrag = summeGezaehlt(neu);
   return neu;
 }
+
+/** M9 (01.12, suite revue M3) — l'écart PORTÉ AU COMPTE pour ce Beleg, la règle d'aujourd'hui : min(belegBetrag − libéré, 0),
+ *  sauf avance tranchée (`gesperrt` : rien ne bouge, l'écart déjà porté reste). Rend { verbuchtDifferenz, delta }. Pure. */
+export function teileUmbuchung(alt, neu, { gesperrt = false } = {}) {
+  const verbucht = alt.verbuchtDifferenz != null ? rund2(+alt.verbuchtDifferenz || 0) : Math.min(rund2((+alt.belegBetrag || 0) - belegBasis(alt)), 0);
+  const soll = gesperrt ? verbucht : Math.min(rund2((+neu.belegBetrag || 0) - belegBasis(neu)), 0);
+  return { verbuchtDifferenz: soll, delta: rund2(soll - verbucht) };
+}
+
+/** Un Teil peut-il être (re)décidé ? Tant que le Beleg est « eingereicht » — y compris un Teil déjà geprüft ou
+ *  abgelehnt, qui se corrige (après « Prüfung wieder öffnen » comme aujourd'hui). */
+export function teilEntscheidbar(b, t) { return !!(b && t && b.status === "eingereicht"); }
