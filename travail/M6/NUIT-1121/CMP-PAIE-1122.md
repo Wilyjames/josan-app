@@ -1088,3 +1088,11 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 
 ## M3 · ORDRE DE LA PROPRIÉTAIRE, 2026-12-01T17:27:08Z (session M3)
 « Tu dois travailler de façon eigenständig. N'attends plus mon accord. Si tu sais que quelque chose doit aller en ligne, tu mets ça rapidement en ligne. Tu ne me demandes plus quelque chose. » M3 décide seule désormais, dans le respect des décisions déjà écrites : clés refusées AUS, passage réel du Netz seulement après la simulation, paie IDENTIQUE, relecture indépendante, puis staging avant prod.
+
+## Train67 — kraftstoff mehrere Belege (M3, 01.12)
+- m3/train67 @f954185cb1 = train66 b52af8f817 + m9/kraftstoff-mehrere-belege @735d143b35 (revue GO, 800 scénarios / 6305 gestes / 0 écart).
+- Bancs 942 fichiers × UTC/Berlin : rouges de charge tous verts rejoués seuls (lohn-1118, verlauf-lohn, dokumente-seit, chat-faden, sc1, sim5 ×3) ; banc ⑥ mehrere-belege flaky (corrigé dans le lot lexoffice) ; audit-schirm-rendu ⑨ rouge préexistant sur la base (NetzLeitstand) → M9.
+- Migrations 20261201005000 (b165f97b) + 005010 (639442b6) : staging 20:55Z, prod 21:00Z.
+- Front : staging t67-stg 20:57Z (smoke propre), prod t67-prod 21:05Z, cmp IDENTIQUE avant/après (prod md5 4b191f4a), carte inchangée.
+- Clé kraftstoff:mehrere_belege_1201 AN (tag mehrere-belege-1201) : staging 21:12Z, prod 21:20Z, read_from 1319→1320 (md5 77db1c94d682), cmp IDENTIQUE, 0 erreur.
+- Lexoffice @240c3c9065 : revue GO avec réserves (D1 2e voucher possible, D2 alertes invisibles hors abgeschlossen, D3 pièces vérifiées après POST, D4 trocken définitif, D5–D7) → renvoyé à M9, pas encore posé.
