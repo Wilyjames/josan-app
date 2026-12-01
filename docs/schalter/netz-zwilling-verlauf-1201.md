@@ -30,15 +30,36 @@ der Schlüssel an ist oder die Steuerung (20261201003100) noch steht; dann fäll
 
 ## Bänke
 `src/lib/zwilling/__tests__/netz-zwilling-verlauf-1201-pglite.test.js`, `netz-regler-simulation.test.js`,
-`netz-zwilling-gleichlauf-1201-pglite.test.js` (derselbe Fall durch den echten Motor netz-motor-2 und durch den Zwilling:
+`netz-zwilling-gleichlauf-1201-pglite.test.js` (derselbe Fall durch den echten Motor netz-motor-3 und durch den Zwilling:
 gleiche Gesten, gleiche Glocken) — UTC und Berlin.
 
-**Regeln des Zwillings (Ziel motor-3, Stand 01.12):** der Zwilling folgt netz-motor-2, außer in drei Punkten, in denen
-er schon das Ziel des Loses motor-3 spielt: (A) ein « nein » auf ein vorgeschlagenes Schließen schließt den Schritt
-NICHT (er bleibt offen und wird verfolgt; kein neuer Vorschlag ohne neue Tatsache); (B) kein neuer Zeitabschnitt nach
-einem Ausfall > 2 h (Einspruch bleibt, Weitergaben nicht hinfällig); (C) höchstens `max_glocken_pro_empfaenger_tag`
-(Standard 3) Glocken je Empfänger und Tag, die GF (Stufe 4) läutet allein, auch wenn sie mehr Empfänger hat als
-`max_glocken_pro_lauf`. Der Bericht trennt « würde vorgeschlagen » (Stufe 1) von den geläuteten Glocken.
-Der Gleichlauf-Banc prüft nur die Fälle, in denen motor-2 und dieses Ziel übereinstimmen (kein_empfaenger, Obergrenze
-in Empfängern, Lohn 0, Einspruch hält die Leiter an). Nach motor-3 nachzutragen: (A), (B), (C) je Empfänger und GF,
-strengeres Lohn-Muster (D), n_neu einmal in der simulierten Weitergabe (F), Trennung Stufe 1 / Glocken.
+## Gleichlauf mit motor-3
+
+Stand 01.12 (M9, Los „netz-gleichlauf“). Der Zwilling folgt jetzt dem **echten** Motor motor-3 (`20261201001500`,
+`20261201001600`: `netz_motor_ticken`, `netz_motor_ausfuehren`, `netz_motor_entscheiden`, `netz_motor_schutz`,
+`netz_motor_standard`); bei Abweichung zählt der Motor. Keine Migration geändert. Der Banc
+`netz-zwilling-gleichlauf-1201-pglite.test.js` spielt jeden Fall zweimal — echter Motor in PGlite (ein Lauf je Takt,
+Uhrzeit der Schreibvorgänge auf den Lauf gesetzt) und Zwilling auf `netz_zwilling_verlauf` — und vergleicht Geste für
+Geste und Glocke für Glocke (Empfänger als Rolle des Tages, Tag in Berlin, Stufe):
+
+| Fall | Ergebnis | Korrektur im Zwilling (`reglerSimulation.js`) |
+|---|---|---|
+| A « nein » auf ein Schließen, neue Tatsache, `nicht_mehr_verfolgen` | Abweichung, korrigiert | Schließen erneut nur nach einer späteren Beobachtung im Verlauf (Schlüssel `:<n>`); die Zeile `halt:…` schließt den Schritt und lässt seine offenen echten Gesten fallen (`historie`, Entscheidungsschleife, ⓒ) |
+| B Ausfall 3 h | Einklang (Uhr, Einspruch, Weitergabe); Glockenzahl wich nur wegen A ab | Weitergabe auch für Schritte `herkunft = motor` vor dem Start (`aBlanc`, `ausfuehren`) |
+| C je Empfänger und Tag, Glättung, Stufe 4 = eine Einheit (GF 2 und 5) | Abweichung, korrigiert | Glättung `Start + floor(Rang / N)` Werktage; Stufe 4 = 1 Einheit (statt „GF läutet allein“); Zählung je Empfänger auch bei „ja“ eines Menschen; Grenze 1…50; im Testmodus die Grenze je Empfänger auf „würde läuten“ |
+| D HU/AU / AU-Bescheinigung / Arbeitsunfähig… | Einklang (schon grün: der Zwilling nimmt die Schutz-Kategorie vom Server) | — |
+| F `n_neu` in der simulierten Weitergabe | Abweichung, korrigiert | ein Schließen zählt 1 (nicht 2) |
+| H Stufe 1 « würde vorgeschlagen » blockiert; Zähler | Abweichung, korrigiert | simulierte Erinnerung Stufe 1 blockiert, nur Stufe ≥ 2 gilt als getan; Testmodus liest den Stufen-Schalter nicht; neuer Zähler `wuerde_laeuten` |
+
+Zähler im Bericht: `vorgeschlagen` / `wuerde_vorgeschlagen` (Gesten der Stufe 1), `wuerde_laeuten` (Testmodus: Empfänger,
+die läuten würden — wie `letzte_zaehler.wuerde_laeuten`), `gelaeutet` (echte Glocken — wie `glocken`). Die Steuerung
+(Client-Schlüssel `zwilling:steuerung_1201`) zeigt die neue Zeile « Würde läuten (Testmodus, Empfänger) » und schickt
+`wuerde_laeuten` im Kurzergebnis mit.
+
+Grenzen: der Verlauf enthält keine Personen — die Grenze je Empfänger rechnet je Rolle des Tages (Träger, Vertretung,
+Leitung, GF); ein wieder geöffneter Schritt (`wieder_offen`) und eine Stufe ohne Glocken-Tür (G) werden nicht nachgespielt.
+Bei vier gleichen Erinnerungen an dieselbe Person am selben Tag wählt der Motor die wartende nach der Gesten-Id (Zufall):
+der Banc vergleicht dort die Glocke (Empfänger, Tag, Stufe), nicht den Ablauf.
+
+Gefundener Motor-Befund (nicht korrigiert): `netz_motor_ticken` ⓖ zählt eine Weitergabe der Stufe 1, die
+`netz_motor_ausfuehren` beim Schließen anlegt, nicht in `vorgeschlagen` (n_vorg) — der Zwilling zählt sie.

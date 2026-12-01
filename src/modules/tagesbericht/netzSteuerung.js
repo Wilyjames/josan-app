@@ -142,7 +142,7 @@ export const entwurfSchluessel = (a, grundOk = true) => JSON.stringify([a.p_wert
 /** Le résumé chiffré qui part au serveur avec la simulation (nombres seulement). */
 export function ergebnisKurz(sim) {
   const k = (s) => ({ ausgefuehrt: s.ausgefuehrt, vorgeschlagen: s.vorgeschlagen, mit_einspruch: s.mit_einspruch, sofort: s.sofort,
-    simuliert: s.simuliert, glocken: s.glocken.gesamt, wuerde_vorgeschlagen: s.wuerde_vorgeschlagen, gelaeutet: s.gelaeutet, auto_geschlossen: s.schritte.auto_geschlossen, aus: s.blockiert.aus,
+    simuliert: s.simuliert, glocken: s.glocken.gesamt, wuerde_vorgeschlagen: s.wuerde_vorgeschlagen, gelaeutet: s.gelaeutet, wuerde_laeuten: s.wuerde_laeuten ?? 0, auto_geschlossen: s.schritte.auto_geschlossen, aus: s.blockiert.aus,   // M9 (01.12) gleichlauf motor-3 H : + wuerde_laeuten (hier : sans)
     mittel_stunden: s.dauer.mittel_stunden });
   return { von: sim.von, stichtag: sim.stichtag, alt: k(sim.alt), neu: k(sim.neu), hoch: sim.stufen.hoch.length, runter: sim.stufen.runter.length,
     geschuetzt: sim.stufen.geschuetzt.length, geaendert: sim.geaendert.length };
@@ -160,6 +160,7 @@ export function ergebnisZeilen(sim) {
     z("Nur simuliert (Testmodus)", (s) => s.simuliert),
     z("Würde vorgeschlagen (Stufe 1, keine Glocke)", (s) => s.wuerde_vorgeschlagen),
     z("Glocken geläutet (Empfänger)", (s) => s.gelaeutet),
+    z("Würde läuten (Testmodus, Empfänger)", (s) => s.wuerde_laeuten ?? 0),   // M9 (01.12) gleichlauf motor-3 H : le compteur wuerde_laeuten du moteur (hier : sans)
     z("Blockiert: Stufe 0", (s) => s.blockiert.aus),
     z("Blockiert: Schutz (auf 1 begrenzt)", (s) => s.blockiert.schutz),
     z("Blockiert: Einspruch oder abgelehnt", (s) => s.blockiert.einspruch),

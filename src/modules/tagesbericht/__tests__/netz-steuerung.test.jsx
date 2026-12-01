@@ -117,7 +117,8 @@ describe("NETZ · Steuerung des Netzes — l'écran", () => {
     expect(r.allesText()).toMatch(/Würde vorgeschlagen \(Stufe 1, keine Glocke\): \d+ → \d+/);   // niveau 1 à part des cloches sonnées
     expect(r.allesText()).toMatch(/Glocken geläutet \(Empfänger\): \d+ → \d+/);
     expect(r.allesText()).toMatch(/davon: Obergrenze je Empfänger und Tag: 0 → 0/);
-    expect(arg.ergebnis.alt).toMatchObject({ wuerde_vorgeschlagen: expect.any(Number), gelaeutet: expect.any(Number) });
+    expect(arg.ergebnis.alt).toMatchObject({ wuerde_vorgeschlagen: expect.any(Number), gelaeutet: expect.any(Number), wuerde_laeuten: 0 });   // M9 (01.12) gleichlauf motor-3 H (hier : sans wuerde_laeuten)
+    expect(r.allesText()).toMatch(/Würde läuten \(Testmodus, Empfänger\): 0 → 0/);   // M9 (01.12) gleichlauf motor-3 H : réglage réel, rien ne sonnerait « à blanc »
     expect(r.allesText()).toMatch(/Wechseln auf Stufe 2\/3: .*arbeitsunfall#1 · Schließen \(1→3\)/);
     expect(geste(r, "uebernehmen")[0].props.disabled).toBe(false);
     // le brouillon change : la simulation ne vaut plus
