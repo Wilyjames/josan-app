@@ -10364,7 +10364,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:292"
+     "quelle": "src/modules/statistik/befunde.js:314"
     }
    },
    "erwartet": {
@@ -10453,7 +10453,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:292"
+      "clefQuelle": "src/modules/statistik/befunde.js:314"
      },
      {
       "was": "état final",
@@ -10490,7 +10490,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:292"
+      "clefQuelle": "src/modules/statistik/befunde.js:314"
      },
      "endzustand": "les deux Befunde portent chacun leur Aufgabe et passent à in_arbeit ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -10858,7 +10858,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:215"
+      "clefQuelle": "src/modules/statistik/befunde.js:237"
      },
      {
       "was": "état final",
@@ -10895,7 +10895,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:215"
+      "clefQuelle": "src/modules/statistik/befunde.js:237"
      },
      "endzustand": "les deux Befunde sont abgeschlossen, chacun avec sa mesure avant et après ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -11120,7 +11120,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:150"
+     "quelle": "src/modules/statistik/befunde.js:172"
     }
    },
    "erwartet": {
@@ -11227,7 +11227,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:150"
+      "clefQuelle": "src/modules/statistik/befunde.js:172"
      },
      {
       "was": "état final",
@@ -11264,7 +11264,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:150"
+      "clefQuelle": "src/modules/statistik/befunde.js:172"
      },
      "endzustand": "state:statistik_befunde porte les deux Befunde (Fremdleistung et Verpflegung B04) : la seconde mutation, rejouée par sSeriell sur l'état frais, relit la liste avant d'y ajouter le sien"
     }
@@ -12337,7 +12337,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_entscheidung_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2471"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2474"
      },
      {
       "was": "état final",
@@ -12374,7 +12374,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_entscheidung_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2471"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2474"
      },
      "endzustand": "les deux seuils sont posés (kandidatAbKm 350 et mindestTageInFolge 3) : la seconde relit les paramètres frais avant de fusionner son patch, rien de perdu"
     }
@@ -13063,7 +13063,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2005"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2008"
      },
      {
       "was": "état final",
@@ -13100,7 +13100,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2005"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2008"
      },
      "endzustand": "les deux seuils sont posés (warnAuslastung 0.75 et vertragWarnTage 45) : la seconde relit les Regeln fraîches avant de fusionner son patch, rien de perdu"
     }
@@ -14545,7 +14545,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_vertraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1694"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1695"
      },
      {
       "was": "état final",
@@ -14584,7 +14584,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_vertraege",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1694"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1695"
      },
      "endzustand": "le contrat est Storniert une fois ; la seconde, rejouée sur l'état frais (porte sérialisée, seriellesRepository l.1599), relit le statut Storniert et est refusée, le premier motif reste"
     }
@@ -14892,7 +14892,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1865"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1866"
      },
      {
       "was": "état final",
@@ -14929,7 +14929,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1865"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1866"
      },
      "endzustand": "les deux versements s'additionnent (350 € puis 100 €, betragIst 450 €) : la seconde, rejouée sur l'état frais, relit l'échéance avec le premier versement et y ajoute le sien"
     }
@@ -15245,7 +15245,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1768"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1769"
      },
      {
       "was": "état final",
@@ -15282,7 +15282,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1768"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1769"
      },
      "endzustand": "le plan est aligné une seule fois : la seconde, rejouée sur l'état frais, relit la liste (l.1662), la trouve conforme et n'écrit rien"
     }
@@ -15588,7 +15588,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1740"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1741"
      },
      {
       "was": "état final",
@@ -15625,7 +15625,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1740"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1741"
      },
      "endzustand": "les deux échéances (décembre et novembre) sont dans state:unterkunft_zahlungen : la seconde, rejouée sur l'état frais, relit la liste avec la première et s'y ajoute"
     }
@@ -25331,7 +25331,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:292"
+     "quelle": "src/modules/statistik/befunde.js:314"
     }
    },
    "erwartet": {
@@ -25514,7 +25514,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:150"
+     "quelle": "src/modules/statistik/befunde.js:172"
     }
    },
    "erwartet": {
@@ -27294,7 +27294,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
@@ -27377,7 +27377,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:537 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:538 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
@@ -32164,7 +32164,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -37536,7 +37536,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Trennen der Aufgabe braucht einen Grund — er bleibt im Verlauf.",
-    "quelle": "src/modules/statistik/befunde.js:309"
+    "quelle": "src/modules/statistik/befunde.js:331"
    },
    "lesen": [],
    "kontrollen": [
@@ -37551,7 +37551,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Trennen der Aufgabe braucht einen Grund — er bleibt im Verlauf.",
-     "quelle": "src/modules/statistik/befunde.js:309"
+     "quelle": "src/modules/statistik/befunde.js:331"
     }
    ],
    "deckt": [
@@ -37826,7 +37826,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:320"
+      "clefQuelle": "src/modules/statistik/befunde.js:342"
      },
      {
       "was": "état final",
@@ -37850,7 +37850,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:320"
+      "clefQuelle": "src/modules/statistik/befunde.js:342"
      },
      "endzustand": "les deux Befunde sont détachés de leur Aufgabe avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -38190,7 +38190,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:246"
+      "clefQuelle": "src/modules/statistik/befunde.js:268"
      },
      {
       "was": "état final",
@@ -38214,7 +38214,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:246"
+      "clefQuelle": "src/modules/statistik/befunde.js:268"
      },
      "endzustand": "les deux Befunde sont rouverts avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -38263,7 +38263,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Zurücknehmen eines Befundes braucht einen Grund — er bleibt im Verlauf.",
-    "quelle": "src/modules/statistik/befunde.js:170"
+    "quelle": "src/modules/statistik/befunde.js:192"
    },
    "lesen": [],
    "kontrollen": [
@@ -38278,7 +38278,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Zurücknehmen eines Befundes braucht einen Grund — er bleibt im Verlauf.",
-     "quelle": "src/modules/statistik/befunde.js:170"
+     "quelle": "src/modules/statistik/befunde.js:192"
     }
    ],
    "deckt": [
@@ -38553,7 +38553,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/befunde.js:179"
+      "clefQuelle": "src/modules/statistik/befunde.js:201"
      },
      {
       "was": "état final",
@@ -38577,7 +38577,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:179"
+      "clefQuelle": "src/modules/statistik/befunde.js:201"
      },
      "endzustand": "les deux Befunde sont zurückgenommen avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -40305,7 +40305,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1939"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1942"
      },
      {
       "was": "état final",
@@ -40342,7 +40342,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1939"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1942"
      },
      "endzustand": "la seconde relit l'échéance fraîche (betragIst 300 déjà posé) et y change bezahltAm : les deux corrections sont là, rien de perdu"
     }

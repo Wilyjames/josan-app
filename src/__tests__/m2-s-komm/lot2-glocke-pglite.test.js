@@ -47,7 +47,7 @@ beforeAll(async () => {
   // 12.11.2026 (M2 lot cloche) : VOR reste « avant 423100 » — une migration plus récente qui redéfinit
   // glocke_meldungen (et en reprend le corps 423100) est retirée de VOR avec la plage, sinon VOR la porte déjà.
   const spaeter = migrationsListe().filter((f) => f > M[0] && !meine().includes(f)
-    && /function\s+public\.glocke_meldungen\b/i.test(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")));
+    && (/function\s+public\.glocke_meldungen\b/i.test(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")) || brauchtPlage(f)));   // M9 (01.12) : VOR retire aussi une migration plus récente qui touche une fonction NÉE dans la plage (3ed16038a3 : 20261130230300 révoque team_tausch_lesen_seite, née en 423410 — VOR ne la porte pas) (hier : seule la redéfinition de glocke_meldungen)
   W.vor = await weltAufbauen({ ohne: [...meine(), ...spaeter] });
   W.nach = await weltAufbauen();
   W.ov = await decor(W.vor);
@@ -172,3 +172,13 @@ describe("S-KOMM-11 · la cloche d'un message direct", () => {
     } finally { await schalter(W.nach, { "glocke:dm_zurueckziehen": null }); }
   });
 });
+
+// M9 (01.12) : une migration hors plage, postérieure, qui nomme une fonction créée par la plage et par aucune migration antérieure ne se joue pas dans un monde sans la plage.
+function brauchtPlage(f) {
+  const lies = (x) => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", x), "utf8");
+  const namen = (x) => [...lies(x).matchAll(/create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)/gi)].map((m) => m[1]);
+  const vorher = new Set(migrationsListe().filter((x) => x < M[0]).flatMap(namen));
+  const neu = [...new Set(meine().flatMap(namen))].filter((n) => !vorher.has(n));
+  const t = lies(f);
+  return neu.some((n) => new RegExp(`public\\.${n}\\b`).test(t));
+}
