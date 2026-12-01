@@ -5,6 +5,8 @@
 //      aucun appel au dépôt de la Steuerung ;
 //   ② clé AN : le bloc replié « Steuerung des Netzes » (Leitung seule ; le Büro ne le voit jamais), aucune lecture au montage ;
 //   ③ aucune liste native, aucun import() dynamique neuf dans les fichiers de la Steuerung.
+//   M9 (01.12) netz-simulationsbericht : ① vérifie aussi qu'aucun élément du « Simulationsbericht » n'apparaît sous AUS.
+//   M9 (01.12) netz-simulationsbericht (echt) : ① ni la vue « Echtbetrieb (simuliert) », ni ses onglets, sous AUS.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -36,6 +38,8 @@ describe("NETZ · Steuerung — clé client zwilling:steuerung_1201", () => {
     expect(html({ ...KARTE, "zwilling:steuerung_1201": "aus" }, { steuerungRepo: r })).toBe(aus);
     expect(html(KARTE)).toBe(aus);
     expect(aus).not.toMatch(/Steuerung des Netzes|tagesbericht\.netz\.steuerung|Zwilling im Browser/);   // M9 (01.12) netz-steuerung-5 (b) : sous AUS, aucune phrase de plus (hier : sans « Zwilling im Browser »)
+    expect(aus).not.toMatch(/Simulationsbericht|steuerung-bericht|Drucken|<table/);   // M9 (01.12) netz-simulationsbericht : sous AUS, rien du rapport (hier : sans)
+    expect(aus).not.toMatch(/Echtbetrieb|nichts wird gesendet|angenommen wird|steuerung-ansicht|tablist/);   // M9 (01.12) netz-simulationsbericht (echt) : sous AUS, aucune vue « Echtbetrieb (simuliert) » (hier : sans)
     const an = html({ ...KARTE, "zwilling:steuerung_1201": "an" }, { steuerungRepo: r });
     expect(an).toMatch(BLOCK);
     expect(an.replace(BLOCK, "")).toBe(aus);

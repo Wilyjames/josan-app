@@ -277,3 +277,61 @@ export function zurueckZiel(verlauf, eintrag) {
   return { neu: { werte: { ...zielWerte, schutz_extra: extra }, stufen: [...zielStufen.map((z) => ({ ...z })), ...spaeter] },
     p_werte: istObj(e.werte) ? e.werte : {}, p_stufen: zielStufen };
 }
+
+// M9 (01.12) netz-simulationsbericht : le rapport « jours × rôles » du jumeau (simuliereEinstellung(…).bericht), en mots.
+const WOCHENTAG = Object.freeze(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]);
+const UUID_TEXT = /[0-9A-Fa-f]{8}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{12}/g;
+const tagText = (tag) => { const [y, m, d] = String(tag).split("-").map(Number); return `${WOCHENTAG[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`; };
+const modusSatz = (k) => (k && k.modus === "test" ? "Testmodus: gezählt wird, was läuten würde (Stufe 2 und 3)" : "gezählt werden Glocken, die geläutet hätten");
+
+/** M9 (01.12) netz-simulationsbericht : la table de l'écran — colonnes = rôles (jamais une personne), lignes = jours de la
+ *  fenêtre ; chaque case { alt, neu } ; null sans rapport. `funktionen` : [{ id, name }] pour un libellé lisible. */
+export function berichtTabelle(sim, funktionen = []) {
+  const b = sim && istObj(sim.bericht) ? sim.bericht : null;
+  if (!b || !Array.isArray(b.empfaenger) || !Array.isArray(b.glockenProTag)) return null;
+  const namen = new Map((Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id).map((f) => [f.id, txt(f.name)]));
+  const fName = (f) => namen.get(f) || (f == null ? "?" : String(f).replace(UUID_TEXT, "?"));
+  const rolleText = (e) => (e.art === "gf" ? "Geschäftsführung" : e.art === "leitung" ? "Leitung"
+    : `${e.art === "vertretung" ? "Vertretung" : "Träger"} · ${fName(e.funktion)}`);
+  const spalten = b.empfaenger.map((e) => ({ rolle: e.rolle, text: rolleText(e), alt: e.alt, neu: e.neu, diff: e.diff }));
+  const zeilen = b.glockenProTag.map((t) => ({ tag: t.tag, text: tagText(t.tag), werktag: t.werktag !== false,
+    zellen: spalten.map((s) => ({ alt: (t.alt || {})[s.rolle] || 0, neu: (t.neu || {})[s.rolle] || 0 })), summe: t.summe }));
+  const satz = `Glocken je Tag und Empfänger-Rolle (keine Personen; die Geschäftsführung zählt als eine Glocke). Neu: ${modusSatz(b.neu)}`
+    + (b.alt && b.neu && b.alt.modus !== b.neu.modus ? `; bisher: ${modusSatz(b.alt)}` : "") + ".";
+  return { von: b.von, bis: b.bis, spalten, zeilen, gesamt: b.gesamt, satz };
+}
+
+// M9 (01.12) netz-simulationsbericht (echt) : les trois vues du rapport — Testmodus (würde läuten), Echtbetrieb (simuliert) sous
+// l'hypothèse « keiner angenommen », puis « jeder angenommen » — chacune la table jours × rôles de berichtTabelle.
+export const BERICHT_ECHT_TEXT = Object.freeze({
+  simulation: "Simulation: nichts wird gesendet, nichts gespeichert. So hätte der Echtbetrieb in diesen vier Wochen geläutet — mit denselben Grenzen wie der Server (je Lauf, je Empfänger und Tag, Weitergaben eingeschlossen).",
+  keine: "Annahme: kein Vorschlag wird angenommen. Vorschläge (Stufe 1) bleiben offen und läuten nicht; die Erinnerung steigt dort nicht weiter.",
+  alle: "Annahme: jeder Vorschlag wird angenommen, kurz nach dem Lauf. Ein „Ja“ läutet sofort (ohne Lauf-Grenze, wie am Server) und zählt für die Grenze je Empfänger und Tag.",
+  offen: "Am Ende unbeantwortete Vorschläge",
+  // M9 (01.12) netz-simulationsbericht-2 (1) : les limites, À L'ÉCRAN et à l'impression, en allemand simple (hier : seulement dans la demande bus)
+  grenzen_titel: "Grenzen dieser Simulation",
+  grenzen: Object.freeze([
+    "„Wenn jeder Vorschlag angenommen wird“ ist eine obere Grenze: angenommen wird ein „Ja“ eine Minute nach jedem Lauf. In Wirklichkeit läutet es eher weniger.",
+    "Gesten, die noch warten, werden nicht im Voraus angenommen.",
+    "Angenommen wird: der Stufen-Schalter ist an.",
+    "Nicht nachgespielt: wieder geöffnete Schritte, Stufen ohne Tür, neue Bedingungen für das Ende eines Schritts.",
+    "Kommen mehrere „Ja“ gleichzeitig, kann die Reihenfolge am Server anders sein.",
+  ]),
+  takt: "Angenommen wird: der Server läuft genau alle 15 Minuten. Läuft er unregelmäßig, kann jede Ansicht um eine Glocke zu hoch liegen.",
+  fehler: "Der Echtbetrieb konnte nicht simuliert werden. Gezeigt wird nur der Testmodus — bitte nicht auf dieser Grundlage über den Echtbetrieb entscheiden.",
+});
+
+/** M9 (01.12) netz-simulationsbericht (echt) : [{ id, titel, satz?, offen?, tabelle }] — la vue « test » (le rapport de la
+ *  simulation, `sim.bericht`), puis, si `echt` (simuliereEchtbetrieb) est là, « keine » et « alle ». Jamais une personne. */
+export function berichtAnsichten(sim, echt, funktionen = []) {
+  const erste = berichtTabelle(sim, funktionen);
+  if (!erste) return [];
+  const test = sim.bericht && sim.bericht.neu && sim.bericht.neu.modus === "test";
+  const liste = [{ id: "test", titel: test ? "Testmodus (würde läuten)" : "Wie eingestellt", tabelle: erste }];
+  for (const [id, titel] of [["keine", "Echtbetrieb (simuliert) — wenn keiner angenommen wird"], ["alle", "Echtbetrieb (simuliert) — wenn jeder Vorschlag angenommen wird"]]) {
+    const b = istObj(echt) && istObj(echt[id]) ? echt[id] : null;
+    const tabelle = b ? berichtTabelle({ bericht: b }, funktionen) : null;
+    if (tabelle) liste.push({ id, titel, satz: BERICHT_ECHT_TEXT[id], offen: id === "keine" && istObj(b.offen_vorschlaege) ? b.offen_vorschlaege : null, tabelle });
+  }
+  return liste;
+}
