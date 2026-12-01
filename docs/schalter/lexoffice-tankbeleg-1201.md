@@ -3,8 +3,8 @@
 01.12.2026, M9, Los „lexoffice-tankbeleg“ (Wunsch der Inhaberin über M3). **Beide Schlüssel Standard AUS** (fehlen in
 `read_from`).
 
-Migrationen `20261201004300_kraftstoff_lexoffice_tankbeleg.sql` (Objekte), `20261201004310_kraftstoff_lexoffice_cron.sql`
-(pg_cron-Job) und `20261201004320_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
+Migrationen `20261201005100_kraftstoff_lexoffice_tankbeleg.sql` (Objekte), `20261201005110_kraftstoff_lexoffice_cron.sql`
+(pg_cron-Job) und `20261201005120_kraftstoff_lexoffice_bearbeiten.sql` (Bezeichnung/Betrag änderbar), Inversen in `supabase/rollback/`. Edge Function `supabase/functions/lexoffice-tankbeleg/` (`kern.js` = die
 ganze Logik, `index.ts` = dünne Hülle). Anzeige `src/modules/kraftstoff/lexofficeStatus.js` +
 `components/LexofficeStatus.jsx`. Bänke: `src/__tests__/lexoffice-tankbeleg-1201/` und
 `src/modules/kraftstoff/__tests__/lexoffice-status.test.jsx`.
@@ -42,7 +42,7 @@ Der Server sieht das im Spiegel `public.kraftstoff_kv_eintraege` (`quelle='state
    („Fehler — bitte prüfen“). 401/403: nächster Versuch nach 24 h (Schlüssel prüfen). 406/409/415/sonstige 4xx: sofort
    `aufgegeben`. Beleg angelegt, Upload gescheitert → beim nächsten Mal **nur** der Upload.
 
-## Bezeichnung und Betrag änderbar (Entscheidung der Inhaberin, Migration `20261201004320`)
+## Bezeichnung und Betrag änderbar (Entscheidung der Inhaberin, Migration `20261201005120`)
 - In der Freigabe-Bestätigung zwei **änderbare** Felder, vorbelegt: **Bezeichnung** (= `contactName`; Vorgabe: Name der
   Person der Tankanfrage, im Browser gelesen) und **Betrag** (Vorgabe: geprüfter Betrag). Datum nur lesend.
 - Änderbar, solange der Posten `wartet_freigabe` ist, oder `fehler` **ohne** angelegten Lexware-Beleg („Angaben
@@ -69,6 +69,12 @@ Die Einheit in Lexoffice ist ein **„Lexoffice-Posten“** = (`beleg_id`, `teil
   `voucherNumber = TB-<10 Hex sha256(Teil-ID)>`. Der Abschluss des Belegs selbst erzeugt **keinen** weiteren Posten; ein
   abgelehnter Teil erzeugt nichts. **Ein Voucher und eine Freigabe je Teil** (`kraftstoff_lexoffice_freigeben(beleg, teil)`);
   die Anzeige nennt die Posten „Teil 1“, „Teil 2“ … (nie eine ID).
+- Grundlage: der Hotfix `m9/kraftstoff-mehrere-belege` (Migration `20261201005000`, Trigger `trg_13_fuelreq_beleg_teile`).
+  Die Migrationen dieses Loses (`20261201005100` / `005110` / `005120`) laufen **nach** 005000. Der Prüfstand (5d) schreibt
+  den echten KV `state:fuelreq` unter der Hotfix-Garde (Schlüssel `an`) mit der gelieferten Teil-Form und zeigt: ein Posten
+  je geprüftem Teil, nichts beim Abschluss, nichts bei Ablehnung, und eine von der Garde verweigerte Schreibung (23514)
+  lässt die Warteschlange unverändert. Die beiden Schlüssel sind unabhängig: ist `kraftstoff:mehrere_belege_1201` aus,
+  gibt es keine Teile, und es gilt die Regel „ein Beleg = ein Posten“.
 
 ## Betrag und Datum
 - Betrag = der **angenommene** Betrag (`belegBetrag`) zum Zeitpunkt der Freigabe, brutto, 19 % MwSt enthalten.
@@ -100,7 +106,7 @@ Warteschlange (sicher, aber ohne Wirkung).
    `read_from["kraftstoff:lexoffice_status_1201"] = "an"` — ohne die Anzeige gibt es keinen Freigabe-Knopf, also wird
    nichts gesendet.
 Zurück: Schlüssel auf `aus` — sofort: keine neue Zeile, kein Abholen, kein Aufruf. Die Inversen verweigern (55000),
-solange der Schlüssel `an` ist; die Inverse von 004300 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
+solange der Schlüssel `an` ist; die Inverse von 005100 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
 des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`.
 
 ## Modus TROCKEN (Testlauf)

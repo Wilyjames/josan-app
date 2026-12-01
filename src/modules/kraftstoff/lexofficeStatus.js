@@ -1,7 +1,7 @@
 // ============================================================
 //  M9 (01.12) lexoffice-tankbeleg — l'état « Lexoffice » d'un Tankbeleg geprüft, pour le Leitstand (Belege).
 //  Clé CLIENT kraftstoff:lexoffice_status_1201 (AUS = rien n'est lu, rien n'est rendu : l'écran d'hier à l'octet).
-//  Lecture : public.kraftstoff_lexoffice_belege (20261201004300), RLS : Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung ;
+//  Lecture : public.kraftstoff_lexoffice_belege (20261201005100), RLS : Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung ;
 //  pour tout autre compte la table rend 0 ligne → aucun libellé. RIEN ne part sans la FREIGABE humaine (décision de la
 //  propriétaire) : « An Lexoffice freigeben » appelle kraftstoff_lexoffice_freigeben (droit jugé au serveur) ; l'envoi
 //  lui-même est le fait du serveur seul.

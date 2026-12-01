@@ -1,5 +1,5 @@
 // ============================================================
-//  M9 (01.12) lexoffice-tankbeleg — la FILE côté serveur (migrations 20261201004300 / 004310, clé
+//  M9 (01.12) lexoffice-tankbeleg — la FILE côté serveur (migrations 20261201005100 / 005110, clé
 //  kraftstoff:lexoffice_1201, AUS). Monde de la matrice RLS (droits de PRODUCTION, toutes les migrations).
 //  Le miroir public.kraftstoff_kv_eintraege est écrit ici COMME LE FAIT trg_95 (upsert par (quelle, teil, eintrag_id) ;
 //  reconstruction = delete + insert), plus UN passage de bout en bout par l'écriture du KV app_state 'state:fuelreq'.
@@ -12,6 +12,7 @@
 //   (5) holen / ergebnis : échues seulement, bail, versuche + 1, backoff 1/5/15/60/240, 8 essais puis aufgegeben,
 //       401 → 24 h, 4xx → aufgegeben, voucher gardé (seul l'upload repart), erreur assainie ; un passage complet du
 //       noyau (fetch simulé) n'envoie qu'UNE fois ;
+//   (5b) Teile (miroir inventé) ; (5d) Teile par le VRAI KV sous la garde du hotfix 20261201005000 (clé AN) ;
 //   (6) RLS : Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung lisent ; MA, Büro, Einsatzleitung, anon non ; aucune
 //       écriture client ; anon n'exécute rien ; definer + search_path '' ;
 //   (7) inverse : 55000 sous la clé, 55000 si la table n'est pas vide, puis passe avec l'accord explicite.
@@ -27,11 +28,11 @@ import { lauf, neuerTakt } from "../../../supabase/functions/lexoffice-tankbeleg
 
 const lies = (d, f) => {
   const p = path.join(process.cwd(), "supabase", d, f);
-  return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";   // (le rouge se prouve en sortant 004300 de l'arbre)
+  return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";   // (le rouge se prouve en sortant 005100 de l'arbre)
 };
-const I43 = lies("rollback", "20261201004300_kraftstoff_lexoffice_tankbeleg_inverse.sql");
-const I431 = lies("rollback", "20261201004310_kraftstoff_lexoffice_cron_inverse.sql");
-const I4320 = lies("rollback", "20261201004320_kraftstoff_lexoffice_bearbeiten_inverse.sql");
+const I43 = lies("rollback", "20261201005100_kraftstoff_lexoffice_tankbeleg_inverse.sql");
+const I431 = lies("rollback", "20261201005110_kraftstoff_lexoffice_cron_inverse.sql");
+const I4320 = lies("rollback", "20261201005120_kraftstoff_lexoffice_bearbeiten_inverse.sql");
 const CLE = "kraftstoff:lexoffice_1201";
 const Q = "state:fuelreq";
 const nr = (id, n = 10) => "TB-" + crypto.createHash("sha256").update(id, "utf8").digest("hex").slice(0, n);
@@ -438,6 +439,51 @@ describe("lexoffice · (5b) Beleg à plusieurs Teile (beleg.teile[], hotfix kraf
     const dup = await q("insert into public.kraftstoff_lexoffice_belege (beleg_id, teil_id, voucher_nummer, beleg_datum) values ('tl1', 'teil-a', 'TB-0000000001', '2026-12-01')").catch((e) => e.code);
     expect(dup).toBe("23505");   // index unique (beleg_id, coalesce(teil_id, ''))
     await q("update public.kraftstoff_lexoffice_belege set status = 'gesendet', lease_bis = null where beleg_id = 'tl1'");
+  });
+});
+
+describe("lexoffice · (5d) chemin RÉEL à Teile : KV state:fuelreq sous la garde du hotfix (20261201005000, clé AN) → miroir → une ligne PAR Teil", () => {
+  // la forme livrée par le hotfix (mehrereBelege.js teilNeu) ; belegBetrag = Σ betragGeprueft (invariant de trg_13)
+  const TK = (id, x = {}) => ({ id, dateien: ["f-" + id], dateienSha256: [], betrag: 30, ocrBetrag: 30, ocrTickets: [{ datei: "f-" + id, betrag: 30, datum: "2026-11-29" }],
+    ocrNichtGelesen: [], status: "eingereicht", betragGeprueft: null, geprueftAm: null, geprueftVon: null, createdAt: "2026-11-30T09:00:00Z",
+    clientRequestId: "k-" + id, ueberzogen: false, kmStand: null, ...x });
+  const G = (t, betrag, am) => ({ ...t, status: "geprueft", betragGeprueft: betrag, geprueftAm: am, geprueftVon: "Probe KM" });
+  const S = (teile, beleg = {}) => JSON.stringify({
+    anfragen: [{ id: "an-kvt", maId: "ma-kvt", name: "Probe Teilbeleg", status: "beleg_erhalten", betragFreigegeben: 60 }],
+    transaktionen: [{ id: "tx-kvt", anfrageId: "an-kvt", maId: "ma-kvt", betrag: 60 }],
+    belege: [{ id: "kvt", transaktionId: "tx-kvt", dateiId: "f-kt1", dateien: teile.flatMap((t) => t.dateien), dateienSha256: [], betragGesendet: 60, betragAusgezahlt: 60,
+      status: "eingereicht", verbuchtDifferenz: 0, createdAt: "2026-11-30T09:00:00Z",
+      belegBetrag: Math.round(teile.filter((t) => t.status === "geprueft").reduce((s, t) => s + t.betragGeprueft, 0) * 100) / 100, teile, ...beleg }],
+    bewegungen: [], konten: {}, lohnabzuege: [], rueckzahlungen: [] });
+  const schreiben = (v) => q("update public.app_state set value = $2 where key = $1", [Q, v]);
+  const reihen = () => q("select teil_id, status, voucher_nummer, betrag_gesendet, datei_ids, beleg_datum::text d from public.kraftstoff_lexoffice_belege where beleg_id = 'kvt' order by id");
+  beforeAll(async () => {
+    await schalter({ "kraftstoff:mehrere_belege_1201": "an" });
+    await q("insert into public.app_config (key, value) values ('kv_spiegel', '{\"fuelreq\":\"an\"}'::jsonb) on conflict (key) do update set value = public.app_config.value || '{\"fuelreq\":\"an\"}'::jsonb");
+  });
+  afterAll(async () => { await schalter({ "kraftstoff:mehrere_belege_1201": "aus" }); });
+
+  it("garde du hotfix présente ; Teile déposés → 0 ; Teil 1 geprüft → 1 ligne ; rejeu → 0 ; Teil 2 abgelehnt → 0 ; clôture → 0", async () => {
+    expect(Number((await eins("select count(*)::int n from pg_trigger where tgname = 'trg_13_fuelreq_beleg_teile'")).n)).toBe(1);
+    const t1 = TK("kt1"); const t2 = TK("kt2", { ocrTickets: [] });
+    await schreiben(S([t1, t2]));
+    expect(await reihen()).toEqual([]);
+    const g1 = G(t1, 27.35, "2026-12-01T09:00:00Z");
+    await schreiben(S([g1, t2]));
+    expect(await reihen()).toEqual([{ teil_id: "kt1", status: "wartet_freigabe", voucher_nummer: nr("kt1"), betrag_gesendet: "27.35", datei_ids: ["f-kt1"], d: "2026-11-29" }]);
+    await schreiben(S([g1, t2], { notiz: "rejeu" }));
+    const t2ab = { ...t2, status: "abgelehnt" };
+    await schreiben(S([g1, t2ab]));
+    await schreiben(S([g1, t2ab], { status: "geprueft", geprueftAm: "2026-12-01T12:00:00Z", geprueftVon: "Probe KM" }));
+    expect(await reihen()).toHaveLength(1);
+    expect(await zeile("kvt")).toBeUndefined();   // jamais d'unité « Beleg entier » pour un Beleg à Teile
+  });
+  it("la garde du hotfix refuse (23514) une écriture incohérente : la file ne bouge pas", async () => {
+    const vor = await reihen();
+    const g2 = G(TK("kt2"), 10, "2026-12-01T13:00:00Z");
+    const r = await q("update public.app_state set value = $2 where key = $1", [Q, S([G(TK("kt1"), 27.35, "2026-12-01T09:00:00Z"), g2], { belegBetrag: 99 })]).catch((e) => e.code);
+    expect(r).toBe("23514");
+    expect(await reihen()).toEqual(vor);
   });
 });
 

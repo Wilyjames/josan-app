@@ -1,10 +1,10 @@
 -- =============================================================================
--- 20261201004320_kraftstoff_lexoffice_bearbeiten.sql — M9 (01.12.2026), lot « lexoffice-tankbeleg », suite
+-- 20261201005120_kraftstoff_lexoffice_bearbeiten.sql — M9 (01.12.2026), lot « lexoffice-tankbeleg », suite
 -- (décision de la propriétaire relayée par M3) : la BEZEICHNUNG (contactName) et le BETRAG envoyés à Lexoffice sont
 -- MODIFIABLES par qui libère (Kraftstoff-Manager, GF, Admin), tant que rien n'est parti.
 -- SOUS LA MÊME CLÉ : read_from["kraftstoff:lexoffice_1201"] (AUS → 55000).
 --
--- CE QUE POSE CE FICHIER (sur les objets NEUFS de 20261201004300 seulement ; aucun objet d'avant ce lot) :
+-- CE QUE POSE CE FICHIER (sur les objets NEUFS de 20261201005100 seulement ; aucun objet d'avant ce lot) :
 --   ① kraftstoff_lexoffice_belege : bezeichnung (null = le nom de la personne de la Tankanfrage, lu à l'envoi),
 --      betrag_manuell (null = le montant geprüft), aenderungen jsonb (journal EN AJOUT :
 --      { feld, vorher, nachher, von (profil), am }).
@@ -15,7 +15,7 @@
 --      null = champ inchangé. Une valeur identique n'écrit rien (pas de ligne de journal vide).
 --   ③ kraftstoff_lexoffice_freigeben(beleg, teil, bezeichnung, betrag) — ATOMIQUE : les deux valeurs facultatives
 --      passent par la même validation puis la Freigabe, dans la même transaction. Remplace freigeben(text, text) de
---      004300 (jamais posée hors de ce lot).
+--      005100 (jamais posée hors de ce lot).
 --   ④ kraftstoff_lexoffice_holen (redéfinie, même signature) : envoie bezeichnung / betrag_manuell s'ils existent,
 --      sinon les valeurs par défaut.
 -- CES VALEURS NE NOURRISSENT QUE LE PAYLOAD LEXOFFICE : rien n'écrit state:fuelreq, belegBetrag, un Konto, un
@@ -23,7 +23,7 @@
 -- La Bezeichnung modifiée (un nom, en général) est stockée sur la ligne de suivi, lisible par qui lit cette table
 --  (Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung) ; jamais dans une erreur ni un journal de la fonction de bord.
 -- Bancs : src/__tests__/lexoffice-tankbeleg-1201/ ; fiche docs/schalter/lexoffice-tankbeleg-1201.md
--- Inverse : supabase/rollback/20261201004320_kraftstoff_lexoffice_bearbeiten_inverse.sql (jamais joué d'office).
+-- Inverse : supabase/rollback/20261201005120_kraftstoff_lexoffice_bearbeiten_inverse.sql (jamais joué d'office).
 -- Rejouable.
 -- =============================================================================
 

@@ -1,22 +1,22 @@
 -- =============================================================================
--- INVERSE de 20261201004320_kraftstoff_lexoffice_bearbeiten.sql — M9, 01.12.2026
--- JAMAIS JOUÉ D'OFFICE (acte de M3, à la main), AVANT l'inverse de 20261201004310 / 004300.
+-- INVERSE de 20261201005120_kraftstoff_lexoffice_bearbeiten.sql — M9, 01.12.2026
+-- JAMAIS JOUÉ D'OFFICE (acte de M3, à la main), AVANT l'inverse de 20261201005110 / 005100.
 -- REFUSE (55000) :
 --   · tant que read_from["kraftstoff:lexoffice_1201"] = "an" (éteindre d'abord) ;
 --   · tant qu'une ligne porte une valeur modifiée (bezeichnung, betrag_manuell) ou un journal non vide — sauf accord
 --     EXPLICITE dans la même session : set josan.lexoffice_inverse_erlaubt = 'ja';
--- Rend freigeben(text, text) et holen dans leur forme de 004300 ; retire bearbeiten et les deux aides ; retire les trois
+-- Rend freigeben(text, text) et holen dans leur forme de 005100 ; retire bearbeiten et les deux aides ; retire les trois
 -- colonnes et leurs contraintes.
 -- =============================================================================
 do $inv$
 begin
   if coalesce((select value->>'kraftstoff:lexoffice_1201' from public.app_config where key='read_from'),'') = 'an' then
-    raise exception 'Inverse 20261201004320 refusé : kraftstoff:lexoffice_1201 est an' using errcode = '55000';
+    raise exception 'Inverse 20261201005120 refusé : kraftstoff:lexoffice_1201 est an' using errcode = '55000';
   end if;
   if exists (select 1 from public.kraftstoff_lexoffice_belege
               where bezeichnung is not null or betrag_manuell is not null or aenderungen <> '[]'::jsonb)
      and coalesce(current_setting('josan.lexoffice_inverse_erlaubt', true), '') <> 'ja' then
-    raise exception 'Inverse 20261201004320 refusé : des valeurs Lexoffice modifiées existent (josan.lexoffice_inverse_erlaubt = ja pour forcer)'
+    raise exception 'Inverse 20261201005120 refusé : des valeurs Lexoffice modifiées existent (josan.lexoffice_inverse_erlaubt = ja pour forcer)'
       using errcode = '55000';
   end if;
 end
@@ -27,7 +27,7 @@ drop function if exists public.kraftstoff_lexoffice_bearbeiten(text, text, text,
 drop function if exists public.kraftstoff_lexoffice_tor(text, text);
 drop function if exists public.kraftstoff_lexoffice_werte_setzen(bigint, text, numeric, uuid);
 
--- la forme de 20261201004300
+-- la forme de 20261201005100
 create or replace function public.kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text default null)
 returns jsonb
 language plpgsql

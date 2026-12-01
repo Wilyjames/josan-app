@@ -1,6 +1,6 @@
 // Edge Function "lexoffice-tankbeleg" — M9 (01.12) : un Tankbeleg geprüft → un voucher Lexware Office (+ ses pièces).
 // La logique entière vit dans kern.js (JS pur, banc src/__tests__/lexoffice-tankbeleg-1201/) ; ici : la colle SQL et la porte.
-// File : public.kraftstoff_lexoffice_belege (20261201004300), réclamée par kraftstoff_lexoffice_holen, comptée par
+// File : public.kraftstoff_lexoffice_belege (20261201005100), réclamée par kraftstoff_lexoffice_holen, comptée par
 // kraftstoff_lexoffice_ergebnis (service_role seul). Clé kraftstoff:lexoffice_1201 AUS → holen ne rend rien.
 //
 // LIVRÉE PRÊTE, NI DÉPLOYÉE NI PLANIFIÉE. Gestes de la coordination, staging d'abord :
@@ -8,7 +8,7 @@
 //   npx supabase functions deploy lexoffice-tankbeleg --project-ref <ref du monde> --use-api
 //   update public.kraftstoff_lexoffice_uhr set edge_url = 'https://<ref du monde>.supabase.co/functions/v1/lexoffice-tankbeleg' where id = 1;
 //   -- secret au Vault (nom lexoffice_tankbeleg_schluessel) = la valeur de SUPABASE_SERVICE_ROLE_KEY de la plateforme
-//   -- le job pg_cron « kraftstoff-lexoffice » (*/5) est posé par 20261201004310
+//   -- le job pg_cron « kraftstoff-lexoffice » (*/5) est posé par 20261201005110
 //   -- allumer (absente = AUS) : read_from["kraftstoff:lexoffice_1201"] = "an"
 //
 // SECRETS DE LA FONCTION (Dashboard → Edge Functions → Secrets ; la PROPRIÉTAIRE seule) :

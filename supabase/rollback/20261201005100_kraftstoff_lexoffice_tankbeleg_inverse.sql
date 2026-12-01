@@ -1,6 +1,6 @@
 -- =============================================================================
--- INVERSE de 20261201004300_kraftstoff_lexoffice_tankbeleg.sql — M9, 01.12.2026
--- JAMAIS JOUÉ D'OFFICE (acte de M3, à la main), APRÈS l'inverse de 20261201004310 (le job).
+-- INVERSE de 20261201005100_kraftstoff_lexoffice_tankbeleg.sql — M9, 01.12.2026
+-- JAMAIS JOUÉ D'OFFICE (acte de M3, à la main), APRÈS l'inverse de 20261201005110 (le job).
 -- REFUSE (55000) :
 --   · tant que read_from["kraftstoff:lexoffice_1201"] = "an" (éteindre d'abord) ;
 --   · tant que public.kraftstoff_lexoffice_belege porte une ligne — c'est la mémoire de ce qui est déjà parti chez
@@ -13,19 +13,19 @@
 do $inv$
 begin
   if coalesce((select value->>'kraftstoff:lexoffice_1201' from public.app_config where key='read_from'),'') = 'an' then
-    raise exception 'Inverse 20261201004300 refusé : kraftstoff:lexoffice_1201 est an' using errcode = '55000';
+    raise exception 'Inverse 20261201005100 refusé : kraftstoff:lexoffice_1201 est an' using errcode = '55000';
   end if;
   if to_regclass('public.kraftstoff_lexoffice_belege') is not null
      and exists (select 1 from public.kraftstoff_lexoffice_belege)
      and coalesce(current_setting('josan.lexoffice_inverse_erlaubt', true), '') <> 'ja' then
-    raise exception 'Inverse 20261201004300 refusé : kraftstoff_lexoffice_belege n''est pas vide (josan.lexoffice_inverse_erlaubt = ja pour forcer)'
+    raise exception 'Inverse 20261201005100 refusé : kraftstoff_lexoffice_belege n''est pas vide (josan.lexoffice_inverse_erlaubt = ja pour forcer)'
       using errcode = '55000';
   end if;
 end
 $inv$;
 
 drop trigger if exists trg_96_kraftstoff_lexoffice on public.kraftstoff_kv_eintraege;
-drop function if exists public.kraftstoff_lexoffice_freigeben(text, text, text, numeric);   -- 004320 (si son inverse n'a pas été joué)
+drop function if exists public.kraftstoff_lexoffice_freigeben(text, text, text, numeric);   -- 005120 (si son inverse n'a pas été joué)
 drop function if exists public.kraftstoff_lexoffice_bearbeiten(text, text, text, numeric);
 drop function if exists public.kraftstoff_lexoffice_tor(text, text);
 drop function if exists public.kraftstoff_lexoffice_werte_setzen(bigint, text, numeric, uuid);

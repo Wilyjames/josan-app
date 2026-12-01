@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261201004300_kraftstoff_lexoffice_tankbeleg.sql — M9 (01.12.2026), lot « lexoffice-tankbeleg »
+-- 20261201005100_kraftstoff_lexoffice_tankbeleg.sql — M9 (01.12.2026), lot « lexoffice-tankbeleg »
 -- (décisions de la propriétaire relayées par M3, phase 2 GO).
 -- UN TANKBELEG GEPRÜFT → UN BELEG (voucher) CHEZ LEXWARE OFFICE, envoyé par le serveur seul.
 -- SOUS INTERRUPTEUR AUS : app_config.read_from["kraftstoff:lexoffice_1201"] = "an".
@@ -35,7 +35,7 @@
 --      bail de 10 min, versuche + 1) et le compte rendu (backoff 1, 5, 15, 60, 240 min ; 8 essais au plus puis
 --      « aufgegeben » ; 401/403 : 24 h ; 4xx : aufgegeben tout de suite). service_role seul. Clé AUS → holen ne rend rien.
 --   ⑤ kraftstoff_lexoffice_ticken() : le tic (pg_net, secret au Vault « lexoffice_tankbeleg_schluessel » = la clé
---      service), propriétaire seul. Le job pg_cron est dans 20261201004310.
+--      service), propriétaire seul. Le job pg_cron est dans 20261201005110.
 --   ⑥ kraftstoff_lexoffice_freigeben(beleg) : la FREIGABE humaine (décision de la propriétaire) — wartet_freigabe →
 --      wartet, montant ACTUEL, freigegeben_von (profil) / freigegeben_am. Kraftstoff-Manager, GF, Admin (42501 sinon),
 --      clé AUS → 55000, idempotente. La réclamation ne prend JAMAIS une ligne wartet_freigabe.
@@ -44,7 +44,7 @@
 -- CE QUE CE FICHIER NE TOUCHE PAS : le KV, le miroir et ses fonctions, aucune RPC Kraftstoff, aucune table ni fonction
 --  Lohn (la paie est inchangée), aucun rôle, aucun droit existant.
 -- Bancs : src/__tests__/lexoffice-tankbeleg-1201/ ; fiche docs/schalter/lexoffice-tankbeleg-1201.md
--- Inverse : supabase/rollback/20261201004300_kraftstoff_lexoffice_tankbeleg_inverse.sql (jamais joué d'office).
+-- Inverse : supabase/rollback/20261201005100_kraftstoff_lexoffice_tankbeleg_inverse.sql (jamais joué d'office).
 -- Rejouable.
 -- =============================================================================
 
@@ -78,7 +78,7 @@ create unique index if not exists kraftstoff_lexoffice_belege_nummer on public.k
 create unique index if not exists kraftstoff_lexoffice_belege_einheit on public.kraftstoff_lexoffice_belege (beleg_id, (coalesce(teil_id, '')));
 create index if not exists kraftstoff_lexoffice_belege_faellig on public.kraftstoff_lexoffice_belege (status, naechster_versuch);
 comment on table public.kraftstoff_lexoffice_belege is
-  '20261201004300 (M9) : un Tankbeleg geprüft → un voucher Lexware Office. File + suivi, une ligne par Beleg (jamais deux envois). Clé kraftstoff:lexoffice_1201.';
+  '20261201005100 (M9) : un Tankbeleg geprüft → un voucher Lexware Office. File + suivi, une ligne par Beleg (jamais deux envois). Clé kraftstoff:lexoffice_1201.';
 alter table public.kraftstoff_lexoffice_belege enable row level security;
 revoke all on public.kraftstoff_lexoffice_belege from public, anon, authenticated;
 grant select on public.kraftstoff_lexoffice_belege to authenticated;
@@ -99,8 +99,8 @@ alter table public.kraftstoff_lexoffice_uhr enable row level security;
 revoke all on public.kraftstoff_lexoffice_uhr from public, anon, authenticated;
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
-  ('kraftstoff_lexoffice_belege', 'betrieb', 'Lexoffice 01.12 (20261201004300) : la file et le suivi des Tankbelege geprüft envoyés à Lexware Office (numéro, statut, montants, essais). Saisie : la sortie d''usine la vide.', null, 0),
-  ('kraftstoff_lexoffice_uhr', 'system', 'Lexoffice 01.12 (20261201004300) : l''adresse de la fonction de bord et le dernier tic (une ligne).', null, 0)
+  ('kraftstoff_lexoffice_belege', 'betrieb', 'Lexoffice 01.12 (20261201005100) : la file et le suivi des Tankbelege geprüft envoyés à Lexware Office (numéro, statut, montants, essais). Saisie : la sortie d''usine la vide.', null, 0),
+  ('kraftstoff_lexoffice_uhr', 'system', 'Lexoffice 01.12 (20261201005100) : l''adresse de la fonction de bord et le dernier tic (une ligne).', null, 0)
 on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
   quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
 
