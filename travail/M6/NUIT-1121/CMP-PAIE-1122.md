@@ -1048,3 +1048,11 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
   - prod 01:16:34Z (jobid 33), un passage à la main : lauf test, 0 cloche, 0 exécution ; notifications 12104→12104 ;
   - carte INCHANGÉE (1314 / 5c59e14ddcdf), cmp IDENTIQUE.
 - Restent AUS : `netz:stufen_1201`. testmodus=false reste exclu (relectures motor-2 et motor-3 : 4 semaines simulées, une décision écrite de la propriétaire, et motor-4 et steuerung-4 d'abord).
+
+## M3 · train63 (01.12, 05:45Z) : en prod
+- Front m3/train63 @4e90be66d6 (bundle index-CD6woGBU.js), base 69f9b77129. Lots, tous avec une relecture indépendante GO : rouges-base-1/2/3b/4/5, ef-3 (R1 minutes > 59, R2 vorherExakt), lauf4-fakten-62, netz-motor-2, netz-motor-3, netz-steuerung-3, train63-bancs.
+- Bancs : 747 fichiers sous UTC et sous Berlin, puis rejeu fichier par fichier contre train62. Après les lots correctifs, 241 fichiers (lauf4 complet et anciens rouges) verts sous UTC et Berlin ; Chromium vert ; build 140.
+- Migrations 001300, 001400, 001500, 001600, 003000, 003100, 003200 : staging 05:26Z, prod 05:32Z. Les 42 fonctions netz* ont le même md5 en staging et en prod.
+- Staging 05:35Z : cmp IDENTIQUE, smoke iPhone 12 / Pixel 5 sans erreur. Prod 05:45Z : carte INCHANGÉE (1314 / 5c59e14ddcdf) ; cmp 9686091ea6→ et 69f9b77129→4e90be66d6 IDENTIQUE (4b191f4a) ; +5 : 0 notification, 0 erreur ; cron netz-motor 05:45Z succeeded.
+- Aucune clé allumée (aucune clé neuve). Restent AUS : netz:stufen_1201, netz:steuerung_1201, netz:zwilling_verlauf_1201, zwilling:steuerung_1201, planung:arbzg_streng, d8:arbzg_zeilen, planung:woche_archivieren, tagesbericht:datenschutz, tagesbericht:aufbewahrung_loeschen. testmodus reste forcé.
+- train64 en attente de relecture : netz-gleichlauf, netz-steuerung-4/5, policies-initplan (3 policies initplan), rouges-base-6 (r33).
