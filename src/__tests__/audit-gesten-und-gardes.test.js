@@ -189,6 +189,11 @@ const SERVEUR_SQL = new Map([
   // posée par kraftstoff_beleg_stellvertretend_protokollieren), lue par select("*") (belegStellvertretend.js#protokollLesen)
   // et repliée sur [] dans BelegStellvertretend.jsx (lignes injectées : banc, démo). La preuve est la DÉFINITION de colonne.
   ["ersetzt_datei_ids", ["supabase/migrations/20261127140000_kraftstoff_beleg_stellvertretend.sql", 73, "spalte"]],
+  // 01.12.2026 · M9 train63-bancs (demande M3) : `netz_zwilling_verlauf` rend, par fonction, `ohne_traeger` et
+  // `ohne_vertretung` (listes de jours, coalesce … '[]'), lus par lib/zwilling/reglerSimulation.js et
+  // tagesbericht/netzSteuerung.js. Repliés sur [] côté client pour la forme AUS (clé verlauf éteinte : pas de verlauf).
+  ["ohne_traeger",    ["supabase/migrations/20261201003000_netz_zwilling_verlauf.sql", 86]],
+  ["ohne_vertretung", ["supabase/migrations/20261201003000_netz_zwilling_verlauf.sql", 88]],
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);
