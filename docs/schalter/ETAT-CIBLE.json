@@ -2401,7 +2401,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/netz-motor-1201.md",
    "migration": "20261201001000_netz_motor_grund.sql",
-   "bemerkung": "01.12 (M9, Netz étape 5, Q-A) : moteur du réseau côté serveur, AUS (clé absente). AN = netz_motor_ticken observe (dossiers, faits), ferme ce dont le fait est là, relaie au porteur du jour, escalade ; TOUJOURS simulé tant que le réglage testmodus (vrai par défaut) n'est pas éteint ; niveaux ramenés à 1 tant que netz:stufen_1201 est AUS. Point de départ stocké : aucun arriéré rattrapé ; plafonds 25 actions / 10 cloches par passage. Lu aussi par tagesbericht_netz_vorschlaege_lesen (20261201001200). Réserves M3 (netz-motor-2, 20261201001300/001400, même clé) : mode test = fermeture à blanc + relais et escalade simulés ; l'échelle repart de zéro au départ réel et au passage AN de stufen, compte les rappels réellement faits, s'arrête sur Einspruch ; plafond en destinataires ; la paie = niveau 0 (rien)."
+   "bemerkung": "01.12 (M9, Netz étape 5, Q-A) : moteur du réseau côté serveur, AUS (clé absente). AN = netz_motor_ticken observe (dossiers, faits), ferme ce dont le fait est là, relaie au porteur du jour, escalade ; TOUJOURS simulé tant que le réglage testmodus (vrai par défaut) n'est pas éteint ; niveaux ramenés à 1 tant que netz:stufen_1201 est AUS. Point de départ stocké : aucun arriéré rattrapé ; plafonds 25 actions / 10 cloches par passage. Lu aussi par tagesbericht_netz_vorschlaege_lesen (20261201001200). Réserves M3 (netz-motor-2, 20261201001300/001400, même clé) : mode test = fermeture à blanc + relais et escalade simulés ; l'échelle repart de zéro au départ réel et au passage AN de stufen, compte les rappels réellement faits, s'arrête sur Einspruch ; plafond en destinataires ; la paie = niveau 0 (rien). Réserves M3 (netz-motor-3, 20261201001500/001600, même clé) : « nein » sur une fermeture laisse l'étape ouverte (reproposée sur fait nouveau seulement ; arrêt explicite entscheiden 'nicht_mehr_verfolgen' ; réouverture sans conflit) ; une coupure > 2 h ne remet plus rien à zéro ; plafond max_glocken_pro_empfaenger_tag (3) par destinataire et jour de Berlin, palier 4 = une unité, arriéré lissé ; palier sans porte relancé ; simulation : niveau 1 « würde vorgeschlagen » compté à part."
   },
   {
    "quelle": "read_from",
@@ -2411,7 +2411,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/netz-stufen-1201.md",
    "migration": "20261201001000_netz_motor_grund.sql",
-   "bemerkung": "01.12 (M9, Q-A) : AUS (clé absente) = tout geste du moteur est au niveau 1 (proposé, un humain confirme). AN = les niveaux 2 (Einspruch, 24 h par défaut) et 3 réglés sont honorés ; défaut global 1 partout (20261201001300, R5) : 2/3 s'ouvrent élément par élément (netz_motor_stufe_setzen) ; la répartition Q-A (schliessen 3, erinnern 3, starten 2, weitergeben 2) reste une proposition documentée, inerte. Garde-fous §7 plafonnés à 1 côté serveur quoi qu'il arrive, la paie à 0. Allumage : décision écrite de la propriétaire + GO M3, après 4 semaines simulées."
+   "bemerkung": "01.12 (M9, Q-A) : AUS (clé absente) = tout geste du moteur est au niveau 1 (proposé, un humain confirme). AN = les niveaux 2 (Einspruch, 24 h par défaut) et 3 réglés sont honorés ; défaut global 1 partout (20261201001300, R5) : 2/3 s'ouvrent élément par élément (netz_motor_stufe_setzen) ; la répartition Q-A (schliessen 3, erinnern 3, starten 2, weitergeben 2) reste une proposition documentée, inerte. Garde-fous §7 plafonnés à 1 côté serveur quoi qu'il arrive, la paie à 0. Allumage : décision écrite de la propriétaire + GO M3, après 4 semaines simulées. netz-motor-3 (réserve C) : plafond max_glocken_pro_empfaenger_tag = 3 par destinataire et par jour, palier 4 = une unité GF, arriéré démarré par tranches de N étapes par jour ouvré."
   },
   {
    "quelle": "read_from",
@@ -2421,7 +2421,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/netz-testmodus-1201.md",
    "migration": "20261201001000_netz_motor_grund.sql",
-   "bemerkung": "01.12 (M9) : AN = mode test FORCÉ du moteur (tout calculé et journalisé « simuliert », rien exécuté : aucune cloche, aucun démarrage, aucune fermeture) quel que soit le réglage testmodus. AUS (clé absente) = le réglage décide (vrai par défaut). Depuis 20261201001400 (R2) : l'étape suivie est fermée À BLANC (le geste simuliert est l'état), relais et escalade de l'étape suivante simulés (destinataires calculés, aucune cloche)."
+   "bemerkung": "01.12 (M9) : AN = mode test FORCÉ du moteur (tout calculé et journalisé « simuliert », rien exécuté : aucune cloche, aucun démarrage, aucune fermeture) quel que soit le réglage testmodus. AUS (clé absente) = le réglage décide (vrai par défaut). Depuis 20261201001400 (R2) : l'étape suivie est fermée À BLANC (le geste simuliert est l'état), relais et escalade de l'étape suivante simulés (destinataires calculés, aucune cloche). netz-motor-3 (réserves A/B/H) : une coupure ne remet plus le départ à zéro ; « nein » sur une fermeture laisse l'étape ouverte ; simulation : compteurs vorgeschlagen / wuerde_laeuten séparés de glocken, niveau 1 simulé bloque la montée."
   },
   {
    "quelle": "read_from",

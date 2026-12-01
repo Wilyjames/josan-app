@@ -39,3 +39,10 @@ neu und stellt sie auf `vorgeschlagen` zurück. Inverse: siehe `netz-motor-1201.
   eine direkt geschriebene Zeile → 0 (Spur `gewollt`, `schutz`).
 - **R3c**: geht dieser Schlüssel AN, beginnt jede laufende Eskalation wieder bei Stufe 1 (`netz_motor_uhr.stufen_seit`).
 Bank: `src/lib/zwilling/__tests__/netz-motor-2-1201-pglite.test.js` (R4, R5, R3c).
+
+## Nachbesserung 3 (Los „netz-motor-3“, 20261201001500/001600, 01.12.2026)
+Vorbehalt C (blockierte diesen Schlüssel): Einstellung `max_glocken_pro_empfaenger_tag` (Standard 3) — höchstens so viele
+Motor-Glocken je Person und Berliner Tag; Stufe 4 zählt als eine Einheit „GF“ im Plafond pro Lauf; der Rückstand wird beim
+Einschalten in Tranchen von N Schritten pro Werktag gestartet (nicht mehr alle zum `stufen_seit`). Einspruch/Ablehnung einer
+Erinnerung gilt über das Einschalten hinweg (B). Bleibt: AN erst nach 4 Wochen Simulation, schriftlicher Entscheidung der
+Eigentümerin und GO von M3. Details: `netz-motor-1201.md`, Abschnitt „Nachbesserung 3“.

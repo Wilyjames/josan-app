@@ -8,6 +8,7 @@
 //      niveau effectif ≤ 1 quoi qu'il arrive, simulation comprise ;
 //   ④ mode test (réglage par défaut, puis clé netz:testmodus_1201) : calculé, journalisé « simuliert », RIEN exécuté ;
 //   ⑤ point de départ : allumage avec un arriéré → 0 cloche, 0 fermeture au premier passage ; ensuite ≤ plafond ;
+//      (M9 (01.12) netz-motor-3 B : le départ = le premier passage RÉEL, plus une pause de 2 h (hier : pause > 2 h = départ))
 //   ⑥ fermeture observée (dossier, signal disparu) tracée « motor », jamais un DELETE ; relais au porteur du jour
 //      (tagesbericht_traeger_am) ; niveau 2 : Einspruch = rien n'est exécuté, sinon exécuté après le délai ;
 //   ⑦ escalade rappel → remplaçant → Leitung → GF, un palier par jour, une cloche par palier (idempotent) ;
@@ -191,7 +192,7 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
 
   it("⑤ point de départ : allumage réel avec un arriéré de 12 → 0 cloche, 0 fermeture ; puis au plus le plafond par passage", async () => {
     await schalter({ "netz:stufen_1201": "an" });   // le pire cas : niveaux 2/3 honorés dès l'allumage
-    await q("update public.netz_motor_uhr set letzter_lauf = now() - interval '3 hours' where id = 1");   // pause > 2 h = nouveau départ
+    await q("update public.netz_motor_uhr set letzter_lauf = now() - interval '3 hours' where id = 1");   // M9 (01.12) netz-motor-3 B : une pause ne remet plus rien à zéro ; le départ réel vient du premier passage avec testmodus éteint (④) (hier : pause > 2 h = nouveau départ)
     const avant = await zaehle("netz_motor_aktionen", "not simuliert");
     for (let i = 0; i < 12; i += 1) {
       await vorschlag({ anlass: `arbeitsunfall:alt${i}`, quelle: "glocke:arbeitsunfall", am: "2026-11-20T08:00:00Z" });   // né avant le départ

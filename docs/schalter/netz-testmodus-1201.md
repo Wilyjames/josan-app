@@ -26,3 +26,11 @@ Rücksprung: `value - 'netz:testmodus_1201'`. Inverse: siehe `netz-motor-1201.md
   (Empfänger berechnet). Keine Glocke, kein echtes Schließen, keine echte Aktion.
 - Zurück in den echten Betrieb (**R3a**): Eskalation ab null ab `echt_seit`; wartende Glocken-Aktionen von davor → `hinfaellig`.
 Bank: `src/lib/zwilling/__tests__/netz-motor-2-1201-pglite.test.js` (R2, R3a).
+
+## Nachbesserung 3 (Los „netz-motor-3“, 20261201001600, 01.12.2026)
+- Vorbehalte A und B (blockierten `testmodus: false`): „nein“ auf ein Schließen lässt den Schritt offen (neu vorgeschlagen nur bei
+  neuer Tatsache; beenden nur mit `nicht_mehr_verfolgen`); eine Unterbrechung > 2 h setzt nichts mehr zurück — nur der echte
+  Start (testmodus → false) beginnt die Leiter neu (R3a), ohne Einsprüche oder Weitergaben zu verlieren.
+- Simulation (H): Stufe-1-Erinnerungen „würde vorgeschlagen“ blockieren den Aufstieg wie echt; Zähler `vorgeschlagen` und
+  `wuerde_laeuten` getrennt von `glocken` (0). Simulierte Weitergabe zählt nicht in `neu` (F). Plafond pro Empfänger und Tag
+  auch simuliert (C). Details: `netz-motor-1201.md`, „Nachbesserung 3“.
