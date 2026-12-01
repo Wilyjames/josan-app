@@ -40,3 +40,13 @@ Repris du patch `travail/M3/NUIT-1130/decisions/f4-schicht-ohne-ende.patch` (éc
 
 **Bancs (Nachbesserung 2).** `server-gleich.test.js` : textes « 7:00-15:75 », « 07:60-15:00 », « ab 9:75 », « 07:00-15:00 (08:99) » ajoutés ; chaque texte où le serveur lève est « jamais répondable » sur les deux chemins (l'épingle d'hier — client J+2 — est remplacée) ; cas en clair « 07:75-15:00 » AN = [false, false, false, false] la veille et des semaines après, AUS = hier. Sous TZ=UTC, Europe/Berlin, America/New_York.
 
+
+## ef-5 / ef-6 — Uhrzeit, die kein Text ist (Reserve M3, 01.12)
+
+- Ist `uhrzeit` (Plan) bzw. `u` (Snapshot) kein Text, liest der Server den **jsonb-Text** (`->>`): Schlüssel nach Länge,
+  dann Byte geordnet; Zahlen wie `numeric::text` (nie Exponentialschreibweise: `1e-7` → `0.0000001`). Der Client liest
+  genauso (`f4TextWieServer` / `f4JsonbText` / `f4ZahlText` in `src/modules/bestaetigung/logic.js`).
+- **Grenze**: abschließende Nullen einer Zahl (`7.30`) gehen schon bei `JSON.parse` im Client verloren (`7.3`); der Server
+  speichert, was der Client sendet (`7.3`). Beide lesen also dasselbe — nur die ursprüngliche Schreibweise ist weg. In der
+  Produktion ist das Feld ein Text; der Fall ist nicht beobachtet.
+- Bank: `src/__tests__/f4-schicht-ohne-ende/server-gleich.test.js` (ef-5, ef-6: Vergleich mit `x::jsonb::text` in PGlite).

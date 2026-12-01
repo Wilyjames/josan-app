@@ -13,7 +13,7 @@ import { berlinInstant } from "../../lib/dates.js";
 // M9 (01.12) e2 : les instants sont des heures MURALES DE BERLIN, comme le serveur (hier : heure locale du poste —
 //  le banc ne voyait pas le J+2 local, 23 h trop tôt sous UTC pour un lundi enregistré à minuit Berlin).
 const MONTAG = berlinInstant(2026, 11, 23).toISOString();   // lundi 23.11.2026, 00:00 Berlin (ce que le plan enregistre)
-const e = (tag, von = "", bis = "") => ({ tag, von, bis });
+const e = (tag, von = "", bis = "") => ({ tag, von, bis, uhrzeit: von || bis ? `${von}-${bis}` : "" });   // M9 (01.12) ef-4 : l'Einsatz porte son uhrzeit comme le plan (woche.js : a[0] || "") — F4 juge ce texte, comme le snapshot (hier : { tag, von, bis }, le jugement retombait sur « von-bis »)
 const um = (y, m, d, h = 12) => berlinInstant(y, m, d, h);
 const an = () => schalterLeserSetzen(() => ({ [F4_SCHALTER]: "an" }));
 afterEach(() => schalterLeserSetzen(null));

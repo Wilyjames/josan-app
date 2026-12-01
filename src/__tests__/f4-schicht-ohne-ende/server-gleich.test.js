@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
-import { selbstAntwortErlaubt, selbstAntwortErlaubtAusSnap, F4_SCHALTER, f4SchichtEndeWieServer } from "../../modules/bestaetigung/logic.js";
+import { selbstAntwortErlaubt, selbstAntwortErlaubtAusSnap, F4_SCHALTER, f4SchichtEndeWieServer, f4JsonbText } from "../../modules/bestaetigung/logic.js";   // M9 (01.12) ef-6 : + f4JsonbText (hier : sans)
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { splitUhrzeit } from "../../lib/format.js";
 import { berlinInstant } from "../../lib/dates.js";
@@ -40,6 +40,8 @@ const TEXTE = ["7:00 bis 15:00", "ca. 07:00-15:00", "22:00-06:00", "06:00 – 14
 // Un mercredi ordinaire, les deux nuits de bascule (heure inexistante / ambiguë) et les J+2 qui les traversent.
 const TAGE = ["2026-11-25", "2026-03-29", "2026-10-25", "2026-03-27", "2026-10-23"];
 const BASCULE = ["00:00-02:30", "01:00-03:00", "22:00-02:30"];
+// M9 (01.12) ef-6 (réserve M3) : des nombres que JS écrit en exponentiel et Postgres en décimal, et des décimaux ordinaires
+const ZAHLWERTE = [1e-7, [1e-7, 1e-7], 1.5e-7, -2.5e-8, 1e21, 1.23e21, [1e21, 7.3], 7.3, 7.05, [7.3, 15.45], 0.000001, 1e-6, 123456789012345680000, -1e-7, 0];
 
 const montagVon = (iso) => { const [y, m, d] = iso.split("-").map(Number); const wd = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; return { mon: new Date(Date.UTC(y, m - 1, d - wd)).toISOString().slice(0, 10), wd }; };
 const FRUEH = new Date(Date.UTC(2000, 0, 1));   // M9 (01.12) R1 : bien avant tout jour du banc
@@ -80,6 +82,42 @@ describe(`F4 e1+e2 — client = serveur (TZ=${process.env.TZ || "?"})`, () => {
     expect(PLAN && PLAN.f).toBe("20261107180000_ps01_conf2_inhalt_richter.sql");
     expect(SNAP && SNAP.f).toBe("20261103090000_hotfix_conf2_vorbei_nur_einsatzleitung.sql");
     expect(PLAN.sql).toContain(`regexp_matches(coalesce(v_u, ''), '(\\d{1,2})[:.](\\d{2})', 'g')`);
+  });
+
+  // M9 (01.12) ef-6 (réserve M3 sur ef-5) : le texte du client = x::jsonb::text de PostgreSQL, à l'octet, pour des nombres
+  // en notation exponentielle, des décimaux, des négatifs et des objets/tableaux qui les portent.
+  it("ef-6 · f4JsonbText = x::jsonb::text (PGlite), exposants et décimaux compris", async () => {
+    const abw = [];
+    for (const v of [...ZAHLWERTE, { von: "07:00", bis: "15:00" }, { u: "07:00-15:00", p: "12:00" }, { a: 1e-7, bb: [1e21, -0.5] }, [], {}, true, "x"]) {
+      const pg = (await db.query("select ($1::jsonb)::text t", [JSON.stringify(v)])).rows[0].t;
+      const js = typeof v === "string" ? JSON.stringify(v) : f4JsonbText(v);
+      if (pg !== js) abw.push(`${JSON.stringify(v)} : pg ${pg} · client ${js}`);
+    }
+    expect(abw).toEqual([]);
+  });
+
+  // M9 (01.12) ef-5 (réserve M3 sur ef-4) : une Uhrzeit qui n'est PAS une chaîne (objet, tableau, nombre) — le serveur lit le
+  // texte JSON (->>) ; le client lisait « [object Object] » (J+2, bouton actif) là où le serveur trouve les heures et refuse.
+  it("ef-5 · uhrzeit non textuelle (objet, tableau, nombre) : la fin et le verdict du client = ceux du serveur, sur les deux chemins", async () => {
+    an();
+    const WERTE = [{ von: "07:00", bis: "15:00" }, ["22:00", "06:00"], { u: "07:00-15:00", p: "12:00" }, 7, { x: "07:75-15:00" }, { leer: true },
+      ...ZAHLWERTE];   // M9 (01.12) ef-6 (réserve M3) : + exposants et décimaux (hier : 6 valeurs)
+    const abw = [];
+    for (const tag of TAGE) for (const u of WERTE) {
+      const { ende, monday, wd } = await serverPlan(tag, u);
+      const e = { tag: wd, von: "", bis: "", uhrzeit: u };
+      const snap = await serverSnap(tag, u);
+      if (snap === "fehler") {   // le snap écrit lève au serveur : jamais répondable (règle de Nachbesserung 2 · R1)
+        if (selbstAntwortErlaubt(e, monday, FRUEH) !== false || selbstAntwortErlaubtAusSnap({ d: tag, u }, FRUEH) !== false) abw.push(`${tag} ${JSON.stringify(u)} : répondable alors que le serveur lève`);
+        continue;
+      }
+      const c = f4SchichtEndeWieServer(tag, u);
+      const ok = c && ende && c.getTime() === ende.getTime() && snap && new Date(snap).getTime() === ende.getTime()
+        && selbstAntwortErlaubt(e, monday, ende) === true && selbstAntwortErlaubt(e, monday, new Date(ende.getTime() + 60000)) === false
+        && selbstAntwortErlaubtAusSnap({ d: tag, u }, ende) === true && selbstAntwortErlaubtAusSnap({ d: tag, u }, new Date(ende.getTime() + 60000)) === false;
+      if (!ok) abw.push(`${tag} ${JSON.stringify(u)} : serveur ${ende && ende.toISOString()} / snap ${snap} · client ${c && c.toISOString()}`);
+    }
+    expect(abw).toEqual([]);
   });
 
   it("chemin Einsatz (plan) : l'instant de fin et le verdict, à la minute, pour chaque texte et chaque jour", async () => {

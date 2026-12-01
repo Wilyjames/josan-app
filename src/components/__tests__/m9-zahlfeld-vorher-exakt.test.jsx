@@ -66,3 +66,17 @@ describe("R2 · ZahlFeld vorherExakt — un refus ne réémet jamais une valeur 
     expect(treffer).toEqual([path.join("src", "modules", "verwaltung", "components", "VerwaltungBereich.jsx") + ":2"]);
   });
 });
+
+// M9 (01.12) ef-4 (réserve M3 sur ef-3) : une valeur STOCKÉE que zahlAusWert ne lit pas (« abc », « −3 ») — vorherExakt réémet « »,
+// mais l'affichée l'est aussi (lokal = zahlAnzeige(value), qui passe par zahlAusWert) : le chemin sans la prop émet la même chose.
+// Constat épinglé ici, AUCUN code changé : la réserve n'a pas d'effet observable (une case dont la valeur stockée est illisible
+// s'affiche vide et se vide au refus, avec ou sans vorherExakt, comme hier).
+describe("ef-4 · vorherExakt sur une valeur stockée illisible : exactement comme sans la prop (constat, aucun code changé)", () => {
+  it("refus hors bornes et blur illisible : la même émission qu'hier sans vorherExakt", () => {
+    const AN = { "zahlfeld:illisible_zurueck": "an" };
+    for (const krumm of [{ ...basis, value: "abc" }, { ...basis, value: "\u22123", min: "-1" }]) for (const [tasten, karte] of [[["-", "-9"], {}], [["x"], AN]]) {
+      const mit = spiel({ ...krumm, vorherExakt: true }, tasten, karte);
+      expect(mit, tasten.join()).toEqual(spiel(krumm, tasten, karte));
+    }
+  });
+});

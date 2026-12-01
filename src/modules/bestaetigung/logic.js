@@ -641,17 +641,50 @@ export function f4SchichtOhneEndeAn() {
 export function f4SchichtEndeWieServer(tag, u) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(tag == null ? "" : tag));
   if (!m) return null;
-  const hm = [...String(u == null ? "" : u).matchAll(/(\d{1,2})[:.](\d{2})/g)].slice(0, 2).map((x) => (+x[2] <= 59 ? +x[1] * 60 + +x[2] : null));
+  const hm = [...f4TextWieServer(u).matchAll(/(\d{1,2})[:.](\d{2})/g)].slice(0, 2).map((x) => (+x[2] <= 59 ? +x[1] * 60 + +x[2] : null));   // M9 (01.12) ef-5 (réserve M3) : le texte que le serveur lit (->>, texte JSON d'un objet), sur les deux chemins (hier : String(u), « [object Object] » pour un objet)
   if (hm.length === 2 && hm[0] != null && hm[1] != null) return berlinInstant(+m[1], +m[2], +m[3] + (hm[1] <= hm[0] ? 1 : 0), 0, hm[1]);
   if (hm.length === 2) return f4NieAntwortbar();   // M9 (01.12) Nachbesserung 2 · R1 (décision M3) : minutes > 59 dans un des deux premiers H:MM — le snap écrit reprend ce texte et conf2_schicht_ende(jsonb) LÈVE (cast ::interval) : l'écriture du MA est refusée, donc « jamais répondable » sur les deux chemins (Einsatz et snapshot) ; un seul H:MM ou le 3e : inchangé (hier : J+2 00:00 Berlin, la règle de conf2_schicht_ende_plan)
   return berlinInstant(+m[1], +m[2], +m[3] + 2);
 }
-/** L'Uhrzeit du plan que le serveur lit (blocks[bi].d[d][0]) ; un Einsatz sans `uhrzeit` (bancs, saisies) : « von-bis ». */
+/** L'Uhrzeit du plan que le serveur lit (blocks[bi].d[d][0]) — la MÊME règle que le snapshot écrit (woche.js : `u: e.uhrzeit || ""`) :
+ *  un Einsatz sans `uhrzeit` donne "" (fin J+2), comme le chemin par snapshot. */
 function f4UhrzeitText(e) {
-  return typeof e.uhrzeit === "string" ? e.uhrzeit : `${e.von || ""}-${e.bis || ""}`;
+  return e.uhrzeit || "";   // M9 (01.12) ef-4 (réserve M3 sur ef-3) : les deux chemins (Einsatz, snapshot) jugent le même texte (hier : « von-bis » si uhrzeit n'était pas une chaîne, alors que le snap écrit u:"")
 }
 // M9 (01.12) Nachbesserung 2 · R1 — « jamais répondable » : le plus petit instant d'une Date, neuf à chaque appel (rien de
 //  partagé à muter). selbstAntwortErlaubt / …AusSnap font `!en || now <= en` : faux pour tout `now`. Fiche bestaetigung-schicht-ohne-ende-1201.
 function f4NieAntwortbar() {
   return new Date(-8.64e15);
+}
+
+// M9 (01.12) ef-5 (réserve M3 sur ef-4) : l'Uhrzeit telle que le serveur la lit — conf2_schicht_ende (p_snap->>'u') et
+// conf2_schicht_ende_plan (cellule ->>0) rendent le TEXTE jsonb d'une valeur qui n'est pas une chaîne. jsonb RANGE les clés
+// d'un objet (longueur en octets d'abord, puis octet par octet) : {"von":…,"bis":…} se lit « bis » puis « von », et l'ordre
+// des heures H:MM en dépend. Seules ces heures sont tirées : les espaces du texte de PostgreSQL n'y changent rien.
+function f4TextWieServer(u) {
+  return typeof u === "string" ? u : u == null ? "" : f4JsonbText(u);
+}
+export function f4JsonbText(v) {   // M9 (01.12) ef-6 : exportée pour le banc qui la compare à x::jsonb::text (hier : interne)
+  if (typeof v === "number") return f4ZahlText(v);   // M9 (01.12) ef-6 (réserve M3) : le nombre comme numeric::text (hier : JSON.stringify, « 1e-7 » là où Postgres écrit 0.0000001)
+  if (v === null || typeof v !== "object") return JSON.stringify(v) ?? "null";
+  if (Array.isArray(v)) return "[" + v.map(f4JsonbText).join(", ") + "]";
+  const oct = (k) => new TextEncoder().encode(k);
+  const vor = (a, b) => { const x = oct(a), y = oct(b); if (x.length !== y.length) return x.length - y.length; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+  return "{" + Object.keys(v).filter((k) => v[k] !== undefined).sort(vor).map((k) => JSON.stringify(k) + ": " + f4JsonbText(v[k])).join(", ") + "}";
+}
+
+// M9 (01.12) ef-6 (réserve M3 sur ef-5) : un nombre JSON tel que jsonb l'écrit (numeric::text) — jamais en notation
+// exponentielle. Les chiffres sont ceux de String(n), c'est-à-dire ceux que JSON.stringify envoie et que Postgres relit
+// exactement ; on ne fait que déplacer la virgule : 1e-7 → 0.0000001, 1.5e-7 → 0.00000015, 1e+21 → 1000000000000000000000.
+// Un nombre non fini n'existe pas en JSON (JSON.stringify → null). Les zéros finaux d'un texte (« 7.30 ») sont déjà perdus
+// par JSON.parse avant d'arriver ici (fiche bestaetigung-schicht-ohne-ende-1201).
+function f4ZahlText(n) {
+  if (!Number.isFinite(n)) return "null";
+  const s = String(n);
+  const m = /^(-?)(\d+)(?:\.(\d+))?e([+-]\d+)$/.exec(s);
+  if (!m) return s;
+  const ziffern = m[2] + (m[3] || ""), exp = Number(m[4]) - (m[3] || "").length;   // valeur = ziffern × 10^exp
+  if (exp >= 0) return m[1] + ziffern + "0".repeat(exp);
+  const k = ziffern.length + exp;   // chiffres avant la virgule
+  return m[1] + (k > 0 ? ziffern.slice(0, k) + "." + ziffern.slice(k) : "0." + "0".repeat(-k) + ziffern);
 }
