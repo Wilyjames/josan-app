@@ -12,7 +12,8 @@
 //                        jeu discrimine (des comptes voient une partie, d'autres
 //                        tout, d'autres rien).
 //   RETOUR             : l'inverse rend le texte d'avant à l'identique ; il refuse
-//                        (55000) si une policy a changé depuis.
+//                        (55000) si une policy a changé depuis — même en gardant la
+//                        forme sous-select (comparaison au texte exact, réserve M3).
 //  Monde fictif : comptes « s-index », aucune donnée réelle.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -114,6 +115,21 @@ describe("POLICIES INITPLAN · 003800 : la fonction stable jugée une fois par r
     expect(n("client_fehler_zaehler", "ma")).toBe(0);
     const tout = Object.keys(KONTEN).filter((k) => n("client_fehler_zaehler", k) === 400 && n("kraftstoff_beleg_stellvertretend", k) === N);
     expect(tout.length, "un compte du bureau voit tout").toBeGreaterThanOrEqual(1);
+  });
+  it("RETOUR (réserve M3) : une policy CHANGÉE depuis en gardant la forme sous-select — l'inverse refuse (55000), rien n'est ré-élargi, aucune sonde ne reste", async () => {
+    // restreinte après 003800 : plus que le Kraftstoff-Manager, toujours « (select …) »
+    await db.exec("alter policy kbs_select on public.kraftstoff_beleg_stellvertretend using ((select public.authorize('kraftstoff.bearbeiten')))");
+    const restreinte = await policies();
+    expect(restreinte.find((p) => p.policyname === "kbs_select").qual).toMatch(/SELECT public\.authorize/);
+    const err = await db.exec(fs.readFileSync(INVERSE, "utf8")).then(() => null, (e) => e);
+    expect(err && err.code).toBe("55000");
+    expect(String(err.message)).toMatch(/kbs_select/);
+    expect(String(err.message)).not.toMatch(/kba_select|client_fehler/);
+    expect(await policies()).toEqual(restreinte);
+    const sonde = (await db.query("select count(*)::int n from pg_policies where policyname = 'm9_inverse_003800_sonde'")).rows[0].n;
+    expect(sonde).toBe(0);
+    await spielen(db, MIG);   // remise en état 003800
+    expect(await policies()).toEqual(apres.pol);
   });
   it("RETOUR : l'inverse rend le texte d'avant ; rejoué une seconde fois, il refuse (55000) sans rien écraser", async () => {
     await db.exec(fs.readFileSync(INVERSE, "utf8"));
