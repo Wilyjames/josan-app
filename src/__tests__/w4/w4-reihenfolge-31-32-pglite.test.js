@@ -74,6 +74,7 @@ NACH_32.push("20261130190000");   // garde fileId (M3, 30.11) : 190000 redéfini
 NACH_32.push("20261130195000");   // garde fileId LN (M3, 30.11) : 195000 redéfinit app_state_ma_eigene_garde sur le corps de 190000 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261130196000");   // condition 3 LN (M3 vague 4 G1, 30.11) : 196000 redéfinit app_state_ma_ln_zitierte_datei sur le corps de 195000 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261130198500");   // dateien[] LN (M3 vague 4 G4, 30.11) : 198500 redéfinit app_state_ma_ln_zitierte_datei sur le corps de 196000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261201003800");   // M9 policies-initplan (01.12) : 003800 change par ALTER POLICY les policies posées par 20261127140000, 20261128180000 et 20261130040000 (dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });
