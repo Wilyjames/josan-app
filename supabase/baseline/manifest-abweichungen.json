@@ -1944,6 +1944,11 @@
       "spalte:netz_steuerung_versionen.zurueck_auf",
       "tabelle:netz_steuerung_simulationen",
       "tabelle:netz_steuerung_versionen"
+    ],
+    "20261201003800": [
+      "policy:client_fehler_zaehler.client_fehler_zaehler_buero_lesen",
+      "policy:kraftstoff_beleg_ablehnung.kba_select",
+      "policy:kraftstoff_beleg_stellvertretend.kbs_select"
     ]
   },
   "jamais": {
