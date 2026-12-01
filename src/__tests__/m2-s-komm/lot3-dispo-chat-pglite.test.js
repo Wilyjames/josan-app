@@ -5,7 +5,7 @@
 //  Tout est INVENTÉ.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { weltAufbauen, als, code, KONTEN as K, meine } from "./_welt.js";
+import { weltAufbauen, als, code, KONTEN as K, meine, vorOhne } from "./_welt.js";
 
 const M = ["20261111423200_s_komm_dispo_nachricht_linear.sql"];
 const N = 2000;
@@ -37,7 +37,7 @@ async function spiel(db) {
 
 beforeAll(async () => {
   expect(meine()).toEqual(expect.arrayContaining(M));
-  W.vor = await weltAufbauen({ ohne: meine() });
+  W.vor = await weltAufbauen({ ohne: vorOhne() });   // M9 (01.12) rouges-base-5 : + les migrations plus récentes qui touchent une fonction née dans la plage (hier : ohne: meine())
   W.nach = await weltAufbauen();
   await decor(W.vor); await decor(W.nach);
   W.v = await spiel(W.vor); W.n = await spiel(W.nach);

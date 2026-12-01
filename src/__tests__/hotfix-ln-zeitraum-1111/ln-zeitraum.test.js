@@ -10,6 +10,7 @@
 //     chacune sur SA chaîne (Zeitraum « gewaehlt ») ;
 //   ③ le réglage se pose et se retire dans les Stammdaten, sans toucher au reste.
 // ============================================================
+import "../_tz-berlin.js";   // M9 (01.12) rouges-base-5 : fuseau de Berlin posé par le banc (hier : rouge sous TZ=UTC)
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { lnZeitraumBaustelleSetzen } from "../../lib/lnZeitraumSchalter.js";   // P3 P74 (T41)
 import { welt, plus } from "./_welt.js";

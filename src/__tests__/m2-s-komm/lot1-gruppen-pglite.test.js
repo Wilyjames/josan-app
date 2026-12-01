@@ -10,7 +10,7 @@
 //  Tout est INVENTÉ.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { weltAufbauen, als, code, KONTEN as K, meine } from "./_welt.js";
+import { weltAufbauen, als, code, KONTEN as K, meine, vorOhne } from "./_welt.js";
 
 const M = ["20261111423000_s_komm_team_namen_einmal_je_autor.sql", "20261111423010_s_komm_zitat_nach_bearbeiten.sql",
   "20261111423020_s_komm_gruppe_info_und_zitat_rejeu.sql", "20261111423030_s_komm_gruppe_verwalter_wirksam.sql"];
@@ -38,7 +38,7 @@ const messen = async (db, wer, sql, a) => { let best = Infinity, out; for (let i
 
 beforeAll(async () => {
   expect(meine()).toEqual(expect.arrayContaining(M));
-  W.vor = await weltAufbauen({ ohne: meine() });
+  W.vor = await weltAufbauen({ ohne: vorOhne() });   // M9 (01.12) rouges-base-5 : + les migrations plus récentes qui touchent une fonction née dans la plage (hier : ohne: meine())
   W.nach = await weltAufbauen();
   W.gv = await decor(W.vor);
   W.gn = await decor(W.nach);

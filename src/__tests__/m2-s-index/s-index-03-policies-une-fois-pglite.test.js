@@ -13,7 +13,12 @@
 //                 mêmes, pour trois comptes, porte e22_14 ouverte et fermée.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { basisOhnePlage, anwenden, als, plan, masse, gonfler, sichtbar, appelsPendant, KONTEN } from "./_welt.js";
+import { basisOhnePlage, anwenden, als, plan, masse, gonfler, sichtbar, appelsPendant, KONTEN, PLAGE } from "./_welt.js";
+import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
+// M9 (01.12) rouges-base-5 : l'« avant » est la base AU JOUR de la plage (11.11), les migrations d'après retirées. Hier : tout
+// le dépôt sauf la plage, donc 425100 rejouée par-dessus des tables nées plus tard (client_fehler_zaehler,
+// kraftstoff_beleg_ablehnung, kraftstoff_beleg_stellvertretend) : 25 policies sur 20 tables au lieu des 22 sur 17 qu'elle a trouvées.
+const APRES_PLAGE = () => migrationsListe().filter((f) => f.slice(0, 14) > PLAGE + "999");
 
 const NU = /(?<!SELECT )(?<![a-z_.])((?:auth\.uid|public\.authorize|public\.eigene_mitarbeiter_id|public\.c15_e22_14_zu|public\.eigene_meldungs_kanaele)\((?:'[^']*'(?:::text)?)?\))/;
 const ATTENDUES = 22;
@@ -38,7 +43,7 @@ const empreintes = async () => {
 const porte = (zu) => db.query("update public.app_state_c15_schalter set scharf = $1 where tuer = 'e22_14'", [zu]);
 
 beforeAll(async () => {
-  db = await basisOhnePlage();
+  db = await basisOhnePlage({ ohne: APRES_PLAGE() });   // M9 (01.12) rouges-base-5 (hier : basisOhnePlage() sur tout le dépôt)
   maUuid = (await db.query("select id from public.mitarbeiter where source_key = $1", [KONTEN.ma.maId])).rows[0].id;
   polAvant = await policies();
   tables = [...new Set(nues(polAvant).map((p) => p.tablename))].sort();
