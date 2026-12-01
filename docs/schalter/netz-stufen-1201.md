@@ -27,3 +27,15 @@ update public.app_config set value = value || '{"netz:stufen_1201": "an"}'::json
 neu und stellt sie auf `vorgeschlagen` zurück. Inverse: siehe `netz-motor-1201.md`.
 ## Bank
 `src/lib/zwilling/__tests__/netz-motor-1201-pglite.test.js` ③ ⑥ ⑧.
+
+## Nachbesserung (Los „netz-motor-2“, 20261201001300, 01.12.2026)
+- **R5**: `stufen_standard` ist jetzt **1 überall** (`netz_motor_standard`); der globale Standard kann 1 nicht mehr
+  übersteigen (`netz_motor_stufe` deckelt; `netz_motor_einstellungen_setzen` verweigert 2/3 mit 22023). Stufe 2/3 öffnet man
+  **Element für Element** (`netz_motor_stufe_setzen('ablauf'|'schritt'|'signal', element, aktion, stufe, grund)`).
+  Die Q-A-Verteilung (schliessen 3, erinnern 3, starten 2, weitergeben 2) bleibt nur ein **dokumentierter Vorschlag**, wirkungslos.
+- **R4 Schutz**: zusätzlich krank / AU / Krankmeldung, Überstunden / Mehrarbeit, Vorschuss, Spesen (→ Lohn = `paie`),
+  Lieferschein (→ `kunde`), Wochenplan / Plansperre / KW (→ `plan`, höchstens 1). **Lohn (`paie`) = Stufe 0**: nichts, nicht einmal
+  vorgeschlagen, der Schritt wird nicht verfolgt (wie `SCHUTZ.paie` in `verdrahtungKern.js`); `netz_motor_stufe_setzen` > 0 → 22023,
+  eine direkt geschriebene Zeile → 0 (Spur `gewollt`, `schutz`).
+- **R3c**: geht dieser Schlüssel AN, beginnt jede laufende Eskalation wieder bei Stufe 1 (`netz_motor_uhr.stufen_seit`).
+Bank: `src/lib/zwilling/__tests__/netz-motor-2-1201-pglite.test.js` (R4, R5, R3c).

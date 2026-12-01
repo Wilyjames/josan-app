@@ -137,13 +137,19 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     await schalter({ "netz:motor_1201": "an", "netz:stufen_1201": "an" });
     expect(await als("chefin", "select public.netz_motor_stufe_setzen('ablauf', 'lohn_monat', 'alle', 3, 'essai') r")).toMatch(/^22023 Schutz \(paie\)/);
     expect(await als("chefin", "select public.netz_motor_stufe_setzen('signal', 'ereignis:rechnung:ueberfaellig', 'erinnern', 2, null) r")).toMatch(/^22023 Schutz \(kunde\)/);
-    expect(await als("chefin", "select public.netz_motor_stufe_setzen('ablauf', 'lohn_monat', 'alle', 1, null) r")).toMatchObject({ stufe: 1, schutz: "paie" });
+    // M9 (01.12) netz-motor-2 R4 : la paie = niveau 0 (hier : 1 accepté) — au-dessus de 0, refus ; 0 accepté
+    expect(await als("chefin", "select public.netz_motor_stufe_setzen('ablauf', 'lohn_monat', 'alle', 1, null) r")).toMatch(/^22023 Schutz \(paie\)/);
+    expect(await als("chefin", "select public.netz_motor_stufe_setzen('ablauf', 'lohn_monat', 'alle', 0, null) r")).toMatchObject({ stufe: 0, schutz: "paie" });
+    // M9 (01.12) netz-motor-2 R5 : la répartition Q-A n'est plus un défaut global ; le banc l'ouvre élément par élément pour arbeitsunfall
+    for (const [ak, st] of [["schliessen", 3], ["erinnern", 3], ["starten", 2], ["weitergeben", 2]]) {
+      expect(await als("chefin", "select public.netz_motor_stufe_setzen('ablauf', 'arbeitsunfall', $1, $2, 'Q-A, banc') r", [ak, st])).toMatchObject({ stufe: st, schutz: null });
+    }
     expect(await als("lnb", "select public.netz_motor_stufe_setzen('ablauf', 'arbeitsunfall', 'alle', 1, null) r")).toMatch(/^42501 /);
     // service_role écrit en direct un 3 : le déclencheur le ramène à 1 et garde la trace
     await q("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('schritt', 'lohn_monat#1', 'schliessen', 3)");
-    expect(await eins("select stufe, gewollt, schutz from public.netz_motor_stufen where element = 'lohn_monat#1'")).toEqual({ stufe: 1, gewollt: 3, schutz: "paie" });
+    expect(await eins("select stufe, gewollt, schutz from public.netz_motor_stufen where element = 'lohn_monat#1'")).toEqual({ stufe: 0, gewollt: 3, schutz: "paie" });   // M9 (01.12) netz-motor-2 R4 (hier : stufe 1)
     for (const sim of [false, true]) {
-      expect((await eins("select public.netz_motor_stufe('schliessen', 'lohn_monat', 1, 'glocke:x', $1) r", [sim])).r).toMatchObject({ stufe: 1, schutz: "paie" });
+      expect((await eins("select public.netz_motor_stufe('schliessen', 'lohn_monat', 1, 'glocke:x', $1) r", [sim])).r).toMatchObject({ stufe: 0, schutz: "paie" });   // M9 (01.12) netz-motor-2 R4 (hier : stufe 1)
       expect((await eins("select public.netz_motor_stufe('schliessen', 'arbeitsunfall', 1, 'glocke:arbeitsunfall', $1) r", [sim])).r).toMatchObject({ stufe: 3, schutz: null });
     }
     const kat = async (a, s) => (await eins("select public.netz_motor_schutz($1, null, $2) k", [a, s])).k;
@@ -156,7 +162,7 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     // stufen AUS : tout est ramené à 1 (la répartition Q-A reste proposée, inerte)
     await schalter({ "netz:stufen_1201": "aus" });
     expect((await eins("select public.netz_motor_stufe('schliessen', 'arbeitsunfall', 1, 'glocke:arbeitsunfall', false) r")).r).toMatchObject({ stufe: 1, gewollt: 3 });
-    expect((await eins("select public.netz_motor_werte() -> 'stufen_standard' r")).r).toEqual({ schliessen: 3, erinnern: 3, starten: 2, weitergeben: 2 });
+    expect((await eins("select public.netz_motor_werte() -> 'stufen_standard' r")).r).toEqual({ schliessen: 1, erinnern: 1, starten: 1, weitergeben: 1 });   // M9 (01.12) netz-motor-2 R5 (hier : la répartition Q-A 3/3/2/2 en défaut)
   });
 
   it("④ mode test (réglage par défaut, puis clé) : calculé et journalisé « simuliert », RIEN n'est exécuté", async () => {
@@ -323,12 +329,23 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     expect(await eins("select erledigt_von from public.netz_motor_aktionen where id = $1", [p1.id])).toEqual({ erledigt_von: GF });
     // un garde-fou, même avec la clé stufen AN : proposé seulement
     await schalter({ "netz:stufen_1201": "an" });
+    // M9 (01.12) netz-motor-2 R4 : la paie = niveau 0 — l'étape n'est pas même suivie, aucun geste (hier : fermeture proposée, stufe 1)
     await ketten([["lohn_monat", "m1", ["offen"]]]);
     await ticken();
     await ketten([["lohn_monat", "m1", ["erledigt"]]]);
     await ticken();
-    expect(await eins("select a.zustand, a.stufe, a.schutz from public.netz_motor_aktionen a join public.netz_motor_vorgaenge v on v.id = a.vorgang_id where v.ablauf_id = 'lohn_monat' and a.aktion = 'schliessen'"))
-      .toEqual({ zustand: "vorgeschlagen", stufe: 1, schutz: "paie" });
+    expect(await zaehle("netz_motor_vorgaenge", "ablauf_id = 'lohn_monat'")).toBe(0);
+    expect(await zaehle("netz_motor_aktionen", "ablauf_id = 'lohn_monat'")).toBe(0);
+    // un autre garde-fou (kunde), ouvert à 3 à l'Ablauf : ramené à 1, proposé seulement (le cas que B montrait avec la paie)
+    await q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
+      ('rechnung_pruefen', 'Rechnung prüfen', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Prüfen","frist_werktage":2}]') on conflict do nothing`);
+    await q("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'rechnung_pruefen', 'alle', 3)");
+    await ketten([["rechnung_pruefen", "r1", ["offen"]]]);
+    await ticken();
+    await ketten([["rechnung_pruefen", "r1", ["erledigt"]]]);
+    await ticken();
+    expect(await eins("select a.zustand, a.stufe, a.schutz from public.netz_motor_aktionen a join public.netz_motor_vorgaenge v on v.id = a.vorgang_id where v.ablauf_id = 'rechnung_pruefen' and a.aktion = 'schliessen'"))
+      .toEqual({ zustand: "vorgeschlagen", stufe: 1, schutz: "kunde" });
   });
 
   it("⑨ mode test rallumé : les gestes en attente ne partent pas ; confirmer = 55000 ; réglages : version, schutz_extra", async () => {
@@ -339,6 +356,7 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     await ticken();
     expect(await glocken()).toBe(g);
     await schalter({ "netz:testmodus_1201": "aus" });
+    await ticken();   // M9 (01.12) netz-motor-2 R3a : le départ réel repris d'abord — un geste en attente né AVANT tombe hinfaellig (hier : pas de passage ici)
     // une action de niveau 2 en attente, puis la clé stufen éteinte : le moteur rejuge le niveau et la rend à la Leitung
     const w = (await eins(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, stufe, zustand, faellig_ab)
       values ('banc:wartet', 'weitergeben', 'arbeitsunfall', 2, 'b1', 2, 'wartet', now() - interval '1 minute') returning id`)).id;

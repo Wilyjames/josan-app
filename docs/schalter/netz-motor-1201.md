@@ -51,3 +51,28 @@ Schlüssel an ist oder Daten des Motors da sind (das Journal geht nicht verloren
 
 ## Bank
 `src/lib/zwilling/__tests__/netz-motor-1201-pglite.test.js` (UTC und Berlin).
+
+## Nachbesserung nach den Vorbehalten von M3 (Los „netz-motor-2“, 01.12.2026)
+Migrationen `20261201001300_netz_motor_schutz_stufen.sql`, `20261201001400_netz_motor_lauf_reserven.sql` (nach 001200),
+Inversen `supabase/rollback/…001300…_inverse.sql`, `…001400…_inverse.sql` (NIE automatisch; verweigern 55000, solange ein
+Schlüssel `netz:*` an ist; geben die Körper von B Byte für Byte zurück; zuerst 001400, dann 001300). **Kein neuer Schlüssel**:
+alles wirkt nur unter `netz:motor_1201` (AUS = wie gestern). B bleibt unverändert, die Funktionen werden per
+`create or replace` (gleiche Signatur, gleiche Rechte) ersetzt; eine neue Spalte `netz_motor_uhr.stufen_seit`.
+- **R2 Testmodus**: ein verfolgter Schritt wird *blind* geschlossen (die Aktion `sim:schliessen:…`, Zustand `simuliert`, IST der
+  simulierte Zustand; der echte Schritt bleibt `offen`); Weitergabe simuliert (`sim:weitergeben:…` mit berechneten Empfängern,
+  keine Glocke); der nächste Schritt eines Dossiers wird beobachtet und seine Eskalation simuliert (`simuliert`, Empfänger berechnet).
+- **R3a** Echter Start (erstmals oder nach Testmodus/Pause): die Eskalation beginnt bei null ab `echt_seit`; wartende/vorgeschlagene
+  Glocken-Aktionen von davor → `hinfaellig` (motor); eine *simulierte* Schließung bremst die echte Eskalation nicht.
+- **R3b** Die nächste Stufe zählt nur wirklich ausgeführte Erinnerungen (`ausgefuehrt`; `kein_empfaenger` = niemand auf dieser
+  Stufe → weiter); eine offene Erinnerung (vorgeschlagen/wartet) blockiert den Aufstieg.
+- **R3c** `netz:stufen_1201` geht AN: `stufen_seit` = jetzt, die Leiter beginnt wieder bei Stufe 1 (offene Erinnerungen → hinfaellig).
+- **R3d** Einspruch/Ablehnung einer Erinnerung beendet die Leiter dieses Schritts.
+- **R3e** `max_glocken_pro_lauf` zählt **Empfänger** (Stufe 4 = ganze GF), vor dem Läuten gezählt; was nicht passt, wartet.
+  Hinweis: ist die GF größer als `max_glocken_pro_lauf`, läutet Stufe 4 nie (Wert entsprechend setzen).
+- **Kleinere**: Glocke, die die Tür `notification_upsert` nicht gesetzt hat → `kein_empfaenger`, grund `ohne_glocke` (nicht gezählt);
+  „nein“ der Leitung auf das Schließen eines Schritts → Schritt geschlossen, grund `abgelehnt` (Stufe 1) / `eingespruch` (Stufe 2),
+  `geschlossen_von` = Leitung; der Motor verfolgt ihn nicht weiter.
+- **Kopf-Korrektur** (B, „keine Funktion der Abwesenheit wird gelesen“): Stufe 2 (Vertretung) RUFT `tagesbericht_abwesend_am`
+  (Regel D1 des Tagesberichts: Profil inaktiv, Abwesenheitsfenster, Tagesstatus urlaub/krank/frei in `tagesbericht_tage`) — ein
+  Ja/Nein der Anwesenheit; keine Lohn-/Urlaubs-/Abwesenheits-/Zeitbefund-/Stundenzettel-Tabelle wird gelesen.
+Bank: `src/lib/zwilling/__tests__/netz-motor-2-1201-pglite.test.js` (rot auf B allein, grün mit 001300/001400; UTC und Berlin).
