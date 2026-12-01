@@ -664,10 +664,27 @@ function f4NieAntwortbar() {
 function f4TextWieServer(u) {
   return typeof u === "string" ? u : u == null ? "" : f4JsonbText(u);
 }
-function f4JsonbText(v) {
+export function f4JsonbText(v) {   // M9 (01.12) ef-6 : exportée pour le banc qui la compare à x::jsonb::text (hier : interne)
+  if (typeof v === "number") return f4ZahlText(v);   // M9 (01.12) ef-6 (réserve M3) : le nombre comme numeric::text (hier : JSON.stringify, « 1e-7 » là où Postgres écrit 0.0000001)
   if (v === null || typeof v !== "object") return JSON.stringify(v) ?? "null";
   if (Array.isArray(v)) return "[" + v.map(f4JsonbText).join(", ") + "]";
   const oct = (k) => new TextEncoder().encode(k);
   const vor = (a, b) => { const x = oct(a), y = oct(b); if (x.length !== y.length) return x.length - y.length; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
   return "{" + Object.keys(v).filter((k) => v[k] !== undefined).sort(vor).map((k) => JSON.stringify(k) + ": " + f4JsonbText(v[k])).join(", ") + "}";
+}
+
+// M9 (01.12) ef-6 (réserve M3 sur ef-5) : un nombre JSON tel que jsonb l'écrit (numeric::text) — jamais en notation
+// exponentielle. Les chiffres sont ceux de String(n), c'est-à-dire ceux que JSON.stringify envoie et que Postgres relit
+// exactement ; on ne fait que déplacer la virgule : 1e-7 → 0.0000001, 1.5e-7 → 0.00000015, 1e+21 → 1000000000000000000000.
+// Un nombre non fini n'existe pas en JSON (JSON.stringify → null). Les zéros finaux d'un texte (« 7.30 ») sont déjà perdus
+// par JSON.parse avant d'arriver ici (fiche bestaetigung-schicht-ohne-ende-1201).
+function f4ZahlText(n) {
+  if (!Number.isFinite(n)) return "null";
+  const s = String(n);
+  const m = /^(-?)(\d+)(?:\.(\d+))?e([+-]\d+)$/.exec(s);
+  if (!m) return s;
+  const ziffern = m[2] + (m[3] || ""), exp = Number(m[4]) - (m[3] || "").length;   // valeur = ziffern × 10^exp
+  if (exp >= 0) return m[1] + ziffern + "0".repeat(exp);
+  const k = ziffern.length + exp;   // chiffres avant la virgule
+  return m[1] + (k > 0 ? ziffern.slice(0, k) + "." + ziffern.slice(k) : "0." + "0".repeat(-k) + ziffern);
 }
