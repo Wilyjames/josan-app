@@ -76,6 +76,14 @@
 //   Unité : UNE cloche par geste et par rôle (la GF entière = une, comme le plafond C) ; d'où gesamt ≠ wuerde_laeuten
 //   (destinataires) quand gf_anzahl > 1. `simuliereEinstellung(…).bericht` : en vigueur (alt) et proposé (neu) côte à côte.
 
+//  NETZ-SIMULATIONSBERICHT (ECHT) (M9, 01.12 — accord M3) : `simuliereEchtbetrieb(…)` rejoue la fenêtre en RÉEL (`testmodus: "aus"`,
+//   les plafonds de netz_motor_ticken tels quels) sous deux hypothèses explicites sur les « ja » humains, option de rejeu
+//   `vorschlaege` : "keine" (aucun Vorschlag accepté : les gestes de niveau 1 restent « vorgeschlagen » et bloquent la montée),
+//   "alle" (une minute après chaque passage, chaque geste « vorgeschlagen » reçoit un « ja » : netz_motor_entscheiden → ausführen,
+//   sans plafond du moteur, comme le serveur). Sous l'une ou l'autre, les « ja » de l'historique sont remplacés par l'hypothèse ;
+//   Einspruch, refus et arrêt restent. Option ABSENTE : rien ne change (les décisions de l'historique, comme avant). En mode test
+//   l'hypothèse ne joue pas (le serveur refuse tout « ja », 55000). Banc : netz-simulationsbericht-echt-1201-pglite.
+
 //  PUR : ni React, ni I/O, ni horloge (le `stichtag` est passé ; les jours de Berlin par Intl). Ids, dates, nombres.
 // ============================================================
 
@@ -254,7 +262,7 @@ function historie(verlauf) {
 const leer = () => ({ starten: 0, schliessen: 0, weitergeben: 0, erinnern: 0 });
 
 /** Rejoue la fenêtre avec UN réglage. → { summe, aktionen } */
-export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = true, testmodus = "einstellung", takt = 15 } = {}) {
+export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = true, testmodus = "einstellung", takt = 15, vorschlaege: jaAnnahme } = {}) {   // M9 (01.12) netz-simulationsbericht (echt) : + vorschlaege ("keine" | "alle" ; absent = les décisions de l'historique, comme avant) (hier : sans)
   const ein = einstellungVon(verlauf, einstellungRoh);
   const w = ein.werte;
   const hist = historie(verlauf);
@@ -456,6 +464,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
         continue;
       }
       if (test) continue;   // en mode test, aucun humain ne décide (55000 au serveur)
+      if (e.ja && annahme(jaAnnahme)) continue;   // M9 (01.12) netz-simulationsbericht (echt) : sous une hypothèse, les « ja » de l'historique sont remplacés par l'hypothèse (Einspruch, refus et arrêt restent) (hier : tous rejoués)
       const a = proKey.get(e.k);
       if (!a || !["vorgeschlagen", "wartet"].includes(a.zustand)) continue;
       if (e.ja) ausfuehren(a, e.t, "mensch");
@@ -565,6 +574,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
         }
       }
     }
+    if (!test && annahme(jaAnnahme) === "alle") jederVorschlagJa(aktionen, (a) => ausfuehren(a, T + 60_000, "mensch"));   // M9 (01.12) netz-simulationsbericht (echt) : hypothèse « jeder Vorschlag angenommen » — une minute après le passage, chaque geste « vorgeschlagen » reçoit un « ja » humain : netz_motor_entscheiden(…, 'ja') → netz_motor_ausfuehren (aucun plafond du moteur sur un « ja » ; la cloche compte au plafond par destinataire et par jour des passages suivants) (hier : sans)
   }
   return { summe: summieren({ aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs, maxE, lohn: lohnGezaehlt(verlauf) }), aktionen: aktionen.map(aktionAus),   // M9 (01.12) netz-steuerung-4 (9)/(1) : + maxE, lohn (hier : sans)
     bericht: glockenBericht(test ? proEmpfaengerTagSim : proEmpfaengerTag, { test, von, stichtag, kal, maxE, leitung: w.leitung_funktion }) };   // M9 (01.12) netz-simulationsbericht : les cloches par jour × rôle, lues APRÈS le rejeu (hier : sans bericht)
@@ -839,4 +849,41 @@ function berichtVergleich(alt, neu) {
   const kopf = (b) => ({ modus: b.modus, zaehlt: b.zaehlt, limit: b.limit, gesamt: b.gesamt });
   return { von: neu.von, bis: neu.bis, einheit: neu.einheit, alt: kopf(alt), neu: kopf(neu), empfaenger, glockenProTag,
     gesamt: { alt: alt.gesamt, neu: neu.gesamt, diff: neu.gesamt - alt.gesamt } };
+}
+
+// M9 (01.12) netz-simulationsbericht (echt) : l'hypothèse sur les « ja » humains — "keine" (aucun Vorschlag accepté) ou
+// "alle" (chacun accepté) ; toute autre valeur (absente) = null : les décisions de l'historique, comme avant.
+function annahme(x) {
+  return x === "keine" || x === "alle" ? x : null;
+}
+
+/** M9 (01.12) netz-simulationsbericht (echt) : « jeder Vorschlag angenommen » — chaque geste « vorgeschlagen » (niveau 1, et ceux
+ *  qu'un « ja » attend) reçoit un « ja », dans l'ordre de création ; un relais de niveau 1 né d'un « ja » est accepté au tour suivant
+ *  (le banc PGlite rappelle netz_motor_entscheiden jusqu'à ce qu'il n'en reste aucun). */
+function jederVorschlagJa(aktionen, ja) {
+  for (let runde = 0; runde < 20; runde += 1) {
+    const offen = aktionen.filter((a) => a.zustand === "vorgeschlagen");
+    if (!offen.length) return;
+    for (const a of offen) if (a.zustand === "vorgeschlagen") ja(a);
+  }
+}
+
+/** M9 (01.12) netz-simulationsbericht (echt) : « Echtbetrieb (simuliert) » — la fenêtre rejouée en RÉEL (`testmodus: "aus"` : les
+ *  mêmes plafonds que netz_motor_ticken — max_aktionen_pro_lauf, max_glocken_pro_lauf (relais compris), max_glocken_pro_empfaenger_tag)
+ *  sous DEUX hypothèses explicites sur les « ja » humains : `keine` (aucun Vorschlag accepté) et `alle` (chacun accepté). Pour chacune,
+ *  le réglage en vigueur (alt) et le proposé (neu) côte à côte, jours × rôles (berichtVergleich), et les Vorschläge restés sans
+ *  réponse. Rien n'est écrit, rien n'est envoyé : un calcul du navigateur.
+ *  Options : stichtag (OBLIGATOIRE), stufenSchalter (vrai), takt (15). */
+export function simuliereEchtbetrieb(verlauf, aktuelleEinstellung, neueEinstellung, { stichtag, stufenSchalter = true, takt = 15 } = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(stichtag || ""))) throw new TypeError("simuliereEchtbetrieb: stichtag (JJJJ-MM-TT) fehlt");
+  const v = istObj(verlauf) ? verlauf : {};
+  const basis = aktuelleEinstellung || { werte: v.einstellungen && v.einstellungen.werte, stufen: v.stufen };
+  const szenario = (vorschlaege) => {
+    const o = { stichtag, stufenSchalter, testmodus: "aus", takt, vorschlaege };
+    const a = rejoue(v, basis, o); const n = rejoue(v, neueEinstellung || basis, o);
+    const offen = (r) => r.aktionen.filter((x) => x.zustand === "vorgeschlagen").length;
+    return { ...berichtVergleich(a.bericht, n.bericht), vorschlaege, offen_vorschlaege: { alt: offen(a), neu: offen(n) } };
+  };
+  return { stichtag, von: String(v.von || tagPlus(stichtag, -28)), annahmen: { testmodus: "aus", stufenSchalter, takt },
+    keine: szenario("keine"), alle: szenario("alle") };
 }

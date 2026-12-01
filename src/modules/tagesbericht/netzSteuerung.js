@@ -300,3 +300,27 @@ export function berichtTabelle(sim, funktionen = []) {
     + (b.alt && b.neu && b.alt.modus !== b.neu.modus ? `; bisher: ${modusSatz(b.alt)}` : "") + ".";
   return { von: b.von, bis: b.bis, spalten, zeilen, gesamt: b.gesamt, satz };
 }
+
+// M9 (01.12) netz-simulationsbericht (echt) : les trois vues du rapport — Testmodus (würde läuten), Echtbetrieb (simuliert) sous
+// l'hypothèse « keiner angenommen », puis « jeder angenommen » — chacune la table jours × rôles de berichtTabelle.
+export const BERICHT_ECHT_TEXT = Object.freeze({
+  simulation: "Simulation: nichts wird gesendet, nichts gespeichert. So hätte der Echtbetrieb in diesen vier Wochen geläutet — mit denselben Grenzen wie der Server (je Lauf, je Empfänger und Tag, Weitergaben eingeschlossen).",
+  keine: "Annahme: kein Vorschlag wird angenommen. Vorschläge (Stufe 1) bleiben offen und läuten nicht; die Erinnerung steigt dort nicht weiter.",
+  alle: "Annahme: jeder Vorschlag wird angenommen, kurz nach dem Lauf. Ein „Ja“ läutet sofort (ohne Lauf-Grenze, wie am Server) und zählt für die Grenze je Empfänger und Tag.",
+  offen: "Am Ende unbeantwortete Vorschläge",
+});
+
+/** M9 (01.12) netz-simulationsbericht (echt) : [{ id, titel, satz?, offen?, tabelle }] — la vue « test » (le rapport de la
+ *  simulation, `sim.bericht`), puis, si `echt` (simuliereEchtbetrieb) est là, « keine » et « alle ». Jamais une personne. */
+export function berichtAnsichten(sim, echt, funktionen = []) {
+  const erste = berichtTabelle(sim, funktionen);
+  if (!erste) return [];
+  const test = sim.bericht && sim.bericht.neu && sim.bericht.neu.modus === "test";
+  const liste = [{ id: "test", titel: test ? "Testmodus (würde läuten)" : "Wie eingestellt", tabelle: erste }];
+  for (const [id, titel] of [["keine", "Echtbetrieb (simuliert) — wenn keiner angenommen wird"], ["alle", "Echtbetrieb (simuliert) — wenn jeder Vorschlag angenommen wird"]]) {
+    const b = istObj(echt) && istObj(echt[id]) ? echt[id] : null;
+    const tabelle = b ? berichtTabelle({ bericht: b }, funktionen) : null;
+    if (tabelle) liste.push({ id, titel, satz: BERICHT_ECHT_TEXT[id], offen: id === "keine" && istObj(b.offen_vorschlaege) ? b.offen_vorschlaege : null, tabelle });
+  }
+  return liste;
+}
