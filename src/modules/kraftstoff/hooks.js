@@ -98,7 +98,7 @@ export function useKraftstoff(me) {
         // La piece nouvelle change la file du gestionnaire et sa cloche.
         queryClient.invalidateQueries({ queryKey: ["notifications"] });
         return r;
-      },
+      }, belegTeilHinzufuegen: async (args) => { const r = await kraftstoffRepository.belegTeilHinzufuegen({ ...args, maId, akteur: maName || "Mitarbeiter" }); refresh(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); return r; },   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Teilbeleg de plus, clé kraftstoff:mehrere_belege_1201, AUS)
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [maId, maName, q.data, q.isLoading, wartendN]);
@@ -234,7 +234,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       //  · rueckzahlungErledigen en donne quittance.
       // Trois decisions d argent : trois portes qui doivent pouvoir refuser.
       belegPruefen: entscheidung((a) => kraftstoffRepository.belegPruefen(a)),
-      belegAblehnen: entscheidung((a) => kraftstoffRepository.belegAblehnen(a)), belegTeilAnnehmen: entscheidung((a) => kraftstoffRepository.belegTeilAnnehmen(a)),   // M3 28.11 : Teilannahme (clé kraftstoff:beleg_teilannahme_1128, AUS)   // M3 28.11 : « Beleg ablehnen » (clé kraftstoff:beleg_ablehnen, AUS) — le droit de la Prüfung voyage jusqu'à la porte
+      belegAblehnen: entscheidung((a) => kraftstoffRepository.belegAblehnen(a)), belegTeilAnnehmen: entscheidung((a) => kraftstoffRepository.belegTeilAnnehmen(a)), belegTeilPruefen: entscheidung((a) => kraftstoffRepository.belegTeilPruefen(a)), belegTeilAblehnen: entscheidung((a) => kraftstoffRepository.belegTeilAblehnen(a)), belegAbschliessen: entscheidung((a) => kraftstoffRepository.belegAbschliessen(a)),   /* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung/Ablehnung je Teilbeleg, « Beleg abschließen », AUS) */   // M3 28.11 : Teilannahme (clé kraftstoff:beleg_teilannahme_1128, AUS)   // M3 28.11 : « Beleg ablehnen » (clé kraftstoff:beleg_ablehnen, AUS) — le droit de la Prüfung voyage jusqu'à la porte
       // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
       // posée à la main, de la perte reconnue et de la quittance. Elles
       // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :

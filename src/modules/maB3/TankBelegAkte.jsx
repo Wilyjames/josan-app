@@ -8,7 +8,7 @@ import { euro, tsLabel } from "../../lib/format.js";
 import { belegDifferenz, belegBasis } from "../kraftstoff/logic.js";
 import { belegDateien } from "./belegDateien.js";
 import { letzteAblehnung } from "../kraftstoff/belegAblehnen.js";   // M3 28.11 : le Beleg REFUSÉ (kraftstoff:beleg_ablehnen) — rien sans refus
-import OffenOhneBeleg from "../kraftstoff/components/OffenOhneBeleg.jsx";   // M3 28.11 : le reste sans Tankbeleg (kraftstoff:beleg_teilannahme_1128, AUS : rien)
+import OffenOhneBeleg from "../kraftstoff/components/OffenOhneBeleg.jsx"; import { TeilbelegeMa } from "../kraftstoff/components/Teilbelege.jsx"; import { hatTeile } from "../kraftstoff/mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege   // M3 28.11 : le reste sans Tankbeleg (kraftstoff:beleg_teilannahme_1128, AUS : rien)
 
 /** « Tankbeleg abgelehnt: <Grund> » avec le commentaire du Kraftstoff-Manager, sur la case redevenue « fehlt ». */
 function AblehnungBlock({ beleg: b }) {
@@ -25,7 +25,7 @@ function AblehnungBlock({ beleg: b }) {
     </div>);
 }
 
-export default function TankBelegAkte({ anfrage: a, toast }) {
+export default function TankBelegAkte({ anfrage: a, toast, onTeilHinzufuegen = null }) {
   const ansicht = useDateiAnsicht({ toast });
   const b = a && a.beleg;
   if (!b) return null;
@@ -39,7 +39,7 @@ export default function TankBelegAkte({ anfrage: a, toast }) {
         <b>{b.belegBetrag != null ? euro(b.belegBetrag) : "eingereicht"}</b>
         {diff < 0 && <span>{"Differenz " + euro(diff)}</span>}
       </div>
-      <OffenOhneBeleg anfrage={a} />
+      <OffenOhneBeleg anfrage={a} />{hatTeile(b) && <TeilbelegeMa anfrage={a} onTeilHinzufuegen={onTeilHinzufuegen} nurLesen={typeof onTeilHinzufuegen !== "function"} toast={toast} oeffnen={ansicht.oeffnen} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : les Teilbelege, l'ouvert et le dépôt du suivant ; sans Teile : rien) */}
       {dateien.length > 0 && <div data-akte="dateien">
         {dateien.map((id, i) => (
           <button key={id} type="button" className="mx-btn line" data-a="tkDatei" disabled={ansicht.laedt === String(id)}

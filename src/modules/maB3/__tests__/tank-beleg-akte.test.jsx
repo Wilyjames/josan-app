@@ -44,7 +44,7 @@ describe("Tank MA · le Beleg envoyé et « Zur Bestätigung »", () => {
     expect(h).toContain("Beleg 1 ansehen");
     expect(h.indexOf("Beleg 1 ansehen")).toBeLessThan(h.indexOf("mx-sh-f"));
     expect(DET).toMatch(/\{akte \/\*/);
-    expect(TANK).toMatch(/akte=\{<TankBelegAkte anfrage=\{anfragen\.find\(\(x\) => x\.id === blatt\.id\)\} toast=\{toast\} \/>\}/);
+    expect(TANK).toMatch(/akte=\{<TankBelegAkte anfrage=\{anfragen\.find\(\(x\) => x\.id === blatt\.id\)\} toast=\{toast\}( onTeilHinzufuegen=\{nurLesen \? null : kf\.belegTeilHinzufuegen\})? \/>\}/);   // M9 (01.12) kraftstoff-mehrere-belege : le dépôt d'un Teilbeleg (sans Teile : rien)
   });
   it("(c) « Zur Bestätigung » : KraftstoffEinstieg → TankMa → TankBlattNeu, la feuille se ferme puis le Plan s'ouvre", () => {
     expect(EIN).toMatch(/onZuSchichten=\{props\.onZuSchichten\}/);

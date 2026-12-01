@@ -250,7 +250,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {"✓ Freigegeben " + euro(a.betragFreigegeben) + (fahrtenText(fahrtenDerAnfrage(a)) ? " — für " + (fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—") : "")}
                         </i>}{tagAbsageAn() && fahrtenAbgesagtDer(a).length > 0 && <i className="mx-r" data-testid="mx-tk-absage">{"✕ Abgesagt: " + absageText(fahrtenAbgesagtDer(a))}</i>}
                         {a.beleg && a.beleg.status !== "fehlt" && <i>
-                          {"Beleg " + euro(a.beleg.belegBetrag)}
+                          {"Beleg " + euro(a.beleg.belegBetrag) + (hatTeile(a.beleg) ? " · " + a.beleg.teile.length + " Tankbelege" : "")}
                         </i>}{a.beleg && a.beleg.stellvertretend && <i data-testid="mx-tk-stellvertretend">{"🛈 " + markeText(a.beleg.stellvertretend)}</i>}{a.beleg && a.beleg.status === "fehlt" && letzteAblehnung(a.beleg) && <i className="mx-r" data-testid="mx-tk-abgelehnt">{"✕ abgelehnt: " + letzteAblehnung(a.beleg).grund}</i>}
                         {fehlt && <i className="mx-r">
                           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -358,7 +358,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}
-            akte={<TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} />}
+            akte={<TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} onTeilHinzufuegen={nurLesen ? null : kf.belegTeilHinzufuegen} />}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
           {blatt.art === "det" && t04 && anfragen.find((x) => x.id === blatt.id) && <TankMaAktionen anfrage={anfragen.find((x) => x.id === blatt.id)} me={me} toast={toast}
             onFertig={() => { setBlatt(null); kf.refresh && kf.refresh(); }} />} {blatt.art === "det" && korr && korrigierbar(anfragen.find((x) => x.id === blatt.id)) && ( <div className="mx-sh-f" data-hotfix-tank="korrektur"> <button type="button" className="mx-btn gold" data-a="tkAnfrageKorrigieren" onClick={() => setBlatt({ art: "korr", id: blatt.id })}>{"Anfrage korrigieren"}</button> </div>)} {blatt.art === "korr" && korr && korrigierbar(anfragen.find((x) => x.id === blatt.id)) && <TankBlattNeu me={me} name={name} sd={sd} toast={toast} korrektur={anfragen.find((x) => x.id === blatt.id)} onClose={() => setBlatt({ art: "det", id: blatt.id })} />}
@@ -382,3 +382,4 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
     </div>
   );
 }
+import { hatTeile } from "../kraftstoff/mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : la somme des Teilbelege et leur nombre ; sans Teile, l'écran d'aujourd'hui)

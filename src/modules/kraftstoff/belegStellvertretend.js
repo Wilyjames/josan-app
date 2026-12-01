@@ -218,7 +218,7 @@ async function schreibVorpruefen({ aktion, transaktionId }) {
   if (aktion === "hochladen") {
     if (!S.transaktionen.some((t) => t && t.id === transaktionId)) throw new Error("Transaktion nicht gefunden");
     if (alt && alt.status !== "fehlt") throw new Error("Tankbeleg bereits eingereicht");
-  } else if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");
+  } else if (!alt) throw new Error("Kein Tankbeleg zu dieser Transaktion");;
 }
 import { torWache } from "../../lib/torwache.js";   // M3 c2 (29.11) ① : la même garde que la porte du magasin
 
