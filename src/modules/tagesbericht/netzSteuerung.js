@@ -41,6 +41,8 @@ export const STEUERUNG_TEXT = Object.freeze({
   zurueck: "Zurückgesetzt — neue Version",
   zurueck_simulieren: "Diese Version hebt Stufen oder Einstellungen an: zuerst „Zurücksetzen simulieren“.",   // M9 (01.12) netz-steuerung-4 (3)
   stand_neu: "Der Stand des Netzes hat sich seit der Simulation geändert — neu geladen. Bitte erneut simulieren.",   // M9 (01.12) netz-steuerung-4 (2)
+  zahlen_browser: "Berechnet vom Zwilling im Browser, nicht vom Server: der Server prüft nur den Stand des Netzes (Prüfsumme), nicht diese Zahlen.",   // M9 (01.12) netz-steuerung-5 (b) : condition de M3 (hier : sans)
+  zahlen_browser_versionen: "Zahlen der Simulationen in den Versionen: berechnet vom Zwilling im Browser, nicht vom Server.",   // M9 (01.12) netz-steuerung-5 (b) (hier : sans)
 });
 
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots ; { text, gesperrt, neuLaden }. */

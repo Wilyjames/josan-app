@@ -91,3 +91,13 @@ Kein neuer Schlüssel.
   Obergrenze je Empfänger) — im Bildschirm « GF: Glocken pro Tag während des Rückstands ».
 - Bänke: `netz-steuerung-4-1201-pglite.test.js` (1), `netz-zwilling-verlauf-1201-pglite.test.js`,
   `netz-zwilling-gleichlauf-1201-pglite.test.js` (8a/8b/8c exakt auf beiden Seiten), `netz-regler-simulation.test.js` (9).
+
+## Nachbesserung 5 (Los „netz-steuerung-5“, 01.12, M9) — conditions de M3
+
+- **(b)** **Les nombres de la simulation sont calculés par le jumeau dans le navigateur, pas par le serveur** : le serveur vérifie seulement l'empreinte de l'état d'entrée (`verlauf_stand`) ; il ne recalcule pas les nombres annoncés. L'écran le dit sous la clé client `zwilling:steuerung_1201` : « Berechnet vom Zwilling im Browser, nicht vom Server ». Depuis 20261201003700, l'empreinte, les nombres annoncés et le réglage simulé sont journalisés ensemble
+  dans la version de la Steuerung (`netz-steuerung-1201.md`, Nachbesserung 5).
+- **(c) Banc obligatoire** : `src/lib/zwilling/__tests__/netz-zwilling-gleichlauf-1201-pglite.test.js` est OBLIGATOIRE
+  (UTC et Europe/Berlin) pour tout lot qui touche `netz_motor_ticken` (migration) ou `src/lib/zwilling/reglerSimulation.js`
+  (le jumeau) ; **un rouge bloque la pose**.
+- **(d) Clés AUS** : `netz:steuerung_1201`, `netz:zwilling_verlauf_1201` et les clés client (`zwilling:steuerung_1201`)
+  restent AUS ; le réglage **`testmodus=false` est interdit** jusqu'à une décision écrite de la propriétaire.

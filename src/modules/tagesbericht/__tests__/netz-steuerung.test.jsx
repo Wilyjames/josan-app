@@ -191,4 +191,25 @@ describe("NETZ · Steuerung des Netzes — l'écran", () => {
     expect(zurueck).toHaveBeenLastCalledWith({ version: 3, grund: "Q-A Schritt 1", simulation: "sim-z" });
     expect(live(r)).toMatch(/Zurückgesetzt — neue Version 6/);
   });
+
+  it("netz-steuerung-5 (b) : les nombres disent d'où ils viennent — « berechnet vom Zwilling im Browser, nicht vom Server » (résultat et versions)", async () => {
+    const BROWSER = /berechnet vom Zwilling im Browser, nicht vom Server/i;
+    const anker = (r, a) => r.finde((k) => k.props["data-anker"] === a).map((k) => r.text(k)).join(" ");
+    const { el, r: r0 } = await offen(repoMit());
+    expect(anker(r0, "tagesbericht.netz.steuerung.versionen")).toMatch(BROWSER);   // l'historique des versions
+    expect(r0.finde((k) => k.props["data-anker"] === "tagesbericht.netz.steuerung.ergebnis")).toEqual([]);   // aucun résultat avant la simulation
+    let r = await aufklappen(el, r0, "Abläufe und Schritte");
+    wahl(r, "stufe-schritt-arbeitsunfall#1").props.onChange({ target: { value: "3" } });
+    r = zeichnen(el);
+    r.finde((k) => k.props["data-steuerung-feld"] === "grund")[0].props.onChange({ target: { value: "Q-A Schritt 1" } });
+    r = zeichnen(el);
+    await geste(r, "simulieren")[0].props.onClick();
+    r = zeichnen(el);
+    expect(anker(r, "tagesbericht.netz.steuerung.ergebnis")).toMatch(BROWSER);   // près du résultat de simulation
+    expect(r.finde((k) => k.props["data-steuerung-herkunft"]).map((k) => k.props["data-steuerung-herkunft"])).toEqual(["ergebnis", "versionen"]);
+    // historique vide : pas de phrase
+    zuruecksetzen();
+    const { r: r2 } = await offen(repoMit({ versionen: async () => ({ version: 1, mit_momentaufnahme: false, liste: [] }) }));
+    expect(anker(r2, "tagesbericht.netz.steuerung.versionen")).not.toMatch(BROWSER);
+  });
 });

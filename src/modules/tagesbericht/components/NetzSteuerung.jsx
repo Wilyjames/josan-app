@@ -240,6 +240,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
               {ergebnis ? (
                 <div data-anker="tagesbericht.netz.steuerung.ergebnis">
                   <p className="tb-hinweis">{tt("Nachgespielt")}: {ergebnis.von} – {ergebnis.stichtag} · {tt("bisher → neu")}</p>
+                  <p className="tb-hinweis" data-steuerung-herkunft="ergebnis">{tt(STEUERUNG_TEXT.zahlen_browser)}</p>{/* M9 (01.12) netz-steuerung-5 (b) : d'où viennent les nombres (hier : sans) */}
                   {ergebnisZeilen(ergebnis).map((z) => (
                     <div key={z.text} className="tb-ablauf-name" data-steuerung-zeile={z.text}>{tt(z.text)}: {zahlText(z.alt)} → {zahlText(z.neu)}{diffText(z.diff)}</div>
                   ))}
@@ -254,6 +255,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
               <div data-anker="tagesbericht.netz.steuerung.versionen">
                 <h4>{tt("Versionen")}</h4>
                 {!vz.length ? <p className="tb-hinweis">{tt("Noch keine Version über die Steuerung.")}</p> : null}
+                {vz.length ? <p className="tb-hinweis" data-steuerung-herkunft="versionen">{tt(STEUERUNG_TEXT.zahlen_browser_versionen)}</p> : null}{/* M9 (01.12) netz-steuerung-5 (b) (hier : sans) */}
                 {vz.map((v) => (
                   <div key={v.version} className="tb-ablauf-schritt" data-steuerung-version={v.version}>
                     <div className="tb-ablauf-titel">{tt("Version")} {v.version} · {tt(v.art)}{v.zurueckAuf ? ` ${tt("auf")} ${v.zurueckAuf}` : ""}{v.aktuell ? ` · ${tt("gilt")}` : ""}</div>

@@ -60,6 +60,8 @@ const stand = async () => ((await eins("select to_regprocedure('public.netz_zwil
   ? { verlauf_stand: (await eins("select md5(public.netz_zwilling_verlauf_roh(28, null)::text) s")).s, verlauf_tage: 28 } : {});
 const T34 = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261201003400_netz_steuerung_4.sql")) ? lies("migrations", "20261201003400_netz_steuerung_4.sql") : "";   // M9 (01.12) netz-steuerung-4
 const INV34 = fs.existsSync(path.join(process.cwd(), "supabase/rollback/20261201003400_netz_steuerung_4_inverse.sql")) ? lies("rollback", "20261201003400_netz_steuerung_4_inverse.sql") : "";
+const INV37 = fs.existsSync(path.join(process.cwd(), "supabase/rollback/20261201003700_netz_steuerung_5_inverse.sql")) && fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261201003700_netz_steuerung_5.sql"))
+  ? lies("rollback", "20261201003700_netz_steuerung_5_inverse.sql") : "";   // M9 (01.12) netz-steuerung-5
 const anwenden = (k, werte, stufen, grund, version, sim) => als(k, "select public.netz_steuerung_anwenden($1::jsonb, $2::jsonb, $3, $4, $5::uuid) r", [J(werte), J(stufen), grund, version, sim]);
 const version = async () => (await eins("select version from public.netz_motor_einstellungen where id = 1")).version;
 const zaehle = async (t) => (await eins(`select count(*)::int n from public.${t}`)).n;
@@ -228,6 +230,12 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
       let e2 = null;
       try { await db.exec(INV_TOR); } catch (x) { e2 = x; }
       expect(e2?.code).toBe("55000");
+      if (INV37) {   // M9 (01.12) netz-steuerung-5 : l'inverse de 003400 refuse tant que 003700 est posée ; 003700 d'abord (hier : sans)
+        let e3 = null;
+        try { await db.exec(INV34); } catch (x) { e3 = x; }
+        expect(e3?.code).toBe("55000");
+        await db.exec(INV37);
+      }
       await db.exec(INV34);
     }
     await db.exec(INV_TOR);
