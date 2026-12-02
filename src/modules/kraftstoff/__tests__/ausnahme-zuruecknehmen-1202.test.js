@@ -140,7 +140,7 @@ describe("④ cloches et Verlauf", () => {
   it("témoins + Einsatzleitung (sans cible d'écran) ; l'homme : « Rückzahlung wieder offen » remplace « Keine Rückzahlung nötig »", async () => {
     const a = await mitAusnahme();
     await kraftstoffAusnahme.rueckzahlungAusnahmeZuruecknehmen({ anfrageId: a.id, grund: ZURUECK, ...KF });
-    expect(ausnahmeGlockenZeugen()).toEqual([...ausnahmeZeugen(), "einsatzleiter"]);
+    expect(new Set(ausnahmeGlockenZeugen())).toEqual(new Set([...ausnahmeZeugen(), "einsatzleiter"]));
     for (const drole of ausnahmeGlockenZeugen()) {
       const n = (await beiProfil(drole)).filter((x) => x.titel === "Tank-Rückzahlung: Ausnahme zurückgenommen");
       expect(n, drole).toHaveLength(1);

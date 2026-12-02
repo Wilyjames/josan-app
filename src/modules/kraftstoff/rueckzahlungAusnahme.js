@@ -49,7 +49,7 @@
 //     seconde. L'unicité ne dépend plus de personne.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { darfSchreiben } from "../../lib/roles.js"; import { rechtOderStandard, ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+import { darfSchreiben, DISPO_ALLOW } from "../../lib/roles.js"; import { rechtOderStandard, ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../lib/schalterKarte.js";
 
 /** KS-04 : INTERRUPTEUR `read_from["kraftstoff:rueckzahlung_ausnahme"] = "ein"`, STANDARD AUS (absent, toute autre
@@ -184,11 +184,13 @@ export function ausnahmeNachAbschluss(rueckzahlungen, anfrageId) {
 //  Fiche : docs/schalter/kraftstoff-rueckzahlung-ausnahme.md (section « Zurücknehmen »).
 // ============================================================
 
-/** Les CLOCHES de l'exception et de son retour : les témoins, plus l'Einsatzleitung (demande M3, 02.12), en témoin.
- *  Elle n'a pas la vue « fuel » : sa cloche n'a pas de cible d'écran (un lien vers un écran fermé serait un mensonge). */
-export const AUSNAHME_EL_ZEUGE = "einsatzleiter";
-export const ausnahmeGlockenZeugen = () => [...new Set([...ausnahmeZeugen(), AUSNAHME_EL_ZEUGE])];
-export const ausnahmeGlockeZiel = (drolle) => (drolle === AUSNAHME_EL_ZEUGE ? null : { view: "fuel" });
+/** Les CLOCHES de l'exception et de son retour : un droit à part (`kraftstoff.ausnahme_glocke`, hors catalogue : sans ligne
+ *  de table = ce standard) — les témoins, plus l'Einsatzleitung (demande M3, 02.12), en témoin. Un profil sans la vue
+ *  « fuel » (l'Einsatzleitung) reçoit une cloche SANS cible d'écran : un lien vers un écran fermé serait un mensonge. */
+export const AUSNAHME_GLOCKE_RECHT = "kraftstoff.ausnahme_glocke";
+export const ausnahmeGlockenZeugen = () => [...new Set(Object.values(ROLLE_ZU_DROLE))]
+  .filter((d) => rechtOderStandard(AUSNAHME_GLOCKE_RECHT, d, ["chefin", "teamleiter", "qm", "einsatzleiter"]));
+export const ausnahmeGlockeZiel = (drolle) => ((DISPO_ALLOW[drolle] || []).includes("fuel") ? { view: "fuel" } : null);
 
 export const AUSNAHME_ZURUECK_NUR_TEXT = "Nur eine genehmigte Ausnahme wird zurückgenommen";
 export const AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT = "Rückzahlung bereits erledigt oder mit dem Lohn verrechnet — die Ausnahme bleibt";
