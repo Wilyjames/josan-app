@@ -230,7 +230,7 @@ insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerab
   ('schritt', 'fahrzeug#1', 'plan', 'Liste 02.12 (M9), relecture M3 R2: Anmeldung, TÜV, Wartung terminieren: Fahrzeug fehlt im Einsatz', md5('lager_fuhrpark|Fuhrpark: Anmeldung, TÜV oder Wartung terminieren')),
   ('schritt', 'fahrzeug#2', 'geld', 'Liste 02.12 (M9), relecture M3', md5('verwaltung|Autoversicherung prüfen und aktualisieren')),
   ('schritt', 'fahrzeug#3', 'plan', 'Liste 02.12 (M9), relecture M3', md5('einsatzleitung|Fahrten des Fahrzeugs bis zum TÜV absichern')),
-  ('schritt', 'fahrzeug#4', 'geld', 'Liste 02.12 (M9), relecture M3', md5('fuhrpark_uebergabe|Kfz-Kosten des Fahrzeugs erfassen')),
+  ('schritt', 'fahrzeug#4', 'geld', 'Liste 02.12 (M9), relecture M3', '9c2b64ca29a92399bb4ba049bf77576c'), -- md5('fuhrpark_uebergabe|Kfz-Kosten des Fahrzeugs erfassen')
   ('schritt', 'fahrzeug#5', 'geld', 'Liste 02.12 (M9), relecture M3', md5('bilanz_eingang|Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen')),
   ('schritt', 'fahrzeug#6', 'geld', 'Liste 02.12 (M9), relecture M3', md5('buchhaltung|Zahlung erfassen')),
   ('schritt', 'fahrzeug_nehmen#1', 'plan', 'Liste 02.12 (M9), relecture M3', md5('fuhrpark_uebergabe|Fahrzeuganfrage des Mitarbeiters bearbeiten und Fahrzeug zuordnen')),
@@ -243,7 +243,7 @@ insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerab
   ('schritt', 'fahrzeug_schaden#1', 'plan', 'Liste 02.12 (M9), relecture M3', md5('fuhrpark_uebergabe|Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen')),
   ('schritt', 'fahrzeug_schaden#2', 'plan', 'Liste 02.12 (M9), relecture M3', md5('einsatzleitung|Fahrzeugausfall in der Einsatzplanung berücksichtigen')),
   ('schritt', 'fahrzeug_schaden#3', 'geld', 'Liste 02.12 (M9), relecture M3', md5('lager_fuhrpark|Autoversicherung: Schaden melden und Werkstatt beauftragen')),
-  ('schritt', 'fahrzeug_schaden#4', 'geld', 'Liste 02.12 (M9), relecture M3', md5('fuhrpark_uebergabe|Schuldfrage klären und Kfz-Kosten erfassen')),
+  ('schritt', 'fahrzeug_schaden#4', 'geld', 'Liste 02.12 (M9), relecture M3', 'f2bcee18f4398eb561cdf9da6f8f12f1'), -- md5('fuhrpark_uebergabe|Schuldfrage klären und Kfz-Kosten erfassen')
   ('schritt', 'fahrzeug_schaden#5', 'paie', 'Liste 02.12 (M9), relecture M3', md5('personal_lohn|Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters')),
   ('schritt', 'fahrzeug_schaden#6', 'geld', 'Liste 02.12 (M9), relecture M3', md5('bilanz_eingang|Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen')),
   ('schritt', 'fahrzeug_schaden#7', 'geld', 'Liste 02.12 (M9), relecture M3', md5('buchhaltung|Zahlung erfassen')),
@@ -265,7 +265,7 @@ insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerab
   ('schritt', 'material_qr#2', 'geld', 'Liste 02.12 (M9), relecture M3', md5('material_logistik|QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)')),
   ('schritt', 'material_qr#3', 'geld', 'Liste 02.12 (M9), relecture M3', md5('lager_fuhrpark|Lagerbestand verfolgen und Nachbestellung melden')),
   ('schritt', 'material_verlust#1', 'geld', 'Liste 02.12 (M9), relecture M3', md5('material_logistik|Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen')),
-  ('schritt', 'material_verlust#2', 'geld', 'Liste 02.12 (M9), relecture M3 R2: Ersatzmaterial sicherstellen = Einkauf, Kosten', md5('einsatzleitung|Ersatzmaterial für die Baustelle sicherstellen')),
+  ('schritt', 'material_verlust#2', 'geld', 'Liste 02.12 (M9), relecture M3 R2: Ersatzmaterial sicherstellen = Einkauf, Ausgaben', '320964ea4fd69602283b8d4481ff2e9e'), -- md5('einsatzleitung|Ersatzmaterial für die Baustelle sicherstellen')
   ('schritt', 'material_verlust#3', 'geld', 'Liste 02.12 (M9), relecture M3', md5('material_logistik|Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)')),
   ('schritt', 'material_verlust#4', 'paie', 'Liste 02.12 (M9), relecture M3', md5('personal_lohn|Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters')),
   ('schritt', 'material_verlust#5', 'geld', 'Liste 02.12 (M9), relecture M3', md5('qm|Materialbestellung für den Ersatz auslösen')),
@@ -276,11 +276,11 @@ insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerab
   ('schritt', 'materialbestellung#5', 'geld', 'Liste 02.12 (M9), relecture M3', md5('steuer|Rechnungsprüfung')),
   ('schritt', 'materialbestellung#6', 'geld', 'Liste 02.12 (M9), relecture M3', md5('buchhaltung|Zahlung erfassen')),
   ('schritt', 'mietmaterial#1', 'frei', 'Liste 02.12 (M9), relecture M3', md5('einsatzleitung|Bedarf an Mietmaterial melden (Baustelle, Zeitraum)')),
-  ('schritt', 'mietmaterial#2', 'geld', 'Liste 02.12 (M9), relecture M3', md5('material_logistik|Mietmaterial: anmieten, Preis und Kaution erfassen')),
+  ('schritt', 'mietmaterial#2', 'geld', 'Liste 02.12 (M9), relecture M3', '2eb51937d9f2e8a3adfbfcc65c48fe51'), -- md5('material_logistik|Mietmaterial: anmieten, Preis und Kaution erfassen')
   ('schritt', 'mietmaterial#3', 'geld', 'Liste 02.12 (M9), relecture M3', md5('lager_fuhrpark|Ausgabe & Rücknahme Baustellen: Mietmaterial zum Nutzungsende an den Vermieter zurückgeben')),
-  ('schritt', 'mietmaterial#4', 'geld', 'Liste 02.12 (M9), relecture M3', md5('material_logistik|Mietmaterial: Rückgabe bestätigen und Kosten verfolgen')),
+  ('schritt', 'mietmaterial#4', 'geld', 'Liste 02.12 (M9), relecture M3', '432aed1385326bbd40ec9a12164c6c5b'), -- md5('material_logistik|Mietmaterial: Rückgabe bestätigen und Kosten verfolgen')
   ('schritt', 'mietmaterial#5', 'geld', 'Liste 02.12 (M9), relecture M3', md5('bilanz_eingang|Mietrechnung in Lexoffice zuordnen')),
-  ('schritt', 'mietmaterial#6', 'geld', 'Liste 02.12 (M9), relecture M3', md5('buchhaltung|Kosten der Baustelle zuordnen und Zahlung erfassen')),
+  ('schritt', 'mietmaterial#6', 'geld', 'Liste 02.12 (M9), relecture M3', '94b02c0d4de40e904bdaa2abcc35b8c5'), -- md5('buchhaltung|Kosten der Baustelle zuordnen und Zahlung erfassen')
   ('schritt', 'mitarbeitergespraech#1', 'person', 'Liste 02.12 (M9), relecture M3', md5('verwaltung|Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren')),
   ('schritt', 'mitarbeitergespraech#2', 'plan', 'Liste 02.12 (M9), relecture M3', md5('einsatzleitung|Termin mit dem Einsatz abstimmen')),
   ('schritt', 'mitarbeitergespraech#3', 'person', 'Liste 02.12 (M9), relecture M3', md5('verwaltung|Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten')),
@@ -324,7 +324,7 @@ insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerab
   ('schritt', 'problem_baustelle#3', 'person', 'Liste 02.12 (M9), relecture M3 R2: Lösung umsetzen und dem meldenden Mitarbeiter antworten', md5('einsatzleitung|Lösung umsetzen und dem Mitarbeiter antworten')),
   ('schritt', 'projekt_controlling#1', 'geld', 'Liste 02.12 (M9), relecture M3', md5('rechnungswesen|Projekt-Budget und Soll/Ist pflegen')),
   ('schritt', 'projekt_controlling#2', 'paie', 'Liste 02.12 (M9), relecture M3', md5('einsatzleitung|Ist-Stunden und Einsätze je Projekt bestätigen')),
-  ('schritt', 'projekt_controlling#3', 'geld', 'Liste 02.12 (M9), relecture M3', md5('buchhaltung|Kosten- und Erlös-Zuordnung je Baustelle prüfen')),
+  ('schritt', 'projekt_controlling#3', 'geld', 'Liste 02.12 (M9), relecture M3', '4f1f7978cbab4d152a8840361c867c9b'), -- md5('buchhaltung|Kosten- und Erlös-Zuordnung je Baustelle prüfen')
   ('schritt', 'projekt_controlling#4', 'kunde', 'Liste 02.12 (M9), relecture M3', md5('rechnungswesen|Abweichungen Soll/Ist und mögliche Nachträge erkennen')),
   ('schritt', 'projekt_controlling#5', 'geld', 'Liste 02.12 (M9), relecture M3 R2: Rentabilität an die Geschäftsführung: Finanzzahlen', md5('buchhaltung|Statistik: Rentabilität an die Geschäftsführung berichten')),
   ('schritt', 'projekt_wochenstatus#1', 'frei', 'Liste 02.12 (M9), relecture M3', md5('projekt_altlasten_steuer|Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)')),
@@ -383,7 +383,7 @@ insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerab
   ('schritt', 'tank_kontrolle#4', 'plan', 'Liste 02.12 (M9), relecture M3', md5('einsatzleitung|Einsatzplanung nach den Fahrtkosten anpassen')),
   ('schritt', 'tank_kontrolle#5', 'geld', 'Liste 02.12 (M9), relecture M3', md5('buchhaltung|Statistik: Tankkosten je Baustelle prüfen')),
   ('schritt', 'tankbeleg#1', 'geld', 'Liste 02.12 (M9), relecture M3', md5('tank_ln|Tankanfragen der Mitarbeiter prüfen und freigeben')),
-  ('schritt', 'tankbeleg#2', 'geld', 'Liste 02.12 (M9), relecture M3', md5('tank_ln|Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und für Lexoffice bereitstellen')),
+  ('schritt', 'tankbeleg#2', 'geld', 'Liste 02.12 (M9), relecture M3', '030322cfb288e046a914bc4e34fbd55a'), -- md5('tank_ln|Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und für Lexoffice bereitstellen')
   ('schritt', 'tankbeleg#3', 'geld', 'Liste 02.12 (M9), relecture M3', md5('bilanz_eingang|Tankrechnung in Lexoffice zuordnen')),
   ('schritt', 'tankbeleg#4', 'geld', 'Liste 02.12 (M9), relecture M3', md5('buchhaltung|Kontoführung: Zahlung abgleichen')),
   ('schritt', 'unterkunft#1', 'frei', 'Liste 02.12 (M9), relecture M3', md5('einsatzleitung|Bedarf melden: Baustelle, Zeitraum, Anzahl Personen')),
