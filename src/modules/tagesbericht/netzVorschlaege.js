@@ -257,20 +257,50 @@ const refus = (code, text) => ({ refus: { code, text } });
 // M9 (02.12) netz-cockpit-1202 r3 (ancien défaut, M3) : idempotence côté client par la clé de la proposition — un départ
 // réussi dont la décision n'a pas été écrite n'est JAMAIS relancé ; un nouveau clic ne fait que reporter la décision
 // (« Gestartet – Entscheidung wird nachgetragen »). Mémoire de la page seule (hier : un nouveau clic relançait gesten.starten).
+// r3c (M3) : la protection SURVIT à un rechargement — le navigateur garde (localStorage, chaque lecture et écriture sous
+// try/catch) l'id de la proposition et l'id du dossier ouvert, rien d'autre (ni nom, ni texte), 14 jours au plus. Le dossier
+// démarré ne porte PAS l'id de la proposition (gesten.starten n'écrit que l'anlass et la copie du modèle) : un rapprochement
+// par les données déjà lues serait une devinette — limite acceptée (M3) : sans stockage du navigateur (privé, bloqué) ou sur
+// un autre appareil, la protection reste celle de la page.
 const NACHTRAGEN = new Map();   // id de la proposition → le départ déjà fait
+export const NACHTRAGEN_SPEICHER = "josan.netz.nachtragen";
+const NACHTRAGEN_TAGE = 14;
+const speicher = () => { try { return globalThis.localStorage || (globalThis.window && globalThis.window.localStorage) || null; } catch { return null; } };
+function nachtragenLesen() {
+  try {
+    const o = JSON.parse((speicher() && speicher().getItem(NACHTRAGEN_SPEICHER)) || "{}");
+    return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  } catch { return {}; }
+}
+function nachtragenSchreiben(o) {
+  const grenze = Date.now() - NACHTRAGEN_TAGE * 86400000;
+  const rein = {};
+  for (const [k, v] of Object.entries(o || {})) if (v && typeof v === "object" && Number(v.am) >= grenze) rein[k] = { kette: txt(v.kette), am: Number(v.am) };
+  try {
+    const sp = speicher();
+    if (!sp) return;
+    if (Object.keys(rein).length) sp.setItem(NACHTRAGEN_SPEICHER, JSON.stringify(rein));
+    else if (typeof sp.removeItem === "function") sp.removeItem(NACHTRAGEN_SPEICHER);
+  } catch { /* sans stockage : la page seule */ }
+}
+function gespeichert(id) {
+  const v = nachtragenLesen()[id];
+  return v && typeof v === "object" && Number(v.am) >= Date.now() - NACHTRAGEN_TAGE * 86400000 ? v : null;
+}
 export const NACHTRAGEN_TEXT = "Gestartet – Entscheidung wird nachgetragen";
-export const NACHTRAGEN_KNOPF = "Entscheidung nachtragen";
-/** Le départ de cette proposition a-t-il réussi sans que la décision soit écrite ? */
-export function gestartetOhneEntscheidung(id) { return NACHTRAGEN.has(txt(id)); }
-/** Bancs : vider la mémoire. */
-export function _bancNachtragenLeeren() { NACHTRAGEN.clear(); }
+export const NACHTRAGEN_KNOPF = "Nachtragen";   // r3c (P1) : court — « Entscheidung nachtragen » débordait du bouton à 320 px
+/** Le départ de cette proposition a-t-il réussi sans que la décision soit écrite ? (cette page, ou le navigateur) */
+export function gestartetOhneEntscheidung(id) { const k = txt(id); return !!k && (NACHTRAGEN.has(k) || !!gespeichert(k)); }
+/** Bancs : vider la mémoire (page et navigateur ; `nurSeite` : la page seule, comme un rechargement). */
+export function _bancNachtragenLeeren({ nurSeite = false } = {}) { NACHTRAGEN.clear(); if (!nurSeite) nachtragenSchreiben({}); }
 
 export async function annehmen({ vorschlag, modelle = [], funktionen = [], ich = {}, gesten, repo = netzRepository } = {}) {
   const v = vorschlag || {};
   if (!txt(v.id)) return refus("unbekannt", "Vorschlag unbekannt.");
   let gestartet = null;
-  if (v.tun === "starten" && NACHTRAGEN.has(txt(v.id))) {   // r3 : déjà démarré — seulement la décision
-    gestartet = NACHTRAGEN.get(txt(v.id));
+  if (v.tun === "starten" && gestartetOhneEntscheidung(v.id)) {   // r3 : déjà démarré — seulement la décision (r3c : aussi après un rechargement)
+    const g = gespeichert(txt(v.id));
+    gestartet = NACHTRAGEN.get(txt(v.id)) || { id: g ? g.kette : "" };
   } else if (v.tun === "starten") {
     const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === txt(v.ablauf_id)) || null;
     if (!m || m.archiviert || m.archiviert_am) return refus("vorlage_fehlt", "Die Vorlage dieses Ablaufs fehlt oder ist archiviert — der Vorschlag bleibt offen.");
@@ -282,10 +312,14 @@ export async function annehmen({ vorschlag, modelle = [], funktionen = [], ich =
   let e;
   try { e = await repo.entscheiden({ id: v.id, stand: "angenommen" }); } catch { e = { fehler: "Entscheidung nicht gespeichert — bitte erneut versuchen.", code: null }; }
   if (istFehler(e)) {
-    if (gestartet) NACHTRAGEN.set(txt(v.id), gestartet);   // r3
+    if (gestartet) {   // r3 ; r3c : aussi dans le navigateur
+      NACHTRAGEN.set(txt(v.id), gestartet);
+      nachtragenSchreiben({ ...nachtragenLesen(), [txt(v.id)]: { kette: txt(gestartet && gestartet.id), am: Date.now() } });
+    }
     return gestartet ? { ...e, gestartet, nachtragen: true } : e;
   }
   NACHTRAGEN.delete(txt(v.id));
+  if (gespeichert(txt(v.id))) { const o = nachtragenLesen(); delete o[txt(v.id)]; nachtragenSchreiben(o); }
   return { angenommen: true, ...(gestartet ? { gestartet } : {}) };
 }
 

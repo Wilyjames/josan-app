@@ -9,6 +9,7 @@
 //   · la feuille « Wie funktioniert das? » s'ouvre et tient dans 320 px ; l'état vide « Alles erledigt 🎉 ».
 //   · r2 (P2) : barre de progression ≥ 3:1 sur sa piste, dans les deux thèmes ; bannière en 3 colonnes ; « Ja » / « Nein » sur
 //     une ligne ; la feuille d'aide n'a qu'UN bouton.
+//   · r3c (P1) : « Nachtragen » dans son bouton à 320/375/768/1280 × clair/sombre ; la ligne « neue Abläufe » à sa taille.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -121,6 +122,46 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
         expect(b.punkte).toBe(5);
         expect(await page.evaluate(() => document.querySelectorAll("[role='dialog'] button").length)).toBe(1);   // r2 (P3) : un seul bouton pour fermer
       }
+      await page.close();
+    }
+    expect(fehler).toEqual([]);
+  }, 600000);
+
+  // r3c (P1, M3) : « Entscheidung nachtragen » (150 px de texte) débordait d'un bouton de 110 px à 320 px (illisible en sombre)
+  it("r3c : « Nachtragen » tient dans son bouton (4 largeurs × clair/sombre) ; la ligne « neue Abläufe » à la taille de son texte, ≥ 44 px", async () => {
+    const fehler = [];
+    for (const breite of [320, 375, 768, 1280]) for (const dark of ["0", "1"]) {
+      const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
+      await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
+      await page.goto(`${basis}${SEITE}?dark=${dark}&was=zu&nach=1`);
+      await page.waitForSelector("[data-cockpit-nachtragen]", { timeout: 90000 });
+      const name = `${breite}px ${dark === "1" ? "dunkel" : "hell"}`;
+      const m = await page.evaluate(messen);
+      const n = await page.evaluate(() => {
+        const karte = document.querySelector("[data-cockpit-nachtragen]").closest("[data-cockpit-karte='warten']");
+        const b = karte.querySelector("[data-cockpit-geste='ja']");
+        const rb = b.getBoundingClientRect(); const rk = karte.getBoundingClientRect();
+        // le texte entier dans le bouton : aucun débordement (scroll) ; chaque ligne du texte dans le cadre du bouton
+        const rg = document.createRange(); rg.selectNodeContents(b);
+        const zeilen = [...rg.getClientRects()];
+        const drin = zeilen.every((z) => z.left >= rb.left - 0.5 && z.right <= rb.right + 0.5);
+        const e = document.querySelector("[data-cockpit-geste='einstufen']");
+        const re = e ? e.getBoundingClientRect() : null; const rp = e ? e.parentElement.getBoundingClientRect() : null;
+        return { text: b.innerText.trim(), ueber: b.scrollWidth - b.clientWidth, drin, inKarte: rb.left >= rk.left - 0.5 && rb.right <= rk.right + 0.5,
+          hoehe: rb.height, einstufen: e ? { breite: re.width, eltern: rp.width, hoehe: re.height } : null };
+      });
+      if (n.text !== "✅ Nachtragen") fehler.push(`${name}: libellé « ${n.text} »`);
+      if (n.ueber > 1 || !n.drin || !n.inKarte) fehler.push(`${name}: « Nachtragen » déborde (${n.ueber} px, drin ${n.drin}, in Karte ${n.inKarte})`);
+      if (n.hoehe < 44) fehler.push(`${name}: bouton ${n.hoehe} px`);
+      if (m.scroll > 0 || m.rechts > breite + 0.5) fehler.push(`${name}: défilement / débordement`);
+      if (m.schwach.length) fehler.push(`${name}: contraste ${m.schwach.join(" | ")}`);
+      if (m.klein.length) fehler.push(`${name}: cibles < 44 px ${JSON.stringify(m.klein)}`);
+      if (!n.einstufen) fehler.push(`${name}: ligne « neue Abläufe » absente`);
+      else {
+        if (n.einstufen.hoehe < 44) fehler.push(`${name}: « neue Abläufe » ${n.einstufen.hoehe} px de haut`);
+        if (breite >= 768 && n.einstufen.breite >= n.einstufen.eltern - 1) fehler.push(`${name}: « neue Abläufe » sur toute la largeur`);
+      }
+      if (breite === 320) console.log(`[cockpit r3c] ${name}: « ${n.text} » ${n.hoehe.toFixed(0)} px, débord ${n.ueber} ; neue Abläufe ${n.einstufen && n.einstufen.breite.toFixed(0)}/${n.einstufen && n.einstufen.eltern.toFixed(0)} px`);
       await page.close();
     }
     expect(fehler).toEqual([]);

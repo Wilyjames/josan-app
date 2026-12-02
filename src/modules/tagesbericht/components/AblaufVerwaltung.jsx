@@ -140,6 +140,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   // ou un dossier (« Details ») ; la Steuerung s'ouvre par un compteur (oeffnenN), SANS remontage de « Vorschläge des Netzes » : un brouillon reste (r2, L5 ; r1 : clé React)
   const expertenZeigen = (f = {}) => setExperten((e) => (f.umschalten ? { ...e, offen: !e.offen, steuerung: false, einstufung: false, kette: null, hinweis: "" }
     : { offen: true, steuerung: !!f.steuerung, einstufung: !!f.einstufung, kette: f.kette || null, n: e.n + 1, hinweis: typeof f.hinweis === "string" ? f.hinweis : "" }));
+  const hinweisWeg = () => setExperten((e) => (e.hinweis ? { ...e, hinweis: "" } : e));   // r3c : ⏸ / ▶ réussi — le rouge redit dans la Steuerung tombe, rien d'autre ne bouge
   useEffect(() => {
     if (!experten.offen || typeof document === "undefined") return;
     const sel = experten.kette ? `[data-kette="${String(experten.kette).replace(/["\\]/g, "")}"]` : experten.steuerung ? "[data-anker='tagesbericht.netz.steuerung']" : "[data-anker='tagesbericht.netz.cockpit.experten']";
@@ -293,7 +294,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   return (
     <div className="tb-stamm" data-anker="tagesbericht.ablauf">
       <NetzCockpit modelle={modelle || []} funktionen={funktionen} laufend={laufend} laufendFehler={listeFehler || (!!lesefehler && !lesefehlerDemo)}
-        ich={ich} gesten={gesten} onNeuLaden={laden} onExperten={expertenZeigen} expertenOffen={experten.offen}
+        ich={ich} gesten={gesten} onNeuLaden={laden} onExperten={expertenZeigen} onHinweisWeg={hinweisWeg} expertenOffen={experten.offen}
         an={{ netz: netzAn, leitung: netzAn && netzLeitungAn(), steuerung: netzAn && netzSteuerungAn(), echt: netzAn && netzEchtAnzeigeAn(), fortsetzen: netzAn && netzEchtFortsetzenAn(), einstufung: netzAn && netzSchutzListeAn() }}
         start={start && start.cockpit ? start.cockpit : null} jetzt={jetzt} {...(cockpitRepos ? { netzRepo: cockpitRepos.netz, leitungRepo: cockpitRepos.leitung, steuerungRepo: cockpitRepos.steuerung } : {})} />
       {experten.offen ? (

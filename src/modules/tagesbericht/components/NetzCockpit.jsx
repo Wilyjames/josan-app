@@ -66,11 +66,11 @@ const S = Object.freeze({
 });
 const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1]; return <span className="kf-chip" style={S.chip}>{s.ic} {tt(s.text)}</span>; };
 
-/** @param {{ modelle?, funktionen?, laufend?, laufendFehler?, ich?, gesten?, onNeuLaden?, onExperten?, expertenOffen?,
+/** @param {{ modelle?, funktionen?, laufend?, laufendFehler?, ich?, gesten?, onNeuLaden?, onExperten?, onHinweisWeg?, expertenOffen?,
  *   an?: { netz?, leitung?, steuerung?, echt?, einstufung? }, netzRepo?, leitungRepo?, steuerungRepo?, einstufungRepo?, start?, jetzt? }} props
  *  `an` : les clés des blocs d'aujourd'hui (l'onglet les lit ; bancs). `start` : les lectures d'ouverture (bancs : aucune lecture). */
 export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, ich = {}, gesten = null,
-  onNeuLaden = null, onExperten = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
+  onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
   steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, start = null, jetzt = null } = {}) {
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
@@ -153,6 +153,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
     ? nach(() => verwerfen({ vorschlag: k.roh, repo: netzRepo }), antwort(k, "nein"), { karte: k.key })
     : motor(k.ref, "nein", antwort(k, "nein"), k.key));
   const experten = (fokus = {}) => { if (typeof onExperten === "function") onExperten(fokus); };
+  const hinweisWeg = () => { if (typeof onHinweisWeg === "function") onHinweisWeg(); };   // r3c (hier : sans)
   const problem = (p) => {
     if (p.art === "weitergeben") return nach(() => gesten.leitungWeitergeben({ ketteId: p.ketteId, nr: p.nr, ich }), tt("Weitergegeben."), { alles: true });
     if (p.art === "details") return experten({ kette: p.ketteId });
@@ -163,23 +164,26 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
     if (sperre.current) return;
     sperre.current = true;
     setLaeuft(true); setMeldung(null);
-    try { await koerper(); } catch { setMeldung({ fehler: true, text: tt("Nicht gespeichert – bitte erneut versuchen.") }); } finally { sperre.current = false; setLaeuft(false); }
+    try { await koerper(); } catch { setMeldung({ fehler: true, steuern: true, text: tt("Nicht gespeichert – bitte erneut versuchen.") }); } finally { sperre.current = false; setLaeuft(false); }
   };
   const rufen = async (fn) => { try { return await fn(); } catch { return { fehler: "x", code: null }; } };
+  // r3c (P2) : le résultat de ⏸ / ▶ est redit sous « Steuern » (le bouton est loin du haut de l'écran)
+  const steuerMeldung = (m) => setMeldung({ ...m, steuern: true });
   const pausieren = () => {
     setFrage(null);
-    if (!sicht.pauseZiel) { setMeldung({ fehler: true, text: tt(FRAGE.pause_fehlt) }); return undefined; }
+    if (!sicht.pauseZiel) { steuerMeldung({ fehler: true, text: tt(FRAGE.pause_fehlt) }); return undefined; }
     return steuern(async () => {
       const r = await rufen(() => steuerungRepo.zurueck({ version: sicht.pauseZiel, grund: FRAGE.pause_grund }));
       if (istFehler(r)) {
         const f = steuerungFehler(r);
-        if (r.steuerungAus) { setMeldung({ fehler: true, text: tt(r.fehler) }); return; }   // r2 : fehlerAus distingue « Steuerung aus » (r1 : confondu avec le 55000 ci-dessous)
+        if (r.steuerungAus) { steuerMeldung({ fehler: true, text: tt(r.fehler) }); return; }   // r2 : fehlerAus distingue « Steuerung aus » (r1 : confondu avec le 55000 ci-dessous)
         if (f.zurueckSimulieren || String(r.code || "") === "55000") {   // M9 (02.12) : 55000 = retour qui remonte (simulation exigée)
-          setMeldung({ fehler: true, text: tt(FRAGE.pause_simulation) }); experten({ steuerung: true, hinweis: tt(FRAGE.pause_simulation) }); return; }   // r3 (P2) : le message redit au-dessus de la Steuerung (le défilement l'emmène)
-        setMeldung({ fehler: true, text: tt(f.gesperrt ? "Das geht gerade nicht: keine Berechtigung, oder die Steuerung ist ausgeschaltet." : "Nicht gespeichert – bitte erneut versuchen.") });
+          steuerMeldung({ fehler: true, text: tt(FRAGE.pause_simulation) }); experten({ steuerung: true, hinweis: tt(FRAGE.pause_simulation) }); return; }   // r3 (P2) : le message redit au-dessus de la Steuerung (le défilement l'emmène)
+        steuerMeldung({ fehler: true, text: tt(f.gesperrt ? "Das geht gerade nicht: keine Berechtigung, oder die Steuerung ist ausgeschaltet." : "Nicht gespeichert – bitte erneut versuchen.") });
         return;
       }
-      setMeldung({ fehler: false, text: tt(FRAGE.pause_fertig) });
+      steuerMeldung({ fehler: false, text: tt(FRAGE.pause_fertig) });
+      hinweisWeg();   // r3c : le rouge redit dans la Steuerung tombe après un ⏸ réussi
       await laden();
     });
   };
@@ -189,12 +193,13 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
     return steuern(async () => {
       const r = await rufen(() => steuerungRepo.fortsetzen());
       if (istFehler(r)) {
-        if (String(r.code || "") === "42501") { setMeldung({ fehler: true, text: tt(FRAGE.kein_recht) }); return; }
-        if (r.steuerungAus) { setMeldung({ fehler: true, text: tt(r.fehler) }); return; }
-        setMeldung({ fehler: true, text: tt(FRAGE.weiter_fehler) }); experten({ steuerung: true, hinweis: tt(FRAGE.weiter_fehler) }); return;
+        if (String(r.code || "") === "42501") { steuerMeldung({ fehler: true, text: tt(FRAGE.kein_recht) }); return; }
+        if (r.steuerungAus) { steuerMeldung({ fehler: true, text: tt(r.fehler) }); return; }
+        steuerMeldung({ fehler: true, text: tt(FRAGE.weiter_fehler) }); experten({ steuerung: true, hinweis: tt(FRAGE.weiter_fehler) }); return;
       }
       const rest = r && !r.schon_aktiv ? nichtExaktText(r.nicht_exakt) : "";   // r3 (M3) : les lignes nées après la décision restent « fragt vorher »
-      setMeldung({ fehler: false, text: tt(r && r.schon_aktiv ? FRAGE.weiter_schon : FRAGE.weiter_fertig) + (rest ? ` ${tt(rest)}` : "") });
+      hinweisWeg();   // r3c : idem après un ▶ réussi
+      steuerMeldung({ fehler: false, text: tt(r && r.schon_aktiv ? FRAGE.weiter_schon : FRAGE.weiter_fertig) + (rest ? ` ${tt(rest)}` : "") });
       await laden();
     });
   };
@@ -272,7 +277,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
                   {k.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.gesperrtText)}</p> : null}
                   {nach ? <p className="tb-hinweis" style={{ ...S.text, fontWeight: 700 }} data-cockpit-nachtragen="">{tt(NACHTRAGEN_TEXT)}</p> : null}
                   <div style={{ ...S.knoepfe, ...S.unten }}>
-                    <button type="button" className="tb-knopf-prim" style={S.jaNein} disabled={laeuft || k.jaGesperrt} data-cockpit-geste="ja"
+                    <button type="button" className="tb-knopf-prim" style={nach ? { ...S.jaNein, whiteSpace: "normal" } : S.jaNein} disabled={laeuft || k.jaGesperrt} data-cockpit-geste="ja"
                       onClick={() => ja(k)}>✅ {tt(nach ? NACHTRAGEN_KNOPF : T.ja)}</button>
                     <button type="button" className="tb-knopf" style={S.jaNein} disabled={laeuft || nach} data-cockpit-geste="nein"
                       onClick={() => nein(k)}>✋ {tt(T.nein)}</button>
@@ -337,8 +342,10 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           {an.steuerung === true ? steuerKnopf(KNOPF_TEXT.pruefen, () => experten({ steuerung: true, einstufung: true }), { daten: "pruefen" }) : null}{/* r2 (L4) : sans la Steuerung, « Alles prüfen » n'ouvrirait rien (r1 : toujours) */}
           {steuerKnopf(expertenOffen ? { ...KNOPF_TEXT.experten, text: T.experten_zu } : KNOPF_TEXT.experten, () => experten({ umschalten: true }), { daten: "experten" })}
         </div>
-        {neuText ? <button type="button" className="tb-hinweis" style={{ ...S.text, fontWeight: 700, textAlign: "start", minHeight: "var(--tap)" }} disabled={laeuft}
+        {neuText ? <button type="button" className="tb-hinweis" style={{ ...S.text, fontWeight: 700, textAlign: "start", minHeight: "var(--tap)", display: "inline-flex", alignItems: "center", justifySelf: "start", alignSelf: "start", width: "fit-content", maxWidth: "100%" }} disabled={laeuft}
           data-cockpit-geste="einstufen" onClick={() => experten({ steuerung: true, einstufung: true })}>🏷️ {tt(neuText)}</button> : null}{/* r3 : dernier enfant (aucune position déplacée) ; le chemin de « Alles prüfen » */}
+        {meldung && meldung.steuern ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} aria-hidden="true"
+          data-cockpit-meldung-steuern="">{meldung.text}</p> : null}{/* r3c (P2) : redit près du bouton (aria-hidden : la zone vivante du haut l'annonce déjà) */}
       </div>
 
       {/* Les niveaux, une fois, en petit */}

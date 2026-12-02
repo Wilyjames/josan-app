@@ -130,10 +130,10 @@ Flag `steuerungAus`); jeder andere Fehlertext bleibt gleich. `ohneTechnik` (L6) 
   Expertenansicht unverändert; Banc).
 - ▶-Bestätigung: „… wie die Chefin es eingestellt hat (höchstens so automatisch, nie mehr) …“; nach dem Fortsetzen, wenn
   `nicht_exakt` nicht leer: „n Abläufe fragen weiterhin vorher.“
-- Ohne Vorlage: ein lesbarer Name („Lohn sonder lauf“) oder „ein Ablauf“, nie die rohe Kennung; `starten:` & Co. nur am
+- Ohne Vorlage: ein lesbarer Name („Lohn Sonder Lauf“, r3c) oder „ein Ablauf“, nie die rohe Kennung; `starten:` & Co. nur am
   Textanfang und nur vor einem technischen Muster (S31, uuid, `pt_…`) entfernt, nie in Prosa.
 - Alter Fehler: gelingt der Start, aber die Entscheidung nicht, wird die Karte „Gestartet – Entscheidung wird nachgetragen“;
-  ein neuer Klick („Entscheidung nachtragen“) schreibt nur die Entscheidung, startet NIE erneut (Idempotenz im Client je
+  ein neuer Klick („Nachtragen“, r3c; r3: „Entscheidung nachtragen“) schreibt nur die Entscheidung, startet NIE erneut (Idempotenz im Client je
   Vorschlag; Cockpit UND „Vorschläge des Netzes“; „Nein“/„Verwerfen“ dann grau).
 - Optik (Audit M3): „Ja, machen“ einzeilig (nowrap, Basis 100 px, 12 px Innenrand; die Reihe einer Karte ist bei 320 px
   232 px breit — zwei Basen à 120 px passen nicht), Ja/Nein in einer Zeile bei 320 px (Banc); die Meldung „Probelauf nötig“
@@ -147,6 +147,19 @@ Flag `steuerungAus`); jeder andere Fehlertext bleibt gleich. `ohneTechnik` (L6) 
 - r3b (000520, 6. Durchgang): unter der Entscheidung bleibt ein nicht eingestuftes Element („neu“) auch nach ⏸/▶ ≤ 1
   (`netz_echt_fortsetzen` plafonniert „neu“ auf 1, wie Setter und Trigger); ein inzwischen „frei“ eingestuftes Element ist
   danach wieder auf 3 (Banc ⑥).
+### r3c (Optik-Audit M3 zu r3b)
+- P1: der Knopf heißt kurz „Nachtragen“ (statt „Entscheidung nachtragen“, das bei 320 px aus 110 px herausragte), nur
+  dieser Knopf darf umbrechen; Chromium-Banc: 320/375/768/1280 × hell/dunkel, Text ganz im Knopf.
+- Die Sperre „Nachtragen“ überlebt ein Neuladen: der Browser merkt sich (localStorage, jede Lesung/Schreibung in try/catch)
+  nur die Kennung des Vorschlags und des gestarteten Dossiers, höchstens 14 Tage; nach der geschriebenen Entscheidung wird
+  der Eintrag gelöscht. Das Dossier selbst trägt die Kennung des Vorschlags NICHT (`gesten.starten` schreibt nur den Anlass
+  und die Kopie der Vorlage) — ein Abgleich über die geladenen Daten wäre geraten. **Grenze (von M3 angenommen):** ohne
+  Browser-Speicher (privat, blockiert) oder auf einem anderen Gerät schützt nur die Seite.
+- „Die Automatik läuft schon.“; das Ergebnis von ⏸/▶ steht zusätzlich unter „Steuern“; der rote Hinweis in der Steuerung
+  verschwindet nach erfolgreichem ⏸/▶ (Cockpit) oder „Übernehmen“/„Zurücksetzen“ (Steuerung).
+- Ohne Vorlage: „Einen Ablauf weitergeben“ (ohne Anführungszeichen), lesbarer Name mit großem Anfangsbuchstaben je Wort
+  („Lohn Sonder Lauf“); „n Abläufe fragen weiterhin vorher.“ zählt nur Zeilen auf Stufe 1 (nicht 0).
+- Die Zeile „n neue Abläufe – bitte einstufen“ ist nur so breit wie ihr Text (inline-flex), ≥ 44 px hoch.
 - **Rückweg ohne Inverse:** Schlüssel entfernen — der ▶ von r1 (Erklärung + Steuerung), die RPC antwortet 55000.
 
 ### Warum „fortsetzen“ ohne den neuen Schlüssel keinen Ein-Klick-Aufruf hat
