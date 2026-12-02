@@ -59,6 +59,33 @@ geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), v
 - Zwilling: `schutzVon` prüft unter `schalter.alles` Lohn vor « extra »; die Kategorie kommt vom Server
   (`verlauf.schutz`), also mit Fingerabdruck-Regel und neuen Wörtern.
 
+## Relecture M3 n° 2 (02.12): drei Lohn-Lücken geschlossen
+- **(1) Neu angelegt unter neuer id**: Ein Lohn-Ablauf, archiviert und mit gleichem Namen und gleichen Schritten neu
+  angelegt (`tagesbericht_ablauf_schreiben`, neue id), lief auf 3 (8 der 14 Lohn-Abläufe). Jetzt gilt unabhängig von der
+  id: ein Name (gespeicherter Fingerabdruck md5(name), oder md5 des **normalisierten** Namens — NFC, Kleinbuchstaben,
+  Umlaute, Leerzeichen) eines als Lohn eingestuften Ablaufs, oder der Fingerabdruck (funktion_id|titel) eines als Lohn
+  eingestuften **Schritts**, bleibt Lohn für **jeden** Ablauf, der ihn trägt (`netz_echt_alles_lohn_modell`). Schritte
+  eines Lohn-Ablaufs, die selbst nicht Lohn sind (z. B. « buchhaltung|Zahlung erfassen », geld), markieren nichts — sonst
+  würden fahrzeug, materialbestellung, unterkunft Lohn. Weiterhin **eine** Lesung pro Anweisung
+  (`josan.netz_echt_alles_lohn_lesungen`; Tabelle + Modelle der Lohn-Abläufe).
+- **(2) Unicode NFD**: « Überstunden auszahlen », « Löhne überweisen », « Gehälter » in zerlegter Form liefen auf 3.
+  Jetzt `normalize(…, NFC)` vor `lower()` (`netz_echt_alles_norm`; PGlite kann `normalize`, kein translate-Ersatz nötig).
+  Der Zwilling beurteilt keinen Text (die Kategorie kommt aus `verlauf.schutz`), dort war kein `.normalize('NFC')` nötig;
+  der Bank prüft NFD auch im Zwilling.
+- **(3) Wortschatz** (nur unter der Entscheidung): Bezüge, Zulage (auch Erschwerniszulage — nicht « Zuschlag », P4-Wache),
+  Auslöse (nicht « auslösen »), Abschlag bei Mitarbeiter/Monteur, Abschlagszahlung, Fahrgeld, Verdienstbescheinigung,
+  Sachbezug, Akkord, Arbeitszeit, Abrechnung der Monteure, Feiertag(e), Betriebsrente, A1-Bescheinigung, Kindergeld,
+  Elterngeld; paye, salaire, bulletin de salaire, heures supplémentaires, acompte, prime, absence; salary, wage(s);
+  wypłata/wyplata, pensja, urlop, nadgodziny. Die Liste von 000480 gilt unter der Entscheidung weiter (auf dem
+  NFC-normalisierten Text), unverändert.
+- **Strukturregel**: ein Lohn-Wort **irgendwo** im Ablauf (Name, irgendein Schritt, Signal) macht den Ablauf **und jeden**
+  seiner Schritte zu Lohn (≤ 1).
+- **Akzeptierte Falsch-Positive** (bleiben auf Stufe 1, die Leitung entscheidet): « Arbeitszeit der Maschinen prüfen »,
+  « Feiertag: Baustelle schließen », « absence de défaut constatée », « prime de chantier », « Akkord-Schrauber bestellen »,
+  « Urlop-Kalender der Baustelle »; allgemein jedes Element mit Arbeitszeit, Feiertag, absence, prime, Akkord, Zulage,
+  Stempel (Firmenstempel), urlop, acompte, und jeder Ablauf, in dem nur ein Schritt ein Lohn-Wort trägt. Im Prod-Modell
+  vom 28.11 kommt dadurch **kein** Element neu hinzu (Bank ③).
+
 ## Die Geste (M3), in dieser Reihenfolge
 0. Voraussetzungen: alles aus der Fiche `netz-echt-anwenden-1202.md` (Motor, Stufen, Echtbetrieb-Freigabe, Steuerung AN,
    Testmodus-Schlüssel aus, `netz:schutz_erweitert_1202` AN, `netz:echt_anwenden_1202` AN) **und**
@@ -102,7 +129,7 @@ geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), v
 - **Inverse** (nie automatisch): 55000 solange der Schlüssel AN ist. Gibt `netz_motor_stufe` (000510),
   `netz_motor_stufen_schutz` (001300), `netz_motor_stufe_setzen` (003400), `netz_motor_vorgang_oeffnen` (000400),
   `netz_steuerung_zurueck` (003700), `netz_zwilling_verlauf_roh` und `netz_echt_status` (000500) Byte für Byte zurück,
-  `netz_motor_schutz` (000480), entfernt die sechs neuen Funktionen. Löscht **nichts**: Tabelle `netz_echt_alles`, alle Versionen bleiben.
+  `netz_motor_schutz` (000480), entfernt die acht neuen Funktionen. Löscht **nichts**: Tabelle `netz_echt_alles`, alle Versionen bleiben.
 
 ## Zwilling, Kosten
 - `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):

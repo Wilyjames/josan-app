@@ -34,7 +34,8 @@
 -- POSE :
 --   table netz_echt_alles (NEUVE, une ligne : version, vorher_version, angewendet_am ; RLS sans policy ; service_role lit) ;
 --   netz_echt_alles_an(), netz_echt_alles_frei(), netz_echt_alles_tx(), netz_echt_alles_anwenden() — NEUVES ;
---   netz_echt_alles_lohnwort(text), netz_echt_alles_lohn_gespeichert(text, int, text) — NEUVES (relecture M3 : la paie
+--   netz_echt_alles_lohnwort(text), netz_echt_alles_lohn_gespeichert(text, int, text), netz_echt_alles_norm(text),
+--   netz_echt_alles_lohn_modell(text, jsonb) — NEUVES (relecture M3 : la paie
 --   gagne toujours sous la décision — F1 « extra », F2 classe paie gardée malgré l'empreinte, mots de paie ajoutés) ;
 --   netz_motor_schutz (000480) redéfinie : un bloc SOUS la décision seulement, avant « extra » ; AUS : l'octet de 000480 ;
 --   redéfinies depuis le DERNIER corps (F1), même signature, mêmes droits (réémis à l'identique) :
@@ -50,7 +51,7 @@
 --   décision appliquée, la table seule est lue (pas app_config). Compteur du banc : josan.netz_echt_alles_lesungen.
 -- Aucun droit neuf sur un objet existant. Aucun DELETE, DROP, TRUNCATE de données.
 -- Inverse : supabase/rollback/20261202000520_netz_echt_alles_inverse.sql (JAMAIS JOUÉ D'OFFICE ; 55000 sous la clé ;
---   corps d'avant à l'octet, netz_motor_schutz compris ; retire les six fonctions neuves ; la table et les versions restent).
+--   corps d'avant à l'octet, netz_motor_schutz compris ; retire les huit fonctions neuves ; la table et les versions restent).
 -- Fiche : docs/schalter/netz-echt-alles-1202.md
 -- Banc : src/lib/zwilling/__tests__/netz-echt-alles-1202-pglite.test.js
 -- =============================================================================
@@ -285,7 +286,30 @@ grant execute on function public.netz_echt_alles_anwenden() to service_role;
 --   réglages locaux (josan.nea_<md5>) ; une écriture de la table dans la transaction force la relecture. Compteur du banc :
 --   josan.netz_echt_alles_lohn_lesungen. Aucune lecture par élément.
 
--- les mots de paie de la décision (pure ; mêmes normalisations que netz_schutz_wortliste)
+-- RELECTURE M3 (2) — la normalisation de la décision : NFC d'abord (« Löhne » en Unicode décomposé, NFD, ne passait pas
+--   par le remplacement ä/ö/ü), puis minuscules, ä/ö/ü/ß → ae/oe/ue/ss, espaces resserrés. normalize() existe en PGlite
+--   (sondé) et en Postgres ≥ 13 (base UTF8) : aucun repli par translate.
+create or replace function public.netz_echt_alles_norm(p_text text)
+returns text
+language plpgsql
+immutable
+security definer
+set search_path = ''
+as $$
+declare
+  v text := lower(normalize(coalesce(p_text, ''), NFC));
+begin
+  v := replace(replace(replace(replace(v, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
+  v := replace(replace(replace(v, 'Ä', 'ae'), 'Ö', 'oe'), 'Ü', 'ue');
+  return regexp_replace(btrim(v), '\s+', ' ', 'g');
+end;
+$$;
+revoke all on function public.netz_echt_alles_norm(text) from public, anon, authenticated;
+grant execute on function public.netz_echt_alles_norm(text) to service_role;
+
+-- les mots de paie de la décision (pure ; la normalisation ci-dessus). RELECTURE M3 (3) : le vocabulaire complété —
+--   allemand, français, anglais, polonais ; FAUX POSITIFS ACCEPTÉS (fiche : « Arbeitszeit », « Feiertag », « absence »,
+--   « prime », « Akkord », « Zulage », « urlop » … prennent aussi des éléments sans paie : ils restent au niveau 1).
 create or replace function public.netz_echt_alles_lohnwort(p_text text)
 returns boolean
 language plpgsql
@@ -294,14 +318,24 @@ security definer
 set search_path = ''
 as $$
 declare
-  v text := lower(coalesce(p_text, ''));
+  v text := public.netz_echt_alles_norm(p_text);   -- relecture M3 (2) : NFC d'abord (hier : lower + remplacements, sans NFC)
 begin
-  v := replace(replace(replace(replace(v, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
-  v := replace(replace(replace(v, 'Ä', 'ae'), 'Ö', 'oe'), 'Ü', 'ue');
-  return v ~ '(freien?[-_ ]?tage|zeitausgleich|arbeitszeitnachweis|stempel|payroll|tagegeld|sonderzahlung)'
+  return v ~ '(freien?[-_ ]?tage|zeitausgleich|arbeitszeit|stempel|payroll|tagegeld|sonderzahlung)'
       or v ~ '(^|[^a-z])cong(é|e)s?([^a-zé]|$)'                  -- Congés, conge_antrag (pas « congestion »)
-      or v ~ '(^|[^a-z])paie([^a-z]|$)'                          -- Fiche de paie (pas « paiement »)
-      or v ~ '(mitarbeiter[-_ ]?abrechnung|abrechnung[-_: ]*((der|des|fuer|von|pro|je|aller)[-_ ]+)?((die|den|alle)[-_ ]+)?mitarbeiter)';   -- Abrechnung Mitarbeiter (l'un près de l'autre, pas n'importe où dans l'Ablauf)
+      or v ~ '(^|[^a-z])pa(i|y)e([^a-z]|$)'                      -- Fiche de paie, paye (pas « paiement », « payé »)
+      or v ~ '((mitarbeiter|monteur)[-_ ]?abrechnung|abrechnung[-_: ]*((der|des|fuer|von|pro|je|aller)[-_ ]+)?((die|den|alle)[-_ ]+)?(mitarbeiter|monteur))'   -- Abrechnung Mitarbeiter / der Monteure (l'un près de l'autre)
+      -- relecture M3 (3), allemand : Bezüge, Zulage (Erschwerniszulage …), Auslöse (pas « auslösen »), Abschlag près de
+      -- Mitarbeiter / Monteur, Abschlagszahlung, Fahrgeld, Verdienstbescheinigung, Sachbezug, Akkord, Arbeitszeit (ci-dessus),
+      -- Feiertag(e), Betriebsrente, A1-Bescheinigung, Kindergeld, Elterngeld
+      or v ~ '(bezuege|zulage|ausloese(?!n)|abschlagszahlung|fahrgeld|verdienstbescheinigung|sachbezug|akkord|feiertag|betriebsrente|kindergeld|elterngeld)'
+      or v ~ '(abschlag.{0,30}(mitarbeiter|monteur)|(mitarbeiter|monteur).{0,30}abschlag)'
+      or v ~ '(^|[^a-z0-9])a1[-_ ]?bescheinigung'
+      -- français : salaire (bulletin de salaire), heures supplémentaires, acompte, prime, absence
+      or v ~ '(salaire|heures? suppl(é|e)mentaires?|acompte|absence)' or v ~ '(^|[^a-z])primes?([^a-z]|$)'
+      -- anglais : salary, wage(s)
+      or v ~ '(salar(y|ies)|(^|[^a-z])wages?([^a-z]|$))'
+      -- polonais : wypłata, pensja, urlop, nadgodziny
+      or v ~ '(wyp(ł|l)at|pensj|urlop|nadgodzin)';
 end;
 $$;
 revoke all on function public.netz_echt_alles_lohnwort(text) from public, anon, authenticated;
@@ -317,19 +351,41 @@ set search_path = ''
 as $$
 declare
   v_kl regclass := to_regclass('public.netz_schutz_klassen');
+  v_ab regclass := to_regclass('public.tagesbericht_ablaeufe');   -- relecture M3 (1) : les modèles des Abläufe classés paie
   v_stempel text;
 begin
-  if p_ablauf is null and p_signal is null then
-    return false;
-  end if;
   v_stempel := statement_timestamp()::text || '|'
-    || coalesce(pg_stat_get_xact_tuples_inserted(v_kl) + pg_stat_get_xact_tuples_updated(v_kl) + pg_stat_get_xact_tuples_deleted(v_kl), 0)::text;
+    || coalesce(pg_stat_get_xact_tuples_inserted(v_kl) + pg_stat_get_xact_tuples_updated(v_kl) + pg_stat_get_xact_tuples_deleted(v_kl), 0)::text || '|'
+    || coalesce(pg_stat_get_xact_tuples_inserted(v_ab) + pg_stat_get_xact_tuples_updated(v_ab) + pg_stat_get_xact_tuples_deleted(v_ab), 0)::text;
   if coalesce(current_setting('josan.netz_echt_alles_lohn', true), '') <> v_stempel then
-    -- UNE lecture de la table par instruction : chaque ligne réécrite (une ligne passée de paie à autre chose perd sa marque)
-    perform set_config('josan.nea_' || md5(k.art || ':' || k.element), case when k.kategorie = 'paie' then 't' else '' end, true)
-       from public.netz_schutz_klassen k;
+    -- UNE lecture par instruction : chaque ligne réécrite (une ligne passée de paie à autre chose perd sa marque) ;
+    -- relecture M3 (1) : et les marques INDÉPENDANTES DE L'ID — « fp » + empreinte gardée (md5(name) d'un Ablauf, md5(funktion_id
+    -- || '|' || titel) d'une étape) d'une ligne paie ; « fp » + nom vivant et « nm » + md5 du nom normalisé d'un Ablauf classé
+    -- paie (son modèle, archivé ou non) ; « fp » + empreinte vivante d'une étape classée paie, à sa place. Les étapes d'un Ablauf
+    -- paie qui ne sont pas classées paie elles-mêmes ne marquent RIEN : « buchhaltung|Zahlung erfassen » (geld) revient dans
+    -- auslagen, strafzettel, fahrzeug, materialbestellung, unterkunft — elle ne rend pas ceux-là paie. Une marque « fp » / « nm »
+    -- n'est jamais retirée dans la transaction (le sens prudent).
+    perform set_config('josan.nea_' || x.k, x.v, true)
+       from (select md5(k.art || ':' || k.element) k, case when k.kategorie = 'paie' then 't' else '' end v from public.netz_schutz_klassen k
+             union all
+             select 'fp' || k.fingerabdruck, 't' from public.netz_schutz_klassen k
+              where k.kategorie = 'paie' and k.art in ('ablauf', 'schritt') and k.fingerabdruck is not null
+             union all
+             select y.k, 't' from public.netz_schutz_klassen k
+               join public.tagesbericht_ablaeufe a on a.id = k.element
+              cross join lateral (select 'nm' || md5(public.netz_echt_alles_norm(a.name)) union all select 'fp' || md5(a.name)) y(k)
+              where k.art = 'ablauf' and k.kategorie = 'paie'
+             union all
+             select 'fp' || md5((s ->> 'funktion_id') || '|' || (s ->> 'titel')), 't' from public.netz_schutz_klassen k
+               join public.tagesbericht_ablaeufe a on a.id = split_part(k.element, '#', 1)
+              cross join lateral jsonb_array_elements(case when jsonb_typeof(a.schritte) = 'array' then a.schritte else '[]'::jsonb end) s
+              where k.art = 'schritt' and k.kategorie = 'paie' and (s ->> 'nr') = split_part(k.element, '#', 2)) x
+      where x.k is not null;
     perform set_config('josan.netz_echt_alles_lohn', v_stempel, true);
     perform set_config('josan.netz_echt_alles_lohn_lesungen', (coalesce(nullif(current_setting('josan.netz_echt_alles_lohn_lesungen', true), ''), '0')::int + 1)::text, true);   -- compteur du banc (R3)
+  end if;
+  if p_ablauf is null and p_signal is null then
+    return false;   -- (sans sujet : le chargement seul, pour netz_echt_alles_lohn_modell)
   end if;
   return (p_ablauf is not null and coalesce(current_setting('josan.nea_' || md5('ablauf:' || p_ablauf), true), '') = 't')
       or (p_ablauf is not null and p_nr is not null and coalesce(current_setting('josan.nea_' || md5('schritt:' || p_ablauf || '#' || p_nr::text), true), '') = 't')
@@ -338,6 +394,26 @@ end;
 $$;
 revoke all on function public.netz_echt_alles_lohn_gespeichert(text, int, text) from public, anon, authenticated;
 grant execute on function public.netz_echt_alles_lohn_gespeichert(text, int, text) to service_role;
+
+-- relecture M3 (1) : un modèle (nom, étapes) porte-t-il un nom ou une empreinte d'étape déjà classés paie, QUEL QUE SOIT son id ?
+-- (un Ablauf archivé puis recréé sous un id neuf, même nom, mêmes étapes : reste paie, avec toutes ses étapes)
+create or replace function public.netz_echt_alles_lohn_modell(p_name text, p_schritte jsonb)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+begin
+  perform public.netz_echt_alles_lohn_gespeichert(null, null, null);   -- le chargement (une lecture par instruction)
+  return (p_name is not null and (coalesce(current_setting('josan.nea_nm' || md5(public.netz_echt_alles_norm(p_name)), true), '') = 't'
+                                  or coalesce(current_setting('josan.nea_fp' || md5(p_name), true), '') = 't'))
+      or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(p_schritte) = 'array' then p_schritte else '[]'::jsonb end) s
+                  where coalesce(current_setting('josan.nea_fp' || md5((s ->> 'funktion_id') || '|' || (s ->> 'titel')), true), '') = 't');
+end;
+$$;
+revoke all on function public.netz_echt_alles_lohn_modell(text, jsonb) from public, anon, authenticated;
+grant execute on function public.netz_echt_alles_lohn_modell(text, jsonb) to service_role;
 
 -- le garde-fou d'un geste (corps de 20261202000480) : sous la décision, la paie d'abord ; AUS, l'octet d'hier
 create or replace function public.netz_motor_schutz(p_ablauf text, p_nr int, p_signal text)
@@ -354,6 +430,7 @@ declare
   v_cache text := public.netz_schutz_cache(false);   -- M9 (02.12) netz-schutz-erweitert : clé et table lues une fois par instruction (hier : —)
   v_wort text;   -- M9 (02.12) netz-schutz-erweitert : la liste de mots (hier : —)
   v_klasse text;   -- M9 (02.12) netz-schutz-erweitert : le classement explicite (hier : —)
+  v_n text;   -- M9 (02.12) netz-echt-alles (relecture M3) : le texte normalisé (NFC) de TOUT l'Ablauf, sous la décision (hier : —)
 begin
   v_text := coalesce(p_ablauf, '') || ' ' || coalesce(p_signal, '');
   if p_ablauf is not null and to_regclass('public.tagesbericht_ablaeufe') is not null then
@@ -368,8 +445,14 @@ begin
   v_text := lower(v_text);
   v_text := replace(replace(replace(replace(v_text, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
   if left(v_cache, 1) = 't' and public.netz_echt_alles_tx() then   -- M9 (02.12) netz-echt-alles (relecture M3 F1/F2) : sous la décision, la paie GAGNE TOUJOURS, jugée AVANT « extra » (réglage ou lot) et toute autre catégorie — mots de la décision, liste de 000480, table (Ablauf parent, étape, signal), classe paie GARDÉE même d'empreinte périmée (hier : « extra » rendu avant la paie ; un Ablauf paie renommé devenait « neu »)
-    if public.netz_echt_alles_lohnwort(v_text) or public.netz_schutz_wortliste(v_text) = 'paie'
-       or public.netz_schutz_klasse_von(p_ablauf, p_nr, p_signal) = 'paie' or public.netz_echt_alles_lohn_gespeichert(p_ablauf, p_nr, p_signal) then
+    -- relecture M3 : NFC (2) ; un mot de paie N'IMPORTE OÙ dans l'Ablauf (nom, toute étape, signal) vaut pour l'Ablauf et CHACUNE de
+    -- ses étapes ; nom ou empreinte d'étape déjà classés paie, quel que soit l'id (1)
+    v_n := public.netz_echt_alles_norm(v_text || case when p_nr is not null and v_a.id is not null then ' '
+             || coalesce((select string_agg(coalesce(s ->> 'funktion_id', '') || ' ' || coalesce(s ->> 'titel', ''), ' ')
+                            from jsonb_array_elements(case when jsonb_typeof(v_a.schritte) = 'array' then v_a.schritte else '[]'::jsonb end) s), '') else '' end);
+    if public.netz_echt_alles_lohnwort(v_n) or public.netz_schutz_wortliste(v_n) = 'paie'
+       or public.netz_schutz_klasse_von(p_ablauf, p_nr, p_signal) = 'paie' or public.netz_echt_alles_lohn_gespeichert(p_ablauf, p_nr, p_signal)
+       or (v_a.id is not null and public.netz_echt_alles_lohn_modell(v_a.name, v_a.schritte)) then
       return 'paie';
     end if;
   end if;

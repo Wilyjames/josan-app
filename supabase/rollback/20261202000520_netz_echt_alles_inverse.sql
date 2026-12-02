@@ -5,7 +5,7 @@
 -- netz_motor_stufe (20261202000510), netz_motor_stufen_schutz (20261201001300), netz_motor_stufe_setzen (20261201003400),
 -- netz_motor_vorgang_oeffnen (20261202000400), netz_steuerung_zurueck (20261201003700), netz_zwilling_verlauf_roh et
 -- netz_echt_status (20261202000500), netz_motor_schutz (20261202000480), avec leurs droits d'avant (réémis à l'identique).
--- Retire les six fonctions neuves (netz_motor_schutz rendue d'abord : plus rien ne les appelle).
+-- Retire les huit fonctions neuves (netz_motor_schutz rendue d'abord : plus rien ne les appelle).
 -- N'efface RIEN : la table netz_echt_alles, ses lignes et toutes les versions de la Steuerung restent (inertes).
 -- =============================================================================
 do $g$
@@ -471,8 +471,10 @@ $$;
 revoke all on function public.netz_motor_schutz(text, int, text) from public, anon, authenticated;
 grant execute on function public.netz_motor_schutz(text, int, text) to service_role;
 
+drop function if exists public.netz_echt_alles_lohn_modell(text, jsonb);
 drop function if exists public.netz_echt_alles_lohn_gespeichert(text, int, text);
 drop function if exists public.netz_echt_alles_lohnwort(text);
+drop function if exists public.netz_echt_alles_norm(text);
 drop function if exists public.netz_echt_alles_anwenden();
 drop function if exists public.netz_echt_alles_tx();
 drop function if exists public.netz_echt_alles_frei();

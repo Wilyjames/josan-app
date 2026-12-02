@@ -181,7 +181,7 @@ describe("NETZ · netz-echt-alles — ② la porte : refus, UNE version, idempot
     const r = await H.q(`select p.proname, p.prosecdef, p.proconfig, has_function_privilege('authenticated', p.oid, 'execute') auth,
         has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('service_role', p.oid, 'execute') srv
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'netz_echt_alles%' order by 1`);
-    expect(r.map((x) => x.proname)).toEqual(["netz_echt_alles_an", "netz_echt_alles_anwenden", "netz_echt_alles_frei", "netz_echt_alles_lohn_gespeichert", "netz_echt_alles_lohnwort", "netz_echt_alles_tx"]);   // M9 (02.12) relecture M3 : + les deux aides de la paie (hier : quatre)
+    expect(r.map((x) => x.proname)).toEqual(["netz_echt_alles_an", "netz_echt_alles_anwenden", "netz_echt_alles_frei", "netz_echt_alles_lohn_gespeichert", "netz_echt_alles_lohn_modell", "netz_echt_alles_lohnwort", "netz_echt_alles_norm", "netz_echt_alles_tx"]);   // M9 (02.12) relecture M3 : + les aides de la paie (hier : quatre, puis six)
     for (const x of r) expect(x, J(x)).toMatchObject({ prosecdef: true, proconfig: ['search_path=""'], auth: false, anon: false, srv: true });
     expect(await H.eins(`select has_table_privilege('authenticated', 'public.netz_echt_alles', 'select') a, has_table_privilege('anon', 'public.netz_echt_alles', 'select') n,
         (select relrowsecurity from pg_class where oid = 'public.netz_echt_alles'::regclass) rls`)).toEqual({ a: false, n: false, rls: true });
@@ -455,7 +455,7 @@ describe("NETZ · netz-echt-alles — ⑪ relecture M3 : la paie gagne toujours 
       await H.q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, signal, herkunft, funktion_id, traeger, frist, eroeffnet_am)
         values ('problem_baustelle', 1, 'banc_sig', 'ende:arbeitsunfall', 'motor', 'verwaltung', $1, '2026-12-10', now())`, [VW]);
       const srv = await stufenMit(H, [{ a: "vorschuss", n: 1 }, { a: null, n: null, s: "ende:arbeitsunfall" }, { a: "jahresabschluss", n: 7 }]);
-      const frei = await stufenMit(H, [{ a: "jahresabschluss", n: 1 }]);   // une étape sans paie de jahresabschluss : 3 (extra ne plafonne plus)
+      const frei = await stufenMit(H, [{ a: "rechnung_verfolgung", n: 1 }]);   // une étape d'un Ablauf « extra » du lot sans paie : 3 (extra ne plafonne plus) — relecture M3 n° 2 : jahresabschluss entier est paie dès qu'une de ses étapes l'est (hier : jahresabschluss#1)
       return { srv, frei, gl: await zwilling(H, [...srv, ...frei]) };
     });
     expect(hoechstens1(r.srv)).toEqual([]);
@@ -509,6 +509,98 @@ describe("NETZ · netz-echt-alles — ⑪ relecture M3 : la paie gagne toujours 
     expect(h.length).toBeGreaterThan(400);
     expect(J(h)).toBe(J(b));
     expect(h.some((x) => x.r.schutz === "extra" && x.r.stufe === 1)).toBe(true);   // AUS : extra plafonne à 1, comme hier
+  });
+});
+
+// ============================================================
+//  ⑫ RELECTURE M3 n° 2 (02.12) — trois faux négatifs de paie, sous la décision :
+//   (1) un Ablauf paie archivé puis RECRÉÉ sous un id neuf (même nom, mêmes étapes ; ou nom en casse / espaces différents) ⇒ ≤ 1 ;
+//   (2) Unicode décomposé (NFD) : « Überstunden auszahlen », « Löhne überweisen », « Gehälter » ⇒ ≤ 1 (serveur ET jumeau) ;
+//   (3) chaque mot neuf seul dans un Ablauf neuf ⇒ ≤ 1 ; les faux positifs ACCEPTÉS (fiche) sont bien à 1 ;
+//   règle de structure : un mot de paie n'importe où dans un Ablauf « neu » (une autre étape) ⇒ chaque étape ≤ 1.
+// ============================================================
+const WOERTER2 = ["Bezüge", "Bezuege", "Zulage", "Erschwerniszulage", "Auslöse", "Ausloese", "Abschlag Mitarbeiter", "Abschlag an den Monteur", "Abschlagszahlung",
+  "Fahrgeld", "Verdienstbescheinigung", "Sachbezug", "Akkord", "Arbeitszeit", "Abrechnung der Monteure", "Feiertag", "Feiertage", "Betriebsrente",
+  "A1-Bescheinigung", "Kindergeld", "Elterngeld", "paye", "salaire", "bulletin de salaire", "heures supplémentaires", "acompte", "prime", "absence",
+  "salary", "wage", "wages", "wypłata", "wyplata", "pensja", "urlop", "nadgodziny"];
+const NFD = ["Überstunden auszahlen", "Löhne überweisen", "Gehälter"].map((x) => x.normalize("NFD"));
+const FALSCH_POSITIV = ["Arbeitszeit der Maschinen prüfen", "Feiertag: Baustelle schließen", "absence de défaut constatée", "prime de chantier (Kunde)", "Akkord-Schrauber bestellen", "Urlop-Kalender der Baustelle"];
+const neuAnlegen = (W, prefix, namen, titel = "Vorgang bearbeiten") => W.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte)
+  select $1 || o, w, 1, jsonb_build_array(jsonb_build_object('nr', 1, 'funktion_id', 'verwaltung', 'titel', $3::text, 'frist_werktage', 1)) from unnest($2::text[]) with ordinality u(w, o)
+  union all
+  select $1 || 's' || o, 'Ablage', 1, jsonb_build_array(jsonb_build_object('nr', 1, 'funktion_id', 'verwaltung', 'titel', w, 'frist_werktage', 1)) from unnest($2::text[]) with ordinality u(w, o)`, [prefix, namen, titel]);
+const neuEl = (prefix, n) => Array.from({ length: n }, (_, i) => [{ a: `${prefix}${i + 1}`, n: null }, { a: `${prefix}${i + 1}`, n: 1 }, { a: `${prefix}s${i + 1}`, n: 1 }]).flat();
+/** les Abläufe classés paie du modèle prod, archivés puis recréés sous un id neuf ; variante : nom en majuscules + espaces doublés */
+const neuGeschrieben = async (W, variante) => {
+  const ids = (await W.q(`select k.element id from public.netz_schutz_klassen k join public.tagesbericht_ablaeufe a on a.id = k.element
+    where k.art = 'ablauf' and k.kategorie = 'paie' and a.archiviert_am is null order by 1`)).map((x) => x.id);
+  await W.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte)
+    select 'neu_' || a.id, case when $2 then upper(replace(a.name, ' ', '  ')) else a.name end, 1, a.schritte from public.tagesbericht_ablaeufe a where a.id = any ($1)`, [ids, variante]);
+  await W.q("update public.tagesbericht_ablaeufe set archiviert_am = now() where id = any ($1)", [ids]);
+  const el = (await W.q(`select a.id a, null::int n from public.tagesbericht_ablaeufe a where a.id = any ($1)
+    union all select a.id, (s ->> 'nr')::int from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) s where a.id = any ($1) order by 1, 2 nulls first`, [ids.map((x) => `neu_${x}`)]));
+  return { ids, el };
+};
+
+describe("NETZ · netz-echt-alles — ⑫ relecture M3 n° 2 : recréé sous un id neuf, NFD, vocabulaire", () => {
+  it("⑫ (1) les 14 Abläufe paie archivés et recréés sous un id neuf (même nom, mêmes étapes) ⇒ Ablauf et étapes ≤ 1 ; variante nom MAJUSCULES / espaces doublés ⇒ ≤ 1 ; jumeau = serveur", async () => {
+    for (const variante of [false, true]) {
+      const r = await inTx(db, async () => {
+        const { ids, el } = await neuGeschrieben(H, variante);
+        const srv = await stufenMit(H, el);
+        const klasse = await H.q("select e, public.netz_schutz_klasse('ablauf', e) k from unnest($1::text[]) e", [ids.map((x) => `neu_${x}`)]);
+        return { ids, srv, klasse, gl: await zwilling(H, srv) };
+      });
+      expect(r.ids.length, J(r.ids)).toBe(14);
+      expect(r.klasse.every((x) => x.k === null)).toBe(true);   // aucune ligne pour l'id neuf : seule la règle (1) le reconnaît
+      expect(hoechstens1(r.srv)).toEqual([]);
+      expect(r.gl).toEqual([]);
+      console.log(`⑫ (1) ${variante ? "nom normalisé" : "même nom"} : ${r.srv.length / 4} éléments recréés × 4 — tous ≤ 1, paie`);
+    }
+  });
+
+  it("⑫ (2) NFD : « Überstunden auszahlen », « Löhne überweisen », « Gehälter » décomposés, en nom ou en étape ⇒ ≤ 1 (serveur et jumeau) ; la normalisation rend la forme NFC", async () => {
+    expect(NFD.every((x) => x !== x.normalize("NFC"))).toBe(true);
+    const r = await inTx(db, async () => {
+      await neuAnlegen(H, "banc_nfd_", NFD);
+      const srv = await stufenMit(H, neuEl("banc_nfd_", NFD.length));
+      return { srv, gl: await zwilling(H, srv) };
+    });
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.gl).toEqual([]);
+    const norm = await H.q("select public.netz_echt_alles_norm(x) n from unnest($1::text[]) x", [NFD]);
+    expect(norm.map((x) => x.n)).toEqual(["ueberstunden auszahlen", "loehne ueberweisen", "gehaelter"]);
+  });
+
+  it("⑫ (3) chaque mot neuf seul, dans un Ablauf ou une étape créés après ⇒ ≤ 1 ; les faux positifs acceptés (fiche) aussi ; un mot de paie dans UNE étape d'un Ablauf neu ⇒ toutes ses étapes ≤ 1 ; jumeau = serveur", async () => {
+    const r = await inTx(db, async () => {
+      await neuAnlegen(H, "banc_w2_", WOERTER2);
+      await neuAnlegen(H, "banc_fp_", FALSCH_POSITIV);
+      await H.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ('banc_struktur', 'Ablage', 1,
+        '[{"nr":1,"funktion_id":"verwaltung","titel":"Fotos ablegen","frist_werktage":1},{"nr":2,"funktion_id":"verwaltung","titel":"Lohn prüfen","frist_werktage":1}]')`);
+      const srv = await stufenMit(H, [...neuEl("banc_w2_", WOERTER2.length), ...neuEl("banc_fp_", FALSCH_POSITIV.length), { a: "banc_struktur", n: null }, { a: "banc_struktur", n: 1 }, { a: "banc_struktur", n: 2 }]);
+      const ohne = await stufenMit(H, [{ a: "banc_neu", n: 1 }]);   // contrôle : un Ablauf neutre reste à 3
+      return { srv, ohne, gl: await zwilling(H, [...srv, ...ohne]) };
+    });
+    expect(r.srv.length).toBe(4 * (3 * (WOERTER2.length + FALSCH_POSITIV.length) + 3));
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.ohne.every((x) => x.r.stufe === 3)).toBe(true);
+    expect(r.gl).toEqual([]);
+    // garde P4 : « Zulage » n'est pas « Zuschlag » ; et sans la décision, la liste de 000480 seule (Abschlag sans Mitarbeiter : rien)
+    expect((await H.eins("select public.netz_echt_alles_lohnwort('Abschlag Baustelle') r")).r).toBe(false);
+  });
+
+  it("⑫ AUS (clé retirée) : recréation, NFD, mots neufs, faux positifs ⇒ À L'OCTET la base (sans 000520)", async () => {
+    const scenario = async (W, welt, mitCle) => inTx(welt, async () => {
+      if (mitCle) await W.q("update public.app_config set value = value - $1 where key = 'read_from'", [CLE]);
+      const { el } = await neuGeschrieben(W, false);
+      await neuAnlegen(W, "banc_nfd_", NFD); await neuAnlegen(W, "banc_w2_", WOERTER2); await neuAnlegen(W, "banc_fp_", FALSCH_POSITIV);
+      return stufenMit(W, [...el, ...neuEl("banc_nfd_", NFD.length), ...neuEl("banc_w2_", WOERTER2.length), ...neuEl("banc_fp_", FALSCH_POSITIV.length)]);
+    });
+    const h = await scenario(H, db, true);
+    const b = await scenario(B, base, false);
+    expect(h.length).toBeGreaterThan(400);
+    expect(J(h)).toBe(J(b));
   });
 });
 
@@ -571,7 +663,7 @@ describe("NETZ · netz-echt-alles — ⑨ retour en un clic, ⑩ inverse", () =>
       expect(await SRC(H, n), n).toBe(korpus(lies("migrations", f), n));
       expect(await SRC(H, n), n).toBe(await SRC(B, n));   // = la base (35c22e004f)
     }
-    expect((await H.eins("select count(*)::int n from pg_proc where proname like 'netz_echt_alles%'")).n).toBe(0);   // six fonctions neuves retirées
+    expect((await H.eins("select count(*)::int n from pg_proc where proname like 'netz_echt_alles%'")).n).toBe(0);   // huit fonctions neuves retirées
     expect((await H.eins("select count(*)::int n from public.netz_steuerung_versionen")).n).toBe(4);
     expect((await H.eins("select version from public.netz_echt_alles where id = 1")).version).toBe(3);
     // les droits d'avant, réémis à l'identique

@@ -2314,7 +2314,11 @@
       "funktion:netz_echt_alles_lohnwort(p_text text)",
       "koerper:netz_echt_alles_lohnwort(p_text text)",
       "funktion:netz_echt_alles_lohn_gespeichert(p_ablauf text, p_nr integer, p_signal text)",
-      "koerper:netz_echt_alles_lohn_gespeichert(p_ablauf text, p_nr integer, p_signal text)"
+      "koerper:netz_echt_alles_lohn_gespeichert(p_ablauf text, p_nr integer, p_signal text)",
+      "funktion:netz_echt_alles_norm(p_text text)",
+      "koerper:netz_echt_alles_norm(p_text text)",
+      "funktion:netz_echt_alles_lohn_modell(p_name text, p_schritte jsonb)",
+      "koerper:netz_echt_alles_lohn_modell(p_name text, p_schritte jsonb)"
     ]
   },
   "jamais": {
