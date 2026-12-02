@@ -577,3 +577,13 @@ export const NETZ_LEITUNG_SCHALTER = "netz:leitung_bildschirm_1201";
 export function netzLeitungAn() {
   try { return tagesberichtNetzAn() && schalterAn(NETZ_LEITUNG_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (02.12) netz-qe-saisie : LE BOUTON « Q-E anlegen » de l'onglet Abläufe — la clé SERVEUR `netz:qe_saisie_1202`
+ *  (20261202000100), lue AUSSI par le client (même nom, comme kraftstoff:mehrere_belege_1201). Seul « an » allume ; absente,
+ *  « aus » ou lecteur en panne : l'onglet d'hier, octet pour octet, aucun appel. La propriétaire clique une fois (son JWT),
+ *  puis la clé repasse à « aus ». Le serveur juge de toute façon (55000 clé AUS ; 42501 hors Leitung). docs/schalter/
+ *  netz-qe-saisie-1202.md (hier : sans) */
+export const QE_SAISIE_SCHALTER = "netz:qe_saisie_1202";
+export function qeSaisieAn() {
+  try { return schalterAn(QE_SAISIE_SCHALTER) === true; } catch { return false; }
+}

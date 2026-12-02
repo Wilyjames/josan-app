@@ -18,8 +18,9 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucun
 import { tagesberichtRepository, istFehler } from "../repository.js";
 import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_TEXT } from "../ablaufRepository.js";
 import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ankerLoesen, ankerFehlerText, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
-import { tagesberichtNetzAn, zwillingLeitstandAn } from "../schalter.js";   // M9 (01.12) : + zwillingLeitstandAn (hier : tagesberichtNetzAn seul)
+import { tagesberichtNetzAn, zwillingLeitstandAn, qeSaisieAn } from "../schalter.js";   // M9 (01.12) : + zwillingLeitstandAn (hier : tagesberichtNetzAn seul)   // M9 (02.12) : + qeSaisieAn (hier : sans)
 import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : les propositions du réseau
+import QeAnlegen from "./QeAnlegen.jsx";   // M9 (02.12) netz-qe-saisie : le bouton « Q-E anlegen » (clé netz:qe_saisie_1202 ; hier : rien)
 import NetzLeitstand from "./NetzLeitstand.jsx";   // M9 (01.12) : le poste de pilotage (clé client zwilling:leitstand_1201), import statique
 
 const STAND_TEXT = Object.freeze({
@@ -38,10 +39,11 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
 
 /** @param {{ repo?: object, gesten?: object, stamm?: object, ich?: object,
  *           start?: { modelle?, funktionen?, laufend? } }} props — `start` : l'état d'ouverture (bancs, rendu serveur). */
-export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null, netz = null, leitstand = null } = {}) {   // M9 (01.12) : `leitstand` (bancs : true / false ; hier : sans)
+export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null, netz = null, leitstand = null, qe = null, leitung = true } = {}) {   // M9 (01.12) : `leitstand` (bancs : true / false ; hier : sans)   // M9 (02.12) : `qe` (bancs) et `leitung` (la vue Team n'est montée que pour la Leitung, comme `darfEntscheiden` ; hier : sans)
   const [ich] = useState(() => ichVon(ichProp));
   const [netzAn] = useState(() => (netz === null ? tagesberichtNetzAn() : netz === true));   // clé AUS : rien de monté
   const [leitstandAn] = useState(() => (leitstand === null ? zwillingLeitstandAn() : leitstand === true));   // M9 (01.12) : clé AUS → rien de monté, aucune requête
+  const [qeAn] = useState(() => (qe === null ? qeSaisieAn() : qe === true));   // M9 (02.12) : clé AUS → rien de monté, aucune requête (hier : rien)
   const [modelle, setModelle] = useState(() => (start && Array.isArray(start.modelle) ? start.modelle : null));
   const [funktionen, setFunktionen] = useState(() => (start && Array.isArray(start.funktionen) ? start.funktionen : []));
   const [laufend, setLaufend] = useState(() => (start && Array.isArray(start.laufend) ? start.laufend : []));
@@ -127,9 +129,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const archivieren = (m, an) => nach(() => repo.schreiben({ ...m, archiviert: an }), an ? tt("Ablauf archiviert.") : tt("Ablauf wieder aktiv."));
   const starten = (m) => nach(() => gesten.starten({ modell: m, funktionen, anlass: anlass[m.id] || "", ich }), tt("Ablauf gestartet."));
 
+  const meldungP = meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null;   // M9 (02.12) : sortie de la liste pour Q-E (hier : en ligne)
   return (
     <div className="tb-stamm" data-anker="tagesbericht.ablauf">
-      {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+      {/* M9 (02.12) netz-qe-saisie : clé AN + Leitung, le bouton « Q-E anlegen » partage la PREMIÈRE case des enfants (avec la
+          Meldung) : clé AUS, la liste des enfants est celle d'hier, les useId (aria-controls) des voisins aussi (hier : la Meldung seule) */}
+      {qeAn && leitung === true ? <>{meldungP}<QeAnlegen repo={repo} onFertig={laden} /></> : meldungP}
       {netzAn ? <NetzVorschlaege darfEntscheiden modelle={modelle || []} funktionen={funktionen} ich={ich} gesten={gesten}
         onGestartet={laden} start={start && Array.isArray(start.vorschlaege) ? start.vorschlaege : null} /> : null}
       {leitstandAn ? <NetzLeitstand modelle={modelle || []} funktionen={funktionen} start={start && start.leitstand ? start.leitstand : null} /> : null}{/* M9 (01.12) : le Leitstand, sous les propositions (hier : rien) */}

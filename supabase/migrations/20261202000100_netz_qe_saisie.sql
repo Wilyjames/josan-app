@@ -8,7 +8,8 @@
 --
 -- UNE CLÉ read_from NEUVE, AUS (absente) : netz:qe_saisie_1202. Garde canonique :
 --   coalesce((select value->>'netz:qe_saisie_1202' from public.app_config where key='read_from'),'') = 'an'
--- La clé AUTORISE UNE ÉCRITURE : M3 l'allume, appelle UNE FOIS public.netz_qe_saisie_1202(), puis la rend « aus ».
+-- La clé AUTORISE UNE ÉCRITURE : M3 l'allume, la propriétaire clique UNE FOIS « Q-E anlegen » (onglet Abläufe, son propre
+-- compte : public.netz_qe_saisie_1202()), puis M3 la rend « aus ». Aucun appel au nom d'autrui.
 -- Un second appel ne change rien (idempotent) ; clé AUS : 55000 avant toute autre lecture, rien lu ni écrit.
 --
 -- POURQUOI UNE FONCTION APPELÉE (et non un corps de migration qui écrit) : (a) poser la migration n'écrit RIEN, quel que

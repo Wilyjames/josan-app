@@ -7,8 +7,9 @@ Schriftliche Entscheidung der Inhaberin (02.12, über M3): „Je ne veux pas sai
 exactement comme dans SAISIE-QE-QR.md, partie Q-E seulement, avec les ids qm_jahresbewertung, projekt_wochenstatus,
 altfall_klaerung, ausschreibung_angebot, steuer_finanzamt.“
 
-Die Migration legt **nichts** an. Sie bringt eine Funktion, `public.netz_qe_saisie_1202()`, die M3 **einmal** aufruft, solange der
-Schlüssel „an“ ist. Die Funktion schreibt **über die Türen der Bildschirme**, unverändert aufgerufen:
+Die Migration legt **nichts** an. Sie bringt eine Funktion, `public.netz_qe_saisie_1202()`, die die **Inhaberin selbst** mit **einem
+Klick** am Bildschirm aufruft (Abläufe › „Q-E anlegen“, ihr eigenes Konto), solange der Schlüssel „an“ ist. Niemand ruft sie im
+Namen eines anderen auf. Die Funktion schreibt **über die Türen der Bildschirme**, unverändert aufgerufen:
 
 | Bildschirm-Geste | Server-Tür | Was |
 |---|---|---|
@@ -51,35 +52,63 @@ Prüfungen, Versionen, Konflikte (PT409) und Rechte sind also die der Bildschirm
   - aktuelle Aufgaben ohne die der Liste: **6** (`projekt_altlasten_steuer`) und **5** (`ausschreibung_qm`) — SAISIE §2 „Avant de commencer“;
   - `neue_baustelle` / `jahresabschluss` / `nichtkonformitaet` existieren, nicht archiviert, mit **6 / 5 / 4** Schritten — SAISIE §4.
 
-## Schalter
-- **AUS** (fehlt, „aus“, jeder andere Wert als „an“): `netz_qe_saisie_1202()` antwortet **55000** vor jedem anderen Lesen; nichts
-  gelesen, nichts geschrieben.
-- **AN**: Leitung (`tagesbericht_ablauf_konto() = 'leitung'`, also `tagesbericht:modul`, `tagesbericht:ablauf`, sonder.vollzugriff),
-  sonst **42501**. Rechte: EXECUTE `authenticated`, `service_role`; nie `anon`. SECURITY DEFINER, `search_path = ''`.
-- Wie jeder `netz:*`-Schlüssel lässt „an“ die Inversen des Netzes ablehnen (55000): **nach dem Aufruf wieder „aus“**.
+### Grenzen (Revue M3, 02.12)
+- **(1) Wiederholung nach einer Stamm-Änderung blockiert.** Ändert die Leitung nach dem ersten Klick den Stamm einer der zwei
+  Funktionen (eine weitere aktuelle Aufgabe außerhalb der Liste, oder eine der 6 / 5 alten beendet), stimmt die Zählung 6 / 5 nicht
+  mehr: jeder weitere Klick antwortet **22023**, nichts geschrieben — auch für die Fristen, die noch fehlen (Fall `fristen_aus`).
+  Dann die fehlenden Fristen am Bildschirm setzen („Frist festlegen“) oder M9 fragen; die Vorbedingung nie umgehen.
+- **(2) Gleichnamige Aufgabe übersprungen.** Eine Aufgabe mit gleichem Titel in derselben Funktion — **auch archiviert** (z. B. ein
+  altes „SONSTIGES“ oder „SPEZIALE AUFGABEN“) — gilt als vorhanden und wird nicht neu angelegt. Der Bildschirm zeigt deshalb immer
+  `Aufgaben: n neu, m schon vorhanden` und beim ersten Klick, wenn `neu ≠ 12` oder `schon vorhanden > 0`, den orangen Hinweis
+  **„Bitte prüfen“** (Stamm › Aufgaben kontrollieren).
+- **(3) Anker auf archivierte Aufgabe.** Trägt ein bestehender Schritt von `neue_baustelle`, `jahresabschluss` oder
+  `nichtkonformitaet` einen Anker (`aufgabe_id`) auf eine inzwischen **archivierte** Aufgabe, lehnt `tagesbericht_ablauf_schreiben`
+  die neue Version ab (**22023**, „Aufgabe unbekannt, archiviert oder einer anderen Funktion“): alles oder nichts, nichts geschrieben.
+  Vorher am Bildschirm „Bearbeiten“ → „Verknüpfung lösen“ → „Speichern“, dann erneut klicken.
+- **(5) `gueltig_ab` nicht gefiltert.** Die Zählung 6 / 5 nimmt jede nicht archivierte Aufgabe ohne abgelaufenes Ende — auch eine,
+  die erst **in der Zukunft** beginnt (`gueltig_ab > heute`), wie die Liste „aktuell“ des Stamm-Bildschirms. Eine vorab angelegte
+  künftige Aufgabe zählt also mit (→ 22023).
 
-## Setzen (M3) — genaue Geste
+## Schalter
+- Schlüssel `netz:qe_saisie_1202`, **Server und Client** (gleicher Name):
+  - **Server** (`netz_qe_saisie_an`, `ETAT-CIBLE.json`): AUS (fehlt, „aus“, jeder andere Wert als „an“) → `netz_qe_saisie_1202()`
+    antwortet **55000** vor jedem anderen Lesen; nichts gelesen, nichts geschrieben. AN → Leitung
+    (`tagesbericht_ablauf_konto() = 'leitung'`, also `tagesbericht:modul`, `tagesbericht:ablauf`, sonder.vollzugriff), sonst **42501**.
+    Rechte: EXECUTE `authenticated`, `service_role`; nie `anon`. SECURITY DEFINER, `search_path = ''`.
+  - **Client** (`qeSaisieAn` in `src/modules/tagesbericht/schalter.js`, über `schalterAn`; `ETAT-CIBLE.md`): AUS → das Abläufe-Register
+    wie gestern, Byte für Byte, **keine** Anfrage. AN → für die Leitung (die Team-Ansicht ist nur für sie montiert, wie
+    `darfEntscheiden`) **ein** Knopf über den Ablaufvorlagen: „Q-E anlegen (12 Aufgaben, 5 Abläufe, 3 Ergänzungen)“.
+- Wie jeder `netz:*`-Schlüssel lässt „an“ die Inversen des Netzes ablehnen (55000): **nach dem Klick wieder „aus“**.
+
+## Der Knopf
+1. Klick → Bestätigung (Text, „Ja, Q-E anlegen“ / „Abbrechen“ — das Muster von „Nicht mehr verfolgen“); „Abbrechen“ ruft nichts.
+2. „Ja, Q-E anlegen“ → **ein** Aufruf `netz_qe_saisie_1202()` ohne Argumente (Dépôt `ablaufRepository.qeAnlegen`).
+3. Ergebnis: `Aufgaben: n neu, m schon vorhanden` · `Abläufe: …` · `Ergänzungen: …` · `Fristen: …` (oder „Fristen nicht angelegt,
+   weil die Fristen ausgeschaltet sind — nach dem Einschalten noch einmal klicken“). Beim ersten Klick, wenn `Aufgaben neu ≠ 12` oder
+   `schon vorhanden > 0`: oranger Hinweis „Bitte prüfen“ (`kf-chip orange` in `tb-hinweis`), siehe Grenze (2).
+4. Fehler in Klartext: 55000 „Die Q-E-Erfassung ist ausgeschaltet. Es wurde nichts geschrieben.“ · 42501 „Keine Berechtigung — nur
+   die Geschäftsführung kann Q-E anlegen. Es wurde nichts geschrieben.“ · 22023 „Voraussetzungen nicht erfüllt — es wurde nichts
+   geschrieben. (Ursache)“ · sonst „Q-E nicht angelegt — bitte erneut versuchen.“ Der Knopf bleibt.
+5. Danach: „Q-E angelegt“, deaktiviert — gelesen aus der (idempotenten) Antwort des Servers selbst, keine neue Lese-Anfrage. Nach
+   einem Neuladen erscheint der Knopf wieder (solange der Schlüssel an ist); ein zweiter Klick ändert nichts und zeigt „schon
+   vorhanden“ → „Q-E angelegt“, ohne „Bitte prüfen“ (der Hinweis gilt nur für den ersten Aufruf, der etwas geschrieben hat). Danach wird die Liste der Ablaufvorlagen mit der bestehenden Lesung neu geladen.
+- Nur Klassen des Bildschirms (`tb-ablauf`, `tb-ablauf-aktion`, `tb-knopf`, `tb-hinweis`, `tb-fehler`, `kf-chip orange`); kein CSS.
+
+## Setzen — genaue Geste: Schlüssel an → die Inhaberin klickt einmal → Schlüssel aus
+(« clé an → la propriétaire clique une fois → clé aus » ; kein Aufruf im Namen eines anderen Kontos.)
 Staging zuerst, dann Prod (getrennter GO).
-1. Migration einspielen (`20261202000100_netz_qe_saisie.sql`). Sie schreibt nichts.
-2. Prüfen: `select value->>'tagesbericht:ablauf', value->>'tagesbericht:fristen' from public.app_config where key = 'read_from';`
+1. (M3) Migration einspielen (`20261202000100_netz_qe_saisie.sql`); Client mit dem Knopf ausliefern. Beides schreibt nichts.
+2. (M3) Prüfen: `select value->>'tagesbericht:ablauf', value->>'tagesbericht:fristen' from public.app_config where key = 'read_from';`
    (`tagesbericht:ablauf` muss „an“ sein; ist `tagesbericht:fristen` nicht „an“, kommen die 5 Fristen später, siehe Schritt 6).
-3. Einschalten:
+3. (M3) Schlüssel an:
    `update public.app_config set value = value || '{"netz:qe_saisie_1202":"an"}'::jsonb where key = 'read_from';`
-4. **Einmal** aufrufen, im Namen eines Leitungs-Kontos (wie am Bildschirm; die Uuid wird beim Setzen gelesen und nirgends abgelegt):
-   ```sql
-   begin;
-   select set_config('request.jwt.claims',
-     json_build_object('sub', '<uuid des Leitungs-Kontos>', 'role', 'authenticated')::text, true);
-   select public.netz_qe_saisie_1202();
-   commit;
-   ```
-   (gleichwertig: aus einer angemeldeten Leitungs-Sitzung `rpc("netz_qe_saisie_1202")` ohne Argumente).
-   Erwartete Antwort beim ersten Mal: `aufgaben.neu = 12`, `ablaeufe.neu = 5`, `ergaenzt.neu = 3`, und `fristen.neu = 5`
-   (oder `fristen.fristen_aus = 5`, wenn `tagesbericht:fristen` aus ist). Bei 22023: nichts geschrieben — Meldung an M9.
-5. Ausschalten:
+4. (Inhaberin) Tagesberichte · Team → Abläufe → „Q-E anlegen (12 Aufgaben, 5 Abläufe, 3 Ergänzungen)“ → „Ja, Q-E anlegen“, **einmal**.
+   Erwartet: `Aufgaben: 12 neu, 0 schon vorhanden`, `Abläufe: 5 neu`, `Ergänzungen: 3 neu`, `Fristen: 5 neu` (oder „Fristen nicht
+   angelegt …“, wenn `tagesbericht:fristen` aus ist), dann „Q-E angelegt“. „Bitte prüfen“ oder ein Fehler: nichts erzwingen, M9 melden.
+5. (M3) Schlüssel aus:
    `update public.app_config set value = value || '{"netz:qe_saisie_1202":"aus"}'::jsonb where key = 'read_from';`
-6. (Nur wenn die Fristen in Schritt 4 `fristen_aus` waren) nach dem Einschalten von `tagesbericht:fristen`: Schritte 3–5 wiederholen;
-   Antwort `fristen.neu = 5`, alles andere `schon_da`.
+6. (Nur wenn die Fristen in Schritt 4 nicht angelegt wurden) nach dem Einschalten von `tagesbericht:fristen`: Schritte 3–5 wiederholen;
+   Ergebnis `Fristen: 5 neu`, alles andere „schon vorhanden“ (Grenze (1) beachten).
 7. Kontrolle (SAISIE §9): Stamm zeigt 12 bzw. 11 aktuelle Aufgaben; 5 neue Abläufe; `neue_baustelle` 7, `jahresabschluss` 6,
    `nichtkonformitaet` 5 Schritte. Danach können die Verbindungen S98, S99, F22, F23, F24 (`netz:draht_qe_1202`) aufgelöst werden.
 
@@ -106,3 +135,9 @@ AUS = 55000 und Zustand bytegleich; Nicht-Leitung 42501; falsche Vorbedingungen 
 E1…E5, X1…X3 an letzter Stelle (neue Version), alles andere unverändert (Aufgaben, 45 Abläufe, `app_state`); zweiter Aufruf = keine
 Änderung; `ablaufPruefen` für die 8 Modelle; `verdrahten` mit `drahtKatalog(true)`: S98, S99, F22, F23, F24 ohne
 `draht_ziel_unbekannt` / `draht_quelle_unbekannt`; keine Personennamen; Rechte, Form und Inverse.
+- `src/modules/tagesbericht/__tests__/netz-qe-saisie-knopf.test.jsx` — Schlüssel AUS: Abläufe bytegleich, kein Aufruf; AN + Leitung:
+  der Knopf; AN ohne Leitung: nichts; Schlüssel in ETAT-CIBLE.md / .json.
+- `src/modules/tagesbericht/__tests__/netz-qe-saisie-klick.test.jsx` — Klick → Bestätigung → ein Aufruf → Ergebnis → „Q-E angelegt“;
+  Fristen aus; „Bitte prüfen“; Fehlertexte; Dépôt `rpc("netz_qe_saisie_1202", {})`.
+- `src/modules/tagesbericht/__tests__/netz-qe-saisie-320-browser.test.js` — Chromium, 320 px: kein waagrechtes Scrollen (Knopf,
+  Bestätigung, Ergebnis mit „Bitte prüfen“).

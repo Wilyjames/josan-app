@@ -42,6 +42,7 @@ const GESPEICHERT_NICHT = "Ablauf nicht gespeichert — bitte erneut versuchen."
 const EMPFAENGER_NICHT = "Wer die Funktion trägt, konnte nicht gelesen werden.";
 const EINGETRAGEN_NICHT = "Die Weitergabe ist gesetzt, aber noch nicht im Ablauf eingetragen.";
 export const DEMO_TEXT = "Abläufe sind in der Demo nicht verfügbar.";
+const QE_NICHT = "Q-E nicht angelegt — bitte erneut versuchen.";   // M9 (02.12) netz-qe-saisie (hier : rien)
 /** Les clés lues par `liste()` : la chute de l'une d'elles est une erreur de lecture, pas une liste vide. */
 const LISTE_QUELLEN = Object.freeze(["state:ketten", "state:koordination"]);
 
@@ -80,6 +81,11 @@ export const ablaufRepository = Object.freeze({
    *  d'autre (décision du propriétaire du 25.11 ; aucun droit neuf). → { kette_id, nr, eingetragen, unveraendert } */
   weitergabeEintragen({ ketteId, nr } = {}) {
     return aufruf(EINGETRAGEN_NICHT, (supabase) => supabase.rpc("tagesbericht_ablauf_weitergabe_eintragen", { p_kette_id: ketteId || null, p_nr: Number(nr) || null }));
+  },
+  /** M9 (02.12) netz-qe-saisie : la fiche Q-E écrite UNE fois par le serveur (20261202000100), au clic de la Leitung (son JWT),
+   *  aucun argument. → { aufgaben, fristen, ablaeufe, ergaenzt, offen } | { fehler, code } (hier : rien) */
+  qeAnlegen() {
+    return aufruf(QE_NICHT, (supabase) => supabase.rpc("netz_qe_saisie_1202", {}));
   },
 });
 

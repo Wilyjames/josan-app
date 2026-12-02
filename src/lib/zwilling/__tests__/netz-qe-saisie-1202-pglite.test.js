@@ -232,10 +232,14 @@ describe("NETZ · 20261202000100 — la fiche Q-E par code", () => {
       ablaeufe: { neu: 0, schon_da: 5 }, ergaenzt: { neu: 0, schon_da: 3 } });
     expect(await stand()).toBe(vorher);
     // une Frist retirée par la Leitung n'est jamais reposée ; un Ablauf modifié par la Leitung n'est jamais réécrit
-    await q(`update public.tagesbericht_fristen set archiviert_am = now() where thema_id = (select id from public.tagesbericht_themen where titel = 'SONSTIGES' and funktion_id = $1)`, [PAS]);
+    // M9 (02.12) réserve (4) de M3 : une Aufgabe qui REÇOIT une Frist (Altfälle-Liste, monatlich 15) — hier : SONSTIGES, sans Frist, ne testait rien
+    const ALTFAELLE = "(select id from public.tagesbericht_themen where titel = 'Altfälle-Liste führen und nachverfolgen' and funktion_id = $1)";
+    expect((await q(`select count(*)::int n from public.tagesbericht_fristen where thema_id = ${ALTFAELLE} and archiviert_am is null`, [PAS]))[0].n).toBe(1);
+    await q(`update public.tagesbericht_fristen set archiviert_am = now() where thema_id = ${ALTFAELLE}`, [PAS]);
     await q("update public.tagesbericht_ablaeufe set name = 'Altfall (geändert)', version = version + 1 where id = 'altfall_klaerung'");
     const danach = await stand();
-    expect(await erfassen()).toMatchObject({ ablaeufe: { neu: 0, schon_da: 5 } });
+    expect(await erfassen()).toMatchObject({ fristen: { neu: 0, schon_da: 5 }, ablaeufe: { neu: 0, schon_da: 5 } });
+    expect((await q(`select count(*)::int n from public.tagesbericht_fristen where thema_id = ${ALTFAELLE} and archiviert_am is null`, [PAS]))[0].n).toBe(0);
     expect(await stand()).toBe(danach);
     await schalter("aus");
     expect(await erfassen()).toMatch(/^55000 /);
