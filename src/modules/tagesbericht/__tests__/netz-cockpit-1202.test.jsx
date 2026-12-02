@@ -70,12 +70,12 @@ describe("NETZ · Cockpit — clé client netz:cockpit_1202", () => {
     expect(await nachher(() => knopfIn(r, w[0], "ja").props.onClick())).toEqual([["tagesbericht_netz_vorschlag_entscheiden", { p_id: VORSCHLAEGE[0].id, p_stand: "angenommen" }]]);
     expect(gesten.starten).toHaveBeenCalledTimes(1);
     expect(gesten.starten.mock.calls[0][0].modell.id).toBe("urlaubsantrag");
+    w = karteVon(r, "warten");   // r2 (B2) : une carte traitée disparaît tout de suite — la suivante est en tête
+    expect(await nachher(() => knopfIn(r, w[0], "nein").props.onClick())).toEqual([["tagesbericht_netz_vorschlag_entscheiden", { p_id: VORSCHLAEGE[1].id, p_stand: "verworfen" }]]);
     w = karteVon(r, "warten");
-    expect(await nachher(() => knopfIn(r, w[1], "nein").props.onClick())).toEqual([["tagesbericht_netz_vorschlag_entscheiden", { p_id: VORSCHLAEGE[1].id, p_stand: "verworfen" }]]);
+    expect(await nachher(() => knopfIn(r, w[0], "ja").props.onClick())).toEqual([["netz_leitung_entscheiden", { p_ref: "pt_aaaaaaaaaaaa", p_wahl: "ja" }]]);
     w = karteVon(r, "warten");
-    expect(await nachher(() => knopfIn(r, w[2], "ja").props.onClick())).toEqual([["netz_leitung_entscheiden", { p_ref: "pt_aaaaaaaaaaaa", p_wahl: "ja" }]]);
-    w = karteVon(r, "warten");
-    expect(await nachher(() => knopfIn(r, w[3], "nein").props.onClick())).toEqual([["netz_leitung_entscheiden", { p_ref: "pt_bbbbbbbbbbbb", p_wahl: "nein" }]]);
+    expect(await nachher(() => knopfIn(r, w[0], "nein").props.onClick())).toEqual([["netz_leitung_entscheiden", { p_ref: "pt_bbbbbbbbbbbb", p_wahl: "nein" }]]);
     expect(onNeuLaden).toHaveBeenCalled();
   });
 
