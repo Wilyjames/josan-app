@@ -105,7 +105,8 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
       "netz_steuerung_zurueck(integer,text)", "netz_steuerung_zurueck(integer,text,uuid)", "netz_steuerung_versionen()"];
     for (const f of fns) { expect(f, f.s).toMatchObject({ d: true, c: ['search_path=""'], anon: false }); expect(f.auth, f.s).toBe(rpc.includes(f.s)); }
     expect(MIG.replace(/--[^\n]*/g, "")).not.toMatch(/create or replace function public\.netz_motor_|\bdelete\s+from\b|\btruncate\b|\bdrop\s/i);
-    for (const [n, src] of [["netz_motor_stufe", N480.includes("create or replace function public.netz_motor_stufe(") ? N480 : N13], ["netz_motor_leitung", B]]) {   // M9 (02.12) netz-schutz-erweitert : le corps en vigueur = 000480 s'il la pose (hier : N13)
+    const E0500 = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261202000500_netz_echt_anwenden.sql")) ? lies("migrations", "20261202000500_netz_echt_anwenden.sql") : "";   // M9 (02.12) netz-echt-anwenden : netz_motor_stufe redéfinie en dernier (une ligne ; banc netz-echt-anwenden-1202-pglite) (hier : N13)
+    for (const [n, src] of [["netz_motor_stufe", E0500 && koerper(E0500, "netz_motor_stufe") ? E0500 : N480.includes("create or replace function public.netz_motor_stufe(") ? N480 : N13], ["netz_motor_leitung", B]]) {   // M9 (02.12) netz-echt-anwenden : 000500 d'abord, puis 000480, puis 001300 (hier : N480 ?? N13)
       expect((await eins(`select prosrc s from pg_proc where proname = $1`, [n])).s, n).toBe(koerper(src, n));
     }
     // 003200 : corps de 001300 + UNE ligne de garde, rien d'autre ; même signature, mêmes droits

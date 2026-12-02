@@ -41,6 +41,10 @@ async function aufruf(generisch, rufen) {
   return data;
 }
 
+// M9 (02.12) netz-echt-anwenden : le texte du réseau en réel et automatique (décision écrite du 02.12) (hier : sans)
+export const NETZ_ECHT_TEXT_LEITUNG = "Das Netz läuft im Echtbetrieb: Abläufe starten und Schritte schließen automatisch. Geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei Ihnen.";
+export const NETZ_ECHT_TEXT_BUERO = "Das Netz läuft im Echtbetrieb: Abläufe starten und Schritte schließen automatisch. Geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei der Geschäftsführung.";
+
 export const netzRepository = Object.freeze({
   /** Les propositions ouvertes (Leitung et Büro). → [Vorschlag] | { fehler, code } */
   lesen() { return aufruf(NETZ_GELESEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlaege_lesen", {})); },
@@ -49,6 +53,8 @@ export const netzRepository = Object.freeze({
     return aufruf(ENTSCHIEDEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlag_entscheiden", { p_id: id || null, p_stand: stand || null }));
   },
   /** « Netz-Stand » (20261129900700, Leitung seule) : dernier passage, motif, compteurs (nombres). → Stand | { fehler, code } */
+  /** M9 (02.12) netz-echt-anwenden : { echt, automatisch } (20261202000500, clé netz:echt_anwenden_1202) (hier : sans) */
+  echtStatus() { return aufruf(NETZ_GELESEN_NICHT, (s) => s.rpc("netz_echt_status", {})); },
   stand() { return aufruf(STAND_NICHT, (s) => s.rpc("tagesbericht_netz_stand", {})); },   leitstand({ stichtag = null } = {}) { return aufruf("Leitstand des Netzes nicht lesbar.", (s) => s.rpc("netz_leitstand", { p_stichtag: stichtag || null })); },   // M9 (01.12) : le poste de pilotage (20261201002000, clé client zwilling:leitstand_1201 ; hier : sans)
 });
 

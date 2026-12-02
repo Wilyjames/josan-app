@@ -2522,6 +2522,16 @@
    "fiche": "docs/schalter/netz-perf-1202.md",
    "migration": "20261202000400_netz_perf_lauf.sql",
    "bemerkung": "02.12 (M9, lot netz-perf, demande de la propriétaire « ça ne doit pas ralentir l'app ») : AUS (clé absente) = le passage du moteur d'hier, un bloc, verrou d'horloge en attente (for update), netz_perf_lauf jamais écrite ; netz_perf_weiter() rend {lauf:'nichts'} sans rien lire d'autre. AN = (1) verrou d'horloge en skip locked (un second appel concurrent rend {lauf:'laeuft'}) ; (2) budget de 2 s par tranche : le passage s'arrête à l'élément suivant qui dépasse, garde phase, position, liste figée, compteurs, heure et jour du passage (netz_perf_lauf) et reprend à la tranche suivante (cron netz-perf-weiter chaque minute) — mêmes décisions, même ordre, mêmes plafonds, mêmes horodatages (banc netz-perf-1202 ④) ; (3) un geste wartet verrouillé par une décision de la Leitung n'est pas attendu (skip locked). Les index (000300) et les lectures réécrites (000310 : verlauf, Leitstand, fakt_da) sont SANS clé : sortie identique à l'octet. RESTE AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:echt_anwenden_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-echt-anwenden-1202.md",
+   "migration": "20261202000500_netz_echt_anwenden.sql",
+   "bemerkung": "02.12 (M9, lot netz-echt-anwenden, décision écrite de la propriétaire du 02.12, donnée dans la fenêtre de M3) : AUS (clé absente) = public.netz_echt_anwenden() et netz_echt_status() répondent 55000 avant toute autre lecture, rien écrit ; niveaux, verlauf et versions à l'octet d'hier. AN = M3 appelle UNE fois netz_echt_anwenden() (service_role) : la décision devient UNE version de netz_steuerung_versionen (wer « Eigentümerin, schriftliche Entscheidung 02.12 », grund = la citation, simulation_bericht = le rejeu des 4 semaines ; aucun uuid de personne), testmodus=false, stufe_max 3, stufen_standard 3 pour les quatre actions — défaut DYNAMIQUE (couche la moins précise de netz_motor_stufe : tout élément sans ligne, même créé plus tard, est à 3) ; §7 reste ≤ 1, paie 0 ; plafond par personne et jour inchangé ; un second appel ne crée rien. R5 ne cède que pour cette décision tracée dans la version en vigueur (netz_echt_standard_frei). Retour : netz_steuerung_zurueck(vorher_version, grund) par la Leitung, en un clic (descente). Clé client jumelle : la même (schalterAn, netzEchtAnzeigeAn) — le texte de « Vorschläge des Netzes » suit l'état effectif (réel ET automatique) ; AUS = texte d'hier. Peut rester AN après l'appel (appel idempotent ; le texte en dépend). Comme toute clé netz:*, « an » fait refuser les inverses du réseau."
   }
  ]
 }
