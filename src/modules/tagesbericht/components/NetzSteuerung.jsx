@@ -22,6 +22,10 @@ import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, 
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, standardFrei, globalFeldText, globalOptionen, STEUERUNG_TEXT,
   STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
 
+//  M9 (02.12) css-feinschliff P3 : le sous-titre h4 sous le h3 du bloc (.tb-ablauf-kopf>h3). Audit M3 : 16 px sous un h3 de 14 px,
+//  sans marge (le reset `.tb-modul :is(h1,h2,h3,h4,p){margin:0}` de tagesbericht.js, non modifiable ici), collé au bloc précédent.
+//  En ligne : --fs-sm (13 px sous un h3 de 14 ; 12 sous 13 à 1280), marge haute --sp-3. Banc : css-feinschliff-1202-chromium.test.js.
+const H4 = Object.freeze({ fontSize: "var(--fs-sm)", fontWeight: 650, lineHeight: 1.35, marginTop: "var(--sp-3)" });
 const GRUPPEN = Object.freeze([["global", "Global"], ["signale", "Signale"], ["ablaeufe", "Abläufe und Schritte"], ["funktionen", "Funktionen"]]);
 const zahlText = (x) => (x === null || x === undefined ? "—" : String(x));
 const diffText = (d) => (d === null || d === undefined ? "" : d > 0 ? ` (+${d})` : d < 0 ? ` (${d})` : " (=)");
@@ -271,7 +275,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                 </div>
               ) : null}
               <div data-anker="tagesbericht.netz.steuerung.versionen">
-                <h4>{tt("Versionen")}</h4>
+                <h4 style={H4}>{tt("Versionen")}</h4>
                 {!vz.length ? <p className="tb-hinweis">{tt("Noch keine Version über die Steuerung.")}</p> : null}
                 {vz.length ? <p className="tb-hinweis" data-steuerung-herkunft="versionen">{tt(STEUERUNG_TEXT.zahlen_browser_versionen)}</p> : null}{/* M9 (01.12) netz-steuerung-5 (b) (hier : sans) */}
                 {vz.map((v) => (
@@ -303,6 +307,7 @@ function mitStand(kurz, verlauf) {
 }
 
 // M9 (01.12) netz-simulationsbericht : styles INLINE (aucun CSS partagé) — une table simple, lisible à l'écran et à l'impression.
+//  M9 (02.12) css-feinschliff P3 : les jours non ouvrés en var(--tx-muted) (hier : #777, 4,48:1 sur blanc — sous 4,5).
 const ZELLE = Object.freeze({ border: "1px solid #ccc", padding: "2px 6px", textAlign: "right", whiteSpace: "nowrap" });
 const KOPF = Object.freeze({ ...ZELLE, textAlign: "left", fontWeight: 600 });
 const zelleText = (alt, neu) => (alt === neu ? String(neu) : `${neu} (${tt("bisher")} ${alt})`);
@@ -353,7 +358,7 @@ export function SimulationsBericht({ ansichten, echtFehler = false }) {   // M9 
   const t = aktiv.tabelle;
   return (
     <div data-anker="tagesbericht.netz.steuerung.bericht" data-netz-druck-bereich="">
-      <h4>{tt("Simulationsbericht (4 Wochen)")}</h4>
+      <h4 style={H4}>{tt("Simulationsbericht (4 Wochen)")}</h4>
       <p className="tb-hinweis" data-steuerung-herkunft="bericht">{tt(STEUERUNG_TEXT.zahlen_browser)}</p>
       {ansichten.length > 1 ? <p className="tb-hinweis" data-steuerung-bericht="simulation">{tt(BERICHT_ECHT_TEXT.simulation)}</p> : null}
       {echtFehler ? <p className="tb-hinweis" role="alert" data-steuerung-bericht="echt-fehler">{tt(BERICHT_ECHT_TEXT.fehler)}</p> : null}{/* M9 (01.12) netz-simulationsbericht-2 (4) : l'échec se dit (hier : la vue disparaissait sans un mot) */}
@@ -391,7 +396,7 @@ export function SimulationsBericht({ ansichten, echtFehler = false }) {   // M9 
               </thead>
               <tbody>
                 {t.zeilen.map((z) => (
-                  <tr key={z.tag} data-steuerung-bericht-tag={z.tag} style={z.werktag ? undefined : { color: "#777" }}>
+                  <tr key={z.tag} data-steuerung-bericht-tag={z.tag} style={z.werktag ? undefined : { color: "var(--tx-muted)" }}>
                     <th style={KOPF}>{z.text}</th>
                     {z.zellen.map((c, i) => <td key={t.spalten[i].rolle} style={ZELLE}>{zelleText(c.alt, c.neu)}</td>)}
                     <td style={{ ...ZELLE, fontWeight: 600 }}>{zelleText(z.summe.alt, z.summe.neu)}</td>

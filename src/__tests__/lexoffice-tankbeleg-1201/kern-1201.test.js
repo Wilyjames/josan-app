@@ -272,7 +272,8 @@ describe("index.ts : la colle mince", () => {
     const src = readFileSync(new URL("../../../supabase/functions/lexoffice-tankbeleg/index.ts", import.meta.url), "utf8");
     await expect(transformWithOxc(src, "index.ts", { lang: "ts" })).resolves.toBeTruthy();
     expect(src.match(/Deno\.serve\(/g)).toHaveLength(1);
-    expect(src).toContain('import { lauf, modus } from "./kern.js";');
+    expect(src).toContain('import { lauf, modus, schluesselAufloesen } from "./kern.js";');   // M9 (02.12) lexoffice-schluessel-app (hier : { lauf, modus })
+    expect(src).toContain('sb.rpc("lexoffice_api_schluessel_lesen")');   // M9 (02.12) : la clé de l'app, client service_role (hier : —)
     expect(src).toContain('p_modus: modus(env)');
     expect(src).toContain("p_adoption: e.adoption ?? null");
     expect(src).toContain("functions deploy lexoffice-tankbeleg --project-ref <ref du monde> --no-verify-jwt --use-api");

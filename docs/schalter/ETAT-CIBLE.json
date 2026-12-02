@@ -2552,6 +2552,16 @@
    "fiche": "docs/schalter/netz-cockpit-1202.md",
    "migration": "20261202000800_netz_echt_fortsetzen.sql",
    "bemerkung": "02.12 (M9, lot netz-cockpit-1202 r2, décision du coordinateur M3) : AUS (clé absente) = public.netz_echt_fortsetzen() répond 55000 avant toute autre lecture, rien écrit ; le bouton ▶ « Automatik fortsetzen » du Cockpit garde l'explication + l'ouverture de la Steuerung. AN = la Leitung (netz_steuerung_leitung), après confirmation dans le Cockpit et SEULEMENT en pause (version en vigueur testmodus = true ; sinon { schon_aktiv }, rien d'écrit), remet en UNE version neuve (art zurueck, zurueck_auf = la version de décision, grund « Im Cockpit fortgesetzt ») l'instantané EXACT de la version de décision ORIGINALE de la propriétaire (r3 : gardée dans la table neuve netz_echt_ursprung, écrite une fois, jamais déplacée — origine de netz_echt_entscheidung ; ou, si 20261202000520 est posée, appliquée et sa clé an, celle de netz_echt_alles si plus récente) ; aucun paramètre ; mêmes gardes que netz_echt_anwenden (clés préalables, R4) ; schutz_extra en union, lignes de niveau plafonnées par le garde-fou actuel (paie 0), une ligne absente de la décision prend son niveau de la dernière version réelle d'avant la pause, ≤ 1, jamais remontée ; idempotente ({ schon_aktiv }) ; les pointeurs de décision suivent la version neuve (« in Kraft » de 000520 ; 000510 le reconnaît par l'instantané de la version en vigueur) ; netz_motor_uhr.echt_seit remis à nul (R3a : le passage réel suivant est un départ neuf, sans rattrapage ni salve). Clé client jumelle : la même (schalter.js, netzEchtFortsetzenAn). Comme toute clé netz:*, « an » fait refuser les inverses du réseau. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lexoffice:schluessel_app_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lexoffice-schluessel-app-1202.md",
+   "migration": "20261202000700_lexoffice_schluessel_app.sql",
+   "bemerkung": "02.12 (M9, lot lexoffice-schluessel-app, demande de la propriétaire via M3 : saisir la clé API Lexoffice dans l'app) : AUS (clé absente) = lexoffice_schluessel_setzen / _status / _loeschen répondent 55000 avant toute lecture ; lexoffice_api_schluessel_lesen (service_role seul) rend null : la fonction de bord lexoffice-tankbeleg reste sur LEXOFFICE_API_KEY de l'Edge, sinon en mode TROCKEN (comportement d'hier). AN = GF / Administrator (sonder.vollzugriff, 42501 sinon) posent la clé au Vault (secret « lexoffice_api_schluessel », écriture seule ; rendu : gesetzt, 4 derniers caractères, date) ou la vident (la ligne du Vault reste) ; la fonction (kern 2026-12-02.5) l'utilise quand l'env est vide — l'env garde la priorité. Clé client jumelle : la même (lexofficeSchluesselAn, ETAT-CIBLE.md). RESTE AUS jusqu'au GO M3."
   }
  ]
 }

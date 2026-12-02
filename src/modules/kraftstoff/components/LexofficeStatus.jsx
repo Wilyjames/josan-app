@@ -14,6 +14,11 @@ import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, 
   lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
   betragLesen } from "../lexofficeStatus.js";
 
+//  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
+//  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
+//  marge verticale = l'écart entre les rangées de groupes. Une seule unité : le balisage d'hier, à l'octet (vor = "").
+const GRUPPE = { display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: "4px 6px", maxWidth: "100%", verticalAlign: "middle", margin: "3px 0" };
+
 //  huelle (revue M3, D2) : monté HORS de la phase « abgeschlossen » (Prüfung en cours, rouverte, refusée) — une ligne
 //  « Lexoffice: … » à part, rendue SEULEMENT s'il existe une ligne de suivi (sinon rien du tout).
 export default function LexofficeStatus({ belegId, name = "", drole = null, schreibRechte = null, toast = null, startFrage = false, huelle = false }) {   // startFrage : la confirmation de la 1re unité déjà ouverte (banc, rendu serveur)
@@ -57,26 +62,30 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const vor = mehrere ? tt("Teil") + " " + (i + 1) + ": " : "";
     const w = frage === i ? (felder || vorgaben(z, name)) : null;
     const weicht = w && bearbeitbar(z) && betragLesen(w.betrag) != null && Number(z.betrag_aktuell) !== betragLesen(w.betrag);
-    return (<Fragment key={i}>
+    const knopf = tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren");
+    const kern = (<>
       {" "}<span className={"kf-chip " + a.farbe} data-anker="kraftstoff.lexoffice-status" data-wert={a.farbe}>{vor}{tt(a.text)}</span>
-      {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{tt(a.geaendert)}</span></>}
-      {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt(a.abweichung)}</span></>}
-      {a.zurueckgezogen && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">{tt(a.zurueckgezogen)}</span></>}
-      {a.vorgefunden && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-vorgefunden">{tt(a.vorgefunden)}</span></>}
+      {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{vor + tt(a.geaendert)}</span></>}
+      {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{vor + tt(a.abweichung)}</span></>}
+      {a.zurueckgezogen && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">{vor + tt(a.zurueckgezogen)}</span></>}
+      {a.vorgefunden && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-vorgefunden">{vor + tt(a.vorgefunden)}</span></>}
       {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-freigeben" disabled={busy}
-        onClick={() => oeffnen(i)}>{tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren")}</button></>}
+        aria-label={vor ? vor + knopf : undefined} onClick={() => oeffnen(i)}>{knopf}</button></>}
+    </>);
+    return (<Fragment key={i}>
+      {mehrere ? <>{" "}<span data-teil={i + 1} style={GRUPPE}>{kern}</span></> : kern}
       {darf && frage === i && <span className="kf-lt-akt no-print" data-anker="kraftstoff.lexoffice-freigabe-frage">
-        <span className="hint" style={{ margin: 0 }}>{tt(erneut ? "Erneut an Lexoffice senden:" : freigabe ? "An Lexoffice senden:" : "Für Lexoffice korrigieren:")} {vor}{freigabeText(z)}</span>
-        {bearbeitbar(z) && <><label className="lbl">{tt("Bezeichnung")}
+        <span className={huelle ? undefined : "hint"} style={huelle ? FORM_INFO_IN_HINT : FORM_INFO}>{tt(erneut ? "Erneut an Lexoffice senden:" : freigabe ? "An Lexoffice senden:" : "Für Lexoffice korrigieren:")} {vor}{freigabeText(z)}</span>
+        {bearbeitbar(z) && <><label className="lbl" style={FORM_BEZEICHNUNG}>{tt("Bezeichnung")}
           <input className="inp" maxLength={80} value={w.bezeichnung} disabled={busy}
             onChange={(e) => setFelder({ ...w, bezeichnung: e.target.value.replace(/[\r\n]/g, " ") })} /></label>
-        <label className="lbl">{tt("Betrag (€)")}
+        <label className="lbl" style={FORM_BETRAG}>{tt("Betrag (€)")}
           <input className="inp" inputMode="decimal" value={w.betrag} disabled={busy}
             onChange={(e) => setFelder({ ...w, betrag: e.target.value })} /></label></>}
         {weicht && <span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt("weicht vom geprüften Betrag ab")}</span>}
-        <button className="bst-ok" data-anker="kraftstoff.lexoffice-freigeben" data-wert="bestaetigen" disabled={busy} onClick={() => tun(z)}>
+        <button className="bst-ok" style={FORM_KNOPF} data-anker="kraftstoff.lexoffice-freigeben" data-wert="bestaetigen" disabled={busy} onClick={() => tun(z)}>
           ✓ {tt(erneut ? "Erneute Freigabe bestätigen" : freigabe ? "Freigabe bestätigen" : "Korrektur speichern")}</button>
-        <button className="btn-ghost sm" disabled={busy} onClick={() => { setFrage(-1); setFelder(null); }}>✕ {tt("Abbrechen")}</button>
+        <button className="btn-ghost sm" style={FORM_KNOPF} disabled={busy} onClick={() => { setFrage(-1); setFelder(null); }}>✕ {tt("Abbrechen")}</button>
       </span>}
     </Fragment>);
   });
@@ -84,3 +93,13 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   if (!teile.some(Boolean)) return null;
   return <div className="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:{teile}</div>;
 }
+
+//  M9 (02.12) css-feinschliff P3 — le formulaire de confirmation (styles en ligne, aucune règle neuve) : l'encadré d'information
+//  prend sa ligne (flex-basis 100 %) ; Bezeichnung et Betrag partagent la ligne suivante (2:1, ils passent à la ligne sous ~24rem) ;
+//  les deux boutons s'alignent en bas, sur le bas des champs ; sous la ligne « Lexoffice: » (huelle, déjà un div.hint) l'encadré
+//  n'est plus un span.hint DANS un div.hint (hier : boîte dans la boîte). Banc : css-feinschliff-1202-chromium.test.js.
+const FORM_INFO = Object.freeze({ margin: 0, flex: "1 1 100%" });
+const FORM_INFO_IN_HINT = Object.freeze({ margin: 0, flex: "1 1 100%", minWidth: 0 });
+const FORM_BEZEICHNUNG = Object.freeze({ flex: "2 1 16rem" });
+const FORM_BETRAG = Object.freeze({ flex: "1 1 8rem" });
+const FORM_KNOPF = Object.freeze({ alignSelf: "flex-end" });

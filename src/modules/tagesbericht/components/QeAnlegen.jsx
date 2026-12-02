@@ -10,6 +10,10 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { QE_TEXT, qeFehlerText, qeErgebnis } from "../qeSaisie.js";
 
+//  M9 (02.12) css-feinschliff P4 : les lignes du résultat (Aufgaben, Abläufe, Ergänzungen, Fristen) étaient collées — le reset
+//  `.tb-modul p{margin:0}` ; une colonne flex à --sp-2 les sépare, sans règle neuve (hier : sans style). Vide → aucun effet.
+const MELDUNG = Object.freeze({ display: "flex", flexDirection: "column", gap: "var(--sp-2)" });
+
 /** @param {{ repo: { qeAnlegen: () => Promise<object> }, onFertig?: () => any }} props */
 export default function QeAnlegen({ repo, onFertig = null } = {}) {
   const [frage, setFrage] = useState(false);
@@ -47,7 +51,7 @@ export default function QeAnlegen({ repo, onFertig = null } = {}) {
             onClick={() => { setMeldung(null); setFrage(true); }}>{laeuft ? tt(QE_TEXT.laeuft) : tt(QE_TEXT.knopf)}</button>
         )}
       </div>
-      <div aria-live="polite" data-qe-meldung="">
+      <div aria-live="polite" data-qe-meldung="" style={MELDUNG}>
         {meldung && meldung.pruefen ? (
           <p className="tb-hinweis" role="alert" data-qe-pruefen=""><span className="kf-chip orange">{tt(QE_TEXT.pruefen)}</span>{" "}{tt(QE_TEXT.pruefen_text)}</p>
         ) : null}

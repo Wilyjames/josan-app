@@ -43,7 +43,7 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
             </span>
           ))}
         </div>
-        <div className="mx-nk-sum">
+        <div className="mx-nk-sum" style={{ flexShrink: 0 }}>{/* M9 (02.12) css-hotfix P1 : .mx-sh-b est une colonne flex qui défile, .mx-nk-sum a overflow:hidden → sans flexShrink:0 la boîte s'écrase et coupe son texte */}
           {punkte.length > 0 && <div>
             <small>
               {"Strecke"}

@@ -112,7 +112,7 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
             const istFrei = z.kategorie === "frei";   // déjà « frei » : seulement descendre (aucune confirmation)
             return (
               <div key={k} className="tb-ablauf-schritt" data-einstufung-element={k}>
-                <div className="tb-ablauf-name">{tt(ART_TEXT[z.art] || z.art)}: {umbrechbar(schutzListeTitel(z, modelle))}</div>
+                <div className="tb-ablauf-titel">{tt(ART_TEXT[z.art] || z.art)}: {umbrechbar(schutzListeTitel(z, modelle))}</div>{/* M9 (02.12) css-feinschliff P4 : le titre de l'élément se lit en premier (hier : tb-ablauf-name, 12 px, sous « Kategorie ») */}
                 <div className="tb-hinweis">
                   {tt(istFrei ? EINSTUFUNG_TEXT.frei : EINSTUFUNG_TEXT.neu)}
                   {!istFrei && z.vorher ? ` · ${tt(EINSTUFUNG_TEXT.veraltet)} (${tt(kategorieText(z.vorher))})` : ""}
@@ -121,7 +121,7 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
                 {e.text ? <p className="tb-hinweis">{e.text}</p> : (
                   <>
                     <label className="tb-feld">
-                      <span>{tt("Kategorie")}</span>
+                      <span className="tb-feld-label">{tt("Kategorie")}</span>{/* M9 (02.12) css-feinschliff P4 : libellé de champ, secondaire (hier : span nu, 14 px) */}
                       <JosanWahl className="tb-feld-text" name={`einstufung-${k}`} aria-label={`${tt("Kategorie")}: ${schutzListeTitel(z, modelle)}`} value={gewaehlt}
                         onChange={(ev) => { const v = ev.target.value; setWahl((w) => ({ ...w, [k]: v })); if (frage === k) setFrage(null); }}>
                         <option value="">{tt("— wählen —")}</option>

@@ -7,6 +7,8 @@
 //   ① MODE TROCKEN quand LEXOFFICE_API_KEY est absente/vide OU LEXOFFICE_MODUS = "trocken" : AUCUN appel réseau,
 //      le journal reçoit la FORME du payload (contactName remplacé par « <name> »), le résultat est « trocken »
 //      (jamais « gesendet »). Le staging n'a pas la clé : il ne parle jamais au vrai Lexware.
+//      M9 (02.12) lexoffice-schluessel-app : env vide → la clé saisie dans l'app, si elle existe (schluesselAufloesen,
+//      hier : env seule).
 //   ② voucher déjà créé (lexoffice_voucher_id posé) → on ne recrée JAMAIS : seul l'upload du fichier est rejoué.
 //   ③ pas encore de voucher et un essai précédent a existé (versuche > 1 : la réponse a pu se perdre après l'envoi)
 //      → d'abord GET /v1/voucherlist?…&voucherNumber=<n> : trouvé = on reprend son id, sans nouveau POST.
@@ -29,7 +31,7 @@ export const MWST_SATZ = 19;
 /** Doc « files » : 5 MB pour les fichiers de vouchers. */
 export const DATEI_MAX_BYTES = 5 * 1024 * 1024;
 export const DATEI_TYPEN = Object.freeze(["application/pdf", "image/jpeg", "image/png"]);
-export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-02.4";
+export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-02.5";   // M9 (02.12) lexoffice-schluessel-app : la clé saisie dans l'app (hier : 2026-12-02.4, env seule)
 /** Doc #api-rate-limits : « up to 2 requests per second » → au moins 500 ms entre deux appels. */
 export const PAUSE_MS = 600;
 // N7 / R3 (revues M3) : chaque appel — réponse ET lecture du corps — est coupé après ZEITLIMIT_MS (AbortController +
@@ -46,6 +48,25 @@ export function modus(env) {
   const key = String((env && env.LEXOFFICE_API_KEY) || "").trim();
   const m = String((env && env.LEXOFFICE_MODUS) || "").trim().toLowerCase();
   return !key || m === "trocken" ? "trocken" : "echt";
+}
+
+// M9 (02.12) lexoffice-schluessel-app : la clé API — l'env LEXOFFICE_API_KEY D'ABORD ; vide → celle que la propriétaire a
+// saisie dans l'app (Vault « lexoffice_api_schluessel », RPC lexoffice_api_schluessel_lesen, service_role seul, 20261202000700) ;
+// les deux vides → TROCKEN, comme hier (hier : env seule). RPC absente (migration pas encore jouée, ou son inverse) = pas
+// de clé de l'app ; toute autre erreur de lecture arrête le passage AVANT holen (aucune ligne réclamée, aucune marquée
+// trocken). La clé n'est jamais journalisée ni rendue.
+const RPC_FEHLT = new Set(["PGRST202", "42883"]);
+export async function schluesselAufloesen(env, lesen) {
+  const eigen = String((env && env.LEXOFFICE_API_KEY) || "").trim();
+  if (eigen || typeof lesen !== "function") return env;
+  let wert = "";
+  try {
+    const v = await lesen();
+    wert = typeof v === "string" ? v.trim() : "";
+  } catch (e) {
+    if (!(e && typeof e === "object" && RPC_FEHLT.has(String(e.code || "")))) throw e;
+  }
+  return wert ? { ...env, LEXOFFICE_API_KEY: wert } : env;
 }
 
 /** La catégorie : LEXOFFICE_CATEGORY_ID si c'est un uuid, sinon le défaut documenté. */

@@ -25,6 +25,7 @@ import { StellvertretendZeile, StellvertretendKontrolle } from "./BelegStellvert
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
 import { BelegAblehnenKnopf, AblehnungHinweis, AblehnungVerlauf } from "./BelegAblehnen.jsx"; import { BelegTeilannahmeKnopf } from "./BelegTeilannahme.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen (AUS : aucun bouton ; la trace n'existe qu'après un refus)
 import LexofficeStatus from "./LexofficeStatus.jsx"; import { lexofficeStatusAn, lexofficeName } from "../lexofficeStatus.js";   // M9 (01.12) lexoffice-tankbeleg : kraftstoff:lexoffice_status_1201 (AUS : rien de monté)
+import LexofficeSchluessel from "./LexofficeSchluessel.jsx"; import { lexofficeSchluesselAn } from "../lexofficeSchluessel.js";   // M9 (02.12) lexoffice-schluessel-app : lexoffice:schluessel_app_1202, GF / Admin (hier : rien de monté)
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
@@ -474,10 +475,12 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
         <section key={phase} className="sec" data-anker="kraftstoff.belege-phase">
           <div className="sec-h"><span className="sec-n">{ic}</span>
             <span className="sec-t">{tt(titel)} ({liste.length})</span></div>
-          {/* `sec-b` : la respiration commune a toutes les sections. */}
+          {/* `sec-b` : la respiration commune a toutes les sections. M9 (02.12) css-hotfix P2c : une phase qui porte un Beleg à
+               Teile prend `.kf-liste.ganz` (styles.js:3533) — pas de lucarne de 60 vh dans la page, « Beleg abschließen » reste
+               dans le défilement de la page ; sans Teile (clé AUS) : la classe d'aujourd'hui, à l'octet. */}
           <div className="sec-b">
             {liste.length
-              ? <div className="kf-liste">{liste.map((a) => (
+              ? <div className={"kf-liste" + (liste.some((a) => a.beleg && hatTeile(a.beleg)) ? " ganz" : "")}>{liste.map((a) => (
                   <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast}
                     drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} mitarbeiter={mitarbeiter} />
                 ))}</div>
@@ -643,6 +646,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.")}</div>
       </div>
     </section>
+    {lexofficeSchluesselAn() && istAdmin(drole) && <LexofficeSchluessel toast={toast} />}{/* M9 (02.12) lexoffice-schluessel-app : la clé API saisie dans l'app (hier : rien ; AUS = rien de rendu) */}
   </>);
 }
 import { TeilbelegePruefung, TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)
