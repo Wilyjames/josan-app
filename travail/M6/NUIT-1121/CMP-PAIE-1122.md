@@ -1124,3 +1124,8 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Mig 000520 + 000800 : staging 12:08Z, prod 12:32Z. Front prod 12:40Z. cmp paie IDENTIQUE à chaque étape, 0 erreur.
 - Clés prod : `netz:echt_anwenden_1202` AN → `netz_echt_anwenden()` v2 12:50Z ; `netz:echt_alles_1202` AN → `netz_echt_alles_anwenden()` v3 13:02Z (testmodus false ; nachtrag 3/kunde ; urlaub_antrag 1/paie ; neues_ablauf 1/neu) ; `netz:cockpit_1202` + `netz:echt_fortsetzen_1202` AN 13:18Z (1er essai STOP sur cmp CMP-E2 = disque plein 97 % ; nettoyé → 53 %, relancé, IDENTIQUE).
 - Moteur 13:15Z : 98 ms, 0 geste créé (pas de rattrapage, R3a).
+
+## M3 · 02.12 · « tout allumé » (13:54Z–14:06Z) — ordre écrit de la propriétaire 13:06Z
+- Analyse préalable des 5 clés livrées mais AUS (agent, lecture seule) → ALLUMÉ : `ui:responsive_gesamt` (audit 160 captures sans régression), `netz:perf_1202` + cron `netz-perf-weiter` (staging jobid 41, prod jobid 35 ; répond « nichts » hors passage), `geld_sicht.material`="ein" (aucun effet d'écran : les profils sans `material.miete_geld` voient déjà « — » ; abgleichen material true). cmp paie IDENTIQUE staging et prod.
+- NON allumés, avec raison : `todo:frist_erinnerung` (doublon du rappel serveur `notify:auto_taeglich` déjà AN : ~48 cloches/jour en double) ; `kraftstoff:rueckzahlung_ausnahme` (exception irréversible, sans retour → lot M9 « Ausnahme zurücknehmen » demandé, allumage ensuite).
+- Restent AUS par ordre de la propriétaire : planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, tagesbericht:datenschutz, planung:woche_archivieren ; netz:qe_saisie_1202 (geste unique fait) ; netz:testmodus_1201 aus = réel.
