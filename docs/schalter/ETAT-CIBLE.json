@@ -2492,6 +2492,16 @@
    "fiche": "docs/schalter/lexoffice-tankbeleg-1201.md",
    "migration": "20261201005100_kraftstoff_lexoffice_tankbeleg.sql, 20261201005110_kraftstoff_lexoffice_cron.sql, 20261201005120_kraftstoff_lexoffice_bearbeiten.sql, 20261201005130_kraftstoff_lexoffice_rueckzug.sql, 20261201005140_kraftstoff_lexoffice_revue.sql, 20261201005150_kraftstoff_lexoffice_uebernahme.sql",
    "bemerkung": "01.12 (M9, lot lexoffice-tankbeleg, décisions de la propriétaire via M3) : AUS (clé absente) = le déclencheur trg_96 sur kraftstoff_kv_eintraege n'enfile rien (une Prüfung reste ce qu'elle était), kraftstoff_lexoffice_holen rend [] et le tic pg_cron rend « aus » sans rien lire. AN = chaque VRAIE transition d'un Tankbeleg du miroir state:fuelreq vers « geprueft » enfile UNE ligne en « wartet_freigabe » (jamais l'historique, jamais deux envois) ; RIEN ne part avant la Freigabe humaine kraftstoff_lexoffice_freigeben (Kraftstoff-Manager, GF, Admin ; 42501 sinon ; 55000 sous AUS ; idempotente) ; re-Prüfung avant la Freigabe = l'état actuel, après = betrag_aktuell seul ; une fois libérée, la fonction de bord lexoffice-tankbeleg crée le voucher Lexware et monte les pièces — en mode TROCKEN (aucun appel réseau) tant que le secret LEXOFFICE_API_KEY manque. PRÉALABLE : le miroir kv_spiegel.fuelreq doit être « an » (sinon rien n'entre). Clé client jumelle kraftstoff:lexoffice_status_1201 (hors de ce fichier, ETAT-CIBLE.md). Bezeichnung et Betrag du voucher modifiables avant l'envoi (kraftstoff_lexoffice_bearbeiten, même garde, 55000 sous AUS). RESTE AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:qe_saisie_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-qe-saisie-1202.md",
+   "migration": "20261202000100_netz_qe_saisie.sql",
+   "bemerkung": "02.12 (M9, lot netz-qe-saisie, décision écrite de la propriétaire par M3 : la fiche Q-E créée par code) : AUS (clé absente) = netz_qe_saisie_1202() répond 55000 avant toute autre lecture, rien lu ni écrit. AN = la Leitung (tagesbericht_ablauf_konto() = leitung, sinon 42501) écrit UNE FOIS, par les portes des écrans (tagesbericht_stamm_schreiben, tagesbericht_frist_schreiben, tagesbericht_ablauf_schreiben, telles quelles) : 12 Aufgaben, 5 Fristen (si tagesbericht:fristen an), les Abläufe ausschreibung_angebot, qm_jahresbewertung, steuer_finanzamt, altfall_klaerung, projekt_wochenstatus, et un Schritt ajouté en dernier à neue_baustelle, jahresabschluss, nichtkonformitaet (nouvelle version). Idempotent ; tout ou rien (22023 sur précondition fausse). Geste : allumer, appeler une fois, remettre « aus ». Comme toute clé netz:*, « an » fait refuser (55000) les inverses du réseau. RESTE AUS."
   }
  ]
 }
