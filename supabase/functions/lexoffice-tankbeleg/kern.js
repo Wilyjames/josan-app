@@ -29,9 +29,14 @@ export const MWST_SATZ = 19;
 /** Doc « files » : 5 MB pour les fichiers de vouchers. */
 export const DATEI_MAX_BYTES = 5 * 1024 * 1024;
 export const DATEI_TYPEN = Object.freeze(["application/pdf", "image/jpeg", "image/png"]);
-export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-01.2";
+export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-01.3";
 /** Doc #api-rate-limits : « up to 2 requests per second » → au moins 500 ms entre deux appels. */
 export const PAUSE_MS = 600;
+// N7 (revue M3) : chaque appel est coupé après ZEITLIMIT_MS (AbortController) ; un passage ne LANCE plus d'appel au-delà
+// de LAUF_BUDGET_MS. Durée totale d'un passage ≤ budget + un appel (≈ 140 s) : sous le bail de holen (10 min) avec une
+// large marge, et sous la durée maximale d'une Edge Function. Aucun POST ne peut donc rester en vol après le bail.
+export const ZEITLIMIT_MS = 20_000;
+export const LAUF_BUDGET_MS = 120_000;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATUM_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -164,15 +169,31 @@ async function koerperLesen(res) {
 
 /** Le métronome d'un passage (doc #api-rate-limits : 2 requêtes/s) : deux appels sont toujours espacés d'au moins
  *  PAUSE_MS, à travers TOUS les auftraege d'un même passage. `jetzt` et `warte` sont injectables (banc). */
-export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promise((r) => setTimeout(r, ms)), budgetMs = LAUF_BUDGET_MS } = {}) {
   let naechst = -Infinity;
+  const start = jetzt();
   return {
+    jetzt,
+    /** N7 : reste-t-il le temps d'un appel complet (budget du passage) ? */
+    zeitFuer(ms) { return jetzt() + ms <= start + budgetMs; },
     async vor() {
       const w = naechst - jetzt();
       if (w > 0) await warte(w);
       naechst = jetzt() + PAUSE_MS;
     },
   };
+}
+
+/** N1 (revue M3) : un voucher trouvé par numéro est comparé à ce qui AURAIT été envoyé — montant (totalAmount de la
+ *  voucherlist) et contactName. Rend { betrag (ce que Lexware porte, ou null), name_abweichend, grund } ; JAMAIS le nom. */
+export function adoptionVergleich(treffer, daten) {
+  const dort = treffer && treffer.totalAmount != null ? inCent(treffer.totalAmount) : null;
+  const hier = inCent(daten.totalGrossAmount);
+  const betragAb = dort == null || dort !== hier;
+  const nameDort = treffer && typeof treffer.contactName === "string" ? treffer.contactName.trim() : null;
+  const nameAb = nameDort == null || nameDort !== String(daten.contactName || "").trim();
+  const teile = [betragAb ? (dort == null ? "betrag_unbekannt" : "betrag") : null, nameAb ? "name" : null].filter(Boolean);
+  return { betrag: dort == null ? null : zwei(dort), name_abweichend: nameAb, grund: ["uebernommen", ...teile].join("_") };
 }
 
 /**
@@ -186,14 +207,15 @@ export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promis
  * passage (2 req/s).
  * Rend { ergebnis: 'gesendet'|'trocken'|'fehler', klasse?, fehler?, voucher_id, hochgeladen: {<id>: …} (les NOUVELLES) }.
  */
-export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => null, protokoll = () => {}, takt = neuerTakt() }) {
+export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => null, protokoll = () => {}, takt = neuerTakt(), zeitlimitMs = ZEITLIMIT_MS }) {
   const key = String((env && env.LEXOFFICE_API_KEY) || "").trim();
   const md = modus(env);
   const ids = [...new Set((Array.isArray(auftrag.datei_ids) ? auftrag.datei_ids : []).map(String).filter(Boolean))];
   const schon = auftrag.hochgeladen && typeof auftrag.hochgeladen === "object" ? auftrag.hochgeladen : {};
   const neu = {};
   let voucherId = auftrag.lexoffice_voucher_id || null;
-  const aus = (x) => ({ voucher_id: voucherId, hochgeladen: neu, ...x });
+  let adoption = null;   // N1 : un voucher TROUVÉ (jamais créé par ce passage) — l'écran demande toujours de le vérifier
+  const aus = (x) => ({ voucher_id: voucherId, hochgeladen: neu, ...(adoption ? { adoption } : {}), ...x });
   let daten;
   try {
     daten = voucherDaten({ voucherNummer: auftrag.voucher_nummer, datum: auftrag.beleg_datum, betrag: auftrag.betrag,
@@ -208,10 +230,16 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
   }
 
   const rufe = async (url, init) => {
+    // N7 : plus de temps pour un appel complet dans ce passage → on n'appelle pas (le bail ne sera jamais dépassé)
+    if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return "zeit";
     await takt.vor();
-    try { return await f(url, init); } catch { return null; }   // réseau/délai : la réponse a pu se perdre
+    const ac = typeof AbortController === "function" ? new AbortController() : null;
+    const uhr = ac ? setTimeout(() => ac.abort(), zeitlimitMs) : null;
+    try { return await f(url, ac ? { ...init, signal: ac.signal } : init); } catch { return null; }   // réseau/délai/coupure : la réponse a pu se perdre
+    finally { if (uhr) clearTimeout(uhr); }
   };
   const scheitern = (res, koerper, schritt) => {
+    if (res === "zeit") return aus({ ergebnis: "fehler", klasse: "voruebergehend", fehler: schritt + ":zeit" });
     const status = res ? res.status : null;
     const r = aus({ ergebnis: "fehler", klasse: fehlerKlasse(status), fehler: schritt + ":" + fehlerText(status, koerper, key) });
     protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt, status, klasse: r.klasse });
@@ -239,19 +267,23 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
   if (!voucherId && (auftrag.suchen === true || Number(auftrag.versuche || 0) > 1)) {
     const q = new URLSearchParams({ voucherType: "purchaseinvoice", voucherStatus: "any", voucherNumber: daten.voucherNumber });
     const res = await rufe(`${LEXWARE_BASIS}/v1/voucherlist?${q.toString()}`, { method: "GET", headers: koepfe(key, false) });
-    const k = res ? await koerperLesen(res) : null;
-    if (!res || !res.ok) return scheitern(res, k, "suche");
+    const k = res && res !== "zeit" ? await koerperLesen(res) : null;
+    if (!res || res === "zeit" || !res.ok) return scheitern(res, k, "suche");
     const treffer = (k && Array.isArray(k.content) ? k.content : [])
       .filter((v) => v && v.voucherNumber === daten.voucherNumber && v.voucherType === "purchaseinvoice");
     if (treffer.length > 1) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "suche:mehrdeutig" });
-    if (treffer.length === 1) voucherId = treffer[0].id;
+    if (treffer.length === 1) {
+      voucherId = treffer[0].id;
+      adoption = adoptionVergleich(treffer[0], daten);
+      protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt: "uebernommen", grund: adoption.grund });
+    }
   }
 
   // ④ création, une seule fois.
   if (!voucherId) {
     const res = await rufe(`${LEXWARE_BASIS}/v1/vouchers`, { method: "POST", headers: koepfe(key, true), body: voucherJson(daten) });
-    const k = res ? await koerperLesen(res) : null;
-    if (!res || !(res.status === 200 || res.status === 201) || !k || typeof k.id !== "string") return scheitern(res, k, "voucher");
+    const k = res && res !== "zeit" ? await koerperLesen(res) : null;
+    if (!res || res === "zeit" || !(res.status === 200 || res.status === 201) || !k || typeof k.id !== "string") return scheitern(res, k, "voucher");
     voucherId = k.id;
     protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt: "voucher", status: res.status });
   }
@@ -263,8 +295,8 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
     // Content-Type multipart posé par fetch lui-même (avec la frontière) : ne pas l'écrire à la main.
     const res = await rufe(`${LEXWARE_BASIS}/v1/vouchers/${encodeURIComponent(voucherId)}/files`,
       { method: "POST", headers: koepfe(key, false), body: fd });
-    const k = res ? await koerperLesen(res) : null;
-    if (!res || !(res.status === 200 || res.status === 201 || res.status === 202)) return scheitern(res, k, "datei");
+    const k = res && res !== "zeit" ? await koerperLesen(res) : null;
+    if (!res || res === "zeit" || !(res.status === 200 || res.status === 201 || res.status === 202)) return scheitern(res, k, "datei");
     neu[id] = k && typeof k.id === "string" && /^[0-9a-f-]{36}$/i.test(k.id) ? k.id : true;
   }
   return aus({ ergebnis: "gesendet" });

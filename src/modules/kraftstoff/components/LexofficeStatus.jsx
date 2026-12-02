@@ -32,11 +32,12 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   const oeffnen = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
   const tun = async (z) => {
     const w = felder || vorgaben(z, name);
-    const fehler = bezeichnungFehler(w.bezeichnung) || betragFehler(w.betrag);
+    const mitFeldern = bearbeitbar(z);   // N4 : un voucher existe (ou cause passagère) → ni Bezeichnung ni Betrag
+    const fehler = mitFeldern ? (bezeichnungFehler(w.bezeichnung) || betragFehler(w.betrag)) : null;
     if (fehler) { if (toast) toast(tt(fehler)); return; }
     setBusy(true);
     try {
-      const aend = aenderungFuer(z, name, w);
+      const aend = mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null };
       if (z.status === "wartet_freigabe") await lexofficeFreigeben(belegId, z.teil_id || null, aend);
       else if (erneutFreigebbar(z)) await lexofficeErneutFreigeben(belegId, z.teil_id || null, aend);
       else await lexofficeBearbeiten(belegId, z.teil_id || null, aend);
@@ -55,7 +56,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const freigabe = z.status === "wartet_freigabe" || erneut;
     const vor = mehrere ? tt("Teil") + " " + (i + 1) + ": " : "";
     const w = frage === i ? (felder || vorgaben(z, name)) : null;
-    const weicht = w && betragLesen(w.betrag) != null && Number(z.betrag_aktuell) !== betragLesen(w.betrag);
+    const weicht = w && bearbeitbar(z) && betragLesen(w.betrag) != null && Number(z.betrag_aktuell) !== betragLesen(w.betrag);
     return (<Fragment key={i}>
       {" "}<span className={"kf-chip " + a.farbe} data-anker="kraftstoff.lexoffice-status" data-wert={a.farbe}>{vor}{tt(a.text)}</span>
       {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{tt(a.geaendert)}</span></>}
@@ -65,12 +66,12 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
         onClick={() => oeffnen(i)}>{tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren")}</button></>}
       {darf && frage === i && <span className="kf-lt-akt no-print" data-anker="kraftstoff.lexoffice-freigabe-frage">
         <span className="hint" style={{ margin: 0 }}>{tt(erneut ? "Erneut an Lexoffice senden:" : freigabe ? "An Lexoffice senden:" : "Für Lexoffice korrigieren:")} {vor}{freigabeText(z)}</span>
-        <label className="lbl">{tt("Bezeichnung")}
+        {bearbeitbar(z) && <><label className="lbl">{tt("Bezeichnung")}
           <input className="inp" maxLength={80} value={w.bezeichnung} disabled={busy}
             onChange={(e) => setFelder({ ...w, bezeichnung: e.target.value.replace(/[\r\n]/g, " ") })} /></label>
         <label className="lbl">{tt("Betrag (€)")}
           <input className="inp" inputMode="decimal" value={w.betrag} disabled={busy}
-            onChange={(e) => setFelder({ ...w, betrag: e.target.value })} /></label>
+            onChange={(e) => setFelder({ ...w, betrag: e.target.value })} /></label></>}
         {weicht && <span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt("weicht vom geprüften Betrag ab")}</span>}
         <button className="bst-ok" data-anker="kraftstoff.lexoffice-freigeben" data-wert="bestaetigen" disabled={busy} onClick={() => tun(z)}>
           ✓ {tt(erneut ? "Erneute Freigabe bestätigen" : freigabe ? "Freigabe bestätigen" : "Korrektur speichern")}</button>

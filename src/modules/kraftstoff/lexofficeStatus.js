@@ -19,6 +19,15 @@ export function lexofficeAnzeige(z) {
   if (!z || typeof z !== "object") return null;
   // revue M3 (005140) : un POST a pu partir → jamais « wird nicht gesendet », mais « in Lexoffice prüfen » (D1) ;
   // un trocken re-freigegeben attend la clé (D4)
+  // N1 (005150) : un voucher TROUVÉ dans Lexoffice et adopté n'est jamais « gesendet » en vert
+  if (z.adoptiert_am) {
+    const dort = z.betrag_lexoffice != null ? Number(z.betrag_lexoffice) : null;
+    const hier = Number(z.betrag_manuell != null ? z.betrag_manuell : z.betrag_gesendet);
+    const was = [dort == null ? "Betrag dort unbekannt" : dort !== hier ? "Betrag dort " + dort.toFixed(2).replace(".", ",") + " €" : null,
+      z.name_abweichend ? "Name dort abweichend" : null].filter(Boolean);
+    return { text: "In Lexoffice vorgefunden" + (was.length ? " (" + was.join(", ") + ")" : "") + " — bitte dort prüfen", farbe: "orange",
+      abweichung: null, geaendert: null, zurueckgezogen: z.zurueckgezogen_am ? "Nicht mehr angenommen — in Lexoffice prüfen" : null };
+  }
   if (z.status === "verworfen" && z.post_versucht)
     return { text: "Nicht mehr angenommen — in Lexoffice prüfen", farbe: "orange", abweichung: null, geaendert: null, zurueckgezogen: null };
   if (z.status === "wartet" && z.trocken_am)
@@ -70,7 +79,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
     try {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
-        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis").order("eingereiht_am", { ascending: false }).limit(2000);
+        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis,adoptiert_am,betrag_lexoffice,name_abweichend,pruefen_grund").order("eingereiht_am", { ascending: false }).limit(2000);
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       return stand.karte;
@@ -135,11 +144,17 @@ export function bearbeitbar(z) {
 export function imBail(z, jetzt = Date.now()) { return !!(z && z.lease_bis && Date.parse(z.lease_bis) > jetzt); }
 /** La cause d'un abandon se corrige-t-elle par le contenu ? Miroir de kraftstoff_lexoffice_korrigierbar (005140). */
 export function korrigierbar(fehler) {
-  return /^(daten:(name_fehlt|betrag_ungueltig|datum_ungueltig)$|datei:|voucher:(400|406|422):)/.test(String(fehler || ""));
+  return /^(daten:(name_fehlt|betrag_ungueltig)$|datei:|voucher:(400|406|422):)/.test(String(fehler || ""));   // N3 : datum_ungueltig retiré (005150)
+}
+/** N3 (005150) : ce qu'une re-Freigabe reprend — le contenu corrigeable, ou un abandon après des échecs passagers. */
+export function erneutMoeglich(fehler) {
+  const f = String(fehler || "");
+  return korrigierbar(f) || /^(voucher|datei|suche):(zeit$|netz:|401:|403:|408:|429:|5[0-9][0-9]:)/.test(f)
+    || f === "lauf:abgebrochen" || f === "ergebnis:unvollstaendig";
 }
 /** La reprise explicite (D4) : un Testlauf (trocken), ou un abandon dont la cause se corrige. */
 export function erneutFreigebbar(z) {
-  return !!z && !z.zurueckgezogen_am && !imBail(z) && (z.status === "trocken" || (z.status === "aufgegeben" && korrigierbar(z.letzter_fehler)));
+  return !!z && !z.zurueckgezogen_am && !imBail(z) && (z.status === "trocken" || (z.status === "aufgegeben" && erneutMoeglich(z.letzter_fehler)));
 }
 /** Le nom par défaut, dans l'ordre du serveur (kraftstoff_lexoffice_name, D7) : Anfrage.name → fiche Mitarbeiter → maName. */
 export function lexofficeName(a, mitarbeiter = []) {

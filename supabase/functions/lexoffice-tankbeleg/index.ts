@@ -5,7 +5,10 @@
 //
 // LIVRÉE PRÊTE, NI DÉPLOYÉE NI PLANIFIÉE. Gestes de la coordination, staging d'abord :
 //
-//   npx supabase functions deploy lexoffice-tankbeleg --project-ref <ref du monde> --use-api
+//   npx supabase functions deploy lexoffice-tankbeleg --project-ref <ref du monde> --no-verify-jwt --use-api
+//   (--no-verify-jwt OBLIGATOIRE : l'appel vient de pg_net, sans jeton d'utilisateur ; la fonction se garde elle-même par
+//    le bearer service_role comparé en temps constant — convention du projet, docs/BETRIEB-STAGING-MESSREGELN.md §3,
+//    push-dispatch. Revenir à la v1 (kern de 240c3c9065) si l'inverse de 20261201005140 est joué.)
 //   update public.kraftstoff_lexoffice_uhr set edge_url = 'https://<ref du monde>.supabase.co/functions/v1/lexoffice-tankbeleg' where id = 1;
 //   -- secret au Vault (nom lexoffice_tankbeleg_schluessel) = la valeur de SUPABASE_SERVICE_ROLE_KEY de la plateforme
 //   -- le job pg_cron « kraftstoff-lexoffice » (*/5) est posé par 20261201005110
@@ -59,6 +62,7 @@ Deno.serve(async (req: Request) => {
         const { error } = await sb.rpc("kraftstoff_lexoffice_ergebnis", {
           p_id: id, p_ergebnis: e.ergebnis, p_klasse: e.klasse ?? null, p_fehler: e.fehler ?? null,
           p_voucher_id: e.voucher_id ?? null, p_hochgeladen: e.hochgeladen ?? {},
+          p_adoption: e.adoption ?? null,   // 20261201005150 (N1) : un voucher TROUVÉ, comparé — jamais le nom
         });
         if (error) throw error;
       },
