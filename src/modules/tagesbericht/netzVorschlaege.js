@@ -254,11 +254,24 @@ const refus = (code, text) => ({ refus: { code, text } });
  * La GF accepte. → { angenommen: true, gestartet?: kette } | { refus } | { fehler }
  * Départ : le geste existant d'abord ; refusé ou en erreur, la proposition reste « offen » (rien n'est décidé).
  */
+// M9 (02.12) netz-cockpit-1202 r3 (ancien défaut, M3) : idempotence côté client par la clé de la proposition — un départ
+// réussi dont la décision n'a pas été écrite n'est JAMAIS relancé ; un nouveau clic ne fait que reporter la décision
+// (« Gestartet – Entscheidung wird nachgetragen »). Mémoire de la page seule (hier : un nouveau clic relançait gesten.starten).
+const NACHTRAGEN = new Map();   // id de la proposition → le départ déjà fait
+export const NACHTRAGEN_TEXT = "Gestartet – Entscheidung wird nachgetragen";
+export const NACHTRAGEN_KNOPF = "Entscheidung nachtragen";
+/** Le départ de cette proposition a-t-il réussi sans que la décision soit écrite ? */
+export function gestartetOhneEntscheidung(id) { return NACHTRAGEN.has(txt(id)); }
+/** Bancs : vider la mémoire. */
+export function _bancNachtragenLeeren() { NACHTRAGEN.clear(); }
+
 export async function annehmen({ vorschlag, modelle = [], funktionen = [], ich = {}, gesten, repo = netzRepository } = {}) {
   const v = vorschlag || {};
   if (!txt(v.id)) return refus("unbekannt", "Vorschlag unbekannt.");
   let gestartet = null;
-  if (v.tun === "starten") {
+  if (v.tun === "starten" && NACHTRAGEN.has(txt(v.id))) {   // r3 : déjà démarré — seulement la décision
+    gestartet = NACHTRAGEN.get(txt(v.id));
+  } else if (v.tun === "starten") {
     const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === txt(v.ablauf_id)) || null;
     if (!m || m.archiviert || m.archiviert_am) return refus("vorlage_fehlt", "Die Vorlage dieses Ablaufs fehlt oder ist archiviert — der Vorschlag bleibt offen.");
     if (!gesten || typeof gesten.starten !== "function") return { fehler: "Ablauf nicht gestartet." };
@@ -266,8 +279,13 @@ export async function annehmen({ vorschlag, modelle = [], funktionen = [], ich =
     if (!r || r.refus || istFehler(r)) return r || { fehler: "Ablauf nicht gestartet." };
     gestartet = r.kette || r;
   }
-  const e = await repo.entscheiden({ id: v.id, stand: "angenommen" });
-  if (istFehler(e)) return gestartet ? { ...e, gestartet } : e;
+  let e;
+  try { e = await repo.entscheiden({ id: v.id, stand: "angenommen" }); } catch { e = { fehler: "Entscheidung nicht gespeichert — bitte erneut versuchen.", code: null }; }
+  if (istFehler(e)) {
+    if (gestartet) NACHTRAGEN.set(txt(v.id), gestartet);   // r3
+    return gestartet ? { ...e, gestartet, nachtragen: true } : e;
+  }
+  NACHTRAGEN.delete(txt(v.id));
   return { angenommen: true, ...(gestartet ? { gestartet } : {}) };
 }
 

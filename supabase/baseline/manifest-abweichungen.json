@@ -2322,7 +2322,18 @@
     ],
     "20261202000800": [
       "funktion:netz_echt_fortsetzen()",
-      "koerper:netz_echt_fortsetzen()"
+      "koerper:netz_echt_fortsetzen()",
+      "constraint:netz_echt_ursprung.netz_echt_ursprung_art_check",
+      "constraint:netz_echt_ursprung.netz_echt_ursprung_pkey",
+      "constraint:netz_echt_ursprung.netz_echt_ursprung_version_check",
+      "index:netz_echt_ursprung_pkey",
+      "recht:netz_echt_ursprung anon",
+      "recht:netz_echt_ursprung authenticated",
+      "recht:netz_echt_ursprung service_role",
+      "spalte:netz_echt_ursprung.art",
+      "spalte:netz_echt_ursprung.festgehalten_am",
+      "spalte:netz_echt_ursprung.version",
+      "tabelle:netz_echt_ursprung"
     ]
   },
   "jamais": {

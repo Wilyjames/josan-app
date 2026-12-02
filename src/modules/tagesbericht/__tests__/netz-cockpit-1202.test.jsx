@@ -137,7 +137,8 @@ describe("NETZ · Cockpit — clé client netz:cockpit_1202", () => {
     r = zeichnen(el); finde(r, "data-cockpit-steuer", "pause")[0].props.onClick(); r = zeichnen(el);
     r.finde((k) => k.tag === "button" && k.props.className === "btn-prim")[0].props.onClick(""); await ruhe(); r = zeichnen(el);
     expect(r.allesText()).toContain("Pausieren ging nicht in einem Klick");
-    expect(onExperten).toHaveBeenLastCalledWith({ steuerung: true });
+    expect(onExperten).toHaveBeenLastCalledWith(expect.objectContaining({ steuerung: true }));   // r3 : + hinweis (le message redit au-dessus de la Steuerung)
+    expect(onExperten.mock.calls.at(-1)[0].hinweis).toContain("Pausieren ging nicht in einem Klick");
   });
 
   it("⑤ une lecture groupée, aucune requête par carte ; sans les clés des blocs : aucune lecture", async () => {
@@ -153,7 +154,7 @@ describe("NETZ · Cockpit — clé client netz:cockpit_1202", () => {
     expect(c.rufe).toEqual([]);
   });
 
-  it("⑤ coût : l'écran d'hier (toutes clés) fait 4 RPC du réseau au montage ; le Cockpit replié aussi 4", async () => {
+  it("⑤ coût : l'écran d'hier (toutes clés) fait 4 RPC du réseau au montage ; le Cockpit replié 4 (+ 1 avec l'Einstufung, r3)", async () => {
     const c = client({ ...LESEN, tagesbericht_netz_stand: {}, netz_leitstand: GF }); _bancNetzClientSetzen(c);
     const repo = { lesen: vi.fn(async () => M) }; const stamm = { stammLesen: vi.fn(async () => ({ funktionen: F })) };
     const gesten = { liste: vi.fn(async () => ({ ketten: LAUFEND })) };
@@ -168,7 +169,7 @@ describe("NETZ · Cockpit — clé client netz:cockpit_1202", () => {
     const repo2 = { lesen: vi.fn(async () => M) }; const stamm2 = { stammLesen: vi.fn(async () => ({ funktionen: F })) };
     const gesten2 = { liste: vi.fn(async () => ({ ketten: LAUFEND })) };
     zeichnen(createElement(AblaufVerwaltung, { ...P, repo: repo2, stamm: stamm2, gesten: gesten2 })); await ruhe(); await ruhe();
-    expect(c.rufe.map((x) => x[0]).sort()).toEqual(["netz_echt_status", "netz_leitung_lesen", "netz_steuerung_versionen", "tagesbericht_netz_vorschlaege_lesen"]);
+    expect(c.rufe.map((x) => x[0]).sort()).toEqual(["netz_echt_status", "netz_leitung_lesen", "netz_schutz_einstufung", "netz_steuerung_versionen", "tagesbericht_netz_vorschlaege_lesen"]);   // r3 : + l'Einstufung (netz:schutz_liste_1202 AN), dans le même Promise.all
     expect([repo2.lesen, stamm2.stammLesen, gesten2.liste].map((f) => f.mock.calls.length)).toEqual(tab);
   });
 

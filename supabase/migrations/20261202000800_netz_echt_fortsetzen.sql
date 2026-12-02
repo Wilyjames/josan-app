@@ -3,7 +3,10 @@
 -- CLIC, PAR LA LEITUNG (lot « m9/netz-cockpit-1202 » r2, M9 ; décision du coordinateur M3 du 02.12).
 -- BROUILLON M9 — POSÉ PAR M3 SEULEMENT, après son GO. Prérequis : 20261202000480, 000500, 000510 (posées telles quelles).
 -- 20261202000520 (netz_echt_alles) N'EST PAS un prérequis : elle est sondée à l'exécution (to_regclass / to_regprocedure,
--- SQL dynamique) ; ce fichier vaut avec ou sans elle, posée avant ou après lui.
+-- SQL dynamique) ; ce fichier vaut avec ou sans elle, posée avant ou après lui (bancs : avec la VRAIE 000520).
+-- r3 (réserves M3 sur r2) : (2) la décision ne dérive plus — l'ORIGINE (la version écrite par netz_echt_anwenden /
+-- netz_echt_alles_anwenden) est gardée dans une table neuve qui ne bouge jamais, seul le pointeur « en vigueur » suit ;
+-- (3) fortsetzen SEULEMENT en pause (la version en vigueur a testmodus = true), sinon { schon_aktiv } et rien d'écrit.
 --
 -- POURQUOI UNE RPC : avec les RPC existantes, le bouton ▶ ne peut pas faire le vrai travail — netz_steuerung_zurueck vers
 -- la version de la décision REMONTE (simulation exigée, sinon 55000), puis R5 y ramène le défaut à 1 ; netz_echt_anwenden
@@ -22,15 +25,22 @@
 --   · les gardes de netz_echt_anwenden (000500 + 000510 R4), mêmes codes, mêmes textes : netz:echt_anwenden_1202 « an »,
 --     moteur « an », netz:stufen_1201 « an », netz:testmodus_1201 pas forcé, netz:schutz_erweitert_1202 « an »,
 --     netz:echtbetrieb_freigabe « an » ;
---   · LA VERSION DE DÉCISION D : netz_echt_entscheidung.version (000500) ; si 000520 est posée, sa décision appliquée
---     (netz_echt_alles.version) et sa clé netz:echt_alles_1202 « an », la PLUS RÉCENTE des deux. Aucune : 55000
+--   · SEULEMENT EN PAUSE : la version en vigueur a testmodus = true (netz_motor_werte()). Sinon (réel, que la décision soit
+--     en vigueur ou que la Leitung l'ait baissée) : { schon_aktiv: true }, RIEN d'écrit — ni écrasement d'une baisse de la
+--     Leitung, ni remise de echt_seit ;
+--   · LA VERSION DE DÉCISION D = l'ORIGINE, jamais le pointeur : netz_echt_ursprung (table NEUVE, une ligne par décision,
+--     « entscheidung » / « alles », écrite UNE fois — au premier fortsetzen, ou ici à la pose si la décision est déjà
+--     appliquée — avant que le pointeur ne bouge ; jamais mise à jour). D = l'origine de netz_echt_entscheidung ; si 000520
+--     est posée, appliquée et sa clé netz:echt_alles_1202 « an », la PLUS RÉCENTE des deux origines. Aucune : 55000
 --     « Keine Entscheidung der Eigentümerin vorhanden » ; D sans instantané dans netz_steuerung_versionen : idem ;
 --   · l'instantané de D (netz_steuerung_versionen.werte / .stufen) est remis tel quel, comme netz_steuerung_zurueck le ferait
 --     SANS la ligne R5 : valeurs (clés connues seulement) ; schutz_extra = l'union (un garde-fou ajouté depuis ne tombe
 --     jamais) ; chaque ligne de niveau de l'instantané plafonnée par le garde-fou ACTUEL de l'élément (paie 0, §7 1, comme
---     zurueck) ; une ligne née APRÈS D garde son niveau, plafonnée à 1 (paie 0), jamais remontée (rendue dans nicht_exakt).
---     Aucune valeur au-dessus de la décision ne peut sortir d'ici : l'instantané EST la décision. La paie : 0 en ligne ;
---     sous 000520, son plafond (1, proposé seulement) reste celui de netz_motor_stufe — non touché ici.
+--     zurueck), le plafond étant celui de la décision remise : sous « alles » (000520) la paie ≤ 1 et un §7 ≤ 3 (le plafond de
+--     netz_motor_stufe_setzen sous la décision), sinon paie 0 et §7 1. Une ligne ABSENTE de D prend le niveau qu'elle avait
+--     dans la dernière version réelle d'avant la pause (testmodus = false), plafonné à 1 (paie 0), jamais au-dessus de son
+--     niveau actuel (rendue dans nicht_exakt) : une baisse de la Leitung tient d'un cycle à l'autre.
+--     Aucune valeur au-dessus de la décision ne peut sortir d'ici : l'instantané EST la décision.
 --   · UNE version neuve (art « zurueck », zurueck_auf = D, grund « Im Cockpit fortgesetzt », geaendert_von = la Leitung —
 --     comme toute version de la Steuerung —, wer nul, simulation_bericht = « ohne neue Simulation : l'instantané de D ») ;
 --     l'instantané d'avant gardé (netz_steuerung_ausgangslage), l'ancienne ligne versée dans le verlauf, version + 1.
@@ -42,26 +52,68 @@
 --     (netz_motor_werte()) : la condition redevient vraie d'elle-même, R5 cède comme juste après netz_echt_anwenden.
 --     Le cache de la transaction (netz_echt_frei_tx, 000510 F3) est vidé (et son tampon voit les écritures).
 --   · 000520 — netz_echt_alles_frei() s'éteint « pour de bon » dès qu'un zurueck POSTÉRIEUR à netz_echt_alles.version vise
---     une version d'AVANT elle (le pause du Cockpit). Pour que la décision compte de nouveau, le pointeur suit la version
---     qui la porte : netz_echt_alles.version := la version neuve (UPDATE d'une ligne ; vorher_version, angewendet_am
---     inchangés). De même netz_echt_entscheidung.version := la version neuve (la porte de 000520 exige « la décision du
---     02.12 appliquée et pas défaite par un retour d'avant elle »). L'instantané de la version neuve est celui de D :
---     un fortsetzen suivant repart d'elle, à l'identique. Rien n'est effacé : D reste dans l'historique (zurueck_auf = D).
---   · IDEMPOTENT : si l'état effectif égale déjà l'instantané de D (valeurs ET lignes de niveau) ET que la décision est en
---     vigueur (ci-dessus), réponse { schon_aktiv: true }, AUCUNE version.
+--     une version d'AVANT elle (le pause du Cockpit). Pour que la décision compte de nouveau, le POINTEUR « en vigueur » suit
+--     la version qui la porte : netz_echt_alles.version := la version neuve (UPDATE d'une ligne ; vorher_version,
+--     angewendet_am inchangés). De même netz_echt_entscheidung.version (la porte de 000520 exige « la décision du 02.12
+--     appliquée et pas défaite par un retour d'avant elle »). L'ORIGINE, elle, reste dans netz_echt_ursprung : chaque
+--     fortsetzen remet D, jamais la version d'un fortsetzen précédent. Rien n'est effacé (zurueck_auf = D).
+--     Cas voulu (M3) : si la Leitung a défait « alles » par un zurueck volontaire (sur la version d'avant elle), puis met en
+--     pause et fortsetzt, c'est la décision de la propriétaire (« alles ») qui revient.
+--   · IDEMPOTENT : hors pause, { schon_aktiv: true }, AUCUNE version (un double clic : le second voit le réel).
 --
 -- R3a (pas de rattrapage, pas de salve) : netz_motor_uhr.echt_seit := null. Le premier netz_motor_ticken réel suivant voit
 --   un départ réel NEUF, exactement comme après netz_echt_anwenden : l'échelle repart de zéro, les rappels / démarrages en
 --   attente d'avant la pause tombent (hinfaellig), l'arriéré part par tranches, plafonds par passage et par personne et jour
 --   inchangés. (Sans cela, une pause sans passage intermédiaire garderait echt_seit et rattraperait la pause.)
 --
--- Aucun droit sur un objet existant. Aucune table, aucune colonne. Aucun DELETE, DROP, TRUNCATE de données.
+-- UNE table neuve : public.netz_echt_ursprung (art « entscheidung » | « alles », version, festgehalten_am) — RLS sans
+--   policy, rien pour public / anon / authenticated, service_role lit ; tabellen_klassen « system ».
+-- Aucun droit sur un objet existant. Aucune colonne ajoutée à une table existante. Aucun DELETE, DROP, TRUNCATE de données.
 -- PAIE : aucune table de Lohn, Urlaub, Abwesenheit, Zeitbefund, Stundenzettel n'est lue ni écrite.
 -- Inverse : supabase/rollback/20261202000800_netz_echt_fortsetzen_inverse.sql (JAMAIS JOUÉ D'OFFICE ; 55000 tant que la
---   clé est « an » ; retire la seule fonction neuve ; versions, pointeurs et réglage restent).
+--   clé est « an » ; retire la seule fonction neuve ; la table des origines, versions, pointeurs et réglage restent).
 -- Fiche : docs/schalter/netz-cockpit-1202.md (« Fortsetzen in einem Klick »)
 -- Banc : src/lib/zwilling/__tests__/netz-echt-fortsetzen-1202-pglite.test.js
 -- =============================================================================
+
+-- (2) l'origine des décisions : écrite une fois, jamais mise à jour ---------------------------------------------------
+create table if not exists public.netz_echt_ursprung (
+  art              text primary key check (art in ('entscheidung', 'alles')),
+  version          int not null check (version >= 1),
+  festgehalten_am  timestamptz not null default now()
+);
+alter table public.netz_echt_ursprung enable row level security;
+revoke all on public.netz_echt_ursprung from public, anon, authenticated, service_role;
+grant select on public.netz_echt_ursprung to service_role;
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('netz_echt_ursprung', 'system', 'Netz (02.12) : die Version der ursprünglichen Entscheidung der Eigentümerin, die „Automatik fortsetzen“ wiederherstellt; einmal festgehalten.', null, 0)
+    on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
+      quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
+  end if;
+end
+$kl$;
+-- une décision déjà appliquée à la pose : son origine tout de suite (aucun fortsetzen n'a encore bougé un pointeur)
+do $ue$
+begin
+  if to_regclass('public.netz_echt_entscheidung') is not null then
+    execute $q$insert into public.netz_echt_ursprung (art, version)
+      select 'entscheidung', x.version from public.netz_echt_entscheidung x where x.id = 1 and x.version is not null
+      on conflict (art) do nothing$q$;
+  end if;
+end
+$ue$;
+do $ur$
+begin
+  if to_regclass('public.netz_echt_alles') is not null then
+    execute $q$insert into public.netz_echt_ursprung (art, version)
+      select 'alles', a.version from public.netz_echt_alles a where a.id = 1 and a.version is not null
+      on conflict (art) do nothing$q$;
+  end if;
+end
+$ur$;
 
 create or replace function public.netz_echt_fortsetzen()
 returns jsonb
@@ -73,10 +125,15 @@ as $$
 declare
   c_grund constant text := 'Im Cockpit fortgesetzt';
   v_wer uuid;
-  v_d0 int;          -- la décision du 02.12 (netz_echt_entscheidung, 000500)
-  v_a int;           -- la décision « alles » (netz_echt_alles, 000520), si posée, appliquée et sa clé « an »
-  v_d int;           -- la version de décision restaurée
+  v_p0 int;          -- le pointeur « en vigueur » de la décision du 02.12 (netz_echt_entscheidung, 000500)
+  v_pa int;          -- celui de « alles » (netz_echt_alles, 000520), si posée, appliquée et sa clé « an »
+  v_o0 int;          -- l'ORIGINE de la décision du 02.12 (netz_echt_ursprung)
+  v_oa int;          -- l'ORIGINE de « alles »
+  v_alles boolean := false;   -- la décision remise est « alles » (ses plafonds)
+  v_d int;           -- la version de décision restaurée = l'origine la plus récente
+  v_vor int;         -- la dernière version réelle d'avant la pause
   t public.netz_steuerung_versionen;
+  w public.netz_steuerung_versionen;
   e public.netz_motor_einstellungen;
   v_jetzt jsonb;
   v_ziel jsonb;
@@ -85,9 +142,9 @@ declare
   v_schutz text;
   v_st int;
   v_ist int;
+  v_alt int;
   v_plan jsonb := '[]'::jsonb;
   v_nicht jsonb := '[]'::jsonb;
-  v_in_kraft boolean;
   v_neu int;
 begin
   if not (coalesce((select value->>'netz:echt_fortsetzen_1202' from public.app_config where key='read_from'),'') = 'an') then
@@ -98,15 +155,14 @@ begin
   if not public.netz_echt_anwenden_an() then
     raise exception 'Die Entscheidung vom 02.12 ist nicht freigeschaltet (netz:echt_anwenden_1202)' using errcode = '55000';
   end if;
-  select y.version into v_d0 from public.netz_echt_entscheidung y where y.id = 1 for update;
+  select y.version into v_p0 from public.netz_echt_entscheidung y where y.id = 1 for update;
   if to_regclass('public.netz_echt_alles') is not null and to_regprocedure('public.netz_echt_alles_an()') is not null then   -- 000520 posée : sondée, jamais exigée
-    execute 'select case when public.netz_echt_alles_an() then (select a.version from public.netz_echt_alles a where a.id = 1) end' into v_a;
-    if v_a is not null then
+    execute 'select case when public.netz_echt_alles_an() then (select a.version from public.netz_echt_alles a where a.id = 1) end' into v_pa;
+    if v_pa is not null then
       execute 'select 1 from public.netz_echt_alles a where a.id = 1 for update';
     end if;
   end if;
-  v_d := greatest(v_d0, v_a);
-  if v_d is null then
+  if v_p0 is null and v_pa is null then
     raise exception 'Keine Entscheidung der Eigentümerin vorhanden' using errcode = '55000';
   end if;
   if not public.netz_motor_an() then
@@ -124,7 +180,26 @@ begin
   if not (coalesce((select value->>'netz:echtbetrieb_freigabe' from public.app_config where key='read_from'),'') = 'an') then
     raise exception 'Echtbetrieb nicht freigegeben: testmodus=false erst nach der schriftlichen Entscheidung (netz:echtbetrieb_freigabe)' using errcode = '55000';
   end if;
-  -- l'instantané de la décision : rien d'autre ne peut être remis
+  select * into e from public.netz_motor_einstellungen where id = 1 for update;
+  if e.id is null then
+    raise exception 'Einstellungen fehlen' using errcode = '55000';
+  end if;
+  v_jetzt := public.netz_motor_werte();
+  -- (3) SEULEMENT en pause : hors pause, rien d'écrit (ni baisse de la Leitung écrasée, ni echt_seit remis)
+  if (v_jetzt -> 'testmodus') is distinct from 'true'::jsonb then
+    return jsonb_build_object('schon_aktiv', true, 'version', e.version);
+  end if;
+  -- (2) l'origine : écrite UNE fois, avant que le pointeur ne bouge ; jamais mise à jour
+  if v_p0 is not null then
+    insert into public.netz_echt_ursprung (art, version) values ('entscheidung', v_p0) on conflict (art) do nothing;
+    select u.version into v_o0 from public.netz_echt_ursprung u where u.art = 'entscheidung';
+  end if;
+  if v_pa is not null then
+    insert into public.netz_echt_ursprung (art, version) values ('alles', v_pa) on conflict (art) do nothing;
+    select u.version into v_oa from public.netz_echt_ursprung u where u.art = 'alles';
+  end if;
+  v_d := greatest(v_o0, v_oa);
+  v_alles := v_oa is not null and v_oa = v_d;
   select * into t from public.netz_steuerung_versionen v where v.version = v_d;
   if t.version is null then
     raise exception 'Keine Entscheidung der Eigentümerin vorhanden (keine Momentaufnahme der Version %)', v_d using errcode = '55000';
@@ -132,11 +207,17 @@ begin
   if t.werte::text ~ '[0-9A-Fa-f]{8}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{12}' then
     raise exception 'Einstellungen ungültig: keine Kennung (uuid) in den Einstellungen' using errcode = '22023';
   end if;
-  select * into e from public.netz_motor_einstellungen where id = 1 for update;
-  if e.id is null then
-    raise exception 'Einstellungen fehlen' using errcode = '55000';
+  v_neu := e.version + 1;
+  -- le pointeur « en vigueur » suit la version neuve D'ABORD : les plafonds et le classement de paie de 000520 jugent
+  -- sous la décision remise (le cache de la transaction voit l'écriture)
+  if v_p0 is not null then
+    update public.netz_echt_entscheidung set version = v_neu where id = 1;
   end if;
-  v_jetzt := public.netz_motor_werte();
+  if v_pa is not null then
+    execute 'update public.netz_echt_alles set version = $1 where id = 1' using v_neu;
+  end if;
+  perform set_config('netz.echt_frei', '', true);
+  perform set_config('netz.echt_alles', '', true);
   -- les valeurs de D (clés connues), schutz_extra = l'union (comme netz_steuerung_zurueck) ; PAS de ligne R5 : c'est la décision
   v_extra := coalesce((select jsonb_agg(distinct y) from (
                select jsonb_array_elements(case when jsonb_typeof(t.werte -> 'schutz_extra') = 'array' then t.werte -> 'schutz_extra' else '[]'::jsonb end) y
@@ -144,34 +225,30 @@ begin
   select coalesce(jsonb_object_agg(k.key, k.value), '{}'::jsonb) into v_ziel
     from jsonb_each(t.werte) k where public.netz_motor_standard() ? k.key;
   v_ziel := v_ziel || jsonb_build_object('schutz_extra', v_extra);
-  -- les lignes de niveau de D, plafonnées par le garde-fou ACTUEL (comme netz_steuerung_zurueck)
+  -- les lignes de niveau de D, plafonnées par le garde-fou ACTUEL, au plafond de la décision remise
   for x in select y from jsonb_array_elements(t.stufen) y loop
     v_schutz := public.netz_motor_schutz_element(x ->> 'art', x ->> 'element');
-    v_st := least((x ->> 'stufe')::int, case when v_schutz = 'paie' then 0 when v_schutz is not null then 1 else 3 end);
+    v_st := least((x ->> 'stufe')::int, case when v_schutz = 'paie' then (case when v_alles then 1 else 0 end)
+                                             when v_schutz is not null then (case when v_alles then 3 else 1 end) else 3 end);
     v_ist := (select ms.stufe from public.netz_motor_stufen ms where ms.art = x ->> 'art' and ms.element = x ->> 'element' and ms.aktion = x ->> 'aktion');
     if v_ist is distinct from v_st then
       v_plan := v_plan || jsonb_build_object('art', x ->> 'art', 'element', x ->> 'element', 'aktion', x ->> 'aktion', 'stufe', v_st);
     end if;
   end loop;
-  -- une ligne née après D : jamais remontée (≤ 1, paie 0)
+  -- une ligne ABSENTE de D : le niveau de la dernière version réelle d'avant la pause, ≤ 1 (paie 0), jamais au-dessus d'aujourd'hui
+  select max(v.version) into v_vor from public.netz_steuerung_versionen v where v.version < e.version and (v.werte -> 'testmodus') = 'false'::jsonb;
+  select * into w from public.netz_steuerung_versionen v where v.version = v_vor;
   for x in select jsonb_build_object('art', ms.art, 'element', ms.element, 'aktion', ms.aktion, 'stufe', ms.stufe) from public.netz_motor_stufen ms
             where not (t.stufen @> jsonb_build_array(jsonb_build_object('art', ms.art, 'element', ms.element, 'aktion', ms.aktion))) loop
     v_schutz := public.netz_motor_schutz_element(x ->> 'art', x ->> 'element');
-    v_st := least((x ->> 'stufe')::int, case when v_schutz = 'paie' then 0 else 1 end);
+    v_alt := (select (y ->> 'stufe')::int from jsonb_array_elements(coalesce(w.stufen, '[]'::jsonb)) y
+               where y ->> 'art' = x ->> 'art' and y ->> 'element' = x ->> 'element' and y ->> 'aktion' = x ->> 'aktion' limit 1);
+    v_st := least(coalesce(v_alt, (x ->> 'stufe')::int), (x ->> 'stufe')::int, case when v_schutz = 'paie' then 0 else 1 end);
     if (x ->> 'stufe')::int is distinct from v_st then
       v_plan := v_plan || jsonb_build_object('art', x ->> 'art', 'element', x ->> 'element', 'aktion', x ->> 'aktion', 'stufe', v_st);
     end if;
     v_nicht := v_nicht || jsonb_build_object('art', x ->> 'art', 'element', x ->> 'element', 'aktion', x ->> 'aktion', 'stufe', v_st);
   end loop;
-  -- la décision est-elle en vigueur ? (000510 : le défaut de la version en vigueur ; 000520 : aucun retour d'avant elle depuis)
-  v_in_kraft := coalesce(public.netz_echt_standard_frei(), false)
-    and (v_a is null or not exists (select 1 from public.netz_steuerung_versionen v where v.art = 'zurueck' and v.version > v_a and v.zurueck_auf < v_a))
-    and (v_d0 is null or not exists (select 1 from public.netz_steuerung_versionen v where v.art = 'zurueck' and v.version > v_d0 and v.zurueck_auf < v_d0));
-  -- idempotent : déjà l'instantané de la décision, en vigueur → rien
-  if v_in_kraft and jsonb_array_length(v_plan) = 0
-     and not exists (select 1 from jsonb_each(v_ziel) k where (v_jetzt -> k.key) is distinct from k.value) then
-    return jsonb_build_object('schon_aktiv', true, 'version', e.version, 'entscheidung', v_d);
-  end if;
   -- l'instantané de la version d'avant (le point de retour du ⏸), puis les niveaux, puis les valeurs : UNE version
   perform public.netz_steuerung_ausgangslage();
   for x in select y from jsonb_array_elements(v_plan) y loop
@@ -181,19 +258,11 @@ begin
   insert into public.netz_motor_einstellungen_verlauf (version, werte, geaendert_am, geaendert_von, grund)
   values (e.version, e.werte, e.geaendert_am, e.geaendert_von, e.grund);
   update public.netz_motor_einstellungen
-     set werte = e.werte || v_ziel, version = e.version + 1, geaendert_am = now(), geaendert_von = v_wer, grund = c_grund
+     set werte = e.werte || v_ziel, version = v_neu, geaendert_am = now(), geaendert_von = v_wer, grund = c_grund
    where id = 1;
-  v_neu := e.version + 1;
   insert into public.netz_steuerung_versionen (version, art, werte, stufen, zurueck_auf, grund, geaendert_von, simulation_bericht)
   values (v_neu, 'zurueck', public.netz_motor_werte(), public.netz_steuerung_stufen_jetzt(), v_d, c_grund, v_wer,
           'Ohne neue Simulation: genau die Momentaufnahme der Entscheidung der Eigentümerin (Version ' || v_d::text || ') wiederhergestellt.');
-  -- la décision suit la version qui la porte (« in Kraft » de 000520 ; la porte de 000520) ; rien n'est effacé
-  if v_d0 is not null then
-    update public.netz_echt_entscheidung set version = v_neu where id = 1;
-  end if;
-  if v_a is not null then
-    execute 'update public.netz_echt_alles set version = $1 where id = 1' using v_neu;
-  end if;
   -- R3a : le prochain passage réel est un départ NEUF (pas de rattrapage de la pause, pas de salve)
   update public.netz_motor_uhr set echt_seit = null where id = 1;
   perform set_config('netz.echt_frei', '', true);

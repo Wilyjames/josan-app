@@ -9,7 +9,10 @@
 //      Stufe 3 du défaut pour un élément « frei ») ; la paie reste à 0 ; une ligne née après la décision n'est jamais
 //      remontée ; double clic : { schon_aktiv }, aucune version de plus ;
 //   ⑤ R3a : ⏸ puis ▶ sans passage intermédiaire → le passage réel suivant ne sonne pas (0 cloche), l'attente d'avant tombe ;
-//   ⑥ 000520 sondée : une décision « alles » PLUS RÉCENTE (table + clé simulées) est celle remise, son pointeur suit ;
+//   ⑥ la VRAIE 000520 : une décision « alles » PLUS RÉCENTE est celle remise (paie ≤ 1), son pointeur suit, son origine
+//      reste ; la branche spéciale de netz_steuerung_zurueck (retour volontaire avant « alles ») puis ⏸/▶ : « alles » revient ;
+//   r3 : l'ORIGINE (netz_echt_ursprung) ne bouge jamais ; hors pause rien d'écrit ; deux cycles ⏸/▶ avec une baisse de la
+//      Leitung entre les deux : la baisse tient ;
 //   ⑦ objets (SECURITY DEFINER, search_path '', authenticated seul) ; ⑧ inverse (55000 sous la clé ; rien effacé).
 //  DONNÉES INVENTÉES.
 // ============================================================
@@ -55,6 +58,7 @@ const KEYS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbe
 const ABL = [
   ["pruefung_folge", "Prüfung", [{ nr: 1, funktion_id: "verwaltung", titel: "Prüfen", frist_werktage: 0 }]],
   ["lohn_monat", "Monatsabschluss", [{ nr: 1, funktion_id: "verwaltung", titel: "Abschluss", frist_werktage: 0 }]],
+  ["lohn_abrechnung", "Lohnabrechnung", [{ nr: 1, funktion_id: "verwaltung", titel: "Lohn prüfen", frist_werktage: 0 }]],   // r3 : la paie SANS ligne (le défaut juge)
 ];
 const zustand = async () => ({
   versionen: (await H.eins("select count(*)::int n from public.netz_steuerung_versionen")).n,
@@ -62,6 +66,7 @@ const zustand = async () => ({
   stufen: (await H.q("select art, element, aktion, stufe from public.netz_motor_stufen order by 1, 2, 3")),
   entscheidung: (await H.eins("select version from public.netz_echt_entscheidung where id = 1")).version,
   uhr: await H.eins("select echt_seit from public.netz_motor_uhr where id = 1"),
+  ursprung: await H.q("select art, version from public.netz_echt_ursprung order by art"),
 });
 const stufeVon = async (k, a, n) => (await H.eins("select public.netz_motor_stufe($1, $2, $3, null, false) r", [k, a, n])).r;
 const einstufen = async (art, element) => {
@@ -124,7 +129,7 @@ describe("NETZ · netz-echt-fortsetzen — ③ ④ pause puis fortsetzen = la d�
   it("③ juste après netz_echt_anwenden : { schon_aktiv }, aucune version", async () => {
     expect(ent).toMatchObject({ version: 2, schon_angewendet: false });
     const vor = await zustand();
-    expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: 2, entscheidung: 2 });
+    expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: 2 });   // r3 : hors pause, rien d'écrit
     expect(await zustand()).toEqual(vor);
     expect((await stufeVon("starten", "pruefung_folge", 1)).stufe).toBe(3);
   });
@@ -177,7 +182,7 @@ describe("NETZ · netz-echt-fortsetzen — ③ ④ pause puis fortsetzen = la d�
 
   it("④ double clic : { schon_aktiv }, aucune version de plus", async () => {
     const vor = await zustand();
-    expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: 4, entscheidung: 4 });
+    expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: 4 });
     expect(await zustand()).toEqual(vor);
   });
 
@@ -194,7 +199,26 @@ describe("NETZ · netz-echt-fortsetzen — ③ ④ pause puis fortsetzen = la d�
       await H.schalter({ [k]: alt });
     }
     expect(await zustand()).toEqual(vor);
-    expect((await H.als("chefin", RPC)).version).toBe(6);
+    expect(await H.als("chefin", RPC)).toMatchObject({ version: 6, entscheidung: 2 });   // r3 : toujours l'ORIGINE
+  });
+
+  it("r3 (2)(3) : hors pause rien d'écrit (une baisse de la Leitung tient, echt_seit intact) ; deux cycles ⏸/▶ : l'origine reste D, la baisse d'une ligne née après D tient", async () => {
+    expect(await H.q("select art, version from public.netz_echt_ursprung")).toEqual([{ art: "entscheidung", version: 2 }]);
+    // la Leitung baisse la ligne née après D (1 → 0) pendant le réel
+    await H.q("update public.netz_motor_stufen set stufe = 0 where element = 'unbekannt_spaeter'");
+    await H.q("update public.netz_motor_uhr set echt_seit = now() - interval '3 days' where id = 1");
+    const vor = await zustand();
+    expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: 6 });
+    expect(await zustand()).toEqual(vor);   // ni version, ni ligne, ni echt_seit
+    for (let zyklus = 1; zyklus <= 2; zyklus += 1) {
+      expect(await H.als("chefin", "select public.netz_steuerung_zurueck(1, 'Im Cockpit pausiert', null) r"), `⏸ ${zyklus}`).toMatchObject({ zurueck_auf: 1 });
+      const r = await H.als("chefin", RPC);
+      expect(r, `▶ ${zyklus}`).toMatchObject({ schon_aktiv: false, entscheidung: 2, nicht_exakt: [{ element: "unbekannt_spaeter", stufe: 0 }] });
+      expect((await H.eins("select stufe from public.netz_motor_stufen where element = 'unbekannt_spaeter'")).stufe, `▶ ${zyklus}`).toBe(0);
+      expect((await H.eins("select public.netz_motor_werte() r")).r).toEqual(D.werte);
+      expect((await H.eins("select version from public.netz_echt_entscheidung where id = 1")).version).toBe(r.version);   // le pointeur suit
+      expect(await H.q("select art, version from public.netz_echt_ursprung")).toEqual([{ art: "entscheidung", version: 2 }]);   // l'origine ne bouge pas
+    }
   });
 });
 
@@ -235,31 +259,43 @@ describe("NETZ · netz-echt-fortsetzen — ⑤ R3a : pas de rattrapage, pas de s
   });
 });
 
-describe("NETZ · netz-echt-fortsetzen — ⑥ 000520 sondée (table et clé simulées)", () => {
-  it("⑥ une décision « alles » plus récente est celle remise, son pointeur suit ; clé « alles » AUS : la décision du 02.12", async () => {
-    await H.q(`create table if not exists public.netz_echt_alles (id int primary key check (id = 1), version int, vorher_version int, angewendet_am timestamptz)`);
-    await H.q("insert into public.netz_echt_alles (id) values (1) on conflict do nothing");
-    await H.q(`create or replace function public.netz_echt_alles_an() returns boolean language sql stable security definer set search_path = ''
-      as $$ select coalesce((select value->>'netz:echt_alles_1202' from public.app_config where key='read_from'),'') = 'an' $$`);
+describe("NETZ · netz-echt-fortsetzen — ⑥ la VRAIE 000520 (« alles »)", () => {
+  const frei = async () => (await H.eins("select public.netz_echt_alles_frei() r")).r;
+  const lohn = async () => Math.max(...(await Promise.all(AKT.map(async (k) => (await stufeVon(k, "lohn_abrechnung", 1)).stufe))));
+  it("⑥ « alles » plus récente : remise après ⏸ (paie ≤ 1, son pointeur suit, l'origine reste) ; la branche de netz_steuerung_zurueck ; cas voulu", async () => {
     await H.schalter({ "netz:echt_alles_1202": "an" });
-    // la décision « alles » appliquée : une version tracée, plus récente, d'un instantané distinct (simulé comme 000520 l'écrit)
-    const e = await H.eins("select version from public.netz_motor_einstellungen where id = 1");
-    const A = e.version + 1;
-    await H.q(`update public.netz_motor_einstellungen set werte = werte || '{"max_glocken_pro_lauf": 12}'::jsonb, version = $1 where id = 1`, [A]);
-    await H.q(`insert into public.netz_steuerung_versionen (version, art, werte, stufen, grund, wer)
-      values ($1, 'anwenden', public.netz_motor_werte(), public.netz_steuerung_stufen_jetzt(), 'banc alles', 'Eigentümerin, schriftliche Entscheidung 02.12')`, [A]);
-    await H.q("update public.netz_echt_alles set version = $1, vorher_version = $2, angewendet_am = now() where id = 1", [A, e.version]);
-    expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: A, entscheidung: A });
-    expect(await H.als("chefin", "select public.netz_steuerung_zurueck(1, 'Im Cockpit pausiert', null) r")).toMatchObject({ zurueck_auf: 1 });
-    const r = await H.als("chefin", RPC);
-    expect(r).toMatchObject({ schon_aktiv: false, version: A + 2, entscheidung: A });
-    expect((await H.eins("select public.netz_motor_werte() r")).r.max_glocken_pro_lauf).toBe(12);
-    expect((await H.eins("select version from public.netz_echt_alles where id = 1")).version).toBe(A + 2);
-    expect((await H.eins("select vorher_version from public.netz_echt_alles where id = 1")).vorher_version).toBe(e.version);
-    expect(await H.als("chefin", RPC)).toMatchObject({ schon_aktiv: true });
-    // clé « alles » AUS : la décision du 02.12 (son pointeur a suivi : même instantané)
-    await H.schalter({ "netz:echt_alles_1202": "aus" });
-    expect(await H.als("chefin", RPC)).toMatchObject({ schon_aktiv: true, entscheidung: A + 2 });
+    const a = await H.roh("select public.netz_echt_alles_anwenden() r");
+    expect(a).toMatchObject({ schon_angewendet: false, in_kraft: true });
+    const A = a.version;
+    expect(await frei()).toBe(true);
+    expect((await stufeVon("starten", "lohn_abrechnung", 1)).schutz).toBe("paie");
+    expect(await lohn()).toBe(1);   // la paie à 1 sous la décision (proposée seulement)
+    expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: A });   // en vigueur, réel : rien
+    // la branche spéciale : la Leitung revient VOLONTAIREMENT sur la version d'avant « alles » — le défaut 3 reste, « alles » s'éteint
+    const vorher = (await H.eins("select vorher_version v from public.netz_echt_alles where id = 1")).v;
+    const z = await H.als("chefin", "select public.netz_steuerung_zurueck($1, 'Zurück vor alles', null) r", [vorher]);
+    expect(z).toMatchObject({ zurueck_auf: vorher, mit_simulation: false });
+    expect((await H.eins("select public.netz_motor_werte() r")).r.stufen_standard).toEqual({ starten: 3, schliessen: 3, erinnern: 3, weitergeben: 3 });
+    expect(await frei()).toBe(false);
+    expect(await lohn()).toBe(0);
+    expect((await H.als("chefin", RPC)).schon_aktiv).toBe(true);   // réel : fortsetzen ne fait rien
+    // puis ⏸ + ▶ : la décision de la propriétaire (« alles ») revient — voulu (M3)
+    for (let zyklus = 1; zyklus <= 2; zyklus += 1) {
+      expect(await H.als("chefin", "select public.netz_steuerung_zurueck(1, 'Im Cockpit pausiert', null) r")).toMatchObject({ zurueck_auf: 1 });
+      expect(await frei()).toBe(false);
+      expect(await lohn()).toBe(0);
+      const r = await H.als("chefin", RPC);
+      expect(r, `▶ ${zyklus}`).toMatchObject({ schon_aktiv: false, entscheidung: A });
+      expect(await frei(), `▶ ${zyklus}`).toBe(true);
+      expect((await H.eins("select public.netz_echt_standard_frei() r")).r).toBe(true);
+      expect(await lohn(), `▶ ${zyklus}`).toBe(1);   // jamais plus que 1
+      expect((await H.eins("select version from public.netz_echt_alles where id = 1")).version).toBe(r.version);
+      expect((await H.eins("select vorher_version v from public.netz_echt_alles where id = 1")).v).toBe(vorher);
+      expect(await H.q("select art, version from public.netz_echt_ursprung order by art")).toEqual([{ art: "alles", version: A }, { art: "entscheidung", version: 2 }]);
+      expect(await H.als("chefin", "select public.netz_echt_status() r")).toMatchObject({ echt: true, automatisch: true, alles: true });
+    }
+    // l'origine « alles » est un instantané de 000520 : aucune ligne de paie au-dessus de 1
+    expect((await H.q("select stufe from public.netz_motor_stufen s where public.netz_motor_schutz_element(s.art, s.element) = 'paie'")).every((x) => x.stufe <= 1)).toBe(true);
   });
 });
 
@@ -270,6 +306,9 @@ describe("NETZ · netz-echt-fortsetzen — ⑦ objets, ⑧ inverse", () => {
         has_function_privilege('public', p.oid, 'execute') pub
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'netz_echt_fortsetzen'`);
     expect(r).toEqual({ prosecdef: true, proconfig: ['search_path=""'], pronargs: 0, auth: true, anon: false, srv: false, pub: false });
+    expect(await H.eins(`select has_table_privilege('authenticated', 'public.netz_echt_ursprung', 'select') a, has_table_privilege('anon', 'public.netz_echt_ursprung', 'select') n,
+        has_table_privilege('service_role', 'public.netz_echt_ursprung', 'update') u, (select relrowsecurity from pg_class where oid = 'public.netz_echt_ursprung'::regclass) rls`))
+      .toEqual({ a: false, n: false, u: false, rls: true });   // r3 : la table des origines — personne ne l'écrit hors de la fonction
   });
 
   it("⑧ inverse : 55000 sous la clé ; AUS → la fonction seule tombe, rien effacé", async () => {

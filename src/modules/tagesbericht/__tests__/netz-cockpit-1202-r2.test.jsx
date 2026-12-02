@@ -54,6 +54,7 @@ describe("NETZ · Cockpit r2 — ▶ Automatik fortsetzen", () => {
   });
 
   it("AN : confirmation, puis netz_echt_fortsetzen() sans argument ; le message ; « schon aktiv » ; 42501 / Steuerung aus en mots", async () => {
+    schalterLeserSetzen(() => ({ [NETZ_COCKPIT_SCHALTER]: "an" }));
     const c = client({ ...LESEN, netz_echt_fortsetzen: { schon_aktiv: false, version: 9, entscheidung: 7 } }); _bancNetzClientSetzen(c);
     const onExperten = vi.fn();
     const el = createElement(NetzCockpit, { an: { ...AN, fortsetzen: true }, onExperten, jetzt: JETZT, start: PAUSIERT });
@@ -113,6 +114,7 @@ describe("NETZ · Cockpit r2 — ▶ Automatik fortsetzen", () => {
 describe("NETZ · Cockpit r2 — fehlerAus : les deux 55000", () => {
   it("Probelauf / Steuerung aus reconnus au message ; tout autre refus à l'identique", () => {
     const g = "GENERISCH";
+    schalterLeserSetzen(() => ({ [NETZ_COCKPIT_SCHALTER]: "an" }));   // r3 : les nouveaux textes seulement sous la clé du Cockpit
     expect(fehlerAus({ code: "55000", message: "Zurücksetzen hebt Stufen oder Einstellungen an: nur mit Simulation (zuerst „Zurücksetzen simulieren“)" }, g))
       .toEqual({ fehler: PROBELAUF_TEXT, code: "55000", probelauf: true, hebt: true });
     expect(fehlerAus({ code: "55000", message: "Ohne aktuelle Simulation keine Übernahme: bitte zuerst „Simulieren“" }, g)).toEqual({ fehler: PROBELAUF_TEXT, code: "55000", probelauf: true });
@@ -132,6 +134,7 @@ describe("NETZ · Cockpit r2 — fehlerAus : les deux 55000", () => {
 
   it("⏸ : « Steuerung aus » le dit sans ouvrir la Steuerung ; « Probelauf » ouvre la Steuerung (comme r1)", async () => {
     const onExperten = vi.fn();
+    schalterLeserSetzen(() => ({ [NETZ_COCKPIT_SCHALTER]: "an" }));
     const el = createElement(NetzCockpit, { an: AN, onExperten, jetzt: JETZT, start: { vorschlaege: [], leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN } });
     _bancNetzClientSetzen(client({ ...LESEN, netz_steuerung_zurueck: { error: { code: "55000", message: "Die Steuerung des Netzes ist ausgeschaltet" } } }));
     let r = zeichnen(el); finde(r, "data-cockpit-steuer", "pause")[0].props.onClick(); r = zeichnen(el); ok(r).props.onClick(""); await ruhe(); r = zeichnen(el);
@@ -264,7 +267,10 @@ describe("NETZ · Cockpit r2 — réserves M3 (B1, B2, M1, L1–L6)", () => {
     expect(ohneTechnik("Auftrag 11111111-1111-4111-8111-111111111111 fertig")).toBe("Auftrag fertig");
     expect(ohneTechnik("Ref pt_0123456789ab")).toBe("Ref");
     expect(ohneTechnik("pt_kurz bleibt")).toBe("pt_kurz bleibt");
-    expect(ohneTechnik("Start: starten:S31:plan")).toBe("Start");
+    expect(ohneTechnik("starten:S31:plan")).toBe("");   // r3 (M3) : en tête et suivi d'un motif technique seulement
+    expect(ohneTechnik("Start: starten:S31")).toBe("Start: starten");   // pas en tête : la prose reste (seul « :S31 » collé tombe)
+    expect(ohneTechnik("Bitte starten: morgen früh")).toBe("Bitte starten: morgen früh");
+    expect(ohneTechnik("starten: morgen")).toBe("starten: morgen");
     expect(ohneTechnik("Glocke:S31")).toBe("Glocke");
     expect(cockpitSicht({ laufend: [], vorschlaege: [], leitung: null, echt: ECHT, heute: "2026-12-02" }).status).toBe("auto");
   });
