@@ -132,6 +132,9 @@ export function schutzVon(verlauf, werte, ablauf, nr, signal) {
   // comme netz_motor_schutz de 20261202000520 ; la catégorie vient du serveur (verlauf.schutz : table, classe paie gardée malgré
   // l'empreinte — F2 —, mots de paie de la décision) (hier : « extra » rendu avant la paie)
   if (allesFrei(verlauf) && teile.includes("paie")) return "paie";
+  // M9 (02.12) relecture M3 n° 6 (A) : sous la décision, un sujet NON CLASSÉ (« neu », transmis par verlauf.schutz) l'emporte ensuite,
+  // avant « extra », comme netz_motor_schutz de 20261202000520 (hier : « extra » d'abord, « neu » sans plafond)
+  if (allesFrei(verlauf) && teile.includes("neu")) return "neu";
   if (extra.some((x) => x != null && (x === ablauf || (nr != null && x === `${ablauf}#${nr}`) || x === signal))) return "extra";
   // M9 (02.12) netz-echt-anwenden F2 : sous la décision (standard_frei, qui exige netz:schutz_erweitert_1202 AN), un sujet ABSENT
   // de verlauf.schutz n'est pas classé : « neu » (≤ 1), comme netz_schutz_klasse_von — jamais le défaut 3 (hier : absent = aucun garde-fou)
@@ -175,7 +178,7 @@ export function stufeVon(verlauf, einstellung, { aktion, ablauf, nr = null, sign
   st = Math.min(st, max === null ? 1 : Math.max(0, Math.min(3, Math.round(max))));
   if (!stufenSchalter) st = Math.min(st, 1);
   const schutz = schutzVon(verlauf, w, ablauf, nr, signal);
-  if (schutz) st = Math.min(st, schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : (allesFrei(verlauf) ? 3 : 1));   // paie : niveau 0, ni proposé ; les autres garde-fous ≤ 1 — M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (schalter.alles), la paie ≤ 1, les autres sans plafond (hier : 0 / 1 toujours)
+  if (schutz) st = Math.min(st, schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : (allesFrei(verlauf) && schutz !== "neu" ? 3 : 1));   // relecture M3 n° 6 (A) : « neu » ≤ 1 aussi sous la décision   // paie : niveau 0, ni proposé ; les autres garde-fous ≤ 1 — M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (schalter.alles), la paie ≤ 1, les autres sans plafond (hier : 0 / 1 toujours)
   return { stufe: st, gewollt, schutz };
 }
 
@@ -189,7 +192,7 @@ export function einstellungVon(verlauf, roh) {
     .map((z) => {
       const aktion = AKTIONEN.includes(z.aktion) ? z.aktion : "alle";
       const schutz = elementSchutz(verlauf, werte, z.art, z.element);
-      const max = schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : schutz && !allesFrei(verlauf) ? 1 : 3;   // M9 (02.12) netz-echt-alles : le déclencheur du serveur sous la décision (hier : paie 0, garde-fou 1)
+      const max = schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : schutz && (!allesFrei(verlauf) || schutz === "neu") ? 1 : 3;   // relecture M3 n° 6 (A) : « neu » ≤ 1   // M9 (02.12) netz-echt-alles : le déclencheur du serveur sous la décision (hier : paie 0, garde-fou 1)
       return { art: z.art, element: z.element, aktion, stufe: Math.min(z.stufe, max), gewollt: z.stufe > max ? z.stufe : null, schutz };
     });
   return { werte, stufen };

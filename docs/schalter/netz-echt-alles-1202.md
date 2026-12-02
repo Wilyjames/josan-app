@@ -171,6 +171,25 @@ geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), v
   Buchstaben (Satzzeichen, Symbole, Pfeile, €, Piktogramme). Absichtliche Tricks wie « L-o-h-n », « L0hn » sind akzeptiert.
 - Bank ③: im Prod-Modell **keine** Änderung außerhalb Lohn.
 
+## Relecture M3 n° 6 (02.12): Struktur — nicht eingestuft = höchstens 1 (Entscheidung M3)
+Eine Wortliste wird nie vollständig. Deshalb gilt unter der Entscheidung zusätzlich:
+- **Nicht eingestuft (« neu ») = Stufe ≤ 1**: ein Ablauf, Schritt oder Signal ohne gültige Zeile in `netz_schutz_klassen` (keine
+  Zeile, oder Fingerabdruck veraltet: neuer Ablauf, geänderter/eingefügter Schritt, Umbenennung) bleibt auf 1, bis die Leitung ihn in
+  der « Einstufung » (`netz_schutz_einstufen`, bestehender Ablauf) als Nicht-Lohn einstuft — dann 3. Reihenfolge in
+  `netz_motor_schutz`: Lohn > « neu » > « extra » > Wörter/Tabelle. `netz_motor_stufe`, der Auslöser und
+  `netz_motor_stufe_setzen` deckeln « neu » auf 1 (AUS: dort war « neu » schon 1 — unverändert).
+- Die Wortliste bleibt **doppelte Sicherung**: ein als « frei » eingestuftes Element mit einem Lohn-Wort bleibt Lohn (≤ 1).
+- Prod-Modell (275 eingestufte Elemente): **keine** Änderung (Bank ③, ⑯); `materialbestellung` bleibt 3, Lohn ≤ 1.
+- Zwilling: `verlauf.schutz` liefert « neu » (der Server-Wert je Element); `schutzVon` gibt unter `schalter.alles` Lohn, dann « neu »
+  vor « extra » zurück, `stufeVon`/`einstellungVon` deckeln « neu » auf 1.
+- **Hinweis für die Leitung**: nach dem Einschalten bleiben neue oder geänderte Abläufe auf « Vorschlagen », bis sie eingestuft sind —
+  die « Einstufung » zeigt sie unter « offen ».
+- Gezielte Korrekturen: **G1** « Auslösemeldung auslösen » usw. bleiben Lohn (das Nomen wird vor dem Verb-Ausschluss geprüft);
+  **G2** Zuschläge mit schicht, wochenend, samstag(s), spaet, hoehen (Einzahl und Mehrzahl), Zuschläge bei MA, Nachtarbeit,
+  auszahlen (im SQL `zuschl(a|ae)g…`, P4 grün); **G3** Stunden, Std., Zeiten, Abschlag bei « MA »; Arbeitsstd; **M2** « payé(e)(s) »,
+  « primé(e)(s) » sind kein Lohn (vor der Akzententfernung neutralisiert); **F1** µ/μ → « u », Ω/Ω → « ohm » vor der Weißliste
+  (« 10 µF », « 10 kΩ » bleiben, eingestuft, auf 3).
+
 ## Zwilling, Kosten
 - `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):
   Lohn ≤ 1 und verfolgt, andere Garde-fous ohne Deckel. AUS: Antwort und Empreinte `stand` unverändert.

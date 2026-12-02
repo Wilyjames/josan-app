@@ -208,18 +208,19 @@ describe("NETZ · netz-echt-alles — ③ AN : 3 partout, la paie à 1", () => {
     console.log(`③ modèle prod : ${r.length / 4} éléments × 4 — ${drei} niveaux à 3 (dont ${geschuetzt} sous un garde-fou nommé), ${paie} niveaux de paie à 1`);
   });
 
-  it("③ créés APRÈS : un Ablauf non classé, une étape renommée (empreinte périmée), une étape ajoutée, un signal neuf, un geste sans sujet : 3 ; un Ablauf neuf de paie (mots) : 1", async () => {
+  it("③ (A, relecture M3 n° 6) créés APRÈS, NON CLASSÉS : un Ablauf neuf, une étape renommée (empreinte périmée), une étape ajoutée, un signal neuf, un geste sans sujet : « neu », ≤ 1 ; classés non-paie par la Leitung (Einstufung) : 3 ; un Ablauf neuf de paie (mots) : 1 même classé « frei »", async () => {
     await H.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
       ('banc_neu', 'Fotodokumentation', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Fotos ablegen","frist_werktage":1}]'),
       ('banc_kunde', 'Angebot an den Kunden', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Angebot schicken","frist_werktage":1}]'),
       ('banc_lohn', 'Löhne überweisen', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Überweisung","frist_werktage":1}]')`);
     // l'étape 1 renommée : son empreinte ne correspond plus au classement (« neu ») ; une étape 4 ajoutée, jamais classée
     await H.q(`update public.tagesbericht_ablaeufe set schritte = jsonb_set(schritte, '{0,titel}', '"Umbenannt im Banc"') || '[{"nr":4,"funktion_id":"verwaltung","titel":"Nachfassen","frist_werktage":1}]'::jsonb where id = 'problem_baustelle'`);
-    for (const [a, n, s] of [["banc_neu", null, null], ["banc_neu", 1, null], ["banc_kunde", 1, null], ["problem_baustelle", 1, null], ["problem_baustelle", 4, null], [null, null, "regel:banc_neu"], [null, null, null], ["banc_neu", 1, "glocke:s98_qe"]]) {
-      for (const k of AKT) expect((await H.eins("select public.netz_motor_stufe($1, $2, $3, $4, false) r", [k, a, n, s])).r, J([k, a, n, s])).toMatchObject({ stufe: 3, darf_3: true });
+    const NEU = [["banc_neu", null, null], ["banc_neu", 1, null], ["banc_kunde", 1, null], ["problem_baustelle", 1, null], ["problem_baustelle", 4, null],
+      [null, null, "regel:banc_neu"], [null, null, "regel:paiement_fournisseur"], [null, null, null], ["banc_neu", 1, "glocke:s98_qe"]];
+    for (const [a, n, s] of NEU) {
+      for (const k of AKT) expect((await H.eins("select public.netz_motor_stufe($1, $2, $3, $4, false) r", [k, a, n, s])).r, J([k, a, n, s])).toMatchObject({ stufe: 1, schutz: "neu", darf_3: false });
     }
-    expect((await H.eins("select public.netz_motor_stufe('starten', 'banc_neu', 1, null, false) r")).r.schutz).toBe("neu");   // toujours nommé « neu » (Einstufung)
-    expect((await H.eins("select public.netz_motor_stufe('starten', 'banc_kunde', 1, null, false) r")).r.schutz).toBe("kunde");
+    expect((await H.eins("select public.netz_motor_stufe('starten', 'problem_baustelle', 2, null, false) r")).r).toMatchObject({ stufe: 3 });   // l'étape classée, intacte : 3
     // la base (sans 000520) : les mêmes éléments restent à 1
     await B.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
       ('banc_neu', 'Fotodokumentation', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Fotos ablegen","frist_werktage":1}]') on conflict do nothing`);
@@ -228,6 +229,24 @@ describe("NETZ · netz-echt-alles — ③ AN : 3 partout, la paie à 1", () => {
     // l'Einstufung montre toujours la paie et le non classé : elle sert à repérer la paie
     const e = await H.als("chefin", "select public.netz_schutz_einstufung() r");
     expect(e.offen.map((z) => `${z.art}:${z.element}`)).toEqual(expect.arrayContaining(["ablauf:banc_neu", "ablauf:banc_lohn"]));
+    // la Leitung classe (le flux existant, netz_schutz_einstufen) : non-paie ⇒ 3 ; « frei » sur un Ablauf de paie ⇒ reste 1
+    const einstufen = (art, el, kat) => H.als("chefin", "select public.netz_schutz_einstufen($1, $2, $3, 0, true, 'Banc A, relecture M3 n° 6') r", [art, el, kat]);
+    for (const [art, el, kat] of [["ablauf", "banc_neu", "frei"], ["schritt", "banc_neu#1", "frei"], ["ablauf", "banc_kunde", "kunde"], ["schritt", "banc_kunde#1", "plan"],
+      ["signal", "regel:banc_neu", "frei"], ["signal", "regel:paiement_fournisseur", "frei"], ["ablauf", "banc_lohn", "frei"], ["schritt", "banc_lohn#1", "frei"]]) {
+      expect(await einstufen(art, el, kat), `${art}:${el}`).toMatchObject({ kategorie: kat, version: 1 });
+    }
+    for (const [a, n, s, schutz] of [["banc_neu", null, null, null], ["banc_neu", 1, null, null], ["banc_kunde", 1, null, "kunde"], [null, null, "regel:banc_neu", null],
+      [null, null, "regel:paiement_fournisseur", null]]) {
+      for (const k of AKT) expect((await H.eins("select public.netz_motor_stufe($1, $2, $3, $4, false) r", [k, a, n, s])).r, J([k, a, n, s])).toMatchObject({ stufe: 3, schutz, darf_3: true });
+    }
+    for (const k of AKT) expect((await H.eins("select public.netz_motor_stufe($1, 'banc_lohn', 1, null, false) r", [k])).r, k).toMatchObject({ stufe: 1, schutz: "paie" });
+    // une étape MODIFIÉE dans un Ablauf classé redevient « neu » (≤ 1) ; problem_baustelle#1 (renommée) et #4 (ajoutée) le restent
+    const geaendert = await inTx(db, async () => {
+      await H.q(`update public.tagesbericht_ablaeufe set schritte = jsonb_set(schritte, '{0,titel}', '"Fotos ablegen und benennen"') where id = 'banc_neu'`);
+      return (await H.eins("select public.netz_motor_stufe('starten', 'banc_neu', 1, null, false) r")).r;
+    });
+    expect(geaendert).toMatchObject({ stufe: 1, schutz: "neu" });
+    for (const n of [1, 4]) expect((await H.eins("select public.netz_motor_stufe('starten', 'problem_baustelle', $1, null, false) r", [n])).r).toMatchObject({ stufe: 1, schutz: "neu" });
   });
 
   it("③ l'écran : netz_echt_status rend alles ; le verlauf porte schalter.alles ; stufe_max et netz:stufen_1201 plafonnent toujours", async () => {
@@ -408,6 +427,13 @@ async function inTx(welt, fn) {
   await welt.exec("begin");
   try { return await fn(); } finally { await welt.exec("rollback"); }
 }
+/** relecture M3 n° 6 (A) : le classement de la Leitung, écrit directement (dans une transaction annulée) — Ablauf et étapes, empreintes vivantes */
+const klassieren = (W, ids, kat = "frei") => W.q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck)
+  select 'ablauf', a.id, $2, 'Banc A', md5(a.name) from public.tagesbericht_ablaeufe a where a.id = any ($1)
+  union all
+  select 'schritt', a.id || '#' || (s ->> 'nr'), $2, 'Banc A', md5((s ->> 'funktion_id') || '|' || (s ->> 'titel'))
+    from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) s where a.id = any ($1)
+  on conflict (art, element) do update set kategorie = excluded.kategorie, fingerabdruck = excluded.fingerabdruck`, [ids, kat]);
 const extraSetzen = (W, liste) => W.q("update public.netz_motor_einstellungen set werte = werte || jsonb_build_object('schutz_extra', $1::jsonb) where id = 1", [J(liste)]);
 const umbenennen = (W) => W.q(`update public.tagesbericht_ablaeufe a set name = a.name || ' (2027)',
     schritte = (select jsonb_agg(s || jsonb_build_object('titel', (s ->> 'titel') || ' (2027)') order by o) from jsonb_array_elements(a.schritte) with ordinality x(s, o))
@@ -682,6 +708,7 @@ describe("NETZ · netz-echt-alles — ⑭ relecture M3 n° 5 : Auslöse (nom), p
     const r = await inTx(db, async () => {
       await neuAnlegen(H, "banc_n5_", SZ5);
       await neuAnlegen(H, "banc_n5x_", NOCH3);
+      await klassieren(H, NOCH3.flatMap((_, i) => [`banc_n5x_${i + 1}`, `banc_n5x_s${i + 1}`]));   // relecture M3 n° 6 (A) : un élément neuf reste ≤ 1 tant qu'il n'est pas classé
       const srv = await stufenMit(H, sz5El());
       const drei = await stufenMit(H, neuEl("banc_n5x_", NOCH3.length));
       return { srv, drei, gl: await zwilling(H, [...srv.filter((x) => x.a !== null), ...drei]) };
@@ -704,6 +731,57 @@ describe("NETZ · netz-echt-alles — ⑭ relecture M3 n° 5 : Auslöse (nom), p
     const b = await scenario(B, base, false);
     expect(h.length).toBe(4 * (4 * SZ5.length + 3 * NOCH3.length));
     expect(J(h)).toBe(J(b));
+  });
+});
+
+// ============================================================
+//  ⑮ RELECTURE M3 n° 6 (02.12) — B : G1 le nom en tête d'un composé, G2 majorations, G3 près de « MA », M2 participes français,
+//   F1 micro / ohm ; en nom, en étape, en signal seul ⇒ ≤ 1 ; classés « frei » : « payé », « primé », « µF », « kΩ » ⇒ 3 ; AUS à l'octet.
+// ============================================================
+const SZ6 = ["Auslösemeldung auslösen", "Auslösevorgang auslösen", "Auslösebestellung auslösen",
+  "Schichtzuschlag", "Schichtzuschläge", "Wochenendzuschläge", "Samstagszuschlag", "Spätzuschläge", "Höhenzuschlag", "Zuschläge MA", "MA Zuschläge",
+  "Zuschläge Nachtarbeit", "Zuschläge auszahlen", "Stunden MA", "MA Std.", "Zeiten MA", "Abschlag MA", "Arbeitsstd"];
+const DREI6 = ["Fournisseur payé", "Factures payées", "Projet primé", "10 µF prüfen", "Widerstand 10 k\u03a9", "Widerstand 10 k\u2126", "Kondensator 10 \u03bcF"];
+const sz6El = () => [...neuEl("banc_n6_", SZ6.length), ...SZ6.map((s) => ({ a: null, n: null, s }))];
+
+describe("NETZ · netz-echt-alles — ⑮ relecture M3 n° 6 : G1–G3, M2, F1 ; ⑯ A : rien ne change dans le modèle prod hors « neu »", () => {
+  it("⑮ G1–G3 en nom d'Ablauf, en étape, en signal seul ⇒ ≤ 1 (paie), même classés « frei » ; M2/F1 classés « frei » ⇒ 3 ; jumeau = serveur", async () => {
+    const ids6 = SZ6.flatMap((_, i) => [`banc_n6_${i + 1}`, `banc_n6_s${i + 1}`]);
+    const idsD = DREI6.flatMap((_, i) => [`banc_n6x_${i + 1}`, `banc_n6x_s${i + 1}`]);
+    const r = await inTx(db, async () => {
+      await neuAnlegen(H, "banc_n6_", SZ6); await neuAnlegen(H, "banc_n6x_", DREI6);
+      await klassieren(H, [...ids6, ...idsD]);
+      const srv = await stufenMit(H, sz6El());
+      const drei = await stufenMit(H, neuEl("banc_n6x_", DREI6.length));
+      return { srv, drei, gl: await zwilling(H, [...srv.filter((x) => x.a !== null), ...drei]) };
+    });
+    expect(r.srv.length).toBe(4 * 4 * SZ6.length);
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.drei.filter((x) => x.r.stufe !== 3).map(J)).toEqual([]);
+    expect(r.gl).toEqual([]);
+    const w = await H.q("select x, public.netz_echt_alles_lohnwort(x) j, public.netz_echt_alles_norm(x) n from unnest($1::text[]) x", [DREI6]);
+    expect(w.filter((x) => x.j).map((x) => x.x)).toEqual([]);
+    expect(w.map((x) => x.n)).toEqual(expect.arrayContaining(["10 uf pruefen", "widerstand 10 kohm"]));
+  });
+
+  it("⑮ AUS (clé retirée) : les mêmes cas ⇒ À L'OCTET la base (sans 000520)", async () => {
+    const scenario = async (W, welt, mitCle) => inTx(welt, async () => {
+      if (mitCle) await W.q("update public.app_config set value = value - $1 where key = 'read_from'", [CLE]);
+      await neuAnlegen(W, "banc_n6_", SZ6); await neuAnlegen(W, "banc_n6x_", DREI6);
+      return stufenMit(W, [...sz6El(), ...neuEl("banc_n6x_", DREI6.length)]);
+    });
+    const h = await scenario(H, db, true);
+    const b = await scenario(B, base, false);
+    expect(h.length).toBe(4 * (4 * SZ6.length + 3 * DREI6.length));
+    expect(J(h)).toBe(J(b));
+  });
+
+  it("⑯ A : le modèle prod (275 × 4) sous la décision — aucun élément « neu », aucune différence avec la passe 5 (3 partout hors paie)", async () => {
+    // ③ (plus haut) compare déjà la paie à celle de la décision du 02.12 et exige 3 hors paie ; ici : aucun « neu » dans le modèle prod
+    // (problem_baustelle#1, renommée par ③, mise à part : elle est justement redevenue « neu »)
+    const r = (await H.alle()).filter((x) => !(x.a === "problem_baustelle" && x.n === 1));
+    expect(r.filter((x) => x.r.schutz === "neu").map(J)).toEqual([]);
+    expect(r.filter((x) => x.r.schutz !== "paie" && x.r.stufe !== 3).map(J)).toEqual([]);
   });
 });
 

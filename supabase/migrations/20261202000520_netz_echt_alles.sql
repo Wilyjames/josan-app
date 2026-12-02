@@ -304,6 +304,8 @@ begin
   v := translate(v, chr(173) || chr(8203) || chr(8204) || chr(8205) || chr(8288) || chr(65279), '');
   v := translate(v, chr(8208) || chr(8209) || chr(8210) || chr(8211) || chr(8212) || chr(8213) || chr(8722), '-------');
   v := translate(v, chr(8232) || chr(8233) || chr(12288), '   ');
+  -- relecture M3 n° 6 (F1) : micro (µ/μ → « u ») et ohm (Ω/Ω → « ohm ») avant la liste blanche des lettres latines (« 10 µF », « 10 kΩ »)
+  v := replace(replace(replace(v, chr(956), 'u'), chr(181), 'u'), chr(969), 'ohm');
   v := replace(replace(replace(replace(v, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
   v := replace(replace(replace(v, 'Ä', 'ae'), 'Ö', 'oe'), 'Ü', 'ue');
   v := normalize(v, NFKD);
@@ -333,7 +335,8 @@ security definer
 set search_path = ''
 as $$
 declare
-  v text := public.netz_echt_alles_norm(p_text);   -- relecture M3 (2) : NFC d'abord (hier : lower + remplacements, sans NFC)
+  -- relecture M3 n° 6 (M2) : « payé(e)(s) », « primé(e)(s) » (participes) neutralisés AVANT la normalisation, qui retire les accents
+  v text := public.netz_echt_alles_norm(regexp_replace(lower(normalize(coalesce(p_text, ''), NFKC)), '(pay|prim)é', '\1x', 'g'));   -- relecture M3 (2) : NFC d'abord (hier : lower + remplacements, sans NFC)
 begin
   return v ~ '(freien?[-_ ]?tage|zeitausgleich|arbeitszeit|stempel|payroll|tagegeld|sonderzahlung)'
       or v ~ '(^|[^a-z])cong(é|e)s?([^a-zé]|$)'                  -- Congés, conge_antrag (pas « congestion »)
@@ -351,13 +354,14 @@ begin
       -- SEULE exclusion : objet PUIS verbe, « n » obligatoire (« Materialbestellung auslösen », « Nachbestellung auslösen »), et
       -- jamais si monteur, mitarbeiter, ma (mot entier), lohn ou stunden figurent dans le texte (hier, n° 4 : « n » facultatif et
       -- verbe puis objet aussi exclus)
-      or (v ~ 'auslo(e)?se' and (v ~ '((^|[^a-z])ma([^a-z]|$)|monteur|mitarbeiter|lohn|stunden)'
+      -- relecture M3 n° 6 (G1) : le NOM d'abord (« auslöse » non suivi de « n », aussi en tête d'un composé : « Auslösemeldung auslösen »)
+      or (v ~ 'auslo(e)?se' and (v ~ 'auslo(e)?se([^n]|$)' or v ~ '((^|[^a-z])ma([^a-z]|$)|monteur|mitarbeiter|lohn|stunden)'
           or regexp_replace(v, '[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)[-_: ]+auslo(e)?sen([^a-z]|$)', ' ', 'g') ~ 'auslo(e)?se'))
       -- relecture M3 n° 5 (D2) : pluriels des majorations — (nacht|sonntags|feiertags|erschwernis|schmutz|monteur|ueberstunden)zuschlaege,
       -- et zuschlaege près de monteur / mitarbeiter ; le mot seul (attribution d'un marché) reste dehors. Écrit zuschl(a|ae)ge : la
       -- garde P4 (aucun jeton commençant par le mot interdit dans le code) l'accepte
-      or v ~ '(nacht|sonntags?|feiertags?|erschwernis|schmutz|monteur|ueberstunden)zuschl(a|ae)ge'
-      or v ~ '(zuschl(a|ae)ge.{0,30}(monteur|mitarbeiter)|(monteur|mitarbeiter).{0,30}zuschl(a|ae)ge)'
+      or v ~ '(nacht|sonntags?|feiertags?|erschwernis|schmutz|monteur|ueberstunden|schicht|wochenend|samstags?|spaet|hoehen)zuschl(a|ae)g'   -- relecture M3 n° 6 (G2) : + schicht, wochenend, samstag(s), spaet, hoehen ; singulier et pluriel
+      or v ~ '(zuschl(a|ae)ge.{0,30}(monteur|mitarbeiter|nachtarbeit|auszahlen|(^|[^a-z])ma([^a-z]|$))|(monteur|mitarbeiter|nachtarbeit|auszahlen|(^|[^a-z])ma[^a-z]).{0,30}zuschl(a|ae)ge)'   -- G2 : + ma, nachtarbeit, auszahlen
       -- relecture M3 n° 5 (D3) : faux positifs acceptés — einsatzstunden ; stunden, zeiten, auszahlung près de monteur / mitarbeiter ;
       -- (mitarbeiter|monteur(e)|ma) bezahlen ; MA-/Mitarbeiter-Abrechnung, Abrechnung MA ; Abschlag près de « mitarb. » ; Salär ;
       -- Sozialabgaben
@@ -366,6 +370,8 @@ begin
       or v ~ '(mitarbeiter[a-z]*|monteure?|(^|[^a-z])ma)[-_ ]+bezahlen'
       or v ~ '(((^|[^a-z])ma|mitarbeiter)[-_ ]?abrechnung|abrechnung[-_: ]+(ma([^a-z]|$)|mitarbeiter))'
       or v ~ '(abschl(a|ae)g.{0,30}mitarb|mitarb.{0,30}abschl(a|ae)g)'
+      -- relecture M3 n° 6 (G3) : stunden, std(.), zeiten, Abschlag près de « ma » (mot entier) ; arbeitsstd
+      or v ~ '((stunden|(^|[^a-z])std|zeiten|abschl(a|ae)g).{0,30}(^|[^a-z])ma([^a-z]|$)|(^|[^a-z])ma[^a-z]((.{0,30}[^a-z])?std([^a-z]|$)|.{0,30}(stunden|zeiten|abschl(a|ae)g))|arbeitsstd)'
       -- relecture M3 n° 5 (D4) : anglais overtime, timesheet, sick leave, vacation, payout, compensation ; français rémunération,
       -- arrêt maladie, indemnité(s), RTT, frais de déplacement ; polonais wynagrodzenie, zaliczka, chorobowe, L4, zwolnienie
       -- lekarskie, premia
@@ -499,13 +505,22 @@ begin
   if left(v_cache, 1) = 't' and public.netz_echt_alles_tx() then   -- M9 (02.12) netz-echt-alles (relecture M3 F1/F2) : sous la décision, la paie GAGNE TOUJOURS, jugée AVANT « extra » (réglage ou lot) et toute autre catégorie — mots de la décision, liste de 000480, table (Ablauf parent, étape, signal), classe paie GARDÉE même d'empreinte périmée (hier : « extra » rendu avant la paie ; un Ablauf paie renommé devenait « neu »)
     -- relecture M3 : NFC (2) ; un mot de paie N'IMPORTE OÙ dans l'Ablauf (nom, toute étape, signal) vaut pour l'Ablauf et CHACUNE de
     -- ses étapes ; nom ou empreinte d'étape déjà classés paie, quel que soit l'id (1)
-    v_n := public.netz_echt_alles_norm(v_text || case when p_nr is not null and v_a.id is not null then ' '
+    v_n := v_text || case when p_nr is not null and v_a.id is not null then ' '
              || coalesce((select string_agg(coalesce(s ->> 'funktion_id', '') || ' ' || coalesce(s ->> 'titel', ''), ' ')
-                            from jsonb_array_elements(case when jsonb_typeof(v_a.schritte) = 'array' then v_a.schritte else '[]'::jsonb end) s), '') else '' end);
-    if public.netz_echt_alles_lohnwort(v_n) or public.netz_schutz_wortliste(v_n) = 'paie'
-       or public.netz_schutz_klasse_von(p_ablauf, p_nr, p_signal) = 'paie' or public.netz_echt_alles_lohn_gespeichert(p_ablauf, p_nr, p_signal)
+                            from jsonb_array_elements(case when jsonb_typeof(v_a.schritte) = 'array' then v_a.schritte else '[]'::jsonb end) s), '') else '' end;
+    v_klasse := public.netz_schutz_klasse_von(p_ablauf, p_nr, p_signal);
+    -- relecture M3 n° 6 (M2) : les mots de la décision jugent le texte AVEC ses accents (« payé », « primé » ne sont pas paie) ; la liste
+    -- de 000480, le texte normalisé (hier : les deux sur le texte normalisé)
+    if public.netz_echt_alles_lohnwort(v_n) or public.netz_schutz_wortliste(public.netz_echt_alles_norm(v_n)) = 'paie'
+       or v_klasse = 'paie' or public.netz_echt_alles_lohn_gespeichert(p_ablauf, p_nr, p_signal)
        or (v_a.id is not null and public.netz_echt_alles_lohn_modell(v_a.name, v_a.schritte)) then
       return 'paie';
+    end if;
+    -- relecture M3 n° 6 (A, décision M3) : un élément NON CLASSÉ (pas de ligne valide, empreinte périmée ; Ablauf, étape ou signal)
+    -- reste « neu », plafonné à 1, jusqu'à ce que la Leitung le classe dans l'Einstufung — avant « extra » et avant les mots
+    -- §7 (hier : les mots ou « extra » le nommaient autrement, et il montait à 3)
+    if v_klasse = 'neu' then
+      return 'neu';
     end if;
   end if;
   if jsonb_typeof(v_extra) = 'array' and exists (
@@ -592,14 +607,14 @@ begin
   if v_schutz is not null then v_alles := public.netz_echt_alles_tx(); end if;   -- M9 (02.12) netz-echt-alles (hier : —)
   if v_schutz = 'paie' then
     v_st := case when v_alles then least(v_st, 1) else 0 end;   -- M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe », la paie au niveau 1 (le moteur propose, la Leitung décide) ; sinon 0 (M9 (01.12) R4) (hier : 0)
-  elsif v_schutz is not null and not v_alles then   -- M9 (02.12) netz-echt-alles : sous la décision, les autres garde-fous (et « neu », « extra ») ne plafonnent plus (hier : toujours ≤ 1)
+  elsif v_schutz is not null and (not v_alles or v_schutz = 'neu') then   -- M9 (02.12) netz-echt-alles : sous la décision, les autres garde-fous (et « extra ») ne plafonnent plus ; relecture M3 n° 6 (A) : « neu » (non classé) reste ≤ 1 (hier : « neu » sans plafond sous la décision)
     v_st := least(v_st, 1);
   end if;
   if v_standard and v_st > 1 and not (left(v_cache, 1) = 't' and v_schutz is null) and not coalesce(v_alles, false) then   -- M9 (02.12) netz-echt-anwenden (F2, décision M3) : le défaut 3 de la décision ne vaut QUE pour un geste darf_3 (clé netz:schutz_erweitert_1202 AN, classé « frei », aucun mot §7) ; tout autre — non classé (« neu »), clé AUS — reste à 1, la paie à 0 (hier : —)
     v_st := least(v_st, 1);   -- M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe », le défaut 3 vaut pour tout élément (hier : darf_3 seul)
   end if;
   if left(v_cache, 1) = 't' then   -- M9 (02.12) netz-schutz-erweitert : sous AN, darf_3 = classé « frei » et aucun mot §7 (hier : —)
-    return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz, 'darf_3', v_schutz is null or (v_schutz <> 'paie' and coalesce(v_alles, false)));   -- M9 (02.12) netz-echt-alles : sous la décision, tout sauf la paie peut monter à 3 (hier : v_schutz is null)
+    return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz, 'darf_3', v_schutz is null or (v_schutz not in ('paie', 'neu') and coalesce(v_alles, false)));   -- M9 (02.12) netz-echt-alles : sous la décision, tout sauf la paie peut monter à 3 (hier : v_schutz is null)
   end if;
   return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz);
 end;
@@ -616,7 +631,7 @@ set search_path = ''
 as $$
 begin
   new.schutz := public.netz_motor_schutz_element(new.art, new.element);
-  if new.schutz is not null and new.stufe > (case when new.schutz = 'paie' then (case when public.netz_echt_alles_tx() then 1 else 0 end) when public.netz_echt_alles_tx() then 3 else 1 end) then   -- M9 (02.12) netz-echt-alles : sous la décision, la paie plafonnée à 1, les autres garde-fous plus du tout (hier : paie 0, garde-fou 1)   -- M9 (01.12) R4 : paie plafonnée à 0 (hier : tout garde-fou à 1)
+  if new.schutz is not null and new.stufe > (case when new.schutz = 'paie' then (case when public.netz_echt_alles_tx() then 1 else 0 end) when new.schutz = 'neu' then 1 when public.netz_echt_alles_tx() then 3 else 1 end) then   -- relecture M3 n° 6 (A) : « neu » ≤ 1 (AUS : déjà 1)   -- M9 (02.12) netz-echt-alles : sous la décision, la paie plafonnée à 1, les autres garde-fous plus du tout (hier : paie 0, garde-fou 1)   -- M9 (01.12) R4 : paie plafonnée à 0 (hier : tout garde-fou à 1)
     new.gewollt := new.stufe;
     new.stufe := case when new.schutz = 'paie' then (case when public.netz_echt_alles_tx() then 1 else 0 end) else 1 end;   -- M9 (02.12) netz-echt-alles (hier : paie 0)   -- M9 (01.12) R4 (hier : 1)
   elsif tg_op = 'INSERT' or new.stufe is distinct from old.stufe then
@@ -649,7 +664,7 @@ begin
     raise exception 'Stufe ungültig (art, element, aktion, stufe 0–3)' using errcode = '22023';
   end if;
   v_schutz := public.netz_motor_schutz_element(p_art, p_element);
-  if v_schutz is not null and p_stufe > (case when v_schutz = 'paie' then (case when public.netz_echt_alles_tx() then 1 else 0 end) when public.netz_echt_alles_tx() then 3 else 1 end) then   -- M9 (02.12) netz-echt-alles : sous la décision, paie au-dessus de 1 refusée, les autres garde-fous libres (hier : paie > 0, garde-fou > 1)   -- M9 (01.12) R4 : paie au-dessus de 0 refusée (hier : > 1)
+  if v_schutz is not null and p_stufe > (case when v_schutz = 'paie' then (case when public.netz_echt_alles_tx() then 1 else 0 end) when v_schutz = 'neu' then 1 when public.netz_echt_alles_tx() then 3 else 1 end) then   -- relecture M3 n° 6 (A) : « neu » ≤ 1 (AUS : déjà 1)   -- M9 (02.12) netz-echt-alles : sous la décision, paie au-dessus de 1 refusée, les autres garde-fous libres (hier : paie > 0, garde-fou > 1)   -- M9 (01.12) R4 : paie au-dessus de 0 refusée (hier : > 1)
     raise exception 'Schutz (%): dieses Element bleibt höchstens auf Stufe %', v_schutz, case when v_schutz = 'paie' and not public.netz_echt_alles_tx() then '0 (Aus)' else '1 (Vorschlagen)' end using errcode = '22023';   -- M9 (01.12) R4 (hier : toujours « Stufe 1 »)
   end if;
   insert into public.netz_motor_stufen (art, element, aktion, stufe, geaendert_am, geaendert_von, grund)
