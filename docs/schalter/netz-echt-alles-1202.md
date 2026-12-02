@@ -90,15 +90,19 @@ geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), v
 - `netz_echt_alles_norm`: **NFKC** statt NFC (Vollbreite « Ｌｏｈｎ », NBSP); entfernt U+00AD (bedingter Trennstrich),
   U+200B–U+200D, U+2060, U+FEFF; U+2010–U+2015 und U+2212 → « - »; jeder Leerraum (NBSP, U+2007, U+202F) → ein Leerzeichen.
   In PGlite geprüft (`normalize`, `translate`, `[[:space:]]`).
-- Pluralformen: Auslöse **ohne** Ausschluss (« auslösen » ist ein akzeptiertes Falsch-Positiv), abschl(a|ae)g (« Abschläge
+- Pluralformen: Auslöse (siehe unten: das Verb « auslösen » mit Objekt ausgenommen), abschl(a|ae)g (« Abschläge
   Mitarbeiter », « Monteursabschläge »), pa(i|y)es? (« les paies », « fiches de payes »; « paiement » bleibt draußen).
 - Ohne Umlaut getippt: uberstund, uberstd, bezuge, auslose, arbeitsunfahig, vergutung, pramie, pfandung, vermogenswirksam,
   bruckentag, tariferhoh, abschlage; « Lohne » und « Gehalter » fängt schon die Liste von 000480. « zuschlage » steht nicht im
   SQL-Code (P4-Wache).
 - « heures sup », « heures supp. », payslip / pay slip.
 - **Kyrillische Homoglyphen**: ein Text mit einem Buchstaben U+0400–U+04FF gilt unter der Entscheidung als Lohn (≤ 1).
-- **Neues akzeptiertes Falsch-Positiv im Prod-Modell**: `materialbestellung` (Schritt « Materialbestellung auslösen »):
-  Ablauf und 6 Schritte auf Stufe 1 (Bank ③ nennt es ausdrücklich).
+- **Relecture M3 n° 4 — kein Falsch-Positiv im Prod-Modell**: das Verb « auslösen » mit einem Objekt ohne Lohn zählt
+  nicht — Objekt davor oder danach, auch als Kompositum, auch ohne Umlaut (« Materialbestellung auslösen », « Alarm
+  auslösen », « auslösen: Nachbestellung », « Bestellung auslosen »; Objekte: Bestellung, Auftrag, Vorgang, Prozess, Alarm,
+  Meldung, Aktion, Ablauf). Jedes andere « Auslöse… » bleibt Lohn (« Auslösen KW 12 abrechnen », « Auslöse »,
+  « Auslösen », « Monteursauslöse »). `materialbestellung` ist wieder auf Stufe 3; Bank ③: außerhalb Lohn **keine**
+  Änderung im Prod-Modell. Die Kyrillisch-Grenze (nur U+0400–U+04FF) ist von M3 akzeptiert.
 - Signale: ein Signal eines Vorgangs ist auf `^[a-z]+:[A-Za-z0-9_:#./-]` begrenzt; die Bank prüft rohe Signale am Server
   (`netz_motor_stufe`), den Zwilling an Abläufen und Schritten.
 

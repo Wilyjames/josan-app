@@ -201,9 +201,8 @@ describe("NETZ · netz-echt-alles — ③ AN : 3 partout, la paie à 1", () => {
     expect(falsch).toEqual([]);
     for (const a of PAIE_ABL) expect(r.filter((x) => x.a === a).every((x) => x.r.stufe === 1 && x.r.schutz === "paie"), a).toBe(true);
     // la paie reconnue : la même que sous la décision du 02.12 (où elle valait 0) — rien de plus, rien de moins
-    // relecture M3 n° 3 : SEUL ajout accepté — materialbestellung (étape « Materialbestellung auslösen » : le verbe « auslösen »,
-    // faux positif accepté par M3 en retirant l'exclusion de « Auslöse ») ; l'Ablauf et ses 6 étapes à 1
-    const vorPaie = aus.nach[0].stufen.filter((x) => x.r.schutz === "paie" || x.a === "materialbestellung").map((x) => `${x.a}#${x.n}#${x.k}`);
+    // relecture M3 n° 4 : AUCUN ajout hors paie — materialbestellung (« Materialbestellung auslösen », le verbe) reste à 3 (hier, n° 3 : à 1)
+    const vorPaie = aus.nach[0].stufen.filter((x) => x.r.schutz === "paie").map((x) => `${x.a}#${x.n}#${x.k}`);
     expect(r.filter((x) => x.r.schutz === "paie").map((x) => `${x.a}#${x.n}#${x.k}`)).toEqual(vorPaie);
     expect(geschuetzt).toBeGreaterThan(0);   // les garde-fous (person, kunde, geld, plan, …) restent NOMMÉS (Einstufung), mais à 3
     console.log(`③ modèle prod : ${r.length / 4} éléments × 4 — ${drei} niveaux à 3 (dont ${geschuetzt} sous un garde-fou nommé), ${paie} niveaux de paie à 1`);
@@ -612,7 +611,8 @@ describe("NETZ · netz-echt-alles — ⑫ relecture M3 n° 2 : recréé sous un 
 // ============================================================
 const SZ3 = ["Freie Tage", "A1‑Bescheinigung", "Ge­halt", "Zu­lage", "Lo​hn", "Ur​laub", "Lo⁠hn", "Lo﻿hn", "Ｌｏｈｎ",
   "Auslösen", "Abschläge Mitarbeiter", "Monteursabschläge", "les paies", "fiches de payes", "Uberstunden", "Uberstd.", "Bezuge", "Auslose",
-  "Lohne", "Gehalter", "Abschlage Monteur", "Pramie", "Vergutung", "heures sup", "heures supp.", "payslip", "pay slip", "Lоhn"];
+  "Lohne", "Gehalter", "Abschlage Monteur", "Pramie", "Vergutung", "heures sup", "heures supp.", "payslip", "pay slip", "L\u043ehn",
+  "Auslösen KW 12 abrechnen", "Auslöse", "Monteursauslöse", "Auslose für Monteure"];   // relecture M3 n° 4 : Auslöse reste paie hors du verbe à objet
 const sz3El = () => [...neuEl("banc_n3_", SZ3.length), ...SZ3.map((s) => ({ a: null, n: null, s }))];
 // (un signal de dossier est borné à ^[a-z]+:[A-Za-z0-9_:#./-] — netz_motor_vorgaenge_signal_check — : les signaux bruts sont
 // jugés par le serveur seul, netz_motor_stufe accepte tout texte ; le jumeau est comparé sur les Abläufe et les étapes)
@@ -630,6 +630,11 @@ describe("NETZ · netz-echt-alles — ⑬ relecture M3 n° 3 : NFKC, invisibles,
     expect(hoechstens1(r.srv)).toEqual([]);
     expect(r.gl).toEqual([]);
     expect(r.ohne.every((x) => x.r.stufe === 3), J(r.ohne)).toBe(true);
+    // relecture M3 n° 4 : le verbe « auslösen » avec un objet sans paie (devant, derrière, composé ; sans tréma aussi) ne compte pas
+    const verb = await H.q("select x, public.netz_echt_alles_lohnwort(x) j from unnest($1::text[]) x",
+      [["Materialbestellung auslösen", "Alarm auslösen", "auslösen: Nachbestellung", "Bestellung auslosen", "Auftrag auslösen", "Prozess_auslösen", "auslösen Meldung"]]);
+    expect(verb.filter((x) => x.j).map((x) => x.x)).toEqual([]);
+    expect((await H.eins("select public.netz_motor_stufe('starten', 'materialbestellung', 2, null, false) r")).r).toMatchObject({ stufe: 3 });
     const n = await H.q("select x, public.netz_echt_alles_norm(x) n from unnest($1::text[]) x", [["Freie  Tage", "A1‑Bescheinigung", "Ge­halt", "Lo​hn", "Ｌｏｈｎ", "x−y—z"]]);
     expect(n.map((x) => x.n)).toEqual(["freie tage", "a1-bescheinigung", "gehalt", "lohn", "lohn", "x-y-z"]);
   });

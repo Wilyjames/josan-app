@@ -331,11 +331,16 @@ begin
       -- relecture M3 (3), allemand : Bezüge, Zulage (Erschwerniszulage …), Auslöse (pas « auslösen »), Abschlag près de
       -- Mitarbeiter / Monteur, Abschlagszahlung, Fahrgeld, Verdienstbescheinigung, Sachbezug, Akkord, Arbeitszeit (ci-dessus),
       -- Feiertag(e), Betriebsrente, A1-Bescheinigung, Kindergeld, Elterngeld
-      or v ~ '(bezuege|zulage|ausloese|abschl(a|ae)gszahlung|fahrgeld|verdienstbescheinigung|sachbezug|akkord|feiertag|betriebsrente|kindergeld|elterngeld)'   -- relecture M3 n° 3 : Auslöse sans exclusion (« auslösen » accepté), Abschläge (hier : ausloese(?!n), abschlag)
+      or v ~ '(bezuege|zulage|abschl(a|ae)gszahlung|fahrgeld|verdienstbescheinigung|sachbezug|akkord|feiertag|betriebsrente|kindergeld|elterngeld)'   -- relecture M3 n° 4 : Auslöse jugée à part, ci-dessous (hier : ausloese ici, sans exclusion)
       or v ~ '(abschl(a|ae)g.{0,30}(mitarbeiter|monteur)|(mitarbeiter|monteur).{0,30}abschl(a|ae)g)'
       -- relecture M3 n° 3 : les mots à tréma tapés SANS tréma (Uberstunden, Bezuge, Auslose, Arbeitsunfahig, Vergutung, Pramie,
       -- Pfandung, Auslosung, Vermogenswirksam, Bruckentag, Tariferhohung, Abschlage) ; Lohne / Gehalter : déjà pris par la liste de 000480
-      or v ~ '(uberstund|uberstd|bezuge|auslose|arbeitsunfahig|vergutung|(?<!versicherungs)pramie|pfandung|vermogenswirksam|bruckentag|tariferhoh)'
+      or v ~ '(uberstund|uberstd|bezuge|arbeitsunfahig|vergutung|(?<!versicherungs)pramie|pfandung|vermogenswirksam|bruckentag|tariferhoh)'
+      -- relecture M3 n° 4 : Auslöse / Auslose (Auslösen, Monteursauslöse, « Auslösen KW 12 abrechnen ») = paie, SAUF le verbe « auslösen »
+      -- avec un objet sans paie, devant ou derrière, composé compris (« Materialbestellung auslösen », « Alarm auslösen »,
+      -- « auslösen: Nachbestellung ») : ces tournures sont retirées du texte avant le test
+      or regexp_replace(regexp_replace(v, '[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)[-_: ]+auslo(e)?sen?([^a-z]|$)', ' ', 'g'),
+                        '(^|[^a-z])auslo(e)?sen?[-_: ]+[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)', ' ', 'g') ~ 'auslo(e)?se'
       or v ~ '(^|[^a-z0-9])a1[-_ ]?bescheinigung'
       -- français : salaire (bulletin de salaire), heures supplémentaires, acompte, prime, absence
       or v ~ '(salaire|heures? sup|acompte|absence)' or v ~ '(^|[^a-z])primes?([^a-z]|$)'   -- relecture M3 n° 3 : « heures sup », « heures supp. » (hier : heures supplémentaires seules)
