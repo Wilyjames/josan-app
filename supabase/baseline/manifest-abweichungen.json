@@ -2150,6 +2150,10 @@
       "funktion:netz_qe_saisie_an()",
       "koerper:netz_qe_saisie_1202()",
       "koerper:netz_qe_saisie_an()"
+    ],
+    "20261202000480": [
+      "funktion:netz_schutz_liste()",
+      "koerper:netz_schutz_liste()"
     ]
   },
   "jamais": {

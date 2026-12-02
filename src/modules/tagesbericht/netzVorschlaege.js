@@ -367,6 +367,23 @@ export const steuerungRepository = Object.freeze({
 });
 
 // ------------------------------------------------------------
+//  M9 (02.12) netz-schutz-erweitert · « AUTOMATISCH OHNE SCHUTZ » (hier : aucun) — la clé CLIENT `netz:schutz_liste_1202`
+//  (absente = AUS), lue par `schalterAn`. AN : un bloc replié sous la « Steuerung des Netzes » liste, à l'ouverture
+//  seulement, les éléments qui tournent à Stufe 2/3 SANS garde-fou (serveur netz_schutz_liste, 20261202000480 ; même garde
+//  que la Steuerung : 42501 / 55000). AUS : l'écran d'hier, octet pour octet, aucun appel. Fiche : docs/schalter/netz-schutz-erweitert-1202.md.
+// ------------------------------------------------------------
+export const SCHUTZ_LISTE_SCHALTER = "netz:schutz_liste_1202";
+/** Vrai seulement si la carte dit « an » pour `netz:schutz_liste_1202` ; toute erreur = AUS. */
+export function netzSchutzListeAn() {
+  try { return schalterAn(SCHUTZ_LISTE_SCHALTER) === true; } catch { return false; }
+}
+const SCHUTZ_LISTE_NICHT = "Die Liste ohne Schutz konnte nicht geladen werden.";
+export const schutzListeRepository = Object.freeze({
+  /** Les éléments sans garde-fou à Stufe ≥ 2 (ids, niveaux ; aucun uuid). → { stufen_an, anzahl, liste } */
+  lesen() { return aufruf(SCHUTZ_LISTE_NICHT, (s) => s.rpc("netz_schutz_liste", {})); },
+});
+
+// ------------------------------------------------------------
 //  M9 (01.12) netz-leitung-entscheid : ENTSCHEIDUNGEN DES MOTORS (serveur 20261201004200, clé netz:leitung_entscheid_1201 ;
 //  écran components/NetzLeitung.jsx, clé client netz:leitung_bildschirm_1201) (hier : sans). Deux portes SEULEMENT : la
 //  lecture pseudonymisée et la décision d'UN geste par son jeton. Aucun réglage, aucun passage en réel d'ici.

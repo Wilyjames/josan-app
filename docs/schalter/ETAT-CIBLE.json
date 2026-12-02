@@ -2502,6 +2502,16 @@
    "fiche": "docs/schalter/netz-qe-saisie-1202.md",
    "migration": "20261202000100_netz_qe_saisie.sql",
    "bemerkung": "02.12 (M9, lot netz-qe-saisie, décision écrite de la propriétaire par M3 : la fiche Q-E créée par code) : AUS (clé absente) = netz_qe_saisie_1202() répond 55000 avant toute autre lecture, rien lu ni écrit. AN = la Leitung (tagesbericht_ablauf_konto() = leitung, sinon 42501) écrit UNE FOIS, par les portes des écrans (tagesbericht_stamm_schreiben, tagesbericht_frist_schreiben, tagesbericht_ablauf_schreiben, telles quelles) : 12 Aufgaben, 5 Fristen (si tagesbericht:fristen an), les Abläufe ausschreibung_angebot, qm_jahresbewertung, steuer_finanzamt, altfall_klaerung, projekt_wochenstatus, et un Schritt ajouté en dernier à neue_baustelle, jahresabschluss, nichtkonformitaet (nouvelle version). Idempotent ; tout ou rien (22023 sur précondition fausse). Clé lue AUSSI par le client (qeSaisieAn : bouton « Q-E anlegen » de l'onglet Abläufe, Leitung seule ; ETAT-CIBLE.md). Geste : clé « an » → la propriétaire clique une fois → clé « aus ». Comme toute clé netz:*, « an » fait refuser (55000) les inverses du réseau. RESTE AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:schutz_erweitert_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-schutz-erweitert-1202.md",
+   "migration": "20261202000480_netz_schutz_erweitert.sql",
+   "bemerkung": "02.12 (M9, lot netz-schutz-erweitert, demande M3, préalable BLOQUANT au niveau 3 par défaut) : AUS (clé absente) = netz_motor_schutz rend la sortie de 20261201003500 (lignes d'hier jouées telles quelles). AN = même ordre de catégories (extra, paie, plan, person, signatur, kunde, geld, irreversibel), vocabulaire élargi (paie : Gleitzeit, Stunden-/Zeitkonto, Freizeitausgleich, Elternzeit, Freistellung, Fehlzeit, Ferien, Abfindung, Bonus, Prämie, Vergütung, Zuschläge de paie ; plan : Dienst-/Schicht-/Einsatz-/Personalplan, Schicht-Tausch ; person : Probezeit, Arbeitsvertrag, Beförderung ; signatur : Jahresabschluss, Bilanz, Vertrag ; kunde : Nachträge, ausschreib ; geld : Steuer, Finanzamt, zahlen/zahlt/gezahlt, Auslage, Versicherungsprämie, Zuschlag), majuscules à tréma ; rien de ce qu'AUS protège n'est perdu. Sous AN aussi : schutz_extra du réglage complété À LA LECTURE par jahresabschluss, steuer_finanzamt, ust_bwa, rechnung_verfolgung, ausschreibung_angebot (rien remplacé, aucune donnée écrite). Indépendante de la clé : la lecture netz_schutz_liste() (garde de la Steuerung). Clé client jumelle netz:schutz_liste_1202 (hors de ce fichier, ETAT-CIBLE.md). À allumer AVANT le passage du niveau par défaut à 3. RESTE AUS jusqu'au GO M3."
   }
  ]
 }
