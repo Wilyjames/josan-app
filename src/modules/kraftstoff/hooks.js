@@ -258,7 +258,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)), chatZuruecknehmen: aktion((a) => kraftstoffRepository.chatZuruecknehmen(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)),   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)), rueckzahlungAusnahmeZuruecknehmen: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeZuruecknehmen(a)),   /* M9 02.12 : le retour de l'exception */   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).

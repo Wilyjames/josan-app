@@ -174,3 +174,45 @@ export function ausnahmeNachAbschluss(rueckzahlungen, anfrageId) {
   return (rueckzahlungen || []).find((r) => r && r.anfrageId === anfrageId
     && r.status !== "offen" && r.status !== AUSNAHME_STATUS && r.status !== "storniert") || null;
 }
+
+// ============================================================
+//  M9 (02.12.2026) — LE RETOUR DE L'EXCEPTION (« Ausnahme zurücknehmen »), demande de M3 pour la propriétaire : l'interrupteur
+//  ne s'allumait pas, car une exception accordée n'avait AUCUN chemin de retour (rueckzahlungWiederOeffnen n'accepte que
+//  « erledigt »). Même cercle que pour accorder (domaine `kraftstoff` : master, chefin, kraftstoff), motif Pflicht ; la créance
+//  revient à « offen » si elle n'est ni soldée ni retenue sur la paie. Le geste n'écrit AUCUNE ligne de paie : la créance
+//  rouverte suit le chemin ordinaire (réclamer, solder, retenue décidée par le Lohn). Sous la même clé (AUS : la porte refuse).
+//  Fiche : docs/schalter/kraftstoff-rueckzahlung-ausnahme.md (section « Zurücknehmen »).
+// ============================================================
+
+/** Les CLOCHES de l'exception et de son retour : les témoins, plus l'Einsatzleitung (demande M3, 02.12), en témoin.
+ *  Elle n'a pas la vue « fuel » : sa cloche n'a pas de cible d'écran (un lien vers un écran fermé serait un mensonge). */
+export const AUSNAHME_EL_ZEUGE = "einsatzleiter";
+export const ausnahmeGlockenZeugen = () => [...new Set([...ausnahmeZeugen(), AUSNAHME_EL_ZEUGE])];
+export const ausnahmeGlockeZiel = (drolle) => (drolle === AUSNAHME_EL_ZEUGE ? null : { view: "fuel" });
+
+export const AUSNAHME_ZURUECK_NUR_TEXT = "Nur eine genehmigte Ausnahme wird zurückgenommen";
+export const AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT = "Rückzahlung bereits erledigt oder mit dem Lohn verrechnet — die Ausnahme bleibt";
+
+/** Refus, ou null. `alt` = la ligne d'exception ; `S` = le magasin. Ni soldée ni retenue : aucune autre créance de la même
+ *  Anfrage close autrement, aucune ligne de paie qui la vise (hors « storniert »). */
+export function ausnahmeZurueckFehler(S, alt) {
+  if (!alt || alt.status !== AUSNAHME_STATUS) return AUSNAHME_ZURUECK_NUR_TEXT + (alt ? " (Status " + alt.status + ")" : "");
+  if (alt.lohnabzugId || alt.erledigtAm) return AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT;
+  const rz = (S && S.rueckzahlungen) || [];
+  if (rz.some((r) => r && r.id !== alt.id && r.anfrageId === alt.anfrageId && r.status === "offen")) return "Rückzahlung bereits angefordert";
+  if (rz.some((r) => r && r.id !== alt.id && r.anfrageId === alt.anfrageId && r.status !== "storniert")) return AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT;
+  if (((S && S.lohnabzuege) || []).some((l) => l && l.status !== "storniert" && (l.rueckzahlungId === alt.id || (alt.anfrageId && l.anfrageId === alt.anfrageId))))
+    return AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT;
+  return null;
+}
+
+/** La ligne après le retour : « offen » de nouveau, même Kennung (une exception reposée réécrira la même ligne, I1) ;
+ *  la décision effacée reste lisible dans `revisionen` (qui, quand, pourquoi accordée — et pourquoi reprise). */
+export function ausnahmeZurueckEintrag(alt, { grund, wer = null, jetzt = null } = {}) {
+  const t = jetzt || new Date().toISOString();
+  const revision = { id: "ausnahme-zurueck:" + alt.id + ":" + t, aktion: "ausnahme_zurueckgenommen", vorher: AUSNAHME_STATUS, nachher: "offen",
+    grund: clean(grund), akteur: wer || null, ausnahmeGrundAlt: alt.ausnahmeGrund || null, ausnahmeAmAlt: alt.ausnahmeAm || null,
+    ausnahmeWerAlt: alt.ausnahmeWer || null, ts: t };
+  return { ...alt, status: "offen", ausnahmeGrund: null, ausnahmeAm: null, ausnahmeWer: null,
+    revisionen: [...(alt.revisionen || []), revision] };
+}
