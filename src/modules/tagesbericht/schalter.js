@@ -605,3 +605,13 @@ export const NETZ_ECHT_ALLES_SCHALTER = "netz:echt_alles_1202";
 export function netzEchtAllesAnzeigeAn() {
   try { return netzEchtAnzeigeAn() && schalterAn(NETZ_ECHT_ALLES_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (02.12) netz-cockpit-1202 : LE « COCKPIT » DE L'ONGLET ABLÄUFE (Leitung) — clé CLIENT propre `netz:cockpit_1202`, lue par
+ *  `schalterAn` (seul « an » allume ; absente, « aus », carte illisible ou lecteur en panne : faux). AN : en tête de l'onglet,
+ *  une phrase d'état, « Wartet auf dich », « Läuft gerade », « Probleme » et de gros boutons qui appellent les RPC EXISTANTS ;
+ *  tout l'écran d'aujourd'hui reste intact, replié sous « Expertenansicht ». AUS : l'onglet d'hier, octet pour octet, aucun
+ *  appel neuf. Aucune migration ne la lit (aucune ligne dans ETAT-CIBLE.json). docs/schalter/netz-cockpit-1202.md (hier : sans) */
+export const NETZ_COCKPIT_SCHALTER = "netz:cockpit_1202";
+export function netzCockpitAn() {
+  try { return schalterAn(NETZ_COCKPIT_SCHALTER) === true; } catch { return false; }
+}
