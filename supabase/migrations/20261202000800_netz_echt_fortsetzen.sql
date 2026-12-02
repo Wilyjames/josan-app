@@ -37,7 +37,9 @@
 --     SANS la ligne R5 : valeurs (clés connues seulement) ; schutz_extra = l'union (un garde-fou ajouté depuis ne tombe
 --     jamais) ; chaque ligne de niveau de l'instantané plafonnée par le garde-fou ACTUEL de l'élément (paie 0, §7 1, comme
 --     zurueck), le plafond étant celui de la décision remise : sous « alles » (000520) la paie ≤ 1 et un §7 ≤ 3 (le plafond de
---     netz_motor_stufe_setzen sous la décision), sinon paie 0 et §7 1. Une ligne ABSENTE de D prend le niveau qu'elle avait
+--     netz_motor_stufe_setzen sous la décision), sinon paie 0 et §7 1. 000520 n° 6 : un élément NON CLASSÉ (« neu ») reste ≤ 1
+--     même sous « alles » (le setter le refuserait au-dessus) ; un élément classé « frei » depuis revient à 3 par le défaut.
+--     Une ligne ABSENTE de D prend le niveau qu'elle avait
 --     dans la dernière version réelle d'avant la pause (testmodus = false), plafonné à 1 (paie 0), jamais au-dessus de son
 --     niveau actuel (rendue dans nicht_exakt) : une baisse de la Leitung tient d'un cycle à l'autre.
 --     Aucune valeur au-dessus de la décision ne peut sortir d'ici : l'instantané EST la décision.
@@ -229,6 +231,7 @@ begin
   for x in select y from jsonb_array_elements(t.stufen) y loop
     v_schutz := public.netz_motor_schutz_element(x ->> 'art', x ->> 'element');
     v_st := least((x ->> 'stufe')::int, case when v_schutz = 'paie' then (case when v_alles then 1 else 0 end)
+                                             when v_schutz = 'neu' then 1   -- 000520 n° 6 : non classé ≤ 1, même sous la décision
                                              when v_schutz is not null then (case when v_alles then 3 else 1 end) else 3 end);
     v_ist := (select ms.stufe from public.netz_motor_stufen ms where ms.art = x ->> 'art' and ms.element = x ->> 'element' and ms.aktion = x ->> 'aktion');
     if v_ist is distinct from v_st then

@@ -144,6 +144,9 @@ Flag `steuerungAus`); jeder andere Fehlertext bleibt gleich. `ohneTechnik` (L6) 
   öffnet die Einstufung auf demselben Weg wie „Alles prüfen“. n = `netz_schutz_einstufung().anzahl_offen`, gelesen im
   SELBEN `Promise.all` — nur wenn die Einstufung sichtbar ist (`netz:schutz_liste_1202` AN und Steuerung AN); AUS: keine
   Anfrage, keine Zeile (Banc: Aufrufe gezählt). Lesefehler: keine Zeile.
+- r3b (000520, 6. Durchgang): unter der Entscheidung bleibt ein nicht eingestuftes Element („neu“) auch nach ⏸/▶ ≤ 1
+  (`netz_echt_fortsetzen` plafonniert „neu“ auf 1, wie Setter und Trigger); ein inzwischen „frei“ eingestuftes Element ist
+  danach wieder auf 3 (Banc ⑥).
 - **Rückweg ohne Inverse:** Schlüssel entfernen — der ▶ von r1 (Erklärung + Steuerung), die RPC antwortet 55000.
 
 ### Warum „fortsetzen“ ohne den neuen Schlüssel keinen Ein-Klick-Aufruf hat
