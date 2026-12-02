@@ -51,7 +51,7 @@ export function steuerungFehler(r) {
   if (code === "42501") return { text: STEUERUNG_TEXT.kein_recht, gesperrt: true, neuLaden: false };
   if (code === "PT409" && /Stand des Netzes/.test(f)) return { text: STEUERUNG_TEXT.stand_neu, gesperrt: false, neuLaden: true };   // M9 (01.12) netz-steuerung-4 (2) ; netz-steuerung-5 : testé AVANT le PT409 générique, sinon jamais atteint (hier : après lui, texte stand_neu jamais affiché)
   if (code === "PT409") return { text: STEUERUNG_TEXT.konflikt, gesperrt: false, neuLaden: true };
-  if (code === "55000" && /hebt/.test(f)) return { text: STEUERUNG_TEXT.zurueck_simulieren, gesperrt: false, neuLaden: false, zurueckSimulieren: true };   // M9 (01.12) netz-steuerung-4 (3) (hier : sans)
+  if (code === "55000" && (/hebt/.test(f) || (r && r.hebt === true))) return { text: STEUERUNG_TEXT.zurueck_simulieren, gesperrt: false, neuLaden: false, zurueckSimulieren: true };   // M9 (01.12) netz-steuerung-4 (3) (hier : sans) ; M9 (02.12) netz-cockpit-1202 r2 : + r.hebt (fehlerAus ne rend pas le message du serveur ; hier : /hebt/ seul, jamais vrai par un dépôt)
   if (code === "55000" && /Simulation/.test(f)) return { text: STEUERUNG_TEXT.ohne_simulation, gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: STEUERUNG_TEXT.aus, gesperrt: true, neuLaden: false };
   if (code === "22023" && /Schutz/.test(f)) return { text: STEUERUNG_TEXT.schutz, gesperrt: false, neuLaden: false };

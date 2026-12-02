@@ -56,12 +56,12 @@ describe("NETZ · Cockpit — rendu serveur", () => {
     expect(h).toContain("Nur Lohn: immer du");                // la proposition de paie porte son niveau
     expect(h).toContain("<b>1/3</b> erledigt");                // Urlaubsantrag : une étape faite sur trois
     expect(h).toContain("Heute bei: <b>Disposition</b>");
-    expect(h.match(/Lohn entscheidest immer du\./g)).toHaveLength(2);   // « Was ist das hier? » + une fois, en petit
+    expect(h.match(/Lohn entscheidest immer du\./g)).toHaveLength(1);   // r2 (P3) : une seule fois, en petit (r1 : 2, « Was ist das hier? » aussi)
   });
 
   it("③ aucun identifiant technique dans le DOM du Cockpit", () => {
     const h = ssr({ ...KARTE_NETZ, [NETZ_COCKPIT_SCHALTER]: "an" }, { start: { ...START, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN } }, jetzt: JETZT });
-    const cockpit = h.slice(h.indexOf('data-anker="tagesbericht.netz.cockpit"'));
+    const cockpit = h.slice(h.indexOf('data-anker="tagesbericht.netz.cockpit"')).split(KNOPF_TEXT.pause.unter.replace(/‚/g, "‚")).join("");   // r2 (M1) : le sous-texte du ⏸ voulu par M3 (« Alle Stufen gehen zurück … ») est le seul « Stufe » admis
     const sichtbar = cockpit.replace(/<[^>]*>/g, " ");
     for (const re of [/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i, /:S\d+/, /starten:/, /darf_3/, /Stufe/, /\bpt_[0-9a-f]/, /funktion_folge/, /Signal/, /Empfänger/])
       expect(cockpit, String(re)).not.toMatch(re);

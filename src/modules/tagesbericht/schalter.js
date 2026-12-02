@@ -606,3 +606,13 @@ export const NETZ_COCKPIT_SCHALTER = "netz:cockpit_1202";
 export function netzCockpitAn() {
   try { return schalterAn(NETZ_COCKPIT_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (02.12) netz-cockpit-1202 r2 : « AUTOMATIK FORTSETZEN » EN UN CLIC — clé `netz:echt_fortsetzen_1202`, serveur (porte
+ *  public.netz_echt_fortsetzen(), 20261202000800) ET client, lue comme les autres clés du réseau (`schalterAn`, en plus de
+ *  `tagesbericht:netz`). AN : le bouton ▶ du Cockpit appelle la RPC après une confirmation (l'instantané exact de la décision
+ *  de la propriétaire, une version neuve). AUS : le bouton d'hier (explication + ouverture de la Steuerung), aucun appel.
+ *  docs/schalter/netz-cockpit-1202.md (hier : sans) */
+export const NETZ_ECHT_FORTSETZEN_SCHALTER = "netz:echt_fortsetzen_1202";
+export function netzEchtFortsetzenAn() {
+  try { return tagesberichtNetzAn() && schalterAn(NETZ_ECHT_FORTSETZEN_SCHALTER) === true; } catch { return false; }
+}

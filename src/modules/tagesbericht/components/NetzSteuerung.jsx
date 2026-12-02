@@ -29,7 +29,7 @@ const diffText = (d) => (d === null || d === undefined ? "" : d > 0 ? ` (+${d})`
 /** @param {{ modelle?: object[], funktionen?: object[], repo?: object, start?: object | null, startVersionen?: object | null,
  *           startOffen?: boolean }} props */
 export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SREPO, start = null, startVersionen = null, startOffen = false,
-  schutzListe = undefined, schutzRepo = undefined, einstufungRepo = undefined, einstufungOffen = false } = {}) {   // M9 (02.12) netz-cockpit-1202 : + einstufungOffen (« Alles prüfen » du Cockpit ; hier : sans)   // M9 (02.12) netz-schutz-erweitert : + einstufungRepo (bancs) (hier : sans)   // M9 (02.12) netz-schutz-erweitert : + schutzListe (clé client netz:schutz_liste_1202 ; bancs), schutzRepo (bancs) (hier : sans)
+  schutzListe = undefined, schutzRepo = undefined, einstufungRepo = undefined, einstufungOffen = false, oeffnen = 0, einstufungOeffnen = 0 } = {}) {   // M9 (02.12) netz-cockpit-1202 r2 (L5) : + oeffnen / einstufungOeffnen (un compteur : chaque demande du Cockpit rouvre, sans remontage) (hier : sans)   // M9 (02.12) netz-cockpit-1202 : + einstufungOffen (« Alles prüfen » du Cockpit ; hier : sans)   // M9 (02.12) netz-schutz-erweitert : + einstufungRepo (bancs) (hier : sans)   // M9 (02.12) netz-schutz-erweitert : + schutzListe (clé client netz:schutz_liste_1202 ; bancs), schutzRepo (bancs) (hier : sans)
   const basisId = useId();
   const [offen, setOffen] = useState(() => startOffen === true);
   const [verlauf, setVerlauf] = useState(() => start || null);
@@ -53,6 +53,9 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     setLesefehler(false); setVerlauf(v); setVersionen(h);
     return true;
   }, [repo]);
+  // M9 (02.12) netz-cockpit-1202 r2 (L5) : une demande neuve du Cockpit (compteur) rouvre, sans remontage — état ajusté au rendu (hier : sans)
+  const [oeffnenAlt, setOeffnenAlt] = useState(oeffnen);
+  if (oeffnen !== oeffnenAlt) { setOeffnenAlt(oeffnen); if (oeffnen) setOffen(true); }
   useEffect(() => {
     if (!offen || verlauf !== null || start) return undefined;
     let lebt = true;
@@ -233,7 +236,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                   {gruppen.has(k) ? <div id={`${listeId}-${k}`}>{gruppeInhalt(k)}</div> : null}
                 </div>
               ))}
-              {(schutzListe === undefined ? netzSchutzListeAn() : schutzListe === true) ? <><NetzSchutzEinstufung modelle={modelle} repo={einstufungRepo} startOffen={einstufungOffen === true} /><NetzSchutzListe modelle={modelle} repo={schutzRepo} /></> : null}{/* M9 (02.12) netz-schutz-erweitert : blocs repliés « Einstufung » et « Automatisch ohne Schutz » (clé client netz:schutz_liste_1202 ; hier : rien) */}
+              {(schutzListe === undefined ? netzSchutzListeAn() : schutzListe === true) ? <><NetzSchutzEinstufung modelle={modelle} repo={einstufungRepo} startOffen={einstufungOffen === true} oeffnen={einstufungOeffnen} /><NetzSchutzListe modelle={modelle} repo={schutzRepo} /></> : null}{/* M9 (02.12) netz-schutz-erweitert : blocs repliés « Einstufung » et « Automatisch ohne Schutz » (clé client netz:schutz_liste_1202 ; hier : rien) */}
               <label className="tb-feld">
                 <span>{tt("Grund der Änderung (Pflicht)")}</span>
                 <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-steuerung-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />

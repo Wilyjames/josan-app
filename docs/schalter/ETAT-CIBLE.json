@@ -2532,6 +2532,16 @@
    "fiche": "docs/schalter/netz-echt-anwenden-1202.md",
    "migration": "20261202000500_netz_echt_anwenden.sql",
    "bemerkung": "02.12 (M9, lot netz-echt-anwenden, décision écrite de la propriétaire du 02.12, donnée dans la fenêtre de M3) : AUS (clé absente) = public.netz_echt_anwenden() et netz_echt_status() répondent 55000 avant toute autre lecture, rien écrit ; niveaux, verlauf et versions à l'octet d'hier. AN = M3 appelle UNE fois netz_echt_anwenden() (service_role) : la décision devient UNE version de netz_steuerung_versionen (wer « Eigentümerin, schriftliche Entscheidung 02.12 », grund = la citation, simulation_bericht = le rejeu des 4 semaines ; aucun uuid de personne), testmodus=false, stufe_max 3, stufen_standard 3 pour les quatre actions — défaut DYNAMIQUE (couche la moins précise de netz_motor_stufe : tout élément sans ligne, même créé plus tard, est à 3) ; §7 reste ≤ 1, paie 0 ; plafond par personne et jour inchangé ; un second appel ne crée rien. R5 ne cède que pour cette décision tracée dans la version en vigueur (netz_echt_standard_frei). Retour : netz_steuerung_zurueck(vorher_version, grund) par la Leitung, en un clic (descente). Clé client jumelle : la même (schalterAn, netzEchtAnzeigeAn) — le texte de « Vorschläge des Netzes » suit l'état effectif (réel ET automatique) ; AUS = texte d'hier. Peut rester AN après l'appel (appel idempotent ; le texte en dépend). Comme toute clé netz:*, « an » fait refuser les inverses du réseau. Préalable (20261202000510 R4/R6, restack r68) : netz:schutz_erweitert_1202 « an » AVANT l'appel (sinon 55000 « Erst netz:schutz_erweitert_1202 einschalten ») ; si elle repasse AUS après la décision, netz_echt_standard_frei est faux et le défaut retombe à 1."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:echt_fortsetzen_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-cockpit-1202.md",
+   "migration": "20261202000800_netz_echt_fortsetzen.sql",
+   "bemerkung": "02.12 (M9, lot netz-cockpit-1202 r2, décision du coordinateur M3) : AUS (clé absente) = public.netz_echt_fortsetzen() répond 55000 avant toute autre lecture, rien écrit ; le bouton ▶ « Automatik fortsetzen » du Cockpit garde l'explication + l'ouverture de la Steuerung. AN = la Leitung (netz_steuerung_leitung), après confirmation dans le Cockpit, remet en UNE version neuve (art zurueck, zurueck_auf = la version de décision, grund « Im Cockpit fortgesetzt ») l'instantané EXACT de la version de décision de la propriétaire (netz_echt_entscheidung.version ; ou, si 20261202000520 est posée, appliquée et sa clé an, netz_echt_alles.version si plus récente) ; aucun paramètre ; mêmes gardes que netz_echt_anwenden (clés préalables, R4) ; schutz_extra en union, lignes de niveau plafonnées par le garde-fou actuel (paie 0), une ligne née après la décision jamais remontée ; idempotente ({ schon_aktiv }) ; les pointeurs de décision suivent la version neuve (« in Kraft » de 000520 ; 000510 le reconnaît par l'instantané de la version en vigueur) ; netz_motor_uhr.echt_seit remis à nul (R3a : le passage réel suivant est un départ neuf, sans rattrapage ni salve). Clé client jumelle : la même (schalter.js, netzEchtFortsetzenAn). Comme toute clé netz:*, « an » fait refuser les inverses du réseau. RESTE AUS jusqu'au GO M3."
   }
  ]
 }

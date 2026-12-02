@@ -2289,6 +2289,10 @@
     "20261202000510": [
       "funktion:netz_echt_frei_tx()",
       "koerper:netz_echt_frei_tx()"
+    ],
+    "20261202000800": [
+      "funktion:netz_echt_fortsetzen()",
+      "koerper:netz_echt_fortsetzen()"
     ]
   },
   "jamais": {
