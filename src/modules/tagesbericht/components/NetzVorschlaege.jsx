@@ -16,8 +16,8 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
-  nachAlter, erstelltTag, naechsterAltWechsel, NETZ_ECHT_TEXT_LEITUNG, NETZ_ECHT_TEXT_BUERO } from "../netzVorschlaege.js";
-import NetzVerbindungen from "./NetzVerbindungen.jsx"; import NetzSteuerung from "./NetzSteuerung.jsx"; import { netzSteuerungAn } from "../schalter.js"; import NetzLeitung from "./NetzLeitung.jsx"; import { netzLeitungAn } from "../schalter.js"; import { netzEchtAnzeigeAn } from "../schalter.js";   // M9 (02.12) netz-echt-anwenden : le texte suit l'état effectif du réseau (clé netz:echt_anwenden_1202) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201) (hier : sans) ; M9 (30.11) : « Verbindungen (Stufe) », la GF décide des liens ici (Leitung seule ; 42501 au serveur)
+  nachAlter, erstelltTag, naechsterAltWechsel, NETZ_ECHT_TEXT_LEITUNG, NETZ_ECHT_TEXT_BUERO, NETZ_ECHT_ALLES_TEXT_LEITUNG, NETZ_ECHT_ALLES_TEXT_BUERO } from "../netzVorschlaege.js";
+import NetzVerbindungen from "./NetzVerbindungen.jsx"; import NetzSteuerung from "./NetzSteuerung.jsx"; import { netzSteuerungAn } from "../schalter.js"; import NetzLeitung from "./NetzLeitung.jsx"; import { netzLeitungAn } from "../schalter.js"; import { netzEchtAnzeigeAn } from "../schalter.js"; import { netzEchtAllesAnzeigeAn } from "../schalter.js";   // M9 (02.12) netz-echt-anwenden : le texte suit l'état effectif du réseau (clé netz:echt_anwenden_1202) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201) (hier : sans) ; M9 (30.11) : « Verbindungen (Stufe) », la GF décide des liens ici (Leitung seule ; 42501 au serveur)
 
 const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
 const datumDe = (iso) => { const s = /^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? erstelltTag(iso) : ""; return s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };   // le jour de BERLIN (00:30 à Berlin = 23:30Z la veille)
@@ -42,10 +42,11 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
   const [laeuft, setLaeuft] = useState(false);
   // M9 (02.12) netz-echt-anwenden : réel ET automatique (netz_echt_status) — seulement sous la clé ; AUS : aucun appel, le texte d'hier (hier : sans)
   const [echt, setEcht] = useState(() => (startEcht && startEcht.echt === true && startEcht.automatisch === true));
+  const [alles, setAlles] = useState(() => !!(startEcht && startEcht.alles === true));   // M9 (02.12) netz-echt-alles : la décision « tous les Abläufe » en vigueur (netz_echt_status.alles) (hier : sans)
   useEffect(() => {
     if (startEcht || !netzEchtAnzeigeAn() || !repo || typeof repo.echtStatus !== "function") return undefined;
     let lebt = true;
-    Promise.resolve().then(() => repo.echtStatus()).then((r) => { if (lebt) setEcht(!istFehler(r) && !!r && r.echt === true && r.automatisch === true); }).catch(() => {});
+    Promise.resolve().then(() => repo.echtStatus()).then((r) => { if (lebt) { setEcht(!istFehler(r) && !!r && r.echt === true && r.automatisch === true); setAlles(!istFehler(r) && !!r && r.alles === true); } }).catch(() => {});
     return () => { lebt = false; };
   }, [repo, startEcht]);
 
@@ -125,9 +126,9 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
   return (
     <section className="tb-ablauf" aria-label={tt("Vorschläge des Netzes")} data-anker="tagesbericht.netz">
       <div className="tb-ablauf-kopf"><h3>{tt("Vorschläge des Netzes")}</h3></div>
-      <p className="tb-hinweis">{tt(echt && netzEchtAnzeigeAn() ? (darfEntscheiden ? NETZ_ECHT_TEXT_LEITUNG : NETZ_ECHT_TEXT_BUERO) : darfEntscheiden
+      <p className="tb-hinweis">{tt(echt && netzEchtAnzeigeAn() ? (alles && netzEchtAllesAnzeigeAn() ? (darfEntscheiden ? NETZ_ECHT_ALLES_TEXT_LEITUNG : NETZ_ECHT_ALLES_TEXT_BUERO) : darfEntscheiden ? NETZ_ECHT_TEXT_LEITUNG : NETZ_ECHT_TEXT_BUERO) : darfEntscheiden
         ? "Das Netz schlägt nur vor. Nichts startet von allein: ein Ablauf beginnt erst mit Ihrem „Annehmen“."
-        : "Das Netz schlägt nur vor. Über die Vorschläge entscheidet die Geschäftsführung.")}</p>{/* M9 (02.12) netz-echt-anwenden : réel et automatique → le texte du réel, même <p>, même classe (hier : « schlägt nur vor » toujours) */}
+        : "Das Netz schlägt nur vor. Über die Vorschläge entscheidet die Geschäftsführung.")}</p>{/* M9 (02.12) netz-echt-anwenden : réel et automatique → le texte du réel, même <p>, même classe (hier : « schlägt nur vor » toujours) ; M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (clé netz:echt_alles_1202 et alles), « tout automatique, la paie proposée » (hier : le texte « frei »)*/}
       {darfEntscheiden && stand ? (
         <p className="tb-hinweis" data-anker="tagesbericht.netz.stand">{tt("Netz-Stand")}: {tt("letzter Lauf")} {tt(stand.lauf)}
           {stand.grund ? ` · ${tt(stand.grund)}` : ""}{stand.zahlen ? ` · ${stand.zahlen}` : ""}</p>

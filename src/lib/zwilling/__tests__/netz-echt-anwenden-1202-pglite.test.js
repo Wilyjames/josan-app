@@ -23,6 +23,7 @@ import { rejoue, berlinTag, stufeVon, einstellungVon } from "../reglerSimulation
 
 const MIG = "20261202000500_netz_echt_anwenden.sql";
 const MIG2 = "20261202000510_netz_echt_anwenden_2.sql";   // M9 (02.12) réserves M3 R2–R4 : la base est aussi sans elle
+const MIG3 = "20261202000520_netz_echt_alles.sql";   // M9 (02.12) netz-echt-alles : posée après 000510 (ses corps en partent), la base est aussi sans elle (hier : —)
 const lies = (d, f) => {
   const p = path.join(process.cwd(), "supabase", d, f);
   return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
@@ -111,7 +112,7 @@ let db; let base; let H; let B; let vorher; let antwort;
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  base = await weltAufbauen({ ohne: [MIG, MIG2] });
+  base = await weltAufbauen({ ohne: [MIG, MIG2, MIG3] });
   H = helfer(db); B = helfer(base);
   await seed(db); await seed(base);
   vorher = (await H.eins("select public.netz_motor_werte() r")).r;

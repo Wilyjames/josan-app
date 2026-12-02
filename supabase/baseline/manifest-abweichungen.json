@@ -2289,6 +2289,28 @@
     "20261202000510": [
       "funktion:netz_echt_frei_tx()",
       "koerper:netz_echt_frei_tx()"
+    ],
+    "20261202000520": [
+      "constraint:netz_echt_alles.netz_echt_alles_check",
+      "constraint:netz_echt_alles.netz_echt_alles_id_check",
+      "constraint:netz_echt_alles.netz_echt_alles_pkey",
+      "funktion:netz_echt_alles_an()",
+      "funktion:netz_echt_alles_anwenden()",
+      "funktion:netz_echt_alles_frei()",
+      "funktion:netz_echt_alles_tx()",
+      "index:netz_echt_alles_pkey",
+      "koerper:netz_echt_alles_an()",
+      "koerper:netz_echt_alles_anwenden()",
+      "koerper:netz_echt_alles_frei()",
+      "koerper:netz_echt_alles_tx()",
+      "recht:netz_echt_alles anon",
+      "recht:netz_echt_alles authenticated",
+      "recht:netz_echt_alles service_role",
+      "spalte:netz_echt_alles.angewendet_am",
+      "spalte:netz_echt_alles.id",
+      "spalte:netz_echt_alles.version",
+      "spalte:netz_echt_alles.vorher_version",
+      "tabelle:netz_echt_alles"
     ]
   },
   "jamais": {

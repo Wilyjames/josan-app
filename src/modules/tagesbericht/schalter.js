@@ -596,3 +596,12 @@ export const NETZ_ECHT_SCHALTER = "netz:echt_anwenden_1202";
 export function netzEchtAnzeigeAn() {
   try { return tagesberichtNetzAn() && schalterAn(NETZ_ECHT_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (02.12) netz-echt-alles : la décision « Stufe 3 für alle Abläufe, Lohn Stufe 1 » — clé `netz:echt_alles_1202` (la même que
+ *  la porte serveur 20261202000520, ETAT-CIBLE.json), effective seulement avec `netzEchtAnzeigeAn()` : sous AN et si
+ *  netz_echt_status() rend `alles: true`, le texte dit « tout automatique, la paie seulement proposée ». Absente : le
+ *  texte d'avant, octet pour octet, aucun appel neuf. docs/schalter/netz-echt-alles-1202.md (hier : sans) */
+export const NETZ_ECHT_ALLES_SCHALTER = "netz:echt_alles_1202";
+export function netzEchtAllesAnzeigeAn() {
+  try { return netzEchtAnzeigeAn() && schalterAn(NETZ_ECHT_ALLES_SCHALTER) === true; } catch { return false; }
+}

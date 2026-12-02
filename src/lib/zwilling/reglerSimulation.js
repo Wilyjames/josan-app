@@ -15,6 +15,8 @@
 //     M9 (02.12) netz-echt-anwenden : sauf sous la décision écrite appliquée (verlauf.schalter.standard_frei, 20261202000500) — alors jusqu'à 3 ;
 //     F2 : pour les seuls gestes sans garde-fou, c.-à-d. classés « frei » (verlauf.schutz rend « neu » pour un élément non classé : ≤ 1) ;
 //   · PAIE (dont krank/AU, Überstunden, Vorschuss, Spesen) = niveau 0 : ni proposé, et l'étape n'est pas même suivie ;
+//     M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (verlauf.schalter.alles, 20261202000520) la paie est
+//     suivie au niveau 1 (proposée) et AUCUN autre garde-fou ne plafonne ;
 //     « plan » (Wochenplan, Plansperre, KW) et les autres garde-fous : 1 au plus ;
 //   · 0 = rien ; 1 = vorgeschlagen (un humain confirme) ; 2 = wartet (Einspruch possible pendant einspruch_stunden) ;
 //     3 = exécuté au passage ; « nein » d'un humain sur une FERMETURE : l'étape reste ouverte (motor-3, ci-dessous) ;
@@ -117,6 +119,10 @@ export function werteVon(roh) {
   };
 }
 
+/** M9 (02.12) netz-echt-alles : la décision « tous les Abläufe » est-elle en vigueur ? (verlauf.schalter.alles, 20261202000520 :
+ *  netz_echt_alles_frei) — alors le niveau 3 pour tout élément, la paie ≤ 1 (hier : —) */
+export const allesFrei = (verlauf) => !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.alles === true);
+
 /** La catégorie de garde-fou d'un geste (ablauf, nr, signal) : celle du serveur (verlauf.schutz) + schutz_extra. */
 export function schutzVon(verlauf, werte, ablauf, nr, signal) {
   const extra = Array.isArray(werte && werte.schutz_extra) ? werte.schutz_extra : [];
@@ -165,7 +171,7 @@ export function stufeVon(verlauf, einstellung, { aktion, ablauf, nr = null, sign
   st = Math.min(st, max === null ? 1 : Math.max(0, Math.min(3, Math.round(max))));
   if (!stufenSchalter) st = Math.min(st, 1);
   const schutz = schutzVon(verlauf, w, ablauf, nr, signal);
-  if (schutz) st = Math.min(st, schutz === "paie" ? 0 : 1);   // paie : niveau 0, ni proposé ; les autres garde-fous ≤ 1
+  if (schutz) st = Math.min(st, schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : (allesFrei(verlauf) ? 3 : 1));   // paie : niveau 0, ni proposé ; les autres garde-fous ≤ 1 — M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (schalter.alles), la paie ≤ 1, les autres sans plafond (hier : 0 / 1 toujours)
   return { stufe: st, gewollt, schutz };
 }
 
@@ -179,7 +185,7 @@ export function einstellungVon(verlauf, roh) {
     .map((z) => {
       const aktion = AKTIONEN.includes(z.aktion) ? z.aktion : "alle";
       const schutz = elementSchutz(verlauf, werte, z.art, z.element);
-      const max = schutz === "paie" ? 0 : schutz ? 1 : 3;
+      const max = schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : schutz && !allesFrei(verlauf) ? 1 : 3;   // M9 (02.12) netz-echt-alles : le déclencheur du serveur sous la décision (hier : paie 0, garde-fou 1)
       return { art: z.art, element: z.element, aktion, stufe: Math.min(z.stufe, max), gewollt: z.stufe > max ? z.stufe : null, schutz };
     });
   return { werte, stufen };
@@ -318,7 +324,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const oeffnen = (o) => {
     const key = skey(o.ablauf, o.anlass, o.nr);
     if (steps.has(key)) return null;
-    if (schutzVon(verlauf, w, o.ablauf, o.nr, o.signal) === "paie") return null;   // R4 : une étape de paie n'est pas même suivie
+    if (schutzVon(verlauf, w, o.ablauf, o.nr, o.signal) === "paie" && !allesFrei(verlauf)) return null;   // R4 : une étape de paie n'est pas même suivie — M9 (02.12) netz-echt-alles : sauf sous la décision (suivie, proposée au niveau 1) (hier : jamais)
     const h = histStep.get(key);
     const st = { id: (h && h.id) || `rejeu:${key}`, key, ...o, offen: true, geschlossenAm: null };
     st.ende = fin(key, o.signal, o.vorschlagId);

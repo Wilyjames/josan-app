@@ -1,0 +1,99 @@
+# Schalter `netz:echt_alles_1202` — Stufe 3 für alle Abläufe, Lohn auf Stufe 1 (Entscheidung 02.12)
+
+02.12.2026, M9 (Los `m9/netz-echt-alles`). Migration `20261202000520_netz_echt_alles.sql`, Inverse
+`supabase/rollback/20261202000520_netz_echt_alles_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).
+
+## Die Entscheidung
+Neue schriftliche Entscheidung der Eigentümerin, über M3 übermittelt:
+
+> « active donc le niveau 3 de tous les Ablauf, c'est ça que je te demande... tu laisses juste la paie au niveau 1 »
+
+Sie ergänzt die Entscheidung vom 02.12 (`netz_echt_anwenden`, Fiche `netz-echt-anwenden-1202.md`): dort galt Stufe 3 nur
+für als „frei“ eingestufte Elemente, §7 ≤ 1, Lohn 0.
+
+## Was gilt, solange die Entscheidung in Kraft ist
+In Kraft = `netz_echt_alles_frei()`: die Entscheidung ist angewendet, **kein** `netz_steuerung_zurueck` ist seitdem auf
+eine Version **vor** ihr zurückgegangen, `netz:echt_alles_1202` ist « an » **und** `netz:schutz_erweitert_1202` ist « an ».
+- **Standard 3 für jedes Element**: Ablauf, Schritt, Verbindung (Signal); heute vorhanden oder später angelegt; eingestuft
+  oder nicht; Fingerabdruck gültig oder nicht.
+- **Einzige Ausnahme: Lohn (paie) = Stufe 1** — das Netz verfolgt und **schlägt vor**, die Leitung entscheidet. Erkannt
+  wie in 000480 (F1): `netz_schutz_klassen` kategorie « paie » am Ablauf (auch dem Eltern-Ablauf eines Schritts), am
+  Schritt oder am Signal, **oder** die Lohn-Wortliste. Nicht mehr 0.
+- Die Kategorien person, signatur, kunde, geld, plan, unumkehrbar — und « neu » (nicht eingestuft) und « extra »
+  (`schutz_extra`) — **deckeln nicht mehr**. Sie werden weiter **genannt** (`schutz` in `netz_motor_stufe`, Block
+  « Einstufung »): die Einstufung dient jetzt dazu, Lohn zu erkennen.
+- Zeilen je Element (`netz_motor_stufen`) behalten ihre Reihenfolge: Signal > Schritt > Ablauf > Standard; eine 0
+  irgendwo = 0; Lohn immer höchstens 1 (`netz_motor_stufe`, Auslöser `netz_motor_stufen_schutz`,
+  `netz_motor_stufe_setzen`: Lohn > 1 → 22023 « höchstens auf Stufe 1 (Vorschlagen) »).
+- `netz_steuerung_stufen_pruefen` prüft nur die Form (0–3), keinen §7: unverändert. Der §7-Deckel der Steuerung liegt im
+  Setter und im Auslöser, beide folgen der Entscheidung.
+- Unverändert: `stufe_max`, `netz:stufen_1201`, testmodus, 3 Glocken pro Person und Tag, 10 pro Lauf, R3a (kein
+  Nachholen, keine Salve), `netz_schutz_klassen`, `netz_schutz_liste`, der Block « Einstufung ». Kein Lohn-Code berührt.
+
+## Lohn auf Stufe 1: was der Motor tut — und was nie
+- `netz_motor_vorgang_oeffnen` öffnet Lohn-Schritte jetzt (verfolgt); vorher nie.
+- `netz_motor_aktion_anlegen` legt eine Geste der Stufe 1 als « vorgeschlagen » an (`faellig_ab` leer).
+- Ausgeführt wird im Lauf (ⓖ) nur, was « wartet » ist; `netz_motor_ausfuehren(…, 'motor')` prüft die Stufe neu und gibt
+  unter 2 « vorgeschlagen » zurück; ein automatischer Start verlangt ≥ 2. **Der Motor führt bei Lohn nichts aus.**
+- Nur die Leitung (`netz_motor_entscheiden` « ja ») kann einen Lohn-Vorschlag ausführen — eine Netz-Geste (Erinnerung,
+  Schritt schließen), nie eine Lohnberechnung.
+
+## Die Geste (M3), in dieser Reihenfolge
+0. Voraussetzungen: alles aus der Fiche `netz-echt-anwenden-1202.md` (Motor, Stufen, Echtbetrieb-Freigabe, Steuerung AN,
+   Testmodus-Schlüssel aus, `netz:schutz_erweitert_1202` AN, `netz:echt_anwenden_1202` AN) **und**
+   `select public.netz_echt_anwenden();` ist **angewendet** und gilt noch (sonst 55000 « Erst die Entscheidung vom 02.12
+   anwenden »).
+1. Schlüssel an:
+   ```sql
+   update public.app_config set value = value || '{"netz:echt_alles_1202": "an"}'::jsonb where key = 'read_from';
+   ```
+2. Der Aufruf (einmal, SQL-Editor / service_role):
+   ```sql
+   select public.netz_echt_alles_anwenden();
+   ```
+   Erwartet: `{ version: N, vorher_version: N-1, schon_angewendet: false, in_kraft: true, testmodus: false, ausnahmen: [] }`.
+   `ausnahmen` nennt bestehende Zeilen unter 3 (sie behalten ihre Stufe).
+3. Prüfen:
+   ```sql
+   select public.netz_echt_alles_frei();                                   -- true
+   select public.netz_motor_stufe('starten', 'nachtrag', 1, null, false);  -- {"stufe": 3, "schutz": "kunde", "darf_3": true, ...}
+   select public.netz_motor_stufe('starten', 'urlaub_antrag', 1, null, false); -- {"stufe": 1, "schutz": "paie", "darf_3": false, ...}
+   select public.netz_motor_stufe('starten', 'neues_ablauf', 1, null, false);  -- {"stufe": 3, "schutz": "neu", ...}
+   select version, art, wer, grund from public.netz_steuerung_versionen order by version desc limit 2;
+   select public.netz_echt_alles_anwenden();                               -- schon_angewendet: true, dieselbe Version
+   ```
+4. Schlüssel **AN lassen** — er ist Teil der Bedingung. Der Bildschirm « Vorschläge des Netzes » zeigt dann
+   (zusätzlich `netz:echt_anwenden_1202` AN): « Das Netz läuft im Echtbetrieb: Alle Abläufe und Schritte laufen
+   automatisch, auch neue. Nur Lohn-Abläufe schlägt das Netz vor; darüber entscheiden Sie. » (Büro: « … entscheidet die
+   Geschäftsführung. »). Gleiches `<p class="tb-hinweis">`, kein CSS geändert.
+
+## Rückweg
+- **Sofort, ohne Leitung**: `update public.app_config set value = value - 'netz:echt_alles_1202' where key = 'read_from';`
+  → ab der nächsten Transaktion gilt wieder die Entscheidung vom 02.12 (Stufe 3 nur „frei“, §7 ≤ 1, Lohn 0). Wieder AN:
+  die Entscheidung gilt wieder (solange kein Zurück auf eine Version davor geschah).
+- **In einem Klick** (Leitung, « Steuerung des Netzes » → « Zurücksetzen », oder
+  `select public.netz_steuerung_zurueck(<vorher_version>, '<Grund>');`): zurück auf die Version **vor** dieser
+  Entscheidung = die Entscheidung vom 02.12 **genau** wie vorher (echt, Standard 3 nur für „frei“, §7 ≤ 1, Lohn 0) — ohne
+  Simulation (ein Abstieg). Bedingung: der Standard ist noch der jener Version (wurde dazwischen eine Aktion gesenkt, greift
+  R5: Standard 1). Auf die Version **vor** `netz_echt_anwenden`: testmodus, Standard 1, §7 wie vorher.
+  Danach ist die Entscheidung **für immer aus**: ein neuer Aufruf antwortet `schon_angewendet: true, in_kraft: false`.
+- **Sofort, alles**: `netz:echtbetrieb_freigabe` AUS → testmodus sofort.
+- **Inverse** (nie automatisch): 55000 solange der Schlüssel AN ist. Gibt `netz_motor_stufe` (000510),
+  `netz_motor_stufen_schutz` (001300), `netz_motor_stufe_setzen` (003400), `netz_motor_vorgang_oeffnen` (000400),
+  `netz_steuerung_zurueck` (003700), `netz_zwilling_verlauf_roh` und `netz_echt_status` (000500) Byte für Byte zurück,
+  entfernt die vier neuen Funktionen. Löscht **nichts**: Tabelle `netz_echt_alles`, alle Versionen bleiben.
+
+## Zwilling, Kosten
+- `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):
+  Lohn ≤ 1 und verfolgt, andere Garde-fous ohne Deckel. AUS: Antwort und Empreinte `stand` unverändert.
+- R3: `netz_echt_alles_tx()` wertet die Bedingung **einmal pro Transaktion** aus (Cache `set_config` + Schreibstempel der
+  Transaktion auf `app_config`, Versionen, `netz_echt_alles`, wie `netz_echt_frei_tx`). Ohne angewendete Entscheidung liest
+  sie nur die Tabelle `netz_echt_alles`, nie `app_config`. Ein Lauf: 1 Auswertung.
+
+## Bänke
+- `src/lib/zwilling/__tests__/netz-echt-alles-1202-pglite.test.js` (18): AUS gegen die Basis ohne 000520 (275 Elemente ×
+  4, verlauf, Status, Versionen — vor und nach `netz_echt_anwenden`); Weigerungen; Version; Prod-Modell 3 überall, Lohn 1;
+  neue Elemente 3; Zeilen-Reihenfolge, Setter, Auslöser; Lohn verfolgt, vorgeschlagen, nie vom Motor ausgeführt; keine
+  Salve; R3-Zähler; Zwilling; beide Rückwege; Inverse. Rot ohne 000520 (16 von 18).
+- `src/modules/tagesbericht/__tests__/netz-echt-alles-text-1202.test.jsx` (Text AUS Byte für Byte / AN),
+  `src/modules/tagesbericht/__tests__/netz-echt-alles-text-1202-chromium.test.js` (320/390 px, kein Überlauf, gleiche Stile).

@@ -34,7 +34,8 @@ const E0510 = lies("migrations", "20261202000510_netz_echt_anwenden_2.sql");   /
 /** M9 (01.12) netz-steuerung-4 : le corps en vigueur d'une fonction que motor-3 a posée, redéfinie depuis par 003500 / 003600 */
 const N480 = lies("migrations", "20261202000480_netz_schutz_erweitert.sql");   // M9 (02.12) netz-schutz-erweitert : schutz reposée en dernier (hier : absent)
 const P400 = lies("migrations", "20261202000400_netz_perf_lauf.sql");   // M9 (02.12) netz-perf : ticken, vorgang_oeffnen, ausfuehren redéfinies après (hier : absent)
-const posiert = (name, neu) => korpus(N480, name) ?? korpus(P400, name) ?? korpus(N40, name) ?? korpus(N36, name) ?? korpus(N35, name) ?? korpus(neu, name);   // M9 (01.12) netz-steuerung-6 : 004000 redéfinit ticken après 003600 (hier : sans N40)   // M9 (01.12) lot E : la garde de la Steuerung, posée après motor-3 (hier : absent)   // M9 (02.12) netz-perf × netz-schutz-erweitert : 000480 (schutz, stufe) puis 000400 (ticken, vorgang_oeffnen, ausfuehren), par numéro décroissant
+const E0520 = lies("migrations", "20261202000520_netz_echt_alles.sql");   // M9 (02.12) netz-echt-alles : stufen_schutz, vorgang_oeffnen redéfinies en dernier (hier : absent)
+const posiert = (name, neu) => korpus(E0520, name) ?? korpus(N480, name) ?? korpus(P400, name) ?? korpus(N40, name) ?? korpus(N36, name) ?? korpus(N35, name) ?? korpus(neu, name);   // M9 (01.12) netz-steuerung-6 : 004000 redéfinit ticken après 003600 (hier : sans N40)   // M9 (01.12) lot E : la garde de la Steuerung, posée après motor-3 (hier : absent)   // M9 (02.12) netz-perf × netz-schutz-erweitert : 000480 (schutz, stufe) puis 000400 (ticken, vorgang_oeffnen, ausfuehren), par numéro décroissant
 const N15 = lies("migrations", "20261201001500_netz_motor_schutz_einstellungen_3.sql");
 const N16 = lies("migrations", "20261201001600_netz_motor_lauf_reserven_3.sql");
 const I15 = lies("rollback", "20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql");

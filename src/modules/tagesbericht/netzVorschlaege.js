@@ -43,6 +43,9 @@ async function aufruf(generisch, rufen) {
 
 // M9 (02.12) netz-echt-anwenden : le texte du réseau en réel et automatique (décision écrite du 02.12) ; F2 (M3) : automatique pour les seuls éléments classés « frei », le reste proposé (hier : sans)
 export const NETZ_ECHT_TEXT_LEITUNG = "Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch. Neue, noch nicht eingestufte Elemente schlägt das Netz nur vor; geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei Ihnen.";
+// M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (20261202000520) — tout automatique, la paie seulement proposée (hier : sans)
+export const NETZ_ECHT_ALLES_TEXT_LEITUNG = "Das Netz läuft im Echtbetrieb: Alle Abläufe und Schritte laufen automatisch, auch neue. Nur Lohn-Abläufe schlägt das Netz vor; darüber entscheiden Sie.";
+export const NETZ_ECHT_ALLES_TEXT_BUERO = "Das Netz läuft im Echtbetrieb: Alle Abläufe und Schritte laufen automatisch, auch neue. Nur Lohn-Abläufe schlägt das Netz vor; darüber entscheidet die Geschäftsführung.";
 export const NETZ_ECHT_TEXT_BUERO = "Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch. Neue, noch nicht eingestufte Elemente schlägt das Netz nur vor; geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei der Geschäftsführung.";
 
 export const netzRepository = Object.freeze({
