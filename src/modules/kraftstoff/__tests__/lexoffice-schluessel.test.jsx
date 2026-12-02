@@ -87,6 +87,13 @@ describe("Lexoffice-Schlüssel · ② la ligne d'état", () => {
     expect(da).toContain("Schlüssel gesetzt (…0000), geändert am 02.12.2026, 10:00");
     expect(da).toContain("Schlüssel entfernen");
     expect(renderToStaticMarkup(<LexofficeSchluessel />)).toContain("Status wird geladen");
+    // M9 (02.12) audit M3 : statut illisible affiché ; erreurs en "err" ; confirmation en danger (classe existante)
+    const q = fs.readFileSync(path.join(process.cwd(), "src/modules/kraftstoff/components/LexofficeSchluessel.jsx"), "utf8");
+    expect(q).toMatch(/catch\(\(\) => \{ if \(lebt\) setStatusFehlt\(true\); \}\)/);
+    expect(q).toContain('tt("Status nicht lesbar")');
+    expect((q.match(/melden\([^;]*"err"\)/g) || []).length).toBeGreaterThanOrEqual(3);
+    expect(q).toContain('className="btn-danger sm"');
+    expect(fs.readFileSync(path.join(process.cwd(), "src/styles.js"), "utf8")).toMatch(/\.btn-danger\{/);
   });
 });
 

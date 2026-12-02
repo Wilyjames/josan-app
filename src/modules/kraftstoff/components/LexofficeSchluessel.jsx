@@ -19,25 +19,29 @@ export default function LexofficeSchluessel({ toast = null, startStatus = null, 
   const [status, setStatus] = useState(startStatus);
   const [busy, setBusy] = useState(false);
   const [frage, setFrage] = useState(false);
+  const [fehler, setFehler] = useState("");          // M9 (02.12) audit M3 P2-a : l'erreur sous le champ (hier : toast seul)
+  const [statusFehlt, setStatusFehlt] = useState(false);   // M9 (02.12) audit M3 P2-b (hier : « wird geladen » à vie)
   useEffect(() => {
     let lebt = true;
-    api.status().then((s) => { if (lebt && s) setStatus(s); }).catch(() => {});
+    api.status().then((s) => { if (lebt && s) setStatus(s); }).catch(() => { if (lebt) setStatusFehlt(true); });
     return () => { lebt = false; };
   }, [api]);
-  const melden = (t) => { if (toast) toast(t); };
+  const melden = (t, art) => { if (toast) { if (art) toast(t, art); else toast(t); } };   // M9 (02.12) audit M3 P1-b : "err" (hier : tout en succès)
   const speichern = async () => {
     const el = feld.current;
     const wert = el ? el.value : "";
-    if (el) el.value = "";   // vidé tout de suite : la valeur ne vit plus que dans cet appel
     const f = schluesselFehler(wert);
-    if (f) { melden(tt(f)); return; }
+    if (f) { setFehler(tt(f)); melden(tt(f), "err"); return; }
+    setFehler("");
     setBusy(true);
     try {
       const s = await api.setzen(wert);
+      if (el) el.value = "";   // M9 (02.12) audit M3 P2-a : vidé seulement au succès (hier : avant l'appel)
       if (s) setStatus(s);
       melden("✓ " + tt("Lexoffice-Schlüssel gespeichert"));
     } catch (e) {
-      melden(tt("Nicht möglich") + " — " + tt(String((e && e.message) || "")));
+      const t = tt("Nicht möglich") + " — " + tt(String((e && e.message) || ""));
+      setFehler(t); melden(t, "err");
     } finally { setBusy(false); }
   };
   const entfernen = async () => {
@@ -48,7 +52,7 @@ export default function LexofficeSchluessel({ toast = null, startStatus = null, 
       setFrage(false);
       melden("✓ " + tt("Lexoffice-Schlüssel entfernt — Testbetrieb (trocken)"));
     } catch (e) {
-      melden(tt("Nicht möglich") + " — " + tt(String((e && e.message) || "")));
+      melden(tt("Nicht möglich") + " — " + tt(String((e && e.message) || "")), "err");
     } finally { setBusy(false); }
   };
   const text = schluesselStatusText(status);
@@ -58,22 +62,27 @@ export default function LexofficeSchluessel({ toast = null, startStatus = null, 
         <span className="sec-t">{tt("LEXOFFICE — API-SCHLÜSSEL")}</span></div>
       <div className="sec-b">
         <div className="hint" data-anker="kraftstoff.lexoffice-schluessel-status" data-wert={status ? (status.gesetzt ? "gesetzt" : "leer") : "laedt"}>
-          {text ? tt(text) : tt("Status wird geladen …")}</div>
+          {text ? tt(text) : statusFehlt ? tt("Status nicht lesbar") : tt("Status wird geladen …")}</div>
         <label className="lbl">{tt("Neuer API-Schlüssel")}
           <input ref={feld} className="inp" type="password" autoComplete="new-password" spellCheck={false} autoCapitalize="off"
             autoCorrect="off" maxLength={256} disabled={busy} data-anker="kraftstoff.lexoffice-schluessel-feld"
-            onKeyDown={(e) => { if (e.key === "Enter") speichern(); }} /></label>
+            aria-invalid={fehler ? "true" : undefined} aria-describedby={fehler ? "lexoffice-schluessel-fehler" : undefined}
+            onKeyDown={(e) => { if (e.key === "Enter" && !frage) speichern(); }} /></label>
+        {fehler && <div className="hint" id="lexoffice-schluessel-fehler" role="alert" style={{ color: "var(--st-gefahr)" }}
+          data-anker="kraftstoff.lexoffice-schluessel-fehler">{fehler}</div>}
         <div className="kf-lt-akt no-print">
-          <button className="bst-ok" data-anker="kraftstoff.lexoffice-schluessel-speichern" disabled={busy} onClick={speichern}>
-            ✓ {tt("Speichern")}</button>
+          {!frage && <button className="bst-ok" data-anker="kraftstoff.lexoffice-schluessel-speichern" disabled={busy} onClick={speichern}>
+            {busy ? tt("wird gespeichert …") : <>✓ {tt("Speichern")}</>}</button>}
           {status && status.gesetzt && !frage && <button className="btn-ghost sm" data-anker="kraftstoff.lexoffice-schluessel-entfernen"
             disabled={busy} onClick={() => setFrage(true)}>{tt("Schlüssel entfernen")}</button>}
-          {status && status.gesetzt && frage && <>
-            <span className="hint">{tt("Schlüssel wirklich entfernen? Danach Testbetrieb (trocken).")}</span>
-            <button className="bst-ok" data-anker="kraftstoff.lexoffice-schluessel-entfernen" data-wert="bestaetigen" disabled={busy}
-              onClick={entfernen}>✓ {tt("Entfernen")}</button>
+          {status && status.gesetzt && frage && <div role="group" data-anker="kraftstoff.lexoffice-schluessel-frage"
+            style={{ flexBasis: "100%", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)" }}>
+            {/* M9 (02.12) audit M3 P1-a / P3 : groupe propre, bouton de danger sans ✓ (hier : bst-ok vert) */}
+            <span className="hint" style={{ flexBasis: "100%", margin: 0 }}>{tt("Schlüssel wirklich entfernen? Danach Testbetrieb (trocken).")}</span>
+            <button className="btn-danger sm" data-anker="kraftstoff.lexoffice-schluessel-entfernen" data-wert="bestaetigen" disabled={busy}
+              onClick={entfernen}>{busy ? tt("wird entfernt …") : tt("Entfernen")}</button>
             <button className="btn-ghost sm" disabled={busy} onClick={() => setFrage(false)}>✕ {tt("Abbrechen")}</button>
-          </>}
+          </div>}
         </div>
         <div className="hint">{tt("Der Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt — nur seine letzten 4 Zeichen.")}</div>
       </div>

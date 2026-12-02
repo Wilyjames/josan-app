@@ -25,6 +25,7 @@ const KONTEXTE = [
   { name: "pouce", breite: 320, hoehe: 800, pouce: true },
   { name: "pouce-sombre", breite: 320, hoehe: 800, pouce: true, dunkel: true },
   { name: "pouce", breite: 390, hoehe: 844, pouce: true },
+  { name: "tablette", breite: 768, hoehe: 1024, pouce: false },   // M9 (02.12) audit M3 P3 : « Abbrechen » seul à la ligne à 768
   { name: "bureau", breite: 1280, hoehe: 1000, pouce: false },
 ];
 
@@ -42,7 +43,7 @@ const api = {
 window.__toasts = [];
 window.__zeigen = () => {
   const root = createRoot(document.getElementById("wurzel"));
-  root.render(createElement(LexofficeSchluessel, { api, toast: (t) => window.__toasts.push(t) }));
+  root.render(createElement(LexofficeSchluessel, { api, toast: (t, art) => window.__toasts.push(art ? t + " [" + art + "]" : t) }));
 };
 `;
 
@@ -106,6 +107,13 @@ async function ablauf(k) {
   await status.waitFor();
   const z = {};
   z.leer = await page.evaluate(MESSEN);
+  // M9 (02.12) audit M3 P1-b / P2-a : une saisie refusée → toast "err", erreur sous le champ (aria), champ NON vidé
+  await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-feld']").fill("kurz");
+  await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-speichern']").click();
+  await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-fehler']").waitFor();
+  const refus = await page.evaluate(() => { const f = document.querySelector("[data-anker='kraftstoff.lexoffice-schluessel-feld']");
+    return { wert: f.value, invalid: f.getAttribute("aria-invalid"), desc: f.getAttribute("aria-describedby"),
+      hint: !!document.getElementById(f.getAttribute("aria-describedby") || "-") }; });
   await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-feld']").fill(WERT);
   z.getippt = await page.evaluate(MESSEN);
   await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-speichern']").click();
@@ -114,12 +122,19 @@ async function ablauf(k) {
   await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-entfernen']").click();
   await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-entfernen'][data-wert='bestaetigen']").waitFor();
   z.frage = await page.evaluate(MESSEN);
+  const frage = await page.evaluate(() => {
+    const ok = document.querySelector("[data-anker='kraftstoff.lexoffice-schluessel-entfernen'][data-wert='bestaetigen']");
+    const ab = [...document.querySelectorAll("[data-anker='kraftstoff.lexoffice-schluessel-frage'] button")].find((b) => b !== ok);
+    return { klasse: ok.className, text: ok.textContent, speichern: !!document.querySelector("[data-anker='kraftstoff.lexoffice-schluessel-speichern']"),
+      zeile: (() => { const m = (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }; return Math.abs(m(ok) - m(ab)) < 2; })(),
+      gruppe: ok.parentElement === ab.parentElement && ok.parentElement.getAttribute("data-anker") === "kraftstoff.lexoffice-schluessel-frage" };
+  });
   await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-entfernen'][data-wert='bestaetigen']").click();
   await page.locator("[data-anker='kraftstoff.lexoffice-schluessel-status'][data-wert='leer']").waitFor();
   z.entfernt = await page.evaluate(MESSEN);
   const rufe = await page.evaluate(() => window.__rufe);
   const toasts = await page.evaluate(() => window.__toasts);
-  const out = { z, rufe, toasts, fehler: page.fehler.slice(), konsole: page.konsole.slice() };
+  const out = { z, rufe, toasts, refus, frage, fehler: page.fehler.slice(), konsole: page.konsole.slice() };
   await page.context().close();
   return out;
 }
@@ -143,6 +158,17 @@ describe("Lexoffice-Schlüssel · le bloc tient et ne garde rien (Chromium)", ()
       }
       expect(m.z.getippt.feldWert).toBe(WERT);   // le champ la tient tant qu'on n'a pas envoyé
       for (const wann of ["leer", "gesetzt", "frage", "entfernt"]) expect(m.z[wann].feldWert, `${wo}, ${wann} : champ vidé`).toBe("");
+      // M9 (02.12) audit M3 : refus visible et en erreur ; confirmation en danger, sans ✓, Speichern masqué, groupe sur une ligne
+      expect(m.refus).toEqual({ wert: "kurz", invalid: "true", desc: "lexoffice-schluessel-fehler", hint: true });
+      expect(m.toasts.some((t) => t.endsWith("[err]")), wo + " : toast d'erreur").toBe(true);
+      expect(m.toasts.filter((t) => t.startsWith("✓")).every((t) => !t.endsWith("[err]"))).toBe(true);
+      expect(m.frage.klasse).toContain("btn-danger");
+      expect(m.frage.klasse).not.toContain("bst-ok");
+      expect(m.frage.text).not.toContain("✓");
+      expect(m.frage.speichern, wo + " : Speichern masqué pendant la question").toBe(false);
+      expect(m.frage.gruppe, wo + " : la question et ses deux boutons forment leur groupe").toBe(true);
+      // au pouce, .btn-danger prend la largeur (convention de l'app, styles.js) ; dès 768 les deux boutons sur une ligne
+      if (k.breite >= 768) expect(m.frage.zeile, wo + " : Entfernen et Abbrechen sur la même ligne").toBe(true);
       expect(m.z.leer.status).toBe("Kein Schlüssel – Testbetrieb (trocken)");
       expect(m.z.gesetzt.status).toBe("Schlüssel gesetzt (…0000), geändert am 02.12.2026, 14:05");
       expect(m.z.entfernt.status).toBe("Kein Schlüssel – Testbetrieb (trocken)");
