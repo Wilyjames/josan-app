@@ -370,6 +370,12 @@ begin
       or v ~ '(mitarbeiter[a-z]*|monteure?|(^|[^a-z])ma)[-_ ]+bezahlen'
       or v ~ '(((^|[^a-z])ma|mitarbeiter)[-_ ]?abrechnung|abrechnung[-_: ]+(ma([^a-z]|$)|mitarbeiter))'
       or v ~ '(abschl(a|ae)g.{0,30}mitarb|mitarb.{0,30}abschl(a|ae)g)'
+      -- relecture M3 n° 7 (D2, G3) : std(.) près de monteur / mitarbeiter / mitarb. (les deux ordres), monteur-std, arbeits-std,
+      -- stunden près de « mitarb. », « mas stunden »
+      or v ~ '((^|[^a-z])std([^a-z]|$).{0,30}(monteur|mitarb)|(monteur|mitarb).{0,30}(^|[^a-z])std([^a-z]|$)|(monteur|arbeits)[-_ ]?std|(^|[^a-z])mas[-_ ]+stunden|stunden.{0,30}mitarb|mitarb.{0,30}stunden)'
+      -- relecture M3 n° 7 (D2, G2) : majoration (sing. / plur.) avec trait d'union ou espace, devant ou derrière wochenend, schicht,
+      -- nacht, sonntag, feiertag, sa, so, personal, arbeiter, ma, auszahlen, nachtarbeit ; « … erteilt », « … Angebot » restent dehors
+      or v ~ '(zuschl(a|ae)ge?[-_ ]+((wochenend|schicht|nacht|sonntag|feiertag|personal|arbeiter|auszahlen)|(sa|so|ma)([^a-z]|$))|(^|[^a-z])((wochenend|schicht|nacht|sonntag|feiertag|personal|arbeiter|auszahlen)[a-z]*|sa|so|ma)[-_ ]+zuschl(a|ae)g)'
       -- relecture M3 n° 6 (G3) : stunden, std(.), zeiten, Abschlag près de « ma » (mot entier) ; arbeitsstd
       or v ~ '((stunden|(^|[^a-z])std|zeiten|abschl(a|ae)g).{0,30}(^|[^a-z])ma([^a-z]|$)|(^|[^a-z])ma[^a-z]((.{0,30}[^a-z])?std([^a-z]|$)|.{0,30}(stunden|zeiten|abschl(a|ae)g))|arbeitsstd)'
       -- relecture M3 n° 5 (D4) : anglais overtime, timesheet, sick leave, vacation, payout, compensation ; français rémunération,
@@ -519,7 +525,18 @@ begin
     -- relecture M3 n° 6 (A, décision M3) : un élément NON CLASSÉ (pas de ligne valide, empreinte périmée ; Ablauf, étape ou signal)
     -- reste « neu », plafonné à 1, jusqu'à ce que la Leitung le classe dans l'Einstufung — avant « extra » et avant les mots
     -- §7 (hier : les mots ou « extra » le nommaient autrement, et il montait à 3)
-    if v_klasse = 'neu' then
+    -- relecture M3 n° 7 (D1) : « neu » jugé SUJET PAR SUJET, avant la règle du plus strict (netz_schutz_klasse_von range « neu » sous
+    -- toute catégorie : sous un Ablauf kunde / plan / geld …, une étape ajoutée, retitrée, permutée, numérotée « 01 », un Ablauf
+    -- renommé, un signal neuf montaient à 3). Une seule clé vide ou périmée (le cache de 000480 vide la clé d'une empreinte
+    -- périmée) ⇒ « neu ». Le geste au niveau de l'Ablauf (nr nul) est « neu » aussi dès qu'UNE étape de son modèle l'est.
+    -- (le cache est chargé : netz_schutz_klasse_von ci-dessus) (hier, n° 6 : v_klasse = 'neu' seul)
+    if v_klasse = 'neu'
+       or (p_ablauf is not null and coalesce(current_setting('josan.nsk_' || md5('ablauf:' || p_ablauf), true), '') = '')
+       or (p_ablauf is not null and p_nr is not null and coalesce(current_setting('josan.nsk_' || md5('schritt:' || p_ablauf || '#' || p_nr::text), true), '') = '')
+       or (p_signal is not null and coalesce(current_setting('josan.nsk_' || md5('signal:' || p_signal), true), '') = '')
+       or (p_ablauf is not null and p_nr is null and v_a.id is not null and exists (
+             select 1 from jsonb_array_elements(case when jsonb_typeof(v_a.schritte) = 'array' then v_a.schritte else '[]'::jsonb end) s
+              where coalesce(current_setting('josan.nsk_' || md5('schritt:' || p_ablauf || '#' || coalesce(s ->> 'nr', '')), true), '') = '')) then
       return 'neu';
     end if;
   end if;

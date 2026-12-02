@@ -190,6 +190,21 @@ Eine Wortliste wird nie vollständig. Deshalb gilt unter der Entscheidung zusät
   « primé(e)(s) » sind kein Lohn (vor der Akzententfernung neutralisiert); **F1** µ/μ → « u », Ω/Ω → « ohm » vor der Weißliste
   (« 10 µF », « 10 kΩ » bleiben, eingestuft, auf 3).
 
+## Relecture M3 n° 7 (02.12): « neu » Subjekt für Subjekt
+- **D1**: `netz_schutz_klasse_von` liefert die strengste Kategorie, « neu » steht darunter — unter einem Ablauf kunde/plan/geld/person/…
+  (50 von 53) sah der Test « neu » nichts. Jetzt prüft `netz_motor_schutz` unter der Entscheidung **jedes Subjekt einzeln** (Ablauf,
+  Schritt, Signal) **vor** der Strengste-Regel: ein leerer oder veralteter Schlüssel ⇒ « neu » ⇒ ≤ 1. Ein umbenannter Ablauf ⇒
+  alle seine Schritte ≤ 1; die Ablauf-Geste (nr leer) ist « neu », sobald **ein** Schritt des Modells es ist (eingefügt, umbenannt,
+  vertauscht, « 01 »). Unveränderte Nachbar-Schritte bleiben 3.
+- Zwilling: liest jedes Subjekt für sich (`verlauf.schutz` trägt « neu » je Element; ein Schritt behält seinen eigenen Wert, auch
+  null — vorher fiel `??` auf die Ablauf-Kategorie zurück); ein in `verlauf.schutz` fehlendes Subjekt = « neu ».
+- **D2**: Std./Stunden bei Monteur/Mitarbeiter/« mitarb. » (beide Reihenfolgen), Monteur-Std, Arbeits-Std, « MAs Stunden »;
+  Zuschlag/Zuschläge mit Bindestrich oder Leerzeichen vor oder nach Wochenend, Schicht, Nacht, Sonntag, Feiertag, Sa, So,
+  Personal, Arbeiter, MA, auszahlen, Nachtarbeit. « Zuschlag erteilt », « Zuschlag Angebot » bleiben draußen. P4 grün.
+- **D3**: eine Stufen-Zeile auf 3 für ein Element, das « neu » wird (z. B. Ablauf umbenannt), bleibt gespeichert, wird aber beim
+  **Lesen** auf 1 gedeckelt — Server (`netz_motor_stufe`) und Zwilling gleich.
+- Prod-Modell: keine Änderung (Bank ⑯).
+
 ## Zwilling, Kosten
 - `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):
   Lohn ≤ 1 und verfolgt, andere Garde-fous ohne Deckel. AUS: Antwort und Empreinte `stand` unverändert.

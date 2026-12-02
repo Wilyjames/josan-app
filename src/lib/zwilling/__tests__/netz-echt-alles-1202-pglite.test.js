@@ -779,9 +779,114 @@ describe("NETZ · netz-echt-alles — ⑮ relecture M3 n° 6 : G1–G3, M2, F1 ;
   it("⑯ A : le modèle prod (275 × 4) sous la décision — aucun élément « neu », aucune différence avec la passe 5 (3 partout hors paie)", async () => {
     // ③ (plus haut) compare déjà la paie à celle de la décision du 02.12 et exige 3 hors paie ; ici : aucun « neu » dans le modèle prod
     // (problem_baustelle#1, renommée par ③, mise à part : elle est justement redevenue « neu »)
-    const r = (await H.alle()).filter((x) => !(x.a === "problem_baustelle" && x.n === 1));
+    const r = (await H.alle()).filter((x) => !(x.a === "problem_baustelle" && (x.n === 1 || x.n === null)));   // relecture M3 n° 7 : l'Ablauf lui-même aussi (une de ses étapes est « neu »)
     expect(r.filter((x) => x.r.schutz === "neu").map(J)).toEqual([]);
     expect(r.filter((x) => x.r.schutz !== "paie" && x.r.stufe !== 3).map(J)).toEqual([]);
+  });
+});
+
+// ============================================================
+//  ⑰ RELECTURE M3 n° 7 (02.12) — D1 « neu » SUJET PAR SUJET (sous un Ablauf kunde / plan / geld / person / signatur / frei …) :
+//   étape ajoutée, retitrée, permutée, numérotée « 01 », Ablauf renommé (toutes ses étapes), signal neuf ⇒ ≤ 1 ; D2 variantes
+//   classées « frei » ⇒ ≤ 1 ; D3 une ligne de niveau à 3 sur un élément devenu « neu » ⇒ ≤ 1 à la lecture ; jumeau = serveur ; AUS.
+// ============================================================
+const D2W = ["Std. Monteur", "Monteur Std.", "Mitarbeiter Std", "Std Mitarb.", "Monteur-Std", "Arbeits-Std", "Mitarb. Stunden", "MAs Stunden",
+  "Zuschlag Wochenende", "Zuschläge-Schicht", "Zuschlag Nacht", "Zuschlag Sa", "Zuschlag So", "Zuschlag Personal", "Zuschlag MA", "Wochenend-Zuschlag",
+  "Nacht-Zuschlag", "Sa-Zuschlag", "Personal-Zuschläge", "Zuschlag Nachtarbeit"];
+const D2NEIN = ["Zuschlag erteilt", "Zuschlag Angebot"];
+const NEUE_TITEL = ["paycheck verschicken", "Płaca za listopad", "Note de frais Monteur"];
+/** un Ablauf du modèle prod par catégorie de la table (hors paie ; problem_baustelle, modifié par ③, mis à part) */
+const jeKategorie = async (W) => (await W.q(`select distinct on (k.kategorie) k.kategorie, a.id, a.schritte from public.netz_schutz_klassen k
+  join public.tagesbericht_ablaeufe a on a.id = k.element and a.archiviert_am is null
+  where k.art = 'ablauf' and k.kategorie <> 'paie' and a.id = any ($1) and a.id <> 'problem_baustelle' and jsonb_array_length(a.schritte) >= 2
+  order by k.kategorie, a.id`, [PROD.map((x) => x.id)]));
+const bisEins = (r) => r.filter((x) => !(x.r.stufe <= 1 && ["neu", "paie"].includes(x.r.schutz))).map(J);
+const D1_FAELLE = {
+  hinzu: async (W, a, n) => { await W.q(`update public.tagesbericht_ablaeufe set schritte = schritte || $2::jsonb where id = $1`,
+    [a, J(NEUE_TITEL.map((t, i) => ({ nr: n + 1 + i, funktion_id: "verwaltung", titel: t, frist_werktage: 1 })))]);
+    return [{ a, n: null }, ...NEUE_TITEL.map((_, i) => ({ a, n: n + 1 + i }))]; },
+  umbenannt_schritt: async (W, a) => { await W.q(`update public.tagesbericht_ablaeufe set schritte = jsonb_set(schritte, '{0,titel}', '"Neu betitelt im Banc"') where id = $1`, [a]);
+    return [{ a, n: null }, { a, n: 1 }]; },
+  vertauscht: async (W, a) => { await W.q(`update public.tagesbericht_ablaeufe set schritte = jsonb_set(jsonb_set(schritte, '{0,titel}', schritte #> '{1,titel}'), '{1,titel}', schritte #> '{0,titel}')
+    || '[]'::jsonb where id = $1`, [a]); return [{ a, n: null }, { a, n: 1 }, { a, n: 2 }]; },
+  null_eins: async (W, a) => { await W.q(`update public.tagesbericht_ablaeufe set schritte = jsonb_set(schritte, '{0,nr}', '"01"') where id = $1`, [a]);
+    return [{ a, n: null }, { a, n: 1 }]; },
+  umbenannt_ablauf: async (W, a, n) => { await W.q("update public.tagesbericht_ablaeufe set name = name || ' (2027)' where id = $1", [a]);
+    return [{ a, n: null }, ...Array.from({ length: n }, (_, i) => ({ a, n: i + 1 }))]; },
+  signal_neu: async (W, a) => [{ a, n: 1, s: "regel:banc_d1_neu" }, { a: null, n: null, s: "regel:banc_d1_neu" }],
+};
+
+describe("NETZ · netz-echt-alles — ⑰ relecture M3 n° 7 : « neu » sujet par sujet, D2, D3", () => {
+  it("⑰ D1 : sous un Ablauf de chaque catégorie, chaque scénario ⇒ les gestes touchés ≤ 1 (« neu ») ; les étapes intactes d'à côté restent 3 ; jumeau = serveur", async () => {
+    const abl = await jeKategorie(H);
+    expect(abl.map((x) => x.kategorie)).toEqual(expect.arrayContaining(["frei", "geld", "kunde", "person", "plan", "signatur"]));
+    const falsch = []; const gl = []; let n = 0;
+    for (const { kategorie, id, schritte } of abl) {
+      for (const [fall, f] of Object.entries(D1_FAELLE)) {
+        const r = await inTx(db, async () => {
+          const el = await f(H, id, schritte.length);
+          const srv = await stufenMit(H, el);
+          return { srv, gl: await zwilling(H, srv) };
+        });
+        n += r.srv.length;
+        for (const x of bisEins(r.srv)) falsch.push(`${kategorie}/${fall}: ${x}`);
+        for (const x of r.gl) gl.push(`${kategorie}/${fall}: ${x}`);
+      }
+    }
+    expect(falsch).toEqual([]);
+    expect(gl).toEqual([]);
+    // les voisins intacts : une étape ajoutée ne rend pas « neu » ses sœurs classées
+    const nb = abl.find((x) => x.kategorie === "kunde");
+    const voisin = await inTx(db, async () => { await D1_FAELLE.hinzu(H, nb.id, nb.schritte.length); return stufenMit(H, [{ a: nb.id, n: 1 }]); });
+    expect(voisin.every((x) => x.r.stufe === 3), J(voisin)).toBe(true);
+    console.log(`⑰ D1 : ${abl.length} catégories × ${Object.keys(D1_FAELLE).length} scénarios, ${n / 4} gestes × 4 — tous ≤ 1`);
+  }, 600_000);
+
+  it("⑰ D2 : les variantes, classées « frei », en nom, en étape, en signal ⇒ ≤ 1 (paie) ; « Zuschlag erteilt », « Zuschlag Angebot » classés ⇒ 3 ; jumeau = serveur", async () => {
+    const ids = D2W.flatMap((_, i) => [`banc_d2_${i + 1}`, `banc_d2_s${i + 1}`]);
+    const idsN = D2NEIN.flatMap((_, i) => [`banc_d2x_${i + 1}`, `banc_d2x_s${i + 1}`]);
+    const r = await inTx(db, async () => {
+      await neuAnlegen(H, "banc_d2_", D2W); await neuAnlegen(H, "banc_d2x_", D2NEIN);
+      await klassieren(H, [...ids, ...idsN]);
+      const srv = await stufenMit(H, [...neuEl("banc_d2_", D2W.length), ...D2W.map((s) => ({ a: null, n: null, s }))]);
+      const drei = await stufenMit(H, neuEl("banc_d2x_", D2NEIN.length));
+      return { srv, drei, gl: await zwilling(H, [...srv.filter((x) => x.a !== null), ...drei]) };
+    });
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.drei.filter((x) => x.r.stufe !== 3).map(J)).toEqual([]);
+    expect(r.gl).toEqual([]);
+  });
+
+  it("⑰ D3 : une ligne de niveau à 3 (Ablauf et étape) sur un élément qui devient « neu » (Ablauf renommé) ⇒ ≤ 1 à la LECTURE, serveur et jumeau", async () => {
+    const nb = (await jeKategorie(H)).find((x) => x.kategorie === "kunde");
+    const r = await inTx(db, async () => {
+      await H.q(`insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', $1, 'alle', 3), ('schritt', $1 || '#1', 'alle', 3)`, [nb.id]);
+      const vor = await stufenMit(H, [{ a: nb.id, n: 1 }]);
+      await D1_FAELLE.umbenannt_ablauf(H, nb.id, nb.schritte.length);
+      const zeilen = await H.q("select element, stufe from public.netz_motor_stufen where element in ($1, $1 || '#1') order by 1", [nb.id]);
+      const srv = await stufenMit(H, [{ a: nb.id, n: null }, { a: nb.id, n: 1 }, { a: nb.id, n: 2 }]);
+      return { vor, zeilen, srv, gl: await zwilling(H, srv) };
+    });
+    expect(r.vor.every((x) => x.r.stufe === 3)).toBe(true);
+    expect(r.zeilen.every((x) => x.stufe === 3)).toBe(true);   // la ligne garde 3 …
+    expect(bisEins(r.srv)).toEqual([]);                        // … la lecture plafonne à 1
+    expect(r.gl).toEqual([]);
+  });
+
+  it("⑰ AUS (clé retirée) : scénarios D1 et D2 ⇒ À L'OCTET la base (sans 000520)", async () => {
+    const abl = (await jeKategorie(H)).slice(0, 3);
+    const scenario = async (W, welt, mitCle) => inTx(welt, async () => {
+      if (mitCle) await W.q("update public.app_config set value = value - $1 where key = 'read_from'", [CLE]);
+      const el = [];
+      for (const { id, schritte } of abl) { el.push(...await D1_FAELLE.hinzu(W, id, schritte.length)); el.push(...await D1_FAELLE.umbenannt_ablauf(W, id, schritte.length)); }
+      await neuAnlegen(W, "banc_d2_", D2W);
+      el.push(...neuEl("banc_d2_", D2W.length), { a: abl[0].id, n: 1, s: "regel:banc_d1_neu" });
+      return stufenMit(W, el);
+    });
+    const h = await scenario(H, db, true);
+    const b = await scenario(B, base, false);
+    expect(h.length).toBeGreaterThan(200);
+    expect(J(h)).toBe(J(b));
   });
 });
 

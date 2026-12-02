@@ -131,10 +131,18 @@ export function schutzVon(verlauf, werte, ablauf, nr, signal) {
   // M9 (02.12) netz-echt-alles (relecture M3 F1) : sous la décision (schalter.alles), la paie GAGNE TOUJOURS — jugée avant « extra »,
   // comme netz_motor_schutz de 20261202000520 ; la catégorie vient du serveur (verlauf.schutz : table, classe paie gardée malgré
   // l'empreinte — F2 —, mots de paie de la décision) (hier : « extra » rendu avant la paie)
-  if (allesFrei(verlauf) && teile.includes("paie")) return "paie";
-  // M9 (02.12) relecture M3 n° 6 (A) : sous la décision, un sujet NON CLASSÉ (« neu », transmis par verlauf.schutz) l'emporte ensuite,
-  // avant « extra », comme netz_motor_schutz de 20261202000520 (hier : « extra » d'abord, « neu » sans plafond)
-  if (allesFrei(verlauf) && teile.includes("neu")) return "neu";
+  // M9 (02.12) relecture M3 n° 7 (D1) : sous la décision, chaque sujet lu pour LUI-MÊME — une étape présente dans verlauf.schutz garde sa
+  // valeur, même nulle (hier : `??` retombait sur la catégorie de l'Ablauf, « neu » d'un Ablauf dont UNE étape a changé passait aux autres)
+  if (allesFrei(verlauf)) {
+    const sk = `schritt:${ablauf}#${nr}`; const ak = `ablauf:${ablauf}`; const gk = `signal:${signal}`;
+    const eigen = ablauf == null ? null : (nr != null ? (sk in s ? s[sk] : s[ak]) : s[ak]);
+    if ([eigen, signal ? s[gk] : null].includes("paie")) return "paie";
+    // relecture M3 n° 6 (A) / n° 7 (D1) : le drapeau « non classé » SUJET PAR SUJET — un sujet absent de verlauf.schutz, ou marqué « neu »
+    // par le serveur (Ablauf renommé : chacune de ses étapes ; Ablauf : dès qu'une de ses étapes l'est) ⇒ « neu », avant « extra »
+    const unklassiert = (k) => !(k in s) || s[k] === "neu";
+    if ((ablauf != null && unklassiert(nr != null ? sk : ak)) || (signal && unklassiert(gk)) || (ablauf == null && !signal)) return "neu";
+    teile[0] = eigen;   // la valeur PROPRE de l'étape, pas la catégorie de l'Ablauf
+  }
   if (extra.some((x) => x != null && (x === ablauf || (nr != null && x === `${ablauf}#${nr}`) || x === signal))) return "extra";
   // M9 (02.12) netz-echt-anwenden F2 : sous la décision (standard_frei, qui exige netz:schutz_erweitert_1202 AN), un sujet ABSENT
   // de verlauf.schutz n'est pas classé : « neu » (≤ 1), comme netz_schutz_klasse_von — jamais le défaut 3 (hier : absent = aucun garde-fou)
