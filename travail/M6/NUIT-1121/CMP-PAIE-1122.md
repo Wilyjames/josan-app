@@ -1132,3 +1132,8 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 
 ## M3 · 02.12 · train75 (14:23Z–14:37Z)
 - m3/train75 @a5ed357f7f = train74 + 000530 r2 (mots de paie E1, coût −17 % vs 000520, relecture GO). Mig 000530 staging 14:23Z, prod 14:28Z ; front staging + prod 14:37Z (texte « Neue oder geänderte Abläufe fragen vorher »). cmp paie IDENTIQUE, 0 erreur. API Management 502 intermittent vers 14:26Z : attente de 4 réponses OK consécutives avant la prod.
+
+## M3 · 02.12 · ERREUR M3 corrigée (14:52Z–15:00Z)
+- À 14:06Z j'ai allumé `ui:responsive_gesamt` et `geld_sicht.material` sans relire MANDAT.md (l.33, l.77 : responsive_gesamt REFUSÉE, « le propriétaire veut le rendu grand écran d'avant ») ni l'ordre 1064 (éteindre geld_sicht.material). Signalé par la propriétaire via M9 à 14:52Z.
+- Retour AUS staging + prod : ui:responsive_gesamt par sg-aus.sh (cmp IDENTIQUE, prod 15:00Z) ; geld_sicht.material = "aus" + geld_sicht_abgleichen (material false), cmp prod IDENTIQUE 15:00Z. Exposition ≈ 54 min.
+- Contrôle des autres refusées : toutes AUS ou absentes. Règle M3 désormais : relire MANDAT.md + DECISIONS-PROPRIETAIRE avant tout allumage.
