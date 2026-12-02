@@ -201,7 +201,9 @@ describe("NETZ · netz-echt-alles — ③ AN : 3 partout, la paie à 1", () => {
     expect(falsch).toEqual([]);
     for (const a of PAIE_ABL) expect(r.filter((x) => x.a === a).every((x) => x.r.stufe === 1 && x.r.schutz === "paie"), a).toBe(true);
     // la paie reconnue : la même que sous la décision du 02.12 (où elle valait 0) — rien de plus, rien de moins
-    const vorPaie = aus.nach[0].stufen.filter((x) => x.r.schutz === "paie").map((x) => `${x.a}#${x.n}#${x.k}`);
+    // relecture M3 n° 3 : SEUL ajout accepté — materialbestellung (étape « Materialbestellung auslösen » : le verbe « auslösen »,
+    // faux positif accepté par M3 en retirant l'exclusion de « Auslöse ») ; l'Ablauf et ses 6 étapes à 1
+    const vorPaie = aus.nach[0].stufen.filter((x) => x.r.schutz === "paie" || x.a === "materialbestellung").map((x) => `${x.a}#${x.n}#${x.k}`);
     expect(r.filter((x) => x.r.schutz === "paie").map((x) => `${x.a}#${x.n}#${x.k}`)).toEqual(vorPaie);
     expect(geschuetzt).toBeGreaterThan(0);   // les garde-fous (person, kunde, geld, plan, …) restent NOMMÉS (Einstufung), mais à 3
     console.log(`③ modèle prod : ${r.length / 4} éléments × 4 — ${drei} niveaux à 3 (dont ${geschuetzt} sous un garde-fou nommé), ${paie} niveaux de paie à 1`);
@@ -600,6 +602,47 @@ describe("NETZ · netz-echt-alles — ⑫ relecture M3 n° 2 : recréé sous un 
     const h = await scenario(H, db, true);
     const b = await scenario(B, base, false);
     expect(h.length).toBeGreaterThan(400);
+    expect(J(h)).toBe(J(b));
+  });
+});
+
+// ============================================================
+//  ⑬ RELECTURE M3 n° 3 (02.12) — normalisation et vocabulaire : chaque scénario en NOM d'Ablauf, en ÉTAPE et en SIGNAL seul ⇒ ≤ 1
+//   (serveur et jumeau) ; AUS : à l'octet de la base.
+// ============================================================
+const SZ3 = ["Freie Tage", "A1‑Bescheinigung", "Ge­halt", "Zu­lage", "Lo​hn", "Ur​laub", "Lo⁠hn", "Lo﻿hn", "Ｌｏｈｎ",
+  "Auslösen", "Abschläge Mitarbeiter", "Monteursabschläge", "les paies", "fiches de payes", "Uberstunden", "Uberstd.", "Bezuge", "Auslose",
+  "Lohne", "Gehalter", "Abschlage Monteur", "Pramie", "Vergutung", "heures sup", "heures supp.", "payslip", "pay slip", "Lоhn"];
+const sz3El = () => [...neuEl("banc_n3_", SZ3.length), ...SZ3.map((s) => ({ a: null, n: null, s }))];
+// (un signal de dossier est borné à ^[a-z]+:[A-Za-z0-9_:#./-] — netz_motor_vorgaenge_signal_check — : les signaux bruts sont
+// jugés par le serveur seul, netz_motor_stufe accepte tout texte ; le jumeau est comparé sur les Abläufe et les étapes)
+const sz3Anlegen = (W) => neuAnlegen(W, "banc_n3_", SZ3);
+
+describe("NETZ · netz-echt-alles — ⑬ relecture M3 n° 3 : NFKC, invisibles, tirets, blancs, pluriels, sans tréma, cyrillique", () => {
+  it("⑬ chaque scénario en nom d'Ablauf, en étape et en signal seul ⇒ ≤ 1 (paie) ; jumeau = serveur ; « paiement » et un Ablauf neutre restent à 3", async () => {
+    const r = await inTx(db, async () => {
+      await sz3Anlegen(H);
+      const srv = await stufenMit(H, sz3El());
+      const ohne = await stufenMit(H, [{ a: null, n: null, s: "regel:paiement_fournisseur" }, { a: "banc_neu", n: 1 }]);
+      return { srv, ohne, gl: await zwilling(H, srv.filter((x) => x.a !== null)) };
+    });
+    expect(r.srv.length).toBe(4 * 4 * SZ3.length);
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.gl).toEqual([]);
+    expect(r.ohne.every((x) => x.r.stufe === 3), J(r.ohne)).toBe(true);
+    const n = await H.q("select x, public.netz_echt_alles_norm(x) n from unnest($1::text[]) x", [["Freie  Tage", "A1‑Bescheinigung", "Ge­halt", "Lo​hn", "Ｌｏｈｎ", "x−y—z"]]);
+    expect(n.map((x) => x.n)).toEqual(["freie tage", "a1-bescheinigung", "gehalt", "lohn", "lohn", "x-y-z"]);
+  });
+
+  it("⑬ AUS (clé retirée) : les mêmes scénarios ⇒ À L'OCTET la base (sans 000520)", async () => {
+    const scenario = async (W, welt, mitCle) => inTx(welt, async () => {
+      if (mitCle) await W.q("update public.app_config set value = value - $1 where key = 'read_from'", [CLE]);
+      await sz3Anlegen(W);
+      return stufenMit(W, sz3El());
+    });
+    const h = await scenario(H, db, true);
+    const b = await scenario(B, base, false);
+    expect(h.length).toBe(4 * 4 * SZ3.length);
     expect(J(h)).toBe(J(b));
   });
 });

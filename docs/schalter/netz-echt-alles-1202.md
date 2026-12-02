@@ -86,6 +86,22 @@ geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), v
   Stempel (Firmenstempel), urlop, acompte, und jeder Ablauf, in dem nur ein Schritt ein Lohn-Wort trägt. Im Prod-Modell
   vom 28.11 kommt dadurch **kein** Element neu hinzu (Bank ③).
 
+## Relecture M3 n° 3 (02.12): Normalisierung und Wortschatz
+- `netz_echt_alles_norm`: **NFKC** statt NFC (Vollbreite « Ｌｏｈｎ », NBSP); entfernt U+00AD (bedingter Trennstrich),
+  U+200B–U+200D, U+2060, U+FEFF; U+2010–U+2015 und U+2212 → « - »; jeder Leerraum (NBSP, U+2007, U+202F) → ein Leerzeichen.
+  In PGlite geprüft (`normalize`, `translate`, `[[:space:]]`).
+- Pluralformen: Auslöse **ohne** Ausschluss (« auslösen » ist ein akzeptiertes Falsch-Positiv), abschl(a|ae)g (« Abschläge
+  Mitarbeiter », « Monteursabschläge »), pa(i|y)es? (« les paies », « fiches de payes »; « paiement » bleibt draußen).
+- Ohne Umlaut getippt: uberstund, uberstd, bezuge, auslose, arbeitsunfahig, vergutung, pramie, pfandung, vermogenswirksam,
+  bruckentag, tariferhoh, abschlage; « Lohne » und « Gehalter » fängt schon die Liste von 000480. « zuschlage » steht nicht im
+  SQL-Code (P4-Wache).
+- « heures sup », « heures supp. », payslip / pay slip.
+- **Kyrillische Homoglyphen**: ein Text mit einem Buchstaben U+0400–U+04FF gilt unter der Entscheidung als Lohn (≤ 1).
+- **Neues akzeptiertes Falsch-Positiv im Prod-Modell**: `materialbestellung` (Schritt « Materialbestellung auslösen »):
+  Ablauf und 6 Schritte auf Stufe 1 (Bank ③ nennt es ausdrücklich).
+- Signale: ein Signal eines Vorgangs ist auf `^[a-z]+:[A-Za-z0-9_:#./-]` begrenzt; die Bank prüft rohe Signale am Server
+  (`netz_motor_stufe`), den Zwilling an Abläufen und Schritten.
+
 ## Die Geste (M3), in dieser Reihenfolge
 0. Voraussetzungen: alles aus der Fiche `netz-echt-anwenden-1202.md` (Motor, Stufen, Echtbetrieb-Freigabe, Steuerung AN,
    Testmodus-Schlüssel aus, `netz:schutz_erweitert_1202` AN, `netz:echt_anwenden_1202` AN) **und**

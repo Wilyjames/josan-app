@@ -297,11 +297,15 @@ security definer
 set search_path = ''
 as $$
 declare
-  v text := lower(normalize(coalesce(p_text, ''), NFC));
+  v text := lower(normalize(coalesce(p_text, ''), NFKC));   -- relecture M3 n° 3 : NFKC (lettres pleine chasse « Ｌｏｈｎ », NBSP → espace) (hier : NFC)
 begin
+  -- relecture M3 n° 3 : invisibles retirés (U+00AD trait d'union conditionnel, U+200B–U+200D, U+2060, U+FEFF) ; tirets U+2010–U+2015
+  -- et U+2212 → « - » ; tout blanc (NBSP, U+202F compris) → une espace
+  v := translate(v, chr(173) || chr(8203) || chr(8204) || chr(8205) || chr(8288) || chr(65279), '');
+  v := translate(v, chr(8208) || chr(8209) || chr(8210) || chr(8211) || chr(8212) || chr(8213) || chr(8722), '-------');
   v := replace(replace(replace(replace(v, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
   v := replace(replace(replace(v, 'Ä', 'ae'), 'Ö', 'oe'), 'Ü', 'ue');
-  return regexp_replace(btrim(v), '\s+', ' ', 'g');
+  return btrim(regexp_replace(v, '[[:space:]' || chr(160) || chr(8199) || chr(8239) || ']+', ' ', 'g'));
 end;
 $$;
 revoke all on function public.netz_echt_alles_norm(text) from public, anon, authenticated;
@@ -322,18 +326,24 @@ declare
 begin
   return v ~ '(freien?[-_ ]?tage|zeitausgleich|arbeitszeit|stempel|payroll|tagegeld|sonderzahlung)'
       or v ~ '(^|[^a-z])cong(é|e)s?([^a-zé]|$)'                  -- Congés, conge_antrag (pas « congestion »)
-      or v ~ '(^|[^a-z])pa(i|y)e([^a-z]|$)'                      -- Fiche de paie, paye (pas « paiement », « payé »)
+      or v ~ '(^|[^a-z])pa(i|y)es?([^a-z]|$)'                    -- Fiche de paie, paye, les paies, fiches de payes (pas « paiement », « payé »)
       or v ~ '((mitarbeiter|monteur)[-_ ]?abrechnung|abrechnung[-_: ]*((der|des|fuer|von|pro|je|aller)[-_ ]+)?((die|den|alle)[-_ ]+)?(mitarbeiter|monteur))'   -- Abrechnung Mitarbeiter / der Monteure (l'un près de l'autre)
       -- relecture M3 (3), allemand : Bezüge, Zulage (Erschwerniszulage …), Auslöse (pas « auslösen »), Abschlag près de
       -- Mitarbeiter / Monteur, Abschlagszahlung, Fahrgeld, Verdienstbescheinigung, Sachbezug, Akkord, Arbeitszeit (ci-dessus),
       -- Feiertag(e), Betriebsrente, A1-Bescheinigung, Kindergeld, Elterngeld
-      or v ~ '(bezuege|zulage|ausloese(?!n)|abschlagszahlung|fahrgeld|verdienstbescheinigung|sachbezug|akkord|feiertag|betriebsrente|kindergeld|elterngeld)'
-      or v ~ '(abschlag.{0,30}(mitarbeiter|monteur)|(mitarbeiter|monteur).{0,30}abschlag)'
+      or v ~ '(bezuege|zulage|ausloese|abschl(a|ae)gszahlung|fahrgeld|verdienstbescheinigung|sachbezug|akkord|feiertag|betriebsrente|kindergeld|elterngeld)'   -- relecture M3 n° 3 : Auslöse sans exclusion (« auslösen » accepté), Abschläge (hier : ausloese(?!n), abschlag)
+      or v ~ '(abschl(a|ae)g.{0,30}(mitarbeiter|monteur)|(mitarbeiter|monteur).{0,30}abschl(a|ae)g)'
+      -- relecture M3 n° 3 : les mots à tréma tapés SANS tréma (Uberstunden, Bezuge, Auslose, Arbeitsunfahig, Vergutung, Pramie,
+      -- Pfandung, Auslosung, Vermogenswirksam, Bruckentag, Tariferhohung, Abschlage) ; Lohne / Gehalter : déjà pris par la liste de 000480
+      or v ~ '(uberstund|uberstd|bezuge|auslose|arbeitsunfahig|vergutung|(?<!versicherungs)pramie|pfandung|vermogenswirksam|bruckentag|tariferhoh)'
       or v ~ '(^|[^a-z0-9])a1[-_ ]?bescheinigung'
       -- français : salaire (bulletin de salaire), heures supplémentaires, acompte, prime, absence
-      or v ~ '(salaire|heures? suppl(é|e)mentaires?|acompte|absence)' or v ~ '(^|[^a-z])primes?([^a-z]|$)'
-      -- anglais : salary, wage(s)
-      or v ~ '(salar(y|ies)|(^|[^a-z])wages?([^a-z]|$))'
+      or v ~ '(salaire|heures? sup|acompte|absence)' or v ~ '(^|[^a-z])primes?([^a-z]|$)'   -- relecture M3 n° 3 : « heures sup », « heures supp. » (hier : heures supplémentaires seules)
+      -- anglais : salary, wage(s), payslip / pay slip
+      or v ~ '(salar(y|ies)|(^|[^a-z])wages?([^a-z]|$)|pay ?slip)'
+      -- relecture M3 n° 3 : homoglyphes cyrilliques — un texte qui porte une lettre cyrillique (U+0400–U+04FF) n'est jamais
+      -- admis au niveau 3 sous la décision (« Ｌoһn » …) : jugé paie, niveau 1 (faux positifs acceptés)
+      or v ~ ('[' || chr(1024) || '-' || chr(1279) || ']')
       -- polonais : wypłata, pensja, urlop, nadgodziny
       or v ~ '(wyp(ł|l)at|pensj|urlop|nadgodzin)';
 end;
