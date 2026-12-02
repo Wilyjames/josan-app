@@ -1096,3 +1096,15 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Front : staging t67-stg 20:57Z (smoke propre), prod t67-prod 21:05Z, cmp IDENTIQUE avant/après (prod md5 4b191f4a), carte inchangée.
 - Clé kraftstoff:mehrere_belege_1201 AN (tag mehrere-belege-1201) : staging 21:12Z, prod 21:20Z, read_from 1319→1320 (md5 77db1c94d682), cmp IDENTIQUE, 0 erreur.
 - Lexoffice @240c3c9065 : revue GO avec réserves (D1 2e voucher possible, D2 alertes invisibles hors abgeschlossen, D3 pièces vérifiées après POST, D4 trocken définitif, D5–D7) → renvoyé à M9, pas encore posé.
+
+## 02.12 — Netz réel (décision écrite de la propriétaire, fenêtre M3) + Train68 Lexoffice (M3)
+- Décision écrite 02.12 ~00:00Z : rejeu des 4 dernières semaines = les 4 semaines réelles ; réseau en réel et automatique complet ; testmodus false, niveau 3 partout ; garde-fous niveau 1.
+- netz:echtbetrieb_freigabe + netz:stufen_1201 AN (tag netz-echt-1202) : staging 23:55Z, prod 00:07Z, read_from 1320→1322, cmp IDENTIQUE, 0 erreur.
+- netz:testmodus_1201 an→aus (sg-aus.sh, UPDATE ||, aucun retrait) : staging 00:09Z, prod 00:19Z, cmp IDENTIQUE avant/après.
+- Reste pour le réel effectif : réglage stocké testmodus=false + Stufe 3 non-§7 → lot M9 netz-echt-anwenden (version Steuerung, pas d'écriture service_role directe) ; perf → lot M9 netz-perf. Mesure prod : netz_motor_ticken 142 ms moy / 237 max par 15 min.
+- Train68 m3/train68 @027b55fdb8 = train67 + audit-schirm-netzleitstand 826a6e5bbd + lexoffice e867f80a50 + lexoffice-reserven 4a19501fb7 (3 revues GO avec réserves, puis revue courte GO).
+- Bancs 945 fichiers UTC/Berlin : rouges de charge verts rejoués seuls ; dokumente-seit (microbench 9,4 vs 8,3 ms) bruit, aucune DDL dokumente/dateien dans le train. Ciblé 2669/2669 UTC ; lexoffice final 668/668 ×2.
+- Migrations 005100–005150 : staging 00:51Z, prod 00:56Z. Edge lexoffice-tankbeleg .4 --no-verify-jwt (staging + prod) ; vault lexoffice_tankbeleg_schluessel copié en base depuis netz_vorschlaege_schluessel (valeur jamais sortie) ; edge_url posé ; test pg_net 200 trocken ×2.
+- Front t68-stg 00:54Z (smoke propre), t68-prod2 01:01Z, cmp IDENTIQUE, carte inchangée.
+- kraftstoff:lexoffice_1201 + kraftstoff:lexoffice_status_1201 AN (tag lexoffice-1202) : staging 01:08Z, prod 01:16Z, read_from 1324 (md5 fef5a7fa2b0e), cmp IDENTIQUE, 0 erreur. Trocken tant que LEXOFFICE_API_KEY absente.
+- Q-R annulé par la propriétaire (relayé M9) : rien n'avait été saisi ni posé.
