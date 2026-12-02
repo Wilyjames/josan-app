@@ -10,7 +10,7 @@
 //  Classes existantes de la maison seulement (aucune feuille neuve) ; aucun uuid affiché ; aucune <select> native.
 //  Logique : ../mehrereBelege.js ; portes : repository.js (fin de fichier).
 // ============================================================
-import { useRef, useState } from "react";
+import { Children, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -36,22 +36,28 @@ export function OffenZeile({ beleg }) {
     : <span data-anker="kraftstoff.teilbelege-offen" data-offen={o}>{tt("Offen")}: <b>{euro(o)}</b> {tt("von")} {euro(freigegebenVon(beleg))}</span>;
 }
 
-/** Une ligne de ticket (les deux écrans) : n°, montant saisi, statut, montant geprüft ou motif du refus, avertissement. */
+/** Une ligne de ticket (les deux écrans) : n°, montant saisi, statut, montant geprüft ou motif du refus, avertissement.
+ *  M9 (02.12) css-hotfix P2a : la ligne est une rangée flex qui passe à la ligne (gap) ; chaque morceau (statut, 📎, OCR,
+ *  date) est insécable ; le « · » vit HORS de la pastille .kf-ocr (il était dans son texte, donc peint dans la pilule) ;
+ *  l'avertissement « übersteigt … », le refus et les gestes du manager prennent chacun leur ligne entière. */
+const NW = { whiteSpace: "nowrap" };
+const GANZ = { flex: "1 1 100%", minWidth: 0 };
 function TeilZeile({ t, i, children = null, oeffnen = null }) {
+  const gesten = Children.toArray(children);
   return (
-    <div className="kf-belegok" data-anker="kraftstoff.teilbeleg" data-status={t.status} style={{ marginTop: 4 }}>
-      🧾 {tt("Tankbeleg")} {i + 1}: <b>{euro(t.betrag)}</b>
-      {" "}<span className={"kf-chip " + (STATUS_FARBE[t.status] || "grau")} data-status={t.status}>{tt(STATUS_TEXT[t.status] || t.status)}</span>
-      {t.status === "geprueft" && t.betragGeprueft != null && <span> · {tt("geprüfter Betrag")} {euro(t.betragGeprueft)}</span>}
+    <div className="kf-belegok" data-anker="kraftstoff.teilbeleg" data-status={t.status} style={{ marginTop: 4, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px" }}>
+      <span style={NW}>🧾 {tt("Tankbeleg")} {i + 1}: <b>{euro(t.betrag)}</b></span>
+      <span className={"kf-chip " + (STATUS_FARBE[t.status] || "grau")} data-status={t.status} style={NW}>{tt(STATUS_TEXT[t.status] || t.status)}</span>
+      {t.status === "geprueft" && t.betragGeprueft != null && <span style={NW}>· {tt("geprüfter Betrag")} {euro(t.betragGeprueft)}</span>}
       {(t.dateien || []).map((id, k) => (oeffnen
-        ? <button key={id} className="linkbtn" style={{ marginLeft: 6 }} onClick={() => oeffnen(id, tt("Beleg") + " " + (i + 1) + "." + (k + 1))}>📎 {k + 1}</button>
-        : <DateiLink key={id} dateiId={id} name={`${tt("Beleg")} ${i + 1}.${k + 1}`} />))}
-      {t.ocrBetrag != null && <span className="kf-ocr"> · 🔍 {tt("Erkannt:")} {euro(t.ocrBetrag)}</span>}
-      {t.ueberzogen && <span className="kf-ocr warn" data-anker="kraftstoff.teilbeleg-ueberzogen"> ⚠️ {tt(UEBERZOGEN_TEXT)}</span>}
+        ? <button key={id} className="linkbtn" style={{ marginLeft: 6, ...NW }} onClick={() => oeffnen(id, tt("Beleg") + " " + (i + 1) + "." + (k + 1))}>📎 {k + 1}</button>
+        : <span key={id} style={{ marginLeft: 6 }}><DateiLink dateiId={id} name={`${tt("Beleg")} ${i + 1}.${k + 1}`} /></span>))}
+      {t.ocrBetrag != null && <span style={NW}>· <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(t.ocrBetrag)}</span></span>}
+      <span className="fns" style={NW}>· {tsLabel(t.createdAt)}</span>
+      {t.ueberzogen && <span className="kf-ocr warn" data-anker="kraftstoff.teilbeleg-ueberzogen" style={{ ...GANZ, display: "block" }}>⚠️ {tt(UEBERZOGEN_TEXT)}</span>}
       {t.status === "abgelehnt" && t.ablehnung &&
-        <div className="kf-abl">✕ {tt(t.ablehnung.grund)}{t.ablehnung.kommentar ? <> — „{t.ablehnung.kommentar}“</> : null}</div>}
-      <span className="fns"> · {tsLabel(t.createdAt)}</span>
-      {children}
+        <div className="kf-abl" style={GANZ}>✕ {tt(t.ablehnung.grund)}{t.ablehnung.kommentar ? <> — „{t.ablehnung.kommentar}“</> : null}</div>}
+      {gesten.length > 0 && <div style={GANZ}>{gesten}</div>}
     </div>);
 }
 

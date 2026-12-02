@@ -158,7 +158,8 @@ describe("Lexoffice-Status · ⑤ Beleg à plusieurs Teile : une pastille et une
     const h = renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" />);
     expect(h.indexOf("Teil 1: an Lexoffice gesendet")).toBeGreaterThan(-1);
     expect(h.indexOf("Teil 2: Wartet auf Freigabe")).toBeGreaterThan(h.indexOf("Teil 1:"));
-    expect((h.match(/An Lexoffice freigeben/g) || []).length).toBe(1);
+    expect((h.match(/>An Lexoffice freigeben<\/button>/g) || []).length).toBe(1);   // M9 (02.12) css-hotfix P2b : le bouton porte aussi aria-label « Teil 2: An Lexoffice freigeben » — on compte LE bouton
+    expect(h).toContain('aria-label="Teil 2: An Lexoffice freigeben"');
     expect(h).not.toMatch(/teil-[yz]/);
     sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", teil_id: "teil-z", status: "wartet", schon: false }, error: null });
     await L.lexofficeFreigeben("b-1", "teil-z");

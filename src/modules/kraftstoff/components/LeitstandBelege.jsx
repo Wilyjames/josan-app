@@ -474,10 +474,12 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
         <section key={phase} className="sec" data-anker="kraftstoff.belege-phase">
           <div className="sec-h"><span className="sec-n">{ic}</span>
             <span className="sec-t">{tt(titel)} ({liste.length})</span></div>
-          {/* `sec-b` : la respiration commune a toutes les sections. */}
+          {/* `sec-b` : la respiration commune a toutes les sections. M9 (02.12) css-hotfix P2c : une phase qui porte un Beleg à
+               Teile prend `.kf-liste.ganz` (styles.js:3533) — pas de lucarne de 60 vh dans la page, « Beleg abschließen » reste
+               dans le défilement de la page ; sans Teile (clé AUS) : la classe d'aujourd'hui, à l'octet. */}
           <div className="sec-b">
             {liste.length
-              ? <div className="kf-liste">{liste.map((a) => (
+              ? <div className={"kf-liste" + (liste.some((a) => a.beleg && hatTeile(a.beleg)) ? " ganz" : "")}>{liste.map((a) => (
                   <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast}
                     drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} mitarbeiter={mitarbeiter} />
                 ))}</div>

@@ -14,6 +14,11 @@ import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, 
   lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
   betragLesen } from "../lexofficeStatus.js";
 
+//  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
+//  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
+//  marge verticale = l'écart entre les rangées de groupes. Une seule unité : le balisage d'hier, à l'octet (vor = "").
+const GRUPPE = { display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: "4px 6px", maxWidth: "100%", verticalAlign: "middle", margin: "3px 0" };
+
 //  huelle (revue M3, D2) : monté HORS de la phase « abgeschlossen » (Prüfung en cours, rouverte, refusée) — une ligne
 //  « Lexoffice: … » à part, rendue SEULEMENT s'il existe une ligne de suivi (sinon rien du tout).
 export default function LexofficeStatus({ belegId, name = "", drole = null, schreibRechte = null, toast = null, startFrage = false, huelle = false }) {   // startFrage : la confirmation de la 1re unité déjà ouverte (banc, rendu serveur)
@@ -57,14 +62,18 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const vor = mehrere ? tt("Teil") + " " + (i + 1) + ": " : "";
     const w = frage === i ? (felder || vorgaben(z, name)) : null;
     const weicht = w && bearbeitbar(z) && betragLesen(w.betrag) != null && Number(z.betrag_aktuell) !== betragLesen(w.betrag);
-    return (<Fragment key={i}>
+    const knopf = tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren");
+    const kern = (<>
       {" "}<span className={"kf-chip " + a.farbe} data-anker="kraftstoff.lexoffice-status" data-wert={a.farbe}>{vor}{tt(a.text)}</span>
-      {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{tt(a.geaendert)}</span></>}
-      {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt(a.abweichung)}</span></>}
-      {a.zurueckgezogen && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">{tt(a.zurueckgezogen)}</span></>}
-      {a.vorgefunden && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-vorgefunden">{tt(a.vorgefunden)}</span></>}
+      {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{vor + tt(a.geaendert)}</span></>}
+      {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{vor + tt(a.abweichung)}</span></>}
+      {a.zurueckgezogen && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">{vor + tt(a.zurueckgezogen)}</span></>}
+      {a.vorgefunden && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-vorgefunden">{vor + tt(a.vorgefunden)}</span></>}
       {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-freigeben" disabled={busy}
-        onClick={() => oeffnen(i)}>{tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren")}</button></>}
+        aria-label={vor ? vor + knopf : undefined} onClick={() => oeffnen(i)}>{knopf}</button></>}
+    </>);
+    return (<Fragment key={i}>
+      {mehrere ? <>{" "}<span data-teil={i + 1} style={GRUPPE}>{kern}</span></> : kern}
       {darf && frage === i && <span className="kf-lt-akt no-print" data-anker="kraftstoff.lexoffice-freigabe-frage">
         <span className="hint" style={{ margin: 0 }}>{tt(erneut ? "Erneut an Lexoffice senden:" : freigabe ? "An Lexoffice senden:" : "Für Lexoffice korrigieren:")} {vor}{freigabeText(z)}</span>
         {bearbeitbar(z) && <><label className="lbl">{tt("Bezeichnung")}
