@@ -52,6 +52,8 @@ beforeAll(async () => {
   const ketten = FIX.modelle.slice(0, 12).map((m, k) => ({ id: `funktion_folge:${m.id}:anlass_${k}`, kette: "funktion_folge", abgebrochen: null,
     kontext: { folge: { modell: { id: m.id } } }, schritte: m.schritte.map((s, j) => ({ code: `folge_${j + 1}`, stand: j < k % m.schritte.length ? "erledigt" : "offen" })) }));
   await q("insert into public.app_state (key, value) values ('state:ketten', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify(ketten)]);
+  // monde daté du 01.12 : curseur des Glocken posé avant lui (la fenêtre par défaut now() - 1 jour vieillit ; fiche rouges-1202)
+  await q("update public.tagesbericht_netz_uhr set glocken_bis = '2026-11-30T00:00:00Z' where id = 1");
   const lage = (await q("select public.tagesbericht_netz_lage('2999-01-01'::timestamptz) r"))[0].r;
   lage.ereignisse = [{ typ: "fuhrpark:wartung_faellig", objekt: "w1" }, { typ: "rechnung:storno", objekt: "RE_2026_1" }];
   lauf = netzLauf({ lage, register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });

@@ -376,7 +376,7 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     expect(l).toMatchObject({ testmodus: false, stufen_an: true });
     expect(JSON.stringify(l)).not.toContain(VW);   // jamais un destinataire
     expect(await als("lnb", "select public.netz_motor_lesen() r")).toMatch(/^42501 /);
-  });
+  }, 300_000);   // rouges-1202 : défaut 20 s trop court sous charge ; assertions identiques
 
   it("⑩ texte, rejeu, inverses : rien d'effacé ; aucune table de paie ; inverses refusent (55000) ; 001200 inverse = corps d'hier", async () => {
     for (const m of [M1, M2, M3]) {

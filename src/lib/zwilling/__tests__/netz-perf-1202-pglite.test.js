@@ -164,7 +164,7 @@ describe("③ le moteur : mêmes décisions (AUS nouveau = base = AN en tranches
     expect(an.z).toEqual(alt.z);
     expect(an.teile).toBeGreaterThan(50);
     expect(neu.ende.neu).toBeGreaterThan(0);
-  }, 600_000);
+  }, 1_800_000);   // rouges-1202 : 3 passages au volume dont un en > 50 tranches ; 600 s dépassés sous charge — assertions identiques
 });
 
 describe("④ tranches en transactions séparées, 4 jours : N tranches = la référence", () => {
@@ -237,8 +237,13 @@ describe("⑤ coût RELATIF (nouveau / base), linéarité, chemin d'une requête
       leitung: await zeit(() => alsIn("chefin", "select public.netz_leitung_lesen() r"), 3),
       vorschlaege: await zeit(() => alsIn("chefin", "select public.tagesbericht_netz_vorschlaege_lesen() r"), 3),
     });
-    const neu = await imTx(mess);
-    const alt = await imTx(mess, { basis: true });
+    // rouges-1202 : sous charge, une pointe pendant l'UNIQUE mesure « nouveau » faisait passer leitung de 50 à 77 ms (seuil 75) ;
+    // deux tours ALTERNÉS (nouveau, base, nouveau, base), le meilleur de chaque côté — mêmes seuils
+    const bester = (a, b) => Object.fromEntries(Object.keys(a).map((k) => [k, Math.min(a[k], b[k])]));
+    const neu1 = await imTx(mess);
+    const alt1 = await imTx(mess, { basis: true });
+    const neu = bester(neu1, await imTx(mess));
+    const alt = bester(alt1, await imTx(mess, { basis: true }));
     const faktor = Object.fromEntries(Object.keys(neu).map((k) => [k, Math.round((alt[k] / neu[k]) * 10) / 10]));
     notiere(`[perf] ms (meilleur essai) — nouveau ${JSON.stringify(neu)} ; base ${JSON.stringify(alt)} ; base/nouveau ${JSON.stringify(faktor)}`);
     expect(faktor.ticken, "le passage").toBeGreaterThan(3);

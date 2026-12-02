@@ -61,6 +61,9 @@ beforeAll(async () => {
   await q(`insert into public.notifications (empfaenger_id, typ, titel, text, quelle_id, created_at) values
     ($1, 'arbeitsunfall', $2, $2, 'u1', '2026-12-01T08:00:00Z'), ($3, 'arbeitsunfall', $2, $2, 'u1', '2026-12-01T08:01:00Z'),
     ($1, 'lohn_abrechnung', $2, $2, 'l1', '2026-12-01T08:02:00Z')`, [KONTEN.chefin.sub, GEHEIM, KONTEN.lnb.sub]);
+  // le monde est daté du 01.12 : le curseur des Glocken est posé avant lui, sinon la fenêtre par défaut (now() - 1 jour)
+  // vieillit avec l'horloge réelle et le banc vire au rouge le lendemain (fiche rouges-1202).
+  await q("update public.tagesbericht_netz_uhr set glocken_bis = '2026-11-30T00:00:00Z' where id = 1");
   await q(`insert into public.app_state (key, value) values ('state:ketten', $1) on conflict (key) do update set value = excluded.value`,
     [JSON.stringify([{ id: "funktion_folge:arbeitsunfall:u2", kette: "funktion_folge", abgebrochen: null,
       kontext: { anlass: GEHEIM, folge: { modell: { id: "arbeitsunfall", name: "x", version: 1 } } },
@@ -117,7 +120,7 @@ describe("NETZ 1c · 20261128900300 — le moteur de propositions", () => {
   });
 
   it("⑤ un passage complet avec le vrai noyau : propositions de la Glocke, du calendrier, du dossier", async () => {
-    await q("update public.tagesbericht_netz_uhr set glocken_bis = null where id = 1");
+    await q("update public.tagesbericht_netz_uhr set glocken_bis = '2026-11-30T00:00:00Z' where id = 1");   // ex-null : même fenêtre, sans l'horloge réelle
     const l = await lage();
     const r = netzLauf({ lage: l, register: KERN.register, vorschlaege: DRAHT_VORSCHLAEGE });
     expect(r.zeilen).toContainEqual(expect.objectContaining({ tun: "starten", ablauf_id: "ust_bwa", anlass: "monatlich:2026-12" }));

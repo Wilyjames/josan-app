@@ -6,6 +6,8 @@ import fs from "node:fs";
 import { css } from "../../styles.js";
 import { BUERO_ECRANS_CSS } from "../../styles/bueroEcrans.js";
 import { BREITE_FEIN_CSS } from "../../styles/breiteFein.js";
+import { MOBIL_A_CSS } from "../../styles/mobilA.js";   // rouges-1202
+
 
 const lignes = (f) => fs.readFileSync(f, "utf8").split("\n");
 
@@ -21,7 +23,9 @@ describe("HOTFIX-ECRANS bureau · lot 1", () => {
     for (const sel of [".shell .main>.mainbar .mainbar-tools .mbt,.shell .main>.mainbar .mainbar-tools .nbell.nbell{width:var(--tap,44px)",
       ".shell .main>.mainbar>.wp>button{width:var(--tap,44px)", ".shell .main>.mainbar>.wp .jw .jw-knopf{height:var(--tap,44px)"])
       expect(BUERO_ECRANS_CSS).toContain(sel);
-    expect(css.lastIndexOf(BUERO_ECRANS_CSS)).toBe(css.length - BUERO_ECRANS_CSS.length);
+    // rouges-1202 : MOBIL-A (30.11, « le téléphone, en tout dernier ») ferme la feuille ; BUERO_ECRANS_CSS est la dernière pièce AVANT elle
+    expect(css.lastIndexOf(BUERO_ECRANS_CSS)).toBe(css.length - MOBIL_A_CSS.length - BUERO_ECRANS_CSS.length);
+    expect(css.endsWith(BUERO_ECRANS_CSS + MOBIL_A_CSS)).toBe(true);
     expect(BUERO_ECRANS_CSS).not.toMatch(/!important/);
     expect(BUERO_ECRANS_CSS).not.toMatch(/userAgent|iPad|Macintosh/);
   });
@@ -30,7 +34,7 @@ describe("HOTFIX-ECRANS bureau · lot 1", () => {
   });
   it("F5 · menu latéral et .lnd-file en dvh (100vh reste en repli), styles.js à 21440 lignes", () => {
     const L = lignes("src/styles.js");
-    expect(L.length).toBe(21441); // 21440 lignes + fin de fichier
+    expect(L.length).toBe(21442); // 21441 lignes + fin de fichier ; rouges-1202 : + l'import de MOBIL-A (30.11)
     expect(L[229]).toMatch(/^\.side\{.*height:100vh;height:100dvh;/);
     expect(L[13418]).toContain("max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);");
   });

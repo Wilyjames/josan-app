@@ -43,6 +43,7 @@ import { css } from "../styles.js";
 import { TABLET_CSS } from "../styles/tablet.js";
 import { QUALITAET_CSS } from "../styles/qualitaet.js";
 import { CSS_RESPONSIVE_GESAMT } from "../styles/responsive-gesamt.js";
+import { MOBIL_A_CSS } from "../styles/mobilA.js";   // rouges-1202 : MOBIL-A ferme la feuille (30.11)
 import { resolveur, ohneKommentare } from "./_kaskade.js";
 import { dleVerrouNehmen, dleVerrouZaehler } from "../components/leserVerrou.js";
 import DokumentLeser from "../components/DokumentLeser.jsx";
@@ -197,7 +198,9 @@ describe("⑤ le bloc 507 en fin de feuille, jetons seulement", () => {
     // (src/styles/responsive-gesamt.js), toute portée par html[data-r311] sous la clé AUS ui:responsive_gesamt et
     // gardée par r311-responsive-gesamt.test.js ; ses blocs ferment sur « fin (a) » à « fin (e) », pas sur « fin
     // WORTLAUT N ». Comme QUALITAET, c est une annexe, pas un bloc WORTLAUT.
-    const ANHANG = CSS_RESPONSIVE_GESAMT + "\n" + TABLET_CSS + QUALITAET_CSS;
+    // rouges-1202 (02.12, demande M3) : MOBIL-A (src/styles/mobilA.js, 30.11) ferme la feuille après QUALITAET (« le téléphone,
+    // en tout dernier ») ; annexe aussi, pas un bloc WORTLAUT. styles.js n'est pas touché.
+    const ANHANG = CSS_RESPONSIVE_GESAMT + "\n" + TABLET_CSS + QUALITAET_CSS + MOBIL_A_CSS;
     expect(css.endsWith(ANHANG)).toBe(true);
     const reste = css.slice(z + "fin WORTLAUT 507 ---- */".length, css.length - ANHANG.length).trim();
     if (reste !== "") {

@@ -123,6 +123,6 @@ describe("P99 · la barre du bas ne disparaît plus à 568×320 ni à 600×960",
     expect(tel === "" || tel.includes(".mobbar")).toBe(true);
   });
   it("styles.js garde ses 21 440 lignes (aucune insertion)", () => {
-    expect(STYLES.split("\n").length - 1).toBe(21440);
+    expect(STYLES.split("\n").length - 1).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
   });
 });

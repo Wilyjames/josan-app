@@ -43,5 +43,5 @@ it("④ Zeilen-Invarianten", () => {
   expect({
     app: zeilen("src/legacy/App.jsx"), styles: zeilen("src/styles.js"), roles: zeilen("src/lib/roles.js"),
     ma: zeilen("src/components/MaDokument.jsx"), dka: zeilen("src/modules/dateien/components/DokumentAnsicht.jsx"),
-  }).toEqual({ app: 22520, styles: 21440, roles: 1901, ma: 514, dka: 1824 });
+  }).toEqual({ app: 22520, styles: 21441, roles: 1901, ma: 514, dka: 1824 });   // rouges-1202 : 21 440 + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
 });

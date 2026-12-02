@@ -21,6 +21,7 @@ import { css } from "../styles.js";
 import { CSS_RESPONSIVE_GESAMT as R } from "../styles/responsive-gesamt.js";
 import { TABLET_CSS } from "../styles/tablet.js";
 import { QUALITAET_CSS } from "../styles/qualitaet.js";
+import { MOBIL_A_CSS } from "../styles/mobilA.js";   // rouges-1202 : MOBIL-A (30.11) ferme la feuille après TABLET + QUALITAET
 
 const STYLES = fs.readFileSync(path.resolve(process.cwd(), "src/styles.js"), "utf8");
 const QUELLE = fs.readFileSync(path.resolve(process.cwd(), "src/styles/responsive-gesamt.js"), "utf8");
@@ -40,14 +41,19 @@ describe("R3.1.1 — responsive-gesamt hängt am Ende von styles.js", () => {
   //  non vide reste « `+TABLET_CSS+QUALITAET_CSS; », donc r35 reste vert tel quel.
   //  Ces deux lignes sont deposees dans le bus (travail/M4/lignes/T41/P87.txt) :
   //  ce banc est rouge tant que l'assembleuse ne les a pas appliquees, et c'est voulu.
-  it("der Block steht im css, ZULETZT im Template (direkt vor TABLET + QUALITAET)", () => {
+  //  rouges-1202 (02.12, demande M3) : la feuille MOBIL-A (30.11, f0c191eabd) se pose APRÈS TABLET + QUALITAET
+  //  (« le téléphone, en tout dernier ») et son import est la ligne 21441. L'ordre réel est contrôlé : la feuille de
+  //  R3.1.1 reste la DERNIÈRE du gabarit, juste avant les feuilles importées TABLET, QUALITAET, puis MOBIL-A.
+  //  styles.js n'est pas touché ; l'audit visuel (M3) ne montre aucun conflit.
+  it("der Block steht im css, ZULETZT im Template (direkt vor TABLET + QUALITAET + MOBIL-A)", () => {
     expect(css.includes(R)).toBe(true);
-    expect(css.endsWith(R + "\n" + TABLET_CSS + QUALITAET_CSS)).toBe(true);
-    expect(STYLES.trimEnd().endsWith("${CSS_RESPONSIVE_GESAMT}\n`+TABLET_CSS+QUALITAET_CSS;")).toBe(true);
+    expect(css.endsWith(R + "\n" + TABLET_CSS + QUALITAET_CSS + MOBIL_A_CSS)).toBe(true);
+    expect(STYLES).toContain("${CSS_RESPONSIVE_GESAMT}\n`+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS;");
+    expect(STYLES.trimEnd().endsWith('import { MOBIL_A_CSS } from "./styles/mobilA.js";')).toBe(true);
   });
 
-  it("styles.js bleibt zeilenneutral : 21 440 Zeilen", () => {
-    expect(STYLES.split("\n").length - 1).toBe(21440);
+  it("styles.js : 21 441 Zeilen (21 440 + l'import de MOBIL-A, 30.11)", () => {
+    expect(STYLES.split("\n").length - 1).toBe(21441);
   });
 
   it("die Hausregeln gelten auch hier : kein Backtick im CSS, keine Hex-Farbe, kein !important", () => {

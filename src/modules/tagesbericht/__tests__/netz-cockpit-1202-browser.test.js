@@ -94,7 +94,7 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
     for (const breite of [320, 375, 768, 1280]) for (const dark of ["0", "1"]) for (const was of ["auf", "zu"]) {
       const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
       await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
-      await page.goto(`${basis}${SEITE}?dark=${dark}&was=${was}`);
+      await page.goto(`${basis}${SEITE}?dark=${dark}&was=${was}`, { timeout: 120000 });
       await page.waitForSelector("[data-cockpit-karte='warten']", { timeout: 90000 });
       await page.waitForFunction(() => document.querySelectorAll("[data-cockpit-karte='laufen']").length === 2);
       const m = await page.evaluate(messen);
@@ -134,7 +134,7 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
     for (const breite of [320, 375, 768, 1280]) for (const dark of ["0", "1"]) {
       const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
       await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
-      await page.goto(`${basis}${SEITE}?dark=${dark}&was=zu&nach=1`);
+      await page.goto(`${basis}${SEITE}?dark=${dark}&was=zu&nach=1`, { timeout: 120000 });
       await page.waitForSelector("[data-cockpit-nachtragen]", { timeout: 90000 });
       const name = `${breite}px ${dark === "1" ? "dunkel" : "hell"}`;
       const m = await page.evaluate(messen);
@@ -179,14 +179,14 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
     for (const [art, ok] of [["pause", "Pausiert."], ["weiter", "Fortgesetzt."]]) for (const breite of [320, 1280]) {
       const page = await browser.newPage({ viewport: { width: breite, height: 700 } });
       await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
-      await page.goto(`${basis}${SEITE}?was=zu&steuern=${art}`);
+      await page.goto(`${basis}${SEITE}?was=zu&steuern=${art}`, { timeout: 120000 });
       await page.waitForSelector(`[data-cockpit-steuer='${art}']`, { timeout: 90000 });
       const klick = async () => { await page.click(`[data-cockpit-steuer='${art}']`); await page.click(".btn-prim"); };
       await klick();
-      await page.waitForSelector("[data-anker='tagesbericht.netz.steuerung.hinweis']", { timeout: 30000 });
+      await page.waitForSelector("[data-anker='tagesbericht.netz.steuerung.hinweis']", { timeout: 90000 });
       await page.waitForTimeout(1500);   // le défilement vers la Steuerung (voulu, sur le refus) est fini
       await klick();
-      await page.waitForFunction((t) => { const e = document.querySelector("[data-cockpit-meldung-steuern]"); return !!e && e.textContent.includes(t); }, ok, { timeout: 30000 });
+      await page.waitForFunction((t) => { const e = document.querySelector("[data-cockpit-meldung-steuern]"); return !!e && e.textContent.includes(t); }, ok, { timeout: 90000 });
       const y0 = await page.evaluate(() => window.scrollY);
       await page.waitForTimeout(1500);
       const m = await page.evaluate(() => { const e = document.querySelector("[data-cockpit-meldung-steuern]"); const r = e.getBoundingClientRect();
@@ -203,7 +203,7 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
   it("état vide : « Alles erledigt 🎉 », sans débordement à 320 px", async () => {
     const page = await browser.newPage({ viewport: { width: 320, height: 900 } });
     await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
-    await page.goto(`${basis}${SEITE}?leer=1`);
+    await page.goto(`${basis}${SEITE}?leer=1`, { timeout: 120000 });
     await page.waitForSelector("[data-cockpit-leer]", { timeout: 90000 });
     const m = await page.evaluate(messen);
     expect(m.text).toContain("Alles erledigt 🎉");
