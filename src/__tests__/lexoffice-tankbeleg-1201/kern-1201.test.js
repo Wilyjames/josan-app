@@ -405,8 +405,8 @@ describe("kern · troisième revue M3 — R3 : le corps aussi est borné ; un pa
     const auftraege = Array.from({ length: 30 }, (_, i) => ({ ...auftrag({ versuche: 1 }), id: i + 1, voucher_nummer: "TB-" + String(i).padStart(10, "0") }));
     const erg = [];
     const z = await lauf({ menge: 50, holen: async () => auftraege, ergebnis: async (id, r) => { erg.push(r); }, laden: ladenFuer(), env: ENV, fetch: f, takt });
-    expect(Math.max(...ende)).toBeLessThanOrEqual(LAUF_BUDGET_MS);
-    expect(t).toBeLessThanOrEqual(LAUF_BUDGET_MS);
+    expect(Math.max(...ende), "plafond dur, en dur : 90 s").toBeLessThanOrEqual(90_000);
+    expect(t).toBeLessThanOrEqual(90_000);
     expect(z.gesendet).toBeGreaterThan(0);
     expect(erg.filter((r) => r.ergebnis === "fehler").every((r) => r.fehler === "voucher:zeit" && r.klasse === "voruebergehend")).toBe(true);
     expect(z.gesendet + z.fehler).toBe(30);
