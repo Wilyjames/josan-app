@@ -15,6 +15,10 @@ import { istFehler } from "../repository.js";
 import { leitungRepository as LREPO } from "../netzVorschlaege.js";
 import { LEITUNG_TEXT, ENTSCHEIDUNG_OK, leitungFehler, zaehlerText, vorschlagZeilen, schrittZeilen, entschiedenZeilen } from "../netzLeitung.js";
 
+//  M9 (02.12) css-feinschliff P3 : le sous-titre h4 sous le h3 du bloc (.tb-ablauf-kopf>h3). Audit M3 : 16 px sous un h3 de 14 px,
+//  sans marge (le reset `.tb-modul :is(h1,h2,h3,h4,p){margin:0}` de tagesbericht.js, non modifiable ici), collé au bloc précédent.
+//  En ligne : --fs-sm (13 px sous un h3 de 14 ; 12 sous 13 à 1280), marge haute --sp-3. Banc : css-feinschliff-1202-chromium.test.js.
+const H4 = Object.freeze({ fontSize: "var(--fs-sm)", fontWeight: 650, lineHeight: 1.35, marginTop: "var(--sp-3)" });
 /** @param {{ modelle?: object[], funktionen?: object[], repo?: object, start?: object | null, startOffen?: boolean }} props */
 export default function NetzLeitung({ modelle = [], funktionen = [], repo = LREPO, start = null, startOffen = false } = {}) {
   const basisId = useId();
@@ -89,7 +93,7 @@ export default function NetzLeitung({ modelle = [], funktionen = [], repo = LREP
             <>
               {test ? <p className="tb-hinweis" data-leitung="testmodus">{tt(LEITUNG_TEXT.testmodus)}</p> : null}
               <p className="tb-hinweis" data-leitung="zaehler">{tt(zaehlerText(antwort))}</p>
-              <h4>{tt("Offene Vorschläge")} ({vz.length})</h4>
+              <h4 style={H4}>{tt("Offene Vorschläge")} ({vz.length})</h4>
               {!vz.length ? <p className="tb-hinweis">{tt(LEITUNG_TEXT.keine_vorschlaege)}</p> : null}
               {vz.length ? (
                 <ul className="tb-ablauf-schritte">
@@ -107,7 +111,7 @@ export default function NetzLeitung({ modelle = [], funktionen = [], repo = LREP
                   ))}
                 </ul>
               ) : null}
-              <h4>{tt("Offene Schritte mit abgelehntem Schließen")} ({sz.length})</h4>
+              <h4 style={H4}>{tt("Offene Schritte mit abgelehntem Schließen")} ({sz.length})</h4>
               {!sz.length ? <p className="tb-hinweis">{tt(LEITUNG_TEXT.keine_schritte)}</p> : null}
               {sz.length ? (
                 <ul className="tb-ablauf-schritte">
@@ -137,7 +141,7 @@ export default function NetzLeitung({ modelle = [], funktionen = [], repo = LREP
               ) : null}
               {ez.length ? (
                 <div data-anker="tagesbericht.netz.leitung.entschieden">
-                  <h4>{tt("Zuletzt entschieden")}</h4>
+                  <h4 style={H4}>{tt("Zuletzt entschieden")}</h4>
                   {ez.map((e) => <div key={e.key} className="tb-ablauf-name">{e.text} · {tt("von")} {tt(e.von)}</div>)}
                 </div>
               ) : null}

@@ -66,17 +66,17 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-freigeben" disabled={busy}
         onClick={() => oeffnen(i)}>{tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren")}</button></>}
       {darf && frage === i && <span className="kf-lt-akt no-print" data-anker="kraftstoff.lexoffice-freigabe-frage">
-        <span className="hint" style={{ margin: 0 }}>{tt(erneut ? "Erneut an Lexoffice senden:" : freigabe ? "An Lexoffice senden:" : "Für Lexoffice korrigieren:")} {vor}{freigabeText(z)}</span>
-        {bearbeitbar(z) && <><label className="lbl">{tt("Bezeichnung")}
+        <span className={huelle ? undefined : "hint"} style={huelle ? FORM_INFO_IN_HINT : FORM_INFO}>{tt(erneut ? "Erneut an Lexoffice senden:" : freigabe ? "An Lexoffice senden:" : "Für Lexoffice korrigieren:")} {vor}{freigabeText(z)}</span>
+        {bearbeitbar(z) && <><label className="lbl" style={FORM_BEZEICHNUNG}>{tt("Bezeichnung")}
           <input className="inp" maxLength={80} value={w.bezeichnung} disabled={busy}
             onChange={(e) => setFelder({ ...w, bezeichnung: e.target.value.replace(/[\r\n]/g, " ") })} /></label>
-        <label className="lbl">{tt("Betrag (€)")}
+        <label className="lbl" style={FORM_BETRAG}>{tt("Betrag (€)")}
           <input className="inp" inputMode="decimal" value={w.betrag} disabled={busy}
             onChange={(e) => setFelder({ ...w, betrag: e.target.value })} /></label></>}
         {weicht && <span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt("weicht vom geprüften Betrag ab")}</span>}
-        <button className="bst-ok" data-anker="kraftstoff.lexoffice-freigeben" data-wert="bestaetigen" disabled={busy} onClick={() => tun(z)}>
+        <button className="bst-ok" style={FORM_KNOPF} data-anker="kraftstoff.lexoffice-freigeben" data-wert="bestaetigen" disabled={busy} onClick={() => tun(z)}>
           ✓ {tt(erneut ? "Erneute Freigabe bestätigen" : freigabe ? "Freigabe bestätigen" : "Korrektur speichern")}</button>
-        <button className="btn-ghost sm" disabled={busy} onClick={() => { setFrage(-1); setFelder(null); }}>✕ {tt("Abbrechen")}</button>
+        <button className="btn-ghost sm" style={FORM_KNOPF} disabled={busy} onClick={() => { setFrage(-1); setFelder(null); }}>✕ {tt("Abbrechen")}</button>
       </span>}
     </Fragment>);
   });
@@ -84,3 +84,13 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   if (!teile.some(Boolean)) return null;
   return <div className="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:{teile}</div>;
 }
+
+//  M9 (02.12) css-feinschliff P3 — le formulaire de confirmation (styles en ligne, aucune règle neuve) : l'encadré d'information
+//  prend sa ligne (flex-basis 100 %) ; Bezeichnung et Betrag partagent la ligne suivante (2:1, ils passent à la ligne sous ~24rem) ;
+//  les deux boutons s'alignent en bas, sur le bas des champs ; sous la ligne « Lexoffice: » (huelle, déjà un div.hint) l'encadré
+//  n'est plus un span.hint DANS un div.hint (hier : boîte dans la boîte). Banc : css-feinschliff-1202-chromium.test.js.
+const FORM_INFO = Object.freeze({ margin: 0, flex: "1 1 100%" });
+const FORM_INFO_IN_HINT = Object.freeze({ margin: 0, flex: "1 1 100%", minWidth: 0 });
+const FORM_BEZEICHNUNG = Object.freeze({ flex: "2 1 16rem" });
+const FORM_BETRAG = Object.freeze({ flex: "1 1 8rem" });
+const FORM_KNOPF = Object.freeze({ alignSelf: "flex-end" });

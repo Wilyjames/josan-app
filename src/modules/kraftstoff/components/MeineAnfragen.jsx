@@ -494,7 +494,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   CLASSE (st.farbe) ne distingue pas tous les statuts entre
                   eux ; `data-status` porte la clé de `statusInfo`, jamais le
                   mot traduit — aucun changement visuel. */}
-              <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
+              <span className={"kf-chip " + st.farbe} data-status={st.key} style={st.farbe === "blau" ? blauDunkel() : undefined}>{tt(st.label)}</span>
               {a.offlineWartend && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.wartet-auf-netz">⏳ {tt(WARTET_AUF_NETZ)}</span>}
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
@@ -525,6 +525,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             <AblehnungHinweis beleg={a.beleg} />{/* M3 28.11 : « abgelehnt: <Grund> — Kommentar » (rien sans refus, kraftstoff:beleg_ablehnen) */}<OffenOhneBeleg anfrage={a} />{/* M3 28.11 : « Noch ohne Tankbeleg: … » (AUS : rien) */}
             {tuer && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}
             {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
+            {a.beleg && a.beleg.status !== "fehlt" && hatTeile(a.beleg) && <TeilbelegeMa anfrage={a} onTeilHinzufuegen={belegTeilHinzufuegen} toast={toast} nurLesen={nurLesen} oeffnen={ansicht.oeffnen} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : les tickets d'un Beleg à Teilbelegen ; sans Teile : rien, l'écran d'aujourd'hui) */}{/* M9 (02.12) css-feinschliff P4 : les Teilbelege AVANT le fil (hier : après le chat) — déplacement seul */}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
             {a.transaktion && (
@@ -533,7 +534,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                 titel={tt("Nachrichten zum Tankbeleg")}
                 offenStandard={(chats || []).some((c) => c.transaktionId === a.transaktion.id && c.von !== "ma")} />
             )}
-            {a.beleg && a.beleg.status !== "fehlt" && hatTeile(a.beleg) && <TeilbelegeMa anfrage={a} onTeilHinzufuegen={belegTeilHinzufuegen} toast={toast} nurLesen={nurLesen} oeffnen={ansicht.oeffnen} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : les tickets d'un Beleg à Teilbelegen ; sans Teile : rien, l'écran d'aujourd'hui) */}{a.beleg && a.beleg.status !== "fehlt" && !hatTeile(a.beleg) && (
+            {a.beleg && a.beleg.status !== "fehlt" && !hatTeile(a.beleg) && (
               <div className="kf-belegok">
                 🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b>
                 {/* Bloc 16 : « consulter les pièces jointes après l'envoi » —
@@ -581,3 +582,13 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   );
 }
 import { TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)
+
+//  M9 (02.12) css-feinschliff P4 — LA PASTILLE BLEUE EN THÈME SOMBRE. `.kf-chip.blau` prend --st-info-fl, qui vaut #16212E en
+//  sombre (styles.js, non modifiable ici) : posée sur la carte #151B24, la pastille n'a plus de fond visible (un trou plus sombre
+//  que la carte). Ici, en ligne et en sombre SEULEMENT : light-dark() garde EXACTEMENT --st-info-fl en clair et prend en sombre
+//  18 % de --st-info dans --flaeche (variables existantes). Sans light-dark() (navigateur ancien) ni CSS (rendu serveur) : aucun
+//  style, la règle d'hier. Même cure que kvFarbe (legacy/App.jsx). Banc : css-feinschliff-1202-chromium.test.js.
+const BLAU_DUNKEL = Object.freeze({ background: "light-dark(var(--st-info-fl), color-mix(in srgb, var(--st-info) 18%, var(--flaeche)))" });
+function blauDunkel() {
+  return typeof CSS !== "undefined" && CSS && CSS.supports && CSS.supports("color", "light-dark(#000,#fff)") ? BLAU_DUNKEL : undefined;
+}
