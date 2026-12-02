@@ -2214,6 +2214,49 @@
       "spalte:netz_schutz_klassen.fingerabdruck",
       "spalte:netz_schutz_klassen_verlauf.fingerabdruck"
     ]
+,
+    "20261202000300": [
+      "index:netz_motor_aktionen_erledigt",
+      "index:netz_motor_aktionen_erstellt",
+      "index:netz_motor_aktionen_leitung_entschieden",
+      "index:netz_motor_aktionen_leitung_offen",
+      "index:netz_motor_aktionen_offen",
+      "index:netz_motor_aktionen_weiter_offen",
+      "index:netz_motor_vorgaenge_eroeffnet",
+      "index:netz_motor_vorgaenge_geschlossen"
+    ],
+    "20261202000310": [
+      "funktion:netz_perf_salzen(p_roh jsonb, p_salz text)",
+      "koerper:netz_perf_salzen(p_roh jsonb, p_salz text)"
+    ],
+    "20261202000400": [
+      "constraint:netz_perf_lauf.netz_perf_lauf_id_check",
+      "constraint:netz_perf_lauf.netz_perf_lauf_phase_check",
+      "constraint:netz_perf_lauf.netz_perf_lauf_pkey",
+      "funktion:netz_perf_heute()",
+      "funktion:netz_perf_jetzt()",
+      "funktion:netz_perf_weiter()",
+      "index:netz_perf_lauf_pkey",
+      "koerper:netz_perf_heute()",
+      "koerper:netz_perf_jetzt()",
+      "koerper:netz_perf_weiter()",
+      "recht:netz_perf_lauf anon",
+      "recht:netz_perf_lauf authenticated",
+      "recht:netz_perf_lauf service_role",
+      "spalte:netz_perf_lauf.begonnen",
+      "spalte:netz_perf_lauf.id",
+      "spalte:netz_perf_lauf.lauf_heute",
+      "spalte:netz_perf_lauf.lauf_jetzt",
+      "spalte:netz_perf_lauf.letzte_dauer",
+      "spalte:netz_perf_lauf.letzte_scheiben",
+      "spalte:netz_perf_lauf.liste",
+      "spalte:netz_perf_lauf.phase",
+      "spalte:netz_perf_lauf.pos",
+      "spalte:netz_perf_lauf.scheiben",
+      "spalte:netz_perf_lauf.xid",
+      "spalte:netz_perf_lauf.zust",
+      "tabelle:netz_perf_lauf"
+    ]
   },
   "jamais": {
     "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
