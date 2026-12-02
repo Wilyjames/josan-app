@@ -112,7 +112,7 @@ let db; let base; let H; let B; let vorher; let antwort;
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  base = await weltAufbauen({ ohne: [MIG, MIG2, MIG3] });
+  base = await weltAufbauen({ ohne: [MIG, MIG2, MIG3, "20261202000530_netz_echt_alles_woerter.sql"] });   // M9 (02.12) 000530 : elle dépend de 000520, la base est aussi sans elle (hier : —)
   H = helfer(db); B = helfer(base);
   await seed(db); await seed(base);
   vorher = (await H.eins("select public.netz_motor_werte() r")).r;

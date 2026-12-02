@@ -104,7 +104,7 @@ let db; let base; let H; let B;
 const aus = {};
 beforeAll(async () => {
   db = await weltAufbauen();
-  base = await weltAufbauen({ ohne: [MIG] });
+  base = await weltAufbauen({ ohne: [MIG, "20261202000530_netz_echt_alles_woerter.sql"] });   // M9 (02.12) 000530 : la base reste l'arbre SANS 000520 ni ce qui en dépend (hier : sans 000520 seule)
   H = helfer(db); B = helfer(base);
   await seed(db); await seed(base);
   // ① AUS, avant la décision du 02.12 : tout ce qui se lit, des deux côtés
@@ -791,9 +791,9 @@ describe("NETZ · netz-echt-alles — ⑮ relecture M3 n° 6 : G1–G3, M2, F1 ;
 //   classées « frei » ⇒ ≤ 1 ; D3 une ligne de niveau à 3 sur un élément devenu « neu » ⇒ ≤ 1 à la lecture ; jumeau = serveur ; AUS.
 // ============================================================
 const D2W = ["Std. Monteur", "Monteur Std.", "Mitarbeiter Std", "Std Mitarb.", "Monteur-Std", "Arbeits-Std", "Mitarb. Stunden", "MAs Stunden",
-  "Zuschlag Wochenende", "Zuschläge-Schicht", "Zuschlag Nacht", "Zuschlag Sa", "Zuschlag So", "Zuschlag Personal", "Zuschlag MA", "Wochenend-Zuschlag",
+  "Zuschlag Wochenende", "Zuschläge-Schicht", "Zuschlag Nacht", "Zuschlag Sa", "Zuschlag Personal", "Zuschlag MA", "Wochenend-Zuschlag",
   "Nacht-Zuschlag", "Sa-Zuschlag", "Personal-Zuschläge", "Zuschlag Nachtarbeit"];
-const D2NEIN = ["Zuschlag erteilt", "Zuschlag Angebot"];
+const D2NEIN = ["Zuschlag erteilt", "Zuschlag Angebot", "Zuschlag So"];   // M9 (02.12) 000530 E1 (2) : « so » n'est plus Sonntag — « Zuschlag So » classé « frei » ⇒ 3 (hier : dans D2W, ≤ 1)
 const NEUE_TITEL = ["paycheck verschicken", "Płaca za listopad", "Note de frais Monteur"];
 /** un Ablauf du modèle prod par catégorie de la table (hors paie ; problem_baustelle, modifié par ③, mis à part) */
 const jeKategorie = async (W) => (await W.q(`select distinct on (k.kategorie) k.kategorie, a.id, a.schritte from public.netz_schutz_klassen k
