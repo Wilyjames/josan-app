@@ -23,5 +23,6 @@ rapport au jour réel. Ce sont les bancs qui figeaient « aujourd'hui » au 01.1
 | netz-schutz-erweitert-1202 (F1) | 20 s (défaut) | 300 s |
 | netz-motor-1201 ⑨ | 20 s (défaut) | 300 s |
 | netz-perf-1202 ③ | 600 s | 1 800 s (3 passages au volume, dont un en > 50 tranches) |
+| netz-perf-1202 ⑤ | une mesure « nouveau » puis une « base » (pointe de charge : leitung 77 ms > 75) | deux tours alternés, le meilleur de chaque côté ; mêmes seuils |
 | vertretung ⑯ | 20 s (défaut) | 300 s |
 | netz-cockpit-1202-browser | goto 30 s, attentes 30 s | goto 120 s, attentes 90 s |
