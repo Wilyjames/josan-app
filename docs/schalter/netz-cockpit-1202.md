@@ -87,14 +87,22 @@ Flag `steuerungAus`); jeder andere Fehlertext bleibt gleich. `ohneTechnik` (L6) 
 - **Garden:** `netz_steuerung_leitung()` (wiederverwendet: 42501 ohne Leitung/Motor, 55000 Steuerung aus); dann die Garden von
   `netz_echt_anwenden` (000500 + 000510 R4), gleiche Codes, gleiche Texte: `netz:echt_anwenden_1202`, Motor, `netz:stufen_1201`,
   kein erzwungener `netz:testmodus_1201`, `netz:schutz_erweitert_1202`, `netz:echtbetrieb_freigabe`.
-- **Was sie wiederherstellt:** die Momentaufnahme der **Entscheidungs-Version D** = `netz_echt_entscheidung.version`; ist
+- **r3: nur in der Pause.** Hat die geltende Version `testmodus = false` (echt — ob die Entscheidung gilt oder die Leitung sie
+  gesenkt hat), antwortet die RPC `{ schon_aktiv: true }` und schreibt **nichts** (keine gesenkte Stufe überschrieben, kein
+  `echt_seit` zurückgesetzt). Ein Doppelklick sieht beim zweiten Mal den Echtbetrieb.
+- **Was sie wiederherstellt:** die Momentaufnahme der **URSPRÜNGLICHEN Entscheidungs-Version D** (r3: Tabelle
+  `netz_echt_ursprung`, neu in 000800, je Entscheidung eine Zeile „entscheidung“ / „alles“, einmal festgehalten — beim
+  Legen, wenn die Entscheidung schon angewendet ist, sonst beim ersten Fortsetzen, bevor ein Zeiger wandert — und nie
+  geändert; r2 nahm den wandernden Zeiger, die Entscheidung driftete). D = der Ursprung von `netz_echt_entscheidung`; ist
   20261202000520 gelegt (zur Laufzeit geprüft: `to_regclass('public.netz_echt_alles')`, `to_regprocedure('public.netz_echt_alles_an()')`,
   dynamisches SQL), angewendet und `netz:echt_alles_1202` an, die jüngere der beiden. Keine → 55000 „Keine Entscheidung der
   Eigentümerin vorhanden“. Werte von D (nur bekannte Schlüssel), `schutz_extra` als Vereinigung (ein später hinzugefügter
   Schutz fällt nie weg); jede Stufenzeile von D gedeckelt durch den HEUTIGEN Schutz des Elements (Lohn 0, §7 1 — wie
-  `netz_steuerung_zurueck`); eine Zeile, die nach D entstand, behält ihre Stufe, höchstens 1 (Lohn 0), nie angehoben
-  (`nicht_exakt`). Mehr als die Entscheidung kann nicht herauskommen. Lohn: 0 in den Zeilen; unter 000520 gilt deren Deckel
-  (1, nur Vorschlag) in `netz_motor_stufe`, hier nicht berührt.
+  `netz_steuerung_zurueck`) — Deckel der wiederhergestellten Entscheidung: unter „alles“ (000520) Lohn ≤ 1 und §7 ≤ 3 (wie
+  `netz_motor_stufe_setzen` unter der Entscheidung; der Zeiger wird DAFÜR zuerst gesetzt), sonst Lohn 0, §7 1. Eine Zeile, die
+  in D FEHLT, bekommt die Stufe der letzten echten Version vor der Pause (`testmodus = false`), höchstens 1 (Lohn 0), nie über
+  der heutigen (`nicht_exakt`): eine Senkung der Leitung hält von Zyklus zu Zyklus (Banc: zwei Pausen, Senkung dazwischen).
+  Mehr als die Entscheidung kann nicht herauskommen.
 - **EINE neue Version**: `art = 'zurueck'`, `zurueck_auf = D`, `grund = 'Im Cockpit fortgesetzt'`, `geaendert_von` = die
   Leitung (wie jede Version der Steuerung), `wer` leer, `simulation_bericht` = „Ohne neue Simulation: genau die Momentaufnahme
   der Entscheidung der Eigentümerin (Version D) wiederhergestellt.“ Vorher `netz_steuerung_ausgangslage`, die alte Zeile in
@@ -105,15 +113,37 @@ Flag `steuerungAus`); jeder andere Fehlertext bleibt gleich. `ohneTechnik` (L6) 
   nach `netz_echt_anwenden` (Cache `netz_echt_frei_tx` geleert). 000520 dagegen erlischt „für immer“, sobald ein späteres
   `zurueck` auf eine Version VOR ihr zeigt (die Pause). Deshalb folgt der **Zeiger** der Version, die die Entscheidung trägt:
   `netz_echt_alles.version` und `netz_echt_entscheidung.version` := die neue Version (UPDATE einer Zeile; `vorher_version`,
-  `angewendet_am` bleiben). Die Momentaufnahme der neuen Version ist die von D: ein späteres Fortsetzen startet von ihr, gleich.
-  Nichts wird gelöscht; D bleibt in der Historie.
-- **Idempotent:** gleicht der wirksame Zustand schon D (Werte UND Stufenzeilen) und ist die Entscheidung in Kraft →
-  `{ schon_aktiv: true }`, keine Version.
+  `angewendet_am` bleiben). Der URSPRUNG bleibt in `netz_echt_ursprung`: jedes Fortsetzen stellt D wieder her, nie die Version
+  eines früheren Fortsetzens. Nichts wird gelöscht; D bleibt in der Historie.
+- **Gewollter Fall (M3):** hat die Leitung „alles“ durch ein freiwilliges `zurueck` (auf die Version vor „alles“, die
+  Sonder-Verzweigung von 000520, Standard bleibt 3) zurückgenommen, dann pausiert und fortgesetzt, kommt die Entscheidung der
+  Eigentümerin („alles“) zurück. Banc ⑥ mit der echten 000520.
+- **Idempotent:** außerhalb der Pause → `{ schon_aktiv: true }`, keine Version (r3; r2: Vergleich mit D).
 - **R3a:** `netz_motor_uhr.echt_seit := null` — der nächste echte Lauf ist ein NEUER Start, genau wie nach
   `netz_echt_anwenden`: Leiter von null, wartende Erinnerungen/Starts von vor der Pause `hinfaellig`, Rückstand in Tranchen,
   Deckel pro Lauf und pro Person/Tag unverändert (ohne das holte eine Pause ohne Zwischenlauf nach).
 - **Inverse** `supabase/rollback/20261202000800_netz_echt_fortsetzen_inverse.sql`: 55000 solange der Schlüssel an ist;
-  entfernt nur die Funktion; Versionen, Zeiger, Einstellungen, Uhr bleiben.
+  entfernt nur die Funktion; die Tabelle `netz_echt_ursprung`, Versionen, Zeiger, Einstellungen, Uhr bleiben.
+
+### r3 (Vorbehalte M3 zu r2)
+- `fehlerAus`: die zwei neuen 55000-Texte nur unter `netz:cockpit_1202` (AUS: der Text von gestern, Steuerung und
+  Expertenansicht unverändert; Banc).
+- ▶-Bestätigung: „… wie die Chefin es eingestellt hat (höchstens so automatisch, nie mehr) …“; nach dem Fortsetzen, wenn
+  `nicht_exakt` nicht leer: „n Abläufe fragen weiterhin vorher.“
+- Ohne Vorlage: ein lesbarer Name („Lohn sonder lauf“) oder „ein Ablauf“, nie die rohe Kennung; `starten:` & Co. nur am
+  Textanfang und nur vor einem technischen Muster (S31, uuid, `pt_…`) entfernt, nie in Prosa.
+- Alter Fehler: gelingt der Start, aber die Entscheidung nicht, wird die Karte „Gestartet – Entscheidung wird nachgetragen“;
+  ein neuer Klick („Entscheidung nachtragen“) schreibt nur die Entscheidung, startet NIE erneut (Idempotenz im Client je
+  Vorschlag; Cockpit UND „Vorschläge des Netzes“; „Nein“/„Verwerfen“ dann grau).
+- Optik (Audit M3): „Ja, machen“ einzeilig (nowrap, Basis 100 px, 12 px Innenrand; die Reihe einer Karte ist bei 320 px
+  232 px breit — zwei Basen à 120 px passen nicht), Ja/Nein in einer Zeile bei 320 px (Banc); die Meldung „Probelauf nötig“
+  steht zusätzlich in der Steuerung, direkt unter ihrem Knopf (der Bildlauf nahm sie sonst mit); „Lohn entscheidest immer du.“
+  nicht mehr im 5. Punkt der Hilfe; Hilfeliste oben `var(--sp-2)` Abstand.
+- Neue Abläufe (000520, Umbau M3: unter der Entscheidung bleiben nicht eingestufte Elemente „neu“ ≤ 1, bis die Leitung sie
+  einstuft): im Kasten „Steuern“ die Zeile „n neue Abläufe – bitte einstufen“ („1 neuer Ablauf – …“), nur bei n > 0; sie
+  öffnet die Einstufung auf demselben Weg wie „Alles prüfen“. n = `netz_schutz_einstufung().anzahl_offen`, gelesen im
+  SELBEN `Promise.all` — nur wenn die Einstufung sichtbar ist (`netz:schutz_liste_1202` AN und Steuerung AN); AUS: keine
+  Anfrage, keine Zeile (Banc: Aufrufe gezählt). Lesefehler: keine Zeile.
 - **Rückweg ohne Inverse:** Schlüssel entfernen — der ▶ von r1 (Erklärung + Steuerung), die RPC antwortet 55000.
 
 ### Warum „fortsetzen“ ohne den neuen Schlüssel keinen Ein-Klick-Aufruf hat
@@ -131,7 +161,8 @@ Das Cockpit erfindet nichts: der Knopf öffnet die Steuerung (Probelauf + Zurüc
   (`tagesbericht_netz_vorschlaege_lesen`, `tagesbericht_netz_stand`, `netz_echt_status`, `netz_leitstand`).
 - Cockpit (Expertenansicht zu): dieselben 3 + **4 RPC** in EINEM `Promise.all` (`tagesbericht_netz_vorschlaege_lesen`,
   `netz_leitung_lesen`, `netz_echt_status`, `netz_steuerung_versionen`), jede nur hinter dem Schlüssel ihres heutigen Blocks;
-  **keine Anfrage pro Karte** (Banc: 15 Karten, 4 Aufrufe). Dossiers, Vorlagen, Funktionen kommen vom Reiter (schon gelesen).
+  **keine Anfrage pro Karte** (Banc: 15 Karten, 4 Aufrufe). r3: mit `netz:schutz_liste_1202` AN eine 5. Lesung im selben
+  `Promise.all` (`netz_schutz_einstufung`, für „n neue Abläufe“); AUS: weiter 4. Dossiers, Vorlagen, Funktionen kommen vom Reiter (schon gelesen).
 - Expertenansicht auf: zusätzlich die Lesungen des Bildschirms von gestern (wie heute).
 
 ## Gestaltung
@@ -145,10 +176,11 @@ Kontrast min. 5,78:1 (hell) / 6,34:1 (dunkel).
 `src/modules/tagesbericht/__tests__/netz-cockpit-1202-aus.test.jsx` (AUS Byte für Byte, AN, keine Kennung),
 `netz-cockpit-1202.test.jsx` (Knopf → RPC mit Argumenten, eine Lesung, leer, Hilfe, Expertenansicht, Schlüssel),
 `netz-cockpit-1202-r2.test.jsx` (r2: ▶ AN/AUS, fehlerAus, B1, B2 Doppelklick, M1, L1–L6),
+`netz-cockpit-1202-r3.test.jsx` (r3: fehlerAus AUS, Texte, lesbarer Name, Start ohne Entscheidung, Hinweis in der Steuerung, „n neue Abläufe“ mit gezählten Aufrufen),
 `netz-cockpit-1202-browser.test.js` (Chromium; r2: Balken ≥ 3:1 beide Themes, Banner 3 Spalten und Ja/Nein auf einer Zeile
 bei 320 px, ein Knopf im Hilfeblatt). Server: `src/lib/zwilling/__tests__/netz-echt-fortsetzen-1202-pglite.test.js` (AUS,
 Refus Mitarbeiter/anon/keine Entscheidung, Pause → Fortsetzen = Entscheidung Feld für Feld, in Kraft, Lohn, Doppelklick,
-Garden, R3a, 000520 simuliert, Objekte, Inverse). Daten erfunden (`_netz-cockpit-daten.js`).
+Garden, R3a, echte 000520 (Lohn ≤ 1, Sonder-Verzweigung von zurueck), r3: Ursprung fest, nur in der Pause, zwei Zyklen, Objekte, Inverse). Daten erfunden (`_netz-cockpit-daten.js`).
 
 ## Rückweg
 Schlüssel entfernen: `update public.app_config set value = value - 'netz:cockpit_1202' where key = 'read_from';` — der Reiter

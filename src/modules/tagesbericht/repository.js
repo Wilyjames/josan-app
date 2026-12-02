@@ -110,6 +110,7 @@ import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
 import { demoAuftrag } from "./auftragDemo.js";
 import { HINWEIS_TEXT_FASSUNG } from "./konstanten.js"; import { heuteIso } from "../../lib/dates.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) netz-cockpit-1202 r3 : les deux 55000 du réseau seulement sous netz:cockpit_1202 (hier : sans)
 
 export const KONFLIKT_CODE = "40001";
 export const OHNE_NETZ_TEXT = "Keine Verbindung — bitte später erneut versuchen.";
@@ -123,6 +124,8 @@ export const PROBELAUF_TEXT = "Dafür braucht es zuerst einen Probelauf (Simulat
 export const STEUERUNG_AUS_TEXT = "Die Steuerung ist ausgeschaltet.";
 const PROBELAUF = /nur mit Simulation|Ohne aktuelle Simulation/;   // netz_steuerung_zurueck (remonte), netz_steuerung_simulation_pruefen
 const STEUERUNG_AUS = /^Die Steuerung des Netzes ist ausgeschaltet/;   // netz_steuerung_leitung, netz_echt_anwenden
+// r3 (M3) : derrière la clé du Cockpit — clé AUS, tout 55000 garde le texte générique d'hier (l'écran AUS à l'identique)
+const cockpitTexte = () => { try { return schalterAn("netz:cockpit_1202") === true; } catch { return false; } };
 // Les messages que Postgres ou PostgREST écrivent eux-mêmes (anglais) : jamais montrés tels quels.
 const TECHNIK = /^(permission denied|function .* does not exist|could not find|invalid input syntax|new row violates|null value in column|duplicate key|JWT|relation .* does not exist)/i;
 
@@ -152,8 +155,8 @@ export function fehlerAus(error, generisch = GELESEN_NICHT) {
   if (code === "22023") return { fehler: lesbar || generisch, code };
   // P0001 (raise sans code) : le message est celui d'une RPC de la maison ; le reste (PGRST…, 42883) reste générique.
   if (code === "P0001" && lesbar) return { fehler: lesbar, code };
-  if (code === "55000" && PROBELAUF.test(roh)) return { fehler: PROBELAUF_TEXT, code, probelauf: true, ...(/\bhebt\b/.test(roh) ? { hebt: true } : {}) };   // M9 (02.12) netz-cockpit-1202 r2 (hier : generisch)
-  if (code === "55000" && STEUERUNG_AUS.test(roh)) return { fehler: STEUERUNG_AUS_TEXT, code, steuerungAus: true };   // M9 (02.12) netz-cockpit-1202 r2 (hier : generisch)
+  if (code === "55000" && cockpitTexte() && PROBELAUF.test(roh)) return { fehler: PROBELAUF_TEXT, code, probelauf: true, ...(/\bhebt\b/.test(roh) ? { hebt: true } : {}) };   // M9 (02.12) netz-cockpit-1202 r2/r3, clé netz:cockpit_1202 AN seulement (hier : generisch)
+  if (code === "55000" && cockpitTexte() && STEUERUNG_AUS.test(roh)) return { fehler: STEUERUNG_AUS_TEXT, code, steuerungAus: true };   // M9 (02.12) netz-cockpit-1202 r2/r3, clé netz:cockpit_1202 AN seulement (hier : generisch)
   return { fehler: generisch, code };
 }
 

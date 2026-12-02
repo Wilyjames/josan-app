@@ -29,7 +29,7 @@ const diffText = (d) => (d === null || d === undefined ? "" : d > 0 ? ` (+${d})`
 /** @param {{ modelle?: object[], funktionen?: object[], repo?: object, start?: object | null, startVersionen?: object | null,
  *           startOffen?: boolean }} props */
 export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SREPO, start = null, startVersionen = null, startOffen = false,
-  schutzListe = undefined, schutzRepo = undefined, einstufungRepo = undefined, einstufungOffen = false, oeffnen = 0, einstufungOeffnen = 0 } = {}) {   // M9 (02.12) netz-cockpit-1202 r2 (L5) : + oeffnen / einstufungOeffnen (un compteur : chaque demande du Cockpit rouvre, sans remontage) (hier : sans)   // M9 (02.12) netz-cockpit-1202 : + einstufungOffen (« Alles prüfen » du Cockpit ; hier : sans)   // M9 (02.12) netz-schutz-erweitert : + einstufungRepo (bancs) (hier : sans)   // M9 (02.12) netz-schutz-erweitert : + schutzListe (clé client netz:schutz_liste_1202 ; bancs), schutzRepo (bancs) (hier : sans)
+  schutzListe = undefined, schutzRepo = undefined, einstufungRepo = undefined, einstufungOffen = false, oeffnen = 0, einstufungOeffnen = 0, hinweis = "" } = {}) {   // r3 (P2) : + hinweis (le message du Cockpit, redit ici : le défilement vers la Steuerung l'emmène) (hier : sans)   // M9 (02.12) netz-cockpit-1202 r2 (L5) : + oeffnen / einstufungOeffnen (un compteur : chaque demande du Cockpit rouvre, sans remontage) (hier : sans)   // M9 (02.12) netz-cockpit-1202 : + einstufungOffen (« Alles prüfen » du Cockpit ; hier : sans)   // M9 (02.12) netz-schutz-erweitert : + einstufungRepo (bancs) (hier : sans)   // M9 (02.12) netz-schutz-erweitert : + schutzListe (clé client netz:schutz_liste_1202 ; bancs), schutzRepo (bancs) (hier : sans)
   const basisId = useId();
   const [offen, setOffen] = useState(() => startOffen === true);
   const [verlauf, setVerlauf] = useState(() => start || null);
@@ -215,6 +215,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     <div data-anker="tagesbericht.netz.steuerung">
       <div className="tb-ablauf-aktion">
         <button type="button" className="tb-knopf" aria-expanded={offen} aria-controls={listeId} onClick={() => setOffen((o) => !o)}>{tt("Steuerung des Netzes")}</button>
+        {hinweis ? <p className="tb-fehler" role="status" data-anker="tagesbericht.netz.steuerung.hinweis">{hinweis}</p> : null}{/* r3 (P2) : dernier enfant — rien d'autre ne bouge (hier : sans) */}
       </div>
       {offen ? (
         <div id={listeId}>

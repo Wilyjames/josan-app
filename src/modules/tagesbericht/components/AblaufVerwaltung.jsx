@@ -20,6 +20,7 @@ import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_T
 import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ankerLoesen, ankerFehlerText, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
 import { tagesberichtNetzAn, zwillingLeitstandAn, qeSaisieAn } from "../schalter.js";   // M9 (01.12) : + zwillingLeitstandAn (hier : tagesberichtNetzAn seul)   // M9 (02.12) : + qeSaisieAn (hier : sans)
 import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : les propositions du réseau
+import { netzSchutzListeAn } from "../netzVorschlaege.js";   // M9 (02.12) netz-cockpit-1202 r3 : la clé de l'Einstufung (« n neue Abläufe » du Cockpit)
 import QeAnlegen from "./QeAnlegen.jsx";   // M9 (02.12) netz-qe-saisie : le bouton « Q-E anlegen » (clé netz:qe_saisie_1202 ; hier : rien)
 import NetzLeitstand from "./NetzLeitstand.jsx";   // M9 (01.12) : le poste de pilotage (clé client zwilling:leitstand_1201), import statique
 import NetzCockpit from "./NetzCockpit.jsx";   // M9 (02.12) netz-cockpit-1202 : le Cockpit (clé client netz:cockpit_1202), import statique : aucun chunk neuf (hier : sans)
@@ -49,7 +50,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   // M9 (02.12) netz-cockpit-1202 : clé AN + Leitung → le Cockpit en tête, l'écran d'aujourd'hui replié sous « Expertenansicht » ;
   // clé AUS : aucun état de plus n'atteint le rendu, l'onglet d'hier à l'octet (hier : sans)
   const [cockpitAn] = useState(() => leitung === true && (cockpit === null ? netzCockpitAn() : cockpit === true));
-  const [experten, setExperten] = useState(() => ({ offen: false, steuerung: false, einstufung: false, kette: null, n: 0 }));   // M9 (02.12) netz-cockpit-1202 : l'Expertenansicht, repliée (hier : sans)
+  const [experten, setExperten] = useState(() => ({ offen: false, steuerung: false, einstufung: false, kette: null, n: 0, hinweis: "" }));   // r3 : + hinweis (le message du Cockpit, redit au-dessus de la Steuerung)   // M9 (02.12) netz-cockpit-1202 : l'Expertenansicht, repliée (hier : sans)
   const [modelle, setModelle] = useState(() => (start && Array.isArray(start.modelle) ? start.modelle : null));
   const [funktionen, setFunktionen] = useState(() => (start && Array.isArray(start.funktionen) ? start.funktionen : []));
   const [laufend, setLaufend] = useState(() => (start && Array.isArray(start.laufend) ? start.laufend : []));
@@ -137,8 +138,8 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
 
   // M9 (02.12) netz-cockpit-1202 : le Cockpit ouvre l'écran d'aujourd'hui (« Expertenansicht »), au besoin sur la Steuerung, l'Einstufung
   // ou un dossier (« Details ») ; la Steuerung s'ouvre par un compteur (oeffnenN), SANS remontage de « Vorschläge des Netzes » : un brouillon reste (r2, L5 ; r1 : clé React)
-  const expertenZeigen = (f = {}) => setExperten((e) => (f.umschalten ? { ...e, offen: !e.offen, steuerung: false, einstufung: false, kette: null }
-    : { offen: true, steuerung: !!f.steuerung, einstufung: !!f.einstufung, kette: f.kette || null, n: e.n + 1 }));
+  const expertenZeigen = (f = {}) => setExperten((e) => (f.umschalten ? { ...e, offen: !e.offen, steuerung: false, einstufung: false, kette: null, hinweis: "" }
+    : { offen: true, steuerung: !!f.steuerung, einstufung: !!f.einstufung, kette: f.kette || null, n: e.n + 1, hinweis: typeof f.hinweis === "string" ? f.hinweis : "" }));
   useEffect(() => {
     if (!experten.offen || typeof document === "undefined") return;
     const sel = experten.kette ? `[data-kette="${String(experten.kette).replace(/["\\]/g, "")}"]` : experten.steuerung ? "[data-anker='tagesbericht.netz.steuerung']" : "[data-anker='tagesbericht.netz.cockpit.experten']";
@@ -151,7 +152,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
       {/* M9 (02.12) netz-qe-saisie : clé AN + Leitung, le bouton « Q-E anlegen » partage la PREMIÈRE case des enfants (avec la
           Meldung) : clé AUS, la liste des enfants est celle d'hier, les useId (aria-controls) des voisins aussi (hier : la Meldung seule) */}
       {qeAn && leitung === true ? <>{meldungP}<QeAnlegen repo={repo} onFertig={laden} /></> : meldungP}
-      {netzAn ? <NetzVorschlaege {...(cockpitAn ? { steuerungOffen: experten.steuerung, einstufungOffen: experten.einstufung, oeffnenN: experten.n } : {})} darfEntscheiden modelle={modelle || []} funktionen={funktionen} ich={ich} gesten={gesten}
+      {netzAn ? <NetzVorschlaege {...(cockpitAn ? { steuerungOffen: experten.steuerung, einstufungOffen: experten.einstufung, oeffnenN: experten.n, steuerungHinweis: experten.steuerung ? experten.hinweis : "" } : {})} darfEntscheiden modelle={modelle || []} funktionen={funktionen} ich={ich} gesten={gesten}
         onGestartet={laden} start={start && Array.isArray(start.vorschlaege) ? start.vorschlaege : null} /> : null}
       {leitstandAn ? <NetzLeitstand modelle={modelle || []} funktionen={funktionen} start={start && start.leitstand ? start.leitstand : null} /> : null}{/* M9 (01.12) : le Leitstand, sous les propositions (hier : rien) */}
 
@@ -293,7 +294,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     <div className="tb-stamm" data-anker="tagesbericht.ablauf">
       <NetzCockpit modelle={modelle || []} funktionen={funktionen} laufend={laufend} laufendFehler={listeFehler || (!!lesefehler && !lesefehlerDemo)}
         ich={ich} gesten={gesten} onNeuLaden={laden} onExperten={expertenZeigen} expertenOffen={experten.offen}
-        an={{ netz: netzAn, leitung: netzAn && netzLeitungAn(), steuerung: netzAn && netzSteuerungAn(), echt: netzAn && netzEchtAnzeigeAn(), fortsetzen: netzAn && netzEchtFortsetzenAn() }}
+        an={{ netz: netzAn, leitung: netzAn && netzLeitungAn(), steuerung: netzAn && netzSteuerungAn(), echt: netzAn && netzEchtAnzeigeAn(), fortsetzen: netzAn && netzEchtFortsetzenAn(), einstufung: netzAn && netzSchutzListeAn() }}
         start={start && start.cockpit ? start.cockpit : null} jetzt={jetzt} {...(cockpitRepos ? { netzRepo: cockpitRepos.netz, leitungRepo: cockpitRepos.leitung, steuerungRepo: cockpitRepos.steuerung } : {})} />
       {experten.offen ? (
         <section className="tb-stamm" aria-label={tt("Expertenansicht")} data-anker="tagesbericht.netz.cockpit.experten">

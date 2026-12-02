@@ -78,7 +78,10 @@ const messen = () => {
   const zahlenZeilen = zg ? new Set([...zg.children].map((k) => Math.round(k.getBoundingClientRect().top))).size : 0;
   const jaNein = [...(c ? c.querySelectorAll("[data-cockpit-karte='warten']") : [])].map((k) => {
     const ja = k.querySelector("[data-cockpit-geste='ja']"); const nein = k.querySelector("[data-cockpit-geste='nein']");
-    return Math.abs(ja.getBoundingClientRect().top - nein.getBoundingClientRect().top) < 1; });
+    // r3 (P2) : même ligne ET chaque libellé sur UNE ligne (« Ja, machen » ne se coupe plus)
+    const eineZeile = (b) => { const st = getComputedStyle(b); const lh = parseFloat(st.lineHeight) || parseFloat(st.fontSize) * 1.3;
+      const inhalt = b.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom); return inhalt < lh * 1.8 && b.scrollWidth <= b.clientWidth + 1; };
+    return Math.abs(ja.getBoundingClientRect().top - nein.getBoundingClientRect().top) < 1 && eineZeile(ja) && eineZeile(nein); });
   return { scroll: d.scrollWidth - d.clientWidth, rechts, links, breite: window.innerWidth, klein, schwach, gemessen, unlesbar, minK, balken, zahlenZeilen, jaNein,
     text: c ? c.innerText : "", rufe: [...window.__rufe] };
 };
@@ -102,11 +105,12 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
       if (m.gemessen < 40) fehler.push(`${name}: trop peu de textes mesurés (${m.gemessen})`);
       if (!m.balken.length || m.balken.some((k) => k < 3)) fehler.push(`${name}: barre < 3:1 ${JSON.stringify(m.balken.map((k) => k.toFixed(2)))}`);   // r2 (P2.1)
       if (m.zahlenZeilen !== 1) fehler.push(`${name}: bannière sur ${m.zahlenZeilen} lignes`);   // r2 (P2.3) : 3 colonnes, même à 320 px
-      if (!m.jaNein.length || m.jaNein.some((x) => !x)) fehler.push(`${name}: « Ja » / « Nein » pas sur une ligne`);   // r2 (P2.4)
+      if (!m.jaNein.length || m.jaNein.some((x) => !x)) fehler.push(`${name}: « Ja » / « Nein » pas sur une ligne (ou un libellé coupé)`);   // r2 (P2.4)
       if (breite === 320 && was === "zu") console.log(`[cockpit] barre ${m.balken.map((k) => k.toFixed(2)).join("/")}:1 (${dark === "1" ? "sombre" : "clair"})`);
       expect(m.text.includes("Hier siehst du alle Abläufe im Betrieb")).toBe(was === "auf");
       expect(m.text).toContain("Das Netz arbeitet automatisch");
-      expect(m.rufe.slice().sort()).toEqual(["netz_echt_status", "netz_leitung_lesen", "netz_steuerung_versionen", "tagesbericht_netz_vorschlaege_lesen"]);
+      expect(m.rufe.slice().sort()).toEqual(["netz_echt_status", "netz_leitung_lesen", "netz_schutz_einstufung", "netz_steuerung_versionen", "tagesbericht_netz_vorschlaege_lesen"]);   // r3 : + l'Einstufung (clé AN), même lecture groupée
+      expect(m.text).toContain("2 neue Abläufe – bitte einstufen");
       if (breite === 320 && was === "zu") {   // la feuille « Wie funktioniert das? »
         await page.click("[data-cockpit-geste='wie']");
         await page.waitForSelector("[data-cockpit='wie']");

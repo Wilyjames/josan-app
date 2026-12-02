@@ -20,7 +20,8 @@ const leer = q.get("leer") === "1";
 schalterLeserSetzen(() => ({ ...KARTE_NETZ, "netz:cockpit_1202": "an" }));
 window.__rufe = [];
 const DATEN = { tagesbericht_netz_vorschlaege_lesen: leer ? [] : VORSCHLAEGE, netz_leitung_lesen: leer ? { testmodus: false, offen: [], schritte: [], entschieden: [] } : LEITUNG,
-  netz_echt_status: ECHT, netz_steuerung_versionen: VERSIONEN };
+  netz_echt_status: ECHT, netz_steuerung_versionen: VERSIONEN,
+  netz_schutz_einstufung: { an: true, anzahl_offen: leer ? 0 : 2, anzahl_frei: 0, offen: [], klassen: {} } };   // r3 : « 2 neue Abläufe – bitte einstufen »
 _bancNetzClientSetzen({ rpc: async (n) => { window.__rufe.push(n); return { data: n in DATEN ? DATEN[n] : null, error: null }; } });
 const s = document.createElement("style");
 s.textContent = css;
