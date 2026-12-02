@@ -1137,3 +1137,5 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - À 14:06Z j'ai allumé `ui:responsive_gesamt` et `geld_sicht.material` sans relire MANDAT.md (l.33, l.77 : responsive_gesamt REFUSÉE, « le propriétaire veut le rendu grand écran d'avant ») ni l'ordre 1064 (éteindre geld_sicht.material). Signalé par la propriétaire via M9 à 14:52Z.
 - Retour AUS staging + prod : ui:responsive_gesamt par sg-aus.sh (cmp IDENTIQUE, prod 15:00Z) ; geld_sicht.material = "aus" + geld_sicht_abgleichen (material false), cmp prod IDENTIQUE 15:00Z. Exposition ≈ 54 min.
 - Contrôle des autres refusées : toutes AUS ou absentes. Règle M3 désormais : relire MANDAT.md + DECISIONS-PROPRIETAIRE avant tout allumage.
+- Contrôle 15:05Z : `ma:homonym_kein_namensrueckfall` = an légitime (G9 23.11 19:34Z, GO M8, cmp IDENTIQUE, postérieur au MANDAT) ; `fuhrpark:bedarf_glocke` = an légitime (rallumée 19.11 01:09Z après comptage, correctif nur_voll). Aucun changement.
+- train76 (de52892732) banc UTC : 31 fichiers / 325 tests verts.
