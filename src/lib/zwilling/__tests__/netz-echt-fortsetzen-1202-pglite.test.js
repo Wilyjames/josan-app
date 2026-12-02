@@ -12,6 +12,7 @@
 //   ⑥ la VRAIE 000520 : une décision « alles » PLUS RÉCENTE est celle remise (paie ≤ 1), son pointeur suit, son origine
 //      reste ; la branche spéciale de netz_steuerung_zurueck (retour volontaire avant « alles ») puis ⏸/▶ : « alles » revient ;
 //      000520 n° 6 : un élément non classé (« neu ») reste ≤ 1 après ⏸/▶, un élément classé « frei » revient à 3 ;
+//      000520 n° 7 : une ligne de D à 3 sur un Ablauf devenu « neu » (étape ajoutée) : remise à 1, dans nicht_exakt ; classé : 3 ;
 //   r3 : l'ORIGINE (netz_echt_ursprung) ne bouge jamais ; hors pause rien d'écrit ; deux cycles ⏸/▶ avec une baisse de la
 //      Leitung entre les deux : la baisse tient ;
 //   ⑦ objets (SECURITY DEFINER, search_path '', authenticated seul) ; ⑧ inverse (55000 sous la clé ; rien effacé).
@@ -272,7 +273,11 @@ describe("NETZ · netz-echt-fortsetzen — ⑥ la VRAIE 000520 (« alles »)", (
   it("⑥ « alles » plus récente : remise après ⏸ (paie ≤ 1, son pointeur suit, l'origine reste) ; la branche de netz_steuerung_zurueck ; cas voulu", async () => {
     await H.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
       ('banc_neu', 'Fotodokumentation', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Fotos ablegen","frist_werktage":1}]'),
-      ('banc_frei', 'Materialliste', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Liste schreiben","frist_werktage":1}]')`);
+      ('banc_frei', 'Materialliste', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Liste schreiben","frist_werktage":1}]'),
+      ('banc_drei', 'Werkzeugpflege', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Werkzeug prüfen","frist_werktage":1}]')`);
+    // 000520 n° 7 : un Ablauf classé, avec une ligne de niveau 3 DANS l'instantané de « alles » (D)
+    await einstufen("ablauf", "banc_drei"); await einstufen("schritt", "banc_drei#1");
+    await H.q("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'banc_drei', 'starten', 3)");
     await H.schalter({ "netz:echt_alles_1202": "an" });
     const a = await H.roh("select public.netz_echt_alles_anwenden() r");
     expect(a).toMatchObject({ schon_angewendet: false, in_kraft: true });
@@ -310,6 +315,35 @@ describe("NETZ · netz-echt-fortsetzen — ⑥ la VRAIE 000520 (« alles »)", (
       expect(await H.q("select art, version from public.netz_echt_ursprung order by art")).toEqual([{ art: "alles", version: A }, { art: "entscheidung", version: 2 }]);
       expect(await H.als("chefin", "select public.netz_echt_status() r")).toMatchObject({ echt: true, automatisch: true, alles: true });
     }
+    // 000520 n° 7 : banc_drei reçoit une étape 2 jamais classée — l'Ablauf devient « neu » (sujet par sujet) ; sa ligne de D est à 3
+    const drei = async () => (await H.eins("select public.netz_motor_stufe('starten', 'banc_drei', null, null, false) r")).r;
+    const dreiZeile = async () => (await H.eins("select stufe from public.netz_motor_stufen where art = 'ablauf' and element = 'banc_drei' and aktion = 'starten'")).stufe;
+    expect((await H.q("select stufe from public.netz_steuerung_versionen v, jsonb_to_recordset(v.stufen) x(art text, element text, aktion text, stufe int) where v.version = $1 and x.element = 'banc_drei'", [A]))).toEqual([{ stufe: 3 }]);
+    expect(await drei()).toMatchObject({ stufe: 3, schutz: null });
+    await H.q(`update public.tagesbericht_ablaeufe set schritte = schritte || '[{"nr":2,"funktion_id":"verwaltung","titel":"Nachbestellen","frist_werktage":1}]'::jsonb where id = 'banc_drei'`);
+    expect((await H.eins("select public.netz_motor_schutz_element('ablauf', 'banc_drei') r")).r).toBe("neu");
+    expect(await dreiZeile()).toBe(3);
+    expect(await drei()).toMatchObject({ stufe: 1, schutz: "neu" });   // plafond à la LECTURE (ligne encore à 3)
+    // ⏸ / ▶ : la ligne de D (3) sur un sujet devenu « neu » est remise à 1 — pas d'erreur du setter — et dite dans nicht_exakt
+    expect(await H.als("chefin", "select public.netz_steuerung_zurueck(1, 'Im Cockpit pausiert', null) r")).toMatchObject({ zurueck_auf: 1 });
+    const n1 = await H.als("chefin", RPC);
+    expect(n1).toMatchObject({ schon_aktiv: false, entscheidung: A });
+    expect(n1.nicht_exakt).toEqual(expect.arrayContaining([{ art: "ablauf", element: "banc_drei", aktion: "starten", stufe: 1 }]));
+    expect(await dreiZeile()).toBe(1);
+    expect(await drei()).toMatchObject({ stufe: 1, schutz: "neu" });
+    expect(await frei()).toBe(true);
+    // la Leitung classe ce qui est ouvert pour banc_drei ; au ⏸ / ▶ suivant, le 3 de D revient (jamais plus)
+    const offen = (await H.als("chefin", "select public.netz_schutz_einstufung() r")).offen.filter((z) => String(z.element).startsWith("banc_drei"));
+    expect(offen.length).toBeGreaterThan(0);
+    for (const z of offen) await einstufen(z.art, z.element);
+    expect((await H.eins("select public.netz_motor_schutz_element('ablauf', 'banc_drei') r")).r).toBeNull();
+    expect(await H.als("chefin", "select public.netz_steuerung_zurueck(1, 'Im Cockpit pausiert', null) r")).toMatchObject({ zurueck_auf: 1 });
+    const n2 = await H.als("chefin", RPC);
+    expect(n2).toMatchObject({ schon_aktiv: false, entscheidung: A });
+    expect(n2.nicht_exakt.filter((x) => x.element === "banc_drei")).toEqual([]);
+    expect(await dreiZeile()).toBe(3);
+    expect(await drei()).toMatchObject({ stufe: 3, schutz: null });
+    expect(await H.q("select art, version from public.netz_echt_ursprung order by art")).toEqual([{ art: "alles", version: A }, { art: "entscheidung", version: 2 }]);
     // l'origine « alles » est un instantané de 000520 : aucune ligne de paie au-dessus de 1
     expect((await H.q("select stufe from public.netz_motor_stufen s where public.netz_motor_schutz_element(s.art, s.element) = 'paie'")).every((x) => x.stufe <= 1)).toBe(true);
     expect((await H.q("select stufe from public.netz_motor_stufen s where public.netz_motor_schutz_element(s.art, s.element) = 'neu'")).every((x) => x.stufe <= 1)).toBe(true);

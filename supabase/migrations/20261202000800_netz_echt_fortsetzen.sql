@@ -39,6 +39,8 @@
 --     zurueck), le plafond étant celui de la décision remise : sous « alles » (000520) la paie ≤ 1 et un §7 ≤ 3 (le plafond de
 --     netz_motor_stufe_setzen sous la décision), sinon paie 0 et §7 1. 000520 n° 6 : un élément NON CLASSÉ (« neu ») reste ≤ 1
 --     même sous « alles » (le setter le refuserait au-dessus) ; un élément classé « frei » depuis revient à 3 par le défaut.
+--     000520 n° 7 (« neu » par sujet ; un Ablauf neu dès qu'une étape l'est) : une ligne de D à 3 sur un sujet devenu « neu »
+--     est remise à 1 et rendue dans nicht_exakt ; une fois le sujet classé, le fortsetzen suivant remet le 3 de D.
 --     Une ligne ABSENTE de D prend le niveau qu'elle avait
 --     dans la dernière version réelle d'avant la pause (testmodus = false), plafonné à 1 (paie 0), jamais au-dessus de son
 --     niveau actuel (rendue dans nicht_exakt) : une baisse de la Leitung tient d'un cycle à l'autre.
@@ -233,6 +235,12 @@ begin
     v_st := least((x ->> 'stufe')::int, case when v_schutz = 'paie' then (case when v_alles then 1 else 0 end)
                                              when v_schutz = 'neu' then 1   -- 000520 n° 6 : non classé ≤ 1, même sous la décision
                                              when v_schutz is not null then (case when v_alles then 3 else 1 end) else 3 end);
+    -- 000520 n° 7 : « neu » jugé sujet par sujet (un Ablauf l'est dès qu'une de ses étapes l'est) ; une ligne de D au-dessus
+    -- de 1 sur un sujet devenu « neu » est remise à 1 (le setter refuserait plus, la lecture plafonne de toute façon) et
+    -- rendue dans nicht_exakt (« fragt weiterhin vorher ») ; classé ensuite, le fortsetzen suivant remet le niveau de D
+    if v_schutz = 'neu' and (x ->> 'stufe')::int > 1 then
+      v_nicht := v_nicht || jsonb_build_object('art', x ->> 'art', 'element', x ->> 'element', 'aktion', x ->> 'aktion', 'stufe', 1);
+    end if;
     v_ist := (select ms.stufe from public.netz_motor_stufen ms where ms.art = x ->> 'art' and ms.element = x ->> 'element' and ms.aktion = x ->> 'aktion');
     if v_ist is distinct from v_st then
       v_plan := v_plan || jsonb_build_object('art', x ->> 'art', 'element', x ->> 'element', 'aktion', x ->> 'aktion', 'stufe', v_st);

@@ -165,6 +165,10 @@ Flag `steuerungAus`); jeder andere Fehlertext bleibt gleich. `ohneTechnik` (L6) 
   Bildlauf hängt nur noch an offen / Zähler / Steuerung / Dossier, nicht am Hinweis; die Meldung bleibt am Bildschirm
   (Chromium-Banc: scrollY unverändert, Meldung sichtbar, 320 und 1280 px, ⏸ und ▶).
 - P3: „Nachtragen“ ohne Silbentrennung (`hyphens: none`, nur dieser Knopf; Banc).
+- 000520, 7. Durchgang („neu“ je Gegenstand; ein Ablauf ist „neu“, sobald eine seiner Stufen es ist; Deckel beim Lesen):
+  eine Zeile der Entscheidung D auf Stufe 3 bei einem inzwischen „neuen“ Gegenstand wird beim ▶ auf 1 gesetzt (der Setter
+  lehnt mehr ab, das Lesen deckelt ohnehin) und in `nicht_exakt` gemeldet („… fragen weiterhin vorher.“); ist der Gegenstand
+  eingestuft, bringt das nächste ⏸/▶ die 3 aus D zurück — nie mehr als D (Banc ⑥).
 - **Rückweg ohne Inverse:** Schlüssel entfernen — der ▶ von r1 (Erklärung + Steuerung), die RPC antwortet 55000.
 
 ### Warum „fortsetzen“ ohne den neuen Schlüssel keinen Ein-Klick-Aufruf hat
