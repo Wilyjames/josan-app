@@ -16,11 +16,11 @@ import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
 import NetzCockpit from "../components/NetzCockpit.jsx";
 import NetzVorschlaege from "../components/NetzVorschlaege.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
-import { _bancNetzClientSetzen, steuerungRepository, _bancNachtragenLeeren, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
+import { _bancNetzClientSetzen, steuerungRepository, _bancNachtragenLeeren, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF, NACHTRAGEN_SPEICHER, annehmen, gestartetOhneEntscheidung } from "../netzVorschlaege.js";
 import { fehlerAus } from "../repository.js";
 import { steuerungFehler, STEUERUNG_TEXT } from "../netzSteuerung.js";
 import { NETZ_COCKPIT_SCHALTER } from "../schalter.js";
-import { vorschlagKarte, lesbarerName, nichtExaktText, neueText, FRAGE, WIE_PUNKTE } from "../netzCockpit.js";
+import { vorschlagKarte, motorKarte, lesbarerName, nichtExaktText, neueText, FRAGE, WIE_PUNKTE } from "../netzCockpit.js";
 import { M, F, LAUFEND, VORSCHLAEGE, LEITUNG, VERSIONEN, ECHT, KARTE_NETZ, JETZT } from "./_netz-cockpit-daten.js";
 
 const P = { ich: { name: "Leitung", drole: "chefin" }, repo: {}, gesten: {}, stamm: {} };
@@ -70,9 +70,12 @@ describe("NETZ · Cockpit r3 — (4) (5) textes", () => {
     expect(FRAGE.weiter_an_text).toContain("wie die Chefin es eingestellt hat (höchstens so automatisch, nie mehr)");
     expect(FRAGE.weiter_an_text).not.toContain("genau so");
     expect(nichtExaktText([])).toBe("");
-    expect(nichtExaktText([{ art: "ablauf", element: "a", aktion: "alle" }])).toBe("1 Ablauf fragt weiterhin vorher.");
-    expect(nichtExaktText([{ art: "ablauf", element: "a", aktion: "alle" }, { art: "ablauf", element: "a", aktion: "starten" }, { art: "schritt", element: "b#1", aktion: "alle" }]))
+    expect(nichtExaktText([{ art: "ablauf", element: "a", aktion: "alle", stufe: 1 }])).toBe("1 Ablauf fragt weiterhin vorher.");
+    expect(nichtExaktText([{ art: "ablauf", element: "a", aktion: "alle", stufe: 1 }, { art: "ablauf", element: "a", aktion: "starten", stufe: 1 }, { art: "schritt", element: "b#1", aktion: "alle", stufe: 1 }]))
       .toBe("2 Abläufe fragen weiterhin vorher.");
+    // r3c : seules les lignes à 1 « fragen vorher » ; une ligne à 0 (paie) ne demande rien
+    expect(nichtExaktText([{ art: "ablauf", element: "a", aktion: "alle", stufe: 0 }])).toBe("");
+    expect(nichtExaktText([{ art: "ablauf", element: "a", aktion: "alle", stufe: 0 }, { art: "signal", element: "s", aktion: "alle", stufe: 1 }])).toBe("1 Ablauf fragt weiterhin vorher.");
     schalterLeserSetzen(() => ({ [NETZ_COCKPIT_SCHALTER]: "an" }));
     _bancNetzClientSetzen(client({ ...LESEN, netz_echt_fortsetzen: { schon_aktiv: false, version: 9, entscheidung: 7,
       nicht_exakt: [{ art: "ablauf", element: "x", aktion: "alle", stufe: 1 }, { art: "signal", element: "y", aktion: "alle", stufe: 0 }] } }));
@@ -80,18 +83,25 @@ describe("NETZ · Cockpit r3 — (4) (5) textes", () => {
     let r = zeichnen(el); finde(r, "data-cockpit-steuer", "weiter")[0].props.onClick(); r = zeichnen(el);
     expect(r.allesText()).toContain("(höchstens so automatisch, nie mehr)");
     ok(r).props.onClick(""); await ruhe(); r = zeichnen(el);
-    expect(r.allesText()).toContain(`${FRAGE.weiter_fertig} 2 Abläufe fragen weiterhin vorher.`);
+    expect(r.allesText()).toContain(`${FRAGE.weiter_fertig} 1 Ablauf fragt weiterhin vorher.`);   // r3c : la ligne à 0 ne compte pas (r3 : 2)
+    // r3c (P2) : le résultat redit sous « Steuern »
+    const unten = r.finde((k) => k.props["data-cockpit-meldung-steuern"] !== undefined);
+    expect(unten).toHaveLength(1);
+    expect(r.text(unten[0])).toBe(`${FRAGE.weiter_fertig} 1 Ablauf fragt weiterhin vorher.`);
   });
 
   it("(5) sans modèle : un nom lisible ou « ein Ablauf », jamais l'id brut", () => {
-    expect(lesbarerName("lohn_sonder_lauf")).toBe("Lohn sonder lauf");
+    expect(lesbarerName("lohn_sonder_lauf")).toBe("Lohn Sonder Lauf");   // r3c (P3) : chaque mot (r3 : « Lohn sonder lauf »)
     expect(lesbarerName("11111111-1111-4111-8111-111111111111")).toBe("ein Ablauf");
     expect(lesbarerName("pt_0123456789ab")).toBe("ein Ablauf");
     expect(lesbarerName("")).toBe("ein Ablauf");
     const k = vorschlagKarte({ ...VORSCHLAEGE[0], ablauf_id: "lohn_sonder_lauf" }, { modelle: M, funktionen: F });
-    expect(k.satz).toContain("Lohn sonder lauf");
+    expect(k.satz).toBe("„Lohn Sonder Lauf“ starten");
     expect(k.satz).not.toContain("lohn_sonder_lauf");
-    expect(vorschlagKarte({ ...VORSCHLAEGE[1], ablauf_id: "22222222-2222-4222-8222-222222222222" }, { modelle: M, funktionen: F }).satz).toContain("ein Ablauf");
+    expect(vorschlagKarte({ ...VORSCHLAEGE[0], ablauf_id: "22222222-2222-4222-8222-222222222222" }, { modelle: M, funktionen: F }).satz).toBe("Einen Ablauf starten");   // r3c (P2) : sans guillemets
+    expect(motorKarte({ ref: "r", ablauf_id: "pt_0123456789ab", nr: 1, aktion: "weitergeben" }, { modelle: M, funktionen: F }).satz).toBe("Einen Ablauf weitergeben");
+    expect(motorKarte({ ref: "r", ablauf_id: "pt_0123456789ab", nr: 1, aktion: "erinnern" }, { modelle: M, funktionen: F }).satz).toBe("An einen Ablauf erinnern");
+    expect(FRAGE.weiter_schon).toBe("Die Automatik läuft schon.");   // r3c
   });
 
   it("P3 : « Lohn entscheidest immer du. » n'est plus dans l'aide (une seule fois à l'écran, même aide ouverte)", () => {
@@ -140,6 +150,39 @@ describe("NETZ · Cockpit r3 — (7) départ fait, décision refusée : jamais u
     expect(gesten.starten).toHaveBeenCalledTimes(1);
     expect(repo.entscheiden).toHaveBeenCalledTimes(2);
   });
+
+  it("r3c : la protection survit à un rechargement (navigateur) ; décision écrite → oubliée ; sans stockage : la page seule", async () => {
+    const lager = new Map();
+    globalThis.window.localStorage = { getItem: (k) => (lager.has(k) ? lager.get(k) : null), setItem: (k, v) => lager.set(k, String(v)), removeItem: (k) => lager.delete(k) };
+    const gesten = { starten: vi.fn(async () => ({ kette: { id: "k1" } })) };
+    let n = 0;
+    const repo = { entscheiden: vi.fn(async ({ id, stand }) => (n++ === 0 ? { fehler: "x", code: null } : { id, stand })) };
+    const v = VORSCHLAEGE[0];
+    const r1 = await annehmen({ vorschlag: v, modelle: M, funktionen: F, gesten, repo });
+    expect(r1).toMatchObject({ nachtragen: true });
+    expect(JSON.parse(lager.get(NACHTRAGEN_SPEICHER))[v.id]).toMatchObject({ kette: "k1" });
+    expect(lager.get(NACHTRAGEN_SPEICHER)).not.toMatch(/Leitung|Lohn|name/i);   // ids seulement
+    _bancNachtragenLeeren({ nurSeite: true });   // « rechargement » : la mémoire de la page est vide
+    expect(gestartetOhneEntscheidung(v.id)).toBe(true);
+    // l'écran le montre tout de suite : « Nachtragen » à la place de « Annehmen »
+    schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an" }));
+    const el = createElement(NetzVorschlaege, { darfEntscheiden: true, modelle: M, funktionen: F, gesten, repo: { ...repo, lesen: async () => [v] }, start: [v], startStand: {}, jetzt: JETZT, onGestartet: async () => {} });
+    const r = zeichnen(el);
+    expect(r.text(r.finde((x) => x.tag === "button" && x.props["data-geste"] === "annehmen")[0])).toBe(NACHTRAGEN_KNOPF);
+    const r2 = await annehmen({ vorschlag: v, modelle: M, funktionen: F, gesten, repo });
+    expect(r2).toMatchObject({ angenommen: true });
+    expect(gesten.starten).toHaveBeenCalledTimes(1);   // jamais un second départ, même après le rechargement
+    expect(lager.has(NACHTRAGEN_SPEICHER)).toBe(false);
+    expect(gestartetOhneEntscheidung(v.id)).toBe(false);
+    // stockage qui lève : rien ne casse, la page protège quand même
+    globalThis.window.localStorage = { getItem() { throw new Error("blockiert"); }, setItem() { throw new Error("blockiert"); } };
+    n = 0;
+    expect(await annehmen({ vorschlag: v, modelle: M, funktionen: F, gesten, repo })).toMatchObject({ nachtragen: true });
+    expect(gestartetOhneEntscheidung(v.id)).toBe(true);
+    expect(gesten.starten).toHaveBeenCalledTimes(2);
+    await annehmen({ vorschlag: v, modelle: M, funktionen: F, gesten, repo });
+    expect(gesten.starten).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("NETZ · Cockpit r3 — P2 : le message « Probelauf » redit au-dessus de la Steuerung", () => {
@@ -159,6 +202,30 @@ describe("NETZ · Cockpit r3 — P2 : le message « Probelauf » redit au-dessus
     // un autre chemin vers la Steuerung (« Alles prüfen ») : le message n'y est plus
     finde(r, "data-cockpit-steuer", "pruefen")[0].props.onClick(); r = zeichnen(el);
     expect(r.anker("tagesbericht.netz.steuerung.hinweis")).toHaveLength(0);
+  });
+  it("r3c : le rouge redit dans la Steuerung tombe après un ⏸ réussi (et après un ▶ réussi)", async () => {
+    let zurueckOk = false;
+    const c = client({ ...LESEN, tagesbericht_netz_stand: {}, netz_zwilling_verlauf: null,
+      netz_steuerung_zurueck: () => (zurueckOk ? { version: 9, zurueck_auf: 1 } : null) });
+    c.rpc = async (n, a) => { c.rufe.push([n, a]);
+      if (n === "netz_steuerung_zurueck" && !zurueckOk) return { data: null, error: { code: "55000", message: HEBT } };
+      if (n === "netz_steuerung_zurueck") return { data: { version: 9, zurueck_auf: 1 }, error: null };
+      return { data: LESEN[n] || {}, error: null }; };
+    _bancNetzClientSetzen(c);
+    schalterLeserSetzen(() => ({ ...KARTE_NETZ, [NETZ_COCKPIT_SCHALTER]: "an" }));
+    const el = createElement(AblaufVerwaltung, { ...P, start: { modelle: M, funktionen: F, laufend: LAUFEND, vorschlaege: [],
+      cockpit: { vorschlaege: [], leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN } }, jetzt: JETZT });
+    zeichnen(el); await ruhe();
+    let r = zeichnen(el);
+    finde(r, "data-cockpit-steuer", "pause")[0].props.onClick(); r = zeichnen(el);
+    ok(r).props.onClick(""); await ruhe(); zeichnen(el); await ruhe(); r = zeichnen(el);
+    expect(r.anker("tagesbericht.netz.steuerung.hinweis")).toHaveLength(1);
+    zurueckOk = true;
+    finde(r, "data-cockpit-steuer", "pause")[0].props.onClick(); r = zeichnen(el);
+    ok(r).props.onClick(""); await ruhe(); zeichnen(el); await ruhe(); r = zeichnen(el);
+    expect(r.allesText()).toContain(FRAGE.pause_fertig);
+    expect(r.anker("tagesbericht.netz.steuerung.hinweis")).toHaveLength(0);
+    expect(r.anker("tagesbericht.netz.steuerung")).toHaveLength(1);   // la Steuerung reste ouverte, seul le rouge tombe
   });
 });
 

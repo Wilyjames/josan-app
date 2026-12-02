@@ -55,6 +55,10 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
   }, [repo]);
   // M9 (02.12) netz-cockpit-1202 r2 (L5) : une demande neuve du Cockpit (compteur) rouvre, sans remontage — état ajusté au rendu (hier : sans)
   const [oeffnenAlt, setOeffnenAlt] = useState(oeffnen);
+  // r3c (M3) : le rouge du Cockpit tombe dès qu'un « Übernehmen » / « Zurücksetzen » réussit ici ; un nouveau message le rallume
+  const [hinweisWeg, setHinweisWeg] = useState(false);
+  const [hinweisAlt, setHinweisAlt] = useState(hinweis);
+  if (hinweis !== hinweisAlt || oeffnen !== oeffnenAlt) { if (hinweis !== hinweisAlt) setHinweisAlt(hinweis); if (hinweisWeg) setHinweisWeg(false); }   // chaque demande du Cockpit (oeffnen) rallume
   if (oeffnen !== oeffnenAlt) { setOeffnenAlt(oeffnen); if (oeffnen) setOffen(true); }
   useEffect(() => {
     if (!offen || verlauf !== null || start) return undefined;
@@ -100,7 +104,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     if (istFehler(r)) { await fehler(r); return; }
     setEntwurf(leererEntwurf()); setSim(null); setGrund("");
     await laden();
-    setMeldung({ fehler: false, text: `${tt(STEUERUNG_TEXT.uebernommen)} ${r && r.version}.` });
+    setMeldung({ fehler: false, text: `${tt(STEUERUNG_TEXT.uebernommen)} ${r && r.version}.` }); setHinweisWeg(true);
   };
   const zuruecksetzen = async (v) => {
     if (!grundOk) return;
@@ -115,6 +119,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     }
     setEntwurf(leererEntwurf()); setSim(null); setGrund(""); setZurueckNoetig(null);
     await laden();
+    setHinweisWeg(true);
     setMeldung({ fehler: false, text: `${tt(STEUERUNG_TEXT.zurueck)} ${r && r.version}${r && Array.isArray(r.nicht_exakt) && r.nicht_exakt.length
       ? ` · ${tt("später angelegte Stufen auf sicheren Wert gesetzt")}: ${r.nicht_exakt.length}` : ""}.` });
   };
@@ -215,7 +220,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     <div data-anker="tagesbericht.netz.steuerung">
       <div className="tb-ablauf-aktion">
         <button type="button" className="tb-knopf" aria-expanded={offen} aria-controls={listeId} onClick={() => setOffen((o) => !o)}>{tt("Steuerung des Netzes")}</button>
-        {hinweis ? <p className="tb-fehler" role="status" data-anker="tagesbericht.netz.steuerung.hinweis">{hinweis}</p> : null}{/* r3 (P2) : dernier enfant — rien d'autre ne bouge (hier : sans) */}
+        {hinweis && !hinweisWeg ? <p className="tb-fehler" role="status" data-anker="tagesbericht.netz.steuerung.hinweis">{hinweis}</p> : null}{/* r3 (P2) : dernier enfant — rien d'autre ne bouge (hier : sans) */}
       </div>
       {offen ? (
         <div id={listeId}>

@@ -109,7 +109,7 @@ export const FRAGE = Object.freeze({
   weiter_an_text: "Danach arbeitet das Netz wieder automatisch – wie die Chefin es eingestellt hat (höchstens so automatisch, nie mehr). Lohn bleibt immer bei dir.",   // r3 (M3) (r2 : « genau so, wie … »)
   weiter_an_ok: "Ja, fortsetzen",
   weiter_fertig: "Fortgesetzt. Das Netz arbeitet wieder automatisch.",
-  weiter_schon: "Die Automatik läuft schon so, wie die Chefin sie eingestellt hat.",
+  weiter_schon: "Die Automatik läuft schon.",   // r3c (M3) (r3 : « … so, wie die Chefin sie eingestellt hat »)
   weiter_fehler: "Fortsetzen ging gerade nicht (vielleicht fehlt eine Freigabe). Die Expertenansicht ist geöffnet: „Steuerung des Netzes“.",
   kein_recht: "Das geht gerade nicht: keine Berechtigung.",
   folgen_titel: "Nicht mehr verfolgen?",
@@ -125,10 +125,15 @@ const funktionName = (id, funktionen) => {
 };
 const modell = (id, modelle) => liste(modelle).find((m) => istObj(m) && m.id === id) || null;
 // r3 (M3) : sans modèle, un nom lisible (« _ » → espace, majuscule) ou « ein Ablauf » — jamais l'id brut
+// r3c (P3) : une majuscule à CHAQUE mot (« Lohn Sonder Lauf ») (r3 : au premier seulement)
+export const EIN_ABLAUF = "ein Ablauf";
 export function lesbarerName(id) {
   const t = ohneTechnik(id).replace(/[_#]+/g, " ").replace(/\s+/g, " ").trim();
-  return t && /[A-Za-zÄÖÜäöüß]{2}/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : "ein Ablauf";
+  return t && /[A-Za-zÄÖÜäöüß]{2}/.test(t) ? t.split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") : EIN_ABLAUF;
 }
+// r3c (P2) : le repli « ein Ablauf » sans guillemets, à l'accusatif (« Einen Ablauf weitergeben ») ; un vrai nom entre „ “
+const zit = (x) => (x === EIN_ABLAUF ? "einen Ablauf" : `„${x}“`);
+const gross = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const ablaufName = (id, modelle) => { const m = modell(id, modelle); return m && txt(m.name) ? txt(m.name) : lesbarerName(id); };
 const schritt = (id, nr, modelle) => { const m = modell(id, modelle); return m ? liste(m.schritte).find((s) => istObj(s) && Number(s.nr) === Number(nr)) || null : null; };
 const tagKurz = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(txt(iso)) ? `${txt(iso).slice(8, 10)}.${txt(iso).slice(5, 7)}.` : "");
@@ -154,8 +159,8 @@ export function erfolgText(karte, wahl, r) {
 }
 
 /** r3 (M3) : après ▶, les lignes nées après la décision restent « fragt vorher » — dit en une ligne (n éléments distincts). */
-export function nichtExaktText(liste_) {
-  const n = new Set(liste(liste_).filter((x) => istObj(x)).map((x) => `${txt(x.art)}|${txt(x.element)}`)).size;
+export function nichtExaktText(liste_) {   // r3c (M3) : seulement les lignes à 1 (« fragt vorher ») ; une ligne à 0 ne demande rien
+  const n = new Set(liste(liste_).filter((x) => istObj(x) && Number(x.stufe) === 1).map((x) => `${txt(x.art)}|${txt(x.element)}`)).size;
   if (!n) return "";
   return n === 1 ? "1 Ablauf fragt weiterhin vorher." : `${n} Abläufe fragen weiterhin vorher.`;
 }
@@ -181,11 +186,11 @@ export function vorschlagKarte(v, { modelle = [], funktionen = [] } = {}) {
   const name = ablaufName(v.ablauf_id, modelle);
   const s = schritt(v.ablauf_id, v.nr, modelle);
   let satz; let jaFolge;
-  if (t.art === "starten") { satz = `„${name}“ starten`; jaFolge = "Dann wird der Ablauf gestartet."; }
+  if (t.art === "starten") { satz = gross(`${zit(name)} starten`); jaFolge = "Dann wird der Ablauf gestartet."; }
   // r2 (B1, M3) : « Ja » sur melden / beenden ne fait QUE passer la proposition à « angenommen » ; le dossier n'est pas touché
-  else if (t.art === "melden") { satz = `„${s && txt(s.titel) ? txt(s.titel) : name}“ als erledigt vermerken`; jaFolge = VERMERKT_FOLGE; }
-  else if (t.art === "beenden") { satz = `„${name}“ abschließen`; jaFolge = VERMERKT_FOLGE; }
-  else { satz = `„${name}“ prüfen`; jaFolge = VERMERKT_FOLGE; }
+  else if (t.art === "melden") { satz = gross(`${zit(s && txt(s.titel) ? txt(s.titel) : name)} als erledigt vermerken`); jaFolge = VERMERKT_FOLGE; }
+  else if (t.art === "beenden") { satz = gross(`${zit(name)} abschließen`); jaFolge = VERMERKT_FOLGE; }
+  else { satz = gross(`${zit(name)} prüfen`); jaFolge = VERMERKT_FOLGE; }
   return Object.freeze({ key: `v:${txt(v.id)}`, quelle: "vorschlag", roh: v, ic: t.art === "starten" ? "🚀" : t.art === "beenden" ? "🏁" : "✔️",
     satz: ohneTechnik(satz), ablauf: ohneTechnik(name), anlass: ohneTechnik(t.anlass), jaFolge, neinFolge: COCKPIT_TEXT.nein_folge,
     stufe: "fragt", jaGesperrt: !!t.vorlageFehlt, gesperrtText: t.vorlageFehlt ? COCKPIT_TEXT.vorlage_fehlt : "" });
@@ -200,11 +205,11 @@ export function motorKarte(a, { modelle = [], funktionen = [], testmodus = false
   const wem = PALIER[a.palier] || fn || "die zuständige Stelle";
   const an = fn;   // « weitergeben » : l'étape nr est celle qui reçoit, sa fonction la porte
   let satz; let jaFolge; let ic;
-  if (a.aktion === "erinnern") { ic = "🔔"; satz = `An „${titel}“ erinnern`; jaFolge = `Dann bekommt ${wem} eine Erinnerung.`; }
-  else if (a.aktion === "weitergeben") { ic = "➡️"; satz = `„${titel}“ weitergeben`; jaFolge = `Dann wird es weitergegeben an ${an || "die nächste Stelle"}.`; }
-  else if (a.aktion === "starten") { ic = "🚀"; satz = `„${name}“ starten`; jaFolge = "Dann wird der Ablauf gestartet."; }
-  else if (a.aktion === "schliessen") { ic = "🏁"; satz = `„${titel}“ abschließen`; jaFolge = "Dann wird der Schritt abgeschlossen."; }
-  else { ic = "✔️"; satz = `„${titel}“ prüfen`; jaFolge = "Dann führt das Netz es aus."; }
+  if (a.aktion === "erinnern") { ic = "🔔"; satz = `An ${zit(titel)} erinnern`; jaFolge = `Dann bekommt ${wem} eine Erinnerung.`; }
+  else if (a.aktion === "weitergeben") { ic = "➡️"; satz = gross(`${zit(titel)} weitergeben`); jaFolge = `Dann wird es weitergegeben an ${an || "die nächste Stelle"}.`; }
+  else if (a.aktion === "starten") { ic = "🚀"; satz = gross(`${zit(name)} starten`); jaFolge = "Dann wird der Ablauf gestartet."; }
+  else if (a.aktion === "schliessen") { ic = "🏁"; satz = gross(`${zit(titel)} abschließen`); jaFolge = "Dann wird der Schritt abgeschlossen."; }
+  else { ic = "✔️"; satz = gross(`${zit(titel)} prüfen`); jaFolge = "Dann führt das Netz es aus."; }
   const lohn = txt(a.schutz) === "paie";
   return Object.freeze({ key: `m:${txt(a.ref)}`, quelle: "motor", ref: a.ref, ic, satz: ohneTechnik(satz), ablauf: ohneTechnik(name), anlass: "",
     jaFolge: ohneTechnik(jaFolge), neinFolge: COCKPIT_TEXT.nein_folge, stufe: lohn ? "lohn" : "fragt",
@@ -236,10 +241,10 @@ export function problemKarten({ laufend = [], leitung = null, modelle = [], heut
       if (z.stand === "wartet") {
         const an = ohneTechnik(z.funktion_name) || "die nächste Stelle";
         raus.push({ key: `w:${kette.id}#${z.nr}`, art: "weitergeben", ic: "⏳", ketteId: kette.id, nr: z.nr,
-          satz: `${name}: „${ohneTechnik(z.titel)}“ wartet auf die Weitergabe.`, knopf: `An ${an} weitergeben` });
+          satz: `${gross(name)}: „${ohneTechnik(z.titel)}“ wartet auf die Weitergabe.`, knopf: `An ${an} weitergeben` });
       } else if (z.stand === "offen" && z.aufgabe && /^\d{4}-\d{2}-\d{2}$/.test(txt(z.aufgabe.deadline)) && heute && txt(z.aufgabe.deadline) < heute) {
         raus.push({ key: `u:${kette.id}#${z.nr}`, art: "details", ic: "⏰", ketteId: kette.id,
-          satz: `${name}: „${ohneTechnik(z.titel)}“ ist überfällig (seit ${tagKurz(z.aufgabe.deadline)}).`, knopf: "Details ansehen" });
+          satz: `${gross(name)}: „${ohneTechnik(z.titel)}“ ist überfällig (seit ${tagKurz(z.aufgabe.deadline)}).`, knopf: "Details ansehen" });
       }
     }
   }
@@ -248,7 +253,7 @@ export function problemKarten({ laufend = [], leitung = null, modelle = [], heut
     const st = schritt(s.ablauf_id, s.nr, modelle);
     const titel = st && txt(st.titel) ? txt(st.titel) : ablaufName(s.ablauf_id, modelle);
     raus.push({ key: `f:${s.aktion_ref}`, art: "nicht_mehr_verfolgen", ic: "🧱", ref: s.aktion_ref,
-      satz: ohneTechnik(`${ablaufName(s.ablauf_id, modelle)}: „${titel}“ hängt – das Abschließen wurde abgelehnt.`), knopf: "Nicht mehr verfolgen" });
+      satz: ohneTechnik(`${gross(ablaufName(s.ablauf_id, modelle))}: „${titel}“ hängt – das Abschließen wurde abgelehnt.`), knopf: "Nicht mehr verfolgen" });
   }
   if (liste(fehler).length) raus.push({ key: "lesen", art: "neu_laden", ic: "⚠️", satz: "Ein Teil konnte nicht geladen werden.", knopf: "Erneut laden" });
   return raus.map((p) => Object.freeze({ ...p, satz: p.art === "neu_laden" ? p.satz : ohneTechnik(p.satz) }));
