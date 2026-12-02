@@ -2,6 +2,8 @@
 -- INVERSE de 20261201005150_kraftstoff_lexoffice_uebernahme.sql — M9, 01.12.2026
 -- JAMAIS JOUÉ D'OFFICE (acte de M3, à la main), AVANT l'inverse de 20261201005140. Ensuite : redéployer la fonction de
 -- bord de 149d1cd358 (celle-ci envoie p_adoption, que ergebnis(6 arguments) ne connaît pas).
+-- AVANT DE LA JOUER (3e revue M3, R2) : la clé CLIENT kraftstoff:lexoffice_status_1201 doit être AUS — l'écran lit
+-- adoptiert_am, betrag_lexoffice, name_abweichend, pruefen_grund, que cette inverse retire.
 -- REFUSE (55000) :
 --   · tant que read_from["kraftstoff:lexoffice_1201"] = "an" (éteindre d'abord) ;
 --   · tant qu'une ligne porte une adoption à vérifier (adoptiert_am) — sauf accord EXPLICITE :

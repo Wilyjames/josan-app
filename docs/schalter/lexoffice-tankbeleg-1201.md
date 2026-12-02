@@ -174,9 +174,16 @@ Warteschlange (sicher, aber ohne Wirkung).
      `p_adoption`). Wird die **Inverse von 005150** gespielt ⇒ die Funktion von `149d1cd358` neu deployen (Fassung .2) ;
      wird die **Inverse von 005140** gespielt ⇒ die Funktion v1 neu deployen (`kern.js` von `240c3c9065`), denn die
      neuere ruft `holen(p_menge, p_modus)`.
+   - **Reihenfolge beim Einspielen (3. Prüfung M3, R1): `005150` zuerst, danach die Funktion 2026-12-01.3 (oder neuer).**
+     Läuft die Funktion .3 **vor** 005150, kennt `kraftstoff_lexoffice_ergebnis` den Parameter `p_adoption` nicht: jeder
+     Lauf scheitert beim Melden des Ergebnisses, die Zeilen laufen über ihren Bail in Wiederholungen (Zwischenfälle bei
+     jedem Tick). **War die Reihenfolge falsch:** sofort die Funktion von `149d1cd358` (Fassung .2) neu deployen und
+     dabei bleiben, bis 005150 eingespielt ist; erst dann die Fassung .3 (bzw. die aktuelle) deployen.
 Zurück: Schlüssel auf `aus` — sofort: keine neue Zeile, kein Abholen, kein Aufruf. Die Inversen verweigern (55000),
 solange der Schlüssel `an` ist; die Inverse von 005100 verweigert zusätzlich, solange die Tabelle Zeilen hat (Gedächtnis
-des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`. Reihenfolge der Inversen: 005150, 005140, 005130, 005120, 005110, 005100; die Inverse von 005150 verweigert, solange
+des schon Gesendeten), außer mit `set josan.lexoffice_inverse_erlaubt = 'ja'`. Reihenfolge der Inversen: 005150, 005140, 005130, 005120, 005110, 005100 — **vor der Inverse von 005150 muss der
+Client-Schlüssel `kraftstoff:lexoffice_status_1201` AUS sein** (R2: die Anzeige liest `adoptiert_am`, `betrag_lexoffice`,
+`name_abweichend`, `pruefen_grund`, die die Inverse entfernt; mit Schlüssel AN liefe jede Abfrage der Anzeige ins Leere); die Inverse von 005150 verweigert, solange
 eine übernommene (vorgefundene) Zeile zu prüfen ist; die Inverse von 005140 verweigert, solange ein
 versuchter POST ohne Voucher oder eine erneute Freigabe eines Testlaufs offen ist; die Inverse von 005130 verweigert, solange es
 `verworfen`-Zeilen oder zurückgenommene Annahmen gibt (mit der Erlaubnis werden `verworfen`-Zeilen zu `aufgegeben`).
@@ -248,7 +255,9 @@ eines POST unbekannt (Zeitüberschreitung/5xx), sucht der nächste Lauf zuerst p
 ## Restrisiken
 - **Voucherlist noch nicht nachgezogen / POST noch unterwegs (N7).** Die Suche per Nummer findet einen gerade angelegten
   Voucher nur, wenn Lexware ihn schon listet. Gegenmaßnahmen: jeder Aufruf wird nach 20 s abgebrochen
-  (`AbortController`), ein Lauf startet nach 120 s keinen Aufruf mehr — ein Lauf dauert also höchstens ≈ 140 s, weit
+  (`AbortController`, **das Lesen des Antwortkörpers eingeschlossen**, R3), und ein Lauf startet einen Aufruf nur, wenn
+  dieser samt Körper vor **90 s** endet — harte Obergrenze für den ganzen Lauf (unter dem pg_net-Timeout des Ticks, 120 s,
+  und der Grenze einer Edge Function, 150 s). Ein Lauf dauert also höchstens 90 s, weit
   unter dem Bail von `holen` (10 min): kein POST ist mehr unterwegs, wenn die Zeile wieder abgeholt werden kann. Der
   erste Wiederholungsversuch kommt frühestens nach 1 min (Backoff), eine Wiederholung nach Rücknahme erst nach einer
   menschlichen Freigabe. Bleibt ein Rest-Risiko, wenn Lexware länger als das braucht: dann zeigt Lexoffice zwei Belege

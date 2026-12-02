@@ -359,3 +359,29 @@ describe("Lexoffice-Status · ⑨ seconde revue M3 (005150) : N1 adoption jamais
     expect(renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" startFrage name="Probe" />)).toContain("<input");
   });
 });
+
+describe("Lexoffice-Status · ⑩ troisième revue M3 — R5 : adoptée puis en erreur → l'erreur ET la note « vorgefunden »", async () => {
+  const { default: LexofficeStatus } = await import("../components/LexofficeStatus.jsx");
+  const AD = { beleg_id: "b-1", betrag_gesendet: "45.00", betrag_aktuell: "45.00", datei_ids: ["d"], lexoffice_voucher_id: "0a739052-ce80-4ae6-a276-34524eec43b1",
+    adoptiert_am: "2026-12-01T10:00:00Z", betrag_lexoffice: "50.00", name_abweichend: false };
+  const rendu = async (z) => {
+    karte[L.LEXOFFICE_STATUS_SCHALTER] = "an";
+    L.lexofficeCacheLeeren(); zeilen = [z];
+    await L.lexofficeZeilenLaden();
+    return renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="lohn" />);
+  };
+  const VORG = '<span class="kf-chip orange" data-anker="kraftstoff.lexoffice-vorgefunden">In Lexoffice vorgefunden (Betrag dort 50,00 €) — bitte dort prüfen</span>';
+  it("aufgegeben : « Fehler — bitte prüfen » (rouge) puis la note ; fehler : « Fehler, wird wiederholt » puis la note — mêmes classes, même mise en page", async () => {
+    expect(await rendu({ ...AD, status: "aufgegeben", letzter_fehler: "datei:typ" })).toBe(
+      ' <span class="kf-chip rot" data-anker="kraftstoff.lexoffice-status" data-wert="rot">Fehler — bitte prüfen</span> ' + VORG);
+    expect(await rendu({ ...AD, status: "fehler", letzter_fehler: "datei:503:" })).toBe(
+      ' <span class="kf-chip orange" data-anker="kraftstoff.lexoffice-status" data-wert="orange">Fehler, wird wiederholt</span> ' + VORG);
+  });
+  it("les autres états : aucune note séparée ; adoptée et gesendet reste la pastille unique d'hier", async () => {
+    expect(await rendu({ ...AD, status: "gesendet" })).toBe(
+      ' <span class="kf-chip orange" data-anker="kraftstoff.lexoffice-status" data-wert="orange">In Lexoffice vorgefunden (Betrag dort 50,00 €) — bitte dort prüfen</span>');
+    for (const s of ["wartet_freigabe", "wartet", "gesendet", "fehler", "aufgegeben", "trocken", "verworfen"])
+      expect(await rendu({ beleg_id: "b-1", status: s, betrag_gesendet: "45.00", betrag_aktuell: "45.00", datei_ids: ["d"] }), s).not.toContain("lexoffice-vorgefunden");
+    expect(L.lexofficeAnzeige({ status: "aufgegeben", betrag_gesendet: "1.00", betrag_aktuell: "1.00" })).not.toHaveProperty("vorgefunden");
+  });
+});

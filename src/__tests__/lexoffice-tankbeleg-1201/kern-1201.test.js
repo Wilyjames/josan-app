@@ -373,8 +373,42 @@ describe("kern · seconde revue M3 — N7 : un appel bloqué est coupé ; un pas
     expect(r).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "voucher:zeit" });
     expect(a.rufe).toHaveLength(0);
   });
-  it("les bornes : budget + un appel < bail de holen (10 min) avec marge", () => {
-    expect(LAUF_BUDGET_MS + ZEITLIMIT_MS).toBeLessThanOrEqual(150_000);
-    expect(LAUF_BUDGET_MS + ZEITLIMIT_MS).toBeLessThan(10 * 60_000 / 3);
+  it("les bornes (R3) : 90 s TOUT compris — sous le délai pg_net du tic (120 s), la limite Edge (150 s), le bail (10 min) ; 20 s par appel", () => {
+    expect(LAUF_BUDGET_MS).toBe(90_000);
+    expect(ZEITLIMIT_MS).toBe(20_000);
+    expect(LAUF_BUDGET_MS).toBeLessThan(120_000);
+  });
+});
+
+describe("kern · troisième revue M3 — R3 : le corps aussi est borné ; un passage ne dépasse jamais 90 s", () => {
+  it("réponse arrivée mais corps qui ne vient jamais (json() pendu, signal ignoré) : abandonné après zeitlimitMs, comme une réponse perdue", async () => {
+    let signal = null;
+    const f = async (url, init) => { signal = init.signal; return { status: 201, ok: true, json: () => new Promise(() => {}) }; };
+    const t0 = Date.now();
+    const r = await verarbeiten({ auftrag: auftrag({ versuche: 1 }), laden: ladenFuer(), env: ENV, fetch: f, zeitlimitMs: 50, ...ohneWarten });
+    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "voruebergehend", voucher_id: null });
+    expect(r.fehler).toMatch(/^voucher:netz:/);
+    expect(signal.aborted).toBe(true);
+    expect(Date.now() - t0).toBeLessThan(5000);
+  });
+  it("temps simulé : 30 unités, chaque appel prend 19 s (réponse + corps) — aucun appel ne finit après 90 s ; le reste rend « voucher:zeit »", async () => {
+    let t = 0;
+    const ende = [];
+    let n = 0;
+    const f = async (url) => {
+      t += 19_000;   // la réponse ET le corps, sous les 20 s du plafond par appel
+      ende.push(t);
+      n += 1;
+      return new Response(JSON.stringify(url.endsWith("/v1/vouchers") ? { id: "00000000-0000-4000-8000-" + String(n).padStart(12, "0") } : {}), { status: url.endsWith("/v1/vouchers") ? 201 : 202 });
+    };
+    const takt = neuerTakt({ jetzt: () => t, warte: async (ms) => { t += ms; } });
+    const auftraege = Array.from({ length: 30 }, (_, i) => ({ ...auftrag({ versuche: 1 }), id: i + 1, voucher_nummer: "TB-" + String(i).padStart(10, "0") }));
+    const erg = [];
+    const z = await lauf({ menge: 50, holen: async () => auftraege, ergebnis: async (id, r) => { erg.push(r); }, laden: ladenFuer(), env: ENV, fetch: f, takt });
+    expect(Math.max(...ende)).toBeLessThanOrEqual(LAUF_BUDGET_MS);
+    expect(t).toBeLessThanOrEqual(LAUF_BUDGET_MS);
+    expect(z.gesendet).toBeGreaterThan(0);
+    expect(erg.filter((r) => r.ergebnis === "fehler").every((r) => r.fehler === "voucher:zeit" && r.klasse === "voruebergehend")).toBe(true);
+    expect(z.gesendet + z.fehler).toBe(30);
   });
 });
