@@ -3,7 +3,7 @@
 //  ① exception puis retour ⇒ la créance est « offen » à nouveau, même Kennung, historique gardé ; le chemin ordinaire reprend
 //  ② la paie : aucune ligne écrite, rien d'autre que la file Kraftstoff, les cloches et le Verlauf ne bouge
 //  ③ refus : autres rôles, sans motif, pas une exception, une ligne de paie la vise, mois clos
-//  ④ cloches : témoins + Einsatzleitung (sans cible d'écran), l'homme (« Rückzahlung wieder offen ») ; Verlauf
+//  ④ cloches : témoins + Einsatzleitung (sans cible d'écran), l'homme (« Rückzahlung offen ») ; Verlauf
 //  ⑤ AUS : la porte refuse, le magasin à l'octet ; l'écran ne monte rien ; EIN : le bouton au seul cercle qui accorde
 //  DONNÉES INVENTÉES.
 // ============================================================
@@ -137,7 +137,7 @@ describe("③ refus", () => {
 });
 
 describe("④ cloches et Verlauf", () => {
-  it("témoins + Einsatzleitung (sans cible d'écran) ; l'homme : « Rückzahlung wieder offen » remplace « Keine Rückzahlung nötig »", async () => {
+  it("témoins + Einsatzleitung (sans cible d'écran) ; l'homme : « Rückzahlung offen » remplace « Keine Rückzahlung nötig »", async () => {
     const a = await mitAusnahme();
     await kraftstoffAusnahme.rueckzahlungAusnahmeZuruecknehmen({ anfrageId: a.id, grund: ZURUECK, ...KF });
     expect(new Set(ausnahmeGlockenZeugen())).toEqual(new Set([...ausnahmeZeugen(), "einsatzleiter"]));
@@ -150,7 +150,15 @@ describe("④ cloches et Verlauf", () => {
     expect((await beiProfil("lohn")).filter((x) => x.typ === "kraftstoff_rueckzahlung_ausnahme")).toHaveLength(0);
     const ma = (await beimMa()).filter((n) => n.typ === "kraftstoff_rueckzahlung");
     expect(ma).toHaveLength(1);
-    expect(ma[0].titel).toBe("Rückzahlung wieder offen");
+    expect(ma[0].titel).toBe("Rückzahlung offen");
+  });
+  it("un second retour, même motif : chaque témoin est averti une seconde fois (revue M3 (3))", async () => {
+    const a = await mitAusnahme();
+    await kraftstoffAusnahme.rueckzahlungAusnahmeZuruecknehmen({ anfrageId: a.id, grund: ZURUECK, ...KF });
+    await kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren({ anfrageId: a.id, grund: MOTIF, ...KF });
+    await kraftstoffAusnahme.rueckzahlungAusnahmeZuruecknehmen({ anfrageId: a.id, grund: ZURUECK, ...KF });
+    for (const drole of ausnahmeGlockenZeugen())
+      expect((await beiProfil(drole)).filter((x) => x.titel === "Tank-Rückzahlung: Ausnahme zurückgenommen"), drole).toHaveLength(2);
   });
   it("Verlauf : avant « ausnahme », après « offen », motif, montant, Anfrage, auteur, exception reprise", async () => {
     const a = await mitAusnahme();

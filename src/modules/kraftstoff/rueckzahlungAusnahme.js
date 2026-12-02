@@ -54,7 +54,7 @@ import { readFromKarte } from "../../lib/schalterKarte.js";
 
 /** KS-04 : INTERRUPTEUR `read_from["kraftstoff:rueckzahlung_ausnahme"] = "ein"`, STANDARD AUS (absent, toute autre
  *  valeur, lecture tombée). AUS = l'app d'aujourd'hui : aucun bouton, aucun registre, la porte refuse.
- *  Une exception accordée n'a AUCUN chemin de retour (question ouverte de la source) : ne pas allumer avant une décision.
+ *  Depuis le 02.12, une exception se reprend (« Ausnahme zurücknehmen », plus bas) : la clé peut être allumée (M3).
  *  Fiche : docs/schalter/kraftstoff-rueckzahlung-ausnahme.md. */
 export const AUSNAHME_SCHALTER = "kraftstoff:rueckzahlung_ausnahme";
 export const AUSNAHME_AUS_TEXT = "Diese Funktion ist noch nicht freigeschaltet";

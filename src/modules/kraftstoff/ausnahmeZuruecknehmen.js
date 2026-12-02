@@ -24,11 +24,11 @@ export async function ausnahmeZuruecknehmenRoh({ id = null, anfrageId = null, gr
   await H.sSet(H.KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === alt.id ? neu : r)) });   // aucune ligne de paie : la créance rouverte suit le chemin ordinaire
   const rev = neu.revisionen[neu.revisionen.length - 1];
   for (const drolle of ausnahmeGlockenZeugen()) {   // un id par destinataire, comme l'exception
-    await H.melde({ an: "dispo:" + drolle, typ: "kraftstoff_rueckzahlung_ausnahme", prioritaet: "wichtig", id: "ks-ausnahme-zurueck:" + alt.anfrageId + ":" + drolle,
+    await H.melde({ an: "dispo:" + drolle, typ: "kraftstoff_rueckzahlung_ausnahme", prioritaet: "wichtig", id: "ks-ausnahme-zurueck:" + alt.anfrageId + ":" + neu.revisionen.length + ":" + drolle,   /* revue M3 (3) : chaque retour a son avis, même motif */
       titel: "Tank-Rückzahlung: Ausnahme zurückgenommen", text: `${neu.maName || neu.maId} · ${euro(neu.betrag.toFixed(2))} — ${rev.grund}`, ziel: ausnahmeGlockeZiel(drolle) });
   }
   if (neu.maId) await H.melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung", prioritaet: "normal", id: "ks-rueckzahlung:" + alt.anfrageId,   // remplace « Keine Rückzahlung nötig »
-    titel: "Rückzahlung wieder offen", text: `${euro(neu.betrag.toFixed(2))} — ${rev.grund}. Der Kraftstoff-Manager hat die Ausnahme zurückgenommen.`,
+    titel: "Rückzahlung offen", text: `${euro(neu.betrag.toFixed(2))} — ${rev.grund}. Der Kraftstoff-Manager hat die Ausnahme zurückgenommen; der Betrag ist zurückzuzahlen.`,   /* revue M3 (2) : « wieder » était faux sans réclamation préalable */
     ziel: { tab: "antr", bereich: "kraftstoff" } });
   await H.logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_ausnahme_zurueckgenommen", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: neu.id,
     vorher: alt.status, nachher: "offen", grund: rev.grund,

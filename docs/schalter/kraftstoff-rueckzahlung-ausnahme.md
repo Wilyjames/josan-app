@@ -35,7 +35,7 @@ Demande M3 : l'Einsatzleitung reçoit la cloche de l'exception et celle du retou
   ouverte ou close, ou si une ligne de paie (`lohnabzuege`, hors « storniert ») la vise : « … die Ausnahme bleibt ».
 - **Aucune ligne de paie n'est écrite** : la créance rouverte suit le chemin ordinaire (réclamer, solder, retenue décidée par le Lohn).
 - Cloche « Tank-Rückzahlung: Ausnahme zurückgenommen » aux mêmes destinataires que l'exception (témoins + Einsatzleitung) ;
-  au Mitarbeiter « Rückzahlung wieder offen » (même id `ks-rueckzahlung:<anfrageId>` : elle remplace « Keine Rückzahlung nötig »).
+  au Mitarbeiter « Rückzahlung offen » (même id `ks-rueckzahlung:<anfrageId>` : elle remplace « Keine Rückzahlung nötig » ; pas « wieder » : il n'y avait pas toujours de réclamation avant). Chaque retour a son avis chez les témoins (id avec le n° de révision), même au même motif.
 - Verlauf `rueckzahlung_ausnahme_zurueckgenommen` (avant « ausnahme », après « offen », motif, montant, Anfrage, auteur, exception reprise).
 - Code : `src/modules/kraftstoff/ausnahmeZuruecknehmen.js` (la porte, dans la file `kraftstoffAusnahme`), règles et textes dans
   `rueckzahlungAusnahme.js` ; repository.js garde son nombre de lignes (lignes citées).

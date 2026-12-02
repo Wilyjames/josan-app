@@ -3917,7 +3917,7 @@ async function anfrageKorrigierenRoh({ anfrageId, maId, eingabe = {}, akteur = n
 export const kraftstoffKorrektur = seriellesRepository(FUELREQ_KEY, { anfrageKorrigieren: anfrageKorrigierenRoh }, { versuche: 2, wache: torWache("kraftstoff") });
 /** KS-04 (C5, train 41) — L'EXCEPTION DU TANKMANAGER (source t10-tank-rueckzahlung @20e016a407), à la fin du fichier
  *  pour ne décaler aucune ligne citée, dans la MÊME file que state:fuelreq. INTERRUPTEUR kraftstoff:rueckzahlung_ausnahme,
- *  STANDARD AUS : la porte refuse avant toute lecture. Une exception accordée n'a AUCUN chemin de retour (question ouverte).
+ *  STANDARD AUS : la porte refuse avant toute lecture. Le retour existe depuis le 02.12 : « Ausnahme zurücknehmen » (ausnahmeZuruecknehmen.js).
  *  La troisième sortie de la créance : posée SUR elle (status « ausnahme »), une créance ouverte est REPRISE, pas doublée ;
  *  motif Pflicht ; même serrure de rôle et même verrou de mois que réclamer et solder ; cloche aux témoins et à l'homme
  *  (sur l'id de la créance : elle REMPLACE l'avis kritisch « zurückzahlen ») ; Verlauf par changement. */
