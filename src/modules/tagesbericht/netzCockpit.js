@@ -1,0 +1,241 @@
+// ============================================================
+//  TAGESBERICHT · NETZ — LE « COCKPIT » DES ABLÄUFE, CÔTÉ CLIENT, PUR (M9, 02.12, lot netz-cockpit-1202 ; clé client
+//  netz:cockpit_1202 ; écran components/NetzCockpit.jsx). Demande de la propriétaire (relayée par M3) : l'onglet « Abläufe »
+//  de la Leitung, lisible par tout le monde — une phrase d'état, de grands nombres, des cartes, deux gros boutons.
+//
+//  CE FICHIER NE LIT RIEN ET N'ÉCRIT RIEN : il met en mots ce que l'écran a DÉJÀ lu (les dossiers et les modèles de
+//  l'onglet ; les propositions du réseau, les décisions du moteur, l'état réel/automatique, les versions de la Steuerung —
+//  les mêmes lectures que les blocs d'aujourd'hui). Aucun RPC neuf, aucune migration.
+//  Texte : allemand simple, sans jargon (ni Stufe, ni Signal, ni numéro d'étape, ni identifiant) ; toute forme d'uuid, de
+//  jeton « pt_… », de « starten:… » ou de « :S31 » est retirée avant l'affichage (ohneTechnik).
+//  Aucune horloge : `heute` (jour de Berlin) est donné par l'appelant.
+// ============================================================
+import { berlinTag } from "../../lib/dates.js";
+import { vorschlagText } from "./netzVorschlaege.js";
+
+const txt = (v) => (v == null ? "" : String(v).trim());
+const liste = (x) => (Array.isArray(x) ? x : []);
+const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+
+const UUID = /[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/gi;
+const JETON = /\bpt_[0-9a-z]+/gi;
+const TECHNIK = /\b(?:starten|melden|beenden|funktion_folge):[^\s,;)]*/gi;
+const SIGNAL = /:S\d+\b|\bS\d{2,}\b/g;
+/** M9 (02.12) : tout identifiant technique retiré d'un texte montré au Cockpit (défense en profondeur). */
+export function ohneTechnik(s) {
+  return txt(s).replace(UUID, "").replace(JETON, "").replace(TECHNIK, "").replace(SIGNAL, "").replace(/\bdarf_3\b/gi, "")
+    .replace(/_/g, " ").replace(/\s{2,}/g, " ").replace(/\s+([,.;:)])/g, "$1").replace(/[\s(:·,–-]+$/, "").trim();
+}
+
+export const COCKPIT_TEXT = Object.freeze({
+  titel: "Cockpit",
+  was_titel: "Was ist das hier?",
+  was_text: "Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Lohn entscheidest immer du.",
+  wie_link: "Wie funktioniert das?",
+  lohn: "Lohn entscheidest immer du.",
+  warten_titel: "Wartet auf dich",
+  warten_was: "Das Netz möchte etwas tun und fragt dich vorher.",
+  laufen_titel: "Läuft gerade",
+  laufen_was: "Diese Abläufe sind unterwegs. Der Balken zeigt, wie weit sie sind.",
+  probleme_titel: "Probleme",
+  probleme_was: "Hier hängt etwas. Ein Klick zeigt, was zu tun ist.",
+  leer: "Alles erledigt 🎉",
+  laufen_leer: "Gerade läuft kein Ablauf.",
+  probleme_leer: "Nichts hängt. 👍",
+  ja: "Ja, machen",
+  nein: "Nein",
+  nein_folge: "Dann passiert nichts.",
+  details: "Details",
+  stufen_titel: "So entscheidet das Netz",
+  laedt: "Wird geladen …",
+  experten: "Expertenansicht",
+  experten_zu: "Expertenansicht schließen",
+  test_gesperrt: "Im Testbetrieb führt das Netz nichts selbst aus. „Ja“ geht erst wieder, wenn die Automatik läuft.",
+  vorlage_fehlt: "Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen.",
+});
+
+/** Les trois niveaux, en mots, avec un exemple chacun (jamais « Stufe »). */
+export const STUFEN = Object.freeze([
+  { key: "auto", ic: "⚡", text: "Automatisch", beispiel: "z. B. Erinnerung an offenen Urlaubsantrag" },
+  { key: "fragt", ic: "🙋", text: "Fragt dich vorher", beispiel: "z. B. einen Ablauf abschließen" },
+  { key: "lohn", ic: "💶", text: "Nur Lohn: immer du", beispiel: "Alles mit Geld/Lohn bestätigst du selbst" },
+]);
+
+/** La feuille « Wie funktioniert das? » : cinq points (quoi, qui, quand, automatique, chez toi). */
+export const WIE_PUNKTE = Object.freeze([
+  { ic: "🧭", titel: "Was", text: "Ein Ablauf ist eine feste Reihe von Schritten, z. B. beim Urlaubsantrag: prüfen, planen, vormerken." },
+  { ic: "👥", titel: "Wer", text: "Jeder Schritt gehört zu einer Aufgabe im Betrieb, z. B. Personalbüro. Das Netz gibt ihn an die Person, die diese Aufgabe heute hat." },
+  { ic: "⏰", titel: "Wann", text: "Jeder Schritt hat eine Frist. Ist er zu spät, erinnert das Netz oder zeigt es dir unter „Probleme“." },
+  { ic: "⚡", titel: "Was automatisch geht", text: "Einfache Dinge wie Erinnerungen und Weitergaben macht das Netz allein – aber nur, wenn die Automatik läuft und der Ablauf dafür freigegeben ist." },
+  { ic: "✋", titel: "Was bei dir bleibt", text: "Alles, was Menschen, Geld oder eine Unterschrift betrifft, fragt dich vorher. Lohn entscheidest immer du." },
+]);
+
+/** La bannière : une phrase, une couleur (jetons du thème). */
+export const STATUS = Object.freeze({
+  auto: { farbe: "ok", ic: "🟢", satz: "Das Netz arbeitet automatisch" },
+  fragt: { farbe: "warn", ic: "🟠", satz: "Das Netz arbeitet – es fragt dich vorher" },
+  test: { farbe: "warn", ic: "🟠", satz: "Testbetrieb – es passiert nichts von allein" },
+  pausiert: { farbe: "neutral", ic: "⏸", satz: "Pausiert" },
+  unbekannt: { farbe: "neutral", ic: "⚪", satz: "Der Stand des Netzes ist gerade nicht lesbar" },
+});
+
+export const KNOPF_TEXT = Object.freeze({
+  pause: { ic: "⏸", text: "Automatik pausieren", unter: "Das Netz macht nichts mehr von allein, bis du fortsetzt." },
+  weiter: { ic: "▶", text: "Automatik fortsetzen", unter: "Das Netz arbeitet wieder automatisch." },
+  pruefen: { ic: "🔍", text: "Alles prüfen", unter: "Zeigt, welche Abläufe automatisch laufen dürfen." },
+  experten: { ic: "🛠", text: "Expertenansicht", unter: "Zeigt alle Einstellungen und Listen wie bisher." },
+});
+
+/** Les confirmations (texte des boîtes). Le motif écrit au serveur : une phrase fixe (GRUND_MIN 3, GRUND_MAX 300). */
+export const FRAGE = Object.freeze({
+  pause_titel: "Automatik pausieren?",
+  pause_text: "Danach macht das Netz nichts mehr von allein. Es schlägt nur noch vor. Du kannst jederzeit fortsetzen.",
+  pause_ok: "Ja, pausieren",
+  pause_grund: "Im Cockpit pausiert",
+  pause_fehlt: "Pausieren geht hier nicht: Es gibt keine frühere Testbetrieb-Einstellung. Bitte in der Expertenansicht unter „Steuerung des Netzes“.",
+  pause_simulation: "Pausieren ging nicht in einem Klick (vielleicht braucht es zuerst einen Probelauf). Die Expertenansicht ist geöffnet: „Steuerung des Netzes“.",
+  pause_fertig: "Pausiert. Das Netz macht nichts mehr von allein.",
+  weiter_titel: "Automatik fortsetzen?",
+  weiter_text: "Fortsetzen geht nur mit einem Probelauf über die letzten vier Wochen. Den startest du in der Expertenansicht unter „Steuerung des Netzes“. Wir öffnen sie für dich.",
+  weiter_ok: "Zur Steuerung",
+  folgen_titel: "Nicht mehr verfolgen?",
+  folgen_text: "Der Schritt wird geschlossen. Offene Erinnerungen dazu entfallen.",
+  folgen_ok: "Ja, schließen",
+  wie_ok: "Verstanden",
+  schliessen: "Schließen",
+});
+
+const funktionName = (id, funktionen) => {
+  const f = liste(funktionen).find((x) => istObj(x) && x.id === id);
+  return f && txt(f.name) ? txt(f.name) : "";
+};
+const modell = (id, modelle) => liste(modelle).find((m) => istObj(m) && m.id === id) || null;
+const ablaufName = (id, modelle) => { const m = modell(id, modelle); return m && txt(m.name) ? txt(m.name) : ohneTechnik(id); };
+const schritt = (id, nr, modelle) => { const m = modell(id, modelle); return m ? liste(m.schritte).find((s) => istObj(s) && Number(s.nr) === Number(nr)) || null : null; };
+const tagKurz = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(txt(iso)) ? `${txt(iso).slice(8, 10)}.${txt(iso).slice(5, 7)}.` : "");
+const PALIER = Object.freeze({ 2: "die Vertretung", 3: "die Leitung", 4: "die Geschäftsführung" });
+
+/** Une proposition du réseau (tagesbericht_netz_vorschlaege_lesen) → une carte « Wartet auf dich ». */
+export function vorschlagKarte(v, { modelle = [], funktionen = [] } = {}) {
+  const t = vorschlagText(v, { modelle, funktionen });
+  const name = ablaufName(v.ablauf_id, modelle);
+  const s = schritt(v.ablauf_id, v.nr, modelle);
+  let satz; let jaFolge;
+  if (t.art === "starten") { satz = `„${name}“ starten`; jaFolge = "Dann wird der Ablauf gestartet."; }
+  else if (t.art === "melden") { satz = `„${s && txt(s.titel) ? txt(s.titel) : name}“ als erledigt vermerken`; jaFolge = "Dann wird der Schritt als erledigt vermerkt."; }
+  else if (t.art === "beenden") { satz = `„${name}“ abschließen`; jaFolge = "Dann wird der Ablauf als abgeschlossen vermerkt."; }
+  else { satz = `„${name}“ prüfen`; jaFolge = "Dann wird der Vorschlag angenommen."; }
+  return Object.freeze({ key: `v:${txt(v.id)}`, quelle: "vorschlag", roh: v, ic: t.art === "starten" ? "🚀" : t.art === "beenden" ? "🏁" : "✔️",
+    satz: ohneTechnik(satz), ablauf: ohneTechnik(name), anlass: ohneTechnik(t.anlass), jaFolge, neinFolge: COCKPIT_TEXT.nein_folge,
+    stufe: "fragt", jaGesperrt: !!t.vorlageFehlt, gesperrtText: t.vorlageFehlt ? COCKPIT_TEXT.vorlage_fehlt : "" });
+}
+
+/** Une proposition du moteur (netz_leitung_lesen.offen) → une carte « Wartet auf dich ». */
+export function motorKarte(a, { modelle = [], funktionen = [], testmodus = false } = {}) {
+  const name = ablaufName(a.ablauf_id, modelle);
+  const s = schritt(a.ablauf_id, a.nr, modelle);
+  const titel = s && txt(s.titel) ? txt(s.titel) : name;
+  const fn = s ? funktionName(s.funktion_id, funktionen) : "";
+  const wem = PALIER[a.palier] || fn || "die zuständige Stelle";
+  const an = fn;   // « weitergeben » : l'étape nr est celle qui reçoit, sa fonction la porte
+  let satz; let jaFolge; let ic;
+  if (a.aktion === "erinnern") { ic = "🔔"; satz = `An „${titel}“ erinnern`; jaFolge = `Dann bekommt ${wem} eine Erinnerung.`; }
+  else if (a.aktion === "weitergeben") { ic = "➡️"; satz = `„${titel}“ weitergeben`; jaFolge = `Dann wird es weitergegeben an ${an || "die nächste Stelle"}.`; }
+  else if (a.aktion === "starten") { ic = "🚀"; satz = `„${name}“ starten`; jaFolge = "Dann wird der Ablauf gestartet."; }
+  else if (a.aktion === "schliessen") { ic = "🏁"; satz = `„${titel}“ abschließen`; jaFolge = "Dann wird der Schritt abgeschlossen."; }
+  else { ic = "✔️"; satz = `„${titel}“ prüfen`; jaFolge = "Dann führt das Netz es aus."; }
+  const lohn = txt(a.schutz) === "paie";
+  return Object.freeze({ key: `m:${txt(a.ref)}`, quelle: "motor", ref: a.ref, ic, satz: ohneTechnik(satz), ablauf: ohneTechnik(name), anlass: "",
+    jaFolge: ohneTechnik(jaFolge), neinFolge: COCKPIT_TEXT.nein_folge, stufe: lohn ? "lohn" : "fragt",
+    jaGesperrt: !!testmodus, gesperrtText: testmodus ? COCKPIT_TEXT.test_gesperrt : "" });
+}
+
+/** Un dossier en cours → une carte « Läuft gerade » (ou null : fini, interrompu). */
+export function laufKarte({ kette, lage } = {}) {
+  if (!istObj(kette) || kette.abgebrochen) return null;
+  const z = liste(lage);
+  if (!z.length) return null;
+  const fertig = z.filter((x) => x && x.stand === "erledigt").length;
+  if (fertig === z.length) return null;
+  const jetzt = z.find((x) => x && x.stand !== "erledigt") || {};
+  const m = (kette.kontext && kette.kontext.folge && kette.kontext.folge.modell) || {};
+  return Object.freeze({ key: txt(kette.id), ketteId: kette.id, name: ohneTechnik(m.name) || "Ablauf",
+    anlass: ohneTechnik(kette.kontext && kette.kontext.anlass), fertig, gesamt: z.length,
+    bei: ohneTechnik(jetzt.funktion_name) || "—", schritt: ohneTechnik(jetzt.titel) });
+}
+
+/** Ce qui bloque : étape qui attend la Weitergabe, étape en retard, étape dont la fermeture a été refusée, lecture tombée. */
+export function problemKarten({ laufend = [], leitung = null, modelle = [], heute = "", fehler = [] } = {}) {
+  const raus = [];
+  for (const { kette, lage } of liste(laufend)) {
+    if (!istObj(kette) || kette.abgebrochen) continue;
+    const name = ohneTechnik(kette.kontext && kette.kontext.folge && kette.kontext.folge.modell && kette.kontext.folge.modell.name) || "Ablauf";
+    for (const z of liste(lage)) {
+      if (!z) continue;
+      if (z.stand === "wartet") {
+        const an = ohneTechnik(z.funktion_name) || "die nächste Stelle";
+        raus.push({ key: `w:${kette.id}#${z.nr}`, art: "weitergeben", ic: "⏳", ketteId: kette.id, nr: z.nr,
+          satz: `${name}: „${ohneTechnik(z.titel)}“ wartet auf die Weitergabe.`, knopf: `An ${an} weitergeben` });
+      } else if (z.stand === "offen" && z.aufgabe && /^\d{4}-\d{2}-\d{2}$/.test(txt(z.aufgabe.deadline)) && heute && txt(z.aufgabe.deadline) < heute) {
+        raus.push({ key: `u:${kette.id}#${z.nr}`, art: "details", ic: "⏰", ketteId: kette.id,
+          satz: `${name}: „${ohneTechnik(z.titel)}“ ist überfällig (seit ${tagKurz(z.aufgabe.deadline)}).`, knopf: "Details ansehen" });
+      }
+    }
+  }
+  for (const s of liste(leitung && leitung.schritte)) {
+    if (!istObj(s) || !/^pt_[0-9a-f]{12}$/.test(txt(s.aktion_ref))) continue;
+    const st = schritt(s.ablauf_id, s.nr, modelle);
+    const titel = st && txt(st.titel) ? txt(st.titel) : ablaufName(s.ablauf_id, modelle);
+    raus.push({ key: `f:${s.aktion_ref}`, art: "nicht_mehr_verfolgen", ic: "🧱", ref: s.aktion_ref,
+      satz: ohneTechnik(`${ablaufName(s.ablauf_id, modelle)}: „${titel}“ hängt – das Abschließen wurde abgelehnt.`), knopf: "Nicht mehr verfolgen" });
+  }
+  if (liste(fehler).length) raus.push({ key: "lesen", art: "neu_laden", ic: "⚠️", satz: "Ein Teil konnte nicht geladen werden.", knopf: "Erneut laden" });
+  return raus.map((p) => Object.freeze({ ...p, satz: p.art === "neu_laden" ? p.satz : ohneTechnik(p.satz) }));
+}
+
+/** « Heute erledigt » : les étapes faites aujourd'hui (jour de Berlin) + les gestes du moteur exécutés aujourd'hui. */
+export function heuteErledigt({ laufend = [], leitung = null, heute = "" } = {}) {
+  if (!heute) return 0;
+  let n = 0;
+  for (const { lage } of liste(laufend)) for (const z of liste(lage)) {
+    if (z && z.stand === "erledigt" && z.aufgabe && txt(z.aufgabe.erledigtAm) && berlinTag(z.aufgabe.erledigtAm) === heute) n += 1;
+  }
+  for (const e of liste(leitung && leitung.entschieden)) if (istObj(e) && e.zustand === "ausgefuehrt" && txt(e.erledigt_am) && berlinTag(e.erledigt_am) === heute) n += 1;
+  return n;
+}
+
+/** La version de « test » vers laquelle « Automatik pausieren » revient : la plus récente avec testmodus vrai, autre que l'actuelle. */
+export function pauseZiel(versionen) {
+  if (!istObj(versionen)) return null;
+  const jetzt = versionen.version;
+  const v = liste(versionen.liste).filter((x) => istObj(x) && Number.isInteger(x.version) && x.version !== jetzt && istObj(x.werte) && x.werte.testmodus === true)
+    .sort((a, b) => b.version - a.version)[0];
+  return v ? v.version : null;
+}
+/** La décision écrite du 02.12 a-t-elle déjà été appliquée (une version « anwenden » portée par `wer`) ? */
+const entscheidungDa = (versionen) => liste(versionen && versionen.liste).some((x) => istObj(x) && x.art === "anwenden" && txt(x.wer));
+
+/** L'état de la bannière, à partir des lectures EXISTANTES (netz_echt_status, netz_leitung_lesen.testmodus, versions). */
+export function statusAus({ echt = null, leitung = null, versionen = null } = {}) {
+  const e = istObj(echt) && typeof echt.echt === "boolean" ? echt : null;
+  const testmodus = istObj(leitung) && typeof leitung.testmodus === "boolean" ? leitung.testmodus : null;
+  const real = e ? e.echt : testmodus === null ? null : !testmodus;
+  if (real === null) return "unbekannt";
+  if (real) return e && e.automatisch === true ? "auto" : "fragt";
+  return entscheidungDa(versionen) ? "pausiert" : "test";
+}
+
+/** Tout le Cockpit, en mots. */
+export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null, echt = null, versionen = null, modelle = [], funktionen = [], heute = "", fehler = [] } = {}) {
+  const status = statusAus({ echt, leitung, versionen });
+  const testmodus = status === "test" || status === "pausiert" || (istObj(leitung) && leitung.testmodus === true);
+  const warten = [
+    ...liste(vorschlaege).filter((v) => istObj(v) && txt(v.id)).map((v) => vorschlagKarte(v, { modelle, funktionen })),
+    ...liste(leitung && leitung.offen).filter((a) => istObj(a) && /^pt_[0-9a-f]{12}$/.test(txt(a.ref))).map((a) => motorKarte(a, { modelle, funktionen, testmodus })),
+  ];
+  const laufen = liste(laufend).map(laufKarte).filter(Boolean);
+  const probleme = problemKarten({ laufend, leitung, modelle, heute, fehler });
+  return Object.freeze({ status, ...STATUS[status], warten, laufen, probleme,
+    zahlen: { erledigt: heuteErledigt({ laufend, leitung, heute }), warten: warten.length, probleme: probleme.length },
+    pauseZiel: pauseZiel(versionen) });
+}
