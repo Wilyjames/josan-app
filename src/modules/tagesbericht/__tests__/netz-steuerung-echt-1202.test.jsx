@@ -51,11 +51,10 @@ const knopf = (r, text) => r.finde((k) => k.tag === "button" && r.text(k) === te
 const geste = (r, g) => r.finde((k) => k.tag === "button" && k.props["data-steuerung-geste"] === g);
 const wahl = (r, name) => r.finde((k) => k.tag === "josan-wahl" && k.props.name === name)[0] || null;
 const optionen = (r, w) => w.kinder.filter((k) => k.tag === "option").map((k) => r.text(k));
-const live = (r) => r.finde((k) => k.props["aria-live"] === "polite").map((k) => r.text(k)).join("");
 async function offen(repo) {
   const el = createElement(NetzSteuerung, { modelle: M, funktionen: F, repo, startOffen: true });
-  let r = zeichnen(el); await ruhe(); r = zeichnen(el); await ruhe(); r = zeichnen(el);
-  return { el, r };
+  zeichnen(el); await ruhe(); zeichnen(el); await ruhe();
+  return { el, r: zeichnen(el) };
 }
 const aufklappen = async (el, r, titel) => { knopf(r, titel).props.onClick(); return zeichnen(el); };
 

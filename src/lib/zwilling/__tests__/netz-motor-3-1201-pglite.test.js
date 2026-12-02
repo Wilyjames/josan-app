@@ -29,7 +29,8 @@ const T34 = lies("migrations", "20261201003400_netz_steuerung_4.sql");   // M9 (
 const N35 = lies("migrations", "20261201003500_netz_motor_schutz_4.sql");   // M9 (01.12) netz-steuerung-4 (7) : schutz HU-AU / HU+AU (hier : absent)
 const N36 = lies("migrations", "20261201003600_netz_motor_lauf_4.sql");   // M9 (01.12) netz-steuerung-4 (8) : ticken (hier : absent)
 const N40 = lies("migrations", "20261201004000_netz_motor_lauf_6.sql");   // M9 (01.12) netz-steuerung-6 (3) : ticken, départage sans uuid (hier : absent)
-const T39 = lies("migrations", "20261201003900_netz_steuerung_6.sql");   // M9 (01.12) netz-steuerung-6 (1)/(2) : le setter, refus uuid et testmodus=false (hier : absent)
+const T39 = lies("migrations", "20261201003900_netz_steuerung_6.sql");
+const E0510 = lies("migrations", "20261202000510_netz_echt_anwenden_2.sql");   // M9 (02.12) netz-echt-anwenden R2 : le setter redéfini en dernier (fusion de stufen_standard sous la décision) (hier : absent)   // M9 (01.12) netz-steuerung-6 (1)/(2) : le setter, refus uuid et testmodus=false (hier : absent)
 /** M9 (01.12) netz-steuerung-4 : le corps en vigueur d'une fonction que motor-3 a posée, redéfinie depuis par 003500 / 003600 */
 const N480 = lies("migrations", "20261202000480_netz_schutz_erweitert.sql");   // M9 (02.12) netz-schutz-erweitert : schutz reposée en dernier (hier : absent)
 const P400 = lies("migrations", "20261202000400_netz_perf_lauf.sql");   // M9 (02.12) netz-perf : ticken, vorgang_oeffnen, ausfuehren redéfinies après (hier : absent)
@@ -290,7 +291,7 @@ describe("NETZ · moteur, réserves M3 sur motor-2 (20261201001500, 001600)", ()
     expect(await setzen({ max_glocken_pro_empfaenger_tag: 3 })).toMatchObject({ werte: { max_glocken_pro_empfaenger_tag: 3 } });
     expect(await setzen({ max_glocken_pro_empfaenger_tag_x: 3 })).toMatch(/^22023 /);
     expect((await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_einstellungen_setzen(jsonb,text,integer)'::regprocedure")).s)
-      .toBe(korpus(T39, "netz_motor_einstellungen_setzen") || korpus(T34, "netz_motor_einstellungen_setzen") || korpus(T32, "netz_motor_einstellungen_setzen") || korpus(N13, "netz_motor_einstellungen_setzen"));   // M9 (01.12) netz-steuerung-4 : 003400 repose le setter, garde par jeton (hier : T32 || N13)   // M9 (01.12) lot E sur motor-3 : 003200 (s'il est là) pose le corps de 001300 + sa ligne de garde ; motor-3 ne le redéfinit pas (hier : korpus(N13, …) seul)
+      .toBe(korpus(E0510, "netz_motor_einstellungen_setzen") || korpus(T39, "netz_motor_einstellungen_setzen") || korpus(T34, "netz_motor_einstellungen_setzen") || korpus(T32, "netz_motor_einstellungen_setzen") || korpus(N13, "netz_motor_einstellungen_setzen"));   // M9 (01.12) netz-steuerung-4 : 003400 repose le setter, garde par jeton (hier : T32 || N13)   // M9 (01.12) lot E sur motor-3 : 003200 (s'il est là) pose le corps de 001300 + sa ligne de garde ; motor-3 ne le redéfinit pas (hier : korpus(N13, …) seul)
     const messung = {};
     for (const [nGF, maxLauf, ab] of [[2, 10, 20], [5, 4, 40]]) {   // (des jours à part : les compteurs du jour des autres cas ne s'y mêlent pas)
       await ausgang({ "netz:testmodus_1201": "aus", "netz:stufen_1201": "aus" });
