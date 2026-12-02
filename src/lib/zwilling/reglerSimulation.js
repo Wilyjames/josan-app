@@ -12,6 +12,7 @@
 //     1 pour tout GARDE-FOU §7 (catégories rendues par le serveur, + schutz_extra du réglage) — jamais au-dessus ;
 //     une ligne de niveau posée sur un élément garde-fou est elle-même ramenée à 1 (le déclencheur du serveur) ;
 //   · défaut GLOBAL (stufen_standard) plafonné à 1 (R5) ; 2/3 seulement élément par élément ;
+//     M9 (02.12) netz-echt-anwenden : sauf sous la décision écrite appliquée (verlauf.schalter.standard_frei, 20261202000500) — alors jusqu'à 3 ;
 //   · PAIE (dont krank/AU, Überstunden, Vorschuss, Spesen) = niveau 0 : ni proposé, et l'étape n'est pas même suivie ;
 //     « plan » (Wochenplan, Plansperre, KW) et les autres garde-fous : 1 au plus ;
 //   · 0 = rien ; 1 = vorgeschlagen (un humain confirme) ; 2 = wartet (Einspruch possible pendant einspruch_stunden) ;
@@ -148,7 +149,8 @@ export function stufeVon(verlauf, einstellung, { aktion, ablauf, nr = null, sign
     st = [...zeilen].sort((a, b) => rang[a.art] - rang[b.art] || (a.aktion === "alle") - (b.aktion === "alle"))[0].stufe;
   } else {
     const d = zahl(w.stufen_standard && w.stufen_standard[aktion]);
-    st = d === null ? 1 : Math.max(0, Math.min(1, Math.round(d)));   // R5 : le défaut global ne dépasse jamais 1
+    const deckel = d !== null && Math.round(d) > 1 && !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.standard_frei === true) ? 3 : 1;   // M9 (02.12) netz-echt-anwenden : le défaut global monte à 3 seulement sous la décision écrite appliquée (schalter.standard_frei, comme netz_echt_standard_frei) (hier : 1 toujours)
+    st = d === null ? 1 : Math.max(0, Math.min(deckel, Math.round(d)));   // R5 : le défaut global ne dépasse jamais 1 — sauf la décision du 02.12 (deckel)
   }
   const gewollt = st;
   const max = zahl(w.stufe_max);

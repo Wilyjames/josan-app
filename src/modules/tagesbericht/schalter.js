@@ -577,3 +577,12 @@ export const NETZ_LEITUNG_SCHALTER = "netz:leitung_bildschirm_1201";
 export function netzLeitungAn() {
   try { return tagesberichtNetzAn() && schalterAn(NETZ_LEITUNG_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (02.12) netz-echt-anwenden : le TEXTE de « Vorschläge des Netzes » suit l'état effectif du réseau (réel et automatique,
+ *  lu par netz_echt_status) — clé `netz:echt_anwenden_1202` (la même que la porte serveur, ETAT-CIBLE.json), effective seulement
+ *  avec « Vorschläge des Netzes » (tagesbericht:netz). Absente : le texte d'hier, octet pour octet, aucun appel neuf.
+ *  docs/schalter/netz-echt-anwenden-1202.md (hier : sans) */
+export const NETZ_ECHT_SCHALTER = "netz:echt_anwenden_1202";
+export function netzEchtAnzeigeAn() {
+  try { return tagesberichtNetzAn() && schalterAn(NETZ_ECHT_SCHALTER) === true; } catch { return false; }
+}

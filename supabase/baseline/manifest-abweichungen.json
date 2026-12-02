@@ -2026,6 +2026,34 @@
     ],
     "20261201005010": [
       "koerper:kraftstoff_beleg_teile_pruefen()"
+    ],
+    "20261202000500": [
+      "constraint:netz_echt_entscheidung.netz_echt_entscheidung_check",
+      "constraint:netz_echt_entscheidung.netz_echt_entscheidung_id_check",
+      "constraint:netz_echt_entscheidung.netz_echt_entscheidung_pkey",
+      "constraint:netz_echt_entscheidung.netz_echt_entscheidung_wer_check",
+      "constraint:netz_steuerung_versionen.netz_steuerung_versionen_simulation_bericht_check",
+      "constraint:netz_steuerung_versionen.netz_steuerung_versionen_wer_check",
+      "funktion:netz_echt_anwenden()",
+      "funktion:netz_echt_anwenden_an()",
+      "funktion:netz_echt_status()",
+      "funktion:netz_echt_standard_frei()",
+      "index:netz_echt_entscheidung_pkey",
+      "koerper:netz_echt_anwenden()",
+      "koerper:netz_echt_anwenden_an()",
+      "koerper:netz_echt_status()",
+      "koerper:netz_echt_standard_frei()",
+      "recht:netz_echt_entscheidung anon",
+      "recht:netz_echt_entscheidung authenticated",
+      "recht:netz_echt_entscheidung service_role",
+      "spalte:netz_echt_entscheidung.angewendet_am",
+      "spalte:netz_echt_entscheidung.id",
+      "spalte:netz_echt_entscheidung.version",
+      "spalte:netz_echt_entscheidung.vorher_version",
+      "spalte:netz_echt_entscheidung.wer",
+      "spalte:netz_steuerung_versionen.simulation_bericht",
+      "spalte:netz_steuerung_versionen.wer",
+      "tabelle:netz_echt_entscheidung"
     ]
   },
   "jamais": {
