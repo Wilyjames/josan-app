@@ -2026,6 +2026,12 @@
     ],
     "20261201005010": [
       "koerper:kraftstoff_beleg_teile_pruefen()"
+    ],
+    "20261202000100": [
+      "funktion:netz_qe_saisie_1202()",
+      "funktion:netz_qe_saisie_an()",
+      "koerper:netz_qe_saisie_1202()",
+      "koerper:netz_qe_saisie_an()"
     ]
   },
   "jamais": {

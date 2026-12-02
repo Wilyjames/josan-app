@@ -2482,6 +2482,16 @@
    "fiche": "docs/schalter/kraftstoff-mehrere-belege-1201.md",
    "migration": "20261201005000_kraftstoff_mehrere_belege.sql",
    "bemerkung": "01.12 (M9, HOTFIX kraftstoff-mehrere-belege ; trigger redéfini par 20261201005010 après la revue M3) : AUS (clé absente) = le trigger trg_13_fuelreq_beleg_teile refuse (55000) tout Teil NEUF ; le client ne pose aucun Teilbeleg (l'app d'aujourd'hui) ; les Teile déjà posés restent décidables. Sans \"teile\" dans l'état, le trigger sort sans rien parser. AN = plusieurs Tankbelege (Teilbelege) sur un même Beleg : le Mitarbeiter ajoute (session MA : Teile « eingereicht » seulement, ni Teil changé ni statut — 42501), le Kraftstoff-Manager prüft / lehnt / corrige chaque Teil ; belegBetrag = Σ de ce qui compte (invariant serveur check_violation) et l'écart est rebooké à chaque geste comme pour un Beleg unique (W-04 / L-D3 inchangées). Clé client jumelle : la même (schalterAn, mehrereBelege.js). RESTE AUS."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:qe_saisie_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-qe-saisie-1202.md",
+   "migration": "20261202000100_netz_qe_saisie.sql",
+   "bemerkung": "02.12 (M9, lot netz-qe-saisie, décision écrite de la propriétaire par M3 : la fiche Q-E créée par code) : AUS (clé absente) = netz_qe_saisie_1202() répond 55000 avant toute autre lecture, rien lu ni écrit. AN = la Leitung (tagesbericht_ablauf_konto() = leitung, sinon 42501) écrit UNE FOIS, par les portes des écrans (tagesbericht_stamm_schreiben, tagesbericht_frist_schreiben, tagesbericht_ablauf_schreiben, telles quelles) : 12 Aufgaben, 5 Fristen (si tagesbericht:fristen an), les Abläufe ausschreibung_angebot, qm_jahresbewertung, steuer_finanzamt, altfall_klaerung, projekt_wochenstatus, et un Schritt ajouté en dernier à neue_baustelle, jahresabschluss, nichtkonformitaet (nouvelle version). Idempotent ; tout ou rien (22023 sur précondition fausse). Geste : allumer, appeler une fois, remettre « aus ». Comme toute clé netz:*, « an » fait refuser (55000) les inverses du réseau. RESTE AUS."
   }
  ]
 }
