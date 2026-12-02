@@ -12,11 +12,12 @@
 //   · de gros boutons : pausieren (netz_steuerung_zurueck vers la version de test), fortsetzen (ouvre la Steuerung : le
 //     retour au réel exige une simulation — aucun raccourci inventé), Alles prüfen (ouvre l'Einstufung), Expertenansicht.
 //  UNE lecture groupée au montage (Promise.all des lectures EXISTANTES, chacune derrière la clé de son bloc d'aujourd'hui) :
-//  aucune requête par carte. Les dossiers et modèles viennent de l'onglet (déjà lus). Aucun RPC neuf, aucune migration.
+//  aucune requête par carte. Les dossiers et modèles viennent de l'onglet (déjà lus). r2 : UN RPC neuf, netz_echt_fortsetzen
+//  (20261202000800), derrière la clé netz:echt_fortsetzen_1202 — le ▶ ; clé AUS : le ▶ de r1. Réserves M3 B1, B2, M1, L1–L6, P2/P3.
 //  Styles : jetons du thème en ligne + classes existantes (tb-knopf, tb-knopf-prim, tb-hinweis, tb-fehler, kf-chip) ;
 //  aucune feuille neuve. Aucun identifiant technique ni nom de personne dans le DOM du Cockpit (bancs).
 // ============================================================
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import Bestaetigen from "../../../components/Bestaetigen.jsx";
@@ -24,7 +25,7 @@ import { berlinTag } from "../../../lib/dates.js";
 import { netzRepository, leitungRepository, steuerungRepository, annehmen, verwerfen } from "../netzVorschlaege.js";
 import { leitungFehler } from "../netzLeitung.js";
 import { steuerungFehler } from "../netzSteuerung.js";
-import { cockpitSicht, ohneTechnik, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
+import { cockpitSicht, ohneTechnik, erfolgText, wasText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 
 export const WAS_SPEICHER = "josan:netz-cockpit-1202:was";   // « offen » | « zu » (navigateur seul ; une commodité)
 function wasLesen() { try { return window.localStorage.getItem(WAS_SPEICHER); } catch { return null; } }
@@ -35,6 +36,9 @@ const S = Object.freeze({
   wurzel: { display: "grid", gap: "var(--sp-4)", minWidth: 0 },
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
+  // r2 (P2.2) : une carte d'une rangée en colonne — boutons et barre poussés en bas (margin-top auto), les cartes voisines s'alignent
+  spalte: { display: "flex", flexDirection: "column" },
+  unten: { marginTop: "auto" },
   raster: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
   h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
@@ -44,12 +48,19 @@ const S = Object.freeze({
   zeile: { display: "flex", gap: "var(--sp-3)", alignItems: "flex-start", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
+  jaNein: { flex: "1 1 110px", minHeight: "52px", fontSize: "var(--fs-md)" },   // r2 (P2.4) : « Ja » et « Nein » côte à côte dès 320 px
   zahl: { display: "grid", gap: "2px", justifyItems: "start", minWidth: 0 },
-  zahlWert: { fontSize: "var(--t-titel)", fontWeight: "var(--fw-zahl)", lineHeight: 1.05, color: "var(--tinte)" },
+  zahlWert: { fontSize: "var(--t-display)", fontWeight: "var(--fw-zahl)", lineHeight: 1.05, color: "var(--tinte)" },   // r2 (P2.3) (r1 : --t-titel)
+  // r2 (P2.3) : la ligne grise en double reste pour les lecteurs d'écran, cachée à l'œil
+  nurVorlesen: { position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 },
+  leerGross: { margin: 0, padding: "var(--sp-5) var(--sp-4)", textAlign: "center", fontSize: "var(--t-titel)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.2 },   // r2 (P2.5)
   chip: { background: "var(--flaeche-hoch)", color: "var(--tinte)", border: "1px solid var(--linie)", textTransform: "none", letterSpacing: 0, alignSelf: "start", justifySelf: "start" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },   // M9 (02.12) : chaque section sur sa surface (contraste mesuré quel que soit le fond de la page)
-  balken: { height: "10px", borderRadius: "999px", background: "var(--linie-weich)", overflow: "hidden" },
+  // r2 (P2.1) : piste --linie-stark (plus sombre en clair, plus claire en sombre que --linie-weich) et remplissage --akzent-tx :
+  // ≥ 3:1 dans les deux thèmes (r1 : --akzent sur --linie-weich, 1,97:1 en clair)
+  balken: { height: "10px", borderRadius: "999px", background: "var(--linie-stark)", overflow: "hidden" },
+  balkenVoll: { height: "100%", background: "var(--akzent-tx)" },
 });
 const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1]; return <span className="kf-chip" style={S.chip}>{s.ic} {tt(s.text)}</span>; };
 
@@ -99,28 +110,42 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
     vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen,
     fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler]);
 
-  const nach = async (fn, ok, { alles = false } = {}) => {
+  // r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant ne font qu'UN appel) ; « läuft »
+  // levé seulement APRÈS les relectures ; la carte disparaît dès que le serveur a répondu oui (r1 : setLaeuft(false) dans le
+  // finally, avant onNeuLaden et laden : un second « Ja » relançait gesten.starten)
+  const sperre = useRef(false);
+  const [weg, setWeg] = useState(() => new Set());   // les cartes déjà traitées (masquées sans attendre la relecture)
+  const nach = async (fn, ok, { alles = false, karte = null } = {}) => {
+    if (sperre.current) return null;
+    sperre.current = true;
     setLaeuft(true); setMeldung(null);
     let r;
-    try { r = await fn(); } catch { r = { fehler: "Nicht gespeichert — bitte erneut versuchen." }; } finally { setLaeuft(false); }
-    const fehl = r && (r.refus || istFehler(r));
-    setMeldung(fehl ? { fehler: true, text: ohneTechnik(r.refus ? r.refus.text : r.fehlerText || "Nicht gespeichert – bitte erneut versuchen.") || "Nicht gespeichert – bitte erneut versuchen." }
-      : { fehler: false, text: ok });
-    if ((alles || (r && r.gestartet)) && typeof onNeuLaden === "function") { try { await onNeuLaden(); } catch { /* l'onglet relit à part */ } }
-    await laden();
+    try {
+      try { r = await fn(); } catch { r = { fehler: "Nicht gespeichert — bitte erneut versuchen." }; }
+      const fehl = r && (r.refus || istFehler(r));
+      if (!fehl && karte) setWeg((w) => new Set([...w, karte]));
+      const o = typeof ok === "function" ? ok(r) : { text: ok, fehler: false };
+      setMeldung(fehl ? { fehler: true, text: ohneTechnik(r.refus ? r.refus.text : r.fehlerText || "Nicht gespeichert – bitte erneut versuchen.") || "Nicht gespeichert – bitte erneut versuchen." }
+        : { fehler: !!o.fehler, text: o.text });
+      if ((alles || (r && r.gestartet)) && typeof onNeuLaden === "function") { try { await onNeuLaden(); } catch { /* l'onglet relit à part */ } }
+      await laden();
+    } finally { sperre.current = false; setLaeuft(false); }
     return r;
   };
-  const motor = (ref, wahl, ok) => nach(async () => {
+  const motor = (ref, wahl, ok, karte = null) => nach(async () => {
     const r = await leitungRepo.entscheiden({ ref, wahl });
     return istFehler(r) ? { ...r, fehlerText: leitungFehler(r).text } : r;
-  }, ok, { alles: true });
+  }, ok, { alles: true, karte });
 
+  // r2 (B1, L2) : le message suit ce que le serveur a rendu (proposition vermerkt / démarrée ; geste du moteur ausgefuehrt,
+  // kein_empfaenger, hinfaellig …) (r1 : « Erledigt. Danke! » pour tout « Ja »)
+  const antwort = (k, wahl) => (r) => { const e = erfolgText(k, wahl, r); return { text: tt(e.text), fehler: e.fehler }; };
   const ja = (k) => (k.quelle === "vorschlag"
-    ? nach(() => annehmen({ vorschlag: k.roh, modelle, funktionen, ich, gesten, repo: netzRepo }), tt("Erledigt. Danke!"))
-    : motor(k.ref, "ja", tt("Erledigt. Danke!")));
+    ? nach(() => annehmen({ vorschlag: k.roh, modelle, funktionen, ich, gesten, repo: netzRepo }), antwort(k, "ja"), { karte: k.key })
+    : motor(k.ref, "ja", antwort(k, "ja"), k.key));
   const nein = (k) => (k.quelle === "vorschlag"
-    ? nach(() => verwerfen({ vorschlag: k.roh, repo: netzRepo }), tt("Abgelehnt. Es passiert nichts."))
-    : motor(k.ref, "nein", tt("Abgelehnt. Es passiert nichts.")));
+    ? nach(() => verwerfen({ vorschlag: k.roh, repo: netzRepo }), antwort(k, "nein"), { karte: k.key })
+    : motor(k.ref, "nein", antwort(k, "nein"), k.key));
   const experten = (fokus = {}) => { if (typeof onExperten === "function") onExperten(fokus); };
   const problem = (p) => {
     if (p.art === "weitergeben") return nach(() => gesten.leitungWeitergeben({ ketteId: p.ketteId, nr: p.nr, ich }), tt("Weitergegeben."), { alles: true });
@@ -128,33 +153,63 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
     if (p.art === "nicht_mehr_verfolgen") return setFrage({ art: "folgen", ref: p.ref });
     return nach(async () => ({}), tt("Neu geladen."), { alles: true });
   };
-  const pausieren = async () => {
-    setFrage(null);
-    if (!sicht.pauseZiel) { setMeldung({ fehler: true, text: tt(FRAGE.pause_fehlt) }); return; }
+  const steuern = async (koerper) => {   // ⏸ / ▶ : le même verrou que les cartes, levé après la relecture
+    if (sperre.current) return;
+    sperre.current = true;
     setLaeuft(true); setMeldung(null);
-    let r;
-    try { r = await steuerungRepo.zurueck({ version: sicht.pauseZiel, grund: FRAGE.pause_grund }); } catch { r = { fehler: "x", code: null }; } finally { setLaeuft(false); }
-    if (istFehler(r)) {
-      const f = steuerungFehler(r);
-      if (f.zurueckSimulieren || String(r.code || "") === "55000") {   // M9 (02.12) : 55000 = retour qui remonte (simulation exigée) OU Steuerung éteinte ; fehlerAus ne garde pas le message (hier : sans)
-        setMeldung({ fehler: true, text: tt(FRAGE.pause_simulation) }); experten({ steuerung: true }); return; }
-      setMeldung({ fehler: true, text: tt(f.gesperrt ? "Das geht gerade nicht: keine Berechtigung, oder die Steuerung ist ausgeschaltet." : "Nicht gespeichert – bitte erneut versuchen.") });
-      return;
-    }
-    setMeldung({ fehler: false, text: tt(FRAGE.pause_fertig) });
-    await laden();
+    try { await koerper(); } catch { setMeldung({ fehler: true, text: tt("Nicht gespeichert – bitte erneut versuchen.") }); } finally { sperre.current = false; setLaeuft(false); }
+  };
+  const rufen = async (fn) => { try { return await fn(); } catch { return { fehler: "x", code: null }; } };
+  const pausieren = () => {
+    setFrage(null);
+    if (!sicht.pauseZiel) { setMeldung({ fehler: true, text: tt(FRAGE.pause_fehlt) }); return undefined; }
+    return steuern(async () => {
+      const r = await rufen(() => steuerungRepo.zurueck({ version: sicht.pauseZiel, grund: FRAGE.pause_grund }));
+      if (istFehler(r)) {
+        const f = steuerungFehler(r);
+        if (r.steuerungAus) { setMeldung({ fehler: true, text: tt(r.fehler) }); return; }   // r2 : fehlerAus distingue « Steuerung aus » (r1 : confondu avec le 55000 ci-dessous)
+        if (f.zurueckSimulieren || String(r.code || "") === "55000") {   // M9 (02.12) : 55000 = retour qui remonte (simulation exigée)
+          setMeldung({ fehler: true, text: tt(FRAGE.pause_simulation) }); experten({ steuerung: true }); return; }
+        setMeldung({ fehler: true, text: tt(f.gesperrt ? "Das geht gerade nicht: keine Berechtigung, oder die Steuerung ist ausgeschaltet." : "Nicht gespeichert – bitte erneut versuchen.") });
+        return;
+      }
+      setMeldung({ fehler: false, text: tt(FRAGE.pause_fertig) });
+      await laden();
+    });
+  };
+  // r2 : ▶ sous la clé netz:echt_fortsetzen_1202 — netz_echt_fortsetzen (l'instantané exact de la décision, une version neuve)
+  const fortsetzen = () => {
+    setFrage(null);
+    return steuern(async () => {
+      const r = await rufen(() => steuerungRepo.fortsetzen());
+      if (istFehler(r)) {
+        if (String(r.code || "") === "42501") { setMeldung({ fehler: true, text: tt(FRAGE.kein_recht) }); return; }
+        if (r.steuerungAus) { setMeldung({ fehler: true, text: tt(r.fehler) }); return; }
+        setMeldung({ fehler: true, text: tt(FRAGE.weiter_fehler) }); experten({ steuerung: true }); return;
+      }
+      setMeldung({ fehler: false, text: tt(r && r.schon_aktiv ? FRAGE.weiter_schon : FRAGE.weiter_fertig) });
+      await laden();
+    });
   };
 
   const laedt = daten === null;
   const status = sicht.status;
   const laufendAn = status === "auto" || status === "fragt";
+  const warten = sicht.warten.filter((k) => !weg.has(k.key));   // r2 (B2) : la carte traitée disparaît tout de suite
+  const fortsetzenAn = an.fortsetzen === true;
   const zahl = (wert, text) => (
     <div style={S.zahl}><span style={S.zahlWert}>{laedt ? "…" : wert}</span><span style={{ ...S.text, fontWeight: 600 }}>{tt(text)}</span></div>);
-  const steuerKnopf = (k, onClick, { prim = false, gesperrt = false, daten: d } = {}) => (
+  const steuerKnopf = (k, onClick, { prim = false, gesperrt = false, daten: d, grund = "" } = {}) => (
     <div style={{ display: "grid", gap: "var(--sp-1)", alignContent: "start", minWidth: 0 }}>
       <button type="button" className={prim ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} disabled={laeuft || gesperrt}
         data-cockpit-steuer={d} onClick={onClick}>{k.ic} {tt(k.text)}</button>
       <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.unter)}</p>
+      {gesperrt && grund ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-gesperrt={d}>{tt(grund)}</p> : null}{/* r2 (L3) : la raison d'un bouton gris */}
+    </div>);
+  // r2 (P2.5) : une section vide tient sur UNE ligne
+  const leereZeile = (ic, titel, n, text, d) => (
+    <div style={{ ...S.bereich, padding: "var(--sp-3) var(--sp-4)" }} data-cockpit={d} data-leer="">
+      <p style={{ ...S.text, fontWeight: 700 }}><span aria-hidden="true">{ic}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{tt(text)}</span></p>
     </div>);
 
   return (
@@ -166,7 +221,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <button type="button" className="tb-knopf" aria-expanded={wasOffen} aria-controls={`${basis}-was`} data-cockpit-geste="was"
             onClick={wasUmschalten}>{tt(wasOffen ? "Zuklappen" : "Aufklappen")}</button>
         </div>
-        {wasOffen ? <p id={`${basis}-was`} style={S.text} data-cockpit-was-text="">{tt(T.was_text)}</p> : null}
+        {wasOffen ? <p id={`${basis}-was`} style={S.text} data-cockpit-was-text="">{tt(wasText(status))}</p> : null}
         <button type="button" className="tb-hinweis" data-cockpit-geste="wie" onClick={() => setWie(true)}>❓ {tt(T.wie_link)}</button>
       </div>
 
@@ -176,60 +231,65 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <span aria-hidden="true" style={S.ic}>{sicht.ic}</span>
           <p style={{ ...S.satz, fontSize: "var(--t-kopf)" }} data-cockpit-satz="">{laedt && !start ? tt(T.laedt) : tt(sicht.satz)}</p>
         </div>
-        <div style={{ display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 96px), 1fr))" }} data-cockpit="zahlen">
+        <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
           {zahl(sicht.zahlen.erledigt, "Heute erledigt")}
           {zahl(sicht.zahlen.warten, "Wartet auf dich")}
           {zahl(sicht.zahlen.probleme, "Probleme")}
         </div>
-        <p className="tb-hinweis" data-cockpit-zeile="" style={{ color: "var(--tx-muted)" }}>
+        <p data-cockpit-zeile="" style={S.nurVorlesen}>
           {tt("Heute erledigt")}: {sicht.zahlen.erledigt} · {tt("Wartet auf dich")}: {sicht.zahlen.warten} · {tt("Probleme")}: {sicht.zahlen.probleme}</p>
       </div>
 
       <div aria-live="polite" aria-atomic="true">
-        {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }}>{meldung.text}</p> : null}
+        {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} data-cockpit-meldung="">{meldung.text}</p> : null}
       </div>
 
       {/* Wartet auf dich */}
-      <div style={S.bereich} data-cockpit="warten">
-        <h3 style={S.h}>🙋 {tt(T.warten_titel)} {laedt ? "" : `(${sicht.warten.length})`}</h3>
-        <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.warten_was)}</p>
-        {!laedt && !sicht.warten.length ? <p style={{ ...S.karte, ...S.satz }} data-cockpit-leer="">{tt(T.leer)}</p> : null}
-        {sicht.warten.length ? (
-          <ul style={S.raster}>
-            {sicht.warten.map((k) => (
-              <li key={k.key} style={S.karte} data-cockpit-karte="warten" data-quelle={k.quelle}>
-                <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{k.ic}</span><p style={S.satz}>{k.satz}</p></div>
-                {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
-                {stufeChip(k.stufe)}
-                <p style={S.text}>✅ {tt(k.jaFolge)}<br />✋ {tt(k.neinFolge)}</p>
-                {k.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.gesperrtText)}</p> : null}
-                <div style={S.knoepfe}>
-                  <button type="button" className="tb-knopf-prim" style={S.gross} disabled={laeuft || k.jaGesperrt} data-cockpit-geste="ja"
-                    onClick={() => ja(k)}>✅ {tt(T.ja)}</button>
-                  <button type="button" className="tb-knopf" style={S.gross} disabled={laeuft} data-cockpit-geste="nein"
-                    onClick={() => nein(k)}>✋ {tt(T.nein)}</button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
+      {!laedt && !warten.length ? (
+        <div style={S.bereich} data-cockpit="warten">
+          <p style={S.leerGross} data-cockpit-leer="">{tt(T.leer)}</p>
+        </div>
+      ) : (
+        <div style={S.bereich} data-cockpit="warten">
+          <h3 style={S.h}>🙋 {tt(T.warten_titel)} {laedt ? "" : `(${warten.length})`}</h3>
+          <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.warten_was)}</p>
+          {warten.length ? (
+            <ul style={S.raster}>
+              {warten.map((k) => (
+                <li key={k.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle={k.quelle}>
+                  <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{k.ic}</span><p style={S.satz}>{k.satz}</p></div>
+                  {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
+                  {stufeChip(k.stufe)}
+                  <p style={S.text}>✅ {tt(k.jaFolge)}<br />✋ {tt(k.neinFolge)}</p>
+                  {k.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.gesperrtText)}</p> : null}
+                  <div style={{ ...S.knoepfe, ...S.unten }}>
+                    <button type="button" className="tb-knopf-prim" style={S.jaNein} disabled={laeuft || k.jaGesperrt} data-cockpit-geste="ja"
+                      onClick={() => ja(k)}>✅ {tt(T.ja)}</button>
+                    <button type="button" className="tb-knopf" style={S.jaNein} disabled={laeuft} data-cockpit-geste="nein"
+                      onClick={() => nein(k)}>✋ {tt(T.nein)}</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      )}
 
       {/* Läuft gerade */}
-      <div style={S.bereich} data-cockpit="laufen">
-        <h3 style={S.h}>🔄 {tt(T.laufen_titel)} ({sicht.laufen.length})</h3>
-        <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.laufen_was)}</p>
-        {!sicht.laufen.length ? <p style={{ ...S.text }}>{tt(T.laufen_leer)}</p> : (
+      {!sicht.laufen.length ? leereZeile("🔄", T.laufen_titel, 0, T.laufen_leer, "laufen") : (
+        <div style={S.bereich} data-cockpit="laufen">
+          <h3 style={S.h}>🔄 {tt(T.laufen_titel)} ({sicht.laufen.length})</h3>
+          <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.laufen_was)}</p>
           <ul style={S.raster}>
             {sicht.laufen.map((l) => (
-              <li key={l.key} style={S.karte} data-cockpit-karte="laufen">
+              <li key={l.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="laufen">
                 <p style={S.satz}>{l.name}{l.anlass ? ` · ${l.anlass}` : ""}</p>
-                <div style={S.balken} role="progressbar" aria-valuemin={0} aria-valuemax={l.gesamt} aria-valuenow={l.fertig}
-                  aria-label={`${l.fertig} ${tt("von")} ${l.gesamt} ${tt("erledigt")}`}>
-                  <div style={{ width: `${Math.round((l.fertig / l.gesamt) * 100)}%`, height: "100%", background: "var(--akzent)" }} />
-                </div>
                 <p style={S.text}><b>{l.fertig}/{l.gesamt}</b> {tt("erledigt")} · {tt("Heute bei")}: <b>{l.bei}</b></p>
                 {l.schritt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt("Jetzt")}: {l.schritt}</p> : null}
+                <div style={{ ...S.balken, ...S.unten }} role="progressbar" aria-valuemin={0} aria-valuemax={l.gesamt} aria-valuenow={l.fertig}
+                  aria-label={`${l.fertig} ${tt("von")} ${l.gesamt} ${tt("erledigt")}`} data-cockpit-balken="">
+                  <div style={{ ...S.balkenVoll, width: `${Math.round((l.fertig / l.gesamt) * 100)}%` }} data-cockpit-balken-voll="" />
+                </div>
                 <div style={S.knoepfe}>
                   <button type="button" className="tb-knopf" style={{ minHeight: "var(--tap)" }} data-cockpit-geste="details"
                     onClick={() => experten({ kette: l.ketteId })}>🔎 {tt(T.details)}</button>
@@ -237,35 +297,35 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
               </li>
             ))}
           </ul>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Probleme */}
-      <div style={S.bereich} data-cockpit="probleme">
-        <h3 style={S.h}>🚧 {tt(T.probleme_titel)} ({sicht.probleme.length})</h3>
-        <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.probleme_was)}</p>
-        {!sicht.probleme.length ? <p style={S.text}>{tt(T.probleme_leer)}</p> : (
+      {!sicht.probleme.length ? leereZeile("🚧", T.probleme_titel, 0, T.probleme_leer, "probleme") : (
+        <div style={S.bereich} data-cockpit="probleme">
+          <h3 style={S.h}>🚧 {tt(T.probleme_titel)} ({sicht.probleme.length})</h3>
+          <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.probleme_was)}</p>
           <ul style={S.raster}>
             {sicht.probleme.map((p) => (
-              <li key={p.key} style={{ ...S.karte, borderInlineStart: "6px solid var(--st-gefahr)" }} data-cockpit-karte="problem" data-art={p.art}>
+              <li key={p.key} style={{ ...S.karte, ...S.spalte, borderInlineStart: "6px solid var(--st-gefahr)" }} data-cockpit-karte="problem" data-art={p.art}>
                 <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{p.ic}</span><p style={S.satz}>{tt(p.satz)}</p></div>
-                <div style={S.knoepfe}>
+                <div style={{ ...S.knoepfe, ...S.unten }}>
                   <button type="button" className="tb-knopf" style={S.gross} disabled={laeuft} data-cockpit-geste={`problem-${p.art}`}
                     onClick={() => problem(p)}>{tt(p.knopf)}</button>
                 </div>
               </li>
             ))}
           </ul>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Les gros boutons */}
       <div style={{ ...S.karte }} data-cockpit="steuerung">
-        <h3 style={S.h}>🎛 {tt("Steuern")}</h3>
+        <h3 style={{ ...S.h, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}><span aria-hidden="true" style={S.ic}>🎛️</span> {tt("Steuern")}</h3>
         <div style={{ display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
-          {an.steuerung === true && laufendAn ? steuerKnopf(KNOPF_TEXT.pause, () => setFrage({ art: "pause" }), { daten: "pause", gesperrt: !sicht.pauseZiel }) : null}
-          {an.steuerung === true && (status === "test" || status === "pausiert") ? steuerKnopf(KNOPF_TEXT.weiter, () => setFrage({ art: "weiter" }), { prim: true, daten: "weiter" }) : null}
-          {steuerKnopf(KNOPF_TEXT.pruefen, () => experten({ steuerung: true, einstufung: true }), { daten: "pruefen" })}
+          {an.steuerung === true && laufendAn ? steuerKnopf(KNOPF_TEXT.pause, () => setFrage({ art: "pause" }), { daten: "pause", gesperrt: !sicht.pauseZiel, grund: FRAGE.pause_fehlt }) : null}
+          {an.steuerung === true && (status === "test" || status === "pausiert") ? steuerKnopf(fortsetzenAn ? KNOPF_TEXT.weiter_an : KNOPF_TEXT.weiter, () => setFrage({ art: "weiter" }), { prim: true, daten: "weiter" }) : null}
+          {an.steuerung === true ? steuerKnopf(KNOPF_TEXT.pruefen, () => experten({ steuerung: true, einstufung: true }), { daten: "pruefen" }) : null}{/* r2 (L4) : sans la Steuerung, « Alles prüfen » n'ouvrirait rien (r1 : toujours) */}
           {steuerKnopf(expertenOffen ? { ...KNOPF_TEXT.experten, text: T.experten_zu } : KNOPF_TEXT.experten, () => experten({ umschalten: true }), { daten: "experten" })}
         </div>
       </div>
@@ -274,26 +334,62 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       <div style={S.karte} data-cockpit="stufen">
         <h3 style={{ ...S.h, fontSize: "var(--fs-md)" }}>{tt(T.stufen_titel)}</h3>
         <ul style={{ ...S.raster, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))" }}>
-          {STUFEN.map((s) => (
-            <li key={s.key} style={S.zeile} data-cockpit-stufe={s.key}>
-              <span aria-hidden="true" style={S.ic}>{s.ic}</span>
-              <span style={S.text}><b>{tt(s.text)}</b><br />{tt(s.beispiel)}</span>
+          {STUFEN.map((x) => (
+            <li key={x.key} style={S.zeile} data-cockpit-stufe={x.key}>
+              <span aria-hidden="true" style={S.ic}>{x.ic}</span>
+              <span style={S.text}><b>{tt(x.text)}</b><br />{tt(x.beispiel)}</span>
             </li>
           ))}
         </ul>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-lohn="">{tt(T.lohn)}</p>
       </div>
 
-      {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic="⏸"
+      {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic="⏸️"
         onOk={pausieren} onAbbrechen={() => setFrage(null)} /> : null}
-      {frage && frage.art === "weiter" ? <Bestaetigen titel={tt(FRAGE.weiter_titel)} text={tt(FRAGE.weiter_text)} okLabel={tt(FRAGE.weiter_ok)} gefahr={false} ic="▶"
+      {frage && frage.art === "weiter" && fortsetzenAn ? <Bestaetigen titel={tt(FRAGE.weiter_titel)} text={tt(FRAGE.weiter_an_text)} okLabel={tt(FRAGE.weiter_an_ok)} gefahr={false} ic="▶️"
+        onOk={fortsetzen} onAbbrechen={() => setFrage(null)} /> : null}
+      {frage && frage.art === "weiter" && !fortsetzenAn ? <Bestaetigen titel={tt(FRAGE.weiter_titel)} text={tt(FRAGE.weiter_text)} okLabel={tt(FRAGE.weiter_ok)} gefahr={false} ic="▶️"
         onOk={() => { setFrage(null); experten({ steuerung: true }); }} onAbbrechen={() => setFrage(null)} /> : null}
       {frage && frage.art === "folgen" ? <Bestaetigen titel={tt(FRAGE.folgen_titel)} text={tt(FRAGE.folgen_text)} okLabel={tt(FRAGE.folgen_ok)} gefahr ic="🧱"
         onOk={() => { const ref = frage.ref; setFrage(null); motor(ref, "nicht_mehr_verfolgen", tt("Der Schritt wird nicht mehr verfolgt.")); }} onAbbrechen={() => setFrage(null)} /> : null}
-      {wie ? <Bestaetigen titel={tt(T.wie_link)} gefahr={false} ic="?" okLabel={tt(FRAGE.wie_ok)} abbrechenLabel={tt(FRAGE.schliessen)}
-        details={<ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: "var(--sp-3)" }} data-cockpit="wie">
-          {WIE_PUNKTE.map((p) => <li key={p.titel} style={S.zeile}><span aria-hidden="true" style={S.ic}>{p.ic}</span><span><b>{tt(p.titel)}</b><br />{tt(p.text)}</span></li>)}
-        </ul>} onOk={() => setWie(false)} onAbbrechen={() => setWie(false)} /> : null}
+      {wie ? <HilfeBlatt titel={tt(T.wie_link)} okLabel={tt(FRAGE.wie_ok)} onZu={() => setWie(false)} /> : null}
     </section>
+  );
+}
+
+/** r2 (P3) : la feuille « Wie funktioniert das? » — UN seul bouton pour fermer (« Verstanden » ; Échap et le voile aussi), un
+ *  fondu en bas quand elle défile sur mobile. Classes de la boîte de la maison (modal-bg, modal, frage-box, m-actions). (r1 :
+ *  Bestaetigen : ×, « Schließen » et « Verstanden ») */
+function HilfeBlatt({ titel, okLabel, onZu }) {
+  const titelId = `${useId()}-wie`;
+  const ok = useRef(null);
+  const zuRef = useRef(onZu);
+  useEffect(() => { zuRef.current = onZu; });
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const taste = (e) => { if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); zuRef.current(); } };
+    window.addEventListener("keydown", taste, true);
+    if (ok.current && typeof ok.current.focus === "function") ok.current.focus();
+    return () => window.removeEventListener("keydown", taste, true);
+  }, []);
+  return (
+    <div className="modal-bg frage-bg" role="dialog" aria-modal="true" aria-labelledby={titelId} onClick={(e) => { if (e.target === e.currentTarget) onZu(); }}>
+      <div className="modal frage-box">
+        <div className="modal-h">
+          <span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }} aria-hidden="true">?</span>
+          <b id={titelId}>{titel}</b>
+        </div>
+        <div className="frage-b">
+          <ul style={{ margin: 0, padding: "0 0 28px", listStyle: "none", display: "grid", gap: "var(--sp-3)" }} data-cockpit="wie">
+            {WIE_PUNKTE.map((p) => <li key={p.titel} style={S.zeile}><span aria-hidden="true" style={S.ic}>{p.ic}</span><span><b>{tt(p.titel)}</b><br />{tt(p.text)}</span></li>)}
+          </ul>
+          <div aria-hidden="true" data-cockpit-fade="" style={{ position: "sticky", bottom: 0, height: "28px", marginTop: "-28px", pointerEvents: "none",
+            background: "linear-gradient(to bottom, transparent, var(--flaeche))" }} />
+        </div>
+        <div className="m-actions">
+          <button ref={ok} type="button" className="btn-prim" onClick={() => onZu()}>{okLabel}</button>
+        </div>
+      </div>
+    </div>
   );
 }

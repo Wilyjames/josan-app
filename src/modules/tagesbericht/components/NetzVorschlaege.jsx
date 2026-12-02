@@ -12,7 +12,7 @@
 //  date (la plus ancienne d'abord) ; ouvert, chaque proposition s'y décide comme les autres. `jetzt` (ms) : l'horloge
 //  (bancs, prioritaire) ; sans lui, l'horloge VIVANTE (M9 : relue à chaque lecture + une minuterie au minuit de Berlin où une proposition vieillit). « seit » : jour de Berlin. `startAltOffen` (bancs) : déplié.
 // ============================================================
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
@@ -29,7 +29,7 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
  *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage.
  *  `startStand` : le « Netz-Stand » d'ouverture (bancs) ; sans lui, la Leitung le lit au montage (le Büro jamais). */
 export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
-  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false, verbindungenRepo = undefined, steuerungRepo = undefined, leitungRepo = undefined, startEcht = null, steuerungOffen = false, einstufungOffen = false } = {}) {   // M9 (02.12) netz-cockpit-1202 : + steuerungOffen, einstufungOffen (le Cockpit ouvre la Steuerung pour « Automatik fortsetzen » ; hier : sans)   // M9 (02.12) netz-echt-anwenden : + startEcht (bancs : l'état { echt, automatisch } d'ouverture) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : + leitungRepo (bancs) (hier : sans) ;   // M9 (30.11) : `verbindungenRepo` (bancs) pour le bloc Verbindungen (hier : sans)
+  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false, verbindungenRepo = undefined, steuerungRepo = undefined, leitungRepo = undefined, startEcht = null, steuerungOffen = false, einstufungOffen = false, oeffnenN = 0 } = {}) {   // M9 (02.12) netz-cockpit-1202 r2 (L5) : + oeffnenN (le Cockpit rouvre la Steuerung SANS remonter cet écran : un brouillon reste) (hier : sans)   // M9 (02.12) netz-cockpit-1202 : + steuerungOffen, einstufungOffen (le Cockpit ouvre la Steuerung pour « Automatik fortsetzen » ; hier : sans)   // M9 (02.12) netz-echt-anwenden : + startEcht (bancs : l'état { echt, automatisch } d'ouverture) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : + leitungRepo (bancs) (hier : sans) ;   // M9 (30.11) : `verbindungenRepo` (bancs) pour le bloc Verbindungen (hier : sans)
   const altId = useId();
   const [uhr, setUhr] = useState(() => Date.now());   // l'horloge vivante (voir plus bas) ; `jetzt` (bancs) prime
   const [altOffen, setAltOffen] = useState(() => startAltOffen === true);
@@ -79,14 +79,22 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     return () => { lebt = false; };
   }, [standLaden, startStand, darfEntscheiden]);
 
+  // M9 (02.12) netz-cockpit-1202 r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant) et
+  // « läuft » levé seulement APRÈS les relectures : un second « Annehmen » pendant la relecture ne relance pas gesten.starten
+  // (hier : setLaeuft(false) dans le finally, avant onGestartet et laden)
+  const gesteLaeuft = useRef(false);
   const geste = async (fn, ok) => {
+    if (gesteLaeuft.current) return null;
+    gesteLaeuft.current = true;
     setLaeuft(true); setMeldung(null);
     let r;
-    try { r = await fn(); } catch (e) { r = { fehler: (e && e.message) || "Nicht gespeichert — bitte erneut versuchen." }; } finally { setLaeuft(false); }
-    const t = refusText(r);
-    setMeldung(t ? { fehler: true, text: tt(t) } : { fehler: false, text: tt(ok) });
-    if (r && r.gestartet && typeof onGestartet === "function") { try { await onGestartet(); } catch { /* la liste des Abläufe se relit à part */ } }
-    await laden();
+    try {
+      try { r = await fn(); } catch (e) { r = { fehler: (e && e.message) || "Nicht gespeichert — bitte erneut versuchen." }; }
+      const t = refusText(r);
+      setMeldung(t ? { fehler: true, text: tt(t) } : { fehler: false, text: tt(ok) });
+      if (r && r.gestartet && typeof onGestartet === "function") { try { await onGestartet(); } catch { /* la liste des Abläufe se relit à part */ } }
+      await laden();
+    } finally { gesteLaeuft.current = false; setLaeuft(false); }
     return r;
   };
 
@@ -134,7 +142,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
           {stand.grund ? ` · ${tt(stand.grund)}` : ""}{stand.zahlen ? ` · ${stand.zahlen}` : ""}</p>
       ) : null}
       {darfEntscheiden ? <NetzVerbindungen modelle={modelle} repo={verbindungenRepo} /> : null}{/* M9 (30.11) : le bloc replié « Verbindungen (Stufe) », sous le Netz-Stand ; lu à l'ouverture seulement */}
-      {darfEntscheiden && netzSteuerungAn() ? <NetzSteuerung modelle={modelle} funktionen={funktionen} repo={steuerungRepo} startOffen={steuerungOffen === true} einstufungOffen={einstufungOffen === true} /> : null}{/* M9 (01.12) : « Steuerung des Netzes » (clé client zwilling:steuerung_1201 ; hier : rien) */}{darfEntscheiden && netzLeitungAn() ? <NetzLeitung modelle={modelle} funktionen={funktionen} repo={leitungRepo} /> : null}{/* M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201 ; hier : rien) */}
+      {darfEntscheiden && netzSteuerungAn() ? <NetzSteuerung modelle={modelle} funktionen={funktionen} repo={steuerungRepo} startOffen={steuerungOffen === true} einstufungOffen={einstufungOffen === true} oeffnen={steuerungOffen === true ? oeffnenN : 0} einstufungOeffnen={einstufungOffen === true ? oeffnenN : 0} /> : null}{/* M9 (01.12) : « Steuerung des Netzes » (clé client zwilling:steuerung_1201 ; hier : rien) */}{darfEntscheiden && netzLeitungAn() ? <NetzLeitung modelle={modelle} funktionen={funktionen} repo={leitungRepo} /> : null}{/* M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201 ; hier : rien) */}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {lesefehler ? (
         <p className="tb-fehler" role="alert">{tt(NETZ_GELESEN_NICHT)}{" "}
