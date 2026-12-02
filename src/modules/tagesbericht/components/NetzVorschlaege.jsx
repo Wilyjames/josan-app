@@ -29,7 +29,7 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
  *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage.
  *  `startStand` : le « Netz-Stand » d'ouverture (bancs) ; sans lui, la Leitung le lit au montage (le Büro jamais). */
 export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
-  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false, verbindungenRepo = undefined, steuerungRepo = undefined, leitungRepo = undefined, startEcht = null } = {}) {   // M9 (02.12) netz-echt-anwenden : + startEcht (bancs : l'état { echt, automatisch } d'ouverture) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : + leitungRepo (bancs) (hier : sans) ;   // M9 (30.11) : `verbindungenRepo` (bancs) pour le bloc Verbindungen (hier : sans)
+  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false, verbindungenRepo = undefined, steuerungRepo = undefined, leitungRepo = undefined, startEcht = null, steuerungOffen = false, einstufungOffen = false } = {}) {   // M9 (02.12) netz-cockpit-1202 : + steuerungOffen, einstufungOffen (le Cockpit ouvre la Steuerung pour « Automatik fortsetzen » ; hier : sans)   // M9 (02.12) netz-echt-anwenden : + startEcht (bancs : l'état { echt, automatisch } d'ouverture) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : + leitungRepo (bancs) (hier : sans) ;   // M9 (30.11) : `verbindungenRepo` (bancs) pour le bloc Verbindungen (hier : sans)
   const altId = useId();
   const [uhr, setUhr] = useState(() => Date.now());   // l'horloge vivante (voir plus bas) ; `jetzt` (bancs) prime
   const [altOffen, setAltOffen] = useState(() => startAltOffen === true);
@@ -134,7 +134,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
           {stand.grund ? ` · ${tt(stand.grund)}` : ""}{stand.zahlen ? ` · ${stand.zahlen}` : ""}</p>
       ) : null}
       {darfEntscheiden ? <NetzVerbindungen modelle={modelle} repo={verbindungenRepo} /> : null}{/* M9 (30.11) : le bloc replié « Verbindungen (Stufe) », sous le Netz-Stand ; lu à l'ouverture seulement */}
-      {darfEntscheiden && netzSteuerungAn() ? <NetzSteuerung modelle={modelle} funktionen={funktionen} repo={steuerungRepo} /> : null}{/* M9 (01.12) : « Steuerung des Netzes » (clé client zwilling:steuerung_1201 ; hier : rien) */}{darfEntscheiden && netzLeitungAn() ? <NetzLeitung modelle={modelle} funktionen={funktionen} repo={leitungRepo} /> : null}{/* M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201 ; hier : rien) */}
+      {darfEntscheiden && netzSteuerungAn() ? <NetzSteuerung modelle={modelle} funktionen={funktionen} repo={steuerungRepo} startOffen={steuerungOffen === true} einstufungOffen={einstufungOffen === true} /> : null}{/* M9 (01.12) : « Steuerung des Netzes » (clé client zwilling:steuerung_1201 ; hier : rien) */}{darfEntscheiden && netzLeitungAn() ? <NetzLeitung modelle={modelle} funktionen={funktionen} repo={leitungRepo} /> : null}{/* M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201 ; hier : rien) */}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {lesefehler ? (
         <p className="tb-fehler" role="alert">{tt(NETZ_GELESEN_NICHT)}{" "}

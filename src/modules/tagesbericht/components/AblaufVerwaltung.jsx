@@ -22,6 +22,8 @@ import { tagesberichtNetzAn, zwillingLeitstandAn, qeSaisieAn } from "../schalter
 import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : les propositions du réseau
 import QeAnlegen from "./QeAnlegen.jsx";   // M9 (02.12) netz-qe-saisie : le bouton « Q-E anlegen » (clé netz:qe_saisie_1202 ; hier : rien)
 import NetzLeitstand from "./NetzLeitstand.jsx";   // M9 (01.12) : le poste de pilotage (clé client zwilling:leitstand_1201), import statique
+import NetzCockpit from "./NetzCockpit.jsx";   // M9 (02.12) netz-cockpit-1202 : le Cockpit (clé client netz:cockpit_1202), import statique : aucun chunk neuf (hier : sans)
+import { netzCockpitAn, netzLeitungAn, netzSteuerungAn, netzEchtAnzeigeAn } from "../schalter.js";   // M9 (02.12) netz-cockpit-1202 : les clés des blocs dont le Cockpit reprend les lectures (hier : sans)
 
 const STAND_TEXT = Object.freeze({
   erledigt: "Erledigt", offen: "Offen", wartet: "Wartet auf Weitergabe", spaeter: "Später", storniert: "Storniert",
@@ -39,11 +41,15 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
 
 /** @param {{ repo?: object, gesten?: object, stamm?: object, ich?: object,
  *           start?: { modelle?, funktionen?, laufend? } }} props — `start` : l'état d'ouverture (bancs, rendu serveur). */
-export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null, netz = null, leitstand = null, qe = null, leitung = true } = {}) {   // M9 (01.12) : `leitstand` (bancs : true / false ; hier : sans)   // M9 (02.12) : `qe` (bancs) et `leitung` (la vue Team n'est montée que pour la Leitung, comme `darfEntscheiden` ; hier : sans)
+export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null, netz = null, leitstand = null, qe = null, leitung = true, cockpit = null, cockpitRepos = null, jetzt = null } = {}) {   // M9 (02.12) netz-cockpit-1202 : `cockpit` (bancs : true / false), `cockpitRepos` ({ netz, leitung, steuerung } : bancs), `jetzt` (bancs) (hier : sans)   // M9 (01.12) : `leitstand` (bancs : true / false ; hier : sans)   // M9 (02.12) : `qe` (bancs) et `leitung` (la vue Team n'est montée que pour la Leitung, comme `darfEntscheiden` ; hier : sans)
   const [ich] = useState(() => ichVon(ichProp));
   const [netzAn] = useState(() => (netz === null ? tagesberichtNetzAn() : netz === true));   // clé AUS : rien de monté
   const [leitstandAn] = useState(() => (leitstand === null ? zwillingLeitstandAn() : leitstand === true));   // M9 (01.12) : clé AUS → rien de monté, aucune requête
   const [qeAn] = useState(() => (qe === null ? qeSaisieAn() : qe === true));   // M9 (02.12) : clé AUS → rien de monté, aucune requête (hier : rien)
+  // M9 (02.12) netz-cockpit-1202 : clé AN + Leitung → le Cockpit en tête, l'écran d'aujourd'hui replié sous « Expertenansicht » ;
+  // clé AUS : aucun état de plus n'atteint le rendu, l'onglet d'hier à l'octet (hier : sans)
+  const [cockpitAn] = useState(() => leitung === true && (cockpit === null ? netzCockpitAn() : cockpit === true));
+  const [experten, setExperten] = useState(() => ({ offen: false, steuerung: false, einstufung: false, kette: null, n: 0 }));   // M9 (02.12) netz-cockpit-1202 : l'Expertenansicht, repliée (hier : sans)
   const [modelle, setModelle] = useState(() => (start && Array.isArray(start.modelle) ? start.modelle : null));
   const [funktionen, setFunktionen] = useState(() => (start && Array.isArray(start.funktionen) ? start.funktionen : []));
   const [laufend, setLaufend] = useState(() => (start && Array.isArray(start.laufend) ? start.laufend : []));
@@ -129,13 +135,23 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const archivieren = (m, an) => nach(() => repo.schreiben({ ...m, archiviert: an }), an ? tt("Ablauf archiviert.") : tt("Ablauf wieder aktiv."));
   const starten = (m) => nach(() => gesten.starten({ modell: m, funktionen, anlass: anlass[m.id] || "", ich }), tt("Ablauf gestartet."));
 
+  // M9 (02.12) netz-cockpit-1202 : le Cockpit ouvre l'écran d'aujourd'hui (« Expertenansicht »), au besoin sur la Steuerung, l'Einstufung
+  // ou un dossier (« Details ») ; la Steuerung s'ouvre par un nouveau montage de « Vorschläge des Netzes » (clé React) (hier : sans)
+  const expertenZeigen = (f = {}) => setExperten((e) => (f.umschalten ? { ...e, offen: !e.offen, steuerung: false, einstufung: false, kette: null }
+    : { offen: true, steuerung: !!f.steuerung, einstufung: !!f.einstufung, kette: f.kette || null, n: e.n + 1 }));
+  useEffect(() => {
+    if (!experten.offen || typeof document === "undefined") return;
+    const sel = experten.kette ? `[data-kette="${String(experten.kette).replace(/["\\]/g, "")}"]` : experten.steuerung ? "[data-anker='tagesbericht.netz.steuerung']" : "[data-anker='tagesbericht.netz.cockpit.experten']";
+    const t = setTimeout(() => { const el = document.querySelector(sel); if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    return () => clearTimeout(t);
+  }, [experten]);
   const meldungP = meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null;   // M9 (02.12) : sortie de la liste pour Q-E (hier : en ligne)
-  return (
-    <div className="tb-stamm" data-anker="tagesbericht.ablauf">
+  // M9 (02.12) netz-cockpit-1202 : les enfants d'hier, tels quels (un fragment de tête est déplié par React : même DOM, mêmes useId) (hier : dans le return)
+  const inhalt = (<>
       {/* M9 (02.12) netz-qe-saisie : clé AN + Leitung, le bouton « Q-E anlegen » partage la PREMIÈRE case des enfants (avec la
           Meldung) : clé AUS, la liste des enfants est celle d'hier, les useId (aria-controls) des voisins aussi (hier : la Meldung seule) */}
       {qeAn && leitung === true ? <>{meldungP}<QeAnlegen repo={repo} onFertig={laden} /></> : meldungP}
-      {netzAn ? <NetzVorschlaege darfEntscheiden modelle={modelle || []} funktionen={funktionen} ich={ich} gesten={gesten}
+      {netzAn ? <NetzVorschlaege key={cockpitAn ? `n${experten.n}` : undefined} {...(cockpitAn ? { steuerungOffen: experten.steuerung, einstufungOffen: experten.einstufung } : {})} darfEntscheiden modelle={modelle || []} funktionen={funktionen} ich={ich} gesten={gesten}
         onGestartet={laden} start={start && Array.isArray(start.vorschlaege) ? start.vorschlaege : null} /> : null}
       {leitstandAn ? <NetzLeitstand modelle={modelle || []} funktionen={funktionen} start={start && start.leitstand ? start.leitstand : null} /> : null}{/* M9 (01.12) : le Leitstand, sous les propositions (hier : rien) */}
 
@@ -270,6 +286,22 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
           })}
         </ul>
       </section>
+  </>);
+  if (!cockpitAn) return <div className="tb-stamm" data-anker="tagesbericht.ablauf">{inhalt}</div>;
+  // M9 (02.12) netz-cockpit-1202 : le Cockpit, puis l'écran d'aujourd'hui (intact) sous « Expertenansicht », replié par défaut
+  return (
+    <div className="tb-stamm" data-anker="tagesbericht.ablauf">
+      <NetzCockpit modelle={modelle || []} funktionen={funktionen} laufend={laufend} laufendFehler={listeFehler || (!!lesefehler && !lesefehlerDemo)}
+        ich={ich} gesten={gesten} onNeuLaden={laden} onExperten={expertenZeigen} expertenOffen={experten.offen}
+        an={{ netz: netzAn, leitung: netzAn && netzLeitungAn(), steuerung: netzAn && netzSteuerungAn(), echt: netzAn && netzEchtAnzeigeAn() }}
+        start={start && start.cockpit ? start.cockpit : null} jetzt={jetzt} {...(cockpitRepos ? { netzRepo: cockpitRepos.netz, leitungRepo: cockpitRepos.leitung, steuerungRepo: cockpitRepos.steuerung } : {})} />
+      {experten.offen ? (
+        <section className="tb-stamm" aria-label={tt("Expertenansicht")} data-anker="tagesbericht.netz.cockpit.experten">
+          <div className="tb-ablauf-kopf"><h3>{tt("Expertenansicht")}</h3>
+            <button type="button" className="tb-knopf" aria-expanded="true" onClick={() => setExperten((e) => ({ ...e, offen: false }))}>{tt("Expertenansicht schließen")}</button></div>
+          {inhalt}
+        </section>
+      ) : null}
     </div>
   );
 }
