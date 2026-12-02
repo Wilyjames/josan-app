@@ -11,6 +11,7 @@
 //   ⑤ R3a : ⏸ puis ▶ sans passage intermédiaire → le passage réel suivant ne sonne pas (0 cloche), l'attente d'avant tombe ;
 //   ⑥ la VRAIE 000520 : une décision « alles » PLUS RÉCENTE est celle remise (paie ≤ 1), son pointeur suit, son origine
 //      reste ; la branche spéciale de netz_steuerung_zurueck (retour volontaire avant « alles ») puis ⏸/▶ : « alles » revient ;
+//      000520 n° 6 : un élément non classé (« neu ») reste ≤ 1 après ⏸/▶, un élément classé « frei » revient à 3 ;
 //   r3 : l'ORIGINE (netz_echt_ursprung) ne bouge jamais ; hors pause rien d'écrit ; deux cycles ⏸/▶ avec une baisse de la
 //      Leitung entre les deux : la baisse tient ;
 //   ⑦ objets (SECURITY DEFINER, search_path '', authenticated seul) ; ⑧ inverse (55000 sous la clé ; rien effacé).
@@ -262,7 +263,16 @@ describe("NETZ · netz-echt-fortsetzen — ⑤ R3a : pas de rattrapage, pas de s
 describe("NETZ · netz-echt-fortsetzen — ⑥ la VRAIE 000520 (« alles »)", () => {
   const frei = async () => (await H.eins("select public.netz_echt_alles_frei() r")).r;
   const lohn = async () => Math.max(...(await Promise.all(AKT.map(async (k) => (await stufeVon(k, "lohn_abrechnung", 1)).stufe))));
+  // 000520 n° 6 (A) : sous la décision, un élément NON CLASSÉ (« neu ») reste ≤ 1 ; classé « frei » par la Leitung : 3
+  const alle = async (a) => Promise.all(AKT.map(async (k) => (await stufeVon(k, a, 1))));
+  const neuPruefen = async (wo) => {
+    for (const x of await alle("banc_neu")) expect(x, `${wo} banc_neu`).toMatchObject({ schutz: "neu", darf_3: false });
+    expect(Math.max(...(await alle("banc_neu")).map((x) => x.stufe)), `${wo} banc_neu ≤ 1`).toBeLessThanOrEqual(1);
+  };
   it("⑥ « alles » plus récente : remise après ⏸ (paie ≤ 1, son pointeur suit, l'origine reste) ; la branche de netz_steuerung_zurueck ; cas voulu", async () => {
+    await H.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
+      ('banc_neu', 'Fotodokumentation', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Fotos ablegen","frist_werktage":1}]'),
+      ('banc_frei', 'Materialliste', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Liste schreiben","frist_werktage":1}]')`);
     await H.schalter({ "netz:echt_alles_1202": "an" });
     const a = await H.roh("select public.netz_echt_alles_anwenden() r");
     expect(a).toMatchObject({ schon_angewendet: false, in_kraft: true });
@@ -271,6 +281,10 @@ describe("NETZ · netz-echt-fortsetzen — ⑥ la VRAIE 000520 (« alles »)", (
     expect((await stufeVon("starten", "lohn_abrechnung", 1)).schutz).toBe("paie");
     expect(await lohn()).toBe(1);   // la paie à 1 sous la décision (proposée seulement)
     expect(await H.als("chefin", RPC)).toEqual({ schon_aktiv: true, version: A });   // en vigueur, réel : rien
+    await neuPruefen("alles");
+    expect(Math.max(...(await alle("banc_frei")).map((x) => x.stufe))).toBeLessThanOrEqual(1);   // pas encore classé : « neu »
+    await einstufen("ablauf", "banc_frei"); await einstufen("schritt", "banc_frei#1");
+    for (const x of await alle("banc_frei")) expect(x, "banc_frei classé").toMatchObject({ stufe: 3, schutz: null });
     // la branche spéciale : la Leitung revient VOLONTAIREMENT sur la version d'avant « alles » — le défaut 3 reste, « alles » s'éteint
     const vorher = (await H.eins("select vorher_version v from public.netz_echt_alles where id = 1")).v;
     const z = await H.als("chefin", "select public.netz_steuerung_zurueck($1, 'Zurück vor alles', null) r", [vorher]);
@@ -289,6 +303,8 @@ describe("NETZ · netz-echt-fortsetzen — ⑥ la VRAIE 000520 (« alles »)", (
       expect(await frei(), `▶ ${zyklus}`).toBe(true);
       expect((await H.eins("select public.netz_echt_standard_frei() r")).r).toBe(true);
       expect(await lohn(), `▶ ${zyklus}`).toBe(1);   // jamais plus que 1
+      await neuPruefen(`▶ ${zyklus}`);   // non classé : ≤ 1 après ⏸/▶
+      for (const x of await alle("banc_frei")) expect(x, `▶ ${zyklus} banc_frei`).toMatchObject({ stufe: 3, schutz: null });   // classé « frei » : 3 de nouveau
       expect((await H.eins("select version from public.netz_echt_alles where id = 1")).version).toBe(r.version);
       expect((await H.eins("select vorher_version v from public.netz_echt_alles where id = 1")).v).toBe(vorher);
       expect(await H.q("select art, version from public.netz_echt_ursprung order by art")).toEqual([{ art: "alles", version: A }, { art: "entscheidung", version: 2 }]);
@@ -296,6 +312,7 @@ describe("NETZ · netz-echt-fortsetzen — ⑥ la VRAIE 000520 (« alles »)", (
     }
     // l'origine « alles » est un instantané de 000520 : aucune ligne de paie au-dessus de 1
     expect((await H.q("select stufe from public.netz_motor_stufen s where public.netz_motor_schutz_element(s.art, s.element) = 'paie'")).every((x) => x.stufe <= 1)).toBe(true);
+    expect((await H.q("select stufe from public.netz_motor_stufen s where public.netz_motor_schutz_element(s.art, s.element) = 'neu'")).every((x) => x.stufe <= 1)).toBe(true);
   });
 });
 
