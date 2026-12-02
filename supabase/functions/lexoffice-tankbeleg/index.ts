@@ -15,7 +15,8 @@
 //   -- allumer (absente = AUS) : read_from["kraftstoff:lexoffice_1201"] = "an"
 //
 // SECRETS DE LA FONCTION (Dashboard → Edge Functions → Secrets ; la PROPRIÉTAIRE seule) :
-//   LEXOFFICE_API_KEY     — absente ou vide = mode TROCKEN : aucun appel réseau, la ligne devient « trocken » ;
+//   LEXOFFICE_API_KEY     — absente ou vide = la clé saisie dans l'app (M9 02.12, 20261202000700, clé
+//                           lexoffice:schluessel_app_1202) ; les deux vides = mode TROCKEN : aucun appel réseau, la ligne devient « trocken » ;
 //   LEXOFFICE_MODUS       — "trocken" force le mode TROCKEN même avec la clé ;
 //   LEXOFFICE_CATEGORY_ID — non secrète, défaut « Fahrtkosten MA » 3620798f-ae06-4492-b775-1c87eb99247c.
 // PORTE : seul un appel portant la clé de la plateforme (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>) est servi ;
@@ -24,7 +25,7 @@
 // PAIE : aucun lien.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { lauf, modus } from "./kern.js";
+import { lauf, modus, schluesselAufloesen } from "./kern.js";
 
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
@@ -43,12 +44,19 @@ Deno.serve(async (req: Request) => {
   let menge: unknown = 10;
   try { const b = await req.json(); if (b && typeof b === "object") menge = (b as { menge?: unknown }).menge ?? 10; } catch { /* corps vide */ }
   const sb = createClient(url, key, { auth: { persistSession: false } });
-  const env = {
+  const envRoh = {
     LEXOFFICE_API_KEY: Deno.env.get("LEXOFFICE_API_KEY") || "",
     LEXOFFICE_MODUS: Deno.env.get("LEXOFFICE_MODUS") || "",
     LEXOFFICE_CATEGORY_ID: Deno.env.get("LEXOFFICE_CATEGORY_ID") || "",
   };
   try {
+    // M9 (02.12) lexoffice-schluessel-app : env vide → la clé saisie dans l'app (Vault, 20261202000700), jamais journalisée
+    // (hier : env seule)
+    const env = await schluesselAufloesen(envRoh, async () => {
+      const { data, error } = await sb.rpc("lexoffice_api_schluessel_lesen");
+      if (error) throw error;
+      return typeof data === "string" ? data : "";
+    });
     const r = await lauf({
       menge, env, fetch,
       holen: async (n: number) => {

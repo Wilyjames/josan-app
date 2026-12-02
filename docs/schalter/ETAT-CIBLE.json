@@ -2532,6 +2532,16 @@
    "fiche": "docs/schalter/netz-echt-anwenden-1202.md",
    "migration": "20261202000500_netz_echt_anwenden.sql",
    "bemerkung": "02.12 (M9, lot netz-echt-anwenden, décision écrite de la propriétaire du 02.12, donnée dans la fenêtre de M3) : AUS (clé absente) = public.netz_echt_anwenden() et netz_echt_status() répondent 55000 avant toute autre lecture, rien écrit ; niveaux, verlauf et versions à l'octet d'hier. AN = M3 appelle UNE fois netz_echt_anwenden() (service_role) : la décision devient UNE version de netz_steuerung_versionen (wer « Eigentümerin, schriftliche Entscheidung 02.12 », grund = la citation, simulation_bericht = le rejeu des 4 semaines ; aucun uuid de personne), testmodus=false, stufe_max 3, stufen_standard 3 pour les quatre actions — défaut DYNAMIQUE (couche la moins précise de netz_motor_stufe : tout élément sans ligne, même créé plus tard, est à 3) ; §7 reste ≤ 1, paie 0 ; plafond par personne et jour inchangé ; un second appel ne crée rien. R5 ne cède que pour cette décision tracée dans la version en vigueur (netz_echt_standard_frei). Retour : netz_steuerung_zurueck(vorher_version, grund) par la Leitung, en un clic (descente). Clé client jumelle : la même (schalterAn, netzEchtAnzeigeAn) — le texte de « Vorschläge des Netzes » suit l'état effectif (réel ET automatique) ; AUS = texte d'hier. Peut rester AN après l'appel (appel idempotent ; le texte en dépend). Comme toute clé netz:*, « an » fait refuser les inverses du réseau. Préalable (20261202000510 R4/R6, restack r68) : netz:schutz_erweitert_1202 « an » AVANT l'appel (sinon 55000 « Erst netz:schutz_erweitert_1202 einschalten ») ; si elle repasse AUS après la décision, netz_echt_standard_frei est faux et le défaut retombe à 1."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lexoffice:schluessel_app_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lexoffice-schluessel-app-1202.md",
+   "migration": "20261202000700_lexoffice_schluessel_app.sql",
+   "bemerkung": "02.12 (M9, lot lexoffice-schluessel-app, demande de la propriétaire via M3 : saisir la clé API Lexoffice dans l'app) : AUS (clé absente) = lexoffice_schluessel_setzen / _status / _loeschen répondent 55000 avant toute lecture ; lexoffice_api_schluessel_lesen (service_role seul) rend null : la fonction de bord lexoffice-tankbeleg reste sur LEXOFFICE_API_KEY de l'Edge, sinon en mode TROCKEN (comportement d'hier). AN = GF / Administrator (sonder.vollzugriff, 42501 sinon) posent la clé au Vault (secret « lexoffice_api_schluessel », écriture seule ; rendu : gesetzt, 4 derniers caractères, date) ou la vident (la ligne du Vault reste) ; la fonction (kern 2026-12-02.5) l'utilise quand l'env est vide — l'env garde la priorité. Clé client jumelle : la même (lexofficeSchluesselAn, ETAT-CIBLE.md). RESTE AUS jusqu'au GO M3."
   }
  ]
 }

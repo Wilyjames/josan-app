@@ -2289,6 +2289,22 @@
     "20261202000510": [
       "funktion:netz_echt_frei_tx()",
       "koerper:netz_echt_frei_tx()"
+    ],
+    "20261202000700": [
+      "funktion:lexoffice_api_schluessel_lesen()",
+      "funktion:lexoffice_schluessel_app_an()",
+      "funktion:lexoffice_schluessel_loeschen()",
+      "funktion:lexoffice_schluessel_setzen(p_schluessel text)",
+      "funktion:lexoffice_schluessel_status()",
+      "funktion:lexoffice_schluessel_tor()",
+      "funktion:lexoffice_schluessel_zustand()",
+      "koerper:lexoffice_api_schluessel_lesen()",
+      "koerper:lexoffice_schluessel_app_an()",
+      "koerper:lexoffice_schluessel_loeschen()",
+      "koerper:lexoffice_schluessel_setzen(p_schluessel text)",
+      "koerper:lexoffice_schluessel_status()",
+      "koerper:lexoffice_schluessel_tor()",
+      "koerper:lexoffice_schluessel_zustand()"
     ]
   },
   "jamais": {
