@@ -164,7 +164,7 @@ describe("③ le moteur : mêmes décisions (AUS nouveau = base = AN en tranches
     expect(an.z).toEqual(alt.z);
     expect(an.teile).toBeGreaterThan(50);
     expect(neu.ende.neu).toBeGreaterThan(0);
-  }, 600_000);
+  }, 1_800_000);   // rouges-1202 : 3 passages au volume dont un en > 50 tranches ; 600 s dépassés sous charge — assertions identiques
 });
 
 describe("④ tranches en transactions séparées, 4 jours : N tranches = la référence", () => {

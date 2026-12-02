@@ -349,7 +349,7 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
     expect(alle.n).toBe(50 * 2 * 185);
     expect(alle.d).toBe(0);
     await schalter({ "netz:stufen_1201": "aus" });
-  });
+  }, 300_000);   // rouges-1202 : défaut 20 s trop court sous charge (29 étapes × 352 départs) ; assertions identiques
 
   it("(E) AN : la relecture M3 (112 + 34) — chaque §7 dans sa catégorie (la paie gagne) ; les neutres sans garde-fou", async () => {
     await schalter({ [CLE]: "an" });

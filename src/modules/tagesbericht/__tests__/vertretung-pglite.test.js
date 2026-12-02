@@ -793,5 +793,5 @@ describe("Tagesbericht · D0 + D1 · Vertretung", () => {
     expect(await vLesen("anna", tag(-10), tag(10))).toEqual(vVorher);
     expect(await zeilen()).toEqual(zVorher);
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteVorher.map(schl).sort());
-  });
+  }, 300_000);   // rouges-1202 : aller-retour-re-aller : défaut 20 s trop court sous charge ; assertions identiques
 });

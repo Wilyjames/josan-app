@@ -1,0 +1,27 @@
+# rouges-1202 — les bancs rouges et fragiles (aucun code de l'app, aucune clé)
+
+Demande : la propriétaire, par M3 (13:06Z) — « tout ce qui est rouge doit être corrigé ».
+Base : m3/train74 @79b03cf73e (= prod). Tous les rouges ci-dessous l'étaient déjà sur 84b21e69e1.
+Aucun test sauté, aucune assertion baissée. Seul le banc change ; aucune migration, aucune clé.
+
+## 1. Rouges — la cause, et pourquoi c'est le banc
+
+| Banc | Cause | Correctif |
+|---|---|---|
+| netz-1c-r4-zeilen ①② | monde daté du 01.12 ; `tagesbericht_netz_lage` lit les Glocken après `coalesce(glocken_bis, now() - 1 jour)` : le 02.12, l'horloge réelle a passé les Glocken du monde | curseur `glocken_bis` posé au 30.11 avant la lecture : même fenêtre, sans l'horloge réelle |
+| netz-1c-vorschlaege ③ (et ⑤) | même cause | même correctif (beforeAll, et ⑤ où le banc remettait le curseur à null) |
+| netz-d2-gruppen « passage complet » | le test 900800 remet `deleted_at = null` ; le trigger date alors `updated_at` de l'horloge réelle (02.12), hors de la fenêtre « heute - 30 … heute » du monde (heute = 01.12) : S31 disparaît | la remise à l'état rend aussi `updated_at` d'origine (triggers suspendus pour cette seule ligne) et le vérifie |
+| t45 tag-absage-r9-browser, buerotage-r9-browser | rolldown 1.1.x garde deux import() cassant une boucle de l'app (→ stammdatenRueckleser, → dokument/ablage) dans un morceau à part même avec `codeSplitting: false` ; un IIFE refuse de se construire | greffon de banc `src/__tests__/mod-gemeinsam-1111/_dynStatisch.js` : pour CES deux cibles, import() littéral → import statique rendu par Promise.resolve. Tout hisser casserait la scène (client de prod évalué) : on reste étroit. vite build n'est pas touché |
+
+Le comportement de l'app est juste : un Netz qui lit les Glocken des dernières 24 h, une Baustelle fermée « récemment » par
+rapport au jour réel. Ce sont les bancs qui figeaient « aujourd'hui » au 01.12 sans figer les dates que la base prend à l'horloge.
+
+## 2. Fragiles sous charge — délai, assertions identiques
+
+| Banc | Avant | Après |
+|---|---|---|
+| netz-schutz-erweitert-1202 (F1) | 20 s (défaut) | 300 s |
+| netz-motor-1201 ⑨ | 20 s (défaut) | 300 s |
+| netz-perf-1202 ③ | 600 s | 1 800 s (3 passages au volume, dont un en > 50 tranches) |
+| vertretung ⑯ | 20 s (défaut) | 300 s |
+| netz-cockpit-1202-browser | goto 30 s, attentes 30 s | goto 120 s, attentes 90 s |

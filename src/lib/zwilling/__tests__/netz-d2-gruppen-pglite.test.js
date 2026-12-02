@@ -105,7 +105,11 @@ describe("NETZ D2 · groupes 2 à 5", () => {
     expect(await fakten("plan")).toEqual([{ typ: "plan:baustelle_abgeschlossen", objekt: B1 }]);
     await q("update public.baustellen set deleted_at = now() where id = $1", [B1]);
     expect(await fakten("plan")).toEqual([]);
-    await q("update public.baustellen set deleted_at = null where id = $1", [B1]);
+    // remise à l'état : le trigger updated_at date la ligne de l'horloge réelle, hors de la fenêtre du monde (01.12) ;
+    // on rend aussi la date d'origine, triggers suspendus le temps de cette seule ligne (fiche rouges-1202).
+    await db.exec(`begin; set local session_replication_role = replica;
+      update public.baustellen set deleted_at = null, updated_at = '2026-11-28T10:00:00Z' where id = '${B1}'; commit;`);
+    expect(await fakten("plan")).toEqual([{ typ: "plan:baustelle_abgeschlossen", objekt: B1 }]);
   });
 
   it("type et id seulement : ni montant, ni client, ni nom, ni texte", async () => {
