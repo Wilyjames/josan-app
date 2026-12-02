@@ -151,6 +151,26 @@ geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), v
   `netz_steuerung_zurueck` (003700), `netz_zwilling_verlauf_roh` und `netz_echt_status` (000500) Byte für Byte zurück,
   `netz_motor_schutz` (000480), entfernt die acht neuen Funktionen. Löscht **nichts**: Tabelle `netz_echt_alles`, alle Versionen bleiben.
 
+## Relecture M3 n° 5 (02.12): Auslöse als Nomen, Pluralformen, Härtung
+- **D1**: ausgenommen ist **nur** « Objekt, dann Verb » mit Pflicht-« n » (`[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|
+  aktion|ablauf)[-_: ]+auslo(e)?sen`, z. B. « Materialbestellung auslösen », « Nachbestellung auslösen » → 3), und **nie**, wenn
+  monteur, mitarbeiter, ma (ganzes Wort), lohn oder stunden im Text stehen. « Verb, dann Objekt » ist nicht mehr ausgenommen. Das
+  Nomen bleibt Lohn: « Auslöse-Meldung », « Meldung Auslöse », « Auslöse-Vorgang », « Auslöse-Bestellung », « Auslösen Ablauf
+  Monteure » … ≤ 1.
+- **D2**: (nacht|sonntags|feiertags|erschwernis|schmutz|monteur|ueberstunden)zuschläge und Zuschläge bei Monteur/Mitarbeiter = Lohn;
+  das Wort allein (Vergabe) nicht. Im SQL als `zuschl(a|ae)ge` geschrieben (P4-Wache grün).
+- **D3, akzeptierte Falsch-Positive**: Einsatzstunden; Stunden, Zeiten, Auszahlung bei Monteur/Mitarbeiter; (Mitarbeiter|Monteur(e)|MA)
+  bezahlen; MA-/Mitarbeiter-Abrechnung, Abrechnung MA; Abschlag bei « mitarb. »; Salär/Saläre/Salaer; Sozialabgaben.
+- **D4**: overtime, timesheet, sick leave, vacation, payout, compensation; rémunération, arrêt maladie, indemnité(s), RTT, frais de
+  déplacement; wynagrodzenie, zaliczka, chorobowe, L4, zwolnienie lekarskie, premia.
+- **D5** (`netz_echt_alles_norm`): nach ä/ö/ü → ae/oe/ue **NFKD**, dann Mn und Cf per expliziten Bereichen entfernt (kombinierende
+  Zeichen, Variantenselektoren, Bidi-Steuerzeichen, U+2061, U+180E, U+FE0F, U+034F, Tag-Zeichen; PGlite kennt kein `\p{…}`);
+  U+2028/U+2029/U+3000 → Leerzeichen; französische Akzente werden dabei zu Grundbuchstaben (alle Muster akzeptieren « e »).
+  **Jeder nicht-lateinische Buchstabe** (Griechisch, Kyrillisch, kleine Kapitälchen U+1D00–U+1D7F, IPA, Hebräisch, Arabisch, CJK …)
+  macht den Text unter der Entscheidung zu Lohn — Weißliste: ASCII, Latin-1, Latin Extended A/B/Additional/C/D/E und Bereiche ohne
+  Buchstaben (Satzzeichen, Symbole, Pfeile, €, Piktogramme). Absichtliche Tricks wie « L-o-h-n », « L0hn » sind akzeptiert.
+- Bank ③: im Prod-Modell **keine** Änderung außerhalb Lohn.
+
 ## Zwilling, Kosten
 - `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):
   Lohn ≤ 1 und verfolgt, andere Garde-fous ohne Deckel. AUS: Antwort und Empreinte `stand` unverändert.

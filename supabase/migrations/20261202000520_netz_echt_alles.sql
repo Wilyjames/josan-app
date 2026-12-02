@@ -303,8 +303,19 @@ begin
   -- et U+2212 → « - » ; tout blanc (NBSP, U+202F compris) → une espace
   v := translate(v, chr(173) || chr(8203) || chr(8204) || chr(8205) || chr(8288) || chr(65279), '');
   v := translate(v, chr(8208) || chr(8209) || chr(8210) || chr(8211) || chr(8212) || chr(8213) || chr(8722), '-------');
+  v := translate(v, chr(8232) || chr(8233) || chr(12288), '   ');
   v := replace(replace(replace(replace(v, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
   v := replace(replace(replace(v, 'Ä', 'ae'), 'Ö', 'oe'), 'Ü', 'ue');
+  v := normalize(v, NFKD);
+  -- relecture M3 n° 5 (D5) : APRÈS ä/ö/ü → ae/oe/ue, NFKD (« ó » composé redevient o + accent), puis les catégories Mn et Cf retirées par plages explicites (PGlite n'a pas \p{…}) — marques combinantes
+  -- (U+0300–U+036F dont U+034F, U+1AB0–U+1AFF, U+1DC0–U+1DFF, U+20D0–U+20FF, U+FE20–U+FE2F), sélecteurs de variante (U+FE00–U+FE0F,
+  -- U+E0100–U+E01EF), contrôles de format (U+0600–U+0605, U+061C, U+06DD, U+070F, U+180E, U+200B–U+200F, U+202A–U+202E,
+  -- U+2060–U+2064, U+2066–U+206F, U+FEFF, U+FFF9–U+FFFB), caractères d'étiquette (U+E0000–U+E007F) ; U+2028, U+2029, U+3000 → espace
+  v := regexp_replace(v, '[' || chr(768) || '-' || chr(879) || chr(6832) || '-' || chr(6911) || chr(7616) || '-' || chr(7679)
+         || chr(8400) || '-' || chr(8447) || chr(65056) || '-' || chr(65071) || chr(65024) || '-' || chr(65039) || chr(917760) || '-' || chr(917999)
+         || chr(1536) || '-' || chr(1541) || chr(1564) || chr(1757) || chr(1807) || chr(6158) || chr(8203) || '-' || chr(8207)
+         || chr(8234) || '-' || chr(8238) || chr(8288) || '-' || chr(8292) || chr(8294) || '-' || chr(8303) || chr(65279)
+         || chr(65529) || '-' || chr(65531) || chr(917504) || '-' || chr(917631) || ']', '', 'g');
   return btrim(regexp_replace(v, '[[:space:]' || chr(160) || chr(8199) || chr(8239) || ']+', ' ', 'g'));
 end;
 $$;
@@ -336,19 +347,45 @@ begin
       -- relecture M3 n° 3 : les mots à tréma tapés SANS tréma (Uberstunden, Bezuge, Auslose, Arbeitsunfahig, Vergutung, Pramie,
       -- Pfandung, Auslosung, Vermogenswirksam, Bruckentag, Tariferhohung, Abschlage) ; Lohne / Gehalter : déjà pris par la liste de 000480
       or v ~ '(uberstund|uberstd|bezuge|arbeitsunfahig|vergutung|(?<!versicherungs)pramie|pfandung|vermogenswirksam|bruckentag|tariferhoh)'
-      -- relecture M3 n° 4 : Auslöse / Auslose (Auslösen, Monteursauslöse, « Auslösen KW 12 abrechnen ») = paie, SAUF le verbe « auslösen »
-      -- avec un objet sans paie, devant ou derrière, composé compris (« Materialbestellung auslösen », « Alarm auslösen »,
-      -- « auslösen: Nachbestellung ») : ces tournures sont retirées du texte avant le test
-      or regexp_replace(regexp_replace(v, '[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)[-_: ]+auslo(e)?sen?([^a-z]|$)', ' ', 'g'),
-                        '(^|[^a-z])auslo(e)?sen?[-_: ]+[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)', ' ', 'g') ~ 'auslo(e)?se'
+      -- relecture M3 n° 5 (D1) : Auslöse / Auslose = paie (le NOM : « Auslöse-Meldung », « Meldung Auslöse », « Auslöse-Bestellung ») ;
+      -- SEULE exclusion : objet PUIS verbe, « n » obligatoire (« Materialbestellung auslösen », « Nachbestellung auslösen »), et
+      -- jamais si monteur, mitarbeiter, ma (mot entier), lohn ou stunden figurent dans le texte (hier, n° 4 : « n » facultatif et
+      -- verbe puis objet aussi exclus)
+      or (v ~ 'auslo(e)?se' and (v ~ '((^|[^a-z])ma([^a-z]|$)|monteur|mitarbeiter|lohn|stunden)'
+          or regexp_replace(v, '[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)[-_: ]+auslo(e)?sen([^a-z]|$)', ' ', 'g') ~ 'auslo(e)?se'))
+      -- relecture M3 n° 5 (D2) : pluriels des majorations — (nacht|sonntags|feiertags|erschwernis|schmutz|monteur|ueberstunden)zuschlaege,
+      -- et zuschlaege près de monteur / mitarbeiter ; le mot seul (attribution d'un marché) reste dehors. Écrit zuschl(a|ae)ge : la
+      -- garde P4 (aucun jeton commençant par le mot interdit dans le code) l'accepte
+      or v ~ '(nacht|sonntags?|feiertags?|erschwernis|schmutz|monteur|ueberstunden)zuschl(a|ae)ge'
+      or v ~ '(zuschl(a|ae)ge.{0,30}(monteur|mitarbeiter)|(monteur|mitarbeiter).{0,30}zuschl(a|ae)ge)'
+      -- relecture M3 n° 5 (D3) : faux positifs acceptés — einsatzstunden ; stunden, zeiten, auszahlung près de monteur / mitarbeiter ;
+      -- (mitarbeiter|monteur(e)|ma) bezahlen ; MA-/Mitarbeiter-Abrechnung, Abrechnung MA ; Abschlag près de « mitarb. » ; Salär ;
+      -- Sozialabgaben
+      or v ~ '(einsatzstunden|sozialabgaben|sal(ae|a)re?([^a-z]|$))'
+      or v ~ '((stunden|zeiten|auszahlung).{0,30}(monteur|mitarbeiter)|(monteur|mitarbeiter).{0,30}(stunden|zeiten|auszahlung))'
+      or v ~ '(mitarbeiter[a-z]*|monteure?|(^|[^a-z])ma)[-_ ]+bezahlen'
+      or v ~ '(((^|[^a-z])ma|mitarbeiter)[-_ ]?abrechnung|abrechnung[-_: ]+(ma([^a-z]|$)|mitarbeiter))'
+      or v ~ '(abschl(a|ae)g.{0,30}mitarb|mitarb.{0,30}abschl(a|ae)g)'
+      -- relecture M3 n° 5 (D4) : anglais overtime, timesheet, sick leave, vacation, payout, compensation ; français rémunération,
+      -- arrêt maladie, indemnité(s), RTT, frais de déplacement ; polonais wynagrodzenie, zaliczka, chorobowe, L4, zwolnienie
+      -- lekarskie, premia
+      or v ~ '(overtime|time ?sheet|sick ?leave|vacation|pay ?-?out|compensation)'
+      or v ~ '(r(é|e)mun(é|e)ration|arr(ê|e)ts? (de )?maladie|indemnit(é|e)s?|frais de d(é|e)placement|(^|[^a-z])rtt([^a-z]|$))'
+      or v ~ '(wynagrodzen|zaliczk|chorobow|zwolnieni[a-z]* lekarsk|(^|[^a-z0-9])l4([^a-z0-9]|$)|(^|[^a-z])premi(a|i|e|ę)([^a-z]|$))'
       or v ~ '(^|[^a-z0-9])a1[-_ ]?bescheinigung'
       -- français : salaire (bulletin de salaire), heures supplémentaires, acompte, prime, absence
       or v ~ '(salaire|heures? sup|acompte|absence)' or v ~ '(^|[^a-z])primes?([^a-z]|$)'   -- relecture M3 n° 3 : « heures sup », « heures supp. » (hier : heures supplémentaires seules)
       -- anglais : salary, wage(s), payslip / pay slip
       or v ~ '(salar(y|ies)|(^|[^a-z])wages?([^a-z]|$)|pay ?slip)'
-      -- relecture M3 n° 3 : homoglyphes cyrilliques — un texte qui porte une lettre cyrillique (U+0400–U+04FF) n'est jamais
-      -- admis au niveau 3 sous la décision (« Ｌoһn » …) : jugé paie, niveau 1 (faux positifs acceptés)
-      or v ~ ('[' || chr(1024) || '-' || chr(1279) || ']')
+      -- relecture M3 n° 5 (D5) : toute lettre NON LATINE (cyrillique, grec, petites capitales U+1D00–U+1D7F, IPA, hébreu, arabe,
+      -- CJK …) rend le texte paie sous la décision — par liste blanche : ASCII, Latin-1, Latin étendu A/B (U+0000–U+024F), Latin
+      -- étendu additionnel (U+1E00–U+1EFF), C (U+2C60–U+2C7F), D (U+A720–U+A7FF), E (U+AB30–U+AB6F) ; et les plages SANS lettre :
+      -- ponctuation, symboles, flèches, maths, dessins, dingbats (U+2000–U+2BFF), ponctuation CJK (U+3000–U+303F), usage privé
+      -- (U+E000–U+F8FF), formes de ponctuation (U+FE10–U+FE6F), spéciaux (U+FFF0–U+FFFF), pictogrammes (U+1F000–U+1FBFF)
+      -- (hier, n° 3 : le cyrillique seul)
+      or v ~ ('[^' || chr(1) || '-' || chr(591) || chr(7680) || '-' || chr(7935) || chr(8192) || '-' || chr(11263) || chr(11360) || '-' || chr(11391)
+              || chr(12288) || '-' || chr(12351) || chr(42784) || '-' || chr(43007) || chr(43824) || '-' || chr(43887) || chr(57344) || '-' || chr(63743)
+              || chr(65040) || '-' || chr(65135) || chr(65520) || '-' || chr(65535) || chr(126976) || '-' || chr(129023) || ']')
       -- polonais : wypłata, pensja, urlop, nadgodziny
       or v ~ '(wyp(ł|l)at|pensj|urlop|nadgodzin)';
 end;

@@ -632,8 +632,9 @@ describe("NETZ · netz-echt-alles — ⑬ relecture M3 n° 3 : NFKC, invisibles,
     expect(r.ohne.every((x) => x.r.stufe === 3), J(r.ohne)).toBe(true);
     // relecture M3 n° 4 : le verbe « auslösen » avec un objet sans paie (devant, derrière, composé ; sans tréma aussi) ne compte pas
     const verb = await H.q("select x, public.netz_echt_alles_lohnwort(x) j from unnest($1::text[]) x",
-      [["Materialbestellung auslösen", "Alarm auslösen", "auslösen: Nachbestellung", "Bestellung auslosen", "Auftrag auslösen", "Prozess_auslösen", "auslösen Meldung"]]);
-    expect(verb.filter((x) => x.j).map((x) => x.x)).toEqual([]);
+      [["Materialbestellung auslösen", "Alarm auslösen", "Bestellung auslosen", "Auftrag auslösen", "Prozess_auslösen", "auslösen: Nachbestellung", "auslösen Meldung"]]);
+    // relecture M3 n° 5 (D1) : seul « objet PUIS verbe » est exclu ; « verbe puis objet » compte de nouveau (hier, n° 4 : exclu aussi)
+    expect(verb.filter((x) => x.j).map((x) => x.x)).toEqual(["auslösen: Nachbestellung", "auslösen Meldung"]);
     expect((await H.eins("select public.netz_motor_stufe('starten', 'materialbestellung', 2, null, false) r")).r).toMatchObject({ stufe: 3 });
     const n = await H.q("select x, public.netz_echt_alles_norm(x) n from unnest($1::text[]) x", [["Freie  Tage", "A1‑Bescheinigung", "Ge­halt", "Lo​hn", "Ｌｏｈｎ", "x−y—z"]]);
     expect(n.map((x) => x.n)).toEqual(["freie tage", "a1-bescheinigung", "gehalt", "lohn", "lohn", "x-y-z"]);
@@ -648,6 +649,60 @@ describe("NETZ · netz-echt-alles — ⑬ relecture M3 n° 3 : NFKC, invisibles,
     const h = await scenario(H, db, true);
     const b = await scenario(B, base, false);
     expect(h.length).toBe(4 * 4 * SZ3.length);
+    expect(J(h)).toBe(J(b));
+  });
+});
+
+// ============================================================
+//  ⑭ RELECTURE M3 n° 5 (02.12) — D1 le NOM « Auslöse », D2 pluriels des majorations, D3 faux positifs acceptés, D4 EN/FR/PL,
+//   D5 Mn / Cf retirés, U+2028/2029/3000, toute lettre non latine : en nom, en étape, en signal seul ⇒ ≤ 1 ; AUS à l'octet.
+// ============================================================
+const SZ5 = [
+  // D1
+  "Auslöse-Meldung", "Auslöse Meldung KW 12", "Meldung Auslöse", "Auslöse-Vorgang", "Auslöse-Ablauf", "Auslöse_Meldung", "Auslöse Auftrag Monteur",
+  "Monteure: Auslöse-Meldung", "Auslose-Vorgang", "Auslösen Ablauf Monteure", "Auslösen-Meldung Monteure", "Auslöse-Bestellung",
+  // D2
+  "Nachtzuschläge", "Sonntagszuschlaege", "Feiertagszuschläge", "Erschwerniszuschläge", "Schmutzzuschläge", "Monteurzuschläge", "Überstundenzuschläge",
+  "Zuschläge für Monteure", "Mitarbeiter Zuschläge",
+  // D3
+  "Einsatzstunden", "Stunden der Monteure", "Zeiten Monteur", "Monteure bezahlen", "MA bezahlen", "Auszahlung Mitarbeiter", "MA-Abrechnung",
+  "Abrechnung MA", "Abschlag Mitarb.", "Salär", "Saläre", "Salaer", "Sozialabgaben",
+  // D4
+  "overtime", "timesheet", "sick leave", "vacation", "payout", "compensation", "rémunération", "arrêt maladie", "indemnités", "RTT",
+  "frais de déplacement", "wynagrodzenie", "zaliczka", "chorobowe", "L4", "zwolnienie lekarskie", "premia",
+  // D5
+  "Lóhn", "Zu⁡lage", "Zu᠎lage", "Zulage️", "Zu͏lage", "Zu\u{E0041}lage", "Ur‮laub", "Freie Tage", "Freie　Tage",
+  "Λohn", "ᴌohn", "Lɑhn", "日本",
+];
+const NOCH3 = ["Materialbestellung auslösen", "Nachbestellung auslösen", "Zuschlag erteilt", "Rechnung – Übersicht „Q4“ → €", "Baustelle 🚧"];
+const sz5El = () => [...neuEl("banc_n5_", SZ5.length), ...SZ5.map((s) => ({ a: null, n: null, s }))];
+
+describe("NETZ · netz-echt-alles — ⑭ relecture M3 n° 5 : Auslöse (nom), pluriels, faux positifs acceptés, EN/FR/PL, Mn/Cf, non latin", () => {
+  it("⑭ chaque cas D1–D5 en nom d'Ablauf, en étape et en signal seul ⇒ ≤ 1 (paie) ; jumeau = serveur ; le verbe à objet, « Zuschlag » seul, la ponctuation et un pictogramme restent à 3", async () => {
+    const r = await inTx(db, async () => {
+      await neuAnlegen(H, "banc_n5_", SZ5);
+      await neuAnlegen(H, "banc_n5x_", NOCH3);
+      const srv = await stufenMit(H, sz5El());
+      const drei = await stufenMit(H, neuEl("banc_n5x_", NOCH3.length));
+      return { srv, drei, gl: await zwilling(H, [...srv.filter((x) => x.a !== null), ...drei]) };
+    });
+    expect(r.srv.length).toBe(4 * 4 * SZ5.length);
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.drei.filter((x) => x.r.stufe !== 3).map(J)).toEqual([]);
+    expect(r.gl).toEqual([]);
+    const verb = await H.q("select x, public.netz_echt_alles_lohnwort(x) j from unnest($1::text[]) x", [NOCH3]);
+    expect(verb.filter((x) => x.j).map((x) => x.x)).toEqual([]);
+  });
+
+  it("⑭ AUS (clé retirée) : les mêmes cas ⇒ À L'OCTET la base (sans 000520)", async () => {
+    const scenario = async (W, welt, mitCle) => inTx(welt, async () => {
+      if (mitCle) await W.q("update public.app_config set value = value - $1 where key = 'read_from'", [CLE]);
+      await neuAnlegen(W, "banc_n5_", SZ5); await neuAnlegen(W, "banc_n5x_", NOCH3);
+      return stufenMit(W, [...sz5El(), ...neuEl("banc_n5x_", NOCH3.length)]);
+    });
+    const h = await scenario(H, db, true);
+    const b = await scenario(B, base, false);
+    expect(h.length).toBe(4 * (4 * SZ5.length + 3 * NOCH3.length));
     expect(J(h)).toBe(J(b));
   });
 });
