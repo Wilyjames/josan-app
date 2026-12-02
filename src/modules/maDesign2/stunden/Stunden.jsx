@@ -35,6 +35,7 @@ import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
 import { buerotageAnzeigeAn } from "../../../lib/buerotageAnzeige.js"; import { eigeneBueroTage } from "../../verwaltung/bueroTageEigene.js";   /* T45.3 P60 (b) : ses Bürotage confirmés, sous ma:buerotage_anzeige AUS */ import { zeitMeldungAn, fremdFuerZeile } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
+import { kontoErklaerungAn, kontoWochen } from "./kontoErklaerung.js"; import { vertragsWochenstunden } from "../../lohn/vertragsWochen.js";   // M9 (02.12) Stundenkonto erklärt (hier : stunden:konto_erklaerung_1202, affichage seul)
 import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
 
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
@@ -165,6 +166,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const [tagId, setTagId] = useState(null);
   // T05 : sans la porte d'Antrag (`onMeldung`, App.jsx submit), sous la vue empruntée ou Schalter AUS → rien de neuf, aucune lecture de plus.
   const [meldungAn] = useState(() => !!onMeldung && !nurLesen && zeitMeldungAn());
+  const [erklAn] = useState(() => kontoErklaerungAn());   // M9 (02.12) Stundenkonto erklärt (hier : AUS = rien de neuf, octet pour octet)
+  const [wochenOffen, setWochenOffen] = useState(false);
   const [meldung, setMeldung] = useState(null);   // { typ: "nachmelden" } | { typ: "reklamieren", r }
   const [meineA, setMeineA] = useState([]); const [meineN, setMeineN] = useState(0);
   useEffect(() => {
@@ -241,6 +244,15 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const saldoTx = `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;
   const vertrag = sk.fehlt ? `${ziel} h/Woche` : `${String(sk.von).replace(".", ",")}${sk.bis !== sk.von ? "–" + String(sk.bis).replace(".", ",") : ""} h/Woche`;
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
+  // M9 (02.12) Stundenkonto erklärt (hier : seulement les chiffres déjà calculés ci-dessus — sk, kontoNet, gs, miss ; aucun calcul de paie)
+  const vz = (m) => `${m >= 0 ? "+" : "−"}${fmtH(Math.abs(m))} h`;
+  const kontoWartet = erklAn ? teil.konto.reduce((s, e) => s + (e.sp.konstat ? e.sp.echt : 0), 0) : 0;   // ce que kontoNet laisse de côté (M1.ba-01)
+  const erklaerung = erklAn ? [
+    `${tt("Gerechnet")}: ${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")} × ${vertrag.replace(/ h\/Woche$/, "")} h = Soll ${fmtH(sk.sollMin)} h · ${tt("geleistet")} ${fmtH(kontoNet)} h · ${tt("Gutschrift")} ${fmtH(gs.minuten)} h.`,
+    kontoWartet > 0 || miss.length ? [kontoWartet > 0 ? `${tt("Noch nicht gezählt")}: ${fmtH(kontoWartet)} h (${tt("wartet auf Prüfung")})` : "",
+      miss.length ? `${miss.length} ${tt(miss.length === 1 ? "Tag ohne Ist-Zeit" : "Tage ohne Ist-Zeit")}` : ""].filter(Boolean).join(" · ") + "." : "",
+  ].filter(Boolean).join(" ") : "";
+  const kontoWo = erklAn && wochenOffen ? kontoWochen(teil.konto, (iso) => vertragsWochenstunden(sd, ma, iso, ziel).stunden) : [];   // la règle de stundenkontoSoll, semaine par semaine
 
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
   const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
@@ -316,11 +328,14 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>
+            {erklAn && <p className="mx-hint2" data-testid="urlaub-stand-hinweis">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}{/* M9 (02.12) Stundenkonto erklärt (hier : la phrase ne parle que du congé — sous sa barre, avant le Stundenkonto) */}
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>
             <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
             {sk.fehlt && <p className="mx-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
-            <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>
+            {erklAn ? <><p className="mx-hint2" data-testid="stundenkonto-erklaerung">{erklaerung}</p>
+              <button className="mx-lnk" data-anker="ma-stunden-konto-wochen" onClick={() => setWochenOffen(true)}>{tt("Welche Wochen?")}</button></>
+              : <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}
             {onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>{SONNE}{tt("Urlaub beantragen")}</button>}
             {meldungAn && <button className="mx-btn line full" data-anker="ma-stunden-nachmelden-knopf" onClick={() => setMeldung({ typ: "nachmelden" })}>{KAL}{tt("Tag nachmelden")}</button>}
           </div>
@@ -344,6 +359,20 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           onPlan={onZuSchicht ? (abschnitt) => { setTagId(null); /* P002-9 : « Zeiten erfassen » vise la saisie d'Ist */ onZuSchicht(abschnitt === "ist" ? { ...offen.ziel, abschnitt } : offen.ziel); } : null}
           fremd={meldungAn ? fremdFuerZeile(offen, befund, name) : null} onReklamieren={meldungAn ? () => { setTagId(null); setMeldung({ typ: "reklamieren", r: offen, fremd: fremdFuerZeile(offen, befund, name) }); } : null} />}
       </Blatt>
+      {erklAn && <Blatt offen={wochenOffen} onClose={() => setWochenOffen(false)} label={tt("Welche Wochen?")}>{/* M9 (02.12) Stundenkonto erklärt (hier : les semaines de teil.konto, aucune requête) */}
+        {wochenOffen && <BlattKopf icon={UHR} c="gold" t={`${tt("Stundenkonto")} · ${tt("Welche Wochen?")}`} s={`${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")} · ${zr.label}`} onClose={() => setWochenOffen(false)} />}
+        {wochenOffen && <div className="mx-sh-b" data-anker="ma-stunden-konto-wochenliste">
+          {kontoWo.length ? kontoWo.map((w) => (
+            <div key={w.weekTag} className="mx-srow st" data-testid="stundenkonto-woche"><span className="mx-tx"><b>{tt("Mo.")} {w.montag ? `${p2(w.montag.getDate())}.${p2(w.montag.getMonth() + 1)}.${w.montag.getFullYear()}` : w.weekTag}</b>
+              <small>Soll {fmtH(w.soll)} h · Ist {fmtH(w.ist)} h{w.wartet > 0 ? ` · ${tt("wartet auf Prüfung")} ${fmtH(w.wartet)} h` : ""}</small></span><b className="mx-hh">{vz(w.diff)}</b></div>
+          )) : leer("Noch keine Einsätze.")}
+          <div className="mx-ul">
+            <div className="mx-ur"><span>{tt("Summe der Wochen")}</span><b>{vz(kontoWo.reduce((s, w) => s + w.diff, 0))}</b></div>
+            <div className="mx-ur"><span>{tt("Gutschrift (Urlaub/Krank/Feiertag)")}</span><b>+{fmtH(gs.minuten)} h</b></div>
+            <div className="mx-ur sep"><span>{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>
+          </div>
+        </div>}
+      </Blatt>}
       {meldungAn && <Blatt offen={!!meldung} onClose={() => setMeldung(null)} label={tt(meldung && meldung.typ === "reklamieren" ? "Reklamieren" : "Tag nachmelden")}>
         {meldung && <BlattKopf icon={meldung.typ === "reklamieren" ? WARN : KAL} c="gold" t={tt(meldung.typ === "reklamieren" ? "Reklamieren" : "Tag nachmelden")}
           s={meldung.r ? `${meldung.r.d}., ${meldung.r.n}.${meldung.r.m}.${meldung.r.j} · ${meldung.r.site}` : tt("Ein Arbeitstag, der nicht im Plan steht")} onClose={() => setMeldung(null)} />}
