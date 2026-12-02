@@ -29,14 +29,15 @@ export const MWST_SATZ = 19;
 /** Doc « files » : 5 MB pour les fichiers de vouchers. */
 export const DATEI_MAX_BYTES = 5 * 1024 * 1024;
 export const DATEI_TYPEN = Object.freeze(["application/pdf", "image/jpeg", "image/png"]);
-export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-01.3";
+export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-02.4";
 /** Doc #api-rate-limits : « up to 2 requests per second » → au moins 500 ms entre deux appels. */
 export const PAUSE_MS = 600;
-// N7 (revue M3) : chaque appel est coupé après ZEITLIMIT_MS (AbortController) ; un passage ne LANCE plus d'appel au-delà
-// de LAUF_BUDGET_MS. Durée totale d'un passage ≤ budget + un appel (≈ 140 s) : sous le bail de holen (10 min) avec une
-// large marge, et sous la durée maximale d'une Edge Function. Aucun POST ne peut donc rester en vol après le bail.
+// N7 / R3 (revues M3) : chaque appel — réponse ET lecture du corps — est coupé après ZEITLIMIT_MS (AbortController +
+// délai propre, le corps compris). Un passage ne LANCE un appel que si cet appel, corps compris, finit avant
+// LAUF_BUDGET_MS : 90 s au plus, TOUT compris (plafond dur, sous le délai pg_net du tic, 120 s, et la limite d'une Edge
+// Function, 150 s ; très loin du bail de holen, 10 min). Aucun POST ne peut donc rester en vol après le bail.
 export const ZEITLIMIT_MS = 20_000;
-export const LAUF_BUDGET_MS = 120_000;
+export const LAUF_BUDGET_MS = 90_000;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATUM_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -228,15 +229,25 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
       payload: voucherFuerProtokoll(daten), dateien: ids.length });
     return aus({ ergebnis: "trocken" });
   }
+  // R3 : budget du passage épuisé → on ne lit même plus les pièces (erreur passagère, la ligne revient plus tard)
+  if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return aus({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "voucher:zeit" });   // code déjà repris par erneut_moeglich (005150)
 
+  // R3 : rend { res, k } — la réponse ET son corps lu, sous UN SEUL délai (AbortController + course contre une échéance) :
+  // un corps qui ne vient jamais est abandonné comme une réponse perdue (res null), jamais une attente sans fin.
   const rufe = async (url, init) => {
-    // N7 : plus de temps pour un appel complet dans ce passage → on n'appelle pas (le bail ne sera jamais dépassé)
-    if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return "zeit";
+    // N7 / R3 : plus le temps d'un appel complet (corps compris) dans ce passage → on n'appelle pas
+    if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return { res: "zeit", k: null };
     await takt.vor();
+    if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return { res: "zeit", k: null };   // l'attente du métronome a pu manger la marge
     const ac = typeof AbortController === "function" ? new AbortController() : null;
-    const uhr = ac ? setTimeout(() => ac.abort(), zeitlimitMs) : null;
-    try { return await f(url, ac ? { ...init, signal: ac.signal } : init); } catch { return null; }   // réseau/délai/coupure : la réponse a pu se perdre
-    finally { if (uhr) clearTimeout(uhr); }
+    let uhr = null;
+    const frist = new Promise((_, nein) => { uhr = setTimeout(() => { if (ac) ac.abort(); nein(new Error("zeit")); }, zeitlimitMs); });
+    try {
+      const res = await Promise.race([f(url, ac ? { ...init, signal: ac.signal } : init), frist]);
+      const k = await Promise.race([koerperLesen(res), frist]);
+      return { res, k };
+    } catch { return { res: null, k: null }; }   // réseau/délai/coupure/corps bloqué : la réponse a pu se perdre
+    finally { clearTimeout(uhr); }
   };
   const scheitern = (res, koerper, schritt) => {
     if (res === "zeit") return aus({ ergebnis: "fehler", klasse: "voruebergehend", fehler: schritt + ":zeit" });
@@ -266,8 +277,7 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
   // ③ un POST a pu partir (drapeau serveur `suchen`, ou un essai d'avant) : on cherche par numéro avant tout POST.
   if (!voucherId && (auftrag.suchen === true || Number(auftrag.versuche || 0) > 1)) {
     const q = new URLSearchParams({ voucherType: "purchaseinvoice", voucherStatus: "any", voucherNumber: daten.voucherNumber });
-    const res = await rufe(`${LEXWARE_BASIS}/v1/voucherlist?${q.toString()}`, { method: "GET", headers: koepfe(key, false) });
-    const k = res && res !== "zeit" ? await koerperLesen(res) : null;
+    const { res, k } = await rufe(`${LEXWARE_BASIS}/v1/voucherlist?${q.toString()}`, { method: "GET", headers: koepfe(key, false) });
     if (!res || res === "zeit" || !res.ok) return scheitern(res, k, "suche");
     const treffer = (k && Array.isArray(k.content) ? k.content : [])
       .filter((v) => v && v.voucherNumber === daten.voucherNumber && v.voucherType === "purchaseinvoice");
@@ -281,8 +291,7 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
 
   // ④ création, une seule fois.
   if (!voucherId) {
-    const res = await rufe(`${LEXWARE_BASIS}/v1/vouchers`, { method: "POST", headers: koepfe(key, true), body: voucherJson(daten) });
-    const k = res && res !== "zeit" ? await koerperLesen(res) : null;
+    const { res, k } = await rufe(`${LEXWARE_BASIS}/v1/vouchers`, { method: "POST", headers: koepfe(key, true), body: voucherJson(daten) });
     if (!res || res === "zeit" || !(res.status === 200 || res.status === 201) || !k || typeof k.id !== "string") return scheitern(res, k, "voucher");
     voucherId = k.id;
     protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt: "voucher", status: res.status });
@@ -293,9 +302,8 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
     const fd = new FormData();
     fd.append("file", new Blob([roh.bytes], { type: typ }), `${auftrag.voucher_nummer}-${i + 1}.${ENDUNG[typ]}`);
     // Content-Type multipart posé par fetch lui-même (avec la frontière) : ne pas l'écrire à la main.
-    const res = await rufe(`${LEXWARE_BASIS}/v1/vouchers/${encodeURIComponent(voucherId)}/files`,
+    const { res, k } = await rufe(`${LEXWARE_BASIS}/v1/vouchers/${encodeURIComponent(voucherId)}/files`,
       { method: "POST", headers: koepfe(key, false), body: fd });
-    const k = res && res !== "zeit" ? await koerperLesen(res) : null;
     if (!res || res === "zeit" || !(res.status === 200 || res.status === 201 || res.status === 202)) return scheitern(res, k, "datei");
     neu[id] = k && typeof k.id === "string" && /^[0-9a-f-]{36}$/i.test(k.id) ? k.id : true;
   }

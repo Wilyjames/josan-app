@@ -62,6 +62,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{tt(a.geaendert)}</span></>}
       {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt(a.abweichung)}</span></>}
       {a.zurueckgezogen && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">{tt(a.zurueckgezogen)}</span></>}
+      {a.vorgefunden && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-vorgefunden">{tt(a.vorgefunden)}</span></>}
       {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-freigeben" disabled={busy}
         onClick={() => oeffnen(i)}>{tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren")}</button></>}
       {darf && frage === i && <span className="kf-lt-akt no-print" data-anker="kraftstoff.lexoffice-freigabe-frage">

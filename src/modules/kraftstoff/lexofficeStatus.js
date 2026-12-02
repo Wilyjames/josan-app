@@ -20,13 +20,17 @@ export function lexofficeAnzeige(z) {
   // revue M3 (005140) : un POST a pu partir → jamais « wird nicht gesendet », mais « in Lexoffice prüfen » (D1) ;
   // un trocken re-freigegeben attend la clé (D4)
   // N1 (005150) : un voucher TROUVÉ dans Lexoffice et adopté n'est jamais « gesendet » en vert
+  let vorgefunden = null;
   if (z.adoptiert_am) {
     const dort = z.betrag_lexoffice != null ? Number(z.betrag_lexoffice) : null;
     const hier = Number(z.betrag_manuell != null ? z.betrag_manuell : z.betrag_gesendet);
     const was = [dort == null ? "Betrag dort unbekannt" : dort !== hier ? "Betrag dort " + dort.toFixed(2).replace(".", ",") + " €" : null,
       z.name_abweichend ? "Name dort abweichend" : null].filter(Boolean);
-    return { text: "In Lexoffice vorgefunden" + (was.length ? " (" + was.join(", ") + ")" : "") + " — bitte dort prüfen", farbe: "orange",
-      abweichung: null, geaendert: null, zurueckgezogen: z.zurueckgezogen_am ? "Nicht mehr angenommen — in Lexoffice prüfen" : null };
+    vorgefunden = "In Lexoffice vorgefunden" + (was.length ? " (" + was.join(", ") + ")" : "") + " — bitte dort prüfen";
+    // R5 (3e revue M3) : adoptée puis en erreur (fehler / aufgegeben) → l'ERREUR d'abord, la note « vorgefunden » à côté
+    if (z.status !== "fehler" && z.status !== "aufgegeben")
+      return { text: vorgefunden, farbe: "orange",
+        abweichung: null, geaendert: null, zurueckgezogen: z.zurueckgezogen_am ? "Nicht mehr angenommen — in Lexoffice prüfen" : null };
   }
   if (z.status === "verworfen" && z.post_versucht)
     return { text: "Nicht mehr angenommen — in Lexoffice prüfen", farbe: "orange", abweichung: null, geaendert: null, zurueckgezogen: null };
@@ -49,7 +53,8 @@ export function lexofficeAnzeige(z) {
     geaendert: geaendert && (z.status === "gesendet" || z.status === "aufgegeben" || z.status === "fehler" || z.status === "wartet")
     ? "Betrag geändert — in Lexoffice prüfen" : null,
     // 005130 : l'acceptation a été retirée APRÈS le départ (ou pendant) — rien n'est annulé chez Lexware
-    zurueckgezogen: z.zurueckgezogen_am && z.status !== "verworfen" ? "Nicht mehr angenommen — in Lexoffice prüfen" : null };
+    zurueckgezogen: z.zurueckgezogen_am && z.status !== "verworfen" ? "Nicht mehr angenommen — in Lexoffice prüfen" : null,
+    ...(vorgefunden ? { vorgefunden } : {}) };
 }
 
 const FRISCH_MS = 60_000;
