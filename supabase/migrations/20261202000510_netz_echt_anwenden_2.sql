@@ -15,7 +15,15 @@
 --       netz_echt_anwenden) remettent le cache à vide dans LEUR transaction. Une écriture DIRECTE (service_role) au milieu
 --       d'une transaction qui a déjà lu le cache n'est vue qu'à la transaction suivante (le passage suivant).
 --  R4 · netz_echt_anwenden (corps de 000500) refuse aussi 55000 si netz:stufen_1201 n'est pas « an » ou si
---       netz:testmodus_1201 est « an » ; + la remise du cache R3.
+--       netz:testmodus_1201 est « an » ; + la remise du cache R3. M9 (02.12) restack r68 : refuse aussi 55000 si
+--       netz:schutz_erweitert_1202 (20261202000480) n'est pas « an » — ordre de pose : la clé des garde-fous élargis D'ABORD,
+--       puis l'appel (sinon des éléments protégés sous AN tomberaient à Stufe 3).
+--  R6 · netz_echt_standard_frei (corps de 000500, UNE condition de plus) : faux si netz:schutz_erweitert_1202 n'est pas
+--       « an ». Si la clé des garde-fous est rééteinte APRÈS la décision, le défaut retombe à 1 (R5) au lieu de laisser à 3
+--       ce que seul le classifieur élargi protège. La clé est lue DANS le calcul mis en cache par netz_echt_frei_tx (une
+--       fois par transaction, comme le reste de la condition) : un changement de clé au milieu d'une transaction qui a déjà
+--       lu le cache n'est vu qu'à la transaction suivante. Le jumeau suit (schalter.standard_frei de netz_zwilling_verlauf_roh).
+-- Prérequis aussi : 20261202000480 (la clé netz:schutz_erweitert_1202 lue par R4 et R6).
 -- Mêmes signatures, mêmes droits. Une fonction neuve (netz_echt_frei_tx, service_role seul ; le nombre de fonctions
 -- netz_motor_% ne change pas). Aucune table, aucune donnée, aucun DELETE, DROP, TRUNCATE.
 -- PAIE : aucune table de Lohn, Urlaub, Abwesenheit, Zeitbefund, Stundenzettel n'est lue.
@@ -47,6 +55,23 @@ end;
 $$;
 revoke all on function public.netz_echt_frei_tx() from public, anon, authenticated;
 grant execute on function public.netz_echt_frei_tx() to service_role;
+
+-- R6 · netz_echt_standard_frei (corps de 20261202000500, une condition) --------------------------------------------------
+create or replace function public.netz_echt_standard_frei()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from public.netz_echt_entscheidung x where x.id = 1 and x.version is not null)
+     and exists (select 1 from public.netz_motor_einstellungen e
+                   join public.netz_steuerung_versionen v on v.version = e.version
+                  where e.id = 1 and (v.werte -> 'stufen_standard') = (public.netz_motor_werte() -> 'stufen_standard'))
+     and coalesce((select value->>'netz:schutz_erweitert_1202' from public.app_config where key='read_from'),'') = 'an';   -- M9 (02.12) restack r68 R6 : sans les garde-fous élargis (000480), le défaut ne monte pas à 3 (hier : sans)
+$$;
+revoke all on function public.netz_echt_standard_frei() from public, anon, authenticated;
+grant execute on function public.netz_echt_standard_frei() to service_role;
 
 -- R3 · netz_motor_stufe (corps de 20261202000500, une ligne) ----------------------------------------------------------
 create or replace function public.netz_motor_stufe(p_aktion text, p_ablauf text, p_nr int, p_signal text, p_simulation boolean default false)
@@ -213,6 +238,9 @@ begin
   end if;
   if public.netz_motor_schalter('netz:testmodus_1201') then   -- M9 (02.12) netz-echt-anwenden R4 : sous le testmodus FORCÉ, pas de passage en réel (hier : non vérifié)
     raise exception 'Testmodus erzwungen (netz:testmodus_1201): die Entscheidung wird nicht angewendet' using errcode = '55000';
+  end if;
+  if not (coalesce((select value->>'netz:schutz_erweitert_1202' from public.app_config where key='read_from'),'') = 'an') then   -- M9 (02.12) restack r68 R4 : les garde-fous élargis (000480) d'abord, sinon pas de Stufe 3 par défaut (hier : non vérifié)
+    raise exception 'Erst netz:schutz_erweitert_1202 einschalten — sonst fielen geschützte Elemente auf Stufe 3' using errcode = '55000';
   end if;
   if not public.netz_steuerung_an() then
     raise exception 'Die Steuerung des Netzes ist ausgeschaltet (netz:steuerung_1201): ohne sie kein Zurück in einem Klick' using errcode = '55000';

@@ -147,13 +147,28 @@ describe("NETZ · netz-echt-anwenden — R4 (000510) : la porte refuse sans netz
   });
 });
 
+describe("NETZ · netz-echt-anwenden — R4 (000510, restack r68) : la porte refuse sans netz:schutz_erweitert_1202", () => {
+  it("R4 : toutes les autres conditions remplies, clé des garde-fous élargis absente puis « aus » → 55000 (le message dit l'ordre de pose) ; rien écrit", async () => {
+    await H.schalter({ "netz:echt_anwenden_1202": "an" });
+    for (const wert of [null, "aus"]) {
+      if (wert) await H.schalter({ "netz:schutz_erweitert_1202": wert });
+      expect(await H.roh("select public.netz_echt_anwenden() r")).toMatch(/^55000 Erst netz:schutz_erweitert_1202 einschalten — sonst fielen geschützte Elemente auf Stufe 3/);
+    }
+    await H.schalter({ "netz:echt_anwenden_1202": "aus" });
+    expect((await H.eins("select count(*)::int n from public.netz_steuerung_versionen")).n).toBe(0);
+    expect((await H.eins("select version from public.netz_motor_einstellungen where id = 1")).version).toBe(1);
+    expect((await H.eins("select version from public.netz_echt_entscheidung where id = 1")).version).toBe(null);
+    expect((await H.eins("select public.netz_motor_testmodus() r")).r).toBe(true);
+  });
+});
+
 describe("NETZ · netz-echt-anwenden — ② clé AN : la décision devient UNE version ; défaut dynamique", () => {
   let nachher;
   beforeAll(async () => {
     // une proposition réelle d'AVANT (niveau 1, en attente) : R3a la fera tomber au premier passage réel
     await H.q(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, stufe, zustand, simuliert, erstellt_am)
       values ('erinnern:banc:alt', 'erinnern', 'pruefung_folge', 1, 'pruefung_folge:alt', 1, 'vorgeschlagen', false, now() - interval '2 days')`);
-    await H.schalter({ "netz:echt_anwenden_1202": "an" });
+    await H.schalter({ "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" });   // M9 (02.12) restack r68 : l'ordre de pose — les garde-fous élargis d'abord (R4) (hier : la clé echt seule)
     antwort = await H.roh("select public.netz_echt_anwenden() r");
     nachher = (await H.eins("select public.netz_motor_werte() r")).r;
   });
@@ -199,7 +214,8 @@ describe("NETZ · netz-echt-anwenden — ② clé AN : la décision devient UNE 
     const s = (a, n, sig = null) => r.filter((x) => x.a === a && x.n === n && x.s === sig);
     for (const x of [...s("pruefung_folge", 1), ...s("pruefung_folge", null), ...s("pruefung_folge", 2), ...s("unbekannt_spaeter", 1),
       ...s(null, null, "glocke:s98_qe"), ...s("qm_jahresbewertung", 1, "glocke:s98_qe")]) expect(x, J(x)).toMatchObject({ stufe: 3, gewollt: 3, schutz: null });
-    for (const x of [...s("angebot_kunde", 1), ...s("ausschreibung_angebot", 1)]) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, schutz: "kunde" });
+    for (const x of s("angebot_kunde", 1)) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, schutz: "kunde" });
+    for (const x of s("ausschreibung_angebot", 1)) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, schutz: "extra" });   // M9 (02.12) restack r68 : clé netz:schutz_erweitert_1202 AN (préalable R4) — ausschreibung_angebot est dans le schutz_extra du lot 000480, qui passe avant le motif « kunde » ; toujours plafonné à 1 (hier : « kunde », clé AUS)
     for (const x of s("lohn_monat", 1)) expect(x, J(x)).toMatchObject({ stufe: 0, schutz: "paie" });
     // une ligne posée sur un garde-fou reste plafonnée (setter : 22023 ; trigger : 1)
     await H.q("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'angebot_kunde', 'alle', 3)");
@@ -347,6 +363,7 @@ describe("NETZ · netz-echt-anwenden — ⑤ retour en un clic, ⑥ inverse", ()
     expect(await src("netz_echt_anwenden")).toBe(korpus(M05, "netz_echt_anwenden"));
     expect(await src("netz_motor_einstellungen_setzen")).toBe(korpus(lies("migrations", "20261201003900_netz_steuerung_6.sql"), "netz_motor_einstellungen_setzen"));
     expect((await H.eins("select count(*)::int n from pg_proc where proname = 'netz_echt_frei_tx'")).n).toBe(0);
+    expect(await src("netz_echt_standard_frei")).toBe(korpus(M05, "netz_echt_standard_frei"));   // M9 (02.12) restack r68 : R6 retirée, corps de 000500
     await db.exec(INV);
     expect(await src("netz_motor_stufe")).toBe(korpus(lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql"), "netz_motor_stufe"));
     expect(await src("netz_zwilling_verlauf_roh")).toBe(korpus(lies("migrations", "20261201004100_netz_testmodus_freigabe.sql"), "netz_zwilling_verlauf_roh"));
@@ -376,7 +393,7 @@ describe("NETZ · netz-echt-anwenden — ⑦ gleichlauf : moteur réel et jumeau
       await W.q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, funktion_id, traeger, frist, eroeffnet_am)
         values ('bauabnahme', 1, $1, 'motor', 'verwaltung', $2, '2026-10-01', '2026-10-01 08:00+00')`, [`r${i}`, VW]);
     }
-    await W.schalter({ "netz:echt_anwenden_1202": "an" });
+    await W.schalter({ "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" });   // M9 (02.12) restack r68 : les garde-fous élargis d'abord (R4) (hier : la clé echt seule)
     expect(await W.roh("select public.netz_echt_anwenden() r")).toMatchObject({ version: 2, schon_angewendet: false });
     gfLeute = (await W.eins("select public.netz_motor_empfaenger(4, null, $1::date)::text[] e", [TAGE[0]])).e;
     const mitternacht = async (tag) => (await W.eins("select to_char(($1::date::timestamp at time zone 'Europe/Berlin') at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') t", [tag])).t;
@@ -448,7 +465,8 @@ describe("NETZ · netz-echt-anwenden — ⑦ gleichlauf : moteur réel et jumeau
         update public.banc_zaehler set n = n + 1;
         return exists (select 1 from public.netz_echt_entscheidung x where x.id = 1 and x.version is not null)
            and exists (select 1 from public.netz_motor_einstellungen e join public.netz_steuerung_versionen v on v.version = e.version
-                        where e.id = 1 and (v.werte -> 'stufen_standard') = (public.netz_motor_werte() -> 'stufen_standard'));
+                        where e.id = 1 and (v.werte -> 'stufen_standard') = (public.netz_motor_werte() -> 'stufen_standard'))
+           and coalesce((select value->>'netz:schutz_erweitert_1202' from public.app_config where key='read_from'),'') = 'an';   -- M9 (02.12) restack r68 : le corps de 000510 (R6)
       end $f$`);
     const null0 = () => W.q("update public.banc_zaehler set n = 0");
     const n = async () => (await W.eins("select n from public.banc_zaehler")).n;

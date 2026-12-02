@@ -7,8 +7,9 @@
 //       reste à ≤ 1 pour les quatre actions (gewollt 3), la paie à 0 ; chaque élément sans garde-fou est à 3 ;
 //   (2) la catégorie rendue par netz_motor_stufe est celle écrite À LA MAIN dans la liste dorée (« extra » pour les
 //       5 ids du lot 000480) — jamais tirée du classifieur ;
-//   (3) clé AUS sous la même décision : des éléments que la liste dorée protège (jahresabschluss, le trou d'hier)
-//       retombent à 3 — la clé est bien le préalable bloquant du niveau 3 par défaut ;
+//   (3) clé AUS rééteinte APRÈS la décision (000510 R6 : netz_echt_standard_frei faux sans la clé) : le défaut retombe à 1,
+//       plus aucun élément à 3 (avant R6, jahresabschluss et d'autres tombaient à 3) ; AN le remonte ; (3bis) le cache R3 :
+//       la clé est lue une fois par transaction ; (0) l'appel refuse 55000 sans la clé (000510 R4) ;
 //   (4) netz_schutz_liste sous la décision : les éléments sans garde-fou y sont (Stufe 3, automatiques), jamais un
 //       élément que la liste dorée protège ;
 //   (5) les éléments que netz-echt-anwenden-1202-pglite juge « non protégés, Stufe 3 » (clé AUS dans ce banc) le
@@ -73,7 +74,7 @@ const urteile = async () => {
   return out;
 };
 
-let antwort;
+let antwort; let ohneSchutz;
 beforeAll(async () => {
   db = await weltAufbauen();
   await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
@@ -88,6 +89,9 @@ beforeAll(async () => {
   await q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
     ('pruefung_folge', 'Prüfung', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Prüfen","frist_werktage":0},{"nr":2,"funktion_id":"verwaltung","titel":"Nachfassen","frist_werktage":1}]'),
     ('qm_jahresbewertung', 'QM-Jahresbewertung', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Bewertung vorbereiten","frist_werktage":2}]')`);
+  // (0) sans la clé des garde-fous élargis, la porte refuse (000510 R4)
+  await schalter({ "netz:echt_anwenden_1202": "an" });
+  try { await q("select public.netz_echt_anwenden() r"); ohneSchutz = "kein Fehler"; } catch (e) { ohneSchutz = `${e.code} ${e.message}`; }
   // (1) l'ordre de la fiche 000480 : la clé AVANT le passage du niveau par défaut à 3
   await schalter({ [CLE]: "an", "netz:echt_anwenden_1202": "an" });
   try { antwort = (await q("select public.netz_echt_anwenden() r"))[0].r; } catch (e) { antwort = `${e.code} ${e.message}`; }
@@ -96,6 +100,7 @@ afterAll(async () => { await db?.close(); });
 
 describe("NETZ · décision du 02.12 (000500/000510) × garde-fous élargis (000480)", () => {
   it("(0) la décision est appliquée : version 2, réel, défaut 3 pour les quatre actions ; schutz_extra du réglage intact (vide)", async () => {
+    expect(ohneSchutz).toMatch(/^55000 Erst netz:schutz_erweitert_1202 einschalten/);
     expect(antwort, J(antwort)).toMatchObject({ version: 2, vorher_version: 1, schon_angewendet: false, testmodus: false });
     const w = (await eins("select public.netz_motor_werte() r")).r;
     expect(w).toMatchObject({ testmodus: false, stufe_max: 3, stufen_standard: { starten: 3, schliessen: 3, erinnern: 3, weitergeben: 3 } });
@@ -124,19 +129,44 @@ describe("NETZ · décision du 02.12 (000500/000510) × garde-fous élargis (000
     for (const id of ["jahresabschluss", "rechnung_verfolgung", "ust_bwa"]) expect(await stufe("starten", id, 2), id).toMatchObject({ stufe: 1, schutz: "extra" });
   });
 
-  it("(3) clé AUS, même décision : des éléments que la liste dorée protège retombent à 3 (le préalable bloquant) ; AN les ramène", async () => {
+  it("(3) clé AUS après la décision (000510 R6) : le défaut retombe à 1 — tout élément de la liste dorée à ≤ 1, la paie à 0, plus rien à 3 ; AN le remonte", async () => {
     await schalter({ [CLE]: "aus" });
+    expect((await eins("select public.netz_echt_standard_frei() r")).r).toBe(false);
     const r = await urteile();
-    const offen = r.filter(([, k, vier]) => k !== null && vier.some((x) => x.stufe === 3)).map(([el]) => el);
-    expect(offen).toContain("jahresabschluss");   // le trou d'hier (netz-schutz-erweitert (A))
-    expect(offen.length).toBeGreaterThan(0);
-    // sous AUS, rien de ce que la liste dorée laisse sans garde-fou ne change : toujours 3
-    expect(r.filter(([, k, vier]) => k === null && vier.some((x) => x.stufe !== 3)).map(([el]) => el)).toEqual([]);
-    await schalter({ [CLE]: "an" });
-    for (const el of offen) {
-      const [, a, n, k] = ELEMENTE.find(([e]) => e === el);
-      for (const akt of AKT) expect((await stufe(akt, a, n)).stufe, `${el} ${akt}`).toBe(k === "paie" ? 0 : 1);
+    // hier (avant R6) : jahresabschluss et d'autres éléments protégés seulement par le classifieur élargi tombaient à 3
+    const drei = r.filter(([, , vier]) => vier.some((x) => x.stufe > 1)).map(([el]) => el);
+    expect(drei).toEqual([]);
+    const falsch = [];
+    for (const [el, k, vier] of r) {
+      for (const [i, x] of vier.entries()) {
+        const soll = k === "paie" ? 0 : 1;
+        if (x.stufe !== soll || x.gewollt !== 1) falsch.push(`${el} ${AKT[i]} ${J(x)} ≠ stufe ${soll}, gewollt 1`);
+      }
     }
+    expect(falsch).toEqual([]);
+    // le moteur dit « réel, pas automatique » ; le jumeau perd le drapeau standard_frei
+    expect(await als("chefin", "select public.netz_echt_status() r")).toEqual({ echt: true, automatisch: false });
+    expect((await eins("select public.netz_zwilling_verlauf_roh(28, null) r")).r.schalter).not.toHaveProperty("standard_frei");
+    // la décision elle-même n'est pas touchée : rien écrit, la clé remise AN, le défaut 3 revient
+    expect((await eins("select version from public.netz_motor_einstellungen where id = 1")).version).toBe(2);
+    await schalter({ [CLE]: "an" });
+    expect((await eins("select public.netz_echt_standard_frei() r")).r).toBe(true);
+    const [el, a, n] = ELEMENTE.find(([, , , k]) => k === null);
+    for (const akt of AKT) expect(await stufe(akt, a, n), `${el} ${akt}`).toMatchObject({ stufe: 3, gewollt: 3, schutz: null });
+  });
+
+  it("(3bis) cache R3 : la clé est lue DANS le calcul mis en cache, une fois par transaction — un changement est vu à la transaction suivante", async () => {
+    const [, a, n] = ELEMENTE.find(([, , , k]) => k === null);
+    await schalter({ [CLE]: "an" });
+    await db.exec("begin");
+    try {
+      expect((await stufe("starten", a, n)).stufe).toBe(3);   // le cache de la transaction : vrai
+      await schalter({ [CLE]: "aus" });
+      expect((await stufe("starten", a, n)).stufe).toBe(3);   // même transaction : le cache tient (comme une écriture directe du réglage)
+    } finally { await db.exec("commit"); }
+    expect((await stufe("starten", a, n)).stufe).toBe(1);     // transaction suivante : la clé AUS est vue, défaut 1
+    await schalter({ [CLE]: "an" });
+    expect((await stufe("starten", a, n)).stufe).toBe(3);
   });
 
   it("(4) netz_schutz_liste sous la décision : les éléments sans garde-fou à 3 (automatiques), jamais un élément protégé", async () => {

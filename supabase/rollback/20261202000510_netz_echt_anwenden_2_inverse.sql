@@ -2,6 +2,7 @@
 -- INVERSE de 20261202000510_netz_echt_anwenden_2.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que netz:echt_anwenden_1202 est « an » (éteindre D'ABORD). Rend netz_motor_stufe et
 -- netz_echt_anwenden (20261202000500) et netz_motor_einstellungen_setzen (20261201003900) À L'OCTET, mêmes droits ;
+-- netz_echt_standard_frei (20261202000500) à l'octet (R6 : la clé netz:schutz_erweitert_1202 n'est plus lue) ;
 -- retire netz_echt_frei_tx. N'efface RIEN (aucune version, aucune donnée). À jouer AVANT l'inverse de 20261202000500.
 -- Attention : rendu au corps de 003900, netz_motor_einstellungen_setzen remplace de nouveau stufen_standard EN BLOC ;
 -- l'écran (globalSetzen) n'envoie que la clé changée sous la décision — revenir d'abord par netz_steuerung_zurueck.
@@ -216,5 +217,20 @@ end;
 $$;
 revoke all on function public.netz_echt_anwenden() from public, anon, authenticated;
 grant execute on function public.netz_echt_anwenden() to service_role;
+
+create or replace function public.netz_echt_standard_frei()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from public.netz_echt_entscheidung x where x.id = 1 and x.version is not null)
+     and exists (select 1 from public.netz_motor_einstellungen e
+                   join public.netz_steuerung_versionen v on v.version = e.version
+                  where e.id = 1 and (v.werte -> 'stufen_standard') = (public.netz_motor_werte() -> 'stufen_standard'));
+$$;
+revoke all on function public.netz_echt_standard_frei() from public, anon, authenticated;
+grant execute on function public.netz_echt_standard_frei() to service_role;
 
 drop function if exists public.netz_echt_frei_tx();

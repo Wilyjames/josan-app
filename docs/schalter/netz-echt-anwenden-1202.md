@@ -66,7 +66,12 @@ Sonst (und unter AUS, ohne jeden Aufruf) der Text von gestern, Byte für Byte. K
 ## Die Geste (M3), in dieser Reihenfolge
 0. Voraussetzungen (Stand Prod 02.12): `netz:motor_1201`, `netz:stufen_1201`, `netz:echtbetrieb_freigabe` AN,
    `netz:testmodus_1201` aus; **`netz:steuerung_1201` AN** (sonst 55000: ohne Steuerung kein Zurück in einem Klick).
-1. Schlüssel an:
+   **Zuerst `netz:schutz_erweitert_1202` AN** (20261202000480, die erweiterten §7-Schutzregeln) — sonst verweigert der Aufruf
+   55000 « Erst netz:schutz_erweitert_1202 einschalten — sonst fielen geschützte Elemente auf Stufe 3 » (000510 R4):
+   ```sql
+   update public.app_config set value = value || '{"netz:schutz_erweitert_1202": "an"}'::jsonb where key = 'read_from';
+   ```
+1. Danach der Schlüssel der Entscheidung an:
    ```sql
    update public.app_config set value = value || '{"netz:echt_anwenden_1202": "an"}'::jsonb where key = 'read_from';
    ```
@@ -87,6 +92,10 @@ Sonst (und unter AUS, ohne jeden Aufruf) der Text von gestern, Byte für Byte. K
 4. Schlüssel wieder AUS, **wenn gewollt**: `update public.app_config set value = value - 'netz:echt_anwenden_1202' where key = 'read_from';`
    Die Entscheidung bleibt in Kraft (sie hängt nicht am Schlüssel); der Aufruf antwortet wieder 55000. **Aber** der Text
    des Bildschirms fällt dann auf « schlägt nur vor » zurück. Empfehlung: **AN lassen** (der Aufruf ist idempotent).
+5. `netz:schutz_erweitert_1202` **AN lassen**. Wird er nach der Entscheidung wieder ausgeschaltet, wird
+   `netz_echt_standard_frei()` falsch (000510 R6): der Standard fällt auf **1** zurück (R5), nichts steht mehr auf 3 —
+   keine geschützte Stelle fällt auf 3. Wieder AN: Standard 3 ab der nächsten Transaktion. Die Entscheidung selbst
+   (Version, testmodus) bleibt unberührt.
 
 ## Rückweg
 - **In einem Klick** (Leitung, Bildschirm « Steuerung des Netzes » → « Zurücksetzen » auf `vorher_version`, oder als
@@ -125,6 +134,16 @@ Schlüssel; **vor** dem Inverse von 000500 zu spielen). Kein neuer Schlüssel.
   in ihrer Transaktion. Eine **direkte** Schreibung (service_role) mitten in einer Transaktion, die den Cache schon gelesen
   hat, wirkt erst ab der nächsten Transaktion (dem nächsten Lauf).
 - **R4**: `netz_echt_anwenden()` verweigert zusätzlich 55000, wenn `netz:stufen_1201` nicht « an » oder
-  `netz:testmodus_1201` « an » ist.
+  `netz:testmodus_1201` « an » ist — und (Restack r68, auf 20261202000480) wenn `netz:schutz_erweitert_1202` nicht « an » ist:
+  « Erst netz:schutz_erweitert_1202 einschalten — sonst fielen geschützte Elemente auf Stufe 3 ». Reihenfolge: Schutz-Schlüssel
+  AN, dann der Aufruf.
+- **R6** (Restack r68): `netz_echt_standard_frei()` (Körper von 000500, eine Bedingung mehr) ist falsch, solange
+  `netz:schutz_erweitert_1202` nicht « an » ist; der Schlüssel wird **in** der gecachten Bedingung gelesen
+  (`netz_echt_frei_tx`, einmal pro Transaktion — ein Umschalten mitten in einer Transaktion wirkt ab der nächsten). Fällt der
+  Schutz-Schlüssel nach der Entscheidung weg, gilt wieder Standard 1; der Zwilling folgt (`schalter.standard_frei` fehlt),
+  `netz_echt_status()` meldet `automatisch: false`. Das Inverse von 000510 gibt auch diesen Körper (000500) Byte für Byte zurück.
 - Bänke: `netz-echt-anwenden-1202-pglite` (R3: 32 Elemente in einer Transaktion = **1** Auswertung, ein Lauf = **1**; R4;
-  R2 Fusion + Cache), `src/modules/tagesbericht/__tests__/netz-steuerung-echt-1202.test.jsx` (R2 Bildschirm).
+  R2 Fusion + Cache), `src/modules/tagesbericht/__tests__/netz-steuerung-echt-1202.test.jsx` (R2 Bildschirm),
+  `src/lib/zwilling/__tests__/netz-echt-schutz-1202-pglite.test.js` (Restack r68: R4-Verweigerung ohne Schutz-Schlüssel;
+  Goldliste aus netz-schutz-erweitert unter der Entscheidung: geschützt ≤ 1, Lohn 0, frei 3; Schutz-Schlüssel danach AUS →
+  alles ≤ 1; Cache einmal pro Transaktion; `netz_schutz_liste`).
