@@ -16,7 +16,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
-  nachAlter, erstelltTag, naechsterAltWechsel, NETZ_ECHT_TEXT_LEITUNG, NETZ_ECHT_TEXT_BUERO, NETZ_ECHT_ALLES_TEXT_LEITUNG, NETZ_ECHT_ALLES_TEXT_BUERO } from "../netzVorschlaege.js";
+  nachAlter, erstelltTag, naechsterAltWechsel, NETZ_ECHT_TEXT_LEITUNG, NETZ_ECHT_TEXT_BUERO, NETZ_ECHT_ALLES_TEXT_LEITUNG, NETZ_ECHT_ALLES_TEXT_BUERO, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
 import NetzVerbindungen from "./NetzVerbindungen.jsx"; import NetzSteuerung from "./NetzSteuerung.jsx"; import { netzSteuerungAn } from "../schalter.js"; import NetzLeitung from "./NetzLeitung.jsx"; import { netzLeitungAn } from "../schalter.js"; import { netzEchtAnzeigeAn } from "../schalter.js"; import { netzEchtAllesAnzeigeAn } from "../schalter.js";   // M9 (02.12) netz-echt-anwenden : le texte suit l'état effectif du réseau (clé netz:echt_anwenden_1202) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201) (hier : sans) ; M9 (30.11) : « Verbindungen (Stufe) », la GF décide des liens ici (Leitung seule ; 42501 au serveur)
 
 const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
@@ -29,7 +29,7 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
  *  `start` : les propositions d'ouverture (bancs, rendu serveur) ; sans elles, la liste est lue au montage.
  *  `startStand` : le « Netz-Stand » d'ouverture (bancs) ; sans lui, la Leitung le lit au montage (le Büro jamais). */
 export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [], funktionen = [], ich = {}, repo = REPO, gesten = null,
-  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false, verbindungenRepo = undefined, steuerungRepo = undefined, leitungRepo = undefined, startEcht = null, steuerungOffen = false, einstufungOffen = false, oeffnenN = 0 } = {}) {   // M9 (02.12) netz-cockpit-1202 r2 (L5) : + oeffnenN (le Cockpit rouvre la Steuerung SANS remonter cet écran : un brouillon reste) (hier : sans)   // M9 (02.12) netz-cockpit-1202 : + steuerungOffen, einstufungOffen (le Cockpit ouvre la Steuerung pour « Automatik fortsetzen » ; hier : sans)   // M9 (02.12) netz-echt-anwenden : + startEcht (bancs : l'état { echt, automatisch } d'ouverture) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : + leitungRepo (bancs) (hier : sans) ;   // M9 (30.11) : `verbindungenRepo` (bancs) pour le bloc Verbindungen (hier : sans)
+  start = null, startStand = null, onGestartet = null, jetzt = null, startAltOffen = false, verbindungenRepo = undefined, steuerungRepo = undefined, leitungRepo = undefined, startEcht = null, steuerungOffen = false, einstufungOffen = false, oeffnenN = 0, steuerungHinweis = "" } = {}) {   // r3 (P2) : + steuerungHinweis (le message « Probelauf » du Cockpit, redit au-dessus de la Steuerung) (hier : sans)   // M9 (02.12) netz-cockpit-1202 r2 (L5) : + oeffnenN (le Cockpit rouvre la Steuerung SANS remonter cet écran : un brouillon reste) (hier : sans)   // M9 (02.12) netz-cockpit-1202 : + steuerungOffen, einstufungOffen (le Cockpit ouvre la Steuerung pour « Automatik fortsetzen » ; hier : sans)   // M9 (02.12) netz-echt-anwenden : + startEcht (bancs : l'état { echt, automatisch } d'ouverture) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : + leitungRepo (bancs) (hier : sans) ;   // M9 (30.11) : `verbindungenRepo` (bancs) pour le bloc Verbindungen (hier : sans)
   const altId = useId();
   const [uhr, setUhr] = useState(() => Date.now());   // l'horloge vivante (voir plus bas) ; `jetzt` (bancs) prime
   const [altOffen, setAltOffen] = useState(() => startAltOffen === true);
@@ -107,6 +107,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
 
   const eintrag = (v) => {
     const t = vorschlagText(v, { modelle, funktionen });
+    const nach = gestartetOhneEntscheidung(v.id);   // M9 (02.12) r3 : démarré, décision pas écrite — jamais relancé (hier : sans)
     return (
       <li key={v.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-netz-art={t.art} data-ablauf={v.ablauf_id || undefined}>
         <div className="tb-ablauf-titel"><span className="tb-ablauf-stand">{tt(ART_TEXT[t.art] || t.art)}</span>{" · "}{t.titel}</div>
@@ -114,12 +115,13 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
         {t.wenn ? <div className="tb-ablauf-name">{tt("Bedingung")}: {t.wenn}</div> : null}
         {t.art !== "starten" ? <div className="tb-hinweis">{tt("„Annehmen“ vermerkt nur die Entscheidung; den Schritt erledigt der laufende Ablauf.")}</div> : null}
         {t.vorlageFehlt ? <div className="tb-fehler">{tt("Die Vorlage dieses Ablaufs fehlt oder ist archiviert.")}</div> : null}
+        {nach ? <div className="tb-hinweis" data-netz-nachtragen="">{tt(NACHTRAGEN_TEXT)}</div> : null}
         {darfEntscheiden ? (
           <div className="tb-ablauf-aktion">
             <button type="button" className="tb-knopf" data-geste="annehmen" disabled={laeuft || t.vorlageFehlt}
               onClick={() => geste(() => annehmen({ vorschlag: v, modelle, funktionen, ich, gesten, repo }),
-                t.art === "starten" ? "Ablauf gestartet, Vorschlag angenommen." : "Vorschlag angenommen.")}>{tt("Annehmen")}</button>{" "}
-            <button type="button" className="tb-knopf" data-geste="verwerfen" disabled={laeuft}
+                t.art === "starten" ? "Ablauf gestartet, Vorschlag angenommen." : "Vorschlag angenommen.")}>{tt(nach ? NACHTRAGEN_KNOPF : "Annehmen")}</button>{" "}
+            <button type="button" className="tb-knopf" data-geste="verwerfen" disabled={laeuft || nach}
               onClick={() => geste(() => verwerfen({ vorschlag: v, repo }), "Vorschlag verworfen.")}>{tt("Verwerfen")}</button>
           </div>
         ) : null}
@@ -142,7 +144,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
           {stand.grund ? ` · ${tt(stand.grund)}` : ""}{stand.zahlen ? ` · ${stand.zahlen}` : ""}</p>
       ) : null}
       {darfEntscheiden ? <NetzVerbindungen modelle={modelle} repo={verbindungenRepo} /> : null}{/* M9 (30.11) : le bloc replié « Verbindungen (Stufe) », sous le Netz-Stand ; lu à l'ouverture seulement */}
-      {darfEntscheiden && netzSteuerungAn() ? <NetzSteuerung modelle={modelle} funktionen={funktionen} repo={steuerungRepo} startOffen={steuerungOffen === true} einstufungOffen={einstufungOffen === true} oeffnen={steuerungOffen === true ? oeffnenN : 0} einstufungOeffnen={einstufungOffen === true ? oeffnenN : 0} /> : null}{/* M9 (01.12) : « Steuerung des Netzes » (clé client zwilling:steuerung_1201 ; hier : rien) */}{darfEntscheiden && netzLeitungAn() ? <NetzLeitung modelle={modelle} funktionen={funktionen} repo={leitungRepo} /> : null}{/* M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201 ; hier : rien) */}
+      {darfEntscheiden && netzSteuerungAn() ? <NetzSteuerung modelle={modelle} funktionen={funktionen} repo={steuerungRepo} startOffen={steuerungOffen === true} einstufungOffen={einstufungOffen === true} oeffnen={steuerungOffen === true ? oeffnenN : 0} hinweis={steuerungHinweis} einstufungOeffnen={einstufungOffen === true ? oeffnenN : 0} /> : null}{/* M9 (01.12) : « Steuerung des Netzes » (clé client zwilling:steuerung_1201 ; hier : rien) */}{darfEntscheiden && netzLeitungAn() ? <NetzLeitung modelle={modelle} funktionen={funktionen} repo={leitungRepo} /> : null}{/* M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201 ; hier : rien) */}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {lesefehler ? (
         <p className="tb-fehler" role="alert">{tt(NETZ_GELESEN_NICHT)}{" "}

@@ -22,11 +22,12 @@ const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 // \bS\d{2,}\b, pt_[0-9a-z]+)
 const UUID = /\b[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\b/gi;
 const JETON = /\bpt_[0-9a-f]{12}\b/gi;
-const TECHNIK = /\b(?:starten|melden|beenden|funktion_folge):[^\s,;)]*/gi;
+// r3 (M3) : « starten: » & co. seulement EN TÊTE du texte et suivi d'un motif technique (S31, uuid, pt_…) ; jamais dans la prose
+const TECHNIK = /^\s*(?:starten|melden|beenden|funktion_folge):(?=S\d+|[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}|pt_[0-9a-f]{12})[^\s,;)]*/i;
 const SIGNAL = /:S\d+\b/g;
 /** M9 (02.12) : tout identifiant technique retiré d'un texte montré au Cockpit (défense en profondeur). */
 export function ohneTechnik(s) {
-  return txt(s).replace(UUID, "").replace(JETON, "").replace(TECHNIK, "").replace(SIGNAL, "").replace(/\bdarf_3\b/gi, "")
+  return txt(s).replace(TECHNIK, "").replace(UUID, "").replace(JETON, "").replace(SIGNAL, "").replace(/\bdarf_3\b/gi, "")
     .replace(/\s{2,}/g, " ").replace(/\s+([,.;:)])/g, "$1").replace(/[\s(:·,–-]+$/, "").trim();
 }
 
@@ -72,7 +73,7 @@ export const WIE_PUNKTE = Object.freeze([
   { ic: "👥", titel: "Wer", text: "Jeder Schritt gehört zu einer Aufgabe im Betrieb, z. B. Personalbüro. Das Netz gibt ihn an die Person, die diese Aufgabe heute hat." },
   { ic: "⏰", titel: "Wann", text: "Jeder Schritt hat eine Frist. Ist er zu spät, erinnert das Netz oder zeigt es dir unter „Probleme“." },
   { ic: "⚡", titel: "Was automatisch geht", text: "Einfache Dinge wie Erinnerungen und Weitergaben macht das Netz allein – aber nur, wenn die Automatik läuft und der Ablauf dafür freigegeben ist." },
-  { ic: "✋", titel: "Was bei dir bleibt", text: "Alles, was Menschen, Geld oder eine Unterschrift betrifft, fragt dich vorher. Lohn entscheidest immer du." },
+  { ic: "✋", titel: "Was bei dir bleibt", text: "Alles, was Menschen, Geld oder eine Unterschrift betrifft, fragt dich vorher." },   // r3 (P3) : « Lohn entscheidest immer du. » une seule fois, en bas (r2 : ici aussi)
 ]);
 
 /** La bannière : une phrase, une couleur (jetons du thème). */
@@ -105,7 +106,7 @@ export const FRAGE = Object.freeze({
   weiter_text: "Fortsetzen geht nur mit einem Probelauf über die letzten vier Wochen. Den startest du in der Expertenansicht unter „Steuerung des Netzes“. Wir öffnen sie für dich.",
   weiter_ok: "Zur Steuerung",
   // r2 : clé netz:echt_fortsetzen_1202 AN — le vrai travail, en un clic (netz_echt_fortsetzen)
-  weiter_an_text: "Danach arbeitet das Netz wieder automatisch – genau so, wie die Chefin es eingestellt hat. Lohn bleibt immer bei dir.",
+  weiter_an_text: "Danach arbeitet das Netz wieder automatisch – wie die Chefin es eingestellt hat (höchstens so automatisch, nie mehr). Lohn bleibt immer bei dir.",   // r3 (M3) (r2 : « genau so, wie … »)
   weiter_an_ok: "Ja, fortsetzen",
   weiter_fertig: "Fortgesetzt. Das Netz arbeitet wieder automatisch.",
   weiter_schon: "Die Automatik läuft schon so, wie die Chefin sie eingestellt hat.",
@@ -123,7 +124,12 @@ const funktionName = (id, funktionen) => {
   return f && txt(f.name) ? txt(f.name) : "";
 };
 const modell = (id, modelle) => liste(modelle).find((m) => istObj(m) && m.id === id) || null;
-const ablaufName = (id, modelle) => { const m = modell(id, modelle); return m && txt(m.name) ? txt(m.name) : ohneTechnik(id); };
+// r3 (M3) : sans modèle, un nom lisible (« _ » → espace, majuscule) ou « ein Ablauf » — jamais l'id brut
+export function lesbarerName(id) {
+  const t = ohneTechnik(id).replace(/[_#]+/g, " ").replace(/\s+/g, " ").trim();
+  return t && /[A-Za-zÄÖÜäöüß]{2}/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : "ein Ablauf";
+}
+const ablaufName = (id, modelle) => { const m = modell(id, modelle); return m && txt(m.name) ? txt(m.name) : lesbarerName(id); };
 const schritt = (id, nr, modelle) => { const m = modell(id, modelle); return m ? liste(m.schritte).find((s) => istObj(s) && Number(s.nr) === Number(nr)) || null : null; };
 const tagKurz = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(txt(iso)) ? `${txt(iso).slice(8, 10)}.${txt(iso).slice(5, 7)}.` : "");
 const PALIER = Object.freeze({ 2: "die Vertretung", 3: "die Leitung", 4: "die Geschäftsführung" });
@@ -145,6 +151,21 @@ export function erfolgText(karte, wahl, r) {
   if (z === "wartet") return { text: "Vorgemerkt. Das Netz führt es gleich aus.", fehler: false };
   if (z === "abgelehnt") return { text: "Abgelehnt. Es passiert nichts.", fehler: false };
   return { text: "Vermerkt.", fehler: false };
+}
+
+/** r3 (M3) : après ▶, les lignes nées après la décision restent « fragt vorher » — dit en une ligne (n éléments distincts). */
+export function nichtExaktText(liste_) {
+  const n = new Set(liste(liste_).filter((x) => istObj(x)).map((x) => `${txt(x.art)}|${txt(x.element)}`)).size;
+  if (!n) return "";
+  return n === 1 ? "1 Ablauf fragt weiterhin vorher." : `${n} Abläufe fragen weiterhin vorher.`;
+}
+/** r3 (000520, 6e passe) : sous la décision, un élément non classé (« neu ») reste ≤ 1 jusqu'à l'Einstufung. La ligne
+ *  « n neue Abläufe – bitte einstufen » (rien sous 1). `anzahl` = netz_schutz_einstufung().anzahl_offen (lue dans la lecture
+ *  groupée, seulement clé Einstufung « an »). */
+export function neueText(anzahl) {
+  const n = Number(anzahl);
+  if (!Number.isInteger(n) || n < 1) return "";
+  return n === 1 ? "1 neuer Ablauf – bitte einstufen" : `${n} neue Abläufe – bitte einstufen`;
 }
 
 /** r2 (L1) : « Was ist das hier? » suit l'état (automatique, fragt, test / pausé). */

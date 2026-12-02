@@ -66,7 +66,7 @@ describe("NETZ · Cockpit — rendu serveur", () => {
     for (const re of [/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i, /:S\d+/, /starten:/, /darf_3/, /Stufe/, /\bpt_[0-9a-f]/, /funktion_folge/, /Signal/, /Empfänger/])
       expect(cockpit, String(re)).not.toMatch(re);
     expect(sichtbar).not.toMatch(/urlaubsantrag:|tankbeleg:/);
-    expect(ohneTechnik("Start: starten:S31:plan · pt_0123456789ab 11111111-1111-4111-8111-111111111111")).toBe("Start");
+    expect(ohneTechnik("starten:S31:plan Start · pt_0123456789ab 11111111-1111-4111-8111-111111111111")).toBe("Start");   // r3 (M3) : « starten: » seulement en tête, suivi d'un motif technique
   });
 
 });
