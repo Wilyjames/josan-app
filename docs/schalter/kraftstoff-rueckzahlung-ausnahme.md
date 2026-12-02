@@ -23,7 +23,7 @@ L'ordre nomme quatre témoins, dont l'Einsatzleitung. Celle-ci n'a pas la vue «
 ## Einsatzleitung — témoin par la cloche (M9, 02.12)
 Demande M3 : l'Einsatzleitung reçoit la cloche de l'exception et celle du retour, en témoin. Elle n'a toujours pas la vue « fuel »
 (la borne de 33 vues ne monte pas) : sa cloche n'a donc PAS de cible d'écran (`ziel: null`), elle se lit dans la cloche seule.
-`ausnahmeZeugen()` (le droit de VOIR, `kraftstoff.ausnahme_zeuge`) ne change pas ; les cloches suivent `ausnahmeGlockenZeugen()`.
+`ausnahmeZeugen()` (le droit de VOIR, `kraftstoff.ausnahme_zeuge`) ne change pas ; les cloches suivent `ausnahmeGlockenZeugen()` — droit `kraftstoff.ausnahme_glocke` (hors catalogue ; standard chefin, teamleiter, qm, einsatzleiter) ; la cible d'écran suit la vue « fuel » du profil.
 
 ## Zurücknehmen — le retour (M9, 02.12 ; avant : « PAS DE RETOUR »)
 - Geste « Ausnahme zurücknehmen » dans le registre, sur chaque ligne, pour le **même cercle** que pour accorder (domaine
