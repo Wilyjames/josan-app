@@ -23,7 +23,7 @@ export const STUFE_TEXT = Object.freeze({ 0: "0 · Aus", 1: "1 · Vorschlagen", 
 export const AKTION_TEXT = Object.freeze({ starten: "Starten", schliessen: "Schließen", weitergeben: "Weitergeben", erinnern: "Erinnern" });
 export const PALIER_TEXT = Object.freeze({ erinnerung: "Erinnerung (Träger)", vertretung: "Vertretung", leitung: "Leitung", gf: "Geschäftsführung" });
 export const SCHUTZ_TEXT = Object.freeze({ paie: "Lohn", person: "Person", signatur: "Unterschrift", kunde: "Kunde", geld: "Geld",
-  irreversibel: "nicht umkehrbar", extra: "zusätzlicher Schutz", plan: "Wochenplan" });
+  irreversibel: "nicht umkehrbar", extra: "zusätzlicher Schutz", plan: "Wochenplan", neu: "neu — noch nicht eingestuft" });   // M9 (02.12) netz-schutz-erweitert : + neu (serveur, clé netz:schutz_erweitert_1202 AN : élément non classé) (hier : sans)
 export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
 

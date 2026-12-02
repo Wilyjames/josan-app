@@ -382,6 +382,20 @@ export const schutzListeRepository = Object.freeze({
   /** Les éléments sans garde-fou à Stufe ≥ 2 (ids, niveaux ; aucun uuid). → { stufen_an, anzahl, liste } */
   lesen() { return aufruf(SCHUTZ_LISTE_NICHT, (s) => s.rpc("netz_schutz_liste", {})); },
 });
+//  M9 (02.12) netz-schutz-erweitert · « EINSTUFUNG » (même clé client) : la lecture des éléments non classés et l'écriture
+//  versionnée d'UNE catégorie (serveur netz_schutz_einstufung / netz_schutz_einstufen, 20261202000480). « frei » exige
+//  bestaetigt = true (la confirmation écrite de l'écran). (hier : —)
+const EINSTUFUNG_NICHT = "Die Einstufung konnte nicht geladen werden.";
+const EINSTUFEN_NICHT = "Die Einstufung konnte nicht gespeichert werden.";
+export const einstufungRepository = Object.freeze({
+  /** → { an, anzahl_offen, offen: [{ art, element, version, schutz_jetzt }], klassen } */
+  lesen() { return aufruf(EINSTUFUNG_NICHT, (s) => s.rpc("netz_schutz_einstufung", {})); },
+  /** → { art, element, kategorie, version, schutz_jetzt } */
+  einstufen({ art, element, kategorie, version, bestaetigt = false, grund = null } = {}) {
+    return aufruf(EINSTUFEN_NICHT, (s) => s.rpc("netz_schutz_einstufen", { p_art: art || null, p_element: element || null, p_kategorie: kategorie || null,
+      p_version: Number.isInteger(version) ? version : null, p_bestaetigt: bestaetigt === true, p_grund: grund || null }));
+  },
+});
 
 // ------------------------------------------------------------
 //  M9 (01.12) netz-leitung-entscheid : ENTSCHEIDUNGEN DES MOTORS (serveur 20261201004200, clé netz:leitung_entscheid_1201 ;

@@ -27,6 +27,7 @@ const INV = lies("rollback", "20261201003100_netz_steuerung_inverse.sql");
 const INV_TOR = lies("rollback", "20261201003200_netz_steuerung_tor_inverse.sql");
 const TOR = lies("migrations", "20261201003200_netz_steuerung_tor.sql");
 const N13 = lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql");
+const N480 = fs.existsSync(path.join(process.cwd(), "supabase", "migrations", "20261202000480_netz_schutz_erweitert.sql")) ? lies("migrations", "20261202000480_netz_schutz_erweitert.sql") : "";   // M9 (02.12) netz-schutz-erweitert : netz_motor_stufe reposée (cache de l'instruction) (hier : absent)
 const MOTOR = ["20261201001000_netz_motor_grund.sql", "20261201001100_netz_motor_lauf.sql", "20261201001200_netz_motor_vorschlaege_lesen.sql",
   "20261201001300_netz_motor_schutz_stufen.sql", "20261201001400_netz_motor_lauf_reserven.sql"].map((f) => lies("migrations", f)).join("\n");
 const B = lies("migrations", "20261201001000_netz_motor_grund.sql") + lies("migrations", "20261201001100_netz_motor_lauf.sql");
@@ -104,7 +105,7 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
       "netz_steuerung_zurueck(integer,text)", "netz_steuerung_zurueck(integer,text,uuid)", "netz_steuerung_versionen()"];
     for (const f of fns) { expect(f, f.s).toMatchObject({ d: true, c: ['search_path=""'], anon: false }); expect(f.auth, f.s).toBe(rpc.includes(f.s)); }
     expect(MIG.replace(/--[^\n]*/g, "")).not.toMatch(/create or replace function public\.netz_motor_|\bdelete\s+from\b|\btruncate\b|\bdrop\s/i);
-    for (const [n, src] of [["netz_motor_stufe", N13], ["netz_motor_leitung", B]]) {
+    for (const [n, src] of [["netz_motor_stufe", N480.includes("create or replace function public.netz_motor_stufe(") ? N480 : N13], ["netz_motor_leitung", B]]) {   // M9 (02.12) netz-schutz-erweitert : le corps en vigueur = 000480 s'il la pose (hier : N13)
       expect((await eins(`select prosrc s from pg_proc where proname = $1`, [n])).s, n).toBe(koerper(src, n));
     }
     // 003200 : corps de 001300 + UNE ligne de garde, rien d'autre ; même signature, mêmes droits

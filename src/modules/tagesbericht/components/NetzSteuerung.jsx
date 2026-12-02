@@ -16,6 +16,7 @@ import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { steuerungRepository as SREPO, netzSchutzListeAn } from "../netzVorschlaege.js";   // M9 (02.12) netz-schutz-erweitert : + netzSchutzListeAn (hier : SREPO seul)
 import NetzSchutzListe from "./NetzSchutzListe.jsx";   // M9 (02.12) netz-schutz-erweitert : « Automatisch ohne Schutz » (hier : sans)
+import NetzSchutzEinstufung from "./NetzSchutzEinstufung.jsx";   // M9 (02.12) netz-schutz-erweitert : « Einstufung » (import statique : aucun chunk neuf) (hier : sans)
 import { simuliereEinstellung, simuliereEchtbetrieb } from "../../../lib/zwilling/reglerSimulation.js";   // M9 (01.12) netz-simulationsbericht (echt) : + simuliereEchtbetrieb (hier : simuliereEinstellung seul)
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, STEUERUNG_TEXT,
@@ -28,7 +29,7 @@ const diffText = (d) => (d === null || d === undefined ? "" : d > 0 ? ` (+${d})`
 /** @param {{ modelle?: object[], funktionen?: object[], repo?: object, start?: object | null, startVersionen?: object | null,
  *           startOffen?: boolean }} props */
 export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SREPO, start = null, startVersionen = null, startOffen = false,
-  schutzListe = undefined, schutzRepo = undefined } = {}) {   // M9 (02.12) netz-schutz-erweitert : + schutzListe (clé client netz:schutz_liste_1202 ; bancs), schutzRepo (bancs) (hier : sans)
+  schutzListe = undefined, schutzRepo = undefined, einstufungRepo = undefined } = {}) {   // M9 (02.12) netz-schutz-erweitert : + einstufungRepo (bancs) (hier : sans)   // M9 (02.12) netz-schutz-erweitert : + schutzListe (clé client netz:schutz_liste_1202 ; bancs), schutzRepo (bancs) (hier : sans)
   const basisId = useId();
   const [offen, setOffen] = useState(() => startOffen === true);
   const [verlauf, setVerlauf] = useState(() => start || null);
@@ -230,7 +231,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                   {gruppen.has(k) ? <div id={`${listeId}-${k}`}>{gruppeInhalt(k)}</div> : null}
                 </div>
               ))}
-              {(schutzListe === undefined ? netzSchutzListeAn() : schutzListe === true) ? <NetzSchutzListe modelle={modelle} repo={schutzRepo} /> : null}{/* M9 (02.12) netz-schutz-erweitert : bloc replié « Automatisch ohne Schutz » (clé client netz:schutz_liste_1202 ; hier : rien) */}
+              {(schutzListe === undefined ? netzSchutzListeAn() : schutzListe === true) ? <><NetzSchutzEinstufung modelle={modelle} repo={einstufungRepo} /><NetzSchutzListe modelle={modelle} repo={schutzRepo} /></> : null}{/* M9 (02.12) netz-schutz-erweitert : blocs repliés « Einstufung » et « Automatisch ohne Schutz » (clé client netz:schutz_liste_1202 ; hier : rien) */}
               <label className="tb-feld">
                 <span>{tt("Grund der Änderung (Pflicht)")}</span>
                 <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-steuerung-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />
