@@ -33,7 +33,7 @@ export default function TankBelegAkte({ anfrage: a, toast, onTeilHinzufuegen = n
   const dateien = belegDateien(b);
   const diff = belegDifferenz(b.belegBetrag, belegBasis(b));
   return (
-    <div className="mx-nk-sum mxb3-akte" data-anker="tank-beleg-akte">
+    <div className="mx-nk-sum mxb3-akte" data-anker="tank-beleg-akte" style={{ flexShrink: 0 }}>{/* M9 (02.12) css-hotfix P1 : enfant de .mx-sh-b (colonne flex qui défile) — ne s'écrase plus, défile avec la feuille */}
       <div>
         <small>{"Tankbeleg"}</small>
         <b>{b.belegBetrag != null ? euro(b.belegBetrag) : "eingereicht"}</b>

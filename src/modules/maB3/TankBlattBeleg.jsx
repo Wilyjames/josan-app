@@ -135,7 +135,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
             </span>
             <input ref={ref} type="file" accept="image/*,application/pdf" multiple hidden onChange={fotoWaehlen} />
           </label>
-          {fotos.length > 0 && <div className="mx-nk-sum">
+          {fotos.length > 0 && <div className="mx-nk-sum" style={{ flexShrink: 0 }}>
             {fotos.map((f, i) => (
               <div key={i + "|" + f.name} className="mxb3-datei">
                 <b>{f.name}</b>
@@ -161,7 +161,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
           {nullFrage && <div className="mx-sd-warn sm" role="alert" data-a="nullFrage"><span>{tt("Wirklich 0 € ? Der ganze Betrag wird deinem Konto belastet.")}</span></div>}{ocrLaeuft && <p className="mx-nk-h" data-ocr="laeuft">{tt("Beleg wird gelesen …")}</p>}
           {!ocrLaeuft && ocr != null && <p className="mx-nk-h" data-ocr="erkannt">{tt("Erkannt:")} <b>{euro(ocr)}</b>{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""} — {tt("nur ein Vorschlag, deine Eingabe zählt.")}</p>}
           {!ocrLaeuft && ungelesen.length > 0 && <div className="mx-sd-warn sm"><Ic d="M12 3 2 21h20zM12 10v5M12 18h.01" /><span>{ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span></div>}
-          {!ocrLaeuft && tickets.length > 0 && <div className="mx-nk-sum">
+          {!ocrLaeuft && tickets.length > 0 && <div className="mx-nk-sum" style={{ flexShrink: 0 }}>
             {tickets.map((t, i) => (
               <div key={i}>
                 <small>{t.datei}{t.seite ? ` · S.${t.seite}` : ""}</small>

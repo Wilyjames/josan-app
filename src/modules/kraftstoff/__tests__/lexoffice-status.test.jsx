@@ -158,7 +158,8 @@ describe("Lexoffice-Status · ⑤ Beleg à plusieurs Teile : une pastille et une
     const h = renderToStaticMarkup(<LexofficeStatus belegId="b-1" drole="kraftstoff" />);
     expect(h.indexOf("Teil 1: an Lexoffice gesendet")).toBeGreaterThan(-1);
     expect(h.indexOf("Teil 2: Wartet auf Freigabe")).toBeGreaterThan(h.indexOf("Teil 1:"));
-    expect((h.match(/An Lexoffice freigeben/g) || []).length).toBe(1);
+    expect((h.match(/>An Lexoffice freigeben<\/button>/g) || []).length).toBe(1);   // M9 (02.12) css-hotfix P2b : le bouton porte aussi aria-label « Teil 2: An Lexoffice freigeben » — on compte LE bouton
+    expect(h).toContain('aria-label="Teil 2: An Lexoffice freigeben"');
     expect(h).not.toMatch(/teil-[yz]/);
     sb.supabase.rpc.mockResolvedValueOnce({ data: { beleg_id: "b-1", teil_id: "teil-z", status: "wartet", schon: false }, error: null });
     await L.lexofficeFreigeben("b-1", "teil-z");
@@ -174,8 +175,8 @@ describe("Lexoffice-Status · ⑥ Bezeichnung et Betrag modifiables (payload Lex
     zeilen = [{ id: 1, beleg_id: "b-9", teil_id: null, status: "wartet_freigabe", betrag_gesendet: "48.50", betrag_aktuell: "48.50", beleg_datum: "2026-11-28", datei_ids: ["d"], bezeichnung: null, betrag_manuell: null, lexoffice_voucher_id: null }];
     await L.lexofficeZeilenLaden();
     const h = renderToStaticMarkup(<LexofficeStatus belegId="b-9" name="Probe Fahrerin" drole="kraftstoff" startFrage />);
-    expect(h).toContain('<label class="lbl">Bezeichnung<input class="inp" maxLength="80" value="Probe Fahrerin"/></label>');
-    expect(h).toContain('<label class="lbl">Betrag (€)<input class="inp" inputMode="decimal" value="48,50"/></label>');
+    expect(h).toContain('<label class="lbl" style="flex:2 1 16rem">Bezeichnung<input class="inp" maxLength="80" value="Probe Fahrerin"/></label>');   // M9 (02.12) css-feinschliff P3 : + style en ligne (hier : sans)
+    expect(h).toContain('<label class="lbl" style="flex:1 1 8rem">Betrag (€)<input class="inp" inputMode="decimal" value="48,50"/></label>');
     expect(h).toContain("Belegdatum 28.11.2026");
     expect(h).not.toContain("weicht vom geprüften Betrag ab");
     // une Bezeichnung / un Betrag déjà posés pré-remplissent ; l'écart au montant geprüft est dit
