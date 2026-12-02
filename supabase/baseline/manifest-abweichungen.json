@@ -2319,6 +2319,10 @@
       "koerper:netz_echt_alles_norm(p_text text)",
       "funktion:netz_echt_alles_lohn_modell(p_name text, p_schritte jsonb)",
       "koerper:netz_echt_alles_lohn_modell(p_name text, p_schritte jsonb)"
+    ],
+    "20261202000800": [
+      "funktion:netz_echt_fortsetzen()",
+      "koerper:netz_echt_fortsetzen()"
     ]
   },
   "jamais": {

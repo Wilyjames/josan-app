@@ -7,6 +7,8 @@
 //   · contraste AA (≥ 4,5:1 ; ≥ 3:1 pour le texte ≥ 18,66 px gras / 24 px) de chaque texte du Cockpit, mesuré sur le fond réel ;
 //   · UNE lecture groupée : 4 RPC du réseau au montage ;
 //   · la feuille « Wie funktioniert das? » s'ouvre et tient dans 320 px ; l'état vide « Alles erledigt 🎉 ».
+//   · r2 (P2) : barre de progression ≥ 3:1 sur sa piste, dans les deux thèmes ; bannière en 3 colonnes ; « Ja » / « Nein » sur
+//     une ligne ; la feuille d'aide n'a qu'UN bouton.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -69,7 +71,15 @@ const messen = () => {
     gemessen += 1; if (k < minK) minK = k;
     if (k < soll && !(btn && btn.disabled)) schwach.push(`${e.textContent.trim().slice(0, 40)} ${k.toFixed(2)}<${soll}`);
   }
-  return { scroll: d.scrollWidth - d.clientWidth, rechts, links, breite: window.innerWidth, klein, schwach, gemessen, unlesbar, minK,
+  // r2 (P2) : la barre (remplissage sur sa piste) ≥ 3:1 ; la bannière en 3 colonnes ; « Ja » / « Nein » sur une ligne
+  const kontrast = (a, b) => { const l1 = lum(a); const l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+  const balken = [...(c ? c.querySelectorAll("[data-cockpit-balken-voll]") : [])].map((v) => kontrast(rgb(getComputedStyle(v).backgroundColor), fond(v.parentElement)));
+  const zg = c ? c.querySelector("[data-cockpit='zahlen']") : null;
+  const zahlenZeilen = zg ? new Set([...zg.children].map((k) => Math.round(k.getBoundingClientRect().top))).size : 0;
+  const jaNein = [...(c ? c.querySelectorAll("[data-cockpit-karte='warten']") : [])].map((k) => {
+    const ja = k.querySelector("[data-cockpit-geste='ja']"); const nein = k.querySelector("[data-cockpit-geste='nein']");
+    return Math.abs(ja.getBoundingClientRect().top - nein.getBoundingClientRect().top) < 1; });
+  return { scroll: d.scrollWidth - d.clientWidth, rechts, links, breite: window.innerWidth, klein, schwach, gemessen, unlesbar, minK, balken, zahlenZeilen, jaNein,
     text: c ? c.innerText : "", rufe: [...window.__rufe] };
 };
 
@@ -90,6 +100,10 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
       if (m.klein.length) fehler.push(`${name}: cibles < 44 px ${JSON.stringify(m.klein)}`);
       if (m.schwach.length) fehler.push(`${name}: contraste ${m.schwach.join(" | ")}`);
       if (m.gemessen < 40) fehler.push(`${name}: trop peu de textes mesurés (${m.gemessen})`);
+      if (!m.balken.length || m.balken.some((k) => k < 3)) fehler.push(`${name}: barre < 3:1 ${JSON.stringify(m.balken.map((k) => k.toFixed(2)))}`);   // r2 (P2.1)
+      if (m.zahlenZeilen !== 1) fehler.push(`${name}: bannière sur ${m.zahlenZeilen} lignes`);   // r2 (P2.3) : 3 colonnes, même à 320 px
+      if (!m.jaNein.length || m.jaNein.some((x) => !x)) fehler.push(`${name}: « Ja » / « Nein » pas sur une ligne`);   // r2 (P2.4)
+      if (breite === 320 && was === "zu") console.log(`[cockpit] barre ${m.balken.map((k) => k.toFixed(2)).join("/")}:1 (${dark === "1" ? "sombre" : "clair"})`);
       expect(m.text.includes("Hier siehst du alle Abläufe im Betrieb")).toBe(was === "auf");
       expect(m.text).toContain("Das Netz arbeitet automatisch");
       expect(m.rufe.slice().sort()).toEqual(["netz_echt_status", "netz_leitung_lesen", "netz_steuerung_versionen", "tagesbericht_netz_vorschlaege_lesen"]);
@@ -101,6 +115,7 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
             punkte: document.querySelectorAll("[data-cockpit='wie'] li").length }; });
         if (b.rechts > 320.5 || b.links < -0.5 || b.scroll > 0) fehler.push(`${name}: feuille d'aide déborde ${JSON.stringify(b)}`);
         expect(b.punkte).toBe(5);
+        expect(await page.evaluate(() => document.querySelectorAll("[role='dialog'] button").length)).toBe(1);   // r2 (P3) : un seul bouton pour fermer
       }
       await page.close();
     }

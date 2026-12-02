@@ -52,7 +52,7 @@ export function einstufungFehler(r) {
 
 /** @param {{ modelle?: object[], repo?: object, startOffen?: boolean, start?: object | null, startWahl?: object | null, startFrage?: string | null }} props
  *  startWahl / startFrage : bancs seulement (la scène du navigateur montre une question ouverte). */
-export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRepository, startOffen = false, start = null, startWahl = null, startFrage = null } = {}) {
+export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRepository, startOffen = false, start = null, startWahl = null, startFrage = null, oeffnen = 0 } = {}) {   // M9 (02.12) netz-cockpit-1202 r2 (L5) : + oeffnen (hier : sans)
   const id = `${useId()}-einstufung`;
   const [offen, setOffen] = useState(() => startOffen === true);
   const [daten, setDaten] = useState(() => start || null);
@@ -67,6 +67,9 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
     if (istFehler(r)) { setFehler(tt(steuerungFehler(r).text)); return; }
     setFehler(null); setDaten(r);
   }, [repo]);
+  // M9 (02.12) netz-cockpit-1202 r2 (L5) : « Alles prüfen » rouvre, sans remontage — état ajusté au rendu (hier : sans)
+  const [oeffnenAlt, setOeffnenAlt] = useState(oeffnen);
+  if (oeffnen !== oeffnenAlt) { setOeffnenAlt(oeffnen); if (oeffnen) setOffen(true); }
   useEffect(() => {
     if (!offen || daten !== null || fehler) return undefined;
     let lebt = true;

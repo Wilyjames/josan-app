@@ -2542,6 +2542,16 @@
    "fiche": "docs/schalter/netz-echt-alles-1202.md",
    "migration": "20261202000520_netz_echt_alles.sql",
    "bemerkung": "02.12 (M9, lot netz-echt-alles, NOUVELLE décision écrite de la propriétaire, transmise par M3 : « active donc le niveau 3 de tous les Ablauf, c'est ça que je te demande... tu laisses juste la paie au niveau 1 »). AUS (clé absente) = public.netz_echt_alles_anwenden() répond 55000 avant toute autre lecture ; niveaux, verlauf, état de l'écran et versions à l'octet d'avant (la décision n'agit que sous la clé). AN = M3 appelle UNE fois netz_echt_alles_anwenden() (service_role), APRÈS netz_echt_anwenden() et avec netz:schutz_erweitert_1202 « an » (mêmes refus que 20261202000510) : UNE version de la Steuerung (wer « Eigentümerin, schriftliche Entscheidung 02.12 », grund = la citation) ; défaut 3 pour TOUT élément (Ablauf, étape, signal ; présent ou futur ; classé ou non) ; les garde-fous §7 (person, signatur, kunde, geld, plan, unumkehrbar, neu, extra) ne plafonnent plus ; SEULE la paie (table netz_schutz_klassen OU liste de mots) reste plafonnée, à 1 (suivie et proposée, jamais exécutée par le moteur). Plafonds 3 cloches / personne / jour, 10 / passage, R3a inchangés. Retour : netz_steuerung_zurueck(vorher_version) en un clic (la décision du 02.12 telle quelle) ; ou la clé AUS (effet immédiat). Clé client jumelle : la même (schalterAn, netzEchtAllesAnzeigeAn, avec netz:echt_anwenden_1202) — le texte de « Vorschläge des Netzes » dit « tout automatique, la paie seulement proposée » ; AUS = texte d'avant. Doit RESTER AN tant que la décision vaut. Comme toute clé netz:*, « an » fait refuser les inverses du réseau."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:echt_fortsetzen_1202",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-cockpit-1202.md",
+   "migration": "20261202000800_netz_echt_fortsetzen.sql",
+   "bemerkung": "02.12 (M9, lot netz-cockpit-1202 r2, décision du coordinateur M3) : AUS (clé absente) = public.netz_echt_fortsetzen() répond 55000 avant toute autre lecture, rien écrit ; le bouton ▶ « Automatik fortsetzen » du Cockpit garde l'explication + l'ouverture de la Steuerung. AN = la Leitung (netz_steuerung_leitung), après confirmation dans le Cockpit, remet en UNE version neuve (art zurueck, zurueck_auf = la version de décision, grund « Im Cockpit fortgesetzt ») l'instantané EXACT de la version de décision de la propriétaire (netz_echt_entscheidung.version ; ou, si 20261202000520 est posée, appliquée et sa clé an, netz_echt_alles.version si plus récente) ; aucun paramètre ; mêmes gardes que netz_echt_anwenden (clés préalables, R4) ; schutz_extra en union, lignes de niveau plafonnées par le garde-fou actuel (paie 0), une ligne née après la décision jamais remontée ; idempotente ({ schon_aktiv }) ; les pointeurs de décision suivent la version neuve (« in Kraft » de 000520 ; 000510 le reconnaît par l'instantané de la version en vigueur) ; netz_motor_uhr.echt_seit remis à nul (R3a : le passage réel suivant est un départ neuf, sans rattrapage ni salve). Clé client jumelle : la même (schalter.js, netzEchtFortsetzenAn). Comme toute clé netz:*, « an » fait refuser les inverses du réseau. RESTE AUS jusqu'au GO M3."
   }
  ]
 }

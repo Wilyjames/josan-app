@@ -5,7 +5,7 @@
 //
 //  CE FICHIER NE LIT RIEN ET N'ÉCRIT RIEN : il met en mots ce que l'écran a DÉJÀ lu (les dossiers et les modèles de
 //  l'onglet ; les propositions du réseau, les décisions du moteur, l'état réel/automatique, les versions de la Steuerung —
-//  les mêmes lectures que les blocs d'aujourd'hui). Aucun RPC neuf, aucune migration.
+//  les mêmes lectures que les blocs d'aujourd'hui). (r2 : le seul RPC neuf, netz_echt_fortsetzen, est appelé par l'écran.)
 //  Texte : allemand simple, sans jargon (ni Stufe, ni Signal, ni numéro d'étape, ni identifiant) ; toute forme d'uuid, de
 //  jeton « pt_… », de « starten:… » ou de « :S31 » est retirée avant l'affichage (ohneTechnik).
 //  Aucune horloge : `heute` (jour de Berlin) est donné par l'appelant.
@@ -17,20 +17,25 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (x) => (Array.isArray(x) ? x : []);
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 
-const UUID = /[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/gi;
-const JETON = /\bpt_[0-9a-z]+/gi;
+// M9 (02.12) r2 (L6, M3) : SEULS des motifs techniques ANCRÉS — une forme d'uuid entière, un jeton « pt_ » + 12 hex, un préfixe
+// « starten:… », « :S31 » collé ; ni les « _ », ni « S12 » seul, ni un mot du métier ne sont touchés (r1 : « _ » → espace,
+// \bS\d{2,}\b, pt_[0-9a-z]+)
+const UUID = /\b[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\b/gi;
+const JETON = /\bpt_[0-9a-f]{12}\b/gi;
 const TECHNIK = /\b(?:starten|melden|beenden|funktion_folge):[^\s,;)]*/gi;
-const SIGNAL = /:S\d+\b|\bS\d{2,}\b/g;
+const SIGNAL = /:S\d+\b/g;
 /** M9 (02.12) : tout identifiant technique retiré d'un texte montré au Cockpit (défense en profondeur). */
 export function ohneTechnik(s) {
   return txt(s).replace(UUID, "").replace(JETON, "").replace(TECHNIK, "").replace(SIGNAL, "").replace(/\bdarf_3\b/gi, "")
-    .replace(/_/g, " ").replace(/\s{2,}/g, " ").replace(/\s+([,.;:)])/g, "$1").replace(/[\s(:·,–-]+$/, "").trim();
+    .replace(/\s{2,}/g, " ").replace(/\s+([,.;:)])/g, "$1").replace(/[\s(:·,–-]+$/, "").trim();
 }
 
 export const COCKPIT_TEXT = Object.freeze({
   titel: "Cockpit",
   was_titel: "Was ist das hier?",
-  was_text: "Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Lohn entscheidest immer du.",
+  was_text: "Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“.",   // r2 (P3) : « Lohn entscheidest immer du. » une seule fois, en bas (r1 : ici aussi)
+  was_text_fragt: "Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz bringt jeden Schritt zur richtigen Person. Bevor es etwas tut, fragt es dich unter „Wartet auf dich“.",   // r2 (L1)
+  was_text_test: "Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Gerade ist Testbetrieb: Das Netz schlägt nur vor und macht nichts von allein. Was es tun möchte, steht unter „Wartet auf dich“.",   // r2 (L1)
   wie_link: "Wie funktioniert das?",
   lohn: "Lohn entscheidest immer du.",
   warten_titel: "Wartet auf dich",
@@ -57,7 +62,7 @@ export const COCKPIT_TEXT = Object.freeze({
 /** Les trois niveaux, en mots, avec un exemple chacun (jamais « Stufe »). */
 export const STUFEN = Object.freeze([
   { key: "auto", ic: "⚡", text: "Automatisch", beispiel: "z. B. Erinnerung an offenen Urlaubsantrag" },
-  { key: "fragt", ic: "🙋", text: "Fragt dich vorher", beispiel: "z. B. einen Ablauf abschließen" },
+  { key: "fragt", ic: "🙋", text: "Fragt dich vorher", beispiel: "z. B. alles mit Lohn oder Geld" },   // r2 (L1) : « abschließen » est à 3 sous la décision (r1 : « einen Ablauf abschließen »)
   { key: "lohn", ic: "💶", text: "Nur Lohn: immer du", beispiel: "Alles mit Geld/Lohn bestätigst du selbst" },
 ]);
 
@@ -75,13 +80,14 @@ export const STATUS = Object.freeze({
   auto: { farbe: "ok", ic: "🟢", satz: "Das Netz arbeitet automatisch" },
   fragt: { farbe: "warn", ic: "🟠", satz: "Das Netz arbeitet – es fragt dich vorher" },
   test: { farbe: "warn", ic: "🟠", satz: "Testbetrieb – es passiert nichts von allein" },
-  pausiert: { farbe: "neutral", ic: "⏸", satz: "Pausiert" },
+  pausiert: { farbe: "neutral", ic: "⏸️", satz: "Pausiert" },   // r2 (P3) : présentation emoji, même taille que 🟢 / 🟠
   unbekannt: { farbe: "neutral", ic: "⚪", satz: "Der Stand des Netzes ist gerade nicht lesbar" },
 });
 
 export const KNOPF_TEXT = Object.freeze({
-  pause: { ic: "⏸", text: "Automatik pausieren", unter: "Das Netz macht nichts mehr von allein, bis du fortsetzt." },
-  weiter: { ic: "▶", text: "Automatik fortsetzen", unter: "Das Netz arbeitet wieder automatisch." },
+  pause: { ic: "⏸️", text: "Automatik pausieren", unter: "Das Netz macht nichts mehr von allein. Alle Stufen gehen zurück auf ‚fragt vorher‘." },   // r2 (M1)
+  weiter: { ic: "▶️", text: "Automatik fortsetzen", unter: "Öffnet die Einstellungen." },   // r2 (M1) : clé netz:echt_fortsetzen_1202 AUS
+  weiter_an: { ic: "▶️", text: "Automatik fortsetzen", unter: "Stellt die Automatik so wieder her, wie die Chefin sie eingestellt hat; Lohn bleibt bei dir." },   // r2 (M1) : clé AN
   pruefen: { ic: "🔍", text: "Alles prüfen", unter: "Zeigt, welche Abläufe automatisch laufen dürfen." },
   experten: { ic: "🛠", text: "Expertenansicht", unter: "Zeigt alle Einstellungen und Listen wie bisher." },
 });
@@ -98,6 +104,13 @@ export const FRAGE = Object.freeze({
   weiter_titel: "Automatik fortsetzen?",
   weiter_text: "Fortsetzen geht nur mit einem Probelauf über die letzten vier Wochen. Den startest du in der Expertenansicht unter „Steuerung des Netzes“. Wir öffnen sie für dich.",
   weiter_ok: "Zur Steuerung",
+  // r2 : clé netz:echt_fortsetzen_1202 AN — le vrai travail, en un clic (netz_echt_fortsetzen)
+  weiter_an_text: "Danach arbeitet das Netz wieder automatisch – genau so, wie die Chefin es eingestellt hat. Lohn bleibt immer bei dir.",
+  weiter_an_ok: "Ja, fortsetzen",
+  weiter_fertig: "Fortgesetzt. Das Netz arbeitet wieder automatisch.",
+  weiter_schon: "Die Automatik läuft schon so, wie die Chefin sie eingestellt hat.",
+  weiter_fehler: "Fortsetzen ging gerade nicht (vielleicht fehlt eine Freigabe). Die Expertenansicht ist geöffnet: „Steuerung des Netzes“.",
+  kein_recht: "Das geht gerade nicht: keine Berechtigung.",
   folgen_titel: "Nicht mehr verfolgen?",
   folgen_text: "Der Schritt wird geschlossen. Offene Erinnerungen dazu entfallen.",
   folgen_ok: "Ja, schließen",
@@ -115,6 +128,32 @@ const schritt = (id, nr, modelle) => { const m = modell(id, modelle); return m ?
 const tagKurz = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(txt(iso)) ? `${txt(iso).slice(8, 10)}.${txt(iso).slice(5, 7)}.` : "");
 const PALIER = Object.freeze({ 2: "die Vertretung", 3: "die Leitung", 4: "die Geschäftsführung" });
 
+export const VERMERKT_FOLGE = "Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf.";
+
+/** r2 (B1, L2, M3) : le message après « Ja » / « Nein », d'après ce que le serveur a RENDU (jamais plus que ce qui s'est passé).
+ *  → { text, fehler } */
+export function erfolgText(karte, wahl, r) {
+  if (wahl === "nein") return { text: "Abgelehnt. Es passiert nichts.", fehler: false };
+  if (karte && karte.quelle === "vorschlag") {
+    if (r && r.gestartet) return { text: "Gestartet. Der Ablauf läuft.", fehler: false };
+    return { text: "Vermerkt. Den Schritt erledigt der laufende Ablauf.", fehler: false };
+  }
+  const z = txt(r && r.zustand);
+  if (z === "ausgefuehrt") return { text: "Erledigt. Danke!", fehler: false };
+  if (z === "kein_empfaenger") return { text: "Nicht ausgeführt: Gerade ist niemand da, der das bekommen kann. Bitte in der Expertenansicht prüfen.", fehler: true };
+  if (z === "hinfaellig") return { text: "Nicht mehr nötig – das hatte sich schon erledigt.", fehler: false };
+  if (z === "wartet") return { text: "Vorgemerkt. Das Netz führt es gleich aus.", fehler: false };
+  if (z === "abgelehnt") return { text: "Abgelehnt. Es passiert nichts.", fehler: false };
+  return { text: "Vermerkt.", fehler: false };
+}
+
+/** r2 (L1) : « Was ist das hier? » suit l'état (automatique, fragt, test / pausé). */
+export function wasText(status) {
+  if (status === "auto") return COCKPIT_TEXT.was_text;
+  if (status === "fragt") return COCKPIT_TEXT.was_text_fragt;
+  return COCKPIT_TEXT.was_text_test;
+}
+
 /** Une proposition du réseau (tagesbericht_netz_vorschlaege_lesen) → une carte « Wartet auf dich ». */
 export function vorschlagKarte(v, { modelle = [], funktionen = [] } = {}) {
   const t = vorschlagText(v, { modelle, funktionen });
@@ -122,9 +161,10 @@ export function vorschlagKarte(v, { modelle = [], funktionen = [] } = {}) {
   const s = schritt(v.ablauf_id, v.nr, modelle);
   let satz; let jaFolge;
   if (t.art === "starten") { satz = `„${name}“ starten`; jaFolge = "Dann wird der Ablauf gestartet."; }
-  else if (t.art === "melden") { satz = `„${s && txt(s.titel) ? txt(s.titel) : name}“ als erledigt vermerken`; jaFolge = "Dann wird der Schritt als erledigt vermerkt."; }
-  else if (t.art === "beenden") { satz = `„${name}“ abschließen`; jaFolge = "Dann wird der Ablauf als abgeschlossen vermerkt."; }
-  else { satz = `„${name}“ prüfen`; jaFolge = "Dann wird der Vorschlag angenommen."; }
+  // r2 (B1, M3) : « Ja » sur melden / beenden ne fait QUE passer la proposition à « angenommen » ; le dossier n'est pas touché
+  else if (t.art === "melden") { satz = `„${s && txt(s.titel) ? txt(s.titel) : name}“ als erledigt vermerken`; jaFolge = VERMERKT_FOLGE; }
+  else if (t.art === "beenden") { satz = `„${name}“ abschließen`; jaFolge = VERMERKT_FOLGE; }
+  else { satz = `„${name}“ prüfen`; jaFolge = VERMERKT_FOLGE; }
   return Object.freeze({ key: `v:${txt(v.id)}`, quelle: "vorschlag", roh: v, ic: t.art === "starten" ? "🚀" : t.art === "beenden" ? "🏁" : "✔️",
     satz: ohneTechnik(satz), ablauf: ohneTechnik(name), anlass: ohneTechnik(t.anlass), jaFolge, neinFolge: COCKPIT_TEXT.nein_folge,
     stufe: "fragt", jaGesperrt: !!t.vorlageFehlt, gesperrtText: t.vorlageFehlt ? COCKPIT_TEXT.vorlage_fehlt : "" });

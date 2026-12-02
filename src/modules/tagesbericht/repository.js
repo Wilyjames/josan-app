@@ -117,6 +117,12 @@ const GELESEN_NICHT = "Tagesbericht konnte nicht geladen werden.";
 const GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";
 const KONFLIKT_TEXT = "Ein anderes Gerät war schneller — bitte neu laden";
 const KEIN_RECHT_TEXT = "Keine Berechtigung";
+// M9 (02.12) netz-cockpit-1202 r2 : deux refus 55000 du réseau dits en mots simples, reconnus au message du serveur (hier : le
+// texte générique de l'appel pour tout 55000). Tout autre 55000 garde le texte générique, à l'identique.
+export const PROBELAUF_TEXT = "Dafür braucht es zuerst einen Probelauf (Simulation).";
+export const STEUERUNG_AUS_TEXT = "Die Steuerung ist ausgeschaltet.";
+const PROBELAUF = /nur mit Simulation|Ohne aktuelle Simulation/;   // netz_steuerung_zurueck (remonte), netz_steuerung_simulation_pruefen
+const STEUERUNG_AUS = /^Die Steuerung des Netzes ist ausgeschaltet/;   // netz_steuerung_leitung, netz_echt_anwenden
 // Les messages que Postgres ou PostgREST écrivent eux-mêmes (anglais) : jamais montrés tels quels.
 const TECHNIK = /^(permission denied|function .* does not exist|could not find|invalid input syntax|new row violates|null value in column|duplicate key|JWT|relation .* does not exist)/i;
 
@@ -146,6 +152,8 @@ export function fehlerAus(error, generisch = GELESEN_NICHT) {
   if (code === "22023") return { fehler: lesbar || generisch, code };
   // P0001 (raise sans code) : le message est celui d'une RPC de la maison ; le reste (PGRST…, 42883) reste générique.
   if (code === "P0001" && lesbar) return { fehler: lesbar, code };
+  if (code === "55000" && PROBELAUF.test(roh)) return { fehler: PROBELAUF_TEXT, code, probelauf: true, ...(/\bhebt\b/.test(roh) ? { hebt: true } : {}) };   // M9 (02.12) netz-cockpit-1202 r2 (hier : generisch)
+  if (code === "55000" && STEUERUNG_AUS.test(roh)) return { fehler: STEUERUNG_AUS_TEXT, code, steuerungAus: true };   // M9 (02.12) netz-cockpit-1202 r2 (hier : generisch)
   return { fehler: generisch, code };
 }
 

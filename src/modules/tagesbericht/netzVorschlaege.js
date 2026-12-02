@@ -373,6 +373,9 @@ export const steuerungRepository = Object.freeze({
     return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_steuerung_zurueck", simulation   // M9 (01.12) netz-steuerung-4 (3) : un retour qui remonte, avec sa simulation (hier : version, grund seuls)
       ? { p_version: version ?? null, p_grund: grund || null, p_simulation: simulation } : { p_version: version ?? null, p_grund: grund || null }));
   },
+  /** M9 (02.12) netz-cockpit-1202 r2 : « Automatik fortsetzen » — l'instantané exact de la décision de la propriétaire, une version
+   *  neuve (20261202000800, clé netz:echt_fortsetzen_1202 ; aucun paramètre). → { schon_aktiv, version, entscheidung } (hier : sans) */
+  fortsetzen() { return aufruf(STEUERUNG_GESPEICHERT_NICHT, (s) => s.rpc("netz_echt_fortsetzen", {})); },
 });
 
 // ------------------------------------------------------------
