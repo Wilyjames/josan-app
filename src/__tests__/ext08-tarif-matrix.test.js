@@ -119,6 +119,6 @@ describe("EXT-08 · Charte 4B : Klassen in styles.js, kein festes Weiß, kein !i
   });
   it("zeilenneutral : App.jsx 22520, styles.js 21440 Zeilen", () => {
     expect(APP.split("\n").length).toBe(22521);
-    expect(STYLES.split("\n").length).toBe(21441);
+    expect(STYLES.split("\n").length).toBe(21442); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
   });
 });

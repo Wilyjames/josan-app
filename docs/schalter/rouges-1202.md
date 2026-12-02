@@ -26,3 +26,18 @@ rapport au jour réel. Ce sont les bancs qui figeaient « aujourd'hui » au 01.1
 | netz-perf-1202 ⑤ | une mesure « nouveau » puis une « base » (pointe de charge : leitung 77 ms > 75) | deux tours alternés, le meilleur de chaque côté ; mêmes seuils |
 | vertretung ⑯ | 20 s (défaut) | 300 s |
 | netz-cockpit-1202-browser | goto 30 s, attentes 30 s | goto 120 s, attentes 90 s |
+
+## 3. styles.js — la feuille MOBIL-A (30.11) ferme le gabarit (ajout M3, 13:54Z)
+MOBIL-A (f0c191eabd) se pose APRÈS TABLET + QUALITAET (`+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS;`) et son import est la ligne
+21441. styles.js n'est PAS touché (audit visuel M3 : aucun conflit) ; les contrôles suivent l'ordre réel :
+- r311-responsive-gesamt : la feuille R3.1.1 reste la dernière du gabarit, avant TABLET, QUALITAET, MOBIL-A ; 21 441 lignes ;
+- wortlaut-507 ⑤ : l'annexe compte MOBIL-A ; r35 ①⑥ : la feuille finit par MOBIL-A, la dernière ligne est son import ;
+- hotfix-ecrans-bureau F4 : BUERO_ECRANS est la dernière pièce AVANT MOBIL-A ;
+- compteurs de lignes 21 440 → 21 441 (même cause, même valeur) : hotfix-1117, ext28 d2, k1sig ④, plan-bestaetigt-1021,
+  k1-inhaber-css, ext08, r355, r3638 startseite / dokumente-frisch / dokumente-ma-lesen, ui-bilanz, w2, ukn-bedarf, p99, st21.
+
+## 4. r3638-tempo ② (rouge sous UTC seulement)
+La borne « ≤ 50 % de la référence » mesure le coût de l'heure d'été de Berlin (setHours/setDate locaux de la référence).
+Sous un fuseau sans changement d'heure (UTC), la référence ne coûte presque rien et le cache ne peut pas faire 2× mieux.
+La borne de 50 % reste exigée sous Europe/Berlin (fuseau de l'app) ; sous un fuseau sans heure d'été, le banc exige
+« pas plus lent que 1,5 × ». Assertion d'égalité des résultats inchangée.

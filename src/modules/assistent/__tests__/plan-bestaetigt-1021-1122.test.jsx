@@ -137,7 +137,7 @@ describe("n°1021 · la forme", () => {
   it("App.jsx, styles.js, roles.js gardent leurs bornes ; l'hôte annonce et prête la confirmation aux deux fils", () => {
     const zeilen = (p) => readFileSync(p, "utf8").split("\n").length - 1;
     expect(zeilen("src/legacy/App.jsx")).toBe(22520);
-    expect(zeilen("src/styles.js")).toBe(21440);
+    expect(zeilen("src/styles.js")).toBe(21441);   // rouges-1202 : 21 440 + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(zeilen("src/lib/roles.js")).toBe(1901);
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app.split("planSchreibGemeldet(").length - 1).toBe(2);

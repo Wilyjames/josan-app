@@ -20,7 +20,7 @@ const L = S.split("\n");
 
 describe("W2 · Datumsleiste fixiert", () => {
   it("styles.js garde ses 21440 lignes (wc -l ; 21441 morceaux au split) (tout est posé en fin de ligne)", () => {
-    expect(L.length).toBe(21441);
+    expect(L.length).toBe(21442); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
   });
 
   it("au-dessus de 620 px, sans Kasten ouvert, la boîte ne capture plus le sticky, et l'en-tête colle sous la barre du haut", () => {

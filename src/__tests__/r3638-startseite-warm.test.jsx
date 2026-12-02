@@ -200,7 +200,7 @@ describe("⑦ Zeilen neutral", () => {
   it("App.jsx 22520, styles.js 21440, roles.js 1901", () => {
     const z = (f) => lies(f).split("\n").length - 1;
     expect(z("legacy/App.jsx")).toBe(22520);
-    expect(z("styles.js")).toBe(21440);
+    expect(z("styles.js")).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(z("lib/roles.js")).toBe(1901);
   });
 });

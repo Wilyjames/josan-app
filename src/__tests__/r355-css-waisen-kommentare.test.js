@@ -34,6 +34,6 @@ describe("R3.5.5 · styles.js : keine verwaisten Kommentar-Körper", async () =>
   });
 
   it("③ zeilenneutral", () => {
-    expect(fs.readFileSync(path.join(ROOT, "src/styles.js"), "utf8").split("\n").length - 1).toBe(21440);
+    expect(fs.readFileSync(path.join(ROOT, "src/styles.js"), "utf8").split("\n").length - 1).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
   });
 });

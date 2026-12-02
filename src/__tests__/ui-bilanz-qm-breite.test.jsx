@@ -39,7 +39,7 @@ describe("Lot UI · la feuille arrive, et en dernier", () => {
   });
   it("les fichiers comptés à la ligne ne bougent pas", () => {
     expect(APP.split("\n").length - 1).toBe(22520);
-    expect(lies("src/styles.js").split("\n").length - 1).toBe(21440);
+    expect(lies("src/styles.js").split("\n").length - 1).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(lies("src/styles/qualitaet.js").split("\n").length - 1).toBe(178);
   });
   it("aucune couleur en dur, aucun !important", () => {

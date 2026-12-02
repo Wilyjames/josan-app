@@ -303,7 +303,7 @@ describe("r3638 · dokumente-ma-lesen · Quelle", () => {
     expect(n("../../legacy/App.jsx")).toBe(22520);
     expect(n("../../components/MaDokument.jsx")).toBe(514);
     expect(n("../../modules/dateien/components/DokumentAnsicht.jsx")).toBe(1824);
-    expect(n("../../styles.js")).toBe(21440);
+    expect(n("../../styles.js")).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(n("../../lib/roles.js")).toBe(1901);
   });
 });
