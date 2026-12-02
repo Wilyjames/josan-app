@@ -625,3 +625,13 @@ export const NETZ_ECHT_FORTSETZEN_SCHALTER = "netz:echt_fortsetzen_1202";
 export function netzEchtFortsetzenAn() {
   try { return tagesberichtNetzAn() && schalterAn(NETZ_ECHT_FORTSETZEN_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (02.12) netz-vorschlaege-folgen : LES PROPOSITIONS SUIVENT LE NIVEAU EFFECTIF — clé `netz:vorschlaege_folgen_1202`, serveur
+ *  (netz_vorschlaege_folgen() et netz_automatik_heute(), 20261202000900) ET client, lue comme les autres clés du réseau. AN : le
+ *  Cockpit lit aussi netz_automatik_heute() — « Heute erledigt » compte les gestes du moteur et les propositions faites par le
+ *  réseau, « Läuft gerade » dit les étapes que le réseau suit lui-même. AUS : l'écran d'hier, octet pour octet, aucun appel.
+ *  docs/schalter/netz-vorschlaege-folgen-1202.md (hier : sans) */
+export const NETZ_VORSCHLAEGE_FOLGEN_SCHALTER = "netz:vorschlaege_folgen_1202";
+export function netzVorschlaegeFolgenAn() {
+  try { return tagesberichtNetzAn() && schalterAn(NETZ_VORSCHLAEGE_FOLGEN_SCHALTER) === true; } catch { return false; }
+}

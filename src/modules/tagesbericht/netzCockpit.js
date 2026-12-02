@@ -259,6 +259,18 @@ export function problemKarten({ laufend = [], leitung = null, modelle = [], heut
   return raus.map((p) => Object.freeze({ ...p, satz: p.art === "neu_laden" ? p.satz : ohneTechnik(p.satz) }));
 }
 
+/** M9 (02.12) netz-vorschlaege-folgen : un nombre de netz_automatik_heute() (entier ≥ 0), ou null (clé AUS : pas de lecture ;
+ *  lecture en erreur ; valeur illisible) — null ne change RIEN à l'écran d'hier. */
+export function automatikZahl(automatik, k) {
+  if (!istObj(automatik) || typeof automatik.fehler === "string") return null;
+  const n = automatik[k];
+  return typeof n === "number" && Number.isInteger(n) && n >= 0 ? n : null;
+}
+/** Ce que le réseau a fait LUI-MÊME aujourd'hui : gestes du moteur + propositions faites au niveau 3 (0 si rien lu). */
+export function automatikErledigt(automatik) {
+  return (automatikZahl(automatik, "motor_heute") || 0) + (automatikZahl(automatik, "vorschlaege_heute") || 0);
+}
+
 /** « Heute erledigt » : les étapes faites aujourd'hui (jour de Berlin) + les gestes du moteur exécutés aujourd'hui. */
 export function heuteErledigt({ laufend = [], leitung = null, heute = "" } = {}) {
   if (!heute) return 0;
@@ -292,7 +304,7 @@ export function statusAus({ echt = null, leitung = null, versionen = null } = {}
 }
 
 /** Tout le Cockpit, en mots. */
-export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null, echt = null, versionen = null, modelle = [], funktionen = [], heute = "", fehler = [] } = {}) {
+export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null, echt = null, versionen = null, modelle = [], funktionen = [], heute = "", fehler = [], automatik = null } = {}) {
   const status = statusAus({ echt, leitung, versionen });
   const testmodus = status === "test" || status === "pausiert" || (istObj(leitung) && leitung.testmodus === true);
   const warten = [
@@ -302,6 +314,6 @@ export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null,
   const laufen = liste(laufend).map(laufKarte).filter(Boolean);
   const probleme = problemKarten({ laufend, leitung, modelle, heute, fehler });
   return Object.freeze({ status, ...STATUS[status], warten, laufen, probleme,
-    zahlen: { erledigt: heuteErledigt({ laufend, leitung, heute }), warten: warten.length, probleme: probleme.length },
-    pauseZiel: pauseZiel(versionen) });
+    zahlen: { erledigt: heuteErledigt({ laufend, leitung, heute }) + automatikErledigt(automatik), warten: warten.length, probleme: probleme.length },
+    pauseZiel: pauseZiel(versionen), ...(automatikZahl(automatik, "laeuft") !== null ? { netzLaeuft: automatikZahl(automatik, "laeuft") } : {}) });
 }

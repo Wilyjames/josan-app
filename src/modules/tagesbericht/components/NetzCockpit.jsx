@@ -22,7 +22,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
-import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
+import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
 import { leitungFehler } from "../netzLeitung.js";
 import { steuerungFehler } from "../netzSteuerung.js";
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
@@ -71,7 +71,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
  *  `an` : les clés des blocs d'aujourd'hui (l'onglet les lit ; bancs). `start` : les lectures d'ouverture (bancs : aucune lecture). */
 export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
-  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, start = null, jetzt = null } = {}) {
+  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, start = null, jetzt = null } = {}) {
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
   const [fehler, setFehler] = useState([]);
@@ -91,6 +91,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       ["echt", an.echt, () => netzRepo.echtStatus()],
       ["versionen", an.steuerung, () => steuerungRepo.versionen()],
       ["einstufung", an.einstufung === true && an.steuerung === true, () => einstufungRepo.lesen()],   // r3 : « n neue Abläufe » (clé AUS : aucune lecture)
+      ["automatik", an.automatik === true && an.leitung === true, () => automatikRepo.heute()],   // M9 (02.12) netz-vorschlaege-folgen : ce que le réseau fait lui-même (clé AUS : aucune lecture)
     ].filter(([, ja]) => ja === true);
     const r = await Promise.all(teile.map(([, , f]) => Promise.resolve().then(f).catch(() => ({ fehler: "x", code: null }))));
     const neu = {}; const f = [];
@@ -99,7 +100,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       else neu[k] = r[i];
     });
     setDaten(neu); setFehler(f);
-  }, [an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, netzRepo, leitungRepo, steuerungRepo, einstufungRepo]);
+  }, [an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, an.automatik, netzRepo, leitungRepo, steuerungRepo, einstufungRepo, automatikRepo]);
   useEffect(() => {
     if (start) return undefined;
     let lebt = true;
@@ -110,7 +111,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const [uhr] = useState(() => Date.now());   // l'heure du montage (rendu pur) ; `jetzt` (bancs) prime
   const heute = berlinTag(new Date(jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : uhr));
   const sicht = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute,
-    vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen,
+    vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen, automatik: daten && daten.automatik,
     fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler]);
 
   // r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant ne font qu'UN appel) ; « läuft »
@@ -290,11 +291,12 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       )}
 
       {/* Läuft gerade */}
-      {!sicht.laufen.length ? leereZeile("🔄", T.laufen_titel, 0, T.laufen_leer, "laufen") : (
+      {!sicht.laufen.length && !sicht.netzLaeuft ? leereZeile("🔄", T.laufen_titel, 0, T.laufen_leer, "laufen") : (
         <div style={S.bereich} data-cockpit="laufen">
-          <h3 style={S.h}>🔄 {tt(T.laufen_titel)} ({sicht.laufen.length})</h3>
+          <h3 style={S.h}>🔄 {tt(T.laufen_titel)} ({sicht.laufen.length + (sicht.netzLaeuft || 0)})</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.laufen_was)}</p>
-          <ul style={S.raster}>
+          {sicht.netzLaeuft ? <p style={S.text} data-cockpit-netz-laeuft="">🤖 {tt("Das Netz verfolgt gerade selbst")} <b>{sicht.netzLaeuft}</b> {tt(sicht.netzLaeuft === 1 ? "Schritt" : "Schritte")} — {tt("es erinnert die zuständige Stelle und meldet sich, wenn etwas hängt.")}</p> : null}{/* M9 (02.12) netz-vorschlaege-folgen (clé AUS : rien) */}
+          {sicht.laufen.length ? <ul style={S.raster}>
             {sicht.laufen.map((l) => (
               <li key={l.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="laufen">
                 <p style={S.satz}>{l.name}{l.anlass ? ` · ${l.anlass}` : ""}</p>
@@ -310,7 +312,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
                 </div>
               </li>
             ))}
-          </ul>
+          </ul> : null}
         </div>
       )}
 

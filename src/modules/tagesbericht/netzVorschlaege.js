@@ -461,6 +461,13 @@ export const einstufungRepository = Object.freeze({
   },
 });
 
+/** M9 (02.12) netz-vorschlaege-folgen : ce que le réseau a fait LUI-MÊME aujourd'hui (des nombres) — clé
+ *  netz:vorschlaege_folgen_1202 (sinon 55000), Leitung seule. → { motor_heute, vorschlaege_heute, laeuft } | { fehler } */
+const AUTOMATIK_NICHT = "Was das Netz heute selbst erledigt hat, konnte nicht geladen werden.";
+export const automatikRepository = Object.freeze({
+  heute() { return aufruf(AUTOMATIK_NICHT, (s) => s.rpc("netz_automatik_heute", {})); },
+});
+
 // ------------------------------------------------------------
 //  M9 (01.12) netz-leitung-entscheid : ENTSCHEIDUNGEN DES MOTORS (serveur 20261201004200, clé netz:leitung_entscheid_1201 ;
 //  écran components/NetzLeitung.jsx, clé client netz:leitung_bildschirm_1201) (hier : sans). Deux portes SEULEMENT : la
