@@ -181,7 +181,7 @@ describe("NETZ · netz-echt-alles — ② la porte : refus, UNE version, idempot
     const r = await H.q(`select p.proname, p.prosecdef, p.proconfig, has_function_privilege('authenticated', p.oid, 'execute') auth,
         has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('service_role', p.oid, 'execute') srv
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'netz_echt_alles%' order by 1`);
-    expect(r.map((x) => x.proname)).toEqual(["netz_echt_alles_an", "netz_echt_alles_anwenden", "netz_echt_alles_frei", "netz_echt_alles_tx"]);
+    expect(r.map((x) => x.proname)).toEqual(["netz_echt_alles_an", "netz_echt_alles_anwenden", "netz_echt_alles_frei", "netz_echt_alles_lohn_gespeichert", "netz_echt_alles_lohnwort", "netz_echt_alles_tx"]);   // M9 (02.12) relecture M3 : + les deux aides de la paie (hier : quatre)
     for (const x of r) expect(x, J(x)).toMatchObject({ prosecdef: true, proconfig: ['search_path=""'], auth: false, anon: false, srv: true });
     expect(await H.eins(`select has_table_privilege('authenticated', 'public.netz_echt_alles', 'select') a, has_table_privilege('anon', 'public.netz_echt_alles', 'select') n,
         (select relrowsecurity from pg_class where oid = 'public.netz_echt_alles'::regclass) rls`)).toEqual({ a: false, n: false, rls: true });
@@ -348,8 +348,8 @@ describe("NETZ · netz-echt-alles — ⑦ R3 : une évaluation par transaction, 
         const v = (await H.eins(`select ${scans} ac`)).ac;
         const r = await H.eins(sql, p);
         const n = await H.eins(`select ${scans} ac, current_setting('josan.netz_echt_alles_lesungen', true) a, current_setting('josan.netz_echt_lesungen', true) e,
-          current_setting('josan.netz_schutz_lesungen', true) l`);
-        return { ac: n.ac - v, a: n.a, e: n.e, l: n.l, r };
+          current_setting('josan.netz_schutz_lesungen', true) l, current_setting('josan.netz_echt_alles_lohn_lesungen', true) p`);
+        return { ac: n.ac - v, a: n.a, e: n.e, l: n.l, p: n.p, r };
       } finally { await db.exec("commit"); }
     };
     const sql = `select count(*)::int n, count(*) filter (where (s ->> 'stufe')::int = 3)::int drei from (select public.netz_motor_stufe(k.aktion, e.a, e.n, null, false) s
@@ -357,7 +357,7 @@ describe("NETZ · netz-echt-alles — ⑦ R3 : une évaluation par transaction, 
     const klein = await zaehlen(sql, [J(ELEMENTE.slice(0, 20))]);
     const gross = await zaehlen(sql, [J(ELEMENTE)]);
     expect(gross.r.n).toBe(4 * 275);
-    for (const z of [klein, gross]) expect({ a: z.a, e: z.e, l: z.l }, J(z)).toEqual({ a: "1", e: "1", l: "1" });
+    for (const z of [klein, gross]) expect({ a: z.a, e: z.e, l: z.l, p: z.p }, J(z)).toEqual({ a: "1", e: "1", l: "1", p: "1" });   // p : la classe paie gardée (relecture M3 F2), UNE lecture
     expect(gross.ac).toBe(klein.ac);
     // un passage avec du travail : des étapes échues (paie, garde-fou, non classé) à juger
     for (const [i, a] of ["urlaub_antrag", "nachtrag", "banc_neu", "fahrzeug", "vorschuss", "banc_kunde"].entries()) {
@@ -370,6 +370,7 @@ describe("NETZ · netz-echt-alles — ⑦ R3 : une évaluation par transaction, 
     await H.q("select set_config('tb.heute', '2026-12-02', false)");
     expect((await H.eins("select count(*)::int n from public.netz_motor_aktionen")).n - a0, J(lauf.r)).toBeGreaterThan(1);
     expect(lauf.a, J(lauf)).toBe("1");
+    expect(lauf.p, J(lauf)).toBe("1");
     console.log(`⑦ ${gross.r.n} niveaux en une instruction : décision évaluée ${gross.a} fois, app_config ${gross.ac} lecture(s) (${klein.r.n} niveaux : ${klein.ac}) ; un passage : ${lauf.a}`);
   });
 });
@@ -387,6 +388,127 @@ describe("NETZ · netz-echt-alles — ⑧ le jumeau suit (schalter.alles)", () =
     expect(srv.some((x) => x.r.stufe === 1) && srv.some((x) => x.r.stufe === 3)).toBe(true);
     const ohne = { ...v, schalter: { ...v.schalter, alles: undefined } };
     expect(stufeVon(ohne, ein, { aktion: "starten", ablauf: "urlaub_antrag", nr: 1 }).stufe).toBe(0);
+  });
+});
+
+// ============================================================
+//  ⑪ RELECTURE M3 (02.12) — deux chemins par lesquels la paie atteignait 3 sous la décision, et la liste de mots :
+//   S2  F1 « extra » avant la paie : urlaub_antrag dans schutz_extra ⇒ ≤ 1 pour toutes les actions, jamais exécuté ;
+//   S3  F1 sur une étape et un signal : schritt:vorschuss#1, un signal de paie, une étape de paie ajoutée à jahresabschluss ⇒ ≤ 1 ;
+//   S9  F2 empreinte : les 10 Abläufe paie par la table seule, renommés « (2027) » (et leurs étapes retitrées) ⇒ ≤ 1 ;
+//   MOTS les mots de paie de la décision dans un élément créé après ⇒ ≤ 1 ; « Abrechnung Mitarbeiter », « Sonderzahlung » ⇒ paie ;
+//   le jumeau rend les mêmes niveaux (gleichlauf) ; AUS (clé retirée) : à l'octet de la base. Chaque cas dans une transaction
+//   annulée (le monde reste celui des blocs suivants).
+// ============================================================
+const S9 = ["arbeitsunfall", "auslagen", "austritt", "fahrzeug_schaden", "material_verlust", "neueinstellung", "projekt_controlling", "strafzettel", "tank_beleg_fehlt", "unterkunft_problem"];
+const WOERTER = ["Freie Tage beantragen", "Arbeitszeitnachweis", "Zeitausgleich", "Payroll", "Stempelzeiten", "Tagegeld", "Congés", "Fiche de paie", "Abrechnung Mitarbeiter", "Sonderzahlung"];
+const elementeVon = (ids) => ELEMENTE.filter((e) => ids.includes(e.a));
+async function inTx(welt, fn) {
+  await welt.exec("begin");
+  try { return await fn(); } finally { await welt.exec("rollback"); }
+}
+const extraSetzen = (W, liste) => W.q("update public.netz_motor_einstellungen set werte = werte || jsonb_build_object('schutz_extra', $1::jsonb) where id = 1", [J(liste)]);
+const umbenennen = (W) => W.q(`update public.tagesbericht_ablaeufe a set name = a.name || ' (2027)',
+    schritte = (select jsonb_agg(s || jsonb_build_object('titel', (s ->> 'titel') || ' (2027)') order by o) from jsonb_array_elements(a.schritte) with ordinality x(s, o))
+  where a.id = any ($1)`, [S9]);
+const woerterAnlegen = (W) => W.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte)
+  select 'banc_wort_' || o, w, 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Vorgang bearbeiten","frist_werktage":1}]'::jsonb from unnest($1::text[]) with ordinality u(w, o)
+  union all
+  select 'banc_wortschritt_' || o, 'Ablage', 1, jsonb_build_array(jsonb_build_object('nr', 1, 'funktion_id', 'verwaltung', 'titel', w, 'frist_werktage', 1)) from unnest($1::text[]) with ordinality u(w, o)`, [WOERTER]);
+const WORT_EL = WOERTER.flatMap((_, i) => [{ a: `banc_wort_${i + 1}`, n: null }, { a: `banc_wort_${i + 1}`, n: 1 }, { a: `banc_wortschritt_${i + 1}`, n: 1 }]);
+const jahresSchritt = (W) => W.q(`update public.tagesbericht_ablaeufe set schritte = schritte || '[{"nr":7,"funktion_id":"personal_lohn","titel":"Lohnsteuer und Sonderzahlungen zum Jahresende abstimmen","frist_werktage":1}]'::jsonb where id = 'jahresabschluss'`);
+/** niveaux (× 4 actions) d'une liste { a, n, s } en une instruction, avec le signal */
+const stufenMit = async (W, el) => (await W.eins(`select coalesce(jsonb_agg(jsonb_build_object('a', e.a, 'n', e.n, 's', e.s, 'k', k.k, 'r', public.netz_motor_stufe(k.k, e.a, e.n, e.s, false))
+    order by e.o, k.o), '[]'::jsonb) r from jsonb_to_recordset($1::jsonb) e(a text, n int, s text, o int)
+    cross join unnest(array['starten', 'schliessen', 'weitergeben', 'erinnern']) with ordinality k(k, o)`, [J(el.map((x, i) => ({ s: null, ...x, o: i })))])).r;
+/** le jumeau, sur le verlauf de CET instant (sel nul : les signaux en clair), contre le serveur */
+const zwilling = async (W, srv) => {
+  const v = (await W.eins("select public.netz_zwilling_verlauf_roh(28, null) r")).r;
+  const ein = einstellungVon(v, { werte: v.einstellungen.werte, stufen: v.stufen });
+  return srv.filter((x) => stufeVon(v, ein, { aktion: x.k, ablauf: x.a, nr: x.n, signal: x.s }, { stufenSchalter: v.schalter.stufen_an }).stufe !== x.r.stufe).map(J);
+};
+const hoechstens1 = (r) => r.filter((x) => !(x.r.stufe <= 1 && x.r.schutz === "paie")).map(J);
+
+describe("NETZ · netz-echt-alles — ⑪ relecture M3 : la paie gagne toujours (F1 extra, F2 empreinte, mots)", () => {
+  it("⑪ S2 (F1) : urlaub_antrag dans schutz_extra ⇒ Ablauf et étapes ≤ 1 (paie) pour les 4 actions ; un geste forcé « wartet » n'est pas exécuté ; jumeau = serveur", async () => {
+    const r = await inTx(db, async () => {
+      await extraSetzen(H, ["urlaub_antrag"]);
+      const srv = await stufenMit(H, elementeVon(["urlaub_antrag"]));
+      const id = (await H.eins(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, stufe, zustand, simuliert, faellig_ab, erstellt_am)
+        values ('starten:banc:extra_paie', 'starten', 'urlaub_antrag', 1, 'banc_extra', 3, 'wartet', false, now() - interval '1 hour', now()) returning id`)).id;
+      const aus = (await H.eins("select public.netz_motor_ausfuehren($1, 'motor') r", [id])).r;
+      const z = await H.eins("select stufe, zustand from public.netz_motor_aktionen where id = $1", [id]);
+      return { srv, aus, z, gl: await zwilling(H, srv) };
+    });
+    expect(r.srv.length).toBe(4 * elementeVon(["urlaub_antrag"]).length);
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.aus).toBe("vorgeschlagen");
+    expect(r.z).toEqual({ stufe: 1, zustand: "vorgeschlagen" });
+    expect(r.gl).toEqual([]);
+  });
+
+  it("⑪ S3 (F1) : schritt:vorschuss#1, le signal de paie ende:arbeitsunfall dans schutz_extra, une étape de paie ajoutée à jahresabschluss (extra du lot) ⇒ ≤ 1 ; jumeau = serveur", async () => {
+    const r = await inTx(db, async () => {
+      await extraSetzen(H, ["vorschuss#1", "ende:arbeitsunfall"]);
+      await jahresSchritt(H);
+      // le signal vu par le verlauf (un dossier ouvert le porte) : le jumeau le juge aussi
+      await H.q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, signal, herkunft, funktion_id, traeger, frist, eroeffnet_am)
+        values ('problem_baustelle', 1, 'banc_sig', 'ende:arbeitsunfall', 'motor', 'verwaltung', $1, '2026-12-10', now())`, [VW]);
+      const srv = await stufenMit(H, [{ a: "vorschuss", n: 1 }, { a: null, n: null, s: "ende:arbeitsunfall" }, { a: "jahresabschluss", n: 7 }]);
+      const frei = await stufenMit(H, [{ a: "jahresabschluss", n: 1 }]);   // une étape sans paie de jahresabschluss : 3 (extra ne plafonne plus)
+      return { srv, frei, gl: await zwilling(H, [...srv, ...frei]) };
+    });
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.frei.every((x) => x.r.stufe === 3 && x.r.schutz === "extra"), J(r.frei)).toBe(true);
+    expect(r.gl).toEqual([]);
+  });
+
+  it("⑪ S9 (F2) : les 10 Abläufe paie par la table seule, renommés « (2027) » (étapes retitrées aussi) ⇒ Ablauf et toutes les étapes ≤ 1 ; jumeau = serveur", async () => {
+    const r = await inTx(db, async () => {
+      await umbenennen(H);
+      const el = elementeVon(S9);
+      const srv = await stufenMit(H, el);
+      const klasse = await H.q("select e, public.netz_schutz_klasse('ablauf', e) k from unnest($1::text[]) e", [S9]);
+      return { srv, n: el.length, klasse, gl: await zwilling(H, srv) };
+    });
+    expect(r.klasse.every((x) => x.k === null), J(r.klasse)).toBe(true);   // l'empreinte est bien périmée (000480 : « neu »)
+    expect(r.srv.length).toBe(4 * r.n);
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.gl).toEqual([]);
+    console.log(`⑪ S9 : ${r.n} éléments (10 Abläufe renommés et leurs étapes) × 4 — tous ≤ 1, paie`);
+  });
+
+  it("⑪ MOTS : chaque mot de paie de la décision, dans un Ablauf ou une étape créés après ⇒ ≤ 1, paie ; « Abrechnung Mitarbeiter » et « Sonderzahlung » ⇒ paie (AUS : kunde, geld) ; jumeau = serveur", async () => {
+    const r = await inTx(db, async () => {
+      await woerterAnlegen(H);
+      const srv = await stufenMit(H, WORT_EL);
+      return { srv, gl: await zwilling(H, srv) };
+    });
+    expect(r.srv.length).toBe(4 * WORT_EL.length);
+    expect(hoechstens1(r.srv)).toEqual([]);
+    expect(r.gl).toEqual([]);
+    // la liste de 000480 (AUS) inchangée ; les mots de la décision, à part
+    const w = await H.q("select x, public.netz_schutz_wortliste(x) alt, public.netz_echt_alles_lohnwort(x) neu from unnest($1::text[]) x", [WOERTER]);
+    expect(w.find((x) => x.x === "Abrechnung Mitarbeiter").alt).toBe("kunde");
+    expect(w.find((x) => x.x === "Sonderzahlung").alt).toBe("geld");
+    expect(w.filter((x) => !x.neu).map((x) => x.x)).toEqual([]);
+    // pas de faux positif grossier : paiement, congestion, Freitag, une Abrechnung sans Mitarbeiter
+    const nein = await H.q("select x, public.netz_echt_alles_lohnwort(x) j from unnest(array['Paiement fournisseur', 'Congestion', 'Freitagsrunde', 'Nachtrag: vom Erkennen bis zur Abrechnung', 'Fotodokumentation']) x");
+    expect(nein.filter((x) => x.j).map((x) => x.x)).toEqual([]);
+  });
+
+  it("⑪ AUS (clé retirée, la décision n'est plus en vigueur) : les mêmes scénarios rendent À L'OCTET la base (sans 000520)", async () => {
+    const scenario = async (W, welt, mitCle) => inTx(welt, async () => {
+      if (mitCle) await W.q("update public.app_config set value = value - $1 where key = 'read_from'", [CLE]);
+      await extraSetzen(W, ["urlaub_antrag", "vorschuss#1", "ende:arbeitsunfall"]);
+      await umbenennen(W); await woerterAnlegen(W); await jahresSchritt(W);
+      return stufenMit(W, [...elementeVon(["urlaub_antrag", ...S9]), ...WORT_EL, { a: "vorschuss", n: 1 }, { a: null, n: null, s: "ende:arbeitsunfall" }, { a: "jahresabschluss", n: 7 }]);
+    });
+    const h = await scenario(H, db, true);
+    const b = await scenario(B, base, false);
+    expect(h.length).toBeGreaterThan(400);
+    expect(J(h)).toBe(J(b));
+    expect(h.some((x) => x.r.schutz === "extra" && x.r.stufe === 1)).toBe(true);   // AUS : extra plafonne à 1, comme hier
   });
 });
 
@@ -443,13 +565,13 @@ describe("NETZ · netz-echt-alles — ⑨ retour en un clic, ⑩ inverse", () =>
       netz_motor_stufe: "20261202000510_netz_echt_anwenden_2.sql", netz_motor_stufen_schutz: "20261201001300_netz_motor_schutz_stufen.sql",
       netz_motor_stufe_setzen: "20261201003400_netz_steuerung_4.sql", netz_motor_vorgang_oeffnen: "20261202000400_netz_perf_lauf.sql",
       netz_steuerung_zurueck: "20261201003700_netz_steuerung_5.sql", netz_zwilling_verlauf_roh: "20261202000500_netz_echt_anwenden.sql",
-      netz_echt_status: "20261202000500_netz_echt_anwenden.sql",
+      netz_echt_status: "20261202000500_netz_echt_anwenden.sql", netz_motor_schutz: "20261202000480_netz_schutz_erweitert.sql",
     };
     for (const [n, f] of Object.entries(avant)) {
       expect(await SRC(H, n), n).toBe(korpus(lies("migrations", f), n));
       expect(await SRC(H, n), n).toBe(await SRC(B, n));   // = la base (35c22e004f)
     }
-    expect((await H.eins("select count(*)::int n from pg_proc where proname like 'netz_echt_alles%'")).n).toBe(0);
+    expect((await H.eins("select count(*)::int n from pg_proc where proname like 'netz_echt_alles%'")).n).toBe(0);   // six fonctions neuves retirées
     expect((await H.eins("select count(*)::int n from public.netz_steuerung_versionen")).n).toBe(4);
     expect((await H.eins("select version from public.netz_echt_alles where id = 1")).version).toBe(3);
     // les droits d'avant, réémis à l'identique

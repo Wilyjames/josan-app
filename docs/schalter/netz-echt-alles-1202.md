@@ -37,6 +37,27 @@ eine Version **vor** ihr zurückgegangen, `netz:echt_alles_1202` ist « an » **
   unter 2 « vorgeschlagen » zurück; ein automatischer Start verlangt ≥ 2. **Der Motor führt bei Lohn nichts aus.**
 - Nur die Leitung (`netz_motor_entscheiden` « ja ») kann einen Lohn-Vorschlag ausführen — eine Netz-Geste (Erinnerung,
   Schritt schließen), nie eine Lohnberechnung.
+- **Hinweis für das Einschalten**: Sobald die Entscheidung AN ist, öffnet die Beobachtung **sofort** je offenem
+  Lohn-Vorgang einen verfolgten Schritt (vorher wurden Lohn-Schritte nie geöffnet). Die Leitung erhält dadurch eine
+  **Welle von Vorschlägen** — höchstens 25 pro Lauf (`max_aktionen_pro_lauf`), keine wird ausgeführt.
+
+## Lohn gewinnt immer (Relecture M3, 02.12)
+Unter der Entscheidung (nur dann; AUS: 000480 Byte für Byte) wird Lohn in `netz_motor_schutz` **vor allem anderen**
+geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), vor « neu » und jeder anderen Kategorie:
+- **F1 « extra »**: vorher gab 000480 « extra » zurück, bevor Lohn geprüft wurde; unter der Entscheidung deckelt « extra »
+  nicht mehr → `urlaub_antrag` in `schutz_extra`, `schritt:vorschuss#1` oder ein Lohn-Schritt in `jahresabschluss` liefen
+  auf 3. Jetzt: Lohn (Tabelle über Ablauf, Schritt oder Signal, gespeicherte Lohn-Klasse, Wortliste) gewinnt → ≤ 1.
+- **F2 Fingerabdruck**: eine gespeicherte Klasse « paie » in `netz_schutz_klassen` bleibt Lohn, auch wenn der
+  Fingerabdruck veraltet ist (Ablauf umbenannt, z. B. « (2027) »; Schritt umbenannt) — für den Ablauf, jeden seiner
+  Schritte und das Signal (`netz_echt_alles_lohn_gespeichert`, eine Lesung der Tabelle pro Anweisung, Zähler
+  `josan.netz_echt_alles_lohn_lesungen`). Lohn wird nie durch einen Fingerabdruck herabgestuft.
+- **Wortliste** (`netz_echt_alles_lohnwort`, nur unter der Entscheidung): freie(n) Tage, Zeitausgleich,
+  Arbeitszeitnachweis, Stempel(zeiten), Payroll, Tagegeld, Congé(s), (Fiche de) paie, Sonderzahlung, Abrechnung +
+  Mitarbeiter (nebeneinander: « Abrechnung Mitarbeiter », « Mitarbeiterabrechnung », « Abrechnung der Mitarbeiter »).
+  « Abrechnung Mitarbeiter » (vorher kunde) und « Sonderzahlung » (vorher geld) sind jetzt Lohn. `netz_schutz_wortliste`
+  (000480) bleibt unverändert.
+- Zwilling: `schutzVon` prüft unter `schalter.alles` Lohn vor « extra »; die Kategorie kommt vom Server
+  (`verlauf.schutz`), also mit Fingerabdruck-Regel und neuen Wörtern.
 
 ## Die Geste (M3), in dieser Reihenfolge
 0. Voraussetzungen: alles aus der Fiche `netz-echt-anwenden-1202.md` (Motor, Stufen, Echtbetrieb-Freigabe, Steuerung AN,
@@ -81,7 +102,7 @@ eine Version **vor** ihr zurückgegangen, `netz:echt_alles_1202` ist « an » **
 - **Inverse** (nie automatisch): 55000 solange der Schlüssel AN ist. Gibt `netz_motor_stufe` (000510),
   `netz_motor_stufen_schutz` (001300), `netz_motor_stufe_setzen` (003400), `netz_motor_vorgang_oeffnen` (000400),
   `netz_steuerung_zurueck` (003700), `netz_zwilling_verlauf_roh` und `netz_echt_status` (000500) Byte für Byte zurück,
-  entfernt die vier neuen Funktionen. Löscht **nichts**: Tabelle `netz_echt_alles`, alle Versionen bleiben.
+  `netz_motor_schutz` (000480), entfernt die sechs neuen Funktionen. Löscht **nichts**: Tabelle `netz_echt_alles`, alle Versionen bleiben.
 
 ## Zwilling, Kosten
 - `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):

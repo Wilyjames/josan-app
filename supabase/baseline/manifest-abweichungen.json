@@ -2310,7 +2310,11 @@
       "spalte:netz_echt_alles.id",
       "spalte:netz_echt_alles.version",
       "spalte:netz_echt_alles.vorher_version",
-      "tabelle:netz_echt_alles"
+      "tabelle:netz_echt_alles",
+      "funktion:netz_echt_alles_lohnwort(p_text text)",
+      "koerper:netz_echt_alles_lohnwort(p_text text)",
+      "funktion:netz_echt_alles_lohn_gespeichert(p_ablauf text, p_nr integer, p_signal text)",
+      "koerper:netz_echt_alles_lohn_gespeichert(p_ablauf text, p_nr integer, p_signal text)"
     ]
   },
   "jamais": {

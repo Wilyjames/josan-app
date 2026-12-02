@@ -4,7 +4,8 @@
 -- revenir aussi, si voulu, par netz_steuerung_zurueck sur la version d'avant). Rend À L'OCTET les corps d'avant :
 -- netz_motor_stufe (20261202000510), netz_motor_stufen_schutz (20261201001300), netz_motor_stufe_setzen (20261201003400),
 -- netz_motor_vorgang_oeffnen (20261202000400), netz_steuerung_zurueck (20261201003700), netz_zwilling_verlauf_roh et
--- netz_echt_status (20261202000500), avec leurs droits d'avant (réémis à l'identique). Retire les quatre fonctions neuves.
+-- netz_echt_status (20261202000500), netz_motor_schutz (20261202000480), avec leurs droits d'avant (réémis à l'identique).
+-- Retire les six fonctions neuves (netz_motor_schutz rendue d'abord : plus rien ne les appelle).
 -- N'efface RIEN : la table netz_echt_alles, ses lignes et toutes les versions de la Steuerung restent (inertes).
 -- =============================================================================
 do $g$
@@ -409,6 +410,69 @@ $$;
 revoke all on function public.netz_echt_status() from public, anon;
 grant execute on function public.netz_echt_status() to authenticated, service_role;
 
+-- netz_motor_schutz : le corps de 20261202000480, à l'octet
+create or replace function public.netz_motor_schutz(p_ablauf text, p_nr int, p_signal text)
+returns text
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_a public.tagesbericht_ablaeufe;
+  v_text text;
+  v_extra jsonb := public.netz_motor_werte() -> 'schutz_extra';
+  v_cache text := public.netz_schutz_cache(false);   -- M9 (02.12) netz-schutz-erweitert : clé et table lues une fois par instruction (hier : —)
+  v_wort text;   -- M9 (02.12) netz-schutz-erweitert : la liste de mots (hier : —)
+  v_klasse text;   -- M9 (02.12) netz-schutz-erweitert : le classement explicite (hier : —)
+begin
+  v_text := coalesce(p_ablauf, '') || ' ' || coalesce(p_signal, '');
+  if p_ablauf is not null and to_regclass('public.tagesbericht_ablaeufe') is not null then
+    select * into v_a from public.tagesbericht_ablaeufe a where a.id = p_ablauf;
+    if v_a.id is not null then
+      v_text := v_text || ' ' || coalesce(v_a.name, '') || ' '
+        || coalesce((select string_agg(coalesce(s ->> 'funktion_id', '') || ' ' || coalesce(s ->> 'titel', ''), ' ')
+                       from jsonb_array_elements(case when jsonb_typeof(v_a.schritte) = 'array' then v_a.schritte else '[]'::jsonb end) s
+                      where p_nr is null or (s ->> 'nr') = p_nr::text), '');
+    end if;
+  end if;
+  v_text := lower(v_text);
+  v_text := replace(replace(replace(replace(v_text, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
+  if jsonb_typeof(v_extra) = 'array' and exists (
+       select 1 from jsonb_array_elements_text(v_extra) x
+        where x in (p_ablauf, p_ablauf || '#' || p_nr::text, p_signal)) then
+    return 'extra';
+  end if;
+  if left(v_cache, 1) = 't' then   -- M9 (02.12) netz-schutz-erweitert : clé AN = la plus stricte de (table, liste de mots) ; AUS = les lignes d'hier ci-dessous, inchangées (hier : sans ce bloc)
+    if exists (select 1 from unnest(array['jahresabschluss', 'steuer_finanzamt', 'ust_bwa', 'rechnung_verfolgung', 'ausschreibung_angebot']) x
+                where x in (p_ablauf, p_ablauf || '#' || p_nr::text, p_signal)) then
+      return 'extra';   -- M9 (02.12) netz-schutz-erweitert : schutz_extra du lot, ajouté à celui du réglage (aucune écriture) (hier : —)
+    end if;
+    v_wort := public.netz_schutz_wortliste(v_text);
+    v_klasse := public.netz_schutz_klasse_von(p_ablauf, p_nr, p_signal);
+    return case when v_wort = 'paie' or v_klasse = 'paie' then 'paie'   -- la paie gagne toujours (niveau 0)
+                when v_wort is not null then v_wort                   -- mots §7 : garde-fou même si la table dit frei
+                when v_klasse = 'frei' then null                      -- SEUL chemin vers « sans garde-fou »
+                when v_klasse = 'unumkehrbar' then 'irreversibel'
+                else v_klasse end;                                    -- catégorie de la table, ou 'neu' (non classé)
+  end if;
+  if v_text ~ '(lohn|urlaub|abwesen|zeitbefund|stundenzettel|monatsabschluss|gehalts?|entgelt)' then return 'paie'; end if;
+  if v_text ~ '(krank|arbeitsunfaehig|ueberstund|mehrarbeit|vorschuss|spesen)'
+     or regexp_replace(v_text, 'hu\s*[-/+]\s*au([^a-z]|$)', 'hu_tuev\1', 'g') ~ '(^|[^a-z])au([^a-z]|$)' then return 'paie'; end if;   -- M9 (01.12) netz-steuerung-4 (7) : « HU-AU », « HU+AU » (et « HU - AU », « HU + AU ») échappent aussi à la paie, comme « HU/AU » ; « AU » seul, AU-Bescheinigung, Arbeitsunfähig… restent paie (hier : 'hu\s*/\s*au' — le seul « / »)
+  if v_text ~ '(wochenplan|plansperre|planversand)' or v_text ~ '(^|[^a-z])kw([^a-z]|$)' then return 'plan'; end if;   -- M9 (01.12) R4 : Wochenplan / Plansperre / KW = garde-fou « plan », niveau 1 au plus (hier : non couvert)
+  if v_text ~ '(abmahn|sanktion|kuendig|entlass|verwarn|einbehalt|retenue|neueinstellung|einstellung|bewerb|austritt|personalakte|disziplin)' then return 'person'; end if;
+  if v_text ~ '(unterschrift|unterschreib|signatur|signier)' then return 'signatur'; end if;
+  if v_text ~ '(kunde|auftraggeber|angebot|rechnung|nachtrag|ausschreibung|mahnung|lieferschein)' then return 'kunde'; end if;   -- M9 (01.12) R4 : + Lieferschein (hier : sans)
+  if v_text ~ '(zahlung|ueberweis|rueckzahl|auszahl|erstatt|bezahl|kaution|tank|strafzettel|bussgeld|koste[n]|bestellung|einkauf)' then return 'geld'; end if;
+  if v_text ~ '(loesch|storno|endgueltig|vernicht|abmeld|stilleg|verschrott|verkauf)' then return 'irreversibel'; end if;
+  return null;
+end;
+$$;
+revoke all on function public.netz_motor_schutz(text, int, text) from public, anon, authenticated;
+grant execute on function public.netz_motor_schutz(text, int, text) to service_role;
+
+drop function if exists public.netz_echt_alles_lohn_gespeichert(text, int, text);
+drop function if exists public.netz_echt_alles_lohnwort(text);
 drop function if exists public.netz_echt_alles_anwenden();
 drop function if exists public.netz_echt_alles_tx();
 drop function if exists public.netz_echt_alles_frei();

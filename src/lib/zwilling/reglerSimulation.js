@@ -126,9 +126,13 @@ export const allesFrei = (verlauf) => !!(verlauf && istObj(verlauf.schalter) && 
 /** La catégorie de garde-fou d'un geste (ablauf, nr, signal) : celle du serveur (verlauf.schutz) + schutz_extra. */
 export function schutzVon(verlauf, werte, ablauf, nr, signal) {
   const extra = Array.isArray(werte && werte.schutz_extra) ? werte.schutz_extra : [];
-  if (extra.some((x) => x != null && (x === ablauf || (nr != null && x === `${ablauf}#${nr}`) || x === signal))) return "extra";
   const s = (verlauf && istObj(verlauf.schutz)) ? verlauf.schutz : {};
   const teile = [nr != null ? s[`schritt:${ablauf}#${nr}`] ?? s[`ablauf:${ablauf}`] : s[`ablauf:${ablauf}`], signal ? s[`signal:${signal}`] : null];
+  // M9 (02.12) netz-echt-alles (relecture M3 F1) : sous la décision (schalter.alles), la paie GAGNE TOUJOURS — jugée avant « extra »,
+  // comme netz_motor_schutz de 20261202000520 ; la catégorie vient du serveur (verlauf.schutz : table, classe paie gardée malgré
+  // l'empreinte — F2 —, mots de paie de la décision) (hier : « extra » rendu avant la paie)
+  if (allesFrei(verlauf) && teile.includes("paie")) return "paie";
+  if (extra.some((x) => x != null && (x === ablauf || (nr != null && x === `${ablauf}#${nr}`) || x === signal))) return "extra";
   // M9 (02.12) netz-echt-anwenden F2 : sous la décision (standard_frei, qui exige netz:schutz_erweitert_1202 AN), un sujet ABSENT
   // de verlauf.schutz n'est pas classé : « neu » (≤ 1), comme netz_schutz_klasse_von — jamais le défaut 3 (hier : absent = aucun garde-fou)
   if (verlauf && istObj(verlauf.schalter) && verlauf.schalter.standard_frei === true) {
