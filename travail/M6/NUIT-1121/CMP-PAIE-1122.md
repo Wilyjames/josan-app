@@ -1108,3 +1108,7 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - Front t68-stg 00:54Z (smoke propre), t68-prod2 01:01Z, cmp IDENTIQUE, carte inchangée.
 - kraftstoff:lexoffice_1201 + kraftstoff:lexoffice_status_1201 AN (tag lexoffice-1202) : staging 01:08Z, prod 01:16Z, read_from 1324 (md5 fef5a7fa2b0e), cmp IDENTIQUE, 0 erreur. Trocken tant que LEXOFFICE_API_KEY absente.
 - Q-R annulé par la propriétaire (relayé M9) : rien n'avait été saisi ni posé.
+
+## 02.12 ~06:20Z — Décision écrite de la propriétaire (fenêtre M3) : niveau 3 pour tous les Abläufe, paie au niveau 1
+- Après explication des niveaux 0–3 (exemples starten / erinnern / schliessen / weitergeben) et des garde-fous : « active donc le niveau 3 de tous les Ablauf, c'est ça que je te demande... tu laisses juste la paie au niveau 1 ».
+- Remplace « les garde-fous restent au niveau 1 » (00:05Z). Lot demandé à M9 : 20261202000520, clé netz:echt_alles_1202 (version Steuerung tracée, réversible ; plafonds de cloches et R3a gardés ; paie = 1, jamais exécutée ; aucun calcul de paie modifié).
