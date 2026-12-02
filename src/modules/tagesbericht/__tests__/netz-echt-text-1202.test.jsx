@@ -63,7 +63,7 @@ describe("NETZ · texte de « Vorschläge des Netzes » — clé netz:echt_anwen
     const b = html(an, { darfEntscheiden: false, startEcht: { echt: true, automatisch: true } });
     expect(b).toContain(HINWEIS(NETZ_ECHT_TEXT_BUERO));
     expect(b.replace(HINWEIS(NETZ_ECHT_TEXT_BUERO), HINWEIS(ALT_B))).toBe(html(KARTE, { darfEntscheiden: false }));
-    expect(NETZ_ECHT_TEXT_LEITUNG).toBe("Das Netz läuft im Echtbetrieb: Abläufe starten und Schritte schließen automatisch. Geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei Ihnen.");
+    expect(NETZ_ECHT_TEXT_LEITUNG).toBe("Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch. Neue, noch nicht eingestufte Elemente schlägt das Netz nur vor; geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei Ihnen.");
     expect(NETZ_ECHT_TEXT_BUERO).toMatch(/bleiben bei der Geschäftsführung\.$/);
     expect(`${NETZ_ECHT_TEXT_LEITUNG}${NETZ_ECHT_TEXT_BUERO}`).not.toMatch(/[0-9a-f]{8}-/);
   });

@@ -29,6 +29,8 @@ declare
   v_gewollt int;
   v_schutz text;
   v_max int;
+  v_standard boolean := false;   -- M9 (02.12) netz-echt-anwenden (F2) : niveau tiré du défaut global (hier : —)
+  v_cache text := public.netz_schutz_cache(false);   -- M9 (02.12) netz-schutz-erweitert : read_from lu une fois par instruction (hier : —)
 begin
   select bool_or(s.stufe = 0) into v_null from public.netz_motor_stufen s
    where s.aktion in (p_aktion, 'alle')
@@ -48,13 +50,14 @@ begin
     if v_st is null then
       v_st := case when jsonb_typeof(w #> array['stufen_standard', p_aktion]) = 'number'
                    then greatest(0, least(case when (w #>> array['stufen_standard', p_aktion])::numeric::int > 1 then case when public.netz_echt_standard_frei() then 3 else 1 end else 1 end, (w #>> array['stufen_standard', p_aktion])::numeric::int)) else 1 end;   -- M9 (02.12) netz-echt-anwenden : le défaut global monte à 3 seulement sous la décision écrite appliquée et tracée dans la version en vigueur (netz_echt_standard_frei) ; sinon R5 (hier : least(1, …) toujours)
+      v_standard := true;   -- M9 (02.12) netz-echt-anwenden (F2) : la valeur vient du défaut global, pas d'une ligne (hier : —)
     end if;
   end if;
   v_gewollt := v_st;
   v_max := case when jsonb_typeof(w -> 'stufe_max') = 'number' then greatest(0, least(3, (w ->> 'stufe_max')::numeric::int)) else 1 end;
   v_st := least(v_st, v_max);
   -- la simulation (mode test) montre ce que les niveaux PROPOSÉS feraient : elle ne lit pas la clé ; le réel, si
-  if not coalesce(p_simulation, false) and not public.netz_motor_schalter('netz:stufen_1201') then
+  if not coalesce(p_simulation, false) and not (case when left(v_cache, 1) = 't' then substr(v_cache, 2, 1) = 't' else public.netz_motor_schalter('netz:stufen_1201') end) then   -- M9 (02.12) netz-schutz-erweitert : sous AN, la clé netz:stufen_1201 vient du cache de l'instruction (hier : netz_motor_schalter à chaque appel)
     v_st := least(v_st, 1);
   end if;
   v_schutz := public.netz_motor_schutz(p_ablauf, p_nr, p_signal);
@@ -62,6 +65,12 @@ begin
     v_st := 0;   -- M9 (01.12) R4 : la paie = niveau 0, rien, pas même proposé (verdrahtungKern.js SCHUTZ.paie) (hier : ramenée à 1)
   elsif v_schutz is not null then
     v_st := least(v_st, 1);
+  end if;
+  if v_standard and v_st > 1 and not (left(v_cache, 1) = 't' and v_schutz is null) then   -- M9 (02.12) netz-echt-anwenden (F2, décision M3) : le défaut 3 de la décision ne vaut QUE pour un geste darf_3 (clé netz:schutz_erweitert_1202 AN, classé « frei », aucun mot §7) ; tout autre — non classé (« neu »), clé AUS — reste à 1, la paie à 0 (hier : —)
+    v_st := least(v_st, 1);
+  end if;
+  if left(v_cache, 1) = 't' then   -- M9 (02.12) netz-schutz-erweitert : sous AN, darf_3 = classé « frei » et aucun mot §7 (hier : —)
+    return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz, 'darf_3', v_schutz is null);
   end if;
   return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz);
 end;

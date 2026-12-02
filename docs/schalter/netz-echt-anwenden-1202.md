@@ -30,22 +30,28 @@ Gegeben von der Eigentümerin im Fenster von M3, 02.12, schriftlich (also gülti
   (bewusst, hier gesagt): das Konto Leitung (`auth.uid()`) — Urheberin ist die Eigentümerin, M3 führt aus — und die
   Simulation der Person (ersetzt durch den Simulationsbericht).
 
-## Der dynamische Standard (« Stufe 3 für alle nicht geschützten Elemente »)
-`netz_motor_stufe` löst so auf: eine 0 irgendwo → 0; sonst die genaueste Zeile (Signal > Schritt > Ablauf; genaue Aktion >
-`alle`); **sonst `stufen_standard[aktion]`** — die am wenigsten genaue Schicht, die es schon gab. Die Entscheidung setzt
-**diese** Schicht auf 3; es wird **keine** Zeile in `netz_motor_stufen` geschrieben (keine eingefrorene Kopie). Darum gilt
-Stufe 3 auch für alles, was **später** entsteht: Abläufe E1–E5 aus Q-E (`qm_jahresbewertung`, `projekt_wochenstatus`,
-`altfall_klaerung`, `ausschreibung_angebot`, `steuer_finanzamt`), angehängte Schritte X1–X3, Verbindungen S98/S99/F22–F24.
+## Der Standard 3 — nur für „frei“ eingestufte Elemente (Grundsatz M3, F2)
+**Klartext:** Stufe 3 bekommt **nur**, was in `netz_schutz_klassen` (20261202000480) **ausdrücklich als „frei“ eingestuft**
+ist und keinen §7-Begriff trägt — das ist `darf_3` (`netz_schutz_darf_3(ablauf, nr, signal)`, bzw. `darf_3` in der Antwort
+von `netz_motor_stufe`). **Alles andere bleibt auf 1**: jedes **nicht eingestufte** Element — heute vorhanden oder **später
+angelegt** (neues Ablauf, neuer Schritt, neue Verbindung) — heißt „neu — noch nicht eingestuft“ und bleibt bei Stufe 1, bis
+die Leitung es im Block « Einstufung » (`netz_schutz_einstufen`) als „frei“ einstuft; danach Stufe 3. Ein §7-Begriff
+(Kunde, Geld, Person, Unterschrift, Plan, irreversibel) = höchstens 1, auch wenn „frei“ eingestuft; Lohn (paie) = 0.
+
+`netz_motor_stufe` (Körper von **000480**, dem letzten davor: Cache der Anweisung, `darf_3`) löst so auf: eine 0 irgendwo → 0;
+sonst die genaueste Zeile (Signal > Schritt > Ablauf; genaue Aktion > `alle`); **sonst `stufen_standard[aktion]`**. Die
+Entscheidung setzt diese Schicht auf 3; es wird **keine** Zeile in `netz_motor_stufen` geschrieben. Der Standard 3 wirkt aber
+**nur, wenn `darf_3` wahr ist** (zwei Zeilen in 000500, F2); sonst Deckel 1 (Lohn 0).
 - **R5 bleibt die Regel**: der globale Standard ist auf 1 gedeckelt, **außer** `netz_echt_standard_frei()`: die
-  Entscheidung ist angewendet **und** der wirksame `stufen_standard` ist genau der der **geltenden** Version (Momentaufnahme
-  in `netz_steuerung_versionen`). Ein direkt geschriebener Standard (service_role) ohne Version fällt auf 1 zurück.
-- `netz_motor_einstellungen_setzen` ist **unverändert**: über die Steuerung kann die Leitung den Standard weiterhin nur auf
-  0/1 setzen (Abstieg); 2/3 je Element wie bisher.
-- **Schutz §7 unverändert**: nach dem Standard deckelt `netz_motor_stufe` jeden Schutz auf 1 und die Paie auf 0
-  (z. B. `ausschreibung_angebot` = Kunde → 1, gewollt 3). `max_glocken_pro_empfaenger_tag` (3) unberührt.
-- **Zwilling gleich**: `netz_zwilling_verlauf_roh` liefert `schalter.standard_frei: true` **nur** unter
-  `netz_echt_standard_frei()` (AUS: Antwort Byte für Byte, Empreinte gleich); `reglerSimulation.js` (`stufeVon`) hebt R5
-  genau dann auf 3.
+  Entscheidung ist angewendet, der wirksame `stufen_standard` ist genau der der **geltenden** Version, und
+  `netz:schutz_erweitert_1202` ist AN (R6). Ein direkt geschriebener Standard (service_role) ohne Version fällt auf 1 zurück.
+- `netz_motor_einstellungen_setzen`: über die Steuerung kann die Leitung den Standard weiterhin nur auf 0/1 setzen (Abstieg);
+  2/3 je Element wie bisher — und auch eine Zeile auf 2/3 für ein nicht eingestuftes Element bleibt bei 1 (Auslöser von 000480).
+- `max_glocken_pro_empfaenger_tag` (3) unberührt.
+- **Zwilling gleich**: `netz_zwilling_verlauf_roh` (Körper von **000310**, netz-perf — F1: nie mehr der von 004100, der den
+  Gewinn von netz-perf löschen würde) liefert `schalter.standard_frei: true` **nur** unter `netz_echt_standard_frei()`;
+  `reglerSimulation.js` (`stufeVon`) hebt R5 genau dann auf 3 — und nur ohne Schutz: `verlauf.schutz` meldet „neu“ für ein
+  nicht eingestuftes Element, ein dort **fehlendes** Element gilt unter der Entscheidung als „neu“ (≤ 1).
 
 ## Keine Glockensalve
 Die Migration berührt weder `netz_motor_uhr` noch das Journal. Der erste echte Lauf (`netz_motor_ticken`, 004000) sieht
@@ -57,9 +63,12 @@ nur Vorschläge, die **nach** `echt_seit` entstehen, starten automatisch.
 ## Bildschirm
 Derselbe Schlüssel, am Client (`schalterAn`, `netzEchtAnzeigeAn` in `src/modules/tagesbericht/schalter.js`, nur mit
 `tagesbericht:netz`): « Vorschläge des Netzes » liest `netz_echt_status()` ({ echt, automatisch }; Konto des Moduls, sonst
-42501). Echt **und** automatisch → im selben `<p class="tb-hinweis">`:
-- Leitung: « Das Netz läuft im Echtbetrieb: Abläufe starten und Schritte schließen automatisch. Geschützte Entscheidungen
-  (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei Ihnen. »
+42501). `automatisch` = die Entscheidung gilt (`netz_echt_standard_frei()`), `netz:stufen_1201` AN, `stufe_max` und der
+Standard von „starten“ / „schliessen“ ≥ 2 — d. h. die „frei“ eingestuften Elemente laufen allein. Echt **und** automatisch →
+im selben `<p class="tb-hinweis">`:
+- Leitung: « Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch. Neue, noch nicht
+  eingestufte Elemente schlägt das Netz nur vor; geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift)
+  bleiben bei Ihnen. »
 - Büro: « … bleiben bei der Geschäftsführung. »
 Sonst (und unter AUS, ohne jeden Aufruf) der Text von gestern, Byte für Byte. Kein CSS geändert, keine neue Klasse.
 
@@ -85,7 +94,8 @@ Sonst (und unter AUS, ohne jeden Aufruf) der Text von gestern, Byte für Byte. K
    ```sql
    select public.netz_motor_testmodus();                                   -- false
    select public.netz_echt_standard_frei();                               -- true
-   select public.netz_motor_stufe('starten', 'pruefung_folge', 1, null, false);   -- {"stufe": 3, ...} (ein nicht geschützter Ablauf)
+   select public.netz_motor_stufe('starten', 'problem_baustelle', 1, null, false); -- {"stufe": 3, "darf_3": true, ...} (als „frei“ eingestuft)
+   select public.netz_motor_stufe('starten', 'neues_ablauf', 1, null, false);      -- {"stufe": 1, "schutz": "neu", "darf_3": false} (nicht eingestuft)
    select version, art, wer, grund, simulation_bericht from public.netz_steuerung_versionen order by version desc limit 2;
    select public.netz_echt_anwenden();                                     -- schon_angewendet: true, dieselbe Version
    ```
@@ -105,9 +115,9 @@ Sonst (und unter AUS, ohne jeden Aufruf) der Text von gestern, Byte für Byte. K
 - **Sofort, ohne Leitung**: `netz:echtbetrieb_freigabe` AUS → `netz_motor_testmodus()` sofort wahr (004100); danach den
   Zurück-Klick nachholen.
 - Achtung: ein späteres `netz_steuerung_zurueck` **auf** die Entscheidungs-Version setzt den Standard auf 1 (R5 im
-  Zurücksetzen, unverändert); Stufe 3 überall gibt es nur über diese Entscheidung.
+  Zurücksetzen, unverändert); Stufe 3 als Standard gibt es nur über diese Entscheidung — und nur für „frei“ eingestufte Elemente.
 - **Inverse** (nie automatisch): verweigert 55000, solange der Schlüssel AN ist **oder** ein Standard > 1 gilt (erst
-  zurücksetzen). Gibt `netz_motor_stufe` (001300), `netz_zwilling_verlauf_roh` (004100), `netz_steuerung_versionen()`
+  zurücksetzen). Gibt `netz_motor_stufe` (**000480**), `netz_zwilling_verlauf_roh` (**000310**), `netz_steuerung_versionen()`
   (003700) Byte für Byte zurück, entfernt die vier neuen Funktionen. Löscht **nichts**: Tabelle
   `netz_echt_entscheidung`, Spalten `wer` / `simulation_bericht`, alle Versionen bleiben.
 
@@ -123,7 +133,7 @@ Umbruch, gleiche berechnete Stile).
 Schlüssel; **vor** dem Inverse von 000500 zu spielen). Kein neuer Schlüssel.
 - **R2 (Bildschirm « Steuerung des Netzes »)**: unter der Entscheidung (`verlauf.schalter.standard_frei`) zeigt das Menü
   « Standardstufe » den **wirksamen** Wert (3; Auswahl 0, 1, 3 — nur senken), Beschriftung « Standardstufe · … (Entscheidung
-  02.12: Stufe 3 für alle nicht geschützten Elemente; hier nur senken) » statt « global höchstens 1 ». `globalSetzen` schickt
+  02.12: Stufe 3 nur für als „frei“ eingestufte Elemente; hier nur senken) » statt « global höchstens 1 ». `globalSetzen` schickt
   nur die **geänderte** Aktion (`{ stufen_standard: { erinnern: 1 } }`); zurück auf 3 = nichts zu schicken. Ohne die
   Entscheidung: Bildschirm und Sendung von gestern (das ganze Objekt). Kein CSS.
   Server: `netz_motor_einstellungen_setzen` (Körper von 003900, eine Zeile) **fusioniert** `stufen_standard` Schlüssel für
@@ -131,19 +141,34 @@ Schlüssel; **vor** dem Inverse von 000500 zu spielen). Kein neuer Schlüssel.
 - **R3**: `netz_motor_stufe` liest `netz_echt_frei_tx()` — die Bedingung wird **einmal pro Transaktion** (also einmal pro
   `netz_motor_ticken`) berechnet und mit `set_config('netz.echt_frei', 't'|'f', true)` gehalten; keine Abfrage mehr pro
   Element. `netz_motor_einstellungen_setzen` (also auch Steuerung anwenden / zurück) und `netz_echt_anwenden` leeren den Cache
-  in ihrer Transaktion. Eine **direkte** Schreibung (service_role) mitten in einer Transaktion, die den Cache schon gelesen
-  hat, wirkt erst ab der nächsten Transaktion (dem nächsten Lauf).
+  in ihrer Transaktion. **F3**: der Cache trägt den Stempel der Schreibungen **dieser** Transaktion auf `app_config`, den
+  Einstellungen, den Versionen und der Entscheidung (`pg_stat_get_xact_tuples_*`, dieselbe Regel wie `netz_schutz_cache` von
+  000480): jede Schreibung — auch direkt — lässt neu lesen; beide Caches sehen einen Schlüsselwechsel im selben Augenblick.
+  Ein Lauf von `netz_motor_ticken`: **1** Lesung von `read_from` und **1** der Klassentabelle (000480), **1** Auswertung der
+  Bedingung (000510); die Zahl der Lesungen von `app_config` hängt nicht von der Zahl der Elemente ab.
 - **R4**: `netz_echt_anwenden()` verweigert zusätzlich 55000, wenn `netz:stufen_1201` nicht « an » oder
   `netz:testmodus_1201` « an » ist — und (Restack r68, auf 20261202000480) wenn `netz:schutz_erweitert_1202` nicht « an » ist:
   « Erst netz:schutz_erweitert_1202 einschalten — sonst fielen geschützte Elemente auf Stufe 3 ». Reihenfolge: Schutz-Schlüssel
   AN, dann der Aufruf.
 - **R6** (Restack r68): `netz_echt_standard_frei()` (Körper von 000500, eine Bedingung mehr) ist falsch, solange
   `netz:schutz_erweitert_1202` nicht « an » ist; der Schlüssel wird **in** der gecachten Bedingung gelesen
-  (`netz_echt_frei_tx`, einmal pro Transaktion — ein Umschalten mitten in einer Transaktion wirkt ab der nächsten). Fällt der
+  (`netz_echt_frei_tx`, einmal pro Transaktion; ein Umschalten in derselben Transaktion wirkt sofort, F3). Fällt der
   Schutz-Schlüssel nach der Entscheidung weg, gilt wieder Standard 1; der Zwilling folgt (`schalter.standard_frei` fehlt),
   `netz_echt_status()` meldet `automatisch: false`. Das Inverse von 000510 gibt auch diesen Körper (000500) Byte für Byte zurück.
 - Bänke: `netz-echt-anwenden-1202-pglite` (R3: 32 Elemente in einer Transaktion = **1** Auswertung, ein Lauf = **1**; R4;
   R2 Fusion + Cache), `src/modules/tagesbericht/__tests__/netz-steuerung-echt-1202.test.jsx` (R2 Bildschirm),
   `src/lib/zwilling/__tests__/netz-echt-schutz-1202-pglite.test.js` (Restack r68: R4-Verweigerung ohne Schutz-Schlüssel;
-  Goldliste aus netz-schutz-erweitert unter der Entscheidung: geschützt ≤ 1, Lohn 0, frei 3; Schutz-Schlüssel danach AUS →
-  alles ≤ 1; Cache einmal pro Transaktion; `netz_schutz_liste`).
+  Prod-Modell unter der Entscheidung: Stufe 3 ⇔ `darf_3`, sonst ≤ 1, Lohn 0; Schutz-Schlüssel danach AUS → alles ≤ 1;
+  Cache; `netz_schutz_liste`) — neu geschrieben im Restack r68-final, siehe unten.
+
+## Restack r68-final (02.12) — F1, F2, F3 (auf netz-perf 000300/310/400 und netz-schutz-erweitert 000480)
+- **F1**: jede in 000500/000510 neu definierte Funktion beginnt beim **letzten** Körper davor: `netz_motor_stufe` ← 000480,
+  `netz_zwilling_verlauf_roh` ← 000310 (eine Zeile: `schalter.standard_frei`), `netz_steuerung_versionen` ← 003700,
+  `netz_motor_einstellungen_setzen` ← 003900 (000300–000480 berühren beide nicht). Die Inversen geben genau diese Körper zurück.
+- **F2**: siehe « Der Standard 3 — nur für „frei“ eingestufte Elemente ». `netz_schutz_liste` (« Automatisch ohne Schutz »)
+  zeigt nur, was `netz_motor_stufe` wirklich auf ≥ 2 setzt (unter der Entscheidung: genau die `darf_3`-Elemente).
+- **F3**: siehe R3. Bank `netz-echt-schutz-1202-pglite` (C): eine Anweisung über alle Elemente und ein Lauf = 1 / 1 / 1.
+- Bänke: `netz-echt-anwenden-1202-pglite` (② „frei“ 3, „neu“ 1, nach dem Aufruf angelegter Schritt 1 → eingestuft 3, §7 ≤ 1,
+  paie 0 ; ⑥ Inverse auf 000480 / 000310 ; ⑦ Gleichlauf mit einem „frei“ und einem „neu“ Ablauf),
+  `netz-echt-schutz-1202-pglite` (Prod-Modell: 3 ⇔ darf_3; neues Ablauf 1 bis `netz_schutz_einstufen`, dann 3; §7 „frei“ 1;
+  paie 0; Schlüssel AUS → nichts auf 3; F3 Konsistenz und Zähler; Liste = genau die Elemente ≥ 2).

@@ -58,7 +58,7 @@ async function buendeln(quelle) {
 const KARTE = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an" };
 const ALT_L = "Das Netz schlägt nur vor. Nichts startet von allein: ein Ablauf beginnt erst mit Ihrem „Annehmen“.";
 const ALT_B = "Das Netz schlägt nur vor. Über die Vorschläge entscheidet die Geschäftsführung.";
-const NEU = /^Das Netz läuft im Echtbetrieb: Abläufe starten und Schritte schließen automatisch\. Geschützte Entscheidungen \(Personen, Lohn, Geld, Kunde, Unterschrift\) bleiben bei (Ihnen|der Geschäftsführung)\.$/;
+const NEU = /^Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch\. Neue, noch nicht eingestufte Elemente schlägt das Netz nur vor; geschützte Entscheidungen \(Personen, Lohn, Geld, Kunde, Unterschrift\) bleiben bei (Ihnen|der Geschäftsführung)\.$/;
 
 let c, skript;
 beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 120000);

@@ -251,11 +251,11 @@ export function globalSetzen(entwurf, werte, key, wert, { nurSchluessel = false 
 
 /** M9 (02.12) netz-echt-anwenden R2 : la décision du 02.12 est-elle en vigueur ? (verlauf.schalter.standard_frei, 20261202000500) */
 export const standardFrei = (verlauf) => !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.standard_frei === true);
-/** M9 (02.12) netz-echt-anwenden R2 : le libellé d'un champ global — sous la décision, la Standardstufe dit la vérité. */
+/** M9 (02.12) netz-echt-anwenden R2 : le libellé d'un champ global — sous la décision, la Standardstufe dit la vérité (F2 : le 3 ne vaut que pour les éléments classés « frei »). */
 export function globalFeldText(f, frei) {
   if (!frei || f.art !== "stufe01") return f.text;
   const a = f.key.split(".")[1];
-  return `Standardstufe · ${AKTION_TEXT[a] || a} (Entscheidung 02.12: Stufe 3 für alle nicht geschützten Elemente; hier nur senken)`;
+  return `Standardstufe · ${AKTION_TEXT[a] || a} (Entscheidung 02.12: Stufe 3 nur für als „frei“ eingestufte Elemente; hier nur senken)`;
 }
 /** M9 (02.12) netz-echt-anwenden R2 : les choix d'un menu de niveau — Standardstufe : 0 et 1, plus la valeur EN VIGUEUR si elle
  *  est plus haute (3 sous la décision : affichée, on ne peut que descendre). */

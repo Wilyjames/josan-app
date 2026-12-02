@@ -41,9 +41,9 @@ async function aufruf(generisch, rufen) {
   return data;
 }
 
-// M9 (02.12) netz-echt-anwenden : le texte du réseau en réel et automatique (décision écrite du 02.12) (hier : sans)
-export const NETZ_ECHT_TEXT_LEITUNG = "Das Netz läuft im Echtbetrieb: Abläufe starten und Schritte schließen automatisch. Geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei Ihnen.";
-export const NETZ_ECHT_TEXT_BUERO = "Das Netz läuft im Echtbetrieb: Abläufe starten und Schritte schließen automatisch. Geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei der Geschäftsführung.";
+// M9 (02.12) netz-echt-anwenden : le texte du réseau en réel et automatique (décision écrite du 02.12) ; F2 (M3) : automatique pour les seuls éléments classés « frei », le reste proposé (hier : sans)
+export const NETZ_ECHT_TEXT_LEITUNG = "Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch. Neue, noch nicht eingestufte Elemente schlägt das Netz nur vor; geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei Ihnen.";
+export const NETZ_ECHT_TEXT_BUERO = "Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch. Neue, noch nicht eingestufte Elemente schlägt das Netz nur vor; geschützte Entscheidungen (Personen, Lohn, Geld, Kunde, Unterschrift) bleiben bei der Geschäftsführung.";
 
 export const netzRepository = Object.freeze({
   /** Les propositions ouvertes (Leitung et Büro). → [Vorschlag] | { fehler, code } */

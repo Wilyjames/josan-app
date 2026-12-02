@@ -8,12 +8,17 @@
 --       dans le réglage stocké — l'écran (globalSetzen) n'envoie plus que la clé changée ; la validation R5 (0 ou 1) est
 --       INCHANGÉE : la Leitung ne peut que BAISSER une action, les autres gardent 3. Sans la décision : remplacement en bloc,
 --       comme hier (à l'octet pour tout appelant). Le jumeau fusionne déjà clé par clé (netzSteuerung.entwurfAuswerten).
---  R3 · netz_motor_stufe (corps de 000500, UNE ligne) lit netz_echt_frei_tx() (NEUVE) au lieu de netz_echt_standard_frei() :
+--  R3 · netz_motor_stufe (corps de 000500, UNE ligne ; 000500 part du corps de 000480 : cache de l'instruction, darf_3, et
+--       le défaut 3 borné aux gestes darf_3 — F2) lit netz_echt_frei_tx() (NEUVE) au lieu de netz_echt_standard_frei() :
 --       la condition est calculée au PREMIER usage dans la transaction (donc une fois par netz_motor_ticken) et gardée par
 --       set_config('netz.echt_frei', 't'|'f', true) (local à la transaction) ; aucune requête de plus par élément. Les deux
 --       écrivains du réglage (netz_motor_einstellungen_setzen — donc aussi netz_steuerung_anwenden / zurueck — et
 --       netz_echt_anwenden) remettent le cache à vide dans LEUR transaction. Une écriture DIRECTE (service_role) au milieu
 --       d'une transaction qui a déjà lu le cache n'est vue qu'à la transaction suivante (le passage suivant).
+--       M9 (02.12) F3 : le cache porte le tampon des écritures de la transaction sur app_config, le réglage, les versions et
+--       la décision (pg_stat_get_xact_tuples_*, la règle de netz_schutz_cache de 000480) : une écriture — même directe — dans
+--       la transaction le fait relire ; les deux caches voient donc un changement de clé au même instant. Un passage du
+--       moteur : UNE lecture d'app_config et UNE de la table des classes (000480), UNE évaluation de la condition (ici).
 --  R4 · netz_echt_anwenden (corps de 000500) refuse aussi 55000 si netz:stufen_1201 n'est pas « an » ou si
 --       netz:testmodus_1201 est « an » ; + la remise du cache R3. M9 (02.12) restack r68 : refuse aussi 55000 si
 --       netz:schutz_erweitert_1202 (20261202000480) n'est pas « an » — ordre de pose : la clé des garde-fous élargis D'ABORD,
@@ -21,8 +26,8 @@
 --  R6 · netz_echt_standard_frei (corps de 000500, UNE condition de plus) : faux si netz:schutz_erweitert_1202 n'est pas
 --       « an ». Si la clé des garde-fous est rééteinte APRÈS la décision, le défaut retombe à 1 (R5) au lieu de laisser à 3
 --       ce que seul le classifieur élargi protège. La clé est lue DANS le calcul mis en cache par netz_echt_frei_tx (une
---       fois par transaction, comme le reste de la condition) : un changement de clé au milieu d'une transaction qui a déjà
---       lu le cache n'est vu qu'à la transaction suivante. Le jumeau suit (schalter.standard_frei de netz_zwilling_verlauf_roh).
+--       fois par transaction, comme le reste de la condition) ; M9 (02.12) F3 : un changement de clé écrit dans la
+--       transaction est vu tout de suite (tampon des écritures), comme par netz_schutz_cache. Le jumeau suit (schalter.standard_frei de netz_zwilling_verlauf_roh).
 -- Prérequis aussi : 20261202000480 (la clé netz:schutz_erweitert_1202 lue par R4 et R6).
 -- Mêmes signatures, mêmes droits. Une fonction neuve (netz_echt_frei_tx, service_role seul ; le nombre de fonctions
 -- netz_motor_% ne change pas). Aucune table, aucune donnée, aucun DELETE, DROP, TRUNCATE.
@@ -43,13 +48,29 @@ security definer
 set search_path = ''
 as $$
 declare
-  v text := current_setting('netz.echt_frei', true);
+  v text := coalesce(current_setting('netz.echt_frei', true), '');
+  v_ac regclass := to_regclass('public.app_config');   -- M9 (02.12) netz-echt-anwenden F3 : ce que la condition lit (hier : —)
+  v_ei regclass := to_regclass('public.netz_motor_einstellungen');
+  v_ve regclass := to_regclass('public.netz_steuerung_versionen');
+  v_en regclass := to_regclass('public.netz_echt_entscheidung');
+  v_stempel text;   -- M9 (02.12) netz-echt-anwenden F3 : le tampon des écritures de la transaction (hier : —)
   r boolean;
 begin
-  if v = 't' then return true; end if;
-  if v = 'f' then return false; end if;
+  -- M9 (02.12) netz-echt-anwenden F3 : le cache tient la TRANSACTION (set_config local) tant qu'aucune écriture de CETTE
+  -- transaction ne touche ce que la condition lit (app_config — la clé netz:schutz_erweitert_1202 —, le réglage, les
+  -- versions, la décision) : même règle d'invalidation que netz_schutz_cache (000480, compteurs pg_stat_get_xact_tuples_*),
+  -- donc les deux caches voient un changement de clé au même moment ; aucune requête par élément (hier : 't'/'f' jusqu'à la
+  -- fin de la transaction, remis à vide par les seuls écrivains du réglage)
+  v_stempel := coalesce(pg_stat_get_xact_tuples_inserted(v_ac) + pg_stat_get_xact_tuples_updated(v_ac) + pg_stat_get_xact_tuples_deleted(v_ac), 0)::text || '.'
+    || coalesce(pg_stat_get_xact_tuples_inserted(v_ei) + pg_stat_get_xact_tuples_updated(v_ei) + pg_stat_get_xact_tuples_deleted(v_ei), 0)::text || '.'
+    || coalesce(pg_stat_get_xact_tuples_inserted(v_ve) + pg_stat_get_xact_tuples_updated(v_ve) + pg_stat_get_xact_tuples_deleted(v_ve), 0)::text || '.'
+    || coalesce(pg_stat_get_xact_tuples_inserted(v_en) + pg_stat_get_xact_tuples_updated(v_en) + pg_stat_get_xact_tuples_deleted(v_en), 0)::text;
+  if split_part(v, '#', 1) = v_stempel and split_part(v, '#', 2) in ('t', 'f') then
+    return split_part(v, '#', 2) = 't';
+  end if;
   r := coalesce(public.netz_echt_standard_frei(), false);
-  perform set_config('netz.echt_frei', case when r then 't' else 'f' end, true);
+  perform set_config('josan.netz_echt_lesungen', (coalesce(nullif(current_setting('josan.netz_echt_lesungen', true), ''), '0')::int + 1)::text, true);   -- compteur du banc (F3)
+  perform set_config('netz.echt_frei', v_stempel || '#' || case when r then 't' else 'f' end, true);
   return r;
 end;
 $$;
@@ -73,7 +94,7 @@ $$;
 revoke all on function public.netz_echt_standard_frei() from public, anon, authenticated;
 grant execute on function public.netz_echt_standard_frei() to service_role;
 
--- R3 · netz_motor_stufe (corps de 20261202000500, une ligne) ----------------------------------------------------------
+-- R3 · netz_motor_stufe (corps de 20261202000500 — donc de 000480 + F2 —, une ligne) ----------------------------------------------------------
 create or replace function public.netz_motor_stufe(p_aktion text, p_ablauf text, p_nr int, p_signal text, p_simulation boolean default false)
 returns jsonb
 language plpgsql
@@ -88,6 +109,8 @@ declare
   v_gewollt int;
   v_schutz text;
   v_max int;
+  v_standard boolean := false;   -- M9 (02.12) netz-echt-anwenden (F2) : niveau tiré du défaut global (hier : —)
+  v_cache text := public.netz_schutz_cache(false);   -- M9 (02.12) netz-schutz-erweitert : read_from lu une fois par instruction (hier : —)
 begin
   select bool_or(s.stufe = 0) into v_null from public.netz_motor_stufen s
    where s.aktion in (p_aktion, 'alle')
@@ -107,13 +130,14 @@ begin
     if v_st is null then
       v_st := case when jsonb_typeof(w #> array['stufen_standard', p_aktion]) = 'number'
                    then greatest(0, least(case when (w #>> array['stufen_standard', p_aktion])::numeric::int > 1 then case when public.netz_echt_frei_tx() then 3 else 1 end else 1 end, (w #>> array['stufen_standard', p_aktion])::numeric::int)) else 1 end;   -- M9 (02.12) netz-echt-anwenden R3 : la condition lue UNE fois par transaction (netz_echt_frei_tx, cache set_config local) (hier : netz_echt_standard_frei() à chaque élément)
+      v_standard := true;   -- M9 (02.12) netz-echt-anwenden (F2) : la valeur vient du défaut global, pas d'une ligne (hier : —)
     end if;
   end if;
   v_gewollt := v_st;
   v_max := case when jsonb_typeof(w -> 'stufe_max') = 'number' then greatest(0, least(3, (w ->> 'stufe_max')::numeric::int)) else 1 end;
   v_st := least(v_st, v_max);
   -- la simulation (mode test) montre ce que les niveaux PROPOSÉS feraient : elle ne lit pas la clé ; le réel, si
-  if not coalesce(p_simulation, false) and not public.netz_motor_schalter('netz:stufen_1201') then
+  if not coalesce(p_simulation, false) and not (case when left(v_cache, 1) = 't' then substr(v_cache, 2, 1) = 't' else public.netz_motor_schalter('netz:stufen_1201') end) then   -- M9 (02.12) netz-schutz-erweitert : sous AN, la clé netz:stufen_1201 vient du cache de l'instruction (hier : netz_motor_schalter à chaque appel)
     v_st := least(v_st, 1);
   end if;
   v_schutz := public.netz_motor_schutz(p_ablauf, p_nr, p_signal);
@@ -121,6 +145,12 @@ begin
     v_st := 0;   -- M9 (01.12) R4 : la paie = niveau 0, rien, pas même proposé (verdrahtungKern.js SCHUTZ.paie) (hier : ramenée à 1)
   elsif v_schutz is not null then
     v_st := least(v_st, 1);
+  end if;
+  if v_standard and v_st > 1 and not (left(v_cache, 1) = 't' and v_schutz is null) then   -- M9 (02.12) netz-echt-anwenden (F2, décision M3) : le défaut 3 de la décision ne vaut QUE pour un geste darf_3 (clé netz:schutz_erweitert_1202 AN, classé « frei », aucun mot §7) ; tout autre — non classé (« neu »), clé AUS — reste à 1, la paie à 0 (hier : —)
+    v_st := least(v_st, 1);
+  end if;
+  if left(v_cache, 1) = 't' then   -- M9 (02.12) netz-schutz-erweitert : sous AN, darf_3 = classé « frei » et aucun mot §7 (hier : —)
+    return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz, 'darf_3', v_schutz is null);
   end if;
   return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz);
 end;

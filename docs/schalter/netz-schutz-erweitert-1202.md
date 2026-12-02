@@ -170,3 +170,12 @@ Netzes ablehnen (55000).
 - `src/modules/tagesbericht/__tests__/netz-schutz-einstufung-1202.test.jsx` (AUS Byte für Byte, AN zugeklappt, Zeilen, Texte),
   `netz-schutz-einstufung-1202-schreiben.test.jsx` (eine Lesung, ein Aufruf, Bestätigung „frei“, Fehler in Worten),
   `netz-schutz-einstufung-1202-browser.test.js` (Chromium 320/375/1024 px). Weiter: `netz-schutz-liste-1202*`.
+
+## Zusammen mit der Entscheidung vom 02.12 (Los „netz-echt-anwenden“, 20261202000500/000510) — Klartext
+Die Standardstufe 3 der Entscheidung gilt **nur** für Elemente, die in `netz_schutz_klassen` als **„frei“** eingestuft sind und
+keinen §7-Begriff tragen (`darf_3`). **Jedes nicht eingestufte Element — vorhandenes oder künftiges — bleibt auf Stufe 1**
+(„neu — noch nicht eingestuft“), ein §7-Treffer auf 1, Lohn auf 0. Ein **neu angelegtes** Ablauf (oder Schritt, oder Signal)
+steht auf 1, bis die Leitung es im Block « Einstufung » als „frei“ einstuft (`netz_schutz_einstufen`, mit Bestätigung); ab
+dann Stufe 3. « Automatisch ohne Schutz » (`netz_schutz_liste`) zeigt nur Elemente, die wirklich auf ≥ 2 stehen. Ohne diesen
+Schlüssel (AUS) gilt die Entscheidung nicht: Standard 1, nichts auf 3 (000510 R6). Fiche: `netz-echt-anwenden-1202.md`.
+

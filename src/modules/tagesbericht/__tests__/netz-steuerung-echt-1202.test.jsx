@@ -88,7 +88,7 @@ describe("NETZ · Steuerung sous la décision du 02.12 — Standardstufe (R2)", 
       const w = wahl(r, `global-stufen_standard.${a}`);
       expect(w.props.value).toBe("3");
       expect(optionen(r, w)).toEqual(["0 · Aus", "1 · Vorschlagen", "3 · Automatisch"]);
-      expect(textVon(r, `stufen_standard.${a}`)).toMatch(/^Standardstufe · .* \(Entscheidung 02\.12: Stufe 3 für alle nicht geschützten Elemente; hier nur senken\)$/);
+      expect(textVon(r, `stufen_standard.${a}`)).toMatch(/^Standardstufe · .* \(Entscheidung 02\.12: Stufe 3 nur für als „frei“ eingestufte Elemente; hier nur senken\)$/);
       expect(textVon(r, `stufen_standard.${a}`)).not.toMatch(/höchstens 1/);
     }
     expect(optionen(r, wahl(r, "global-stufe_max"))).toHaveLength(4);

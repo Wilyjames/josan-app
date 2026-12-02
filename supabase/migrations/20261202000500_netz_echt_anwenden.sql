@@ -1,7 +1,7 @@
 -- =============================================================================
 -- 20261202000500 · NETZ — LA DÉCISION ÉCRITE DE LA PROPRIÉTAIRE (02.12) APPLIQUÉE COMME UNE VERSION DE LA STEUERUNG
 -- (lot « m9/netz-echt-anwenden », M9). BROUILLON M9 — POSÉ PAR M3 SEULEMENT, après son GO. Prérequis :
--- 20261201001000 … 20261201004200 (posées telles quelles, plus jamais modifiées).
+-- 20261201001000 … 20261201004200, 20261202000310 (netz-perf) et 20261202000480 (netz-schutz-erweitert : darf_3).
 --
 -- LA DÉCISION (donnée dans la fenêtre de M3 le 02.12, donc valable) :
 --   « le rejeu des 4 dernières semaines remplace les 4 semaines réelles. Passe le réseau en réel et en automatique
@@ -28,12 +28,13 @@
 -- ligne versée dans netz_motor_einstellungen_verlauf, version + 1. Aucune ligne de netz_motor_stufen n'est écrite : les
 -- lignes existantes (plus précises) gardent leur niveau et sont rendues dans `ausnahmen`.
 --
--- ③ LE DÉFAUT DYNAMIQUE (« Stufe 3 für alle nicht geschützten Elemente », aussi pour ce qui naîtra après) :
+-- ③ LE DÉFAUT DYNAMIQUE (« Stufe 3 » — M9 (02.12) F2 : pour les seuls éléments classés « frei », darf_3 de 000480) :
 --   netz_motor_stufe résout : 0 quelque part → 0 ; sinon la ligne la plus précise (signal > étape > Ablauf ; aktion
 --   précise > alle) ; SINON le défaut global stufen_standard[aktion] — la couche la MOINS précise, qui existe déjà.
---   La décision pose stufen_standard = 3 pour les quatre actions (et stufe_max = 3). Un Ablauf (E1–E5 de Q-E), une étape
---   (X1–X3) ou un lien (S98/S99/F22–F24) créé PLUS TARD n'a pas de ligne : il tombe sur ce défaut, donc 3 — aucune copie
---   ligne par ligne. R5 (le défaut global plafonné à 1) reste la règle, SAUF quand netz_echt_standard_frei() :
+--   La décision pose stufen_standard = 3 pour les quatre actions (et stufe_max = 3). M9 (02.12) F2, principe M3 : ce défaut 3
+--   ne vaut QUE pour un geste classé « frei » dans netz_schutz_klassen (darf_3 de 000480). Un Ablauf, une étape ou un lien
+--   créé PLUS TARD n'est pas classé : il reste à 1 (« neu — noch nicht eingestuft ») jusqu'à ce que la Leitung le classe
+--   « frei » (netz_schutz_einstufen), puis 3 — aucune copie ligne par ligne. R5 (le défaut global plafonné à 1) reste la règle, SAUF quand netz_echt_standard_frei() :
 --     · la décision a été appliquée (netz_echt_entscheidung.version non null), ET
 --     · le stufen_standard EFFECTIF est exactement celui de l'instantané de la version EN VIGUEUR
 --       (netz_steuerung_versionen.version = netz_motor_einstellungen.version) — une écriture directe (service_role) qui
@@ -54,8 +55,12 @@
 --   table netz_echt_entscheidung (NEUVE, une ligne, RLS sans policy, rien pour public/anon/authenticated ; service_role
 --     lit) ; colonnes NEUVES netz_steuerung_versionen.wer / .simulation_bericht (nullables, sans uuid) ;
 --   netz_echt_anwenden_an(), netz_echt_standard_frei(), netz_echt_anwenden(), netz_echt_status() — NEUVES ;
---   netz_motor_stufe(text, text, int, text, boolean) — redéfinie depuis 20261201001300, UNE ligne changée ;
---   netz_zwilling_verlauf_roh(int, text) — redéfinie depuis 20261201004100, UNE ligne changée ;
+--   netz_motor_stufe(text, text, int, text, boolean) — redéfinie depuis le corps de 20261202000480 (le dernier qui la pose :
+--     cache de l'instruction, darf_3 rendu sous la clé AN), la ligne du défaut changée + DEUX lignes (F2, décision M3) : le
+--     défaut 3 de la décision ne vaut QUE pour un geste darf_3 (classé « frei », aucun mot §7, clé netz:schutz_erweitert_1202
+--     AN) ; tout geste non classé (« neu », aujourd'hui ou plus tard) reste à 1, un mot §7 à 1, la paie à 0 ;
+--   netz_zwilling_verlauf_roh(int, text) — redéfinie depuis le corps de 20261202000310 (netz-perf : roh lu une fois, schutz
+--     une fois par triple ; F1 : jamais depuis 004100, qui effacerait ce gain), UNE ligne changée ;
 --   netz_steuerung_versionen() — redéfinie depuis 20261201003700, UNE ligne changée (wer / simulation_bericht rendus
 --     seulement s'ils existent : AUS à l'octet).
 --   Mêmes signatures, mêmes droits pour les redéfinies. Aucun droit sur un objet existant. Aucun DELETE, DROP, TRUNCATE.
@@ -126,6 +131,7 @@ $$;
 revoke all on function public.netz_echt_standard_frei() from public, anon, authenticated;
 grant execute on function public.netz_echt_standard_frei() to service_role;
 
+-- ③ netz_motor_stufe (corps de 20261202000480 : cache, darf_3 ; + le défaut de la décision, borné à darf_3 — F2) -----------
 create or replace function public.netz_motor_stufe(p_aktion text, p_ablauf text, p_nr int, p_signal text, p_simulation boolean default false)
 returns jsonb
 language plpgsql
@@ -140,6 +146,8 @@ declare
   v_gewollt int;
   v_schutz text;
   v_max int;
+  v_standard boolean := false;   -- M9 (02.12) netz-echt-anwenden (F2) : niveau tiré du défaut global (hier : —)
+  v_cache text := public.netz_schutz_cache(false);   -- M9 (02.12) netz-schutz-erweitert : read_from lu une fois par instruction (hier : —)
 begin
   select bool_or(s.stufe = 0) into v_null from public.netz_motor_stufen s
    where s.aktion in (p_aktion, 'alle')
@@ -159,13 +167,14 @@ begin
     if v_st is null then
       v_st := case when jsonb_typeof(w #> array['stufen_standard', p_aktion]) = 'number'
                    then greatest(0, least(case when (w #>> array['stufen_standard', p_aktion])::numeric::int > 1 then case when public.netz_echt_standard_frei() then 3 else 1 end else 1 end, (w #>> array['stufen_standard', p_aktion])::numeric::int)) else 1 end;   -- M9 (02.12) netz-echt-anwenden : le défaut global monte à 3 seulement sous la décision écrite appliquée et tracée dans la version en vigueur (netz_echt_standard_frei) ; sinon R5 (hier : least(1, …) toujours)
+      v_standard := true;   -- M9 (02.12) netz-echt-anwenden (F2) : la valeur vient du défaut global, pas d'une ligne (hier : —)
     end if;
   end if;
   v_gewollt := v_st;
   v_max := case when jsonb_typeof(w -> 'stufe_max') = 'number' then greatest(0, least(3, (w ->> 'stufe_max')::numeric::int)) else 1 end;
   v_st := least(v_st, v_max);
   -- la simulation (mode test) montre ce que les niveaux PROPOSÉS feraient : elle ne lit pas la clé ; le réel, si
-  if not coalesce(p_simulation, false) and not public.netz_motor_schalter('netz:stufen_1201') then
+  if not coalesce(p_simulation, false) and not (case when left(v_cache, 1) = 't' then substr(v_cache, 2, 1) = 't' else public.netz_motor_schalter('netz:stufen_1201') end) then   -- M9 (02.12) netz-schutz-erweitert : sous AN, la clé netz:stufen_1201 vient du cache de l'instruction (hier : netz_motor_schalter à chaque appel)
     v_st := least(v_st, 1);
   end if;
   v_schutz := public.netz_motor_schutz(p_ablauf, p_nr, p_signal);
@@ -174,13 +183,19 @@ begin
   elsif v_schutz is not null then
     v_st := least(v_st, 1);
   end if;
+  if v_standard and v_st > 1 and not (left(v_cache, 1) = 't' and v_schutz is null) then   -- M9 (02.12) netz-echt-anwenden (F2, décision M3) : le défaut 3 de la décision ne vaut QUE pour un geste darf_3 (clé netz:schutz_erweitert_1202 AN, classé « frei », aucun mot §7) ; tout autre — non classé (« neu »), clé AUS — reste à 1, la paie à 0 (hier : —)
+    v_st := least(v_st, 1);
+  end if;
+  if left(v_cache, 1) = 't' then   -- M9 (02.12) netz-schutz-erweitert : sous AN, darf_3 = classé « frei » et aucun mot §7 (hier : —)
+    return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz, 'darf_3', v_schutz is null);
+  end if;
   return jsonb_build_object('stufe', v_st, 'gewollt', v_gewollt, 'schutz', v_schutz);
 end;
 $$;
 revoke all on function public.netz_motor_stufe(text, text, int, text, boolean) from public, anon, authenticated;
 grant execute on function public.netz_motor_stufe(text, text, int, text, boolean) to service_role;
 
--- ③ le jumeau voit le même défaut : verlauf_roh (corps de 20261201004100, une ligne) ---------------------------
+-- ③ le jumeau voit le même défaut : verlauf_roh (corps de 20261202000310, une ligne ; F1) ---------------------------
 create or replace function public.netz_zwilling_verlauf_roh(p_tage int, p_salz text)
 returns jsonb
 language plpgsql
@@ -194,7 +209,40 @@ declare
   v_von_ts timestamptz := ((public.tagesbericht_heute() - p_tage)::timestamp at time zone 'Europe/Berlin');
   e public.netz_motor_einstellungen;
   u public.netz_motor_uhr;
+  v_paie text[];
+  v_funktionen jsonb;   -- M9 (02.12) netz-perf : les jours sans porteur / sans remplaçant, par fonction   -- M9 (02.12) netz-perf : les triples (ablauf, étape, signal) de paie, jugés UNE fois chacun (hier : netz_motor_schutz par ligne, ×2)
 begin
+  -- M9 (02.12) netz-perf : netz_motor_schutz (stable) est jugée une fois par triple DISTINCT des trois fenêtres, au lieu d'une fois par
+  -- ligne et par liste (97 000 appels à 500 dossiers / 3 mois). Même fonction, mêmes arguments : même verdict, même sortie.
+  select coalesce(array_agg(t.k), '{}') into v_paie
+    from (select distinct jsonb_build_array(z.a, z.n, z.s)::text k, z.a, z.n, z.s
+            from (select x.ablauf_id a, x.nr n, x.quelle s from public.tagesbericht_netz_vorschlaege x where x.erstellt_am >= v_von_ts
+                  union select x.ablauf_id, x.nr, x.signal from public.netz_motor_vorgaenge x
+                   where x.eroeffnet_am >= v_von_ts or x.stand = 'offen' or x.geschlossen_am >= v_von_ts
+                  union select x.ablauf_id, x.nr, x.signal from public.netz_motor_aktionen x
+                   where x.erstellt_am >= v_von_ts or x.erledigt_am >= v_von_ts or x.zustand in ('vorgeschlagen', 'wartet')) z
+          offset 0) t   -- la barrière : le verdict n'est pas poussé sous le distinct (sinon : une fois par ligne)
+   where public.netz_motor_schutz(t.a, t.n, t.s) is not distinct from 'paie';
+  -- M9 (02.12) netz-perf : « funktionen » — le porteur du jour (netz_motor_traeger) lu UNE fois par fonction et par jour ; « sans remplaçant »
+  -- = le prédicat de netz_motor_empfaenger(2, f, jour) (20261201001100) sur CE porteur : un remplaçant en vigueur, autre que le
+  -- porteur, présent, sans « Kann nicht » ce jour (hier : netz_motor_empfaenger(2, …) relisait le porteur)
+  select coalesce(jsonb_agg(jsonb_build_object('id', f.id, 'ohne_traeger', coalesce(x.ot, '[]'::jsonb), 'ohne_vertretung', coalesce(x.ov, '[]'::jsonb)) order by f.id), '[]'::jsonb)
+    into v_funktionen
+    from public.tagesbericht_funktionen f
+   cross join lateral (
+     select jsonb_agg(g.t::date order by g.t) filter (where g.tr is null) ot,
+            jsonb_agg(g.t::date order by g.t) filter (where not g.vertreten) ov
+       from (select g1.t, g1.tr,
+                    exists (select 1 from public.tagesbericht_zuordnungen z
+                             where z.funktion_id = f.id and z.art = 'vertretung' and z.archiviert_am is null
+                               and z.gueltig_ab <= g1.t::date and (z.gueltig_bis is null or z.gueltig_bis >= g1.t::date)
+                               and z.profil_id is distinct from g1.tr
+                               and not public.tagesbericht_abwesend_am(z.profil_id, g1.t::date)
+                               and not exists (select 1 from public.tagesbericht_absagen a where a.funktion_id = f.id and a.profil_id = z.profil_id
+                                                  and a.datum = g1.t::date and a.archiviert_am is null)) vertreten
+               from (select g0.t, nullif(public.netz_motor_traeger(f.id, g0.t::date) ->> 'traeger', '')::uuid tr
+                       from generate_series(v_von, v_heute, interval '1 day') g0(t) offset 0) g1) g) x
+   where f.archiviert_am is null or f.archiviert_am >= v_von_ts;
   select * into e from public.netz_motor_einstellungen where id = 1;
   select * into u from public.netz_motor_uhr where id = 1;
   return jsonb_build_object(
@@ -230,26 +278,21 @@ begin
                  from el where el.element is not null),
     'feiertage', coalesce((select jsonb_agg(g.t::date order by g.t) from generate_series(v_von - 7, v_heute + 120, interval '1 day') g(t)
                  where extract(isodow from g.t) < 6 and not public.netz_motor_werktag(g.t::date)), '[]'::jsonb),
-    'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id,
-                 'ohne_traeger', coalesce((select jsonb_agg(g.t::date order by g.t) from generate_series(v_von, v_heute, interval '1 day') g(t)
-                                   where nullif(public.netz_motor_traeger(f.id, g.t::date) ->> 'traeger', '') is null), '[]'::jsonb),
-                 'ohne_vertretung', coalesce((select jsonb_agg(g.t::date order by g.t) from generate_series(v_von, v_heute, interval '1 day') g(t)
-                                   where cardinality(public.netz_motor_empfaenger(2, f.id, g.t::date)) = 0), '[]'::jsonb)) order by f.id)
-               from public.tagesbericht_funktionen f where f.archiviert_am is null or f.archiviert_am >= v_von_ts), '[]'::jsonb),
+    'funktionen', v_funktionen,   -- M9 (02.12) netz-perf : calculé plus haut, un porteur par fonction et par jour (hier : l'expression ci-dessus, le porteur lu deux fois par jour — ohne_traeger, puis dans netz_motor_empfaenger(2))
     'gf_anzahl', cardinality(public.netz_motor_empfaenger(4, null, v_heute)),
     -- M9 (01.12) netz-steuerung-4 (1) : la paie en COMPTE, jamais un id (hier : les lignes de paie rendues comme les autres)
     'paie', jsonb_build_object(
       'vorschlaege', (select count(*)::int from public.tagesbericht_netz_vorschlaege x where x.erstellt_am >= v_von_ts
-                        and public.netz_motor_schutz(x.ablauf_id, x.nr, x.quelle) is not distinct from 'paie'),
+                        and jsonb_build_array(x.ablauf_id, x.nr, x.quelle)::text = any (v_paie)),
       'vorgaenge', (select count(*)::int from public.netz_motor_vorgaenge x where (x.eroeffnet_am >= v_von_ts or x.stand = 'offen' or x.geschlossen_am >= v_von_ts)
-                      and public.netz_motor_schutz(x.ablauf_id, x.nr, x.signal) is not distinct from 'paie'),
+                      and jsonb_build_array(x.ablauf_id, x.nr, x.signal)::text = any (v_paie)),
       'aktionen', (select count(*)::int from public.netz_motor_aktionen x where (x.erstellt_am >= v_von_ts or x.erledigt_am >= v_von_ts or x.zustand in ('vorgeschlagen', 'wartet'))
-                     and public.netz_motor_schutz(x.ablauf_id, x.nr, x.signal) is not distinct from 'paie')),
+                     and jsonb_build_array(x.ablauf_id, x.nr, x.signal)::text = any (v_paie))),
     'vorschlaege', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'tun', p.tun, 'ablauf_id', p.ablauf_id, 'nr', p.nr,
                  'anlass', public.netz_zwilling_pseudo(p.anlass, p_salz), 'quelle', public.netz_zwilling_pseudo(p.quelle, p_salz),   -- M9 (01.12) netz-steuerung-4 (1) (hier : anlass, quelle tels quels)
                  'stand', p.stand, 'erstellt_am', p.erstellt_am, 'entschieden_am', p.entschieden_am) order by p.erstellt_am, p.id)
                from (select * from public.tagesbericht_netz_vorschlaege x where x.erstellt_am >= v_von_ts
-                        and public.netz_motor_schutz(x.ablauf_id, x.nr, x.quelle) is distinct from 'paie'   -- M9 (01.12) netz-steuerung-4 (1) (hier : sans)
+                        and not (jsonb_build_array(x.ablauf_id, x.nr, x.quelle)::text = any (v_paie))   -- M9 (01.12) netz-steuerung-4 (1) (hier : sans)
                       order by x.erstellt_am desc limit 5000) p), '[]'::jsonb),
     'vorgaenge', coalesce((select jsonb_agg(jsonb_build_object('id', v.id, 'ablauf_id', v.ablauf_id, 'nr', v.nr,
                  'anlass', public.netz_zwilling_pseudo(v.anlass, p_salz), 'signal', public.netz_zwilling_pseudo(v.signal, p_salz),   -- M9 (01.12) netz-steuerung-4 (1) (hier : tels quels)
@@ -257,7 +300,7 @@ begin
                  'eroeffnet_am', v.eroeffnet_am, 'stand', v.stand, 'geschlossen_am', v.geschlossen_am, 'durch_motor', v.geschlossen_von = 'motor',
                  'grund', v.grund, 'vorschlag_id', v.vorschlag_id) order by v.eroeffnet_am, v.id)
                from (select * from public.netz_motor_vorgaenge x where (x.eroeffnet_am >= v_von_ts or x.stand = 'offen' or x.geschlossen_am >= v_von_ts)
-                        and public.netz_motor_schutz(x.ablauf_id, x.nr, x.signal) is distinct from 'paie'   -- M9 (01.12) netz-steuerung-4 (1) (hier : sans)
+                        and not (jsonb_build_array(x.ablauf_id, x.nr, x.signal)::text = any (v_paie))   -- M9 (01.12) netz-steuerung-4 (1) (hier : sans)
                       order by x.eroeffnet_am desc limit 5000) v), '[]'::jsonb),
     'aktionen', coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'schluessel', a.schluessel, 'aktion', a.aktion, 'vorgang_id', a.vorgang_id,
                  'vorschlag_id', a.vorschlag_id, 'ablauf_id', a.ablauf_id, 'nr', a.nr, 'signal', public.netz_zwilling_pseudo(a.signal, p_salz),   -- M9 (01.12) netz-steuerung-4 (1) (hier : signal tel quel)
@@ -266,7 +309,7 @@ begin
                  'erstellt_am', a.erstellt_am, 'erledigt_am', a.erledigt_am, 'durch_motor', a.erledigt_von = 'motor',
                  'durch_mensch', coalesce(a.erledigt_von <> 'motor', false), 'empfaenger_n', coalesce(cardinality(a.empfaenger), 0)) order by a.erstellt_am, a.id)
                from (select * from public.netz_motor_aktionen x where (x.erstellt_am >= v_von_ts or x.erledigt_am >= v_von_ts or x.zustand in ('vorgeschlagen', 'wartet'))
-                        and public.netz_motor_schutz(x.ablauf_id, x.nr, x.signal) is distinct from 'paie'   -- M9 (01.12) netz-steuerung-4 (1) (hier : sans)
+                        and not (jsonb_build_array(x.ablauf_id, x.nr, x.signal)::text = any (v_paie))   -- M9 (01.12) netz-steuerung-4 (1) (hier : sans)
                       order by x.erstellt_am desc limit 5000) a), '[]'::jsonb),
     'dossiers', (select coalesce(jsonb_agg(case when jsonb_typeof(d.d) = 'object' then d.d || jsonb_build_object('anlass', public.netz_zwilling_pseudo(d.d ->> 'anlass', p_salz)) else d.d end
                                            order by d.i), '[]'::jsonb)
@@ -390,7 +433,10 @@ grant execute on function public.netz_echt_anwenden() to service_role;
 
 -- ⑤ l'état pour le texte de « Vorschläge des Netzes » (Leitung et Büro) : deux booléens, rien d'autre -------------------
 -- AUS : 55000 avant toute lecture (l'écran ne l'appelle pas). AN : le compte du module (tagesbericht_ablauf_konto, sinon
--- 42501) ; echt = moteur an et pas en test ; automatisch = le défaut effectif d'un démarrage sans ligne ≥ 2.
+-- 42501) ; echt = moteur an et pas en test ; automatisch = la décision est EN VIGUEUR (netz_echt_standard_frei : appliquée,
+-- tracée, clé netz:schutz_erweitert_1202 AN), netz:stufen_1201 AN, stufe_max et le défaut de « starten » et « schliessen »
+-- ≥ 2 : les éléments classés « frei » partent seuls. M9 (02.12) F2 : plus de netz_motor_stufe(…, null, null, null) — sous
+-- la clé AN un geste sans sujet n'est pas classé (« neu », niveau 1) et rendrait toujours faux.
 create or replace function public.netz_echt_status()
 returns jsonb
 language plpgsql
@@ -400,15 +446,19 @@ set search_path = ''
 as $$
 declare
   v_echt boolean;
+  w jsonb;
 begin
   if not public.netz_echt_anwenden_an() then
     raise exception 'Die Entscheidung vom 02.12 ist nicht freigeschaltet (netz:echt_anwenden_1202)' using errcode = '55000';
   end if;
   perform public.tagesbericht_ablauf_konto();   -- 42501 : pas un compte du module
   v_echt := public.netz_motor_an() and not public.netz_motor_testmodus();
+  w := public.netz_motor_werte();
   return jsonb_build_object('echt', v_echt,
-    'automatisch', v_echt and (public.netz_motor_stufe('starten', null, null, null, false) ->> 'stufe')::int >= 2
-                         and (public.netz_motor_stufe('schliessen', null, null, null, false) ->> 'stufe')::int >= 2);
+    'automatisch', v_echt and public.netz_echt_standard_frei() and public.netz_motor_schalter('netz:stufen_1201')
+                         and (case when jsonb_typeof(w -> 'stufe_max') = 'number' then (w ->> 'stufe_max')::numeric else 1 end) >= 2
+                         and (case when jsonb_typeof(w #> '{stufen_standard,starten}') = 'number' then (w #>> '{stufen_standard,starten}')::numeric else 1 end) >= 2
+                         and (case when jsonb_typeof(w #> '{stufen_standard,schliessen}') = 'number' then (w #>> '{stufen_standard,schliessen}')::numeric else 1 end) >= 2);
 end;
 $$;
 revoke all on function public.netz_echt_status() from public, anon;

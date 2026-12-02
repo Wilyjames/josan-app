@@ -13,6 +13,7 @@
 //     une ligne de niveau posée sur un élément garde-fou est elle-même ramenée à 1 (le déclencheur du serveur) ;
 //   · défaut GLOBAL (stufen_standard) plafonné à 1 (R5) ; 2/3 seulement élément par élément ;
 //     M9 (02.12) netz-echt-anwenden : sauf sous la décision écrite appliquée (verlauf.schalter.standard_frei, 20261202000500) — alors jusqu'à 3 ;
+//     F2 : pour les seuls gestes sans garde-fou, c.-à-d. classés « frei » (verlauf.schutz rend « neu » pour un élément non classé : ≤ 1) ;
 //   · PAIE (dont krank/AU, Überstunden, Vorschuss, Spesen) = niveau 0 : ni proposé, et l'étape n'est pas même suivie ;
 //     « plan » (Wochenplan, Plansperre, KW) et les autres garde-fous : 1 au plus ;
 //   · 0 = rien ; 1 = vorgeschlagen (un humain confirme) ; 2 = wartet (Einspruch possible pendant einspruch_stunden) ;
@@ -90,7 +91,7 @@
 
 export const AKTIONEN = Object.freeze(["starten", "schliessen", "weitergeben", "erinnern"]);
 export const PALIER_NAMEN = Object.freeze(["erinnerung", "vertretung", "leitung", "gf"]);
-export const SCHUTZ_FOLGE = Object.freeze(["extra", "paie", "plan", "person", "signatur", "kunde", "geld", "irreversibel"]);
+export const SCHUTZ_FOLGE = Object.freeze(["extra", "paie", "plan", "person", "signatur", "kunde", "geld", "irreversibel", "neu"]);   // M9 (02.12) netz-echt-anwenden F2 : « neu » (non classé, 20261202000480 sous la clé AN) en DERNIER — un sujet classé paie ou garde-fou l'emporte, comme netz_schutz_klasse_von (hier : sans « neu », indexOf −1 le faisait passer avant la paie)
 /** netz_motor_standard() — le réglage par défaut du serveur, à l'identique. */
 export const STANDARD = Object.freeze({
   testmodus: true, einspruch_stunden: 24, stufe_max: 3,
@@ -122,6 +123,13 @@ export function schutzVon(verlauf, werte, ablauf, nr, signal) {
   if (extra.some((x) => x != null && (x === ablauf || (nr != null && x === `${ablauf}#${nr}`) || x === signal))) return "extra";
   const s = (verlauf && istObj(verlauf.schutz)) ? verlauf.schutz : {};
   const teile = [nr != null ? s[`schritt:${ablauf}#${nr}`] ?? s[`ablauf:${ablauf}`] : s[`ablauf:${ablauf}`], signal ? s[`signal:${signal}`] : null];
+  // M9 (02.12) netz-echt-anwenden F2 : sous la décision (standard_frei, qui exige netz:schutz_erweitert_1202 AN), un sujet ABSENT
+  // de verlauf.schutz n'est pas classé : « neu » (≤ 1), comme netz_schutz_klasse_von — jamais le défaut 3 (hier : absent = aucun garde-fou)
+  if (verlauf && istObj(verlauf.schalter) && verlauf.schalter.standard_frei === true) {
+    if (ablauf != null && !((nr != null && `schritt:${ablauf}#${nr}` in s) || (nr == null && `ablauf:${ablauf}` in s))) teile.push("neu");
+    if (signal && !(`signal:${signal}` in s)) teile.push("neu");
+    if (ablauf == null && !signal) teile.push("neu");
+  }
   let best = null;
   for (const k of teile) if (k && (best === null || SCHUTZ_FOLGE.indexOf(k) < SCHUTZ_FOLGE.indexOf(best))) best = k;
   return best;

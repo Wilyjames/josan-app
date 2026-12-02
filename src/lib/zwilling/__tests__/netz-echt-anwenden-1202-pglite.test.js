@@ -5,8 +5,9 @@
 //   ① AUS : la porte répond 55000 et n'écrit rien ; niveaux, verlauf, versions À L'OCTET de la base (même un défaut 3
 //      écrit en direct reste plafonné à 1, comme hier) ;
 //   ② AN + l'appel : une version (wer, grund, simulation_bericht ; aucun uuid de personne) ; le moteur en réel ; Stufe 3
-//      pour tout élément non protégé — y compris un Ablauf, une étape et un lien créés APRÈS l'appel (défaut dynamique) ;
-//      §7 à 1, paie à 0 ; plafond par personne et jour inchangé ; le jumeau résout les mêmes niveaux ;
+//      pour les SEULS éléments classés « frei » (darf_3 de 20261202000480 ; M9 (02.12) F2, principe M3) ; un élément non
+//      classé ou créé APRÈS l'appel reste à 1 (« neu ») jusqu'à son classement « frei » (netz_schutz_einstufen), puis 3 ;
+//      §7 ≤ 1 (même classé « frei »), paie 0 ; plafond par personne et jour inchangé ; le jumeau résout les mêmes niveaux ;
 //   ③ second appel : rien (même version) ; ④ premiers passages réels : pas de salve (R3a, tranches, plafonds) ;
 //   ⑤ netz_steuerung_zurueck : l'état d'avant exactement, en un clic ; un nouvel appel ne réapplique rien ;
 //   ⑥ inverse : 55000 sous la clé ou sous un défaut > 1 en vigueur ; corps d'avant à l'octet ; aucune version effacée ;
@@ -93,6 +94,16 @@ const stufen = async (db, raster) => {
   for (const [k, a, n, s] of raster) out.push({ k, a, n, s, ...(await q("select public.netz_motor_stufe($1, $2, $3, $4, false) r", [k, a, n, s]))[0].r });
   return out;
 };
+/** M9 (02.12) F2 : la Leitung classe UN élément par l'écran de 000480 (netz_schutz_einstufen) ; aucune lecture de la table des
+ *  classes — la version vient du refus PT409 si l'élément est déjà classé */
+const einstufen = async (W, art, element, kategorie = "frei") => {
+  const rpc = "select public.netz_schutz_einstufen($1, $2, $3, $4, $5, 'banc netz-echt-anwenden') r";
+  let r = await W.als("chefin", rpc, [art, element, kategorie, 0, kategorie === "frei"]);
+  const m = typeof r === "string" && r.match(/^PT409 .*Version (\d+)/);
+  if (m) r = await W.als("chefin", rpc, [art, element, kategorie, Number(m[1]), kategorie === "frei"]);
+  if (typeof r === "string") throw new Error(`einstufen ${art} ${element}: ${r}`);
+  return r;
+};
 const ohneZeit = (x) => JSON.parse(J(x), (k, v) => (["geaendert_am"].includes(k) ? "<zeit>" : v));
 
 // ============================================================ monde principal
@@ -171,6 +182,9 @@ describe("NETZ · netz-echt-anwenden — ② clé AN : la décision devient UNE 
     await H.schalter({ "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" });   // M9 (02.12) restack r68 : l'ordre de pose — les garde-fous élargis d'abord (R4) (hier : la clé echt seule)
     antwort = await H.roh("select public.netz_echt_anwenden() r");
     nachher = (await H.eins("select public.netz_motor_werte() r")).r;
+    // M9 (02.12) F2 : la Leitung classe « frei » l'Ablauf du banc et son étape 1 (l'étape 2 viendra plus tard, non classée)
+    await einstufen(H, "ablauf", "pruefung_folge");
+    await einstufen(H, "schritt", "pruefung_folge#1");
   });
 
   it("② la version : wer, grund (la citation), simulation_bericht ; geaendert_von nul ; l'ausgangslage d'avant gardée", async () => {
@@ -204,7 +218,7 @@ describe("NETZ · netz-echt-anwenden — ② clé AN : la décision devient UNE 
     expect(await H.als("ma", "select public.netz_echt_status() r")).toMatch(/^42501 /);
   });
 
-  it("② Stufe 3 pour tout élément non protégé ; §7 à 1 (gewollt 3) ; paie à 0 — y compris ce qui est créé APRÈS l'appel", async () => {
+  it("② F2 : Stufe 3 pour les éléments classés « frei » ; non classé ou créé APRÈS l'appel : 1 (« neu ») ; §7 ≤ 1 ; paie 0", async () => {
     // après l'appel : E1 (qm_jahresbewertung), E5 (ausschreibung_angebot : Kunde), une étape X ajoutée, un lien S98
     await H.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
       ('qm_jahresbewertung', 'QM-Jahresbewertung', 1, '[{"nr":1,"funktion_id":"verwaltung","titel":"Bewertung vorbereiten","frist_werktage":2}]'),
@@ -212,11 +226,29 @@ describe("NETZ · netz-echt-anwenden — ② clé AN : la décision devient UNE 
     await H.q(`update public.tagesbericht_ablaeufe set schritte = schritte || '[{"nr":2,"funktion_id":"verwaltung","titel":"Nachfassen","frist_werktage":1}]'::jsonb where id = 'pruefung_folge'`);
     const r = await stufen(db, RASTER([["qm_jahresbewertung", 1, "glocke:s98_qe"], ["ausschreibung_angebot", 1, null], ["pruefung_folge", 2, null]]));
     const s = (a, n, sig = null) => r.filter((x) => x.a === a && x.n === n && x.s === sig);
-    for (const x of [...s("pruefung_folge", 1), ...s("pruefung_folge", null), ...s("pruefung_folge", 2), ...s("unbekannt_spaeter", 1),
-      ...s(null, null, "glocke:s98_qe"), ...s("qm_jahresbewertung", 1, "glocke:s98_qe")]) expect(x, J(x)).toMatchObject({ stufe: 3, gewollt: 3, schutz: null });
-    for (const x of s("angebot_kunde", 1)) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, schutz: "kunde" });
-    for (const x of s("ausschreibung_angebot", 1)) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, schutz: "extra" });   // M9 (02.12) restack r68 : clé netz:schutz_erweitert_1202 AN (préalable R4) — ausschreibung_angebot est dans le schutz_extra du lot 000480, qui passe avant le motif « kunde » ; toujours plafonné à 1 (hier : « kunde », clé AUS)
+    // classé « frei » (l'Ablauf, l'étape 1) : 3
+    for (const x of [...s("pruefung_folge", 1), ...s("pruefung_folge", null)]) expect(x, J(x)).toEqual({ ...x, stufe: 3, gewollt: 3, schutz: null, darf_3: true });
+    // non classé (étape ajoutée APRÈS l'appel, Ablauf inconnu) : 1, « neu »
+    for (const x of [...s("pruefung_folge", 2), ...s("unbekannt_spaeter", 1)]) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, schutz: "neu", darf_3: false });
+    // les autres : 3 si et seulement si darf_3 (le classement de 000480, lu par son API seule), sinon ≤ 1
+    for (const x of [...s(null, null, "glocke:s98_qe"), ...s("qm_jahresbewertung", 1, "glocke:s98_qe")]) {
+      const d = (await H.eins("select public.netz_schutz_darf_3($1, $2, $3) d", [x.a, x.n, x.s])).d;
+      expect(x, J(x)).toMatchObject(d ? { stufe: 3, darf_3: true, schutz: null } : { darf_3: false });
+      if (!d) expect(x.stufe, J(x)).toBeLessThanOrEqual(1);
+    }
+    for (const x of s("angebot_kunde", 1)) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, darf_3: false });
+    expect(s("angebot_kunde", 1)[0].schutz).not.toBe(null);
+    for (const x of s("ausschreibung_angebot", 1)) expect(x, J(x)).toMatchObject({ stufe: 1, gewollt: 3, schutz: "extra" });   // M9 (02.12) restack r68 : clé netz:schutz_erweitert_1202 AN (préalable R4) — ausschreibung_angebot est dans le schutz_extra du lot 000480 ; toujours plafonné à 1
     for (const x of s("lohn_monat", 1)) expect(x, J(x)).toMatchObject({ stufe: 0, schutz: "paie" });
+    // l'étape créée après l'appel, classée « frei » par la Leitung : 3 ; le mot §7 classé « frei » : toujours 1 ; la paie : 0
+    await einstufen(H, "schritt", "pruefung_folge#2");
+    for (const k of AKT) expect((await H.eins("select public.netz_motor_stufe($1, 'pruefung_folge', 2, null, false) r", [k])).r, k).toEqual({ stufe: 3, gewollt: 3, schutz: null, darf_3: true });
+    await einstufen(H, "ablauf", "angebot_kunde"); await einstufen(H, "schritt", "angebot_kunde#1");
+    await einstufen(H, "ablauf", "lohn_monat"); await einstufen(H, "schritt", "lohn_monat#1");
+    for (const k of AKT) {
+      expect((await H.eins("select public.netz_motor_stufe($1, 'angebot_kunde', 1, null, false) r", [k])).r, k).toMatchObject({ stufe: 1, darf_3: false });
+      expect((await H.eins("select public.netz_motor_stufe($1, 'lohn_monat', 1, null, false) r", [k])).r, k).toMatchObject({ stufe: 0, schutz: "paie", darf_3: false });
+    }
     // une ligne posée sur un garde-fou reste plafonnée (setter : 22023 ; trigger : 1)
     await H.q("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'angebot_kunde', 'alle', 3)");
     expect((await H.eins("select stufe, gewollt from public.netz_motor_stufen where element = 'angebot_kunde'"))).toEqual({ stufe: 1, gewollt: 3 });
@@ -365,8 +397,8 @@ describe("NETZ · netz-echt-anwenden — ⑤ retour en un clic, ⑥ inverse", ()
     expect((await H.eins("select count(*)::int n from pg_proc where proname = 'netz_echt_frei_tx'")).n).toBe(0);
     expect(await src("netz_echt_standard_frei")).toBe(korpus(M05, "netz_echt_standard_frei"));   // M9 (02.12) restack r68 : R6 retirée, corps de 000500
     await db.exec(INV);
-    expect(await src("netz_motor_stufe")).toBe(korpus(lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql"), "netz_motor_stufe"));
-    expect(await src("netz_zwilling_verlauf_roh")).toBe(korpus(lies("migrations", "20261201004100_netz_testmodus_freigabe.sql"), "netz_zwilling_verlauf_roh"));
+    expect(await src("netz_motor_stufe")).toBe(korpus(lies("migrations", "20261202000480_netz_schutz_erweitert.sql"), "netz_motor_stufe"));   // M9 (02.12) F2 : le dernier corps d'avant = 000480 (hier : 001300)
+    expect(await src("netz_zwilling_verlauf_roh")).toBe(korpus(lies("migrations", "20261202000310_netz_perf_lesen.sql"), "netz_zwilling_verlauf_roh"));   // M9 (02.12) F1 : le dernier corps d'avant = 000310 (netz-perf) (hier : 004100)
     expect(await src("netz_steuerung_versionen")).toBe(korpus(lies("migrations", "20261201003700_netz_steuerung_5.sql"), "netz_steuerung_versionen"));
     expect((await H.eins(`select count(*)::int n from pg_proc where proname in ('netz_echt_anwenden', 'netz_echt_status', 'netz_echt_standard_frei', 'netz_echt_anwenden_an')`)).n).toBe(0);
     expect((await H.eins("select count(*)::int n from public.netz_steuerung_versionen")).n).toBe(3);
@@ -395,6 +427,7 @@ describe("NETZ · netz-echt-anwenden — ⑦ gleichlauf : moteur réel et jumeau
     }
     await W.schalter({ "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" });   // M9 (02.12) restack r68 : les garde-fous élargis d'abord (R4) (hier : la clé echt seule)
     expect(await W.roh("select public.netz_echt_anwenden() r")).toMatchObject({ version: 2, schon_angewendet: false });
+    await einstufen(W, "ablauf", "bauabnahme"); await einstufen(W, "schritt", "bauabnahme#1");   // M9 (02.12) F2 : seul « bauabnahme » est classé « frei » (3) ; einsatz_check, pruefung_folge… restent « neu » (1)
     gfLeute = (await W.eins("select public.netz_motor_empfaenger(4, null, $1::date)::text[] e", [TAGE[0]])).e;
     const mitternacht = async (tag) => (await W.eins("select to_char(($1::date::timestamp at time zone 'Europe/Berlin') at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') t", [tag])).t;
     const s0 = await mitternacht(TAGE[0]);
@@ -440,6 +473,9 @@ describe("NETZ · netz-echt-anwenden — ⑦ gleichlauf : moteur réel et jumeau
     expect(zwilling.aktionen.map(zwLinie).sort()).toEqual(e);
     expect(e.length).toBeGreaterThan(10);
     expect(echt.filter((x) => x.ablauf_id === "bauabnahme" && x.aktion === "erinnern").every((x) => x.stufe === 3)).toBe(true);
+    expect(echt.filter((x) => x.ablauf_id === "bauabnahme" && x.aktion === "erinnern").length).toBeGreaterThan(0);
+    expect(echt.filter((x) => x.ablauf_id === "einsatz_check").every((x) => x.stufe <= 1)).toBe(true);   // M9 (02.12) F2 : non classé (« neu ») — jamais 3
+    expect(echt.filter((x) => x.ablauf_id === "einsatz_check").length).toBeGreaterThan(0);
     expect(echt.filter((x) => x.ablauf_id === "angebot_kunde").every((x) => x.stufe === 1)).toBe(true);
     expect(echt.filter((x) => x.ablauf_id === "lohn_monat")).toEqual([]);
   });
