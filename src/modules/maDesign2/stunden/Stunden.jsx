@@ -31,11 +31,11 @@ import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, uebertragWirksam, urlaubRestAnzeige } from "../../verwaltung/logic.js"; import { urlaubMaKonto } from "../../verwaltung/urlaubMaAnzeige.js";   // T41 VW-18
 import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js"; import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
-import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
+import { stundenkontoSoll, vertragsWochenstunden } from "../../lohn/vertragsWochen.js";   // vertragsWochenstunden : M9 (02.12) Stundenkonto erklärt (hier : le Soll semaine par semaine, même règle)
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
 import { buerotageAnzeigeAn } from "../../../lib/buerotageAnzeige.js"; import { eigeneBueroTage } from "../../verwaltung/bueroTageEigene.js";   /* T45.3 P60 (b) : ses Bürotage confirmés, sous ma:buerotage_anzeige AUS */ import { zeitMeldungAn, fremdFuerZeile } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
-import { kontoErklaerungAn, kontoWochen } from "./kontoErklaerung.js"; import { vertragsWochenstunden } from "../../lohn/vertragsWochen.js";   // M9 (02.12) Stundenkonto erklärt (hier : stunden:konto_erklaerung_1202, affichage seul)
+import { kontoErklaerungAn, kontoWochen, vertragGruppen, kontoLuecken } from "./kontoErklaerung.js";   // M9 (02.12) Stundenkonto erklärt (hier : stunden:konto_erklaerung_1202, affichage seul)
 import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
 
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
@@ -244,15 +244,20 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const saldoTx = `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;
   const vertrag = sk.fehlt ? `${ziel} h/Woche` : `${String(sk.von).replace(".", ",")}${sk.bis !== sk.von ? "–" + String(sk.bis).replace(".", ",") : ""} h/Woche`;
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
-  // M9 (02.12) Stundenkonto erklärt (hier : seulement les chiffres déjà calculés ci-dessus — sk, kontoNet, gs, miss ; aucun calcul de paie)
+  // M9 (02.12) Stundenkonto erklärt (hier : seulement les chiffres déjà calculés ci-dessus — sk, kontoNet, gs, saldo ; aucun calcul de paie)
   const vz = (m) => `${m >= 0 ? "+" : "−"}${fmtH(Math.abs(m))} h`;
-  const kontoWartet = erklAn ? teil.konto.reduce((s, e) => s + (e.sp.konstat ? e.sp.echt : 0), 0) : 0;   // ce que kontoNet laisse de côté (M1.ba-01)
+  // M9 (02.12) r2 (hier : semaines du Konto regroupées — Soll par la règle de stundenkontoSoll, Gutschrift = gs.tage rangés par lundi)
+  const kontoWo = erklAn ? kontoWochen(teil.konto, (iso) => vertragsWochenstunden(sd, ma, iso, ziel).stunden, gs.tage) : [];
+  const luecken = erklAn ? kontoLuecken(teil.konto, (e) => zeile(e, heute).istFehlt) : { wartet: 0, ohneIst: 0 };   // r2 : seulement le Konto (avant kontoBis), un jour une fois
+  const NB = "\u00A0", stdTx = (h) => String(h).replace(".", ",");
+  const gruppen = vertragGruppen(kontoWo);
+  const sollTx = gruppen.length > 1 ? gruppen.map((g) => `${g.n}${NB}×${NB}${stdTx(g.stunden)}${NB}h`).join(" + ")
+    : `${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")}${NB}×${NB}${gruppen.length ? stdTx(gruppen[0].stunden) : vertrag.replace(/ h\/Woche$/, "")}${NB}h`;
   const erklaerung = erklAn ? [
-    `${tt("Gerechnet")}: ${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")} × ${vertrag.replace(/ h\/Woche$/, "")} h = Soll ${fmtH(sk.sollMin)} h · ${tt("geleistet")} ${fmtH(kontoNet)} h · ${tt("Gutschrift")} ${fmtH(gs.minuten)} h.`,
-    kontoWartet > 0 || miss.length ? [kontoWartet > 0 ? `${tt("Noch nicht gezählt")}: ${fmtH(kontoWartet)} h (${tt("wartet auf Prüfung")})` : "",
-      miss.length ? `${miss.length} ${tt(miss.length === 1 ? "Tag ohne Ist-Zeit" : "Tage ohne Ist-Zeit")}` : ""].filter(Boolean).join(" · ") + "." : "",
+    `${tt("Berechnet")}: ${sollTx} = Soll ${fmtH(sk.sollMin)}${NB}h · ${tt("geleistet")} ${fmtH(kontoNet)}${NB}h · ${tt("Gutschrift")} ${fmtH(gs.minuten)}${NB}h → ${tt("Stundenkonto")} ${saldoTx.replace(" h", NB + "h")}.`,
+    luecken.wartet > 0 || luecken.ohneIst ? [luecken.wartet > 0 ? `${tt("Noch nicht gezählt")}: ${fmtH(luecken.wartet)}${NB}h (${tt("wartet auf Prüfung")})` : "",
+      luecken.ohneIst ? `${luecken.ohneIst} ${tt(luecken.ohneIst === 1 ? "Tag ohne Ist-Zeit" : "Tage ohne Ist-Zeit")}` : ""].filter(Boolean).join(" · ") + "." : "",
   ].filter(Boolean).join(" ") : "";
-  const kontoWo = erklAn && wochenOffen ? kontoWochen(teil.konto, (iso) => vertragsWochenstunden(sd, ma, iso, ziel).stunden) : [];   // la règle de stundenkontoSoll, semaine par semaine
 
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
   const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
@@ -360,15 +365,16 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           fremd={meldungAn ? fremdFuerZeile(offen, befund, name) : null} onReklamieren={meldungAn ? () => { setTagId(null); setMeldung({ typ: "reklamieren", r: offen, fremd: fremdFuerZeile(offen, befund, name) }); } : null} />}
       </Blatt>
       {erklAn && <Blatt offen={wochenOffen} onClose={() => setWochenOffen(false)} label={tt("Welche Wochen?")}>{/* M9 (02.12) Stundenkonto erklärt (hier : les semaines de teil.konto, aucune requête) */}
-        {wochenOffen && <BlattKopf icon={UHR} c="gold" t={`${tt("Stundenkonto")} · ${tt("Welche Wochen?")}`} s={`${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")} · ${zr.label}`} onClose={() => setWochenOffen(false)} />}
+        {wochenOffen && <BlattKopf icon={UHR} c="gold" t={<span className="mx-q-ohne-trennung">{tt("Stundenkonto")} · {tt("Welche Wochen?")}</span>} s={`${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")} · ${zr.label}`} onClose={() => setWochenOffen(false)} />}
         {wochenOffen && <div className="mx-sh-b" data-anker="ma-stunden-konto-wochenliste">
           {kontoWo.length ? kontoWo.map((w) => (
             <div key={w.weekTag} className="mx-srow st" data-testid="stundenkonto-woche"><span className="mx-tx"><b>{tt("Mo.")} {w.montag ? `${p2(w.montag.getDate())}.${p2(w.montag.getMonth() + 1)}.${w.montag.getFullYear()}` : w.weekTag}</b>
-              <small>Soll {fmtH(w.soll)} h · Ist {fmtH(w.ist)} h{w.wartet > 0 ? ` · ${tt("wartet auf Prüfung")} ${fmtH(w.wartet)} h` : ""}</small></span><b className="mx-hh">{vz(w.diff)}</b></div>
+              <small className="mx-q-umbruch">Soll {fmtH(w.soll)}{"\u00A0"}h · Ist {fmtH(w.ist)}{"\u00A0"}h · {tt("Gutschrift")} {fmtH(w.gutschrift)}{"\u00A0"}h</small>
+              {w.wartet > 0 && <small className="mx-q-umbruch">{tt("wartet auf Prüfung")} {fmtH(w.wartet)}{"\u00A0"}h</small>}</span><b className="mx-hh">{vz(w.diff)}</b></div>
           )) : leer("Noch keine Einsätze.")}
           <div className="mx-ul">
-            <div className="mx-ur"><span>{tt("Summe der Wochen")}</span><b>{vz(kontoWo.reduce((s, w) => s + w.diff, 0))}</b></div>
-            <div className="mx-ur"><span>{tt("Gutschrift (Urlaub/Krank/Feiertag)")}</span><b>+{fmtH(gs.minuten)} h</b></div>
+            <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b>+{fmtH(gs.minuten)} h</b></div>
+            <div className="mx-ur"><span>{tt("Summe der Wochen (nach Gutschrift)")}</span><b data-testid="stundenkonto-wochen-summe">{vz(kontoWo.reduce((s, w) => s + w.diff, 0))}</b></div>
             <div className="mx-ur sep"><span>{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>
           </div>
         </div>}
