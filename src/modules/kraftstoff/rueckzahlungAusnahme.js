@@ -49,7 +49,7 @@
 //     seconde. L'unicité ne dépend plus de personne.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { darfSchreiben } from "../../lib/roles.js"; import { rechtOderStandard, ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+import { darfSchreiben, DISPO_ALLOW } from "../../lib/roles.js"; import { rechtOderStandard, ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../lib/schalterKarte.js";
 
 /** KS-04 : INTERRUPTEUR `read_from["kraftstoff:rueckzahlung_ausnahme"] = "ein"`, STANDARD AUS (absent, toute autre
@@ -173,4 +173,48 @@ export const AUSNAHME_ERLEDIGT_TEXT = "Rückzahlung bereits erledigt — eine Au
 export function ausnahmeNachAbschluss(rueckzahlungen, anfrageId) {
   return (rueckzahlungen || []).find((r) => r && r.anfrageId === anfrageId
     && r.status !== "offen" && r.status !== AUSNAHME_STATUS && r.status !== "storniert") || null;
+}
+
+// ============================================================
+//  M9 (02.12.2026) — LE RETOUR DE L'EXCEPTION (« Ausnahme zurücknehmen »), demande de M3 pour la propriétaire : l'interrupteur
+//  ne s'allumait pas, car une exception accordée n'avait AUCUN chemin de retour (rueckzahlungWiederOeffnen n'accepte que
+//  « erledigt »). Même cercle que pour accorder (domaine `kraftstoff` : master, chefin, kraftstoff), motif Pflicht ; la créance
+//  revient à « offen » si elle n'est ni soldée ni retenue sur la paie. Le geste n'écrit AUCUNE ligne de paie : la créance
+//  rouverte suit le chemin ordinaire (réclamer, solder, retenue décidée par le Lohn). Sous la même clé (AUS : la porte refuse).
+//  Fiche : docs/schalter/kraftstoff-rueckzahlung-ausnahme.md (section « Zurücknehmen »).
+// ============================================================
+
+/** Les CLOCHES de l'exception et de son retour : un droit à part (`kraftstoff.ausnahme_glocke`, hors catalogue : sans ligne
+ *  de table = ce standard) — les témoins, plus l'Einsatzleitung (demande M3, 02.12), en témoin. Un profil sans la vue
+ *  « fuel » (l'Einsatzleitung) reçoit une cloche SANS cible d'écran : un lien vers un écran fermé serait un mensonge. */
+export const AUSNAHME_GLOCKE_RECHT = "kraftstoff.ausnahme_glocke";
+export const ausnahmeGlockenZeugen = () => [...new Set(Object.values(ROLLE_ZU_DROLE))]
+  .filter((d) => rechtOderStandard(AUSNAHME_GLOCKE_RECHT, d, ["chefin", "teamleiter", "qm", "einsatzleiter"]));
+export const ausnahmeGlockeZiel = (drolle) => ((DISPO_ALLOW[drolle] || []).includes("fuel") ? { view: "fuel" } : null);
+
+export const AUSNAHME_ZURUECK_NUR_TEXT = "Nur eine genehmigte Ausnahme wird zurückgenommen";
+export const AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT = "Rückzahlung bereits erledigt oder mit dem Lohn verrechnet — die Ausnahme bleibt";
+
+/** Refus, ou null. `alt` = la ligne d'exception ; `S` = le magasin. Ni soldée ni retenue : aucune autre créance de la même
+ *  Anfrage close autrement, aucune ligne de paie qui la vise (hors « storniert »). */
+export function ausnahmeZurueckFehler(S, alt) {
+  if (!alt || alt.status !== AUSNAHME_STATUS) return AUSNAHME_ZURUECK_NUR_TEXT + (alt ? " (Status " + alt.status + ")" : "");
+  if (alt.lohnabzugId || alt.erledigtAm) return AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT;
+  const rz = (S && S.rueckzahlungen) || [];
+  if (rz.some((r) => r && r.id !== alt.id && r.anfrageId === alt.anfrageId && r.status === "offen")) return "Rückzahlung bereits angefordert";
+  if (rz.some((r) => r && r.id !== alt.id && r.anfrageId === alt.anfrageId && r.status !== "storniert")) return AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT;
+  if (((S && S.lohnabzuege) || []).some((l) => l && l.status !== "storniert" && (l.rueckzahlungId === alt.id || (alt.anfrageId && l.anfrageId === alt.anfrageId))))
+    return AUSNAHME_ZURUECK_ABGESCHLOSSEN_TEXT;
+  return null;
+}
+
+/** La ligne après le retour : « offen » de nouveau, même Kennung (une exception reposée réécrira la même ligne, I1) ;
+ *  la décision effacée reste lisible dans `revisionen` (qui, quand, pourquoi accordée — et pourquoi reprise). */
+export function ausnahmeZurueckEintrag(alt, { grund, wer = null, jetzt = null } = {}) {
+  const t = jetzt || new Date().toISOString();
+  const revision = { id: "ausnahme-zurueck:" + alt.id + ":" + t, aktion: "ausnahme_zurueckgenommen", vorher: AUSNAHME_STATUS, nachher: "offen",
+    grund: clean(grund), akteur: wer || null, ausnahmeGrundAlt: alt.ausnahmeGrund || null, ausnahmeAmAlt: alt.ausnahmeAm || null,
+    ausnahmeWerAlt: alt.ausnahmeWer || null, ts: t };
+  return { ...alt, status: "offen", ausnahmeGrund: null, ausnahmeAm: null, ausnahmeWer: null,
+    revisionen: [...(alt.revisionen || []), revision] };
 }

@@ -289,7 +289,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
             </div>
           ))}
         </div></div>
-      </section>}<AusnahmeRegister lt={lt} drole={drole} />
+      </section>}<AusnahmeRegister lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} />
     </div>
   );
 }
