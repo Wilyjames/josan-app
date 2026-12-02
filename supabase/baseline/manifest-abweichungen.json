@@ -2377,7 +2377,11 @@
       "spalte:tagesbericht_netz_vorschlaege.automatisch_aktion",
       "spalte:tagesbericht_netz_vorschlaege.automatisch_am",
       "spalte:tagesbericht_netz_vorschlaege.automatisch_grund",
-      "tabelle:netz_vorschlaege_folgen_uhr"
+      "tabelle:netz_vorschlaege_folgen_uhr",
+      "constraint:tagesbericht_netz_vorschlaege.tagesbericht_netz_vorschlaege_automatisch_check",
+      "index:netz_motor_aktionen_anlass_erledigt",
+      "index:tagesbericht_netz_vorschlaege_folgen",
+      "spalte:tagesbericht_netz_vorschlaege.folgen_geprueft_am"
     ]
   },
   "jamais": {

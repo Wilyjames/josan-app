@@ -45,9 +45,15 @@
 --       ⓔ niveau 3, « melden » / « beenden » → « automatisch », grund stufe3 : EXACTEMENT ce que fait le Ja de la Leitung
 --          (correction M3 (a)) — aucun dossier écrit, aucune cloche.
 --     Le temps du passage est écrit dans ② (correction M3 (d)).
+--     r2 (revue M3 de c82c111ea4) : R1 — au plus 100 LECTURES par passage, la file tourne (folgen_geprueft_am : une
+--     proposition qui reste repasse en bout de file) ; index partiels pour ⓐ (netz_motor_aktionen_anlass_erledigt) et
+--     pour la file (tagesbericht_netz_vorschlaege_folgen). Geste exécuté validé par la Leitung (erledigt_von = un uuid) :
+--     grund leitung_erledigt, distinct de motor_erledigt. R4 — CHECK stand automatisch ⇒ automatisch_grund non nul.
 --  ⑤ netz_automatik_heute() — la Leitung (tagesbericht_ablauf_konto() = 'leitung'), clé AN : des NOMBRES seulement —
---     gestes du moteur exécutés aujourd'hui (jour de Berlin, non simulés, par le moteur), propositions passées
---     « automatisch » aujourd'hui (stufe3), étapes suivies ouvertes (« läuft »).
+--     DÉPARTS (starten) exécutés par le moteur aujourd'hui (jour de Berlin en intervalle, non simulés), propositions
+--     passées « automatisch » aujourd'hui (stufe3), étapes ouvertes nées du moteur (herkunft motor ; « läuft »). r2 (D1
+--     M3) : ni rappels, ni relais, ni fermetures de suivi (l'étape faite dans le dossier est déjà comptée par le Cockpit),
+--     ni étapes d'un dossier (déjà dans « Läuft gerade »).
 -- PAIE : aucune table ni fonction de Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel n'est lue ; une proposition de
 --   paie n'est jamais touchée (niveau ≤ 1) ; le Ja d'une proposition de paie reste celui d'aujourd'hui.
 -- Garde P4 : aucun jeton interdit dans le code.
@@ -70,13 +76,21 @@ $vf$;
 -- ① ---------------------------------------------------------------------------
 alter table public.tagesbericht_netz_vorschlaege add column if not exists automatisch_am timestamptz;
 alter table public.tagesbericht_netz_vorschlaege add column if not exists automatisch_grund text
-  check (automatisch_grund is null or automatisch_grund in ('stufe3', 'motor_erledigt', 'periode_vorbei'));
+  check (automatisch_grund is null or automatisch_grund in ('stufe3', 'motor_erledigt', 'leitung_erledigt', 'periode_vorbei'));
 alter table public.tagesbericht_netz_vorschlaege add column if not exists automatisch_aktion uuid;
+alter table public.tagesbericht_netz_vorschlaege add column if not exists folgen_geprueft_am timestamptz;   -- R1 (M3) : rotation de la lecture plafonnée
+alter table public.tagesbericht_netz_vorschlaege add constraint tagesbericht_netz_vorschlaege_automatisch_check
+  check (stand <> 'automatisch' or automatisch_grund is not null);   -- R4 (M3)
+create index if not exists tagesbericht_netz_vorschlaege_folgen on public.tagesbericht_netz_vorschlaege (folgen_geprueft_am nulls first, erstellt_am, id)
+  where stand = 'offen';
+-- R1 (M3) : la recherche « couverte par un geste exécuté » (ⓐ) par Ablauf, Anlass, étape — hier sans index
+create index if not exists netz_motor_aktionen_anlass_erledigt on public.netz_motor_aktionen (ablauf_id, anlass, nr)
+  where zustand = 'ausgefuehrt' and not simuliert;
 alter table public.tagesbericht_netz_vorschlaege drop constraint if exists tagesbericht_netz_vorschlaege_stand_check;
 alter table public.tagesbericht_netz_vorschlaege add constraint tagesbericht_netz_vorschlaege_stand_check
   check (stand in ('offen', 'angenommen', 'verworfen', 'automatisch'));
 comment on column public.tagesbericht_netz_vorschlaege.automatisch_grund is
-  'Netz 000900 : vom Netz erledigt (stufe3 = wie das Ja der Leitung ; motor_erledigt = schon vom Motor getan ; periode_vorbei = Zeitraum vorbei).';
+  'Netz 000900 : vom Netz erledigt (stufe3 = wie das Ja der Leitung ; motor_erledigt = schon vom Motor getan ; leitung_erledigt = schon von der Leitung über eine Motor-Geste getan ; periode_vorbei = Zeitraum vorbei).';
 
 -- ② ---------------------------------------------------------------------------
 create table if not exists public.netz_vorschlaege_folgen_uhr (
@@ -154,6 +168,8 @@ declare
   v_t0 timestamptz := clock_timestamp();
   v_heute date;
   v_max int := 25;
+  v_lesen_max int := 100;   -- R1 (M3) : plafond de LECTURE par passage ; la rotation (folgen_geprueft_am) évite la famine
+  v_von text;
   r public.tagesbericht_netz_vorschlaege;
   v_aktion text;
   v_nr int;
@@ -179,28 +195,30 @@ begin
             where x.stand = 'offen'
               and (public.netz_motor_vorschlag_zu(x.id)   -- fermée ou démarrée par un geste RÉEL exécuté du moteur : on la range (ⓐ)
                    or not exists (select 1 from public.netz_motor_aktionen a where a.vorschlag_id = x.id and not a.simuliert))   -- sinon : un geste du moteur déjà posé pour elle (en attente, ou jugé hinfaellig) : le moteur décide, on ne la reprend pas
-            order by x.erstellt_am, x.id
+            order by x.folgen_geprueft_am nulls first, x.erstellt_am, x.id
             for update skip locked loop
     -- le PLAFOND porte sur les ÉCRITURES (25), pas sur la lecture : une proposition qui reste (paie, neu) ne bouche jamais
     -- la file des suivantes
-    exit when n_stufe3 + n_motor + n_periode + n_gestartet >= v_max;
+    exit when n_stufe3 + n_motor + n_periode + n_gestartet >= v_max or n_gelesen >= v_lesen_max;
     n_gelesen := n_gelesen + 1;
     v_aktion := case r.tun when 'starten' then 'starten' else 'schliessen' end;
     v_nr := case r.tun when 'starten' then 1 else r.nr end;
     -- ⓐ fermée / démarrée par le moteur LUI-MÊME (son geste réel exécuté porte vorschlag_id = cette ligne : la ligne restait
     --    « offen », seulement masquée par netz_motor_vorschlag_zu) ; ou couverte par un geste exécuté d'une AUTRE proposition
     --    (même aktion, même Ablauf, même étape, même Anlass)
-    select a.id into v_deckt from public.netz_motor_aktionen a
+    select a.id, a.erledigt_von into v_deckt, v_von from public.netz_motor_aktionen a
      where not a.simuliert and a.zustand = 'ausgefuehrt' and a.aktion in ('schliessen', 'starten') and a.vorschlag_id = r.id
      order by a.erledigt_am nulls last, a.id limit 1;
     if v_deckt is null then
-      select a.id into v_deckt from public.netz_motor_aktionen a
+      select a.id, a.erledigt_von into v_deckt, v_von from public.netz_motor_aktionen a
        where not a.simuliert and a.zustand = 'ausgefuehrt' and a.aktion = v_aktion and a.ablauf_id = r.ablauf_id
          and a.anlass = r.anlass and coalesce(a.nr, 0) = coalesce(v_nr, 0) and a.vorschlag_id is distinct from r.id
        order by a.erledigt_am nulls last, a.id limit 1;
     end if;
     if v_deckt is not null then
-      update public.tagesbericht_netz_vorschlaege x set stand = 'automatisch', automatisch_am = now(), automatisch_grund = 'motor_erledigt',
+      -- geste validé par la Leitung (erledigt_von = son uuid) : leitung_erledigt ; par le moteur : motor_erledigt (réserve M3)
+      update public.tagesbericht_netz_vorschlaege x set stand = 'automatisch', automatisch_am = now(),
+             automatisch_grund = case when v_von ~ '^[0-9a-f]{8}-[0-9a-f]{4}-' then 'leitung_erledigt' else 'motor_erledigt' end,
              automatisch_aktion = v_deckt where x.id = r.id;
       n_motor := n_motor + 1;
       continue;
@@ -208,6 +226,7 @@ begin
     -- ⓑ le niveau effectif, LE MÊME juge que le moteur
     v_stufe := (public.netz_motor_stufe(v_aktion, r.ablauf_id, v_nr, r.quelle, false) ->> 'stufe')::int;
     if v_stufe is distinct from 3 then
+      update public.tagesbericht_netz_vorschlaege x set folgen_geprueft_am = now() where x.id = r.id;   -- reste : au bout de la file
       n_bleibt := n_bleibt + 1;
       continue;
     end if;
@@ -220,7 +239,11 @@ begin
       else                         -- ⓓ
         v_id := public.netz_motor_aktion_anlegen('starten:vorschlag:' || r.id::text, 'starten', null, r.id, r.ablauf_id, 1, r.anlass,
                                                  r.quelle, null, null, false);
-        if v_id is not null then n_gestartet := n_gestartet + 1; else n_bleibt := n_bleibt + 1; end if;
+        if v_id is not null then n_gestartet := n_gestartet + 1;
+        else
+          update public.tagesbericht_netz_vorschlaege x set folgen_geprueft_am = now() where x.id = r.id;
+          n_bleibt := n_bleibt + 1;
+        end if;
       end if;
     else                           -- ⓔ melden / beenden : comme le Ja de la Leitung
       update public.tagesbericht_netz_vorschlaege x set stand = 'automatisch', automatisch_am = now(), automatisch_grund = 'stufe3'
@@ -249,6 +272,8 @@ set search_path = ''
 as $$
 declare
   v_heute date;
+  v_von timestamptz;
+  v_bis timestamptz;
 begin
   if not public.netz_vorschlaege_folgen_an() then
     raise exception 'Diese Funktion ist noch nicht freigeschaltet (netz:vorschlaege_folgen_1202)' using errcode = '55000';
@@ -257,12 +282,17 @@ begin
     raise exception 'Keine Berechtigung — die Automatik liest die Geschäftsführung' using errcode = '42501';
   end if;
   v_heute := public.tagesbericht_heute();
+  v_von := v_heute::timestamp at time zone 'Europe/Berlin';          -- R2 (M3) : le jour de Berlin en intervalle (index utilisable)
+  v_bis := (v_heute + 1)::timestamp at time zone 'Europe/Berlin';
   return jsonb_build_object(
+    -- D1 (M3) : seuls les DÉPARTS faits par le moteur (pas les rappels, relais, ni les fermetures de suivi d'une étape
+    -- déjà faite dans le dossier — celle-ci est comptée par le Cockpit depuis le dossier)
     'motor_heute', (select count(*) from public.netz_motor_aktionen a where not a.simuliert and a.zustand = 'ausgefuehrt'
-                      and a.erledigt_von = 'motor' and (a.erledigt_am at time zone 'Europe/Berlin')::date = v_heute),
+                      and a.aktion = 'starten' and a.erledigt_von = 'motor' and a.erledigt_am >= v_von and a.erledigt_am < v_bis),
     'vorschlaege_heute', (select count(*) from public.tagesbericht_netz_vorschlaege v where v.stand = 'automatisch'
-                      and v.automatisch_grund = 'stufe3' and (v.automatisch_am at time zone 'Europe/Berlin')::date = v_heute),
-    'laeuft', (select count(*) from public.netz_motor_vorgaenge v where v.stand = 'offen'));
+                      and v.automatisch_grund = 'stufe3' and v.automatisch_am >= v_von and v.automatisch_am < v_bis),
+    -- D1 (M3) : seules les étapes nées du moteur (herkunft motor) ; celles d'un dossier sont déjà dans « Läuft gerade »
+    'laeuft', (select count(*) from public.netz_motor_vorgaenge v where v.stand = 'offen' and v.herkunft = 'motor'));
 end;
 $$;
 revoke all on function public.netz_automatik_heute() from public, anon;

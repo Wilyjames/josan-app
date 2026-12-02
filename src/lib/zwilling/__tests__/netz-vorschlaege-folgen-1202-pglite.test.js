@@ -49,6 +49,7 @@ const vorschlag = async (tun, ablauf, nr, anlass, quelle, erstellt = ALT) => (aw
 const zeile = async (id) => eins("select stand, automatisch_grund, automatisch_aktion from public.tagesbericht_netz_vorschlaege where id = $1", [id]);
 const geste = async (id) => eins("select aktion, zustand, stufe, simuliert from public.netz_motor_aktionen where schluessel = $1", ["starten:vorschlag:" + id]);
 const tabelle = async () => J(await q("select * from public.tagesbericht_netz_vorschlaege order by id"));
+const ohneUhr = async () => J((await q("select * from public.tagesbericht_netz_vorschlaege order by id")).map(({ folgen_geprueft_am, ...z }) => (void folgen_geprueft_am, z)));
 
 let V = {};
 beforeAll(async () => {
@@ -140,12 +141,12 @@ describe("② le sort de chaque catégorie (arriéré né avant le départ réel
     expect(z).toMatchObject({ stand: "automatisch", automatisch_grund: "motor_erledigt" });
     expect(z.automatisch_aktion).toBe((await eins("select id from public.netz_motor_aktionen where schluessel = 'schliessen:banc:doppelt'")).id);
   });
-  it("un second passage ne refait rien (rejeu) ; la paie reste ouverte", async () => {
-    const vorher = await tabelle();
+  it("un second passage ne refait rien (rejeu ; seule l'heure de contrôle d'une proposition qui reste avance) ; la paie reste ouverte", async () => {
+    const vorher = await ohneUhr();
     const n = (await eins("select count(*)::int n from public.netz_motor_aktionen")).n;
     const r2 = await folgen();
     expect(r2).toMatchObject({ stufe3: 0, motor_erledigt: 0, periode_vorbei: 0, gestartet: 0 });
-    expect(await tabelle()).toBe(vorher);
+    expect(await ohneUhr()).toBe(vorher);
     expect((await eins("select count(*)::int n from public.netz_motor_aktionen")).n).toBe(n);
   });
   it("le moteur exécute les départs à son passage ; la liste de la Leitung ne les rend plus", async () => {
@@ -178,6 +179,31 @@ describe("③ plafond : 25 écritures par passage ; ce qui reste ne bouche pas l
     for (const id of ids) expect((await zeile(id)).stand).toBe("automatisch");
     expect((await eins("select count(*)::int n from public.tagesbericht_netz_vorschlaege where ablauf_id = 'urlaub_antrag' and stand = 'offen'")).n).toBe(4);
   });
+  it("R1 : au plus 100 lectures par passage ; ce qui reste passe en bout de file — 120 de paie devant ne bouchent pas un melden", async () => {
+    for (let i = 0; i < 120; i += 1) await vorschlag("melden", "urlaub_antrag", 1, `urlaub:rot-${i}`, "glocke:abwesenheit_antrag", "2026-11-27T08:00:00Z");
+    const spaet = await vorschlag("melden", "tankbeleg", 2, "tankbeleg:rot", "glocke:tankbeleg_eingereicht", "2026-11-30T09:00:00Z");
+    const a = await folgen();
+    expect(a.gelesen).toBe(100);
+    expect(a.stufe3).toBe(0);
+    const b = await folgen();
+    expect(b.stufe3).toBe(1);
+    expect((await zeile(spaet)).stand).toBe("automatisch");
+    expect((await eins("select count(*)::int n from public.tagesbericht_netz_vorschlaege where stand = 'offen' and folgen_geprueft_am is null and ablauf_id = 'urlaub_antrag'")).n).toBe(0);
+  });
+});
+
+describe("ⓐ geste validé par la Leitung ; R4", () => {
+  it("doublon d'un geste exécuté par la Leitung (erledigt_von = un uuid) ⇒ leitung_erledigt, pas motor_erledigt", async () => {
+    await q(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, signal, stufe, schutz, simuliert, zustand, erstellt_am, erledigt_am, erledigt_von)
+      values ('schliessen:banc:leitung', 'schliessen', 'tankbeleg', 2, 'tankbeleg:b-303', 'glocke:tankbeleg_eingereicht', 3, 'kunde', false, 'ausgefuehrt', now(), now(), $1)`, [KONTEN.chefin.sub]);
+    const id = await vorschlag("melden", "tankbeleg", 2, "tankbeleg:b-303", "glocke:tankbeleg_eingereicht", "2026-11-26T08:00:00Z");
+    await folgen();
+    expect(await zeile(id)).toMatchObject({ stand: "automatisch", automatisch_grund: "leitung_erledigt" });
+  });
+  it("R4 : stand automatisch sans grund est refusé (23514)", async () => {
+    const id = await vorschlag("melden", "urlaub_antrag", 1, "urlaub:r4", "glocke:abwesenheit_antrag");
+    await expect(q("update public.tagesbericht_netz_vorschlaege set stand = 'automatisch' where id = $1", [id])).rejects.toMatchObject({ code: "23514" });
+  });
 });
 
 describe("④ paie : rien ne bouge ; un Ja sur une proposition paie ne touche ni dossier ni étape suivie", () => {
@@ -206,6 +232,31 @@ describe("⑤ netz_automatik_heute", () => {
     for (const v of Object.values(r)) expect(Number.isInteger(v) && v >= 0).toBe(true);
     expect(r.vorschlaege_heute).toBeGreaterThanOrEqual(31);   // 1 + 30 melden faits aujourd'hui (stufe3)
     for (const k of ["ma", "teamleiter", "lohn"]) expect(await als(k, "select public.netz_automatik_heute() r"), k).toMatch(/^42501 /);
+  });
+  it("D1 : motor_heute = les DÉPARTS du moteur seuls ; un rappel, un relais, une fermeture de suivi n'ajoutent rien", async () => {
+    const vorher = await als("chefin", "select public.netz_automatik_heute() r");
+    const starts = (await eins(`select count(*)::int n from public.netz_motor_aktionen where aktion = 'starten' and zustand = 'ausgefuehrt'
+      and not simuliert and erledigt_von = 'motor'`)).n;
+    expect(starts).toBeGreaterThanOrEqual(2);
+    expect(vorher.motor_heute).toBe(starts);
+    for (const [k, akt] of [["erinnern", "erinnern"], ["weitergeben", "weitergeben"], ["schliessen", "schliessen"]]) {
+      await q(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, signal, stufe, schutz, simuliert, zustand, erstellt_am, erledigt_am, erledigt_von)
+        values ($1, $2, 'tankbeleg', 2, $3, 'glocke:tankbeleg_eingereicht', 3, 'kunde', false, 'ausgefuehrt', now(), now(), 'motor')`, [`banc:d1:${k}`, akt, `tankbeleg:d1-${k}`]);
+    }
+    expect((await als("chefin", "select public.netz_automatik_heute() r")).motor_heute).toBe(vorher.motor_heute);
+  });
+  it("D1 : laeuft = les étapes ouvertes nées du moteur ; une étape d'un dossier (déjà dans « Läuft gerade ») ne compte pas", async () => {
+    const motor = (await eins("select count(*)::int n from public.netz_motor_vorgaenge where stand = 'offen' and herkunft = 'motor'")).n;
+    await q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft) values ('tankbeleg', 2, 'tankbeleg:d1-dossier', 'dossier')`);
+    expect((await als("chefin", "select public.netz_automatik_heute() r")).laeuft).toBe(motor);
+  });
+  it("R2 : le jour de Berlin en intervalle — 00:30 à Berlin compte, 23:30 la veille non", async () => {
+    const n0 = (await als("chefin", "select public.netz_automatik_heute() r")).vorschlaege_heute;
+    for (const [an, t] of [["urlaub:r2a", "2026-12-01T23:30:00Z"], ["urlaub:r2b", "2026-12-01T22:30:00Z"], ["urlaub:r2c", "2026-12-02T23:30:00Z"]]) {
+      const id = await vorschlag("melden", "urlaub_antrag", 1, an, "glocke:abwesenheit_antrag");
+      await q("update public.tagesbericht_netz_vorschlaege set stand = 'automatisch', automatisch_grund = 'stufe3', automatisch_am = $2 where id = $1", [id, t]);
+    }
+    expect((await als("chefin", "select public.netz_automatik_heute() r")).vorschlaege_heute).toBe(n0 + 1);
   });
 });
 

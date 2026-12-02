@@ -17,7 +17,7 @@ Motor: `netz_motor_stufe(aktion, ablauf_id, nr, quelle, false)` (Lohn über Tabe
 
 | Fall | Ergebnis |
 |---|---|
-| Vom Motor selbst geschlossen/gestartet (echte ausgeführte Geste mit `vorschlag_id` = diese Zeile; bisher blieb sie « offen », nur ausgeblendet) — oder doppelt: eine echte, ausgeführte Motor-Geste mit derselben Aktion, demselben Ablauf, Schritt und Anlass | `stand = automatisch`, `automatisch_grund = motor_erledigt`, `automatisch_aktion` = diese Geste |
+| Vom Motor selbst geschlossen/gestartet (echte ausgeführte Geste mit `vorschlag_id` = diese Zeile; bisher blieb sie « offen », nur ausgeblendet) — oder doppelt: eine echte, ausgeführte Motor-Geste mit derselben Aktion, demselben Ablauf, Schritt und Anlass | `stand = automatisch`, `automatisch_grund = motor_erledigt` (hat die Leitung die Geste bestätigt — `erledigt_von` = eine uuid —: `leitung_erledigt`), `automatisch_aktion` = diese Geste |
 | Stufe < 3 (Lohn, `monatsabschluss_lohn`, nicht eingestuft « neu ») | bleibt ein Vorschlag für die Leitung |
 | `melden` / `beenden` auf Stufe 3 | `stand = automatisch`, `automatisch_grund = stufe3` — **genau das, was das « Ja » tut**: kein Dossier, kein `state:ketten` |
 | `starten` (Kalender) auf Stufe 3, Zeitraum vorbei | `stand = automatisch`, `automatisch_grund = periode_vorbei`; nichts wird gestartet |
@@ -25,16 +25,20 @@ Motor: `netz_motor_stufe(aktion, ablauf_id, nr, quelle, false)` (Lohn über Tabe
 
 - Zeitraum: `netz_vorschlaege_periode_laeuft(quelle, anlass, heute)` vergleicht das Ende des Anlass (`2026-W49`,
   `2026-12`, `2026-Q4`, `2026-H2`, `2026`) mit dem laufenden Zeitraum (Berlin, `tagesbericht_heute()`); kein Kalender: null.
-- **Höchstens 25 Schreibvorgänge pro Lauf**; der Rest kommt beim nächsten Lauf. Ein Vorschlag, der bleibt, blockiert die
-  Warteschlange nicht. Dauer jedes Laufs und Höchstwert in `netz_vorschlaege_folgen_uhr` (`dauer_ms`, `max_dauer_ms`,
+- **Höchstens 25 Schreibvorgänge und 100 Lesevorgänge pro Lauf**; der Rest kommt beim nächsten Lauf. Ein Vorschlag, der
+  bleibt, rückt ans Ende der Warteschlange (`folgen_geprueft_am`) und blockiert sie nie. Teilindizes für die Suche nach
+  ausgeführten Gesten (`netz_motor_aktionen_anlass_erledigt`) und für die Warteschlange
+  (`tagesbericht_netz_vorschlaege_folgen`). CHECK: `stand = automatisch` ⇒ `automatisch_grund` gesetzt. Dauer jedes Laufs und Höchstwert in `netz_vorschlaege_folgen_uhr` (`dauer_ms`, `max_dauer_ms`,
   `letzte_zaehler`).
 - Motor im Testmodus: `{ lauf: 'test' }`; Motor aus: `{ lauf: 'motor_aus' }` — nichts geschrieben.
 - Kein Lohn-Code, keine Lohntabelle wird gelesen oder geschrieben (Banc ④).
 
 ## Cockpit (Client, dieselbe Schlüssel)
 `netzVorschlaegeFolgenAn()` (zusätzlich zu `tagesbericht:netz`): das Cockpit liest `netz_automatik_heute()` (Leitung
-allein, sonst 42501; AUS: 55000) — `motor_heute` + `vorschlaege_heute` zählen in « erledigt »; `laeuft` (offene
-Motor-Vorgänge) erscheint in « Läuft gerade »: « 🤖 Das Netz verfolgt gerade selbst n Schritt(e) — es erinnert die
+allein, sonst 42501; AUS: 55000; der Berliner Tag als Zeitintervall) — `motor_heute` (nur **Starts** durch den Motor:
+keine Erinnerung, keine Weitergabe, kein Schließen eines im Dossier erledigten Schritts — der zählt schon über das Dossier)
+\+ `vorschlaege_heute` (`stufe3`) zählen in « erledigt »; `laeuft` (offene Schritte, die der Motor selbst begonnen hat,
+`herkunft = motor`; Schritte eines Dossiers stehen schon in « Läuft gerade » und zählen nicht doppelt) erscheint in « Läuft gerade »: « 🤖 Das Netz verfolgt gerade selbst n Schritt(e) — es erinnert die
 zuständige Stelle und meldet sich, wenn etwas hängt. » AUS: das Cockpit von gestern, Byte für Byte, kein neuer Aufruf.
 
 ## AUS
