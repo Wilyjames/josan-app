@@ -126,14 +126,15 @@ geprüft — vor « extra » (`schutz_extra` der Einstellungen und des Loses), v
    select public.netz_echt_alles_frei();                                   -- true
    select public.netz_motor_stufe('starten', 'nachtrag', 1, null, false);  -- {"stufe": 3, "schutz": "kunde", "darf_3": true, ...}
    select public.netz_motor_stufe('starten', 'urlaub_antrag', 1, null, false); -- {"stufe": 1, "schutz": "paie", "darf_3": false, ...}
-   select public.netz_motor_stufe('starten', 'neues_ablauf', 1, null, false);  -- {"stufe": 3, "schutz": "neu", ...}
+   select public.netz_motor_stufe('starten', 'neues_ablauf', 1, null, false);  -- {"stufe": 1, "schutz": "neu", "darf_3": false, ...} (nicht eingestuft ⇒ ≤ 1, Regel A)
    select version, art, wer, grund from public.netz_steuerung_versionen order by version desc limit 2;
    select public.netz_echt_alles_anwenden();                               -- schon_angewendet: true, dieselbe Version
    ```
 4. Schlüssel **AN lassen** — er ist Teil der Bedingung. Der Bildschirm « Vorschläge des Netzes » zeigt dann
-   (zusätzlich `netz:echt_anwenden_1202` AN): « Das Netz läuft im Echtbetrieb: Alle Abläufe und Schritte laufen
-   automatisch, auch neue. Nur Lohn-Abläufe schlägt das Netz vor; darüber entscheiden Sie. » (Büro: « … entscheidet die
-   Geschäftsführung. »). Gleiches `<p class="tb-hinweis">`, kein CSS geändert.
+   (zusätzlich `netz:echt_anwenden_1202` AN): « Das Netz läuft im Echtbetrieb: Alle eingestuften Abläufe laufen
+   automatisch. Neue oder geänderte Abläufe fragen vorher, bis sie eingestuft sind. Lohn schlägt das Netz nur vor; darüber
+   entscheiden Sie. » (Büro: « … darüber entscheidet die Geschäftsführung. »). Gleiches `<p class="tb-hinweis">`, kein CSS
+   geändert. (Bis 000530: « Alle Abläufe und Schritte laufen automatisch, auch neue. … » — falsch seit Regel A.)
 
 ## Rückweg
 - **Sofort, ohne Leitung**: `update public.app_config set value = value - 'netz:echt_alles_1202' where key = 'read_from';`
@@ -204,6 +205,33 @@ Eine Wortliste wird nie vollständig. Deshalb gilt unter der Entscheidung zusät
 - **D3**: eine Stufen-Zeile auf 3 für ein Element, das « neu » wird (z. B. Ablauf umbenannt), bleibt gespeichert, wird aber beim
   **Lesen** auf 1 gedeckelt — Server (`netz_motor_stufe`) und Zwilling gleich.
 - Prod-Modell: keine Änderung (Bank ⑯).
+
+## 000530 Wörter (02.12, M3 Punkt E1)
+Migration `20261202000530_netz_echt_alles_woerter.sql` (000520 bleibt unberührt) definiert **nur**
+`netz_echt_alles_lohnwort(text)` neu — gleiche Signatur, IMMUTABLE, SECURITY DEFINER, `search_path ''`, gleiche Rechte.
+Wirkt nur unter der Entscheidung (Schlüssel AN); AUS: alles Byte für Byte wie vorher. Der Zwilling hat keine eigene
+Wortliste (er liest `verlauf.schutz` vom Server): unverändert.
+- **Zuschlag/Zuschläge in bis zu 30 Zeichen** Abstand von einem Personal-/Zuschlagswort, **beide Reihenfolgen**, jedes
+  Trennzeichen (- _ Leerzeichen : / oder Wörter dazwischen): wochenend, samstag, sonntag, feiertag, personal,
+  (leih)arbeiter, auszahlen, erschwernis, schmutz, hoehen, spaetschicht, monteur, mitarbeiter, gesellen, azubi(s), kolonne;
+  **am Wortanfang**: nacht(arbeit), schicht (nicht « Beschichtung »), team, MA (ganzes Wort). Ersetzt D2 (n° 7) und G2 (n° 6).
+- **« So » ist nicht mehr Sonntag** (« Zuschlag so erteilen » ⇒ 3, auch « Zuschlag So »). Sonntag zählt als Wortteil
+  (Sonntag, Sonntags, Sonntagsarbeit) — weiter als « sonntag(s) als ganzes Wort », ohne Fehltreffer.
+- **« Sa »** (ganzes Wort) zählt nur **direkt** mit Trennzeichen an Zuschlag (« Zuschlag Sa », « Sa-Zuschlag »): im
+  30-Zeichen-Fenster träfe es Firmen « … SA » (Société anonyme: « Zuschlag an die Muster SA ») — darum dort nicht.
+- **Std.** (ganzes Wort) bei personal, zettel, nachweis, erfass(en) (beide Reihenfolgen, 30 Zeichen), Personal-Std,
+  Kolonnen-Std; **Stunden** bei personal, kolonne, leiharbeiter (Personalstunden, Kolonnenstunden).
+- Bleiben draußen (eingestuft « frei » ⇒ 3): « Zuschlag erteilt », « Zuschlag Angebot », « Zuschlag Sanierung »,
+  « Zuschlag Beschichtung », « Zuschlag so erteilen », « Zuschlag an die Muster SA ».
+- Akzeptierte Fehltreffer (bleiben auf 1): « Monteur einplanen 8 Std. », « Zuschlag erteilt an Team Bau »,
+  « Std. erfassen » (Maschine), « Zuschlag Nachtrag ».
+- Prod-Modell (275 × 4) unter der Entscheidung: 0 Unterschied zu ohne 000530.
+- Inverse `supabase/rollback/20261202000530_netz_echt_alles_woerter_inverse.sql`: 55000 solange der Schlüssel AN ist;
+  dann der Körper von 000520 Byte für Byte, gleiche Rechte.
+- Bank `src/lib/zwilling/__tests__/netz-echt-alles-woerter-1202-pglite.test.js` (9): jeder E1-Fall per
+  `netz_schutz_einstufen` « frei » eingestuft, als Ablauf-Name, Schritt und Signal ⇒ ≤ 1 (Lohn), Zwilling = Server; rot
+  ohne 000530 (dieselben Fälle auf 3, « so » auf 1); Ausnahmen ⇒ 3; Prod-Modell 0 Unterschied; AUS Byte für Byte;
+  Rechte; Inverse.
 
 ## Zwilling, Kosten
 - `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):

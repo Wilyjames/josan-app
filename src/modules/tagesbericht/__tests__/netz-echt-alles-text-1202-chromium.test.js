@@ -55,7 +55,7 @@ async function buendeln(quelle) {
 
 const KARTE = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:echt_anwenden_1202": "an" };
 const ALT = /^Das Netz läuft im Echtbetrieb: Als „frei“ eingestufte Abläufe und Schritte laufen automatisch\. .* bleiben bei (Ihnen|der Geschäftsführung)\.$/;
-const NEU = /^Das Netz läuft im Echtbetrieb: Alle Abläufe und Schritte laufen automatisch, auch neue\. Nur Lohn-Abläufe schlägt das Netz vor; darüber (entscheiden Sie|entscheidet die Geschäftsführung)\.$/;
+const NEU = /^Das Netz läuft im Echtbetrieb: Alle eingestuften Abläufe laufen automatisch\. Neue oder geänderte Abläufe fragen vorher, bis sie eingestuft sind\. Lohn schlägt das Netz nur vor; darüber (entscheiden Sie|entscheidet die Geschäftsführung)\.$/;   // M9 (02.12) 000530 (M3, règle A) : le non classé demande (hier : « … auch neue. Nur Lohn-Abläufe … »)
 const ALLES = { echt: true, automatisch: true, alles: true };
 
 let c, skript;

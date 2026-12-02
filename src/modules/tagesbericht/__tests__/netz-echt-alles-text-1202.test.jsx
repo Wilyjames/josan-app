@@ -52,7 +52,8 @@ describe("NETZ · texte de « Vorschläge des Netzes » — clé netz:echt_alles
     const b = html(an, { darfEntscheiden: false, startEcht: ALLES });
     expect(b).toContain(HINWEIS(NETZ_ECHT_ALLES_TEXT_BUERO));
     expect(b.replace(HINWEIS(NETZ_ECHT_ALLES_TEXT_BUERO), HINWEIS(NETZ_ECHT_TEXT_BUERO))).toBe(html(KARTE, { darfEntscheiden: false, startEcht: ECHT }));
-    expect(NETZ_ECHT_ALLES_TEXT_LEITUNG).toBe("Das Netz läuft im Echtbetrieb: Alle Abläufe und Schritte laufen automatisch, auch neue. Nur Lohn-Abläufe schlägt das Netz vor; darüber entscheiden Sie.");
+    expect(NETZ_ECHT_ALLES_TEXT_LEITUNG).toBe("Das Netz läuft im Echtbetrieb: Alle eingestuften Abläufe laufen automatisch. Neue oder geänderte Abläufe fragen vorher, bis sie eingestuft sind. Lohn schlägt das Netz nur vor; darüber entscheiden Sie.");   // M9 (02.12) 000530 (M3, règle A) : le texte suit « neu ≤ 1 » (hier : « … auch neue. Nur Lohn-Abläufe … »)
+    expect(NETZ_ECHT_ALLES_TEXT_BUERO).toBe("Das Netz läuft im Echtbetrieb: Alle eingestuften Abläufe laufen automatisch. Neue oder geänderte Abläufe fragen vorher, bis sie eingestuft sind. Lohn schlägt das Netz nur vor; darüber entscheidet die Geschäftsführung.");
     expect(NETZ_ECHT_ALLES_TEXT_BUERO).toMatch(/darüber entscheidet die Geschäftsführung\.$/);
   });
 
