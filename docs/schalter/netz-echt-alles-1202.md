@@ -223,7 +223,7 @@ Wortliste (er liest `verlauf.schutz` vom Server): unverändert.
   Kolonnen-Std; **Stunden** bei personal, kolonne, leiharbeiter (Personalstunden, Kolonnenstunden).
 - Bleiben draußen (eingestuft « frei » ⇒ 3): « Zuschlag erteilt », « Zuschlag Angebot », « Zuschlag Sanierung »,
   « Zuschlag Beschichtung », « Zuschlag so erteilen », « Zuschlag an die Muster SA ».
-- Akzeptierte Fehltreffer (bleiben auf 1): « Monteur einplanen 8 Std. », « Zuschlag erteilt an Team Bau »,
+- Akzeptierte Fehltreffer (bleiben auf 1; Schichtdicke, Teamraum, Personalaufzug, Zettelkasten: seit r2 draußen): « Monteur einplanen 8 Std. », « Zuschlag erteilt an Team Bau »,
   « Std. erfassen » (Maschine), « Zuschlag Nachtrag ».
 - Prod-Modell (275 × 4) unter der Entscheidung: 0 Unterschied zu ohne 000530.
 - Inverse `supabase/rollback/20261202000530_netz_echt_alles_woerter_inverse.sql`: 55000 solange der Schlüssel AN ist;
@@ -232,6 +232,19 @@ Wortliste (er liest `verlauf.schutz` vom Server): unverändert.
   `netz_schutz_einstufen` « frei » eingestuft, als Ablauf-Name, Schritt und Signal ⇒ ≤ 1 (Lohn), Zwilling = Server; rot
   ohne 000530 (dieselben Fälle auf 3, « so » auf 1); Ausnahmen ⇒ 3; Prod-Modell 0 Unterschied; AUS Byte für Byte;
   Rechte; Inverse.
+
+### 000530 r2 (Relecture M3, 02.12)
+1. **« nachtarbeit » überall** (Regel von 000520, in v1 verloren): « Zuschläge bei Dauernachtarbeit »,
+   « Dauernachtarbeit-Zuschläge » ⇒ ≤ 1 (Bank: Liste SCHON).
+2. **Kosten**: v1 hatte ~30 Muster (je ein `v ~ '…'`), über dem Cache von 32 kompilierten Regex (mit `_norm`), alle für
+   jeden Text gelesen ⇒ +35 % auf dem Prod-Modell. Eine einzige große Alternative war **langsamer** (gemessen). r2: die
+   Regeln sind nach dem Wort gruppiert, das sie verlangen (« zuschl », « abrechnung », « bezahlen », std / stunden / zeiten /
+   auszahlung / abschl, « auslo »); ein `strpos` entscheidet, ob die Gruppe gelesen wird; nicht-lateinische Buchstaben nur in
+   einem Nicht-ASCII-Text. 10 Muster hier + 2 in `_norm`. Messung (80 600 Texte, pglite): 000520 12,6 s · v1 17,3 s ·
+   r2 10,4 s. Ergebnis identisch mit v1 + Korrektur 1 (Bank ⑦, Referenz
+   `src/lib/zwilling/__tests__/fixtures/lohnwort-000530-v1-nachtarbeit-referenz.sql`), außer Punkt 3.
+3. **Fehltreffer entfernt** (negativer Lookahead): Schichtdicke, Teamraum, Personalaufzug, Zettelkasten ⇒ « frei » = 3 (Bank ⑥).
+- Bank ⑧: Prod-Modell 275 × 4 unter der Entscheidung, Median aus 5, r2 ≤ 000520 × 1,15.
 
 ## Zwilling, Kosten
 - `netz_zwilling_verlauf_roh` liefert `schalter.alles: true` nur in Kraft; `reglerSimulation.js` (`allesFrei`):

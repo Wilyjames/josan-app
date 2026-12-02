@@ -16,6 +16,13 @@
 --   Le jumeau (reglerSimulation.js) n'a pas de mots : il lit la catégorie du serveur (verlauf.schutz) — inchangé.
 -- FAUX POSITIFS ACCEPTÉS (fiche) : « Zuschlag erteilt an Team Bau », « Std. erfassen (Maschine) », « Zuschlag Nachtrag » … → 1.
 -- Garde P4 : aucun jeton du mot interdit dans le code — écrit zuschl(a|ae)g.
+-- r2 (relecture M3 de 000530, 02.12) :
+--   (1) « nachtarbeit » est de nouveau pris N'IMPORTE OÙ près de la majoration (règle de 000520 : « Dauernachtarbeit ») ;
+--   (2) COÛT (+35 % sur le modèle prod) : ~30 motifs, au-delà du cache de 32 regex compilées, tous lus pour chaque libellé.
+--       Les règles sont regroupées par le mot qu'elles exigent ; un strpos décide si le groupe est lu (une seule grande
+--       alternance, essayée, était PLUS lente). 10 motifs ici + 2 dans netz_echt_alles_norm ; résultat identique (banc
+--       d'équivalence contre le corps v1 corrigé de (1)) ; coût ≤ 000520 (banc de coût, avec tolérance) ;
+--   (3) faux positifs retirés au passage : Schichtdicke, Teamraum, Personalaufzug, Zettelkasten (lookahead négatif).
 -- Aucune table, aucune donnée, aucun droit neuf.
 -- Inverse : supabase/rollback/20261202000530_netz_echt_alles_woerter_inverse.sql (55000 sous la clé ; le corps de 000520 à l'octet).
 -- Fiche : docs/schalter/netz-echt-alles-1202.md (section « 000530 Wörter »)
@@ -33,79 +40,72 @@ declare
   -- relecture M3 n° 6 (M2) : « payé(e)(s) », « primé(e)(s) » (participes) neutralisés AVANT la normalisation, qui retire les accents
   v text := public.netz_echt_alles_norm(regexp_replace(lower(normalize(coalesce(p_text, ''), NFKC)), '(pay|prim)é', '\1x', 'g'));   -- relecture M3 (2) : NFC d'abord (hier : lower + remplacements, sans NFC)
 begin
-  return v ~ '(freien?[-_ ]?tage|zeitausgleich|arbeitszeit|stempel|payroll|tagegeld|sonderzahlung)'
-      or v ~ '(^|[^a-z])cong(é|e)s?([^a-zé]|$)'                  -- Congés, conge_antrag (pas « congestion »)
-      or v ~ '(^|[^a-z])pa(i|y)es?([^a-z]|$)'                    -- Fiche de paie, paye, les paies, fiches de payes (pas « paiement », « payé »)
-      or v ~ '((mitarbeiter|monteur)[-_ ]?abrechnung|abrechnung[-_: ]*((der|des|fuer|von|pro|je|aller)[-_ ]+)?((die|den|alle)[-_ ]+)?(mitarbeiter|monteur))'   -- Abrechnung Mitarbeiter / der Monteure (l'un près de l'autre)
-      -- relecture M3 (3), allemand : Bezüge, Zulage (Erschwerniszulage …), Auslöse (pas « auslösen »), Abschlag près de
-      -- Mitarbeiter / Monteur, Abschlagszahlung, Fahrgeld, Verdienstbescheinigung, Sachbezug, Akkord, Arbeitszeit (ci-dessus),
-      -- Feiertag(e), Betriebsrente, A1-Bescheinigung, Kindergeld, Elterngeld
-      or v ~ '(bezuege|zulage|abschl(a|ae)gszahlung|fahrgeld|verdienstbescheinigung|sachbezug|akkord|feiertag|betriebsrente|kindergeld|elterngeld)'   -- relecture M3 n° 4 : Auslöse jugée à part, ci-dessous (hier : ausloese ici, sans exclusion)
-      or v ~ '(abschl(a|ae)g.{0,30}(mitarbeiter|monteur)|(mitarbeiter|monteur).{0,30}abschl(a|ae)g)'
-      -- relecture M3 n° 3 : les mots à tréma tapés SANS tréma (Uberstunden, Bezuge, Auslose, Arbeitsunfahig, Vergutung, Pramie,
-      -- Pfandung, Auslosung, Vermogenswirksam, Bruckentag, Tariferhohung, Abschlage) ; Lohne / Gehalter : déjà pris par la liste de 000480
-      or v ~ '(uberstund|uberstd|bezuge|arbeitsunfahig|vergutung|(?<!versicherungs)pramie|pfandung|vermogenswirksam|bruckentag|tariferhoh)'
-      -- relecture M3 n° 5 (D1) : Auslöse / Auslose = paie (le NOM : « Auslöse-Meldung », « Meldung Auslöse », « Auslöse-Bestellung ») ;
-      -- SEULE exclusion : objet PUIS verbe, « n » obligatoire (« Materialbestellung auslösen », « Nachbestellung auslösen »), et
-      -- jamais si monteur, mitarbeiter, ma (mot entier), lohn ou stunden figurent dans le texte (hier, n° 4 : « n » facultatif et
-      -- verbe puis objet aussi exclus)
-      -- relecture M3 n° 6 (G1) : le NOM d'abord (« auslöse » non suivi de « n », aussi en tête d'un composé : « Auslösemeldung auslösen »)
-      or (v ~ 'auslo(e)?se' and (v ~ 'auslo(e)?se([^n]|$)' or v ~ '((^|[^a-z])ma([^a-z]|$)|monteur|mitarbeiter|lohn|stunden)'
-          or regexp_replace(v, '[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)[-_: ]+auslo(e)?sen([^a-z]|$)', ' ', 'g') ~ 'auslo(e)?se'))
-      -- relecture M3 n° 5 (D2) : pluriels des majorations — (nacht|sonntags|feiertags|erschwernis|schmutz|monteur|ueberstunden)zuschlaege,
-      -- et zuschlaege près de monteur / mitarbeiter ; le mot seul (attribution d'un marché) reste dehors. Écrit zuschl(a|ae)ge : la
-      -- garde P4 (aucun jeton commençant par le mot interdit dans le code) l'accepte
-      or v ~ '(nacht|sonntags?|feiertags?|erschwernis|schmutz|monteur|ueberstunden|schicht|wochenend|samstags?|spaet|hoehen)zuschl(a|ae)g'   -- relecture M3 n° 6 (G2) : + schicht, wochenend, samstag(s), spaet, hoehen ; singulier et pluriel
-      -- M9 (02.12) 000530 E1 : la ligne G2 (n° 6) est reprise, élargie, par la règle E1 ci-dessous (hier : zuschl(a|ae)ge près de monteur, mitarbeiter, nachtarbeit, auszahlen, ma)
-      -- relecture M3 n° 5 (D3) : faux positifs acceptés — einsatzstunden ; stunden, zeiten, auszahlung près de monteur / mitarbeiter ;
-      -- (mitarbeiter|monteur(e)|ma) bezahlen ; MA-/Mitarbeiter-Abrechnung, Abrechnung MA ; Abschlag près de « mitarb. » ; Salär ;
-      -- Sozialabgaben
-      or v ~ '(einsatzstunden|sozialabgaben|sal(ae|a)re?([^a-z]|$))'
-      or v ~ '((stunden|zeiten|auszahlung).{0,30}(monteur|mitarbeiter)|(monteur|mitarbeiter).{0,30}(stunden|zeiten|auszahlung))'
-      or v ~ '(mitarbeiter[a-z]*|monteure?|(^|[^a-z])ma)[-_ ]+bezahlen'
-      or v ~ '(((^|[^a-z])ma|mitarbeiter)[-_ ]?abrechnung|abrechnung[-_: ]+(ma([^a-z]|$)|mitarbeiter))'
-      or v ~ '(abschl(a|ae)g.{0,30}mitarb|mitarb.{0,30}abschl(a|ae)g)'
-      -- relecture M3 n° 7 (D2, G3) : std(.) près de monteur / mitarbeiter / mitarb. (les deux ordres), monteur-std, arbeits-std,
-      -- stunden près de « mitarb. », « mas stunden »
-      or v ~ '((^|[^a-z])std([^a-z]|$).{0,30}(monteur|mitarb)|(monteur|mitarb).{0,30}(^|[^a-z])std([^a-z]|$)|(monteur|arbeits)[-_ ]?std|(^|[^a-z])mas[-_ ]+stunden|stunden.{0,30}mitarb|mitarb.{0,30}stunden)'
-      -- M9 (02.12) 000530 E1 (1)(2) : majoration (sing. / plur.) À 30 SIGNES AU PLUS d'un mot de personnel ou de majoration, dans
-      -- les deux ordres, quel que soit le séparateur (- _ espace : / ou des mots) ; mots : wochenend, samstag, sonntag, feiertag,
-      -- personal, (leih)arbeiter, auszahlen, erschwernis, schmutz, hoehen, spaetschicht, monteur, mitarbeiter, gesellen, azubi(s),
-      -- kolonne ; en DÉBUT de mot : nacht(arbeit), schicht (pas « Beschichtung »), team, ma (mot entier). « so » n'est PLUS Sonntag
-      -- (« … so erteilen ») ; « sa » (mot entier) seulement ACCOLÉ par un séparateur (« Zuschlag Sa », « Sa-Zuschlag ») : à 30 signes
-      -- il prendrait « … an die Muster SA » (société anonyme). « … erteilt », « … Angebot », « … Sanierung » restent dehors
-      -- (hier : G2 n° 6, zuschl(a|ae)ge près de monteur, mitarbeiter, nachtarbeit, auszahlen, ma ; D2 n° 7, collé par - _ espace,
-      -- avec sa ET so)
-      or v ~ '(zuschl(a|ae)g.{0,30}(wochenend|samstag|sonntag|feiertag|personal|arbeiter|leiharbeiter|auszahlen|erschwernis|schmutz|hoehen|spaetschicht|monteur|mitarbeiter|gesellen|azubi|kolonne|(^|[^a-z])(nacht|nachtarbeit|schicht|team|ma([^a-z]|$)))|(wochenend|samstag|sonntag|feiertag|personal|arbeiter|leiharbeiter|auszahlen|erschwernis|schmutz|hoehen|spaetschicht|monteur|mitarbeiter|gesellen|azubi|kolonne|(^|[^a-z])(nacht|nachtarbeit|schicht|team|ma([^a-z]|$)))[a-z]*.{0,30}zuschl(a|ae)g)'
-      or v ~ '(zuschl(a|ae)ge?[-_ :/]+sa([^a-z]|$)|(^|[^a-z])sa[-_ :/]+zuschl(a|ae)g)'
-      -- M9 (02.12) 000530 E1 (3) : std(.) (mot entier) à 30 signes au plus de personal, zettel, nachweis, erfass(en) — les deux ordres ;
-      -- personal-std, kolonnen-std ; stunden près de personal, kolonne, leiharbeiter (hier : std près de monteur / mitarb. seuls)
-      or v ~ '((^|[^a-z])std([^a-z]|$).{0,30}(personal|zettel|nachweis|erfass)|(personal|zettel|nachweis|erfass)[a-z]*.{0,30}(^|[^a-z])std([^a-z]|$)|(personal|kolonnen?)[-_ ]?std([^a-z]|$))'
-      or v ~ '(stunden.{0,30}(personal|kolonne|leiharbeiter)|(personal|kolonne|leiharbeiter)[a-z]*.{0,30}stunden)'
-      -- relecture M3 n° 6 (G3) : stunden, std(.), zeiten, Abschlag près de « ma » (mot entier) ; arbeitsstd
-      or v ~ '((stunden|(^|[^a-z])std|zeiten|abschl(a|ae)g).{0,30}(^|[^a-z])ma([^a-z]|$)|(^|[^a-z])ma[^a-z]((.{0,30}[^a-z])?std([^a-z]|$)|.{0,30}(stunden|zeiten|abschl(a|ae)g))|arbeitsstd)'
-      -- relecture M3 n° 5 (D4) : anglais overtime, timesheet, sick leave, vacation, payout, compensation ; français rémunération,
-      -- arrêt maladie, indemnité(s), RTT, frais de déplacement ; polonais wynagrodzenie, zaliczka, chorobowe, L4, zwolnienie
-      -- lekarskie, premia
-      or v ~ '(overtime|time ?sheet|sick ?leave|vacation|pay ?-?out|compensation)'
-      or v ~ '(r(é|e)mun(é|e)ration|arr(ê|e)ts? (de )?maladie|indemnit(é|e)s?|frais de d(é|e)placement|(^|[^a-z])rtt([^a-z]|$))'
-      or v ~ '(wynagrodzen|zaliczk|chorobow|zwolnieni[a-z]* lekarsk|(^|[^a-z0-9])l4([^a-z0-9]|$)|(^|[^a-z])premi(a|i|e|ę)([^a-z]|$))'
-      or v ~ '(^|[^a-z0-9])a1[-_ ]?bescheinigung'
-      -- français : salaire (bulletin de salaire), heures supplémentaires, acompte, prime, absence
-      or v ~ '(salaire|heures? sup|acompte|absence)' or v ~ '(^|[^a-z])primes?([^a-z]|$)'   -- relecture M3 n° 3 : « heures sup », « heures supp. » (hier : heures supplémentaires seules)
-      -- anglais : salary, wage(s), payslip / pay slip
-      or v ~ '(salar(y|ies)|(^|[^a-z])wages?([^a-z]|$)|pay ?slip)'
-      -- relecture M3 n° 5 (D5) : toute lettre NON LATINE (cyrillique, grec, petites capitales U+1D00–U+1D7F, IPA, hébreu, arabe,
-      -- CJK …) rend le texte paie sous la décision — par liste blanche : ASCII, Latin-1, Latin étendu A/B (U+0000–U+024F), Latin
-      -- étendu additionnel (U+1E00–U+1EFF), C (U+2C60–U+2C7F), D (U+A720–U+A7FF), E (U+AB30–U+AB6F) ; et les plages SANS lettre :
-      -- ponctuation, symboles, flèches, maths, dessins, dingbats (U+2000–U+2BFF), ponctuation CJK (U+3000–U+303F), usage privé
-      -- (U+E000–U+F8FF), formes de ponctuation (U+FE10–U+FE6F), spéciaux (U+FFF0–U+FFFF), pictogrammes (U+1F000–U+1FBFF)
-      -- (hier, n° 3 : le cyrillique seul)
-      or v ~ ('[^' || chr(1) || '-' || chr(591) || chr(7680) || '-' || chr(7935) || chr(8192) || '-' || chr(11263) || chr(11360) || '-' || chr(11391)
+  -- M9 (02.12) 000530 r2 : chaque règle d'hier est gardée, mot pour mot, mais regroupée par le MOT qu'elle exige (« zuschl »,
+  -- « abrechnung », « bezahlen », std / stunden / zeiten / auszahlung / abschl, « auslo ») : un strpos, quasi gratuit, décide si
+  -- le groupe est lu. Le résultat est identique (chaque branche d'un groupe contient son mot) ; le travail tombe, car un libellé
+  -- ordinaire ne contient aucun de ces mots. 10 motifs dans ce corps, 2 dans netz_echt_alles_norm : sous le cache de 32 regex
+  -- compilées (hier : ~30 ici, au-delà du cache). Les lettres non latines ne sont cherchées que dans un texte non ASCII.
+  return
+      -- les mots seuls (sans voisinage)
+      v ~ ('(freien?[-_ ]?tage|zeitausgleich|arbeitszeit|stempel|payroll|tagegeld|sonderzahlung)'
+      || '|(^|[^a-z])cong(é|e)s?([^a-zé]|$)'                     -- Congés, conge_antrag (pas « congestion »)
+      || '|(^|[^a-z])pa(i|y)es?([^a-z]|$)'                       -- Fiche de paie, paye, les paies (pas « paiement », « payé »)
+      -- relecture M3 (3), allemand : Bezüge, Zulage, Abschlagszahlung, Fahrgeld, Verdienstbescheinigung, Sachbezug, Akkord, Feiertag(e),
+      -- Betriebsrente, Kindergeld, Elterngeld ; relecture M3 n° 3 : les mots à tréma tapés SANS tréma
+      || '|bezuege|zulage|abschl(a|ae)gszahlung|fahrgeld|verdienstbescheinigung|sachbezug|akkord|feiertag|betriebsrente|kindergeld|elterngeld'
+      || '|uberstund|uberstd|bezuge|arbeitsunfahig|vergutung|(?<!versicherungs)pramie|pfandung|vermogenswirksam|bruckentag|tariferhoh'
+      -- relecture M3 n° 5 (D3) : einsatzstunden, Sozialabgaben, Salär
+      || '|einsatzstunden|sozialabgaben|sal(ae|a)re?([^a-z]|$)'
+      -- relecture M3 n° 5 (D4) : anglais, français, polonais ; A1-Bescheinigung ; salaire, heures sup(p.), acompte, prime, absence ;
+      -- salary, wage(s), payslip ; wypłata, pensja, urlop, nadgodziny
+      || '|overtime|time ?sheet|sick ?leave|vacation|pay ?-?out|compensation'
+      || '|r(é|e)mun(é|e)ration|arr(ê|e)ts? (de )?maladie|indemnit(é|e)s?|frais de d(é|e)placement|(^|[^a-z])rtt([^a-z]|$)'
+      || '|wynagrodzen|zaliczk|chorobow|zwolnieni[a-z]* lekarsk|(^|[^a-z0-9])l4([^a-z0-9]|$)|(^|[^a-z])premi(a|i|e|ę)([^a-z]|$)'
+      || '|(^|[^a-z0-9])a1[-_ ]?bescheinigung'
+      || '|salaire|heures? sup|acompte|absence|(^|[^a-z])primes?([^a-z]|$)'
+      || '|salar(y|ies)|(^|[^a-z])wages?([^a-z]|$)|pay ?slip'
+      || '|wyp(ł|l)at|pensj|urlop|nadgodzin')
+      -- « abrechnung » : Abrechnung Mitarbeiter / der Monteure ; MA-/Mitarbeiter-Abrechnung, Abrechnung MA (relecture M3 n° 5 D3)
+      or (strpos(v, 'abrechnung') > 0
+          and v ~ ('(mitarbeiter|monteur)[-_ ]?abrechnung|abrechnung[-_: ]*((der|des|fuer|von|pro|je|aller)[-_ ]+)?((die|den|alle)[-_ ]+)?(mitarbeiter|monteur)'
+                || '|((^|[^a-z])ma|mitarbeiter)[-_ ]?abrechnung|abrechnung[-_: ]+(ma([^a-z]|$)|mitarbeiter)'))
+      -- « bezahlen » : (mitarbeiter|monteur(e)|ma) bezahlen (relecture M3 n° 5 D3)
+      or (strpos(v, 'bezahlen') > 0 and v ~ '(mitarbeiter[a-z]*|monteure?|(^|[^a-z])ma)[-_ ]+bezahlen')
+      -- « zuschl » : la majoration
+      or (strpos(v, 'zuschl') > 0
+          -- relecture M3 n° 6 (G2) : composés, singulier et pluriel
+          and v ~ ('(nacht|sonntags?|feiertags?|erschwernis|schmutz|monteur|ueberstunden|schicht|wochenend|samstags?|spaet|hoehen)zuschl(a|ae)g'
+          -- M9 (02.12) 000530 E1 (1)(2) : à 30 SIGNES AU PLUS d'un mot de personnel ou de majoration, les deux ordres, tout séparateur ;
+          -- n'importe où : wochenend, samstag, sonntag, feiertag, personal (pas « Personalaufzug »), (leih)arbeiter, auszahlen, erschwernis,
+          -- schmutz, hoehen, spaetschicht, monteur, mitarbeiter, gesellen, azubi(s), kolonne, nachtarbeit (r2 (1) : règle de 000520,
+          -- « Dauernachtarbeit » ; en v1 : en début de mot seulement) ; en DÉBUT de mot : nacht, schicht (pas « Beschichtung », pas
+          -- « Schichtdicke »), team (pas « Teamraum »), ma (mot entier). « so » n'est PAS Sonntag ; « sa » seulement accolé
+          || '|zuschl(a|ae)g.{0,30}(wochenend|samstag|sonntag|feiertag|personal(?!aufzug)|arbeiter|leiharbeiter|auszahlen|erschwernis|schmutz|hoehen|spaetschicht|monteur|mitarbeiter|gesellen|azubi|kolonne|nachtarbeit|(^|[^a-z])(nacht|schicht(?!dicke)|team(?!raum)|ma([^a-z]|$)))'
+          || '|(wochenend|samstag|sonntag|feiertag|personal(?!aufzug)|arbeiter|leiharbeiter|auszahlen|erschwernis|schmutz|hoehen|spaetschicht|monteur|mitarbeiter|gesellen|azubi|kolonne|nachtarbeit|(^|[^a-z])(nacht|schicht(?!dicke)|team(?!raum)|ma([^a-z]|$)))[a-z]*.{0,30}zuschl(a|ae)g'
+          || '|zuschl(a|ae)ge?[-_ :/]+sa([^a-z]|$)|(^|[^a-z])sa[-_ :/]+zuschl(a|ae)g'))
+      -- std / stunden / zeiten / auszahlung / abschl : le voisinage d'un mot de personnel
+      or ((strpos(v, 'std') > 0 or strpos(v, 'stunden') > 0 or strpos(v, 'zeiten') > 0 or strpos(v, 'auszahlung') > 0 or strpos(v, 'abschl') > 0)
+          -- relecture M3 (3) et n° 5 (D3) : Abschlag près de Mitarbeiter / Monteur / « mitarb. » ; stunden, zeiten, auszahlung près de monteur / mitarbeiter
+          and v ~ ('abschl(a|ae)g.{0,30}(mitarbeiter|monteur|mitarb)|(mitarbeiter|monteur|mitarb).{0,30}abschl(a|ae)g'
+          || '|(stunden|zeiten|auszahlung).{0,30}(monteur|mitarbeiter)|(monteur|mitarbeiter).{0,30}(stunden|zeiten|auszahlung)'
+          -- relecture M3 n° 7 (D2, G3) : std(.) près de monteur / mitarb., monteur-std, arbeits-std, « mas stunden », stunden près de « mitarb. »
+          || '|(^|[^a-z])std([^a-z]|$).{0,30}(monteur|mitarb)|(monteur|mitarb).{0,30}(^|[^a-z])std([^a-z]|$)|(monteur|arbeits)[-_ ]?std|(^|[^a-z])mas[-_ ]+stunden|stunden.{0,30}mitarb|mitarb.{0,30}stunden'
+          -- M9 (02.12) 000530 E1 (3) : std(.) à 30 signes au plus de personal (pas « Personalaufzug »), zettel (pas « Zettelkasten »), nachweis,
+          -- erfass(en) ; personal-std, kolonnen-std ; stunden près de personal, kolonne, leiharbeiter
+          || '|(^|[^a-z])std([^a-z]|$).{0,30}(personal(?!aufzug)|zettel(?!kasten)|nachweis|erfass)|(personal(?!aufzug)|zettel(?!kasten)|nachweis|erfass)[a-z]*.{0,30}(^|[^a-z])std([^a-z]|$)|(personal|kolonnen?)[-_ ]?std([^a-z]|$)'
+          || '|stunden.{0,30}(personal(?!aufzug)|kolonne|leiharbeiter)|(personal(?!aufzug)|kolonne|leiharbeiter)[a-z]*.{0,30}stunden'
+          -- relecture M3 n° 6 (G3) : stunden, std(.), zeiten, Abschlag près de « ma » (mot entier) ; arbeitsstd
+          || '|(stunden|(^|[^a-z])std|zeiten|abschl(a|ae)g).{0,30}(^|[^a-z])ma([^a-z]|$)|(^|[^a-z])ma[^a-z]((.{0,30}[^a-z])?std([^a-z]|$)|.{0,30}(stunden|zeiten|abschl(a|ae)g))|arbeitsstd'))
+      -- « auslo » : relecture M3 n° 5 (D1) / n° 6 (G1) — Auslöse, le NOM (non suivi de « n ») ; le VERBE seulement si monteur,
+      -- mitarbeiter, ma (mot entier), lohn ou stunden figurent, ou s'il reste une Auslöse une fois retirés « <objet> auslösen »
+      or (strpos(v, 'auslo') > 0 and v ~ 'auslo(e)?se'
+          and (v ~ 'auslo(e)?se([^n]|$)' or v ~ '((^|[^a-z])ma([^a-z]|$)|monteur|mitarbeiter|lohn|stunden)'
+               or regexp_replace(v, '[a-z]*(bestellung|auftrag|vorgang|prozess|alarm|meldung|aktion|ablauf)[-_: ]+auslo(e)?sen([^a-z]|$)', ' ', 'g') ~ 'auslo(e)?se'))
+      -- relecture M3 n° 5 (D5) : toute lettre NON LATINE rend le texte paie (liste blanche, inchangée) ; un texte ASCII n'en a pas
+      or (octet_length(v) <> char_length(v)
+          and v ~ ('[^' || chr(1) || '-' || chr(591) || chr(7680) || '-' || chr(7935) || chr(8192) || '-' || chr(11263) || chr(11360) || '-' || chr(11391)
               || chr(12288) || '-' || chr(12351) || chr(42784) || '-' || chr(43007) || chr(43824) || '-' || chr(43887) || chr(57344) || '-' || chr(63743)
-              || chr(65040) || '-' || chr(65135) || chr(65520) || '-' || chr(65535) || chr(126976) || '-' || chr(129023) || ']')
-      -- polonais : wypłata, pensja, urlop, nadgodziny
-      or v ~ '(wyp(ł|l)at|pensj|urlop|nadgodzin)';
+              || chr(65040) || '-' || chr(65135) || chr(65520) || '-' || chr(65535) || chr(126976) || '-' || chr(129023) || ']'));
 end;
 $$;
 revoke all on function public.netz_echt_alles_lohnwort(text) from public, anon, authenticated;

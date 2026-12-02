@@ -44,12 +44,15 @@ const E1 = ["Zuschlag für Wochenendarbeit", "Zuschlag: Samstag", "Samstag-Zusch
   "Std. Personal", "Personal Std", "Std-Zettel", "Std.-Nachweis", "Std erfassen", "Zettel Std.", "Stunden Personal", "Personalstunden",
   "Kolonnenstunden", "Stunden Leiharbeiter", "Leiharbeiter: Stunden"];
 // déjà paie avec 000520, et toujours (E1 (2) « sa » accolé gardé ; (4) « Monteur einplanen 8 Std. » reste à 1)
-const SCHON = ["Zuschlag Sonntag", "Zuschlag Sonntags", "Zuschlag Sa", "Sa-Zuschlag", "Zuschlag MA", "Monteur einplanen 8 Std."];
+const SCHON = ["Zuschlag Sonntag", "Zuschlag Sonntags", "Zuschlag Sa", "Sa-Zuschlag", "Zuschlag MA", "Monteur einplanen 8 Std.",
+  "Zuschläge bei Dauernachtarbeit", "Dauernachtarbeit-Zuschläge"];   // r2 (1) : « nachtarbeit » n'importe où (règle de 000520, perdue en v1)
+// r2 (3) : faux positifs retirés — classés « frei » ⇒ 3 avec 000530 (sans 000530, certains étaient pris : pas d'attente là)
+const R2FREI = ["Zuschlag Schichtdicke", "Zuschlag Teamraum", "Zuschlag Personalaufzug", "Std. Zettelkasten", "Personalaufzug-Zuschlag"];   // « Personalaufzug Stunden » reste pris par la liste de 000480 (Ablauf, étape) : hors 000530
 // classés « frei » ⇒ 3, avec et sans 000530
 const DREI = ["Zuschlag erteilt", "Zuschlag Angebot", "Zuschlag Sanierung", "Zuschlag Beschichtung", "Zuschlag an die Muster SA"];
 // « so » n'est plus Sonntag : 1 sans 000530, 3 avec
 const SO = ["Zuschlag so erteilen", "Zuschlag So"];
-const ALLE = [...E1, ...SCHON, ...DREI, ...SO];
+const ALLE = [...E1, ...SCHON, ...DREI, ...SO, ...R2FREI];
 
 const slug = (t) => "regel:" + t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9_:#./-]/g, "_");
 const idA = (i) => `banc_w_${i + 1}`;     // le cas en NOM d'Ablauf (étape neutre)
@@ -203,6 +206,41 @@ describe("NETZ · 000530 Wörter — ③ ⑯ le modèle prod, ④ AUS à l'octet
     expect(J(h.st)).toBe(J(v.st));
     expect(J(ohneZeit(h.roh))).toBe(J(ohneZeit(v.roh)));   // les horodatages des deux mondes (geaendert_am, angewendet_am) mis à part
   });
+});
+
+describe("NETZ · 000530 r2 — ⑥ faux positifs retirés, ⑦ équivalence, ⑧ coût", () => {
+  it("⑥ Schichtdicke, Teamraum, Personalaufzug, Zettelkasten classés « frei » ⇒ 3 (Ablauf, étape, signal) ; jumeau = serveur", async () => {
+    const h = await H.stufen(elVon(R2FREI));
+    expect(drei(h)).toEqual([]);
+    expect(await H.zwilling(h)).toEqual([]);
+  });
+  it("⑦ le corps regroupé = le corps v1 corrigé de « nachtarbeit », libellé pour libellé (hors les 4 exclusions voulues)", async () => {
+    const W = ["Zuschlag", "Zuschläge", "zuschlaege", "Std.", "Std", "Stunden", "Auslöse", "auslösen", "Abschlag", "MA", "Mitarbeiter", "Monteur",
+      "Personal", "Personalaufzug", "Zettel", "Zettelkasten", "Team", "Teamraum", "Schicht", "Schichtdicke", "Beschichtung", "Nacht", "Nachtarbeit",
+      "Dauernachtarbeit", "Sa", "So", "Kolonne", "Leiharbeiter", "Samstag", "erteilt", "Bestellung", "Lohn", "Abrechnung", "Nachweis", "erfassen",
+      "Zeiten", "Auszahlung", "bezahlen", "Prämie", "Versicherungsprämie", "paie", "payé", "congés", "l4", "prime", "Baustelle", "Кран", "Ｌｏｈｎ"];
+    const korpus = new Set([...ALLE, ...PROD.flatMap((a) => [a.id, a.name, ...a.schritte.map((x) => x.titel ?? x[1])])]);
+    for (const x of W) for (const y of W) for (const sep of [" ", "-", "_", ": ", " / ", " für die ", ""]) korpus.add(x + sep + y);
+    const ref = fs.readFileSync(path.join(process.cwd(), "src/lib/zwilling/__tests__/fixtures/lohnwort-000530-v1-nachtarbeit-referenz.sql"), "utf8");
+    await db.exec("begin");
+    try {
+      await db.exec(ref);
+      const diff = (await H.q(`select t, public.netz_echt_alles_lohnwort_ref(t) a, public.netz_echt_alles_lohnwort(t) b from unnest($1::text[]) t
+        where public.netz_echt_alles_lohnwort_ref(t) is distinct from public.netz_echt_alles_lohnwort(t)`, [[...korpus]]))
+        .filter((r) => !/personalaufzug|teamraum|schichtdicke|zettelkasten/i.test(r.t)).map(J);
+      expect(korpus.size).toBeGreaterThan(15000);
+      expect(diff).toEqual([]);
+    } finally { await db.exec("rollback"); }
+  }, 600_000);
+  it("⑧ coût : le modèle prod (275 × 4) sous la décision n'est pas plus lent qu'avec 000520 (médiane de 5, tolérance 15 %)", async () => {
+    const zeit = async (W) => { const t = performance.now(); await W.stufen(ELEMENTE); return performance.now() - t; };
+    await zeit(H); await zeit(V);   // chauffe
+    const h = []; const v = [];
+    for (let i = 0; i < 5; i += 1) { v.push(await zeit(V)); h.push(await zeit(H)); }
+    const med = (a) => [...a].sort((x, y) => x - y)[2];
+    console.log(`[000530 r2] stufen 275×4 : 000520 ${med(v).toFixed(0)} ms, 000530 ${med(h).toFixed(0)} ms`);
+    expect(med(h)).toBeLessThanOrEqual(med(v) * 1.15);
+  }, 900_000);
 });
 
 describe("NETZ · 000530 Wörter — ⑤ objet, inverse", () => {
