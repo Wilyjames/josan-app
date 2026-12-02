@@ -108,3 +108,23 @@ Sonst (und unter AUS, ohne jeden Aufruf) der Text von gestern, Byte für Byte. K
 `src/modules/tagesbericht/__tests__/netz-echt-text-1202.test.jsx` (Text AUS Byte für Byte / AN),
 `src/modules/tagesbericht/__tests__/netz-echt-text-1202-chromium.test.js` (320/390 px, AUS und AN, kein Überlauf,
 Umbruch, gleiche berechnete Stile).
+
+## Nachbesserung R2–R4 (Revue M3, 02.12) — Migration `20261202000510_netz_echt_anwenden_2.sql`
+000500 bleibt unverändert; Inverse `supabase/rollback/20261202000510_netz_echt_anwenden_2_inverse.sql` (55000 unter dem
+Schlüssel; **vor** dem Inverse von 000500 zu spielen). Kein neuer Schlüssel.
+- **R2 (Bildschirm « Steuerung des Netzes »)**: unter der Entscheidung (`verlauf.schalter.standard_frei`) zeigt das Menü
+  « Standardstufe » den **wirksamen** Wert (3; Auswahl 0, 1, 3 — nur senken), Beschriftung « Standardstufe · … (Entscheidung
+  02.12: Stufe 3 für alle nicht geschützten Elemente; hier nur senken) » statt « global höchstens 1 ». `globalSetzen` schickt
+  nur die **geänderte** Aktion (`{ stufen_standard: { erinnern: 1 } }`); zurück auf 3 = nichts zu schicken. Ohne die
+  Entscheidung: Bildschirm und Sendung von gestern (das ganze Objekt). Kein CSS.
+  Server: `netz_motor_einstellungen_setzen` (Körper von 003900, eine Zeile) **fusioniert** `stufen_standard` Schlüssel für
+  Schlüssel, sobald die Entscheidung angewendet ist (sonst Ersatz im Block wie gestern); die Prüfung R5 (nur 0/1) bleibt.
+- **R3**: `netz_motor_stufe` liest `netz_echt_frei_tx()` — die Bedingung wird **einmal pro Transaktion** (also einmal pro
+  `netz_motor_ticken`) berechnet und mit `set_config('netz.echt_frei', 't'|'f', true)` gehalten; keine Abfrage mehr pro
+  Element. `netz_motor_einstellungen_setzen` (also auch Steuerung anwenden / zurück) und `netz_echt_anwenden` leeren den Cache
+  in ihrer Transaktion. Eine **direkte** Schreibung (service_role) mitten in einer Transaktion, die den Cache schon gelesen
+  hat, wirkt erst ab der nächsten Transaktion (dem nächsten Lauf).
+- **R4**: `netz_echt_anwenden()` verweigert zusätzlich 55000, wenn `netz:stufen_1201` nicht « an » oder
+  `netz:testmodus_1201` « an » ist.
+- Bänke: `netz-echt-anwenden-1202-pglite` (R3: 32 Elemente in einer Transaktion = **1** Auswertung, ein Lauf = **1**; R4;
+  R2 Fusion + Cache), `src/modules/tagesbericht/__tests__/netz-steuerung-echt-1202.test.jsx` (R2 Bildschirm).

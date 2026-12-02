@@ -21,11 +21,13 @@ import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { rejoue, berlinTag, stufeVon, einstellungVon } from "../reglerSimulation.js";
 
 const MIG = "20261202000500_netz_echt_anwenden.sql";
+const MIG2 = "20261202000510_netz_echt_anwenden_2.sql";   // M9 (02.12) réserves M3 R2–R4 : la base est aussi sans elle
 const lies = (d, f) => {
   const p = path.join(process.cwd(), "supabase", d, f);
   return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
 };
 const INV = lies("rollback", "20261202000500_netz_echt_anwenden_inverse.sql");
+const INV2 = lies("rollback", "20261202000510_netz_echt_anwenden_2_inverse.sql");
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
   if (i < 0) return null;
@@ -98,7 +100,7 @@ let db; let base; let H; let B; let vorher; let antwort;
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  base = await weltAufbauen({ ohne: [MIG] });
+  base = await weltAufbauen({ ohne: [MIG, MIG2] });
   H = helfer(db); B = helfer(base);
   await seed(db); await seed(base);
   vorher = (await H.eins("select public.netz_motor_werte() r")).r;
@@ -129,6 +131,19 @@ describe("NETZ · netz-echt-anwenden — ① clé AUS : 55000, rien écrit, tout
     expect(s1).toEqual(s0);
     expect(s1.filter((x) => x.a === "pruefung_folge").every((x) => x.stufe === 1 && x.gewollt === 1)).toBe(true);
     for (const W of [H, B]) await W.q("update public.netz_motor_einstellungen set werte = werte - 'stufen_standard' where id = 1");
+  });
+});
+
+describe("NETZ · netz-echt-anwenden — R4 (000510) : la porte refuse sans netz:stufen_1201 ou sous netz:testmodus_1201", () => {
+  it("R4 : stufen AUS → 55000 ; testmodus forcé → 55000 ; rien écrit ; puis les deux remis", async () => {
+    await H.schalter({ "netz:echt_anwenden_1202": "an", "netz:stufen_1201": "aus" });
+    expect(await H.roh("select public.netz_echt_anwenden() r")).toMatch(/^55000 .*netz:stufen_1201/);
+    await H.schalter({ "netz:stufen_1201": "an", "netz:testmodus_1201": "an" });
+    expect(await H.roh("select public.netz_echt_anwenden() r")).toMatch(/^55000 .*netz:testmodus_1201/);
+    await H.schalter({ "netz:testmodus_1201": "aus", "netz:echt_anwenden_1202": "aus" });
+    expect((await H.eins("select count(*)::int n from public.netz_steuerung_versionen")).n).toBe(0);
+    expect((await H.eins("select version from public.netz_motor_einstellungen where id = 1")).version).toBe(1);
+    expect((await H.eins("select version from public.netz_echt_entscheidung where id = 1")).version).toBe(null);
   });
 });
 
@@ -322,9 +337,17 @@ describe("NETZ · netz-echt-anwenden — ⑤ retour en un clic, ⑥ inverse", ()
 
   it("⑥ inverse : clé AUS et défaut 1 → corps d'avant à l'octet, fonctions neuves retirées, AUCUNE version effacée", async () => {
     await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000" });   // clé encore an
+    await expect(db.exec(INV2)).rejects.toMatchObject({ code: "55000" });   // M9 (02.12) 000510 : clé encore an
     await H.schalter({ "netz:echt_anwenden_1202": "aus" });
-    await db.exec(INV);
     const src = async (n) => (await H.eins("select prosrc from pg_proc where proname = $1 and pronamespace = 'public'::regnamespace", [n])).prosrc;
+    // M9 (02.12) d'abord l'inverse de 000510 : corps de 000500 / 003900 à l'octet, netz_echt_frei_tx retirée
+    await db.exec(INV2);
+    const M05 = lies("migrations", MIG);
+    expect(await src("netz_motor_stufe")).toBe(korpus(M05, "netz_motor_stufe"));
+    expect(await src("netz_echt_anwenden")).toBe(korpus(M05, "netz_echt_anwenden"));
+    expect(await src("netz_motor_einstellungen_setzen")).toBe(korpus(lies("migrations", "20261201003900_netz_steuerung_6.sql"), "netz_motor_einstellungen_setzen"));
+    expect((await H.eins("select count(*)::int n from pg_proc where proname = 'netz_echt_frei_tx'")).n).toBe(0);
+    await db.exec(INV);
     expect(await src("netz_motor_stufe")).toBe(korpus(lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql"), "netz_motor_stufe"));
     expect(await src("netz_zwilling_verlauf_roh")).toBe(korpus(lies("migrations", "20261201004100_netz_testmodus_freigabe.sql"), "netz_zwilling_verlauf_roh"));
     expect(await src("netz_steuerung_versionen")).toBe(korpus(lies("migrations", "20261201003700_netz_steuerung_5.sql"), "netz_steuerung_versionen"));
@@ -413,5 +436,67 @@ describe("NETZ · netz-echt-anwenden — ⑦ gleichlauf : moteur réel et jumeau
     expect(Math.max(...einheiten.values())).toBeLessThanOrEqual(10);
     expect(zwilling.summe.gelaeutet).toBe(notif.length);
     expect(notif.length).toBeGreaterThan(0);
+  });
+
+  it("R3 (000510) : la condition est évaluée UNE fois par transaction (un passage) — mêmes niveaux, aucune requête par élément", async () => {
+    const W = helfer(G);
+    // un compteur autour de netz_echt_standard_frei (même corps que 000500, + un compte) : combien d'évaluations ?
+    await W.q("create table if not exists public.banc_zaehler (n int not null)");
+    await W.q("insert into public.banc_zaehler select 0 where not exists (select 1 from public.banc_zaehler)");
+    await W.q(`create or replace function public.netz_echt_standard_frei() returns boolean language plpgsql volatile security definer set search_path = '' as $f$
+      begin
+        update public.banc_zaehler set n = n + 1;
+        return exists (select 1 from public.netz_echt_entscheidung x where x.id = 1 and x.version is not null)
+           and exists (select 1 from public.netz_motor_einstellungen e join public.netz_steuerung_versionen v on v.version = e.version
+                        where e.id = 1 and (v.werte -> 'stufen_standard') = (public.netz_motor_werte() -> 'stufen_standard'));
+      end $f$`);
+    const null0 = () => W.q("update public.banc_zaehler set n = 0");
+    const n = async () => (await W.eins("select n from public.banc_zaehler")).n;
+    const raster = RASTER([["bauabnahme", 1, null], ["einsatz_check", 1, null]]);
+    // un élément par instruction (une transaction chacune) : une évaluation chacune ; mêmes niveaux que dans UNE transaction
+    await null0();
+    const einzeln = await stufen(G, raster);
+    expect(await n()).toBe(einzeln.filter((x) => x.gewollt === 3).length);
+    await null0();
+    await G.exec("begin");
+    const zusammen = await stufen(G, raster);
+    await G.exec("commit");
+    expect(await n()).toBe(1);   // 32 éléments, UNE évaluation
+    expect(zusammen).toEqual(einzeln);
+    expect(zusammen.filter((x) => x.a === "bauabnahme").every((x) => x.stufe === 3)).toBe(true);
+    // un passage du moteur (une transaction) : UNE évaluation, quel que soit le nombre de gestes jugés
+    await W.q("select set_config('tb.heute', '2026-11-16', false)");
+    for (let i = 0; i < 4; i += 1) {   // du travail neuf pour ce passage : quatre étapes échues (des rappels à juger)
+      await W.q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, funktion_id, traeger, frist, eroeffnet_am)
+        values ('einsatz_check', 1, $1, 'motor', 'einsatzleitung', $2, '2026-11-12', '2026-11-12 08:00+00')`, [`n${i}`, EL]);
+    }
+    await null0();
+    const a0 = (await W.eins("select count(*)::int n from public.netz_motor_aktionen")).n;
+    await W.q("select public.netz_motor_ticken()");
+    const a1 = (await W.eins("select count(*)::int n from public.netz_motor_aktionen")).n;
+    expect(a1 - a0).toBeGreaterThan(1);
+    expect(await n()).toBe(1);
+  });
+
+  it("R2 / R3 (000510) : sous la décision, un stufen_standard partiel est FUSIONNÉ clé par clé ; le cache tombe à l'écriture (même transaction)", async () => {
+    const W = helfer(G);
+    await W.schalter({ "netz:steuerung_1201": "aus" });   // le setter direct (hors Steuerung) pour le banc
+    await G.exec("begin");
+    const vor = (await W.q("select public.netz_motor_stufe('starten', 'bauabnahme', 1, null, false) r"))[0].r.stufe;
+    const v = (await W.eins("select version from public.netz_motor_einstellungen where id = 1")).version;
+    await W.q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
+    await G.exec("set local role authenticated");
+    const r = (await W.q("select public.netz_motor_einstellungen_setzen('{\"stufen_standard\": {\"erinnern\": 1}}'::jsonb, 'banc', $1) r", [v]))[0].r;
+    await G.exec("reset role");
+    const nach = (await W.q("select public.netz_motor_stufe('starten', 'bauabnahme', 1, null, false) r"))[0].r.stufe;
+    await G.exec("commit");
+    expect(vor).toBe(3);
+    expect(r.werte.stufen_standard).toEqual({ starten: 3, schliessen: 3, erinnern: 1, weitergeben: 3 });   // fusion : les trois autres restent 3
+    expect((await W.eins("select werte -> 'stufen_standard' s from public.netz_motor_einstellungen where id = 1")).s).toEqual({ starten: 3, schliessen: 3, erinnern: 1, weitergeben: 3 });
+    // écrit HORS Steuerung (aucune version) : la condition retombe (R5) — et le cache de la transaction l'a vu tout de suite
+    expect(nach).toBe(1);
+    // validation inchangée : 3 refusé (22023), on ne fait que baisser
+    expect(await W.als("chefin", "select public.netz_motor_einstellungen_setzen('{\"stufen_standard\": {\"erinnern\": 3}}'::jsonb, 'banc', $1) r", [v + 1])).toMatch(/^22023 /);
+    await W.schalter({ "netz:steuerung_1201": "an" });
   });
 });

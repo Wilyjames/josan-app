@@ -2285,6 +2285,10 @@
       "spalte:netz_steuerung_versionen.simulation_bericht",
       "spalte:netz_steuerung_versionen.wer",
       "tabelle:netz_echt_entscheidung"
+    ],
+    "20261202000510": [
+      "funktion:netz_echt_frei_tx()",
+      "koerper:netz_echt_frei_tx()"
     ]
   },
   "jamais": {

@@ -19,7 +19,7 @@ import NetzSchutzListe from "./NetzSchutzListe.jsx";   // M9 (02.12) netz-schutz
 import NetzSchutzEinstufung from "./NetzSchutzEinstufung.jsx";   // M9 (02.12) netz-schutz-erweitert : « Einstufung » (import statique : aucun chunk neuf) (hier : sans)
 import { simuliereEinstellung, simuliereEchtbetrieb } from "../../../lib/zwilling/reglerSimulation.js";   // M9 (01.12) netz-simulationsbericht (echt) : + simuliereEchtbetrieb (hier : simuliereEinstellung seul)
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
-  versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, STEUERUNG_TEXT,
+  versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, standardFrei, globalFeldText, globalOptionen, STEUERUNG_TEXT,
   STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
 
 const GRUPPEN = Object.freeze([["global", "Global"], ["signale", "Signale"], ["ablaeufe", "Abläufe und Schritte"], ["funktionen", "Funktionen"]]);
@@ -163,15 +163,17 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     const [a, b] = f.key.split(".");
     const imEntwurf = b ? (entwurf.werte[a] || {})[b] : entwurf.werte[a];
     const wert = imEntwurf === undefined ? ist : imEntwurf;
-    const setzen = (x) => setEntwurf((e) => globalSetzen(e, w, f.key, x));
+    const frei = standardFrei(verlauf);   // M9 (02.12) netz-echt-anwenden R2 : la décision du 02.12 en vigueur (hier : sans)
+    const setzen = (x) => setEntwurf((e) => globalSetzen(e, w, f.key, x, { nurSchluessel: frei && a === "stufen_standard" }));   // M9 (02.12) netz-echt-anwenden R2 : la clé changée seule (hier : l'objet entier)
+    const text = globalFeldText(f, frei);   // M9 (02.12) netz-echt-anwenden R2 : libellé vrai sous la décision (hier : f.text)
     return (
       <div key={f.key} className="tb-ablauf-schritt" data-steuerung-global={f.key}>
         <label className="tb-feld">
-          <span>{tt(f.text)}</span>
+          <span>{tt(text)}</span>
           {f.art === "bool" ? <input type="checkbox" checked={wert === true} onChange={(ev) => setzen(ev.target.checked)} />
             : f.art === "stufe" || f.art === "stufe01" ? (
-              <JosanWahl className="tb-feld-text" name={`global-${f.key}`} aria-label={tt(f.text)} value={String(wert ?? "")} onChange={(ev) => setzen(Number(ev.target.value))}>
-                {(f.art === "stufe01" ? [0, 1] : [0, 1, 2, 3]).map((s) => <option key={s} value={String(s)}>{tt(STUFE_TEXT[s])}</option>)}
+              <JosanWahl className="tb-feld-text" name={`global-${f.key}`} aria-label={tt(text)} value={String(wert ?? "")} onChange={(ev) => setzen(Number(ev.target.value))}>
+                {globalOptionen(f, ist, frei).map((s) => <option key={s} value={String(s)}>{tt(STUFE_TEXT[s])}</option>)}{/* M9 (02.12) netz-echt-anwenden R2 : la valeur en vigueur (3) affichée, on ne fait que descendre (hier : [0, 1] / [0, 1, 2, 3]) */}
               </JosanWahl>
             ) : <input className="tb-feld-text" type="number" min={f.min} max={f.max} value={wert ?? ""}
               onChange={(ev) => { const n = Number(ev.target.value); if (Number.isFinite(n) && n >= f.min && n <= f.max) setzen(Math.round(n)); }} />}

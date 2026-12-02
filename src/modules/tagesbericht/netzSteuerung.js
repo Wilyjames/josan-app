@@ -233,13 +233,35 @@ export function globalWert(werte, key) {
   const [a, b] = key.split(".");
   return b ? (werte[a] || {})[b] : werte[a];
 }
-/** Pose un champ global dans le brouillon (les objets imbriqués : la clé seule). */
-export function globalSetzen(entwurf, werte, key, wert) {
+/** Pose un champ global dans le brouillon (les objets imbriqués : la clé seule).
+ *  M9 (02.12) netz-echt-anwenden R2 : `nurSchluessel` (stufen_standard sous la décision du 02.12) — le brouillon ne garde
+ *  QUE les clés changées (une clé remise à sa valeur actuelle en sort) : le serveur fusionne clé par clé (20261202000510)
+ *  et refuserait (22023) l'objet entier, dont les 3 de la décision (hier : l'objet entier, recopié des valeurs actuelles). */
+export function globalSetzen(entwurf, werte, key, wert, { nurSchluessel = false } = {}) {
   const [a, b] = key.split(".");
   const w = { ...entwurf.werte };
-  if (b) w[a] = { ...(istObj(w[a]) ? w[a] : werte[a] || {}), [b]: wert };
+  if (b && nurSchluessel) {   // M9 (02.12) netz-echt-anwenden R2 (hier : la branche suivante seule)
+    const o = { ...(istObj(w[a]) ? w[a] : {}) };
+    if ((werte[a] || {})[b] === wert) delete o[b]; else o[b] = wert;
+    if (Object.keys(o).length) w[a] = o; else delete w[a];
+  } else if (b) w[a] = { ...(istObj(w[a]) ? w[a] : werte[a] || {}), [b]: wert };
   else w[a] = wert;
   return { ...entwurf, werte: w };
+}
+
+/** M9 (02.12) netz-echt-anwenden R2 : la décision du 02.12 est-elle en vigueur ? (verlauf.schalter.standard_frei, 20261202000500) */
+export const standardFrei = (verlauf) => !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.standard_frei === true);
+/** M9 (02.12) netz-echt-anwenden R2 : le libellé d'un champ global — sous la décision, la Standardstufe dit la vérité. */
+export function globalFeldText(f, frei) {
+  if (!frei || f.art !== "stufe01") return f.text;
+  const a = f.key.split(".")[1];
+  return `Standardstufe · ${AKTION_TEXT[a] || a} (Entscheidung 02.12: Stufe 3 für alle nicht geschützten Elemente; hier nur senken)`;
+}
+/** M9 (02.12) netz-echt-anwenden R2 : les choix d'un menu de niveau — Standardstufe : 0 et 1, plus la valeur EN VIGUEUR si elle
+ *  est plus haute (3 sous la décision : affichée, on ne peut que descendre). */
+export function globalOptionen(f, ist, frei = false) {
+  if (f.art !== "stufe01") return [0, 1, 2, 3];
+  return frei && Number.isInteger(ist) && ist > 1 ? [0, 1, ist] : [0, 1];
 }
 
 /** M9 (01.12) netz-steuerung-4 (1) : un jeton de lecture du verlauf (uuid pseudonymisé, 20261201003300). */
