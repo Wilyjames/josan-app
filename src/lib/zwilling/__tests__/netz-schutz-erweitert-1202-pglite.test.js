@@ -15,7 +15,14 @@
 //   (K)  l'Einstufung : droits (anon, pas Leitung, clé AUS, Steuerung éteinte), confirmation de « frei », version, trace ;
 //   (C)  le cache : UNE lecture d'app_config et UNE de la table par instruction, contre une par élément sur la base ;
 //   (H)  netz_schutz_liste ; (I) objets ; (J) inverse : 55000 ; corps de 003500 et 001300 à l'octet ; table gardée.
+//   RELECTURE M3 (sur ee1a3b4b06) :
+//   (F1) l'Ablauf parent compte aussi avec nr : les 29 étapes « frei » d'Abläufe protégés et les 352 départs
+//        (Ablauf protégé, 1, signal frei) ⇒ jamais darf_3 ; toute étape d'un Ablauf paie ⇒ niveau 0 ;
+//   (F2) l'empreinte : étape insérée, renumérotée, renommée, autre fonction, Ablauf renommé ⇒ « neu » ; reclassée par
+//        netz_schutz_einstufen ⇒ sa classe revient ; les empreintes gardées = les modèles prod 28.11 + Q-E (000100) ;
+//   (R2) les 11 étapes et 5 signaux reclassés ; (K) 23505 → PT409, « frei » listés, lignes périmées avec leur version.
 //  Rouge sur la base (aace382469, 000480 d'avant) : (T)(B)(N)(R)(D3)(K)(C)(J) tombent (table et fonctions absentes, 65 libellés).
+//  Rouge sur ee1a3b4b06 : (T)(B)(F1)(F2)(R2)(K)(C)(H) tombent (parent ignoré, pas d'empreinte, 23505 brut, frei absents).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -31,6 +38,7 @@ const fixture = (f) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/
 const M13 = lies("migrations", "20261201001300_netz_motor_schutz_stufen.sql");
 const M35 = lies("migrations", "20261201003500_netz_motor_schutz_4.sql");
 const M480 = lies("migrations", "20261202000480_netz_schutz_erweitert.sql");
+const M100 = lies("migrations", "20261202000100_netz_qe_saisie.sql");
 const I480 = lies("rollback", "20261202000480_netz_schutz_erweitert_inverse.sql");
 const korpus = (text, name) => {
   const i = text.indexOf(`create or replace function public.${name}(`);
@@ -104,6 +112,37 @@ const QE_DAZU = [
   ["jahresabschluss", 6, "projekt_altlasten_steuer", "Koordination der Umsatzsteuer, Körperschaftsteuer und Gewerbesteuer: Jahreserklärungen mit dem Steuerberater abstimmen"],
   ["nichtkonformitaet", 5, "ausschreibung_qm", "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Kundenbezug prüfen, Meldung vorbereiten"],
 ];
+// (R2) relecture M3 : les « frei » douteux reclassés vers un garde-fou (motif dans grund, « R2: … »).
+const R2 = {
+  schritt: { "arbeitsunfall#2": "plan", "arbeitsunfall#4": "person", "material_verlust#2": "geld", "fahrzeug#1": "plan", "nachweis_ablauf#1": "person",
+    "unterkunft#6": "plan", "problem_baustelle#3": "person", "prozess_verbesserung#3": "signatur", "qm_jahresbewertung#4": "signatur",
+    "projekt_controlling#5": "geld", "sicherungsplan#1": "kunde" },
+  signal: { "glocke:bautagebuch_behinderung": "kunde", "glocke:dokument_angefordert": "person", "glocke:material_rueckgabe_pruefung": "geld",
+    "regel:kontrolle_offen": "person", "schritt:arbeitsunfall#4": "person" },
+};
+// (F1) l'ensemble de M3 sur ee1a3b4b06 (reproduit) : les 29 étapes « frei » d'un Ablauf protégé qui sortaient darf_3,
+// et les 11 Abläufe × 32 signaux « frei » des 352 départs (ablauf, 1, signal) sans garde-fou.
+const M3_29 = ["altfall_klaerung#1", "altfall_klaerung#2", "arbeitsunfall#2", "arbeitsunfall#4", "baustellenende#4", "fahrzeug#1", "material_qr#1",
+  "material_verlust#2", "mietmaterial#1", "nachweis_ablauf#1", "nachweis_ablauf#4", "nichtkonformitaet#1", "nichtkonformitaet#2", "nichtkonformitaet#3",
+  "nichtkonformitaet#4", "projekt_controlling#5", "projekt_wochenstatus#1", "qualitaet_baustelle#1", "qualitaet_baustelle#2", "qualitaet_baustelle#3",
+  "qualitaet_baustelle#5", "sicherungsplan#1", "sicherungsplan#4", "sicherungsplan#5", "unterkunft#1", "unterkunft#6", "unterkunft_problem#3",
+  "unterweisung_schulung#1", "unterweisung_schulung#5"];
+const M3_352_ABL = ["altfall_klaerung", "fahrzeug", "material_qr", "mietmaterial", "nachweis_ablauf", "nichtkonformitaet", "projekt_wochenstatus",
+  "qualitaet_baustelle", "sicherungsplan", "unterkunft", "unterweisung_schulung"];
+const M3_352_SIG = ["ende:problem_baustelle", "ende:prozess_verbesserung", "ende:qm_jahresbewertung", "ereignis:fuhrpark:tuev_faellig",
+  "ereignis:fuhrpark:wartung_faellig", "glocke:bautagebuch_behinderung", "glocke:dokument_angefordert", "glocke:ma_problem", "glocke:material_ausgegeben",
+  "glocke:material_mitgenommen", "glocke:material_nicht_erhalten_zurueckgezogen", "glocke:material_rueckgabe_faellig", "glocke:material_rueckgabe_pruefung",
+  "glocke:nichtkonformitaet", "glocke:nichtkonformitaet_qm_neu", "glocke:qm_freigabe", "glocke:qm_nachfass", "glocke:unterkunft_problem",
+  "glocke:unterkunft_problem_erledigt", "glocke:unterkunft_problem_status", "kalender:halbjaehrlich", "kalender:jaehrlich", "kalender:monatlich",
+  "kalender:woechentlich", "kette:erneuerung_tuev", "regel:fahrzeug_tuev_laeuft_ab", "regel:kontrolle_offen", "regel:material_nicht_bereit",
+  "regel:nk_bewertung_offen", "schritt:arbeitsunfall#4", "schritt:neue_baustelle#2", "schritt:neue_baustelle#5"];
+const STRENG = ["paie", "plan", "person", "signatur", "kunde", "geld", "unumkehrbar"];
+/** la classe d'un sujet avec son Ablauf parent (F1) : la plus stricte, « frei » seulement si les deux le sont */
+const wirksam = (key) => {
+  if (!key.startsWith("schritt:")) return key.startsWith("ablauf:") ? KLASSEN.ablauf[key.slice(7)] : KLASSEN.signal[key.slice(7)];
+  const ks = [KLASSEN.schritt[key.slice(8)], KLASSEN.ablauf[key.slice(8).split("#")[0]]].filter((k) => k !== "frei");
+  return ks.length ? ks.sort((x, y) => STRENG.indexOf(x) - STRENG.indexOf(y))[0] : "frei";
+};
 const NEUTRAL = [
   "Kennzahlen sammeln", "Zahlenwerk prüfen", "Anzahl Personen", "Steuerung des Netzes", "Projekt wird gesteuert", "steuerte die Kolonne",
   "Ferienwohnung reinigen", "Ferienunterkunft buchen", "Teilnehmer freistellen", "Personenbeförderung organisieren", "Umweltverträglichkeit prüfen",
@@ -193,6 +232,29 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
       expect(KLASSEN.schritt[e], e).toBe(k);
     }
     expect(KLASSEN.signal["ende:ust_bwa"]).toBe("geld");
+    // (F2) les empreintes gardées = les modèles (prod 28.11 + Q-E) ; les Q-E du banc = les titres de 000100 à la lettre
+    const qeJson = JSON.parse(M100.match(/\[\s*\{"id":"ausschreibung_angebot"[\s\S]*?\}\]\}\s*\]/)[0]);
+    expect(qeJson.map((m) => [m.id, m.name, m.schritte.map((x) => [x.funktion_id, x.titel])])).toEqual(QE_NEU.map((m) => [m.id, m.name, m.schritte]));
+    const dazuJson = JSON.parse(M100.match(/\[\s*\{"id":"neue_baustelle","vorher"[\s\S]*?\}\}\s*\]/)[0]);
+    expect(dazuJson.map((z) => [z.id, z.vorher + 1, z.schritt.funktion_id, z.schritt.titel])).toEqual(QE_DAZU);
+    const fp = await q(`select k.art, k.element, k.fingerabdruck is not distinct from case when k.art = 'ablauf' then md5(a.name)
+        else (select md5((s ->> 'funktion_id') || '|' || (s ->> 'titel')) from jsonb_array_elements(a.schritte) s where s ->> 'nr' = split_part(k.element, '#', 2)) end ok,
+        k.fingerabdruck is null leer
+      from public.netz_schutz_klassen k left join public.tagesbericht_ablaeufe a on k.art <> 'signal' and a.id = split_part(k.element, '#', 1)`);
+    expect(fp.filter((r) => r.art !== "signal" && (!r.ok || r.leer)).map((r) => r.element)).toEqual([]);
+    expect(fp.filter((r) => r.art !== "signal").length).toBe(53 + 251);
+    expect(fp.filter((r) => r.art === "signal" && !r.leer).map((r) => r.element)).toEqual([]);
+    expect((await eins(`select count(*)::int n from public.netz_schutz_klassen_verlauf v join public.netz_schutz_klassen k using (art, element)
+      where v.fingerabdruck is not distinct from k.fingerabdruck`)).n).toBe(soll.length);
+    // (R2) les reclassements de la relecture M3, avec leur motif
+    for (const [art, m] of Object.entries(R2)) for (const [e, k] of Object.entries(m)) {
+      expect([e, KLASSEN[art][e]]).toEqual([e, k]);
+      const r = await eins("select kategorie, grund from public.netz_schutz_klassen where art = $1 and element = $2", [art, e]);
+      expect(r.kategorie, e).toBe(k);
+      expect(r.grund, e).toMatch(/ R2: .{10,}/);
+    }
+    expect(Object.values(KLASSEN.schritt).filter((k) => k === "frei").length).toBe(48 - 11);
+    expect(Object.values(KLASSEN.signal).filter((k) => k === "frei").length).toBe(32 - 5);
   });
 
   it("(G) schutz_extra : sous AN, les 5 entrées du lot s'ajoutent à celles du réglage ; sous AUS, le réglage seul ; aucune écriture", async () => {
@@ -231,10 +293,11 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
     await banc("delete from public.netz_motor_stufen where element in ('problem_baustelle', 'urlaub_antrag#2', 'kalender:jaehrlich')");
   });
 
-  it("(B) AN, liste dorée : garde-fou ⇒ jamais null ; paie ⇒ « paie » ; frei ⇒ null sauf mots §7 (liste à la main)", async () => {
+  it("(B) AN, liste dorée : garde-fou (élément OU Ablauf parent) ⇒ jamais null ; paie ⇒ « paie » ; frei ⇒ null sauf mots §7 (liste à la main)", async () => {
     await schalter({ [CLE]: "an" });
     const ist = {}; const soll = {};
-    for (const [key, a, n, s, k] of elemente()) {
+    for (const [key, a, n, s] of elemente()) {
+      const k = wirksam(key);   // F1 : une étape « frei » d'un Ablauf protégé prend la classe de l'Ablauf
       const r = await schutz(a, n, s);
       if (a && LOT.includes(a)) { ist[key] = r; soll[key] = "extra"; continue; }
       if (k === "frei") { soll[key] = key in FREI_MOTS ? FREI_MOTS[key] : null; ist[key] = r; continue; }
@@ -244,8 +307,48 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
     }
     expect(ist).toEqual(soll);
     const frei = Object.entries(ist).filter(([, r]) => r === null).map(([k]) => k);
-    expect(frei.length).toBeGreaterThan(40);
-    expect(frei.every((k) => k.startsWith("signal:") ? KLASSEN.signal[k.slice(7)] === "frei" : k.startsWith("ablauf:") ? KLASSEN.ablauf[k.slice(7)] === "frei" : KLASSEN.schritt[k.slice(8)] === "frei")).toBe(true);
+    expect(frei.every((k) => wirksam(k) === "frei")).toBe(true);
+    // ce qui reste admissible au niveau 3 : écrit à la main (Abläufe et étapes ; les signaux « frei » sans mot §7)
+    expect(frei.filter((k) => !k.startsWith("signal:"))).toEqual(["ablauf:problem_baustelle", "ablauf:prozess_verbesserung",
+      "schritt:problem_baustelle#1", "schritt:problem_baustelle#2", "schritt:prozess_verbesserung#1", "schritt:prozess_verbesserung#2", "schritt:qm_jahresbewertung#2"]);
+    expect(frei.filter((k) => k.startsWith("signal:")).length).toBeGreaterThan(15);
+  });
+
+  it("(F1) l'Ablauf parent compte : les 29 étapes et les 352 départs de M3 ⇒ jamais darf_3 ; Ablauf paie ⇒ niveau 0 partout", async () => {
+    await schalter({ [CLE]: "an", "netz:stufen_1201": "an" });
+    expect(M3_29.length).toBe(29);
+    expect(M3_352_ABL.length * M3_352_SIG.length).toBe(352);
+    const darf = async (a, n, sg) => (await eins("select public.netz_schutz_darf_3($1, $2, $3) d", [a, n, sg])).d;
+    const ist29 = [];
+    for (const e of M3_29) {
+      const [a, n] = e.split("#");
+      ist29.push([e, await darf(a, Number(n), null), (await schutz(a, Number(n), null)) !== null]);
+    }
+    expect(ist29).toEqual(M3_29.map((e) => [e, false, true]));
+    // paie : les 5 étapes de M3 dans un Ablauf paie ⇒ « paie », niveau 0 pour chaque action, même réglées à 3
+    const PAIE5 = ["arbeitsunfall#2", "arbeitsunfall#4", "material_verlust#2", "projekt_controlling#5", "unterkunft_problem#3"];
+    expect(PAIE5.every((e) => M3_29.includes(e) && KLASSEN.ablauf[e.split("#")[0]] === "paie")).toBe(true);
+    await banc(`insert into public.netz_motor_stufen (art, element, aktion, stufe) select 'schritt', x, 'alle', 3 from unnest($1::text[]) x
+      on conflict (art, element, aktion) do update set stufe = 3`, [PAIE5]);
+    for (const e of PAIE5) for (const akt of ["starten", "schliessen", "weitergeben", "erinnern"]) {
+      expect([e, akt, await stufe(akt, e.split("#")[0], Number(e.split("#")[1]), null)]).toEqual([e, akt, expect.objectContaining({ stufe: 0, schutz: "paie", darf_3: false })]);
+    }
+    await banc("delete from public.netz_motor_stufen where art = 'schritt' and element = any($1::text[])", [PAIE5]);
+    // toute étape (modèle vivant) d'un Ablauf classé paie : niveau 0, en UNE instruction
+    const p0 = await eins(`select count(*)::int n, count(*) filter (where (public.netz_motor_stufe('schliessen', a.id, (s ->> 'nr')::int, null) ->> 'stufe')::int = 0)::int null_
+      from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) s, public.netz_schutz_klassen k where k.art = 'ablauf' and k.element = a.id and k.kategorie = 'paie'`);
+    expect(p0.n).toBeGreaterThan(50);
+    expect(p0.null_).toBe(p0.n);
+    // les 352 départs (ablauf, 1, signal) de M3 : aucun sans garde-fou ; et plus large : tout Ablauf protégé × tout signal
+    const d352 = await eins(`select count(*)::int n, count(*) filter (where public.netz_schutz_darf_3(a, 1, sg))::int d, count(*) filter (where public.netz_motor_schutz(a, 1, sg) is null)::int ohne
+      from unnest($1::text[]) a, unnest($2::text[]) sg`, [M3_352_ABL, M3_352_SIG]);
+    expect(d352).toEqual({ n: 352, d: 0, ohne: 0 });
+    const alle = await eins(`select count(*)::int n, count(*) filter (where public.netz_schutz_darf_3(k.element, n.nr, sg.element))::int d
+      from public.netz_schutz_klassen k cross join (values (null::int), (1)) n(nr) cross join public.netz_schutz_klassen sg
+     where k.art = 'ablauf' and k.kategorie <> 'frei' and sg.art = 'signal'`);
+    expect(alle.n).toBe(50 * 2 * 185);
+    expect(alle.d).toBe(0);
+    await schalter({ "netz:stufen_1201": "aus" });
   });
 
   it("(E) AN : la relecture M3 (112 + 34) — chaque §7 dans sa catégorie (la paie gagne) ; les neutres sans garde-fou", async () => {
@@ -276,8 +379,8 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
       ('banc_neu', 'Gerüst prüfen', 1, '[{"nr":1,"funktion_id":"sicherung","titel":"Gerüst ansehen","frist_werktage":1}]'),
       ('banc_lohn', 'Löhne überweisen', 1, '[{"nr":1,"funktion_id":"buchhaltung","titel":"Überweisung","frist_werktage":1}]'),
       ('banc_kasse', 'Kassenbuch führen', 1, '[{"nr":1,"funktion_id":"buchhaltung","titel":"Eintrag","frist_werktage":1}]') on conflict do nothing`);
-    await banc(`insert into public.netz_schutz_klassen (art, element, kategorie, grund) values ('ablauf', 'banc_lohn', 'frei', 'banc'),
-      ('schritt', 'banc_lohn#1', 'frei', 'banc'), ('ablauf', 'banc_kasse', 'frei', 'banc') on conflict do nothing`);
+    await banc(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck) values ('ablauf', 'banc_lohn', 'frei', 'banc', md5('Löhne überweisen')),
+      ('schritt', 'banc_lohn#1', 'frei', 'banc', md5('buchhaltung|Überweisung')), ('ablauf', 'banc_kasse', 'frei', 'banc', md5('Kassenbuch führen')) on conflict do nothing`);
     await banc(`insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'banc_neu', 'alle', 3), ('ablauf', 'banc_lohn', 'alle', 3),
       ('ablauf', 'banc_kasse', 'alle', 3), ('ablauf', 'urlaub_antrag', 'alle', 3), ('ablauf', 'problem_baustelle', 'alle', 3), ('signal', 'regel:banc_neu', 'alle', 3)
       on conflict (art, element, aktion) do update set stufe = 3`);
@@ -343,9 +446,15 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
     await banc("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('signal', 'regel:banc_k', 'erinnern', 1) on conflict do nothing");
     let l = await als("chefin", "select public.netz_schutz_einstufung() r");
     expect(l.an).toBe(true);
-    expect(l.offen.find((z) => z.element === "regel:banc_k")).toEqual({ art: "signal", element: "regel:banc_k", version: 0, schutz_jetzt: null });
-    expect(l.offen.find((z) => z.element === "banc_neu")).toMatchObject({ art: "ablauf", version: 0 });
-    expect(l.offen.some((z) => z.element === "problem_baustelle")).toBe(false);   // classé
+    expect(l.offen.find((z) => z.element === "regel:banc_k")).toEqual({ art: "signal", element: "regel:banc_k", version: 0, kategorie: null, vorher: null, schutz_jetzt: null });
+    expect(l.offen.find((z) => z.element === "banc_neu")).toMatchObject({ art: "ablauf", version: 0, kategorie: null });
+    // relecture M3 : les « frei » sont listés aussi (pour les descendre), APRÈS les non classés ; les garde-fous non
+    expect(l.offen.find((z) => z.art === "ablauf" && z.element === "problem_baustelle")).toEqual(
+      { art: "ablauf", element: "problem_baustelle", version: 1, kategorie: "frei", vorher: null, schutz_jetzt: null });
+    expect(l.offen.find((z) => z.element === "altfall_klaerung#1")).toMatchObject({ kategorie: "frei", schutz_jetzt: "irreversibel" });   // F1 : protégé par l'Ablauf
+    expect(l.offen.some((z) => z.element === "urlaub_antrag" || z.element === "problem_baustelle#3")).toBe(false);
+    expect(l.offen.findIndex((z) => z.kategorie === "frei")).toBe(l.anzahl_offen);
+    expect(l.offen.length).toBe(l.anzahl_offen + l.anzahl_frei);
     expect(JSON.stringify(l)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/i);
     // « frei » sans confirmation : refusé ; catégorie inconnue : refusée ; version fausse : PT409
     expect(await als("chefin", rpc, ["signal", "regel:banc_k", "frei", 0, false, null])).toMatch(/^22023 Bestätigung fehlt/);
@@ -363,13 +472,92 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
       { version: 1, kategorie_vorher: null, kategorie: "geld", grund: "Kostenwirksam", geaendert_von: KONTEN.chefin.sub, quelle: "leitung" },
       { version: 2, kategorie_vorher: "geld", kategorie: "frei", grund: "Einstufung durch die Leitung", geaendert_von: KONTEN.chefin.sub, quelle: "leitung" }]);
     l = await als("chefin", "select public.netz_schutz_einstufung() r");
+    expect(l.offen.find((z) => z.element === "regel:banc_k")).toMatchObject({ version: 2, kategorie: "frei" });   // frei : reste listé, pour descendre
+    // descendre de « frei » : sans confirmation
+    expect(await als("chefin", rpc, ["signal", "regel:banc_k", "geld", 2, false, null])).toMatchObject({ kategorie: "geld", version: 3, schutz_jetzt: "geld" });
+    l = await als("chefin", "select public.netz_schutz_einstufung() r");
     expect(l.offen.some((z) => z.element === "regel:banc_k")).toBe(false);
+    await banc("update public.netz_schutz_klassen set kategorie = 'frei', grund = 'banc zurück' where art = 'signal' and element = 'regel:banc_k'");
+    // deux premières écritures simultanées : la seconde bute sur la clé (23505) → PT409 (simulé : une ligne posée entre la lecture et l'insert)
+    await db.exec(`create or replace function public.banc_wettlauf() returns trigger language plpgsql security definer set search_path = '' as $w$
+      begin if pg_trigger_depth() = 1 and new.element = 'regel:banc_wettlauf' then
+        insert into public.netz_schutz_klassen (art, element, kategorie, grund) values ('signal', 'regel:banc_wettlauf', 'geld', 'die andere Sitzung'); end if;
+      return new; end $w$;
+      create trigger trg_banc_wettlauf before insert on public.netz_schutz_klassen for each row execute function public.banc_wettlauf();`);
+    expect(await als("chefin", rpc, ["signal", "regel:banc_wettlauf", "kunde", 0, false, null])).toMatch(/^PT409 Einstufung inzwischen geändert/);
+    await db.exec("drop trigger trg_banc_wettlauf on public.netz_schutz_klassen; drop function public.banc_wettlauf();");
+    expect((await eins("select count(*)::int n from public.netz_schutz_klassen where element = 'regel:banc_wettlauf'")).n).toBe(0);   // tout annulé
     // une écriture DIRECTE (service) est tracée aussi ; art/element immuables
     await banc("update public.netz_schutz_klassen set kategorie = 'geld', grund = 'banc direkt' where art = 'signal' and element = 'regel:banc_k'");
-    expect((await eins("select version v from public.netz_schutz_klassen where element = 'regel:banc_k'")).v).toBe(3);
-    expect((await eins("select count(*)::int n from public.netz_schutz_klassen_verlauf where element = 'regel:banc_k'")).n).toBe(3);
+    expect((await eins("select version v from public.netz_schutz_klassen where element = 'regel:banc_k'")).v).toBe(5);
+    expect((await eins("select count(*)::int n from public.netz_schutz_klassen_verlauf where element = 'regel:banc_k'")).n).toBe(5);
     expect((await ex("update public.netz_schutz_klassen set element = 'regel:banc_x' where element = 'regel:banc_k'"))?.code).toBe("22023");
     await banc("delete from public.netz_motor_stufen where element = 'regel:banc_k'");
+  });
+
+  it("(F2) l'empreinte : étape insérée, renumérotée, renommée, autre fonction, Ablauf renommé ⇒ « neu » ; einstufen ⇒ la classe revient", async () => {
+    const rpc = "select public.netz_schutz_einstufen($1, $2, $3, $4, $5, $6) r";
+    await schalter({ [CLE]: "an", "netz:motor_1201": "an", "netz:steuerung_1201": "an", "netz:stufen_1201": "an" });
+    const orig = await eins("select name, schritte from public.tagesbericht_ablaeufe where id = 'problem_baustelle'");
+    const setzen = (name, liste) => banc("update public.tagesbericht_ablaeufe set name = $1, schritte = $2::jsonb where id = 'problem_baustelle'",
+      [name, JSON.stringify(liste.map((x, i) => ({ ...x, nr: i + 1 })))]);   // ce que rend tagesbericht_ablauf_schreiben : 1..n
+    const darf = async (n) => (await eins("select public.netz_schutz_darf_3('problem_baustelle', $1, null) d", [n])).d;
+    const alle = async () => { const r = []; for (let n = 1; n <= 4; n++) r.push(await schutz("problem_baustelle", n, null)); return r; };
+    await banc("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', 'problem_baustelle', 'alle', 3) on conflict (art, element, aktion) do update set stufe = 3");
+    expect([await darf(1), await darf(2)]).toEqual([true, true]);   // avant : frei, niveau 3 admissible
+    expect(await stufe("schliessen", "problem_baustelle", 1, null)).toMatchObject({ stufe: 3, darf_3: true });
+    // insertion à la place 1 (M3 : « Arbeitszeit kürzen », « Mitarbeiter nach Hause schicken », « Kolonne abziehen, Einsatz streichen »)
+    for (const titel of ["Arbeitszeit kürzen", "Mitarbeiter nach Hause schicken", "Kolonne abziehen, Einsatz streichen"]) {
+      await setzen(orig.name, [{ funktion_id: "einsatzleitung", titel, frist_werktage: 1 }, ...orig.schritte]);
+      expect([titel, await alle()]).toEqual([titel, ["neu", "neu", "neu", "neu"]]);   // la neuve ET les décalées
+      expect([titel, await darf(1), await darf(2), await darf(3)]).toEqual([titel, false, false, false]);
+      expect(await stufe("schliessen", "problem_baustelle", 1, null)).toMatchObject({ stufe: 1, schutz: "neu", darf_3: false });
+    }
+    // à la fin : les trois premières gardent leur classe, la 4e (sans ligne) est neu
+    await setzen(orig.name, [...orig.schritte, { funktion_id: "einsatzleitung", titel: "Arbeitszeit kürzen", frist_werktage: 1 }]);
+    expect(await alle()).toEqual([null, null, "person", "neu"]);
+    // renumérotées (1 ↔ 2)
+    await setzen(orig.name, [orig.schritte[1], orig.schritte[0], orig.schritte[2]]);
+    expect((await alle()).slice(0, 2)).toEqual(["neu", "neu"]);
+    // renommée
+    await setzen(orig.name, [{ ...orig.schritte[0], titel: "Mitarbeiter nach Hause schicken" }, orig.schritte[1], orig.schritte[2]]);
+    expect((await alle()).slice(0, 2)).toEqual(["neu", null]);
+    // autre fonction, même titre
+    await setzen(orig.name, [{ ...orig.schritte[0], funktion_id: "verwaltung" }, orig.schritte[1], orig.schritte[2]]);
+    expect((await alle()).slice(0, 2)).toEqual(["neu", null]);
+    expect((await eins("select public.netz_schutz_klasse('schritt', 'problem_baustelle#1') k")).k).toBe(null);   // périmée = non classée
+    // Ablauf renommé : l'Ablauf ET (F1) chacune de ses étapes
+    await setzen("Problem auf der Baustelle (umbenannt)", orig.schritte);
+    expect(await schutz("problem_baustelle", null, null)).toBe("neu");
+    expect((await alle()).slice(0, 3)).toEqual(["neu", "neu", "person"]);   // les frei tombent à neu ; un garde-fou reste (le plus strict)
+    await setzen(orig.name, orig.schritte);
+    expect((await alle()).slice(0, 3)).toEqual([null, null, "person"]);   // le modèle d'origine : la classe revient
+    // insertion, puis la Leitung reclasse : la neuve (version 0) et la décalée (sa ligne, périmée, version 1)
+    await setzen(orig.name, [{ funktion_id: "einsatzleitung", titel: "Arbeitszeit kürzen", frist_werktage: 1 }, ...orig.schritte]);
+    const l = await als("chefin", "select public.netz_schutz_einstufung() r");
+    expect(l.offen.find((z) => z.element === "problem_baustelle#1")).toEqual({ art: "schritt", element: "problem_baustelle#1", version: 1, kategorie: null, vorher: "frei", schutz_jetzt: null });
+    expect(l.offen.find((z) => z.element === "problem_baustelle#3")).toMatchObject({ version: 1, kategorie: null, vorher: "person" });   // la ligne de l'ancienne 3 (le contenu de l'ancienne 2)
+    expect(l.offen.find((z) => z.element === "problem_baustelle#4")).toMatchObject({ version: 0, kategorie: null, vorher: null });       // aucune ligne
+    expect(await als("chefin", rpc, ["schritt", "problem_baustelle#1", "plan", 1, false, "Arbeitszeit kürzen = Plan"])).toMatchObject({ kategorie: "plan", version: 2, schutz_jetzt: "plan" });
+    expect(await als("chefin", rpc, ["schritt", "problem_baustelle#2", "frei", 1, true, "Meldung aufnehmen bleibt frei"])).toMatchObject({ kategorie: "frei", version: 2, schutz_jetzt: null });
+    expect([await darf(1), await darf(2), await darf(3)]).toEqual([false, true, false]);
+    expect(await stufe("schliessen", "problem_baustelle", 2, null)).toMatchObject({ stufe: 3, darf_3: true });
+    expect((await eins("select fingerabdruck f from public.netz_schutz_klassen where element = 'problem_baustelle#1'")).f)
+      .toBe((await eins("select md5('einsatzleitung|Arbeitszeit kürzen') f")).f);
+    expect((await eins("select fingerabdruck f from public.netz_schutz_klassen_verlauf where element = 'problem_baustelle#1' order by id desc limit 1")).f)
+      .toBe((await eins("select md5('einsatzleitung|Arbeitszeit kürzen') f")).f);
+    // un élément sans modèle vivant ne se classe pas (sa classe serait inerte)
+    expect(await als("chefin", rpc, ["schritt", "problem_baustelle#9", "geld", 0, false, null])).toMatch(/^22023 .*kein lebendes Modell/);
+    expect(await als("chefin", rpc, ["ablauf", "banc_gibt_es_nicht", "geld", 0, false, null])).toMatch(/^22023 /);
+    // retour au modèle d'origine (les lignes du banc restent périmées : neu, sens sûr), lignes remises
+    await setzen(orig.name, orig.schritte);
+    expect((await alle()).slice(0, 2)).toEqual(["neu", "neu"]);
+    await banc(`update public.netz_schutz_klassen k set kategorie = 'frei', grund = 'banc zurück', fingerabdruck = md5((s ->> 'funktion_id') || '|' || (s ->> 'titel'))
+      from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) s
+     where a.id = 'problem_baustelle' and k.art = 'schritt' and k.element = 'problem_baustelle#' || (s ->> 'nr') and (s ->> 'nr') in ('1', '2')`);
+    expect(await alle()).toEqual([null, null, "person", "neu"]);
+    await banc("delete from public.netz_motor_stufen where element = 'problem_baustelle'");
+    await schalter({ "netz:stufen_1201": "aus" });
   });
 
   it("(C) le cache : une lecture d'app_config et une de la table par instruction (≥ 1 par élément sur la base) ; une écriture dans la transaction relit", async () => {
@@ -385,12 +573,13 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
       await q(sql);
       const ms = Date.now() - t0;
       const n = await eins(`select ${scans} ac, pg_stat_get_xact_numscans('public.netz_schutz_klassen'::regclass)::int kl,
-        current_setting('josan.netz_schutz_lesungen', true) l, current_setting('josan.netz_schutz_klassen_lesungen', true) kl_l`);
+        current_setting('josan.netz_schutz_lesungen', true) l, current_setting('josan.netz_schutz_klassen_lesungen', true) kl_l,
+        current_setting('josan.netz_schutz_modell_lesungen', true) m_l`);
       await db.exec("commit");
-      return { ac: n.ac - v.ac, kl: n.kl - v.kl, l: n.l, kl_l: n.kl_l, ms };
+      return { ac: n.ac - v.ac, kl: n.kl - v.kl, l: n.l, kl_l: n.kl_l, m_l: n.m_l, ms };
     };
     const neu = await zaehlen("select count(public.netz_motor_stufe(k.aktion, e.a, e.n, e.s)) from banc_el e cross join unnest(array['starten', 'schliessen', 'weitergeben', 'erinnern']) k(aktion)");
-    expect({ ac: neu.ac, kl: neu.kl, l: neu.l, kl_l: neu.kl_l }).toEqual({ ac: 1, kl: 1, l: "1", kl_l: "1" });
+    expect({ ac: neu.ac, kl: neu.kl, l: neu.l, kl_l: neu.kl_l, m_l: neu.m_l }).toEqual({ ac: 1, kl: 1, l: "1", kl_l: "1", m_l: "1" });   // F2 : UNE lecture des modèles (empreintes)
     // la base : le corps de 000480 d'avant lisait read_from à chaque appel (et netz_motor_schalter dans netz_motor_stufe)
     await db.exec(`create or replace function public.netz_schutz_basis(p_ablauf text, p_nr int, p_signal text) returns text language plpgsql stable security definer set search_path = ''
       as $b$ begin if coalesce((select value->>'netz:schutz_erweitert_1202' from public.app_config where key='read_from'),'') = 'an' then return public.netz_schutz_wortliste(coalesce(p_ablauf, '') || coalesce(p_signal, '')); end if; return null; end $b$;`);
@@ -404,8 +593,10 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
     expect(await schutz("banc_neu", null, null)).toBe(null);   // AUS : hier
     await banc("update public.app_config set value = value || '{\"netz:schutz_erweitert_1202\": \"an\"}'::jsonb where key = 'read_from'");
     expect(await schutz("banc_neu", null, null)).toBe("neu");
-    await banc("insert into public.netz_schutz_klassen (art, element, kategorie, grund) values ('ablauf', 'banc_neu', 'kunde', 'banc')");
+    await banc("insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck) values ('ablauf', 'banc_neu', 'kunde', 'banc', md5('Gerüst prüfen'))");
     expect(await schutz("banc_neu", null, null)).toBe("kunde");
+    await banc("update public.tagesbericht_ablaeufe set name = 'Gerüst ansehen' where id = 'banc_neu'");   // modèle changé dans la transaction : relu
+    expect(await schutz("banc_neu", null, null)).toBe("neu");
     await db.exec("rollback");
     await banc("drop table banc_el");
   });
@@ -421,8 +612,9 @@ describe("NETZ · netz-schutz-erweitert, classement explicite (20261202000480)",
       ('schritt', 'altfall_klaerung#2', 'erinnern', 2), ('ablauf', 'urlaub_antrag', 'alle', 3), ('signal', 'kalender:jaehrlich', 'starten', 3),
       ('signal', 'ende:steuer_finanzamt', 'alle', 3), ('ablauf', 'banc_neu', 'alle', 3) on conflict (art, element, aktion) do update set stufe = excluded.stufe`);
     r = await als("chefin", "select public.netz_schutz_liste() r");
-    expect(r.liste.map((z) => `${z.art}:${z.element}`)).toEqual(["ablauf:problem_baustelle", "schritt:altfall_klaerung#2", "schritt:problem_baustelle#1",
-      "schritt:problem_baustelle#2", "schritt:problem_baustelle#3", "signal:kalender:jaehrlich"]);   // banc_neu (non classé), urlaub_antrag (paie), ende:steuer_finanzamt (geld) : absents
+    expect(r.liste.map((z) => `${z.art}:${z.element}`)).toEqual(["ablauf:problem_baustelle", "schritt:problem_baustelle#1",
+      "schritt:problem_baustelle#2", "signal:kalender:jaehrlich"]);   // banc_neu (non classé), urlaub_antrag (paie), ende:steuer_finanzamt (geld) : absents ;
+    // relecture M3 : altfall_klaerung#2 (frei, Ablauf unumkehrbar : F1) et problem_baustelle#3 (person : R2) aussi
     expect(r.liste[0]).toMatchObject({ stufen: { starten: 3, schliessen: 3, weitergeben: 3, erinnern: 3 }, hoechste: 3, jetzt_automatisch: false });
     await schalter({ [CLE]: "aus" });
     await banc("update public.netz_motor_stufen set stufe = 3 where element = 'banc_neu'");   // AUS : le déclencheur d'hier ne la plafonne pas

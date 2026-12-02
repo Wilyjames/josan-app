@@ -40,7 +40,7 @@ describe("NETZ · Einstufung — aucun débordement (Chromium)", () => {
           nativ: document.querySelectorAll("[data-anker='tagesbericht.netz.steuerung.einstufung'] select").length,
         };
       });
-      expect(m.zeilen).toBe(4);
+      expect(m.zeilen).toBe(6);   // + une ligne périmée, + une ligne « frei » (relecture M3)
       expect(m.knopf).toBe(true);
       expect(m.frage).toEqual([{ zuBreit: false, text: true }]);
       expect(m.nativ).toBe(0);

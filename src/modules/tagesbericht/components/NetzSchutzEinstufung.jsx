@@ -2,8 +2,10 @@
 //  TAGESBERICHT · NETZ — « EINSTUFUNG » (M9, 02.12, lot netz-schutz-erweitert, décision M3 ; clé client netz:schutz_liste_1202 ;
 //  serveur netz_schutz_einstufung / netz_schutz_einstufen, 20261202000480). Un bloc REPLIÉ sous la « Steuerung des Netzes »,
 //  à côté de « Automatisch ohne Schutz ». Règle : le niveau 3 ne s'obtient QUE par un classement explicite « frei » ; un
-//  élément non classé reste à 1 (« neu — noch nicht eingestuft »). Ce bloc liste les éléments NON CLASSÉS, chacun avec un
-//  choix de catégorie ; « frei » passe par une confirmation écrite (il tourne ensuite en automatique).
+//  élément non classé reste à 1 (« neu — noch nicht eingestuft »). Ce bloc liste les éléments NON CLASSÉS (sans ligne, ou
+//  ligne périmée : le modèle a changé depuis le classement), chacun avec un choix de catégorie, PUIS les éléments classés
+//  « frei » (relecture M3 : pour les descendre vers un garde-fou, sans confirmation). MONTER vers « frei » passe par une
+//  confirmation écrite (il tourne ensuite en automatique).
 //  Écriture : UN appel versionné par élément (version lue, PT409 si changée), tracé au serveur ; Leitung seule
 //  (42501 sinon), 55000 si la clé serveur est AUS. Lu à l'ouverture seulement. Classes du module (aucune CSS neuve) ;
 //  ids longs coupables (<wbr>) : rien ne déborde à 320 px. Aucun nom de personne : titres des modèles et ids.
@@ -31,7 +33,10 @@ export const EINSTUFUNG_TEXT = Object.freeze({
   abbrechen: "Abbrechen",
   speichern: "Einstufen",
   gespeichert: "Eingestuft",
-  bleibt: "bleibt geschützt (Wortliste)",
+  bleibt: "bleibt geschützt (Wortliste oder Ablauf)",
+  frei: "eingestuft: frei (automatisch)",
+  veraltet: "Modell geändert seit der Einstufung",
+  schutz_jetzt: "Schutz jetzt",
   geaendert: "Die Einstufung wurde inzwischen geändert — bitte neu laden.",
   nicht: "Die Einstufung konnte nicht gespeichert werden.",
   gelesen_nicht: "Die Einstufung konnte nicht geladen werden.",
@@ -80,12 +85,13 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
     setErgebnis((e) => ({ ...e, [k]: { text } }));
   }, [repo]);
   const liste = daten && Array.isArray(daten.offen) ? daten.offen : [];
-  const offenZahl = liste.filter((z) => !(ergebnis[`${z.art}:${z.element}`] || {}).text).length;
+  const offenZahl = liste.filter((z) => z.kategorie !== "frei" && !(ergebnis[`${z.art}:${z.element}`] || {}).text).length;
+  const freiZahl = liste.filter((z) => z.kategorie === "frei").length;
   return (
     <div data-anker="tagesbericht.netz.steuerung.einstufung">
       <div className="tb-ablauf-aktion">
         <button type="button" className="tb-knopf" aria-expanded={offen} aria-controls={id} onClick={() => setOffen((o) => !o)}>
-          {tt("Einstufung")}{daten ? ` (${offenZahl} ${tt("offen")})` : ""}
+          {tt("Einstufung")}{daten ? ` (${offenZahl} ${tt("offen")}${freiZahl ? ` · ${freiZahl} ${tt("frei")}` : ""})` : ""}
         </button>
       </div>
       {offen ? (
@@ -100,12 +106,14 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
             const k = `${z.art}:${z.element}`;
             const e = ergebnis[k] || {};
             const gewaehlt = wahl[k] || "";
+            const istFrei = z.kategorie === "frei";   // déjà « frei » : seulement descendre (aucune confirmation)
             return (
               <div key={k} className="tb-ablauf-schritt" data-einstufung-element={k}>
                 <div className="tb-ablauf-name">{tt(ART_TEXT[z.art] || z.art)}: {umbrechbar(schutzListeTitel(z, modelle))}</div>
                 <div className="tb-hinweis">
-                  {tt(EINSTUFUNG_TEXT.neu)}
-                  {z.schutz_jetzt ? ` · ${tt("Wortliste")}: ${tt(SCHUTZ_TEXT[z.schutz_jetzt] || z.schutz_jetzt)}` : ""}
+                  {tt(istFrei ? EINSTUFUNG_TEXT.frei : EINSTUFUNG_TEXT.neu)}
+                  {!istFrei && z.vorher ? ` · ${tt(EINSTUFUNG_TEXT.veraltet)} (${tt(kategorieText(z.vorher))})` : ""}
+                  {z.schutz_jetzt ? ` · ${tt(EINSTUFUNG_TEXT.schutz_jetzt)}: ${tt(SCHUTZ_TEXT[z.schutz_jetzt] || z.schutz_jetzt)}` : ""}
                 </div>
                 {e.text ? <p className="tb-hinweis">{e.text}</p> : (
                   <>
@@ -114,7 +122,7 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
                       <JosanWahl className="tb-feld-text" name={`einstufung-${k}`} aria-label={`${tt("Kategorie")}: ${schutzListeTitel(z, modelle)}`} value={gewaehlt}
                         onChange={(ev) => { const v = ev.target.value; setWahl((w) => ({ ...w, [k]: v })); if (frage === k) setFrage(null); }}>
                         <option value="">{tt("— wählen —")}</option>
-                        {EINSTUFUNG_KATEGORIEN.map((o) => <option key={o.wert} value={o.wert}>{tt(o.text)}</option>)}
+                        {EINSTUFUNG_KATEGORIEN.filter((o) => !istFrei || o.wert !== "frei").map((o) => <option key={o.wert} value={o.wert}>{tt(o.text)}</option>)}
                       </JosanWahl>
                     </label>
                     {frage === k ? (

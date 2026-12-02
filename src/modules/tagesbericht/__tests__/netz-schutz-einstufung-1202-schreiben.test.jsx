@@ -4,7 +4,8 @@
 //   ② une catégorie de garde-fou : UN appel (version lue, bestaetigt = false), puis « Eingestuft: Geld » ;
 //   ③ « frei » : AUCUN appel avant la confirmation ; la question dit « automatisch » ; « Abbrechen » n'écrit rien ;
 //      « Ja » écrit avec bestaetigt = true ;
-//   ④ refus du serveur (PT409, 42501, 55000) : dit en mots, la ligne reste ouverte.
+//   ④ refus du serveur (PT409, 42501, 55000) : dit en mots, la ligne reste ouverte ;
+//   ⑤ relecture M3 : un élément « frei » se DESCEND vers un garde-fou sans confirmation (UN appel, sa version lue).
 //  Le choix (JosanWahl) est remplacé ici par une souche qui rend ses props (le mini-rendu n'ouvre pas de feuille).
 //  DONNÉES INVENTÉES.
 // ============================================================
@@ -12,7 +13,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 vi.mock("react", async (orig) => (await import("../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 vi.mock("../../gemeinsam/JosanWahl.jsx", async () => {
   const { createElement } = await import("react");
-  return { default: (p) => createElement("josan-wahl", { name: p.name, value: p.value, onChange: p.onChange }) };
+  return { default: (p) => createElement("josan-wahl", { name: p.name, value: p.value, onChange: p.onChange }, p.children) };   // enfants : les <option> offertes (⑤)
 });
 import { createElement } from "react";
 import { zeichnen, zuruecksetzen, ruhe } from "../../einsatzsteuerung/__tests__/mod-1111-mini.js";
@@ -90,5 +91,23 @@ describe("NETZ · Einstufung — lecture et écriture", () => {
       expect(r2.finde((k) => k.props && k.props.className === "tb-fehler").map((k) => r2.text(k)).join(""), code).toContain(text);
       expect(r2.finde((k) => k.props && k.props["data-einstufung-speichern"] === "signal:regel:banc").length).toBe(1);
     }
+  });
+
+  it("⑤ descendre de « frei » : aucune question, un appel avec la version lue ; « frei » n'est pas proposé", async () => {
+    const einstufen = vi.fn(async (a) => ({ art: a.art, element: a.element, kategorie: a.kategorie, version: 4, schutz_jetzt: "geld" }));
+    const lesen = async () => ({ an: true, anzahl_offen: 0, anzahl_frei: 1, offen: [{ art: "signal", element: "kalender:monatlich", version: 3, kategorie: "frei", schutz_jetzt: null }] });
+    const { el, r } = await offen({ lesen, einstufen });
+    expect(r.allesText()).toContain(EINSTUFUNG_TEXT.frei);
+    expect(r.allesText()).toContain("Einstufung (0 offen · 1 frei)");
+    const optionen = r.finde((k) => k.tag === "option").map((k) => k.props.value);
+    expect(optionen).toEqual(["", "paie", "plan", "person", "signatur", "kunde", "geld", "unumkehrbar"]);
+    waehlen(r, "signal:kalender:monatlich", "geld");
+    let r2 = zeichnen(el);
+    r2.finde((k) => k.props && k.props["data-einstufung-speichern"] === "signal:kalender:monatlich")[0].props.onClick();
+    await ruhe(); r2 = zeichnen(el);
+    expect(r2.allesText()).not.toContain(EINSTUFUNG_TEXT.frei_frage);
+    expect(einstufen).toHaveBeenCalledTimes(1);
+    expect(einstufen).toHaveBeenCalledWith({ art: "signal", element: "kalender:monatlich", kategorie: "geld", version: 3, bestaetigt: false });
+    expect(r2.allesText()).toContain("Eingestuft: Geld");
   });
 });

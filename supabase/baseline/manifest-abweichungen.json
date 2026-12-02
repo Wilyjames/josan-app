@@ -2209,7 +2209,10 @@
       "tabelle:netz_schutz_klassen",
       "tabelle:netz_schutz_klassen_verlauf",
       "trigger:netz_schutz_klassen.trg_netz_schutz_klassen_nach",
-      "trigger:netz_schutz_klassen.trg_netz_schutz_klassen_vor"
+      "trigger:netz_schutz_klassen.trg_netz_schutz_klassen_vor",
+      "constraint:netz_schutz_klassen.netz_schutz_klassen_fingerabdruck_check",
+      "spalte:netz_schutz_klassen.fingerabdruck",
+      "spalte:netz_schutz_klassen_verlauf.fingerabdruck"
     ]
   },
   "jamais": {
