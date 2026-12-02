@@ -277,7 +277,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
                   {k.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.gesperrtText)}</p> : null}
                   {nach ? <p className="tb-hinweis" style={{ ...S.text, fontWeight: 700 }} data-cockpit-nachtragen="">{tt(NACHTRAGEN_TEXT)}</p> : null}
                   <div style={{ ...S.knoepfe, ...S.unten }}>
-                    <button type="button" className="tb-knopf-prim" style={nach ? { ...S.jaNein, whiteSpace: "normal" } : S.jaNein} disabled={laeuft || k.jaGesperrt} data-cockpit-geste="ja"
+                    <button type="button" className="tb-knopf-prim" style={nach ? { ...S.jaNein, whiteSpace: "normal", hyphens: "none" } : S.jaNein} disabled={laeuft || k.jaGesperrt} data-cockpit-geste="ja"
                       onClick={() => ja(k)}>✅ {tt(nach ? NACHTRAGEN_KNOPF : T.ja)}</button>
                     <button type="button" className="tb-knopf" style={S.jaNein} disabled={laeuft || nach} data-cockpit-geste="nein"
                       onClick={() => nein(k)}>✋ {tt(T.nein)}</button>

@@ -19,12 +19,24 @@ try { localStorage.clear(); if (q.get("was") === "zu") localStorage.setItem(WAS_
   // r3c : ?nach=1 — la 1re proposition a démarré sans que la décision soit écrite (gardé par le navigateur, comme après un rechargement)
   if (q.get("nach") === "1") localStorage.setItem(NACHTRAGEN_SPEICHER, JSON.stringify({ [VORSCHLAEGE[0].id]: { kette: "k1", am: Date.now() } })); } catch { /* */ }
 const leer = q.get("leer") === "1";
-schalterLeserSetzen(() => ({ ...KARTE_NETZ, "netz:cockpit_1202": "an" }));
+// r3d : ?steuern=pause|weiter — le 1er ⏸ / ▶ est refusé (le rouge redit dans la Steuerung, l'Expertenansicht défile), le 2e réussit
+const steuern = q.get("steuern") || "";
+schalterLeserSetzen(() => ({ ...KARTE_NETZ, "netz:cockpit_1202": "an", ...(steuern === "weiter" ? { "netz:echt_fortsetzen_1202": "an" } : {}) }));
 window.__rufe = [];
 const DATEN = { tagesbericht_netz_vorschlaege_lesen: leer ? [] : VORSCHLAEGE, netz_leitung_lesen: leer ? { testmodus: false, offen: [], schritte: [], entschieden: [] } : LEITUNG,
-  netz_echt_status: ECHT, netz_steuerung_versionen: VERSIONEN,
+  netz_echt_status: steuern === "weiter" ? { echt: false, automatisch: false } : ECHT, netz_steuerung_versionen: steuern === "weiter" ? { ...VERSIONEN, version: 8 } : VERSIONEN,
   netz_schutz_einstufung: { an: true, anzahl_offen: leer ? 0 : 2, anzahl_frei: 0, offen: [], klassen: {} } };   // r3 : « 2 neue Abläufe – bitte einstufen »
-_bancNetzClientSetzen({ rpc: async (n) => { window.__rufe.push(n); return { data: n in DATEN ? DATEN[n] : null, error: null }; } });
+if (steuern === "weiter" && !leer) DATEN.netz_leitung_lesen = { ...LEITUNG, testmodus: true };
+let steuerN = 0;
+_bancNetzClientSetzen({ rpc: async (n) => { window.__rufe.push(n);
+  if (steuern && (n === "netz_steuerung_zurueck" || n === "netz_echt_fortsetzen")) {
+    steuerN += 1;
+    if (steuerN === 1) return { data: null, error: n === "netz_steuerung_zurueck"
+      ? { code: "55000", message: "Zurücksetzen hebt Stufen oder Einstellungen an: nur mit Simulation (zuerst „Zurücksetzen simulieren“)" }
+      : { code: "55000", message: "Echtbetrieb nicht freigegeben" } };
+    return { data: n === "netz_steuerung_zurueck" ? { version: 9, zurueck_auf: 1 } : { schon_aktiv: false, version: 9, entscheidung: 7, nicht_exakt: [] }, error: null };
+  }
+  return { data: n in DATEN ? DATEN[n] : null, error: null }; } });
 const s = document.createElement("style");
 s.textContent = css;
 document.head.appendChild(s);

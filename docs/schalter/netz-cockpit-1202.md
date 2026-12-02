@@ -160,6 +160,11 @@ Flag `steuerungAus`); jeder andere Fehlertext bleibt gleich. `ohneTechnik` (L6) 
 - Ohne Vorlage: „Einen Ablauf weitergeben“ (ohne Anführungszeichen), lesbarer Name mit großem Anfangsbuchstaben je Wort
   („Lohn Sonder Lauf“); „n Abläufe fragen weiterhin vorher.“ zählt nur Zeilen auf Stufe 1 (nicht 0).
 - Die Zeile „n neue Abläufe – bitte einstufen“ ist nur so breit wie ihr Text (inline-flex), ≥ 44 px hoch.
+### r3d (Optik-Audit M3 zu r3c)
+- P2: nach erfolgreichem ⏸/▶ (roter Hinweis in der Steuerung sichtbar) springt die Seite nicht mehr zur Steuerung — der
+  Bildlauf hängt nur noch an offen / Zähler / Steuerung / Dossier, nicht am Hinweis; die Meldung bleibt am Bildschirm
+  (Chromium-Banc: scrollY unverändert, Meldung sichtbar, 320 und 1280 px, ⏸ und ▶).
+- P3: „Nachtragen“ ohne Silbentrennung (`hyphens: none`, nur dieser Knopf; Banc).
 - **Rückweg ohne Inverse:** Schlüssel entfernen — der ▶ von r1 (Erklärung + Steuerung), die RPC antwortet 55000.
 
 ### Warum „fortsetzen“ ohne den neuen Schlüssel keinen Ein-Klick-Aufruf hat

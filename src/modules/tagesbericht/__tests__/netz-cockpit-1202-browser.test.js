@@ -9,6 +9,7 @@
 //   · la feuille « Wie funktioniert das? » s'ouvre et tient dans 320 px ; l'état vide « Alles erledigt 🎉 ».
 //   · r2 (P2) : barre de progression ≥ 3:1 sur sa piste, dans les deux thèmes ; bannière en 3 colonnes ; « Ja » / « Nein » sur
 //     une ligne ; la feuille d'aide n'a qu'UN bouton.
+//   · r3d (P2) : ⏸ / ▶ réussis après un refus : aucun défilement, le message reste à l'écran ; (P3) « Nachtragen » sans césure ;
 //   · r3c (P1) : « Nachtragen » dans son bouton à 320/375/768/1280 × clair/sombre ; la ligne « neue Abläufe » à sa taille.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -145,14 +146,19 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
         const rg = document.createRange(); rg.selectNodeContents(b);
         const zeilen = [...rg.getClientRects()];
         const drin = zeilen.every((z) => z.left >= rb.left - 0.5 && z.right <= rb.right + 0.5);
+        // r3d (P3) : « Nachtragen » jamais coupé (« Nachtra-/gen ») : le mot sur UNE ligne, hyphens none
+        const tn = [...b.childNodes].find((x) => x.nodeType === 3 && x.textContent.includes("Nachtragen"));
+        const wr = document.createRange(); if (tn) { const i = tn.textContent.indexOf("Nachtragen"); wr.setStart(tn, i); wr.setEnd(tn, i + 10); }
+        const wortZeilen = tn ? new Set([...wr.getClientRects()].map((z) => Math.round(z.top))).size : 0;
         const e = document.querySelector("[data-cockpit-geste='einstufen']");
         const re = e ? e.getBoundingClientRect() : null; const rp = e ? e.parentElement.getBoundingClientRect() : null;
-        return { text: b.innerText.trim(), ueber: b.scrollWidth - b.clientWidth, drin, inKarte: rb.left >= rk.left - 0.5 && rb.right <= rk.right + 0.5,
+        return { wortZeilen, hyphens: getComputedStyle(b).hyphens, text: b.innerText.trim(), ueber: b.scrollWidth - b.clientWidth, drin, inKarte: rb.left >= rk.left - 0.5 && rb.right <= rk.right + 0.5,
           hoehe: rb.height, einstufen: e ? { breite: re.width, eltern: rp.width, hoehe: re.height } : null };
       });
       if (n.text !== "✅ Nachtragen") fehler.push(`${name}: libellé « ${n.text} »`);
       if (n.ueber > 1 || !n.drin || !n.inKarte) fehler.push(`${name}: « Nachtragen » déborde (${n.ueber} px, drin ${n.drin}, in Karte ${n.inKarte})`);
       if (n.hoehe < 44) fehler.push(`${name}: bouton ${n.hoehe} px`);
+      if (n.wortZeilen !== 1 || n.hyphens !== "none") fehler.push(`${name}: « Nachtragen » coupé (${n.wortZeilen} lignes, hyphens ${n.hyphens})`);
       if (m.scroll > 0 || m.rechts > breite + 0.5) fehler.push(`${name}: défilement / débordement`);
       if (m.schwach.length) fehler.push(`${name}: contraste ${m.schwach.join(" | ")}`);
       if (m.klein.length) fehler.push(`${name}: cibles < 44 px ${JSON.stringify(m.klein)}`);
@@ -162,6 +168,33 @@ describe("NETZ · Cockpit — Chromium, 4 largeurs × clair/sombre × aide ouver
         if (breite >= 768 && n.einstufen.breite >= n.einstufen.eltern - 1) fehler.push(`${name}: « neue Abläufe » sur toute la largeur`);
       }
       if (breite === 320) console.log(`[cockpit r3c] ${name}: « ${n.text} » ${n.hoehe.toFixed(0)} px, débord ${n.ueber} ; neue Abläufe ${n.einstufen && n.einstufen.breite.toFixed(0)}/${n.einstufen && n.einstufen.eltern.toFixed(0)} px`);
+      await page.close();
+    }
+    expect(fehler).toEqual([]);
+  }, 600000);
+
+  // r3d (P2, M3) : après un ⏸ / ▶ réussi (rouge affiché dans la Steuerung), plus de défilement vers la Steuerung — le message reste à l'écran
+  it("r3d : ⏸ puis ▶ réussis après un refus : le message reste visible, scrollY ne bouge pas", async () => {
+    const fehler = [];
+    for (const [art, ok] of [["pause", "Pausiert."], ["weiter", "Fortgesetzt."]]) for (const breite of [320, 1280]) {
+      const page = await browser.newPage({ viewport: { width: breite, height: 700 } });
+      await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
+      await page.goto(`${basis}${SEITE}?was=zu&steuern=${art}`);
+      await page.waitForSelector(`[data-cockpit-steuer='${art}']`, { timeout: 90000 });
+      const klick = async () => { await page.click(`[data-cockpit-steuer='${art}']`); await page.click(".btn-prim"); };
+      await klick();
+      await page.waitForSelector("[data-anker='tagesbericht.netz.steuerung.hinweis']", { timeout: 30000 });
+      await page.waitForTimeout(1500);   // le défilement vers la Steuerung (voulu, sur le refus) est fini
+      await klick();
+      await page.waitForFunction((t) => { const e = document.querySelector("[data-cockpit-meldung-steuern]"); return !!e && e.textContent.includes(t); }, ok, { timeout: 30000 });
+      const y0 = await page.evaluate(() => window.scrollY);
+      await page.waitForTimeout(1500);
+      const m = await page.evaluate(() => { const e = document.querySelector("[data-cockpit-meldung-steuern]"); const r = e.getBoundingClientRect();
+        return { y: window.scrollY, sichtbar: r.top >= 0 && r.bottom <= window.innerHeight, rot: document.querySelectorAll("[data-anker='tagesbericht.netz.steuerung.hinweis']").length }; });
+      const name = `${art} ${breite}px`;
+      if (Math.abs(m.y - y0) > 1) fehler.push(`${name}: scrollY ${y0} → ${m.y}`);
+      if (!m.sichtbar) fehler.push(`${name}: message hors de l'écran`);
+      if (m.rot !== 0) fehler.push(`${name}: le rouge reste`);
       await page.close();
     }
     expect(fehler).toEqual([]);

@@ -146,7 +146,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     const sel = experten.kette ? `[data-kette="${String(experten.kette).replace(/["\\]/g, "")}"]` : experten.steuerung ? "[data-anker='tagesbericht.netz.steuerung']" : "[data-anker='tagesbericht.netz.cockpit.experten']";
     const t = setTimeout(() => { const el = document.querySelector(sel); if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
     return () => clearTimeout(t);
-  }, [experten]);
+  }, [experten.offen, experten.n, experten.steuerung, experten.kette]);   // r3d (P2, M3) : pas « experten » entier — hinweisWeg (⏸/▶ réussi) ne doit pas relancer le défilement (r3c : [experten])
   const meldungP = meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null;   // M9 (02.12) : sortie de la liste pour Q-E (hier : en ligne)
   // M9 (02.12) netz-cockpit-1202 : les enfants d'hier, tels quels (un fragment de tête est déplié par React : même DOM, mêmes useId) (hier : dans le return)
   const inhalt = (<>
