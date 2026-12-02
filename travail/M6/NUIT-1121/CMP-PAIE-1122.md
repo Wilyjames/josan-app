@@ -1118,3 +1118,9 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 - train72 (m3/train72 @b92320673a = a2549 + css-feinschliff-1202-r2 @6b44c79192 [css-hotfix P1/P2 + feinschliff P3/P4]) : relecture + audit visuel GO (304 captures), bancs 1562/1562 UTC+Berlin (seul rouge préexistant tag-absage-r9-browser). Front prod 10:44Z, carte inchangée, cmp paie IDENTIQUE, 0 erreur.
 - train73 (m3/train73 @84b21e69e1 = b9232 + stunden-erklaerung-1202-r2 @dd7bb6d82d) : relecture GO (Σ écarts après Gutschrift = saldo, aucun calcul touché), bancs maDesign2 296/296 ×2 TZ. Front prod 11:02Z ; clé `stunden:konto_erklaerung_1202` AN staging+prod 11:13Z. cmp paie IDENTIQUE, 0 erreur.
 - En revue : echt-alles 6e passe @fcbbd09ecd (structure « neu ≤ 1 jusqu'au classement », décision M3) ; cockpit r3c en cours chez M9.
+
+## M3 · 02.12 · train74 — le réseau en réel, niveau 3 sauf paie (12:08Z–13:18Z)
+- train74 (m3/train74 @79b03cf73e = train73 + echt-alles 000520 @ed46a4f72d + cockpit 000800 @b1cd51527b, fusion M9 m9/train74-basis). Relectures : echt-alles ×6 (dernière : D1/D3 GO, 12 376 gestes × 4 ≤ 1 ; E1 mots → lot 000530 séparé), cockpit r3b GO + audit visuel ck4. Bancs : 4326 verts ×2 TZ ; 5 rouges préexistants (identiques sur 84b21e69e1) confiés à M9 (lot rouges-1202).
+- Mig 000520 + 000800 : staging 12:08Z, prod 12:32Z. Front prod 12:40Z. cmp paie IDENTIQUE à chaque étape, 0 erreur.
+- Clés prod : `netz:echt_anwenden_1202` AN → `netz_echt_anwenden()` v2 12:50Z ; `netz:echt_alles_1202` AN → `netz_echt_alles_anwenden()` v3 13:02Z (testmodus false ; nachtrag 3/kunde ; urlaub_antrag 1/paie ; neues_ablauf 1/neu) ; `netz:cockpit_1202` + `netz:echt_fortsetzen_1202` AN 13:18Z (1er essai STOP sur cmp CMP-E2 = disque plein 97 % ; nettoyé → 53 %, relancé, IDENTIQUE).
+- Moteur 13:15Z : 98 ms, 0 geste créé (pas de rattrapage, R3a).
