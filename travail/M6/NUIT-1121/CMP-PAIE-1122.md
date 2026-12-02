@@ -1112,3 +1112,9 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 ## 02.12 ~06:20Z — Décision écrite de la propriétaire (fenêtre M3) : niveau 3 pour tous les Abläufe, paie au niveau 1
 - Après explication des niveaux 0–3 (exemples starten / erinnern / schliessen / weitergeben) et des garde-fous : « active donc le niveau 3 de tous les Ablauf, c'est ça que je te demande... tu laisses juste la paie au niveau 1 ».
 - Remplace « les garde-fous restent au niveau 1 » (00:05Z). Lot demandé à M9 : 20261202000520, clé netz:echt_alles_1202 (version Steuerung tracée, réversible ; plafonds de cloches et R3a gardés ; paie = 1, jamais exécutée ; aucun calcul de paie modifié).
+
+## M3 · 02.12 · poses du matin (09:02Z–11:13Z)
+- train71 (m3/train71 @a2549ce051, lexoffice-schluessel-app + audit M3) : mig 20261202000700 prod 09:02Z ; edge lexoffice-tankbeleg prod v3 (--no-verify-jwt, POST sans clé → 401) ; front t71-prod 09:11Z ; clé `lexoffice:schluessel_app_1202` AN staging+prod 09:20Z. cmp paie IDENTIQUE avant/après (prod md5 4b191f4a…, staging 988ef557…). 0 ligne d'erreur.
+- train72 (m3/train72 @b92320673a = a2549 + css-feinschliff-1202-r2 @6b44c79192 [css-hotfix P1/P2 + feinschliff P3/P4]) : relecture + audit visuel GO (304 captures), bancs 1562/1562 UTC+Berlin (seul rouge préexistant tag-absage-r9-browser). Front prod 10:44Z, carte inchangée, cmp paie IDENTIQUE, 0 erreur.
+- train73 (m3/train73 @84b21e69e1 = b9232 + stunden-erklaerung-1202-r2 @dd7bb6d82d) : relecture GO (Σ écarts après Gutschrift = saldo, aucun calcul touché), bancs maDesign2 296/296 ×2 TZ. Front prod 11:02Z ; clé `stunden:konto_erklaerung_1202` AN staging+prod 11:13Z. cmp paie IDENTIQUE, 0 erreur.
+- En revue : echt-alles 6e passe @fcbbd09ecd (structure « neu ≤ 1 jusqu'au classement », décision M3) ; cockpit r3c en cours chez M9.
