@@ -5,9 +5,10 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 ## Tableau
 | lot | clé (AUS) | branche | tête | état | migrations |
 |---|---|---|---|---|---|
-| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | 84c5244a03 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
-| R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 584281726 | en cours (fenêtre 2) | réserve 20261203100000–100090 |
+| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | c7243641f7 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
+| R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 15ec8b720d | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | 6f1f26235b | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
+| **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | 1abcfeace | bancs combinés verts, build 0 | 20261203100000 seule |
 
 ## Journal M10
 - 03.12 ~20:10Z — Démarrage. 3 branches depuis origin/m9/hotfix-treffpunkt-1203 @fc3f77f57a (prod). Commit commun 584281726 sur les 3 :
@@ -57,6 +58,45 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
   - Partagés : NetzCockpit.jsx (+2), MeineAblaufSchritte.jsx (+1 condition), src/__tests__/audit-schirm-rendu.test.js (+1 : NetzQvLesen vide
     par dessein, comme NetzLeitstand), docs/schalter/ETAT-CIBLE.md (+1). Fiche docs/schalter/zwilling-qv2-entlastung-1203.md.
   - Captures : travail/M10/QV2/qv2-el-*, qv2-abteilung-*, entlastung-* ({390,1280}-{hell,dunkel}).
+- 03.12 ~21:40Z — **LOT R LIVRÉ** `m10/zw-rejeu-1203` @15ec8b720d (e60fa42e9 calcul + serveur, ee781641c carte, 15ec8b720 branchement L).
+  - Clé `zwilling:rejeu_reglage_1203` serveur ET client (`rejeuReglageDienst.js` : zwillingRejeuReglageAn, rejeuReglageDarf) ; carte repliée
+    « 🧪 Einstellung testen » dans le Cockpit (NetzCockpit.jsx : 1 import + 1 ligne) : Leitung + Steuerung + clé ; ne lit rien avant ouverture
+    ou arrivée d'un brouillon. NetzSteuerung.jsx / netzSteuerung.js / schalter.js / src/lib NON touchés.
+  - Changer : Frist (1–30 j. ouvrés), Träger, niveau (Ablauf / étape / signal), escalade. « Simulieren » = au clic, dans le navigateur, 0 appel :
+    gestes changés par type, retards évités / créés, en retard à la fin, cloches, charge par fonction avant → après, avertissements (Träger
+    neuf = étape « geändert » ≤ 1 jusqu'au classement ; paie = proposée seulement). « Verwerfen » = 0 appel. « nicht gelesen » sans verlauf.
+  - « Übernehmen » : Frist/Träger → 1 appel `netz_reglage_anwenden` (écrit le modèle par `tagesbericht_ablauf_schreiben`, version + 1, et une
+    ligne `netz_reglage_versionen`) ; niveau/escalade → chemin EXISTANT de la Steuerung (simulation_melden + anwenden). « Zurücksetzen » en un
+    clic = version neuve qui rétablit l'avant (Aufgabe rattachée comprise).
+  - Migration **20261203100000_netz_reglage.sql** (table netz_reglage_versionen, RLS, aucun accès direct authenticated ; 3 RPC appelables :
+    versionen / anwenden / zurueck). RELUE PAR M10 : 55000 clé AUS AVANT tout (rien écrit) puis Leitung au serveur (42501), motif 3–300,
+    simulation exigée (résumé du rejeu, même art, sinon 55000), PT409 si version de l'Ablauf changée, Frist 0–30, fonction active, « Keine
+    Änderung » refusée, 0 DELETE, search_path '' partout. Inverse supabase/rollback/…_inverse.sql (55000 tant que clé AN ou versions présentes ;
+    jamais automatique). manifest-abweichungen.json : bloc 20261203100000 (49 lignes) ; db-manifest vergleich : 1 écart restant
+    (policy event_log_2027_07) PRÉEXISTANT, hors M10.
+  - **Branchement de l'escalade de L (décision M10, écrite dans la fiche)** : un brouillon d'escalade PAR ÉTAPE en noms = le geste « erinnern » de
+    cette étape par la Steuerung : ["erinnerung"] → 1 ; jusqu'à leitung/gf → 2 ; autre → 1 ; garde-fou ≤ 1 ; niveau déjà effectif → « Schon so
+    eingestellt », 0 écriture ; jours par palier (globaux) affichés en lecture, non changés. PAIE : le serveur (20261202000520) plafonne une
+    étape paie à 0 hors « alle Abläufe » → la carte le dit, 0 écriture (la fenêtre R a suivi le serveur, pas la lecture M10 « ≤ 1 »).
+  - Bancs : netz-reglage-1203-pglite 7/7 (AUS, droits, Übernehmen, Zurücksetzen, inverse, temps) · rejeu-reglage 15/15 ·
+    rejeu-reglage-entwuerfe 7/7 (brouillons EXACTS de L et de l'Entlastung) · rejeu-reglage-aus 3/3 (md5 = base, Cockpit + Steuerung ; absent,
+    « aus », « AN », « true », vide, hors Leitung) · -browser 1/1 · netz-cockpit-1202-aus 3/3 · was-wäre 23/23 · netz-steuerung-aus 3/3 · build 0.
+  - Temps (pglite : 48 Abläufe, 4 semaines, 3 794 étapes, 5 000 gestes) : serveur versionen / anwenden / zurueck 3 ms chacun ; Simulieren
+    navigateur par clic 186–486 ms (Ablauf de 47 étapes), 323–740 ms (le plus chargé, 164 étapes).
+  - Captures : travail/M10/R/ (16 : 390/1280 × clair/sombre × repliée, Frist, Träger, chaîne d'escalade).
+- 03.12 ~21:45Z — Lot L r3 @c7243641f7 : audit-schirm-rendu déclare `tagesbericht/LernKarte` vide par dessein hors ligne (rouge trouvé par M10 au
+  banc combiné ; 558/558 sur L seul).
+- 03.12 ~21:50Z — **INTÉGRATION `m10/zw-jumeau-1203` @1abcfeace** = 584281726 + L + QV-2 + R (merges, jamais rebase). Conflits d'AJOUT seulement,
+  résolus en gardant tout : ETAT-CIBLE.md (3 lignes), NetzCockpit.jsx (3 imports, 3 montages : LernKarte après Messung, EntlastungKarte puis
+  NetzRegelTest en fin de zone Leitung), audit-schirm-rendu (2 lignes). JSON valides. Diff contre fc3f77f57a : 46 fichiers, +4 353 / −2 ;
+  fichiers hors fichiers neufs : NetzCockpit.jsx, MeineAblaufSchritte.jsx, audit-schirm-rendu, ETAT-CIBLE.md/.json, manifest, 1 migration + inverse.
+  Bancs combinés (un fichier à la fois) : AUS md5 lernen 9/9 · qv2 2/2 · rejeu 3/3 ; lernen 18 · qv2 15 · rejeu 15 · entwuerfe 7 ·
+  netz-reglage-pglite 7 · qv2-pglite 2 · netz-cockpit-1202 aus 3 / base 11 / r2 14 / r3 13 · messung 8 · was-wäre 23 · netz-steuerung aus 3 / 7 ·
+  netz-qv-vorschlaege-pglite 11 · audit-schirm-rendu 561/561 · Chromium lernen 1 · qv2 2 · rejeu 1 · netz-cockpit 4 · was-wäre 1 · build 0.
+  Aucun secret, courriel, nom de personne ni donnée de paie dans le diff (recherche faite).
+- POUR M3 : chaque lot se pose SEUL depuis sa branche, ou les trois ensemble depuis m10/zw-jumeau-1203. Ordre d'allumage conseillé :
+  R d'abord (sinon les boutons de L et de l'Entlastung disent « nicht verfügbar »), puis L (exige zwilling:messung_1203), puis QV-2
+  (« Mein Teil des Netzes » exige aussi la clé serveur netz:leitstand_1201). Seule migration : 20261203100000 (staging puis prod).
 
 ## Questions à M3
 1. Numéros de migration : M10 a pris les réserves ci-dessus (préfixe du jour, après 20261203000300 de M9, uniques dans les branches
@@ -72,3 +112,12 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
    (tableau de décision). Proposition M10 : garder les deux (l'indice L reste prudent, le tableau GF est complet et dit « nicht gemessen »),
    même format de sortie, même protection par mots. À trancher par M3.
 8. (QV-2) Vouvoiement « Sie » dans la vue EL/Abteilung, tutoiement « du » dans le Cockpit Leitung (comme l'existant). À harmoniser ?
+9. (R) Le réseau ne connaît AUCUN seuil de signal : un brouillon `signal_schwelle` dit « nicht verfügbar ». Créer ce concept (lot à part) ?
+10. (R) LENTEUR PRÉEXISTANTE hors M10 : la Steuerung actuelle (rejoue complet, src/lib/zwilling/reglerSimulation.js) prend ~35 s par passe au
+    volume réel et en lance deux par « Simulieren ». Le lot R ne rejoue donc QUE l'Ablauf touché (ou le signal) : les plafonds partagés entre
+    Abläufe (gestes par passage, cloches par destinataire et par jour) ne sont pas recalculés — la carte le dit ; une escalade globale > 1 500
+    lignes répond « zu groß ». Accepté ? Corriger la Steuerung (src/lib = compte A) ?
+11. (R) La carte R vit dans le Cockpit : si `netz:cockpit_1202` est éteinte, personne n'écoute les brouillons (L / Entlastung disent alors
+    « nicht verfügbar »). La Steuerung d'origine n'est ni modifiée ni dépliée.
+12. (R) Garde « simulation exigée » de netz_reglage_anwenden = présence d'un résumé du rejeu fait par le navigateur (même modèle que la
+    Steuerung existante, « zahlen_browser ») + PT409 sur version d'Ablauf : le serveur ne recalcule pas les nombres. Suffisant ?
