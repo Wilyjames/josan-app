@@ -15,6 +15,7 @@ Büro-Profil **außerhalb** der Leitung (die Leitung hat das ganze Cockpit unter
   `aktuelle_rollen()`, `rolle_aus_drole` auf `tagesbericht_funktion_abteilungen`): Einsatzleitung = der Planungsteil (jeder
   Ablauf, in dem die Einsatzleitung einen Schritt hat), eine Abteilung = die Schritte ihrer Funktionen. Der Client kann
   nichts erweitern.
+- Anrede « du » wie im Cockpit (Revue M3 n°8, 04.12): « In deinem Teil des Netzes … », « Du siehst … ».
 - Zeigt: einen Satz, drei Zahlen (laufend, verspätet, blockiert), « Probleme », « Läuft gerade » (je höchstens 8), wie viele
   Vorschläge auf die Geschäftsführung warten, Anteil in der Frist. **Kein Knopf, keine Geste, nichts wird geschrieben.**
 - Büro ohne Funktion: 42501 → nichts wird gezeigt. Server-Schlüssel `netz:leitstand_1201` aus (55000), Netz, unlesbar:
@@ -46,12 +47,12 @@ kein neuer Aufruf.
 Schlüssel AUS (sofort). Keine Migration, keine Inverse.
 
 ## Grenzen (offen für M3)
-- QV-2 braucht `netz:leitstand_1201` AN auf dem Server, sonst « nicht gelesen ».
+- QV-2 braucht `netz:leitstand_1201` AN auf dem Server, sonst « nicht gelesen » (laut M3, 04.12: in Produktion AN).
 - Die Einstufung des Servers (« plan », Schutzklassen) ist im Client nicht sichtbar: Katalog + Wörter. Das Urteil beim
   Übernehmen bleibt beim Los R / Server.
 - Die Wirkung ist hypothetisch: laufende Dossiers behalten ihre eingefrorene Schrittkopie.
 - Los L (`verschiebbareSchritte`) verlangt ≥ 5 gemessene Fälle; diese Karte zeigt alle Kandidaten mit « nicht gemessen ».
-  Ausgabeform angeglichen (`grund`: « nachbar » / « ablauf »); Abgleich beim Merge.
+  Ausgabeform und Schutz angeglichen (`grund`: « nachbar » / « ablauf »). Entscheidung M3 (04.12): beide Kriterien bleiben.
 
 ## Bancs
 - `src/modules/tagesbericht/__tests__/zwilling-qv2-entlastung-1203-aus.test.jsx` (md5-Paare, Fixture vom Basis-Commit fc3f77f57a).

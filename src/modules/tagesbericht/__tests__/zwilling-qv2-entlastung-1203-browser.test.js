@@ -103,7 +103,7 @@ describe("ZWILLING QV-2 · « Mein Teil des Netzes » — Chromium, EL et Abteil
       if (knoepfe) fehler.push(`${name}: ${knoepfe} élément(s) d'action dans la lecture`);
       const ganz = await page.evaluate(messen, "main");
       pruefen(fehler, `${name} (vue entière)`, ganz, breite);
-      expect(m.text).toContain("In Ihrem Teil des Netzes laufen 4 Abläufe: 2 laufen gut, 1 verspätet, 1 blockiert.");
+      expect(m.text).toContain("In deinem Teil des Netzes laufen 4 Abläufe: 2 laufen gut, 1 verspätet, 1 blockiert.");
       expect([...new Set(m.rufe)].sort()).toEqual(["netz_leitstand", "tagesbericht_stamm_lesen"]);
       expect(m.rufe.filter((n) => n === "netz_leitstand")).toHaveLength(1);
       await knipsen(page, `qv2-${sicht}-${breite}-${dark === "1" ? "dunkel" : "hell"}.png`, "main");

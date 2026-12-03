@@ -114,7 +114,7 @@ const LS = { stichtag: "2026-12-03", profil: "einsatzleitung", gelesen: { dossie
 describe("③ qvSicht", () => {
   it("phrase, nombres, problèmes d'abord, propositions qui attendent la GF ; aucun id technique", () => {
     const v = qvSicht(LS, { funktionen: F });
-    expect(v.satz).toBe("In Ihrem Teil des Netzes laufen 3 Abläufe: 1 läuft gut, 1 verspätet, 1 blockiert.");
+    expect(v.satz).toBe("In deinem Teil des Netzes laufen 3 Abläufe: 1 läuft gut, 1 verspätet, 1 blockiert.");
     expect(v.farbe).toBe("rot");
     expect(v.zahlen).toEqual({ laufend: 3, verspaetet: 1, blockiert: 1 });
     expect(v.probleme.map((x) => x.text)).toEqual(["Arbeitsunfall · Schritt 2 · Sicherung — heute ohne Träger · Frist 04.12.",
@@ -126,7 +126,7 @@ describe("③ qvSicht", () => {
   });
   it("illisible → null", () => {
     for (const x of [null, {}, { fehler: "x" }, { netz: {} }, [], "x"]) expect(qvSicht(x), JSON.stringify(x)).toBeNull();
-    expect(qvSicht({ netz: { gruen: 0, orange: 0, rot: 0, laeufe: [] } }).satz).toBe("In Ihrem Teil des Netzes läuft gerade kein Ablauf.");
+    expect(qvSicht({ netz: { gruen: 0, orange: 0, rot: 0, laeufe: [] } }).satz).toBe("In deinem Teil des Netzes läuft gerade kein Ablauf.");
   });
 });
 
@@ -167,9 +167,9 @@ describe("④ rendu QV-2 (Meine Ablauf-Schritte)", () => {
     expect(c.rufe.map(([n]) => n).sort()).toEqual(["netz_leitstand", "tagesbericht_stamm_lesen"]);
     expect(QV(r)).toHaveLength(1);
     const text = r.allesText();
-    expect(text).toContain("In Ihrem Teil des Netzes laufen 3 Abläufe");
+    expect(text).toContain("In deinem Teil des Netzes laufen 3 Abläufe");
     expect(text).toContain(QV_TEXT.nur_lesen);
-    expect(text).toContain("Sie sehen den Planungsteil");
+    expect(text).toContain("Du siehst den Planungsteil");
     const knoepfe = KNOEPFE(r).map((k) => k.props["data-geste"]);
     expect(knoepfe).toEqual(["erledigt"]);   // seul le geste d'hier de SES étapes ; rien dans « Mein Teil des Netzes »
     expect(g.weitergeben).not.toHaveBeenCalled();
@@ -177,7 +177,7 @@ describe("④ rendu QV-2 (Meine Ablauf-Schritte)", () => {
   it("AN : Abteilung sa part (le serveur filtre) ; sans étape ouverte le bloc se montre seul", async () => {
     const { r } = await zwei(KARTE_AN, "fuhrpark", { netz_leitstand: { ...LS, profil: "abteilung" } }, []);
     expect(QV(r)).toHaveLength(1);
-    expect(r.allesText()).toContain("Sie sehen die Schritte der Funktionen Ihrer Abteilung.");
+    expect(r.allesText()).toContain("Du siehst die Schritte der Funktionen deiner Abteilung.");
     expect(KNOEPFE(r)).toHaveLength(0);
   });
   it("AN : Büro sans fonction (42501) → rien ; 55000 / réseau → « nicht gelesen » ; Leitung → jamais monté, 0 appel", async () => {

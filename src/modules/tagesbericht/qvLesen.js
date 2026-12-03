@@ -6,7 +6,14 @@
 //  Aucun identifiant technique ni nom de personne : les Abläufe en mots (lesbarerName), les fonctions par leur nom du Stamm.
 // ============================================================
 import { lesbarerName } from "./netzCockpit.js";
-import { MOTIV_TEXT, PROFIL_TEXT } from "./netzLeitstand.js";
+import { MOTIV_TEXT } from "./netzLeitstand.js";
+
+/** Le profil, tutoyé comme le Cockpit (revue M3 n°8, 04.12) ; PROFIL_TEXT de netzLeitstand.js (vouvoyé, écran d'hier) n'est pas touché. */
+export const QV_PROFIL_TEXT = Object.freeze({
+  gf: "Du siehst das ganze Netz.",
+  einsatzleitung: "Du siehst den Planungsteil: jeden Ablauf, in dem die Einsatzleitung einen Schritt hat.",
+  abteilung: "Du siehst die Schritte der Funktionen deiner Abteilung.",
+});
 
 export const QV_LISTE = 8;
 export const QV_TEXT = Object.freeze({
@@ -38,14 +45,14 @@ export function qvSicht(r, { funktionen = [] } = {}) {
       + (l.motiv && MOTIV_TEXT[l.motiv] ? ` — ${MOTIV_TEXT[l.motiv]}` : "") + (datum(l.frist) ? ` · Frist ${datum(l.frist)}` : "") });
   const alle = liste(r.netz.laeufe).map(zeile);
   const prob = alle.filter((x) => x.farbe !== "gruen"); const lauf = alle.filter((x) => x.farbe === "gruen");
-  const satz = !n ? "In Ihrem Teil des Netzes läuft gerade kein Ablauf."
-    : `In Ihrem Teil des Netzes ${n === 1 ? "läuft 1 Ablauf" : `laufen ${n} Abläufe`}: ${g} ${g === 1 ? "läuft" : "laufen"} gut, ${o} verspätet, ${b} blockiert.`;
+  const satz = !n ? "In deinem Teil des Netzes läuft gerade kein Ablauf."
+    : `In deinem Teil des Netzes ${n === 1 ? "läuft 1 Ablauf" : `laufen ${n} Abläufe`}: ${g} ${g === 1 ? "läuft" : "laufen"} gut, ${o} verspätet, ${b} blockiert.`;
   const M = r.masse && typeof r.masse === "object" ? r.masse : {};
   const offen = M.signale && typeof M.signale === "object" ? ganz(M.signale.offen) : 0;
   const anteil = typeof M.im_soll_anteil === "number" && Number.isFinite(M.im_soll_anteil) ? Math.round(M.im_soll_anteil * 100) : null;
   return Object.freeze({
     satz, farbe: b ? "rot" : o ? "orange" : "gruen", zahlen: { laufend: n, verspaetet: o, blockiert: b },
-    profil: PROFIL_TEXT[r.profil] || "",
+    profil: QV_PROFIL_TEXT[r.profil] || "",
     gelesen: !(r.gelesen && (r.gelesen.dossiers === false || r.gelesen.aufgaben === false)),
     probleme: prob.slice(0, QV_LISTE), mehrProbleme: Math.max(0, prob.length - QV_LISTE),
     laufen: lauf.slice(0, QV_LISTE), mehrLaufen: Math.max(0, lauf.length - QV_LISTE),
