@@ -1,0 +1,357 @@
+// ============================================================
+//  M12 (03.12) ln-mail — LE NOYAU (OF-2, clé ln:mail_ms_1203, AUS).
+//  JS pur, SANS import : chargé par l'edge (Deno, index.ts) et par le banc (vitest),
+//  comme supabase/functions/lexoffice-tankbeleg/kern.js.
+//  Les helpers du numéro de LN (lnMailBetreff, lnNummerParse) viennent de src/modules/ln/lnNummer* (M9) :
+//  ils sont INJECTÉS (paramètre `nummer`), jamais recopiés ici.
+//
+//  CE QUE CE FICHIER SAIT FAIRE :
+//   · la Standardnachricht : variables {Baustelle} {A-Nummer} {Projekt} {Zeitraum} {KW} {Firma} (aucune variable de personne) ;
+//   · le calendrier en Europe/Berlin : période « semaine précédente Mo–So » ou « jour précédent », KW ISO,
+//     dernier Termin échu d'un Zeitplan (hebdo / quotidien / manuel, pausable) ;
+//   · le choix de l'Absender : zuständig → Vertretung (si zuständig abwesend ou sans Testmail OK) ; manuel = la
+//     personne connectée si elle est dans la liste ;
+//   · la RÈGLE D'OR : ne garde QUE les LN freigegeben (le serveur SQL les filtre déjà ; ceci est la seconde porte) ;
+//   · l'idempotence : empreinte (projet, période, liste triée « ln:version ») ;
+//   · Microsoft Graph (client credentials) : jeton, brouillon + pièces + envoi (pour connaître conversationId et
+//     internetMessageId), lecture des réponses ([LN …] ou conversationId connu, pièces PDF seules) ;
+//   · les erreurs : texte ASSAINI (statut + code court), jamais un secret, jamais une adresse, jamais un nom.
+// ============================================================
+
+export const FUNKTION_VERSION = "ln-mail 2026-12-03.1";
+export const SCHALTER = "ln:mail_ms_1203";
+export const GRAPH_BASIS = "https://graph.microsoft.com/v1.0";
+export const LOGIN_BASIS = "https://login.microsoftonline.com";
+export const ZEITZONE = "Europe/Berlin";
+/** Graph : une pièce jointe ajoutée par POST …/attachments doit rester sous 3 Mo. */
+export const ANHANG_MAX_BYTES = 3 * 1024 * 1024;
+export const ZEITLIMIT_MS = 20_000;
+export const VARIABLEN = Object.freeze(["Baustelle", "A-Nummer", "Projekt", "Zeitraum", "KW", "Firma"]);
+export const STANDARD_BETREFF = "Leistungsnachweise {Projekt} · {Zeitraum}";
+export const STANDARD_TEXT = "Sehr geehrte Damen und Herren,\n\nanbei erhalten Sie die Leistungsnachweise für {Projekt} ({Baustelle}, {A-Nummer}) für den Zeitraum {Zeitraum} (KW {KW}).\nBitte unterschreiben Sie die Leistungsnachweise und senden Sie sie als Antwort auf diese E-Mail zurück.\n\nMit freundlichen Grüßen\n{Firma}";
+
+const EMAIL_RE = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
+const txt = (v) => (v == null ? "" : String(v).trim());
+
+// ---------------------------------------------------------------- adresses
+/** Une adresse e-mail plausible (forme seule ; jamais devinée). */
+export function emailGueltig(a) {
+  const s = txt(a);
+  return s.length <= 254 && EMAIL_RE.test(s);
+}
+/** Liste d'adresses (tableau ou texte séparé par , ; espace) → { ok, liste (minuscules, sans doublon), falsch }. */
+export function adressenLesen(roh) {
+  const teile = Array.isArray(roh) ? roh : txt(roh).split(/[\s,;]+/);
+  const liste = []; const falsch = [];
+  for (const t of teile) {
+    const s = txt(t).toLowerCase();
+    if (!s) continue;
+    if (!emailGueltig(s)) { falsch.push(s); continue; }
+    if (!liste.includes(s)) liste.push(s);
+  }
+  return { ok: falsch.length === 0, liste, falsch };
+}
+
+// ---------------------------------------------------------------- Standardnachricht
+/** Remplit {Variable} ; une variable inconnue reste telle quelle ; `einzeilig` retire les retours (objet). */
+export function variablenFuellen(vorlage, werte, { einzeilig = false } = {}) {
+  const w = werte && typeof werte === "object" ? werte : {};
+  const s = String(vorlage == null ? "" : vorlage).replace(/\{([A-Za-z-]+)\}/g, (m, k) =>
+    VARIABLEN.includes(k) ? txt(w[k]) : m);
+  return einzeilig ? s.replace(/[\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim() : s;
+}
+
+/** L'objet : le modèle rempli + les étiquettes « [LN F-2026-0001] » (lnMailBetreff de M9) de chaque LN.
+ *  Au-delà de 200 caractères d'étiquettes : la première + « (+n) » (la conversationId fait foi au retour). */
+export function betreffBauen(vorlage, werte, nummern, betreffFn) {
+  const kopf = variablenFuellen(vorlage || STANDARD_BETREFF, werte, { einzeilig: true });
+  const tags = (Array.isArray(nummern) ? nummern : []).map((n) => (typeof betreffFn === "function" ? betreffFn(n) : "")).filter(Boolean);
+  let t = tags.join(" ");
+  if (t.length > 200) t = `${tags[0]} (+${tags.length - 1})`;
+  return [kopf, t].filter(Boolean).join(" ");
+}
+
+// ---------------------------------------------------------------- calendrier Europe/Berlin
+const WT = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+/** L'instant → les pièces de l'heure de Berlin { datum "YYYY-MM-DD", wochentag 1..7, minuten (0..1439) }. */
+export function berlin(jetzt) {
+  const d = jetzt instanceof Date ? jetzt : new Date(jetzt);
+  const f = new Intl.DateTimeFormat("en-GB", { timeZone: ZEITZONE, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" });
+  const p = {}; for (const x of f.formatToParts(d)) p[x.type] = x.value;
+  return { datum: `${p.year}-${p.month}-${p.day}`, wochentag: WT[p.weekday], minuten: Number(p.hour) * 60 + Number(p.minute) };
+}
+/** "YYYY-MM-DD" ± n jours (calendrier pur, UTC, sans heure). */
+export function tagPlus(datum, n) {
+  const d = new Date(`${datum}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function wochentagVon(datum) { const w = new Date(`${datum}T00:00:00Z`).getUTCDay(); return w === 0 ? 7 : w; }
+/** KW ISO 8601 { jahr, kw } d'un jour "YYYY-MM-DD". */
+export function isoWoche(datum) {
+  const donnerstag = tagPlus(datum, 4 - wochentagVon(datum));
+  const jahr = Number(donnerstag.slice(0, 4));
+  const tag = Math.round((Date.parse(`${donnerstag}T00:00:00Z`) - Date.parse(`${jahr}-01-01T00:00:00Z`)) / 864e5);
+  return { jahr, kw: Math.floor(tag / 7) + 1 };
+}
+const de = (datum) => `${datum.slice(8, 10)}.${datum.slice(5, 7)}.${datum.slice(0, 4)}`;
+/** La période rattachée à un jour de Termin (Berlin) : "vorwoche" = lundi→dimanche de la semaine précédente,
+ *  "vortag" = la veille. { von, bis, schluessel, kw, zeitraum (texte allemand) }. */
+export function periodeFuer(termintag, art = "vorwoche") {
+  if (art === "vortag") {
+    const t = tagPlus(termintag, -1); const w = isoWoche(t);
+    return { art, von: t, bis: t, schluessel: t, kw: w.kw, jahr: w.jahr, zeitraum: de(t) };
+  }
+  const montag = tagPlus(termintag, -(wochentagVon(termintag) - 1) - 7);
+  const sonntag = tagPlus(montag, 6); const w = isoWoche(montag);
+  return { art: "vorwoche", von: montag, bis: sonntag, schluessel: `${w.jahr}-W${String(w.kw).padStart(2, "0")}`,
+    kw: w.kw, jahr: w.jahr, zeitraum: `${de(montag)} – ${de(sonntag)}` };
+}
+/** La période qui CONTIENT un jour d'LN (pour ranger un complément) — même découpe que periodeFuer. */
+export function periodeVonTag(tag, art = "vorwoche") {
+  return art === "vortag" ? periodeFuer(tagPlus(tag, 1), "vortag") : periodeFuer(tagPlus(tag, 7), "vorwoche");
+}
+const UHR_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
+/** Le Zeitplan normalisé (défaut : hebdo, lundi, 08:00, semaine précédente, actif, complément au prochain Termin). */
+export function planNormal(p) {
+  const o = p && typeof p === "object" ? p : {};
+  const rhythmus = ["woechentlich", "taeglich", "manuell"].includes(o.rhythmus) ? o.rhythmus : "woechentlich";
+  const wt = Number(o.wochentag);
+  return {
+    rhythmus,
+    wochentag: Number.isInteger(wt) && wt >= 1 && wt <= 7 ? wt : 1,
+    uhrzeit: UHR_RE.test(txt(o.uhrzeit)) ? txt(o.uhrzeit) : "08:00",
+    periode: o.periode === "vortag" ? "vortag" : "vorwoche",
+    pausiert: o.pausiert === true,
+    nachtrag: o.nachtrag === "sofort" ? "sofort" : "naechster_termin",
+    erinnerung_tage: Number.isInteger(Number(o.erinnerung_tage)) && Number(o.erinnerung_tage) >= 1 && Number(o.erinnerung_tage) <= 30
+      ? Number(o.erinnerung_tage) : 5,
+  };
+}
+/** Le dernier Termin échu (≤ jetzt, heure de Berlin) : { tag "YYYY-MM-DD" } ou null (manuel / pause). */
+export function letzterTermin(planRoh, jetzt) {
+  const plan = planNormal(planRoh);
+  if (plan.pausiert || plan.rhythmus === "manuell") return null;
+  const b = berlin(jetzt);
+  const [h, m] = plan.uhrzeit.split(":").map(Number);
+  const heuteSchon = b.minuten >= h * 60 + m;
+  if (plan.rhythmus === "taeglich") return { tag: heuteSchon ? b.datum : tagPlus(b.datum, -1) };
+  let zurueck = (b.wochentag - plan.wochentag + 7) % 7;
+  if (zurueck === 0 && !heuteSchon) zurueck = 7;
+  return { tag: tagPlus(b.datum, -zurueck) };
+}
+/** Le prochain Termin (affichage « geplant Mo 08:00 ») : { tag, uhrzeit } ou null. */
+export function naechsterTermin(planRoh, jetzt) {
+  const plan = planNormal(planRoh);
+  const l = letzterTermin(plan, jetzt);
+  if (!l) return null;
+  return { tag: tagPlus(l.tag, plan.rhythmus === "taeglich" ? 1 : 7), uhrzeit: plan.uhrzeit };
+}
+/** Jours ouvrés (lun–ven) écoulés entre deux jours "YYYY-MM-DD" (exclu → inclus). */
+export function werktageZwischen(von, bis) {
+  let n = 0; let t = von;
+  for (let i = 0; i < 400 && t < bis; i += 1) { t = tagPlus(t, 1); if (wochentagVon(t) <= 5) n += 1; }
+  return n;
+}
+
+// ---------------------------------------------------------------- règle d'or + idempotence
+/** Le statut d'un LN tel que le serveur le rend (champ `freigegeben` booléen, posé par la RPC SQL). */
+export function istFreigegeben(ln) { return !!(ln && ln.freigegeben === true); }
+/** Coupe la liste : { senden: LN freigegeben, abgelehnt: ids des autres }. */
+export function nurFreigegeben(lns) {
+  const senden = []; const abgelehnt = [];
+  for (const ln of Array.isArray(lns) ? lns : []) (istFreigegeben(ln) ? senden : abgelehnt).push(ln);
+  return { senden, abgelehnt: abgelehnt.map((l) => txt(l && l.id)) };
+}
+/** L'empreinte d'un envoi : projet | période | « ln:version » triés. Même contenu = même empreinte. */
+export function inhaltSchluessel(projektKey, periodeSchluessel, lns) {
+  const teile = (Array.isArray(lns) ? lns : []).map((l) => `${txt(l.id)}:${Number(l.version) || 1}`).sort();
+  return `${txt(projektKey)}|${txt(periodeSchluessel)}|${teile.join(",")}`;
+}
+
+// ---------------------------------------------------------------- Absender
+/** absender : [{ adresse, testmail_ok, abwesend, aktiv }] ; einst : { zustaendig, vertretung } ;
+ *  ich : adresse de la personne connectée (envoi manuel) ou null (cron).
+ *  → { ok: true, adresse, grund } ou { ok: false, grund: "kein_absender" }. */
+export function absenderWaehlen(absender, einst, ich = null) {
+  const liste = (Array.isArray(absender) ? absender : []).filter((a) => a && a.aktiv !== false && emailGueltig(a.adresse));
+  const finde = (x) => liste.find((a) => a.adresse.toLowerCase() === txt(x).toLowerCase());
+  const bereit = (a) => a && a.testmail_ok === true && a.abwesend !== true;
+  if (ich) { const a = finde(ich); if (bereit(a)) return { ok: true, adresse: a.adresse.toLowerCase(), grund: "ich" }; }
+  const z = finde(einst && einst.zustaendig);
+  if (bereit(z)) return { ok: true, adresse: z.adresse.toLowerCase(), grund: "zustaendig" };
+  const v = finde(einst && einst.vertretung);
+  if (bereit(v)) return { ok: true, adresse: v.adresse.toLowerCase(), grund: "vertretung" };
+  return { ok: false, grund: "kein_absender" };
+}
+/** Les destinataires : réglage du projet s'il a au moins un To, sinon le défaut global. */
+export function empfaengerWaehlen(projekt, global) {
+  const lies = (o) => ({ an: adressenLesen(o && o.an).liste, cc: adressenLesen(o && o.cc).liste, bcc: adressenLesen(o && o.bcc).liste });
+  const p = lies(projekt);
+  return p.an.length ? { ...p, quelle: "projekt" } : { ...lies(global), quelle: "global" };
+}
+
+// ---------------------------------------------------------------- erreurs assainies
+export function fehlerText(status, code) {
+  const c = txt(code).replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 60);
+  return `${Number(status) || 0}${c ? ":" + c : ""}`.slice(0, 80);
+}
+export function fehlerKlasse(status) {
+  const s = Number(status) || 0;
+  if (s === 401 || s === 403) return "berechtigung";
+  if (s === 404) return "postfach";
+  if (s === 0 || s === 429 || s >= 500) return "voruebergehend";
+  return "dauerhaft";
+}
+
+// ---------------------------------------------------------------- Microsoft Graph
+/** Sans les trois secrets : pas de réseau. */
+export function graphBereit(env) {
+  return !!(txt(env && env.MS_TENANT_ID) && txt(env && env.MS_CLIENT_ID) && txt(env && env.MS_CLIENT_SECRET));
+}
+async function mitZeit(fetchFn, url, init) {
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const t = ac ? setTimeout(() => ac.abort(), ZEITLIMIT_MS) : null;
+  try {
+    const r = await fetchFn(url, ac ? { ...init, signal: ac.signal } : init);
+    let body = null;
+    const roh = await r.text();
+    try { body = roh ? JSON.parse(roh) : null; } catch { body = null; }
+    return { status: r.status, ok: r.status >= 200 && r.status < 300, body };
+  } catch {
+    return { status: 0, ok: false, body: null };
+  } finally { if (t) clearTimeout(t); }
+}
+const graphCode = (b) => (b && b.error && (b.error.code || b.error)) || "";
+
+/** Jeton applicatif (client credentials). { ok, token } ou { ok:false, fehler }. */
+export async function graphToken(env, fetchFn) {
+  if (!graphBereit(env)) return { ok: false, fehler: "nicht_eingerichtet" };
+  const form = new URLSearchParams({ client_id: txt(env.MS_CLIENT_ID), client_secret: txt(env.MS_CLIENT_SECRET),
+    scope: "https://graph.microsoft.com/.default", grant_type: "client_credentials" });
+  const r = await mitZeit(fetchFn, `${LOGIN_BASIS}/${encodeURIComponent(txt(env.MS_TENANT_ID))}/oauth2/v2.0/token`,
+    { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString() });
+  if (!r.ok || !r.body || typeof r.body.access_token !== "string") return { ok: false, fehler: fehlerText(r.status, r.body && r.body.error), klasse: fehlerKlasse(r.status || 401) };
+  return { ok: true, token: r.body.access_token };
+}
+
+const rcpt = (l) => (Array.isArray(l) ? l : []).map((a) => ({ emailAddress: { address: a } }));
+
+/** Un envoi : brouillon → pièces (une par une, < 3 Mo) → send. Rend { ok, message_id, internet_message_id,
+ *  conversation_id } ou { ok:false, fehler, klasse, schritt }. Le brouillon n'est créé qu'une fois. */
+export async function graphSenden({ token, absender, betreff, text, empfaenger, anhaenge, fetchFn }) {
+  const basis = `${GRAPH_BASIS}/users/${encodeURIComponent(absender)}`;
+  const kopf = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+  const d = await mitZeit(fetchFn, `${basis}/messages`, { method: "POST", headers: kopf, body: JSON.stringify({
+    subject: betreff, body: { contentType: "Text", content: text },
+    toRecipients: rcpt(empfaenger.an), ccRecipients: rcpt(empfaenger.cc), bccRecipients: rcpt(empfaenger.bcc) }) });
+  if (!d.ok || !d.body || !d.body.id) return { ok: false, schritt: "entwurf", fehler: fehlerText(d.status, graphCode(d.body)), klasse: fehlerKlasse(d.status) };
+  const id = d.body.id;
+  for (const a of Array.isArray(anhaenge) ? anhaenge : []) {
+    const r = await mitZeit(fetchFn, `${basis}/messages/${encodeURIComponent(id)}/attachments`, { method: "POST", headers: kopf,
+      body: JSON.stringify({ "@odata.type": "#microsoft.graph.fileAttachment", name: a.name, contentType: "application/pdf", contentBytes: a.base64 }) });
+    if (!r.ok) return { ok: false, schritt: "anhang", fehler: fehlerText(r.status, graphCode(r.body)), klasse: fehlerKlasse(r.status), message_id: id };
+  }
+  const s = await mitZeit(fetchFn, `${basis}/messages/${encodeURIComponent(id)}/send`, { method: "POST", headers: kopf });
+  if (!s.ok) return { ok: false, schritt: "senden", fehler: fehlerText(s.status, graphCode(s.body)), klasse: fehlerKlasse(s.status), message_id: id };
+  return { ok: true, message_id: id, internet_message_id: txt(d.body.internetMessageId) || null, conversation_id: txt(d.body.conversationId) || null };
+}
+
+/** Le Testmail : un message court de l'adresse à elle-même (aucune pièce). { ok } ou { ok:false, fehler, klasse }. */
+export async function graphTestmail({ token, absender, fetchFn }) {
+  const r = await graphSenden({ token, absender, fetchFn, betreff: "Josan · Testmail LN-Versand",
+    text: "Diese Nachricht prüft, ob die App von dieser Adresse senden darf. Keine Antwort nötig.",
+    empfaenger: { an: [absender], cc: [], bcc: [] }, anhaenge: [] });
+  return r.ok ? { ok: true } : { ok: false, fehler: r.fehler, klasse: r.klasse };
+}
+
+/** Le PDF d'un file:<id> ({ name, type, data: "data:application/pdf;base64,…" ou base64 nu }) → base64 + octets. */
+export function pdfAusDatei(o) {
+  if (!o || typeof o.data !== "string") return null;
+  const m = /^data:([^;,]+)?(;base64)?,(.*)$/s.exec(o.data);
+  const typ = txt((m && m[1]) || o.type).toLowerCase();
+  const b64 = (m ? m[3] : o.data).replace(/\s+/g, "");
+  if (m && !m[2]) return null;
+  if (typ && typ !== "application/pdf") return null;
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(b64) || !b64) return null;
+  const bytes = Math.floor(b64.length * 3 / 4) - (b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0);
+  return { base64: b64, bytes };
+}
+/** Nom de pièce : « F-2026-0001.pdf » (numéro) sinon « LN-<id court>.pdf » ; jamais un nom de personne. */
+export function anhangName(ln) {
+  const n = txt(ln && ln.nummer);
+  if (/^[A-Z]-\d{4}-\d{4,}$/.test(n)) return `${n}.pdf`;
+  return `LN-${txt(ln && ln.id).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24) || "x"}.pdf`;
+}
+
+// ---------------------------------------------------------------- retours (Mail.Read)
+/** Les numéros « [LN F-2026-0001] » d'un objet (parse injecté = lnNummerParse de M9). */
+export function nummernAusBetreff(betreff, parseFn) {
+  const out = [];
+  const re = /\[LN ([A-Z]-\d{4}-\d{4,})\]/g; let m;
+  while ((m = re.exec(String(betreff || "")))) if (typeof parseFn !== "function" || parseFn(m[1])) { if (!out.includes(m[1])) out.push(m[1]); }
+  return out;
+}
+/** Une réponse reçue est-elle un retour ? (conversationId d'un envoi connu, ou numéro [LN …] dans l'objet). */
+export function rueckmeldungPruefen(nachricht, bekannteKonversationen, parseFn) {
+  const conv = txt(nachricht && nachricht.conversationId);
+  const nummern = nummernAusBetreff(nachricht && nachricht.subject, parseFn);
+  const viaKonv = !!conv && (bekannteKonversationen instanceof Set ? bekannteKonversationen.has(conv) : false);
+  return { treffer: viaKonv || nummern.length > 0, via: viaKonv ? "konversation" : nummern.length ? "betreff" : null, nummern, conversation_id: conv || null };
+}
+/** Les pièces gardées : fileAttachment PDF (type ou extension), ≤ max, avec contenu. Le reste est ignoré. */
+export function pdfAnhaengeFiltern(anhaenge, max = 10 * 1024 * 1024) {
+  return (Array.isArray(anhaenge) ? anhaenge : []).filter((a) => a
+    && a["@odata.type"] === "#microsoft.graph.fileAttachment"
+    && (txt(a.contentType).toLowerCase() === "application/pdf" || /\.pdf$/i.test(txt(a.name)))
+    && typeof a.contentBytes === "string" && a.contentBytes.length > 0
+    && (Number(a.size) || 0) <= max);
+}
+/** Rattachement d'une pièce à un LN : numéro dans le nom du fichier, sinon l'unique numéro de l'objet,
+ *  sinon l'unique LN de l'envoi d'origine ; sinon null (→ Postfach « Zuordnen »). */
+export function anhangZuordnen(anhang, { nummern = [], versandLns = [] } = {}) {
+  const imNamen = /([A-Z]-\d{4}-\d{4,})/.exec(txt(anhang && anhang.name));
+  const finde = (nr) => versandLns.find((l) => txt(l.nummer) === nr);
+  if (imNamen) { const l = finde(imNamen[1]); return l ? { ln_id: l.id, via: "dateiname" } : { nummer: imNamen[1], via: "dateiname" }; }
+  if (nummern.length === 1) { const l = finde(nummern[0]); return l ? { ln_id: l.id, via: "betreff" } : { nummer: nummern[0], via: "betreff" }; }
+  if (versandLns.length === 1) return { ln_id: versandLns[0].id, via: "versand" };
+  return null;
+}
+/** Lecture d'une boîte : messages reçus depuis `seit` avec pièce. { ok, nachrichten } ou { ok:false, fehler }. */
+export async function graphPosteingang({ token, postfach, seit, fetchFn }) {
+  const q = new URLSearchParams({ $filter: `receivedDateTime ge ${seit} and hasAttachments eq true`,
+    $select: "id,subject,conversationId,receivedDateTime,internetMessageId", $top: "50", $orderby: "receivedDateTime asc" });
+  const r = await mitZeit(fetchFn, `${GRAPH_BASIS}/users/${encodeURIComponent(postfach)}/mailFolders/inbox/messages?${q}`,
+    { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+  if (!r.ok || !r.body) return { ok: false, fehler: fehlerText(r.status, graphCode(r.body)), klasse: fehlerKlasse(r.status) };
+  return { ok: true, nachrichten: Array.isArray(r.body.value) ? r.body.value : [] };
+}
+export async function graphAnhaenge({ token, postfach, messageId, fetchFn }) {
+  const r = await mitZeit(fetchFn, `${GRAPH_BASIS}/users/${encodeURIComponent(postfach)}/messages/${encodeURIComponent(messageId)}/attachments`,
+    { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+  if (!r.ok || !r.body) return { ok: false, fehler: fehlerText(r.status, graphCode(r.body)) };
+  return { ok: true, anhaenge: Array.isArray(r.body.value) ? r.body.value : [] };
+}
+
+// ---------------------------------------------------------------- un envoi de projet (orchestration pure)
+/** Prépare l'envoi d'un projet pour une période. Rien de réseau ici.
+ *  { ok:true, auftrag:{ absender, empfaenger, betreff, text, lns, schluessel } } ou { ok:false, grund }. */
+export function versandVorbereiten({ projekt, global, absender, lns, periode, ich = null, firma = "", nummer = {}, textOverride = null }) {
+  const { senden, abgelehnt } = nurFreigegeben(lns);
+  if (!senden.length) return { ok: false, grund: abgelehnt.length ? "nicht_freigegeben" : "nichts", abgelehnt };
+  const einst = (projekt && projekt.einstellungen) || {};
+  const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig, vertretung: einst.vertretung }, ich);
+  if (!ab.ok) return { ok: false, grund: ab.grund, abgelehnt };
+  const emp = empfaengerWaehlen(einst.empfaenger, global && global.empfaenger);
+  if (!emp.an.length) return { ok: false, grund: "keine_empfaenger", abgelehnt };
+  const werte = { Baustelle: projekt.baustelle, "A-Nummer": projekt.anummer, Projekt: projekt.name,
+    Zeitraum: periode.zeitraum, KW: periode.kw, Firma: firma };
+  const vorlage = { betreff: txt(einst.betreff) || txt(global && global.betreff) || STANDARD_BETREFF,
+    text: txt(einst.text) || txt(global && global.text) || STANDARD_TEXT };
+  const sortiert = [...senden].sort((a, b) => txt(a.nummer || a.id).localeCompare(txt(b.nummer || b.id)));
+  return { ok: true, abgelehnt, auftrag: {
+    absender: ab.adresse, absender_grund: ab.grund, empfaenger: emp,
+    betreff: betreffBauen(vorlage.betreff, werte, sortiert.map((l) => l.nummer), nummer.betreff),
+    text: variablenFuellen(textOverride != null && txt(textOverride) ? textOverride : vorlage.text, werte),
+    lns: sortiert, schluessel: inhaltSchluessel(projekt.key, periode.schluessel, sortiert) } };
+}
