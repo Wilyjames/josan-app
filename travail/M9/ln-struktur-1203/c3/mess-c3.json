@@ -1,0 +1,292 @@
+{
+ "pruefen-1280": {
+  "quer": false,
+  "klein": [
+   "zentrale.leistungsnachweise.pruefen:34",
+   "zentrale.leistungsnachweise.fehlend:34",
+   "zentrale.leistungsnachweise.abrechnung:34",
+   "zentrale.leistungsnachweise.woche:34",
+   "zentrale.leistungsnachweise.archiv:34"
+  ],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 182,
+    "h": 54
+   },
+   {
+    "c": "ln.struktur.pruefen",
+    "y": 264,
+    "h": 459
+   },
+   {
+    "c": "ln.struktur.postfach-eingang",
+    "y": 745,
+    "h": 46
+   },
+   {
+    "c": "ln.struktur.pruefhilfe",
+    "y": 821,
+    "h": 46
+   },
+   {
+    "c": "ln.struktur.erledigt-pruefen",
+    "y": 897,
+    "h": 46
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "fehlend-1280": {
+  "quer": false,
+  "klein": [
+   "zentrale.leistungsnachweise.pruefen:34",
+   "zentrale.leistungsnachweise.fehlend:34",
+   "zentrale.leistungsnachweise.abrechnung:34",
+   "zentrale.leistungsnachweise.woche:34",
+   "zentrale.leistungsnachweise.archiv:34"
+  ],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 182,
+    "h": 54
+   },
+   {
+    "c": "ln.struktur.fehlend",
+    "y": 264,
+    "h": 1596
+   },
+   {
+    "c": "warn-gross",
+    "y": 1874,
+    "h": 64
+   },
+   {
+    "c": "ln.struktur.erledigt-fehlend",
+    "y": 1961,
+    "h": 46
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "abrechnung-1280": {
+  "quer": false,
+  "klein": [
+   "zentrale.leistungsnachweise.pruefen:34",
+   "zentrale.leistungsnachweise.fehlend:34",
+   "zentrale.leistungsnachweise.abrechnung:34",
+   "zentrale.leistungsnachweise.woche:34",
+   "zentrale.leistungsnachweise.archiv:34"
+  ],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 182,
+    "h": 54
+   },
+   {
+    "c": "plan-toolbar no-print",
+    "y": 264,
+    "h": 44
+   },
+   {
+    "c": "ln.struktur.re",
+    "y": 322,
+    "h": 817
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "woche-1280": {
+  "quer": false,
+  "klein": [
+   "zentrale.leistungsnachweise.pruefen:34",
+   "zentrale.leistungsnachweise.fehlend:34",
+   "zentrale.leistungsnachweise.abrechnung:34",
+   "zentrale.leistungsnachweise.woche:34",
+   "zentrale.leistungsnachweise.archiv:34"
+  ],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 182,
+    "h": 54
+   },
+   {
+    "c": "plan-toolbar no-print",
+    "y": 264,
+    "h": 68
+   },
+   {
+    "c": "sec",
+    "y": 346,
+    "h": 10984
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "archiv-1280": {
+  "quer": false,
+  "klein": [
+   "zentrale.leistungsnachweise.pruefen:34",
+   "zentrale.leistungsnachweise.fehlend:34",
+   "zentrale.leistungsnachweise.abrechnung:34",
+   "zentrale.leistungsnachweise.woche:34",
+   "zentrale.leistungsnachweise.archiv:34"
+  ],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 182,
+    "h": 54
+   },
+   {
+    "c": "plan-toolbar no-print",
+    "y": 264,
+    "h": 44
+   },
+   {
+    "c": "ln.postfach",
+    "y": 322,
+    "h": 2548
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "pruefen-390": {
+  "quer": false,
+  "klein": [],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 246,
+    "h": 56
+   },
+   {
+    "c": "ln.struktur.pruefen",
+    "y": 330,
+    "h": 494
+   },
+   {
+    "c": "ln.struktur.postfach-eingang",
+    "y": 846,
+    "h": 46
+   },
+   {
+    "c": "ln.struktur.pruefhilfe",
+    "y": 922,
+    "h": 46
+   },
+   {
+    "c": "ln.struktur.erledigt-pruefen",
+    "y": 998,
+    "h": 46
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "fehlend-390": {
+  "quer": false,
+  "klein": [],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 246,
+    "h": 56
+   },
+   {
+    "c": "ln.struktur.fehlend",
+    "y": 330,
+    "h": 3088
+   },
+   {
+    "c": "warn-gross",
+    "y": 3432,
+    "h": 109
+   },
+   {
+    "c": "ln.struktur.erledigt-fehlend",
+    "y": 3563,
+    "h": 46
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "abrechnung-390": {
+  "quer": false,
+  "klein": [],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 246,
+    "h": 56
+   },
+   {
+    "c": "plan-toolbar no-print",
+    "y": 330,
+    "h": 45
+   },
+   {
+    "c": "ln.struktur.re",
+    "y": 389,
+    "h": 778
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "woche-390": {
+  "quer": false,
+  "klein": [],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 246,
+    "h": 56
+   },
+   {
+    "c": "plan-toolbar no-print",
+    "y": 330,
+    "h": 70
+   },
+   {
+    "c": "sec",
+    "y": 414,
+    "h": 14864
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ },
+ "archiv-390": {
+  "quer": false,
+  "klein": [],
+  "kids": [
+   {
+    "c": "fsearch msuche no-print",
+    "y": 246,
+    "h": 56
+   },
+   {
+    "c": "plan-toolbar no-print",
+    "y": 330,
+    "h": 57
+   },
+   {
+    "c": "ln.postfach",
+    "y": 401,
+    "h": 6947
+   }
+  ],
+  "kpis": false,
+  "karten": 0
+ }
+}
