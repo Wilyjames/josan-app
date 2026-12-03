@@ -122,3 +122,6 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 - Le formulaire InfraGO n'a que 3 colonnes matériel : GSM-R, EG, Sh2 (WGH/EB → Bemerkungen, clause 238). « Colonnes 5 » de (8) était faux.
 - Report existant conservé (matériel du jour sur la ligne Sakra du jour). Pas de champ « porteur ».
 - Sous plan:sakra_gsmr_auto_1203 : chaque ligne Sakra porte GSM-R = 1 sur le LN ; au planning, une ligne mat auto GSMR par Sakra et par jour (total GSMR ≥ nombre de Sakra ; jamais de retrait d'une ligne manuelle).
+
+## 03.12 ~19:30Z — Microsoft configuré par la propriétaire (constat sur capture)
+App Entra : Mail.Read + Mail.Send en type **Anwendung**, consentement admin accordé (« Gewährt für Josan GmbH ») ; User.Read délégué. Secrets MS_TENANT_ID/MS_CLIENT_ID/MS_CLIENT_SECRET présents staging+prod. Reste conseillé : Application Access Policy (ou RBAC for Applications) limitant aux 3 boîtes des gestionnaires. → OF-2 peut lire les réponses (retours signés) : lecture limitée aux réponses portant [LN …] / conversationId des envois, pièces PDF seulement.
