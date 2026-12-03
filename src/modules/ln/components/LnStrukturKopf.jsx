@@ -30,7 +30,7 @@ export default function LnStrukturKopf({ wocheTag = "", zahlen, laedt = false, o
       </div>
     </header>
     <div className="kpis" data-anker="ln.kopf-zahlen">
-      <KpiKachel l="Zu prüfen" v={v(z.pruefen)} c={z.pruefen ? C.blue : C.slate} titel="Zu prüfen öffnen" onOpen={oeffne("pruefen")} anker={anker("pruefen")} />
+      <KpiKachel l="Zu prüfen" v={laedt ? "…" : z.pruefenMindestens ? `≥ ${z.pruefen}` : z.pruefen} c={z.pruefen ? C.blue : C.slate} titel="Zu prüfen öffnen" onOpen={oeffne("pruefen")} anker={anker("pruefen")} />
       <KpiKachel l="Fehlend" v={v(z.fehlend)} c={z.fehlend ? C.red : C.green} titel="Fehlende Leistungsnachweise öffnen" onOpen={oeffne("fehlend")} anker={anker("fehlend")} />
       <KpiKachel l="Abrechnung" v={v(z.abrechnung)} c={z.abrechnung ? C.amber : C.green} titel="Abrechnung öffnen" onOpen={oeffne("abrechnung")} anker="ln.kopf-abrechnung" />
       <KpiKachel l="Tage komplett" v={laedt ? "…" : `${z.woche.komplett}/${z.woche.gesamt}`} c={C.prim} titel="Woche öffnen" onOpen={oeffne("woche")} anker="ln.kopf-woche" />

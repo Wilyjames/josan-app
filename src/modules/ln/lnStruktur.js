@@ -73,14 +73,15 @@ export const zoneStartSeg = (zoneId, da) => zoneSegs(zoneId, da)[0] || LN_ZONE_S
 //  LA LIGNE DE TÊTE — quatre chiffres cliquables
 // ------------------------------------------------------------
 /** → { pruefen, fehlend, abrechnung, woche: { komplett, gesamt } } ; `laedt` : les compteurs ne sont pas encore là.
- *  pruefen : la file dédoublonnée (sinon le compte de la vue) ; fehlend : les Baustellenboxen sans LN (boxBilanz) ;
+ *  pruefen : la file dédoublonnée, TOUTES ses sources (sinon le compte de la vue) ; `pruefenMindestens` : une source manque ; fehlend : les Baustellenboxen sans LN (boxBilanz) ;
  *  abrechnung : les Rechnungen à poser (rgBilanz : vorschlag + manuell) et les Tage ohne RE ; woche : Tage komplett. */
-export function kopfZahlen({ bilanz = {}, boxBilanz = {}, rgBilanz = {}, pruefenAnzahl = null } = {}) {
+export function kopfZahlen({ bilanz = {}, boxBilanz = {}, rgBilanz = {}, pruefenAnzahl = null, pruefenVollstaendig = true, reOffen = null, tankOffen = 0 } = {}) {
   const b = bilanz || {}; const bb = boxBilanz || {}; const rg = rgBilanz || {};
   return {
     pruefen: pruefenAnzahl != null ? zahl(pruefenAnzahl) : zahl(b.zuPruefen),
+    pruefenMindestens: !pruefenVollstaendig,   // C-2 (a) : le Postfach n'est pas (encore) lu — « ≥ n », jamais un ✓ faux
     fehlend: zahl(bb.ohneLn),
-    abrechnung: zahl(rg.vorschlag) + zahl(rg.manuell) + zahl(b.ohneRe),
+    abrechnung: zahl(rg.vorschlag) + zahl(rg.manuell) + (reOffen != null ? zahl(reOffen) : zahl(b.ohneRe)) + zahl(tankOffen),   // règle « erledigt » : seul le « à faire » — la liste RE setzen (LN là, RE pas), les Tankbelege sans Kasten
     woche: { komplett: zahl(b.komplett), gesamt: zahl(b.gesamt) },
   };
 }
@@ -96,45 +97,69 @@ export function dateiIds(x) {
   return [...new Set(liste.map(txt).filter(Boolean))];
 }
 
+/** L'identité d'une pièce pour le dédoublonnage : ses fichiers ; SANS fichier (papier, retour signé sans fichier), son id
+ *  (`id:<lnId | id | remiseId>`) — C-2 (c). */
+export function belegIds(x) {
+  const f = dateiIds(x);
+  if (f.length) return f;
+  if (!x || typeof x !== "object") return [];
+  const rec = x.rec && typeof x.rec === "object" ? x.rec : null;
+  const id = txt((rec && (rec.lnId || rec.id)) || x.lnId || x.remiseId || x.id);
+  return id ? [`id:${id}`] : [];
+}
+/** L'identité d'un envoi de MA (par box) : le fichier de sa box (boxRec), sinon l'id de l'envoi. */
+const anfrageIds = (a) => {
+  const f = [...new Set([...dateiIds(a && a.box), ...dateiIds(a && a.box && a.box.boxRec)])];
+  return f.length ? f : belegIds(a);
+};
+
 /**
- * La file : `liste` (mgmt.liste, les jours de la semaine), `maAnfragen` (ar.maAnfragen, par box), `dossiers` (l'Eingang du
- * Postfach, déjà filtré sur « offen » par l'appelant ou non : seuls les offen comptent ici, `offen(d)`).
- * → { karten: [entrée] (eingereicht, une par jour), anfragen: [anfrage] (une box de MA dont AUCUN jour n'est déjà une
- *     carte), dossiers: [dossier] (un document du Postfach dont AUCUN fichier n'est déjà une carte), anzahl, doppelt }.
+ * La file : `liste` (mgmt.liste, les jours de la semaine), `maAnfragen` (ar.maAnfragen, par box, TOUTES semaines),
+ * `dossiers` (la lecture du Postfach : l'Eingang et les retours signés ; seuls ceux que `offen(d)` retient comptent),
+ * `woche` (la semaine ouverte, « 30.11-06.12 » : les envois de MA d'autres semaines sont comptés à part).
+ * → { karten (eingereicht, une par jour), anfragen (envois de MA de la semaine), dossiers (Postfach), anzahl, doppelt,
+ *     andereWochen }. UN DOCUMENT UNE FOIS : par fichier, sinon par id (belegIds). C-2 (d) : un envoi de MA qui porte le
+ *     fichier de SA box n'est retiré que s'il porte la MÊME pièce qu'une carte — pas parce que sa box a un jour reçu ; un envoi
+ *     SANS fichier de box est la pièce de ses jours (retiré si l'un d'eux est déjà une carte).
  * `doppelt` : combien de lignes la dédoublonnage a retirées (le banc le mesure).
  */
-export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offen = () => true } = {}) {
+export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offen = () => true, woche = "" } = {}) {
   const karten = (Array.isArray(liste) ? liste : []).filter((e) => e && e.lnStatus === "eingereicht");
   const keys = new Set(); const kartenOhneDoppel = [];
-  let doppelt = 0;
+  let doppelt = 0; let andereWochen = 0;
+  const gesehen = new Set();
   for (const e of karten) {
     const k = txt(e.key);
-    if (k && keys.has(k)) { doppelt += 1; continue; }
+    const ids = belegIds(e);
+    if (k && keys.has(k)) { doppelt += 1; continue; }   // un jour une fois ; plusieurs jours couverts par la même pièce gardent chacun leur carte
     if (k) keys.add(k);
+    ids.forEach((f) => gesehen.add(f));
     kartenOhneDoppel.push(e);
   }
-  const dateien = new Set(kartenOhneDoppel.flatMap(dateiIds));
-  // la box d'un jour : « semaine|bi|jour » → « semaine|bi|box » (management.js : lnKey / boxKey)
-  const boxMitKarte = new Set(kartenOhneDoppel.map((e) => (txt(e.key).includes("|") ? txt(e.key).replace(/\|[^|]*$/, "|box") : "")).filter(Boolean));
+  const w = txt(woche);
   const anfragen = [];
   for (const a of Array.isArray(maAnfragen) ? maAnfragen : []) {
     if (!a) continue;
     const bk = txt(a.box && a.box.key);
+    if (w && bk && !bk.startsWith(`${w}|`)) { andereWochen += 1; continue; }   // C-2 (b) : bornée à la semaine ouverte
+    // sa pièce : le fichier de SA box (boxRec) — comparé par fichier (C-2 d : une autre pièce reste, même si un jour de la box
+    // est reçu) ; SANS fichier de box, l'envoi EST la pièce de ses jours : déjà dans la file si l'un d'eux est une carte
+    const eigene = [...new Set([...dateiIds(a.box), ...dateiIds(a.box && a.box.boxRec)])];
     const tage = a.box && Array.isArray(a.box.tage) ? a.box.tage.map((t) => txt(t && t.key)).filter(Boolean) : [];
-    const ids = [...new Set([...dateiIds(a.box), ...dateiIds(a.box && a.box.boxRec)])];   // la box porte son fichier dans boxRec
-    if ((bk && boxMitKarte.has(bk)) || tage.some((t) => keys.has(t)) || ids.some((f) => dateien.has(f))) { doppelt += 1; continue; }
-    ids.forEach((f) => dateien.add(f));
+    const ids = eigene.length ? eigene : belegIds(a);
+    if (eigene.length ? eigene.some((f) => gesehen.has(f)) : tage.some((t) => keys.has(t))) { doppelt += 1; continue; }
+    ids.forEach((f) => gesehen.add(f));
     anfragen.push(a);
   }
   const ds = [];
   for (const d of Array.isArray(dossiers) ? dossiers : []) {
     if (!d || !offen(d)) continue;
-    const ids = dateiIds(d);
-    if (ids.some((f) => dateien.has(f))) { doppelt += 1; continue; }
-    ids.forEach((f) => dateien.add(f));
+    const ids = belegIds(d);
+    if (ids.some((f) => gesehen.has(f))) { doppelt += 1; continue; }
+    ids.forEach((f) => gesehen.add(f));
     ds.push(d);
   }
-  return { karten: kartenOhneDoppel, anfragen, dossiers: ds, anzahl: kartenOhneDoppel.length + anfragen.length + ds.length, doppelt };
+  return { karten: kartenOhneDoppel, anfragen, dossiers: ds, anzahl: kartenOhneDoppel.length + anfragen.length + ds.length, doppelt, andereWochen };
 }
 
 /** Les cartes de la file, groupées Baustelle → jour (l'ordre de la liste d'entrée est gardé dans chaque groupe). */
@@ -153,9 +178,9 @@ export function nachBaustelle(karten = []) {
 export function ausDateien(file, zurueckDossiers = null) {
   const f = file || {};
   return new Set([
-    ...(Array.isArray(f.karten) ? f.karten : []).flatMap(dateiIds),
-    ...(Array.isArray(f.anfragen) ? f.anfragen : []).flatMap((a) => [...dateiIds(a && a.box), ...dateiIds(a && a.box && a.box.boxRec)]),
-    ...(Array.isArray(zurueckDossiers) ? zurueckDossiers : []).flatMap(dateiIds),
+    ...(Array.isArray(f.karten) ? f.karten : []).flatMap(belegIds),
+    ...(Array.isArray(f.anfragen) ? f.anfragen : []).flatMap(anfrageIds),
+    ...(Array.isArray(zurueckDossiers) ? zurueckDossiers : []).flatMap(belegIds),
   ]);
 }
 
@@ -163,7 +188,7 @@ export function ausDateien(file, zurueckDossiers = null) {
  *  sont retirés de la lecture. Sans ensemble (ou vide) : la lecture telle quelle — le même objet, rien ne bouge à AUS. */
 export function ohneDateien(lesung, aus) {
   if (!aus || !aus.size || !lesung || !Array.isArray(lesung.dossiers)) return lesung;
-  return { ...lesung, dossiers: lesung.dossiers.filter((d) => !dateiIds(d).some((f) => aus.has(f))) };
+  return { ...lesung, dossiers: lesung.dossiers.filter((d) => !belegIds(d).some((f) => aus.has(f))) };
 }
 
 /** Les ancres que les onglets d'hier portaient — elles restent sur le même onglet. */
@@ -177,4 +202,22 @@ export function kopfSchritt(z, laedt) {
   if (z.pruefen > 0) return "pruefen";
   if (z.fehlend > 0) return "fehlend";
   return null;
+}
+
+/** La première phrase d'une aide (jusqu’au premier « . », « ! » ou « ? » suivi d’un espace, sinon « — »), pour UNE ligne — la feuille la coupe à une ligne ;
+ *  sans coupure : le texte entier. Le reste s'ouvre derrière « ⓘ » (LnSec). */
+export function ersterSatz(text) {
+  const t = txt(text);
+  const m = t.match(/^(.+?[.!?])\s|^(.+?)\s—\s/);
+  return m ? (m[1] || m[2]).trim() : t;
+}
+
+/** « von <wer> · <wann> » d'une décision (rec.pruefer / rec.pruefTs) ou d'une attribution (boxRec.akteur / boxRec.ts). */
+export function erledigtWerWann(rec) {
+  if (!rec || typeof rec !== "object") return "";
+  const wer = String(rec.pruefer || rec.akteur || "").trim();
+  const ts = String(rec.pruefTs || rec.ts || "").trim();
+  const d = ts ? new Date(ts) : null;
+  const wann = d && !isNaN(d) ? `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}. ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
+  return [wer, wann].filter(Boolean).join(" · ");
 }

@@ -8,7 +8,8 @@
 //   · pruefen : la file « Zu prüfen » (zuPruefenFile) — Baustelle → jour, une ligne par jour qui ouvre la carte entière ;
 //     puis les envois des MA (dédoublonnés), les retours signés, l'Eingang du Postfach (replié ; lu seulement à
 //     l'ouverture ; sans les fichiers déjà dans la file), les Klärungen restées ouvertes, « Womit anfangen » (replié) ;
-//   · fehlend : chaque Baustellenbox sans LN (BoxCard), ses jours manquants en puces qui ouvrent leur carte ; en pied,
+//   · fehlend : chaque Baustellenbox sans LN (BoxCard, encart Vorschlag rangé — C-2), ses jours manquants en puces qui
+//     ouvrent leur carte ; repliées dessous, les boxes qui ont leur LN mais pas leur RE ; en pied,
 //     repliés : les boxes déjà faites, les autres semaines, les trous du plan, le ménage ;
 //   · re : les jours qui ont leur LN mais pas leur RE ;
 //   · entscheidungen : les jours décidés (angenommen / abgelehnt), repliés.
@@ -17,13 +18,14 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { LnSec } from "./LnSec.jsx";
-import { nachBaustelle, ausDateien } from "../lnStruktur.js";
+import { nachBaustelle, ausDateien, erledigtWerWann } from "../lnStruktur.js";
+import { ErledigtHuelle } from "./LnErledigt.jsx";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 
 /** Le jour d'une entrée, comme la carte le dit (« Mo 09.11.26 »). */
 const tagWort = (e) => `${e && e.d != null && DAYS_S[e.d] ? tt(DAYS_S[e.d]) : ""} ${e && e.dd instanceof Date ? dateLabel(e.dd) : ""}`.trim();
 
-const LEER = Object.freeze({ karten: [], anfragen: [], dossiers: [], anzahl: 0 });
+const LEER = Object.freeze({ karten: [], anfragen: [], dossiers: [], anzahl: 0, andereWochen: 0 });
 
 /** Un bloc replié ; son contenu n'est rendu (donc lu) qu'une fois ouvert. */
 export function Aufklapp({ titel, anker, n = 0, start = false, children }) {
@@ -36,7 +38,7 @@ export function Aufklapp({ titel, anker, n = 0, start = false, children }) {
 }
 
 /** Une ligne de la file : le jour, sa Baustelle, son fichier ; ouverte, la carte entière (tous les gestes d'hier). */
-function TagZeile({ e, karte, start = false }) {
+function TagZeile({ e, karte, start = false, zusatz = null }) {
   const [auf, setAuf] = useState(!!start);
   const was = [tagWort(e), e.kunde, e.anr].filter(Boolean).join(" · ");
   return (
@@ -44,6 +46,7 @@ function TagZeile({ e, karte, start = false }) {
       <summary>
         <b>{was || e.key}</b>
         {e.fname ? <span className="fns"> · 📎 {e.fname}</span> : null}
+        {zusatz ? <span className="fns ln-struktur-erledigt-was"> · {zusatz}</span> : null}
         <span className="ln-struktur-mehr-ic" aria-hidden="true"> …</span>
       </summary>
       {auf ? karte(e) : null}
@@ -67,7 +70,8 @@ function FehlTage({ tage, karte }) {
 
 export default function LnStrukturSicht({
   seg, wocheTag = "", file, liste = [], arbeit = [], boxArbeit = [], boxen = [], boxBilanz = {}, karte, boxKarte, fokusKey = "",
-  anfragen = null, zurueck = null, zurueckDossiers = null, klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
+  anfragen = null, zurueck = null, zurueckDossiers = null, postfachGelesen = true, postfachFehler = "", onSeg = null,
+  klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
   andereWochen = null, planLuecken = null, menage = null,
 }) {
   const f = file || LEER;
@@ -79,24 +83,41 @@ export default function LnStrukturSicht({
     const gruppen = nachBaustelle(f.karten);
     // un lien (cloche, recherche) vers un jour qui n'est pas dans la file : la carte, en tête, ouverte
     const ziel = fokusKey && !f.karten.some((e) => e.key === fokusKey) ? L.find((e) => e.key === fokusKey) : null;
+    // C-2 (a) : la file compte TOUTES ses sources — cartes, envois de MA, retours signés, Eingang du Postfach (dédoublonnés) ;
+    // tant que le Postfach n'est pas lu (ou refuse), jamais « Nichts zu prüfen ✓ »
+    const zr = Array.isArray(zurueckDossiers) ? zurueckDossiers : [];
+    const zurueckInFile = f.dossiers.filter((d) => zr.includes(d));
+    const eingangInFile = f.dossiers.filter((d) => !zr.includes(d));
+    const vollstaendig = postfachGelesen && !postfachFehler;
+    // la règle « erledigt » (03.12) : ce qui a été décidé cette semaine sort de la file et descend dans « ✓ Erledigt »
+    const entschieden = L.filter((e) => e.lnStatus === "akzeptiert" || e.lnStatus === "abgelehnt");
     return (<>
       <LnSec n="📥" t={`Zu prüfen · ${wocheTag}`} anker="ln.struktur.pruefen"
         sub="Eingegangene Leistungsnachweise dieser Woche, je Baustelle und Tag, jeder einmal. Eine Zeile öffnet den Nachweis mit allen Werkzeugen: ansehen, annehmen, ablehnen, zuordnen.">
         {ziel ? <div data-anker="ln.struktur.ziel">{karte(ziel)}</div> : null}
-        {gruppen.length
-          ? gruppen.map((g) => (
-            <div key={g.key} className="ln-struktur-gruppe" data-anker="ln.struktur.baustelle">
-              <h4 className="ln-struktur-gruppe-t">{g.titel} <span className="fns">({g.eintraege.length})</span></h4>
-              {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} />)}
-            </div>))
-          : <div className="okrow">✓ <span>{tt("Nichts zu prüfen in dieser Woche.")}</span></div>}
+        {gruppen.map((g) => (
+          <div key={g.key} className="ln-struktur-gruppe" data-anker="ln.struktur.baustelle">
+            <h4 className="ln-struktur-gruppe-t">{g.titel} <span className="fns">({g.eintraege.length})</span></h4>
+            {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} />)}
+          </div>))}
+        {f.anzahl === 0 && (vollstaendig
+          ? <div className="okrow" data-anker="ln.struktur.nichts">✓ <span>{tt("Nichts zu prüfen in dieser Woche.")}</span></div>
+          : <div className="fns" role="status" data-anker="ln.struktur.postfach-unbekannt">{postfachFehler ? `${tt("Postfach nicht lesbar")}: ${postfachFehler}` : tt("Postfach wird gelesen …")}</div>)}
+        {f.andereWochen > 0 &&
+          <div className="fns" data-anker="ln.struktur.andere-wochen">+{f.andereWochen} {tt(f.andereWochen === 1 ? "Einreichung von Mitarbeitern in einer anderen Woche" : "Einreichungen von Mitarbeitern in anderen Wochen")}
+            {typeof onSeg === "function" && <> <button type="button" className="linkbtn" onClick={() => onSeg("ar")}>→ {tt("Ausgabe · Rückgabe")}</button></>}</div>}
       </LnSec>
       {f.anfragen.length > 0 && typeof anfragen === "function" ? anfragen(f.anfragen) : null}
-      {zurueck}
+      {(postfachFehler || zurueckInFile.length > 0) && typeof zurueck === "function" ? zurueck(zurueckInFile) : null}
       {typeof postfach === "function" &&
-        <Aufklapp titel="Postfach · Eingang (noch nicht in der Liste oben)" anker="ln.struktur.postfach-eingang">{() => postfach(aus)}</Aufklapp>}
+        <Aufklapp titel="Postfach · Eingang (noch nicht in der Liste oben)" anker="ln.struktur.postfach-eingang" n={vollstaendig ? eingangInFile.length : 0}>{() => postfach(aus)}</Aufklapp>}
       {klaerungen && <Aufklapp titel="Offene Klärungen — Schicht bereits vollständig" anker="ln.struktur.klaerungen" n={klaerungen.n || 0}>{() => klaerungen.knoten}</Aufklapp>}
       {pruefHilfe && <Aufklapp titel="Womit anfangen? Hinweise zur Prüfung" anker="ln.struktur.pruefhilfe">{() => pruefHilfe}</Aufklapp>}
+      {entschieden.length > 0 &&
+        <ErledigtHuelle n={entschieden.length} anker="ln.struktur.erledigt-pruefen">
+          {entschieden.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey}
+            zusatz={`${tt(e.lnStatus === "akzeptiert" ? "angenommen" : "abgelehnt")}${erledigtWerWann(e.rec) ? ` · ${erledigtWerWann(e.rec)}` : ""}`} />)}
+        </ErledigtHuelle>}
     </>);
   }
 
@@ -104,36 +125,50 @@ export default function LnStrukturSicht({
     const fehlTage = (bi) => L.filter((e) => e.bi === bi && e.needsLn);
     const mitBox = new Set(boxArbeit.map((b) => b.bi));
     const rest = L.filter((e) => e.needsLn && !mitBox.has(e.bi));
-    const fertig = boxen.filter((b) => b.zaehlt && !b.needsLn);
+    // C-2 : « Fehlend » = les boxes SANS LN (le chiffre de la tête : boxBilanz.ohneLn) ; la règle « erledigt » (03.12) : une box
+    // dont le LN est zugeordnet sort de la liste et descend dans « ✓ Erledigt » (son RE manquant, s'il manque, est à faire dans
+    // Abrechnung) — repliée, non paresseuse : « Zuordnung aufheben » reste dans la page, avec son droit
+    const ohneLn = boxArbeit.filter((b) => b.needsLn);
+    const erledigt = boxen.filter((b) => (b.nachweisPflichtig ?? b.zaehlt) && !b.needsLn);
     return (<>
       <LnSec n="🔎" t={`Fehlend · ${wocheTag}`} anker="ln.struktur.fehlend"
         actions={<span className="conf-pill">{boxBilanz.komplett || 0}/{boxBilanz.gesamt || 0} {tt("Boxen komplett")}</span>}
         sub="Je Baustelle der Leistungszeitraum ohne Leistungsnachweis. Anfordern, erinnern oder einen erhaltenen Nachweis zuordnen. Die Tage ohne LN öffnen ihre Karte.">
-        {boxArbeit.length
-          ? boxArbeit.map((box) => (
+        {ohneLn.length
+          ? ohneLn.map((box) => (
             <div key={box.key} className="ln-struktur-box" data-key={box.key}>
               {boxKarte(box)}
               <FehlTage tage={fehlTage(box.bi)} karte={karte} />
             </div>))
-          : <div className="okrow">✓ <span>{tt("Alle Baustellenboxen dieser Woche haben ihren LN-Zeitraum zugeordnet.")}</span></div>}
+          : <div className="okrow">✓ <span>{tt("Alle Baustellenboxen dieser Woche haben ihren Leistungsnachweis.")}</span></div>}
         {rest.length > 0 && <FehlTage tage={rest} karte={karte} />}
       </LnSec>
-      {fertig.length > 0 && <Aufklapp titel="Bereits zugeordnete Boxen" anker="ln.struktur.fertig" n={fertig.length}>{() => fertig.map((box) => boxKarte(box))}</Aufklapp>}
       {andereWochen}
       {planLuecken}
       {menage && <Aufklapp titel="Aufräumen" anker="ln.struktur.menage">{() => menage}</Aufklapp>}
+      {erledigt.length > 0 &&
+        <ErledigtHuelle n={erledigt.length} anker="ln.struktur.erledigt-fehlend">
+          {erledigt.map((box) => <div key={box.key} className="ln-struktur-box" data-key={box.key}>{boxKarte(box)}</div>)}
+        </ErledigtHuelle>}
     </>);
   }
 
   if (seg === "re") {
     const reTage = (Array.isArray(arbeit) ? arbeit : []).filter((e) => e.needsRe && !e.needsLn);
-    return (
+    // la règle « erledigt » : un jour dont le RE est gesetzt sort de la liste et descend dans « ✓ Erledigt »
+    const reErledigt = L.filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && !e.needsRe);
+    return (<>
       <LnSec n="RE" t={`RE setzen · ${wocheTag}`} anker="ln.struktur.re"
         sub="Tage mit Leistungsnachweis, aber ohne Rechnungsfreigabe.">
         {reTage.length
           ? reTage.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} />)
           : <div className="okrow">✓ <span>{tt("Alle Tage mit LN haben ihre RE.")}</span></div>}
-      </LnSec>);
+      </LnSec>
+      {reErledigt.length > 0 &&
+        <ErledigtHuelle n={reErledigt.length} anker="ln.struktur.erledigt-re">
+          {reErledigt.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={tt("RE gesetzt")} />)}
+        </ErledigtHuelle>}
+    </>);
   }
 
   if (seg === "entscheidungen") {

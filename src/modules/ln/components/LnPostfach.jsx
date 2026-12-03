@@ -157,7 +157,7 @@ export default function LnPostfach({
   // l'axe d'entrée, et c'est aussi ce qui rend ces trois lectures mesurables
   // hors d'un navigateur. UN MOT INCONNU NE VIDE PAS L'ÉCRAN : il retombe sur
   // le défaut, parce qu'une faute d'appel ne doit pas se lire comme une panne.
-  sichtAnfang = "", achseAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les fichiers déjà dans la file — un document UNE fois ; null : rien ne change
+  sichtAnfang = "", achseAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
   toast, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
 }) {
   const qc = useQueryClient();
@@ -238,8 +238,8 @@ export default function LnPostfach({
   const stand = rechnung.stand;
 
   const lesung = useMemo(
-    () => ohneDateien(clean(baustelleKey) ? fuerBaustelle(lesungAlle, baustelleKey) : lesungAlle, ausschliessenDateien),
-    [lesungAlle, baustelleKey, ausschliessenDateien]);
+    () => (clean(baustelleKey) ? fuerBaustelle(lesungAlle, baustelleKey) : lesungAlle),
+    [lesungAlle, baustelleKey]);
 
   const gefiltert = useMemo(() => filtern(lesung.dossiers, {
     suche, modell: fModell, traeger: fTraeger, kontrolle: fKontrolle, von, bis,
@@ -867,7 +867,7 @@ export default function LnPostfach({
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
 
-      {zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={lesung} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}
+      {zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={ohneDateien(lesung, ausschliessenDateien)} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}
 
       {sicht !== SICHT_EINGANG && (<div className="lnp-filter" data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"

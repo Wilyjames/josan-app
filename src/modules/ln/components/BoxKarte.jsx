@@ -19,7 +19,7 @@ import { tt } from "../../../i18n.js";
 
 /** la carte d'une Baustellenbox, Leistungszeitraum (BoxCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function boxKarte(box, ctx) {
-  const { CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel } = ctx;
+  const { CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel, kompakt } = ctx;
     const meta = LN_STATUS_META[box.lnStatus] || LN_STATUS_META.angefordert;
     const chip = CHIP[box.lnStatus] || "amber";
     const einTag = box.vonD === box.bisD;
@@ -129,7 +129,40 @@ export function boxKarte(box, ctx) {
               {zeigDateien && <button className="linkbtn" data-anker="lnb-ln-hochladen" data-id={box.key} onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>}
             </div>
           </div>}
-        {box.needsLn && boxHatUpload(box) &&
+        {/* M9 (03.12) LN-STRUKTUR C-2 — sous AN de ln:struktur_1203, dans « Fehlend » seulement (`kompakt`) : le même encart, rangé.
+            Une ligne « Vorschlag … [Akzeptieren] » ; visibles : anfordern / erinnern, hochladen ; les attributions secondaires
+            (manuell, auf alle Baustellen, nach A-Nummer, aus dem Datencenter) dans « Zuordnen … », dans leur ordre ; l'explication
+            et l'historique des remises dans « ⓘ ». Mêmes conditions, mêmes gestes, mêmes ancres que l'encart d'hier, juste dessous. */}
+        {box.needsLn && boxHatUpload(box) && kompakt &&
+          <div className="ln-panel ln-struktur-vorschlag" style={{ borderColor: C.prim }} data-anker="ln.struktur.vorschlag" data-id={box.key}>
+            <div className="ln-struktur-vorschlag-z">
+              <span className="ln-panel-t">🗓 {tt("Vorschlag")}: <b>{zr}</b>{!einTag ? ` (${box.anzahlTage} ${tt("Tage")})` : ""}</span>
+              {zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
+                disabled={boxLaeuft === box.key} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
+                  .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `⏳ ${tt("Wird bestätigt …")}` : `✓ ${tt("Akzeptieren")}`}</button>}
+            </div>
+            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}>🔒 {tt(boxZuGrund(box))}</div>}
+            <div className="rowbtns no-print ln-struktur-weiter">
+              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
+                📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
+              {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>}
+              <details className="ln-struktur-zuordnen" data-anker="ln.struktur.zuordnen">
+                <summary className="btn-mini">{tt("Zuordnen …")}</summary>
+                <div className="rowbtns">
+                  {zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>}
+                  {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>}
+                  {zeigLn && <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>}
+                  <button className="btn-mini" onClick={() => setDcBox(box)}>
+                    🗄 {tt("Aus Datencenter zuordnen")}</button>
+                </div>
+              </details>
+              <details className="ln-struktur-info-zu" data-anker="ln.struktur.vorschlag-info">
+                <summary aria-label={tt("Erklärung und Einreichungen")} title={tt("Erklärung und Einreichungen")}>ⓘ</summary>
+                <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
+              </details>
+            </div>
+          </div>}
+        {box.needsLn && boxHatUpload(box) && !kompakt &&
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
             <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />

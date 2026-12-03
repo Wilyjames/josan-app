@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 import { LN_ZONEN, SEG_ZONE, LN_SEGS_HEUTE, LN_SEGS_NEU, LN_NEU_LABEL, segAn, LN_ZONE_START, zoneVonSeg, zoneSegs, zoneStartSeg, kopfZahlen, zuPruefenFile,
-  dateiIds, nachBaustelle, lnStrukturAn, lnStrukturSetzen, LN_STRUKTUR_SCHALTER } from "../lnStruktur.js";
+  dateiIds, belegIds, nachBaustelle, lnStrukturAn, lnStrukturSetzen, LN_STRUKTUR_SCHALTER } from "../lnStruktur.js";
 import { lnZielReiter } from "../lnBereiche.js";
 import { lmvQuelle } from "./_ln-struktur-a.js";
 
@@ -66,10 +66,12 @@ describe("② la tête : quatre chiffres", () => {
   it("sur les compteurs de la vue ; la file prime pour Zu prüfen ; rien de négatif ni de texte", () => {
     const k = kopfZahlen({ bilanz: { zuPruefen: 9, ohneRe: 2, komplett: 3, gesamt: 7 }, boxBilanz: { ohneLn: 4 },
       rgBilanz: { vorschlag: 1, manuell: 1 }, pruefenAnzahl: 5 });
-    expect(k).toEqual({ pruefen: 5, fehlend: 4, abrechnung: 4, woche: { komplett: 3, gesamt: 7 } });
+    expect(k).toEqual({ pruefen: 5, pruefenMindestens: false, fehlend: 4, abrechnung: 4, woche: { komplett: 3, gesamt: 7 } });
+    // C-2 (a) : une source de la file manque (Postfach non lu) → « au moins »
+    expect(kopfZahlen({ pruefenAnzahl: 2, pruefenVollstaendig: false }).pruefenMindestens).toBe(true);
     expect(kopfZahlen({ bilanz: { zuPruefen: 9 } }).pruefen).toBe(9);
     expect(kopfZahlen({ bilanz: { zuPruefen: -1, ohneRe: "3" }, boxBilanz: null, rgBilanz: undefined }))
-      .toEqual({ pruefen: 0, fehlend: 0, abrechnung: 0, woche: { komplett: 0, gesamt: 0 } });
+      .toEqual({ pruefen: 0, pruefenMindestens: false, fehlend: 0, abrechnung: 0, woche: { komplett: 0, gesamt: 0 } });
     expect(JSON.stringify(kopfZahlen())).not.toMatch(/€|eur/i);
   });
 });
@@ -82,15 +84,20 @@ describe("③ la file Zu prüfen : un document une fois", () => {
     expect(r.karten.map((e) => e.key)).toEqual([`${W}|0|0`, `${W}|0|1`]);
     expect([r.anzahl, r.doppelt]).toEqual([2, 1]);
   });
-  it("« Neue LN von MA » : la box dont un jour est déjà une carte (ou le même fichier) n'apparaît pas une 2e fois", () => {
+  it("« Neue LN von MA » : retiré seulement s'il porte la MÊME pièce qu'une carte (C-2 d) ; borné à la semaine ouverte (C-2 b)", () => {
     const anfragen = [
-      { id: "m:a", box: { key: `${W}|0|box`, tage: [{ key: `${W}|0|0` }] } },                 // déjà en carte (même box)
-      { id: "m:b", box: { key: `${W}|2|box`, tage: [{ key: `${W}|2|0` }], fileId: "f00" } },   // même fichier qu'une carte
-      { id: "m:c", box: { key: `${W}|3|box`, tage: [{ key: `${W}|3|0` }], fileId: "fx" } },    // nouveau
+      { id: "m:a", box: { key: `${W}|0|box`, tage: [{ key: `${W}|0|0` }], boxRec: { fileId: "f-box" } } },   // même box qu'une carte, AUTRE pièce : reste (d)
+      { id: "m:b", box: { key: `${W}|2|box`, tage: [{ key: `${W}|2|0` }], boxRec: { fileId: "f00" } } },     // même pièce qu'une carte : une fois
+      { id: "m:c", box: { key: `${W}|3|box`, tage: [{ key: `${W}|3|0` }], fileId: "fx" } },                  // nouveau
+      { id: "m:p", box: { key: `${W}|4|box`, tage: [] } },                                                  // papier, sans fichier : reste (id)
+      { id: "m:d", box: { key: `${W}|0|box`, tage: [{ key: `${W}|0|0` }] } },                                // sans fichier de box : la pièce de son jour, déjà une carte
+      { id: "m:alt", box: { key: "17.08-23.08|1|box", tage: [], boxRec: { fileId: "f-alt" } } },             // autre semaine : compté à part
     ];
-    const r = zuPruefenFile({ liste: [tag(0, 0)], maAnfragen: anfragen });
-    expect(r.anfragen.map((a) => a.id)).toEqual(["m:c"]);
-    expect([r.anzahl, r.doppelt]).toEqual([2, 2]);
+    const r = zuPruefenFile({ liste: [tag(0, 0)], maAnfragen: anfragen, woche: W });
+    expect(r.anfragen.map((a) => a.id)).toEqual(["m:a", "m:c", "m:p"]);
+    expect([r.anzahl, r.doppelt, r.andereWochen]).toEqual([4, 2, 1]);
+    // sans semaine : toutes (l'écran passe toujours la sienne)
+    expect(zuPruefenFile({ maAnfragen: anfragen }).anfragen).toHaveLength(6);
   });
   it("l'Eingang du Postfach : un dossier dont un fichier est déjà une carte (ou une anfrage) n'apparaît pas ; non ouvert : exclu", () => {
     const dossiers = [
@@ -99,20 +106,27 @@ describe("③ la file Zu prüfen : un document une fois", () => {
       { id: "d3", dateien: [{ fileId: "fneu" }], offen: true },       // nouveau
       { id: "d4", dateien: [{ fileId: "fneu" }], offen: true },       // même fichier que d3 : une fois
       { id: "d5", dateien: [{ fileId: "fzu" }], offen: false },       // accepté / archivé : pas à décider
+      { id: "d6", offen: true },                                      // papier, sans fichier : compté (par son id)
+      { id: "d6", offen: true },                                      // le même dossier lu deux fois : une fois (C-2 c)
     ];
     const r = zuPruefenFile({ liste: [tag(0, 0)], maAnfragen: [{ id: "m:c", box: { key: `${W}|3|box`, tage: [], fileId: "fx" } }],
       dossiers, offen: (d) => d.offen });
-    expect(r.dossiers.map((d) => d.id)).toEqual(["d3"]);
-    expect(r.anzahl).toBe(3);
-    expect(r.doppelt).toBe(3);
-    const alle = [...r.karten.flatMap(dateiIds), ...r.anfragen.flatMap((a) => dateiIds(a.box)), ...r.dossiers.flatMap(dateiIds)];
+    expect(r.dossiers.map((d) => d.id)).toEqual(["d3", "d6"]);
+    expect(r.anzahl).toBe(4);
+    expect(r.doppelt).toBe(4);
+    const alle = [...r.karten.flatMap(belegIds), ...r.anfragen.flatMap((a) => dateiIds(a.box)), ...r.dossiers.flatMap(belegIds)];
     expect(alle.length).toBe(new Set(alle).size);   // chaque fichier une fois dans la file
   });
   it("fichiers d'un rec : dateien[] ou fileId ; vide, illisible : aucun", () => {
     expect(dateiIds({ rec: { dateien: [{ fileId: "a" }, { fileId: "b" }, { fileId: "a" }] } })).toEqual(["a", "b"]);
     expect(dateiIds({ fileId: " c " })).toEqual(["c"]);
     expect(dateiIds(null)).toEqual([]);
-    expect(zuPruefenFile()).toEqual({ karten: [], anfragen: [], dossiers: [], anzahl: 0, doppelt: 0 });
+    expect(zuPruefenFile()).toEqual({ karten: [], anfragen: [], dossiers: [], anzahl: 0, doppelt: 0, andereWochen: 0 });
+    // C-2 (c) : sans fichier, l'id de la pièce (papier, retour signé sans fichier)
+    expect(belegIds({ id: "d-9" })).toEqual(["id:d-9"]);
+    expect(belegIds({ rec: { lnId: "ln-1" } })).toEqual(["id:ln-1"]);
+    expect(belegIds({ id: "d-9", dateien: [{ fileId: "f" }] })).toEqual(["f"]);
+    expect(belegIds(null)).toEqual([]);
   });
   it("groupée Baustelle → jour, l'ordre gardé", () => {
     const g = nachBaustelle([tag(1, 2), tag(0, 0), tag(1, 0)]);

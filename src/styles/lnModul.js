@@ -136,7 +136,7 @@ export const LN_MODUL_CSS = `
 .ln-mgmt[data-anker="ln"] .ln-struktur-zeile>.ln-card{margin:8px}
 .ln-mgmt[data-anker="ln"] .ln-struktur-mehr-ic{margin-left:auto;color:var(--tx-muted)}
 .ln-mgmt[data-anker="ln"] .ln-struktur-mehr{margin:8px 0;border:1px solid color-mix(in srgb,var(--tinte) 10%,transparent);border-radius:12px;background:var(--flaeche)}
-.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary{display:flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary{display:flex;align-items:center;min-height:var(--tap,44px);padding:0 12px;cursor:pointer}
 .ln-mgmt[data-anker="ln"] .ln-struktur-box{margin:0 0 12px;min-width:0}
 .ln-mgmt[data-anker="ln"] .ln-struktur-tage{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0}
 .ln-mgmt[data-anker="ln"] .ln-struktur-tage>.wchip{min-height:var(--tap,44px);padding:0 14px;cursor:pointer;font:inherit}
@@ -147,7 +147,22 @@ export const LN_MODUL_CSS = `
 .ln-mgmt[data-anker="ln"] .ln-contact-zu[open]>a{display:inline-flex;align-items:center;min-height:var(--tap,44px);margin-right:10px}
 .ln-mgmt[data-anker="ln"]>.ln-struktur-aktionen{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:0 0 10px}
 .ln-mgmt[data-anker="ln"]>.ln-struktur-aktionen>.btn-dark{min-height:var(--tap,44px)}
-.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary{padding:0 12px}
 .ln-mgmt[data-anker="ln"]>.kpis[data-anker="ln.kopf-zahlen"] .kpi.klickbar{min-height:var(--tap,44px);cursor:pointer}
 .ln-mgmt[data-anker="ln"] .plan-toolbar[data-ln-zone] .ln-reiter>button{min-height:var(--tap,44px)}
+/* M9 (03.12) LN-STRUKTUR C-2 — sous AN seulement (classes rendues par LnSec / BoxKarte sous ln:struktur_1203) : l'aide sur une
+   ligne + « ⓘ » ; dans « Fehlend », l'encart Vorschlag en une ligne, « Zuordnen … » et « ⓘ » repliés. */
+.ln-mgmt[data-anker="ln"] .ln-struktur-sub{display:flex;align-items:center;gap:4px;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-sub-kurz{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info{flex:0 0 auto;min-width:var(--tap,44px);min-height:var(--tap,44px);border:0;background:none;cursor:pointer;font:inherit;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info[aria-expanded="true"]{color:var(--akzent)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-vorschlag-z{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-vorschlag-z>.btn-mini{min-height:var(--tap,44px)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zuordnen>summary{display:inline-flex;align-items:center;min-height:var(--tap,44px);cursor:pointer;list-style:none}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zuordnen>summary::-webkit-details-marker{display:none}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter{align-items:center}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>details[open]{flex:1 1 100%}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>details>.rowbtns,.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>details>.fns{margin-top:6px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info-zu>summary{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap,44px);min-height:var(--tap,44px);cursor:pointer;list-style:none;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info-zu>summary::-webkit-details-marker{display:none}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>.btn-mini,.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>.linkbtn{min-height:var(--tap,44px)}
 `;

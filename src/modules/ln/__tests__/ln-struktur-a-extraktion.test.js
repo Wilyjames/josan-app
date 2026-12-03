@@ -37,12 +37,12 @@ describe("LN-STRUKTUR A · extraction neutre", () => {
     const liste = (t) => t.split(",").map((x) => x.trim()).filter(Boolean).sort();
     for (const [karte, fn, arg] of [[eintrag, "eintragKarte", "e"], [box, "boxKarte", "box"]]) {
       const gelesen = liste(karte.match(/const \{ ([^}]*) \} = ctx;/)[1]);
-      const aufruf = vue.match(new RegExp(`\\(${arg}\\) => ${fn}\\(${arg}, \\{ ([^}]*) \\}\\)`));
+      const aufruf = vue.match(new RegExp(`\\(${arg}(?:, kompakt = false)?\\) => ${fn}\\(${arg}, \\{ ([^}]*) \\}\\)`));   // C-2 : BoxCard prend `kompakt` (Fehlend sous AN), passé dans ctx comme le reste
       expect(aufruf, fn).toBeTruthy();
       expect(liste(aufruf[1]), fn).toEqual(gelesen);
       expect(gelesen.length, fn).toBeGreaterThan(50);
     }
     expect(vue).toContain("const EintragCard = (e) => eintragKarte(e, {");
-    expect(vue).toContain("const BoxCard = (box) => boxKarte(box, {");
+    expect(vue).toContain("const BoxCard = (box, kompakt = false) => boxKarte(box, {");   // C-2 (ln:struktur_1203) ; d'avant C : lmvVorC
   });
 });
