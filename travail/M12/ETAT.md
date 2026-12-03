@@ -1,5 +1,5 @@
 # M12 — OF-2 envoi e-mail Graph (clé ln:mail_ms_1203, AUS)
-Branche m12/of2-mail-1203 @ 3515ecb02a (base prod 75379f8d45 + merge M9 m9/offenbach-of1-db-1203 @ afdd16e3b4 pour lnNummer/lnNummerKern).
+Branche m12/of2-mail-1203 @ a72d36e5ca (rendu 1 : 3515ecb02a) (base prod 75379f8d45 + merge M9 m9/offenbach-of1-db-1203 @ afdd16e3b4 pour lnNummer/lnNummerKern).
 Spec : travail/M3/OFFENBACH-LN-MAIL-1203.md. Fiche : docs/schalter/ln-mail-ms-1203.md (gestes de pose staging → prod).
 
 ## Livré (rien déployé, rien allumé, aucune écriture staging/prod)
@@ -30,10 +30,19 @@ Spec : travail/M3/OFFENBACH-LN-MAIL-1203.md. Fiche : docs/schalter/ln-mail-ms-12
 - src/modules/projekte (119 fichiers, 807) + rechteKatalog (36 fichiers) + 29 bancs qui parcourent toutes les migrations + ETAT-CIBLE : verts.
 - UI : 390/1280 × clair/sombre × 5 onglets : 0 débordement, 0 cible < 44 px, 0 erreur console (captures/).
 
+## Suite M3 03.12 (commit a72d36e5ca)
+- Cloches LN-Management (canal notifications existant, dispo:lnb = lnb + master, un type par cas, quelle_id ln-mail:<art>:<clé>,
+  dédupliquées, retirées quand réglé) : ln_mail_fehlt (LN pas freigegeben après le Termin), ln_mail_fehler (échec ; « Erneut senden »),
+  ln_mail_erinnerung (pas de retour signé après N jours ouvrés, défaut 5), ln_mail_nachholen (« Versand nachholen? »).
+- Rattrapage : période du dernier Termin (manqué depuis < 1 période) rattrapée toute seule ; au-delà → « verpasst » + cloche,
+  rien ne part ; « Jetzt senden » (Verlauf) → « nachgeholt ».
+- Mail.Read : boîtes de la liste Absender (Testmail OK), messages APRÈS le 1er envoi de la boîte, [LN …] / conversationId connu,
+  PDF ≤ 10 Mo, ≤ 10 par message, refus comptés au journal. Stocké : PDF, n° LN, date, boîte (+ ids Graph pour dédoublonner).
+- LN↔projet : projet posé sur le LN par OF-1 (champ « lnProjekt » proposé à M9, en attente du nom), repli A-Nummer.
+- Fiche : gestes exacts Vault (vault.create_secret … 'ln_mail_schluessel') et edge_url.
+- Bancs : pglite 14/14, kern 25/25, aus 4/4.
+
 ## Points ouverts (à trancher M3)
-1. Cloche au LN-Manager (LN manquants au Termin, Fehler, relance après N jours ouvrés) : NON faite — l'état se lit dans Verlauf ;
-   le réglage « Erinnerung nach N Werktagen » est stocké (défaut 5) mais rien ne sonne encore.
-2. Ciblage par Schicht 06/14/22 (complément 2) : non fait ici (relève d'OF-1 / ln_modus).
-3. Rattachement LN ↔ projet par A-Nummer (anrs du projet) seulement.
-4. Termin traité seulement dans les 6 h qui suivent l'heure (pas de rattrapage d'anciens Termine à l'allumage) ; compléments 8 périodes en arrière.
+1. (fait) cloches. 2. Ciblage Schicht 06/14/22 : côté OF-1 (M9). 3. Nom du champ projet sur le LN : attendu de M9.
+4. (fait) rattrapage.
 5. Pose : deploy --no-verify-jwt, edge_url dans ln_mail_uhr, Vault « ln_mail_schluessel » (fiche).
