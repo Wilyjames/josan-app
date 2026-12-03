@@ -1154,3 +1154,6 @@ Couches App.jsx coexistantes : AUDITA1 → F2FLOTTE → KRANKOFFEN ; 22520 ligne
 
 ## 03.12 16:43:52Z — plan:treffpunkt_nur_uk_kraft an → aus (staging 16:39:51Z, prod 16:43:52Z)
 Ordre propriétaire (fenêtre M3) : « c'est le Einsatzleiter qui modifie par essence le Treffpunkt » + « Oui éteins l'interrupteur ». La règle du 11.11 était mal comprise (« même » UK/Tank, pas « seuls »). cmp paie nov prod avant 16:29Z IDENTIQUE, après IDENTIQUE. Carte prod : 1339 clés md5 4b48095fcb72, seul diff = cette clé. Suite : lot A plan_treffpunkt_setzen (UK/Tank en plus, clé AUS) après LN C-2.
+
+## 03.12 16:57Z — PROD front = m9/hotfix-treffpunkt-1203 @fc3f77f57a (base train82 5ae245d3bc)
+sperrGrund visible (🔒) sous les champs fermés par un droit ; Treffpunkt Kasten. Revue indépendante GO. Staging 16:48Z (1er essai : rate-limit Cloudflare 971), smoke 0 pageerror/0 overflow. Prod : carte INCHANGÉE (1339 clés md5 4b48095fcb72), cmp paie IDENTIQUE (vs 9686091ea6 et vs 5ae245d3bc), 0 erreur.
