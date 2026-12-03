@@ -2592,6 +2592,16 @@
    "fiche": "docs/schalter/lexoffice-schluessel-app-1202.md",
    "migration": "20261202000700_lexoffice_schluessel_app.sql",
    "bemerkung": "02.12 (M9, lot lexoffice-schluessel-app, demande de la propriétaire via M3 : saisir la clé API Lexoffice dans l'app) : AUS (clé absente) = lexoffice_schluessel_setzen / _status / _loeschen répondent 55000 avant toute lecture ; lexoffice_api_schluessel_lesen (service_role seul) rend null : la fonction de bord lexoffice-tankbeleg reste sur LEXOFFICE_API_KEY de l'Edge, sinon en mode TROCKEN (comportement d'hier). AN = GF / Administrator (sonder.vollzugriff, 42501 sinon) posent la clé au Vault (secret « lexoffice_api_schluessel », écriture seule ; rendu : gesetzt, 4 derniers caractères, date) ou la vident (la ligne du Vault reste) ; la fonction (kern 2026-12-02.5) l'utilise quand l'env est vide — l'env garde la priorité. Clé client jumelle : la même (lexofficeSchluesselAn, ETAT-CIBLE.md). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:mail_ms_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-mail-ms-1203.md",
+   "migration": "20261203001200_ln_mail.sql",
+   "bemerkung": "03.12 (M12, lot OF-2, spec M3 OFFENBACH-LN-MAIL-1203) : AUS (clé absente) = ln_mail_versand_beginnen / ln_mail_eingang_ablegen / ln_mail_eingang_erledigen 55000, écritures des réglages refusées par la RLS, tic pg_cron « aus » sans rien lire, fonction de bord ln-mail « aus » (rien ne part, rien n'est lu), écran et droit sonder.ln_mail_senden absents côté client. AN = envoi Microsoft Graph des seuls LN freigegeben (règle d'or au serveur), un mail par projet et période, Zeitplan réglable, retours PDF proposés puis confirmés par un humain. RESTE AUS jusqu'au GO M3."
   }
  ]
 }
