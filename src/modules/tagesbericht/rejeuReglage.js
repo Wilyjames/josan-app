@@ -39,6 +39,7 @@ export const REJEU_TEXT = Object.freeze({
   nicht_gelesen: "Die letzten vier Wochen konnten nicht gelesen werden — keine Simulation möglich.",
   nicht_verfuegbar_schwelle: "Nicht verfügbar: das Netz kennt keinen Schwellenwert für Signale.",
   nicht_verfuegbar_signal: "Nicht verfügbar: dieses Signal ist in den letzten vier Wochen nicht vorgekommen.",
+  nicht_verfuegbar_kette: "Nicht verfügbar: eine eigene Eskalationskette je Schritt kennt das Netz nicht — es kennt nur die Werktage je Stufe, für alle Abläufe gleich (Steuerung des Netzes).",
   ungueltig: "Angabe ungültig.",
   unbekannt: "Dieser Schritt ist nicht (mehr) im Ablauf.",
   gleich: "Das ist schon die geltende Einstellung.",
@@ -152,6 +153,9 @@ export function aenderungAus(entwurf, verlauf) {
     return { ...basis, wert: e.wert, alt: zeile ? zeile.stufe : null, stufeArt: art, element, schutz, eigen: false };
   }
   if (e.art === "eskalation") {
+    // une CHAÎNE de paliers par étape (noms seuls, lot L : ["erinnerung"] pour une étape Lohn/Geld) : le réseau n'en a pas —
+    // ses paliers valent pour tous les Abläufe, en jours ouvrés. Seule une liste « nom:jours » se rejoue.
+    if (Array.isArray(e.wert) && e.wert.every((p) => !txt(p).includes(":"))) return { fehler: REJEU_TEXT.nicht_verfuegbar_kette, nichtVerfuegbar: true };
     const p = paliersAus(e.wert, werte);
     if (!p) return { fehler: REJEU_TEXT.ungueltig };
     const alt = Object.fromEntries(Object.keys(p).map((k) => [k, werte.paliers[k]]));
@@ -369,7 +373,7 @@ export function reglageFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
   if (code === "42501") return { text: REJEU_TEXT.kein_recht, gesperrt: true, neuLaden: false };
   if (code === "PT409" || code === "40001") return { text: REJEU_TEXT.konflikt, gesperrt: false, neuLaden: true };
-  if (code === "55000" && /Simulation|Probelauf/.test(f)) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
+  if (code === "55000" && (r.simulation === true || /Simulation|Probelauf/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: REJEU_TEXT.aus, gesperrt: true, neuLaden: false };
   if (code === "22023") return { text: f || REJEU_TEXT.ungueltig, gesperrt: false, neuLaden: false };
   return { text: f || REJEU_TEXT.nicht_gespeichert, gesperrt: false, neuLaden: false };
