@@ -75,3 +75,11 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 ## Complément propriétaire 03.12 (3) : plusieurs adresses d'envoi
 « Pour l'email qui send on doit mettre 3 emails, mais on doit paramétrer cela de l'écran dans l'app. »
 → L'écran gère une LISTE d'Absender (pas de limite codée ; 3 au départ), ajout/retrait par la Leitung, « Testmail senden » par adresse, état « freigegeben / nicht freigegeben » mémorisé. Chaque projet (et chaque type d'envoi : LN, Einladung) choisit son Absender dans la liste ; défaut global choisi dans la liste. MS_SENDER_MAILBOX devient OPTIONNEL (repli seulement si la liste est vide). Côté Microsoft : les 3 boîtes doivent être autorisées pour l'application (même Access Policy / groupe).
+
+## Complément propriétaire 03.12 (4) : les 3 adresses = les 3 gestionnaires du projet
+« Les 3 emails n'envoient pas en même temps, ce sont les 3 personnes qui vont gérer le projet. »
+→ Chaque envoi part d'UNE seule adresse. Les adresses de la liste sont celles des gestionnaires (boîtes personnelles M365) ; chacune peut être reliée à un compte app.
+- Par projet : « Zuständig für den Versand » = une adresse de la liste (changeable à tout moment par la Leitung) + « Vertretung » optionnelle (utilisée si la zuständige est marquée abwesend ou n'a pas le Testmail OK).
+- Envoi automatique du lundi : part de l'adresse zuständige du projet à ce moment. Envoi manuel / renvoi : part de l'adresse de la personne connectée si elle est dans la liste, sinon de la zuständige.
+- Réponses du client : arrivent naturellement dans la boîte de l'expéditeur (pas de Reply-To forcé ; réglable).
+- Historique : chaque envoi note l'adresse expéditrice. Adresses = données de config en base (jamais dans le dépôt/bus).
