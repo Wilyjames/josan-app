@@ -34,6 +34,7 @@ import {
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import { lnAnfrageRepository } from "../anfrageRepository.js";
 import { lnManagementRepository } from "../managementRepository.js";
+import { lmvQuelle } from "./_ln-struktur-a.js"; import { lmvVorC, boxVorC } from "./_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = join(HIER, "..", "..", "..");
@@ -273,7 +274,7 @@ describe("lnAnfrageRepository.anfordern · qui reclame, qui est refuse", () => {
 //  KETTE — ecran → hook → porte (source)
 // ------------------------------------------------------------
 describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
-  const VIEW = lies("modules", "ln", "components", "LnManagementView.jsx");
+  const VIEW = boxVorC(lmvVorC(lmvQuelle()));   // M9 (03.12) LN-STRUKTUR C-2 : le source d'avant C (paires exactes) ; l'encart « kompakt » de Fehlend (clé ln:struktur_1203) porte le MÊME geste, vérifié à part (⑭ bis)
   const HOOKS = lies("modules", "ln", "hooks.js");
   const ANF = lies("modules", "ln", "anfrageRepository.js");
   const APP = lies("legacy", "App.jsx");
@@ -282,6 +283,13 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
     expect(VIEW.match(/onClick=\{\(\) => mgmt\.lnAnfordern\(box\)\}/g) || []).toHaveLength(2);
     expect(VIEW.match(/offeneAnfrage\(box\) \? tt\("Erneut erinnern"\) : tt\("LN anfordern"\)/g) || []).toHaveLength(2);
     expect(VIEW, "aucun appel direct du repository").not.toMatch(/lnAnfrageRepository/);
+  });
+  it("⑭ bis LN-STRUKTUR C-2 : l'encart rangé de « Fehlend » (kompakt) appelle le MÊME geste, une fois — et rien d'autre", () => {
+    const jetzt = lmvQuelle();
+    expect(jetzt.match(/onClick=\{\(\) => mgmt\.lnAnfordern\(box\)\}/g) || []).toHaveLength(3);
+    const k = jetzt.slice(jetzt.indexOf("{box.needsLn && boxHatUpload(box) && kompakt &&"), jetzt.indexOf("{box.needsLn && boxHatUpload(box) && !kompakt &&"));
+    expect(k.match(/onClick=\{\(\) => mgmt\.lnAnfordern\(box\)\}/g) || []).toHaveLength(1);
+    expect(jetzt, "aucun appel direct du repository").not.toMatch(/lnAnfrageRepository/);
   });
 
   it("⑮ le hook `lnAnfordern` appelle `lnAnfrageRepository.anfordern` et rien d autre du LN", () => {

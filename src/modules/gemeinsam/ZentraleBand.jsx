@@ -9,7 +9,7 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
-import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js";
+import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js"; import { bereichZahl } from "./modulBereiche.js"; const bandGlieder = (mb) => modulBandGlieder(mb).map((g) => { const zahl = mb.zahlen ? bereichZahl(mb.bereiche, g.view, mb.zahlen, null, mb.da || (() => true)) : 0; return zahl > 0 ? { ...g, zahl } : g; });   // M9 C-3 (03.12) : `zahlen` optionnel du Ressort → pastille ; absent → les Glieder d'hier, à l'octet
 
 // REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
 // peint par la feuille (refonte/szene.js, attribut data-kurz) : aucun texte ajoute au DOM.
@@ -52,7 +52,7 @@ const zeigeAktiv = (el) => {
 
 export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined }) { if (mb === undefined && !konto && enteteVueAn(view)) return <ZentraleBandModell view={view} nav={nav} go={go} />;
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
-  const z0 = konto ? kontoBand(konto) : (zentraleBand(view, nav) || (mb && mb.zentrale) || null); const z = z0 && mb ? { ...z0, glieder: [...modulBandGlieder(mb), ...(z0.glieder || []).filter((g) => g.view !== view)] } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)
+  const z0 = konto ? kontoBand(konto) : (zentraleBand(view, nav) || (mb && mb.zentrale) || null); const z = z0 && mb ? { ...z0, glieder: [...bandGlieder(mb), ...(z0.glieder || []).filter((g) => g.view !== view)] } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)
   if (!z) return null;
   return (
     <section className="zentrale no-print" ref={ueberlauf} data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={!mb && EIGENER_KOPF.includes(view) && !(ENTETE_ALLE_VIEWS.includes(view) && enteteAlleAn()) ? "ja" : undefined} data-einzeln={!mb && z.glieder.length === 1 && tt(z.glieder[0].label) === tt(z.titel) ? "" : undefined}>
@@ -73,6 +73,7 @@ export default function ZentraleBand({ view, nav, go, konto = null, mb = undefin
               <b className="zentrale-glied-t">{tt(g.label)}</b>
               <span className="zentrale-glied-u">{tt(g.unter)}</span>
             </span>
+            {g.zahl > 0 && <span className="seg-badge" aria-label={`${g.zahl} ${tt("offen")}`} title={`${g.zahl} ${tt("offen")}`}>{g.zahl}</span>}
           </button>))}
       </nav>
       {z.team && (
