@@ -37,3 +37,14 @@ zurück; entfernt `netz_qv_vorschlaege_an()`.
 `src/modules/tagesbericht/__tests__/netz-qv-vorschlaege-pglite.test.js`: ein Konto je Profil (GF, Einsatzleitung,
 Abteilung Fuhrpark, Abteilung Verwaltung, Büro ohne Funktion, Mitarbeiter), was jedes sieht; AUS gleich; kein Anlass einer
 anderen Abteilung; dieselben Felder und dieselbe Reihenfolge wie die GF; Rechte; Inverse.
+
+## QV-2 (03.12, Review M3, nicht blockierend) — Migration `20261203000200_netz_qv_2.sql`
+Inverse `supabase/rollback/20261203000200_netz_qv_2_inverse.sql` (verweigert 55000 unter dem Schlüssel; gibt den Körper von
+20261203000050 Byte für Byte zurück; nie automatisch). Derselbe Schlüssel.
+- **Nur `melden` trägt eine `nr`.** `starten` und `beenden` kommen **ohne** `nr`: für sie gilt die Regel « ganzer Ablauf »
+  (das Modell hat einen Schritt bei einer Funktion der Abteilung). Der Kopf von 000050 (Z. 16–18) sagte « melden / beenden »:
+  falsch, korrigiert im Kopf von 000200 (000050 ist gesetzt und wird nicht umgeschrieben).
+- **Der Filter liest das AKTUELLE Modell** (`tagesbericht_ablaeufe.schritte`): ein noch offener `melden`-Vorschlag kann die
+  Abteilung, die ihn sieht, wechseln, wenn das Modell umnummeriert wird oder der Schritt die Funktion wechselt.
+- Die Schrittnummer im Modell wird über `::numeric` gelesen (vorher `::int`: eine als `1.0` gespeicherte `nr` brach die
+  Lesung mit 22P02). Vergleich exakt: `1.0` = 1; `2.5` passt zu keinem Schritt. Banc ⑤ im selben Test.
