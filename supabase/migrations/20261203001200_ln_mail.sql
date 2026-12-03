@@ -574,6 +574,32 @@ $$;
 revoke all on function public.ln_mail_eingang_seit(timestamptz) from public, anon, authenticated;
 grant execute on function public.ln_mail_eingang_seit(timestamptz) to service_role;
 
+-- le Termin d'un projet n'est traité qu'une fois (service) : vrai la première fois seulement ------------------------------
+create table if not exists public.ln_mail_termin_lauf (
+  projekt_key text not null,
+  termin_tag  date not null,
+  am          timestamptz not null default now(),
+  primary key (projekt_key, termin_tag)
+);
+alter table public.ln_mail_termin_lauf enable row level security;
+revoke all on public.ln_mail_termin_lauf from public, anon, authenticated;
+create or replace function public.ln_mail_termin_markieren(p_projekt_key text, p_tag date)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare v int;
+begin
+  insert into public.ln_mail_termin_lauf (projekt_key, termin_tag) values (p_projekt_key, p_tag) on conflict do nothing;
+  get diagnostics v = row_count;
+  return v = 1;
+end;
+$$;
+revoke all on function public.ln_mail_termin_markieren(text, date) from public, anon, authenticated;
+grant execute on function public.ln_mail_termin_markieren(text, date) to service_role;
+
 do $$
 begin
   if exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
@@ -598,6 +624,7 @@ begin
       ('ln_mail_versand_ln', 'betrieb', 'OF-2 (20261203001200) : LN (et version) de chaque envoi.', null, 0),
       ('ln_mail_eingang', 'betrieb', 'OF-2 (20261203001200) : retours signés lus dans les boîtes d''envoi.', null, 0),
       ('ln_mail_eingang_datei', 'betrieb', 'OF-2 (20261203001200) : PDF des retours, jusqu''à leur reprise dans le LN.', null, 0),
+      ('ln_mail_termin_lauf', 'system', 'OF-2 (20261203001200) : Termine d''envoi déjà traités par projet.', null, 0),
       ('ln_mail_uhr', 'system', 'OF-2 (20261203001200) : adresse de la fonction de bord, dernier tic, curseur des retours.', null, 0)
     on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
       quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();

@@ -16,6 +16,7 @@ drop trigger if exists trg_ln_mail_absender_protokoll on public.ln_mail_absender
 drop trigger if exists trg_ln_mail_einstellungen_protokoll on public.ln_mail_einstellungen;
 drop function if exists public.ln_mail_einstellungen_protokoll();
 drop function if exists public.ln_mail_ticken();
+drop function if exists public.ln_mail_termin_markieren(text, date);
 drop function if exists public.ln_mail_eingang_seit(timestamptz);
 drop function if exists public.ln_mail_eingang_erledigen(bigint, text, text);
 drop function if exists public.ln_mail_eingang_ablegen(text, text, text, text, text, text[], text, text, timestamptz);
