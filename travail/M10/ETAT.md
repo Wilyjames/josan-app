@@ -176,3 +176,7 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
    Puis, à leur tour, les clés des lots S et P après leur propre Prüfung.
    (outils/bus.mjs refuse l'expéditeur « M10 » : « --de doit être A, M1…M9 ou <compte>.<nom> » — non contourné ; cette DEMANDE vit donc ici,
    dans le canal fixé par la propriétaire.)
+
+- 04.12 — Ordre de la propriétaire : « parallélise au maximum, 4 fenêtres en même temps au plus ». Fenêtres : 1 L (revue M3), 2 R (revue M3),
+  3 QV-2 (revue M3), 4 **lot P ouvert** — m10/zw-steuerung-tempo-1204 depuis la base prod 35e5c3b641, clé client zwilling:steuerung_tempo_1204,
+  0 migration, résultats identiques à l'octet exigés. Lot S : ouvert dès que la fenêtre R a fini (il s'appuie sur son code).
