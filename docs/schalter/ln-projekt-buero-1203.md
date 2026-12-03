@@ -38,9 +38,14 @@ Alle Funktionen antworten wie heute: kein Projekt gezielt, Freigabe frei. `INFRA
   AUS = Schirm byte-gleich (Bank `of1-projekt-ln-modus-schirm`).
 - Bänke: `src/modules/ln/__tests__/of1-projekt-buero-db-pglite.test.js`,
   `src/modules/projekte/__tests__/of1-projekt-ln-modus-schirm.test.jsx`.
+- Papierkorb (Entscheid des Koordinators, streng): ein Projekt MIT Einstellung kommt nur durch die Leitung
+  zurück. `papierkorbLesen` liest zusätzlich `daten->>ln_modus` / `daten->>unterschrift_vor_freigabe`
+  (sonst null); `PapierkorbAnsicht` lehnt vor dem Aufruf ab, wenn die Zeile ein Büro-Projekt ist und das Profil
+  kein `sonder.vollzugriff` hat, und übersetzt einen 42501 der Garde: « Nur die Leitung kann ein Büro-Projekt
+  (Offenbach) wiederherstellen ». Projekte ohne diese Felder und alle anderen Domänen: wie heute.
+  Bänke: `src/__tests__/of1-papierkorb-1203/of1-papierkorb-buero-projekt.test.jsx` + Papierkorb-Teil der pglite-Bank.
 - Keine Projektdaten gesät: die 4 Offenbach-Projekte trägt ein Mensch über den Projekte-Schirm ein.
 
 ## Offen (spätere Scheiben)
 Vorbereitung im planFolger, Gabarit-Wahl beim PDF-Füllen, Freigabe-Garde im LN-Manager.
-Wiederherstellen (Papierkorb) eines Projekts MIT Einstellung durch einen Nicht-Leitung-Profil wird von der
-Garde wie ein neues Projekt abgelehnt (42501) — bewusst streng, zu bestätigen.
+

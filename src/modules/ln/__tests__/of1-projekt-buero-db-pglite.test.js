@@ -140,6 +140,29 @@ describe("② state:projekte : la Leitung seule change les deux champs", () => {
   });
 });
 
+describe("② Papierkorb : un Büro-Projekt retiré revient par la Leitung (papierkorb_wiederherstellen)", () => {
+  /** p1 réglé (service), retiré par la Leitung (geste annoncé) → la ligne du Papierkorb ; puis restaurer comme `d`. */
+  const zurueck = (d) => probe(async () => {
+    await bueroGesetzt();
+    const weg = await kode("master", mitEntfernen("state:projekte", [BUERO[1]], ["p1"]));
+    const pk = (await q("select id, daten ->> 'ln_modus' m, daten ->> 'unterschrift_vor_freigabe' u from public.papierkorb where domaene = 'projekte' and eintrag_id = 'p1' order by entfernt_am desc limit 1"))[0];
+    const r = await kode(d, async () => (await q("select public.papierkorb_wiederherstellen($1) r", [pk.id]))[0].r.ok);
+    const p1 = JSON.parse((await q("select value from public.app_state where key = 'state:projekte'"))[0].value).find((x) => x.id === "p1") || null;
+    return { weg, lesbar: { m: pk.m, u: pk.u }, r, ln_modus: p1 && p1.ln_modus };
+  });
+  it("la ligne du Papierkorb porte les deux champs (lus par papierkorbLesen : daten->>ln_modus / unterschrift_vor_freigabe)", async () => {
+    const r = await zurueck("master");
+    expect(r.weg).toBe(true);
+    expect(r.lesbar).toEqual({ m: "infrago_buero", u: "false" });
+  });
+  it("Leitung (master, chefin) : restauré, le réglage revient avec le projet", async () => {
+    for (const d of LEITUNG) expect((({ r, ln_modus }) => ({ r, ln_modus }))(await zurueck(d)), d).toEqual({ r: true, ln_modus: "infrago_buero" });
+  });
+  it("hors Leitung (projektmanager, einsatzleiter, lnb) : refusé (42501), rien ne revient", async () => {
+    for (const d of ["projektmanager", "einsatzleiter", "lnb"]) expect((({ r, ln_modus }) => ({ r, ln_modus }))(await zurueck(d)), d).toEqual({ r: "42501", ln_modus: null });
+  });
+});
+
 describe("② témoins : aujourd'hui inchangé (NULL partout)", () => {
   it("lecture : les 15 profils Dispo lisent state:projekte, le Mitarbeiter non (comme avant), réglage posé ou non", async () => {
     const vor = {}, nach = {};

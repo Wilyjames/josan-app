@@ -140,3 +140,24 @@ export const PAPIERKORB_ZIEL_QK = Object.freeze({
   antraege: [["antraege"]], sonstige_antraege: [["sonstige_antraege"]], plan: [["plan"]],
 });
 export const papierkorbZielQk = (domaene) => PAPIERKORB_ZIEL_QK[domaene] || [];
+
+// ============================================================
+//  M9 (03.12.2026) · OF-1 « Offenbach » — UN BÜRO-PROJEKT NE REVIENT QUE PAR LA LEITUNG.
+//  La garde serveur trg_18d (20261203000700) refuse (42501) qu'un profil sans sonder.vollzugriff remette dans
+//  state:projekte un projet qui porte ln_modus ou unterschrift_vor_freigabe. L'écran le dit en clair : AVANT
+//  l'appel quand la ligne du Papierkorb porte l'un des deux champs (lus par papierkorbLesen), et APRÈS si le
+//  serveur a refusé quand même. Un projet sans ces champs, et tout autre domaine : rien ne change.
+// ============================================================
+export const PAPIERKORB_BUERO_PROJEKT_SATZ = "Nur die Leitung kann ein Büro-Projekt (Offenbach) wiederherstellen";
+/** La ligne brute du Papierkorb est-elle un projet qui porte un réglage LN (ln_modus / unterschrift_vor_freigabe) ? */
+export function papierkorbBueroProjekt(roh) {
+  return !!roh && roh.domaene === "projekte" && (roh.lnModus != null || roh.lnUnterschrift != null);
+}
+/** Le client refuse-t-il avant l'appel ? Büro-Projekt et profil sans sonder.vollzugriff (la Leitung). */
+export function papierkorbBueroGesperrt(roh, drole) {
+  return papierkorbBueroProjekt(roh) && !hatRecht("sonder.vollzugriff", drole, VOLL);
+}
+/** Le refus vient-il de la garde trg_18d (indice ou message) ? */
+export function papierkorbBueroVerweigert(e) {
+  return !!e && (e.hint === "ln:projekt_buero_1203" || String(e.message || "").includes("ln_projekt_buero_verweigert"));
+}
