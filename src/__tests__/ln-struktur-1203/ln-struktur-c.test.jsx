@@ -114,33 +114,40 @@ describe("① AUS : l'écran d'hier", () => {
 });
 
 describe("② AN : la tête et les zones", () => {
-  it("quatre chiffres + « Fehlende anmahnen » ; plus de tuiles d'hier, de bandeau, d'alerte ; on entre sur « Zu prüfen »", () => {
+  it("C-3 : sans bande du Ressort, l'en-tête et la barre de CHAQUE module (ModulKopf + ModulBereiche) ; plus de tuiles ni de cartes ; on entre sur « Zu prüfen »", () => {
     lnStrukturSetzen(true);
     const h = rendre();
     const a = anker(h);
-    // les compteurs se lisent encore (Dokumentenablage) : « … », comme LnKopf hier — aucun pas proposé tant qu'on ne sait pas
-    for (const x of ["ln.kopf", "ln.kopf-zahlen", "ln.kopf-anmahnen", "ln.kopf-pruefen", "ln.kopf-fehlend", "ln.kopf-abrechnung", "ln.kopf-woche", "ln.struktur.pruefen"]) expect(a.has(x), x).toBe(true);
+    for (const x of ["ln.kopf", "ln.bereiche", "ln.struktur.pruefen"]) expect(a.has(x), x).toBe(true);
     for (const z of LN_ZONEN) expect(a.has(`ln.bereich-${z.id}`), z.id).toBe(true);
-    expect(h).not.toMatch(/class="warn-gross"|ln-kopf-ring|ln-kopf-satz|>Ohne RE</);
-    expect(h.match(/Fehlende anmahnen/g)).toHaveLength(1);   // un seul bouton : le doublon de la barre est parti
+    expect(h).toContain('<header class="mod-kopf" data-anker="ln.kopf">');
+    expect(h).toContain('<nav class="mod-bereiche no-print"');
+    for (const weg of ["ln.kopf-zahlen", "ln.kopf-pruefen", "ln.kopf-woche", "ln-bereich"]) expect(h, weg).not.toContain(weg);
+    expect(h).not.toMatch(/class="warn-gross"|ln-kopf-ring|class="kpis"|>Ohne RE<|Tage komplett/);
+    expect(h).not.toContain("Fehlende anmahnen");   // C-3 : le geste vit dans la section Fehlend
   });
-  it("la tête seule : les chiffres de kopfZahlen, chacun ouvre sa zone ; le pas = la file, sinon ce qui manque", () => {
-    const zonen = [];
-    const kopf = (zahlen, laedt = false) => LnStrukturKopf({ wocheTag: TAG, zahlen, laedt, onZone: (z) => zonen.push(z), onAnmahnen: () => zonen.push("anmahnen") });
+  it("C-3 : la tête — la phrase du stand, les compteurs « à faire » en pastille ; sous la bande du Ressort : rien ; Fehlende anmahnen dans Fehlend", () => {
     const z = kopfZahlen({ bilanz: { zuPruefen: 1, ohneRe: 2, komplett: 3, gesamt: 10 }, boxBilanz: { ohneLn: 2 }, rgBilanz: { vorschlag: 1 }, pruefenAnzahl: 2 });
-    const h = renderToStaticMarkup(kopf(z));
-    expect([...h.matchAll(/<div class="kv[^"]*">([^<]*)<\/div>/g)].map((m) => m[1])).toEqual(["2", "2", "3", "3/10"]);
-    expect(h).toMatch(/data-anker="ln\.kopf-schritt"[^>]*>(?:(?!data-anker)[\s\S])*?>Zu prüfen</);
-    expect(renderToStaticMarkup(kopf({ ...z, pruefen: 0 }))).toMatch(/data-anker="ln\.kopf-schritt"[^>]*>(?:(?!data-anker)[\s\S])*?>Fehlend</);
-    expect(renderToStaticMarkup(kopf({ ...z, pruefen: 0, fehlend: 0 }))).not.toContain("ln.kopf-schritt");
-    expect(renderToStaticMarkup(kopf(z, true))).not.toContain("ln.kopf-schritt");
-    // les gestes : chaque tuile ouvre sa zone, le bouton relance (le geste d'hier, passé par la vue)
-    const knoten = []; const lauf = (el) => { if (!el || typeof el !== "object") return; if (Array.isArray(el)) return el.forEach(lauf); if (el.props) { knoten.push(el); lauf(el.props.children); } };
-    lauf(kopf(z));
-    for (const k of knoten) if (k.props.onOpen) k.props.onOpen();
-    knoten.find((k) => k.props["data-anker"] === "ln.kopf-anmahnen").props.onClick();
-    expect(zonen).toEqual(["pruefen", "fehlend", "abrechnung", "woche", "anmahnen"]);
+    const kopf = (p) => renderToStaticMarkup(createElement(LnStrukturKopf, { wocheTag: TAG, zahlen: z, seg: "fehlend", onWahl: () => {}, ...p }));
+    const h = kopf({});
+    expect(h).toContain("2 zu prüfen · 2 fehlend · 3 in der Abrechnung offen");
+    expect([...h.matchAll(/<span class="mod-bereich-zahl"[^>]*>(\d+)<\/span>/g)].map((m) => m[1])).toEqual(["2", "2", "3"]);
+    expect(h).toMatch(/data-anker="ln\.bereich-fehlend"[^>]*>|class="ln-card mod-bereich an"[^>]*data-anker="ln\.bereich-fehlend"/);
+    expect(kopf({ laedt: true })).not.toContain("mod-bereich-zahl");
+    expect(kopf({ band: true })).toBe("");
+    expect(kopf({ zahlen: { ...z, pruefenMindestens: true } })).toContain("≥ 2 zu prüfen");
     expect(h).not.toMatch(/€|EUR\b/);
+    // la ligne discrète de la zone Woche (la tuile « Tage komplett » est partie)
+    const w = renderToStaticMarkup(createElement(LnStrukturReiter, { seg: "praesenz", setSeg: () => {}, hinweis: { woche: "3/10 Tage komplett" } }));
+    expect(w).toContain('data-anker="ln.struktur.hinweis-woche"');
+    expect(w).toContain("3/10 Tage komplett");
+    expect(renderToStaticMarkup(createElement(LnStrukturReiter, { seg: "re", setSeg: () => {}, hinweis: { woche: "x" } }))).not.toContain("hinweis-woche");
+    // « Fehlende anmahnen » : un bouton d'en-tête de la section Fehlend, le geste d'hier
+    let geklickt = 0;
+    const f = renderToStaticMarkup(createElement(LnStrukturSicht, { seg: "fehlend", wocheTag: TAG, karte: () => null, boxKarte: () => null, onAnmahnen: () => { geklickt += 1; } }));
+    expect(f).toMatch(/<span class="sec-act"><button type="button" class="btn-dark no-print" data-anker="ln\.kopf-anmahnen">⏰ Fehlende anmahnen<\/button>/);
+    expect(geklickt).toBe(0);
+    expect(lies(VUE)).toContain("onAnmahnen={() => mgmt.anmahnen()}");
   });
   it("les zones fermées ne sont pas rendues : ni Fehlend, ni le Postfach (replié, lu seulement ouvert)", () => {
     lnStrukturSetzen(true);
@@ -364,8 +371,8 @@ describe("C-2 · revue M3 (a)–(h)", () => {
     const sicht = lies("src/modules/ln/components/LnStrukturSicht.jsx");
     expect(sicht).toContain("{f.anzahl === 0 && (vollstaendig");
     // la tête : « ≥ n » quand une source manque
-    const k = renderToStaticMarkup(LnStrukturKopf({ zahlen: kopfZahlen({ pruefenAnzahl: 3, pruefenVollstaendig: false }) }));
-    expect(k).toContain('<div class="kv">≥ 3</div>');
+    const k = renderToStaticMarkup(createElement(LnStrukturKopf, { zahlen: kopfZahlen({ pruefenAnzahl: 3, pruefenVollstaendig: false }) }));
+    expect(k).toContain("≥ 3 zu prüfen");
   });
   it("(a) rendu : Postfach pas encore lu (requêtes en attente) → aucun ✓ faux ; vide et non lu → « wird gelesen »", () => {
     lnStrukturSetzen(true);
@@ -385,7 +392,10 @@ describe("C-2 · revue M3 (a)–(h)", () => {
     const g = modulBandGlieder({ bereiche: LN_ZONEN, aktiv: "pruefen", onWahl: () => {} });
     expect(g.map((x) => x.label)).toEqual(["Zu prüfen", "Fehlend", "Abrechnung", "Woche", "Archiv"]);
     for (const z of LN_ZONEN) for (const sg of z.segs) expect(LN_NEU_LABEL[sg] || LN_REITER_LABEL[sg], sg).toBeTruthy();
-    expect(lies(VUE)).toContain("reiterLabel={{ ...LN_REITER_LABEL, ...LN_NEU_LABEL }}");
+    expect(lies("src/modules/ln/components/LnStrukturKopf.jsx")).toContain("reiterLabel={{ ...LN_REITER_LABEL, ...LN_NEU_LABEL }}");
+    // C-3 : les compteurs « à faire » sont peints par ZentraleBand (enteteModell.js intact) ; LMV les annonce dans `zahlen`
+    expect(g.some((x) => "zahl" in x)).toBe(false);
+    expect(readFileSync("src/modules/gemeinsam/ZentraleBand.jsx", "utf8")).toContain("glieder: [...bandGlieder(mb), ");
     const reiter = renderToStaticMarkup(createElement(LnStrukturReiter, { seg: "re", setSeg: () => {} }));
     expect(reiter).toContain(">RE setzen<");
     expect(reiter).not.toMatch(/>re</);
@@ -536,5 +546,35 @@ describe("C-2 · Tankbeleg en Vorschlag (M3 03.12) : une décision attend → «
     expect(zeile).toContain('{darfFreigeben && <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">');
     expect(v).toContain("tankOffen: tankbelegeTeilen(tankbelege).aFaire");
     expect(v).toContain("tankbelege: tankbelegeTeilen(tankbelege).aFaire");
+  });
+});
+
+describe("revue M3 (03.12) ② ③ : le juge de LnZentrale, « → neuer LN unter Fehlend », jamais une clé brute", () => {
+  const sicht = (liste, seg = "pruefen") => {
+    lnStrukturSetzen(true);
+    return renderToStaticMarkup(createElement(LnStrukturSicht, { seg, wocheTag: TAG, file: zuPruefenFile({ liste }), liste, karte: () => null, boxKarte: () => null, postfachGelesen: true }));
+  };
+  it("② un jour « akzeptiert » sans pièce acceptée (lnRecAkzeptiert faux) n'est PAS Erledigt ; acceptée → Erledigt", () => {
+    const ok = { key: "k-ok", d: 1, dd: new Date("2026-11-10T00:00:00Z"), lnStatus: "akzeptiert", rec: { st: "geprueft" } };
+    const faux = { key: "k-faux", d: 2, dd: new Date("2026-11-11T00:00:00Z"), lnStatus: "akzeptiert", rec: { st: "hochgeladen" } };
+    const h = sicht([ok, faux]);
+    expect(h).toContain('data-key="k-ok"');
+    expect(h).not.toContain('data-key="k-faux"');
+    expect(sicht([ok, faux], "entscheidungen")).not.toContain('data-key="k-faux"');
+  });
+  it("② un jour « abgelehnt » reste Erledigt (décision prise) et sa ligne dit « → neuer LN unter Fehlend »", () => {
+    const ab = { key: "k-ab", d: 3, dd: new Date("2026-11-12T00:00:00Z"), lnStatus: "abgelehnt", rec: { st: "abgelehnt" } };
+    const h = sicht([ab]);
+    expect(h).toContain('data-key="k-ab"');
+    expect(h).toContain("→ neuer LN unter Fehlend");
+  });
+  it("③ sans libellé de jour, la ligne dit « Tag unbekannt » — jamais la clé", () => {
+    const roh = { key: "09.11-15.11|0|1", lnStatus: "abgelehnt", rec: { st: "abgelehnt" } };
+    const h = sicht([roh]);
+    expect(h).toContain("Tag unbekannt");
+    expect(h).not.toContain("<b>09.11-15.11|0|1</b>");
+    const quelle = lies("src/modules/ln/components/LnStrukturSicht.jsx");
+    expect(quelle).not.toMatch(/\|\|\s*e\.key\s*\}/);
+    expect(quelle).not.toMatch(/\|\|\s*t\.key\s*\}/);
   });
 });

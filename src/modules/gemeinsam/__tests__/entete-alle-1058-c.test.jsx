@@ -121,7 +121,7 @@ describe("n°1058-c · LN", () => {
     const src = lmvVorC(lmvQuelle());   // M9 (03.12) LN-STRUKTUR A : la vue + ses deux cartes ; C : sans les gardes strukturAn (paires exactes)
     // LN-STRUKTUR C (ln:struktur_1203) : sous sa clé, la bande annonce les cinq zones ; sinon, la ligne d'hier, inchangée
     expect(lmvQuelle()).toContain("useModulBandMelden(\"ln\", lnBandAn ? { bereiche: strukturAn ? LN_ZONEN : ordreAn ? LN_ORDRE_GRUPPEN : LN_BEREICHE, aktiv: strukturAn ? zoneVonSeg(seg) : ordreAn ? gruppeVon(seg) : bereichVon(seg), onWahl: setSeg, da: ");
-    expect(lmvQuelle()).toContain("{lnBandAn ? null : strukturAn ? <LnBereiche aktiv={zoneVonSeg(seg)} gruppen={LN_ZONEN}");
+    expect(lmvQuelle()).toContain("{lnBandAn ? null : strukturAn ? null /* C-3 : les zones sont la barre ModulBereiche de LnStrukturKopf */ : <LnBereiche");   // C-3 (03.12) : sous ln:struktur, plus de cartes ; la bande (ou ModulBereiche) porte les zones
     expect(src).toMatch(/useModulBandMelden\("ln", lnBandAn \? \{ bereiche: ordreAn \? LN_ORDRE_GRUPPEN : LN_BEREICHE, aktiv: ordreAn \? gruppeVon\(seg\) : bereichVon\(seg\), onWahl: setSeg, da: /);
     expect(src).toContain("{lnBandAn ? null : <LnBereiche aktiv={ordreAn ? gruppeVon(seg) : bereichVon(seg)}");
     // l'annonce précède le seul retour anticipé (`if (!week) return …`) : le nombre de hooks ne dépend pas de la semaine

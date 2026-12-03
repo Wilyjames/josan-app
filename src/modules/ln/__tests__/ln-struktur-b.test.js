@@ -17,6 +17,7 @@ import { LN_ZONEN, SEG_ZONE, LN_SEGS_HEUTE, LN_SEGS_NEU, LN_NEU_LABEL, segAn, LN
   dateiIds, belegIds, nachBaustelle, lnStrukturAn, lnStrukturSetzen, LN_STRUKTUR_SCHALTER } from "../lnStruktur.js";
 import { lnZielReiter } from "../lnBereiche.js";
 import { lmvQuelle } from "./_ln-struktur-a.js";
+import { dossierInWoche as _inWoche, gleicheMenge as _gleich, ohneDateien as _ohne, zuPruefenFile as _file } from "../lnStruktur.js";
 
 const lies = (f) => readFileSync(join(process.cwd(), f), "utf8");
 afterEach(() => lnStrukturSetzen(null));
@@ -121,7 +122,7 @@ describe("③ la file Zu prüfen : un document une fois", () => {
     expect(dateiIds({ rec: { dateien: [{ fileId: "a" }, { fileId: "b" }, { fileId: "a" }] } })).toEqual(["a", "b"]);
     expect(dateiIds({ fileId: " c " })).toEqual(["c"]);
     expect(dateiIds(null)).toEqual([]);
-    expect(zuPruefenFile()).toEqual({ karten: [], anfragen: [], dossiers: [], anzahl: 0, doppelt: 0, andereWochen: 0 });
+    expect(zuPruefenFile()).toEqual({ karten: [], anfragen: [], dossiers: [], anzahl: 0, doppelt: 0, andereWochen: 0, postfachAndereWochen: 0 });
     // C-2 (c) : sans fichier, l'id de la pièce (papier, retour signé sans fichier)
     expect(belegIds({ id: "d-9" })).toEqual(["id:d-9"]);
     expect(belegIds({ rec: { lnId: "ln-1" } })).toEqual(["id:ln-1"]);
@@ -148,5 +149,43 @@ describe("⑤ la clé", () => {
     expect(lnStrukturAn()).toBe(false);
     lnStrukturSetzen(true); expect(lnStrukturAn()).toBe(true);
     lnStrukturSetzen(null); expect(lnStrukturAn()).toBe(false);
+  });
+});
+
+// ============================================================
+//  Revue M3 (03.12) des retouches C-2 : ① le Postfach de la semaine ; ④ ensembles stables, Eingang mis en cache.
+// ============================================================
+describe("revue ① : « Zu prüfen · Woche » — l'Eingang d'une autre semaine est compté à part", () => {
+  it("dossierInWoche : même semaine → oui ; autre → non ; sans date → reste visible", () => {
+    expect(_inWoche(["2026-W49"], "2026-W49")).toBe(true);
+    expect(_inWoche(["2026-W48", "2026-W49"], "2026-W49")).toBe(true);
+    expect(_inWoche(["2026-W47"], "2026-W49")).toBe(false);
+    expect(_inWoche([], "2026-W49")).toBe(true);
+    expect(_inWoche(["2026-W47"], "")).toBe(true);
+  });
+  it("zuPruefenFile : un dossier d'une autre semaine sort de la file et du compte, postfachAndereWochen +1", () => {
+    const d1 = { id: "d1", fileId: "f1", w: "2026-W49" }, d2 = { id: "d2", fileId: "f2", w: "2026-W47" };
+    const r = _file({ dossiers: [d1, d2], inWoche: (d) => d.w === "2026-W49" });
+    expect(r.dossiers).toEqual([d1]);
+    expect(r.anzahl).toBe(1);
+    expect(r.postfachAndereWochen).toBe(1);
+    expect(_file({ dossiers: [d1, d2] }).postfachAndereWochen).toBe(0);   // sans juge : comme hier
+  });
+});
+describe("revue ④ : le même contenu → le même objet", () => {
+  it("gleicheMenge", () => {
+    expect(_gleich(new Set(["a", "b"]), new Set(["b", "a"]))).toBe(true);
+    expect(_gleich(new Set(["a"]), new Set(["a", "b"]))).toBe(false);
+    expect(_gleich(null, new Set())).toBe(false);
+  });
+  it("ohneDateien : même lecture + ensemble égal (recalculé) → le MÊME objet ; autre ensemble → recalcul", () => {
+    const lesung = { dossiers: [{ fileId: "f1" }, { fileId: "f2" }] };
+    const a = _ohne(lesung, new Set(["f1"]));
+    expect(a.dossiers.map((d) => d.fileId)).toEqual(["f2"]);
+    expect(_ohne(lesung, new Set(["f1"]))).toBe(a);
+    const b = _ohne(lesung, new Set(["f2"]));
+    expect(b).not.toBe(a);
+    expect(b.dossiers.map((d) => d.fileId)).toEqual(["f1"]);
+    expect(_ohne(lesung, new Set())).toBe(lesung);
   });
 });

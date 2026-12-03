@@ -123,10 +123,10 @@ const anfrageIds = (a) => {
  *     SANS fichier de box est la pièce de ses jours (retiré si l'un d'eux est déjà une carte).
  * `doppelt` : combien de lignes la dédoublonnage a retirées (le banc le mesure).
  */
-export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offen = () => true, woche = "" } = {}) {
+export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offen = () => true, woche = "", inWoche = () => true } = {}) {
   const karten = (Array.isArray(liste) ? liste : []).filter((e) => e && e.lnStatus === "eingereicht");
   const keys = new Set(); const kartenOhneDoppel = [];
-  let doppelt = 0; let andereWochen = 0;
+  let doppelt = 0; let andereWochen = 0; let postfachAndereWochen = 0;
   const gesehen = new Set();
   for (const e of karten) {
     const k = txt(e.key);
@@ -154,12 +154,13 @@ export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offe
   const ds = [];
   for (const d of Array.isArray(dossiers) ? dossiers : []) {
     if (!d || !offen(d)) continue;
+    if (!inWoche(d)) { postfachAndereWochen += 1; continue; }   // revue M3 (03.12) ① : « Zu prüfen · Woche » — l'Eingang d'une autre semaine est compté à part
     const ids = belegIds(d);
     if (ids.some((f) => gesehen.has(f))) { doppelt += 1; continue; }
     ids.forEach((f) => gesehen.add(f));
     ds.push(d);
   }
-  return { karten: kartenOhneDoppel, anfragen, dossiers: ds, anzahl: kartenOhneDoppel.length + anfragen.length + ds.length, doppelt, andereWochen };
+  return { karten: kartenOhneDoppel, anfragen, dossiers: ds, anzahl: kartenOhneDoppel.length + anfragen.length + ds.length, doppelt, andereWochen, postfachAndereWochen };
 }
 
 /** Les cartes de la file, groupées Baustelle → jour (l'ordre de la liste d'entrée est gardé dans chaque groupe). */
@@ -186,9 +187,30 @@ export function ausDateien(file, zurueckDossiers = null) {
 
 /** L'Eingang du Postfach monté dans « Zu prüfen » : les dossiers dont un fichier est DÉJÀ dans la file (carte, envoi de MA)
  *  sont retirés de la lecture. Sans ensemble (ou vide) : la lecture telle quelle — le même objet, rien ne bouge à AUS. */
+const _ohneCache = new WeakMap();   // revue M3 (03.12) ④ : même lecture + même ensemble → le MÊME objet (l'Eingang ne se re-rend pas)
 export function ohneDateien(lesung, aus) {
   if (!aus || !aus.size || !lesung || !Array.isArray(lesung.dossiers)) return lesung;
-  return { ...lesung, dossiers: lesung.dossiers.filter((d) => !belegIds(d).some((f) => aus.has(f))) };
+  const vorher = _ohneCache.get(lesung);
+  if (vorher && gleicheMenge(vorher.aus, aus)) return vorher.out;
+  const out = { ...lesung, dossiers: lesung.dossiers.filter((d) => !belegIds(d).some((f) => aus.has(f))) };
+  _ohneCache.set(lesung, { aus, out });
+  return out;
+}
+
+/** Deux ensembles de mêmes éléments (revue ④ : un ensemble recalculé à l'identique n'est pas un changement). */
+export function gleicheMenge(a, b) {
+  if (a === b) return true;
+  if (!a || !b || a.size !== b.size) return false;
+  for (const x of a) if (!b.has(x)) return false;
+  return true;
+}
+
+/** La semaine d'un dossier du Postfach (revue ①) : `kws` = ses clés de semaine (kwsVonDossier), `kw` = celle de la semaine
+ *  ouverte. Un dossier SANS date (ni Leistungszeitraum ni réception) ne se range dans aucune semaine : il reste visible ici. */
+export function dossierInWoche(kws, kw) {
+  const liste = Array.isArray(kws) ? kws.filter(Boolean) : [];
+  if (!kw || !liste.length) return true;
+  return liste.includes(kw);
 }
 
 /** Les ancres que les onglets d'hier portaient — elles restent sur le même onglet. */

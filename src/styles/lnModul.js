@@ -145,9 +145,13 @@ export const LN_MODUL_CSS = `
 .ln-mgmt[data-anker="ln"] .ln-contact-zu{display:inline-block;margin-left:6px}
 .ln-mgmt[data-anker="ln"] .ln-contact-zu>summary{display:inline-flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}
 .ln-mgmt[data-anker="ln"] .ln-contact-zu[open]>a{display:inline-flex;align-items:center;min-height:var(--tap,44px);margin-right:10px}
-.ln-mgmt[data-anker="ln"]>.ln-struktur-aktionen{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:0 0 10px}
-.ln-mgmt[data-anker="ln"]>.ln-struktur-aktionen>.btn-dark{min-height:var(--tap,44px)}
-.ln-mgmt[data-anker="ln"]>.kpis[data-anker="ln.kopf-zahlen"] .kpi.klickbar{min-height:var(--tap,44px);cursor:pointer}
+/* C-3 (03.12) : l'en-tête et la barre de CHAQUE module (ModulKopf + ModulBereiche, leur feuille d'origine) ; ici seulement
+   leur rang dans la colonne de l'écran LN (qui range ses blocs par order) : en-tête, barre, recherche, seconde ligne, contenu */
+.ln-mgmt[data-anker="ln"]>.mod-kopf{order:-6}
+.ln-mgmt[data-anker="ln"]>.mod-bereiche{order:-5}
+.shell .content .ln-mgmt[data-anker="ln"]>.mod-kopf+.mod-bereiche{--sz-luecke:14px}   /* la colonne LN espace de 14 px (et non 12) : la barre se colle à l'en-tête, sans filet */
+.ln-mgmt[data-anker="ln"] .plan-toolbar[data-ln-zone]>.ln-struktur-hinweis{align-self:center;margin-left:auto;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .sec-act>[data-anker="ln.kopf-anmahnen"]{min-height:var(--tap,44px)}
 .ln-mgmt[data-anker="ln"] .plan-toolbar[data-ln-zone] .ln-reiter>button{min-height:var(--tap,44px)}
 /* M9 (03.12) LN-STRUKTUR C-2 — sous AN seulement (classes rendues par LnSec / BoxKarte sous ln:struktur_1203) : l'aide sur une
    ligne + « ⓘ » ; dans « Fehlend », l'encart Vorschlag en une ligne, « Zuordnen … » et « ⓘ » repliés. */
