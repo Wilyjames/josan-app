@@ -7,7 +7,7 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 |---|---|---|---|---|---|
 | L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | c7243641f7 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
 | R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 15ec8b720d | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
-| QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | 6f1f26235b | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
+| QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | ef0d66cf24 | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
 | **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | 1abcfeace | bancs combinés verts, build 0 | 20261203100000 seule |
 
 ## Journal M10
@@ -180,3 +180,8 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
 - 04.12 — Ordre de la propriétaire : « parallélise au maximum, 4 fenêtres en même temps au plus ». Fenêtres : 1 L (revue M3), 2 R (revue M3),
   3 QV-2 (revue M3), 4 **lot P ouvert** — m10/zw-steuerung-tempo-1204 depuis la base prod 35e5c3b641, clé client zwilling:steuerung_tempo_1204,
   0 migration, résultats identiques à l'octet exigés. Lot S : ouvert dès que la fenêtre R a fini (il s'appuie sur son code).
+- 04.12 — **QV-2 r2 @ef0d66cf24** : base prod 35e5c3b641 fusionnée (6dbe54435 ; conflit ETAT-CIBLE.md gardé des deux côtés ; rendu SSR inchangé,
+  fixture AUS d'origine toujours valable) ; tutoiement « du » (rép. 8 ; textes de profil propres QV_PROFIL_TEXT, le texte vouvoyé d'hier de
+  netzLeitstand.js inchangé). Bancs : qv2 15/15 · -aus 2/2 · -pglite 2/2 · -browser 2/2 · audit-schirm-rendu 564/564 · build 0. Captures refaites.
+- 04.12 — **Lot S ouvert** (fenêtre libérée par QV-2) : m10/zw-signal-schwelle-1204 = 35e5c3b641 + R @15ec8b720d (63d1396bc), clé
+  zwilling:signal_schwelle_1204, réserve 20261204100000–100090 (à confirmer par M3). Fenêtres actives : L, R (revue), P, S.
