@@ -40,12 +40,12 @@
 //  Le banc le vérifie — une chaîne sans ses langues est un défaut à retardement.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../../lib/woche.js";
 import { sakraZiele, lnBaustellenboxen } from "../management.js";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const strip = (s) => s.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
-const VUE = strip(readFileSync(new URL("../components/LnManagementView.jsx", import.meta.url), "utf8"));
+const VUE = strip(lmvQuelle());
 
 const CLE = "Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.";
 

@@ -34,6 +34,7 @@ import {
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import { lnAnfrageRepository } from "../anfrageRepository.js";
 import { lnManagementRepository } from "../managementRepository.js";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = join(HIER, "..", "..", "..");
@@ -273,7 +274,7 @@ describe("lnAnfrageRepository.anfordern · qui reclame, qui est refuse", () => {
 //  KETTE — ecran → hook → porte (source)
 // ------------------------------------------------------------
 describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
-  const VIEW = lies("modules", "ln", "components", "LnManagementView.jsx");
+  const VIEW = lmvQuelle();
   const HOOKS = lies("modules", "ln", "hooks.js");
   const ANF = lies("modules", "ln", "anfrageRepository.js");
   const APP = lies("legacy", "App.jsx");
