@@ -1,0 +1,271 @@
+// ============================================================
+//  ZWILLING · « 🧪 EINSTELLUNG TESTEN » (lot R, M10 03.12 ; clé zwilling:rejeu_reglage_1203, Leitung seule).
+//  Un changement — Frist d'une étape, Träger d'une étape, Stufe d'un Ablauf / d'une étape, Eskalation — se REJOUE d'abord sur les
+//  4 dernières semaines réelles (netz_zwilling_verlauf, lecture seule ; rejeuReglage.js, calcul au clic, AUCUN appel) ; la
+//  différence s'affiche (gestes qui changeraient, retards évités / créés, charge par fonction avant / après). Puis :
+//   · « Übernehmen » — Frist / Träger : netz_reglage_anwenden (1 appel ; versionné, annulable ; Leitung jugée AU SERVEUR) ;
+//     Stufe / Eskalation : le chemin de la Steuerung du réseau (simulation annoncée + anwenden, la règle d'hier) ;
+//   · « Verwerfen » — rien n'est envoyé ; « Zurücksetzen » — un clic, une version neuve, l'état d'avant revient.
+//  Les brouillons des autres lots (L « Lernen », QV-2 « Entlastung ») arrivent par zwillingEntwurf.js : la carte s'ouvre, se
+//  montre (défilement), se remplit, garde la preuve mesurée (beleg). Monté seulement sous la clé ET pour la Leitung : AUS, rien.
+//  Lecture à l'OUVERTURE seulement (jamais au rendu du Cockpit) ; « nicht gelesen » quand le verlauf manque, jamais « in Ordnung ».
+// ============================================================
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { istFehler } from "../repository.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { steuerungRepository } from "../netzVorschlaege.js";
+import { reglageRepository } from "../rejeuReglageDienst.js";
+import { entwurfAbonnieren, entwurfAktuell, entwurfLeeren } from "../zwillingEntwurf.js";
+import { aenderungAus, rejeuVergleich, aenderungText, belegText, vergleichZeilen, lastZeilen, reglageFehler, reglageVersionZeilen,
+  grundVorschlag, REJEU_TEXT as R, FRIST_MAX, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
+import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.js";
+
+const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
+  { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
+const PALIER_TEXT = Object.freeze({ erinnerung: "Erinnerung", vertretung: "Vertretung", leitung: "Leitung", gf: "Geschäftsführung" });
+const STUFE_TEXT = Object.freeze({ 0: "0 · Aus", 1: "1 · Vorschlagen", 2: "2 · Automatisch mit Einspruch", 3: "3 · Automatisch" });
+const leer = () => ({ art: "frist", ablaufId: "", nr: "", wert: "", signal: null, quelle: "hand", beleg: null, alt: null });
+const ausEntwurf = (e) => ({ art: e.art, ablaufId: e.ablaufId || "", nr: e.nr == null ? "" : String(e.nr),
+  wert: Array.isArray(e.wert) ? [...e.wert] : String(e.wert), signal: e.signal || null, quelle: e.quelle || "hand", beleg: e.beleg || null, alt: e.alt ?? null });
+
+/** @param {{ modelle?, funktionen?, verlaufRepo?, reglageRepo?, steuerungRepo?, start? }} props
+ *  `start` (bancs) : { verlauf, versionen } déjà lus — aucune lecture. */
+export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRepo = steuerungRepository, reglageRepo = reglageRepository,
+  steuerungRepo = steuerungRepository, start = null } = {}) {
+  const basis = useId();
+  const wurzel = useRef(null);
+  const [entwurfDa, setEntwurfDa] = useState(() => entwurfAktuell());   // le brouillon tendu par L / QV-2 (zwillingEntwurf.js)
+  const [offen, setOffen] = useState(() => !!start || !!entwurfAktuell());
+  const [verlauf, setVerlauf] = useState(() => (start ? start.verlauf : undefined));   // undefined : pas lu ; null : nicht gelesen
+  const [versionen, setVersionen] = useState(() => (start ? start.versionen : undefined));
+  const [gesperrt, setGesperrt] = useState(null);
+  const [form, setForm] = useState(() => (entwurfAktuell() ? ausEntwurf(entwurfAktuell()) : leer()));
+  const [sim, setSim] = useState(null);   // { schluessel, a, r }
+  const [grund, setGrund] = useState("");
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+
+  const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
+  const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
+
+  const laden = async () => {
+    let v; let s;
+    try { [v, s] = await Promise.all([verlaufRepo.verlauf(28), reglageRepo.versionen()]); } catch { v = null; s = null; }
+    setVerlauf(v && !istFehler(v) && typeof v === "object" ? v : null);
+    if (s && istFehler(s)) { const f = reglageFehler(s); if (f.gesperrt) setGesperrt(f.text); setVersionen(null); } else setVersionen(s && typeof s === "object" ? s : null);
+  };
+  // un brouillon arrive : la carte s'ouvre, se montre, se remplit (la preuve reste)
+  const aufnehmen = (e) => {
+    setEntwurfDa(e || null);
+    if (!e) return;
+    setOffen(true); setForm(ausEntwurf(e)); setSim(null); setGrund(""); setMeldung(null);
+    try { if (wurzel.current && typeof wurzel.current.scrollIntoView === "function") wurzel.current.scrollIntoView({ block: "start", behavior: "smooth" }); } catch { /* sans défilement */ }
+  };
+  useEffect(() => entwurfAbonnieren(() => aufnehmen(entwurfAktuell())), []);
+  // lecture à l'OUVERTURE seulement (jamais au rendu du Cockpit), hors du corps de l'effet
+  useEffect(() => {
+    if (!offen || verlauf !== undefined) return undefined;
+    let ab = false;
+    Promise.resolve().then(() => { if (!ab) laden(); });
+    return () => { ab = true; };
+  }, [offen]);   // eslint-disable-line react-hooks/exhaustive-deps
+
+  const werte = werteVon(verlauf && verlauf.einstellungen && verlauf.einstellungen.werte);
+  const ablaufId = form.ablaufId || (aktiveM[0] || {}).id || "";
+  const verlaufAblauf = verlauf && Array.isArray(verlauf.ablaeufe) ? verlauf.ablaeufe.find((x) => x.id === ablaufId) : null;
+  const modell = aktiveM.find((m) => m.id === ablaufId) || null;
+  const schritte = (verlaufAblauf ? verlaufAblauf.schritte : modell && Array.isArray(modell.schritte) ? modell.schritte : []) || [];
+  const titel = (nr) => { const s = modell && Array.isArray(modell.schritte) ? modell.schritte.find((x) => x.nr === nr) : null; return s && s.titel ? `${nr} · ${s.titel}` : `Schritt ${nr}`; };
+  const nr = form.nr === "" ? (form.art === "stufe" ? null : (schritte[0] || {}).nr ?? null) : Number(form.nr);
+  const schritt = schritte.find((s) => s.nr === nr) || null;
+  const wertJetzt = () => {
+    if (form.art === "frist") return form.wert === "" ? (schritt ? schritt.frist_werktage : "") : form.wert;
+    if (form.art === "traeger") return form.wert === "" ? (schritt ? schritt.funktion_id : "") : form.wert;
+    if (form.art === "stufe") return form.wert === "" ? "1" : form.wert;
+    return form.wert;
+  };
+  // une chaîne par étape (lot L : noms seuls) — réglée comme le geste « erinnern » de l'étape (rejeuReglage.js, ketteAus)
+  const kette = form.art === "eskalation" && Array.isArray(form.wert) && form.wert.length > 0 && form.wert.every((x) => !String(x).includes(":"));
+  const eskalationWert = () => {
+    if (Array.isArray(form.wert)) return form.wert;
+    return PALIER_NAMEN.map((p) => `${p}:${werte.paliers[p]}`);
+  };
+  const palierZahl = (p) => {
+    const w = eskalationWert().map((x) => String(x).split(":")).find((x) => x[0] === p);
+    return w && w[1] !== undefined ? w[1] : String(werte.paliers[p] ?? "");
+  };
+  const roherEntwurf = () => {
+    const w = wertJetzt();
+    const wert = form.art === "frist" || form.art === "stufe" ? Number(w) : form.art === "eskalation" ? eskalationWert() : String(w);
+    return { art: form.art, ablaufId: form.signal && form.art === "stufe" ? null : ablaufId, nr: form.signal ? null : nr, signal: form.signal, wert, quelle: form.quelle, beleg: form.beleg };
+  };
+  const schluessel = JSON.stringify(roherEntwurf());
+  const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
+  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+
+  const setze = (k) => (e) => { const v = e.target.value; setForm((f) => ({ ...f, [k]: v, ...(k === "art" || k === "ablaufId" ? { wert: "", ...(k === "ablaufId" ? { nr: "" } : {}) } : {}), ...(k === "nr" ? { wert: "" } : {}) })); setMeldung(null); };
+  const palierSetzen = (p) => (e) => {
+    const v = e.target.value;
+    setForm((f) => ({ ...f, wert: PALIER_NAMEN.map((q) => `${q}:${q === p ? v : palierZahl(q)}`) }));
+    setMeldung(null);
+  };
+
+  // SIMULIEREN : au clic, en mémoire — aucun appel, rien d'écrit
+  const simulieren = () => {
+    if (!verlauf) { setMeldung({ fehler: true, text: tt(R.nicht_gelesen) }); return; }
+    const a = aenderungAus(roherEntwurf(), verlauf);
+    const r = a.fehler ? { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich } : rejeuVergleich(verlauf, a);
+    setSim({ schluessel, a, r });
+    if (!r.fehler) { setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) }); } else setMeldung(null);
+  };
+  const fehler = async (r) => {
+    const f = reglageFehler(r);
+    if (f.gesperrt) setGesperrt(f.text);
+    if (f.neuLaden) { setSim(null); await laden(); }
+    setMeldung({ fehler: true, text: tt(f.text) });
+  };
+  const fertig = async (text) => {
+    entwurfLeeren(); setSim(null); setGrund(""); setForm(leer());
+    await laden();
+    setMeldung({ fehler: false, text });
+  };
+  // ÜBERNEHMEN : le seul geste qui écrit
+  const uebernehmen = async () => {
+    if (!simAktuell || !grundOk || laeuft) return;
+    const { a, r } = sim;
+    setLaeuft(true); setMeldung(null);
+    let res;
+    try {
+      if (a.eigen) {
+        const av = versionen && Array.isArray(versionen.ablaeufe) ? (versionen.ablaeufe.find((x) => x.id === a.ablaufId) || {}).version : null;
+        res = await reglageRepo.anwenden({ entwurf: { art: a.art, ablauf_id: a.ablaufId, nr: a.nr, wert: a.wert, quelle: a.quelle }, grund: grund.trim(), ablaufVersion: av ?? null, ergebnis: r.ergebnis });
+      } else {
+        const ein = r.steuerung;
+        const version = verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null;
+        const gemeldet = await steuerungRepo.simulationMelden({ werte: ein.p_werte, stufen: ein.p_stufen, version,
+          ergebnis: { ...r.ergebnis, ...(typeof verlauf.stand === "string" ? { verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : {}) } });
+        res = istFehler(gemeldet) ? gemeldet
+          : await steuerungRepo.anwenden({ werte: ein.p_werte, stufen: ein.p_stufen, grund: grund.trim(), version, simulation: gemeldet && gemeldet.simulation_id });
+      }
+    } catch { res = { fehler: R.nicht_gespeichert, code: null }; }
+    setLaeuft(false);
+    if (istFehler(res)) { await fehler(res); return; }
+    await fertig(`${tt(R.uebernommen)} ${res && res.version}.`);
+  };
+  // VERWERFEN : rien n'est envoyé
+  const verwerfen = () => { entwurfLeeren(); setSim(null); setGrund(""); setForm(leer()); setMeldung({ fehler: false, text: tt(R.verworfen) }); };
+  const zuruecksetzen = async (v) => {
+    if (laeuft) return;
+    setLaeuft(true); setMeldung(null);
+    let res;
+    try { res = await reglageRepo.zurueck({ version: v, grund: `Zurückgesetzt (Version ${v})` }); } catch { res = { fehler: R.nicht_gespeichert, code: null }; }
+    setLaeuft(false);
+    if (istFehler(res)) { await fehler(res); return; }
+    await fertig(`${tt(R.zurueck)} ${res && res.version}.`);
+  };
+
+  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-regel-feld={k}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const wahl = (k, value, optionen, onChange = setze(k)) => (
+    <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={value} onChange={onChange} data-regel-wahl={k}>
+      {optionen.map((o) => <option key={o.id} value={o.id}>{tt(o.text)}</option>)}
+    </JosanWahl>);
+  const zahl = (k, value, min, max, onChange) => <input className="tb-feld-text" style={S.eingabe} type="number" inputMode="numeric" min={min} max={max}
+    name={`${basis}-${k}`} value={value} onChange={onChange} data-regel-zahl={k} />;
+  const r = sim ? sim.r : null;
+  const zeilen = r && !r.fehler ? vergleichZeilen(r) : [];
+  const last = r && !r.fehler ? lastZeilen(r, { funktionen }) : [];
+  const vZeilen = versionen ? reglageVersionZeilen(versionen, { modelle, funktionen }) : [];
+  const beleg = belegText(form.beleg);
+  const signalNurAnzeige = form.art === "signal_schwelle";
+
+  return (
+    <div ref={wurzel} style={S.karte} data-cockpit="regel-test">
+      <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-regel-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
+        <span>🧪 {tt(R.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
+      </button>
+      {offen ? <>
+        <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.was)}</p>
+        {gesperrt ? <p className="tb-fehler" data-regel-gesperrt="">{tt(gesperrt)}</p> : null}
+        {verlauf === undefined ? <p className="tb-hinweis" data-regel-laedt="">{tt("Bitte warten …")}</p> : null}
+        {verlauf === null ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-nicht-gelesen="verlauf">{tt(R.nicht_gelesen)}</p> : null}
+        {form.quelle !== "hand" ? <p style={S.text} data-regel-quelle={form.quelle}>
+          <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
+        {verlauf && !gesperrt ? (
+          <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
+            {signalNurAnzeige ? <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p> : <>
+              {feld("Was ändern?", wahl("art", form.art, ARTEN), "art")}
+              {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
+              {(form.art === "eskalation" && !kette) || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),
+                [...(form.art === "stufe" ? [{ id: "", text: "Ganzer Ablauf" }] : []), ...schritte.map((s) => ({ id: String(s.nr), text: titel(s.nr) }))]), "nr")}
+              {form.art === "frist" ? feld(`Frist (Werktage, 1–${FRIST_MAX})`, zahl("frist", String(wertJetzt()), 1, FRIST_MAX, setze("wert")), "wert") : null}
+              {form.art === "traeger" ? feld("Neuer Träger", wahl("wert", String(wertJetzt()), aktiveF.map((f) => ({ id: f.id, text: f.name || f.id }))), "wert") : null}
+              {form.art === "stufe" ? feld("Neue Stufe", wahl("wert", String(wertJetzt()), [0, 1, 2, 3].map((s) => ({ id: String(s), text: STUFE_TEXT[s] }))), "wert") : null}
+              {kette ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>
+                {` — ${tt("Erinnerung nach")} ${werte.paliers.erinnerung}, ${tt("Vertretung nach")} ${werte.paliers.vertretung}, ${tt("Leitung nach")} ${werte.paliers.leitung} ${tt("Werktagen (gilt für alle Abläufe)")}`}</p> : null}
+              {form.art === "eskalation" && !kette ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}
+              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft} onClick={simulieren}>▶ {tt("Simulieren")}</button>
+            </>}
+          </div>
+        ) : null}
+        <div aria-live="polite" aria-atomic="true">
+          {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-regel-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
+          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"}>{tt(r.fehler)}</p> : null}
+        </div>
+        {r && !r.fehler ? (
+          <div style={{ ...S.bereich }} data-regel-ergebnis={r.art}>
+            <p style={S.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
+            <ul style={S.liste} data-regel-zeilen="">{zeilen.map((z) => <li key={z.key} style={S.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
+            {last.length ? <>
+              <p style={{ ...S.text, fontWeight: 700 }}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
+              <ul style={S.liste} data-regel-last="">{last.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+            </> : null}
+            {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-hinweis="">{tt(h)}</p>)}
+            <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.annahme)}</p>
+            <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
+              <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
+                onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
+            {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
+            <div style={S.knoepfe}>
+              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
+              <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+            </div>
+          </div>
+        ) : null}
+        {r && r.fehler && entwurfDa ? <div style={S.knoepfe}><button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" onClick={verwerfen}>✖ {tt("Verwerfen")}</button></div> : null}
+        {versionen === null && !gesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-nicht-gelesen="versionen">{tt("Versionen: nicht gelesen.")}</p> : null}
+        {vZeilen.length ? (
+          <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-regel-versionen="">
+            <p style={{ ...S.text, fontWeight: 700 }}>{tt("Versionen")}</p>
+            <ul style={{ ...S.liste, listStyle: "none", paddingInlineStart: 0 }}>
+              {vZeilen.slice(0, 10).map((v) => (
+                <li key={v.version} style={S.versionZeile} data-regel-version={v.version}>
+                  <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
+                  {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-regel-geste="zuruecksetzen"
+                    disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </> : null}
+    </div>
+  );
+}
+
+// styles INLINE, les jetons du Cockpit (aucun CSS partagé)
+const S = Object.freeze({
+  karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
+    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
+  bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
+    border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
+  kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "52px",
+    fontSize: "var(--t-kopf)", fontWeight: 800, textAlign: "start" },
+  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
+  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
+  liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
+  knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
+  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
+  eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
+  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
+});
