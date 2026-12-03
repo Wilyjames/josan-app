@@ -3,6 +3,7 @@
 //  Le VRAI onglet « Abläufe » (AblaufVerwaltung) sous la VRAIE feuille de l'app, dans le cadre de l'équipe (.tb-modul),
 //  clé netz:cockpit_1202 « an » et les clés des blocs du réseau. Client Supabase simulé (aucun réseau).
 //  ?dark=1 html[data-theme=dark] · ?was=zu  « Was ist das hier? » déjà replié · ?leer=1  rien en attente · ?nach=1  r3c « Nachtragen ».
+//  ?ww=1  M9 (03.12) : la clé zwilling:was_waere_1203 « an » (carte « Was wäre, wenn? ») et des affectations dans le Stamm.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -21,7 +22,9 @@ try { localStorage.clear(); if (q.get("was") === "zu") localStorage.setItem(WAS_
 const leer = q.get("leer") === "1";
 // r3d : ?steuern=pause|weiter — le 1er ⏸ / ▶ est refusé (le rouge redit dans la Steuerung, l'Expertenansicht défile), le 2e réussit
 const steuern = q.get("steuern") || "";
-schalterLeserSetzen(() => ({ ...KARTE_NETZ, "netz:cockpit_1202": "an", ...(steuern === "weiter" ? { "netz:echt_fortsetzen_1202": "an" } : {}) }));
+const ww = q.get("ww") === "1";
+schalterLeserSetzen(() => ({ ...KARTE_NETZ, "netz:cockpit_1202": "an", ...(steuern === "weiter" ? { "netz:echt_fortsetzen_1202": "an" } : {}),
+  ...(ww ? { "zwilling:was_waere_1203": "an" } : {}) }));
 window.__rufe = [];
 const DATEN = { tagesbericht_netz_vorschlaege_lesen: leer ? [] : VORSCHLAEGE, netz_leitung_lesen: leer ? { testmodus: false, offen: [], schritte: [], entschieden: [] } : LEITUNG,
   netz_echt_status: steuern === "weiter" ? { echt: false, automatisch: false } : ECHT, netz_steuerung_versionen: steuern === "weiter" ? { ...VERSIONEN, version: 8 } : VERSIONEN,
@@ -41,7 +44,7 @@ const s = document.createElement("style");
 s.textContent = css;
 document.head.appendChild(s);
 const repo = { lesen: async () => M };
-const stamm = { stammLesen: async () => ({ funktionen: F }) };
+const stamm = { stammLesen: async () => ({ funktionen: F, ...(ww ? { zuordnungen: [{ funktion_id: F[0].id, art: "vertretung", gueltig_ab: "2026-01-01", archiviert: false }] } : {}) }) };
 const gesten = { liste: async () => ({ ketten: leer ? [] : LAUFEND }) };
 createRoot(document.getElementById("root")).render(
   <main className="content">

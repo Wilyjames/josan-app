@@ -25,6 +25,8 @@ import { berlinTag } from "../../../lib/dates.js";
 import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
 import { leitungFehler } from "../netzLeitung.js";
 import { steuerungFehler } from "../netzSteuerung.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
+import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 
 export const WAS_SPEICHER = "josan:netz-cockpit-1202:was";   // « offen » | « zu » (navigateur seul ; une commodité)
@@ -69,7 +71,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
 /** @param {{ modelle?, funktionen?, laufend?, laufendFehler?, ich?, gesten?, onNeuLaden?, onExperten?, onHinweisWeg?, expertenOffen?,
  *   an?: { netz?, leitung?, steuerung?, echt?, einstufung? }, netzRepo?, leitungRepo?, steuerungRepo?, einstufungRepo?, start?, jetzt? }} props
  *  `an` : les clés des blocs d'aujourd'hui (l'onglet les lit ; bancs). `start` : les lectures d'ouverture (bancs : aucune lecture). */
-export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, ich = {}, gesten = null,
+export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, zuordnungen = null, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
   steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, start = null, jetzt = null } = {}) {
   const basis = useId();
@@ -363,6 +365,8 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </ul>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-lohn="">{tt(T.lohn)}</p>
       </div>
+      {an.wasWaere === true && an.steuerung === true ? <WasWaereKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend}
+        zuordnungen={zuordnungen} heute={heute} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) */}
 
       {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic="⏸️"
         onOk={pausieren} onAbbrechen={() => setFrage(null)} /> : null}
@@ -409,6 +413,71 @@ function HilfeBlatt({ titel, okLabel, onZu }) {
         <div className="m-actions">
           <button ref={ok} type="button" className="btn-prim" onClick={() => onZu()}>{okLabel}</button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** M9 (03.12) zwilling-was-waere : « Was wäre, wenn? » — trois scénarios, calculés AU CLIC (jamais au rendu), en mémoire : rien
+ *  n'est écrit, rien n'est lu de neuf (les modèles, fonctions, dossiers et affectations que l'onglet a déjà). Classes et styles du
+ *  Cockpit seulement. Aucun nom de personne : des fonctions. */
+function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
+  const basis = useId();
+  const [art, setArt] = useState(null);   // ausfall | ereignis | mehr
+  const [ein, setEin] = useState({ funktion: "", ab: "0", tage: "10", ereignis: "", ablauf: "", anzahl: "5" });
+  const [ergebnis, setErgebnis] = useState(null);
+  const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
+  const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
+  const ereignisse = useMemo(() => (art === "ereignis" ? ereignisListe(modelle) || [] : []), [art, modelle]);
+  const setze = (k) => (e) => { setEin((x) => ({ ...x, [k]: e.target.value })); setErgebnis(null); };
+  const waehle = (a) => { setArt(a); setErgebnis(null); };
+  const rechnen = () => {
+    if (art === "ausfall") setErgebnis(ausfallSzenario({ modelle, funktionen, laufend, zuordnungen, funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ab, tage: ein.tage, heute }));
+    else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute }));
+    else if (art === "mehr") setErgebnis(mehrSzenario({ modelle, funktionen, laufend, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
+  };
+  const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const zahlFeld = (k, min, max) => <input className="tb-feld-text" type="number" inputMode="numeric" min={min} max={max} name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-wasw-feld={k} />;
+  const wahl = (k, optionen) => (
+    <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={ein[k] || (optionen[0] || {}).id || ""} onChange={setze(k)} data-wasw-feld={k}>
+      {optionen.map((o) => <option key={o.id} value={o.id}>{o.name || o.text}</option>)}
+    </JosanWahl>);
+  const zeilen = ergebnis && ergebnis.gueltig ? ergebnis.zeilen : [];
+  return (
+    <div style={S.karte} data-cockpit="was-waere">
+      <h3 style={S.h}>🔮 {tt(WW.titel)}</h3>
+      <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(WW.was)}</p>
+      <div style={{ display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
+        {["ausfall", "ereignis", "mehr"].map((a) => (
+          <div key={a} style={{ display: "grid", gap: "var(--sp-1)", alignContent: "start", minWidth: 0 }}>
+            <button type="button" className={art === a ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} aria-pressed={art === a}
+              data-wasw-szenario={a} onClick={() => waehle(a)}>{WW[a].ic} {tt(WW[a].text)}</button>
+            <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(WW[a].unter)}</p>
+          </div>
+        ))}
+      </div>
+      {art ? (
+        <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-wasw-form={art}>
+          {art === "ausfall" ? <>{feld("Welche Funktion fehlt?", wahl("funktion", aktiveF))}{feld("Ab in … Tagen", zahlFeld("ab", 0, WAS_WAERE_MAX_TAGE))}{feld("Wie viele Tage?", zahlFeld("tage", 1, WAS_WAERE_MAX_TAGE))}</> : null}
+          {art === "ereignis" && ereignisse.length ? <>{feld("Was passiert?", wahl("ereignis", ereignisse))}{feld("In … Tagen", zahlFeld("ab", 0, WAS_WAERE_MAX_TAGE))}</> : null}
+          {art === "ereignis" && !ereignisse.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-leer="">{tt(WW.kein_ereignis)}</p> : null}
+          {art === "mehr" ? <>{feld("Welcher Ablauf?", wahl("ablauf", aktiveM))}{feld("Wie viele mehr?", zahlFeld("anzahl", 1, WAS_WAERE_MAX_MEHR))}</> : null}
+          <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={art === "ereignis" && !ereignisse.length} onClick={rechnen}>▶ {tt(WW.rechnen)}</button>
+        </div>
+      ) : null}
+      <div aria-live="polite" aria-atomic="true">
+        {ergebnis && !ergebnis.gueltig ? <p className="tb-fehler" data-wasw-fehler="">{tt("Bitte die Angaben prüfen.")}</p> : null}
+        {ergebnis && ergebnis.gueltig ? (
+          <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-wasw-ergebnis={art}>
+            <p style={S.satz} data-wasw-satz="">{ergebnis.satz}</p>
+            {zeilen.length ? <ul style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)" }} data-wasw-liste="">
+              {zeilen.slice(0, WAS_WAERE_LISTE).map((z, i) => <li key={i} style={S.text}>{z.text}</li>)}
+            </ul> : null}
+            {zeilen.length > WAS_WAERE_LISTE ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-weitere="">… {tt(WW.weitere)} ({zeilen.length - WAS_WAERE_LISTE})</p> : null}
+            {ergebnis.nichtGelesen.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-nicht-gelesen="">{tt(WW.nicht_gelesen)}: {ergebnis.nichtGelesen.join(", ")}</p> : null}
+            <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(WW.annahme)}</p>
+          </div>
+        ) : null}
       </div>
     </div>
   );

@@ -635,3 +635,12 @@ export const NETZ_VORSCHLAEGE_FOLGEN_SCHALTER = "netz:vorschlaege_folgen_1202";
 export function netzVorschlaegeFolgenAn() {
   try { return tagesberichtNetzAn() && schalterAn(NETZ_VORSCHLAEGE_FOLGEN_SCHALTER) === true; } catch { return false; }
 }
+
+/** M9 (03.12) zwilling-was-waere : « WAS WÄRE, WENN? » DANS LE COCKPIT — clé CLIENT seule `zwilling:was_waere_1203` (aucune
+ *  migration ne la lit), en plus de `tagesbericht:netz` ; la carte suit le droit de la Steuerung (Leitung / GF). AN : sous
+ *  « So entscheidet das Netz », trois scénarios calculés au clic, en mémoire (wasWaere.js : rien d'écrit, rien lu de neuf).
+ *  AUS : le Cockpit d'hier, octet pour octet. docs/schalter/zwilling-was-waere-1203.md (hier : sans) */
+export const WAS_WAERE_SCHALTER = "zwilling:was_waere_1203";
+export function wasWaereAn() {
+  try { return tagesberichtNetzAn() && schalterAn(WAS_WAERE_SCHALTER) === true; } catch { return false; }
+}
