@@ -644,3 +644,9 @@ export const WAS_WAERE_SCHALTER = "zwilling:was_waere_1203";
 export function wasWaereAn() {
   try { return tagesberichtNetzAn() && schalterAn(WAS_WAERE_SCHALTER) === true; } catch { return false; }
 }
+/** W-2 R1 (M3) : la garde PAR RÔLE de la carte, côté client — le même juge que l'écran Leitung (la vue Team n'est montée que
+ *  pour istAdmin = sonder.vollzugriff, GF et Administration ; au serveur, tagesbericht_ablauf_konto() = 'leitung' : les mêmes).
+ *  Une clé (an.steuerung) ne suffit plus : sans profil Leitung, la carte n'existe pas. */
+export function wasWaereDarf(drole) {
+  try { return istProfil(drole) && istAdmin(drole) === true; } catch { return false; }
+}

@@ -15,7 +15,9 @@ import { zeichnen, zuruecksetzen, abbauen, ruhe } from "../../einsatzsteuerung/_
 import NetzCockpit from "../components/NetzCockpit.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { _bancNetzClientSetzen } from "../netzVorschlaege.js";
-import { WAS_WAERE_SCHALTER, wasWaereAn } from "../schalter.js";
+import { WAS_WAERE_SCHALTER, wasWaereAn, wasWaereDarf } from "../schalter.js";
+import { DRAHT_VORSCHLAEGE } from "../../../lib/zwilling/drahtVorschlaege.js";
+import { simuliereSignal } from "../../../lib/zwilling/ablaufNetz.js";
 import * as WW from "../wasWaere.js";
 import { ausfallSzenario, ereignisSzenario, ereignisListe, mehrSzenario, vertretungZahl } from "../wasWaere.js";
 import { LEITUNG, VERSIONEN, ECHT, KARTE_NETZ, JETZT } from "./_netz-cockpit-daten.js";
@@ -205,5 +207,89 @@ describe("⑥ schalter", () => {
       schalterLeserSetzen(k === null ? null : () => k);
       expect(wasWaereAn(), JSON.stringify(k)).toBe(false);
     }
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑦ W-2 (revue M3, 03.12) : B1, R1–R6
+// ------------------------------------------------------------
+describe("⑦ W-2", () => {
+  // des modèles INVENTÉS, une étape chacun, aux ids du câblage RÉEL (DRAHT_VORSCHLAEGE)
+  const QM = ["qualitaet_baustelle", "nichtkonformitaet", "unterweisung_schulung", "prozess_verbesserung", "audit_probe"]
+    .map((id, i) => ({ id, name: `Ablauf ${id}`, schritte: [{ nr: 1, funktion_id: "qm", titel: `S${i}`, frist_werktage: 1 }] }));
+  const zaehle = (r) => r.zeilen.reduce((n, z) => { const id = z.text.match(/\(Ablauf (\w+)\)$/)[1]; n[id] = (n[id] || 0) + 1; return n; }, {});
+
+  it("B1 : câblage RÉEL — UNE arête meldet par ende:X ; nichtkonformitaet → ses trois suites, chacune UNE fois", () => {
+    const netz = WW.simNetz(QM, DRAHT_VORSCHLAEGE);
+    const meldet = netz.verknuepfungen.filter((v) => v.art === "meldet").map((v) => `${v.von}>${v.nach}`);
+    expect(new Set(meldet).size).toBe(meldet.length);
+    const liste = ereignisListe(QM, DRAHT_VORSCHLAEGE);
+    const nk = liste.find((e) => e.text === "Ablauf nichtkonformitaet");
+    const r = ereignisSzenario({ modelle: QM, funktionen: F, ereignisId: nk.id, abTag: 0, heute: HEUTE });
+    expect(zaehle(r)).toEqual({ nichtkonformitaet: 1, unterweisung_schulung: 1, prozess_verbesserung: 1, audit_probe: 1 });
+    expect(r.schritte).toBe(4);
+    expect(r.last).toEqual({ qm: 4 });
+    const q = ereignisSzenario({ modelle: QM, funktionen: F, ereignisId: liste.find((e) => e.text === "Ablauf qualitaet_baustelle").id, abTag: 0, heute: HEUTE });
+    expect(zaehle(q)).toEqual({ qualitaet_baustelle: 1, nichtkonformitaet: 1, unterweisung_schulung: 1, prozess_verbesserung: 1, audit_probe: 1 });
+  });
+
+  it("R2 : une étape déjà faite (erledigt / storniert) APRÈS la première ouverte ne coûte aucun jour", () => {
+    const lage = (stand3) => [kette("r2", [{ nr: 1, funktion_id: "einsatzleitung", titel: "A", frist_werktage: 2, stand: "offen" },
+      { nr: 2, funktion_id: "qm", titel: "B", frist_werktage: 20, stand: stand3 }, { nr: 3, funktion_id: "verwaltung", titel: "C", frist_werktage: 1, stand: "wartet" }])];
+    const mit = (stand) => ausfallSzenario({ modelle: M, funktionen: F, laufend: lage(stand), zuordnungen: [], funktionId: "verwaltung", abTag: 0, tage: 10, heute: HEUTE });
+    expect(mit("erledigt").zeilen[0].text).toBe(mit("storniert").zeilen[0].text);
+    // A : 03.12 + 2 j. ouvrés = 07.12 ; B fait : 0 jour (hier : +20) ; C à 07.12 tombe dans l'absence (→ 12.12) : 14.12 + 1 = 15.12
+    expect(mit("erledigt").zeilen[0].text).toBe("Neuer Auftrag: C — Ende 08.12. → 15.12.");
+  });
+
+  it("R3 : le plafond coupe à 500 étapes EXACTEMENT", () => {
+    const st = (n) => Array.from({ length: n }, (_, i) => ({ nr: i + 1, funktion_id: "verwaltung", titel: `s${i}`, frist_werktage: 0, stand: "offen" }));
+    const r = ausfallSzenario({ modelle: M, funktionen: F, laufend: [kette("a", st(499)), kette("b", st(10))], zuordnungen: [], funktionId: "verwaltung", abTag: 0, tage: 60, heute: HEUTE });
+    expect(r.gelesen).toBe(500);
+    expect(r.gekappt).toBe(true);
+    const genau = ausfallSzenario({ modelle: M, funktionen: F, laufend: [kette("a", st(500))], zuordnungen: [], funktionId: "verwaltung", abTag: 0, tage: 60, heute: HEUTE });
+    expect([genau.gelesen, genau.gekappt]).toEqual([500, false]);
+  });
+
+  it("R4 : le plafond est dans la cascade ; charge et fin se lisent sur les 500 montrées", () => {
+    const gross = [{ id: "arbeitsunfall", name: "U", schritte: Array.from({ length: 400 }, (_, i) => ({ nr: i + 1, funktion_id: "einsatzleitung", titel: `u${i}`, frist_werktage: 0 })) },
+      { id: "abwesenheit_ersatz", name: "E", schritte: Array.from({ length: 400 }, (_, i) => ({ nr: i + 1, funktion_id: "qm", titel: `e${i}`, frist_werktage: 0 })) }];
+    const voll = simuliereSignal(WW.simNetz(gross, DRAHT_VORSCHLAEGE), { signal: "draht:F01", am: HEUTE });
+    expect(voll.gekappt).toBeUndefined();
+    const id = ereignisListe(gross, DRAHT_VORSCHLAEGE).find((e) => e.text === "U").id;
+    const r = ereignisSzenario({ modelle: gross, funktionen: F, ereignisId: id, abTag: 0, heute: HEUTE });
+    expect(r.schritte).toBe(500);
+    expect(r.gekappt).toBe(true);
+    expect(Object.values(r.last).reduce((a, b) => a + b, 0)).toBe(500);
+    expect(r.last).toEqual({ einsatzleitung: 400, qm: 100 });
+  });
+
+  it("R5 : une Frist énorme est bornée à 365 jours ouvrés ; le calcul reste instantané", () => {
+    expect([WW.fristBegrenzt(1e6), WW.fristBegrenzt(-3), WW.fristBegrenzt("x"), WW.fristBegrenzt(""), WW.fristBegrenzt(4.7)]).toEqual([365, 0, 0, 0, 4]);
+    const riesig = [{ id: "arbeitsunfall", name: "U", schritte: [{ nr: 1, funktion_id: "qm", titel: "lang", frist_werktage: 1e6 }] }];
+    const t0 = Date.now();
+    const id = ereignisListe(riesig, DRAHT_VORSCHLAEGE).find((e) => e.text === "U").id;
+    const r = ereignisSzenario({ modelle: riesig, funktionen: F, ereignisId: id, abTag: 0, heute: HEUTE });
+    const a = ausfallSzenario({ modelle: riesig, funktionen: F, laufend: [kette("r5", [{ nr: 1, funktion_id: "qm", titel: "lang", frist_werktage: 1e6, stand: "offen" }])],
+      zuordnungen: [], funktionId: "qm", abTag: 0, tage: 5, heute: HEUTE });
+    expect(Date.now() - t0).toBeLessThan(1500);
+    expect(r.ende < "2028-12-31").toBe(true);
+    expect(a.ende < "2028-12-31").toBe(true);
+    expect(riesig[0].schritte[0].frist_werktage).toBe(1e6);   // l'original n'est pas touché
+  });
+
+  it("R6 : la liste des faits n'est passée au calcul qu'ouverte ; « ab » vide = heute (0), dit dans le champ", () => {
+    const vide = ausfallSzenario({ modelle: M, funktionen: F, laufend: LAUFEND, zuordnungen: [], funktionId: "verwaltung", abTag: "", tage: 10, heute: HEUTE });
+    expect(vide.von).toBe(HEUTE);
+    const el = createElement(NetzCockpit, { modelle: M, funktionen: F, laufend: LAUFEND, zuordnungen: [], an: { ...AN, wasWaere: true }, jetzt: JETZT, start: START });
+    let r = zeichnen(el);
+    knopf(r, "data-wasw-szenario", "ausfall").props.onClick(); r = zeichnen(el);
+    const ab = r.finde((k) => k.tag === "input" && k.props["data-wasw-feld"] === "ab")[0];
+    expect([ab.props.value, ab.props.placeholder]).toEqual(["", "heute"]);
+  });
+
+  it("R1 : la garde par rôle — Leitung (sonder.vollzugriff : GF) oui ; un autre profil, rien, quelle que soit la clé", () => {
+    expect(wasWaereDarf("chefin")).toBe(true);
+    for (const d of ["einsatzleiter", "verwaltung", "qm", "lohn", "", null, undefined, "x"]) expect(wasWaereDarf(d), String(d)).toBe(false);
   });
 });

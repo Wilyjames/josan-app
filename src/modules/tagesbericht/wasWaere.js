@@ -26,6 +26,7 @@ export const WAS_WAERE_MAX_TAGE = 60;
 export const WAS_WAERE_MAX_SCHRITTE = 500;
 export const WAS_WAERE_MAX_MEHR = 50;
 export const WAS_WAERE_LISTE = 12;   // lignes montrées sous la phrase ; le reste : « und n weitere »
+export const WAS_WAERE_MAX_FRIST = 365;   // W-2 R5 (M3) : une Frist hors bornes (1e6) gelait le clic ~8 s dans werktagePlus
 
 const text = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
@@ -37,6 +38,11 @@ export const kurzDatum = (tag) => (TAG.test(text(tag)) ? `${tag.slice(8, 10)}.${
 const fname = (funktionen, id) => (liste(funktionen).find((f) => f.id === id) || {}).name || id;
 const aname = (modelle, id) => (liste(modelle).find((m) => m.id === id) || {}).name || "ein Ablauf";
 const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+/** W-2 R5 : la Frist d'une étape, bornée 0..365 jours ouvrés (vide, négatif, texte : 0). */
+export const fristBegrenzt = (v) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? Math.min(n, WAS_WAERE_MAX_FRIST) : 0; };
+/** W-2 R5 : les modèles avec des Fristen bornées (copie ; l'original n'est pas touché). */
+const modelleBegrenzt = (modelle) => liste(modelle).map((m) => (m && Array.isArray(m.schritte)
+  ? { ...m, schritte: m.schritte.map((s) => (s ? { ...s, frist_werktage: fristBegrenzt(s.frist_werktage) } : s)) } : m));
 
 export const WAS_WAERE_TEXT = Object.freeze({
   titel: "Was wäre, wenn?",
@@ -72,7 +78,8 @@ function planDossier(lage, heute, aus) {
   const betroffen = [];
   for (let i = i0; i < zeilen.length; i += 1) {
     const s = zeilen[i];
-    const frist = Math.max(0, Math.floor(Number(s.frist_werktage) || 0));
+    if (i > i0 && FERTIG.has(s.stand)) continue;   // W-2 R2 : une étape déjà faite (ou stornée) après la première ouverte ne coûte rien
+    const frist = fristBegrenzt(s.frist_werktage);
     let beginn = d;
     const termin = i === i0 ? text(s.aufgabe && s.aufgabe.deadline).slice(0, 10) : "";
     let faellig = TAG.test(termin) && termin >= heute ? werktagePlus(termin, 0) : werktagePlus(beginn, frist);
@@ -105,13 +112,17 @@ export function ausfallSzenario({ modelle = null, funktionen = null, laufend = n
   const fn = fname(funktionen, fid);
 
   const zeilen = [];
-  let schritte = 0; let ablaeufe = 0; let ende = null; let gezaehlt = 0;
+  let schritte = 0; let ablaeufe = 0; let ende = null; let gezaehlt = 0; let gekappt = false;
   for (const { kette, lage } of liste(laufend)) {
     if (!kette || kette.abgebrochen) continue;
-    if (gezaehlt >= WAS_WAERE_MAX_SCHRITTE) break;
-    gezaehlt += liste(lage).length;
-    const ohne = planDossier(lage, heute, null);
-    const mit = planDossier(lage, heute, aus);
+    // W-2 R3 : le plafond coupe à 500 étapes EXACTEMENT (hier : contrôlé avant d'ajouter un dossier entier → jusqu'à 499 + n)
+    const rest = WAS_WAERE_MAX_SCHRITTE - gezaehlt;
+    if (rest <= 0) { gekappt = true; break; }
+    const teil = liste(lage).slice(0, rest);
+    if (teil.length < liste(lage).length) gekappt = true;
+    gezaehlt += teil.length;
+    const ohne = planDossier(teil, heute, null);
+    const mit = planDossier(teil, heute, aus);
     if (!ohne || !mit || !mit.betroffen.length) continue;
     schritte += mit.betroffen.length; ablaeufe += 1;
     if (!ende || mit.ende > ende) ende = mit.ende;
@@ -121,7 +132,7 @@ export function ausfallSzenario({ modelle = null, funktionen = null, laufend = n
       ? `${name}: ${was} — die Vertretung übernimmt, Ende bleibt ${kurzDatum(ohne.ende)}`
       : `${name}: ${was} — Ende ${kurzDatum(ohne.ende)} → ${kurzDatum(mit.ende)}` });
   }
-  const wirkung = Array.isArray(modelle) && modelle.length ? ausfallWirkung(netzBauen({ ablaeufe: modelle }), fid) : null;
+  const wirkung = Array.isArray(modelle) && modelle.length ? ausfallWirkung(netzBauen({ ablaeufe: modelleBegrenzt(modelle) }), fid) : null;
   if (!wirkung) nichtGelesen.push("Abläufe");
   const modelleMit = wirkung ? wirkung.betroffen.length : null;
 
@@ -135,7 +146,7 @@ export function ausfallSzenario({ modelle = null, funktionen = null, laufend = n
   zusatz.push({ text: vertretung === null ? `Vertretung: ${WAS_WAERE_TEXT.nicht_gelesen}`
     : vertretung > 0 ? `Vertretung für ${fn}: ja (${vertretung})` : `Vertretung für ${fn}: keine eingetragen` });
   if (modelleMit !== null) zusatz.push({ text: `${mehrzahl(modelleMit, "Ablauf hat", "Abläufe haben")} einen Schritt bei ${fn} (auch künftige Starts warten dann).` });
-  return { gueltig: true, satz, zeilen: [...zeilen, ...zusatz], nichtGelesen, von, bis, ende, schritte, ablaeufe, gedeckt, vertretung, modelleMit };
+  return { gueltig: true, satz, zeilen: [...zeilen, ...zusatz], nichtGelesen, von, bis, ende, schritte, ablaeufe, gedeckt, vertretung, modelleMit, gekappt, gelesen: gezaehlt };
 }
 
 // ------------------------------------------------------------
@@ -158,41 +169,46 @@ export function ereignisListe(modelle, draehte = DRAHT_VORSCHLAEGE) {
 }
 
 /** Le réseau de simulation : un fait choisi démarre SON Ablauf seulement (« draht:<id> ») ; la fin d'un Ablauf démarre la suite
- *  du câblage (« ende:<ablauf> ») ; aucun lien de paie. */
-function simNetz(modelle, draehte) {
+ *  du câblage (« ende:<ablauf> ») ; aucun lien de paie. Fristen bornées (R5). Exporté pour le banc (W-2 B1). */
+export function simNetz(modelle, draehte = DRAHT_VORSCHLAEGE) {
   const v = [];
+  const gemeldet = new Set();   // W-2 B1 (M3) : UNE arête « meldet » par ende:X — hier une par fil, d'où une cascade comptée 2 ou 3 fois
   for (const d of liste(draehte)) {
     if (d.wirkung !== "startet" || liste(d.schutz).includes("paie")) continue;
     const von = text(d.von);
     if (QUELLEN_EREIGNIS.includes(von.split(":")[0])) v.push({ art: "startet", von: `draht:${d.id}`, nach: d.nach });
     else if (von.startsWith("ende:")) {
-      v.push({ art: "meldet", von: von.slice(5), nach: von });
+      if (!gemeldet.has(von)) { gemeldet.add(von); v.push({ art: "meldet", von: von.slice(5), nach: von }); }
       v.push({ art: "startet", von, nach: d.nach });
     }
   }
-  return netzBauen({ ablaeufe: modelle, verknuepfungen: v });
+  return netzBauen({ ablaeufe: modelleBegrenzt(modelle), verknuepfungen: v });
 }
 
-export function ereignisSzenario({ modelle = null, funktionen = null, draehte = DRAHT_VORSCHLAEGE, ereignisId, abTag = 0, heute } = {}) {
+export function ereignisSzenario({ modelle = null, funktionen = null, draehte = DRAHT_VORSCHLAEGE, ereignisId, abTag = 0, heute, ereignisse = null } = {}) {
   const ab = zahl(abTag, 0, WAS_WAERE_MAX_TAGE);
   if (!TAG.test(text(heute)) || ab === null || !text(ereignisId)) return { gueltig: false, grund: "eingabe" };
   if (!Array.isArray(modelle) || !modelle.length) {
     return { gueltig: true, satz: `Die Abläufe sind ${WAS_WAERE_TEXT.nicht_gelesen}.`, zeilen: [], nichtGelesen: ["Abläufe"] };
   }
-  const wahl = (ereignisListe(modelle, draehte) || []).find((e) => e.id === text(ereignisId));
+  const wahl = (Array.isArray(ereignisse) ? ereignisse : ereignisListe(modelle, draehte) || []).find((e) => e.id === text(ereignisId));   // W-2 R6 : la liste déjà faite à l'ouverture
   if (!wahl) return { gueltig: false, grund: "eingabe" };
   const am = werktagePlus(berlinTagPlus(heute, ab), 0);
-  const r = simuliereSignal(simNetz(modelle, draehte), { signal: `draht:${wahl.id}`, am });
+  // W-2 R4 (M3) : le plafond est DANS le calcul (maxZeilen : la cascade s'arrête à 500) ; charge et fin se lisent sur ces 500
+  const r = simuliereSignal(simNetz(modelle, draehte), { signal: `draht:${wahl.id}`, am, maxZeilen: WAS_WAERE_MAX_SCHRITTE });
   if (!r.gueltig) return { gueltig: false, grund: r.grund };
   const schritte = r.zeitlinie.slice(0, WAS_WAERE_MAX_SCHRITTE);
   const ablaeufe = new Set(schritte.map((z) => z.ablauf)).size;
-  const last = Object.entries(r.last).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const lastMap = {};
+  for (const z of schritte) if (z.stand === "geplant") lastMap[z.funktion_id] = (lastMap[z.funktion_id] || 0) + 1;
+  const endeTag = schritte.reduce((m, z) => ((z.faellig || z.tag) > m ? z.faellig || z.tag : m), am);
+  const last = Object.entries(lastMap).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const meist = last.length ? `${fname(funktionen, last[0][0])} (${mehrzahl(last[0][1], "Schritt", "Schritte")})` : "";
   const satz = !schritte.length ? `Wenn am ${kurzDatum(am)} «${wahl.text}» passiert, startet kein Ablauf.`
-    : `Wenn am ${kurzDatum(am)} «${wahl.text}» passiert, laufen ${mehrzahl(ablaeufe, "Ablauf", "Abläufe")} mit ${mehrzahl(schritte.length, "Schritt", "Schritten")}; fertig am ${kurzDatum(r.ende)}${meist ? ` Am meisten Arbeit: ${meist}.` : ""}`;
+    : `Wenn am ${kurzDatum(am)} «${wahl.text}» passiert, laufen ${mehrzahl(ablaeufe, "Ablauf", "Abläufe")} mit ${mehrzahl(schritte.length, "Schritt", "Schritten")}; fertig am ${kurzDatum(endeTag)}${meist ? ` Am meisten Arbeit: ${meist}.` : ""}`;
   const zeilen = schritte.map((z) => ({ text: `${kurzDatum(z.tag)} ${fname(funktionen, z.funktion_id)}: ${z.titel || `Schritt ${z.nr}`} (${aname(modelle, z.ablauf)})` }));
-  return { gueltig: true, satz, zeilen, nichtGelesen: [], am, ende: r.ende, schritte: schritte.length, ablaeufe,
-    last: Object.fromEntries(last), gekappt: r.zeitlinie.length > schritte.length };
+  return { gueltig: true, satz, zeilen, nichtGelesen: [], am, ende: endeTag, schritte: schritte.length, ablaeufe,
+    last: Object.fromEntries(last), gekappt: !!r.gekappt || r.zeitlinie.length > schritte.length };
 }
 
 // ------------------------------------------------------------

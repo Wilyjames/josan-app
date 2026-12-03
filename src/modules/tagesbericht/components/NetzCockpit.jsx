@@ -424,20 +424,22 @@ function HilfeBlatt({ titel, okLabel, onZu }) {
 function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
   const basis = useId();
   const [art, setArt] = useState(null);   // ausfall | ereignis | mehr
-  const [ein, setEin] = useState({ funktion: "", ab: "0", tage: "10", ereignis: "", ablauf: "", anzahl: "5" });
+  const [ein, setEin] = useState({ funktion: "", ab: "", tage: "10", ereignis: "", ablauf: "", anzahl: "5" });
   const [ergebnis, setErgebnis] = useState(null);
   const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
   const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
+  // W-2 R6 : la liste des faits se calcule à l'OUVERTURE du scénario ② seulement (pas à chaque rendu du Cockpit), et le clic la réutilise
   const ereignisse = useMemo(() => (art === "ereignis" ? ereignisListe(modelle) || [] : []), [art, modelle]);
   const setze = (k) => (e) => { setEin((x) => ({ ...x, [k]: e.target.value })); setErgebnis(null); };
   const waehle = (a) => { setArt(a); setErgebnis(null); };
   const rechnen = () => {
     if (art === "ausfall") setErgebnis(ausfallSzenario({ modelle, funktionen, laufend, zuordnungen, funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ab, tage: ein.tage, heute }));
-    else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute }));
+    else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute, ereignisse }));
     else if (art === "mehr") setErgebnis(mehrSzenario({ modelle, funktionen, laufend, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
   };
   const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
-  const zahlFeld = (k, min, max) => <input className="tb-feld-text" type="number" inputMode="numeric" min={min} max={max} name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-wasw-feld={k} />;
+  const zahlFeld = (k, min, max) => <input className="tb-feld-text" type="number" inputMode="numeric" min={min} max={max} name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-wasw-feld={k}
+    {...(k === "ab" ? { placeholder: tt("heute") } : {})} />;   // W-2 : « ab » vide = 0 = heute (accepté par M3), dit dans le champ
   const wahl = (k, optionen) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={ein[k] || (optionen[0] || {}).id || ""} onChange={setze(k)} data-wasw-feld={k}>
       {optionen.map((o) => <option key={o.id} value={o.id}>{o.name || o.text}</option>)}

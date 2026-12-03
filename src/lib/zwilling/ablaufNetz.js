@@ -193,7 +193,7 @@ export const SIM_MAX_TIEFE = 6;
  *  · une fonction de `ausfall` ne porte rien sur la période : son étape BLOQUE, la suite de l'Ablauf attend ;
  *  · un cycle n'est jamais rejoué (P5) : il est nommé et la branche s'arrête.
  */
-export function simuliereSignal(netz, { signal, am, ausfall = [], tiefe = SIM_MAX_TIEFE } = {}) {
+export function simuliereSignal(netz, { signal, am, ausfall = [], tiefe = SIM_MAX_TIEFE, maxZeilen = Infinity } = {}) {   // M9 (03.12) W-2 R4 : `maxZeilen` (défaut : sans plafond, comme hier) — la cascade s'arrête net au plafond, `gekappt` le dit
   const start = text(am);
   const typ = text(signal);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !typ) return { gueltig: false, grund: "signal_oder_datum_fehlt" };
@@ -207,16 +207,20 @@ export function simuliereSignal(netz, { signal, am, ausfall = [], tiefe = SIM_MA
   const blockiert = [];
   const kreise = [];
   const signale = [{ signal: typ, am: start, ebene: 0, regel }];
+  const max = Number.isFinite(Number(maxZeilen)) && Number(maxZeilen) >= 0 ? Math.floor(Number(maxZeilen)) : Infinity;
+  let gekappt = false;
 
   const laufe = (sig, tag, ebene, pfad) => {
     if (ebene >= Math.max(1, Number(tiefe) || SIM_MAX_TIEFE)) return;
     for (const id of startetVon(netz, sig)) {
+      if (gekappt) return;
       const a = ablaeufe.get(id);
       if (!a || a.archiviert) continue;
       if (pfad.includes(id)) { kreise.push([...pfad, id]); continue; }
       let d = werktagePlus(tag, 0);
       let gestoppt = false;
       for (const s of a.schritte) {
+        if (zeitlinie.length >= max) { gekappt = true; return; }
         const beginn = d;
         if (aus.has(s.funktion_id)) {
           blockiert.push({ ablauf: id, nr: s.nr, funktion_id: s.funktion_id, ab: beginn, ebene });
@@ -242,7 +246,7 @@ export function simuliereSignal(netz, { signal, am, ausfall = [], tiefe = SIM_MA
   const ende = zeitlinie.reduce((m, z) => ((z.faellig || z.tag) > m ? z.faellig || z.tag : m), start);
   return {
     gueltig: true, signal: typ, am: start, regel, zeitlinie, signale, blockiert, kreise, last,
-    ende, schreibt: false,
+    ende, schreibt: false, ...(gekappt ? { gekappt: true } : {}),
     annahmen: ["vorschlag_angenommen", "frist_eingehalten", "ausfall_ganzer_zeitraum", "kein_kreis_wiederholt"],
   };
 }

@@ -25,11 +25,21 @@ liegen; spätestes Ende: 16.12. »), darunter höchstens 12 Zeilen (« und weite
   Vertretung wird **gezählt**, nie genannt).
 - Keine Personennamen: es wird in Funktionen gesprochen. Kein Lohn: ein Fakt mit Schutz « paie » wird nicht angeboten;
   kein Lohncode.
-- Obergrenzen: 60 Tage, 500 Schritte gelesen, 50 Abläufe mehr.
+- Obergrenzen: 60 Tage, 500 Schritte gelesen (genau 500, auch mitten in einem Ablauf), 50 Abläufe mehr; die Kaskade von
+  Szenario ② hält bei 500 Schritten an, Last und Ende werden auf diesen 500 gerechnet; eine Frist zählt höchstens 365 Werktage.
+- **Rolle** (W-2 R1): die Karte erscheint nur für die Leitung (`wasWaereDarf`: `sonder.vollzugriff` — GF und Administration,
+  derselbe Richter wie die Team-Ansicht und `tagesbericht_ablauf_konto() = 'leitung'` am Server); ein Schlüssel allein genügt nicht.
+- « Ab in … Tagen » leer = heute (0), im Feld als « heute » angezeigt.
+
+## W-2 (Review M3, 03.12)
+B1: eine einzige `meldet`-Kante je `ende:X` (vorher eine je Draht: die Folgen von `nichtkonformitaet` zählten dreifach);
+Bank auf der ECHTEN Verdrahtung. R2: erledigte / stornierte Schritte nach dem ersten offenen kosten keinen Tag. R3: Schnitt bei
+genau 500. R4: Obergrenze in der Kaskade (`simuliereSignal`, Option `maxZeilen`, Standard ohne Grenze). R5: Frist 0..365.
+R6: die Ereignisliste wird nur beim Öffnen von ② gerechnet und beim Klick wiederverwendet.
 
 ## Code
 `src/modules/tagesbericht/wasWaere.js` (rein), `NetzCockpit.jsx` (`WasWaereKarte`), `AblaufVerwaltung.jsx` (gibt die
-Zuordnungen nur unter AN weiter), `schalter.js` (`WAS_WAERE_SCHALTER`, `wasWaereAn`).
+Zuordnungen nur unter AN weiter), `schalter.js` (`WAS_WAERE_SCHALTER`, `wasWaereAn`, `wasWaereDarf`), `lib/zwilling/ablaufNetz.js` (`maxZeilen`).
 
 ## AUS
 Keine Karte, kein Prop, das Cockpit von gestern Byte für Byte.
