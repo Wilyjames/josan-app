@@ -226,6 +226,10 @@ describe("④ paie : rien ne bouge ; un Ja sur une proposition paie ne touche ni
 });
 
 describe("⑤ netz_automatik_heute", () => {
+  // les gestes et propositions de ces cas sont horodatés à l'heure RÉELLE (now()) : « aujourd'hui » = le jour réel de Berlin
+  // (sinon le banc rougit dès que le jour réel n'est plus le 02.12) ; le cas R2 repose tb.heute sur le 02.12 lui-même
+  beforeAll(async () => { await q("select set_config('tb.heute', ((now() at time zone 'Europe/Berlin')::date)::text, false)"); });
+  afterAll(async () => { await q("select set_config('tb.heute', '2026-12-02', false)"); });
   it("Leitung seule, clé AN : des nombres (gestes du moteur, propositions faites, étapes suivies)", async () => {
     const r = await als("chefin", "select public.netz_automatik_heute() r");
     expect(Object.keys(r).sort()).toEqual(["laeuft", "motor_heute", "vorschlaege_heute"]);
@@ -251,6 +255,7 @@ describe("⑤ netz_automatik_heute", () => {
     expect((await als("chefin", "select public.netz_automatik_heute() r")).laeuft).toBe(motor);
   });
   it("R2 : le jour de Berlin en intervalle — 00:30 à Berlin compte, 23:30 la veille non", async () => {
+    await q("select set_config('tb.heute', '2026-12-02', false)");
     const n0 = (await als("chefin", "select public.netz_automatik_heute() r")).vorschlaege_heute;
     for (const [an, t] of [["urlaub:r2a", "2026-12-01T23:30:00Z"], ["urlaub:r2b", "2026-12-01T22:30:00Z"], ["urlaub:r2c", "2026-12-02T23:30:00Z"]]) {
       const id = await vorschlag("melden", "urlaub_antrag", 1, an, "glocke:abwesenheit_antrag");
