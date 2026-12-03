@@ -5,7 +5,7 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 ## Tableau
 | lot | clé (AUS) | branche | tête | état | migrations |
 |---|---|---|---|---|---|
-| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | c7243641f7 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
+| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | d4168d8f02 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
 | R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 15ec8b720d | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | ef0d66cf24 | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
 | **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | 1abcfeace | bancs combinés verts, build 0 | 20261203100000 seule |
@@ -185,3 +185,7 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
   netzLeitstand.js inchangé). Bancs : qv2 15/15 · -aus 2/2 · -pglite 2/2 · -browser 2/2 · audit-schirm-rendu 564/564 · build 0. Captures refaites.
 - 04.12 — **Lot S ouvert** (fenêtre libérée par QV-2) : m10/zw-signal-schwelle-1204 = 35e5c3b641 + R @15ec8b720d (63d1396bc), clé
   zwilling:signal_schwelle_1204, réserve 20261204100000–100090 (à confirmer par M3). Fenêtres actives : L, R (revue), P, S.
+- 04.12 — **L r4 @d4168d8f02** : base prod 35e5c3b641 fusionnée (5a014ca88 ; empreinte AUS rejouée sur 35e5c3b641 : 4 md5 identiques) ;
+  rép. 3 : délais Lohn/Geld gardés, étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » ; R4 : borne basse 0 (Frist 0 + médiane 0 =
+  rien) ; tutoiement vérifié. Bancs : lernen 19/19 · -aus 9/9 · -browser 1/1 · audit-schirm-rendu 563/563 · eslint 0 · build 0. Captures refaites.
+  Conséquence transmise à la fenêtre R : accepter une Frist 0–30 (était 1–30).
