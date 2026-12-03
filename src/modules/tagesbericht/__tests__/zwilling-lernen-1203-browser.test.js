@@ -91,7 +91,7 @@ describe("ZWILLING · Das Netz lernt — Chromium, 390/1280 × clair/sombre", ()
       if (m.schwach.length) fehler.push(`${name}: contraste ${m.schwach.join(" | ")}`);
       if (m.gemessen < 10) fehler.push(`${name}: trop peu de textes mesurés (${m.gemessen})`);
       if (m.rufe.length !== vorher) fehler.push(`${name}: appel réseau au clic ${JSON.stringify(m.rufe.slice(vorher))}`);
-      expect(m.text).toContain("Frist 3 Werktage → 5 Werktage (Median 5 Werktagen aus 9 erledigten Schritten, letzte 30 Tage)");
+      expect(m.text).toContain("Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage)");
       const meldung = await page.$eval("[data-lern-meldung]", (e) => e.dataset.lernMeldung);
       const entwuerfe = await page.evaluate(() => window.__entwuerfe);
       if (hoerer === "1") {

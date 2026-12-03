@@ -218,7 +218,7 @@ export const LERN_TEXT = Object.freeze({
 });
 
 export function fristZeile(z) {
-  return `${wo(z)}: Frist ${wt(z.alt)} → ${wt(z.neu)} (Median ${wtDat(z.beleg.median_wt)} aus ${faelle(z.beleg.n)}, letzte ${z.beleg.tage} Tage)`;
+  return `${wo(z)}: Frist ${wt(z.alt)} → ${wt(z.neu)} (Median ${wt(z.beleg.median_wt)} aus ${faelle(z.beleg.n)}, letzte ${z.beleg.tage} Tage)`;
 }
 export function eskalationZeile(z) {
   return `${wo(z)}: nur ${z.anteil} % in der Frist (${z.beleg.mit_frist} mit Frist, letzte ${z.beleg.tage} Tage) → Entwurf: ${z.paliers.map((p) => PALIER_WORT[p] || p).join(" → ")}`;

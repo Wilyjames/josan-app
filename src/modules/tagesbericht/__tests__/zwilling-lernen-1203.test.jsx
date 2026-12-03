@@ -31,7 +31,7 @@ describe("① (a) délais depuis la médiane mesurée", () => {
     expect(r.gelesen).toBe(true);
     expect(ids(r)).toEqual(["baustelle_vorbereiten#1", "monatsabschluss_lohn#1", "auslagen#3"]);
     expect(r.liste.map((z) => [z.alt, z.neu])).toEqual([[3, 5], [2, 4], [2, 1]]);
-    expect(fristZeile(r.liste[0])).toBe("Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktagen aus 9 erledigten Schritten, letzte 30 Tage)");
+    expect(fristZeile(r.liste[0])).toBe("Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage)");
     expect(r.liste[0].entwurf).toEqual({ art: "frist", ablaufId: "baustelle_vorbereiten", nr: 1, signal: null, wert: 5, quelle: "lernen",
       beleg: { median_wt: 5, n: 9, tage: 30 }, alt: 3 });
     expect(Object.isFrozen(r.liste[0].entwurf)).toBe(true);
@@ -44,6 +44,7 @@ describe("① (a) délais depuis la médiane mesurée", () => {
   it("bornes de l'éditeur : médiane 0 → 1 ; médiane 40 → 30 ; égale au délai actuel → rien ; médiane absente → rien", () => {
     expect(fristVorschlaege({ messung: mit([S1(6, 0)]), modelle: LM }).liste[0].neu).toBe(1);
     expect(fristVorschlaege({ messung: mit([S1(6, 40)]), modelle: LM }).liste[0].neu).toBe(30);
+    expect(fristZeile(fristVorschlaege({ messung: mit([S1(6, 1)]), modelle: LM }).liste[0])).toContain("(Median 1 Werktag aus 6 erledigten Schritten");   // singulier, nominatif
     expect(fristVorschlaege({ messung: mit([S1(6, 3)]), modelle: LM }).liste).toEqual([]);
     expect(fristVorschlaege({ messung: mit([S1(6, null)]), modelle: LM }).liste).toEqual([]);
   });
@@ -154,12 +155,12 @@ describe("⑤ rendu", () => {
     expect(c.rufe.map(([n]) => n).sort()).toEqual([...Object.keys(LESEN), "netz_messung"].sort());
     const t = r.allesText();
     expect(t).toContain(LERN_TEXT.titel);
-    expect(t).toContain("Frist 3 Werktage → 5 Werktage (Median 5 Werktagen aus 9 erledigten Schritten, letzte 30 Tage)");
+    expect(t).toContain("Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage)");
     expect(t).toContain("Entwurf: Erinnerung → Vertretung → Leitung");
     expect(t).toContain("Einsatzleitung → Sicherung (passt zu Sicherung)");
     expect(r.finde((k) => k.tag === "button" && k.props["data-lern-geste"]).map((k) => k.props["data-lern-geste"]))
       .toEqual(["frist", "frist", "frist", "eskalation", "eskalation", "eskalation", "wandern", "wandern"]);
-    expect(text(KARTE(r)[0])).toContain("Median 5 Werktagen aus 9");
+    expect(text(KARTE(r)[0])).toContain("Median 5 Werktage aus 9");
     expect(text(KARTE(r)[0])).not.toMatch(/baustelle_vorbereiten|einsatzleitung|fuhrpark_uebergabe|personal_lohn|Stufe|Signal/);   // aucun id, aucun mot technique
   });
   it("clic avec le lot R à l'écoute : entwurfOeffnen reçoit LE brouillon ; message « geöffnet » ; 0 appel, 0 écriture", async () => {
