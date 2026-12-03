@@ -174,7 +174,12 @@ describe("⑤ garde statique", () => {
     const roh = lesenWennDa("src/modules/kraftstoff/components/belegDatei.css");
     const feuille = roh.replace(/\/\*[\s\S]*?\*\//g, "");
     const regeln = [...feuille.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((x) => [x[1].trim(), x[2].trim()]);
-    expect(regeln.map((x) => x[0])).toEqual([".modal input[type=file].kf-datei-wahl"]);   // 0,3,1, bornée à la .modal et au champ
+    // M9 (03.12, mini-lot kraftstoff) : une SECONDE règle, et une seule — le min-width:0 de la Kontrolle « Stellvertretend »,
+    // bornée à sa section (sorti du JSX, banc agenten-responsive-planung (b) ; kraftstoff-rouges-1203.test.js).
+    const K = '[data-anker="kraftstoff.beleg-stellvertretend-kontrolle"]';
+    expect(regeln.map((x) => x[0])).toEqual([".modal input[type=file].kf-datei-wahl",   // 0,3,1, bornée à la .modal et au champ
+      [`${K} .sec-b>div>label.lbl`, `${K} .kf-item[data-zeile]`, `${K} .kf-item-z`, `${K} .hint[data-teil="datei"]`, `${K} details[data-teil="pruefdetails"]`].join(",\n")]);
+    expect(regeln[1][1]).toBe("min-width:0");
     expect(regeln[0][1]).toMatch(/(^|;)max-width:100%(;|$)/);
     expect(feuille).not.toMatch(/!important/);
     expect(lies("src/styles.js")).not.toMatch(/kf-datei-wahl/);

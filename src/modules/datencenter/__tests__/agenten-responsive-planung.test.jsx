@@ -56,6 +56,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { css } from "../../../styles.js";
+import { lmvQuelle } from "../../ln/__tests__/_ln-struktur-a.js";
 
 const RACINE = path.resolve(process.cwd(), "src", "modules");
 
@@ -66,7 +67,9 @@ const dateien = () => TERRITOIRE.flatMap((m) => {
   const dir = path.join(RACINE, m, "components");
   return readdirSync(dir)
     .filter((f) => f.endsWith(".jsx"))
-    .map((f) => ({ modul: m, nom: `${m}/${f}`, pfad: path.join(dir, f), src: readFileSync(path.join(dir, f), "utf8") }));
+    // M9 (03.12) LN-STRUKTUR A : l'écran LN = la vue + ses deux cartes (EintragKarte, BoxKarte, sorties telles quelles) — les
+    // repères cherchés « dans LnManagementView » le sont dans les trois ; les cartes restent AUSSI lues comme fichiers (b, e).
+    .map((f) => ({ modul: m, nom: `${m}/${f}`, pfad: path.join(dir, f), src: `${m}/${f}` === "ln/LnManagementView.jsx" ? lmvQuelle() : readFileSync(path.join(dir, f), "utf8") }));
 });
 
 const ALLE = dateien();
