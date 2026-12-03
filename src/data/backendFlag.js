@@ -238,3 +238,15 @@ export function dateienModus() {
   const w = konfig && konfig.dateien;
   return w === "dual" || w === "storage" ? w : "kv";
 }
+
+/** EXT-32 (28.10.2026, audit P10/P11) — le bilan des fils de chat (boîte des
+ *  Abteilungen, badge de non-lus) calculé au SERVEUR (rpc chat_faden_bilanz,
+ *  migration 20261030390200) au lieu de rapatrier les fils entiers. Interrupteur
+ *  `read_from["chat:bilanz"] = "server"`, ÉTEINT par défaut (Koordinator #20
+ *  6479167889, point 0) : la lecture groupée d'aujourd'hui rafraîchissait aussi
+ *  le miroir hors ligne de chaque fil lu ; le bilan ne le fait pas. Allumé sur
+ *  Staging pour le retest. */
+export function chatBilanzServer() {
+  ladeKonfig();
+  return !!konfig && konfig["chat:bilanz"] === "server";
+}

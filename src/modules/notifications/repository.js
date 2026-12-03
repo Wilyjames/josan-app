@@ -1174,28 +1174,28 @@ const tables = {
     // le staging repris porte 3 162 avis ouverts pour l'Administrator. Une
     // borne fixe (300 le premier jour) cachait les plus anciens, non lus et
     // échéances compris, sans le dire. Une page d'erreur arrête tout et JETTE.
-    const zeilen = [];
-    // On avance de ce qui est revenu et on s'arrête sur une page VIDE : un
-    // plafond serveur plus bas que la page ne tronque pas la liste en silence.
-    for (let von = 0; ;) {
-      const mitStand = lesestandJeProfil;
-      const { data, error } = await supabase.from("notifications")
-        .select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitStand ? LESESTAND_EINBETTUNG : ""))
-        .eq("empfaenger_id", uid).is("zurueckgezogen_am", null)
-        .neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
-        .order("created_at", { ascending: false }).order("id", { ascending: true })
-        .range(von, von + LISTE_SEITE - 1);
-      // r33 : ohne Migration 130200 kennt der Server die Einbettung nicht —
-      // einmal ohne sie von vorn, mit dem gelesen_am der Zeile.
-      if (error && mitStand && fehltLesestand(error)) { lesestandJeProfil = false; zeilen.length = 0; von = 0; continue; }
-      // 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire »,
-      // et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
-      if (error) throw new Error("notifications: " + error.message);
-      if (!data || !data.length) break;
-      zeilen.push(...data);
-      von += data.length;
+    // EXT-32 P14 (28.10.2026) : la 1re page demande aussi le COMPTE exact ; les pages restantes partent ENSEMBLE, à la taille effective de la 1re (plafond serveur tenu), et la lecture s'arrête au compte — plus de page vide au bout ni de file d'allers-retours. Sans compte, ou pages en deçà du compte : comme avant, jusqu'à une page VIDE.
+    const seite = (von, bis, mitStand, zaehlen) => supabase.from("notifications").select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitStand ? LESESTAND_EINBETTUNG : ""), zaehlen ? { count: "exact" } : undefined)
+      .eq("empfaenger_id", uid).is("zurueckgezogen_am", null).neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
+      .order("created_at", { ascending: false }).order("id", { ascending: true }).range(von, bis);
+    const OHNE_STAND = Symbol("ohneStand");
+    // r33 : ohne Migration 130200 kennt der Server die Einbettung nicht — einmal ohne sie von vorn, mit dem gelesen_am der Zeile. 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire », et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
+    const pruefen = (a, mitStand) => { if (a.error && mitStand && fehltLesestand(a.error)) { lesestandJeProfil = false; return OHNE_STAND; } if (a.error) throw new Error("notifications: " + a.error.message); return a.data || []; };
+    for (;;) {
+      const mitStand = lesestandJeProfil, erste = await seite(0, LISTE_SEITE - 1, mitStand, true), data = pruefen(erste, mitStand);
+      if (data === OHNE_STAND) continue;
+      if (!data.length) return [];
+      const zeilen = [...data], gesamt = Number.isFinite(erste.count) ? erste.count : null, ab = [];
+      for (let von = data.length; gesamt != null && von < gesamt; von += data.length) ab.push(von);
+      const seiten = (await Promise.all(ab.map((von) => seite(von, von + data.length - 1, mitStand, false)))).map((x) => pruefen(x, mitStand));
+      if (seiten.includes(OHNE_STAND)) continue;
+      for (const s of seiten) zeilen.push(...s);
+      if (gesamt != null && zeilen.length >= gesamt) return zeilen;
+      // On avance de ce qui est revenu et on s'arrête sur une page VIDE : un plafond serveur plus bas que la page ne tronque pas la liste en silence.
+      let d;
+      for (let von = zeilen.length; (d = pruefen(await seite(von, von + LISTE_SEITE - 1, mitStand, false), mitStand)) !== OHNE_STAND && d.length; von += d.length) zeilen.push(...d);
+      if (d !== OHNE_STAND) return zeilen;
     }
-    return zeilen;
   },
   /** Le statut d'UNE cloche de CE compte (RLS : le destinataire seul). Rend
    *  les lignes touchées ; `nurWenn` ne pose que là où rien n'est écrit (« une

@@ -1,4 +1,4 @@
-import { sGet, sSet, sSeriell, sKopf, sGetViele } from "./storage.js";
+import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
 
@@ -177,8 +177,12 @@ export function demoPreviewDataUrl(titel="Dokument",untertitel="Vorschau",art="d
 export const DATEI_NAMEN_GRUPPE=8;
 /** `{ [dateiId]: name }` pour les pièces dont le nom se trouve. `einzeln` : la lecture d'UNE pièce, en repli. */
 export async function dateiNamen(ids,einzeln=getFile){
-  const offen=[...new Set((Array.isArray(ids)?ids:[]).map((x)=>String(x==null?"":x)).filter(Boolean))];
+  let offen=[...new Set((Array.isArray(ids)?ids:[]).map((x)=>String(x==null?"":x)).filter(Boolean))];
   const out={};
+  // EXT-32 (28.10.2026, audit P08) : d'abord les métadonnées SEULES (app_state_datei_meta), sans les octets ;
+  // ce que le serveur n'a pas rendu (refusé, inexistant, hôte sans meta) suit le chemin groupé ci-dessous, comme avant.
+  const meta=offen.length?await sDateiMeta(offen.map((id)=>"file:"+id)):null;
+  if(meta){for(const id of offen){const m=meta["file:"+id];if(m&&m.name)out[id]=m.name;}offen=offen.filter((id)=>!(id in out));}
   for(let i=0;i<offen.length;i+=DATEI_NAMEN_GRUPPE){
     const teil=offen.slice(i,i+DATEI_NAMEN_GRUPPE);
     let gelesen;
