@@ -1,0 +1,22 @@
+{
+  "basis": "fc3f77f57a",
+  "karte": "KARTE_NETZ + netz:cockpit_1202, zwilling:messung_1203, zwilling:was_waere_1203 an",
+  "szenen": {
+    "cockpit": {
+      "md5": "fbec0ef29704266c2d1240e617f13c8a",
+      "laenge": 19587
+    },
+    "cockpitNichtGelesen": {
+      "md5": "c34b5b008fb8c39c21205e2220f1102c",
+      "laenge": 18968
+    },
+    "cockpitOhneMessungKey": {
+      "md5": "ee0b0bf3eb55fd280e14f66b662ca811",
+      "laenge": 18479
+    },
+    "tab": {
+      "md5": "7e859c455a5aa59f8783987884dbf072",
+      "laenge": 19648
+    }
+  }
+}
