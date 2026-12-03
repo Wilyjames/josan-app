@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { gespraechMaEingabe } from "../gespraechTermin.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : le choix du compte était revenu natif)
 
 const GESPRAECH_ORT_MAX = 60;   // la borne du serveur
 
@@ -55,11 +56,11 @@ export default function GespraechTermin2Dialog({ modus = "wahl", name = "", kont
             : tt("Der Mitarbeiter bekommt eine Benachrichtigung mit der neuen Zeit und bestätigt den Termin erneut.")}</p>
           {wahl && <>
             <label className="lbl" htmlFor="gespraech-termin-ma">{tt("Mitarbeiterkonto")}</label>
-            <select id="gespraech-termin-ma" ref={ersterRef} className="inp frage-voll" value={ma}
+            <JosanWahl id="gespraech-termin-ma" ref={ersterRef} className="inp frage-voll" value={ma}
               onChange={(e) => { setMa(e.target.value); setFehler(""); }} data-anker="gespraech-termin-ma">
               <option value="">{tt("— Konto wählen —")}</option>
               {liste.map((k) => <option key={k.id} value={k.id}>{clean(k.name) || "—"}{clean(k.ma_id) ? " · " + clean(k.ma_id) : ""}</option>)}
-            </select>
+            </JosanWahl>
           </>}
           <label className="lbl" htmlFor="gespraech-termin2-beginn">{tt("Datum und Uhrzeit")}</label>
           <input id="gespraech-termin2-beginn" ref={wahl ? null : ersterRef} className="inp frage-voll" type="datetime-local" value={lokal}

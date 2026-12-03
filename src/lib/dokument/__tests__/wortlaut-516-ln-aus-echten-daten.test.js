@@ -28,6 +28,7 @@ import { abgeleiteteLnIndex, abgeleiteterLn } from "../abgeleitet.js";
 import { lnManagementListe, lnBaustellenboxen, mgmtBilanz } from "../../../modules/ln/management.js";
 import { postfachLn } from "../../../modules/dateien/logic.js";
 import { LN_STATUS_META, lnVorhanden } from "../../../modules/ln/logic.js";
+import { lmvQuelle } from "../../../modules/ln/__tests__/_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const SICHERUNG = "C:/Users/wilfr/AppData/Local/Temp/josan-deploy-wt/docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-29-53-262Z.json";
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
@@ -228,7 +229,7 @@ describe("④ l'écran Leistungsnachweise et le Postfach comptent le document d�
     expect(LN_STATUS_META.abgeleitet.label).toBe("Zur Unterschrift");
   });
   it("la carte du Kasten dit le document dérivé et l'ouvre ; l'onglet Dateien le liste", () => {
-    const v = lies("src/modules/ln/components/LnManagementView.jsx");
+    const v = lmvQuelle();
     expect(v).toMatch(/data-anker="ln\.kasten\.abgeleitet"/);
     expect(v).toMatch(/data-anker="ln\.kasten\.abgeleitet-oeffnen"/);
     expect(v).toMatch(/phaseCOeffnen\(\{ schirm: PHASEC_SCHIRME\.DOKUMENT, dokumentId: box\.dokument\.id \}\)/);
