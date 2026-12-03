@@ -1,5 +1,5 @@
 # M12 — OF-2 envoi e-mail Graph (clé ln:mail_ms_1203, AUS)
-Branche m12/of2-mail-1203 @ a72d36e5ca (rendu 1 : 3515ecb02a) (base prod 75379f8d45 + merge M9 m9/offenbach-of1-db-1203 @ afdd16e3b4 pour lnNummer/lnNummerKern).
+Branche m12/of2-mail-1203 @ 1d1c5609f0 (rendu 1 : 3515ecb02a ; suite : a72d36e5ca) (base prod 75379f8d45 + merge M9 m9/offenbach-of1-db-1203 @ afdd16e3b4 pour lnNummer/lnNummerKern).
 Spec : travail/M3/OFFENBACH-LN-MAIL-1203.md. Fiche : docs/schalter/ln-mail-ms-1203.md (gestes de pose staging → prod).
 
 ## Livré (rien déployé, rien allumé, aucune écriture staging/prod)
@@ -41,6 +41,18 @@ Spec : travail/M3/OFFENBACH-LN-MAIL-1203.md. Fiche : docs/schalter/ln-mail-ms-12
 - LN↔projet : projet posé sur le LN par OF-1 (champ « lnProjekt » proposé à M9, en attente du nom), repli A-Nummer.
 - Fiche : gestes exacts Vault (vault.create_secret … 'ln_mail_schluessel') et edge_url.
 - Bancs : pglite 14/14, kern 25/25, aus 4/4.
+
+## Revue de sécurité M3 — 8 points (commit 1d1c5609f0)
+1 faellig → 403 pour un utilisateur. 2 curseur par boîte (ln_mail_postfach_stand), n'avance que jusqu'au dernier message lu
+entièrement ; pagination @odata.nextLink (≤ 20 pages, graph.microsoft.com seul). 3 /sendMail SEUL (Mail.Send ; le brouillon
+exigeait Mail.ReadWrite, non accordé) ; marque josan-ln-v<id> (propriété étendue filtrable) + en-tête x-josan-ln (LN:version) ;
+toute reprise cherche d'abord dans Gesendete Elemente (trouvé = gesendet ; recherche impossible = rien ne part), même boîte ;
+ids relus ensuite (ln_mail_versand_ids_setzen). Au-delà de 2,9 Mo base64 : parties « (Teil k/n) » marquées une à une.
+4 laeuft > 15 min → fehler/zeitueberschreitung + cloche (ln_mail_haengende_aufraeumen). 5 ln_mail_freigabe_pruefen juste avant
+/sendMail. 6 texte ≤ 8000 (client maxLength + 400 serveur + CHECK). 7 retours ≤ 5 PDF ≤ 10 Mo ; « Absender unbekannt »
+(sha-256 des destinataires d'origine, aucun texte clair). 8 LN↔projet par rec.lnProjekt (variante infrago_buero) ; repli
+A-Nummer seulement si unique parmi les projets Büro, sinon refus explicite anr_mehrdeutig.
+Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte + 29 bancs migrations + ETAT-CIBLE : 160 fichiers / 1312 verts.
 
 ## Points ouverts (à trancher M3)
 1. (fait) cloches. 2. Ciblage Schicht 06/14/22 : côté OF-1 (M9). 3. Nom du champ projet sur le LN : attendu de M9.
