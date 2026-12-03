@@ -80,7 +80,7 @@ import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten
 // routine que l'écran (LnwTab) appelle aussi : une seule fassung, plus deux
 // chemins qui se remplaçaient l'un l'autre à chaque passage. Les helpers qui
 // vivaient ici y ont déménagé ; ils restent exportés d'ici, à l'identique.
-import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
+import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr } from "../../modules/ln/lnNummerBruecke.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
 export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP };
 import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
@@ -148,7 +148,7 @@ export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l
   out.vorgabe = g ? g.kp.vorgabe : null;
   out.offen = g ? g.offen.map((o) => o.feld) : [];
   for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
-  if (bueroErzwingtVorbereitung(fassung.buero)) { out.buero = true; for (const v of fassung.vorbereitungen) out.ln.push(v); } else /* OF-1 (ln:projekt_buero_1203, AUS : jamais) : un LN Büro naît du plan, LN-Art forcée « Vorbereitet » */ if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
+  if (bueroErzwingtVorbereitung(fassung.buero)) { out.buero = true; out.bueroProjekt = fassung.buero.projekt; for (const v of fassung.vorbereitungen) out.ln.push(v); } else /* OF-1 (ln:projekt_buero_1203, AUS : jamais) : un LN Büro naît du plan, LN-Art forcée « Vorbereitet » */ if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
   // ---- HOTFIX LN-ZEITRAUM 11.11 : un LN-Zeitraum réglé sur la Baustelle
   //      (jour, semaine, 2 semaines, mois, 2 mois, libre) fait UNE Checkliste
@@ -303,7 +303,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
-      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...((lnVorbereitetNurAufWunsch() && lnBestellungGebiert()) || ab.buero ? { bestellt: true } : {}) }, planStaende); }   /* OF-1 : un LN Büro est « commandé » d'office (naît même sous ln:auf_kommando) */   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
+      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...((lnVorbereitetNurAufWunsch() && lnBestellungGebiert()) || ab.buero ? { bestellt: true } : {}), ...(ab.buero ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: ab.bueroProjekt, jahr: lnNummerJahr(v.entwurf) }) } : {}) }, planStaende); }   /* OF-1 : un LN Büro est « commandé » d'office (naît même sous ln:auf_kommando) */   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }

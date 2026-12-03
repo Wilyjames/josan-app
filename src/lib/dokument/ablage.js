@@ -679,7 +679,7 @@ const _ablageRoh = {
       const dok = neuesDokument({
         id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
-      }); if (d4.art === "folge") dok.folgeVon = d4.folgeVon;   // P75 · QCM D4 : ein neuer Folge-LN zeigt auf die signierte Fassung (AUS : d4 = normal, rien)
+      }); if (d4.art === "folge") dok.folgeVon = d4.folgeVon; if (arguments[0] && typeof arguments[0].lnNummerHolen === "function") { const n = String((await arguments[0].lnNummerHolen()) || "").trim(); if (n) dok.lnNummer = n; }   /* OF-1 (ln:projekt_buero_1203) : le numéro du LN Büro, attribué au serveur à la NAISSANCE seule ; absent = aujourd'hui */   // P75 · QCM D4 : ein neuer Folge-LN zeigt auf die signierte Fassung (AUS : d4 = normal, rien)
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste));
       schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
       invalidierenOderMerken(gebuendelt);

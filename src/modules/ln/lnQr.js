@@ -33,6 +33,34 @@ export function lnQrText(dok) {
   return `${LN_QR_PRAEFIX}:${id}:v${v}`;
 }
 
+/** Le numéro du LN Büro (`<Lettre>-<AAAA>-<NNNN>`, champ `lnNummer`), ou null. */
+export const LN_NUMMER_MUSTER = /^[A-Z]-\d{4}-\d{4}$/;
+export function lnNummerVon(dok) {
+  const n = txt(dok && dok.lnNummer);
+  return LN_NUMMER_MUSTER.test(n) ? n : null;
+}
+
+/** Le texte lisible SOUS le QR : « F-2026-0001 · v1 » quand le numéro existe, sinon « <id>:v<version> ».
+ *  Le QR lui-même garde toujours l'id technique. */
+export function lnQrUnterschrift(dok) {
+  const t = lnQrText(dok);
+  if (!t) return null;
+  const nr = lnNummerVon(dok);
+  return nr ? `${nr} · v${Number(dok.version)}` : t.slice(LN_QR_PRAEFIX.length + 1);
+}
+
+/** DokumentAnsicht › Rückgabe (décision M3) : un QR « JOSAN-LN » d'un AUTRE LN ou d'une autre version que le
+ *  document ouvert → un AVERTISSEMENT seul (rien n'est bloqué, le rattachement reste celui d'aujourd'hui).
+ *  Pas de QR, QR étranger, ou le même LN dans la même version → null. */
+export function lnQrRueckgabeWarnung(qr, dok) {
+  if (!qr || !dok) return null;
+  const id = txt(dok.id), v = Number(dok.version);
+  if (qr.id === id && Number(qr.version) === v) return null;
+  return qr.id === id
+    ? `Achtung: Der QR-Code der Datei gehört zur Fassung v${qr.version}, geöffnet ist v${v}.`
+    : `Achtung: Der QR-Code der Datei gehört zu einem anderen Leistungsnachweis (${qr.id} · v${qr.version}).`;
+}
+
 /** Lit un texte de QR : { id, version } ou null (tout autre QR, y compris celui du matériel). */
 export function lnQrLesen(text) {
   const m = /^JOSAN-LN:([A-Za-z0-9._-]{1,120}):v([1-9]\d{0,5})$/.exec(txt(text));

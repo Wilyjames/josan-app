@@ -26,7 +26,7 @@
 //  avec son motif, quand le Kunde n'est pas réglé ou qu'un code de rôle n'a
 //  pas de correspondance.
 // ============================================================
-import { useBueroProjekte } from "../useBueroProjekte.js"; import { lnwVarianteFuerDokument } from "../projektBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useRef, useState } from "react";
+import { useBueroProjekte } from "../useBueroProjekte.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr } from "../lnNummerBruecke.js"; import { LNW_VARIANTE_INFRAGO_BUERO } from "../../../lib/lnwInfragoBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -330,7 +330,7 @@ export default function LnwTab({
     () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
     [weeks, gruppe]); /* K3-SCHALTER-D2 (#20 6500331232) : sous tables la liste porte des TÊTES ; la Vorbereitung lit le contenu (tabellen, Fassung) et la quittance range la fiche ENTIÈRE — les pièces de la grappe se rechargent complètes par dokument_lesen (listenLeser.js). Sous kv : la liste telle quelle ; `dokListe` garde une référence stable (le rechargement ne boucle pas). */ const derGruppe = useMemo(() => { const keys = new Set([gewaehlt && gewaehlt.key, grundlage && grundlage.baustelleKey, ...((grundlage && grundlage.baustellen) || []), ...kaestenDerGruppe].filter(Boolean)); return (d) => keys.has(d.baustelle) || (Array.isArray(d.baustellen) && d.baustellen.some((k) => keys.has(k))); }, [gewaehlt, grundlage, kaestenDerGruppe]); const dokListe = useMemo(() => (dokQ.data === undefined ? null : (dokQ.data || [])), [dokQ.data]); const dokumenteVoll = useVolleDokumente(dokListe, derGruppe);
   const anlegenLaeuft = useRef(false); const quittierenGeste = async (dok, auftrag, { zurueck = false } = {}) => { try { const r = await quittungSpeichern(dokumentAblage, dok, { ...auftrag, von: akteur }, { zurueck }); frisch(); return r; } catch (e) { return { refus: { text: schreibFehlerText(e) } }; } }; // W2 · 26.10.2026 : la quittance du LN-Manager, sous le droit « dateien » de la porte `speichern`
-  const entwurfAnlegen = async (entwurf) => {
+  const entwurfAnlegen = async (entwurf, gab = null) => {
     if (anlegenLaeuft.current || !entwurf) return null;
     anlegenLaeuft.current = true;
     try {
@@ -338,7 +338,7 @@ export default function LnwTab({
         ...entwurf,
         akte: entwurf.akte || (akte && akte.nummer) || null,
         baustellen: kaestenDerGruppe, von: akteur,
-        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt",
+        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", ...(gab && gab.variante === LNW_VARIANTE_INFRAGO_BUERO ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: bueroProjektFuerDokument(entwurf, bueroProjekte), jahr: lnNummerJahr(entwurf) }) } : {}),   /* OF-1 : le numéro, à la naissance seule (AUS : rien) */
       });
       frisch();
       return r;

@@ -52,7 +52,7 @@ import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
 import { UNTERSCHRIFT_FELDER, zeilenFeld } from "./unterschriftFelder.js";
 // OF-1 (03.12) : la variante « Infrago Büro », lue sur le GABARIT seulement (une entrée pure).
 import { istInfragoBueroGabarit, infragoBueroFeld, bueroBlockschrift, BUERO_ZONE_ID } from "../../lnwInfragoBuero.js";
-import { lnQrText, lnQrMatrix, LN_QR_PRAEFIX } from "../../../modules/ln/lnQr.js";
+import { lnQrText, lnQrMatrix, lnQrUnterschrift, lnNummerVon } from "../../../modules/ln/lnQr.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const wert = (D, name) => { const f = dokumentFeld(D, name); return f.bekannt ? String(f.wert) : null; };
@@ -207,7 +207,7 @@ function bueroQr(s, D) {
       c += l - 1;
     }
   }
-  s.zelle("buero.qr.text", text.slice(LN_QR_PRAEFIX.length + 1), { x: Q.x - 40, y: Q.textY, max: Q.seite + 80, size: 6, min: 4, ausrichtung: "center" });
+  s.zelle("buero.qr.text", lnQrUnterschrift(D), { x: Q.x - 40, y: Q.textY, max: Q.seite + 80, size: 6, min: 4, ausrichtung: "center" });
 }
 function bueroVordruck(s) {
   const V = BUERO_VORDRUCK;
@@ -249,6 +249,9 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
   if (buero) {
     bueroVordruck(s);
     bueroQr(s, D);
+    // Le numéro du LN Büro dans la case « Leistungsnachweis - Nr. » (le vierge l'imprime en 12 pt gras, x 34,6 → 177 ;
+    // le trait court jusqu'à ≈ 250 pt). Sans numéro : la case reste vide, comme aujourd'hui.
+    s.zelle("buero.lnNummer", lnNummerVon(D), { x: 182, y: 496.7, max: 66, size: 12, min: 8, fett: true });
     const lnm = signiert.get(BUERO_ZONE_ID);
     if (lnm) {
       await s.bild(`unterschrift.${BUERO_ZONE_ID}.bild`, lnm.bild, infragoBueroFeld(BUERO_ZONE_ID));
