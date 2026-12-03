@@ -107,6 +107,15 @@ export function periodeFuer(termintag, art = "vorwoche") {
   return { art: "vorwoche", von: montag, bis: sonntag, schluessel: `${w.jahr}-W${String(w.kw).padStart(2, "0")}`,
     kw: w.kw, jahr: w.jahr, zeitraum: `${de(montag)} – ${de(sonntag)}` };
 }
+/** « 2026-W48 » → le lundi « 2026-11-23 » ; « 2026-12-13 » (vortag) → lui-même ; sinon null. */
+export function periodeTagAusSchluessel(schluessel) {
+  const s = txt(schluessel);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const m = /^(\d{4})-W(\d{2})$/.exec(s);
+  if (!m) return null;
+  const jan4 = `${m[1]}-01-04`;
+  return tagPlus(tagPlus(jan4, -(wochentagVon(jan4) - 1)), (Number(m[2]) - 1) * 7);
+}
 /** La période qui CONTIENT un jour d'LN (pour ranger un complément) — même découpe que periodeFuer. */
 export function periodeVonTag(tag, art = "vorwoche") {
   return art === "vortag" ? periodeFuer(tagPlus(tag, 1), "vortag") : periodeFuer(tagPlus(tag, 7), "vorwoche");
@@ -299,14 +308,28 @@ export function rueckmeldungPruefen(nachricht, bekannteKonversationen, parseFn) 
   const viaKonv = !!conv && (bekannteKonversationen instanceof Set ? bekannteKonversationen.has(conv) : false);
   return { treffer: viaKonv || nummern.length > 0, via: viaKonv ? "konversation" : nummern.length ? "betreff" : null, nummern, conversation_id: conv || null };
 }
-/** Les pièces gardées : fileAttachment PDF (type ou extension), ≤ max, avec contenu. Le reste est ignoré. */
-export function pdfAnhaengeFiltern(anhaenge, max = 10 * 1024 * 1024) {
-  return (Array.isArray(anhaenge) ? anhaenge : []).filter((a) => a
-    && a["@odata.type"] === "#microsoft.graph.fileAttachment"
-    && (txt(a.contentType).toLowerCase() === "application/pdf" || /\.pdf$/i.test(txt(a.name)))
-    && typeof a.contentBytes === "string" && a.contentBytes.length > 0
-    && (Number(a.size) || 0) <= max);
+/** Retours : PDF seulement, ≤ 10 Mo chacun, au plus 10 par message (ordre M3 03.12). */
+export const EINGANG_MAX_BYTES = 10 * 1024 * 1024;
+export const EINGANG_MAX_ANZAHL = 10;
+/** Les pièces d'un message reçu : { behalten, abgelehnt: { typ, zu_gross, zu_viele } } (refus comptés pour le journal,
+ *  jamais nommés). Gardé = fileAttachment, PDF (type ou extension), contenu présent, ≤ max, dans les `anzahl` premiers. */
+export function pdfAnhaengeAuswahl(anhaenge, { max = EINGANG_MAX_BYTES, anzahl = EINGANG_MAX_ANZAHL } = {}) {
+  const abgelehnt = { typ: 0, zu_gross: 0, zu_viele: 0 };
+  const behalten = [];
+  for (const a of Array.isArray(anhaenge) ? anhaenge : []) {
+    const pdf = a && a["@odata.type"] === "#microsoft.graph.fileAttachment"
+      && (txt(a.contentType).toLowerCase() === "application/pdf" || /\.pdf$/i.test(txt(a.name)))
+      && typeof a.contentBytes === "string" && a.contentBytes.length > 0;
+    if (!pdf) { abgelehnt.typ += 1; continue; }
+    const bytes = Number(a.size) || Math.floor(a.contentBytes.length * 3 / 4);
+    if (bytes > max) { abgelehnt.zu_gross += 1; continue; }
+    if (behalten.length >= anzahl) { abgelehnt.zu_viele += 1; continue; }
+    behalten.push(a);
+  }
+  return { behalten, abgelehnt };
 }
+export function pdfAnhaengeFiltern(anhaenge, max = EINGANG_MAX_BYTES) { return pdfAnhaengeAuswahl(anhaenge, { max }).behalten; }
+
 /** Rattachement d'une pièce à un LN : numéro dans le nom du fichier, sinon l'unique numéro de l'objet,
  *  sinon l'unique LN de l'envoi d'origine ; sinon null (→ Postfach « Zuordnen »). */
 export function anhangZuordnen(anhang, { nummern = [], versandLns = [] } = {}) {
@@ -331,6 +354,43 @@ export async function graphAnhaenge({ token, postfach, messageId, fetchFn }) {
     { method: "GET", headers: { Authorization: `Bearer ${token}` } });
   if (!r.ok || !r.body) return { ok: false, fehler: fehlerText(r.status, graphCode(r.body)) };
   return { ok: true, anhaenge: Array.isArray(r.body.value) ? r.body.value : [] };
+}
+
+// ---------------------------------------------------------------- périodes, rattrapage, rappels
+/** Les périodes regardées par un passage : celle du dernier Termin (index 0) puis `n - 1` précédentes. */
+export function periodenListe(planRoh, jetzt, n = 8) {
+  const plan = planNormal(planRoh);
+  const t0 = letzterTermin(plan, jetzt);
+  if (!t0) return [];
+  const out = []; let t = t0.tag;
+  for (let i = 0; i < n; i += 1) { out.push({ ...periodeFuer(t, plan.periode), termin: t }); t = tagPlus(t, plan.periode === "vortag" ? -1 : -7); }
+  return out;
+}
+/** Que faire d'une période ? (règle M3 03.12 : un Termin manqué de MOINS d'une période est rattrapé tout seul — c'est
+ *  toujours la période 0, celle du dernier Termin ; au-delà, rien ne part tout seul : « Versand nachholen? »).
+ *  index : 0 = dernier Termin ; marke : null | gelaufen | verpasst | nachgeholt ; offen : LN freigegeben pas encore partis.
+ *  → { markieren: art|null, senden: boolean, art: "termin"|"nachtrag"|null, nachholenGlocke: boolean } */
+export function periodeEntscheiden({ index, marke, offen, nachtrag = "naechster_termin", terminLauf = false, schonVersand = false }) {
+  if (index === 0 && !marke) return { markieren: "gelaufen", senden: offen > 0, art: offen > 0 ? (schonVersand ? "nachtrag" : "termin") : null, nachholenGlocke: false, terminLauf: true };
+  if (marke === "gelaufen" || marke === "nachgeholt") {
+    const darf = offen > 0 && (terminLauf || nachtrag === "sofort");
+    return { markieren: null, senden: darf, art: darf ? "nachtrag" : null, nachholenGlocke: false, terminLauf: false };
+  }
+  if (offen > 0) return { markieren: marke ? null : "verpasst", senden: false, art: null, nachholenGlocke: true, terminLauf: false };
+  return { markieren: null, senden: false, art: null, nachholenGlocke: false, terminLauf: false };
+}
+/** Le rappel « pas de retour signé » est-il dû ? (jours ouvrés lun–ven, heure de Berlin) */
+export function erinnerungFaellig(gesendetAm, jetzt, tage = 5) {
+  if (!gesendetAm) return false;
+  return werktageZwischen(berlin(gesendetAm).datum, berlin(jetzt).datum) >= (Number(tage) || 5);
+}
+/** Un LN appartient-il au projet ? Le projet posé sur le LN par la préparation Büro (OF-1, M9) fait foi ; sans lui,
+ *  repli sur l'A-Nummer du projet (anrs). */
+export function lnGehoertZuProjekt(ln, projekt) {
+  if (!ln || !projekt) return false;
+  if (txt(ln.projekt)) return txt(ln.projekt) === txt(projekt.key);
+  const anrs = (Array.isArray(projekt.anrs) ? projekt.anrs : []).map((a) => txt(a).toLowerCase()).filter(Boolean);
+  return anrs.includes(txt(ln.anr).toLowerCase());
 }
 
 // ---------------------------------------------------------------- un envoi de projet (orchestration pure)

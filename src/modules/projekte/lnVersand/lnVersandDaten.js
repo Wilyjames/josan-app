@@ -24,16 +24,18 @@ const pruefen = ({ data, error }) => { if (error) throw error; return data; };
 
 export async function lnMailLaden() {
   const s = await sb();
-  const [absender, einstellungen, versand, versandLn, eingang, verlauf] = await Promise.all([
+  const [absender, einstellungen, versand, versandLn, eingang, verlauf, perioden] = await Promise.all([
     s.from("ln_mail_absender").select("id,adresse,testmail_status,testmail_am,testmail_fehler,abwesend,aktiv").order("adresse"),
     s.from("ln_mail_einstellungen").select("*"),
     s.from("ln_mail_versand").select("id,projekt_key,periode_schluessel,periode_von,periode_bis,art,grund,absender,empfaenger_anzahl,status,fehler,angelegt_am,gesendet_am,versuche").order("id", { ascending: false }).limit(100),
     s.from("ln_mail_versand_ln").select("versand_id,dok_id,version,nummer").order("versand_id", { ascending: false }).limit(500),
     s.from("ln_mail_eingang").select("id,postfach,anhang_name,dok_id,nummern,via,status,empfangen_am,versand_id").order("id", { ascending: false }).limit(100),
     s.from("ln_mail_einstellungen_verlauf").select("id,tabelle,schluessel,am").order("id", { ascending: false }).limit(30),
+    s.from("ln_mail_termin_lauf").select("projekt_key,periode_schluessel,art,am").eq("art", "verpasst"),
   ]);
   return { absender: pruefen(absender) || [], einstellungen: pruefen(einstellungen) || [], versand: pruefen(versand) || [],
-    versandLn: pruefen(versandLn) || [], eingang: pruefen(eingang) || [], verlauf: pruefen(verlauf) || [] };
+    versandLn: pruefen(versandLn) || [], eingang: pruefen(eingang) || [], verlauf: pruefen(verlauf) || [],
+    verpasst: pruefen(perioden) || [] };
 }
 export async function absenderAnlegen(adresse) {
   const s = await sb(); return pruefen(await s.from("ln_mail_absender").insert({ adresse: String(adresse).trim().toLowerCase() }).select("id"));

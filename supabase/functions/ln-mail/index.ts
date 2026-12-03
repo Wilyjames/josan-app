@@ -24,7 +24,6 @@ import { lnMailBetreff, lnNummerParse } from "../../../src/modules/ln/lnNummerKe
 
 const NUMMER = { betreff: lnMailBetreff, parse: lnNummerParse };
 const LOOKBACK_PERIODEN = 8;
-const TERMIN_FENSTER_MIN = 360;
 
 const CORS_URSPRUENGE = ["https://josan-cockpit.de", "https://www.josan-cockpit.de",
   "https://josan-app-staging.josan-cockpit.workers.dev", "capacitor://localhost", "https://localhost"];
@@ -92,7 +91,7 @@ function globalSicht(g: Obj) {
 async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj) {
   const { data, error } = await sb.rpc("ln_mail_lns", { p_von: periode.von, p_bis: periode.bis });
   if (error) throw error;
-  const rows = (data || []).filter((r: Obj) => projekt.anrs.includes(String(r.anr || "").trim()));
+  const rows = (data || []).filter((r: Obj) => K.lnGehoertZuProjekt({ projekt: r.projekt, anr: r.anr }, projekt));
   const ids = rows.map((r: Obj) => r.dok_id);
   const { data: vl } = ids.length
     ? await sb.from("ln_mail_versand_ln").select("dok_id,version,erneut,versand_id,ln_mail_versand(status)").in("dok_id", ids)
@@ -100,7 +99,7 @@ async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj) {
   const reserviert = new Map<string, Obj>();
   for (const v of vl || []) if (!v.erneut) reserviert.set(`${v.dok_id}:${v.version}`, { status: v.ln_mail_versand?.status || "laeuft", id: v.versand_id });
   return rows.map((r: Obj) => ({ id: r.dok_id, version: r.version, nummer: r.nummer, freigegeben: r.freigegeben === true,
-    datei_id: r.datei_id, tag: r.tag, versand: reserviert.get(`${r.dok_id}:${r.version}`)?.status || null,
+    datei_id: r.datei_id, tag: r.tag, zustand: r.zustand, versand: reserviert.get(`${r.dok_id}:${r.version}`)?.status || null,
     versand_id: reserviert.get(`${r.dok_id}:${r.version}`)?.id || null }));
 }
 
@@ -126,18 +125,29 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   const anhaenge = [];
   for (const l of a.lns) {
     const pdf = K.pdfAusDatei(await dateiLaden(sb, l.datei_id));
-    if (!pdf || pdf.bytes > K.ANHANG_MAX_BYTES) { await fertig(false, { fehler: pdf ? "anhang_zu_gross" : "pdf_fehlt" }); return { ok: false, grund: "pdf", versand_id: b.id }; }
+    if (!pdf || pdf.bytes > K.ANHANG_MAX_BYTES) {
+      await fertig(false, { fehler: pdf ? "anhang_zu_gross" : "pdf_fehlt" });
+      await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(b.id), p_titel: "LN-Versand fehlgeschlagen",
+        p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: PDF ${pdf ? "zu groß" : "fehlt"}.`, p_daten: { versand_id: b.id } });
+      return { ok: false, grund: "pdf", versand_id: b.id };
+    }
     anhaenge.push({ name: K.anhangName(l), base64: pdf.base64 });
   }
   const t = await K.graphToken(env, fetch);
   if (!t.ok) { await fertig(false, { fehler: t.fehler }); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
   const r = await K.graphSenden({ token: t.token, absender: a.absender, betreff: a.betreff, text: a.text, empfaenger: a.empfaenger, anhaenge, fetchFn: fetch });
   await fertig(r.ok, r);
+  if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
+  else await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(b.id), p_titel: "LN-Versand fehlgeschlagen",
+    p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: Versand fehlgeschlagen (${r.fehler}). Im LN-Versand « Erneut senden ».`,
+    p_daten: { versand_id: b.id, projekt: ctx.projekt.key, periode: ctx.periode.schluessel } });
   log({ ereignis: "versand", versand_id: b.id, ok: r.ok, lns: a.lns.length, empfaenger: anzahl, fehler: r.ok ? null : r.fehler });
   return r.ok ? { ok: true, versand_id: b.id, lns: a.lns.length } : { ok: false, grund: r.klasse, fehler: r.fehler, versand_id: b.id };
 }
 
-/** Le passage du tic : chaque projet Büro actif, Termin échu, compléments, reprises. */
+/** Le passage du tic : chaque projet Büro actif. Période 0 (dernier Termin, manqué depuis MOINS d'une période) :
+ *  traitée une fois, rattrapée toute seule. Périodes plus anciennes : compléments seulement si leur Termin a eu lieu ;
+ *  un Termin manqué au-delà → « Versand nachholen? » (cloche), rien ne part. Reprises d'échecs, cloches, rappels. */
 async function faellig(sb: SB, env: Obj) {
   const { buero, global: g, proEinst, abs } = await kontext(sb);
   const global = globalSicht(g);
@@ -147,39 +157,64 @@ async function faellig(sb: SB, env: Obj) {
     const projekt = projektSicht(p, proEinst.get(String(p.id)) as Obj | undefined);
     if (!projekt.einstellungen.aktiv) continue;
     const plan = K.planNormal({ ...global.plan, ...projekt.plan });
-    const termin = K.letzterTermin(plan, jetzt);
-    if (!termin) continue;
-    const b = K.berlin(jetzt);
-    const [h, m] = plan.uhrzeit.split(":").map(Number);
-    const imFenster = b.datum === termin.tag && b.minuten - (h * 60 + m) <= TERMIN_FENSTER_MIN;
-    const { data: neuerTermin } = await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_tag: termin.tag });
-    const terminLauf = neuerTermin === true && imFenster;
-    // périodes regardées : celle du Termin + les précédentes (compléments) ; entre deux Termine, seulement si « sofort »
-    const perioden = [];
-    let t = termin.tag;
-    for (let i = 0; i < LOOKBACK_PERIODEN; i += 1) {
-      perioden.push(K.periodeFuer(t, plan.periode));
-      t = K.tagPlus(t, plan.periode === "vortag" ? -1 : -7);
-    }
+    const perioden = K.periodenListe(plan, jetzt, LOOKBACK_PERIODEN);
+    const { data: marken } = await sb.from("ln_mail_termin_lauf").select("periode_schluessel,art").eq("projekt_key", projekt.key);
+    const marke = new Map((marken || []).map((m: Obj) => [m.periode_schluessel, m.art]));
+    let terminLauf = false;
+    const alleLns: Obj[] = [];
     for (const [i, periode] of perioden.entries()) {
       const lns = await lnsDerPeriode(sb, projekt, periode);
-      // reprise d'un envoi en échec : son contenu exact (même empreinte)
-      const fehlerIds = [...new Set(lns.filter((l: Obj) => l.versand === "fehler").map((l: Obj) => l.versand_id))];
-      for (const vid of fehlerIds) {
+      alleLns.push(...lns);
+      // reprise d'un envoi en échec : son contenu exact (même empreinte), au plus 6 essais
+      for (const vid of [...new Set(lns.filter((l: Obj) => l.versand === "fehler").map((l: Obj) => l.versand_id))]) {
         const { data: vk } = await sb.from("ln_mail_versand").select("art,versuche").eq("id", vid).maybeSingle();
         if (!vk || vk.versuche >= 6) continue;
-        const teil = lns.filter((l: Obj) => l.versand_id === vid);
         out.push({ projekt: projekt.key, periode: periode.schluessel, reprise: vid,
-          ...(await versenden(sb, env, { projekt, global, abs, periode, lns: teil, art: vk.art })) });
+          ...(await versenden(sb, env, { projekt, global, abs, periode, lns: lns.filter((l: Obj) => l.versand_id === vid), art: vk.art })) });
       }
       const offen = lns.filter((l: Obj) => l.freigegeben && !l.versand);
-      if (!offen.length) continue;
-      if (!terminLauf && plan.nachtrag !== "sofort") continue;
       const { count } = await sb.from("ln_mail_versand").select("id", { count: "exact", head: true })
         .eq("projekt_key", projekt.key).eq("periode_schluessel", periode.schluessel);
-      const art = i === 0 && terminLauf && !count ? "termin" : "nachtrag";
-      out.push({ projekt: projekt.key, periode: periode.schluessel, fehlend: lns.filter((l: Obj) => !l.freigegeben).length,
-        ...(await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art })) });
+      const e = K.periodeEntscheiden({ index: i, marke: marke.get(periode.schluessel) || null, offen: offen.length,
+        nachtrag: plan.nachtrag, terminLauf, schonVersand: !!count });
+      if (e.markieren) await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_periode: periode.schluessel, p_art: e.markieren });
+      if (e.terminLauf) terminLauf = true;
+      const glSchluessel = `${projekt.key}:${periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
+      if (e.nachholenGlocke) {
+        await sb.rpc("ln_mail_glocke", { p_art: "nachholen", p_schluessel: glSchluessel, p_titel: "LN-Versand nachholen?",
+          p_text: `${projekt.name} · ${periode.zeitraum} (KW ${periode.kw}): ${offen.length} freigegebene LN wurden nicht versendet, der Termin ist verpasst. Im LN-Versand « Jetzt senden » oder warten.`,
+          p_daten: { projekt: projekt.key, periode: periode.schluessel, von: periode.von } });
+        continue;
+      }
+      if (e.senden) out.push({ projekt: projekt.key, periode: periode.schluessel,
+        ...(await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art: e.art })) });
+      // LN pas encore freigegeben d'une période dont le Termin a eu lieu : cloche « fehlt » (mise à jour), retirée quand plus rien ne manque
+      const m = marke.get(periode.schluessel) || e.markieren;
+      if (m === "gelaufen" || m === "nachgeholt") {
+        const fehlend = lns.filter((l: Obj) => !l.freigegeben && !l.versand && !["abgelehnt", "archiviert"].includes(String(l.zustand || "")));
+        if (fehlend.length) await sb.rpc("ln_mail_glocke", { p_art: "fehlt", p_schluessel: glSchluessel, p_titel: "LN noch nicht freigegeben",
+          p_text: `${projekt.name}: ${fehlend.length} LN der KW ${periode.kw} noch nicht freigegeben — versendet wurden nur die freigegebenen. Nach der Freigabe gehen sie ${plan.nachtrag === "sofort" ? "sofort" : "zum nächsten Termin"} raus.`,
+          p_daten: { projekt: projekt.key, periode: periode.schluessel, anzahl: fehlend.length } });
+        else await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehlt", p_schluessel: glSchluessel });
+      }
+    }
+    // rappel : pas de retour signé après N jours ouvrés (envois des périodes regardées)
+    const { data: gesendet } = await sb.from("ln_mail_versand").select("id,gesendet_am,periode_von,periode_bis")
+      .eq("projekt_key", projekt.key).eq("status", "gesendet");
+    for (const v of gesendet || []) {
+      const { data: vl } = await sb.from("ln_mail_versand_ln").select("dok_id,nummer").eq("versand_id", v.id);
+      const ids = (vl || []).map((x: Obj) => x.dok_id);
+      if (!ids.length) continue;
+      const { data: ein } = await sb.from("ln_mail_eingang").select("dok_id").eq("status", "bestaetigt").in("dok_id", ids);
+      const fertig = new Set((ein || []).map((x: Obj) => x.dok_id));
+      for (const l of alleLns) if (ids.includes(l.id) && l.zustand === "unterschrieben") fertig.add(l.id);
+      const offenRueck = (vl || []).filter((x: Obj) => !fertig.has(x.dok_id));
+      if (!offenRueck.length) { await sb.rpc("ln_mail_glocke_zurueck", { p_art: "erinnerung", p_schluessel: String(v.id) }); continue; }
+      if (K.erinnerungFaellig(v.gesendet_am, jetzt, plan.erinnerung_tage)) {
+        await sb.rpc("ln_mail_glocke", { p_art: "erinnerung", p_schluessel: String(v.id), p_titel: "Unterschrift Bauüberwacher fehlt",
+          p_text: `${projekt.name}: seit ${plan.erinnerung_tage} Werktagen kein unterschriebener Rücklauf für ${offenRueck.map((x: Obj) => x.nummer || "LN").join(", ")}. Im LN-Versand « Erneut senden ».`,
+          p_daten: { versand_id: v.id, projekt: projekt.key, offen: offenRueck.length } });
+      }
     }
   }
   return out;
@@ -192,11 +227,16 @@ async function eingangLesen(sb: SB, env: Obj) {
   const { data: seitRoh } = await sb.rpc("ln_mail_eingang_seit", { p_neu: null });
   const seit = new Date(seitRoh || Date.now() - 14 * 864e5).toISOString();
   const { data: abs } = await sb.from("ln_mail_absender").select("adresse").eq("aktiv", true).eq("testmail_status", "ok");
-  const { data: konv } = await sb.from("ln_mail_versand").select("id,conversation_id").not("conversation_id", "is", null);
-  const bekannt = new Set((konv || []).map((k: Obj) => k.conversation_id));
+  const { data: konv } = await sb.from("ln_mail_versand").select("id,conversation_id,absender,gesendet_am").eq("status", "gesendet");
+  const bekannt = new Set((konv || []).filter((k: Obj) => k.conversation_id).map((k: Obj) => k.conversation_id));
   let neu = 0; let max = seit;
+  const abgelehnt = { typ: 0, zu_gross: 0, zu_viele: 0 };
   for (const { adresse } of abs || []) {
-    const pf = await K.graphPosteingang({ token: t.token, postfach: adresse, seit, fetchFn: fetch });
+    // seulement les boîtes qui ont déjà envoyé, et seulement après leur PREMIER envoi
+    const erste = (konv || []).filter((k: Obj) => k.absender === adresse && k.gesendet_am).map((k: Obj) => k.gesendet_am).sort()[0];
+    if (!erste) continue;
+    const ab = erste > seit ? erste : seit;
+    const pf = await K.graphPosteingang({ token: t.token, postfach: adresse, seit: new Date(ab).toISOString(), fetchFn: fetch });
     if (!pf.ok) { log({ ereignis: "eingang", ok: false, fehler: pf.fehler }); continue; }
     for (const n of pf.nachrichten) {
       if (n.receivedDateTime && n.receivedDateTime > max) max = n.receivedDateTime;
@@ -208,7 +248,9 @@ async function eingangLesen(sb: SB, env: Obj) {
       const versandLns = (vlns || []).map((x: Obj) => ({ id: x.dok_id, nummer: x.nummer }));
       const an = await K.graphAnhaenge({ token: t.token, postfach: adresse, messageId: n.id, fetchFn: fetch });
       if (!an.ok) continue;
-      for (const a of K.pdfAnhaengeFiltern(an.anhaenge)) {
+      const wahl = K.pdfAnhaengeAuswahl(an.anhaenge);
+      for (const k of Object.keys(abgelehnt) as (keyof typeof abgelehnt)[]) abgelehnt[k] += wahl.abgelehnt[k];
+      for (const a of wahl.behalten) {
         const z = K.anhangZuordnen(a, { nummern: p.nummern, versandLns });
         const { data: id } = await sb.rpc("ln_mail_eingang_ablegen", { p_postfach: adresse, p_graph_id: n.id,
           p_anhang_name: String(a.name).slice(0, 255), p_inhalt: a.contentBytes, p_conversation_id: p.conversation_id,
@@ -218,8 +260,8 @@ async function eingangLesen(sb: SB, env: Obj) {
     }
   }
   await sb.rpc("ln_mail_eingang_seit", { p_neu: max });
-  log({ ereignis: "eingang", ok: true, neu });
-  return { ok: true, neu };
+  log({ ereignis: "eingang", ok: true, neu, abgelehnt });
+  return { ok: true, neu, abgelehnt };
 }
 
 const MELDUNG: Record<string, string> = {
@@ -297,6 +339,9 @@ Deno.serve(async (req: Request) => {
       }
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
       if (aktion === "erneut" && String(b.grund || "").trim().length < 3) return antworten({ ok: false, grund: "grund_fehlt" }, 400);
+      const glSchluessel = `${projekt.key}:${periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
+      const alt = await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_periode: periode.schluessel, p_art: "nachgeholt" });
+      if (alt.data === "verpasst") await sb.rpc("ln_mail_glocke_zurueck", { p_art: "nachholen", p_schluessel: glSchluessel });
       const auswahl = aktion === "erneut" ? lns.filter((l: Obj) => l.freigegeben) : lns.filter((l: Obj) => l.freigegeben && !l.versand);
       const r = await versenden(sb, env, { projekt, global, abs, periode, lns: auswahl, art: aktion === "erneut" ? "erneut" : "manuell",
         grund: aktion === "erneut" ? String(b.grund).trim().slice(0, 500) : null, ich, von: uid, text: b.text ?? null });

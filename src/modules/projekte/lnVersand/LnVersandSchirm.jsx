@@ -252,9 +252,10 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   const lnsVon = (vid) => d.versandLn.filter((l) => l.versand_id === vid);
   const versand = d.versand.filter((v) => scope === "*" || v.projekt_key === scope);
   const eingang = d.eingang.filter((e) => e.status === "vorschlag" || e.status === "zuordnen");
-  const senden = async (aktion) => {
+  const verpasst = (d.verpasst || []).filter((v) => scope === "*" || v.projekt_key === scope);
+  const senden = async (aktion, ziel = null) => {
     setAntwort({ laedt: true });
-    const r = await lnMailAufruf(aktion, { projekt_key: scope, grund: aktion === "erneut" ? grund : undefined });
+    const r = await lnMailAufruf(aktion, ziel || { projekt_key: scope, grund: aktion === "erneut" ? grund : undefined });
     setAntwort(r); if (r.ok) { setGrund(""); sag(tt("Versand ausgelöst.")); } await laden();
   };
   const bestaetigen = async (e, dokId) => {
@@ -277,6 +278,14 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
         <button className="btn-ghost sm" disabled={grund.trim().length < 3} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
       {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
+      {verpasst.length > 0 && <>
+        <span className="lbl">{tt("Verpasste Termine — Versand nachholen?")}</span>
+        {verpasst.map((v) => (
+          <div className="lnv-zeile" key={`${v.projekt_key}|${v.periode_schluessel}`} data-anker="ln-versand.nachholen">
+            <div className="lnv-haupt"><div>{name(v.projekt_key)} · {v.periode_schluessel.replace("-W", " · KW ")}</div><small>{tt("Nichts geht ohne Entscheidung raus.")}</small></div>
+            {darfSenden && <button className="btn-dark" onClick={() => senden("senden", { projekt_key: v.projekt_key, tag: K.periodeTagAusSchluessel(v.periode_schluessel) })}>{tt("Jetzt senden")}</button>}
+          </div>))}
+      </>}
       {eingang.length > 0 && <>
         <span className="lbl">{tt("Rückläufe (unterschrieben?)")}</span>
         {eingang.map((e) => <Ruecklauf key={e.id} e={e} darf={darfSenden} onOk={bestaetigen} onWeg={async () => { await eingangErledigen(e.id, "verworfen"); await laden(); }} lns={d.versandLn} />)}

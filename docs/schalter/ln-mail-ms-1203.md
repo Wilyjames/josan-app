@@ -29,18 +29,41 @@ erneut und wirft 22023, sonst kein Versand. Papier-LN (`LNW-PAPIER`) nie.
 - Bildschirm `src/modules/projekte/lnVersand/LnVersandSchirm.jsx` (Bereich « LN-Versand (E-Mail) » in Projekte &
   Nachträge, nur unter AN und mit dem Recht), Badge `LnVersandBadge.jsx` (für die LN-Ansicht, Einbau durch M9).
 
-## Gesten der Koordination (staging zuerst)
-1. Migration posieren; Bank `src/modules/projekte/lnVersand/__tests__/of2-ln-mail-pglite.test.js`.
-2. `npx supabase functions deploy ln-mail --project-ref <ref> --no-verify-jwt --use-api`
-   (benötigt `src/modules/ln/lnNummerKern.js` von M9, importfrei — siehe Offene Punkte).
-3. `update public.ln_mail_uhr set edge_url = 'https://<ref>.supabase.co/functions/v1/ln-mail' where id = 1;`
-   Vault-Secret `ln_mail_schluessel` = Service-Role-Schlüssel.
-4. Secrets (schon da): MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET. Fehlen sie: « E-Mail-Versand nicht eingerichtet ».
-5. Schalter AN: `read_from["ln:mail_ms_1203"] = "an"`. Danach in der App: Absender anlegen, Testmail je Adresse,
-   Empfänger, pro Projekt « Versand aktiv ».
-Achtung beim Einschalten: ein Projekt wird erst versendet, wenn « Versand für dieses Projekt aktiv » gesetzt ist; ein
-Termin wird nur im Fenster von 6 h nach seiner Uhrzeit abgearbeitet (kein Nachholen alter Termine beim Einschalten);
-Nachträge älterer Perioden (8 Perioden zurück) gehen beim nächsten Termin oder « sofort » je nach Einstellung.
+## Recht
+`sonder.ln_mail_senden` — Katalog-Standard `lnb`, `chefin`, `master`; Saat (einmal) in `role_permissions`:
+`ln_manager`, `geschaeftsfuehrung`, `administrator`. Unentziehbar: `master`. Einstellungen schreiben: `sonder.vollzugriff`
+(chefin, master). Glocken an `dispo:lnb` (glocke_empfaenger: lnb + master).
+
+## Regeln (Ergänzung M3 03.12)
+- Termin der letzten Periode (verpasst seit WENIGER als einer Periode, z. B. nach einer Panne oder beim Einschalten):
+  wird beim nächsten Tic automatisch nachgeholt. Ältere Perioden ohne gelaufenen Termin mit freigegebenen, nicht
+  versendeten LN → `verpasst`, Glocke « LN-Versand nachholen? », NICHTS geht von allein; « Jetzt senden » im Verlauf
+  (→ `nachgeholt`). Nachträge einer gelaufenen Periode: zum nächsten Termin oder « sofort » (Einstellung). 8 Perioden.
+- Glocken (Typ je Fall, quelle_id `ln-mail:<art>:<schlüssel>`, dedupliziert, zurückgezogen wenn erledigt):
+  `ln_mail_fehlt` (LN der Periode noch nicht freigegeben), `ln_mail_fehler` (Versand fehlgeschlagen),
+  `ln_mail_erinnerung` (kein unterschriebener Rücklauf nach N Werktagen, Standard 5), `ln_mail_nachholen`.
+- Mail.Read: nur Postfächer der Absender-Liste mit Testmail OK, nur Nachrichten NACH dem ersten Versand dieses Postfachs,
+  nur Antworten mit bekannter conversationId oder `[LN …]`; nur PDF-Dateianhänge, je ≤ 10 MB, höchstens 10 je Nachricht;
+  Ablehnungen gezählt im Protokoll (`abgelehnt: {typ, zu_gross, zu_viele}`). Gespeichert: PDF, LN-Nummern, Datum, Postfach,
+  conversationId — kein Mailtext, keine Absenderadresse des Kunden.
+- LN ↔ Projekt: das von OF-1 auf den LN gesetzte Projekt (`lnProjekt`, Name mit M9 abzustimmen) gilt; ohne es Rückfall
+  auf die A-Nummer(n) des Projekts.
+
+## Gesten der Koordination (staging zuerst, dann prod; Werte nie in Chat/Bus/Repo)
+1. Migration `20261203001200_ln_mail.sql` posieren. Prüfen: `select public.ln_mail_ticken();` → `aus`.
+2. Edge deployen: `npx supabase functions deploy ln-mail --project-ref <ref> --no-verify-jwt --use-api`
+   (importiert `src/modules/ln/lnNummerKern.js` von M9 — auf der Branche vorhanden).
+3. Adresse der Funktion: `update public.ln_mail_uhr set edge_url = 'https://<ref>.supabase.co/functions/v1/ln-mail' where id = 1;`
+   (CHECK verlangt genau diese Form).
+4. Vault (SQL-Editor, Dienst): `select vault.create_secret('<SUPABASE_SERVICE_ROLE_KEY dieses Projekts>', 'ln_mail_schluessel');`
+   — bei Wechsel `vault.update_secret(<id>, '<neu>')`. Der Tic sendet ihn als Bearer; die Funktion vergleicht in konstanter Zeit.
+5. Edge-Secrets (schon da, nur Namen prüfen): MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET.
+6. Schalter AN: `read_from["ln:mail_ms_1203"] = "an"`. Prüfen: `select public.ln_mail_ticken();` → `url_fehlt` /
+   `schluessel_fehlt` / `aufgerufen`; `select * from public.ln_mail_uhr;`.
+7. In der App (Leitung): Absender anlegen → « Testmail senden » je Adresse (Status OK / « nicht freigegeben ») →
+   Empfänger (Standard und/oder Projekt) → Zeitplan → pro Projekt « Versand für dieses Projekt aktiv ».
+8. Erster echter Test: Testmail (6/7), dann « Jetzt senden » für ein Projekt mit einem freigegebenen LN an eine Test-Adresse.
+   Job: `select jobname, schedule from cron.job where jobname = 'ln-mail';` → `3,13,23,33,43,53 * * * *`.
 
 ## Rückweg
 Schalter aus (sofort: Tic « aus », Edge `aus`, Bildschirm weg). Inverse nur nach AUS (55000 sonst); Tabellen und Daten

@@ -188,3 +188,46 @@ describe("④ retours : rien d'automatique au-delà de la proposition", () => {
     });
   });
 });
+
+describe("⑤ suite M3 03.12 : cloches du LN-Management, périodes manquées", () => {
+  it("cloche : à dispo:lnb (lnb + master), dédupliquée, mise à jour sans résurrection, retirée ; AUS = rien ; service seul", async () => {
+    await probe(async () => {
+      await schalter(true);
+      const senden = (text) => q("select public.ln_mail_glocke('fehlt', 'p1:2026-W50', 'LN noch nicht freigegeben', $1, '{}') n", [text]).then((r) => r[0].n);
+      const n1 = await senden("2 LN der KW 50");
+      const empf = await q("select p.drole from public.notifications n join public.profiles p on p.id = n.empfaenger_id where n.quelle_id = 'ln-mail:fehlt:p1:2026-W50' order by 1");
+      expect(empf.map((x) => x.drole)).toEqual(["lnb", "master"]);
+      expect(n1).toBe(2);
+      expect(await senden("2 LN der KW 50")).toBe(0);
+      expect(await senden("1 LN der KW 50")).toBe(2);
+      expect((await q("select public.ln_mail_glocke_zurueck('fehlt', 'p1:2026-W50') n"))[0].n).toBe(2);
+      expect(await senden("1 LN der KW 50 (neu)")).toBe(0);
+      expect((await q("select count(*)::int n from public.notifications where quelle_id like 'ln-mail:%' and typ = 'ln_mail_fehlt'"))[0].n).toBe(2);
+      expect(await fehler(() => q("select public.ln_mail_glocke('anders', 'x', 't', 't', '{}')"))).toBe("22023");
+      await schalter(false);
+      expect((await q("select public.ln_mail_glocke('fehler', '9', 't', 't', '{}') n"))[0].n).toBe(0);
+      expect(await kode("master", () => q("select public.ln_mail_glocke('fehler', '9', 't', 't', '{}')"))).toBe("42501");
+    });
+  });
+  it("périodes : null → posée ; verpasst → nachgeholt seulement ; lecture lnb, fermée aux autres", async () => {
+    await probe(async () => {
+      const m = (per, art) => q("select public.ln_mail_termin_markieren('p1', $1, $2) a", [per, art]).then((r) => r[0].a);
+      expect(await m("2026-W48", "verpasst")).toBeNull();
+      expect(await m("2026-W48", "gelaufen")).toBe("verpasst");
+      expect(await m("2026-W48", "nachgeholt")).toBe("verpasst");
+      expect(await m("2026-W48", "verpasst")).toBe("nachgeholt");
+      expect(await m("2026-W50", "gelaufen")).toBeNull();
+      expect((await q("select periode_schluessel, art from public.ln_mail_termin_lauf order by 1"))).toEqual([
+        { periode_schluessel: "2026-W48", art: "nachgeholt" }, { periode_schluessel: "2026-W50", art: "gelaufen" }]);
+      expect(await kode("lnb", () => q("select count(*)::int n from public.ln_mail_termin_lauf"))).toEqual([{ n: 2 }]);
+      expect(await kode("einsatzleiter", () => q("select count(*)::int n from public.ln_mail_termin_lauf"))).toEqual([{ n: 0 }]);
+      expect(await kode("master", () => q("select public.ln_mail_termin_markieren('p1', 'x', 'gelaufen')"))).toBe("42501");
+    });
+  });
+  it("ln_mail_lns rend le projet posé sur le LN (OF-1) quand il existe", async () => {
+    await probe(async () => {
+      await q("update public.app_state set value = $1 where key = 'state:dokumente'", [JSON.stringify([{ ...DOKS[0], lnProjekt: "p1" }])]);
+      expect((await q("select dok_id, projekt from public.ln_mail_lns('2026-12-07', '2026-12-13')"))).toEqual([{ dok_id: "d1", projekt: "p1" }]);
+    });
+  });
+});

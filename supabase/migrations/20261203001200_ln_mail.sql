@@ -287,7 +287,7 @@ create trigger trg_ln_mail_einstellungen_protokoll before insert or update on pu
 -- dit si la règle d'or est tenue ; `datei_id` = le PDF de la Freigabe (null sinon).
 create or replace function public.ln_mail_lns(p_von date, p_bis date)
 returns table (dok_id text, wurzel text, version int, vorlage text, anr text, baustelle text, tag date,
-               nummer text, freigegeben boolean, datei_id text, zustand text)
+               nummer text, freigegeben boolean, datei_id text, zustand text, projekt text)
 language plpgsql
 stable
 security definer
@@ -314,7 +314,7 @@ begin
            e ->> 'vorlage' as vorlage, e ->> 'anr' as anr, e ->> 'baustelle' as baustelle,
            case when coalesce(e #>> '{zeitraum,von}', '') ~ '^\d{4}-\d{2}-\d{2}' then left(e #>> '{zeitraum,von}', 10)::date end as tag,
            coalesce(nullif(e ->> 'lnNummer', ''), nullif(e #>> '{felder,lnNr,wert}', '')) as nummer,
-           e ->> 'zustand' as zustand, e
+           e ->> 'zustand' as zustand, nullif(e ->> 'lnProjekt', '') as projekt, e
       from d
   ), f as (
     select k.*,
@@ -338,7 +338,7 @@ begin
            and coalesce(f.fdatei, '') ~ '^[A-Za-z0-9_-]{1,120}$'
            and not exists (select 1 from f g where g.wurzel = f.wurzel and g.version > f.version)) as freigegeben,
          case when coalesce(f.letzte, '') = 'freigabe' and coalesce(f.fdatei, '') ~ '^[A-Za-z0-9_-]{1,120}$' then f.fdatei end,
-         f.zustand
+         f.zustand, f.projekt
     from f
    where f.tag is not null and f.tag between p_von and p_bis;
 end;
@@ -574,31 +574,111 @@ $$;
 revoke all on function public.ln_mail_eingang_seit(timestamptz) from public, anon, authenticated;
 grant execute on function public.ln_mail_eingang_seit(timestamptz) to service_role;
 
--- le Termin d'un projet n'est traité qu'une fois (service) : vrai la première fois seulement ------------------------------
+-- les périodes d'un projet (service) : « gelaufen » (son Termin a été traité), « verpasst » (Termin manqué de plus
+-- d'une période : rien ne part tout seul, une cloche attend une décision), « nachgeholt » (décision humaine prise).
 create table if not exists public.ln_mail_termin_lauf (
-  projekt_key text not null,
-  termin_tag  date not null,
-  am          timestamptz not null default now(),
-  primary key (projekt_key, termin_tag)
+  projekt_key        text not null,
+  periode_schluessel text not null check (char_length(periode_schluessel) between 1 and 40),
+  art                text not null default 'gelaufen' check (art in ('gelaufen', 'verpasst', 'nachgeholt')),
+  am                 timestamptz not null default now(),
+  primary key (projekt_key, periode_schluessel)
 );
 alter table public.ln_mail_termin_lauf enable row level security;
 revoke all on public.ln_mail_termin_lauf from public, anon, authenticated;
-create or replace function public.ln_mail_termin_markieren(p_projekt_key text, p_tag date)
-returns boolean
+grant select on public.ln_mail_termin_lauf to authenticated;
+drop policy if exists ln_mail_termin_lauf_lesen on public.ln_mail_termin_lauf;
+create policy ln_mail_termin_lauf_lesen on public.ln_mail_termin_lauf for select to authenticated using ((select public.ln_mail_leser()));
+-- → l'état AVANT l'appel (null = période nouvelle, alors posée à p_art). Seul passage permis : verpasst → nachgeholt.
+create or replace function public.ln_mail_termin_markieren(p_projekt_key text, p_periode text, p_art text default 'gelaufen')
+returns text
 language plpgsql
 volatile
 security definer
 set search_path = ''
 as $$
-declare v int;
+declare v_alt text;
 begin
-  insert into public.ln_mail_termin_lauf (projekt_key, termin_tag) values (p_projekt_key, p_tag) on conflict do nothing;
-  get diagnostics v = row_count;
-  return v = 1;
+  select t.art into v_alt from public.ln_mail_termin_lauf t
+   where t.projekt_key = p_projekt_key and t.periode_schluessel = p_periode for update;
+  if not found then
+    insert into public.ln_mail_termin_lauf (projekt_key, periode_schluessel, art) values (p_projekt_key, p_periode, p_art)
+    on conflict do nothing;
+    return null;
+  end if;
+  if v_alt = 'verpasst' and p_art = 'nachgeholt' then
+    update public.ln_mail_termin_lauf set art = 'nachgeholt', am = now() where projekt_key = p_projekt_key and periode_schluessel = p_periode;
+  end if;
+  return v_alt;
 end;
 $$;
-revoke all on function public.ln_mail_termin_markieren(text, date) from public, anon, authenticated;
-grant execute on function public.ln_mail_termin_markieren(text, date) to service_role;
+revoke all on function public.ln_mail_termin_markieren(text, text, text) from public, anon, authenticated;
+grant execute on function public.ln_mail_termin_markieren(text, text, text) to service_role;
+
+-- LES CLOCHES du LN-Management (service) : canal existant public.notifications, destinataires glocke_empfaenger('dispo:lnb')
+-- (lnb + master, comme toute cloche « dispo:lnb »). Un type par cas, dédupliqué par quelle_id « ln-mail:<art>:<schlüssel> » :
+--   ln_mail_fehlt       LN de la période pas encore freigegeben au Termin (les freigegeben sont partis) ;
+--   ln_mail_fehler      un envoi a échoué (« erneut senden » dans l'écran) ;
+--   ln_mail_erinnerung  pas de retour signé après N jours ouvrés ;
+--   ln_mail_nachholen   Termin manqué de plus d'une période : « Versand nachholen? » (décision humaine).
+-- Même contenu = aucune écriture (pas de résurrection d'une cloche retirée) ; ln_mail_glocke_zurueck la retire.
+create or replace function public.ln_mail_glocke(p_art text, p_schluessel text, p_titel text, p_text text, p_daten jsonb default '{}'::jsonb)
+returns int
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  e uuid;
+  v_quelle text;
+  v_typ text;
+  v_n int := 0;
+  v_id uuid;
+begin
+  if not public.ln_mail_an() then return 0; end if;
+  if p_art not in ('fehlt', 'fehler', 'erinnerung', 'nachholen') or coalesce(p_schluessel, '') !~ '^[A-Za-z0-9_.:|-]{1,200}$' then
+    raise exception 'form' using errcode = '22023';
+  end if;
+  v_quelle := 'ln-mail:' || p_art || ':' || p_schluessel;
+  v_typ := 'ln_mail_' || p_art;
+  perform pg_catalog.set_config('josan.intern', 'on', true);
+  for e in select public.glocke_empfaenger('dispo:lnb') loop
+    v_id := null;
+    insert into public.notifications as n (empfaenger_id, an, typ, prioritaet, titel, text, ziel, daten, quelle_id, absender_id)
+    values (e, 'dispo:lnb', v_typ, 'wichtig'::public.notification_prioritaet, left(p_titel, 200), left(p_text, 1000),
+            pg_catalog.jsonb_build_object('view', 'projekte', 'bereich', 'lnversand'), coalesce(p_daten, '{}'::jsonb), v_quelle, null)
+    on conflict (empfaenger_id, quelle_id) where quelle_id is not null
+    do update set titel = excluded.titel, text = excluded.text, daten = excluded.daten, created_at = pg_catalog.now(), gelesen_am = null
+     where (n.titel, n.text, n.daten) is distinct from (excluded.titel, excluded.text, excluded.daten) and n.zurueckgezogen_am is null
+    returning n.id into v_id;
+    if v_id is not null then v_n := v_n + 1; end if;
+  end loop;
+  perform pg_catalog.set_config('josan.intern', '', true);
+  return v_n;
+end;
+$$;
+revoke all on function public.ln_mail_glocke(text, text, text, text, jsonb) from public, anon, authenticated;
+grant execute on function public.ln_mail_glocke(text, text, text, text, jsonb) to service_role;
+
+create or replace function public.ln_mail_glocke_zurueck(p_art text, p_schluessel text)
+returns int
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare v_n int;
+begin
+  perform pg_catalog.set_config('josan.intern', 'on', true);
+  update public.notifications n set zurueckgezogen_am = pg_catalog.now()
+   where n.zurueckgezogen_am is null and n.quelle_id = 'ln-mail:' || p_art || ':' || p_schluessel;
+  get diagnostics v_n = row_count;
+  perform pg_catalog.set_config('josan.intern', '', true);
+  return v_n;
+end;
+$$;
+revoke all on function public.ln_mail_glocke_zurueck(text, text) from public, anon, authenticated;
+grant execute on function public.ln_mail_glocke_zurueck(text, text) to service_role;
 
 do $$
 begin
@@ -624,7 +704,7 @@ begin
       ('ln_mail_versand_ln', 'betrieb', 'OF-2 (20261203001200) : LN (et version) de chaque envoi.', null, 0),
       ('ln_mail_eingang', 'betrieb', 'OF-2 (20261203001200) : retours signés lus dans les boîtes d''envoi.', null, 0),
       ('ln_mail_eingang_datei', 'betrieb', 'OF-2 (20261203001200) : PDF des retours, jusqu''à leur reprise dans le LN.', null, 0),
-      ('ln_mail_termin_lauf', 'system', 'OF-2 (20261203001200) : Termine d''envoi déjà traités par projet.', null, 0),
+      ('ln_mail_termin_lauf', 'system', 'OF-2 (20261203001200) : périodes traitées / manquées / rattrapées par projet.', null, 0),
       ('ln_mail_uhr', 'system', 'OF-2 (20261203001200) : adresse de la fonction de bord, dernier tic, curseur des retours.', null, 0)
     on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
       quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();

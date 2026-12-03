@@ -165,3 +165,53 @@ describe("retours (Mail.Read)", () => {
     expect(K.anhangZuordnen({ name: "scan.pdf" }, { versandLns })).toBeNull();
   });
 });
+
+describe("suite M3 03.12 : rattrapage, cloches, Mail.Read", () => {
+  it("périodes regardées : 0 = dernier Termin, puis les précédentes", () => {
+    const l = K.periodenListe({}, new Date("2026-12-15T12:00:00Z"), 3);
+    expect(l.map((p) => p.schluessel)).toEqual(["2026-W50", "2026-W49", "2026-W48"]);
+    expect(l[0].termin).toBe("2026-12-14");
+    expect(K.periodenListe({ pausiert: true }, new Date(), 3)).toEqual([]);
+  });
+  it("période 0 jamais traitée : rattrapée toute seule (Termin manqué de moins d'une période)", () => {
+    expect(K.periodeEntscheiden({ index: 0, marke: null, offen: 2 })).toMatchObject({ markieren: "gelaufen", senden: true, art: "termin", terminLauf: true });
+    expect(K.periodeEntscheiden({ index: 0, marke: null, offen: 2, schonVersand: true })).toMatchObject({ art: "nachtrag" });
+    expect(K.periodeEntscheiden({ index: 0, marke: null, offen: 0 })).toMatchObject({ markieren: "gelaufen", senden: false });
+  });
+  it("au-delà d'une période : rien ne part tout seul, cloche « nachholen » ; une fois nachgeholt, compléments normaux", () => {
+    expect(K.periodeEntscheiden({ index: 2, marke: null, offen: 1 })).toEqual({ markieren: "verpasst", senden: false, art: null, nachholenGlocke: true, terminLauf: false });
+    expect(K.periodeEntscheiden({ index: 2, marke: "verpasst", offen: 1, nachtrag: "sofort", terminLauf: true })).toMatchObject({ markieren: null, senden: false, nachholenGlocke: true });
+    expect(K.periodeEntscheiden({ index: 2, marke: null, offen: 0 })).toMatchObject({ markieren: null, senden: false, nachholenGlocke: false });
+    expect(K.periodeEntscheiden({ index: 2, marke: "nachgeholt", offen: 1, terminLauf: true })).toMatchObject({ senden: true, art: "nachtrag" });
+  });
+  it("compléments d'une période traitée : au Termin, ou tout de suite si « sofort »", () => {
+    expect(K.periodeEntscheiden({ index: 1, marke: "gelaufen", offen: 1, nachtrag: "naechster_termin", terminLauf: false }).senden).toBe(false);
+    expect(K.periodeEntscheiden({ index: 1, marke: "gelaufen", offen: 1, nachtrag: "naechster_termin", terminLauf: true }).senden).toBe(true);
+    expect(K.periodeEntscheiden({ index: 0, marke: "gelaufen", offen: 1, nachtrag: "sofort" }).senden).toBe(true);
+  });
+  it("rappel après N jours ouvrés (Berlin)", () => {
+    expect(K.erinnerungFaellig("2026-12-14T07:00:00Z", new Date("2026-12-18T12:00:00Z"), 5)).toBe(false);
+    expect(K.erinnerungFaellig("2026-12-14T07:00:00Z", new Date("2026-12-21T07:00:00Z"), 5)).toBe(true);
+    expect(K.erinnerungFaellig(null, new Date(), 5)).toBe(false);
+  });
+  it("LN ↔ projet : le projet posé par OF-1 fait foi, sinon A-Nummer", () => {
+    const p = { key: "p1", anrs: ["G011513011"] };
+    expect(K.lnGehoertZuProjekt({ projekt: "p1", anr: "X" }, p)).toBe(true);
+    expect(K.lnGehoertZuProjekt({ projekt: "p2", anr: "G011513011" }, p)).toBe(false);
+    expect(K.lnGehoertZuProjekt({ anr: "g011513011 " }, p)).toBe(true);
+  });
+  it("clé de période → premier jour", () => {
+    expect(K.periodeTagAusSchluessel("2026-W48")).toBe("2026-11-23");
+    expect(K.periodeTagAusSchluessel("2026-W01")).toBe("2025-12-29");
+    expect(K.periodeTagAusSchluessel("2026-W53")).toBe("2026-12-28");
+    expect(K.periodeTagAusSchluessel("2026-12-13")).toBe("2026-12-13");
+    expect(K.periodeTagAusSchluessel("kaputt")).toBeNull();
+  });
+  it("pièces reçues : PDF ≤ 10 Mo, 10 au plus, refus comptés", () => {
+    const pdf = (i, size = 100) => ({ "@odata.type": "#microsoft.graph.fileAttachment", name: `a${i}.pdf`, contentType: "application/pdf", contentBytes: "JVBE", size });
+    const r = K.pdfAnhaengeAuswahl([...Array.from({ length: 12 }, (_, i) => pdf(i)), pdf(99, 11 * 1024 * 1024),
+      { "@odata.type": "#microsoft.graph.fileAttachment", name: "x.exe", contentType: "application/octet-stream", contentBytes: "TVq", size: 3 }]);
+    expect(r.behalten.length).toBe(10);
+    expect(r.abgelehnt).toEqual({ typ: 1, zu_gross: 1, zu_viele: 2 });
+  });
+});
