@@ -58,3 +58,12 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 1. (fait) cloches. 2. Ciblage Schicht 06/14/22 : côté OF-1 (M9). 3. Nom du champ projet sur le LN : attendu de M9.
 4. (fait) rattrapage.
 5. Pose : deploy --no-verify-jwt, edge_url dans ln_mail_uhr, Vault « ln_mail_schluessel » (fiche).
+
+## OF-3 — invitations par Microsoft (03.12) — LIVRÉ
+- Branche m12/of3-einladung-1203 @ 8b05163dfc (fast-forward de m12/of2-mail-1203 @ 7c3c547bfe → OF-3 suppose OF-2).
+- Noyau Graph partagé : supabase/functions/_shared/graph.js (ln-mail/kern.js le réexporte). Pas de copie.
+- admin-accounts : invite, reinvite, reset → einladungOderSupabase. Clé ≠ an (ou lecture impossible) → l'appel d'hier, module MS non chargé (import() à la demande). Clé an mais secrets/Absender pas prêts → appel d'hier aussi.
+- Migration 20261203001300_einladung_ms.sql (colonne einladung_absender sur '*') + rollback. Numéro à confirmer par M3.
+- Écran LN-Versand > Absender : « Absender für Einladungen » (actifs, Testmail OK) ou « Standard (Supabase) ».
+- Bancs : of3-einladung (kern, porte, modèles, pglite) + lnVersand + 34 bancs admin-accounts existants (541/541) + scanners migration : tout vert.
+- Jamais journalisé : lien, jeton, adresse (seul le code Graph assaini).
