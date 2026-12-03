@@ -83,3 +83,11 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 - Envoi automatique du lundi : part de l'adresse zuständige du projet à ce moment. Envoi manuel / renvoi : part de l'adresse de la personne connectée si elle est dans la liste, sinon de la zuständige.
 - Réponses du client : arrivent naturellement dans la boîte de l'expéditeur (pas de Reply-To forcé ; réglable).
 - Historique : chaque envoi note l'adresse expéditrice. Adresses = données de config en base (jamais dans le dépôt/bus).
+
+## Complément propriétaire 03.12 (5) : règle d'or « rien ne part sans Freigabe » + signature si nécessaire
+« L'envoi ne se fait que sur Freigabe, quand le LN a été freigegeben par le manager après correction et signature s'il faut. »
+→ Règle dure, jugée AU SERVEUR (ln-mail refuse sinon) : un LN n'est envoyé QUE s'il est freigegeben. Jamais de brouillon, jamais de LN vorbereitet non relu.
+- Signature bureau : réglage par projet « Unterschrift vor Freigabe erforderlich » (ja/nein, défaut ja pour Infrago Büro). Si ja : Freigabe impossible sans signature. Si nein : correction → Freigabe directe.
+- Le Zeitplan (lundi, semaine précédente) ne fait que regrouper et expédier les LN DÉJÀ freigegeben de la période. Retire « Jetzt senden (ohne fehlende) » comme envoi d'un non-freigegeben : il n'existe pas ; il envoie seulement les freigegeben et laisse les autres en attente.
+- LN freigegeben APRÈS le lundi : part automatiquement au prochain passage du cron (complément de la même période), réglable « sofort nach Freigabe / nächster Termin ».
+- Secrets constatés 03.12 16:26Z (noms seuls, staging + prod) : MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET. MS_SENDER_MAILBOX absent = normal (adresses gérées dans l'écran).
