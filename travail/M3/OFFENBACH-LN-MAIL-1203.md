@@ -91,3 +91,6 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 - Le Zeitplan (lundi, semaine précédente) ne fait que regrouper et expédier les LN DÉJÀ freigegeben de la période. Retire « Jetzt senden (ohne fehlende) » comme envoi d'un non-freigegeben : il n'existe pas ; il envoie seulement les freigegeben et laisse les autres en attente.
 - LN freigegeben APRÈS le lundi : part automatiquement au prochain passage du cron (complément de la même période), réglable « sofort nach Freigabe / nächster Termin ».
 - Secrets constatés 03.12 16:26Z (noms seuls, staging + prod) : MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET. MS_SENDER_MAILBOX absent = normal (adresses gérées dans l'écran).
+
+## Complément propriétaire 03.12 (6) : le Bauüberwacher signe TOUJOURS
+« Non, le Bauüberwacher doit toujours signer. » → Variante Büro = SEULE la zone Sakra devient « Für die Richtigkeit: LN-Management ». La zone Auftraggeber/Bauüberwacher reste celle du standard Infrago (signature + Blockschrift). Signatures requises : LN-Management + Bauüberwacher. Remplace l'ancienne ligne « la zone auftraggeber est RETIRÉE ».
