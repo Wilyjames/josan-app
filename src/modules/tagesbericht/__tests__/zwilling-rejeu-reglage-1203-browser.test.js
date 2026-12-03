@@ -1,7 +1,7 @@
 // ============================================================
 //  ZWILLING · « Einstellung testen » MESURÉ DANS CHROMIUM (M10 03.12, lot R ; modèle : zwilling-was-waere-1203-browser.test.js).
 //  Scène browser/netz-regel-test.jsx : le vrai onglet Abläufe, la vraie feuille, la clé zwilling:rejeu_reglage_1203 « an », Leitung.
-//  390 / 1280 px × clair / sombre × (carte repliée, brouillon reçu + simulé, Träger simulé) : aucun défilement horizontal, rien hors de
+//  390 / 1280 px × clair / sombre × (carte repliée, brouillon reçu + simulé, Träger simulé, chaîne d'escalade d'une étape) : aucun défilement horizontal, rien hors de
 //  la fenêtre, chaque bouton de la carte ≥ 44 × 44 px, contraste AA ; Simulieren = AUCUN appel ; le brouillon fait défiler jusqu'à la
 //  carte. Captures PNG : $REGEL_BILDER (sinon aucune).
 // ============================================================
@@ -119,6 +119,17 @@ describe("ZWILLING · Einstellung testen — Chromium, 390/1280 × clair/sombre"
       m = await pruefen("traeger");
       if (m.rufe.length !== v2) fehler.push(`${name}: appel au clic Simulieren (Träger)`);
       expect(m.text).toContain("Belastung je Funktion");
+      // ④ la chaîne d'escalade d'une étape (lot L, noms seuls) : le geste « erinnern » de l'étape, paliers lus
+      await page.click("[data-regel-geste='verwerfen']");
+      await page.evaluate(() => window.__entwurf({ art: "eskalation", ablaufId: "urlaubsantrag", nr: 2, wert: ["erinnerung", "vertretung", "leitung"], quelle: "lernen",
+        beleg: { n: 9, mit_frist: 9, im_soll: 3, anteil: 33, tage: 30 } }));
+      await page.waitForSelector("[data-regel-kette]");
+      const v3 = await page.evaluate(() => window.__rufe.length);
+      await page.click("[data-regel-geste='simulieren']");
+      await page.waitForSelector("[data-regel-ergebnis='eskalation']");
+      m = await pruefen("kette");
+      if (m.rufe.length !== v3) fehler.push(`${name}: appel au clic Simulieren (Kette)`);
+      expect(m.text).toContain("Erinnern · Schritt 2 (Urlaubsantrag): Stufe 1 → 2");
       await page.close();
     }
     expect(fehler).toEqual([]);

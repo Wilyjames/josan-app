@@ -22,7 +22,7 @@ import { aenderungAus, rejeuVergleich, aenderungText, belegText, vergleichZeilen
 import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.js";
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
-  { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation (Werktage je Stufe)" }]);
+  { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
 const PALIER_TEXT = Object.freeze({ erinnerung: "Erinnerung", vertretung: "Vertretung", leitung: "Leitung", gf: "Geschäftsführung" });
 const STUFE_TEXT = Object.freeze({ 0: "0 · Aus", 1: "1 · Vorschlagen", 2: "2 · Automatisch mit Einspruch", 3: "3 · Automatisch" });
 const leer = () => ({ art: "frist", ablaufId: "", nr: "", wert: "", signal: null, quelle: "hand", beleg: null, alt: null });
@@ -85,6 +85,8 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     if (form.art === "stufe") return form.wert === "" ? "1" : form.wert;
     return form.wert;
   };
+  // une chaîne par étape (lot L : noms seuls) — réglée comme le geste « erinnern » de l'étape (rejeuReglage.js, ketteAus)
+  const kette = form.art === "eskalation" && Array.isArray(form.wert) && form.wert.length > 0 && form.wert.every((x) => !String(x).includes(":"));
   const eskalationWert = () => {
     if (Array.isArray(form.wert)) return form.wert;
     return PALIER_NAMEN.map((p) => `${p}:${werte.paliers[p]}`);
@@ -113,7 +115,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const simulieren = () => {
     if (!verlauf) { setMeldung({ fehler: true, text: tt(R.nicht_gelesen) }); return; }
     const a = aenderungAus(roherEntwurf(), verlauf);
-    const r = a.fehler ? { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar } : rejeuVergleich(verlauf, a);
+    const r = a.fehler ? { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich } : rejeuVergleich(verlauf, a);
     setSim({ schluessel, a, r });
     if (!r.fehler) { setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) }); } else setMeldung(null);
   };
@@ -194,19 +196,21 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
             {signalNurAnzeige ? <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p> : <>
               {feld("Was ändern?", wahl("art", form.art, ARTEN), "art")}
               {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
-              {form.art === "eskalation" || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),
+              {(form.art === "eskalation" && !kette) || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),
                 [...(form.art === "stufe" ? [{ id: "", text: "Ganzer Ablauf" }] : []), ...schritte.map((s) => ({ id: String(s.nr), text: titel(s.nr) }))]), "nr")}
               {form.art === "frist" ? feld(`Frist (Werktage, 1–${FRIST_MAX})`, zahl("frist", String(wertJetzt()), 1, FRIST_MAX, setze("wert")), "wert") : null}
               {form.art === "traeger" ? feld("Neuer Träger", wahl("wert", String(wertJetzt()), aktiveF.map((f) => ({ id: f.id, text: f.name || f.id }))), "wert") : null}
               {form.art === "stufe" ? feld("Neue Stufe", wahl("wert", String(wertJetzt()), [0, 1, 2, 3].map((s) => ({ id: String(s), text: STUFE_TEXT[s] }))), "wert") : null}
-              {form.art === "eskalation" ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}
+              {kette ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>
+                {` — ${tt("Erinnerung nach")} ${werte.paliers.erinnerung}, ${tt("Vertretung nach")} ${werte.paliers.vertretung}, ${tt("Leitung nach")} ${werte.paliers.leitung} ${tt("Werktagen (gilt für alle Abläufe)")}`}</p> : null}
+              {form.art === "eskalation" && !kette ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}
               <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft} onClick={simulieren}>▶ {tt("Simulieren")}</button>
             </>}
           </div>
         ) : null}
         <div aria-live="polite" aria-atomic="true">
           {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-regel-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
-          {r && r.fehler ? <p className={r.nichtVerfuegbar ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"}>{tt(r.fehler)}</p> : null}
+          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"}>{tt(r.fehler)}</p> : null}
         </div>
         {r && !r.fehler ? (
           <div style={{ ...S.bereich }} data-regel-ergebnis={r.art}>

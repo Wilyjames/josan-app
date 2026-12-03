@@ -16,7 +16,7 @@
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Ids et nombres, aucun nom de personne, aucune donnée de paie
 //  (le verlauf ne rend la paie qu'en compte ; ce nombre est redit tel quel).
 // ============================================================
-import { rejoue, berlinTag, tagPlus, werteVon, PALIER_NAMEN, AKTIONEN, elementSchutz } from "../../lib/zwilling/reglerSimulation.js";
+import { rejoue, berlinTag, tagPlus, werteVon, PALIER_NAMEN, AKTIONEN, elementSchutz, stufeVon } from "../../lib/zwilling/reglerSimulation.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -39,7 +39,10 @@ export const REJEU_TEXT = Object.freeze({
   nicht_gelesen: "Die letzten vier Wochen konnten nicht gelesen werden — keine Simulation möglich.",
   nicht_verfuegbar_schwelle: "Nicht verfügbar: das Netz kennt keinen Schwellenwert für Signale.",
   nicht_verfuegbar_signal: "Nicht verfügbar: dieses Signal ist in den letzten vier Wochen nicht vorgekommen.",
-  nicht_verfuegbar_kette: "Nicht verfügbar: eine eigene Eskalationskette je Schritt kennt das Netz nicht — es kennt nur die Werktage je Stufe, für alle Abläufe gleich (Steuerung des Netzes).",
+  nicht_verfuegbar_kette: "Nicht verfügbar: eine Eskalationskette gilt für einen Schritt — bitte den Schritt angeben. Die Werktage je Stufe gelten für alle Abläufe (Steuerung des Netzes).",
+  schon_so: "Schon so eingestellt — nichts zu ändern.",
+  kette_lohn: "Lohn: das Netz bleibt bei diesem Schritt auf Stufe 0 (Aus), bis „alle Abläufe“ entschieden ist — Erinnerungen hier nur von Hand.",
+  kette_schutz: "Geschützter Schritt: die Erinnerung bleibt ein Vorschlag (höchstens Stufe 1).",
   ungueltig: "Angabe ungültig.",
   unbekannt: "Dieser Schritt ist nicht (mehr) im Ablauf.",
   gleich: "Das ist schon die geltende Einstellung.",
@@ -104,6 +107,25 @@ export function paliersAus(wert, werte) {
   return out;
 }
 
+/** La chaîne d'une étape → la ligne de niveau du geste « erinnern » de cette étape (voir aenderungAus). */
+function ketteAus(e, basis, verlauf, werte) {
+  if (!basis.ablaufId || basis.nr === null) return { fehler: REJEU_TEXT.nicht_verfuegbar_kette, nichtVerfuegbar: true };
+  if (!schrittVon(verlauf, basis.ablaufId, basis.nr)) return { fehler: REJEU_TEXT.unbekannt };
+  const namen = e.wert.map((p) => txt(p));
+  const idx = namen.map((n) => PALIER_NAMEN.indexOf(n));
+  if (idx.some((i) => i < 0) || idx.some((i, k) => k > 0 && i <= idx[k - 1])) return { fehler: REJEU_TEXT.ungueltig };
+  const element = `${basis.ablaufId}#${basis.nr}`;
+  const schutz = elementSchutz(verlauf, werte, "schritt", element) || null;
+  const alles = istObj(verlauf.schalter) && verlauf.schalter.alles === true;
+  if (schutz === "paie" && !alles) return { fehler: REJEU_TEXT.kette_lohn, nichtVerfuegbar: true, schutz };
+  const gewollt = namen.includes("leitung") || namen.includes("gf") ? 2 : 1;
+  const wert = schutz ? Math.min(gewollt, 1) : gewollt;
+  const ist = stufeVon(verlauf, { werte, stufen: liste(verlauf.stufen) }, { aktion: "erinnern", ablauf: basis.ablaufId, nr: basis.nr }).stufe;
+  if (ist === wert) return { fehler: REJEU_TEXT.schon_so, gleich: true };
+  return { ...basis, art: "eskalation", kette: true, namen, wert, alt: ist, gewollt, stufeArt: "schritt", element, aktion: "erinnern", schutz, eigen: false,
+    paliers: { erinnerung: werte.paliers.erinnerung, vertretung: werte.paliers.vertretung, leitung: werte.paliers.leitung } };
+}
+
 /**
  * Le brouillon (zwillingEntwurf.js) → l'Änderung que le rejeu sait jouer, contre le verlauf lu.
  * → { art, ablaufId, nr, signal, wert, alt, schutz, eigen, quelle, beleg } | { fehler, nichtVerfuegbar? }
@@ -153,9 +175,12 @@ export function aenderungAus(entwurf, verlauf) {
     return { ...basis, wert: e.wert, alt: zeile ? zeile.stufe : null, stufeArt: art, element, schutz, eigen: false };
   }
   if (e.art === "eskalation") {
-    // une CHAÎNE de paliers par étape (noms seuls, lot L : ["erinnerung"] pour une étape Lohn/Geld) : le réseau n'en a pas —
-    // ses paliers valent pour tous les Abläufe, en jours ouvrés. Seule une liste « nom:jours » se rejoue.
-    if (Array.isArray(e.wert) && e.wert.every((p) => !txt(p).includes(":"))) return { fehler: REJEU_TEXT.nicht_verfuegbar_kette, nichtVerfuegbar: true };
+    // une CHAÎNE par étape (noms seuls, lot L : ["erinnerung","vertretung","leitung"], ou ["erinnerung"] pour une étape Lohn/Geld).
+    // Décision M10 (03.12) : régler le geste « erinnern » de CETTE étape par la Steuerung (ligne schritt / erinnern) — un nom seul :
+    // Stufe 1 (proposé, un humain confirme) ; une liste qui monte jusqu'à « leitung » : Stufe 2 (automatique avec opposition) ;
+    // garde-fou : 1 au plus ; paie : la règle du serveur (0 tant que « alle Abläufe » n'est pas décidé, 1 ensuite). Les jours par
+    // palier (globaux) ne changent pas. La forme « nom:jours » reste le réglage GLOBAL des paliers (plus bas).
+    if (Array.isArray(e.wert) && e.wert.every((p) => !txt(p).includes(":"))) return ketteAus(e, basis, verlauf, werte);
     const p = paliersAus(e.wert, werte);
     if (!p) return { fehler: REJEU_TEXT.ungueltig };
     const alt = Object.fromEntries(Object.keys(p).map((k) => [k, werte.paliers[k]]));
@@ -188,11 +213,11 @@ export function einstellungMit(verlauf, a) {
   const stufen = liste(verlauf && verlauf.stufen).map((z) => ({ ...z }));
   const basis = { werte, stufen };
   if (!a || a.eigen) return { alt: basis, neu: basis, p_werte: {}, p_stufen: [] };
-  if (a.art === "eskalation") {
+  if (a.art === "eskalation" && !a.kette) {
     return { alt: basis, neu: { werte: { ...werte, paliers: { ...werte.paliers, ...a.wert } }, stufen }, p_werte: { paliers: { ...a.wert } }, p_stufen: [] };
   }
-  const zeile = { art: a.stufeArt, element: a.element, aktion: "alle", stufe: a.wert };
-  const neu = stufen.filter((z) => !(z.art === zeile.art && z.element === zeile.element && (z.aktion || "alle") === "alle"));
+  const zeile = { art: a.stufeArt, element: a.element, aktion: a.aktion || "alle", stufe: a.wert };
+  const neu = stufen.filter((z) => !(z.art === zeile.art && z.element === zeile.element && (z.aktion || "alle") === zeile.aktion));
   return { alt: basis, neu: { werte, stufen: [...neu, zeile] }, p_werte: {}, p_stufen: [zeile] };
 }
 
@@ -293,7 +318,11 @@ export function rejeuVergleich(verlauf, a, { takt = 15 } = {}) {
   if (a.art === "traeger") hinweise.push(REJEU_TEXT.neu_einstufen);
   if (a.schutz === "paie") hinweise.push(REJEU_TEXT.paie);
   if (hv.gekappt) hinweise.push(REJEU_TEXT.gekappt);
-  if (cut.ausschnitt) hinweise.push(a.art === "eskalation" ? REJEU_TEXT.ausschnitt_eskalation : REJEU_TEXT.ausschnitt);
+  if (a.kette) {
+    hinweise.push(`Erinnerung nach ${a.paliers.erinnerung}, Vertretung nach ${a.paliers.vertretung}, Leitung nach ${a.paliers.leitung} Werktagen — gilt für alle Abläufe (bleibt unverändert).`);
+    if (a.gewollt > a.wert) hinweise.push(REJEU_TEXT.kette_schutz);
+  }
+  if (cut.ausschnitt) hinweise.push(a.art === "eskalation" && !a.kette ? REJEU_TEXT.ausschnitt_eskalation : REJEU_TEXT.ausschnitt);
   const ergebnis = {
     von, stichtag, art: a.art, gesten_geaendert: gesten.geaendert,
     verspaetung_alt: hv.verspaetung ? hv.verspaetung.alt : null, verspaetung_neu: hv.verspaetung ? hv.verspaetung.neu : null,
@@ -308,6 +337,7 @@ export function rejeuVergleich(verlauf, a, { takt = 15 } = {}) {
 
 // ---- en mots (l'écran) ----
 const name = (funktionen, id) => (Array.isArray(funktionen) ? funktionen.find((f) => f && f.id === id) : null)?.name || id || "ohne Funktion";
+const PALIER_TEXT_KURZ = Object.freeze({ erinnerung: "Erinnerung", vertretung: "Vertretung", leitung: "Leitung", gf: "Geschäftsführung" });
 const vz = (d) => (d > 0 ? `+${d}` : d < 0 ? `${d}` : "±0");
 
 /** Ce que change le brouillon, en une ligne : « Frist · Schritt 2 (Auftrag): 5 → 3 Werktage ». */
@@ -318,6 +348,7 @@ export function aenderungText(a, { modelle = [], funktionen = [] } = {}) {
   if (a.art === "frist") return `${ART_TEXT.frist} · ${wo}: ${a.alt} → ${a.wert} Werktage`;
   if (a.art === "traeger") return `${ART_TEXT.traeger} · ${wo}: ${name(funktionen, a.alt)} → ${name(funktionen, a.wert)}`;
   if (a.art === "stufe") return `${ART_TEXT.stufe} · ${a.stufeArt === "ablauf" ? (m && m.name ? txt(m.name) : "Ablauf") : wo}: ${a.alt === null ? "Standard" : a.alt} → ${a.wert}`;
+  if (a.art === "eskalation" && a.kette) return `Erinnern · ${wo}: Stufe ${a.alt} → ${a.wert} (${a.namen.map((n) => PALIER_TEXT_KURZ[n] || n).join(" → ")})`;
   if (a.art === "eskalation") return `${ART_TEXT.eskalation}: ${Object.keys(a.wert).map((k) => `${k} ${a.alt[k]} → ${a.wert[k]} Werktage`).join(", ")}`;
   return "";
 }

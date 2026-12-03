@@ -71,10 +71,13 @@ describe("① le rejeu (pur, invented data)", () => {
     expect(r.gesten.geaendert).toBeGreaterThan(0);
     expect(r.steuerung.p_stufen).toEqual([{ art: "ablauf", element: "arbeitsunfall", aktion: "alle", stufe: 3 }]);
   });
-  it("Eskalation « nom:jours » : rejouée ; noms seuls (chaîne par étape, lot L) / Schwelle : « nicht verfügbar » ; Lohn : jamais au-dessus de 1", () => {
+  it("Eskalation « nom:jours » : rejouée ; noms seuls (chaîne d'une étape, lot L) : le geste « erinnern » de l'étape ; Schwelle : « nicht verfügbar » ; Lohn : jamais au-dessus de 1", () => {
     const r = vergleich({ art: "eskalation", ablaufId: "arbeitsunfall", nr: 2, wert: ["erinnerung:5", "vertretung:8", "leitung:10"] });
     expect(r.steuerung.p_werte).toEqual({ paliers: { erinnerung: 5, vertretung: 8, leitung: 10 } });
-    expect(aenderungAus({ art: "eskalation", ablaufId: "arbeitsunfall", nr: 2, wert: ["erinnerung"] }, V)).toMatchObject({ nichtVerfuegbar: true });
+    expect(aenderungAus({ art: "eskalation", ablaufId: "arbeitsunfall", nr: 2, wert: ["erinnerung"] }, V)).toMatchObject({ gleich: true, fehler: REJEU_TEXT.schon_so });
+    expect(vergleich({ art: "eskalation", ablaufId: "arbeitsunfall", nr: 2, wert: ["erinnerung", "vertretung", "leitung"] }).steuerung.p_stufen)
+      .toEqual([{ art: "schritt", element: "arbeitsunfall#2", aktion: "erinnern", stufe: 2 }]);
+    expect(aenderungAus({ art: "eskalation", ablaufId: "arbeitsunfall", wert: ["erinnerung"] }, V)).toMatchObject({ nichtVerfuegbar: true });   // sans étape
     expect(aenderungAus({ art: "signal_schwelle", signal: "x", wert: 3 }, V)).toMatchObject({ nichtVerfuegbar: true, fehler: REJEU_TEXT.nicht_verfuegbar_schwelle });
     const lohn = { ...V, schutz: { ...V.schutz, "ablauf:arbeitsunfall": "paie" } };
     expect(aenderungAus({ art: "stufe", ablaufId: "arbeitsunfall", wert: 2 }, lohn).fehler).toBeTruthy();
@@ -208,7 +211,7 @@ describe("② la carte", () => {
       else expect(p.verlaufRepo.verlauf).toHaveBeenCalledTimes(2);
     }
   });
-  it("brouillons hors réseau : Schwelle et chaîne par étape — « nicht verfügbar », rien d'envoyé", async () => {
+  it("Schwelle : « nicht verfügbar » ; chaîne déjà en vigueur : « Schon so eingestellt » — rien d'envoyé", async () => {
     const p = repos();
     const m = await montiert(p);
     entwurfOeffnen(entwurfNeu({ art: "signal_schwelle", signal: "pt_000000000001", wert: 3, quelle: "lernen" }));
@@ -217,7 +220,8 @@ describe("② la carte", () => {
     entwurfOeffnen(entwurfNeu({ art: "eskalation", ablaufId: "arbeitsunfall", nr: 2, wert: ["erinnerung"], quelle: "lernen" }));
     r = await m.neu();
     geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
-    expect(attr(r, "data-regel-fehler", "nicht-verfuegbar").length).toBe(1);
+    expect(attr(r, "data-regel-fehler", "gleich").length).toBe(1);
+    expect(geste(r, "uebernehmen")).toBeUndefined();
     expect(schreibRufe(p)).toBe(0);
   });
 });
