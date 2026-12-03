@@ -9,6 +9,7 @@ import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js";   // HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
 
 /** La marque visible partout où le Beleg apparaît (Leitstand, et le Mitarbeiter sur SA transaction). */
 export function StellvertretendMarke({ beleg }) {
@@ -69,17 +70,17 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
           <input type="file" className="kf-datei-wahl" accept="image/*,application/pdf" onChange={set("datei")} data-feld="datei" /></label>
         <FeldFehler x={fehlerVon("datei")} />
         <label className="lbl">{tt("Mitarbeiter")} *
-          <select className="inp" value={f.maId} onChange={set("maId")} data-feld="maId">
+          <JosanWahl className="inp" value={f.maId} onChange={set("maId")} data-feld="maId">
             <option value="">—</option>
             {mitarbeiter.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <FeldFehler x={fehlerVon("maId")} />
         <label className="lbl">{tt("Transaktion")} *
-          <select className="inp" value={f.transaktionId} onChange={set("transaktionId")} data-feld="transaktionId" disabled={ersetzen}>
+          <JosanWahl className="inp" value={f.transaktionId} onChange={set("transaktionId")} data-feld="transaktionId" disabled={ersetzen}>
             <option value="">—</option>
             {karten.filter((k) => k.transaktion && (!f.maId || (k.maId || k.transaktion.maId) === f.maId)).map((k) => (
               <option key={k.transaktion.id} value={k.transaktion.id}>{(k.nummer ? k.nummer + " · " : "") + (instantTag(k.transaktion.gesendetAm || k.transaktion.createdAt) || "") + " · " + euro(k.transaktion.betrag)}</option>))}   {/* M3 c3ox (29.11) : le JOUR DE BERLIN, celui que comparent la porte 901700 et plausibilitaet (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}
-          </select></label>
+          </JosanWahl></label>
         <FeldFehler x={fehlerVon("transaktionId")} />
         <fieldset className="lbl" data-feld="eingang"><legend>{tt("Eingang über")} *</legend>
           {EINGANG.map(([v, l]) => (
@@ -219,11 +220,11 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
       <div className="sec-h"><span className="sec-n">🛈</span><span className="sec-t">{tt("Stellvertretend hochgeladene Belege")} ({liste.length})</span></div>
       <div className="sec-b">
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Manager")}<select className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</select></label>
-          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Mitarbeiter")}<select className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</select></label>
+          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Manager")}<JosanWahl className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</JosanWahl></label>
+          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Mitarbeiter")}<JosanWahl className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</JosanWahl></label>
           <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("von")}<input className="inp" type="date" value={fl.von} onChange={set("von")} data-filter="von" /></label>
           <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("bis")}<input className="inp" type="date" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("Abweichung")}<select className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></select></label>
+          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("Abweichung")}<JosanWahl className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></JosanWahl></label>
         </div>
         {fehler && <div className="hint rot">{fehler}</div>}
         <div className="kf-liste">{liste.map((z) => {
