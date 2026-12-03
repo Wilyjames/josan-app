@@ -1,6 +1,7 @@
 // ============================================================
 //  ZWILLING · LOT L « Das Netz lernt » (M10, 03.12 ; clé zwilling:lernen_1203, AUS). Mini-rendu sans DOM ; DONNÉES INVENTÉES.
-//   ① (a) délais : seuil 5 EXACT (4 → rien, 5 → la médiane), bornes 1…30, égal = rien, archivé / inconnu ignoré, illisible
+//   ① (a) délais : seuil 5 EXACT (4 → rien, 5 → la médiane), bornes 0…30 (R4), égal = rien (Frist 0 + médiane 0), Lohn / Geld
+//      proposé et marqué « Lohn/Geld – nur Vorschlag, Leitung entscheidet », archivé / inconnu ignoré, illisible
 //   ② (b) escalade : < 80 % dans le délai → Erinnerung → Vertretung → Leitung ; Lohn / Geld → Erinnerung seulement
 //   ③ (c) étapes déplaçables : critères 1–4 (fonction, garde-fous, cible par mot / voisin, preuve), minFaelle 0, plafond
 //   ④ garde-fous : catalogue, fonction Lohn, mots (Lohn, Geld, Wochenplan)
@@ -36,13 +37,24 @@ describe("① (a) délais depuis la médiane mesurée", () => {
       beleg: { median_wt: 5, n: 9, tage: 30 }, alt: 3 });
     expect(Object.isFrozen(r.liste[0].entwurf)).toBe(true);
   });
+  it("Lohn / Geld (réponse M3 n° 3) : le délai est proposé, marqué lohnGeld ; les autres non", () => {
+    const r = fristVorschlaege({ messung: LMESS, modelle: LM, funktionen: LF });
+    expect(r.liste.map((z) => [`${z.ablaufId}#${z.nr}`, z.lohnGeld])).toEqual([["baustelle_vorbereiten#1", false], ["monatsabschluss_lohn#1", true], ["auslagen#3", true]]);
+    expect(LERN_TEXT.lohn_marke).toBe("Lohn/Geld – nur Vorschlag, Leitung entscheidet");
+  });
   it("seuil EXACT : 4 cas → rien ; 5 cas → la médiane", () => {
     expect(fristVorschlaege({ messung: mit([S1(4)]), modelle: LM }).liste).toEqual([]);
     const r = fristVorschlaege({ messung: mit([S1(5)]), modelle: LM });
     expect(r.liste.map((z) => [z.beleg.n, z.neu])).toEqual([[5, 5]]);
   });
-  it("bornes de l'éditeur : médiane 0 → 1 ; médiane 40 → 30 ; égale au délai actuel → rien ; médiane absente → rien", () => {
-    expect(fristVorschlaege({ messung: mit([S1(6, 0)]), modelle: LM }).liste[0].neu).toBe(1);
+  it("bornes du serveur (R4 M3) : médiane 0 → 0 ; médiane 40 → 30 ; égale au délai actuel → rien ; médiane absente → rien", () => {
+    expect(fristVorschlaege({ messung: mit([S1(6, 0)]), modelle: LM }).liste[0].neu).toBe(0);
+    const zwei0 = fristVorschlaege({ messung: mit([{ ...S1(6, 0), nr: 2, funktion_id: "verwaltung" }]), modelle: LM }).liste;   // Unterlagen ablegen : Frist 2
+    expect(zwei0.map((z) => [z.alt, z.neu])).toEqual([[2, 0]]);
+    expect(fristZeile(zwei0[0])).toContain("Frist 2 Werktage → 0 Werktage (Median 0 Werktage aus 6");
+    const M0 = [{ id: "null_frist", name: "Sofort", schritte: [{ nr: 1, funktion_id: "verwaltung", titel: "Ablegen", frist_werktage: 0 }] }];
+    expect(fristVorschlaege({ messung: mit([{ ...S1(6, 0), ablauf_id: "null_frist" }]), modelle: M0 }).liste).toEqual([]);   // Frist 0 + médiane 0 : égal = rien
+    expect(fristVorschlaege({ messung: mit([{ ...S1(6, 2), ablauf_id: "null_frist" }]), modelle: M0 }).liste.map((z) => [z.alt, z.neu])).toEqual([[0, 2]]);
     expect(fristVorschlaege({ messung: mit([S1(6, 40)]), modelle: LM }).liste[0].neu).toBe(30);
     expect(fristZeile(fristVorschlaege({ messung: mit([S1(6, 1)]), modelle: LM }).liste[0])).toContain("(Median 1 Werktag aus 6 erledigten Schritten");   // singulier, nominatif
     expect(fristVorschlaege({ messung: mit([S1(6, 3)]), modelle: LM }).liste).toEqual([]);
@@ -161,6 +173,9 @@ describe("⑤ rendu", () => {
     expect(r.finde((k) => k.tag === "button" && k.props["data-lern-geste"]).map((k) => k.props["data-lern-geste"]))
       .toEqual(["frist", "frist", "frist", "eskalation", "eskalation", "eskalation", "wandern", "wandern"]);
     expect(text(KARTE(r)[0])).toContain("Median 5 Werktage aus 9");
+    const marken = r.finde((k) => k.props && k.props["data-lern-schutz"] !== undefined);   // l'étiquette Lohn / Geld : Monatsabschluss · 1 et Auslagen · 3
+    expect(marken.length).toBe(2);
+    expect(text(marken[0])).toBe(`🔒 ${LERN_TEXT.lohn_marke}`);
     expect(text(KARTE(r)[0])).not.toMatch(/baustelle_vorbereiten|einsatzleitung|fuhrpark_uebergabe|personal_lohn|Stufe|Signal/);   // aucun id, aucun mot technique
   });
   it("clic avec le lot R à l'écoute : entwurfOeffnen reçoit LE brouillon ; message « geöffnet » ; 0 appel, 0 écriture", async () => {
