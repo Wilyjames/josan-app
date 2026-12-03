@@ -235,7 +235,7 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
       }
     }
-    const r = await ablage.nachfuehren(auftrag);
+    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true });   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
       else p.gesehen(r.dokument);

@@ -31,19 +31,19 @@ import { istProfil } from "./roles.js";
 // (même règle que `istVerweigerung` des Wächter), rechargement compris
 // (sessionStorage). Le cache reste en mémoire (GEO). storage.js ne met plus
 // ces clés en file (CACHE_WARTET_NICHT) : pas de rejeu, pas de tempête.
-export const GEO_VERSUCHT = new Set();
+export const GEO_VERSUCHT = new Set(); export const GEO_WARTET = new Map();   // R3.5.5 (EXT-25, Prod-Sweep 3.5.4 : POST geo:… à l'ouverture, 6 rôles Dispo) — le cache reste LOCAL (GEO, ADRESSE_CACHE, GEO_WARTET) jusqu'au premier geste réel dans le contenu (`main.main`, pas le menu) ; alors seulement il part, par le même essai unique.
 const GEPARKT_KEY = "josan:geo:cache-verweigert";
 const geparkt = () => { try { return sessionStorage.getItem(GEPARKT_KEY) === "1"; } catch { return false; } };
-function cacheSchreiben(key, wert) {
+function cacheSchreiben(key, wert) {   // R3.5.5 : ouvrir ne fait que METTRE DE CÔTÉ ; `geoCacheGeste` envoie
   const akteur = verlaufAkteur();
   if (akteur && akteur.drole && (akteur.drole === "mitarbeiter" || !istProfil(akteur.drole))) return;
   if (GEO_VERSUCHT.has(key) || geparkt()) return;
-  GEO_VERSUCHT.add(key);
+  GEO_WARTET.set(key, wert); gesteHorchen(); }
+function cacheJetzt(key, wert) { if (GEO_VERSUCHT.has(key) || geparkt()) return; GEO_VERSUCHT.add(key);
   sSet(key, wert).catch((e) => {
     if (istVerweigert(e)) { try { sessionStorage.setItem(GEPARKT_KEY, "1"); } catch { /* sans disque : GEO_VERSUCHT tient la page */ } }
     if (!istKollision(e)) console.warn("[geo] cache", key, e && e.message);
-  });
-}
+  }); } let gesteHorcht = false; function gesteHorchen() { if (gesteHorcht || typeof document === "undefined" || !document.addEventListener) return; gesteHorcht = true; document.addEventListener("pointerdown", geoCacheGeste, true); document.addEventListener("keydown", geoCacheGeste, true); } export function geoCacheGeste(ev) { const t = ev && ev.target; if (!ev || ev.isTrusted === false || !(t && t.closest && t.closest("main.main"))) return 0; const l = [...GEO_WARTET]; GEO_WARTET.clear(); for (const [k, w] of l) cacheJetzt(k, w); return l.length; }
 
 // ---------- Geo: Distanz Startpunkt → Baustelle (OpenStreetMap) ----------
 export const GEO={};let GEO_LAST=0;
