@@ -113,3 +113,7 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 ## Complément propriétaire 03.12 (9) : GSMR automatique dès la planification
 « Donc quand un Sakra est programmé, il a automatiquement 1 GSMR. »
 → Lot séparé, tous chantiers, clé plan:sakra_gsmr_auto_1203 (AUS) : quand une personne est planifiée avec la Tätigkeit Sakra (C) dans un Kasten, le matériel du jour reçoit automatiquement 1 GSMR porté par cette personne (type GSMR ; l'appareil précis reste au choix de la Dispo/Material s'il est suivi par numéro). Retirer le Sakra ou changer sa Tätigkeit retire ce GSMR auto (jamais un GSMR posé à la main). Pas de doublon si un GSMR est déjà là. Le LN (préparé ou non) le reprend via la règle (8).
+
+## Complément propriétaire 03.12 (10) : QR code, uniquement LN Offenbach (variante Büro)
+« Ajoute le QR code uniquement pour LN de Offenbach. »
+→ Variante Büro seulement : petit QR (≈ 18 mm) dans la marge basse, hors cadre, + le numéro en clair dessous. Contenu = identifiant technique du LN et sa version (ex. JOSAN-LN:<id>:v<n>), AUCUNE donnée personnelle, aucune URL publique. Sert au rattachement automatique du retour signé (upload/Postfach, et plus tard la lecture des mails). Standard Infrago : inchangé, md5 épinglés.
