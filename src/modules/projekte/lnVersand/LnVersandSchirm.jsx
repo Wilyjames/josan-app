@@ -1,0 +1,321 @@
+// ============================================================
+//  OF-2 (M12, 03.12) — ÉCRAN « LN-Versand (E-Mail) » (Projekte & Nachträge), clé ln:mail_ms_1203 (AUS = absent).
+//  Seconde ligne standard .plan-toolbar .seg2 : Absender · Empfänger · Standardnachricht · Zeitplan · Verlauf.
+//  Portée : « Standard (alle Projekte) » ou un projet Büro (ln_modus infrago_buero, OF-1 de M9).
+//  Écriture : Leitung (chefin, master) — jugée aussi par la RLS ; lecture : sonder.ln_mail_senden (lnb …).
+//  Rien ne part d'ici sans la fonction de bord, qui ne prend QUE des LN freigegeben (règle d'or au serveur).
+// ============================================================
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { hatRecht } from "../../../lib/rechte.js";
+import { istAdmin } from "../../../lib/roles.js";
+import { dokumentAblage } from "../../../lib/dokument/ablage.js";
+import * as K from "../../../../supabase/functions/ln-mail/kern.js";
+import { lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
+
+const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
+const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const BEISPIEL = { Baustelle: "Bf Beispiel", "A-Nummer": "G000000000", Projekt: "Beispielprojekt", Zeitraum: "07.12.2026 – 13.12.2026", KW: 50, Firma: "Josan GmbH" };
+const CSS = `
+.lnv{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lnv .seg2{flex-wrap:wrap;max-width:100%}
+.lnv .seg2 button{min-height:44px}
+.lnv-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lnv-kopf select{max-width:100%}
+.lnv-zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--tinte,#0a1b2e) 10%,transparent);min-width:0}
+.lnv-zeile>.lnv-haupt{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.lnv-chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs,12px);font-weight:700;border:1px solid currentColor}
+.lnv-ok{color:#1f7a3a}.lnv-warn{color:#a15c00}.lnv-err{color:#b3261e}.lnv-neutral{color:var(--tx-muted,#5b6b7b)}
+.lnv button,.lnv select,.lnv input:not([type=checkbox]){min-height:44px}
+.lnv label.lnv-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.lnv label.lnv-check input{width:22px;height:22px}
+.lnv-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.lnv-vars{display:flex;flex-wrap:wrap;gap:6px}
+.lnv-vorschau{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-sm,14px);border:1px dashed color-mix(in srgb,var(--tinte,#0a1b2e) 25%,transparent);border-radius:10px;padding:10px 12px}
+.lnv-fehler{color:#b3261e;font-size:var(--fs-sm,14px)}
+@media (prefers-color-scheme: dark){.lnv-ok{color:#6fd08c}.lnv-warn{color:#f2b65a}.lnv-err{color:#ff8a80}.lnv-fehler{color:#ff8a80}}
+:root[data-theme="dark"] .lnv-ok{color:#6fd08c}:root[data-theme="dark"] .lnv-warn{color:#f2b65a}:root[data-theme="dark"] .lnv-err{color:#ff8a80}:root[data-theme="dark"] .lnv-fehler{color:#ff8a80}
+:root[data-theme="light"] .lnv-ok{color:#1f7a3a}:root[data-theme="light"] .lnv-warn{color:#a15c00}:root[data-theme="light"] .lnv-err{color:#b3261e}
+.kf-lt[data-pj-gruppe="lnversand"] [data-pj-teil]:not([data-pj-teil="lnversand"]){display:none}
+`;
+const STATUS_TEXT = { ok: ["Testmail OK", "lnv-ok"], abgelehnt: ["Nicht freigegeben", "lnv-err"], ungeprueft: ["Testmail fehlt", "lnv-warn"] };
+const VERSAND_TEXT = { gesendet: ["versendet", "lnv-ok"], laeuft: ["läuft", "lnv-neutral"], fehler: ["Fehler", "lnv-err"] };
+const ART_TEXT = { termin: "Termin", nachtrag: "Nachtrag", manuell: "Manuell", erneut: "Erneut" };
+const de = (iso) => (iso ? new Date(iso).toLocaleString("de-DE", { timeZone: K.ZEITZONE, dateStyle: "short", timeStyle: "short" }) : "–");
+const liste = (a) => (Array.isArray(a) ? a.join(", ") : "");
+
+export default function LnVersandSchirm({ projekte = [], drole = "", akteur = "", toast = null }) {
+  const [reiter, setReiter] = useState("absender");
+  const [scope, setScope] = useState("*");
+  const [d, setD] = useState(null);
+  const [fehler, setFehler] = useState("");
+  const [laeuft, setLaeuft] = useState(false);
+  const darfSchreiben = istAdmin(drole);
+  const darfSenden = darfSchreiben || hatRecht("sonder.ln_mail_senden", drole);
+  const buero = useMemo(() => (Array.isArray(projekte) ? projekte : []).filter((p) => p && !p.archiviert && p.ln_modus === "infrago_buero"), [projekte]);
+  const sag = (t) => { if (typeof toast === "function") toast(t); };
+
+  const laden = useCallback(async () => {
+    try { setD(await lnMailLaden()); setFehler(""); } catch (e) { setFehler(tt("Einstellungen konnten nicht geladen werden.") + (e && e.code ? ` (${e.code})` : "")); }
+  }, []);
+  useEffect(() => { let lebt = true; lnMailLaden().then((x) => { if (lebt) { setD(x); setFehler(""); } }, (e) => { if (lebt) setFehler(tt("Einstellungen konnten nicht geladen werden.") + (e && e.code ? ` (${e.code})` : "")); }); return () => { lebt = false; }; }, []);
+
+  const einst = useMemo(() => {
+    const m = new Map((d?.einstellungen || []).map((e) => [e.projekt_key, e]));
+    return { global: m.get("*") || { projekt_key: "*", an: [], cc: [], bcc: [], plan: {} }, von: (k) => m.get(k) || { projekt_key: k, aktiv: false, an: [], cc: [], bcc: [], plan: {} } };
+  }, [d]);
+  const aktuell = scope === "*" ? einst.global : einst.von(scope);
+
+  const schreiben = async (fn, okText) => {
+    setLaeuft(true);
+    try { await fn(); await laden(); if (okText) sag(tt(okText)); }
+    catch (e) { setFehler(e && e.code === "23514" ? tt("Eingabe ungültig (Adressformat?).") : e && e.code === "23505" ? tt("Diese Adresse ist schon eingetragen.") : e && e.code === "42501" ? tt("Keine Berechtigung.") : tt("Speichern fehlgeschlagen.")); }
+    finally { setLaeuft(false); }
+  };
+
+  return (
+    <div className="lnv" data-pj-teil="lnversand" data-anker="ln-versand">
+      <style>{CSS}</style>
+      <div className="lnv-kopf">
+        <strong>{tt("LN-Versand (E-Mail)")}</strong>
+        <select className="inp" aria-label={tt("Geltungsbereich")} value={scope} onChange={(e) => setScope(e.target.value)} style={{ width: "auto", flex: "1 1 220px" }}>
+          <option value="*">{tt("Standard (alle Projekte)")}</option>
+          {buero.map((p) => <option key={p.id} value={String(p.id)}>{p.titel || p.id}</option>)}
+        </select>
+      </div>
+      <div className="plan-toolbar">
+        <div className="seg2" role="tablist">
+          {REITER.map(([id, label]) => <button key={id} role="tab" aria-selected={reiter === id} className={reiter === id ? "on" : ""} onClick={() => setReiter(id)}>{tt(label)}</button>)}
+        </div>
+      </div>
+      {fehler && <div className="lnv-fehler" role="alert">{fehler}</div>}
+      {!d && !fehler && <div className="hint">{tt("Wird geladen …")}</div>}
+      {d && reiter === "absender" && <Absender d={d} scope={scope} aktuell={aktuell} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} laden={laden} />}
+      {d && reiter === "empfaenger" && <Empfaenger key={scope} scope={scope} aktuell={aktuell} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
+      {d && reiter === "nachricht" && <Nachricht key={scope} scope={scope} aktuell={aktuell} global={einst.global} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
+      {d && reiter === "zeitplan" && <Zeitplan key={scope} scope={scope} aktuell={aktuell} global={einst.global} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
+      {d && reiter === "verlauf" && <Verlauf d={d} buero={buero} scope={scope} darfSenden={darfSenden} akteur={akteur} laden={laden} sag={sag} />}
+    </div>
+  );
+}
+
+function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
+  const [neu, setNeu] = useState("");
+  const [test, setTest] = useState({});
+  const gueltig = K.emailGueltig(neu);
+  const aktive = d.absender.filter((a) => a.aktiv);
+  const testmail = async (a) => {
+    setTest((t) => ({ ...t, [a.id]: "…" }));
+    const r = await lnMailAufruf("testmail", { adresse: a.adresse });
+    setTest((t) => ({ ...t, [a.id]: r.ok ? tt("Testmail gesendet.") : r.meldung || tt("Testmail fehlgeschlagen.") }));
+    await laden();
+  };
+  return (
+    <div>
+      {d.absender.length === 0 && <div className="hint">{tt("Noch keine Absender-Adresse. Jede Adresse ist das Postfach einer Person, die das Projekt betreut; jeder Versand geht von genau einer Adresse.")}</div>}
+      {d.absender.map((a) => {
+        const [st, kl] = STATUS_TEXT[a.testmail_status] || STATUS_TEXT.ungeprueft;
+        return (
+          <div className="lnv-zeile" key={a.id} data-anker="ln-versand.absender">
+            <div className="lnv-haupt"><div>{a.adresse}</div>{test[a.id] && <small>{test[a.id]}</small>}</div>
+            <span className={`lnv-chip ${kl}`}>{tt(st)}</span>
+            {!a.aktiv && <span className="lnv-chip lnv-neutral">{tt("inaktiv")}</span>}
+            <button className="btn-ghost sm" disabled={!darf || !a.aktiv} onClick={() => testmail(a)}>{tt("Testmail senden")}</button>
+            <label className="lnv-check"><input type="checkbox" disabled={!darf || laeuft} checked={!!a.abwesend} onChange={(e) => schreiben(() => absenderAendern(a.id, { abwesend: e.target.checked }))} />{tt("abwesend")}</label>
+            <button className="btn-ghost sm" disabled={!darf || laeuft} onClick={() => schreiben(() => absenderAendern(a.id, { aktiv: !a.aktiv }))}>{a.aktiv ? tt("Deaktivieren") : tt("Aktivieren")}</button>
+          </div>
+        );
+      })}
+      {darf && <div className="lnv-zeile">
+        <input className="inp lnv-haupt" type="email" placeholder={tt("name@firma.de")} aria-label={tt("Neue Absender-Adresse")} value={neu} onChange={(e) => setNeu(e.target.value)} />
+        <button className="btn-dark" disabled={!gueltig || laeuft} onClick={() => schreiben(() => absenderAnlegen(neu), "Absender hinzugefügt.").then(() => setNeu(""))}>{tt("Hinzufügen")}</button>
+      </div>}
+      <div className="lnv-raster" style={{ marginTop: 12 }}>
+        <div>
+          <span className="lbl">{tt(scope === "*" ? "Zuständig (Standard)" : "Zuständig für den Versand")}</span>
+          <select className="inp" disabled={!darf || laeuft} value={aktuell.zustaendig || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { zustaendig: e.target.value || null }), "Gespeichert.")}>
+            <option value="">{tt("— keine —")}</option>
+            {aktive.map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
+          </select>
+        </div>
+        <div>
+          <span className="lbl">{tt("Vertretung")}</span>
+          <select className="inp" disabled={!darf || laeuft} value={aktuell.vertretung || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { vertretung: e.target.value || null }), "Gespeichert.")}>
+            <option value="">{tt("— keine —")}</option>
+            {aktive.map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
+          </select>
+        </div>
+      </div>
+      <div className="hint">{tt("Automatischer Versand: von der zuständigen Adresse; ist sie abwesend oder ohne Testmail, von der Vertretung. Manueller Versand: von Ihrer Adresse, wenn sie in der Liste steht. Microsoft muss jede Adresse für die App freigeben.")}</div>
+    </div>
+  );
+}
+
+function Empfaenger({ scope, aktuell, darf, laeuft, schreiben }) {
+  const [w, setW] = useState({ an: liste(aktuell.an), cc: liste(aktuell.cc), bcc: liste(aktuell.bcc) });
+  const geprueft = { an: K.adressenLesen(w.an), cc: K.adressenLesen(w.cc), bcc: K.adressenLesen(w.bcc) };
+  const ok = geprueft.an.ok && geprueft.cc.ok && geprueft.bcc.ok;
+  return (
+    <div>
+      {[["an", "An (To)"], ["cc", "CC"], ["bcc", "BCC"]].map(([k, label]) => (
+        <div key={k}>
+          <span className="lbl">{tt(label)}</span>
+          <textarea className="inp" rows={2} disabled={!darf} value={w[k]} onChange={(e) => setW({ ...w, [k]: e.target.value })} aria-label={tt(label)} />
+          {!geprueft[k].ok && <div className="lnv-fehler">{tt("Ungültig:")} {geprueft[k].falsch.join(", ")}</div>}
+        </div>
+      ))}
+      <div className="hint">{tt(scope === "*" ? "Standard für alle Projekte ohne eigene Empfänger." : "Leer lassen = Standard-Empfänger. Mehrere Adressen mit Komma trennen.")}</div>
+      {darf && <div className="lnv-zeile"><button className="btn-dark" disabled={!ok || laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, { an: geprueft.an.liste, cc: geprueft.cc.liste, bcc: geprueft.bcc.liste }), "Empfänger gespeichert.")}>{tt("Speichern")}</button></div>}
+    </div>
+  );
+}
+
+function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
+  const [betreff, setBetreff] = useState(aktuell.betreff || "");
+  const [text, setText] = useState(aktuell.text || "");
+  const [feld, setFeld] = useState("text");
+  const [vorschau, setVorschau] = useState(null);
+  const basisB = scope === "*" ? K.STANDARD_BETREFF : global.betreff || K.STANDARD_BETREFF;
+  const basisT = scope === "*" ? K.STANDARD_TEXT : global.text || K.STANDARD_TEXT;
+  const einfuegen = (v) => { const t = `{${v}}`; if (feld === "betreff") setBetreff((b) => (b || basisB) + t); else setText((x) => (x || basisT) + t); };
+  const echteVorschau = async () => {
+    if (scope === "*") return;
+    setVorschau({ laedt: true });
+    const r = await lnMailAufruf("vorschau", { projekt_key: scope, text: text || null });
+    setVorschau(r);
+  };
+  const lokal = { betreff: K.variablenFuellen(betreff || basisB, BEISPIEL, { einzeilig: true }) + " [LN F-2026-0001]", text: K.variablenFuellen(text || basisT, BEISPIEL) };
+  return (
+    <div>
+      <span className="lbl">{tt("Betreff")}</span>
+      <input className="inp" disabled={!darf} value={betreff} placeholder={basisB} onFocus={() => setFeld("betreff")} onChange={(e) => setBetreff(e.target.value)} />
+      <span className="lbl">{tt("Text")}</span>
+      <textarea className="inp" rows={8} disabled={!darf} value={text} placeholder={basisT} onFocus={() => setFeld("text")} onChange={(e) => setText(e.target.value)} />
+      {darf && <div className="lnv-vars" aria-label={tt("Variablen einfügen")}>{K.VARIABLEN.map((v) => <button key={v} className="btn-ghost sm" onClick={() => einfuegen(v)}>{`{${v}}`}</button>)}</div>}
+      <div className="hint">{tt("Variablen werden beim Versand gefüllt. Keine Personennamen. Der Betreff erhält immer die LN-Nummern, z. B. [LN F-2026-0001]. Leer = Standard.")}</div>
+      <span className="lbl">{tt("Vorschau")}</span>
+      <div className="lnv-vorschau" data-anker="ln-versand.vorschau"><strong>{lokal.betreff}</strong>{"\n\n"}{lokal.text}</div>
+      <div className="lnv-zeile">
+        {darf && <button className="btn-dark" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, { betreff: betreff.trim() || null, text: text.trim() || null }), "Standardnachricht gespeichert.")}>{tt("Speichern")}</button>}
+        {scope !== "*" && <button className="btn-ghost sm" onClick={echteVorschau}>{tt("Vorschau mit echtem LN")}</button>}
+      </div>
+      {vorschau && (vorschau.laedt ? <div className="hint">{tt("Wird geladen …")}</div>
+        : vorschau.vorschau ? <div className="lnv-vorschau"><strong>{vorschau.vorschau.betreff}</strong>{"\n\n"}{vorschau.vorschau.text}</div>
+        : <div className="hint">{vorschau.meldung || tt("Keine Vorschau möglich.")}</div>)}
+    </div>
+  );
+}
+
+function Zeitplan({ scope, aktuell, global, darf, laeuft, schreiben }) {
+  const roh = scope === "*" ? (global.plan || {}) : { ...(global.plan || {}), ...(aktuell.plan || {}) };
+  const [p, setP] = useState(K.planNormal(roh));
+  const [aktiv, setAktiv] = useState(aktuell.aktiv === true);
+  const naechster = K.naechsterTermin(p, new Date());
+  const setze = (k, v) => setP((x) => ({ ...x, [k]: v }));
+  return (
+    <div>
+      {scope !== "*" && <label className="lnv-check"><input type="checkbox" disabled={!darf} checked={aktiv} onChange={(e) => setAktiv(e.target.checked)} />{tt("Versand für dieses Projekt aktiv")}</label>}
+      <div className="lnv-raster">
+        <div><span className="lbl">{tt("Rhythmus")}</span>
+          <select className="inp" disabled={!darf} value={p.rhythmus} onChange={(e) => setze("rhythmus", e.target.value)}>
+            <option value="woechentlich">{tt("Wöchentlich")}</option><option value="taeglich">{tt("Täglich")}</option><option value="manuell">{tt("Nur manuell")}</option>
+          </select></div>
+        {p.rhythmus === "woechentlich" && <div><span className="lbl">{tt("Wochentag")}</span>
+          <select className="inp" disabled={!darf} value={p.wochentag} onChange={(e) => setze("wochentag", Number(e.target.value))}>
+            {TAGE.map((t, i) => <option key={t} value={i + 1}>{tt(t)}</option>)}
+          </select></div>}
+        <div><span className="lbl">{tt("Uhrzeit (Europe/Berlin)")}</span>
+          <input className="inp" type="time" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></div>
+        <div><span className="lbl">{tt("Zeitraum")}</span>
+          <select className="inp" disabled={!darf} value={p.periode} onChange={(e) => setze("periode", e.target.value)}>
+            <option value="vorwoche">{tt("Vorwoche (Mo–So)")}</option><option value="vortag">{tt("Vortag")}</option>
+          </select></div>
+        <div><span className="lbl">{tt("Später freigegebene LN")}</span>
+          <select className="inp" disabled={!darf} value={p.nachtrag} onChange={(e) => setze("nachtrag", e.target.value)}>
+            <option value="naechster_termin">{tt("Nächster Termin")}</option><option value="sofort">{tt("Sofort nach Freigabe")}</option>
+          </select></div>
+        <div><span className="lbl">{tt("Erinnerung ohne Rücklauf nach (Werktagen)")}</span>
+          <input className="inp" type="number" min={1} max={30} disabled={!darf} value={p.erinnerung_tage} onChange={(e) => setze("erinnerung_tage", Number(e.target.value))} /></div>
+      </div>
+      <label className="lnv-check"><input type="checkbox" disabled={!darf} checked={p.pausiert} onChange={(e) => setze("pausiert", e.target.checked)} />{tt("Pausiert")}</label>
+      <div className="hint">{naechster ? `${tt("Nächster Termin")}: ${TAG_KURZ[(new Date(`${naechster.tag}T12:00:00Z`).getUTCDay() + 6) % 7]} ${naechster.tag.slice(8, 10)}.${naechster.tag.slice(5, 7)}. ${naechster.uhrzeit}` : tt(p.pausiert ? "Versand pausiert." : "Nur manueller Versand.")} · {tt("Es gehen nur freigegebene LN raus.")}</div>
+      {darf && <div className="lnv-zeile"><button className="btn-dark" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, scope === "*" ? { plan: { ...(global.plan || {}), ...p } } : { plan: p, aktiv }), "Zeitplan gespeichert.")}>{tt("Speichern")}</button></div>}
+    </div>
+  );
+}
+
+function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
+  const [grund, setGrund] = useState("");
+  const [antwort, setAntwort] = useState(null);
+  const name = (k) => (buero.find((p) => String(p.id) === String(k)) || {}).titel || k;
+  const lnsVon = (vid) => d.versandLn.filter((l) => l.versand_id === vid);
+  const versand = d.versand.filter((v) => scope === "*" || v.projekt_key === scope);
+  const eingang = d.eingang.filter((e) => e.status === "vorschlag" || e.status === "zuordnen");
+  const senden = async (aktion) => {
+    setAntwort({ laedt: true });
+    const r = await lnMailAufruf(aktion, { projekt_key: scope, grund: aktion === "erneut" ? grund : undefined });
+    setAntwort(r); if (r.ok) { setGrund(""); sag(tt("Versand ausgelöst.")); } await laden();
+  };
+  const bestaetigen = async (e, dokId) => {
+    try {
+      const data = await eingangDatei(e.id);
+      if (!data) throw new Error("datei");
+      const v = d.versandLn.find((l) => l.dok_id === dokId);
+      const r = await dokumentAblage.rueckgabe(dokId, { datei: { name: e.anhang_name, data }, version: v ? v.version : null, von: akteur || null });
+      if (r && r.ok === false) throw new Error(r.grund || "rueckgabe");
+      await eingangErledigen(e.id, "bestaetigt", dokId);
+      sag(tt("Rücklauf zum LN gelegt."));
+    } catch { sag(tt("Rücklauf konnte nicht übernommen werden.")); }
+    await laden();
+  };
+  return (
+    <div>
+      {scope !== "*" && darfSenden && <div className="lnv-zeile">
+        <button className="btn-dark" onClick={() => senden("senden")}>{tt("Jetzt senden (nur freigegebene)")}</button>
+        <input className="inp lnv-haupt" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} />
+        <button className="btn-ghost sm" disabled={grund.trim().length < 3} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
+      </div>}
+      {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
+      {eingang.length > 0 && <>
+        <span className="lbl">{tt("Rückläufe (unterschrieben?)")}</span>
+        {eingang.map((e) => <Ruecklauf key={e.id} e={e} darf={darfSenden} onOk={bestaetigen} onWeg={async () => { await eingangErledigen(e.id, "verworfen"); await laden(); }} lns={d.versandLn} />)}
+      </>}
+      <span className="lbl">{tt("Versendet")}</span>
+      {versand.length === 0 && <div className="hint">{tt("Noch kein Versand.")}</div>}
+      {versand.map((v) => {
+        const [st, kl] = VERSAND_TEXT[v.status] || VERSAND_TEXT.laeuft;
+        const lns = lnsVon(v.id);
+        return (
+          <div className="lnv-zeile" key={v.id} data-anker="ln-versand.verlauf">
+            <div className="lnv-haupt">
+              <div>{name(v.projekt_key)} · {v.periode_von?.split("-").reverse().join(".")} – {v.periode_bis?.split("-").reverse().join(".")}</div>
+              <small>{de(v.gesendet_am || v.angelegt_am)} · {tt(ART_TEXT[v.art] || v.art)} · {lns.length} LN · {v.empfaenger_anzahl} {tt("Empfänger")}{v.grund ? ` · ${v.grund}` : ""}{lns.some((l) => l.nummer) ? ` · ${lns.map((l) => l.nummer).filter(Boolean).join(", ")}` : ""}</small>
+            </div>
+            <span className={`lnv-chip ${kl}`}>{tt(st)}{v.status === "fehler" && v.fehler ? ` ${v.fehler}` : ""}</span>
+          </div>
+        );
+      })}
+      {d.verlauf.length > 0 && <>
+        <span className="lbl">{tt("Änderungen der Einstellungen")}</span>
+        {d.verlauf.slice(0, 10).map((x) => <div className="lnv-zeile" key={x.id}><div className="lnv-haupt"><small>{de(x.am)} · {tt(x.tabelle === "absender" ? "Absender" : "Einstellungen")} · {x.schluessel === "*" ? tt("Standard") : x.tabelle === "absender" ? x.schluessel : name(x.schluessel)}</small></div></div>)}
+      </>}
+    </div>
+  );
+}
+
+function Ruecklauf({ e, darf, onOk, onWeg, lns }) {
+  const [dok, setDok] = useState(e.dok_id || "");
+  const wahl = [...new Map(lns.map((l) => [l.dok_id, l])).values()];
+  return (
+    <div className="lnv-zeile" data-anker="ln-versand.ruecklauf">
+      <div className="lnv-haupt"><div>{e.anhang_name}</div><small>{de(e.empfangen_am)}{e.status === "zuordnen" ? ` · ${tt("Zuordnen")}` : ""}</small></div>
+      <select className="inp" style={{ width: "auto", flex: "1 1 160px" }} disabled={!darf} value={dok} onChange={(x) => setDok(x.target.value)} aria-label={tt("LN zuordnen")}>
+        <option value="">{tt("— LN wählen —")}</option>
+        {wahl.map((l) => <option key={l.dok_id} value={l.dok_id}>{l.nummer || l.dok_id}</option>)}
+      </select>
+      <button className="btn-dark" disabled={!darf || !dok} onClick={() => onOk(e, dok)}>{tt("Unterschrift Bauüberwacher vorhanden ✓")}</button>
+      <button className="btn-ghost sm" disabled={!darf} onClick={onWeg}>{tt("Verwerfen")}</button>
+    </div>
+  );
+}
