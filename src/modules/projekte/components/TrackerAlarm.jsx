@@ -23,15 +23,17 @@ const Mark = ({ rot, ocker, children }) => (rot ? <span className="kf-chip rot">
 
 /** `daten` = { reg, zuordnung, nachtraege } (lvCockpitLesen) ; `heute` = jour de Berlin (ISO). `an` : pour les bancs.
  *  `onAktion` / `darf` : le bouton d'action d'une ligne (F7) — absent, la vue reste en lecture seule. */
-export default function TrackerAlarm({ projekt, daten = {}, heute, an = undefined, onAktion = null, darf = false }) {
+/** M11 (NACHTRAG-MODELL-1203) : `bloecke` (optionnel) = les blocs déjà calculés (nachtragModell.js, Handlungsbedarf
+ *  dans `.handlungsbedarf`) ; absent = alarmZentrale ici, à l'identique. */
+export default function TrackerAlarm({ projekt, daten = {}, heute, an = undefined, onAktion = null, darf = false, bloecke: bloeckeFertig = null }) {
   const ein = an === undefined ? trackerAn() : !!an;
   if (!ein || !projekt || !Array.isArray(projekt.lose) || !projekt.lose.length) return null;
   const ctx = { reg: daten.reg || [], zuordnung: daten.zuordnung || {}, nachtraege: daten.nachtraege || [], heute };
-  const bloecke = alarmZentrale(projekt, ctx);
+  const bloecke = Array.isArray(bloeckeFertig) ? bloeckeFertig : alarmZentrale(projekt, ctx);
   return (
     <div data-anker="tracker-alarm-zentrale">
       {bloecke.map((lz) => {
-        const hb = handlungsbedarf(lz, ctx, heute);
+        const hb = Array.isArray(bloeckeFertig) ? (lz.handlungsbedarf || handlungsbedarf(lz)) : handlungsbedarf(lz, ctx, heute);
         return (
           <section key={lz.id} className="pj-abstand" data-testid={`tracker-alarm-los-${lz.id}`}>
             <h4 data-testid="tracker-alarm-kopf">{lz.kopf}</h4>

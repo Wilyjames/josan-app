@@ -35,6 +35,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
 import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -188,7 +189,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // n°112 : rattacher une Baustelle à la main.
   const [bstNeu, setBstNeu] = useState("");   const [, setLadeTick] = useState(0); useEffect(() => { const ab = aufPlanLadestand(() => setLadeTick((n) => n + 1)); return () => { ab(); }; }, []); const planLaedt = planLaedtNoch(null, berlinTag(new Date()));   // BA-04 · G23 : une semaine passée encore en chargement → l'Ist peut être trop petit, et l'écran le dit
 
-  const projekt = projekte.find((p) => p.id === offenId) || null;
+  const projekt = projekte.find((p) => p.id === offenId) || null; const modell = schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(projekt);   /* M11 : projet du modèle → ni Kandidaten, ni forecast, ni nachtragErkennen, ni registre T51 (aucune donnée supprimée) */
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
   const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog, heute: berlinTag(new Date()) }) : null,
     [weeks, projekt, katalog]);
@@ -211,9 +212,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     const v = Object.values((projekt && projekt.sollStunden) || {}).filter((x) => x != null && x !== "");
     return v.length ? v.reduce((s, x) => s + (+x || 0), 0) : null;
   }, [projekt]);
-  const kandidaten = useMemo(() => projekt
+  const kandidaten = useMemo(() => projekt && !modell
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
-    [projekt, ist, katalog, nachtraege]);
+    [projekt, ist, katalog, nachtraege, modell]);
   // n°116 : le budget se PILOTE, il ne se facture pas. L'alerte vit à côté de
   // la barre — là où on lit déjà le budget — et non dans une liste dont chaque
   // ligne porte un bouton « Als Nachtrag erfassen ».
@@ -742,7 +743,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {/* §9.4 FORECAST — la marge ACQUISE et la marge possible ne se
               confondent pas. Un Nachtrag non accordé n'est pas de la
               recette : il attend le oui du client. */}
-          {(() => {
+          {!modell && (() => {
             // audit 11.11 — LE CADRE COMPTAIT LES AVENANTS DEUX FOIS : on passait
             // `stand.gesamt` (commande + Nachträge genehmigt) à `forecast`, qui
             // rajoute les Nachträge genehmigt. Budget 600 €, 1 450 € accordés,
@@ -783,7 +784,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           sd={data && data.stammdaten ? data.stammdaten : null}
           verf={verf} antraege={antraege} qualis={qualis} katalogKunde={katalog}
           drole={drole} akteur={akteur} toast={toast} />
-      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} />
+      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} />
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
@@ -961,7 +962,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       </section>
 
       {/* ---- Les CANDIDATS de la machine ---- */}
-      <section className="sec">
+      {!modell && <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
           <span className="sec-t" data-anker="projekte.nachtrag-kandidaten">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
         {/* §9.3 — les détections que la comparaison au Soll ne peut PAS voir :
@@ -1020,7 +1021,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ---- Les Nachträge erfasst : le circuit + le PDF ---- */}
       <section className="sec">

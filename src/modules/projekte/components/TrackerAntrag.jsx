@@ -27,7 +27,9 @@ const menge = (x) => (x == null || !Number.isFinite(+x) ? "–" : String(Math.ro
  * @param nachtraege les Nachträge (pour retrouver celui de ce formulaire, une fois enregistré)
  */
 export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, losId = "", param = null, nachtraege = null,
-  akteur = null, darf = false, toast = null, onSchliessen = null, onGeaendert = null }) {
+  akteur = null, darf = false, toast = null, onSchliessen = null, onGeaendert = null, onUebernehmen = null, nrVorschau = null }) {
+  // M11 (NACHTRAG-MODELL-1203, D10) : `onUebernehmen({ antrag, los, nrKunde, crid })` (optionnel) écrit le Nachtrag à la place
+  // du nachtragErfassen d'ici et rend le Nachtrag ; `nrVorschau(losId, gespeichert)` (optionnel) = le n° NT-<Los>-NNN affiché.
   const projekt = pP && typeof pP === "object" ? pP : {};   // peint à vide sans contrat (banc audit-schirm-rendu)
   const lose = Array.isArray(lP) ? lP.filter((x) => x && x.los) : [];
   const [wahl, setWahl] = useState(losId || (lose[0] && lose[0].los.id) || "");
@@ -50,11 +52,11 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
     if (!a.fertig || laeuft) return;
     setLaeuft(true);
     try {
-      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: `lv:${los.id}`, typ: "budget",
+      const n = onUebernehmen ? await onUebernehmen({ antrag: a, los, nrKunde, crid }) : await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: `lv:${los.id}`, typ: "budget",
         betreff: `${tt("Nachtrags-Antrag")} ${a.kopf.los}`, betrag: a.summen.netto, menge: 0, einheit: "",
         positionen: ntAntragPositionen(a), begruendung: a.hinweis, nrKunde, clientRequestId: crid }, akteur);
       setGespeichertId(n.id);
-      melde(tt(n.schonVorhanden ? "Schon im Register." : "Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
+      melde(tt(n.schonVorhanden ? "Schon im Register." : onUebernehmen ? "Nachtrag beantragt — er steht im Register (Nachträge)." : "Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
       if (onGeaendert) onGeaendert(n);
     } catch (e) { melde(String((e && e.message) || e), "err"); }
     setLaeuft(false);
@@ -88,7 +90,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
               <input className="inp" value={nrKunde} data-testid="nt-antrag-nrkunde" onChange={(e) => setNrKunde(e.target.value)} /></label>
           </div>
           <div className="fns" data-testid="nt-antrag-kopf">
-            {tt("Nachtrag-Nr.")} {a.kopf.nachtragNr || "—"} · {tt("Datum")} {a.kopf.datum.split("-").reverse().join(".")}{a.kopf.datumVorlaeufig ? ` (${tt("Entwurf")})` : ""}
+            {tt("Nachtrag-Nr.")} {(nrVorschau && nrVorschau(los.id, gespeichert)) || a.kopf.nachtragNr || "—"} · {tt("Datum")} {a.kopf.datum.split("-").reverse().join(".")}{a.kopf.datumVorlaeufig ? ` (${tt("Entwurf")})` : ""}
             {" · "}{tt("Budget bisher netto")} {euro(a.budget.bisher)} · {tt("Rest")} {euro(a.budget.rest)} ({pct(a.budget.restAnteil)}) · {tt("Budget neu (mit NT) netto")} {euro(a.budget.neu)}
           </div>
           <div style={{ overflowX: "auto" }}>

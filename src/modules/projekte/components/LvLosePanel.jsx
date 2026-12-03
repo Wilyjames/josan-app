@@ -21,6 +21,7 @@ import { laufenderLosNachtragFrisch } from "../lvNachtragTuer.js";
 import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import TrackerAlarm from "./TrackerAlarm.jsx"; import TrackerAntrag from "./TrackerAntrag.jsx"; import { trackerStand, trackerParam } from "../trackerDaten.js"; import { alarmZentrale } from "../alarmZentrale.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
+import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx";   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -166,7 +167,14 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t
   );
 }
 
-export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null, reiterStart = "cockpit", antragStart = null }) {
+/** M11 (NACHTRAG-MODELL-1203) : l'enveloppe. Clé AN + projet du modèle → les vues du modèle SEULES ; sinon l'écran d'hier,
+ *  inchangé. Le test vit ici, avant tout hook de l'écran d'hier (règle des hooks). */
+export default function LvLosePanel(props) {
+  if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(props && props.projekt)) return <NachtragModellPanel {...props} />;
+  return <LvLosePanelHeute {...props} />;
+}
+
+function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null, reiterStart = "cockpit", antragStart = null, darfLeitung = false }) {
   const q = useQuery({ queryKey: LV_QK, queryFn: async () => {
     // Audit 10.11.2026 (baustelle-ln M2) : les Nachträge — la Menge-NT accordée compte dans le Soll et l'alarme.
     const [reg, zuordnung, nachtraege] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
@@ -242,13 +250,8 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
           lose={(projekt.lose || []).filter(Boolean).map((los) => ({ los, losT: (tStand.lose || []).find((x) => x.losId === los.id) })).filter((x) => x.losT)}
           nachtraege={(q.data && q.data.nachtraege) || []} akteur={akteur} darf={darfNachtrag} toast={toast}
           onSchliessen={() => setAntragLos(null)} onGeaendert={() => q.refetch && q.refetch()} />}{/* T51 W5 (ba-01) : AN seulement */}
-        {darf && (
-          <label className="btn-ghost sm no-print" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
-            {tt("Mengenermittlung importieren (xlsx)")}
-            <input type="file" accept=".xlsx,.xls" style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}
-              onChange={(e) => { importieren(e.target.files && e.target.files[0]); e.target.value = ""; }} />
-          </label>
-        )}
+        {darf && <LvImportFeld onDatei={importieren} />}
+        {schalterAn(NACHTRAG_MODELL_SCHALTER) && (darf || darfLeitung) && (projekt.lose || []).some(Boolean) && <ModellSchalter projekt={projekt} darfLeitung={darfLeitung} onSpeichern={speichern} />}{/* M11 : clé AN seulement — allumer le modèle la première fois (Leitung) */}
       </div>
     </section>
   );
