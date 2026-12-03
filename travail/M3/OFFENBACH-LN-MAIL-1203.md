@@ -36,3 +36,13 @@ Un grand projet « Offenbach » regroupe 4 sous-projets (noms et numéros d'Eins
 1. Les 4 sous-projets + leur numéro (A-Nr ou Projekt-Nr) — et le nom du projet parent.
 2. Les adresses destinataires du LN (par projet).
 3. Microsoft 365 : enregistrement d'application Azure (Entra ID) avec la permission **application** Mail.Send + consentement admin ; une boîte d'envoi dédiée (licenciée) ; idéalement une Application Access Policy limitant l'envoi à cette boîte. Les 4 valeurs se saisissent dans Supabase → Edge Functions → Secrets (jamais dans le chat, le bus ou le dépôt).
+
+## Complément propriétaire 03.12 : écran de réglage + message standard
+« On doit pouvoir einstellen flexiblement l'e-mail d'envoi et l'e-mail de réception sur un écran. On doit également préparer le message standard de l'envoi, et le message doit être envoyé à chaque fois avec le LN. »
+→ OF-2 comprend un ÉCRAN « LN-Versand (E-Mail) » (Verwaltung & System, droit Leitung : chefin, master ; lnb en lecture) :
+- **Absender** : adresse d'envoi, modifiable. MS_SENDER_MAILBOX (secret) n'est que la valeur par défaut. Bouton « Testmail senden » qui vérifie que Microsoft accepte d'envoyer depuis cette adresse (sinon message clair : « Diese Adresse ist für den Versand nicht freigegeben »).
+- **Empfänger** : par projet (À, CC, BCC), plusieurs adresses, format validé ; une valeur par défaut globale + surcharge par projet.
+- **Standardnachricht** : Betreff + Text, éditables, avec des variables insérables par bouton : {Baustelle} {A-Nummer} {Projekt} {Zeitraum} {KW} {Firma}. AUCUNE variable de personne. Aperçu rendu avec un LN réel.
+- À CHAQUE envoi : le message standard (variables remplies) + le PDF du LN en pièce jointe. Le LN-Manager voit l'aperçu avant la Freigabe et peut ajuster le texte de CET envoi (sans changer le standard).
+- Stockage : table de réglages (RLS Leitung) ; historique des changements (qui, quand) ; aucun secret dans cette table.
+- Note Microsoft : l'envoi depuis une autre adresse exige que l'application Azure ait le droit d'envoyer pour cette boîte (Application Access Policy ou boîte partagée autorisée).
