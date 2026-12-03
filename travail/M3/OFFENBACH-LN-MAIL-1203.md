@@ -129,3 +129,6 @@ App Entra : Mail.Read + Mail.Send en type **Anwendung**, consentement admin acco
 ## Complément propriétaire 03.12 (11) : case « Leistungsnachweis - Nr. » remplie, préfixe lettre par projet
 « Oui remplis la case Leistungsnachweis Nr aussi, commence par une lettre pour le projet. »
 → Variante Büro : numéro = <Lettre>-<AAAA>-<NNNN> (ex. F-2026-0001), compteur par projet et par année, attribué à la PRÉPARATION du LN, jamais réutilisé ; une nouvelle version garde le numéro (la version est dans le QR). Lettre = réglage par projet dans l'écran Projekte (1 lettre A–Z, unique parmi les projets Büro, validée). Valeurs par défaut proposées : F = BS FFM UPVA Mühlberg (Frankfurt), K = Kaiserlei, L = Ledermuseum, M = Marktplatz. Le même numéro sert dans l'objet du mail « [LN F-2026-0001] » et sous le QR.
+
+## Complément propriétaire 03.12 (12) : noms sans « UPVA »
+« Enlève UPVA. » → Noms des projets à saisir dans l'app : BS FFM Mühlberg (G011513010), BS OFF Kaiserlei (G011513011), BS OFF Ledermuseum (G011513012), BS OFF Marktplatz (G011513013). Lettres F/K/L/M inchangées. Partout où un nom de projet apparaît (LN, mail, écrans), c'est ce nom.
