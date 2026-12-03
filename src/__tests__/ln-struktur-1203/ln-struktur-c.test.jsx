@@ -23,7 +23,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { setActiveLang } from "../../i18n.js";
 import { emptyBlock } from "../../lib/woche.js";
 import { lnKey } from "../../modules/ln/logic.js";
-import { lnStrukturSetzen, kopfZahlen, ersterSatz, LN_SEGS_NEU, LN_NEU_LABEL, ausDateien, ohneDateien, zuPruefenFile, LN_ZONEN, LN_STRUKTUR_ANKER } from "../../modules/ln/lnStruktur.js";
+import { lnStrukturSetzen, kopfZahlen, ersterSatz, tankbelegeTeilen, LN_SEGS_NEU, LN_NEU_LABEL, ausDateien, ohneDateien, zuPruefenFile, LN_ZONEN, LN_STRUKTUR_ANKER } from "../../modules/ln/lnStruktur.js";
 import { lmvVorC, boxVorC, PAARE_C, PAARE_C_BOX } from "../../modules/ln/__tests__/_ln-struktur-c.js";
 import LnManagementView from "../../modules/ln/components/LnManagementView.jsx";
 import LnStrukturKopf, { LnStrukturReiter } from "../../modules/ln/components/LnStrukturKopf.jsx";
@@ -492,7 +492,7 @@ describe("règle « erledigt » (propriétaire 03.12) : réglé → sort du « �
     expect(ra).toContain('<ErledigtHuelle n={zugeordnet.length} anker="ln.struktur.erledigt-rechnung"><Sec n="✓" t={`Zugeordnet (${zugeordnet.length})`}');
     expect(ra).toContain("</Sec></ErledigtHuelle>");
     const v = lies(VUE);
-    expect(v).toContain('<ErledigtHuelle n={tankbelege.length - offen.length} anker="ln.struktur.erledigt-tankbelege"><Sec n="🛠" t={`Tankbelege pro Baustellenkasten (${proKasten.length})`}');
+    expect(v).toContain('<ErledigtHuelle n={tankbelege.length - offen.length - vorschlaegeOffen.length} anker="ln.struktur.erledigt-tankbelege"><Sec n="🛠" t={`Tankbelege pro Baustellenkasten (${proKasten.length})`}');
     // le compteur Abrechnung : seul le « à faire » (Rechnungen à confirmer, RE setzen, Tankbelege sans Kasten)
     expect(kopfZahlen({ rgBilanz: { vorschlag: 1, manuell: 2 }, reOffen: 3, tankOffen: 4 }).abrechnung).toBe(10);
     // la coque : AUS → les enfants tels quels ; AN → repliée, non paresseuse (les gestes de reprise sont dans la page)
@@ -504,5 +504,37 @@ describe("règle « erledigt » (propriétaire 03.12) : réglé → sort du « �
     expect(an).toMatch(/^<details class="ln-done ln-struktur-mehr ln-struktur-erledigt"/);
     expect(an).not.toMatch(/<details[^>]*open/);
     expect(an).toContain('<b data-x="1">x</b>');
+  });
+});
+
+describe("C-2 · Tankbeleg en Vorschlag (M3 03.12) : une décision attend → « à faire », compte dans tankOffen", () => {
+  const tb = (id, zugeordnet, vorschlagOffen = false) => ({ belegId: id, zugeordnet, vorschlagOffen, baustelleKey: zugeordnet ? "k1" : null });
+  it("partage pur : offen / vorschlaege / erledigt ; aFaire = offen + vorschlaege", () => {
+    const t = tankbelegeTeilen([tb("a", false), tb("b", true, true), tb("c", true), tb("d", true, true)]);
+    expect(t.offen.map((b) => b.belegId)).toEqual(["a"]);
+    expect(t.vorschlaege.map((b) => b.belegId)).toEqual(["b", "d"]);
+    expect(t.erledigt.map((b) => b.belegId)).toEqual(["c"]);
+    expect(t.aFaire).toBe(3);
+    expect(tankbelegeTeilen(null).aFaire).toBe(0);
+  });
+  it("geste freigeben → le Vorschlag sort du « à faire » (compteur −1), descend dans Erledigt ; verwerfen (plus de Kasten) → reste à faire", () => {
+    const vor = tankbelegeTeilen([tb("a", false), tb("b", true, true)]);
+    const frei = tankbelegeTeilen([tb("a", false), tb("b", true, false)]);
+    const weg = tankbelegeTeilen([tb("a", false), tb("b", false)]);
+    expect(frei.aFaire).toBe(vor.aFaire - 1);
+    expect(frei.erledigt.map((b) => b.belegId)).toEqual(["b"]);
+    expect(weg.aFaire).toBe(vor.aFaire);
+    expect(kopfZahlen({ tankOffen: vor.aFaire }).abrechnung - kopfZahlen({ tankOffen: frei.aFaire }).abrechnung).toBe(1);
+  });
+  it("la vue : sous AN, la ligne Vorschlag (freigeben / verwerfen, même droit) est dans « à faire », hors du pli ; compteurs = aFaire", () => {
+    const v = lies(VUE);
+    expect(v).toContain("const vorschlaegeOffen = lnStrukturAn() ? tankbelegeTeilen(tankbelege).vorschlaege : [];");
+    expect(v).toContain("tankbelegeProKasten(lnStrukturAn() ? tankbelege.filter((b) => !vorschlaegeOffen.includes(b)) : tankbelege)");
+    const zeile = v.slice(v.indexOf("{lnStrukturAn() && vorschlaegeOffen.map("), v.indexOf("</Sec>", v.indexOf("{lnStrukturAn() && vorschlaegeOffen.map(")));
+    expect(zeile).toContain('data-anker="ln.struktur.tankbeleg-vorschlag"');
+    expect(zeile).toContain('{darfFreigeben && <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">');
+    expect(zeile).toContain('{darfFreigeben && <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">');
+    expect(v).toContain("tankOffen: tankbelegeTeilen(tankbelege).aFaire");
+    expect(v).toContain("tankbelege: tankbelegeTeilen(tankbelege).aFaire");
   });
 });

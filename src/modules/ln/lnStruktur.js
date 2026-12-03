@@ -221,3 +221,16 @@ export function erledigtWerWann(rec) {
   const wann = d && !isNaN(d) ? `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}. ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
   return [wer, wann].filter(Boolean).join(" · ");
 }
+
+/** C-2 (M3, 03.12) — les Tankbelege de la zone Abrechnung, partagés selon la règle « erledigt » :
+ *  · offen       : sans Baustellenkasten (à faire) ;
+ *  · vorschlaege : rattachés par la MACHINE, pas encore freigegeben — une décision attend : à faire aussi ;
+ *  · erledigt    : rattachés et freigegeben (ou posés à la main).
+ *  `aFaire` = offen + vorschlaege : le chiffre du sous-onglet et la part Tankbelege du compteur « Abrechnung ». */
+export function tankbelegeTeilen(tankbelege = []) {
+  const liste = Array.isArray(tankbelege) ? tankbelege : [];
+  const offen = liste.filter((b) => b && !b.zugeordnet);
+  const vorschlaege = liste.filter((b) => b && b.zugeordnet && b.vorschlagOffen);
+  const erledigt = liste.filter((b) => b && b.zugeordnet && !b.vorschlagOffen);
+  return { offen, vorschlaege, erledigt, aFaire: offen.length + vorschlaege.length };
+}
